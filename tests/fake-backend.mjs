@@ -40,6 +40,13 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     fixes = new Map(), // suggested corrections: id -> row
     absences = [], // { trip_id, stop_id, account_id }
     files = new Map(), // 'trip/photo.jpg' in the trip-photos bucket -> { body, type, owner }
+    // Friends who did not travel (supabase/migrations/20261128000300_viewers.sql).
+    settings = new Map(), // 'trip:account' -> sharing choice; none = 'travellers'
+    viewers = [], // { trip_id, viewer_id, invited_by, created_at }
+    viewerYes = [], // { trip_id, viewer_id, traveller_id, created_at }
+    loves = [], // { trip_id, stop_id, account_id, created_at }
+    comments = new Map(), // id -> { id, trip_id, stop_id, author_id, body, created_at }
+    saves = [], // { trip_id, stop_id, account_id, created_at }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -95,6 +102,47 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
   // ---------------------------------------------------------------- trips
   const traveller = (me, trip) =>
     travellers.some((t) => t.trip_id === trip && t.account_id === me && t.status === 'active');
+  // The viewer rule, as private.is_viewer has it: listed, a yes from every traveller, and every
+  // traveller's choice lets viewers in now ("after" once the end date has passed).
+  const ORDER = ['travellers', 'viewers_after', 'viewers_live'];
+  const choice = (trip, id) => settings.get(trip + ':' + id) || 'travellers';
+  const actives = (trip) => travellers.filter((x) => x.trip_id === trip && x.status === 'active');
+  const openOf = (trip) =>
+    ORDER[Math.min(...actives(trip).map((x) => ORDER.indexOf(choice(trip, x.account_id))), 2)];
+  const over = (trip) => {
+    const e = trips.get(trip)?.ends_on;
+    return Boolean(e) && e < now().slice(0, 10);
+  };
+  const lettingIn = (trip) =>
+    openOf(trip) === 'viewers_live' || (openOf(trip) === 'viewers_after' && over(trip));
+  const isViewer = (me, trip) =>
+    viewers.some((v) => v.trip_id === trip && v.viewer_id === me) &&
+    actives(trip).length > 0 &&
+    actives(trip).every((x) =>
+      viewerYes.some(
+        (a) => a.trip_id === trip && a.viewer_id === me && a.traveller_id === x.account_id,
+      ),
+    ) &&
+    lettingIn(trip);
+  const canSee = (me, trip) => traveller(me, trip) || isViewer(me, trip);
+  const shows = (me, id) => !leaving(id) && !hasBlocked(me, id);
+  const hidden = (photo) => hides.some((h) => h.photo_id === photo);
+  // A viewer removed takes their part with them, unless they are now on the trip.
+  function unview(trip, who) {
+    for (let i = viewers.length - 1; i >= 0; i--)
+      if (viewers[i].trip_id === trip && viewers[i].viewer_id === who) viewers.splice(i, 1);
+    for (let i = viewerYes.length - 1; i >= 0; i--)
+      if (viewerYes[i].trip_id === trip && viewerYes[i].viewer_id === who) viewerYes.splice(i, 1);
+    if (travellers.some((x) => x.trip_id === trip && x.account_id === who)) return;
+    talkGone(trip, who, true);
+  }
+  function talkGone(trip, who, withSaves) {
+    for (const list of withSaves ? [loves, saves] : [loves])
+      for (let i = list.length - 1; i >= 0; i--)
+        if (list[i].trip_id === trip && list[i].account_id === who) list.splice(i, 1);
+    for (const [k, c] of comments)
+      if (c.trip_id === trip && c.author_id === who) comments.delete(k);
+  }
   const bump = (trip) => trips.has(trip) && trips.get(trip).log_version++;
   const name = (id) => profiles.get(id)?.display_name || null;
   const refused = (table) => [
@@ -139,6 +187,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     for (let i = hides.length - 1; i >= 0; i--)
       if (hides[i].hidden_by === id && photos.get(hides[i].photo_id)?.trip_id === trip)
         hides.splice(i, 1);
+    talkGone(trip, id, false);
+    settings.delete(trip + ':' + id);
+    for (let i = viewerYes.length - 1; i >= 0; i--)
+      if (viewerYes[i].trip_id === trip && viewerYes[i].traveller_id === id) viewerYes.splice(i, 1);
   }
   function makeTrip(title, starts, ends, who) {
     const id = randomUUID();
@@ -173,11 +225,13 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       version: t.log_version,
       trip: { id: t.id, title: t.title, starts_on: t.starts_on, ends_on: t.ends_on },
       role: on ? 'traveller' : 'viewer',
-      travellers: mine(travellers).map((x) => ({
-        id: x.account_id,
-        name: name(x.account_id),
-        status: x.status,
-      })),
+      travellers: mine(travellers)
+        .filter((x) => on || x.status === 'active')
+        .map((x) => ({
+          id: x.account_id,
+          name: name(x.account_id),
+          status: x.status,
+        })),
       stops: mine([...stops.values()])
         .sort(
           (a, b) =>
@@ -208,17 +262,19 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           osm: p.osm_ref,
           by: p.created_by,
         })),
-      photos: mine([...photos.values()]).map((p) => ({
-        id: p.id,
-        stop: p.stop_id,
-        by: p.added_by,
-        caption: p.caption,
-        taken: p.taken_at ? String(p.taken_at).slice(0, 16) : null,
-        w: p.width,
-        h: p.height,
-        hidden: hides.some((h) => h.photo_id === p.id),
-        hidden_by_me: hides.some((h) => h.photo_id === p.id && h.hidden_by === me),
-      })),
+      photos: mine([...photos.values()])
+        .filter((p) => on || !hidden(p.id))
+        .map((p) => ({
+          id: p.id,
+          stop: p.stop_id,
+          by: p.added_by,
+          caption: p.caption,
+          taken: p.taken_at ? String(p.taken_at).slice(0, 16) : null,
+          w: p.width,
+          h: p.height,
+          hidden: hides.some((h) => h.photo_id === p.id),
+          hidden_by_me: hides.some((h) => h.photo_id === p.id && h.hidden_by === me),
+        })),
       corrections: on
         ? mine([...fixes.values()]).map((c) => ({
             id: c.id,
@@ -421,7 +477,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     },
     trip_log(me, a) {
       const t = trips.get(a.p_trip);
-      if (!t || !traveller(me, t.id)) return [200, null];
+      if (!t || !canSee(me, t.id)) return [200, null];
       if (a.p_version != null && Number(a.p_version) === t.log_version)
         return [200, { version: t.log_version, same: true }];
       return [200, tripLog(me, t.id)];
@@ -465,7 +521,22 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
               name: name(x.account_id),
               by: name(x.invited_by),
             })),
-          viewers: [],
+          viewers: viewers
+            .filter(
+              (v) =>
+                traveller(me, v.trip_id) &&
+                !viewerYes.some(
+                  (a) =>
+                    a.trip_id === v.trip_id && a.viewer_id === v.viewer_id && a.traveller_id === me,
+                ),
+            )
+            .map((v) => ({
+              trip: v.trip_id,
+              title: trips.get(v.trip_id).title,
+              id: v.viewer_id,
+              name: name(v.viewer_id),
+              by: name(v.invited_by),
+            })),
           corrections: [...fixes.values()]
             .filter((c) => {
               const s = stops.get(c.stop_id);
@@ -498,6 +569,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           { code: '42501', message: 'Not every traveller has approved this invite yet' },
         ];
       x.status = 'active';
+      unview(a.p_trip, me);
       for (let i = approvals.length - 1; i >= 0; i--)
         if (approvals[i].trip_id === a.p_trip && approvals[i].invitee_id === me)
           approvals.splice(i, 1);
@@ -547,6 +619,99 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       c.answered_at = now();
       bump(c.trip_id);
       return [200, c.status];
+    },
+    shared_with_me(me) {
+      const out = viewers
+        .filter(
+          (v) =>
+            v.viewer_id === me &&
+            isViewer(me, v.trip_id) &&
+            !travellers.some((x) => x.trip_id === v.trip_id && x.account_id === me),
+        )
+        .map((v) => {
+          const t = trips.get(v.trip_id),
+            shots = [...photos.values()].filter((p) => p.trip_id === t.id && !hidden(p.id));
+          return {
+            id: t.id,
+            title: t.title,
+            starts_on: t.starts_on,
+            ends_on: t.ends_on,
+            version: t.log_version,
+            travellers: actives(t.id).map((x) => name(x.account_id) || 'Someone'),
+            cover: shots[0]?.id || null,
+          };
+        })
+        .sort((a, b) => String(b.ends_on || '').localeCompare(String(a.ends_on || '')));
+      return [200, out];
+    },
+    trip_sharing(me, a) {
+      const trip = a.p_trip;
+      if (!traveller(me, trip)) return [200, null];
+      return [
+        200,
+        {
+          trip,
+          ends_on: trips.get(trip).ends_on,
+          over: over(trip),
+          open: openOf(trip),
+          letting_in: lettingIn(trip),
+          choices: actives(trip).map((x) => ({
+            id: x.account_id,
+            name: name(x.account_id) || 'Someone',
+            choice: choice(trip, x.account_id),
+          })),
+          viewers: viewers
+            .filter((v) => v.trip_id === trip && !leaving(v.viewer_id))
+            .map((v) => ({
+              id: v.viewer_id,
+              name: name(v.viewer_id) || 'Someone',
+              by: v.invited_by,
+              at: v.created_at,
+              yes: viewerYes
+                .filter(
+                  (y) =>
+                    y.trip_id === trip &&
+                    y.viewer_id === v.viewer_id &&
+                    traveller(y.traveller_id, trip),
+                )
+                .map((y) => y.traveller_id),
+            })),
+        },
+      ];
+    },
+    trip_talk(me, a) {
+      const trip = a.p_trip;
+      if (!canSee(me, trip)) return [200, null];
+      const on = traveller(me, trip);
+      return [
+        200,
+        {
+          loves: loves
+            .filter((l) => l.trip_id === trip && shows(me, l.account_id))
+            .map((l) => ({ stop: l.stop_id, who: l.account_id, name: name(l.account_id) })),
+          comments: [...comments.values()]
+            .filter((c) => c.trip_id === trip && shows(me, c.author_id))
+            .sort((x, y) => x.created_at.localeCompare(y.created_at))
+            .map((c) => ({
+              id: c.id,
+              stop: c.stop_id,
+              by: c.author_id,
+              name: name(c.author_id),
+              body: c.body,
+              at: c.created_at,
+            })),
+          saves: saves
+            .filter(
+              (x) => x.trip_id === trip && (x.account_id === me || (on && shows(me, x.account_id))),
+            )
+            .map((x) => ({
+              stop: x.stop_id,
+              who: x.account_id,
+              name: name(x.account_id),
+              at: x.created_at,
+            })),
+        },
+      ];
     },
     admin_close_report(me, a) {
       if (!admins.has(me)) return [403, { code: '42501', message: 'Admins only' }];
@@ -632,6 +797,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       blocks.push({ ...body, created_at: now() });
       const f = pair(body.blocker_id, body.blocked_id);
       if (f) friendships.splice(friendships.indexOf(f), 1);
+      for (const v of [...viewers])
+        if (v.viewer_id === body.blocked_id && traveller(me, v.trip_id))
+          unview(v.trip_id, v.viewer_id);
       return [201, null];
     }
     if (table === 'blocks' && method === 'DELETE') {
@@ -699,6 +867,118 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         return [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
       approvals.push({ ...body });
       return [201, null];
+    }
+    if (table === 'trip_traveller_settings' && method === 'PATCH') {
+      const trip = eq(q, 'trip_id'),
+        who = eq(q, 'account_id');
+      if (who !== me || !traveller(me, trip) || !ORDER.includes(body?.audience_choice))
+        return [200, []];
+      settings.set(trip + ':' + me, body.audience_choice);
+      return [200, [{ trip_id: trip, account_id: me, audience_choice: body.audience_choice }]];
+    }
+    if (table === 'trip_viewers' && method === 'POST') {
+      if (
+        body.invited_by !== me ||
+        !traveller(me, body.trip_id) ||
+        !friends(me, body.viewer_id) ||
+        travellers.some((x) => x.trip_id === body.trip_id && x.account_id === body.viewer_id)
+      )
+        return refused(table);
+      if (viewers.some((v) => v.trip_id === body.trip_id && v.viewer_id === body.viewer_id))
+        return [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      viewers.push({ ...body, created_at: now() });
+      viewerYes.push({
+        trip_id: body.trip_id,
+        viewer_id: body.viewer_id,
+        traveller_id: me,
+        created_at: now(),
+      });
+      return [201, null];
+    }
+    if (table === 'trip_viewers' && method === 'DELETE') {
+      const trip = eq(q, 'trip_id'),
+        who = eq(q, 'viewer_id'),
+        v = viewers.find((r) => r.trip_id === trip && r.viewer_id === who);
+      if (!v || !(traveller(me, trip) || (who === me && isViewer(me, trip)))) return [200, []];
+      unview(trip, who);
+      return [200, [v]];
+    }
+    if (table === 'trip_viewer_approvals' && method === 'POST') {
+      if (body.traveller_id !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (
+        viewerYes.some(
+          (y) =>
+            y.trip_id === body.trip_id && y.viewer_id === body.viewer_id && y.traveller_id === me,
+        )
+      )
+        return [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      if (!viewers.some((v) => v.trip_id === body.trip_id && v.viewer_id === body.viewer_id))
+        return [
+          409,
+          { code: '23503', message: 'insert or update violates foreign key constraint' },
+        ];
+      viewerYes.push({ ...body, created_at: now() });
+      return [201, null];
+    }
+    if (table === 'trip_viewer_approvals' && method === 'DELETE') {
+      const trip = eq(q, 'trip_id'),
+        who = eq(q, 'viewer_id'),
+        i = viewerYes.findIndex(
+          (y) => y.trip_id === trip && y.viewer_id === who && y.traveller_id === me,
+        );
+      if (i < 0 || eq(q, 'traveller_id') !== me) return [200, []];
+      return [200, viewerYes.splice(i, 1)];
+    }
+    if ((table === 'trip_loves' || table === 'trip_saves') && method === 'POST') {
+      const list = table === 'trip_loves' ? loves : saves,
+        stop = stops.get(body.stop_id);
+      if (
+        body.account_id !== me ||
+        !stop ||
+        stop.trip_id !== body.trip_id ||
+        !(table === 'trip_loves' ? canSee(me, body.trip_id) : isViewer(me, body.trip_id))
+      )
+        return refused(table);
+      if (list.some((x) => x.stop_id === body.stop_id && x.account_id === me))
+        return again
+          ? [201, null]
+          : [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      list.push({ ...body, created_at: now() });
+      return [201, null];
+    }
+    if ((table === 'trip_loves' || table === 'trip_saves') && method === 'DELETE') {
+      const list = table === 'trip_loves' ? loves : saves,
+        i = list.findIndex(
+          (x) =>
+            x.stop_id === eq(q, 'stop_id') && x.account_id === me && eq(q, 'account_id') === me,
+        );
+      return [200, i < 0 ? [] : list.splice(i, 1)];
+    }
+    if (table === 'trip_comments' && method === 'POST') {
+      const stop = stops.get(body.stop_id),
+        text = String(body.body || '');
+      if (
+        body.author_id !== me ||
+        !stop ||
+        stop.trip_id !== body.trip_id ||
+        !canSee(me, body.trip_id)
+      )
+        return refused(table);
+      if (!/\S/.test(text) || text.length > 500) return unplain(table, 'trip_comments_length');
+      if (!plain(text, true)) return unplain(table, 'trip_comments_plain');
+      const id = body.id || randomUUID();
+      if (comments.has(id))
+        return again
+          ? [201, null]
+          : [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      comments.set(id, { ...body, id, created_at: now() });
+      return [201, null];
+    }
+    if (table === 'trip_comments' && method === 'DELETE') {
+      const c = comments.get(eq(q, 'id'));
+      if (!c || !(c.author_id === me || traveller(me, c.trip_id))) return [200, []];
+      comments.delete(c.id);
+      return [200, [c]];
     }
     if (table === 'places' && method === 'POST') {
       if (body.created_by !== me || !/^u-/.test(body.id || '')) return refused(table);
@@ -890,7 +1170,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     }
     if (method === 'GET' && auth) {
       const f = files.get(key);
-      if (!f || !traveller(me, trip)) return no(404, 'not_found', 'Object not found');
+      if (!f || !(traveller(me, trip) || (isViewer(me, trip) && !hidden(id))))
+        return no(404, 'not_found', 'Object not found');
       return { file: f };
     }
     if (method === 'DELETE' && !auth) {
@@ -1015,6 +1296,12 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     fixes,
     absences,
     files,
+    settings,
+    viewers,
+    viewerYes,
+    loves,
+    comments,
+    saves,
     offline,
     lose,
     // A trip made directly, with these members already travelling on it. Returns its id.
@@ -1040,6 +1327,26 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     // An invite link made by a member. Returns its code.
     invite(from, note = null) {
       return rpc.create_friend_invite(from, { p_note: note })[1];
+    },
+    // A trip shared with these viewers: every traveller says yes and picks "after the trip".
+    share(trip, ids, live = false) {
+      for (const x of actives(trip))
+        settings.set(trip + ':' + x.account_id, live ? 'viewers_live' : 'viewers_after');
+      for (const v of ids) {
+        viewers.push({
+          trip_id: trip,
+          viewer_id: v,
+          invited_by: actives(trip)[0].account_id,
+          created_at: now(),
+        });
+        for (const x of actives(trip))
+          viewerYes.push({
+            trip_id: trip,
+            viewer_id: v,
+            traveller_id: x.account_id,
+            created_at: now(),
+          });
+      }
     },
     befriend(a, b) {
       friendships.push({ requester_id: a, addressee_id: b, status: 'accepted', created_at: now() });

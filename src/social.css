@@ -1521,3 +1521,98 @@
     font-size: 28px;
   }
 }
+
+/* Friends who did not travel (viewers.js): stories shared with you, the share sheet, comments. */
+.vw-feed {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.vw-cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--soft, #0001);
+  color: var(--muted);
+}
+.vw-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vw-state {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.vw-state .icon {
+  flex: none;
+  margin-top: 3px;
+}
+.vw-choices {
+  border: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.vw-choices legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.vw-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.vw-choice:has(input:checked) {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+}
+.vw-choice input {
+  margin-top: 4px;
+  accent-color: var(--teal);
+}
+.vw-choice span {
+  display: grid;
+  gap: 2px;
+}
+.vw-choice small {
+  color: var(--muted);
+}
+.vw-door {
+  width: 100%;
+  margin: 6px 0 14px;
+  text-align: left;
+}
+.vw-say {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.vw-say textarea {
+  flex: 1;
+  min-height: 44px;
+  resize: vertical;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card, transparent);
+  color: var(--ink);
+}
+.st-sheet-talk li > div {
+  flex: 1;
+  min-width: 0;
+}
+.vw-unsay {
+  align-self: flex-start;
+  color: var(--muted);
+}
+.vw-love .st-faces {
+  display: inline-flex;
+}

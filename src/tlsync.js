@@ -30,7 +30,16 @@ const tsUuid = () =>
     : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) =>
         (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16),
       );
-const tsBlank = () => ({ v: 1, trips: {}, list: [], needs: null, outbox: [], stuck: [], pick: '' });
+const tsBlank = () => ({
+  v: 1,
+  trips: {},
+  list: [],
+  seen: [],
+  needs: null,
+  outbox: [],
+  stuck: [],
+  pick: '',
+});
 const tsTime = (v) => (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : '');
 const tsText = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
 const tsId = (v) => (BK_UUID.test(v || '') ? v : '');
@@ -43,7 +52,7 @@ function tsLoad(id = bkMyId()) {
     d = JSON.parse(localStorage.getItem(TS_KEY + id) || 'null');
   } catch {}
   if (!d || d.v !== 1) d = tsBlank();
-  for (const k of ['outbox', 'stuck', 'list']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['outbox', 'stuck', 'list', 'seen']) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.trips || typeof d.trips !== 'object') d.trips = {};
   TS = { id, d };
   return d;
@@ -203,7 +212,7 @@ function tsCleanNeeds(j) {
 const tsNeeds = () => tsStore()?.needs || null;
 const tsNeedCount = () => {
   const n = tsNeeds();
-  return n ? n.invites.length + n.approvals.length + n.corrections.length : 0;
+  return n ? n.invites.length + n.approvals.length + n.viewers.length + n.corrections.length : 0;
 };
 
 // ---------------------------------------------------------------- getting news
@@ -221,7 +230,8 @@ async function tsPullTrips() {
         version: Number(t.version) || 0,
         n: Number(t.travellers) || 1,
       }));
-    const on = new Set(d.list.map((t) => t.id));
+    // Friends' stories shared with you (viewers.js) are kept too.
+    const on = new Set([...d.list.map((t) => t.id), ...(d.seen || []).map((t) => t.id)]);
     for (const id of Object.keys(d.trips))
       if (!on.has(id) && !d.trips[id].fresh) delete d.trips[id];
     if (d.pick && d.pick !== 'phone' && !on.has(d.pick) && !d.trips[d.pick]) d.pick = '';

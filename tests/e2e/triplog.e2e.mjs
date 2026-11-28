@@ -269,6 +269,78 @@ test('a viewer sees the photo until a traveller hides it; others never do', asyn
   assert.ok(!(await download(null, name)).ok, 'signed out gets nothing');
 });
 
+test('a viewer loves, comments and wants to go, through the calls the app makes', async () => {
+  const twice = async (table, body, conflict) => {
+    for (let i = 0; i < 2; i++) {
+      const r = await rest(`${table}?on_conflict=${conflict}`, {
+        method: 'POST',
+        body,
+        ...as('maya'),
+        headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      });
+      assert.equal(r.status, 201, r.text);
+    }
+  };
+  const shared = await rpc('shared_with_me', {}, who.maya.token);
+  assert.deepEqual(
+    shared.json.map((t) => [t.title, [...t.travellers].sort()]),
+    [['Kyoto, two of us', ['Alex', 'Sam']]],
+  );
+  // Sent twice, as a phone resending after a lost answer: each counts once.
+  const said = randomUUID();
+  await twice(
+    'trip_loves',
+    { trip_id: trip, stop_id: stop, account_id: who.maya.id },
+    'stop_id,account_id',
+  );
+  await twice(
+    'trip_saves',
+    { trip_id: trip, stop_id: stop, account_id: who.maya.id },
+    'stop_id,account_id',
+  );
+  await twice(
+    'trip_comments',
+    { id: said, trip_id: trip, stop_id: stop, author_id: who.maya.id, body: 'Next spring!' },
+    'id',
+  );
+  const talk = (p) => rpc('trip_talk', { p_trip: trip }, who[p].token).then((r) => r.json);
+  const mine = await talk('maya');
+  assert.deepEqual(
+    [mine.loves.length, mine.comments.map((c) => [c.name, c.body]), mine.saves.length],
+    [1, [['Maya', 'Next spring!']], 1],
+  );
+  const alex = await talk('alex');
+  assert.deepEqual(
+    alex.saves.map((x) => x.name),
+    ['Maya'],
+    'the travellers see where it led',
+  );
+  assert.equal(await talk('leo'), null, 'a friend who is not a viewer gets nothing');
+  const sharing = (await rpc('trip_sharing', { p_trip: trip }, who.alex.token)).json;
+  assert.deepEqual(
+    [sharing.letting_in, sharing.viewers.map((v) => [v.name, v.yes.length])],
+    [true, [['Maya', 2]]],
+  );
+  assert.equal((await rpc('trip_sharing', { p_trip: trip }, who.maya.token)).json, null);
+  // A traveller removes the comment; the answer says it went.
+  const gone = await rest(`trip_comments?id=eq.${said}`, {
+    method: 'DELETE',
+    ...as('sam'),
+    headers: { Prefer: 'return=representation' },
+  });
+  assert.equal(gone.json?.length, 1, gone.text);
+  // Maya steps away, and her love and save go with her.
+  const away = await rest(`trip_viewers?trip_id=eq.${trip}&viewer_id=eq.${who.maya.id}`, {
+    method: 'DELETE',
+    ...as('maya'),
+    headers: { Prefer: 'return=representation' },
+  });
+  assert.equal(away.json?.length, 1, away.text);
+  const after = await talk('alex');
+  assert.deepEqual([after.loves.length, after.saves.length], [0, 0]);
+  assert.deepEqual((await rpc('shared_with_me', {}, who.maya.token)).json, []);
+});
+
 test('the log version: unchanged means a few bytes, a change means the whole log', async () => {
   const full = await rpc('trip_log', { p_trip: trip }, who.sam.token);
   const v = full.json.version;

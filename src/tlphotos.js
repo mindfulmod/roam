@@ -129,7 +129,7 @@ const tlpImg = (id, cls = '') =>
 function tlpFill(root = document) {
   root.querySelectorAll('img[data-tlp]:not([src])').forEach(async (img) => {
     const id = img.dataset.tlp,
-      trip = BK_UUID.test(id) ? TL?.shared : '';
+      trip = BK_UUID.test(id) ? img.dataset.trip || TL?.shared : '';
     try {
       if (!tlpUrls[id]) {
         const rec = trip

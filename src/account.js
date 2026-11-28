@@ -79,6 +79,7 @@ function acctPage(nav, title, draw) {
       if (location.hash !== at || !ACCT) return;
       $('#app').innerHTML = ACCT.member ? draw(ACCT) : acctNotMember();
       socHeader();
+      tlpFill($('#app'));
     };
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
@@ -129,7 +130,10 @@ function acctFlowKeep(f) {
 }
 // Only pages inside the app may follow a sign-in.
 const acctNext = (n) =>
-  typeof n === 'string' && /^(feed|me|account|log|people\/[0-9a-f-]{36})$/.test(n) ? n : 'feed';
+  typeof n === 'string' &&
+  /^(feed|me|account|log|people\/[0-9a-f-]{36}|story\/t-[0-9a-f-]{36})$/.test(n)
+    ? n
+    : 'feed';
 
 function renderSignIn(params) {
   headerActive('me');
@@ -314,6 +318,7 @@ function renderJoin(code) {
 // ---------------------------------------------------------------- feed
 function acctFeed() {
   tsPullNeeds().catch(() => {});
+  vwFeedPull();
   acctPage('feed', 'Feed', (a) => {
     const needs = acctNeeds(),
       friends = a.people.filter((p) => p.relation === 'friend');
@@ -322,11 +327,11 @@ function acctFeed() {
       acctLeavingNote(a) +
       // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
       `<section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
-      `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div>${
+      `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div><div id="vw-feed">${vwFeedHtml()}</div>${
         friends.length
           ? `<div class="soc-friendrow soc-strip" role="list" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" role="listitem" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
           : ''
-      }<p class="soc-calm">${friends.length ? 'Nothing from your friends yet. When one of them shares a trip with you, it shows up here.' : 'No friends here yet. Send someone an invite link: when they join, you are friends.'}</p></section>` +
+      }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from your friends yet. When one of them shares a trip with you, it shows up here.' : 'No friends here yet. Send someone an invite link: when they join, you are friends.'}</p></section>` +
       `<section class="soc-end">${icon('check')}<h2>You’re all caught up</h2><p class="muted">That is everything. The feed does not refill itself.</p><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
       footer() +
       '</div>'
