@@ -307,9 +307,12 @@ function renderStory(id) {
     return;
   }
   storyNow = m;
-  headerActive('trip');
   const { st, stops, days } = m;
+  // Your own story is the last stage of your trip, under Trip; a friend's comes to you in the Feed.
+  headerActive(stMine(st) ? 'trip' : 'feed');
   stEditing = location.hash.split('/')[3] === 'edit' && stMine(st) && !stFromLog(st);
+  const trip = stEditing ? null : tpOfStory(id);
+  if (trip) tpRemember(trip, 'story');
   document.body.classList.toggle('st-editing', stEditing);
   document.title = `${st.title} · Tandem Roads`;
   const max = 180;
@@ -322,12 +325,10 @@ function renderStory(id) {
   const longest = [...stops].sort((a, b) => b.mins - a.mins).slice(0, 5);
   $('#app').innerHTML =
     `<div class="wrap story-page">` +
+    tpBarHtml(trip, 'story') +
     stHeroHtml(m) +
     stFactsHtml(m) +
     (stEditing ? edBanner(m) : stRipStrip(m)) +
-    (st.sample && logCan(id) && !stEditing
-      ? `<a class="lg-try" href="#/story/${esc(id)}/log">${icon('pin')}<span><strong>Try logging a day</strong><small>Log a place with one tap, or catch up a day from photos.</small></span>${icon('arrow')}</a>`
-      : '') +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools"><button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button><span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button><button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.i + 1}</button>`).join('')}</div></div>` +
     `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d, max)).join('')}</div></div>` +
     `<section class="st-after"><div class="st-panel"><h2>Where the time went</h2><div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div><h3>Longest stops</h3><ol class="st-longest">${longest.map((s) => `<li><button class="inline-link" data-action="story-goto" data-i="${s.i}">${esc(s.name)}</button><span>${stDur(s.mins)}</span></li>`).join('')}</ol></div>` +
@@ -931,11 +932,12 @@ function storyLeave() {
   storyMap = null;
   storyNow = null;
 }
-// The home page's small door into the sample story, beside Help me choose.
+// The home page's small door into the sample story, beside Help me choose. Once you have a trip
+// of your own, your stories live in the Trip tab and this door closes.
 function storyTile() {
   const id = Object.keys(STORIES)[0],
     st = STORIES[id];
-  if (!st) return '';
+  if (!st || tpTrips().length) return '';
   return `<a class="hq hq-story" href="#/story/${id}">${photoTag(st.cover)}<span><strong>Trip stories</strong><small>A Japan sample</small></span></a>`;
 }
 let stLastTap = 0,

@@ -10,6 +10,11 @@ function tgPickLog(params) {
   if (!bkSignedIn()) return '';
   const d = tsStore(),
     want = params?.get?.('trip');
+  // "phone" names the log kept on this phone, whatever was picked before.
+  if (want === 'phone') {
+    if (d.pick !== 'phone') tsPick('phone');
+    return '';
+  }
   if (tsId(want) && (tsTrip(want) || d.trips[want])) {
     if (d.pick !== want) tsPick(want);
     return want;
@@ -519,8 +524,10 @@ function renderTripStory(trip) {
       (st) => {
         if (location.hash !== at) return;
         if (st) return renderStory('t-' + trip);
+        const t = tpSharedById(trip);
+        tpRemember(t, 'story');
         $('#app').innerHTML =
-          `<div class="wrap"><section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. The story builds itself from the whole group’s log.</p><a class="btn" href="#/log?trip=${trip}">Log the trip</a></section></div>`;
+          `<div class="wrap">${tpBarHtml(t, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. The story builds itself from the whole group’s log.</p><a class="btn" href="#/log?trip=${trip}">Log the trip</a></section>${tpExampleHtml()}</div>`;
       },
       () => location.hash === at && ($('#app').innerHTML = loadFailed()),
     );

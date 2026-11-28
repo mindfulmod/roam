@@ -41,7 +41,7 @@ function renderLog(id, tab) {
     edit: lgEditStart(m),
   };
   $('#app').innerHTML =
-    `<div class="wrap story-page log-page"><header class="lg-head"><a class="inline-link" href="#/story/${esc(id)}">${icon('left')}<span>${esc(m.st.title)}</span></a><h1>Log the trip</h1><p class="muted">A sample you can click through. You are ${stAvatar(lgWho(LG_ME), 'tiny')} Alex, travelling with Sam, Noor and Jo. Nothing here is saved or sent.</p></header>` +
+    `<div class="wrap story-page log-page">${tpBarHtml(tpSample(id), 'log')}<header class="lg-head"><h1>${esc(m.st.title)}</h1><p class="muted">A sample you can click through. You are ${stAvatar(lgWho(LG_ME), 'tiny')} Alex, travelling with Sam, Noor and Jo. Nothing here is saved or sent.</p></header>` +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="log-map" aria-label="Map of the places logged"></div></div><div class="chips story-days" id="lg-tabs" role="tablist">${LG_TABS.map(([k, label]) => `<button class="chip" role="tab" data-action="lg-tab" data-id="${k}">${label}</button>`).join('')}</div></div>` +
     `<div class="story-timeline lg-panel" id="lg-panel"></div></div><p class="filter-note lg-samplenote">A sample you can click through. You are Alex, travelling with Sam, Noor and Jo. Nothing here is saved or sent.</p>${footer()}</div>`;
   const map = (LG.map = L.map('log-map', {
@@ -70,6 +70,8 @@ function renderLog(id, tab) {
   setTimeout(() => LG?.map === map && (map.invalidateSize(), lgMap()), 120);
 }
 function logLeave() {
+  // Leaving mid zoom would let Leaflet's end-of-zoom timer run on a removed map, so end it first.
+  if (LG?.map._animatingZoom) LG.map._onZoomTransitionEnd();
   LG?.map.remove();
   LG = null;
 }

@@ -37,6 +37,7 @@ const SCREENS = [
   '#/story/japan-sample/log/catchup',
   '#/story/japan-sample/log/edit',
   '#/log',
+  '#/my-trips',
   '#/story/my-trip',
   '#/log/2027-07-01',
   '#/story/japan-sample/edit',
@@ -327,8 +328,8 @@ test('logging your own trip: I am here, location, a place of your own, fix, undo
   };
   const count = (sel) => page.locator(sel).count();
   const rows = () => page.$$eval('.tl-list li', (l) => l.map((x) => x.innerText));
-  await page.waitForSelector('.tripbar a[href="#/log"]');
-  await tap('.tripbar a[href="#/log"]');
+  await page.waitForSelector('.tp-bar a[href="#/log"]');
+  await tap('.tp-bar a[href="#/log"]');
   await page.waitForTimeout(300);
   // With no location, the next saved place in today's city is offered.
   assert.match(await page.innerText('.lg-here'), /Next on your plan[\s\S]*Kiyomizu/i);
@@ -1223,4 +1224,87 @@ test('saved places are a compact list on phones', async () => {
   assert.equal(await saved.locator('.savedpage .placecard').count(), 5);
   assert.deepEqual(saved.errors, []);
   await saved.context().close();
+});
+
+test('your trip: the Trip tab opens it at its stage, and the bar moves between plan, log and story', async () => {
+  const plan = { trip: ['kyoto'], startDate: '2027-07-10', saved: ['kyoto-kiyomizu'] };
+  const on = async (when) => {
+    const page = await openApp(browser, origin, { state: plan, hash: '#/' });
+    await page.clock.install({ time: new Date(when) });
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#app')?.children.length > 0);
+    return page;
+  };
+  const tab = (page) => page.getAttribute('.nav a[data-nav="trip"]', 'href');
+  // Each stage as "Label", with * for the page open and + for where the trip is now.
+  const stages = (page) =>
+    page.$$eval('.tp-bar .tp-stage', (l) =>
+      l
+        .map(
+          (a) =>
+            a.querySelector('span').textContent +
+            (a.getAttribute('aria-current') === 'page' ? '*' : '') +
+            (a.querySelector('.tp-now') ? '+' : ''),
+        )
+        .join(' '),
+    );
+
+  // Before the trip the tab opens its plan, and home no longer offers the sample story.
+  let page = await on('2027-06-01T10:00:00');
+  assert.equal(await tab(page), '#/trip');
+  assert.equal(await page.locator('.home-quick .hq-story').count(), 0);
+  await page.locator('.nav a[data-nav="trip"]').first().click();
+  await page.waitForSelector('.tp-bar');
+  assert.equal(await stages(page), 'Plan*+ Log Story');
+  assert.match(
+    await page.$eval('.tripcover .eyebrow', (e) => e.textContent),
+    /^10 Jul to \d+ Jul 2027$/,
+  );
+  // The log and the story are one tap away, each with its own stage lit.
+  await page.click('.tp-bar a[href="#/log"]');
+  await page.waitForSelector('#tl-title');
+  assert.equal(await page.innerText('#tl-title'), 'Kyoto');
+  assert.equal(await stages(page), 'Plan+ Log* Story');
+  await page.click('.tp-bar a[href="#/story/my-trip"]');
+  await page.waitForSelector('.empty .btn[href="#/log"]');
+  assert.equal(await stages(page), 'Plan+ Log Story*');
+  assert.equal(await page.locator('.tp-example').count(), 1, 'no door to the sample story');
+  // The tab brings you back to the trip page you had open, and old links land there too.
+  assert.equal(await tab(page), '#/story/my-trip');
+  await go(page, '#/');
+  await go(page, '#/my-trips');
+  assert.equal(await page.evaluate(() => location.hash), '#/story/my-trip');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+
+  // On the road the tab opens the log, and afterwards the story.
+  page = await on('2027-07-12T10:00:00');
+  assert.equal(await tab(page), '#/log');
+  await go(page, '#/log');
+  assert.equal(await stages(page), 'Plan Log*+ Story');
+  await page.context().close();
+  page = await on('2027-08-01T10:00:00');
+  assert.equal(await tab(page), '#/story/my-trip');
+  await page.context().close();
+
+  // With no trip, home keeps its door to the sample. The sample sits under Trip with its log and
+  // its story; a friend's story sits under Feed, with no bar.
+  page = await openApp(browser, origin, { hash: '#/' });
+  assert.equal(await page.locator('.home-quick .hq-story').count(), 1);
+  assert.equal(await tab(page), '#/trip');
+  await go(page, '#/story/japan-sample');
+  await page.waitForSelector('.tp-bar');
+  assert.equal(await stages(page), 'Log Story*+');
+  assert.equal(await page.getAttribute('.nav a.active', 'data-nav'), 'trip');
+  await page.click('.tp-bar a[href="#/story/japan-sample/log"]');
+  await page.waitForSelector('.lg-head');
+  assert.equal(await stages(page), 'Log* Story+');
+  await go(page, '#/story/istanbul-sample');
+  await page.waitForSelector('.story-page');
+  assert.equal(await page.locator('.tp-bar').count(), 0);
+  assert.equal(await page.getAttribute('.nav a.active', 'data-nav'), 'feed');
+  // The sample is not your trip, so the tab still opens your (empty) plan.
+  assert.equal(await tab(page), '#/trip');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });

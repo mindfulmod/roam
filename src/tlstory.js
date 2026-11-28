@@ -77,8 +77,10 @@ function renderMyStory() {
     (st) => {
       if (location.hash !== at) return;
       if (st) return renderStory(TL_STORY);
+      const trip = tpPhone(true);
+      tpRemember(trip, 'story');
       $('#app').innerHTML =
-        `<div class="wrap"><section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. Your story builds itself from that.</p><a class="btn" href="#/log">Log the trip</a></section></div>`;
+        `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. Your story builds itself from that.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
     },
     () => location.hash === at && ($('#app').innerHTML = loadFailed()),
   );
