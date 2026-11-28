@@ -1,0 +1,984 @@
+// Planning a trip together, for the travellers of a shared trip: the group's route, ideas for
+// places with who would go, polls (open, or secret for budgets), bookings with what they cost,
+// to-dos, the packing list, notes and questions with replies. The rules are in the database
+// (supabase/migrations/20261128000400_trip_plan.sql); the reasons are in docs/trip-plan.md.
+//   - The plan of each trip is kept on the phone with the trip's log (tlsync.js), and every change
+//     goes through the same send queue, so planning works with no signal too. What is shown is the
+//     last copy fetched with the changes not yet in it laid on top.
+//   - The route is the group's: a change to the plan on this phone (S.trip, days, start date)
+//     goes to the trip it is for, and a newer route from a friend comes back into it.
+//   - Shown at #/plan/<trip>, and as the "Together" tab of the plan page when the plan on this
+//     phone is for a shared trip. Everything other people wrote is escaped before it is shown.
+const PL_KINDS = {
+  poll: ['Polls', 'list'],
+  idea: ['Ideas', 'heart'],
+  booking: ['Bookings and costs', 'wallet'],
+  todo: ['To-dos', 'check'],
+  pack: ['Packing', 'bag'],
+  note: ['Notes and questions', 'book'],
+};
+const PL_TYPES = {
+  stay: 'Stay',
+  flight: 'Flight',
+  train: 'Train',
+  ticket: 'Tickets',
+  food: 'Food',
+  other: 'Other',
+};
+// The plan's fields as the database names them, and as the phone keeps them.
+const PL_COL = {
+  title: 'title',
+  body: 'body',
+  place_id: 'place',
+  city_id: 'city',
+  due_on: 'due',
+  starts_on: 'from',
+  ends_on: 'to',
+  booking_type: 'type',
+  owner_id: 'owner',
+  done: 'done',
+  amount: 'amount',
+  currency: 'currency',
+  per_person: 'per_person',
+  everyone: 'everyone',
+  secret: 'secret',
+  closes_at: 'closes',
+  decided: 'decided',
+};
+const PL_EVERY = 30e3;
+let PL = null, // the plan page that is open: { trip, tab }
+  plTick = 0;
+
+// ---------------------------------------------------------------- what the database sent
+function plClean(j) {
+  const arr = (v) => (Array.isArray(v) ? v : []),
+    day = (v) => (validDate(v) ? v : ''),
+    num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+  const route = j.route && typeof j.route === 'object' ? j.route : null;
+  return {
+    version: Number(j.version) || 0,
+    trip: {
+      id: tsId(j.trip?.id),
+      title: tsText(j.trip?.title, 80),
+      starts: day(j.trip?.starts_on),
+      ends: day(j.trip?.ends_on),
+    },
+    travellers: arr(j.travellers)
+      .filter((t) => tsId(t?.id))
+      .map((t) => ({
+        id: t.id,
+        name: tsText(t.name, 40) || 'Someone',
+        status: t.status === 'active' ? 'active' : 'invited',
+      })),
+    route: route
+      ? {
+          cities: arr(route.cities)
+            .filter((c) => typeof c?.city === 'string' && Number.isInteger(c.days))
+            .map((c) => ({ city: c.city, days: Math.min(60, Math.max(1, c.days)) })),
+          starts: day(route.starts_on),
+          rev: Number(route.rev) || 0,
+          by: tsId(route.by),
+          at: tsText(route.at, 40),
+        }
+      : null,
+    items: arr(j.items)
+      .filter((i) => tsId(i?.id) && PL_KINDS[i.kind === 'question' ? 'note' : i.kind])
+      .map((i) => ({
+        id: i.id,
+        kind: i.kind,
+        by: tsId(i.by),
+        title: tsText(i.title, 200) || '…',
+        body: tsText(i.body, 2000),
+        place: typeof i.place === 'string' ? i.place : '',
+        city: typeof i.city === 'string' ? i.city : '',
+        due: day(i.due),
+        from: day(i.from),
+        to: day(i.to),
+        type: PL_TYPES[i.type] ? i.type : '',
+        owner: tsId(i.owner),
+        done: i.done === true,
+        done_by: tsId(i.done_by),
+        amount: Number.isFinite(num(i.amount)) ? num(i.amount) : null,
+        currency: /^[A-Z]{3}$/.test(i.currency || '') ? i.currency : '',
+        per_person: i.per_person !== false,
+        everyone: i.everyone === true,
+        secret: i.secret === true,
+        closes: tsText(i.closes, 40),
+        decided: tsId(i.decided),
+        at: tsText(i.at, 40),
+      })),
+    options: arr(j.options)
+      .filter((o) => tsId(o?.id) && tsId(o.item))
+      .map((o) => ({
+        id: o.id,
+        item: o.item,
+        label: tsText(o.label, 120) || '…',
+        pos: Number(o.pos) || 0,
+      })),
+    votes: arr(j.votes)
+      .filter((v) => tsId(v?.item) && tsId(v.who))
+      .map((v) => ({ item: v.item, who: v.who, option: tsId(v.option) })),
+    secret: arr(j.secret)
+      .filter((s) => tsId(s?.item))
+      .map((s) => ({
+        item: s.item,
+        answered: arr(s.answered).filter(tsId),
+        lowest: tsId(s.lowest),
+      })),
+    ticks: arr(j.ticks).filter(tsId),
+    replies: arr(j.replies)
+      .filter((r) => tsId(r?.id) && tsId(r.item))
+      .map((r) => ({
+        id: r.id,
+        item: r.item,
+        by: tsId(r.by),
+        body: tsText(r.body, 1000),
+        at: tsText(r.at, 40),
+      })),
+  };
+}
+
+// The trip's plan as fetched, or null when it never was.
+const plStored = (trip) => tsStore()?.trips[trip]?.plan || null;
+async function plPull(trip) {
+  if (!bkSignedIn() || !navigator.onLine) return false;
+  const have = plStored(trip),
+    t0 = Date.now(),
+    r = await bkRpc('trip_plan', { p_trip: trip, p_version: have ? have.version : null });
+  if (!r.ok) return false;
+  const j = r.data;
+  let before = null;
+  tsEdit((d) => {
+    if (j === null) {
+      // Not (or no longer) on the trip: its plan is for its travellers.
+      if (d.trips[trip]) delete d.trips[trip].plan;
+      (d.trips[trip] ||= { sent: [] }).planGone = true;
+      return;
+    }
+    const t = (d.trips[trip] ||= { sent: [] });
+    t.planAt = t0;
+    delete t.planGone;
+    if (j.same) return;
+    before = t.plan || null;
+    t.plan = plClean(j);
+  });
+  plCameBack(trip, before);
+  // A trip with no route yet gets the plan this phone has for it.
+  if (j && S.with === trip && !plStored(trip)?.route) plPhoneChanged(true);
+  return j !== null;
+}
+
+// ---------------------------------------------------------------- the route, both ways
+const plRouteOfPhone = () => ({
+  cities: S.trip
+    .filter(validCity)
+    .slice(0, 40)
+    .map((id) => ({ city: id, days: Math.min(60, Math.max(1, S.days[id] || C[id].days || 1)) })),
+  starts: validDate(S.startDate) ? S.startDate : '',
+});
+const plRouteSig = (r) =>
+  r ? JSON.stringify([r.cities.map((c) => [c.city, c.days]), r.starts || '']) : '';
+// The plan on this phone changed. When it is the plan of a shared trip, the trip gets the route.
+function plPhoneChanged(first = false) {
+  const trip = S.with;
+  if (!trip || !bkSignedIn() || !(tsTrip(trip) || plStored(trip)) || !S.trip.length) return;
+  const mine = plRouteOfPhone(),
+    sig = plRouteSig(mine),
+    t = tsStore()?.trips[trip];
+  if (t?.routeSig === sig && !first) return;
+  tsEdit((d) => {
+    (d.trips[trip] ||= { sent: [] }).routeSig = sig;
+  });
+  if (plRouteSig(plView(trip)?.route) === sig) return;
+  tsQueue(trip, [{ k: 'p:route', cities: mine.cities, starts: mine.starts }]);
+}
+// A newer route from a friend comes into the plan on this phone, unless a change of yours is
+// still on its way (then yours, sent last, stands).
+function plCameBack(trip, before) {
+  const plan = plStored(trip),
+    r = plan?.route;
+  if (!r || S.with !== trip || r.by === tsMe()) return;
+  if ((tsStore()?.outbox || []).some((o) => o.trip === trip && o.k === 'p:route')) return;
+  if (before?.route && before.route.rev >= r.rev) return;
+  const cities = r.cities.filter((c) => validCity(c.city));
+  if (!cities.length || plRouteSig({ cities, starts: r.starts }) === plRouteSig(plRouteOfPhone()))
+    return;
+  const sig = plRouteSig({ cities, starts: r.starts });
+  tsEdit((d) => {
+    d.trips[trip].routeSig = sig;
+  });
+  S.trip = cities.map((c) => c.city);
+  for (const c of cities) S.days[c.city] = c.days;
+  S.startDate = r.starts || S.startDate;
+  persist();
+  const who = plan.travellers.find((x) => x.id === r.by)?.name || 'Someone';
+  if (before) toast(`${who} changed the route.`);
+  if (location.hash.startsWith('#/trip') && !$('.modal-backdrop')) rerenderTrip();
+}
+// "Plan the route here": the group's route becomes the plan on this phone, for this trip.
+function plTakeRoute(trip) {
+  const r = plView(trip)?.route,
+    was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with };
+  if (r?.cities.some((c) => validCity(c.city))) {
+    S.trip = r.cities.filter((c) => validCity(c.city)).map((c) => c.city);
+    for (const c of r.cities) if (validCity(c.city)) S.days[c.city] = c.days;
+    S.startDate = r.starts || S.startDate;
+  } else if (S.with !== trip) {
+    S.trip = [];
+    S.startDate = plView(trip)?.trip.starts || '';
+  }
+  S.with = trip;
+  tsEdit((d) => {
+    (d.trips[trip] ||= { sent: [] }).routeSig = plRouteSig(plRouteOfPhone());
+  });
+  persist();
+  location.hash = '#/trip';
+  if (was.trip.length && was.with !== trip)
+    toast('The plan on this phone is now this trip’s.', {
+      label: 'Undo',
+      run() {
+        Object.assign(S, was);
+        persist();
+        route();
+      },
+    });
+}
+
+// ---------------------------------------------------------------- changes
+const plNow = () => new Date().toISOString();
+function plQueue(trip, ops) {
+  if (!tsQueue(trip, ops)) return false;
+  plChanged(trip);
+  return true;
+}
+function plFromRow(row) {
+  const it = {};
+  for (const [k, v] of Object.entries(row))
+    if (PL_COL[k]) it[PL_COL[k]] = v ?? (k === 'done' ? false : '');
+  return it;
+}
+// One change laid on the plan as it was fetched.
+function plApply(plan, op, me) {
+  const item = (id) => plan.items.find((i) => i.id === id),
+    drop = (list, f) => list.filter((x) => !f(x));
+  if (op.k === 'p:route')
+    plan.route = {
+      cities: op.cities,
+      starts: op.starts,
+      rev: (plan.route?.rev || 0) + 1,
+      by: me,
+      at: plNow(),
+    };
+  else if (op.k === 'p:add' && !item(op.row.id))
+    plan.items.push({
+      place: '',
+      city: '',
+      due: '',
+      from: '',
+      to: '',
+      type: '',
+      owner: '',
+      done: false,
+      done_by: '',
+      amount: null,
+      currency: '',
+      per_person: true,
+      everyone: false,
+      secret: false,
+      closes: '',
+      decided: '',
+      body: '',
+      ...plFromRow(op.row),
+      id: op.row.id,
+      kind: op.row.kind,
+      by: me,
+      at: plNow(),
+    });
+  else if (op.k === 'p:edit' && item(op.item)) {
+    const it = item(op.item);
+    Object.assign(it, plFromRow(op.patch));
+    if ('done' in op.patch) it.done_by = op.patch.done ? me : '';
+  } else if (op.k === 'p:del') {
+    plan.items = drop(plan.items, (i) => i.id === op.item);
+    plan.votes = drop(plan.votes, (v) => v.item === op.item);
+    plan.replies = drop(plan.replies, (r) => r.item === op.item);
+  } else if (op.k === 'p:opt' && !plan.options.some((o) => o.id === op.row.id))
+    plan.options.push({
+      id: op.row.id,
+      item: op.row.item_id,
+      label: op.row.label,
+      pos: op.row.position,
+    });
+  else if (op.k === 'p:vote') {
+    plan.votes = drop(plan.votes, (v) => v.item === op.item && v.who === me);
+    plan.votes.push({ item: op.item, who: me, option: op.option || '' });
+    const s = plan.secret.find((x) => x.item === op.item);
+    if (s && !s.answered.includes(me)) s.answered.push(me);
+  } else if (op.k === 'p:unvote') {
+    plan.votes = drop(plan.votes, (v) => v.item === op.item && v.who === me);
+    const s = plan.secret.find((x) => x.item === op.item);
+    if (s) s.answered = s.answered.filter((x) => x !== me);
+  } else if (op.k === 'p:tick' && !plan.ticks.includes(op.item)) plan.ticks.push(op.item);
+  else if (op.k === 'p:untick') plan.ticks = plan.ticks.filter((x) => x !== op.item);
+  else if (op.k === 'p:reply' && !plan.replies.some((r) => r.id === op.row.id))
+    plan.replies.push({
+      id: op.row.id,
+      item: op.row.item_id,
+      by: me,
+      body: op.row.body,
+      at: plNow(),
+    });
+  else if (op.k === 'p:unreply') plan.replies = drop(plan.replies, (r) => r.id === op.reply);
+}
+// What the plan page shows: the plan as fetched, with what was sent since and what still waits.
+function plView(trip) {
+  const t = tsStore()?.trips[trip],
+    base = t?.plan;
+  if (!base) return null;
+  const plan = structuredClone(base),
+    me = tsMe(),
+    ops = [
+      ...(t.sent || []).filter((o) => o.k?.startsWith('p:') && o.sentAt >= (t.planAt || 0)),
+      ...(tsStore().outbox || []).filter((o) => o.trip === trip && o.k.startsWith('p:')),
+    ];
+  for (const op of ops) plApply(plan, op, me);
+  return plan;
+}
+// One change to the database, for tsSend.
+async function plSend(op, me) {
+  const t = op.trip;
+  let r;
+  if (op.k === 'p:route')
+    r = await bkRpc('set_trip_route', {
+      p_trip: t,
+      p_cities: op.cities,
+      p_starts_on: op.starts || null,
+    });
+  else if (op.k === 'p:add')
+    r = await tsIns('trip_plan_items', { ...op.row, trip_id: t, added_by: me });
+  else if (op.k === 'p:edit') r = await bkChange('trip_plan_items', `id=eq.${op.item}`, op.patch);
+  else if (op.k === 'p:del') r = await bkRemove('trip_plan_items', `id=eq.${op.item}`);
+  else if (op.k === 'p:opt') r = await tsIns('trip_plan_options', { ...op.row, trip_id: t });
+  else if (op.k === 'p:vote') {
+    const mine = `item_id=eq.${op.item}&account_id=eq.${me}`;
+    // A changed answer is a change to the row; a first one adds it.
+    if (op.option) {
+      r = await bkChange('trip_plan_votes', mine, { option_id: op.option });
+      if (r.ok && Array.isArray(r.data) && r.data.length) return { ok: true };
+      if (!r.ok) return tsOutcome(r, op);
+    }
+    r = await tsIns(
+      'trip_plan_votes',
+      { trip_id: t, item_id: op.item, account_id: me, option_id: op.option || null },
+      'item_id,account_id',
+    );
+  } else if (op.k === 'p:unvote')
+    r = await bkRemove('trip_plan_votes', `item_id=eq.${op.item}&account_id=eq.${me}`);
+  else if (op.k === 'p:tick')
+    r = await tsIns(
+      'trip_plan_ticks',
+      { trip_id: t, item_id: op.item, account_id: me },
+      'item_id,account_id',
+    );
+  else if (op.k === 'p:untick')
+    r = await bkRemove('trip_plan_ticks', `item_id=eq.${op.item}&account_id=eq.${me}`);
+  else if (op.k === 'p:reply')
+    r = await tsIns('trip_plan_replies', { ...op.row, trip_id: t, author_id: me });
+  else if (op.k === 'p:unreply') r = await bkRemove('trip_plan_replies', `id=eq.${op.reply}`);
+  else return { why: 'This change is from a newer version of the app.' };
+  // Something removed while a change to it waited has nothing left to change.
+  if (!r.ok && r.data?.code === '23503' && op.k !== 'p:add') return { ok: true };
+  return tsOutcome(r, op);
+}
+const PL_WHAT = {
+  'p:route': 'the route',
+  'p:add': 'something you added to the plan',
+  'p:edit': 'a change to the plan',
+  'p:del': 'removing something from the plan',
+  'p:opt': 'a poll option',
+  'p:vote': 'your vote',
+  'p:unvote': 'taking back your vote',
+  'p:tick': 'ticking something packed',
+  'p:untick': 'unticking something packed',
+  'p:reply': 'your reply',
+  'p:unreply': 'removing your reply',
+};
+
+// ---------------------------------------------------------------- small pieces
+const plMe = () => tsMe();
+const plName = (plan, id) =>
+  id === plMe() ? 'You' : plan.travellers.find((t) => t.id === id)?.name || 'Someone who left';
+const plActive = (plan) => plan.travellers.filter((t) => t.status === 'active');
+const plFaces = (plan, ids) =>
+  ids.length
+    ? `<span class="pl-faces">${ids.map((id) => tgFace(plan, id)).join('')}<small>${esc(listNames(ids.map((id) => plName(plan, id))))}</small></span>`
+    : '';
+function plAgo(iso) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return '';
+  const m = Math.round((Date.now() - t) / 60e3);
+  if (m < 2) return 'just now';
+  if (m < 60) return `${m} minutes ago`;
+  if (m < 60 * 36) return `${Math.round(m / 60)} hours ago`;
+  return `${Math.round(m / 1440)} days ago`;
+}
+function plLeft(iso) {
+  const m = Math.round((Date.parse(iso) - Date.now()) / 60e3);
+  if (!(m > 0)) return 'Closed';
+  if (m < 90) return `Closes in ${m} minutes`;
+  if (m < 60 * 36) return `Closes in ${Math.round(m / 60)} hours`;
+  return `Closes in ${Math.round(m / 1440)} days`;
+}
+const plOpen = (it) => Date.parse(it.closes) > Date.now();
+const plShort = (d) => (d ? stDate(d, { day: 'numeric', month: 'short' }) : '');
+const plMoney = (n, cur) =>
+  `${cur} ${Number(n).toLocaleString('en', { maximumFractionDigits: n % 1 ? 2 : 0 })}`;
+// "Book by 1 Mar", marked when it is soon or past.
+function plDue(it, word) {
+  if (!it.due || it.done) return '';
+  const days = tpDays(tlToday(), it.due),
+    cls = days < 0 ? ' late' : days <= 7 ? ' soon' : '';
+  return `<span class="pl-due${cls}">${esc(word)} ${esc(plShort(it.due))}${days < 0 ? ' · overdue' : ''}</span>`;
+}
+function plOwnerSelect(plan, it) {
+  return `<label class="pl-owner"><span class="sr-only">Who is doing “${esc(it.title)}”</span><select data-pl="owner" data-id="${it.id}"><option value="">Nobody yet</option>${plActive(
+    plan,
+  )
+    .map(
+      (t) =>
+        `<option value="${t.id}"${t.id === it.owner ? ' selected' : ''}>${t.id === plMe() ? 'Me' : esc(t.name)}</option>`,
+    )
+    .join('')}</select></label>`;
+}
+const plMine = (it) => !it.by || it.by === plMe();
+const plRemove = (it) =>
+  plMine(it)
+    ? `<button class="pl-x" data-action="pl-del" data-id="${it.id}" aria-label="Remove “${esc(it.title)}”">${icon('close')}</button>`
+    : '';
+function plReplies(plan, it) {
+  const list = plan.replies.filter((r) => r.item === it.id);
+  return `<details class="pl-replies"${list.length && it.kind === 'question' ? ' open' : ''}><summary>${list.length ? `${list.length} ${list.length === 1 ? 'reply' : 'replies'}` : 'Reply'}</summary>${list
+    .map(
+      (r) =>
+        `<p class="pl-reply">${tgFace(plan, r.by)}<span><strong>${esc(plName(plan, r.by))}</strong> ${esc(r.body)} <small>${esc(plAgo(r.at))}</small></span>${r.by === plMe() ? `<button class="pl-x" data-action="pl-unreply" data-id="${r.id}" aria-label="Remove your reply">${icon('close')}</button>` : ''}</p>`,
+    )
+    .join(
+      '',
+    )}<form class="pl-replyform" data-item="${it.id}"><label class="sr-only" for="pl-r-${it.id}">Your reply</label><input id="pl-r-${it.id}" name="body" maxlength="1000" autocomplete="off" placeholder="Write a reply" required><button class="btn small" type="submit">Send</button></form></details>`;
+}
+
+// ---------------------------------------------------------------- each kind of item
+function plRouteHtml(plan, trip) {
+  const r = plan.route,
+    here = S.with === trip,
+    cities = (r?.cities || []).filter((c) => validCity(c.city));
+  const line = cities.length
+    ? `<ol class="pl-route">${cities.map((c) => `<li><strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
+    : `<p class="pl-meta">No route yet. Anyone on the trip can start it.</p>`;
+  return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Plan the route on this phone' : 'Start the route'}</button>`}</div><p class="filter-note">The route is the group’s: anyone on the trip changes it, and the last change stands.</p></section>`;
+}
+function plPollHtml(plan, it) {
+  const opts = plan.options.filter((o) => o.item === it.id).sort((a, b) => a.pos - b.pos),
+    open = plOpen(it),
+    mine = plan.votes.find((v) => v.item === it.id && v.who === plMe())?.option,
+    s = it.secret ? plan.secret.find((x) => x.item === it.id) : null,
+    counts = Object.fromEntries(
+      opts.map((o) => [
+        o.id,
+        plan.votes.filter((v) => v.item === it.id && v.option === o.id).map((v) => v.who),
+      ]),
+    ),
+    top = Math.max(0, ...Object.values(counts).map((l) => l.length)),
+    leaders = opts.filter((o) => top && counts[o.id].length === top),
+    decided = it.decided
+      ? opts.find((o) => o.id === it.decided)
+      : !open && leaders.length === 1
+        ? leaders[0]
+        : null,
+    lowest = s?.lowest ? opts.find((o) => o.id === s.lowest) : null;
+  let result = '';
+  if (it.secret)
+    result = `<p class="pl-meta">${icon('eyeoff')} Secret: each answer is seen only by whoever gave it. ${s?.answered.length || 0} of ${plActive(plan).length} answered${lowest ? `. <strong>Everyone is comfortable with ${esc(lowest.label)}</strong>` : open ? '. The lowest answer shows once everyone has answered.' : ''}</p>${s?.answered.length ? plFaces(plan, s.answered) : ''}`;
+  else if (decided)
+    result = `<p class="pl-decided">${icon('check')} Decided: <strong>${esc(decided.label)}</strong></p>`;
+  else if (!open && leaders.length > 1)
+    result = `<p class="pl-meta">A tie between ${esc(listNames(leaders.map((o) => o.label)))}.${plMine(it) ? ' Pick one to settle it.' : ''}</p>`;
+  return `<article class="pl-item pl-poll${open ? '' : ' closed'}" data-id="${it.id}"><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(plName(plan, it.by))} asked · ${esc(plLeft(it.closes))}</p><ul class="pl-opts">${opts
+    .map((o) => {
+      const on = mine === o.id,
+        settle =
+          !open &&
+          !it.secret &&
+          plMine(it) &&
+          leaders.length > 1 &&
+          leaders.includes(o) &&
+          !it.decided;
+      return `<li><button class="pl-opt${on ? ' on' : ''}${decided?.id === o.id ? ' won' : ''}" data-action="${settle ? 'pl-decide' : 'pl-vote'}" data-id="${it.id}" data-opt="${o.id}" aria-pressed="${on}" ${open || settle ? '' : 'disabled'}><span>${esc(o.label)}</span>${on ? `<small>${it.secret ? 'Your answer, seen only by you' : 'Your answer'}</small>` : ''}</button>${it.secret ? '' : plFaces(plan, counts[o.id])}</li>`;
+    })
+    .join(
+      '',
+    )}</ul>${result}${open && plMine(it) ? `<button class="btn text small" data-action="pl-close" data-id="${it.id}">Close the poll now</button>` : ''}${plReplies(plan, it)}</article>`;
+}
+function plIdeaHtml(plan, it) {
+  const who = plan.votes.filter((v) => v.item === it.id).map((v) => v.who),
+    mine = who.includes(plMe()),
+    p = validPlace(it.place) ? P[it.place] : null;
+  return `<article class="pl-item pl-idea" data-id="${it.id}">${p ? `<button class="pl-ph" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}</button>` : ''}<div><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${p ? `${esc(p.name)} · ${esc(p.cityName)} · ` : it.city && validCity(it.city) ? `${esc(C[it.city].name)} · ` : ''}${esc(plName(plan, it.by))}’s idea</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}<div class="pl-acts"><button class="pl-go${mine ? ' on' : ''}" data-action="pl-go" data-id="${it.id}" aria-pressed="${mine}">${icon('heart')} I’d go</button>${plFaces(plan, who)}</div>${plReplies(plan, it)}</div></article>`;
+}
+function plBookingHtml(plan, it) {
+  const n = plActive(plan).length || 1,
+    each = it.amount === null ? null : it.per_person ? it.amount : it.amount / n;
+  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Book by') + plOwnerSelect(plan, it)}</div>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
+}
+function plTodoHtml(plan, it) {
+  return `<article class="pl-item pl-todo${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Done</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Done${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Due') + plOwnerSelect(plan, it)}</div>${plReplies(plan, it)}</article>`;
+}
+function plPackHtml(plan, it) {
+  if (it.everyone) {
+    const on = plan.ticks.includes(it.id);
+    return `<article class="pl-item pl-pack${on ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="tick" data-id="${it.id}"${on ? ' checked' : ''}><span class="sr-only">Packed</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">Each of us brings one · your tick is seen only by you</p></article>`;
+  }
+  return `<article class="pl-item pl-pack${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Packed</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts"><span class="pl-meta">One for the group</span>${plOwnerSelect(plan, it)}</div></article>`;
+}
+function plNoteHtml(plan, it) {
+  const q = it.kind === 'question';
+  return `<article class="pl-item pl-${it.kind}${q && it.done ? ' done' : ''}" data-id="${it.id}"><header><h3>${q ? `${icon('chat')} ` : ''}${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(plName(plan, it.by))} ${q ? 'asked' : 'wrote'} ${esc(plAgo(it.at))}${q && it.done ? ' · answered' : ''}</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${q ? `<button class="btn text small" data-action="pl-answered" data-id="${it.id}">${it.done ? 'Not answered after all' : 'Mark answered'}</button>` : ''}${plReplies(plan, it)}</article>`;
+}
+// Bookings with a cost, added up for one person, in each currency used.
+function plCostsHtml(plan) {
+  const n = plActive(plan).length || 1,
+    sums = {};
+  for (const it of plan.items)
+    if (it.kind === 'booking' && it.amount !== null)
+      sums[it.currency] = (sums[it.currency] || 0) + (it.per_person ? it.amount : it.amount / n);
+  const list = Object.entries(sums);
+  return list.length
+    ? `<p class="pl-costs">${icon('wallet')} <span>About <strong>${list.map(([c, v]) => esc(plMoney(Math.round(v), c))).join(' + ')}</strong> each in bookings so far</span></p>`
+    : '';
+}
+
+// ---------------------------------------------------------------- adding
+function plFormHtml(kind, plan) {
+  const cities = (plan.route?.cities || []).map((c) => c.city).filter(validCity),
+    cityPick = (name = 'city') =>
+      cities.length
+        ? `<div class="field"><label for="pl-${kind}-city">City</label><select id="pl-${kind}-city" name="${name}"><option value="">Any</option>${cities.map((c) => `<option value="${c}">${esc(C[c].name)}</option>`).join('')}</select></div>`
+        : '',
+    title = (label, ph = '') =>
+      `<div class="field"><label for="pl-${kind}-title">${label}</label><input id="pl-${kind}-title" name="title" maxlength="200" required autocomplete="off"${ph ? ` placeholder="${ph}"` : ''}></div>`;
+  let body = '';
+  if (kind === 'poll')
+    body =
+      title('Question', 'Two nights in Osaka, or a day trip?') +
+      `<div class="field"><label for="pl-poll-opts">Options, one a line</label><textarea id="pl-poll-opts" name="options" rows="3" maxlength="1500" required></textarea><small>For a secret poll, put the lowest first, as in a budget from least to most.</small></div><div class="field"><label for="pl-poll-days">Closes in</label><select id="pl-poll-days" name="days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">A week</option><option value="14">Two weeks</option></select></div><label class="tg-bring"><input type="checkbox" name="secret"><span>Keep answers secret. The group sees who answered and only the lowest answer, never whose it was. Good for budgets.</span></label>`;
+  else if (kind === 'idea') {
+    const saved = S.saved
+      .filter(validPlace)
+      .filter((id) => !cities.length || cities.includes(P[id].cityId));
+    body =
+      `<div class="field"><label for="pl-idea-place">A place from the guide</label><select id="pl-idea-place" name="place"><option value="">None, I’ll describe it</option>${saved.map((id) => `<option value="${id}">${esc(P[id].name)} · ${esc(P[id].cityName)}</option>`).join('')}</select><small>Your saved places${cities.length ? ' in the route’s cities' : ''}. Save more from any city page.</small></div>` +
+      `<div class="field"><label for="pl-idea-title">Idea</label><input id="pl-idea-title" name="title" maxlength="200" autocomplete="off" placeholder="Fushimi Inari at dawn, before the crowds"></div>` +
+      cityPick();
+  } else if (kind === 'booking')
+    body =
+      title('What to book', 'Ryokan in Kyoto') +
+      `<div class="tg-dates"><div class="field"><label for="pl-b-type">Kind</label><select id="pl-b-type" name="type">${Object.entries(
+        PL_TYPES,
+      )
+        .map(([k, v]) => `<option value="${k}">${v}</option>`)
+        .join(
+          '',
+        )}</select></div>${cityPick()}</div><div class="tg-dates"><div class="field"><label for="pl-b-from">From</label><input id="pl-b-from" type="date" name="from"></div><div class="field"><label for="pl-b-to">To</label><input id="pl-b-to" type="date" name="to"></div></div><div class="field"><label for="pl-b-due">Book by</label><input id="pl-b-due" type="date" name="due"></div><div class="tg-dates"><div class="field"><label for="pl-b-amount">Cost</label><input id="pl-b-amount" type="number" min="0" step="0.01" name="amount" inputmode="decimal"></div><div class="field"><label for="pl-b-cur">Currency</label><input id="pl-b-cur" name="currency" maxlength="3" value="${esc(plCurrency(plan))}" autocapitalize="characters"></div></div><label class="tg-bring"><input type="radio" name="per" value="each" checked><span>For each person</span></label><label class="tg-bring"><input type="radio" name="per" value="all"><span>For all of us together</span></label>`;
+  else if (kind === 'todo')
+    body =
+      title('To-do', 'Look into the JR pass') +
+      `<div class="field"><label for="pl-t-due">Due</label><input id="pl-t-due" type="date" name="due"></div>`;
+  else if (kind === 'pack')
+    body =
+      title('What to pack', 'Plug adapter') +
+      `<label class="tg-bring"><input type="radio" name="who" value="each" checked><span>Each of us brings one (your tick is yours alone)</span></label><label class="tg-bring"><input type="radio" name="who" value="one"><span>One of us brings it for everyone</span></label>`;
+  else if (kind === 'note')
+    body =
+      `<label class="tg-bring"><input type="radio" name="kind" value="note" checked><span>A note</span></label><label class="tg-bring"><input type="radio" name="kind" value="question"><span>A question for the group</span></label>` +
+      title('Title', 'Suica on your phone') +
+      `<div class="field"><label for="pl-note-body">More (optional)</label><textarea id="pl-note-body" name="body" rows="3" maxlength="2000"></textarea></div>`;
+  return `<details class="pl-add"><summary>${icon('plus')} ${{ poll: 'Ask a poll', idea: 'Add an idea', booking: 'Add a booking', todo: 'Add a to-do', pack: 'Add to the packing list', note: 'Add a note or a question' }[kind]}</summary><form class="pl-form acct-form" data-kind="${kind}">${body}<p class="acct-problem" role="alert" hidden></p><div class="actions"><button class="btn" type="submit">Add</button></div></form></details>`;
+}
+// The currency most bookings use, else the route's first city's.
+function plCurrency(plan) {
+  const used = plan.items.filter((i) => i.currency).map((i) => i.currency);
+  if (used.length)
+    return used.sort(
+      (a, b) => used.filter((x) => x === b).length - used.filter((x) => x === a).length,
+    )[0];
+  const c = plan.route?.cities.find((x) => validCity(x.city));
+  return (c && /^[A-Z]{3}$/.test(C[c.city].currency || '') && C[c.city].currency) || 'CAD';
+}
+function plAdd(f, trip) {
+  const v = new FormData(f),
+    kind = f.dataset.kind,
+    plan = plView(trip),
+    text = (k, n) => tlStr(v.get(k) || '', n),
+    day = (k) => (validDate(v.get(k)) ? v.get(k) : null),
+    problem = (t) => acctShowProblem(f, t),
+    row = { id: tsUuid(), kind, title: text('title', 200) };
+  if (!plan) return;
+  const ops = [];
+  if (kind === 'poll') {
+    const opts = [
+      ...new Set(
+        String(v.get('options') || '')
+          .split('\n')
+          .map((x) => tlStr(x, 120))
+          .filter(Boolean),
+      ),
+    ].slice(0, 12);
+    if (!row.title) return problem('Write the question.');
+    if (opts.length < 2) return problem('Give at least two options, one a line.');
+    const days = [1, 3, 7, 14].includes(Number(v.get('days'))) ? Number(v.get('days')) : 3;
+    Object.assign(row, {
+      closes_at: new Date(Date.now() + days * 864e5).toISOString(),
+      secret: v.get('secret') === 'on',
+    });
+    ops.push({ k: 'p:add', row });
+    opts.forEach((label, position) =>
+      ops.push({ k: 'p:opt', row: { id: tsUuid(), item_id: row.id, label, position } }),
+    );
+  } else if (kind === 'idea') {
+    const place = validPlace(v.get('place')) ? v.get('place') : null;
+    row.title = row.title || (place ? P[place].name : '');
+    if (!row.title) return problem('Pick a place or describe the idea.');
+    Object.assign(row, {
+      place_id: place,
+      city_id: place ? P[place].cityId : validCity(v.get('city')) ? v.get('city') : null,
+    });
+    ops.push({ k: 'p:add', row });
+    // Whoever has an idea would go.
+    ops.push({ k: 'p:vote', item: row.id, option: '' });
+  } else if (kind === 'booking') {
+    if (!row.title) return problem('Say what to book.');
+    const amount = v.get('amount') === '' ? null : Number(v.get('amount')),
+      cur = String(v.get('currency') || '')
+        .trim()
+        .toUpperCase();
+    if (amount !== null && !(amount >= 0 && amount < 1e9))
+      return problem('The cost has to be a number.');
+    if (amount !== null && !/^[A-Z]{3}$/.test(cur))
+      return problem('Give the currency as three letters, like CAD or JPY.');
+    const from = day('from'),
+      to = day('to');
+    if (from && to && to < from) return problem('The booking has to end after it starts.');
+    Object.assign(row, {
+      booking_type: PL_TYPES[v.get('type')] ? v.get('type') : 'other',
+      city_id: validCity(v.get('city')) ? v.get('city') : null,
+      starts_on: from,
+      ends_on: to,
+      due_on: day('due'),
+      amount: amount === null ? null : Math.round(amount * 100) / 100,
+      currency: amount === null ? null : cur,
+      per_person: v.get('per') !== 'all',
+    });
+    ops.push({ k: 'p:add', row });
+  } else if (kind === 'todo') {
+    if (!row.title) return problem('Write the to-do.');
+    row.due_on = day('due');
+    ops.push({ k: 'p:add', row });
+  } else if (kind === 'pack') {
+    if (!row.title) return problem('Say what to pack.');
+    row.everyone = v.get('who') !== 'one';
+    ops.push({ k: 'p:add', row });
+  } else if (kind === 'note') {
+    if (!row.title) return problem('Give it a title.');
+    row.kind = v.get('kind') === 'question' ? 'question' : 'note';
+    row.body = text('body', 2000) || null;
+    ops.push({ k: 'p:add', row });
+  } else return;
+  f.reset();
+  plQueue(trip, ops);
+}
+
+// ---------------------------------------------------------------- the page
+const plEmpty = {
+  poll: 'No polls yet. Ask one when the group has to choose.',
+  idea: 'No ideas yet. Add places you would like to go, and see who else would.',
+  booking: 'Nothing to book yet. Add flights, stays and tickets with a book-by date and a cost.',
+  todo: 'No to-dos yet.',
+  pack: 'Nothing on the packing list yet.',
+  note: 'No notes or questions yet.',
+};
+function plSectionHtml(plan, kind) {
+  const [label, ic] = PL_KINDS[kind],
+    of = (k) => plan.items.filter((i) => i.kind === k),
+    order = (list) => [...list].sort((a, b) => Number(a.done) - Number(b.done));
+  let list = [],
+    draw = null;
+  if (kind === 'poll') {
+    list = of('poll').sort(
+      (a, b) => Number(plOpen(b)) - Number(plOpen(a)) || b.at.localeCompare(a.at),
+    );
+    draw = plPollHtml;
+  } else if (kind === 'idea') {
+    // Places are ranked by how many would go; people never are.
+    const n = (it) => plan.votes.filter((v) => v.item === it.id).length;
+    list = of('idea').sort((a, b) => n(b) - n(a) || a.at.localeCompare(b.at));
+    draw = plIdeaHtml;
+  } else if (kind === 'booking') {
+    list = order(of('booking')).sort(
+      (a, b) => Number(a.done) - Number(b.done) || (a.due || '9').localeCompare(b.due || '9'),
+    );
+    draw = plBookingHtml;
+  } else if (kind === 'todo') {
+    list = order(of('todo')).sort(
+      (a, b) => Number(a.done) - Number(b.done) || (a.due || '9').localeCompare(b.due || '9'),
+    );
+    draw = plTodoHtml;
+  } else if (kind === 'pack') {
+    list = of('pack');
+    draw = plPackHtml;
+  } else {
+    list = [...of('question'), ...of('note')].sort(
+      (a, b) => Number(a.done) - Number(b.done) || b.at.localeCompare(a.at),
+    );
+    draw = plNoteHtml;
+  }
+  return `<section class="pl-sec" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h2 id="pl-h-${kind}">${icon(ic)} ${label}</h2>${kind === 'booking' ? plCostsHtml(plan) : ''}${list.length ? list.map((it) => draw(plan, it)).join('') : `<p class="pl-meta">${plEmpty[kind]}</p>`}${plFormHtml(kind, plan)}</section>`;
+}
+function plSyncHtml(trip) {
+  const stuck = tsStuck(trip).filter((s) => s.op.k.startsWith('p:')),
+    waiting = (tsStore()?.outbox || []).filter(
+      (o) => o.trip === trip && o.k.startsWith('p:'),
+    ).length;
+  return (
+    `<p class="pl-sync" id="pl-sync">${waiting ? `${icon('clock')} ${waiting} ${waiting === 1 ? 'change' : 'changes'} saved on this phone, sent when there is signal` : `${icon('check')} Up to date${navigator.onLine ? '' : ' as of the last signal'}`}</p>` +
+    (stuck.length
+      ? `<section class="tg-stuck" role="alert"><h3>${stuck.length === 1 ? 'One change was not sent' : `${stuck.length} changes were not sent`}</h3><ul>${stuck
+          .map(
+            (s) =>
+              `<li><span><strong>${esc(PL_WHAT[s.op.k] || 'A change')}</strong>: ${esc(s.why)}</span><span class="tg-stuck-acts"><button class="btn small" data-action="pl-retry" data-id="${s.at}">Try again</button><button class="btn small ghost" data-action="pl-drop" data-id="${s.at}">Remove it</button></span></li>`,
+          )
+          .join('')}</ul></section>`
+      : '')
+  );
+}
+// What needs you on this plan, at the top: polls to answer, and what you took on that is due soon.
+function plNudgeHtml(plan) {
+  const me = plMe(),
+    polls = plan.items.filter(
+      (i) =>
+        i.kind === 'poll' && plOpen(i) && !plan.votes.some((v) => v.item === i.id && v.who === me),
+    ),
+    due = plan.items.filter(
+      (i) => i.owner === me && !i.done && i.due && tpDays(tlToday(), i.due) <= 7,
+    );
+  if (!polls.length && !due.length) return '';
+  return `<p class="pl-nudge">${icon('info')} <span>${[
+    polls.length
+      ? `${polls.length} ${polls.length === 1 ? 'poll waits' : 'polls wait'} for your answer`
+      : '',
+    due.length
+      ? `${esc(listNames(due.map((i) => `“${i.title}”`)))} ${due.length === 1 ? 'is' : 'are'} due soon`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('. ')}.</span></p>`;
+}
+// The plan's sections, for #/plan/<trip> and the plan page's "Together" tab.
+function plBodyHtml(trip) {
+  const plan = plView(trip);
+  if (!plan && tsStore()?.trips[trip]?.planGone)
+    return `<div class="pl-body-wrap" data-trip="${trip}"><p class="pl-meta">This trip’s plan is for the people travelling on it.</p></div>`;
+  if (!plan)
+    return `<div class="pl-body-wrap" data-trip="${trip}"><p class="pl-meta">${navigator.onLine ? 'Loading the group’s plan…' : 'The group’s plan comes in with the first signal.'}</p></div>`;
+  const t = plActive(plan);
+  return `<div class="pl-body-wrap" data-trip="${trip}"><p class="pl-who">${plFaces(
+    plan,
+    t.map((x) => x.id),
+  )}<small>Only the ${t.length === 1 ? 'traveller sees' : `${t.length} travellers see`} the plan.</small></p>${plSyncHtml(trip)}${plNudgeHtml(plan)}<nav class="pl-jump" aria-label="Parts of the plan">${Object.entries(
+    PL_KINDS,
+  )
+    .map(([k, [l]]) => `<a href="#pl-${k}" data-action="pl-jump" data-id="pl-${k}">${l}</a>`)
+    .join('')}</nav>${plRouteHtml(plan, trip)}${Object.keys(PL_KINDS)
+    .map((k) => plSectionHtml(plan, k))
+    .join('')}</div>`;
+}
+// #/plan/<trip>: the group's plan for a shared trip, for a phone whose own plan is another.
+function renderGroupPlan(trip) {
+  headerActive('trip');
+  if (!bkSignedIn()) return void (location.hash = '#/signin?next=trip');
+  if (!tsId(trip)) return renderTrip();
+  if (S.with === trip && S.trip.length) {
+    tripTab = 'together';
+    return void location.replace('#/trip');
+  }
+  const t = tpSharedById(trip),
+    known = plView(trip)?.trip;
+  if (known?.title)
+    Object.assign(t, { title: known.title, starts: known.starts, ends: known.ends });
+  tpRemember(t, 'plan');
+  PL = { trip, page: true };
+  $('#app').innerHTML =
+    `<div class="wrap trippage plpage">${tpBarHtml(t, 'plan')}<div class="pagehead"><div><h1>${esc(t.title)}</h1><p>${t.starts ? esc(tpRange(t.starts, t.ends)) : 'Planning together'}</p></div></div><div id="pl-body">${plBodyHtml(trip)}</div>${footer()}</div>`;
+  plWatch(trip);
+}
+// Draws the plan again in place, keeping open forms, replies and what is being typed.
+function plDraw() {
+  const box = $('#pl-body');
+  if (!box || !PL) return;
+  const open = $$('#pl-body details[open]').map((d) => plKey(d)),
+    typed = $$(
+      '#pl-body input:not([type=checkbox]):not([type=radio]), #pl-body textarea, #pl-body select',
+    )
+      .filter((e) => e.value && !e.dataset.pl)
+      .map((e) => [plKey(e), e.value]),
+    focus =
+      document.activeElement && box.contains(document.activeElement)
+        ? plKey(document.activeElement)
+        : '';
+  box.innerHTML = plBodyHtml(PL.trip);
+  // The page's own heading follows the trip's name and dates, which come with the plan.
+  const t = plView(PL.trip)?.trip;
+  if (PL.page && t?.title) {
+    $('.plpage .pagehead h1').textContent = t.title;
+    if (t.starts) $('.plpage .pagehead p').textContent = tpRange(t.starts, t.ends);
+  }
+  for (const k of open) plFind(k)?.setAttribute('open', '');
+  for (const [k, v] of typed) {
+    const e = plFind(k);
+    if (e) e.value = v;
+  }
+  if (focus) plFind(focus)?.focus({ preventScroll: true });
+}
+// Where an element sits in the plan, so it can be found again after the plan is drawn anew.
+function plKey(e) {
+  const holder = e.closest('[data-id], [data-kind], [data-item]');
+  return [
+    holder?.dataset.id || holder?.dataset.kind || holder?.dataset.item || '',
+    e.tagName,
+    e.name || e.id || '',
+    e.className.split(' ')[0],
+  ].join('|');
+}
+function plFind(key) {
+  const [id, tag, name, cls] = key.split('|');
+  return $$(`#pl-body ${tag.toLowerCase()}`).find(
+    (e) =>
+      plKey(e) === key || (!id && (e.name || e.id) === name && e.className.split(' ')[0] === cls),
+  );
+}
+function plChanged(trip) {
+  if (!PL || (trip && trip !== PL.trip) || $('.modal-backdrop')) return;
+  plDraw();
+}
+function plWatch(trip) {
+  clearInterval(plTick);
+  if (!plView(trip)) $('#pl-body') && ($('#pl-body').innerHTML = plBodyHtml(trip));
+  tsPush()
+    .then(() => plPull(trip))
+    .then(() => plChanged(trip))
+    .catch(() => {});
+  plTick = setInterval(() => {
+    if (!PL || PL.trip !== trip) return clearInterval(plTick);
+    if (document.visibilityState === 'visible' && navigator.onLine)
+      plPull(trip).then(
+        () => plChanged(trip),
+        () => {},
+      );
+  }, PL_EVERY);
+}
+function plLeave() {
+  PL = null;
+  clearInterval(plTick);
+}
+// The plan page's "Together" tab, for the plan of a shared trip.
+const plTabOn = () => Boolean(bkSignedIn() && tsId(S.with));
+function plTabHtml() {
+  PL = { trip: S.with };
+  setTimeout(() => PL?.trip === S.with && plWatch(S.with), 0);
+  return `<div id="pl-body">${plBodyHtml(S.with)}</div>`;
+}
+// A short line on the plan page: who is planning it with you, and a way to the group's plan.
+function plTripCardHtml() {
+  if (!plTabOn() || tripTab === 'together') return '';
+  const plan = plView(S.with),
+    others = plan ? plActive(plan).filter((t) => t.id !== plMe()) : [],
+    me = plMe(),
+    waiting = plan
+      ? plan.items.filter(
+          (i) =>
+            i.kind === 'poll' &&
+            plOpen(i) &&
+            !plan.votes.some((v) => v.item === i.id && v.who === me),
+        ).length
+      : 0;
+  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${waiting ? `${waiting} ${waiting === 1 ? 'poll waits' : 'polls wait'} for you · ` : ''}Ideas, polls, bookings, to-dos and packing</small></span>${icon('arrow')}</button>`;
+}
+
+// ---------------------------------------------------------------- taps
+function plTrip(el) {
+  return el.closest('.pl-body-wrap')?.dataset.trip || PL?.trip || '';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action^="pl-"]');
+  if (!b) return;
+  const a = b.dataset.action,
+    id = b.dataset.id,
+    trip = plTrip(b),
+    plan = trip && plView(trip);
+  if (a === 'pl-take') return plTakeRoute(id);
+  if (a === 'pl-jump') {
+    e.preventDefault();
+    return $('#' + id)?.scrollIntoView({ block: 'start' });
+  }
+  if (a === 'pl-retry' || a === 'pl-drop') {
+    (a === 'pl-retry' ? tsRetry : tsDrop)(Number(id));
+    return plChanged();
+  }
+  if (!plan) return;
+  const it = plan.items.find((i) => i.id === id);
+  if (a === 'pl-vote' && it) {
+    const mine = plan.votes.find((v) => v.item === id && v.who === plMe());
+    if (mine?.option === b.dataset.opt) return;
+    plQueue(trip, [{ k: 'p:vote', item: id, option: b.dataset.opt }]);
+  } else if (a === 'pl-go' && it) {
+    const mine = plan.votes.some((v) => v.item === id && v.who === plMe());
+    plQueue(trip, [{ k: mine ? 'p:unvote' : 'p:vote', item: id, option: '' }]);
+  } else if (a === 'pl-close' && it)
+    plQueue(trip, [
+      { k: 'p:edit', item: id, patch: { closes_at: new Date(Date.now() - 1000).toISOString() } },
+    ]);
+  else if (a === 'pl-decide' && it)
+    plQueue(trip, [{ k: 'p:edit', item: id, patch: { decided: b.dataset.opt } }]);
+  else if (a === 'pl-answered' && it)
+    plQueue(trip, [{ k: 'p:edit', item: id, patch: { done: !it.done } }]);
+  else if (a === 'pl-del' && it) {
+    plQueue(trip, [{ k: 'p:del', item: id }]);
+    toast(`“${it.title}” is off the plan.`);
+  } else if (a === 'pl-unreply') plQueue(trip, [{ k: 'p:unreply', reply: id }]);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target.closest?.('[data-pl]');
+  if (!el) return;
+  const trip = plTrip(el),
+    id = el.dataset.id;
+  if (!trip || !plView(trip)) return;
+  if (el.dataset.pl === 'done')
+    plQueue(trip, [{ k: 'p:edit', item: id, patch: { done: el.checked } }]);
+  else if (el.dataset.pl === 'tick')
+    plQueue(trip, [{ k: el.checked ? 'p:tick' : 'p:untick', item: id }]);
+  else if (el.dataset.pl === 'owner')
+    plQueue(trip, [{ k: 'p:edit', item: id, patch: { owner_id: tsId(el.value) || null } }]);
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  if (f.matches?.('.pl-form')) {
+    e.preventDefault();
+    plAdd(f, plTrip(f));
+  } else if (f.matches?.('.pl-replyform')) {
+    e.preventDefault();
+    const body = tlStr(new FormData(f).get('body') || '', 1000),
+      trip = plTrip(f);
+    if (!body || !trip) return;
+    f.reset();
+    plQueue(trip, [{ k: 'p:reply', row: { id: tsUuid(), item_id: f.dataset.item, body } }]);
+  }
+});

@@ -589,6 +589,14 @@ function tgNeedsHtml() {
       (c) =>
         `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/log?trip=${c.trip}${c.stop ? '&stop=' + c.stop : ''}">${icon('pencil')}<span><strong>${esc(c.by)} suggested a change</strong><small>To a stop you logged on ${esc(c.title)}</small></span></a><div class="soc-need-acts"><a class="btn small ghost" href="#/log?trip=${c.trip}${c.stop ? '&stop=' + c.stop : ''}">See it</a></div></article>`,
     ),
+    ...(n.polls || []).map(
+      (p) =>
+        `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/plan/${p.trip}">${icon('list')}<span><strong>${esc(p.question)}</strong><small>A poll on ${esc(p.title)} · ${esc(plLeft(p.closes))}</small></span></a><div class="soc-need-acts"><a class="btn small" href="#/plan/${p.trip}">Answer</a></div></article>`,
+    ),
+    ...(n.due || []).map(
+      (d) =>
+        `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/plan/${d.trip}">${icon(d.kind === 'booking' ? 'wallet' : 'check')}<span><strong>${esc(d.what)}</strong><small>${d.kind === 'booking' ? 'Book by' : 'Due'} ${esc(plShort(d.due))}${d.due < tlToday() ? ', overdue' : ''} · ${esc(d.title)}</small></span></a><div class="soc-need-acts"><a class="btn small ghost" href="#/plan/${d.trip}">See it</a></div></article>`,
+    ),
   ].join('');
 }
 function tgNeedsChanged() {

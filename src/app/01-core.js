@@ -262,6 +262,7 @@ function persist() {
     toast('Browser saving is unavailable. Export your trip to keep it.');
   }
   updateCounts();
+  plPhoneChanged();
 }
 let browseQuery = '',
   browseRegion = 'All',

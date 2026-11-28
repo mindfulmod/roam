@@ -207,12 +207,39 @@ function tsCleanNeeds(j) {
         stop: tsId(c.stop),
         by: who(c.by),
       })),
+    // The plan (plan.js): polls waiting for your answer, and what you took on that is due soon.
+    polls: arr(j?.polls)
+      .filter((p) => tsId(p?.id) && tsId(p.trip))
+      .map((p) => ({
+        id: p.id,
+        trip: p.trip,
+        title: tsText(p.title, 80),
+        question: tsText(p.question, 200),
+        closes: tsText(p.closes, 40),
+      })),
+    due: arr(j?.due)
+      .filter((p) => tsId(p?.id) && tsId(p.trip) && validDate(p.due))
+      .map((p) => ({
+        id: p.id,
+        trip: p.trip,
+        title: tsText(p.title, 80),
+        kind: p.kind === 'booking' ? 'booking' : p.kind === 'pack' ? 'pack' : 'todo',
+        what: tsText(p.what, 200),
+        due: p.due,
+      })),
   };
 }
 const tsNeeds = () => tsStore()?.needs || null;
 const tsNeedCount = () => {
   const n = tsNeeds();
-  return n ? n.invites.length + n.approvals.length + n.viewers.length + n.corrections.length : 0;
+  return n
+    ? n.invites.length +
+        n.approvals.length +
+        n.viewers.length +
+        n.corrections.length +
+        (n.polls?.length || 0) +
+        (n.due?.length || 0)
+    : 0;
 };
 
 // ---------------------------------------------------------------- getting news
@@ -320,6 +347,20 @@ function tsFold(box, op) {
     drop = (f) => {
       for (let i = box.length - 1; i >= 0; i--) if (open(box[i]) && f(box[i])) box.splice(i, 1);
     };
+  // The plan (plan.js): the last route sent stands, and so does your last answer to a poll.
+  if (op.k === 'p:route') drop((o) => o.k === 'p:route' && o.trip === op.trip);
+  else if (op.k === 'p:vote' || op.k === 'p:unvote')
+    drop(
+      (o) => (o.k === 'p:vote' || o.k === 'p:unvote') && o.trip === op.trip && o.item === op.item,
+    );
+  else if (op.k === 'p:del') {
+    const i = find('p:add', (o) => o.row.id === op.item);
+    if (i >= 0) {
+      box.splice(i, 1);
+      drop((o) => o.item === op.item || o.row?.item_id === op.item);
+      return;
+    }
+  }
   if (op.k === 'unstop') {
     const i = find('stop', (o) => o.row.id === op.stop);
     drop(
@@ -391,6 +432,7 @@ async function tsSync() {
   await tsPush();
   const trip = TL?.shared;
   if (trip && navigator.onLine) await tsPullLog(trip);
+  if (PL?.trip && navigator.onLine) await plPull(PL.trip);
   tsChanged(trip);
 }
 async function tsPush() {
@@ -470,6 +512,7 @@ async function tsSend(op, me) {
     );
   else if (op.k === 'back')
     r = await bkRemove('trip_stop_absences', `stop_id=eq.${op.stop}&account_id=eq.${me}`);
+  else if (op.k.startsWith('p:')) return plSend(op, me);
   else return { why: 'This change is from a newer version of the app.' };
   return tsOutcome(r, op);
 }
@@ -1125,6 +1168,7 @@ function tsSignedOut(id) {
 }
 // Something arrived or was sent: draw the open log again, unless a sheet is open over it.
 function tsChanged(trip) {
+  plChanged(trip);
   if (!TL?.shared || (trip && trip !== TL.shared) || TL.catch || $('.modal-backdrop')) return;
   const v = tsVisits(TL.shared);
   if (!v) return renderTripLog(TL.day);

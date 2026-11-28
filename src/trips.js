@@ -222,7 +222,7 @@ function tpShared(row, planned = tpPlanHome()?.shared === row.id) {
     starts: row.starts || dates.starts,
     ends: row.ends || dates.ends,
     days: stops.map((s) => s.day),
-    plan: planned ? '#/trip' : '',
+    plan: planned ? '#/trip' : '#/plan/' + row.id,
     log: '#/log?trip=' + row.id,
     story: '#/story/t-' + row.id,
   });
@@ -336,7 +336,7 @@ function renderMyTrips() {
 // Which main tab a page sits under: your own trip's log and story under Trip, a friend's story
 // under Feed. Used to slide the page the right way between tabs.
 function tpTabOf(parts) {
-  if (parts[0] === 'log' || parts[0] === 'my-trips') return 'trip';
+  if (parts[0] === 'log' || parts[0] === 'my-trips' || parts[0] === 'plan') return 'trip';
   if (parts[0] !== 'story') return parts[0];
   const id = parts[1] || '',
     st = STORIES[id];
