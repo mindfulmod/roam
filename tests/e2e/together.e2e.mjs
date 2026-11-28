@@ -120,6 +120,7 @@ const one = (query) => sql(query);
 test('Alex starts a shared trip from the plan; the log and photo move in; Sam joins and adds a photo', async () => {
   a = await phone(who.alex, '#/log');
   // Logged on this phone before there was a shared trip, with a photo.
+  await a.waitForSelector('[data-action="tl-here"]');
   await tap(a, '[data-action="tl-here"]');
   await a.setInputFiles('.lg-card .tl-addphoto input', [fx('kyoto-0930.jpg')]);
   await a.waitForFunction(() => document.querySelector('.lg-card img.tl-photo[src]'));
@@ -236,7 +237,8 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
 
 test('Sam logs the next place with no signal; it goes when the signal returns', async () => {
   await b.context().setOffline(true);
-  await tap(b, '[data-action="tl-else"]');
+  await b.waitForSelector('.lg-card [data-action="tl-else"]');
+  await tap(b, '.lg-card [data-action="tl-else"]');
   await b.fill('.tl-search', 'Fushimi');
   await b.waitForSelector('[data-action="tl-choose"][data-id="kyoto-fushimi"]');
   await tap(b, '[data-action="tl-choose"][data-id="kyoto-fushimi"]');
