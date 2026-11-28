@@ -68,9 +68,7 @@ last answer with the changes still in the queue laid on top, so your own taps ne
 
 ## What is not built yet
 
-- **Viewers.** The database already has them (who may see the story, and every traveller says yes
-  to each one), but the app has no screen to add one yet, so a shared trip's story is for its
-  travellers only. That is the next step, with the story review's decisions.
+- **Viewers** are built: see [viewers.md](viewers.md).
 - **Live updates.** Phones ask for news every half minute while the log is open, rather than
   being told. Enough for four friends; worth revisiting if trips get bigger.
 
