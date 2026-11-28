@@ -170,6 +170,8 @@ function renderTripLog(day, params = null) {
   TL = {
     log: shared ? { v: 1, stops: [] } : tlRead(),
     day: validDate(day) ? day : tlToday(),
+    // The day in the address, kept for drawing the page again (TL.day falls back to today).
+    asked: validDate(day) ? day : '',
     pos: tlLastPos,
     shared,
   };
@@ -256,7 +258,12 @@ function tlShow() {
   $('#tl-panel').innerHTML = TL.catch
     ? tlCatchHtml()
     : (TL.shared ? tgStuckHtml() : '') +
-      (TL.day === today ? tlNowHtml() : '') +
+      // On a shared trip, whether your changes reached the others matters on any day.
+      (TL.day === today
+        ? tlNowHtml()
+        : TL.shared
+          ? `<p class="tl-saved tl-saved-day" id="tl-sync">${tgSavedHtml()}</p>`
+          : '') +
       tlListHtml(TL.day) +
       tlStoryDoor() +
       tlCatchDoor();
@@ -276,7 +283,7 @@ function tlNowHtml() {
       since = `Since ${open.in}${open.area ? ' · ' + esc(open.area) : ''}`;
     return (
       clock +
-      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Suggest a change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
+      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Note or change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
     );
   }
   const g = tlSuggest(),
@@ -312,7 +319,7 @@ function tlListHtml(date) {
           ? `${s.in} to ${s.est ? 'about ' : ''}${s.out} · ${lgSpan(s.in, s.out)}`
           : `${s.in}, ${s.away ? 'still going' : 'here now'}`;
         return TL.shared
-          ? `<li style="--day:${color}" id="tl-stop-${s.uid}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}${s.place ? '' : ' · ' + esc(s.area)}</span>${tgStopMeta(s)}${tgStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">${tgCanEdit(s) ? 'Fix' : 'Suggest'}</button></li>`
+          ? `<li style="--day:${color}" id="tl-stop-${s.uid}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}</span>${tgStopMeta(s)}${tgStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">${tgCanEdit(s) ? 'Fix' : 'Suggest'}</button></li>`
           : `<li style="--day:${color}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}${s.place ? '' : ' · added by you'}</span>${s.note ? `<p>${esc(s.note)}</p>` : ''}${tlStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">Fix</button></li>`;
       })
       .join(

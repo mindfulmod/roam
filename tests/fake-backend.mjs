@@ -15,7 +15,8 @@ const CORS = {
   'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
 };
 
-export function fakeBackend({ founder = 'am@example.test' } = {}) {
+// `at` is the server's clock (milliseconds), for tests whose phones run on a trip's dates.
+export function fakeBackend({ founder = 'am@example.test', at = () => Date.now() } = {}) {
   const users = new Map(), // email -> { id, email }
     profiles = new Map(), // id -> row
     priv = new Map(), // id -> { travel_style, delete_after, age_band }
@@ -39,8 +40,9 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
     fixes = new Map(), // suggested corrections: id -> row
     absences = [], // { trip_id, stop_id, account_id }
     files = new Map(), // 'trip/photo.jpg' in the trip-photos bucket -> { body, type, owner }
-    offline = { on: false }; // while on, every call fails as if there were no signal
-  const now = () => new Date().toISOString();
+    offline = { on: false }, // while on, every call fails as if there were no signal
+    lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
+  const now = () => new Date(at()).toISOString();
   const byId = (id) => [...users.values()].find((u) => u.id === id);
   const isMember = (id) => profiles.has(id);
   const leaving = (id) => Boolean(priv.get(id)?.delete_after);
@@ -912,12 +914,18 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
       body = req.postData() ? JSON.parse(req.postData()) : null;
     } catch {}
     calls.push({ method, path: url.pathname + url.search, body });
+    // A lost answer: the request is carried out, then the signal drops before the reply.
+    const lost =
+      lose.n > 0 && method === (lose.method || method) && url.pathname.startsWith(lose.path || '/');
+    if (lost) lose.n--;
     const send = (status, data) =>
-      route.fulfill({
-        status,
-        headers: { ...CORS, 'content-type': 'application/json' },
-        body: data === null || status === 204 ? '' : JSON.stringify(data),
-      });
+      lost
+        ? route.abort('connectionreset')
+        : route.fulfill({
+            status,
+            headers: { ...CORS, 'content-type': 'application/json' },
+            body: data === null || status === 204 ? '' : JSON.stringify(data),
+          });
     if (req.headers().apikey !== FAKE_KEY) return send(401, { message: 'No API key found' });
     const p = url.pathname;
     if (p === '/auth/v1/otp') {
@@ -1008,6 +1016,7 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
     absences,
     files,
     offline,
+    lose,
     // A trip made directly, with these members already travelling on it. Returns its id.
     trip(title, starts, ends, ids) {
       const id = makeTrip(title, starts, ends, ids[0]);

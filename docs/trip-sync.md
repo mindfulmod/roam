@@ -3,7 +3,8 @@
 How the phones of everyone on a trip keep one shared log: stops, times, notes and highlight
 photos, with no signal for hours at a time. The database half is in
 `supabase/migrations/20261128000200_trip_log_sync.sql` (rules and tests: [data-model.md](data-model.md));
-the app half is in `src/tlsync.js`.
+the app half is `src/tlsync.js` (the phone's copy, the send queue, turning taps into rows) and
+`src/tlgroup.js` (the screens: which log, who is on the trip, suggestions, hidden photos).
 
 Accounts have to be switched on first ([accounts-setup.md](accounts-setup.md)). Until then, and
 for anyone signed out, logging works exactly as before: on this phone only.
@@ -16,6 +17,10 @@ for anyone signed out, logging works exactly as before: on this phone only.
 | **Anyone on the trip can say "we've left"** for a stop that is still open, and the first time sent stands | The person who tapped "I'm here" may have run for the train; the group should not wait on them. A later tap never moves a time someone already set |
 | **One tap logs the group.** A stop counts everyone on the trip as there, unless they say "I wasn't there" or logged somewhere else at the same time | The tap that logs a teammate is the point of logging together. Saying "not me" is one tap, and only travellers ever see it |
 | **Two taps at the same place are one visit.** Alex and Sam both tapping Fushimi Inari within the same hour shows one stop with both names | Nobody should have to tidy up after a friend. The database keeps both rows, each with its owner, so either can still change their own |
+| **A stop ends when the next one begins.** "We've left" is optional: the leaving time is when someone who was there logs the next place. A stop still open on a later day gets an hour, marked as worked out | Nobody remembers to tap "we've left". The next tap is the best clock there is, and a guess is shown as a guess |
+| **Your note on a friend's stop is yours.** It is kept as your own row at the same place and time, and shown under the stop with your name | A note is what you thought, not a fact to correct, so it needs nobody's yes, and nobody can overwrite it |
+| **Inviting a friend counts as your yes.** Everyone else on the trip says yes before they can join | AM's rule: everyone on the trip agrees to a new traveller. The person inviting already does |
+| **Starting a shared trip brings this phone's log along** (a tick box, on by default), photos included | Logging often starts before anyone thinks to share it |
 | **Times are the clock at the place.** 09:30 in Kyoto is stored as 09:30 | The story is told in local time, and a friend reading it later from Toronto should see the same 09:30 |
 | **Removing a stop keeps the photos on it.** They stay on the trip, with no stop | Tidying the log must never delete a friend's photos |
 | **A stop whose logger left belongs to the group.** Anyone on the trip can then change it | Otherwise it could never be fixed |
@@ -61,8 +66,23 @@ last answer with the changes still in the queue laid on top, so your own taps ne
 - Any traveller can hide a photo from viewers; travellers still see it, marked as hidden. Only
   the person who hid it can show it again. Deleting a photo is for the person who added it.
 
+## What is not built yet
+
+- **Viewers.** The database already has them (who may see the story, and every traveller says yes
+  to each one), but the app has no screen to add one yet, so a shared trip's story is for its
+  travellers only. That is the next step, with the story review's decisions.
+- **Live updates.** Phones ask for news every half minute while the log is open, rather than
+  being told. Enough for four friends; worth revisiting if trips get bigger.
+
 ## Testing
 
 - `supabase/tests/95_trip_log.sql`: the rules, on plain Postgres and on a real local Supabase.
 - `tests/e2e/triplog.e2e.mjs`: two people logging through the same calls the phones make, on a
   real local Supabase, with photo files, a viewer, hiding, leaving and the sweep.
+- `tests/together.test.mjs` (part of `npm test`): the screens, with two phones on the stand-in
+  backend: starting a trip from the plan, joining, one visit from two taps, no signal, a lost
+  answer sent again without doubling, suggestions, "I wasn't there", hiding a photo, catching up
+  from photos, the shared story, a refused change, signing out with changes waiting, and leaving.
+- `tests/e2e/together.e2e.mjs`: two phones in a browser on a real local Supabase, so the app's
+  own requests meet the real rules: the trip from the plan, joining, photos both ways, hiding, a
+  suggestion taken, and a stop logged with no signal.

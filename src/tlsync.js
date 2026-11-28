@@ -467,8 +467,11 @@ function tsOutcome(r, op) {
   if (r.ok) return { ok: true };
   if (!r.status || r.status >= 500 || r.status === 429 || r.status === 408 || r.status === 401)
     return 'later';
-  // A stop that went while a change to it waited has nothing left to change.
+  // A stop or photo that went while a change to it waited has nothing left to change.
   if (r.data?.code === '23503' && ['edit', 'fix', 'away'].includes(op.k)) return { ok: true };
+  if (r.status === 403 && ['close', 'hide'].includes(op.k)) return { ok: true };
+  if (r.status === 403 && op.k === 'fix')
+    return { why: 'The stop was removed, or changed hands, before your suggestion arrived.' };
   return { why: bkProblem(r) };
 }
 async function tsSendPhoto(op, me) {

@@ -23,11 +23,31 @@ function tgPickLog(params) {
 }
 const tgName = (log, id) =>
   id === tsMe() ? 'you' : log.travellers.find((t) => t.id === id)?.name || 'someone who left';
+// Each traveller's colour on this trip. Six colours picked from the account id would clash on
+// most trips of four, so a clash moves the later id (in id order, the same on every phone) to
+// the next colour nobody on the trip has.
+const tgColors = new WeakMap();
+function tgColor(log, id) {
+  let map = tgColors.get(log);
+  if (!map) {
+    map = new Map();
+    const taken = new Set();
+    for (const t of [...log.travellers].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+      let c = acctColor(t.id);
+      for (let i = ACCT_COLORS.indexOf(c), n = 0; taken.has(c) && n < ACCT_COLORS.length; n++)
+        c = ACCT_COLORS[(i + n + 1) % ACCT_COLORS.length];
+      taken.add(c);
+      map.set(t.id, c);
+    }
+    tgColors.set(log, map);
+  }
+  return map.get(id) || acctColor(id);
+}
 // A small face: the person's initial in their colour, or the group's for someone who left.
 const tgFace = (log, id) => {
   const t = id && log.travellers.find((x) => x.id === id);
   return stAvatar(
-    t ? { name: t.name, color: acctColor(id) } : { ...TG_GROUP, name: 'Someone who left' },
+    t ? { name: t.name, color: tgColor(log, id) } : { ...TG_GROUP, name: 'Someone who left' },
     'tiny',
   );
 };
@@ -53,7 +73,10 @@ function tgBarHtml() {
           `<button class="chip ${pick === t.id ? 'active' : ''}" data-action="tg-log" data-id="${t.id}" aria-pressed="${pick === t.id}">${icon('friends')}<span>${esc(t.title)}</span></button>`,
       )
       .join('') +
-    `<button class="chip tg-new" data-action="tg-start">${icon('plus')}<span>Log with friends</span></button>`;
+    // Short once a shared trip is in the row, so three chips fit across a phone.
+    (trips.length
+      ? `<button class="chip tg-new" data-action="tg-start" aria-label="Start another trip with friends">${icon('plus')}<span>New trip</span></button>`
+      : `<button class="chip tg-new" data-action="tg-start">${icon('plus')}<span>Log with friends</span></button>`);
   const invites = (needs?.invites || [])
     .map(
       (i) =>
@@ -68,9 +91,14 @@ function tgPeopleHtml() {
   if (!v) return '';
   const log = v.log,
     on = log.travellers.filter((t) => t.status === 'active'),
-    asks = (tsNeeds()?.approvals || []).filter((a) => a.trip === TL.shared);
+    asked = log.travellers.filter((t) => t.status === 'invited'),
+    asks = (tsNeeds()?.approvals || []).filter((a) => a.trip === TL.shared),
+    who = on.length < 2 ? 'Only you so far' : tgNames(on.map((t) => tgName(log, t.id))),
+    waiting = asked.length
+      ? ` · ${listNames(asked.map((t) => t.name))} ${asked.length === 1 ? 'is' : 'are'} invited`
+      : '';
   return (
-    `<div class="tg-people"><span class="tg-faces">${on.map((t) => stAvatar({ ...t, color: acctColor(t.id) }, 'tiny')).join('')}</span><span>${on.length < 2 ? 'Only you so far' : esc(tgNames(on.map((t) => tgName(log, t.id))))}</span><button class="inline-link" data-action="tg-people">${on.length < 2 ? 'Invite friends' : 'Who’s on it'}</button></div>` +
+    `<div class="tg-people"><span class="tg-faces">${on.map((t) => stAvatar({ ...t, color: tgColor(log, t.id) }, 'tiny')).join('')}</span><span>${esc(who + waiting)}</span><button class="inline-link" data-action="tg-people">${on.length < 2 && !asked.length ? 'Invite friends' : 'Who’s on it'}</button></div>` +
     asks
       .map(
         (a) =>
@@ -298,7 +326,7 @@ async function tgPeople() {
     `<ul class="tg-who">${log.travellers
       .map(
         (t) =>
-          `<li>${stAvatar({ ...t, color: acctColor(t.id) })}<span><strong>${esc(t.name)}${t.id === tsMe() ? ' (you)' : ''}</strong><small>${t.status === 'active' ? 'Travelling' : 'Invited, not joined yet'}</small></span>${asks.some((x) => x.id === t.id) ? `<button class="btn small" data-action="tg-yes" data-id="${t.id}">Say yes</button>` : ''}</li>`,
+          `<li>${stAvatar({ ...t, color: tgColor(log, t.id) })}<span><strong>${esc(t.name)}${t.id === tsMe() ? ' (you)' : ''}</strong><small>${t.status === 'active' ? 'Travelling' : 'Invited, not joined yet'}</small></span>${asks.some((x) => x.id === t.id) ? `<button class="btn small" data-action="tg-yes" data-id="${t.id}">Say yes</button>` : ''}</li>`,
       )
       .join('')}</ul>` +
     `<h3>Invite a friend to travel</h3>${
@@ -417,7 +445,7 @@ async function tgStoryBuild(trip) {
       .map((t) => ({
         id: t.id,
         name: t.id === me ? `${t.name} (you)` : t.name,
-        color: acctColor(t.id),
+        color: tgColor(log, t.id),
       })),
     who = (id) => (people.some((t) => t.id === id) ? id : TG_GROUP.id),
     shots = v.visits.flatMap((s) => s.photos);
@@ -559,6 +587,10 @@ function tgWake(trip) {
         tsTidyFiles();
       }
       if (!TL || TL.shared !== trip) return;
+      // The first time on this phone, the list of trips arrives after the page is drawn. A trip
+      // happening today then opens by itself, as it does on every later visit.
+      if (!trip && !TL.catch && !$('.modal-backdrop') && tgPickLog(null))
+        return renderTripLog(TL.asked, null);
       tgNeedsChanged();
       if (trip) tsChanged(trip);
     },
