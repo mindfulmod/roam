@@ -1175,6 +1175,32 @@ test('on a wide screen, Play walks every stop and ends at the end, with the whol
   await page.context().close();
 });
 
+test('a shared plan link added to your plan keeps its trip with friends, and one that replaces it does not', async () => {
+  const tie = '11111111-2222-4333-8444-555555555555';
+  const page = await openApp(browser, origin, {
+    state: { trip: ['kyoto'], startDate: '2027-07-10', with: tie, saved: [] },
+    hash: '#/',
+  });
+  const link = Buffer.from(
+    JSON.stringify({ v: 1, t: ['istanbul'], d: { istanbul: 3 }, s: [] }),
+  ).toString('base64url');
+  for (const [mode, trip, w] of [
+    ['add', ['kyoto', 'istanbul'], tie],
+    ['replace', ['istanbul'], ''],
+  ]) {
+    await go(page, '#/t/j' + link);
+    await page.waitForSelector('[data-action="shared-take"]');
+    await page.$eval('[data-action="shared-take"]', (el) => el.click());
+    await page.waitForSelector(`.modalcontent [data-mode="${mode}"]`);
+    await page.$eval(`.modalcontent [data-mode="${mode}"]`, (el) => el.click());
+    await page.waitForFunction(() => location.hash === '#/trip');
+    const s = await page.evaluate(() => JSON.parse(localStorage.getItem('roam-atlas-v1')));
+    assert.deepEqual([s.trip, s.with], [trip, w], mode);
+  }
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('plan something like this: a friend’s story becomes your plan, replaced or added, with undo', async () => {
   const plan = { trip: ['kyoto'], startDate: '2027-07-10', saved: [] };
   const page = await openApp(browser, origin, { state: plan, hash: '#/story/istanbul-sample' });
