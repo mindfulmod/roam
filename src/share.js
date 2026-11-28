@@ -202,6 +202,8 @@ function takeSharedTrip(mode) {
     S.startDate = st.startDate;
     S.pace = st.pace;
     S.people = st.people;
+    // Someone else's plan is a different trip from the one with friends yours was for.
+    S.with = '';
   }
   persist();
   closeModal();

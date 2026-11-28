@@ -1408,3 +1408,113 @@ body.st-noscroll {
     animation-timing-function: linear;
   }
 }
+
+/* ------------------------------------------------------------------
+   Trips of every shape: one place, one day, one traveller, many weeks
+   ------------------------------------------------------------------ */
+/* The cover's words never push it wider than the screen, however many cities the trip had. */
+.story-hero .shared-hero-copy {
+  min-width: 0;
+}
+.story-hero h1 {
+  overflow-wrap: anywhere;
+}
+.st-ribbon span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 760px) {
+  .st-ribbon span {
+    font-size: 12px;
+  }
+}
+/* A city label that would cover another one at this zoom waits for a closer look. */
+.leaflet-tooltip.st-tip-hid {
+  visibility: hidden;
+}
+a.st-act {
+  text-decoration: none;
+}
+/* One day has nothing to switch between, so on a wide screen the row of days goes. */
+@media (min-width: 901px) {
+  .story-days.one {
+    display: none;
+  }
+}
+.st-after.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-panel h2 + h3 {
+  margin-top: 0;
+}
+.st-stamp .city.long {
+  font-size: 12px;
+}
+.st-tap-list .st-tap-more {
+  padding-left: 37px;
+  color: #ffffffb3;
+}
+/* A long note shows its first lines here; the whole of it is a tap away, under Details. */
+.st-tap-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+/* The end of the story, after its last day. */
+.st-end {
+  margin: 30px 0 8px;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+  scroll-margin-top: 104px;
+}
+.st-end .eyebrow {
+  color: var(--teal);
+}
+.st-end h3 {
+  margin: 6px 0 4px;
+  font-size: 26px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.st-end p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.st-end .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .st-end {
+    scroll-margin-top: calc(30svh + 170px);
+  }
+}
+/* Reaching the end draws the route in again, a day at a time. */
+.st-trace {
+  stroke-dasharray: 100;
+  animation: st-trace 0.55s ease-out both;
+  animation-delay: calc(var(--k, 0) * 0.14s + 0.35s);
+}
+@keyframes st-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-trace {
+    animation: none;
+  }
+}

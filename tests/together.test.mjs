@@ -180,6 +180,16 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
     'On the road · day 3',
     'Story · May 2027',
   ]);
+  // Until Sam joins, Alex travels alone: the story does not say who logged each stop or took
+  // each photo, and speaks of one map and one passport.
+  await a.evaluate((t) => (location.hash = `#/story/t-${t}`), trip);
+  await a.waitForSelector('#story-timeline .st-photo img');
+  assert.doesNotMatch(await a.innerText('#story-timeline'), /logged by/i);
+  assert.equal(await a.locator('#story-timeline .st-cap').count(), 0, 'a wordless photo has words');
+  assert.match(await a.innerText('.st-after'), /on your map, and your passport has 1 new stamp\./);
+  await tap(a, '.st-lock');
+  await has(a, '.modalcontent', /Only you, the one traveller on it so far/);
+  await tap(a, '.modalcontent [data-action="close-modal"]');
   await a.evaluate((t) => (location.hash = `#/log?trip=${t}`), trip);
   await a.waitForSelector('#tg-bar .tg-logs');
 
@@ -437,6 +447,19 @@ test('catching up from photos on a shared trip: photos join a friend’s stop, t
     `#/story/t-${trip}`,
     'the trip is not at its story',
   );
+  // The page follows the list of trips whenever it comes, also once the plan is drawn: drawn
+  // before the phone knew of the trip, the plan stands alone, then joins the trip.
+  await c.evaluate(() => {
+    tsEdit((d) => (d.list = []));
+    route();
+  });
+  await has(c, '.tp-next', /These dates have passed/);
+  await c.evaluate(() => {
+    tpPullAt = 0;
+    tpPull();
+  });
+  await has(c, '.tp-next', /This trip is over/);
+  assert.equal(await c.getAttribute('.tp-bar a:has(.tp-now)', 'href'), `#/story/t-${trip}`);
   await done(a, b, c);
 });
 
