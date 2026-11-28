@@ -56,7 +56,9 @@ const stFromLog = (st) => Boolean(st.local || st.shared);
 // The people on the trip (a shared trip also lists "the group", for stops by someone who left).
 const stPeople = (st) => st.travellers.filter((t) => !t.ghost);
 // Friends outside the trip, for ripples.
-const stPerson = (id) => DATA.social?.people?.[id] || { name: id, color: '#627572' };
+// A shared story names the friends its places reached (viewers.js); the sample names its own.
+const stPerson = (id) =>
+  storyNow?.st.people?.[id] || DATA.social?.people?.[id] || { name: id, color: '#627572' };
 // A trip with one traveller: nobody else logged a stop or took a photo, so the story does not
 // keep saying who did. Stops left by someone who has since gone ("the group") still say so.
 const stSolo = (st) => stPeople(st).length < 2;
@@ -104,7 +106,10 @@ function storyModel(id) {
           .map((x) => ({ ...x, by: who[x.by] })),
         ripples: (st.ripples || []).filter((r) => r.place && r.place === s.place),
         loves: s.loves || 0,
-        comments: s.comments || [],
+        comments: s.talk || s.comments || [],
+        // A shared trip's stop: the rows it was logged as, and who loved it (viewers.js).
+        sids: s.sids || [],
+        lovers: s.lovers || [],
       };
       stops.push(stop);
       day.rows.push(stop);
@@ -150,6 +155,7 @@ function stLinks(s) {
   return `<span class="st-brands">${link(maps, 'maps', 'Google Maps')}${ta ? link(ta, 'tripadvisor', 'Tripadvisor') : ''}</span>`;
 }
 const stLoveBtn = (s) => {
+  if (storyNow.st.shared) return vwLoveBtn(s);
   const mine = stLoves().has(storyNow.id + ':' + s.i);
   return `<button class="st-act ${mine ? 'on' : ''}" data-action="story-love" data-i="${s.i}" aria-pressed="${mine}" aria-label="Love this stop">${icon('heart')}<span>${s.loves + (mine ? 1 : 0)}</span></button>`;
 };
@@ -231,12 +237,10 @@ function stStopHtml(s, max) {
     s.photos.length
       ? `<div class="st-photos n${s.photos.length}">${s.photos.map((x, k) => (stEditing ? edPhotoHtml(s, x, k) : `<button class="st-photo${x.hidden ? ' hid' : ''}" data-action="story-stop" data-i="${s.i}" data-k="${k}" aria-label="${esc(x.caption ? `Open photo: ${x.caption}` : 'Open photo')}">${photoTag(x.id)}${stCap(x)}</button>`)).join('')}</div>`
       : ''
-  }${stRipLines(s)}${
-    stEditing
-      ? edStopTools(s)
-      : `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`
-  }</div></article>`;
+  }${stRipLines(s)}${stEditing ? edStopTools(s) : stActsHtml(s)}</div></article>`;
 }
+const stActsHtml = (s) =>
+  `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`;
 
 function stDayHtml(day, max) {
   let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.i + 1} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'} · ${stDur(day.mins)} ${day.places === 1 ? 'there' : 'at places'}</p></header>`;
@@ -314,12 +318,10 @@ function stFactsHtml(m) {
     lock = st.local
       ? 'Only you can see this'
       : st.shared
-        ? seen < 2
-          ? 'Only you can see this so far'
-          : `Only the ${seen} travellers can see this`
+        ? vwLockText(st)
         : `Only ${seen} people can see this`;
   const km = Math.round(m.km / 10) * 10;
-  return `<div class="st-facts">${stCount(days.length, 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) ? `<a class="btn small ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix it in the log</a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit the story</a>` : ''}</div>`;
+  return `<div class="st-facts">${stCount(days.length, 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix it in the log</a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit the story</a>` : ''}</div>`;
 }
 
 // The trip in numbers, for its end. A number never wraps away from its word.
@@ -944,9 +946,9 @@ function storyStop(i, k = 0, to = '') {
     talk
       ? `<section class="st-sheet-talk" id="st-sheet-talk"><h3>${s.comments.length ? stCommentWord(s.comments.length) : 'No comments yet'}</h3>${
           s.comments.length
-            ? `<ul>${s.comments.map((c) => `<li><span class="st-avatar tiny" style="--who:var(--muted)" aria-hidden="true">${esc(c.by[0])}</span><div><strong>${esc(c.by)}</strong><p>${esc(c.text)}</p></div></li>`).join('')}</ul>`
+            ? `<ul>${s.comments.map((c) => `<li>${c.who ? acctAvatar({ id: c.who, name: c.real || c.by }, 'tiny') : `<span class="st-avatar tiny" style="--who:var(--muted)" aria-hidden="true">${esc(c.by[0])}</span>`}<div><strong>${esc(c.by)}</strong><p>${esc(c.text)}</p></div>${c.del ? `<button class="btn text small vw-unsay" data-action="vw-unsay" data-id="${esc(c.id)}" data-trip="${esc(m.st.trip)}" aria-label="Remove this comment">Remove</button>` : ''}</li>`).join('')}</ul>`
             : ''
-        }<p class="filter-note">${m.st.sample ? 'This is a sample, so you cannot add a comment yet. Commenting opens with accounts.' : ''}</p></section>`
+        }${m.st.shared ? vwSayHtml(s) : `<p class="filter-note">${m.st.sample ? 'This is a sample, so you cannot add a comment yet. Commenting opens with accounts.' : ''}</p>`}</section>`
       : ''
   }</div></div><footer class="st-sheet-foot st-acts">${stLoveBtn(s)}${stWantBtn(s)}${talk ? `<button class="st-act st-talk" data-action="story-stop" data-i="${i}" data-k="${k}" data-to="comments" aria-label="${s.comments.length ? stCommentWord(s.comments.length) : 'Comment'}">${icon('chat')}<span>${s.comments.length || 'Comment'}</span></button>` : ''}</footer></div>`;
   const row = $('#st-sheet-photos');
@@ -1047,20 +1049,14 @@ function storyAudience() {
       `<div class="modalcontent"><h2 id="modal-heading">Only you can see this</h2><p class="lead">This story is built from your log, which is saved on this phone and nowhere else.</p><ul class="st-rules"><li>Nobody else can open it, and there is no link to it.</li><li>When accounts arrive, you and your travel group decide together who sees your trip, and it starts visible to the travellers only.</li><li>Clearing this browser's data clears the log and its photos.</li></ul><div class="actions"><button class="btn" data-action="close-modal">Got it</button></div></div>`,
       'Who can see this trip',
     );
-  const names = stPeople(st)
-    .map((t) => esc(t.name))
-    .join(', ');
-  if (st.shared)
-    return showModal(
-      `<div class="modalcontent"><h2 id="modal-heading">Who can see this trip</h2><p class="lead">${stSolo(st) ? 'Only you, the one traveller on it so far.' : 'Only the people travelling on it.'} There is no link to it, and nobody else can open it.</p><ul class="st-rules"><li><strong>Travellers:</strong> ${names}.</li><li>Each new traveller is approved by everyone already on the trip.</li><li>Showing it to friends who did not travel comes in a later step. Then every traveller approves each viewer, and any one of you can close it again at once.</li><li>Any traveller can hide a photo from viewers. Travellers still see it.</li><li>Leaving the trip deletes your photos and notes on it.</li></ul><div class="actions"><button class="btn" data-action="close-modal">Got it</button></div></div>`,
-      'Who can see this trip',
-    );
+  if (st.shared) return stMine(st) ? vwShareSheet(st.trip) : vwViewerSheet(st);
   showModal(
     `<div class="modalcontent"><h2 id="modal-heading">Who can see this trip</h2><p class="lead">The travellers decide together, and nobody else can open it.</p><ul class="st-rules"><li><strong>Travellers:</strong> ${st.travellers.map((t) => esc(t.name)).join(', ')}.</li><li><strong>Invited viewers:</strong> ${st.viewers.map(esc).join(', ')}. Each one was approved by every traveller.</li><li>A trip starts visible to its travellers only.</li><li>Opening it up needs a yes from everyone. Any one traveller can close it again at once.</li><li>Any traveller can hide a photo from viewers.</li><li>There are no public links.</li></ul><p class="filter-note">In this sample the people are made up. The rules are the ones Tandem Roads will use.</p><div class="actions"><button class="btn" data-action="close-modal">Got it</button></div></div>`,
     'Who can see this trip',
   );
 }
 function storyLove(i, b) {
+  if (storyNow.st.shared) return vwLove(i);
   const set = stLoves(),
     key = storyNow.id + ':' + i;
   set.has(key) ? set.delete(key) : set.add(key);
@@ -1078,8 +1074,11 @@ function storyWant(id) {
   toggleSave(id, true);
   const on = saved(id),
     st = storyNow.st;
+  if (st.shared) vwSave(id, on);
   if (on) {
-    const others = st.travellers.filter((t) => t.id !== stMe()).map((t) => t.name);
+    const others = stPeople(st)
+      .filter((t) => t.id !== (st.me || stMe()))
+      .map((t) => t.name);
     toast(
       stMine(st)
         ? 'On your list.'
@@ -1130,7 +1129,10 @@ let stLastTap = 0,
 function stDoubleLove(b) {
   const i = storyNow.sheet;
   if (i == null) return;
-  if (!stLoves().has(storyNow.id + ':' + i)) storyLove(i);
+  const loved = storyNow.st.shared
+    ? storyNow.stops[i].lovers.some((l) => l.who === tsMe())
+    : stLoves().has(storyNow.id + ':' + i);
+  if (!loved) storyLove(i);
   b.querySelector('.st-pop')?.remove();
   b.insertAdjacentHTML(
     'beforeend',

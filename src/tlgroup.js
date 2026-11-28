@@ -339,6 +339,7 @@ async function tgPeople() {
         ? `<ul class="tg-who">${friends.map((p) => `<li>${acctAvatar(p)}<span><strong>${esc(p.name)}</strong></span><button class="btn small ghost" data-action="tg-invite" data-id="${p.id}">Invite</button></li>`).join('')}</ul>`
         : `<p class="muted">${a?.people?.some((p) => p.relation === 'friend') ? 'All your friends are on this trip already.' : 'Only friends can be invited. Send someone an invite link first: when they join Tandem Roads, you are friends.'}</p>`
     }<p class="filter-note">Everyone on the trip says yes before someone new joins. Only the travellers see the log.</p>` +
+    `<button class="lg-try vw-door" data-action="vw-share" data-trip="${trip}">${icon('eye')}<span><strong>Who else can see the story</strong><small>Friends who did not travel, once every one of you says yes.</small></span>${icon('arrow')}</button>` +
     `<div class="actions"><button class="btn" data-action="close-modal">Done</button><button class="btn text tl-remove" data-action="tg-leave">Leave this trip</button></div>`;
   $('.modal-backdrop .modalcontent').innerHTML =
     `<h2 id="modal-heading">Who’s on “${esc(log.trip.title)}”</h2>` + body;
@@ -485,6 +486,7 @@ async function tgStoryBuild(trip) {
     const out = s.out || tlT(Math.max(stMins(s.in) + 5, s.date === tlToday() ? stMins(now) : 0));
     (byDate[s.date] ||= []).push({
       uid: s.uid,
+      sids: s.rows.map((r) => r.id),
       ...(s.place
         ? { place: s.place }
         : { name: s.name, area: s.area, lat: s.lat, lon: s.lon, osm: s.osm, local: s.local }),
@@ -504,7 +506,7 @@ async function tgStoryBuild(trip) {
       list.length < 4
         ? listNames(list)
         : `${list.slice(0, 2).join(', ')} and ${list.length - 2} more`;
-  return (STORIES['t-' + trip] = {
+  return (STORIES['t-' + trip] = vwDress({
     shared: true,
     trip,
     me,
@@ -522,18 +524,23 @@ async function tgStoryBuild(trip) {
       title: names(byDate[d].map((s) => (s.place ? P[s.place].name : s.name))),
       stops: byDate[d],
     })),
-  });
+  }));
 }
 function renderTripStory(trip) {
   headerActive('trip');
   $('#app').innerHTML = loadingPage();
   const at = location.hash;
-  if (!bkSignedIn()) return void (location.hash = '#/signin?next=log');
+  if (!bkSignedIn()) return void (location.hash = `#/signin?next=story/t-${trip}`);
+  // A friend's story (you are a viewer) comes to you in the Feed, not under Trip.
+  const viewing = () => !tsTrip(trip) && tsLog(trip)?.role === 'viewer';
   const show = () =>
     tgStoryBuild(trip).then(
       (st) => {
         if (location.hash !== at) return;
         if (st) return renderStory('t-' + trip);
+        if (viewing())
+          return void ($('#app').innerHTML =
+            `<div class="wrap"><section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">The travellers have not logged any places on this trip yet.</p><a class="btn" href="#/feed">Back to the feed</a></section></div>`);
         const t = tpSharedById(trip);
         tpRemember(t, 'story');
         $('#app').innerHTML =
@@ -542,13 +549,23 @@ function renderTripStory(trip) {
       () => location.hash === at && ($('#app').innerHTML = loadFailed()),
     );
   if (tsStore()?.trips[trip]?.log) show();
-  tsPullLog(trip).then(
-    (ok) => {
+  const had = vwTalk(trip),
+    wasMine = Boolean(tsTrip(trip));
+  Promise.all([tsPullLog(trip), vwPullTalk(trip), tsTrip(trip) ? vwPullShare(trip) : null]).then(
+    ([ok, talk]) => {
       if (location.hash !== at) return;
-      if (!tsStore()?.trips[trip])
+      if (!tsStore()?.trips[trip]) {
+        const seen = !wasMine;
+        if (vwSeenTrip(trip)) tsEdit((d) => (d.seen = d.seen.filter((t) => t.id !== trip)));
         return void ($('#app').innerHTML =
-          `<div class="wrap"><section class="empty"><h1>This story isn't here.</h1><p class="muted">You are no longer on this trip, or it was deleted.</p><a class="btn" href="#/log">Your log</a></section></div>`);
-      if (ok || !$('.story-page')) show();
+          `<div class="wrap"><section class="empty"><h1>This story isn't here.</h1><p class="muted">${seen ? 'It is no longer shared with you.' : 'You are no longer on this trip, or it was deleted.'}</p><a class="btn" href="${seen ? '#/feed' : '#/log'}">${seen ? 'Back to the feed' : 'Your log'}</a></section></div>`);
+      }
+      if (ok || !$('.story-page') || (talk && !had)) show();
+      else if (storyNow?.st.trip === trip) {
+        vwRepaint();
+        const lock = $('.st-lock span');
+        if (lock) lock.textContent = vwLockText(storyNow.st);
+      }
     },
     () => {},
   );
@@ -567,6 +584,7 @@ function tgNeedsHtml() {
       (a) =>
         `<article class="soc-need acct-need"><span class="soc-rowwho">${icon('friends')}<span><strong>${esc(a.name)} would like to join</strong><small>${esc(a.title)} · ${esc(a.by)} asked</small></span></span><div class="soc-need-acts"><button class="btn small" data-action="tg-yes" data-id="${a.id}" data-trip="${a.trip}">Say yes</button></div></article>`,
     ),
+    vwNeedsHtml(n),
     ...n.corrections.map(
       (c) =>
         `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/log?trip=${c.trip}${c.stop ? '&stop=' + c.stop : ''}">${icon('pencil')}<span><strong>${esc(c.by)} suggested a change</strong><small>To a stop you logged on ${esc(c.title)}</small></span></a><div class="soc-need-acts"><a class="btn small ghost" href="#/log?trip=${c.trip}${c.stop ? '&stop=' + c.stop : ''}">See it</a></div></article>`,
