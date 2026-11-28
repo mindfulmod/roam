@@ -32,6 +32,7 @@ owner: [accounts-setup.md](accounts-setup.md).
 | Anyone on the trip can say "we've left" | `close_stop()` sets the leaving time of a stop that is still open, for any traveller; the first time sent stands | `95_trip_log` |
 | You can say you were not there | One row in `trip_stop_absences`, yours alone to add or take back. Viewers never see it | `95_trip_log` |
 | Viewers see the story, not the workings | `trip_log()` hands a viewer the stops and the photos nobody hid. Suggestions and "I wasn't there" are for travellers only | `95_trip_log` |
+| Viewers love, comment and want to go | `trip_loves` and `trip_comments` for anyone who can see the trip; `trip_saves` (want to go) seen by the travellers only. Your part goes when you do; blocks never show. See [viewers.md](viewers.md) | `97_viewers` |
 | The person who runs the app has no back door | Admins can read the place review queue and nothing of private trips | `10_accounts_required`, `50_places` |
 | Email is never shown | Email stays in Supabase's sign-in tables; no app table has an email column, and the data download leaves it out | `60_profiles_friends`, `90_blocks_reports_leaving` |
 | Joining is by invite only | Supabase asks `private.before_user_created` before it makes any sign-in account. It says yes only to the owner's email or to someone holding a valid invite link; everyone else is told it is invite-only, and no email is sent | `80_joining`, e2e |
@@ -195,8 +196,8 @@ Common moves as table calls:
 
 ## Not in this pass
 
-Comments, hearts, "want to go", polls, bookings and costs. Each needs its own tables with row
-level security and tests in the same style.
+Polls, bookings and costs. Each needs its own tables with row level security and tests in the
+same style. Loves, comments and "want to go" for viewers are in [viewers.md](viewers.md).
 
 ## The live project
 
