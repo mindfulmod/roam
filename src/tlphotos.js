@@ -2,7 +2,8 @@
 // picker. Each one is shrunk on the phone (longest side 1600 px, JPEG) before it is kept, which
 // also drops everything hidden in the file, location included. Only the time it was taken is read
 // first. They live in this browser's IndexedDB, next to the log in localStorage, so no signal is
-// needed. When accounts arrive, these small copies are what gets uploaded.
+// needed. On a trip logged with friends the small copy is kept with the trip's files instead
+// (tlsync.js), and it is what gets uploaded.
 const TLP_DB = 'roam-trip-photos';
 const TLP_MAX = 5;
 const TLP_EDGE = 1600;
@@ -96,16 +97,20 @@ async function tlpShrink(file) {
   );
 }
 // Keeps up to `room` of the picked files. Returns [{ id, date, t }] for those kept.
-async function tlpAdd(files, room) {
+async function tlpAdd(files, room, trip = TL?.shared || '') {
   const list = [...files].filter((f) => f.type.startsWith('image/')).slice(0, Math.max(0, room)),
     kept = [];
   navigator.storage?.persist?.().catch(() => {});
   for (const f of list) {
     try {
       const when = (await tlpTaken(f)) || tlpModified(f),
-        blob = await tlpShrink(f),
+        blob = await tlpShrink(f);
+      let id;
+      if (trip) id = await tsKeepPhoto(blob, when, trip);
+      else {
         id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-      await tlpPut(id, { blob, ...when });
+        await tlpPut(id, { blob, ...when });
+      }
       kept.push({ id, ...when });
     } catch {
       // A photo this browser cannot open (or store) is skipped; the count tells the person.
@@ -118,21 +123,29 @@ function tlpModified(f) {
   return { date: tlToday(d), t: tlNow(d), guess: true };
 }
 const tlpImg = (id, cls = '') =>
-  `<img class="tl-photo ${cls}" data-tlp="${esc(id)}" alt="Your photo" decoding="async">`;
-// Fills in every photo on screen once its file is read from the phone's storage.
+  `<img class="tl-photo ${cls}" data-tlp="${esc(id)}" alt="${BK_UUID.test(id) ? 'Photo from the trip' : 'Your photo'}" decoding="async">`;
+// Fills in every photo on screen once its file is read from the phone's storage. A photo on a
+// shared trip that is not on this phone yet is fetched with your own sign-in.
 function tlpFill(root = document) {
   root.querySelectorAll('img[data-tlp]:not([src])').forEach(async (img) => {
-    const id = img.dataset.tlp;
+    const id = img.dataset.tlp,
+      trip = BK_UUID.test(id) ? TL?.shared : '';
     try {
       if (!tlpUrls[id]) {
-        const rec = await tlpGet(id);
+        const rec = trip
+          ? (await tsFileGet(id).catch(() => null)) || (await tsFetchPhoto(trip, id))
+          : await tlpGet(id);
         if (!rec?.blob) throw new Error('gone');
-        tlpUrls[id] = URL.createObjectURL(rec.blob);
+        tlpUrls[id] ||= URL.createObjectURL(rec.blob);
       }
       img.src = tlpUrls[id];
     } catch {
       img.classList.add('missing');
-      img.alt = 'Photo no longer on this phone';
+      img.alt = trip
+        ? navigator.onLine
+          ? 'This photo could not be fetched'
+          : 'This photo arrives when there is signal'
+        : 'Photo no longer on this phone';
     }
   });
 }

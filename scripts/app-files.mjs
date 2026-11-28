@@ -18,6 +18,8 @@ export const FEATURE_FILES = [
   'src/tlphotos.js',
   'src/tlcatch.js',
   'src/tlstory.js',
+  'src/tlsync.js',
+  'src/tlgroup.js',
   'src/edit.js',
   'src/choose.js',
 ];
