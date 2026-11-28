@@ -155,6 +155,8 @@ const css =
   '\n' +
   (await read('src/trips.css')) +
   '\n' +
+  (await read('src/plan.css')) +
+  '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 const js = [

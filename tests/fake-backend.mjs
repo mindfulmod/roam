@@ -47,6 +47,13 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     loves = [], // { trip_id, stop_id, account_id, created_at }
     comments = new Map(), // id -> { id, trip_id, stop_id, author_id, body, created_at }
     saves = [], // { trip_id, stop_id, account_id, created_at }
+    // Planning together (supabase/migrations/20261128000400_trip_plan.sql).
+    routes = new Map(), // trip -> { cities, starts_on, rev, updated_by, updated_at }
+    items = new Map(), // id -> trip_plan_items row
+    options = new Map(), // id -> { id, trip_id, item_id, label, position, created_at }
+    votes = [], // { trip_id, item_id, account_id, option_id, created_at }
+    ticks = [], // { trip_id, item_id, account_id }
+    replies = new Map(), // id -> { id, trip_id, item_id, author_id, body, created_at }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -143,7 +150,13 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     for (const [k, c] of comments)
       if (c.trip_id === trip && c.author_id === who) comments.delete(k);
   }
-  const bump = (trip) => trips.has(trip) && trips.get(trip).log_version++;
+  const bump = (trip) => {
+    if (!trips.has(trip)) return;
+    trips.get(trip).log_version++;
+    trips.get(trip).plan_version = (trips.get(trip).plan_version || 0) + 1;
+  };
+  const planBump = (trip) =>
+    trips.has(trip) && (trips.get(trip).plan_version = (trips.get(trip).plan_version || 0) + 1);
   const name = (id) => profiles.get(id)?.display_name || null;
   const refused = (table) => [
     403,
@@ -188,9 +201,271 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       if (hides[i].hidden_by === id && photos.get(hides[i].photo_id)?.trip_id === trip)
         hides.splice(i, 1);
     talkGone(trip, id, false);
+    planGone(trip, id);
     settings.delete(trip + ':' + id);
     for (let i = viewerYes.length - 1; i >= 0; i--)
       if (viewerYes[i].trip_id === trip && viewerYes[i].traveller_id === id) viewerYes.splice(i, 1);
+  }
+  // Leaving takes your votes, ticks, replies, notes and ideas; shared work stays with no name.
+  function planGone(trip, id) {
+    for (let i = votes.length - 1; i >= 0; i--)
+      if (votes[i].trip_id === trip && votes[i].account_id === id) votes.splice(i, 1);
+    for (let i = ticks.length - 1; i >= 0; i--)
+      if (ticks[i].trip_id === trip && ticks[i].account_id === id) ticks.splice(i, 1);
+    for (const [k, r] of replies) if (r.trip_id === trip && r.author_id === id) replies.delete(k);
+    for (const [k, it] of items) {
+      if (it.trip_id !== trip) continue;
+      if (it.added_by === id && ['note', 'idea'].includes(it.kind)) {
+        items.delete(k);
+        continue;
+      }
+      for (const f of ['added_by', 'owner_id', 'done_by']) if (it[f] === id) it[f] = null;
+    }
+    if (routes.get(trip)?.updated_by === id) routes.get(trip).updated_by = null;
+  }
+  const isOpenPoll = (it) => it?.kind === 'poll' && Date.parse(it.closes_at) > at();
+  const secretResults = (trip) =>
+    [...items.values()]
+      .filter((i) => i.trip_id === trip && i.kind === 'poll' && i.secret)
+      .map((i) => {
+        const vs = votes.filter((v) => v.item_id === i.id),
+          all = actives(trip).every((x) => vs.some((v) => v.account_id === x.account_id)),
+          opts = [...options.values()]
+            .filter((o) => o.item_id === i.id)
+            .sort((a, b) => a.position - b.position);
+        return {
+          item: i.id,
+          answered: vs.map((v) => v.account_id).sort(),
+          lowest:
+            vs.length >= 2 && (all || !isOpenPoll(i))
+              ? opts.find((o) => vs.some((v) => v.option_id === o.id))?.id || null
+              : null,
+        };
+      });
+  function tripPlan(me, trip) {
+    const t = trips.get(trip),
+      r = routes.get(trip),
+      mine = (list) => list.filter((x) => x.trip_id === trip);
+    return {
+      version: t.plan_version || 0,
+      trip: { id: t.id, title: t.title, starts_on: t.starts_on, ends_on: t.ends_on },
+      travellers: travellers
+        .filter((x) => x.trip_id === trip)
+        .map((x) => ({
+          id: x.account_id,
+          name: name(x.account_id) || 'Someone',
+          status: x.status,
+        })),
+      route: r
+        ? {
+            cities: r.cities,
+            starts_on: r.starts_on,
+            rev: r.rev,
+            by: r.updated_by,
+            at: r.updated_at,
+          }
+        : null,
+      items: mine([...items.values()]).map((i) => ({
+        id: i.id,
+        kind: i.kind,
+        by: i.added_by,
+        title: i.title,
+        body: i.body,
+        place: i.place_id,
+        city: i.city_id,
+        due: i.due_on,
+        from: i.starts_on,
+        to: i.ends_on,
+        type: i.booking_type,
+        owner: i.owner_id,
+        done: i.done,
+        done_by: i.done_by,
+        amount: i.amount,
+        currency: i.currency,
+        per_person: i.per_person,
+        everyone: i.everyone,
+        secret: i.secret,
+        closes: i.closes_at,
+        decided: i.decided,
+        at: i.created_at,
+      })),
+      options: mine([...options.values()]).map((o) => ({
+        id: o.id,
+        item: o.item_id,
+        label: o.label,
+        pos: o.position,
+      })),
+      votes: mine(votes)
+        .filter((v) => v.account_id === me || !items.get(v.item_id)?.secret)
+        .map((v) => ({ item: v.item_id, who: v.account_id, option: v.option_id })),
+      secret: secretResults(trip),
+      ticks: mine(ticks)
+        .filter((k) => k.account_id === me)
+        .map((k) => k.item_id),
+      replies: mine([...replies.values()]).map((x) => ({
+        id: x.id,
+        item: x.item_id,
+        by: x.author_id,
+        body: x.body,
+        at: x.created_at,
+      })),
+    };
+  }
+  const ITEM_EDIT = [
+    'title',
+    'body',
+    'place_id',
+    'city_id',
+    'due_on',
+    'starts_on',
+    'ends_on',
+    'booking_type',
+    'owner_id',
+    'done',
+    'amount',
+    'currency',
+    'per_person',
+    'everyone',
+    'secret',
+    'closes_at',
+    'decided',
+  ];
+  function planRest(me, method, table, q, body) {
+    const again = Boolean(q.get('on_conflict'));
+    const no = (message, code = '23514') => [400, { code, message }];
+    if (table === 'trip_plan_items' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (items.has(body.id))
+        return again ? [201, null] : [409, { code: '23505', message: 'duplicate key' }];
+      if (!plain(body.title) || !/\S/.test(body.title || '') || !plain(body.body, true))
+        return unplain(table, 'trip_plan_items_title');
+      if (body.owner_id && !traveller(body.owner_id, body.trip_id))
+        return no('Only someone on the trip can take this on');
+      if (body.kind === 'poll' && !(Date.parse(body.closes_at) > at()))
+        return no('A poll closes within 60 days');
+      items.set(body.id, {
+        body: null,
+        place_id: null,
+        city_id: null,
+        due_on: null,
+        starts_on: null,
+        ends_on: null,
+        booking_type: null,
+        owner_id: null,
+        done: false,
+        amount: null,
+        currency: null,
+        per_person: true,
+        everyone: false,
+        secret: false,
+        closes_at: null,
+        decided: null,
+        ...body,
+        done_by: body.done ? me : null,
+        created_at: now(),
+      });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_plan_items' && (method === 'PATCH' || method === 'DELETE')) {
+      const it = items.get(eq(q, 'id'));
+      if (!it || !traveller(me, it.trip_id)) return [200, []];
+      const own = !it.added_by || it.added_by === me;
+      if (method === 'DELETE') {
+        if (!own) return [200, []];
+        items.delete(it.id);
+        for (const [k, o] of options) if (o.item_id === it.id) options.delete(k);
+        for (const list of [votes, ticks])
+          for (let i = list.length - 1; i >= 0; i--)
+            if (list[i].item_id === it.id) list.splice(i, 1);
+        for (const [k, r] of replies) if (r.item_id === it.id) replies.delete(k);
+        planBump(it.trip_id);
+        return [200, [it]];
+      }
+      for (const k of Object.keys(body))
+        if (!ITEM_EDIT.includes(k))
+          return [401, { code: '42501', message: 'permission denied for table trip_plan_items' }];
+      const said = ['idea', 'note', 'poll', 'question'].includes(it.kind);
+      if (!own && said && !(it.kind === 'question' && Object.keys(body).every((k) => k === 'done')))
+        return [403, { code: '42501', message: 'Only whoever added this can change it' }];
+      if (it.secret && body.secret === false) return no('A secret poll stays secret');
+      if (body.owner_id && !traveller(body.owner_id, it.trip_id))
+        return no('Only someone on the trip can take this on');
+      if (body.decided && isOpenPoll({ ...it, ...body }))
+        return no('A poll is decided once it has closed');
+      if ('done' in body) it.done_by = body.done ? me : null;
+      Object.assign(it, body);
+      planBump(it.trip_id);
+      return [200, [it]];
+    }
+    if (table === 'trip_plan_options' && method === 'POST') {
+      const it = items.get(body.item_id);
+      if (!it || !traveller(me, body.trip_id) || (it.added_by && it.added_by !== me))
+        return refused(table);
+      if (options.has(body.id))
+        return again ? [201, null] : [409, { code: '23505', message: 'duplicate key' }];
+      if (!isOpenPoll(it)) return no('This poll has closed');
+      options.set(body.id, { position: 0, ...body, created_at: now() });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_plan_votes' && method === 'POST') {
+      const it = items.get(body.item_id);
+      if (body.account_id !== me || !it || !traveller(me, body.trip_id)) return refused(table);
+      if (votes.some((v) => v.item_id === it.id && v.account_id === me))
+        return again ? [201, null] : [409, { code: '23505', message: 'duplicate key' }];
+      if (it.kind === 'poll' && (!isOpenPoll(it) || options.get(body.option_id)?.item_id !== it.id))
+        return no('This poll has closed');
+      if (it.kind !== 'poll' && (it.kind !== 'idea' || body.option_id))
+        return no('That is not something to vote on');
+      votes.push({ option_id: null, ...body, created_at: now() });
+      planBump(it.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_plan_votes' && (method === 'PATCH' || method === 'DELETE')) {
+      const v = votes.find((x) => x.item_id === eq(q, 'item_id') && x.account_id === me);
+      if (!v || eq(q, 'account_id') !== me) return [200, []];
+      const it = items.get(v.item_id);
+      if (it.kind === 'poll' && !isOpenPoll(it)) return no('This poll has closed');
+      if (method === 'DELETE') votes.splice(votes.indexOf(v), 1);
+      else v.option_id = body.option_id;
+      planBump(v.trip_id);
+      return [200, [v]];
+    }
+    if (table === 'trip_plan_ticks' && method === 'POST') {
+      const it = items.get(body.item_id);
+      if (body.account_id !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (!it?.everyone) return no('That is not on everyone’s packing list');
+      if (!ticks.some((k) => k.item_id === it.id && k.account_id === me)) ticks.push({ ...body });
+      planBump(it.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_plan_ticks' && method === 'DELETE') {
+      const i = ticks.findIndex((k) => k.item_id === eq(q, 'item_id') && k.account_id === me);
+      if (i < 0) return [200, []];
+      const [k] = ticks.splice(i, 1);
+      planBump(k.trip_id);
+      return [200, [k]];
+    }
+    if (table === 'trip_plan_replies' && method === 'POST') {
+      if (body.author_id !== me || !traveller(me, body.trip_id) || !items.has(body.item_id))
+        return refused(table);
+      if (replies.has(body.id))
+        return again ? [201, null] : [409, { code: '23505', message: 'duplicate key' }];
+      if (!plain(body.body, true) || !/\S/.test(body.body || ''))
+        return unplain(table, 'trip_plan_replies_body');
+      replies.set(body.id, { ...body, created_at: now() });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_plan_replies' && method === 'DELETE') {
+      const r = replies.get(eq(q, 'id'));
+      if (!r || r.author_id !== me) return [200, []];
+      replies.delete(r.id);
+      planBump(r.trip_id);
+      return [200, [r]];
+    }
+    return null;
   }
   function makeTrip(title, starts, ends, who) {
     const id = randomUUID();
@@ -475,6 +750,36 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           })),
       ];
     },
+    trip_plan(me, a) {
+      const t = trips.get(a.p_trip);
+      if (!t || !traveller(me, t.id)) return [200, null];
+      if (a.p_version != null && Number(a.p_version) === (t.plan_version || 0))
+        return [200, { version: t.plan_version || 0, same: true }];
+      return [200, tripPlan(me, t.id)];
+    },
+    set_trip_route(me, a) {
+      if (!traveller(me, a.p_trip))
+        return [403, { code: '42501', message: 'That trip is not one of yours' }];
+      const cities = Array.isArray(a.p_cities) ? a.p_cities : null;
+      if (
+        !cities ||
+        cities.length > 40 ||
+        cities.some(
+          (c) => !/^[a-z0-9-]{1,80}$/.test(c?.city || '') || !(c.days >= 1 && c.days <= 60),
+        )
+      )
+        return [400, { code: '23514', message: 'Each city in a route has an id and 1 to 60 days' }];
+      const was = routes.get(a.p_trip);
+      routes.set(a.p_trip, {
+        cities,
+        starts_on: a.p_starts_on || null,
+        rev: (was?.rev || 0) + 1,
+        updated_by: me,
+        updated_at: now(),
+      });
+      planBump(a.p_trip);
+      return [200, routes.get(a.p_trip).rev];
+    },
     trip_log(me, a) {
       const t = trips.get(a.p_trip);
       if (!t || !canSee(me, t.id)) return [200, null];
@@ -554,6 +859,37 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
               title: trips.get(c.trip_id).title,
               stop: c.stop_id,
               by: name(c.proposed_by),
+            })),
+          polls: [...items.values()]
+            .filter(
+              (i) =>
+                isOpenPoll(i) &&
+                traveller(me, i.trip_id) &&
+                !votes.some((v) => v.item_id === i.id && v.account_id === me),
+            )
+            .map((i) => ({
+              id: i.id,
+              trip: i.trip_id,
+              title: trips.get(i.trip_id).title,
+              question: i.title,
+              closes: i.closes_at,
+            })),
+          due: [...items.values()]
+            .filter(
+              (i) =>
+                i.owner_id === me &&
+                !i.done &&
+                i.due_on &&
+                i.due_on <= new Date(at() + 7 * 864e5).toISOString().slice(0, 10) &&
+                traveller(me, i.trip_id),
+            )
+            .map((i) => ({
+              id: i.id,
+              trip: i.trip_id,
+              title: trips.get(i.trip_id).title,
+              kind: i.kind,
+              what: i.title,
+              due: i.due_on,
             })),
         },
       ];
@@ -818,7 +1154,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       reports.push({ id: randomUUID(), status: 'open', created_at: now(), ...body });
       return [201, null];
     }
-    const t = tripRest(me, method, table, q, body);
+    const t = tripRest(me, method, table, q, body) || planRest(me, method, table, q, body);
     if (t) return t;
     return [404, { message: `fake backend: no ${method} ${table}` }];
   }
@@ -1302,6 +1638,12 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     loves,
     comments,
     saves,
+    routes,
+    items,
+    options,
+    votes,
+    ticks,
+    replies,
     offline,
     lose,
     // A trip made directly, with these members already travelling on it. Returns its id.

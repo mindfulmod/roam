@@ -1,0 +1,401 @@
+/* Planning together (src/plan.js): the group's plan on #/plan/<trip> and in the plan page's
+   "Together" tab. Theme tokens only, so dark mode needs no extra pass. */
+.pl-body-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 14px;
+}
+.pl-who,
+.pl-sync,
+.pl-nudge,
+.pl-costs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pl-nudge,
+.pl-costs {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--teal2);
+  color: var(--ink);
+}
+.pl-nudge .icon,
+.pl-costs .icon,
+.pl-sync .icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.pl-jump {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.pl-jump a {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pl-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  scroll-margin-top: 80px;
+}
+.pl-sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+}
+.pl-sec h2 .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.pl-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.pl-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pl-city;
+}
+.pl-route li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  counter-increment: pl-city;
+}
+.pl-route li::before {
+  content: counter(pl-city);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 12px;
+}
+.pl-route small {
+  color: var(--muted);
+}
+.pl-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+.pl-item header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pl-item h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.pl-item h3 .icon {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  color: var(--teal);
+}
+.pl-item.done h3 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.pl-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.pl-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px -6px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pl-x .icon {
+  width: 15px;
+  height: 15px;
+}
+.pl-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.pl-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--teal-fill);
+}
+.pl-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.pl-faces {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.pl-faces small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pl-due {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pl-due.soon,
+.pl-due.late {
+  color: var(--teal);
+}
+.pl-did {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pl-did .icon {
+  width: 14px;
+  height: 14px;
+}
+.pl-owner select {
+  min-height: 34px;
+  max-width: 160px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.pl-go,
+.pl-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pl-go .icon {
+  width: 16px;
+  height: 16px;
+}
+.pl-go.on,
+.pl-opt.on {
+  border-color: var(--teal-fill);
+  background: var(--teal2);
+  color: var(--teal);
+}
+.pl-opt.won {
+  border-color: var(--teal-fill);
+}
+.pl-opt:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.pl-opt small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pl-opts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pl-opts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pl-decided {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--teal);
+  font-size: 14px;
+}
+.pl-decided .icon {
+  width: 16px;
+  height: 16px;
+}
+.pl-idea {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+.pl-idea:not(:has(.pl-ph)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pl-idea > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+.pl-ph {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.pl-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pl-replies summary,
+.pl-add summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+}
+.pl-add summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.pl-add summary .icon {
+  width: 16px;
+  height: 16px;
+}
+.pl-reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.pl-reply > span {
+  flex: 1;
+  min-width: 0;
+}
+.pl-reply small {
+  color: var(--muted);
+}
+.pl-replyform {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pl-replyform input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.pl-form {
+  margin-top: 6px;
+}
+.pl-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pl-card > .icon:first-child {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.pl-card > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pl-card small {
+  color: var(--muted);
+}
+.pl-card > .icon:last-child {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}

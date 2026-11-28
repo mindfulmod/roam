@@ -21,6 +21,7 @@ export const FEATURE_FILES = [
   'src/tlsync.js',
   'src/tlgroup.js',
   'src/viewers.js',
+  'src/plan.js',
   'src/trips.js',
   'src/edit.js',
   'src/choose.js',

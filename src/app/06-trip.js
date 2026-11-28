@@ -516,12 +516,15 @@ function renderTrip() {
       `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1><p>Start from a ready-made trip, or pick your own cities.</p></div></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button><button class="inline-link" data-action="import">${icon('upload')} Open a backup file</button></div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details>${footer()}</div>`;
     return;
   }
+  // The plan of a trip with friends has their plan beside it: ideas, polls, bookings and more.
+  if (tripTab === 'together' && !plTabOn()) tripTab = 'plan';
   const cost = tripCost(),
     days = totalDays() + transferDays(),
     when = trip.starts ? tpRange(trip.starts, trip.ends) : 'Your trip';
   $('#app').innerHTML =
     `<div class="wrap trippage">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
+      ...(plTabOn() ? [['together', 'Together']] : []),
       ['cost', 'Cost'],
       ['share', 'Share'],
     ]
@@ -531,7 +534,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') initTripMap();
