@@ -108,6 +108,20 @@ const done = async (...pages) => {
 test('a shared trip from the plan: the phone’s log moves in, a friend is invited and joins', async () => {
   const { fake, alex, sam } = friends();
   const a = await phone(fake, alex);
+  // An earlier trip logged on this phone in May, which is not this one and stays on the phone.
+  await a.evaluate(() =>
+    localStorage.setItem(
+      'roam-trip-log',
+      JSON.stringify({
+        v: 1,
+        stops: [
+          { uid: 'may1', date: '2027-05-02', in: '10:00', out: '11:00', place: 'kyoto-fushimi' },
+        ],
+      }),
+    ),
+  );
+  await a.reload();
+  await a.waitForSelector('#tg-bar .tg-logs');
   // Logged on this phone before there was a shared trip, with a photo.
   await tap(a, '[data-action="tl-here"]');
   await a.setInputFiles('.lg-card .tl-addphoto input', [fx('kyoto-0930.jpg')]);
@@ -119,6 +133,8 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
   assert.equal(await a.inputValue('#tg-from'), '2027-07-10');
   assert.ok((await a.inputValue('#tg-to')) > '2027-07-10', 'no end date from the plan');
   assert.equal(await a.isChecked('.tg-start [name="bring"]'), true);
+  assert.match(await a.innerText('.tg-start'), /Move the 1 place logged on this phone/);
+  assert.equal(await a.isChecked('.tg-start [name="plan"]'), true);
   await a.check(`.tg-start input[name="who"][value="${sam}"]`);
   await a.$eval('.tg-start', (f) => f.requestSubmit());
   await waitToast(a, /is ready/);
@@ -144,10 +160,28 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
       order.indexOf('/rest/v1/photos'),
     'the photo row went before its file',
   );
-  assert.equal(await a.evaluate(() => localStorage.getItem('roam-trip-log')), null);
+  assert.deepEqual(
+    await a.evaluate(() =>
+      JSON.parse(localStorage.getItem('roam-trip-log')).stops.map((x) => x.uid),
+    ),
+    ['may1'],
+    'the earlier trip left the phone, or this one stayed',
+  );
   await has(a, '#tl-sync', /Sent/);
   assert.equal(await a.innerText('#tl-title'), 'Kyoto');
   assert.match(await a.innerText('#tg-bar'), /Sam is invited/);
+  // The plan joined the trip: one trip with a plan, a log and a story, beside May's.
+  await a.evaluate(() => (location.hash = '#/trip'));
+  await a.waitForSelector('.tp-bar');
+  assert.equal(await a.getAttribute('.tp-bar a[aria-current]', 'href'), '#/trip');
+  assert.equal(await a.locator(`.tp-bar a[href="#/log?trip=${trip}"]`).count(), 1);
+  assert.equal(await a.locator(`.tp-bar a[href="#/story/t-${trip}"]`).count(), 1);
+  assert.deepEqual(await a.$$eval('.tp-trip small', (l) => l.map((x) => x.textContent)), [
+    'On the road · day 3',
+    'Story · May 2027',
+  ]);
+  await a.evaluate((t) => (location.hash = `#/log?trip=${t}`), trip);
+  await a.waitForSelector('#tg-bar .tg-logs');
 
   // Sam: the Feed says Alex invited them, and inviting was Alex's yes, so Sam can join.
   const b = await phone(fake, sam, { hash: '#/feed' });
@@ -379,17 +413,31 @@ test('catching up from photos on a shared trip: photos join a friend’s stop, t
   await has(b, '#app', /Only the 2 travellers can see this/);
   await has(b, '#app', /Kiyomizu[\s\S]*Fushimi/);
   await fits(b);
-  // The shared trip's story sits under Trip, a tap from its log, in the row of Sam's trips.
+  // The shared trip's story sits under Trip, a tap from its log. Sam's plan on this phone shares
+  // its dates, so the plan is the trip's first stage, and with one trip there is no row of them.
   assert.equal(await b.getAttribute('.nav a.active', 'data-nav'), 'trip');
   assert.equal(await b.getAttribute('.tp-bar a[aria-current]', 'href'), `#/story/t-${trip}`);
-  assert.equal(await b.getAttribute('.tp-bar a:not([aria-current])', 'href'), `#/log?trip=${trip}`);
-  assert.equal(await b.getAttribute('.tp-trip[aria-current]', 'href'), `#/log?trip=${trip}`);
+  assert.deepEqual(await b.$$eval('.tp-bar a', (as) => as.map((x) => x.getAttribute('href'))), [
+    '#/trip',
+    `#/log?trip=${trip}`,
+    `#/story/t-${trip}`,
+  ]);
+  assert.equal(await b.locator('.tp-trips').count(), 0);
   await b.evaluate(() => (location.hash = '#/log/2027-07-12'));
   await has(b, '.tl-list', /Kiyomizu[\s\S]*Fushimi/);
   await b.waitForFunction(
     () => document.querySelectorAll('.tl-list li:first-child .tg-shot img[src]').length === 2,
   );
-  await done(a, b);
+  // After the trip, on a phone that never fetched its log, the plan still counts the trip as
+  // logged: it is over, its story is where it stands, and the next trip can be planned.
+  const c = await phone(fake, sam, { time: '2027-07-20T10:00:00', hash: '#/trip' });
+  await has(c, '.tp-next', /This trip is over/);
+  assert.equal(
+    await c.getAttribute('.tp-bar a:has(.tp-now)', 'href'),
+    `#/story/t-${trip}`,
+    'the trip is not at its story',
+  );
+  await done(a, b, c);
 });
 
 test('a refused change stays in sight, signing out warns about unsent changes, leaving a trip', async () => {

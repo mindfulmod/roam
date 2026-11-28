@@ -364,7 +364,7 @@ async function tgStart() {
   const friends = (a?.people || []).filter((p) => p.relation === 'friend'),
     { starts, ends } = tgPlanDates(),
     title = S.trip.length ? listNames(S.trip.map((id) => C[id].name)).slice(0, 80) : 'Our trip',
-    here = tlRead().stops.length;
+    here = tpBringable(starts, ends).length;
   $('.modal-backdrop .modalcontent').innerHTML =
     `<h2 id="modal-heading">Log a trip with friends</h2><p class="lead">Everyone you add logs the same trip from their own phone, with or without signal. Only the travellers see it.</p>` +
     `<form class="tg-start acct-form"><div class="field"><label for="tg-title">Trip name</label><input id="tg-title" name="title" maxlength="80" required value="${esc(title)}" autocomplete="off"></div><div class="tg-dates"><div class="field"><label for="tg-from">From</label><input id="tg-from" type="date" name="starts" value="${starts}"></div><div class="field"><label for="tg-to">To</label><input id="tg-to" type="date" name="ends" value="${ends}"></div></div>` +
@@ -378,8 +378,11 @@ async function tgStart() {
             .join('')
         : '<p class="muted">No friends here yet. Start the trip now and invite them once they have joined Tandem Roads.</p>'
     }<small>They get an invite. Everyone on a trip says yes to each new traveller.</small></fieldset>` +
+    (S.trip.length
+      ? `<label class="tg-bring"><input type="checkbox" name="plan" checked><span>It’s the trip planned on this phone (${esc(tpCities(S.trip))}), so the plan joins it</span></label>`
+      : '') +
     (here
-      ? `<label class="tg-bring"><input type="checkbox" name="bring" checked><span>Move the ${here} ${here === 1 ? 'place' : 'places'} logged on this phone into it, with their photos</span></label>`
+      ? `<label class="tg-bring"><input type="checkbox" name="bring" checked><span>Move the ${here} ${here === 1 ? 'place' : 'places'} logged on this phone for these dates into it, with their photos</span></label>`
       : '') +
     `<p class="acct-problem" role="alert" hidden></p><div class="actions"><button class="btn" type="submit">Start the trip</button><button class="btn text" type="button" data-action="close-modal">Cancel</button></div></form>`;
 }
@@ -401,6 +404,11 @@ async function tgStartSend(f) {
   }
   const trip = r.data,
     me = tsMe();
+  // The plan on this phone joins the trip: one trip with a plan, a log and a story (trips.js).
+  if (v.get('plan') && S.trip.length) {
+    S.with = trip;
+    persist();
+  }
   tsEdit((d) => {
     d.trips[trip] = { sent: [], fresh: true };
     d.list.unshift({ id: trip, title, starts: starts || '', ends: ends || '', version: 0, n: 1 });
@@ -416,7 +424,9 @@ async function tgStartSend(f) {
     });
     if (!x.ok) missed++;
   }
-  const moved = v.get('bring') ? await tsBringLocal(trip) : 0;
+  const moved = v.get('bring')
+    ? await tsBringLocal(trip, tpBringable(starts || '', ends || ''))
+    : 0;
   await tsPullLog(trip);
   closeModal('user');
   renderTripLog('', new URLSearchParams({ trip }));

@@ -112,6 +112,7 @@ function doImport(merge) {
       extra: { ...S.extra, ...incoming.extra },
       stays: { ...S.stays, ...incoming.stays },
       checklist: [...new Set([...S.checklist, ...incoming.checklist])],
+      with: S.with || incoming.with,
     });
   else S = incoming;
   window.pendingImport = null;

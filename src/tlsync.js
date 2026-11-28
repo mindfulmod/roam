@@ -1033,9 +1033,10 @@ async function tsTidyFiles() {
 // ---------------------------------------------------------------- moving the phone's log in
 // The stops logged on this phone, as changes to a shared trip. Their photos are copied across
 // before the phone's own log is cleared, so nothing is lost if it stops halfway.
-async function tsBringLocal(trip) {
-  const stops = tlRead().stops,
-    me = tsMe(),
+// Moves `stops` from this phone's own log into shared trip `trip`. The rest of the phone's log,
+// such as earlier trips, stays where it is.
+async function tsBringLocal(trip, stops) {
+  const me = tsMe(),
     log = tsLog(trip) || { places: [] },
     ops = [];
   if (!stops.length) return 0;
@@ -1077,10 +1078,13 @@ async function tsBringLocal(trip) {
     }
   }
   if (!me || !tsQueue(trip, ops)) return -1;
+  const moved = new Set(stops.map((s) => s.uid)),
+    keep = tlRead().stops.filter((s) => !moved.has(s.uid));
   try {
-    localStorage.removeItem(TL_KEY);
+    if (keep.length) localStorage.setItem(TL_KEY, JSON.stringify({ v: 1, stops: keep }));
+    else localStorage.removeItem(TL_KEY);
   } catch {}
-  tlpTidy([]);
+  tlpTidy(keep);
   return stops.length;
 }
 

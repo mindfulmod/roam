@@ -190,6 +190,8 @@ const defaultState = () => ({
   visited: [],
   notes: {},
   startDate: '',
+  // The trip with friends this plan is for, once one is started from it (trips.js).
+  with: '',
   pace: 'balanced',
   people: 1,
   lodging: {},
@@ -239,6 +241,10 @@ function cleanState(s) {
     if (stay) d.stays[id] = stay;
   }
   d.startDate = validDate(s.startDate) ? s.startDate : '';
+  d.with =
+    typeof s.with === 'string' && /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s.with)
+      ? s.with
+      : '';
   d.pace = ['relaxed', 'balanced', 'full'].includes(s.pace) ? s.pace : 'balanced';
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.street = s.street !== false;
