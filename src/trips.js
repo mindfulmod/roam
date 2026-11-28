@@ -394,8 +394,19 @@ function tpSwap(t, at, opts) {
   bar.outerHTML = tpBarHtml(t, at, opts);
 }
 function tpRedraw() {
-  // The plan page with nothing planned shows only the row, and is quickly drawn again whole.
-  if (location.hash.startsWith('#/trip') && !S.trip.length) return renderTrip();
+  if (location.hash.startsWith('#/trip')) {
+    // The plan page with nothing planned shows only the row, and is quickly drawn again whole.
+    if (!S.trip.length) return renderTrip();
+    // The plan's own trip can change with the list: a phone that had not fetched it yet learns
+    // only now that the plan is for a trip with friends. Its bar and its "over" card follow.
+    const t = tpOfPlan(),
+      card = $('#app .tp-next'),
+      next = t?.now === 'story' ? tpNextHtml(t) : '';
+    tpSwap(t, 'plan');
+    if (card) card.outerHTML = next;
+    else if (next) $('#app .tp-bar')?.insertAdjacentHTML('afterend', next);
+    return;
+  }
   const key = tpOn?.key || '',
     t = key.startsWith('t:')
       ? tpSharedById(key.slice(2))

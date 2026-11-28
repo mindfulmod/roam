@@ -447,6 +447,19 @@ test('catching up from photos on a shared trip: photos join a friend’s stop, t
     `#/story/t-${trip}`,
     'the trip is not at its story',
   );
+  // The page follows the list of trips whenever it comes, also once the plan is drawn: drawn
+  // before the phone knew of the trip, the plan stands alone, then joins the trip.
+  await c.evaluate(() => {
+    tsEdit((d) => (d.list = []));
+    route();
+  });
+  await has(c, '.tp-next', /These dates have passed/);
+  await c.evaluate(() => {
+    tpPullAt = 0;
+    tpPull();
+  });
+  await has(c, '.tp-next', /This trip is over/);
+  assert.equal(await c.getAttribute('.tp-bar a:has(.tp-now)', 'href'), `#/story/t-${trip}`);
   await done(a, b, c);
 });
 
