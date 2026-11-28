@@ -39,6 +39,8 @@ const SCREENS = [
   '#/log',
   '#/my-trips',
   '#/story/my-trip',
+  '#/story/my-trip-next',
+  '#/story/my-trip-2027-07-01',
   '#/log/2027-07-01',
   '#/story/japan-sample/edit',
   '#/story/istanbul-sample/edit',
@@ -1265,26 +1267,27 @@ test('your trip: the Trip tab opens it at its stage, and the bar moves between p
   await page.waitForSelector('#tl-title');
   assert.equal(await page.innerText('#tl-title'), 'Kyoto');
   assert.equal(await stages(page), 'Plan+ Log* Story');
-  await page.click('.tp-bar a[href="#/story/my-trip"]');
+  await page.click('.tp-bar a[href="#/story/my-trip-next"]');
   await page.waitForSelector('.empty .btn[href="#/log"]');
   assert.equal(await stages(page), 'Plan+ Log Story*');
   assert.equal(await page.locator('.tp-example').count(), 1, 'no door to the sample story');
   // The tab brings you back to the trip page you had open, and old links land there too.
-  assert.equal(await tab(page), '#/story/my-trip');
+  assert.equal(await tab(page), '#/story/my-trip-next');
   await go(page, '#/');
   await go(page, '#/my-trips');
-  assert.equal(await page.evaluate(() => location.hash), '#/story/my-trip');
+  assert.equal(await page.evaluate(() => location.hash), '#/story/my-trip-next');
   assert.deepEqual(page.errors, []);
   await page.context().close();
 
-  // On the road the tab opens the log, and afterwards the story.
+  // On the road the tab opens the log. Afterwards, with nothing logged, the plan: the next trip
+  // starts there.
   page = await on('2027-07-12T10:00:00');
   assert.equal(await tab(page), '#/log');
   await go(page, '#/log');
   assert.equal(await stages(page), 'Plan Log*+ Story');
   await page.context().close();
   page = await on('2027-08-01T10:00:00');
-  assert.equal(await tab(page), '#/story/my-trip');
+  assert.equal(await tab(page), '#/trip');
   await page.context().close();
 
   // With no trip, home keeps its door to the sample. The sample sits under Trip with its log and
@@ -1305,6 +1308,72 @@ test('your trip: the Trip tab opens it at its stage, and the bar moves between p
   assert.equal(await page.getAttribute('.nav a.active', 'data-nav'), 'feed');
   // The sample is not your trip, so the tab still opens your (empty) plan.
   assert.equal(await tab(page), '#/trip');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('trips over time on one phone: each has its own days and story, and the next plan starts clean', async () => {
+  // Kyoto last December; then Osaka, planned from 10 July and being logged.
+  const log = {
+    v: 1,
+    stops: [
+      { uid: 'k1', date: '2026-12-05', in: '10:00', out: '11:00', place: 'kyoto-kiyomizu' },
+      { uid: 'k2', date: '2026-12-06', in: '10:00', out: '11:00', place: 'kyoto-fushimi' },
+      { uid: 'o1', date: '2027-07-10', in: '10:00', out: '11:00', place: 'osaka-castle' },
+      { uid: 'o2', date: '2027-07-12', in: '09:00', out: '', place: 'osaka-castle' },
+    ],
+  };
+  const on = async (when) => {
+    const page = await openApp(browser, origin, {
+      state: { trip: ['osaka'], startDate: '2027-07-10' },
+      hash: '#/trip',
+    });
+    await page.clock.install({ time: new Date(when) });
+    await page.evaluate((l) => localStorage.setItem('roam-trip-log', JSON.stringify(l)), log);
+    await page.reload();
+    await page.waitForSelector('.tp-trips');
+    return page;
+  };
+  const cards = (page) =>
+    page.$$eval('.tp-trip', (l) =>
+      l.map(
+        (a) => `${a.querySelector('strong').textContent} · ${a.querySelector('small').textContent}`,
+      ),
+    );
+  const days = (page) => page.$$eval('#tl-days .chip', (l) => l.map((c) => c.textContent));
+
+  let page = await on('2027-07-12T12:00:00');
+  assert.deepEqual(await cards(page), ['Osaka · On the road · day 3', 'Kyoto · Story · Dec 2026']);
+  // Today's log holds this trip's days only.
+  await go(page, '#/log');
+  assert.deepEqual(await days(page), ['Today', 'Sat 10 Jul']);
+  // December has a log of its own, with no today in it, and a story of its own.
+  await go(page, '#/log/2026-12-05');
+  assert.equal(await page.innerText('#tl-title'), 'Kyoto');
+  assert.deepEqual(await days(page), ['Sun 6 Dec', 'Sat 5 Dec']);
+  assert.equal(await page.locator('[data-action="tl-here"]').count(), 0);
+  await page.$eval('.tl-storydoor', (a) => a.click());
+  await page.waitForSelector('.st-facts');
+  assert.equal(await page.evaluate(() => location.hash), '#/story/my-trip-2026-12-05');
+  assert.match(await page.innerText('.st-facts'), /2\s+days\b/);
+  // The latest story is Osaka's.
+  await go(page, '#/story/my-trip');
+  await page.waitForSelector('.st-facts');
+  assert.equal(await page.evaluate(() => location.hash), '#/story/my-trip-2027-07-10');
+  assert.match(await page.innerText('.story-hero h1'), /Osaka/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+
+  // Once Osaka is over its plan offers the next trip: the plan clears, both trips stay, and
+  // Undo brings the plan back.
+  page = await on('2027-08-01T12:00:00');
+  await page.click('[data-action="tp-next"]');
+  await page.waitForSelector('.starter-grid');
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.startDate]), [[], '']);
+  assert.deepEqual(await cards(page), ['Osaka · Story · Jul 2027', 'Kyoto · Story · Dec 2026']);
+  await page.click('.toast button');
+  await page.waitForSelector('.tripcover');
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.startDate]), [['osaka'], '2027-07-10']);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

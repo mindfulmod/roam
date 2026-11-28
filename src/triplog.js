@@ -188,7 +188,7 @@ function renderTripLog(day, params = null) {
   }
   // The log is the middle stage of a trip: the bar above leads to its plan and its story. The
   // log picker under the heading stands in for the row of your trips, which would repeat it.
-  const trip = shared ? tpSharedById(shared) : tpPhone(true);
+  const trip = shared ? tpSharedById(shared) : tlTrip();
   tpRemember(trip, 'log');
   $('#app').innerHTML =
     `<div class="wrap story-page log-page tl-page">${tpBarHtml(trip, 'log', { row: false })}<header class="lg-head"><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : trip.named ? esc(trip.title) : 'Log the trip'}</h1><p class="muted">${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
@@ -249,10 +249,33 @@ function tripLogLeave() {
   TL = null;
   tsWatch(false);
 }
+// The trip on this phone that the open day belongs to (trips.js).
+const tlTrip = () => (TL.day !== tlToday() && tpRunOn(TL.day)) || tpPhoneNow();
+// The days the log offers, newest first: on a shared trip all of them; on this phone those of the
+// trip the open day belongs to, with today while that trip is the one under way.
+function tlDates() {
+  const today = tlToday();
+  if (TL.shared) return [...new Set([today, ...TL.log.stops.map((s) => s.date)])].sort().reverse();
+  const runs = tpRunsOf(TL.log.stops),
+    now = tpTodayRun(runs, TL.log.stops),
+    r = runs.find((x) => x.from <= TL.day && TL.day <= x.to) || now;
+  return [...new Set([...(r === now ? [today] : []), ...(r?.days || [])])].sort().reverse();
+}
+// On this phone the heading and the bar follow the trip of the open day: logging a trip's first
+// stop, or opening a day of another trip, changes them.
+function tlHead() {
+  const t = tlTrip(),
+    title = t.named ? t.title : 'Log the trip',
+    h = $('#tl-title');
+  if (h && h.textContent !== title) h.textContent = title;
+  if (tpOn?.sig === tpSig(t)) return;
+  tpSwap(t, 'log', { row: false });
+  tpRemember(t, 'log');
+}
 function tlShow() {
   const today = tlToday(),
-    dates = [...new Set([today, ...TL.log.stops.map((s) => s.date)])].sort().reverse();
-  if (!dates.includes(TL.day)) TL.day = today;
+    dates = tlDates();
+  if (!dates.includes(TL.day)) TL.day = dates.includes(today) ? today : dates[0];
   // One day has nothing to switch between, so the row only appears from the second day.
   $('#tl-days').hidden = dates.length < 2;
   $('#tl-days').innerHTML = dates
@@ -274,6 +297,7 @@ function tlShow() {
       tlStoryDoor() +
       tlCatchDoor();
   if (TL.shared) tgHead();
+  else tlHead();
   tlpFill($('#tl-panel'));
   tlMap();
 }

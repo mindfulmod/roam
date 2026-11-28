@@ -56,8 +56,13 @@ function saveTopFive(cid) {
 function toggleTrip(id, quiet = false) {
   if (!validCity(id)) return;
   const had = inTrip(id),
-    at = S.trip.indexOf(id);
+    at = S.trip.indexOf(id),
+    // The last city out ends the plan: it lets go of a trip with friends, and of its dates too
+    // once the trip is over, so the next plan does not take them on (trips.js). Undo brings both.
+    was = had && S.trip.length === 1 ? { with: S.with, startDate: S.startDate } : null,
+    over = was && tpOfPlan()?.now === 'story';
   S.trip = had ? S.trip.filter((x) => x !== id) : [...S.trip, id];
+  if (was) Object.assign(S, { with: '', startDate: over ? '' : S.startDate });
   if (!S.days[id]) S.days[id] = C[id].days;
   persist();
   $$(`[data-action="trip-toggle"][data-id="${id}"]`).forEach((b) => {
@@ -82,6 +87,7 @@ function toggleTrip(id, quiet = false) {
       run: () => {
         if (inTrip(id)) return;
         S.trip.splice(Math.min(at, S.trip.length), 0, id);
+        if (was && S.trip.length === 1) Object.assign(S, was);
         persist();
         route();
       },
@@ -501,7 +507,7 @@ function renderTrip() {
   }
   // The plan is the first stage of the trip on this phone; its log and story are a tap away.
   // With nothing planned or logged here, the trips you log with friends are still listed.
-  const trip = tpPhone(),
+  const trip = tpOfPlan(),
     bar = trip ? tpBarHtml(trip, 'plan') : tpRowHtml(tpTrips(), null);
   if (trip) tpRemember(trip, 'plan');
   else tpPull();
@@ -514,7 +520,7 @@ function renderTrip() {
     days = totalDays() + transferDays(),
     when = trip.starts ? tpRange(trip.starts, trip.ends) : 'Your trip';
   $('#app').innerHTML =
-    `<div class="wrap trippage">${bar}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="citytabs triptabs" role="tablist">${[
+    `<div class="wrap trippage">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
       ['cost', 'Cost'],
       ['share', 'Share'],

@@ -100,7 +100,8 @@ function route() {
   else if (parts[0] === 't' && parts[1]) renderShared(parts[1]);
   else if (parts[0] === 'my-trips') return renderMyTrips();
   else if (parts[0] === 'log') renderTripLog(parts[1] || '', params);
-  else if (parts[0] === 'story' && parts[1] === TL_STORY) renderMyStory();
+  else if (parts[0] === 'story' && TL_STORY_ID.test(parts[1] || ''))
+    renderMyStory(TL_STORY_ID.exec(parts[1])[1] || '');
   else if (parts[0] === 'story' && TG_STORY.test(parts[1] || ''))
     renderTripStory(TG_STORY.exec(parts[1])[1]);
   else if (parts[0] === 'story' && parts[2] === 'log') renderLog(parts[1] || '', parts[3] || '');

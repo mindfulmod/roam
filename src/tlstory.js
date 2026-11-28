@@ -1,11 +1,15 @@
-// Your log, told as a story (#/story/my-trip). The story page draws it exactly like the shared
-// samples: route, days, time at each place and the photos you picked. Until accounts arrive it
-// is built on this phone from the log, and only you can see it. To change it, fix the log.
-const TL_STORY = 'my-trip';
+// Your log, told as a story (#/story/my-trip-<first day>). The story page draws it exactly like the
+// shared samples: route, days, time at each place and the photos you picked. Until accounts arrive
+// it is built on this phone from the log, and only you can see it. To change it, fix the log.
+// Each trip this phone logged (trips.js) has its own story. "#/story/my-trip" opens the latest,
+// and "#/story/my-trip-next" the one still to come, which has nothing logged yet.
+const TL_STORY = 'my-trip',
+  TL_STORY_ID = /^my-trip(?:-(\d{4}-\d{2}-\d{2}|next))?$/;
 
-// Builds the story from the log and makes its photos (kept in IndexedDB) drawable by photoTag.
-async function tlStoryBuild() {
-  const stops = tlRead().stops;
+// Builds the story of trip `r` (a run of the log, trips.js) and makes its photos (kept in
+// IndexedDB) drawable by photoTag.
+async function tlStoryBuild(r) {
+  const stops = r?.stops || [];
   if (!stops.length) return null;
   const ids = stops.flatMap((s) => s.photos.map((x) => x.id));
   await Promise.all(
@@ -52,7 +56,7 @@ async function tlStoryBuild() {
         : `${list.slice(0, 2).join(', ')} and ${list.length - 2} more`,
     firstPhoto = ids.find((id) => PHOTO[id]),
     firstPlace = stops.find((s) => s.place)?.place;
-  return (STORIES[TL_STORY] = {
+  return (STORIES[`${TL_STORY}-${r.from}`] = {
     local: true,
     title: cityIds.length ? listNames(cityIds.map((id) => C[id].name)) : 'Your trip',
     blurb: 'Logged as it happened',
@@ -69,19 +73,27 @@ async function tlStoryBuild() {
     })),
   });
 }
-function renderMyStory() {
+// `arg` is a day of the trip to show, "next" for the one still to come, or "" for the latest.
+function renderMyStory(arg = '') {
   headerActive('trip');
+  const runs = tpRuns(),
+    r = arg === 'next' ? null : arg ? runs.find((x) => x.from <= arg && arg <= x.to) : runs.at(-1);
+  // One address per trip: the day it starts. A trip no longer there gives way to the latest.
+  if (r && arg !== r.from) return location.replace(`#/story/${TL_STORY}-${r.from}`);
+  if (!r && arg && arg !== 'next') return location.replace(`#/story/${TL_STORY}`);
+  if (!r) {
+    // Still to come: the plan's trip, or a new one. Once something is logged it has a story.
+    const trip = tpPlanHome(runs)?.alone ? tpPlanTrip() : tpPhoneNow();
+    if (trip.run) return location.replace(trip.story);
+    tpRemember(trip, 'story');
+    $('#app').innerHTML =
+      `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. Your story builds itself from that.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+    return;
+  }
   $('#app').innerHTML = loadingPage();
   const at = location.hash;
-  tlStoryBuild().then(
-    (st) => {
-      if (location.hash !== at) return;
-      if (st) return renderStory(TL_STORY);
-      const trip = tpPhone(true);
-      tpRemember(trip, 'story');
-      $('#app').innerHTML =
-        `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. Your story builds itself from that.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
-    },
+  tlStoryBuild(r).then(
+    (st) => location.hash === at && st && renderStory(`${TL_STORY}-${r.from}`),
     () => location.hash === at && ($('#app').innerHTML = loadFailed()),
   );
 }
@@ -90,4 +102,4 @@ const tlStoryDoor = () =>
     ? ''
     : TL.shared
       ? `<a class="lg-try tl-storydoor" href="#/story/t-${TL.shared}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and everyone’s photos, built from the group’s log. Only the travellers can see it.</small></span>${icon('arrow')}</a>`
-      : `<a class="lg-try tl-storydoor" href="#/story/${TL_STORY}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and your photos, built from this log. Only you can see it.</small></span>${icon('arrow')}</a>`;
+      : `<a class="lg-try tl-storydoor" href="${esc(tpRunOn(TL.day)?.story || `#/story/${TL_STORY}`)}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and your photos, built from this log. Only you can see it.</small></span>${icon('arrow')}</a>`;
