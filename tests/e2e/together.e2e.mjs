@@ -136,7 +136,7 @@ test('Alex starts a shared trip from the plan; the log and photo move in; Sam jo
   assert.match(trip, /^[0-9a-f-]{36}$/, 'the trip was not made');
   assert.equal(
     one(
-      `select string_agg(status, ',' order by status) from public.trip_travellers where trip_id = '${trip}'`,
+      `select string_agg(status::text, ',' order by status::text) from public.trip_travellers where trip_id = '${trip}'`,
     ),
     'active,invited',
   );
@@ -202,7 +202,7 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
 
   // Sam got there five minutes before Alex logged it: a suggestion, which Alex takes.
   const logged = one(
-    `select to_char(arrived_at, 'HH24:MI') from public.trip_stops where trip_id = '${trip}'`,
+    `select left(arrived_at::text, 5) from public.trip_stops where trip_id = '${trip}'`,
   );
   const [h, m] = logged.split(':').map(Number);
   let mins = Math.max(0, h * 60 + m - 5);
@@ -215,7 +215,7 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
   await b.$eval('.tg-fix', (f) => f.requestSubmit());
   await toastSays(b, /Suggested to Alex/);
   await inDb(
-    `select count(*) from public.trip_stop_corrections where trip_id = '${trip}' and status = 'open' and to_char(arrived_at, 'HH24:MI') = '${earlier}'`,
+    `select count(*) from public.trip_stop_corrections where trip_id = '${trip}' and status = 'open' and left(arrived_at::text, 5) = '${earlier}'`,
     '1',
     'the suggestion was not sent',
   );
@@ -227,7 +227,7 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
   );
   await tap(a, '.tg-fix.ask [data-action="tg-take"]');
   await inDb(
-    `select to_char(arrived_at, 'HH24:MI') from public.trip_stops where trip_id = '${trip}'`,
+    `select left(arrived_at::text, 5) from public.trip_stops where trip_id = '${trip}'`,
     earlier,
     'taking it did not change the stop',
   );
