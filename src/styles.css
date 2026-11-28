@@ -7080,11 +7080,6 @@ a.fact b {
 .tc-total b {
   font-size: 19px;
 }
-.tripbar {
-  display: flex;
-  gap: 10px;
-  margin: 16px 0 0;
-}
 .triptabs {
   margin-top: 14px;
   scroll-margin-top: 80px;
@@ -7505,10 +7500,6 @@ a.fact b {
   }
   .tc-total b {
     font-size: 15px;
-  }
-  .tripbar .btn {
-    flex: 1;
-    justify-content: center;
   }
   .rc-places {
     margin: 14px -14px 0;

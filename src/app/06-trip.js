@@ -499,16 +499,23 @@ function renderTrip() {
     tripMap.remove();
     tripMap = null;
   }
+  // The plan is the first stage of the trip on this phone; its log and story are a tap away.
+  // With nothing planned or logged here, the trips you log with friends are still listed.
+  const trip = tpPhone(),
+    bar = trip ? tpBarHtml(trip, 'plan') : tpRowHtml(tpTrips(), null);
+  if (trip) tpRemember(trip, 'plan');
+  else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage"><div class="pagehead"><div><h1>Your trip</h1><p>Start from a ready-made trip, or pick your own cities.</p></div></div><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button><button class="inline-link" data-action="import">${icon('upload')} Open a backup file</button></div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details>${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1><p>Start from a ready-made trip, or pick your own cities.</p></div></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button><button class="inline-link" data-action="import">${icon('upload')} Open a backup file</button></div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details>${footer()}</div>`;
     return;
   }
   const cost = tripCost(),
-    days = totalDays() + transferDays();
+    days = totalDays() + transferDays(),
+    when = trip.starts ? tpRange(trip.starts, trip.ends) : 'Your trip';
   $('#app').innerHTML =
-    `<div class="wrap trippage"><section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">YOUR TRIP</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="tripbar"><a class="btn" href="#/log">${icon('pin')} Log the trip</a><button class="btn ghost" data-action="share">${icon('share')} Share</button></div><div class="citytabs triptabs" role="tablist">${[
-      ['plan', 'Plan'],
+    `<div class="wrap trippage">${bar}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="citytabs triptabs" role="tablist">${[
+      ['plan', 'Route'],
       ['cost', 'Cost'],
       ['share', 'Share'],
     ]

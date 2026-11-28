@@ -43,8 +43,14 @@ async function phone(fake, id, { hash = '#/log', time = `${DAY}T09:00:00`, state
   if (hash.startsWith('#/log')) await page.waitForSelector('#tg-bar .tg-logs');
   return page;
 }
+// Found and clicked in one go: between two steps a page that draws itself again (the account
+// page does, once its fresh copy arrives) could take the button away and swallow the tap.
 const tap = async (page, sel) => {
-  await page.$eval(sel, (el) => el.click());
+  await page.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) throw new Error(`Nothing on the page matches ${s}`);
+    el.click();
+  }, sel);
   await page.waitForTimeout(150);
 };
 const has = (page, sel, re) =>
@@ -373,6 +379,11 @@ test('catching up from photos on a shared trip: photos join a friend’s stop, t
   await has(b, '#app', /Only the 2 travellers can see this/);
   await has(b, '#app', /Kiyomizu[\s\S]*Fushimi/);
   await fits(b);
+  // The shared trip's story sits under Trip, a tap from its log, in the row of Sam's trips.
+  assert.equal(await b.getAttribute('.nav a.active', 'data-nav'), 'trip');
+  assert.equal(await b.getAttribute('.tp-bar a[aria-current]', 'href'), `#/story/t-${trip}`);
+  assert.equal(await b.getAttribute('.tp-bar a:not([aria-current])', 'href'), `#/log?trip=${trip}`);
+  assert.equal(await b.getAttribute('.tp-trip[aria-current]', 'href'), `#/log?trip=${trip}`);
   await b.evaluate(() => (location.hash = '#/log/2027-07-12'));
   await has(b, '.tl-list', /Kiyomizu[\s\S]*Fushimi/);
   await b.waitForFunction(
@@ -438,6 +449,6 @@ test('a refused change stays in sight, signing out warns about unsent changes, l
   await tap(a, '[data-action="tg-leave-go"]');
   await waitToast(a, /You left the trip/);
   assert.ok(!fake.travellers.some((t) => t.account_id === alex));
-  assert.equal(await a.innerText('#tl-title'), 'Log the trip');
+  assert.equal(await a.innerText('#tl-title'), 'Kyoto');
   await done(a, b);
 });

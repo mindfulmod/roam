@@ -378,7 +378,7 @@ let growFrom = null,
 // Moving between the main tabs slides the page the way the tab moved (left or right), while
 // the top bar and tab bar stay put. Other moves keep a short cross-fade.
 const TAB_ORDER = ['', 'map', 'feed', 'saved', 'trip'];
-const tabOf = (h) => TAB_ORDER.indexOf(h.replace(/^#\/?/, '').split(/[/?]/)[0]);
+const tabOf = (h) => TAB_ORDER.indexOf(tpTabOf(h.replace(/^#\/?/, '').split('?')[0].split('/')));
 window.addEventListener('hashchange', () => {
   const img = growFrom,
     from = tabOf(lastHash),

@@ -186,8 +186,12 @@ function renderTripLog(day, params = null) {
     tlCloseOld();
     tlpTidy(TL.log.stops);
   }
+  // The log is the middle stage of a trip: the bar above leads to its plan and its story. The
+  // log picker under the heading stands in for the row of your trips, which would repeat it.
+  const trip = shared ? tpSharedById(shared) : tpPhone(true);
+  tpRemember(trip, 'log');
   $('#app').innerHTML =
-    `<div class="wrap story-page log-page tl-page"><header class="lg-head"><a class="inline-link" href="#/trip">${icon('left')}<span>Your trip</span></a><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : 'Log the trip'}</h1><p class="muted">${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
+    `<div class="wrap story-page log-page tl-page">${tpBarHtml(trip, 'log', { row: false })}<header class="lg-head"><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : trip.named ? esc(trip.title) : 'Log the trip'}</h1><p class="muted">${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="tl-map" aria-label="Map of the places logged"></div></div><div class="chips story-days" id="tl-days" role="tablist"></div></div>` +
     `<div class="story-timeline lg-panel" id="tl-panel"></div></div>${footer()}</div>`;
   const map = (TL.map = L.map('tl-map', {
@@ -238,6 +242,8 @@ async function tlOffline() {
   if (!TL.catch && !$('.modal-backdrop')) tlShow();
 }
 function tripLogLeave() {
+  // As on the story: end a zoom that is under way before the map goes.
+  if (TL?.map?._animatingZoom) TL.map._onZoomTransitionEnd();
   TL?.map?.remove();
   tlLastPos = TL?.pos || tlLastPos;
   TL = null;

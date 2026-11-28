@@ -164,6 +164,7 @@ function updateCounts() {
   });
   socHeader();
   updateMiniCart();
+  tpNavHref();
 }
 function headerActive(page) {
   $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));

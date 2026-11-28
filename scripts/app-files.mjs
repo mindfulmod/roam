@@ -20,6 +20,7 @@ export const FEATURE_FILES = [
   'src/tlstory.js',
   'src/tlsync.js',
   'src/tlgroup.js',
+  'src/trips.js',
   'src/edit.js',
   'src/choose.js',
 ];

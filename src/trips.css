@@ -1,0 +1,274 @@
+/* Your trips (src/trips.js): the bar at the top of a trip's plan, log and story that moves
+   between its three stages, the row of your trips above it, and the sample as a door. Theme
+   tokens only, so dark mode needs no extra pass. */
+.tp-bar {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 4px;
+  max-width: 440px;
+  margin: 18px 0 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.tp-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.tp-stage .icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.tp-stage:hover {
+  color: var(--ink);
+}
+.tp-stage.on {
+  background: var(--teal2);
+  color: var(--teal);
+}
+/* The stage the trip is at now: a small orange dot with a soft ring, like a light that is on. */
+.tp-now {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  box-shadow: 0 0 0 3px var(--teal2);
+}
+.tp-stage.on .tp-now {
+  box-shadow: 0 0 0 3px var(--white);
+}
+.tp-stage:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+/* Your trips: one small card each, in a row that scrolls sideways on a phone. */
+.tp-trips {
+  margin: 18px 0 0;
+}
+.tp-trips h2 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tp-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tp-row::-webkit-scrollbar {
+  display: none;
+}
+.tp-trip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 228px;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tp-trip.on {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.tp-trip > img,
+.tp-trip > .nophoto,
+.tp-trip > i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+  overflow: hidden;
+}
+.tp-trip > .nophoto small,
+.tp-trip > .nophoto b {
+  display: none;
+}
+.tp-trip > i {
+  display: grid;
+  place-items: center;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.tp-trip > i .icon {
+  width: 20px;
+  height: 20px;
+}
+.tp-trip > span {
+  min-width: 0;
+}
+.tp-trip strong,
+.tp-trip small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tp-trip strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.tp-trip small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+/* Where a trip ends up: the sample story as one wide card. */
+.tp-example {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 0 22px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tp-example > img,
+.tp-example > .nophoto {
+  width: 64px;
+  height: 64px;
+  border-radius: 13px;
+  object-fit: cover;
+}
+.tp-example span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tp-example em {
+  align-self: flex-start;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--teal2);
+  color: var(--teal);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tp-example small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tp-example > .icon {
+  color: var(--teal);
+}
+.empty + .tp-example {
+  margin-top: 18px;
+}
+
+/* Once you have a trip, Help me choose has the home page's quick row to itself. */
+.home-quick.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* What sits under the bar keeps a steady gap to it. */
+.tp-bar + .tripcover,
+.tp-bar + .story-hero,
+.tp-bar + .pagehead,
+.tp-bar + .empty {
+  margin-top: 16px;
+}
+.tp-bar + .lg-head {
+  padding-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .tp-bar {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .tp-trips {
+    margin-top: 12px;
+  }
+  .tp-row {
+    margin: 0 -18px;
+    padding: 0 18px;
+    scroll-padding: 0 18px;
+  }
+  .tp-trip {
+    width: 212px;
+  }
+  .tp-bar + .tripcover,
+  .tp-bar + .story-hero,
+  .tp-bar + .pagehead,
+  .tp-bar + .empty {
+    margin-top: 12px;
+  }
+  .tp-bar + .pagehead {
+    margin-top: 18px;
+  }
+}
+
+/* Short phones (iPhone SE and the like): on the log, "I'm here" and its two alternatives have to
+   stay on the first screen without shrinking the map. So the bar slims down, and the trip's name
+   is left to screen readers: the bar already says this is the log. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .tl-page .tp-bar {
+    margin-top: 6px;
+    padding: 3px;
+  }
+  .tl-page .tp-stage {
+    min-height: 34px;
+    padding: 4px 8px;
+  }
+  .tl-page .tp-bar + .lg-head {
+    padding: 0 0 4px;
+  }
+  .tl-page .tp-bar + .lg-head h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tl-page .lg-panel {
+    padding-top: 8px;
+  }
+}
+
+@media print {
+  .tp-bar,
+  .tp-trips {
+    display: none;
+  }
+}
