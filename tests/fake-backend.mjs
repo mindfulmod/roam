@@ -1,7 +1,8 @@
 // A stand-in for the accounts project, for browser tests of the sign-in, invite and friends
-// screens. It answers the calls the app makes the way Supabase's sign-in service and database
-// API do, from a small model kept in memory. The real rules are tested elsewhere: in
-// supabase/tests (npm run test:db) and on a real local Supabase (tests/e2e, Accounts check).
+// screens, and of logging a trip together. It answers the calls the app makes the way
+// Supabase's sign-in service, database API and file storage do, from a small model kept in
+// memory. The real rules are tested elsewhere: in supabase/tests (npm run test:db) and on a real
+// local Supabase (tests/e2e, Accounts check).
 import { randomUUID, randomBytes } from 'node:crypto';
 
 export const FAKE_URL = 'https://backend.test';
@@ -27,6 +28,18 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
     access = new Map(), // access token -> user id
     refresh = new Map(), // refresh token -> user id
     calls = [];
+  // Trips logged together (supabase/migrations/20261128000200_trip_log_sync.sql).
+  const trips = new Map(), // id -> { id, title, starts_on, ends_on, log_version, created_at }
+    travellers = [], // { trip_id, account_id, status, invited_by, created_at }
+    approvals = [], // { trip_id, invitee_id, traveller_id }
+    places = new Map(), // places members added: id -> row
+    stops = new Map(), // id -> row
+    photos = new Map(), // id -> row
+    hides = [], // { photo_id, hidden_by }
+    fixes = new Map(), // suggested corrections: id -> row
+    absences = [], // { trip_id, stop_id, account_id }
+    files = new Map(), // 'trip/photo.jpg' in the trip-photos bucket -> { body, type, owner }
+    offline = { on: false }; // while on, every call fails as if there were no signal
   const now = () => new Date().toISOString();
   const byId = (id) => [...users.values()].find((u) => u.id === id);
   const isMember = (id) => profiles.has(id);
@@ -76,6 +89,152 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
     };
   }
   const eq = (q, k) => q.get(k)?.replace(/^eq\./, '');
+
+  // ---------------------------------------------------------------- trips
+  const traveller = (me, trip) =>
+    travellers.some((t) => t.trip_id === trip && t.account_id === me && t.status === 'active');
+  const bump = (trip) => trips.has(trip) && trips.get(trip).log_version++;
+  const name = (id) => profiles.get(id)?.display_name || null;
+  const refused = (table) => [
+    403,
+    { code: '42501', message: `new row violates row-level security policy for table "${table}"` },
+  ];
+  const plain = (v, lines = false) =>
+    v == null ||
+    !(lines ? /[\x01-\x09\x0b-\x1f\x7f-\x9f‪-‮⁦-⁩﻿]/ : /[\x01-\x1f\x7f-\x9f‪-‮⁦-⁩﻿]/).test(v);
+  const unplain = (table, check) => [
+    400,
+    {
+      code: '23514',
+      message: `new row for relation "${table}" violates check constraint "${check}"`,
+    },
+  ];
+  const hm = (t) => (t ? String(t).slice(0, 5) : null);
+  const later = (a, b) => !a || !b || hm(b) > hm(a);
+  function dropStop(id) {
+    const s = stops.get(id);
+    stops.delete(id);
+    for (const p of photos.values()) if (p.stop_id === id) p.stop_id = null;
+    for (const [k, c] of fixes) if (c.stop_id === id) fixes.delete(k);
+    for (let i = absences.length - 1; i >= 0; i--)
+      if (absences[i].stop_id === id) absences.splice(i, 1);
+    return s;
+  }
+  // Leaving takes your part with you: photos, notes, suggestions and "I wasn't there" go, your
+  // name comes off your stops, the places stay. Files are left for the daily sweep.
+  function leave(trip, id) {
+    for (const [k, p] of photos)
+      if (p.trip_id === trip && p.added_by === id) {
+        photos.delete(k);
+        for (let i = hides.length - 1; i >= 0; i--) if (hides[i].photo_id === k) hides.splice(i, 1);
+      }
+    for (const s of stops.values())
+      if (s.trip_id === trip && s.logged_by === id)
+        Object.assign(s, { logged_by: null, note: null });
+    for (const [k, c] of fixes) if (c.trip_id === trip && c.proposed_by === id) fixes.delete(k);
+    for (let i = absences.length - 1; i >= 0; i--)
+      if (absences[i].trip_id === trip && absences[i].account_id === id) absences.splice(i, 1);
+    for (let i = hides.length - 1; i >= 0; i--)
+      if (hides[i].hidden_by === id && photos.get(hides[i].photo_id)?.trip_id === trip)
+        hides.splice(i, 1);
+  }
+  function makeTrip(title, starts, ends, who) {
+    const id = randomUUID();
+    trips.set(id, {
+      id,
+      title,
+      starts_on: starts || null,
+      ends_on: ends || null,
+      log_version: 0,
+      created_at: now(),
+    });
+    travellers.push({
+      trip_id: id,
+      account_id: who,
+      status: 'active',
+      invited_by: null,
+      created_at: now(),
+    });
+    return id;
+  }
+  function tripLog(me, trip) {
+    const t = trips.get(trip),
+      on = traveller(me, trip),
+      mine = (list) => list.filter((x) => x.trip_id === trip);
+    const used = new Set([
+      ...mine([...stops.values()]).map((s) => s.place_id),
+      ...mine([...fixes.values()])
+        .filter((c) => c.status === 'open' && c.place_id)
+        .map((c) => c.place_id),
+    ]);
+    return {
+      version: t.log_version,
+      trip: { id: t.id, title: t.title, starts_on: t.starts_on, ends_on: t.ends_on },
+      role: on ? 'traveller' : 'viewer',
+      travellers: mine(travellers).map((x) => ({
+        id: x.account_id,
+        name: name(x.account_id),
+        status: x.status,
+      })),
+      stops: mine([...stops.values()])
+        .sort(
+          (a, b) =>
+            a.day.localeCompare(b.day) ||
+            hm(a.arrived_at).localeCompare(hm(b.arrived_at)) ||
+            a.created_at.localeCompare(b.created_at),
+        )
+        .map((s) => ({
+          id: s.id,
+          place: s.place_id,
+          day: s.day,
+          in: hm(s.arrived_at),
+          out: hm(s.left_at),
+          est: s.est === true,
+          note: s.note,
+          by: s.logged_by,
+          at: s.created_at,
+        })),
+      places: [...places.values()]
+        .filter((p) => used.has(p.id))
+        .map((p) => ({
+          id: p.id,
+          name: p.name,
+          local: p.local_name,
+          lat: p.lat,
+          lon: p.lon,
+          city: p.city_id,
+          osm: p.osm_ref,
+          by: p.created_by,
+        })),
+      photos: mine([...photos.values()]).map((p) => ({
+        id: p.id,
+        stop: p.stop_id,
+        by: p.added_by,
+        caption: p.caption,
+        taken: p.taken_at ? String(p.taken_at).slice(0, 16) : null,
+        w: p.width,
+        h: p.height,
+        hidden: hides.some((h) => h.photo_id === p.id),
+        hidden_by_me: hides.some((h) => h.photo_id === p.id && h.hidden_by === me),
+      })),
+      corrections: on
+        ? mine([...fixes.values()]).map((c) => ({
+            id: c.id,
+            stop: c.stop_id,
+            by: c.proposed_by,
+            place: c.place_id,
+            day: c.day,
+            in: hm(c.arrived_at),
+            out: hm(c.left_at),
+            remove: c.remove === true,
+            reason: c.reason,
+            status: c.status,
+            at: c.created_at,
+          }))
+        : [],
+      absences: on ? mine(absences).map((a) => ({ stop: a.stop_id, who: a.account_id })) : [],
+    };
+  }
 
   const rpc = {
     finish_sign_in(me, a) {
@@ -237,6 +396,156 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
           })),
       ];
     },
+    create_trip(me, a) {
+      if (!isMember(me)) return [403, { code: '42501', message: 'Sign in first' }];
+      return [200, makeTrip(a.p_title, a.p_starts_on, a.p_ends_on, me)];
+    },
+    my_trips(me) {
+      return [
+        200,
+        [...trips.values()]
+          .filter((t) => traveller(me, t.id))
+          .sort((a, b) => String(b.starts_on).localeCompare(String(a.starts_on)))
+          .map((t) => ({
+            id: t.id,
+            title: t.title,
+            starts_on: t.starts_on,
+            ends_on: t.ends_on,
+            version: t.log_version,
+            travellers: travellers.filter((x) => x.trip_id === t.id && x.status === 'active')
+              .length,
+          })),
+      ];
+    },
+    trip_log(me, a) {
+      const t = trips.get(a.p_trip);
+      if (!t || !traveller(me, t.id)) return [200, null];
+      if (a.p_version != null && Number(a.p_version) === t.log_version)
+        return [200, { version: t.log_version, same: true }];
+      return [200, tripLog(me, t.id)];
+    },
+    trip_needs(me) {
+      const ready = (trip, who) =>
+        travellers
+          .filter((x) => x.trip_id === trip && x.status === 'active')
+          .every((x) =>
+            approvals.some(
+              (p) => p.trip_id === trip && p.invitee_id === who && p.traveller_id === x.account_id,
+            ),
+          );
+      return [
+        200,
+        {
+          invites: travellers
+            .filter((x) => x.account_id === me && x.status === 'invited')
+            .map((x) => ({
+              trip: x.trip_id,
+              title: trips.get(x.trip_id).title,
+              by: name(x.invited_by),
+              ready: ready(x.trip_id, me),
+            })),
+          approvals: travellers
+            .filter(
+              (x) =>
+                x.status === 'invited' &&
+                traveller(me, x.trip_id) &&
+                !approvals.some(
+                  (p) =>
+                    p.trip_id === x.trip_id &&
+                    p.invitee_id === x.account_id &&
+                    p.traveller_id === me,
+                ),
+            )
+            .map((x) => ({
+              trip: x.trip_id,
+              title: trips.get(x.trip_id).title,
+              id: x.account_id,
+              name: name(x.account_id),
+              by: name(x.invited_by),
+            })),
+          viewers: [],
+          corrections: [...fixes.values()]
+            .filter((c) => {
+              const s = stops.get(c.stop_id);
+              return (
+                c.status === 'open' &&
+                c.proposed_by !== me &&
+                s &&
+                traveller(me, c.trip_id) &&
+                (s.logged_by === me || !s.logged_by)
+              );
+            })
+            .map((c) => ({
+              id: c.id,
+              trip: c.trip_id,
+              title: trips.get(c.trip_id).title,
+              stop: c.stop_id,
+              by: name(c.proposed_by),
+            })),
+        },
+      ];
+    },
+    accept_trip_invite(me, a) {
+      const x = travellers.find(
+        (t) => t.trip_id === a.p_trip && t.account_id === me && t.status === 'invited',
+      );
+      if (!x) return [403, { code: '42501', message: 'No invite to accept' }];
+      if (!rpc.trip_needs(me)[1].invites.find((i) => i.trip === a.p_trip).ready)
+        return [
+          403,
+          { code: '42501', message: 'Not every traveller has approved this invite yet' },
+        ];
+      x.status = 'active';
+      for (let i = approvals.length - 1; i >= 0; i--)
+        if (approvals[i].trip_id === a.p_trip && approvals[i].invitee_id === me)
+          approvals.splice(i, 1);
+      bump(a.p_trip);
+      return [204, null];
+    },
+    close_stop(me, a) {
+      const s = stops.get(a.p_stop);
+      if (!s || !traveller(me, s.trip_id))
+        return [403, { code: '42501', message: 'That stop is not on any of your trips' }];
+      if (s.left_at) return [200, false];
+      if (!a.p_left || hm(a.p_left) <= hm(s.arrived_at))
+        return [400, { code: '23514', message: 'The leaving time has to be after the arrival' }];
+      s.left_at = hm(a.p_left);
+      bump(s.trip_id);
+      return [200, true];
+    },
+    answer_stop_correction(me, a) {
+      const c = fixes.get(a.p_correction);
+      if (!c || !traveller(me, c.trip_id))
+        return [403, { code: '42501', message: 'That suggestion is no longer there' }];
+      const s = stops.get(c.stop_id);
+      if (s.logged_by && s.logged_by !== me)
+        return [403, { code: '42501', message: 'Only the person who logged this stop can answer' }];
+      if (c.status !== 'open') return [200, c.status];
+      if (a.p_accept && c.remove) {
+        dropStop(s.id);
+        bump(c.trip_id);
+        return [200, 'removed'];
+      }
+      if (a.p_accept && !later(c.arrived_at || s.arrived_at, c.left_at || s.left_at))
+        return [
+          400,
+          {
+            code: '23514',
+            message: 'With that change the stop would end before it starts. Fix the times instead',
+          },
+        ];
+      if (a.p_accept) {
+        s.place_id = c.place_id || s.place_id;
+        s.day = c.day || s.day;
+        s.arrived_at = c.arrived_at || s.arrived_at;
+        s.left_at = c.left_at || s.left_at;
+        if (c.arrived_at || c.left_at) s.est = false;
+      }
+      c.status = a.p_accept ? 'accepted' : 'declined';
+      c.answered_at = now();
+      bump(c.trip_id);
+      return [200, c.status];
+    },
     admin_close_report(me, a) {
       if (!admins.has(me)) return [403, { code: '42501', message: 'Admins only' }];
       const r = reports.find((x) => x.id === a.p_report);
@@ -339,7 +648,256 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
       reports.push({ id: randomUUID(), status: 'open', created_at: now(), ...body });
       return [201, null];
     }
+    const t = tripRest(me, method, table, q, body);
+    if (t) return t;
     return [404, { message: `fake backend: no ${method} ${table}` }];
+  }
+
+  // The trip tables. A row sent again with ?on_conflict=id and "ignore duplicates" changes
+  // nothing, as in PostgREST. Rows the rules hide are simply not there for a change.
+  function tripRest(me, method, table, q, body) {
+    const again = (q.get('on_conflict') || '') && true;
+    if (table === 'trip_travellers' && method === 'POST') {
+      if (
+        body.status !== 'invited' ||
+        body.invited_by !== me ||
+        !traveller(me, body.trip_id) ||
+        !friends(me, body.account_id)
+      )
+        return refused(table);
+      if (travellers.some((x) => x.trip_id === body.trip_id && x.account_id === body.account_id))
+        return [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      travellers.push({ ...body, created_at: now() });
+      // Whoever sends an invite has approved it.
+      approvals.push({ trip_id: body.trip_id, invitee_id: body.account_id, traveller_id: me });
+      bump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_travellers' && method === 'DELETE') {
+      const trip = eq(q, 'trip_id'),
+        who = eq(q, 'account_id'),
+        x = travellers.find((r) => r.trip_id === trip && r.account_id === who);
+      if (!x || !(who === me || (x.status === 'invited' && traveller(me, trip)))) return [200, []];
+      if (x.status === 'active') leave(trip, who);
+      travellers.splice(travellers.indexOf(x), 1);
+      for (let i = approvals.length - 1; i >= 0; i--)
+        if (approvals[i].trip_id === trip && approvals[i].invitee_id === who)
+          approvals.splice(i, 1);
+      bump(trip);
+      return [200, [x]];
+    }
+    if (table === 'trip_traveller_approvals' && method === 'POST') {
+      if (body.traveller_id !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (
+        approvals.some(
+          (p) =>
+            p.trip_id === body.trip_id && p.invitee_id === body.invitee_id && p.traveller_id === me,
+        )
+      )
+        return [409, { code: '23505', message: 'duplicate key value violates unique constraint' }];
+      approvals.push({ ...body });
+      return [201, null];
+    }
+    if (table === 'places' && method === 'POST') {
+      if (body.created_by !== me || !/^u-/.test(body.id || '')) return refused(table);
+      if (!plain(body.name) || !plain(body.local_name)) return unplain(table, 'places_plain_text');
+      if (!places.has(body.id)) places.set(body.id, { ...body });
+      return [201, null];
+    }
+    if (table === 'trip_stops' && method === 'POST') {
+      if (body.logged_by !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (stops.has(body.id) && again) return [201, null];
+      if (/^u-/.test(body.place_id) && !places.has(body.place_id))
+        return [
+          409,
+          {
+            code: '23503',
+            message: 'insert or update on table "trip_stops" violates foreign key constraint',
+          },
+        ];
+      if (!plain(body.note, true)) return unplain(table, 'trip_stops_plain_note');
+      if (!later(body.arrived_at, body.left_at)) return unplain(table, 'trip_stops_times');
+      stops.set(body.id, {
+        est: false,
+        note: null,
+        left_at: null,
+        ...body,
+        arrived_at: hm(body.arrived_at),
+        left_at: hm(body.left_at),
+        created_at: now(),
+      });
+      bump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_stops' && (method === 'PATCH' || method === 'DELETE')) {
+      const s = stops.get(eq(q, 'id'));
+      if (!s || !traveller(me, s.trip_id) || (s.logged_by && s.logged_by !== me)) return [200, []];
+      if (method === 'DELETE') {
+        dropStop(s.id);
+        bump(s.trip_id);
+        return [200, [s]];
+      }
+      const next = { ...s };
+      for (const [k, v] of Object.entries(body)) {
+        if (!['place_id', 'day', 'arrived_at', 'left_at', 'note', 'est'].includes(k))
+          return [401, { code: '42501', message: 'permission denied for table trip_stops' }];
+        next[k] = ['arrived_at', 'left_at'].includes(k) ? hm(v) : v;
+      }
+      if (!plain(next.note, true)) return unplain(table, 'trip_stops_plain_note');
+      if (!later(next.arrived_at, next.left_at)) return unplain(table, 'trip_stops_times');
+      Object.assign(s, next);
+      bump(s.trip_id);
+      return [200, [s]];
+    }
+    if (table === 'photos' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (photos.has(body.id) && again) return [201, null];
+      if (body.stop_id && stops.get(body.stop_id)?.trip_id !== body.trip_id)
+        return [
+          409,
+          {
+            code: '23503',
+            message:
+              'insert or update on table "photos" violates foreign key constraint "photos_trip_id_stop_id_fkey"',
+          },
+        ];
+      if (!plain(body.caption)) return unplain(table, 'photos_plain_caption');
+      if ([...photos.values()].filter((p) => p.trip_id === body.trip_id).length >= 300)
+        return [400, { code: '23514', message: 'This trip already has 300 photos' }];
+      photos.set(body.id, { caption: null, stop_id: null, ...body, created_at: now() });
+      bump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'photos' && (method === 'PATCH' || method === 'DELETE')) {
+      const p = photos.get(eq(q, 'id'));
+      if (!p || p.added_by !== me) return [200, []];
+      if (method === 'DELETE') {
+        photos.delete(p.id);
+        for (let i = hides.length - 1; i >= 0; i--)
+          if (hides[i].photo_id === p.id) hides.splice(i, 1);
+      } else Object.assign(p, body);
+      bump(p.trip_id);
+      return [200, [p]];
+    }
+    if (table === 'photo_hides' && method === 'POST') {
+      const p = photos.get(body.photo_id);
+      if (body.hidden_by !== me || !p || !traveller(me, p.trip_id)) return refused(table);
+      if (!hides.some((h) => h.photo_id === p.id && h.hidden_by === me)) {
+        hides.push({ photo_id: p.id, hidden_by: me });
+        bump(p.trip_id);
+      }
+      return [201, null];
+    }
+    if (table === 'photo_hides' && method === 'DELETE') {
+      const i = hides.findIndex(
+        (h) => h.photo_id === eq(q, 'photo_id') && h.hidden_by === me && eq(q, 'hidden_by') === me,
+      );
+      if (i < 0) return [200, []];
+      const [h] = hides.splice(i, 1);
+      bump(photos.get(h.photo_id)?.trip_id);
+      return [200, [h]];
+    }
+    if (table === 'trip_stop_corrections' && method === 'POST') {
+      const s = stops.get(body.stop_id);
+      if (
+        body.proposed_by !== me ||
+        !traveller(me, body.trip_id) ||
+        !s ||
+        s.trip_id !== body.trip_id ||
+        !s.logged_by ||
+        s.logged_by === me
+      )
+        return refused(table);
+      if (fixes.has(body.id) && again) return [201, null];
+      if (!plain(body.reason)) return unplain(table, 'trip_stop_corrections_reason_check');
+      fixes.set(body.id, {
+        place_id: null,
+        day: null,
+        arrived_at: null,
+        left_at: null,
+        remove: false,
+        reason: null,
+        ...body,
+        arrived_at: hm(body.arrived_at),
+        left_at: hm(body.left_at),
+        status: 'open',
+        created_at: now(),
+      });
+      bump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_stop_corrections' && method === 'DELETE') {
+      const c = fixes.get(eq(q, 'id'));
+      if (!c || c.proposed_by !== me || c.status !== 'open') return [200, []];
+      fixes.delete(c.id);
+      bump(c.trip_id);
+      return [200, [c]];
+    }
+    if (table === 'trip_stop_absences' && method === 'POST') {
+      const s = stops.get(body.stop_id);
+      if (body.account_id !== me || !traveller(me, body.trip_id) || s?.logged_by === me)
+        return refused(table);
+      if (!s || s.trip_id !== body.trip_id)
+        return [
+          409,
+          {
+            code: '23503',
+            message:
+              'insert or update on table "trip_stop_absences" violates foreign key constraint',
+          },
+        ];
+      if (!absences.some((a) => a.stop_id === s.id && a.account_id === me)) {
+        absences.push({ trip_id: s.trip_id, stop_id: s.id, account_id: me });
+        bump(s.trip_id);
+      }
+      return [201, null];
+    }
+    if (table === 'trip_stop_absences' && method === 'DELETE') {
+      const i = absences.findIndex(
+        (a) => a.stop_id === eq(q, 'stop_id') && a.account_id === me && eq(q, 'account_id') === me,
+      );
+      if (i < 0) return [200, []];
+      const [a] = absences.splice(i, 1);
+      bump(a.trip_id);
+      return [200, [a]];
+    }
+    return null;
+  }
+
+  // The private trip-photos bucket: <trip>/<photo>.jpg, travellers only, no links.
+  function storage(me, method, p, req) {
+    const m = p.match(
+      /^\/storage\/v1\/object\/(authenticated\/)?trip-photos\/([0-9a-f-]{36})\/([0-9a-f-]{36})\.jpg$/,
+    );
+    const no = (code, error, message) => [400, { statusCode: String(code), error, message }];
+    if (!m) return no(404, 'not_found', 'Object not found');
+    const [, auth, trip, id] = m,
+      key = `${trip}/${id}.jpg`;
+    if (method === 'POST' && !auth) {
+      if (!traveller(me, trip))
+        return no(403, 'Unauthorized', 'new row violates row-level security policy');
+      if (files.has(key)) return no(409, 'Duplicate', 'The resource already exists');
+      const bytes = req.postDataBuffer() || Buffer.alloc(0),
+        type = req.headers()['content-type'] || '';
+      if (bytes.length > 1.5 * 1024 * 1024)
+        return no(413, 'Payload too large', 'The object exceeded the maximum allowed size');
+      if (!/^image\/(jpeg|png|webp)$/.test(type))
+        return no(415, 'invalid_mime_type', `mime type ${type} is not supported`);
+      files.set(key, { body: bytes, type, owner: me });
+      return [200, { Key: 'trip-photos/' + key, Id: randomUUID() }];
+    }
+    if (method === 'GET' && auth) {
+      const f = files.get(key);
+      if (!f || !traveller(me, trip)) return no(404, 'not_found', 'Object not found');
+      return { file: f };
+    }
+    if (method === 'DELETE' && !auth) {
+      const f = files.get(key);
+      if (!f || f.owner !== me) return [200, []];
+      files.delete(key);
+      return [200, [{ name: key }]];
+    }
+    return no(400, 'invalid', 'Not supported here');
   }
 
   async function handle(route) {
@@ -347,6 +905,8 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
       url = new URL(req.url()),
       method = req.method();
     if (method === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+    // No signal: the request never arrives.
+    if (offline.on) return route.abort('internetdisconnected');
     let body = null;
     try {
       body = req.postData() ? JSON.parse(req.postData()) : null;
@@ -400,6 +960,16 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
       return send(204, null);
     }
     if (!me || !byId(me)) return send(401, { code: 'PGRST301', message: 'JWT expired' });
+    if (p.startsWith('/storage/v1/')) {
+      const r = storage(me, method, p, req);
+      if (r.file)
+        return route.fulfill({
+          status: 200,
+          headers: { ...CORS, 'content-type': r.file.type },
+          body: r.file.body,
+        });
+      return send(...r);
+    }
     const m = p.match(/^\/rest\/v1\/rpc\/(\w+)$/);
     if (m) {
       if (!rpc[m[1]]) return send(404, { message: 'no such function' });
@@ -427,6 +997,30 @@ export function fakeBackend({ founder = 'am@example.test' } = {}) {
     admins,
     access,
     refresh,
+    trips,
+    travellers,
+    approvals,
+    places,
+    stops,
+    photos,
+    hides,
+    fixes,
+    absences,
+    files,
+    offline,
+    // A trip made directly, with these members already travelling on it. Returns its id.
+    trip(title, starts, ends, ids) {
+      const id = makeTrip(title, starts, ends, ids[0]);
+      for (const who of ids.slice(1))
+        travellers.push({
+          trip_id: id,
+          account_id: who,
+          status: 'active',
+          invited_by: ids[0],
+          created_at: now(),
+        });
+      return id;
+    },
     // A member made directly, for tests that start with people already in place.
     member(name, email = name.toLowerCase() + '@example.test') {
       const id = randomUUID();

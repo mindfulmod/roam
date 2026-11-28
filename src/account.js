@@ -129,7 +129,7 @@ function acctFlowKeep(f) {
 }
 // Only pages inside the app may follow a sign-in.
 const acctNext = (n) =>
-  typeof n === 'string' && /^(feed|me|account|people\/[0-9a-f-]{36})$/.test(n) ? n : 'feed';
+  typeof n === 'string' && /^(feed|me|account|log|people\/[0-9a-f-]{36})$/.test(n) ? n : 'feed';
 
 function renderSignIn(params) {
   headerActive('me');
@@ -313,15 +313,15 @@ function renderJoin(code) {
 
 // ---------------------------------------------------------------- feed
 function acctFeed() {
+  tsPullNeeds().catch(() => {});
   acctPage('feed', 'Feed', (a) => {
     const needs = acctNeeds(),
       friends = a.people.filter((p) => p.relation === 'friend');
     return (
       `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1><p class="muted">What needs you, then your friends’ travels, newest first.</p></div></header>` +
       acctLeavingNote(a) +
-      (needs.length
-        ? `<section class="soc-needs" aria-label="Needs you"><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}</div></section>`
-        : '') +
+      // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
+      `<section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
       `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div>${
         friends.length
           ? `<div class="soc-friendrow soc-strip" role="list" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" role="listitem" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
@@ -341,7 +341,7 @@ function acctLeavingNote(a) {
 }
 // The header: your initial, and how many friend requests are waiting.
 function acctHeader() {
-  const n = acctNeeds().length,
+  const n = acctNeeds().length + tsNeedCount(),
     me = ACCT?.me;
   $$('.feed-count').forEach((e) => {
     e.textContent = n;
@@ -660,6 +660,9 @@ document.addEventListener('click', async (e) => {
       toast('Select the link and copy it.');
     }
   } else if (a === 'acct-signout') {
+    // Changes to a shared trip that have not gone yet: say so first (tlgroup.js).
+    if (tsWaiting() && !b.dataset.sure) return tgSignOutAsk();
+    closeModal();
     await bkSignOut();
     toast('Signed out. Your saved places and trip are still here.');
     location.hash = '#/';
@@ -753,4 +756,8 @@ document.addEventListener('click', async (e) => {
   }
 });
 // Your avatar and friend requests in the header, as soon as the app opens.
-if (bkSignedIn()) setTimeout(() => acctLoad().then(socHeader, () => {}), 0);
+if (bkSignedIn())
+  setTimeout(() => {
+    acctLoad().then(socHeader, () => {});
+    tsPullNeeds().catch(() => {});
+  }, 0);

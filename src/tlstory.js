@@ -84,6 +84,8 @@ function renderMyStory() {
   );
 }
 const tlStoryDoor = () =>
-  TL.log.stops.length
-    ? `<a class="lg-try tl-storydoor" href="#/story/${TL_STORY}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and your photos, built from this log. Only you can see it.</small></span>${icon('arrow')}</a>`
-    : '';
+  !TL.log.stops.length
+    ? ''
+    : TL.shared
+      ? `<a class="lg-try tl-storydoor" href="#/story/t-${TL.shared}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and everyone’s photos, built from the group’s log. Only the travellers can see it.</small></span>${icon('arrow')}</a>`
+      : `<a class="lg-try tl-storydoor" href="#/story/${TL_STORY}">${icon('route')}<span><strong>See it as a story</strong><small>The route, the time at each place and your photos, built from this log. Only you can see it.</small></span>${icon('arrow')}</a>`;

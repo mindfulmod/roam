@@ -83,24 +83,30 @@ function bkProblem(r) {
   return 'Something went wrong. Please try again.';
 }
 
-async function bkCall(path, { method = 'GET', body, token, prefer, signal } = {}) {
+// `file` sends a Blob as it is (a photo), and `blob: true` hands back the answer as a Blob.
+async function bkCall(
+  path,
+  { method = 'GET', body, file, token, prefer, signal, blob = false, wait = 20000 } = {},
+) {
   const headers = { apikey: BK.key };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (file) headers['Content-Type'] = file.type || 'application/octet-stream';
   if (prefer) headers.Prefer = prefer;
   const stop = new AbortController(),
-    timer = setTimeout(() => stop.abort(), 20000);
+    timer = setTimeout(() => stop.abort(), wait);
   signal?.addEventListener('abort', () => stop.abort());
   try {
     const res = await fetch(BK.url + path, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: file || (body === undefined ? undefined : JSON.stringify(body)),
       signal: stop.signal,
       cache: 'no-store',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
+    if (blob && res.ok) return { ok: true, status: res.status, data: await res.blob() };
     const text = await res.text();
     let data = null;
     try {
@@ -189,9 +195,11 @@ async function bkSignOut() {
 }
 // Forgets the session and everything loaded with it. `why`: 'user', 'expired' or 'gone'.
 function bkSignedOut(why) {
-  const was = Boolean(bkSession);
+  const was = Boolean(bkSession),
+    id = bkMyId();
   bkKeep(null);
   acctForget();
+  if (id) tsSignedOut(id);
   if (was && why === 'expired') toast('You were signed out. Sign in again to see your friends.');
   if (was) socHeader();
 }
@@ -202,6 +210,7 @@ addEventListener('storage', (e) => {
   bkSession = bkRead();
   if (bkMyId() !== before) {
     acctForget();
+    if (before) tsSignedOut(before);
     socHeader();
     if (/^#\/(feed|me|people|account|signin|join)/.test(location.hash)) route();
   }

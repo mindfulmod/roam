@@ -1,7 +1,8 @@
 // Logging your own trip as it happens (#/log). This is the real thing, not the sample on the
 // story page: it uses the phone's clock, asks for the phone's location only when you tap, and
-// keeps every stop on this phone (localStorage), so it works with no signal. Until accounts
-// arrive there is no group to send to, so "for all of you" waits for that.
+// keeps every stop on this phone (localStorage), so it works with no signal. Signed in, the same
+// page can show a trip logged together with friends instead (TL.shared): its stops are the
+// group's visits, and each change goes out as well (tlsync.js, tlgroup.js).
 //   - "I'm here" logs the suggested place with the time now and closes the stop before it
 //   - "Somewhere else" searches the trip's cities, nearest first, then the whole map
 //     (OpenStreetMap), or adds a place by name. A map result that is a guide place (same
@@ -47,12 +48,14 @@ function tlClean(s) {
     osm: !p && TL_OSM.test(s?.osm || '') ? s.osm : '',
     local: !p && tlStr(s?.local, 80) && tlStr(s.local, 80) !== name ? tlStr(s.local, 80) : '',
     photos: (Array.isArray(s.photos) ? s.photos : [])
-      .filter((x) => TLP_ID.test(x?.id))
+      .filter((x) => TLP_ID.test(x?.id) || BK_UUID.test(x?.id || ''))
       .slice(0, TLP_MAX)
       .map((x) => ({ id: x.id, t: tlTime(x.t), caption: tlStr(x.caption, 140) })),
   };
 }
-const tlUid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// A shared trip's stops carry the database id from the start, so sending one twice is harmless.
+const tlUid = () =>
+  TL?.shared ? tsUuid() : 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function tlRead() {
   try {
     const raw = JSON.parse(localStorage.getItem(TL_KEY) || 'null');
@@ -82,7 +85,8 @@ const tlToday = (d = new Date()) =>
   `${d.getFullYear()}-${tlPad(d.getMonth() + 1)}-${tlPad(d.getDate())}`;
 const tlNow = (d = new Date()) => `${tlPad(d.getHours())}:${tlPad(d.getMinutes())}`;
 const tlDay = (date) => TL.log.stops.filter((s) => s.date === date);
-const tlOpen = () => tlDay(tlToday()).findLast((s) => !s.out) || null;
+// Where you are now: today's last stop with no leaving time (on a shared trip, one you were at).
+const tlOpen = () => tlDay(tlToday()).findLast((s) => !s.out && !s.away) || null;
 const tlFresh = () => TL.pos && Date.now() - TL.pos.at < 10 * 60e3;
 
 // A stop left open on an earlier day (the phone was put away) is closed an hour after it began.
@@ -157,14 +161,31 @@ function tlSuggest() {
 const tlKm = (km) =>
   km < 1 ? Math.max(10, Math.round(km * 100) * 10) + ' m' : km.toFixed(km < 10 ? 1 : 0) + ' km';
 
-function renderTripLog(day) {
+// `params` may name a shared trip (?trip=) and a stop on it to show (?stop=).
+function renderTripLog(day, params = null) {
   headerActive('trip');
   document.title = 'Log the trip · Tandem Roads';
-  TL = { log: tlRead(), day: validDate(day) ? day : tlToday(), pos: tlLastPos };
-  tlCloseOld();
-  tlpTidy(TL.log.stops);
+  tsWatch(false);
+  const shared = tgPickLog(params);
+  TL = {
+    log: shared ? { v: 1, stops: [] } : tlRead(),
+    day: validDate(day) ? day : tlToday(),
+    pos: tlLastPos,
+    shared,
+  };
+  if (shared) {
+    TL.view = tsVisits(shared);
+    TL.log.stops = TL.view.visits;
+    tsSeen = tsSeenKey(TL.view);
+    const stop = tsId(params?.get?.('stop')),
+      at = stop && TL.view.visits.find((s) => s.rows.some((r) => r.id === stop));
+    if (at) TL.day = at.date;
+  } else {
+    tlCloseOld();
+    tlpTidy(TL.log.stops);
+  }
   $('#app').innerHTML =
-    `<div class="wrap story-page log-page tl-page"><header class="lg-head"><a class="inline-link" href="#/trip">${icon('left')}<span>Your trip</span></a><h1>Log the trip</h1><p class="muted">Tap "I'm here" when you arrive somewhere. It is saved on this phone straight away, signal or not.</p></header>` +
+    `<div class="wrap story-page log-page tl-page"><header class="lg-head"><a class="inline-link" href="#/trip">${icon('left')}<span>Your trip</span></a><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : 'Log the trip'}</h1><p class="muted">${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="tl-map" aria-label="Map of the places logged"></div></div><div class="chips story-days" id="tl-days" role="tablist"></div></div>` +
     `<div class="story-timeline lg-panel" id="tl-panel"></div></div>${footer()}</div>`;
   const map = (TL.map = L.map('tl-map', {
@@ -193,6 +214,7 @@ function renderTripLog(day) {
   tlShow();
   tlOffline();
   setTimeout(() => TL?.map === map && (map.invalidateSize(), tlMap()), 120);
+  tgWake(shared);
 }
 // Getting ready for no signal: the trip's city details and guide photos are fetched once while
 // there is signal, and the offline helper keeps them. Skipped when the phone asks to save data.
@@ -217,6 +239,7 @@ function tripLogLeave() {
   TL?.map?.remove();
   tlLastPos = TL?.pos || tlLastPos;
   TL = null;
+  tsWatch(false);
 }
 function tlShow() {
   const today = tlToday(),
@@ -232,7 +255,12 @@ function tlShow() {
     .join('');
   $('#tl-panel').innerHTML = TL.catch
     ? tlCatchHtml()
-    : (TL.day === today ? tlNowHtml() : '') + tlListHtml(TL.day) + tlStoryDoor() + tlCatchDoor();
+    : (TL.shared ? tgStuckHtml() : '') +
+      (TL.day === today ? tlNowHtml() : '') +
+      tlListHtml(TL.day) +
+      tlStoryDoor() +
+      tlCatchDoor();
+  if (TL.shared) tgHead();
   tlpFill($('#tl-panel'));
   tlMap();
 }
@@ -241,12 +269,16 @@ function tlNowHtml() {
   const open = tlOpen(),
     city = C[tlCityToday()],
     when = stDate(tlToday(), { weekday: 'short', day: 'numeric', month: 'short' });
-  const clock = `<div class="lg-clock"><div><span class="eyebrow">${esc(when)}${city ? ' · ' + esc(city.name) : ''}</span><strong>${tlNow()}</strong></div><span class="tl-saved">${icon('check')} Saved<span class="tl-saved-where"> on this phone</span></span></div>`;
-  if (open)
+  const clock = `<div class="lg-clock"><div><span class="eyebrow">${esc(when)}${city ? ' · ' + esc(city.name) : ''}</span><strong>${tlNow()}</strong></div><span class="tl-saved" id="tl-sync">${TL.shared ? tgSavedHtml() : `${icon('check')} Saved<span class="tl-saved-where"> on this phone</span>`}</span></div>`;
+  if (open) {
+    // On a shared trip, a stop someone else logged shows who, and changes to it are suggestions.
+    const theirs = TL.shared && !tgCanEdit(open),
+      since = `Since ${open.in}${open.area ? ' · ' + esc(open.area) : ''}`;
     return (
       clock +
-      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">Since ${open.in}${open.area ? ' · ' + esc(open.area) : ''}</p></div></div>${tlStrip(open)}<div class="lg-row">${tlAddPhoto(open)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment you log the next place.</p></section>`
+      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Suggest a change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
     );
+  }
   const g = tlSuggest(),
     locBtn = `<button class="btn text" data-action="tl-locate">${icon('locate')} ${tlFresh() ? 'Check my location again' : 'Use my location'}</button>`;
   let card;
@@ -275,10 +307,14 @@ function tlListHtml(date) {
   return (
     `<h3 class="lg-sub">${date === tlToday() ? 'Today so far' : esc(stDate(date, { weekday: 'long', day: 'numeric', month: 'long' }))}<small>${list.length} ${list.length === 1 ? 'place' : 'places'}${mins ? ' · ' + stDur(mins) : ''}</small></h3>` +
     `<ol class="lg-list tl-list">${list
-      .map(
-        (s, i) =>
-          `<li style="--day:${color}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${s.out ? `${s.in} to ${s.est ? 'about ' : ''}${s.out} · ${lgSpan(s.in, s.out)}` : `${s.in}, here now`}${s.place ? '' : ' · added by you'}</span>${s.note ? `<p>${esc(s.note)}</p>` : ''}${tlStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">Fix</button></li>`,
-      )
+      .map((s, i) => {
+        const when = s.out
+          ? `${s.in} to ${s.est ? 'about ' : ''}${s.out} · ${lgSpan(s.in, s.out)}`
+          : `${s.in}, ${s.away ? 'still going' : 'here now'}`;
+        return TL.shared
+          ? `<li style="--day:${color}" id="tl-stop-${s.uid}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}${s.place ? '' : ' · ' + esc(s.area)}</span>${tgStopMeta(s)}${tgStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">${tgCanEdit(s) ? 'Fix' : 'Suggest'}</button></li>`
+          : `<li style="--day:${color}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}${s.place ? '' : ' · added by you'}</span>${s.note ? `<p>${esc(s.note)}</p>` : ''}${tlStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">Fix</button></li>`;
+      })
       .join(
         '',
       )}</ol>${list.some((s) => s.est) ? '<p class="filter-note">Times marked "about" were worked out, not tapped. Fix any of them.</p>' : ''}`
@@ -329,8 +365,14 @@ function tlMap() {
   });
 }
 
-// Every change goes through here: snapshot, change, save, redraw, and offer to undo.
+// Every change goes through here: snapshot, change, save, redraw, and offer to undo. On a shared
+// trip the change is worked out by comparing before and after, and queued to send.
 function tlChange(fn, msg) {
+  if (TL.shared) {
+    const was = JSON.parse(JSON.stringify(TL.log.stops));
+    fn();
+    return tgQueue(tsDiff(TL.view.log, was, TL.log.stops), msg);
+  }
   const before = JSON.stringify(TL.log.stops);
   fn();
   tlSort(TL.log.stops);
@@ -355,7 +397,12 @@ function tlHere(stop) {
   tlChange(
     () => {
       const open = tlOpen();
-      if (open) {
+      if (open && TL.shared) {
+        // Shared: the open stop ends by itself when the next one begins. A slip within the same
+        // minute replaces it, but only when it is yours alone.
+        if (open.in === now && open.rows?.length === 1 && open.mine)
+          TL.log.stops.splice(TL.log.stops.indexOf(open), 1);
+      } else if (open) {
         // Logged within the same minute: a slip, so the new place replaces the open one.
         if (open.in === now) TL.log.stops.splice(TL.log.stops.indexOf(open), 1);
         else Object.assign(open, { out: now, est: false });
@@ -368,6 +415,12 @@ function tlHere(stop) {
   if (stStacked()) window.scrollTo({ top: 0 });
 }
 const tlPlaceStop = (p) => ({ place: p.id });
+// A place chosen in the picker: logged now, given to a catch-up group, or put in a suggestion.
+function tlPicked(stop) {
+  if (TL.picking === 'fix') tgFixPlace(stop);
+  else if (TL.picking >= 0) tlCatchPlace(stop);
+  else tlHere(stop);
+}
 function tlLocate() {
   if (!navigator.geolocation) return toast('This browser cannot share your location.');
   toast('Finding where you are…', null, 10000);
@@ -396,14 +449,20 @@ function tlElse(g = -1) {
   const now = g < 0 && tlFresh();
   TL.picking = g;
   showModal(
-    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${g < 0 ? 'Where are you?' : 'Where was this?'}</h2><p class="lead">${now ? 'Nearest first.' : 'Your saved places first, then the most visited.'}</p><input class="tl-search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" maxlength="60"><ul class="lg-pick" id="tl-pick">${tlPickHtml('')}</ul><div class="tl-world" id="tl-world" hidden><button class="btn light small" data-action="tl-world">${icon('search')} <span>Search the whole map</span></button><ul class="lg-pick" id="tl-world-list"></ul><p class="filter-note">Your search words and the city go to <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>’s search. Your location does not. Map data © OpenStreetMap contributors.</p></div><form class="lg-add tl-add"><label for="tl-newplace">Not listed? Add it yourself</label><div><input id="tl-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">${now ? 'It is pinned where you are standing.' : 'It is pinned in the middle of the city. You can move it later.'} Only you see it.</p></form></div>`,
+    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${g < 0 ? 'Where are you?' : 'Where was this?'}</h2><p class="lead">${now ? 'Nearest first.' : 'Your saved places first, then the most visited.'}</p><input class="tl-search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" maxlength="60"><ul class="lg-pick" id="tl-pick">${tlPickHtml('')}</ul><div class="tl-world" id="tl-world" hidden><button class="btn light small" data-action="tl-world">${icon('search')} <span>Search the whole map</span></button><ul class="lg-pick" id="tl-world-list"></ul><p class="filter-note">Your search words and the city go to <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>’s search. Your location does not. Map data © OpenStreetMap contributors.</p></div><form class="lg-add tl-add"><label for="tl-newplace">Not listed? Add it yourself</label><div><input id="tl-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">${now ? 'It is pinned where you are standing.' : 'It is pinned in the middle of the city. You can move it later.'} ${TL.shared ? 'Everyone on the trip sees it.' : 'Only you see it.'}</p></form></div>`,
     g < 0 ? 'Where are you?' : 'Where was this?',
   );
 }
-const tlPickDate = () => (TL.picking >= 0 ? TL.catch.groups[TL.picking].date : tlToday());
+// The day a place is being chosen for: a catch-up group's, a stop's (for a suggestion), or today.
+const tlPickDate = () =>
+  TL.picking === 'fix'
+    ? TL.log.stops.find((s) => s.uid === TL.fixing?.uid)?.date || tlToday()
+    : TL.picking >= 0
+      ? TL.catch.groups[TL.picking].date
+      : tlToday();
 function tlPickHtml(q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean),
-    open = TL.picking >= 0 ? '' : tlOpen()?.place,
+    open = TL.picking === -1 ? tlOpen()?.place : '',
     list = tlCandidates(tlPickDate())
       .filter((p) => p.id !== open)
       .filter((p) => words.every((w) => `${p.name} ${p.area || ''}`.toLowerCase().includes(w)))
@@ -527,8 +586,12 @@ function tlMatch(r) {
 function tlFix(uid) {
   const s = TL.log.stops.find((x) => x.uid === uid);
   if (!s) return;
+  // Someone else's stop on a shared trip: the change goes to them as a suggestion.
+  if (TL.shared && !tgCanEdit(s)) return tgSuggest(uid);
+  // A stop friends logged too stays when you remove your part of it.
+  const others = TL.shared ? s.rows.filter((r) => r.by && r.by !== tsMe()).map((r) => r.by) : [];
   showModal(
-    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><form class="lg-times tl-fix" data-id="${s.uid}"><label>Arrived<input type="time" name="in" value="${s.in}" required></label><label>Left<input type="time" name="out" value="${s.out}" ${s.out ? 'required' : ''}></label><div class="tl-note tl-fixphotos"><span>Photos <small>${s.photos.length} of ${TLP_MAX}</small></span><div class="tl-strip">${s.photos.map((x) => `<span class="tl-shot">${tlpImg(x.id)}<button type="button" data-action="tl-unphoto" data-id="${s.uid}" data-k="${esc(x.id)}" aria-label="Remove this photo">${icon('close')}</button></span>`).join('')}</div>${tlAddPhoto(s)}</div><label class="tl-note">Note<textarea name="note" maxlength="600" rows="3" placeholder="What happened here?">${esc(s.note)}</textarea></label><div class="actions"><button class="btn">Save</button><button type="button" class="btn text tl-remove" data-action="tl-remove" data-id="${s.uid}">Remove this stop</button></div></form>${s.out ? '' : '<p class="filter-note">Leave "Left" empty while you are still here.</p>'}</div>`,
+    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><form class="lg-times tl-fix" data-id="${s.uid}"><label>Arrived<input type="time" name="in" value="${s.in}" required></label><label>Left<input type="time" name="out" value="${s.out}" ${s.out ? 'required' : ''}></label><div class="tl-note tl-fixphotos"><span>Photos <small>${s.photos.length} of ${TLP_MAX}</small></span><div class="tl-strip">${s.photos.map((x) => `<span class="tl-shot">${tlpImg(x.id)}${x.mine === false ? '' : `<button type="button" data-action="tl-unphoto" data-id="${s.uid}" data-k="${esc(x.id)}" aria-label="Remove this photo">${icon('close')}</button>`}</span>`).join('')}</div>${tlAddPhoto(s)}</div><label class="tl-note">Note<textarea name="note" maxlength="600" rows="3" placeholder="What happened here?">${esc(s.note)}</textarea></label><div class="actions"><button class="btn">Save</button><button type="button" class="btn text tl-remove" data-action="tl-remove" data-id="${s.uid}">${others.length ? 'Remove what you logged' : 'Remove this stop'}</button></div></form>${others.length ? `<p class="filter-note">${esc(tgNames([...new Set(others)].map((id) => tgName(TL.view.log, id))))} logged it too, so the stop stays with their part.</p>` : ''}${s.out ? '' : '<p class="filter-note">Leave "Left" empty while you are still here.</p>'}</div>`,
     'Fix the stop',
   );
   tlpFill($('.tl-modal'));
@@ -581,13 +644,10 @@ document.addEventListener('click', (ev) => {
     const r = TL.world?.[Number(b.dataset.i)];
     if (!r) return;
     closeModal('user');
-    const stop = tlMatch(r) || r;
-    if (TL.picking >= 0) tlCatchPlace(stop);
-    else tlHere(stop);
+    tlPicked(tlMatch(r) || r);
   } else if (a === 'tl-choose' && validPlace(b.dataset.id)) {
     closeModal('user');
-    if (TL.picking >= 0) tlCatchPlace(tlPlaceStop(P[b.dataset.id]));
-    else tlHere(tlPlaceStop(P[b.dataset.id]));
+    tlPicked(tlPlaceStop(P[b.dataset.id]));
   } else if (a === 'tl-left') {
     const open = tlOpen();
     if (!open) return;
@@ -635,11 +695,11 @@ document.addEventListener('submit', (ev) => {
       (p) =>
         tlPlain(p.name) === tlPlain(name) || (p.local && tlPlain(p.local.name) === tlPlain(name)),
     );
-    const stop = same
-      ? tlPlaceStop(same)
-      : { name, area: 'Added by you', city: c?.id || '', lat: at.lat, lon: at.lon };
-    if (TL.picking >= 0) tlCatchPlace(stop);
-    else tlHere(stop);
+    tlPicked(
+      same
+        ? tlPlaceStop(same)
+        : { name, area: 'Added by you', city: c?.id || '', lat: at.lat, lon: at.lon },
+    );
   } else if (f.matches('.tl-fix')) {
     const s = TL.log.stops.find((x) => x.uid === f.dataset.id),
       v = Object.fromEntries(new FormData(f));

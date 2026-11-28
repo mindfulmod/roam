@@ -864,3 +864,299 @@
     min-height: 56px;
   }
 }
+
+/* Logging a trip together (tlgroup.js): which log you are on, who is on the trip, who logged
+   each stop, suggestions, changes not sent, and photos hidden from viewers. */
+#tg-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  min-width: 0;
+}
+#tg-bar:empty {
+  display: none;
+}
+.tg-logs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 0;
+  gap: 6px;
+  scrollbar-width: none;
+}
+.tg-logs .chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+.tg-logs .chip .icon {
+  width: 15px;
+  height: 15px;
+}
+.tg-logs .chip span {
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tg-signin,
+.tg-people,
+.tg-ask {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tg-signin {
+  align-items: flex-start;
+  color: var(--muted);
+}
+.tg-signin .icon,
+.tg-ask .icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--teal);
+}
+.tg-ask span {
+  flex: 1 1 14em;
+}
+.tg-faces {
+  display: inline-flex;
+}
+.tg-faces .st-avatar + .st-avatar {
+  margin-left: -5px;
+}
+.tg-invite h2 {
+  font-size: 19px;
+}
+.tg-stuck {
+  padding: 12px 14px;
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.tg-stuck h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.tg-stuck ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tg-stuck li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tg-stuck-acts,
+.tg-fix-acts {
+  display: inline-flex;
+  gap: 6px;
+}
+.tg-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tg-away-note {
+  font-style: normal;
+  color: var(--teal);
+}
+.lg-list .tg-note,
+.lg-card .tg-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tg-fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.tg-fix .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.tg-fix.ask {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--teal2);
+  color: var(--ink);
+}
+.tg-fix.ask p {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+}
+.tg-fix q {
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.tg-shot {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.tg-shot.hid img {
+  opacity: 0.55;
+}
+.tg-shot i {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+}
+.tg-shot i .icon {
+  width: 13px;
+  height: 13px;
+}
+.tg-mynote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.tg-mynote .btn {
+  align-self: flex-start;
+}
+.tg-more {
+  margin-top: 12px;
+}
+.tg-fixhead {
+  margin: 20px 0 6px;
+  font-size: 16px;
+}
+.tg-fixplace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.tg-photosheet figure {
+  margin: 0;
+}
+.tg-photosheet .tl-photo.big {
+  width: 100%;
+  height: auto;
+  max-height: 62svh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.tg-photosheet figcaption,
+.tg-hidnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.tg-hidnote .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+.tg-who {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.tg-who li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tg-who li > span:not(.st-avatar) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tg-who small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tg-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tg-friends {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tg-friends legend {
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+.tg-friend,
+.tg-bring {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.tg-bring {
+  align-items: flex-start;
+  font-size: 14px;
+}
+/* Phones: the heading shares its line with the back link, so the bar takes a line of its own. */
+@media (max-width: 900px) {
+  .tl-page .lg-head {
+    flex-wrap: wrap;
+  }
+  .tl-page #tg-bar {
+    flex: 1 0 100%;
+    order: 2;
+    margin-top: 4px;
+  }
+}
