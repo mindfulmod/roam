@@ -33,6 +33,7 @@ owner: [accounts-setup.md](accounts-setup.md).
 | You can say you were not there | One row in `trip_stop_absences`, yours alone to add or take back. Viewers never see it | `95_trip_log` |
 | Viewers see the story, not the workings | `trip_log()` hands a viewer the stops and the photos nobody hid. Suggestions and "I wasn't there" are for travellers only | `95_trip_log` |
 | Viewers love, comment and want to go | `trip_loves` and `trip_comments` for anyone who can see the trip; `trip_saves` (want to go) seen by the travellers only. Your part goes when you do; blocks never show. See [viewers.md](viewers.md) | `97_viewers` |
+| The plan is for the travellers | `trip_plan()` and every plan table answer only travellers. The route is the group's; bookings, to-dos and packing are anyone's to change; ideas, notes, polls and questions are their author's. Secret polls show only who answered and the lowest answer; packing ticks are your own. See [trip-plan.md](trip-plan.md) | `98_trip_plan` |
 | The person who runs the app has no back door | Admins can read the place review queue and nothing of private trips | `10_accounts_required`, `50_places` |
 | Email is never shown | Email stays in Supabase's sign-in tables; no app table has an email column, and the data download leaves it out | `60_profiles_friends`, `90_blocks_reports_leaving` |
 | Joining is by invite only | Supabase asks `private.before_user_created` before it makes any sign-in account. It says yes only to the owner's email or to someone holding a valid invite link; everyone else is told it is invite-only, and no email is sent | `80_joining`, e2e |
@@ -133,7 +134,9 @@ than their answer:
 | `accept_trip_invite(trip_id)` | Joins, once every traveller has approved |
 | `my_trips()` | The trips you travel on: title, dates, log version and how many travellers |
 | `trip_log(trip_id, version)` | The whole log of one trip in one answer: travellers, stops, the members' places they use, photos (with who hid them, for travellers), open and recent suggestions, and "I wasn't there" marks. Pass the version you already have and an unchanged log comes back as `{version, same: true}`. Nothing at all for someone who may not see the trip |
-| `trip_needs()` | What is waiting for you: trip invites (and whether they can be accepted yet), people waiting for your yes to travel or to view, and suggestions on stops you logged |
+| `trip_needs()` | What is waiting for you: trip invites (and whether they can be accepted yet), people waiting for your yes to travel or to view, suggestions on stops you logged, polls you have not answered, and plan items you took on that are due within a week |
+| `trip_plan(trip_id, version)` | The trip's whole plan, for travellers only. See [trip-plan.md](trip-plan.md) |
+| `set_trip_route(trip_id, cities, starts_on)` | Sets the group's route; the last change stands |
 | `close_stop(stop_id, left_at)` | "We've left": sets the leaving time of a stop still open, for any traveller. Returns false if someone already did |
 | `answer_stop_correction(id, accept)` | The person who logged the stop accepts or turns down a suggestion. Returns `accepted`, `removed` or `declined` |
 | `submit_place_for_review(place_id)` | Sends one of your places to the review queue |
@@ -196,8 +199,9 @@ Common moves as table calls:
 
 ## Not in this pass
 
-Polls, bookings and costs. Each needs its own tables with row level security and tests in the
-same style. Loves, comments and "want to go" for viewers are in [viewers.md](viewers.md).
+Loves, comments and "want to go" for viewers are in [viewers.md](viewers.md). Planning together
+(route, ideas, polls, bookings and costs, to-dos, packing, notes and questions) is in
+[trip-plan.md](trip-plan.md).
 
 ## The live project
 
