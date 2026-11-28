@@ -1024,6 +1024,191 @@ test('a one-day log reads as one day: no range, no plural, no day switcher, own 
     / to /,
     'a single day shows as a range',
   );
+  // One place on one day: no days to switch between, nothing to compare it with, one stamp, and
+  // the map stays at street level rather than zooming all the way in.
+  assert.equal(await page.locator('#story-days [data-action="story-day"]').count(), 0);
+  assert.equal(await page.locator('.st-ribbon').count(), 0, 'a one-city route is drawn');
+  assert.equal(await page.locator('.st-citybars, .st-longest').count(), 0);
+  assert.match(await page.innerText('.st-after'), /your passport has 1 new stamp\./);
+  assert.ok((await page.evaluate(() => storyMap.getZoom())) <= 14, 'one place zooms past streets');
+  // The end leads to the next trip. Played through, the trip is its cover, its stop and its end.
+  assert.match(await page.innerText('#st-end'), /The end[\s\S]*1\sday · 1\scity · 1\splace/i);
+  assert.equal(await page.getAttribute('#st-end a', 'href'), '#/trip');
+  await page.$eval('.st-playchip', (el) => el.click());
+  const heads = [];
+  for (let i = 0; i < 3; i++) {
+    heads.push(await page.innerText('.st-tap-head span'));
+    await page.$eval('.st-tap-zone.next', (el) => el.click());
+  }
+  assert.deepEqual(heads, ['The whole trip', 'Day 1 · Kiyomizu-dera & Higashiyama', 'The end']);
+  assert.equal(await page.locator('.st-tap').count(), 0, 'the end did not close the tap-through');
+  // Only you travelled and only you can see it: the stop does not say who logged it, and there
+  // is nobody to comment.
+  await page.evaluate(() => storyStop(0));
+  assert.doesNotMatch(await page.innerText('.st-sheet'), /logged by/i);
+  assert.equal(await page.locator('.st-sheet #st-sheet-talk, .st-sheet .st-talk').count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+// A long trip on a phone: 24 days through 9 cities, one day with nine stops.
+function longTrip() {
+  const cities = [
+    ['tokyo', 5, 'sensoji meiji shibuya gyoen teamlab skytree tsukiji akihabara kappabashi'],
+    ['nikko', 2, 'nikko-toshogu nikko-shinkyo nikko-rinnoji nikko-kegon'],
+    ['hakone', 2, 'hakone-ashi hakone-shrine hakone-owakudani hakone-openair'],
+    ['kanazawa', 3, 'kenroku-en kanazawa-castle-park higashi-chaya-district omicho-market'],
+    ['takayama', 2, 'tak-sanmachi tak-market tak-jinya tak-folkvillage'],
+    ['kyoto', 4, 'fushimi kiyomizu arashiyama kinkakuji nijo gion'],
+    ['nara', 1, 'nara-park kasuga-taisha kofuku-ji'],
+    ['osaka', 3, 'dotonbori castle aquarium umeda shinsekai'],
+    ['hiroshima', 2, 'atomic-bomb-dome shukkeien-garden itsukushima-shrine mitaki-dera'],
+  ];
+  const stops = [];
+  let day = 0;
+  for (const [city, n, ids] of cities) {
+    const places = ids.split(' ').map((x) => `${city}-${x}`);
+    for (let d = 0; d < n; d++, day++) {
+      const date = new Date(Date.UTC(2027, 2, 1 + day)).toISOString().slice(0, 10);
+      for (let j = 0; j < (day ? 4 : 9); j++)
+        stops.push({
+          uid: `l${day}-${j}`,
+          date,
+          in: `${String(8 + j).padStart(2, '0')}:00`,
+          out: `${String(8 + j).padStart(2, '0')}:45`,
+          place: places[(d * 4 + j) % places.length],
+        });
+    }
+  }
+  return { v: 1, stops };
+}
+
+test('a long trip reads well: short title, folded route, labels apart, long days listed short', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.clock.install({ time: new Date('2027-04-10T12:00:00') });
+  await page.evaluate((l) => localStorage.setItem('roam-trip-log', JSON.stringify(l)), longTrip());
+  await go(page, '#/story/my-trip');
+  await page.waitForSelector('.st-citytip');
+  await page.waitForTimeout(300);
+  // The cover names two cities and counts the rest, and stays inside the screen.
+  assert.equal(await page.innerText('.story-hero h1'), 'Tokyo, Nikko and 7 more');
+  assert.ok(
+    await page.$eval('.story-hero', (el) => el.scrollWidth <= el.clientWidth),
+    'the cover is wider than the screen',
+  );
+  // The route keeps its first two cities and its last, and folds the six between them.
+  assert.deepEqual(await page.$$eval('.st-ribbon strong', (l) => l.map((x) => x.textContent)), [
+    'Tokyo',
+    'Nikko',
+    '6 more',
+    'Hiroshima',
+  ]);
+  assert.match(await page.getAttribute('.st-ribbon', 'aria-label'), /Takayama, then Kyoto/);
+  // Seen whole, no two city labels on the map cover each other.
+  const labels = await page.$$eval('.st-citytip:not(.st-tip-hid)', (l) =>
+    l.map((x) => x.getBoundingClientRect().toJSON()),
+  );
+  assert.ok(labels.length >= 2, 'too few city labels');
+  for (const [i, a] of labels.entries())
+    for (const b of labels.slice(i + 1))
+      assert.ok(
+        a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+        'two city labels overlap',
+      );
+  // Long city names are squeezed to fit their stamps.
+  assert.ok((await page.locator('.st-stamp .city[textLength]').count()) >= 3);
+  // While the trip plays, the page underneath does not pull the map to the stop it would be
+  // reading there.
+  await page.$eval('.st-playchip', (el) => el.click());
+  await page.evaluate(() => {
+    const top = document.querySelector('#st-stop-3').getBoundingClientRect().top + scrollY;
+    window.scrollTo(0, top - innerHeight * 0.65);
+  });
+  await page.waitForTimeout(500);
+  assert.equal(await page.innerText('.st-tap-head span'), 'The whole trip');
+  assert.equal(await page.locator('.st-pin.active').count(), 0, 'the map left the whole route');
+  // A day of nine stops lists six and counts the rest; they all follow one by one anyway.
+  await page.$eval('.st-tap-zone.next', (el) => el.click());
+  assert.equal(await page.locator('.st-tap-list li').count(), 7);
+  assert.match(await page.innerText('.st-tap-list li:last-child'), /and 3 more/);
+  // The end: the whole trip in numbers, the next trip, or the same one again.
+  await page.evaluate(() => storyTap(storyNow.slides.length - 1));
+  assert.equal(await page.innerText('.st-tap-head span'), 'The end');
+  assert.match(await page.innerText('.st-tap-copy'), /24\sdays · 9\scities · 101\splaces/);
+  assert.equal(await page.getAttribute('.st-tap-acts a', 'href'), '#/trip');
+  await page.$eval('[data-action="story-tap-again"]', (el) => el.click());
+  assert.equal(await page.innerText('.st-tap-head span'), 'The whole trip');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('on a wide screen, Play walks every stop and ends at the end, with the whole route', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/',
+    viewport: { width: 1280, height: 900 },
+  });
+  await page.clock.install({ time: new Date('2026-12-20T12:00:00') });
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'roam-trip-log',
+      JSON.stringify({
+        v: 1,
+        stops: [
+          { uid: 'o1', date: '2026-12-05', in: '10:00', out: '12:00', place: 'osaka-castle' },
+          { uid: 'o2', date: '2026-12-05', in: '13:00', out: '14:00', place: 'osaka-dotonbori' },
+          { uid: 'o3', date: '2026-12-06', in: '09:30', out: '11:00', place: 'osaka-umeda' },
+        ],
+      }),
+    ),
+  );
+  await go(page, '#/story/my-trip');
+  await page.waitForSelector('#story-play');
+  await page.click('#story-play');
+  await page.clock.runFor(3 * 3200 + 200);
+  await page.waitForTimeout(400);
+  assert.equal(await page.getAttribute('#story-play', 'aria-pressed'), 'false');
+  assert.equal(await page.evaluate(() => storyNow.ended), true, 'Play stopped short of the end');
+  assert.equal(await page.locator('.st-pin.active').count(), 0);
+  const end = await page.$eval('#st-end', (el) => el.getBoundingClientRect().toJSON());
+  assert.ok(end.top >= 0 && end.bottom <= 900, 'the end of the story is not in view');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('plan something like this: a friend’s story becomes your plan, replaced or added, with undo', async () => {
+  const plan = { trip: ['kyoto'], startDate: '2027-07-10', saved: [] };
+  const page = await openApp(browser, origin, { state: plan, hash: '#/story/istanbul-sample' });
+  await page.waitForSelector('#st-end');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('roam-atlas-v1')));
+  // A friend's story ends with an offer to plan the same trip. You have a plan, so you choose.
+  assert.match(await page.innerText('#st-end'), /Plan something like this/);
+  await page.$eval('#st-end [data-action="story-plan"]', (el) => el.click());
+  await page.waitForSelector('.modalcontent [data-mode="replace"]');
+  await page.$eval('.modalcontent [data-mode="replace"]', (el) => el.click());
+  await page.waitForFunction(() => location.hash === '#/trip');
+  let s = await saved();
+  assert.deepEqual(s.trip, ['istanbul']);
+  assert.equal(s.days.istanbul, 3, 'the days spent there were not kept');
+  assert.equal(s.startDate, '', 'the old dates stayed on a new trip');
+  // Undo brings your own plan back, dates and all.
+  await page.$eval('.toast button', (el) => el.click());
+  await page.waitForTimeout(300);
+  s = await saved();
+  assert.deepEqual([s.trip, s.startDate], [['kyoto'], '2027-07-10']);
+  // Added instead, its cities go at the end of yours.
+  await go(page, '#/story/istanbul-sample');
+  await page.waitForSelector('#st-end');
+  await page.$eval('#st-end [data-action="story-plan"]', (el) => el.click());
+  await page.waitForSelector('.modalcontent [data-mode="add"]');
+  await page.$eval('.modalcontent [data-mode="add"]', (el) => el.click());
+  await page.waitForFunction(() => location.hash === '#/trip');
+  s = await saved();
+  assert.deepEqual([s.trip, s.startDate], [['kyoto', 'istanbul'], '2027-07-10']);
+  // Your own story leads to your next trip instead.
+  await go(page, '#/story/japan-sample');
+  await page.waitForSelector('#st-end');
+  assert.equal(await page.getAttribute('#st-end a', 'href'), '#/trip');
+  assert.equal(await page.locator('#st-end [data-action="story-plan"]').count(), 0);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

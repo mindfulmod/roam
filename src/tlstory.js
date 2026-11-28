@@ -58,7 +58,7 @@ async function tlStoryBuild(r) {
     firstPlace = stops.find((s) => s.place)?.place;
   return (STORIES[`${TL_STORY}-${r.from}`] = {
     local: true,
-    title: cityIds.length ? listNames(cityIds.map((id) => C[id].name)) : 'Your trip',
+    title: cityIds.length ? names(cityIds.map((id) => C[id].name)) : 'Your trip',
     blurb: 'Logged as it happened',
     cover: firstPhoto || firstPlace || '',
     country: [...new Set(cityIds.map((id) => C[id].country))].join(' and '),
