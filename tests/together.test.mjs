@@ -556,5 +556,12 @@ test('an invite link made from a trip: the new friend joins Tandem Roads and fin
   await has(k, '.acct-welcome .soc-needs', /waiting for everyone on it to say yes/);
   const kim = fake.travellers.find((t) => t.trip_id === trip && t.status === 'invited');
   assert.equal(kim?.invited_by, alex, 'Kim was not invited onto the trip by Alex');
+  // Sam says yes too; Kim joins from the Feed, and a trip still to come opens on its plan.
+  fake.approvals.push({ trip_id: trip, invitee_id: kim.account_id, traveller_id: sam });
+  await k.evaluate(() => (location.hash = '#/feed'));
+  await k.waitForSelector('#tg-needs [data-action="tg-join"]:not([disabled])');
+  await tap(k, '#tg-needs [data-action="tg-join"]');
+  await waitToast(k, /the plan you make together/);
+  await k.waitForFunction((t) => location.hash === `#/plan/${t}`, trip);
   await done(a, k);
 });
