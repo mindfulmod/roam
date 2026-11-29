@@ -682,10 +682,14 @@
   .st-facts {
     gap: 6px 18px;
   }
+  /* Who can see it and Fix sit side by side, so the map comes up sooner. */
   .st-lock {
+    flex: 1 1 auto;
+    min-width: 0;
     margin-left: 0;
-    width: 100%;
     justify-content: center;
+    padding: 6px 12px;
+    font-size: 13px;
   }
   .st-stop {
     grid-template-columns: 62px minmax(0, 1fr);

@@ -33,12 +33,90 @@
   width: 17px;
   height: 17px;
 }
+.pl-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.pl-top .pl-sync {
+  font-size: 13px;
+}
 .pl-jump {
   display: flex;
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
+  /* A soft edge says there is more to the side. */
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.pl-jump::-webkit-scrollbar {
+  display: none;
+}
+.pl-secs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.pl-skel {
+  height: 150px;
+  border-radius: 18px;
+}
+.pl-skel.short {
+  height: 90px;
+}
+/* Parts with nothing yet: one quiet row each in a single card. */
+.pl-more {
+  gap: 0;
+}
+.pl-more > h2 {
+  margin-bottom: 4px;
+}
+.pl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+.pl-more > h2 + .pl-row {
+  border-top: 0;
+}
+.pl-row h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+}
+.pl-row h3 .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.pl-row > .pl-meta {
+  padding-left: 25px;
+}
+.pl-row .pl-add {
+  padding-left: 25px;
+}
+/* A desktop has room for two columns of the plan. */
+@media (min-width: 1100px) {
+  .plpage .pl-body-wrap {
+    max-width: none;
+  }
+  .plpage .pl-secs {
+    display: block;
+    columns: 2;
+    column-gap: 14px;
+  }
+  .plpage .pl-secs > * {
+    break-inside: avoid;
+    margin-bottom: 14px;
+  }
 }
 .pl-jump a {
   flex: none;
@@ -78,6 +156,9 @@
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
+}
+.pl-routebox .actions {
+  margin: 2px 0 0;
 }
 .pl-route {
   display: flex;
@@ -270,7 +351,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
+}
+.pl-opts .pl-opt {
+  flex: 1 1 220px;
+  justify-content: space-between;
+  border-radius: 12px;
+  text-align: left;
 }
 .pl-decided {
   display: flex;
@@ -318,6 +405,32 @@
   color: var(--teal);
   font-size: 13px;
   font-weight: 650;
+}
+.pl-replies summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pl-replies summary::-webkit-details-marker,
+.pl-add summary::-webkit-details-marker {
+  display: none;
+}
+.pl-add summary {
+  list-style: none;
+}
+.pl-replies summary .icon {
+  width: 14px;
+  height: 14px;
+}
+.pl-replies[open] summary {
+  color: var(--ink);
+}
+.pl-item > .btn.text {
+  justify-self: start;
+  padding: 4px 0;
 }
 .pl-add summary {
   display: inline-flex;
@@ -398,4 +511,10 @@
   width: 18px;
   height: 18px;
   color: var(--muted);
+}
+@media (min-width: 1100px) {
+  /* Both columns are in sight at once: the jumps add nothing. */
+  .plpage .pl-jump {
+    display: none;
+  }
 }

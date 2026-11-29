@@ -321,7 +321,7 @@ function stFactsHtml(m) {
         ? vwLockText(st)
         : `Only ${seen} people can see this`;
   const km = Math.round(m.km / 10) * 10;
-  return `<div class="st-facts">${stCount(days.length, 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix it in the log</a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit the story</a>` : ''}</div>`;
+  return `<div class="st-facts">${stCount(days.length, 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ghost ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix<span class="ed-long"> it in the log</span></a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ghost ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit<span class="ed-long"> the story</span></a>` : ''}</div>`;
 }
 
 // The trip in numbers, for its end. A number never wraps away from its word.
