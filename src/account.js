@@ -593,9 +593,11 @@ async function acctDo(job, done) {
   route();
   return true;
 }
-function acctInviteSheet() {
+// `trip`: a trip you are on. Joining with the link then also asks them onto it.
+function acctInviteSheet(trip = '') {
+  const title = trip && tsTrips().find((t) => t.id === trip)?.title;
   showModal(
-    `<div class="modalcontent acct-invite"><h2 id="modal-heading">Invite a friend</h2><p class="lead">Make a link and send it to one person. When they join with it, you are friends.</p><div class="field"><label for="acct-note">Who is it for? <small>Only you see this</small></label><input id="acct-note" maxlength="40" placeholder="Sam" autocomplete="off"></div><div class="actions"><button class="btn" data-action="acct-make-invite">Make the link</button><button class="btn ghost" data-action="close-modal">Cancel</button></div><ul class="st-rules"><li>A link works once, for 14 days.</li><li>Anyone holding it can join, so send it only to the person it is for.</li></ul></div>`,
+    `<div class="modalcontent acct-invite"><h2 id="modal-heading">Invite a friend</h2><p class="lead">${trip ? `Joining with it makes you friends and invites them onto ${title ? `“${esc(title)}”` : 'this trip'}.` : 'Make a link and send it to one person. When they join with it, you are friends.'}</p><div class="field"><label for="acct-note">Who is it for? <small>Only you see this</small></label><input id="acct-note" maxlength="40" placeholder="Sam" autocomplete="off"></div><div class="actions"><button class="btn" data-action="acct-make-invite" data-trip="${trip}">Make the link</button><button class="btn ghost" data-action="close-modal">Cancel</button></div><ul class="st-rules">${trip ? '<li>Everyone on the trip says yes before they can join it.</li>' : ''}<li>A link works once, for 14 days.</li><li>Anyone holding it can join, so send it only to the person it is for.</li></ul></div>`,
     'Invite a friend',
   );
 }
@@ -605,7 +607,11 @@ async function acctMakeInvite() {
   if (/[\x00-\x1f\x7f-\x9f‪-‮⁦-⁩﻿]/.test(note))
     return toast('Use plain letters and numbers in the note.');
   if (btn) btn.disabled = true;
-  const r = await bkRpc('create_friend_invite', note ? { p_note: note } : {});
+  const trip = BK_UUID.test(btn?.dataset.trip || '') ? btn.dataset.trip : '';
+  const r = await bkRpc('create_friend_invite', {
+    ...(note ? { p_note: note } : {}),
+    ...(trip ? { p_trip: trip } : {}),
+  });
   if (btn) btn.disabled = false;
   if (!r.ok || !acctInviteCode(r.data)) return toast(bkProblem(r));
   const first = acctFromName(String(ACCT?.me?.name || '').split(/\s+/)[0]),
@@ -717,7 +723,7 @@ document.addEventListener('click', async (e) => {
     acctFlowKeep(null);
     route();
   } else if (a === 'acct-invite') {
-    if (bkSignedIn()) acctInviteSheet();
+    if (bkSignedIn()) acctInviteSheet(BK_UUID.test(b.dataset.trip || '') ? b.dataset.trip : '');
     else location.hash = '#/signin';
   } else if (a === 'acct-make-invite') acctMakeInvite();
   else if (a === 'acct-share-invite') {

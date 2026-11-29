@@ -524,3 +524,37 @@ test('a refused change stays in sight, signing out warns about unsent changes, l
   assert.equal(await a.innerText('#tl-title'), 'Kyoto');
   await done(a, b);
 });
+
+test('an invite link made from a trip: the new friend joins Tandem Roads and finds the trip waiting', async () => {
+  const fake = fakeBackend();
+  const alex = fake.member('Alex'),
+    sam = fake.member('Sam'),
+    trip = fake.trip('Japan 2027', '2027-07-10', '2027-07-16', [alex, sam]);
+  const a = await phone(fake, alex);
+  await tap(a, '[data-action="tg-people"]');
+  await a.waitForSelector('.tg-newlink');
+  await tap(a, '.tg-newlink');
+  await has(a, '.modal', /invites them onto “Japan 2027”/);
+  await a.fill('#acct-note', 'Kim');
+  await tap(a, '[data-action="acct-make-invite"]');
+  await a.waitForSelector('#acct-link');
+  const link = await a.inputValue('#acct-link');
+  assert.equal(fake.invites.at(-1).trip_id, trip);
+
+  // Kim opens it on their own phone, joins, and lands on the welcome with the trip waiting.
+  const k = await openApp(browser, origin, { backend: fake, hash: '#/' + link.split('#/')[1] });
+  await has(k, '.acct-kicker', /Alex invited you/);
+  await k.fill('#acct-name', 'Kim');
+  await k.selectOption('#acct-born-m', '4');
+  await k.selectOption('#acct-born-y', '1993');
+  await k.fill('#acct-email', 'kim@example.test');
+  await tap(k, '[data-acct-form="email"] [type="submit"]');
+  await k.waitForSelector('#acct-code');
+  await k.fill('#acct-code', fake.codes.get('kim@example.test'));
+  await k.waitForFunction(() => location.hash === '#/welcome');
+  await has(k, '.acct-welcome .soc-needs', /Alex invited you to travel/);
+  await has(k, '.acct-welcome .soc-needs', /waiting for everyone on it to say yes/);
+  const kim = fake.travellers.find((t) => t.trip_id === trip && t.status === 'invited');
+  assert.equal(kim?.invited_by, alex, 'Kim was not invited onto the trip by Alex');
+  await done(a, k);
+});
