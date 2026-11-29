@@ -72,8 +72,8 @@
       "id": "fuji-five-lakes-climbing-mount-fuji",
       "name": "Climbing Mount Fuji",
       "kind": "see",
-      "lat": 35.3606,
-      "lon": 138.7274,
+      "lat": 35.36083,
+      "lon": 138.7275,
       "wiki": "Mount Fuji",
       "summary": "The classic overnight climb from the 5th Station to the 3,776 m summit for sunrise, open only in July and August into early September.",
       "expect": "Steep volcanic scree, thin air and near-freezing nights at the top even in August; the summit trails are packed on weekends and in Obon week.",
@@ -114,12 +114,6 @@
         "Steep volcanic scree, thin air and near-freezing nights at the top even in August; the summit trails are packed on weekends and in Obon week.",
         "Book a mountain hut months ahead, climb to it in the afternoon, sleep a few hours and start for the summit around 2 am. Bring a warm layer, rain gear, a headlamp and cash for the huts."
       ],
-      "pinApproximate": true,
-      "local": {
-        "name": "富士登山（吉田ルート）",
-        "lang": "ja",
-        "by": "editor"
-      },
       "seasonal": [
         {
           "months": [
@@ -129,7 +123,22 @@
           ],
           "tip": "Trails open from early July to about 10 September. Without a hut booking, the 5th Station gate is closed to climbers in the afternoon and night, so plan to sleep in a hut."
         }
-      ]
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 727989,
+          "period": "202511-202610",
+          "title": "Mount Fuji",
+          "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "富士登山（吉田ルート）",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q39231"
     },
     {
       "id": "fuji-five-lakes-chureito-pagoda",
@@ -177,11 +186,6 @@
         "Go at first light for the clearest view, and check the live Fuji cameras before you set out."
       ],
       "pinApproximate": true,
-      "local": {
-        "name": "忠霊塔",
-        "lang": "ja",
-        "by": "editor"
-      },
       "seasonal": [
         {
           "months": [
@@ -190,14 +194,19 @@
           ],
           "tip": "Summer haze usually hides Fuji by mid-morning; check the live cameras and go at dawn."
         }
-      ]
+      ],
+      "local": {
+        "name": "忠霊塔",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "fuji-five-lakes-lake-kawaguchi",
       "name": "Lake Kawaguchi",
       "kind": "see",
-      "lat": 35.5167,
-      "lon": 138.75,
+      "lat": 35.515,
+      "lon": 138.75667,
       "wiki": "Lake Kawaguchi",
       "summary": "The most visited of the Fuji Five Lakes, with Fuji reflected on still mornings, a ropeway, museums and a walking path along the north shore.",
       "expect": "The south shore is built up; the north shore has the views.",
@@ -237,12 +246,6 @@
         "The south shore is built up; the north shore has the views.",
         "Use the sightseeing buses that loop the lake, or rent a bicycle; the Kachikachi ropeway gives a view over lake and mountain."
       ],
-      "pinApproximate": true,
-      "local": {
-        "name": "河口湖",
-        "lang": "ja",
-        "by": "editor"
-      },
       "seasonal": [
         {
           "months": [
@@ -252,14 +255,29 @@
           ],
           "tip": "Fuji is often hidden by summer haze; your best chance of a clear view is just after sunrise."
         }
-      ]
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 20357,
+          "period": "202511-202610",
+          "title": "Lake Kawaguchi",
+          "url": "https://en.wikipedia.org/wiki/Lake_Kawaguchi",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "河口湖",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q577372"
     },
     {
       "id": "fuji-five-lakes-oshino-hakkai",
       "name": "Oshino Hakkai",
       "kind": "see",
-      "lat": 35.46,
-      "lon": 138.833,
+      "lat": 35.46014,
+      "lon": 138.83289,
       "wiki": "Oshino Hakkai",
       "summary": "Eight spring-fed ponds of snowmelt water from Fuji, so clear you see every stone, in a village of thatched houses.",
       "expect": "Small and very busy with tour buses from late morning.",
@@ -299,12 +317,21 @@
         "Small and very busy with tour buses from late morning.",
         "Come before 10 am; taste the spring water and the grilled mochi sold by the ponds."
       ],
-      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 9665,
+          "period": "202511-202610",
+          "title": "Oshino Hakkai",
+          "url": "https://en.wikipedia.org/wiki/Oshino_Hakkai",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "忍野八海",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q11072216"
     },
     {
       "id": "fuji-five-lakes-fuji-subaru-line-5th-station",
@@ -405,11 +432,6 @@
         "Walk the cedar avenue in the morning, then follow the old pilgrims’ trail on foot if you are keen."
       ],
       "pinApproximate": true,
-      "local": {
-        "name": "北口本宮冨士浅間神社",
-        "lang": "ja",
-        "by": "editor"
-      },
       "seasonal": [
         {
           "months": [
@@ -417,14 +439,19 @@
           ],
           "tip": "On 26–27 August the Yoshida Fire Festival lights giant torches through the town."
         }
-      ]
+      ],
+      "local": {
+        "name": "北口本宮冨士浅間神社",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "fuji-five-lakes-narusawa-ice-cave",
       "name": "Narusawa Ice Cave",
       "kind": "see",
-      "lat": 35.4676,
-      "lon": 138.6952,
+      "lat": 35.47472,
+      "lon": 138.66639,
       "wiki": "Narusawa Ice Cave",
       "summary": "A lava tube in the forest at Fuji’s foot where ice stays all year; it is about 0°C inside even in August.",
       "expect": "The passages are low and narrow; wear shoes with grip.",
@@ -464,12 +491,6 @@
         "The passages are low and narrow; wear shoes with grip.",
         "A good escape on a hot summer day; combine with the Fugaku Wind Cave next door."
       ],
-      "pinApproximate": true,
-      "local": {
-        "name": "鳴沢氷穴",
-        "lang": "ja",
-        "by": "editor"
-      },
       "seasonal": [
         {
           "months": [
@@ -478,13 +499,28 @@
           ],
           "tip": "Around 0°C inside: bring a layer even on a hot day."
         }
-      ]
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 5422,
+          "period": "202511-202610",
+          "title": "Narusawa Ice Cave",
+          "url": "https://en.wikipedia.org/wiki/Narusawa_Ice_Cave",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "鳴沢氷穴",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q1965453"
     },
     {
       "id": "fuji-five-lakes-fuji-q-highland",
       "name": "Fuji-Q Highland",
       "kind": "see",
-      "lat": 35.4869,
+      "lat": 35.487,
       "lon": 138.78,
       "wiki": "Fuji-Q Highland",
       "summary": "An amusement park known for some of the world’s fastest and steepest roller coasters, with Fuji as the backdrop.",
@@ -525,12 +561,21 @@
         "Waits are long on weekends and in summer holidays; rides close in strong wind.",
         "Buy fast passes for the big coasters, or just come for the views from the free areas."
       ],
-      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 35249,
+          "period": "202511-202610",
+          "title": "Fuji-Q Highland",
+          "url": "https://en.wikipedia.org/wiki/Fuji-Q_Highland",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "富士急ハイランド",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q1192174"
     },
     {
       "id": "fuji-five-lakes-hoto-fudo",
@@ -588,12 +633,12 @@
         "evidence": [],
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       },
+      "noReadership": true,
       "local": {
         "name": "ほうとう不動",
         "lang": "ja",
         "by": "editor"
-      },
-      "noReadership": true
+      }
     },
     {
       "id": "fuji-five-lakes-yoshida-udon",
@@ -652,12 +697,12 @@
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       },
+      "noReadership": true,
       "local": {
         "name": "吉田のうどん",
         "lang": "ja",
         "by": "editor"
-      },
-      "noReadership": true
+      }
     },
     {
       "id": "fuji-five-lakes-yamanashi-fruit-stalls",
@@ -717,12 +762,12 @@
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       },
+      "noReadership": true,
       "local": {
         "name": "山梨の桃・ぶどう",
         "lang": "ja",
         "by": "editor"
-      },
-      "noReadership": true
+      }
     }
   ],
   "events": [
@@ -757,9 +802,11 @@
       "note": "Fields of pink moss phlox in front of Fuji, near Lake Motosu."
     }
   ],
+  "enriched": "2026-11-29",
   "local": {
     "name": "富士山・河口湖",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "wikidata": "Q1004231"
 }
