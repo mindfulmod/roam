@@ -108,6 +108,8 @@ function validDate(value) {
   const d = new Date(value + 'T12:00:00Z');
   return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
+// Scrolls glide unless the device asks for less motion.
+const smoothly = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const esc = (s) =>

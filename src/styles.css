@@ -10056,3 +10056,90 @@ details.unfit > p.muted {
 .about-sec .sourcefilters {
   margin: 14px 0;
 }
+
+/* Touch areas on phones and other touch screens: every control takes at least a 44px square of
+   touch, without growing what you see. A ::before layer reaches past the control's edges to
+   44px where it is smaller; position: relative only where nothing else positions it. */
+@media (max-width: 760px), (pointer: coarse) {
+  :where(
+    .iconbtn,
+    .btn.small,
+    .btn.text,
+    .chip,
+    .cmpbtn,
+    .inline-link,
+    .me-link,
+    .theme-btn,
+    .brand,
+    .st-act,
+    .st-lock,
+    .st-brand,
+    .tp-stage,
+    .soc-about,
+    .soc-rowwho,
+    .pill,
+    .footer a,
+    .checkrow,
+    .tg-bring,
+    [data-action='bud-people'],
+    [data-action='ch-people'],
+    .soc-item summary
+  ) {
+    position: relative;
+  }
+  :is(
+    .iconbtn,
+    .btn.small,
+    .btn.text,
+    .chip,
+    .cmpbtn,
+    .inline-link,
+    .me-link,
+    .theme-btn,
+    .brand,
+    .st-act,
+    .st-lock,
+    .st-brand,
+    .tp-stage,
+    .soc-about,
+    .soc-rowwho,
+    .pill,
+    .footer a,
+    .tg-bring,
+    [data-action='bud-people'],
+    [data-action='ch-people'],
+    .soc-item summary
+  )::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: min(0px, calc(50% - 22px));
+  }
+  /* Rows that scroll sideways clip anything outside them, and some buttons clip their own
+     overflow, so these grow to 44px instead. */
+  /* A floor, not a size: !important so the many tighter phone rules above can't undercut it. */
+  .chip,
+  .btn.small,
+  .viewtoggle button,
+  input[type='range'],
+  select,
+  .field input,
+  .pl-add summary,
+  [data-action='place-photo'],
+  [data-action='place-art'] {
+    min-height: 44px !important;
+  }
+  .tg-bring {
+    min-height: 44px;
+    align-items: center;
+  }
+  .rc-more summary,
+  .trip-more summary {
+    padding: 12px 0;
+  }
+  .checkrow {
+    min-height: 44px;
+    margin: 0;
+    align-items: center;
+  }
+}
