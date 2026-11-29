@@ -65,8 +65,8 @@
       "id": "jiufen-jiu-old-street",
       "name": "Jiufen Old Street",
       "kind": "see",
-      "lat": 25.1093,
-      "lon": 121.8448,
+      "lat": 25.10862,
+      "lon": 121.84443,
       "wiki": "Jiufen",
       "summary": "Covered lane of snack stalls, tea and craft shops winding along the hill.",
       "expect": "Very crowded at weekends and in the late afternoon; the lane is narrow.",
@@ -105,8 +105,7 @@
       "tradeoffs": [
         "Very crowded at weekends and in the late afternoon; the lane is narrow.",
         "Arrive in the morning, or stay into the evening after the tour buses leave."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "jiufen-jiu-shuqi",
@@ -159,8 +158,8 @@
       "id": "jiufen-jiu-shengping",
       "name": "Shengping Theater",
       "kind": "see",
-      "lat": 25.1083,
-      "lon": 121.8433,
+      "lat": 25.10872,
+      "lon": 121.84342,
       "wiki": "Shengping Theater",
       "summary": "Restored 1930s cinema from the gold-rush days, with old film posters.",
       "expect": "Small; opening days vary.",
@@ -199,7 +198,20 @@
         "Small; opening days vary.",
         "Pair it with the stairs, which are right next to it."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 650,
+          "period": "202511-202610",
+          "title": "Shengping Theater",
+          "url": "https://en.wikipedia.org/wiki/Shengping_Theater",
+          "checked": "2026-11-29"
+        }
+      },
+      "wikidata": "Q28758294",
+      "local": {
+        "name": "昇平戲院",
+        "lang": "zh-hant"
+      }
     },
     {
       "id": "jiufen-jiu-gold-museum",
@@ -246,14 +258,23 @@
         "Closed on the first Monday of each month; the tunnel has extra rules.",
         "Climb to the Shinto shrine ruins above the village for the views."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4242,
+          "period": "202511-202610",
+          "title": "Jinguashi",
+          "url": "https://en.wikipedia.org/wiki/Jinguashi",
+          "checked": "2026-11-29"
+        }
+      }
     },
     {
       "id": "jiufen-jiu-golden-waterfall",
       "name": "Golden Waterfall",
       "kind": "see",
-      "lat": 25.1146,
-      "lon": 121.8627,
+      "lat": 25.11717,
+      "lon": 121.8615,
       "wiki": "Golden Waterfall",
       "summary": "Waterfall stained gold and orange by minerals from the old mines.",
       "expect": "A quick roadside stop; don't touch the water.",
@@ -292,7 +313,20 @@
         "A quick roadside stop; don't touch the water.",
         "Combine with the Yin Yang Sea viewpoint below."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3753,
+          "period": "202511-202610",
+          "title": "Golden Waterfall",
+          "url": "https://en.wikipedia.org/wiki/Golden_Waterfall",
+          "checked": "2026-11-29"
+        }
+      },
+      "wikidata": "Q22569361",
+      "local": {
+        "name": "黃金瀑布",
+        "lang": "zh-hant"
+      }
     },
     {
       "id": "jiufen-jiu-teapot",
@@ -339,14 +373,23 @@
         "Rocky and exposed; skip it in rain or high wind.",
         "Start from the Gold Museum and bring water."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4242,
+          "period": "202511-202610",
+          "title": "Jinguashi",
+          "url": "https://en.wikipedia.org/wiki/Jinguashi",
+          "checked": "2026-11-29"
+        }
+      }
     },
     {
       "id": "jiufen-jiu-shifen",
       "name": "Shifen Waterfall and sky lanterns",
       "kind": "see",
-      "lat": 25.048,
-      "lon": 121.787,
+      "lat": 25.04939,
+      "lon": 121.78774,
       "wiki": "Shifen Waterfall",
       "summary": "Wide curtain waterfall, and an old street where trains pass between lantern stalls.",
       "expect": "Busy; lanterns are sold everywhere along the tracks.",
@@ -386,15 +429,28 @@
         "Busy; lanterns are sold everywhere along the tracks.",
         "Ride the Pingxi branch line from Ruifang and stop at Shifen on the way."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 8303,
+          "period": "202511-202610",
+          "title": "Shifen Waterfall",
+          "url": "https://en.wikipedia.org/wiki/Shifen_Waterfall",
+          "checked": "2026-11-29"
+        }
+      },
+      "wikidata": "Q38369",
+      "local": {
+        "name": "十分瀑布",
+        "lang": "zh-hant"
+      }
     },
     {
       "id": "jiufen-jiu-amei",
       "name": "A-Mei Tea House",
       "kind": "eat",
-      "lat": 25.1085,
-      "lon": 121.8436,
+      "lat": 25.10853,
+      "lon": 121.84366,
       "wiki": "Jiufen",
       "summary": "Lantern-hung teahouse on the stairs, with balcony views over the sea.",
       "expect": "Tea sets are pricey and seats with a view go first.",
@@ -433,7 +489,6 @@
         "Tea sets are pricey and seats with a view go first.",
         "Go at dusk for a window seat as the lanterns come on."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Taiwanese tea",
       "mustOrder": [
@@ -562,5 +617,11 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-11-29",
+  "wikidata": "Q31093",
+  "local": {
+    "name": "九份",
+    "lang": "zh-hant"
+  }
 }
