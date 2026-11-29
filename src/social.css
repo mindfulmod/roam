@@ -1616,3 +1616,17 @@
 .vw-love .st-faces {
   display: inline-flex;
 }
+/* The share sheet's heading carries the trip's name: keep it to two lines on a phone. */
+.vw-sheet #modal-heading {
+  font-size: clamp(24px, 6.6vw, 34px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+/* A face beside a two-line question sits with its first line, not between the lines. */
+.acct-need .soc-rowwho {
+  align-items: flex-start;
+}
+.acct-need .soc-rowwho > .st-avatar {
+  flex: none;
+  margin-top: 1px;
+}

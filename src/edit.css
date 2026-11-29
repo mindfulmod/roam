@@ -639,9 +639,13 @@ body.st-editing .story-page {
     align-items: stretch;
   }
   .ed-open {
-    width: 100%;
-    justify-content: center;
-    margin: 4px 0 0;
+    flex: none;
+    margin: 0;
+    white-space: nowrap;
+  }
+  /* "Fix" / "Edit" alone beside who can see it; the pencil says the rest. */
+  .ed-open .ed-long {
+    display: none;
   }
   .ed-tools .st-act {
     flex: 1;
