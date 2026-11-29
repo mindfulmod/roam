@@ -264,7 +264,16 @@
         "name": "大阪城",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "The park has little shade. Walk the moat early or late, and spend midday in the air-conditioned castle museum."
+        }
+      ]
     },
     {
       "id": "osaka-aquarium",
@@ -380,7 +389,17 @@
       "local": {
         "name": "ユニバーサル・スタジオ・ジャパン",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8,
+            9
+          ],
+          "tip": "Summer brings soaking water shows and long waits in the heat. Buy an Express Pass early, bring a cooling towel, and expect bigger crowds once school holidays start in late July."
+        }
+      ]
     },
     {
       "id": "osaka-umeda",
@@ -555,7 +574,16 @@
       "local": {
         "name": "住吉大社",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "The summer festival runs from late July to 1 August."
+        }
+      ]
     },
     {
       "id": "osaka-kuromon",
@@ -1461,5 +1489,55 @@
     "name": "大阪",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Aizen Matsuri",
+      "local": "愛染まつり",
+      "months": [
+        6,
+        7
+      ],
+      "when": "30 June to 2 July",
+      "note": "Osaka’s summer festival season opens at Aizendo Shoman-in near Tennoji, with a palanquin carried by women in yukata."
+    },
+    {
+      "name": "Tenjin Matsuri",
+      "local": "天神祭",
+      "months": [
+        7
+      ],
+      "when": "24–25 July",
+      "note": "One of Japan’s three great festivals. On the evening of 25 July about a hundred lit boats sail the Okawa River from Osaka Tenmangu while fireworks go up. Riverbanks near Sakuranomiya fill by late afternoon.",
+      "url": "https://www.tenjinsan.com/"
+    },
+    {
+      "name": "Sumiyoshi Matsuri",
+      "local": "住吉祭",
+      "months": [
+        7,
+        8
+      ],
+      "when": "Late July to 1 August",
+      "note": "Sumiyoshi Taisha’s summer festival ends with a portable shrine carried across the river to Sakai."
+    },
+    {
+      "name": "Naniwa Yodogawa Fireworks",
+      "local": "なにわ淀川花火大会",
+      "months": [
+        8
+      ],
+      "when": "Usually a Saturday in early August; date set each spring",
+      "note": "A large fireworks show over the Yodo River near Juso and Umeda. Paid seats sell out; free banks are crowded from midday."
+    },
+    {
+      "name": "Kishiwada Danjiri Matsuri",
+      "local": "岸和田だんじり祭",
+      "months": [
+        9
+      ],
+      "when": "Mid September, south of Osaka",
+      "note": "Teams run heavy wooden floats at full speed around street corners in Kishiwada, about 30 minutes by train from Namba."
+    }
+  ]
 }

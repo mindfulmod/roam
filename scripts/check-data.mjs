@@ -98,6 +98,11 @@ function checkIdentity(p) {
   )
     err(`${p.id}: local must be { name, lang }`);
 }
+// A list of month numbers, 1 to 12, in order.
+const months = (m) =>
+  Array.isArray(m) &&
+  m.length > 0 &&
+  m.every((x, i) => Number.isInteger(x) && x >= 1 && x <= 12 && (!i || x > m[i - 1]));
 let places = 0,
   noCover = 0;
 for (const id of meta.cityOrder) {
@@ -109,6 +114,15 @@ for (const id of meta.cityOrder) {
   if (c.id !== id) err(`${id}: file name and id differ`);
   for (const k of CITY_KEYS) if (c[k] === undefined || c[k] === null) err(`${id}: missing ${k}`);
   checkIdentity(c);
+  for (const e of c.events || [])
+    if (
+      !e.name ||
+      !e.when ||
+      !e.note ||
+      !months(e.months) ||
+      (e.url !== undefined && !/^https:\/\//.test(e.url))
+    )
+      err(`${id}: event needs name, when, note, months 1-12 and an https url if any`);
   if (!REGIONS.includes(c.region)) err(`${id}: unknown region ${c.region}`);
   if (!costs.fx[c.currency]) err(`${id}: no exchange rate for ${c.currency}`);
   if (!costs.cities[id]?.hotel) err(`${id}: no hotel estimate in costs.json`);
@@ -127,6 +141,8 @@ for (const id of meta.cityOrder) {
     for (const k of ITEM_KEYS)
       if (p[k] === undefined || p[k] === null) err(`${p.id}: missing ${k}`);
     if (!['see', 'eat', 'shop'].includes(p.kind)) err(`${p.id}: kind ${p.kind}`);
+    for (const x of p.seasonal || [])
+      if (!x.tip || !months(x.months)) err(`${p.id}: seasonal needs a tip and months 1-12`);
     if (!Array.isArray(p.price) || p.price.length !== 2) err(`${p.id}: price must be [low, high]`);
     for (const t of p.experienceTypes || []) if (!TYPES[t]) err(`${p.id}: unknown type ${t}`);
     if (typeof p.lat !== 'number' || typeof p.lon !== 'number') err(`${p.id}: bad pin`);

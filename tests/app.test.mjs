@@ -1632,3 +1632,27 @@ test('a big budget draws a dozen places, then more on request', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('festivals and summer tips: listed on Practical, named on Sights for the trip month, tips on the place', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival' });
+  await page.waitForSelector('#city-events');
+  const card = await page.locator('#city-events').innerText();
+  assert.match(card, /Gion Matsuri/);
+  assert.match(card, /Gozan no Okuribi/);
+  assert.equal(await page.locator('#city-events .in-month').count(), 0);
+  // With July chosen, the Sights tab names what is on and July's events lead the list.
+  await page.evaluate(() => {
+    S.budget.month = 7;
+    renderCity('kyoto', 'places');
+  });
+  assert.match(await page.locator('.season-events').innerText(), /On in Jul:.*Gion Matsuri/);
+  await page.evaluate(() => openPlace('kyoto-fushimi'));
+  assert.match(await page.locator('.placesheet .season-tip').innerText(), /In Jul: .*8 am/);
+  await page.evaluate(() => {
+    S.budget.month = 12;
+    renderCity('kyoto', 'arrival');
+  });
+  assert.equal(await page.locator('.season-events').count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

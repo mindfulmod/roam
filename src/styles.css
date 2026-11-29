@@ -10143,3 +10143,44 @@ details.unfit > p.muted {
     align-items: center;
   }
 }
+
+/* Festivals and seasons (city Practical tab) and month notes. */
+.event-list {
+  list-style: none;
+  margin: 4px 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.event-list li {
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+}
+.event-list li.in-month {
+  border-left-color: var(--teal);
+}
+.event-list p {
+  margin: 3px 0 0;
+}
+.event-when {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.event-when b {
+  color: var(--teal);
+}
+.event-local {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.season-events {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.season-events .icon,
+.season-tip .icon {
+  flex: none;
+}

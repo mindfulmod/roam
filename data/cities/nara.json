@@ -166,7 +166,16 @@
       "local": {
         "name": "奈良公園",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "Little shade between the temples, and the deer are calmer in the cool of the morning. In early August the Nara Tokae candles light the park in the evening."
+        }
+      ]
     },
     {
       "id": "nara-todai-ji-great-buddha-hall",
@@ -284,7 +293,15 @@
       "local": {
         "name": "春日大社",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            8
+          ],
+          "tip": "On 14–15 August all of the shrine’s lanterns are lit for Chugen Mantoro."
+        }
+      ]
     },
     {
       "id": "nara-nara-national-museum",
@@ -934,5 +951,35 @@
     "name": "奈良",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Nara Tokae",
+      "local": "なら燈花会",
+      "months": [
+        8
+      ],
+      "when": "About 5–14 August, evenings",
+      "note": "Tens of thousands of candles in cups are set out across Nara Park and the temple grounds, a calm and cooler way to see the city after dark.",
+      "url": "https://www.toukae.jp/"
+    },
+    {
+      "name": "Chugen Mantoro lantern festival",
+      "local": "中元万燈籠",
+      "months": [
+        8
+      ],
+      "when": "14–15 August, evenings",
+      "note": "All of Kasuga Taisha’s roughly 3,000 stone and bronze lanterns are lit at once."
+    },
+    {
+      "name": "Wakakusa Yamayaki",
+      "local": "若草山焼き",
+      "months": [
+        1
+      ],
+      "when": "A Saturday in late January",
+      "note": "The grass of Mount Wakakusa is set alight after fireworks, visible across the city."
+    }
+  ]
 }

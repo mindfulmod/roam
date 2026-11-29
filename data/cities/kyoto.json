@@ -209,7 +209,18 @@
       "local": {
         "name": "伏見稲荷大社",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "tip": "Hot and humid on the climb. Start by 8 am, or come after 5 pm when the lanterns glow; vending machines line the path, but carry water and a towel."
+        }
+      ]
     },
     {
       "id": "kyoto-kiyomizu",
@@ -269,7 +280,18 @@
       "local": {
         "name": "清水寺",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "tip": "The slopes up from Gojo are steep and sunny. Kiyomizu-dera opens at 6 am; go then, and leave the shopping lanes for later."
+        }
+      ]
     },
     {
       "id": "kyoto-arashiyama",
@@ -324,7 +346,17 @@
         "name": "嵐山 竹林の小径",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8,
+            9
+          ],
+          "tip": "The bamboo grove is quiet before 8 am. From 1 July to 23 September, cormorant fishing boats work the river in the evening."
+        }
+      ]
     },
     {
       "id": "kyoto-kinkakuji",
@@ -383,7 +415,16 @@
         "name": "金閣寺",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "The pond path has little shade; arrive at the 9 am opening."
+        }
+      ]
     },
     {
       "id": "kyoto-nijo",
@@ -501,7 +542,15 @@
         "name": "祇園・八坂神社",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7
+          ],
+          "tip": "In July the Gion Matsuri takes over. Floats stand in the streets west of here on the evenings of 14–16 and 21–23 July, and parade on 17 and 24 July."
+        }
+      ]
     },
     {
       "id": "kyoto-nishiki",
@@ -549,7 +598,17 @@
       "local": {
         "name": "錦市場",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "tip": "Look for hamo (pike conger), Kyoto’s summer fish, and cold matcha sweets."
+        }
+      ]
     },
     {
       "id": "kyoto-teramachi",
@@ -698,7 +757,17 @@
         "name": "宇治・平等院",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "tip": "Matcha shaved ice (uji kintoki) is the summer order. From July to September cormorant fishing runs on the Uji River in the evening."
+        }
+      ]
     },
     {
       "id": "kyoto-ginkaku-ji",
@@ -1532,5 +1601,77 @@
     "name": "京都",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Aoi Matsuri",
+      "local": "葵祭",
+      "months": [
+        5
+      ],
+      "when": "15 May",
+      "note": "A Heian-court procession in costume walks from the Imperial Palace to the Shimogamo and Kamigamo shrines."
+    },
+    {
+      "name": "Riverside summer terraces",
+      "local": "納涼床・川床",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "when": "May to September",
+      "note": "Restaurants along the Kamo River at Pontocho build wooden terraces over the water, and in Kibune they sit right above the stream, several degrees cooler than downtown. Book dinner ahead."
+    },
+    {
+      "name": "Gion Matsuri",
+      "local": "祇園祭",
+      "months": [
+        7
+      ],
+      "when": "All of July; parades on 17 and 24 July",
+      "note": "Japan’s most famous festival. Giant floats stand in the streets west of Gion on the evenings of 14–16 and 21–23 July (yoiyama, with food stalls and yukata), then parade through downtown in the mornings of 17 and 24 July. Hotels fill early.",
+      "url": "https://www.gionmatsuri.or.jp/"
+    },
+    {
+      "name": "Cormorant fishing in Arashiyama",
+      "local": "嵐山の鵜飼",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "when": "1 July to 23 September, evenings",
+      "note": "Fishers with trained cormorants work the Oi River by firelight; watch from a shared boat."
+    },
+    {
+      "name": "Mitarashi Festival",
+      "local": "みたらし祭",
+      "months": [
+        7
+      ],
+      "when": "About ten days in late July",
+      "note": "At Shimogamo Shrine you wade barefoot through a cold spring-fed stream holding a candle, a wish for good health through the summer."
+    },
+    {
+      "name": "Gozan no Okuribi",
+      "local": "五山送り火",
+      "months": [
+        8
+      ],
+      "when": "16 August, from 8 pm",
+      "note": "Five huge bonfire characters, including 大 on Daimonji, are lit on the mountains to send ancestors’ spirits back at the end of Obon. The Kamo River banks are the classic viewing spot."
+    },
+    {
+      "name": "Jidai Matsuri",
+      "local": "時代祭",
+      "months": [
+        10
+      ],
+      "when": "22 October",
+      "note": "A procession of costumes from every era of Kyoto’s history, from the Imperial Palace to Heian Shrine."
+    }
+  ]
 }

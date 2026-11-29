@@ -218,7 +218,15 @@
       "local": {
         "name": "浅草寺",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7
+          ],
+          "tip": "Hozuki-ichi ground-cherry market fills the temple on 9–10 July. On the last Saturday of July, the Sumida River fireworks close the streets around Asakusa."
+        }
+      ]
     },
     {
       "id": "tokyo-meiji",
@@ -276,7 +284,17 @@
       "local": {
         "name": "明治神宮",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "tip": "The forest approach is one of Tokyo’s coolest walks in summer. The iris garden in the inner garden flowers in June."
+        }
+      ]
     },
     {
       "id": "tokyo-shibuya",
@@ -337,7 +355,18 @@
       "local": {
         "name": "渋谷スクランブル交差点",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "tip": "SHIBUYA SKY’s open roof closes in rain and strong wind; book a sunset slot for a clear day and check the weather that morning."
+        }
+      ]
     },
     {
       "id": "tokyo-gyoen",
@@ -394,7 +423,16 @@
       "local": {
         "name": "新宿御苑",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "The greenhouse and shaded lawns help on hot days; from 1 July to 20 August the garden stays open until 6:30 pm."
+        }
+      ]
     },
     {
       "id": "tokyo-teamlab",
@@ -455,7 +493,16 @@
         "name": "チームラボプラネッツ",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "You wade barefoot through water indoors, so it is a good pick for a hot afternoon. Book ahead for weekends and school holidays."
+        }
+      ]
     },
     {
       "id": "tokyo-skytree",
@@ -513,7 +560,17 @@
       "local": {
         "name": "東京スカイツリー",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "tip": "Summer haze usually hides Mount Fuji; the night view is the surer bet."
+        }
+      ]
     },
     {
       "id": "tokyo-tsukiji",
@@ -560,7 +617,16 @@
         "name": "築地場外市場",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "Go by 8 am, before the heat and the tour groups. Many stalls close by early afternoon."
+        }
+      ]
     },
     {
       "id": "tokyo-akihabara",
@@ -1614,5 +1680,66 @@
     "name": "東京",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Sanja Matsuri",
+      "local": "三社祭",
+      "months": [
+        5
+      ],
+      "when": "Third weekend of May",
+      "note": "Asakusa Shrine’s portable shrines are carried through the lanes around Senso-ji; one of Tokyo’s liveliest street festivals.",
+      "url": "https://www.asakusajinja.jp/"
+    },
+    {
+      "name": "Kanda Matsuri",
+      "local": "神田祭",
+      "months": [
+        5
+      ],
+      "when": "Mid May, full parade in odd-numbered years (2027 is one)",
+      "note": "A day-long procession of shrine floats and portable shrines from Kanda Myojin through Akihabara and Nihonbashi.",
+      "url": "https://www.kandamyoujin.or.jp/"
+    },
+    {
+      "name": "Hozuki-ichi ground-cherry market",
+      "local": "ほおずき市",
+      "months": [
+        7
+      ],
+      "when": "9–10 July",
+      "note": "Stalls of orange ground-cherry plants and wind chimes fill Senso-ji; a visit on 10 July is said to equal 46,000 days of prayer.",
+      "url": "https://www.senso-ji.jp/"
+    },
+    {
+      "name": "Sumida River Fireworks",
+      "local": "隅田川花火大会",
+      "months": [
+        7
+      ],
+      "when": "Last Saturday of July, evening",
+      "note": "About 20,000 fireworks over the river near Asakusa and Skytree, watched by close to a million people. Streets close in the afternoon; claim a spot early or book a riverside table.",
+      "url": "https://www.sumidagawa-hanabi.com/"
+    },
+    {
+      "name": "Neighbourhood bon odori dances",
+      "local": "盆踊り",
+      "months": [
+        7,
+        8
+      ],
+      "when": "Weekends from mid July to late August",
+      "note": "Shrines, temples and parks hold evening circle dances with food stalls and yukata; anyone can join in. The one at Tsukiji Hongwanji is one of the biggest."
+    },
+    {
+      "name": "Koenji Awa Odori",
+      "local": "高円寺阿波おどり",
+      "months": [
+        8
+      ],
+      "when": "Last weekend of August",
+      "note": "Thousands of dancers and drummers parade through Koenji’s streets in the Tokushima dance style."
+    }
+  ]
 }
