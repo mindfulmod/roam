@@ -16,7 +16,7 @@
     10,
     11
   ],
-  "seasonNote": "Cherry blossom and foliage periods are beautiful and crowded; summer is humid. Check Kyoto’s official congestion forecasts.",
+  "seasonNote": "Cherry blossom and autumn colour are beautiful and very crowded; check Kyoto’s congestion forecasts. Summer: the rainy season usually runs from early June to mid or late July, and July and August are among Japan’s hottest city weather, often 35°C or more in the valley. July is the month of the Gion Matsuri, which fills central hotels around the 17th and 24th. Start walks by 8 am, rest indoors at midday, and save riverside dining and gardens for the evening.",
   "arrival": "Use Kyoto Station for Shinkansen arrivals; choose the local connection to your hotel before boarding a crowded city bus.",
   "gettingAround": "Prefer rail and subway for longer trips, then walk. Arashiyama, northern temples and Fushimi Inari are separate clusters.",
   "cashTip": "Carry yen for temple tickets, snacks and small craft stores.",
@@ -321,8 +321,9 @@
       },
       "wikidata": "Q2859566",
       "local": {
-        "name": "嵐山",
-        "lang": "ja"
+        "name": "嵐山 竹林の小径",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -379,8 +380,9 @@
       },
       "wikidata": "Q270983",
       "local": {
-        "name": "鹿苑寺",
-        "lang": "ja"
+        "name": "金閣寺",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -438,8 +440,9 @@
       },
       "wikidata": "Q1013399",
       "local": {
-        "name": "元離宮二条城",
-        "lang": "ja"
+        "name": "二条城",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -495,8 +498,9 @@
       },
       "wikidata": "Q926312",
       "local": {
-        "name": "祇園",
-        "lang": "ja"
+        "name": "祇園・八坂神社",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -584,7 +588,12 @@
       "bestFor": "Shopping interests",
       "tradeoffs": [
         "A mix of everyday retail and tourist souvenirs."
-      ]
+      ],
+      "local": {
+        "name": "寺町京極・新京極",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "kyoto-nara",
@@ -639,8 +648,9 @@
       "excursion": true,
       "wikidata": "Q1186358",
       "local": {
-        "name": "奈良公園",
-        "lang": "ja"
+        "name": "奈良公園・東大寺",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -685,8 +695,9 @@
       ],
       "wikidata": "Q61094",
       "local": {
-        "name": "平等院",
-        "lang": "ja"
+        "name": "宇治・平等院",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -743,8 +754,9 @@
       },
       "wikidata": "Q257473",
       "local": {
-        "name": "慈照寺",
-        "lang": "ja"
+        "name": "銀閣寺",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -896,7 +908,12 @@
       "tradeoffs": [
         "Blossom weekends can be crowded; the canal walk itself is largely an outdoor experience."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "local": {
+        "name": "哲学の道",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "kyoto-kyoto-railway-museum",
@@ -1192,7 +1209,12 @@
         "note": "Tofu as the main ingredient does not establish vegetarian status: ask about fish stock, sauces and every course. The annex is listed as not operating."
       },
       "photoQuery": "Yudofu set Kyoto tofu cuisine",
-      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
+      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients.",
+      "local": {
+        "name": "湯豆腐 嵯峨野",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "kyoto-nishiki-warai-nishiki-honten",
@@ -1252,7 +1274,12 @@
         "note": "A shared griddle menu with meat and seafood; no halal or vegetarian preparation was verified."
       },
       "photoQuery": "Warai-yaki Okonomiyaki and teppan dishes",
-      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
+      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients.",
+      "local": {
+        "name": "錦わらい 錦本店",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "kyoto-gion-tokuya",
@@ -1311,7 +1338,12 @@
         "note": "A sweets shop rather than a full meal; confirm all ingredients if dietary restrictions are strict. Queues and irregular closure days are possible."
       },
       "photoQuery": "Hon-warabimochi Japanese sweets",
-      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
+      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients.",
+      "local": {
+        "name": "ぎおん徳屋",
+        "lang": "ja",
+        "by": "editor"
+      }
     },
     {
       "id": "kyoto-hyotei",
@@ -1367,6 +1399,11 @@
         "label": "Three MICHELIN Stars",
         "url": "https://guide.michelin.com/en/kyoto-region/kyoto/restaurant/hyotei",
         "checked": "2026-11-07"
+      },
+      "local": {
+        "name": "瓢亭",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -1492,7 +1529,8 @@
   "enriched": "2026-11-28",
   "wikidata": "Q34600",
   "local": {
-    "name": "京都市",
-    "lang": "ja"
+    "name": "京都",
+    "lang": "ja",
+    "by": "editor"
   }
 }

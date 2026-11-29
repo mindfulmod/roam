@@ -881,7 +881,7 @@ test('a place’s own-language name shows under its English one and can be searc
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   const hero = page.locator('.cityherotext .local-name');
   assert.equal(await hero.getAttribute('lang'), 'ja');
-  assert.equal(await hero.innerText(), '京都市');
+  assert.equal(await hero.innerText(), '京都');
   await go(page, '#/');
   await page.fill('#browse-search', '伏見稲荷');
   const hit = page.locator('#search-suggest button').first();
