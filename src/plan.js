@@ -701,6 +701,59 @@ function plAdd(f, trip) {
   plQueue(trip, ops);
 }
 
+// ---------------------------------------------------------------- saving a place
+// The shared trip a place just saved could go to as an idea: the one the plan on this phone is
+// for, else, when this phone plans nothing of its own, the soonest trip with friends still to
+// come or under way. Null with none: then saving offers the plan on this phone, as it always did.
+function plIdeaTrip() {
+  if (!bkSignedIn()) return null;
+  const open = tsTrips()
+    .filter((row) => !tsStore()?.trips[row.id]?.planGone)
+    .map((row) => ({ row, now: tpShared(row).now }))
+    .filter((t) => t.now !== 'story');
+  const on = open.find((t) => t.row.id === S.with);
+  if (on) return on.row;
+  if (S.trip.length) return null;
+  open.sort((a, b) => (a.row.starts || '9999').localeCompare(b.row.starts || '9999'));
+  return open[0]?.row || null;
+}
+const plIdeaOf = (trip, place) =>
+  plView(trip)?.items.find((i) => i.kind === 'idea' && i.place === place) || null;
+// The place becomes an idea on the trip's plan, with you as one who would go.
+function plSuggest(trip, place) {
+  if (!validPlace(place) || plIdeaOf(trip, place)) return;
+  const row = {
+    id: tsUuid(),
+    kind: 'idea',
+    title: P[place].name,
+    place_id: place,
+    city_id: P[place].cityId,
+  };
+  if (
+    !plQueue(trip, [
+      { k: 'p:add', row },
+      { k: 'p:vote', item: row.id, option: '' },
+    ])
+  )
+    return;
+  toast(`${P[place].name} is an idea for ${tsTrip(trip)?.title || 'the trip'}.`, {
+    label: 'Undo',
+    run: () => plQueue(trip, [{ k: 'p:del', item: row.id }]),
+  });
+}
+// What saving a place offers when you are on a trip with friends, or null to offer the plan on
+// this phone (03-saving.js).
+function plSaveToast(place, undo) {
+  const t = plIdeaTrip();
+  if (!t || !validPlace(place) || (!S.with && inTrip(P[place].cityId))) return null;
+  if (plIdeaOf(t.id, place))
+    return [`Saved. It is already an idea for ${t.title}.`, { label: 'Undo', run: undo }];
+  return [
+    `Saved. Suggest it for ${t.title}?`,
+    { label: 'Add as an idea', run: () => plSuggest(t.id, place) },
+  ];
+}
+
 // ---------------------------------------------------------------- the page
 const plEmpty = {
   poll: 'For when the group has to choose.',

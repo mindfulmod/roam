@@ -277,3 +277,55 @@ test('ideas, bookings with costs, to-dos, packing and replies, with and without 
   await fits(b);
   await done(a, b);
 });
+
+test('saving a place on a trip with friends offers it to the group’s plan as an idea', async () => {
+  const { fake, sam, trip } = group();
+  // Sam joined the trip and plans nothing on this phone: saving offers the group, not a trip
+  // of Sam's own.
+  const b = await phone(fake, sam, { hash: '#/city/kyoto', state: { trip: [], saved: [] } });
+  await b.waitForFunction(() => tsTrips().length === 1);
+  const toastOf = (p) => p.evaluate(() => document.querySelector('.toast')?.innerText || '');
+  await b.evaluate(() => toggleSave('kyoto-kinkakuji'));
+  assert.match(await toastOf(b), /Suggest it for Japan, the three of us\?[\s\S]*Add as an idea/);
+  await tap(b, '.toast button');
+  await until(() => [...fake.items.values()].some((i) => i.place_id === 'kyoto-kinkakuji'));
+  const idea = [...fake.items.values()].find((i) => i.place_id === 'kyoto-kinkakuji');
+  assert.equal(idea.kind, 'idea');
+  assert.equal(idea.city_id, 'kyoto');
+  assert.equal(idea.trip_id, trip);
+  // Whoever has an idea would go.
+  await until(() => fake.votes.some((v) => v.item_id === idea.id && v.account_id === sam));
+  assert.deepEqual(
+    await b.evaluate(() => ({ trip: S.trip, saved: S.saved })),
+    { trip: [], saved: ['kyoto-kinkakuji'] },
+    'the place is saved and no trip of Sam’s own began',
+  );
+  assert.match(
+    await toastOf(b),
+    /Kinkaku-ji Golden Pavilion is an idea for Japan, the three of us\.[\s\S]*Undo/i,
+  );
+  await tap(b, '.toast button');
+  await until(() => !fake.items.has(idea.id), 'Undo never took the idea off the plan');
+
+  // Saved again with the idea already on the plan: nothing to offer but Undo.
+  await b.evaluate(() => toggleSave('kyoto-fushimi'));
+  await tap(b, '.toast button');
+  await until(() => [...fake.items.values()].some((i) => i.place_id === 'kyoto-fushimi'));
+  await b.evaluate(async () => {
+    await tsPush();
+    await plPull(tsTrips()[0].id);
+    toggleSave('kyoto-fushimi', true);
+    toggleSave('kyoto-fushimi');
+  });
+  assert.match(await toastOf(b), /already an idea for Japan[\s\S]*Undo/);
+  assert.equal([...fake.items.values()].filter((i) => i.place_id === 'kyoto-fushimi').length, 1);
+
+  // Planning a trip of your own with Kyoto in it: saving stays with that plan.
+  await b.evaluate(() => {
+    S.trip = ['kyoto'];
+    persist();
+    toggleSave('kyoto-nijo');
+  });
+  assert.match(await toastOf(b), /^Saved\.\s*Undo$/);
+  await done(b);
+});
