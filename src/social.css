@@ -1630,3 +1630,19 @@
   flex: none;
   margin-top: 1px;
 }
+/* An empty stream already says there is nothing yet: no second "all caught up", just the ways on. */
+.soc-end.bare {
+  padding-top: 4px;
+}
+.soc-end.bare > .icon,
+.soc-end.bare h2,
+.soc-end.bare > p {
+  display: none;
+}
+.soc-end.bare,
+.soc-end.bare .soc-need-acts {
+  text-align: left;
+  justify-content: flex-start;
+  padding-left: 0;
+  padding-right: 0;
+}

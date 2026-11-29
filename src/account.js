@@ -332,7 +332,8 @@ function acctFeed() {
           ? `<div class="soc-friendrow soc-strip" role="list" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" role="listitem" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
           : ''
       }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from your friends yet. When one of them shares a trip with you, it shows up here.' : 'No friends here yet. Send someone an invite link: when they join, you are friends.'}</p></section>` +
-      `<section class="soc-end">${icon('check')}<h2>You’re all caught up</h2><p class="muted">That is everything. The feed does not refill itself.</p><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
+      // With nothing from friends yet, the line above already says so: the end keeps only its buttons.
+      `<section class="soc-end${vwSeen().length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><p class="muted">That is everything. The feed does not refill itself.</p><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
       footer() +
       '</div>'
     );
