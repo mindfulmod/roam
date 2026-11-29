@@ -267,6 +267,28 @@ function templateTeaser(x) {
 function budgetCosts() {
   return CITIES.map((c) => cityCost(c)).sort((a, b) => pick(a.total) - pick(b.total));
 }
+// A big budget can fit hundreds of places: the grid draws a dozen, then more on request, so the
+// page stays light on phones.
+const BUD_STEP = 12;
+let budList = [],
+  budShown = 0;
+function budGrid(list) {
+  budList = list;
+  budShown = Math.min(BUD_STEP, list.length);
+  return `<div class="citygrid" id="bud-grid">${list.slice(0, budShown).map(budgetCard).join('')}</div>${budMoreBtn()}`;
+}
+const budMoreBtn = () =>
+  budList.length > budShown
+    ? `<button class="btn light grid-more" id="bud-more" data-action="bud-more">Show ${budList.length - budShown} more</button>`
+    : '';
+function budMore() {
+  const next = budList.slice(budShown, budShown + BUD_STEP * 2);
+  budShown += next.length;
+  $('#bud-grid')?.insertAdjacentHTML('beforeend', next.map(budgetCard).join(''));
+  const btn = $('#bud-more');
+  if (btn && budShown >= budList.length) btn.remove();
+  else if (btn) btn.textContent = `Show ${budList.length - budShown} more`;
+}
 function renderBudgetResults() {
   const el = $('#budget-results');
   if (!el) return;
@@ -282,7 +304,7 @@ function renderBudgetResults() {
     who = `${b.days} days · ${S.people} traveller${S.people > 1 ? 's' : ''} · ${b.style === 'comfort' ? 'comfortable' : 'thrifty'} · ${b.month ? 'in ' + MONTHS_LONG[b.month - 1] : 'any time'}`,
     how = `<button class="inline-link" data-action="bud-method">${icon('info')} How we estimate</button>`;
   if (!budget) {
-    el.innerHTML = `<p class="muted result-count">From ${esc(o.name)}, cheapest first · ${who} · ${how}</p><div class="citygrid">${all.map(budgetCard).join('')}</div>`;
+    el.innerHTML = `<p class="muted result-count">From ${esc(o.name)}, cheapest first · ${who} · ${how}</p>${budGrid(all)}`;
     return;
   }
   const fits = all.filter((x) => fitState(pick(x.total)) === 'fit'),
@@ -296,13 +318,13 @@ function renderBudgetResults() {
   el.innerHTML =
     `<p class="muted result-count"><strong>${fits.length ? `${fits.length} of ${all.length} places fit` : 'Nothing fits yet'}</strong> ${cash(budget)} from ${esc(o.name)} · ${who} · ${how}</p>` +
     (fits.length
-      ? `<div class="citygrid">${fits.map(budgetCard).join('')}</div>`
+      ? budGrid(fits)
       : `<div class="no-results budget-empty"><h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>`) +
     (trips.length
       ? `<div class="rowhead"><h2>Ready-made trips that fit</h2></div><div class="hrow">${trips.map(templateTeaser).join('')}</div>`
       : '') +
     (stretch.length
-      ? `<div class="rowhead"><h2>Worth a stretch</h2></div><div class="hrow">${stretch.map(budgetCard).join('')}</div>`
+      ? `<div class="rowhead"><h2>Worth a stretch</h2></div><div class="hrow">${stretch.slice(0, 12).map(budgetCard).join('')}</div>`
       : '') +
     (over.length
       ? `<details class="budget-over"><summary>${over.length} place${over.length > 1 ? 's are' : ' is'} out of reach for now</summary><ul>${over
@@ -623,7 +645,8 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action]');
   if (!t) return;
   const a = t.dataset.action;
-  if (a === 'bud-month-pick') {
+  if (a === 'bud-more') budMore();
+  else if (a === 'bud-month-pick') {
     e.stopPropagation();
     setMonth(Number(t.dataset.id));
   } else if (a === 'bud-math') {

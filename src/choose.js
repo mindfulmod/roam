@@ -173,7 +173,7 @@ function pickCard(x) {
     .map((w) => `<li>${icon('check')}${esc(w)}</li>`)
     .join(
       '',
-    )}</ul><div class="actions">${cityAdd(c.id)}<button class="cmpbtn ${compareIds.includes(c.id) ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${compareIds.includes(c.id)}">${icon(compareIds.includes(c.id) ? 'check' : 'plus')} Compare</button></div></div></article>`;
+    )}</ul><div class="actions">${cityAdd(c.id, false, true)}<button class="cmpbtn ${compareIds.includes(c.id) ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${compareIds.includes(c.id)}">${icon(compareIds.includes(c.id) ? 'check' : 'plus')} Compare</button></div></div></article>`;
 }
 function chooseFix(list) {
   const b = B(),
