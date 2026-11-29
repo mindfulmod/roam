@@ -124,7 +124,11 @@ document.addEventListener(
     // Any other photo that fails keeps its frame and tone but drops the browser's broken-image
     // icon (seen in search results and saved lists when a Commons photo is unreachable).
     if (!img.dataset.drop) {
-      if (img.classList.contains('photo') && !img.classList.contains('vw-img') && !img.dataset.dead) {
+      if (
+        img.classList.contains('photo') &&
+        !img.classList.contains('vw-img') &&
+        !img.dataset.dead
+      ) {
         img.dataset.dead = '1';
         img.removeAttribute('srcset');
         img.src = BLANK_IMG;
@@ -624,9 +628,24 @@ document.addEventListener('click', (e) => {
   if (!b || e.target.closest('a')) return;
   openViewer(b.dataset.id, Number(b.dataset.i) || 0, b);
 });
+// The city a photo belongs to: its credit arrives with that city's details.
+const photoCity = (id) => (C[id] ? id : P[id]?.cityId || SHOPS[id]?.cityId || '');
 function photoCredit(id) {
   const p = PHOTO[id];
   if (!p || p.own) return '';
+  // Shown somewhere before its city has loaded (a story cover from another city, say): leave a
+  // spot, fetch the city, then fill every spot waiting for this photo.
+  const city = photoCity(id);
+  if (!p.url && city && !cityReady(city)) {
+    loadCity(city).then(
+      () =>
+        document
+          .querySelectorAll(`[data-credit="${CSS.escape(id)}"]`)
+          .forEach((x) => (x.outerHTML = photoCredit(id))),
+      () => {},
+    );
+    return `<span data-credit="${esc(id)}"></span>`;
+  }
   const provider = p.provider || 'Pexels';
   if (/commons/i.test(provider))
     return commonsCredit(

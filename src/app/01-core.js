@@ -28,6 +28,7 @@ function mergeCity(id, d) {
       if (signals) t.signals = signals;
     }
   for (const [gid, list] of Object.entries(d.g || {})) GALLERY[gid] = list.map(galleryEntry);
+  for (const [pid, x] of Object.entries(d.p || {})) if (PHOTO[pid]) Object.assign(PHOTO[pid], x);
 }
 function loadCity(id) {
   if (cityReady(id)) return Promise.resolve();
@@ -79,6 +80,25 @@ const loadingPage = (head = '') =>
   `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`;
 const loadFailed = () =>
   `<div class="wrap"><div class="empty">${icon('globe')}<h2>This page didn’t load.</h2><p>Check your connection, then try again.</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+// The world outline under every map (countries, from Natural Earth) is its own file in the hosted
+// build, fetched just after the app opens rather than holding up the first screen. A map drawn
+// before it arrives gets the outline a moment later.
+let WORLD = DATA.world || null;
+const worldWait = [];
+const worldReady = !WORLD
+  ? fetch(DATA.worldFile)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((w) => {
+        WORLD = w;
+        for (const f of worldWait.splice(0)) f(w);
+      })
+      .catch(() => {})
+  : Promise.resolve();
+function worldOutline(opts) {
+  const layer = L.geoJSON(WORLD, opts);
+  if (!WORLD) worldWait.push((w) => layer.addData(w));
+  return layer;
+}
 const PHOTO = DATA.photos,
   CHECKED = '4 November 2026';
 const validCity = (id) => typeof id === 'string' && Object.hasOwn(C, id),

@@ -26,7 +26,8 @@ self.addEventListener('activate', (e) => {
       // Older versions of the app code are never asked for again.
       const keep = await caches.open(KEEP);
       for (const r of await keep.keys())
-        if (/\/(app|data)\.[0-9a-f]+\.js$/.test(r.url)) await keep.delete(r);
+        if (/\/((app|data)\.[0-9a-f]+\.js|world\.[0-9a-f]+\.json)$/.test(r.url))
+          await keep.delete(r);
       await self.clients.claim();
     })(),
   );

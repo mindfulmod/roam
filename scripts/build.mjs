@@ -58,6 +58,10 @@ const CITY_DETAIL = [
   'sources',
   'reviewSource',
   'budgetNote',
+  // Kept for the data tools only: the app never reads these.
+  'wiki',
+  'coverWiki',
+  'enriched',
 ];
 const ITEM_DETAIL = [
   'sourceUrls',
@@ -76,6 +80,28 @@ const ITEM_DETAIL = [
   'photoQuery',
   'imageSubject',
   'reviewHighlightsSource',
+  // Kept for the data tools only: the app never reads these.
+  'wiki',
+  'pinApproximate',
+  'optional',
+  'noReadership',
+  'ownsCityArticle',
+];
+// A photo's credit (who took it, where it came from, its licence) shows only on that city's own
+// pages, so it travels with the city's details. Lists need only the file, its colour and alt text;
+// a representative photo keeps its title, which its "not the exact place" note quotes.
+const PHOTO_DETAIL = [
+  'id',
+  'title',
+  'url',
+  'author',
+  'license',
+  'licenseUrl',
+  'caption',
+  'provider',
+  'changes',
+  'commonsTitle',
+  'contextNote',
 ];
 const hash = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10);
 const detailFiles = [];
@@ -112,6 +138,16 @@ if (!single) {
         galleryN[id] = gallery[id].length;
         delete gallery[id];
       }
+    // The home page's cover photo and the sample stories' photos keep their credits up front.
+    d.p = {};
+    for (const id of ids)
+      if (photos[id] && id !== 'kyoto' && !pinned.includes('"' + id + '"')) {
+        const keep = photos[id].context ? ['title', 'contextNote'] : [];
+        d.p[id] = take(
+          photos[id],
+          PHOTO_DETAIL.filter((k) => !keep.includes(k)),
+        );
+      }
     const text = JSON.stringify(d);
     const name = `city/${c.id}.${hash(text)}.json`;
     detail[c.id] = name;
@@ -137,6 +173,14 @@ const parts = {
 };
 const DATA = Object.fromEntries(meta.keyOrder.map((k) => [k, parts[k]]));
 if (detail) Object.assign(DATA, { detail, galleryN });
+// Hosted build: the world outline is only for maps, so it is its own file, fetched after the app opens.
+let worldFile = null;
+if (!single) {
+  const text = JSON.stringify(DATA.world);
+  worldFile = [`world.${hash(text)}.json`, text];
+  delete DATA.world;
+  DATA.worldFile = worldFile[0];
+}
 // Escape "</" so data can never close the surrounding <script> tag.
 const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + ';';
 
@@ -252,6 +296,7 @@ if (single) {
 } else {
   await writeFile(path.join(dist, 'index.html'), html);
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
+  await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
@@ -261,6 +306,7 @@ if (single) {
     './',
     'index.html',
     ...files.map(([name]) => name),
+    worldFile[0],
     'manifest.webmanifest',
     photos.kyoto.data,
     ...['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'].map(

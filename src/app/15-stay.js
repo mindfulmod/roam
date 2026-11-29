@@ -13,7 +13,7 @@ function openStay(id) {
     [s?.lat ?? c.lat, s?.lon ?? c.lon],
     13,
   );
-  L.geoJSON(DATA.world, {
+  worldOutline({
     style: outlineStyle(),
     interactive: false,
   }).addTo(stayMap);
