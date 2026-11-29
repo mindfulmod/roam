@@ -459,7 +459,16 @@
       "local": {
         "name": "中禅寺湖",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "At about 1,270 m the lake is a cool summer escape; afternoon thunderstorms are common, so do the boat or walk in the morning."
+        }
+      ]
     },
     {
       "id": "nikko-nikko-senjogahara",
@@ -710,5 +719,25 @@
     "name": "日光",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Toshogu spring festival procession",
+      "local": "百物揃千人武者行列",
+      "months": [
+        5
+      ],
+      "when": "18 May",
+      "note": "A thousand people in samurai and Edo-era dress walk from Futarasan Shrine to Toshogu."
+    },
+    {
+      "name": "Toshogu autumn festival procession",
+      "local": "秋季大祭",
+      "months": [
+        10
+      ],
+      "when": "17 October",
+      "note": "A smaller version of the spring samurai procession, at the start of the autumn colours."
+    }
+  ]
 }

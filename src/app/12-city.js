@@ -108,6 +108,44 @@ function openFilters() {
     'Sort & filter',
   );
 }
+// Festivals and seasonal happenings (`c.events`) and place tips for some months
+// (`p.seasonal`). With a trip month chosen, what falls in it comes first and is marked.
+const monthSpan = (ms) =>
+  ms.length === 1 ? MONTHS[ms[0] - 1] : `${MONTHS[ms[0] - 1]} to ${MONTHS[ms.at(-1) - 1]}`;
+const eventsIn = (c, m) => (c.events || []).filter((e) => e.months.includes(m));
+function cityEvents(c) {
+  const m = budgetMonth(),
+    lang = c.local?.lang || '';
+  if (!c.events?.length) return '';
+  const list = [...c.events].sort(
+    (a, b) => (m ? b.months.includes(m) - a.months.includes(m) : 0) || a.months[0] - b.months[0],
+  );
+  return `<section class="infocard wide events-card" id="city-events"><h3>${icon('sun')}Festivals and seasons</h3><ul class="event-list">${list
+    .map(
+      (e) =>
+        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><span class="event-when">${esc(e.when)}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}<p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></li>`,
+    )
+    .join(
+      '',
+    )}</ul><small class="muted">Dates move a little each year; check the official site before you book around one.</small></section>`;
+}
+// On the Sights tab: one line naming what is on in the chosen month.
+function monthEventsNote(c) {
+  const m = budgetMonth(),
+    ev = m ? eventsIn(c, m) : [];
+  if (!ev.length) return '';
+  return `<div class="info-note season-events">${icon('sun')}<span><strong>On in ${MONTHS[m - 1]}:</strong> ${ev.map((e) => esc(e.name)).join(' · ')}. <a href="#/city/${c.id}?tab=arrival">Festivals and seasons</a></span></div>`;
+}
+function seasonTips(p) {
+  const m = budgetMonth();
+  return (p.seasonal || [])
+    .filter((s) => !m || s.months.includes(m))
+    .map(
+      (s) =>
+        `<p class="keytip season-tip">${icon('sun')}<span><strong>${m ? 'In ' + MONTHS[m - 1] : monthSpan(s.months)}:</strong> ${esc(s.tip)}</span></p>`,
+    )
+    .join('');
+}
 function cityTabHtml(c, tab) {
   if (tab === 'arrival' || tab === 'sources') return cityTabLegacy(c, tab);
   if (tab === 'shop')
@@ -126,7 +164,7 @@ function cityTabHtml(c, tab) {
         ['all', 'Everything'],
         ['saved', 'Saved'],
       ];
-  return `<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
+  return `${tab === 'places' ? monthEventsNote(c) : ''}<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
     .map(
       ([k, t]) =>
         `<button class="chip ${cityFilter === k ? 'active' : ''}" data-action="city-filter" data-id="${k}">${t}</button>`,

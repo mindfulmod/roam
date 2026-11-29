@@ -119,7 +119,17 @@
       "local": {
         "name": "芦ノ湖",
         "lang": "ja"
-      }
+      },
+      "seasonal": [
+        {
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "tip": "Summer haze often hides Fuji; the first morning boats give the best chance of seeing it."
+        }
+      ]
     },
     {
       "id": "hakone-hakone-shrine",
@@ -651,5 +661,36 @@
     "name": "箱根",
     "lang": "ja",
     "by": "editor"
-  }
+  },
+  "events": [
+    {
+      "name": "Hydrangeas on the Tozan railway",
+      "local": "あじさい電車",
+      "months": [
+        6,
+        7
+      ],
+      "when": "Mid June to mid July",
+      "note": "The mountain railway from Hakone-Yumoto to Gora climbs between banks of hydrangeas, and some evenings it runs slowly past lit-up flowers."
+    },
+    {
+      "name": "Lake Ashi summer festival",
+      "local": "芦ノ湖夏まつり",
+      "months": [
+        7,
+        8
+      ],
+      "when": "31 July to 5 August",
+      "note": "Hakone Shrine’s lake festival with floating lanterns and fireworks, ending with the Torii-yaki bonfire at Moto-Hakone on 5 August."
+    },
+    {
+      "name": "Hakone Daimonji-yaki",
+      "local": "箱根強羅夏まつり大文字焼",
+      "months": [
+        8
+      ],
+      "when": "16 August, evening",
+      "note": "A 大 character is lit in fire on Mount Myojogatake above Gora, with fireworks."
+    }
+  ]
 }
