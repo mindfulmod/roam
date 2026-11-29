@@ -25,6 +25,7 @@
     <!-- build:css -->
   </head>
   <body>
+    <a class="skip-link" href="#app" data-action="skip-main">Skip to content</a>
     <header class="topbar">
       <div class="wrap topinner">
         <a href="#/" class="brand" aria-label="Tandem Roads home"
@@ -81,7 +82,7 @@
         </div>
       </div>
     </header>
-    <main id="app"><!-- build:boot --></main>
+    <main id="app" tabindex="-1"><!-- build:boot --></main>
     <a id="minicart" class="minicart no-print" href="#/trip" hidden></a>
     <input type="file" id="import-file" accept="application/json,.json" hidden /><noscript
       ><div style="padding: 40px; font-family: sans-serif">

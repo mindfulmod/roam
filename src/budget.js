@@ -243,7 +243,7 @@ function budgetCard(x) {
     .filter(([, v]) => v > 0)
     .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
     .join('');
-  return `<article class="citycard budgetcard" data-action="city" data-id="${c.id}" tabindex="0" role="link" aria-label="Explore ${esc(c.name)}, about ${cash(est)}"><div class="cityimage">${photoTag(c.id)}${cityAdd(c.id, true)}<span class="city-rankpill budget-pill ${st}">≈ ${cash(est)}</span></div><div class="citybody"><h3>${esc(c.name)}</h3><span class="citycountry">${esc(c.country)}</span><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul>${note ? `<small class="fitnote ${st}">${note}</small>` : ''}<button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the math</button></div></article>`;
+  return `<article class="citycard budgetcard" data-action="city" data-id="${c.id}"><div class="cityimage">${photoTag(c.id)}${cityAdd(c.id, true)}<span class="city-rankpill budget-pill ${st}">≈ ${cash(est)}</span></div><div class="citybody"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}, about ${cash(est)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul>${note ? `<small class="fitnote ${st}">${note}</small>` : ''}<button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the math</button></div></article>`;
 }
 // The breakdown under each card, each line colour-matched to its slice of the bar.
 function costRows(x) {
@@ -262,7 +262,7 @@ function costRows(x) {
 function templateTeaser(x) {
   const t = x.t,
     est = pick(x.total);
-  return `<article class="tripteaser" data-action="template" data-id="${t.id}" tabindex="0" role="button" aria-label="Plan ${esc(t.title)}, about ${cash(est)}">${starterArt(t)}<div class="teaser-body"><div class="tag">≈ ${cash(est)} · ${x.days} days</div><h3>${t.title}</h3><p>${t.highlights}</p></div></article>`;
+  return `<article class="tripteaser" data-action="template" data-id="${t.id}">${starterArt(t)}<div class="teaser-body"><div class="tag">≈ ${cash(est)} · ${x.days} days</div><h3><button type="button" class="cardlink" aria-label="Plan ${esc(t.title)}, about ${cash(est)}">${t.title}</button></h3><p>${t.highlights}</p></div></article>`;
 }
 function budgetCosts() {
   return CITIES.map((c) => cityCost(c)).sort((a, b) => pick(a.total) - pick(b.total));

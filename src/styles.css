@@ -61,12 +61,58 @@ button:disabled {
 a {
   color: var(--teal);
 }
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 4px;
+/* One focus ring for everything a keyboard can reach. --teal is the accent text colour, which
+   keeps at least 3:1 against the page in light and dark. */
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+/* Tabs and chips sit in side-scrolling rows, which would clip a ring drawn outside them. */
+:is(.citytabs button, .chip, [role='tab']):focus-visible {
+  outline-offset: -3px;
+}
+/* Keyboard users can jump past the header and tabs to the page itself. */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 10000;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: calc(12px + env(safe-area-inset-top));
+}
+#app:focus {
+  outline: none;
+}
+/* Cards open from their title button; the ring goes round the whole card. */
+.cardlink {
+  all: unset;
+  cursor: pointer;
+}
+.cardlink:focus-visible {
+  outline: none;
+}
+:where(article:has(.cardlink), .minimap) {
+  position: relative;
+}
+/* Drawn as a layer over the whole card, above its photo, and inside the edge so side-scrolling
+   rows don't clip it. */
+article:has(.cardlink:focus-visible)::before,
+.minimap:has(.cardlink:focus-visible)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border: 3px solid var(--teal);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--paper);
+  pointer-events: none;
 }
 img {
   display: block;
@@ -1375,9 +1421,9 @@ small {
   text-align: center;
   border: 1px dashed var(--line);
   border-radius: 18px;
-  background: #ffffff6e;
+  background: color-mix(in srgb, var(--white) 43%, transparent);
 }
-.empty h2 {
+.empty :is(h1, h2) {
   font-size: 36px;
   margin: 15px 0;
 }
@@ -7360,7 +7406,7 @@ a.fact b {
   gap: 4px;
   flex: 1;
 }
-.sc-body h3 {
+.sc-body :is(h2, h3) {
   margin: 0;
   font-size: 19px;
 }
@@ -7667,7 +7713,7 @@ a.fact b {
   z-index: 0;
   pointer-events: none;
 }
-.minimap > span {
+.minimap > .cardlink {
   position: absolute;
   left: 10px;
   top: 10px;
