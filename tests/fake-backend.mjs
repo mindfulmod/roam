@@ -574,7 +574,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       const code = a.p_invite || null;
       let created = false,
         outcome = null,
-        friend = null;
+        friend = null,
+        trip = null;
       const i = code ? inviteFor(code) : null;
       // In the same order as the real finish_sign_in(). A link from someone who blocked you, or
       // who is leaving, looks expired, as a stopped link does, so a block never shows.
@@ -612,6 +613,23 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           });
         i.used_by = me;
         i.used_at = now();
+        // A link made for a trip also invites you onto it, while its maker is still on it.
+        if (
+          i.trip_id &&
+          traveller(i.inviter_id, i.trip_id) &&
+          !travellers.some((x) => x.trip_id === i.trip_id && x.account_id === me)
+        ) {
+          travellers.push({
+            trip_id: i.trip_id,
+            account_id: me,
+            status: 'invited',
+            invited_by: i.inviter_id,
+            created_at: now(),
+          });
+          approvals.push({ trip_id: i.trip_id, invitee_id: me, traveller_id: i.inviter_id });
+          bump(i.trip_id);
+          trip = { id: i.trip_id, title: trips.get(i.trip_id).title };
+        }
       }
       if (outcome === 'ok' || outcome === 'already_friends') {
         const p = profiles.get(i.inviter_id);
@@ -625,6 +643,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           admin: admins.has(me),
           invite: outcome,
           friend,
+          trip,
           leaving: priv.get(me)?.delete_after || null,
         },
       ];
@@ -665,12 +684,15 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     },
     create_friend_invite(me, a) {
       if (!isMember(me)) return [403, { code: '42501', message: 'Members only' }];
+      if (a.p_trip && !traveller(me, a.p_trip))
+        return [403, { code: '42501', message: 'Only someone travelling on the trip can invite' }];
       const code = randomBytes(16).toString('base64url').slice(0, 22);
       invites.push({
         id: randomUUID(),
         code,
         inviter_id: me,
         note: a.p_note || null,
+        trip_id: a.p_trip || null,
         created_at: now(),
         expires_at: new Date(Date.now() + 14 * 864e5).toISOString(),
         used_by: null,

@@ -337,8 +337,8 @@ async function tgPeople() {
     `<h3>Invite a friend to travel</h3>${
       friends.length
         ? `<ul class="tg-who">${friends.map((p) => `<li>${acctAvatar(p)}<span><strong>${esc(p.name)}</strong></span><button class="btn small ghost" data-action="tg-invite" data-id="${p.id}">Invite</button></li>`).join('')}</ul>`
-        : `<p class="muted">${a?.people?.some((p) => p.relation === 'friend') ? 'All your friends are on this trip already.' : 'Only friends can be invited. Send someone an invite link first: when they join Tandem Roads, you are friends.'}</p>`
-    }<p class="filter-note">Everyone on the trip says yes before someone new joins. Only the travellers see the log.</p>` +
+        : `<p class="muted">${a?.people?.some((p) => p.relation === 'friend') ? 'All your friends are on this trip already.' : 'No friends to invite yet.'}</p>`
+    }<button class="lg-try vw-door tg-newlink" data-action="acct-invite" data-trip="${trip}">${icon('link')}<span><strong>Invite someone new</strong><small>A link for a friend who is not on Tandem Roads yet. Joining makes you friends and asks them onto this trip.</small></span>${icon('arrow')}</button><p class="filter-note">Everyone on the trip says yes before someone new joins. Only the travellers see the log.</p>` +
     `<button class="lg-try vw-door" data-action="vw-share" data-trip="${trip}">${icon('eye')}<span><strong>Who else can see the story</strong><small>Friends who did not travel, once every one of you says yes.</small></span>${icon('arrow')}</button>` +
     `<div class="actions"><button class="btn" data-action="close-modal">Done</button><button class="btn text tl-remove" data-action="tg-leave">Leave this trip</button></div>`;
   $('.modal-backdrop .modalcontent').innerHTML =

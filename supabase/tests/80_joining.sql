@@ -165,5 +165,41 @@ select t.is((select encrypted_password::text from auth.users where id = t.id('cl
 update auth.users set encrypted_password = '$2a$10$another' where id = t.id('claimer');
 select t.is((select encrypted_password::text from auth.users where id = t.id('claimer')), '', '...nor one set later');
 
+-- An invite link made for a trip: joining with it also invites you onto the trip, from the link's
+-- maker, and everyone else on the trip still says yes first.
+select t.account('rio');
+select t.account('ivy');
+select t.as('maya');
+select t.refused(format($$select public.create_friend_invite('for Rio', %L)$$, :'trip'), 'only someone on a trip can make an invite link for it');
+select t.as('alex');
+select public.create_friend_invite('for Rio', :'trip') as tripcode \gset
+select t.sees(format($$select 1 from public.friend_invites where trip_id = %L$$, :'trip'), 1, 'the maker sees which trip a link is for');
+select t.as('rio');
+select public.finish_sign_in(:'tripcode', 'Rio', '18+') as rio_joined \gset
+select t.is(:'rio_joined'::jsonb ->> 'invite', 'ok', 'a trip link is an invite link like any other');
+select t.is(:'rio_joined'::jsonb #>> '{trip,title}', 'Japan, the four of us', '...and says which trip it invited you onto');
+select t.sees($$select 1 from public.my_trip_invites() where invited_by_name = 'Alex'$$, 1, 'the new member has a trip invite, from the link''s maker');
+select t.sees($$select 1 from public.my_trip_invites() where ready$$, 0, '...that waits until everyone on the trip says yes');
+select t.refused(format($$select public.accept_trip_invite(%L)$$, :'trip'), '...so it cannot be accepted yet');
+select t.sees($$select 1 from public.trip_stops$$, 0, 'invited, not on it yet: sees nothing of the trip');
+select t.sees($$select 1 from public.photos$$, 0, '...and none of its photos');
+select t.as('sam');
+select t.changes(format($$insert into public.trip_traveller_approvals (trip_id, invitee_id, traveller_id) values (%L, t.id('rio'), t.id('sam'))$$, :'trip'), 1, 'Sam says yes to Rio');
+select t.as('rio');
+select public.accept_trip_invite(:'trip');
+select t.sees($$select 1 from public.trip_stops$$, 2, 'once everyone said yes, Rio joins and sees the trip');
+
+-- A trip link whose maker has left the trip makes a friend, but no trip invite.
+select t.as('alex');
+select public.create_friend_invite('for Ivy', :'trip') as ivycode \gset
+select t.as_setup();
+delete from public.trip_travellers where trip_id = :'trip' and account_id = t.id('alex');
+select t.as('ivy');
+select public.finish_sign_in(:'ivycode', 'Ivy', '18+') as ivy_joined \gset
+select t.is(:'ivy_joined'::jsonb ->> 'invite', 'ok', 'a trip link still makes friends after its maker left the trip');
+select t.is(:'ivy_joined'::jsonb -> 'trip', 'null'::jsonb, '...but puts nobody on the trip');
+select t.sees($$select 1 from public.my_trip_invites()$$, 0, '...so no trip invite waits');
+
+
 select t.finish();
 rollback;
