@@ -414,7 +414,7 @@ function storyMapInit(m) {
   });
   storyMap.createPane('offline-outline');
   storyMap.getPane('offline-outline').style.zIndex = '150';
-  L.geoJSON(DATA.world, {
+  worldOutline({
     pane: 'offline-outline',
     style: outlineStyle(),
     interactive: false,

@@ -212,7 +212,7 @@ function socCardMap(el) {
     boxZoom: false,
     keyboard: false,
   });
-  L.geoJSON(DATA.world, {
+  worldOutline({
     pane: 'offline-outline',
     style: outlineStyle(),
     interactive: false,
@@ -760,7 +760,7 @@ function socProfileMap(p) {
           }
         : outlineStyle();
   };
-  const land = L.geoJSON(DATA.world, {
+  const land = worldOutline({
     pane: 'offline-outline',
     style: style(Infinity),
     interactive: false,

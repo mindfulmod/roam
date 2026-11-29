@@ -52,7 +52,7 @@ function renderLog(id, tab) {
   }));
   map.createPane('offline-outline');
   map.getPane('offline-outline').style.zIndex = '150';
-  L.geoJSON(DATA.world, {
+  worldOutline({
     pane: 'offline-outline',
     style: outlineStyle(),
     interactive: false,

@@ -30,7 +30,7 @@ function renderMap(id = '') {
   map.getPane('offline-outline').style.zIndex = '150';
   // The outline and the city dots are drawn on canvas rather than as hundreds of separate page
   // elements, so panning and pinching the world map stays smooth on phones.
-  L.geoJSON(DATA.world, {
+  worldOutline({
     pane: 'offline-outline',
     renderer: L.canvas({ pane: 'offline-outline', padding: 0.5 }),
     style: outlineStyle(),
@@ -52,6 +52,7 @@ function renderMap(id = '') {
   if (S.street && navigator.onLine) enableStreet();
   renderMapPins(true);
   drawAtlasLabels();
+  if (!WORLD) worldReady.then(() => map && drawAtlasLabels());
   if (id === 'trip' && S.trip.length) {
     const pts = S.trip.map((id) => [C[id].lat, C[id].lon]);
     if (pts.length > 1) {
@@ -453,8 +454,9 @@ let labelLayer = null,
   labelTimer = 0;
 function countryLabelPoints() {
   if (countryPoints) return countryPoints;
+  if (!WORLD) return [];
   countryPoints = [];
-  for (const f of DATA.world.features || []) {
+  for (const f of WORLD.features || []) {
     const g = f.geometry,
       polys =
         g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : [];

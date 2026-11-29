@@ -218,7 +218,7 @@ function initChooseMap(list) {
   });
   chooseMap.createPane('offline-outline');
   chooseMap.getPane('offline-outline').style.zIndex = '150';
-  L.geoJSON(DATA.world, {
+  worldOutline({
     pane: 'offline-outline',
     style: outlineStyle(),
     interactive: false,
