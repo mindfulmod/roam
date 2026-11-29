@@ -1588,3 +1588,17 @@ test('trips over time on one phone: each has its own days and story, and the nex
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('a big budget draws a dozen places, then more on request', async () => {
+  const page = await openApp(browser, origin, { hash: '#/budget' });
+  await page.fill('#bud-amount', '9000');
+  await page.selectOption('#bud-origin', { index: 5 });
+  await page.waitForSelector('#bud-grid');
+  const count = () => page.$$eval('#bud-grid > *', (l) => l.length);
+  assert.equal(await count(), 12, 'the whole list was drawn at once');
+  await page.click('#bud-more');
+  assert.equal(await count(), 36);
+  assert.match(await page.textContent('#bud-more'), /^Show \d+ more$/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
