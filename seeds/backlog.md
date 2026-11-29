@@ -16,7 +16,7 @@ Minor: all added. Sintra, Toledo, Bled, Alberobello and San Gimignano are day tr
 
 Major: Yangon, Bagan, Beirut (on hold: travel advisories).
 
-Minor: Jiufen (a Taipei day trip, not yet in the app). Shirakawa-go, Miyajima, Kamakura, Sigiriya and Wadi Rum are inside nearby cities.
+Minor: all added (Jiufen last, 2026-11-29). Shirakawa-go, Miyajima, Kamakura, Sigiriya and Wadi Rum are inside nearby cities.
 
 ## Africa
 

@@ -87,14 +87,16 @@ function renderMap(id = '') {
   map.createPane('offline-outline');
   map.getPane('offline-outline').style.zIndex = '150';
   // The outline and the city dots are drawn on canvas rather than as hundreds of separate page
-  // elements, so panning and pinching the world map stays smooth on phones.
+  // elements, so panning and pinching the world map stays smooth on phones. Each canvas reaches a
+  // quarter of the screen past every edge: enough for a short drag, and about half the pixels of
+  // the half-screen margin it had, which cut the first open of the map by a third on phones.
   worldOutline({
     pane: 'offline-outline',
-    renderer: L.canvas({ pane: 'offline-outline', padding: 0.5 }),
+    renderer: L.canvas({ pane: 'offline-outline', padding: 0.25 }),
     style: outlineStyle(),
     interactive: false,
   }).addTo(map);
-  dotRenderer = L.canvas({ padding: 0.5, tolerance: isMobile() ? 10 : 4 });
+  dotRenderer = L.canvas({ padding: 0.25, tolerance: isMobile() ? 10 : 4 });
   map.attributionControl.addAttribution(
     'Offline outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   );
