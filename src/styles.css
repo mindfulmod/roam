@@ -523,7 +523,7 @@ small {
 .shopguide {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--var(--k-fff-s));
+  background: var(--k-fff-s);
   padding: 22px;
   margin: 0 0 26px;
 }
@@ -622,10 +622,14 @@ small {
   }
 }
 @media (max-width: 760px) {
+  /* On phones the guide drops its outer card so each shop card gets the full width. */
   .shopguide {
-    padding: 16px;
-    margin-left: -2px;
-    margin-right: -2px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .shopcard {
+    background: var(--k-fff-s);
   }
   .shopgrid {
     grid-template-columns: 1fr;
@@ -3926,7 +3930,7 @@ small.rankwhy {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--var(--k-fff-s));
+  background: var(--k-fff-s);
 }
 .vibeimage {
   display: block;
@@ -3976,7 +3980,7 @@ small.rankwhy {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--var(--k-fff-s));
+  background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
   text-align: left;
@@ -5505,23 +5509,6 @@ button.fact b {
   width: 15px;
   height: 15px;
 }
-.sourcebook summary {
-  cursor: pointer;
-  list-style: none;
-}
-.sourcebook summary::-webkit-details-marker {
-  display: none;
-}
-.sourcebook summary h2 {
-  display: inline;
-}
-.sourcebook summary:after {
-  content: ' ▾';
-  color: var(--muted);
-}
-.sourcebook[open] summary:after {
-  content: ' ▴';
-}
 
 @media (max-width: 1100px) {
   .hrow {
@@ -6262,7 +6249,7 @@ a.fact b {
   display: grid;
   grid-template-columns: 132px 1fr;
   gap: 14px;
-  background: var(--var(--k-fff-s));
+  background: var(--k-fff-s);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 10px;
@@ -9975,4 +9962,51 @@ details.unfit > p.muted {
     border: 0;
     font-size: 13px;
   }
+}
+
+/* About & sources: a short "Start here", then each long section folds to one line. */
+.about-secs {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.about-sec {
+  border-bottom: 1px solid var(--line);
+}
+.about-sec summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.about-sec summary::-webkit-details-marker {
+  display: none;
+}
+.methodology .about-sec summary h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.about-sec summary:after {
+  content: '+';
+  flex: none;
+  color: var(--teal);
+  font-size: 24px;
+  line-height: 1;
+}
+.about-sec[open] summary:after {
+  content: '−';
+}
+.about-sec > p:first-of-type {
+  margin-top: 0;
+}
+.about-sec > p:last-child {
+  margin-bottom: 20px;
+}
+.methodology .resourcebox {
+  padding: 14px 20px;
+}
+.about-sec .sourcefilters {
+  margin: 14px 0;
 }

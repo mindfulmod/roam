@@ -263,7 +263,7 @@ function stDayHtml(day, max) {
 // the inner ring's width, the country's round the top arc (about 119 units long).
 function stStamp(c, date, i) {
   const tilt = [-7, 5, -3, 8][i % 4],
-    rim = `ROAM · ${c.country.toUpperCase()}`,
+    rim = `★ ${c.country.toUpperCase()} ★`,
     rimSize = Math.min(13, Math.floor((119 / (rim.length * 0.74)) * 10) / 10),
     city = c.name.toUpperCase(),
     squeeze = city.length > 7 ? ' textLength="84" lengthAdjust="spacingAndGlyphs"' : '';
