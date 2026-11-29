@@ -670,6 +670,14 @@ document.addEventListener('click', async (ev) => {
       d.trips[id] ||= { sent: [], fresh: true };
     });
     await Promise.all([tsPullTrips(), tsPullNeeds(), tsPullLog(id)]);
+    // A trip still to come opens on its plan, where there is something to do; the log waits for
+    // the trip itself.
+    const starts = tsTrips().find((t) => t.id === id)?.starts || '';
+    if (starts > tlToday() && !location.hash.startsWith('#/log')) {
+      toast('You’re on the trip. This is the plan you make together.', null, 5000);
+      location.hash = `#/plan/${id}`;
+      return;
+    }
     toast('You’re on the trip. Everything anyone logs shows up here.');
     if (location.hash.startsWith('#/log')) renderTripLog('', new URLSearchParams({ trip: id }));
     else location.hash = `#/log?trip=${id}`;
