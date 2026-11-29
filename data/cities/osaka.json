@@ -194,7 +194,7 @@
           "period": "202511-202610",
           "title": "Dōtonbori",
           "url": "https://en.wikipedia.org/wiki/D%C5%8Dtonbori",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
@@ -253,17 +253,11 @@
           "period": "202511-202610",
           "title": "Osaka Castle",
           "url": "https://en.wikipedia.org/wiki/Osaka_Castle",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g298566-Activities-Osaka_Osaka_Prefecture_Kinki.html"
-      },
-      "wikidata": "Q321242",
-      "local": {
-        "name": "大阪城",
-        "lang": "ja",
-        "by": "editor"
       },
       "seasonal": [
         {
@@ -273,7 +267,13 @@
           ],
           "tip": "The park has little shade. Walk the moat early or late, and spend midday in the air-conditioned castle museum."
         }
-      ]
+      ],
+      "local": {
+        "name": "大阪城",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q321242"
     },
     {
       "id": "osaka-aquarium",
@@ -321,7 +321,7 @@
           "period": "202511-202610",
           "title": "Osaka Aquarium Kaiyukan",
           "url": "https://en.wikipedia.org/wiki/Osaka_Aquarium_Kaiyukan",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
@@ -379,16 +379,11 @@
           "period": "202511-202610",
           "title": "Universal Studios Japan",
           "url": "https://en.wikipedia.org/wiki/Universal_Studios_Japan",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g298566-Activities-Osaka_Osaka_Prefecture_Kinki.html"
-      },
-      "wikidata": "Q1375103",
-      "local": {
-        "name": "ユニバーサル・スタジオ・ジャパン",
-        "lang": "ja"
       },
       "seasonal": [
         {
@@ -399,7 +394,12 @@
           ],
           "tip": "Summer brings soaking water shows and long waits in the heat. Buy an Express Pass early, bring a cooling towel, and expect bigger crowds once school holidays start in late July."
         }
-      ]
+      ],
+      "wikidata": "Q1375103",
+      "local": {
+        "name": "ユニバーサル・スタジオ・ジャパン",
+        "lang": "ja"
+      }
     },
     {
       "id": "osaka-umeda",
@@ -446,7 +446,7 @@
           "period": "202511-202610",
           "title": "Umeda Sky Building",
           "url": "https://en.wikipedia.org/wiki/Umeda_Sky_Building",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
@@ -504,18 +504,18 @@
           "period": "202511-202610",
           "title": "Shinsekai",
           "url": "https://en.wikipedia.org/wiki/Shinsekai",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g298566-Activities-Osaka_Osaka_Prefecture_Kinki.html"
       },
-      "wikidata": "Q1049117",
       "local": {
         "name": "新世界・通天閣",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q1049117"
     },
     {
       "id": "osaka-sumiyoshi",
@@ -564,16 +564,11 @@
           "period": "202511-202610",
           "title": "Sumiyoshi-taisha",
           "url": "https://en.wikipedia.org/wiki/Sumiyoshi-taisha",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g298566-Activities-Osaka_Osaka_Prefecture_Kinki.html"
-      },
-      "wikidata": "Q705949",
-      "local": {
-        "name": "住吉大社",
-        "lang": "ja"
       },
       "seasonal": [
         {
@@ -583,7 +578,12 @@
           ],
           "tip": "The summer festival runs from late July to 1 August."
         }
-      ]
+      ],
+      "wikidata": "Q705949",
+      "local": {
+        "name": "住吉大社",
+        "lang": "ja"
+      }
     },
     {
       "id": "osaka-kuromon",
@@ -675,12 +675,12 @@
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g298566-Activities-Osaka_Osaka_Prefecture_Kinki.html"
       },
-      "wikidata": "Q1049109",
       "local": {
         "name": "心斎橋筋商店街",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q1049109"
     },
     {
       "id": "osaka-doguyasuji",
@@ -724,6 +724,58 @@
       "pinApproximate": true,
       "local": {
         "name": "千日前道具屋筋商店街",
+        "lang": "ja",
+        "by": "editor"
+      }
+    },
+    {
+      "id": "osaka-den-den-town",
+      "name": "Den Den Town",
+      "kind": "shop",
+      "lat": 34.65972,
+      "lon": 135.50583,
+      "wiki": "Den Den Town",
+      "summary": "Osaka’s electronics and anime street, full of figure shops, retro games and maid cafés.",
+      "expect": "Prices for retro games vary a lot between shops.",
+      "tip": "Compare a few shops before you buy collectibles.",
+      "area": "Nipponbashi",
+      "duration": 2,
+      "price": [
+        0,
+        10000
+      ],
+      "priceNote": "Planning estimate per adult in local currency; shopping is a spend allowance.",
+      "bestTime": "Afternoon",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Den%20Den%20Town%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Den%20Den%20Town%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Den%20Den%20Town%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Shopping",
+        "Entertainment",
+        "Technology"
+      ],
+      "whyVisit": [
+        "Osaka’s electronics and anime street, full of figure shops, retro games and maid cafés.",
+        "It is Osaka’s answer to Akihabara, smaller and easier to walk."
+      ],
+      "visitFlow": [
+        "Walk south along Sakaisuji from Nipponbashi station.",
+        "Explore the side streets for hobby and game shops."
+      ],
+      "bestFor": "Visitors interested in local shopping and shows and nightlife",
+      "tradeoffs": [
+        "Prices for retro games vary a lot between shops.",
+        "Compare a few shops before you buy collectibles."
+      ],
+      "local": {
+        "name": "でんでんタウン",
         "lang": "ja",
         "by": "editor"
       }
@@ -774,7 +826,7 @@
           "period": "202511-202610",
           "title": "Shitennō-ji",
           "url": "https://en.wikipedia.org/wiki/Shitenn%C5%8D-ji",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "review": {
@@ -792,7 +844,7 @@
       "kind": "see",
       "lat": 34.692,
       "lon": 135.491,
-      "wiki": "Nakanoshima Museum of Art",
+      "wiki": "Nakanoshima Museum of Art, Osaka",
       "area": "Nakanoshima",
       "duration": 2,
       "price": [
@@ -826,6 +878,15 @@
         "Exhibitions change; the collection is not necessarily all on display."
       ],
       "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3758,
+          "period": "202511-202610",
+          "title": "Nakanoshima Museum of Art, Osaka",
+          "url": "https://en.wikipedia.org/wiki/Nakanoshima_Museum_of_Art%2C_Osaka",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "大阪中之島美術館",
         "lang": "ja",
@@ -878,15 +939,15 @@
           "period": "202511-202610",
           "title": "Nagai Botanical Garden",
           "url": "https://en.wikipedia.org/wiki/Nagai_Botanical_Garden",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
-      "wikidata": "Q6149771",
       "local": {
         "name": "チームラボ ボタニカルガーデン 大阪",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q6149771"
     },
     {
       "id": "osaka-osaka-museum-of-housing-and-living",
@@ -983,13 +1044,316 @@
           "period": "202511-202610",
           "title": "Expo Commemoration Park",
           "url": "https://en.wikipedia.org/wiki/Expo_Commemoration_Park",
-          "checked": "2026-11-28"
+          "checked": "2026-11-29"
         }
       },
       "wikidata": "Q4817249",
       "local": {
         "name": "万博記念公園",
         "lang": "ja"
+      }
+    },
+    {
+      "id": "osaka-abeno-harukas-300",
+      "name": "Abeno Harukas 300",
+      "kind": "see",
+      "lat": 34.646,
+      "lon": 135.51339,
+      "wiki": "Abeno Harukas",
+      "summary": "The observation floors at the top of Japan’s second-tallest skyscraper, with glass on all sides over the whole of Osaka.",
+      "expect": "The open-air Sky Garden part closes in bad weather.",
+      "tip": "Go for sunset and stay for the night view; combine with Shitenno-ji and Shinsekai nearby.",
+      "area": "Tennoji",
+      "duration": 1.5,
+      "price": [
+        2000,
+        2000
+      ],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Sunset",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Abeno%20Harukas%20300%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Abeno%20Harukas%20300%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Abeno%20Harukas%20300%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Viewpoint"
+      ],
+      "whyVisit": [
+        "The observation floors at the top of Japan’s second-tallest skyscraper, with glass on all sides over the whole of Osaka.",
+        "At 300 m, it gives the widest view of Osaka and, on clear days, Kyoto and Kobe."
+      ],
+      "visitFlow": [
+        "Buy a ticket on the 16th floor and ride up to the 60th.",
+        "Circle the glass floors, then the open-air garden."
+      ],
+      "bestFor": "Visitors interested in big views",
+      "tradeoffs": [
+        "The open-air Sky Garden part closes in bad weather.",
+        "Go for sunset and stay for the night view; combine with Shitenno-ji and Shinsekai nearby."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 19873,
+          "period": "202511-202610",
+          "title": "Abeno Harukas",
+          "url": "https://en.wikipedia.org/wiki/Abeno_Harukas",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "あべのハルカス300",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q16318627"
+    },
+    {
+      "id": "osaka-hozen-ji-and-hozenji-yokocho",
+      "name": "Hozen-ji and Hozenji Yokocho",
+      "kind": "see",
+      "lat": 34.66787,
+      "lon": 135.50261,
+      "wiki": "Hōzen-ji (Osaka)",
+      "summary": "A tiny temple hidden among Namba’s alleys, where people splash water on a statue covered in thick green moss.",
+      "expect": "It is small: a 10-minute stop in a stone-paved lane of old restaurants.",
+      "tip": "Come after dark when the lanterns are lit, then eat in the lane.",
+      "area": "Namba",
+      "duration": 0.5,
+      "price": [
+        0,
+        0
+      ],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Evening",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Hozen-ji%20and%20Hozenji%20Yokocho%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Hozen-ji%20and%20Hozenji%20Yokocho%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Hozen-ji%20and%20Hozenji%20Yokocho%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Spiritual",
+        "History"
+      ],
+      "whyVisit": [
+        "A tiny temple hidden among Namba’s alleys, where people splash water on a statue covered in thick green moss.",
+        "It is a quiet pocket of old Osaka a minute from the Dotonbori neon."
+      ],
+      "visitFlow": [
+        "Buy a ladle of water and splash the Mizukake Fudo statue.",
+        "Walk the narrow lane of restaurants beside it."
+      ],
+      "bestFor": "Visitors interested in sacred places and history and context",
+      "tradeoffs": [
+        "It is small: a 10-minute stop in a stone-paved lane of old restaurants.",
+        "Come after dark when the lanterns are lit, then eat in the lane."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 3042,
+          "period": "202511-202610",
+          "title": "Hōzen-ji (Osaka)",
+          "url": "https://en.wikipedia.org/wiki/H%C5%8Dzen-ji_(Osaka)",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "法善寺横丁",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q11555078"
+    },
+    {
+      "id": "osaka-namba-yasaka-shrine",
+      "name": "Namba Yasaka Shrine",
+      "kind": "see",
+      "lat": 34.66148,
+      "lon": 135.49673,
+      "wiki": "Namba Yasaka Shrine",
+      "summary": "A small shrine whose stage is a huge lion’s head with an open mouth, said to swallow bad luck.",
+      "expect": "It is a quick stop; busy with photos at midday.",
+      "tip": "Visit on the way between Namba station and Dotonbori.",
+      "area": "Namba",
+      "duration": 0.5,
+      "price": [
+        0,
+        0
+      ],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Namba%20Yasaka%20Shrine%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Namba%20Yasaka%20Shrine%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Namba%20Yasaka%20Shrine%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Spiritual",
+        "Architecture"
+      ],
+      "whyVisit": [
+        "A small shrine whose stage is a huge lion’s head with an open mouth, said to swallow bad luck.",
+        "The 12 m lion head is one of Osaka’s most unusual sights."
+      ],
+      "visitFlow": [
+        "Walk to the lion-head stage and look inside the mouth.",
+        "See the small main hall behind it."
+      ],
+      "bestFor": "Visitors interested in sacred places and architecture and design",
+      "tradeoffs": [
+        "It is a quick stop; busy with photos at midday.",
+        "Visit on the way between Namba station and Dotonbori."
+      ],
+      "local": {
+        "name": "難波八阪神社",
+        "lang": "ja",
+        "by": "editor"
+      }
+    },
+    {
+      "id": "osaka-osaka-tenmangu-and-tenjinbashi-suji",
+      "name": "Osaka Tenmangu and Tenjinbashi-suji",
+      "kind": "see",
+      "lat": 34.69602,
+      "lon": 135.51262,
+      "wiki": "Osaka Tenmangū",
+      "summary": "The shrine to the god of learning that hosts the Tenjin Matsuri, beside Japan’s longest covered shopping street.",
+      "expect": "The street is 2.6 km long and very local; it is a walk, not a mall.",
+      "tip": "Pair with the Museum of Housing and Living at the north end, and come back on 24–25 July for the festival.",
+      "area": "Tenma",
+      "duration": 2,
+      "price": [
+        0,
+        2000
+      ],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Afternoon",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Osaka%20Tenmangu%20and%20Tenjinbashi-suji%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Osaka%20Tenmangu%20and%20Tenjinbashi-suji%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Osaka%20Tenmangu%20and%20Tenjinbashi-suji%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Spiritual",
+        "Shopping",
+        "Food"
+      ],
+      "whyVisit": [
+        "The shrine to the god of learning that hosts the Tenjin Matsuri, beside Japan’s longest covered shopping street.",
+        "It is Osaka’s everyday side: a big shrine and a street of food stalls and old shops."
+      ],
+      "visitFlow": [
+        "See the shrine’s main hall.",
+        "Walk north up Tenjinbashi-suji, snacking as you go."
+      ],
+      "bestFor": "Visitors interested in sacred places and local shopping",
+      "tradeoffs": [
+        "The street is 2.6 km long and very local; it is a walk, not a mall.",
+        "Pair with the Museum of Housing and Living at the north end, and come back on 24–25 July for the festival."
+      ],
+      "seasonal": [
+        {
+          "months": [
+            7
+          ],
+          "tip": "On 24–25 July this is the heart of the Tenjin Matsuri; the boat procession and fireworks are on the evening of the 25th."
+        }
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 2492,
+          "period": "202511-202610",
+          "title": "Osaka Tenmangū",
+          "url": "https://en.wikipedia.org/wiki/Osaka_Tenmang%C5%AB",
+          "checked": "2026-11-29"
+        }
+      },
+      "local": {
+        "name": "大阪天満宮・天神橋筋商店街",
+        "lang": "ja",
+        "by": "editor"
+      },
+      "wikidata": "Q385793"
+    },
+    {
+      "id": "osaka-minoo-park-waterfall",
+      "name": "Minoo Park waterfall",
+      "kind": "see",
+      "lat": 34.853,
+      "lon": 135.472,
+      "wiki": "Minoo Park",
+      "summary": "A forest valley walk of about 3 km to a 33 m waterfall, with shops along the way selling deep-fried maple leaves.",
+      "expect": "The path is paved but uphill; the monkeys can steal food.",
+      "tip": "Shady and cooler on a summer morning; try momiji tempura, fried maple leaves.",
+      "area": "Minoh, north of Osaka",
+      "duration": 2.5,
+      "price": [
+        0,
+        1000
+      ],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Minoo%20Park%20waterfall%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Minoo%20Park%20waterfall%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Minoo%20Park%20waterfall%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Nature"
+      ],
+      "whyVisit": [
+        "A forest valley walk of about 3 km to a 33 m waterfall, with shops along the way selling deep-fried maple leaves.",
+        "It is the closest real forest walk to the city, about 30 minutes by train."
+      ],
+      "visitFlow": [
+        "Take the Hankyu line to Minoo station.",
+        "Walk up the river to the falls and back."
+      ],
+      "bestFor": "Visitors interested in landscapes and wildlife",
+      "tradeoffs": [
+        "The path is paved but uphill; the monkeys can steal food.",
+        "Shady and cooler on a summer morning; try momiji tempura, fried maple leaves."
+      ],
+      "pinApproximate": true,
+      "seasonal": [
+        {
+          "months": [
+            7,
+            8
+          ],
+          "tip": "Shady and cooler than the city; go in the morning."
+        }
+      ],
+      "noReadership": true,
+      "local": {
+        "name": "箕面大滝",
+        "lang": "ja",
+        "by": "editor"
       }
     },
     {
@@ -1426,6 +1790,198 @@
       },
       "pinApproximate": true,
       "sourceNote": "Map pin placed from the published address; confirm the entrance in Google Maps."
+    },
+    {
+      "id": "osaka-kushikatsu-daruma-shinsekai",
+      "name": "Kushikatsu Daruma Shinsekai",
+      "kind": "eat",
+      "lat": 34.6522,
+      "lon": 135.5058,
+      "wiki": "Kushikatsu",
+      "summary": "The original shop of Osaka’s best-known kushikatsu chain, serving deep-fried skewers of meat and vegetables since 1929.",
+      "expect": "A queue forms at dinner; it is noisy and quick.",
+      "tip": "The one rule: never dip a skewer twice in the shared sauce.",
+      "area": "Shinsekai",
+      "duration": 1,
+      "price": [
+        1500,
+        3000
+      ],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Early dinner",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Kushikatsu%20Daruma%20Shinsekai%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Kushikatsu%20Daruma%20Shinsekai%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Kushikatsu%20Daruma%20Shinsekai%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Food"
+      ],
+      "whyVisit": [
+        "The original shop of Osaka’s best-known kushikatsu chain, serving deep-fried skewers of meat and vegetables since 1929.",
+        "Kushikatsu is a Shinsekai creation, and this is its home."
+      ],
+      "visitFlow": [
+        "Order a set of skewers and cabbage.",
+        "Dip each skewer once in the shared sauce."
+      ],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": [
+        "A queue forms at dinner; it is noisy and quick.",
+        "The one rule: never dip a skewer twice in the shared sauce."
+      ],
+      "pinApproximate": true,
+      "venueType": "restaurant",
+      "cuisine": "Kushikatsu",
+      "mustOrder": [
+        "Kushikatsu set",
+        "Beef skewer",
+        "Lotus root"
+      ],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true,
+      "local": {
+        "name": "串かつだるま 新世界総本店",
+        "lang": "ja",
+        "by": "editor"
+      }
+    },
+    {
+      "id": "osaka-usamitei-matsubaya",
+      "name": "Usamitei Matsubaya",
+      "kind": "eat",
+      "lat": 34.67796,
+      "lon": 135.50232,
+      "wiki": "Kitsune udon",
+      "summary": "The small udon shop that claims to have invented kitsune udon, with sweet fried tofu, in 1893.",
+      "expect": "Small and simple, with short opening hours; check before you go.",
+      "tip": "Order the kitsune udon, or the cold version in summer.",
+      "area": "Minami-Senba",
+      "duration": 0.75,
+      "price": [
+        800,
+        1200
+      ],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Lunch",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Usamitei%20Matsubaya%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=Usamitei%20Matsubaya%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Usamitei%20Matsubaya%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Food",
+        "History"
+      ],
+      "whyVisit": [
+        "The small udon shop that claims to have invented kitsune udon, with sweet fried tofu, in 1893.",
+        "A bowl here is a taste of Osaka’s gentle kombu-dashi broth at its source."
+      ],
+      "visitFlow": [
+        "Order kitsune udon.",
+        "Try the oji-ya udon rice porridge in cooler months."
+      ],
+      "bestFor": "Visitors interested in regional food and history and context",
+      "tradeoffs": [
+        "Small and simple, with short opening hours; check before you go.",
+        "Order the kitsune udon, or the cold version in summer."
+      ],
+      "venueType": "restaurant",
+      "cuisine": "Udon",
+      "mustOrder": [
+        "Kitsune udon"
+      ],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "some",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true,
+      "local": {
+        "name": "うさみ亭マツバヤ",
+        "lang": "ja",
+        "by": "editor"
+      }
+    },
+    {
+      "id": "osaka-551-horai-namba",
+      "name": "551 Horai Namba",
+      "kind": "eat",
+      "lat": 34.6654,
+      "lon": 135.5018,
+      "wiki": "Baozi",
+      "summary": "The main shop of Osaka’s beloved pork bun maker, with a window where you watch the buns being folded.",
+      "expect": "It is takeaway, and the line can be long, but it moves fast.",
+      "tip": "Locals carry boxes home as souvenirs; eat them warm.",
+      "area": "Namba",
+      "duration": 0.25,
+      "price": [
+        400,
+        1000
+      ],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Any time",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=551%20Horai%20Namba%2C%20Osaka",
+        "https://www.google.com/maps/search/?api=1&query=551%20Horai%20Namba%2C%20Osaka"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=551%20Horai%20Namba%2C%20Osaka"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Food"
+      ],
+      "whyVisit": [
+        "The main shop of Osaka’s beloved pork bun maker, with a window where you watch the buns being folded.",
+        "551 buns are an Osaka institution: Osakans bring them on every trip."
+      ],
+      "visitFlow": [
+        "Join the takeaway line by the window.",
+        "Buy butaman pork buns and shumai."
+      ],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": [
+        "It is takeaway, and the line can be long, but it moves fast.",
+        "Locals carry boxes home as souvenirs; eat them warm."
+      ],
+      "pinApproximate": true,
+      "venueType": "restaurant",
+      "cuisine": "Pork buns",
+      "mustOrder": [
+        "Butaman pork buns",
+        "Shumai"
+      ],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true,
+      "local": {
+        "name": "551蓬莱 本店",
+        "lang": "ja",
+        "by": "editor"
+      }
     }
   ],
   "popularity": {
@@ -1483,13 +2039,7 @@
       "note": "Use these as alternatives or a slower extra day, with a train transfer between districts."
     }
   ],
-  "enriched": "2026-11-28",
-  "wikidata": "Q35765",
-  "local": {
-    "name": "大阪",
-    "lang": "ja",
-    "by": "editor"
-  },
+  "enriched": "2026-11-29",
   "events": [
     {
       "name": "Aizen Matsuri",
@@ -1539,5 +2089,11 @@
       "when": "Mid September, south of Osaka",
       "note": "Teams run heavy wooden floats at full speed around street corners in Kishiwada, about 30 minutes by train from Namba."
     }
-  ]
+  ],
+  "local": {
+    "name": "大阪",
+    "lang": "ja",
+    "by": "editor"
+  },
+  "wikidata": "Q35765"
 }

@@ -115,11 +115,6 @@
           "checked": "2026-11-28"
         }
       },
-      "wikidata": "Q187053",
-      "local": {
-        "name": "芦ノ湖",
-        "lang": "ja"
-      },
       "seasonal": [
         {
           "months": [
@@ -129,7 +124,12 @@
           ],
           "tip": "Summer haze often hides Fuji; the first morning boats give the best chance of seeing it."
         }
-      ]
+      ],
+      "wikidata": "Q187053",
+      "local": {
+        "name": "芦ノ湖",
+        "lang": "ja"
+      }
     },
     {
       "id": "hakone-hakone-shrine",
@@ -304,12 +304,12 @@
           "checked": "2026-11-28"
         }
       },
-      "wikidata": "Q1134422",
       "local": {
         "name": "彫刻の森美術館",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q1134422"
     },
     {
       "id": "hakone-hakone-ropeway",
@@ -656,12 +656,6 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q671040",
-  "local": {
-    "name": "箱根",
-    "lang": "ja",
-    "by": "editor"
-  },
   "events": [
     {
       "name": "Hydrangeas on the Tozan railway",
@@ -692,5 +686,11 @@
       "when": "16 August, evening",
       "note": "A 大 character is lit in fire on Mount Myojogatake above Gora, with fireworks."
     }
-  ]
+  ],
+  "local": {
+    "name": "箱根",
+    "lang": "ja",
+    "by": "editor"
+  },
+  "wikidata": "Q671040"
 }
