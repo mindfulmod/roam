@@ -10,6 +10,14 @@ const ACCT_FLOW = 'tandem-signin-v1';
 const ACCT_COLORS = ['#c2562b', '#2f6fa8', '#7a4fa3', '#165b4e', '#b0429f', '#a9820c'];
 const ACCT_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@.]{2,}$/;
 const acctInviteCode = (c) => typeof c === 'string' && /^[A-Za-z0-9_-]{22}$/.test(c);
+const ACCT_WELCOME = 'tandem-welcome-v1';
+// The inviter's first name travels in their link (`?from=Am`), so the page can say who it is
+// from without asking the server, which answers nobody who is signed out. Display text only.
+const acctFromName = (v) =>
+  String(v || '')
+    .replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ufeff<>]/g, '')
+    .trim()
+    .slice(0, 40);
 
 function acctForget() {
   ACCT = null;
@@ -131,7 +139,7 @@ function acctFlowKeep(f) {
 // Only pages inside the app may follow a sign-in.
 const acctNext = (n) =>
   typeof n === 'string' &&
-  /^(feed|me|account|log|people\/[0-9a-f-]{36}|story\/t-[0-9a-f-]{36})$/.test(n)
+  /^(feed|me|account|welcome|log|people\/[0-9a-f-]{36}|story\/t-[0-9a-f-]{36})$/.test(n)
     ? n
     : 'feed';
 
@@ -248,16 +256,21 @@ async function acctCheckCode(form) {
     expired: 'That invite link has expired, so it made no new friend.',
     unknown: 'That invite link does not work, so it made no new friend.',
   }[out.invite];
-  if (out.created)
-    toast(
-      out.invite === 'ok' && friend
-        ? `Welcome to Tandem Roads. ${said}`
-        : 'Welcome to Tandem Roads.',
-      null,
-      6000,
-    );
+  if (out.created && f.invite) {
+    if (out.invite !== 'ok') toast(said || 'Welcome to Tandem Roads.', null, 6000);
+  } else if (out.created) toast('Welcome to Tandem Roads.', null, 6000);
   else if (said) toast(said, null, 6000);
   else toast('Signed in.');
+  if (out.created && f.invite) {
+    // A new friend: one short welcome page instead of the inviter's still-empty profile.
+    try {
+      sessionStorage.setItem(
+        ACCT_WELCOME,
+        JSON.stringify(out.invite === 'ok' && BK_UUID.test(out.friend?.id || '') ? out.friend : {}),
+      );
+    } catch {}
+    return location.replace('#/welcome');
+  }
   // The invite code leaves the address bar and the history.
   location.replace(
     '#/' +
@@ -270,7 +283,7 @@ async function acctCheckCode(form) {
 }
 
 // ---------------------------------------------------------------- joining with an invite link
-function renderJoin(code) {
+function renderJoin(code, params) {
   headerActive('me');
   document.title = 'Join · Tandem Roads';
   if (!BK.on) return acctOff();
@@ -304,15 +317,62 @@ function renderJoin(code) {
     return;
   }
   const f = acctFlow(),
+    from = acctFromName(params?.get('from')),
     now = new Date().getFullYear(),
     years = Array.from({ length: 101 }, (_, i) => now - i);
   $('#app').innerHTML =
-    `<div class="wrap soc-page acct-page"><header class="soc-top"><div><h1>You’re invited</h1><p class="muted">A friend invited you to Tandem Roads, where friends share the trips they take. Only people you know can see you, and there are no public pages.</p></div></header>` +
+    `<div class="wrap soc-page acct-page acct-join"><header class="soc-top"><div><p class="acct-kicker">${icon('friends')} ${from ? `${esc(from)} invited you` : 'A friend invited you'}</p><h1>Join Tandem Roads</h1><p class="muted">Where friends plan trips together and share them afterwards. Only people you know can see you.</p></div></header>` +
     (f?.invite === code
       ? acctCodeBox(f)
-      : `<form class="soc-set acct-form" data-acct-form="email" data-kind="join" data-code="${esc(code)}" data-next="feed" novalidate><div class="field"><label for="acct-name">Your name</label><input id="acct-name" maxlength="40" autocomplete="name" required></div><fieldset class="field acct-born"><legend>When were you born?</legend><select id="acct-born-m" aria-label="Month"><option value="">Month</option>${SOC_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select><select id="acct-born-y" aria-label="Year"><option value="">Year</option>${years.map((y) => `<option>${y}</option>`).join('')}</select><small>Only to check you are 16 or over. It is not kept.</small></fieldset><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required><small>For your sign-in codes. Friends never see it.</small></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`) +
-    `<ul class="st-rules acct-rules"><li>Joining makes you friends with whoever sent the link.</li><li>A trip is seen only by people all its travellers approve.</li><li>You can download everything, or leave, at any time.</li></ul>` +
+      : `<form class="soc-set acct-form" data-acct-form="email" data-kind="join" data-code="${esc(code)}" data-next="feed" novalidate><div class="field"><label for="acct-name">Your name</label><input id="acct-name" maxlength="40" autocomplete="name" required></div><fieldset class="field acct-born"><legend>When were you born?</legend><select id="acct-born-m" aria-label="Month"><option value="">Month</option>${SOC_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select><select id="acct-born-y" aria-label="Year"><option value="">Year</option>${years.map((y) => `<option>${y}</option>`).join('')}</select><small>Only to check you are 16 or over. It is not kept.</small></fieldset><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required><small>We email you a six-digit code. No password. Friends never see your email.</small></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`) +
+    `<ul class="st-rules acct-rules"><li>Joining makes you friends with ${from ? esc(from) : 'whoever sent the link'}.</li><li>A trip is seen only by people all its travellers approve.</li><li>You can download everything, or leave, at any time.</li></ul>` +
     `<p class="soc-fine">Already a member? Signing in with this link makes you friends too.</p></div>`;
+}
+
+// ---------------------------------------------------------------- welcome, once, after joining
+// One short page instead of a tour: who you are friends with, any trip waiting for you, how the
+// app works in three lines, and two optional profile fields.
+function renderWelcome() {
+  if (!BK.on) return acctOff();
+  if (!bkSignedIn()) return void location.replace('#/signin');
+  let friend = {};
+  try {
+    friend = JSON.parse(sessionStorage.getItem(ACCT_WELCOME) || '{}') || {};
+  } catch {}
+  tsPullNeeds().catch(() => {});
+  acctPage('feed', 'Welcome', (a) => {
+    const first = esc(String(a.me?.name || '').split(/\s+/)[0]),
+      who = BK_UUID.test(friend.id || '') && acctPerson(friend.id);
+    return (
+      `<div class="wrap soc-page acct-page acct-welcome"><header class="soc-top"><div><h1>Welcome${first ? ', ' + first : ''}</h1><p class="muted">${who ? `You and <a href="#/people/${who.id}">${esc(who.name)}</a> are friends now.` : 'You’re in.'} Here is the short version.</p></div></header>` +
+      `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
+      `<ol class="acct-steps">` +
+      [
+        [
+          'heart',
+          'Save places you like',
+          'Tap the heart on a sight, a meal or a shop. Saved keeps them by city.',
+        ],
+        [
+          'route',
+          'Plan a trip together',
+          'Travellers share one plan: the route, ideas, polls, bookings and costs.',
+        ],
+        [
+          'camera',
+          'Log it as you go',
+          'Tap “I’m here” at each stop. It becomes a story only the people you choose see.',
+        ],
+      ]
+        .map(
+          ([i, h, p]) => `<li>${icon(i)}<span><strong>${h}</strong><small>${p}</small></span></li>`,
+        )
+        .join('') +
+      `</ol>` +
+      `<details class="soc-set acct-about"><summary><span><strong>Add a little about you</strong><small>Optional. Friends see it.</small></span>${icon('down')}</summary><div class="soc-fields"><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(a.me?.home || '')}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(a.me?.line || '')}" autocomplete="off" placeholder="Slow mornings, long walks"></div></div></details>` +
+      `<div class="soc-need-acts acct-welcome-go"><a class="btn" href="#/">Start exploring</a><a class="btn ghost" href="#/feed">Go to the feed</a></div></div>`
+    );
+  });
 }
 
 // ---------------------------------------------------------------- feed
@@ -548,7 +608,8 @@ async function acctMakeInvite() {
   const r = await bkRpc('create_friend_invite', note ? { p_note: note } : {});
   if (btn) btn.disabled = false;
   if (!r.ok || !acctInviteCode(r.data)) return toast(bkProblem(r));
-  const link = `${location.origin}${location.pathname}#/join/${r.data}`;
+  const first = acctFromName(String(ACCT?.me?.name || '').split(/\s+/)[0]),
+    link = `${location.origin}${location.pathname}#/join/${r.data}${first ? '?from=' + encodeURIComponent(first) : ''}`;
   acctForget();
   showModal(
     `<div class="modalcontent acct-invite"><h2 id="modal-heading">Your invite link</h2><p class="lead">${note ? `For ${esc(note)}. ` : ''}It works once, until ${esc(acctDate(Date.now() + 14 * 864e5, false))}. This is the only time it is shown, so send it now.</p><div class="field"><label for="acct-link">Invite link</label><input id="acct-link" readonly value="${esc(link)}"></div><div class="actions">${navigator.share ? `<button class="btn" data-action="acct-share-invite">${icon('share')} Send it</button>` : ''}<button class="btn ${navigator.share ? 'ghost' : ''}" data-action="acct-copy-invite">${icon('link')} Copy</button></div><p class="soc-fine">If it is lost, stop it under Account, Friends, and make a new one.</p></div>`,
@@ -625,6 +686,16 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   if (form.dataset.acctForm === 'email') acctSendCode(form);
   else if (form.dataset.acctForm === 'code') acctCheckCode(form);
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id !== 'acct-code') return;
+  const digits = t.value.replace(/\D/g, '').slice(0, 6);
+  if (digits !== t.value) t.value = digits;
+  const form = t.closest('[data-acct-form="code"]'),
+    btn = form?.querySelector('[type="submit"]');
+  // Sends itself once six digits are in: typed, pasted, or filled in by the phone.
+  if (digits.length === 6 && btn && !btn.disabled) form.requestSubmit();
 });
 document.addEventListener('change', (e) => {
   const t = e.target;

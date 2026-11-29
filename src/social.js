@@ -152,12 +152,14 @@ function socNeeds() {
 }
 function socHeader() {
   if (bkSignedIn()) return acctHeader();
-  const n = socNeeds().length;
+  // Someone arriving with an invite, or signing in, is not shown the sample's avatar and count.
+  const real = BK.on && /^#\/(join|signin)\b/.test(location.hash),
+    n = real ? 0 : socNeeds().length;
   $$('.feed-count').forEach((e) => {
     e.textContent = n;
     e.toggleAttribute('data-zero', !n);
   });
-  const me = socPerson(socMe());
+  const me = real ? null : socPerson(socMe());
   $$('.me-link').forEach((a) => {
     if (me) a.innerHTML = socAvatar(me.id);
     a.hidden = !me;

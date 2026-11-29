@@ -1676,3 +1676,86 @@
 .leaflet-container .soc-credit.has-btn:not(.open) {
   display: none;
 }
+
+/* ---------- First visit: the invite page and the welcome after joining ---------- */
+.acct-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.acct-kicker .icon {
+  width: 16px;
+  height: 16px;
+}
+.acct-steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+.acct-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.acct-steps li > .icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
+  color: var(--teal);
+}
+.acct-steps strong,
+.acct-steps small {
+  display: block;
+}
+.acct-steps small,
+.acct-about summary small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.acct-welcome .soc-needs {
+  margin-bottom: 18px;
+}
+.acct-about {
+  max-width: 520px;
+}
+.acct-about summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.acct-about summary::-webkit-details-marker {
+  display: none;
+}
+.acct-about summary strong,
+.acct-about summary small {
+  display: block;
+}
+.acct-about summary .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+.acct-about[open] summary .icon {
+  transform: rotate(180deg);
+}
+.acct-about .soc-fields {
+  margin-top: 12px;
+}
+.acct-welcome-go {
+  margin-top: 18px;
+}
