@@ -261,6 +261,55 @@ test('packing ticks are your own', async () => {
   assert.deepEqual((await plan('sam')).ticks, []);
 });
 
+test('a place saved on a phone goes to the plan as an idea, as the app sends it', async () => {
+  // The trips saving offers: only those you travel on, never one you are not on.
+  const mine = (p) => rpc('my_trips', {}, who[p].token).then((r) => r.json.map((t) => t.id));
+  assert.ok((await mine('sam')).includes(trip));
+  assert.ok(!(await mine('maya')).includes(trip));
+  // What plSuggest queues: the idea with its place and city, then Sam's "I'd go", each sent
+  // twice as a phone resending after a lost answer does.
+  const idea = {
+    id: randomUUID(),
+    trip_id: trip,
+    kind: 'idea',
+    added_by: who.sam.id,
+    title: 'Fushimi Inari',
+    place_id: 'kyoto-fushimi-inari',
+    city_id: 'kyoto',
+  };
+  const go = { trip_id: trip, item_id: idea.id, account_id: who.sam.id, option_id: null };
+  for (let i = 0; i < 2; i++) {
+    assert.ok((await add('trip_plan_items', idea, 'sam')).ok);
+    assert.ok((await add('trip_plan_votes', go, 'sam', 'item_id,account_id')).ok);
+  }
+  const seen = (await plan('noor')).items.filter((i) => i.place === 'kyoto-fushimi-inari');
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].city, 'kyoto');
+  assert.equal((await plan('noor')).votes.filter((v) => v.item === idea.id).length, 1);
+  // Someone not on the trip cannot put an idea on it.
+  const outside = await add(
+    'trip_plan_items',
+    { ...idea, id: randomUUID(), added_by: who.maya.id },
+    'maya',
+  );
+  assert.equal(outside.ok, false, outside.text);
+  // Undo: the idea comes off the plan, and its "I'd go" with it.
+  const off = await rest(`trip_plan_items?id=eq.${idea.id}`, {
+    method: 'DELETE',
+    token: who.sam.token,
+  });
+  assert.equal(off.status, 204, off.text);
+  const after = await plan('alex');
+  assert.equal(
+    after.items.some((i) => i.id === idea.id),
+    false,
+  );
+  assert.equal(
+    after.votes.some((v) => v.item === idea.id),
+    false,
+  );
+});
+
 test('nobody off the trip sees the plan, and an unchanged plan costs a few bytes', async () => {
   assert.equal(await plan('maya'), null);
   const rows = await rest(`trip_plan_items?trip_id=eq.${trip}`, { token: who.maya.token });

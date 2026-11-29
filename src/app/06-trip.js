@@ -17,7 +17,10 @@ function toggleSave(id, quiet = false) {
     if (had) toast('Removed from Saved.', { label: 'Undo', run: () => toggleSave(id, true) });
     else {
       navigator.vibrate?.(10);
-      if (inTrip(cid)) toast('Saved.', { label: 'Undo', run: () => toggleSave(id, true) });
+      // On a trip with friends, the place can go to the group's plan as an idea (plan.js).
+      const group = plSaveToast(id, () => toggleSave(id, true));
+      if (group) toast(...group);
+      else if (inTrip(cid)) toast('Saved.', { label: 'Undo', run: () => toggleSave(id, true) });
       else
         toast(`Saved. Add ${C[cid].name} to your trip?`, {
           label: `Add ${C[cid].name}`,
