@@ -1459,8 +1459,8 @@
       "id": "tokyo-yanaka-old-town",
       "name": "Yanaka old town",
       "kind": "see",
-      "lat": 35.7275,
-      "lon": 139.7663,
+      "lat": 35.72379,
+      "lon": 139.76842,
       "wiki": "Yanaka, Tokyo",
       "summary": "One of the few Tokyo neighbourhoods that escaped the 1923 earthquake and wartime fires: wooden houses, small temples, a cemetery and a slow shopping street.",
       "expect": "Shops are small and many close on Mondays; it is a stroll, not a sight.",
@@ -1500,12 +1500,21 @@
         "Shops are small and many close on Mondays; it is a stroll, not a sight.",
         "Walk from Nippori station to the Yuyake Dandan steps at sunset, then down Yanaka Ginza for croquettes."
       ],
-      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 9553,
+          "period": "202511-202610",
+          "title": "Yanaka, Tokyo",
+          "url": "https://en.wikipedia.org/wiki/Yanaka%2C_Tokyo",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "谷中",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q11632597"
     },
     {
       "id": "tokyo-nezu-shrine",

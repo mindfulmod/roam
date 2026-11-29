@@ -993,8 +993,8 @@
       "id": "kyoto-philosophers-path",
       "name": "Philosopher’s Path",
       "kind": "see",
-      "lat": 35.021,
-      "lon": 135.793,
+      "lat": 35.02513,
+      "lon": 135.79617,
       "wiki": "Philosopher's Walk",
       "area": "Higashiyama",
       "duration": 1.5,
@@ -1028,12 +1028,21 @@
       "tradeoffs": [
         "Blossom weekends can be crowded; the canal walk itself is largely an outdoor experience."
       ],
-      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 15485,
+          "period": "202511-202610",
+          "title": "Philosopher's Walk",
+          "url": "https://en.wikipedia.org/wiki/Philosopher's_Walk",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "哲学の道",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q1510488"
     },
     {
       "id": "kyoto-kyoto-railway-museum",

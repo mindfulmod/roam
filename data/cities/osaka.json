@@ -878,6 +878,15 @@
         "Exhibitions change; the collection is not necessarily all on display."
       ],
       "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3758,
+          "period": "202511-202610",
+          "title": "Nakanoshima Museum of Art, Osaka",
+          "url": "https://en.wikipedia.org/wiki/Nakanoshima_Museum_of_Art%2C_Osaka",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "大阪中之島美術館",
         "lang": "ja",
@@ -1108,8 +1117,8 @@
       "id": "osaka-hozen-ji-and-hozenji-yokocho",
       "name": "Hozen-ji and Hozenji Yokocho",
       "kind": "see",
-      "lat": 34.6679,
-      "lon": 135.5034,
+      "lat": 34.66787,
+      "lon": 135.50261,
       "wiki": "Hōzen-ji (Osaka)",
       "summary": "A tiny temple hidden among Namba’s alleys, where people splash water on a statue covered in thick green moss.",
       "expect": "It is small: a 10-minute stop in a stone-paved lane of old restaurants.",
@@ -1149,12 +1158,21 @@
         "It is small: a 10-minute stop in a stone-paved lane of old restaurants.",
         "Come after dark when the lanterns are lit, then eat in the lane."
       ],
-      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3042,
+          "period": "202511-202610",
+          "title": "Hōzen-ji (Osaka)",
+          "url": "https://en.wikipedia.org/wiki/H%C5%8Dzen-ji_(Osaka)",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "法善寺横丁",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q11555078"
     },
     {
       "id": "osaka-namba-yasaka-shrine",
@@ -1211,8 +1229,8 @@
       "id": "osaka-osaka-tenmangu-and-tenjinbashi-suji",
       "name": "Osaka Tenmangu and Tenjinbashi-suji",
       "kind": "see",
-      "lat": 34.6957,
-      "lon": 135.5124,
+      "lat": 34.69602,
+      "lon": 135.51262,
       "wiki": "Osaka Tenmangū",
       "summary": "The shrine to the god of learning that hosts the Tenjin Matsuri, beside Japan’s longest covered shopping street.",
       "expect": "The street is 2.6 km long and very local; it is a walk, not a mall.",
@@ -1253,7 +1271,6 @@
         "The street is 2.6 km long and very local; it is a walk, not a mall.",
         "Pair with the Museum of Housing and Living at the north end, and come back on 24–25 July for the festival."
       ],
-      "pinApproximate": true,
       "seasonal": [
         {
           "months": [
@@ -1262,11 +1279,21 @@
           "tip": "On 24–25 July this is the heart of the Tenjin Matsuri; the boat procession and fireworks are on the evening of the 25th."
         }
       ],
+      "signals": {
+        "wikipedia": {
+          "views": 2492,
+          "period": "202511-202610",
+          "title": "Osaka Tenmangū",
+          "url": "https://en.wikipedia.org/wiki/Osaka_Tenmang%C5%AB",
+          "checked": "2026-11-29"
+        }
+      },
       "local": {
         "name": "大阪天満宮・天神橋筋商店街",
         "lang": "ja",
         "by": "editor"
-      }
+      },
+      "wikidata": "Q385793"
     },
     {
       "id": "osaka-minoo-park-waterfall",
@@ -1322,12 +1349,12 @@
           "tip": "Shady and cooler than the city; go in the morning."
         }
       ],
+      "noReadership": true,
       "local": {
         "name": "箕面大滝",
         "lang": "ja",
         "by": "editor"
-      },
-      "noReadership": true
+      }
     },
     {
       "id": "osaka-halal-ramen-honolu-namba",
