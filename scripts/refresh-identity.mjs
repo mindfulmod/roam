@@ -10,7 +10,10 @@
 //
 // local name: the item's label in the place's own language (`local: { name, lang }`), shown
 // under the English name so it can be shown to a driver or matched to a street sign. It is
-// kept only when it differs from the English name beyond accents and case.
+// kept only when it differs from the English name beyond accents and case. A local name an
+// editor typed in (`local: { name, lang, by: 'editor' }`) is never replaced: Wikidata labels
+// are often the formal or historic name (鹿苑寺 for Kinkaku-ji, 大坂城 for Osaka Castle)
+// rather than the one on the station sign, and restaurants have no item at all.
 //
 // The article must have coordinates within MAX_KM of our pin, so an article about a dish, a
 // person or another town never lends its id. Nothing is removed when a lookup fails.
@@ -312,8 +315,10 @@ for (const file of files) {
   }
   for (const p of all) {
     const r = resolved.get(p.wiki);
+    const edited = p.local?.by === 'editor' ? p.local : null;
     delete p.wikidata;
     delete p.local;
+    if (edited) p.local = edited;
     if (!r) {
       tally.noArticle++;
       continue;
@@ -330,7 +335,7 @@ for (const file of files) {
     }
     p.wikidata = r.qid;
     tally.ids++;
-    const loc = lang && lang !== 'en' ? localName(p.name, lab.get(r.qid), lang) : null;
+    const loc = !edited && lang && lang !== 'en' ? localName(p.name, lab.get(r.qid), lang) : null;
     if (loc) {
       p.local = loc;
       tally.local++;
