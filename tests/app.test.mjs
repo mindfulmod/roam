@@ -1327,6 +1327,36 @@ test('the world map list folds a country away, and switching city tabs keeps you
   await page.context().close();
 });
 
+test('the map is kept between visits: same dots, your filter, and saves made elsewhere show', async () => {
+  const page = await openApp(browser, origin, { hash: '#/map' });
+  const leaflet = () => page.evaluate(() => map?._leaflet_id);
+  const first = await leaflet();
+  await page.$eval('[data-action="map-kind"][data-id="eat"]', (b) => b.click());
+  await page.waitForTimeout(100);
+  await go(page, '#/feed');
+  assert.equal(await page.evaluate(() => map), null, 'a map stayed live off the map tab');
+  await go(page, '#/map');
+  assert.equal(await leaflet(), first, 'the map was drawn again');
+  assert.match(await page.innerText('[data-action="map-kind"].active'), /Eat/);
+  // Saving a place on another page shows on the kept map.
+  const id = await page.evaluate(() => ((window.oldPin = mapMarkers[mapOrder[0]]), mapOrder[0]));
+  await go(page, '#/');
+  await page.evaluate((x) => toggleSave(x), id);
+  await go(page, '#/map');
+  assert.equal(await leaflet(), first);
+  assert.equal(
+    await page.evaluate((x) => saved(x) && mapMarkers[x] !== window.oldPin, id),
+    true,
+    'the dots were not redrawn after a save',
+  );
+  // A different city starts a fresh map.
+  await go(page, '#/map/kyoto');
+  assert.notEqual(await leaflet(), first);
+  assert.match(await page.innerText('#map-count'), /Kyoto/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('home stays light and keeps your place: capped rows, tabs and Back return where you were', async () => {
   const page = await openApp(browser, origin);
   await page.waitForTimeout(300);
