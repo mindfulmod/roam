@@ -168,7 +168,7 @@ function chooseRank() {
 }
 function pickCard(x) {
   const c = x.c;
-  return `<article class="pickcard" data-action="city" data-id="${c.id}" tabindex="0" role="link" aria-label="Explore ${esc(c.name)}"><div class="pk-photo">${photoTag(c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">About ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3>${esc(c.name)}</h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
+  return `<article class="pickcard" data-action="city" data-id="${c.id}"><div class="pk-photo">${photoTag(c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">About ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
     .slice(0, 3)
     .map((w) => `<li>${icon('check')}${esc(w)}</li>`)
     .join(

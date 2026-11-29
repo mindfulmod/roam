@@ -469,7 +469,7 @@ function starterCard(t) {
   const o = budgetOrigin(),
     days = t.days.reduce((a, b) => a + b, 0),
     est = o ? pick(templateCost(t).total) : 0;
-  return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h3>${esc(t.title)}</h3><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
+  return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h2>${esc(t.title)}</h2><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
 }
 function tripCityCard(id, i) {
   const c = C[id],

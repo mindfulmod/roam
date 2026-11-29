@@ -3,7 +3,10 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   const a = b.dataset.action,
     id = b.dataset.id;
-  if (a === 'ranking-method') showRankingMethod();
+  if (a === 'skip-main') {
+    e.preventDefault();
+    $('#app').focus();
+  } else if (a === 'ranking-method') showRankingMethod();
   else if (a === 'browse-scroll')
     $('#browse')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   else if (a === 'browse-sort') {

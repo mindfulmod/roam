@@ -154,7 +154,7 @@ const acctCodeBox = (f) =>
   `<form class="soc-set acct-form" data-acct-form="code" novalidate><p class="acct-sent">${icon('check')} A code is on its way to <strong>${esc(f.email)}</strong>. It works for 15 minutes.</p><div class="field"><label for="acct-code">Six-digit code</label><input id="acct-code" class="acct-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">${f.invite ? 'Join Tandem Roads' : 'Sign in'}</button><p class="acct-again">No email? Look in spam, or <button type="button" class="inline-link" data-action="acct-resend">send a new code</button>. <button type="button" class="inline-link" data-action="acct-restart">Use another email</button></p></form>`;
 function acctOff() {
   $('#app').innerHTML =
-    `<div class="wrap"><div class="empty">${icon('friends')}<h2>Accounts are not switched on yet.</h2><p>The Feed, profiles and Account show a sample until they are.</p><a class="btn" href="#/feed">See the sample</a></div></div>`;
+    `<div class="wrap"><div class="empty">${icon('friends')}<h1>Accounts are not switched on yet.</h1><p>The Feed, profiles and Account show a sample until they are.</p><a class="btn" href="#/feed">See the sample</a></div></div>`;
 }
 function acctShowProblem(form, text) {
   const p = form?.querySelector('.acct-problem');
@@ -329,7 +329,7 @@ function acctFeed() {
       `<section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
       `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div><div id="vw-feed">${vwFeedHtml()}</div>${
         friends.length
-          ? `<div class="soc-friendrow soc-strip" role="list" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" role="listitem" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
+          ? `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
           : ''
       }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from your friends yet. When one of them shares a trip with you, it shows up here.' : 'No friends here yet. Send someone an invite link: when they join, you are friends.'}</p></section>` +
       // With nothing from friends yet, the line above already says so: the end keeps only its buttons.

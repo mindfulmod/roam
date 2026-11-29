@@ -317,8 +317,8 @@
   padding-top: 0;
 }
 .st-day .eyebrow {
-  color: var(--day);
-  filter: brightness(0.92);
+  /* The day colour, pulled towards the text colour so the small label reads in both themes. */
+  color: color-mix(in srgb, var(--day) 62%, var(--ink));
 }
 .st-day h3 {
   font-size: 26px;

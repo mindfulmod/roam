@@ -63,7 +63,7 @@ function renderMap(id = '') {
   mapQuery = '';
   mapDiet = 'all';
   $('#app').innerHTML =
-    `<section class="map-layout"><aside class="mapaside"><h1>Follow your curiosity.</h1><p class="muted">Find a place, open its story, then make it part of your journey.</p><select id="map-city" aria-label="Map destination"><option value="">All ${CITIES.length} destinations</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="Search places…" aria-label="Search map places"></div><div class="chips">${[
+    `<section class="map-layout"><div class="mapaside"><h1>Follow your curiosity.</h1><p class="muted">Find a place, open its story, then make it part of your journey.</p><select id="map-city" aria-label="Map destination"><option value="">All ${CITIES.length} destinations</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="Search places…" aria-label="Search map places"></div><div class="chips">${[
       ['all', 'All'],
       ['see', 'See'],
       ['eat', 'Eat'],
@@ -76,7 +76,7 @@ function renderMap(id = '') {
       )
       .join(
         '',
-      )}<select id="map-diet" aria-label="Map dietary filter"><option value="all">All dietary choices</option><option value="halal">Sourced halal choices</option><option value="vegetarian">Vegetarian options</option><option value="vegan">Plant-based menus</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'Change my stay' : 'Add my stay'}</button>` : ''}</div></div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></aside><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note">Numbered pins show popularity ranks within each place category. Lines show order, not roads.</div></div></section>`;
+      )}<select id="map-diet" aria-label="Map dietary filter"><option value="all">All dietary choices</option><option value="halal">Sourced halal choices</option><option value="vegetarian">Vegetarian options</option><option value="vegan">Plant-based menus</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'Change my stay' : 'Add my stay'}</button>` : ''}</div></div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note">Numbered pins show popularity ranks within each place category. Lines show order, not roads.</div></div></section>`;
   map = L.map('atlasmap', {
     zoomControl: !isMobile(),
     minZoom: 1,
@@ -475,34 +475,47 @@ function mapLocate() {
 function foldCredit(m) {
   const credit = m.attributionControl?.getContainer();
   if (!credit) return;
-  credit.classList.add('soc-credit', 'open');
-  credit.setAttribute('role', 'button');
-  credit.setAttribute('tabindex', '0');
-  credit.setAttribute('aria-label', 'Map credits');
-  credit.setAttribute('aria-expanded', 'true');
+  credit.classList.add('soc-credit', 'has-btn', 'open');
+  // The folded "i" is its own button beside the credit, so the credit's links never sit
+  // inside something that is itself a button.
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'leaflet-control credit-btn';
+  btn.textContent = 'i';
+  btn.setAttribute('aria-label', 'Map credits');
+  btn.setAttribute('aria-expanded', 'true');
+  credit.before(btn);
+  const show = (open) => {
+    credit.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
   // Only the person's own touch counts: the app's own fit-to-pins moves don't fold it.
   const box = m.getContainer(),
     fold = (e) => {
-      if (e && credit.contains(e.target)) return;
+      if (e && (credit.contains(e.target) || btn.contains(e.target))) return;
       clearTimeout(timer);
       box.removeEventListener('pointerdown', fold);
       box.removeEventListener('wheel', fold);
-      credit.classList.remove('open');
-      credit.setAttribute('aria-expanded', 'false');
+      show(false);
     },
     timer = setTimeout(fold, 5000);
   box.addEventListener('pointerdown', fold);
   box.addEventListener('wheel', fold, { passive: true });
   L.DomEvent.disableClickPropagation(credit);
-  const flip = () => credit.setAttribute('aria-expanded', String(credit.classList.toggle('open')));
+  L.DomEvent.disableClickPropagation(btn);
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    show(true);
+    credit.querySelector('a')?.focus({ preventScroll: true });
+  });
   credit.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (!e.target.closest('a')) flip();
+    if (!e.target.closest('a')) show(false);
   });
   credit.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target === credit) {
-      e.preventDefault();
-      flip();
+    if (e.key === 'Escape') {
+      show(false);
+      btn.focus();
     }
   });
 }

@@ -485,10 +485,10 @@ function socStripHtml(fresh) {
   const ids = socFriends().filter((id) => !SOCS.muted.includes(id));
   if (!ids.length) return '';
   const order = [...ids.filter(isNew), ...ids.filter((id) => !isNew(id))];
-  return `<div class="soc-friendrow soc-strip" role="list" aria-label="Your friends">${order
+  return `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${order
     .map(
       (id) =>
-        `<a class="soc-friend${isNew(id) ? ' new' : ''}" role="listitem" href="#/people/${id}" aria-label="${esc(socName(id))}${isNew(id) ? ', something new' : ''}">${socAvatar(id, 'mid')}<span>${esc(socName(id))}</span></a>`,
+        `<a class="soc-friend${isNew(id) ? ' new' : ''}" href="#/people/${id}" aria-label="${esc(socName(id))}${isNew(id) ? ', something new' : ''}">${socAvatar(id, 'mid')}<span>${esc(socName(id))}</span></a>`,
     )
     .join('')}</div>`;
 }
