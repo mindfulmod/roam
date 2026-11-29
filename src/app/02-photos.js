@@ -115,11 +115,22 @@ function gallerySlideFor(scope, k) {
 // city's photo section with nothing left to show disappears rather than leaving an empty frame.
 // Images say how to fail with data-drop instead of an onerror="…" attribute, which the page's
 // security policy would refuse. Load errors do not bubble, so this listens on the way down.
+const BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 document.addEventListener(
   'error',
   (e) => {
     const img = e.target;
-    if (!(img instanceof HTMLImageElement) || !img.dataset.drop) return;
+    if (!(img instanceof HTMLImageElement)) return;
+    // Any other photo that fails keeps its frame and tone but drops the browser's broken-image
+    // icon (seen in search results and saved lists when a Commons photo is unreachable).
+    if (!img.dataset.drop) {
+      if (img.classList.contains('photo') && !img.classList.contains('vw-img') && !img.dataset.dead) {
+        img.dataset.dead = '1';
+        img.removeAttribute('srcset');
+        img.src = BLANK_IMG;
+      }
+      return;
+    }
     if (img.dataset.drop === 'gallery') galleryDrop(img);
     else img.closest('.gthumb')?.remove();
   },
