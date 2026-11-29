@@ -311,3 +311,9 @@
     display: none;
   }
 }
+/* One trip: its card takes the row instead of sitting at half width. */
+.tp-row > .tp-trip:only-child {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 440px;
+}

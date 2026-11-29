@@ -69,6 +69,7 @@ function vwFeedPaint() {
   box.innerHTML = vwFeedHtml();
   const calm = box.closest('.soc-stream')?.querySelector('.soc-calm');
   if (calm) calm.hidden = Boolean(vwSeen().length);
+  box.closest('.soc-page')?.querySelector('.soc-end')?.classList.toggle('bare', !vwSeen().length);
   tlpFill(box);
 }
 function vwFeedPull() {

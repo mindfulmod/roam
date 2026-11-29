@@ -1165,3 +1165,22 @@
     margin-top: 4px;
   }
 }
+/* Phones: the shared trip's name is cut shorter and "New trip" is its plus alone, so the
+   chips fit across without sliding. */
+@media (max-width: 760px) {
+  .tg-logs .chip span {
+    max-width: 10em;
+  }
+  .tg-logs .chip.tg-new[aria-label] {
+    padding: 6px 10px;
+  }
+  .tg-logs .chip.tg-new[aria-label] span {
+    display: none;
+  }
+}
+.tg-logs {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+}
+.tg-logs:not(:has(.chip:nth-child(4))) {
+  mask-image: none;
+}
