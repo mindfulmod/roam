@@ -39,7 +39,6 @@ async function signInWithCode(page, fake, email) {
   await page.click('[data-acct-form="email"] [type="submit"]');
   await page.waitForSelector('#acct-code');
   await page.fill('#acct-code', fake.codes.get(email));
-  await page.click('[data-acct-form="code"] [type="submit"]');
 }
 
 test('signed out, accounts on: the sample stays, sign-in is offered, and nothing is sent', async () => {
@@ -89,7 +88,6 @@ test('a wrong code, and a stranger without an invite, are each told plainly', as
   await page.click('[data-acct-form="email"] [type="submit"]');
   await page.waitForSelector('#acct-code');
   await page.fill('#acct-code', '000000');
-  await page.click('[data-acct-form="code"] [type="submit"]');
   await page.waitForSelector('.acct-problem:not([hidden])');
   assert.match(await page.locator('.acct-problem').innerText(), /wrong or has expired/);
   assert.equal(fake.profiles.size, 0);
@@ -111,27 +109,42 @@ test('an invite link: made by a member, opened by a friend who joins, and then u
   await owner.click('[data-action="acct-make-invite"]');
   await owner.waitForSelector('#acct-link');
   const link = await owner.inputValue('#acct-link');
-  assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}$/);
+  assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}\?from=Am$/);
   assert.equal(fake.invites[0].note, 'Sam');
 
   // Sam opens it on another device.
   const sam = await openApp(browser, origin, { backend: fake, hash: '#/' + link.split('#/')[1] });
   await sam.waitForSelector('#acct-name');
+  // The page says who the link is from, and the sample's avatar and count are not shown.
+  assert.match(await sam.locator('.acct-kicker').innerText(), /Am invited you/);
+  assert.equal(
+    await sam.locator('.me-link').evaluate((a) => (a.hidden ? '' : a.innerHTML)),
+    '',
+    'the sample avatar showed on the invite',
+  );
   await sam.fill('#acct-name', 'Sam');
   await sam.selectOption('#acct-born-m', '3');
   await sam.selectOption('#acct-born-y', '1994');
   await signInWithCode(sam, fake, 'sam@example.test');
-  await sam.waitForFunction(() => location.hash.startsWith('#/people/'));
-  await sam.waitForSelector('.acct-profile h1');
-  assert.equal(await sam.locator('.acct-profile h1').innerText(), 'Am');
-  assert.match(await text(sam), /Friends/);
+  // One short welcome, instead of a tour: who you are friends with and how it works.
+  await sam.waitForFunction(() => location.hash === '#/welcome');
+  await sam.waitForSelector('.acct-welcome h1');
+  assert.equal(await sam.locator('.acct-welcome h1').innerText(), 'Welcome, Sam');
+  assert.match(await sam.locator('.acct-welcome .soc-top').innerText(), /You and Am are friends/);
+  assert.equal(await sam.locator('.acct-steps li').count(), 3);
   assert.ok(
-    !sam.url().includes(link.split('/join/')[1]),
+    !sam.url().includes(link.split('/join/')[1].split('?')[0]),
     'the invite code stayed in the address bar',
   );
+  // The optional profile bits save as they are typed in.
+  await sam.click('.acct-about summary');
+  await sam.fill('#acct-f-home', 'Toronto');
+  await sam.locator('#acct-f-home').dispatchEvent('change');
+  await waitToast(sam, /Saved/);
   const samId = [...fake.users.values()].find((u) => u.email === 'sam@example.test').id;
   assert.equal(fake.profiles.get(samId).display_name, 'Sam');
   assert.equal(fake.priv.get(samId).age_band, '18+');
+  assert.equal(fake.profiles.get(samId).home_city, 'Toronto');
   assert.equal(fake.friendships.length, 1);
   await go(sam, '#/feed');
   await sam.waitForSelector('.soc-friend');
@@ -173,7 +186,6 @@ test('an invite stopped while the code is on its way: told plainly, and not let 
   // Am stops the link before Lee types the code in.
   fake.invites[0].expires_at = new Date().toISOString();
   await page.fill('#acct-code', fake.codes.get('lee@example.test'));
-  await page.click('[data-acct-form="code"] [type="submit"]');
   assert.match(await waitToast(page, /no longer works/), /Ask your friend for a new one/);
   await page.waitForFunction(() => location.hash === '#/account');
   await page.waitForFunction(() =>

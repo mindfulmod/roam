@@ -55,7 +55,6 @@ async function sendAndEnterCode(page, email) {
   await page.click('[data-acct-form="email"] [type="submit"]');
   await page.waitForSelector('#acct-code');
   await page.fill('#acct-code', await codeFor(email, { after: sent }));
-  await page.click('[data-acct-form="code"] [type="submit"]');
 }
 
 test('the owner signs in on the site with a code from their email, and names themself', async () => {
@@ -100,7 +99,7 @@ test('the owner makes an invite link', async () => {
   await owner.waitForSelector('#acct-link');
   link = await owner.inputValue('#acct-link');
   assert.ok(link.startsWith(origin + '/#/join/'), link);
-  assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}$/);
+  assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}\?from=Am$/);
   assert.equal(
     sql(
       `select count(*) from public.friend_invites where inviter_id = '${ownerId}' and note = 'Sam'`,
@@ -117,10 +116,17 @@ test('a friend opens the link, joins with a code from their email, and is friend
   await friend.selectOption('#acct-born-y', '1994');
   await friend.fill('#acct-email', FRIEND);
   await sendAndEnterCode(friend, FRIEND);
-  await friend.waitForFunction(() => location.hash.startsWith('#/people/'));
-  await friend.waitForSelector('.acct-profile h1');
-  assert.equal(await friend.locator('.acct-profile h1').innerText(), 'Am');
-  assert.ok(!friend.url().includes(link.split('/join/')[1]), 'the invite code stayed in view');
+  await friend.waitForFunction(() => location.hash === '#/welcome');
+  await friend.waitForSelector('.acct-welcome h1');
+  assert.equal(await friend.locator('.acct-welcome h1').innerText(), 'Welcome, Sam');
+  assert.match(
+    await friend.locator('.acct-welcome .soc-top').innerText(),
+    /You and Am are friends/,
+  );
+  assert.ok(
+    !friend.url().includes(link.split('/join/')[1].split('?')[0]),
+    'the invite code stayed in view',
+  );
   friendId = sql(`select id from auth.users where email = '${FRIEND}'`);
   assert.equal(
     sql(
