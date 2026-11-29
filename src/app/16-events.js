@@ -8,7 +8,7 @@ document.addEventListener('click', (e) => {
     $('#app').focus();
   } else if (a === 'ranking-method') showRankingMethod();
   else if (a === 'browse-scroll')
-    $('#browse')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#browse')?.scrollIntoView({ behavior: smoothly(), block: 'start' });
   else if (a === 'browse-sort') {
     browseSort = id;
     $$('[data-action="browse-sort"]').forEach((x) =>
@@ -76,7 +76,7 @@ document.addEventListener('click', (e) => {
     foodHalal = 'all';
     foodVeg = 'all';
     renderCity(id);
-    $('.citytabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('.citytabs')?.scrollIntoView({ behavior: smoothly(), block: 'start' });
   } else if (a === 'place-art') switchPlaceVisual(id, true);
   else if (a === 'place-photo') switchPlaceVisual(id, false);
   else if (a === 'gal-step') {

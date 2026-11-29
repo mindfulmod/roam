@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
+import { smallTargets } from './a11y-tap.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -91,3 +92,38 @@ for (const dark of [false, true]) {
     assert.deepEqual(found, []);
   });
 }
+
+// Every control on these phone screens has at least a 44px square to touch. Left out on
+// purpose: the twelve month bars on a city page (24px wide each, spaced), a card's title (the
+// whole card is the target), text links inside a sentence or list, and the story page, whose
+// sticky map overlaps the list while it scrolls.
+const TOUCH = [
+  '#/',
+  '#/map',
+  '#/city/kyoto',
+  '#/feed',
+  '#/me',
+  '#/budget',
+  '#/choose',
+  '#/guide',
+  '#/trip',
+];
+const EXEMPT =
+  /^(button\.ybar|button\.cardlink|button\.inline-link\[(place|ranking-method)\]|a (?=\d))/;
+test('controls on phone screens have a 44px touch area', async () => {
+  const found = [];
+  for (const hash of TOUCH) {
+    const page = await openApp(browser, origin, { hash });
+    await page.waitForTimeout(900);
+    for (const t of await smallTargets(page)) if (!EXEMPT.test(t)) found.push(`${hash}: ${t}`);
+    await page.context().close();
+  }
+  for (const hash of ['#/plan/TRIP', '#/log', '#/account']) {
+    const s = signedIn();
+    const page = await openApp(browser, origin, { ...s, hash: hash.replace('TRIP', s.trip) });
+    await page.waitForTimeout(900);
+    for (const t of await smallTargets(page)) if (!EXEMPT.test(t)) found.push(`${hash}: ${t}`);
+    await page.context().close();
+  }
+  assert.deepEqual(found, []);
+});

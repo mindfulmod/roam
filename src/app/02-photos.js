@@ -100,7 +100,7 @@ function galleryGo(scope, i) {
   if (!t) return;
   const slides = t.querySelectorAll('[data-gslide]');
   i = Math.max(0, Math.min(slides.length - 1, i));
-  t.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+  t.scrollTo({ left: slides[i].offsetLeft, behavior: smoothly() });
 }
 // Thumbnails keep the number of the photo they show, so a photo that fails to load can drop
 // out without the strip pointing at the wrong slide.
@@ -183,7 +183,7 @@ document.addEventListener(
       const strip = b.parentElement;
       strip.scrollTo({
         left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2,
-        behavior: 'smooth',
+        behavior: smoothly(),
       });
     });
   },
@@ -365,7 +365,10 @@ function viewerSync(force) {
     else b.removeAttribute('aria-current');
     if (on) {
       const s = b.parentElement;
-      s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+      s.scrollTo({
+        left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2,
+        behavior: smoothly(),
+      });
     }
   });
 }
@@ -376,7 +379,7 @@ function viewerGo(i) {
   VW.target = i;
   clearTimeout(VW.targetTimer);
   VW.targetTimer = setTimeout(() => VW && (VW.target = null), 900);
-  VW.track.scrollTo({ left: i * VW.track.clientWidth, behavior: 'smooth' });
+  VW.track.scrollTo({ left: i * VW.track.clientWidth, behavior: smoothly() });
   viewerSync(i);
 }
 function closeViewer(how = 'user') {

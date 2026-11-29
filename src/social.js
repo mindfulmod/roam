@@ -1245,7 +1245,7 @@ function socDreamGo() {
   socSave();
   socReroute();
   toast(`Sent to ${socList(to.map(socName))}.`);
-  $('#soc-mypolls')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  $('#soc-mypolls')?.scrollIntoView({ block: 'start', behavior: smoothly() });
 }
 // In the sample, friends answer at once. Each picks the option that sits nearest their own
 // want-to-go list, so the answers look like them rather than random.

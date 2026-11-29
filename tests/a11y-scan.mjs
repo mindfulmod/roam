@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
+import { smallTargets } from './a11y-tap.mjs';
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
@@ -81,49 +82,7 @@ for (const dark of [false, true])
           `${tag}: ${n.target.join(' ')} ${n.any?.[0]?.message?.slice(0, 120) || ''}`,
         );
     if (!dark) {
-      const small = await page.evaluate(() => {
-        const out = [];
-        const sel =
-          'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[tabindex="0"],label:has(input)';
-        for (const el of document.querySelectorAll(sel)) {
-          if (el.matches('label:has(input) input')) continue;
-          const r = el.getBoundingClientRect();
-          if (!r.width || !r.height) continue;
-          const cs = getComputedStyle(el);
-          if (
-            cs.visibility === 'hidden' ||
-            el.closest('[hidden],[aria-hidden=true],.leaflet-control-attribution')
-          )
-            continue;
-          // Links inside a run of text are exempt.
-          if (el.tagName === 'A' && cs.display === 'inline' && el.parentElement.closest('p,li'))
-            continue;
-          if (r.width >= 44 && r.height >= 44) continue;
-          // A wrapper label that is itself big enough counts.
-          const lab = el.closest('label');
-          if (lab && lab !== el) {
-            const lr = lab.getBoundingClientRect();
-            if (lr.width >= 44 && lr.height >= 44) continue;
-          }
-          const name = (
-            el.getAttribute('aria-label') ||
-            el.textContent ||
-            el.getAttribute('placeholder') ||
-            ''
-          )
-            .trim()
-            .replace(/\s+/g, ' ')
-            .slice(0, 30);
-          const cls =
-            el.className && typeof el.className === 'string'
-              ? '.' + el.className.trim().split(/\s+/).join('.')
-              : '';
-          out.push(
-            `${el.tagName.toLowerCase()}${cls}${el.dataset.action ? '[' + el.dataset.action + ']' : ''} ${Math.round(r.width)}x${Math.round(r.height)} "${name}"`,
-          );
-        }
-        return out;
-      });
+      const small = await smallTargets(page);
       for (const s of small)
         hit('tap-44', 'serious', 'Tap targets under 44px on a 390px phone', `${tag}: ${s}`);
     }

@@ -1183,7 +1183,7 @@ document.addEventListener('click', (e) => {
     }
   } else if (a === 'story-stop' && b.closest('.st-sheet-foot')) {
     $('.st-sheet')?.classList.remove('peek');
-    $('#st-sheet-talk')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#st-sheet-talk')?.scrollIntoView({ block: 'start', behavior: smoothly() });
   } else if (a === 'story-stop')
     storyStop(Number(b.dataset.i), Number(b.dataset.k || 0), b.dataset.to || '');
   else if (a === 'story-stop-close') storyStopClose();
