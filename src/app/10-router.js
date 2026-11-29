@@ -59,7 +59,7 @@ function route() {
   }
   document.title = 'Tandem Roads — Your world, ready to explore';
   if (map) {
-    map.remove();
+    if (!parkMap()) map.remove();
     map = null;
     streetLayer = null;
     labelLayer = null;

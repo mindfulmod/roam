@@ -1,4 +1,62 @@
+// Leaving the map keeps it, drawn, out of the page; coming back to the same view puts it straight
+// back instead of drawing hundreds of dots again, which took about a second on a mid-range phone.
+// Your filters, zoom and open card stay as you left them, like the other tabs keep your place.
+let parkedMap = null;
+const mapLook = () =>
+  [document.documentElement.dataset.theme || '', isMobile(), JSON.stringify(S.stays)].join('|');
+function parkMap() {
+  const el = $('#app > .map-layout');
+  if (!map || !el) return false;
+  parkedMap = {
+    el,
+    look: mapLook(),
+    saved: S.saved.join(),
+    view: [map.getCenter(), map.getZoom()],
+    map,
+    streetLayer,
+    labelLayer,
+    markerLayer,
+    routeLayer,
+    dotRenderer,
+    mapMarkers,
+    mapListDraw,
+    mapOrder,
+  };
+  el.remove();
+  return true;
+}
+function unparkMap(id) {
+  const p = parkedMap;
+  if (!p) return false;
+  parkedMap = null;
+  const city = validCity(id) ? id : '';
+  if (id === 'trip' || city !== mapCity || p.look !== mapLook()) {
+    p.map.remove();
+    return false;
+  }
+  headerActive('map');
+  $('#app').replaceChildren(p.el);
+  ({
+    map,
+    streetLayer,
+    labelLayer,
+    markerLayer,
+    routeLayer,
+    dotRenderer,
+    mapMarkers,
+    mapListDraw,
+    mapOrder,
+  } = p);
+  map.invalidateSize({ pan: false });
+  map.setView(p.view[0], p.view[1], { animate: false });
+  if (S.street && navigator.onLine) enableStreet();
+  // Something saved or unsaved meanwhile: redraw so the dots and list show it.
+  if (p.saved !== S.saved.join()) renderMapPins(false);
+  drawAtlasLabels();
+  return true;
+}
 function renderMap(id = '') {
+  if (unparkMap(id)) return;
   headerActive('map');
   mapCity = id === 'trip' ? '' : validCity(id) ? id : '';
   mapKind = 'all';
