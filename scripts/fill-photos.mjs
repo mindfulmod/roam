@@ -143,7 +143,7 @@ async function wikidata(ids) {
 }
 
 const BAD =
-  /(map|logo|flag|icon|plan\b|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite|menu|sign\b|board|wiki|commons-logo|\.svg$|\.gif$|\.png$|\.tif)/i;
+  /(map|logo|flag|icon|plan\b|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite|menu|model|maquette|modell|aerial|satellite|sign\b|board|wiki|commons-logo|\.svg$|\.gif$|\.png$|\.tif)/i;
 const OLD = /\b(1[0-8]\d\d|19[0-7]\d)\b/;
 const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const infoCache = new Map();
@@ -156,7 +156,8 @@ async function imageInfo(files) {
       prop: 'imageinfo|coordinates',
       iiprop: 'url|size|mime|extmetadata',
       iiurlwidth: '960',
-      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName',
+      iiextmetadatafilter:
+        'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|DateTimeOriginal',
       titles: batch.map((f) => 'File:' + f).join('|'),
     });
     const norm = new Map((j?.query?.normalized || []).map((n) => [n.to, n.from]));
@@ -178,6 +179,8 @@ async function imageInfo(files) {
         licenseUrl: m.LicenseUrl?.value || ii.descriptionurl,
         desc: strip(m.ImageDescription?.value || m.ObjectName?.value),
         coords: c ? { lat: c.lat, lon: c.lon } : null,
+        year:
+          Number(strip(m.DateTimeOriginal?.value).match(/\b(1[0-9]{3}|20[0-9]{2})\b/)?.[1]) || null,
       };
       infoCache.set((norm.get(p.title) || p.title).replace(/^File:/, ''), row);
       infoCache.set(row.file, row);
@@ -192,6 +195,7 @@ const usable = (r, minW = 640) =>
   FREE.test(r.license) &&
   !BAD.test(r.file) &&
   !OLD.test(r.file) &&
+  !(r.year && r.year < 1975) &&
   r.width >= minW &&
   r.width / r.height >= 0.6 &&
   r.width / r.height <= 2.4;
@@ -242,6 +246,16 @@ async function geoFiles(p, radius) {
     file: g.title.replace(/^File:/, ''),
     d: g.dist,
   }));
+}
+async function searchFiles(q) {
+  const j = await api(COMMONS, {
+    action: 'query',
+    list: 'search',
+    srsearch: q,
+    srnamespace: '6',
+    srlimit: '20',
+  });
+  return (j?.query?.search || []).map((x) => x.title.replace(/^File:/, ''));
 }
 const dishTitles = (s) => {
   const out = [];
@@ -321,9 +335,30 @@ for (const cid of ids) {
         )
           exact.push(['nearby-named', g.file]);
     }
-    const info = await imageInfo(exact.map((x) => x[1]));
     const ok = (f) => !used.has(f) && !(reject[p.id] || []).includes(f);
+    let info = await imageInfo(exact.map((x) => x[1]));
     let pick = exact.find(([, f]) => ok(f) && usable(info(f)));
+    if (!pick) {
+      // 4b. A Commons file named after the place, taken near it (or naming the city too).
+      const found = (await searchFiles(`${p.name} ${cityName}`).catch(() => [])).filter((f) =>
+        namesFile(p.name, f),
+      );
+      info = await imageInfo(found);
+      // A one-word restaurant name ("Kanda") also names streets and rivers: it must be right there.
+      const strong = tokens(p.name).length >= 2;
+      const lim = p.kind === 'see' ? (p.excursion || p.duration >= 6 ? 60 : 8) : strong ? 1.5 : 0.2;
+      const f = found.find((x) => {
+        const r = info(x);
+        return (
+          ok(x) &&
+          usable(r) &&
+          (r.coords
+            ? km(p, r.coords) <= lim
+            : (strong || p.kind === 'see') && fold(x).includes(fold(cityName)))
+        );
+      });
+      if (f) pick = ['named', f];
+    }
     let context = false,
       note = '',
       caption = p.name;
@@ -334,13 +369,22 @@ for (const cid of ids) {
         for (const d of (p.mustOrder || []).slice(0, 3).flatMap(dishTitles)) {
           const dp = page(d);
           if (dp && !dp.coords)
-            for (const f of [dp.image, ...dp.images]) if (f) rep.push(['dish', f, dp.title]);
+            for (const f of [
+              dp.image,
+              ...dp.images.filter((x) => namesFile(dp.title, x) || namesFile(d, x)),
+            ])
+              if (f) rep.push(['dish', f, dp.title]);
         }
         const cu = page(p.cuisine);
         if (cu && !cu.coords)
           for (const f of [cu.image, ...cu.images]) if (f) rep.push(['cuisine', f, cu.title]);
         const cc = page(`Cuisine of ${DEMONYM_FIX[city.country] || city.country}`);
         if (cc) for (const f of [cc.image, ...cc.images]) if (f) rep.push(['cuisine', f, cc.title]);
+        // Within the cuisine articles, a file named after one of the dishes comes first.
+        const dishWords = (p.mustOrder || []).flatMap(dishTitles);
+        const rank = (x) =>
+          x[0] === 'dish' ? 0 : dishWords.some((d) => namesFile(d, x[1])) ? 1 : 2;
+        rep.sort((a, b) => rank(a) - rank(b));
       } else {
         if (pg && !pg.coords && !sharedArticle)
           for (const f of [pg.image, ...pg.images]) if (f) rep.push(['topic', f, pg.title]);
