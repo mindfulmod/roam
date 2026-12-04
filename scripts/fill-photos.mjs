@@ -266,6 +266,11 @@ const dishTitles = (s) => {
   // "grilled octopus" -> "Octopus as food" is too clever; plain capitalised forms are enough.
   return out.filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1));
 };
+const FOODY =
+  /(food|dish|cuisine|meal|plate|platter|bowl|soup|noodle|rice|curry|stew|salad|bread|cake|pastr|dessert|sweet|kebab|grill|barbecue|bbq|seafood|fish|meat|chicken|pork|beef|lamb|mutton|dumpling|sushi|ramen|taco|pasta|pizza|cheese|breakfast|lunch|dinner|snack|tapas|mezze|meze|sandwich|pie\b|tart|biscuit|cookie|fried|roast|sauce|sausage|egg|tea\b|coffee|pancake|bun\b|cuisine|stall|street food)/i;
+const PEOPLE =
+  /(portrait|festival|billboard|advert|chef|headshot|politician|minister|president|interview|award|ceremony)/i;
+const repUses = new Map();
 const DEMONYM_FIX = {
   Türkiye: 'Turkey',
   'Israel and Palestine': 'Israel',
@@ -330,7 +335,10 @@ for (const cid of ids) {
       exact.push(['wikidata', wd.image]);
     if (own && pg.image && nearEnough(p, pg.coords)) exact.push(['article', pg.image]);
     // 3. Gallery photos (from the place's own article).
-    for (const g of gallery[p.id] || []) exact.push(['gallery', g[0]]);
+    // (only when that article is this place's own and nearby; a topic article's gallery,
+    // "Kitesurfing" say, can come from anywhere in the world).
+    const ownNear = own && nearEnough(p, pg.coords);
+    if (ownNear) for (const g of gallery[p.id] || []) exact.push(['gallery', g[0]]);
     // 4. A named photo right by a confirmed pin.
     let geo = [];
     if (!p.pinApproximate) {
@@ -382,11 +390,21 @@ for (const cid of ids) {
             ])
               if (f) rep.push(['dish', f, dp.title]);
         }
+        // Commons files named after the dish.
+        for (const d of (p.mustOrder || []).slice(0, 2).flatMap(dishTitles).slice(0, 2))
+          if (tokens(d).length)
+            for (const f of (await searchFiles(d).catch(() => [])).filter((x) => namesFile(d, x)))
+              rep.push(['dish', f, d]);
+        // Cuisine articles also hold maps, bottles and billboards: only their lead photo and
+        // files that say they show food.
         const cu = page(p.cuisine);
         if (cu && !cu.coords)
-          for (const f of [cu.image, ...cu.images]) if (f) rep.push(['cuisine', f, cu.title]);
+          for (const f of [cu.image, ...cu.images.filter((x) => FOODY.test(x))])
+            if (f) rep.push(['cuisine', f, cu.title]);
         const cc = page(`Cuisine of ${DEMONYM_FIX[city.country] || city.country}`);
-        if (cc) for (const f of [cc.image, ...cc.images]) if (f) rep.push(['cuisine', f, cc.title]);
+        if (cc)
+          for (const f of [cc.image, ...cc.images.filter((x) => FOODY.test(x))])
+            if (f) rep.push(['cuisine', f, cc.title]);
         // Within the cuisine articles, a file named after one of the dishes comes first.
         const dishWords = (p.mustOrder || []).flatMap(dishTitles);
         const rank = (x) =>
@@ -398,11 +416,16 @@ for (const cid of ids) {
         // A park or district article several places share.
         if (pg?.coords && pg.title !== cityTitle && nearEnough(p, pg.coords))
           for (const f of [pg.image, ...pg.images]) if (f) rep.push(['area', f, pg.title]);
-        if (!geo.length) geo = await geoFiles(p, 1000).catch(() => []);
-        for (const g of geo.sort((a, b) => a.d - b.d)) rep.push(['nearby', g.file, '']);
+        if (!geo.length) geo = await geoFiles(p, 600).catch(() => []);
+        const hint = (f) => namesFile(p.area || '', f) || namesFile(p.name, f);
+        for (const g of geo.sort((a, b) => hint(b.file) - hint(a.file) || a.d - b.d))
+          rep.push(['nearby', g.file, '']);
       }
       const rinfo = await imageInfo(rep.map((x) => x[1]));
-      const r = rep.find(([, f]) => ok(f) && usable(rinfo(f), 800));
+      // A representative photo is used at most three times across all cities.
+      const r = rep.find(
+        ([, f]) => ok(f) && (repUses.get(f) || 0) < 3 && usable(rinfo(f), 800) && !PEOPLE.test(f),
+      );
       if (r) {
         pick = r;
         context = true;
@@ -425,6 +448,7 @@ for (const cid of ids) {
     }
     const r = infoCache.get(pick[1]);
     used.add(r.file);
+    if (context) repUses.set(r.file, (repUses.get(r.file) || 0) + 1);
     photos[p.id] = photoEntry(
       r,
       context ? `${caption} (representative)` : `${p.name}, ${cityName}`,
