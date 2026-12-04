@@ -116,7 +116,7 @@ async function pages(titles) {
       pageCache.set(t, {
         title: p.title,
         coords: c ? { lat: c.lat, lon: c.lon } : null,
-        image: p.pageimage || null,
+        image: p.pageimage ? p.pageimage.replaceAll('_', ' ') : null,
         qid: p.pageprops?.wikibase_item || null,
         images: (p.images || []).map((x) => x.title.replace(/^File:/, '')),
       });
@@ -135,7 +135,7 @@ async function wikidata(ids) {
     const j = await api(WD, { action: 'wbgetentities', ids: batch.join('|'), props: 'claims' });
     for (const q of batch) {
       const cl = j?.entities?.[q]?.claims || {};
-      const img = cl.P18?.[0]?.mainsnak?.datavalue?.value || null;
+      const img = cl.P18?.[0]?.mainsnak?.datavalue?.value?.replaceAll('_', ' ') || null;
       const co = cl.P625?.[0]?.mainsnak?.datavalue?.value;
       wdCache.set(q, { image: img, coords: co ? { lat: co.latitude, lon: co.longitude } : null });
     }
@@ -143,7 +143,7 @@ async function wikidata(ids) {
 }
 
 const BAD =
-  /(map|logo|flag|icon|plan\b|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite|menu|model|maquette|modell|aerial|satellite|sign\b|board|wiki|commons-logo|\.svg$|\.gif$|\.png$|\.tif)/i;
+  /(map|logo|flag|icon|plan\b|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite|menu|^iss\d|^sts\d|model|maquette|modell|aerial|satellite|sign\b|board|wiki|commons-logo|\.svg$|\.gif$|\.png$|\.tif)/i;
 const OLD = /\b(1[0-8]\d\d|19[0-7]\d)\b/;
 const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const infoCache = new Map();
@@ -294,7 +294,7 @@ for (const cid of ids) {
   const cityName = city.name.split(' · ')[0];
   const todo = city.items.filter((p) => !photos[p.id] || filled[p.id]);
   before.places += city.items.length;
-  before.missing += city.items.filter((p) => !photos[p.id]).length;
+  before.missing += city.items.filter((p) => !photos[p.id] || filled[p.id]).length;
   if (!todo.length) continue;
   for (const p of todo) if (filled[p.id]) delete photos[p.id];
   // Pictures already used anywhere in this city (cover included) are not used again.
@@ -302,7 +302,8 @@ for (const cid of ids) {
     [cid, ...city.items.map((p) => p.id)].map((id) => photos[id]?.commonsTitle).filter(Boolean),
   );
   const page = await pages([
-    ...todo.map((p) => p.wiki),
+    city.wiki,
+    ...city.items.map((p) => p.wiki),
     ...todo.flatMap((p) => (p.mustOrder || []).slice(0, 3).flatMap(dishTitles)),
     ...todo.map((p) => p.cuisine).filter(Boolean),
     `Cuisine of ${DEMONYM_FIX[city.country] || city.country}`,
@@ -313,13 +314,19 @@ for (const cid of ids) {
     c && km(p, c) <= (p.kind === 'see' ? (p.excursion || p.duration >= 6 ? 80 : 15) : 3);
   for (const p of todo) {
     const pg = page(p.wiki);
+    // An article (or Wikidata item) that several places point at, or the city's own, is not
+    // about this place alone; it may only lend a representative photo.
+    const cityTitle = page(city.wiki)?.title;
     const sharedArticle =
-      p.wiki === city.wiki || city.items.filter((x) => x.wiki === p.wiki).length > 1;
+      !pg ||
+      pg.title === cityTitle ||
+      city.items.filter((x) => page(x.wiki)?.title === pg.title).length > 1;
     const own = pg && !sharedArticle && !p.noReadership;
-    const wd = wdCache.get(p.wikidata) || (own ? wdCache.get(pg.qid) : null);
+    const ownQid = p.wikidata && city.items.filter((x) => x.wikidata === p.wikidata).length === 1;
+    const wd = (ownQid && wdCache.get(p.wikidata)) || (own ? wdCache.get(pg.qid) : null);
     const exact = [];
     // 1-2. Wikidata image and article lead photo, when they are about this place.
-    if (wd?.image && (p.wikidata || nearEnough(p, wd.coords || pg?.coords)))
+    if (wd?.image && (ownQid || nearEnough(p, wd.coords || pg?.coords)))
       exact.push(['wikidata', wd.image]);
     if (own && pg.image && nearEnough(p, pg.coords)) exact.push(['article', pg.image]);
     // 3. Gallery photos (from the place's own article).
@@ -365,7 +372,7 @@ for (const cid of ids) {
     if (!pick) {
       // 5-6. Representative photos, clearly labelled as such.
       const rep = [];
-      if (p.kind !== 'see') {
+      if (p.kind === 'eat') {
         for (const d of (p.mustOrder || []).slice(0, 3).flatMap(dishTitles)) {
           const dp = page(d);
           if (dp && !dp.coords)
@@ -386,8 +393,11 @@ for (const cid of ids) {
           x[0] === 'dish' ? 0 : dishWords.some((d) => namesFile(d, x[1])) ? 1 : 2;
         rep.sort((a, b) => rank(a) - rank(b));
       } else {
-        if (pg && !pg.coords && !sharedArticle)
+        if (pg && !pg.coords && pg.title !== cityTitle)
           for (const f of [pg.image, ...pg.images]) if (f) rep.push(['topic', f, pg.title]);
+        // A park or district article several places share.
+        if (pg?.coords && pg.title !== cityTitle && nearEnough(p, pg.coords))
+          for (const f of [pg.image, ...pg.images]) if (f) rep.push(['area', f, pg.title]);
         if (!geo.length) geo = await geoFiles(p, 1000).catch(() => []);
         for (const g of geo.sort((a, b) => a.d - b.d)) rep.push(['nearby', g.file, '']);
       }
@@ -401,9 +411,11 @@ for (const cid of ids) {
         note =
           r[0] === 'nearby'
             ? `Representative view near ${p.name}, not verified as the exact place. Shown: ${what}.`
-            : r[0] === 'topic'
-              ? `Representative photo of ${r[2].toLowerCase()}, not taken at this place. Shown: ${what}.`
-              : `Representative ${r[0] === 'dish' ? 'dish' : 'cuisine'} (${r[2]}), not the named venue or proof of dietary suitability. Shown: ${what}.`;
+            : r[0] === 'area'
+              ? `Representative photo from ${r[2]}, not verified as ${p.name} itself. Shown: ${what}.`
+              : r[0] === 'topic'
+                ? `Representative photo of ${r[2].toLowerCase()}, not taken at this place. Shown: ${what}.`
+                : `Representative ${r[0] === 'dish' ? 'dish' : 'cuisine'} (${r[2]}), not the named venue or proof of dietary suitability. Shown: ${what}.`;
       }
     }
     if (!pick) {
