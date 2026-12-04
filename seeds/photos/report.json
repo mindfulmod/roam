@@ -1,0 +1,229 @@
+{
+  "before": {
+    "places": 88,
+    "missing": 26
+  },
+  "counts": {
+    "exact": 15,
+    "representative": 11,
+    "none": 0
+  },
+  "bySource": {
+    "gallery": 3,
+    "nearby": 2,
+    "nearby-named": 3,
+    "dish": 5,
+    "wikidata": 9,
+    "cuisine": 4
+  },
+  "places": [
+    {
+      "city": "lisbon",
+      "id": "lisbon-jeronimos-monastery",
+      "kind": "see",
+      "name": "Jerónimos Monastery",
+      "source": "gallery",
+      "file": "View from the Cloisters in the Jerónimos Monastery.JPG"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-sao-jorge-castle",
+      "kind": "see",
+      "name": "São Jorge Castle",
+      "source": "gallery",
+      "file": "Lisbona. Olisipo ... vulgo Lisbona Florentissimum Portugalliae Emporiu.jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-tram-28",
+      "kind": "see",
+      "name": "Tram 28",
+      "source": "nearby",
+      "file": "Past and present clash (51400214865).jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-praca-do-comercio",
+      "kind": "see",
+      "name": "Praça do Comércio",
+      "source": "gallery",
+      "file": "Arco Triunfal da Rua Augusta from Praça do Comércio 41.jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-pasteis-de-belem",
+      "kind": "eat",
+      "name": "Pastéis de Belém",
+      "source": "nearby-named",
+      "file": "Pastéis de Belém (22342611376).jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-time-out-market-lisboa",
+      "kind": "eat",
+      "name": "Time Out Market Lisboa",
+      "source": "dish",
+      "file": "Bacalhau a Bras.jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-cervejaria-ramiro",
+      "kind": "eat",
+      "name": "Cervejaria Ramiro",
+      "source": "dish",
+      "file": "Ameijoas à bulhão Pato.jpg"
+    },
+    {
+      "city": "lisbon",
+      "id": "lisbon-a-ginjinha",
+      "kind": "eat",
+      "name": "A Ginjinha",
+      "source": "nearby-named",
+      "file": "Deya at Ginjinha Sem Rival (28948189678).jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-ameyoko-market",
+      "kind": "shop",
+      "name": "Ameyoko market",
+      "source": "wikidata",
+      "file": "Ameya-yokocho01s5s3200.jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-mori-art-museum-and-tokyo-city-view",
+      "kind": "see",
+      "name": "Mori Art Museum and Tokyo City View",
+      "source": "wikidata",
+      "file": "Mori Art Museum Entrance 2013.jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-mount-takao",
+      "kind": "see",
+      "name": "Mount Takao",
+      "source": "wikidata",
+      "file": "Mount Takao hike in January 9.jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-kanda",
+      "kind": "eat",
+      "name": "Kanda",
+      "source": "cuisine",
+      "file": "090906 yakiniku.jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-depachika-food-halls",
+      "kind": "eat",
+      "name": "Depachika food halls",
+      "source": "dish",
+      "file": "Bento box from a grocery store.jpg"
+    },
+    {
+      "city": "tokyo",
+      "id": "tokyo-daikokuya-tempura",
+      "kind": "eat",
+      "name": "Daikokuya Tempura",
+      "source": "nearby-named",
+      "file": "Tempura Daikokuya5.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-grand-mosque",
+      "kind": "see",
+      "name": "Sheikh Zayed Grand Mosque",
+      "source": "wikidata",
+      "file": "Sheikh Zayed Mosque Silhouette.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-louvre",
+      "kind": "see",
+      "name": "Louvre Abu Dhabi",
+      "source": "wikidata",
+      "file": "LouvreAD tree.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-qasr-al-watan",
+      "kind": "see",
+      "name": "Qasr Al Watan",
+      "source": "wikidata",
+      "file": "Qasr Al Watan 13.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-qasr-al-hosn",
+      "kind": "see",
+      "name": "Qasr Al Hosn",
+      "source": "wikidata",
+      "file": "AlHosn04.JPG"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-mangroves",
+      "kind": "see",
+      "name": "Mangrove National Park",
+      "source": "nearby",
+      "file": "Abu Dhabi - Corniche – Eastern Ring Road - panoramio.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-saadiyat",
+      "kind": "see",
+      "name": "Saadiyat Beach",
+      "source": "wikidata",
+      "file": "Saadiyat Island Model Pict 1.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-yas",
+      "kind": "see",
+      "name": "Yas Island",
+      "source": "wikidata",
+      "file": "Yas Marina Circuit + Ferrari World -Abu Dhabi.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-emirati",
+      "kind": "eat",
+      "name": "Emirati cooking",
+      "source": "dish",
+      "file": "Machboos (cropped).JPG"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-shawarma",
+      "kind": "eat",
+      "name": "Shawarma",
+      "source": "cuisine",
+      "file": "Luqaimat.jpg"
+    },
+    {
+      "city": "abu-dhabi",
+      "id": "abu-dhabi-abu-dhabi-coffee",
+      "kind": "eat",
+      "name": "Arabic coffee and dates",
+      "source": "cuisine",
+      "file": "Kuboos being prepared in Abu Dhabi, UAE.JPG"
+    },
+    {
+      "city": "hanoi",
+      "id": "hanoi-tam-vi",
+      "kind": "eat",
+      "name": "Tầm Vị",
+      "source": "cuisine",
+      "file": "2023-07-28 Cuisine of Hanoi 一般家庭ベトナム料理DSCF0706.jpg"
+    },
+    {
+      "city": "hanoi",
+      "id": "hanoi-pho-khoi-hoi",
+      "kind": "eat",
+      "name": "Phở Khôi Hói",
+      "source": "dish",
+      "file": "Bowl of Meatball pho.jpg"
+    }
+  ]
+}
