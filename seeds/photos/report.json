@@ -1,20 +1,22 @@
 {
   "before": {
-    "places": 88,
-    "missing": 26
+    "places": 124,
+    "missing": 47
   },
   "counts": {
-    "exact": 15,
-    "representative": 11,
-    "none": 0
+    "exact": 45,
+    "representative": 27,
+    "none": 1
   },
   "bySource": {
-    "gallery": 3,
-    "nearby": 2,
-    "nearby-named": 3,
-    "dish": 5,
-    "wikidata": 9,
-    "cuisine": 4
+    "gallery": 6,
+    "named": 11,
+    "nearby-named": 10,
+    "dish": 16,
+    "wikidata": 15,
+    "cuisine": 7,
+    "nearby": 4,
+    "article": 3
   },
   "places": [
     {
@@ -31,15 +33,15 @@
       "kind": "see",
       "name": "São Jorge Castle",
       "source": "gallery",
-      "file": "Lisbona. Olisipo ... vulgo Lisbona Florentissimum Portugalliae Emporiu.jpg"
+      "file": "Castelo de São Jorge DSC 0034 (17293550541).jpg"
     },
     {
       "city": "lisbon",
       "id": "lisbon-tram-28",
       "kind": "see",
       "name": "Tram 28",
-      "source": "nearby",
-      "file": "Past and present clash (51400214865).jpg"
+      "source": "named",
+      "file": "Tram 28 Lisbon Portuguese.jpg"
     },
     {
       "city": "lisbon",
@@ -62,8 +64,8 @@
       "id": "lisbon-time-out-market-lisboa",
       "kind": "eat",
       "name": "Time Out Market Lisboa",
-      "source": "dish",
-      "file": "Bacalhau a Bras.jpg"
+      "source": "named",
+      "file": "Lisboa Time Out Market (53866557566).jpg"
     },
     {
       "city": "lisbon",
@@ -166,16 +168,16 @@
       "id": "abu-dhabi-abu-dhabi-mangroves",
       "kind": "see",
       "name": "Mangrove National Park",
-      "source": "nearby",
-      "file": "Abu Dhabi - Corniche – Eastern Ring Road - panoramio.jpg"
+      "source": "named",
+      "file": "Iss069e022976 Abu Dhabi Mangrove National Park.jpg"
     },
     {
       "city": "abu-dhabi",
       "id": "abu-dhabi-abu-dhabi-saadiyat",
       "kind": "see",
       "name": "Saadiyat Beach",
-      "source": "wikidata",
-      "file": "Saadiyat Island Model Pict 1.jpg"
+      "source": "gallery",
+      "file": "Manarat al Saadiyat 01.jpg"
     },
     {
       "city": "abu-dhabi",
@@ -215,7 +217,7 @@
       "kind": "eat",
       "name": "Tầm Vị",
       "source": "cuisine",
-      "file": "2023-07-28 Cuisine of Hanoi 一般家庭ベトナム料理DSCF0706.jpg"
+      "file": "Meal tray, Northern Viet - Vietnamese Women's Museum - Hanoi, Vietnam - DSC04291.JPG"
     },
     {
       "city": "hanoi",
@@ -224,6 +226,381 @@
       "name": "Phở Khôi Hói",
       "source": "dish",
       "file": "Bowl of Meatball pho.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-ploenlein",
+      "kind": "see",
+      "name": "Plönlein",
+      "source": "nearby-named",
+      "file": "Plönlein - Rothenburg ob der Tauber - Germany 2017.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-walls",
+      "kind": "see",
+      "name": "Town walls walk",
+      "source": "nearby",
+      "file": "Röderturm - panoramio.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-rathaus",
+      "kind": "see",
+      "name": "Town Hall Tower",
+      "source": "nearby",
+      "file": "Rothenburg Jul 2012 12 (streetscape).JPG"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-watchman",
+      "kind": "see",
+      "name": "Night Watchman Tour",
+      "source": "nearby",
+      "file": "Historisches Festspiel Rathaus Marktplatz Rothenburg Germany - panoramio.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-crime",
+      "kind": "see",
+      "name": "Medieval Crime Museum",
+      "source": "nearby",
+      "file": "Dunking crane (Schandkorb) - Mittelalterliches Kriminalmuseum - Rothenburg ob der Tauber - Germany 2017.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-jakob",
+      "kind": "see",
+      "name": "St. Jakob's Church",
+      "source": "named",
+      "file": "St. Jakob Kirche Rothenburg 2014.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-burggarten",
+      "kind": "see",
+      "name": "Burggarten",
+      "source": "nearby-named",
+      "file": "Rothenburg ob der Tauber, Burggarten, Blick zum Strafturm und zum Klingentorturm.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-schneeball",
+      "kind": "eat",
+      "name": "Schneeballen",
+      "source": "cuisine",
+      "file": "01 Schäufele und Knödel.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-tavern",
+      "kind": "eat",
+      "name": "Franconian tavern dinner",
+      "source": "dish",
+      "file": "01 Schäufele und Knödel.jpg"
+    },
+    {
+      "city": "rothenburg",
+      "id": "rothenburg-rot-wine",
+      "kind": "eat",
+      "name": "Franconian wine",
+      "source": "dish",
+      "file": "Franken Silvaner in Bocksbeutel.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-shali",
+      "kind": "see",
+      "name": "Shali Fortress",
+      "source": "named",
+      "file": "Shali Fortress in Siwa Oasis.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-oracle",
+      "kind": "see",
+      "name": "Temple of the Oracle of Amun",
+      "source": "named",
+      "file": "Siwa Oasis, Temple of the Oracle of Amun, Egypt.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-salt",
+      "kind": "see",
+      "name": "Salt lakes",
+      "source": "named",
+      "file": "Salt Lakes in Siwa oasis.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-cleopatra",
+      "kind": "see",
+      "name": "Cleopatra's Spring",
+      "source": "nearby-named",
+      "file": "Cleopatra spring of water in Siwa.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-sandsea",
+      "kind": "see",
+      "name": "Great Sand Sea safari",
+      "source": "none"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-dead",
+      "kind": "see",
+      "name": "Mountain of the Dead",
+      "source": "nearby-named",
+      "file": "Mountain of the Dead (Gebel al-Mawta).jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-fatnas",
+      "kind": "see",
+      "name": "Fatnas Island sunset",
+      "source": "named",
+      "file": "Sunset over Fatnas Island, Siwa Oasis.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-dates",
+      "kind": "eat",
+      "name": "Siwan dates and olives",
+      "source": "dish",
+      "file": "Grüne Oliven.jpg"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-lamb",
+      "kind": "eat",
+      "name": "Lamb cooked in the sand",
+      "source": "cuisine",
+      "file": "Molokheya and rice with chiken, Egypt 2012.JPG"
+    },
+    {
+      "city": "siwa",
+      "id": "siwa-siw-square",
+      "kind": "eat",
+      "name": "Market-square restaurants",
+      "source": "dish",
+      "file": "Lamb-stew.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-stargazing",
+      "kind": "see",
+      "name": "Teide stargazing",
+      "source": "wikidata",
+      "file": "Teide Observatorium.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-masca",
+      "kind": "see",
+      "name": "Masca village and gorge",
+      "source": "wikidata",
+      "file": "Masca auf Teneriffa (Zuschnitt).jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-gigantes",
+      "kind": "see",
+      "name": "Los Gigantes cliffs",
+      "source": "wikidata",
+      "file": "Acantilados de los Gigantes.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-laguna",
+      "kind": "see",
+      "name": "San Cristóbal de La Laguna",
+      "source": "wikidata",
+      "file": "San Cristóbal de La Laguna, en Santa Cruz de Tenerife (España).jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-anaga",
+      "kind": "see",
+      "name": "Anaga Rural Park",
+      "source": "named",
+      "file": "San Cristóbal de La Laguna (Tenerife, Spain), Parque Rural de Anaga -- 2026 -- 5586.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-loro",
+      "kind": "see",
+      "name": "Loro Parque",
+      "source": "wikidata",
+      "file": "Tenerife-phil43.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-papas",
+      "kind": "eat",
+      "name": "Papas arrugadas con mojo",
+      "source": "dish",
+      "file": "Papasarrugadas.jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-guachinche",
+      "kind": "eat",
+      "name": "Guachinches",
+      "source": "dish",
+      "file": "House wine in A Pendoa (3799768809).jpg"
+    },
+    {
+      "city": "tenerife",
+      "id": "tenerife-tfe-fish",
+      "kind": "eat",
+      "name": "Fresh fish in harbours",
+      "source": "dish",
+      "file": "Vieja maculicauda.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-plaza",
+      "kind": "see",
+      "name": "Plaza Mayor",
+      "source": "nearby-named",
+      "file": "Villa de Leiva, plaza mayor - panoramio.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-fosil",
+      "kind": "see",
+      "name": "El Fósil museum",
+      "source": "gallery",
+      "file": "Kronosaurus queenslandicus QM F18827 proposed neotype.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-infiernito",
+      "kind": "see",
+      "name": "El Infiernito",
+      "source": "named",
+      "file": "Museo Arqueológico El Infiernito - Villa de Leyva.JPG"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-terracota",
+      "kind": "see",
+      "name": "Casa Terracota",
+      "source": "named",
+      "file": "Casa Terracota in Villa de Leyva.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-pozos",
+      "kind": "see",
+      "name": "Pozos Azules",
+      "source": "nearby-named",
+      "file": "Pozos Azules en Villa de Leyva, Boyacá, Colombia.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-raquira",
+      "kind": "see",
+      "name": "Ráquira",
+      "source": "wikidata",
+      "file": "Plaza principal e iglesia de Ráquira (Boyacá).jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-ajiaco",
+      "kind": "eat",
+      "name": "Ajiaco",
+      "source": "dish",
+      "file": "Ajiaco.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-market",
+      "kind": "eat",
+      "name": "Market-day food",
+      "source": "dish",
+      "file": "Galguerías II.jpg"
+    },
+    {
+      "city": "villa-de-leyva",
+      "id": "villa-de-leyva-vdl-wine",
+      "kind": "eat",
+      "name": "Boyacá wine",
+      "source": "cuisine",
+      "file": "Red and white wine in glass.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-wat-si-chum",
+      "kind": "see",
+      "name": "Wat Si Chum",
+      "source": "wikidata",
+      "file": "Sukhothai, Buddhist stupas on the lake, Thailand.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-wat-sa-si",
+      "kind": "see",
+      "name": "Wat Sa Si",
+      "source": "article",
+      "file": "Wat srichum 03.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-wat-si-sawai",
+      "kind": "see",
+      "name": "Wat Si Sawai",
+      "source": "article",
+      "file": "Wat srichum 03.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-ramkhamhaeng-national-museum",
+      "kind": "see",
+      "name": "Ramkhamhaeng National Museum",
+      "source": "article",
+      "file": "Wat srichum 03.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-wat-saphan-hin",
+      "kind": "see",
+      "name": "Wat Saphan Hin",
+      "source": "nearby-named",
+      "file": "Wat Saphan Hin 6.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-si-satchanalai-historical-park",
+      "kind": "see",
+      "name": "Si Satchanalai Historical Park",
+      "source": "gallery",
+      "file": "Wat Cang Lom-Si Satchanalai historical park 6.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-jay-hae",
+      "kind": "eat",
+      "name": "Jay Hae",
+      "source": "dish",
+      "file": "Sukhothai Noodles at Amphawa Thai Noodle House, San Francisco.jpg"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-ta-pui",
+      "kind": "eat",
+      "name": "Ta Pui",
+      "source": "dish",
+      "file": "Cha yen.JPG"
+    },
+    {
+      "city": "sukhothai",
+      "id": "sukhothai-poo-restaurant",
+      "kind": "eat",
+      "name": "Poo Restaurant",
+      "source": "dish",
+      "file": "Sukhothai Noodles at Amphawa Thai Noodle House, San Francisco.jpg"
     }
   ]
 }
