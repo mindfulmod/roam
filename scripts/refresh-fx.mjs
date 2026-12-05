@@ -15,7 +15,7 @@
 // ExchangeRate-API's free endpoint is not used: its terms forbid redistributing the rates, and
 // this repository is public.
 //
-// Safety: a rate that moved more than MAX_JUMP since last time is held at the old value (and
+// Safety: a rate that moved more than MAX_JUMP since last time is held at its fixed rate (and
 // listed), so one bad feed can never put silly prices on a city page. If Bank of Canada and the
 // ECB disagree, or neither answers, nothing is written. Currencies no source covers keep the
 // fixed November rate in costs.json, and the app says so.
@@ -135,10 +135,11 @@ export function combine({ need, boc, ecb, community, prev = {} }) {
     }
     if (!got && comm?.usd[k]) got = [comm.usd[k], 'community'];
     if (!got) continue;
-    let [v, src] = got;
+    const [v, src] = got;
+    // Held: left out, so the app keeps the fixed costs.json rate and dates it honestly.
     if (prev[k] && off(v, prev[k]) > MAX_JUMP) {
       held.push(`${k} ${prev[k]} -> ${v}`);
-      v = prev[k];
+      continue;
     }
     rates[k] = Number(v.toPrecision(4));
     from[k] = src;
