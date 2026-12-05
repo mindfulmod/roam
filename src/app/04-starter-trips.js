@@ -112,7 +112,7 @@ const TEMPLATES = [
 ];
 function cityTabLegacy(c, tab) {
   if (tab === 'arrival')
-    return `<div class="infogrid">${[
+    return `${cityGuide(c)}<div class="infogrid">${[
       ['train', 'From the airport / station', c.arrival],
       ['route', 'Getting around', c.gettingAround],
       ['pin', 'Where to base yourself', c.baseArea],

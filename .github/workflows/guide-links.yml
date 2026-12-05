@@ -1,0 +1,23 @@
+name: Guide links
+
+# Do the quick guide's source links still open? Runs when data/guide.json changes on a branch,
+# and by hand.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['data/guide.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-guide-links.mjs

@@ -21,6 +21,13 @@ for (const c of cities)
 // Each city's drawn skyline recipe (src/skyline.js draws it); it travels with the city's details.
 const skylines = await readJson('data/skylines.json');
 for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
+// The traveller's quick guide (src/guide.js): the city's own notes and its country's, which travel
+// with the city's details.
+const guide = await readJson('data/guide.json');
+for (const c of cities) {
+  if (guide.cities[c.id]) c.guide = guide.cities[c.id];
+  if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
+}
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -82,6 +89,8 @@ const CITY_DETAIL = [
   'reviewSource',
   'budgetNote',
   'skyline',
+  'guide',
+  'countryGuide',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',

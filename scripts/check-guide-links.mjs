@@ -1,0 +1,39 @@
+// Checks every source link in the traveller's quick guide (data/guide.json) answers. Runs in
+// Actions (guide-links.yml), as most of these sites can't be reached from the build container.
+import { readFile } from 'node:fs/promises';
+
+const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.meta.url), 'utf8'));
+const urls = [
+  ...new Set(
+    [...Object.values(guide.countries), ...Object.values(guide.cities)].flatMap((g) =>
+      (g.sources || []).map((s) => s.url),
+    ),
+  ),
+];
+const bad = [];
+async function check(url) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(url, {
+        redirect: 'follow',
+        headers: { 'user-agent': 'Mozilla/5.0 (link check)' },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (r.status === 404 || r.status === 410) return bad.push(`${r.status} ${url}`);
+      if (r.ok) {
+        // travel.gc.ca answers 200 with its search page for unknown countries.
+        if (url.includes('travel.gc.ca') && !r.url.includes('/destinations/'))
+          return bad.push(`moved ${url} -> ${r.url}`);
+        return;
+      }
+      if (i === 2) bad.push(`${r.status} ${url}`);
+    } catch (e) {
+      if (i === 2) bad.push(`error ${url} ${e.message}`);
+    }
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
+for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(check));
+console.log(`${urls.length} links, ${bad.length} failed`);
+for (const b of bad) console.log(b);
+process.exit(bad.length ? 1 : 0);

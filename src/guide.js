@@ -1,0 +1,263 @@
+// A traveller's quick guide for each city: the things people actually wonder before they go.
+// Can I get around without a car? Do I watch my bag? Will people understand me? Can I drink the
+// water? What do I pack? Any rules that could catch me out? Will I see views, or wildlife?
+//
+// Data: data/guide.json. `countries[country]` holds what is true country-wide (language, money,
+// tipping, water, plugs, laws, dress, health, emergency numbers); `cities[id]` holds what changes
+// city by city (getting around, pickpockets, views, wildlife, what to pack, local health notes).
+// Both travel with the city's details (build.mjs). Views also list the city's own Viewpoint places.
+//
+// Scales are ours, written by our editors from the sources each country and city lists:
+//   transit 1-5 (5 = no car needed), watch 1-3 (pickpockets and petty theft; 3 = keep a hand on
+//   your bag), english 1-4 (4 = widely spoken), water 1-3 (1 = drink from the tap), pay 1-3
+//   (1 = cards almost everywhere, 3 = mostly cash).
+const QG = {
+  transit: [
+    '',
+    'You will want a car or driver',
+    'Limited: taxis, tours or a car help',
+    'Fair: buses and taxis fill the gaps',
+    'Good: transit and walking cover most of it',
+    'Excellent: no car needed',
+  ],
+  watch: [
+    '',
+    'Low: ordinary care',
+    'Some: watch your bag in crowds',
+    'High: keep a hand on your bag',
+  ],
+  english: [
+    '',
+    'Little: bring a translation app',
+    'Some, at hotels and big sights',
+    'Common where visitors go',
+    'Widely spoken',
+  ],
+  water: [
+    '',
+    'Drink from the tap',
+    'Tap is treated, but most drink bottled',
+    'Bottled or filtered only',
+  ],
+  pay: ['', 'Cards almost everywhere', 'Cards and cash both needed', 'Mostly cash'],
+};
+// A short verdict for the stamps under the city's glance tiles.
+const QG_SHORT = {
+  transit: ['', 'Car needed', 'Taxis help', 'Transit: fair', 'Transit: good', 'Transit: great'],
+  watch: ['', 'Pickpockets: low', 'Pickpockets: some', 'Pickpockets: high'],
+  english: ['', 'English: little', 'English: some', 'English: common', 'English: wide'],
+  water: ['', 'Tap water OK', 'Tap: bottled preferred', 'Bottled water'],
+};
+
+// A meter of road segments: each filled one is a dark lane and an orange lane side by side.
+function qgMeter(n, of, label) {
+  return `<span class="qg-meter" role="img" aria-label="${esc(label)}">${Array.from(
+    { length: of },
+    (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`,
+  ).join('')}</span>`;
+}
+// One row: the icon, what it is about, a meter where there is a scale, the verdict and the detail.
+function qgRow(key, ico, title, verdict, note = '', meter = '', extra = '') {
+  return `<div class="qg-row" id="qg-${key}"><span class="qg-ico">${icon(ico)}</span><div class="qg-main"><div class="qg-top"><h4>${esc(title)}</h4>${meter}</div>${verdict ? `<strong class="qg-verdict">${esc(verdict)}</strong>` : ''}${note ? `<p>${note}</p>` : ''}${extra}</div></div>`;
+}
+const qgList = (xs) =>
+  xs?.length ? `<ul class="qg-list">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+
+// The city's own places that are about the view, best ranked first.
+function qgViewPlaces(c) {
+  return c.items
+    .map((x) => P[x.id])
+    .filter((p) => p && (p.experienceTypes || []).includes('Viewpoint'))
+    .sort(
+      (a, b) =>
+        (popularityRank(a) ?? 999) - (popularityRank(b) ?? 999) ||
+        (a.priority || 9) - (b.priority || 9),
+    )
+    .slice(0, 5);
+}
+
+// Four stamps under the glance tiles; each opens its row in the Practical tab.
+function guideStamps(c) {
+  const g = c.guide || {},
+    k = c.countryGuide || {},
+    st = [
+      ['transit', 'train', g.transit?.[0]],
+      ['watch', 'shield', g.watch?.[0] ?? k.watch?.[0]],
+      ['english', 'chat', k.english?.[0]],
+      ['water', 'drop', k.water?.[0]],
+    ].filter(([, , n]) => n);
+  if (!st.length) return '';
+  return `<section class="qg-stamps" aria-label="${esc(c.name)} at a glance">${st
+    .map(
+      ([key, ico, n]) =>
+        `<button type="button" class="qg-stamp qg-${key}-${n}" data-action="qg-jump" data-id="${c.id}" data-key="${key}">${icon(ico)}<span>${esc(QG_SHORT[key][n])}</span></button>`,
+    )
+    .join(
+      '',
+    )}<button type="button" class="qg-stamp qg-more" data-action="qg-jump" data-id="${c.id}" data-key="top"><span>Quick guide</span>${icon('arrow')}</button></section>`;
+}
+
+// The quick guide: a ticket at the top of the Practical tab.
+function cityGuide(c) {
+  const g = c.guide,
+    k = c.countryGuide;
+  if (!g && !k) return '';
+  const gg = g || {},
+    kk = k || {},
+    views = qgViewPlaces(c),
+    rows = [];
+  const watch = gg.watch || kk.watch;
+  // Getting there and around
+  if (gg.transit)
+    rows.push([
+      'around',
+      qgRow(
+        'transit',
+        'train',
+        'Getting around',
+        QG.transit[gg.transit[0]],
+        esc(gg.transit[1]) +
+          (gg.transit[0] <= 2 && kk.drive
+            ? ` Traffic drives on the ${kk.drive === 'L' ? 'left' : 'right'}.`
+            : ''),
+        qgMeter(gg.transit[0], 5, `Getting around without a car: ${gg.transit[0]} of 5`),
+      ),
+    ]);
+  // Staying safe and well
+  if (watch)
+    rows.push([
+      'well',
+      qgRow(
+        'watch',
+        'shield',
+        'Pickpockets and safety',
+        QG.watch[watch[0]],
+        esc(watch[1]),
+        qgMeter(watch[0], 3, `How much to watch your bag: ${watch[0]} of 3`),
+      ),
+    ]);
+  if (kk.water)
+    rows.push([
+      'well',
+      qgRow(
+        'water',
+        'drop',
+        'Tap water',
+        QG.water[kk.water[0]],
+        esc(kk.water[1] || ''),
+        qgMeter(4 - kk.water[0], 3, `Tap water: ${QG.water[kk.water[0]]}`),
+      ),
+    ]);
+  if (kk.health || gg.health)
+    rows.push([
+      'well',
+      qgRow(
+        'health',
+        'health',
+        'Health',
+        '',
+        [gg.health, kk.health]
+          .filter(Boolean)
+          .map((x) => esc(x))
+          .join(' '),
+      ),
+    ]);
+  if (gg.pack?.length)
+    rows.push(['well', qgRow('pack', 'bag', 'Worth packing', '', '', '', qgList(gg.pack))]);
+  // Fitting in
+  if (kk.english)
+    rows.push([
+      'in',
+      qgRow(
+        'english',
+        'chat',
+        'Will people understand English?',
+        QG.english[kk.english[0]],
+        esc(gg.english || kk.english[1]),
+        qgMeter(kk.english[0], 4, `English: ${kk.english[0]} of 4`),
+      ),
+    ]);
+  if (kk.pay)
+    rows.push([
+      'in',
+      qgRow(
+        'pay',
+        'wallet',
+        'Cash or card',
+        QG.pay[kk.pay[0]],
+        esc(kk.pay[1] || ''),
+        qgMeter(4 - kk.pay[0], 3, `Cards accepted: ${QG.pay[kk.pay[0]]}`),
+      ),
+    ]);
+  if (kk.tip) rows.push(['in', qgRow('tip', 'coin', 'Tipping', '', esc(kk.tip))]);
+  const rules = [...(gg.rules || []), ...(kk.rules || [])];
+  if (rules.length)
+    rows.push([
+      'in',
+      qgRow('rules', 'sign', 'Rules that catch visitors out', '', '', '', qgList(rules)),
+    ]);
+  if (kk.dress) rows.push(['in', qgRow('dress', 'shirt', 'Dress and manners', '', esc(kk.dress))]);
+  // Seeing
+  if (gg.views || views.length)
+    rows.push([
+      'see',
+      qgRow(
+        'views',
+        'eye',
+        'Views',
+        '',
+        esc(gg.views || ''),
+        '',
+        views.length
+          ? `<div class="qg-places">${views.map((p) => `<button type="button" class="qg-place" data-action="place" data-id="${p.id}">${icon('pin')}${esc(p.name)}</button>`).join('')}</div>`
+          : '',
+      ),
+    ]);
+  if (gg.wildlife) rows.push(['see', qgRow('wildlife', 'paw', 'Wildlife', '', esc(gg.wildlife))]);
+  const groups = [
+    ['around', 'Getting around'],
+    ['well', 'Staying safe and well'],
+    ['in', 'Fitting in'],
+    ['see', 'What you will see'],
+  ];
+  const tags = [
+    kk.plugs && ['plug', 'Plugs', kk.plugs],
+    kk.emergency && ['phone', 'Emergency', kk.emergency],
+    kk.drive && ['car', 'Driving', kk.drive === 'L' ? 'On the left' : 'On the right'],
+  ].filter(Boolean);
+  const srcs = [...(gg.sources || []), ...(kk.sources || [])];
+  return `<section class="quickguide" id="city-guide"><header class="qg-head"><div><span class="eyebrow">Before you go</span><h3>${esc(c.name)} in a minute</h3></div><span class="qg-stub">${esc(c.country)}</span></header>${tags.length ? `<div class="qg-tags">${tags.map(([i, t, v]) => `<span class="qg-tag">${icon(i)}<small>${t}</small><b>${esc(v)}</b></span>`).join('')}</div>` : ''}<div class="qg-body">${groups
+    .map(([gk, gt]) => {
+      const rs = rows.filter(([x]) => x === gk).map(([, h]) => h);
+      return rs.length
+        ? `<div class="qg-group"><h4 class="qg-gh">${gt}</h4>${rs.join('')}</div>`
+        : '';
+    })
+    .join(
+      '',
+    )}</div><footer class="qg-foot"><p>Our editors’ summary${gg.checked || kk.checked ? `, checked ${esc(gg.checked || kk.checked)}` : ''}. Laws and advice change: read the official advice before you travel.</p>${srcs.length ? `<p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p>` : ''}</footer></section>`;
+}
+
+// Stamp taps land on their row in the Practical tab, with a short highlight.
+let qgJump = '';
+function qgJumpTo(id, key) {
+  qgJump = key;
+  const target = '#/city/' + id + '?tab=arrival';
+  if (location.hash === target) qgAfterRender();
+  else location.hash = target;
+}
+function qgAfterRender() {
+  if (!qgJump) return;
+  const key = qgJump;
+  qgJump = '';
+  requestAnimationFrame(() => {
+    const el = key === 'top' ? $('#city-guide') : $('#qg-' + key) || $('#city-guide');
+    if (!el) return;
+    el.scrollIntoView({ block: key === 'top' ? 'start' : 'center', behavior: 'instant' });
+    if (key !== 'top') {
+      el.classList.remove('qg-flash');
+      void el.offsetWidth;
+      el.classList.add('qg-flash');
+    }
+  });
+}
