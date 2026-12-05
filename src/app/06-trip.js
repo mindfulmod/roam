@@ -271,10 +271,29 @@ function citySchedule(c) {
   const bins = [],
     used = new Set();
   function addDay(g, items, extra = {}) {
+    // A day past your pace keeps its most-loved stops; the rest wait as extras, there if you
+    // have the energy and never counted against the day.
+    let extras = [];
+    if (!extra.blockDays && items.length > 1) {
+      const keep = [...items];
+      // Booked slots stay, then sights, food and shops, then the editors' order.
+      const weight = (p) =>
+        (RD_MUST.has(p.reservation) ? 0 : { see: 1, eat: 2, shop: 3 }[p.kind] || 2) * 10 +
+        (p.priority || 9);
+      const worst = [...items].sort((a, b) => weight(b) - weight(a));
+      while (keep.length > 1 && (keep.length > maxStops || plannedHours(keep) > cap)) {
+        const drop = worst.shift();
+        keep.splice(keep.indexOf(drop), 1);
+        extras.push(drop);
+      }
+      extras = items.filter((p) => extras.includes(p));
+      items = keep;
+      extras.forEach((p) => used.add(p.id));
+    }
     const hours = plannedHours(items);
     // A curated park group is an editorial day, not a bag of independent outings.
     // Keep its order. Surface a pace warning instead of secretly splitting it.
-    const paceWarning = items.length > maxStops || hours > cap;
+    const paceWarning = items.length > 1 && (items.length > maxStops || hours > cap);
     const note = [
       g.note || '',
       paceWarning
@@ -291,6 +310,7 @@ function citySchedule(c) {
       label: g.label,
       note,
       paceWarning,
+      extras,
       curated: !!g.curated,
       ...extra,
     });
@@ -402,8 +422,10 @@ function buildDaysHtml() {
       sch = citySchedule(c);
     html += `<div class="sectionhead"><div><div class="eyebrow">${esc(c.country)}</div><h2>${esc(c.name)}</h2></div><p>${sch.manual ? 'Using your saved places in this destination.' : 'A starting plan from the curated highlights. Save specific places to choose your own.'}</p></div>`;
     for (const [cityDay, day] of sch.bins.entries()) {
+      const stopHtml = (p) =>
+        `<div class="day-stop${S.visited.includes(p.id) ? ' done' : ''}"><label class="tick" title="Tick it off when you've been"><input type="checkbox" data-visited="${p.id}" aria-label="Been to ${esc(p.name)}" ${S.visited.includes(p.id) ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${photoTag(p.id)}<div class="stoptext"><h4><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button><span class="been">Been here</span></h4><p class="pm-bits"><span class="pm">${icon('clock')}${p.duration} h${day.blockDays > 1 && day.items.length === 1 && p.duration > 12 ? ', whole trip' : ''}</span><span class="pm">${icon('sun')}${esc(p.bestTime)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span></p>${p.reservation !== 'Usually not needed' ? `<span class="pill warm">${esc(/[.;]/.test(p.reservation) ? p.reservation : p.reservation + ' booking')}</span>` : ''}<p>${esc(p.tip)}</p>${S.notes[p.id] ? `<p><strong>Your note:</strong> ${esc(S.notes[p.id])}</p>` : ''}</div>${external(mapsPin(p), icon('external'), 'btn light small')}</div>`;
       const labels = day.items.map((p) => p.area).filter((x, i, a) => a.indexOf(x) === i);
-      html += `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''}</h3><span>${day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.excursion ? 'Dedicated excursion' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length} stop${day.items.length > 1 ? 's' : ''} · ${esc(labels.slice(0, 3).join(', '))}</small>` : ''}${icon('down')}</summary>${day.label ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted" style="font-size:11px">${esc(labels.join(' → '))}${c.id === 'cusco' && cityDay === 0 ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : '<p class="muted" style="font-size:12px">A free day: rest, wander or add a tour.</p>'}${day.items.map((p) => `<div class="day-stop${S.visited.includes(p.id) ? ' done' : ''}"><label class="tick" title="Tick it off when you've been"><input type="checkbox" data-visited="${p.id}" aria-label="Been to ${esc(p.name)}" ${S.visited.includes(p.id) ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${photoTag(p.id)}<div class="stoptext"><h4><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button><span class="been">Been here</span></h4><p class="pm-bits"><span class="pm">${icon('clock')}${p.duration} h${day.blockDays > 1 && day.items.length === 1 && p.duration > 12 ? ', whole trip' : ''}</span><span class="pm">${icon('sun')}${esc(p.bestTime)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span></p>${p.reservation !== 'Usually not needed' ? `<span class="pill warm">${esc(p.reservation)} booking</span>` : ''}<p>${esc(p.tip)}</p>${S.notes[p.id] ? `<p><strong>Your note:</strong> ${esc(S.notes[p.id])}</p>` : ''}</div>${external(mapsPin(p), icon('external'), 'btn light small')}</div>`).join('')}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`;
+      html += `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''}</h3><span>${day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.excursion ? 'Dedicated excursion' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length} stop${day.items.length > 1 ? 's' : ''} · ${esc(labels.slice(0, 3).join(', '))}</small>` : ''}${icon('down')}</summary>${day.label ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted" style="font-size:11px">${esc(labels.join(' → '))}${c.id === 'cusco' && cityDay === 0 ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : '<p class="muted" style="font-size:12px">A free day: rest, wander or add a tour.</p>'}${day.items.map(stopHtml).join('')}${day.extras?.length ? `<details class="day-extras" data-keep="extras-${n}"><summary>${icon('plus')}${day.extras.length} more if you have energy${icon('down')}</summary>${day.extras.map(stopHtml).join('')}</details>` : ''}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`;
       n++;
     }
     if (sch.unplaced.length)

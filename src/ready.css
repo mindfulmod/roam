@@ -440,3 +440,32 @@ div.rd-row {
 .say-big .say-en {
   font-size: 16px;
 }
+
+/* A day's extras: stops past your pace, folded away and never counted against the day. */
+.day-extras {
+  margin: 6px 0 4px;
+}
+.day-extras > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.day-extras > summary::-webkit-details-marker {
+  display: none;
+}
+.day-extras > summary .icon {
+  width: 16px;
+  height: 16px;
+}
+.day-extras[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.day-extras .day-stop {
+  opacity: 0.88;
+}
