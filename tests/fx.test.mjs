@@ -47,9 +47,10 @@ test('official first, then pegs, then the open feed; unknown kept out', () => {
   assert.equal(r.rates.XXX, undefined);
 });
 
-test('a big jump is held at the old rate', () => {
+test('a big jump is held back for a person to check', () => {
   const r = combine({ need, boc, ecb, community, prev: { KES: 0.02 } });
-  assert.equal(r.rates.KES, 0.02);
+  assert.equal(r.rates.KES, undefined, 'left to the fixed rate, dated as such');
+  assert.equal(r.from.KES, undefined);
   assert.match(r.held.join(), /KES/);
 });
 
