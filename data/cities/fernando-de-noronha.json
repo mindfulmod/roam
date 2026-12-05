@@ -341,15 +341,15 @@
     },
     {
       "id": "fernando-de-noronha-fdn-seafood",
-      "name": "Island seafood restaurants",
+      "name": "Mergulhão",
       "kind": "eat",
-      "lat": -3.839,
-      "lon": -32.407,
+      "lat": -3.834,
+      "lon": -32.405,
       "wiki": "Fernando de Noronha",
-      "summary": "Seafood restaurants with fresh fish and lobster.",
-      "expect": "Expensive.",
-      "tip": "Book popular places.",
-      "area": "Vila",
+      "summary": "A deck restaurant above the Porto de Santo Antônio, known for fresh fish, seafood and sunsets over the harbour.",
+      "expect": "Book for sunset; prices are island prices.",
+      "tip": "Ask for a table on the deck and the catch of the day.",
+      "area": "Porto de Santo Antônio",
       "duration": 2,
       "price": [
         150,
@@ -360,42 +360,40 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Island%20seafood%20restaurants%2C%20Fernando%20de%20Noronha",
-        "https://www.google.com/maps/search/?api=1&query=Island%20seafood%20restaurants%2C%20Fernando%20de%20Noronha"
+        "https://www.tripadvisor.com/Search?q=Mergulh%C3%A3o%2C%20Fernando%20de%20Noronha",
+        "https://www.google.com/maps/search/?api=1&query=Mergulh%C3%A3o%2C%20Fernando%20de%20Noronha"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Island%20seafood%20restaurants%2C%20Fernando%20de%20Noronha"
+        "url": "https://www.tripadvisor.com/Search?q=Mergulh%C3%A3o%2C%20Fernando%20de%20Noronha"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Seafood restaurants with fresh fish and lobster.",
-        "Island seafood."
+        "A deck restaurant above the Porto de Santo Antônio, known for fresh fish, seafood and sunsets over the harbour."
       ],
       "visitFlow": [
-        "Book.",
-        "Seafood."
+        "Ask for a table on the deck and the catch of the day."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Expensive.",
-        "Book popular places."
+        "Book for sunset; prices are island prices."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Brazilian",
       "mustOrder": [
         "Grilled fish",
         "Lobster"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "fernando-de-noronha-fdn-tapioca",

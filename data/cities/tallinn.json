@@ -409,14 +409,14 @@
     },
     {
       "id": "tallinn-tll-elk",
-      "name": "Medieval feast",
+      "name": "Olde Hansa",
       "kind": "eat",
-      "lat": 59.437,
-      "lon": 24.745,
-      "wiki": "Estonian cuisine",
-      "summary": "Elk soup and wild boar in candlelit taverns.",
-      "expect": "Touristy but fun.",
-      "tip": "Try Olde Hansa.",
+      "lat": 59.4365,
+      "lon": 24.7455,
+      "wiki": "Tallinn Old Town",
+      "summary": "A candlelit medieval-style restaurant on the Town Hall Square, serving elk, wild boar and honey beer.",
+      "expect": "Touristy but fun; staff in costume and long menus.",
+      "tip": "Order the game platter and the cinnamon beer.",
       "area": "Old Town",
       "duration": 1.5,
       "price": [
@@ -428,41 +428,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Medieval%20feast%2C%20Tallinn",
-        "https://www.google.com/maps/search/?api=1&query=Medieval%20feast%2C%20Tallinn"
+        "https://www.tripadvisor.com/Search?q=Olde%20Hansa%2C%20Tallinn",
+        "https://www.google.com/maps/search/?api=1&query=Olde%20Hansa%2C%20Tallinn"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Medieval%20feast%2C%20Tallinn"
+        "url": "https://www.tripadvisor.com/Search?q=Olde%20Hansa%2C%20Tallinn"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Elk soup and wild boar in candlelit taverns.",
-        "Medieval dining."
+        "A candlelit medieval-style restaurant on the Town Hall Square, serving elk, wild boar and honey beer."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order the game platter and the cinnamon beer."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Touristy but fun.",
-        "Try Olde Hansa."
+        "Touristy but fun; staff in costume and long menus."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Estonian",
       "mustOrder": [
         "Elk soup"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "tallinn-tll-blackbread",

@@ -425,15 +425,15 @@
     },
     {
       "id": "langkawi-lgk-seafood",
-      "name": "Seafood restaurants",
+      "name": "Orkid Ria",
       "kind": "eat",
-      "lat": 6.31667,
-      "lon": 99.85,
-      "wiki": "Kuah",
-      "summary": "Chilli crab and grilled fish at seafront restaurants.",
-      "expect": "Priced by weight.",
-      "tip": "Choose live seafood.",
-      "area": "Kuah",
+      "lat": 6.2925,
+      "lon": 99.7285,
+      "wiki": "Pantai Cenang",
+      "summary": "A Pantai Cenang seafood restaurant where you pick from tanks and have it cooked, known for black pepper crab.",
+      "expect": "Priced by weight; busy at dinner.",
+      "tip": "Agree the weight and price before it goes to the kitchen.",
+      "area": "Pantai Cenang",
       "duration": 1.5,
       "price": [
         60,
@@ -444,41 +444,40 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Seafood%20restaurants%2C%20Langkawi",
-        "https://www.google.com/maps/search/?api=1&query=Seafood%20restaurants%2C%20Langkawi"
+        "https://www.tripadvisor.com/Search?q=Orkid%20Ria%2C%20Langkawi",
+        "https://www.google.com/maps/search/?api=1&query=Orkid%20Ria%2C%20Langkawi"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Seafood%20restaurants%2C%20Langkawi"
+        "url": "https://www.tripadvisor.com/Search?q=Orkid%20Ria%2C%20Langkawi"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Chilli crab and grilled fish at seafront restaurants.",
-        "Fresh catch."
+        "A Pantai Cenang seafood restaurant where you pick from tanks and have it cooked, known for black pepper crab."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Agree the weight and price before it goes to the kitchen."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Priced by weight.",
-        "Choose live seafood."
+        "Priced by weight; busy at dinner."
       ],
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Malaysian seafood",
       "mustOrder": [
         "Chilli crab",
         "Ikan bakar"
       ],
       "dietary": {
-        "halal": "yes",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "pinApproximate": true,
+      "noReadership": true
     },
     {
       "id": "langkawi-lgk-laksa",

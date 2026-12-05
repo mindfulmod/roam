@@ -372,15 +372,15 @@
     },
     {
       "id": "apia-api-oka",
-      "name": "Oka and palusami",
+      "name": "Fugalei market (Maketi Fou)",
       "kind": "eat",
-      "lat": -13.833,
-      "lon": -171.765,
-      "wiki": "Oka (dish)",
-      "summary": "Raw fish in coconut cream and taro leaves baked in coconut.",
-      "expect": "Fugalei market.",
-      "tip": "Try a Sunday umu feast.",
-      "area": "Market",
+      "lat": -13.8365,
+      "lon": -171.7645,
+      "wiki": "Apia",
+      "summary": "Apia's main fresh market, open around the clock, with food stalls selling oka, palusami and other Samoan home cooking.",
+      "expect": "A plain, local market; food stalls are at the back and close to the bus station.",
+      "tip": "Go at breakfast or lunch on a weekday and ask which stall has fresh oka.",
+      "area": "Fugalei",
       "duration": 1,
       "price": [
         3,
@@ -391,31 +391,28 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Oka%20and%20palusami%2C%20Apia%20(Samoa)",
-        "https://www.google.com/maps/search/?api=1&query=Oka%20and%20palusami%2C%20Apia%20(Samoa)"
+        "https://www.tripadvisor.com/Search?q=Fugalei%20market%20%28Maketi%20Fou%29%2C%20Apia%20%28Samoa%29",
+        "https://www.google.com/maps/search/?api=1&query=Fugalei%20market%20%28Maketi%20Fou%29%2C%20Apia%20%28Samoa%29"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Oka%20and%20palusami%2C%20Apia%20(Samoa)"
+        "url": "https://www.tripadvisor.com/Search?q=Fugalei%20market%20%28Maketi%20Fou%29%2C%20Apia%20%28Samoa%29"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Raw fish in coconut cream and taro leaves baked in coconut.",
-        "Samoan food."
+        "Apia's main fresh market, open around the clock, with food stalls selling oka, palusami and other Samoan home cooking."
       ],
       "visitFlow": [
-        "Market.",
-        "Lunch."
+        "Go at breakfast or lunch on a weekday and ask which stall has fresh oka."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Fugalei market.",
-        "Try a Sunday umu feast."
+        "A plain, local market; food stalls are at the back and close to the bus station."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "market",
       "cuisine": "Samoan",
       "mustOrder": [
         "Oka",
@@ -426,7 +423,8 @@
         "vegetarian": "some",
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+      },
+      "noReadership": true
     },
     {
       "id": "apia-api-umu",

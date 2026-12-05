@@ -467,15 +467,15 @@
     },
     {
       "id": "paraty-par-kiosk",
-      "name": "Beach kiosks",
+      "name": "Banana da Terra",
       "kind": "eat",
-      "lat": -23.21,
-      "lon": -44.705,
+      "lat": -23.2185,
+      "lon": -44.714,
       "wiki": "Paraty",
-      "summary": "Fried fish and shrimp at beach kiosks.",
-      "expect": "Cash helps.",
-      "tip": "Order camarão frito.",
-      "area": "Beaches",
+      "summary": "Chef Ana Bueno's restaurant in the old town, known for Paraty fish and seafood with local banana and cachaça.",
+      "expect": "A sit-down dinner; book in high season.",
+      "tip": "Order the grilled fish with green banana and a cachaça from Paraty.",
+      "area": "Centro Histórico",
       "duration": 1,
       "price": [
         50,
@@ -486,41 +486,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Beach%20kiosks%2C%20Paraty",
-        "https://www.google.com/maps/search/?api=1&query=Beach%20kiosks%2C%20Paraty"
+        "https://www.tripadvisor.com/Search?q=Banana%20da%20Terra%2C%20Paraty",
+        "https://www.google.com/maps/search/?api=1&query=Banana%20da%20Terra%2C%20Paraty"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Beach%20kiosks%2C%20Paraty"
+        "url": "https://www.tripadvisor.com/Search?q=Banana%20da%20Terra%2C%20Paraty"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Fried fish and shrimp at beach kiosks.",
-        "Beach lunch."
+        "Chef Ana Bueno's restaurant in the old town, known for Paraty fish and seafood with local banana and cachaça."
       ],
       "visitFlow": [
-        "Kiosk.",
-        "Shrimp."
+        "Order the grilled fish with green banana and a cachaça from Paraty."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Cash helps.",
-        "Order camarão frito."
+        "A sit-down dinner; book in high season."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Brazilian",
       "mustOrder": [
         "Camarão frito"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-28",

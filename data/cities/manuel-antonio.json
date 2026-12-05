@@ -421,15 +421,15 @@
     },
     {
       "id": "manuel-antonio-mna-ridge",
-      "name": "Ridge sunset restaurants",
+      "name": "El Avión",
       "kind": "eat",
-      "lat": 9.4,
-      "lon": -84.15,
-      "wiki": "Manuel Antonio",
-      "summary": "Restaurants with ocean views at sunset.",
-      "expect": "Book a rail seat.",
-      "tip": "Arrive before sunset.",
-      "area": "Ridge",
+      "lat": 9.406,
+      "lon": -84.158,
+      "wiki": "Manuel Antonio National Park",
+      "summary": "A ridge-top bar and restaurant built around a 1954 cargo plane, with sunset views over the Pacific.",
+      "expect": "Book for sunset in high season.",
+      "tip": "Arrive an hour before sunset for a seat near the plane.",
+      "area": "Manuel Antonio road",
       "duration": 2,
       "price": [
         15000,
@@ -440,41 +440,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Ridge%20sunset%20restaurants%2C%20Manuel%20Antonio",
-        "https://www.google.com/maps/search/?api=1&query=Ridge%20sunset%20restaurants%2C%20Manuel%20Antonio"
+        "https://www.tripadvisor.com/Search?q=El%20Avi%C3%B3n%2C%20Manuel%20Antonio",
+        "https://www.google.com/maps/search/?api=1&query=El%20Avi%C3%B3n%2C%20Manuel%20Antonio"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Ridge%20sunset%20restaurants%2C%20Manuel%20Antonio"
+        "url": "https://www.tripadvisor.com/Search?q=El%20Avi%C3%B3n%2C%20Manuel%20Antonio"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Restaurants with ocean views at sunset.",
-        "Views with dinner."
+        "A ridge-top bar and restaurant built around a 1954 cargo plane, with sunset views over the Pacific."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Arrive an hour before sunset for a seat near the plane."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Book a rail seat.",
-        "Arrive before sunset."
+        "Book for sunset in high season."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "International",
       "mustOrder": [
         "Fresh fish"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21",

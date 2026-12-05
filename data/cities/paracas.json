@@ -412,15 +412,15 @@
     },
     {
       "id": "paracas-prc-tejas",
-      "name": "Tejas",
+      "name": "El Chaco pier",
       "kind": "eat",
-      "lat": -14.064,
-      "lon": -75.73,
-      "wiki": "Ica",
-      "summary": "Sweets filled with manjar blanco wrapped in sugar.",
-      "expect": "Shops in Ica.",
-      "tip": "Helena is a classic shop.",
-      "area": "Ica",
+      "lat": -13.834,
+      "lon": -76.2505,
+      "wiki": "Paracas",
+      "summary": "The fishing pier in Paracas town, where boats leave for the Ballestas Islands and seafront stalls sell tejas and ceviche.",
+      "expect": "Busy in the morning when the boats go out.",
+      "tip": "Pick up a box of tejas filled with manjar blanco from a stall near the pier.",
+      "area": "El Chaco",
       "duration": 0.5,
       "price": [
         5,
@@ -431,28 +431,25 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Tejas%2C%20Paracas%20and%20Huacachina",
-        "https://www.google.com/maps/search/?api=1&query=Tejas%2C%20Paracas%20and%20Huacachina"
+        "https://www.tripadvisor.com/Search?q=El%20Chaco%20pier%2C%20Paracas%20and%20Huacachina",
+        "https://www.google.com/maps/search/?api=1&query=El%20Chaco%20pier%2C%20Paracas%20and%20Huacachina"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Tejas%2C%20Paracas%20and%20Huacachina"
+        "url": "https://www.tripadvisor.com/Search?q=El%20Chaco%20pier%2C%20Paracas%20and%20Huacachina"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Sweets filled with manjar blanco wrapped in sugar.",
-        "Ica sweet."
+        "The fishing pier in Paracas town, where boats leave for the Ballestas Islands and seafront stalls sell tejas and ceviche."
       ],
       "visitFlow": [
-        "Shop.",
-        "Taste."
+        "Pick up a box of tejas filled with manjar blanco from a stall near the pier."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Shops in Ica.",
-        "Helena is a classic shop."
+        "Busy in the morning when the boats go out."
       ],
       "pinApproximate": true,
       "excursion": true,
@@ -466,7 +463,8 @@
         "vegetarian": "yes",
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+      },
+      "noReadership": true
     },
     {
       "id": "paracas-prc-piscosour",

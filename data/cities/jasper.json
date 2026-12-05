@@ -339,15 +339,15 @@
     },
     {
       "id": "jasper-jas-dark",
-      "name": "Dark Sky stargazing",
+      "name": "Jasper Planetarium",
       "kind": "see",
-      "lat": 52.88,
-      "lon": -118.08,
+      "lat": 52.8885,
+      "lon": -118.0545,
       "wiki": "Jasper National Park",
-      "summary": "One of the world's largest dark-sky preserves with a planetarium.",
-      "expect": "Evening.",
-      "tip": "Visit in October for the festival.",
-      "area": "Town",
+      "summary": "A dome theatre and telescope terrace at the Jasper Park Lodge, in one of the world's largest dark-sky preserves.",
+      "expect": "Evening shows; telescope viewing depends on clear skies.",
+      "tip": "Book the show with telescope time, and come in autumn for the Dark Sky Festival.",
+      "area": "Jasper Park Lodge",
       "duration": 2,
       "price": [
         30,
@@ -358,43 +358,40 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Dark%20Sky%20stargazing%2C%20Jasper",
-        "https://www.google.com/maps/search/?api=1&query=Dark%20Sky%20stargazing%2C%20Jasper"
+        "https://www.tripadvisor.com/Search?q=Jasper%20Planetarium%2C%20Jasper",
+        "https://www.google.com/maps/search/?api=1&query=Jasper%20Planetarium%2C%20Jasper"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Dark%20Sky%20stargazing%2C%20Jasper"
+        "url": "https://www.tripadvisor.com/Search?q=Jasper%20Planetarium%2C%20Jasper"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Nature"
       ],
       "whyVisit": [
-        "One of the world's largest dark-sky preserves with a planetarium.",
-        "Starry skies."
+        "A dome theatre and telescope terrace at the Jasper Park Lodge, in one of the world's largest dark-sky preserves."
       ],
       "visitFlow": [
-        "Planetarium.",
-        "Telescopes."
+        "Book the show with telescope time, and come in autumn for the Dark Sky Festival."
       ],
       "bestFor": "Visitors interested in landscapes and wildlife",
       "tradeoffs": [
-        "Evening.",
-        "Visit in October for the festival."
+        "Evening shows; telescope viewing depends on clear skies."
       ],
       "pinApproximate": true,
       "noReadership": true
     },
     {
       "id": "jasper-jas-elk",
-      "name": "Elk burger",
+      "name": "Jasper Brewing Company",
       "kind": "eat",
-      "lat": 52.877,
-      "lon": -118.08,
+      "lat": 52.878,
+      "lon": -118.0805,
       "wiki": "Jasper, Alberta",
-      "summary": "Elk and bison burgers in mountain pubs.",
-      "expect": "Pubs.",
-      "tip": "Try Jasper Brewing Co.",
-      "area": "Town",
+      "summary": "The first brewpub in a Canadian national park, serving elk and bison burgers with its own beers.",
+      "expect": "Busy at dinner in summer; no bookings.",
+      "tip": "Try the elk burger with a pint of the house ale.",
+      "area": "Connaught Drive",
       "duration": 1.5,
       "price": [
         20,
@@ -405,41 +402,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Elk%20burger%2C%20Jasper",
-        "https://www.google.com/maps/search/?api=1&query=Elk%20burger%2C%20Jasper"
+        "https://www.tripadvisor.com/Search?q=Jasper%20Brewing%20Company%2C%20Jasper",
+        "https://www.google.com/maps/search/?api=1&query=Jasper%20Brewing%20Company%2C%20Jasper"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Elk%20burger%2C%20Jasper"
+        "url": "https://www.tripadvisor.com/Search?q=Jasper%20Brewing%20Company%2C%20Jasper"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Elk and bison burgers in mountain pubs.",
-        "Mountain food."
+        "The first brewpub in a Canadian national park, serving elk and bison burgers with its own beers."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Try the elk burger with a pint of the house ale."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Pubs.",
-        "Try Jasper Brewing Co."
+        "Busy at dinner in summer; no bookings."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Canadian",
       "mustOrder": [
         "Elk burger"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "jasper-jas-beef",

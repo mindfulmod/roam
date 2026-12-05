@@ -376,15 +376,15 @@
     },
     {
       "id": "serengeti-ser-lodge",
-      "name": "Lodge dining",
+      "name": "Serengeti Serena Safari Lodge",
       "kind": "eat",
-      "lat": -2.45,
-      "lon": 34.83,
-      "wiki": "Safari lodge",
-      "summary": "Meals included at most lodges and camps.",
-      "expect": "Full board.",
-      "tip": "Ask for a bush breakfast.",
-      "area": "Lodges",
+      "lat": -2.385,
+      "lon": 34.73,
+      "wiki": "Serengeti National Park",
+      "summary": "A lodge of thatched rondavels on a ridge in the central Serengeti, with meals on a terrace above the plains.",
+      "expect": "Full board for guests; game-drive lunches are often boxed.",
+      "tip": "Ask for a table on the terrace at sunset.",
+      "area": "Central Serengeti",
       "duration": 2,
       "price": [
         0,
@@ -395,41 +395,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Lodge%20dining%2C%20Serengeti",
-        "https://www.google.com/maps/search/?api=1&query=Lodge%20dining%2C%20Serengeti"
+        "https://www.tripadvisor.com/Search?q=Serengeti%20Serena%20Safari%20Lodge%2C%20Serengeti",
+        "https://www.google.com/maps/search/?api=1&query=Serengeti%20Serena%20Safari%20Lodge%2C%20Serengeti"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Lodge%20dining%2C%20Serengeti"
+        "url": "https://www.tripadvisor.com/Search?q=Serengeti%20Serena%20Safari%20Lodge%2C%20Serengeti"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Meals included at most lodges and camps.",
-        "Dining in the wild."
+        "A lodge of thatched rondavels on a ridge in the central Serengeti, with meals on a terrace above the plains."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Ask for a table on the terrace at sunset."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Full board.",
-        "Ask for a bush breakfast."
+        "Full board for guests; game-drive lunches are often boxed."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "International",
       "mustOrder": [
         "Bush dinner"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "serengeti-ser-nyamachoma",

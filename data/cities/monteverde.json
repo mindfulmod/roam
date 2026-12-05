@@ -482,14 +482,14 @@
     },
     {
       "id": "monteverde-mon-cheese",
-      "name": "Monteverde cheese and ice cream",
+      "name": "Monteverde Cheese Factory",
       "kind": "eat",
-      "lat": 10.305,
-      "lon": -84.815,
+      "lat": 10.311,
+      "lon": -84.8155,
       "wiki": "Monteverde",
-      "summary": "Cheese and ice cream from the Quaker-founded dairy.",
-      "expect": "Shop.",
-      "tip": "Try the ice cream.",
+      "summary": "The dairy founded by Quaker settlers in 1953, with a shop selling its cheeses and famous ice cream.",
+      "expect": "A small shop; factory tours run on set days.",
+      "tip": "Get a cone of the house ice cream and take some Monte Rico cheese for a picnic.",
       "area": "Monteverde",
       "duration": 0.5,
       "price": [
@@ -501,42 +501,40 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Monteverde%20cheese%20and%20ice%20cream%2C%20Monteverde",
-        "https://www.google.com/maps/search/?api=1&query=Monteverde%20cheese%20and%20ice%20cream%2C%20Monteverde"
+        "https://www.tripadvisor.com/Search?q=Monteverde%20Cheese%20Factory%2C%20Monteverde",
+        "https://www.google.com/maps/search/?api=1&query=Monteverde%20Cheese%20Factory%2C%20Monteverde"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Monteverde%20cheese%20and%20ice%20cream%2C%20Monteverde"
+        "url": "https://www.tripadvisor.com/Search?q=Monteverde%20Cheese%20Factory%2C%20Monteverde"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Cheese and ice cream from the Quaker-founded dairy.",
-        "Local dairy."
+        "The dairy founded by Quaker settlers in 1953, with a shop selling its cheeses and famous ice cream."
       ],
       "visitFlow": [
-        "Shop.",
-        "Taste."
+        "Get a cone of the house ice cream and take some Monte Rico cheese for a picnic."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Shop.",
-        "Try the ice cream."
+        "A small shop; factory tours run on set days."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Costa Rican",
       "mustOrder": [
         "Ice cream",
         "Cheese"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-28",

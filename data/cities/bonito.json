@@ -465,15 +465,15 @@
     },
     {
       "id": "bonito-bon-sorvete",
-      "name": "Sorvete de frutas",
+      "name": "Casa do João",
       "kind": "eat",
-      "lat": -21.126,
-      "lon": -56.4835,
-      "wiki": "Ice cream",
-      "summary": "Ice cream from Cerrado fruits.",
-      "expect": "Town square.",
-      "tip": "Try guavira.",
-      "area": "Town",
+      "lat": -21.1268,
+      "lon": -56.4838,
+      "wiki": "Bonito, Mato Grosso do Sul",
+      "summary": "Bonito's best-loved restaurant, famous for traíra fish served boneless and other Pantanal river fish.",
+      "expect": "Busy at dinner in high season; portions are large and made to share.",
+      "tip": "Order the traíra sem espinha, and add a scoop of Cerrado fruit ice cream in town afterwards.",
+      "area": "Centro",
       "duration": 0.5,
       "price": [
         10,
@@ -484,41 +484,40 @@
       "reservation": "Usually not needed",
       "priority": 3,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Sorvete%20de%20frutas%2C%20Bonito",
-        "https://www.google.com/maps/search/?api=1&query=Sorvete%20de%20frutas%2C%20Bonito"
+        "https://www.tripadvisor.com/Search?q=Casa%20do%20Jo%C3%A3o%2C%20Bonito",
+        "https://www.google.com/maps/search/?api=1&query=Casa%20do%20Jo%C3%A3o%2C%20Bonito"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Sorvete%20de%20frutas%2C%20Bonito"
+        "url": "https://www.tripadvisor.com/Search?q=Casa%20do%20Jo%C3%A3o%2C%20Bonito"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Ice cream from Cerrado fruits.",
-        "Local fruit."
+        "Bonito's best-loved restaurant, famous for traíra fish served boneless and other Pantanal river fish."
       ],
       "visitFlow": [
-        "Shop.",
-        "Taste."
+        "Order the traíra sem espinha, and add a scoop of Cerrado fruit ice cream in town afterwards."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Town square.",
-        "Try guavira."
+        "Busy at dinner in high season; portions are large and made to share."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
-      "cuisine": "Dessert",
+      "venueType": "restaurant",
+      "cuisine": "Brazilian",
       "mustOrder": [
-        "Guavira ice cream"
+        "Traíra sem espinha",
+        "Pintado"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-28",

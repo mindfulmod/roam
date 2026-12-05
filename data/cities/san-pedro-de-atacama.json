@@ -286,15 +286,15 @@
     },
     {
       "id": "san-pedro-de-atacama-spa-stars",
-      "name": "Stargazing tour",
+      "name": "SPACE Observatory",
       "kind": "see",
-      "lat": -22.95282,
-      "lon": -68.19301,
+      "lat": -22.9525,
+      "lon": -68.179,
       "wiki": "Atacama Desert",
-      "summary": "Telescope tours under the clearest skies on earth.",
-      "expect": "Book ahead.",
-      "tip": "Avoid full moon.",
-      "area": "Outskirts",
+      "summary": "San Pedro de Atacama Celestial Explorations runs night tours with large telescopes and guides under some of the clearest skies on earth.",
+      "expect": "Cold at night all year; tours cancel near the full moon.",
+      "tip": "Book for a moonless night and bring warm layers.",
+      "area": "Outside San Pedro",
       "duration": 2.5,
       "price": [
         25000,
@@ -305,11 +305,11 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Stargazing%20tour%2C%20San%20Pedro%20de%20Atacama",
-        "https://www.google.com/maps/search/?api=1&query=Stargazing%20tour%2C%20San%20Pedro%20de%20Atacama"
+        "https://www.tripadvisor.com/Search?q=SPACE%20Observatory%2C%20San%20Pedro%20de%20Atacama",
+        "https://www.google.com/maps/search/?api=1&query=SPACE%20Observatory%2C%20San%20Pedro%20de%20Atacama"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Stargazing%20tour%2C%20San%20Pedro%20de%20Atacama"
+        "url": "https://www.tripadvisor.com/Search?q=SPACE%20Observatory%2C%20San%20Pedro%20de%20Atacama"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
@@ -317,18 +317,17 @@
         "Technology"
       ],
       "whyVisit": [
-        "Telescope tours under the clearest skies on earth.",
-        "Best stars."
+        "San Pedro de Atacama Celestial Explorations runs night tours with large telescopes and guides under some of the clearest skies on earth."
       ],
       "visitFlow": [
-        "Telescopes.",
-        "Constellations."
+        "Book for a moonless night and bring warm layers."
       ],
       "bestFor": "Visitors interested in landscapes and wildlife and science and technology",
       "tradeoffs": [
-        "Book ahead.",
-        "Avoid full moon."
-      ]
+        "Cold at night all year; tours cancel near the full moon."
+      ],
+      "pinApproximate": true,
+      "noReadership": true
     },
     {
       "id": "san-pedro-de-atacama-spa-church",
@@ -506,15 +505,15 @@
     },
     {
       "id": "san-pedro-de-atacama-spa-icecream",
-      "name": "Desert ice cream",
+      "name": "Heladería Babalú",
       "kind": "eat",
-      "lat": -22.91,
+      "lat": -22.911,
       "lon": -68.2,
-      "wiki": "Ice cream",
-      "summary": "Ice cream with local flavours like rica rica.",
-      "expect": "Afternoon.",
-      "tip": "Try chañar.",
-      "area": "Village",
+      "wiki": "San Pedro de Atacama",
+      "summary": "A Caracoles street ice cream shop with desert flavours like rica rica, chañar and coca leaf.",
+      "expect": "A small counter; queues on hot afternoons.",
+      "tip": "Ask for a taste of rica rica before you choose.",
+      "area": "Caracoles",
       "duration": 0.5,
       "price": [
         2500,
@@ -525,41 +524,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Desert%20ice%20cream%2C%20San%20Pedro%20de%20Atacama",
-        "https://www.google.com/maps/search/?api=1&query=Desert%20ice%20cream%2C%20San%20Pedro%20de%20Atacama"
+        "https://www.tripadvisor.com/Search?q=Helader%C3%ADa%20Babal%C3%BA%2C%20San%20Pedro%20de%20Atacama",
+        "https://www.google.com/maps/search/?api=1&query=Helader%C3%ADa%20Babal%C3%BA%2C%20San%20Pedro%20de%20Atacama"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Desert%20ice%20cream%2C%20San%20Pedro%20de%20Atacama"
+        "url": "https://www.tripadvisor.com/Search?q=Helader%C3%ADa%20Babal%C3%BA%2C%20San%20Pedro%20de%20Atacama"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Ice cream with local flavours like rica rica.",
-        "Unusual flavours."
+        "A Caracoles street ice cream shop with desert flavours like rica rica, chañar and coca leaf."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Ask for a taste of rica rica before you choose."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Afternoon.",
-        "Try chañar."
+        "A small counter; queues on hot afternoons."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Chilean",
       "mustOrder": [
         "Rica rica ice cream"
       ],
       "dietary": {
-        "halal": "yes",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21",
