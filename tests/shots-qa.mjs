@@ -1,0 +1,146 @@
+// QA pictures of every main page at small phone, phone and desktop sizes, light + dark, with a
+// layout check (sideways overflow, elements past the screen edge, page and console errors).
+// Not a test. `npm run build`, then `node tests/shots-qa.mjs <folder> [scene...] [--sizes=s,p,d]`.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { chromium, serveDist, openApp } from './helpers.mjs';
+import { fakeBackend } from './fake-backend.mjs';
+
+const args = process.argv.slice(2);
+const out = args[0] || 'qa';
+const only = args.slice(1).filter((a) => !a.startsWith('-'));
+const sizeArg = (args.find((a) => a.startsWith('--sizes=')) || '--sizes=s,p,d').slice(8).split(',');
+const themes = args.includes('--light')
+  ? [false]
+  : args.includes('--dark')
+    ? [true]
+    : [false, true];
+mkdirSync(out, { recursive: true });
+const SIZES = {
+  s: { width: 360, height: 740 },
+  p: { width: 390, height: 844 },
+  d: { width: 1280, height: 860 },
+};
+const LATER = Math.floor(Date.parse('2031-01-01') / 1000);
+function group() {
+  const fake = fakeBackend({ at: () => Date.parse('2027-02-01T10:00:00') });
+  const alex = fake.member('Alex'),
+    sam = fake.member('Sam'),
+    noor = fake.member('Noor');
+  fake.befriend(alex, sam);
+  fake.befriend(alex, noor);
+  const trip = fake.trip('Japan, the three of us', '2027-07-10', '2027-07-20', [alex, sam, noor]);
+  return { fake, alex, trip };
+}
+const plain = (hash, extra) => ({ hash, ...extra });
+const signed = (hash) => () => {
+  const { fake, alex, trip } = group();
+  return {
+    hash: hash.replace('TRIP', trip),
+    backend: fake,
+    session: { ...fake.sessionFor(alex), expires_at: LATER },
+  };
+};
+const scenes = {
+  home: plain('#/'),
+  map: plain('#/map'),
+  city: plain('#/city/kyoto'),
+  cityparis: plain('#/city/paris'),
+  food: plain('#/city/kyoto?tab=food'),
+  shop: plain('#/city/kyoto?tab=shop'),
+  practical: plain('#/city/kyoto?tab=arrival'),
+  saved: plain('#/saved'),
+  feed: plain('#/feed'),
+  me: plain('#/me'),
+  people: plain('#/people/sam'),
+  account: plain('#/account'),
+  budget: plain('#/budget'),
+  choose: plain('#/choose'),
+  guide: plain('#/guide'),
+  trip: plain('#/trip'),
+  story: plain('#/story/japan-sample'),
+  storylog: plain('#/story/japan-sample/log'),
+  signin: plain('#/signin'),
+  log: plain('#/log'),
+  place: plain('#/city/kyoto', { click: '.placecard' }),
+  quick: plain('#/trip', { click: '[data-action="trip-pick"]' }),
+  'acct-in': signed('#/account'),
+  'trips-in': signed('#/trip'),
+  plan: signed('#/plan/TRIP'),
+  'log-in': signed('#/log'),
+};
+const { server, origin } = await serveDist();
+const browser = await chromium.launch();
+const report = [];
+for (const sz of sizeArg)
+  for (const dark of themes)
+    for (const [name, sc] of Object.entries(scenes)) {
+      if (only.length && !only.includes(name)) continue;
+      const opts = typeof sc === 'function' ? sc() : sc;
+      const page = await openApp(browser, origin, { ...opts, viewport: SIZES[sz] });
+      const consoleErr = [];
+      page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
+      if (dark) await page.emulateMedia({ colorScheme: 'dark' });
+      const t0 = Date.now();
+      await page.waitForTimeout(1400);
+      if (opts.click) {
+        await page.evaluate((s) => document.querySelector(s)?.click(), opts.click);
+        await page.waitForTimeout(800);
+      }
+      const m = await page.evaluate(() => {
+        const W = innerWidth;
+        const past = [];
+        for (const el of document.querySelectorAll('body *')) {
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+          if (r.right > W + 1 || r.left < -1) {
+            // ignore if an ancestor clips it
+            let p = el.parentElement,
+              clipped = false;
+            while (p && p !== document.body) {
+              const o = getComputedStyle(p);
+              if (/(hidden|auto|scroll|clip)/.test(o.overflowX)) {
+                const pr = p.getBoundingClientRect();
+                if (pr.right <= W + 1 && pr.left >= -1) {
+                  clipped = true;
+                  break;
+                }
+              }
+              p = p.parentElement;
+            }
+            if (!clipped)
+              past.push(
+                (el.className && typeof el.className === 'string'
+                  ? el.tagName.toLowerCase() + '.' + el.className.split(' ')[0]
+                  : el.tagName.toLowerCase()) + ` ${Math.round(r.left)}..${Math.round(r.right)}`,
+              );
+          }
+        }
+        return {
+          w: document.documentElement.scrollWidth,
+          h: document.documentElement.scrollHeight,
+          past: [...new Set(past)].slice(0, 8),
+          n: document.querySelectorAll('#app *').length,
+        };
+      });
+      const tag = `${name}-${sz}${dark ? '-dark' : ''}`;
+      const bad =
+        m.w > SIZES[sz].width + 1 || m.past.length || page.errors.length || consoleErr.length;
+      report.push(
+        `${bad ? '!!' : 'ok'} ${tag}: ${m.w}x${m.h} ${m.n} els` +
+          (m.past.length ? ` PAST: ${m.past.join(', ')}` : '') +
+          (page.errors.length ? ` ERR: ${page.errors.join(' | ').slice(0, 300)}` : '') +
+          (consoleErr.length ? ` CONSOLE: ${consoleErr.join(' | ').slice(0, 300)}` : ''),
+      );
+      await page.screenshot({
+        path: path.join(out, tag + '.png'),
+        fullPage: !args.includes('--top'),
+      });
+      await page.context().close();
+    }
+console.log(report.join('\n'));
+writeFileSync(path.join(out, 'report.txt'), report.join('\n'));
+await browser.close();
+server.close();

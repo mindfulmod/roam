@@ -42,7 +42,8 @@
 .soc-faces {
   display: inline-flex;
   flex: none;
-  padding-right: 7px;
+  /* The last face overlaps by 7px and wears a ring, so the name after it needs a real gap. */
+  padding-right: 13px;
 }
 .soc-faces:empty {
   display: none;

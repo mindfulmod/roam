@@ -411,6 +411,18 @@ hr {
     min-height: 40px;
   }
 }
+/* Small phones (360px): "Pickpockets: low" fits on one line, so the stamps stay even. */
+@media (max-width: 380px) {
+  .qg-stamp {
+    gap: 4px;
+    padding: 4px;
+    letter-spacing: 0.02em;
+  }
+  .qg-stamp .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
 
 .quickguide {
   position: relative;
