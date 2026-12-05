@@ -286,16 +286,50 @@ small {
   background: var(--k-5c886c-s);
 }
 .icon {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   display: inline-block;
   vertical-align: middle;
   flex-shrink: 0;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 4;
   fill: none;
-  stroke-linecap: round;
+  stroke-linecap: butt;
   stroke-linejoin: round;
+  overflow: visible;
+}
+/* The accent lane and dots (00-icons.js). On a filled orange control it turns the text colour. */
+.icon .la {
+  stroke: var(--icon-acc, var(--teal));
+}
+.icon .lf {
+  fill: var(--icon-acc, var(--teal));
+  stroke: none;
+}
+.icon .lm {
+  fill: currentColor;
+  stroke: none;
+}
+.icon-masks {
+  position: absolute;
+  pointer-events: none;
+}
+.btn,
+.iconbtn.saved,
+.chip.active,
+.cmpbtn.on,
+.filterbtn.on,
+.viewtoggle button.active,
+.tp-now,
+.loopstrip a.current,
+.cityhero,
+.st-pop {
+  --icon-acc: currentColor;
+}
+.btn.light,
+.btn.ghost,
+.btn.text {
+  --icon-acc: var(--teal);
 }
 .btn {
   display: inline-flex;
@@ -1381,7 +1415,7 @@ small {
 .day-stop .tick .icon {
   width: 15px;
   height: 15px;
-  stroke-width: 3;
+  stroke-width: 4.6;
 }
 .day-stop .tick:hover span {
   border-color: var(--teal);
