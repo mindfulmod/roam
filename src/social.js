@@ -906,7 +906,7 @@ function renderProfile(id) {
           })
           .join('')}</div>`
       : `<p class="muted soc-none">No stories shared with you yet.</p>`
-  }<p class="soc-fine">${own ? 'Friends see only the trips whose travellers let them in.' : 'You see only the trips whose travellers let you in.'}</p></section>`;
+  }<p class="soc-fine">${icon('eye')} ${own ? 'Friends see a trip once its travellers say yes.' : 'Only trips its travellers opened to you.'}</p></section>`;
   const askPart =
     !own && p.knows.length
       ? `<section class="soc-sec"><h2>Ask ${esc(p.name)} about</h2><div class="chips soc-ask">${p.knows

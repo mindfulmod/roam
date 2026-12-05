@@ -2,7 +2,7 @@ const TEMPLATES = [
   {
     id: 'japan',
     title: 'The Japan first-timer',
-    tag: '12 city days + 2 transfer days · rail',
+    tag: '14 days · rail',
     cities: ['tokyo', 'kyoto', 'osaka'],
     days: [5, 4, 3],
     note: 'Tokyo → Kyoto → Osaka. Consider arriving in Tokyo and flying home from Kansai to reduce backtracking. Allow two travel days in addition to these city days.',
@@ -13,7 +13,7 @@ const TEMPLATES = [
   {
     id: 'peru',
     title: 'Peru beyond Machu Picchu',
-    tag: '12 city days + 2 transfer days',
+    tag: '14 days',
     cities: ['lima', 'arequipa', 'cusco'],
     days: [3, 3, 6],
     note: 'Lima → Arequipa → Cusco, then Sacred Valley and Machu Picchu from Cusco. International flights commonly connect through Lima; add travel days and a return buffer.',
@@ -24,7 +24,7 @@ const TEMPLATES = [
   {
     id: 'southwest',
     title: 'The great Southwest loop',
-    tag: '13 city days + 3 transfer days',
+    tag: '16 days',
     cities: ['las-vegas', 'springdale', 'moab', 'flagstaff'],
     days: [2, 4, 4, 3],
     note: 'Las Vegas → Springdale/Zion → Moab → Flagstaff/Grand Canyon. This is an open route; add the return to Las Vegas if your rental requires it.',
@@ -35,7 +35,7 @@ const TEMPLATES = [
   {
     id: 'italy',
     title: 'Italy by rail',
-    tag: '13 city days + 3 transfer days',
+    tag: '16 days',
     cities: ['venice', 'florence', 'rome', 'naples'],
     days: [3, 3, 4, 3],
     note: 'A north-to-south sequence with Venice, Florence, Rome and Naples. Open-jaw flights can avoid a return journey.',
@@ -46,7 +46,7 @@ const TEMPLATES = [
   {
     id: 'greece',
     title: 'Greece: city to islands',
-    tag: '11 city days + 2 transfer days',
+    tag: '13 days',
     cities: ['athens', 'santorini', 'chania'],
     days: [3, 3, 5],
     note: 'Athens → Santorini → Crete/Chania. Ferries to Crete may arrive at Heraklion; Chania is then a separate transfer.',
@@ -57,7 +57,7 @@ const TEMPLATES = [
   {
     id: 'southeast',
     title: 'A Southeast Asia sampler',
-    tag: '12 city days + 3 transfer days',
+    tag: '15 days',
     cities: ['bangkok', 'chiang-mai', 'siem-reap', 'hanoi'],
     days: [3, 3, 3, 3],
     note: 'Bangkok and Chiang Mai pair naturally. Continue to Siem Reap and Hanoi after checking whether flights require connections.',
@@ -68,7 +68,7 @@ const TEMPLATES = [
   {
     id: 'egypt',
     title: 'Egypt’s ancient corridor',
-    tag: '8 city days + 1 transfer day',
+    tag: '9 days',
     cities: ['cairo', 'luxor'],
     days: [4, 4],
     note: 'Cairo → Luxor. Add an optional Nile cruise or Aswan extension beyond this guide.',
@@ -79,7 +79,7 @@ const TEMPLATES = [
   {
     id: 'east-africa',
     title: 'East Africa city & safari',
-    tag: '10–14+ days · guided overland / flights',
+    tag: '10–14 days · tours & flights',
     cities: ['nairobi', 'arusha'],
     days: [4, 5],
     note: 'Start in Nairobi, then cross into Tanzania for Arusha and an individually quoted safari. Reserve separate multi-day safari blocks.',
@@ -90,7 +90,7 @@ const TEMPLATES = [
   {
     id: 'morocco',
     title: 'Morocco’s medinas',
-    tag: '8 city days + 1 transfer day',
+    tag: '9 days',
     cities: ['marrakech', 'fez'],
     days: [4, 4],
     note: 'Marrakech → Fez; the transfer is long. Consider a stop in Rabat or a deliberately booked desert circuit beyond the covered destinations.',

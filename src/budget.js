@@ -295,8 +295,7 @@ function renderBudgetResults() {
   const o = budgetOrigin(),
     b = B();
   if (!o) {
-    el.innerHTML =
-      '<div class="no-results budget-empty">Choose the city you’re leaving from to see where you can go.</div>';
+    el.innerHTML = '<div class="no-results budget-empty">Pick where you leave from.</div>';
     return;
   }
   const all = budgetCosts(),
