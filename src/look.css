@@ -250,3 +250,91 @@ hr {
     background-image: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20160%2096%27%3E%3Cg%20fill=%27none%27%20stroke-linecap=%27butt%27%3E%3Cpath%20d=%27M8%2092c22-2%2034-14%2040-30s18-30%2044-30%2040-10%2044-22%27%20stroke=%27%23efe9df%27%20stroke-width=%279%27/%3E%3Cpath%20d=%27M8%2092c22-2%2034-14%2040-30s18-30%2044-30%2040-10%2044-22%27%20stroke=%27%231d1b19%27%20stroke-width=%272%27/%3E%3Cpath%20d=%27M22%2092c20-2%2030-12%2036-26s18-26%2036-26%2044-12%2050-26%27%20stroke=%27%23c8501f%27%20stroke-width=%275%27/%3E%3C/g%3E%3Ccircle%20cx=%27138%27%20cy=%2712%27%20r=%279%27%20fill=%27%23c8501f%27%20stroke=%27%23fff%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27138%27%20cy=%2712%27%20r=%273.6%27%20fill=%27%231d1b19%27/%3E%3C/svg%3E');
   }
 }
+
+/* City skylines (src/skyline.js): drawn, not photographed. "Paper cut" colours: the land and
+   everyday buildings in layered warm orange tints, landmarks in charcoal, the orange sun and the
+   painted road line. Every colour is a variable, so the whole set can be recoloured here. */
+.skyline-strip {
+  --sk-sun: #c8501f;
+  --sk-l0: #f1dccd;
+  --sk-l1: #e9c7ae;
+  --sk-back: #e2b9a0;
+  --sk-water: #d99a78;
+  --sk-mid: #c99273;
+  --sk-front: #2a2724;
+  --sk-acc: #c8501f;
+  --sk-road: #2a2724;
+  --sk-line: #e7764b;
+  margin: 18px 0 8px;
+  overflow: hidden;
+}
+.skyline {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  /* Wide screens keep the strip short: the top band of empty sky is cropped. */
+  max-height: 250px;
+}
+.sk-sun {
+  fill: var(--sk-sun);
+}
+.sk-l0 {
+  fill: var(--sk-l0);
+}
+.sk-l1 {
+  fill: var(--sk-l1);
+}
+.sk-back {
+  fill: var(--sk-back);
+}
+.sk-water {
+  fill: var(--sk-water);
+}
+.sk-mid {
+  fill: var(--sk-mid);
+}
+.sk-front {
+  fill: var(--sk-front);
+}
+.sk-acc {
+  fill: var(--sk-acc);
+}
+.sk-road {
+  fill: var(--sk-road);
+}
+.sk-line {
+  fill: var(--sk-line);
+}
+/* Phones show the middle of the strip at a readable height; recipes keep landmarks there. */
+@media (max-width: 640px) {
+  .skyline-strip {
+    margin: 14px -16px 4px;
+  }
+  .skyline {
+    aspect-ratio: auto;
+    height: 124px;
+  }
+}
+:root[data-theme='dark'] .skyline-strip {
+  --sk-l0: #2a211c;
+  --sk-l1: #362820;
+  --sk-back: #3d2d24;
+  --sk-water: #6b4a38;
+  --sk-mid: #5a3f31;
+  --sk-front: #efebe5;
+  --sk-acc: #ff9466;
+  --sk-road: #3d3935;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .skyline-strip {
+    --sk-l0: #2a211c;
+    --sk-l1: #362820;
+    --sk-back: #3d2d24;
+    --sk-water: #6b4a38;
+    --sk-mid: #5a3f31;
+    --sk-front: #efebe5;
+    --sk-acc: #ff9466;
+    --sk-road: #3d3935;
+  }
+}

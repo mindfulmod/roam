@@ -3,6 +3,28 @@
    All of it sits behind no-preference, so asking for less motion leaves things still.
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* A city's skyline builds up from the road when its page opens: far land, then the town,
+     then the landmarks, and last the sun lifts a little. */
+  .skyline > path:not(.sk-road):not(.sk-line),
+  .skyline > g,
+  .skyline > circle {
+    animation: mv-rise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .skyline .sk-l1 {
+    animation-delay: 0.06s;
+  }
+  .skyline .sk-back {
+    animation-delay: 0.12s;
+  }
+  .skyline .sk-mid {
+    animation-delay: 0.18s;
+  }
+  .skyline > g {
+    animation-delay: 0.28s;
+  }
+  .skyline > circle {
+    animation: mv-sun 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
   /* Stamps are pressed on as they scroll in: dropped from above at an angle, a firm press,
      then a small settle, one after another along the row. */
   .st-stamp.mv-wait {
@@ -126,5 +148,17 @@
 @media (prefers-reduced-motion: reduce) {
   .vw-slide::before {
     animation: none;
+  }
+}
+@keyframes mv-rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes mv-sun {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
   }
 }
