@@ -284,7 +284,7 @@ function socNeedHtml(n) {
       })
       .join(
         '',
-      )}</div><p class="soc-fine">Names show on planning polls. Still to answer: you and ${esc(socList(n.waiting.map(socName)))}.</p></article>`;
+      )}</div><p class="soc-fine">Waiting on you and ${esc(socList(n.waiting.map(socName)))}.</p></article>`;
   if (n.kind === 'dream' || n.kind === 'pick') {
     const label = (o) => (n.kind === 'dream' ? C[o]?.name : P[o]?.name) || '';
     const st = n.story ? STORIES[n.story] : null;
@@ -300,8 +300,8 @@ function socNeedHtml(n) {
       })
       .join('')}</div><p class="soc-fine">${
       n.kind === 'pick'
-        ? 'The winner is marked as the group’s pick on that stop in the story.'
-        : 'Names show. The winner can become a trip with everyone who voted.'
+        ? icon('star') + ' The winner becomes the group’s pick.'
+        : icon('eye') + ' Everyone sees who picked what.'
     }</p></article>`;
   }
   if (n.kind === 'budget')
@@ -504,7 +504,7 @@ function renderFeed() {
     fresh = items.filter((f) => !SOCS.seen.includes(f.id)),
     old = items.filter((f) => SOCS.seen.includes(f.id));
   $('#app').innerHTML =
-    `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1><p class="muted">What needs you, then your friends’ travels, newest first.</p></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
+    `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
     socNeedsHtml() +
     socLookHtml() +
     socMyPollsHtml() +
@@ -1221,7 +1221,7 @@ function socDreamSheet() {
   const cities = socDreamCities(),
     friends = socFriends().filter((id) => !SOCS.muted.includes(id));
   showModal(
-    `<div class="modalcontent"><h2 id="modal-heading">Where next?</h2><p class="lead">Pick two to four places and the friends to ask. Names show on the answers, and the poll closes in three days.</p><h3 class="soc-sheet-h">Places</h3><div class="soc-picks soc-dream-cities">${cities
+    `<div class="modalcontent"><h2 id="modal-heading">Where next?</h2><p class="lead">Pick 2 to 4 places and who to ask. Closes in 3 days.</p><h3 class="soc-sheet-h">Places</h3><div class="soc-picks soc-dream-cities">${cities
       .map(
         (c, i) =>
           `<label class="soc-pick"><input type="checkbox" name="soc-dc" value="${c}" ${i < 3 ? 'checked' : ''}>${photoTag(c)}<span><strong>${esc(C[c].name)}</strong><small>${esc(C[c].country)}${S.saved.some((id) => P[id]?.cityId === c) ? ' · from your saved places' : ''}</small></span></label>`,
@@ -1288,7 +1288,7 @@ function socMyPollsHtml() {
         win.length === 1
           ? `<button class="btn small" data-action="soc-dream-start" data-city="${win[0]}">${icon('route')} Start a trip to ${esc(C[win[0]].name)}</button>`
           : `<span class="soc-fine">A tie between ${esc(socList(win.map((c) => C[c].name)))}.</span>`
-      }<button class="btn small ghost" data-action="soc-dream-close" data-id="${id}">Close poll</button></div><p class="soc-fine">Starting the trip adds it to your plan. Inviting the voters arrives with accounts.</p></article>`;
+      }<button class="btn small ghost" data-action="soc-dream-close" data-id="${id}">Close poll</button></div><p class="soc-fine">Starts a trip in your plan.</p></article>`;
     })
     .join('')}</section>`;
 }

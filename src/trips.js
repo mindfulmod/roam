@@ -441,7 +441,7 @@ function tpExampleHtml() {
   const id = Object.keys(STORIES).find((k) => STORIES[k].sample && stMine(STORIES[k])),
     st = STORIES[id];
   if (!st) return '';
-  return `<a class="tp-example" href="#/story/${esc(id)}">${photoTag(st.cover)}<span><em>Sample</em><strong>Where a trip ends up</strong><small>Plan it here, tap “I’m here” as you go, and it tells itself as a story. See a finished one.</small></span>${icon('arrow')}</a>`;
+  return `<a class="tp-example" href="#/story/${esc(id)}">${photoTag(st.cover)}<span><em>Sample</em><strong>Where a trip ends up</strong><small>Plan, log, and it becomes a story.</small></span>${icon('arrow')}</a>`;
 }
 // Signed in, the Trip tab's link is right from the start: it may lead to a trip with friends.
 setTimeout(tpPull, 600);

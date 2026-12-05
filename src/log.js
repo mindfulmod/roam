@@ -163,9 +163,9 @@ function lgHereHtml() {
     next = h.script[h.k];
   let card;
   if (h.phase === 'near')
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('locate')} You look close to</p><div class="lg-place">${lgThumb({ id: next.id })}<div><h2>${esc(next.name)}</h2><p class="muted">${esc(next.area)}</p></div></div><button class="btn lg-big" data-action="lg-here">${icon('pin')} I'm here</button><button class="btn text" data-action="lg-else">Somewhere else</button><p class="filter-note">One tap logs it for all four of you. Your phone's location is used once to suggest the place, then dropped. No trail is kept.</p></section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('locate')} You look close to</p><div class="lg-place">${lgThumb({ id: next.id })}<div><h2>${esc(next.name)}</h2><p class="muted">${esc(next.area)}</p></div></div><button class="btn lg-big" data-action="lg-here">${icon('pin')} I'm here</button><button class="btn text" data-action="lg-else">Somewhere else</button><p class="filter-note">Logs it for all four of you. Location used once, never kept.</p></section>`;
   else if (h.phase === 'done')
-    card = `<section class="lg-card"><p class="lg-kicker">${icon('check')} Day done</p><h2>${h.log.length} places, ${stDur(h.log.reduce((a, e) => a + stMins(e.out) - stMins(e.in), 0))} at them</h2><p class="muted">Nobody opened the app for more than a few seconds at a time. Anything missed can be added later from photos.</p><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="catchup">Catch up a day from photos</button><button class="btn ghost" data-action="lg-tab" data-id="edit">Open the story</button></div></section>`;
+    card = `<section class="lg-card"><p class="lg-kicker">${icon('check')} Day done</p><h2>${h.log.length} places, ${stDur(h.log.reduce((a, e) => a + stMins(e.out) - stMins(e.in), 0))} at them</h2><p class="muted">Add anything missed later, from photos.</p><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="catchup">Catch up a day from photos</button><button class="btn ghost" data-action="lg-tab" data-id="edit">Open the story</button></div></section>`;
   else {
     const left = h.phase === 'moving';
     card =
@@ -190,7 +190,7 @@ function lgHereHtml() {
       : '') +
     card +
     (h.log.length
-      ? `<h3 class="lg-sub">Today so far</h3><ol class="lg-list">${h.log.map((e, i) => lgEntryHtml(e, i, i === h.log.length - 1 && h.phase === 'at')).join('')}</ol><p class="filter-note">Times marked "about" are worked out from taps, photo times and the distance to the next place. Anyone in the group can fix one.</p>`
+      ? `<h3 class="lg-sub">Today so far</h3><ol class="lg-list">${h.log.map((e, i) => lgEntryHtml(e, i, i === h.log.length - 1 && h.phase === 'at')).join('')}</ol><p class="filter-note">"About" times are guesses. Anyone can fix one.</p>`
       : '')
   );
 }
@@ -279,7 +279,7 @@ function lgElse(mode) {
       .sort((a, b) => stKm(at, a) - stKm(at, b))
       .slice(0, 6);
   showModal(
-    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Where are you?</h2><p class="lead">${mode === 'catch' ? 'Places from your plan and the guide, nearest first.' : 'Nearest first, from your plan and the guide.'}</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="lg-choose" data-mode="${mode}" data-id="${p.id}">${lgThumb({ id: p.id })}<span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')} · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}</small></span></button></li>`).join('')}</ul><form class="lg-add" data-mode="${mode}"><label for="lg-newplace">Not listed? Add it yourself</label><div><input id="lg-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">It joins your trip straight away, pinned where you are standing. Tandem Roads is told, and may add it to the guide for everyone.</p></form></div>`,
+    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Where are you?</h2><p class="lead">${mode === 'catch' ? 'Places from your plan and the guide, nearest first.' : 'Nearest first, from your plan and the guide.'}</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="lg-choose" data-mode="${mode}" data-id="${p.id}">${lgThumb({ id: p.id })}<span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')} · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}</small></span></button></li>`).join('')}</ul><form class="lg-add" data-mode="${mode}"><label for="lg-newplace">Not listed? Add it yourself</label><div><input id="lg-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">Pinned where you stand, added to your trip.</p></form></div>`,
     'Where are you?',
   );
 }
@@ -315,7 +315,7 @@ function lgFix(kind, i) {
   const e = kind === 'here' ? LG.here.log[i] : kind === 'catch' ? LG.catchup.groups[i] : null,
     name = e.stop?.name || 'this stop';
   showModal(
-    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Fix the times</h2><p class="lead">${esc(name)}</p><form class="lg-times" data-kind="${kind}" data-i="${i}"><label>Arrived<input type="time" name="in" value="${e.in}" required></label><label>Left<input type="time" name="out" value="${e.out}" required></label><div class="actions"><button class="btn">Save</button></div></form><p class="filter-note">The whole group sees the change and who made it, and anyone can undo it.</p></div>`,
+    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Fix the times</h2><p class="lead">${esc(name)}</p><form class="lg-times" data-kind="${kind}" data-i="${i}"><label>Arrived<input type="time" name="in" value="${e.in}" required></label><label>Left<input type="time" name="out" value="${e.out}" required></label><div class="actions"><button class="btn">Save</button></div></form><p class="filter-note">Everyone sees it, and anyone can undo it.</p></div>`,
     'Fix the times',
   );
 }
@@ -390,7 +390,7 @@ function lgCatchHtml() {
       `<button class="lg-addrow" data-action="lg-byhand">${icon('plus')} Add a place with no photo</button>` +
       `<div class="lg-row lg-sticky"><button class="btn" data-action="lg-commit" ${ready ? '' : 'disabled'}>Add ${live.length} ${live.length === 1 ? 'place' : 'places'} to Day ${LG_CATCH_DAY + 1}</button><button class="btn text" data-action="lg-back">Back to photos</button></div>${ready ? '' : '<p class="filter-note">Something above still needs you before this can be added.</p>'}`
     );
-  return `<section class="lg-card"><p class="lg-kicker">${icon('check')} Added</p><h2>Day ${LG_CATCH_DAY + 1} is in the story</h2><p class="muted">Sam, Noor and Jo can see it now and add their own photos. Nothing is shown to viewers until the group says the story is ready.</p><ol class="lg-list">${live.map((g, i) => `<li style="--day:${stColor(LG_CATCH_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(g.stop.name)}</strong><span>about ${g.in} to ${g.out} · ${g.shots.length ? `${g.shots.length} ${g.shots.length === 1 ? 'photo' : 'photos'}` : 'no photo'}</span></div></li>`).join('')}</ol><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="edit">Open the story</button><button class="btn ghost" data-action="lg-again">Start over</button></div></section>`;
+  return `<section class="lg-card"><p class="lg-kicker">${icon('check')} Added</p><h2>Day ${LG_CATCH_DAY + 1} is in the story</h2><p class="muted">Sam, Noor and Jo see it now. Viewers wait until you all say ready.</p><ol class="lg-list">${live.map((g, i) => `<li style="--day:${stColor(LG_CATCH_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(g.stop.name)}</strong><span>about ${g.in} to ${g.out} · ${g.shots.length ? `${g.shots.length} ${g.shots.length === 1 ? 'photo' : 'photos'}` : 'no photo'}</span></div></li>`).join('')}</ol><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="edit">Open the story</button><button class="btn ghost" data-action="lg-again">Start over</button></div></section>`;
 }
 function lgGroupHtml(g, i) {
   if (g.drop)
@@ -445,7 +445,7 @@ function lgEditHtml() {
     status = `<section class="lg-card"><p class="lg-kicker">${icon('info')} Draft</p><h2>Only the four of you can see this</h2><p class="muted">You got home on ${back}. On ${ask}, a week later, everyone is asked one question: is the story ready? Until all four say yes, it stays a draft.</p>${lgControl(`<button class="btn small ghost" data-action="lg-week">Skip to ${ask}</button>`)}</section>`;
   else
     status =
-      `<section class="lg-card"><p class="lg-kicker">${icon('calendar')} ${ask} · a week home</p><h2>Is the story ready for ${esc(viewers)}?</h2><ul class="lg-oks">${people.map((t) => `<li>${stAvatar(t, 'tiny')}<strong>${t.id === LG_ME ? 'You' : esc(t.name)}</strong><span class="${e.oks[t.id] ? 'yes' : ''}">${e.oks[t.id] ? 'Ready' : t.id === LG_ME ? 'Not answered' : 'Has not answered'}</span>${!e.oks[t.id] && t.id !== LG_ME ? `<button class="st-act" data-action="lg-nudge" data-id="${t.id}">Remind</button>` : ''}</li>`).join('')}</ul><div class="lg-row"><button class="btn" data-action="lg-ok">${e.oks[LG_ME] ? 'Take back my yes' : "Yes, it's ready"}</button><span class="muted">${yes} of ${people.length} so far</span></div><p class="filter-note">It needs all four. Nobody is rushed: no answer means it stays a draft, with two gentle reminders and then silence.</p>` +
+      `<section class="lg-card"><p class="lg-kicker">${icon('calendar')} ${ask} · a week home</p><h2>Is the story ready for ${esc(viewers)}?</h2><ul class="lg-oks">${people.map((t) => `<li>${stAvatar(t, 'tiny')}<strong>${t.id === LG_ME ? 'You' : esc(t.name)}</strong><span class="${e.oks[t.id] ? 'yes' : ''}">${e.oks[t.id] ? 'Ready' : t.id === LG_ME ? 'Not answered' : 'Has not answered'}</span>${!e.oks[t.id] && t.id !== LG_ME ? `<button class="st-act" data-action="lg-nudge" data-id="${t.id}">Remind</button>` : ''}</li>`).join('')}</ul><div class="lg-row"><button class="btn" data-action="lg-ok">${e.oks[LG_ME] ? 'Take back my yes' : "Yes, it's ready"}</button><span class="muted">${yes} of ${people.length} so far</span></div><p class="filter-note">Needs all four. No rush: no answer keeps it a draft.</p>` +
       (e.oks.jo
         ? ''
         : lgControl(

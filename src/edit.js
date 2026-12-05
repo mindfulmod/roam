@@ -139,7 +139,7 @@ function edChanges() {
   const st = edSt(),
     list = [...st.changes].reverse();
   showModal(
-    `<div class="modalcontent ed-changes"><h2 id="modal-heading">Changes to the story</h2><p class="lead">Everyone can edit everything, so every change is kept here with a name. Anyone can undo any of them.</p><ul class="lg-changes">${list
+    `<div class="modalcontent ed-changes"><h2 id="modal-heading">Changes to the story</h2><p class="lead">Every change, with who made it. Anyone can undo.</p><ul class="lg-changes">${list
       .map((c) => {
         const k = st.changes.indexOf(c);
         return `<li class="${c.undone ? 'undone' : ''}">${stAvatar({ name: stPerson(c.who).name, color: stPerson(c.who).color }, 'tiny')}<span><strong>${esc(edWho(c.who))}</strong> ${esc(c.text)}<small>${esc(c.when)}${c.undone ? ' · undone' : ''}</small></span>${c.undone ? `<button class="st-act" data-action="ed-redo" data-k="${k}">Redo</button>` : `<button class="st-act" data-action="ed-undo-one" data-k="${k}">Undo</button>`}</li>`;
@@ -323,7 +323,7 @@ function edAddSheet(di) {
       .sort((a, b) => (at ? stKm(at, a) - stKm(at, b) : 0))
       .slice(0, 6);
   showModal(
-    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Add a place to Day ${di + 1}</h2><p class="lead">${esc(d.title)} · nearest to where the day ended.</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="ed-add-pick" data-day="${di}" data-id="${p.id}"><span class="lg-thumb">${photoTag(p.id, '', false)}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')}${at ? ` · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}` : ''}</small></span></button></li>`).join('')}</ul><form class="lg-add ed-form" data-kind="add" data-day="${di}"><label for="ed-newplace">Not listed? Add it yourself</label><div><input id="ed-newplace" name="name" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">It is pinned next to the day's last stop, and you can move it later. Tandem Roads is told, and may add it to the guide.</p></form></div>`,
+    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Add a place to Day ${di + 1}</h2><p class="lead">${esc(d.title)} · nearest to where the day ended.</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="ed-add-pick" data-day="${di}" data-id="${p.id}"><span class="lg-thumb">${photoTag(p.id, '', false)}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')}${at ? ` · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}` : ''}</small></span></button></li>`).join('')}</ul><form class="lg-add ed-form" data-kind="add" data-day="${di}"><label for="ed-newplace">Not listed? Add it yourself</label><div><input id="ed-newplace" name="name" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">Pinned by the day's last stop. Move it any time.</p></form></div>`,
     'Add a place',
   );
 }

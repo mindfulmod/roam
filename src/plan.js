@@ -476,7 +476,7 @@ function plRouteHtml(plan, trip) {
     cities = (r?.cities || []).filter((c) => validCity(c.city));
   const line = cities.length
     ? `<ol class="pl-route">${cities.map((c) => `<li><strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
-    : `<p class="pl-meta">No route yet. It is the group’s: anyone on the trip can start or change it, and the last change stands.</p>`;
+    : `<p class="pl-meta">No route yet. Anyone on the trip can start it.</p>`;
   return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Plan the route on this phone' : 'Start the route'}</button>`}</div></section>`;
 }
 function plPollHtml(plan, it) {
@@ -755,14 +755,6 @@ function plSaveToast(place, undo) {
 }
 
 // ---------------------------------------------------------------- the page
-const plEmpty = {
-  poll: 'For when the group has to choose.',
-  idea: 'Places you would like to go, and who else would.',
-  booking: 'Flights, stays and tickets, with a book-by date and a cost.',
-  todo: 'Things someone has to do before you go.',
-  pack: 'What each of you brings, or one for the group.',
-  note: 'Anything to remember, or to ask the group.',
-};
 function plSectionHtml(plan, kind) {
   const [label, ic] = PL_KINDS[kind],
     of = (k) => plan.items.filter((i) => i.kind === k),
@@ -800,7 +792,7 @@ function plSectionHtml(plan, kind) {
   }
   // Nothing yet: one quiet row in the "Add to the plan" card instead of a card of its own.
   if (!list.length)
-    return `<div class="pl-row" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h3 id="pl-h-${kind}">${icon(ic)} ${label}</h3><p class="pl-meta">${plEmpty[kind]}</p>${plFormHtml(kind, plan)}</div>`;
+    return `<div class="pl-row" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h3 id="pl-h-${kind}">${icon(ic)} ${label}</h3>${plFormHtml(kind, plan)}</div>`;
   return `<section class="pl-sec" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h2 id="pl-h-${kind}">${icon(ic)} ${label}</h2>${kind === 'booking' ? plCostsHtml(plan) : ''}${list.map((it) => draw(plan, it)).join('')}${plFormHtml(kind, plan)}</section>`;
 }
 function plSyncHtml(trip) {

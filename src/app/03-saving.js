@@ -206,5 +206,5 @@ function placeNavPill(jump = false) {
 }
 addEventListener('resize', () => placeNavPill(true));
 function footer() {
-  return `<footer class="footer"><div>Tandem Roads · Made for the journey.<br>Research retrieved ${CHECKED}. Fees and availability can change.</div><div><a href="#/guide">About & sources</a> · <button class="inline-link" data-action="export">Export your trip</button><br>Guide, photos and pins work offline. Street tiles and external links need internet.</div></footer>`;
+  return `<footer class="footer"><div>Tandem Roads · Made for the journey.</div><div><a href="#/guide">About & sources</a> · <button class="inline-link" data-action="export">Export your trip</button></div></footer>`;
 }

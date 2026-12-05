@@ -151,9 +151,9 @@ function renderSignIn(params) {
   const f = acctFlow(),
     next = acctNext(params.get('next') || f?.next);
   $('#app').innerHTML =
-    `<div class="wrap soc-page acct-page"><header class="soc-top"><div><h1>Sign in</h1><p class="muted">Tandem Roads sends a six-digit code to your email. There is no password.</p></div></header>` +
+    `<div class="wrap soc-page acct-page"><header class="soc-top"><div><h1>Sign in</h1><p class="muted">We email you a code. No password.</p></div></header>` +
     (f && !f.invite ? acctCodeBox(f) : acctEmailBox('signin', next)) +
-    `<p class="soc-fine">New here? Tandem Roads is invite-only for now. Ask a friend who uses it to send you an invite link.</p></div>`;
+    `<p class="soc-fine">New here? Ask a friend for an invite link.</p></div>`;
   $('#acct-email')?.focus();
 }
 const acctEmailBox = (kind, next) =>
@@ -321,7 +321,7 @@ function renderJoin(code, params) {
     now = new Date().getFullYear(),
     years = Array.from({ length: 101 }, (_, i) => now - i);
   $('#app').innerHTML =
-    `<div class="wrap soc-page acct-page acct-join"><header class="soc-top"><div><p class="acct-kicker">${icon('friends')} ${from ? `${esc(from)} invited you` : 'A friend invited you'}</p><h1>Join Tandem Roads</h1><p class="muted">Where friends plan trips together and share them afterwards. Only people you know can see you.</p></div></header>` +
+    `<div class="wrap soc-page acct-page acct-join"><header class="soc-top"><div><p class="acct-kicker">${icon('friends')} ${from ? `${esc(from)} invited you` : 'A friend invited you'}</p><h1>Join Tandem Roads</h1><p class="muted">Plan trips with friends. Only people you know see you.</p></div></header>` +
     (f?.invite === code
       ? acctCodeBox(f)
       : `<form class="soc-set acct-form" data-acct-form="email" data-kind="join" data-code="${esc(code)}" data-next="feed" novalidate><div class="field"><label for="acct-name">Your name</label><input id="acct-name" maxlength="40" autocomplete="name" required></div><fieldset class="field acct-born"><legend>When were you born?</legend><select id="acct-born-m" aria-label="Month"><option value="">Month</option>${SOC_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select><select id="acct-born-y" aria-label="Year"><option value="">Year</option>${years.map((y) => `<option>${y}</option>`).join('')}</select><small>Only to check you are 16 or over. It is not kept.</small></fieldset><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required><small>We email you a six-digit code. No password. Friends never see your email.</small></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`) +
@@ -383,7 +383,7 @@ function acctFeed() {
     const needs = acctNeeds(),
       friends = a.people.filter((p) => p.relation === 'friend');
     return (
-      `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1><p class="muted">What needs you, then your friends’ travels, newest first.</p></div></header>` +
+      `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div></header>` +
       acctLeavingNote(a) +
       // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
       `<section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
@@ -514,11 +514,11 @@ function acctAccount() {
       used = a.invites.filter((i) => i.used_at).slice(0, 5),
       nameOf = (id) => acctPerson(id)?.name;
     return (
-      `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1><p class="muted">Your profile, your friends, and your data.</p></div></header>` +
+      `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div></header>` +
       acctLeavingNote(a) +
-      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>Never shown to friends</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>On this device. Your saved places and trip stay here.</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div></section>` +
-      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">Friends see this, and so do people you share a trip with. Nobody else can.</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style, up to four, separated by commas</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>Only you see this.</small></div></div><div class="soc-row"><span><strong>On the road since</strong><small>The month you joined</small></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
-      `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">People join with an invite link from a friend. There is no search and no suggested strangers.</p>${
+      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>Never shown to friends</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Your saved places stay here.</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div></section>` +
+      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">Only friends and trip mates see this.</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style, up to four, separated by commas</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>Only you see this.</small></div></div><div class="soc-row"><span><strong>On the road since</strong><small>The month you joined</small></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
+      `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">Invite links only. No search, no strangers.</p>${
         acctNeeds().length
           ? `<div class="soc-needlist">${acctNeeds().map(acctNeedHtml).join('')}</div>`
           : ''

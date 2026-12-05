@@ -338,7 +338,7 @@ async function tgPeople() {
       friends.length
         ? `<ul class="tg-who">${friends.map((p) => `<li>${acctAvatar(p)}<span><strong>${esc(p.name)}</strong></span><button class="btn small ghost" data-action="tg-invite" data-id="${p.id}">Invite</button></li>`).join('')}</ul>`
         : `<p class="muted">${a?.people?.some((p) => p.relation === 'friend') ? 'All your friends are on this trip already.' : 'No friends to invite yet.'}</p>`
-    }<button class="lg-try vw-door tg-newlink" data-action="acct-invite" data-trip="${trip}">${icon('link')}<span><strong>Invite someone new</strong><small>A link for a friend who is not on Tandem Roads yet. Joining makes you friends and asks them onto this trip.</small></span>${icon('arrow')}</button><p class="filter-note">Everyone on the trip says yes before someone new joins. Only the travellers see the log.</p>` +
+    }<button class="lg-try vw-door tg-newlink" data-action="acct-invite" data-trip="${trip}">${icon('link')}<span><strong>Invite someone new</strong><small>A link for a friend who is not on Tandem Roads yet. Joining makes you friends and asks them onto this trip.</small></span>${icon('arrow')}</button><p class="filter-note">Everyone says yes before someone joins.</p>` +
     `<button class="lg-try vw-door" data-action="vw-share" data-trip="${trip}">${icon('eye')}<span><strong>Who else can see the story</strong><small>Friends who did not travel, once every one of you says yes.</small></span>${icon('arrow')}</button>` +
     `<div class="actions"><button class="btn" data-action="close-modal">Done</button><button class="btn text tl-remove" data-action="tg-leave">Leave this trip</button></div>`;
   $('.modal-backdrop .modalcontent').innerHTML =
@@ -367,7 +367,7 @@ async function tgStart() {
     title = S.trip.length ? listNames(S.trip.map((id) => C[id].name)).slice(0, 80) : 'Our trip',
     here = tpBringable(starts, ends).length;
   $('.modal-backdrop .modalcontent').innerHTML =
-    `<h2 id="modal-heading">Log a trip with friends</h2><p class="lead">Everyone you add logs the same trip from their own phone, with or without signal. Only the travellers see it.</p>` +
+    `<h2 id="modal-heading">Log a trip with friends</h2><p class="lead">Everyone logs from their own phone. Only you travellers see it.</p>` +
     `<form class="tg-start acct-form"><div class="field"><label for="tg-title">Trip name</label><input id="tg-title" name="title" maxlength="80" required value="${esc(title)}" autocomplete="off"></div><div class="tg-dates"><div class="field"><label for="tg-from">From</label><input id="tg-from" type="date" name="starts" value="${starts}"></div><div class="field"><label for="tg-to">To</label><input id="tg-to" type="date" name="ends" value="${ends}"></div></div>` +
     `<fieldset class="field tg-friends"><legend>Who’s coming</legend>${
       friends.length
@@ -544,7 +544,7 @@ function renderTripStory(trip) {
         const t = tpSharedById(trip);
         tpRemember(t, 'story');
         $('#app').innerHTML =
-          `<div class="wrap">${tpBarHtml(t, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. The story builds itself from the whole group’s log.</p><a class="btn" href="#/log?trip=${trip}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+          `<div class="wrap">${tpBarHtml(t, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="#/log?trip=${trip}">Log the trip</a></section>${tpExampleHtml()}</div>`;
       },
       () => location.hash === at && ($('#app').innerHTML = loadFailed()),
     );

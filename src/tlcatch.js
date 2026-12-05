@@ -52,12 +52,12 @@ const tlcRoom = (g) => TLP_MAX - (tlcJoined(g)?.photos.length || 0);
 const tlcReady = (g) => g.drop || ((tlcJoined(g) || g.stop) && g.shots.length <= tlcRoom(g));
 
 function tlCatchDoor() {
-  return `<button class="lg-addrow tl-catchdoor" data-action="tl-c-start">${icon('camera')} Catch up from photos</button><p class="filter-note tl-catchnote">Missed a place, or logging after the trip? Pick the best photos and they fall into places by the time they were taken.</p>`;
+  return `<button class="lg-addrow tl-catchdoor" data-action="tl-c-start">${icon('camera')} Catch up from photos</button><p class="filter-note tl-catchnote">Pick your best photos. They find their places by time.</p>`;
 }
 function tlCatchHtml() {
   const c = TL.catch;
   if (c.step === 1)
-    return `<section class="lg-card"><p class="lg-kicker">${icon('camera')} Catch up from photos</p><h2>Pick the photos worth keeping</h2><p class="muted">From one day or several. Highlights only: a stop holds five. Only the time each photo was taken is read, and each is made small on this phone, which drops its location. Photos you do not pick never leave the phone.</p><label class="btn lg-big tl-catchpick">${icon('camera')} Choose photos<input type="file" accept="image/*" multiple></label><div class="lg-row tl-alt"><button class="btn text" data-action="tl-c-cancel">Cancel</button></div></section>`;
+    return `<section class="lg-card"><p class="lg-kicker">${icon('camera')} Catch up from photos</p><h2>Pick the photos worth keeping</h2><p class="muted">Up to five a stop. Photos you skip never leave your phone.</p><label class="btn lg-big tl-catchpick">${icon('camera')} Choose photos<input type="file" accept="image/*" multiple></label><div class="lg-row tl-alt"><button class="btn text" data-action="tl-c-cancel">Cancel</button></div></section>`;
   const live = c.groups.filter((g) => !g.drop),
     ready = live.length && c.groups.every(tlcReady),
     added = live.filter((g) => !tlcJoined(g)).length,

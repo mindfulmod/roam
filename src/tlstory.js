@@ -87,7 +87,7 @@ function renderMyStory(arg = '') {
     if (trip.run) return location.replace(trip.story);
     tpRemember(trip, 'story');
     $('#app').innerHTML =
-      `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" when you arrive somewhere, or catch up from photos afterwards. Your story builds itself from that.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+      `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
     return;
   }
   $('#app').innerHTML = loadingPage();
