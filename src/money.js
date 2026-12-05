@@ -7,7 +7,7 @@
 //
 // Data: data/money.json per country (tip [0-3, chip], one money note, sources), attached to each
 // city's details as c.money by build.mjs. Daily costs are the city's own dailyBudget and
-// cashPerDay; exchange rates are COSTS.fx (data/costs.json), dated in costs.retrieved.
+// cashPerDay; exchange rates are COSTS.fx (costs.json, refreshed weekly from data/fx.json), dated by fxAsOf().
 // Spending is kept on this phone only (localStorage "tr-spend-v1"), never sent anywhere.
 
 // The general tips, from the Government of Canada's "Travelling and money" page:
@@ -106,9 +106,11 @@ function cityMoney(c) {
         `<span class="mn-chip">${icon('bag')}<small>Cash a day</small><b>${esc(mnRange(c.cashPerDay, cur))}</b></span>`,
     ].filter(Boolean);
   const steps = mnSame(cur) ? [] : mnSteps(cur);
+  // Small print for how fresh the conversion is, only when there is one.
+  const asOf = home ? `<small class="mn-asof">${esc(fxAsOf(cur, budgetCurrency()))}</small>` : '';
   const check = steps.length
-    ? `<div class="mn-check"><h4>${icon('sign')}Price check</h4><ul>${steps.map((n) => `<li><b>${esc(mnFmt(n, cur))}</b><span>≈ ${esc(mnHome(toUSD(n, cur)))}</span></li>`).join('')}</ul></div>`
-    : '';
+    ? `<div class="mn-check"><h4>${icon('sign')}Price check</h4><ul>${steps.map((n) => `<li><b>${esc(mnFmt(n, cur))}</b><span>≈ ${esc(mnHome(toUSD(n, cur)))}</span></li>`).join('')}</ul>${asOf}</div>`
+    : asOf;
   const tips = [
     m.note && `<li class="mn-local">${icon('pin')}<span>${esc(m.note)}</span></li>`,
     ...MN_TIPS.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`),
@@ -119,13 +121,21 @@ function cityMoney(c) {
       title: 'Government of Canada: Travelling and money',
       url: 'https://travel.gc.ca/en/travelling/money',
     },
+    ...(home ? MN_FX_SRC : []),
   ];
-  return `<section class="moneycard" id="city-money" aria-labelledby="mn-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('wallet')}</span><div><h3 id="mn-h-${c.id}">Money</h3><p class="mn-cur">${esc(mnCurName(cur))}</p></div></header><div class="mn-day"><small>A day, each</small><b>${esc(mnRange(c.dailyBudget, cur))}</b>${home ? `<span class="mn-home">${esc(home)}</span>` : ''}<span class="mn-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, getting around, sights</span></span></div>${chips.length ? `<div class="mn-chips">${chips.join('')}</div>` : ''}${check}<details class="soft-fold mn-more"><summary>Money tips</summary><ul class="mn-tips">${tips.join('')}</ul><p class="mn-fine">${esc(c.budgetNote || 'Hotels, flights, shopping and big tours are extra.')} Rough ranges, not quotes. Rates from ${esc(mnMonth(COSTS.retrieved))}.</p><p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p></details></section>`;
+  return `<section class="moneycard" id="city-money" aria-labelledby="mn-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('wallet')}</span><div><h3 id="mn-h-${c.id}">Money</h3><p class="mn-cur">${esc(mnCurName(cur))}</p></div></header><div class="mn-day"><small>A day, each</small><b>${esc(mnRange(c.dailyBudget, cur))}</b>${home ? `<span class="mn-home">${esc(home)}</span>` : ''}<span class="mn-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, getting around, sights</span></span></div>${chips.length ? `<div class="mn-chips">${chips.join('')}</div>` : ''}${check}<details class="soft-fold mn-more"><summary>Money tips</summary><ul class="mn-tips">${tips.join('')}</ul><p class="mn-fine">${esc(c.budgetNote || 'Hotels, flights, shopping and big tours are extra.')} Rough ranges, not quotes.</p><p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p></details></section>`;
 }
-const mnMonth = (iso) => {
-  const d = new Date(String(iso) + 'T12:00:00Z');
-  return isNaN(d) ? 'recently' : `${MONTHS_LONG[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-};
+// Credit for the rates (the Bank of Canada asks to be named; ours are converted through US dollars).
+const MN_FX_SRC = [
+  {
+    title: 'Exchange rates: Bank of Canada',
+    url: 'https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/',
+  },
+  {
+    title: 'European Central Bank',
+    url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+  },
+];
 
 // ---- Spending on the trip ----------------------------------------------------------------
 const MN_KEY = 'tr-spend-v1';

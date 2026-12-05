@@ -414,3 +414,10 @@
   color: var(--k-b5532c-t);
   font-weight: 650;
 }
+/* "Rates as of 4 Dec 2026": small and quiet, under the price check. */
+.mn-asof {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}

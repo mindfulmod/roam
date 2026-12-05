@@ -48,6 +48,17 @@ function toUSD(n, cur) {
 function fromUSD(usd, cur = budgetCurrency()) {
   return usd / (COSTS.fx[cur] || 1);
 }
+// How fresh the rate between two currencies is, for a line of small print. Rates refresh weekly
+// (COSTS.fxAsOf, from data/fx.json); a currency no source covers keeps its fixed rate from
+// costs.json (COSTS.retrieved), and then the older month is the honest date.
+function fxAsOf(...curs) {
+  const fresh = COSTS.fxAsOf && curs.every((c) => c === 'USD' || COSTS.fxFrom?.[c]);
+  const d = new Date(String(fresh ? COSTS.fxAsOf : COSTS.retrieved) + 'T12:00:00Z');
+  if (isNaN(d)) return 'Rates are rough';
+  return fresh
+    ? `Rates as of ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+    : `Rate from ${MONTHS_LONG[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
 function niceRound(x) {
   const a = Math.abs(x);
   const step = a < 100 ? 5 : a < 1000 ? 10 : a < 10000 ? 50 : 10 ** (Math.floor(Math.log10(a)) - 2);
@@ -617,7 +628,7 @@ function showBudgetMath(id) {
 }
 function showBudgetMethod() {
   showModal(
-    `<div class="modalcontent budget-math"><span class="eyebrow">How we estimate</span><h2>Good enough to dream with.</h2><p>These are rough planning numbers, not prices you can book. They’re here to tell you what’s realistic, like whether flights alone will eat a $1,000 budget.</p><ul class="method-list"><li><strong>Flights</strong> come from the distance between your city and the destination, matched to typical round-trip economy fares. Places with small airports add a connecting flight. Trips under about ${COSTS.groundKm} km assume a train or bus.</li><li><strong>Hotels</strong> are typical nightly prices for a double room, from a good guesthouse (thrifty) to a comfortable mid-range hotel. Two travellers share a room.</li><li><strong>Daily spending</strong> covers food, local transport and ordinary sightseeing, from each city guide.</li><li><strong>National park towns</strong> add a rental car.</li><li><strong>Ready-made trips</strong> fly into the first city and home from it, with a short hop between cities.</li><li><strong>Seasons</strong> change the price when you pick a month or set trip dates. Each city has its own calendar of low, shoulder, high and peak months, from tourism-board calendars, school holidays and festivals. Hotels in peak season cost about ${Math.round((COSTS.seasonHotel.P / COSTS.seasonHotel.L - 1) * 100)}% more than in low season. Fares follow the summer and December holidays where you live. With no month picked, you see the year-round average.</li><li><strong>Exchange rates</strong> are fixed approximations, last set ${esc(COSTS.retrieved)}.</li></ul><p class="muted">Rounded editorial estimates informed by typical prices published on these sites. Check live prices before you book.</p><ul class="method-sources">${COSTS.sources.map((s) => `<li>${external(s.url, s.name + ' ↗')}</li>`).join('')}</ul></div>`,
+    `<div class="modalcontent budget-math"><span class="eyebrow">How we estimate</span><h2>Good enough to dream with.</h2><p>These are rough planning numbers, not prices you can book. They’re here to tell you what’s realistic, like whether flights alone will eat a $1,000 budget.</p><ul class="method-list"><li><strong>Flights</strong> come from the distance between your city and the destination, matched to typical round-trip economy fares. Places with small airports add a connecting flight. Trips under about ${COSTS.groundKm} km assume a train or bus.</li><li><strong>Hotels</strong> are typical nightly prices for a double room, from a good guesthouse (thrifty) to a comfortable mid-range hotel. Two travellers share a room.</li><li><strong>Daily spending</strong> covers food, local transport and ordinary sightseeing, from each city guide.</li><li><strong>National park towns</strong> add a rental car.</li><li><strong>Ready-made trips</strong> fly into the first city and home from it, with a short hop between cities.</li><li><strong>Seasons</strong> change the price when you pick a month or set trip dates. Each city has its own calendar of low, shoulder, high and peak months, from tourism-board calendars, school holidays and festivals. Hotels in peak season cost about ${Math.round((COSTS.seasonHotel.P / COSTS.seasonHotel.L - 1) * 100)}% more than in low season. Fares follow the summer and December holidays where you live. With no month picked, you see the year-round average.</li><li><strong>Exchange rates</strong> refresh each week from the Bank of Canada and the European Central Bank (a few currencies from fixed pegs or an open community feed). ${esc(fxAsOf(budgetCurrency()))}.</li></ul><p class="muted">Rounded editorial estimates informed by typical prices published on these sites. Check live prices before you book.</p><ul class="method-sources">${COSTS.sources.map((s) => `<li>${external(s.url, s.name + ' ↗')}</li>`).join('')}</ul></div>`,
     'How we estimate',
   );
 }
