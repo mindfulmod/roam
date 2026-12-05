@@ -444,15 +444,15 @@
     },
     {
       "id": "cape-coast-cc-redred",
-      "name": "Red-red",
+      "name": "Kotokuraba Market",
       "kind": "eat",
-      "lat": 5.1055,
-      "lon": -1.2465,
-      "wiki": "Red red",
-      "summary": "Bean stew in red palm oil with fried plantain.",
-      "expect": "Everywhere.",
-      "tip": "Great vegetarian option.",
-      "area": "Town",
+      "lat": 5.1065,
+      "lon": -1.247,
+      "wiki": "Cape Coast",
+      "summary": "Cape Coast's main market, rebuilt in 2017, where chop bars serve red-red with fried plantain.",
+      "expect": "Busy and hot by midday; best for a cheap local lunch.",
+      "tip": "Ask a stall for red-red with ripe plantain and gari on top.",
+      "area": "Kotokuraba",
       "duration": 1,
       "price": [
         2,
@@ -463,31 +463,28 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Red-red%2C%20Cape%20Coast",
-        "https://www.google.com/maps/search/?api=1&query=Red-red%2C%20Cape%20Coast"
+        "https://www.tripadvisor.com/Search?q=Kotokuraba%20Market%2C%20Cape%20Coast",
+        "https://www.google.com/maps/search/?api=1&query=Kotokuraba%20Market%2C%20Cape%20Coast"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Red-red%2C%20Cape%20Coast"
+        "url": "https://www.tripadvisor.com/Search?q=Kotokuraba%20Market%2C%20Cape%20Coast"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Bean stew in red palm oil with fried plantain.",
-        "Ghanaian comfort."
+        "Cape Coast's main market, rebuilt in 2017, where chop bars serve red-red with fried plantain."
       ],
       "visitFlow": [
-        "Chop bar.",
-        "Red-red."
+        "Ask a stall for red-red with ripe plantain and gari on top."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Everywhere.",
-        "Great vegetarian option."
+        "Busy and hot by midday; best for a cheap local lunch."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "market",
       "cuisine": "Ghanaian",
       "mustOrder": [
         "Red-red"
@@ -497,7 +494,8 @@
         "vegetarian": "yes",
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+      },
+      "noReadership": true
     },
     {
       "id": "cape-coast-cc-jollof",

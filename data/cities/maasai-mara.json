@@ -311,15 +311,15 @@
     },
     {
       "id": "maasai-mara-mar-camp",
-      "name": "Camp dining",
+      "name": "Governors' Camp",
       "kind": "eat",
-      "lat": -1.41,
-      "lon": 35,
-      "wiki": "Tented camp",
-      "summary": "Full-board meals in tented camps.",
-      "expect": "Included.",
-      "tip": "Request a bush dinner.",
-      "area": "Camps",
+      "lat": -1.286,
+      "lon": 35.031,
+      "wiki": "Maasai Mara",
+      "summary": "The Mara's classic tented camp on the Mara River, with full-board meals and bush breakfasts.",
+      "expect": "Meals are for guests; dinner is often by lantern.",
+      "tip": "Ask for a bush breakfast on the morning game drive.",
+      "area": "Mara River",
       "duration": 2,
       "price": [
         0,
@@ -330,41 +330,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Camp%20dining%2C%20Maasai%20Mara",
-        "https://www.google.com/maps/search/?api=1&query=Camp%20dining%2C%20Maasai%20Mara"
+        "https://www.tripadvisor.com/Search?q=Governors%27%20Camp%2C%20Maasai%20Mara",
+        "https://www.google.com/maps/search/?api=1&query=Governors%27%20Camp%2C%20Maasai%20Mara"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Camp%20dining%2C%20Maasai%20Mara"
+        "url": "https://www.tripadvisor.com/Search?q=Governors%27%20Camp%2C%20Maasai%20Mara"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Full-board meals in tented camps.",
-        "Dine under stars."
+        "The Mara's classic tented camp on the Mara River, with full-board meals and bush breakfasts."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Ask for a bush breakfast on the morning game drive."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Included.",
-        "Request a bush dinner."
+        "Meals are for guests; dinner is often by lantern."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "International",
       "mustOrder": [
         "Bush dinner"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "maasai-mara-mar-nyama",

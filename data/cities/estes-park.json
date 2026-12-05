@@ -487,15 +487,15 @@
     },
     {
       "id": "estes-park-est-brew",
-      "name": "Estes Park craft beer",
+      "name": "Estes Park Brewery",
       "kind": "eat",
-      "lat": 40.378,
-      "lon": -105.517,
-      "wiki": "Beer in Colorado",
-      "summary": "Brewpubs pouring Colorado ales after a hike.",
-      "expect": "Afternoons.",
-      "tip": "Sit by the river.",
-      "area": "Downtown",
+      "lat": 40.3735,
+      "lon": -105.525,
+      "wiki": "Estes Park, Colorado",
+      "summary": "The town's oldest brewery, pouring its own ales with pub food and pool tables since 1993.",
+      "expect": "Casual and busy after hikes in summer.",
+      "tip": "Try a flight, and the bison bratwurst if you are hungry.",
+      "area": "Elkhorn Avenue area",
       "duration": 1,
       "price": [
         8,
@@ -506,41 +506,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Estes%20Park%20craft%20beer%2C%20Rocky%20Mountain%20(Estes%20Park)",
-        "https://www.google.com/maps/search/?api=1&query=Estes%20Park%20craft%20beer%2C%20Rocky%20Mountain%20(Estes%20Park)"
+        "https://www.tripadvisor.com/Search?q=Estes%20Park%20Brewery%2C%20Rocky%20Mountain%20%28Estes%20Park%29",
+        "https://www.google.com/maps/search/?api=1&query=Estes%20Park%20Brewery%2C%20Rocky%20Mountain%20%28Estes%20Park%29"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Estes%20Park%20craft%20beer%2C%20Rocky%20Mountain%20(Estes%20Park)"
+        "url": "https://www.tripadvisor.com/Search?q=Estes%20Park%20Brewery%2C%20Rocky%20Mountain%20%28Estes%20Park%29"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Brewpubs pouring Colorado ales after a hike.",
-        "Après-hike."
+        "The town's oldest brewery, pouring its own ales with pub food and pool tables since 1993."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Try a flight, and the bison bratwurst if you are hungry."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Afternoons.",
-        "Sit by the river."
+        "Casual and busy after hikes in summer."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Drinks",
       "mustOrder": [
         "Craft ale"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21",

@@ -495,14 +495,14 @@
     },
     {
       "id": "okavango-oka-cafe",
-      "name": "Maun cafés",
+      "name": "Dusty Donkey Café",
       "kind": "eat",
-      "lat": -19.985,
-      "lon": 23.42,
+      "lat": -19.989,
+      "lon": 23.4245,
       "wiki": "Maun",
-      "summary": "Cafés by the airport for brunch.",
-      "expect": "Daytime.",
-      "tip": "Eat before your flight.",
+      "summary": "A garden café in Maun with good coffee, cakes and brunch before or after a Delta flight.",
+      "expect": "Daytime only; closed some days, so check before you go.",
+      "tip": "Order the brunch and a cake for the road.",
       "area": "Maun",
       "duration": 1,
       "price": [
@@ -514,41 +514,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Maun%20caf%C3%A9s%2C%20Maun%20and%20the%20Okavango%20Delta",
-        "https://www.google.com/maps/search/?api=1&query=Maun%20caf%C3%A9s%2C%20Maun%20and%20the%20Okavango%20Delta"
+        "https://www.tripadvisor.com/Search?q=Dusty%20Donkey%20Caf%C3%A9%2C%20Maun%20and%20the%20Okavango%20Delta",
+        "https://www.google.com/maps/search/?api=1&query=Dusty%20Donkey%20Caf%C3%A9%2C%20Maun%20and%20the%20Okavango%20Delta"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Maun%20caf%C3%A9s%2C%20Maun%20and%20the%20Okavango%20Delta"
+        "url": "https://www.tripadvisor.com/Search?q=Dusty%20Donkey%20Caf%C3%A9%2C%20Maun%20and%20the%20Okavango%20Delta"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Cafés by the airport for brunch.",
-        "Handy stop."
+        "A garden café in Maun with good coffee, cakes and brunch before or after a Delta flight."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order the brunch and a cake for the road."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Daytime.",
-        "Eat before your flight."
+        "Daytime only; closed some days, so check before you go."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "International",
       "mustOrder": [
         "Breakfast"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21"

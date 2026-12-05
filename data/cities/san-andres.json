@@ -160,15 +160,15 @@
     },
     {
       "id": "san-andres-sad-golf",
-      "name": "Golf cart round-island drive",
+      "name": "Hoyo Soplador",
       "kind": "see",
-      "lat": 12.53,
-      "lon": -81.72,
-      "wiki": "San Andrés",
-      "summary": "30 km loop by golf cart past beaches and blowholes.",
-      "expect": "Rental per day.",
-      "tip": "Stop at the Hoyo Soplador blowhole.",
-      "area": "Ring road",
+      "lat": 12.4855,
+      "lon": -81.731,
+      "wiki": "San Andrés (island)",
+      "summary": "A blowhole on the island's south tip that shoots seawater into the air through the coral rock, the classic stop on the round-island drive.",
+      "expect": "Best at high tide with wind; stalls and bars around it.",
+      "tip": "Hire a golf cart and drive the 30 km ring road, stopping here and at West View.",
+      "area": "South End",
       "duration": 5,
       "price": [
         150000,
@@ -179,11 +179,11 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Golf%20cart%20round-island%20drive%2C%20San%20Andr%C3%A9s",
-        "https://www.google.com/maps/search/?api=1&query=Golf%20cart%20round-island%20drive%2C%20San%20Andr%C3%A9s"
+        "https://www.tripadvisor.com/Search?q=Hoyo%20Soplador%2C%20San%20Andr%C3%A9s",
+        "https://www.google.com/maps/search/?api=1&query=Hoyo%20Soplador%2C%20San%20Andr%C3%A9s"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Golf%20cart%20round-island%20drive%2C%20San%20Andr%C3%A9s"
+        "url": "https://www.tripadvisor.com/Search?q=Hoyo%20Soplador%2C%20San%20Andr%C3%A9s"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
@@ -191,19 +191,17 @@
         "Nature"
       ],
       "whyVisit": [
-        "30 km loop by golf cart past beaches and blowholes.",
-        "Island freedom."
+        "A blowhole on the island's south tip that shoots seawater into the air through the coral rock, the classic stop on the round-island drive."
       ],
       "visitFlow": [
-        "Blowhole.",
-        "West View."
+        "Hire a golf cart and drive the 30 km ring road, stopping here and at West View."
       ],
       "bestFor": "Visitors interested in active exploration and landscapes and wildlife",
       "tradeoffs": [
-        "Rental per day.",
-        "Stop at the Hoyo Soplador blowhole."
+        "Best at high tide with wind; stalls and bars around it."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "noReadership": true
     },
     {
       "id": "san-andres-sad-westview",
@@ -531,15 +529,15 @@
     },
     {
       "id": "san-andres-sad-crab",
-      "name": "Crab back",
+      "name": "La Regatta",
       "kind": "eat",
-      "lat": 12.56,
-      "lon": -81.71,
-      "wiki": "San Andrés",
-      "summary": "Spiced crab meat baked in its shell.",
-      "expect": "Dinner.",
-      "tip": "Ask a local kitchen.",
-      "area": "San Luis",
+      "lat": 12.5845,
+      "lon": -81.695,
+      "wiki": "San Andrés (island)",
+      "summary": "A seafood restaurant on a pier over the sea, known for crab back and island seafood.",
+      "expect": "Mid-range to pricey; book for dinner.",
+      "tip": "Order the crab back and sit by the water.",
+      "area": "North End",
       "duration": 1,
       "price": [
         30000,
@@ -550,41 +548,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Crab%20back%2C%20San%20Andr%C3%A9s",
-        "https://www.google.com/maps/search/?api=1&query=Crab%20back%2C%20San%20Andr%C3%A9s"
+        "https://www.tripadvisor.com/Search?q=La%20Regatta%2C%20San%20Andr%C3%A9s",
+        "https://www.google.com/maps/search/?api=1&query=La%20Regatta%2C%20San%20Andr%C3%A9s"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Crab%20back%2C%20San%20Andr%C3%A9s"
+        "url": "https://www.tripadvisor.com/Search?q=La%20Regatta%2C%20San%20Andr%C3%A9s"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Spiced crab meat baked in its shell.",
-        "Raizal dish."
+        "A seafood restaurant on a pier over the sea, known for crab back and island seafood."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order the crab back and sit by the water."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Dinner.",
-        "Ask a local kitchen."
+        "Mid-range to pricey; book for dinner."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Raizal",
       "mustOrder": [
         "Crab back"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-28",

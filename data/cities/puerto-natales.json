@@ -389,15 +389,15 @@
     },
     {
       "id": "puerto-natales-pnt-lamb",
-      "name": "Magallanes lamb",
+      "name": "Asador Patagónico",
       "kind": "eat",
-      "lat": -51.72,
-      "lon": -72.49,
-      "wiki": "Lamb",
-      "summary": "Lamb roasted for hours.",
-      "expect": "Restaurants.",
-      "tip": "Book after a long hike.",
-      "area": "Town",
+      "lat": -51.729,
+      "lon": -72.507,
+      "wiki": "Puerto Natales",
+      "summary": "A grill on the main square roasting Magallanes lamb on the open fire for hours.",
+      "expect": "Busy at dinner; portions are large.",
+      "tip": "Order the cordero al palo and share it.",
+      "area": "Plaza de Armas",
       "duration": 2,
       "price": [
         20000,
@@ -408,41 +408,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Magallanes%20lamb%2C%20Puerto%20Natales",
-        "https://www.google.com/maps/search/?api=1&query=Magallanes%20lamb%2C%20Puerto%20Natales"
+        "https://www.tripadvisor.com/Search?q=Asador%20Patag%C3%B3nico%2C%20Puerto%20Natales%20%C2%B7%20Torres%20del%20Paine",
+        "https://www.google.com/maps/search/?api=1&query=Asador%20Patag%C3%B3nico%2C%20Puerto%20Natales%20%C2%B7%20Torres%20del%20Paine"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Magallanes%20lamb%2C%20Puerto%20Natales"
+        "url": "https://www.tripadvisor.com/Search?q=Asador%20Patag%C3%B3nico%2C%20Puerto%20Natales%20%C2%B7%20Torres%20del%20Paine"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Lamb roasted for hours.",
-        "Patagonian feast."
+        "A grill on the main square roasting Magallanes lamb on the open fire for hours."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order the cordero al palo and share it."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Restaurants.",
-        "Book after a long hike."
+        "Busy at dinner; portions are large."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Chilean",
       "mustOrder": [
         "Cordero"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "no",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "puerto-natales-pnt-crab",

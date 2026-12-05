@@ -657,15 +657,15 @@
     },
     {
       "id": "geneva-gva-chocolate",
-      "name": "Chocolatiers",
+      "name": "Du Rhône Chocolatier",
       "kind": "eat",
-      "lat": 46.203,
-      "lon": 6.146,
+      "lat": 46.2037,
+      "lon": 6.1462,
       "wiki": "Swiss chocolate",
-      "summary": "Historic chocolate shops and pavés de Genève.",
-      "expect": "Shops close early on Saturday.",
-      "tip": "Try pavés de Genève.",
-      "area": "Old town",
+      "summary": "A Geneva chocolate house since 1875, known for its pavés and hot chocolate.",
+      "expect": "Small shop and tea room; busy at weekends.",
+      "tip": "Buy a box of pavés de Genève and sit down for a hot chocolate.",
+      "area": "Rue de la Confédération",
       "duration": 0.5,
       "price": [
         5,
@@ -676,41 +676,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Chocolatiers%2C%20Geneva",
-        "https://www.google.com/maps/search/?api=1&query=Chocolatiers%2C%20Geneva"
+        "https://www.tripadvisor.com/Search?q=Du%20Rh%C3%B4ne%20Chocolatier%2C%20Geneva",
+        "https://www.google.com/maps/search/?api=1&query=Du%20Rh%C3%B4ne%20Chocolatier%2C%20Geneva"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Chocolatiers%2C%20Geneva"
+        "url": "https://www.tripadvisor.com/Search?q=Du%20Rh%C3%B4ne%20Chocolatier%2C%20Geneva"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Historic chocolate shops and pavés de Genève.",
-        "Sweet Geneva."
+        "A Geneva chocolate house since 1875, known for its pavés and hot chocolate."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Buy a box of pavés de Genève and sit down for a hot chocolate."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Shops close early on Saturday.",
-        "Try pavés de Genève."
+        "Small shop and tea room; busy at weekends."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Swiss",
       "mustOrder": [
         "Pavés"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21",

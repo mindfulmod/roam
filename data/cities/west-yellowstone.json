@@ -452,15 +452,15 @@
     },
     {
       "id": "west-yellowstone-yel-huckleberry",
-      "name": "Huckleberry treats",
+      "name": "Eagle's Store",
       "kind": "eat",
-      "lat": 44.661,
-      "lon": -111.105,
-      "wiki": "Huckleberry",
-      "summary": "Huckleberry ice cream, pie and lemonade.",
-      "expect": "Summer.",
-      "tip": "Try the milkshake.",
-      "area": "West Yellowstone",
+      "lat": 44.662,
+      "lon": -111.104,
+      "wiki": "Eagle's Store",
+      "summary": "A 1927 log trading post with an old soda fountain serving huckleberry shakes and ice cream.",
+      "expect": "Busy in summer; part store, part soda fountain.",
+      "tip": "Order a huckleberry milkshake at the counter.",
+      "area": "Canyon Street",
       "duration": 0.5,
       "price": [
         5,
@@ -471,41 +471,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Huckleberry%20treats%2C%20Yellowstone%20(West%20Yellowstone)",
-        "https://www.google.com/maps/search/?api=1&query=Huckleberry%20treats%2C%20Yellowstone%20(West%20Yellowstone)"
+        "https://www.tripadvisor.com/Search?q=Eagle%27s%20Store%2C%20Yellowstone%20%28West%20Yellowstone%29",
+        "https://www.google.com/maps/search/?api=1&query=Eagle%27s%20Store%2C%20Yellowstone%20%28West%20Yellowstone%29"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Huckleberry%20treats%2C%20Yellowstone%20(West%20Yellowstone)"
+        "url": "https://www.tripadvisor.com/Search?q=Eagle%27s%20Store%2C%20Yellowstone%20%28West%20Yellowstone%29"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Huckleberry ice cream, pie and lemonade.",
-        "Mountain berry."
+        "A 1927 log trading post with an old soda fountain serving huckleberry shakes and ice cream."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order a huckleberry milkshake at the counter."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Summer.",
-        "Try the milkshake."
+        "Busy in summer; part store, part soda fountain."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Dessert",
       "mustOrder": [
         "Huckleberry ice cream"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "west-yellowstone-yel-inn",

@@ -425,15 +425,15 @@
     },
     {
       "id": "pisa-psa-cecina",
-      "name": "Cecina",
+      "name": "Il Montino",
       "kind": "eat",
-      "lat": 43.717,
-      "lon": 10.401,
+      "lat": 43.7185,
+      "lon": 10.402,
       "wiki": "Farinata",
-      "summary": "Thin chickpea-flour flatbread, eaten hot in a focaccia.",
-      "expect": "Pizzerias sell it by the slice.",
-      "tip": "Try 'cinque e cinque' style.",
-      "area": "Centre",
+      "summary": "An old-town pizzeria famous for cecina, the thin chickpea flatbread, eaten hot in a focaccia.",
+      "expect": "Simple, cheap and busy at lunch.",
+      "tip": "Order a 5 e 5 (cecina in focaccia) and a slice of pizza.",
+      "area": "Vicolo del Monte",
       "duration": 0.5,
       "price": [
         3,
@@ -444,41 +444,39 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Cecina%2C%20Pisa",
-        "https://www.google.com/maps/search/?api=1&query=Cecina%2C%20Pisa"
+        "https://www.tripadvisor.com/Search?q=Il%20Montino%2C%20Pisa",
+        "https://www.google.com/maps/search/?api=1&query=Il%20Montino%2C%20Pisa"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Cecina%2C%20Pisa"
+        "url": "https://www.tripadvisor.com/Search?q=Il%20Montino%2C%20Pisa"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Thin chickpea-flour flatbread, eaten hot in a focaccia.",
-        "Pisan street food."
+        "An old-town pizzeria famous for cecina, the thin chickpea flatbread, eaten hot in a focaccia."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Order a 5 e 5 (cecina in focaccia) and a slice of pizza."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Pizzerias sell it by the slice.",
-        "Try 'cinque e cinque' style."
+        "Simple, cheap and busy at lunch."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Tuscan",
       "mustOrder": [
         "Cecina"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     },
     {
       "id": "pisa-psa-trattoria",

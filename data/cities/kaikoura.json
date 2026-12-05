@@ -314,15 +314,15 @@
     },
     {
       "id": "kaikoura-kai-crayfish",
-      "name": "Crayfish at a seafood barbecue",
+      "name": "Nin's Bin",
       "kind": "eat",
-      "lat": -42.44,
-      "lon": 173.69,
-      "wiki": "Crayfish",
-      "summary": "Roadside seafood barbecue serving fresh crayfish.",
-      "expect": "Lunch.",
-      "tip": "Order half a cray with garlic butter.",
-      "area": "Coast road",
+      "lat": -42.2795,
+      "lon": 173.8155,
+      "wiki": "Kaikōura",
+      "summary": "A roadside caravan on the coast north of town, selling crayfish caught that morning, cooked or with garlic butter.",
+      "expect": "Crayfish are priced by size and not cheap; hours depend on the catch.",
+      "tip": "Eat it on the rocks across the road and watch for seals.",
+      "area": "Rakautara, State Highway 1",
       "duration": 1,
       "price": [
         50,
@@ -333,28 +333,25 @@
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Crayfish%20at%20a%20seafood%20barbecue%2C%20Kaik%C5%8Dura",
-        "https://www.google.com/maps/search/?api=1&query=Crayfish%20at%20a%20seafood%20barbecue%2C%20Kaik%C5%8Dura"
+        "https://www.tripadvisor.com/Search?q=Nin%27s%20Bin%2C%20Kaik%C5%8Dura",
+        "https://www.google.com/maps/search/?api=1&query=Nin%27s%20Bin%2C%20Kaik%C5%8Dura"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Crayfish%20at%20a%20seafood%20barbecue%2C%20Kaik%C5%8Dura"
+        "url": "https://www.tripadvisor.com/Search?q=Nin%27s%20Bin%2C%20Kaik%C5%8Dura"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Roadside seafood barbecue serving fresh crayfish.",
-        "Kaikōura means eat crayfish."
+        "A roadside caravan on the coast north of town, selling crayfish caught that morning, cooked or with garlic butter."
       ],
       "visitFlow": [
-        "Stall.",
-        "Crayfish."
+        "Eat it on the rocks across the road and watch for seals."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Lunch.",
-        "Order half a cray with garlic butter."
+        "Crayfish are priced by size and not cheap; hours depend on the catch."
       ],
       "pinApproximate": true,
       "venueType": "food-area",
@@ -368,7 +365,8 @@
         "vegetarian": "no",
         "evidence": [],
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+      },
+      "noReadership": true
     },
     {
       "id": "kaikoura-kai-fish",

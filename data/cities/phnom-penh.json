@@ -509,15 +509,15 @@
     },
     {
       "id": "phnom-penh-pnh-friends",
-      "name": "Training restaurants",
+      "name": "Friends the Restaurant",
       "kind": "eat",
-      "lat": 11.568,
-      "lon": 104.927,
+      "lat": 11.566,
+      "lon": 104.9295,
       "wiki": "Friends-International",
-      "summary": "Social-enterprise restaurants training street youth.",
-      "expect": "Book ahead.",
-      "tip": "Try Friends the Restaurant.",
-      "area": "Riverside",
+      "summary": "A social-enterprise restaurant near the National Museum, run by Friends International to train former street youth.",
+      "expect": "Popular at lunch; tapas-style Khmer and fusion plates.",
+      "tip": "Book ahead, then browse the Friends 'n' Stuff shop next door.",
+      "area": "Street 13, near the National Museum",
       "duration": 1.5,
       "price": [
         40000,
@@ -528,41 +528,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Training%20restaurants%2C%20Phnom%20Penh",
-        "https://www.google.com/maps/search/?api=1&query=Training%20restaurants%2C%20Phnom%20Penh"
+        "https://www.tripadvisor.com/Search?q=Friends%20the%20Restaurant%2C%20Phnom%20Penh",
+        "https://www.google.com/maps/search/?api=1&query=Friends%20the%20Restaurant%2C%20Phnom%20Penh"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Training%20restaurants%2C%20Phnom%20Penh"
+        "url": "https://www.tripadvisor.com/Search?q=Friends%20the%20Restaurant%2C%20Phnom%20Penh"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Social-enterprise restaurants training street youth.",
-        "Eat for good."
+        "A social-enterprise restaurant near the National Museum, run by Friends International to train former street youth."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Book ahead, then browse the Friends 'n' Stuff shop next door."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Book ahead.",
-        "Try Friends the Restaurant."
+        "Popular at lunch; tapas-style Khmer and fusion plates."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Khmer",
       "mustOrder": [
         "Tapas"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-21",

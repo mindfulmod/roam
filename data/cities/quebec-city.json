@@ -509,15 +509,15 @@
     },
     {
       "id": "quebec-city-qc-maple",
-      "name": "Maple treats",
+      "name": "Le Petit Cabane à Sucre",
       "kind": "eat",
       "lat": 46.812,
-      "lon": -71.204,
-      "wiki": "Maple taffy",
-      "summary": "Maple taffy on snow and maple goods.",
-      "expect": "Sugar shacks in spring.",
-      "tip": "Try maple taffy.",
-      "area": "Old Québec",
+      "lon": -71.2025,
+      "wiki": "Petit Champlain",
+      "summary": "A small maple shop on Rue du Petit-Champlain making maple taffy on snow all year, with maple butter and syrup to take home.",
+      "expect": "Small and busy in summer; taffy is made at the counter.",
+      "tip": "Get the tire d'érable on snow and eat it on the stairs.",
+      "area": "Petit-Champlain",
       "duration": 0.3,
       "price": [
         5,
@@ -528,41 +528,39 @@
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Maple%20treats%2C%20Qu%C3%A9bec%20City",
-        "https://www.google.com/maps/search/?api=1&query=Maple%20treats%2C%20Qu%C3%A9bec%20City"
+        "https://www.tripadvisor.com/Search?q=Le%20Petit%20Cabane%20%C3%A0%20Sucre%2C%20Qu%C3%A9bec%20City",
+        "https://www.google.com/maps/search/?api=1&query=Le%20Petit%20Cabane%20%C3%A0%20Sucre%2C%20Qu%C3%A9bec%20City"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Maple%20treats%2C%20Qu%C3%A9bec%20City"
+        "url": "https://www.tripadvisor.com/Search?q=Le%20Petit%20Cabane%20%C3%A0%20Sucre%2C%20Qu%C3%A9bec%20City"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "Maple taffy on snow and maple goods.",
-        "Sweet tradition."
+        "A small maple shop on Rue du Petit-Champlain making maple taffy on snow all year, with maple butter and syrup to take home."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Get the tire d'érable on snow and eat it on the stairs."
       ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
-        "Sugar shacks in spring.",
-        "Try maple taffy."
+        "Small and busy in summer; taffy is made at the counter."
       ],
       "pinApproximate": true,
-      "venueType": "food-area",
+      "venueType": "restaurant",
       "cuisine": "Québécois",
       "mustOrder": [
         "Maple taffy"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
-      }
+        "note": "No dietary evidence collected yet. Ask the venue directly about halal, vegetarian and allergy needs."
+      },
+      "noReadership": true
     }
   ],
   "enriched": "2026-11-28",
