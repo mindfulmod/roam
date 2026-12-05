@@ -7900,6 +7900,13 @@ a.srcchip:hover {
   .modal.peek {
     max-height: 64dvh;
   }
+}
+/* Short phones (an iPhone SE or a 360x740 Android): at 64% the place's name sat under the
+   sticky Save bar, so the half-open sheet only showed a photo. A little more height shows it. */
+@media (max-width: 760px) and (max-height: 800px) {
+  .modal.peek {
+    max-height: 76dvh;
+  }
   .g-tile {
     flex-basis: 130px;
   }
