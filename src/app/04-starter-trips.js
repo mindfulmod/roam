@@ -147,10 +147,14 @@ function foldText(t) {
   if (!m) return `<p>${esc(t)}</p>`;
   return `<p>${esc(m[1])}</p><details class="soft-fold"><summary>More</summary><p>${esc(m[2])}</p></details>`;
 }
+// A city's Sources tab shows the first few sources; the rest and the photo credits fold away.
+const SRC_FIRST = 6;
+const sourceRow = (s) =>
+  `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(new URL(s.url).hostname)}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`;
 function cityTabLegacy(c, tab) {
   if (tab === 'arrival') return guideOrCards(c);
   if (tab === 'sources')
-    return `<div class="reviewstrip">${icon('star')}<p>Sights are ordered by how many people read about them on Wikipedia. Food and shopping follow our editors’ order.<br>${external(c.reviewSource, 'See what visitors say on Tripadvisor ↗')}</p></div><div class="source-list">${c.sources.map((s) => `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(new URL(s.url).hostname)}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`).join('')}</div><div class="info-note">Retrieved ${CHECKED}. “Retrieved” is the research access date; some indexed pages may have been crawled earlier. Recheck official hours and ticket types before committing.</div><h3 style="margin-top:30px" id="photo-credits">Photo credits</h3><p class="muted">Every photo on this city’s pages, with its title, author, source and licence. Follow a title to the original file and the licence to its terms. We show photos resized, sometimes cropped, and with a small colour and contrast boost; the original files are unchanged.</p><div class="source-list">${[
+    return `<div class="reviewstrip">${icon('star')}<p>Sights: most read on Wikipedia. Food and shopping: our editors’ picks.<br>${external(c.reviewSource, 'What visitors say on Tripadvisor ↗')}</p></div><div class="source-list">${c.sources.slice(0, SRC_FIRST).map(sourceRow).join('')}</div>${c.sources.length > SRC_FIRST ? `<details class="soft-fold src-more"><summary>All ${c.sources.length} sources</summary><div class="source-list">${c.sources.slice(SRC_FIRST).map(sourceRow).join('')}</div></details>` : ''}<p class="filter-note">${icon('calendar')} Checked ${CHECKED}. Recheck hours and tickets before you go.</p><details class="about-sec credits-fold"><summary><h3 id="photo-credits">Photo credits</h3></summary><p class="muted">Title, author and licence for every photo here. Shown resized with a small colour boost; originals unchanged.</p><div class="source-list" id="photo-credits-list">${[
       c.id,
       ...c.items.map((p) => p.id),
     ]
@@ -162,7 +166,7 @@ function cityTabLegacy(c, tab) {
             .map((g) => `<br><small>Gallery · ${galleryCredit(g)}</small>`)
             .join('')}</div></div>`,
       )
-      .join('')}</div>`;
+      .join('')}</div></details>`;
   return `<div class="reviewstrip">${icon('star')}<p><strong>Why these places?</strong> Sights are ordered by Wikipedia readership; food and shopping follow our editors’ order. ${external(c.reviewSource, 'Reviews on Tripadvisor ↗')}</p></div><div class="searchrow" style="justify-content:space-between;flex-wrap:wrap"><div class="chips" style="margin:0">${[
     ['all', 'All places'],
     ['see', 'See & do'],
