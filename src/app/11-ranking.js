@@ -103,8 +103,8 @@ function artTag(id, cls = '', lazy = true) {
 function leadsWithArt(id) {
   return Boolean(ART[id]) && !(PHOTO[id] && !PHOTO[id].context);
 }
-function visualTag(id, cls = '', lazy = true) {
-  return leadsWithArt(id) ? artTag(id, cls, lazy) : photoTag(id, cls, lazy);
+function visualTag(id, cls = '', lazy = true, small = false) {
+  return leadsWithArt(id) ? artTag(id, cls, lazy) : photoTag(id, cls, lazy, small);
 }
 function artCaption(id) {
   return P[id]?.kind === 'eat'

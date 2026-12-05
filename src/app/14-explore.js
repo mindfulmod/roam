@@ -31,7 +31,7 @@ function vibePlaces(v, n = 8) {
   return pool.filter((p) => (perCity[p.cityId] = (perCity[p.cityId] || 0) + 1) <= 2).slice(0, n);
 }
 function vibeCard(p) {
-  return `<article class="vibecard" data-action="place" data-id="${p.id}"><div class="vibeimage">${visualTag(p.id)}</div><div class="vibebody"><span class="vibecity">${esc(p.cityName)} · #${popularityRank(p)} there</span><h3><button type="button" class="cardlink" aria-label="Why go to ${esc(p.name)}">${esc(p.name)}</button></h3><p class="rankwhy">${esc(rankShort(p))}</p></div></article>`;
+  return `<article class="vibecard" data-action="place" data-id="${p.id}"><div class="vibeimage">${visualTag(p.id, '', true, true)}</div><div class="vibebody"><span class="vibecity">${esc(p.cityName)} · #${popularityRank(p)} there</span><h3><button type="button" class="cardlink" aria-label="Why go to ${esc(p.name)}">${esc(p.name)}</button></h3><p class="rankwhy">${esc(rankShort(p))}</p></div></article>`;
 }
 function vibeSection() {
   return `<div class="rowhead" id="vibes"><h2>In the mood for…</h2></div><div class="chips" id="vibe-chips">${VIBES.map((v) => `<button class="chip ${vibe === v ? 'active' : ''}" data-action="vibe" data-id="${v}">${v}</button>`).join('')}</div><div class="hrow vibegrid" id="vibe-results">${vibePlaces(vibe).map(vibeCard).join('')}</div>`;
@@ -131,7 +131,7 @@ function browseOrder(list) {
 function cityTopFive(c) {
   const top = topFive(c.id);
   if (!top.length) return '';
-  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')} Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong></article>`).join('')}</div></section>`;
+  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')} Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id, '', true, true)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong></article>`).join('')}</div></section>`;
 }
 // Days needed, flight time and daily spend as tiles, then the twelve-month strip.
 function cityGlance(c) {

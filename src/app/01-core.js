@@ -101,6 +101,15 @@ function worldOutline(opts) {
 }
 const PHOTO = DATA.photos,
   CHECKED = '4 November 2026';
+// A Commons photo kept as "hash/file" (see scripts/build.mjs) at one of Wikimedia's standard widths.
+const commonsThumb = (cm, w) =>
+  `https://upload.wikimedia.org/wikipedia/commons/thumb/${cm[0]}/${cm}/${w}px-${cm.slice(cm.indexOf('/') + 1)}`;
+for (const [id, p] of Object.entries(PHOTO)) {
+  if (p.cm) p.data = commonsThumb(p.cm, 960);
+  if (!p.alt && P[id]) p.alt = `${P[id].name}, ${P[id].cityName}`;
+}
+// The small version for a thumbnail strip.
+const photoThumb = (id) => (PHOTO[id]?.cm ? commonsThumb(PHOTO[id].cm, 250) : PHOTO[id]?.data);
 const validCity = (id) => typeof id === 'string' && Object.hasOwn(C, id),
   validPlace = (id) => typeof id === 'string' && Object.hasOwn(P, id);
 function validDate(value) {
@@ -317,10 +326,23 @@ function priceLabel(p) {
       : 'Free to explore';
   return range(p.price, p.currency);
 }
-function photoTag(id, cls = '', lazy = true) {
+// Commons photos come in three widths, so the browser can pick one that fits the spot: a small
+// card on a phone no longer pulls the 960px file. Lazy photos let the browser measure the spot
+// itself ("auto"); others, and browsers without "auto", go by the guess after it. `small` marks
+// narrow cards (Top 5, home picks, feed pairs).
+function photoSrc(p, lazy, small) {
+  if (!p.cm) return `src="${p.data}"`;
+  // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
+  // for a card a third of the screen wide.
+  const sizes = small
+    ? '(max-width: 760px) 40vw, 240px'
+    : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
+  return `src="${p.data}" srcset="${commonsThumb(p.cm, 330)} 330w, ${commonsThumb(p.cm, 500)} 500w, ${p.data} 960w" sizes="${sizes}"`;
+}
+function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)
-    return `<img src="${p.data}" alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
+    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
   // Newer listings may not have a vetted photo yet: show an honest placeholder, never a borrowed image.
   const x = P[id];
   if (!x) return '';
