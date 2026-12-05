@@ -1,0 +1,327 @@
+/* Ready to go / Today (src/ready.js): one calm card on the Route tab of a planned trip. */
+.rd-card {
+  margin: 18px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--k-fff-s);
+  padding: 0 16px;
+}
+.rd-ready > summary,
+.rd-head {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 14px 0;
+}
+.rd-ready > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.rd-ready > summary::-webkit-details-marker,
+.rd-row > summary::-webkit-details-marker {
+  display: none;
+}
+.rd-ready > summary > .icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.rd-ready[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.rd-title {
+  min-width: 0;
+}
+.rd-title h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.rd-title small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.rd-title small .icon {
+  width: 15px;
+  height: 15px;
+}
+.rd-title .eyebrow {
+  display: block;
+  margin-bottom: 2px;
+}
+/* The ring fills like a road being painted: orange for what's done. */
+.rd-ring {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  grid-auto-flow: column;
+  align-items: baseline;
+  justify-content: center;
+  align-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--k-fff-s) 76%, transparent 78%),
+    conic-gradient(var(--teal-fill) calc(var(--p) * 1%), var(--line) 0);
+  transition: background 0.3s;
+}
+.rd-ring b {
+  font-size: 19px;
+  line-height: 1;
+}
+.rd-ring small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rd-rows {
+  padding-bottom: 8px;
+}
+.rd-row {
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.rd-row > summary,
+div.rd-row {
+  display: grid;
+  grid-template-columns: 44px 38px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+}
+div.rd-row {
+  grid-template-columns: 44px 38px 1fr;
+}
+.rd-row > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.rd-row > summary > .icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.rd-row[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.rd-row .qg-more {
+  padding-left: 54px;
+}
+.rd-short {
+  display: block;
+  margin-top: 1px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.rd-row.done h4 {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  opacity: 0.6;
+}
+.rd-row.done .qg-ico,
+.rd-row.done .rd-short {
+  opacity: 0.55;
+}
+.rd-soon {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--teal2);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.rd-places .inline-link {
+  font-size: inherit;
+}
+/* The tick, as on day stops. */
+.rd-tick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.rd-tick input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rd-tick span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.rd-tick .icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 4.6;
+}
+.rd-tick:hover span {
+  border-color: var(--teal);
+}
+.rd-tick input:focus-visible + span {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.rd-tick input:checked + span {
+  background: var(--teal-fill);
+  border-color: var(--teal-fill);
+  color: #fff;
+  transform: scale(1.08);
+}
+/* Today */
+.rd-today {
+  padding-bottom: 14px;
+}
+.rd-day {
+  background:
+    radial-gradient(closest-side, var(--k-fff-s) 76%, transparent 78%),
+    conic-gradient(var(--ink) calc(var(--p) * 1%), var(--line) 0);
+}
+.rd-stops {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+.rd-stop {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 210px;
+  min-height: 48px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.rd-stop > :first-child {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.rd-stop > :first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rd-stop span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.rd-stop.done {
+  opacity: 0.55;
+}
+.rd-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.rd-line .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.rd-next {
+  color: var(--muted);
+}
+.rd-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.rd-calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rd-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #c2352b 11%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+.rd-call .icon {
+  width: 17px;
+  height: 17px;
+  color: #c2352b;
+}
+.rd-call b {
+  font-size: 16px;
+}
+.rd-call small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.rd-staybtn {
+  min-height: 44px;
+}
+/* My stay, large enough to show a driver. */
+.rd-stay {
+  padding: 6px 22px 26px;
+}
+.rd-stay h2 {
+  margin: 4px 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.rd-address {
+  margin: 0 0 18px;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+:root[data-theme='dark'] .rd-call .icon {
+  color: #ff8a7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .rd-call .icon {
+    color: #ff8a7a;
+  }
+}

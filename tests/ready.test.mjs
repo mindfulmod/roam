@@ -1,0 +1,69 @@
+// Browser checks for the Ready to go / Today card on the trip's Route tab (src/ready.js): the
+// list made from the trip's countries and places, ticks that stick, the Today card with its
+// call buttons and stay, and nothing once the trip is over. Run `npm run build` first.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, serveDist, openApp } from './helpers.mjs';
+
+let browser, server, origin;
+before(async () => {
+  ({ server, origin } = await serveDist());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+const HOSTILE = `"><img src=x onerror="window.__ran=1"><b data-injected>x</b>`;
+const STATE = {
+  trip: ['tokyo', 'kyoto', 'paris'],
+  days: { tokyo: 3, kyoto: 2, paris: 2 },
+  startDate: '2027-07-10',
+  stays: { tokyo: { label: HOSTILE, address: HOSTILE, lat: 35.68, lon: 139.76 } },
+};
+async function at(clock, state = STATE) {
+  const page = await openApp(browser, origin, { state, hash: '#/trip' });
+  await page.clock.install({ time: new Date(clock) });
+  await page.reload();
+  await page.waitForSelector('.trippage .tripcover');
+  return page;
+}
+
+test('before the trip: a list made for its countries, ticks kept', async () => {
+  const page = await at('2027-06-25T10:00:00');
+  const rows = await page.$$eval('.rd-row h4', (h) => h.map((x) => x.textContent));
+  assert.ok(rows.includes('Entry permit'), 'France needs ETIAS');
+  assert.ok(rows.includes('Plug adapter'));
+  assert.ok(rows.includes('Book ahead'), 'teamLab and others need booking');
+  assert.match(await page.textContent('.rd-ready summary'), /15 days to go/);
+  assert.match(await page.textContent('.rd-row:has(input[data-checklist="rd-permit"])'), /ETIAS/);
+  await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  await page.click('input[data-checklist="rd-passport"]', { force: true });
+  assert.equal(await page.textContent('.rd-ring b'), '1');
+  await page.reload();
+  await page.waitForSelector('.rd-ready');
+  assert.ok(await page.isChecked('input[data-checklist="rd-passport"]'));
+  assert.deepEqual(page.errors, []);
+});
+
+test('on the trip: today, call buttons, the stay shown as text', async () => {
+  const page = await at('2027-07-11T10:00:00');
+  assert.equal(await page.$('.rd-ready'), null);
+  assert.match(await page.textContent('.rd-today'), /Today · Tokyo/);
+  assert.equal(await page.getAttribute('.rd-call', 'href'), 'tel:110');
+  assert.ok((await page.$$('.rd-stop')).length > 0);
+  await page.click('[data-action="rd-stay"]');
+  assert.equal(await page.$('[data-injected]'), null);
+  assert.equal(await page.evaluate(() => window.__ran), undefined);
+  assert.match(await page.textContent('.rd-address'), /onerror/);
+  assert.deepEqual(page.errors, []);
+});
+
+test('travel day and after the trip', async () => {
+  let page = await at('2027-07-13T10:00:00');
+  assert.match(await page.textContent('.rd-today h2'), /Tokyo to Kyoto/);
+  page = await at('2027-09-01T10:00:00');
+  assert.equal(await page.$('.rd-card'), null);
+  assert.deepEqual(page.errors, []);
+});
