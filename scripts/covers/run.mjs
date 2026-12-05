@@ -157,7 +157,8 @@ async function apply() {
     const buf = Buffer.from(await (await get(r.thumb)).arrayBuffer());
     const file = `images/photos/${city}.webp`;
     await sharp(buf)
-      .resize(960, 640, { fit: 'cover', position: pick.position || 'centre' })
+      // Kept whole: the app frames it, so nothing is cut off here.
+      .resize(960, 960, { fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 80 })
       .toFile(path.join(root, file));
     photos[city] = {

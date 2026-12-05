@@ -10402,12 +10402,36 @@ img.ph-filled {
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  background: #2a2724;
+  background: var(--line);
   pointer-events: none;
 }
 .ph-fill > i {
   position: absolute;
-  inset: -24px;
+  inset: -40px;
   background: center / cover no-repeat;
-  filter: var(--photo-filter) blur(18px) brightness(0.82);
+  filter: var(--photo-filter) blur(26px) saturate(1.15);
+}
+/* The photo fades into its blurred copy over the last few pixels of each open edge (--ph-a is
+   the gap beside the photo, set in photoFit), so there is no seam. */
+img.ph-filled.ph-lb {
+  --ph-mask: linear-gradient(
+    to bottom,
+    transparent var(--ph-a),
+    #000 calc(var(--ph-a) + 18px),
+    #000 calc(100% - var(--ph-a) - 18px),
+    transparent calc(100% - var(--ph-a))
+  );
+}
+img.ph-filled.ph-pb {
+  --ph-mask: linear-gradient(
+    to right,
+    transparent var(--ph-a),
+    #000 calc(var(--ph-a) + 18px),
+    #000 calc(100% - var(--ph-a) - 18px),
+    transparent calc(100% - var(--ph-a))
+  );
+}
+img.ph-filled {
+  -webkit-mask-image: var(--ph-mask);
+  mask-image: var(--ph-mask);
 }
