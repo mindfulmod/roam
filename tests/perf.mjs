@@ -49,9 +49,22 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch();
-const out = { label: process.argv[2] || '' };
+const args = process.argv.slice(2),
+  tripOnly = args.includes('--trip'), // only the on-trip pages, for a quick check
+  out = { label: args.find((a) => !a.startsWith('--')) || '' };
 
-async function phone({ sw = false } = {}) {
+// A planned Japan + Paris trip (as in shots-qa.mjs), for Today and Ready to go.
+const TRIP = {
+  trip: ['tokyo', 'kyoto', 'osaka', 'paris'],
+  days: { tokyo: 3, kyoto: 2, osaka: 2, paris: 2 },
+  startDate: '2027-07-10',
+  saved: ['tokyo-sensoji', 'tokyo-meiji', 'tokyo-shibuya', 'kyoto-fushimi', 'kyoto-kiyomizu'],
+  stays: {
+    tokyo: { label: 'Hotel Gracery Shinjuku', address: 'Kabukicho, Tokyo', lat: 35.69, lon: 139.7 },
+  },
+};
+
+async function phone({ sw = false, state, clock } = {}) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 3,
@@ -63,6 +76,10 @@ async function phone({ sw = false } = {}) {
     (u) => u.origin !== origin,
     (r) => r.abort(),
   );
+  if (state)
+    await context.addInitScript((s) => {
+      if (!localStorage.getItem('roam-atlas-v1')) localStorage.setItem('roam-atlas-v1', s);
+    }, JSON.stringify(state));
   await context.addInitScript(() => {
     window.__perf = { long: 0, lcp: 0 };
     new PerformanceObserver((l) => {
@@ -73,6 +90,7 @@ async function phone({ sw = false } = {}) {
     }).observe({ type: 'largest-contentful-paint', buffered: true });
   });
   const page = await context.newPage();
+  if (clock) await page.clock.install({ time: new Date(clock) });
   const cdp = await context.newCDPSession(page);
   await cdp.send('Network.enable');
   await cdp.send('Network.emulateNetworkConditions', {
@@ -158,7 +176,7 @@ async function heap(page) {
   return { heapMB: +(m.JSHeapUsedSize / 1e6).toFixed(1), nodes: m.Nodes };
 }
 
-{
+if (!tripOnly) {
   const { context, page } = await phone({ sw: true });
   out.firstVisit = { ...(await load(page)), kB: Math.round(page.bytes() / 1024) };
   await page.waitForTimeout(3000);
@@ -169,7 +187,7 @@ async function heap(page) {
   };
   await context.close();
 }
-{
+if (!tripOnly) {
   const { context, page } = await phone();
   await load(page);
   out.switch = {};
@@ -203,6 +221,21 @@ async function heap(page) {
     await page.cdp.send('HeapProfiler.collectGarbage');
     out.memory['homeAfterMap' + (n === 1 ? '1x' : '5x')] = await heap(page);
   }
+  await context.close();
+}
+{
+  // During the trip: Today on the trip page, then Ready to go a few weeks before.
+  const { context, page } = await phone({ state: TRIP, clock: '2027-07-11T10:00:00' });
+  await load(page, '#/city/tokyo');
+  out.onTrip = {};
+  for (const h of [
+    '#/trip',
+    '#/',
+    '#/city/kyoto?tab=arrival',
+    '#/city/paris?tab=arrival',
+    '#/trip',
+  ])
+    out.onTrip[h in out.onTrip ? h + ' again' : h] = await draw(page, h);
   await context.close();
 }
 console.log(JSON.stringify(out, null, 1));

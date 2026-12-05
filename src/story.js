@@ -36,8 +36,14 @@ function stKm(a, b) {
     Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(x));
 }
-const stDate = (d, opts) =>
-  new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts });
+// One date formatter per set of options: building an Intl formatter costs far more than using one.
+const stDateFmt = new Map();
+function stDate(d, opts) {
+  const k = JSON.stringify(opts || {});
+  let f = stDateFmt.get(k);
+  if (!f) stDateFmt.set(k, (f = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...opts })));
+  return f.format(new Date(d + 'T12:00:00Z'));
+}
 function stLoves() {
   try {
     return new Set(JSON.parse(localStorage.getItem(LOVES_KEY) || '[]'));

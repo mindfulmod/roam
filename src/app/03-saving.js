@@ -166,10 +166,16 @@ function updateCounts() {
   updateMiniCart();
   tpNavHref();
 }
+let pillFrame = 0;
 function headerActive(page) {
   $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === page));
   updateCounts();
-  placeNavPill();
+  // Measured on the next frame: pages call this before they draw, so measuring now would lay out
+  // the page being left (a whole extra layout of a long page on every tab switch).
+  pillFrame ||= requestAnimationFrame(() => {
+    pillFrame = 0;
+    placeNavPill();
+  });
 }
 // One highlight slides between tabs instead of each tab switching its own background on and
 // off. On phones it sits behind the active icon; on wider screens behind the whole link.
