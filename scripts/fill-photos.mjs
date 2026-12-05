@@ -18,8 +18,8 @@
 //   6. sights: a photo from the article on the activity (a topic article with no coordinates),
 //      else the nearest geotagged Commons photo around the pin.
 // A city never shows the same picture twice. Places that already had a photo before this tool
-// ran are never touched; the ones it filled are listed in seeds/photos/filled.json, so a re-run
-// can improve them. seeds/photos/request.json "reject" lists files never to use for a place.
+// ran are never touched; the ones it filled are listed in seeds/photos/filled.json. A run fills
+// only places with no photo; list reviewed ids under "places" to pick again for just those. seeds/photos/request.json "reject" lists files never to use for a place.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -311,9 +311,7 @@ const sheetRows = [];
 for (const cid of ids) {
   const city = await readJson(`data/cities/${cid}.json`);
   const cityName = city.name.split(' · ')[0];
-  const todo = city.items.filter(
-    (p) => !skip.has(p.id) && (redo ? redo.has(p.id) : !photos[p.id] || filled[p.id]),
-  );
+  const todo = city.items.filter((p) => !skip.has(p.id) && (redo ? redo.has(p.id) : !photos[p.id]));
   for (const p of city.items)
     if (skip.has(p.id) && filled[p.id]) {
       delete photos[p.id];
@@ -454,15 +452,16 @@ for (const cid of ids) {
         caption = what;
         note =
           r[0] === 'nearby'
-            ? `Representative view near ${p.name}, not verified as the exact place. Shown: ${what}.`
+            ? 'Taken nearby; not verified as this exact place.'
             : r[0] === 'area'
-              ? `Representative photo from ${r[2]}, not verified as ${p.name} itself. Shown: ${what}.`
+              ? `Taken in ${r[2]}; not verified as this exact spot.`
               : r[0] === 'topic'
-                ? `Representative photo of ${r[2].toLowerCase()}, not taken at this place. Shown: ${what}.`
-                : `Representative ${r[0] === 'dish' ? 'dish' : 'cuisine'} (${r[2]}), not the named venue or proof of dietary suitability. Shown: ${what}.`;
+                ? `Representative photo (${r[2].toLowerCase()}), not taken here.`
+                : `Representative photo (${r[2]}), not from this venue.`;
       }
     }
     if (!pick) {
+      delete filled[p.id];
       counts.none++;
       report.push({ city: cid, id: p.id, kind: p.kind, name: p.name, source: 'none' });
       continue;
