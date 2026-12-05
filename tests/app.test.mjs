@@ -81,6 +81,28 @@ test('every screen opens on a desktop without errors', async () => {
   await page.context().close();
 });
 
+test('a first visit opens on six mood pictures; one tap shows cities that fit, and no made-up count waits', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  assert.equal(await page.locator('.home-start .moodtile').count(), 6);
+  assert.equal(await page.locator('.hq-choose').count(), 0, 'two doors to the same place');
+  // The sample feed's things to do are not shown as a count to someone who has not seen it.
+  assert.equal(await page.locator('.feed-count').first().textContent(), '0');
+  await page.locator('.home-start [data-id="beach"]').click();
+  await page.waitForSelector('#choose-results .pickcard');
+  assert.equal(await page.evaluate(() => location.hash), '#/choose');
+  const top = await page.$eval('#choose-results', (e) => e.getBoundingClientRect().top);
+  assert.ok(top >= 0 && top < 120, `picks not in view (top ${top})`);
+  assert.match(await page.innerText('#choose-results h2'), /Three picks for you/);
+  // Back home, the pictures step aside for the usual door; the feed count shows once seen.
+  await go(page, '#/feed');
+  await go(page, '#/');
+  assert.equal(await page.locator('.home-start').count(), 0);
+  assert.equal(await page.locator('.hq-choose').count(), 1);
+  assert.notEqual(await page.locator('.feed-count').first().textContent(), '0');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('save a place, see it in Saved, add its city to the trip, and it survives a reload', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   const stored = () =>

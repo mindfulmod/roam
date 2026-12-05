@@ -1012,3 +1012,26 @@ ul.about-gist {
 .st-by .st-avatar + .st-avatar {
   margin-left: -6px;
 }
+
+/* First visit: six moods as pictures, one tap each (choose.js homeStart). */
+.home-start {
+  margin: 0 0 18px;
+}
+.home-start .rowhead {
+  margin: 4px 0 10px;
+}
+.home-start .mood-row .moodtile {
+  aspect-ratio: 4 / 3;
+}
+.home-start .moodtile span {
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .home-start .mood-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+#choose-results {
+  scroll-margin-top: 64px;
+}

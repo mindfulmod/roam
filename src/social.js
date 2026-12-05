@@ -153,8 +153,17 @@ function socNeeds() {
 function socHeader() {
   if (bkSignedIn()) return acctHeader();
   // Someone arriving with an invite, or signing in, is not shown the sample's avatar and count.
+  // A first-time visitor is not handed made-up things to do either: the sample's count waits
+  // until they have opened the feed and seen it is a sample.
   const real = BK.on && /^#\/(join|signin)\b/.test(location.hash),
-    n = real ? 0 : socNeeds().length;
+    seen = (() => {
+      try {
+        return !!localStorage.getItem('tandem-feed-seen');
+      } catch {
+        return false;
+      }
+    })(),
+    n = real || !seen ? 0 : socNeeds().length;
   $$('.feed-count').forEach((e) => {
     e.textContent = n;
     e.toggleAttribute('data-zero', !n);
@@ -500,6 +509,11 @@ function renderFeed() {
   document.title = 'Feed · Tandem Roads';
   socSpecs = {};
   socOnFeed = true;
+  try {
+    localStorage.setItem('tandem-feed-seen', '1');
+  } catch {
+    /* private browsing: the count simply stays hidden */
+  }
   const items = socFeedItems(),
     fresh = items.filter((f) => !SOCS.seen.includes(f.id)),
     old = items.filter((f) => SOCS.seen.includes(f.id));

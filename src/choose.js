@@ -285,6 +285,13 @@ function renderChoose(params) {
         '',
       )}${b.amount && !band ? chip(true, 'bud-edit', '', cash(budgetUSD() / S.people) + ' each') : ''}</div><div class="cq-from"><label>From ${originSelect('ch-origin')}</label><div class="stepper"><button data-action="ch-people" data-dir="-1" aria-label="Fewer travellers">−</button><strong>${S.people} traveller${S.people > 1 ? 's' : ''}</strong><button data-action="ch-people" data-dir="1" aria-label="More travellers">+</button></div></div></section><section class="cq"><h2>In the mood for?</h2><p class="cq-note">Pick up to two.</p><div class="moodgrid">${MOODS.map(([k, l]) => `<button class="moodtile ${S.moods.includes(k) ? 'active' : ''}" data-action="ch-mood" data-id="${k}" aria-pressed="${S.moods.includes(k)}">${photoTag(moodCover(k))}<span>${l}</span>${icon('check')}</button>`).join('')}</div></section><div id="choose-results"></div>${footer()}</div>`;
   renderChooseResults();
+  // Arriving from a mood on home: the picks are the answer, so they come into view first.
+  if (chooseLanding) {
+    chooseLanding = false;
+    requestAnimationFrame(() =>
+      $('#choose-results')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
+    );
+  }
 }
 function rerenderChoose() {
   const y = window.scrollY,
@@ -344,6 +351,17 @@ async function chooseSend() {
   }
 }
 // Home: the remembered answers as one pill, and the Dream / Save / Trip strip.
+// A first visit opens on pictures, not tools: six moods, one tap each, straight to three
+// cities that fit. It steps aside once you have saved, planned or picked a mood.
+let chooseLanding = false;
+function homeFresh() {
+  return (
+    !S.saved.length && !S.trip.length && !S.moods.length && !S.visited.length && !tpTrips().length
+  );
+}
+function homeStart() {
+  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div></section>`;
+}
 function choosePill() {
   return chooseAnswered()
     ? `<a class="choosepill" href="#/choose">${icon('sliders')}<span>${esc(chooseSummary())}</span><b>Change</b></a>`
@@ -572,7 +590,12 @@ document.addEventListener('click', (e) => {
   }
   const a = t.dataset.action,
     id = t.dataset.id;
-  if (a === 'ch-month') {
+  if (a === 'home-mood') {
+    S.moods = [id];
+    persist();
+    chooseLanding = true;
+    location.hash = '#/choose';
+  } else if (a === 'ch-month') {
     B().month = Number(id);
     rerenderChoose();
   } else if (a === 'ch-days') {
