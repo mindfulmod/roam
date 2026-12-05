@@ -407,11 +407,12 @@ function dayDirections(points, stay = null) {
 function buildDaysHtml() {
   let n = 1;
   const start = S.startDate ? new Date(S.startDate + 'T12:00:00') : null;
+  const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
   function datelabel(day) {
     if (!start) return '';
     const d = new Date(start);
     d.setDate(start.getDate() + day - 1);
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    return dayFmt.format(d);
   }
   // Days fold to one line each. Today's day opens when you are on the trip, otherwise day 1.
   const today = start ? Math.floor((Date.now() - start.getTime()) / 864e5) + 1.5 : 0,
@@ -563,7 +564,26 @@ function renderTrip() {
       )}</div><div class="triptab">${tripTab === 'cost' ? tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + rdCardHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
-  if (tripTab === 'plan') initTripMap();
+  if (tripTab === 'plan') tripMapSoon();
+}
+// The route map sits below Ready to go / Today on phones, and building it costs a layout pass and
+// the world outline, so it is built once it nears the screen (at once where it is already there).
+let tripMapWatch = null;
+function tripMapSoon() {
+  tripMapWatch?.disconnect();
+  const el = $('#trip-map');
+  if (!el) return;
+  if (typeof IntersectionObserver === 'undefined') return initTripMap();
+  tripMapWatch = new IntersectionObserver(
+    (seen) => {
+      if (!seen.some((e) => e.isIntersecting)) return;
+      tripMapWatch.disconnect();
+      tripMapWatch = null;
+      if (el.isConnected && !tripMap) initTripMap();
+    },
+    { rootMargin: '400px 0px' },
+  );
+  tripMapWatch.observe(el);
 }
 function rerenderTrip() {
   const y = window.scrollY;

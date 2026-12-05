@@ -264,15 +264,25 @@ function galleryDrop(img) {
     if (t) galleryWake(t, 0);
     return;
   }
-  const t = scope.querySelector('[data-gtrack]'),
-    c = scope.querySelector('.gcount');
-  // The slides that moved up into view start loading (and drop out in turn if they fail too).
-  if (t) galleryWake(t, galleryIndex(t));
-  if (c && t) c.textContent = `${galleryIndex(t) + 1} / ${n}`;
   scope
     .querySelectorAll('.gthumb')
     .forEach((b, j) => b.setAttribute('aria-label', `Photo ${j + 1} of ${n}`));
+  // Where the gallery stands needs a layout, so it is read once a frame however many photos fail
+  // together (a page opened offline drops dozens at once).
+  if (galleryDropWait.has(scope)) return;
+  galleryDropWait.add(scope);
+  requestAnimationFrame(() => {
+    galleryDropWait.delete(scope);
+    const t = scope.querySelector('[data-gtrack]'),
+      c = scope.querySelector('.gcount');
+    if (!t) return;
+    const i = galleryIndex(t);
+    // The slides that moved up into view start loading (and drop out in turn if they fail too).
+    galleryWake(t, i);
+    if (c) c.textContent = `${i + 1} / ${scope.querySelectorAll('[data-gslide]').length}`;
+  });
 }
+const galleryDropWait = new Set();
 function galleryIndex(t) {
   return Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
 }
