@@ -96,7 +96,7 @@ function renderMap(id = '') {
     style: outlineStyle(),
     interactive: false,
   }).addTo(map);
-  dotRenderer = L.canvas({ padding: 0.25, tolerance: isMobile() ? 10 : 4 });
+  dotRenderer = new LaneDots({ padding: 0.25, tolerance: isMobile() ? 10 : 4 });
   map.attributionControl.addAttribution(
     'Offline outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   );
@@ -306,6 +306,21 @@ function renderMapPins(fit = false) {
 // City dots and big result sets are canvas circles: their look lives here, not in CSS.
 const DOT_OVER = 250;
 let dotRenderer = null;
+// Map dots are drawn like the app's icons: an orange ring around a punched centre, edged in white
+// so they stand off the map. Saved and focused places are solid.
+const LaneDots = L.Canvas.extend({
+  _updateCircle(layer) {
+    L.Canvas.prototype._updateCircle.call(this, layer);
+    const o = layer.options;
+    if (!o.hole || layer._empty()) return;
+    const ctx = this._ctx,
+      p = layer._point;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, Math.max(1.5, layer._radius * 0.4), 0, Math.PI * 2);
+    ctx.fillStyle = o.hole;
+    ctx.fill();
+  },
+});
 let dotInk = null;
 function dotStyle(p, isCity, focused = false) {
   // Theme colours are read once per drawing, not once per dot.
@@ -315,6 +330,7 @@ function dotStyle(p, isCity, focused = false) {
       shop: themeColor('--k-84719a-s', '#84719a'),
       see: themeColor('--teal-fill', '#c8501f'),
       edge: themeColor('--k-fff-b', '#ffffff'),
+      hole: themeColor('--paper', '#f7f4ee'),
       phone: isMobile(),
     }),
     on = focused || saved(p.id),
@@ -325,6 +341,7 @@ function dotStyle(p, isCity, focused = false) {
     weight: 2,
     fillColor: fill,
     fillOpacity: 1,
+    hole: on ? '' : k.hole,
   };
 }
 // Marks one pin as saved or focused, whether it is a numbered pin or a canvas dot.
