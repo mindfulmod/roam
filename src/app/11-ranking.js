@@ -96,7 +96,7 @@ function typeChips(p) {
 function artTag(id, cls = '', lazy = true) {
   const a = ART[id];
   return a
-    ? `<img src="${esc(a.data)}" alt="${esc(a.alt)}" ${cls ? `class="${esc(cls)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async">`
+    ? `<img src="${esc(a.data)}" alt="${esc(a.alt)}" class="art${cls ? ' ' + esc(cls) : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`
     : '';
 }
 // An illustration only leads when there is no real photograph of the place itself.

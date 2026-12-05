@@ -1682,3 +1682,44 @@ test('festivals and summer tips: listed on Practical, named on Sights for the tr
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('photos show whole: a tall photo in a wide frame is not cropped and sits on a blurred copy of itself', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  const tall = await import('node:fs/promises').then((f) =>
+    f.readFile(path.join(root, 'tests/fixtures/tall.jpg')),
+  );
+  await page
+    .context()
+    .route(/upload\.wikimedia\.org/, (r) =>
+      r.fulfill({ status: 200, contentType: 'image/jpeg', body: tall }),
+    );
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll('img.ph-filled').length > 2, null, {
+    timeout: 15000,
+  });
+  const r = await page.evaluate(() =>
+    [...document.querySelectorAll('img.photo')]
+      .filter(
+        (i) => i.complete && i.naturalWidth > 2 && i.clientWidth > 30 && !i.closest('.home-hero'),
+      )
+      .map((i) => {
+        const cover = getComputedStyle(i).objectFit === 'cover';
+        const loss =
+          1 -
+          Math.min(
+            i.naturalWidth / i.naturalHeight / (i.clientWidth / i.clientHeight),
+            i.clientWidth / i.clientHeight / (i.naturalWidth / i.naturalHeight),
+          );
+        return { cover, loss, fill: Boolean(i.parentElement.querySelector(':scope > .ph-fill')) };
+      }),
+  );
+  assert.ok(r.length > 3, 'photos loaded');
+  assert.deepEqual(
+    r.filter((x) => x.cover && x.loss > 0.08),
+    [],
+    'no photo loses more than a sliver',
+  );
+  assert.ok(r.filter((x) => x.fill).length > 2, 'contained photos have the blurred fill');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
