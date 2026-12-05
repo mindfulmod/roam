@@ -3,7 +3,7 @@
 const MOODS = [
     ['food', 'Food'],
     ['nature', 'Nature'],
-    ['history', 'History and culture'],
+    ['history', 'History'],
     ['beach', 'Beach'],
     ['bigcity', 'Big city'],
     ['quiet', 'Quiet'],

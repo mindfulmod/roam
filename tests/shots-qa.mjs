@@ -54,6 +54,16 @@ const TRIP = {
     },
   },
 };
+// Spending noted on the trip (Money, PR #219) and the trip kept for no signal (PR #222).
+const SPEND = [
+  { t: 1, d: '2027-07-10', a: 4200, cur: 'JPY', k: 'food' },
+  { t: 2, d: '2027-07-10', a: 1800, cur: 'JPY', k: 'move' },
+  { t: 3, d: '2027-07-11', a: 2500, cur: 'JPY', k: 'see' },
+  { t: 4, d: '2027-07-11', a: 12800, cur: 'JPY', k: 'shop' },
+  { t: 5, d: '2027-07-11', a: 35, cur: 'CAD', k: 'other' },
+];
+const KEEP = `localStorage.setItem('tr-spend-v1', ${JSON.stringify(JSON.stringify(SPEND))});
+  localStorage.setItem(OFF_KEY, JSON.stringify({ key: offKeyOf(offTripIds()), files: [], photos: [] }));`;
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -97,6 +107,26 @@ const scenes = {
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
+  money: plain('#/city/paris?tab=arrival'),
+  spendtoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00', js: KEEP }),
+  spendcost: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    js: KEEP,
+    click: '.triptabs [data-id="cost"]',
+  }),
+  spendadd: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    js: KEEP,
+    click: '.mn-today [data-action="mn-add"]',
+  }),
+  readykept: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-06-25T10:00:00',
+    js: KEEP,
+    click: '.rd-ready summary',
+  }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
@@ -115,8 +145,11 @@ for (const sz of sizeArg)
       const consoleErr = [];
       page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
       if (dark) await page.emulateMedia({ colorScheme: 'dark' });
-      if (opts.clock) {
-        await page.clock.install({ time: new Date(opts.clock) });
+      if (opts.clock) await page.clock.install({ time: new Date(opts.clock) });
+      if (opts.clock || opts.js) await page.reload();
+      if (opts.js) {
+        await page.waitForTimeout(600);
+        await page.evaluate(opts.js);
         await page.reload();
       }
       await page.waitForTimeout(1400);
