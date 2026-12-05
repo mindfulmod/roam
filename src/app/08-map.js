@@ -627,6 +627,6 @@ function drawAtlasLabels() {
     if (z <= 6)
       for (const c of [...countryLabelPoints()].sort((a, b) => b.area - a.area))
         if (c.area > 600 / 4 ** (z - 1) && inView(...c.at))
-          put(c.at, c.name.toUpperCase(), 'country', 11, 0, true);
+          put(c.at, c.name.toUpperCase(), 'country', 12, 0, true);
   }, 60);
 }

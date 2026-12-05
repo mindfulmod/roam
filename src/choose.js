@@ -312,7 +312,7 @@ function chooseSurprise() {
     .filter((p) => !leadsWithArt(p.id) && PHOTO[p.id])
     .slice(0, 3);
   showModal(
-    `<div class="surprise"><div class="sp-main">${photoTag(c.id, '', false)}</div><div class="sp-row">${shots.map((p) => `<figure>${photoTag(p.id)}<figcaption>${esc(p.name)}</figcaption></figure>`).join('')}</div><div class="modalcontent"><span class="eyebrow">HOW ABOUT</span><h2>${esc(c.name)}</h2><p class="lead">${esc(c.tagline)}</p><ul class="pk-why">${x.why
+    `<div class="surprise"><div class="sp-main">${photoTag(c.id, '', false)}</div><div class="sp-row">${shots.map((p) => `<figure>${photoTag(p.id)}<figcaption>${esc(p.name)}</figcaption></figure>`).join('')}</div><div class="modalcontent"><span class="eyebrow">How about</span><h2>${esc(c.name)}</h2><p class="lead">${esc(c.tagline)}</p><ul class="pk-why">${x.why
       .slice(0, 3)
       .map((w) => `<li>${icon('check')}${esc(w)}</li>`)
       .join(

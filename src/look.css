@@ -180,7 +180,7 @@ hr {
 .tp-example em {
   color: var(--teal);
   padding: 1px 7px;
-  font-size: 11.5px;
+  font-size: 13px;
 }
 
 /* Top-five ranks are mile markers: a dark plate with the number and an orange lane under it. */
@@ -368,10 +368,10 @@ hr {
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  /* Sentence case reads faster than capitals; the frame, tilt and ink keep the stamp look. */
+  letter-spacing: 0.01em;
   cursor: pointer;
   rotate: -2deg;
   filter: url(#st-ink);
@@ -409,8 +409,6 @@ hr {
   .qg-stamp {
     justify-content: center;
     padding: 4px 6px;
-    font-size: 11px;
-    letter-spacing: 0.05em;
   }
   .qg-stamp.qg-more {
     grid-column: 1 / -1;
@@ -422,7 +420,6 @@ hr {
   .qg-stamp {
     gap: 4px;
     padding: 4px;
-    letter-spacing: 0.02em;
   }
   .qg-stamp .icon {
     width: 16px;
@@ -466,7 +463,7 @@ hr {
   align-items: center;
   padding: 0 22px;
   border-left: 2px dotted var(--perf);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -527,7 +524,7 @@ hr {
 }
 .qg-tag small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -550,7 +547,7 @@ hr {
 }
 .qg-gh {
   margin: 12px 0 2px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -712,7 +709,7 @@ div.qg-row {
   background-size: 9px 6px;
   background-repeat: repeat-x;
   background-position: 4px 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 .qg-foot p {

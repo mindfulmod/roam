@@ -187,7 +187,7 @@ function showRankingMethod() {
   const row = (ic, title, line, more, links) =>
     `<section class="method-block"><span class="mb-icon">${icon(ic)}</span><div><h3>${title}</h3><p class="mb-line">${line}</p><details class="soft-fold"><summary>More</summary>${more.map((t) => `<p>${t}</p>`).join('')}${links ? `<p class="mb-links">${links}</p>` : ''}</details></div></section>`;
   showModal(
-    `<div class="modalcontent method-sheet"><span class="eyebrow">HOW RANKS WORK</span><h2>Simple, and fair.</h2>${row(
+    `<div class="modalcontent method-sheet"><span class="eyebrow">How ranks work</span><h2>Simple, and fair.</h2>${row(
       'book',
       'Sights',
       'Most read on Wikipedia, within the same city.',

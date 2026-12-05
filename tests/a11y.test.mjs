@@ -4,11 +4,12 @@
 // and a sensible heading outline. tests/a11y-scan.mjs prints the same findings for a pass by hand.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
 import { smallTargets } from './a11y-tap.mjs';
+import { hardText } from './a11y-text.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -124,6 +125,59 @@ test('controls on phone screens have a 44px touch area', async () => {
     await page.waitForTimeout(900);
     for (const t of await smallTargets(page)) if (!EXEMPT.test(t)) found.push(`${hash}: ${t}`);
     await page.context().close();
+  }
+  assert.deepEqual(found, []);
+});
+
+// Text easy on tired, astigmatic or skimming eyes: nothing under 13px, no thin weights, no long
+// all-caps runs, no cramped paragraphs. Map labels (12px, country names in caps as on any map)
+// and the ink on a passport stamp drawing are art, not reading, so they are left out.
+const ART = /^span\.atlas-label/;
+test('text on phone screens is 13px or larger, never thin, never long caps', async () => {
+  const found = [];
+  const look = async (opts, open) => {
+    const page = await openApp(browser, origin, opts);
+    await page.waitForTimeout(900);
+    if (open) {
+      await page.evaluate((s) => document.querySelector(s)?.click(), open);
+      await page.waitForTimeout(600);
+    }
+    for (const t of await hardText(page)) if (!ART.test(t)) found.push(`${opts.hash}: ${t}`);
+    await page.context().close();
+  };
+  for (const hash of [...SIGNED_OUT, ...TOUCH, '#/city/kyoto?tab=practical', '#/about'])
+    await look({ hash });
+  await look({ hash: '#/city/kyoto' }, '.placecard');
+  for (const hash of SIGNED_IN) {
+    const s = signedIn();
+    await look({ ...s, hash: hash.replace('TRIP', s.trip) });
+  }
+  assert.deepEqual([...new Set(found)], []);
+});
+
+// The same floor in the style sheets and inline styles, so a screen the test above does not
+// open cannot slip under it either.
+test('no style sets text under 13px', () => {
+  const ok = /^(\.atlas-label[^{]*|\.st-stamp \.date) \{$/;
+  const found = [];
+  const files = [
+    ...readdirSync('src')
+      .filter((f) => /\.(css|js)$/.test(f))
+      .map((f) => 'src/' + f),
+    ...readdirSync('src/app').map((f) => 'src/app/' + f),
+  ];
+  for (const f of files) {
+    let sel = '';
+    readFileSync(f, 'utf8')
+      .split('\n')
+      .forEach((line, i) => {
+        if (/\{\s*$/.test(line)) sel = line.trim();
+        for (const m of line.matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?([\d.]+)(px|rem|em)\b/g)) {
+          const px = m[2] === 'px' ? +m[1] : m[2] === 'rem' ? m[1] * 16 : null;
+          if (px !== null && px > 0 && px < 13 && !ok.test(sel))
+            found.push(`${f}:${i + 1} ${sel} ${m[0]}`);
+        }
+      });
   }
   assert.deepEqual(found, []);
 });

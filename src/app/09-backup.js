@@ -93,7 +93,7 @@ function importPreview(obj) {
   const incoming = cleanState(obj.state);
   window.pendingImport = incoming;
   showModal(
-    `<div class="modalcontent"><span class="eyebrow">BRING YOUR JOURNEY WITH YOU</span><h2>Import this trip?</h2><p class="muted">This backup contains ${incoming.trip.length} destinations, ${incoming.saved.length} saved places, ${Object.keys(incoming.stays).length} stays and ${Object.keys(incoming.notes).length} notes.</p><p style="font-size:13px">Merge keeps your current destinations and saved places, and applies the imported days and notes. Replace starts from the backup.</p><div class="actions"><button class="btn" data-action="import-merge">Merge with this device</button><button class="btn light" data-action="import-replace">Replace this device’s plan</button></div></div>`,
+    `<div class="modalcontent"><span class="eyebrow">Bring your journey with you</span><h2>Import this trip?</h2><p class="muted">This backup contains ${incoming.trip.length} destinations, ${incoming.saved.length} saved places, ${Object.keys(incoming.stays).length} stays and ${Object.keys(incoming.notes).length} notes.</p><p style="font-size:13px">Merge keeps your current destinations and saved places, and applies the imported days and notes. Replace starts from the backup.</p><div class="actions"><button class="btn" data-action="import-merge">Merge with this device</button><button class="btn light" data-action="import-replace">Replace this device’s plan</button></div></div>`,
     'Import trip backup',
   );
 }
