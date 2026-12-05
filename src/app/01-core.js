@@ -249,8 +249,11 @@ let browseQuery = '',
   mapDiet = 'all',
   modalFocus = null,
   toastTimer = null;
+// One formatter, made once: toLocaleString builds a new one on every call, which added up to
+// ~50 ms on a slow phone for a city page full of prices.
+const NUM_FMT = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 function num(n) {
-  return Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  return NUM_FMT.format(Number(n));
 }
 function money(n, c) {
   return `${c} ${num(n)}`;

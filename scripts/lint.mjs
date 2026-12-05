@@ -33,7 +33,8 @@ const lint = (sourceType, extra) =>
     },
   });
 
-// The app: one joined script. Leaflet (L) and the data (DATA) come before it in the build.
+// The app: one joined script. Leaflet (L), the data (DATA) and the skyline file's name (SKY_FILE)
+// come before it in the build.
 const files = await Promise.all(
   SCRIPT_FILES.map(async (f) => ({ f, text: await readFile(path.join(root, f), 'utf8') })),
 );
@@ -48,7 +49,11 @@ const where = (line) => {
   return `${s.f}:${line - s.line + 1}`;
 };
 const out = [];
-const [app] = await lint('script', { L: 'readonly', DATA: 'readonly' }).lintText(joined);
+const [app] = await lint('script', {
+  L: 'readonly',
+  DATA: 'readonly',
+  SKY_FILE: 'readonly',
+}).lintText(joined);
 for (const m of app.messages) out.push(`${where(m.line)}  ${m.message} (${m.ruleId})`);
 // The offline helper runs on its own, as a service worker.
 const [sw] = await lint('script', { ...globals.serviceworker, __CORE__: 'readonly' }).lintFiles([

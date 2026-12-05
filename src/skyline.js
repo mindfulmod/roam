@@ -4,6 +4,8 @@
 // logo), and the two-lane road along the bottom with the orange line painted on it.
 // A city's recipe is a short object in data/skylines.json (see skyKey below); the drawing is made
 // here on the phone, so each city costs about 100 bytes of data and no picture download.
+// The hosted build serves this file on its own (sky.<hash>.js), fetched the first time a city page
+// opens, so the first visit doesn't carry it; citySkyline in 12-city.js places the strip.
 //
 // Local mark coordinates: origin at the base centre, y goes up as negative numbers, 1 unit = 1 px
 // of the 1200 x 300 strip. Marks are filled with even-odd, so a closed subpath inside a shape is a
@@ -2842,9 +2844,3 @@ SKY_MARKS.pumpkin = () => {
     c,
   ];
 };
-
-// The strip on a city page, under the cover photo. Drawn once per visit to the page.
-function citySkyline(c) {
-  if (!c.skyline) return '';
-  return `<figure class="skyline-strip">${skylineSvg(c.id, c.skyline, `${esc(c.name)} skyline, drawn for Tandem Roads`)}</figure>`;
-}
