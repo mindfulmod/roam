@@ -1,6 +1,6 @@
 // Pulls the parts of each country's Government of Canada travel advice page that the quick guide
-// summarises (advisory level, emergency numbers, plugs are not there), so data/guide.json can be
-// checked against them. Runs in Actions (guide-official.yml); prints one block per country.
+// summarises (advisory level and emergency numbers), so data/guide.json can be checked against
+// them. A changed advisory level prints a MISMATCH line: update `advisory` in data/guide.json. Runs in Actions (guide-official.yml); prints one block per country.
 import { readFile } from 'node:fs/promises';
 
 const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.meta.url), 'utf8'));
@@ -28,6 +28,15 @@ for (const [name, g] of Object.entries(guide.countries)) {
     const emerg =
       grab(t, /Emergency services (In case|Dial|Call|For emergency)/i, 300) ||
       grab(t, /In case of emergency/i, 300);
+    const LEVELS = [
+      '',
+      'Take normal security precautions',
+      'Exercise a high degree of caution',
+      'Avoid non-essential travel',
+      'Avoid all travel',
+    ];
+    const ours = LEVELS[g.advisory?.[0] || 0];
+    if (level && level !== ours) console.log(`MISMATCH ${name}: ours "${ours}", now "${level}"`);
     console.log(`### ${name}\nLEVEL: ${level}\nOURS: ${g.emergency}\nGAC: ${emerg}\n`);
   } catch (e) {
     console.log(`### ${name}\nERROR ${e.message}\n`);

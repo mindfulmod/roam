@@ -40,6 +40,14 @@ const QG = {
     'Bottled or filtered only',
   ],
   pay: ['', 'Cards almost everywhere', 'Cards and cash both needed', 'Mostly cash'],
+  // The Government of Canada's four advice levels, in its own words.
+  advisory: [
+    '',
+    'Take normal security precautions',
+    'Exercise a high degree of caution',
+    'Avoid non-essential travel',
+    'Avoid all travel',
+  ],
 };
 // A short verdict for the stamps under the city's glance tiles.
 const QG_SHORT = {
@@ -124,6 +132,20 @@ function cityGuide(c) {
       ),
     ]);
   // Staying safe and well
+  if (kk.advisory) {
+    const gc = (kk.sources || []).find((x) => x.url.includes('travel.gc.ca'));
+    rows.push([
+      'well',
+      qgRow(
+        'advisory',
+        'info',
+        'Government of Canada advice',
+        QG.advisory[kk.advisory[0]],
+        `Level ${kk.advisory[0]} of 4, as of ${esc(new Date(kk.advisory[1] + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. Advice can change overnight, and some regions have their own level.${gc ? ' ' + external(gc.url, 'Read the current advice ↗') : ''}`,
+        qgMeter(kk.advisory[0], 4, `Advice level ${kk.advisory[0]} of 4`),
+      ),
+    ]);
+  }
   if (watch)
     rows.push([
       'well',
