@@ -538,7 +538,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + rdCardHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') initTripMap();

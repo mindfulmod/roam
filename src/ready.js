@@ -1,0 +1,294 @@
+// Calm before and during the trip. People worry most about what they might forget (papers,
+// bookings, money, plugs, medicines) and, once there, about what today holds and what to do if
+// something goes wrong. So the Route tab of a planned trip carries one card that changes with
+// the calendar:
+//   - before the trip, "Ready to go": a short list made for this trip's countries and places,
+//     each row ticked when done, the ones worth doing now marked, a countdown beside it
+//   - on the trip, "Today": which day, where, the stops, tomorrow's move, the local emergency
+//     numbers as call buttons and the stay's address, big enough to show a driver
+//   - afterwards, nothing
+// Ticks are kept with the plan (S.checklist, ids start "rd-").
+
+// When each kind of row is worth doing, in days before the first day.
+const RD_DUE = {
+  passport: 90,
+  health: 42,
+  permit: 30,
+  book: 30,
+  insurance: 21,
+  medicine: 14,
+  cash: 7,
+  plug: 7,
+  data: 7,
+  offline: 2,
+};
+const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
+
+// Today as a date string, and the plan's first and last days.
+function rdDates() {
+  if (!S.startDate || !S.trip.length) return null;
+  const first = S.startDate,
+    span = totalDays() + transferDays(),
+    d = new Date(first + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + span - 1);
+  return { first, last: d.toISOString().slice(0, 10), span, today: tlToday() };
+}
+
+// Every day of the plan in order, as buildDaysHtml lays them out: city days, then a travel day
+// between two cities.
+function rdDayList() {
+  const out = [];
+  for (let ci = 0; ci < S.trip.length; ci++) {
+    const c = C[S.trip[ci]];
+    for (const day of citySchedule(c).bins) out.push({ city: c, items: day.items, day });
+    const next = C[S.trip[ci + 1]];
+    if (next) out.push({ city: c, to: next, leg: leg(c, next) });
+  }
+  return out;
+}
+
+const rdCountries = () => {
+  const seen = new Map();
+  for (const id of S.trip) {
+    const c = C[id];
+    if (c?.countryGuide && !seen.has(c.country)) seen.set(c.country, c.countryGuide);
+  }
+  return seen;
+};
+const rdJoin = (xs) => listNames([...new Set(xs)]);
+
+// The rows for this trip, from its countries' quick guide and the places in its days.
+function rdItems() {
+  const k = rdCountries(),
+    rows = [];
+  const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
+  add('passport', 'book', 'Passport', 'Valid 6+ months after you fly home');
+  const permits = [];
+  for (const [n, g] of k)
+    for (const r of g.rules || [])
+      if (/ETIAS|\bETA\b|NepaliPort|e-?visa|Electronic Travel/i.test(r)) permits.push([n, r]);
+  if (permits.length) {
+    const kind = (r) =>
+      /ETIAS/.test(r)
+        ? 'ETIAS'
+        : /NepaliPort/.test(r)
+          ? 'NepaliPort'
+          : /e-?visa/i.test(r)
+            ? 'e-visa'
+            : 'ETA';
+    add(
+      'permit',
+      'sign',
+      'Entry permit',
+      `${rdJoin(permits.map(([, r]) => kind(r)))} online`,
+      permits.map(([n, r]) => `<p><b>${esc(n)}</b> ${esc(r)}</p>`).join(''),
+    );
+  }
+  const places = rdDayList().flatMap((d) => d.items || []),
+    must = places.filter((p) => RD_MUST.has(p.reservation)),
+    worth = places.filter((p) => p.reservation === 'Recommended');
+  if (must.length || worth.length) {
+    const link = (p) =>
+      `<button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>`;
+    add(
+      'book',
+      'calendar',
+      'Book ahead',
+      must.length
+        ? `${must.length} must-book${worth.length ? `, ${worth.length} worth it` : ''}`
+        : `${worth.length} worth booking`,
+      `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}`,
+    );
+  }
+  add('insurance', 'shield', 'Travel insurance', 'Health cover abroad');
+  const clinic = [...k].filter(([, g]) =>
+    /malaria|yellow fever|travel clinic|typhoid|rabies|hepatitis/i.test(g.health || ''),
+  );
+  if (clinic.length)
+    add(
+      'health',
+      'health',
+      'Travel clinic',
+      '6 weeks before',
+      clinic.map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.health)}</p>`).join(''),
+    );
+  const meds = [...k].flatMap(([n, g]) =>
+    (g.rules || [])
+      .filter((r) => /medicin|prescription|pseudoephedrine|codeine/i.test(r))
+      .map((r) => [n, r]),
+  );
+  add(
+    'medicine',
+    'bag',
+    'Medicines',
+    meds.length ? `Rules in ${rdJoin(meds.map(([n]) => n))}` : 'Pack in your carry-on',
+    meds.map(([n, r]) => `<p><b>${esc(n)}</b> ${esc(r)}</p>`).join(''),
+  );
+  const cashy = [...k].filter(([, g]) => (g.pay?.[0] || 1) >= 2),
+    money = [...new Set(S.trip.map((id) => C[id].currency).filter(Boolean))];
+  add(
+    'cash',
+    'coin',
+    cashy.length ? 'Some cash' : 'Cards',
+    cashy.length ? `Carry some ${money.join(', ')}` : 'Cards work almost everywhere',
+    [...k]
+      .filter(([, g]) => g.pay?.[1])
+      .map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.pay[1])}</p>`)
+      .join(''),
+  );
+  const plugs = [...k].filter(([, g]) => g.plugs);
+  if (plugs.length)
+    add(
+      'plug',
+      'plug',
+      'Plug adapter',
+      `Type ${rdJoin(
+        plugs.flatMap(([, g]) =>
+          g.plugs
+            .split('·')[0]
+            .split(',')
+            .map((x) => x.trim()),
+        ),
+      )}`,
+      plugs.length > 1
+        ? plugs.map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.plugs)}</p>`).join('')
+        : `<p>${esc(plugs[0][1].plugs)}</p>`,
+    );
+  add('data', 'phone', 'Phone data', 'eSIM or roaming plan');
+  add(
+    'offline',
+    'download',
+    'Offline copy',
+    'Open your days once on wifi',
+    `<p>Pages you open stay on this phone. Save a backup too.</p><button class="btn light small" data-action="export">${icon('download')} Save a backup</button>`,
+  );
+  return rows.map((r) => ({ ...r, due: RD_DUE[r.id], done: S.checklist.includes('rd-' + r.id) }));
+}
+
+function rdRow(r, left) {
+  const soon = !r.done && left != null && left <= r.due;
+  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${soon ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
+  const cls = `rd-row${r.done ? ' done' : ''}`;
+  return r.more
+    ? `<details class="${cls}" data-keep="rd-${r.id}"><summary>${top}${icon('down')}</summary><div class="qg-more">${r.more}</div></details>`
+    : `<div class="${cls}">${top}</div>`;
+}
+
+// "Ready to go": one line until opened, so the plan stays light.
+function rdReadyHtml(dates) {
+  const rows = rdItems(),
+    left = dates ? tpDays(dates.today, dates.first) : null,
+    done = rows.filter((r) => r.done).length,
+    order = [...rows].sort((a, b) => a.done - b.done || b.due - a.due),
+    ring = `<span class="rd-ring" style="--p:${Math.round((done / rows.length) * 100)}" role="img" aria-label="${done} of ${rows.length} ready"><b>${done}</b><small>/${rows.length}</small></span>`,
+    when =
+      left == null
+        ? 'Add dates to see when'
+        : left === 0
+          ? 'Today!'
+          : left === 1
+            ? 'Tomorrow'
+            : left < 22
+              ? `${left} days to go`
+              : left < 120
+                ? `${Math.round(left / 7)} weeks to go`
+                : `${Math.round(left / 30.4)} months to go`;
+  return `<details class="rd-card rd-ready" data-keep="ready"><summary>${ring}<span class="rd-title"><h2>${done === rows.length ? 'All set' : 'Ready to go'}</h2><small>${icon('calendar')}${esc(when)}</small></span>${icon('down')}</summary><div class="rd-rows" id="rd-rows">${order.map((r) => rdRow(r, left)).join('')}</div></details>`;
+}
+
+// "110 police · 119 ambulance, fire" -> call buttons.
+function rdCalls(text) {
+  const out = [];
+  for (const part of String(text || '').split(/·|;/)) {
+    const m = part.trim().match(/^(\d{2,4})\s*(?:\(([^)]*)\))?\s*(.*)$/);
+    if (!m) continue;
+    const what = (m[3] || 'all emergencies').split(',')[0].trim();
+    out.push(
+      `<a class="rd-call" href="tel:${m[1]}">${icon('phone')}<b>${m[1]}</b><small>${esc(what.charAt(0).toUpperCase() + what.slice(1))}</small></a>`,
+    );
+    const inner = m[2]?.match(/^(\d{2,4})\s*(.*)$/);
+    if (inner)
+      out.push(
+        `<a class="rd-call" href="tel:${inner[1]}">${icon('phone')}<b>${inner[1]}</b><small>${esc(inner[2] ? inner[2].charAt(0).toUpperCase() + inner[2].slice(1) : '')}</small></a>`,
+      );
+  }
+  return out.join('');
+}
+
+// "Today", on the trip: open at the top of the Route tab.
+function rdTodayHtml(dates) {
+  const list = rdDayList(),
+    i = tpDays(dates.first, dates.today),
+    d = list[i];
+  if (!d) return '';
+  const c = d.city,
+    here = d.to ? d.to : c,
+    k = here.countryGuide || {},
+    next = list[i + 1],
+    stay = S.stays[here.id],
+    areas = (d.items || []).map((p) => p.area).filter((x, j, a) => x && a.indexOf(x) === j);
+  const title = d.to
+    ? `${c.name} to ${d.to.name}`
+    : d.items.length
+      ? areas.slice(0, 2).join(' & ') || c.name
+      : 'A free day';
+  const stops = d.to
+    ? `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
+    : d.items.length
+      ? `<div class="rd-stops">${d.items.map((p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}</div>`
+      : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
+  const tomorrow =
+    next?.to && !d.to
+      ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>`
+      : '';
+  const calls = rdCalls(k.emergency);
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span><button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${tomorrow}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}</div></section>`;
+}
+
+// The card for the plan's dates, or nothing once the trip is over.
+function rdCardHtml() {
+  if (!S.trip.length) return '';
+  const dates = rdDates();
+  if (dates && dates.today > dates.last) return '';
+  if (dates && dates.today >= dates.first) return rdTodayHtml(dates);
+  return rdReadyHtml(dates);
+}
+
+// A tick changes the ring and the row in place, without drawing the page again.
+function rdTicked(input) {
+  const row = input.closest('.rd-row');
+  if (!row) return;
+  row.classList.toggle('done', input.checked);
+  const card = row.closest('.rd-ready'),
+    all = card.querySelectorAll('.rd-tick input'),
+    done = [...all].filter((x) => x.checked).length,
+    ring = card.querySelector('.rd-ring');
+  ring.style.setProperty('--p', Math.round((done / all.length) * 100));
+  ring.setAttribute('aria-label', `${done} of ${all.length} ready`);
+  ring.querySelector('b').textContent = done;
+  card.querySelector('.rd-title h2').textContent = done === all.length ? 'All set' : 'Ready to go';
+  if (input.checked) row.querySelector('.rd-soon')?.remove();
+  if (done === all.length) toast('All set. Enjoy the trip!');
+}
+
+// The stay's name and address, large, to show a driver or ask the way.
+function rdShowStay(cid) {
+  const s = S.stays[cid],
+    c = C[cid];
+  if (!s) return;
+  showModal(
+    `<div class="rd-stay"><span class="eyebrow">${esc(c.name)}</span><h2>${esc(s.label)}</h2>${s.address ? `<p class="rd-address">${esc(s.address)}</p>` : ''}<div class="actions">${external(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`, `${icon('route')} Directions`, 'btn')}</div></div>`,
+    'My stay',
+  );
+}
+
+// Opens today's day in the plan below and brings it into view.
+function rdOpenDay(n) {
+  const d = $(`.trippage details[data-keep="day-${n}"]`);
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({
+    block: 'start',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
+}

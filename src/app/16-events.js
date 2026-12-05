@@ -167,6 +167,8 @@ document.addEventListener('click', (e) => {
     if (b.hasAttribute('data-jump')) $('#region-chips')?.scrollIntoView({ block: 'start' });
   } else if (a === 'grid-more') moreGrid();
   else if (a === 'qg-jump') qgJumpTo(id, b.dataset.key);
+  else if (a === 'rd-stay') rdShowStay(id);
+  else if (a === 'rd-day') rdOpenDay(id);
   else if (a === 'city-tab') {
     const target = '#/city/' + id + '?tab=' + b.dataset.tab;
     if (location.hash === target) renderCity(id, b.dataset.tab);
@@ -346,6 +348,7 @@ document.addEventListener('change', (e) => {
       ? [...new Set([...S.checklist, t.dataset.checklist])]
       : S.checklist.filter((x) => x !== t.dataset.checklist);
     persist();
+    rdTicked(t);
   } else if (t.id === 'source-city' || t.id === 'source-type') renderSources();
   if (tripChange) {
     persist();
