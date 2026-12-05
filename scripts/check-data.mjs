@@ -167,6 +167,79 @@ for (const id of meta.cityOrder) {
       err(`${p.id}: photo file ${ph.data} is missing`);
   }
 }
+// The traveller's quick guide (data/guide.json, src/guide.js).
+{
+  const guide = await readJson('data/guide.json'),
+    countryOf = {};
+  for (const id of meta.cityOrder)
+    countryOf[id] = (await readJson(`data/cities/${id}.json`)).country;
+  const used = new Set(Object.values(countryOf));
+  const scale = (where, v, max) =>
+    (Array.isArray(v) &&
+      Number.isInteger(v[0]) &&
+      v[0] >= 1 &&
+      v[0] <= max &&
+      typeof v[1] === 'string') ||
+    err(`guide ${where}: needs [1-${max}, "note"]`);
+  const srcs = (where, s) =>
+    (s || []).forEach(
+      (x) =>
+        (x.title && /^https:\/\//.test(x.url)) ||
+        err(`guide ${where}: bad source ${JSON.stringify(x)}`),
+    );
+  const C_KEYS = [
+    'english',
+    'water',
+    'pay',
+    'tip',
+    'plugs',
+    'emergency',
+    'drive',
+    'watch',
+    'rules',
+    'dress',
+    'health',
+    'checked',
+    'sources',
+  ];
+  for (const [k, g] of Object.entries(guide.countries)) {
+    if (!used.has(k)) err(`guide: country "${k}" has no city`);
+    for (const x of Object.keys(g)) if (!C_KEYS.includes(x)) err(`guide ${k}: unknown key ${x}`);
+    for (const [x, m] of [
+      ['english', 4],
+      ['water', 3],
+      ['pay', 3],
+      ['watch', 3],
+    ])
+      if (g[x]) scale(`${k}.${x}`, g[x], m);
+    if (g.drive && !['L', 'R'].includes(g.drive)) err(`guide ${k}: drive is L or R`);
+    srcs(k, g.sources);
+  }
+  for (const k of used) if (!guide.countries[k]) warn(`guide: no country notes for ${k}`);
+  const K = [
+    'transit',
+    'watch',
+    'english',
+    'views',
+    'wildlife',
+    'pack',
+    'health',
+    'rules',
+    'checked',
+    'sources',
+  ];
+  for (const [id, g] of Object.entries(guide.cities)) {
+    if (!countryOf[id]) err(`guide: unknown city ${id}`);
+    for (const x of Object.keys(g)) if (!K.includes(x)) err(`guide ${id}: unknown key ${x}`);
+    if (g.transit) scale(`${id}.transit`, g.transit, 5);
+    if (g.watch) scale(`${id}.watch`, g.watch, 3);
+    for (const x of ['pack', 'rules'])
+      if (g[x] && !Array.isArray(g[x])) err(`guide ${id}: ${x} is a list`);
+    srcs(id, g.sources);
+  }
+  const missing = meta.cityOrder.filter((id) => !guide.cities[id]);
+  if (missing.length) warn(`guide: ${missing.length} cities have no city notes yet`);
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

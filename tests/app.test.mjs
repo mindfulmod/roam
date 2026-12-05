@@ -24,6 +24,8 @@ const SCREENS = [
   '#/city/tokyo?tab=food',
   '#/city/tokyo?tab=shop',
   '#/city/tokyo?tab=practical',
+  '#/city/tokyo?tab=arrival',
+  '#/city/paris?tab=arrival',
   '#/city/tokyo?tab=sources',
   '#/map',
   '#/map/kyoto',
@@ -1774,6 +1776,27 @@ test('photos show whole: a tall photo in a wide frame is not cropped and sits on
     'no photo loses more than a sliver',
   );
   assert.ok(r.filter((x) => x.fill).length > 2, 'contained photos have the blurred fill');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test("the traveller's quick guide: stamps under the glance tiles open their row in Practical", async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/tokyo' });
+  await page.waitForSelector('.qg-stamps');
+  assert.equal(await page.locator('.qg-stamp').count(), 5);
+  await page.click('.qg-stamp[data-key="water"]');
+  await page.waitForSelector('#qg-water.qg-flash');
+  assert.match(page.url(), /tab=arrival/);
+  const guide = page.locator('#city-guide');
+  for (const id of ['transit', 'watch', 'english', 'pay', 'tip', 'rules', 'views', 'pack'])
+    assert.equal(await guide.locator('#qg-' + id).count(), 1, id);
+  // Views lists the city's own viewpoints, and each opens its place.
+  await guide.locator('.qg-place').first().click();
+  await page.waitForSelector('.modal');
+  // A city with only its country's notes still gets the guide, without the city rows.
+  await go(page, '#/city/paris?tab=arrival');
+  await page.waitForSelector('#city-guide #qg-english');
+  assert.equal(await page.locator('#qg-transit').count(), 0);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

@@ -338,3 +338,364 @@ hr {
     --sk-road: #3d3935;
   }
 }
+
+/* Traveller's quick guide (src/guide.js).
+   Under the glance tiles: rubber stamps with the four questions people ask first.
+   In the Practical tab: the guide is a ticket. The country sits on a torn-off stub, plugs,
+   emergency numbers and the driving side hang on luggage tags, and every scale is a short road
+   of segments, each filled one a dark lane beside an orange lane. */
+.qg-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 4px 0 18px;
+  padding: 4px 2px;
+}
+.qg-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  rotate: -2deg;
+  filter: url(#st-ink);
+}
+.qg-stamp:nth-child(even) {
+  rotate: 1.5deg;
+}
+.qg-stamp .icon {
+  width: 18px;
+  height: 18px;
+}
+/* The kindest answers are stamped in orange ink. */
+.qg-transit-5,
+.qg-transit-4,
+.qg-watch-1,
+.qg-english-4,
+.qg-english-3,
+.qg-water-1 {
+  color: var(--teal);
+}
+.qg-stamp.qg-more {
+  border-style: dashed;
+  color: var(--muted);
+}
+.qg-stamp:hover,
+.qg-stamp:focus-visible {
+  rotate: 0deg;
+}
+@media (max-width: 640px) {
+  .qg-stamps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .qg-stamp {
+    justify-content: center;
+    padding: 4px 6px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .qg-stamp.qg-more {
+    grid-column: 1 / -1;
+    min-height: 40px;
+  }
+}
+
+.quickguide {
+  position: relative;
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  overflow: hidden;
+}
+.qg-head {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.qg-head > div {
+  padding: 18px 20px 14px;
+}
+.qg-head h3 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+.qg-head h3::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 7px;
+  margin-top: 9px;
+  background: var(--lanes);
+}
+/* The stub: torn off along a perforated line, with a bite out of the top and bottom. */
+.qg-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  border-left: 2px dotted var(--perf);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.qg-stub::before,
+.qg-stub::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.qg-stub::before {
+  top: -12px;
+}
+.qg-stub::after {
+  bottom: -12px;
+}
+/* Luggage tags: a pointed end with a punched hole. */
+.qg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px 4px;
+}
+.qg-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 24px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+}
+.qg-tag::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+}
+.qg-tag .icon {
+  width: 16px;
+  height: 16px;
+}
+.qg-tag small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qg-group {
+  padding: 8px 20px 4px;
+}
+/* Wide screens: the four groups sit in two columns. */
+@media (min-width: 960px) {
+  .qg-body {
+    columns: 2;
+    column-gap: 0;
+  }
+  .qg-row {
+    break-inside: avoid;
+  }
+  .qg-gh {
+    break-after: avoid;
+  }
+}
+.qg-gh {
+  margin: 12px 0 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.qg-row {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 8px;
+  scroll-margin-top: 90px;
+}
+.qg-gh + .qg-row {
+  border-top: 0;
+}
+.qg-ico {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal-fill) 13%, transparent);
+}
+.qg-ico .icon {
+  width: 21px;
+  height: 21px;
+}
+.qg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.qg-top h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.qg-verdict {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  color: var(--teal);
+}
+.qg-main p {
+  margin: 4px 0 0;
+  color: var(--ink);
+  opacity: 0.86;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+/* A scale is a short stretch of road: filled segments carry both lanes. */
+.qg-meter {
+  display: inline-flex;
+  gap: 3px;
+}
+.qg-meter i {
+  width: 20px;
+  height: 9px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.qg-meter i.on {
+  box-shadow: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 6px / 100% 3px no-repeat;
+}
+.qg-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.qg-list li {
+  position: relative;
+  padding: 3px 0 3px 20px;
+}
+/* Each point starts with a short two-lane dash. */
+.qg-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 11px;
+  height: 6px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4px / 100% 2px no-repeat;
+}
+.qg-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.qg-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 12px 4px 8px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qg-place .icon {
+  width: 16px;
+  height: 16px;
+}
+.qg-foot {
+  margin-top: 8px;
+  padding: 12px 20px 16px;
+  background-image: radial-gradient(circle, var(--perf) 1.6px, transparent 2px);
+  background-size: 9px 6px;
+  background-repeat: repeat-x;
+  background-position: 4px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.qg-foot p {
+  margin: 6px 0 0;
+}
+.qg-src a {
+  color: var(--muted);
+}
+.qg-flash {
+  animation: qg-flash 1.6s ease-out;
+}
+@keyframes qg-flash {
+  0%,
+  30% {
+    background: color-mix(in srgb, var(--teal-fill) 16%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+@media (max-width: 640px) {
+  .qg-head > div,
+  .qg-group,
+  .qg-foot {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .qg-tags {
+    padding: 12px 14px 2px;
+  }
+  .qg-stub {
+    padding: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qg-flash {
+    animation: none;
+    outline: 2px solid var(--teal-fill);
+  }
+}
