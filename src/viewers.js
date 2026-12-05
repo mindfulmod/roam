@@ -349,7 +349,7 @@ async function vwShareSheet(trip) {
     `<h2 id="modal-heading">Who can see “${esc(title)}”</h2><p class="lead vw-state">${icon(sh.letting_in && sh.viewers.length ? 'eye' : 'eyeoff')} ${esc(vwState(sh))}</p>` +
     `<fieldset class="vw-choices"><legend>Your choice</legend>${VW_CHOICES.map(([k, t, d]) => `<label class="vw-choice"><input type="radio" name="vw-choice" value="${k}" data-trip="${trip}" ${k === mine ? 'checked' : ''}><span><strong>${t}</strong><small>${d}</small></span></label>`).join('')}</fieldset>` +
     (others.length
-      ? `<ul class="tg-who vw-others">${others.map((c) => `<li>${acctAvatar(c)}<span><strong>${esc(c.name)}</strong><small>${esc(label(c.choice))}</small></span></li>`).join('')}</ul><p class="filter-note">The trip uses the most private choice. Opening it needs everyone; closing it needs one of you.</p>`
+      ? `<ul class="tg-who vw-others">${others.map((c) => `<li>${acctAvatar(c)}<span><strong>${esc(c.name)}</strong><small>${esc(label(c.choice))}</small></span></li>`).join('')}</ul><p class="filter-note">The most private choice wins.</p>`
       : '') +
     `<h3>Friends it is shared with</h3>${
       sh.viewers.length

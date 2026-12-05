@@ -836,3 +836,40 @@ div.qg-row {
 .allowance .allow-what span {
   margin-left: 4px;
 }
+/* Place card facts as small icon chips instead of a dotted sentence. */
+.placemeta .pm-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.placemeta .pm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.placemeta .pm .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.65;
+}
+.cp-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cp-days .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.65;
+}
+.g-tile label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.g-tile label .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.7;
+}

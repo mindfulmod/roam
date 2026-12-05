@@ -225,7 +225,7 @@ function renderBudget() {
     if (B().origin) persist();
   }
   $('#app').innerHTML =
-    `<div class="wrap budget-page"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="budget-head"><h1>Where can my budget take me?</h1><p>Tell us roughly what you’d spend and where you’re leaving from. We’ll show the places that fit, flights and hotels included.</p></div>${budgetForm()}<div id="budget-results"></div>${footer()}</div>`;
+    `<div class="wrap budget-page"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="budget-head"><h1>Where can my budget take me?</h1><p>Your budget and home city. We find places that fit, flights and hotels in.</p></div>${budgetForm()}<div id="budget-results"></div>${footer()}</div>`;
   renderBudgetResults();
 }
 function budgetCard(x) {
@@ -396,7 +396,7 @@ function yearStrip(c, days = S.days[c.id] || c.days) {
       return `<button class="ybar s-${sn} ${y.m === m ? 'active' : ''} ${best ? 'best' : ''}" data-action="bud-month-pick" data-id="${y.m === m ? 0 : y.m}" aria-pressed="${y.m === m}" aria-label="${MONTHS_LONG[y.m - 1]}: ${busy[sn].toLowerCase()}${o ? `, about ${cash(y.est)}` : ''}${best ? ', one of the best months to visit' : ''}"><em>${best ? icon('sun') : ''}</em><i style="height:${h.toFixed(0)}%"></i><span>${MONTHS[y.m - 1][0]}</span></button>`;
     })
     .join('');
-  return `<div class="yearstrip"><div class="yearstrip-head"><strong>When to go</strong><small>${o ? `Cheapest in ${MONTHS_LONG[cheap.m - 1]}, about ${cash(cheap.est)}` : 'Tap a month to plan around it'}</small></div><div class="ybars" role="group" aria-label="The year by month">${bars}</div><div class="yearstrip-key"><span>${icon('sun')} best</span><span><i class="s-L"></i> quiet</span><span><i class="s-S"></i> moderate</span><span><i class="s-H"></i> busy</span><span><i class="s-P"></i> very busy</span>${o ? '<span>taller = pricier</span>' : ''}${m ? `<button class="inline-link" data-action="bud-month-pick" data-id="0">Any time</button>` : ''}</div></div>`;
+  return `<div class="yearstrip"><div class="yearstrip-head"><strong>When to go</strong>${o ? `<small>Cheapest in ${MONTHS_LONG[cheap.m - 1]}, about ${cash(cheap.est)}</small>` : ''}</div><div class="ybars" role="group" aria-label="The year by month">${bars}</div><div class="yearstrip-key"><span>${icon('sun')} best</span><span><i class="s-L"></i> quiet</span><span><i class="s-S"></i> moderate</span><span><i class="s-H"></i> busy</span><span><i class="s-P"></i> very busy</span>${o ? '<span>taller = pricier</span>' : ''}${m ? `<button class="inline-link" data-action="bud-month-pick" data-id="0">Any time</button>` : ''}</div></div>`;
 }
 // Rough door-to-door flying time from the home city, from the distance.
 function flightHours(c, o = budgetOrigin()) {
@@ -612,7 +612,7 @@ function showBudgetMath(id) {
         ? 'Round trip by train or bus'
         : `Round trip, economy · about ${num(niceRound(x.f.km))} km each way${x.k.via ? ' · ' + esc(x.k.via) : ''}`,
       x.parts.travel,
-    )}${row('Hotel', `${x.days} nights · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${range(c.dailyBudget, c.currency)} a person a day`, x.parts.daily)}${x.k.car ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages, not live prices. Peak season, holidays and last-minute bookings cost more. Shopping, big tours and travel insurance aren’t included.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
+    )}${row('Hotel', `${x.days} nights · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${range(c.dailyBudget, c.currency)} a person a day`, x.parts.daily)}${x.k.car ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages. Peak season costs more.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
     `${c.name} costs`,
   );
 }

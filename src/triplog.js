@@ -322,11 +322,11 @@ function tlNowHtml() {
   if (g)
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div></section>`;
   else
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Choose it from your trip’s cities, or add a place the guide does not have.' : 'No trip planned yet, so your location finds the nearest city in the guide. You can also add any place by name.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div></section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div></section>`;
   return (
     clock +
     card +
-    `<p class="filter-note">Your location is asked for only when you tap, used once to suggest a place, then dropped. No trail is kept.</p>` +
+    `<p class="filter-note">Location used once, never kept.</p>` +
     (TL.ready
       ? `<p class="filter-note tl-ready">${icon('check')} Ready for no signal: your trip’s cities and photos are kept on this phone.</p>`
       : '')

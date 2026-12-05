@@ -202,7 +202,7 @@ function stRipStrip(m) {
     posts = m.stops.filter((s) => s.ripples.length).sort((a, b) => went(b) - went(a));
   if (!posts.length) return '';
   const mine = stMine(m.st);
-  return `<section class="st-ripples" aria-labelledby="st-rip-h"><header><i class="st-rip-mark big">${icon('ripple')}</i><div><h2 id="st-rip-h">Where this trip led</h2><p>${mine ? 'Friends saved places from your story. Open one to see where it went next.' : 'Friends saved places from this story. Open one to see where it went next.'}</p></div></header><div class="st-rip-row">${posts
+  return `<section class="st-ripples" aria-labelledby="st-rip-h"><header><i class="st-rip-mark big">${icon('ripple')}</i><div><h2 id="st-rip-h">Where this trip led</h2><p>${mine ? 'Places friends saved from your story.' : 'Places friends saved from this story.'}</p></div></header><div class="st-rip-row">${posts
     .map((s) => {
       const went = s.ripples.filter((r) => r.went),
         later = went.flatMap((r) => stRipShots(r, '200px').slice(0, 2)).slice(0, 3),
@@ -219,7 +219,7 @@ function stRipStrip(m) {
     })
     .join(
       '',
-    )}</div><p class="st-rip-key"><span class="st-pin rip demo" style="--day:var(--teal)" aria-hidden="true"></span> On the map, a ring spreads from every place that led somewhere. Nothing here is counted or ranked.</p></section>`;
+    )}</div><p class="st-rip-key"><span class="st-pin rip demo" style="--day:var(--teal)" aria-hidden="true"></span> A ring marks each place that led somewhere.</p></section>`;
 }
 const stCommentWord = (n) => `${n} comment${n === 1 ? '' : 's'}`;
 // A photo's caption on its card: who took it (unless they were the only traveller), its words,
