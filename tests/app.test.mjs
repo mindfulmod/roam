@@ -672,6 +672,58 @@ test('the ripple shows where a story led, and saving from a friend says so', asy
   await viewer.context().close();
 });
 
+// Closing a place opened from "Where this trip led" leaves the reader where they were; only
+// "Show in trip log", or stepping on to another stop from a log card, moves the page.
+test('closing a place from the ripple strip keeps the scroll place', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
+  const y = () => page.evaluate(() => Math.round(scrollY));
+  const settle = () => page.waitForTimeout(900);
+  await page.evaluate(() =>
+    document.querySelector('.st-ripples').scrollIntoView({ block: 'center' }),
+  );
+  await settle();
+  const at = await y();
+  for (const k of [0, 1, 2]) {
+    await page.$eval(`.st-rip-card:nth-child(${k + 1})`, (el) => el.click());
+    await page.waitForTimeout(150);
+    await page.$eval('.st-sheet [data-action="story-stop-close"]', (el) => el.click());
+    await settle();
+    assert.equal(await y(), at, 'closing a ripple moved the page');
+  }
+  // From the ripple to its stop, then back out: still put.
+  await page.$eval('.st-rip-card', (el) => el.click());
+  await page.$eval('.st-sheet [data-action="story-stop"]', (el) => el.click());
+  await page.waitForTimeout(150);
+  assert.equal(await page.locator('.st-sheet [data-action="story-find"]').count(), 1);
+  await page.$eval('.st-sheet [data-action="story-stop-close"]', (el) => el.click());
+  await settle();
+  assert.equal(await y(), at, 'closing the stop moved the page');
+  // Asked for, the page goes to the stop in the log.
+  await page.$eval('.st-rip-card', (el) => el.click());
+  await page.$eval('.st-sheet [data-action="story-stop"]', (el) => el.click());
+  await page.$eval('.st-sheet [data-action="story-find"]', (el) => el.click());
+  await settle();
+  const i = await page.$eval('.st-rip-card', (el) => el.dataset.i);
+  assert.equal(await page.locator('.st-sheet').count(), 0);
+  assert.notEqual(await y(), at, 'Show in trip log did not move the page');
+  const top = await page.$eval(`#st-stop-${i}`, (el) => el.getBoundingClientRect().top);
+  assert.ok(top > 0 && top < 900, 'the stop is not in view: ' + top);
+  // A log card opens its stop without the button; stepping to the next stop and closing follows.
+  await page.$eval('.st-stop[data-i="0"]', (el) => el.click());
+  await page.waitForTimeout(150);
+  assert.equal(await page.locator('.st-sheet [data-action="story-find"]').count(), 0);
+  await page.$eval('.st-sheet [data-action="story-stop-close"]', (el) => el.click());
+  await settle();
+  const back = await y();
+  await page.$eval('.st-stop[data-i="0"]', (el) => el.click());
+  await page.$eval('.st-sheet [aria-label="Next stop"]', (el) => el.click());
+  await page.$eval('.st-sheet [data-action="story-stop-close"]', (el) => el.click());
+  await settle();
+  assert.notEqual(await y(), back, 'stepping on from a card did not follow');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('double-tapping a stop photo loves the stop; one tap still opens the photo', async () => {
   const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
   await page.evaluate(() => storyStop(0));
