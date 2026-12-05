@@ -287,7 +287,21 @@ const gallery = await readJson('data/gallery.json');
 const filled = await readJson('seeds/photos/filled.json', {});
 const request = await readJson('seeds/photos/request.json', {});
 const reject = request.reject || {};
-const ids = only || (request.cities?.length ? request.cities : meta.cityOrder);
+// "places": redo only these places (after a review); every other filled photo stays as it is.
+const redo = request.places?.length ? new Set(request.places) : null;
+// "skip": places whose candidates were all wrong; they keep the "No photo yet" card.
+const skip = new Set(request.skip || []);
+const ids =
+  only ||
+  (request.cities?.length
+    ? request.cities
+    : redo
+      ? [...new Set(meta.cityOrder.filter((c) => [...redo].some((id) => id.startsWith(c + '-'))))]
+      : meta.cityOrder);
+// Representative photos already in use count towards their limit of three.
+for (const id of Object.keys(filled))
+  if (photos[id]?.context && !redo?.has(id))
+    repUses.set(photos[id].commonsTitle, (repUses.get(photos[id].commonsTitle) || 0) + 1);
 const before = { places: 0, missing: 0 };
 const counts = { exact: 0, representative: 0, none: 0 };
 const bySource = {};
@@ -297,7 +311,14 @@ const sheetRows = [];
 for (const cid of ids) {
   const city = await readJson(`data/cities/${cid}.json`);
   const cityName = city.name.split(' · ')[0];
-  const todo = city.items.filter((p) => !photos[p.id] || filled[p.id]);
+  const todo = city.items.filter(
+    (p) => !skip.has(p.id) && (redo ? redo.has(p.id) : !photos[p.id] || filled[p.id]),
+  );
+  for (const p of city.items)
+    if (skip.has(p.id) && filled[p.id]) {
+      delete photos[p.id];
+      delete filled[p.id];
+    }
   before.places += city.items.length;
   before.missing += city.items.filter((p) => !photos[p.id] || filled[p.id]).length;
   if (!todo.length) continue;
