@@ -69,3 +69,30 @@ test('links in the guide data are http(s) only', async () => {
   for (const f of ['shopping.json', 'stories.json', 'costs.json']) walk(await json('data/' + f), f);
   assert.deepEqual(bad, []);
 });
+
+// Drawn skylines (src/skyline.js, data/skylines.json): every city has a recipe, every recipe
+// names only marks, land and building styles the drawing code knows, and each one draws.
+test('every city has a drawn skyline that draws', async () => {
+  const vm = await import('node:vm');
+  const ctx = { esc: (s) => String(s) };
+  vm.createContext(ctx);
+  vm.runInContext(
+    (await readFile(path.join(root, 'src/skyline.js'), 'utf8')) +
+      ';globalThis.out={SKY_MARKS,SKY_STYLE,skylineSvg};',
+    ctx,
+  );
+  const { SKY_MARKS, SKY_STYLE, skylineSvg } = ctx.out;
+  const sky = await json('data/skylines.json');
+  const lands = ['alps', 'hills', 'cone', 'mesa', 'dunes', 'loaf', 'karst', 'cliff', 'horn'];
+  assert.deepEqual(Object.keys(sky).sort(), [...meta.cityOrder].sort());
+  for (const [id, s] of Object.entries(sky)) {
+    if (s.b) assert.ok(SKY_STYLE[s.b], `${id}: building style ${s.b}`);
+    for (const l of s.l || []) assert.ok(lands.includes(l[0]), `${id}: land ${l[0]}`);
+    for (const m of s.m || []) {
+      assert.ok(SKY_MARKS[m[0]], `${id}: mark ${m[0]}`);
+      assert.ok(m[1] >= 0.05 && m[1] <= 0.95, `${id}: ${m[0]} sits off the strip`);
+    }
+    const svg = skylineSvg(id, s, id);
+    assert.ok(!/NaN|undefined/.test(svg), `${id} draws bad numbers`);
+  }
+});

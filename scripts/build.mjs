@@ -18,6 +18,9 @@ const cities = await Promise.all(meta.cityOrder.map((id) => readJson(`data/citie
 const shopping = await readJson('data/shopping.json');
 for (const c of cities)
   if (shopping.cities[c.id]) c.shopping = { ...shopping.cities[c.id], checked: shopping.checked };
+// Each city's drawn skyline recipe (src/skyline.js draws it); it travels with the city's details.
+const skylines = await readJson('data/skylines.json');
+for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -78,6 +81,7 @@ const CITY_DETAIL = [
   'sources',
   'reviewSource',
   'budgetNote',
+  'skyline',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
