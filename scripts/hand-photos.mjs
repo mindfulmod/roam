@@ -1,0 +1,334 @@
+// Hand-picked photos for places the automatic tool (fill-photos.mjs) could not fill, and for
+// guide photos whose originals are gone. Two steps, both driven by seeds/photos/hand/request.json
+// and run in Actions (.github/workflows/hand-photos.yml), since Wikimedia is not reachable from
+// every dev environment:
+//
+//   1. "candidates": for each listed place (default: every place with no photo), search Commons
+//      in several ways and draw numbered contact sheets (seeds/photos/hand/sheets, delete before
+//      merging) plus seeds/photos/hand/candidates.json, so a person can pick by eye.
+//   2. "picks": { placeId: { file, context?, note?, caption?, local? } } writes the chosen Commons
+//      file into data/photos.json with full credits. `local: true` saves a whole copy (longer
+//      side at most 960 px, real shape) to images/photos/<id>.webp, like the guide's own photos.
+//      Picked places come off the fill-photos skip list.
+//
+//   node scripts/hand-photos.mjs
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const UA = 'TandemRoads/2.0 (https://github.com/mindfulmod/roam)';
+const COMMONS = 'https://commons.wikimedia.org/w/api.php';
+const readJson = async (p, d) => {
+  try {
+    return JSON.parse(await readFile(path.join(root, p), 'utf8'));
+  } catch (e) {
+    if (d !== undefined) return d;
+    throw e;
+  }
+};
+const writeJson = (p, v) => writeFile(path.join(root, p), JSON.stringify(v, null, 2) + '\n');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const strip = (h) =>
+  String(h || '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 90);
+let lastAt = 0;
+async function get(url, tries = 6) {
+  for (let i = 1; ; i++) {
+    const wait = lastAt + 150 - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastAt = Date.now();
+    const res = await fetch(url, { headers: { 'User-Agent': UA } }).catch((e) => ({
+      ok: false,
+      status: String(e),
+      headers: new Headers(),
+    }));
+    if (res.ok) return res;
+    if (res.status === 404) return null;
+    if (i >= tries) throw new Error(`${res.status} ${url}`);
+    const ra = Number(res.headers.get('retry-after'));
+    await sleep(ra > 0 ? ra * 1000 : 1500 * 2 ** i);
+  }
+}
+const api = async (params) =>
+  (
+    await get(
+      COMMONS + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params }),
+    )
+  )?.json();
+
+const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
+const BAD =
+  /(map|logo|flag|icon|diagram|coat[_ ]of[_ ]arms|locator|symbol|emblem|signature|chart|graph|banknote|poster|menu|\.svg$|\.gif$|\.tif)/i;
+const info = new Map();
+async function imageInfo(files) {
+  const todo = [...new Set(files.filter((f) => f && !info.has(f)))];
+  for (let i = 0; i < todo.length; i += 40) {
+    const batch = todo.slice(i, i + 40);
+    const j = await api({
+      action: 'query',
+      prop: 'imageinfo',
+      iiprop: 'url|size|mime|extmetadata',
+      iiurlwidth: '960',
+      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName',
+      titles: batch.map((f) => 'File:' + f).join('|'),
+    });
+    const norm = new Map((j?.query?.normalized || []).map((n) => [n.to, n.from]));
+    for (const f of batch) info.set(f, null);
+    for (const p of j?.query?.pages || []) {
+      const ii = p.imageinfo?.[0];
+      if (!ii) continue;
+      const m = ii.extmetadata || {};
+      const row = {
+        file: p.title.replace(/^File:/, ''),
+        width: ii.width,
+        height: ii.height,
+        mime: ii.mime,
+        thumb: ii.thumburl,
+        url: ii.descriptionurl,
+        author: strip(m.Artist?.value) || 'Wikimedia Commons contributor',
+        license: strip(m.LicenseShortName?.value),
+        licenseUrl: m.LicenseUrl?.value || ii.descriptionurl,
+        desc: strip(m.ImageDescription?.value || m.ObjectName?.value),
+      };
+      info.set((norm.get(p.title) || p.title).replace(/^File:/, ''), row);
+      info.set(row.file, row);
+    }
+  }
+}
+const usable = (r) =>
+  r &&
+  /image\/(jpeg|png|webp)/.test(r.mime) &&
+  r.thumb &&
+  FREE.test(r.license) &&
+  !BAD.test(r.file) &&
+  r.width >= 640 &&
+  r.width / r.height >= 0.45 &&
+  r.width / r.height <= 2.6;
+async function search(q, n = 12) {
+  const j = await api({
+    action: 'query',
+    list: 'search',
+    srsearch: q + ' filetype:bitmap',
+    srnamespace: '6',
+    srlimit: String(n),
+  }).catch(() => null);
+  return (j?.query?.search || []).map((x) => x.title.replace(/^File:/, ''));
+}
+async function near(p, radius) {
+  const j = await api({
+    action: 'query',
+    list: 'geosearch',
+    gscoord: `${p.lat}|${p.lon}`,
+    gsradius: String(radius),
+    gsnamespace: '6',
+    gslimit: '15',
+  }).catch(() => null);
+  return (j?.query?.geosearch || []).map((g) => g.title.replace(/^File:/, ''));
+}
+
+const meta = await readJson('data/meta.json');
+const photos = await readJson('data/photos.json');
+const filled = await readJson('seeds/photos/filled.json', {});
+const fillReq = await readJson('seeds/photos/request.json', {});
+const request = await readJson('seeds/photos/hand/request.json', {});
+const places = new Map();
+for (const cid of meta.cityOrder) {
+  const c = await readJson(`data/cities/${cid}.json`);
+  const cityName = c.name.split(' · ')[0];
+  places.set(cid, {
+    id: cid,
+    name: cityName,
+    city: cityName,
+    country: c.country,
+    cid,
+    cover: true,
+  });
+  for (const it of c.items) places.set(it.id, { ...it, city: cityName, country: c.country, cid });
+}
+const log = [];
+
+// 1. Picks.
+const picks = request.picks || {};
+let sharp;
+for (const [id, pk] of Object.entries(picks)) {
+  const p = places.get(id);
+  if (!p) {
+    log.push(`${id}: unknown place`);
+    continue;
+  }
+  await imageInfo([pk.file]);
+  const r = info.get(pk.file);
+  if (!r?.thumb || !FREE.test(r.license)) {
+    log.push(`${id}: ${pk.file} not usable (${r ? r.license : 'missing'})`);
+    continue;
+  }
+  const entry = {
+    id: 'commons:' + r.file,
+    title: r.file.replaceAll(' ', '_'),
+    commonsTitle: r.file,
+    alt:
+      pk.alt || (pk.context ? `${pk.caption || p.name} (representative)` : `${p.name}, ${p.city}`),
+    url: r.url,
+    author: r.author,
+    license: r.license,
+    licenseUrl: r.licenseUrl,
+    provider: 'Wikimedia Commons',
+    context: !!pk.context,
+    ...(pk.note ? { contextNote: pk.note } : {}),
+    caption: pk.caption || (p.cover ? r.desc || p.name : p.name),
+    data: r.thumb,
+  };
+  if (pk.local) {
+    sharp ||= (await import('sharp')).default;
+    const res = await get(r.thumb);
+    if (!res) {
+      log.push(`${id}: thumb 404 ${r.thumb}`);
+      continue;
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    const out = `images/photos/${id}.webp`;
+    const img = await sharp(buf)
+      .rotate()
+      .resize(960, 960, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 78 })
+      .toFile(path.join(root, out));
+    entry.changes = 'Resized and converted to WebP; adaptation retains the stated photo licence.';
+    entry.data = out;
+    log.push(`${id}: saved ${out} ${img.width}x${img.height}`);
+  } else log.push(`${id}: ${r.file} (${r.width}x${r.height})`);
+  photos[id] = entry;
+  if (!p.cover && !pk.local) filled[id] = pk.context ? 'hand-representative' : 'hand';
+}
+if (Object.keys(picks).length && fillReq.skip) {
+  fillReq.skip = fillReq.skip.filter((x) => !picks[x] || !photos[x]);
+  await writeJson('seeds/photos/request.json', fillReq);
+}
+await writeJson('data/photos.json', photos);
+await writeJson('seeds/photos/filled.json', filled);
+
+// Check that given photos load (the Eiffel Tower's hotlinked one, say).
+for (const id of request.check || []) {
+  const d = photos[id]?.data || '';
+  const url = d.startsWith('http') ? d : null;
+  if (!url) {
+    log.push(`check ${id}: local ${d}`);
+    continue;
+  }
+  const res = await fetch(url, { headers: { 'User-Agent': UA } }).catch((e) => ({ status: e }));
+  const n = res.ok ? (await res.arrayBuffer()).byteLength : 0;
+  log.push(`check ${id}: ${res.status} ${res.headers?.get?.('content-type')} ${n} bytes`);
+}
+
+// 2. Candidates.
+const want =
+  request.candidates === 'missing'
+    ? [...places.values()].filter((p) => !p.cover && !photos[p.id]).map((p) => p.id)
+    : request.candidates || [];
+want.unshift(...(request.extraCandidates || []));
+const cands = {};
+const extra = request.queries || {};
+for (const id of want) {
+  const p = places.get(id);
+  if (!p) continue;
+  const qs = [
+    ...(extra[id] || []),
+    `${p.name} ${p.city}`,
+    p.local?.name,
+    p.wiki && p.wiki !== p.name ? p.wiki : null,
+    p.name,
+    ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).replace(/\s*\(.*\)$/, '')),
+  ].filter(Boolean);
+  const seen = new Set();
+  const found = [];
+  for (const q of [...new Set(qs)])
+    for (const f of await search(q, 10)) if (!seen.has(f)) (seen.add(f), found.push(f));
+  if (p.lat && !p.cover)
+    for (const f of await near(p, p.kind === 'see' ? 500 : 150))
+      if (!seen.has(f)) (seen.add(f), found.push(f));
+  await imageInfo(found);
+  cands[id] = found.filter((f) => usable(info.get(f))).slice(0, 10);
+}
+if (want.length) {
+  await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
+  const out = {};
+  for (const [id, fs] of Object.entries(cands)) out[id] = fs;
+  await writeJson('seeds/photos/hand/candidates.json', out);
+  sharp ||= (await import('sharp')).default;
+  const esc = (s) =>
+    String(s).replace(
+      /[&<>"]/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+    );
+  const W = 190,
+    H = 140,
+    PER = 8;
+  const ids = Object.keys(cands);
+  for (let s = 0; s * PER < ids.length; s++) {
+    const rows = ids.slice(s * PER, s * PER + PER);
+    const tiles = [];
+    for (const [ri, id] of rows.entries()) {
+      const p = places.get(id);
+      const lines = [
+        id.slice(0, 30),
+        p.name.slice(0, 30),
+        `${p.city}, ${p.country}`.slice(0, 30),
+        p.kind || 'cover',
+        ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).slice(0, 30)),
+      ];
+      tiles.push({
+        input: Buffer.from(
+          `<svg width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#222"/>${lines
+            .map(
+              (l, i) =>
+                `<text x="4" y="${16 + i * 16}" font-size="${i === 1 ? 13 : 11}" font-family="sans-serif" fill="${i === 1 ? '#ffd27a' : '#fff'}">${esc(l)}</text>`,
+            )
+            .join('')}</svg>`,
+        ),
+        left: 0,
+        top: ri * (H + 4),
+      });
+      for (const [ci, f] of cands[id].entries()) {
+        try {
+          const r = info.get(f);
+          const res = await get(r.thumb.replace(/\/\d+px-/, '/330px-'));
+          const img = await sharp(Buffer.from(await res.arrayBuffer()))
+            .resize(W, H, { fit: 'contain', background: '#eee' })
+            .toBuffer();
+          const label = Buffer.from(
+            `<svg width="${W}" height="${H}"><rect x="0" y="${H - 18}" width="${W}" height="18" fill="#000" opacity="0.75"/><rect width="20" height="18" fill="#c8501f"/><text x="4" y="13" font-size="12" font-family="sans-serif" fill="#fff">${ci + 1}</text><text x="3" y="${H - 5}" font-size="9" font-family="sans-serif" fill="#fff">${esc(f.slice(0, 40))}</text></svg>`,
+          );
+          tiles.push({
+            input: await sharp(img)
+              .composite([{ input: label }])
+              .toBuffer(),
+            left: (ci + 1) * (W + 4),
+            top: ri * (H + 4),
+          });
+        } catch (e) {
+          console.warn(id, f, e.message);
+        }
+      }
+    }
+    await sharp({
+      create: {
+        width: 11 * (W + 4),
+        height: rows.length * (H + 4),
+        channels: 3,
+        background: '#fff',
+      },
+    })
+      .composite(tiles)
+      .jpeg({ quality: 72 })
+      .toFile(path.join(root, `seeds/photos/hand/sheets/s${String(s + 1).padStart(3, '0')}.jpg`));
+  }
+}
+await writeFile(path.join(root, 'seeds/photos/hand/log.txt'), log.join('\n') + '\n');
+console.log(log.join('\n'));
+console.log('candidates for', want.length);
