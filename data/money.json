@@ -1,0 +1,423 @@
+{
+  "about": "Money at a glance per country, for the city page's Money card (src/money.js). tip: [0-3, chip] where 0 = not expected, 1 = round up or already on the bill, 2 = about 10%, 3 = 15% or more expected; the chip is a short form of the quick guide's tip note (data/guide.json), which holds the full text. note: one country-specific money tip.",
+  "checked": "2026-12-05",
+  "countries": {
+    "Albania": {
+      "tip": [2, "About 10%"]
+    },
+    "Argentina": {
+      "tip": [2, "10%, in cash"],
+      "note": "Pay by card where you can: ATMs charge foreign cards steep fees and give out small amounts. The $ sign means pesos."
+    },
+    "Armenia": {
+      "tip": [2, "About 10%"]
+    },
+    "Australia": {
+      "tip": [0, "Not expected"],
+      "note": "Many shops add a small card fee, and some cafés add a weekend or public holiday surcharge."
+    },
+    "Austria": {
+      "tip": [1, "Round up, 5–10%"]
+    },
+    "Azerbaijan": {
+      "tip": [2, "About 10%"]
+    },
+    "Bahamas": {
+      "tip": [3, "15% often added"]
+    },
+    "Belgium": {
+      "tip": [1, "Round up"]
+    },
+    "Belize": {
+      "tip": [2, "10–15%"]
+    },
+    "Bhutan": {
+      "tip": [2, "Guides, drivers"]
+    },
+    "Bolivia": {
+      "tip": [2, "About 10%"]
+    },
+    "Bosnia and Herzegovina": {
+      "tip": [2, "About 10%"]
+    },
+    "Botswana": {
+      "tip": [2, "Guides, lodges"]
+    },
+    "Brazil": {
+      "tip": [1, "10% added"]
+    },
+    "Bulgaria": {
+      "tip": [2, "About 10%"]
+    },
+    "Cambodia": {
+      "tip": [1, "Small tips"],
+      "note": "US dollars are used everywhere alongside the riel, and ATMs give dollars. Change under a dollar comes back in riel."
+    },
+    "Canada": {
+      "tip": [3, "15–20%"],
+      "note": "Prices on tags leave out sales tax, which is added at the till."
+    },
+    "Chile": {
+      "tip": [2, "10% on the bill"],
+      "note": "The $ sign on price tags means pesos."
+    },
+    "China": {
+      "tip": [0, "Not expected"],
+      "note": "Set up Alipay or WeChat Pay and link your Visa or Mastercard before you go; QR payments are how almost everyone pays. ATMs take international cards for yuan cash.",
+      "sources": [
+        {
+          "title": "Payment options in China (official visitor guide)",
+          "url": "https://en.thnet.gov.cn/2026-03/30/c_1171930.htm"
+        }
+      ]
+    },
+    "Colombia": {
+      "tip": [2, "10% on the bill"],
+      "note": "The $ sign on price tags means pesos. Use ATMs inside banks or malls."
+    },
+    "Cook Islands": {
+      "tip": [0, "Not expected"]
+    },
+    "Costa Rica": {
+      "tip": [1, "10% included"]
+    },
+    "Croatia": {
+      "tip": [2, "Round up, 10%"]
+    },
+    "Cuba": {
+      "tip": [2, "About 10%"],
+      "note": "Foreign cards can't be relied on; bring all your money as cash in small notes."
+    },
+    "Cyprus": {
+      "tip": [2, "About 10%"]
+    },
+    "Czechia": {
+      "tip": [2, "Round up, 10%"],
+      "note": "Czechia uses the koruna, not the euro. Avoid street exchange booths; use a bank ATM."
+    },
+    "Denmark": {
+      "tip": [0, "Not expected"],
+      "note": "Denmark uses the krone, not the euro."
+    },
+    "Dominican Republic": {
+      "tip": [1, "10% added"]
+    },
+    "Ecuador": {
+      "tip": [1, "10% often added"]
+    },
+    "Egypt": {
+      "tip": [2, "10–15%, baksheesh"],
+      "note": "Keep a stack of small notes for tips (baksheesh), toilets and taxis."
+    },
+    "Estonia": {
+      "tip": [1, "Optional, 10%"]
+    },
+    "Ethiopia": {
+      "tip": [2, "About 10%"]
+    },
+    "Faroe Islands": {
+      "tip": [0, "Not expected"]
+    },
+    "Fiji": {
+      "tip": [0, "Not expected"]
+    },
+    "Finland": {
+      "tip": [0, "Not expected"]
+    },
+    "France": {
+      "tip": [1, "Included; round up"]
+    },
+    "French Polynesia": {
+      "tip": [0, "Not expected"]
+    },
+    "Georgia": {
+      "tip": [2, "10% if not added"]
+    },
+    "Germany": {
+      "tip": [2, "Round up, 10%"]
+    },
+    "Ghana": {
+      "tip": [2, "About 10%"]
+    },
+    "Greece": {
+      "tip": [2, "5–10%"]
+    },
+    "Guatemala": {
+      "tip": [2, "About 10%"]
+    },
+    "Honduras": {
+      "tip": [2, "About 10%"]
+    },
+    "Hong Kong SAR": {
+      "tip": [1, "10% added"]
+    },
+    "Hungary": {
+      "tip": [2, "10–15% if not added"],
+      "note": "Hungary uses the forint, not the euro; pay in forints, as euro prices are poor value."
+    },
+    "Iceland": {
+      "tip": [0, "Not expected"]
+    },
+    "India": {
+      "tip": [2, "About 10%"],
+      "note": "Carry small notes: shops and drivers often can't change big ones."
+    },
+    "Indonesia": {
+      "tip": [1, "Often added"],
+      "note": "Card fraud is common: use ATMs inside a bank or mall, cover the keypad, and keep your card in sight when you pay.",
+      "sources": [
+        {
+          "title": "Government of Canada: Indonesia travel advice",
+          "url": "https://travel.gc.ca/destinations/indonesia"
+        }
+      ]
+    },
+    "Iran": {
+      "tip": [2, "About 10%"],
+      "note": "Foreign cards don't work; bring all your money as cash."
+    },
+    "Iraq": {
+      "tip": [2, "About 10%"]
+    },
+    "Ireland": {
+      "tip": [2, "10–15%"]
+    },
+    "Israel and Palestine": {
+      "tip": [3, "12–15%"]
+    },
+    "Italy": {
+      "tip": [1, "Round up"]
+    },
+    "Jamaica": {
+      "tip": [2, "10–15%"]
+    },
+    "Japan": {
+      "tip": [0, "No tipping"],
+      "note": "7-Eleven and post office ATMs take foreign cards. Tax-free shopping is now a refund: pay the tax in the shop, then claim it back at the airport before check-in, with the goods in your hand luggage.",
+      "sources": [
+        {
+          "title": "JNTO: Currency, cash and ATMs",
+          "url": "https://www.japan.travel/en/plan/currency/"
+        },
+        {
+          "title": "Japan Tourism Agency: tax-free refund method (from 1 November 2026)",
+          "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html"
+        }
+      ]
+    },
+    "Jordan": {
+      "tip": [2, "About 10%"]
+    },
+    "Kazakhstan": {
+      "tip": [2, "About 10%"]
+    },
+    "Kenya": {
+      "tip": [2, "About 10%"]
+    },
+    "Laos": {
+      "tip": [1, "Small tips"]
+    },
+    "Latvia": {
+      "tip": [2, "About 10%"]
+    },
+    "Lithuania": {
+      "tip": [2, "About 10%"]
+    },
+    "Macau (China)": {
+      "tip": [1, "10% added"]
+    },
+    "Madagascar": {
+      "tip": [2, "Guides, drivers"]
+    },
+    "Malaysia": {
+      "tip": [0, "Not expected"]
+    },
+    "Maldives": {
+      "tip": [1, "10% added"]
+    },
+    "Malta": {
+      "tip": [2, "5–10%"]
+    },
+    "Mauritius": {
+      "tip": [2, "About 10%"]
+    },
+    "Mexico": {
+      "tip": [2, "10–15%"],
+      "note": "The $ sign on price tags means pesos. Use ATMs inside banks or malls."
+    },
+    "Montenegro": {
+      "tip": [2, "About 10%"]
+    },
+    "Morocco": {
+      "tip": [2, "About 10%"],
+      "note": "The dirham can't be bought outside Morocco: get it at the airport ATM or exchange desk when you land, and spend it before you leave.",
+      "sources": [
+        {
+          "title": "Wise: Money in Morocco, banks, ATMs, cards",
+          "url": "https://wise.com/us/blog/money-and-banks-in-morocco"
+        }
+      ]
+    },
+    "Namibia": {
+      "tip": [2, "About 10%"]
+    },
+    "Nepal": {
+      "tip": [2, "About 10%"]
+    },
+    "Netherlands": {
+      "tip": [1, "Round up, 5–10%"]
+    },
+    "New Zealand": {
+      "tip": [0, "Not expected"],
+      "note": "Some cafés and restaurants add a public holiday surcharge, often 15%."
+    },
+    "Nicaragua": {
+      "tip": [2, "About 10%"]
+    },
+    "North Macedonia": {
+      "tip": [2, "About 10%"]
+    },
+    "Norway": {
+      "tip": [0, "Round up at most"]
+    },
+    "Oman": {
+      "tip": [2, "About 10%"]
+    },
+    "Panama": {
+      "tip": [2, "About 10%"]
+    },
+    "Paraguay": {
+      "tip": [2, "About 10%"]
+    },
+    "Peru": {
+      "tip": [2, "About 10%"],
+      "note": "Torn or marked notes, soles or dollars, are often refused; check your change."
+    },
+    "Philippines": {
+      "tip": [2, "10% if not added"]
+    },
+    "Poland": {
+      "tip": [2, "About 10%"],
+      "note": "Poland uses the złoty, not the euro."
+    },
+    "Portugal": {
+      "tip": [1, "Round up, 5–10%"]
+    },
+    "Puerto Rico": {
+      "tip": [3, "18–20%"],
+      "note": "Prices on tags leave out sales tax, which is added at the till. US dollars are the currency."
+    },
+    "Qatar": {
+      "tip": [2, "About 10%"]
+    },
+    "Romania": {
+      "tip": [2, "About 10%"]
+    },
+    "Rwanda": {
+      "tip": [2, "About 10%"]
+    },
+    "Samoa": {
+      "tip": [0, "Not expected"]
+    },
+    "Saudi Arabia": {
+      "tip": [1, "Optional, 10%"]
+    },
+    "Senegal": {
+      "tip": [2, "About 10%"]
+    },
+    "Serbia": {
+      "tip": [2, "About 10%"]
+    },
+    "Seychelles": {
+      "tip": [1, "Often included"]
+    },
+    "Singapore": {
+      "tip": [0, "10% added; no tip"]
+    },
+    "Slovakia": {
+      "tip": [2, "Round up, 10%"]
+    },
+    "Slovenia": {
+      "tip": [2, "Round up, 10%"]
+    },
+    "South Africa": {
+      "tip": [2, "10–15%"]
+    },
+    "South Korea": {
+      "tip": [0, "Not expected"]
+    },
+    "Spain": {
+      "tip": [1, "Small change"]
+    },
+    "Sri Lanka": {
+      "tip": [2, "10% if not added"]
+    },
+    "Sweden": {
+      "tip": [0, "Round up at most"],
+      "note": "Sweden uses the krona, not the euro, and many places take no cash at all."
+    },
+    "Switzerland": {
+      "tip": [1, "Included; round up"],
+      "note": "Prices are in Swiss francs. Some places take euros, but change comes back in francs at a poor rate."
+    },
+    "Taiwan": {
+      "tip": [0, "Not expected"]
+    },
+    "Tanzania": {
+      "tip": [2, "About 10%"],
+      "note": "Bring clean, untorn US dollar notes, printed 2009 or later to be safe; older or marked notes are often refused.",
+      "sources": [
+        {
+          "title": "Safarifind: Money in Tanzania 2026",
+          "url": "https://safarifind.com/blog/money-in-tanzania-2026-currency-cards-atms-tipping"
+        }
+      ]
+    },
+    "Thailand": {
+      "tip": [1, "Small change"],
+      "note": "Thai ATMs charge foreign cards about 220–250 baht a withdrawal, on top of your own bank's fee, so take out more, less often.",
+      "sources": [
+        {
+          "title": "Wise: ATMs in Thailand, locations, fees and tips",
+          "url": "https://wise.com/gb/blog/atms-in-thailand"
+        }
+      ]
+    },
+    "Tunisia": {
+      "tip": [2, "About 10%"]
+    },
+    "Türkiye": {
+      "tip": [2, "5–10%"]
+    },
+    "Uganda": {
+      "tip": [2, "Guides, porters"],
+      "note": "Bring clean, untorn US dollar notes, printed 2009 or later to be safe; older or marked notes are often refused."
+    },
+    "United Arab Emirates": {
+      "tip": [2, "10–15%"]
+    },
+    "United Kingdom": {
+      "tip": [2, "10–12.5%"]
+    },
+    "United States": {
+      "tip": [3, "18–20%"],
+      "note": "Prices on tags leave out sales tax, which is added at the till."
+    },
+    "Uruguay": {
+      "tip": [2, "About 10%"]
+    },
+    "Uzbekistan": {
+      "tip": [1, "Round up, 5–10%"]
+    },
+    "Vanuatu": {
+      "tip": [0, "Not expected"]
+    },
+    "Vietnam": {
+      "tip": [1, "Small tips"],
+      "note": "Lots of zeros: 20,000 and 500,000 dong notes are both blue and easy to mix up, so check before you hand one over."
+    },
+    "Zimbabwe": {
+      "tip": [2, "About 10%"]
+    }
+  }
+}

@@ -24,9 +24,12 @@ for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
 // The traveller's quick guide (src/guide.js): the city's own notes and its country's, which travel
 // with the city's details.
 const guide = await readJson('data/guide.json'),
-  phrases = await readJson('data/phrases.json');
+  phrases = await readJson('data/phrases.json'),
+  money = await readJson('data/money.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
+  // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
+  if (money.countries[c.country]) c.money = money.countries[c.country];
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
@@ -96,6 +99,7 @@ const CITY_DETAIL = [
   'guide',
   'countryGuide',
   'say',
+  'money',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -244,6 +248,7 @@ const css =
   (await read('src/look.css')) +
   '\n' +
   (await read('src/ready.css')) +
+  (await read('src/money.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
