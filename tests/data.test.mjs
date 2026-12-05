@@ -97,15 +97,15 @@ test('every city has a drawn skyline that draws', async () => {
   }
 });
 
-// The traveller's quick guide (data/guide.json): every city's country has notes, and every
-// city on the Japan 2027 trip has its own.
-test('every city has quick-guide notes for its country, and Japan cities have their own', async () => {
+// The traveller's quick guide (data/guide.json): every city has its own notes and its country's.
+test('every city has quick-guide notes of its own and for its country', async () => {
   const guide = await json('data/guide.json');
   for (const c of cities) {
     const k = guide.countries[c.country];
     assert.ok(k, c.country);
     for (const f of ['english', 'water', 'pay', 'tip', 'plugs', 'drive', 'watch', 'sources'])
       assert.ok(k[f], `${c.country} is missing ${f}`);
-    if (c.country === 'Japan') assert.ok(guide.cities[c.id]?.transit, c.id);
+    const g = guide.cities[c.id];
+    assert.ok(g?.transit && g?.watch, c.id + ' needs getting-around and pickpocket notes');
   }
 });

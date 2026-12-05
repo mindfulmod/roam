@@ -28,7 +28,9 @@ async function snap(page, name) {
     w: document.documentElement.scrollWidth,
     n: document.querySelectorAll('#app *').length,
   }));
-  report.push(`${name}: ${m.w}x${m.h} ${m.n} elements, errors ${page.errors.length} ${page.errors.join(' | ')}`);
+  report.push(
+    `${name}: ${m.w}x${m.h} ${m.n} elements, errors ${page.errors.length} ${page.errors.join(' | ')}`,
+  );
   await page.screenshot({ path: path.join(out, name + '.png'), fullPage: true });
 }
 for (const dark of [false, true]) {
@@ -42,16 +44,29 @@ for (const dark of [false, true]) {
   }
   for (const extra of ['place', 'search', 'budget-run', 'dream']) {
     if (only.length && !only.includes(extra)) continue;
-    const page = await openApp(browser, origin, { hash: extra === 'place' ? '#/city/kyoto' : extra.startsWith('budget') ? '#/budget' : '#/' });
+    const page = await openApp(browser, origin, {
+      hash: extra === 'place' ? '#/city/kyoto' : extra.startsWith('budget') ? '#/budget' : '#/',
+    });
     if (dark) await page.emulateMedia({ colorScheme: 'dark' });
     await page.waitForTimeout(1200);
     if (extra === 'place') {
-      await page.evaluate(() => document.querySelector('[data-place], .placecard, .t5card')?.click());
+      await page.evaluate(() =>
+        document.querySelector('[data-place], .placecard, .t5card')?.click(),
+      );
     } else if (extra === 'search') {
       const s = await page.$('input[type=search], #search, .hero input');
-      if (s) { await s.click(); await s.fill('ky'); }
+      if (s) {
+        await s.click();
+        await s.fill('ky');
+      }
     } else if (extra === 'budget-run') {
-      await page.evaluate(() => document.querySelector('#app form button[type=submit], #app .budget button.primary, #app button.btn')?.click());
+      await page.evaluate(() =>
+        document
+          .querySelector(
+            '#app form button[type=submit], #app .budget button.primary, #app button.btn',
+          )
+          ?.click(),
+      );
     } else if (extra === 'dream') {
       await page.evaluate(() => document.querySelector('[data-act="soc-dream"]')?.click());
     }
