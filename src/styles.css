@@ -6815,7 +6815,7 @@ a.fact b {
     transition: none;
   }
 }
-/* MICHELIN Guide recognition and the no-photo placeholder */
+/* MICHELIN Guide recognition */
 .michelin-pill {
   display: inline-flex;
   align-items: center;
@@ -6854,78 +6854,114 @@ a.fact b {
   display: block;
   margin-top: 4px;
 }
+/* Drawn pictures for places with no photo (src/app/02-placeart.js): the skylines' paper-cut
+   colours, filling whatever frame a photo would have filled. */
 .nophoto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  --sk-sun: #c8501f;
+  --sk-l0: #f6e7db;
+  --sk-l1: #ecd0bb;
+  --sk-back: #e2b9a0;
+  --sk-water: #d99a78;
+  --sk-mid: #c99273;
+  --sk-front: #2a2724;
+  --sk-acc: #c8501f;
+  --sk-road: #2a2724;
+  --sk-line: #f08a5d;
+  display: block;
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  text-align: center;
-  background:
-    var(--waiting) center / cover,
-    linear-gradient(135deg, var(--teal2), var(--paper));
-  color: var(--ink);
+  overflow: hidden;
+  background: var(--sk-l0);
 }
-.nophoto span {
-  font:
-    600 18px Georgia,
-    serif;
+.nophoto > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.nophoto b {
-  color: var(--muted);
-  font-size: 13px;
-}
-.nophoto small {
-  color: var(--muted);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.ranking-thumb .nophoto span,
-.ranking-thumb .nophoto small,
-.map-popup .nophoto small {
+.nophoto > :not(svg) {
   display: none;
 }
-.ranking-thumb .nophoto {
-  padding: 4px;
+:root[data-theme='dark'] .nophoto {
+  --sk-l0: #2a211c;
+  --sk-l1: #362820;
+  --sk-back: #3d2d24;
+  --sk-water: #6b4a38;
+  --sk-mid: #5a3f31;
+  --sk-front: #efebe5;
+  --sk-acc: #ff9466;
+  --sk-road: #3d3935;
 }
-/* Small thumbnails (trip stops, map list, search suggestions, compare): the placeholder takes
-   the thumbnail's size and keeps only a short label, so it never pushes the text aside. */
-.day-stop .nophoto,
-.maplistitem .nophoto,
-.suggest .nophoto,
-.cmp-thumbs .nophoto {
-  flex: none;
-  min-height: 0;
-  padding: 4px;
-  gap: 0;
-  border-radius: 8px;
-  overflow: hidden;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .nophoto {
+    --sk-l0: #2a211c;
+    --sk-l1: #362820;
+    --sk-back: #3d2d24;
+    --sk-water: #6b4a38;
+    --sk-mid: #5a3f31;
+    --sk-front: #efebe5;
+    --sk-acc: #ff9466;
+    --sk-road: #3d3935;
+  }
 }
-.day-stop .nophoto span,
-.maplistitem .nophoto span {
-  font-size: 13px;
-  line-height: 1.15;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.pa-sky,
+.pa-l0 {
+  fill: var(--sk-l0);
 }
-.day-stop .nophoto small,
-.day-stop .nophoto b,
-.maplistitem .nophoto small,
-.maplistitem .nophoto b,
-.suggest .nophoto > *,
-.cmp-thumbs .nophoto > * {
-  display: none;
+.pa-sun {
+  fill: var(--sk-sun);
+}
+.pa-l1 {
+  fill: var(--sk-l1);
+}
+.pa-back {
+  fill: var(--sk-back);
+}
+.pa-water {
+  fill: var(--sk-water);
+}
+.pa-mid {
+  fill: var(--sk-mid);
+}
+.pa-front {
+  fill: var(--sk-front);
+}
+.pa-acc {
+  fill: var(--sk-acc);
+}
+.pa-road {
+  fill: var(--sk-road);
+}
+.pa-dash {
+  fill: none;
+  stroke: var(--sk-line);
+  stroke-width: 2.4;
+  stroke-dasharray: 14 10;
+}
+.pa-outline {
+  fill: none;
+  stroke: var(--sk-front);
+  stroke-width: 3;
+}
+.pa-steam path {
+  fill: none;
+  stroke: var(--sk-back);
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 .modalphoto .nophoto {
   min-height: 220px;
+}
+/* Frames that lay their photo over the whole card take the drawing the same way. */
+.hero-photo .nophoto,
+.shared-hero > .nophoto,
+.moodtile .nophoto,
+.t5card .nophoto {
+  position: absolute;
+  inset: 0;
 }
 
 /* ------------------------------------------------------------------

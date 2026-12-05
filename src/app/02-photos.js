@@ -137,6 +137,13 @@ document.addEventListener(
         !img.dataset.dead
       ) {
         img.dataset.dead = '1';
+        // A place's own photo that cannot load turns into its drawing, so nothing looks broken.
+        const x = P[img.dataset.pa];
+        if (x && !img.closest('.hq,.home-hero')) {
+          const cls = [...img.classList].filter((c) => c !== 'photo').join(' ');
+          img.outerHTML = placeArt(x, cls);
+          return;
+        }
         img.removeAttribute('srcset');
         img.src = BLANK_IMG;
       }

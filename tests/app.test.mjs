@@ -1820,3 +1820,38 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('A place with no photo, or whose photo fails to load, shows a drawing, never a "No photo yet" box', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/jeddah' });
+  await page.waitForSelector('.t5card');
+  const r = await page.evaluate(async () => {
+    const x = P['jeddah-hayy-jameel'];
+    const kinds = new Set(
+      Object.values(P)
+        .filter((p) => p.cityId)
+        .map(placeArtScene),
+    );
+    // A photo that cannot load turns into the place's drawing.
+    const id = Object.keys(PHOTO).find((k) => P[k]?.cityId);
+    const box = document.createElement('div');
+    document.body.append(box);
+    box.innerHTML = photoTag(id, '', false)
+      .replace(/src="[^"]*"/, 'src="/nowhere.webp"')
+      .replace(/srcset="[^"]*"/, '');
+    await new Promise((ok) => setTimeout(ok, 600));
+    return {
+      none: !PHOTO[x.id],
+      drawn: /<svg[^>]+viewBox="0 0 320 240"/.test(photoTag(x.id)),
+      words: /No photo yet/i.test(photoTag(x.id)),
+      kinds: kinds.size,
+      swapped: !!box.querySelector('.nophoto svg') && !box.querySelector('img'),
+    };
+  });
+  assert.ok(r.none, 'Hayy Jameel has a photo now: pick another place without one');
+  assert.ok(r.drawn);
+  assert.ok(!r.words);
+  assert.ok(r.kinds >= 8, 'places draw as only a few kinds of scene');
+  assert.ok(r.swapped, 'a broken photo did not turn into a drawing');
+  assert.doesNotMatch(await page.locator('body').innerText(), /No photo yet/i);
+  await page.context().close();
+});
