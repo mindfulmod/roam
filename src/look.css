@@ -809,30 +809,6 @@ div.qg-row {
   line-height: 1.55;
   color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
-.allowance .allow-sum {
-  margin: 4px 0 6px;
-  color: var(--ink);
-}
-.allowance .allow-sum strong {
-  font-size: 22px;
-}
-.allowance .allow-sum span {
-  font-size: 14px;
-  color: var(--muted);
-}
-.allowance .allow-what {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.allowance .allow-what .icon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.75;
-}
-.allowance .allow-what span {
-  margin-left: 4px;
-}
 /* Place card facts as small icon chips instead of a dotted sentence. */
 .pm-bits {
   display: flex;

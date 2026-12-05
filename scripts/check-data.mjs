@@ -256,6 +256,25 @@ for (const id of meta.cityOrder) {
     for (const code of codes) if (!ph.langs[code]) err(`phrases ${where}: no language ${code}`);
   }
 }
+// Money at a glance (data/money.json, src/money.js): a tipping chip for every country.
+{
+  const money = await readJson('data/money.json'),
+    guide = await readJson('data/guide.json');
+  for (const k of Object.keys(guide.countries))
+    if (!money.countries[k]) err(`money: no entry for ${k}`);
+  for (const [k, m] of Object.entries(money.countries)) {
+    if (!guide.countries[k]) err(`money: "${k}" is no country of ours`);
+    for (const x of Object.keys(m))
+      if (!['tip', 'note', 'sources'].includes(x)) err(`money ${k}: unknown key ${x}`);
+    const t = m.tip;
+    if (!Array.isArray(t) || ![0, 1, 2, 3].includes(t[0]) || !t[1] || t[1].length > 22)
+      err(`money ${k}: tip needs [0-3, "short chip"]`);
+    if (m.note && (typeof m.note !== 'string' || m.note.length > 320))
+      err(`money ${k}: note is one short string`);
+    for (const s of m.sources || [])
+      if (!s.title || !/^https:\/\//.test(s.url)) err(`money ${k}: bad source`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

@@ -111,8 +111,8 @@ const TEMPLATES = [
   },
 ];
 // Practical tab. The quick guide holds the city's practical notes beside the matching topics
-// (getting around, cash, food, shopping), so only what it does not cover follows as cards: when
-// to go, festivals and the daily allowance. A city without a guide keeps all the cards.
+// (getting around, cash, food, shopping), and the Money card (src/money.js) holds the daily
+// allowance, so only what they do not cover follows as cards: when to go and festivals. A city without a guide keeps all the cards.
 function guideOrCards(c) {
   const guide = cityGuide(c),
     cards = [
@@ -132,14 +132,14 @@ function guideOrCards(c) {
       !guide && ['bag', 'What to bring home', c.buyTip],
       ['sun', 'When to go', c.seasonNote],
     ].filter((x) => x && x[2]);
-  return `${guide}<div class="infogrid">${cards
+  return `${guide}${cityMoney(c)}<div class="infogrid">${cards
     .map(
       ([i, t, b]) =>
         `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3>${foldText(b)}</section>`,
     )
     .join(
       '',
-    )}${cityEvents(c)}<section class="infocard wide allowance"><h3>${icon('wallet')}Spending money</h3><p class="allow-sum"><strong>${range(c.dailyBudget, c.currency)}</strong> <span>per person a day</span></p><p class="allow-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, local travel, sights</span></p><details class="soft-fold"><summary>What it leaves out</summary><p>${esc(c.budgetNote || 'Planning estimate for food, local transport and ordinary sightseeing.')} Hotels, intercity transport, shopping and premium excursions are extra. Amounts are editorial planning ranges, not current quotes. Adjust accommodation and special-excursion allowances in your trip.</p></details></section></div>`;
+    )}${cityEvents(c)}</div>`;
 }
 // A long note shows its first sentence; the rest opens on tap.
 function foldText(t) {
