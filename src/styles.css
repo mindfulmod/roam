@@ -8673,7 +8673,8 @@ a.srcchip:hover {
 }
 .ybar.s-L i,
 .yearstrip-key i.s-L {
-  background: var(--k-d4d0cb-s);
+  /* Quiet months: a soft ink tint, so the bars still show on the dark theme's charcoal. */
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
 }
 .ybar.s-S i,
 .yearstrip-key i.s-S {
@@ -10039,13 +10040,35 @@ details.unfit > p.muted {
   .savedpage .placegrid .photo-count,
   .savedpage .placegrid .photo-context,
   .savedpage .placegrid .place-rankpill,
-  .savedpage .placegrid .placebody > p,
+  .savedpage .placegrid .placecard .placebody > p:not(.must-order),
   .savedpage .placegrid .dietlabels,
   .savedpage .placegrid .michelin-line {
     display: none;
   }
-  .savedpage .placegrid .placebody {
+  /* A row, not a ticket: no tear line or bites, which would sit on the place's name. */
+  .savedpage .placegrid .placecard .placebody {
     padding: 0;
+    background-image: none;
+  }
+  .savedpage .placegrid .placecard .placebody::before,
+  .savedpage .placegrid .placecard .placebody::after {
+    display: none;
+  }
+  /* The heart sits at the row's right end. Whole photos make the thumbnail a positioned box
+     (for the blurred fill), so the heart is placed from it: the row is a size container, and
+     100cqw is the row's width less its padding, the heart and a 12px margin. */
+  .savedpage .placegrid .placecard {
+    container-type: inline-size;
+  }
+  .savedpage .placegrid .placeimage .iconbtn {
+    left: calc(100cqw) !important;
+    right: auto !important;
+  }
+  .savedpage .placegrid .placecard .placeimage {
+    overflow: visible;
+  }
+  .savedpage .placegrid .placeimage .ph-fill {
+    border-radius: 12px;
   }
   .savedpage .placegrid .placebody h3 {
     margin: 0 0 4px;
