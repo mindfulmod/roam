@@ -218,6 +218,9 @@ function cityGuide(c) {
         QG.english[kk.english[0]],
         esc(gg.english || kk.english[1]),
         qgMeter(kk.english[0], 4, `English: ${kk.english[0]} of 4`),
+        c.say?.length
+          ? `<button class="btn light small" data-action="say" data-id="${c.id}">${icon('chat')} Say it in ${esc(c.say[0].name)}</button>`
+          : '',
       ),
     ]);
   if (kk.pay)

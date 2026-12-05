@@ -1,0 +1,918 @@
+{
+  "phrases": ["hello", "thanks", "sorry", "help", "toilet", "price", "no"],
+  "langs": {
+    "ja": {
+      "name": "Japanese",
+      "voice": "ja-JP",
+      "p": {
+        "hello": ["こんにちは", "kon-nee-chee-wa"],
+        "thanks": ["ありがとうございます", "ah-ree-gah-toh go-zai-mas"],
+        "sorry": ["すみません", "soo-mee-mah-sen"],
+        "help": ["助けて！", "tah-soo-keh-teh"],
+        "toilet": ["トイレはどこですか？", "toy-reh wa doh-koh des-ka"],
+        "price": ["いくらですか？", "ee-koo-rah des-ka"],
+        "no": ["いいえ、結構です", "ee-eh, keck-koh des"]
+      }
+    },
+    "zh": {
+      "name": "Mandarin",
+      "voice": "zh-CN",
+      "p": {
+        "hello": ["你好", "nee how"],
+        "thanks": ["谢谢", "shyeh-shyeh"],
+        "sorry": ["不好意思", "boo how ee-suh"],
+        "help": ["救命！", "jyoh-ming"],
+        "toilet": ["厕所在哪里？", "tsuh-swaw dzai nah-lee"],
+        "price": ["多少钱？", "dwaw-shaow chyen"],
+        "no": ["不用了，谢谢", "boo yong luh, shyeh-shyeh"]
+      }
+    },
+    "zh-TW": {
+      "name": "Mandarin",
+      "voice": "zh-TW",
+      "p": {
+        "hello": ["你好", "nee how"],
+        "thanks": ["謝謝", "shyeh-shyeh"],
+        "sorry": ["不好意思", "boo how ee-suh"],
+        "help": ["救命！", "jyoh-ming"],
+        "toilet": ["廁所在哪裡？", "tsuh-swaw dzai nah-lee"],
+        "price": ["多少錢？", "dwaw-shaow chyen"],
+        "no": ["不用了，謝謝", "boo yong luh, shyeh-shyeh"]
+      }
+    },
+    "yue": {
+      "name": "Cantonese",
+      "voice": "zh-HK",
+      "p": {
+        "hello": ["你好", "nay hoe"],
+        "thanks": ["唔該", "mm goy"],
+        "sorry": ["唔好意思", "mm hoe yee-see"],
+        "help": ["救命呀！", "gow meng ah"],
+        "toilet": ["廁所喺邊度？", "chee-saw hai been-doe"],
+        "price": ["幾多錢？", "gay-daw cheen"],
+        "no": ["唔使喇，唔該", "mm sai lah, mm goy"]
+      }
+    },
+    "ko": {
+      "name": "Korean",
+      "voice": "ko-KR",
+      "p": {
+        "hello": ["안녕하세요", "ahn-nyong-ha-seh-yo"],
+        "thanks": ["감사합니다", "gahm-sah-ham-nee-da"],
+        "sorry": ["죄송합니다", "chweh-song-ham-nee-da"],
+        "help": ["도와주세요!", "doh-wa-joo-seh-yo"],
+        "toilet": ["화장실이 어디예요?", "hwa-jang-shee-ree uh-dee-yeh-yo"],
+        "price": ["얼마예요?", "ul-ma-yeh-yo"],
+        "no": ["괜찮아요", "gwen-chan-ah-yo"]
+      }
+    },
+    "th": {
+      "name": "Thai",
+      "voice": "th-TH",
+      "p": {
+        "hello": ["สวัสดีครับ/ค่ะ", "sah-wah-dee krap/ka"],
+        "thanks": ["ขอบคุณครับ/ค่ะ", "kop-koon krap/ka"],
+        "sorry": ["ขอโทษครับ/ค่ะ", "kor-toht krap/ka"],
+        "help": ["ช่วยด้วย!", "chuay duay"],
+        "toilet": ["ห้องน้ำอยู่ที่ไหน?", "hong nam yoo tee nai"],
+        "price": ["เท่าไหร่?", "tao rai"],
+        "no": ["ไม่เอา ขอบคุณ", "mai ao, kop-koon"]
+      }
+    },
+    "vi": {
+      "name": "Vietnamese",
+      "voice": "vi-VN",
+      "p": {
+        "hello": ["Xin chào", "sin chow"],
+        "thanks": ["Cảm ơn", "gahm uhn"],
+        "sorry": ["Xin lỗi", "sin loy"],
+        "help": ["Cứu tôi với!", "koo toy vuh-ee"],
+        "toilet": ["Nhà vệ sinh ở đâu?", "nyah veh sing uh dow"],
+        "price": ["Bao nhiêu tiền?", "bow nyew tee-en"],
+        "no": ["Không, cảm ơn", "khom, gahm uhn"]
+      }
+    },
+    "id": {
+      "name": "Indonesian",
+      "voice": "id-ID",
+      "p": {
+        "hello": ["Halo", "ha-lo"],
+        "thanks": ["Terima kasih", "teh-ree-ma ka-see"],
+        "sorry": ["Maaf", "ma-af"],
+        "help": ["Tolong!", "toh-long"],
+        "toilet": ["Toilet di mana?", "toy-let dee ma-na"],
+        "price": ["Berapa harganya?", "beh-ra-pa har-ga-nya"],
+        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"]
+      }
+    },
+    "ms": {
+      "name": "Malay",
+      "voice": "ms-MY",
+      "p": {
+        "hello": ["Helo", "heh-lo"],
+        "thanks": ["Terima kasih", "teh-ree-ma ka-see"],
+        "sorry": ["Maaf", "ma-af"],
+        "help": ["Tolong!", "toh-long"],
+        "toilet": ["Tandas di mana?", "tan-das dee ma-na"],
+        "price": ["Berapa harga?", "beh-ra-pa har-ga"],
+        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"]
+      }
+    },
+    "tl": {
+      "name": "Filipino",
+      "voice": "fil-PH",
+      "p": {
+        "hello": ["Kumusta", "koo-moos-tah"],
+        "thanks": ["Salamat", "sa-la-mat"],
+        "sorry": ["Pasensya na", "pa-sen-sha na"],
+        "help": ["Tulong!", "too-long"],
+        "toilet": ["Nasaan ang CR?", "na-sa-an ang see-ar"],
+        "price": ["Magkano?", "mag-ka-no"],
+        "no": ["Hindi, salamat", "hin-dee, sa-la-mat"]
+      }
+    },
+    "km": {
+      "name": "Khmer",
+      "voice": "km-KH",
+      "p": {
+        "hello": ["សួស្តី", "sues-dey"],
+        "thanks": ["អរគុណ", "or-kun"],
+        "sorry": ["សុំទោស", "som toh"],
+        "help": ["ជួយផង!", "chuay pong"],
+        "toilet": ["បង្គន់នៅឯណា?", "bong-kun nov ay na"],
+        "price": ["ថ្លៃប៉ុន្មាន?", "tlai pon-man"],
+        "no": ["អត់ទេ អរគុណ", "ot tay, or-kun"]
+      }
+    },
+    "lo": {
+      "name": "Lao",
+      "voice": "lo-LA",
+      "p": {
+        "hello": ["ສະບາຍດີ", "sa-bai-dee"],
+        "thanks": ["ຂອບໃຈ", "kop jai"],
+        "sorry": ["ຂໍໂທດ", "kor toht"],
+        "help": ["ຊ່ວຍແດ່!", "suay dae"],
+        "toilet": ["ຫ້ອງນ້ຳຢູ່ໃສ?", "hong nam yoo sai"],
+        "price": ["ເທົ່າໃດ?", "tao dai"],
+        "no": ["ບໍ່ ຂອບໃຈ", "bor, kop jai"]
+      }
+    },
+    "ne": {
+      "name": "Nepali",
+      "voice": "ne-NP",
+      "p": {
+        "hello": ["नमस्ते", "na-ma-stay"],
+        "thanks": ["धन्यवाद", "dhun-ya-baad"],
+        "sorry": ["माफ गर्नुहोस्", "maaf gar-noo-hos"],
+        "help": ["बचाउनुहोस्!", "ba-chow-noo-hos"],
+        "toilet": ["शौचालय कहाँ छ?", "shau-cha-lai ka-haan chha"],
+        "price": ["कति हो?", "ka-ti ho"],
+        "no": ["पर्दैन, धन्यवाद", "par-dai-na, dhun-ya-baad"]
+      }
+    },
+    "hi": {
+      "name": "Hindi",
+      "voice": "hi-IN",
+      "p": {
+        "hello": ["नमस्ते", "na-ma-stay"],
+        "thanks": ["धन्यवाद", "dhun-ya-vaad"],
+        "sorry": ["माफ़ कीजिए", "maaf kee-jee-ay"],
+        "help": ["बचाओ!", "ba-chao"],
+        "toilet": ["टॉयलेट कहाँ है?", "toilet ka-haan hai"],
+        "price": ["कितने का है?", "kit-nay ka hai"],
+        "no": ["नहीं, धन्यवाद", "na-heen, dhun-ya-vaad"]
+      }
+    },
+    "ta": {
+      "name": "Tamil",
+      "voice": "ta-IN",
+      "p": {
+        "hello": ["வணக்கம்", "va-nak-kam"],
+        "thanks": ["நன்றி", "nun-dree"],
+        "sorry": ["மன்னிக்கவும்", "man-nik-ka-voom"],
+        "help": ["உதவி!", "oo-tha-vee"],
+        "toilet": ["கழிவறை எங்கே?", "ka-zhi-va-rai en-gay"],
+        "price": ["எவ்வளவு?", "ev-va-la-voo"],
+        "no": ["வேண்டாம், நன்றி", "vain-daam, nun-dree"]
+      }
+    },
+    "bn": {
+      "name": "Bengali",
+      "voice": "bn-IN",
+      "p": {
+        "hello": ["নমস্কার", "no-mosh-kar"],
+        "thanks": ["ধন্যবাদ", "dhon-no-baad"],
+        "sorry": ["মাফ করবেন", "maaf kor-ben"],
+        "help": ["বাঁচাও!", "ba-chao"],
+        "toilet": ["টয়লেট কোথায়?", "toilet ko-thai"],
+        "price": ["কত দাম?", "ko-to daam"],
+        "no": ["না, ধন্যবাদ", "na, dhon-no-baad"]
+      }
+    },
+    "si": {
+      "name": "Sinhala",
+      "voice": "si-LK",
+      "p": {
+        "hello": ["ආයුබෝවන්", "ah-yu-bo-wan"],
+        "thanks": ["ස්තූතියි", "stoo-tee-yi"],
+        "sorry": ["සමාවෙන්න", "sa-ma-wen-na"],
+        "help": ["උදව් කරන්න!", "oo-dhav ka-ran-na"],
+        "toilet": ["වැසිකිළිය කොහෙද?", "wa-si-ki-li-ya ko-heh-da"],
+        "price": ["කීයද?", "kee-ya-da"],
+        "no": ["එපා, ස්තූතියි", "eh-paa, stoo-tee-yi"]
+      }
+    },
+    "ar": {
+      "name": "Arabic",
+      "voice": "ar-SA",
+      "p": {
+        "hello": ["السلام عليكم", "as-sa-laam a-lay-kum"],
+        "thanks": ["شكراً", "shook-ran"],
+        "sorry": ["لو سمحت", "law sa-maht"],
+        "help": ["النجدة!", "an-naj-da"],
+        "toilet": ["أين الحمام؟", "ay-na al-ham-maam"],
+        "price": ["بكم؟", "bi-kam"],
+        "no": ["لا، شكراً", "la, shook-ran"]
+      }
+    },
+    "fa": {
+      "name": "Persian",
+      "voice": "fa-IR",
+      "p": {
+        "hello": ["سلام", "sa-laam"],
+        "thanks": ["ممنون", "mam-noon"],
+        "sorry": ["ببخشید", "be-bakh-sheed"],
+        "help": ["کمک!", "ko-mak"],
+        "toilet": ["دستشویی کجاست؟", "dast-shoo-ee ko-jast"],
+        "price": ["چنده؟", "chan-de"],
+        "no": ["نه، ممنون", "na, mam-noon"]
+      }
+    },
+    "he": {
+      "name": "Hebrew",
+      "voice": "he-IL",
+      "p": {
+        "hello": ["שלום", "sha-lom"],
+        "thanks": ["תודה", "toh-da"],
+        "sorry": ["סליחה", "slee-kha"],
+        "help": ["הצילו!", "ha-tsee-loo"],
+        "toilet": ["איפה השירותים?", "ay-fo ha-she-roo-teem"],
+        "price": ["כמה זה עולה?", "ka-ma zeh oh-leh"],
+        "no": ["לא, תודה", "lo, toh-da"]
+      }
+    },
+    "tr": {
+      "name": "Turkish",
+      "voice": "tr-TR",
+      "p": {
+        "hello": ["Merhaba", "mer-ha-ba"],
+        "thanks": ["Teşekkürler", "teh-shek-kur-ler"],
+        "sorry": ["Affedersiniz", "af-feh-der-see-neez"],
+        "help": ["İmdat!", "eem-dat"],
+        "toilet": ["Tuvalet nerede?", "too-va-let neh-reh-deh"],
+        "price": ["Ne kadar?", "neh ka-dar"],
+        "no": ["Hayır, teşekkürler", "ha-yur, teh-shek-kur-ler"]
+      }
+    },
+    "el": {
+      "name": "Greek",
+      "voice": "el-GR",
+      "p": {
+        "hello": ["Γεια σας", "yah sas"],
+        "thanks": ["Ευχαριστώ", "ef-ha-ree-STO"],
+        "sorry": ["Συγγνώμη", "seeg-NO-mee"],
+        "help": ["Βοήθεια!", "vo-EE-thee-a"],
+        "toilet": ["Πού είναι η τουαλέτα;", "poo EE-neh ee too-a-LEH-ta"],
+        "price": ["Πόσο κάνει;", "PO-so KA-nee"],
+        "no": ["Όχι, ευχαριστώ", "O-hee, ef-ha-ree-STO"]
+      }
+    },
+    "it": {
+      "name": "Italian",
+      "voice": "it-IT",
+      "p": {
+        "hello": ["Buongiorno", "bwon-JOR-no"],
+        "thanks": ["Grazie", "GRAH-tsee-eh"],
+        "sorry": ["Mi scusi", "mee SKOO-zee"],
+        "help": ["Aiuto!", "ah-YOO-toh"],
+        "toilet": ["Dov'è il bagno?", "doh-VEH eel BAHN-yo"],
+        "price": ["Quanto costa?", "KWAN-toh KOS-tah"],
+        "no": ["No, grazie", "no, GRAH-tsee-eh"]
+      }
+    },
+    "es": {
+      "name": "Spanish",
+      "voice": "es-ES",
+      "p": {
+        "hello": ["Hola", "OH-la"],
+        "thanks": ["Gracias", "GRAH-see-as"],
+        "sorry": ["Disculpe", "dees-KOOL-peh"],
+        "help": ["¡Ayuda!", "ah-YOO-da"],
+        "toilet": ["¿Dónde está el baño?", "DON-deh es-TAH el BAN-yo"],
+        "price": ["¿Cuánto cuesta?", "KWAN-toh KWES-ta"],
+        "no": ["No, gracias", "no, GRAH-see-as"]
+      }
+    },
+    "pt": {
+      "name": "Portuguese",
+      "voice": "pt-PT",
+      "p": {
+        "hello": ["Olá", "oh-LAH"],
+        "thanks": ["Obrigado / Obrigada", "oh-bree-GAH-doo / -dah"],
+        "sorry": ["Desculpe", "desh-KOOLP"],
+        "help": ["Socorro!", "soo-KOH-roo"],
+        "toilet": ["Onde é a casa de banho?", "OND eh a KAH-za deh BAN-yoo"],
+        "price": ["Quanto custa?", "KWAN-too KOOSH-ta"],
+        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"]
+      }
+    },
+    "pt-BR": {
+      "name": "Portuguese",
+      "voice": "pt-BR",
+      "p": {
+        "hello": ["Oi", "oy"],
+        "thanks": ["Obrigado / Obrigada", "oh-bree-GAH-doo / -dah"],
+        "sorry": ["Com licença", "kohn lee-SEN-sa"],
+        "help": ["Socorro!", "so-KOH-hoo"],
+        "toilet": ["Onde fica o banheiro?", "ON-jee FEE-ka oo ban-YAY-roo"],
+        "price": ["Quanto custa?", "KWAN-too KOOS-ta"],
+        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"]
+      }
+    },
+    "fr": {
+      "name": "French",
+      "voice": "fr-FR",
+      "p": {
+        "hello": ["Bonjour", "bon-ZHOOR"],
+        "thanks": ["Merci", "mehr-SEE"],
+        "sorry": ["Excusez-moi", "ex-koo-zay MWAH"],
+        "help": ["Au secours !", "oh suh-KOOR"],
+        "toilet": ["Où sont les toilettes ?", "oo son lay twa-LET"],
+        "price": ["C'est combien ?", "say kom-BYAN"],
+        "no": ["Non, merci", "non, mehr-SEE"]
+      }
+    },
+    "de": {
+      "name": "German",
+      "voice": "de-DE",
+      "p": {
+        "hello": ["Hallo", "HAH-lo"],
+        "thanks": ["Danke", "DAHN-kuh"],
+        "sorry": ["Entschuldigung", "ent-SHOOL-dee-goong"],
+        "help": ["Hilfe!", "HIL-fuh"],
+        "toilet": ["Wo ist die Toilette?", "vo ist dee toy-LET-uh"],
+        "price": ["Wie viel kostet das?", "vee feel KOS-tet das"],
+        "no": ["Nein, danke", "nine, DAHN-kuh"]
+      }
+    },
+    "nl": {
+      "name": "Dutch",
+      "voice": "nl-NL",
+      "p": {
+        "hello": ["Hallo", "HAH-lo"],
+        "thanks": ["Dank u wel", "dahnk oo vel"],
+        "sorry": ["Pardon", "par-DON"],
+        "help": ["Help!", "help"],
+        "toilet": ["Waar is het toilet?", "vahr is et twa-LET"],
+        "price": ["Hoeveel kost het?", "HOO-fayl kost et"],
+        "no": ["Nee, dank u", "nay, dahnk oo"]
+      }
+    },
+    "cs": {
+      "name": "Czech",
+      "voice": "cs-CZ",
+      "p": {
+        "hello": ["Dobrý den", "DOB-ree den"],
+        "thanks": ["Děkuji", "DYEH-koo-yi"],
+        "sorry": ["Promiňte", "PRO-min-teh"],
+        "help": ["Pomoc!", "PO-mots"],
+        "toilet": ["Kde je toaleta?", "gdeh yeh TOH-a-leh-ta"],
+        "price": ["Kolik to stojí?", "KO-lik to STO-yee"],
+        "no": ["Ne, děkuji", "neh, DYEH-koo-yi"]
+      }
+    },
+    "sk": {
+      "name": "Slovak",
+      "voice": "sk-SK",
+      "p": {
+        "hello": ["Dobrý deň", "DOB-ree dyen"],
+        "thanks": ["Ďakujem", "DYA-koo-yem"],
+        "sorry": ["Prepáčte", "PREH-paach-teh"],
+        "help": ["Pomoc!", "PO-mots"],
+        "toilet": ["Kde je toaleta?", "gdeh yeh TOH-a-leh-ta"],
+        "price": ["Koľko to stojí?", "KOL-ko to STO-yee"],
+        "no": ["Nie, ďakujem", "nyeh, DYA-koo-yem"]
+      }
+    },
+    "pl": {
+      "name": "Polish",
+      "voice": "pl-PL",
+      "p": {
+        "hello": ["Dzień dobry", "jen DOB-ri"],
+        "thanks": ["Dziękuję", "jen-KOO-yeh"],
+        "sorry": ["Przepraszam", "psheh-PRAH-sham"],
+        "help": ["Pomocy!", "po-MO-tsi"],
+        "toilet": ["Gdzie jest toaleta?", "gjeh yest to-a-LEH-ta"],
+        "price": ["Ile kosztuje?", "EE-leh kosh-TOO-yeh"],
+        "no": ["Nie, dziękuję", "nyeh, jen-KOO-yeh"]
+      }
+    },
+    "hu": {
+      "name": "Hungarian",
+      "voice": "hu-HU",
+      "p": {
+        "hello": ["Jó napot", "yoh NAH-pot"],
+        "thanks": ["Köszönöm", "KUH-suh-num"],
+        "sorry": ["Elnézést", "EL-nay-zaysht"],
+        "help": ["Segítség!", "SHEH-geet-shayg"],
+        "toilet": ["Hol van a mosdó?", "hol von o MOSH-doh"],
+        "price": ["Mennyibe kerül?", "MEN-nyi-beh KEH-rul"],
+        "no": ["Nem, köszönöm", "nem, KUH-suh-num"]
+      }
+    },
+    "hr": {
+      "name": "Croatian",
+      "voice": "hr-HR",
+      "p": {
+        "hello": ["Dobar dan", "DOH-bar dan"],
+        "thanks": ["Hvala", "HVAH-la"],
+        "sorry": ["Oprostite", "oh-PROS-tee-teh"],
+        "help": ["Upomoć!", "OO-po-moch"],
+        "toilet": ["Gdje je WC?", "gdyeh yeh VEH-tseh"],
+        "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
+        "no": ["Ne, hvala", "neh, HVAH-la"]
+      }
+    },
+    "bs": {
+      "name": "Bosnian",
+      "voice": "bs-BA",
+      "p": {
+        "hello": ["Dobar dan", "DOH-bar dan"],
+        "thanks": ["Hvala", "HVAH-la"],
+        "sorry": ["Izvinite", "iz-VEE-nee-teh"],
+        "help": ["Upomoć!", "OO-po-moch"],
+        "toilet": ["Gdje je toalet?", "gdyeh yeh TOH-a-let"],
+        "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
+        "no": ["Ne, hvala", "neh, HVAH-la"]
+      }
+    },
+    "sr": {
+      "name": "Serbian",
+      "voice": "sr-RS",
+      "p": {
+        "hello": ["Добар дан", "DOH-bar dan"],
+        "thanks": ["Хвала", "HVAH-la"],
+        "sorry": ["Извините", "iz-VEE-nee-teh"],
+        "help": ["Упомоћ!", "OO-po-moch"],
+        "toilet": ["Где је тоалет?", "gdeh yeh TOH-a-let"],
+        "price": ["Колико кошта?", "KO-lee-ko KOSH-ta"],
+        "no": ["Не, хвала", "neh, HVAH-la"]
+      }
+    },
+    "sl": {
+      "name": "Slovenian",
+      "voice": "sl-SI",
+      "p": {
+        "hello": ["Dober dan", "DOH-ber dan"],
+        "thanks": ["Hvala", "HVAH-la"],
+        "sorry": ["Oprostite", "oh-PROS-tee-teh"],
+        "help": ["Na pomoč!", "na po-MOCH"],
+        "toilet": ["Kje je stranišče?", "kyeh yeh stra-NEESH-cheh"],
+        "price": ["Koliko stane?", "ko-LEE-ko STAH-neh"],
+        "no": ["Ne, hvala", "neh, HVAH-la"]
+      }
+    },
+    "mk": {
+      "name": "Macedonian",
+      "voice": "mk-MK",
+      "p": {
+        "hello": ["Здраво", "ZDRAH-vo"],
+        "thanks": ["Благодарам", "bla-GO-da-ram"],
+        "sorry": ["Извинете", "iz-vee-NEH-teh"],
+        "help": ["Помош!", "PO-mosh"],
+        "toilet": ["Каде е тоалетот?", "KA-deh eh to-a-LEH-tot"],
+        "price": ["Колку чини?", "KOL-koo CHEE-nee"],
+        "no": ["Не, благодарам", "neh, bla-GO-da-ram"]
+      }
+    },
+    "bg": {
+      "name": "Bulgarian",
+      "voice": "bg-BG",
+      "p": {
+        "hello": ["Здравейте", "zdra-VAY-teh"],
+        "thanks": ["Благодаря", "bla-go-da-RYA"],
+        "sorry": ["Извинете", "iz-vee-NEH-teh"],
+        "help": ["Помощ!", "PO-mosht"],
+        "toilet": ["Къде е тоалетната?", "ka-DEH eh to-a-LET-na-ta"],
+        "price": ["Колко струва?", "KOL-ko STROO-va"],
+        "no": ["Не, благодаря", "neh, bla-go-da-RYA"]
+      }
+    },
+    "ro": {
+      "name": "Romanian",
+      "voice": "ro-RO",
+      "p": {
+        "hello": ["Bună ziua", "BOO-nuh ZEE-wa"],
+        "thanks": ["Mulțumesc", "mool-tsoo-MESK"],
+        "sorry": ["Scuzați-mă", "skoo-ZAHTS-muh"],
+        "help": ["Ajutor!", "a-zhoo-TOR"],
+        "toilet": ["Unde este toaleta?", "OON-deh YES-teh to-a-LEH-ta"],
+        "price": ["Cât costă?", "kuht KOS-tuh"],
+        "no": ["Nu, mulțumesc", "noo, mool-tsoo-MESK"]
+      }
+    },
+    "sq": {
+      "name": "Albanian",
+      "voice": "sq-AL",
+      "p": {
+        "hello": ["Përshëndetje", "per-shen-DET-yeh"],
+        "thanks": ["Faleminderit", "fa-leh-meen-DEH-reet"],
+        "sorry": ["Më falni", "muh FAL-nee"],
+        "help": ["Ndihmë!", "NDEEH-muh"],
+        "toilet": ["Ku është tualeti?", "koo UHSH-tuh too-a-LEH-tee"],
+        "price": ["Sa kushton?", "sa koosh-TON"],
+        "no": ["Jo, faleminderit", "yo, fa-leh-meen-DEH-reet"]
+      }
+    },
+    "ka": {
+      "name": "Georgian",
+      "voice": "ka-GE",
+      "p": {
+        "hello": ["გამარჯობა", "ga-mar-JO-ba"],
+        "thanks": ["მადლობა", "mad-LO-ba"],
+        "sorry": ["ბოდიში", "bo-DEE-shee"],
+        "help": ["მიშველეთ!", "mish-VEH-let"],
+        "toilet": ["სად არის ტუალეტი?", "sad a-ris too-a-LEH-tee"],
+        "price": ["რა ღირს?", "ra ghirs"],
+        "no": ["არა, მადლობა", "A-ra, mad-LO-ba"]
+      }
+    },
+    "hy": {
+      "name": "Armenian",
+      "voice": "hy-AM",
+      "p": {
+        "hello": ["Բարև", "ba-REV"],
+        "thanks": ["Շնորհակալություն", "shnor-ha-ka-loo-TYOON"],
+        "sorry": ["Ներեցեք", "neh-reh-TSEK"],
+        "help": ["Օգնեք!", "og-NEK"],
+        "toilet": ["Որտե՞ղ է զուգարանը", "vor-TEGH eh zoo-ga-RA-nuh"],
+        "price": ["Ի՞նչ արժե", "inch ar-ZHEH"],
+        "no": ["Ոչ, շնորհակալություն", "voch, shnor-ha-ka-loo-TYOON"]
+      }
+    },
+    "az": {
+      "name": "Azerbaijani",
+      "voice": "az-AZ",
+      "p": {
+        "hello": ["Salam", "sa-LAM"],
+        "thanks": ["Təşəkkür edirəm", "teh-shek-KOOR eh-dee-REM"],
+        "sorry": ["Bağışlayın", "ba-ghuh-SHLA-yun"],
+        "help": ["Kömək edin!", "kuh-MEK eh-DEEN"],
+        "toilet": ["Tualet haradadır?", "too-a-LET ha-ra-DA-dur"],
+        "price": ["Neçəyədir?", "neh-cheh-YEH-deer"],
+        "no": ["Xeyr, təşəkkür edirəm", "khayr, teh-shek-KOOR eh-dee-REM"]
+      }
+    },
+    "ru": {
+      "name": "Russian",
+      "voice": "ru-RU",
+      "p": {
+        "hello": ["Здравствуйте", "ZDRAST-vooy-tyeh"],
+        "thanks": ["Спасибо", "spa-SEE-ba"],
+        "sorry": ["Извините", "iz-vee-NEE-tyeh"],
+        "help": ["Помогите!", "pa-ma-GEE-tyeh"],
+        "toilet": ["Где туалет?", "gdyeh too-a-LYET"],
+        "price": ["Сколько стоит?", "SKOL-ka STO-eet"],
+        "no": ["Нет, спасибо", "nyet, spa-SEE-ba"]
+      }
+    },
+    "uz": {
+      "name": "Uzbek",
+      "voice": "uz-UZ",
+      "p": {
+        "hello": ["Assalomu alaykum", "as-sa-LO-moo a-LAY-koom"],
+        "thanks": ["Rahmat", "rakh-MAT"],
+        "sorry": ["Kechirasiz", "keh-chee-RA-siz"],
+        "help": ["Yordam bering!", "yor-DAM beh-RING"],
+        "toilet": ["Hojatxona qayerda?", "ho-jat-kho-NA ka-yer-DA"],
+        "price": ["Qancha turadi?", "kan-CHA too-ra-DEE"],
+        "no": ["Yo'q, rahmat", "yok, rakh-MAT"]
+      }
+    },
+    "sw": {
+      "name": "Swahili",
+      "voice": "sw-KE",
+      "p": {
+        "hello": ["Jambo", "JAHM-bo"],
+        "thanks": ["Asante sana", "a-SAN-teh SA-na"],
+        "sorry": ["Samahani", "sa-ma-HA-nee"],
+        "help": ["Msaada!", "m-sa-AH-da"],
+        "toilet": ["Choo kiko wapi?", "cho KEE-ko WA-pee"],
+        "price": ["Bei gani?", "bay GA-nee"],
+        "no": ["Hapana, asante", "ha-PA-na, a-SAN-teh"]
+      }
+    },
+    "am": {
+      "name": "Amharic",
+      "voice": "am-ET",
+      "p": {
+        "hello": ["ሰላም", "seh-LAHM"],
+        "thanks": ["አመሰግናለሁ", "a-meh-seg-NA-leh-hu"],
+        "sorry": ["ይቅርታ", "yi-kir-TA"],
+        "help": ["እርዱኝ!", "ir-DUGN"],
+        "toilet": ["ሽንት ቤት የት ነው?", "shint bet yet NEW"],
+        "price": ["ስንት ነው?", "sint NEW"],
+        "no": ["አይ፣ አመሰግናለሁ", "ay, a-meh-seg-NA-leh-hu"]
+      }
+    },
+    "mg": {
+      "name": "Malagasy",
+      "voice": "mg-MG",
+      "p": {
+        "hello": ["Manao ahoana", "ma-NOW a-HO-na"],
+        "thanks": ["Misaotra", "mee-SOH-tra"],
+        "sorry": ["Azafady", "a-za-FA-dee"],
+        "price": ["Ohatrinona?", "oh-a-TREEN-na"],
+        "no": ["Tsia, misaotra", "tsee, mee-SOH-tra"]
+      }
+    },
+    "rw": {
+      "name": "Kinyarwanda",
+      "voice": "rw-RW",
+      "p": {
+        "hello": ["Muraho", "moo-RA-ho"],
+        "thanks": ["Murakoze", "moo-ra-KO-zeh"],
+        "sorry": ["Mbabarira", "mba-ba-REE-ra"],
+        "price": ["Ni angahe?", "nee an-GA-heh"],
+        "no": ["Oya, murakoze", "O-ya, moo-ra-KO-zeh"]
+      }
+    },
+    "da": {
+      "name": "Danish",
+      "voice": "da-DK",
+      "p": {
+        "hello": ["Hej", "hi"],
+        "thanks": ["Tak", "tahk"],
+        "sorry": ["Undskyld", "OON-skool"],
+        "help": ["Hjælp!", "yelp"],
+        "toilet": ["Hvor er toilettet?", "vor air toy-LET-et"],
+        "price": ["Hvad koster det?", "va KOS-ter deh"],
+        "no": ["Nej tak", "nye tahk"]
+      }
+    },
+    "sv": {
+      "name": "Swedish",
+      "voice": "sv-SE",
+      "p": {
+        "hello": ["Hej", "hey"],
+        "thanks": ["Tack", "tahk"],
+        "sorry": ["Ursäkta", "OO-shek-ta"],
+        "help": ["Hjälp!", "yelp"],
+        "toilet": ["Var är toaletten?", "var air twa-LET-en"],
+        "price": ["Vad kostar det?", "va KOS-tar deh"],
+        "no": ["Nej tack", "nay tahk"]
+      }
+    },
+    "no": {
+      "name": "Norwegian",
+      "voice": "nb-NO",
+      "p": {
+        "hello": ["Hei", "hi"],
+        "thanks": ["Takk", "tahk"],
+        "sorry": ["Unnskyld", "OON-shil"],
+        "help": ["Hjelp!", "yelp"],
+        "toilet": ["Hvor er toalettet?", "voor air too-a-LET-teh"],
+        "price": ["Hva koster det?", "va KOS-ter deh"],
+        "no": ["Nei takk", "nay tahk"]
+      }
+    },
+    "fi": {
+      "name": "Finnish",
+      "voice": "fi-FI",
+      "p": {
+        "hello": ["Hei", "hay"],
+        "thanks": ["Kiitos", "KEE-tos"],
+        "sorry": ["Anteeksi", "AN-tek-see"],
+        "help": ["Apua!", "A-poo-a"],
+        "toilet": ["Missä on vessa?", "MIS-sa on VES-sa"],
+        "price": ["Paljonko se maksaa?", "PAL-yon-ko seh MAK-saa"],
+        "no": ["Ei kiitos", "ay KEE-tos"]
+      }
+    },
+    "is": {
+      "name": "Icelandic",
+      "voice": "is-IS",
+      "p": {
+        "hello": ["Halló", "HAL-lo"],
+        "thanks": ["Takk", "tahk"],
+        "sorry": ["Afsakið", "AF-sa-kith"],
+        "help": ["Hjálp!", "hyowlp"],
+        "toilet": ["Hvar er klósettið?", "kvar er KLO-set-tith"],
+        "price": ["Hvað kostar þetta?", "kvath KOS-tar THET-ta"],
+        "no": ["Nei takk", "nay tahk"]
+      }
+    },
+    "et": {
+      "name": "Estonian",
+      "voice": "et-EE",
+      "p": {
+        "hello": ["Tere", "TEH-reh"],
+        "thanks": ["Aitäh", "EYE-tah"],
+        "sorry": ["Vabandage", "VA-ban-da-geh"],
+        "help": ["Appi!", "AP-pee"],
+        "toilet": ["Kus on tualett?", "koos on too-a-LETT"],
+        "price": ["Kui palju see maksab?", "kwee PAL-yoo seh MAK-sab"],
+        "no": ["Ei, aitäh", "ay, EYE-tah"]
+      }
+    },
+    "lv": {
+      "name": "Latvian",
+      "voice": "lv-LV",
+      "p": {
+        "hello": ["Sveiki", "SVAY-kee"],
+        "thanks": ["Paldies", "PAL-dee-es"],
+        "sorry": ["Atvainojiet", "AT-vai-no-yee-et"],
+        "help": ["Palīgā!", "PA-lee-gah"],
+        "toilet": ["Kur ir tualete?", "koor eer TOO-a-leh-teh"],
+        "price": ["Cik tas maksā?", "tsik tas MAK-sah"],
+        "no": ["Nē, paldies", "neh, PAL-dee-es"]
+      }
+    },
+    "lt": {
+      "name": "Lithuanian",
+      "voice": "lt-LT",
+      "p": {
+        "hello": ["Labas", "LAH-bas"],
+        "thanks": ["Ačiū", "AH-choo"],
+        "sorry": ["Atsiprašau", "at-si-pra-SHOW"],
+        "help": ["Padėkite!", "pa-DEH-kee-teh"],
+        "toilet": ["Kur yra tualetas?", "koor ee-RA too-a-LEH-tas"],
+        "price": ["Kiek kainuoja?", "kyek kai-NWO-ya"],
+        "no": ["Ne, ačiū", "neh, AH-choo"]
+      }
+    },
+    "fo": {
+      "name": "Faroese",
+      "voice": "fo-FO",
+      "p": {
+        "hello": ["Hey", "hay"],
+        "thanks": ["Takk", "tahk"],
+        "sorry": ["Orsaka", "OR-sa-ka"],
+        "no": ["Nei takk", "nai tahk"]
+      }
+    },
+    "dz": {
+      "name": "Dzongkha",
+      "voice": "dz-BT",
+      "p": {
+        "hello": ["Kuzuzangpo la", "koo-zoo-ZANG-po la"],
+        "thanks": ["Kadrinchey la", "ka-DRIN-chey la"]
+      }
+    },
+    "sm": {
+      "name": "Samoan",
+      "voice": "sm-WS",
+      "p": {
+        "hello": ["Talofa", "ta-LO-fa"],
+        "thanks": ["Fa'afetai", "fa-a-feh-TAI"],
+        "sorry": ["Tulou", "too-LO-oo"]
+      }
+    },
+    "fj": {
+      "name": "Fijian",
+      "voice": "fj-FJ",
+      "p": {
+        "hello": ["Bula", "MBOO-la"],
+        "thanks": ["Vinaka", "vee-NA-ka"],
+        "sorry": ["Tulou", "too-LO-oo"]
+      }
+    },
+    "rar": {
+      "name": "Cook Islands Māori",
+      "voice": "rar-CK",
+      "p": {
+        "hello": ["Kia orana", "kee-a o-RA-na"],
+        "thanks": ["Meitaki", "may-TAH-kee"]
+      }
+    },
+    "bi": {
+      "name": "Bislama",
+      "voice": "bi-VU",
+      "p": {
+        "hello": ["Halo", "HA-lo"],
+        "thanks": ["Tangkyu tumas", "TANG-kyoo too-MAS"],
+        "sorry": ["Sori", "SO-ree"]
+      }
+    }
+  },
+  "countries": {
+    "Japan": ["ja"],
+    "China": ["zh"],
+    "Taiwan": ["zh-TW"],
+    "Hong Kong SAR": ["yue"],
+    "Macau (China)": ["yue", "pt"],
+    "South Korea": ["ko"],
+    "Thailand": ["th"],
+    "Vietnam": ["vi"],
+    "Indonesia": ["id"],
+    "Malaysia": ["ms"],
+    "Philippines": ["tl"],
+    "Cambodia": ["km"],
+    "Laos": ["lo"],
+    "Nepal": ["ne"],
+    "India": ["hi"],
+    "Sri Lanka": ["si"],
+    "Egypt": ["ar"],
+    "Jordan": ["ar"],
+    "Morocco": ["ar", "fr"],
+    "Tunisia": ["ar", "fr"],
+    "Oman": ["ar"],
+    "Qatar": ["ar"],
+    "Saudi Arabia": ["ar"],
+    "United Arab Emirates": ["ar"],
+    "Iraq": ["ar"],
+    "Iran": ["fa"],
+    "Israel and Palestine": ["he", "ar"],
+    "Türkiye": ["tr"],
+    "Greece": ["el"],
+    "Cyprus": ["el"],
+    "Italy": ["it"],
+    "Spain": ["es"],
+    "Portugal": ["pt"],
+    "France": ["fr"],
+    "Belgium": ["fr", "nl"],
+    "Switzerland": ["de", "fr", "it"],
+    "Germany": ["de"],
+    "Austria": ["de"],
+    "Netherlands": ["nl"],
+    "Czechia": ["cs"],
+    "Slovakia": ["sk"],
+    "Poland": ["pl"],
+    "Hungary": ["hu"],
+    "Croatia": ["hr"],
+    "Bosnia and Herzegovina": ["bs"],
+    "Montenegro": ["bs"],
+    "Serbia": ["sr"],
+    "Slovenia": ["sl"],
+    "North Macedonia": ["mk"],
+    "Bulgaria": ["bg"],
+    "Romania": ["ro"],
+    "Albania": ["sq"],
+    "Georgia": ["ka"],
+    "Armenia": ["hy"],
+    "Azerbaijan": ["az"],
+    "Kazakhstan": ["ru"],
+    "Uzbekistan": ["uz", "ru"],
+    "Denmark": ["da"],
+    "Sweden": ["sv"],
+    "Norway": ["no"],
+    "Finland": ["fi"],
+    "Iceland": ["is"],
+    "Estonia": ["et"],
+    "Latvia": ["lv"],
+    "Lithuania": ["lt"],
+    "Faroe Islands": ["fo"],
+    "Mexico": ["es"],
+    "Guatemala": ["es"],
+    "Honduras": ["es"],
+    "Nicaragua": ["es"],
+    "Costa Rica": ["es"],
+    "Panama": ["es"],
+    "Cuba": ["es"],
+    "Dominican Republic": ["es"],
+    "Puerto Rico": ["es"],
+    "Colombia": ["es"],
+    "Ecuador": ["es"],
+    "Peru": ["es"],
+    "Bolivia": ["es"],
+    "Chile": ["es"],
+    "Argentina": ["es"],
+    "Uruguay": ["es"],
+    "Paraguay": ["es"],
+    "Brazil": ["pt-BR"],
+    "Kenya": ["sw"],
+    "Tanzania": ["sw"],
+    "Ethiopia": ["am"],
+    "Madagascar": ["mg", "fr"],
+    "Rwanda": ["rw"],
+    "Senegal": ["fr"],
+    "Mauritius": ["fr"],
+    "French Polynesia": ["fr"],
+    "Bhutan": ["dz"],
+    "Samoa": ["sm"],
+    "Fiji": ["fj"],
+    "Cook Islands": ["rar"],
+    "Vanuatu": ["bi"]
+  },
+  "cities": {
+    "montreal": ["fr"],
+    "quebec-city": ["fr"],
+    "brussels": ["fr", "nl"],
+    "bruges": ["nl", "fr"],
+    "ghent": ["nl", "fr"],
+    "chennai": ["ta"],
+    "kolkata": ["bn"],
+    "darjeeling": ["ne", "hi"],
+    "geneva": ["fr"]
+  }
+}

@@ -242,6 +242,19 @@ for (const id of meta.cityOrder) {
   const missing = meta.cityOrder.filter((id) => !guide.cities[id]);
   if (missing.length)
     err(`guide: ${missing.length} cities have no city notes (${missing.slice(0, 5).join(', ')})`);
+  // Words to say (data/phrases.json, src/say.js): every language named exists and has hello.
+  const ph = await readJson('data/phrases.json');
+  for (const [code, l] of Object.entries(ph.langs)) {
+    if (!l.name || !l.voice) err(`phrases ${code}: needs name and voice`);
+    if (!l.p?.hello) err(`phrases ${code}: needs hello`);
+    for (const [k, v] of Object.entries(l.p || {}))
+      if (!ph.phrases.includes(k) || !Array.isArray(v) || !v[0])
+        err(`phrases ${code}.${k}: unknown word or empty`);
+  }
+  for (const [where, codes] of [...Object.entries(ph.countries), ...Object.entries(ph.cities)]) {
+    if (!used.has(where) && !countryOf[where]) err(`phrases: "${where}" is no country or city`);
+    for (const code of codes) if (!ph.langs[code]) err(`phrases ${where}: no language ${code}`);
+  }
 }
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
