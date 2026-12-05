@@ -430,6 +430,7 @@ window.addEventListener('offline', () => {
       'Offline: your guide, photos and pins remain available. Street tiles need a connection.';
 });
 applyTheme();
+iconFill();
 route();
 motionStart();
 if (!storageOK)

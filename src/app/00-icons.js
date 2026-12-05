@@ -1,0 +1,131 @@
+// The app's own icons, drawn the way the logo is: every line is a two-lane road, a band split
+// down the middle by a thin gap, with one lane or mark in the accent colour. On a 24 grid:
+//   d  the main band (current colour)      a  an accent band (--icon-acc, orange by default)
+//   n  a band without the gap              f  accent dots    m  solid shapes in the main colour
+// The gaps are masks (iconMasks), cut once for each icon, so they show whatever sits behind.
+const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const ICONS = {
+  arrow: { d: 'M4 12h14.5M13 6.5l5.5 5.5-5.5 5.5' },
+  left: { d: 'M20 12H5.5M11 6.5 5.5 12l5.5 5.5' },
+  up: { d: 'm5.5 15.5 6.5-6.5 6.5 6.5' },
+  down: { d: 'm5.5 8.5 6.5 6.5 6.5-6.5' },
+  check: { d: 'm4 12.5 5.2 5.2L20 7' },
+  plus: { d: 'M12 4v16M4 12h16' },
+  close: { d: 'm5.5 5.5 13 13M18.5 5.5l-13 13' },
+  more: { f: ring(5, 12, 2.1) + ring(12, 12, 2.1) + ring(19, 12, 2.1) },
+  pin: { d: 'M19 9.8c0 5.6-7 11.2-7 11.2s-7-5.6-7-11.2a7 7 0 0 1 14 0Z', f: ring(12, 9.8, 2.3) },
+  heart: { d: 'M12 20.2 4.2 12.6a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9Z' },
+  info: { d: ring(12, 12, 9), n: 'M12 11v6', f: ring(12, 7.3, 1.6) },
+  pencil: { d: 'M4 20v-4.2L15.6 4.2l4.2 4.2L8.2 20Z', a: 'M13 6.8l4.2 4.2' },
+  friends: {
+    d: 'M2.5 21a5.5 5.5 0 0 1 11 0' + ring(8, 8.5, 3.2),
+    a: 'M14.5 15.8A5.5 5.5 0 0 1 21.5 21' + ring(16, 8.5, 3.2),
+  },
+  camera: {
+    d: 'M3 8.5a2 2 0 0 1 2-2h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
+    a: ring(12, 13.2, 3.3),
+  },
+  map: {
+    d: 'M3 6.2 9 3.5l6 2.7 6-2.7v14.3L15 20.5l-6-2.7-6 2.7Z',
+    a: 'M6.6 14.8c1.6-2.6 3.4-2.6 5-.9s3.4 1.6 5.4-2.3',
+  },
+  compass: { d: 'M3 12.5h18M5.5 21 11 12.5M18.5 21 13 12.5', a: 'M7.5 12.5a4.5 4.5 0 0 1 9 0' },
+  route: {
+    d: 'M4.5 21c0-5 5-6 7.5-8.5S14.3 7 11.5 3',
+    a: 'M10.5 21c0-5 5-6 7.5-8.5S20.3 7 17.5 3',
+  },
+  sun: {
+    a: ring(12, 12, 4.2),
+    d: 'M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6',
+  },
+  search: { d: ring(10.5, 10.5, 6.5) + 'M20.5 20.5l-5-5' },
+  list: {
+    d: 'M9.5 6h11M9.5 12h11M9.5 18h11',
+    f: ring(4.2, 6, 1.7) + ring(4.2, 12, 1.7) + ring(4.2, 18, 1.7),
+  },
+  external: { d: 'M10.5 4.5H4.5v15h15v-6', a: 'M14 4h6v6M20 4l-8 8' },
+  star: { d: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z' },
+  ripple: {
+    f: ring(8.5, 15.5, 2.2),
+    d: 'M8.5 9a6.5 6.5 0 0 1 6.5 6.5',
+    a: 'M8.5 3.5a12 12 0 0 1 12 12',
+  },
+  link: {
+    d: 'M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4l-1 1',
+    a: 'M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4l1-1',
+  },
+  download: { d: 'M4 15.5v4.5h16v-4.5', a: 'M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5' },
+  upload: { d: 'M4 15.5v4.5h16v-4.5', a: 'M12 15V4M7.5 8.5 12 4l4.5 4.5' },
+  share: { d: 'M7 11H4.5v9.5h15V11H17', a: 'M12 15V3.5M7.5 8 12 3.5 16.5 8' },
+  wallet: { d: 'M3.5 7.5h17V20h-17Z', a: 'M3.5 7.5 15 4v3.5', f: ring(16, 13.8, 1.7) },
+  locate: {
+    d: ring(12, 12, 6.8) + 'M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22',
+    f: ring(12, 12, 2.4),
+  },
+  sliders: { d: 'M4 7h16M4 17h16', f: ring(9, 7, 2.9) + ring(15, 17, 2.9) },
+  eye: {
+    d: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z',
+    f: ring(12, 12, 2.8),
+  },
+  eyeoff: {
+    d: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z',
+    a: 'M4 4l16 16',
+  },
+  chat: {
+    d: 'M4 4.5h16V16h-8.5L7 20v-4H4Z',
+    f: ring(8.5, 10.3, 1.4) + ring(12, 10.3, 1.4) + ring(15.5, 10.3, 1.4),
+  },
+  clock: { d: ring(12, 12, 9), a: 'M12 7v5.2l3.4 2.2' },
+  trash: { d: 'M3.5 6.5h17M6 6.5l1 13.5h10l1-13.5', a: 'M9 6.5V3.5h6v3' },
+  shuffle: {
+    d: 'M3 7h4l10 10h3.5M3 17h4l2.8-2.8M14.2 9.8 17 7h3.5',
+    a: 'M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5',
+  },
+  calendar: { d: 'M4 5.5h16V20H4ZM4 10.5h16M8.5 3v4.5M15.5 3v4.5', f: ring(15.5, 15.3, 2) },
+  book: {
+    d: 'M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0V20',
+  },
+  train: {
+    d: 'M6.5 3.5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2ZM4.5 10.5h15M7.5 21l2-3.5M16.5 21l-2-3.5',
+    f: ring(8.3, 14, 1.3) + ring(15.7, 14, 1.3),
+  },
+  bag: { d: 'M4.5 8h15l-1 12.5h-13Z', a: 'M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8' },
+  globe: {
+    d: ring(12, 12, 9) + 'M3 12h18',
+    a: 'M12 3c4.5 4.8 4.5 13.2 0 18-4.5-4.8-4.5-13.2 0-18',
+  },
+  food: { d: 'M7 3v5.5a2.2 2.2 0 0 0 4.4 0V3M9.2 10.7V21', a: 'M18 21V3c-2.8 2-3.7 5.3-3.7 9H18' },
+  print: { d: 'M6.5 17H3.5V9h17v8h-3M7 9V3.5h10V9', a: 'M7 13.5h10V21H7Z' },
+  expand: { d: 'M14 4h6v6M10 20H4v-6', a: 'M20 4l-6.5 6.5M4 20l6.5-6.5' },
+  zoomin: { d: ring(10.5, 10.5, 6.5) + 'M20.5 20.5l-5-5', a: 'M10.5 7.8v5.4M7.8 10.5h5.4' },
+  zoomout: { d: ring(10.5, 10.5, 6.5) + 'M20.5 20.5l-5-5', a: 'M7.8 10.5h5.4' },
+  grid: { d: 'M3.5 3.5h7v7h-7ZM13.5 13.5h7v7h-7Z', a: 'M13.5 3.5h7v7h-7ZM3.5 13.5h7v7h-7Z' },
+  moon: { d: 'M20.5 14A8.5 8.5 0 1 1 10 3.5a6.5 6.5 0 0 0 10.5 10.5Z' },
+  contrast: { d: ring(12, 12, 9), m: 'M12 3a9 9 0 0 1 0 18Z' },
+};
+
+let iconMasked = false;
+function iconMasks() {
+  if (iconMasked) return;
+  iconMasked = true;
+  const masks = Object.entries(ICONS)
+    .map(
+      ([k, v]) =>
+        `<mask id="ic-${k}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><path d="${(v.d || '') + (v.a || '')}" fill="none" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></mask>`,
+    )
+    .join('');
+  document.body.insertAdjacentHTML(
+    'afterbegin',
+    `<svg class="icon-masks" width="0" height="0" aria-hidden="true" focusable="false">${masks}</svg>`,
+  );
+}
+function icon(name) {
+  const k = Object.hasOwn(ICONS, name) ? name : 'pin',
+    v = ICONS[k];
+  iconMasks();
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#ic-${k})">${v.d ? `<path class="ln" pathLength="1" d="${v.d}"/>` : ''}${v.a ? `<path class="la" pathLength="1" d="${v.a}"/>` : ''}</g>${v.n ? `<path class="ln" pathLength="1" d="${v.n}"/>` : ''}${v.m ? `<path class="lm" d="${v.m}"/>` : ''}${v.f ? `<path class="lf" d="${v.f}"/>` : ''}</svg>`;
+}
+// Icons written into the page itself (the tab bar) are drawn the same way once the script runs.
+function iconFill(root = document) {
+  root.querySelectorAll('svg[data-icon]').forEach((s) => (s.outerHTML = icon(s.dataset.icon)));
+}
