@@ -96,7 +96,9 @@ test('save a place, see it in Saved, add its city to the trip, and it survives a
   await go(page, '#/city/kyoto');
   await page.evaluate(() => {
     const b = [...document.querySelectorAll('#app button')].find(
-      (x) => /add kyoto to (your )?trip/i.test(x.innerText) && x.offsetParent,
+      (x) =>
+        /add kyoto to (your )?trip/i.test(x.getAttribute('aria-label') || x.innerText) &&
+        x.offsetParent,
     );
     b?.click();
   });
