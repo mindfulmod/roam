@@ -67,3 +67,43 @@ test('travel day and after the trip', async () => {
   assert.equal(await page.$('.rd-card'), null);
   assert.deepEqual(page.errors, []);
 });
+
+test('no day is planned past your pace: the rest wait as extras', async () => {
+  const page = await at('2027-06-25T10:00:00', {
+    ...STATE,
+    days: { tokyo: 4, kyoto: 3, paris: 2 },
+  });
+  const hours = await page.$$eval('.daycard .daytitle span', (s) =>
+    s.map((x) => Number(x.textContent.match(/About (\d+) h/)?.[1] || 0)),
+  );
+  assert.ok(Math.max(...hours) <= 7, `days of ${hours.join(', ')} h`);
+  assert.ok((await page.$$('.day-extras')).length > 0);
+  const kept = await page.$$eval('.daycard', (ds) =>
+    ds.some((d) =>
+      [...d.querySelectorAll(':scope > .day-stop button')].some((b) =>
+        /teamLab/.test(b.textContent),
+      ),
+    ),
+  );
+  assert.ok(kept, 'a booked slot is never moved to extras');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  assert.deepEqual(page.errors, []);
+});
+
+test('say it: local words from the Today card and the quick guide', async () => {
+  const page = await at('2027-07-13T10:00:00');
+  assert.match(await page.textContent('.rd-arrive'), /Getting in/);
+  await page.click('.rd-today [data-action="say"]');
+  assert.match(await page.textContent('.say-sheet h2'), /Japanese/);
+  assert.equal((await page.$$('.say-card')).length, 7);
+  await page.click('.say-main[data-key="ja:toilet"]');
+  assert.match(await page.textContent('.say-huge'), /トイレ/);
+  await page.click('.say-big [data-action="say"]');
+  assert.equal((await page.$$('.say-card')).length, 7);
+  const city = await openApp(browser, origin, { hash: '#/city/brussels?tab=arrival' });
+  await city.waitForSelector('#qg-english');
+  await city.evaluate(() => document.querySelector('#qg-english [data-action="say"]').click());
+  await city.click('.say-langs [data-key="nl"]');
+  assert.match(await city.textContent('.say-sheet'), /Dank u wel/);
+  assert.deepEqual([...page.errors, ...city.errors], []);
+});

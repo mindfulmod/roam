@@ -325,3 +325,147 @@ div.rd-row {
     color: #ff8a7a;
   }
 }
+.rd-arrive {
+  margin-top: 4px;
+}
+.rd-arrive > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.rd-arrive > summary::-webkit-details-marker {
+  display: none;
+}
+.rd-arrive > summary .icon {
+  width: 18px;
+  height: 18px;
+}
+.rd-arrive[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.rd-arrive p {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+/* Say it (src/say.js): big cards, the local words first. */
+.say-sheet {
+  padding: 4px 18px 26px;
+}
+.say-sheet h2 {
+  margin: 0 0 10px;
+}
+.say-langs {
+  margin-bottom: 12px;
+}
+.say-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.say-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+}
+.say-help {
+  border-color: color-mix(in srgb, #c2352b 40%, var(--line));
+}
+.say-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.say-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.say-en .icon {
+  width: 15px;
+  height: 15px;
+}
+.say-local {
+  font-size: 22px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.say-sound {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.say-play {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.say-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 60vh;
+  text-align: center;
+}
+.say-huge {
+  font-size: clamp(40px, 13vw, 88px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.say-big .say-sound {
+  font-size: 20px;
+}
+.say-big .say-en {
+  font-size: 16px;
+}
+
+/* A day's extras: stops past your pace, folded away and never counted against the day. */
+.day-extras {
+  margin: 6px 0 4px;
+}
+.day-extras > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.day-extras > summary::-webkit-details-marker {
+  display: none;
+}
+.day-extras > summary .icon {
+  width: 16px;
+  height: 16px;
+}
+.day-extras[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.day-extras .day-stop {
+  opacity: 0.88;
+}

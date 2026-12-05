@@ -169,6 +169,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'qg-jump') qgJumpTo(id, b.dataset.key);
   else if (a === 'rd-stay') rdShowStay(id);
   else if (a === 'rd-day') rdOpenDay(id);
+  else if (a === 'say') sayOpen(id, b.dataset.key);
+  else if (a === 'say-show') sayShow(id, b.dataset.key);
+  else if (a === 'say-play') sayPlay(id, b.dataset.key);
   else if (a === 'city-tab') {
     const target = '#/city/' + id + '?tab=' + b.dataset.tab;
     if (location.hash === target) renderCity(id, b.dataset.tab);
