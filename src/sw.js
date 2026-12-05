@@ -4,11 +4,16 @@
 //   - city details and photos are kept the first time they load, so a city you looked at once
 //     opens again offline; the log page fetches your trip's cities ahead of time
 //   - pages are asked of the network first, so a new version arrives as soon as there is signal
-// Only this site's own files are kept. Map tiles and other sites are left to the browser.
+//   - when a trip is set, the page asks for its cities and their photos to be kept ahead of time
+//     (src/offline.js); those photos live on Wikimedia Commons, so they get a cache of their own
+// Map tiles are never kept or fetched ahead: OpenStreetMap's tile policy forbids offline copies.
+// With no signal the maps fall back to the app's own outline, names and pins.
 const VERSION = '__VERSION__';
 const CORE = __CORE__;
 const SHELL = 'tr-shell-' + VERSION;
 const KEEP = 'tr-files';
+const PHOTOS = 'tr-photos';
+const COMMONS = 'upload.wikimedia.org';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -35,7 +40,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const r = e.request,
     url = new URL(r.url);
-  if (r.method !== 'GET' || url.origin !== location.origin) return;
+  if (r.method !== 'GET') return;
+  if (url.hostname === COMMONS) {
+    e.respondWith(photo(r, url));
+    return;
+  }
+  if (url.origin !== location.origin) return;
   if (r.mode === 'navigate') {
     e.respondWith(
       fetch(r).catch(
@@ -58,3 +68,68 @@ self.addEventListener('fetch', (e) => {
     })(),
   );
 });
+
+// A trip photo: the kept copy if there is one, else the network; with no signal, the same photo
+// kept at another width does (an image asks for the width that suits the screen).
+async function photo(r, url) {
+  const pics = await caches.open(PHOTOS),
+    hit = await pics.match(r.url);
+  if (hit) return hit;
+  try {
+    return await fetch(r);
+  } catch {
+    const file = url.pathname.match(/\/thumb\/(.+)\/\d+px-[^/]+$/)?.[1];
+    if (file)
+      for (const k of await pics.keys())
+        if (k.url.includes('/thumb/' + file + '/'))
+          return (await pics.match(k)) || Response.error();
+    return Response.error();
+  }
+}
+
+// The page asks for a trip to be kept: its city files (this site) and its photos (Commons).
+// A few at a time, skipping what is kept already. Photos of an earlier trip are let go.
+self.addEventListener('message', (e) => {
+  const m = e.data,
+    port = e.ports[0];
+  if (m?.type !== 'keep-trip') return;
+  e.waitUntil(
+    keepTrip(m).then(
+      (r) => port?.postMessage(r),
+      () => port?.postMessage({ ok: false }),
+    ),
+  );
+});
+async function keepTrip({ files = [], photos = [] }) {
+  const keep = await caches.open(KEEP),
+    pics = await caches.open(PHOTOS),
+    abs = (u) => new URL(u, self.registration.scope).href;
+  const one = async (url, cache, cors) => {
+    if (await cache.match(url, { ignoreSearch: !cors })) return true;
+    try {
+      const res = await fetch(url, cors ? { mode: 'cors', credentials: 'omit' } : undefined);
+      if (!res.ok) return false;
+      await cache.put(url, res);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const pool = async (list, cache, cors) => {
+    let n = 0,
+      i = 0;
+    await Promise.all(
+      Array.from({ length: 6 }, async () => {
+        while (i < list.length) if (await one(list[i++], cache, cors)) n++;
+      }),
+    );
+    return n;
+  };
+  const fileUrls = files.map(abs),
+    photoUrls = photos.map(abs),
+    kept = await pool(fileUrls, keep, false),
+    shown = await pool(photoUrls, pics, true);
+  const want = new Set(photoUrls);
+  for (const k of await pics.keys()) if (!want.has(k.url)) await pics.delete(k);
+  return { ok: true, files: kept, of: fileUrls.length, photos: shown, ofPhotos: photoUrls.length };
+}
