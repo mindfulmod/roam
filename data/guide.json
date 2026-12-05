@@ -3056,6 +3056,641 @@
     }
   },
   "cities": {
+    "abu-dhabi": {
+      "transit": [2, "Taxis and buses; the city is spread out."],
+      "watch": [1, "Very low."],
+      "views": "The Louvre Abu Dhabi’s dome from the water; Etihad Towers’ deck.",
+      "wildlife": "Flamingos and mangroves on kayak tours.",
+      "pack": ["Long, loose clothes for the Grand Mosque (abayas are lent to women)"],
+      "health": "Summer passes 45 °C.",
+      "rules": ["Sheikh Zayed Grand Mosque has a strict dress code and timed entry."]
+    },
+    "agra": {
+      "transit": [
+        2,
+        "Auto-rickshaws, e-rickshaws and Uber; the Taj area is car-free near the gates."
+      ],
+      "watch": [
+        2,
+        "Persistent touts and fake guides at the Taj gates; agree rickshaw prices first."
+      ],
+      "views": "The Taj Mahal from Mehtab Bagh across the river at sunset.",
+      "pack": ["A small bag: big bags, tripods and food aren’t allowed in the Taj"],
+      "health": "Very hot April to June; winter fog can hide the Taj at dawn.",
+      "rules": ["The Taj Mahal is closed on Fridays."]
+    },
+    "ajmer": {
+      "transit": [2, "Walk around the dargah; buses and taxis to Pushkar."],
+      "watch": [2, "Pickpockets in the crowds at the dargah."],
+      "views": "Taragarh Fort over the city.",
+      "pack": ["A head covering for the dargah"],
+      "rules": ["Cover your head at the Ajmer Sharif shrine", "leave shoes outside."]
+    },
+    "almaty": {
+      "transit": [3, "Metro, buses and Yandex Go; a car for the mountains."],
+      "watch": [1, "Low."],
+      "views": "Kok-Tobe hill by cable car; Big Almaty Lake.",
+      "wildlife": "Brown bears and snow leopards live in the mountains (rarely seen).",
+      "pack": ["Warm layers for the mountains"]
+    },
+    "alula": {
+      "transit": [1, "Hop-on hop-off buses to Hegra and other sites; a car or tour for the rest."],
+      "watch": [1, "Very low."],
+      "views": "Elephant Rock at sunset; Harrat Viewpoint over the old town.",
+      "pack": ["Sun protection", "Warm layer for desert nights"],
+      "rules": ["Hegra is visited on timed guided tours booked ahead."]
+    },
+    "amalfi": {
+      "transit": [
+        2,
+        "SITA buses and ferries along the coast; driving is stressful and parking scarce."
+      ],
+      "watch": [1, "Low."],
+      "views": "Ravello’s Villa Rufolo and Villa Cimbrone terraces; the Path of the Gods.",
+      "pack": [
+        "Hiking shoes",
+        "Swimwear and water shoes for pebble beaches",
+        "Motion-sickness pills for the bus"
+      ],
+      "health": "Very busy and hot in summer.",
+      "rules": ["Cars face alternating number-plate rules on the coast road in peak season."]
+    },
+    "amman": {
+      "transit": [2, "Taxis (yellow, metered) and Uber/Careem; hilly and not very walkable."],
+      "watch": [1, "Low."],
+      "views": "The Citadel over downtown at sunset.",
+      "pack": ["Modest clothes", "Comfortable shoes for hills"]
+    },
+    "amritsar": {
+      "transit": [2, "Auto-rickshaws and e-rickshaws; walk the old city around the Golden Temple."],
+      "watch": [1, "Low."],
+      "views": "The Golden Temple at night from the causeway.",
+      "pack": ["A head covering (scarves are lent)"],
+      "rules": [
+        "Cover your head, remove shoes and wash feet at the Golden Temple",
+        "no tobacco or alcohol."
+      ]
+    },
+    "amsterdam": {
+      "transit": [4, "Trams, metro and ferries; walk or bike, but watch for bikes everywhere."],
+      "watch": [2, "Pickpockets on trams and around Centraal Station; bike theft."],
+      "views": "A’DAM Lookout, NEMO’s roof and the OBA library terrace.",
+      "pack": ["Rain jacket"],
+      "rules": ["Never stand in a bike lane."]
+    },
+    "annecy": {
+      "transit": [2, "Walk the old town; buses and bikes around the lake."],
+      "watch": [1, "Very low."],
+      "views": "The Semnoz or Col de la Forclaz over the lake.",
+      "pack": ["Swimwear for the lake"]
+    },
+    "antalya": {
+      "transit": [3, "Trams and buses; the old town (Kaleiçi) is walkable."],
+      "watch": [1, "Low."],
+      "views": "Hıdırlık Tower over the harbour; Düden Falls into the sea.",
+      "pack": ["Sunscreen", "Swimwear"],
+      "health": "Very hot summers."
+    },
+    "aqaba": {
+      "transit": [2, "Taxis; walk the centre and beaches."],
+      "watch": [1, "Low."],
+      "views": "The Red Sea from the Aqaba Fort area.",
+      "wildlife": "Coral reefs, turtles and reef fish right off the beach.",
+      "pack": ["Reef-safe sunscreen", "Water shoes"]
+    },
+    "assisi": {
+      "transit": [2, "Walk the hilltop town; buses from the station."],
+      "watch": [1, "Low."],
+      "views": "Rocca Maggiore over the Umbrian plain.",
+      "pack": ["Modest clothes for basilicas"],
+      "rules": ["Silence and no photos inside the Basilica of St Francis."]
+    },
+    "athens": {
+      "transit": [4, "Metro, trams and buses; the centre is walkable."],
+      "watch": [2, "Pickpockets on metro line 1 (to Piraeus), Monastiraki and the Acropolis."],
+      "views": "Lycabettus Hill, Filopappou Hill and the Areopagus rock.",
+      "pack": ["A hat and water", "Shoes with grip for marble steps"],
+      "health": "July heatwaves can close the Acropolis at midday.",
+      "rules": ["Book the Acropolis with a timed ticket."]
+    },
+    "avignon": {
+      "transit": [3, "Walk the old town; buses and trains around Provence."],
+      "watch": [1, "Low."],
+      "views": "Rocher des Doms over the Rhône and the bridge.",
+      "pack": ["Hat and sunscreen"],
+      "health": "Mistral wind and summer heat."
+    },
+    "ayutthaya": {
+      "transit": [2, "Rent a bike or hire a tuk-tuk between the ruins; trains run from Bangkok."],
+      "watch": [1, "Low."],
+      "views": "Wat Chaiwatthanaram at sunset from the river.",
+      "wildlife": "Stray dogs at some ruins: keep your distance.",
+      "pack": ["Sunscreen, a hat and lots of water", "Temple clothes"],
+      "health": "Very hot; start early.",
+      "rules": ["Don’t climb on ruins or pose with Buddha heads", "sit lower than Buddha images."]
+    },
+    "baku": {
+      "transit": [3, "Metro and Bolt; walk the old city and boulevard."],
+      "watch": [1, "Low."],
+      "views": "Highland Park over the bay at night with the Flame Towers.",
+      "pack": ["Windproof layer: Baku is the ‘city of winds’"]
+    },
+    "bali": {
+      "transit": [
+        1,
+        "Traffic is slow; use Gojek or Grab, hire a driver by the day, or rent a scooter only if licensed."
+      ],
+      "watch": [2, "Bag snatching from scooters; rigged money changers in Kuta and Seminyak."],
+      "views": "Tanah Lot and Uluwatu at sunset; the Tegallalang rice terraces.",
+      "wildlife": "Monkeys at Uluwatu and other temples snatch glasses and phones.",
+      "pack": ["A sarong for temples", "Reef-safe sunscreen", "Repellent"],
+      "health": "Bali belly and rabies; avoid local arak cocktails (methanol poisoning).",
+      "rules": [
+        "Pay the Bali tourist levy online before arrival.",
+        "Don’t climb sacred trees or temple structures."
+      ]
+    },
+    "bangkok": {
+      "transit": [
+        4,
+        "BTS Skytrain and MRT cover the centre; river boats reach the Grand Palace and Wat Arun. Use Grab or Bolt instead of street taxis; traffic is heavy."
+      ],
+      "watch": [
+        2,
+        "Gem-shop and ‘the palace is closed today’ tuk-tuk scams; bag snatching from motorbikes. Agree tuk-tuk prices first."
+      ],
+      "views": "Rooftop bars along Silom and Sathorn; Wat Arun from the river at sunset; the Golden Mount.",
+      "wildlife": "Monitor lizards roam Lumphini Park.",
+      "pack": [
+        "Clothes covering shoulders and knees for temples",
+        "Sunscreen, a hat and a refillable bottle",
+        "A light layer for icy malls and the Skytrain"
+      ],
+      "health": "Hot all year, peaking in April at about 35 °C; the rainy season runs June to October. Air quality drops in the dry season (January to March)."
+    },
+    "barcelona": {
+      "transit": [5, "Metro, buses and trams; the old town is walkable."],
+      "watch": [
+        3,
+        "Europe’s pickpocket capital: Las Ramblas, the metro, Sagrada Família and the beach. Never leave phones on café tables."
+      ],
+      "views": "Bunkers del Carmel, Park Güell and Montjuïc.",
+      "wildlife": "Wild boar on Collserola hill edges.",
+      "pack": ["A zip bag worn in front", "Swimwear (only on the beach)"],
+      "health": "Hot, humid summers.",
+      "rules": [
+        "Book the Sagrada Família and Park Güell ahead.",
+        "Swimwear and shirtless walking off the beach are fined."
+      ]
+    },
+    "bath": {
+      "transit": [3, "Walk the centre; buses to the outskirts."],
+      "watch": [1, "Low."],
+      "views": "Alexandra Park over the city; the Royal Crescent.",
+      "pack": ["Swimwear for Thermae Bath Spa"]
+    },
+    "bayeux": {
+      "transit": [2, "Walk the town; tours or a car for the D-Day beaches."],
+      "watch": [1, "Very low."],
+      "pack": ["Rain jacket"]
+    },
+    "beijing": {
+      "transit": [
+        4,
+        "A huge metro reaches most sights; pay with Alipay or WeChat transit codes. Distances are vast, and the Great Wall needs a tour, train or car."
+      ],
+      "watch": [
+        1,
+        "Low. Avoid ‘tea house’ and ‘art student’ invitations around Wangfujing and Tiananmen."
+      ],
+      "views": "Jingshan Park’s hilltop pavilion looks straight down the Forbidden City; the Great Wall at Mutianyu or Jinshanling.",
+      "pack": [
+        "Your passport for every ticketed sight and Tiananmen Square",
+        "A mask for smoggy winter days",
+        "Comfortable shoes: sights are spread out"
+      ],
+      "health": "Air pollution peaks in winter; summers are hot and humid.",
+      "rules": [
+        "Most big sights (Forbidden City, Tiananmen, the National Museum) need advance booking with your passport number, often days ahead."
+      ]
+    },
+    "belfast": {
+      "transit": [3, "Glider buses and black taxis; walkable centre."],
+      "watch": [1, "Low."],
+      "views": "Cave Hill over the city and lough.",
+      "pack": ["Rain jacket"],
+      "rules": [
+        "Be careful talking about politics and religion",
+        "murals are fine to photograph from the street."
+      ]
+    },
+    "belgrade": {
+      "transit": [3, "Buses and trams; walkable centre."],
+      "watch": [1, "Low."],
+      "views": "Kalemegdan fortress over the river confluence."
+    },
+    "bengaluru": {
+      "transit": [
+        3,
+        "Metro lines are growing; traffic is very heavy, so Uber and auto-rickshaws take time."
+      ],
+      "watch": [1, "Low."],
+      "views": "Nandi Hills at sunrise outside town.",
+      "pack": ["A light layer: evenings are mild"]
+    },
+    "berat": {
+      "transit": [2, "Walk; buses from Tirana."],
+      "watch": [1, "Low."],
+      "views": "The castle over the ‘thousand windows’.",
+      "pack": ["Shoes with grip"]
+    },
+    "bergen": {
+      "transit": [4, "Light rail, buses and the Fløibanen funicular."],
+      "watch": [1, "Low."],
+      "views": "Mount Fløyen and Ulriken.",
+      "pack": ["Rain gear: it rains most days"]
+    },
+    "berlin": {
+      "transit": [
+        5,
+        "U-Bahn, S-Bahn, trams and buses; validate paper tickets or buy on the BVG app."
+      ],
+      "watch": [1, "Low; pickpockets at Alexanderplatz and on the S-Bahn."],
+      "views": "The Reichstag dome (free, book online), the TV Tower and Park am Gleisdreieck.",
+      "pack": ["Cash for some bars and Spätis"],
+      "rules": ["Validate tickets: inspectors fine on the spot."]
+    },
+    "bodh-gaya": {
+      "transit": [2, "Walk or take rickshaws; it’s a small town."],
+      "watch": [1, "Low."],
+      "views": "The Mahabodhi Temple at dawn.",
+      "pack": ["Modest clothes"],
+      "rules": ["Phones and cameras need a ticket inside the Mahabodhi complex."]
+    },
+    "bodrum": {
+      "transit": [2, "Dolmuş minibuses along the peninsula; taxis are pricey."],
+      "watch": [1, "Low."],
+      "views": "Bodrum Castle over the twin bays.",
+      "pack": ["Swimwear", "Sunscreen"]
+    },
+    "bologna": {
+      "transit": [4, "Walk under the arcades; buses for the rest."],
+      "watch": [1, "Low."],
+      "views": "The Asinelli Tower (when open) and San Luca’s arcade walk."
+    },
+    "boracay": {
+      "transit": [2, "E-trikes along the main road; walk White Beach."],
+      "watch": [1, "Low."],
+      "views": "Mount Luho over the island.",
+      "pack": ["Reef-safe sunscreen"],
+      "health": "Visitor numbers are capped; book accommodation before you go.",
+      "rules": [
+        "You need a confirmed hotel booking from an accredited place to be allowed on the island.",
+        "Smoking and drinking on the beach are banned."
+      ]
+    },
+    "bordeaux": {
+      "transit": [4, "Trams and bikes; walkable centre."],
+      "watch": [1, "Low."],
+      "views": "Pey-Berland tower; the Miroir d’eau at dusk."
+    },
+    "brasov": {
+      "transit": [3, "Walk; buses to Bran and Râșnov."],
+      "watch": [1, "Low."],
+      "views": "Tâmpa mountain by cable car.",
+      "wildlife": "Brown bears roam the city edges at night; don’t feed them.",
+      "pack": ["Hiking shoes"]
+    },
+    "bratislava": {
+      "transit": [3, "Trams and walking."],
+      "watch": [1, "Low."],
+      "views": "The UFO tower on the SNP Bridge."
+    },
+    "bruges": {
+      "transit": [2, "Walk; the centre is compact."],
+      "watch": [1, "Low."],
+      "views": "The Belfry’s 366 steps."
+    },
+    "brussels": {
+      "transit": [4, "Metro, trams and buses."],
+      "watch": [2, "Pickpockets around the Midi and Nord stations and the Grand Place."],
+      "views": "Mont des Arts over the lower town; the Atomium."
+    },
+    "bucharest": {
+      "transit": [3, "Metro and Bolt; traffic is heavy."],
+      "watch": [1, "Low; taxi overcharging (use apps)."],
+      "views": "The Palace of Parliament terrace."
+    },
+    "budapest": {
+      "transit": [5, "Metro, trams (tram 2 along the river) and buses."],
+      "watch": [2, "Pickpockets on tram 4/6 and at the baths; check bar prices before ordering."],
+      "views": "Gellért Hill, Fisherman’s Bastion and the Parliament from the river.",
+      "pack": ["Swimwear and flip-flops for the baths"]
+    },
+    "bukhara": {
+      "transit": [2, "Walk the old town; taxis outside it."],
+      "watch": [1, "Low."],
+      "views": "The Kalyan Minaret and Ark at sunset.",
+      "pack": ["Modest clothes"],
+      "health": "Very hot summers."
+    },
+    "busan": {
+      "transit": [5, "Metro and buses; taxis for the coast."],
+      "watch": [1, "Very low."],
+      "views": "Hwangnyeongsan at night, Haedong Yonggungsa temple on the rocks and the Gamcheon Culture Village steps.",
+      "pack": ["Swimwear for the beaches in summer", "Comfortable shoes for hillside villages"],
+      "rules": ["Typhoons can hit in August and September."]
+    },
+    "cambridge": {
+      "transit": [4, "Walk or cycle; buses for outskirts."],
+      "watch": [1, "Low; bike theft is common."],
+      "views": "Great St Mary’s tower; the Backs from a punt."
+    },
+    "cardiff": {
+      "transit": [3, "Walkable centre; buses and trains to the valleys."],
+      "watch": [1, "Low."],
+      "views": "The castle keep over the city."
+    },
+    "catania": {
+      "transit": [3, "Metro and buses; Circumetnea train round Etna."],
+      "watch": [2, "Bag snatching in the centre."],
+      "views": "Mount Etna’s craters.",
+      "pack": ["Hiking shoes and warm layers for Etna"],
+      "health": "Etna is active: summit areas need a guide."
+    },
+    "cebu": {
+      "transit": [2, "Jeepneys and Grab; boats to the islands."],
+      "watch": [1, "Low."],
+      "views": "Temple of Leah and Tops lookout over the city.",
+      "wildlife": "Whale sharks at Oslob (an ethical concern: they’re fed); sardine runs at Moalboal.",
+      "pack": ["Reef-safe sunscreen", "Water shoes"]
+    },
+    "cesky-krumlov": {
+      "transit": [1, "Walk the town; buses and trains from Prague are slow."],
+      "watch": [1, "Low."],
+      "views": "The castle tower and gardens over the river bend."
+    },
+    "chamonix": {
+      "transit": [3, "Free local buses and trains along the valley; cable cars up the mountains."],
+      "watch": [1, "Very low."],
+      "views": "Aiguille du Midi (3,842 m) facing Mont Blanc.",
+      "wildlife": "Ibex and marmots on high trails.",
+      "pack": ["Warm layers and sunglasses at altitude", "Hiking shoes"],
+      "health": "Altitude at the Aiguille du Midi; glaciers need guides."
+    },
+    "chania": {
+      "transit": [2, "Walk; KTEL buses around Crete."],
+      "watch": [1, "Low."],
+      "views": "The Venetian harbour lighthouse.",
+      "pack": ["Hiking shoes for Samaria Gorge"],
+      "health": "Samaria Gorge closes in high winds or heat."
+    },
+    "chengdu": {
+      "transit": [4, "Metro and Didi taxis; the panda base is a short taxi or metro ride north."],
+      "watch": [1, "Low."],
+      "views": "The view over Tianfu Square from the IFS; Leshan’s Giant Buddha from the river boat.",
+      "wildlife": "Giant pandas at the Chengdu Research Base; go at opening when they’re most active.",
+      "pack": ["A small pack of tissues: many restrooms lack paper"],
+      "rules": ["Food is very spicy and numbing (Sichuan pepper)", "ask for “wei la” for milder."]
+    },
+    "chennai": {
+      "transit": [3, "Metro, suburban trains and Uber; auto-rickshaws (agree price)."],
+      "watch": [1, "Low."],
+      "views": "Marina Beach and the San Thome lighthouse.",
+      "pack": ["Light cotton clothes"],
+      "health": "Hot and humid; the north-east monsoon brings floods October to December."
+    },
+    "chiang-mai": {
+      "transit": [3, "Red songthaew shared trucks, Grab and scooters; the old city is walkable."],
+      "watch": [1, "Low."],
+      "views": "Doi Suthep temple over the city; sunset from the old-city moat.",
+      "wildlife": "Elephant sanctuaries: choose ones with no riding or performances.",
+      "pack": ["Temple clothes", "Mosquito repellent"],
+      "health": "Burning season smoke (February to April) brings some of the worst air in Asia."
+    },
+    "chiang-rai": {
+      "transit": [2, "Few buses; hire a driver or scooter for the White and Blue Temples."],
+      "watch": [1, "Low."],
+      "views": "The Golden Triangle viewpoint over Laos and Myanmar.",
+      "pack": ["Temple clothes", "Sunscreen"],
+      "health": "Smoky air February to April."
+    },
+    "cinque-terre": {
+      "transit": [3, "Trains link the five villages; boats in good weather. No cars."],
+      "watch": [1, "Low."],
+      "views": "The Sentiero Azzurro between Vernazza and Monterosso.",
+      "pack": ["Hiking shoes (flip-flops are fined on trails)", "Water"],
+      "health": "Trails close after rain; check before you go.",
+      "rules": ["Hiking the main coastal path needs a Cinque Terre Card."]
+    },
+    "colmar": {
+      "transit": [2, "Walk the old town; trains and buses to Wine Route villages."],
+      "watch": [1, "Low."],
+      "views": "Little Venice from the canal boat."
+    },
+    "cologne": {
+      "transit": [4, "Trams and trains."],
+      "watch": [1, "Low."],
+      "views": "The cathedral’s south tower (533 steps)."
+    },
+    "colombo": {
+      "transit": [3, "Tuk-tuks via PickMe or Uber; trains along the coast."],
+      "watch": [1, "Low; ignore ‘friendly local’ gem or festival scams."],
+      "views": "Galle Face Green at sunset; the Lotus Tower.",
+      "pack": ["Modest clothes for temples"]
+    },
+    "copenhagen": {
+      "transit": [5, "Metro, S-tog, buses and harbour buses; bikes everywhere."],
+      "watch": [1, "Low; bike theft."],
+      "views": "The Round Tower and Christiansborg tower (free).",
+      "pack": ["Rain jacket"],
+      "rules": ["Don’t photograph on Pusher Street in Christiania."]
+    },
+    "cordoba": {
+      "transit": [2, "Walk the old town."],
+      "watch": [1, "Low."],
+      "views": "The Mezquita bell tower.",
+      "pack": ["Light clothes"],
+      "health": "Very hot summers."
+    },
+    "corfu": {
+      "transit": [2, "Green KTEL and blue town buses; a car helps."],
+      "watch": [1, "Low."],
+      "views": "Paleokastritsa from Lakones.",
+      "pack": ["Swimwear"]
+    },
+    "cork": {
+      "transit": [3, "Walkable centre; buses."],
+      "watch": [1, "Low."],
+      "views": "Shandon Bells tower.",
+      "pack": ["Rain jacket"]
+    },
+    "cotswolds": {
+      "transit": [1, "Infrequent buses between villages; a car, bike or tour helps."],
+      "watch": [1, "Very low."],
+      "views": "Broadway Tower and Dover’s Hill.",
+      "pack": ["Walking boots"]
+    },
+    "da-lat": {
+      "transit": [2, "Taxis, Grab and motorbikes; the city is hilly."],
+      "watch": [1, "Low."],
+      "views": "Langbiang Mountain and the lakeside.",
+      "pack": ["Warm layers: nights can drop to 10 °C"]
+    },
+    "da-nang": {
+      "transit": [3, "Grab bikes and cars; walk the beachfront."],
+      "watch": [1, "Low."],
+      "views": "The Dragon Bridge breathing fire on weekend nights; Ba Na Hills and the Golden Bridge; the Marble Mountains.",
+      "wildlife": "Red-shanked douc langurs on the Son Tra peninsula.",
+      "pack": ["Swimwear", "Sunscreen"],
+      "health": "Typhoons September to November."
+    },
+    "darjeeling": {
+      "transit": [2, "Shared jeeps and walking; the toy train for fun, not speed."],
+      "watch": [1, "Low."],
+      "views": "Tiger Hill at sunrise for Kangchenjunga (and Everest on clear days).",
+      "wildlife": "Red pandas at the Himalayan Zoological Park.",
+      "pack": ["Warm layers (cold nights)", "Rain gear"],
+      "health": "The monsoon (June to September) hides the mountains."
+    },
+    "delhi": {
+      "transit": [
+        3,
+        "The metro is excellent and has women-only carriages; Uber, Ola and auto-rickshaws for the rest."
+      ],
+      "watch": [
+        2,
+        "Touts at New Delhi station claim your train is cancelled or send you to a fake tourist office; pickpockets in Chandni Chowk."
+      ],
+      "views": "Jama Masjid’s minaret over Old Delhi; Qutub Minar.",
+      "pack": ["A mask for winter smog", "A scarf for mosques and gurdwaras", "Hand sanitiser"],
+      "health": "Air pollution from about October to February is among the world’s worst; summer passes 45 °C in May and June."
+    },
+    "delphi": {
+      "transit": [2, "Buses from Athens; walk the site."],
+      "watch": [1, "Very low."],
+      "views": "The theatre over the valley of olive trees.",
+      "pack": ["Sun hat", "Water"]
+    },
+    "doha": {
+      "transit": [3, "The Doha Metro is fast and new; Uber and Karwa taxis for the rest."],
+      "watch": [1, "Very low."],
+      "views": "The Corniche skyline from a dhow at night.",
+      "wildlife": "Flamingos and dugongs on the coast.",
+      "pack": ["Modest clothes"],
+      "health": "Very hot from May to September."
+    },
+    "dolomites": {
+      "transit": [2, "Buses in summer and lifts; a car helps."],
+      "watch": [1, "Very low."],
+      "views": "Tre Cime, Seceda and Lago di Braies.",
+      "wildlife": "Marmots, chamois and ibex.",
+      "pack": ["Hiking boots", "Warm and waterproof layers", "Sunscreen"],
+      "health": "Afternoon storms in summer; start early.",
+      "rules": ["Some passes and lakes (Braies, Tre Cime road) need booking or toll in summer."]
+    },
+    "dresden": {
+      "transit": [4, "Trams; the old town is walkable."],
+      "watch": [1, "Low."],
+      "views": "Frauenkirche dome over the Elbe."
+    },
+    "dubai": {
+      "transit": [
+        3,
+        "The metro and tram cover the main strip; taxis and Careem for the rest. Not walkable in summer heat."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Burj Khalifa’s decks (book sunset), Dubai Frame and the Marina from a dhow.",
+      "wildlife": "Flamingos at Ras Al Khor.",
+      "pack": ["Modest clothes for malls and the old town", "A light layer for icy malls"],
+      "health": "Summer passes 45 °C.",
+      "rules": ["Respect Ramadan rules: no eating or drinking in public in daytime."]
+    },
+    "dublin": {
+      "transit": [3, "Luas trams, DART trains and buses; the centre is walkable."],
+      "watch": [2, "Pickpockets around Temple Bar and on O’Connell Street."],
+      "views": "The Guinness Storehouse’s Gravity Bar; Howth Head cliff walk.",
+      "wildlife": "Seals at Howth harbour.",
+      "pack": ["Rain jacket"]
+    },
+    "dubrovnik": {
+      "transit": [2, "Buses link the old town with the rest; the walls are walked."],
+      "watch": [1, "Low."],
+      "views": "The city walls and Mount Srđ by cable car.",
+      "pack": ["Sun hat", "Water"],
+      "rules": ["Swimwear and going shirtless in the old town are fined."]
+    },
+    "edinburgh": {
+      "transit": [4, "Buses and trams; the Old Town and New Town are walkable but hilly."],
+      "watch": [1, "Low; busy in August."],
+      "views": "Arthur’s Seat and Calton Hill over the city.",
+      "wildlife": "Puffins and seals on boat trips in the Firth of Forth.",
+      "pack": [
+        "Waterproof jacket",
+        "Layers, even in summer",
+        "Shoes with grip for steep wet cobbles"
+      ],
+      "health": "August festival crowds; book far ahead."
+    },
+    "el-nido": {
+      "transit": [1, "Tricycles in town; island hopping by boat tours."],
+      "watch": [1, "Low."],
+      "views": "Taraw Cliff (via ferrata) over town.",
+      "wildlife": "Turtles and reef fish in the lagoons.",
+      "pack": ["Reef-safe sunscreen", "Dry bag", "Water shoes"],
+      "health": "Big and Small Lagoon have daily limits; book early.",
+      "rules": ["An environmental fee is collected for the protected area."]
+    },
+    "ella": {
+      "transit": [2, "Walk to the sights; tuk-tuks; the famous train in from Kandy (book ahead)."],
+      "watch": [1, "Low."],
+      "views": "Little Adam’s Peak and the Nine Arches Bridge as a train passes.",
+      "pack": ["Hiking shoes", "Rain gear"]
+    },
+    "faroe-islands": {
+      "transit": [
+        2,
+        "Buses and ferries run but infrequently; most visitors rent a car. Tunnels link the islands."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Trælanípan over Sørvágsvatn lake; Gásadalur waterfall.",
+      "wildlife": "Puffins on Mykines (summer) and thousands of sheep.",
+      "pack": ["Waterproof everything", "Layers", "Hiking boots"],
+      "health": "Fog and wind change plans; ask before hiking.",
+      "rules": ["Many hikes cross farmland and charge a fee", "some must be booked."]
+    },
+    "fatima": {
+      "transit": [2, "Walk; buses from Lisbon."],
+      "watch": [1, "Low."],
+      "pack": ["Modest clothes"],
+      "rules": ["Silence in the Chapel of the Apparitions."]
+    },
+    "fethiye": {
+      "transit": [2, "Dolmuş to Ölüdeniz and the beaches; boat trips."],
+      "watch": [1, "Low."],
+      "views": "Babadağ (paragliding launch) over Ölüdeniz’s lagoon.",
+      "wildlife": "Loggerhead turtles nest on some beaches.",
+      "pack": ["Hiking shoes for the Lycian Way", "Swimwear"]
+    },
+    "florence": {
+      "transit": [
+        2,
+        "Walk: the centre is compact and largely car-free. Buses and a tram to the outskirts."
+      ],
+      "watch": [2, "Pickpockets around the Duomo, Ponte Vecchio and the station."],
+      "views": "Piazzale Michelangelo and San Miniato at sunset; the Duomo dome climb.",
+      "pack": ["Shoulder and knee cover for churches", "Comfortable shoes"],
+      "health": "Very hot summers.",
+      "rules": [
+        "Book the Uffizi, Accademia and Duomo climb ahead.",
+        "Eating on the steps and pavements of some central streets can be fined."
+      ]
+    },
+    "frankfurt": {
+      "transit": [5, "U-Bahn and S-Bahn."],
+      "watch": [1, "Low; avoid the station district at night."],
+      "views": "Main Tower’s rooftop deck."
+    },
     "fuji-five-lakes": {
       "transit": [
         3,
@@ -3097,6 +3732,107 @@
       ],
       "health": "Spring can bring yellow dust and haze from mainland Asia; check air-quality forecasts if you have asthma."
     },
+    "funchal": {
+      "transit": [2, "Buses and cable cars; a car or tours for the island."],
+      "watch": [1, "Low."],
+      "views": "Pico do Arieiro and Cabo Girão skywalk.",
+      "wildlife": "Dolphins and whales off the coast.",
+      "pack": ["Hiking shoes", "Layers"],
+      "health": "Levada walks can be narrow and slippery.",
+      "rules": ["Some popular trails charge a fee."]
+    },
+    "fussen": {
+      "transit": [2, "Buses to Neuschwanstein; walk or horse carriage up."],
+      "watch": [1, "Very low."],
+      "views": "Marienbrücke bridge facing Neuschwanstein.",
+      "pack": ["Hiking shoes"],
+      "health": "Marienbrücke closes in snow and ice.",
+      "rules": ["Neuschwanstein entry is by timed ticket only", "book online."]
+    },
+    "galle": {
+      "transit": [2, "Walk the Fort; tuk-tuks along the coast."],
+      "watch": [1, "Low."],
+      "views": "The Fort ramparts at sunset.",
+      "wildlife": "Turtles at nearby beaches.",
+      "pack": ["Sunscreen"],
+      "health": "Rough seas May to September on the south coast."
+    },
+    "galway": {
+      "transit": [2, "Walk the centre; tours or buses for Connemara and the Cliffs of Moher."],
+      "watch": [1, "Low."],
+      "views": "The Cliffs of Moher; the Salthill promenade.",
+      "wildlife": "Seabirds on the cliffs.",
+      "pack": ["Waterproofs"]
+    },
+    "gdansk": {
+      "transit": [3, "Trams, buses and SKM trains to Sopot."],
+      "watch": [1, "Low."],
+      "views": "St Mary’s Church tower over the Main Town."
+    },
+    "geneva": {
+      "transit": [5, "Trams, buses and yellow water taxis; hotels give a free transit pass."],
+      "watch": [2, "Pickpockets around the station and lakefront."],
+      "views": "The Jet d’Eau and the cathedral tower."
+    },
+    "ghent": {
+      "transit": [3, "Trams and walking."],
+      "watch": [1, "Low."],
+      "views": "The Belfry and St Michael’s Bridge."
+    },
+    "glasgow": {
+      "transit": [4, "Subway loop, trains and buses."],
+      "watch": [1, "Low."],
+      "views": "The Necropolis hill over the cathedral.",
+      "pack": ["Waterproof jacket"]
+    },
+    "goa": {
+      "transit": [1, "Rent a scooter or car, or use taxis (no ride-hailing apps in much of Goa)."],
+      "watch": [1, "Low; watch drinks at parties."],
+      "views": "Chapora Fort over Vagator beach.",
+      "pack": ["Sunscreen", "Repellent"],
+      "health": "Rip currents on many beaches during monsoon."
+    },
+    "goreme": {
+      "transit": [2, "Walk or rent a scooter or quad; tours for the valleys."],
+      "watch": [1, "Low."],
+      "views": "Hot-air balloons at sunrise from Sunset Point or a rooftop; Uçhisar Castle.",
+      "pack": ["Warm layer for balloon mornings", "Hiking shoes"],
+      "rules": ["Balloon flights are cancelled in wind", "book an early day in your stay."]
+    },
+    "granada": {
+      "transit": [3, "Walk; minibuses up to the Albaicín and Alhambra."],
+      "watch": [1, "Low; rosemary-sprig scams near the cathedral."],
+      "views": "Mirador de San Nicolás facing the Alhambra.",
+      "pack": ["Comfortable shoes for steep lanes"],
+      "rules": ["Alhambra tickets sell out weeks ahead and carry your name", "bring your passport."]
+    },
+    "guangzhou": {
+      "transit": [4, "Large metro network; Didi for the rest."],
+      "watch": [1, "Low; pickpockets in crowded metro stations."],
+      "views": "Canton Tower’s deck and the Pearl River night cruise.",
+      "pack": ["An umbrella for summer storms"],
+      "rules": ["Hot and humid from May to October, with typhoons."]
+    },
+    "guilin": {
+      "transit": [3, "Buses and taxis in town; Li River cruises and Yangshuo by bus or tour."],
+      "watch": [1, "Low; agree prices before boat or bamboo-raft rides."],
+      "views": "Elephant Trunk Hill and Yaoshan Mountain over the karst peaks; the Li River between Xingping and Yangshuo (the 20-yuan note view).",
+      "pack": ["Sandals or water shoes for raft trips", "Rain gear in summer"],
+      "rules": ["Very wet and hot in summer."]
+    },
+    "gyeongju": {
+      "transit": [3, "Buses and bikes between the sites; the tomb park centre is walkable."],
+      "watch": [1, "Very low."],
+      "views": "Donggung Palace and Wolji Pond lit at night; Seokguram grotto at dawn.",
+      "pack": ["Comfortable shoes"],
+      "rules": ["Hot summers, cold winters."]
+    },
+    "haifa": {
+      "transit": [3, "Buses, the Carmelit underground funicular and the cable car."],
+      "watch": [1, "Low."],
+      "views": "The Bahá’í Gardens’ terraces from the top.",
+      "pack": ["Modest clothes for the Bahá’í Gardens"]
+    },
     "hakone": {
       "transit": [
         4,
@@ -3109,6 +3845,77 @@
       ],
       "pack": ["A small towel for the onsen", "Light layers: it is cooler than Tokyo"],
       "health": "Owakudani’s volcanic gas closes the ropeway when levels rise; people with asthma or heart conditions are advised to limit time there."
+    },
+    "hallstatt": {
+      "transit": [
+        2,
+        "Trains and ferry from Hallstatt station, or buses from Salzburg; the village is tiny and walkable."
+      ],
+      "watch": [1, "Very low."],
+      "views": "The Skywalk viewing platform above the village.",
+      "pack": ["Hiking shoes"],
+      "health": "Crowds midday: come early or stay overnight.",
+      "rules": [
+        "Residents ask visitors to be quiet and keep off private property",
+        "drones are banned."
+      ]
+    },
+    "halong-bay": {
+      "transit": [
+        1,
+        "Cruise boats from the harbour; buses or shuttles from Hanoi (about 2.5 hours)."
+      ],
+      "watch": [1, "Low; pick a licensed cruise operator."],
+      "views": "Ti Top island’s summit and Sung Sot Cave.",
+      "wildlife": "Monkeys on some islands.",
+      "pack": ["Swimwear and a light jacket", "Motion-sickness pills"],
+      "health": "Cruises are cancelled in storms, especially in typhoon season."
+    },
+    "hamburg": {
+      "transit": [5, "U-Bahn, S-Bahn and harbour ferries on the same ticket."],
+      "watch": [1, "Low."],
+      "views": "Elbphilharmonie’s free plaza; St Michael’s Church tower.",
+      "pack": ["Rain jacket"]
+    },
+    "hampi": {
+      "transit": [2, "Rent a bike or hire an auto-rickshaw between the ruins."],
+      "watch": [1, "Low."],
+      "views": "Matanga Hill at sunrise over the boulders and temples.",
+      "wildlife": "Langur monkeys at the temples.",
+      "pack": ["Sunscreen and water", "Comfortable shoes"],
+      "health": "Very hot March to May."
+    },
+    "hangzhou": {
+      "transit": [4, "Metro and buses; cycle or walk around West Lake."],
+      "watch": [1, "Low."],
+      "views": "West Lake from Leifeng Pagoda or Baoshi Hill at sunset.",
+      "pack": ["Comfortable shoes for the lake loop"],
+      "rules": ["Hot, humid summers."]
+    },
+    "hanoi": {
+      "transit": [
+        2,
+        "Grab bikes and cars are cheap; the Old Quarter is walkable but crossing streets takes nerve."
+      ],
+      "watch": [2, "Phone and bag snatching from motorbikes; fake taxis and cyclo overcharging."],
+      "views": "Hoan Kiem Lake from a café terrace; Lotte Observation Deck.",
+      "pack": ["A layer for cool winters (December to February)", "A rain jacket in summer"],
+      "health": "Hot, humid, very rainy summers; poor air in winter."
+    },
+    "heidelberg": {
+      "transit": [3, "Trams and buses; the castle by funicular."],
+      "watch": [1, "Low."],
+      "views": "The Philosophers’ Walk over the old town."
+    },
+    "helsinki": {
+      "transit": [5, "Trams, metro and ferries."],
+      "watch": [1, "Low."],
+      "views": "Torni Hotel’s Ateljee Bar; Suomenlinna."
+    },
+    "heraklion": {
+      "transit": [3, "Walk; buses to Knossos."],
+      "watch": [1, "Low."],
+      "pack": ["Sun hat"]
     },
     "hiroshima": {
       "transit": [
@@ -3127,6 +3934,108 @@
         "A small towel and umbrella in the rainy season"
       ]
     },
+    "ho-chi-minh-city": {
+      "transit": [
+        3,
+        "Grab bikes and cars rule; Metro Line 1 opened in late 2024. District 1 is walkable."
+      ],
+      "watch": [
+        3,
+        "Phone snatching from passing motorbikes is common: keep phones away from the kerb."
+      ],
+      "views": "Bitexco and Landmark 81 sky decks; rooftop bars.",
+      "pack": ["A rain jacket for afternoon downpours (May to November)"],
+      "health": "Hot all year."
+    },
+    "hoi-an": {
+      "transit": [
+        3,
+        "Walk or cycle the old town (closed to motorbikes at set hours); Grab to the beaches and Da Nang."
+      ],
+      "watch": [1, "Low; agree tailor prices and fittings in writing."],
+      "views": "The Japanese Covered Bridge and lantern-lit river at night.",
+      "pack": ["Light clothes", "Repellent"],
+      "health": "Flooding in the old town is common October to December.",
+      "rules": ["An old-town ticket covers entry to the heritage houses."]
+    },
+    "hong-kong": {
+      "transit": [
+        5,
+        "MTR, trams, buses and the Star Ferry reach almost everywhere with one Octopus card."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Victoria Peak, the Star Ferry crossing and the Sky Terrace; Dragon’s Back trail for a hiking view.",
+      "wildlife": "Wild macaques in Kam Shan, and pink dolphins off Lantau.",
+      "pack": ["A light layer for icy air-conditioning", "An umbrella for summer storms"],
+      "health": "Very hot and humid May–September; typhoon signals can shut the city for a day."
+    },
+    "hua-hin": {
+      "transit": [2, "Songthaews and Grab in town; the beach is long and walkable."],
+      "watch": [1, "Low."],
+      "views": "Khao Takiab hill and the Hua Hin railway station.",
+      "wildlife": "Macaques on Khao Takiab: they steal food and bags.",
+      "pack": ["Sunscreen", "Swimwear"],
+      "rules": ["Jellyfish appear some months", "ask before swimming."]
+    },
+    "hualien": {
+      "transit": [2, "Taroko Gorge needs a tour, bus or car; the town is small."],
+      "watch": [1, "Low."],
+      "views": "Qingshui Cliffs dropping into the Pacific.",
+      "wildlife": "Monkeys in Taroko.",
+      "pack": ["A hard hat is lent on some Taroko trails"],
+      "health": "Earthquakes and typhoons can close Taroko’s roads and trails, as after the April 2024 quake: check what’s open."
+    },
+    "hue": {
+      "transit": [2, "Taxis and bikes; the tombs are spread out along the river."],
+      "watch": [1, "Low."],
+      "views": "Thien Mu Pagoda over the Perfume River.",
+      "pack": ["Rain gear (wettest September to December)"]
+    },
+    "hvar": {
+      "transit": [2, "Walk; buses and water taxis."],
+      "watch": [2, "Party theft and drink spiking."],
+      "views": "Fortica fortress over the harbour.",
+      "pack": ["Swimwear"],
+      "rules": ["Swimwear in town and drinking in the street are fined."]
+    },
+    "ibiza": {
+      "transit": [2, "Buses and taxis; a car or scooter for remote coves."],
+      "watch": [2, "Theft at beaches and clubs; drink spiking at parties."],
+      "views": "Sunset at Café del Mar or Cala Comte.",
+      "pack": ["Swimwear", "Reef-safe sunscreen"],
+      "rules": ["Drinking in the street is fined in party zones."]
+    },
+    "innsbruck": {
+      "transit": [4, "Trams, buses and the Nordkette funicular."],
+      "watch": [1, "Low."],
+      "views": "Nordkette over the city.",
+      "pack": ["Warm layers for the mountains"]
+    },
+    "interlaken": {
+      "transit": [
+        4,
+        "Trains, buses and lifts to the Jungfrau region; the Swiss Travel Pass covers many."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Harder Kulm over the lakes; Jungfraujoch.",
+      "wildlife": "Ibex and marmots on high trails.",
+      "pack": ["Warm layers", "Sunglasses and sunscreen at altitude"],
+      "health": "Jungfraujoch (3,454 m) can cause altitude headaches."
+    },
+    "inverness": {
+      "transit": [2, "Buses and tours; a car for the Highlands."],
+      "watch": [1, "Low."],
+      "views": "Loch Ness from Urquhart Castle.",
+      "wildlife": "Dolphins at Chanonry Point; red deer in the glens.",
+      "pack": ["Waterproof layers", "Midge repellent in summer"],
+      "health": "Midges bite in still summer weather."
+    },
+    "ipoh": {
+      "transit": [3, "Walk the old town; Grab to the cave temples."],
+      "watch": [1, "Low."],
+      "views": "Kek Lok Tong cave temple’s gardens.",
+      "pack": ["Comfortable shoes"]
+    },
     "ise": {
       "transit": [
         3,
@@ -3142,6 +4051,118 @@
         "Comfortable shoes for gravel paths"
       ]
     },
+    "isle-of-skye": {
+      "transit": [
+        1,
+        "Very few buses; a car or a tour is needed. Roads are single-track with passing places."
+      ],
+      "watch": [1, "Very low."],
+      "views": "The Old Man of Storr, the Quiraing and Neist Point lighthouse.",
+      "wildlife": "Seals, otters, sea eagles and red deer.",
+      "pack": ["Waterproof hiking gear", "Midge repellent"],
+      "health": "Weather turns fast; trails are boggy.",
+      "rules": [
+        "Book accommodation early",
+        "wild camping and car parking are restricted at hotspots."
+      ]
+    },
+    "istanbul": {
+      "transit": [
+        4,
+        "Metro, trams, ferries and Marmaray; one Istanbulkart covers all. Taxis are notorious for overcharging: use BiTaksi."
+      ],
+      "watch": [
+        2,
+        "Pickpockets on tram T1 and in the Grand Bazaar; shoe-shine and bar scams in Taksim and Sultanahmet."
+      ],
+      "views": "Galata Tower, a Bosphorus ferry and Çamlıca Hill.",
+      "wildlife": "Street cats everywhere, cared for by locals.",
+      "pack": ["A scarf for mosques", "Comfortable shoes for hills"],
+      "rules": ["Mosques close to visitors at prayer times."]
+    },
+    "izmir": {
+      "transit": [4, "Metro, ferries and trams."],
+      "watch": [1, "Low."],
+      "views": "The Asansör historic lift over the bay; Kadifekale."
+    },
+    "jaipur": {
+      "transit": [2, "Auto-rickshaws and Uber; a driver for Amber Fort."],
+      "watch": [2, "Gem scams and commission-chasing drivers."],
+      "views": "Nahargarh Fort at sunset over the Pink City.",
+      "wildlife": "Avoid elephant rides up to Amber Fort (welfare concerns).",
+      "pack": ["Sun protection", "Modest clothes"],
+      "health": "Very hot April to June."
+    },
+    "jakarta": {
+      "transit": [
+        2,
+        "TransJakarta buses and MRT on main lines; Grab and Gojek elsewhere. Traffic is among the worst in the world."
+      ],
+      "watch": [2, "Pickpockets on buses and in markets; use app taxis."],
+      "views": "Monas’ observation deck.",
+      "pack": ["A light layer for malls"],
+      "health": "Flooding in the wet season; poor air quality."
+    },
+    "jeddah": {
+      "transit": [2, "Uber and Careem; the old town (Al-Balad) is walkable."],
+      "watch": [1, "Low."],
+      "views": "The Corniche and the King Fahd Fountain.",
+      "wildlife": "Red Sea reefs with dolphins and turtles.",
+      "pack": ["Modest clothes", "Reef-safe sunscreen"],
+      "health": "Hot and humid."
+    },
+    "jeju": {
+      "transit": [2, "Buses are slow and infrequent; most visitors rent a car or use taxis."],
+      "watch": [1, "Very low."],
+      "views": "Seongsan Ilchulbong sunrise peak and the Hallasan summit.",
+      "wildlife": "Jeju horses graze the hills, and Indo-Pacific bottlenose dolphins swim off the south-west coast.",
+      "pack": ["Rain gear: weather changes fast", "Hiking shoes for Hallasan"],
+      "rules": ["The Hallasan summit trails need a free online booking."]
+    },
+    "jerusalem": {
+      "transit": [
+        3,
+        "Light rail and buses; the Old City is walk-only. Most public transport stops on Shabbat."
+      ],
+      "watch": [
+        1,
+        "Pickpockets in Old City crowds. The security situation changes quickly: check advice before you go."
+      ],
+      "views": "The Mount of Olives over the Old City; the Austrian Hospice roof.",
+      "pack": ["Modest clothes for holy sites", "A scarf"],
+      "rules": [
+        "Cover shoulders and knees at the Western Wall, churches and the Haram al-Sharif",
+        "Haram al-Sharif has limited hours for non-Muslims."
+      ]
+    },
+    "jiufen": {
+      "transit": [
+        2,
+        "Buses from Taipei (Zhongxiao Fuxing) or taxis from Ruifang station; the lanes are steep stairs. Weekend afternoons are packed; go on a weekday morning."
+      ],
+      "watch": [1, "Low; packed lanes on weekends."],
+      "views": "Lantern-lit teahouses over the sea at dusk; the Teapot Mountain hike.",
+      "pack": ["Comfortable shoes for steep steps", "An umbrella: it’s often rainy"]
+    },
+    "jodhpur": {
+      "transit": [2, "Walk the old city; auto-rickshaws for the rest."],
+      "watch": [1, "Low."],
+      "views": "Mehrangarh Fort over the blue city.",
+      "pack": ["Sun protection", "Comfortable shoes"],
+      "health": "Very hot April to June."
+    },
+    "johor-bahru": {
+      "transit": [3, "Buses and Grab; the causeway to Singapore is often jammed."],
+      "watch": [1, "Low."],
+      "pack": ["Your passport for crossing to Singapore"]
+    },
+    "kampot": {
+      "transit": [2, "Tuk-tuks and scooters; Bokor Mountain by car."],
+      "watch": [1, "Low."],
+      "views": "Bokor Mountain’s old hill station and the river at sunset.",
+      "wildlife": "Fireflies on river trips at night.",
+      "pack": ["Repellent"]
+    },
     "kanazawa": {
       "transit": [
         4,
@@ -3154,6 +4175,74 @@
         "Warm, grippy shoes in snowy winters"
       ]
     },
+    "kanchanaburi": {
+      "transit": [
+        2,
+        "Trains run along the Death Railway; scooters, tours or drivers for Erawan Falls."
+      ],
+      "watch": [1, "Low."],
+      "views": "The Bridge on the River Kwai and the Wang Pho viaduct from the train.",
+      "wildlife": "Fish nibble your feet in Erawan Falls’ pools; some ‘tiger’ attractions have poor welfare.",
+      "pack": ["Swimwear and water shoes for the falls", "Temple clothes"]
+    },
+    "kandy": {
+      "transit": [2, "Tuk-tuks and walking around the lake."],
+      "watch": [1, "Low."],
+      "views": "The Kandy View Point over the lake.",
+      "pack": ["White or modest clothes for the Temple of the Tooth"],
+      "rules": ["Don’t turn your back to Buddha images for photos."]
+    },
+    "kaohsiung": {
+      "transit": [4, "Metro, light rail and harbour ferries; YouBikes along the river."],
+      "watch": [1, "Low."],
+      "views": "Shoushan’s lookout over the harbour; the Pier-2 waterfront.",
+      "wildlife": "Wild macaques on Shoushan (feeding them is banned).",
+      "pack": ["Sunscreen and a hat"],
+      "rules": ["Hot most of the year."]
+    },
+    "karbala": {
+      "transit": [2, "Walk between the shrines; taxis elsewhere."],
+      "watch": [2, "Huge crowds at Arbaeen; most governments advise against travel to Iraq."],
+      "pack": ["Modest clothes, and an abaya for women (lent at the shrines)"],
+      "health": "Extreme summer heat.",
+      "rules": ["Shrines search bags", "leave cameras and phones as told."]
+    },
+    "kas": {
+      "transit": [2, "Walk the town; dolmuş and boats to beaches."],
+      "watch": [1, "Very low."],
+      "views": "Sunset over Meis island from the amphitheatre.",
+      "wildlife": "Turtles and fish over the Kekova sunken city.",
+      "pack": ["Snorkel gear", "Swimwear"]
+    },
+    "kathmandu": {
+      "transit": [
+        2,
+        "Taxis (agree a price), Pathao and InDrive apps; Thamel and Durbar Square are walkable."
+      ],
+      "watch": [1, "Low; watch bags in Thamel."],
+      "views": "Swayambhunath (the Monkey Temple) over the valley.",
+      "wildlife": "Rhesus macaques at Swayambhunath and Pashupatinath.",
+      "pack": ["A dust mask", "Layers"],
+      "health": "Air pollution is severe in the dry season.",
+      "rules": ["Pashupatinath’s main temple is open to Hindus only."]
+    },
+    "khiva": {
+      "transit": [2, "Walk inside Itchan Kala; taxis to Urgench."],
+      "watch": [1, "Low."],
+      "views": "The Islam Khoja minaret over the walled city.",
+      "pack": ["Modest clothes"],
+      "health": "Extreme heat in July and August."
+    },
+    "killarney": {
+      "transit": [
+        2,
+        "Jaunting cars, bikes and tours for the national park; a car for the Ring of Kerry."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Ladies View and the Gap of Dunloe.",
+      "wildlife": "Native red deer in Killarney National Park.",
+      "pack": ["Waterproofs", "Walking shoes"]
+    },
     "kobe": {
       "transit": [
         5,
@@ -3163,6 +4252,82 @@
       "views": "The night view from Kikuseidai on Mount Maya, rated among Japan’s best; Mount Rokko by cable car; the harbour from Kobe Port Tower.",
       "wildlife": "Wild boar wander down from Mount Rokko into hillside streets. Feeding them is banned in Kobe; give them room and keep food bags closed.",
       "pack": ["Comfortable shoes for the hilly Kitano streets"]
+    },
+    "kochi": {
+      "transit": [2, "Ferries, auto-rickshaws and Uber; Fort Kochi is walkable."],
+      "watch": [1, "Low."],
+      "views": "The Chinese fishing nets at sunset.",
+      "pack": ["Repellent", "Modest clothes"],
+      "health": "Monsoon June to September."
+    },
+    "koh-lanta": {
+      "transit": [1, "Scooters or tuk-tuks along the long west coast road."],
+      "watch": [1, "Low."],
+      "views": "The lighthouse at Mu Ko Lanta National Park.",
+      "wildlife": "Dive sites with manta rays and whale sharks at Hin Daeng (seasonal).",
+      "pack": ["Reef-safe sunscreen", "Repellent"],
+      "rules": ["Many places close May to October."]
+    },
+    "koh-phangan": {
+      "transit": [1, "Scooters, taxi trucks and boat taxis; roads are steep."],
+      "watch": [2, "Theft and drink spiking at the Full Moon Party; keep phones and cash minimal."],
+      "views": "Domsila viewpoint and Bottle Beach.",
+      "pack": ["Old shoes for the party (broken glass)", "Repellent"],
+      "health": "Scooter crashes on steep roads are common.",
+      "rules": ["Drug police raids happen at parties", "penalties are severe."]
+    },
+    "koh-phi-phi": {
+      "transit": [1, "No roads or cars; walk or take longtail boats."],
+      "watch": [1, "Low; watch belongings at beach parties."],
+      "views": "The viewpoint above Tonsai and Loh Dalum bays.",
+      "wildlife": "Blacktip reef sharks at Shark Point; turtles.",
+      "pack": ["Reef-safe sunscreen", "Water shoes", "A dry bag"],
+      "health": "Maya Bay is closed to swimming to protect sharks; boats can be cancelled in rough seas.",
+      "rules": ["Maya Bay closes for a few months each year (usually August to September)."]
+    },
+    "koh-samui": {
+      "transit": [2, "Songthaews and taxis (agree prices); many rent scooters or cars."],
+      "watch": [1, "Low."],
+      "views": "Lad Koh viewpoint and Ang Thong Marine Park’s lagoon lookout.",
+      "wildlife": "Macaques trained to pick coconuts; avoid animal shows.",
+      "pack": ["Reef-safe sunscreen", "Repellent"],
+      "health": "Rainiest October to December."
+    },
+    "koh-tao": {
+      "transit": [1, "Walk, scooter or taxi trucks; roads are rough and steep."],
+      "watch": [1, "Low."],
+      "views": "John-Suwan viewpoint and Koh Nang Yuan’s lookout.",
+      "wildlife": "Turtles, reef sharks and occasional whale sharks for divers.",
+      "pack": ["Reef-safe sunscreen", "Water shoes"],
+      "health": "Dive with a reputable school; check equipment."
+    },
+    "kolkata": {
+      "transit": [3, "India’s oldest metro, trams, yellow taxis and Uber."],
+      "watch": [1, "Low."],
+      "views": "Howrah Bridge from the river ferry.",
+      "pack": ["An umbrella in monsoon"],
+      "health": "Hot and humid; monsoon June to September."
+    },
+    "konya": {
+      "transit": [3, "Trams; the centre is walkable."],
+      "watch": [1, "Low."],
+      "pack": ["Modest clothes and a scarf for the Mevlana Museum"],
+      "health": "Conservative city: dress modestly."
+    },
+    "kota-kinabalu": {
+      "transit": [3, "Grab and buses in the city; tours or a car for Kinabalu Park."],
+      "watch": [1, "Low."],
+      "views": "Signal Hill observatory; Mount Kinabalu at dawn.",
+      "wildlife": "Orangutans at Sepilok, proboscis monkeys on the Klias wetlands.",
+      "pack": ["Warm layers for Kinabalu", "Repellent"],
+      "health": "Climbing Mount Kinabalu (4,095 m) brings altitude sickness risk.",
+      "rules": ["Mount Kinabalu climbs need a permit and a licensed guide booked ahead."]
+    },
+    "kotor": {
+      "transit": [2, "Walk the old town; buses along the bay."],
+      "watch": [1, "Low."],
+      "views": "The fortress climb (1,350 steps) over the bay.",
+      "pack": ["Water and a hat"]
     },
     "koyasan": {
       "transit": [
@@ -3179,6 +4344,33 @@
         "Warm layers: at about 800 m it is far colder than Osaka, and freezing in winter",
         "Cash for temples and lodgings"
       ]
+    },
+    "krabi": {
+      "transit": [2, "Songthaews link Ao Nang and town; longtail boats to Railay and the islands."],
+      "watch": [1, "Low."],
+      "views": "The Tiger Cave Temple’s 1,260 steps; Railay’s viewpoint scramble.",
+      "wildlife": "Macaques on Railay and at Tiger Cave Temple: hide food and shiny things.",
+      "pack": ["Water shoes", "Dry bag", "Reef-safe sunscreen"],
+      "health": "Rough seas May to October; some boat trips stop."
+    },
+    "krakow": {
+      "transit": [3, "Trams and walking."],
+      "watch": [1, "Low; check prices in Old Town bars."],
+      "views": "Kościuszko Mound; St Mary’s Basilica tower.",
+      "pack": ["Warm coat in winter"],
+      "health": "Winter smog from coal heating.",
+      "rules": ["Auschwitz-Birkenau visits need a timed entry booked ahead."]
+    },
+    "kuala-lumpur": {
+      "transit": [
+        4,
+        "LRT, MRT and monorail cover the centre; Grab for the rest. Covered walkways link KLCC and Bukit Bintang."
+      ],
+      "watch": [2, "Bag snatching from motorbikes and pickpockets in crowded areas."],
+      "views": "Petronas Towers Skybridge; KL Tower; Batu Caves’ 272 rainbow steps.",
+      "wildlife": "Macaques at Batu Caves grab food and bags.",
+      "pack": ["A light layer for icy malls", "An umbrella for afternoon storms"],
+      "rules": ["Cover knees and shoulders at Batu Caves and mosques (sarongs available)."]
     },
     "kyoto": {
       "transit": [
@@ -3201,6 +4393,260 @@
       ],
       "health": "Kyoto sits in a basin and is one of Japan’s hottest cities in summer, often over 35 °C. Shady temple gardens and early starts help."
     },
+    "labuan-bajo": {
+      "transit": [1, "Boats are the way around; taxis in town."],
+      "watch": [1, "Low."],
+      "views": "Padar Island’s three-bay view at sunrise.",
+      "wildlife": "Komodo dragons (only with park rangers), manta rays and reef sharks.",
+      "pack": ["Reef-safe sunscreen", "Water shoes", "Motion-sickness pills"],
+      "health": "Strong currents for snorkellers and divers.",
+      "rules": ["Komodo National Park fees and ranger escorts are mandatory."]
+    },
+    "lagos": {
+      "transit": [2, "Walk; buses and boat trips."],
+      "watch": [1, "Low."],
+      "views": "Ponta da Piedade’s cliffs.",
+      "wildlife": "Dolphins on boat trips.",
+      "pack": ["Swimwear", "Water shoes"]
+    },
+    "lake-como": {
+      "transit": [3, "Ferries link Bellagio, Varenna and Como; buses and trains for the rest."],
+      "watch": [1, "Low."],
+      "views": "Brunate funicular over Como; Bellagio’s point.",
+      "pack": ["Swimwear"]
+    },
+    "lake-district": {
+      "transit": [
+        2,
+        "Buses link the main lakes; boats on Windermere and Ullswater; a car helps for the valleys."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Catbells, Orrest Head and Helvellyn ridges.",
+      "wildlife": "Red squirrels and Herdwick sheep.",
+      "pack": ["Waterproof boots and jacket", "Map (phone signal drops)"],
+      "health": "Fell weather changes fast."
+    },
+    "lake-garda": {
+      "transit": [3, "Ferries around the lake; buses; a car for hill villages."],
+      "watch": [1, "Low."],
+      "views": "Monte Baldo by cable car above Malcesine.",
+      "pack": ["Swimwear", "Hiking shoes"]
+    },
+    "langkawi": {
+      "transit": [1, "No public transport to speak of: rent a car (cheap) or use Grab."],
+      "watch": [1, "Low."],
+      "views": "SkyCab cable car and the Sky Bridge.",
+      "wildlife": "Dusky langurs, hornbills, monitor lizards and eagles on mangrove tours.",
+      "pack": ["Reef-safe sunscreen", "Repellent"],
+      "health": "Jellyfish at some beaches; ask locally."
+    },
+    "lecce": {
+      "transit": [2, "Walk; buses or a car for the Salento coast."],
+      "watch": [1, "Low."],
+      "pack": ["Swimwear"]
+    },
+    "leh": {
+      "transit": [1, "Hire a car with driver for the valleys; walk the town."],
+      "watch": [1, "Low."],
+      "views": "Shanti Stupa at sunset; Pangong Lake.",
+      "pack": ["Warm layers", "Sunscreen and sunglasses", "Lip balm"],
+      "health": "Leh sits at 3,500 m; passes reach 5,000 m+. Rest for two days on arrival.",
+      "rules": ["Some areas (Nubra, Pangong) need an Inner Line Permit."]
+    },
+    "lhasa": {
+      "transit": [
+        2,
+        "Taxis and walking in the old town; everything beyond Lhasa needs your guide and driver."
+      ],
+      "watch": [1, "Low; police presence is heavy."],
+      "views": "The Potala Palace from Chakpori Hill, opposite.",
+      "pack": [
+        "Sun hat, sunscreen and sunglasses: UV is fierce",
+        "Warm layers: nights are cold even in summer",
+        "Lip balm and moisturiser for dry air"
+      ],
+      "health": "Lhasa sits at 3,650 m: altitude sickness is common. Rest on day one and avoid alcohol.",
+      "rules": [
+        "Foreigners need a Tibet Travel Permit and must book through an agency with a guide",
+        "independent travel isn’t allowed.",
+        "Don’t photograph police or the military, and keep political talk and images of the Dalai Lama out of it."
+      ]
+    },
+    "lijiang": {
+      "transit": [3, "Walk the old town; taxis and buses to Jade Dragon Snow Mountain and Shuhe."],
+      "watch": [1, "Low."],
+      "views": "Lion Hill’s Wangu Tower over the old town; Jade Dragon Snow Mountain by cable car.",
+      "pack": ["Warm layers and sunscreen for the mountain"],
+      "health": "Lijiang sits at 2,400 m and the glacier park above 4,500 m; portable oxygen is sold for the top.",
+      "rules": ["An old-town maintenance fee may be checked at some sights."]
+    },
+    "lisbon": {
+      "transit": [4, "Metro, trams, buses and funiculars; hills are steep."],
+      "watch": [2, "Pickpockets on tram 28 and in Baixa; men selling fake ‘hashish’."],
+      "views": "Miradouro da Senhora do Monte, Santa Luzia and São Pedro de Alcântara.",
+      "pack": ["Shoes with grip for slippery cobbles"]
+    },
+    "liverpool": {
+      "transit": [4, "Merseyrail, buses and ferries; the centre is walkable."],
+      "watch": [1, "Low."],
+      "views": "The Liver Building’s 360 tour; the ferry across the Mersey."
+    },
+    "ljubljana": {
+      "transit": [3, "Walk or bike; the centre is car-free."],
+      "watch": [1, "Low."],
+      "views": "The castle tower over the old town."
+    },
+    "lofoten": {
+      "transit": [1, "A car is needed; buses are sparse."],
+      "watch": [1, "Very low."],
+      "views": "Reinebringen over Reine.",
+      "wildlife": "Sea eagles, puffins, orcas in winter.",
+      "pack": ["Waterproof layers", "Hiking boots"],
+      "health": "Weather changes fast; trails are steep."
+    },
+    "loire-valley": {
+      "transit": [1, "Châteaux are spread out: bikes on the Loire à Vélo route, tours or a car."],
+      "watch": [1, "Very low."],
+      "views": "Chambord’s roof terraces; Amboise over the river.",
+      "pack": ["Bike gear"]
+    },
+    "lombok": {
+      "transit": [1, "Hire a driver or scooter; boats to the Gili islands."],
+      "watch": [1, "Low."],
+      "views": "Rinjani crater rim; Bukit Merese at sunset.",
+      "pack": ["Hiking gear for Rinjani", "Reef-safe sunscreen"],
+      "health": "Rinjani treks (3,726 m) are hard; use a licensed guide.",
+      "rules": ["Rinjani climbs need a permit and guide."]
+    },
+    "london": {
+      "transit": [
+        5,
+        "The Tube, buses and Overground cover everything; tap a contactless card or phone (daily caps apply). Much of the centre is walkable."
+      ],
+      "watch": [
+        2,
+        "Pickpockets and phone snatchers (often on e-bikes) around Oxford Street, the West End and busy Tube stations."
+      ],
+      "views": "Free: Sky Garden (book ahead), Primrose Hill and Parliament Hill. Paid: the Shard and the London Eye.",
+      "wildlife": "Foxes, parakeets and herons in the parks; deer in Richmond Park.",
+      "pack": ["An umbrella or rain jacket", "Comfortable shoes"],
+      "rules": ["Stand on the right on Tube escalators."]
+    },
+    "lourdes": {
+      "transit": [3, "Walk between the town and the sanctuary."],
+      "watch": [1, "Low."],
+      "views": "Pic du Jer by funicular.",
+      "pack": ["Modest clothes"],
+      "rules": ["Sanctuary areas ask for silence and modest dress."]
+    },
+    "luang-namtha": {
+      "transit": [1, "Rent a bike or scooter; treks need a guide."],
+      "watch": [1, "Low."],
+      "views": "The Golden Stupa over the valley.",
+      "wildlife": "Birds and gibbons in Nam Ha protected area.",
+      "pack": ["Hiking shoes", "Repellent"],
+      "health": "Malaria in the forests: use repellent.",
+      "rules": ["Treks into Nam Ha must use licensed guides."]
+    },
+    "luang-prabang": {
+      "transit": [2, "Walk or bike the old town; tuk-tuks to Kuang Si falls."],
+      "watch": [1, "Low."],
+      "views": "Mount Phousi at sunset.",
+      "wildlife": "Rescued moon bears at the Kuang Si falls rescue centre.",
+      "pack": ["Temple clothes", "Swimwear for Kuang Si"],
+      "health": "Burning season smoke March to April.",
+      "rules": ["Watch the morning alms round quietly and at a distance", "no flash."]
+    },
+    "lucerne": {
+      "transit": [4, "Walk the old town; boats and trains to Pilatus and Rigi."],
+      "watch": [1, "Very low."],
+      "views": "Mount Pilatus and Rigi over the lakes.",
+      "pack": ["Warm layers for mountain tops"]
+    },
+    "lumbini": {
+      "transit": [2, "Rent a bike or rickshaw in the monastic zone."],
+      "watch": [1, "Low."],
+      "views": "The Sacred Garden at dawn.",
+      "pack": ["Sun protection"]
+    },
+    "lyon": {
+      "transit": [4, "Metro, trams and funiculars."],
+      "watch": [1, "Low."],
+      "views": "Fourvière hill over the old town."
+    },
+    "macau": {
+      "transit": [
+        4,
+        "Free hotel shuttle buses link the casinos, border gates and airport; buses and walking for the old town."
+      ],
+      "watch": [1, "Low."],
+      "views": "Macau Tower’s deck; the Ruins of St. Paul’s steps over the old town.",
+      "pack": ["Your passport for the Hong Kong ferry or bridge bus"],
+      "rules": ["Hot, humid summers and typhoons."]
+    },
+    "madrid": {
+      "transit": [5, "Excellent metro; walkable centre."],
+      "watch": [2, "Pickpockets at Puerta del Sol, Gran Vía and on the metro."],
+      "views": "Círculo de Bellas Artes rooftop; Temple of Debod at sunset.",
+      "pack": ["Light clothes for summer"],
+      "health": "Summer passes 38 °C."
+    },
+    "malacca": {
+      "transit": [3, "Walk the old town; trishaws and Grab."],
+      "watch": [1, "Low."],
+      "views": "The Menara Taming Sari tower.",
+      "pack": ["Sun protection"]
+    },
+    "malaga": {
+      "transit": [4, "Metro, buses and walkable centre."],
+      "watch": [1, "Low."],
+      "views": "Gibralfaro castle over the port.",
+      "pack": ["Swimwear"]
+    },
+    "maldives": {
+      "transit": [1, "Speedboats and seaplanes from Malé to your resort; on local islands, walk."],
+      "watch": [1, "Very low."],
+      "views": "Underwater views: snorkel the house reef.",
+      "wildlife": "Manta rays, whale sharks, reef sharks and turtles.",
+      "pack": ["Reef-safe sunscreen", "A rash guard", "Water shoes"],
+      "health": "Strong sun; currents on outer reefs.",
+      "rules": ["Alcohol and pork are only on resort islands."]
+    },
+    "manchester": {
+      "transit": [4, "Metrolink trams and free city-centre buses."],
+      "watch": [2, "Phone thefts in the centre at night."],
+      "pack": ["An umbrella: Manchester is famously rainy"]
+    },
+    "manila": {
+      "transit": [
+        2,
+        "LRT and MRT lines are crowded; Grab is the easy choice. Traffic is very heavy."
+      ],
+      "watch": [2, "Pickpockets in malls and on jeepneys; taxi meter scams."],
+      "views": "Manila Bay sunset from the baywalk.",
+      "pack": ["An umbrella"],
+      "health": "Typhoons June to November."
+    },
+    "marseille": {
+      "transit": [3, "Metro, trams and ferries; the Vieux-Port is walkable."],
+      "watch": [2, "Phone and bag snatching; be careful at night around the station."],
+      "views": "Notre-Dame de la Garde over the city and sea.",
+      "pack": ["Hiking shoes for the Calanques"],
+      "health": "Calanques trails close on high fire-risk days.",
+      "rules": ["Book a free slot to visit Calanque de Sugiton in summer."]
+    },
+    "mashhad": {
+      "transit": [3, "Metro and taxis; Snapp is the local ride app."],
+      "watch": [2, "Canada advises against all travel to Iran."],
+      "pack": ["Modest clothes and a headscarf for women", "a chador is lent at the shrine"],
+      "rules": ["Non-Muslims may visit only parts of the Imam Reza shrine, usually with a guide."]
+    },
+    "matera": {
+      "transit": [2, "Walk the Sassi; few buses."],
+      "watch": [1, "Low."],
+      "views": "The Belvedere di Murgia Timone across the gorge.",
+      "pack": ["Shoes with grip for stone steps"]
+    },
     "matsumoto": {
       "transit": [
         3,
@@ -3210,6 +4656,101 @@
       "views": "Matsumoto Castle’s top floor faces the Northern Alps; Kamikochi’s Taisho Pond and Kappa Bridge.",
       "wildlife": "Japanese macaques and black bears live in Kamikochi: hikers carry bells and keep food sealed.",
       "pack": ["Layers and rain gear for Kamikochi", "Hiking shoes if you head into the Alps"]
+    },
+    "mecca": {
+      "transit": [
+        3,
+        "The Haramain high-speed train links Jeddah and Medina; buses and walking around the Haram."
+      ],
+      "watch": [2, "Pickpockets in the huge crowds during Hajj and Ramadan."],
+      "pack": ["Comfortable sandals", "A small bag"],
+      "health": "Heat and crowds: stay hydrated.",
+      "rules": ["Only Muslims may enter Mecca. Umrah needs a permit through the Nusuk app."]
+    },
+    "medina": {
+      "transit": [3, "Walk around the Prophet’s Mosque; the high-speed train to Mecca."],
+      "watch": [1, "Low."],
+      "pack": ["Comfortable sandals"],
+      "health": "Very hot summers.",
+      "rules": [
+        "Non-Muslims may visit the city but not the central haram area around the Prophet’s Mosque",
+        "a Rawdah visit needs a Nusuk booking."
+      ]
+    },
+    "meteora": {
+      "transit": [2, "Walk or hike between monasteries; buses from Kalambaka."],
+      "watch": [1, "Very low."],
+      "views": "The sunset rock near Agios Stefanos.",
+      "pack": ["Long skirts or trousers for monasteries (wraps lent)"],
+      "rules": ["Monasteries have different closing days", "women must wear skirts."]
+    },
+    "milan": {
+      "transit": [5, "Metro, trams and buses on one contactless tap."],
+      "watch": [2, "Pickpockets on the metro and at the Duomo; bracelet sellers in the square."],
+      "views": "The Duomo rooftop terraces.",
+      "pack": ["Smart casual clothes"],
+      "rules": ["Book The Last Supper weeks ahead."]
+    },
+    "mont-saint-michel": {
+      "transit": [2, "Shuttle buses from the car park to the causeway."],
+      "watch": [1, "Low."],
+      "views": "The abbey terrace over the bay.",
+      "pack": ["Comfortable shoes for steep stairs"],
+      "health": "Tides are dangerous: never cross the bay without a guide."
+    },
+    "mostar": {
+      "transit": [2, "Walk; buses."],
+      "watch": [1, "Low."],
+      "views": "The Old Bridge from the Koski Mehmed Pasha mosque minaret.",
+      "pack": ["Sun hat"],
+      "health": "Very hot summers.",
+      "rules": ["Don’t jump from the bridge yourself", "local divers train for it."]
+    },
+    "mumbai": {
+      "transit": [
+        3,
+        "Local trains (very crowded at rush hour), the metro, and plentiful black-and-yellow taxis that use meters; Uber too."
+      ],
+      "watch": [2, "Pickpockets on local trains and in markets."],
+      "views": "Marine Drive at night; Gateway of India from the harbour.",
+      "pack": ["An umbrella and quick-dry clothes in monsoon (June to September)"],
+      "health": "Monsoon floods disrupt the city June to September."
+    },
+    "munich": {
+      "transit": [5, "U-Bahn, S-Bahn and trams; the centre is walkable."],
+      "watch": [1, "Low; pickpockets at Oktoberfest."],
+      "views": "St Peter’s church tower over Marienplatz; the Olympic Tower.",
+      "pack": ["Cash for beer gardens"]
+    },
+    "munnar": {
+      "transit": [1, "Hire a jeep or driver; roads are winding."],
+      "watch": [1, "Low."],
+      "views": "Top Station and Eravikulam over the tea hills.",
+      "wildlife": "Nilgiri tahr in Eravikulam National Park.",
+      "pack": ["Warm layer", "Rain gear"]
+    },
+    "muscat": {
+      "transit": [1, "Taxis (agree price or use apps like OTaxi) or rent a car; few buses."],
+      "watch": [1, "Very low."],
+      "views": "Mutrah Corniche and the forts over the harbour.",
+      "wildlife": "Dolphins on boat trips; turtles nesting at Ras al Jinz.",
+      "pack": ["Modest clothes", "A scarf for the Grand Mosque"],
+      "health": "Hot from May to September.",
+      "rules": [
+        "The Sultan Qaboos Grand Mosque is open to non-Muslims mornings only, with dress code."
+      ]
+    },
+    "mykonos": {
+      "transit": [2, "Buses and sea taxis; scooters for beaches."],
+      "watch": [2, "Theft at beaches and clubs."],
+      "views": "Little Venice at sunset.",
+      "pack": ["Swimwear"]
+    },
+    "nafplio": {
+      "transit": [2, "Walk the old town; buses."],
+      "watch": [1, "Very low."],
+      "views": "Palamidi fortress (999 steps).",
+      "pack": ["Water"]
     },
     "nagasaki": {
       "transit": [
@@ -3229,6 +4770,13 @@
       "views": "The Sky Promenade on Midland Square, and the Mirai Tower in Hisaya Odori Park.",
       "health": "Nagoya’s summers are among the hottest in Japan’s big cities."
     },
+    "najaf": {
+      "transit": [2, "Walk around the shrine; taxis elsewhere."],
+      "watch": [2, "Crowds at pilgrimage times; most governments advise against travel to Iraq."],
+      "views": "The Wadi al-Salam cemetery, among the world’s largest.",
+      "pack": ["Modest clothes, and an abaya for women"],
+      "health": "Extreme summer heat."
+    },
     "naoshima": {
       "transit": [
         2,
@@ -3242,6 +4790,13 @@
       ],
       "pack": ["Sunscreen and a hat for cycling", "Cash for island cafés"]
     },
+    "naples": {
+      "transit": [3, "Metro (with art stations), funiculars and buses; traffic is chaotic."],
+      "watch": [3, "Bag and phone snatching, sometimes from scooters; carry little."],
+      "views": "Castel Sant’Elmo and the Vomero over the bay and Vesuvius.",
+      "pack": ["Shoes with grip"],
+      "health": "Vesuvius is active but monitored; the crater path closes in bad weather."
+    },
     "nara": {
       "transit": [4, "Walk the park and its temples; city buses link the further sights."],
       "watch": [1, "Very safe. Your snacks are at more risk from the deer."],
@@ -3252,6 +4807,25 @@
       ],
       "pack": ["Comfortable shoes: the park is big"]
     },
+    "naxos": {
+      "transit": [2, "Buses and rental cars."],
+      "watch": [1, "Very low."],
+      "views": "The Portara gate at sunset.",
+      "pack": ["Swimwear"]
+    },
+    "nha-trang": {
+      "transit": [3, "Grab and buses; the beach road is walkable."],
+      "watch": [1, "Low; watch belongings on the beach."],
+      "views": "Po Nagar towers over the river mouth.",
+      "wildlife": "Coral reefs off Hon Mun island.",
+      "pack": ["Reef-safe sunscreen"]
+    },
+    "nice": {
+      "transit": [3, "Trams and buses; trains along the coast to Monaco and Antibes."],
+      "watch": [2, "Pickpockets on the Promenade and on buses to Monaco."],
+      "views": "Castle Hill over the Baie des Anges.",
+      "pack": ["Water shoes for the pebble beach"]
+    },
     "nikko": {
       "transit": [
         3,
@@ -3261,6 +4835,24 @@
       "views": "Kegon Falls from the lift-down viewing deck, and the Akechidaira ropeway over Lake Chuzenji.",
       "wildlife": "Japanese macaques along the Irohazaka road and around Lake Chuzenji (feeding them is banned). Black bears live in the hills.",
       "pack": ["Warm layers: Lake Chuzenji is far cooler than the town"]
+    },
+    "ninh-binh": {
+      "transit": [2, "Rent a bike or scooter; boats run the Trang An and Tam Coc rivers."],
+      "watch": [1, "Low."],
+      "views": "Hang Mua’s 500 steps over the rice fields.",
+      "wildlife": "Herons at Thung Nham bird park.",
+      "pack": ["Sunscreen and a hat for open boats"]
+    },
+    "nuremberg": {
+      "transit": [4, "U-Bahn and trams."],
+      "watch": [1, "Low."],
+      "views": "The Kaiserburg castle over the old town."
+    },
+    "ohrid": {
+      "transit": [2, "Walk and boat taxis."],
+      "watch": [1, "Very low."],
+      "views": "Samuel’s Fortress and the Church of St John at Kaneo.",
+      "pack": ["Swimwear"]
     },
     "okinawa": {
       "transit": [
@@ -3293,6 +4885,308 @@
       ],
       "health": "Summer is hot and humid, often 35 °C in late July and August."
     },
+    "oslo": {
+      "transit": [5, "Metro, trams, buses and ferries on one app."],
+      "watch": [1, "Low."],
+      "views": "The Opera House roof and Holmenkollen ski jump.",
+      "pack": ["Layers"]
+    },
+    "oxford": {
+      "transit": [
+        4,
+        "Walk or cycle; buses for the outskirts. Driving in the centre is restricted."
+      ],
+      "watch": [1, "Low; bike theft is common."],
+      "views": "Carfax Tower and the University Church tower over the spires."
+    },
+    "pai": {
+      "transit": [1, "Scooters on mountain bends, or walk the small town."],
+      "watch": [1, "Low."],
+      "views": "Pai Canyon at sunset; the White Buddha.",
+      "pack": ["Warm layer for cold mornings (December to February)", "Repellent"],
+      "health": "Smoky air February to April. The road from Chiang Mai has 762 bends: bring motion-sickness pills."
+    },
+    "palermo": {
+      "transit": [3, "Walk the centre; buses are slow."],
+      "watch": [2, "Pickpockets in markets and on buses."],
+      "views": "Monreale cathedral’s roof terrace.",
+      "pack": ["Modest clothes for churches"],
+      "health": "Very hot summers."
+    },
+    "palma": {
+      "transit": [3, "Buses and walking; a car for the mountains."],
+      "watch": [1, "Low; pickpockets in the old town."],
+      "views": "Bellver Castle over the bay.",
+      "pack": ["Swimwear"],
+      "rules": ["Drinking in the street in party zones is fined."]
+    },
+    "pamukkale": {
+      "transit": [2, "Walk; buses and tours from Denizli."],
+      "watch": [1, "Low."],
+      "views": "The travertine terraces at sunset.",
+      "pack": ["Bag for shoes: you walk barefoot on the travertines", "Sunscreen"],
+      "rules": ["Shoes are not allowed on the travertine terraces."]
+    },
+    "paphos": {
+      "transit": [2, "Buses; a car for the countryside."],
+      "watch": [1, "Low."],
+      "views": "Aphrodite’s Rock and the Tombs of the Kings.",
+      "wildlife": "Turtles nest at Lara Bay.",
+      "pack": ["Swimwear"]
+    },
+    "paris": {
+      "transit": [
+        5,
+        "Métro and RER reach everything; buy tickets on your phone or a Navigo Easy card. Velib bikes and walking fill in."
+      ],
+      "watch": [
+        3,
+        "Pickpockets work the Métro (lines 1 and 4), the Eiffel Tower, the Louvre and Sacré-Cœur, plus petition, bracelet and ring scams."
+      ],
+      "views": "Free: Galeries Lafayette rooftop, Montmartre steps and Belleville Park. Paid: the Eiffel Tower, Arc de Triomphe and Montparnasse Tower.",
+      "pack": ["Comfortable shoes", "A cross-body bag that zips"],
+      "health": "Summer heatwaves.",
+      "rules": ["Book the Louvre, Eiffel Tower and Sainte-Chapelle with timed tickets."]
+    },
+    "paros": {
+      "transit": [2, "Buses and rental scooters."],
+      "watch": [1, "Very low."],
+      "views": "Naoussa harbour at sunset.",
+      "pack": ["Swimwear"]
+    },
+    "pattaya": {
+      "transit": [2, "Baht buses (songthaews) loop the main roads; Bolt for the rest."],
+      "watch": [
+        2,
+        "Bar bill scams, jet-ski ‘damage’ scams and pickpockets in Walking Street crowds."
+      ],
+      "views": "Pattaya Viewpoint on Pratumnak Hill; the Sanctuary of Truth.",
+      "pack": ["Sunscreen", "Swimwear"],
+      "health": "Water quality near the main beach can be poor after rain.",
+      "rules": ["Don’t rent jet skis", "operators often claim damage and demand huge payments."]
+    },
+    "penang": {
+      "transit": [3, "Buses and Grab; George Town is walkable."],
+      "watch": [1, "Low."],
+      "views": "Penang Hill by funicular; Kek Lok Si temple.",
+      "wildlife": "Monkeys on Penang Hill and at Botanical Gardens.",
+      "pack": ["Comfortable shoes", "An umbrella"]
+    },
+    "petra": {
+      "transit": [1, "Walk inside the site; horses and donkeys are offered but welfare is poor."],
+      "watch": [1, "Low; firm ‘no thank you’ to animal ride touts."],
+      "views": "The Monastery viewpoint and the High Place of Sacrifice above the Treasury.",
+      "wildlife": "Lizards and birds; please don’t ride overworked donkeys.",
+      "pack": ["Hiking shoes", "Lots of water", "Sun hat"],
+      "health": "Hot and dry; start at opening (6 am)."
+    },
+    "phnom-penh": {
+      "transit": [2, "Tuk-tuks via PassApp or Grab; the riverside is walkable."],
+      "watch": [2, "Bag snatching from motorbikes, often at night: hold bags inside tuk-tuks."],
+      "views": "The riverfront at sunset; Wat Phnom.",
+      "pack": ["Respectful clothes for the Royal Palace and Tuol Sleng"],
+      "health": "Hot all year.",
+      "rules": ["Cover shoulders and knees at the Royal Palace."]
+    },
+    "phu-quoc": {
+      "transit": [1, "Rent a scooter or use Grab; the island is spread out."],
+      "watch": [1, "Low."],
+      "views": "The Hon Thom cable car over the islands; sunset at Sunset Town.",
+      "wildlife": "Coral and starfish (look, don’t lift them).",
+      "pack": ["Reef-safe sunscreen", "Repellent (sand flies on some beaches)"]
+    },
+    "phuket": {
+      "transit": [
+        1,
+        "Buses are limited; most people use Grab, Bolt or rented scooters (with an international licence and a helmet)."
+      ],
+      "watch": [2, "Jet-ski and scooter ‘damage’ scams; bag snatching from bikes in Patong."],
+      "views": "Promthep Cape at sunset; the Big Buddha over Chalong Bay.",
+      "wildlife": "Corals and reef fish off Racha and Phi Phi islands.",
+      "pack": ["Reef-safe sunscreen", "Water shoes", "A dry bag for boat trips"],
+      "health": "Monsoon season (May to October) brings dangerous rip currents: obey red flags."
+    },
+    "pisa": {
+      "transit": [3, "Walk the centre; buses and trains."],
+      "watch": [1, "Pickpockets at the Leaning Tower."],
+      "views": "The Leaning Tower climb.",
+      "rules": ["Book the Leaning Tower climb with a timed ticket."]
+    },
+    "plitvice": {
+      "transit": [1, "Park shuttles and boats inside; buses from Zagreb and Split."],
+      "watch": [1, "Very low."],
+      "views": "The Veliki Slap upper viewpoints.",
+      "wildlife": "Brown bears and wolves live in the forests (rarely seen).",
+      "pack": ["Hiking shoes", "Rain jacket"],
+      "rules": ["Swimming is banned in the lakes", "tickets are timed in summer."]
+    },
+    "plovdiv": {
+      "transit": [2, "Walk the old town."],
+      "watch": [1, "Low."],
+      "views": "Nebet Tepe hill.",
+      "pack": ["Shoes with grip for cobbles"]
+    },
+    "pokhara": {
+      "transit": [2, "Taxis and walking along the lake; buses to trailheads."],
+      "watch": [1, "Low."],
+      "views": "Sarangkot at sunrise for the Annapurna range; the World Peace Pagoda.",
+      "pack": ["Trekking gear", "Rain gear (monsoon June to September)"],
+      "health": "Altitude on treks.",
+      "rules": ["Trekking in Annapurna needs permits and now a licensed guide."]
+    },
+    "ponta-delgada": {
+      "transit": [1, "A car is needed; few buses."],
+      "watch": [1, "Very low."],
+      "views": "Sete Cidades from Vista do Rei.",
+      "wildlife": "Whales and dolphins all year.",
+      "pack": ["Rain gear", "Swimwear for hot springs"]
+    },
+    "porto": {
+      "transit": [3, "Metro, buses and trams; hilly walking."],
+      "watch": [1, "Low; pickpockets in Ribeira."],
+      "views": "Dom Luís I Bridge’s top deck; Serra do Pilar.",
+      "pack": ["Comfortable shoes"]
+    },
+    "prague": {
+      "transit": [5, "Metro, trams and walking; one ticket covers all."],
+      "watch": [
+        2,
+        "Pickpockets on Charles Bridge, Old Town Square and tram 22; avoid street money changers."
+      ],
+      "views": "Letná Park, Petřín Tower and the Old Town Hall tower.",
+      "pack": ["Comfortable shoes for cobbles"],
+      "rules": ["Organised night pub crawls are banned in the centre."]
+    },
+    "puglia": {
+      "transit": [1, "A car is the easiest way; regional trains link main towns."],
+      "watch": [1, "Low."],
+      "views": "Polignano a Mare’s cliffs; Alberobello’s trulli from Belvedere Santa Lucia.",
+      "pack": ["Swimwear"],
+      "health": "Very hot summers."
+    },
+    "reykjavik": {
+      "transit": [2, "Buses in town; a car or tours for the Golden Circle and south coast."],
+      "watch": [1, "Very low."],
+      "views": "Hallgrímskirkja tower and Perlan’s deck.",
+      "wildlife": "Puffins (May to August) and whales on boat trips.",
+      "pack": ["Waterproof layers", "Swimwear for pools and lagoons"],
+      "health": "Check road.is and safetravel.is before driving.",
+      "rules": ["Shower naked before pools and lagoons.", "Off-road driving is illegal."]
+    },
+    "rhodes": {
+      "transit": [2, "Walk the old town; buses around the island."],
+      "watch": [1, "Low."],
+      "views": "Lindos acropolis over the bay.",
+      "pack": ["Swimwear"]
+    },
+    "riga": {
+      "transit": [4, "Trams and buses; walkable centre."],
+      "watch": [1, "Low; check bar prices in the Old Town."],
+      "views": "St Peter’s Church tower."
+    },
+    "rishikesh": {
+      "transit": [2, "Walk the river banks and bridges; shared autos and taxis."],
+      "watch": [1, "Low."],
+      "views": "Laxman Jhula and the Ganges from Triveni Ghat at Aarti.",
+      "wildlife": "Monkeys at the bridges grab food.",
+      "pack": ["Modest clothes"],
+      "rules": ["Rishikesh is vegetarian and alcohol-free by law."]
+    },
+    "riyadh": {
+      "transit": [2, "The Riyadh Metro is new; Uber and Careem otherwise. Distances are big."],
+      "watch": [1, "Very low."],
+      "views": "Kingdom Centre’s Sky Bridge; the Edge of the World cliffs outside the city.",
+      "pack": ["Modest clothes covering shoulders and knees"],
+      "health": "Summer heat passes 45 °C."
+    },
+    "rome": {
+      "transit": [
+        4,
+        "Metro (only three lines), buses and trams; tap a contactless card at the gates. The centre is best on foot."
+      ],
+      "watch": [
+        3,
+        "Pickpockets on bus 64 and 40, Metro line A, at Termini, the Colosseum and the Trevi Fountain. Ignore ‘gladiators’ and bracelet sellers."
+      ],
+      "views": "The Janiculum Hill, the Orange Garden on the Aventine (and its keyhole) and St Peter’s dome.",
+      "wildlife": "Parakeets in the parks, and huge starling murmurations on autumn evenings.",
+      "pack": [
+        "Clothes covering shoulders and knees for churches and the Vatican",
+        "A refillable bottle for the nasoni fountains",
+        "Comfortable shoes for cobbles"
+      ],
+      "health": "July and August often pass 35 °C.",
+      "rules": [
+        "The Colosseum and Vatican Museums need timed tickets booked ahead.",
+        "No sitting on the Spanish Steps or wading in fountains."
+      ]
+    },
+    "ronda": {
+      "transit": [2, "Walk; buses and trains are infrequent."],
+      "watch": [1, "Low."],
+      "views": "Puente Nuevo from the gorge path below.",
+      "pack": ["Comfortable shoes"]
+    },
+    "rothenburg": {
+      "transit": [1, "Walk inside the walls; trains are slow with changes."],
+      "watch": [1, "Very low."],
+      "views": "The town hall tower and the wall walkway."
+    },
+    "rotterdam": {
+      "transit": [5, "Metro, trams and water taxis."],
+      "watch": [1, "Low."],
+      "views": "The Euromast; the Markthal and Cube Houses."
+    },
+    "rovaniemi": {
+      "transit": [2, "Buses and tours."],
+      "watch": [1, "Very low."],
+      "views": "Ounasvaara hill for northern lights.",
+      "wildlife": "Reindeer, huskies.",
+      "pack": ["Thermal layers", "Warm boots"],
+      "health": "Winter can reach −30 °C."
+    },
+    "salzburg": {
+      "transit": [3, "Buses and walking; the fortress by funicular."],
+      "watch": [1, "Low."],
+      "views": "Hohensalzburg Fortress and the Mönchsberg.",
+      "pack": ["Rain jacket: it’s a rainy city"]
+    },
+    "samarkand": {
+      "transit": [3, "Yandex Go taxis are cheap; walk between the sights."],
+      "watch": [1, "Low."],
+      "views": "The Registan at night from the square; Shah-i-Zinda’s blue tiles.",
+      "pack": ["Modest clothes"],
+      "health": "Very hot summers."
+    },
+    "san-sebastian": {
+      "transit": [3, "Walk and buses."],
+      "watch": [1, "Low."],
+      "views": "Monte Igueldo and Monte Urgull over La Concha.",
+      "pack": ["Rain jacket", "Cash for pintxos bars"]
+    },
+    "santiago-de-compostela": {
+      "transit": [2, "Walk; buses."],
+      "watch": [1, "Low."],
+      "views": "The cathedral rooftops tour.",
+      "pack": ["Rain jacket: it rains a lot"]
+    },
+    "santorini": {
+      "transit": [
+        2,
+        "Buses link the main villages; quads and cars rentable; cruise days jam the roads."
+      ],
+      "watch": [1, "Low."],
+      "views": "Oia at sunset and the Fira–Oia caldera trail.",
+      "pack": ["Sunscreen", "Shoes with grip"],
+      "rules": ["Please don’t ride the donkeys up Fira’s steps (welfare concerns)."]
+    },
+    "sapa": {
+      "transit": [2, "Walk or hire a motorbike; buses and the night train to Lao Cai link Hanoi."],
+      "watch": [1, "Low; hill-tribe vendors can be persistent."],
+      "views": "Fansipan, Vietnam’s highest peak, by cable car.",
+      "pack": ["Waterproof hiking shoes", "Warm layers: winter nights near freezing"],
+      "rules": ["Trekking in villages is best with a local guide."]
+    },
     "sapporo": {
       "transit": [
         5,
@@ -3306,6 +5200,165 @@
         "Layers: indoors is warm"
       ]
     },
+    "sarajevo": {
+      "transit": [3, "Trams, buses and walking."],
+      "watch": [1, "Low."],
+      "views": "The Yellow Fortress at sunset; Trebević cable car.",
+      "pack": ["Modest clothes for mosques"],
+      "health": "Winter air pollution.",
+      "rules": ["Stay on marked paths in the hills: landmines remain."]
+    },
+    "sardinia": {
+      "transit": [1, "A car is needed for most of the island."],
+      "watch": [1, "Low."],
+      "views": "Capo Testa and the Cala Goloritzè trail.",
+      "wildlife": "Flamingos in the lagoons near Cagliari.",
+      "pack": ["Reef-safe sunscreen", "Water shoes"],
+      "health": "Very hot summers.",
+      "rules": [
+        "Taking sand, shells or pebbles from beaches brings big fines.",
+        "Some beaches (La Pelosa, Cala Goloritzè) need advance booking."
+      ]
+    },
+    "selcuk": {
+      "transit": [2, "Walk or taxi to Ephesus; minibuses (dolmuş) to the coast."],
+      "watch": [1, "Low."],
+      "views": "The Library of Celsus at opening.",
+      "pack": ["Sun hat and water"],
+      "health": "Very hot summers."
+    },
+    "seoul": {
+      "transit": [
+        5,
+        "The subway reaches nearly everywhere; a T-money card covers buses and taxis too. Use Naver Map or KakaoMap."
+      ],
+      "watch": [1, "Very low."],
+      "views": "N Seoul Tower on Namsan, Lotte World Tower’s Seoul Sky and Bugaksan along the city wall.",
+      "pack": ["A light jacket for icy shops in summer", "Warm layers in winter (often −10 °C)"],
+      "health": "Spring fine dust: check air quality and carry a KF94 mask."
+    },
+    "seville": {
+      "transit": [3, "Walk; trams and buses; bikes."],
+      "watch": [2, "Pickpockets around the cathedral; rosemary-sprig ‘gift’ scams."],
+      "views": "Las Setas (Metropol Parasol) and the Giralda.",
+      "pack": ["Light clothes, sun hat"],
+      "health": "July and August often pass 40 °C."
+    },
+    "shanghai": {
+      "transit": [
+        5,
+        "Metro covers the city well, and Didi taxis are cheap; the Bund and French Concession are best on foot."
+      ],
+      "watch": [1, "Low. Watch for tea-house and massage-parlour scams on Nanjing Road."],
+      "views": "The Bund at night facing Lujiazui; the Shanghai Tower’s 118th-floor deck.",
+      "pack": [
+        "A folding umbrella in the June rainy season",
+        "Your passport for hotels and trains"
+      ],
+      "rules": ["Summers are hot and humid with a June–July rainy season."]
+    },
+    "shenzhen": {
+      "transit": [5, "Excellent metro; everything works by phone payment."],
+      "watch": [1, "Low."],
+      "views": "Ping An Finance Centre’s Free Sky deck; Lianhuashan Park over the centre.",
+      "pack": ["A Chinese payment app set up (cash is barely used)"],
+      "rules": ["Hot, humid summers with typhoons."]
+    },
+    "siem-reap": {
+      "transit": [2, "Hire a tuk-tuk driver for Angkor by the day, or cycle the small circuit."],
+      "watch": [1, "Low; children selling souvenirs at temples are often working for adults."],
+      "views": "Sunrise at Angkor Wat; Phnom Bakheng at sunset.",
+      "wildlife": "Macaques around Angkor Thom’s gates.",
+      "pack": [
+        "Clothes covering shoulders and knees (checked at Angkor Wat’s upper level)",
+        "Sunscreen, hat and lots of water",
+        "A headlamp for sunrise"
+      ],
+      "health": "Heat and dehydration; the dry season (November to March) is best.",
+      "rules": ["An Angkor pass is needed and checked at each temple."]
+    },
+    "siena": {
+      "transit": [2, "Walk inside the walls; buses to Tuscan towns."],
+      "watch": [1, "Low."],
+      "views": "Torre del Mangia over Piazza del Campo.",
+      "pack": ["Comfortable shoes for steep lanes"]
+    },
+    "singapore": {
+      "transit": [
+        5,
+        "The MRT covers almost everything; tap a bank card or phone to ride. Taxis and Grab are reasonable."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Marina Bay Sands SkyPark, the Gardens by the Bay Skyway and the Southern Ridges walk.",
+      "wildlife": "Otters along the Singapore River and macaques in the nature reserves.",
+      "pack": ["A light layer for icy air-conditioning", "An umbrella for daily storms"],
+      "health": "Hot and humid all year. Haze from regional fires sometimes drifts in."
+    },
+    "sofia": {
+      "transit": [3, "Metro and trams."],
+      "watch": [1, "Low."],
+      "views": "Vitosha mountain over the city.",
+      "pack": ["Hiking shoes for Vitosha"]
+    },
+    "sorrento": {
+      "transit": [3, "Circumvesuviana trains to Pompeii and Naples; ferries to Capri and Amalfi."],
+      "watch": [1, "Low; pickpockets on the Circumvesuviana."],
+      "views": "Villa Comunale over the Bay of Naples.",
+      "pack": ["Sun protection for Pompeii"]
+    },
+    "split": {
+      "transit": [3, "Walk the centre; buses and ferries to the islands."],
+      "watch": [1, "Low."],
+      "views": "Marjan Hill over the old town.",
+      "pack": ["Swimwear"],
+      "rules": ["Drinking in public and swimwear in town are fined."]
+    },
+    "stockholm": {
+      "transit": [5, "Tunnelbana, trams, ferries; tap a card."],
+      "watch": [1, "Low; pickpockets in Gamla Stan."],
+      "views": "Monteliusvägen and Skinnarviksberget at sunset.",
+      "pack": ["Layers"],
+      "rules": ["Many places don’t take cash at all."]
+    },
+    "strasbourg": {
+      "transit": [4, "Trams and bikes; walkable."],
+      "watch": [1, "Low; pickpockets at the Christmas market."],
+      "views": "The cathedral platform over the rooftops.",
+      "pack": ["Warm coat in December"]
+    },
+    "sukhothai": {
+      "transit": [2, "Rent a bike in the historical park; songthaews link old and new town."],
+      "watch": [1, "Low."],
+      "views": "Wat Mahathat’s lotus-bud chedi at sunrise.",
+      "pack": ["Sun protection and water"],
+      "rules": ["Very hot from March to May."]
+    },
+    "suzhou": {
+      "transit": [4, "Metro and taxis; canals and gardens are best on foot."],
+      "watch": [1, "Low."],
+      "views": "North Temple Pagoda over the old city; Jinji Lake at night.",
+      "pack": ["Comfortable shoes"],
+      "rules": ["Hot, humid summers."]
+    },
+    "tainan": {
+      "transit": [
+        3,
+        "Buses and taxis; the old centre is walkable and scooter rentals are popular."
+      ],
+      "watch": [1, "Low."],
+      "health": "Cash for street food;Sunscreen"
+    },
+    "taipei": {
+      "transit": [
+        5,
+        "The MRT is clean and simple; YouBikes and taxis fill gaps. One EasyCard covers all of it."
+      ],
+      "watch": [1, "Very low."],
+      "views": "Elephant Mountain at sunset facing Taipei 101; Taipei 101’s 89th-floor deck.",
+      "wildlife": "Formosan macaques in Yangmingshan.",
+      "pack": ["An umbrella for sun and rain", "Cash for night markets"],
+      "rules": ["Hot, humid summers", "typhoons July to October."]
+    },
     "takayama": {
       "transit": [
         3,
@@ -3315,6 +5368,65 @@
       "views": "Shiroyama Park over the old town, and the Shinhotaka Ropeway into the Northern Alps.",
       "wildlife": "Black bears live in the mountains around town: follow trail warnings.",
       "pack": ["Warm, grippy shoes in snowy winters", "Cash for morning markets"]
+    },
+    "tallinn": {
+      "transit": [4, "Trams and buses (free for residents only); walkable old town."],
+      "watch": [1, "Low."],
+      "views": "Kohtuotsa and Patkuli viewing platforms."
+    },
+    "taormina": {
+      "transit": [2, "Walk; buses and cable car to the beach."],
+      "watch": [1, "Low."],
+      "views": "The Greek Theatre facing Etna and the sea.",
+      "pack": ["Swimwear"]
+    },
+    "tbilisi": {
+      "transit": [3, "Metro, buses and Bolt; the old town is hilly and walkable."],
+      "watch": [1, "Low."],
+      "views": "Narikala Fortress by cable car; Mtatsminda Park.",
+      "pack": ["Comfortable shoes for steep cobbles", "A scarf and skirt for churches"]
+    },
+    "tel-aviv": {
+      "transit": [
+        3,
+        "Buses, the Red Line light rail and shared taxis (sherut); bike shares. Little public transport on Shabbat."
+      ],
+      "watch": [1, "Low. Check advice for the current security situation."],
+      "views": "Jaffa’s hill at sunset over the city beaches.",
+      "pack": ["Sunscreen", "Swimwear"]
+    },
+    "tenerife": {
+      "transit": [2, "TITSA buses; a car for Teide and the north."],
+      "watch": [1, "Low."],
+      "views": "Mount Teide by cable car; Masca valley.",
+      "wildlife": "Pilot whales and dolphins off Los Gigantes.",
+      "pack": ["Warm layers for Teide", "Sunscreen"],
+      "health": "Altitude at Teide’s summit (3,715 m).",
+      "rules": ["Climbing Teide’s summit trail needs a free permit booked ahead."]
+    },
+    "the-hague": {
+      "transit": [4, "Trams to the centre and Scheveningen beach."],
+      "watch": [1, "Low."],
+      "views": "The Scheveningen pier."
+    },
+    "thessaloniki": {
+      "transit": [3, "Metro (new in 2024), buses and walking."],
+      "watch": [1, "Low."],
+      "views": "The White Tower and the Upper Town walls."
+    },
+    "thimphu": {
+      "transit": [2, "Your guide and driver handle everything; walking in town."],
+      "watch": [1, "Very low."],
+      "views": "Buddha Dordenma over the valley.",
+      "wildlife": "Takin (the national animal) at the Motithang preserve.",
+      "pack": ["Long sleeves and trousers for dzongs", "Warm layers"],
+      "health": "Thimphu sits at 2,300 m.",
+      "rules": ["Visits must be booked with a licensed operator", "dzongs need formal dress."]
+    },
+    "tirana": {
+      "transit": [2, "Walk; buses and taxis (agree price)."],
+      "watch": [1, "Low."],
+      "views": "Dajti Ekspres cable car over the city."
     },
     "tokyo": {
       "transit": [
@@ -3337,6 +5449,144 @@
       ],
       "health": "July and August often reach 33–35 °C with high humidity and warm nights. Drugstores sell cooling sheets and electrolyte drinks."
     },
+    "trabzon": {
+      "transit": [2, "Dolmuş and taxis; a car for Uzungöl."],
+      "watch": [1, "Low."],
+      "views": "Sumela Monastery clinging to the cliff; Boztepe over the city.",
+      "pack": ["Rain jacket"]
+    },
+    "tromso": {
+      "transit": [3, "Buses and walking; tours for northern lights."],
+      "watch": [1, "Very low."],
+      "views": "Fjellheisen cable car over the city.",
+      "wildlife": "Whales (November to January), reindeer.",
+      "pack": ["Thermal layers, boots with grip and a warm hat in winter"],
+      "health": "Polar night (late November to mid-January) and midnight sun in summer."
+    },
+    "turin": {
+      "transit": [4, "Metro and trams; arcades are walkable."],
+      "watch": [1, "Low."],
+      "views": "Mole Antonelliana’s panoramic lift; Monte dei Cappuccini."
+    },
+    "ubud": {
+      "transit": [2, "Walk the centre; Gojek or a driver for rice terraces and temples."],
+      "watch": [1, "Low."],
+      "views": "Campuhan Ridge walk at sunrise; Tegallalang terraces.",
+      "wildlife": "Long-tailed macaques in the Sacred Monkey Forest snatch bags and bite: don’t carry food.",
+      "pack": ["A sarong", "Repellent", "Comfortable shoes"],
+      "health": "Rabies is present: get any monkey bite or scratch treated at once."
+    },
+    "udaipur": {
+      "transit": [2, "Walk the lake area; auto-rickshaws further out."],
+      "watch": [1, "Low."],
+      "views": "Lake Pichola from the City Palace or Ambrai Ghat at sunset.",
+      "pack": ["Modest clothes"]
+    },
+    "utrecht": {
+      "transit": [4, "Walk or bike; buses."],
+      "watch": [1, "Low."],
+      "views": "The Dom Tower’s 465 steps."
+    },
+    "valencia": {
+      "transit": [4, "Metro, trams and bikes; the Turia gardens are great on foot."],
+      "watch": [2, "Pickpockets in the old town and at the beach."],
+      "views": "The Micalet tower.",
+      "pack": ["Swimwear"]
+    },
+    "valletta": {
+      "transit": [3, "Walk; buses and ferries to Sliema and the Three Cities."],
+      "watch": [1, "Low."],
+      "views": "Upper Barrakka Gardens over the Grand Harbour.",
+      "pack": ["Sun hat"]
+    },
+    "vang-vieng": {
+      "transit": [2, "Walk, bike or tuk-tuk; scooters for the lagoons."],
+      "watch": [1, "Low; drugged ‘happy’ shakes are illegal and risky."],
+      "views": "Nam Xay viewpoint over the karsts; hot-air balloons at sunrise.",
+      "pack": ["Water shoes", "Dry bag for tubing"],
+      "health": "River tubing deaths happen: never tube drunk, and don’t jump into shallow water."
+    },
+    "varanasi": {
+      "transit": [1, "Walk the ghats and take boats; lanes are too narrow for cars."],
+      "watch": [2, "Touts, fake ‘guides’ at the burning ghats and boat-price haggling."],
+      "views": "The ghats from a boat at sunrise; Ganga Aarti from the river.",
+      "pack": ["Shoes you can wash", "Modest clothes"],
+      "health": "Don’t swim in or drink from the Ganges.",
+      "rules": ["Don’t photograph cremations at Manikarnika Ghat."]
+    },
+    "venice": {
+      "transit": [
+        3,
+        "Vaporetto water buses and walking; no cars or bikes. Water taxis are very expensive."
+      ],
+      "watch": [2, "Pickpockets on crowded vaporetti and around Rialto and San Marco."],
+      "views": "The Fondaco dei Tedeschi terrace (book free), San Giorgio Maggiore bell tower and the Campanile.",
+      "pack": [
+        "Comfortable shoes (many bridges, no wheels)",
+        "Light luggage you can carry over steps"
+      ],
+      "health": "Acqua alta (high water) floods low areas, mostly October to January.",
+      "rules": [
+        "Day-trippers pay an access fee on peak days.",
+        "No sitting on monuments or bridges, eating in St Mark’s Square, or swimming in canals."
+      ]
+    },
+    "verona": {
+      "transit": [3, "Walk; buses."],
+      "watch": [1, "Low."],
+      "views": "Castel San Pietro over the river."
+    },
+    "vienna": {
+      "transit": [5, "U-Bahn, trams and buses; a weekly ticket is great value."],
+      "watch": [1, "Low."],
+      "views": "Kahlenberg over the Danube; the Riesenrad.",
+      "pack": ["A smart outfit for the opera"]
+    },
+    "vientiane": {
+      "transit": [3, "Tuk-tuks (agree prices) and bikes; the centre is walkable."],
+      "watch": [1, "Low; bag snatching occasionally."],
+      "views": "Patuxai’s top floor over the city.",
+      "pack": ["Temple clothes"]
+    },
+    "vilnius": {
+      "transit": [3, "Buses and walking."],
+      "watch": [1, "Low."],
+      "views": "Gediminas Tower over the old town."
+    },
+    "warsaw": {
+      "transit": [4, "Metro, trams and buses."],
+      "watch": [1, "Low."],
+      "views": "The Palace of Culture’s 30th-floor terrace."
+    },
+    "wroclaw": {
+      "transit": [3, "Trams; walkable centre."],
+      "watch": [1, "Low."],
+      "views": "Cathedral tower on Ostrów Tumski."
+    },
+    "xian": {
+      "transit": [
+        4,
+        "Metro links the city and the walls; the Terracotta Army is an hour away by bus or Didi."
+      ],
+      "watch": [1, "Low; ignore unofficial ‘tour guides’ at the Terracotta Army car park."],
+      "views": "Ride a bike along the top of the city walls.",
+      "pack": ["Your passport for the Terracotta Army and museum bookings"],
+      "rules": ["Hot summers", "hazy winters."]
+    },
+    "yerevan": {
+      "transit": [3, "Metro (one line), buses and Yandex Go or GG taxis; the centre is walkable."],
+      "watch": [1, "Low."],
+      "views": "The Cascade’s top over the city with Mount Ararat behind on clear days.",
+      "pack": ["Comfortable shoes"]
+    },
+    "yogyakarta": {
+      "transit": [3, "Grab and Gojek; Malioboro is walkable. Borobudur and Prambanan need a car."],
+      "watch": [1, "Low; batik ‘gallery’ touts near the palace."],
+      "views": "Borobudur at sunrise from Setumbu Hill; Prambanan at sunset.",
+      "pack": ["Modest clothes and a sarong", "A headlamp for sunrise"],
+      "health": "Mount Merapi is active: check alerts.",
+      "rules": ["Borobudur’s upper terraces have daily visitor limits and timed tickets."]
+    },
     "yokohama": {
       "transit": [
         5,
@@ -3345,6 +5595,62 @@
       "watch": [1, "Very safe."],
       "views": "The Sky Garden in Yokohama Landmark Tower, and the rooftop of Osanbashi Pier over the bay.",
       "pack": ["Comfortable shoes for the long waterfront"]
+    },
+    "york": {
+      "transit": [3, "The centre is compact and walkable; buses and Park & Ride."],
+      "watch": [1, "Low."],
+      "views": "York Minster’s central tower; the city walls walk.",
+      "pack": ["Comfortable shoes"]
+    },
+    "zagreb": {
+      "transit": [4, "Trams and the funicular."],
+      "watch": [1, "Low."],
+      "views": "Upper Town from the Lotrščak Tower."
+    },
+    "zakopane": {
+      "transit": [2, "Buses and minibuses; cable cars to Kasprowy Wierch."],
+      "watch": [1, "Low."],
+      "views": "Kasprowy Wierch and Gubałówka.",
+      "wildlife": "Chamois and marmots in the Tatras; bears are present.",
+      "pack": ["Hiking boots", "Layers"],
+      "health": "Mountain weather changes fast.",
+      "rules": ["Tatra National Park entry tickets apply on trails."]
+    },
+    "zakynthos": {
+      "transit": [1, "A car, scooter or boat trip; few buses."],
+      "watch": [1, "Low."],
+      "views": "Navagio (Shipwreck) Beach from the cliff-top platform.",
+      "wildlife": "Loggerhead turtles nest on Laganas beaches.",
+      "pack": ["Reef-safe sunscreen"],
+      "rules": [
+        "Turtle-nesting beaches have night curfews and rules: don’t use umbrellas in marked areas."
+      ]
+    },
+    "zermatt": {
+      "transit": [4, "Car-free: walk, electric taxis and mountain railways."],
+      "watch": [1, "Very low."],
+      "views": "Gornergrat and the Matterhorn Glacier Paradise.",
+      "wildlife": "Marmots and ibex.",
+      "pack": ["Warm layers", "Sunglasses"],
+      "health": "Altitude at the top stations.",
+      "rules": ["Cars must be left in Täsch", "take the shuttle train."]
+    },
+    "zhangjiajie": {
+      "transit": [
+        2,
+        "Park shuttle buses inside the national park; taxis or tours between town and the park entrances."
+      ],
+      "watch": [1, "Low."],
+      "views": "The ‘Avatar’ pillars from Yuanjiajie and Tianzi Mountain; the glass bridge and Tianmen Mountain cable car.",
+      "wildlife": "Wild rhesus macaques along the trails: don’t feed them and keep bags closed.",
+      "pack": ["Good walking shoes", "Rain gear: mist and drizzle are common"],
+      "rules": ["Lots of steps", "the Bailong outdoor elevator saves the climb."]
+    },
+    "zurich": {
+      "transit": [5, "Trams, S-Bahn, buses and lake boats on one ticket."],
+      "watch": [1, "Low."],
+      "views": "Uetliberg over the city and lake; Lindenhof.",
+      "pack": ["Swimwear for summer river pools"]
     }
   }
 }
