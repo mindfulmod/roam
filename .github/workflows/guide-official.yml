@@ -1,0 +1,23 @@
+name: Guide official check
+
+# Prints the advisory level and emergency numbers from each country's Government of Canada travel
+# advice page beside the quick guide's own, for a person (or Claude) to compare.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/guide-official.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/guide-official.mjs

@@ -1788,7 +1788,7 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await page.waitForSelector('#qg-water.qg-flash');
   assert.match(page.url(), /tab=arrival/);
   const guide = page.locator('#city-guide');
-  for (const id of ['transit', 'watch', 'english', 'pay', 'tip', 'rules', 'views', 'pack'])
+  for (const id of ['advisory', 'transit', 'watch', 'english', 'pay', 'tip', 'rules', 'views', 'pack'])
     assert.equal(await guide.locator('#qg-' + id).count(), 1, id);
   // Views lists the city's own viewpoints, and each opens its place.
   await guide.locator('.qg-place').first().click();

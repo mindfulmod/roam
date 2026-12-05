@@ -188,6 +188,7 @@ for (const id of meta.cityOrder) {
         err(`guide ${where}: bad source ${JSON.stringify(x)}`),
     );
   const C_KEYS = [
+    'advisory',
     'english',
     'water',
     'pay',
@@ -210,6 +211,7 @@ for (const id of meta.cityOrder) {
       ['water', 3],
       ['pay', 3],
       ['watch', 3],
+      ['advisory', 4],
     ])
       if (g[x]) scale(`${k}.${x}`, g[x], m);
     if (g.drive && !['L', 'R'].includes(g.drive)) err(`guide ${k}: drive is L or R`);
