@@ -103,7 +103,7 @@ async function shareTrip() {
     }
   }
   showModal(
-    `<div class="modalcontent share-modal"><span class="eyebrow">SHARE YOUR TRIP</span><h2>${esc(title)}</h2><p class="muted">Anyone with the link sees your route, dates and places.</p><div class="share-line"><input id="share-url" readonly value="${esc(url)}" aria-label="Trip link"><button class="btn" data-action="share-copy">${icon('link')} Copy link</button></div><p class="filter-note">Notes, hotels and budget stay private.</p></div>`,
+    `<div class="modalcontent share-modal"><span class="eyebrow">Share your trip</span><h2>${esc(title)}</h2><p class="muted">Anyone with the link sees your route, dates and places.</p><div class="share-line"><input id="share-url" readonly value="${esc(url)}" aria-label="Trip link"><button class="btn" data-action="share-copy">${icon('link')} Copy link</button></div><p class="filter-note">Notes, hotels and budget stay private.</p></div>`,
     'Share trip',
   );
   $('#share-url')?.select();
@@ -158,7 +158,7 @@ async function renderShared(code) {
     st.people > 1 ? `${st.people} travellers` : '',
   ].filter(Boolean);
   $('#app').innerHTML =
-    `<div class="wrap shared-page"><section class="shared-hero">${photoTag(st.trip[0], '', false)}<div class="shared-hero-copy"><span class="eyebrow">A TRIP SHARED WITH YOU</span><h1>${esc(tripTitle(st.trip))}</h1><p>${meta.join(' · ')}</p><div class="actions"><button class="btn" data-action="shared-take">${icon('plus')} Make this my trip</button><a class="btn light" href="#/map">${icon('map')} Browse the map</a></div></div></section><div class="trip-layout"><section class="shared-stops">${stops}</section><aside>${sharedCost(st)}</aside></div>${footer()}</div>`;
+    `<div class="wrap shared-page"><section class="shared-hero">${photoTag(st.trip[0], '', false)}<div class="shared-hero-copy"><span class="eyebrow">A trip shared with you</span><h1>${esc(tripTitle(st.trip))}</h1><p>${meta.join(' · ')}</p><div class="actions"><button class="btn" data-action="shared-take">${icon('plus')} Make this my trip</button><a class="btn light" href="#/map">${icon('map')} Browse the map</a></div></div></section><div class="trip-layout"><section class="shared-stops">${stops}</section><aside>${sharedCost(st)}</aside></div>${footer()}</div>`;
 }
 // What the shared trip would cost the person viewing it, from their own home city.
 function sharedCost(st) {

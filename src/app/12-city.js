@@ -66,7 +66,7 @@ function stayPanel(c, compact = false) {
       : [];
   if (!s && compact)
     return `<button class="stay-prompt" data-action="edit-stay" data-id="${c.id}">${icon('pin')}<span><strong>Where are you staying?</strong><small>Add it to see what is close by</small></span>${icon('arrow')}</button>`;
-  return `<section class="stay-panel ${compact ? 'compact' : ''}"><div class="stay-heading">${icon('pin')}<div><h3>${s ? 'Start from ' + esc(s.label) : 'Where are you staying?'}</h3><p>${s ? esc(s.address || `${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}`) : 'Add a hotel, address or map pin to find nearby places and begin your local routes there.'}</p></div><button class="btn ${s ? 'light' : 'small'}" data-action="edit-stay" data-id="${c.id}">${s ? 'Change stay' : 'Add your stay'}</button></div>${s && !compact ? `<div class="nearby-preview"><span class="eyebrow">CLOSE TO YOUR DOOR · STRAIGHT-LINE DISTANCE</span><div class="nearby-options">${near.map((p) => `<button data-action="place" data-id="${p.id}"><span>${esc(p.name)}</span><strong>${distanceText(hav(s, p))}</strong></button>`).join('')}</div><button class="inline-link" data-action="nearby-first" data-id="${c.id}">Show nearby places first ${icon('arrow')}</button><span class="muted"> Actual travel time and accessible routes are checked in Maps.</span></div>` : ''}</section>`;
+  return `<section class="stay-panel ${compact ? 'compact' : ''}"><div class="stay-heading">${icon('pin')}<div><h3>${s ? 'Start from ' + esc(s.label) : 'Where are you staying?'}</h3><p>${s ? esc(s.address || `${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}`) : 'Add a hotel, address or map pin to find nearby places and begin your local routes there.'}</p></div><button class="btn ${s ? 'light' : 'small'}" data-action="edit-stay" data-id="${c.id}">${s ? 'Change stay' : 'Add your stay'}</button></div>${s && !compact ? `<div class="nearby-preview"><span class="eyebrow">Close to your door · straight-line distance</span><div class="nearby-options">${near.map((p) => `<button data-action="place" data-id="${p.id}"><span>${esc(p.name)}</span><strong>${distanceText(hav(s, p))}</strong></button>`).join('')}</div><button class="inline-link" data-action="nearby-first" data-id="${c.id}">Show nearby places first ${icon('arrow')}</button><span class="muted"> Actual travel time and accessible routes are checked in Maps.</span></div>` : ''}</section>`;
 }
 const SORT_LABELS = {
   popularity: 'Most popular',
@@ -215,7 +215,7 @@ function shoppingGuide(c) {
   );
   const chip = (action, k, label, on) =>
     `<button class="chip ${on ? 'active' : ''}" data-action="${action}" data-id="${k}" aria-pressed="${on}">${label}</button>`;
-  return `<section class="shopguide" aria-labelledby="shopguide-h"><div class="shopguide-head"><span class="eyebrow">WHERE TO SHOP</span><h3 id="shopguide-h">${icon('bag')} Shopping in ${esc(c.name)}</h3><p>${esc(g.note)}</p></div><div class="shopfilters"><div class="chips" role="group" aria-label="Price level">${chip('shop-tier', 'all', 'Every budget', shopTier === 'all')}${Object.entries(
+  return `<section class="shopguide" aria-labelledby="shopguide-h"><div class="shopguide-head"><span class="eyebrow">Where to shop</span><h3 id="shopguide-h">${icon('bag')} Shopping in ${esc(c.name)}</h3><p>${esc(g.note)}</p></div><div class="shopfilters"><div class="chips" role="group" aria-label="Price level">${chip('shop-tier', 'all', 'Every budget', shopTier === 'all')}${Object.entries(
     SHOP_TIERS,
   )
     .map(([k, [sym, t]]) => chip('shop-tier', k, `${sym} ${t}`, shopTier === k))

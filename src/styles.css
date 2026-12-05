@@ -160,8 +160,7 @@ small {
 .eyebrow {
   font-size: 13px;
   font-weight: 750;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .wrap {
   max-width: 1360px;
@@ -783,8 +782,7 @@ small {
 }
 .citytitle span {
   font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .citybody {
   padding: 18px 21px;
@@ -830,8 +828,7 @@ small {
 }
 .tripteaser .tag {
   font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 .tripteaser h3 {
@@ -937,8 +934,7 @@ small {
 .summarycell label {
   display: block;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--muted);
   margin-bottom: 5px;
 }
@@ -1015,8 +1011,7 @@ small {
 .placebody .area {
   font-size: 13px;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.01em;
 }
 .placebody h3 {
   margin: 7px 0 9px;
@@ -1167,8 +1162,7 @@ small {
 .field label {
   font-size: 13px;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
 }
 .field input,
 .field select,
@@ -1438,7 +1432,7 @@ small {
   border-radius: 20px;
   background: var(--teal2);
   color: var(--teal);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   vertical-align: 1px;
 }
@@ -1474,8 +1468,7 @@ small {
 .compact-head {
   margin: 14px 0 2px;
   font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 .compact-head:first-child {
@@ -1670,13 +1663,12 @@ small {
   margin: 18px 0 0;
   padding-bottom: 6px;
   font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
 .maplist-country small {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
   font-weight: 500;
@@ -1797,8 +1789,7 @@ small {
 .modalstats label {
   display: block;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 .modalstats strong {
@@ -1919,7 +1910,6 @@ small {
 .budgettable th {
   color: var(--muted);
   font-size: 13px;
-  text-transform: uppercase;
 }
 .checkrow {
   display: flex;
@@ -3955,7 +3945,7 @@ small {
 .rankwhy {
   margin: 2px 0 8px;
   color: var(--teal);
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -3998,7 +3988,7 @@ small.rankwhy {
 .signal-missing {
   display: block;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 13px;
 }
 
 /* Inspiration: browse by vibe */
@@ -5756,8 +5746,7 @@ button.fact b {
 .budget-label {
   font-size: 13px;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
 }
 .budget-group .chips {
   margin: 0;
@@ -9233,7 +9222,7 @@ html[data-slide='back']::view-transition-new(root) {
 .atlas-label.country {
   transform: translate(-50%, -50%);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -9252,7 +9241,7 @@ html[data-slide='back']::view-transition-new(root) {
   max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* Thumbnail strip under a swipeable photo (place sheet and city page), as in X and Instagram. */
@@ -9556,7 +9545,7 @@ img.photo {
   gap: 4px;
   flex: none;
   font-style: normal;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
   font-weight: 500;
@@ -9771,7 +9760,7 @@ img.photo {
     font-size: 14px;
   }
   .hq small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .browse-tools .sortpick select {
     padding: 6px 10px;
@@ -9855,7 +9844,7 @@ img.photo {
   font-size: 14px;
 }
 .city-prompts .cp small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 @media (max-width: 760px) {
@@ -9881,12 +9870,12 @@ img.photo {
     border-left: 1px solid var(--line);
   }
   .cityglance .g-tile label {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 4px;
   }
   .cityglance .g-tile small {
     margin-top: 2px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .cityglance .daydots {
     margin-bottom: 4px;
@@ -9910,14 +9899,14 @@ img.photo {
     gap: 10px;
   }
   .cityglance .yearstrip-head small {
-    font-size: 12px;
+    font-size: 13px;
     text-align: right;
   }
   .cityglance .ybars {
     height: 72px;
   }
   .cityglance .yearstrip-key {
-    font-size: 12px;
+    font-size: 13px;
     gap: 2px 9px;
   }
   .cityglance .yearstrip-key .icon {
@@ -10298,7 +10287,7 @@ details.unfit > p.muted {
 }
 .event-when {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .event-when b {
@@ -10518,4 +10507,42 @@ img.ph-filled.ph-pb {
 img.ph-filled {
   -webkit-mask-image: var(--ph-mask);
   mask-image: var(--ph-mask);
+}
+
+/* Easy reading: a trip day's route line sits at the same 13px floor as all other text. */
+.day-route {
+  font-size: 13px;
+}
+/* Easy reading: running text stays near 70 characters a line on wide screens, so the eye finds
+   the next line without hunting. */
+.soft-fold p,
+.about-sec p,
+.st-rip-key,
+.st-gap,
+.st-samplenote {
+  max-width: 70ch;
+}
+/* Light text on a dark screen glows for tired and astigmatic eyes; greyscale smoothing keeps
+   the strokes crisp instead of haloed. */
+:root[data-theme='dark'] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+/* Labels that used to shout in capitals now speak in sentence case, a touch bolder so they
+   still stand apart from the answer under them. */
+.field label,
+.budget-label,
+.summarycell label,
+.modalstats label,
+.compact-head,
+.budgettable th,
+.placebody .area,
+.tripteaser .tag {
+  font-weight: 600;
 }
