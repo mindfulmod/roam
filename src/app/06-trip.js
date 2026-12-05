@@ -372,7 +372,7 @@ function citySchedule(c) {
 
 function dayDirections(points, stay = null) {
   if (stay && points.length)
-    return `<div class="day-origin">${icon('pin')} Start at ${esc(stay.label)} · ${external(mapsDirections([stay, points[0]], 'transit'), 'Check first leg / transit ↗')}</div><div class="actions">${external(mapsDirections([stay, ...points].slice(0, 5), 'walking'), icon('route') + ' Walk from my stay', 'btn ghost small')}</div><small class="muted">Walking route preview from your accommodation. Check transit, entrances and actual journey times in Maps.</small>`;
+    return `<div class="day-origin">${icon('pin')} Start at ${esc(stay.label)} · ${external(mapsDirections([stay, points[0]], 'transit'), 'Check first leg / transit ↗')}</div><div class="actions">${external(mapsDirections([stay, ...points].slice(0, 5), 'walking'), icon('route') + ' Walk from my stay', 'btn ghost small')}</div><small class="muted">Check times in Maps.</small>`;
   if (!points.length) return '';
   if (points.length === 1) {
     const p = points[0];

@@ -32,6 +32,28 @@ function group() {
   const trip = fake.trip('Japan, the three of us', '2027-07-10', '2027-07-20', [alex, sam, noor]);
   return { fake, alex, trip };
 }
+// A planned Japan + Paris trip, for Ready to go (before it) and Today (during it).
+const TRIP = {
+  trip: ['tokyo', 'kyoto', 'osaka', 'paris'],
+  days: { tokyo: 3, kyoto: 2, osaka: 2, paris: 2 },
+  startDate: '2027-07-10',
+  saved: [
+    'tokyo-sensoji',
+    'tokyo-meiji',
+    'tokyo-shibuya',
+    'tokyo-gyoen',
+    'kyoto-fushimi',
+    'kyoto-kiyomizu',
+  ],
+  stays: {
+    tokyo: {
+      label: 'Hotel Gracery Shinjuku',
+      address: '1-19-1 Kabukicho, Shinjuku-ku, Tokyo 160-8466',
+      lat: 35.69,
+      lon: 139.7,
+    },
+  },
+};
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -68,6 +90,18 @@ const scenes = {
   'trips-in': signed('#/trip'),
   plan: signed('#/plan/TRIP'),
   'log-in': signed('#/log'),
+  drawn: plain('#/city/havana', { click: '[data-id="havana-hav-music"]' }),
+  drawnfood: plain('#/city/geneva?tab=food'),
+  sources: plain('#/city/kyoto?tab=sources'),
+  ranks: plain('#/city/kyoto', { click: '[data-action="ranking-method"]' }),
+  ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
+  today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
+  travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
+  stay: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    click: '[data-action="rd-stay"]',
+  }),
 };
 const { server, origin } = await serveDist();
 const browser = await chromium.launch();
@@ -81,7 +115,10 @@ for (const sz of sizeArg)
       const consoleErr = [];
       page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
       if (dark) await page.emulateMedia({ colorScheme: 'dark' });
-      const t0 = Date.now();
+      if (opts.clock) {
+        await page.clock.install({ time: new Date(opts.clock) });
+        await page.reload();
+      }
       await page.waitForTimeout(1400);
       if (opts.click) {
         await page.evaluate((s) => document.querySelector(s)?.click(), opts.click);

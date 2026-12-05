@@ -91,7 +91,11 @@ function galleryCarousel(id, firstSlide, label) {
           `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g, true, undefined, i > 0)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
       )
       .join('');
-  const expand = `<span class="gexpand" aria-hidden="true">${icon('expand')}</span>`;
+  // A drawing alone has nothing more to see full screen, so it carries no expand mark.
+  const expand =
+    !gal.length && firstSlide.includes('class="nophoto')
+      ? ''
+      : `<span class="gexpand" aria-hidden="true">${icon('expand')}</span>`;
   if (!gal.length) return `<div class="gtrack single">${slides}</div>${expand}`;
   return `<div class="gtrack" tabindex="0" aria-label="${esc(label)}" data-gtrack>${slides}</div><button class="gnav prev" data-action="gal-step" data-dir="-1" aria-label="Previous photo">${icon('left')}</button><button class="gnav next" data-action="gal-step" data-dir="1" aria-label="Next photo">${icon('arrow')}</button><span class="gcount" aria-live="polite">1 / ${gal.length + 1}</span>${expand}`;
 }

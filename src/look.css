@@ -848,7 +848,19 @@ div.qg-row {
   gap: 5px;
   white-space: nowrap;
 }
+/* A long fact (a best-time note on a trip day) wraps inside its chip instead of running off the
+   screen; short chips stay on one line. */
+.pm:only-child,
+.pm-bits .pm {
+  max-width: 100%;
+  min-width: 0;
+}
+.pm-bits .pm {
+  white-space: normal;
+  align-items: flex-start;
+}
 .pm .icon {
+  flex: none;
   width: 15px;
   height: 15px;
   opacity: 0.65;

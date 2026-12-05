@@ -1926,11 +1926,14 @@ small {
   gap: 10px;
   align-items: start;
   margin: 15px 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 .checkrow input {
   accent-color: var(--teal-fill);
-  margin-top: 5px;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
 }
 .scrollhint {
   font-size: 13px;
