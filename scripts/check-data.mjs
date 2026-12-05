@@ -25,6 +25,21 @@ const errors = [],
 const err = (m) => errors.push(m),
   warn = (m) => warnings.push(m);
 
+// Weekly rates (data/fx.json): each one positive, known, and within 2x of the fixed rate, so a
+// bad feed can't slip through; an old date is a warning (the refresh workflow has stopped).
+const fx = await readJson('data/fx.json');
+if (fx.asOf) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fx.asOf)) err(`fx.json: bad asOf ${fx.asOf}`);
+  else if (Date.now() - Date.parse(fx.asOf) > 30 * 864e5)
+    warn(`fx.json: rates are from ${fx.asOf}; is the Refresh exchange rates workflow running?`);
+  for (const [k, v] of Object.entries(fx.rates || {})) {
+    if (!costs.fx[k]) err(`fx.json: ${k} is not a currency in costs.json`);
+    else if (!(v > 0) || v / costs.fx[k] > 2 || costs.fx[k] / v > 2)
+      err(`fx.json: ${k} ${v} is far from the fixed ${costs.fx[k]}`);
+    if (!fx.from?.[k]) err(`fx.json: ${k} has no source`);
+  }
+}
+
 const onDisk = (await readdir(path.join(root, 'data/cities'))).map((f) => f.replace('.json', ''));
 for (const id of onDisk)
   if (!meta.cityOrder.includes(id)) err(`${id}: file exists but is not in meta.cityOrder`);

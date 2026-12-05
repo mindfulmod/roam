@@ -197,6 +197,14 @@ if (!single) {
   }
 }
 
+// Weekly exchange rates (data/fx.json, scripts/refresh-fx.mjs) laid over the fixed ones in costs.json.
+// fxAsOf dates the fresh rates; fxFrom says where each came from, so the app can tell a currency
+// still on its fixed November rate apart.
+function withFx(costs, fx) {
+  if (!fx?.asOf || !fx.rates) return costs;
+  return { ...costs, fx: { ...costs.fx, ...fx.rates }, fxAsOf: fx.asOf, fxFrom: fx.from || {} };
+}
+
 const parts = {
   cities,
   photos,
@@ -204,7 +212,7 @@ const parts = {
   gallery,
   popularity: await readJson('data/popularity.json'),
   countryArrivals: await readJson('data/country-arrivals.json'),
-  costs: await readJson('data/costs.json'),
+  costs: withFx(await readJson('data/costs.json'), await readJson('data/fx.json')),
   world: await readJson('data/world.geojson'),
   stories: await readJson('data/stories.json'),
   social: await readJson('data/social.json'),

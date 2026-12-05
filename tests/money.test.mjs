@@ -27,6 +27,22 @@ test('city Money card: a day in yen and in dollars, tipping, price check', async
   assert.equal((await page.$$('.mn-check li')).length, 3);
   assert.match(await page.textContent('.mn-check li'), /¥[\d,]+\s*≈ CA\$\d+/);
   assert.match(card, /tax-free/i, 'Japan’s own money note is there');
+  // How fresh the rate is, in small print, and who it comes from.
+  assert.match(
+    await page.textContent('.mn-asof'),
+    /^Rates? (as of \d{1,2} [A-Z][a-z]{2} \d{4}|from [A-Z][a-z]+ \d{4})$/,
+  );
+  assert.match(card, /Bank of Canada/);
+  const fresh = await page.evaluate(() => {
+    Object.assign(COSTS, { fxAsOf: '2026-12-04', fxFrom: { JPY: 'boc', CAD: 'boc' } });
+    return [fxAsOf('JPY', 'CAD'), fxAsOf('VND', 'CAD')];
+  });
+  assert.equal(fresh[0], 'Rates as of 4 Dec 2026');
+  assert.match(
+    fresh[1],
+    /^Rate from [A-Z][a-z]+ 2026$/,
+    'a currency with no fresh rate says its older month',
+  );
   // The old allowance card is gone; the glance tile carries your own money.
   assert.equal(await page.$('.allowance'), null);
   assert.deepEqual(page.errors, []);
