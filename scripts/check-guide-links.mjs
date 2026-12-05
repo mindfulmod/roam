@@ -20,6 +20,8 @@ async function check(url) {
         signal: AbortSignal.timeout(20000),
       });
       if (r.status === 404 || r.status === 410) return bad.push(`${r.status} ${url}`);
+      // The IEC site turns away scripts; the page itself is fine in a browser.
+      if (r.status === 403 && url.startsWith('https://www.iec.ch/')) return;
       if (r.ok) {
         // travel.gc.ca answers 200 with its search page for unknown countries.
         if (url.includes('travel.gc.ca') && !r.url.includes('/destinations/'))
