@@ -259,15 +259,47 @@ function stDayHtml(day, max) {
   return html;
 }
 
-// A passport stamp for a city. Long names are squeezed to stay inside the rings: the city's to
-// the inner ring's width, the country's round the top arc (about 119 units long).
+// A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: a
+// round one with the country round the top, a framed postal one, an octagon, or a round one with
+// a perforated rim, in one of three inks. Pressed with uneven ink (#st-ink in index.html).
+// Long names are squeezed to fit: the city's to the inner width, the country's round the arc.
+const stHash = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 14);
 function stStamp(c, date, i) {
-  const tilt = [-7, 5, -3, 8][i % 4],
-    rim = `★ ${c.country.toUpperCase()} ★`,
-    rimSize = Math.min(13, Math.floor((119 / (rim.length * 0.74)) * 10) / 10),
+  const h = stHash(c.country),
+    shape = h % 4,
+    // Charcoal ink is the rarer one.
+    ink = ['', 'alt', '', 'alt', 'dark'][(h >> 3) % 5],
+    tilt = [-7, 5, -3, 8][i % 4],
+    country = c.country.toUpperCase(),
     city = c.name.toUpperCase(),
-    squeeze = city.length > 7 ? ' textLength="84" lengthAdjust="spacingAndGlyphs"' : '';
-  return `<svg class="st-stamp ${i % 2 ? 'alt' : ''}" viewBox="0 0 120 120" style="--tilt:${tilt}deg" role="img" aria-label="${esc(c.name)} stamp, ${esc(date)}"><circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M22 60a38 38 0 0 1 76 0" fill="none" stroke="none" /><text class="rim"${rimSize < 13 ? ` style="font-size:${rimSize}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text><text x="60" y="68" text-anchor="middle" class="city${city.length > 11 ? ' long' : ''}"${squeeze}>${esc(city)}</text><text x="60" y="86" text-anchor="middle" class="date">${esc(date.toUpperCase())}</text></svg>`;
+    long = city.length > 11 ? ' long' : '',
+    squeeze = (w) => (city.length > 7 ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''),
+    fit = (t, w, max) => Math.min(max, Math.floor((w / (t.length * 0.74)) * 10) / 10),
+    cityText = (y, w) =>
+      `<text x="60" y="${y}" text-anchor="middle" class="city${long}"${squeeze(w)}>${esc(city)}</text>`,
+    dateText = (y) =>
+      `<text x="60" y="${y}" text-anchor="middle" class="date">${esc(date.toUpperCase())}</text>`;
+  let body;
+  if (shape === 1) {
+    // Framed, like a postmark on a card: straight country line, city, date, a dashed inner frame.
+    const size = fit(country, 84, 10);
+    body = `<rect x="5" y="22" width="110" height="76" rx="6" /><rect x="12" y="29" width="96" height="62" rx="2" class="thin dash" /><text x="60" y="47" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M30 53h60" class="thin" />${cityText(72, 84)}${dateText(85)}`;
+  } else if (shape === 2) {
+    // An octagon, country across the top over a rule.
+    const oct = (r) =>
+      Array.from({ length: 8 }, (_, k) => {
+        const a = ((k * 45 + 22.5) * Math.PI) / 180;
+        return `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+    const size = fit(country, 66, 11);
+    body = `<polygon points="${oct(56)}" /><polygon points="${oct(48)}" class="thin" /><text x="60" y="44" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M34 51h52" class="thin" />${cityText(68, 80)}${dateText(84)}`;
+  } else {
+    // Round, the country round the top arc; shape 3 has a perforated outer rim.
+    const rim = shape === 3 ? country : `★ ${country} ★`,
+      size = fit(rim, 119, 13);
+    body = `<circle cx="60" cy="60" r="54"${shape === 3 ? ' class="perf"' : ''} /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M22 60a38 38 0 0 1 76 0" fill="none" stroke="none" /><text class="rim"${size < 13 ? ` style="font-size:${size}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${cityText(68, 84)}${dateText(86)}`;
+  }
+  return `<svg class="st-stamp ${ink}" viewBox="0 0 120 120" style="--tilt:${tilt}deg" role="img" aria-label="${esc(c.name)} stamp, ${esc(date)}"><g class="ink">${body}</g></svg>`;
 }
 
 // The journey in one line: each city in order with its days. Sits on the cover photo. A trip
