@@ -4865,6 +4865,21 @@ small.rankwhy {
   .placeimage {
     height: 200px;
   }
+}
+/* Small phones (360-400px): the five city tabs share the width, so "Sources" is never cut off
+   and nothing needs a sideways scroll. */
+@media (max-width: 400px) {
+  .citytabs {
+    padding: 0 10px;
+  }
+  .citytabs button {
+    flex: 1 1 auto;
+    padding: 14px 6px;
+  }
+  .citytabs {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
   .placeimage .iconbtn,
   .iconbtn {
     min-width: 40px;
@@ -7900,6 +7915,13 @@ a.srcchip:hover {
   .modal.peek {
     max-height: 64dvh;
   }
+}
+/* Short phones (an iPhone SE or a 360x740 Android): at 64% the place's name sat under the
+   sticky Save bar, so the half-open sheet only showed a photo. A little more height shows it. */
+@media (max-width: 760px) and (max-height: 800px) {
+  .modal.peek {
+    max-height: 76dvh;
+  }
   .g-tile {
     flex-basis: 130px;
   }
@@ -8673,7 +8695,8 @@ a.srcchip:hover {
 }
 .ybar.s-L i,
 .yearstrip-key i.s-L {
-  background: var(--k-d4d0cb-s);
+  /* Quiet months: a soft ink tint, so the bars still show on the dark theme's charcoal. */
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
 }
 .ybar.s-S i,
 .yearstrip-key i.s-S {
@@ -10039,13 +10062,35 @@ details.unfit > p.muted {
   .savedpage .placegrid .photo-count,
   .savedpage .placegrid .photo-context,
   .savedpage .placegrid .place-rankpill,
-  .savedpage .placegrid .placebody > p,
+  .savedpage .placegrid .placecard .placebody > p:not(.must-order),
   .savedpage .placegrid .dietlabels,
   .savedpage .placegrid .michelin-line {
     display: none;
   }
-  .savedpage .placegrid .placebody {
+  /* A row, not a ticket: no tear line or bites, which would sit on the place's name. */
+  .savedpage .placegrid .placecard .placebody {
     padding: 0;
+    background-image: none;
+  }
+  .savedpage .placegrid .placecard .placebody::before,
+  .savedpage .placegrid .placecard .placebody::after {
+    display: none;
+  }
+  /* The heart sits at the row's right end. Whole photos make the thumbnail a positioned box
+     (for the blurred fill), so the heart is placed from it: the row is a size container, and
+     100cqw is the row's width less its padding, the heart and a 12px margin. */
+  .savedpage .placegrid .placecard {
+    container-type: inline-size;
+  }
+  .savedpage .placegrid .placeimage .iconbtn {
+    left: calc(100cqw) !important;
+    right: auto !important;
+  }
+  .savedpage .placegrid .placecard .placeimage {
+    overflow: visible;
+  }
+  .savedpage .placegrid .placeimage .ph-fill {
+    border-radius: 12px;
   }
   .savedpage .placegrid .placebody h3 {
     margin: 0 0 4px;

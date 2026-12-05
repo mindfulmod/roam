@@ -126,8 +126,11 @@ document.addEventListener(
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
     // Any other photo that fails keeps its frame and tone but drops the browser's broken-image
-    // icon (seen in search results and saved lists when a Commons photo is unreachable).
-    if (!img.dataset.drop) {
+    // icon (seen in search results and saved lists when a Commons photo is unreachable). A
+    // gallery photo used outside a gallery (story ripples, feed pairs) has nothing to drop out
+    // of, so it is treated the same way.
+    const loose = img.dataset.drop === 'gallery' && !img.closest('[data-gslide],.cityphoto,.gtile');
+    if (!img.dataset.drop || loose) {
       if (
         img.classList.contains('photo') &&
         !img.classList.contains('vw-img') &&
