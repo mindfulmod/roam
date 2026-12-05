@@ -101,6 +101,15 @@ function worldOutline(opts) {
 }
 const PHOTO = DATA.photos,
   CHECKED = '4 November 2026';
+// A Commons photo kept as "hash/file" (see scripts/build.mjs) at one of Wikimedia's standard widths.
+const commonsThumb = (cm, w) =>
+  `https://upload.wikimedia.org/wikipedia/commons/thumb/${cm[0]}/${cm}/${w}px-${cm.slice(cm.indexOf('/') + 1)}`;
+for (const [id, p] of Object.entries(PHOTO)) {
+  if (p.cm) p.data = commonsThumb(p.cm, 960);
+  if (!p.alt && P[id]) p.alt = `${P[id].name}, ${P[id].cityName}`;
+}
+// The small version for a thumbnail strip.
+const photoThumb = (id) => (PHOTO[id]?.cm ? commonsThumb(PHOTO[id].cm, 250) : PHOTO[id]?.data);
 const validCity = (id) => typeof id === 'string' && Object.hasOwn(C, id),
   validPlace = (id) => typeof id === 'string' && Object.hasOwn(P, id);
 function validDate(value) {
@@ -123,6 +132,9 @@ const localName = (x, cls = '') =>
   x?.local
     ? `<p class="local-name ${cls}"${x.local.lang ? ` lang="${esc(x.local.lang)}"` : ''}>${esc(x.local.name)}</p>`
     : '';
+// The app's own line icons. Explore is a road running to the horizon, Map a folded map with a
+// dotted route, Feed two friends side by side, Trip a two-lane road (the logo's road), and the
+// ripple rings spreading from where a stone dropped.
 const paths = {
   chat: 'M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
   search: 'm21 21-4.5-4.5M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15',
@@ -131,15 +143,14 @@ const paths = {
     'M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
   left: 'M19 12H5m5-5-5 5 5 5',
   pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
-  map: 'm3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16',
+  map: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM6.5 15.5h.01M9.5 13.3h.01M12.5 14.6h.01M15.5 12.4h.01',
   heart:
     'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',
   plus: 'M12 5v14M5 12h14',
   check: 'm5 12 4 4L19 6',
   clock: 'M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
-  route:
-    'M5 3v12a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9M8 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
-  compass: 'm16 8-2 6-6 2 2-6Zm6 4a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  route: 'M4 21c0-5 5-6 7.5-8.5S14 7 11 3M10 21c0-5 5-6 7.5-8.5S20 7 17 3',
+  compass: 'M3 21 10 11M21 21 14 11M2 11h20M12 21v-2M12 15.5V14M8 7.5a4 4 0 0 1 8 0',
   book: 'M4 3h6a3 3 0 0 1 3 3v15a4 4 0 0 0-4-3H3V3Zm9 3a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 3',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   upload: 'M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5',
@@ -176,9 +187,9 @@ const paths = {
     'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',
   pencil: 'M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4',
   ripple:
-    'M12 12h.01M15.5 8.5a5 5 0 0 1 0 7M8.5 15.5a5 5 0 0 1 0-7M18.4 5.6a9 9 0 0 1 0 12.8M5.6 18.4a9 9 0 0 1 0-12.8',
+    'M10.6 14a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0M13.5 14a4.5 4.5 0 1 1-4.5-4.5M18 14a9 9 0 1 1-9-9',
   friends:
-    'M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20M9 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M22 20v-1.5a4 4 0 0 0-3-3.9M15.5 3.7a3.5 3.5 0 0 1 0 6.6',
+    'M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0',
   link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1m2 5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
 };
 // The offline world outline, painted in the current theme's land and border colours.
@@ -317,10 +328,23 @@ function priceLabel(p) {
       : 'Free to explore';
   return range(p.price, p.currency);
 }
-function photoTag(id, cls = '', lazy = true) {
+// Commons photos come in three widths, so the browser can pick one that fits the spot: a small
+// card on a phone no longer pulls the 960px file. Lazy photos let the browser measure the spot
+// itself ("auto"); others, and browsers without "auto", go by the guess after it. `small` marks
+// narrow cards (Top 5, home picks, feed pairs).
+function photoSrc(p, lazy, small) {
+  if (!p.cm) return `src="${p.data}"`;
+  // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
+  // for a card a third of the screen wide.
+  const sizes = small
+    ? '(max-width: 760px) 40vw, 240px'
+    : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
+  return `src="${p.data}" srcset="${commonsThumb(p.cm, 330)} 330w, ${commonsThumb(p.cm, 500)} 500w, ${p.data} 960w" sizes="${sizes}"`;
+}
+function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)
-    return `<img src="${p.data}" alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
+    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
   // Newer listings may not have a vetted photo yet: show an honest placeholder, never a borrowed image.
   const x = P[id];
   if (!x) return '';

@@ -109,6 +109,32 @@ test('save a place, see it in Saved, add its city to the trip, and it survives a
   await page.context().close();
 });
 
+test('"Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop', async () => {
+  const page = await openApp(browser, origin, { state: { trip: ['kyoto'] }, hash: '#/trip' });
+  await page.locator('.routecard [data-action="trip-pick"]').click();
+  await page.waitForSelector('.qp-list .qp-row');
+  assert.equal(await page.evaluate(() => location.hash), '#/trip', 'the trip page was left');
+  assert.ok((await page.locator('.qp-row').count()) >= 5, 'the list is nearly empty');
+  assert.ok(await page.locator('.qp-row').first().locator('img, .nophoto').count());
+  await page.locator('.qp-row').first().locator('[data-action="save"]').click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roam-atlas-v1')).saved);
+  assert.equal(saved.length, 1);
+  assert.match(await page.locator('#qp-chips').innerText(), /Saved\s*1/);
+  // A row opens the place, which leads back to the list.
+  await page.locator('.qp-row').nth(1).locator('.qp-open').click();
+  await page.waitForSelector('.modal [data-place] ~ .placesheet .qp-back, .modal .qp-back');
+  await page.locator('.qp-back').click();
+  await page.waitForSelector('.qp-list');
+  // Food and search narrow the list.
+  await page.locator('[data-action="qp-filter"][data-id="eat"]').click();
+  await page.fill('#qp-search', 'zzzz-nothing');
+  assert.match(await page.locator('#qp-results').innerText(), /Nothing in Kyoto matches/);
+  await page.locator('[data-action="close-modal"]').click();
+  assert.equal(await page.locator('.routecard .rc-place:not(.add)').count(), 1);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 // Strings that would run code or add elements if any screen pasted them in unescaped.
 const HOSTILE = [
   `"><img src=x onerror="window.__ran=1"><b data-injected>`,
@@ -1655,4 +1681,47 @@ test('festivals and summer tips: listed on Practical, named on Sights for the tr
   assert.equal(await page.locator('.season-events').count(), 0);
   assert.deepEqual(page.errors, []);
   await page.close();
+});
+
+test('photos show whole: a tall photo in a wide frame is not cropped and sits on a blurred copy of itself', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  const tall = await import('node:fs/promises').then((f) =>
+    f.readFile(path.join(root, 'tests/fixtures/tall.jpg')),
+  );
+  await page
+    .context()
+    .route(/upload\.wikimedia\.org/, (r) =>
+      r.fulfill({ status: 200, contentType: 'image/jpeg', body: tall }),
+    );
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll('img.ph-filled').length > 2, null, {
+    timeout: 15000,
+  });
+  // Photos that arrive together are measured a frame later, so give the last few that frame.
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 300))));
+  const r = await page.evaluate(() =>
+    [...document.querySelectorAll('img.photo')]
+      .filter(
+        (i) => i.complete && i.naturalWidth > 2 && i.clientWidth > 30 && !i.closest('.home-hero'),
+      )
+      .map((i) => {
+        const cover = getComputedStyle(i).objectFit === 'cover';
+        const loss =
+          1 -
+          Math.min(
+            i.naturalWidth / i.naturalHeight / (i.clientWidth / i.clientHeight),
+            i.clientWidth / i.clientHeight / (i.naturalWidth / i.naturalHeight),
+          );
+        return { cover, loss, fill: Boolean(i.parentElement.querySelector(':scope > .ph-fill')) };
+      }),
+  );
+  assert.ok(r.length > 3, 'photos loaded');
+  assert.deepEqual(
+    r.filter((x) => x.cover && x.loss > 0.08),
+    [],
+    'no photo loses more than a sliver',
+  );
+  assert.ok(r.filter((x) => x.fill).length > 2, 'contained photos have the blurred fill');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });

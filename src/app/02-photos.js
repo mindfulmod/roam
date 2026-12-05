@@ -37,8 +37,11 @@ function galleryUrl(g, w = 960) {
   const n = commonsName(g.f);
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${g.hh[0]}/${g.hh}/${n}/${w}px-${n}`;
 }
-function galleryImg(g, lazy = true, sizes = '(max-width: 700px) 100vw, 760px') {
-  return `<img class="photo" src="${esc(galleryUrl(g, 960))}" srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery">`;
+// `later`: a slide further along a swipeable gallery. Browsers fetch every lazy photo in a
+// sideways strip at once, so these wait (data-src) until the swipe gets near (galleryWake).
+function galleryImg(g, lazy = true, sizes = '(max-width: 700px) 100vw, 760px', later = false) {
+  const p = later ? 'data-' : '';
+  return `<img class="photo" ${p}src="${esc(galleryUrl(g, 960))}" ${p}srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery">`;
 }
 function galleryCredit(g) {
   const page = 'https://commons.wikimedia.org/wiki/File:' + commonsName(g.f);
@@ -85,7 +88,7 @@ function galleryCarousel(id, firstSlide, label) {
     gal
       .map(
         (g, i) =>
-          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g, true, undefined, i > 0)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
       )
       .join('');
   const expand = `<span class="gexpand" aria-hidden="true">${icon('expand')}</span>`;
@@ -100,6 +103,7 @@ function galleryGo(scope, i) {
   if (!t) return;
   const slides = t.querySelectorAll('[data-gslide]');
   i = Math.max(0, Math.min(slides.length - 1, i));
+  galleryWake(t, i);
   t.scrollTo({ left: slides[i].offsetLeft, behavior: smoothly() });
 }
 // Thumbnails keep the number of the photo they show, so a photo that fails to load can drop
@@ -140,6 +144,76 @@ document.addEventListener(
   },
   true,
 );
+// Whole photos (AM, Dec 2026): a photo whose shape differs from its frame by more than a sliver
+// is shown whole (object-fit: contain) instead of cropped, and the space around it is filled with
+// a soft, blurred copy of the same picture so cards and rows keep their tidy shapes. The copy
+// reuses the file the browser already has, so it costs no download. Photos that nearly match
+// their frame stay edge to edge, since cropping a few percent hides nothing.
+const PH_FIT_SKIP = '.home-hero,.hq,.st-tap-bg,.vw-slide,.vw-thumb,.map-dot,[data-crop]';
+const PH_FIT_LOSS = 0.08;
+const PH_FIT_IMGS = 'img.photo, img.art, img.tl-photo, .gthumb img, .ranking-thumb img';
+function photoFit(img) {
+  if (img.dataset.dead || img.closest(PH_FIT_SKIP)) return;
+  const w = img.clientWidth,
+    h = img.clientHeight,
+    nw = img.naturalWidth,
+    nh = img.naturalHeight;
+  // A frame that is not drawn yet (a folded sheet, a slide not woken) is checked when it shows.
+  if (!w || !h || nw < 3 || nh < 3) return;
+  const nr = nw / nh,
+    br = w / h,
+    fit = 1 - Math.min(nr / br, br / nr) > PH_FIT_LOSS;
+  img.classList.toggle('ph-fit', fit);
+  img.classList.remove('ph-filled');
+  const box = img.parentElement,
+    old = box?.querySelector(':scope > .ph-fill');
+  if (!fit) return old?.remove();
+  if (!box || box.matches('[data-gtrack], .tl-strip')) return;
+  // The blurred copy only goes behind photos that fill their frame; others get the plain tone.
+  const r = box.getBoundingClientRect(),
+    ir = img.getBoundingClientRect();
+  if (Math.abs(r.width - ir.width) > 2 || Math.abs(r.height - ir.height) > 2) return;
+  const src = img.currentSrc || img.src;
+  if (!src || src.startsWith('data:image/gif')) return;
+  const f = old || document.createElement('i');
+  f.className = 'ph-fill';
+  f.setAttribute('aria-hidden', 'true');
+  if (!old) f.append(document.createElement('i'));
+  f.firstChild.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+  if (img.style.backgroundColor) f.style.backgroundColor = img.style.backgroundColor;
+  const cs = getComputedStyle(box);
+  if (cs.position === 'static') box.style.position = 'relative';
+  // Frames that do not round their own corners take the photo's.
+  if (!parseFloat(cs.borderRadius)) f.style.borderRadius = getComputedStyle(img).borderRadius;
+  if (!old) box.prepend(f);
+  img.classList.add('ph-filled');
+}
+const phFitQueue = new Set();
+function photoFitQueued() {
+  const list = [...phFitQueue].filter((i) => i.isConnected);
+  phFitQueue.clear();
+  list.forEach(photoFit);
+}
+document.addEventListener(
+  'load',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.matches(PH_FIT_IMGS)) return;
+    // Photos that arrive together are measured together, in one layout pass per frame.
+    if (!phFitQueue.size) requestAnimationFrame(photoFitQueued);
+    phFitQueue.add(img);
+  },
+  true,
+);
+// A turned phone or resized window changes frame shapes, so photos are checked again.
+let phFitTimer = 0;
+addEventListener('resize', () => {
+  clearTimeout(phFitTimer);
+  phFitTimer = setTimeout(
+    () => document.querySelectorAll(PH_FIT_IMGS).forEach((i) => i.complete && photoFit(i)),
+    200,
+  );
+});
 function galleryDrop(img) {
   const slide = img.closest('[data-gslide],.cityphoto,.gtile'),
     scope = img.closest('[data-gscope]');
@@ -152,10 +226,14 @@ function galleryDrop(img) {
   if (k != null) scope.querySelector(`.gthumb[data-i="${k}"]`)?.remove();
   if (n < 2) {
     scope.querySelectorAll('.gnav,.gcount,.gthumbs').forEach((x) => x.remove());
+    const t = scope.querySelector('[data-gtrack]');
+    if (t) galleryWake(t, 0);
     return;
   }
   const t = scope.querySelector('[data-gtrack]'),
     c = scope.querySelector('.gcount');
+  // The slides that moved up into view start loading (and drop out in turn if they fail too).
+  if (t) galleryWake(t, galleryIndex(t));
   if (c && t) c.textContent = `${galleryIndex(t) + 1} / ${n}`;
   scope
     .querySelectorAll('.gthumb')
@@ -163,6 +241,17 @@ function galleryDrop(img) {
 }
 function galleryIndex(t) {
   return Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+}
+// Starts loading the slides next to the one in view (see galleryImg's `later`).
+function galleryWake(t, i) {
+  const slides = t.querySelectorAll('[data-gslide]');
+  for (let j = Math.max(0, i - 1); j <= i + 2 && j < slides.length; j++)
+    for (const img of slides[j].querySelectorAll('img[data-src]')) {
+      img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+      img.removeAttribute('data-srcset');
+    }
 }
 document.addEventListener(
   'scroll',
@@ -172,6 +261,7 @@ document.addEventListener(
     const scope = galleryScope(t),
       i = galleryIndex(t),
       n = t.querySelectorAll('[data-gslide]').length;
+    galleryWake(t, i);
     const c = scope.querySelector('.gcount'),
       k = t.querySelectorAll('[data-gslide]')[i]?.dataset.k;
     if (c) c.textContent = `${i + 1} / ${n}`;
@@ -207,7 +297,7 @@ function cityPhotos(c) {
   const slides = gal
     .map(
       (g, i) =>
-        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}>${galleryImg(g, i > 0, '(max-width: 700px) 100vw, 900px')}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}>${galleryImg(g, true, '(max-width: 700px) 100vw, 900px', i > 1)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
     )
     .join('');
   const nav =

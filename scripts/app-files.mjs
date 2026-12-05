@@ -25,6 +25,7 @@ export const FEATURE_FILES = [
   'src/trips.js',
   'src/edit.js',
   'src/choose.js',
+  'src/motion.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))

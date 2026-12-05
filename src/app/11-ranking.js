@@ -96,15 +96,15 @@ function typeChips(p) {
 function artTag(id, cls = '', lazy = true) {
   const a = ART[id];
   return a
-    ? `<img src="${esc(a.data)}" alt="${esc(a.alt)}" ${cls ? `class="${esc(cls)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async">`
+    ? `<img src="${esc(a.data)}" alt="${esc(a.alt)}" class="art${cls ? ' ' + esc(cls) : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`
     : '';
 }
 // An illustration only leads when there is no real photograph of the place itself.
 function leadsWithArt(id) {
   return Boolean(ART[id]) && !(PHOTO[id] && !PHOTO[id].context);
 }
-function visualTag(id, cls = '', lazy = true) {
-  return leadsWithArt(id) ? artTag(id, cls, lazy) : photoTag(id, cls, lazy);
+function visualTag(id, cls = '', lazy = true, small = false) {
+  return leadsWithArt(id) ? artTag(id, cls, lazy) : photoTag(id, cls, lazy, small);
 }
 function artCaption(id) {
   return P[id]?.kind === 'eat'

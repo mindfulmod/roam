@@ -22,6 +22,25 @@ const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
   if (photos[id]) photos[id].tone = tone;
+// Commons thumbnails are stored as their hash folder and file name ("65/Torre.jpg"); the app
+// builds the full address at whatever width a spot needs (see commonsThumb in 01-core.js).
+// The long addresses with tracking tags were a fifth of the main data file.
+for (const p of Object.values(photos)) {
+  if (!/^https:/.test(p.data || '')) continue;
+  const u = p.data.replace(/\?utm_[^#]*$/, '');
+  const m = u.match(
+    /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/([0-9a-f])\/(\1[0-9a-f])\/([^/]+)\/960px-\3$/,
+  );
+  if (m) {
+    p.cm = m[2] + '/' + m[3];
+    delete p.data;
+  } else p.data = u;
+}
+for (const p of Object.values(photos)) if (p.context === false) delete p.context;
+// Alt text that only says "Place, City" is rebuilt by the app from the place itself.
+for (const c of cities)
+  for (const it of c.items)
+    if (photos[it.id]?.alt === `${it.name}, ${c.name}`) delete photos[it.id].alt;
 const art = await readJson('data/art.json');
 // Extra Wikimedia Commons photos per place; hotlinked, so never inlined (see scripts/gallery/).
 const gallery = await readJson('data/gallery.json');
@@ -40,7 +59,8 @@ async function inline(file) {
 if (single) {
   // Newer place photos are hotlinked from Wikimedia Commons and stay as links.
   for (const set of [photos, art])
-    for (const v of Object.values(set)) if (!/^https?:/.test(v.data)) v.data = await inline(v.data);
+    for (const v of Object.values(set))
+      if (v.data && !/^https?:/.test(v.data)) v.data = await inline(v.data);
 }
 
 // Hosted build: each city's long text (practical notes, per-place reasons, sources, extra photos)
@@ -200,6 +220,8 @@ const css =
   (await read('src/trips.css')) +
   '\n' +
   (await read('src/plan.css')) +
+  '\n' +
+  (await read('src/motion.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
