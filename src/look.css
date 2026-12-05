@@ -557,16 +557,47 @@ hr {
   color: var(--muted);
 }
 .qg-row {
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  gap: 12px;
-  padding: 12px 0;
   border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 8px;
   scroll-margin-top: 90px;
 }
 .qg-gh + .qg-row {
   border-top: 0;
+}
+/* Each row is one line of answer: icon, title, meter, verdict. The detail opens on tap. */
+.qg-row > summary,
+div.qg-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+}
+div.qg-row {
+  grid-template-columns: 38px 1fr;
+}
+.qg-row > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.qg-row > summary::-webkit-details-marker {
+  display: none;
+}
+.qg-row > summary > .icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.qg-row[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.qg-row > summary:hover h4 {
+  color: var(--teal);
+}
+.qg-more {
+  padding: 0 0 14px 50px;
 }
 .qg-ico {
   display: grid;
@@ -580,6 +611,10 @@ hr {
   width: 21px;
   height: 21px;
 }
+.qg-main {
+  display: block;
+  min-width: 0;
+}
 .qg-top {
   display: flex;
   flex-wrap: wrap;
@@ -589,20 +624,21 @@ hr {
 }
 .qg-top h4 {
   margin: 0;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 .qg-verdict {
   display: block;
   margin-top: 2px;
-  font-size: 14.5px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--teal);
 }
-.qg-main p {
-  margin: 4px 0 0;
+.qg-more p {
+  margin: 0 0 6px;
   color: var(--ink);
   opacity: 0.86;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
 }
 /* A scale is a short stretch of road: filled segments carry both lanes. */
 .qg-meter {
@@ -716,4 +752,87 @@ hr {
     animation: none;
     outline: 2px solid var(--teal-fill);
   }
+}
+
+/* ---- Calm reading (Dec 2026): answers first, detail one tap away. ---- */
+.event-fold > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.event-fold > summary::-webkit-details-marker,
+.soft-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.event-fold > summary .event-when {
+  grid-column: 1;
+}
+.event-fold > summary strong,
+.event-fold > summary .event-local {
+  grid-column: 1;
+}
+.event-fold > summary > .icon {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.event-fold[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.event-fold p {
+  margin: 6px 0 4px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.soft-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--teal);
+}
+.soft-fold[open] > summary {
+  display: none;
+}
+.soft-fold p {
+  margin-top: 6px;
+}
+.infocard p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+.allowance .allow-sum {
+  margin: 4px 0 6px;
+  color: var(--ink);
+}
+.allowance .allow-sum strong {
+  font-size: 22px;
+}
+.allowance .allow-sum span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.allowance .allow-what {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.allowance .allow-what .icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.75;
+}
+.allowance .allow-what span {
+  margin-left: 4px;
 }

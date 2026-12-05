@@ -123,11 +123,9 @@ function cityEvents(c) {
   return `<section class="infocard wide events-card" id="city-events"><h3>${icon('sun')}Festivals and seasons</h3><ul class="event-list">${list
     .map(
       (e) =>
-        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><span class="event-when">${esc(e.when)}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}<p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></li>`,
+        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><details class="event-fold"><summary><span class="event-when">${esc(e.when)}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}${icon('down')}</summary><p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></details></li>`,
     )
-    .join(
-      '',
-    )}</ul><small class="muted">Dates move a little each year; check the official site before you book around one.</small></section>`;
+    .join('')}</ul><small class="muted">Dates shift a little each year.</small></section>`;
 }
 // On the Sights tab: one line naming what is on in the chosen month.
 function monthEventsNote(c) {

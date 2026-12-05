@@ -1800,7 +1800,10 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
     'pack',
   ])
     assert.equal(await guide.locator('#qg-' + id).count(), 1, id);
-  // Views lists the city's own viewpoints, and each opens its place.
+  // Rows are one line each; the detail opens on tap. Views lists the city's own viewpoints.
+  assert.equal(await guide.locator('#qg-water[open]').count(), 1, 'the stamp opened its row');
+  assert.equal(await guide.locator('details.qg-row[open]').count(), 1, 'other rows stay folded');
+  await guide.locator('#qg-views > summary').click();
   await guide.locator('.qg-place').first().click();
   await page.waitForSelector('.modal');
   // Another country's city mixes its own notes with its country's.

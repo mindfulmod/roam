@@ -64,9 +64,14 @@ function qgMeter(n, of, label) {
     (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`,
   ).join('')}</span>`;
 }
-// One row: the icon, what it is about, a meter where there is a scale, the verdict and the detail.
+// One row: the icon, a short title, a meter where there is a scale and the verdict, all on one
+// line. The detail opens on tap, so the guide reads as a list of answers, not a wall of text.
 function qgRow(key, ico, title, verdict, note = '', meter = '', extra = '') {
-  return `<div class="qg-row" id="qg-${key}"><span class="qg-ico">${icon(ico)}</span><div class="qg-main"><div class="qg-top"><h4>${esc(title)}</h4>${meter}</div>${verdict ? `<strong class="qg-verdict">${esc(verdict)}</strong>` : ''}${note ? `<p>${note}</p>` : ''}${extra}</div></div>`;
+  const body = `${note ? `<p>${note}</p>` : ''}${extra}`;
+  const top = `<span class="qg-ico">${icon(ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(title)}</h4>${meter}</span>${verdict ? `<strong class="qg-verdict">${esc(verdict)}</strong>` : ''}</span>`;
+  return body
+    ? `<details class="qg-row" id="qg-${key}"><summary>${top}${icon('down')}</summary><div class="qg-more">${body}</div></details>`
+    : `<div class="qg-row" id="qg-${key}">${top}</div>`;
 }
 const qgList = (xs) =>
   xs?.length ? `<ul class="qg-list">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -144,11 +149,7 @@ function cityGuide(c) {
       ),
     ]);
   // The city page's older practical notes now live in the guide, each beside its own topic.
-  if (c.arrival)
-    rows.push([
-      'around',
-      qgRow('arrival', 'train', 'From the airport or station', '', esc(c.arrival)),
-    ]);
+  if (c.arrival) rows.push(['around', qgRow('arrival', 'train', 'Arriving', '', esc(c.arrival))]);
   if (c.baseArea) rows.push(['around', qgRow('base', 'pin', 'Where to stay', '', esc(c.baseArea))]);
   // Staying safe and well
   if (kk.advisory) {
@@ -158,9 +159,9 @@ function cityGuide(c) {
       qgRow(
         'advisory',
         'info',
-        'Government of Canada advice',
+        'Travel advice',
         QG.advisory[kk.advisory[0]],
-        `Level ${kk.advisory[0]} of 4, as of ${esc(new Date(kk.advisory[1] + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. Advice can change overnight, and some regions have their own level.${gc ? ' ' + external(gc.url, 'Read the current advice ↗') : ''}`,
+        `Government of Canada: level ${kk.advisory[0]} of 4, as of ${esc(new Date(kk.advisory[1] + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. Advice can change overnight, and some regions have their own level.${gc ? ' ' + external(gc.url, 'Read the current advice ↗') : ''}`,
         qgMeter(kk.advisory[0], 4, `Advice level ${kk.advisory[0]} of 4`),
       ),
     ]);
@@ -171,7 +172,7 @@ function cityGuide(c) {
       qgRow(
         'watch',
         'shield',
-        'Pickpockets and safety',
+        'Safety',
         QG.watch[watch[0]],
         // A bare "Low." adds nothing to the verdict above it.
         /^(very )?low\.?$/i.test(watch[1]) ? '' : esc(watch[1]),
@@ -205,7 +206,7 @@ function cityGuide(c) {
       ),
     ]);
   if (gg.pack?.length)
-    rows.push(['well', qgRow('pack', 'bag', 'Worth packing', '', '', '', qgList(gg.pack))]);
+    rows.push(['well', qgRow('pack', 'bag', 'What to pack', '', '', '', qgList(gg.pack))]);
   // Fitting in
   if (kk.english)
     rows.push([
@@ -213,7 +214,7 @@ function cityGuide(c) {
       qgRow(
         'english',
         'chat',
-        'Will people understand English?',
+        'English',
         QG.english[kk.english[0]],
         esc(gg.english || kk.english[1]),
         qgMeter(kk.english[0], 4, `English: ${kk.english[0]} of 4`),
@@ -237,11 +238,8 @@ function cityGuide(c) {
   if (kk.tip) rows.push(['in', qgRow('tip', 'coin', 'Tipping', '', esc(kk.tip))]);
   const rules = [...(gg.rules || []), ...(kk.rules || [])];
   if (rules.length)
-    rows.push([
-      'in',
-      qgRow('rules', 'sign', 'Rules that catch visitors out', '', '', '', qgList(rules)),
-    ]);
-  if (kk.dress) rows.push(['in', qgRow('dress', 'shirt', 'Dress and manners', '', esc(kk.dress))]);
+    rows.push(['in', qgRow('rules', 'sign', 'Local rules', '', '', '', qgList(rules))]);
+  if (kk.dress) rows.push(['in', qgRow('dress', 'shirt', 'Manners', '', esc(kk.dress))]);
   // Seeing
   if (gg.views || views.length)
     rows.push([
@@ -260,7 +258,7 @@ function cityGuide(c) {
     ]);
   if (gg.wildlife) rows.push(['see', qgRow('wildlife', 'paw', 'Wildlife', '', esc(gg.wildlife))]);
   if (c.foodTip) rows.push(['taste', qgRow('food', 'food', 'What to eat', '', esc(c.foodTip))]);
-  if (c.buyTip) rows.push(['taste', qgRow('buy', 'bag', 'What to bring home', '', esc(c.buyTip))]);
+  if (c.buyTip) rows.push(['taste', qgRow('buy', 'bag', 'To bring home', '', esc(c.buyTip))]);
   const groups = [
     ['around', 'Getting around'],
     ['well', 'Staying safe and well'],
@@ -283,7 +281,7 @@ function cityGuide(c) {
     })
     .join(
       '',
-    )}</div><footer class="qg-foot"><p>Our editors’ summary${gg.checked || kk.checked ? `, checked ${esc(gg.checked || kk.checked)}` : ''}. Laws and advice change: read the official advice before you travel.</p>${srcs.length ? `<p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p>` : ''}</footer></section>`;
+    )}</div><footer class="qg-foot"><p>${gg.checked || kk.checked ? `Checked ${esc(gg.checked || kk.checked)}. ` : ''}Rules change: check before you go.</p>${srcs.length ? `<p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p>` : ''}</footer></section>`;
 }
 
 // Stamp taps land on their row in the Practical tab, with a short highlight.
@@ -301,6 +299,7 @@ function qgAfterRender() {
   requestAnimationFrame(() => {
     const el = key === 'top' ? $('#city-guide') : $('#qg-' + key) || $('#city-guide');
     if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: key === 'top' ? 'start' : 'center', behavior: 'instant' });
     if (key !== 'top') {
       el.classList.remove('qg-flash');
