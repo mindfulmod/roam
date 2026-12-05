@@ -25,7 +25,9 @@ for (const [name, g] of Object.entries(guide.countries)) {
     const level = (t.match(
       /(Take normal security precautions|Exercise a high degree of caution|Avoid non-essential travel|Avoid all travel)/,
     ) || [''])[0];
-    const emerg = grab(t, /Emergency services/i, 260);
+    const emerg =
+      grab(t, /Emergency services (In case|Dial|Call|For emergency)/i, 300) ||
+      grab(t, /In case of emergency/i, 300);
     console.log(`### ${name}\nLEVEL: ${level}\nOURS: ${g.emergency}\nGAC: ${emerg}\n`);
   } catch (e) {
     console.log(`### ${name}\nERROR ${e.message}\n`);
