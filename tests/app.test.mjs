@@ -1697,6 +1697,8 @@ test('photos show whole: a tall photo in a wide frame is not cropped and sits on
   await page.waitForFunction(() => document.querySelectorAll('img.ph-filled').length > 2, null, {
     timeout: 15000,
   });
+  // Photos that arrive together are measured a frame later, so give the last few that frame.
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 300))));
   const r = await page.evaluate(() =>
     [...document.querySelectorAll('img.photo')]
       .filter(
