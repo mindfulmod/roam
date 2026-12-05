@@ -41,6 +41,7 @@ function closeModal(how = '') {
   closeStayMap();
   closePlaceMap();
   $('.modal-backdrop')?.remove();
+  qpCity = null;
   document.body.style.overflow = '';
   if (modalFocus?.isConnected) modalFocus.focus({ preventScroll: true });
   if (!modalHistory) return;

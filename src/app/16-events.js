@@ -91,7 +91,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'place-filters') openFilters();
 });
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'place-search') {
+  if (e.target.id === 'qp-search') {
+    qpQuery = e.target.value;
+    qpShown = 30;
+    qpRefresh();
+  } else if (e.target.id === 'place-search') {
     placeQuery = e.target.value;
     refreshCityResults();
   }
@@ -143,7 +147,18 @@ document.addEventListener('click', (e) => {
     e.stopPropagation();
     toggleShop(id);
   } else if (a === 'close-modal') closeModal('user');
-  else if (a === 'month') setMonth(Number(id));
+  else if (a === 'trip-pick') openQuickPlaces(id);
+  else if (a === 'qp-back') openQuickPlaces(qpCity, true);
+  else if (a === 'qp-open') qpOpenPlace(id);
+  else if (a === 'qp-more') {
+    qpShown += 30;
+    qpRefresh();
+  } else if (a === 'qp-filter') {
+    qpFilter = id;
+    qpShown = 30;
+    qpRefresh();
+    $('.modal').scrollTop = 0;
+  } else if (a === 'month') setMonth(Number(id));
   else if (a === 'region') {
     browseRegion = id;
     $$('#region-chips .chip').forEach((x) => x.classList.toggle('active', x.dataset.id === id));
