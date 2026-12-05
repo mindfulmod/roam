@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------------
+   The Tandem Roads look, laid over the base styles.
+   Two ideas run through it, both from the logo and the trip story:
+   - Two lanes: rules, underlines, outlines and icons are a dark lane and an orange lane side
+     by side, like the road in the Ampersand Way mark.
+   - Tickets and tags: cards for places are tickets, torn along a perforation between photo and
+     words; small labels on photos are luggage tags with a punched hole.
+   ------------------------------------------------------------------ */
+:root {
+  /* A two-lane rule: dark lane, a gap, orange lane. Used as a background 7px tall. */
+  --lanes:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2.5px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4.5px / 100% 2.5px no-repeat;
+  --perf: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+/* Section headings carry a short stretch of road under them. */
+.rowhead h2::after,
+.soc-sechead h2::after,
+.soc-sec > h2::after,
+.st-panel > h2::after,
+.pagehead h1::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 7px;
+  margin-top: 9px;
+  background: var(--lanes);
+}
+
+/* Eyebrows start with a short two-lane dash. */
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 7px;
+  margin-right: 7px;
+  vertical-align: 0.1em;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4px / 100% 2px no-repeat;
+}
+
+/* Place cards are tickets: a perforated tear line between photo and words, with a half-moon
+   bite out of each edge. */
+.placecard .placebody,
+.tripteaser .teaser-body,
+.alsocard .alsobody {
+  position: relative;
+  border-top: 0;
+  background-image: radial-gradient(circle, var(--perf) 1.6px, transparent 2px);
+  background-size: 9px 6px;
+  background-repeat: repeat-x;
+  background-position: 4px -3px;
+}
+.placecard .placebody::before,
+.placecard .placebody::after,
+.tripteaser .teaser-body::before,
+.tripteaser .teaser-body::after,
+.alsocard .alsobody::before,
+.alsocard .alsobody::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  z-index: 2;
+}
+.placecard .placebody::before,
+.tripteaser .teaser-body::before,
+.alsocard .alsobody::before {
+  left: -13px;
+}
+.placecard .placebody::after,
+.tripteaser .teaser-body::after,
+.alsocard .alsobody::after {
+  right: -13px;
+}
+
+/* Labels on photos are luggage tags: a pointed end with a punched hole. */
+.city-rankpill,
+.place-rankpill {
+  border-radius: 5px 30px 30px 5px;
+  padding-left: 22px;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+}
+.city-rankpill::before,
+.place-rankpill::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+}
+
+/* Chips: a firm inked edge; the chosen one is filled, with a lane line just inside its edge. */
+.chip {
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+.chip.active {
+  box-shadow:
+    inset 0 0 0 1.5px var(--teal-fill),
+    inset 0 0 0 2.5px #fff7;
+}
+
+/* Main buttons carry a lane line just inside their edge. */
+.btn:not(.light):not(.ghost):not(.text) {
+  box-shadow:
+    inset 0 0 0 2px var(--teal-fill),
+    inset 0 0 0 3px #ffffff70;
+}
+
+/* Dividers are a stretch of two-lane road. */
+hr {
+  border: 0;
+  height: 7px;
+  background: var(--lanes);
+  opacity: 0.5;
+}
+
+/* Ready-made trips and feed posts are tickets too: the tear sits above their actions. */
+.startercard .sc-body,
+.soc-item .soc-item-acts {
+  position: relative;
+  border-top: 0;
+  background-image: radial-gradient(circle, var(--perf) 1.6px, transparent 2px);
+  background-size: 9px 6px;
+  background-repeat: repeat-x;
+  background-position: 4px -3px;
+}
+.startercard .sc-body::before,
+.startercard .sc-body::after,
+.soc-item .soc-item-acts::before,
+.soc-item .soc-item-acts::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  z-index: 2;
+}
+.startercard .sc-body::before,
+.soc-item .soc-item-acts::before {
+  left: -13px;
+}
+.startercard .sc-body::after,
+.soc-item .soc-item-acts::after {
+  right: -13px;
+}
+
+/* Small labels are rubber stamps: square-cornered, inked outline, pressed a little crooked. */
+.soc-sample,
+.tp-example em,
+.tierpill {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -3deg;
+  filter: url(#st-ink);
+}
+.soc-sample,
+.tp-example em {
+  color: var(--teal);
+  padding: 1px 7px;
+  font-size: 11.5px;
+}
+
+/* Top-five ranks are mile markers: a dark plate with the number and an orange lane under it. */
+.t5n {
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow:
+    inset 0 -4px 0 var(--teal-fill),
+    inset 0 -5px 0 var(--ink),
+    0 2px 8px #0003;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 3px;
+}
+
+/* Toasts end in a short two-lane strip on the left, like a road marker. */
+.toast {
+  border-left: 0;
+  background-image: linear-gradient(
+    90deg,
+    var(--teal-fill) 0 4px,
+    transparent 4px 6px,
+    #fff4 6px 8px,
+    transparent 8px
+  );
+}
+
+/* A sheet's grab handle is two lanes side by side. */
+.modal-grab {
+  height: 7px !important;
+  background:
+    linear-gradient(#fffd, #fffd) 0 0 / 100% 2.5px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4.5px / 100% 2.5px no-repeat !important;
+  border-radius: 1px !important;
+}
+
+/* Counts on the tab bar are tiny stamps in orange ink. */
+.nav .count {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #fff8;
+}
