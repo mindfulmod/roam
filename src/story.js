@@ -888,7 +888,12 @@ function stSheetEl() {
     el.className = 'st-sheet';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    storyNow.sheetFocus = document.activeElement;
+    storyNow.sheetFocus = stOpener || document.activeElement;
+    // Which trip-log card it was opened from, if any. Closing only moves the page when you
+    // stepped on to another stop from there; from anywhere else it leaves you where you were.
+    const card = stOpener?.closest?.('.st-stop');
+    storyNow.sheetFrom = card ? Number(card.dataset.i) : -1;
+    stOpener = null;
     // On a phone a stop first peeks up to about half height, so the map and the day stay in
     // view; scrolling the stop, or tapping its top bar, brings it up to full height.
     if (matchMedia('(max-width: 760px)').matches) el.classList.add('peek');
@@ -974,7 +979,7 @@ function storyStop(i, k = 0, to = '') {
     n
       ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${photoTag(x.id, '', false)}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : ''
-  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time"><strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here${stShowBy(m.st, s.by) ? ` · ${stAvatar(s.by, 'tiny')} logged by ${esc(s.by.name)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id ? `<div class="st-acts"><button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button></div>` : ''}${stRipSheet(s)}${
+  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time"><strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here${stShowBy(m.st, s.by) ? ` · ${stAvatar(s.by, 'tiny')} logged by ${esc(s.by.name)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
     talk
       ? `<section class="st-sheet-talk" id="st-sheet-talk"><h3>${s.comments.length ? stCommentWord(s.comments.length) : 'No comments yet'}</h3>${
           s.comments.length
@@ -1027,16 +1032,32 @@ function storyStopClose(how = 'user') {
   if (!el) return;
   el.remove();
   if (!$('.st-tap')) document.body.classList.remove('st-noscroll');
-  if (how !== 'history' && history.state?.roamStop) history.back();
+  // Going back through history puts the page back where it was when the stop opened, so any
+  // move to the stop waits until that has happened.
+  let then = (f) => f();
+  if (how !== 'history' && history.state?.roamStop) {
+    then = (f) => {
+      stAfterBack = f;
+      setTimeout(() => stAfterBack === f && ((stAfterBack = null), f()), 400);
+    };
+    history.back();
+  }
   if (!m) return;
   // Leave whatever is underneath on the stop that was last open.
-  if ($('.st-tap')) storyTap(m.slides.findIndex((x) => x.stop?.i === m.sheet));
-  else if (how !== 'leave') storyGoto(m.sheet);
+  const i = m.sheet;
+  if ($('.st-tap')) storyTap(m.slides.findIndex((x) => x.stop?.i === i));
+  else if (how === 'find' || (how !== 'leave' && m.sheetFrom >= 0 && i !== m.sheetFrom))
+    then(() => storyNow === m && storyGoto(i));
   m.sheetFocus?.focus?.({ preventScroll: true });
 }
+let stAfterBack = null;
 window.addEventListener('popstate', () => {
   if ($('.st-sheet') && !history.state?.roamStop) storyStopClose('history');
+  const f = stAfterBack;
+  stAfterBack = null;
+  if (f) requestAnimationFrame(f);
 });
+let stOpener = null;
 // "Plan something like this": the story's cities become your plan, in the order the trip went
 // and with as many days in each. A plan you already have is replaced or added to, as you choose,
 // and either way it can be undone.
@@ -1183,6 +1204,7 @@ document.addEventListener('click', (e) => {
   // On a card, its own buttons and links act for themselves; anywhere else opens the stop.
   if (b.matches('.st-stop') && e.target.closest('a, button')) return;
   const a = b.dataset.action;
+  if (!$('.st-sheet')) stOpener = b;
   if (a === 'story-play') {
     // Phones get the tap-through view, picking up from the stop being read.
     if (stStacked())
@@ -1219,6 +1241,7 @@ document.addEventListener('click', (e) => {
   } else if (a === 'story-stop')
     storyStop(Number(b.dataset.i), Number(b.dataset.k || 0), b.dataset.to || '');
   else if (a === 'story-stop-close') storyStopClose();
+  else if (a === 'story-find') storyStopClose('find');
   else if (a === 'story-ripple') storyRipple(Number(b.dataset.i));
 });
 // Any deliberate scroll or key press hands control back from Play.
