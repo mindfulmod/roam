@@ -155,52 +155,67 @@ document.addEventListener(
 const PH_FIT_SKIP = '.home-hero,.hq,.st-tap-bg,.vw-slide,.vw-thumb,.map-dot,[data-crop]';
 const PH_FIT_LOSS = 0.08;
 const PH_FIT_IMGS = 'img.photo, img.art, img.tl-photo, .gthumb img, .ranking-thumb img';
-function photoFit(img) {
-  if (img.dataset.dead || img.closest(PH_FIT_SKIP)) return;
+// Measuring and changing are split so a batch of photos reads every size first and then writes,
+// in one layout pass: mixing the two forced a fresh layout per photo (~0.4 s on a slow phone).
+function photoFitMeasure(img) {
+  if (img.dataset.dead || img.closest(PH_FIT_SKIP)) return null;
   const w = img.clientWidth,
     h = img.clientHeight,
     nw = img.naturalWidth,
     nh = img.naturalHeight;
   // A frame that is not drawn yet (a folded sheet, a slide not woken) is checked when it shows.
-  if (!w || !h || nw < 3 || nh < 3) return;
+  if (!w || !h || nw < 3 || nh < 3) return null;
   const nr = nw / nh,
     br = w / h,
     fit = 1 - Math.min(nr / br, br / nr) > PH_FIT_LOSS;
-  img.classList.toggle('ph-fit', fit);
-  img.classList.remove('ph-filled', 'ph-lb', 'ph-pb');
   const box = img.parentElement,
-    old = box?.querySelector(':scope > .ph-fill');
-  if (!fit) return old?.remove();
-  if (!box || box.matches('[data-gtrack], .tl-strip')) return;
+    m = { img, fit, box, old: box?.querySelector(':scope > .ph-fill') };
+  if (!fit || !box || box.matches('[data-gtrack], .tl-strip')) return m;
   // The blurred copy only goes behind photos that fill their frame; others get the plain tone.
   const r = box.getBoundingClientRect(),
     ir = img.getBoundingClientRect();
-  if (Math.abs(r.width - ir.width) > 2 || Math.abs(r.height - ir.height) > 2) return;
+  if (Math.abs(r.width - ir.width) > 2 || Math.abs(r.height - ir.height) > 2) return m;
   const src = img.currentSrc || img.src;
-  if (!src || src.startsWith('data:image/gif')) return;
+  if (!src || src.startsWith('data:image/gif')) return m;
+  const cs = getComputedStyle(box);
+  // The photo's own edges melt into the blur instead of stopping at a hard line: a band across
+  // the top and bottom (a wide photo) or down the sides (a tall one), as wide as the gap.
+  const wide = nr > br;
+  m.fill = {
+    src,
+    static: cs.position === 'static',
+    // Frames that do not round their own corners take the photo's.
+    radius: parseFloat(cs.borderRadius) ? '' : getComputedStyle(img).borderRadius,
+    wide,
+    gap: wide ? (h - w / nr) / 2 : (w - h * nr) / 2,
+  };
+  return m;
+}
+function photoFitApply(m) {
+  if (!m) return;
+  const { img, fit, box, old, fill } = m;
+  img.classList.toggle('ph-fit', fit);
+  img.classList.remove('ph-filled', 'ph-lb', 'ph-pb');
+  if (!fit) return old?.remove();
+  if (!fill) return;
   const f = old || document.createElement('i');
   f.className = 'ph-fill';
   f.setAttribute('aria-hidden', 'true');
   if (!old) f.append(document.createElement('i'));
-  f.firstChild.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+  f.firstChild.style.backgroundImage = `url("${fill.src.replace(/"/g, '%22')}")`;
   if (img.style.backgroundColor) f.style.backgroundColor = img.style.backgroundColor;
-  const cs = getComputedStyle(box);
-  if (cs.position === 'static') box.style.position = 'relative';
-  // Frames that do not round their own corners take the photo's.
-  if (!parseFloat(cs.borderRadius)) f.style.borderRadius = getComputedStyle(img).borderRadius;
+  if (fill.static) box.style.position = 'relative';
+  if (fill.radius) f.style.borderRadius = fill.radius;
   if (!old) box.prepend(f);
-  // The photo's own edges melt into the blur instead of stopping at a hard line: a band across
-  // the top and bottom (a wide photo) or down the sides (a tall one), as wide as the gap.
-  const wide = nr > br,
-    gap = wide ? (h - w / nr) / 2 : (w - h * nr) / 2;
-  img.style.setProperty('--ph-a', Math.max(0, gap).toFixed(1) + 'px');
-  img.classList.add('ph-filled', wide ? 'ph-lb' : 'ph-pb');
+  img.style.setProperty('--ph-a', Math.max(0, fill.gap).toFixed(1) + 'px');
+  img.classList.add('ph-filled', fill.wide ? 'ph-lb' : 'ph-pb');
 }
+const photoFitAll = (imgs) => imgs.map(photoFitMeasure).forEach(photoFitApply);
 const phFitQueue = new Set();
 function photoFitQueued() {
   const list = [...phFitQueue].filter((i) => i.isConnected);
   phFitQueue.clear();
-  list.forEach(photoFit);
+  photoFitAll(list);
 }
 document.addEventListener(
   'load',
@@ -218,7 +233,7 @@ let phFitTimer = 0;
 addEventListener('resize', () => {
   clearTimeout(phFitTimer);
   phFitTimer = setTimeout(
-    () => document.querySelectorAll(PH_FIT_IMGS).forEach((i) => i.complete && photoFit(i)),
+    () => photoFitAll([...document.querySelectorAll(PH_FIT_IMGS)].filter((i) => i.complete)),
     200,
   );
 });

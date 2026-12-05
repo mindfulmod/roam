@@ -248,11 +248,40 @@ function setShopFilter(kind, id) {
   if (!c || !el) return;
   el.outerHTML = shoppingGuide(c);
 }
+// The strip on a city page, under the cover photo. The drawing code (src/skyline.js) is a file of
+// its own in the hosted build, fetched the first time a city page opens: the strip keeps its space
+// and is drawn as soon as the code lands. The single-file build has it inline (SKY_FILE is '').
+let skyScript = null;
+function skylineLoad() {
+  if (typeof skylineSvg === 'function' || skyScript || !SKY_FILE) return;
+  skyScript = document.createElement('script');
+  skyScript.src = SKY_FILE;
+  skyScript.onload = () =>
+    $$('.skyline-strip[data-sky]').forEach((f) => {
+      const c = C[f.dataset.sky];
+      if (c?.skyline) f.outerHTML = citySkyline(c);
+    });
+  // With no signal the strip folds away; the next city page tries again.
+  skyScript.onerror = () => {
+    skyScript.remove();
+    skyScript = null;
+    $$('.skyline-strip[data-sky]').forEach((f) => f.remove());
+  };
+  document.head.append(skyScript);
+}
+function citySkyline(c) {
+  if (!c.skyline) return '';
+  if (typeof skylineSvg !== 'function')
+    return `<figure class="skyline-strip" data-sky="${esc(c.id)}"></figure>`;
+  return `<figure class="skyline-strip">${skylineSvg(c.id, c.skyline, `${esc(c.name)} skyline, drawn for Tandem Roads`)}</figure>`;
+}
 function renderCity(id, tab = 'places') {
   if (!validCity(id)) {
     location.hash = '#/';
     return;
   }
+  // Fetched alongside the city's details, so both usually land together.
+  skylineLoad();
   if (
     !withCities(
       [id],
