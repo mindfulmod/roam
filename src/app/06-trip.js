@@ -31,6 +31,7 @@ function toggleSave(id, quiet = false) {
   if (location.hash.startsWith('#/saved')) renderSaved();
   else if (location.hash.startsWith('#/trip')) rerenderTrip();
   else if (location.hash.startsWith('#/city') && cityFilter === 'saved') refreshCityResults();
+  qpRefresh(false);
   if (map) {
     if (mapKind === 'saved') renderMapPins(false);
     else markPin(id, 'selected', saved(id));
@@ -481,7 +482,7 @@ function tripCityCard(id, i) {
     arrivalDate = cityArrivalDate(id),
     m = arrivalDate ? arrivalDate.getMonth() + 1 : 0,
     days = S.days[id] || c.days;
-  return `${l ? `<div class="leg"><strong>${icon('route')} ${esc(l.mode)} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${days} day${days > 1 ? 's' : ''} · ${mine.length} saved</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${mine.map((p) => `<button class="rc-place" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}<a class="rc-place add" href="#/city/${id}"><i>${icon('plus')}</i><span>${mine.length ? 'Add places' : 'Choose places'}</span></a>${mine.length ? '' : `<button class="rc-place add" data-action="save-top5" data-id="${id}"><i>${icon('heart')}</i><span>Save the top 5</span></button>`}</div><div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></div></div>${m && !c.bestMonths.includes(m) ? `<details class="season-warning"><summary>${icon('sun')} ${MONTHS[m - 1]} is not one of the best months here</summary><p>${esc(c.seasonNote)}</p></details>` : ''}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
+  return `${l ? `<div class="leg"><strong>${icon('route')} ${esc(l.mode)} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${days} day${days > 1 ? 's' : ''} · ${mine.length} saved</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${mine.map((p) => `<button class="rc-place" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}<button class="rc-place add" data-action="trip-pick" data-id="${id}" aria-label="${mine.length ? 'Add places' : 'Choose places'} in ${esc(c.name)}"><i>${icon('plus')}</i><span>${mine.length ? 'Add places' : 'Choose places'}</span></button>${mine.length ? '' : `<button class="rc-place add" data-action="save-top5" data-id="${id}"><i>${icon('heart')}</i><span>Save the top 5</span></button>`}</div><div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></div></div>${m && !c.bestMonths.includes(m) ? `<details class="season-warning"><summary>${icon('sun')} ${MONTHS[m - 1]} is not one of the best months here</summary><p>${esc(c.seasonNote)}</p></details>` : ''}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
 }
 function tripPlanTab() {
   return `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
@@ -695,4 +696,101 @@ function starterPlaces() {
     if (out.length === 3) break;
   }
   return out;
+}
+// "Add places" on a trip stop: a quick list of the city's places with pictures, in a sheet, so
+// places can be saved into the trip without leaving it. Tapping a row opens the place itself,
+// and the place sheet has a way back to the list at the same spot.
+let qpCity = null,
+  qpFilter = 'see',
+  qpQuery = '',
+  qpShown = 30,
+  qpScroll = 0;
+const QP_KINDS = [
+  ['see', 'Sights'],
+  ['eat', 'Food'],
+  ['shop', 'Shopping'],
+  ['saved', 'Saved'],
+];
+function qpPlaces(c) {
+  const q = qpQuery.trim().toLowerCase();
+  return c.items
+    .map((x) => P[x.id])
+    .filter(
+      (p) =>
+        p &&
+        (qpFilter === 'saved' ? saved(p.id) : p.kind === qpFilter) &&
+        (!q || [p.name, p.area, p.cuisine, p.summary].join(' ').toLowerCase().includes(q)),
+    )
+    .sort((a, b) => comparePlaces(a, b, 'popularity'));
+}
+function qpKindLabel(p) {
+  if (p.kind === 'eat') return p.cuisine || (p.venueType === 'restaurant' ? 'Restaurant' : 'Food');
+  return typesFor(p)[0];
+}
+function qpRow(p) {
+  return `<li class="qp-row"><button class="qp-open" data-action="qp-open" data-id="${p.id}"><span class="qp-thumb">${visualTag(p.id, '', true, true)}</span><span class="qp-text"><strong>${esc(p.name)}</strong><small>${esc([qpKindLabel(p), p.area].filter(Boolean).join(' · '))}</small><small class="qp-why">${esc(rankShort(p))}</small></span></button>${saveButton(p.id)}</li>`;
+}
+function qpChips(c) {
+  const n = savedIn(c.id).length;
+  return QP_KINDS.filter(
+    ([k]) => k === 'saved' || k === qpFilter || c.items.some((x) => P[x.id]?.kind === k),
+  )
+    .map(
+      ([k, t]) =>
+        `<button class="chip ${qpFilter === k ? 'active' : ''}" data-action="qp-filter" data-id="${k}" aria-pressed="${qpFilter === k}">${t}${k === 'saved' ? ` <b class="qp-n">${n}</b>` : ''}</button>`,
+    )
+    .join('');
+}
+function qpListHtml(c) {
+  const all = qpPlaces(c),
+    list = all.slice(0, qpShown);
+  if (!all.length)
+    return `<p class="qp-empty">${qpQuery ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.` : qpFilter === 'saved' ? 'Nothing saved here yet. Tap a heart to add a place.' : 'No places of this kind here yet.'}</p>`;
+  return `<ul class="qp-list">${list.map(qpRow).join('')}</ul>${all.length > list.length ? `<button class="btn light qp-more" data-action="qp-more">Show ${Math.min(30, all.length - list.length)} more of ${all.length - list.length}</button>` : ''}`;
+}
+function qpSub(c) {
+  const n = savedIn(c.id).length;
+  return n
+    ? `${n} saved for this stop. Tap a heart to add or remove.`
+    : 'Tap a heart to add a place to this stop.';
+}
+function openQuickPlaces(cid, back = false) {
+  if (!validCity(cid)) return;
+  if (!withCities([cid], () => openQuickPlaces(cid, back))) return;
+  const c = C[cid];
+  if (!back || qpCity !== cid) {
+    qpFilter = 'see';
+    qpQuery = '';
+    qpShown = 30;
+    qpScroll = 0;
+  }
+  showModal(
+    `<div class="modalcontent qp" data-qp="${cid}"><h2 id="modal-heading">Places in ${esc(c.name)}</h2><p class="qp-sub" id="qp-sub">${qpSub(c)}</p><div class="qp-tools"><div class="searchbox">${icon('search')}<input id="qp-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in ${esc(c.name)}" value="${esc(qpQuery)}" autocomplete="off"></div><div class="chips" id="qp-chips">${qpChips(c)}</div></div><div id="qp-results">${qpListHtml(c)}</div><a class="btn ghost qp-city" href="#/city/${cid}">${icon('compass')} Open the full ${esc(c.name)} page</a></div>`,
+    `Places in ${c.name}`,
+  );
+  qpCity = cid;
+  const m = $('.modal');
+  m.classList.add('qp-sheet');
+  if (back && qpScroll) m.scrollTop = qpScroll;
+}
+function qpRefresh(list = true) {
+  const c = C[qpCity];
+  if (!c || !$('.qp')) return;
+  if (list) $('#qp-results').innerHTML = qpListHtml(c);
+  $('#qp-chips').innerHTML = qpChips(c);
+  $('#qp-sub').textContent = qpSub(c);
+}
+function qpOpenPlace(id) {
+  placeList = qpPlaces(C[qpCity]).map((p) => p.id);
+  qpScroll = $('.modal')?.scrollTop || 0;
+  openPlace(id);
+}
+// Called by openPlace: a place opened from the quick list gets a way back to it.
+function qpBackButton(c) {
+  if (qpCity !== c.id) return;
+  const top = $('.modal .place-top');
+  top?.insertAdjacentHTML(
+    'beforebegin',
+    `<button class="inline-link qp-back" data-action="qp-back">${icon('left')} All places in ${esc(c.name)}</button>`,
+  );
 }

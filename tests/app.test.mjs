@@ -109,6 +109,32 @@ test('save a place, see it in Saved, add its city to the trip, and it survives a
   await page.context().close();
 });
 
+test('"Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop', async () => {
+  const page = await openApp(browser, origin, { state: { trip: ['kyoto'] }, hash: '#/trip' });
+  await page.locator('.routecard [data-action="trip-pick"]').click();
+  await page.waitForSelector('.qp-list .qp-row');
+  assert.equal(await page.evaluate(() => location.hash), '#/trip', 'the trip page was left');
+  assert.ok((await page.locator('.qp-row').count()) >= 5, 'the list is nearly empty');
+  assert.ok(await page.locator('.qp-row').first().locator('img, .nophoto').count());
+  await page.locator('.qp-row').first().locator('[data-action="save"]').click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roam-atlas-v1')).saved);
+  assert.equal(saved.length, 1);
+  assert.match(await page.locator('#qp-chips').innerText(), /Saved\s*1/);
+  // A row opens the place, which leads back to the list.
+  await page.locator('.qp-row').nth(1).locator('.qp-open').click();
+  await page.waitForSelector('.modal [data-place] ~ .placesheet .qp-back, .modal .qp-back');
+  await page.locator('.qp-back').click();
+  await page.waitForSelector('.qp-list');
+  // Food and search narrow the list.
+  await page.locator('[data-action="qp-filter"][data-id="eat"]').click();
+  await page.fill('#qp-search', 'zzzz-nothing');
+  assert.match(await page.locator('#qp-results').innerText(), /Nothing in Kyoto matches/);
+  await page.locator('[data-action="close-modal"]').click();
+  assert.equal(await page.locator('.routecard .rc-place:not(.add)').count(), 1);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 // Strings that would run code or add elements if any screen pasted them in unescaped.
 const HOSTILE = [
   `"><img src=x onerror="window.__ran=1"><b data-injected>`,
