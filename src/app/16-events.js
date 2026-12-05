@@ -431,6 +431,7 @@ window.addEventListener('offline', () => {
 });
 applyTheme();
 route();
+motionStart();
 if (!storageOK)
   setTimeout(() => toast('Browser storage is unavailable. Use Export to keep your trip.'), 500);
 // The offline helper keeps the app and the cities you open on this phone, so it opens with no

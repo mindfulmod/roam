@@ -430,7 +430,10 @@ function tlChange(fn, msg) {
 }
 function tlHere(stop) {
   const now = tlNow(),
-    today = tlToday();
+    today = tlToday(),
+    // The first place logged in a country on this trip gets its stamp pressed on the screen.
+    city = C[stop.place ? P[stop.place]?.cityId : stop.city],
+    newCountry = city && !TL.log.stops.some((s) => C[s.city]?.country === city.country);
   tlChange(
     () => {
       const open = tlOpen();
@@ -449,6 +452,8 @@ function tlHere(stop) {
     },
     `${stop.name || P[stop.place]?.name} logged at ${now}.`,
   );
+  if (newCountry && TL.log.stops.some((s) => s.city === city.id))
+    mvBigStamp(city, stDate(today, { day: 'numeric', month: 'short', year: 'numeric' }));
   if (stStacked()) window.scrollTo({ top: 0 });
 }
 const tlPlaceStop = (p) => ({ place: p.id });

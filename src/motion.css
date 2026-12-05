@@ -1,0 +1,130 @@
+/* ------------------------------------------------------------------
+   Motion that belongs to Tandem Roads (src/motion.js). Rarer moments move more.
+   All of it sits behind no-preference, so asking for less motion leaves things still.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Stamps are pressed on as they scroll in: dropped from above at an angle, a firm press,
+     then a small settle, one after another along the row. */
+  .st-stamp.mv-wait {
+    opacity: 0;
+  }
+  .st-stamp.mv-land {
+    animation: mv-stamp 0.62s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(var(--mv-i, 0) * 110ms);
+  }
+
+  /* The tab you move to draws itself in, like a road being drawn on a map. */
+  .nav a.active .icon path {
+    stroke-dasharray: 1;
+    animation: mv-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* A heart sends one ring out from the button. */
+  .pop {
+    animation: mv-ring 0.5s ease-out;
+  }
+}
+@keyframes mv-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) + 14deg)) scale(1.8);
+  }
+  55% {
+    opacity: 0.95;
+    transform: rotate(var(--tilt)) scale(0.93);
+  }
+  78% {
+    transform: rotate(var(--tilt)) scale(1.03);
+  }
+  100% {
+    transform: rotate(var(--tilt)) scale(1);
+  }
+}
+@keyframes mv-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mv-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+/* The big stamp for the first place logged in a new country. */
+.mv-bigstamp {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: mv-fade 0.25s ease both;
+  cursor: pointer;
+}
+.mv-bigstamp .st-stamp {
+  width: min(62vw, 240px);
+  height: min(62vw, 240px);
+  opacity: 0.94;
+  animation: mv-press 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s both;
+}
+.mv-bigstamp p {
+  margin: 0;
+  font: 600 15px/1.3 var(--sans, system-ui);
+  color: var(--ink);
+  animation: mv-fade 0.3s ease 0.55s both;
+}
+.mv-bigstamp.away {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  opacity: 0;
+}
+.mv-bigstamp.away .st-stamp {
+  transition: transform 0.5s ease;
+  transform: rotate(var(--tilt)) translateY(-24px) scale(0.9);
+}
+.mv-bigstamp.calm,
+.mv-bigstamp.calm .st-stamp,
+.mv-bigstamp.calm p {
+  animation: mv-fade 0.3s ease both;
+}
+.mv-bigstamp.calm.away .st-stamp {
+  transform: rotate(var(--tilt));
+}
+@keyframes mv-press {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) - 18deg)) scale(2.4);
+  }
+  50% {
+    opacity: 0.95;
+    transform: rotate(var(--tilt)) scale(0.92);
+  }
+  72% {
+    transform: rotate(var(--tilt)) scale(1.04);
+  }
+  100% {
+    transform: rotate(var(--tilt)) scale(1);
+  }
+}
+@keyframes mv-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-slide::before {
+    animation: none;
+  }
+}
