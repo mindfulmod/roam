@@ -440,7 +440,7 @@ function socItemHtml(f) {
     href = `#/story/${f.story}`;
     line = `${names} went to <strong>${esc(p.name)}</strong>, ${esc(f.after)}`;
     spec = { points: [p], zoom: 13 };
-    body = `<div class="soc-pair"><figure>${photoTag(p.id)}<figcaption>${socAvatar(f.mine.by, 'tiny')} ${esc(socName(f.mine.by))} · ${esc(f.mine.date)}</figcaption></figure><figure>${g ? galleryImg(g, true, '(max-width: 700px) 50vw, 330px') : photoTag(p.id)}<figcaption>${socAvatar(f.theirs.by, 'tiny')} ${esc(socName(f.theirs.by))} · ${esc(f.theirs.date)}</figcaption></figure></div>${f.theirs.note ? `<p class="soc-quote">“${esc(f.theirs.note)}”</p>` : ''}<details class="soc-photo-credit"><summary aria-label="Photo credits">i</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
+    body = `<div class="soc-pair"><figure>${photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.mine.by, 'tiny')} ${esc(socName(f.mine.by))} · ${esc(f.mine.date)}</figcaption></figure><figure>${g ? galleryImg(g, true, '(max-width: 700px) 40vw, 240px') : photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.theirs.by, 'tiny')} ${esc(socName(f.theirs.by))} · ${esc(f.theirs.date)}</figcaption></figure></div>${f.theirs.note ? `<p class="soc-quote">“${esc(f.theirs.note)}”</p>` : ''}<details class="soc-photo-credit"><summary aria-label="Photo credits">i</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
     acts = `<a class="st-act" href="${href}">${icon('route')}<span>Your story</span></a>`;
   } else if (f.kind === 'wants' && c) {
     const list = f.places.filter(validPlace).map((id) => P[id]);

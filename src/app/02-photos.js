@@ -37,8 +37,11 @@ function galleryUrl(g, w = 960) {
   const n = commonsName(g.f);
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${g.hh[0]}/${g.hh}/${n}/${w}px-${n}`;
 }
-function galleryImg(g, lazy = true, sizes = '(max-width: 700px) 100vw, 760px') {
-  return `<img class="photo" src="${esc(galleryUrl(g, 960))}" srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery">`;
+// `later`: a slide further along a swipeable gallery. Browsers fetch every lazy photo in a
+// sideways strip at once, so these wait (data-src) until the swipe gets near (galleryWake).
+function galleryImg(g, lazy = true, sizes = '(max-width: 700px) 100vw, 760px', later = false) {
+  const p = later ? 'data-' : '';
+  return `<img class="photo" ${p}src="${esc(galleryUrl(g, 960))}" ${p}srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery">`;
 }
 function galleryCredit(g) {
   const page = 'https://commons.wikimedia.org/wiki/File:' + commonsName(g.f);
@@ -85,7 +88,7 @@ function galleryCarousel(id, firstSlide, label) {
     gal
       .map(
         (g, i) =>
-          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g, true, undefined, i > 0)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
       )
       .join('');
   const expand = `<span class="gexpand" aria-hidden="true">${icon('expand')}</span>`;
@@ -100,6 +103,7 @@ function galleryGo(scope, i) {
   if (!t) return;
   const slides = t.querySelectorAll('[data-gslide]');
   i = Math.max(0, Math.min(slides.length - 1, i));
+  galleryWake(t, i);
   t.scrollTo({ left: slides[i].offsetLeft, behavior: smoothly() });
 }
 // Thumbnails keep the number of the photo they show, so a photo that fails to load can drop
@@ -152,10 +156,14 @@ function galleryDrop(img) {
   if (k != null) scope.querySelector(`.gthumb[data-i="${k}"]`)?.remove();
   if (n < 2) {
     scope.querySelectorAll('.gnav,.gcount,.gthumbs').forEach((x) => x.remove());
+    const t = scope.querySelector('[data-gtrack]');
+    if (t) galleryWake(t, 0);
     return;
   }
   const t = scope.querySelector('[data-gtrack]'),
     c = scope.querySelector('.gcount');
+  // The slides that moved up into view start loading (and drop out in turn if they fail too).
+  if (t) galleryWake(t, galleryIndex(t));
   if (c && t) c.textContent = `${galleryIndex(t) + 1} / ${n}`;
   scope
     .querySelectorAll('.gthumb')
@@ -163,6 +171,17 @@ function galleryDrop(img) {
 }
 function galleryIndex(t) {
   return Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+}
+// Starts loading the slides next to the one in view (see galleryImg's `later`).
+function galleryWake(t, i) {
+  const slides = t.querySelectorAll('[data-gslide]');
+  for (let j = Math.max(0, i - 1); j <= i + 2 && j < slides.length; j++)
+    for (const img of slides[j].querySelectorAll('img[data-src]')) {
+      img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+      img.removeAttribute('data-srcset');
+    }
 }
 document.addEventListener(
   'scroll',
@@ -172,6 +191,7 @@ document.addEventListener(
     const scope = galleryScope(t),
       i = galleryIndex(t),
       n = t.querySelectorAll('[data-gslide]').length;
+    galleryWake(t, i);
     const c = scope.querySelector('.gcount'),
       k = t.querySelectorAll('[data-gslide]')[i]?.dataset.k;
     if (c) c.textContent = `${i + 1} / ${n}`;
@@ -207,7 +227,7 @@ function cityPhotos(c) {
   const slides = gal
     .map(
       (g, i) =>
-        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}>${galleryImg(g, i > 0, '(max-width: 700px) 100vw, 900px')}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}>${galleryImg(g, true, '(max-width: 700px) 100vw, 900px', i > 1)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
     )
     .join('');
   const nav =
