@@ -240,10 +240,16 @@ const css =
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
+// The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
+// file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
+const SKY_SRC = 'src/skyline.js';
+const skyJs = await read(SKY_SRC);
+const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 const js = [
   await read('vendor/leaflet/leaflet.js'),
   dataJs,
-  ...(await Promise.all(FEATURE_FILES.map(read))),
+  `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  ...(await Promise.all(FEATURE_FILES.filter((f) => !skyFile || f !== SKY_SRC).map(read))),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),
 ];
@@ -333,6 +339,7 @@ if (single) {
 } else {
   await writeFile(path.join(dist, 'index.html'), html);
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
+  await writeFile(path.join(dist, skyFile), skyJs);
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
@@ -344,6 +351,7 @@ if (single) {
     'index.html',
     ...files.map(([name]) => name),
     worldFile[0],
+    skyFile,
     'manifest.webmanifest',
     photos.kyoto.data,
     ...['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'].map(
