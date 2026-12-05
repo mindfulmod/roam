@@ -222,22 +222,10 @@ function renderTripLog(day, params = null) {
   setTimeout(() => TL?.map === map && (map.invalidateSize(), tlMap()), 120);
   tgWake(shared);
 }
-// Getting ready for no signal: the trip's city details and guide photos are fetched once while
-// there is signal, and the offline helper keeps them. Skipped when the phone asks to save data.
+// Getting ready for no signal: the trip's cities and photos are kept while there is signal
+// (src/offline.js). Skipped when the phone asks to save data.
 async function tlOffline() {
-  if (!navigator.serviceWorker?.controller || !S.trip.length || navigator.connection?.saveData)
-    return;
-  const urls = S.trip
-    .flatMap((id) => [id, ...C[id].items.map((x) => x.id)])
-    .map((id) => PHOTO[id]?.data)
-    .filter((u) => u && !u.startsWith('data:'));
-  try {
-    await loadCities(S.trip);
-    await Promise.all(urls.map((u) => fetch(u).catch(() => {})));
-  } catch {
-    return;
-  }
-  if (!TL) return;
+  if (!(await offPrepare()) || !TL) return;
   TL.ready = true;
   if (!TL.catch && !$('.modal-backdrop')) tlShow();
 }

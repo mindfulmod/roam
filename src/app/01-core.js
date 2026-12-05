@@ -233,6 +233,7 @@ function persist() {
   }
   updateCounts();
   plPhoneChanged();
+  offSoon();
 }
 let browseQuery = '',
   browseRegion = 'All',
