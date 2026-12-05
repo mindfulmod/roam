@@ -1479,8 +1479,8 @@ test('trip days fold to one line each, day 1 open, and a tick keeps your open da
   assert.equal(await page.locator('details.daycard[open]').count(), 1);
   assert.equal(await page.locator('details.daycard').first().getAttribute('open'), '');
   const third = page.locator('details.daycard').nth(2);
-  await third.locator('summary').click();
-  await page.locator('details.daycard').first().locator('summary').click();
+  await third.locator('> summary').click();
+  await page.locator('details.daycard').first().locator('> summary').click();
   await third.locator('input[data-visited]').first().check();
   await page.waitForTimeout(200);
   assert.equal(await page.locator('details.daycard').nth(2).getAttribute('open'), '');
