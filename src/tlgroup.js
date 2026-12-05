@@ -162,8 +162,8 @@ function tgStopMeta(s) {
     active = log.travellers.filter((t) => t.status === 'active').map((t) => t.id),
     loggers = s.loggers.filter(Boolean);
   let line = loggers.length
-    ? `${loggers.map((id) => tgFace(log, id)).join('')} ${esc(tgNames(loggers.map((id) => tgName(log, id))))} logged it`
-    : `${stAvatar(TG_GROUP, 'tiny')} Logged by someone who left`;
+    ? `<span class="st-by" title="Logged by ${esc(tgNames(loggers.map((id) => tgName(log, id))))}">${loggers.map((id) => tgFace(log, id)).join('')}<span class="sr-only">${esc(tgNames(loggers.map((id) => tgName(log, id))))} logged it</span></span>`
+    : `<span class="st-by" title="Logged by someone who left">${stAvatar(TG_GROUP, 'tiny')}<span class="sr-only">Someone who left logged it</span></span>`;
   if (s.away) line += ' · <em class="tg-away-note">you weren’t there</em>';
   else if (s.people.length < active.length)
     line += ` · ${esc(tgNames(s.people.map((id) => tgName(log, id))))} ${s.people.length === 1 && s.people[0] !== me ? 'was' : 'were'} there`;

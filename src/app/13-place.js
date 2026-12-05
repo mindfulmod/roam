@@ -37,7 +37,7 @@ function rankChips(p) {
     t = tier(p),
     cat = rankCategory(p).replace('listed ', '');
   if (!sigs.length)
-    return `<p class="verdict"><b class="tierword t-pick">${t.label}</b> No popularity figure to compare yet. It is here on the strength of the linked sources.</p>${michelinRow(p)}`;
+    return `<p class="verdict"><b class="tierword t-pick">${t.label}</b> Picked by our editors. No figure to compare yet.</p>${michelinRow(p)}`;
   const line =
     t.key === 'must'
       ? `Among the most popular ${cat} in ${esc(c.name)}.`
@@ -182,9 +182,56 @@ function openPlace(id) {
     setTimeout(() => placeMap?.invalidateSize(), 320);
   }
 }
+// How ranks work: one short line per kind of rank, the full method one tap away.
 function showRankingMethod() {
+  const row = (ic, title, line, more, links) =>
+    `<section class="method-block"><span class="mb-icon">${icon(ic)}</span><div><h3>${title}</h3><p class="mb-line">${line}</p><details class="soft-fold"><summary>More</summary>${more.map((t) => `<p>${t}</p>`).join('')}${links ? `<p class="mb-links">${links}</p>` : ''}</details></div></section>`;
   showModal(
-    `<div class="modalcontent"><span class="eyebrow">POPULARITY, WITH CONTEXT</span><h2>Every number has a meaning.</h2><section class="method-block"><h3>Map list order</h3><p>The map lists countries by how many international tourists they receive, using UN Tourism arrivals: the larger of each country’s 2019 figure and its latest from 2022 to 2024, so countries still recovering from the pandemic keep their place. Within a country, cities in Euromonitor’s index come first in index order, then the rest by how many people read about their sights on Wikipedia.</p>${external(DATA.countryArrivals?.url || 'https://ourworldindata.org/grapher/international-tourist-trips', 'UN Tourism arrivals via Our World in Data ↗')}</section><section class="method-block"><h3>City tourism index</h3><p>Euromonitor’s 2025 Top 100 City Destinations Index combines tourism performance with infrastructure, policy, business, safety and sustainability. The rank is global within its 100-city study. It is not an ordering by visitor numbers.</p>${external(POP.indexSource || 'https://www.euromonitor.com/article/top-100-city-destinations-index-2025-driving-growth-and-innovation', 'Euromonitor methodology ↗')} · ${external(POP.indexTableSource || 'https://www.vacationstravel.com/top-100-city-destinations/', 'Published rank table ↗')}</section><section class="method-block"><h3>Most visited cities</h3><p>The separate arrivals view uses the public 2025 top 10 for international arrivals. These were year-end estimates published in December 2025. Repeat trips count; domestic visitors are excluded. Only the covered cities in that published table receive a rank. Unranked destinations are not “least popular”.</p>${external(POP.arrivalsSource || 'https://www.statista.com/chart/35880/top-cities-for-international-visitors-in-2025/', 'Published arrivals figures ↗')}</section><section class="method-block"><h3>Place popularity</h3><p>Sights are ranked by how many people read their Wikipedia page over the last 12 months, compared with the other sights covered in the same city. We do not store or rank on ratings or review counts from Tripadvisor, Google Maps or other review sites, because their terms do not allow it. Once travellers have accounts, saves and “want to go” taps from our own travellers will join the rank.</p><p>Open any place to see the figure and where it puts the place. Page views signal visibility, not measured footfall. Places with no figure, including food and shopping, are editorial picks: they stay unranked and follow our editors’ order.</p></section><section class="method-block"><h3>Why go?</h3><p>The appeal and visit-flow notes are editorial explanations grounded in the linked venue and destination sources. Costs are planning ranges. Original AI illustrations communicate the experience and are labelled; photographic sources remain available.</p></section><button class="btn" data-action="close-modal">Got it</button></div>`,
+    `<div class="modalcontent method-sheet"><span class="eyebrow">HOW RANKS WORK</span><h2>Simple, and fair.</h2>${row(
+      'book',
+      'Sights',
+      'Most read on Wikipedia, within the same city.',
+      [
+        'Sights are ranked by how many people read their Wikipedia page over the last 12 months, compared with the other sights covered in the same city. Page views signal visibility, not measured footfall.',
+        'Once travellers have accounts, saves and “want to go” taps from our own travellers will join the rank.',
+      ],
+    )}${row('food', 'Food & shopping', 'Our editors’ picks, in their order.', [
+      'Places with no figure, including food and shopping, are editorial picks: they stay unranked and follow our editors’ order. The appeal and visit notes are grounded in the linked venue and destination sources. Costs are planning ranges.',
+    ])}${row('shield', 'No borrowed ratings', 'We never copy star ratings or review counts.', [
+      'We do not store or rank on ratings or review counts from Tripadvisor, Google Maps or other review sites, because their terms do not allow it. A plain link takes you to them where one exists.',
+    ])}${row(
+      'globe',
+      'City index',
+      'Euromonitor’s 2025 top 100 cities.',
+      [
+        'Euromonitor’s 2025 Top 100 City Destinations Index combines tourism performance with infrastructure, policy, business, safety and sustainability. The rank is global within its 100-city study. It is not an ordering by visitor numbers.',
+      ],
+      `${external(POP.indexSource || 'https://www.euromonitor.com/article/top-100-city-destinations-index-2025-driving-growth-and-innovation', 'Euromonitor methodology ↗')} · ${external(POP.indexTableSource || 'https://www.vacationstravel.com/top-100-city-destinations/', 'Published rank table ↗')}`,
+    )}${row(
+      'friends',
+      'Most visited cities',
+      'The 2025 top 10 for foreign visitors.',
+      [
+        'The separate arrivals view uses the public 2025 top 10 for international arrivals. These were year-end estimates published in December 2025. Repeat trips count; domestic visitors are excluded. Only the covered cities in that published table receive a rank. Unranked destinations are not “least popular”.',
+      ],
+      external(
+        POP.arrivalsSource ||
+          'https://www.statista.com/chart/35880/top-cities-for-international-visitors-in-2025/',
+        'Published arrivals figures ↗',
+      ),
+    )}${row(
+      'map',
+      'Map list',
+      'Countries with the most visitors first.',
+      [
+        'The map lists countries by how many international tourists they receive, using UN Tourism arrivals: the larger of each country’s 2019 figure and its latest from 2022 to 2024, so countries still recovering from the pandemic keep their place. Within a country, cities in Euromonitor’s index come first in index order, then the rest by how many people read about their sights on Wikipedia.',
+      ],
+      external(
+        DATA.countryArrivals?.url ||
+          'https://ourworldindata.org/grapher/international-tourist-trips',
+        'UN Tourism arrivals via Our World in Data ↗',
+      ),
+    )}<button class="btn" data-action="close-modal">Got it</button></div>`,
     'How popularity rankings work',
   );
 }

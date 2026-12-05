@@ -939,8 +939,8 @@ test('on a phone a story stop peeks at half height, then grows when scrolled', a
 test('photo credits name the title, author, source, licence and our changes; MICHELIN is plain words', async () => {
   const page = await openApp(browser, origin);
   await go(page, '#/city/kyoto?tab=sources');
-  await page.waitForSelector('#photo-credits');
-  const credits = await page.locator('#photo-credits + p + .source-list').innerText();
+  await page.click('#photo-credits');
+  const credits = await page.locator('#photo-credits-list').innerText();
   assert.match(credits, /“[^”]+” by .+ · Wikimedia Commons · CC BY/);
   assert.match(credits, /colours adjusted/);
   // Ported licences link to their own country version.
