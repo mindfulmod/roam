@@ -135,11 +135,17 @@ function guideOrCards(c) {
   return `${guide}<div class="infogrid">${cards
     .map(
       ([i, t, b]) =>
-        `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3><p>${esc(b)}</p></section>`,
+        `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3>${foldText(b)}</section>`,
     )
     .join(
       '',
-    )}${cityEvents(c)}<section class="infocard wide"><h3>${icon('wallet')}Your daily planning allowance</h3><p>${range(c.dailyBudget, c.currency)} per person/day. ${esc(c.budgetNote || 'Planning estimate for food, local transport and ordinary sightseeing.')} Hotels, intercity transport, shopping and premium excursions are extra. Amounts are editorial planning ranges, not current quotes. Adjust accommodation and special-excursion allowances in your trip.</p></section></div>`;
+    )}${cityEvents(c)}<section class="infocard wide allowance"><h3>${icon('wallet')}Spending money</h3><p class="allow-sum"><strong>${range(c.dailyBudget, c.currency)}</strong> <span>per person a day</span></p><p class="allow-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, local travel, sights</span></p><details class="soft-fold"><summary>What it leaves out</summary><p>${esc(c.budgetNote || 'Planning estimate for food, local transport and ordinary sightseeing.')} Hotels, intercity transport, shopping and premium excursions are extra. Amounts are editorial planning ranges, not current quotes. Adjust accommodation and special-excursion allowances in your trip.</p></details></section></div>`;
+}
+// A long note shows its first sentence; the rest opens on tap.
+function foldText(t) {
+  const m = String(t).match(/^(.{40,220}?[.!?])\s+(.+)$/s);
+  if (!m) return `<p>${esc(t)}</p>`;
+  return `<p>${esc(m[1])}</p><details class="soft-fold"><summary>More</summary><p>${esc(m[2])}</p></details>`;
 }
 function cityTabLegacy(c, tab) {
   if (tab === 'arrival') return guideOrCards(c);
