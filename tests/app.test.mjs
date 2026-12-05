@@ -1788,7 +1788,17 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await page.waitForSelector('#qg-water.qg-flash');
   assert.match(page.url(), /tab=arrival/);
   const guide = page.locator('#city-guide');
-  for (const id of ['advisory', 'transit', 'watch', 'english', 'pay', 'tip', 'rules', 'views', 'pack'])
+  for (const id of [
+    'advisory',
+    'transit',
+    'watch',
+    'english',
+    'pay',
+    'tip',
+    'rules',
+    'views',
+    'pack',
+  ])
     assert.equal(await guide.locator('#qg-' + id).count(), 1, id);
   // Views lists the city's own viewpoints, and each opens its place.
   await guide.locator('.qg-place').first().click();
@@ -1797,6 +1807,13 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await go(page, '#/city/paris?tab=arrival');
   await page.waitForSelector('#city-guide #qg-english');
   assert.equal(await page.locator('#qg-transit').count(), 1);
+  // The older practical notes sit inside the guide, each topic once, not as separate cards.
+  for (const id of ['arrival', 'base', 'food', 'buy'])
+    assert.equal(await page.locator('#city-guide #qg-' + id).count(), 1, id);
+  const cards = await page.$$eval('.infogrid .infocard h3', (hs) => hs.map((h) => h.textContent));
+  for (const t of ['Getting around', 'Cash to carry', 'What to eat', 'From the airport'])
+    assert.ok(!cards.some((c) => c.includes(t)), t + ' is not repeated as a card');
+  assert.ok(cards.some((c) => c.includes('When to go')));
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

@@ -110,31 +110,39 @@ const TEMPLATES = [
       'Jackson is not a practical daily base for every part of Yellowstone. Seasonal road openings, wildfire conditions and lodging availability shape the route.',
   },
 ];
-function cityTabLegacy(c, tab) {
-  if (tab === 'arrival')
-    return `${cityGuide(c)}<div class="infogrid">${[
-      ['train', 'From the airport / station', c.arrival],
-      ['route', 'Getting around', c.gettingAround],
-      ['pin', 'Where to base yourself', c.baseArea],
-      [
-        'wallet',
-        'Cash to carry',
-        c.cashTip +
-          ' Suggested accessible cash: ' +
-          range(c.cashPerDay, c.currency) +
-          ' per person/day. This is part of your spending budget, not an additional charge.',
-      ],
-      ['food', 'What to eat', c.foodTip],
-      ['bag', 'What to bring home', c.buyTip],
+// Practical tab. The quick guide holds the city's practical notes beside the matching topics
+// (getting around, cash, food, shopping), so only what it does not cover follows as cards: when
+// to go, festivals and the daily allowance. A city without a guide keeps all the cards.
+function guideOrCards(c) {
+  const guide = cityGuide(c),
+    cards = [
+      !guide && ['train', 'From the airport / station', c.arrival],
+      !guide && ['route', 'Getting around', c.gettingAround],
+      !guide && ['pin', 'Where to base yourself', c.baseArea],
+      !guide &&
+        c.cashTip && [
+          'wallet',
+          'Cash to carry',
+          c.cashTip +
+            ' Suggested accessible cash: ' +
+            range(c.cashPerDay, c.currency) +
+            ' per person/day. This is part of your spending budget, not an additional charge.',
+        ],
+      !guide && ['food', 'What to eat', c.foodTip],
+      !guide && ['bag', 'What to bring home', c.buyTip],
       ['sun', 'When to go', c.seasonNote],
-    ]
-      .map(
-        ([i, t, b]) =>
-          `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3><p>${esc(b)}</p></section>`,
-      )
-      .join(
-        '',
-      )}${cityEvents(c)}<section class="infocard wide"><h3>${icon('wallet')}Your daily planning allowance</h3><p>${range(c.dailyBudget, c.currency)} per person/day. ${esc(c.budgetNote || 'Planning estimate for food, local transport and ordinary sightseeing.')} Hotels, intercity transport, shopping and premium excursions are extra. Amounts are editorial planning ranges, not current quotes. Adjust accommodation and special-excursion allowances in your trip.</p></section></div>`;
+    ].filter((x) => x && x[2]);
+  return `${guide}<div class="infogrid">${cards
+    .map(
+      ([i, t, b]) =>
+        `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3><p>${esc(b)}</p></section>`,
+    )
+    .join(
+      '',
+    )}${cityEvents(c)}<section class="infocard wide"><h3>${icon('wallet')}Your daily planning allowance</h3><p>${range(c.dailyBudget, c.currency)} per person/day. ${esc(c.budgetNote || 'Planning estimate for food, local transport and ordinary sightseeing.')} Hotels, intercity transport, shopping and premium excursions are extra. Amounts are editorial planning ranges, not current quotes. Adjust accommodation and special-excursion allowances in your trip.</p></section></div>`;
+}
+function cityTabLegacy(c, tab) {
+  if (tab === 'arrival') return guideOrCards(c);
   if (tab === 'sources')
     return `<div class="reviewstrip">${icon('star')}<p>Sights are ordered by how many people read about them on Wikipedia. Food and shopping follow our editors’ order.<br>${external(c.reviewSource, 'See what visitors say on Tripadvisor ↗')}</p></div><div class="source-list">${c.sources.map((s) => `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(new URL(s.url).hostname)}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`).join('')}</div><div class="info-note">Retrieved ${CHECKED}. “Retrieved” is the research access date; some indexed pages may have been crawled earlier. Recheck official hours and ticket types before committing.</div><h3 style="margin-top:30px" id="photo-credits">Photo credits</h3><p class="muted">Every photo on this city’s pages, with its title, author, source and licence. Follow a title to the original file and the licence to its terms. We show photos resized, sometimes cropped, and with a small colour and contrast boost; the original files are unchanged.</p><div class="source-list">${[
       c.id,

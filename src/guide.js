@@ -71,6 +71,17 @@ function qgRow(key, ico, title, verdict, note = '', meter = '', extra = '') {
 const qgList = (xs) =>
   xs?.length ? `<ul class="qg-list">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 
+// A second paragraph inside a row, for the city page's own note on the same topic.
+const qgMore = (t) => (t ? `<p>${esc(t)}</p>` : '');
+// How much cash to carry, under "Cash or card".
+function qgCash(c) {
+  if (!c.cashTip) return '';
+  const per = c.cashPerDay
+    ? ` Carry about ${range(c.cashPerDay, c.currency)} per person a day; it is part of your spending budget, not extra.`
+    : '';
+  return `<p>${esc(c.cashTip)}${per}</p>`;
+}
+
 // The city's own places that are about the view, best ranked first.
 function qgViewPlaces(c) {
   return c.items
@@ -129,8 +140,16 @@ function cityGuide(c) {
             ? ` Traffic drives on the ${kk.drive === 'L' ? 'left' : 'right'}.`
             : ''),
         qgMeter(gg.transit[0], 5, `Getting around without a car: ${gg.transit[0]} of 5`),
+        qgMore(c.gettingAround),
       ),
     ]);
+  // The city page's older practical notes now live in the guide, each beside its own topic.
+  if (c.arrival)
+    rows.push([
+      'around',
+      qgRow('arrival', 'train', 'From the airport or station', '', esc(c.arrival)),
+    ]);
+  if (c.baseArea) rows.push(['around', qgRow('base', 'pin', 'Where to stay', '', esc(c.baseArea))]);
   // Staying safe and well
   if (kk.advisory) {
     const gc = (kk.sources || []).find((x) => x.url.includes('travel.gc.ca'));
@@ -210,8 +229,11 @@ function cityGuide(c) {
         QG.pay[kk.pay[0]],
         esc(kk.pay[1] || ''),
         qgMeter(4 - kk.pay[0], 3, `Cards accepted: ${QG.pay[kk.pay[0]]}`),
+        qgCash(c),
       ),
     ]);
+  else if (c.cashTip)
+    rows.push(['in', qgRow('pay', 'wallet', 'Cash to carry', '', '', '', qgCash(c))]);
   if (kk.tip) rows.push(['in', qgRow('tip', 'coin', 'Tipping', '', esc(kk.tip))]);
   const rules = [...(gg.rules || []), ...(kk.rules || [])];
   if (rules.length)
@@ -237,11 +259,14 @@ function cityGuide(c) {
       ),
     ]);
   if (gg.wildlife) rows.push(['see', qgRow('wildlife', 'paw', 'Wildlife', '', esc(gg.wildlife))]);
+  if (c.foodTip) rows.push(['taste', qgRow('food', 'food', 'What to eat', '', esc(c.foodTip))]);
+  if (c.buyTip) rows.push(['taste', qgRow('buy', 'bag', 'What to bring home', '', esc(c.buyTip))]);
   const groups = [
     ['around', 'Getting around'],
     ['well', 'Staying safe and well'],
     ['in', 'Fitting in'],
     ['see', 'What you will see'],
+    ['taste', 'Eating and shopping'],
   ];
   const tags = [
     kk.plugs && ['plug', 'Plugs', kk.plugs],

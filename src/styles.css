@@ -4865,6 +4865,21 @@ small.rankwhy {
   .placeimage {
     height: 200px;
   }
+}
+/* Small phones (360-400px): the five city tabs share the width, so "Sources" is never cut off
+   and nothing needs a sideways scroll. */
+@media (max-width: 400px) {
+  .citytabs {
+    padding: 0 10px;
+  }
+  .citytabs button {
+    flex: 1 1 auto;
+    padding: 14px 6px;
+  }
+  .citytabs {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
   .placeimage .iconbtn,
   .iconbtn {
     min-width: 40px;
