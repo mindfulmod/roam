@@ -1,23 +1,54 @@
 name: Guide official check
 
-# Prints the advisory level and emergency numbers from each country's Government of Canada travel
-# advice page beside the quick guide's own, for a person (or Claude) to compare.
+# Every Monday: compares each country's advisory level on the Government of Canada travel advice
+# page with the quick guide's own (data/guide.json `advisory`). When one changes, an issue is
+# opened and assigned so the owner gets an email; it closes itself once the guide matches again.
+# The log also prints each page's emergency paragraph beside ours, for a person (or Claude) to compare.
 on:
+  schedule:
+    - cron: '0 13 * * 1'
   push:
     branches: ['claude/**']
-    paths: ['scripts/guide-official.mjs']
+    paths: ['scripts/guide-official.mjs', '.github/workflows/guide-official.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   official:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Travel advice changed for the quick guide
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/guide-official.mjs
+      - run: node scripts/guide-official.mjs | tee result.txt
+      - name: Open or close the alert
+        # Only the scheduled and manual runs on main raise issues; branch pushes just print.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          grep '^MISMATCH' result.txt > changed.txt || true
+          errors=$(grep -c '^ERROR' result.txt || true)
+          open=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s changed.txt ]; then
+            body="Canada's travel advice level changed for these countries:
+
+          $(sed 's/^MISMATCH /- /' changed.txt)
+
+          What to do: update \`advisory\` (level and date) for each country in data/guide.json, and read the
+          page's safety and laws sections for anything the guide should say. Pages fetched with errors: $errors.
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            if [ -z "$open" ]; then
+              gh issue create --title "$TITLE" --body "$body" --assignee "${{ github.repository_owner }}"
+            else
+              gh issue comment "$open" --body "Still different this week. $body"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "The guide matches Canada's advice levels again."
+          fi

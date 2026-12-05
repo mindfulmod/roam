@@ -1,0 +1,23 @@
+name: Guide laws check
+
+# Prints the law and health lines from each country's Government of Canada travel advice page, to
+# compare with the quick guide's rules and health notes. Run by hand.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/guide-laws.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  laws:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/guide-laws.mjs
