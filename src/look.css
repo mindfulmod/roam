@@ -846,9 +846,10 @@ div.qg-row {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  white-space: nowrap;
+  max-width: 100%;
 }
 .pm .icon {
+  flex: 0 0 auto;
   width: 15px;
   height: 15px;
   opacity: 0.65;
