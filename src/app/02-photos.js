@@ -164,7 +164,7 @@ function photoFit(img) {
     br = w / h,
     fit = 1 - Math.min(nr / br, br / nr) > PH_FIT_LOSS;
   img.classList.toggle('ph-fit', fit);
-  img.classList.remove('ph-filled');
+  img.classList.remove('ph-filled', 'ph-lb', 'ph-pb');
   const box = img.parentElement,
     old = box?.querySelector(':scope > .ph-fill');
   if (!fit) return old?.remove();
@@ -186,7 +186,12 @@ function photoFit(img) {
   // Frames that do not round their own corners take the photo's.
   if (!parseFloat(cs.borderRadius)) f.style.borderRadius = getComputedStyle(img).borderRadius;
   if (!old) box.prepend(f);
-  img.classList.add('ph-filled');
+  // The photo's own edges melt into the blur instead of stopping at a hard line: a band across
+  // the top and bottom (a wide photo) or down the sides (a tall one), as wide as the gap.
+  const wide = nr > br,
+    gap = wide ? (h - w / nr) / 2 : (w - h * nr) / 2;
+  img.style.setProperty('--ph-a', Math.max(0, gap).toFixed(1) + 'px');
+  img.classList.add('ph-filled', wide ? 'ph-lb' : 'ph-pb');
 }
 const phFitQueue = new Set();
 function photoFitQueued() {

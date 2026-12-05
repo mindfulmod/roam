@@ -230,7 +230,7 @@ for (const id of meta.cityOrder) {
       const big = (await imageInfo([r.file], 1280)).get(r.file);
       const buf = Buffer.from(await (await get(big.thumb, 400)).arrayBuffer());
       const out = `images/photos/${id}.webp`;
-      await sharp(buf).resize(960, 640, { fit: 'cover' }).webp({ quality: 80 }).toFile(path.join(root, out));
+      await sharp(buf).resize(960, 960, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(root, out));
       photos[id] = photoEntry(r, `${city.name.split(' · ')[0]}, ${city.country}`, r.file.replace(/\.[a-z]+$/i, '').replaceAll('_', ' '), out);
     } else notes.push('No usable cover photo found; pick one with scripts/covers (requests.json, then picks.json)');
   }
