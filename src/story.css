@@ -573,14 +573,32 @@
 .st-stamp.alt {
   color: var(--orange);
 }
-.st-stamp circle {
+.st-stamp.dark {
+  color: var(--ink);
+  opacity: 0.72;
+}
+.st-stamp .ink {
+  filter: url(#st-ink);
+}
+.st-stamp circle,
+.st-stamp rect,
+.st-stamp polygon,
+.st-stamp path:not([stroke='none']) {
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
 }
-.st-stamp circle.thin {
+.st-stamp .thin {
   stroke-width: 1;
 }
+.st-stamp .dash {
+  stroke-dasharray: 3 2.5;
+}
+.st-stamp .perf {
+  stroke-width: 5;
+  stroke-dasharray: 1.6 3.2;
+}
+
 .st-stamp text {
   fill: currentColor;
   font-weight: 800;

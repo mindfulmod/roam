@@ -6817,7 +6817,9 @@ a.fact b {
   padding: 16px;
   box-sizing: border-box;
   text-align: center;
-  background: linear-gradient(135deg, var(--teal2), var(--paper));
+  background:
+    var(--waiting) center / cover,
+    linear-gradient(135deg, var(--teal2), var(--paper));
   color: var(--ink);
 }
 .nophoto span {
@@ -9263,6 +9265,17 @@ html[data-slide='back']::view-transition-new(root) {
    city's details download. Photos also sit on the same grey until they paint. */
 img.photo {
   background-color: var(--line);
+  background-image: var(--waiting);
+  background-size: cover;
+  background-position: center;
+}
+/* What sits behind a photo until it paints, or where one fails: a two-lane road winding
+   through faint contour lines, in the brand orange, instead of a flat grey box. */
+:root {
+  --waiting: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20180%20180%27%20preserveAspectRatio=%27xMidYMid%20slice%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23c8501f%27%20stroke-width=%271.1%27%20stroke-opacity=%27.12%27%3E%3Cpath%20d=%27M-10%2026c34-14%2058%2010%2094%200s62-22%20106-6%27/%3E%3Cpath%20d=%27M-10%2044c36-12%2060%2012%2096%202s60-20%20104-4%27/%3E%3Cpath%20d=%27M-10%20136c30%2010%2056-14%2090-6s64%2022%20110%208%27/%3E%3Cpath%20d=%27M-10%20154c32%208%2058-12%2092-4s62%2020%20108%206%27/%3E%3C/g%3E%3Cg%20fill=%27none%27%20stroke=%27%23c8501f%27%20stroke-linecap=%27round%27%3E%3Cpath%20d=%27M-10%20104c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.2%27%20stroke-width=%271.4%27/%3E%3Cpath%20d=%27M-10%2092c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.2%27%20stroke-width=%271.4%27/%3E%3Cpath%20d=%27M-10%2098c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.22%27%20stroke-width=%271.2%27%20stroke-dasharray=%275%207%27/%3E%3C/g%3E%3C/svg%3E');
+}
+img.ph-fit {
+  background-image: none;
 }
 .skel-page {
   display: grid;
