@@ -10331,3 +10331,33 @@ details.unfit > p.muted {
     color: var(--teal);
   }
 }
+/* ---------- Whole photos (see photoFit in 02-photos.js) ---------- */
+img.ph-fit {
+  object-fit: contain !important;
+}
+/* Photos without a tone of their own sit on a soft neutral; with the blurred copy behind them,
+   on nothing. */
+img.ph-fit:not([style*='background-color']) {
+  background: var(--line);
+}
+img.ph-filled {
+  background: transparent !important;
+}
+:where(img.ph-fit) {
+  position: relative;
+}
+/* The blurred copy spills past its frame so its edges stay solid; the frame trims it. */
+.ph-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #2a2724;
+  pointer-events: none;
+}
+.ph-fill > i {
+  position: absolute;
+  inset: -24px;
+  background: center / cover no-repeat;
+  filter: var(--photo-filter) blur(18px) brightness(0.82);
+}

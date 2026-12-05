@@ -144,6 +144,76 @@ document.addEventListener(
   },
   true,
 );
+// Whole photos (AM, Dec 2026): a photo whose shape differs from its frame by more than a sliver
+// is shown whole (object-fit: contain) instead of cropped, and the space around it is filled with
+// a soft, blurred copy of the same picture so cards and rows keep their tidy shapes. The copy
+// reuses the file the browser already has, so it costs no download. Photos that nearly match
+// their frame stay edge to edge, since cropping a few percent hides nothing.
+const PH_FIT_SKIP = '.home-hero,.hq,.st-tap-bg,.vw-slide,.vw-thumb,.map-dot,[data-crop]';
+const PH_FIT_LOSS = 0.08;
+const PH_FIT_IMGS = 'img.photo, img.art, img.tl-photo, .gthumb img, .ranking-thumb img';
+function photoFit(img) {
+  if (img.dataset.dead || img.closest(PH_FIT_SKIP)) return;
+  const w = img.clientWidth,
+    h = img.clientHeight,
+    nw = img.naturalWidth,
+    nh = img.naturalHeight;
+  // A frame that is not drawn yet (a folded sheet, a slide not woken) is checked when it shows.
+  if (!w || !h || nw < 3 || nh < 3) return;
+  const nr = nw / nh,
+    br = w / h,
+    fit = 1 - Math.min(nr / br, br / nr) > PH_FIT_LOSS;
+  img.classList.toggle('ph-fit', fit);
+  img.classList.remove('ph-filled');
+  const box = img.parentElement,
+    old = box?.querySelector(':scope > .ph-fill');
+  if (!fit) return old?.remove();
+  if (!box || box.matches('[data-gtrack], .tl-strip')) return;
+  // The blurred copy only goes behind photos that fill their frame; others get the plain tone.
+  const r = box.getBoundingClientRect(),
+    ir = img.getBoundingClientRect();
+  if (Math.abs(r.width - ir.width) > 2 || Math.abs(r.height - ir.height) > 2) return;
+  const src = img.currentSrc || img.src;
+  if (!src || src.startsWith('data:image/gif')) return;
+  const f = old || document.createElement('i');
+  f.className = 'ph-fill';
+  f.setAttribute('aria-hidden', 'true');
+  if (!old) f.append(document.createElement('i'));
+  f.firstChild.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+  if (img.style.backgroundColor) f.style.backgroundColor = img.style.backgroundColor;
+  const cs = getComputedStyle(box);
+  if (cs.position === 'static') box.style.position = 'relative';
+  // Frames that do not round their own corners take the photo's.
+  if (!parseFloat(cs.borderRadius)) f.style.borderRadius = getComputedStyle(img).borderRadius;
+  if (!old) box.prepend(f);
+  img.classList.add('ph-filled');
+}
+const phFitQueue = new Set();
+function photoFitQueued() {
+  const list = [...phFitQueue].filter((i) => i.isConnected);
+  phFitQueue.clear();
+  list.forEach(photoFit);
+}
+document.addEventListener(
+  'load',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.matches(PH_FIT_IMGS)) return;
+    // Photos that arrive together are measured together, in one layout pass per frame.
+    if (!phFitQueue.size) requestAnimationFrame(photoFitQueued);
+    phFitQueue.add(img);
+  },
+  true,
+);
+// A turned phone or resized window changes frame shapes, so photos are checked again.
+let phFitTimer = 0;
+addEventListener('resize', () => {
+  clearTimeout(phFitTimer);
+  phFitTimer = setTimeout(
+    () => document.querySelectorAll(PH_FIT_IMGS).forEach((i) => i.complete && photoFit(i)),
+    200,
+  );
+});
 function galleryDrop(img) {
   const slide = img.closest('[data-gslide],.cityphoto,.gtile'),
     scope = img.closest('[data-gscope]');
