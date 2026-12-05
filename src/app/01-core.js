@@ -284,12 +284,11 @@ function photoSrc(p, lazy, small) {
 function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)
-    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}" ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
-  // Newer listings may not have a vetted photo yet: show an honest placeholder, never a borrowed image.
+    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}"${P[id] ? ` data-pa="${esc(id)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
+  // A place with no free photo gets a drawing in the app's own style (02-placeart.js), never a
+  // borrowed image and never an empty box.
   const x = P[id];
-  if (!x) return '';
-  const m = x.michelin;
-  return `<div class="nophoto${cls ? ' ' + cls : ''}" role="img" aria-label="No photo yet for ${esc(x.name)}"><span>${esc(x.cuisine || x.area || x.name)}</span>${m ? `<b>${esc(michelinShort(x))}</b>` : ''}<small>No photo yet</small></div>`;
+  return x ? placeArt(x, cls) : '';
 }
 // MICHELIN Guide recognition is an inspector award for cooking, kept apart from popularity.
 const FOOD_FILTERS = ['restaurants', 'eat', 'michelin'];
