@@ -23,10 +23,14 @@ const skylines = await readJson('data/skylines.json');
 for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
 // The traveller's quick guide (src/guide.js): the city's own notes and its country's, which travel
 // with the city's details.
-const guide = await readJson('data/guide.json');
+const guide = await readJson('data/guide.json'),
+  phrases = await readJson('data/phrases.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
+  // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
+  const tongues = phrases.cities[c.id] || phrases.countries[c.country];
+  if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
 }
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
@@ -91,6 +95,7 @@ const CITY_DETAIL = [
   'skyline',
   'guide',
   'countryGuide',
+  'say',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
