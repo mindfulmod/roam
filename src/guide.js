@@ -132,7 +132,8 @@ function cityGuide(c) {
         'shield',
         'Pickpockets and safety',
         QG.watch[watch[0]],
-        esc(watch[1]),
+        // A bare "Low." adds nothing to the verdict above it.
+        /^(very )?low\.?$/i.test(watch[1]) ? '' : esc(watch[1]),
         qgMeter(watch[0], 3, `How much to watch your bag: ${watch[0]} of 3`),
       ),
     ]);

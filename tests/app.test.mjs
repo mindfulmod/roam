@@ -1793,10 +1793,10 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   // Views lists the city's own viewpoints, and each opens its place.
   await guide.locator('.qg-place').first().click();
   await page.waitForSelector('.modal');
-  // A city with only its country's notes still gets the guide, without the city rows.
+  // Another country's city mixes its own notes with its country's.
   await go(page, '#/city/paris?tab=arrival');
   await page.waitForSelector('#city-guide #qg-english');
-  assert.equal(await page.locator('#qg-transit').count(), 0);
+  assert.equal(await page.locator('#qg-transit').count(), 1);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

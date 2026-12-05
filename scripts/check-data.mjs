@@ -238,7 +238,8 @@ for (const id of meta.cityOrder) {
     srcs(id, g.sources);
   }
   const missing = meta.cityOrder.filter((id) => !guide.cities[id]);
-  if (missing.length) warn(`guide: ${missing.length} cities have no city notes yet`);
+  if (missing.length)
+    err(`guide: ${missing.length} cities have no city notes (${missing.slice(0, 5).join(', ')})`);
 }
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
