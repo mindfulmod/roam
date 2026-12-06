@@ -15,6 +15,11 @@
 // POWER's grid is about 50 km wide, so its ground can sit far above or below the city (Cusco,
 // La Paz, a coast beside mountains). Temperatures are moved to the city's own height with the
 // usual 6.5 °C per km, using Open-Meteo's elevation lookup (Copernicus 90 m terrain, free).
+// A town in a valley below the grid's ground is warmed more gently (5 °C per km, at most 6 °C):
+// cold air pools in valleys at night, and the full rate made Interlaken and Arequipa too warm.
+// Some city points sit on a peak or in a park that people visit lower down; HEIGHT gives the
+// height they stay at. Lima's grid takes in the warm desert inland while the city lives under a
+// cold sea fog, so moving it would only make it worse.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +28,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'TandemRoads/2.0 (https://github.com/mindfulmod/roam)';
 const START = 2015,
   END = 2024;
-const LAPSE = 6.5; // °C per km
+const LAPSE = 6.5; // °C per km, for a city above its grid's ground
+const LAPSE_DOWN = 5; // °C per km, for a city below it
+const MAX_WARM = 6;
+const HEIGHT = { tenerife: 50, 'bora-bora': 5, sequoia: 1900 };
+const KEEP_GRID = new Set(['lima']);
 const OUT = 'data/climate.json';
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,10 +69,8 @@ export function summarise(json, cityElev) {
     fill = json?.header?.fill_value ?? -999;
   if (!p?.T2M_MAX) throw new Error('no data');
   const gridElev = json.geometry?.coordinates?.[2];
-  const shift =
-    Number.isFinite(gridElev) && Number.isFinite(cityElev)
-      ? ((gridElev - cityElev) / 1000) * LAPSE
-      : 0;
+  const drop = Number.isFinite(gridElev) && Number.isFinite(cityElev) ? gridElev - cityElev : 0;
+  const shift = drop > 0 ? Math.min(MAX_WARM, (drop / 1000) * LAPSE_DOWN) : (drop / 1000) * LAPSE;
   const m = Array.from({ length: 12 }, () => ({ hi: [], lo: [], mm: [], rh: [], days: 0, wet: 0 }));
   const years = new Set();
   for (const [day, hi] of Object.entries(p.T2M_MAX)) {
@@ -120,7 +127,10 @@ async function main() {
   }
   let done = 0,
     failed = [];
-  const queue = cities.map((c, i) => ({ ...c, elev: elev[i] }));
+  const queue = cities.map((c, i) => ({
+    ...c,
+    elev: KEEP_GRID.has(c.id) ? NaN : (HEIGHT[c.id] ?? elev[i]),
+  }));
   async function worker() {
     for (let c; (c = queue.shift()); ) {
       const url = `https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M&community=RE&longitude=${c.lon.toFixed(4)}&latitude=${c.lat.toFixed(4)}&start=${START}0101&end=${END}1231&format=JSON`;
