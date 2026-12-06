@@ -337,12 +337,17 @@ function priceLabel(p) {
 // itself ("auto"); others, and browsers without "auto", go by the guess after it. `small` marks
 // narrow cards (Top 5, home picks, feed pairs).
 function photoSrc(p, lazy, small) {
-  if (!p.cm) return `src="${p.data}"`;
   // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
   // for a card a third of the screen wide.
   const sizes = small
     ? '(max-width: 760px) 40vw, 240px'
     : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
+  // The app's own photos: cards and tiles may take the 480 px copy (p.s, the deploy makes it);
+  // covers and sheets keep the full photo.
+  if (!p.cm)
+    return p.s && (lazy || small)
+      ? `src="${p.data}" srcset="${p.data.replace('images/photos/', 'images/photos/s/')} 480w, ${p.data} ${p.s}w" sizes="${sizes}"`
+      : `src="${p.data}"`;
   return `src="${p.data}" srcset="${commonsThumb(p.cm, 330)} 330w, ${commonsThumb(p.cm, 500)} 500w, ${p.data} 960w" sizes="${sizes}"`;
 }
 function photoTag(id, cls = '', lazy = true, small = false) {

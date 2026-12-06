@@ -113,7 +113,7 @@ function renderExplore() {
     )
       .map(
         (t) =>
-          `<article class="tripteaser" data-action="template" data-id="${t.id}"><div class="starter-art">${photoTag(t.cities[0])}</div><div class="teaser-body"><div class="tag">${t.tag}</div><h3><button type="button" class="cardlink" aria-label="Plan ${esc(t.title)}">${t.title}</button></h3><p>${t.highlights}</p></div></article>`,
+          `<article class="tripteaser" data-action="template" data-id="${t.id}"><div class="starter-art">${photoTag(t.cities[0], '', true, true)}</div><div class="teaser-body"><div class="tag">${t.tag}</div><h3><button type="button" class="cardlink" aria-label="Plan ${esc(t.title)}">${t.title}</button></h3><p>${t.highlights}</p></div></article>`,
       )
       .join('')}</div>${footer()}</div>`;
   renderBrowse();
