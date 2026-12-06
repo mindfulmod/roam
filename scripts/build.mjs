@@ -340,6 +340,8 @@ const css =
   '\n' +
   (await read('src/arrive.css')) +
   '\n' +
+  (await read('src/help.css')) +
+  '\n' +
   (await read('src/wherestay.css')) +
   '\n' +
   (await read('src/theme.css'));

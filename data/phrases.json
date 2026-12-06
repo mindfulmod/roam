@@ -1,5 +1,5 @@
 {
-  "phrases": ["hello", "thanks", "sorry", "help", "toilet", "price", "no"],
+  "phrases": ["hello", "thanks", "sorry", "help", "toilet", "price", "no", "pharmacy", "doctor"],
   "langs": {
     "ja": {
       "name": "Japanese",
@@ -11,7 +11,9 @@
         "help": ["助けて！", "tah-soo-keh-teh"],
         "toilet": ["トイレはどこですか？", "toy-reh wa doh-koh des-ka"],
         "price": ["いくらですか？", "ee-koo-rah des-ka"],
-        "no": ["いいえ、結構です", "ee-eh, keck-koh des"]
+        "no": ["いいえ、結構です", "ee-eh, keck-koh des"],
+        "pharmacy": ["薬局", "yak-kyoku"],
+        "doctor": ["医者が必要です", "ee-sha ga hi-tsu-yoh des"]
       }
     },
     "zh": {
@@ -24,7 +26,9 @@
         "help": ["救命！", "jyoh-ming"],
         "toilet": ["厕所在哪里？", "tsuh-swaw dzai nah-lee"],
         "price": ["多少钱？", "dwaw-shaow chyen"],
-        "no": ["不用了，谢谢", "boo yong luh, shyeh-shyeh"]
+        "no": ["不用了，谢谢", "boo yong luh, shyeh-shyeh"],
+        "pharmacy": ["药店", "yao dyen"],
+        "doctor": ["我需要看医生", "wo shoo-yao kan ee-shung"]
       }
     },
     "zh-TW": {
@@ -37,7 +41,9 @@
         "help": ["救命！", "jyoh-ming"],
         "toilet": ["廁所在哪裡？", "tsuh-swaw dzai nah-lee"],
         "price": ["多少錢？", "dwaw-shaow chyen"],
-        "no": ["不用了，謝謝", "boo yong luh, shyeh-shyeh"]
+        "no": ["不用了，謝謝", "boo yong luh, shyeh-shyeh"],
+        "pharmacy": ["藥局", "yao jü"],
+        "doctor": ["我需要看醫生", "wo shoo-yao kan ee-shung"]
       }
     },
     "yue": {
@@ -50,7 +56,9 @@
         "help": ["救命呀！", "gow meng ah"],
         "toilet": ["廁所喺邊度？", "chee-saw hai been-doe"],
         "price": ["幾多錢？", "gay-daw cheen"],
-        "no": ["唔使喇，唔該", "mm sai lah, mm goy"]
+        "no": ["唔使喇，唔該", "mm sai lah, mm goy"],
+        "pharmacy": ["藥房", "yeuk fong"],
+        "doctor": ["我要睇醫生", "ngo yiu tai yee-sang"]
       }
     },
     "ko": {
@@ -63,7 +71,9 @@
         "help": ["도와주세요!", "doh-wa-joo-seh-yo"],
         "toilet": ["화장실이 어디예요?", "hwa-jang-shee-ree uh-dee-yeh-yo"],
         "price": ["얼마예요?", "ul-ma-yeh-yo"],
-        "no": ["괜찮아요", "gwen-chan-ah-yo"]
+        "no": ["괜찮아요", "gwen-chan-ah-yo"],
+        "pharmacy": ["약국", "yak-gook"],
+        "doctor": ["의사가 필요해요", "ui-sa-ga pi-ryo-hae-yo"]
       }
     },
     "th": {
@@ -76,7 +86,9 @@
         "help": ["ช่วยด้วย!", "chuay duay"],
         "toilet": ["ห้องน้ำอยู่ที่ไหน?", "hong nam yoo tee nai"],
         "price": ["เท่าไหร่?", "tao rai"],
-        "no": ["ไม่เอา ขอบคุณ", "mai ao, kop-koon"]
+        "no": ["ไม่เอา ขอบคุณ", "mai ao, kop-koon"],
+        "pharmacy": ["ร้านขายยา", "raan kaai yaa"],
+        "doctor": ["ต้องการหาหมอ", "dtong-gaan haa mor"]
       }
     },
     "vi": {
@@ -89,7 +101,9 @@
         "help": ["Cứu tôi với!", "koo toy vuh-ee"],
         "toilet": ["Nhà vệ sinh ở đâu?", "nyah veh sing uh dow"],
         "price": ["Bao nhiêu tiền?", "bow nyew tee-en"],
-        "no": ["Không, cảm ơn", "khom, gahm uhn"]
+        "no": ["Không, cảm ơn", "khom, gahm uhn"],
+        "pharmacy": ["Nhà thuốc", "nya too-ok"],
+        "doctor": ["Tôi cần bác sĩ", "toy kun bak see"]
       }
     },
     "id": {
@@ -102,7 +116,9 @@
         "help": ["Tolong!", "toh-long"],
         "toilet": ["Toilet di mana?", "toy-let dee ma-na"],
         "price": ["Berapa harganya?", "beh-ra-pa har-ga-nya"],
-        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"]
+        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"],
+        "pharmacy": ["Apotek", "ah-po-tek"],
+        "doctor": ["Saya perlu dokter", "sah-yah per-loo dok-ter"]
       }
     },
     "ms": {
@@ -115,7 +131,9 @@
         "help": ["Tolong!", "toh-long"],
         "toilet": ["Tandas di mana?", "tan-das dee ma-na"],
         "price": ["Berapa harga?", "beh-ra-pa har-ga"],
-        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"]
+        "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"],
+        "pharmacy": ["Farmasi", "far-ma-see"],
+        "doctor": ["Saya perlukan doktor", "sah-yah per-loo-kan dok-tor"]
       }
     },
     "tl": {
@@ -128,7 +146,9 @@
         "help": ["Tulong!", "too-long"],
         "toilet": ["Nasaan ang CR?", "na-sa-an ang see-ar"],
         "price": ["Magkano?", "mag-ka-no"],
-        "no": ["Hindi, salamat", "hin-dee, sa-la-mat"]
+        "no": ["Hindi, salamat", "hin-dee, sa-la-mat"],
+        "pharmacy": ["Botika", "bo-tee-kah"],
+        "doctor": ["Kailangan ko ng doktor", "kai-lah-ngan ko nang dok-tor"]
       }
     },
     "km": {
@@ -141,7 +161,9 @@
         "help": ["ជួយផង!", "chuay pong"],
         "toilet": ["បង្គន់នៅឯណា?", "bong-kun nov ay na"],
         "price": ["ថ្លៃប៉ុន្មាន?", "tlai pon-man"],
-        "no": ["អត់ទេ អរគុណ", "ot tay, or-kun"]
+        "no": ["អត់ទេ អរគុណ", "ot tay, or-kun"],
+        "pharmacy": ["ឱសថស្ថាន", "ao-sot-ta-sthan"],
+        "doctor": ["ខ្ញុំត្រូវការគ្រូពេទ្យ", "knyom trov-kar kru-pet"]
       }
     },
     "lo": {
@@ -154,7 +176,9 @@
         "help": ["ຊ່ວຍແດ່!", "suay dae"],
         "toilet": ["ຫ້ອງນ້ຳຢູ່ໃສ?", "hong nam yoo sai"],
         "price": ["ເທົ່າໃດ?", "tao dai"],
-        "no": ["ບໍ່ ຂອບໃຈ", "bor, kop jai"]
+        "no": ["ບໍ່ ຂອບໃຈ", "bor, kop jai"],
+        "pharmacy": ["ຮ້ານຂາຍຢາ", "hahn khai yah"],
+        "doctor": ["ຂ້ອຍຕ້ອງການໝໍ", "khoy tong-kahn mor"]
       }
     },
     "ne": {
@@ -167,7 +191,9 @@
         "help": ["बचाउनुहोस्!", "ba-chow-noo-hos"],
         "toilet": ["शौचालय कहाँ छ?", "shau-cha-lai ka-haan chha"],
         "price": ["कति हो?", "ka-ti ho"],
-        "no": ["पर्दैन, धन्यवाद", "par-dai-na, dhun-ya-baad"]
+        "no": ["पर्दैन, धन्यवाद", "par-dai-na, dhun-ya-baad"],
+        "pharmacy": ["औषधि पसल", "au-sha-dhi pa-sal"],
+        "doctor": ["मलाई डाक्टर चाहियो", "ma-lai daak-tar chaa-hi-yo"]
       }
     },
     "hi": {
@@ -180,7 +206,9 @@
         "help": ["बचाओ!", "ba-chao"],
         "toilet": ["टॉयलेट कहाँ है?", "toilet ka-haan hai"],
         "price": ["कितने का है?", "kit-nay ka hai"],
-        "no": ["नहीं, धन्यवाद", "na-heen, dhun-ya-vaad"]
+        "no": ["नहीं, धन्यवाद", "na-heen, dhun-ya-vaad"],
+        "pharmacy": ["मेडिकल स्टोर", "may-di-kal store"],
+        "doctor": ["मुझे डॉक्टर चाहिए", "mu-jhe doc-tor chaa-hi-ye"]
       }
     },
     "ta": {
@@ -193,7 +221,9 @@
         "help": ["உதவி!", "oo-tha-vee"],
         "toilet": ["கழிவறை எங்கே?", "ka-zhi-va-rai en-gay"],
         "price": ["எவ்வளவு?", "ev-va-la-voo"],
-        "no": ["வேண்டாம், நன்றி", "vain-daam, nun-dree"]
+        "no": ["வேண்டாம், நன்றி", "vain-daam, nun-dree"],
+        "pharmacy": ["மருந்தகம்", "ma-run-tha-gam"],
+        "doctor": ["எனக்கு டாக்டர் வேண்டும்", "e-nak-ku daak-tar vaen-dum"]
       }
     },
     "bn": {
@@ -206,7 +236,9 @@
         "help": ["বাঁচাও!", "ba-chao"],
         "toilet": ["টয়লেট কোথায়?", "toilet ko-thai"],
         "price": ["কত দাম?", "ko-to daam"],
-        "no": ["না, ধন্যবাদ", "na, dhon-no-baad"]
+        "no": ["না, ধন্যবাদ", "na, dhon-no-baad"],
+        "pharmacy": ["ফার্মেসি", "far-me-si"],
+        "doctor": ["আমার ডাক্তার দরকার", "aa-mar daak-tar dor-kar"]
       }
     },
     "si": {
@@ -219,7 +251,9 @@
         "help": ["උදව් කරන්න!", "oo-dhav ka-ran-na"],
         "toilet": ["වැසිකිළිය කොහෙද?", "wa-si-ki-li-ya ko-heh-da"],
         "price": ["කීයද?", "kee-ya-da"],
-        "no": ["එපා, ස්තූතියි", "eh-paa, stoo-tee-yi"]
+        "no": ["එපා, ස්තූතියි", "eh-paa, stoo-tee-yi"],
+        "pharmacy": ["ෆාමසිය", "faa-ma-si-ya"],
+        "doctor": ["මට දොස්තර කෙනෙක් ඕනේ", "ma-ta dos-ta-ra ke-nek o-ne"]
       }
     },
     "ar": {
@@ -232,7 +266,9 @@
         "help": ["النجدة!", "an-naj-da"],
         "toilet": ["أين الحمام؟", "ay-na al-ham-maam"],
         "price": ["بكم؟", "bi-kam"],
-        "no": ["لا، شكراً", "la, shook-ran"]
+        "no": ["لا، شكراً", "la, shook-ran"],
+        "pharmacy": ["صيدلية", "say-da-lee-ya"],
+        "doctor": ["أحتاج إلى طبيب", "ah-taj ila ta-beeb"]
       }
     },
     "fa": {
@@ -245,7 +281,9 @@
         "help": ["کمک!", "ko-mak"],
         "toilet": ["دستشویی کجاست؟", "dast-shoo-ee ko-jast"],
         "price": ["چنده؟", "chan-de"],
-        "no": ["نه، ممنون", "na, mam-noon"]
+        "no": ["نه، ممنون", "na, mam-noon"],
+        "pharmacy": ["داروخانه", "daa-roo-khaa-ne"],
+        "doctor": ["به دکتر نیاز دارم", "be dok-tor ni-yaaz daa-ram"]
       }
     },
     "he": {
@@ -258,7 +296,9 @@
         "help": ["הצילו!", "ha-tsee-loo"],
         "toilet": ["איפה השירותים?", "ay-fo ha-she-roo-teem"],
         "price": ["כמה זה עולה?", "ka-ma zeh oh-leh"],
-        "no": ["לא, תודה", "lo, toh-da"]
+        "no": ["לא, תודה", "lo, toh-da"],
+        "pharmacy": ["בית מרקחת", "beit mir-ka-khat"],
+        "doctor": ["אני צריך רופא", "a-ni tsa-rikh ro-fe"]
       }
     },
     "tr": {
@@ -271,7 +311,9 @@
         "help": ["İmdat!", "eem-dat"],
         "toilet": ["Tuvalet nerede?", "too-va-let neh-reh-deh"],
         "price": ["Ne kadar?", "neh ka-dar"],
-        "no": ["Hayır, teşekkürler", "ha-yur, teh-shek-kur-ler"]
+        "no": ["Hayır, teşekkürler", "ha-yur, teh-shek-kur-ler"],
+        "pharmacy": ["Eczane", "ej-zah-neh"],
+        "doctor": ["Doktora ihtiyacım var", "dok-to-ra ih-ti-ya-jum var"]
       }
     },
     "el": {
@@ -284,7 +326,9 @@
         "help": ["Βοήθεια!", "vo-EE-thee-a"],
         "toilet": ["Πού είναι η τουαλέτα;", "poo EE-neh ee too-a-LEH-ta"],
         "price": ["Πόσο κάνει;", "PO-so KA-nee"],
-        "no": ["Όχι, ευχαριστώ", "O-hee, ef-ha-ree-STO"]
+        "no": ["Όχι, ευχαριστώ", "O-hee, ef-ha-ree-STO"],
+        "pharmacy": ["Φαρμακείο", "far-ma-kee-o"],
+        "doctor": ["Χρειάζομαι γιατρό", "khree-a-zo-meh ya-tro"]
       }
     },
     "it": {
@@ -297,7 +341,9 @@
         "help": ["Aiuto!", "ah-YOO-toh"],
         "toilet": ["Dov'è il bagno?", "doh-VEH eel BAHN-yo"],
         "price": ["Quanto costa?", "KWAN-toh KOS-tah"],
-        "no": ["No, grazie", "no, GRAH-tsee-eh"]
+        "no": ["No, grazie", "no, GRAH-tsee-eh"],
+        "pharmacy": ["Farmacia", "far-ma-chee-a"],
+        "doctor": ["Ho bisogno di un medico", "oh bee-zon-yo dee oon meh-dee-ko"]
       }
     },
     "es": {
@@ -310,7 +356,9 @@
         "help": ["¡Ayuda!", "ah-YOO-da"],
         "toilet": ["¿Dónde está el baño?", "DON-deh es-TAH el BAN-yo"],
         "price": ["¿Cuánto cuesta?", "KWAN-toh KWES-ta"],
-        "no": ["No, gracias", "no, GRAH-see-as"]
+        "no": ["No, gracias", "no, GRAH-see-as"],
+        "pharmacy": ["Farmacia", "far-ma-see-a"],
+        "doctor": ["Necesito un médico", "neh-seh-see-to oon meh-dee-ko"]
       }
     },
     "pt": {
@@ -323,7 +371,9 @@
         "help": ["Socorro!", "soo-KOH-roo"],
         "toilet": ["Onde é a casa de banho?", "OND eh a KAH-za deh BAN-yoo"],
         "price": ["Quanto custa?", "KWAN-too KOOSH-ta"],
-        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"]
+        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"],
+        "pharmacy": ["Farmácia", "far-ma-see-a"],
+        "doctor": ["Preciso de um médico", "pre-see-zo de oom meh-dee-ko"]
       }
     },
     "pt-BR": {
@@ -336,7 +386,9 @@
         "help": ["Socorro!", "so-KOH-hoo"],
         "toilet": ["Onde fica o banheiro?", "ON-jee FEE-ka oo ban-YAY-roo"],
         "price": ["Quanto custa?", "KWAN-too KOOS-ta"],
-        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"]
+        "no": ["Não, obrigado", "now, oh-bree-GAH-doo"],
+        "pharmacy": ["Farmácia", "far-ma-see-a"],
+        "doctor": ["Preciso de um médico", "pre-see-zo jee oom meh-jee-ko"]
       }
     },
     "fr": {
@@ -349,7 +401,9 @@
         "help": ["Au secours !", "oh suh-KOOR"],
         "toilet": ["Où sont les toilettes ?", "oo son lay twa-LET"],
         "price": ["C'est combien ?", "say kom-BYAN"],
-        "no": ["Non, merci", "non, mehr-SEE"]
+        "no": ["Non, merci", "non, mehr-SEE"],
+        "pharmacy": ["Pharmacie", "far-ma-see"],
+        "doctor": ["J'ai besoin d'un médecin", "zhay buh-zwan dun med-san"]
       }
     },
     "de": {
@@ -362,7 +416,9 @@
         "help": ["Hilfe!", "HIL-fuh"],
         "toilet": ["Wo ist die Toilette?", "vo ist dee toy-LET-uh"],
         "price": ["Wie viel kostet das?", "vee feel KOS-tet das"],
-        "no": ["Nein, danke", "nine, DAHN-kuh"]
+        "no": ["Nein, danke", "nine, DAHN-kuh"],
+        "pharmacy": ["Apotheke", "ah-po-tay-ke"],
+        "doctor": ["Ich brauche einen Arzt", "ikh brow-khe eye-nen artst"]
       }
     },
     "nl": {
@@ -375,7 +431,9 @@
         "help": ["Help!", "help"],
         "toilet": ["Waar is het toilet?", "vahr is et twa-LET"],
         "price": ["Hoeveel kost het?", "HOO-fayl kost et"],
-        "no": ["Nee, dank u", "nay, dahnk oo"]
+        "no": ["Nee, dank u", "nay, dahnk oo"],
+        "pharmacy": ["Apotheek", "ah-po-tayk"],
+        "doctor": ["Ik heb een dokter nodig", "ik hep un dok-ter no-dikh"]
       }
     },
     "cs": {
@@ -388,7 +446,9 @@
         "help": ["Pomoc!", "PO-mots"],
         "toilet": ["Kde je toaleta?", "gdeh yeh TOH-a-leh-ta"],
         "price": ["Kolik to stojí?", "KO-lik to STO-yee"],
-        "no": ["Ne, děkuji", "neh, DYEH-koo-yi"]
+        "no": ["Ne, děkuji", "neh, DYEH-koo-yi"],
+        "pharmacy": ["Lékárna", "leh-kar-na"],
+        "doctor": ["Potřebuji lékaře", "pot-rzhe-bu-yi leh-ka-rzhe"]
       }
     },
     "sk": {
@@ -401,7 +461,9 @@
         "help": ["Pomoc!", "PO-mots"],
         "toilet": ["Kde je toaleta?", "gdeh yeh TOH-a-leh-ta"],
         "price": ["Koľko to stojí?", "KOL-ko to STO-yee"],
-        "no": ["Nie, ďakujem", "nyeh, DYA-koo-yem"]
+        "no": ["Nie, ďakujem", "nyeh, DYA-koo-yem"],
+        "pharmacy": ["Lekáreň", "le-ka-ren"],
+        "doctor": ["Potrebujem lekára", "pot-re-bu-yem le-ka-ra"]
       }
     },
     "pl": {
@@ -414,7 +476,9 @@
         "help": ["Pomocy!", "po-MO-tsi"],
         "toilet": ["Gdzie jest toaleta?", "gjeh yest to-a-LEH-ta"],
         "price": ["Ile kosztuje?", "EE-leh kosh-TOO-yeh"],
-        "no": ["Nie, dziękuję", "nyeh, jen-KOO-yeh"]
+        "no": ["Nie, dziękuję", "nyeh, jen-KOO-yeh"],
+        "pharmacy": ["Apteka", "ap-te-ka"],
+        "doctor": ["Potrzebuję lekarza", "pot-she-bu-ye le-ka-zha"]
       }
     },
     "hu": {
@@ -427,7 +491,9 @@
         "help": ["Segítség!", "SHEH-geet-shayg"],
         "toilet": ["Hol van a mosdó?", "hol von o MOSH-doh"],
         "price": ["Mennyibe kerül?", "MEN-nyi-beh KEH-rul"],
-        "no": ["Nem, köszönöm", "nem, KUH-suh-num"]
+        "no": ["Nem, köszönöm", "nem, KUH-suh-num"],
+        "pharmacy": ["Gyógyszertár", "dyoj-ser-tar"],
+        "doctor": ["Orvosra van szükségem", "or-vosh-ro von sook-shay-gem"]
       }
     },
     "hr": {
@@ -440,7 +506,9 @@
         "help": ["Upomoć!", "OO-po-moch"],
         "toilet": ["Gdje je WC?", "gdyeh yeh VEH-tseh"],
         "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
-        "no": ["Ne, hvala", "neh, HVAH-la"]
+        "no": ["Ne, hvala", "neh, HVAH-la"],
+        "pharmacy": ["Ljekarna", "lye-kar-na"],
+        "doctor": ["Trebam liječnika", "tre-bam lee-yech-nee-ka"]
       }
     },
     "bs": {
@@ -453,7 +521,9 @@
         "help": ["Upomoć!", "OO-po-moch"],
         "toilet": ["Gdje je toalet?", "gdyeh yeh TOH-a-let"],
         "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
-        "no": ["Ne, hvala", "neh, HVAH-la"]
+        "no": ["Ne, hvala", "neh, HVAH-la"],
+        "pharmacy": ["Apoteka", "a-po-te-ka"],
+        "doctor": ["Trebam doktora", "tre-bam dok-to-ra"]
       }
     },
     "sr": {
@@ -466,7 +536,9 @@
         "help": ["Упомоћ!", "OO-po-moch"],
         "toilet": ["Где је тоалет?", "gdeh yeh TOH-a-let"],
         "price": ["Колико кошта?", "KO-lee-ko KOSH-ta"],
-        "no": ["Не, хвала", "neh, HVAH-la"]
+        "no": ["Не, хвала", "neh, HVAH-la"],
+        "pharmacy": ["Апотека", "a-po-te-ka"],
+        "doctor": ["Треба ми лекар", "tre-ba mee le-kar"]
       }
     },
     "sl": {
@@ -479,7 +551,9 @@
         "help": ["Na pomoč!", "na po-MOCH"],
         "toilet": ["Kje je stranišče?", "kyeh yeh stra-NEESH-cheh"],
         "price": ["Koliko stane?", "ko-LEE-ko STAH-neh"],
-        "no": ["Ne, hvala", "neh, HVAH-la"]
+        "no": ["Ne, hvala", "neh, HVAH-la"],
+        "pharmacy": ["Lekarna", "le-kar-na"],
+        "doctor": ["Potrebujem zdravnika", "po-tre-bu-yem zdrav-nee-ka"]
       }
     },
     "mk": {
@@ -492,7 +566,9 @@
         "help": ["Помош!", "PO-mosh"],
         "toilet": ["Каде е тоалетот?", "KA-deh eh to-a-LEH-tot"],
         "price": ["Колку чини?", "KOL-koo CHEE-nee"],
-        "no": ["Не, благодарам", "neh, bla-GO-da-ram"]
+        "no": ["Не, благодарам", "neh, bla-GO-da-ram"],
+        "pharmacy": ["Аптека", "ap-te-ka"],
+        "doctor": ["Ми треба лекар", "mee tre-ba le-kar"]
       }
     },
     "bg": {
@@ -505,7 +581,9 @@
         "help": ["Помощ!", "PO-mosht"],
         "toilet": ["Къде е тоалетната?", "ka-DEH eh to-a-LET-na-ta"],
         "price": ["Колко струва?", "KOL-ko STROO-va"],
-        "no": ["Не, благодаря", "neh, bla-go-da-RYA"]
+        "no": ["Не, благодаря", "neh, bla-go-da-RYA"],
+        "pharmacy": ["Аптека", "ap-te-ka"],
+        "doctor": ["Трябва ми лекар", "tryab-va mi le-kar"]
       }
     },
     "ro": {
@@ -518,7 +596,9 @@
         "help": ["Ajutor!", "a-zhoo-TOR"],
         "toilet": ["Unde este toaleta?", "OON-deh YES-teh to-a-LEH-ta"],
         "price": ["Cât costă?", "kuht KOS-tuh"],
-        "no": ["Nu, mulțumesc", "noo, mool-tsoo-MESK"]
+        "no": ["Nu, mulțumesc", "noo, mool-tsoo-MESK"],
+        "pharmacy": ["Farmacie", "far-ma-chee-e"],
+        "doctor": ["Am nevoie de un doctor", "am ne-vo-ye de oon dok-tor"]
       }
     },
     "sq": {
@@ -531,7 +611,9 @@
         "help": ["Ndihmë!", "NDEEH-muh"],
         "toilet": ["Ku është tualeti?", "koo UHSH-tuh too-a-LEH-tee"],
         "price": ["Sa kushton?", "sa koosh-TON"],
-        "no": ["Jo, faleminderit", "yo, fa-leh-meen-DEH-reet"]
+        "no": ["Jo, faleminderit", "yo, fa-leh-meen-DEH-reet"],
+        "pharmacy": ["Farmaci", "far-ma-tsee"],
+        "doctor": ["Kam nevojë për mjek", "kam ne-vo-yuh pur myek"]
       }
     },
     "ka": {
@@ -544,7 +626,9 @@
         "help": ["მიშველეთ!", "mish-VEH-let"],
         "toilet": ["სად არის ტუალეტი?", "sad a-ris too-a-LEH-tee"],
         "price": ["რა ღირს?", "ra ghirs"],
-        "no": ["არა, მადლობა", "A-ra, mad-LO-ba"]
+        "no": ["არა, მადლობა", "A-ra, mad-LO-ba"],
+        "pharmacy": ["აფთიაქი", "ap-ti-a-ki"],
+        "doctor": ["ექიმი მჭირდება", "e-ki-mi mchir-de-ba"]
       }
     },
     "hy": {
@@ -557,7 +641,9 @@
         "help": ["Օգնեք!", "og-NEK"],
         "toilet": ["Որտե՞ղ է զուգարանը", "vor-TEGH eh zoo-ga-RA-nuh"],
         "price": ["Ի՞նչ արժե", "inch ar-ZHEH"],
-        "no": ["Ոչ, շնորհակալություն", "voch, shnor-ha-ka-loo-TYOON"]
+        "no": ["Ոչ, շնորհակալություն", "voch, shnor-ha-ka-loo-TYOON"],
+        "pharmacy": ["Դեղատուն", "degh-a-toon"],
+        "doctor": ["Ինձ բժիշկ է պետք", "indz bzhishk e petk"]
       }
     },
     "az": {
@@ -570,7 +656,9 @@
         "help": ["Kömək edin!", "kuh-MEK eh-DEEN"],
         "toilet": ["Tualet haradadır?", "too-a-LET ha-ra-DA-dur"],
         "price": ["Neçəyədir?", "neh-cheh-YEH-deer"],
-        "no": ["Xeyr, təşəkkür edirəm", "khayr, teh-shek-KOOR eh-dee-REM"]
+        "no": ["Xeyr, təşəkkür edirəm", "khayr, teh-shek-KOOR eh-dee-REM"],
+        "pharmacy": ["Aptek", "ap-tek"],
+        "doctor": ["Mənə həkim lazımdır", "me-ne he-kim la-zum-dur"]
       }
     },
     "ru": {
@@ -583,7 +671,9 @@
         "help": ["Помогите!", "pa-ma-GEE-tyeh"],
         "toilet": ["Где туалет?", "gdyeh too-a-LYET"],
         "price": ["Сколько стоит?", "SKOL-ka STO-eet"],
-        "no": ["Нет, спасибо", "nyet, spa-SEE-ba"]
+        "no": ["Нет, спасибо", "nyet, spa-SEE-ba"],
+        "pharmacy": ["Аптека", "ap-tye-ka"],
+        "doctor": ["Мне нужен врач", "mnye noo-zhen vrach"]
       }
     },
     "uz": {
@@ -596,7 +686,9 @@
         "help": ["Yordam bering!", "yor-DAM beh-RING"],
         "toilet": ["Hojatxona qayerda?", "ho-jat-kho-NA ka-yer-DA"],
         "price": ["Qancha turadi?", "kan-CHA too-ra-DEE"],
-        "no": ["Yo'q, rahmat", "yok, rakh-MAT"]
+        "no": ["Yo'q, rahmat", "yok, rakh-MAT"],
+        "pharmacy": ["Dorixona", "do-ri-kho-na"],
+        "doctor": ["Menga shifokor kerak", "men-ga shi-fo-kor ke-rak"]
       }
     },
     "sw": {
@@ -609,7 +701,9 @@
         "help": ["Msaada!", "m-sa-AH-da"],
         "toilet": ["Choo kiko wapi?", "cho KEE-ko WA-pee"],
         "price": ["Bei gani?", "bay GA-nee"],
-        "no": ["Hapana, asante", "ha-PA-na, a-SAN-teh"]
+        "no": ["Hapana, asante", "ha-PA-na, a-SAN-teh"],
+        "pharmacy": ["Duka la dawa", "doo-ka la da-wa"],
+        "doctor": ["Nahitaji daktari", "na-hee-ta-jee dak-ta-ree"]
       }
     },
     "am": {
@@ -622,7 +716,9 @@
         "help": ["እርዱኝ!", "ir-DUGN"],
         "toilet": ["ሽንት ቤት የት ነው?", "shint bet yet NEW"],
         "price": ["ስንት ነው?", "sint NEW"],
-        "no": ["አይ፣ አመሰግናለሁ", "ay, a-meh-seg-NA-leh-hu"]
+        "no": ["አይ፣ አመሰግናለሁ", "ay, a-meh-seg-NA-leh-hu"],
+        "pharmacy": ["ፋርማሲ", "far-ma-si"],
+        "doctor": ["ሐኪም ያስፈልገኛል", "ha-kim yas-fel-li-ge-nal"]
       }
     },
     "mg": {
@@ -657,7 +753,9 @@
         "help": ["Hjælp!", "yelp"],
         "toilet": ["Hvor er toilettet?", "vor air toy-LET-et"],
         "price": ["Hvad koster det?", "va KOS-ter deh"],
-        "no": ["Nej tak", "nye tahk"]
+        "no": ["Nej tak", "nye tahk"],
+        "pharmacy": ["Apotek", "ah-po-tek"],
+        "doctor": ["Jeg har brug for en læge", "yai har broo for en lay-e"]
       }
     },
     "sv": {
@@ -670,7 +768,9 @@
         "help": ["Hjälp!", "yelp"],
         "toilet": ["Var är toaletten?", "var air twa-LET-en"],
         "price": ["Vad kostar det?", "va KOS-tar deh"],
-        "no": ["Nej tack", "nay tahk"]
+        "no": ["Nej tack", "nay tahk"],
+        "pharmacy": ["Apotek", "ah-po-tek"],
+        "doctor": ["Jag behöver en läkare", "yah be-hur-ver en lair-ka-re"]
       }
     },
     "no": {
@@ -683,7 +783,9 @@
         "help": ["Hjelp!", "yelp"],
         "toilet": ["Hvor er toalettet?", "voor air too-a-LET-teh"],
         "price": ["Hva koster det?", "va KOS-ter deh"],
-        "no": ["Nei takk", "nay tahk"]
+        "no": ["Nei takk", "nay tahk"],
+        "pharmacy": ["Apotek", "ah-po-tek"],
+        "doctor": ["Jeg trenger en lege", "yai tren-ger en lay-ge"]
       }
     },
     "fi": {
@@ -696,7 +798,9 @@
         "help": ["Apua!", "A-poo-a"],
         "toilet": ["Missä on vessa?", "MIS-sa on VES-sa"],
         "price": ["Paljonko se maksaa?", "PAL-yon-ko seh MAK-saa"],
-        "no": ["Ei kiitos", "ay KEE-tos"]
+        "no": ["Ei kiitos", "ay KEE-tos"],
+        "pharmacy": ["Apteekki", "ap-tayk-ki"],
+        "doctor": ["Tarvitsen lääkärin", "tar-vit-sen laa-ka-rin"]
       }
     },
     "is": {
@@ -709,7 +813,9 @@
         "help": ["Hjálp!", "hyowlp"],
         "toilet": ["Hvar er klósettið?", "kvar er KLO-set-tith"],
         "price": ["Hvað kostar þetta?", "kvath KOS-tar THET-ta"],
-        "no": ["Nei takk", "nay tahk"]
+        "no": ["Nei takk", "nay tahk"],
+        "pharmacy": ["Apótek", "ah-po-tek"],
+        "doctor": ["Ég þarf lækni", "yeg tharf laik-ni"]
       }
     },
     "et": {
@@ -722,7 +828,9 @@
         "help": ["Appi!", "AP-pee"],
         "toilet": ["Kus on tualett?", "koos on too-a-LETT"],
         "price": ["Kui palju see maksab?", "kwee PAL-yoo seh MAK-sab"],
-        "no": ["Ei, aitäh", "ay, EYE-tah"]
+        "no": ["Ei, aitäh", "ay, EYE-tah"],
+        "pharmacy": ["Apteek", "ap-teek"],
+        "doctor": ["Mul on arsti vaja", "mul on ars-ti va-ya"]
       }
     },
     "lv": {
@@ -735,7 +843,9 @@
         "help": ["Palīgā!", "PA-lee-gah"],
         "toilet": ["Kur ir tualete?", "koor eer TOO-a-leh-teh"],
         "price": ["Cik tas maksā?", "tsik tas MAK-sah"],
-        "no": ["Nē, paldies", "neh, PAL-dee-es"]
+        "no": ["Nē, paldies", "neh, PAL-dee-es"],
+        "pharmacy": ["Aptieka", "ap-tie-ka"],
+        "doctor": ["Man vajag ārstu", "man va-yag aar-stu"]
       }
     },
     "lt": {
@@ -748,7 +858,9 @@
         "help": ["Padėkite!", "pa-DEH-kee-teh"],
         "toilet": ["Kur yra tualetas?", "koor ee-RA too-a-LEH-tas"],
         "price": ["Kiek kainuoja?", "kyek kai-NWO-ya"],
-        "no": ["Ne, ačiū", "neh, AH-choo"]
+        "no": ["Ne, ačiū", "neh, AH-choo"],
+        "pharmacy": ["Vaistinė", "vais-ti-ney"],
+        "doctor": ["Man reikia gydytojo", "man rey-kia gee-dee-to-yo"]
       }
     },
     "fo": {

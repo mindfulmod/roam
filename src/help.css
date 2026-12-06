@@ -1,0 +1,138 @@
+/* If something goes wrong (src/help.js): a calm card on the Practical tab and a sheet from Today.
+   Same family as the Money card: paper ticket, round stamp head, soft folds. */
+.helpcard {
+  position: relative;
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 10px;
+}
+.help-calls {
+  margin: 14px 0 6px;
+}
+.help-sheet {
+  padding: 4px 18px 26px;
+}
+.help-sheet h2 {
+  margin: 14px 0 0;
+  padding-right: 48px;
+}
+.help-calm {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.help-fold {
+  border-top: 1.5px dashed var(--perf, var(--line));
+}
+.help-fold:first-of-type {
+  margin-top: 10px;
+}
+.help-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  font-size: 16px;
+}
+.help-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.help-fold > summary > .icon:first-child {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+  flex: none;
+}
+.help-fold > summary > span {
+  flex: 1;
+}
+.help-fold > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.help-fold[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.help-body {
+  padding: 0 0 14px 32px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.help-words {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.help-word {
+  display: grid;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--perf, var(--line));
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.help-word small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.help-word b {
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.help-links .btn .icon {
+  width: 16px;
+  height: 16px;
+}
+.help-tip {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--muted);
+}
+.help-tip .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.help-watch {
+  margin: 0 0 8px;
+}
+.help-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.help-steps a,
+.help-tel {
+  color: var(--teal);
+  font-weight: 650;
+}
+@media (max-width: 400px) {
+  .help-body {
+    padding-left: 0;
+  }
+}
