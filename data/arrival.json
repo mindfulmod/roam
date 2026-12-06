@@ -5880,7 +5880,7 @@
               "cost": [35, 45]
             }
           ],
-          "url": "https://www.vrs.de/fileadmin/01_Tickets/Downloads_und_Informationen/VRS_Flyer_Tickets_2026_neutral_RZ_web.pdf",
+          "url": "https://airmundo.com/en/cologne-bonn-airport/public-transport/",
           "code": "CGN"
         }
       ]
@@ -6219,6 +6219,450 @@
           ],
           "url": "https://www.airport.gdansk.pl/passenger-area/transportation/bus-p99.html",
           "code": "GDN"
+        }
+      ]
+    },
+    "halifax": {
+      "hubs": [
+        {
+          "name": "Halifax Stanfield Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown Halifax",
+              "min": [45, 60],
+              "cost": [4.75, 4.75],
+              "line": "320",
+              "easy": true,
+              "note": "Exact change"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [30, 40],
+              "cost": [64, 70],
+              "note": "Fixed rate from the booth in arrivals"
+            }
+          ],
+          "url": "https://discoverhalifaxns.com/plan/getting-to-and-from-the-halifax-airport/",
+          "code": "YHZ"
+        }
+      ]
+    },
+    "victoria": {
+      "hubs": [
+        {
+          "name": "Victoria Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown",
+              "min": [60, 75],
+              "cost": [6, 6],
+              "line": "88, then 70",
+              "easy": true,
+              "note": "Day pass costs the same"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [25, 35],
+              "cost": [60, 75]
+            }
+          ],
+          "url": "https://princeoftravel.com/airports/victoria-yyj/",
+          "code": "YYJ"
+        }
+      ]
+    },
+    "cairns": {
+      "hubs": [
+        {
+          "name": "Cairns Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your city hotel",
+              "min": [15, 25],
+              "cost": [25, 25],
+              "line": "Airport shuttle",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [10, 15],
+              "cost": [30, 40]
+            }
+          ],
+          "url": "https://www.cairnsairport.com.au/travelling/parking-and-transport/transport-options/shuttle-bus",
+          "code": "CNS"
+        }
+      ]
+    },
+    "penang": {
+      "hubs": [
+        {
+          "name": "Penang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Komtar, George Town",
+              "min": [60, 90],
+              "cost": [2, 3],
+              "line": "102 or 401E"
+            },
+            {
+              "by": "taxi",
+              "to": "George Town",
+              "min": [30, 45],
+              "cost": [38, 38],
+              "note": "Prepaid coupon; +50% midnight to 6 am"
+            },
+            {
+              "by": "car",
+              "to": "George Town",
+              "min": [30, 45],
+              "cost": [25, 35],
+              "line": "Grab",
+              "easy": true
+            }
+          ],
+          "url": "https://penangsentral.com/penang_airport/public_transport.htm",
+          "code": "PEN"
+        }
+      ]
+    },
+    "belfast": {
+      "hubs": [
+        {
+          "name": "Belfast International Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 40],
+              "cost": [9.5, 9.5],
+              "line": "Airport Express 300",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://www.belfastairport.com/to-from/by-buscoach",
+          "code": "BFS"
+        }
+      ]
+    },
+    "liverpool": {
+      "hubs": [
+        {
+          "name": "Liverpool John Lennon Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Liverpool ONE and Lime Street",
+              "min": [30, 35],
+              "cost": [2, 2],
+              "line": "500",
+              "easy": true,
+              "note": "Every 30 min"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://liverpoolairport.com/transport/bus",
+          "code": "LPL"
+        }
+      ]
+    },
+    "muscat": {
+      "hubs": [
+        {
+          "name": "Muscat Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ruwi",
+              "min": [40, 60],
+              "cost": [1, 1],
+              "line": "Mwasalat 1"
+            },
+            {
+              "by": "car",
+              "to": "Muttrah or Ruwi",
+              "min": [25, 35],
+              "cost": [9, 10],
+              "line": "Taxi app",
+              "easy": true,
+              "note": "Licensed apps at the rank"
+            }
+          ],
+          "url": "https://www.muscatdaily.com/2025/12/15/muscat-airport-ruwi-bus-fare-revised-to-ro1/",
+          "code": "MCT"
+        }
+      ]
+    },
+    "baku": {
+      "hubs": [
+        {
+          "name": "Baku Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "28 May metro and the railway station",
+              "min": [30, 40],
+              "cost": [0.8, 0.8],
+              "line": "Aero Express H1",
+              "easy": true,
+              "note": "Day and night; pay with a BakuCard"
+            },
+            {
+              "by": "taxi",
+              "to": "Old City",
+              "min": [25, 35],
+              "cost": [15, 20]
+            }
+          ],
+          "url": "https://www.airport.az/en/transport/aero-express/",
+          "code": "GYD"
+        }
+      ],
+      "card": "Buy a BakuCard at the machines by the bus stop; one card works for a group."
+    },
+    "amman": {
+      "hubs": [
+        {
+          "name": "Queen Alia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "7th Circle",
+              "min": [45, 60],
+              "cost": [3.3, 3.3],
+              "line": "Sariyah Airport Express",
+              "easy": true,
+              "note": "Every 30 min, 6 am to 1 am"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [35, 50],
+              "cost": [25, 35],
+              "note": "Careem or Uber is cheaper"
+            }
+          ],
+          "url": "https://airconnect.live/en/airports/amman-airport-bus-guide",
+          "code": "AMM"
+        }
+      ]
+    },
+    "christchurch": {
+      "hubs": [
+        {
+          "name": "Christchurch Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 35],
+              "cost": [3, 3],
+              "line": "29",
+              "easy": true,
+              "note": "Tap a bank card; no cash"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [55, 70]
+            }
+          ],
+          "url": "https://metroinfo.co.nz/timetables/getting-to-the-airport",
+          "code": "CHC"
+        }
+      ]
+    },
+    "hobart": {
+      "hubs": [
+        {
+          "name": "Hobart Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [24, 24],
+              "line": "SkyBus",
+              "easy": true,
+              "note": "Meets main flights"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [50, 60]
+            }
+          ],
+          "url": "https://www.skybus.com.au/hobart-express/fares",
+          "code": "HBA"
+        }
+      ]
+    },
+    "yerevan": {
+      "hubs": [
+        {
+          "name": "Zvartnots Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 45],
+              "cost": [0.8, 0.8],
+              "line": "201 minibus",
+              "note": "Hard with big bags"
+            },
+            {
+              "by": "car",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [6, 11],
+              "line": "GG or Yandex Go app",
+              "easy": true
+            }
+          ],
+          "url": "https://airconnect.live/en/airports/yerevan-airport-transport-guide",
+          "code": "EVN"
+        }
+      ]
+    },
+    "bruges": {
+      "hubs": [
+        {
+          "name": "Bruges station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Markt",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [5, 10],
+              "cost": [12, 18]
+            }
+          ],
+          "url": "https://www.visitbruges.be/en/practical-information/getting-here"
+        }
+      ]
+    },
+    "york": {
+      "hubs": [
+        {
+          "name": "York station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "York Minster",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Over the river, inside the walls"
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/york/"
+        }
+      ]
+    },
+    "bath": {
+      "hubs": [
+        {
+          "name": "Bath Spa station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Roman Baths",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/bath-spa/"
+        }
+      ]
+    },
+    "oxford": {
+      "hubs": [
+        {
+          "name": "Oxford station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Carfax and the colleges",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [5, 10],
+              "cost": [8, 12]
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/oxford/"
+        }
+      ]
+    },
+    "cambridge": {
+      "hubs": [
+        {
+          "name": "Cambridge station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Market Square",
+              "min": [20, 25],
+              "cost": [0, 0]
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [10, 15],
+              "cost": [2, 3],
+              "line": "Universal or Citi 1",
+              "easy": true
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/cambridge/"
         }
       ]
     }
