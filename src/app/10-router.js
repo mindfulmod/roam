@@ -39,6 +39,14 @@ function restoreScroll(path, jump) {
   $$('#app .hrow').forEach((r, i) => m.rows[i] && (r.scrollLeft = m.rows[i]));
   if (jump) window.scrollTo({ top: m.y, behavior: 'instant' });
 }
+// Nothing of this app kept on the device but the light or dark choice: a first visit.
+const deviceBare = () => {
+  try {
+    for (let i = 0; i < localStorage.length; i++)
+      if (localStorage.key(i) !== 'roam-atlas-theme') return false;
+  } catch {}
+  return true;
+};
 function route() {
   const jump = tabJump;
   tabJump = false;
@@ -79,9 +87,11 @@ function route() {
   if (path !== routePath) prevRoutePath = routePath;
   routePath = path;
   if (!keep) window.scrollTo(0, 0);
-  // On a first visit only the home page can draw before the rest of the words arrive (loadMore
-  // in 01-core.js); any other page shows its loading shape for that moment.
-  if (!moreDone && parts[0]) {
+  // On a first visit only the home page can draw before the rest of the words and code arrive
+  // (loadMore in 01-core.js); any other page shows its loading shape for that moment.
+  // A page that has never been used on this device (only the theme remembered) draws home at once;
+  // with trips, saves or a sign-in to show, home waits too, which takes a moment from the phone.
+  if (!moreDone && (parts[0] || !deviceBare())) {
     const at = location.hash;
     $('#app').innerHTML = loadingPage();
     loadMore().then(

@@ -10,6 +10,8 @@
 // tpBarHtml draws the bar that moves between a trip's stages, at the top of its plan, its log and
 // its story. With more than one trip, a row of them sits above it. The Trip tab opens the trip
 // page you last had open today, otherwise your current trip at the stage it has reached.
+// The trip stories (data/stories.json); story.js draws them.
+const STORIES = DATA.stories || {};
 const TP_STAGES = [
   ['plan', 'Plan', 'calendar'],
   ['log', 'Log', 'pin'],
@@ -256,6 +258,8 @@ function tpSample(id) {
 // Every trip of yours: on the road first, then coming up (soonest first, those planned on this
 // phone ahead of the rest), then finished ones, newest first.
 function tpTrips() {
+  // Before the trip log's code arrives (hosted build, a first visit), there are no trips yet.
+  if (!moreDone) return [];
   const runs = tpRuns(),
     home = tpPlanHome(runs),
     now = tpTodayRun(runs),
@@ -324,6 +328,7 @@ function tpTabHref() {
   return t ? tpOpen(t) : '#/trip';
 }
 function tpNavHref() {
+  if (!moreDone) return; // redone once the trip log's code arrives (mergeMore)
   const href = tpTabHref();
   $$('.nav a[data-nav="trip"]').forEach(
     (a) => a.getAttribute('href') !== href && a.setAttribute('href', href),
@@ -445,3 +450,11 @@ function tpExampleHtml() {
 }
 // Signed in, the Trip tab's link is right from the start: it may lead to a trip with friends.
 setTimeout(tpPull, 600);
+// The home page's small door into the sample story, beside Help me choose. Once you have a trip
+// of your own, your stories live in the Trip tab and this door closes.
+function storyTile() {
+  const id = Object.keys(STORIES)[0],
+    st = STORIES[id];
+  if (!st || tpTrips().length) return '';
+  return `<a class="hq hq-story" href="#/story/${id}">${photoTag(st.cover)}<span><strong>Trip stories</strong><small>A Japan sample</small></span></a>`;
+}
