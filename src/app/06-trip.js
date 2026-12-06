@@ -561,7 +561,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + rdCardHtml() + mnTodayHtml() + tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + psCardHtml() + rdCardHtml() + mnTodayHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') tripMapSoon();

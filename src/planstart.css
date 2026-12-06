@@ -1,0 +1,185 @@
+/* Plan in four steps (src/planstart.js): a little road of four stamps, one panel open. */
+.ps-card {
+  margin: 18px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--k-fff-s);
+  padding: 14px 16px 16px;
+}
+.ps-road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+/* The road: two lanes behind the stamps. */
+.ps-road::before {
+  content: '';
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 21px;
+  height: 6px;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+.ps-road li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.ps-road button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ps-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px dashed var(--line);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--muted);
+}
+.ps-dot .icon {
+  width: 20px;
+  height: 20px;
+}
+.ps-road .done .ps-dot {
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  background: var(--teal2);
+}
+.ps-road .on .ps-dot {
+  border: 2px solid var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.ps-road small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ps-road .on small {
+  color: var(--ink);
+  font-weight: 650;
+}
+.ps-panel {
+  border-top: 1.5px dashed var(--perf, var(--line));
+  padding-top: 12px;
+}
+.ps-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.ps-line .icon {
+  width: 16px;
+  height: 16px;
+}
+.ps-days {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.ps-days li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name step' 'hint step';
+  align-items: center;
+  column-gap: 10px;
+}
+.ps-days b {
+  grid-area: name;
+}
+.ps-days small {
+  grid-area: hint;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ps-days small .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--teal);
+}
+.ps-step {
+  grid-area: step;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ps-step > span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+.ps-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.ps-date > .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.ps-date span {
+  font-weight: 650;
+}
+.ps-date input {
+  margin-left: auto;
+  min-height: 44px;
+}
+.ps-book {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-book li {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+}
+.ps-book li > .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.ps-what {
+  display: grid;
+}
+.ps-what small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ps-book li.done .ps-what b {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
