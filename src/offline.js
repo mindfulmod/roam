@@ -117,7 +117,15 @@ async function offPrepare() {
 // Soon after a page draws, never in the way of it.
 function offSoon() {
   clearTimeout(offTimer);
-  offTimer = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => offPrepare()), 1500);
+  // The day plans that pick which photos to keep arrive with the rest of the words (loadMore).
+  offTimer = setTimeout(
+    () =>
+      loadMore().then(
+        () => (window.requestIdleCallback || setTimeout)(() => offPrepare()),
+        () => {},
+      ),
+    1500,
+  );
 }
 window.addEventListener('hashchange', offSoon);
 window.addEventListener('online', offSoon);

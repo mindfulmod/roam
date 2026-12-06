@@ -79,6 +79,17 @@ function route() {
   if (path !== routePath) prevRoutePath = routePath;
   routePath = path;
   if (!keep) window.scrollTo(0, 0);
+  // On a first visit only the home page can draw before the rest of the words arrive (loadMore
+  // in 01-core.js); any other page shows its loading shape for that moment.
+  if (!moreDone && parts[0]) {
+    const at = location.hash;
+    $('#app').innerHTML = loadingPage();
+    loadMore().then(
+      () => location.hash === at && route(),
+      () => location.hash === at && ($('#app').innerHTML = loadFailed()),
+    );
+    return;
+  }
   if (parts[0] === 'city') {
     const tab = params.get('tab') || 'places';
     if (tab === 'places' || tab === 'food') {
