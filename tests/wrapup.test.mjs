@@ -109,8 +109,10 @@ test('after the trip: a photo and a word a day, the drafted story, a postcard', 
   assert.match(await page.textContent('.story-hero'), /Calm in Kyoto, wow in Tokyo/);
   assert.equal(await page.locator('.st-feel').count(), 2);
   assert.match(await page.textContent('#st-day-1 .st-feel'), /Calm/);
-  // Story: change the title.
+  // Story: change the title. It wraps on a phone but stays one line: Enter is done.
   await page.fill('#wu-title', 'Summer in Japan');
+  await page.press('#wu-title', 'Enter');
+  assert.equal(await page.inputValue('#wu-title'), 'Summer in Japan');
   await page.click('[data-action="wu-ok"][data-id="story"]');
   await page.waitForSelector('.wu-post img');
   assert.match(await page.textContent('.story-hero h1'), /Summer in Japan/);
@@ -127,6 +129,24 @@ test('after the trip: a photo and a word a day, the drafted story, a postcard', 
   await page.waitForSelector('.story-page');
   assert.ok(!(await page.$('.wu-card')));
   assert.match(await page.textContent('.story-hero h1'), /Summer in Japan/);
+  assert.deepEqual(page.errors, []);
+});
+
+test('a one-day trip: no day dots and no best-day star', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.clock.install({ time: new Date('2027-07-20T10:00:00') });
+  await page.reload();
+  await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
+  await seed(page);
+  await page.evaluate(() => {
+    const log = JSON.parse(localStorage.getItem('roam-trip-log'));
+    log.stops = log.stops.slice(0, 1);
+    localStorage.setItem('roam-trip-log', JSON.stringify(log));
+  });
+  await page.goto(origin + '/#/story/my-trip');
+  await page.waitForSelector('.wu-days');
+  assert.ok(!(await page.$('.wu-pips, .wu-of, [data-action="wu-best"]')));
+  assert.ok(await page.$('[data-action="wu-ok"][data-id="days"]'));
   assert.deepEqual(page.errors, []);
 });
 
