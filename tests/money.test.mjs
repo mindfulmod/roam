@@ -63,6 +63,27 @@ test('no conversion when the money is your own', async () => {
   assert.deepEqual(page.errors, []);
 });
 
+test('price check says long amounts short and fits a small phone', async () => {
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/bukhara?tab=arrival',
+    viewport: { width: 360, height: 740 },
+  });
+  await page.waitForSelector('.mn-check li');
+  const amounts = await page.$$eval('.mn-check li b', (bs) => bs.map((b) => b.textContent));
+  assert.ok(
+    amounts.every((a) => /^UZS \d+(\.\d)?[KM]$/.test(a)),
+    `short amounts: ${amounts.join(', ')}`,
+  );
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  assert.ok(fits, 'no sideways scroll at 360px');
+  assert.equal(
+    await page.evaluate(() => [mnShort(500, 'JPY'), mnShort(2000000, 'IDR')].join(' ')),
+    '¥500 Rp 2M',
+  );
+  assert.deepEqual(page.errors, []);
+});
+
 const TRIP = {
   ...CAD,
   trip: ['tokyo', 'kyoto'],

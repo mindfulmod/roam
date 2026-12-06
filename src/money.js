@@ -43,6 +43,25 @@ function mnFmt(n, cur, display = 'narrowSymbol') {
     return `${cur} ${num(Math.round(n))}`;
   }
 }
+// Long local amounts said short, the way people there say them: "Rp 2M", "UZS 50K" (fits a small box).
+function mnShort(n, cur) {
+  const full = mnFmt(n, cur);
+  if (full.length <= 9 || Math.abs(n) < 1000) return full;
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: cur,
+      currencyDisplay: 'narrowSymbol',
+      notation: 'compact',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 1,
+    })
+      .format(n)
+      .replace(/\u00a0/g, ' ');
+  } catch (e) {
+    return full;
+  }
+}
 // Your own money, rounded the way people think about it: CA$9, CA$45, CA$120, CA$1,250.
 function mnHome(usd, cur = budgetCurrency()) {
   const v = fromUSD(usd, cur),
@@ -109,7 +128,7 @@ function cityMoney(c) {
   // Small print for how fresh the conversion is, only when there is one.
   const asOf = home ? `<small class="mn-asof">${esc(fxAsOf(cur, budgetCurrency()))}</small>` : '';
   const check = steps.length
-    ? `<div class="mn-check"><h4>${icon('sign')}Price check</h4><ul>${steps.map((n) => `<li><b>${esc(mnFmt(n, cur))}</b><span>≈ ${esc(mnHome(toUSD(n, cur)))}</span></li>`).join('')}</ul>${asOf}</div>`
+    ? `<div class="mn-check"><h4>${icon('sign')}Price check</h4><ul${steps.some((n) => mnShort(n, cur).length > 7) ? ' class="long"' : ''}>${steps.map((n) => `<li><b>${esc(mnShort(n, cur))}</b><span>≈ ${esc(mnHome(toUSD(n, cur)))}</span></li>`).join('')}</ul>${asOf}</div>`
     : asOf;
   const tips = [
     m.note && `<li class="mn-local">${icon('pin')}<span>${esc(m.note)}</span></li>`,
