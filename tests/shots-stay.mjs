@@ -18,7 +18,7 @@ for (const id of cities)
       state: {
         theme,
         stays:
-          name === 'desktop' ? { [id]: { lat: C0[id][0], lon: C0[id][1], label: 'My hotel' } } : {},
+          name === 'desktop' && C0[id] ? { [id]: { lat: C0[id][0], lon: C0[id][1], label: 'My hotel' } } : {},
       },
     });
     if (theme === 'dark') await page.emulateMedia({ colorScheme: 'dark' });
