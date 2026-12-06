@@ -50,7 +50,7 @@ export const PHONE = { width: 390, height: 844 };
 export async function openApp(
   browser,
   origin,
-  { state, viewport = PHONE, hash = '#/', sw = false, backend, session, allow = [] } = {},
+  { state, viewport = PHONE, hash = '#/', sw = false, backend, session, allow = [], tz } = {},
 ) {
   // Reduced motion turns off the page's smooth scrolling, which otherwise races Playwright's own
   // scroll-into-view and leaves clicks below the fold retrying forever.
@@ -58,6 +58,7 @@ export async function openApp(
     viewport,
     hasTouch: viewport.width < 800,
     reducedMotion: 'reduce',
+    ...(tz ? { timezoneId: tz } : {}),
     // The offline helper is off unless a test is about it: it would answer requests that
     // tests slow down or block on purpose.
     serviceWorkers: sw ? 'allow' : 'block',

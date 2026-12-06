@@ -125,7 +125,7 @@
 }
 .jl-day {
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 56px 1fr;
   align-items: center;
   gap: 10px;
   margin: 6px 0;
@@ -206,7 +206,7 @@
 }
 .jl-axis {
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 56px 1fr;
   gap: 10px;
   margin: 0 0 4px;
   font-size: 13px;
@@ -223,16 +223,8 @@
   translate: -50% 0;
 }
 .jl-axis i:nth-child(1) {
-  left: 0;
-  translate: 0 0;
-}
-.jl-axis i:nth-child(2) {
   left: 33.33%;
 }
-.jl-axis i:nth-child(3) {
+.jl-axis i:nth-child(2) {
   left: 66.67%;
-}
-.jl-axis i:nth-child(4) {
-  left: 100%;
-  translate: -100% 0;
 }
