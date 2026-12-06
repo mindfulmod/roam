@@ -18,7 +18,7 @@ const TRIP = {
 };
 for (const dark of [false, true]) {
   const sfx = dark ? '-dark' : '';
-  for (const id of ['bangkok', 'naples', 'oslo']) {
+  for (const id of (process.env.SF_IDS || 'bangkok,naples,oslo').split(',')) {
     const page = await openApp(browser, origin, { state: {}, hash: `#/city/${id}?tab=arrival` });
     if (dark) await page.emulateMedia({ colorScheme: 'dark' });
     await page.waitForSelector('.safecard');

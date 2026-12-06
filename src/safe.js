@@ -55,7 +55,7 @@ function sfTodayHtml(c, now = new Date()) {
         ? `<a class="sf-home" href="${esc(mapsDirections([st], s.night < 2 ? 'driving' : 'transit'))}" target="_blank" rel="noopener noreferrer">${icon('pin')}Back to stay</a>`
         : '';
   const trick = s.tricks?.[0];
-  return `<div class="sf-today"><button type="button" class="sf-chip" data-action="qg-jump" data-id="${c.id}" data-key="safe" aria-label="After dark in ${esc(c.name)}: ${esc(SF_NIGHT[s.night][0])}${trick ? `. Trick to know: ${esc(trick[1])}` : ''}">${sfPips(s.night)}<span>${esc(SF_NIGHT[s.night][1])}</span>${trick ? `<span class="sf-tk">${icon(trick[0])}${esc(trick[1])}</span>` : ''}</button>${home}</div>`;
+  return `<div class="sf-today"><button type="button" class="sf-chip" data-action="qg-jump" data-id="${c.id}" data-key="safe" aria-label="After dark in ${esc(c.name)}: ${esc(SF_NIGHT[s.night][0])}${trick ? `. Trick to know: ${esc(trick[1])}` : ''}">${sfPips(s.night)}<span>${esc(SF_NIGHT[s.night][1])}</span>${trick ? `<span class="sf-tk">${icon(trick[0])}<span><small>Watch for:</small> ${esc(trick[1])}</span></span>` : ''}</button>${home}</div>`;
 }
 
 // "Let someone know": today's plan and the stay as a short message for someone at home.

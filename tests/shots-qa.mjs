@@ -441,6 +441,19 @@ const scenes = {
   fdsay: plain('#/city/cairo?tab=arrival', { js: FOODJS, click: ['[data-action="say"]'] }),
   crlong: plain('#/city/kyoto', { click: '[data-id="kyoto-kinkakuji"]' }),
   crmany: plain('#/city/tokyo', { click: '[data-id="tokyo-imperial-palace-east-gardens"]' }),
+  // After dark (#274): the Practical card (with and without city notes), Today in the evening.
+  sfbangkok: plain('#/city/bangkok?tab=arrival', { click: ['#qg-safe', '.sf-trick > summary'] }),
+  sfoslo: plain('#/city/oslo?tab=arrival', { click: '#qg-safe' }),
+  sfnaples: plain('#/city/naples?tab=arrival', { click: '#qg-safe' }),
+  sfcairo: plain('#/city/cairo?tab=arrival', { click: '#qg-safe' }),
+  sfnoguide: plain('#/city/jiufen?tab=arrival', { click: '#qg-safe' }),
+  sftoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T19:30:00' }),
+  sfmorning: plain('#/trip', { state: TRIP, clock: '2027-07-11T09:00:00' }),
+  sfhelp: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T19:30:00',
+    click: '[data-action="help"]',
+  }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',

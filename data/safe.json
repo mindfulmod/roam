@@ -39,7 +39,7 @@
     },
     "Australia": {
       "night": 3,
-      "ride": "Uber, DiDi or rank taxis. Night trains are fine; sit near the driver car."
+      "ride": "Uber, DiDi or rank taxis. On night trains, sit near the guard."
     },
     "Austria": {
       "night": 3,
@@ -69,12 +69,12 @@
     },
     "Belgium": {
       "night": 3,
-      "ride": "Uber or rank taxis. Brussels metro runs until about midnight.",
+      "ride": "Uber or rank taxis. City transit stops around midnight.",
       "tricks": [
         [
           "bag",
           "Station pickpockets",
-          "Bags taken around Brussels-Midi and Nord. Keep a hand on yours."
+          "Bags taken around big stations, like Brussels-Midi. Keep a hand on yours."
         ]
       ]
     },
@@ -246,7 +246,7 @@
     },
     "Denmark": {
       "night": 3,
-      "ride": "Dantaxi or rank taxis; trains run all night at weekends."
+      "ride": "Dantaxi, rank taxis or Uber where it runs."
     },
     "Dominican Republic": {
       "night": 2,
@@ -305,7 +305,7 @@
     },
     "France": {
       "night": 2,
-      "ride": "Uber, G7 or Bolt. Metro is fine until about 1 am.",
+      "ride": "Uber, G7 or Bolt, or a rank taxi.",
       "tricks": [
         [
           "sign",
@@ -361,7 +361,7 @@
         [
           "cup",
           "Bar girl trick",
-          "A friendly chat leads to a bar with a huge bill (Athens). Choose your own bar."
+          "A friendly chat leads to a bar with a huge bill. Choose your own bar."
         ]
       ]
     },
@@ -472,7 +472,7 @@
         [
           "cup",
           "Touts in nightlife streets",
-          "Bar touts in Kabukicho and Roppongi lead to huge bills. Don’t follow them."
+          "Bar touts in big nightlife streets lead to huge bills. Don’t follow them."
         ]
       ]
     },
@@ -482,8 +482,8 @@
       "tricks": [
         [
           "coin",
-          "Pushy sellers in Petra",
-          "Donkey rides up the steps cost more than said. Agree price first."
+          "Donkey rides",
+          "At Petra, donkey rides up the steps cost more than said. Agree the price first."
         ]
       ]
     },
@@ -531,7 +531,7 @@
       "night": 3,
       "ride": "Grab from the door; skip street taxis.",
       "tricks": [
-        ["bag", "Bag snatching", "From passing motorbikes in KL. Walk facing traffic, bag inside."]
+        ["bag", "Bag snatching", "From passing motorbikes. Walk facing traffic, bag on the inside."]
       ]
     },
     "Maldives": {
@@ -564,7 +564,7 @@
     },
     "Morocco": {
       "night": 3,
-      "ride": "Petit taxis with the meter (compteur) on; Careem in big cities.",
+      "ride": "Petit taxis with the meter (compteur) on; inDrive in big cities.",
       "tricks": [
         [
           "map",
@@ -724,7 +724,7 @@
     },
     "South Africa": {
       "night": 1,
-      "ride": "Uber or Bolt from the door; never walk after dark.",
+      "ride": "Uber or Bolt, from the door.",
       "tricks": [
         [
           "card",
@@ -787,7 +787,7 @@
         [
           "friends",
           "Flycatchers",
-          "Touts in Arusha and Moshi sell cheap safaris. Book with known firms."
+          "Street touts sell cheap safaris and tours. Book with known firms or through your stay."
         ]
       ]
     },
@@ -845,7 +845,7 @@
     },
     "United Kingdom": {
       "night": 3,
-      "ride": "Uber, Bolt or black cabs. Night Tube runs Fri–Sat in London.",
+      "ride": "Uber, Bolt or licensed taxis. Book minicabs, never hail them.",
       "tricks": [
         [
           "taxi",
@@ -907,13 +907,13 @@
       "tricks": [
         [
           "cup",
-          "Bar touts",
+          "Touts in nightlife streets",
           "Touts in Kabukicho and Roppongi lead to huge bills. Never follow one."
         ]
       ]
     },
     "osaka": {
-      "dark": "Around Shinsekai and Tobita late at night, stay on main streets."
+      "dark": "Side streets around Shinsekai and Tobita."
     },
     "bangkok": {
       "night": 3,
@@ -968,7 +968,7 @@
       "tricks": [
         [
           "cup",
-          "Tea house",
+          "Tea house trick",
           "Friendly ‘students’ near Tiananmen invite you for tea; the bill is huge."
         ],
         ["sign", "Art students", "A visit to a student art show ends with a hard sell. Decline."]
@@ -978,7 +978,7 @@
       "tricks": [
         [
           "cup",
-          "Tea house",
+          "Tea house trick",
           "Friendly English speakers on Nanjing Road invite you for tea; huge bill."
         ]
       ]
@@ -1056,7 +1056,8 @@
       ]
     },
     "paris": {
-      "dark": "Around Gare du Nord, Stalingrad and Châtelet late at night."
+      "dark": "Around Gare du Nord, Stalingrad and Châtelet late at night.",
+      "ride": "Uber, G7 or Bolt. The metro is fine until about 1 am."
     },
     "london": {
       "tricks": [
@@ -1066,7 +1067,8 @@
           "Phone grabs",
           "Phones snatched by passing e-bike riders. Step back from the kerb."
         ]
-      ]
+      ],
+      "ride": "Black cabs, Uber or Bolt. Night Tube runs Fri–Sat."
     },
     "cairo": {
       "tricks": [
@@ -1124,7 +1126,7 @@
       ]
     },
     "nairobi": {
-      "dark": "The CBD after dark; ride from door to door."
+      "dark": "The CBD and River Road."
     },
     "cusco": {
       "tricks": [
@@ -1133,15 +1135,15 @@
           "Photo with llamas",
           "Women in costume ask for money after photos. Agree first or skip."
         ],
-        ["taxi", "Unofficial taxis", "Only use taxis your stay calls, especially from bars."]
+        ["taxi", "Fake taxis", "Only use taxis your stay calls, especially from bars."]
       ]
     },
     "lima": {
-      "dark": "The centre at night; Miraflores and Barranco are calmer."
+      "dark": "The centre; Miraflores and Barranco are calmer."
     },
     "la-paz": {
       "night": 1,
-      "dark": "Most streets after dark; ride everywhere."
+      "dark": "El Alto and quiet streets around the cemetery."
     },
     "rio-de-janeiro": {
       "dark": "Beaches after dark; Centro and Lapa side streets late.",
@@ -1166,7 +1168,7 @@
       ]
     },
     "quito": {
-      "dark": "The old town after dark; take an app taxi."
+      "dark": "The old town’s quiet streets; Mariscal side streets."
     },
     "medellin": {
       "dark": "El Centro after dark.",
@@ -1180,7 +1182,7 @@
       ]
     },
     "bogota": {
-      "dark": "La Candelaria after dark; ride from door to door.",
+      "dark": "La Candelaria’s side streets.",
       "tricks": [
         [
           "cup",
@@ -1223,7 +1225,7 @@
     "new-york": {
       "tricks": [
         ["friends", "Costume characters", "Times Square characters want money after a photo."],
-        ["friends", "Free CD", "A ‘gift’ CD, then a demand for money. Walk on."]
+        ["friends", "CD sellers", "A ‘gift’ CD, then a demand for money. Walk on."]
       ]
     },
     "san-francisco": {
@@ -1258,7 +1260,7 @@
       "tricks": [
         [
           "friends",
-          "Rosemary",
+          "Rosemary sprig",
           "A sprig of rosemary and a palm reading, then a fee. Say no thanks."
         ]
       ]
@@ -1288,7 +1290,7 @@
     },
     "krakow": {
       "tricks": [
-        ["cup", "Club bill", "Invited to a club by friendly women; huge bill. Choose your own."]
+        ["cup", "Bar bill", "Invited to a club by friendly women; huge bill. Choose your own."]
       ]
     },
     "delhi": {
@@ -1356,7 +1358,7 @@
     },
     "johannesburg": {
       "night": 1,
-      "dark": "Walk nowhere after dark; ride door to door."
+      "dark": "The CBD, Hillbrow and Yeoville."
     },
     "zanzibar": {
       "tricks": [
@@ -1411,7 +1413,7 @@
       "tricks": [
         [
           "friends",
-          "String bracelets",
+          "Bracelet sellers",
           "At the Duomo, a string tied to your wrist, then a fee. Keep walking."
         ]
       ]
@@ -1422,13 +1424,20 @@
       ]
     },
     "copenhagen": {
-      "tricks": [["coin", "Christiania", "No photos and no running in Pusher Street."]]
+      "tricks": [
+        [
+          "walk",
+          "Bike lanes",
+          "Bikes are fast and don’t stop. Look both ways before you step off the kerb."
+        ]
+      ],
+      "ride": "Dantaxi or rank taxis; the metro runs all night."
     },
     "chicago": {
-      "dark": "Stay on busy streets downtown late."
+      "dark": "Quiet side streets away from the Loop and River North."
     },
     "new-orleans": {
-      "dark": "Off-Bourbon side streets late; take a ride home.",
+      "dark": "Dark side streets off Bourbon and in the Marigny.",
       "tricks": [
         [
           "friends",
@@ -1436,6 +1445,9 @@
           "“I bet I know where you got your shoes” then a fee. Say no and walk on."
         ]
       ]
+    },
+    "brussels": {
+      "ride": "Uber or rank taxis. The metro runs until about midnight."
     }
   }
 }

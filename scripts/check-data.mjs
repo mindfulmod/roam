@@ -372,6 +372,22 @@ for (const id of meta.cityOrder) {
       err(`safe ${id}: dark, one line`);
     if (v.tricks) tricks(`safe ${id}`, v.tricks);
   }
+  // A city's trick and its country's can't be the same trick under two names: the app drops
+  // a country trick only when the name matches exactly ("Tea house" vs "Tea house trick").
+  const cityCountry = Object.fromEntries(
+    await Promise.all(
+      Object.keys(sf.cities).map(async (id) => [
+        id,
+        (await readJson(`data/cities/${id}.json`)).country,
+      ]),
+    ),
+  );
+  const low = (x) => x.toLowerCase();
+  for (const [id, v] of Object.entries(sf.cities))
+    for (const [, a] of v.tricks || [])
+      for (const [, b] of sf.countries[cityCountry[id]]?.tricks || [])
+        if (a !== b && (low(a).includes(low(b)) || low(b).includes(low(a))))
+          err(`safe ${id}: trick "${a}" doubles the country's "${b}"; use one name`);
 }
 // Money at a glance (data/money.json, src/money.js): a tipping chip for every country.
 {
