@@ -40,6 +40,7 @@ export const FEATURE_FILES = [
   'src/wherestay.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/jetlag.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they go in a second
 // script (late.<hash>.js) that loads with the rest of the data (loadMore in src/app/01-core.js).
