@@ -50,6 +50,10 @@ const roofs = (await readJson('data/roof.json')).places;
 for (const c of cities)
   for (const it of c.items)
     if (roofs[it.id]) [it.roof, it.when] = [roofs[it.id][0], roofs[it.id][1].split(' ')];
+// Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
+// (src/pack.js): highs, lows, rainy days, humidity.
+const climate = (await readJson('data/climate.json')).cities;
+for (const c of cities) if (climate[c.id]) c.climate = climate[c.id];
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -132,6 +136,7 @@ const CITY_DETAIL = [
   'money',
   'arrive',
   'stayAreas',
+  'climate',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -358,6 +363,8 @@ const css =
   (await read('src/wherestay.css')) +
   '\n' +
   (await read('src/nownear.css')) +
+  '\n' +
+  (await read('src/pack.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.

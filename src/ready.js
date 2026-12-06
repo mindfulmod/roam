@@ -22,6 +22,7 @@ const RD_DUE = {
   cash: 7,
   plug: 7,
   data: 7,
+  pack: 3,
   offline: 2,
 };
 const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
@@ -178,6 +179,14 @@ function rdItems() {
         : `<p>${esc(plugs[0][1].plugs)}</p>`,
     );
   add('data', 'phone', 'Phone data', 'eSIM or roaming plan');
+  // What to pack for this trip's weather and places (src/pack.js).
+  add(
+    'pack',
+    'bag',
+    'Pack',
+    pkShort(),
+    `${S.startDate && pkCount().l.dated ? `<ul class="pk-tiles mini">${pkList().stops.map(pkTile).join('')}</ul>` : ''}<button class="btn light small" data-action="pk-open">${icon('bag')} Open the list</button>`,
+  );
   add(
     'offline',
     'download',
@@ -191,6 +200,7 @@ function rdItems() {
     done:
       S.checklist.includes('rd-' + r.id) ||
       (r.id === 'offline' && offReady()) ||
+      (r.id === 'pack' && pkDone()) ||
       (r.id === 'stays' && r.short === 'Every city set'),
   }));
 }
@@ -277,7 +287,7 @@ function rdTodayHtml(dates) {
       ? `<details class="rd-arrive"${here.arrive ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
       : '';
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${nnTodayHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}<button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${d.to ? '' : pkTodayHtml(here, dates.today)}${nnTodayHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}<button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
 }
 
 // The card for the plan's dates, or nothing once the trip is over.

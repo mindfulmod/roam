@@ -1,0 +1,331 @@
+/* Pack for this trip (src/pack.js): weather as luggage tags, clothes as counted stamps, then a
+   short tick list. Same family as the Money card: paper, round ticks, two-lane rules. */
+.pk-sheet {
+  padding: 4px 16px 26px;
+}
+.pk-sheet h2 {
+  margin: 12px 0 12px;
+  padding-right: 48px;
+}
+/* Month chips, only while the plan has no dates. */
+.pk-months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.pk-months button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pk-months button.on {
+  background: var(--teal-fill);
+  border-color: var(--teal-fill);
+  color: #fff;
+}
+/* Usual weather: one luggage tag per city, with a punched hole and a string. */
+.pk-tiles {
+  display: flex;
+  gap: 10px;
+  margin: 0 -16px 18px;
+  padding: 6px 16px 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.pk-tiles::-webkit-scrollbar {
+  display: none;
+}
+.pk-tile {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  min-width: 132px;
+  padding: 22px 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: 22px 22px 14px 14px;
+  background: var(--k-fff-s);
+  scroll-snap-align: start;
+}
+.pk-tile::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px var(--teal-fill),
+    0 0 0 3px var(--teal2);
+  background: var(--paper);
+}
+.pk-city {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.pk-sky .icon {
+  width: 34px;
+  height: 34px;
+}
+.sky-sun .pk-sky {
+  color: var(--teal);
+}
+.pk-temp {
+  display: grid;
+  line-height: 1.05;
+}
+.pk-temp b {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.pk-temp small,
+.pk-rain,
+.pk-when {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pk-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.pk-rain .icon {
+  width: 14px;
+  height: 14px;
+}
+.pk-when {
+  justify-self: end;
+}
+.pk-tile.none {
+  color: var(--muted);
+}
+.pk-tiles.mini {
+  margin: 4px 0 12px;
+  padding: 6px 0 4px;
+}
+/* Groups: a heading with a two-lane rule under it. */
+.pk-group {
+  margin: 0 0 18px;
+}
+.pk-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+  padding-bottom: 7px;
+  font-size: 17px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 34px 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 calc(100% - 4px) / 34px 2px no-repeat;
+}
+.pk-group h3 .icon {
+  width: 20px;
+  height: 20px;
+}
+.pk-group h3 small {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--muted);
+}
+/* Clothes: counted stamps, tap to tick. */
+.pk-clothes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-clothes label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 76px;
+  padding: 8px 6px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pk-clothes input,
+.pk-rows input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pk-clothes b {
+  font-size: 26px;
+  line-height: 1;
+}
+.pk-clothes span {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.pk-clothes label:has(input:focus-visible),
+.pk-rows label:has(input:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.pk-clothes .done label {
+  border-style: solid;
+  border-color: var(--teal-fill);
+  background: var(--teal2);
+  transform: rotate(-1.5deg);
+}
+.pk-clothes .done b {
+  color: var(--teal);
+}
+/* Rows: round tick, icon, words, and the cities in small type. */
+.pk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-rows label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.pk-rows li:last-child label {
+  border-bottom: 0;
+}
+.pk-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pk-box .icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 4.6;
+}
+.pk-row.done .pk-box {
+  background: var(--teal-fill);
+  border-color: var(--teal-fill);
+  color: #fff;
+  transform: scale(1.08);
+}
+.pk-ico {
+  flex: none;
+  color: var(--muted);
+}
+.pk-ico .icon {
+  width: 22px;
+  height: 22px;
+}
+.pk-what {
+  display: grid;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.pk-what small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pk-row.done .pk-what {
+  color: var(--muted);
+}
+.pk-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--teal2);
+  font-weight: 600;
+}
+.pk-tip .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.pk-foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pk-foot a {
+  color: inherit;
+}
+/* Today: the usual weather, one quiet line. */
+.pk-today .icon + span .icon {
+  width: 16px;
+  height: 16px;
+  margin: 0 2px 0 4px;
+  vertical-align: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-clothes label,
+  .pk-box {
+    transition: none;
+  }
+  .pk-clothes .done label {
+    transform: none;
+  }
+}
+/* More city ideas, folded so the list stays short. */
+.pk-more summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.pk-more summary::-webkit-details-marker {
+  display: none;
+}
+.pk-more summary .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+.pk-more[open] summary .icon {
+  transform: rotate(180deg);
+}
