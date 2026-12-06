@@ -7,6 +7,8 @@ const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.met
 const arrival = JSON.parse(
   await readFile(new URL('../data/arrival.json', import.meta.url), 'utf8'),
 );
+// Airport and rail sites often turn away scripts (403) while the page opens fine in a browser.
+const arrivalUrls = new Set(Object.values(arrival.cities).flatMap((a) => a.hubs.map((h) => h.url)));
 const urls = [
   ...new Set([
     ...[...Object.values(guide.countries), ...Object.values(guide.cities)].flatMap((g) =>
@@ -27,6 +29,7 @@ async function check(url) {
       if (r.status === 404 || r.status === 410) return bad.push(`${r.status} ${url}`);
       // The IEC site turns away scripts; the page itself is fine in a browser.
       if (r.status === 403 && url.startsWith('https://www.iec.ch/')) return;
+      if (r.status === 403 && arrivalUrls.has(url)) return;
       if (r.ok) {
         // travel.gc.ca answers 200 with its search page for unknown countries.
         if (url.includes('travel.gc.ca') && !r.url.includes('/destinations/'))
