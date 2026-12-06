@@ -1,13 +1,19 @@
 // After the trip (#/story/my-trip-…, #/story/t-…): once your own trip is over, its story opens
 // with a little road of three stamps, the same family as "Plan in four steps":
-//   Favourites: tap your best photos. Only they go in the story, the first is its cover.
-//   Story: a drafted title and line ("From the first place to the last"), yours to change.
+//   Days: one day at a time, tap the day's photo and one word for how it felt. A star marks the
+//         best day, whose photo becomes the cover. Picking one photo per day, not from the
+//         whole camera roll, keeps the choice small (photo overload is what stalls albums).
+//   Story: a title and line drafted from the log and your words ("Calm in Kyoto, tasty in
+//          Osaka"), yours to change.
 //   Share: a postcard of the trip (cover, route, dates) to send to friends who were not there,
 //          and, on a trip logged together, the friends you choose to let see the whole story.
 // A trip logged together has no favourites or title here: those belong to the whole group.
 // Kept on this phone under WU_KEY, by story id. The log itself is never changed.
 const WU_KEY = 'roam-wrapup';
+const WU_FEELS = ['Wow', 'Fun', 'Calm', 'Tasty', 'Cosy', 'Lovely', 'Wild', 'Tiring'];
 let wuOpen = null,
+  wuDay = 0, // the day open in the Days step, of story wuDayOf
+  wuDayOf = '',
   wuCard = null; // the postcard of the story open now: { id, url, blob }
 
 function wuAll() {
@@ -24,10 +30,21 @@ function wuGet(id) {
     fav: Array.isArray(v?.fav) ? v.fav.filter((x) => typeof x === 'string').slice(0, 60) : null,
     title: typeof v?.title === 'string' ? v.title.slice(0, 80) : '',
     blurb: typeof v?.blurb === 'string' ? v.blurb.slice(0, 120) : '',
+    day: wuMap(v?.day),
+    feel: Object.fromEntries(
+      Object.entries(wuMap(v?.feel)).filter(([, w]) => WU_FEELS.includes(w)),
+    ),
+    best: typeof v?.best === 'string' ? v.best : '',
     done: Array.isArray(v?.done) ? v.done.filter((x) => typeof x === 'string') : [],
     shut: v?.shut === true,
+    nudge: { n: Number(v?.nudge?.n) || 0, until: String(v?.nudge?.until || '') },
   };
 }
+// { "2027-07-12": "…" } with only string values.
+const wuMap = (o) =>
+  o && typeof o === 'object' && !Array.isArray(o)
+    ? Object.fromEntries(Object.entries(o).filter(([, x]) => typeof x === 'string'))
+    : {};
 function wuSet(id, fn) {
   const all = wuAll(),
     v = wuGet(id);
@@ -45,14 +62,34 @@ function wuApply(st, id) {
   const v = wuGet(id),
     stops = st.days.flatMap((d) => d.stops);
   st.allPhotos = stops.flatMap((s) => s.photos.map((x) => x.id));
+  st.dayPhotos = Object.fromEntries(
+    st.days.map((d) => [d.date, d.stops.flatMap((s) => s.photos.map((x) => x.id))]),
+  );
   const name = (s) => (s.place ? P[s.place]?.name : s.name) || '',
     first = name(stops[0]),
     last = name(stops.at(-1));
+  for (const d of st.days) {
+    if (v.feel[d.date]) d.feel = v.feel[d.date];
+    if (v.best === d.date) d.best = true;
+  }
   st.draftTitle = st.title;
-  st.draftBlurb = first && last && first !== last ? `From ${first} to ${last}` : st.blurb;
+  st.draftBlurb =
+    wuFeelLine(st.days) ||
+    (first && last && first !== last ? `From ${first} to ${last}` : st.blurb);
   st.blurb = v.blurb || st.draftBlurb;
   if (v.title) st.title = v.title;
-  if (v.fav?.length) {
+  const picks = st.days.map((d) => v.day[d.date]).filter((x) => x && st.allPhotos.includes(x));
+  if (picks.length) {
+    // One photo for each day you picked one; a day you skipped keeps all of its photos.
+    for (const d of st.days) {
+      const x = v.day[d.date];
+      if (x && st.dayPhotos[d.date].includes(x))
+        for (const s of d.stops) s.photos = s.photos.filter((p) => p.id === x);
+    }
+    const cover = [v.day[v.best], ...picks].find((x) => x && PHOTO[x]);
+    if (cover) st.cover = cover;
+  } else if (v.fav?.length) {
+    // Picks made before the Days step: favourites from the whole trip, the first is the cover.
     const fav = new Set(v.fav);
     for (const s of stops) s.photos = s.photos.filter((x) => fav.has(x.id));
     const cover = v.fav.find((x) => PHOTO[x] && st.allPhotos.includes(x));
@@ -60,19 +97,27 @@ function wuApply(st, id) {
   }
   return st;
 }
+// "Wow in Tokyo, calm in Kyoto": the first word given in each city (the best day's first),
+// three cities at most. Empty with no words.
+function wuFeelLine(days) {
+  const by = new Map();
+  for (const d of [...days.filter((x) => x.best), ...days])
+    if (d.feel && d.city && !by.has(d.city)) by.set(d.city, d.feel);
+  const parts = [...by].slice(0, 3).map(([c, w], i) => `${i ? w.toLowerCase() : w} in ${c}`);
+  return parts.join(', ');
+}
 
 // ------------------------------------------------------------------------------ the card
 function wuSteps(id, st) {
   const v = wuGet(id),
     shared = Boolean(st.shared);
   return [
-    !shared &&
-      st.allPhotos?.length && {
-        key: 'fav',
-        label: 'Favourites',
-        ico: 'heart',
-        done: v.done.includes('fav'),
-      },
+    !shared && {
+      key: 'days',
+      label: 'Days',
+      ico: 'camera',
+      done: v.done.includes('days') || v.done.includes('fav'),
+    },
     !shared && { key: 'story', label: 'Story', ico: 'pencil', done: v.done.includes('story') },
     { key: 'share', label: 'Share', ico: 'share', done: v.done.includes('share') },
   ].filter(Boolean);
@@ -84,6 +129,14 @@ function wuCardHtml(id, m) {
   if (tpOfStory(id)?.now !== 'story') return '';
   const v = wuGet(id),
     steps = wuSteps(id, st);
+  if (wuDayOf !== id) {
+    // A story opens at its first day with nothing picked yet.
+    wuDayOf = id;
+    wuDay = Math.max(
+      0,
+      st.days.findIndex((d) => !v.day[d.date] && !v.feel[d.date]),
+    );
+  }
   if (v.shut || steps.every((s) => s.done)) return '';
   const open = steps.find((s) => s.key === wuOpen) || steps.find((s) => !s.done);
   return `<section class="ps-card wu-card" aria-label="Turn the trip into a story"><button class="iconbtn wu-shut" data-action="wu-shut" aria-label="Not now">${icon('close')}</button>${
@@ -100,22 +153,39 @@ function wuCardHtml(id, m) {
 function wuPanel(key, id, m) {
   const st = m.st,
     v = wuGet(id);
-  if (key === 'fav') {
-    const fav = v.fav || [];
-    return `<p class="wu-hint">${icon('heart')}<span>Tap your best. The first is the cover.</span></p><div class="wu-grid" role="group" aria-label="Your photos">${st.allPhotos
-      .filter((x) => PHOTO[x])
-      .map((x) => {
-        const n = fav.indexOf(x);
-        return `<button class="wu-ph${n >= 0 ? ' on' : ''}" data-action="wu-fav" data-id="${esc(x)}" aria-pressed="${n >= 0}" aria-label="Photo ${st.allPhotos.indexOf(x) + 1}"><img src="${esc(PHOTO[x].data)}" alt="" decoding="async"><i aria-hidden="true">${icon('heart')}</i>${n === 0 ? `<em>Cover</em>` : ''}</button>`;
-      })
-      .join(
-        '',
-      )}</div><div class="wu-foot"><span class="wu-count" aria-live="polite">${icon('heart')}<b>${fav.length}</b></span><button class="btn" data-action="wu-ok" data-id="fav">Done</button></div>`;
-  }
+  if (key === 'days') return wuDaysHtml(st, v);
   if (key === 'story')
     return `<div class="wu-draft">${st.cover && PHOTO[st.cover] ? `<img src="${esc(PHOTO[st.cover].data)}" alt="" decoding="async">` : `<span class="wu-noimg">${icon('route')}</span>`}<div><label class="sr-only" for="wu-title">Title</label><input id="wu-title" class="wu-title" maxlength="80" value="${esc(st.title)}" placeholder="${esc(st.draftTitle || '')}"><label class="sr-only" for="wu-blurb">One line</label><input id="wu-blurb" class="wu-blurb" maxlength="120" value="${esc(st.blurb)}" placeholder="${esc(st.draftBlurb || '')}"></div></div><div class="wu-foot"><span></span><button class="btn" data-action="wu-ok" data-id="story">Looks good</button></div>`;
   const friends = st.shared && bkSignedIn();
   return `<div class="wu-post" data-story="${esc(id)}">${wuCard?.id === id ? `<img src="${wuCard.url}" alt="Postcard of the trip">` : `<span class="wu-wait">${icon('route')}</span>`}</div><div class="wu-acts"><button class="btn" data-action="wu-send">${icon('share')} Send</button><button class="btn ghost" data-action="wu-save">${icon('download')} Save</button>${friends ? `<button class="btn ghost" data-action="wu-friends">${icon('friends')} Who can see it</button>` : ''}</div>`;
+}
+
+// One day at a time: its photos (tap one), one word, and a star for the best day.
+function wuDaysHtml(st, v) {
+  const days = st.days,
+    i = Math.min(Math.max(wuDay, 0), days.length - 1),
+    d = days[i],
+    ids = (st.dayPhotos?.[d.date] || []).filter((x) => PHOTO[x]),
+    pick = v.day[d.date],
+    many = days.length > 9,
+    last = i === days.length - 1;
+  const pips = many
+    ? `<span class="wu-of">${i + 1} / ${days.length}</span>`
+    : `<span class="wu-pips" aria-hidden="true">${days.map((x, j) => `<i class="${j === i ? 'on' : v.day[x.date] || v.feel[x.date] ? 'did' : ''}"></i>`).join('')}</span>`;
+  return `<div class="wu-days" data-date="${esc(d.date)}"><div class="wu-dayhead">${pips}<span class="wu-dayname"><b>Day ${i + 1}</b>${esc(d.city || '')}</span><button class="wu-best${v.best === d.date ? ' on' : ''}" data-action="wu-best" aria-pressed="${v.best === d.date}" aria-label="Best day">${icon('star')}</button></div>${
+    ids.length
+      ? `<div class="wu-strip" role="radiogroup" aria-label="Photo of day ${i + 1}">${ids
+          .map(
+            (x, n) =>
+              `<button class="wu-ph${x === pick ? ' on' : ''}" role="radio" data-action="wu-pick" data-id="${esc(x)}" aria-checked="${x === pick}" aria-label="Photo ${n + 1}"><img src="${esc(PHOTO[x].data)}" alt="" decoding="async"><i aria-hidden="true">${icon('check')}</i></button>`,
+          )
+          .join('')}</div>`
+      : ''
+  }<div class="wu-feels" role="radiogroup" aria-label="One word for day ${i + 1}">${WU_FEELS.map((w) => `<button class="chip${v.feel[d.date] === w ? ' active' : ''}" role="radio" data-action="wu-feel" data-id="${w}" aria-checked="${v.feel[d.date] === w}">${w}</button>`).join('')}</div><div class="wu-foot">${i ? `<button class="btn ghost" data-action="wu-dgo" data-id="-1">${icon('left')}<span class="sr-only">Day before</span></button>` : '<span></span>'}${
+    last
+      ? `<button class="btn" data-action="wu-ok" data-id="days">Done</button>`
+      : `<button class="btn${pick || v.feel[d.date] ? '' : ' ghost'}" data-action="wu-dgo" data-id="1">${pick || v.feel[d.date] ? 'Next day' : 'Skip'}</button>`
+  }</div></div>`;
 }
 
 // ------------------------------------------------------------------------------ the postcard
@@ -281,6 +351,39 @@ async function wuSave(id) {
   toast('Postcard saved.');
 }
 
+// ------------------------------------------------------------------------------ back home
+// One quiet card on the home page, from the day after a trip ends, for three weeks: soon enough
+// that the trip is still fresh (the glow of a holiday fades within weeks), late enough to have
+// slept first. "Not now" waits four days; a second "Not now" ends it. Gone once the story is
+// shared or its card put away. Never a count, never a red dot.
+function wuNudgeHtml() {
+  const today = tlToday();
+  for (const t of tpTrips()) {
+    if (t.now !== 'story' || t.sample || tpBare(t) || !t.story?.startsWith('#/story/')) continue;
+    const id = t.story.slice(8),
+      since = tpDays(t.to, today),
+      v = wuGet(id);
+    if (since < 1 || since > 21 || v.shut || v.done.includes('share') || v.nudge.n >= 2) continue;
+    if (v.nudge.until && today < v.nudge.until) continue;
+    return `<section class="wu-nudge" data-story="${esc(id)}"><a href="${esc(t.story)}">${t.cover && (PHOTO[t.cover] || P[t.cover]) ? photoTag(t.cover) : `<i>${icon('route')}</i>`}<span><strong>Welcome home</strong><small>${esc(t.title)}: a story in three taps</small></span></a><button class="iconbtn" data-action="wu-later" aria-label="Not now">${icon('close')}</button></section>`;
+  }
+  return '';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action="wu-later"]'),
+    box = b?.closest('.wu-nudge');
+  if (!box) return;
+  const id = box.dataset.story;
+  wuSet(id, (v) => {
+    v.nudge.n++;
+    v.nudge.until = tpShift(tlToday(), 4);
+  });
+  box.remove();
+  toast(
+    wuGet(id).nudge.n < 2 ? 'Okay. Once more in a few days.' : 'Okay. It waits under Your trips.',
+  );
+});
+
 // ------------------------------------------------------------------------------ changes
 function wuDraw() {
   const card = $('.wu-card'),
@@ -299,6 +402,12 @@ function wuRebuild(id) {
     renderStory(id);
     window.scrollTo(0, y);
   });
+}
+// Only the open step's panel, so the stamps and the page stay still while you go day by day.
+function wuPanelDraw() {
+  const box = $('.wu-panel');
+  if (!box || !storyNow) return wuDraw();
+  box.innerHTML = wuPanel(wuOpen || 'days', storyNow.id, storyNow);
 }
 function wuTick(id, key) {
   wuSet(id, (v) => (v.done = [...new Set([...v.done, key])]));
@@ -323,21 +432,36 @@ document.addEventListener('click', (e) => {
         renderStory(id);
       },
     });
-  } else if (a === 'wu-fav') {
-    const x = b.dataset.id;
+  } else if (a === 'wu-dgo') {
+    wuDay += Number(b.dataset.id);
+    wuPanelDraw();
+  } else if (a === 'wu-pick' || a === 'wu-feel' || a === 'wu-best') {
+    const date = b.closest('.wu-days')?.dataset.date;
+    if (!date) return;
     wuSet(id, (v) => {
-      const f = v.fav || [];
-      v.fav = f.includes(x) ? f.filter((y) => y !== x) : [...f, x];
+      if (a === 'wu-best') v.best = v.best === date ? '' : date;
+      else {
+        const m = a === 'wu-pick' ? v.day : v.feel;
+        if (m[date] === b.dataset.id) delete m[date];
+        else m[date] = b.dataset.id;
+      }
     });
-    const fav = wuGet(id).fav;
-    $$('.wu-ph').forEach((el) => {
-      const n = fav.indexOf(el.dataset.id);
-      el.classList.toggle('on', n >= 0);
-      el.setAttribute('aria-pressed', String(n >= 0));
-      el.querySelector('em')?.remove();
-      if (n === 0) el.insertAdjacentHTML('beforeend', '<em>Cover</em>');
-    });
-    $('.wu-count b').textContent = fav.length;
+    wuPanelDraw();
+    // A word given on a day whose photo is picked (or that has none) moves on to the next day.
+    const v = wuGet(id),
+      st = storyNow.st,
+      n = st.days.length;
+    if (
+      a === 'wu-feel' &&
+      v.feel[date] &&
+      wuDay < n - 1 &&
+      (v.day[date] || !st.dayPhotos?.[date]?.some((x) => PHOTO[x]))
+    )
+      setTimeout(() => {
+        if ($('.wu-days')?.dataset.date !== date) return;
+        wuDay++;
+        wuPanelDraw();
+      }, 450);
   } else if (a === 'wu-ok') {
     const key = b.dataset.id;
     if (key === 'story') {
