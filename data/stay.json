@@ -1,4309 +1,3838 @@
 {
- "checked": "Dec 2026",
- "cities": {
-  "amsterdam": {
-   "areas": [
-    {
-     "name": "Canal Ring (Grachtengordel)",
-     "lat": 52.369,
-     "lon": 4.887,
-     "r": 900,
-     "photo": "amsterdam-canal-ring",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "The classic canals; walk everywhere."
-    },
-    {
-     "name": "Jordaan",
-     "lat": 52.376,
-     "lon": 4.881,
-     "r": 600,
-     "photo": "amsterdam-anne-frank-house",
-     "for": [
-      "quiet",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Narrow lanes, cafes and markets."
-    },
-    {
-     "name": "De Pijp",
-     "lat": 52.354,
-     "lon": 4.893,
-     "r": 700,
-     "photo": "amsterdam-albert-cuyp-market",
-     "for": [
-      "food",
-      "night",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Albert Cuyp market and bars."
-    },
-    {
-     "name": "Museum Quarter",
-     "lat": 52.358,
-     "lon": 4.88,
-     "r": 600,
-     "photo": "amsterdam-rijksmuseum",
-     "for": [
-      "family",
-      "luxe"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Rijksmuseum and Vondelpark."
+  "checked": "Dec 2026",
+  "cities": {
+    "amsterdam": {
+      "areas": [
+        {
+          "name": "Canal Ring (Grachtengordel)",
+          "lat": 52.369,
+          "lon": 4.887,
+          "r": 900,
+          "photo": "amsterdam-canal-ring",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "The classic canals; walk everywhere."
+        },
+        {
+          "name": "Jordaan",
+          "lat": 52.376,
+          "lon": 4.881,
+          "r": 600,
+          "photo": "amsterdam-anne-frank-house",
+          "for": ["quiet", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Narrow lanes, cafes and markets."
+        },
+        {
+          "name": "De Pijp",
+          "lat": 52.354,
+          "lon": 4.893,
+          "r": 700,
+          "photo": "amsterdam-albert-cuyp-market",
+          "for": ["food", "night", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Albert Cuyp market and bars."
+        },
+        {
+          "name": "Museum Quarter",
+          "lat": 52.358,
+          "lon": 4.88,
+          "r": 600,
+          "photo": "amsterdam-rijksmuseum",
+          "for": ["family", "luxe"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Rijksmuseum and Vondelpark."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Amsterdam",
+          "url": "https://en.wikivoyage.org/wiki/Amsterdam"
+        },
+        {
+          "title": "I amsterdam (official)",
+          "url": "https://www.iamsterdam.com/en"
+        }
+      ]
+    },
+    "athens": {
+      "areas": [
+        {
+          "name": "Plaka",
+          "local": "Πλάκα",
+          "lat": 37.972,
+          "lon": 23.729,
+          "r": 500,
+          "photo": "athens-plaka-lanes",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Under the Acropolis; quaint, touristy."
+        },
+        {
+          "name": "Koukaki",
+          "local": "Κουκάκι",
+          "lat": 37.965,
+          "lon": 23.724,
+          "r": 500,
+          "photo": "athens-acropolis-museum",
+          "for": ["quiet", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Calm streets by the Acropolis Museum."
+        },
+        {
+          "name": "Monastiraki & Psyrri",
+          "local": "Μοναστηράκι",
+          "lat": 37.978,
+          "lon": 23.724,
+          "r": 500,
+          "photo": "athens-monastiraki-flea-market-lanes",
+          "for": ["night", "budget", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Flea market, rooftops and bars."
+        },
+        {
+          "name": "Syntagma",
+          "local": "Σύνταγμα",
+          "lat": 37.9755,
+          "lon": 23.735,
+          "r": 500,
+          "photo": "athens-temple-of-olympian-zeus",
+          "for": ["hub", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Metro to the airport and port."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Athens",
+          "url": "https://en.wikivoyage.org/wiki/Athens"
+        },
+        {
+          "title": "This is Athens (official)",
+          "url": "https://www.thisisathens.org/"
+        }
+      ]
+    },
+    "bali": {
+      "areas": [
+        {
+          "name": "Seminyak",
+          "lat": -8.69,
+          "lon": 115.165,
+          "r": 1500,
+          "photo": "bali-bali-seminyak",
+          "for": ["beach", "food", "night"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 3,
+          "note": "Beach clubs and sunset dinners."
+        },
+        {
+          "name": "Canggu",
+          "lat": -8.648,
+          "lon": 115.138,
+          "r": 1800,
+          "photo": "bali-bali-canggu",
+          "for": ["beach", "budget", "food"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Surf, cafes and rice fields; traffic."
+        },
+        {
+          "name": "Sanur",
+          "lat": -8.688,
+          "lon": 115.262,
+          "r": 1500,
+          "photo": "bali-sanur-beach-path",
+          "for": ["quiet", "family", "beach"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Calm beach path; boats to the Nusa islands."
+        },
+        {
+          "name": "Uluwatu",
+          "lat": -8.816,
+          "lon": 115.11,
+          "r": 2500,
+          "photo": "bali-bali-padang-padang",
+          "for": ["luxe", "nature"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Clifftop temples and surf; far from all."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bali",
+          "url": "https://en.wikivoyage.org/wiki/Bali"
+        },
+        {
+          "title": "Wonderful Indonesia (official)",
+          "url": "https://www.indonesia.travel/gb/en/destinations/bali-nusa-tenggara/bali"
+        }
+      ]
+    },
+    "bangkok": {
+      "areas": [
+        {
+          "name": "Silom & Sathorn",
+          "lat": 13.726,
+          "lon": 100.53,
+          "r": 1000,
+          "photo": "bangkok-king-power-mahanakhon-skywalk",
+          "for": ["first", "night", "luxe"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Skytrain, Lumphini Park and riverside hotels."
+        },
+        {
+          "name": "Chinatown (Yaowarat)",
+          "lat": 13.74,
+          "lon": 100.51,
+          "r": 700,
+          "photo": "bangkok-yaowarat-food-walk",
+          "for": ["food", "night", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Street food at night; metro and river boats."
+        },
+        {
+          "name": "Old Town & Banglamphu",
+          "lat": 13.759,
+          "lon": 100.497,
+          "r": 1000,
+          "photo": "bangkok-grand-palace-and-wat-phra-kaew",
+          "for": ["old", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Grand Palace close; Khao San nearby."
+        },
+        {
+          "name": "Sukhumvit",
+          "lat": 13.734,
+          "lon": 100.562,
+          "r": 1500,
+          "photo": "bangkok-benchakitti-park",
+          "for": ["night", "food", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Skytrain, malls and endless food; far from old town."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bangkok",
+          "url": "https://en.wikivoyage.org/wiki/Bangkok"
+        },
+        {
+          "title": "Amazing Thailand (official)",
+          "url": "https://www.tourismthailand.org/Destinations/Provinces/Bangkok/219"
+        }
+      ]
+    },
+    "barcelona": {
+      "areas": [
+        {
+          "name": "Gothic Quarter & El Born",
+          "lat": 41.384,
+          "lon": 2.179,
+          "r": 700,
+          "photo": "barcelona-gothic-quarter-walk",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Medieval lanes, tapas bars; can be noisy."
+        },
+        {
+          "name": "Eixample",
+          "lat": 41.393,
+          "lon": 2.163,
+          "r": 1000,
+          "photo": "barcelona-casa-batllo",
+          "for": ["first", "food", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Gaudí houses and wide streets; easy metro."
+        },
+        {
+          "name": "Gràcia",
+          "lat": 41.403,
+          "lon": 2.156,
+          "r": 700,
+          "photo": "barcelona-park-guell",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Village squares and local cafes."
+        },
+        {
+          "name": "Barceloneta",
+          "lat": 41.379,
+          "lon": 2.189,
+          "r": 600,
+          "photo": "barcelona-barceloneta-beach",
+          "for": ["beach"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Beach at the door; busy in summer."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Barcelona",
+          "url": "https://en.wikivoyage.org/wiki/Barcelona"
+        },
+        {
+          "title": "Visit Barcelona (official)",
+          "url": "https://www.barcelonaturisme.com/wv3/en/"
+        }
+      ]
+    },
+    "beijing": {
+      "areas": [
+        {
+          "name": "Wangfujing & Dongcheng",
+          "local": "王府井",
+          "lat": 39.913,
+          "lon": 116.41,
+          "r": 900,
+          "photo": "beijing-forbidden-city-palace-museum",
+          "for": ["first", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Walk to the Forbidden City."
+        },
+        {
+          "name": "Hutongs (Nanluoguxiang)",
+          "local": "南锣鼓巷",
+          "lat": 39.937,
+          "lon": 116.403,
+          "r": 700,
+          "photo": "beijing-jingshan-park",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Courtyard hotels in old lanes."
+        },
+        {
+          "name": "Qianmen",
+          "local": "前门",
+          "lat": 39.896,
+          "lon": 116.398,
+          "r": 700,
+          "photo": "beijing-temple-of-heaven",
+          "for": ["old", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Old shopping street by Tiananmen."
+        },
+        {
+          "name": "Sanlitun",
+          "local": "三里屯",
+          "lat": 39.936,
+          "lon": 116.452,
+          "r": 700,
+          "photo": "beijing-sanlitun",
+          "for": ["night", "luxe"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Bars, malls and embassies."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Beijing",
+          "url": "https://en.wikivoyage.org/wiki/Beijing"
+        },
+        {
+          "title": "Visit Beijing (official)",
+          "url": "https://english.visitbeijing.com.cn/"
+        }
+      ]
+    },
+    "berlin": {
+      "areas": [
+        {
+          "name": "Mitte",
+          "lat": 52.52,
+          "lon": 13.405,
+          "r": 1200,
+          "photo": "berlin-museum-island",
+          "for": ["first", "old", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Museum Island and Brandenburg Gate."
+        },
+        {
+          "name": "Prenzlauer Berg",
+          "lat": 52.539,
+          "lon": 13.424,
+          "r": 900,
+          "photo": "berlin-prater-garten",
+          "for": ["quiet", "family", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy squares and cafes."
+        },
+        {
+          "name": "Kreuzberg",
+          "lat": 52.498,
+          "lon": 13.418,
+          "r": 1000,
+          "photo": "berlin-markthalle-neun",
+          "for": ["night", "food", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Clubs, canal and street food."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Berlin",
+          "url": "https://en.wikivoyage.org/wiki/Berlin"
+        },
+        {
+          "title": "visitBerlin (official)",
+          "url": "https://www.visitberlin.de/en"
+        }
+      ]
+    },
+    "budapest": {
+      "areas": [
+        {
+          "name": "District V (Belváros)",
+          "lat": 47.498,
+          "lon": 19.051,
+          "r": 700,
+          "photo": "budapest-st-stephens-basilica",
+          "for": ["first", "luxe"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Parliament, the river and bridges."
+        },
+        {
+          "name": "Jewish Quarter (District VII)",
+          "lat": 47.498,
+          "lon": 19.064,
+          "r": 600,
+          "photo": "budapest-jewish-quarter-ruin-bars",
+          "for": ["night", "food", "budget"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Ruin bars; loud at weekends."
+        },
+        {
+          "name": "Castle District (Buda)",
+          "lat": 47.501,
+          "lon": 19.034,
+          "r": 600,
+          "photo": "budapest-fishermans-bastion",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Views and cobbles; calm at night."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Budapest",
+          "url": "https://en.wikivoyage.org/wiki/Budapest"
+        },
+        {
+          "title": "Budapest Info (official)",
+          "url": "https://www.budapestinfo.hu/"
+        }
+      ]
+    },
+    "buenos-aires": {
+      "areas": [
+        {
+          "name": "Palermo",
+          "lat": -34.583,
+          "lon": -58.422,
+          "r": 1500,
+          "photo": "buenos-aires-japanese-garden",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Parks, cafes and late dinners."
+        },
+        {
+          "name": "Recoleta",
+          "lat": -34.588,
+          "lon": -58.393,
+          "r": 800,
+          "photo": "buenos-aires-recoleta",
+          "for": ["luxe", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Grand avenues and the cemetery."
+        },
+        {
+          "name": "San Telmo",
+          "lat": -34.621,
+          "lon": -58.373,
+          "r": 600,
+          "photo": "buenos-aires-plaza-mayo",
+          "for": ["old", "budget", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Tango, antiques and the Sunday fair."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Buenos Aires",
+          "url": "https://en.wikivoyage.org/wiki/Buenos_Aires"
+        },
+        {
+          "title": "Buenos Aires Turismo (official)",
+          "url": "https://turismo.buenosaires.gob.ar/en"
+        }
+      ]
+    },
+    "busan": {
+      "areas": [
+        {
+          "name": "Haeundae",
+          "local": "해운대",
+          "lat": 35.159,
+          "lon": 129.16,
+          "r": 1000,
+          "photo": "busan-haeundae-beach",
+          "for": ["beach", "first", "family"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "The big beach; subway to the centre."
+        },
+        {
+          "name": "Gwangalli",
+          "local": "광안리",
+          "lat": 35.153,
+          "lon": 129.1186,
+          "r": 700,
+          "photo": "busan-gwangalli-beach",
+          "for": ["beach", "night", "food"],
+          "walk": 1,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Bridge lights over the beach; bars and seafood."
+        },
+        {
+          "name": "Nampo & Jagalchi",
+          "local": "남포동",
+          "lat": 35.098,
+          "lon": 129.03,
+          "r": 700,
+          "photo": "busan-gukje-market",
+          "for": ["food", "budget", "old"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Fish market and old streets."
+        },
+        {
+          "name": "Seomyeon",
+          "local": "서면",
+          "lat": 35.158,
+          "lon": 129.059,
+          "r": 700,
+          "photo": "busan-seomyeon",
+          "for": ["hub", "night", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Subway hub, food and bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Busan",
+          "url": "https://en.wikivoyage.org/wiki/Busan"
+        },
+        {
+          "title": "Visit Busan (official)",
+          "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000000000000000&uc_seqs=&lang_cd=en"
+        }
+      ]
+    },
+    "cairo": {
+      "areas": [
+        {
+          "name": "Downtown",
+          "lat": 30.047,
+          "lon": 31.239,
+          "r": 800,
+          "photo": "cairo-egyptian-museum-in-tahrir",
+          "for": ["first", "budget", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Egyptian Museum and the metro."
+        },
+        {
+          "name": "Zamalek",
+          "lat": 30.06,
+          "lon": 31.223,
+          "r": 900,
+          "photo": "cairo-cairo-tower",
+          "for": ["quiet", "food"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Leafy island in the Nile; cafes and the tower."
+        },
+        {
+          "name": "Giza",
+          "lat": 29.985,
+          "lon": 31.14,
+          "r": 1500,
+          "photo": "cairo-giza-pyramids-and-sphinx",
+          "for": ["nature"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Pyramid views from the roof; far from the city."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo"
+        },
+        {
+          "title": "Experience Egypt (official)",
+          "url": "https://www.experienceegypt.eg/en"
+        }
+      ]
+    },
+    "cusco": {
+      "areas": [
+        {
+          "name": "Plaza de Armas",
+          "lat": -13.517,
+          "lon": -71.978,
+          "r": 500,
+          "photo": "cusco-historic-centre",
+          "for": ["first", "hub"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "The main square; flat, easy for altitude."
+        },
+        {
+          "name": "San Blas",
+          "lat": -13.515,
+          "lon": -71.973,
+          "r": 400,
+          "photo": "cusco-san-blas",
+          "for": ["old", "quiet", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Artisan quarter; steep steps at altitude."
+        },
+        {
+          "name": "San Pedro market area",
+          "lat": -13.521,
+          "lon": -71.984,
+          "r": 400,
+          "photo": "cusco-san-pedro",
+          "for": ["budget", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Cheap and local; train station for Machu Picchu nearby."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cusco",
+          "url": "https://en.wikivoyage.org/wiki/Cusco"
+        },
+        {
+          "title": "Peru Travel (official)",
+          "url": "https://www.peru.travel/en/destinations/cusco"
+        }
+      ]
+    },
+    "dubai": {
+      "areas": [
+        {
+          "name": "Downtown",
+          "lat": 25.197,
+          "lon": 55.274,
+          "r": 1000,
+          "photo": "dubai-burj-khalifa-observation-decks",
+          "for": ["first", "luxe", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Burj Khalifa, the mall and the fountains."
+        },
+        {
+          "name": "Dubai Marina & JBR",
+          "lat": 25.08,
+          "lon": 55.14,
+          "r": 1200,
+          "photo": "dubai-dubai-marina-walk",
+          "for": ["beach", "night"],
+          "walk": 1,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Beach walk and towers; far from old Dubai."
+        },
+        {
+          "name": "Deira & Al Fahidi",
+          "lat": 25.265,
+          "lon": 55.3,
+          "r": 1000,
+          "photo": "dubai-al-fahidi-historical-district",
+          "for": ["old", "budget", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Souks and the creek; close to the airport."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Dubai",
+          "url": "https://en.wikivoyage.org/wiki/Dubai"
+        },
+        {
+          "title": "Visit Dubai (official)",
+          "url": "https://www.visitdubai.com/en"
+        }
+      ]
+    },
+    "florence": {
+      "areas": [
+        {
+          "name": "Duomo & centre",
+          "lat": 43.772,
+          "lon": 11.256,
+          "r": 600,
+          "photo": "florence-duomo-and-brunelleschi-dome",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Everything on foot; busy by day."
+        },
+        {
+          "name": "Oltrarno",
+          "lat": 43.765,
+          "lon": 11.249,
+          "r": 600,
+          "photo": "florence-pitti-palace",
+          "for": ["food", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Artisans and trattorias across the river."
+        },
+        {
+          "name": "Santa Croce",
+          "lat": 43.769,
+          "lon": 11.262,
+          "r": 500,
+          "photo": "florence-basilica-of-santa-croce",
+          "for": ["night", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Wine bars and the market; lively nights."
+        },
+        {
+          "name": "Santa Maria Novella",
+          "lat": 43.775,
+          "lon": 11.249,
+          "r": 500,
+          "photo": "florence-mercato-centrale-lunch",
+          "for": ["hub", "budget"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "By the station; day trips easy."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Florence",
+          "url": "https://en.wikivoyage.org/wiki/Florence"
+        },
+        {
+          "title": "Feel Florence (official)",
+          "url": "https://www.feelflorence.it/en"
+        }
+      ]
+    },
+    "fuji-five-lakes": {
+      "areas": [
+        {
+          "name": "Kawaguchiko Station",
+          "local": "河口湖駅",
+          "lat": 35.499,
+          "lon": 138.768,
+          "r": 600,
+          "photo": "fuji-five-lakes-fuji-q-highland",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Buses from Tokyo and round the lakes."
+        },
+        {
+          "name": "Lake Kawaguchi north shore",
+          "local": "河口湖北岸",
+          "lat": 35.516,
+          "lon": 138.756,
+          "r": 1200,
+          "photo": "fuji-five-lakes-lake-kawaguchi",
+          "for": ["nature", "luxe"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Fuji across the water from your window."
+        },
+        {
+          "name": "Fujiyoshida",
+          "local": "富士吉田",
+          "lat": 35.484,
+          "lon": 138.798,
+          "r": 800,
+          "photo": "fuji-five-lakes-chureito-pagoda",
+          "for": ["budget", "old"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Chureito Pagoda and retro streets; cheaper."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Fuji Five Lakes",
+          "url": "https://en.wikivoyage.org/wiki/Fuji_Five_Lakes"
+        },
+        {
+          "title": "Fujiyama Navi (official)",
+          "url": "https://www.fujiyama-navi.jp/en/"
+        }
+      ]
+    },
+    "fukuoka": {
+      "areas": [
+        {
+          "name": "Tenjin",
+          "local": "天神",
+          "lat": 33.5911,
+          "lon": 130.399,
+          "r": 600,
+          "photo": "fukuoka-ohori-park",
+          "for": ["first", "shop", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Shops, food stalls and the subway."
+        },
+        {
+          "name": "Nakasu",
+          "local": "中洲",
+          "lat": 33.5937,
+          "lon": 130.4058,
+          "r": 400,
+          "photo": "fukuoka-nakasu-yatai-stalls",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Riverside yatai stalls; busy after dark."
+        },
+        {
+          "name": "Hakata",
+          "local": "博多",
+          "lat": 33.5902,
+          "lon": 130.4207,
+          "r": 600,
+          "photo": "fukuoka-canal-city-hakata",
+          "for": ["hub"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Shinkansen; the airport is two subway stops."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Fukuoka",
+          "url": "https://en.wikivoyage.org/wiki/Fukuoka"
+        },
+        {
+          "title": "Yokanavi (Fukuoka City official)",
+          "url": "https://yokanavi.com/en/"
+        }
+      ]
+    },
+    "hakone": {
+      "areas": [
+        {
+          "name": "Hakone-Yumoto",
+          "local": "箱根湯本",
+          "lat": 35.2326,
+          "lon": 139.1057,
+          "r": 600,
+          "photo": "hakone-hakone-onsen",
+          "for": ["hub", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Romancecar from Tokyo; onsen hotels by the river."
+        },
+        {
+          "name": "Gora",
+          "local": "強羅",
+          "lat": 35.249,
+          "lon": 139.049,
+          "r": 600,
+          "photo": "hakone-hakone-openair",
+          "for": ["first", "old"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Ropeway and museums close; ryokan with baths."
+        },
+        {
+          "name": "Lake Ashi",
+          "local": "芦ノ湖",
+          "lat": 35.204,
+          "lon": 139.025,
+          "r": 900,
+          "photo": "hakone-hakone-shrine",
+          "for": ["nature", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Lake, shrine and boats; few rooms see Fuji."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Hakone",
+          "url": "https://en.wikivoyage.org/wiki/Hakone"
+        },
+        {
+          "title": "Hakone Navi (official)",
+          "url": "https://www.hakone.or.jp/en/"
+        }
+      ]
+    },
+    "hanoi": {
+      "areas": [
+        {
+          "name": "Old Quarter",
+          "local": "Phố Cổ",
+          "lat": 21.034,
+          "lon": 105.851,
+          "r": 600,
+          "photo": "hanoi-hanoi-old-quarter",
+          "for": ["first", "food", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Street food and scooters; busy and noisy."
+        },
+        {
+          "name": "Hoan Kiem Lake (French Quarter)",
+          "lat": 21.025,
+          "lon": 105.855,
+          "r": 700,
+          "photo": "hanoi-hoan-kiem-lake",
+          "for": ["luxe", "quiet"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Grand boulevards by the lake."
+        },
+        {
+          "name": "Tay Ho (West Lake)",
+          "local": "Tây Hồ",
+          "lat": 21.056,
+          "lon": 105.828,
+          "r": 1200,
+          "photo": "hanoi-tran-quoc-pagoda",
+          "for": ["quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Calm lakeside cafes; ride into town."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Hanoi",
+          "url": "https://en.wikivoyage.org/wiki/Hanoi"
+        },
+        {
+          "title": "Vietnam Tourism (official)",
+          "url": "https://vietnam.travel/places-to-go/northern-vietnam/ha-noi"
+        }
+      ]
+    },
+    "hiroshima": {
+      "areas": [
+        {
+          "name": "Peace Park & Hondori",
+          "local": "本通",
+          "lat": 34.393,
+          "lon": 132.456,
+          "r": 700,
+          "photo": "hiroshima-atomic-bomb-dome",
+          "for": ["first", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Peace Park on foot, okonomiyaki next door."
+        },
+        {
+          "name": "Hiroshima Station",
+          "local": "広島駅",
+          "lat": 34.3972,
+          "lon": 132.4753,
+          "r": 600,
+          "photo": "hiroshima-shukkeien-garden",
+          "for": ["hub"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Shinkansen and airport bus; trams to the park."
+        },
+        {
+          "name": "Miyajima",
+          "local": "宮島",
+          "lat": 34.296,
+          "lon": 132.3195,
+          "r": 600,
+          "photo": "hiroshima-itsukushima-shrine",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "The shrine after day crowds leave; book months ahead."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Hiroshima",
+          "url": "https://en.wikivoyage.org/wiki/Hiroshima"
+        },
+        {
+          "title": "Wikivoyage: Miyajima",
+          "url": "https://en.wikivoyage.org/wiki/Miyajima"
+        },
+        {
+          "title": "Dive! Hiroshima (official)",
+          "url": "https://dive-hiroshima.com/en/"
+        }
+      ]
+    },
+    "ho-chi-minh-city": {
+      "areas": [
+        {
+          "name": "District 1 (Dong Khoi)",
+          "lat": 10.776,
+          "lon": 106.703,
+          "r": 800,
+          "photo": "ho-chi-minh-city-nguyen-hue-pedestrian-street",
+          "for": ["first", "luxe", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Colonial sights and rooftop bars."
+        },
+        {
+          "name": "Pham Ngu Lao",
+          "lat": 10.768,
+          "lon": 106.693,
+          "r": 500,
+          "photo": "ho-chi-minh-city-independence-palace",
+          "for": ["budget", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Backpacker street; loud nights."
+        },
+        {
+          "name": "District 3",
+          "lat": 10.781,
+          "lon": 106.687,
+          "r": 900,
+          "photo": "ho-chi-minh-city-war-remnants-museum",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Leafy and local; short ride to the centre."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Ho Chi Minh City",
+          "url": "https://en.wikivoyage.org/wiki/Ho_Chi_Minh_City"
+        },
+        {
+          "title": "Vietnam Tourism (official)",
+          "url": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
+        }
+      ]
+    },
+    "hong-kong": {
+      "areas": [
+        {
+          "name": "Central & Sheung Wan",
+          "local": "中環・上環",
+          "lat": 22.283,
+          "lon": 114.155,
+          "r": 800,
+          "photo": "hong-kong-victoria-peak",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Trams, the Peak and bars up steep lanes."
+        },
+        {
+          "name": "Tsim Sha Tsui",
+          "local": "尖沙咀",
+          "lat": 22.298,
+          "lon": 114.172,
+          "r": 800,
+          "photo": "hong-kong-star-ferry-crossing",
+          "for": ["first", "shop", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Harbour views and the Star Ferry."
+        },
+        {
+          "name": "Mong Kok & Yau Ma Tei",
+          "local": "旺角",
+          "lat": 22.315,
+          "lon": 114.17,
+          "r": 800,
+          "photo": "hong-kong-temple-street-night-market",
+          "for": ["budget", "food"],
+          "walk": 1,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Night markets and street food; crowded."
+        },
+        {
+          "name": "Causeway Bay",
+          "local": "銅鑼灣",
+          "lat": 22.28,
+          "lon": 114.184,
+          "r": 700,
+          "photo": "hong-kong-causeway-bay-shopping-streets",
+          "for": ["shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Big shopping streets; trams to Central."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Hong Kong",
+          "url": "https://en.wikivoyage.org/wiki/Hong_Kong"
+        },
+        {
+          "title": "Discover Hong Kong (official)",
+          "url": "https://www.discoverhongkong.com/eng/"
+        }
+      ]
+    },
+    "ise": {
+      "areas": [
+        {
+          "name": "Iseshi Station & Geku",
+          "local": "伊勢市駅",
+          "lat": 34.488,
+          "lon": 136.71,
+          "r": 500,
+          "photo": "ise-ise-geku",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Trains from Osaka and Nagoya; Geku on foot."
+        },
+        {
+          "name": "Naiku & Oharai-machi",
+          "local": "おはらい町",
+          "lat": 34.464,
+          "lon": 136.724,
+          "r": 500,
+          "photo": "ise-ise-naiku",
+          "for": ["old", "quiet", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Next to the inner shrine; old street food."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Ise",
+          "url": "https://en.wikivoyage.org/wiki/Ise"
+        },
+        {
+          "title": "Ise Jingu",
+          "url": "https://www.isejingu.or.jp/en/"
+        }
+      ]
+    },
+    "istanbul": {
+      "areas": [
+        {
+          "name": "Sultanahmet",
+          "lat": 41.006,
+          "lon": 28.976,
+          "r": 700,
+          "photo": "istanbul-blue-mosque",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Hagia Sophia and the Blue Mosque on foot."
+        },
+        {
+          "name": "Karaköy & Galata",
+          "lat": 41.024,
+          "lon": 28.976,
+          "r": 600,
+          "photo": "istanbul-galata-tower",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Cafes by the Bosphorus; tram and ferries."
+        },
+        {
+          "name": "Beyoğlu & Taksim",
+          "lat": 41.035,
+          "lon": 28.98,
+          "r": 800,
+          "photo": "istanbul-istiklal-avenue-and-taksim",
+          "for": ["night", "shop", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Istiklal Street and the metro; busy all night."
+        },
+        {
+          "name": "Kadıköy",
+          "lat": 40.99,
+          "lon": 29.027,
+          "r": 800,
+          "photo": "istanbul-kadikoy-market-streets",
+          "for": ["food", "budget", "quiet"],
+          "walk": 1,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Asian side markets; ferry to the old city."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Istanbul",
+          "url": "https://en.wikivoyage.org/wiki/Istanbul"
+        },
+        {
+          "title": "Go Türkiye (official)",
+          "url": "https://goturkiye.com/istanbul"
+        }
+      ]
+    },
+    "kanazawa": {
+      "areas": [
+        {
+          "name": "Korinbo & Katamachi",
+          "local": "香林坊・片町",
+          "lat": 36.562,
+          "lon": 136.653,
+          "r": 600,
+          "photo": "kanazawa-nagamachi-samurai-district",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Kenroku-en, the castle and izakaya on foot."
+        },
+        {
+          "name": "Higashi Chaya",
+          "local": "ひがし茶屋街",
+          "lat": 36.5725,
+          "lon": 136.667,
+          "r": 400,
+          "photo": "kanazawa-higashi-chaya-district",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Teahouse lanes; small inns, very quiet nights."
+        },
+        {
+          "name": "Kanazawa Station",
+          "local": "金沢駅",
+          "lat": 36.5781,
+          "lon": 136.648,
+          "r": 500,
+          "photo": "kanazawa-omicho-market",
+          "for": ["hub", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Shinkansen at the door; buses to the sights."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kanazawa",
+          "url": "https://en.wikivoyage.org/wiki/Kanazawa"
+        },
+        {
+          "title": "Visit Kanazawa (official)",
+          "url": "https://visitkanazawa.jp/en"
+        }
+      ]
+    },
+    "kobe": {
+      "areas": [
+        {
+          "name": "Sannomiya",
+          "local": "三宮",
+          "lat": 34.695,
+          "lon": 135.195,
+          "r": 600,
+          "photo": "kobe-kobe-ikuta",
+          "for": ["first", "hub", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Trains, beef and bars; Kitano is uphill."
+        },
+        {
+          "name": "Harborland & Meriken",
+          "local": "ハーバーランド",
+          "lat": 34.68,
+          "lon": 135.187,
+          "r": 700,
+          "photo": "kobe-kobe-harbor",
+          "for": ["family", "shop"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Port views and night lights."
+        },
+        {
+          "name": "Kitano",
+          "local": "北野",
+          "lat": 34.6995,
+          "lon": 135.1905,
+          "r": 400,
+          "photo": "kobe-kobe-kitano",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Old foreign houses on a quiet hill."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kobe",
+          "url": "https://en.wikivoyage.org/wiki/Kobe"
+        },
+        {
+          "title": "Feel Kobe (official)",
+          "url": "https://www.feel-kobe.jp/en/"
+        }
+      ]
+    },
+    "koyasan": {
+      "areas": [
+        {
+          "name": "Near Okunoin",
+          "local": "奥之院",
+          "lat": 34.2165,
+          "lon": 135.594,
+          "r": 500,
+          "photo": "koyasan-koyasan-kongobu-ji",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Temple lodgings by the lantern-lit cemetery."
+        },
+        {
+          "name": "Central temples",
+          "local": "壇上伽藍",
+          "lat": 34.213,
+          "lon": 135.584,
+          "r": 500,
+          "photo": "koyasan-koyasan-reihokan",
+          "for": ["first", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Main temples, cafes and the bus stop."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Koyasan",
+          "url": "https://en.wikivoyage.org/wiki/Koyasan"
+        },
+        {
+          "title": "Koyasan Shukubo Association",
+          "url": "https://www.koyasan.or.jp/en/"
+        }
+      ]
+    },
+    "kuala-lumpur": {
+      "areas": [
+        {
+          "name": "KLCC",
+          "lat": 3.157,
+          "lon": 101.712,
+          "r": 800,
+          "photo": "kuala-lumpur-petronas-twin-towers",
+          "for": ["first", "luxe", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Petronas Towers and the park."
+        },
+        {
+          "name": "Bukit Bintang",
+          "lat": 3.147,
+          "lon": 101.711,
+          "r": 700,
+          "photo": "kuala-lumpur-jalan-alor-food-street",
+          "for": ["food", "night", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Jalan Alor food street and malls."
+        },
+        {
+          "name": "Chinatown",
+          "lat": 3.144,
+          "lon": 101.697,
+          "r": 600,
+          "photo": "kuala-lumpur-central-market",
+          "for": ["budget", "old", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Petaling Street and temples; good value."
+        },
+        {
+          "name": "KL Sentral",
+          "lat": 3.134,
+          "lon": 101.686,
+          "r": 600,
+          "photo": "kuala-lumpur-islamic-arts-museum-malaysia",
+          "for": ["hub"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Airport train and Batu Caves line."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kuala Lumpur",
+          "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur"
+        },
+        {
+          "title": "Visit KL (official)",
+          "url": "https://www.visitkl.gov.my/"
+        }
+      ]
+    },
+    "kyoto": {
+      "areas": [
+        {
+          "name": "Downtown",
+          "local": "四条河原町",
+          "lat": 35.004,
+          "lon": 135.766,
+          "r": 800,
+          "photo": "kyoto-nishiki",
+          "for": ["first", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Nishiki Market, Pontocho and buses everywhere."
+        },
+        {
+          "name": "Gion & Higashiyama",
+          "local": "祇園・東山",
+          "lat": 35.0,
+          "lon": 135.779,
+          "r": 900,
+          "photo": "kyoto-gion",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Temples and old lanes on foot; quiet at night."
+        },
+        {
+          "name": "Kyoto Station",
+          "local": "京都駅",
+          "lat": 34.9858,
+          "lon": 135.7588,
+          "r": 700,
+          "photo": "kyoto-to-ji",
+          "for": ["hub", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Easiest for day trips and the airport; plainer."
+        },
+        {
+          "name": "Arashiyama",
+          "local": "嵐山",
+          "lat": 35.014,
+          "lon": 135.678,
+          "r": 900,
+          "photo": "kyoto-tenryu-ji",
+          "for": ["nature", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Bamboo and river before the crowds; far from the rest."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kyoto",
+          "url": "https://en.wikivoyage.org/wiki/Kyoto"
+        },
+        {
+          "title": "Kyoto City Official Travel Guide",
+          "url": "https://kyoto.travel/en/"
+        }
+      ]
+    },
+    "las-vegas": {
+      "areas": [
+        {
+          "name": "Center Strip",
+          "lat": 36.114,
+          "lon": -115.172,
+          "r": 1200,
+          "photo": "las-vegas-bellagio",
+          "for": ["first", "night", "luxe"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "The big casinos and shows on foot."
+        },
+        {
+          "name": "Downtown & Fremont",
+          "lat": 36.17,
+          "lon": -115.143,
+          "r": 800,
+          "photo": "las-vegas-neon-museum",
+          "for": ["budget", "old", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 3,
+          "note": "Old Vegas neon; cheaper rooms."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Las Vegas",
+          "url": "https://en.wikivoyage.org/wiki/Las_Vegas"
+        },
+        {
+          "title": "Visit Las Vegas (official)",
+          "url": "https://www.visitlasvegas.com/"
+        }
+      ]
+    },
+    "lima": {
+      "areas": [
+        {
+          "name": "Miraflores",
+          "lat": -12.12,
+          "lon": -77.03,
+          "r": 1200,
+          "photo": "lima-miraflores",
+          "for": ["first", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Clifftop parks and top restaurants."
+        },
+        {
+          "name": "Barranco",
+          "lat": -12.148,
+          "lon": -77.021,
+          "r": 700,
+          "photo": "lima-barranco",
+          "for": ["night", "old", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Artsy streets and bars."
+        },
+        {
+          "name": "Centro Histórico",
+          "lat": -12.046,
+          "lon": -77.03,
+          "r": 800,
+          "photo": "lima-historic",
+          "for": ["old", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Colonial squares; quiet and less safe at night."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Lima",
+          "url": "https://en.wikivoyage.org/wiki/Lima"
+        },
+        {
+          "title": "Peru Travel (official)",
+          "url": "https://www.peru.travel/en/destinations/lima"
+        }
+      ]
+    },
+    "lisbon": {
+      "areas": [
+        {
+          "name": "Baixa & Chiado",
+          "lat": 38.711,
+          "lon": -9.14,
+          "r": 700,
+          "photo": "lisbon-praca-do-comercio",
+          "for": ["first", "shop", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Flat centre, trams and the river."
+        },
+        {
+          "name": "Alfama",
+          "lat": 38.712,
+          "lon": -9.13,
+          "r": 500,
+          "photo": "lisbon-alfama",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Fado and steep lanes; tough with bags."
+        },
+        {
+          "name": "Bairro Alto & Príncipe Real",
+          "lat": 38.714,
+          "lon": -9.146,
+          "r": 600,
+          "photo": "lisbon-time-out-market-lisboa",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Street parties nightly; noisy."
+        },
+        {
+          "name": "Avenida da Liberdade",
+          "lat": 38.72,
+          "lon": -9.146,
+          "r": 700,
+          "photo": "lisbon-a-ginjinha",
+          "for": ["luxe", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Grand avenue and metro to the airport."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Lisbon",
+          "url": "https://en.wikivoyage.org/wiki/Lisbon"
+        },
+        {
+          "title": "Visit Lisboa (official)",
+          "url": "https://www.visitlisboa.com/en"
+        }
+      ]
+    },
+    "london": {
+      "areas": [
+        {
+          "name": "South Bank & Westminster",
+          "lat": 51.503,
+          "lon": -0.115,
+          "r": 1000,
+          "photo": "london-westminster-and-big-ben-walk",
+          "for": ["first"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "River walk to Big Ben and the galleries."
+        },
+        {
+          "name": "Covent Garden & Soho",
+          "lat": 51.513,
+          "lon": -0.13,
+          "r": 700,
+          "photo": "london-covent-garden-shops",
+          "for": ["night", "food", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Theatres and restaurants; noisy, dear."
+        },
+        {
+          "name": "Bloomsbury & King's Cross",
+          "lat": 51.525,
+          "lon": -0.125,
+          "r": 900,
+          "photo": "london-british-museum",
+          "for": ["hub", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "British Museum and Eurostar; calmer squares."
+        },
+        {
+          "name": "South Kensington",
+          "lat": 51.495,
+          "lon": -0.175,
+          "r": 800,
+          "photo": "london-natural-history-museum",
+          "for": ["family", "luxe"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Big museums and Hyde Park."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: London",
+          "url": "https://en.wikivoyage.org/wiki/London"
+        },
+        {
+          "title": "Visit London (official)",
+          "url": "https://www.visitlondon.com/"
+        }
+      ]
+    },
+    "los-angeles": {
+      "areas": [
+        {
+          "name": "Santa Monica",
+          "lat": 34.015,
+          "lon": -118.492,
+          "r": 1200,
+          "photo": "los-angeles-los-angeles-santa-monica",
+          "for": ["beach", "first", "family"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Pier, beach and the Metro E line."
+        },
+        {
+          "name": "Hollywood",
+          "lat": 34.101,
+          "lon": -118.332,
+          "r": 1200,
+          "photo": "los-angeles-los-angeles-hollywood",
+          "for": ["first", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Walk of Fame and the metro."
+        },
+        {
+          "name": "Downtown",
+          "lat": 34.048,
+          "lon": -118.255,
+          "r": 1200,
+          "photo": "los-angeles-los-angeles-grand-central-market",
+          "for": ["hub", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Museums and markets; quiet blocks at night."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Los Angeles",
+          "url": "https://en.wikivoyage.org/wiki/Los_Angeles"
+        },
+        {
+          "title": "Discover Los Angeles (official)",
+          "url": "https://www.discoverlosangeles.com/"
+        }
+      ]
+    },
+    "madrid": {
+      "areas": [
+        {
+          "name": "Sol & Huertas",
+          "lat": 40.415,
+          "lon": -3.699,
+          "r": 700,
+          "photo": "madrid-prado-museum",
+          "for": ["first", "night", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Plazas, tapas and the museums."
+        },
+        {
+          "name": "Malasaña",
+          "lat": 40.426,
+          "lon": -3.705,
+          "r": 500,
+          "photo": "madrid-malasana",
+          "for": ["night", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Indie bars and vintage shops."
+        },
+        {
+          "name": "Salamanca",
+          "lat": 40.43,
+          "lon": -3.68,
+          "r": 900,
+          "photo": "madrid-retiro-park",
+          "for": ["luxe", "shop", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Smart streets by Retiro Park."
+        },
+        {
+          "name": "La Latina",
+          "lat": 40.411,
+          "lon": -3.71,
+          "r": 500,
+          "photo": "madrid-mercado-de-san-miguel",
+          "for": ["food", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Sunday flea market and tapas."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Madrid",
+          "url": "https://en.wikivoyage.org/wiki/Madrid"
+        },
+        {
+          "title": "esMadrid (official)",
+          "url": "https://www.esmadrid.com/en"
+        }
+      ]
+    },
+    "marrakech": {
+      "areas": [
+        {
+          "name": "Medina (riads)",
+          "lat": 31.629,
+          "lon": -7.988,
+          "r": 900,
+          "photo": "marrakech-medina-souks",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Riads near the square; lanes are a maze."
+        },
+        {
+          "name": "Gueliz",
+          "lat": 31.637,
+          "lon": -8.01,
+          "r": 800,
+          "photo": "marrakech-jardin-majorelle",
+          "for": ["hub", "shop", "quiet"],
+          "walk": 1,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Modern town, cafes and the station."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Marrakech",
+          "url": "https://en.wikivoyage.org/wiki/Marrakech"
+        },
+        {
+          "title": "Visit Morocco (official)",
+          "url": "https://www.visitmorocco.com/en/travel/marrakech"
+        }
+      ]
+    },
+    "matsumoto": {
+      "areas": [
+        {
+          "name": "Castle & Nakamachi",
+          "local": "中町",
+          "lat": 36.235,
+          "lon": 137.97,
+          "r": 500,
+          "photo": "matsumoto-mts-nakamachi",
+          "for": ["old", "first", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "The castle and old storehouses on foot."
+        },
+        {
+          "name": "Station area",
+          "local": "松本駅",
+          "lat": 36.231,
+          "lon": 137.964,
+          "r": 400,
+          "photo": "matsumoto-mts-nawate",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Trains and buses to the Alps."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Matsumoto",
+          "url": "https://en.wikivoyage.org/wiki/Matsumoto"
+        },
+        {
+          "title": "Visit Matsumoto (official)",
+          "url": "https://visitmatsumoto.com/en/"
+        }
+      ]
+    },
+    "mexico-city": {
+      "areas": [
+        {
+          "name": "Roma & Condesa",
+          "lat": 19.415,
+          "lon": -99.165,
+          "r": 1000,
+          "photo": "mexico-city-expendio-de-maiz",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Leafy parks, cafes and the best food."
+        },
+        {
+          "name": "Centro Histórico",
+          "lat": 19.433,
+          "lon": -99.133,
+          "r": 800,
+          "photo": "mexico-city-zocalo",
+          "for": ["old", "budget"],
+          "walk": 3,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "The Zócalo and museums; quiet late."
+        },
+        {
+          "name": "Polanco",
+          "lat": 19.432,
+          "lon": -99.195,
+          "r": 900,
+          "photo": "mexico-city-anthropology",
+          "for": ["luxe", "shop", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Fine dining by Chapultepec Park."
+        },
+        {
+          "name": "Coyoacán",
+          "lat": 19.35,
+          "lon": -99.162,
+          "r": 900,
+          "photo": "mexico-city-frida",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Frida Kahlo’s village feel; far south."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Mexico City",
+          "url": "https://en.wikivoyage.org/wiki/Mexico_City"
+        },
+        {
+          "title": "Visit Mexico (official)",
+          "url": "https://www.visitmexico.com/en/ciudad-de-mexico"
+        }
+      ]
+    },
+    "milan": {
+      "areas": [
+        {
+          "name": "Duomo & Brera",
+          "lat": 45.469,
+          "lon": 9.188,
+          "r": 800,
+          "photo": "milan-galleria-vittorio-emanuele-ii",
+          "for": ["first", "shop", "luxe"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "The cathedral, galleries and boutiques on foot."
+        },
+        {
+          "name": "Navigli",
+          "lat": 45.452,
+          "lon": 9.177,
+          "r": 600,
+          "photo": "milan-navigli-canal-walk",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Canal-side aperitivo; lively evenings."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Milan",
+          "url": "https://en.wikivoyage.org/wiki/Milan"
+        },
+        {
+          "title": "YesMilano (official)",
+          "url": "https://www.yesmilano.it/en"
+        }
+      ]
+    },
+    "montreal": {
+      "areas": [
+        {
+          "name": "Old Montreal",
+          "local": "Vieux-Montréal",
+          "lat": 45.504,
+          "lon": -73.556,
+          "r": 700,
+          "photo": "montreal-montreal-notre-dame",
+          "for": ["first", "old", "luxe"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Cobbles, the basilica and the port."
+        },
+        {
+          "name": "Plateau Mont-Royal",
+          "lat": 45.523,
+          "lon": -73.58,
+          "r": 1000,
+          "photo": "montreal-montreal-plateau",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Bagels, murals and the mountain."
+        },
+        {
+          "name": "Downtown",
+          "local": "Centre-ville",
+          "lat": 45.502,
+          "lon": -73.57,
+          "r": 900,
+          "photo": "montreal-montreal-mbam",
+          "for": ["hub", "shop", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Metro and the underground city."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Montreal",
+          "url": "https://en.wikivoyage.org/wiki/Montreal"
+        },
+        {
+          "title": "Tourisme Montréal (official)",
+          "url": "https://www.mtl.org/en"
+        }
+      ]
+    },
+    "nagasaki": {
+      "areas": [
+        {
+          "name": "Hamanomachi & Shianbashi",
+          "local": "浜町・思案橋",
+          "lat": 32.7445,
+          "lon": 129.879,
+          "r": 500,
+          "photo": "nagasaki-nags-megane",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Trams, Chinatown and dinner on foot."
+        },
+        {
+          "name": "Nagasaki Station",
+          "local": "長崎駅",
+          "lat": 32.752,
+          "lon": 129.87,
+          "r": 500,
+          "photo": "nagasaki-nags-dejima",
+          "for": ["hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Shinkansen and airport bus."
+        },
+        {
+          "name": "Oura & Glover Hill",
+          "local": "大浦",
+          "lat": 32.7345,
+          "lon": 129.87,
+          "r": 500,
+          "photo": "nagasaki-nags-oura",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Harbour views and old churches; hilly."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nagasaki",
+          "url": "https://en.wikivoyage.org/wiki/Nagasaki"
+        },
+        {
+          "title": "Travel Nagasaki (official)",
+          "url": "https://travel-nagasaki.com/en/"
+        }
+      ]
+    },
+    "nagoya": {
+      "areas": [
+        {
+          "name": "Nagoya Station",
+          "local": "名古屋駅",
+          "lat": 35.1709,
+          "lon": 136.8815,
+          "r": 700,
+          "photo": "nagoya-nag-toyota",
+          "for": ["hub", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Shinkansen and airport train."
+        },
+        {
+          "name": "Sakae",
+          "local": "栄",
+          "lat": 35.17,
+          "lon": 136.908,
+          "r": 700,
+          "photo": "nagoya-nag-osu",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Food, shops and nightlife; subway to the castle."
+        },
+        {
+          "name": "Osu",
+          "local": "大須",
+          "lat": 35.159,
+          "lon": 136.901,
+          "r": 500,
+          "photo": "nagoya-nag-misokatsu",
+          "for": ["budget", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Arcades, street food and a temple."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nagoya",
+          "url": "https://en.wikivoyage.org/wiki/Nagoya"
+        },
+        {
+          "title": "Nagoya Is Not Boring (official)",
+          "url": "https://www.nagoya-info.jp/en/"
+        }
+      ]
+    },
+    "naoshima": {
+      "areas": [
+        {
+          "name": "Miyanoura",
+          "local": "宮浦",
+          "lat": 34.46,
+          "lon": 133.995,
+          "r": 500,
+          "photo": "naoshima-nao-bath",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Ferry port; small inns and the art bathhouse."
+        },
+        {
+          "name": "Honmura",
+          "local": "本村",
+          "lat": 34.458,
+          "lon": 134.005,
+          "r": 500,
+          "photo": "naoshima-nao-arthouse",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Art House Project lanes; tiny guesthouses."
+        },
+        {
+          "name": "Benesse House",
+          "local": "ベネッセハウス",
+          "lat": 34.443,
+          "lon": 133.993,
+          "r": 600,
+          "photo": "naoshima-nao-benesse",
+          "for": ["luxe", "nature"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Sleep in the museum; book very early."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Naoshima",
+          "url": "https://en.wikivoyage.org/wiki/Naoshima"
+        },
+        {
+          "title": "Benesse Art Site Naoshima",
+          "url": "https://benesse-artsite.jp/en/"
+        }
+      ]
+    },
+    "nara": {
+      "areas": [
+        {
+          "name": "Kintetsu-Nara",
+          "local": "近鉄奈良",
+          "lat": 34.684,
+          "lon": 135.828,
+          "r": 500,
+          "photo": "nara-kofuku-ji",
+          "for": ["first", "hub", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Park and deer a short walk; trains to Osaka and Kyoto."
+        },
+        {
+          "name": "Naramachi",
+          "local": "ならまち",
+          "lat": 34.678,
+          "lon": 135.83,
+          "r": 500,
+          "photo": "nara-nara-national-museum",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Old merchant lanes by the park; very calm at night."
+        },
+        {
+          "name": "JR Nara",
+          "local": "JR奈良",
+          "lat": 34.681,
+          "lon": 135.8197,
+          "r": 500,
+          "photo": "nara-isuien-garden",
+          "for": ["budget", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Plainer but cheaper; JR Pass trains."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nara",
+          "url": "https://en.wikivoyage.org/wiki/Nara"
+        },
+        {
+          "title": "Nara City Tourism",
+          "url": "https://narashikanko.or.jp/en/"
+        }
+      ]
+    },
+    "new-york": {
+      "areas": [
+        {
+          "name": "Midtown",
+          "lat": 40.756,
+          "lon": -73.986,
+          "r": 1200,
+          "photo": "new-york-times-square",
+          "for": ["first", "hub", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Times Square, Broadway and every subway line."
+        },
+        {
+          "name": "Lower East Side & East Village",
+          "lat": 40.724,
+          "lon": -73.988,
+          "r": 900,
+          "photo": "new-york-katzs-delicatessen",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Bars, small restaurants and music."
+        },
+        {
+          "name": "Upper West Side",
+          "lat": 40.787,
+          "lon": -73.975,
+          "r": 1200,
+          "photo": "new-york-american-museum-of-natural-history",
+          "for": ["quiet", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Between Central Park and the river."
+        },
+        {
+          "name": "Chelsea & West Village",
+          "lat": 40.74,
+          "lon": -74.003,
+          "r": 900,
+          "photo": "new-york-high-line",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "High Line, leafy streets and small restaurants."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: New York City",
+          "url": "https://en.wikivoyage.org/wiki/New_York_City"
+        },
+        {
+          "title": "NYC Tourism (official)",
+          "url": "https://www.nyctourism.com/"
+        }
+      ]
+    },
+    "nikko": {
+      "areas": [
+        {
+          "name": "Shrine area",
+          "local": "神橋",
+          "lat": 36.753,
+          "lon": 139.605,
+          "r": 600,
+          "photo": "nikko-nikko-shinkyo",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Toshogu and Shinkyo on foot; quiet evenings."
+        },
+        {
+          "name": "Station area",
+          "local": "日光駅",
+          "lat": 36.747,
+          "lon": 139.621,
+          "r": 500,
+          "photo": "nikko-nikko-rinnoji",
+          "for": ["hub", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Trains from Tokyo; bus to the shrines."
+        },
+        {
+          "name": "Lake Chuzenji",
+          "local": "中禅寺湖",
+          "lat": 36.739,
+          "lon": 139.496,
+          "r": 900,
+          "photo": "nikko-nikko-kegon",
+          "for": ["nature", "quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Kegon Falls and lake; cold, still nights."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nikko",
+          "url": "https://en.wikivoyage.org/wiki/Nikko"
+        },
+        {
+          "title": "Nikko Tourism Association",
+          "url": "https://www.nikko-kankou.org/en/"
+        }
+      ]
+    },
+    "okinawa": {
+      "areas": [
+        {
+          "name": "Kokusai-dori",
+          "local": "国際通り",
+          "lat": 26.215,
+          "lon": 127.687,
+          "r": 700,
+          "photo": "okinawa-okinawa-kokusai",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "The monorail, markets and bars; no beach."
+        },
+        {
+          "name": "Shuri",
+          "local": "首里",
+          "lat": 26.218,
+          "lon": 127.716,
+          "r": 700,
+          "photo": "okinawa-okinawa-shuri",
+          "for": ["old", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Castle hill and stone lanes; monorail to town."
+        },
+        {
+          "name": "Motobu peninsula",
+          "local": "本部",
+          "lat": 26.69,
+          "lon": 127.88,
+          "r": 3000,
+          "photo": "okinawa-okinawa-churaumi",
+          "for": ["beach", "family", "nature"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Aquarium and beaches up north; you need a car."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Okinawa Island",
+          "url": "https://en.wikivoyage.org/wiki/Okinawa_Island"
+        },
+        {
+          "title": "Visit Okinawa Japan (official)",
+          "url": "https://visitokinawajapan.com/"
+        }
+      ]
+    },
+    "osaka": {
+      "areas": [
+        {
+          "name": "Namba & Dotonbori",
+          "local": "難波・道頓堀",
+          "lat": 34.6672,
+          "lon": 135.501,
+          "r": 900,
+          "photo": "osaka-hozen-ji-and-hozenji-yokocho",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Street food and neon; direct train to Kansai Airport."
+        },
+        {
+          "name": "Umeda",
+          "local": "梅田",
+          "lat": 34.7025,
+          "lon": 135.496,
+          "r": 800,
+          "photo": "osaka-umeda",
+          "for": ["hub", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Best for day trips to Kyoto and Kobe."
+        },
+        {
+          "name": "Tennoji",
+          "local": "天王寺",
+          "lat": 34.6465,
+          "lon": 135.5135,
+          "r": 700,
+          "photo": "osaka-abeno-harukas-300",
+          "for": ["budget", "hub", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Calmer and good value; Haruka to the airport."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Osaka",
+          "url": "https://en.wikivoyage.org/wiki/Osaka"
+        },
+        {
+          "title": "Osaka Info (official)",
+          "url": "https://osaka-info.jp/en/"
+        }
+      ]
+    },
+    "paris": {
+      "areas": [
+        {
+          "name": "Le Marais",
+          "lat": 48.859,
+          "lon": 2.36,
+          "r": 700,
+          "photo": "paris-le-marais-independent-shops",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Old lanes, galleries and cafes; central and busy."
+        },
+        {
+          "name": "Saint-Germain & Latin Quarter",
+          "lat": 48.852,
+          "lon": 2.342,
+          "r": 800,
+          "photo": "paris-luxembourg-gardens",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Classic Left Bank; walk to Notre-Dame and the Louvre."
+        },
+        {
+          "name": "Montmartre",
+          "lat": 48.886,
+          "lon": 2.34,
+          "r": 600,
+          "photo": "paris-montmartre-and-sacre-coeur",
+          "for": ["budget", "old", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Views and good-value rooms; hilly, lively by Pigalle."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Paris",
+          "url": "https://en.wikivoyage.org/wiki/Paris"
+        },
+        {
+          "title": "Paris je t’aime (official)",
+          "url": "https://parisjetaime.com/eng/"
+        }
+      ]
+    },
+    "prague": {
+      "areas": [
+        {
+          "name": "Old Town",
+          "local": "Staré Město",
+          "lat": 50.087,
+          "lon": 14.421,
+          "r": 600,
+          "photo": "prague-old-town-square",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "The square and clock at the door; crowded."
+        },
+        {
+          "name": "Malá Strana",
+          "local": "Malá Strana",
+          "lat": 50.087,
+          "lon": 14.403,
+          "r": 600,
+          "photo": "prague-prague-castle",
+          "for": ["quiet", "old", "luxe"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Under the castle; romantic and calm."
+        },
+        {
+          "name": "Vinohrady",
+          "local": "Vinohrady",
+          "lat": 50.077,
+          "lon": 14.442,
+          "r": 900,
+          "photo": "prague-riegrovy-sady",
+          "for": ["food", "quiet", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Local cafes, parks and wine bars; tram in."
+        },
+        {
+          "name": "New Town",
+          "local": "Nové Město",
+          "lat": 50.08,
+          "lon": 14.425,
+          "r": 700,
+          "photo": "prague-wenceslas-square",
+          "for": ["hub", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Wenceslas Square and the metro."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Prague",
+          "url": "https://en.wikivoyage.org/wiki/Prague"
+        },
+        {
+          "title": "Prague.eu (official)",
+          "url": "https://www.prague.eu/en"
+        }
+      ]
+    },
+    "rio-de-janeiro": {
+      "areas": [
+        {
+          "name": "Copacabana",
+          "lat": -22.97,
+          "lon": -43.185,
+          "r": 1200,
+          "photo": "rio-de-janeiro-copacabana-beach",
+          "for": ["first", "beach", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "The famous beach; metro to the centre."
+        },
+        {
+          "name": "Ipanema & Leblon",
+          "lat": -22.984,
+          "lon": -43.205,
+          "r": 1200,
+          "photo": "rio-de-janeiro-ipanema",
+          "for": ["beach", "luxe", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Calmer, chic beaches and restaurants."
+        },
+        {
+          "name": "Santa Teresa",
+          "lat": -22.92,
+          "lon": -43.188,
+          "r": 700,
+          "photo": "rio-de-janeiro-selaron",
+          "for": ["old", "quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Hilltop art village; take taxis at night."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Rio de Janeiro",
+          "url": "https://en.wikivoyage.org/wiki/Rio_de_Janeiro"
+        },
+        {
+          "title": "Visit Rio (official)",
+          "url": "https://visit.rio/en/"
+        }
+      ]
+    },
+    "rome": {
+      "areas": [
+        {
+          "name": "Centro Storico",
+          "lat": 41.899,
+          "lon": 12.474,
+          "r": 800,
+          "photo": "rome-piazza-navona",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Pantheon and piazzas on foot; noisy, pricier."
+        },
+        {
+          "name": "Trastevere",
+          "lat": 41.889,
+          "lon": 12.47,
+          "r": 600,
+          "photo": "rome-santa-maria-in-trastevere",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Ivy lanes and trattorias; lively until late."
+        },
+        {
+          "name": "Monti",
+          "lat": 41.895,
+          "lon": 12.493,
+          "r": 500,
+          "photo": "rome-colosseum-and-roman-forum",
+          "for": ["food", "quiet"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "By the Colosseum; wine bars and a metro stop."
+        },
+        {
+          "name": "Prati",
+          "lat": 41.907,
+          "lon": 12.462,
+          "r": 700,
+          "photo": "rome-castel-sant-angelo",
+          "for": ["quiet", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Calm streets by the Vatican; metro line A."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Rome",
+          "url": "https://en.wikivoyage.org/wiki/Rome"
+        },
+        {
+          "title": "Turismo Roma (official)",
+          "url": "https://www.turismoroma.it/en"
+        }
+      ]
+    },
+    "san-francisco": {
+      "areas": [
+        {
+          "name": "Union Square",
+          "lat": 37.788,
+          "lon": -122.407,
+          "r": 600,
+          "photo": "san-francisco-chinatown-north-beach",
+          "for": ["first", "shop", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Cable cars and BART; rough blocks to the west."
+        },
+        {
+          "name": "Fisherman’s Wharf & North Beach",
+          "lat": 37.804,
+          "lon": -122.411,
+          "r": 900,
+          "photo": "san-francisco-cable-cars-lombard",
+          "for": ["family", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Piers, Alcatraz boats and Italian cafes."
+        },
+        {
+          "name": "Mission",
+          "lat": 37.76,
+          "lon": -122.415,
+          "r": 900,
+          "photo": "san-francisco-la-taqueria",
+          "for": ["food", "night", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Murals, tacos and bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: San Francisco",
+          "url": "https://en.wikivoyage.org/wiki/San_Francisco"
+        },
+        {
+          "title": "SF Travel (official)",
+          "url": "https://www.sftravel.com/"
+        }
+      ]
+    },
+    "santiago": {
+      "areas": [
+        {
+          "name": "Lastarria & Bellas Artes",
+          "lat": -33.438,
+          "lon": -70.64,
+          "r": 600,
+          "photo": "santiago-santa-lucia",
+          "for": ["first", "food", "old"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Cafes and museums by Santa Lucía hill."
+        },
+        {
+          "name": "Providencia",
+          "lat": -33.426,
+          "lon": -70.615,
+          "r": 1000,
+          "photo": "santiago-sky-costanera",
+          "for": ["quiet", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Safe, leafy and on the metro."
+        },
+        {
+          "name": "Bellavista",
+          "lat": -33.433,
+          "lon": -70.634,
+          "r": 500,
+          "photo": "santiago-chascona",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Bars and Neruda’s house; loud weekends."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Santiago",
+          "url": "https://en.wikivoyage.org/wiki/Santiago_(Chile)"
+        },
+        {
+          "title": "Chile Travel (official)",
+          "url": "https://chile.travel/en/where-to-go/santiago/"
+        }
+      ]
+    },
+    "sapporo": {
+      "areas": [
+        {
+          "name": "Odori",
+          "local": "大通",
+          "lat": 43.0605,
+          "lon": 141.3545,
+          "r": 600,
+          "photo": "sapporo-odori-park",
+          "for": ["first"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "The middle of everything; snow festival here."
+        },
+        {
+          "name": "Susukino",
+          "local": "すすきの",
+          "lat": 43.0556,
+          "lon": 141.3533,
+          "r": 500,
+          "photo": "sapporo-ganso-ramen-yokocho",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Ramen alley and bars; lively late."
+        },
+        {
+          "name": "Sapporo Station",
+          "local": "札幌駅",
+          "lat": 43.0687,
+          "lon": 141.3508,
+          "r": 600,
+          "photo": "sapporo-sapporo-beer-museum",
+          "for": ["hub", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Airport train and day trips to Otaru."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Sapporo",
+          "url": "https://en.wikivoyage.org/wiki/Sapporo"
+        },
+        {
+          "title": "Sapporo Travel (official)",
+          "url": "https://www.sapporo.travel/en/"
+        }
+      ]
+    },
+    "seoul": {
+      "areas": [
+        {
+          "name": "Myeong-dong",
+          "local": "명동",
+          "lat": 37.563,
+          "lon": 126.985,
+          "r": 600,
+          "photo": "seoul-myeongdong-shopping-streets",
+          "for": ["first", "shop", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Street food and shops; airport bus stops here."
+        },
+        {
+          "name": "Insa-dong & Jongno",
+          "local": "인사동",
+          "lat": 37.573,
+          "lon": 126.986,
+          "r": 700,
+          "photo": "seoul-insadong",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Palaces and hanok lanes on foot."
+        },
+        {
+          "name": "Hongdae",
+          "local": "홍대",
+          "lat": 37.556,
+          "lon": 126.924,
+          "r": 800,
+          "photo": "seoul-hongdae-streets",
+          "for": ["night", "budget", "food"],
+          "walk": 1,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Students, music and bars; airport train."
+        },
+        {
+          "name": "Gangnam",
+          "local": "강남",
+          "lat": 37.51,
+          "lon": 127.05,
+          "r": 1200,
+          "photo": "seoul-bongeunsa-temple",
+          "for": ["luxe", "shop", "night"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Sleek towers, COEX and an old temple."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Seoul",
+          "url": "https://en.wikivoyage.org/wiki/Seoul"
+        },
+        {
+          "title": "Visit Seoul (official)",
+          "url": "https://english.visitseoul.net/"
+        }
+      ]
+    },
+    "shanghai": {
+      "areas": [
+        {
+          "name": "The Bund & People's Square",
+          "local": "外滩",
+          "lat": 31.235,
+          "lon": 121.48,
+          "r": 1000,
+          "photo": "shanghai-the-bund",
+          "for": ["first", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Skyline views and Nanjing Road."
+        },
+        {
+          "name": "Former French Concession",
+          "local": "法租界",
+          "lat": 31.214,
+          "lon": 121.452,
+          "r": 1000,
+          "photo": "shanghai-french-concession-neighbourhood-walk",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Plane trees, cafes and old villas."
+        },
+        {
+          "name": "Jing'an",
+          "local": "静安",
+          "lat": 31.224,
+          "lon": 121.45,
+          "r": 700,
+          "photo": "shanghai-jingan-temple",
+          "for": ["shop", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Temple, malls and bars."
+        },
+        {
+          "name": "Lujiazui",
+          "local": "陆家嘴",
+          "lat": 31.239,
+          "lon": 121.502,
+          "r": 800,
+          "photo": "shanghai-oriental-pearl-tower",
+          "for": ["luxe"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Tower hotels with the Bund view."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Shanghai",
+          "url": "https://en.wikivoyage.org/wiki/Shanghai"
+        },
+        {
+          "title": "Meet in Shanghai (official)",
+          "url": "https://www.meet-in-shanghai.net/"
+        }
+      ]
+    },
+    "singapore": {
+      "areas": [
+        {
+          "name": "Marina Bay",
+          "lat": 1.283,
+          "lon": 103.859,
+          "r": 900,
+          "photo": "singapore-marina-bay-sands-skypark",
+          "for": ["first", "luxe"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Skyline, gardens and the waterfront."
+        },
+        {
+          "name": "Chinatown",
+          "lat": 1.283,
+          "lon": 103.844,
+          "r": 600,
+          "photo": "singapore-maxwell-food-centre",
+          "for": ["food", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Hawker food and temples; MRT everywhere."
+        },
+        {
+          "name": "Kampong Glam & Little India",
+          "lat": 1.303,
+          "lon": 103.856,
+          "r": 700,
+          "photo": "singapore-little-india-heritage-walk",
+          "for": ["food", "old", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Colourful streets, mosques and curry houses."
+        },
+        {
+          "name": "Orchard Road",
+          "lat": 1.304,
+          "lon": 103.832,
+          "r": 900,
+          "photo": "singapore-orchard-road",
+          "for": ["shop", "family"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Malls and big hotels; quieter after shops close."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Singapore",
+          "url": "https://en.wikivoyage.org/wiki/Singapore"
+        },
+        {
+          "title": "Visit Singapore (official)",
+          "url": "https://www.visitsingapore.com/"
+        }
+      ]
+    },
+    "sydney": {
+      "areas": [
+        {
+          "name": "The Rocks & Circular Quay",
+          "lat": -33.86,
+          "lon": 151.209,
+          "r": 600,
+          "photo": "sydney-sydney-opera-house",
+          "for": ["first", "luxe", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Opera House and ferries at the door."
+        },
+        {
+          "name": "Surry Hills",
+          "lat": -33.886,
+          "lon": 151.211,
+          "r": 700,
+          "photo": "sydney-bourke-street-bakery",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Cafes, pubs and small bars."
+        },
+        {
+          "name": "Bondi",
+          "lat": -33.891,
+          "lon": 151.274,
+          "r": 900,
+          "photo": "sydney-bondi-coogee-walk",
+          "for": ["beach", "quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Beach life; bus to the city."
+        },
+        {
+          "name": "Darling Harbour",
+          "lat": -33.873,
+          "lon": 151.2,
+          "r": 600,
+          "photo": "sydney-sydney-fish-market",
+          "for": ["family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Aquarium and museums."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Sydney",
+          "url": "https://en.wikivoyage.org/wiki/Sydney"
+        },
+        {
+          "title": "Sydney.com (official)",
+          "url": "https://www.sydney.com/"
+        }
+      ]
+    },
+    "taipei": {
+      "areas": [
+        {
+          "name": "Zhongzheng & Main Station",
+          "local": "台北車站",
+          "lat": 25.045,
+          "lon": 121.516,
+          "r": 700,
+          "photo": "taipei-chiang-kai-shek-memorial-hall",
+          "for": ["hub", "first"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Airport train and the high-speed rail."
+        },
+        {
+          "name": "Ximending",
+          "local": "西門町",
+          "lat": 25.042,
+          "lon": 121.507,
+          "r": 500,
+          "photo": "taipei-lungshan-temple",
+          "for": ["night", "budget", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Young, neon and cheap eats."
+        },
+        {
+          "name": "Da'an",
+          "local": "大安",
+          "lat": 25.033,
+          "lon": 121.54,
+          "r": 900,
+          "photo": "taipei-daan-forest-park",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy park, cafes and Yongkang Street."
+        },
+        {
+          "name": "Xinyi",
+          "local": "信義",
+          "lat": 25.034,
+          "lon": 121.565,
+          "r": 800,
+          "photo": "taipei-taipei-101-observatory",
+          "for": ["luxe", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Taipei 101 and malls; polished."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Taipei",
+          "url": "https://en.wikivoyage.org/wiki/Taipei"
+        },
+        {
+          "title": "Travel Taipei (official)",
+          "url": "https://www.travel.taipei/en"
+        }
+      ]
+    },
+    "takayama": {
+      "areas": [
+        {
+          "name": "Old town",
+          "local": "古い町並",
+          "lat": 36.141,
+          "lon": 137.2605,
+          "r": 500,
+          "photo": "takayama-tak-sanmachi",
+          "for": ["old", "first", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Sanmachi lanes and morning markets on foot."
+        },
+        {
+          "name": "Station area",
+          "local": "高山駅",
+          "lat": 36.1415,
+          "lon": 137.2515,
+          "r": 400,
+          "photo": "takayama-tak-jinya",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Trains and buses to Shirakawa-go."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Takayama",
+          "url": "https://en.wikivoyage.org/wiki/Takayama"
+        },
+        {
+          "title": "Hida Takayama (official)",
+          "url": "https://www.hidatakayama.or.jp/en/"
+        }
+      ]
+    },
+    "tokyo": {
+      "areas": [
+        {
+          "name": "Shinjuku",
+          "local": "新宿",
+          "lat": 35.6909,
+          "lon": 139.7003,
+          "r": 900,
+          "photo": "tokyo-golden-gai-and-omoide-yokocho",
+          "for": ["first", "night", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "The biggest station; food and lights until late."
+        },
+        {
+          "name": "Shibuya",
+          "local": "渋谷",
+          "lat": 35.6595,
+          "lon": 139.7005,
+          "r": 800,
+          "photo": "tokyo-shibuya",
+          "for": ["night", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Young and busy; Harajuku is a walk away."
+        },
+        {
+          "name": "Asakusa & Ueno",
+          "local": "浅草・上野",
+          "lat": 35.712,
+          "lon": 139.789,
+          "r": 1100,
+          "photo": "tokyo-sensoji",
+          "for": ["old", "budget", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Old Tokyo and temple mornings; calmer nights, good value."
+        },
+        {
+          "name": "Ginza & Tokyo Station",
+          "local": "銀座・東京駅",
+          "lat": 35.6765,
+          "lon": 139.766,
+          "r": 900,
+          "photo": "tokyo-imperial-palace-east-gardens",
+          "for": ["hub", "shop", "luxe"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Bullet trains at the door; polished and pricier."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Tokyo",
+          "url": "https://en.wikivoyage.org/wiki/Tokyo"
+        },
+        {
+          "title": "Go Tokyo (official)",
+          "url": "https://www.gotokyo.org/en/"
+        }
+      ]
+    },
+    "toronto": {
+      "areas": [
+        {
+          "name": "Downtown & Entertainment District",
+          "lat": 43.646,
+          "lon": -79.388,
+          "r": 900,
+          "photo": "toronto-toronto-cn-tower",
+          "for": ["first", "hub", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "CN Tower, Union Station and the UP Express."
+        },
+        {
+          "name": "Yorkville",
+          "lat": 43.671,
+          "lon": -79.393,
+          "r": 600,
+          "photo": "toronto-toronto-rom",
+          "for": ["luxe", "shop", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Boutiques by the ROM."
+        },
+        {
+          "name": "Kensington & Queen West",
+          "lat": 43.651,
+          "lon": -79.402,
+          "r": 900,
+          "photo": "toronto-toronto-kensington",
+          "for": ["food", "night", "budget"],
+          "walk": 1,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Markets, galleries, bars and streetcars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Toronto",
+          "url": "https://en.wikivoyage.org/wiki/Toronto"
+        },
+        {
+          "title": "Destination Toronto (official)",
+          "url": "https://www.destinationtoronto.com/"
+        }
+      ]
+    },
+    "vancouver": {
+      "areas": [
+        {
+          "name": "Downtown & Coal Harbour",
+          "lat": 49.287,
+          "lon": -123.118,
+          "r": 900,
+          "photo": "vancouver-japadog",
+          "for": ["first", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Seawall, Canada Line to the airport."
+        },
+        {
+          "name": "West End",
+          "lat": 49.287,
+          "lon": -123.136,
+          "r": 700,
+          "photo": "vancouver-stanley-park",
+          "for": ["quiet", "beach", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "English Bay and Stanley Park."
+        },
+        {
+          "name": "Gastown",
+          "lat": 49.283,
+          "lon": -123.106,
+          "r": 500,
+          "photo": "vancouver-gastown",
+          "for": ["old", "night", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Cobbles and restaurants; edgy blocks east."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Vancouver",
+          "url": "https://en.wikivoyage.org/wiki/Vancouver"
+        },
+        {
+          "title": "Destination Vancouver (official)",
+          "url": "https://www.destinationvancouver.com/"
+        }
+      ]
+    },
+    "venice": {
+      "areas": [
+        {
+          "name": "San Marco",
+          "lat": 45.434,
+          "lon": 12.338,
+          "r": 500,
+          "photo": "venice-st-marks-basilica",
+          "for": ["first", "luxe"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "St Mark’s Square at the door; crowded by day."
+        },
+        {
+          "name": "Cannaregio",
+          "lat": 45.444,
+          "lon": 12.329,
+          "r": 700,
+          "photo": "venice-cannaregio-cicchetti",
+          "for": ["quiet", "food", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Local canals and bacari; Mestre is cheaper."
+        },
+        {
+          "name": "Dorsoduro",
+          "lat": 45.431,
+          "lon": 12.327,
+          "r": 600,
+          "photo": "venice-gallerie-dell-accademia",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Galleries and calm squares."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Venice",
+          "url": "https://en.wikivoyage.org/wiki/Venice"
+        },
+        {
+          "title": "Venezia Unica (official)",
+          "url": "https://www.veneziaunica.it/en"
+        }
+      ]
+    },
+    "vienna": {
+      "areas": [
+        {
+          "name": "Innere Stadt",
+          "lat": 48.208,
+          "lon": 16.372,
+          "r": 800,
+          "photo": "vienna-st-stephens-cathedral",
+          "for": ["first", "old", "luxe"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Cathedral, opera and cafes on foot."
+        },
+        {
+          "name": "Neubau & Spittelberg",
+          "lat": 48.202,
+          "lon": 16.351,
+          "r": 700,
+          "photo": "vienna-kunsthistorisches-museum",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Museum Quarter and design shops."
+        },
+        {
+          "name": "Leopoldstadt",
+          "lat": 48.217,
+          "lon": 16.39,
+          "r": 800,
+          "photo": "vienna-wiener-riesenrad",
+          "for": ["budget", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Prater park and the big wheel; a canal from the centre."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Vienna",
+          "url": "https://en.wikivoyage.org/wiki/Vienna"
+        },
+        {
+          "title": "Vienna Tourist Board (official)",
+          "url": "https://www.wien.info/en"
+        }
+      ]
+    },
+    "yokohama": {
+      "areas": [
+        {
+          "name": "Minato Mirai",
+          "local": "みなとみらい",
+          "lat": 35.457,
+          "lon": 139.632,
+          "r": 700,
+          "photo": "yokohama-yoko-minatomirai",
+          "for": ["first", "family"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Harbour views, museums and big hotels."
+        },
+        {
+          "name": "Chinatown & Yamashita",
+          "local": "中華街・山下",
+          "lat": 35.443,
+          "lon": 139.646,
+          "r": 600,
+          "photo": "yokohama-yoko-chinatown",
+          "for": ["food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Dumplings, the park and the bay on foot."
+        },
+        {
+          "name": "Yokohama Station",
+          "local": "横浜駅",
+          "lat": 35.466,
+          "lon": 139.622,
+          "r": 600,
+          "photo": "yokohama-yoko-landmark",
+          "for": ["hub", "shop", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Fast to Tokyo and Haneda."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Yokohama",
+          "url": "https://en.wikivoyage.org/wiki/Yokohama"
+        },
+        {
+          "title": "Yokohama Official Visitors Guide",
+          "url": "https://www.yokohamajapan.com/"
+        }
+      ]
     }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Amsterdam",
-     "url": "https://en.wikivoyage.org/wiki/Amsterdam"
-    },
-    {
-     "title": "I amsterdam (official)",
-     "url": "https://www.iamsterdam.com/en"
-    }
-   ]
-  },
-  "athens": {
-   "areas": [
-    {
-     "name": "Plaka",
-     "local": "Πλάκα",
-     "lat": 37.972,
-     "lon": 23.729,
-     "r": 500,
-     "photo": "athens-plaka-lanes",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Under the Acropolis; quaint, touristy."
-    },
-    {
-     "name": "Koukaki",
-     "local": "Κουκάκι",
-     "lat": 37.965,
-     "lon": 23.724,
-     "r": 500,
-     "photo": "athens-acropolis-museum",
-     "for": [
-      "quiet",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Calm streets by the Acropolis Museum."
-    },
-    {
-     "name": "Monastiraki & Psyrri",
-     "local": "Μοναστηράκι",
-     "lat": 37.978,
-     "lon": 23.724,
-     "r": 500,
-     "photo": "athens-monastiraki-flea-market-lanes",
-     "for": [
-      "night",
-      "budget",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 1,
-     "night": 3,
-     "note": "Flea market, rooftops and bars."
-    },
-    {
-     "name": "Syntagma",
-     "local": "Σύνταγμα",
-     "lat": 37.9755,
-     "lon": 23.735,
-     "r": 500,
-     "photo": "athens-temple-of-olympian-zeus",
-     "for": [
-      "hub",
-      "shop"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Metro to the airport and port."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Athens",
-     "url": "https://en.wikivoyage.org/wiki/Athens"
-    },
-    {
-     "title": "This is Athens (official)",
-     "url": "https://www.thisisathens.org/"
-    }
-   ]
-  },
-  "bali": {
-   "areas": [
-    {
-     "name": "Seminyak",
-     "lat": -8.69,
-     "lon": 115.165,
-     "r": 1500,
-     "photo": "bali-bali-seminyak",
-     "for": [
-      "beach",
-      "food",
-      "night"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 3,
-     "night": 3,
-     "note": "Beach clubs and sunset dinners."
-    },
-    {
-     "name": "Canggu",
-     "lat": -8.648,
-     "lon": 115.138,
-     "r": 1800,
-     "photo": "bali-bali-canggu",
-     "for": [
-      "beach",
-      "budget",
-      "food"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Surf, cafes and rice fields; traffic."
-    },
-    {
-     "name": "Uluwatu",
-     "lat": -8.816,
-     "lon": 115.11,
-     "r": 2500,
-     "photo": "bali-bali-padang-padang",
-     "for": [
-      "luxe",
-      "nature"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Clifftop temples and surf; far from all."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Bali",
-     "url": "https://en.wikivoyage.org/wiki/Bali"
-    },
-    {
-     "title": "Wonderful Indonesia (official)",
-     "url": "https://www.indonesia.travel/gb/en/destinations/bali-nusa-tenggara/bali"
-    }
-   ]
-  },
-  "bangkok": {
-   "areas": [
-    {
-     "name": "Silom & Sathorn",
-     "lat": 13.726,
-     "lon": 100.53,
-     "r": 1000,
-     "photo": "bangkok-king-power-mahanakhon-skywalk",
-     "for": [
-      "first",
-      "night",
-      "luxe"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Skytrain, Lumphini Park and riverside hotels."
-    },
-    {
-     "name": "Chinatown (Yaowarat)",
-     "lat": 13.74,
-     "lon": 100.51,
-     "r": 700,
-     "photo": "bangkok-yaowarat-food-walk",
-     "for": [
-      "food",
-      "night",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 3,
-     "note": "Street food at night; metro and river boats."
-    },
-    {
-     "name": "Old Town & Banglamphu",
-     "lat": 13.759,
-     "lon": 100.497,
-     "r": 1000,
-     "photo": "bangkok-grand-palace-and-wat-phra-kaew",
-     "for": [
-      "old",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 1,
-     "night": 2,
-     "note": "Grand Palace close; Khao San nearby."
-    },
-    {
-     "name": "Siam",
-     "lat": 13.746,
-     "lon": 100.534,
-     "r": 800,
-     "photo": "bangkok-jim-thompson-house",
-     "for": [
-      "shop",
-      "hub",
-      "family"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Malls at the Skytrain junction."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Bangkok",
-     "url": "https://en.wikivoyage.org/wiki/Bangkok"
-    },
-    {
-     "title": "Amazing Thailand (official)",
-     "url": "https://www.tourismthailand.org/Destinations/Provinces/Bangkok/219"
-    }
-   ]
-  },
-  "barcelona": {
-   "areas": [
-    {
-     "name": "Gothic Quarter & El Born",
-     "lat": 41.384,
-     "lon": 2.179,
-     "r": 700,
-     "photo": "barcelona-gothic-quarter-walk",
-     "for": [
-      "first",
-      "old",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Medieval lanes, tapas bars; can be noisy."
-    },
-    {
-     "name": "Eixample",
-     "lat": 41.393,
-     "lon": 2.163,
-     "r": 1000,
-     "photo": "barcelona-casa-batllo",
-     "for": [
-      "first",
-      "food",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Gaudí houses and wide streets; easy metro."
-    },
-    {
-     "name": "Gràcia",
-     "lat": 41.403,
-     "lon": 2.156,
-     "r": 700,
-     "photo": "barcelona-park-guell",
-     "for": [
-      "quiet",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Village squares and local cafes."
-    },
-    {
-     "name": "Barceloneta",
-     "lat": 41.379,
-     "lon": 2.189,
-     "r": 600,
-     "photo": "barcelona-barceloneta-beach",
-     "for": [
-      "beach"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Beach at the door; busy in summer."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Barcelona",
-     "url": "https://en.wikivoyage.org/wiki/Barcelona"
-    },
-    {
-     "title": "Visit Barcelona (official)",
-     "url": "https://www.barcelonaturisme.com/wv3/en/"
-    }
-   ]
-  },
-  "beijing": {
-   "areas": [
-    {
-     "name": "Wangfujing & Dongcheng",
-     "local": "王府井",
-     "lat": 39.913,
-     "lon": 116.41,
-     "r": 900,
-     "photo": "beijing-forbidden-city-palace-museum",
-     "for": [
-      "first",
-      "shop"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Walk to the Forbidden City."
-    },
-    {
-     "name": "Hutongs (Nanluoguxiang)",
-     "local": "南锣鼓巷",
-     "lat": 39.937,
-     "lon": 116.403,
-     "r": 700,
-     "photo": "beijing-jingshan-park",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Courtyard hotels in old lanes."
-    },
-    {
-     "name": "Qianmen",
-     "local": "前门",
-     "lat": 39.896,
-     "lon": 116.398,
-     "r": 700,
-     "photo": "beijing-temple-of-heaven",
-     "for": [
-      "old",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Old shopping street by Tiananmen."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Beijing",
-     "url": "https://en.wikivoyage.org/wiki/Beijing"
-    },
-    {
-     "title": "Visit Beijing (official)",
-     "url": "https://english.visitbeijing.com.cn/"
-    }
-   ]
-  },
-  "berlin": {
-   "areas": [
-    {
-     "name": "Mitte",
-     "lat": 52.52,
-     "lon": 13.405,
-     "r": 1200,
-     "photo": "berlin-museum-island",
-     "for": [
-      "first",
-      "old",
-      "hub"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Museum Island and Brandenburg Gate."
-    },
-    {
-     "name": "Prenzlauer Berg",
-     "lat": 52.539,
-     "lon": 13.424,
-     "r": 900,
-     "photo": "berlin-prater-garten",
-     "for": [
-      "quiet",
-      "family",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Leafy squares and cafes."
-    },
-    {
-     "name": "Kreuzberg",
-     "lat": 52.498,
-     "lon": 13.418,
-     "r": 1000,
-     "photo": "berlin-markthalle-neun",
-     "for": [
-      "night",
-      "food",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 1,
-     "night": 3,
-     "note": "Clubs, canal and street food."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Berlin",
-     "url": "https://en.wikivoyage.org/wiki/Berlin"
-    },
-    {
-     "title": "visitBerlin (official)",
-     "url": "https://www.visitberlin.de/en"
-    }
-   ]
-  },
-  "budapest": {
-   "areas": [
-    {
-     "name": "District V (Belváros)",
-     "lat": 47.498,
-     "lon": 19.051,
-     "r": 700,
-     "photo": "budapest-st-stephens-basilica",
-     "for": [
-      "first",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Parliament, the river and bridges."
-    },
-    {
-     "name": "Jewish Quarter (District VII)",
-     "lat": 47.498,
-     "lon": 19.064,
-     "r": 600,
-     "photo": "budapest-jewish-quarter-ruin-bars",
-     "for": [
-      "night",
-      "food",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Ruin bars; loud at weekends."
-    },
-    {
-     "name": "Castle District (Buda)",
-     "lat": 47.501,
-     "lon": 19.034,
-     "r": 600,
-     "photo": "budapest-fishermans-bastion",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Views and cobbles; calm at night."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Budapest",
-     "url": "https://en.wikivoyage.org/wiki/Budapest"
-    },
-    {
-     "title": "Budapest Info (official)",
-     "url": "https://www.budapestinfo.hu/"
-    }
-   ]
-  },
-  "buenos-aires": {
-   "areas": [
-    {
-     "name": "Palermo",
-     "lat": -34.583,
-     "lon": -58.422,
-     "r": 1500,
-     "photo": "buenos-aires-japanese-garden",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Parks, cafes and late dinners."
-    },
-    {
-     "name": "Recoleta",
-     "lat": -34.588,
-     "lon": -58.393,
-     "r": 800,
-     "photo": "buenos-aires-recoleta",
-     "for": [
-      "luxe",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Grand avenues and the cemetery."
-    },
-    {
-     "name": "San Telmo",
-     "lat": -34.621,
-     "lon": -58.373,
-     "r": 600,
-     "photo": "buenos-aires-plaza-mayo",
-     "for": [
-      "old",
-      "budget",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 3,
-     "note": "Tango, antiques and the Sunday fair."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Buenos Aires",
-     "url": "https://en.wikivoyage.org/wiki/Buenos_Aires"
-    },
-    {
-     "title": "Buenos Aires Turismo (official)",
-     "url": "https://turismo.buenosaires.gob.ar/en"
-    }
-   ]
-  },
-  "busan": {
-   "areas": [
-    {
-     "name": "Haeundae",
-     "local": "해운대",
-     "lat": 35.159,
-     "lon": 129.16,
-     "r": 1000,
-     "photo": "busan-haeundae-beach",
-     "for": [
-      "beach",
-      "first",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "The big beach; subway to the centre."
-    },
-    {
-     "name": "Gwangalli",
-     "local": "광안리",
-     "lat": 35.153,
-     "lon": 129.1186,
-     "r": 700,
-     "photo": "busan-gwangalli-beach",
-     "for": [
-      "beach",
-      "night",
-      "food"
-     ],
-     "walk": 1,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Bridge lights over the beach; bars and seafood."
-    },
-    {
-     "name": "Nampo & Jagalchi",
-     "local": "남포동",
-     "lat": 35.098,
-     "lon": 129.03,
-     "r": 700,
-     "photo": "busan-gukje-market",
-     "for": [
-      "food",
-      "budget",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "Fish market and old streets."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Busan",
-     "url": "https://en.wikivoyage.org/wiki/Busan"
-    },
-    {
-     "title": "Visit Busan (official)",
-     "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000000000000000&uc_seqs=&lang_cd=en"
-    }
-   ]
-  },
-  "cairo": {
-   "areas": [
-    {
-     "name": "Downtown",
-     "lat": 30.047,
-     "lon": 31.239,
-     "r": 800,
-     "photo": "cairo-egyptian-museum-in-tahrir",
-     "for": [
-      "first",
-      "budget",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "Egyptian Museum and the metro."
-    },
-    {
-     "name": "Giza",
-     "lat": 29.985,
-     "lon": 31.14,
-     "r": 1500,
-     "photo": "cairo-giza-pyramids-and-sphinx",
-     "for": [
-      "nature"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Pyramid views from the roof; far from the city."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Cairo",
-     "url": "https://en.wikivoyage.org/wiki/Cairo"
-    },
-    {
-     "title": "Experience Egypt (official)",
-     "url": "https://www.experienceegypt.eg/en"
-    }
-   ]
-  },
-  "cusco": {
-   "areas": [
-    {
-     "name": "Plaza de Armas",
-     "lat": -13.517,
-     "lon": -71.978,
-     "r": 500,
-     "photo": "cusco-historic-centre",
-     "for": [
-      "first",
-      "hub"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "The main square; flat, easy for altitude."
-    },
-    {
-     "name": "San Blas",
-     "lat": -13.515,
-     "lon": -71.973,
-     "r": 400,
-     "photo": "cusco-san-blas",
-     "for": [
-      "old",
-      "quiet",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Artisan quarter; steep steps at altitude."
-    },
-    {
-     "name": "San Pedro market area",
-     "lat": -13.521,
-     "lon": -71.984,
-     "r": 400,
-     "photo": "cusco-san-pedro",
-     "for": [
-      "budget",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 1,
-     "note": "Cheap and local; train station for Machu Picchu nearby."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Cusco",
-     "url": "https://en.wikivoyage.org/wiki/Cusco"
-    },
-    {
-     "title": "Peru Travel (official)",
-     "url": "https://www.peru.travel/en/destinations/cusco"
-    }
-   ]
-  },
-  "dubai": {
-   "areas": [
-    {
-     "name": "Downtown",
-     "lat": 25.197,
-     "lon": 55.274,
-     "r": 1000,
-     "photo": "dubai-burj-khalifa-observation-decks",
-     "for": [
-      "first",
-      "luxe",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Burj Khalifa, the mall and the fountains."
-    },
-    {
-     "name": "Deira & Al Fahidi",
-     "lat": 25.265,
-     "lon": 55.3,
-     "r": 1000,
-     "photo": "dubai-al-fahidi-historical-district",
-     "for": [
-      "old",
-      "budget",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "Souks and the creek; close to the airport."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Dubai",
-     "url": "https://en.wikivoyage.org/wiki/Dubai"
-    },
-    {
-     "title": "Visit Dubai (official)",
-     "url": "https://www.visitdubai.com/en"
-    }
-   ]
-  },
-  "florence": {
-   "areas": [
-    {
-     "name": "Duomo & centre",
-     "lat": 43.772,
-     "lon": 11.256,
-     "r": 600,
-     "photo": "florence-duomo-and-brunelleschi-dome",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Everything on foot; busy by day."
-    },
-    {
-     "name": "Oltrarno",
-     "lat": 43.765,
-     "lon": 11.249,
-     "r": 600,
-     "photo": "florence-pitti-palace",
-     "for": [
-      "food",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Artisans and trattorias across the river."
-    },
-    {
-     "name": "Santa Croce",
-     "lat": 43.769,
-     "lon": 11.262,
-     "r": 500,
-     "photo": "florence-basilica-of-santa-croce",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 3,
-     "note": "Wine bars and the market; lively nights."
-    },
-    {
-     "name": "Santa Maria Novella",
-     "lat": 43.775,
-     "lon": 11.249,
-     "r": 500,
-     "photo": "florence-mercato-centrale-lunch",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "By the station; day trips easy."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Florence",
-     "url": "https://en.wikivoyage.org/wiki/Florence"
-    },
-    {
-     "title": "Feel Florence (official)",
-     "url": "https://www.feelflorence.it/en"
-    }
-   ]
-  },
-  "fuji-five-lakes": {
-   "areas": [
-    {
-     "name": "Kawaguchiko Station",
-     "local": "河口湖駅",
-     "lat": 35.499,
-     "lon": 138.768,
-     "r": 600,
-     "photo": "fuji-five-lakes-fuji-q-highland",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Buses from Tokyo and round the lakes."
-    },
-    {
-     "name": "Lake Kawaguchi north shore",
-     "local": "河口湖北岸",
-     "lat": 35.516,
-     "lon": 138.756,
-     "r": 1200,
-     "photo": "fuji-five-lakes-lake-kawaguchi",
-     "for": [
-      "nature",
-      "luxe"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Fuji across the water from your window."
-    },
-    {
-     "name": "Fujiyoshida",
-     "local": "富士吉田",
-     "lat": 35.484,
-     "lon": 138.798,
-     "r": 800,
-     "photo": "fuji-five-lakes-chureito-pagoda",
-     "for": [
-      "budget",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 1,
-     "note": "Chureito Pagoda and retro streets; cheaper."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Fuji Five Lakes",
-     "url": "https://en.wikivoyage.org/wiki/Fuji_Five_Lakes"
-    },
-    {
-     "title": "Fujiyama Navi (official)",
-     "url": "https://www.fujiyama-navi.jp/en/"
-    }
-   ]
-  },
-  "fukuoka": {
-   "areas": [
-    {
-     "name": "Tenjin",
-     "local": "天神",
-     "lat": 33.5911,
-     "lon": 130.399,
-     "r": 600,
-     "photo": "fukuoka-ohori-park",
-     "for": [
-      "first",
-      "shop",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Shops, food stalls and the subway."
-    },
-    {
-     "name": "Nakasu",
-     "local": "中洲",
-     "lat": 33.5937,
-     "lon": 130.4058,
-     "r": 400,
-     "photo": "fukuoka-nakasu-yatai-stalls",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Riverside yatai stalls; busy after dark."
-    },
-    {
-     "name": "Hakata",
-     "local": "博多",
-     "lat": 33.5902,
-     "lon": 130.4207,
-     "r": 600,
-     "photo": "fukuoka-canal-city-hakata",
-     "for": [
-      "hub"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Shinkansen; the airport is two subway stops."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Fukuoka",
-     "url": "https://en.wikivoyage.org/wiki/Fukuoka"
-    },
-    {
-     "title": "Yokanavi (Fukuoka City official)",
-     "url": "https://yokanavi.com/en/"
-    }
-   ]
-  },
-  "hakone": {
-   "areas": [
-    {
-     "name": "Hakone-Yumoto",
-     "local": "箱根湯本",
-     "lat": 35.2326,
-     "lon": 139.1057,
-     "r": 600,
-     "photo": "hakone-hakone-onsen",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Romancecar from Tokyo; onsen hotels by the river."
-    },
-    {
-     "name": "Gora",
-     "local": "強羅",
-     "lat": 35.249,
-     "lon": 139.049,
-     "r": 600,
-     "photo": "hakone-hakone-openair",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Ropeway and museums close; ryokan with baths."
-    },
-    {
-     "name": "Lake Ashi",
-     "local": "芦ノ湖",
-     "lat": 35.204,
-     "lon": 139.025,
-     "r": 900,
-     "photo": "hakone-hakone-shrine",
-     "for": [
-      "nature",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Lake, shrine and boats; few rooms see Fuji."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Hakone",
-     "url": "https://en.wikivoyage.org/wiki/Hakone"
-    },
-    {
-     "title": "Hakone Navi (official)",
-     "url": "https://www.hakone.or.jp/en/"
-    }
-   ]
-  },
-  "hanoi": {
-   "areas": [
-    {
-     "name": "Old Quarter",
-     "local": "Phố Cổ",
-     "lat": 21.034,
-     "lon": 105.851,
-     "r": 600,
-     "photo": "hanoi-hanoi-old-quarter",
-     "for": [
-      "first",
-      "food",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 1,
-     "night": 3,
-     "note": "Street food and scooters; busy and noisy."
-    },
-    {
-     "name": "Hoan Kiem Lake (French Quarter)",
-     "lat": 21.025,
-     "lon": 105.855,
-     "r": 700,
-     "photo": "hanoi-hoan-kiem-lake",
-     "for": [
-      "luxe",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Grand boulevards by the lake."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Hanoi",
-     "url": "https://en.wikivoyage.org/wiki/Hanoi"
-    },
-    {
-     "title": "Vietnam Tourism (official)",
-     "url": "https://vietnam.travel/places-to-go/northern-vietnam/ha-noi"
-    }
-   ]
-  },
-  "hiroshima": {
-   "areas": [
-    {
-     "name": "Peace Park & Hondori",
-     "local": "本通",
-     "lat": 34.393,
-     "lon": 132.456,
-     "r": 700,
-     "photo": "hiroshima-atomic-bomb-dome",
-     "for": [
-      "first",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Peace Park on foot, okonomiyaki next door."
-    },
-    {
-     "name": "Hiroshima Station",
-     "local": "広島駅",
-     "lat": 34.3972,
-     "lon": 132.4753,
-     "r": 600,
-     "photo": "hiroshima-shukkeien-garden",
-     "for": [
-      "hub"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Shinkansen and airport bus; trams to the park."
-    },
-    {
-     "name": "Miyajima",
-     "local": "宮島",
-     "lat": 34.296,
-     "lon": 132.3195,
-     "r": 600,
-     "photo": "hiroshima-itsukushima-shrine",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "The shrine after day crowds leave; book months ahead."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Hiroshima",
-     "url": "https://en.wikivoyage.org/wiki/Hiroshima"
-    },
-    {
-     "title": "Wikivoyage: Miyajima",
-     "url": "https://en.wikivoyage.org/wiki/Miyajima"
-    },
-    {
-     "title": "Dive! Hiroshima (official)",
-     "url": "https://dive-hiroshima.com/en/"
-    }
-   ]
-  },
-  "ho-chi-minh-city": {
-   "areas": [
-    {
-     "name": "District 1 (Dong Khoi)",
-     "lat": 10.776,
-     "lon": 106.703,
-     "r": 800,
-     "photo": "ho-chi-minh-city-nguyen-hue-pedestrian-street",
-     "for": [
-      "first",
-      "luxe",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Colonial sights and rooftop bars."
-    },
-    {
-     "name": "Pham Ngu Lao",
-     "lat": 10.768,
-     "lon": 106.693,
-     "r": 500,
-     "photo": "ho-chi-minh-city-independence-palace",
-     "for": [
-      "budget",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 3,
-     "note": "Backpacker street; loud nights."
-    },
-    {
-     "name": "District 3",
-     "lat": 10.781,
-     "lon": 106.687,
-     "r": 900,
-     "photo": "ho-chi-minh-city-war-remnants-museum",
-     "for": [
-      "quiet",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Leafy and local; short ride to the centre."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Ho Chi Minh City",
-     "url": "https://en.wikivoyage.org/wiki/Ho_Chi_Minh_City"
-    },
-    {
-     "title": "Vietnam Tourism (official)",
-     "url": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
-    }
-   ]
-  },
-  "hong-kong": {
-   "areas": [
-    {
-     "name": "Central & Sheung Wan",
-     "local": "中環・上環",
-     "lat": 22.283,
-     "lon": 114.155,
-     "r": 800,
-     "photo": "hong-kong-victoria-peak",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 3,
-     "note": "Trams, the Peak and bars up steep lanes."
-    },
-    {
-     "name": "Tsim Sha Tsui",
-     "local": "尖沙咀",
-     "lat": 22.298,
-     "lon": 114.172,
-     "r": 800,
-     "photo": "hong-kong-star-ferry-crossing",
-     "for": [
-      "first",
-      "shop",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Harbour views and the Star Ferry."
-    },
-    {
-     "name": "Mong Kok & Yau Ma Tei",
-     "local": "旺角",
-     "lat": 22.315,
-     "lon": 114.17,
-     "r": 800,
-     "photo": "hong-kong-temple-street-night-market",
-     "for": [
-      "budget",
-      "food"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 1,
-     "night": 3,
-     "note": "Night markets and street food; crowded."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Hong Kong",
-     "url": "https://en.wikivoyage.org/wiki/Hong_Kong"
-    },
-    {
-     "title": "Discover Hong Kong (official)",
-     "url": "https://www.discoverhongkong.com/eng/"
-    }
-   ]
-  },
-  "ise": {
-   "areas": [
-    {
-     "name": "Iseshi Station & Geku",
-     "local": "伊勢市駅",
-     "lat": 34.488,
-     "lon": 136.71,
-     "r": 500,
-     "photo": "ise-ise-geku",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Trains from Osaka and Nagoya; Geku on foot."
-    },
-    {
-     "name": "Naiku & Oharai-machi",
-     "local": "おはらい町",
-     "lat": 34.464,
-     "lon": 136.724,
-     "r": 500,
-     "photo": "ise-ise-naiku",
-     "for": [
-      "old",
-      "quiet",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Next to the inner shrine; old street food."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Ise",
-     "url": "https://en.wikivoyage.org/wiki/Ise"
-    },
-    {
-     "title": "Ise Jingu",
-     "url": "https://www.isejingu.or.jp/en/"
-    }
-   ]
-  },
-  "istanbul": {
-   "areas": [
-    {
-     "name": "Sultanahmet",
-     "lat": 41.006,
-     "lon": 28.976,
-     "r": 700,
-     "photo": "istanbul-blue-mosque",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Hagia Sophia and the Blue Mosque on foot."
-    },
-    {
-     "name": "Karaköy & Galata",
-     "lat": 41.024,
-     "lon": 28.976,
-     "r": 600,
-     "photo": "istanbul-galata-tower",
-     "for": [
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Cafes by the Bosphorus; tram and ferries."
-    },
-    {
-     "name": "Beyoğlu & Taksim",
-     "lat": 41.035,
-     "lon": 28.98,
-     "r": 800,
-     "photo": "istanbul-istiklal-avenue-and-taksim",
-     "for": [
-      "night",
-      "shop",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Istiklal Street and the metro; busy all night."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Istanbul",
-     "url": "https://en.wikivoyage.org/wiki/Istanbul"
-    },
-    {
-     "title": "Go Türkiye (official)",
-     "url": "https://goturkiye.com/istanbul"
-    }
-   ]
-  },
-  "kanazawa": {
-   "areas": [
-    {
-     "name": "Korinbo & Katamachi",
-     "local": "香林坊・片町",
-     "lat": 36.562,
-     "lon": 136.653,
-     "r": 600,
-     "photo": "kanazawa-nagamachi-samurai-district",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Kenroku-en, the castle and izakaya on foot."
-    },
-    {
-     "name": "Higashi Chaya",
-     "local": "ひがし茶屋街",
-     "lat": 36.5725,
-     "lon": 136.667,
-     "r": 400,
-     "photo": "kanazawa-higashi-chaya-district",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Teahouse lanes; small inns, very quiet nights."
-    },
-    {
-     "name": "Kanazawa Station",
-     "local": "金沢駅",
-     "lat": 36.5781,
-     "lon": 136.648,
-     "r": 500,
-     "photo": "kanazawa-omicho-market",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Shinkansen at the door; buses to the sights."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Kanazawa",
-     "url": "https://en.wikivoyage.org/wiki/Kanazawa"
-    },
-    {
-     "title": "Visit Kanazawa (official)",
-     "url": "https://visitkanazawa.jp/en"
-    }
-   ]
-  },
-  "kobe": {
-   "areas": [
-    {
-     "name": "Sannomiya",
-     "local": "三宮",
-     "lat": 34.695,
-     "lon": 135.195,
-     "r": 600,
-     "photo": "kobe-kobe-ikuta",
-     "for": [
-      "first",
-      "hub",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Trains, beef and bars; Kitano is uphill."
-    },
-    {
-     "name": "Harborland & Meriken",
-     "local": "ハーバーランド",
-     "lat": 34.68,
-     "lon": 135.187,
-     "r": 700,
-     "photo": "kobe-kobe-harbor",
-     "for": [
-      "family",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Port views and night lights."
-    },
-    {
-     "name": "Kitano",
-     "local": "北野",
-     "lat": 34.6995,
-     "lon": 135.1905,
-     "r": 400,
-     "photo": "kobe-kobe-kitano",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Old foreign houses on a quiet hill."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Kobe",
-     "url": "https://en.wikivoyage.org/wiki/Kobe"
-    },
-    {
-     "title": "Feel Kobe (official)",
-     "url": "https://www.feel-kobe.jp/en/"
-    }
-   ]
-  },
-  "koyasan": {
-   "areas": [
-    {
-     "name": "Near Okunoin",
-     "local": "奥之院",
-     "lat": 34.2165,
-     "lon": 135.594,
-     "r": 500,
-     "photo": "koyasan-koyasan-kongobu-ji",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Temple lodgings by the lantern-lit cemetery."
-    },
-    {
-     "name": "Central temples",
-     "local": "壇上伽藍",
-     "lat": 34.213,
-     "lon": 135.584,
-     "r": 500,
-     "photo": "koyasan-koyasan-reihokan",
-     "for": [
-      "first",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Main temples, cafes and the bus stop."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Koyasan",
-     "url": "https://en.wikivoyage.org/wiki/Koyasan"
-    },
-    {
-     "title": "Koyasan Shukubo Association",
-     "url": "https://www.koyasan.or.jp/en/"
-    }
-   ]
-  },
-  "kuala-lumpur": {
-   "areas": [
-    {
-     "name": "KLCC",
-     "lat": 3.157,
-     "lon": 101.712,
-     "r": 800,
-     "photo": "kuala-lumpur-petronas-twin-towers",
-     "for": [
-      "first",
-      "luxe",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Petronas Towers and the park."
-    },
-    {
-     "name": "Bukit Bintang",
-     "lat": 3.147,
-     "lon": 101.711,
-     "r": 700,
-     "photo": "kuala-lumpur-jalan-alor-food-street",
-     "for": [
-      "food",
-      "night",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Jalan Alor food street and malls."
-    },
-    {
-     "name": "Chinatown",
-     "lat": 3.144,
-     "lon": 101.697,
-     "r": 600,
-     "photo": "kuala-lumpur-central-market",
-     "for": [
-      "budget",
-      "old",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "Petaling Street and temples; good value."
-    },
-    {
-     "name": "KL Sentral",
-     "lat": 3.134,
-     "lon": 101.686,
-     "r": 600,
-     "photo": "kuala-lumpur-islamic-arts-museum-malaysia",
-     "for": [
-      "hub"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Airport train and Batu Caves line."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Kuala Lumpur",
-     "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur"
-    },
-    {
-     "title": "Visit KL (official)",
-     "url": "https://www.visitkl.gov.my/"
-    }
-   ]
-  },
-  "kyoto": {
-   "areas": [
-    {
-     "name": "Downtown",
-     "local": "四条河原町",
-     "lat": 35.004,
-     "lon": 135.766,
-     "r": 800,
-     "photo": "kyoto-nishiki",
-     "for": [
-      "first",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Nishiki Market, Pontocho and buses everywhere."
-    },
-    {
-     "name": "Gion & Higashiyama",
-     "local": "祇園・東山",
-     "lat": 35.0,
-     "lon": 135.779,
-     "r": 900,
-     "photo": "kyoto-gion",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Temples and old lanes on foot; quiet at night."
-    },
-    {
-     "name": "Kyoto Station",
-     "local": "京都駅",
-     "lat": 34.9858,
-     "lon": 135.7588,
-     "r": 700,
-     "photo": "kyoto-to-ji",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Easiest for day trips and the airport; plainer."
-    },
-    {
-     "name": "Arashiyama",
-     "local": "嵐山",
-     "lat": 35.014,
-     "lon": 135.678,
-     "r": 900,
-     "photo": "kyoto-tenryu-ji",
-     "for": [
-      "nature",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Bamboo and river before the crowds; far from the rest."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Kyoto",
-     "url": "https://en.wikivoyage.org/wiki/Kyoto"
-    },
-    {
-     "title": "Kyoto City Official Travel Guide",
-     "url": "https://kyoto.travel/en/"
-    }
-   ]
-  },
-  "las-vegas": {
-   "areas": [
-    {
-     "name": "Center Strip",
-     "lat": 36.114,
-     "lon": -115.172,
-     "r": 1200,
-     "photo": "las-vegas-bellagio",
-     "for": [
-      "first",
-      "night",
-      "luxe"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 3,
-     "note": "The big casinos and shows on foot."
-    },
-    {
-     "name": "Downtown & Fremont",
-     "lat": 36.17,
-     "lon": -115.143,
-     "r": 800,
-     "photo": "las-vegas-neon-museum",
-     "for": [
-      "budget",
-      "old",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 1,
-     "night": 3,
-     "note": "Old Vegas neon; cheaper rooms."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Las Vegas",
-     "url": "https://en.wikivoyage.org/wiki/Las_Vegas"
-    },
-    {
-     "title": "Visit Las Vegas (official)",
-     "url": "https://www.visitlasvegas.com/"
-    }
-   ]
-  },
-  "lima": {
-   "areas": [
-    {
-     "name": "Miraflores",
-     "lat": -12.12,
-     "lon": -77.03,
-     "r": 1200,
-     "photo": "lima-miraflores",
-     "for": [
-      "first",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Clifftop parks and top restaurants."
-    },
-    {
-     "name": "Barranco",
-     "lat": -12.148,
-     "lon": -77.021,
-     "r": 700,
-     "photo": "lima-barranco",
-     "for": [
-      "night",
-      "old",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 2,
-     "night": 3,
-     "note": "Artsy streets and bars."
-    },
-    {
-     "name": "Centro Histórico",
-     "lat": -12.046,
-     "lon": -77.03,
-     "r": 800,
-     "photo": "lima-historic",
-     "for": [
-      "old",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 1,
-     "night": 1,
-     "note": "Colonial squares; quiet and less safe at night."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Lima",
-     "url": "https://en.wikivoyage.org/wiki/Lima"
-    },
-    {
-     "title": "Peru Travel (official)",
-     "url": "https://www.peru.travel/en/destinations/lima"
-    }
-   ]
-  },
-  "lisbon": {
-   "areas": [
-    {
-     "name": "Baixa & Chiado",
-     "lat": 38.711,
-     "lon": -9.14,
-     "r": 700,
-     "photo": "lisbon-praca-do-comercio",
-     "for": [
-      "first",
-      "shop",
-      "hub"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Flat centre, trams and the river."
-    },
-    {
-     "name": "Alfama",
-     "lat": 38.712,
-     "lon": -9.13,
-     "r": 500,
-     "photo": "lisbon-alfama",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Fado and steep lanes; tough with bags."
-    },
-    {
-     "name": "Bairro Alto & Príncipe Real",
-     "lat": 38.714,
-     "lon": -9.146,
-     "r": 600,
-     "photo": "lisbon-time-out-market-lisboa",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Street parties nightly; noisy."
-    },
-    {
-     "name": "Avenida da Liberdade",
-     "lat": 38.72,
-     "lon": -9.146,
-     "r": 700,
-     "photo": "lisbon-a-ginjinha",
-     "for": [
-      "luxe",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 1,
-     "note": "Grand avenue and metro to the airport."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Lisbon",
-     "url": "https://en.wikivoyage.org/wiki/Lisbon"
-    },
-    {
-     "title": "Visit Lisboa (official)",
-     "url": "https://www.visitlisboa.com/en"
-    }
-   ]
-  },
-  "london": {
-   "areas": [
-    {
-     "name": "South Bank & Westminster",
-     "lat": 51.503,
-     "lon": -0.115,
-     "r": 1000,
-     "photo": "london-westminster-and-big-ben-walk",
-     "for": [
-      "first"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "River walk to Big Ben and the galleries."
-    },
-    {
-     "name": "Covent Garden & Soho",
-     "lat": 51.513,
-     "lon": -0.13,
-     "r": 700,
-     "photo": "london-covent-garden-shops",
-     "for": [
-      "night",
-      "food",
-      "shop"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 3,
-     "note": "Theatres and restaurants; noisy, dear."
-    },
-    {
-     "name": "Bloomsbury & King's Cross",
-     "lat": 51.525,
-     "lon": -0.125,
-     "r": 900,
-     "photo": "london-british-museum",
-     "for": [
-      "hub",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "British Museum and Eurostar; calmer squares."
-    },
-    {
-     "name": "South Kensington",
-     "lat": 51.495,
-     "lon": -0.175,
-     "r": 800,
-     "photo": "london-natural-history-museum",
-     "for": [
-      "family",
-      "luxe"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 1,
-     "note": "Big museums and Hyde Park."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: London",
-     "url": "https://en.wikivoyage.org/wiki/London"
-    },
-    {
-     "title": "Visit London (official)",
-     "url": "https://www.visitlondon.com/"
-    }
-   ]
-  },
-  "los-angeles": {
-   "areas": [
-    {
-     "name": "Santa Monica",
-     "lat": 34.015,
-     "lon": -118.492,
-     "r": 1200,
-     "photo": "los-angeles-los-angeles-santa-monica",
-     "for": [
-      "beach",
-      "first",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Pier, beach and the Metro E line."
-    },
-    {
-     "name": "Hollywood",
-     "lat": 34.101,
-     "lon": -118.332,
-     "r": 1200,
-     "photo": "los-angeles-los-angeles-hollywood",
-     "for": [
-      "first",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Walk of Fame and the metro."
-    },
-    {
-     "name": "Downtown",
-     "lat": 34.048,
-     "lon": -118.255,
-     "r": 1200,
-     "photo": "los-angeles-los-angeles-grand-central-market",
-     "for": [
-      "hub",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Museums and markets; quiet blocks at night."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Los Angeles",
-     "url": "https://en.wikivoyage.org/wiki/Los_Angeles"
-    },
-    {
-     "title": "Discover Los Angeles (official)",
-     "url": "https://www.discoverlosangeles.com/"
-    }
-   ]
-  },
-  "madrid": {
-   "areas": [
-    {
-     "name": "Sol & Huertas",
-     "lat": 40.415,
-     "lon": -3.699,
-     "r": 700,
-     "photo": "madrid-prado-museum",
-     "for": [
-      "first",
-      "night",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Plazas, tapas and the museums."
-    },
-    {
-     "name": "Salamanca",
-     "lat": 40.43,
-     "lon": -3.68,
-     "r": 900,
-     "photo": "madrid-retiro-park",
-     "for": [
-      "luxe",
-      "shop",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 1,
-     "note": "Smart streets by Retiro Park."
-    },
-    {
-     "name": "La Latina",
-     "lat": 40.411,
-     "lon": -3.71,
-     "r": 500,
-     "photo": "madrid-mercado-de-san-miguel",
-     "for": [
-      "food",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Sunday flea market and tapas."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Madrid",
-     "url": "https://en.wikivoyage.org/wiki/Madrid"
-    },
-    {
-     "title": "esMadrid (official)",
-     "url": "https://www.esmadrid.com/en"
-    }
-   ]
-  },
-  "marrakech": {
-   "areas": [
-    {
-     "name": "Medina (riads)",
-     "lat": 31.629,
-     "lon": -7.988,
-     "r": 900,
-     "photo": "marrakech-medina-souks",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Riads near the square; lanes are a maze."
-    },
-    {
-     "name": "Gueliz",
-     "lat": 31.637,
-     "lon": -8.01,
-     "r": 800,
-     "photo": "marrakech-jardin-majorelle",
-     "for": [
-      "hub",
-      "shop",
-      "quiet"
-     ],
-     "walk": 1,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Modern town, cafes and the station."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Marrakech",
-     "url": "https://en.wikivoyage.org/wiki/Marrakech"
-    },
-    {
-     "title": "Visit Morocco (official)",
-     "url": "https://www.visitmorocco.com/en/travel/marrakech"
-    }
-   ]
-  },
-  "matsumoto": {
-   "areas": [
-    {
-     "name": "Castle & Nakamachi",
-     "local": "中町",
-     "lat": 36.235,
-     "lon": 137.97,
-     "r": 500,
-     "photo": "matsumoto-mts-nakamachi",
-     "for": [
-      "old",
-      "first",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "The castle and old storehouses on foot."
-    },
-    {
-     "name": "Station area",
-     "local": "松本駅",
-     "lat": 36.231,
-     "lon": 137.964,
-     "r": 400,
-     "photo": "matsumoto-mts-nawate",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Trains and buses to the Alps."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Matsumoto",
-     "url": "https://en.wikivoyage.org/wiki/Matsumoto"
-    },
-    {
-     "title": "Visit Matsumoto (official)",
-     "url": "https://visitmatsumoto.com/en/"
-    }
-   ]
-  },
-  "mexico-city": {
-   "areas": [
-    {
-     "name": "Roma & Condesa",
-     "lat": 19.415,
-     "lon": -99.165,
-     "r": 1000,
-     "photo": "mexico-city-expendio-de-maiz",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Leafy parks, cafes and the best food."
-    },
-    {
-     "name": "Centro Histórico",
-     "lat": 19.433,
-     "lon": -99.133,
-     "r": 800,
-     "photo": "mexico-city-zocalo",
-     "for": [
-      "old",
-      "budget"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "The Zócalo and museums; quiet late."
-    },
-    {
-     "name": "Polanco",
-     "lat": 19.432,
-     "lon": -99.195,
-     "r": 900,
-     "photo": "mexico-city-anthropology",
-     "for": [
-      "luxe",
-      "shop",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Fine dining by Chapultepec Park."
-    },
-    {
-     "name": "Coyoacán",
-     "lat": 19.35,
-     "lon": -99.162,
-     "r": 900,
-     "photo": "mexico-city-frida",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Frida Kahlo’s village feel; far south."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Mexico City",
-     "url": "https://en.wikivoyage.org/wiki/Mexico_City"
-    },
-    {
-     "title": "Visit Mexico (official)",
-     "url": "https://www.visitmexico.com/en/ciudad-de-mexico"
-    }
-   ]
-  },
-  "milan": {
-   "areas": [
-    {
-     "name": "Duomo & Brera",
-     "lat": 45.469,
-     "lon": 9.188,
-     "r": 800,
-     "photo": "milan-galleria-vittorio-emanuele-ii",
-     "for": [
-      "first",
-      "shop",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "The cathedral, galleries and boutiques on foot."
-    },
-    {
-     "name": "Navigli",
-     "lat": 45.452,
-     "lon": 9.177,
-     "r": 600,
-     "photo": "milan-navigli-canal-walk",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Canal-side aperitivo; lively evenings."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Milan",
-     "url": "https://en.wikivoyage.org/wiki/Milan"
-    },
-    {
-     "title": "YesMilano (official)",
-     "url": "https://www.yesmilano.it/en"
-    }
-   ]
-  },
-  "montreal": {
-   "areas": [
-    {
-     "name": "Old Montreal",
-     "local": "Vieux-Montréal",
-     "lat": 45.504,
-     "lon": -73.556,
-     "r": 700,
-     "photo": "montreal-montreal-notre-dame",
-     "for": [
-      "first",
-      "old",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Cobbles, the basilica and the port."
-    },
-    {
-     "name": "Plateau Mont-Royal",
-     "lat": 45.523,
-     "lon": -73.58,
-     "r": 1000,
-     "photo": "montreal-montreal-plateau",
-     "for": [
-      "food",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Bagels, murals and the mountain."
-    },
-    {
-     "name": "Downtown",
-     "local": "Centre-ville",
-     "lat": 45.502,
-     "lon": -73.57,
-     "r": 900,
-     "photo": "montreal-montreal-mbam",
-     "for": [
-      "hub",
-      "shop",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Metro and the underground city."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Montreal",
-     "url": "https://en.wikivoyage.org/wiki/Montreal"
-    },
-    {
-     "title": "Tourisme Montréal (official)",
-     "url": "https://www.mtl.org/en"
-    }
-   ]
-  },
-  "nagasaki": {
-   "areas": [
-    {
-     "name": "Hamanomachi & Shianbashi",
-     "local": "浜町・思案橋",
-     "lat": 32.7445,
-     "lon": 129.879,
-     "r": 500,
-     "photo": "nagasaki-nags-megane",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Trams, Chinatown and dinner on foot."
-    },
-    {
-     "name": "Nagasaki Station",
-     "local": "長崎駅",
-     "lat": 32.752,
-     "lon": 129.87,
-     "r": 500,
-     "photo": "nagasaki-nags-dejima",
-     "for": [
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Shinkansen and airport bus."
-    },
-    {
-     "name": "Oura & Glover Hill",
-     "local": "大浦",
-     "lat": 32.7345,
-     "lon": 129.87,
-     "r": 500,
-     "photo": "nagasaki-nags-oura",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "Harbour views and old churches; hilly."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Nagasaki",
-     "url": "https://en.wikivoyage.org/wiki/Nagasaki"
-    },
-    {
-     "title": "Travel Nagasaki (official)",
-     "url": "https://travel-nagasaki.com/en/"
-    }
-   ]
-  },
-  "nagoya": {
-   "areas": [
-    {
-     "name": "Nagoya Station",
-     "local": "名古屋駅",
-     "lat": 35.1709,
-     "lon": 136.8815,
-     "r": 700,
-     "photo": "nagoya-nag-toyota",
-     "for": [
-      "hub",
-      "shop"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Shinkansen and airport train."
-    },
-    {
-     "name": "Sakae",
-     "local": "栄",
-     "lat": 35.17,
-     "lon": 136.908,
-     "r": 700,
-     "photo": "nagoya-nag-osu",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Food, shops and nightlife; subway to the castle."
-    },
-    {
-     "name": "Osu",
-     "local": "大須",
-     "lat": 35.159,
-     "lon": 136.901,
-     "r": 500,
-     "photo": "nagoya-nag-misokatsu",
-     "for": [
-      "budget",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 2,
-     "note": "Arcades, street food and a temple."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Nagoya",
-     "url": "https://en.wikivoyage.org/wiki/Nagoya"
-    },
-    {
-     "title": "Nagoya Is Not Boring (official)",
-     "url": "https://www.nagoya-info.jp/en/"
-    }
-   ]
-  },
-  "naoshima": {
-   "areas": [
-    {
-     "name": "Miyanoura",
-     "local": "宮浦",
-     "lat": 34.46,
-     "lon": 133.995,
-     "r": 500,
-     "photo": "naoshima-nao-bath",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 1,
-     "note": "Ferry port; small inns and the art bathhouse."
-    },
-    {
-     "name": "Honmura",
-     "local": "本村",
-     "lat": 34.458,
-     "lon": 134.005,
-     "r": 500,
-     "photo": "naoshima-nao-arthouse",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Art House Project lanes; tiny guesthouses."
-    },
-    {
-     "name": "Benesse House",
-     "local": "ベネッセハウス",
-     "lat": 34.443,
-     "lon": 133.993,
-     "r": 600,
-     "photo": "naoshima-nao-benesse",
-     "for": [
-      "luxe",
-      "nature"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Sleep in the museum; book very early."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Naoshima",
-     "url": "https://en.wikivoyage.org/wiki/Naoshima"
-    },
-    {
-     "title": "Benesse Art Site Naoshima",
-     "url": "https://benesse-artsite.jp/en/"
-    }
-   ]
-  },
-  "nara": {
-   "areas": [
-    {
-     "name": "Kintetsu-Nara",
-     "local": "近鉄奈良",
-     "lat": 34.684,
-     "lon": 135.828,
-     "r": 500,
-     "photo": "nara-kofuku-ji",
-     "for": [
-      "first",
-      "hub",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Park and deer a short walk; trains to Osaka and Kyoto."
-    },
-    {
-     "name": "Naramachi",
-     "local": "ならまち",
-     "lat": 34.678,
-     "lon": 135.83,
-     "r": 500,
-     "photo": "nara-nara-national-museum",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Old merchant lanes by the park; very calm at night."
-    },
-    {
-     "name": "JR Nara",
-     "local": "JR奈良",
-     "lat": 34.681,
-     "lon": 135.8197,
-     "r": 500,
-     "photo": "nara-isuien-garden",
-     "for": [
-      "budget",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Plainer but cheaper; JR Pass trains."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Nara",
-     "url": "https://en.wikivoyage.org/wiki/Nara"
-    },
-    {
-     "title": "Nara City Tourism",
-     "url": "https://narashikanko.or.jp/en/"
-    }
-   ]
-  },
-  "new-york": {
-   "areas": [
-    {
-     "name": "Midtown",
-     "lat": 40.756,
-     "lon": -73.986,
-     "r": 1200,
-     "photo": "new-york-times-square",
-     "for": [
-      "first",
-      "hub",
-      "shop"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 3,
-     "note": "Times Square, Broadway and every subway line."
-    },
-    {
-     "name": "Lower East Side & East Village",
-     "lat": 40.724,
-     "lon": -73.988,
-     "r": 900,
-     "photo": "new-york-katzs-delicatessen",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Bars, small restaurants and music."
-    },
-    {
-     "name": "Upper West Side",
-     "lat": 40.787,
-     "lon": -73.975,
-     "r": 1200,
-     "photo": "new-york-american-museum-of-natural-history",
-     "for": [
-      "quiet",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Between Central Park and the river."
-    },
-    {
-     "name": "Chelsea & West Village",
-     "lat": 40.74,
-     "lon": -74.003,
-     "r": 900,
-     "photo": "new-york-high-line",
-     "for": [
-      "food",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "High Line, leafy streets and small restaurants."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: New York City",
-     "url": "https://en.wikivoyage.org/wiki/New_York_City"
-    },
-    {
-     "title": "NYC Tourism (official)",
-     "url": "https://www.nyctourism.com/"
-    }
-   ]
-  },
-  "nikko": {
-   "areas": [
-    {
-     "name": "Shrine area",
-     "local": "神橋",
-     "lat": 36.753,
-     "lon": 139.605,
-     "r": 600,
-     "photo": "nikko-nikko-shinkyo",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Toshogu and Shinkyo on foot; quiet evenings."
-    },
-    {
-     "name": "Station area",
-     "local": "日光駅",
-     "lat": 36.747,
-     "lon": 139.621,
-     "r": 500,
-     "photo": "nikko-nikko-rinnoji",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Trains from Tokyo; bus to the shrines."
-    },
-    {
-     "name": "Lake Chuzenji",
-     "local": "中禅寺湖",
-     "lat": 36.739,
-     "lon": 139.496,
-     "r": 900,
-     "photo": "nikko-nikko-kegon",
-     "for": [
-      "nature",
-      "quiet"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Kegon Falls and lake; cold, still nights."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Nikko",
-     "url": "https://en.wikivoyage.org/wiki/Nikko"
-    },
-    {
-     "title": "Nikko Tourism Association",
-     "url": "https://www.nikko-kankou.org/en/"
-    }
-   ]
-  },
-  "okinawa": {
-   "areas": [
-    {
-     "name": "Kokusai-dori",
-     "local": "国際通り",
-     "lat": 26.215,
-     "lon": 127.687,
-     "r": 700,
-     "photo": "okinawa-okinawa-kokusai",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "The monorail, markets and bars; no beach."
-    },
-    {
-     "name": "Shuri",
-     "local": "首里",
-     "lat": 26.218,
-     "lon": 127.716,
-     "r": 700,
-     "photo": "okinawa-okinawa-shuri",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Castle hill and stone lanes; monorail to town."
-    },
-    {
-     "name": "Motobu peninsula",
-     "local": "本部",
-     "lat": 26.69,
-     "lon": 127.88,
-     "r": 3000,
-     "photo": "okinawa-okinawa-churaumi",
-     "for": [
-      "beach",
-      "family",
-      "nature"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Aquarium and beaches up north; you need a car."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Okinawa Island",
-     "url": "https://en.wikivoyage.org/wiki/Okinawa_Island"
-    },
-    {
-     "title": "Visit Okinawa Japan (official)",
-     "url": "https://visitokinawajapan.com/"
-    }
-   ]
-  },
-  "osaka": {
-   "areas": [
-    {
-     "name": "Namba & Dotonbori",
-     "local": "難波・道頓堀",
-     "lat": 34.6672,
-     "lon": 135.501,
-     "r": 900,
-     "photo": "osaka-hozen-ji-and-hozenji-yokocho",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Street food and neon; direct train to Kansai Airport."
-    },
-    {
-     "name": "Umeda",
-     "local": "梅田",
-     "lat": 34.7025,
-     "lon": 135.496,
-     "r": 800,
-     "photo": "osaka-umeda",
-     "for": [
-      "hub",
-      "shop"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Best for day trips to Kyoto and Kobe."
-    },
-    {
-     "name": "Tennoji",
-     "local": "天王寺",
-     "lat": 34.6465,
-     "lon": 135.5135,
-     "r": 700,
-     "photo": "osaka-abeno-harukas-300",
-     "for": [
-      "budget",
-      "hub",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Calmer and good value; Haruka to the airport."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Osaka",
-     "url": "https://en.wikivoyage.org/wiki/Osaka"
-    },
-    {
-     "title": "Osaka Info (official)",
-     "url": "https://osaka-info.jp/en/"
-    }
-   ]
-  },
-  "paris": {
-   "areas": [
-    {
-     "name": "Le Marais",
-     "lat": 48.859,
-     "lon": 2.36,
-     "r": 700,
-     "photo": "paris-le-marais-independent-shops",
-     "for": [
-      "first",
-      "food",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 3,
-     "note": "Old lanes, galleries and cafes; central and busy."
-    },
-    {
-     "name": "Saint-Germain & Latin Quarter",
-     "lat": 48.852,
-     "lon": 2.342,
-     "r": 800,
-     "photo": "paris-luxembourg-gardens",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Classic Left Bank; walk to Notre-Dame and the Louvre."
-    },
-    {
-     "name": "Montmartre",
-     "lat": 48.886,
-     "lon": 2.34,
-     "r": 600,
-     "photo": "paris-montmartre-and-sacre-coeur",
-     "for": [
-      "budget",
-      "old",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 3,
-     "note": "Views and good-value rooms; hilly, lively by Pigalle."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Paris",
-     "url": "https://en.wikivoyage.org/wiki/Paris"
-    },
-    {
-     "title": "Paris je t’aime (official)",
-     "url": "https://parisjetaime.com/eng/"
-    }
-   ]
-  },
-  "prague": {
-   "areas": [
-    {
-     "name": "Old Town",
-     "local": "Staré Město",
-     "lat": 50.087,
-     "lon": 14.421,
-     "r": 600,
-     "photo": "prague-old-town-square",
-     "for": [
-      "first",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "The square and clock at the door; crowded."
-    },
-    {
-     "name": "Malá Strana",
-     "local": "Malá Strana",
-     "lat": 50.087,
-     "lon": 14.403,
-     "r": 600,
-     "photo": "prague-prague-castle",
-     "for": [
-      "quiet",
-      "old",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 3,
-     "night": 1,
-     "note": "Under the castle; romantic and calm."
-    },
-    {
-     "name": "New Town",
-     "local": "Nové Město",
-     "lat": 50.08,
-     "lon": 14.425,
-     "r": 700,
-     "photo": "prague-wenceslas-square",
-     "for": [
-      "hub",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Wenceslas Square and the metro."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Prague",
-     "url": "https://en.wikivoyage.org/wiki/Prague"
-    },
-    {
-     "title": "Prague.eu (official)",
-     "url": "https://www.prague.eu/en"
-    }
-   ]
-  },
-  "rio-de-janeiro": {
-   "areas": [
-    {
-     "name": "Copacabana",
-     "lat": -22.97,
-     "lon": -43.185,
-     "r": 1200,
-     "photo": "rio-de-janeiro-copacabana-beach",
-     "for": [
-      "first",
-      "beach",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "The famous beach; metro to the centre."
-    },
-    {
-     "name": "Ipanema & Leblon",
-     "lat": -22.984,
-     "lon": -43.205,
-     "r": 1200,
-     "photo": "rio-de-janeiro-ipanema",
-     "for": [
-      "beach",
-      "luxe",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Calmer, chic beaches and restaurants."
-    },
-    {
-     "name": "Santa Teresa",
-     "lat": -22.92,
-     "lon": -43.188,
-     "r": 700,
-     "photo": "rio-de-janeiro-selaron",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 2,
-     "night": 1,
-     "note": "Hilltop art village; take taxis at night."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Rio de Janeiro",
-     "url": "https://en.wikivoyage.org/wiki/Rio_de_Janeiro"
-    },
-    {
-     "title": "Visit Rio (official)",
-     "url": "https://visit.rio/en/"
-    }
-   ]
-  },
-  "rome": {
-   "areas": [
-    {
-     "name": "Centro Storico",
-     "lat": 41.899,
-     "lon": 12.474,
-     "r": 800,
-     "photo": "rome-piazza-navona",
-     "for": [
-      "first",
-      "old",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 1,
-     "price": 3,
-     "night": 2,
-     "note": "Pantheon and piazzas on foot; noisy, pricier."
-    },
-    {
-     "name": "Trastevere",
-     "lat": 41.889,
-     "lon": 12.47,
-     "r": 600,
-     "photo": "rome-trastevere-roman-dinner",
-     "for": [
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 1,
-     "price": 2,
-     "night": 3,
-     "note": "Ivy lanes and trattorias; lively until late."
-    },
-    {
-     "name": "Monti",
-     "lat": 41.895,
-     "lon": 12.493,
-     "r": 500,
-     "photo": "rome-colosseum-and-roman-forum",
-     "for": [
-      "food",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "By the Colosseum; wine bars and a metro stop."
-    },
-    {
-     "name": "Prati",
-     "lat": 41.907,
-     "lon": 12.462,
-     "r": 700,
-     "photo": "rome-castel-sant-angelo",
-     "for": [
-      "quiet",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Calm streets by the Vatican; metro line A."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Rome",
-     "url": "https://en.wikivoyage.org/wiki/Rome"
-    },
-    {
-     "title": "Turismo Roma (official)",
-     "url": "https://www.turismoroma.it/en"
-    }
-   ]
-  },
-  "san-francisco": {
-   "areas": [
-    {
-     "name": "Union Square",
-     "lat": 37.788,
-     "lon": -122.407,
-     "r": 600,
-     "photo": "san-francisco-chinatown-north-beach",
-     "for": [
-      "first",
-      "shop",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Cable cars and BART; rough blocks to the west."
-    },
-    {
-     "name": "Fisherman’s Wharf & North Beach",
-     "lat": 37.804,
-     "lon": -122.411,
-     "r": 900,
-     "photo": "san-francisco-cable-cars-lombard",
-     "for": [
-      "family",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Piers, Alcatraz boats and Italian cafes."
-    },
-    {
-     "name": "Mission",
-     "lat": 37.76,
-     "lon": -122.415,
-     "r": 900,
-     "photo": "san-francisco-la-taqueria",
-     "for": [
-      "food",
-      "night",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Murals, tacos and bars."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: San Francisco",
-     "url": "https://en.wikivoyage.org/wiki/San_Francisco"
-    },
-    {
-     "title": "SF Travel (official)",
-     "url": "https://www.sftravel.com/"
-    }
-   ]
-  },
-  "santiago": {
-   "areas": [
-    {
-     "name": "Lastarria & Bellas Artes",
-     "lat": -33.438,
-     "lon": -70.64,
-     "r": 600,
-     "photo": "santiago-santa-lucia",
-     "for": [
-      "first",
-      "food",
-      "old"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Cafes and museums by Santa Lucía hill."
-    },
-    {
-     "name": "Providencia",
-     "lat": -33.426,
-     "lon": -70.615,
-     "r": 1000,
-     "photo": "santiago-sky-costanera",
-     "for": [
-      "quiet",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Safe, leafy and on the metro."
-    },
-    {
-     "name": "Bellavista",
-     "lat": -33.433,
-     "lon": -70.634,
-     "r": 500,
-     "photo": "santiago-chascona",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Bars and Neruda’s house; loud weekends."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Santiago",
-     "url": "https://en.wikivoyage.org/wiki/Santiago_(Chile)"
-    },
-    {
-     "title": "Chile Travel (official)",
-     "url": "https://chile.travel/en/where-to-go/santiago/"
-    }
-   ]
-  },
-  "sapporo": {
-   "areas": [
-    {
-     "name": "Odori",
-     "local": "大通",
-     "lat": 43.0605,
-     "lon": 141.3545,
-     "r": 600,
-     "photo": "sapporo-odori-park",
-     "for": [
-      "first"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "The middle of everything; snow festival here."
-    },
-    {
-     "name": "Susukino",
-     "local": "すすきの",
-     "lat": 43.0556,
-     "lon": 141.3533,
-     "r": 500,
-     "photo": "sapporo-ganso-ramen-yokocho",
-     "for": [
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Ramen alley and bars; lively late."
-    },
-    {
-     "name": "Sapporo Station",
-     "local": "札幌駅",
-     "lat": 43.0687,
-     "lon": 141.3508,
-     "r": 600,
-     "photo": "sapporo-sapporo-beer-museum",
-     "for": [
-      "hub",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Airport train and day trips to Otaru."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Sapporo",
-     "url": "https://en.wikivoyage.org/wiki/Sapporo"
-    },
-    {
-     "title": "Sapporo Travel (official)",
-     "url": "https://www.sapporo.travel/en/"
-    }
-   ]
-  },
-  "seoul": {
-   "areas": [
-    {
-     "name": "Myeong-dong",
-     "local": "명동",
-     "lat": 37.563,
-     "lon": 126.985,
-     "r": 600,
-     "photo": "seoul-myeongdong-shopping-streets",
-     "for": [
-      "first",
-      "shop",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Street food and shops; airport bus stops here."
-    },
-    {
-     "name": "Insa-dong & Jongno",
-     "local": "인사동",
-     "lat": 37.573,
-     "lon": 126.986,
-     "r": 700,
-     "photo": "seoul-insadong",
-     "for": [
-      "old",
-      "quiet"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Palaces and hanok lanes on foot."
-    },
-    {
-     "name": "Itaewon",
-     "local": "이태원",
-     "lat": 37.5345,
-     "lon": 126.994,
-     "r": 700,
-     "photo": "seoul-war-memorial-of-korea",
-     "for": [
-      "night",
-      "food"
-     ],
-     "walk": 1,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "World food and bars under Namsan."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Seoul",
-     "url": "https://en.wikivoyage.org/wiki/Seoul"
-    },
-    {
-     "title": "Visit Seoul (official)",
-     "url": "https://english.visitseoul.net/"
-    }
-   ]
-  },
-  "shanghai": {
-   "areas": [
-    {
-     "name": "The Bund & People's Square",
-     "local": "外滩",
-     "lat": 31.235,
-     "lon": 121.48,
-     "r": 1000,
-     "photo": "shanghai-the-bund",
-     "for": [
-      "first",
-      "hub"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Skyline views and Nanjing Road."
-    },
-    {
-     "name": "Former French Concession",
-     "local": "法租界",
-     "lat": 31.214,
-     "lon": 121.452,
-     "r": 1000,
-     "photo": "shanghai-french-concession-neighbourhood-walk",
-     "for": [
-      "quiet",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Plane trees, cafes and old villas."
-    },
-    {
-     "name": "Lujiazui",
-     "local": "陆家嘴",
-     "lat": 31.239,
-     "lon": 121.502,
-     "r": 800,
-     "photo": "shanghai-oriental-pearl-tower",
-     "for": [
-      "luxe"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 3,
-     "night": 1,
-     "note": "Tower hotels with the Bund view."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Shanghai",
-     "url": "https://en.wikivoyage.org/wiki/Shanghai"
-    },
-    {
-     "title": "Meet in Shanghai (official)",
-     "url": "https://www.meet-in-shanghai.net/"
-    }
-   ]
-  },
-  "singapore": {
-   "areas": [
-    {
-     "name": "Marina Bay",
-     "lat": 1.283,
-     "lon": 103.859,
-     "r": 900,
-     "photo": "singapore-marina-bay-sands-skypark",
-     "for": [
-      "first",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Skyline, gardens and the waterfront."
-    },
-    {
-     "name": "Chinatown",
-     "lat": 1.283,
-     "lon": 103.844,
-     "r": 600,
-     "photo": "singapore-maxwell-food-centre",
-     "for": [
-      "food",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Hawker food and temples; MRT everywhere."
-    },
-    {
-     "name": "Kampong Glam & Little India",
-     "lat": 1.303,
-     "lon": 103.856,
-     "r": 700,
-     "photo": "singapore-little-india-heritage-walk",
-     "for": [
-      "food",
-      "old",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 2,
-     "note": "Colourful streets, mosques and curry houses."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Singapore",
-     "url": "https://en.wikivoyage.org/wiki/Singapore"
-    },
-    {
-     "title": "Visit Singapore (official)",
-     "url": "https://www.visitsingapore.com/"
-    }
-   ]
-  },
-  "sydney": {
-   "areas": [
-    {
-     "name": "The Rocks & Circular Quay",
-     "lat": -33.86,
-     "lon": 151.209,
-     "r": 600,
-     "photo": "sydney-sydney-opera-house",
-     "for": [
-      "first",
-      "luxe",
-      "hub"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Opera House and ferries at the door."
-    },
-    {
-     "name": "Surry Hills",
-     "lat": -33.886,
-     "lon": 151.211,
-     "r": 700,
-     "photo": "sydney-bourke-street-bakery",
-     "for": [
-      "food",
-      "night"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Cafes, pubs and small bars."
-    },
-    {
-     "name": "Bondi",
-     "lat": -33.891,
-     "lon": 151.274,
-     "r": 900,
-     "photo": "sydney-bondi-coogee-walk",
-     "for": [
-      "beach",
-      "quiet"
-     ],
-     "walk": 1,
-     "trains": 1,
-     "price": 2,
-     "night": 2,
-     "note": "Beach life; bus to the city."
-    },
-    {
-     "name": "Darling Harbour",
-     "lat": -33.873,
-     "lon": 151.2,
-     "r": 600,
-     "photo": "sydney-sydney-fish-market",
-     "for": [
-      "family"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Aquarium and museums."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Sydney",
-     "url": "https://en.wikivoyage.org/wiki/Sydney"
-    },
-    {
-     "title": "Sydney.com (official)",
-     "url": "https://www.sydney.com/"
-    }
-   ]
-  },
-  "taipei": {
-   "areas": [
-    {
-     "name": "Zhongzheng & Main Station",
-     "local": "台北車站",
-     "lat": 25.045,
-     "lon": 121.516,
-     "r": 700,
-     "photo": "taipei-chiang-kai-shek-memorial-hall",
-     "for": [
-      "hub",
-      "first"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 1,
-     "note": "Airport train and the high-speed rail."
-    },
-    {
-     "name": "Ximending",
-     "local": "西門町",
-     "lat": 25.042,
-     "lon": 121.507,
-     "r": 500,
-     "photo": "taipei-lungshan-temple",
-     "for": [
-      "night",
-      "budget",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 3,
-     "note": "Young, neon and cheap eats."
-    },
-    {
-     "name": "Xinyi",
-     "local": "信義",
-     "lat": 25.034,
-     "lon": 121.565,
-     "r": 800,
-     "photo": "taipei-taipei-101-observatory",
-     "for": [
-      "luxe",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Taipei 101 and malls; polished."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Taipei",
-     "url": "https://en.wikivoyage.org/wiki/Taipei"
-    },
-    {
-     "title": "Travel Taipei (official)",
-     "url": "https://www.travel.taipei/en"
-    }
-   ]
-  },
-  "takayama": {
-   "areas": [
-    {
-     "name": "Old town",
-     "local": "古い町並",
-     "lat": 36.141,
-     "lon": 137.2605,
-     "r": 500,
-     "photo": "takayama-tak-sanmachi",
-     "for": [
-      "old",
-      "first",
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 1,
-     "note": "Sanmachi lanes and morning markets on foot."
-    },
-    {
-     "name": "Station area",
-     "local": "高山駅",
-     "lat": 36.1415,
-     "lon": 137.2515,
-     "r": 400,
-     "photo": "takayama-tak-jinya",
-     "for": [
-      "hub",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 1,
-     "night": 1,
-     "note": "Trains and buses to Shirakawa-go."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Takayama",
-     "url": "https://en.wikivoyage.org/wiki/Takayama"
-    },
-    {
-     "title": "Hida Takayama (official)",
-     "url": "https://www.hidatakayama.or.jp/en/"
-    }
-   ]
-  },
-  "tokyo": {
-   "areas": [
-    {
-     "name": "Shinjuku",
-     "local": "新宿",
-     "lat": 35.6909,
-     "lon": 139.7003,
-     "r": 900,
-     "photo": "tokyo-golden-gai-and-omoide-yokocho",
-     "for": [
-      "first",
-      "night",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "The biggest station; food and lights until late."
-    },
-    {
-     "name": "Shibuya",
-     "local": "渋谷",
-     "lat": 35.6595,
-     "lon": 139.7005,
-     "r": 800,
-     "photo": "tokyo-shibuya",
-     "for": [
-      "night",
-      "shop"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Young and busy; Harajuku is a walk away."
-    },
-    {
-     "name": "Asakusa & Ueno",
-     "local": "浅草・上野",
-     "lat": 35.712,
-     "lon": 139.789,
-     "r": 1100,
-     "photo": "tokyo-sensoji",
-     "for": [
-      "old",
-      "budget",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 1,
-     "night": 1,
-     "note": "Old Tokyo and temple mornings; calmer nights, good value."
-    },
-    {
-     "name": "Ginza & Tokyo Station",
-     "local": "銀座・東京駅",
-     "lat": 35.6765,
-     "lon": 139.766,
-     "r": 900,
-     "photo": "tokyo-imperial-palace-east-gardens",
-     "for": [
-      "hub",
-      "shop",
-      "luxe"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Bullet trains at the door; polished and pricier."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Tokyo",
-     "url": "https://en.wikivoyage.org/wiki/Tokyo"
-    },
-    {
-     "title": "Go Tokyo (official)",
-     "url": "https://www.gotokyo.org/en/"
-    }
-   ]
-  },
-  "toronto": {
-   "areas": [
-    {
-     "name": "Downtown & Entertainment District",
-     "lat": 43.646,
-     "lon": -79.388,
-     "r": 900,
-     "photo": "toronto-toronto-cn-tower",
-     "for": [
-      "first",
-      "hub",
-      "night"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 3,
-     "note": "CN Tower, Union Station and the UP Express."
-    },
-    {
-     "name": "Yorkville",
-     "lat": 43.671,
-     "lon": -79.393,
-     "r": 600,
-     "photo": "toronto-toronto-rom",
-     "for": [
-      "luxe",
-      "shop",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 1,
-     "note": "Boutiques by the ROM."
-    },
-    {
-     "name": "Kensington & Queen West",
-     "lat": 43.651,
-     "lon": -79.402,
-     "r": 900,
-     "photo": "toronto-toronto-kensington",
-     "for": [
-      "food",
-      "night",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 2,
-     "price": 2,
-     "night": 3,
-     "note": "Markets, galleries, bars and streetcars."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Toronto",
-     "url": "https://en.wikivoyage.org/wiki/Toronto"
-    },
-    {
-     "title": "Destination Toronto (official)",
-     "url": "https://www.destinationtoronto.com/"
-    }
-   ]
-  },
-  "vancouver": {
-   "areas": [
-    {
-     "name": "Downtown & Coal Harbour",
-     "lat": 49.287,
-     "lon": -123.118,
-     "r": 900,
-     "photo": "vancouver-japadog",
-     "for": [
-      "first",
-      "hub"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Seawall, Canada Line to the airport."
-    },
-    {
-     "name": "West End",
-     "lat": 49.287,
-     "lon": -123.136,
-     "r": 700,
-     "photo": "vancouver-stanley-park",
-     "for": [
-      "quiet",
-      "beach",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "English Bay and Stanley Park."
-    },
-    {
-     "name": "Gastown",
-     "lat": 49.283,
-     "lon": -123.106,
-     "r": 500,
-     "photo": "vancouver-gastown",
-     "for": [
-      "old",
-      "night",
-      "food"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 3,
-     "note": "Cobbles and restaurants; edgy blocks east."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Vancouver",
-     "url": "https://en.wikivoyage.org/wiki/Vancouver"
-    },
-    {
-     "title": "Destination Vancouver (official)",
-     "url": "https://www.destinationvancouver.com/"
-    }
-   ]
-  },
-  "venice": {
-   "areas": [
-    {
-     "name": "San Marco",
-     "lat": 45.434,
-     "lon": 12.338,
-     "r": 500,
-     "photo": "venice-st-marks-basilica",
-     "for": [
-      "first",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 3,
-     "night": 1,
-     "note": "St Mark’s Square at the door; crowded by day."
-    },
-    {
-     "name": "Cannaregio",
-     "lat": 45.444,
-     "lon": 12.329,
-     "r": 700,
-     "photo": "venice-cannaregio-cicchetti",
-     "for": [
-      "quiet",
-      "food",
-      "budget"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Local canals and bacari; Mestre is cheaper."
-    },
-    {
-     "name": "Dorsoduro",
-     "lat": 45.431,
-     "lon": 12.327,
-     "r": 600,
-     "photo": "venice-gallerie-dell-accademia",
-     "for": [
-      "quiet",
-      "old"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Galleries and calm squares."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Venice",
-     "url": "https://en.wikivoyage.org/wiki/Venice"
-    },
-    {
-     "title": "Venezia Unica (official)",
-     "url": "https://www.veneziaunica.it/en"
-    }
-   ]
-  },
-  "vienna": {
-   "areas": [
-    {
-     "name": "Innere Stadt",
-     "lat": 48.208,
-     "lon": 16.372,
-     "r": 800,
-     "photo": "vienna-st-stephens-cathedral",
-     "for": [
-      "first",
-      "old",
-      "luxe"
-     ],
-     "walk": 3,
-     "trains": 3,
-     "price": 3,
-     "night": 2,
-     "note": "Cathedral, opera and cafes on foot."
-    },
-    {
-     "name": "Neubau & Spittelberg",
-     "lat": 48.202,
-     "lon": 16.351,
-     "r": 700,
-     "photo": "vienna-kunsthistorisches-museum",
-     "for": [
-      "food",
-      "quiet"
-     ],
-     "walk": 2,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Museum Quarter and design shops."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Vienna",
-     "url": "https://en.wikivoyage.org/wiki/Vienna"
-    },
-    {
-     "title": "Vienna Tourist Board (official)",
-     "url": "https://www.wien.info/en"
-    }
-   ]
-  },
-  "yokohama": {
-   "areas": [
-    {
-     "name": "Minato Mirai",
-     "local": "みなとみらい",
-     "lat": 35.457,
-     "lon": 139.632,
-     "r": 700,
-     "photo": "yokohama-yoko-minatomirai",
-     "for": [
-      "first",
-      "family"
-     ],
-     "walk": 2,
-     "trains": 2,
-     "price": 3,
-     "night": 2,
-     "note": "Harbour views, museums and big hotels."
-    },
-    {
-     "name": "Chinatown & Yamashita",
-     "local": "中華街・山下",
-     "lat": 35.443,
-     "lon": 139.646,
-     "r": 600,
-     "photo": "yokohama-yoko-chinatown",
-     "for": [
-      "food"
-     ],
-     "walk": 3,
-     "trains": 2,
-     "price": 2,
-     "night": 2,
-     "note": "Dumplings, the park and the bay on foot."
-    },
-    {
-     "name": "Yokohama Station",
-     "local": "横浜駅",
-     "lat": 35.466,
-     "lon": 139.622,
-     "r": 600,
-     "photo": "yokohama-yoko-landmark",
-     "for": [
-      "hub",
-      "shop",
-      "budget"
-     ],
-     "walk": 1,
-     "trains": 3,
-     "price": 2,
-     "night": 2,
-     "note": "Fast to Tokyo and Haneda."
-    }
-   ],
-   "sources": [
-    {
-     "title": "Wikivoyage: Yokohama",
-     "url": "https://en.wikivoyage.org/wiki/Yokohama"
-    },
-    {
-     "title": "Yokohama Official Visitors Guide",
-     "url": "https://www.yokohamajapan.com/"
-    }
-   ]
   }
- }
 }
