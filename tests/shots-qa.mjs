@@ -64,6 +64,19 @@ const SPEND = [
 ];
 const KEEP = `localStorage.setItem('tr-spend-v1', ${JSON.stringify(JSON.stringify(SPEND))});
   localStorage.setItem(OFF_KEY, JSON.stringify({ key: offKeyOf(offTripIds()), files: [], photos: [] }));`;
+// A finished trip logged on this phone, with photos, for After the trip (#245).
+const WRAP = `(async () => {
+  while (!moreDone) await new Promise((ok) => setTimeout(ok, 100));
+  const stops = [['tokyo-sensoji', '2027-07-10'], ['tokyo-meiji', '2027-07-11'], ['kyoto-kiyomizu', '2027-07-13'], ['osaka-dotonbori', '2027-07-16']].map(([place, date], i) => ({ uid: 's' + i, date, in: '10:00', out: '12:00', place, photos: [{ id: 'uqa0000' + (2 * i + 1) }, { id: 'uqa0000' + (2 * i + 2) }] }));
+  for (let n = 1; n <= 8; n++) {
+    const cv = document.createElement('canvas'); cv.width = 800; cv.height = 600;
+    const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 800, 600);
+    gr.addColorStop(0, 'hsl(' + n * 40 + ' 60% 60%)'); gr.addColorStop(1, 'hsl(' + (n * 40 + 120) + ' 40% 35%)');
+    g.fillStyle = gr; g.fillRect(0, 0, 800, 600);
+    await tlpPut('uqa0000' + n, { blob: await new Promise((ok) => cv.toBlob(ok, 'image/jpeg')) });
+  }
+  localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops }));
+})()`;
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -159,6 +172,31 @@ const scenes = {
   maptrip: plain('#/map/trip', { state: TRIP }),
   feedin: signed('#/feed'),
   mein: signed('#/me'),
+  // If something goes wrong (#241), Plan in four steps (#243), After the trip (#245).
+  helpcity: plain('#/city/kyoto?tab=arrival', {
+    click: '.helpcard details summary',
+  }),
+  helptoday: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    click: '[data-action="help"]',
+  }),
+  psdays: plain('#/trip', {
+    state: { ...TRIP, startDate: '' },
+    clock: '2027-03-01T10:00:00',
+  }),
+  psbook: plain('#/trip', {
+    state: { ...TRIP, checklist: ['pl-days'] },
+    clock: '2027-03-01T10:00:00',
+  }),
+  wrapfav: plain('#/story/my-trip', { clock: '2027-07-20T10:00:00', js: WRAP }),
+  wrapshare: plain('#/story/my-trip', {
+    clock: '2027-07-20T10:00:00',
+    js: WRAP.replace(
+      '})()',
+      `localStorage.setItem('roam-wrapup', JSON.stringify({ 'my-trip-2027-07-10': { fav: ['uqa00001'], done: ['fav', 'story'] } }));\n})()`,
+    ),
+  }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
