@@ -391,9 +391,9 @@ function acctFeed() {
         friends.length
           ? `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
           : ''
-      }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from your friends yet. When one of them shares a trip with you, it shows up here.' : 'No friends here yet. Send someone an invite link: when they join, you are friends.'}</p></section>` +
+      }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from friends yet. Shared trips show up here.' : 'No friends here yet. Send an invite link.'}</p></section>` +
       // With nothing from friends yet, the line above already says so: the end keeps only its buttons.
-      `<section class="soc-end${vwSeen().length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><p class="muted">That is everything. The feed does not refill itself.</p><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
+      `<section class="soc-end${vwSeen().length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
       footer() +
       '</div>'
     );
@@ -516,9 +516,9 @@ function acctAccount() {
     return (
       `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div></header>` +
       acctLeavingNote(a) +
-      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>Never shown to friends</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Your saved places stay here.</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div></section>` +
-      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">Only friends and trip mates see this.</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style, up to four, separated by commas</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>Only you see this.</small></div></div><div class="soc-row"><span><strong>On the road since</strong><small>The month you joined</small></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
-      `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">Invite links only. No search, no strangers.</p>${
+      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Saved places stay</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div></section>` +
+      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
+      `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">${icon('link')} Invite links only</p>${
         acctNeeds().length
           ? `<div class="soc-needlist">${acctNeeds().map(acctNeedHtml).join('')}</div>`
           : ''
@@ -558,12 +558,12 @@ function acctAccount() {
         : '') +
       '</section>' +
       (a.admin ? acctReportsHtml(a) : '') +
-      `<section class="soc-set"><h2>About Tandem Roads</h2><a class="soc-row link" href="#/guide"><span><strong>About & sources</strong><small>How places are ranked, where the information comes from, photo and map credits</small></span>${icon('arrow')}</a></section>` +
-      `<section class="soc-set"><h2>Your data</h2><div class="soc-row"><span><strong>Download everything</strong><small>What Tandem Roads holds about you, plus what this device keeps, as one file</small></span><button class="btn small ghost" data-action="acct-download">${icon('download')} Download</button></div>${
+      `<section class="soc-set"><h2>About Tandem Roads</h2><a class="soc-row link" href="#/guide"><span><strong>About & sources</strong><small>${icon('book')} Rankings, sources, credits</small></span>${icon('arrow')}</a></section>` +
+      `<section class="soc-set"><h2>Your data</h2><div class="soc-row"><span><strong>Download everything</strong><small>One file</small></span><button class="btn small ghost" data-action="acct-download">${icon('download')} Download</button></div>${
         a.leaving
           ? `<div class="soc-row"><span><strong>Delete now</strong><small>Instead of waiting until ${esc(acctDate(a.leaving))}. This cannot be undone.</small></span><button class="btn small ghost" data-action="acct-delete-now">Delete now</button></div>`
-          : `<div class="soc-row"><span><strong>Leave Tandem Roads</strong><small>Friends stop seeing you at once. Everything is deleted after 30 days, unless you come back.</small></span><button class="btn small ghost" data-action="acct-leave">Leave</button></div>`
-      }<p class="soc-fine">No ads, no tracking, no location trail. Photos you pick are yours.</p></section>` +
+          : `<div class="soc-row"><span><strong>Leave Tandem Roads</strong><small>30 days to change your mind</small></span><button class="btn small ghost" data-action="acct-leave">Leave</button></div>`
+      }${socPromises()}</section>` +
       footer() +
       '</div>'
     );

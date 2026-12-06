@@ -169,7 +169,7 @@ test('polls show names, a secret one shows only the lowest answer, and Needs you
   await has(b, `.pl-poll[data-id="${open.id}"]`, /Two nights[\s\S]*Alex/);
   assert.doesNotMatch(await b.innerText(`.pl-poll[data-id="${secret.id}"] .pl-opts`), /Alex/);
   await has(b, `.pl-poll[data-id="${secret.id}"]`, /1 of 3 answered/);
-  await has(b, '.pl-nudge', /2 polls wait for your answer/);
+  await has(b, '.pl-nudge', /2 polls for you/);
   await tap(b, `.pl-poll[data-id="${secret.id}"] li:first-child .pl-opt`);
   await until(() => fake.votes.length === 3);
   // Noor answers through the database: everyone has answered, so the lowest answer shows.

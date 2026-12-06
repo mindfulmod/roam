@@ -82,6 +82,7 @@ const scenes = {
   shop: plain('#/city/kyoto?tab=shop'),
   practical: plain('#/city/kyoto?tab=arrival'),
   saved: plain('#/saved'),
+  savedfull: plain('#/saved', { state: TRIP }),
   feed: plain('#/feed'),
   me: plain('#/me'),
   people: plain('#/people/sam'),

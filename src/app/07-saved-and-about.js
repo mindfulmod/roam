@@ -4,7 +4,7 @@ function renderSaved() {
     shops = S.shops.map((id) => SHOPS[id]).filter(Boolean),
     cities = [...new Set([...places, ...shops].map((p) => p.cityId))];
   $('#app').innerHTML =
-    `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>${cities.length ? 'Your places, by city. Add a city to your trip to start planning it.' : 'Tap the heart on any place to keep it here.'}</p></div></div>${
+    `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>${cities.length ? 'Your places, by city.' : `Tap ${icon('heart')} on any place to keep it here.`}</p></div></div>${
       cities.length
         ? cities
             .map((id) => {

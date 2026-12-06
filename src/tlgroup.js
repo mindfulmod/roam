@@ -595,7 +595,7 @@ function tgNeedsHtml() {
     ),
     ...(n.due || []).map(
       (d) =>
-        `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/plan/${d.trip}">${icon(d.kind === 'booking' ? 'wallet' : 'check')}<span><strong>${esc(d.what)}</strong><small>${d.kind === 'booking' ? 'Book by' : 'Due'} ${esc(plShort(d.due))}${d.due < tlToday() ? ', overdue' : ''} · ${esc(d.title)}</small></span></a><div class="soc-need-acts"><a class="btn small ghost" href="#/plan/${d.trip}">See it</a></div></article>`,
+        `<article class="soc-need acct-need"><a class="soc-rowwho" href="#/plan/${d.trip}">${icon(d.kind === 'booking' ? 'wallet' : 'check')}<span><strong>${esc(d.what)}</strong><small>${d.kind === 'booking' ? 'Book by' : 'Due'} ${esc(plShort(d.due))} · ${esc(d.title)}</small></span></a><div class="soc-need-acts"><a class="btn small ghost" href="#/plan/${d.trip}">See it</a></div></article>`,
     ),
   ].join('');
 }

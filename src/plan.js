@@ -476,7 +476,7 @@ function plRouteHtml(plan, trip) {
     cities = (r?.cities || []).filter((c) => validCity(c.city));
   const line = cities.length
     ? `<ol class="pl-route">${cities.map((c) => `<li><strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
-    : `<p class="pl-meta">No route yet. Anyone on the trip can start it.</p>`;
+    : `<p class="pl-meta">No route yet.</p>`;
   return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Plan the route on this phone' : 'Start the route'}</button>`}</div></section>`;
 }
 function plPollHtml(plan, it) {
@@ -500,12 +500,12 @@ function plPollHtml(plan, it) {
     lowest = s?.lowest ? opts.find((o) => o.id === s.lowest) : null;
   let result = '';
   if (it.secret)
-    result = `<p class="pl-meta">${icon('eyeoff')} Secret: each answer is seen only by whoever gave it. ${s?.answered.length || 0} of ${plActive(plan).length} answered${lowest ? `. <strong>Everyone is comfortable with ${esc(lowest.label)}</strong>` : open ? '. The lowest answer shows once everyone has answered.' : ''}</p>${s?.answered.length ? plFaces(plan, s.answered) : ''}`;
+    result = `<p class="pl-meta">${icon('eyeoff')} Secret · ${s?.answered.length || 0} of ${plActive(plan).length} answered${lowest ? `. <strong>Everyone is comfortable with ${esc(lowest.label)}</strong>` : ''}</p>${s?.answered.length ? plFaces(plan, s.answered) : ''}`;
   else if (decided)
     result = `<p class="pl-decided">${icon('check')} Decided: <strong>${esc(decided.label)}</strong></p>`;
   else if (!open && leaders.length > 1)
     result = `<p class="pl-meta">A tie between ${esc(listNames(leaders.map((o) => o.label)))}.${plMine(it) ? ' Pick one to settle it.' : ''}</p>`;
-  return `<article class="pl-item pl-poll${open ? '' : ' closed'}" data-id="${it.id}"><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(plName(plan, it.by))} asked · ${esc(plLeft(it.closes))}</p><ul class="pl-opts">${opts
+  return `<article class="pl-item pl-poll${open ? '' : ' closed'}" data-id="${it.id}"><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(plName(plan, it.by))} · ${open ? `<span class="pl-left">${icon('clock')}${esc(plLeft(it.closes).replace(/^Closes in /, ''))}</span>` : esc(plLeft(it.closes))}</p><ul class="pl-opts">${opts
     .map((o) => {
       const on = mine === o.id,
         settle =
@@ -538,7 +538,7 @@ function plTodoHtml(plan, it) {
 function plPackHtml(plan, it) {
   if (it.everyone) {
     const on = plan.ticks.includes(it.id);
-    return `<article class="pl-item pl-pack${on ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="tick" data-id="${it.id}"${on ? ' checked' : ''}><span class="sr-only">Packed</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">Each of us brings one · your tick is seen only by you</p></article>`;
+    return `<article class="pl-item pl-pack${on ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="tick" data-id="${it.id}"${on ? ' checked' : ''}><span class="sr-only">Packed</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">Everyone brings one · your tick is private</p></article>`;
   }
   return `<article class="pl-item pl-pack${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Packed</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts"><span class="pl-meta">One for the group</span>${plOwnerSelect(plan, it)}</div></article>`;
 }
@@ -560,7 +560,7 @@ function plCostsHtml(plan) {
 }
 
 // ---------------------------------------------------------------- adding
-function plFormHtml(kind, plan) {
+function plFormHtml(kind, plan, tile = '') {
   const cities = (plan.route?.cities || []).map((c) => c.city).filter(validCity),
     cityPick = (name = 'city') =>
       cities.length
@@ -604,7 +604,23 @@ function plFormHtml(kind, plan) {
       `<label class="tg-bring"><input type="radio" name="kind" value="note" checked><span>A note</span></label><label class="tg-bring"><input type="radio" name="kind" value="question"><span>A question for the group</span></label>` +
       title('Title', 'Suica on your phone') +
       `<div class="field"><label for="pl-note-body">More (optional)</label><textarea id="pl-note-body" name="body" rows="3" maxlength="2000"></textarea></div>`;
-  return `<details class="pl-add" data-kind="${kind}"><summary>${icon('plus')} ${{ poll: 'Ask a poll', idea: 'Add an idea', booking: 'Add a booking', todo: 'Add a to-do', pack: 'Add to the packing list', note: 'Add a note or a question' }[kind]}</summary><form class="pl-form acct-form" data-kind="${kind}">${body}<p class="acct-problem" role="alert" hidden></p><div class="actions"><button class="btn" type="submit">Add</button></div></form></details>`;
+  const say = {
+    poll: 'Ask a poll',
+    idea: 'Add an idea',
+    booking: 'Add a booking',
+    todo: 'Add a to-do',
+    pack: 'Add to the packing list',
+    note: 'Add a note or a question',
+  }[kind];
+  const short = {
+    poll: 'Poll',
+    idea: 'Idea',
+    booking: 'Booking',
+    todo: 'To-do',
+    pack: 'Packing',
+    note: 'Note',
+  }[kind];
+  return `<details class="pl-add" data-kind="${kind}"><summary${tile ? ` aria-label="${say}"` : ''}>${tile ? `<span class="pl-tile-ic">${icon(tile)}<i>${icon('plus')}</i></span><span>${short}</span>` : `${icon('plus')} ${say}`}</summary><form class="pl-form acct-form" data-kind="${kind}">${body}<p class="acct-problem" role="alert" hidden></p><div class="actions"><button class="btn" type="submit">Add</button></div></form></details>`;
 }
 // The currency most bookings use, else the route's first city's.
 function plCurrency(plan) {
@@ -790,9 +806,10 @@ function plSectionHtml(plan, kind) {
     );
     draw = plNoteHtml;
   }
-  // Nothing yet: one quiet row in the "Add to the plan" card instead of a card of its own.
+  // Nothing yet: one picture tile in the "Add to the plan" card instead of a card of its own.
+  // Tapping the tile opens its form across the card.
   if (!list.length)
-    return `<div class="pl-row" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h3 id="pl-h-${kind}">${icon(ic)} ${label}</h3>${plFormHtml(kind, plan)}</div>`;
+    return `<div class="pl-row pl-tile" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h3 id="pl-h-${kind}" class="sr-only">${label}</h3>${plFormHtml(kind, plan, ic)}</div>`;
   return `<section class="pl-sec" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h2 id="pl-h-${kind}">${icon(ic)} ${label}</h2>${kind === 'booking' ? plCostsHtml(plan) : ''}${list.map((it) => draw(plan, it)).join('')}${plFormHtml(kind, plan)}</section>`;
 }
 function plSyncHtml(trip) {
@@ -823,10 +840,8 @@ function plNudgeHtml(plan) {
       (i) => i.owner === me && !i.done && i.due && tpDays(tlToday(), i.due) <= 7,
     );
   if (!polls.length && !due.length) return '';
-  return `<p class="pl-nudge">${icon('info')} <span>${[
-    polls.length
-      ? `${polls.length} ${polls.length === 1 ? 'poll waits' : 'polls wait'} for your answer`
-      : '',
+  return `<p class="pl-nudge">${icon('list')} <span>${[
+    polls.length ? `${polls.length} ${polls.length === 1 ? 'poll' : 'polls'} for you` : '',
     due.length
       ? `${esc(listNames(due.map((i) => `“${i.title}”`)))} ${due.length === 1 ? 'is' : 'are'} due soon`
       : '',
@@ -852,7 +867,7 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>Only the ${t.length === 1 ? 'traveller sees' : `${t.length} travellers see`} the plan.</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
     // Jumps only help once the plan is long.
     full.length >= 3
       ? `<nav class="pl-jump" aria-label="Parts of the plan">${full
@@ -864,7 +879,7 @@ function plBodyHtml(trip) {
       : ''
   }<div class="pl-secs">${plRouteHtml(plan, trip)}${full.map((k) => plSectionHtml(plan, k)).join('')}${
     bare.length
-      ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2>${bare.map((k) => plSectionHtml(plan, k)).join('')}</section>`
+      ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
       : ''
   }</div></div>`;
 }
@@ -977,7 +992,7 @@ function plTripCardHtml() {
             !plan.votes.some((v) => v.item === i.id && v.who === me),
         ).length
       : 0;
-  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${waiting ? `${waiting} ${waiting === 1 ? 'poll waits' : 'polls wait'} for you · ` : ''}Ideas, polls, bookings, to-dos and packing</small></span>${icon('arrow')}</button>`;
+  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${waiting ? `${waiting} ${waiting === 1 ? 'poll' : 'polls'} for you · ` : ''}Ideas, polls, bookings, packing</small></span>${icon('arrow')}</button>`;
 }
 
 // ---------------------------------------------------------------- taps

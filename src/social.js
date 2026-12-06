@@ -282,24 +282,24 @@ function socNeedHtml(n) {
   const by = socPerson(n.by);
   const head = (label, sub) =>
     `<header class="soc-need-head">${socAvatar(n.by)}<div><span class="eyebrow">${label}</span><p>${sub}</p></div></header>`;
+  // "Closes in 5 days" reads as a deadline; a small clock and "5 days" says the same calmly.
+  const asks = () =>
+    `${esc(by.name)}${n.closes ? ` <span class="soc-left">${icon('clock')}${esc(String(n.closes).replace(/^closes in /i, ''))}</span>` : ''}`;
   if (n.kind === 'poll')
     return `<article class="soc-need" data-need="${n.id}">${head(
       'Poll · ' + esc(n.trip),
-      `${esc(by.name)} asks · ${esc(n.closes)}`,
+      asks(),
     )}<h3>${esc(n.question)}</h3><div class="soc-options">${n.options
       .map((o, k) => {
         const voters = Object.keys(n.votes).filter((id) => n.votes[id] === k);
         return `<button class="soc-option" data-action="soc-vote" data-id="${n.id}" data-k="${k}"><span>${esc(o)}</span>${socFaceRow(voters)}</button>`;
       })
-      .join(
-        '',
-      )}</div><p class="soc-fine">Waiting on you and ${esc(socList(n.waiting.map(socName)))}.</p></article>`;
+      .join('')}</div></article>`;
   if (n.kind === 'dream' || n.kind === 'pick') {
     const label = (o) => (n.kind === 'dream' ? C[o]?.name : P[o]?.name) || '';
-    const st = n.story ? STORIES[n.story] : null;
     return `<article class="soc-need" data-need="${n.id}">${head(
-      n.kind === 'dream' ? 'Where next?' : 'After the trip · ' + esc(st?.title || ''),
-      `${esc(by.name)} asks · ${esc(n.closes)}`,
+      n.kind === 'dream' ? 'Where next?' : 'After the trip',
+      asks(),
     )}<h3>${esc(n.question)}</h3><div class="soc-options${n.kind === 'pick' ? ' pics' : ''}">${n.options
       .filter((o) => label(o))
       .map((o) => {
@@ -309,14 +309,14 @@ function socNeedHtml(n) {
       })
       .join('')}</div><p class="soc-fine">${
       n.kind === 'pick'
-        ? icon('star') + ' The winner becomes the group’s pick.'
-        : icon('eye') + ' Everyone sees who picked what.'
+        ? icon('star') + ' Winner becomes the group’s pick'
+        : icon('eye') + ' Everyone sees picks'
     }</p></article>`;
   }
   if (n.kind === 'budget')
     return `<article class="soc-need" data-need="${n.id}">${head(
       'Secret poll · ' + esc(n.trip),
-      `${esc(by.name)} asks · ${esc(n.closes)}`,
+      asks(),
     )}<h3>${esc(n.question)}</h3><div class="soc-options two">${n.options
       .map(
         (o, k) =>
@@ -324,33 +324,34 @@ function socNeedHtml(n) {
       )
       .join(
         '',
-      )}</div><p class="soc-fine">${icon('info')} Nobody sees your answer. The group is shown only the lowest comfortable range.</p></article>`;
+      )}</div><p class="soc-fine">${icon('eyeoff')} Secret. Only the lowest range is shown.</p></article>`;
   if (n.kind === 'viewer') {
     const st = STORIES[n.story];
     return `<article class="soc-need" data-need="${n.id}">${head(
       'A new viewer',
-      `${esc(by.name)} asks`,
-    )}<h3>Let ${esc(n.viewer)} see “${esc(st?.title || 'your trip')}”?</h3><p class="soc-need-text">${esc(n.viewer)} is ${esc(n.relation)}. Every traveller has to say yes. ${esc(socList(n.yes.map(socName)))} already have.</p><div class="soc-need-acts"><button class="btn small" data-action="soc-need" data-id="${n.id}" data-v="yes">Let ${esc(n.viewer)} see it</button><button class="btn small ghost" data-action="soc-need" data-id="${n.id}" data-v="no">Keep it closed</button></div></article>`;
+      esc(by.name),
+    )}<h3>Let ${esc(n.viewer)} see “${esc(st?.title || 'your trip')}”?</h3><p class="soc-need-text soc-yes">${esc(n.relation)}${n.yes.length ? ` · ${socFaceRow(n.yes)}<span>said yes</span>` : ''}</p><div class="soc-need-acts"><button class="btn small" data-action="soc-need" data-id="${n.id}" data-v="yes">Let ${esc(n.viewer)} see it</button><button class="btn small ghost" data-action="soc-need" data-id="${n.id}" data-v="no">Keep it closed</button></div></article>`;
   }
   if (n.kind === 'fix') {
     const p = P[n.place];
     return `<article class="soc-need" data-need="${n.id}">${head(
       'A correction',
-      `${esc(by.name)} suggests`,
+      esc(by.name),
     )}<h3>${esc(p?.name || 'A stop')}: ${esc(n.field.toLowerCase())} ${esc(n.to)}, not ${esc(n.from)}?</h3><p class="soc-need-text">“${esc(n.reason)}”</p><div class="soc-need-acts"><button class="btn small" data-action="soc-need" data-id="${n.id}" data-v="yes">Change to ${esc(n.to)}</button><button class="btn small ghost" data-action="soc-need" data-id="${n.id}" data-v="no">Keep ${esc(n.from)}</button></div></article>`;
   }
   return '';
 }
-// Two things that need you show at once; the rest wait behind one button, so friends' news
-// is not pushed far down the page. Answering one brings the next up.
-const SOC_NEEDS_SHOWN = 2;
+// One thing that needs you shows at a time; the rest wait behind a quiet button, so friends'
+// news is not pushed far down the page. Answering one brings the next up. No count badge:
+// a number in a red pill reads as pressure.
+const SOC_NEEDS_SHOWN = 1;
 let socNeedsAll = false;
 function socNeedsHtml() {
   const needs = socNeeds(),
     more = socNeedsAll ? 0 : needs.length - SOC_NEEDS_SHOWN;
-  return `<section class="soc-needs" id="soc-needs" aria-label="Needs you"><div class="soc-sechead"><h2>Needs you</h2>${needs.length ? `<span class="soc-pill">${needs.length}</span>` : ''}</div>${
+  return `<section class="soc-needs" id="soc-needs" aria-label="Needs you"><div class="soc-sechead"><h2>Needs you</h2></div>${
     needs.length
-      ? `<div class="soc-needlist${more > 0 ? ' folded' : ''}">${needs.map(socNeedHtml).join('')}</div>${more > 0 ? `<button class="btn light soc-needs-more" data-action="soc-needs-all">${more} more waiting on you ${icon('down')}</button>` : ''}`
+      ? `<div class="soc-needlist${more > 0 ? ' folded' : ''}">${needs.map(socNeedHtml).join('')}</div>${more > 0 ? `<button class="btn light soc-needs-more" data-action="soc-needs-all">${more} more ${icon('down')}</button>` : ''}`
       : `<p class="soc-calm">${icon('check')} Nothing is waiting on you.</p>`
   }</section>`;
 }
@@ -479,7 +480,7 @@ function socItemHtml(f) {
   } else return '';
   socSpecs[f.id] = spec;
   const where = spec.points.length > 1 ? c?.name || st?.title || '' : p?.name || c?.name || '';
-  return `<article class="soc-item" id="soc-${f.id}" data-item="${f.id}"><a class="soc-map" data-map="${f.id}" href="${href}" aria-label="Map: ${esc(where)}"></a><header class="soc-item-head">${socFaceRow(f.who)}<p>${line}<span class="soc-when">${esc(f.when)}</span></p><button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button></header><div class="soc-item-body">${body}</div><footer class="soc-item-acts">${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act" data-action="soc-send" data-id="${f.id}">${icon('share')}<span>Send to</span></button></footer></article>`;
+  return `<article class="soc-item" id="soc-${f.id}" data-item="${f.id}"><a class="soc-map" data-map="${f.id}" href="${href}" aria-label="Map: ${esc(where)}"></a><header class="soc-item-head">${socFaceRow(f.who)}<p>${line}<span class="soc-when">${esc(f.when)}</span></p><button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button></header><div class="soc-item-body">${body}</div><footer class="soc-item-acts">${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act soc-send" data-action="soc-send" data-id="${f.id}" aria-label="Send to a friend" title="Send to a friend">${icon('share')}</button></footer></article>`;
 }
 function socFeedItems() {
   return SOCIAL.feed.filter(
@@ -522,8 +523,8 @@ function renderFeed() {
     socNeedsHtml() +
     socLookHtml() +
     socMyPollsHtml() +
-    `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New since your last visit</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
-    `<section class="soc-end${items.length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><p class="muted">That is everything. The feed does not refill itself.</p><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="soc-invite">Invite a friend</button></div></section>` +
+    `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
+    `<section class="soc-end${items.length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="soc-invite">Invite a friend</button></div></section>` +
     footer() +
     '</div>';
   socWatchMaps();
@@ -844,7 +845,7 @@ function renderProfile(id) {
     cities = socCities(p);
   const founding = p.since <= '2028-05';
   const head = `<header class="soc-phead"><span class="st-avatar soc-av big" style="--who:${esc(p.color)}" aria-hidden="true">${esc(p.name[0] || '?')}</span><div class="soc-phead-text"><h1>${esc(p.name)}${own ? ' <span class="soc-you">You</span>' : ''}</h1><p class="soc-home">${icon('pin')}${esc(p.home)}</p>${p.line ? `<p class="soc-line">${esc(p.line)}</p>` : ''}<p class="soc-since">On the road since ${esc(socSince(p))}${founding ? ` <span class="soc-founding" title="Joined in the first year">${icon('star')}Founding traveller</span>` : ''}</p></div><div class="soc-phead-acts">${own ? `<a class="btn small ghost" href="#/account">${icon('sliders')} Edit and settings</a>` : `<button class="iconbtn" data-action="soc-person-more" data-id="${id}" aria-label="Options for ${esc(p.name)}">${icon('more')}</button>`}<button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></div></header>`;
-  const mapPart = `<section class="soc-mapsec" aria-label="${own ? 'Your' : esc(socPossessive(p.name))} map"><div id="soc-pmap" class="soc-pmap"></div><div class="soc-years"><label for="soc-year">Travels through <strong id="soc-year-label">${last}</strong></label><input type="range" id="soc-year" min="0" max="${years.length - 1}" value="${years.length - 1}" step="1" ${years.length < 2 ? 'disabled' : ''} aria-valuetext="${last}"><div class="soc-yearticks" aria-hidden="true">${years.map((y) => `<span>${y}</span>`).join('')}</div><p class="soc-yeartext" id="soc-year-text" aria-live="polite"><b>${last}</b> ${socYearText(p, last)}</p>${own ? `<p class="soc-counts"><span><strong>${countries.length}</strong> countries</span><span><strong>${cities.length}</strong> cities</span><span><strong>${p.history.length}</strong> trips</span><small>Only you see these numbers.</small></p>` : ''}</div></section>`;
+  const mapPart = `<section class="soc-mapsec" aria-label="${own ? 'Your' : esc(socPossessive(p.name))} map"><div id="soc-pmap" class="soc-pmap"></div><div class="soc-years"><label for="soc-year">Travels through <strong id="soc-year-label">${last}</strong></label><input type="range" id="soc-year" min="0" max="${years.length - 1}" value="${years.length - 1}" step="1" ${years.length < 2 ? 'disabled' : ''} aria-valuetext="${last}"><div class="soc-yearticks" aria-hidden="true">${years.map((y) => `<span>${y}</span>`).join('')}</div><p class="soc-yeartext" id="soc-year-text" aria-live="polite"><b>${last}</b> ${socYearText(p, last)}</p>${own ? `<p class="soc-counts"><span><strong>${countries.length}</strong> countries</span><span><strong>${cities.length}</strong> cities</span><span><strong>${p.history.length}</strong> trips</span><small>${icon('eyeoff')} Only you</small></p>` : ''}</div></section>`;
   // You and them: where your travels overlap, and what you could do next together.
   let overlap = '';
   if (!own) {
@@ -920,7 +921,7 @@ function renderProfile(id) {
           })
           .join('')}</div>`
       : `<p class="muted soc-none">No stories shared with you yet.</p>`
-  }<p class="soc-fine">${icon('eye')} ${own ? 'Friends see a trip once its travellers say yes.' : 'Only trips its travellers opened to you.'}</p></section>`;
+  }<p class="soc-fine">${icon('eye')} ${own ? 'Seen once its travellers say yes' : 'Trips opened to you'}</p></section>`;
   const askPart =
     !own && p.knows.length
       ? `<section class="soc-sec"><h2>Ask ${esc(p.name)} about</h2><div class="chips soc-ask">${p.knows
@@ -942,17 +943,17 @@ function renderProfile(id) {
       `<section class="soc-sec soc-private"><h2>Only you see this</h2>${
         SOCS.styleHidden || !p.style.length
           ? ''
-          : `<h3>Your travel style</h3><p class="soc-style">${p.style.map((s) => `<span>${esc(s)}</span>`).join('')}</p><p class="soc-fine">Worked out from your trips. <a href="#/account">Edit or hide it</a>.</p>`
+          : `<h3>Your travel style</h3><p class="soc-style">${p.style.map((s) => `<span>${esc(s)}</span>`).join('')}</p><p class="soc-fine"><a href="#/account">${icon('pencil')} Edit</a></p>`
       }<h3>Your ripples</h3>${
         ripples.length
           ? `<ul class="soc-ripples">${ripples
               .map(
                 (r) =>
-                  `<li>${socAvatar(r.who)}<span><strong>${esc(socName(r.who))} · <button class="inline-link" data-action="place" data-id="${r.place}">${esc(P[r.place].name)}</button></strong><small>${esc(r.saved)} · ${esc(r.went)}</small></span></li>`,
+                  `<li>${socAvatar(r.who)}<span><strong>${esc(socName(r.who))} · <button class="inline-link" data-action="place" data-id="${r.place}">${esc(P[r.place].name)}</button></strong><small>${icon('ripple')} ${esc(r.went)}</small></span></li>`,
               )
               .join('')}</ul>`
-          : '<p class="muted soc-none">When a friend saves one of your places and later goes, it shows here.</p>'
-      }<p class="soc-fine">A list of moments. It is never added up.</p></section>` +
+          : '<p class="muted soc-none">Friends who go where you went show up here.</p>'
+      }</section>` +
       `<section class="soc-sec"><h2>Friends</h2><div class="soc-friendrow">${socFriends()
         .map(
           (f) =>
@@ -963,7 +964,7 @@ function renderProfile(id) {
         )}<button class="soc-friend add" data-action="soc-invite"><span class="st-avatar soc-av mid" aria-hidden="true">+</span><span>Invite</span></button></div></section>`;
   }
   $('#app').innerHTML =
-    `<div class="wrap soc-page soc-profile">${head}${mapPart}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${stampsPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A sample profile. The people and their travels are made up${own ? ', and what you change is saved on this device only' : ''}.</p>` +
+    `<div class="wrap soc-page soc-profile">${head}${mapPart}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${stampsPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A made-up sample${own ? ', saved on this device' : ''}.</p>` +
     footer() +
     '</div>';
   const draw = socProfileMap(p);
@@ -1012,6 +1013,18 @@ function socInvite() {
 }
 
 // ---------------------------------------------------------------- account
+const socSetFold = (ic, title, body) =>
+  `<details class="soc-set soc-setfold"><summary><h2>${icon(ic)} ${title}</h2>${icon('down')}</summary>${body}</details>`;
+// What Tandem Roads promises about your data, as four small icon chips instead of a sentence.
+const socPromises = () =>
+  `<ul class="soc-promises" aria-label="Our promises">${[
+    ['eyeoff', 'No ads'],
+    ['shield', 'No tracking'],
+    ['pin', 'No location trail'],
+    ['camera', 'Your photos stay yours'],
+  ]
+    .map(([i, t]) => `<li>${icon(i)}${t}</li>`)
+    .join('')}</ul>`;
 const socSwitch = (key, on, label, sub, locked = false) =>
   `<label class="soc-switch${locked ? ' locked' : ''}"><span><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-soc-set="${key}" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}><i aria-hidden="true"></i></label>`;
 function renderAccount() {
@@ -1023,37 +1036,46 @@ function renderAccount() {
   if (!me) return renderExplore();
   const trips = me.history.filter((h) => h.story && STORIES[h.story]);
   $('#app').innerHTML =
-    `<div class="wrap soc-page soc-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1><p class="muted">Your profile, who sees what, and your data.</p></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
+    `<div class="wrap soc-page soc-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
     (BK.on
-      ? `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} You are not signed in, so this page shows a made-up traveller and keeps your changes on this device. Signing in uses a six-digit code sent to your email, with no password.</p><div class="soc-row"><span><strong>Sign in</strong><small>Tandem Roads is invite-only for now</small></span><a class="btn small" href="#/signin?next=account">Sign in</a></div></section>`
-      : `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} Sign-in is not switched on yet. It will use a six-digit code sent to your email, with no password. Until then this page uses a made-up traveller and keeps your changes on this device.</p><div class="soc-row"><span><strong>Email</strong><small>Never shown to friends</small></span><em>Added at sign-in</em></div></section>`) +
-    `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">Friends see this. Nobody else can.</p><div class="soc-fields"><div class="field"><label for="soc-f-name">Name</label><input id="soc-f-name" data-soc-field="name" maxlength="30" value="${esc(me.name)}" autocomplete="off"></div><div class="field"><label for="soc-f-home">Home city</label><input id="soc-f-home" data-soc-field="home" maxlength="40" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-line">One line about how you travel</label><input id="soc-f-line" data-soc-field="line" maxlength="90" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-style">Travel style, up to four, separated by commas</label><input id="soc-f-style" data-soc-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"></div></div>${socSwitch('styleShown', !SOCS.styleHidden, 'Show my travel style on my profile', 'Only you see it either way')}<div class="soc-row"><span><strong>On the road since</strong><small>Set when you join. It cannot be changed.</small></span><em>${esc(socSince(me))}</em></div></section>` +
-    `<section class="soc-set"><h2>Who sees what</h2><div class="soc-row"><span><strong>Profile</strong><small>There is no public setting and no public link</small></span><em>Friends only</em></div>${me.next
+      ? `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} A made-up sample, saved on this device.</p><div class="soc-row"><span><strong>Sign in</strong><small>${icon('shield')} Email code, no password</small></span><a class="btn small" href="#/signin?next=account">Sign in</a></div></section>`
+      : `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} A made-up sample, saved on this device. Sign-in opens soon.</p><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em>Added at sign-in</em></div></section>`) +
+    `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends only</p><div class="soc-fields"><div class="field"><label for="soc-f-name">Name</label><input id="soc-f-name" data-soc-field="name" maxlength="30" value="${esc(me.name)}" autocomplete="off"></div><div class="field"><label for="soc-f-home">Home city</label><input id="soc-f-home" data-soc-field="home" maxlength="40" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-line">One line about how you travel</label><input id="soc-f-line" data-soc-field="line" maxlength="90" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-style">Travel style (up to 4)</label><input id="soc-f-style" data-soc-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"></div></div>${socSwitch('styleShown', !SOCS.styleHidden, 'Show it on my profile', 'Only you see it')}<div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(socSince(me))}</em></div></section>` +
+    `<section class="soc-set"><h2>Who sees what</h2><div class="soc-row"><span><strong>Profile</strong><small>${icon('eyeoff')} Never public</small></span><em>Friends only</em></div>${me.next
       .filter((n) => C[n.city])
       .map((n) =>
         socSwitch(
           'next:' + n.id,
           SOCS.next[n.id] ?? n.show,
           `Show my next trip: ${esc(C[n.city].name)}`,
-          `Friends see “${esc(C[n.city].name)}, ${esc(socMonth(n.month))}” and never exact dates`,
+          `${icon('calendar')} ${esc(socMonth(n.month))} only, no dates`,
         ),
       )
       .join(
         '',
-      )}${trips.map((h) => `<a class="soc-row link" href="#/story/${h.story}"><span><strong>${esc(STORIES[h.story].title)}</strong><small>Travellers plus ${esc(socList(STORIES[h.story].viewers || []) || 'nobody else')}. Changed by the travellers together.</small></span>${icon('arrow')}</a>`).join('')}</section>` +
-    `<section class="soc-set"><h2>Look backs</h2>${socSwitch('look', !SOCS.lookOff, 'Show look backs', 'One at a time, and only when it is useful')}${trips.map((h) => socSwitch('skip:' + h.story, !SOCS.lookSkip.includes('trip:' + h.story), `Include “${esc(STORIES[h.story].title)}”`, 'Switch off to leave this trip out')).join('')}</section>` +
-    `<section class="soc-set"><h2>Notifications</h2>${socSwitch('needs', true, 'When something needs you', 'Polls, viewers to approve, corrections. Always on.', true)}${socSwitch('replies', SOCS.replies, 'When someone replies to you', 'Sent at once')}${socSwitch('weekly', SOCS.weekly, 'Weekly summary', 'Everything else waits for one email a week')}</section>` +
+      )}${trips.map((h) => `<a class="soc-row link" href="#/story/${h.story}"><span><strong>${esc(STORIES[h.story].title)}</strong><small>${icon('friends')} Travellers${(STORIES[h.story].viewers || []).length ? ' + ' + esc(socList(STORIES[h.story].viewers)) : ''}</small></span>${icon('arrow')}</a>`).join('')}</section>` +
+    // Settings that are rarely changed wait folded, each under an icon and its name.
+    socSetFold(
+      'clock',
+      'Look backs',
+      `${socSwitch('look', !SOCS.lookOff, 'Show look backs', 'One at a time')}${trips.map((h) => socSwitch('skip:' + h.story, !SOCS.lookSkip.includes('trip:' + h.story), `Include “${esc(STORIES[h.story].title)}”`, '')).join('')}`,
+    ) +
+    socSetFold(
+      'chat',
+      'Notifications',
+      `${socSwitch('needs', true, 'When something needs you', 'Polls, viewers, fixes · always on', true)}${socSwitch('replies', SOCS.replies, 'When someone replies to you', 'Sent at once')}${socSwitch('weekly', SOCS.weekly, 'Weekly summary', 'One email a week')}`,
+    ) +
     `<section class="soc-set"><h2>People</h2><div class="soc-peoplelist">${all
       .map((id) => {
         const blocked = SOCS.blocked.includes(id),
           muted = SOCS.muted.includes(id);
-        return `<div class="soc-row person">${blocked ? `<span class="soc-rowwho">${socAvatar(id)}<strong>${esc(SOCIAL.people[id].name)}</strong><small>Blocked</small></span>` : `<a class="soc-rowwho" href="#/people/${id}">${socAvatar(id)}<strong>${esc(SOCIAL.people[id].name)}</strong>${muted ? '<small>Muted</small>' : ''}</a>`}<span class="soc-rowacts">${blocked ? '' : `<button class="btn small ghost" data-action="${muted ? 'soc-unmute' : 'soc-mute'}" data-id="${id}">${muted ? 'Unmute' : 'Mute'}</button>`}<button class="btn small ghost" data-action="${blocked ? 'soc-unblock' : 'soc-block'}" data-id="${id}">${blocked ? 'Unblock' : 'Block'}</button></span></div>`;
+        return `<div class="soc-row person">${blocked ? `<span class="soc-rowwho">${socAvatar(id)}<strong>${esc(SOCIAL.people[id].name)}</strong><small>Blocked</small></span>` : `<a class="soc-rowwho" href="#/people/${id}">${socAvatar(id)}<strong>${esc(SOCIAL.people[id].name)}</strong>${muted ? '<small>Muted</small>' : ''}</a>`}<span class="soc-rowacts">${blocked ? `<button class="btn small ghost" data-action="soc-unblock" data-id="${id}">Unblock</button>` : `<button class="iconbtn" data-action="soc-person-more" data-id="${id}" aria-label="Options for ${esc(SOCIAL.people[id].name)}">${icon('more')}</button>`}</span></div>`;
       })
       .join(
         '',
       )}</div><button class="btn small ghost" data-action="soc-invite">${icon('plus')} Invite a friend</button></section>` +
-    `<section class="soc-set"><h2>About Tandem Roads</h2><a class="soc-row link" href="#/guide"><span><strong>About & sources</strong><small>How places are ranked, where the information comes from, photo and map credits</small></span>${icon('arrow')}</a></section>` +
-    `<section class="soc-set"><h2>Your data</h2><div class="soc-row"><span><strong>Download everything</strong><small>Your profile, settings, saved places and trip, as one file</small></span><button class="btn small ghost" data-action="soc-download">${icon('download')} Download</button></div><div class="soc-row"><span><strong>Delete my account</strong><small>Everything of yours is removed. You have 30 days to change your mind.</small></span><button class="btn small ghost" data-action="soc-delete">Delete</button></div><p class="soc-fine">No ads, no tracking, no location trail. Photos you pick are yours.</p></section>` +
+    `<section class="soc-set"><h2>About Tandem Roads</h2><a class="soc-row link" href="#/guide"><span><strong>About & sources</strong><small>${icon('book')} Rankings, sources, credits</small></span>${icon('arrow')}</a></section>` +
+    `<section class="soc-set"><h2>Your data</h2><div class="soc-row"><span><strong>Download everything</strong><small>One file</small></span><button class="btn small ghost" data-action="soc-download">${icon('download')} Download</button></div><div class="soc-row"><span><strong>Delete my account</strong><small>30 days to change your mind</small></span><button class="btn small ghost" data-action="soc-delete">Delete</button></div>${socPromises()}</section>` +
     footer() +
     '</div>';
 }
