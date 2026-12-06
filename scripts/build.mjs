@@ -29,7 +29,8 @@ const guide = await readJson('data/guide.json'),
   money = await readJson('data/money.json'),
   arrival = await readJson('data/arrival.json'),
   around = await readJson('data/around.json'),
-  food = await readJson('data/food.json');
+  food = await readJson('data/food.json'),
+  safe = await readJson('data/safe.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
@@ -40,6 +41,18 @@ for (const c of cities) {
   if (around.cities[c.id]) c.around = around.cities[c.id];
   // How eating works in the country (data/food.json, src/food.js): ordering, paying, diets.
   if (food.countries[c.country]) c.food = food.countries[c.country];
+  // After dark (data/safe.json, src/safe.js): the country's night and ride, the city's own notes
+  // over them, the city's tricks first (three at most).
+  const sk = safe.countries[c.country],
+    sc = safe.cities[c.id] || {};
+  if (sk) {
+    const tricks = [...(sc.tricks || []), ...(sk.tricks || [])].filter(
+      (t, i, a) => a.findIndex((x) => x[1] === t[1]) === i,
+    );
+    c.safe = { night: sc.night || sk.night, ride: sc.ride || sk.ride };
+    if (sc.dark) c.safe.dark = sc.dark;
+    if (tricks.length) c.safe.tricks = tricks.slice(0, 3);
+  }
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
@@ -151,6 +164,7 @@ const CITY_DETAIL = [
   'arrive',
   'around',
   'food',
+  'safe',
   'stayAreas',
   'climate',
   'tz',
@@ -386,6 +400,7 @@ const css =
   '\n' +
   (await read('src/help.css')) +
   (await read('src/food.css')) +
+  (await read('src/safe.css')) +
   '\n' +
   (await read('src/wherestay.css')) +
   '\n' +

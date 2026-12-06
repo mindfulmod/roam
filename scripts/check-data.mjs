@@ -322,6 +322,57 @@ for (const id of meta.cityOrder) {
       err(`food ${k}: url is a Wikivoyage page`);
   }
 }
+// After dark (data/safe.json, src/safe.js): every guide country has a night level and a ride
+// home; tricks use icons the app draws and stay short.
+{
+  const sf = await readJson('data/safe.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ICONS = [
+      'sign',
+      'friends',
+      'coin',
+      'cup',
+      'card',
+      'taxi',
+      'car',
+      'bag',
+      'phone',
+      'map',
+      'shirt',
+      'walk',
+    ],
+    tricks = (w, t) => {
+      if (!Array.isArray(t) || !t.length || t.length > 3) return err(`${w}: 1-3 tricks`);
+      for (const x of t)
+        if (
+          !ICONS.includes(x[0]) ||
+          typeof x[1] !== 'string' ||
+          x[1].length > 32 ||
+          typeof x[2] !== 'string' ||
+          x[2].length > 130
+        )
+          err(`${w}: trick [icon, short name, one line]`);
+    };
+  if (!sf.checked) err('safe: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!sf.countries[k]) err(`safe: no entry for ${k}`);
+  for (const [k, v] of Object.entries(sf.countries)) {
+    if (![1, 2, 3].includes(v.night)) err(`safe ${k}: night 1-3`);
+    if (typeof v.ride !== 'string' || !v.ride || v.ride.length > 90)
+      err(`safe ${k}: ride, one line`);
+    if (v.tricks) tricks(`safe ${k}`, v.tricks);
+  }
+  const ids = new Set(meta.cityOrder);
+  for (const [id, v] of Object.entries(sf.cities)) {
+    if (!ids.has(id)) err(`safe: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['night', 'ride', 'dark', 'tricks'].includes(x)) err(`safe ${id}: unknown key ${x}`);
+    if (v.night && ![1, 2, 3].includes(v.night)) err(`safe ${id}: night 1-3`);
+    if (v.dark && (typeof v.dark !== 'string' || v.dark.length > 100))
+      err(`safe ${id}: dark, one line`);
+    if (v.tricks) tricks(`safe ${id}`, v.tricks);
+  }
+}
 // Money at a glance (data/money.json, src/money.js): a tipping chip for every country.
 {
   const money = await readJson('data/money.json'),
