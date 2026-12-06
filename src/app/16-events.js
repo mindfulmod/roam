@@ -172,7 +172,14 @@ document.addEventListener('click', (e) => {
   else if (a === 'say') sayOpen(id, b.dataset.key);
   else if (a === 'say-show') sayShow(id, b.dataset.key);
   else if (a === 'help') helpOpen(id);
-  else if (a === 'say-play') sayPlay(id, b.dataset.key);
+  else if (a === 'ps-step' || a === 'ps-ok') {
+    if (a === 'ps-ok') S.checklist = [...new Set([...S.checklist, id])];
+    psOpen = a === 'ps-step' ? id : null;
+    persist();
+    const y = window.scrollY;
+    renderTrip();
+    window.scrollTo(0, y);
+  } else if (a === 'say-play') sayPlay(id, b.dataset.key);
   else if (a === 'city-tab') {
     const target = '#/city/' + id + '?tab=' + b.dataset.tab;
     if (location.hash === target) renderCity(id, b.dataset.tab);
@@ -326,8 +333,9 @@ document.addEventListener('change', (e) => {
       history.replaceState(null, '', '#/map');
       renderMapPins(true);
     }
-  } else if (t.id === 'trip-date') {
+  } else if (t.id === 'trip-date' || t.id === 'plan-date') {
     S.startDate = t.value;
+    if (t.id === 'plan-date') psOpen = null;
     tripChange = true;
   } else if (t.id === 'trip-pace') {
     S.pace = t.value;
@@ -355,6 +363,7 @@ document.addEventListener('change', (e) => {
       : S.checklist.filter((x) => x !== t.dataset.checklist);
     persist();
     rdTicked(t);
+    if (t.closest('.ps-card')) tripChange = true;
   } else if (t.id === 'source-city' || t.id === 'source-type') renderSources();
   if (tripChange) {
     persist();

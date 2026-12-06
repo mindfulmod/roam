@@ -127,3 +127,31 @@ test('if something goes wrong: help card on the Practical tab and a sheet from T
   assert.equal(await page.$('.modal-backdrop'), null);
   assert.deepEqual(page.errors, []);
 });
+
+test('plan in four steps: days, dates, then a booking order', async () => {
+  const state = { trip: ['tokyo', 'kyoto'], days: { tokyo: 4, kyoto: 3 } };
+  const page = await at('2027-03-01T10:00:00', state);
+  await page.waitForSelector('.ps-card');
+  assert.ok(await page.$('.ps-road li.done'), 'cities step done');
+  assert.match(await page.textContent('.ps-panel'), /Tokyo/);
+  await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="1"]');
+  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Suits most/);
+  await page.click('[data-action="ps-ok"]');
+  assert.ok(await page.$('#plan-date'), 'dates step next');
+  await page.fill('#plan-date', '2027-07-10');
+  await page.waitForSelector('.ps-book');
+  const book = await page.$$eval('.ps-book b', (b) => b.map((x) => x.textContent));
+  assert.equal(book[0], 'Flights');
+  assert.equal(book[1], 'Stays');
+  await page.click('.ps-book input[data-checklist="rd-flights"]', { force: true });
+  assert.ok(await page.isChecked('.ps-book input[data-checklist="rd-flights"]'));
+  await page.reload();
+  await page.waitForSelector('.ps-card');
+  assert.ok(await page.isChecked('.ps-book input[data-checklist="rd-flights"]'), 'tick kept');
+  assert.deepEqual(page.errors, []);
+});
+
+test('plan steps hide once the trip has begun', async () => {
+  const page = await at('2027-07-11T10:00:00');
+  assert.equal(await page.$('.ps-card'), null);
+});

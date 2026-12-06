@@ -12,6 +12,7 @@
 // When each kind of row is worth doing, in days before the first day.
 const RD_DUE = {
   passport: 90,
+  flights: 75,
   stays: 45,
   health: 42,
   permit: 30,
@@ -66,6 +67,7 @@ function rdItems() {
     rows = [];
   const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
   add('passport', 'book', 'Passport', 'Valid 6+ months after you fly home');
+  add('flights', 'plane', 'Flights', '2–3 months before');
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
     booked = beds.filter((id) => S.stays[id]);
