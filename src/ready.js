@@ -247,8 +247,8 @@ function rdTodayHtml(dates) {
       : '';
   // Arriving somewhere new: the first day of the trip, or a travel day.
   const arrive =
-    (i === 0 || d.to) && here.arrival
-      ? `<details class="rd-arrive"><summary>${icon('pin')}Getting in${icon('down')}</summary><p>${esc(here.arrival)}</p></details>`
+    (i === 0 || d.to) && (here.arrive || here.arrival)
+      ? `<details class="rd-arrive"${here.arrive ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
       : '';
   const calls = rdCalls(k.emergency);
   return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${tomorrow}${arrive}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}</div></section>`;

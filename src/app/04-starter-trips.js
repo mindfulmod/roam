@@ -116,7 +116,7 @@ const TEMPLATES = [
 function guideOrCards(c) {
   const guide = cityGuide(c),
     cards = [
-      !guide && ['train', 'From the airport / station', c.arrival],
+      !guide && !c.arrive && ['train', 'From the airport / station', c.arrival],
       !guide && ['route', 'Getting around', c.gettingAround],
       !guide && !c.stayAreas && ['pin', 'Where to base yourself', c.baseArea],
       !guide &&
@@ -132,14 +132,12 @@ function guideOrCards(c) {
       !guide && ['bag', 'What to bring home', c.buyTip],
       ['sun', 'When to go', c.seasonNote],
     ].filter((x) => x && x[2]);
-  return `${guide}${cityMoney(c)}<div class="infogrid">${cards
+  return `${guide}${arriveHtml(c)}${cityMoney(c)}<div class="infogrid">${cards
     .map(
       ([i, t, b]) =>
         `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3>${foldText(b)}</section>`,
     )
-    .join(
-      '',
-    )}${cityEvents(c)}</div>`;
+    .join('')}${cityEvents(c)}</div>`;
 }
 // A long note shows its first sentence; the rest opens on tap.
 function foldText(t) {
