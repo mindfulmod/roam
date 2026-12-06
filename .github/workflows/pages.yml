@@ -30,6 +30,14 @@ jobs:
       # Nothing reaches the live site without passing the checks. Pull requests are checked
       # before they merge, but the weekly data refresh commits straight to main.
       - run: npm ci
+      # 480 px copies of the app's own photos for cards on phones (scripts/small-photos.mjs).
+      # Kept between deploys, so only new or changed photos are made again.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/photos-480
+          key: photos-480-${{ hashFiles('images/photos/**') }}
+          restore-keys: photos-480-
+      - run: npm i --no-save sharp@0.34.3 && node scripts/small-photos.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-pages-artifact@v3

@@ -58,7 +58,14 @@ self.addEventListener('fetch', (e) => {
     (async () => {
       const hit = await caches.match(r, { ignoreSearch: true });
       if (hit) return hit;
-      const res = await fetch(r);
+      // A card's small copy of a photo (images/photos/s/): with no signal, the full photo kept
+      // for the trip does as well.
+      const full = url.pathname.replace('/images/photos/s/', '/images/photos/');
+      const res = await fetch(r).catch(async (e) => {
+        const kept = full !== url.pathname && (await caches.match(full));
+        if (kept) return kept;
+        throw e;
+      });
       if (
         res.ok &&
         /\/(city|images)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest)$/.test(url.pathname)

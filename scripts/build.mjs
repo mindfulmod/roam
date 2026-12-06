@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { FEATURE_FILES, APP_FILES } from './app-files.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,6 +63,21 @@ for (const p of Object.values(photos)) {
   } else p.data = u;
 }
 for (const p of Object.values(photos)) if (p.context === false) delete p.context;
+// Hosted build: the app's own photos that have a 480 px copy (scripts/small-photos.mjs, made by
+// the deploy) say so with their full width (s), so cards on phones can ask for the small one.
+const SMALL_DIR = path.join(root, '.cache/photos-480');
+const smallMade = single
+  ? {}
+  : await readFile(path.join(SMALL_DIR, 'made-from.json'), 'utf8')
+      .then(JSON.parse)
+      .catch(() => ({}));
+const smallFiles = [];
+for (const p of Object.values(photos)) {
+  const f = /^images\/photos\/([^/]+\.webp)$/.exec(p.data || '')?.[1];
+  if (!f || !(smallMade[f]?.[1] > 560) || !existsSync(path.join(SMALL_DIR, f))) continue;
+  p.s = smallMade[f][1];
+  smallFiles.push(f);
+}
 // Alt text that only says "Place, City" is rebuilt by the app from the place itself.
 for (const c of cities)
   for (const it of c.items)
@@ -439,6 +455,11 @@ if (single) {
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
+  if (smallFiles.length) {
+    await mkdir(path.join(dist, 'images/photos/s'));
+    for (const f of new Set(smallFiles))
+      await cp(path.join(SMALL_DIR, f), path.join(dist, 'images/photos/s', f));
+  }
   await cp(path.join(root, 'src/manifest.webmanifest'), path.join(dist, 'manifest.webmanifest'));
   // The offline helper: told this version's name and the files the page needs to open at all.
   const core = [
