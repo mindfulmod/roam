@@ -402,6 +402,12 @@ for (const id of meta.cityOrder) {
   for (const id of meta.cityOrder)
     for (const p of (await readJson(`data/cities/${id}.json`)).items) ids.add(p.id);
   if (!roof.checked) err('roof: no checked date');
+  // Every place needs one: the Raining toggle, the In rain tile and the time hints read it.
+  const missing = [...ids].filter((id) => !roof.places[id]);
+  if (missing.length)
+    err(
+      `roof: ${missing.length} places have no entry in data/roof.json (add [in|out|mix, "am mid pm eve"]): ${missing.slice(0, 10).join(', ')}`,
+    );
   for (const [id, v] of Object.entries(roof.places)) {
     if (!ids.has(id)) err(`roof: "${id}" is no place of ours`);
     if (!Array.isArray(v) || !['in', 'out', 'mix'].includes(v[0]))

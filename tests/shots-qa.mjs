@@ -197,6 +197,28 @@ const scenes = {
       `localStorage.setItem('roam-wrapup', JSON.stringify({ 'my-trip-2027-07-10': { fav: ['uqa00001'], done: ['fav', 'story'] } }));\n})()`,
     ),
   }),
+  // In rain tile + best time (#246-#251): indoors, some cover, outdoors; Raining on each mood;
+  // late hours so "Best in the …" hints show.
+  rainin: plain('#/city/kyoto', { click: '[data-id="kyoto-sanjusangen-do"]' }),
+  rainmix: plain('#/city/kyoto', { click: '[data-id="kyoto-nijo"]' }),
+  rainout: plain('#/city/kyoto', { click: '[data-id="kyoto-fushimi"]' }),
+  nnraineat: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T21:30:00',
+    js: `localStorage.setItem('tr-near-rain', JSON.stringify({ day: new Date().toDateString() }))`,
+    click: '.nn-mood[data-key=eat]',
+  }),
+  nnrainrest: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T15:00:00',
+    js: `localStorage.setItem('tr-near-rain', JSON.stringify({ day: new Date().toDateString() }))`,
+    click: '.nn-mood[data-key=rest]',
+  }),
+  nnlate: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T20:30:00',
+    click: '.nn-mood[data-key=see]',
+  }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',

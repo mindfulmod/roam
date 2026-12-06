@@ -116,3 +116,25 @@ test('checked data: rain keeps only places marked indoors or partly covered; the
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('rest in the rain still finds a dry seat; a late-day saved place shows its best time', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const roof = JSON.parse(await readFile(new URL('../data/roof.json', import.meta.url))).places;
+  const page = await at('2027-07-11T20:30:00');
+  await page.click('.nn-mood[data-key=rest]');
+  if ((await page.getAttribute('[data-action=nn-rain]', 'aria-pressed')) !== 'true')
+    await page.click('[data-action=nn-rain]');
+  const ids = await page.$$eval('.nn-item .nn-open', (b) => b.map((x) => x.dataset.id));
+  assert.ok(ids.length >= 3, `rest in rain lists ${ids.length}`);
+  for (const id of ids) assert.equal(roof[id]?.[0], 'in', `${id} is under a roof`);
+  // A place best in the morning, at 8:30 pm, says so even when saved.
+  await page.click('.nn-tab[data-key=see]');
+  await page.click('[data-action=nn-rain]');
+  const late = await page.$$eval('.nn-item.later .nn-name small', (s) =>
+    s.map((x) => x.textContent),
+  );
+  assert.ok(late.length, 'some places are best at another time');
+  for (const t of late) assert.match(t, /^Best /);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
