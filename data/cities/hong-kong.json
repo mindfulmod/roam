@@ -131,8 +131,8 @@
       "id": "hong-kong-victoria-peak",
       "name": "Victoria Peak",
       "kind": "see",
-      "lat": 22.2759,
-      "lon": 114.1455,
+      "lat": 22.27556,
+      "lon": 114.14389,
       "wiki": "Victoria Peak",
       "summary": "The classic panorama over towers, harbour and Kowloon.",
       "expect": "Tram queues, paid terraces and free walking viewpoints.",
@@ -167,14 +167,13 @@
       "tradeoffs": [
         "Tram queues, paid terraces and free walking viewpoints."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 99746,
-          "period": "202511-202610",
+          "views": 98646,
+          "period": "202512-202611",
           "title": "Victoria Peak",
           "url": "https://en.wikipedia.org/wiki/Victoria_Peak",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -229,11 +228,11 @@
       "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 21708,
-          "period": "202511-202610",
+          "views": 21062,
+          "period": "202512-202611",
           "title": "Star Ferry",
           "url": "https://en.wikipedia.org/wiki/Star_Ferry",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -244,8 +243,8 @@
       "id": "hong-kong-tian-tan-buddha",
       "name": "Tian Tan Buddha",
       "kind": "see",
-      "lat": 22.2539,
-      "lon": 113.9052,
+      "lat": 22.25411,
+      "lon": 113.90514,
       "wiki": "Tian Tan Buddha",
       "summary": "A monumental hilltop Buddha beside Po Lin Monastery.",
       "expect": "A long journey from central districts and stairs to the statue.",
@@ -280,14 +279,13 @@
       "tradeoffs": [
         "A long journey from central districts and stairs to the statue."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 67683,
-          "period": "202511-202610",
+          "views": 65373,
+          "period": "202512-202611",
           "title": "The Big Buddha (Hong Kong)",
           "url": "https://en.wikipedia.org/wiki/The_Big_Buddha_(Hong_Kong)",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -303,8 +301,8 @@
       "id": "hong-kong-chi-lin-nunnery-and-nan-lian-garden",
       "name": "Chi Lin Nunnery and Nan Lian Garden",
       "kind": "see",
-      "lat": 22.3392,
-      "lon": 114.2056,
+      "lat": 22.34072,
+      "lon": 114.20521,
       "wiki": "Chi Lin Nunnery",
       "summary": "Traditional timber architecture and a landscaped garden.",
       "expect": "A calm religious setting within the urban area.",
@@ -338,14 +336,13 @@
       "tradeoffs": [
         "A calm religious setting within the urban area."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 15167,
-          "period": "202511-202610",
+          "views": 14720,
+          "period": "202512-202611",
           "title": "Chi Lin Nunnery",
           "url": "https://en.wikipedia.org/wiki/Chi_Lin_Nunnery",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -362,7 +359,7 @@
       "name": "Avenue of Stars",
       "kind": "see",
       "lat": 22.2931,
-      "lon": 114.173,
+      "lon": 114.17476,
       "wiki": "Avenue of Stars, Hong Kong",
       "summary": "A waterfront promenade celebrating Hong Kong cinema.",
       "expect": "Uninterrupted harbour views and busy evening gathering points.",
@@ -397,14 +394,13 @@
       "tradeoffs": [
         "Uninterrupted harbour views and busy evening gathering points."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 26161,
-          "period": "202511-202610",
+          "views": 25222,
+          "period": "202512-202611",
           "title": "Avenue of Stars, Hong Kong",
           "url": "https://en.wikipedia.org/wiki/Avenue_of_Stars%2C_Hong_Kong",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -464,8 +460,8 @@
       "id": "hong-kong-temple-street-night-market",
       "name": "Temple Street Night Market",
       "kind": "shop",
-      "lat": 22.3101,
-      "lon": 114.1707,
+      "lat": 22.30589,
+      "lon": 114.16987,
       "wiki": "Temple Street, Hong Kong",
       "summary": "Evening stalls selling small souvenirs and accessories.",
       "expect": "An atmospheric browsing stop; many goods are mass-produced.",
@@ -500,7 +496,6 @@
       "tradeoffs": [
         "An atmospheric browsing stop; many goods are mass-produced."
       ],
-      "pinApproximate": true,
       "review": {
         "url": "https://www.tripadvisor.com/Attractions-g294217-Activities-zfr7917565-Hong_Kong.html"
       },
@@ -511,11 +506,62 @@
       }
     },
     {
+      "id": "hong-kong-causeway-bay-shopping-streets",
+      "name": "Causeway Bay shopping streets",
+      "kind": "shop",
+      "lat": 22.28066,
+      "lon": 114.18096,
+      "wiki": "Causeway Bay",
+      "summary": "Dense shopping streets, malls and neon signs around Times Square and Sogo.",
+      "expect": "Very crowded on weekends and evenings.",
+      "tip": "Ride a ding-ding tram here from Central for the view.",
+      "area": "Causeway Bay",
+      "duration": 1.5,
+      "price": [
+        0,
+        0
+      ],
+      "priceNote": "Planning estimate per adult in local currency; shopping is a spend allowance.",
+      "bestTime": "Evening",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Causeway%20Bay%20shopping%20streets%2C%20Hong%20Kong",
+        "https://www.google.com/maps/search/?api=1&query=Causeway%20Bay%20shopping%20streets%2C%20Hong%20Kong"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Causeway%20Bay%20shopping%20streets%2C%20Hong%20Kong"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Shopping",
+        "Entertainment"
+      ],
+      "whyVisit": [
+        "Dense shopping streets, malls and neon signs around Times Square and Sogo.",
+        "It is Hong Kong’s busiest retail district."
+      ],
+      "visitFlow": [
+        "Tram along Hennessy Road.",
+        "Browse Lee Garden and side streets."
+      ],
+      "bestFor": "Visitors interested in local shopping and shows and nightlife",
+      "tradeoffs": [
+        "Very crowded on weekends and evenings.",
+        "Ride a ding-ding tram here from Central for the view."
+      ],
+      "wikidata": "Q564732",
+      "local": {
+        "name": "銅鑼灣",
+        "lang": "zh-hant"
+      }
+    },
+    {
       "id": "hong-kong-hong-kong-disneyland",
       "name": "Hong Kong Disneyland",
       "kind": "see",
-      "lat": 22.312,
-      "lon": 114.042,
+      "lat": 22.31333,
+      "lon": 114.04333,
       "wiki": "Hong Kong Disneyland",
       "area": "Lantau Island",
       "duration": 8,
@@ -548,14 +594,13 @@
       "tradeoffs": [
         "Admission, date reservations and show schedules vary; allow a full day."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 138101,
-          "period": "202511-202610",
+          "views": 134018,
+          "period": "202512-202611",
           "title": "Hong Kong Disneyland",
           "url": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -571,8 +616,8 @@
       "id": "hong-kong-ngong-ping-360",
       "name": "Ngong Ping 360",
       "kind": "see",
-      "lat": 22.289,
-      "lon": 113.938,
+      "lat": 22.28915,
+      "lon": 113.94098,
       "wiki": "Ngong Ping 360",
       "area": "Tung Chung / Lantau",
       "duration": 3,
@@ -606,14 +651,13 @@
       "tradeoffs": [
         "Weather can stop the cable car; the nearby Buddha is a separate sightseeing stop."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 19650,
-          "period": "202511-202610",
+          "views": 18927,
+          "period": "202512-202611",
           "title": "Ngong Ping 360",
           "url": "https://en.wikipedia.org/wiki/Ngong_Ping_360",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -625,7 +669,7 @@
       "name": "M+ Museum",
       "kind": "see",
       "lat": 22.301,
-      "lon": 114.16,
+      "lon": 114.15914,
       "wiki": "M+ Museum",
       "area": "West Kowloon",
       "duration": 2.5,
@@ -659,14 +703,13 @@
       "tradeoffs": [
         "Exhibitions and ticket access change; check the programme."
       ],
-      "pinApproximate": true,
       "signals": {
         "wikipedia": {
-          "views": 21235,
-          "period": "202511-202610",
+          "views": 20775,
+          "period": "202512-202611",
           "title": "M+",
           "url": "https://en.wikipedia.org/wiki/M%2B",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       }
     },
@@ -799,8 +842,8 @@
       "id": "hong-kong-tim-ho-wan-sham-shui-po",
       "name": "Tim Ho Wan, Sham Shui Po",
       "kind": "eat",
-      "lat": 22.329,
-      "lon": 114.167,
+      "lat": 22.32903,
+      "lon": 114.16634,
       "wiki": "Tim Ho Wan, Sham Shui Po",
       "area": "Sham Shui Po",
       "duration": 1,
@@ -833,7 +876,6 @@
       "tradeoffs": [
         "Pork and seafood are central to this shared kitchen; no halal or fully vegetarian menu was verified."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Cantonese dim sum",
       "mustOrder": [
@@ -1053,6 +1095,7 @@
       "status": "year-end estimate"
     }
   },
+  "enriched": "2026-12-06",
   "wikidata": "Q8646",
   "local": {
     "name": "香港",

@@ -166,6 +166,19 @@
           "note": "Surf, cafes and rice fields; traffic."
         },
         {
+          "name": "Sanur",
+          "lat": -8.688,
+          "lon": 115.262,
+          "r": 1500,
+          "photo": "bali-sanur-beach-path",
+          "for": ["quiet", "family", "beach"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Calm beach path; boats to the Nusa islands."
+        },
+        {
           "name": "Uluwatu",
           "lat": -8.816,
           "lon": 115.11,
@@ -232,17 +245,17 @@
           "note": "Grand Palace close; Khao San nearby."
         },
         {
-          "name": "Siam",
-          "lat": 13.746,
-          "lon": 100.534,
-          "r": 800,
-          "photo": "bangkok-jim-thompson-house",
-          "for": ["shop", "hub", "family"],
+          "name": "Sukhumvit",
+          "lat": 13.734,
+          "lon": 100.562,
+          "r": 1500,
+          "photo": "bangkok-benchakitti-park",
+          "for": ["night", "food", "shop"],
           "walk": 1,
           "trains": 3,
           "price": 2,
-          "night": 2,
-          "note": "Malls at the Skytrain junction."
+          "night": 3,
+          "note": "Skytrain, malls and endless food; far from old town."
         }
       ],
       "sources": [
@@ -365,6 +378,20 @@
           "price": 1,
           "night": 1,
           "note": "Old shopping street by Tiananmen."
+        },
+        {
+          "name": "Sanlitun",
+          "local": "三里屯",
+          "lat": 39.936,
+          "lon": 116.452,
+          "r": 700,
+          "photo": "beijing-sanlitun",
+          "for": ["night", "luxe"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Bars, malls and embassies."
         }
       ],
       "sources": [
@@ -580,6 +607,20 @@
           "price": 1,
           "night": 2,
           "note": "Fish market and old streets."
+        },
+        {
+          "name": "Seomyeon",
+          "local": "서면",
+          "lat": 35.158,
+          "lon": 129.059,
+          "r": 700,
+          "photo": "busan-seomyeon",
+          "for": ["hub", "night", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Subway hub, food and bars."
         }
       ],
       "sources": [
@@ -607,6 +648,19 @@
           "price": 1,
           "night": 2,
           "note": "Egyptian Museum and the metro."
+        },
+        {
+          "name": "Zamalek",
+          "lat": 30.06,
+          "lon": 31.223,
+          "r": 900,
+          "photo": "cairo-cairo-tower",
+          "for": ["quiet", "food"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Leafy island in the Nile; cafes and the tower."
         },
         {
           "name": "Giza",
@@ -700,6 +754,19 @@
           "price": 3,
           "night": 2,
           "note": "Burj Khalifa, the mall and the fountains."
+        },
+        {
+          "name": "Dubai Marina & JBR",
+          "lat": 25.08,
+          "lon": 55.14,
+          "r": 1200,
+          "photo": "dubai-dubai-marina-walk",
+          "for": ["beach", "night"],
+          "walk": 1,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Beach walk and towers; far from old Dubai."
         },
         {
           "name": "Deira & Al Fahidi",
@@ -946,7 +1013,7 @@
           "trains": 1,
           "price": 3,
           "night": 1,
-          "note": "Fuji views on clear mornings; buses only."
+          "note": "Lake, shrine and boats; few rooms see Fuji."
         }
       ],
       "sources": [
@@ -988,6 +1055,20 @@
           "price": 3,
           "night": 1,
           "note": "Grand boulevards by the lake."
+        },
+        {
+          "name": "Tay Ho (West Lake)",
+          "local": "Tây Hồ",
+          "lat": 21.056,
+          "lon": 105.828,
+          "r": 1200,
+          "photo": "hanoi-tran-quoc-pagoda",
+          "for": ["quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Calm lakeside cafes; ride into town."
         }
       ],
       "sources": [
@@ -1043,7 +1124,7 @@
           "trains": 1,
           "price": 3,
           "night": 1,
-          "note": "The shrine after day crowds leave; ferry only."
+          "note": "The shrine after day crowds leave; book months ahead."
         }
       ],
       "sources": [
@@ -1157,6 +1238,20 @@
           "price": 1,
           "night": 3,
           "note": "Night markets and street food; crowded."
+        },
+        {
+          "name": "Causeway Bay",
+          "local": "銅鑼灣",
+          "lat": 22.28,
+          "lon": 114.184,
+          "r": 700,
+          "photo": "hong-kong-causeway-bay-shopping-streets",
+          "for": ["shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Big shopping streets; trams to Central."
         }
       ],
       "sources": [
@@ -1252,6 +1347,19 @@
           "price": 2,
           "night": 3,
           "note": "Istiklal Street and the metro; busy all night."
+        },
+        {
+          "name": "Kadıköy",
+          "lat": 40.99,
+          "lon": 29.027,
+          "r": 800,
+          "photo": "istanbul-kadikoy-market-streets",
+          "for": ["food", "budget", "quiet"],
+          "walk": 1,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Asian side markets; ferry to the old city."
         }
       ],
       "sources": [
@@ -1511,9 +1619,9 @@
           "for": ["old", "quiet"],
           "walk": 3,
           "trains": 1,
-          "price": 3,
+          "price": 2,
           "night": 1,
-          "note": "Temples and lanes on foot; still and dear at night."
+          "note": "Temples and old lanes on foot; quiet at night."
         },
         {
           "name": "Kyoto Station",
@@ -1847,6 +1955,19 @@
           "price": 2,
           "night": 3,
           "note": "Plazas, tapas and the museums."
+        },
+        {
+          "name": "Malasaña",
+          "lat": 40.426,
+          "lon": -3.705,
+          "r": 500,
+          "photo": "madrid-malasana",
+          "for": ["night", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Indie bars and vintage shops."
         },
         {
           "name": "Salamanca",
@@ -2621,12 +2742,12 @@
           "lon": 2.34,
           "r": 600,
           "photo": "paris-montmartre-and-sacre-coeur",
-          "for": ["budget", "old"],
+          "for": ["budget", "old", "night"],
           "walk": 2,
           "trains": 2,
-          "price": 2,
-          "night": 2,
-          "note": "Village feel and views; hilly, far from the river."
+          "price": 1,
+          "night": 3,
+          "note": "Views and good-value rooms; hilly, lively by Pigalle."
         }
       ],
       "sources": [
@@ -2669,6 +2790,20 @@
           "price": 3,
           "night": 1,
           "note": "Under the castle; romantic and calm."
+        },
+        {
+          "name": "Vinohrady",
+          "local": "Vinohrady",
+          "lat": 50.077,
+          "lon": 14.442,
+          "r": 900,
+          "photo": "prague-riegrovy-sady",
+          "for": ["food", "quiet", "budget"],
+          "walk": 1,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Local cafes, parks and wine bars; tram in."
         },
         {
           "name": "New Town",
@@ -2769,7 +2904,7 @@
           "lat": 41.889,
           "lon": 12.47,
           "r": 600,
-          "photo": "rome-trastevere-roman-dinner",
+          "photo": "rome-santa-maria-in-trastevere",
           "for": ["food", "night"],
           "walk": 2,
           "trains": 1,
@@ -3008,18 +3143,32 @@
           "note": "Palaces and hanok lanes on foot."
         },
         {
-          "name": "Itaewon",
-          "local": "이태원",
-          "lat": 37.5345,
-          "lon": 126.994,
-          "r": 700,
-          "photo": "seoul-war-memorial-of-korea",
-          "for": ["night", "food"],
+          "name": "Hongdae",
+          "local": "홍대",
+          "lat": 37.556,
+          "lon": 126.924,
+          "r": 800,
+          "photo": "seoul-hongdae-streets",
+          "for": ["night", "budget", "food"],
           "walk": 1,
-          "trains": 2,
-          "price": 2,
+          "trains": 3,
+          "price": 1,
           "night": 3,
-          "note": "World food and bars under Namsan."
+          "note": "Students, music and bars; airport train."
+        },
+        {
+          "name": "Gangnam",
+          "local": "강남",
+          "lat": 37.51,
+          "lon": 127.05,
+          "r": 1200,
+          "photo": "seoul-bongeunsa-temple",
+          "for": ["luxe", "shop", "night"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Sleek towers, COEX and an old temple."
         }
       ],
       "sources": [
@@ -3062,6 +3211,20 @@
           "price": 2,
           "night": 2,
           "note": "Plane trees, cafes and old villas."
+        },
+        {
+          "name": "Jing'an",
+          "local": "静安",
+          "lat": 31.224,
+          "lon": 121.45,
+          "r": 700,
+          "photo": "shanghai-jingan-temple",
+          "for": ["shop", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Temple, malls and bars."
         },
         {
           "name": "Lujiazui",
@@ -3129,6 +3292,19 @@
           "price": 1,
           "night": 2,
           "note": "Colourful streets, mosques and curry houses."
+        },
+        {
+          "name": "Orchard Road",
+          "lat": 1.304,
+          "lon": 103.832,
+          "r": 900,
+          "photo": "singapore-orchard-road",
+          "for": ["shop", "family"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Malls and big hotels; quieter after shops close."
         }
       ],
       "sources": [
@@ -3237,6 +3413,20 @@
           "price": 1,
           "night": 3,
           "note": "Young, neon and cheap eats."
+        },
+        {
+          "name": "Da'an",
+          "local": "大安",
+          "lat": 25.033,
+          "lon": 121.54,
+          "r": 900,
+          "photo": "taipei-daan-forest-park",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy park, cafes and Yongkang Street."
         },
         {
           "name": "Xinyi",
@@ -3562,6 +3752,19 @@
           "price": 2,
           "night": 2,
           "note": "Museum Quarter and design shops."
+        },
+        {
+          "name": "Leopoldstadt",
+          "lat": 48.217,
+          "lon": 16.39,
+          "r": 800,
+          "photo": "vienna-wiener-riesenrad",
+          "for": ["budget", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Prater park and the big wheel; a canal from the centre."
         }
       ],
       "sources": [
