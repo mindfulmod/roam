@@ -30,7 +30,8 @@ const guide = await readJson('data/guide.json'),
   arrival = await readJson('data/arrival.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
-  safe = await readJson('data/safe.json');
+  safe = await readJson('data/safe.json'),
+  entry = await readJson('data/entry.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
@@ -54,6 +55,8 @@ for (const c of cities) {
     if (tricks.length) c.safe.tricks = tricks.slice(0, 3);
   }
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
+  // At the border (data/entry.json, src/entry.js): visa, passport date, arrival forms.
+  if (entry.countries[c.country]) c.entry = entry.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
@@ -165,6 +168,7 @@ const CITY_DETAIL = [
   'around',
   'food',
   'safe',
+  'entry',
   'stayAreas',
   'climate',
   'tz',
@@ -388,6 +392,7 @@ const CSS_FILES = [
   ['src/help.css', true],
   ['src/food.css', true],
   ['src/safe.css', true],
+  ['src/entry.css', true],
   ['src/wherestay.css', true],
   ['src/nownear.css', true],
   ['src/pack.css', true],

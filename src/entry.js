@@ -1,0 +1,263 @@
+// At the border: papers are the worry people feel most before a trip (forgetting a permit, a
+// passport that runs out too soon, a form nobody mentioned until the airport). So each country
+// gets a calm card on the Practical tab, and a planned trip's Ready to go list gets three rows
+// made from it: Passport (the exact date it must last to), Visa (only what this trip needs, with
+// the official site, never a copy site) and Arrival form (online forms some countries want before
+// you land).
+//
+// Data: data/entry.json countries{name:{need, name?, url?, days?, per?, pp:[months, 'in'|'out'] or
+// [0], pages?, before?, soon?, note?, form?:{name,url,when,optional?}, bring?:[[icon, chip]], src}},
+// read from the Government of Canada's travel advice pages, so it is for Canadian passports.
+// build.mjs attaches c.entry (CITY_DETAIL). Anyone whose home is elsewhere gets the parts that hold
+// for every passport (arrival forms, things to leave at home) and a link to their own government.
+
+const EN_CHECKED = 'Dec 2026';
+const EN_FOR = 'Canada';
+// What each kind of entry asks of you: a short label and its icon.
+const EN_NEED = {
+  free: ['No visa', 'check'],
+  eta: ['Online permit', 'sign'],
+  evisa: ['e-visa first', 'sign'],
+  arrival: ['Visa on arrival', 'plane'],
+  visa: ['Visa first', 'sign'],
+};
+// Permits that are announced but not open yet.
+const EN_SOON = {
+  ETIAS: { when: 'not before 2027', url: 'https://travel-europe.europa.eu/etias_en' },
+};
+// Where people from other homes check their own passport's rules.
+const EN_HOME_ADVICE = {
+  'United States': 'https://travel.state.gov/content/travel/en/international-travel.html',
+  'United Kingdom': 'https://www.gov.uk/foreign-travel-advice',
+  Australia: 'https://www.smartraveller.gov.au/destinations',
+  'New Zealand': 'https://www.safetravel.govt.nz/destinations',
+  Ireland: 'https://www.ireland.ie/en/dfa/overseas-travel/advice/',
+};
+const EN_ANY = 'https://www.iatatravelcentre.com/';
+const enAdvice = (home) => EN_HOME_ADVICE[home] || EN_ANY;
+
+// The traveller's home country. With no home set the card speaks to Canadian passports and says so.
+const enHome = () => (typeof budgetOrigin === 'function' && budgetOrigin()?.country) || EN_FOR;
+const enOurs = () => enHome() === EN_FOR;
+
+// "6 months after you leave", "Valid for your stay".
+function enPassText(pp) {
+  const [m, at] = pp || [0];
+  if (!m) return 'Valid for your stay';
+  return `${m} month${m > 1 ? 's' : ''} ${at === 'in' ? 'when you land' : 'after you leave'}`;
+}
+const enDays = (e) => (e.days ? `${e.days} days${e.per ? ` in ${e.per}` : ''}` : '');
+
+// One official link, opening outside the app.
+const enLink = (url, text) =>
+  `<a class="btn light small en-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('external')} ${esc(text)}</a>`;
+
+function enFormTile(f, where = '') {
+  return `<li class="en-tag en-form"><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${icon('phone')}<small>${where ? `${esc(where)} · ` : ''}${f.optional ? 'Optional' : 'Online form'}</small><b>${esc(f.name)}</b><span class="en-when">${esc(f.when)}</span></a></li>`;
+}
+function enBringHtml(bring) {
+  return bring?.length
+    ? `<h4 class="mv-sub">Leave at home</h4><ul class="en-bring">${bring.map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul>`
+    : '';
+}
+
+// The country's card on the Practical tab.
+function entryHtml(c) {
+  const e = c.entry;
+  if (!e || e.need === 'home') return '';
+  const home = enHome(),
+    ours = home === EN_FOR;
+  if (home === c.country) return '';
+  const need = EN_NEED[e.need] || EN_NEED.visa;
+  const tiles = ours
+    ? [
+        `<li class="en-tag en-need en-${e.need}">${icon(need[1])}<small>Visa</small><b>${esc(e.need === 'free' ? need[0] : e.need === 'eta' ? `${e.name} online` : e.name || need[0])}</b></li>`,
+        e.days &&
+          `<li class="en-tag">${icon('calendar')}<small>Stay up to</small><b>${esc(enDays(e))}</b></li>`,
+        `<li class="en-tag">${icon('passport')}<small>Passport</small><b>${esc(enPassText(e.pp))}</b>${e.pages ? `<span class="en-when">${e.pages} blank page${e.pages > 1 ? 's' : ''}</span>` : ''}</li>`,
+      ]
+    : [
+        `<li class="en-tag en-form"><a href="${esc(enAdvice(home))}" target="_blank" rel="noopener noreferrer">${icon('passport')}<small>Visa</small><b>Check for your passport</b><span class="en-when">${esc(home)} advice ↗</span></a></li>`,
+      ];
+  if (e.form) tiles.push(enFormTile(e.form));
+  const soon = e.soon && EN_SOON[e.soon];
+  const lines = [
+    ours && e.note && `<p class="en-note">${icon('info')}<span>${esc(e.note)}</span></p>`,
+    soon &&
+      `<p class="en-note">${icon('clock')}<span><b>${esc(e.soon)}</b>, a small online permit for Europe, is coming: ${esc(soon.when)}. Nothing to do yet.</span></p>`,
+  ].filter(Boolean);
+  const go =
+    ours && e.url && e.need !== 'free'
+      ? `<div class="fd-actions">${enLink(e.url, 'Official site')}</div><p class="en-calm">${icon('shield')}Copy sites charge more. Use this one.</p>`
+      : '';
+  return `<section class="entrycard" id="qg-entry" aria-labelledby="en-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('passport')}</span><div><h3 id="en-h-${c.id}">At the border</h3><p>Getting into ${esc(c.country)}</p></div></header><ul class="en-tiles">${tiles.filter(Boolean).join('')}</ul>${lines.join('')}${go}${enBringHtml(e.bring)}<p class="mv-fine">${ours ? 'For Canadian passports · ' : ''}Checked ${esc(EN_CHECKED)} · ${external(ours ? e.src : enAdvice(home), ours ? 'travel.gc.ca ↗' : 'Your government ↗')}${ours ? ` · ${external(EN_ANY, 'Other passport? ↗')}` : ''}</p></section>`;
+}
+
+// ---------- Ready to go ----------
+
+// Each country on the trip with the first and last day there, and its entry facts.
+function enTripCountries() {
+  const dates = typeof rdDates === 'function' ? rdDates() : null,
+    list = rdDayList(),
+    out = new Map();
+  list.forEach((d, i) => {
+    for (const c of d.to ? [d.city, d.to] : [d.city]) {
+      if (!c?.entry) continue;
+      const x = out.get(c.country) || { name: c.country, e: c.entry, first: i, last: i, days: 0 };
+      x.last = i;
+      out.set(c.country, x);
+    }
+    if (!d.to && d.city?.entry) out.get(d.city.country).days++;
+  });
+  const at = (i) => {
+    if (!dates) return null;
+    const t = new Date(dates.first + 'T12:00:00Z');
+    t.setUTCDate(t.getUTCDate() + i);
+    return t;
+  };
+  const home = enHome();
+  return [...out.values()]
+    .filter((x) => x.e.need !== 'home' && x.name !== home)
+    .map((x) => ({ ...x, inDate: at(x.first), outDate: at(x.last) }));
+}
+
+// The date the passport has to last to for this trip: the latest any country on it asks.
+function enPassNeed(list) {
+  let best = null;
+  for (const x of list) {
+    if (!x.outDate) continue;
+    const [m, at] = x.e.pp || [0];
+    const d = new Date((at === 'in' ? x.inDate : x.outDate).getTime());
+    if (m) d.setUTCMonth(d.getUTCMonth() + m);
+    if (!best || d > best.d) best = { d, x };
+  }
+  return best;
+}
+const enIso = (d) => d.toISOString().slice(0, 10);
+const enDate = (d) =>
+  d.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+// The passport's end date, kept on this phone only.
+const EN_PASS = 'tr-passport-v1';
+function enPassEnd() {
+  try {
+    const v = localStorage.getItem(EN_PASS) || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+  } catch {
+    return '';
+  }
+}
+function enPassSave(v) {
+  try {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) localStorage.setItem(EN_PASS, v);
+    else localStorage.removeItem(EN_PASS);
+  } catch {}
+}
+
+// Three rows for Ready to go. ours=false keeps only what holds for every passport.
+function enReadyRows() {
+  const list = enTripCountries();
+  if (!list.length) return [];
+  const ours = enOurs(),
+    home = enHome(),
+    rows = [];
+  // Passport: the exact date, and whether the saved passport reaches it.
+  const need = ours ? enPassNeed(list) : null,
+    end = enPassEnd(),
+    pages = Math.max(0, ...list.map((x) => x.e.pages || 0));
+  const ok = need && end ? end >= enIso(need.d) : null;
+  const byCountry =
+    ours && list.length > 1
+      ? `<ul class="en-list">${list.map((x) => `<li>${icon('passport')}<b>${esc(x.name)}</b><span>${esc(enPassText(x.e.pp))}</span></li>`).join('')}</ul>`
+      : '';
+  rows.push({
+    id: 'passport',
+    ico: 'passport',
+    title: 'Passport',
+    short:
+      ok === false
+        ? 'Renew it: it runs out too soon'
+        : need
+          ? `Valid to ${enDate(need.d)} or later${pages ? ` · ${pages} blank pages` : ''}`
+          : 'Valid 6+ months after you fly home',
+    more: `${byCountry}<label class="en-end">${icon('calendar')}<span>My passport runs out</span><input type="date" id="en-pass-end" value="${esc(end)}"></label>${ok === false ? `<p class="en-warn">${icon('info')}<span>Renewing takes a few weeks. ${external('https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html', 'Renew ↗')}</span></p>` : end ? '' : '<p class="en-calm">Kept on this phone only.</p>'}`,
+    auto: ok === true,
+    warn: ok === false,
+  });
+  // Visa: only what this trip asks for; a calm "none" otherwise.
+  const asks = ours ? list.filter((x) => x.e.need !== 'free') : [],
+    soon = [...new Set(list.map((x) => x.e.soon).filter(Boolean))],
+    long = ours ? list.filter((x) => x.e.days && x.days > x.e.days) : [],
+    bring = list
+      .flatMap((x) => (x.e.bring || []).map((b) => [...b, x.name]))
+      .filter((b, i, a) => a.findIndex((y) => y[1] === b[1]) === i);
+  const visaMore = [
+    ours
+      ? `<ul class="en-list">${list
+          .map((x) => {
+            const n = EN_NEED[x.e.need] || EN_NEED.visa;
+            return `<li class="en-${x.e.need}">${icon(n[1])}<b>${esc(x.name)}</b><span>${esc(x.e.need === 'free' ? `${n[0]}${x.e.days ? ` · ${enDays(x.e)}` : ''}` : x.e.name || n[0])}</span>${x.e.need !== 'free' && x.e.url ? `<a class="inline-link" href="${esc(x.e.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>` : ''}</li>`;
+          })
+          .join(
+            '',
+          )}</ul>${asks.some((x) => x.e.url) ? `<p class="en-calm">${icon('shield')}Copy sites charge more. Use the official one.</p>` : ''}`
+      : `<p>${external(enAdvice(home), `Check ${home}’s advice for each country ↗`)}</p>`,
+    ...long.map(
+      (x) =>
+        `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed.</span></p>`,
+    ),
+    ...soon.map(
+      (s) =>
+        `<p class="en-note">${icon('clock')}<span><b>${esc(s)}</b> is coming (${esc(EN_SOON[s]?.when || 'later')}). Nothing to do yet.</span></p>`,
+    ),
+    bring.length
+      ? `<h5 class="en-h">Leave at home</h5><ul class="en-bring">${bring.map(([ico, t, n]) => `<li title="${esc(n)}">${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul>`
+      : '',
+  ].join('');
+  rows.push({
+    id: 'permit',
+    ico: 'sign',
+    title: 'Visa',
+    short: !ours
+      ? 'Check for your passport'
+      : asks.length
+        ? asks
+            .map(
+              (x) =>
+                `${x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
+            )
+            .join(' · ')
+            .replace(/^./, (s) => s.toUpperCase())
+        : 'None needed',
+    more: visaMore,
+    auto: ours && !asks.length && !long.length,
+    warn: long.length > 0,
+  });
+  // Arrival forms: the online ones some countries want before you land.
+  const forms = list.filter((x) => x.e.form);
+  if (forms.length)
+    rows.push({
+      id: 'forms',
+      ico: 'phone',
+      title: forms.length > 1 ? 'Arrival forms' : 'Arrival form',
+      short:
+        forms.length > 1
+          ? forms.map((x) => x.e.form.name).join(' · ')
+          : `${forms[0].e.form.name} · ${forms[0].e.form.when.toLowerCase()}`,
+      more: `<ul class="en-tiles">${forms.map((x) => enFormTile(x.e.form, forms.length > 1 ? x.name : '')).join('')}</ul><p class="en-calm">${icon('shield')}Free on the official site.</p>`,
+    });
+  return rows;
+}
+
+// The passport date changed: keep it and draw Ready to go again.
+function enPassChanged(input) {
+  enPassSave(input.value);
+  const y = window.scrollY;
+  route();
+  window.scrollTo(0, y);
+}

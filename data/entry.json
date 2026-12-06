@@ -1,0 +1,1398 @@
+{
+ "checked": "2026-12-06",
+ "for": "Canada",
+ "soon": {
+  "ETIAS": {
+   "name": "ETIAS",
+   "when": "not before 2027",
+   "url": "https://travel-europe.europa.eu/etias_en"
+  }
+ },
+ "countries": {
+  "Albania": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/albania"
+  },
+  "Argentina": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/argentina"
+  },
+  "Armenia": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://evisa.mfa.am/",
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/armenia"
+  },
+  "Australia": {
+   "need": "eta",
+   "name": "ETA",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "bring": [
+    [
+     "food",
+     "Food: declare it"
+    ],
+    [
+     "paw",
+     "Seeds, soil, wood"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/australia"
+  },
+  "Austria": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/austria"
+  },
+  "Azerbaijan": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://evisa.gov.az/",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "pages": 2,
+   "note": "Fly in: land borders are shut to Canadians.",
+   "src": "https://travel.gc.ca/destinations/azerbaijan"
+  },
+  "Bahamas": {
+   "need": "free",
+   "days": 240,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/bahamas"
+  },
+  "Belgium": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/belgium"
+  },
+  "Belize": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "form": {
+    "name": "iDeclare form",
+    "url": "https://travel.gc.ca/destinations/belize",
+    "when": "Before you fly, and again to leave"
+   },
+   "src": "https://travel.gc.ca/destinations/belize"
+  },
+  "Bhutan": {
+   "need": "visa",
+   "name": "visa via your tour",
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Your licensed tour agent gets the visa.",
+   "src": "https://travel.gc.ca/destinations/bhutan"
+  },
+  "Bolivia": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "SIGEMIG sign-up",
+    "url": "https://travel.gc.ca/destinations/bolivia",
+    "when": "Before you fly"
+   },
+   "src": "https://travel.gc.ca/destinations/bolivia"
+  },
+  "Bosnia and Herzegovina": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/bosnia-and-herzegovina"
+  },
+  "Botswana": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/botswana"
+  },
+  "Brazil": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://brazil.vfsevisa.com/",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/brazil"
+  },
+  "Bulgaria": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/bulgaria"
+  },
+  "Cambodia": {
+   "need": "evisa",
+   "name": "e-visa or visa at the airport",
+   "url": "https://www.evisa.gov.kh/",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "Cambodia e-Arrival",
+    "url": "https://arrival.gov.kh/",
+    "when": "Up to 7 days before"
+   },
+   "src": "https://travel.gc.ca/destinations/cambodia"
+  },
+  "Canada": {
+   "need": "home",
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/canada"
+  },
+  "Chile": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "bring": [
+    [
+     "food",
+     "Food: declare it"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/chile"
+  },
+  "China": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "note": "Your hotel registers you.",
+   "src": "https://travel.gc.ca/destinations/china"
+  },
+  "Colombia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "Check-Mig",
+    "url": "https://apps.migracioncolombia.gov.co/pre-registro/",
+    "when": "1–72 hours before you fly"
+   },
+   "src": "https://travel.gc.ca/destinations/colombia"
+  },
+  "Cook Islands": {
+   "need": "free",
+   "days": 31,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/cook-islands"
+  },
+  "Costa Rica": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/costa-rica"
+  },
+  "Croatia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/croatia"
+  },
+  "Cuba": {
+   "need": "visa",
+   "name": "tourist card",
+   "pp": [
+    0
+   ],
+   "note": "Flights from Canada usually include the tourist card. Bring proof of health insurance.",
+   "form": {
+    "name": "D’Viajeros",
+    "url": "https://dviajeros.mitrans.gob.cu/",
+    "when": "Up to 72 hours before"
+   },
+   "src": "https://travel.gc.ca/destinations/cuba"
+  },
+  "Cyprus": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/cyprus"
+  },
+  "Czechia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/czechia"
+  },
+  "Denmark": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/denmark"
+  },
+  "Dominican Republic": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "E-Ticket",
+    "url": "https://eticket.migracion.gob.do/",
+    "when": "Before you fly, and again to leave"
+   },
+   "src": "https://travel.gc.ca/destinations/dominican-republic"
+  },
+  "Ecuador": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/ecuador"
+  },
+  "Egypt": {
+   "need": "evisa",
+   "name": "e-visa or visa at the airport",
+   "url": "https://www.visa2egypt.gov.eg/",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "bring": [
+    [
+     "eye",
+     "Binoculars, drones"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/egypt"
+  },
+  "Estonia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/estonia"
+  },
+  "Ethiopia": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://www.evisa.gov.et/",
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/ethiopia"
+  },
+  "Faroe Islands": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/denmark"
+  },
+  "Fiji": {
+   "need": "free",
+   "days": 120,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/fiji"
+  },
+  "Finland": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/finland"
+  },
+  "France": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/france"
+  },
+  "French Polynesia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/french-polynesia"
+  },
+  "Georgia": {
+   "need": "free",
+   "days": 365,
+   "pp": [
+    0
+   ],
+   "pages": 1,
+   "note": "Bring health insurance for the whole stay.",
+   "src": "https://travel.gc.ca/destinations/georgia"
+  },
+  "Germany": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/germany"
+  },
+  "Ghana": {
+   "need": "visa",
+   "name": "visa",
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Bring your yellow fever card: everyone needs it.",
+   "src": "https://travel.gc.ca/destinations/ghana"
+  },
+  "Greece": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/greece"
+  },
+  "Guatemala": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "form": {
+    "name": "Electronic declaration",
+    "url": "https://travel.gc.ca/destinations/guatemala",
+    "when": "Before you fly, and again to leave"
+   },
+   "src": "https://travel.gc.ca/destinations/guatemala"
+  },
+  "Honduras": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "Customs declaration",
+    "url": "https://travel.gc.ca/destinations/honduras",
+    "when": "Before you fly, and again to leave"
+   },
+   "src": "https://travel.gc.ca/destinations/honduras"
+  },
+  "Hong Kong SAR": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    1,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/hong-kong"
+  },
+  "Hungary": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/hungary"
+  },
+  "Iceland": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/iceland"
+  },
+  "India": {
+   "need": "visa",
+   "name": "visa",
+   "url": "https://indianvisaonline.gov.in/",
+   "pp": [
+    6,
+    "in"
+   ],
+   "pages": 2,
+   "form": {
+    "name": "e-Arrival Card",
+    "url": "https://indianvisaonline.gov.in/earrival/",
+    "when": "Up to 72 hours before"
+   },
+   "src": "https://travel.gc.ca/destinations/india"
+  },
+  "Indonesia": {
+   "need": "arrival",
+   "name": "visa on arrival (or e-VOA ahead)",
+   "url": "https://evisa.imigrasi.go.id/",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "pages": 1,
+   "form": {
+    "name": "All Indonesia",
+    "url": "https://allindonesia.imigrasi.go.id/",
+    "when": "Up to 72 hours before"
+   },
+   "src": "https://travel.gc.ca/destinations/indonesia"
+  },
+  "Iran": {
+   "need": "visa",
+   "name": "visa",
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/iran"
+  },
+  "Iraq": {
+   "need": "visa",
+   "name": "visa",
+   "pp": [
+    6,
+    "in"
+   ],
+   "src": "https://travel.gc.ca/destinations/iraq"
+  },
+  "Ireland": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/ireland"
+  },
+  "Israel and Palestine": {
+   "need": "eta",
+   "name": "ETA-IL",
+   "url": "https://israel-entry.piba.gov.il/",
+   "days": 90,
+   "pp": [
+    3,
+    "in"
+   ],
+   "before": "3 days before",
+   "src": "https://travel.gc.ca/destinations/israel-and-palestine"
+  },
+  "Italy": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/italy"
+  },
+  "Jamaica": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "Immigration form",
+    "url": "https://enterjamaica.com/",
+    "when": "Before you fly, or on paper",
+    "optional": true
+   },
+   "src": "https://travel.gc.ca/destinations/jamaica"
+  },
+  "Japan": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "Visit Japan Web",
+    "url": "https://www.vjw.digital.go.jp/",
+    "when": "Before you fly: faster lines",
+    "optional": true
+   },
+   "bring": [
+    [
+     "health",
+     "Pseudoephedrine pills"
+    ],
+    [
+     "health",
+     "Codeine, Adderall"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/japan"
+  },
+  "Jordan": {
+   "need": "arrival",
+   "name": "visa at the airport (or Jordan Pass)",
+   "url": "https://www.jordanpass.jo/",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/jordan"
+  },
+  "Kazakhstan": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    3,
+    "out"
+   ],
+   "note": "QazETA online is free and needed from 1 July 2027.",
+   "src": "https://travel.gc.ca/destinations/kazakhstan"
+  },
+  "Kenya": {
+   "need": "eta",
+   "name": "eTA",
+   "url": "https://www.etakenya.go.ke/",
+   "pp": [
+    6,
+    "in"
+   ],
+   "bring": [
+    [
+     "bag",
+     "Plastic bags"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/kenya"
+  },
+  "Laos": {
+   "need": "evisa",
+   "name": "e-visa or visa at the airport",
+   "url": "https://laoevisa.gov.la/",
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/laos"
+  },
+  "Latvia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/latvia"
+  },
+  "Lithuania": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/lithuania"
+  },
+  "Macau (China)": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    1,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/macao"
+  },
+  "Madagascar": {
+   "need": "arrival",
+   "name": "visa at the airport",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "pages": 2,
+   "note": "Pay the visa in cash: US$, euros or ariary.",
+   "src": "https://travel.gc.ca/destinations/madagascar"
+  },
+  "Malaysia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "form": {
+    "name": "MDAC",
+    "url": "https://imigresen-online.imi.gov.my/mdac/main",
+    "when": "Up to 3 days before"
+   },
+   "src": "https://travel.gc.ca/destinations/malaysia"
+  },
+  "Maldives": {
+   "need": "arrival",
+   "name": "free visa on arrival",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "IMUGA",
+    "url": "https://imuga.immigration.gov.mv/",
+    "when": "Up to 96 hours before"
+   },
+   "bring": [
+    [
+     "cup",
+     "Alcohol"
+    ],
+    [
+     "food",
+     "Pork"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/maldives"
+  },
+  "Malta": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/malta"
+  },
+  "Mauritius": {
+   "need": "free",
+   "days": 60,
+   "pp": [
+    6,
+    "out"
+   ],
+   "pages": 1,
+   "form": {
+    "name": "All-in-One Travel Form",
+    "url": "https://safemauritius.govmu.org/",
+    "when": "Before you fly"
+   },
+   "src": "https://travel.gc.ca/destinations/mauritius"
+  },
+  "Mexico": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "FMM digital",
+    "url": "https://travel.gc.ca/destinations/mexico",
+    "when": "Keep the record: you need it to leave"
+   },
+   "src": "https://travel.gc.ca/destinations/mexico"
+  },
+  "Montenegro": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/montenegro"
+  },
+  "Morocco": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "bring": [
+    [
+     "eye",
+     "Drones"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/morocco"
+  },
+  "Namibia": {
+   "need": "evisa",
+   "name": "e-visa or visa at the airport",
+   "url": "https://eservices.mhaiss.gov.na/",
+   "days": 90,
+   "pp": [
+    6,
+    "in"
+   ],
+   "pages": 3,
+   "src": "https://travel.gc.ca/destinations/namibia"
+  },
+  "Nepal": {
+   "need": "arrival",
+   "name": "visa at the airport",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Bring a passport photo.",
+   "form": {
+    "name": "NepaliPort",
+    "url": "https://travel.gc.ca/destinations/nepal",
+    "when": "When you land"
+   },
+   "src": "https://travel.gc.ca/destinations/nepal"
+  },
+  "Netherlands": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/netherlands"
+  },
+  "New Zealand": {
+   "need": "eta",
+   "name": "NZeTA",
+   "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "form": {
+    "name": "NZ Traveller Declaration",
+    "url": "https://www.travellerdeclaration.govt.nz/",
+    "when": "Before you fly"
+   },
+   "bring": [
+    [
+     "food",
+     "Food: declare it"
+    ],
+    [
+     "walk",
+     "Muddy boots"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/new-zealand"
+  },
+  "Nicaragua": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "bring": [
+    [
+     "eye",
+     "Drones"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/nicaragua"
+  },
+  "North Macedonia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    3,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/north-macedonia"
+  },
+  "Norway": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/norway"
+  },
+  "Oman": {
+   "need": "free",
+   "days": 14,
+   "pp": [
+    6,
+    "in"
+   ],
+   "note": "Longer than 14 days: e-visa.",
+   "url": "https://evisa.rop.gov.om/",
+   "src": "https://travel.gc.ca/destinations/oman"
+  },
+  "Panama": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "note": "Have US$500 or a credit card to show.",
+   "src": "https://travel.gc.ca/destinations/panama"
+  },
+  "Paraguay": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/paraguay"
+  },
+  "Peru": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "in"
+   ],
+   "src": "https://travel.gc.ca/destinations/peru"
+  },
+  "Philippines": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "form": {
+    "name": "eTravel",
+    "url": "https://etravel.gov.ph/",
+    "when": "Up to 72 hours before"
+   },
+   "src": "https://travel.gc.ca/destinations/philippines"
+  },
+  "Poland": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/poland"
+  },
+  "Portugal": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/portugal"
+  },
+  "Puerto Rico": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/united-states"
+  },
+  "Qatar": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Bring health insurance Qatar accepts.",
+   "src": "https://travel.gc.ca/destinations/qatar"
+  },
+  "Romania": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/romania"
+  },
+  "Rwanda": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "bring": [
+    [
+     "bag",
+     "Plastic bags"
+    ],
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/rwanda"
+  },
+  "Samoa": {
+   "need": "free",
+   "days": 60,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/samoa"
+  },
+  "Saudi Arabia": {
+   "need": "evisa",
+   "name": "e-visa or visa at the airport",
+   "url": "https://visa.visitsaudi.com/",
+   "days": 90,
+   "pp": [
+    6,
+    "in"
+   ],
+   "src": "https://travel.gc.ca/destinations/saudi-arabia"
+  },
+  "Senegal": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/senegal"
+  },
+  "Serbia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/serbia"
+  },
+  "Seychelles": {
+   "need": "eta",
+   "name": "Travel Authorisation",
+   "url": "https://seychelles.govtas.com/",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/seychelles"
+  },
+  "Singapore": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "SG Arrival Card",
+    "url": "https://eservices.ica.gov.sg/sgarrivalcard/",
+    "when": "Up to 3 days before"
+   },
+   "bring": [
+    [
+     "cup",
+     "Chewing gum"
+    ],
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/singapore"
+  },
+  "Slovakia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/slovakia"
+  },
+  "Slovenia": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/slovenia"
+  },
+  "South Africa": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    1,
+    "out"
+   ],
+   "pages": 2,
+   "form": {
+    "name": "Traveller declaration",
+    "url": "https://travel.gc.ca/destinations/south-africa",
+    "when": "Before you fly"
+   },
+   "src": "https://travel.gc.ca/destinations/south-africa"
+  },
+  "South Korea": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "form": {
+    "name": "e-Arrival Card",
+    "url": "https://www.e-arrivalcard.go.kr/",
+    "when": "Up to 3 days before, or paper",
+    "optional": true
+   },
+   "src": "https://travel.gc.ca/destinations/south-korea"
+  },
+  "Spain": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/spain"
+  },
+  "Sri Lanka": {
+   "need": "eta",
+   "name": "ETA",
+   "url": "https://www.eta.gov.lk/",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/sri-lanka"
+  },
+  "Sweden": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/sweden"
+  },
+  "Switzerland": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    3,
+    "out"
+   ],
+   "soon": "ETIAS",
+   "src": "https://travel.gc.ca/destinations/switzerland"
+  },
+  "Taiwan": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "form": {
+    "name": "Arrival card (TWAC)",
+    "url": "https://twac.immigration.gov.tw/",
+    "when": "Up to 3 days before"
+   },
+   "src": "https://travel.gc.ca/destinations/taiwan"
+  },
+  "Tanzania": {
+   "need": "arrival",
+   "name": "visa at the airport (or eVisa)",
+   "url": "https://visa.immigration.go.tz/",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Buy the required local travel insurance online or on arrival.",
+   "form": {
+    "name": "Health form",
+    "url": "https://afyamsafiri.moh.go.tz/",
+    "when": "Before you fly"
+   },
+   "bring": [
+    [
+     "bag",
+     "Plastic bags"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/tanzania"
+  },
+  "Thailand": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "form": {
+    "name": "Digital Arrival Card",
+    "url": "https://tdac.immigration.go.th/",
+    "when": "Up to 72 hours before"
+   },
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/thailand"
+  },
+  "Tunisia": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/tunisia"
+  },
+  "Türkiye": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    5,
+    "in"
+   ],
+   "src": "https://travel.gc.ca/destinations/turkiye"
+  },
+  "Uganda": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://visas.immigration.go.ug/",
+   "pp": [
+    6,
+    "out"
+   ],
+   "note": "Bring your yellow fever card: everyone needs it.",
+   "src": "https://travel.gc.ca/destinations/uganda"
+  },
+  "United Arab Emirates": {
+   "need": "free",
+   "days": 90,
+   "per": 180,
+   "pp": [
+    6,
+    "in"
+   ],
+   "note": "Some medicines, like codeine, need a permit first.",
+   "src": "https://travel.gc.ca/destinations/united-arab-emirates"
+  },
+  "United Kingdom": {
+   "need": "eta",
+   "name": "ETA",
+   "url": "https://www.gov.uk/eta",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/united-kingdom"
+  },
+  "United States": {
+   "need": "free",
+   "days": 180,
+   "pp": [
+    0
+   ],
+   "note": "Staying 30+ days? Register online.",
+   "src": "https://travel.gc.ca/destinations/united-states"
+  },
+  "Uruguay": {
+   "need": "free",
+   "days": 90,
+   "pp": [
+    0
+   ],
+   "src": "https://travel.gc.ca/destinations/uruguay"
+  },
+  "Uzbekistan": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "in"
+   ],
+   "src": "https://travel.gc.ca/destinations/uzbekistan"
+  },
+  "Vanuatu": {
+   "need": "free",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/vanuatu"
+  },
+  "Vietnam": {
+   "need": "evisa",
+   "name": "e-visa",
+   "url": "https://evisa.gov.vn/",
+   "days": 90,
+   "pp": [
+    6,
+    "out"
+   ],
+   "src": "https://travel.gc.ca/destinations/vietnam"
+  },
+  "Zimbabwe": {
+   "need": "arrival",
+   "name": "visa at the airport (or e-visa)",
+   "url": "https://www.evisa.gov.zw/",
+   "days": 30,
+   "pp": [
+    6,
+    "out"
+   ],
+   "pages": 2,
+   "bring": [
+    [
+     "shirt",
+     "Camouflage clothes"
+    ]
+   ],
+   "src": "https://travel.gc.ca/destinations/zimbabwe"
+  }
+ }
+}

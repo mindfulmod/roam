@@ -33,14 +33,15 @@ async function at(clock, state = STATE) {
 test('before the trip: a list made for its countries, ticks kept', async () => {
   const page = await at('2027-06-25T10:00:00');
   const rows = await page.$$eval('.rd-row h4', (h) => h.map((x) => x.textContent));
-  assert.ok(rows.includes('Entry permit'), 'France needs ETIAS');
+  assert.ok(rows.includes('Visa'), 'a Visa row, with ETIAS coming for France');
   assert.ok(rows.includes('Plug adapter'));
   assert.ok(rows.includes('Book ahead'), 'teamLab and others need booking');
   assert.match(await page.textContent('.rd-ready summary'), /15 days to go/);
   assert.match(await page.textContent('.rd-row:has(input[data-checklist="rd-permit"])'), /ETIAS/);
   await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  const was = Number(await page.textContent('.rd-ring b'));
   await page.click('input[data-checklist="rd-passport"]', { force: true });
-  assert.equal(await page.textContent('.rd-ring b'), '1');
+  assert.equal(await page.textContent('.rd-ring b'), String(was + 1));
   await page.reload();
   await page.waitForSelector('.rd-ready');
   assert.ok(await page.isChecked('input[data-checklist="rd-passport"]'));
