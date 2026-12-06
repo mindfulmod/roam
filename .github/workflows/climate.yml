@@ -1,0 +1,40 @@
+name: Fetch usual weather
+
+# Month-by-month usual weather per city (NASA POWER daily data, scripts/fetch-climate.mjs) for
+# the "Pack for this trip" list. Push seeds/climate/request.json ({"cities": [] = every city
+# without an entry, or a list of ids; "all": true = every city again}) to a claude/ branch to run
+# it; data/climate.json is committed back to that branch.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['seeds/climate/request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: climate-${{ github.ref }}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch
+        run: |
+          ARGS=$(node -e "const r=require('./seeds/climate/request.json');console.log(r.all?'--all':(r.cities||[]).join(' '))")
+          node scripts/fetch-climate.mjs $ARGS
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/climate.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fetch usual weather per city (automated)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:${{ github.ref_name }}
