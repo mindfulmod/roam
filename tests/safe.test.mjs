@@ -59,7 +59,10 @@ test('Today: night chip, Back to stay in the evening, Let someone know', async (
   });
   await page.reload();
   await page.waitForSelector('.rd-today .sf-today');
-  assert.match(await page.textContent('.sf-chip'), /Easy after dark.*The palace is closed/s);
+  assert.match(
+    await page.textContent('.sf-chip'),
+    /Easy after dark.*Watch for: The palace is closed/s,
+  );
   assert.match(await page.getAttribute('.sf-home', 'href'), /destination=13\.76%2C100\.497/);
   await page.click('.rd-today [data-action="sf-share"]');
   await page.waitForFunction(() => window.__shared);
@@ -84,6 +87,6 @@ test('Today in the morning: no Back to stay yet', async () => {
   await page.clock.install({ time: new Date('2027-02-11T09:00:00') });
   await page.reload();
   await page.waitForSelector('.rd-today .sf-today');
-  assert.equal(await page.$('.sf-home'), null);
+  assert.ok(!(await page.$('.sf-home')));
   assert.deepEqual(page.errors, []);
 });
