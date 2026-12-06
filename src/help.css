@@ -138,3 +138,105 @@
     padding-left: 0;
   }
 }
+
+/* Show how you feel: eight icon tiles, two to a row; each opens one big card. */
+.hp-feel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hp-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.hp-tile .icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.hp-big-ico .icon {
+  width: 56px;
+  height: 56px;
+}
+.hp-big-ico {
+  display: block;
+  margin: 6px 0 4px;
+}
+.hp-policy {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+.hp-tr {
+  margin: 10px 0 0;
+}
+/* The insurer: a ticket stub with a call button. */
+.hp-ins {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 8px 8px 8px 12px;
+  border: 1.5px dashed var(--perf, var(--line));
+  border-radius: 12px;
+}
+.hp-ins > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.hp-ins > span {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.hp-ins small {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.hp-ins-add {
+  margin: 0 0 10px;
+}
+.hp-ins-row {
+  margin-top: 8px;
+}
+.hp-form label {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.hp-form input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--k-fff-s);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.hp-call .icon {
+  color: var(--teal);
+}
+@media (max-width: 360px) {
+  .hp-feel {
+    grid-template-columns: 1fr;
+  }
+}
