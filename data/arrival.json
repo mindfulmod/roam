@@ -2182,7 +2182,7 @@
               "note": "Ask for the fixed fare"
             }
           ],
-          "url": "https://www.aeroportodinapoli.it/en/",
+          "url": "https://en.wikivoyage.org/wiki/Naples#Get_in",
           "code": "NAP"
         }
       ],
@@ -3523,7 +3523,7 @@
               "easy": true
             }
           ],
-          "url": "https://www.aeroportodinapoli.it/en/",
+          "url": "https://en.wikivoyage.org/wiki/Naples#Get_in",
           "code": "NAP"
         },
         {
@@ -5301,8 +5301,342 @@
               "line": "Karwa"
             }
           ],
-          "url": "https://dohahamadairport.com/",
+          "url": "https://en.wikivoyage.org/wiki/Doha#Get_in",
           "code": "DOH"
+        }
+      ]
+    },
+    "denver": {
+      "hubs": [
+        {
+          "name": "Denver Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Union Station, downtown",
+              "min": [37, 40],
+              "cost": [10, 10],
+              "line": "A Line",
+              "easy": true,
+              "note": "Airport fare is a day pass"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [30, 45],
+              "cost": [55, 75]
+            }
+          ],
+          "url": "https://www.flydenver.com/",
+          "code": "DEN"
+        }
+      ]
+    },
+    "austin": {
+      "hubs": [
+        {
+          "name": "Austin-Bergstrom Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown",
+              "min": [30, 40],
+              "cost": [1.25, 1.25],
+              "line": "Route 20",
+              "easy": true,
+              "note": "Tap a bank card to pay"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [15, 25],
+              "cost": [25, 40]
+            }
+          ],
+          "url": "https://www.flyaustin.com/",
+          "code": "AUS"
+        }
+      ]
+    },
+    "portland": {
+      "hubs": [
+        {
+          "name": "Portland Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Downtown",
+              "min": [38, 45],
+              "cost": [2.8, 2.8],
+              "line": "MAX Red Line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [20, 30],
+              "cost": [40, 50]
+            }
+          ],
+          "url": "https://www.flypdx.com/",
+          "code": "PDX"
+        }
+      ]
+    },
+    "philadelphia": {
+      "hubs": [
+        {
+          "name": "Philadelphia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Center City stations",
+              "min": [20, 25],
+              "cost": [6.5, 8],
+              "line": "Airport Line",
+              "easy": true,
+              "note": "Every 30 min; cash on board costs more"
+            },
+            {
+              "by": "taxi",
+              "to": "Center City",
+              "min": [20, 30],
+              "cost": [32, 32],
+              "note": "Flat rate, +$1 per extra rider"
+            }
+          ],
+          "url": "https://www.phl.org/",
+          "code": "PHL"
+        }
+      ]
+    },
+    "glasgow": {
+      "hubs": [
+        {
+          "name": "Glasgow Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre and Buchanan bus station",
+              "min": [15, 25],
+              "cost": [10, 10],
+              "line": "Glasgow Airport Express 500",
+              "easy": true,
+              "note": "Return £16"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [15, 25],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.glasgowairport.com/",
+          "code": "GLA"
+        }
+      ]
+    },
+    "perth": {
+      "hubs": [
+        {
+          "name": "Perth Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Perth station",
+              "min": [18, 22],
+              "cost": [2.8, 3.5],
+              "line": "Airport Line",
+              "easy": true,
+              "note": "From T1/T2; one flat fare, tap a bank card"
+            },
+            {
+              "by": "taxi",
+              "to": "CBD",
+              "min": [20, 30],
+              "cost": [40, 55]
+            }
+          ],
+          "url": "https://www.perthairport.com.au/",
+          "code": "PER"
+        }
+      ]
+    },
+    "adelaide": {
+      "hubs": [
+        {
+          "name": "Adelaide Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [2.5, 4.4],
+              "line": "J1 or J2",
+              "easy": true,
+              "note": "Cheaper off-peak"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [15, 20],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.adelaideairport.com.au/",
+          "code": "ADL"
+        }
+      ]
+    },
+    "wellington": {
+      "hubs": [
+        {
+          "name": "Wellington Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Railway station via Courtenay Place",
+              "min": [25, 35],
+              "cost": [9.23, 12],
+              "line": "Airport Express",
+              "easy": true,
+              "note": "Bank card or cash $12, Snapper card less"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [15, 25],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://www.wellingtonairport.co.nz/",
+          "code": "WLG"
+        }
+      ]
+    },
+    "warsaw": {
+      "hubs": [
+        {
+          "name": "Chopin Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Śródmieście or Centralna",
+              "min": [20, 25],
+              "cost": [4.4, 4.4],
+              "line": "SKM S2 or S3",
+              "easy": true,
+              "note": "75-minute city ticket"
+            },
+            {
+              "by": "bus",
+              "to": "Centrum and the Old Town",
+              "min": [25, 40],
+              "cost": [4.4, 4.4],
+              "line": "175"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [50, 80],
+              "note": "Use the official rank or an app"
+            }
+          ],
+          "url": "https://www.lotnisko-chopina.pl/en/",
+          "code": "WAW"
+        }
+      ]
+    },
+    "riga": {
+      "hubs": [
+        {
+          "name": "Riga Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre near the Old Town",
+              "min": [25, 35],
+              "cost": [1.81, 1.81],
+              "line": "22",
+              "easy": true,
+              "note": "Tap a bank card with the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Old Town",
+              "min": [15, 25],
+              "cost": [15, 25],
+              "note": "Apps like Bolt are cheapest"
+            }
+          ],
+          "url": "https://www.riga-airport.com/en",
+          "code": "RIX"
+        }
+      ]
+    },
+    "tallinn": {
+      "hubs": [
+        {
+          "name": "Tallinn Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "City centre",
+              "min": [15, 20],
+              "cost": [2, 2],
+              "line": "Tram 4",
+              "easy": true,
+              "note": "1-hour QR ticket"
+            },
+            {
+              "by": "taxi",
+              "to": "Old Town",
+              "min": [10, 15],
+              "cost": [10, 15]
+            }
+          ],
+          "url": "https://www.tallinn-airport.ee/en/",
+          "code": "TLL"
+        }
+      ]
+    },
+    "vilnius": {
+      "hubs": [
+        {
+          "name": "Vilnius Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [0.9, 0.9],
+              "line": "88 or 3G",
+              "easy": true,
+              "note": "Tap a bank card on the bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Old Town",
+              "min": [10, 20],
+              "cost": [10, 15],
+              "note": "Apps like Bolt are cheapest"
+            }
+          ],
+          "url": "https://www.vilnius-airport.lt/en",
+          "code": "VNO"
         }
       ]
     }
