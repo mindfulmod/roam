@@ -270,6 +270,57 @@ for (const id of meta.cityOrder) {
     if (!used.has(where) && !countryOf[where]) err(`phrases: "${where}" is no country or city`);
     for (const code of codes) if (!ph.langs[code]) err(`phrases ${where}: no language ${code}`);
   }
+  // My food card (src/food.js): a language either has every food word or none.
+  const FOOD = [
+    'dont',
+    'allergic',
+    'serious',
+    'meat',
+    'pork',
+    'beef',
+    'fish',
+    'shell',
+    'stock',
+    'egg',
+    'milk',
+    'wheat',
+    'peanut',
+    'nuts',
+    'sesame',
+    'soy',
+    'alcohol',
+  ];
+  for (const [code, l] of Object.entries(ph.langs))
+    if (l.f)
+      for (const k of [...new Set([...FOOD, ...Object.keys(l.f)])])
+        if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
+          err(`phrases ${code}.f.${k}: unknown food word or empty`);
+}
+// How eating works (data/food.json, src/food.js): per country, ordering rows and diet levels.
+{
+  const fd = await readJson('data/food.json'),
+    gc = await readJson('data/guide.json'),
+    ICONS = ['sign', 'friends', 'chat', 'coin', 'cup', 'card', 'list', 'clock', 'phone', 'food'],
+    KEYS = ['how', 'veg', 'halal', 'gf', 'street', 'know', 'url'],
+    lvl = (x) =>
+      Array.isArray(x) &&
+      [1, 2, 3].includes(x[0]) &&
+      typeof x[1] === 'string' &&
+      x[1].length <= 120;
+  for (const [k, f] of Object.entries(fd.countries)) {
+    if (!gc.countries[k]) err(`food: "${k}" is no country in the guide`);
+    for (const x of Object.keys(f)) if (!KEYS.includes(x)) err(`food ${k}: unknown key ${x}`);
+    if (!f.how?.length || f.how.length > 5) err(`food ${k}: 1-5 how rows`);
+    for (const h of f.how || [])
+      if (!ICONS.includes(h[0]) || typeof h[1] !== 'string' || h[1].length > 80)
+        err(`food ${k}: how [icon, short words]`);
+    for (const x of ['veg', 'halal', 'gf', 'street'])
+      if (!lvl(f[x])) err(`food ${k}: ${x} [1-3, words]`);
+    if (f.know && (typeof f.know !== 'string' || f.know.length > 120))
+      err(`food ${k}: know is one line`);
+    if (!/^https:\/\/en\.wikivoyage\.org\//.test(f.url || ''))
+      err(`food ${k}: url is a Wikivoyage page`);
+  }
 }
 // Money at a glance (data/money.json, src/money.js): a tipping chip for every country.
 {

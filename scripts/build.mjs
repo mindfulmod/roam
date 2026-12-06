@@ -28,7 +28,8 @@ const guide = await readJson('data/guide.json'),
   phrases = await readJson('data/phrases.json'),
   money = await readJson('data/money.json'),
   arrival = await readJson('data/arrival.json'),
-  around = await readJson('data/around.json');
+  around = await readJson('data/around.json'),
+  food = await readJson('data/food.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
@@ -37,6 +38,8 @@ for (const c of cities) {
   if (arrival.cities[c.id]) c.arrive = arrival.cities[c.id];
   // Getting around day to day (data/around.json, src/around.js): paying, apps, last rides.
   if (around.cities[c.id]) c.around = around.cities[c.id];
+  // How eating works in the country (data/food.json, src/food.js): ordering, paying, diets.
+  if (food.countries[c.country]) c.food = food.countries[c.country];
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
@@ -147,6 +150,7 @@ const CITY_DETAIL = [
   'money',
   'arrive',
   'around',
+  'food',
   'stayAreas',
   'climate',
   'tz',
@@ -381,6 +385,7 @@ const css =
   (await read('src/around.css')) +
   '\n' +
   (await read('src/help.css')) +
+  (await read('src/food.css')) +
   '\n' +
   (await read('src/wherestay.css')) +
   '\n' +
