@@ -86,6 +86,12 @@ function wsLeave() {
 // The map draws itself once the card comes near the screen.
 function wsAfterRender() {
   wsLeave();
+  if (wsJump) {
+    wsJump = false;
+    requestAnimationFrame(() =>
+      $('#city-stay')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
+    );
+  }
   const el = $('.ws-map[data-city]');
   if (!el || typeof L === 'undefined') return;
   if (!('IntersectionObserver' in window)) return wsDraw(el);
@@ -194,7 +200,18 @@ function wsFocus(id, i, to) {
       m.scrollIntoView({ block: 'center', behavior: smoothly() });
   }
 }
+// From the trip's Ready to go list: open the city's Practical tab at this card.
+let wsJump = false;
+function wsJumpTo(id) {
+  wsJump = true;
+  closeModal();
+  const target = '#/city/' + id + '?tab=arrival';
+  if (location.hash === target) renderCity(id, 'arrival');
+  else location.hash = target;
+}
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-action="ws-pin"]');
-  if (b) wsFocus(b.dataset.id, Number(b.dataset.i), 'map');
+  const b = e.target.closest('[data-action="ws-pin"], [data-action="ws-jump"]');
+  if (!b) return;
+  if (b.dataset.action === 'ws-jump') wsJumpTo(b.dataset.id);
+  else wsFocus(b.dataset.id, Number(b.dataset.i), 'map');
 });

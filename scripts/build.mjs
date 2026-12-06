@@ -283,6 +283,8 @@ const js = [
   await read('vendor/leaflet/leaflet.js'),
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  // Which cities have a Where to stay card, known before their details load (the trip's list).
+  `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   ...(await Promise.all(FEATURE_FILES.filter((f) => !skyFile || f !== SKY_SRC).map(read))),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),

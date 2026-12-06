@@ -237,3 +237,25 @@
   font-size: 13px;
   color: var(--muted);
 }
+/* The trip's Ready to go row: one line per city, set or not yet. */
+.rd-beds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.rd-beds li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.rd-beds .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.rd-beds span {
+  color: var(--muted);
+}

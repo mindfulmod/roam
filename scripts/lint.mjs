@@ -53,6 +53,7 @@ const [app] = await lint('script', {
   L: 'readonly',
   DATA: 'readonly',
   SKY_FILE: 'readonly',
+  STAY_CITIES: 'readonly',
 }).lintText(joined);
 for (const m of app.messages) out.push(`${where(m.line)}  ${m.message} (${m.ruleId})`);
 // The offline helper runs on its own, as a service worker.

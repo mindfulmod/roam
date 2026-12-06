@@ -81,3 +81,27 @@ test('a city without areas has no card', async () => {
   assert.equal(await page.$('.staycard'), null);
   assert.deepEqual(page.errors, []);
 });
+
+test('Ready to go: places to sleep per trip city, with a jump to Where to stay', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/trip',
+    state: {
+      trip: ['tokyo', 'kyoto'],
+      days: { tokyo: 3, kyoto: 2 },
+      startDate: '2027-07-10',
+      stays: { tokyo: { label: '<b data-injected>x</b>', lat: 35.68, lon: 139.76 } },
+    },
+  });
+  await page.clock.install({ time: new Date('2027-06-25T10:00:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-ready');
+  await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  const row = page.locator('details.rd-row:has(input[data-checklist="rd-stays"])');
+  assert.match(await row.locator('.rd-short').textContent(), /1 of 2 cities set/);
+  await row.locator('summary').click();
+  assert.equal(await page.$('[data-injected]'), null, 'the stay name is shown as text');
+  await row.locator('[data-action="ws-jump"][data-id="kyoto"]').click();
+  await page.waitForSelector('#city-stay');
+  assert.match(page.url(), /#\/city\/kyoto\?tab=arrival/);
+  assert.deepEqual(page.errors, []);
+});

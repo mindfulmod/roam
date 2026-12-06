@@ -12,6 +12,7 @@
 // When each kind of row is worth doing, in days before the first day.
 const RD_DUE = {
   passport: 90,
+  stays: 45,
   health: 42,
   permit: 30,
   book: 30,
@@ -63,6 +64,24 @@ function rdItems() {
     rows = [];
   const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
   add('passport', 'book', 'Passport', 'Valid 6+ months after you fly home');
+  // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
+  const beds = [...new Set(S.trip)].filter((id) => C[id]),
+    booked = beds.filter((id) => S.stays[id]);
+  if (beds.length)
+    add(
+      'stays',
+      'pin',
+      'Places to sleep',
+      booked.length === beds.length
+        ? 'Every city set'
+        : `${booked.length} of ${beds.length} cities set`,
+      `<ul class="rd-beds">${beds
+        .map(
+          (id) =>
+            `<li>${S.stays[id] ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${S.stays[id] ? `<span>${esc(S.stays[id].label)}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
+        )
+        .join('')}</ul>`,
+    );
   const permits = [];
   for (const [n, g] of k)
     for (const r of g.rules || [])
@@ -165,7 +184,10 @@ function rdItems() {
   return rows.map((r) => ({
     ...r,
     due: RD_DUE[r.id],
-    done: S.checklist.includes('rd-' + r.id) || (r.id === 'offline' && offReady()),
+    done:
+      S.checklist.includes('rd-' + r.id) ||
+      (r.id === 'offline' && offReady()) ||
+      (r.id === 'stays' && r.short === 'Every city set'),
   }));
 }
 
