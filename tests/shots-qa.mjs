@@ -54,6 +54,13 @@ const TRIP = {
     },
   },
 };
+// Crowds (#265): 12 July 2027 is a Monday in Ueno, when Tokyo National Museum is shut.
+const CROWD = {
+  trip: ['tokyo'],
+  days: { tokyo: 3 },
+  startDate: '2027-07-11',
+  saved: ['tokyo-sensoji', 'tokyo-museum', 'tokyo-akihabara', 'tokyo-ueno-park'],
+};
 // Spending noted on the trip (Money, PR #219) and the trip kept for no signal (PR #222).
 const SPEND = [
   { t: 1, d: '2027-07-10', a: 4200, cur: 'JPY', k: 'food' },
@@ -282,6 +289,25 @@ const scenes = {
   bangkokin: plain('#/city/bangkok?tab=arrival'),
   marrakechin: plain('#/city/marrakech?tab=arrival'),
   parisin: plain('#/city/paris?tab=arrival'),
+  // Crowds and queues (#265-#268).
+  crtoday: plain('#/trip', { state: CROWD, clock: '2027-07-12T08:30:00' }),
+  crplan: plain('#/trip', {
+    state: CROWD,
+    clock: '2027-07-12T08:30:00',
+    click: '.daycard:nth-of-type(2) summary',
+  }),
+  crshut: plain('#/trip', {
+    state: CROWD,
+    clock: '2027-07-12T08:30:00',
+    click: '.rd-today .rd-stop[data-id="tokyo-museum"]',
+  }),
+  cralt: plain('#/trip', {
+    state: CROWD,
+    clock: '2027-07-12T08:30:00',
+    click: '.rd-today .rd-stop[data-id="tokyo-ueno-park"]',
+  }),
+  crlong: plain('#/city/kyoto', { click: '[data-id="kyoto-kinkakuji"]' }),
+  crmany: plain('#/city/tokyo', { click: '[data-id="tokyo-imperial-palace-east-gardens"]' }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',

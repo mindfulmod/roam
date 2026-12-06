@@ -40,8 +40,8 @@ test('crowds: Today order, shut stop, place sheet tiles and a calmer place', asy
   assert.deepEqual(stops.at(-1), { id: 'tokyo-museum', off: true }, 'shut stop waits at the end');
   const lines = await page.$$eval('.rd-today .cr-line', (p) => p.map((x) => x.textContent));
   assert.equal(lines.length, 2);
-  assert.match(lines[0], /Usually shut today: Tokyo National Museum/);
-  assert.match(lines[1], /Beat the crowds: Ueno Park, before 8 am/);
+  assert.match(lines[0], /Shut today: Tokyo National Museum/);
+  assert.match(lines[1], /Beat the crowds: Ueno Park before\s8\sam/);
 
   // The day plan marks it too.
   const pill = await page.$$eval('.daycard .day-stop', (d) =>
@@ -69,6 +69,14 @@ test('crowds: Today order, shut stop, place sheet tiles and a calmer place', asy
     /Yanaka/.test(document.querySelector('#modal-heading')?.textContent),
   );
   assert.ok(!(await page.$('.modal .g-crowd .meter i.on:nth-child(2)')), 'Yanaka is calm');
+  // Shut most of the week: the open days, Monday first.
+  const words = await page.evaluate(() =>
+    [
+      [1, 2, 3, 4],
+      [1, 2, 3, 5],
+    ].map((shut) => crShutWords({ crowd: { shut } })),
+  );
+  assert.deepEqual(words, ['Fri–Sun', 'Thu, Sat & Sun']);
   assert.deepEqual(errors, []);
   await page.close();
 });

@@ -17,19 +17,18 @@ const crWeekday = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
 function crShutOn(p, date) {
   return !!(date && p?.crowd?.shut?.includes(crWeekday(date)));
 }
-// "Mondays", "Mon & Fri", or the open days when it is shut more than it is open.
+// "Mondays", "Mon & Fri", or, when it is shut more than it is open, the open days in week order
+// from Monday ("Fri–Sun" when they run together).
 function crShutWords(p) {
   const s = p?.crowd?.shut || [];
   if (!s.length) return '';
   if (s.length === 1) return CR_DAY[s[0]] + 'days';
-  if (s.length < 4) return s.map((d) => CR_DAY[d]).join(' & ');
-  return (
-    'Open ' +
-    [0, 1, 2, 3, 4, 5, 6]
-      .filter((d) => !s.includes(d))
-      .map((d) => CR_DAY[d])
-      .join(', ')
-  );
+  if (s.length < 4) return listNames(s.map((d) => CR_DAY[d])).replace(/ and /g, ' & ');
+  const open = [1, 2, 3, 4, 5, 6, 0].filter((d) => !s.includes(d)),
+    run = open.every((d, i) => !i || d === (open[i - 1] + 1) % 7);
+  return open.length > 2 && run
+    ? CR_DAY[open[0]] + '–' + CR_DAY[open.at(-1)]
+    : listNames(open.map((d) => CR_DAY[d])).replace(/ and /g, ' & ');
 }
 // Busy places worth reaching first thing.
 const crEarly = (p) => (p?.crowd?.busy || 0) >= 2 && ['early', 'open'].includes(p.crowd.calm);
@@ -45,7 +44,7 @@ function crTilesHtml(p) {
   const k = p.crowd;
   if (!k) return '';
   const shut = crShutWords(p);
-  return `<div class="g-tile g-crowd"><label>${icon('friends')}Crowds</label><div class="meter cr-meter" role="img" aria-label="${CR_BUSY[k.busy]}">${[1, 2, 3].map((i) => `<i class="${i <= k.busy ? 'on' : ''}"></i>`).join('')}</div><strong>${CR_BUSY[k.busy]}</strong><small>${icon('clock')}Calmest: ${CR_CALM[k.calm].toLowerCase()}${k.wd === false ? '' : ', weekdays'}</small></div>${shut ? `<div class="g-tile g-shut"><label>${icon('calendar')}Closed</label><strong>${shut}</strong><small>Holidays can move it</small></div>` : ''}`;
+  return `<div class="g-tile g-crowd"><label>${icon('friends')}Crowds</label><div class="meter cr-meter" role="img" aria-label="${CR_BUSY[k.busy]}">${[1, 2, 3].map((i) => `<i class="${i <= k.busy ? 'on' : ''}"></i>`).join('')}</div><strong>${CR_BUSY[k.busy]}</strong><small>${icon('clock')}Calmest: ${CR_CALM[k.calm].toLowerCase()}${k.wd === false ? '' : ', weekdays'}</small></div>${shut ? `<div class="g-tile g-shut"><label>${icon('calendar')}${k.shut.length < 4 ? 'Closed' : 'Open'}</label><strong>${shut}</strong><small>Holidays can move it</small></div>` : ''}`;
 }
 // A calmer place nearby with a similar feel, one tap away.
 function crAltHtml(p) {
@@ -67,10 +66,10 @@ function crTodayHtml(items, date) {
     lead = items.find((p) => crEarly(p) && !crShutOn(p, date));
   return (
     (shut.length
-      ? `<p class="rd-line cr-line cr-shut">${icon('calendar')}Usually shut today: ${esc(listNames(shut.map((p) => p.name)))}</p>`
+      ? `<p class="rd-line cr-line cr-shut">${icon('calendar')}Shut today: ${esc(listNames(shut.map((p) => p.name)))}</p>`
       : '') +
     (lead
-      ? `<p class="rd-line cr-line">${icon('clock')}Beat the crowds: ${esc(lead.name)}, ${CR_CALM[lead.crowd.calm].toLowerCase()}</p>`
+      ? `<p class="rd-line cr-line">${icon('clock')}Beat the crowds: ${esc(lead.name)} ${CR_CALM[lead.crowd.calm].toLowerCase().replace(/ /g, '\u00a0')}</p>`
       : '')
   );
 }
