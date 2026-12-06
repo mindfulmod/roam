@@ -1076,6 +1076,1835 @@
       ],
       "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport. Trams run across town for a flat fare.",
       "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "amsterdam": {
+      "hubs": [
+        {
+          "name": "Schiphol Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Amsterdam Centraal",
+              "min": [14, 20],
+              "cost": [5.5, 6.5],
+              "line": "NS train",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Leidseplein, Museumplein",
+              "min": [25, 35],
+              "cost": [6.5, 7],
+              "line": "Bus 397"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [45, 60]
+            }
+          ],
+          "url": "https://www.schiphol.nl/en/",
+          "code": "AMS"
+        }
+      ],
+      "card": "Tap your contactless bank card or phone at the gates; no ticket needed. Tap the same card in and out.",
+      "watch": "Take taxis only from the official rank outside; avoid drivers who approach you."
+    },
+    "athens": {
+      "hubs": [
+        {
+          "name": "Athens Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Syntagma",
+              "min": [40, 45],
+              "cost": [9, 9],
+              "line": "Metro line 3",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Syntagma",
+              "min": [60, 75],
+              "cost": [5.5, 5.5],
+              "line": "Bus X95"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Athens",
+              "min": [35, 50],
+              "cost": [50, 65],
+              "note": "Fixed fare: €65 midnight to 5 am"
+            }
+          ],
+          "url": "https://www.aia.gr/en/",
+          "code": "ATH"
+        }
+      ],
+      "card": "Tap your bank card at the metro gates."
+    },
+    "bangkok": {
+      "hubs": [
+        {
+          "name": "Suvarnabhumi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Phaya Thai",
+              "min": [26, 30],
+              "cost": [45, 45],
+              "line": "Airport Rail Link",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Sukhumvit, Silom",
+              "min": [30, 60],
+              "cost": [400, 575],
+              "note": "All in: meter, 50 baht airport fee, tolls"
+            }
+          ],
+          "url": "https://suvarnabhumi.airportthai.co.th/",
+          "code": "BKK"
+        },
+        {
+          "name": "Don Mueang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Krung Thep Aphiwat",
+              "min": [20, 25],
+              "cost": [33, 33],
+              "line": "SRT Red Line",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Mo Chit, Victory Monument",
+              "min": [30, 60],
+              "cost": [30, 50],
+              "line": "Airport bus A1, A2"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Bangkok",
+              "min": [30, 60],
+              "cost": [250, 500]
+            }
+          ],
+          "url": "https://donmueang.airportthai.co.th/",
+          "code": "DMK"
+        }
+      ],
+      "card": "Rabbit card for the BTS Skytrain; tap your bank card on the MRT.",
+      "watch": "Use the public taxi queue (ticket from the kiosk) and ask for the meter; skip touts in the arrivals hall."
+    },
+    "barcelona": {
+      "hubs": [
+        {
+          "name": "El Prat Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Plaça de Catalunya",
+              "min": [30, 35],
+              "cost": [7.75, 7.75],
+              "line": "Aerobús",
+              "easy": true
+            },
+            {
+              "by": "metro",
+              "to": "City centre",
+              "min": [45, 60],
+              "cost": [5.9, 5.9],
+              "line": "Metro L9 Sud"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [26, 40]
+            }
+          ],
+          "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html",
+          "code": "BCN"
+        }
+      ],
+      "card": "Buy a T-casual (10 rides) or Hola Barcelona pass; airport metro needs its own ticket.",
+      "watch": "Pickpockets work the airport bus and metro line L3: keep bags in front."
+    },
+    "beijing": {
+      "hubs": [
+        {
+          "name": "Capital Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Dongzhimen",
+              "min": [20, 30],
+              "cost": [25, 25],
+              "line": "Airport Express",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Beijing",
+              "min": [40, 70],
+              "cost": [100, 150]
+            }
+          ],
+          "url": "https://en.bcia.com.cn/",
+          "code": "PEK"
+        },
+        {
+          "name": "Daxing Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Caoqiao, then the subway",
+              "min": [20, 25],
+              "cost": [35, 50],
+              "line": "Daxing Airport Express",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Beijing",
+              "min": [60, 90],
+              "cost": [200, 300]
+            }
+          ],
+          "url": "https://www.bdia.com.cn/en/",
+          "code": "PKX"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "berlin": {
+      "hubs": [
+        {
+          "name": "Brandenburg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Hauptbahnhof, Alexanderplatz",
+              "min": [30, 40],
+              "cost": [5, 5],
+              "line": "FEX or RE train",
+              "easy": true,
+              "note": "ABC zone ticket"
+            },
+            {
+              "by": "train",
+              "to": "Ostkreuz, Friedrichstraße",
+              "min": [40, 50],
+              "cost": [5, 5],
+              "line": "S-Bahn S9"
+            },
+            {
+              "by": "taxi",
+              "to": "Mitte",
+              "min": [40, 60],
+              "cost": [60, 75]
+            }
+          ],
+          "url": "https://ber.berlin-airport.de/en.html",
+          "code": "BER"
+        }
+      ],
+      "card": "Buy an ABC ticket in the BVG app or machines and stamp paper tickets."
+    },
+    "budapest": {
+      "hubs": [
+        {
+          "name": "Ferenc Liszt Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Deák Ferenc tér",
+              "min": [35, 45],
+              "cost": [2500, 2500],
+              "line": "Bus 100E",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [11000, 14000],
+              "line": "Főtaxi"
+            }
+          ],
+          "url": "https://bkk.hu/en/travel-information/airport-express/",
+          "code": "BUD"
+        }
+      ],
+      "card": "Buy tickets in the BudapestGO app, or tap your bank card on 100E.",
+      "watch": "At the airport take only the official Főtaxi from the rank."
+    },
+    "busan": {
+      "hubs": [
+        {
+          "name": "Gimhae Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Sasang, then the subway",
+              "min": [40, 60],
+              "cost": [2500, 2800],
+              "line": "Light rail + subway",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Haeundae, Seomyeon",
+              "min": [60, 80],
+              "cost": [6000, 7000],
+              "line": "Limousine bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Haeundae",
+              "min": [40, 60],
+              "cost": [30000, 45000]
+            }
+          ],
+          "url": "https://www.airport.co.kr/gimhaeeng/",
+          "code": "PUS"
+        },
+        {
+          "name": "Busan Station (KTX from Seoul)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Nampo, Seomyeon, Haeundae",
+              "min": [5, 45],
+              "cost": [1550, 1800],
+              "line": "Subway line 1",
+              "easy": true
+            }
+          ],
+          "url": "https://www.letskorail.com/"
+        }
+      ],
+      "card": "T-money or a Climate Card: one tap card for subway, buses and taxis. Buy and top up at convenience stores."
+    },
+    "cancun": {
+      "hubs": [
+        {
+          "name": "Cancún Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown, Playa del Carmen",
+              "min": [25, 75],
+              "cost": [120, 250],
+              "line": "ADO bus",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Hotel Zone (Plaza Fiesta)",
+              "line": "ADO hotel zone bus",
+              "min": [40, 45],
+              "cost": [140, 140],
+              "note": "Every 2 hours, 10:25 am to 6:25 pm"
+            },
+            {
+              "by": "bus",
+              "to": "Hotel Zone (Plaza Fiesta)",
+              "line": "ADO hotel zone bus",
+              "min": [40, 45],
+              "cost": [140, 140],
+              "note": "Every 2 hours, 10:25 am to 6:25 pm"
+            },
+            {
+              "by": "bus",
+              "to": "Hotel Zone (Plaza Fiesta)",
+              "line": "ADO hotel zone bus",
+              "min": [40, 45],
+              "cost": [140, 140],
+              "note": "Every 2 hours, 10:25 am to 6:25 pm"
+            },
+            {
+              "by": "bus",
+              "to": "Hotel Zone (Plaza Fiesta)",
+              "line": "ADO hotel zone bus",
+              "min": [40, 45],
+              "cost": [140, 140],
+              "note": "Every 2 hours, 10:25 am to 6:25 pm"
+            },
+            {
+              "by": "car",
+              "to": "Hotel Zone",
+              "min": [20, 30],
+              "cost": [700, 1300],
+              "line": "Pre-booked transfer"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Canc%C3%BAn#Get_in",
+          "code": "CUN"
+        }
+      ],
+      "watch": "Walk past the 'transfer' sellers inside the terminal; book a shuttle ahead or use the ADO counter outside."
+    },
+    "chiang-mai": {
+      "hubs": [
+        {
+          "name": "Chiang Mai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old City",
+              "min": [10, 20],
+              "cost": [150, 200],
+              "line": "Airport taxi counter",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Old City",
+              "min": [15, 20],
+              "cost": [120, 200],
+              "line": "Grab or Bolt"
+            }
+          ],
+          "url": "https://chiangmai.airportthai.co.th/",
+          "code": "CNX"
+        }
+      ],
+      "watch": "Red songthaew trucks are shared taxis: agree the price before getting in."
+    },
+    "copenhagen": {
+      "hubs": [
+        {
+          "name": "Copenhagen Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Kongens Nytorv, Nørreport",
+              "min": [13, 17],
+              "cost": [30, 30],
+              "line": "Metro M2",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Central Station",
+              "min": [13, 15],
+              "cost": [30, 30],
+              "line": "DSB train"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [300, 400]
+            }
+          ],
+          "url": "https://www.cph.dk/en",
+          "code": "CPH"
+        }
+      ],
+      "card": "Buy tickets in the DOT app or the machines in arrivals; one ticket covers metro, train and bus."
+    },
+    "cusco": {
+      "hubs": [
+        {
+          "name": "Velasco Astete Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Plaza de Armas",
+              "min": [15, 30],
+              "cost": [30, 50],
+              "line": "Official airport taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cusco#Get_in",
+          "code": "CUZ"
+        }
+      ],
+      "watch": "Cusco is at 3,400 m: take the first day slow, and let the hotel book your taxi."
+    },
+    "da-nang": {
+      "hubs": [
+        {
+          "name": "Da Nang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "City centre, My Khe beach",
+              "min": [10, 20],
+              "cost": [60000, 150000],
+              "line": "Grab or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Da_Nang#Get_in",
+          "code": "DAD"
+        }
+      ],
+      "watch": "Use Grab, Xanh SM, or Mai Linh / Vinasun taxis with a meter; ignore people offering rides in arrivals."
+    },
+    "delhi": {
+      "hubs": [
+        {
+          "name": "Indira Gandhi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "New Delhi station",
+              "min": [20, 25],
+              "cost": [60, 100],
+              "line": "Airport Express metro",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Connaught Place",
+              "min": [30, 60],
+              "cost": [350, 700],
+              "line": "Prepaid taxi or Uber"
+            }
+          ],
+          "url": "https://www.newdelhiairport.in/",
+          "code": "DEL"
+        }
+      ],
+      "card": "Buy metro tokens or a smart card; many gates also take a tap of your phone.",
+      "watch": "Book the prepaid taxi at the counter inside or use Uber/Ola; ignore 'your hotel is closed' stories."
+    },
+    "dubai": {
+      "hubs": [
+        {
+          "name": "Dubai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Downtown, Marina",
+              "min": [20, 60],
+              "cost": [5, 8.5],
+              "line": "Metro red line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [20, 30],
+              "cost": [60, 90],
+              "note": "Starts at 25 dirham from the airport"
+            }
+          ],
+          "url": "https://www.dubaiairports.ae/",
+          "code": "DXB"
+        }
+      ],
+      "card": "Nol card: buy at metro machines; it works on metro, tram and buses."
+    },
+    "dublin": {
+      "hubs": [
+        {
+          "name": "Dublin Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "O'Connell Street",
+              "min": [25, 40],
+              "cost": [8, 10],
+              "line": "Airport express buses",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [40, 60],
+              "cost": [2, 3],
+              "line": "Dublin Bus 16, 41"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [30, 40]
+            }
+          ],
+          "url": "https://www.dublinairport.com/",
+          "code": "DUB"
+        }
+      ],
+      "card": "Leap card: cheaper fares on buses, trams and trains. Sold at the airport shops."
+    },
+    "edinburgh": {
+      "hubs": [
+        {
+          "name": "Edinburgh Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Princes Street",
+              "min": [30, 35],
+              "cost": [7.5, 7.5],
+              "line": "Tram",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Waverley",
+              "min": [25, 30],
+              "cost": [6, 6],
+              "line": "Airlink 100"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.edinburghairport.com/",
+          "code": "EDI"
+        }
+      ],
+      "card": "Tap your contactless bank card or phone at the gates; no ticket needed."
+    },
+    "florence": {
+      "hubs": [
+        {
+          "name": "Florence Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Santa Maria Novella",
+              "min": [17, 22],
+              "cost": [2, 2],
+              "line": "Tram T2",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Historic centre",
+              "min": [15, 25],
+              "cost": [25, 33]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Florence#Get_in",
+          "code": "FLR"
+        },
+        {
+          "name": "Pisa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Firenze Santa Maria Novella",
+              "min": [60, 90],
+              "cost": [14, 16],
+              "line": "PisaMover + train",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pisa#Get_in",
+          "code": "PSA"
+        },
+        {
+          "name": "Santa Maria Novella station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Duomo",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://www.trenitalia.com/en.html"
+        }
+      ],
+      "card": "Cars can't enter the centre (ZTL); walk or take a taxi to the door."
+    },
+    "hanoi": {
+      "hubs": [
+        {
+          "name": "Noi Bai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old Quarter",
+              "min": [50, 70],
+              "cost": [45000, 50000],
+              "line": "Bus 86",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Old Quarter",
+              "min": [30, 45],
+              "cost": [250000, 400000],
+              "line": "Grab or taxi"
+            }
+          ],
+          "url": "https://noibaiairport.vn/en/",
+          "code": "HAN"
+        }
+      ],
+      "watch": "Use Grab, Xanh SM, or Mai Linh / Vinasun taxis with a meter; ignore people offering rides in arrivals."
+    },
+    "ho-chi-minh-city": {
+      "hubs": [
+        {
+          "name": "Tan Son Nhat Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ben Thanh, District 1",
+              "min": [45, 60],
+              "cost": [15000, 20000],
+              "line": "Bus 109"
+            },
+            {
+              "by": "car",
+              "to": "District 1",
+              "min": [25, 45],
+              "cost": [150000, 280000],
+              "line": "Grab or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://www.vietnamairport.vn/tansonnhatairport/",
+          "code": "SGN"
+        }
+      ],
+      "watch": "Use Grab, Xanh SM, or Mai Linh / Vinasun taxis with a meter; ignore people offering rides in arrivals."
+    },
+    "hoi-an": {
+      "hubs": [
+        {
+          "name": "Da Nang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hoi An old town",
+              "min": [45, 60],
+              "cost": [250000, 400000],
+              "line": "Grab or hotel car",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Hoi An bus station",
+              "min": [60, 90],
+              "cost": [30000, 30000],
+              "line": "Public bus 1"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Da_Nang#Get_in",
+          "code": "DAD"
+        }
+      ],
+      "watch": "Cars can't enter the old town; your stay may send a bike or golf cart for bags."
+    },
+    "hong-kong": {
+      "hubs": [
+        {
+          "name": "Hong Kong Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kowloon, Central",
+              "min": [21, 24],
+              "cost": [105, 120],
+              "line": "Airport Express",
+              "easy": true,
+              "note": "Free shuttle buses to big hotels"
+            },
+            {
+              "by": "bus",
+              "to": "Tsim Sha Tsui, Mong Kok",
+              "min": [50, 75],
+              "cost": [34, 40],
+              "line": "Bus A21"
+            },
+            {
+              "by": "taxi",
+              "to": "Central",
+              "min": [30, 45],
+              "cost": [300, 400]
+            }
+          ],
+          "url": "https://www.hongkongairport.com/en/",
+          "code": "HKG"
+        }
+      ],
+      "card": "Octopus card, or tap your bank card or phone on the MTR and most buses.",
+      "watch": "Red taxis serve Kowloon and Hong Kong Island; green ones only the New Territories."
+    },
+    "kathmandu": {
+      "hubs": [
+        {
+          "name": "Tribhuvan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Thamel",
+              "min": [20, 40],
+              "cost": [700, 1200],
+              "line": "Prepaid taxi counter",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Thamel",
+              "min": [20, 40],
+              "cost": [300, 500],
+              "line": "Pathao or inDrive"
+            }
+          ],
+          "url": "https://www.tiairport.com.np/",
+          "code": "KTM"
+        }
+      ],
+      "watch": "Use the prepaid taxi counter inside arrivals; politely refuse porters who grab bags."
+    },
+    "kuala-lumpur": {
+      "hubs": [
+        {
+          "name": "KLIA (both terminals)",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "KL Sentral",
+              "min": [28, 33],
+              "cost": [55, 55],
+              "line": "KLIA Ekspres",
+              "easy": true,
+              "note": "RM65 from 1 Jan 2027"
+            },
+            {
+              "by": "bus",
+              "to": "KL Sentral",
+              "min": [60, 75],
+              "cost": [13, 15],
+              "line": "Airport coach"
+            },
+            {
+              "by": "car",
+              "to": "Bukit Bintang, KLCC",
+              "min": [50, 75],
+              "cost": [80, 130],
+              "line": "Grab"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur#Get_in",
+          "code": "KUL"
+        }
+      ],
+      "card": "Touch 'n Go card, or tap your bank card on most trains."
+    },
+    "lima": {
+      "hubs": [
+        {
+          "name": "Jorge Chávez Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Miraflores",
+              "min": [50, 70],
+              "cost": [15, 25],
+              "line": "Airport Express Lima",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Miraflores, Barranco",
+              "min": [40, 70],
+              "cost": [60, 95],
+              "line": "Official airport taxi",
+              "note": "Desks inside arrivals: Taxi Green, Taxi 365, CMV"
+            }
+          ],
+          "url": "https://www.lima-airport.com/en/pasajeros/transporte/buses",
+          "code": "LIM"
+        }
+      ],
+      "watch": "Use only taxis booked at the official desk inside arrivals, or a ride app; never street taxis outside the airport."
+    },
+    "lisbon": {
+      "hubs": [
+        {
+          "name": "Lisbon Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Baixa-Chiado, Alameda",
+              "min": [25, 35],
+              "cost": [1.9, 1.9],
+              "line": "Metro red line",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Baixa",
+              "min": [15, 30],
+              "cost": [12, 20],
+              "line": "Uber or Bolt"
+            },
+            {
+              "by": "taxi",
+              "to": "Baixa",
+              "min": [15, 30],
+              "cost": [15, 25]
+            }
+          ],
+          "url": "https://www.lisbonairport.pt/en/lis/home",
+          "code": "LIS"
+        }
+      ],
+      "card": "Load a Navegante card (from €0.50) with rides or money (zapping).",
+      "watch": "Some airport taxis overcharge tourists; ride apps or the Taxi Voucher desk are safer."
+    },
+    "london": {
+      "hubs": [
+        {
+          "name": "Heathrow Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Paddington, central London",
+              "min": [28, 40],
+              "cost": [13.9, 13.9],
+              "line": "Elizabeth line",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Paddington",
+              "min": [15, 15],
+              "cost": [10, 25],
+              "line": "Heathrow Express",
+              "note": "£10 booked ahead"
+            },
+            {
+              "by": "metro",
+              "to": "Piccadilly, Leicester Square",
+              "min": [50, 60],
+              "cost": [5.8, 5.8],
+              "line": "Piccadilly line"
+            },
+            {
+              "by": "taxi",
+              "to": "Central London",
+              "min": [45, 75],
+              "cost": [60, 100],
+              "line": "Black cab"
+            }
+          ],
+          "url": "https://www.heathrow.com/",
+          "code": "LHR"
+        },
+        {
+          "name": "Gatwick Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "London Bridge, Blackfriars",
+              "min": [30, 45],
+              "cost": [12, 20],
+              "line": "Thameslink",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Victoria",
+              "min": [30, 30],
+              "cost": [20, 23],
+              "line": "Gatwick Express"
+            }
+          ],
+          "url": "https://www.gatwickairport.com/",
+          "code": "LGW"
+        },
+        {
+          "name": "Stansted Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Liverpool Street",
+              "min": [47, 50],
+              "cost": [20, 25],
+              "line": "Stansted Express",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Central London",
+              "min": [75, 105],
+              "cost": [10, 17],
+              "line": "Coach"
+            }
+          ],
+          "url": "https://www.stanstedairport.com/",
+          "code": "STN"
+        }
+      ],
+      "card": "Tap your contactless bank card or phone at the gates; no ticket needed. Daily fares are capped."
+    },
+    "madrid": {
+      "hubs": [
+        {
+          "name": "Barajas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Atocha, Chamartín",
+              "min": [25, 30],
+              "cost": [2.6, 2.6],
+              "line": "Cercanías C1",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Atocha, Cibeles",
+              "min": [30, 50],
+              "cost": [5, 5],
+              "line": "Airport Express bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Inside the M-30",
+              "min": [25, 40],
+              "cost": [33, 33],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas.html",
+          "code": "MAD"
+        }
+      ],
+      "card": "Load rides on a Multi card; the airport metro adds a €3 supplement."
+    },
+    "marrakech": {
+      "hubs": [
+        {
+          "name": "Menara Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Jemaa el-Fnaa",
+              "min": [25, 40],
+              "cost": [30, 30],
+              "line": "Airport bus 19",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Medina gate",
+              "min": [15, 30],
+              "cost": [150, 250]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Marrakech#Get_in",
+          "code": "RAK"
+        }
+      ],
+      "watch": "Agree the taxi fare first. Cars can't enter the medina; ask your riad to meet you at the gate."
+    },
+    "mexico-city": {
+      "hubs": [
+        {
+          "name": "Benito Juárez Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Historic centre",
+              "min": [30, 45],
+              "cost": [30, 40],
+              "line": "Metrobús line 4",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Roma, Condesa",
+              "min": [25, 50],
+              "cost": [200, 350],
+              "line": "Uber or DiDi"
+            },
+            {
+              "by": "taxi",
+              "to": "Roma, Condesa",
+              "min": [25, 50],
+              "cost": [300, 450],
+              "line": "Authorised taxi"
+            }
+          ],
+          "url": "https://www.aicm.com.mx/",
+          "code": "MEX"
+        }
+      ],
+      "card": "Buy a Movilidad Integrada card at a metro or Metrobús machine.",
+      "watch": "Buy a ticket for an authorised airport taxi at the booth inside, or use Uber or DiDi; never take street offers."
+    },
+    "naples": {
+      "hubs": [
+        {
+          "name": "Capodichino Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Central station, port",
+              "min": [15, 35],
+              "cost": [5, 5],
+              "line": "Alibus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre, port",
+              "min": [15, 30],
+              "cost": [21, 29],
+              "note": "Ask for the fixed fare"
+            }
+          ],
+          "url": "https://www.aeroportodinapoli.it/en/",
+          "code": "NAP"
+        }
+      ],
+      "watch": "Ask for the 'tariffa predeterminata' (fixed fare) before setting off."
+    },
+    "new-york": {
+      "hubs": [
+        {
+          "name": "JFK Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Jamaica, then subway or LIRR",
+              "min": [50, 75],
+              "cost": [12, 16],
+              "line": "AirTrain + subway",
+              "easy": true,
+              "note": "AirTrain $8.75, then subway or LIRR"
+            },
+            {
+              "by": "taxi",
+              "to": "Manhattan",
+              "min": [45, 75],
+              "cost": [85, 120],
+              "note": "$70 flat, plus fees, tolls and tip"
+            }
+          ],
+          "url": "https://www.jfkairport.com/",
+          "code": "JFK"
+        },
+        {
+          "name": "Newark Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Penn Station",
+              "min": [30, 45],
+              "cost": [16.8, 16.8],
+              "line": "AirTrain + NJ Transit",
+              "easy": true
+            }
+          ],
+          "url": "https://www.newarkairport.com/",
+          "code": "EWR"
+        },
+        {
+          "name": "LaGuardia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Jackson Heights, then subway",
+              "min": [35, 50],
+              "cost": [3, 3],
+              "line": "Q70 LaGuardia Link",
+              "easy": true,
+              "note": "Free bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Midtown",
+              "min": [25, 45],
+              "cost": [45, 70]
+            }
+          ],
+          "url": "https://www.laguardiaairport.com/",
+          "code": "LGA"
+        }
+      ],
+      "card": "OMNY: tap your bank card or phone on subway and buses. Weekly fares cap.",
+      "watch": "Take yellow cabs only from the marked taxi line; ignore drivers soliciting inside."
+    },
+    "paris": {
+      "hubs": [
+        {
+          "name": "Charles de Gaulle Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Gare du Nord, Châtelet",
+              "min": [35, 50],
+              "cost": [14, 14],
+              "line": "RER B",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Paris",
+              "min": [40, 70],
+              "cost": [56, 65],
+              "note": "Fixed fare: right or left bank"
+            }
+          ],
+          "url": "https://parisjetaime.com/eng/article/from-paris-charles-de-gaulle-airport-a078",
+          "code": "CDG"
+        },
+        {
+          "name": "Orly Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Châtelet",
+              "min": [20, 30],
+              "cost": [14, 14],
+              "line": "Metro line 14",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Paris",
+              "min": [25, 40],
+              "cost": [36, 45],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://parisjetaime.com/eng/article/from-paris-orly-airport-a539",
+          "code": "ORY"
+        }
+      ],
+      "card": "Buy tickets in the Bonjour RATP app, or load a Navigo Easy card.",
+      "watch": "Take taxis only from the marked rank; turn down drivers who approach you inside."
+    },
+    "phuket": {
+      "hubs": [
+        {
+          "name": "Phuket Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Phuket Town, Patong",
+              "min": [60, 90],
+              "cost": [100, 100],
+              "line": "Airport bus or Smart Bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Patong",
+              "min": [50, 70],
+              "cost": [650, 800],
+              "line": "Airport taxi counter",
+              "easy": true
+            }
+          ],
+          "url": "https://phuket.airportthai.co.th/",
+          "code": "HKT"
+        }
+      ],
+      "watch": "Fares on the island are high and rarely metered; agree the price, or book Grab or Bolt."
+    },
+    "porto": {
+      "hubs": [
+        {
+          "name": "Porto Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Trindade, Aliados",
+              "min": [30, 35],
+              "cost": [2.3, 2.9],
+              "line": "Metro line E",
+              "easy": true,
+              "note": "Includes the €0.60 Andante card"
+            },
+            {
+              "by": "car",
+              "to": "Ribeira",
+              "min": [20, 30],
+              "cost": [15, 25],
+              "line": "Uber or Bolt"
+            }
+          ],
+          "url": "https://www.portoairport.pt/en/opo/home",
+          "code": "OPO"
+        }
+      ],
+      "card": "Andante card: buy at the airport machines, tap in on every ride."
+    },
+    "prague": {
+      "hubs": [
+        {
+          "name": "Václav Havel Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Prague main station",
+              "min": [35, 45],
+              "cost": [100, 100],
+              "line": "Airport Express (AE)",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Nádraží Veleslavín, then metro A",
+              "min": [30, 40],
+              "cost": [46, 46],
+              "line": "Bus 119 + metro"
+            },
+            {
+              "by": "car",
+              "to": "Old Town",
+              "min": [25, 35],
+              "cost": [500, 700],
+              "line": "Uber, Bolt or Fix Taxi"
+            }
+          ],
+          "url": "https://www.prg.aero/en",
+          "code": "PRG"
+        }
+      ],
+      "card": "Buy tickets in the PID Lítačka app, or tap your bank card at the machines.",
+      "watch": "Use the airport's partner taxis or ride apps; street taxis in the centre often overcharge."
+    },
+    "reykjavik": {
+      "hubs": [
+        {
+          "name": "Keflavík Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "BSÍ bus terminal",
+              "min": [45, 50],
+              "cost": [4000, 4500],
+              "line": "Flybus",
+              "easy": true,
+              "note": "Hotel drop-off costs more"
+            },
+            {
+              "by": "bus",
+              "to": "Reykjavík",
+              "min": [70, 80],
+              "cost": [2280, 2280],
+              "line": "Public bus 55"
+            },
+            {
+              "by": "taxi",
+              "to": "Reykjavík",
+              "min": [40, 60],
+              "cost": [20000, 25000]
+            }
+          ],
+          "url": "https://www.isavia.is/en/keflavik-airport",
+          "code": "KEF"
+        }
+      ],
+      "card": "Cards are taken almost everywhere; buses use the Klappið app."
+    },
+    "rome": {
+      "hubs": [
+        {
+          "name": "Fiumicino Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Termini",
+              "min": [32, 32],
+              "cost": [14, 14],
+              "line": "Leonardo Express",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Trastevere, Tiburtina",
+              "min": [30, 50],
+              "cost": [8, 8],
+              "line": "FL1 regional"
+            },
+            {
+              "by": "bus",
+              "to": "Termini",
+              "min": [50, 70],
+              "cost": [4, 7],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Inside the old walls",
+              "min": [40, 60],
+              "cost": [55, 55],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.adr.it/web/aeroporti-di-roma-en/",
+          "code": "FCO"
+        },
+        {
+          "name": "Ciampino Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Termini",
+              "min": [40, 50],
+              "cost": [6.5, 7],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Inside the old walls",
+              "min": [30, 40],
+              "cost": [40, 40],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.adr.it/web/aeroporti-di-roma-en/",
+          "code": "CIA"
+        }
+      ],
+      "card": "Tap your bank card or phone at metro gates and on buses.",
+      "watch": "Licensed taxis are white with a city sign; fixed airport fares apply, so ask before you go. Ignore 'taxi?' offers inside the hall."
+    },
+    "san-francisco": {
+      "hubs": [
+        {
+          "name": "San Francisco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Downtown (Powell, Montgomery)",
+              "min": [30, 35],
+              "cost": [11, 11],
+              "line": "BART",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Union Square",
+              "min": [25, 40],
+              "cost": [40, 60],
+              "line": "Uber, Lyft or taxi"
+            }
+          ],
+          "url": "https://www.flysfo.com/",
+          "code": "SFO"
+        }
+      ],
+      "card": "Clipper: tap your bank card or phone on BART and Muni."
+    },
+    "seoul": {
+      "hubs": [
+        {
+          "name": "Incheon Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Seoul Station",
+              "min": [43, 51],
+              "cost": [13000, 13000],
+              "line": "AREX Express",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Seoul Station, Hongdae",
+              "min": [55, 66],
+              "cost": [4450, 5350],
+              "line": "AREX all-stop"
+            },
+            {
+              "by": "bus",
+              "to": "Myeongdong, Gangnam hotels",
+              "min": [60, 100],
+              "cost": [16000, 18000],
+              "line": "Airport limousine"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Seoul",
+              "min": [50, 80],
+              "cost": [60000, 100000],
+              "note": "Tolls on top"
+            }
+          ],
+          "url": "https://www.airport.kr/ap_en/",
+          "code": "ICN"
+        },
+        {
+          "name": "Gimpo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Central Seoul",
+              "min": [25, 40],
+              "cost": [1500, 1800],
+              "line": "Subway lines 5, 9 or AREX",
+              "easy": true
+            }
+          ],
+          "url": "https://www.airport.co.kr/gimpoeng/",
+          "code": "GMP"
+        }
+      ],
+      "card": "T-money or a Climate Card: one tap card for subway, buses and taxis. Buy and top up at convenience stores.",
+      "watch": "Use the official taxi rank. Orange 'International Taxi' cars speak English and quote fixed fares."
+    },
+    "shanghai": {
+      "hubs": [
+        {
+          "name": "Pudong Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Longyang Road, then the metro",
+              "min": [8, 8],
+              "cost": [40, 50],
+              "line": "Maglev",
+              "easy": true
+            },
+            {
+              "by": "metro",
+              "to": "People's Square",
+              "min": [60, 75],
+              "cost": [7, 8],
+              "line": "Metro line 2"
+            },
+            {
+              "by": "taxi",
+              "to": "The Bund",
+              "min": [50, 70],
+              "cost": [160, 220]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Shanghai#Get_in",
+          "code": "PVG"
+        },
+        {
+          "name": "Hongqiao Airport and rail station",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "People's Square",
+              "min": [30, 40],
+              "cost": [5, 6],
+              "line": "Metro line 2 or 10",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "The Bund",
+              "min": [30, 50],
+              "cost": [100, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Shanghai#Get_in",
+          "code": "SHA"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "singapore": {
+      "hubs": [
+        {
+          "name": "Changi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "City Hall, Orchard",
+              "min": [35, 50],
+              "cost": [2, 3],
+              "line": "MRT",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [25, 45],
+              "note": "Plus S$6–8 airport surcharge; more late at night"
+            }
+          ],
+          "url": "https://www.changiairport.com/",
+          "code": "SIN"
+        }
+      ],
+      "card": "Tap your contactless bank card or phone at the gates; no ticket needed."
+    },
+    "sydney": {
+      "hubs": [
+        {
+          "name": "Sydney Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Central, Circular Quay",
+              "min": [13, 25],
+              "cost": [22, 24],
+              "line": "Airport Link train",
+              "easy": true,
+              "note": "Includes the $18.61 station access fee"
+            },
+            {
+              "by": "bus",
+              "to": "Bondi Junction",
+              "min": [45, 60],
+              "cost": [4, 5],
+              "line": "Bus 420 + train"
+            },
+            {
+              "by": "taxi",
+              "to": "CBD",
+              "min": [20, 35],
+              "cost": [50, 70]
+            }
+          ],
+          "url": "https://www.sydneyairport.com.au/",
+          "code": "SYD"
+        }
+      ],
+      "card": "Tap your bank card or phone, or use an Opal card. Daily and weekly caps apply."
+    },
+    "taipei": {
+      "hubs": [
+        {
+          "name": "Taoyuan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Taipei Main Station",
+              "min": [35, 40],
+              "cost": [160, 160],
+              "line": "Airport MRT express",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Taipei Main Station",
+              "min": [55, 75],
+              "cost": [100, 135],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Taipei",
+              "min": [40, 60],
+              "cost": [1100, 1300]
+            }
+          ],
+          "url": "https://www.taoyuan-airport.com/english/",
+          "code": "TPE"
+        },
+        {
+          "name": "Songshan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Central Taipei",
+              "min": [10, 25],
+              "cost": [20, 35],
+              "line": "MRT Brown line",
+              "easy": true
+            }
+          ],
+          "url": "https://www.tsa.gov.tw/tsaEN/",
+          "code": "TSA"
+        }
+      ],
+      "card": "EasyCard: one tap card for MRT, buses and shops. Buy it at the airport MRT counter or any convenience store."
+    },
+    "vancouver": {
+      "hubs": [
+        {
+          "name": "Vancouver Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Waterfront, downtown",
+              "min": [25, 30],
+              "cost": [10, 11],
+              "line": "Canada Line",
+              "easy": true,
+              "note": "Includes the $6.50 airport add fare"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [25, 35],
+              "cost": [40, 50]
+            }
+          ],
+          "url": "https://www.yvr.ca/en",
+          "code": "YVR"
+        }
+      ],
+      "card": "Tap your bank card or phone, or use a Compass card."
+    },
+    "venice": {
+      "hubs": [
+        {
+          "name": "Marco Polo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Piazzale Roma",
+              "min": [20, 30],
+              "cost": [10, 12],
+              "line": "ATVO or ACTV bus",
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "San Marco, Rialto",
+              "min": [40, 70],
+              "cost": [15, 18],
+              "line": "Alilaguna water bus"
+            },
+            {
+              "by": "ferry",
+              "to": "Your hotel's door",
+              "min": [25, 35],
+              "cost": [120, 150],
+              "line": "Water taxi"
+            }
+          ],
+          "url": "https://www.veniceairport.it/en/",
+          "code": "VCE"
+        },
+        {
+          "name": "Santa Lucia station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Rialto, San Marco",
+              "min": [25, 45],
+              "cost": [9.5, 9.5],
+              "line": "Vaporetto 1 or 2",
+              "easy": true
+            }
+          ],
+          "url": "https://actv.avmspa.it/en"
+        }
+      ],
+      "card": "Buy a 1–7 day ACTV pass: one vaporetto ride is €9.50.",
+      "watch": "Day visitors may owe the access fee on busy days; staying overnight is exempt but needs a code."
+    },
+    "vienna": {
+      "hubs": [
+        {
+          "name": "Vienna Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Wien Hauptbahnhof",
+              "line": "ÖBB Railjet or REX7",
+              "min": [15, 20],
+              "cost": [5.5, 5.5],
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "St. Marx, then tram 18 or 71",
+              "line": "S7",
+              "min": [18, 30],
+              "cost": [5.5, 5.5],
+              "note": "Ends at St. Marx until Oct 2027"
+            },
+            {
+              "by": "bus",
+              "to": "Wien Mitte",
+              "line": "CAT replacement bus",
+              "min": [25, 35],
+              "cost": [14, 15],
+              "note": "Replaces the CAT train until Oct 2027"
+            },
+            {
+              "by": "taxi",
+              "to": "Inner city",
+              "min": [25, 35],
+              "cost": [40, 55]
+            }
+          ],
+          "url": "https://www.wien.info/en/travel-info/to-and-around/airport-to-center/express-train-s7-345644",
+          "code": "VIE"
+        }
+      ],
+      "card": "Buy tickets in the WienMobil app; a 24 to 72 hour pass covers trams, metro and buses."
     }
   }
 }
