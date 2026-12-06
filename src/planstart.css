@@ -64,6 +64,8 @@
   background: var(--teal2);
 }
 .ps-road .on .ps-dot {
+  /* White accent lane: the orange one would vanish into the filled stamp. */
+  --icon-acc: #fff;
   border: 2px solid var(--teal-fill);
   background: var(--teal-fill);
   color: #fff;

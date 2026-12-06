@@ -92,6 +92,8 @@
   font-size: 18px;
   line-height: 1.25;
   overflow-wrap: anywhere;
+  /* Long words (Japanese has no spaces) split into even lines, not one stray character. */
+  text-wrap: balance;
 }
 .help-links {
   display: flex;
