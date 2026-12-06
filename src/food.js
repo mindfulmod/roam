@@ -54,6 +54,8 @@ const FD_DONT = [
 const FD_ALLERGY = ['peanut', 'nuts', 'shell', 'fish', 'egg', 'milk', 'wheat', 'sesame', 'soy'];
 const FD_KEY = 'tr-food';
 const FD_CHECKED = 'Dec 2026';
+// Arabic and Hebrew read right to left: the whole card turns, English lines stay left to right.
+const fdRtl = (l) => /^(ar|he|fa|ur)\b/.test(l?.code || '');
 
 function fdMine() {
   try {
@@ -96,11 +98,12 @@ function fdCardHtml(c, code) {
     l = fdLang(c, code),
     f = l?.f,
     lang = l ? ` lang="${esc(l.voice)}"` : '',
-    item = (k) =>
-      `<li><b${lang}>${esc(f ? f[k] : FD_EN[k])}</b>${f ? `<small>${esc(FD_EN[k])}</small>` : ''}</li>`,
-    part = (key, en, cls) =>
+    rtl = f && fdRtl(l),
+    en = (t) => `<small${rtl ? ' dir="ltr"' : ''}>${esc(t)}</small>`,
+    item = (k) => `<li><b${lang}>${esc(f ? f[k] : FD_EN[k])}</b>${f ? en(FD_EN[k]) : ''}</li>`,
+    part = (key, lead, cls) =>
       m[key].length
-        ? `<div class="fd-part ${cls}"><p class="fd-lead"><b${lang}>${esc(f ? f[key] : en)}</b>${f ? `<small>${esc(en)}</small>` : ''}</p><ul class="fd-items">${m[key].map(item).join('')}</ul>${key === 'allergic' ? `<p class="fd-serious"><b${lang}>${esc(f ? f.serious : 'Even a tiny amount makes me very ill.')}</b>${f ? `<small>Even a tiny amount makes me very ill.</small>` : ''}</p>` : ''}</div>`
+        ? `<div class="fd-part ${cls}"><p class="fd-lead"><b${lang}>${esc(f ? f[key] : lead)}</b>${f ? en(lead) : ''}</p><ul class="fd-items">${m[key].map(item).join('')}</ul>${key === 'allergic' ? `<p class="fd-serious"><b${lang}>${esc(f ? f.serious : 'Even a tiny amount makes me very ill.')}</b>${f ? en('Even a tiny amount makes me very ill.') : ''}</p>` : ''}</div>`
         : '';
   const thanks = l?.p?.thanks?.[0];
   const langs = (c.say || []).filter((x) => x.f);
@@ -116,7 +119,7 @@ function fdCardHtml(c, code) {
     .filter(Boolean)
     .join(' ');
   const tr = !f && c.say?.length ? fdTranslate(c, english) : '';
-  return `<div class="fd-sheet">${tabs}<div class="fd-card">${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button></div>${f ? `<p class="fd-fine">For a severe allergy, carry your own checked card too.</p>` : ''}</div>`;
+  return `<div class="fd-sheet"><h2>My food card</h2>${tabs}<div class="fd-card"${rtl ? ' dir="rtl"' : ''}>${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button></div>${f ? `<p class="fd-fine">For a severe allergy, carry your own checked card too.</p>` : ''}</div>`;
 }
 
 // Pick once: diets set chips; chips can be changed one by one.

@@ -523,3 +523,12 @@ div.rd-row {
 .rd-soon {
   flex-shrink: 0;
 }
+.say-local,
+.say-huge {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+.say-local:lang(ko),
+.say-huge:lang(ko) {
+  word-break: keep-all;
+}

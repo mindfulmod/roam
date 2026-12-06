@@ -158,8 +158,8 @@
 .fd-items li {
   display: grid;
   gap: 1px;
-  padding-left: 14px;
-  box-shadow: inset 4px 0 0 var(--teal-fill);
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--teal-fill);
 }
 .fd-items b {
   font-size: 26px;
@@ -167,7 +167,21 @@
   overflow-wrap: anywhere;
 }
 .fd-allergic .fd-items li {
-  box-shadow: inset 4px 0 0 var(--teal);
+  border-inline-start-color: var(--teal);
+}
+.fd-card[dir='rtl'] small {
+  text-align: right;
+}
+/* Big local words break between words, not inside them: Japanese by phrase, Korean at spaces,
+   and no line starting with a long-vowel mark or closing bracket. */
+.fd-card b,
+.fd-thanks {
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.fd-card b:lang(ko) {
+  word-break: keep-all;
 }
 .fd-serious {
   margin-top: 12px;

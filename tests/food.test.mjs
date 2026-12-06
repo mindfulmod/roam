@@ -73,6 +73,20 @@ test('food card: a language without food words gets English and a translate link
   assert.deepEqual(page.errors, []);
 });
 
+test('food card: Arabic reads right to left, English lines stay left to right', async () => {
+  const page = await openApp(browser, origin, { state: {}, hash: '#/city/cairo?tab=arrival' });
+  await page.evaluate(() =>
+    localStorage.setItem('tr-food', JSON.stringify({ dont: ['pork'], allergic: [] })),
+  );
+  await page.reload();
+  await page.waitForSelector('.eatcard');
+  await page.evaluate(() => foodOpen('cairo'));
+  await page.waitForSelector('.fd-card');
+  assert.equal(await page.$eval('.fd-card', (e) => e.dir), 'rtl');
+  assert.equal(await page.$eval('.fd-card small', (e) => e.dir), 'ltr');
+  assert.deepEqual(page.errors, []);
+});
+
 test('Today and Say it open the food card', async () => {
   const state = { trip: ['osaka'], days: { osaka: 3 }, startDate: '2027-07-10' };
   const page = await openApp(browser, origin, { state, hash: '#/trip' });
