@@ -66,13 +66,14 @@ test('Today: walk or ride minutes between stops, from the stay, and the pay line
 });
 
 test('a city without a card still gets leg times in Today', async () => {
-  const state = { trip: ['lyon'], days: { lyon: 3 }, startDate: '2027-07-10' };
+  const state = { trip: ['accra'], days: { accra: 3 }, startDate: '2027-07-10' };
   const page = await openApp(browser, origin, { state, hash: '#/trip' });
   await page.clock.install({ time: new Date('2027-07-11T10:00:00') });
   await page.reload();
   await page.waitForSelector('.rd-today');
   const stops = (await page.$$('.rd-today .rd-stop')).length;
   if (stops > 1) assert.equal((await page.$$('.rd-today .mv-leg')).length, stops - 1);
-  assert.equal(await page.$('.rd-today .mv-today'), null);
+  // A boolean, not the element: a failed check on a page handle prints a huge object.
+  assert.equal(Boolean(await page.$('.rd-today .mv-today')), false);
   assert.deepEqual(page.errors, []);
 });
