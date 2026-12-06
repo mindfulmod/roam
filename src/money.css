@@ -146,7 +146,7 @@
 }
 .mn-check ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -154,6 +154,7 @@
 }
 .mn-check li {
   display: grid;
+  min-width: 0;
   gap: 2px;
   padding: 10px 8px;
   border: 1.5px dashed var(--perf);
@@ -162,6 +163,10 @@
 }
 .mn-check b {
   font-size: 16px;
+}
+.mn-check .long b {
+  font-size: 14px;
+  white-space: nowrap;
 }
 .mn-check span {
   font-size: 14px;
