@@ -395,6 +395,22 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Indoor/outdoor and time of day (data/roof.json, src/nownear.js): known places, known words.
+{
+  const roof = await readJson('data/roof.json'),
+    ids = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) ids.add(p.id);
+  if (!roof.checked) err('roof: no checked date');
+  for (const [id, v] of Object.entries(roof.places)) {
+    if (!ids.has(id)) err(`roof: "${id}" is no place of ours`);
+    if (!Array.isArray(v) || !['in', 'out', 'mix'].includes(v[0]))
+      err(`roof ${id}: first is in, out or mix`);
+    const parts = String(v?.[1] || '').split(' ');
+    if (!parts.length || parts.some((x) => !['am', 'mid', 'pm', 'eve'].includes(x)))
+      err(`roof ${id}: parts of the day are am mid pm eve`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

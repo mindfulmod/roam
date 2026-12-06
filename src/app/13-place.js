@@ -15,20 +15,25 @@ function dayparts(t = '') {
     on = [false, false, false, false];
   if (/^outside|avoid/.test(x)) return null;
   if (/full day|all day|any ?time/.test(x)) return [true, true, true, true];
-  if (/morning|opening|first entry|early in the day|sunrise|dawn|beat the queue/.test(x))
+  if (/morning|opening|first entry|early in the day|sunrise|dawn|beat the queue|breakfast/.test(x))
     on[0] = true;
   if (/late morning|midday|noon|lunch/.test(x)) on[1] = true;
   if (/afternoon/.test(x)) on[2] = true;
   if (/daytime/.test(x)) on[0] = on[1] = on[2] = true;
-  if (/evening|dinner|sunset|night|dusk/.test(x)) on[3] = true;
+  if (/evening|dinner|sunset|night|dusk|after dark/.test(x)) on[3] = true;
   return on.some(Boolean) ? on : null;
 }
+// A place's parts of the day: checked by hand where data/roof.json has it, else read from its note.
+const PARTS = ['am', 'mid', 'pm', 'eve'];
+function placeParts(p) {
+  return p.when?.length ? PARTS.map((k) => p.when.includes(k)) : dayparts(p.bestTime);
+}
 function placeGlance(p) {
-  const parts = dayparts(p.bestTime),
+  const parts = placeParts(p),
     score = popularityScore(p),
     crowd = score === null ? 0 : score >= 0.75 ? 4 : score >= 0.5 ? 3 : score >= 0.25 ? 2 : 1,
     hours = p.duration > 16 ? 'Multi-day' : `${p.duration} hour${p.duration === 1 ? '' : 's'}`;
-  return `<div class="glance"><div class="g-tile g-wide"><label>Best time</label>${parts ? `<div class="dayparts" role="img" aria-label="${esc(p.bestTime)}">${['Morning', 'Midday', 'Afternoon', 'Evening'].map((l, i) => `<span class="${parts[i] ? 'on' : ''}">${l}</span>`).join('')}</div>` : ''}<small>${esc(p.bestTime)}</small></div>${crowd ? `<div class="g-tile"><label>Crowds</label><div class="meter" role="img" aria-label="${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= crowd ? 'on' : ''}"></i>`).join('')}</div><strong>${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}</strong></div>` : ''}<div class="g-tile"><label>Time needed</label><div class="g-bar"><i style="width:${Math.min(100, Math.round((p.duration / 8) * 100))}%"></i></div><strong>${hours}</strong></div><div class="g-tile"><label>Cost</label><strong class="g-cost">${priceLabel(p)}</strong></div><div class="g-tile"><label>Booking</label><strong class="g-book">${esc(p.reservation)}</strong></div></div>`;
+  return `<div class="glance"><div class="g-tile g-wide"><label>Best time</label>${parts ? `<div class="dayparts" role="img" aria-label="${esc(p.bestTime)}">${['Morning', 'Midday', 'Afternoon', 'Evening'].map((l, i) => `<span class="${parts[i] ? 'on' : ''}">${l}</span>`).join('')}</div>` : ''}<small>${esc(p.bestTime)}</small></div>${crowd ? `<div class="g-tile"><label>Crowds</label><div class="meter" role="img" aria-label="${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}">${[1, 2, 3, 4].map((i) => `<i class="${i <= crowd ? 'on' : ''}"></i>`).join('')}</div><strong>${['', 'Lighter', 'Moderate', 'Busy', 'Very busy'][crowd]}</strong></div>` : ''}<div class="g-tile"><label>Time needed</label><div class="g-bar"><i style="width:${Math.min(100, Math.round((p.duration / 8) * 100))}%"></i></div><strong>${hours}</strong></div><div class="g-tile"><label>Cost</label><strong class="g-cost">${priceLabel(p)}</strong></div>${p.roof ? `<div class="g-tile"><label>In rain</label><strong class="g-roof">${icon('umbrella')}${{ in: 'Indoors', out: 'Outdoors', mix: 'Some cover' }[p.roof]}</strong></div>` : ''}<div class="g-tile"><label>Booking</label><strong class="g-book">${esc(p.reservation)}</strong></div></div>`;
 }
 // "Why it ranks here": one verdict line, then one chip per source. The whole chip is the link.
 function rankChips(p) {

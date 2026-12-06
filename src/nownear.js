@@ -11,7 +11,8 @@ const NN_MOODS = [
   ['see', 'eye', 'See'],
 ];
 const NN_RAIN_KEY = 'tr-near-rain';
-// Words in a place's name or summary that say it is under a roof, or out in the open.
+// Places checked by hand carry roof (in, out, mix) and when (data/roof.json). For the rest,
+// words in a place's name or summary that say it is under a roof, or out in the open.
 const NN_IN =
   /museum|galler|aquarium|\bhall\b|theat|cinema|\bmall\b|arcade|depachika|department store|library|planetarium|exhibit|onsen|\bspa\b|bath|hammam|cathedral|church|basilica|mosque|synagogue|chapel|indoor|covered|teahouse|tea house|caf[eé]|coffee|\bbar\b|izakaya|restaurant|bistro|trattoria|\bpub\b|brasserie|opera|concert|underground|catacomb|\bcave|interior|tower|observatory|teamlab|collection|kissaten|ramen|sushi|bakery|patisserie|chocolat|kitchen|tavern/i;
 const NN_OUT =
@@ -25,6 +26,7 @@ let nnState = { cid: '', mood: 'eat', from: '', stop: '' },
 
 // Under a roof (1), out in the open (-1), or can't tell (0).
 function nnIndoor(p) {
+  if (p.roof) return { in: 1, out: -1, mix: 0 }[p.roof] ?? 0;
   if (p.kind === 'eat' && p.venueType === 'restaurant') return 1;
   const i = NN_IN.test(p.name),
     o = NN_OUT.test(p.name);
@@ -59,7 +61,7 @@ function nnPart(d = new Date()) {
 
 // "Best in the evening": the first part of the day a place's best time points at.
 function nnBest(p) {
-  const i = (dayparts(p.bestTime) || []).indexOf(true);
+  const i = (placeParts(p) || []).indexOf(true);
   return (
     ['Best in the morning', 'Best at midday', 'Best in the afternoon', 'Best in the evening'][i] ||
     ''
@@ -117,7 +119,7 @@ function nnList(c, mood, from, rain) {
     .filter((p) => Number.isFinite(p.lat) && nnFits(p, mood, rain))
     .map((p) => {
       const min = nnWalk(hav(from, p)),
-        parts = dayparts(p.bestTime),
+        parts = placeParts(p),
         late = parts && !parts[part];
       let score = min;
       if (late) score += mood === 'eat' ? 40 : 15;

@@ -98,3 +98,21 @@ test('what now: near me uses the phone’s spot when it is in town', async () =>
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('checked data: rain keeps only places marked indoors or partly covered; the place sheet says so', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const roof = JSON.parse(await readFile(new URL('../data/roof.json', import.meta.url))).places;
+  const page = await at('2027-07-11T10:00:00');
+  await page.click('.nn-mood[data-key=see]');
+  if ((await page.getAttribute('[data-action=nn-rain]', 'aria-pressed')) !== 'true')
+    await page.click('[data-action=nn-rain]');
+  const ids = await page.$$eval('.nn-item .nn-open', (b) => b.map((x) => x.dataset.id));
+  assert.ok(ids.length >= 3);
+  for (const id of ids) assert.notEqual(roof[id]?.[0], 'out', `${id} is out in the open`);
+  // The place sheet's In rain tile.
+  await page.click(`.nn-open[data-id="${ids[0]}"]`);
+  await page.waitForSelector('.g-roof');
+  assert.match(await page.textContent('.g-roof'), /Indoors|Some cover/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
