@@ -2,6 +2,19 @@
   "checked": "2026-12-06",
   "note": "busy: how packed it gets at peak (1 some, 2 busy, 3 very busy). calm: the calmest time to go: early (before 8 am, always-open places), open (at opening), mid (midday), pm (afternoon), late (last hour or two before closing), eve (evening). wd: false when weekends are no busier. shut: weekdays it is usually closed (0 Sun to 6 Sat; holidays move it). alt: a calmer place nearby with a similar feel.",
   "places": {
+    "abu-dhabi-abu-dhabi-grand-mosque": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "abu-dhabi-abu-dhabi-louvre": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [1]
+    },
+    "abu-dhabi-abu-dhabi-qasr-al-watan": {
+      "busy": 2,
+      "calm": "open"
+    },
     "agra-agra-fort": {
       "busy": 2,
       "calm": "open"
@@ -88,6 +101,38 @@
     "athens-temple-of-olympian-zeus": {
       "busy": 1,
       "calm": "open"
+    },
+    "ayutthaya-wat-chaiwatthanaram": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "ayutthaya-wat-mahathat": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "ayutthaya-wat-phra-si-sanphet": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "banff-banff-gondola": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "banff-banff-upper-hot-springs": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "banff-johnston-canyon": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "banff-lake-louise": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "banff-moraine-lake": {
+      "busy": 3,
+      "calm": "early"
     },
     "bangkok-chatuchak-weekend-market": {
       "busy": 3,
@@ -215,6 +260,47 @@
       "busy": 2,
       "calm": "eve"
     },
+    "bogota-botero-museum": {
+      "busy": 1,
+      "calm": "open",
+      "shut": [2]
+    },
+    "bogota-gold-museum": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [1],
+      "alt": "bogota-botero-museum"
+    },
+    "bogota-la-candelaria": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "bogota-monserrate": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "bogota-salt-cathedral-of-zipaquira": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "boston-boston-freedom-trail": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "boston-boston-gardner": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [2]
+    },
+    "boston-boston-harvard": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "boston-boston-mfa": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [2, 3]
+    },
     "budapest-buda-castle": {
       "busy": 2,
       "calm": "early"
@@ -294,6 +380,18 @@
       "busy": 1,
       "calm": "open"
     },
+    "cancun-cancun-chichen-itza": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "cancun-isla-mujeres": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "cancun-playa-delfines": {
+      "busy": 2,
+      "calm": "early"
+    },
     "cape-town-boulders-beach-penguins": {
       "busy": 3,
       "calm": "open"
@@ -367,6 +465,31 @@
       "busy": 3,
       "calm": "open",
       "alt": "chiang-mai-wat-pha-lat"
+    },
+    "chicago-chicago-architecture-cruise": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "chicago-chicago-art-institute": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [2, 3]
+    },
+    "chicago-chicago-field-museum": {
+      "busy": 2,
+      "calm": "late"
+    },
+    "chicago-chicago-millennium-park": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "chicago-chicago-navy-pier": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "chicago-chicago-willis-tower": {
+      "busy": 3,
+      "calm": "late"
     },
     "copenhagen-little-mermaid": {
       "busy": 3,
@@ -608,6 +731,23 @@
       "calm": "open",
       "alt": "fukuoka-kushida-shrine"
     },
+    "goreme-derinkuyu-underground-city": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "goreme-goreme-open-air-museum": {
+      "busy": 3,
+      "calm": "open",
+      "alt": "goreme-zelve-open-air-museum-and-pasabag"
+    },
+    "goreme-uchisar-castle": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "goreme-zelve-open-air-museum-and-pasabag": {
+      "busy": 1,
+      "calm": "open"
+    },
     "granada-albaicin": {
       "busy": 2,
       "calm": "early"
@@ -669,6 +809,14 @@
       "busy": 1,
       "calm": "open",
       "shut": [1]
+    },
+    "havana-hav-capitolio": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "havana-hav-oldhavana": {
+      "busy": 2,
+      "calm": "early"
     },
     "hiroshima-atomic-bomb-dome": {
       "busy": 2,
@@ -754,6 +902,28 @@
       "busy": 3,
       "calm": "early"
     },
+    "honolulu-honolulu-diamond-head": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "honolulu-honolulu-hanauma-bay": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [1, 2]
+    },
+    "honolulu-honolulu-iolani-palace": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [0, 1]
+    },
+    "honolulu-honolulu-pearl-harbor": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "honolulu-honolulu-waikiki": {
+      "busy": 3,
+      "calm": "early"
+    },
     "ise-ise-naiku": {
       "busy": 3,
       "calm": "early",
@@ -818,6 +988,53 @@
       "busy": 3,
       "calm": "open"
     },
+    "jaipur-amber-fort": {
+      "busy": 3,
+      "calm": "open",
+      "alt": "jaipur-nahargarh-fort"
+    },
+    "jaipur-city-palace": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "jaipur-hawa-mahal": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "jaipur-jantar-mantar": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "jaipur-nahargarh-fort": {
+      "busy": 1,
+      "calm": "pm"
+    },
+    "jerusalem-church-of-the-holy-sepulchre": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "jerusalem-jerusalem-al-aqsa": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [5, 6]
+    },
+    "jerusalem-jerusalem-old-city": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "jerusalem-mount-of-olives": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "jerusalem-western-wall": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "jerusalem-yad-vashem": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [6]
+    },
     "kanazawa-21st-century-museum-of-contemporary-art": {
       "busy": 2,
       "calm": "open",
@@ -873,6 +1090,22 @@
     },
     "koyasan-koyasan-okunoin": {
       "busy": 1,
+      "calm": "early"
+    },
+    "krabi-hong-islands": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "krabi-phra-nang-cave-beach": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "krabi-railay-beach": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "krabi-tiger-cave-temple": {
+      "busy": 2,
       "calm": "early"
     },
     "krakow-auschwitz-birkenau-memorial": {
@@ -1124,6 +1357,27 @@
       "busy": 3,
       "calm": "open"
     },
+    "luang-prabang-kuang-si-falls": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "luang-prabang-morning-alms-giving": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "luang-prabang-mount-phousi": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "luang-prabang-royal-palace-museum": {
+      "busy": 1,
+      "calm": "open",
+      "shut": [2]
+    },
+    "luang-prabang-wat-xieng-thong": {
+      "busy": 2,
+      "calm": "open"
+    },
     "luxor-karnak-temple": {
       "busy": 3,
       "calm": "late"
@@ -1175,6 +1429,30 @@
     "madrid-thyssen-bornemisza-museum": {
       "busy": 1,
       "calm": "open"
+    },
+    "malaga-caminito-del-rey": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "malaga-malaga-alcazaba": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "malaga-malaga-cathedral": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "malaga-malaga-nerja": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "malaga-museo-picasso-malaga": {
+      "busy": 3,
+      "calm": "late"
+    },
+    "malaga-ronda": {
+      "busy": 3,
+      "calm": "pm"
     },
     "mariposa-glacier": {
       "busy": 3,
@@ -1239,6 +1517,27 @@
       "busy": 2,
       "calm": "mid"
     },
+    "melbourne-melbourne-great-ocean-road": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "melbourne-melbourne-hosier-lane": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "melbourne-melbourne-ngv": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "melbourne-melbourne-phillip-island": {
+      "busy": 3,
+      "calm": "eve"
+    },
+    "melbourne-melbourne-qvm": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [1, 3]
+    },
     "mexico-city-anthropology": {
       "busy": 3,
       "calm": "open",
@@ -1270,6 +1569,24 @@
     "mexico-city-zocalo": {
       "busy": 2,
       "calm": "early"
+    },
+    "miami-miami-pamm": {
+      "busy": 1,
+      "calm": "open",
+      "shut": [2, 3]
+    },
+    "miami-miami-south-beach": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "miami-miami-vizcaya": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [2]
+    },
+    "miami-miami-wynwood": {
+      "busy": 2,
+      "calm": "open"
     },
     "milan-duomo-and-rooftops": {
       "busy": 3,
@@ -1318,6 +1635,47 @@
     "moab-windows": {
       "busy": 3,
       "calm": "early"
+    },
+    "montreal-montreal-jean-talon": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "montreal-montreal-notre-dame": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "montreal-montreal-old-town": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "montreal-montreal-oratory": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "montreal-montreal-quebec-city": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "mumbai-mumbai-csmvs": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "mumbai-mumbai-cst": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "mumbai-mumbai-elephanta": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [1]
+    },
+    "mumbai-mumbai-gateway": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "mumbai-mumbai-haji-ali": {
+      "busy": 3,
+      "calm": "open"
     },
     "munich-munich-deutsches-museum": {
       "busy": 2,
@@ -1477,6 +1835,18 @@
       "calm": "open",
       "alt": "nara-kasuga-taisha"
     },
+    "new-orleans-new-orleans-french-quarter": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "new-orleans-new-orleans-preservation-hall": {
+      "busy": 3,
+      "calm": "eve"
+    },
+    "new-orleans-new-orleans-wwii-museum": {
+      "busy": 2,
+      "calm": "open"
+    },
     "new-york-9-11-memorial-and-museum": {
       "busy": 3,
       "calm": "late"
@@ -1523,6 +1893,36 @@
       "calm": "open",
       "alt": "new-york-empire-state-building"
     },
+    "nice-castle-hill": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "nice-eze-village": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "nice-monaco": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "nice-musee-matisse": {
+      "busy": 1,
+      "calm": "open",
+      "shut": [2]
+    },
+    "nice-musee-national-marc-chagall": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [2]
+    },
+    "nice-nice-old-town": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "nice-promenade-des-anglais": {
+      "busy": 2,
+      "calm": "early"
+    },
     "nikko-nikko-futarasan": {
       "busy": 1,
       "calm": "open"
@@ -1540,6 +1940,18 @@
       "calm": "open",
       "alt": "nikko-nikko-futarasan"
     },
+    "oaxaca-hierve-el-agua": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "oaxaca-monte-alban": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "oaxaca-oaxaca-santo-domingo": {
+      "busy": 2,
+      "calm": "open"
+    },
     "okinawa-okinawa-churaumi": {
       "busy": 3,
       "calm": "late"
@@ -1550,6 +1962,22 @@
     },
     "okinawa-okinawa-shuri": {
       "busy": 2,
+      "calm": "open"
+    },
+    "orlando-orlando-epcot": {
+      "busy": 3,
+      "calm": "late"
+    },
+    "orlando-orlando-kennedy-space-center": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "orlando-orlando-magic-kingdom": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "orlando-orlando-universal": {
+      "busy": 3,
       "calm": "open"
     },
     "osaka-abeno-harukas-300": {
@@ -1604,6 +2032,39 @@
       "busy": 3,
       "calm": "open"
     },
+    "palma-calo-des-moro": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "palma-palma-cathedral": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [0]
+    },
+    "palma-palma-old-town": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "palma-palma-soller-train": {
+      "busy": 3,
+      "calm": "pm"
+    },
+    "palma-palma-valldemossa-deia": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "pamukkale-hierapolis": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "pamukkale-pamukkale-antique-pool": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "pamukkale-pamukkale-travertines": {
+      "busy": 3,
+      "calm": "early"
+    },
     "paris-arc-de-triomphe-and-the-champs-elysees": {
       "busy": 2,
       "calm": "eve"
@@ -1646,6 +2107,18 @@
     "paris-sainte-chapelle": {
       "busy": 3,
       "calm": "open"
+    },
+    "petra-monastery": {
+      "busy": 2,
+      "calm": "late"
+    },
+    "petra-siq-treasury": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "petra-wadi-rum": {
+      "busy": 2,
+      "calm": "pm"
     },
     "phuket-big-buddha": {
       "busy": 2,
@@ -1719,6 +2192,18 @@
     },
     "puerto-iguazu-upper-lower": {
       "busy": 3,
+      "calm": "open"
+    },
+    "queenstown-kawarau-bridge-bungy": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "queenstown-milford-sound": {
+      "busy": 3,
+      "calm": "late"
+    },
+    "queenstown-skyline-gondola": {
+      "busy": 2,
       "calm": "open"
     },
     "quito-compania": {
@@ -1872,6 +2357,22 @@
       "calm": "eve"
     },
     "sapporo-shiroi-koibito-park": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "selcuk-ephesus": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "selcuk-ephesus-terrace-houses": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "selcuk-house-of-the-virgin-mary": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "selcuk-sirince": {
       "busy": 2,
       "calm": "open"
     },
@@ -2182,6 +2683,48 @@
       "busy": 1,
       "calm": "open"
     },
+    "toronto-toronto-ago": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [1]
+    },
+    "toronto-toronto-cn-tower": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "toronto-toronto-distillery": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "toronto-toronto-niagara": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "toronto-toronto-rom": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "tulum-akumal-turtle-bay": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "tulum-coba": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "tulum-dos-ojos-cenotes": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "tulum-gran-cenote": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "tulum-tulum-ruins": {
+      "busy": 3,
+      "calm": "open",
+      "alt": "tulum-coba"
+    },
     "ubud-campuhan-ridge-walk": {
       "busy": 2,
       "calm": "early"
@@ -2201,6 +2744,60 @@
     },
     "ubud-tirta-empul": {
       "busy": 3,
+      "calm": "open"
+    },
+    "valencia-city-of-arts-and-sciences": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "valencia-la-lonja-de-la-seda": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "valencia-mercado-central": {
+      "busy": 3,
+      "calm": "open",
+      "shut": [0]
+    },
+    "valencia-valencia-cathedral": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "vancouver-capilano-suspension-bridge-park": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "vancouver-granville-island": {
+      "busy": 3,
+      "calm": "open"
+    },
+    "vancouver-grouse-mountain": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "vancouver-museum-of-anthropology": {
+      "busy": 1,
+      "calm": "open",
+      "shut": [1]
+    },
+    "vancouver-stanley-park": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "varanasi-varanasi-boat-ride": {
+      "busy": 2,
+      "calm": "early"
+    },
+    "varanasi-varanasi-dashashwamedh": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "varanasi-varanasi-kashi-vishwanath": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "varanasi-varanasi-sarnath": {
+      "busy": 1,
       "calm": "open"
     },
     "venice-burano-island": {
@@ -2228,6 +2825,14 @@
       "busy": 3,
       "calm": "open"
     },
+    "victoria-falls-devils-pool": {
+      "busy": 2,
+      "calm": "open"
+    },
+    "victoria-falls-the-falls": {
+      "busy": 2,
+      "calm": "open"
+    },
     "vienna-belvedere": {
       "busy": 2,
       "calm": "late"
@@ -2247,6 +2852,28 @@
     },
     "vienna-st-stephens-cathedral": {
       "busy": 2,
+      "calm": "open"
+    },
+    "washington-dc-washington-dc-air-and-space": {
+      "busy": 3,
+      "calm": "late"
+    },
+    "washington-dc-washington-dc-capitol": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [0]
+    },
+    "washington-dc-washington-dc-library-of-congress": {
+      "busy": 2,
+      "calm": "open",
+      "shut": [0, 1]
+    },
+    "washington-dc-washington-dc-lincoln-memorial": {
+      "busy": 3,
+      "calm": "early"
+    },
+    "washington-dc-washington-dc-nmaahc": {
+      "busy": 3,
       "calm": "open"
     },
     "yokohama-yoko-chinatown": {
