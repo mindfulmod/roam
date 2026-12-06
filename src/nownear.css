@@ -1,0 +1,236 @@
+/* What now? (src/nownear.js): three mood buttons on Today, and a short list of nearby places. */
+.nn-row {
+  margin-top: 14px;
+}
+.nn-q {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.nn-moods,
+.nn-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.nn-mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--teal2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+}
+.nn-mood .icon {
+  width: 26px;
+  height: 26px;
+}
+.nn-mood:active {
+  transform: scale(0.97);
+}
+.nn-sheet {
+  padding: 4px 16px 26px;
+}
+.nn-sheet h2 {
+  margin: 12px 0 12px;
+  padding-right: 48px;
+}
+.nn-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.nn-tab.on {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+}
+.nn-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+.nn-from {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.nn-from select {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-overflow: ellipsis;
+}
+.nn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.nn-tool.on {
+  border-color: var(--teal);
+  background: var(--teal2);
+  color: var(--teal);
+  font-weight: 650;
+}
+.nn-from .icon,
+.nn-tool .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.nn-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.nn-item:first-child {
+  border-top: 0;
+}
+.nn-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nn-pic {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--teal2);
+}
+.nn-pic img,
+.nn-pic .art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nn-bed {
+  display: grid;
+  place-items: center;
+}
+.nn-bed .icon {
+  width: 30px;
+  height: 30px;
+}
+.nn-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.nn-name b {
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.nn-name small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.nn-name small .icon {
+  width: 14px;
+  height: 14px;
+}
+.nn-home .nn-name {
+  flex: 1;
+}
+.nn-walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  font-weight: 650;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nn-walk .icon {
+  width: 18px;
+  height: 18px;
+}
+.nn-go {
+  flex: none;
+  min-height: 44px;
+  min-width: 52px;
+  justify-content: center;
+}
+.nn-none {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0;
+  color: var(--muted);
+}
+.nn-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.nn-foot .icon {
+  width: 16px;
+  height: 16px;
+}
