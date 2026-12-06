@@ -1426,30 +1426,6 @@
               "note": "Every 2 hours, 10:25 am to 6:25 pm"
             },
             {
-              "by": "bus",
-              "to": "Hotel Zone (Plaza Fiesta)",
-              "line": "ADO hotel zone bus",
-              "min": [40, 45],
-              "cost": [140, 140],
-              "note": "Every 2 hours, 10:25 am to 6:25 pm"
-            },
-            {
-              "by": "bus",
-              "to": "Hotel Zone (Plaza Fiesta)",
-              "line": "ADO hotel zone bus",
-              "min": [40, 45],
-              "cost": [140, 140],
-              "note": "Every 2 hours, 10:25 am to 6:25 pm"
-            },
-            {
-              "by": "bus",
-              "to": "Hotel Zone (Plaza Fiesta)",
-              "line": "ADO hotel zone bus",
-              "min": [40, 45],
-              "cost": [140, 140],
-              "note": "Every 2 hours, 10:25 am to 6:25 pm"
-            },
-            {
               "by": "car",
               "to": "Hotel Zone",
               "min": [20, 30],
@@ -1556,7 +1532,7 @@
               "by": "car",
               "to": "City centre, My Khe beach",
               "min": [10, 20],
-              "cost": [60000, 150000],
+              "cost": [80000, 180000],
               "line": "Grab or taxi",
               "easy": true
             }
@@ -2905,6 +2881,1685 @@
         }
       ],
       "card": "Buy tickets in the WienMobil app; a 24 to 72 hour pass covers trams, metro and buses."
+    },
+    "siem-reap": {
+      "hubs": [
+        {
+          "name": "Siem Reap Angkor Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Town centre",
+              "min": [45, 60],
+              "cost": [8, 10],
+              "line": "Airport shuttle bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Town centre",
+              "min": [45, 60],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Siem_Reap#Get_in",
+          "code": "SAI"
+        }
+      ],
+      "watch": "The airport is about 50 km out. Many hotels include pickup; tuk-tuks in town want the price agreed first."
+    },
+    "ubud": {
+      "hubs": [
+        {
+          "name": "Bali Airport (Denpasar)",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Ubud",
+              "min": [60, 90],
+              "cost": [450000, 650000],
+              "line": "Koptax counter or booked driver",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Ubud",
+              "min": [60, 90],
+              "cost": [250000, 400000],
+              "line": "Grab or Gojek",
+              "note": "Grab lounge or Gojek point inside arrivals"
+            }
+          ],
+          "url": "https://bali-airport.com/",
+          "code": "DPS"
+        }
+      ],
+      "card": "Pay the Bali tourist levy online before you fly; keep the QR code.",
+      "watch": "Use the official taxi counter or a booked driver; turn down touts outside arrivals."
+    },
+    "santorini": {
+      "hubs": [
+        {
+          "name": "Santorini Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Fira",
+              "min": [15, 20],
+              "cost": [2, 2.5],
+              "line": "KTEL bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Fira, Oia",
+              "min": [15, 30],
+              "cost": [25, 45],
+              "note": "Few taxis: book ahead in summer"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Santorini#Get_in",
+          "code": "JTR"
+        },
+        {
+          "name": "Athinios port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Fira",
+              "min": [25, 35],
+              "cost": [2.5, 3.1],
+              "line": "KTEL bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Fira, Oia",
+              "min": [20, 40],
+              "cost": [35, 50]
+            }
+          ],
+          "url": "https://ktel-santorini.gr/"
+        }
+      ],
+      "card": "Buses take cash on board; carry small notes."
+    },
+    "chania": {
+      "hubs": [
+        {
+          "name": "Chania Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Chania bus station",
+              "min": [20, 30],
+              "cost": [2.5, 2.5],
+              "line": "KTEL bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [20, 25],
+              "cost": [20, 30],
+              "line": "Taxi rank, posted fares"
+            }
+          ],
+          "url": "https://www.chania-airport.com/",
+          "code": "CHQ"
+        }
+      ]
+    },
+    "fez": {
+      "hubs": [
+        {
+          "name": "Fès-Saïss Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Medina gate",
+              "min": [20, 30],
+              "cost": [150, 200],
+              "line": "Taxi, agree the fare first",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Train station",
+              "min": [30, 45],
+              "cost": [4, 6],
+              "line": "Bus 16"
+            }
+          ],
+          "url": "https://www.onda.ma/en/",
+          "code": "FEZ"
+        }
+      ],
+      "watch": "Cars stop at the medina gates; your riad can send someone to meet you and carry bags."
+    },
+    "cape-town": {
+      "hubs": [
+        {
+          "name": "Cape Town Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "City Bowl, Waterfront",
+              "min": [20, 35],
+              "cost": [200, 400],
+              "line": "Uber or Bolt",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City Bowl",
+              "min": [20, 35],
+              "cost": [320, 500],
+              "line": "Authorised airport taxi"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cape_Town#Get_in",
+          "code": "CPT"
+        }
+      ],
+      "watch": "Use Uber, Bolt or a booked transfer, especially after dark."
+    },
+    "nairobi": {
+      "hubs": [
+        {
+          "name": "Jomo Kenyatta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Westlands, CBD",
+              "min": [25, 60],
+              "cost": [1200, 2200],
+              "line": "Uber or Bolt",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "CBD",
+              "min": [25, 60],
+              "cost": [2500, 4500],
+              "line": "Airport taxi"
+            }
+          ],
+          "url": "https://www.kaa.go.ke/",
+          "code": "NBO"
+        }
+      ],
+      "watch": "Traffic can double the time at rush hour; let your stay know when you land."
+    },
+    "arusha": {
+      "hubs": [
+        {
+          "name": "Kilimanjaro Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Arusha",
+              "min": [50, 70],
+              "cost": [130000, 185000],
+              "line": "Booked transfer",
+              "easy": true,
+              "note": "Often included by safari operators"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Arusha#Get_in",
+          "code": "JRO"
+        },
+        {
+          "name": "Arusha Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Arusha centre",
+              "min": [15, 25],
+              "cost": [20000, 40000],
+              "easy": true
+            }
+          ],
+          "url": "https://www.taa.go.tz/",
+          "code": "ARK"
+        }
+      ],
+      "watch": "Agree taxi fares before getting in; safari operators usually meet you."
+    },
+    "arequipa": {
+      "hubs": [
+        {
+          "name": "Arequipa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Plaza de Armas",
+              "min": [15, 25],
+              "cost": [20, 35],
+              "line": "Official airport taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Arequipa#Get_in",
+          "code": "AQP"
+        }
+      ],
+      "watch": "Use the official taxi desk or a ride app; Arequipa is at 2,300 m."
+    },
+    "rio-de-janeiro": {
+      "hubs": [
+        {
+          "name": "Galeão Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Copacabana, Ipanema",
+              "min": [40, 70],
+              "cost": [70, 120],
+              "line": "Uber or 99",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Copacabana",
+              "min": [60, 90],
+              "cost": [20, 25],
+              "line": "Bus 2018 / Premium"
+            }
+          ],
+          "url": "https://www.riogaleao.com/en",
+          "code": "GIG"
+        },
+        {
+          "name": "Santos Dumont Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Copacabana",
+              "min": [20, 35],
+              "cost": [25, 50],
+              "line": "Uber or 99",
+              "easy": true
+            },
+            {
+              "by": "tram",
+              "to": "Centro",
+              "min": [5, 15],
+              "cost": [4, 5],
+              "line": "VLT tram"
+            }
+          ],
+          "url": "https://www.aeroportosantosdumont.com.br/",
+          "code": "SDU"
+        }
+      ],
+      "watch": "Book a ride in the app inside the terminal; keep the phone out of sight in the car."
+    },
+    "santiago": {
+      "hubs": [
+        {
+          "name": "Santiago Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Los Héroes metro",
+              "min": [40, 45],
+              "cost": [2000, 2200],
+              "line": "Centropuerto or Turbus",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Providencia, Centro",
+              "min": [25, 45],
+              "cost": [12000, 35000],
+              "line": "Uber or official taxi"
+            }
+          ],
+          "url": "https://www.nuevopudahuel.cl/en",
+          "code": "SCL"
+        }
+      ],
+      "watch": "Book taxis at the official counters inside; ignore offers in the hall."
+    },
+    "cartagena": {
+      "hubs": [
+        {
+          "name": "Rafael Núñez Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Walled city",
+              "min": [10, 20],
+              "cost": [20000, 25000],
+              "line": "Taxi, printed fare ticket",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cartagena_(Colombia)#Get_in",
+          "code": "CTG"
+        }
+      ],
+      "watch": "Check the posted fare board by the taxi rank and agree the price first."
+    },
+    "quito": {
+      "hubs": [
+        {
+          "name": "Mariscal Sucre Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Río Coca terminal, then Ecovía",
+              "min": [45, 75],
+              "cost": [2, 2],
+              "line": "Airport bus (Sotranor)",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town, La Mariscal",
+              "min": [45, 75],
+              "cost": [25, 35],
+              "line": "Official airport taxi"
+            }
+          ],
+          "url": "https://www.aeropuertoquito.aero/en/",
+          "code": "UIO"
+        }
+      ],
+      "watch": "The airport is far out (45+ min). Use the official taxi rank; Quito sits at 2,850 m."
+    },
+    "medellin": {
+      "hubs": [
+        {
+          "name": "José María Córdova Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "San Diego, then taxi",
+              "min": [35, 50],
+              "cost": [17000, 17000],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "El Poblado",
+              "min": [45, 70],
+              "cost": [110000, 110000],
+              "line": "Airport white taxi, fixed fare"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Medell%C3%ADn#Get_in",
+          "code": "MDE"
+        }
+      ],
+      "card": "Cívica card for the metro and cable cars.",
+      "watch": "Take the official white airport taxis or a ride app; don't accept rides offered in the hall."
+    },
+    "bogota": {
+      "hubs": [
+        {
+          "name": "El Dorado Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Chapinero, La Candelaria",
+              "min": [30, 60],
+              "cost": [40000, 65000],
+              "line": "Official taxi (printed ticket) or app",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Portal El Dorado, then K86 or P500",
+              "min": [60, 90],
+              "cost": [3000, 3600],
+              "line": "Free feeder bus, then TransMilenio"
+            }
+          ],
+          "url": "https://eldorado.aero/en/",
+          "code": "BOG"
+        }
+      ],
+      "watch": "Get a printed fare slip at the taxi kiosk; don't hail taxis on the street, use apps."
+    },
+    "milan": {
+      "hubs": [
+        {
+          "name": "Malpensa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Cadorna, Centrale",
+              "min": [38, 54],
+              "cost": [15, 15],
+              "line": "Malpensa Express",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Centrale",
+              "min": [50, 70],
+              "cost": [4, 10],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [50, 70],
+              "cost": [114, 114],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.milanomalpensa-airport.com/en",
+          "code": "MXP"
+        },
+        {
+          "name": "Linate Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Duomo, San Babila",
+              "min": [12, 20],
+              "cost": [2.5, 2.5],
+              "line": "Metro M4",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 25],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.milanolinate-airport.com/en",
+          "code": "LIN"
+        }
+      ],
+      "card": "Tap your contactless bank card or phone at the gates; no ticket needed."
+    },
+    "zanzibar": {
+      "hubs": [
+        {
+          "name": "Zanzibar Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Stone Town",
+              "min": [15, 25],
+              "cost": [35000, 50000],
+              "line": "Airport taxi, agree first",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "North beaches",
+              "min": [75, 120],
+              "cost": [85000, 125000],
+              "line": "Booked transfer"
+            }
+          ],
+          "url": "https://www.zaa.go.tz/",
+          "code": "ZNZ"
+        }
+      ],
+      "watch": "Agree the fare before loading bags; many hotels offer pickup. Zanzibar has a required travel insurance fee."
+    },
+    "seville": {
+      "hubs": [
+        {
+          "name": "Seville Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Plaza de Armas, centre",
+              "min": [30, 40],
+              "cost": [6, 6],
+              "line": "EA airport bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [20, 25],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://www.aena.es/en/sevilla.html",
+          "code": "SVQ"
+        },
+        {
+          "name": "Santa Justa station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [10, 20],
+              "cost": [1.4, 1.4],
+              "line": "City bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [10, 15],
+              "cost": [8, 12]
+            }
+          ],
+          "url": "https://www.renfe.com/es/en"
+        }
+      ]
+    },
+    "dubrovnik": {
+      "hubs": [
+        {
+          "name": "Dubrovnik Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Pile Gate, bus station",
+              "min": [30, 45],
+              "cost": [10, 10],
+              "line": "Airport shuttle",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [25, 35],
+              "cost": [35, 55]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Dubrovnik#Get_in",
+          "code": "DBV"
+        }
+      ],
+      "watch": "Cars can't enter the old town; the shuttle stops at Pile Gate, right outside."
+    },
+    "amalfi": {
+      "hubs": [
+        {
+          "name": "Naples Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Sorrento, then SITA bus",
+              "min": [120, 150],
+              "cost": [16, 20],
+              "line": "Curreri bus + bus"
+            },
+            {
+              "by": "car",
+              "to": "Amalfi town",
+              "min": [90, 110],
+              "cost": [150, 220],
+              "line": "Booked driver",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aeroportodinapoli.it/en/",
+          "code": "NAP"
+        },
+        {
+          "name": "Salerno",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Amalfi",
+              "min": [35, 70],
+              "cost": [11.5, 12],
+              "line": "Ferry",
+              "easy": true
+            }
+          ],
+          "url": "https://www.travelmar.it/"
+        }
+      ],
+      "card": "Buy SITA bus tickets before boarding, at bars or tabacchi.",
+      "watch": "The coast road is narrow and slow in summer; ferries are the calm way in."
+    },
+    "krakow": {
+      "hubs": [
+        {
+          "name": "Kraków Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kraków Główny",
+              "min": [18, 20],
+              "cost": [20, 20],
+              "line": "Airport train",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Old Town",
+              "min": [20, 35],
+              "cost": [60, 90],
+              "line": "Uber, Bolt or taxi"
+            }
+          ],
+          "url": "https://www.krakowairport.pl/en",
+          "code": "KRK"
+        }
+      ],
+      "card": "Buy tickets in apps (Jakdojade) or machines; tap your card on board."
+    },
+    "jaipur": {
+      "hubs": [
+        {
+          "name": "Jaipur Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Old City",
+              "min": [25, 40],
+              "cost": [300, 700],
+              "line": "Prepaid taxi or Uber",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aai.aero/en/airports/jaipur",
+          "code": "JAI"
+        },
+        {
+          "name": "Jaipur Junction",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Old City",
+              "min": [15, 25],
+              "cost": [100, 250],
+              "line": "Uber, Ola or auto",
+              "easy": true
+            }
+          ],
+          "url": "https://www.irctc.co.in/"
+        }
+      ],
+      "watch": "Use the prepaid booth or a ride app; agree auto-rickshaw fares first."
+    },
+    "agra": {
+      "hubs": [
+        {
+          "name": "Agra Cantt station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Taj Mahal gates",
+              "min": [15, 25],
+              "cost": [150, 300],
+              "line": "Prepaid taxi or auto",
+              "easy": true
+            }
+          ],
+          "url": "https://www.irctc.co.in/"
+        },
+        {
+          "name": "From Delhi",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Agra Cantt",
+              "min": [100, 140],
+              "cost": [750, 1700],
+              "line": "Gatimaan or Vande Bharat",
+              "easy": true,
+              "note": "Gatimaan does not run on Fridays"
+            }
+          ],
+          "url": "https://www.irctc.co.in/"
+        }
+      ],
+      "watch": "Use the prepaid booth at the station; politely refuse touts offering 'guides' and shops."
+    },
+    "petra": {
+      "hubs": [
+        {
+          "name": "From Amman",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Wadi Musa",
+              "min": [180, 210],
+              "cost": [10, 10],
+              "line": "JETT bus",
+              "easy": true,
+              "note": "Leaves Amman about 6:30 am"
+            },
+            {
+              "by": "car",
+              "to": "Wadi Musa",
+              "min": [160, 180],
+              "cost": [70, 100],
+              "line": "Taxi or driver"
+            }
+          ],
+          "url": "https://www.jett.com.jo/"
+        },
+        {
+          "name": "Aqaba Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Wadi Musa",
+              "min": [110, 130],
+              "cost": [60, 100],
+              "line": "Taxi or driver",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Petra#Get_in",
+          "code": "AQJ"
+        }
+      ],
+      "card": "Buy the Jordan Pass before you fly: it covers the visa fee and Petra entry."
+    },
+    "luang-prabang": {
+      "hubs": [
+        {
+          "name": "Luang Prabang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [10, 15],
+              "cost": [80000, 100000],
+              "line": "Airport taxi counter",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luang_Prabang#Get_in",
+          "code": "LPQ"
+        },
+        {
+          "name": "Railway station (from Vientiane)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old town",
+              "min": [25, 35],
+              "cost": [40000, 50000],
+              "line": "Station minivan",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luang_Prabang#Get_in"
+        }
+      ]
+    },
+    "queenstown": {
+      "hubs": [
+        {
+          "name": "Queenstown Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Town centre",
+              "min": [20, 25],
+              "cost": [2.5, 10],
+              "line": "Orbus 1",
+              "easy": true,
+              "note": "$2.50 with a Bee Card, $10 cash"
+            },
+            {
+              "by": "taxi",
+              "to": "Town centre",
+              "min": [15, 20],
+              "cost": [45, 60]
+            }
+          ],
+          "url": "https://www.queenstownairport.co.nz/",
+          "code": "ZQN"
+        }
+      ],
+      "card": "Bee Card or tap a bank card for buses."
+    },
+    "banff": {
+      "hubs": [
+        {
+          "name": "Calgary Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Banff hotels",
+              "min": [110, 130],
+              "cost": [89, 89],
+              "line": "Banff Airporter or Brewster",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Banff",
+              "min": [90, 110],
+              "cost": [70, 120],
+              "line": "Rental car, per day",
+              "note": "Parks pass needed"
+            }
+          ],
+          "url": "https://www.yyc.com/",
+          "code": "YYC"
+        }
+      ],
+      "card": "Roam Transit covers Banff and Lake Louise; tap a bank card."
+    },
+    "victoria-falls": {
+      "hubs": [
+        {
+          "name": "Victoria Falls Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Town and the falls",
+              "min": [20, 25],
+              "cost": [25, 35],
+              "line": "Hotel transfer or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://www.caaz.co.zw/",
+          "code": "VFA"
+        }
+      ],
+      "card": "US dollars cash, in small notes, is handy."
+    },
+    "galapagos": {
+      "hubs": [
+        {
+          "name": "Baltra (Seymour) Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Itabaca Channel",
+              "min": [10, 15],
+              "cost": [5, 5],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "Santa Cruz",
+              "min": [5, 10],
+              "cost": [1, 2],
+              "line": "Channel ferry",
+              "then": true
+            },
+            {
+              "by": "taxi",
+              "to": "Puerto Ayora",
+              "min": [40, 45],
+              "cost": [25, 25],
+              "then": true,
+              "note": "Per car, up to 4 people; the public bus is $5 each"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Gal%C3%A1pagos_Islands#Get_in",
+          "code": "GPS"
+        },
+        {
+          "name": "San Cristóbal Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Puerto Baquerizo Moreno",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://www.galapagos.gob.ec/",
+          "code": "SCY"
+        }
+      ],
+      "card": "Pay the park entrance fee in cash on arrival, and the transit card fee at Guayaquil or Quito."
+    },
+    "krabi": {
+      "hubs": [
+        {
+          "name": "Krabi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ao Nang, Krabi Town",
+              "min": [40, 90],
+              "cost": [90, 150],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Ao Nang",
+              "min": [35, 45],
+              "cost": [700, 1000],
+              "line": "Airport taxi counter"
+            }
+          ],
+          "url": "https://krabiairport.com/",
+          "code": "KBV"
+        }
+      ],
+      "watch": "Use the public taxi queue and ask for the meter; agree a price first where there is none."
+    },
+    "koh-samui": {
+      "hubs": [
+        {
+          "name": "Samui Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Chaweng",
+              "min": [10, 20],
+              "cost": [300, 600],
+              "line": "Airport taxi counter",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Lamai",
+              "min": [20, 30],
+              "cost": [500, 800]
+            }
+          ],
+          "url": "https://www.samuiairportonline.com/",
+          "code": "USM"
+        }
+      ],
+      "watch": "Island taxis rarely use meters; agree the price first or book through the hotel."
+    },
+    "chiang-rai": {
+      "hubs": [
+        {
+          "name": "Chiang Rai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Town centre",
+              "min": [15, 20],
+              "cost": [150, 250],
+              "line": "Airport taxi counter",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Town centre",
+              "min": [15, 20],
+              "cost": [120, 200],
+              "line": "Grab"
+            }
+          ],
+          "url": "https://chiangrai.airportthai.co.th/",
+          "code": "CEI"
+        }
+      ],
+      "watch": "Use the public taxi queue and ask for the meter; agree a price first where there is none."
+    },
+    "ayutthaya": {
+      "hubs": [
+        {
+          "name": "From Bangkok",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Ayutthaya station",
+              "min": [50, 120],
+              "cost": [15, 50],
+              "line": "State Railway train",
+              "easy": true,
+              "note": "From Krung Thep Aphiwat; the Bangkok Connex is ฿50"
+            },
+            {
+              "by": "bus",
+              "to": "Ayutthaya",
+              "min": [90, 150],
+              "cost": [150, 220],
+              "line": "Minivan from Mo Chit"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ayutthaya#Get_in"
+        },
+        {
+          "name": "Ayutthaya station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Old island",
+              "min": [5, 5],
+              "cost": [10, 10],
+              "line": "River crossing boat",
+              "easy": true,
+              "note": "Last boat about 5:30 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ayutthaya#Get_in"
+        }
+      ],
+      "watch": "Tuk-tuks hire by the hour for temples: agree the hours and price first."
+    },
+    "koh-phi-phi": {
+      "hubs": [
+        {
+          "name": "Krabi or Phuket pier",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Tonsai pier",
+              "min": [50, 120],
+              "cost": [400, 800],
+              "line": "Ferry",
+              "easy": true
+            }
+          ],
+          "url": "https://www.tourismthailand.org/"
+        }
+      ],
+      "card": "Pay the island entry fee at Tonsai pier; it is not in the ferry fare.",
+      "watch": "There are no cars: porters with carts take bags to hotels for a small fee."
+    },
+    "nice": {
+      "hubs": [
+        {
+          "name": "Nice Côte d'Azur Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Old town, Jean Médecin",
+              "min": [25, 30],
+              "cost": [1.7, 10],
+              "line": "Tram 2",
+              "easy": true,
+              "note": "€10 airport return ticket"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 30],
+              "cost": [32, 35],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.nice.aeroport.fr/en",
+          "code": "NCE"
+        }
+      ],
+      "card": "Tap your bank card on tram validators."
+    },
+    "lyon": {
+      "hubs": [
+        {
+          "name": "Lyon Saint-Exupéry Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Part-Dieu",
+              "min": [30, 30],
+              "cost": [16.3, 17.4],
+              "line": "Rhônexpress",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [30, 45],
+              "cost": [60, 80]
+            }
+          ],
+          "url": "https://www.lyonaeroports.com/en",
+          "code": "LYS"
+        }
+      ],
+      "card": "TCL tickets in the app or tap your bank card."
+    },
+    "bordeaux": {
+      "hubs": [
+        {
+          "name": "Bordeaux Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Hôtel de Ville, Gare Saint-Jean",
+              "line": "Tram F",
+              "min": [35, 45],
+              "cost": [1.9, 1.9],
+              "easy": true
+            }
+          ],
+          "url": "https://www.bordeaux.aeroport.fr/en",
+          "code": "BOD"
+        }
+      ]
+    },
+    "strasbourg": {
+      "hubs": [
+        {
+          "name": "Strasbourg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Strasbourg station",
+              "min": [8, 10],
+              "cost": [3.2, 4.6],
+              "line": "Shuttle train",
+              "easy": true,
+              "note": "€4.60 ticket adds trams and buses for 24 h"
+            }
+          ],
+          "url": "https://www.strasbourg.aeroport.fr/en",
+          "code": "SXB"
+        },
+        {
+          "name": "Strasbourg station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Grande Île (old town)",
+              "min": [5, 10],
+              "cost": [2, 2],
+              "line": "Tram A or C",
+              "easy": true
+            }
+          ],
+          "url": "https://www.sncf-connect.com/en-en/"
+        }
+      ]
+    },
+    "avignon": {
+      "hubs": [
+        {
+          "name": "Avignon TGV station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Avignon Centre",
+              "min": [5, 5],
+              "cost": [4, 4],
+              "line": "Shuttle train",
+              "easy": true
+            }
+          ],
+          "url": "https://www.sncf-connect.com/en-en/"
+        }
+      ],
+      "watch": "The TGV station is outside town; the shuttle train to the walls takes 5 minutes."
+    },
+    "granada": {
+      "hubs": [
+        {
+          "name": "Granada Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Cathedral, Gran Vía",
+              "min": [40, 45],
+              "cost": [3, 3.5],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [25, 35],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.aena.es/en/f.g.l.-granada-jaen.html",
+          "code": "GRX"
+        }
+      ],
+      "card": "Buy Alhambra tickets weeks ahead."
+    },
+    "valencia": {
+      "hubs": [
+        {
+          "name": "Valencia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Xàtiva, Colón",
+              "min": [20, 25],
+              "cost": [4.8, 7],
+              "line": "Metro lines 3, 5",
+              "easy": true,
+              "note": "Add a €1.10–2.20 card the first time"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 25],
+              "cost": [25, 30]
+            }
+          ],
+          "url": "https://www.aena.es/en/valencia.html",
+          "code": "VLC"
+        }
+      ]
+    },
+    "malaga": {
+      "hubs": [
+        {
+          "name": "Málaga Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Málaga Centro",
+              "min": [12, 15],
+              "cost": [1.8, 1.8],
+              "line": "Cercanías C1",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Old town, port",
+              "min": [20, 30],
+              "cost": [4, 4],
+              "line": "Bus A Express"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 20],
+              "cost": [22, 30]
+            }
+          ],
+          "url": "https://www.aena.es/en/malaga-costa-del-sol.html",
+          "code": "AGP"
+        }
+      ]
+    },
+    "san-sebastian": {
+      "hubs": [
+        {
+          "name": "Bilbao Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "San Sebastián",
+              "min": [75, 80],
+              "cost": [13.65, 13.65],
+              "line": "Pesa airport bus",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aena.es/en/bilbao.html",
+          "code": "BIO"
+        },
+        {
+          "name": "San Sebastián Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [30, 35],
+              "cost": [2.5, 3],
+              "line": "Lurraldebus",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aena.es/en/san-sebastian.html",
+          "code": "EAS"
+        }
+      ]
+    },
+    "palma": {
+      "hubs": [
+        {
+          "name": "Palma Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Plaça d'Espanya, old town",
+              "min": [20, 30],
+              "cost": [4.5, 5],
+              "line": "Bus A1",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 25],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://www.aena.es/en/palma-de-mallorca.html",
+          "code": "PMI"
+        }
+      ]
+    },
+    "tulum": {
+      "hubs": [
+        {
+          "name": "Tulum Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tulum town",
+              "min": [30, 45],
+              "cost": [175, 290],
+              "line": "ADO bus",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Tulum hotels",
+              "min": [30, 45],
+              "cost": [1000, 2000],
+              "line": "Booked transfer"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tulum#Get_in",
+          "code": "TQO"
+        },
+        {
+          "name": "Cancún Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tulum",
+              "min": [165, 185],
+              "cost": [450, 480],
+              "line": "ADO bus",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Canc%C3%BAn#Get_in",
+          "code": "CUN"
+        }
+      ],
+      "watch": "Skip the 'transfer' sellers inside; book ahead or use the ADO counter."
+    },
+    "merida": {
+      "hubs": [
+        {
+          "name": "Mérida Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centro",
+              "min": [15, 25],
+              "cost": [250, 300],
+              "line": "Uber or airport taxi",
+              "easy": true,
+              "note": "Airport taxis charge per person; ride apps pick up on Av. Aviación"
+            },
+            {
+              "by": "bus",
+              "to": "Centro",
+              "min": [25, 35],
+              "cost": [45, 45],
+              "line": "Va y Ven bus"
+            }
+          ],
+          "url": "https://www.asur.com.mx/en/airports/merida/",
+          "code": "MID"
+        }
+      ]
+    },
+    "oaxaca": {
+      "hubs": [
+        {
+          "name": "Oaxaca Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centro, hotels",
+              "min": [30, 50],
+              "cost": [135, 135],
+              "line": "Shared shuttle (colectivo)",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centro",
+              "min": [20, 30],
+              "cost": [490, 490],
+              "line": "Airport taxi"
+            }
+          ],
+          "url": "https://www.asur.com.mx/en/airports/oaxaca/",
+          "code": "OAX"
+        }
+      ],
+      "watch": "Buy airport taxi or shuttle tickets at the booth inside."
+    },
+    "san-miguel-de-allende": {
+      "hubs": [
+        {
+          "name": "Bajío (León) Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centro",
+              "min": [75, 105],
+              "cost": [1500, 2700],
+              "line": "Booked shuttle",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Centro",
+              "min": [180, 240],
+              "cost": [275, 460],
+              "line": "Bus via León"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_Miguel_de_Allende#Get_in",
+          "code": "BJX"
+        },
+        {
+          "name": "Querétaro Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centro",
+              "min": [60, 75],
+              "cost": [1200, 1800],
+              "line": "Booked shuttle",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aiq.com.mx/",
+          "code": "QRO"
+        }
+      ]
+    },
+    "tel-aviv": {
+      "hubs": [
+        {
+          "name": "Ben Gurion Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "HaShalom, Savidor",
+              "min": [15, 25],
+              "cost": [13, 14],
+              "line": "Israel Railways",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 35],
+              "cost": [160, 220]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tel_Aviv#Get_in",
+          "code": "TLV"
+        }
+      ],
+      "card": "Rav-Kav card (or the Rav-Kav app) for trains and buses. Trains and buses mostly stop on Shabbat."
+    },
+    "jerusalem": {
+      "hubs": [
+        {
+          "name": "Ben Gurion Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Yitzhak Navon",
+              "min": [25, 30],
+              "cost": [17, 20],
+              "line": "Israel Railways",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Hotels",
+              "min": [40, 60],
+              "cost": [70, 90],
+              "line": "Shared shuttle (Nesher)"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jerusalem#Get_in",
+          "code": "TLV"
+        }
+      ],
+      "card": "Rav-Kav card for the light rail and buses. Little transport runs on Shabbat."
+    },
+    "mumbai": {
+      "hubs": [
+        {
+          "name": "Mumbai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Colaba, Bandra",
+              "min": [45, 90],
+              "cost": [600, 1000],
+              "line": "Prepaid taxi or Uber",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mumbai#Get_in",
+          "code": "BOM"
+        }
+      ],
+      "watch": "Book at the prepaid desk or in Uber/Ola; traffic to south Mumbai can take 90 minutes."
+    },
+    "goa": {
+      "hubs": [
+        {
+          "name": "Dabolim Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Panjim, beaches",
+              "min": [30, 60],
+              "cost": [700, 1800],
+              "line": "Prepaid taxi counter",
+              "easy": true
+            }
+          ],
+          "url": "https://www.aai.aero/en/airports/goa",
+          "code": "GOI"
+        },
+        {
+          "name": "Mopa (Manohar) Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "North Goa beaches",
+              "min": [30, 60],
+              "cost": [1000, 2000],
+              "line": "Prepaid taxi counter",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Goa#Get_in",
+          "code": "GOX"
+        }
+      ],
+      "watch": "Use the prepaid counter; app cabs are limited in Goa."
+    },
+    "varanasi": {
+      "hubs": [
+        {
+          "name": "Varanasi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Ghats (Godowlia)",
+              "min": [40, 60],
+              "cost": [700, 1000],
+              "line": "Prepaid taxi or Uber",
+              "easy": true,
+              "note": "Last stretch on foot or rickshaw"
+            }
+          ],
+          "url": "https://www.aai.aero/en/airports/varanasi",
+          "code": "VNS"
+        }
+      ],
+      "watch": "Cars can't reach the riverside lanes; your guesthouse can meet you at Godowlia crossing."
     }
   }
 }
