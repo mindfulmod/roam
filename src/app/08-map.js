@@ -2,6 +2,14 @@
 // back instead of drawing hundreds of dots again, which took about a second on a mid-range phone.
 // Your filters, zoom and open card stay as you left them, like the other tabs keep your place.
 let parkedMap = null;
+// Leaflet finishes a zoom on a timer it does not cancel when a map is removed, so leaving a map
+// mid-zoom (a filter tap, then straight to another page) threw an error a moment later. Every
+// map in the app ends its zoom before it goes.
+const leafletRemove = L.Map.prototype.remove;
+L.Map.prototype.remove = function () {
+  if (this._animatingZoom) this._onZoomTransitionEnd();
+  return leafletRemove.call(this);
+};
 const mapLook = () =>
   [document.documentElement.dataset.theme || '', isMobile(), JSON.stringify(S.stays)].join('|');
 function parkMap() {
@@ -63,7 +71,7 @@ function renderMap(id = '') {
   mapQuery = '';
   mapDiet = 'all';
   $('#app').innerHTML =
-    `<section class="map-layout"><div class="mapaside"><h1>Follow your curiosity.</h1><p class="muted">Find a place, open its story, then make it part of your journey.</p><select id="map-city" aria-label="Map destination"><option value="">All ${CITIES.length} destinations</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="Search places…" aria-label="Search map places"></div><div class="chips">${[
+    `<section class="map-layout"><div class="mapaside"><h1>Follow your curiosity.</h1><select id="map-city" aria-label="Map destination"><option value="">Whole world</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="Search places…" aria-label="Search map places"></div><div class="chips">${[
       ['all', 'All'],
       ['see', 'See'],
       ['eat', 'Eat'],
@@ -76,7 +84,7 @@ function renderMap(id = '') {
       )
       .join(
         '',
-      )}<select id="map-diet" aria-label="Map dietary filter"><option value="all">All dietary choices</option><option value="halal">Sourced halal choices</option><option value="vegetarian">Vegetarian options</option><option value="vegan">Plant-based menus</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'Change my stay' : 'Add my stay'}</button>` : ''}</div></div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note">Numbered pins show popularity ranks within each place category. Lines show order, not roads.</div></div></section>`;
+      )}<select id="map-diet" aria-label="Diet" hidden><option value="all">Any diet</option><option value="halal">Halal</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>` : ''}</div></div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note"></div></div></section>`;
   map = L.map('atlasmap', {
     zoomControl: !isMobile(),
     minZoom: 1,
@@ -140,8 +148,7 @@ function enableStreet() {
       drawAtlasLabels();
     }
     if (failures >= 3 && $('#map-note'))
-      $('#map-note').textContent =
-        'Street tiles are unavailable. Embedded map outline and planning pins still work.';
+      $('#map-note').textContent = 'Street map offline. Pins still work.';
   });
   streetLayer.addTo(map);
 }
@@ -183,7 +190,7 @@ function mapItems() {
     );
 }
 function popupHtml(p, isCity) {
-  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore places' : 'View details'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
 // Countries folded in the world list, kept while the app is open.
 const mapFolded = new Set();
@@ -195,10 +202,7 @@ document.addEventListener(
     if (g.open) mapFolded.delete(g.dataset.country);
     else mapFolded.add(g.dataset.country);
     const all = $('[data-action="map-fold-all"]');
-    if (all)
-      all.textContent = $$('.maplist-group').every((x) => !x.open)
-        ? 'Open all countries'
-        : 'Fold all countries';
+    if (all) all.textContent = $$('.maplist-group').every((x) => !x.open) ? 'Open all' : 'Fold all';
   },
   true,
 );
@@ -217,17 +221,24 @@ function renderMapPins(fit = false) {
   // Numbered pins only while there are few enough to read; the world view and big searches get dots.
   const dots = isCity || items.length > DOT_OVER;
   mapOrder = items.map((p) => p.id);
-  items.forEach((p) => {
+  // Only the top ten of each kind carry a number; the rest are small quiet dots, so a city
+  // reads as a few clear picks instead of a pile of numbered badges.
+  const numbered = (p) => (popularityRank(p) || 99) <= PIN_NUMBERED;
+  // Bigger pins sit on top of the small ones.
+  const order = dots ? items : [...items].sort((a, b) => numbered(a) - numbered(b));
+  order.forEach((p) => {
+    const big = !dots && numbered(p);
     const m = dots
       ? L.circleMarker([p.lat, p.lon], { renderer: dotRenderer, ...dotStyle(p, isCity) })
       : L.marker([p.lat, p.lon], {
           title: p.name,
           icon: L.divIcon({
             className: '',
-            html: `<div class="map-pin ${p.kind} ${saved(p.id) ? 'selected' : ''}">${popularityRank(p) || '•'}</div>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 16],
+            html: `<div class="map-pin ${p.kind}${big ? '' : ' mini'} ${saved(p.id) ? 'selected' : ''}">${big ? popularityRank(p) : ''}</div>`,
+            iconSize: big ? [32, 32] : [44, 44],
+            iconAnchor: big ? [16, 16] : [22, 22],
           }),
+          zIndexOffset: big ? 100 : 0,
         });
     if (isMobile())
       m.on('click', (e) => {
@@ -259,11 +270,11 @@ function renderMapPins(fit = false) {
   const listHtml = () =>
     items.length
       ? isCity
-        ? `<p class="maplist-order">Most-visited countries first, then each country’s most popular places. <button class="inline-link" data-action="ranking-method">How this is ranked</button>${groups.length > 1 ? ` · <button class="inline-link" data-action="map-fold-all">${groups.every((g) => mapFolded.has(g.country)) ? 'Open all countries' : 'Fold all countries'}</button>` : ''}</p>` +
+        ? `<p class="maplist-order"><span>${icon('plane')} Busiest first</span><button class="inline-link" data-action="ranking-method">Why?</button>${groups.length > 1 ? `<button class="inline-link" data-action="map-fold-all">${groups.every((g) => mapFolded.has(g.country)) ? 'Open all' : 'Fold all'}</button>` : ''}</p>` +
           groups
             .map(
               (g) =>
-                `<details class="maplist-group" data-country="${esc(g.country)}"${mapFolded.has(g.country) ? '' : ' open'}><summary class="maplist-country"><span>${esc(g.country)}<small>${esc(countryVisitors(g.country))}</small></span><em>${g.list.length} ${g.list.length === 1 ? 'city' : 'cities'}${icon('down')}</em></summary>${g.list.map(row).join('')}</details>`,
+                `<details class="maplist-group" data-country="${esc(g.country)}"${mapFolded.has(g.country) ? '' : ' open'}><summary class="maplist-country"><span>${esc(g.country)}${countryVisitors(g.country) ? `<small>${esc(countryVisitors(g.country))}</small>` : ''}</span><em>${g.list.length} ${g.list.length === 1 ? 'city' : 'cities'}${icon('down')}</em></summary>${g.list.map(row).join('')}</details>`,
             )
             .join('')
         : items.map(row).join('')
@@ -272,9 +283,12 @@ function renderMapPins(fit = false) {
   else $('#map-list').innerHTML = '';
   if ($('#map-count'))
     $('#map-count').textContent =
-      `${items.length} ${isCity ? 'destinations' : items.length === 1 ? 'place' : 'places'}` +
+      `${items.length} ${isCity ? 'cities' : items.length === 1 ? 'place' : 'places'}` +
       (mapCity ? ' in ' + C[mapCity].name : '');
   hideMapCard();
+  // Diet choices only mean something for places to eat, so they show only with Eat picked.
+  const diet = $('#map-diet');
+  if (diet) diet.hidden = mapKind !== 'eat' && mapDiet === 'all';
   if (mapCity && S.stays[mapCity]) {
     const stay = S.stays[mapCity];
     L.marker([stay.lat, stay.lon], {
@@ -290,19 +304,28 @@ function renderMapPins(fit = false) {
   }
   if ($('#map-stay-control'))
     $('#map-stay-control').innerHTML = mapCity
-      ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'Change my stay' : 'Add my stay'}</button>`
+      ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>`
       : '';
   if (fit && items.length) {
     if (isCity) {
       map.setView([21, 35], 2);
     } else {
-      map.fitBounds(
-        items.map((p) => [p.lat, p.lon]),
-        { padding: [50, 70], maxZoom: 13 },
-      );
+      map.fitBounds(corePoints(items), { padding: [50, 70], maxZoom: 13 });
     }
   }
 }
+// The view opens on where most of the places are. A day trip an hour out (Hakone from Tokyo)
+// would otherwise shrink the whole city into one pile of pins; it is still there, a swipe away.
+function corePoints(items) {
+  const pts = items.map((p) => [p.lat, p.lon]);
+  if (pts.length < 8) return pts;
+  const mid = (i) => pts.map((x) => x[i]).sort((a, b) => a - b)[pts.length >> 1],
+    m = { lat: mid(0), lon: mid(1) },
+    far = pts.map((x) => hav(m, { lat: x[0], lon: x[1] })),
+    cut = [...far].sort((a, b) => a - b)[Math.floor(pts.length * 0.85)];
+  return pts.filter((_, i) => far[i] <= Math.max(cut, 3));
+}
+const PIN_NUMBERED = 10;
 // City dots and big result sets are canvas circles: their look lives here, not in CSS.
 const DOT_OVER = 250;
 let dotRenderer = null;
@@ -310,15 +333,21 @@ let dotRenderer = null;
 // so they stand off the map. Saved and focused places are solid.
 const LaneDots = L.Canvas.extend({
   _updateCircle(layer) {
+    // Far out, where hundreds of cities crowd together, the dots draw smaller. The tap area
+    // stays the same size.
+    const r = layer._radius,
+      z = this._map?.getZoom() ?? 5;
+    layer._radius = r * (z < 3 ? 0.7 : z < 4 ? 0.85 : 1);
     L.Canvas.prototype._updateCircle.call(this, layer);
     const o = layer.options;
-    if (!o.hole || layer._empty()) return;
+    if (!o.hole || layer._empty()) return void (layer._radius = r);
     const ctx = this._ctx,
       p = layer._point;
     ctx.beginPath();
     ctx.arc(p.x, p.y, Math.max(1.5, layer._radius * 0.4), 0, Math.PI * 2);
     ctx.fillStyle = o.hole;
     ctx.fill();
+    layer._radius = r;
   },
 });
 let dotInk = null;
@@ -615,7 +644,7 @@ function drawAtlasLabels() {
           p.name.length > 24 ? p.name.slice(0, 23) + '…' : p.name,
           'place',
           11,
-          19,
+          (popularityRank(p) || 99) <= PIN_NUMBERED ? 19 : 10,
         );
     // Cities from a regional view in, in the guide's own order.
     if (z >= 4 && (z < 11 || !placeMode))

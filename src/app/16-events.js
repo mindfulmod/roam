@@ -229,6 +229,8 @@ document.addEventListener('click', (e) => {
     location.hash = '#/trip';
   } else if (a === 'map-kind') {
     mapKind = id;
+    // Diet choices belong to Eat; a leftover one would empty See, Shop or Saved.
+    if (id !== 'eat') mapDiet = $('#map-diet').value = 'all';
     $$('[data-action="map-kind"]').forEach((x) =>
       x.classList.toggle('active', x.dataset.id === id),
     );
