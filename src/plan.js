@@ -867,7 +867,7 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
     // Jumps only help once the plan is long.
     full.length >= 3
       ? `<nav class="pl-jump" aria-label="Parts of the plan">${full

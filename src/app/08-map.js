@@ -238,7 +238,8 @@ function renderMapPins(fit = false) {
             iconSize: big ? [32, 32] : [44, 44],
             iconAnchor: big ? [16, 16] : [22, 22],
           }),
-          zIndexOffset: big ? 100 : 0,
+          // Higher picks sit on top where pins touch (1 over 8, not hidden under it).
+          zIndexOffset: big ? 20000 - popularityRank(p) * 1000 : 0,
         });
     if (isMobile())
       m.on('click', (e) => {

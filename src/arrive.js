@@ -39,7 +39,7 @@ function arTime([a, b]) {
     m < 60
       ? `${m}`
       : `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
-  if (b > 60) return a === b ? t(a) : `${t(a)}–${t(b)}`;
+  if (b > 60) return a === b ? t(a) : `${a < 60 ? a + ' min' : t(a)}–${t(b)}`;
   return a === b ? `${a} min` : `${a}–${b} min`;
 }
 // "¥330", "¥970–1,490", "free", plus your own money underneath when it differs.
