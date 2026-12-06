@@ -235,8 +235,8 @@
   height: 16px;
 }
 /* The place sheet's "In rain" tile (data/roof.json). */
-.g-roof {
-  display: inline-flex;
+.g-tile .g-roof {
+  display: flex;
   align-items: center;
   gap: 6px;
 }

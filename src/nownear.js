@@ -99,10 +99,12 @@ function nnFits(p, mood, rain) {
   if (mood === 'eat') return p.kind === 'eat';
   if (mood === 'rest') {
     const first = (p.experienceTypes || [])[0];
+    // Quiet places to sit: cafés, sweets, baths, gardens, and short visits to a temple or church.
     const calm =
       NN_REST.test(p.name) ||
       (p.kind === 'eat' && NN_REST.test(p.cuisine || '')) ||
-      (first === 'Nature' && /garden|park/i.test(p.name));
+      (first === 'Nature' && /garden|park/i.test(p.name)) ||
+      (first === 'Spiritual' && p.duration <= 1.5);
     if (!calm || p.kind === 'shop') return false;
     // A big park is no rest in the rain; a café or a bath still is.
     return !(rain && roof <= 0);
@@ -114,15 +116,28 @@ function nnFits(p, mood, rain) {
 function nnList(c, mood, from, rain) {
   const part = nnPart(),
     saved = new Set(S.saved);
-  return (c.items || [])
-    .map((x) => P[x.id] || x)
-    .filter((p) => Number.isFinite(p.lat) && nnFits(p, mood, rain))
+  const all = (c.items || []).map((x) => P[x.id] || x).filter((p) => Number.isFinite(p.lat)),
+    fit = all.filter((p) => nnFits(p, mood, rain));
+  // Few calm spots in town (or all of them out in the rain): a quiet gallery or a seat with a
+  // drink will do, after the calm ones.
+  const extra = new Set();
+  if (mood === 'rest' && fit.length < 3)
+    for (const p of all) {
+      const roof = nnIndoor(p),
+        first = (p.experienceTypes || [])[0];
+      if (fit.includes(p) || !nnFits(p, p.kind === 'eat' ? 'eat' : 'see', rain)) continue;
+      if (p.kind === 'eat' ? roof > (rain ? 0 : -1) : first === 'Art' && roof > 0) extra.add(p);
+    }
+  fit.push(...extra);
+  return fit
     .map((p) => {
       const min = nnWalk(hav(from, p)),
         parts = placeParts(p),
         late = parts && !parts[part];
       let score = min;
-      if (late) score += mood === 'eat' ? 40 : 15;
+      // Food and evenings keep hours: a lunch spot at 9 pm, a museum after dark, often shut.
+      if (late) score += mood === 'eat' || part === 3 ? 40 : 15;
+      if (extra.has(p)) score += 10;
       if (saved.has(p.id)) score -= 8;
       if (S.visited.includes(p.id)) score += 25;
       if (rain && nnIndoor(p) > 0) score -= 5;
@@ -167,10 +182,12 @@ function nnSheet() {
     ? rows
         .map(
           ({ p, min, late }) =>
-            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : late ? `<small>${icon('clock')}${nnBest(p)}</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
+            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${late ? `<small>${icon('clock')}${nnBest(p)}</small>` : S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
         )
         .join('')
-    : `<li class="nn-none">${icon('compass')}Nothing close for this one. Try another.</li>`;
+    : rain
+      ? `<li class="nn-none">${icon('umbrella')}All out in the open here. Try Eat.</li>`
+      : `<li class="nn-none">${icon('compass')}Nothing close for this one. Try another.</li>`;
   const pick = froms
     .map(
       (f) =>
