@@ -38,6 +38,11 @@ for (const c of cities) {
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
 }
+// Where to stay (data/stay.json, src/wherestay.js): a few areas per city, with the date checked.
+const stayAreas = await readJson('data/stay.json');
+for (const c of cities)
+  if (stayAreas.cities[c.id])
+    c.stayAreas = { ...stayAreas.cities[c.id], checked: stayAreas.checked };
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -104,6 +109,7 @@ const CITY_DETAIL = [
   'say',
   'money',
   'arrive',
+  'stayAreas',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -264,6 +270,8 @@ const css =
   '\n' +
   (await read('src/arrive.css')) +
   '\n' +
+  (await read('src/wherestay.css')) +
+  '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
@@ -275,6 +283,8 @@ const js = [
   await read('vendor/leaflet/leaflet.js'),
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  // Which cities have a Where to stay card, known before their details load (the trip's list).
+  `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   ...(await Promise.all(FEATURE_FILES.filter((f) => !skyFile || f !== SKY_SRC).map(read))),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),

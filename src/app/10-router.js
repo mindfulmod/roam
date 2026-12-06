@@ -46,6 +46,7 @@ function route() {
   closeModal();
   storyLeave();
   socLeave();
+  wsLeave();
   logLeave();
   tripLogLeave();
   plLeave();

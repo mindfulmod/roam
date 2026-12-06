@@ -33,6 +33,7 @@ export const FEATURE_FILES = [
   'src/money.js',
   'src/arrive.js',
   'src/offline.js',
+  'src/wherestay.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))

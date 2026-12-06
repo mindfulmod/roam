@@ -326,6 +326,75 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Where to stay (data/stay.json, src/wherestay.js): 2-4 areas per city, each pictured by one of
+// the city's own places near it, with tags and meters the card knows.
+{
+  const stay = await readJson('data/stay.json'),
+    TAGS = [
+      'first',
+      'food',
+      'night',
+      'quiet',
+      'budget',
+      'family',
+      'shop',
+      'luxe',
+      'nature',
+      'beach',
+      'hub',
+      'old',
+    ],
+    KEYS = [
+      'name',
+      'local',
+      'lat',
+      'lon',
+      'r',
+      'photo',
+      'for',
+      'walk',
+      'trains',
+      'price',
+      'night',
+      'note',
+    ];
+  if (!stay.checked) err('stay: no checked date');
+  for (const [id, s] of Object.entries(stay.cities)) {
+    if (!meta.cityOrder.includes(id)) {
+      err(`stay: "${id}" is no city of ours`);
+      continue;
+    }
+    const c = await readJson(`data/cities/${id}.json`);
+    if (!Array.isArray(s.areas) || s.areas.length < 2 || s.areas.length > 4)
+      err(`stay ${id}: needs 2 to 4 areas`);
+    if (!s.sources?.length || s.sources.some((x) => !x.title || !/^https:\/\//.test(x.url)))
+      err(`stay ${id}: needs sources`);
+    const photosUsed = new Set();
+    for (const a of s.areas || []) {
+      const w = `stay ${id} ${a.name}`;
+      for (const k of Object.keys(a)) if (!KEYS.includes(k)) err(`${w}: unknown key ${k}`);
+      if (!a.name || !a.note || a.note.length > 60)
+        err(`${w}: needs a name and a note of 60 or fewer`);
+      if (!Number.isFinite(a.lat) || !Number.isFinite(a.lon)) err(`${w}: bad position`);
+      else if (km(a, c) > 60) err(`${w}: ${Math.round(km(a, c))} km from the city`);
+      if (!(a.r >= 200 && a.r <= 4000)) err(`${w}: radius 200-4000 m`);
+      if (
+        !Array.isArray(a.for) ||
+        !a.for.length ||
+        a.for.length > 3 ||
+        a.for.some((t) => !TAGS.includes(t))
+      )
+        err(`${w}: 1-3 known tags`);
+      for (const k of ['walk', 'trains', 'price', 'night'])
+        if (![1, 2, 3].includes(a[k])) err(`${w}: ${k} is 1-3`);
+      const p = c.items.find((i) => i.id === a.photo);
+      if (!p) err(`${w}: photo ${a.photo} is not one of the city's places`);
+      else if (km(a, p) > 3) err(`${w}: photo place is ${km(a, p).toFixed(1)} km away`);
+      if (photosUsed.has(a.photo)) err(`${w}: photo used twice`);
+      photosUsed.add(a.photo);
+    }
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(
