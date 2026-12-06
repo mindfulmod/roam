@@ -1,0 +1,115 @@
+// Getting around, day to day. Once a traveller is in town, the small daily worries are how to pay
+// for a ride, which app finds the way and calls a car, whether to walk or ride to the next place,
+// and when the last train goes. Each city can carry a short card for that (Practical tab, under
+// Getting in), and every trip day in Today gets walk or ride times between its stops, each one a
+// tap to directions in Maps. The leg times work in every city: they only need the places' spots.
+//
+// Data: data/around.json cities{id:{pay:[[kind, words]], apps:[[name, map|taxi]], ride?:[a,b]
+// (one ride, local money), taxi?:[a,b] (a 15-minute taxi), last?, pass?:[name, cost], tip?, url,
+// src?}}, attached as c.around by build.mjs (CITY_DETAIL, so the trip's offline copy keeps it).
+
+const MV_PAY_ICON = {
+  ic: 'card',
+  phone: 'phone',
+  tap: 'card',
+  cash: 'coin',
+  app: 'phone',
+  pass: 'calendar',
+  no: 'close',
+};
+const MV_CHECKED = 'Dec 2026';
+// Up to this many minutes on foot, a leg between stops is a walk; past it, a ride.
+const MV_WALK_MAX = 20;
+
+// One leg: walk minutes, or a rough ride time by transit (or taxi where transit is thin).
+function mvLeg(a, b, c) {
+  const km = hav(a, b),
+    walk = Math.max(1, Math.round((km * 1.25 * 60) / 4.5));
+  if (walk <= MV_WALK_MAX) return { by: 'walk', min: walk, mode: 'walking' };
+  const transit = (c.guide?.transit?.[0] ?? 3) >= 3,
+    min = transit ? 8 + (km * 1.3 * 60) / 20 : 4 + (km * 1.3 * 60) / 25;
+  return {
+    by: transit ? 'train' : 'taxi',
+    min: Math.max(10, Math.round(min / 5) * 5),
+    mode: transit ? 'transit' : 'driving',
+  };
+}
+function mvLegWords(l) {
+  return l.by === 'walk'
+    ? `${l.min} min walk`
+    : `About ${l.min} min by ${l.by === 'train' ? 'train or bus' : 'taxi'}`;
+}
+
+// A small road sign between two stops in Today's row: an icon and minutes; tap for directions.
+function mvLegHtml(a, b, c) {
+  if (!Number.isFinite(a?.lat) || !Number.isFinite(b?.lat)) return '';
+  const l = mvLeg(a, b, c);
+  return `<a class="mv-leg mv-${l.by}" href="${esc(mapsDirections([a, b], l.mode))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${mvLegWords(l)} to ${b.name || 'the next stop'}: directions`)}">${icon(l.by === 'walk' ? 'walk' : l.by)}<b>${l.by === 'walk' ? '' : '~'}${l.min}</b><small>min</small></a>`;
+}
+
+// Today's stops with the legs between them, starting from the stay when it is on the map.
+function mvStopsHtml(c, items, stopHtml) {
+  const st = S.stays[c.id],
+    from = st && Number.isFinite(st.lat) ? { ...st, name: 'Your stay' } : null;
+  let prev = from,
+    out = from
+      ? `<span class="mv-from" title="From your stay">${icon('pin')}<small>Stay</small></span>`
+      : '';
+  for (const p of items) {
+    if (prev) out += mvLegHtml(prev, p, c);
+    out += stopHtml(p);
+    prev = p;
+  }
+  return out;
+}
+
+// The line under Today's stops: how to pay and when the last ride goes, a tap to the full card.
+function mvTodayHtml(c) {
+  const a = c.around;
+  if (!a) return '';
+  const pay = a.pay.find(([k]) => k !== 'no');
+  return `<button type="button" class="mv-today" data-action="qg-jump" data-id="${c.id}" data-key="around" aria-label="Getting around ${esc(c.name)}">${pay ? `<span>${icon(MV_PAY_ICON[pay[0]] || 'card')}${esc(pay[1])}</span>` : ''}${a.last ? `<span>${icon('moon')}${esc(a.last)}</span>` : ''}${icon('arrow')}</button>`;
+}
+
+function mvCost(r, cur) {
+  return { local: mnRange(r, cur), home: mnHomeRange(r, cur) };
+}
+function mvTile(ico, label, r, cur) {
+  const k = mvCost(r, cur);
+  return `<li class="mv-tile">${icon(ico)}<small>${esc(label)}</small><b>${esc(k.local)}</b>${k.home ? `<small class="mv-home">${esc(k.home)}</small>` : ''}</li>`;
+}
+
+// The city's card on the Practical tab.
+function aroundHtml(c) {
+  const a = c.around;
+  if (!a) return '';
+  const cur = c.currency;
+  const pay = a.pay
+    .map(
+      ([k, t]) =>
+        `<li class="mv-pay mv-pay-${k}">${icon(MV_PAY_ICON[k] || 'card')}<span>${esc(t)}</span></li>`,
+    )
+    .join('');
+  const tiles = [
+    a.ride && mvTile('train', 'One ride', a.ride, cur),
+    a.taxi && mvTile('taxi', '15 min taxi', a.taxi, cur),
+    a.pass && mvTile('calendar', a.pass[0], [a.pass[1], a.pass[1]], cur),
+    a.last &&
+      `<li class="mv-tile mv-last">${icon('moon')}<small>Last ride</small><b>${esc(a.last)}</b></li>`,
+  ].filter(Boolean);
+  const roles = [
+    ['map', 'map', 'Find the way'],
+    ['taxi', 'taxi', 'Call a car'],
+  ]
+    .map(([role, ico, label]) => {
+      const xs = a.apps.filter((x) => x[1] === role).map((x) => x[0]);
+      return xs.length
+        ? `<li class="mv-app">${icon(ico)}<small>${label}</small><b>${esc(xs.join(' · '))}</b></li>`
+        : '';
+    })
+    .join('');
+  const links = [external(a.url, 'Wikivoyage ↗'), a.src && external(a.src, 'Official ↗')]
+    .filter(Boolean)
+    .join(' · ');
+  return `<section class="aroundcard" id="qg-around" aria-labelledby="mv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('route')}</span><div><h3 id="mv-h-${c.id}">Getting around</h3><p>Day to day in ${esc(c.name)}</p></div></header><h4 class="mv-sub">Pay for rides</h4><ul class="mv-pays">${pay}</ul>${tiles.length ? `<ul class="mv-tiles">${tiles.join('')}</ul>` : ''}${roles ? `<ul class="mv-apps">${roles}</ul>` : ''}${a.tip ? `<p class="mv-tip">${icon('star')}<span>${esc(a.tip)}</span></p>` : ''}<p class="mv-fine">Rough fares, each · checked ${esc(MV_CHECKED)} · ${links}</p></section>`;
+}
