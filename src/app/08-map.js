@@ -5,11 +5,18 @@ let parkedMap = null;
 // Leaflet finishes a zoom on a timer it does not cancel when a map is removed, so leaving a map
 // mid-zoom (a filter tap, then straight to another page) threw an error a moment later. Every
 // map in the app ends its zoom before it goes.
-const leafletRemove = L.Map.prototype.remove;
-L.Map.prototype.remove = function () {
-  if (this._animatingZoom) this._onZoomTransitionEnd();
-  return leafletRemove.call(this);
-};
+// Leaflet itself arrives with the rest of the app after the home page (loadMore in 01-core.js),
+// so these changes to it run once it is here.
+let LaneDots = null;
+function leafletSetup() {
+  if (LaneDots) return;
+  const leafletRemove = L.Map.prototype.remove;
+  L.Map.prototype.remove = function () {
+    if (this._animatingZoom) this._onZoomTransitionEnd();
+    return leafletRemove.call(this);
+  };
+  LaneDots = L.Canvas.extend(laneDotsLook);
+}
 const mapLook = () =>
   [document.documentElement.dataset.theme || '', isMobile(), JSON.stringify(S.stays)].join('|');
 function parkMap() {
@@ -332,7 +339,7 @@ const DOT_OVER = 250;
 let dotRenderer = null;
 // Map dots are drawn like the app's icons: an orange ring around a punched centre, edged in white
 // so they stand off the map. Saved and focused places are solid.
-const LaneDots = L.Canvas.extend({
+const laneDotsLook = {
   _updateCircle(layer) {
     // Far out, where hundreds of cities crowd together, the dots draw smaller. The tap area
     // stays the same size.
@@ -350,7 +357,7 @@ const LaneDots = L.Canvas.extend({
     ctx.fill();
     layer._radius = r;
   },
-});
+};
 let dotInk = null;
 function dotStyle(p, isCity, focused = false) {
   // Theme colours are read once per drawing, not once per dot.

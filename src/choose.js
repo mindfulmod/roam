@@ -24,6 +24,11 @@ const MOODS = [
     [10, '10 days'],
     [14, '2 weeks'],
   ];
+// Words that lean a city towards a mood (scripts/build.mjs counts them with the same patterns).
+const MOOD_WORDS = {
+  beach: /beach|island|snorkel|lagoon|reef|surf/g,
+  quiet: /quiet|calm|slow|village|unhurried|peaceful/g,
+};
 let moodCache = null,
   chooseShown = 3,
   chooseView = 'list',
@@ -35,13 +40,16 @@ let moodCache = null,
 function moodScores() {
   if (moodCache) return moodCache;
   const raw = {},
-    words = (c, re) =>
-      (
-        [c.tagline, c.summary, ...c.items.map((p) => p.name + ' ' + p.summary)]
-          .join(' ')
-          .toLowerCase()
-          .match(re) || []
-      ).length;
+    // The hosted build counts these words ahead (c.mw), since summaries arrive after home draws.
+    words = (c, k) =>
+      c.mw
+        ? c.mw[k === 'beach' ? 0 : 1]
+        : (
+            [c.tagline, c.summary, ...c.items.map((p) => p.name + ' ' + p.summary)]
+              .join(' ')
+              .toLowerCase()
+              .match(MOOD_WORDS[k]) || []
+          ).length;
   for (const c of CITIES) {
     const see = c.items.filter((p) => p.kind === 'see'),
       eat = c.items.filter((p) => p.kind === 'eat'),
@@ -55,12 +63,9 @@ function moodScores() {
       food: eat.length + 2 * eat.filter((p) => p.michelin).length,
       nature: share(['Nature', 'Adventure']),
       history: share(['History', 'Architecture', 'Spiritual', 'Art']),
-      beach: words(c, /beach|island|snorkel|lagoon|reef|surf/g),
+      beach: words(c, 'beach'),
       bigcity: big,
-      quiet:
-        (big ? 0 : 1) +
-        share(['Nature']) * 0.5 +
-        (words(c, /quiet|calm|slow|village|unhurried|peaceful/g) ? 0.3 : 0),
+      quiet: (big ? 0 : 1) + share(['Nature']) * 0.5 + (words(c, 'quiet') ? 0.3 : 0),
     };
   }
   moodCache = {};

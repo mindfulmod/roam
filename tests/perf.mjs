@@ -110,19 +110,38 @@ async function phone({ sw = false, state, clock } = {}) {
 
 async function load(page, hash = '#/', again = false) {
   const t0 = Date.now();
-  if (again) await page.reload();
-  else await page.goto(origin + '/' + hash);
-  await page.waitForFunction(() => document.querySelector('#app')?.children.length > 0, null, {
-    timeout: 120000,
-  });
+  // Ready means the real page is drawn and works: not the boot picture, not a loading shape. The
+  // browser's load event is not waited for (it also waits on photos and files fetched later).
+  if (again) await page.reload({ waitUntil: 'commit' });
+  else await page.goto(origin + '/' + hash, { waitUntil: 'commit' });
+  await page.waitForFunction(
+    () => {
+      const app = document.querySelector('#app');
+      return app?.children.length > 0 && !app.querySelector('#boot, .skel-page');
+    },
+    null,
+    { timeout: 120000, polling: 50 },
+  );
   const ready = Date.now() - t0;
+  // Every other page needs the rest of the words and the map library (loadMore, hosted build).
+  await page.waitForFunction(() => typeof moreDone === 'undefined' || moreDone, null, {
+    timeout: 120000,
+    polling: 50,
+  });
+  const rest = Date.now() - t0;
   await page.waitForTimeout(1500);
   const p = await page.evaluate(() => ({
     fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0,
     lcp: window.__perf.lcp,
     blocked: window.__perf.long,
   }));
-  return { ready, fcp: Math.round(p.fcp), lcp: Math.round(p.lcp), blocked: Math.round(p.blocked) };
+  return {
+    ready,
+    rest,
+    fcp: Math.round(p.fcp),
+    lcp: Math.round(p.lcp),
+    blocked: Math.round(p.blocked),
+  };
 }
 
 // Time from changing the address to the next drawn frame.
