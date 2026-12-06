@@ -33,12 +33,17 @@ const MN_KIND = Object.fromEntries(MN_KINDS.map((k) => [k[0], k]));
 // Money in a currency, the way price tags show it there ("¥1,000", "€20", "$200" in Mexico).
 function mnFmt(n, cur, display = 'narrowSymbol') {
   try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: cur,
-      currencyDisplay: display,
-      maximumFractionDigits: Math.abs(n) < 10 && n % 1 ? 2 : 0,
-    }).format(n);
+    // US dollars shown to someone whose own money is another dollar: "US$0.80", not "$0.80".
+    const us = cur === 'USD' && budgetCurrency() !== 'USD' ? 'US' : '';
+    return (
+      us +
+      new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: cur,
+        currencyDisplay: display,
+        maximumFractionDigits: Math.abs(n) < 10 && n % 1 ? 2 : 0,
+      }).format(n)
+    );
   } catch (e) {
     return `${cur} ${num(Math.round(n))}`;
   }

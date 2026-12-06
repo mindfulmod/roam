@@ -219,6 +219,39 @@ const scenes = {
     clock: '2027-07-11T20:30:00',
     click: '.nn-mood[data-key=see]',
   }),
+  // Pack for this trip (PR #257): July Japan + Paris, a winter trip with snow, and no dates yet.
+  pack: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-06-25T10:00:00',
+    click: '[data-action="pk-open"]',
+  }),
+  packwinter: plain('#/trip', {
+    state: {
+      ...TRIP,
+      trip: ['reykjavik', 'helsinki', 'marrakech'],
+      days: { reykjavik: 3, helsinki: 2, marrakech: 3 },
+      startDate: '2027-01-12',
+      saved: [],
+      stays: {},
+    },
+    clock: '2027-01-02T10:00:00',
+    click: '[data-action="pk-open"]',
+  }),
+  packnodate: plain('#/trip', {
+    state: { ...TRIP, startDate: '' },
+    click: '[data-action="pk-open"]',
+  }),
+  todaywinter: plain('#/trip', {
+    state: {
+      ...TRIP,
+      trip: ['reykjavik', 'helsinki', 'marrakech'],
+      days: { reykjavik: 3, helsinki: 2, marrakech: 3 },
+      startDate: '2027-01-12',
+      saved: [],
+      stays: {},
+    },
+    clock: '2027-01-13T10:00:00',
+  }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',

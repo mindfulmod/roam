@@ -48,7 +48,8 @@ function arCost(r, cur) {
   return { local: mnRange(r, cur), home: mnHomeRange(r, cur) };
 }
 
-function arWay(w, cur) {
+function arWay(w, cur, solo) {
+  if (solo && w.easy) w = { ...w, easy: false };
   const k = arCost(w.cost, cur),
     word = AR_WORD[w.by] || w.by;
   const label = `${word}${w.line ? ': ' + w.line : ''} to ${w.to}, ${arTime(w.min)}, ${k.local}${w.easy ? ', the easy way' : ''}`;
@@ -57,7 +58,7 @@ function arWay(w, cur) {
 
 function arHub(h, cur, open) {
   const head = `<span class="ar-stamp" aria-hidden="true">${icon(AR_HUB[h.kind] || 'pin')}${h.code ? `<b>${esc(h.code)}</b>` : ''}</span><span class="ar-hubname">${esc(h.name)}</span>`;
-  return `<details class="ar-hub"${open ? ' open' : ''}><summary>${head}${icon('down')}</summary><ul class="ar-ways">${h.ways.map((w) => arWay(w, cur)).join('')}</ul></details>`;
+  return `<details class="ar-hub"${open ? ' open' : ''}><summary>${head}${icon('down')}</summary><ul class="ar-ways">${h.ways.map((w) => arWay(w, cur, h.ways.length === 1)).join('')}</ul></details>`;
 }
 
 // The whole card. `today` makes it the slimmer version inside the Today card.
@@ -74,9 +75,29 @@ function arriveHtml(c, today = false) {
       .filter((h, i, xs) => xs.findIndex((x) => x.url === h.url) === i)
       .map((h) => external(h.url, esc(h.code || h.name) + ' ↗'))
       .join(' · ');
-  const fine = `<p class="ar-fine">${icon('star')} the easy way · rough fares, each · checked ${esc(AR_CHECKED)}<br>${links}</p>`;
+  // Say only what the card shows: no star key without a star, no "fares" when it is all free.
+  const ways = a.hubs.flatMap((h) => (h.ways.length > 1 ? h.ways : [])),
+    paid = a.hubs.some((h) => h.ways.some((w) => w.cost?.[1])),
+    key = [
+      ways.some((w) => w.easy) && `${icon('star')} the easy way`,
+      paid && 'rough fares, each',
+      `checked ${esc(AR_CHECKED)}`,
+    ].filter(Boolean);
+  const fine = `<p class="ar-fine">${key.join(' · ')}<br>${links}</p>`;
+  // The badge and line say what you arrive at: a station-only town shows a train, not a plane.
+  const kinds = new Set(a.hubs.map((h) => h.kind)),
+    only = kinds.size === 1 ? [...kinds][0] : '',
+    badge = AR_HUB[only] || 'plane',
+    from =
+      only === 'rail' || only === 'bus'
+        ? 'From the station to town'
+        : only === 'port'
+          ? 'From the port to town'
+          : only === 'air'
+            ? 'From the airport to town'
+            : 'From the airport or station to town';
   if (today)
     return `<div class="ar-today">${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}</div>`;
-  return `<section class="arrivecard" id="city-arrive" aria-labelledby="ar-h-${c.id}"><header class="ar-head"><span class="ar-badge" aria-hidden="true">${icon('plane')}</span><div><h3 id="ar-h-${c.id}">Getting in</h3><p>From the airport or station to town</p></div></header>${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}${fine}</section>`;
+  return `<section class="arrivecard" id="city-arrive" aria-labelledby="ar-h-${c.id}"><header class="ar-head"><span class="ar-badge" aria-hidden="true">${icon(badge)}</span><div><h3 id="ar-h-${c.id}">Getting in</h3><p>${from}</p></div></header>${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}${fine}</section>`;
 }
 const AR_CHECKED = 'Dec 2026';

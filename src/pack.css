@@ -39,6 +39,7 @@
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px; /* snap keeps the first tag off the screen edge */
   scrollbar-width: none;
 }
 .pk-tiles::-webkit-scrollbar {
