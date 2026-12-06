@@ -491,6 +491,34 @@ for (const id of meta.cityOrder) {
       err(`roof ${id}: parts of the day are am mid pm eve`);
   }
 }
+// Crowds and queues (data/crowd.json, src/crowd.js): known places, known words, a calmer place
+// in the same city.
+{
+  const crowd = await readJson('data/crowd.json'),
+    cityOf = new Map();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) cityOf.set(p.id, id);
+  if (!crowd.checked) err('crowd: no checked date');
+  const CALM = ['early', 'open', 'mid', 'pm', 'late', 'eve'];
+  for (const [id, v] of Object.entries(crowd.places)) {
+    const w = `crowd ${id}`;
+    if (!cityOf.has(id)) err(`${w}: no place of ours`);
+    if (![1, 2, 3].includes(v.busy)) err(`${w}: busy is 1, 2 or 3`);
+    if (!CALM.includes(v.calm)) err(`${w}: calm is one of ${CALM.join(' ')}`);
+    if (
+      v.shut &&
+      (!Array.isArray(v.shut) ||
+        !v.shut.length ||
+        v.shut.some((d) => !Number.isInteger(d) || d < 0 || d > 6))
+    )
+      err(`${w}: shut is weekdays 0 (Sunday) to 6`);
+    if (v.alt && (v.alt === id || cityOf.get(v.alt) !== cityOf.get(id)))
+      err(`${w}: alt must be another place in the same city`);
+    if ('wd' in v && v.wd !== false) err(`${w}: wd is only ever false`);
+    const extra = Object.keys(v).filter((k) => !['busy', 'calm', 'shut', 'alt', 'wd'].includes(k));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(
