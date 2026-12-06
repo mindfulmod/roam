@@ -90,3 +90,58 @@ test('a US traveller gets the US line; with no signal the map links become a hin
   await page.context().setOffline(false);
   assert.deepEqual(page.errors, []);
 });
+
+test('phone check: every number a button, long words whole, right-to-left words, plain watch line', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/city/berlin?tab=arrival',
+    viewport: { width: 360, height: 740 },
+  });
+  await page.waitForSelector('.helpcard');
+  // Five-digit numbers, "a or b" and lists in brackets all become call buttons with a label.
+  const calls = await page.evaluate(() =>
+    [
+      '10111 police · 10177 ambulance · 112 from mobiles',
+      '999 or 112',
+      '112 (129 police, 127 ambulance)',
+    ].map((t) => {
+      const d = document.createElement('div');
+      d.innerHTML = rdCalls(t);
+      return [...d.querySelectorAll('.rd-call')].map(
+        (a) => `${a.querySelector('b').textContent} ${a.querySelector('small').textContent}`,
+      );
+    }),
+  );
+  assert.deepEqual(calls, [
+    ['10111 Police', '10177 Ambulance', '112 From mobiles'],
+    ['999 All emergencies', '112 All emergencies'],
+    ['112 All emergencies', '129 Police', '127 Ambulance'],
+  ]);
+  // "Reisekrankenversicherung" shrinks to fit rather than breaking at a random letter.
+  await openSick(page);
+  await page.click('.helpcard .hp-tile[data-key="ambulance"]');
+  const fit = await page.evaluate(() => {
+    const b = document.querySelector('.hp-big .say-huge');
+    return {
+      size: parseFloat(getComputedStyle(b).fontSize),
+      wrap: getComputedStyle(b).overflowWrap,
+    };
+  });
+  assert.equal(fit.wrap, 'normal');
+  assert.ok(fit.size >= 32);
+  assert.deepEqual(page.errors, []);
+  // Arabic cards read right to left; a bare "Low." says what is low.
+  const ar = await openApp(browser, origin, {
+    hash: '#/city/abu-dhabi?tab=arrival',
+    state: { budget: { origin: 'toronto', currency: 'CAD' } },
+  });
+  await ar.waitForSelector('.helpcard');
+  await ar.evaluate(() =>
+    document.querySelectorAll('#city-help details').forEach((d) => (d.open = true)),
+  );
+  assert.equal(
+    await ar.$eval('.helpcard .help-word b', (b) => getComputedStyle(b).direction),
+    'rtl',
+  );
+  assert.match(await ar.textContent('.helpcard .help-watch'), /^Pickpockets: /);
+  assert.deepEqual(ar.errors, []);
+});
