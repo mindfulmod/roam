@@ -155,7 +155,7 @@ function wuPanel(key, id, m) {
     v = wuGet(id);
   if (key === 'days') return wuDaysHtml(st, v);
   if (key === 'story')
-    return `<div class="wu-draft">${st.cover && PHOTO[st.cover] ? `<img src="${esc(PHOTO[st.cover].data)}" alt="" decoding="async">` : `<span class="wu-noimg">${icon('route')}</span>`}<div><label class="sr-only" for="wu-title">Title</label><input id="wu-title" class="wu-title" maxlength="80" value="${esc(st.title)}" placeholder="${esc(st.draftTitle || '')}"><label class="sr-only" for="wu-blurb">One line</label><input id="wu-blurb" class="wu-blurb" maxlength="120" value="${esc(st.blurb)}" placeholder="${esc(st.draftBlurb || '')}"></div></div><div class="wu-foot"><span></span><button class="btn" data-action="wu-ok" data-id="story">Looks good</button></div>`;
+    return `<div class="wu-draft">${st.cover && PHOTO[st.cover] ? `<img src="${esc(PHOTO[st.cover].data)}" alt="" decoding="async">` : `<span class="wu-noimg">${icon('route')}</span>`}<div><label class="sr-only" for="wu-title">Title</label><textarea id="wu-title" class="wu-title" rows="1" maxlength="80" enterkeyhint="done" placeholder="${esc(st.draftTitle || '')}">${esc(st.title)}</textarea><label class="sr-only" for="wu-blurb">One line</label><textarea id="wu-blurb" class="wu-blurb" rows="1" maxlength="120" enterkeyhint="done" placeholder="${esc(st.draftBlurb || '')}">${esc(st.blurb)}</textarea></div></div><div class="wu-foot"><span></span><button class="btn" data-action="wu-ok" data-id="story">Looks good</button></div>`;
   const friends = st.shared && bkSignedIn();
   return `<div class="wu-post" data-story="${esc(id)}">${wuCard?.id === id ? `<img src="${wuCard.url}" alt="Postcard of the trip">` : `<span class="wu-wait">${icon('route')}</span>`}</div><div class="wu-acts"><button class="btn" data-action="wu-send">${icon('share')} Send</button><button class="btn ghost" data-action="wu-save">${icon('download')} Save</button>${friends ? `<button class="btn ghost" data-action="wu-friends">${icon('friends')} Who can see it</button>` : ''}</div>`;
 }
@@ -169,10 +169,13 @@ function wuDaysHtml(st, v) {
     pick = v.day[d.date],
     many = days.length > 9,
     last = i === days.length - 1;
-  const pips = many
-    ? `<span class="wu-of">${i + 1} / ${days.length}</span>`
-    : `<span class="wu-pips" aria-hidden="true">${days.map((x, j) => `<i class="${j === i ? 'on' : v.day[x.date] || v.feel[x.date] ? 'did' : ''}"></i>`).join('')}</span>`;
-  return `<div class="wu-days" data-date="${esc(d.date)}"><div class="wu-dayhead">${pips}<span class="wu-dayname"><b>Day ${i + 1}</b>${esc(d.city || '')}</span><button class="wu-best${v.best === d.date ? ' on' : ''}" data-action="wu-best" aria-pressed="${v.best === d.date}" aria-label="Best day">${icon('star')}</button></div>${
+  const pips =
+    days.length < 2
+      ? ''
+      : many
+        ? `<span class="wu-of">${i + 1} / ${days.length}</span>`
+        : `<span class="wu-pips" aria-hidden="true">${days.map((x, j) => `<i class="${j === i ? 'on' : v.day[x.date] || v.feel[x.date] ? 'did' : ''}"></i>`).join('')}</span>`;
+  return `<div class="wu-days" data-date="${esc(d.date)}"><div class="wu-dayhead">${pips}<span class="wu-dayname"><b>Day ${i + 1}</b>${d.city ? `<span>${esc(d.city)}</span>` : ''}</span>${days.length > 1 ? `<button class="wu-best${v.best === d.date ? ' on' : ''}" data-action="wu-best" aria-pressed="${v.best === d.date}" aria-label="Best day">${icon('star')}</button>` : ''}</div>${
     ids.length
       ? `<div class="wu-strip" role="radiogroup" aria-label="Photo of day ${i + 1}">${ids
           .map(
@@ -312,6 +315,7 @@ async function wuMakeCard(id) {
   return wuCard;
 }
 function wuFillCard() {
+  wuGrow();
   const box = $('.wu-post');
   if (!box || box.querySelector('img')) return;
   const id = box.dataset.story;
@@ -408,7 +412,29 @@ function wuPanelDraw() {
   const box = $('.wu-panel');
   if (!box || !storyNow) return wuDraw();
   box.innerHTML = wuPanel(wuOpen || 'days', storyNow.id, storyNow);
+  wuGrow();
 }
+// The title and line wrap onto as many lines as they need (a phone is too narrow for one), but
+// stay one line of text: Enter is done, and a pasted line break becomes a space.
+const wuOneLine = (x) =>
+  String(x || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+function wuGrow(el) {
+  for (const t of el ? [el] : document.querySelectorAll('.wu-draft textarea')) {
+    t.style.height = 'auto';
+    t.style.height = t.scrollHeight + 2 + 'px';
+  }
+}
+document.addEventListener('input', (e) => {
+  if (e.target.matches?.('.wu-draft textarea')) wuGrow(e.target);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches?.('.wu-draft textarea')) {
+    e.preventDefault();
+    e.target.blur();
+  }
+});
 function wuTick(id, key) {
   wuSet(id, (v) => (v.done = [...new Set([...v.done, key])]));
   wuOpen = null;
@@ -466,8 +492,8 @@ document.addEventListener('click', (e) => {
     const key = b.dataset.id;
     if (key === 'story') {
       const st = storyNow.st,
-        t = $('#wu-title')?.value.trim() || '',
-        l = $('#wu-blurb')?.value.trim() || '';
+        t = wuOneLine($('#wu-title')?.value),
+        l = wuOneLine($('#wu-blurb')?.value);
       wuSet(id, (v) => {
         v.title = t && t !== st.draftTitle ? t : '';
         v.blurb = l && l !== st.draftBlurb ? l : '';

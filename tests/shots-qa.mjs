@@ -84,6 +84,41 @@ const WRAP = `(async () => {
   }
   localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops }));
 })()`;
+// Story finish (#272): a logged trip of any shape. stops = [[place, date], …], photos per stop,
+// wrap = what is already picked (roam-wrapup for the story id), extra = more js inside the seed.
+const wuSeed = (stops, per = 2, wrap = null) => `(async () => {
+  while (!moreDone) await new Promise((ok) => setTimeout(ok, 100));
+  const list = ${JSON.stringify(stops)};
+  let n = 0;
+  const stops = [];
+  for (const [i, [place, date]] of list.entries()) {
+    const photos = [];
+    for (let k = 0; k < ${per}; k++) {
+      n++;
+      const id = 'uqa' + String(n).padStart(5, '0');
+      const cv = document.createElement('canvas'); cv.width = 800; cv.height = 600;
+      const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 800, 600);
+      gr.addColorStop(0, 'hsl(' + n * 40 + ' 60% 60%)'); gr.addColorStop(1, 'hsl(' + (n * 40 + 120) + ' 40% 35%)');
+      g.fillStyle = gr; g.fillRect(0, 0, 800, 600);
+      await tlpPut(id, { blob: await new Promise((ok) => cv.toBlob(ok, 'image/jpeg')) });
+      photos.push({ id });
+    }
+    stops.push({ uid: 's' + i, date, in: '10:00', out: '12:00', place, photos });
+  }
+  localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops }));
+  ${wrap ? `localStorage.setItem('roam-wrapup', JSON.stringify({ ['my-trip-' + list[0][1]]: ${JSON.stringify(wrap)} }));` : ''}
+})()`;
+const WU4 = [
+  ['tokyo-sensoji', '2027-07-10'],
+  ['tokyo-meiji', '2027-07-11'],
+  ['kyoto-kiyomizu', '2027-07-13'],
+  ['osaka-dotonbori', '2027-07-16'],
+];
+const WU_LONG = Array.from({ length: 14 }, (_, i) => [
+  ['fuji-five-lakes-chureito-pagoda', 'tokyo-sensoji', 'kyoto-kiyomizu'][i % 3],
+  '2027-07-' + String(10 + i).padStart(2, '0'),
+]);
+const WU9 = WU_LONG.slice(0, 9);
 const FOODJS = `localStorage.setItem('tr-food', JSON.stringify({ dont: ['meat','fish','shell','stock','egg','milk'], allergic: ['peanut','sesame'] }))`;
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
@@ -205,6 +240,74 @@ const scenes = {
       `localStorage.setItem('roam-wrapup', JSON.stringify({ 'my-trip-2027-07-10': { fav: ['uqa00001'], done: ['fav', 'story'] } }));\n})()`,
     ),
   }),
+  // Story finish (#272): days, story, home card; 1 day, 9 days, 14 days, no photos.
+  wudays: plain('#/story/my-trip-2027-07-10', { clock: '2027-07-20T10:00:00', js: wuSeed(WU4) }),
+  wuday2: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4, 2, {
+      day: { '2027-07-10': 'uqa00001' },
+      feel: { '2027-07-10': 'Wow' },
+      best: '2027-07-11',
+    }),
+  }),
+  wustory: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4, 2, {
+      day: { '2027-07-10': 'uqa00001', '2027-07-13': 'uqa00005' },
+      feel: {
+        '2027-07-10': 'Wow',
+        '2027-07-11': 'Lovely',
+        '2027-07-13': 'Calm',
+        '2027-07-16': 'Tasty',
+      },
+      best: '2027-07-13',
+      done: ['days'],
+    }),
+  }),
+  wushare: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4, 2, {
+      day: { '2027-07-10': 'uqa00001', '2027-07-13': 'uqa00005' },
+      feel: { '2027-07-10': 'Wow', '2027-07-13': 'Calm', '2027-07-16': 'Tasty' },
+      best: '2027-07-13',
+      done: ['days', 'story'],
+    }),
+  }),
+  wudone: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4, 2, {
+      day: { '2027-07-10': 'uqa00001', '2027-07-13': 'uqa00005' },
+      feel: {
+        '2027-07-10': 'Wow',
+        '2027-07-11': 'Lovely',
+        '2027-07-13': 'Calm',
+        '2027-07-16': 'Tasty',
+      },
+      best: '2027-07-13',
+      done: ['days', 'story', 'share'],
+    }),
+  }),
+  wuone: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4.slice(0, 1), 3),
+  }),
+  wunine: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-25T10:00:00',
+    js: wuSeed(WU9, 4, {
+      feel: { '2027-07-10': 'Wow', '2027-07-11': 'Fun' },
+      day: { '2027-07-10': 'uqa00001' },
+    }),
+  }),
+  wumany: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-30T10:00:00',
+    js: wuSeed(WU_LONG, 6),
+  }),
+  wunophoto: plain('#/story/my-trip-2027-07-10', {
+    clock: '2027-07-20T10:00:00',
+    js: wuSeed(WU4, 0),
+  }),
+  wuhome: plain('#/', { clock: '2027-07-20T10:00:00', js: wuSeed(WU4) }),
+  wuhomelong: plain('#/', { clock: '2027-07-30T10:00:00', js: wuSeed(WU_LONG, 1) }),
   // In rain tile + best time (#246-#251): indoors, some cover, outdoors; Raining on each mood;
   // late hours so "Best in the …" hints show.
   rainin: plain('#/city/kyoto', { click: '[data-id="kyoto-sanjusangen-do"]' }),
