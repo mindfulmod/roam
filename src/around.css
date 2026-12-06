@@ -1,0 +1,239 @@
+/* Getting around (src/around.js): how to pay for rides, rough fares, the apps, the last ride.
+   Same family as Getting in: a paper ticket with a round badge, luggage-tag tiles. */
+.aroundcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.mv-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.mv-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--teal);
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    0 0 0 1.5px var(--teal-fill);
+}
+.mv-badge .icon {
+  width: 22px;
+  height: 22px;
+}
+.mv-head h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.mv-head p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.mv-sub {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+/* Ways to pay: the first one is the one to use, the rest are backups. */
+.mv-pays {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.mv-pay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  font-size: 15px;
+}
+.mv-pay:first-child {
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+  box-shadow: inset 3px 0 0 var(--teal-fill);
+  font-weight: 600;
+}
+.mv-pay .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.mv-pay-no {
+  color: var(--muted);
+}
+/* Fares and the last ride as tags; they wrap two to a row on phones. */
+.mv-tiles,
+.mv-apps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+.mv-tile,
+.mv-app {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 2px;
+  align-content: start;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+}
+.mv-tile .icon,
+.mv-app .icon {
+  width: 18px;
+  height: 18px;
+}
+/* The amount gets the tag's whole width, under its icon and label. */
+.mv-tile b,
+.mv-app b,
+.mv-tile .mv-home {
+  grid-column: 1 / -1;
+}
+.mv-tile small,
+.mv-app small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mv-tile b,
+.mv-app b {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.mv-last b {
+  font-size: 15px;
+}
+.mv-apps {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.mv-app b {
+  font-size: 15px;
+}
+.mv-tip {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  background: var(--lanes);
+  background-size:
+    100% 2.5px,
+    100% 2.5px;
+  font-size: 15px;
+}
+.mv-tip .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.mv-fine {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Today: small road signs between the stops (walk or ride minutes, tap for directions). */
+.mv-leg,
+.mv-from {
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 -4px;
+  padding: 2px 4px 11px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.1;
+}
+.mv-leg {
+  position: relative;
+}
+.mv-leg::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 7px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4.5px / 100% 2px no-repeat;
+  opacity: 0.35;
+}
+.mv-leg .icon,
+.mv-from .icon {
+  width: 18px;
+  height: 18px;
+}
+.mv-leg b {
+  font-size: 14px;
+}
+.mv-leg small,
+.mv-from small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mv-leg:not(.mv-walk) b {
+  color: var(--teal);
+}
+.mv-leg:hover,
+.mv-leg:focus-visible {
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+}
+/* The line under the stops: how to pay and the last ride, a tap to the city's card. */
+.mv-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.mv-today span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mv-today .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.mv-today > .icon:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}

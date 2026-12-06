@@ -346,6 +346,39 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Getting around (data/around.json, src/around.js): ways to pay, apps, rough fares, last ride.
+{
+  const mv = await readJson('data/around.json'),
+    PAY = ['ic', 'phone', 'tap', 'cash', 'app', 'pass', 'no'],
+    ROLE = ['map', 'taxi'],
+    KEYS = ['pay', 'apps', 'ride', 'taxi', 'last', 'pass', 'tip', 'url', 'src'],
+    pair = (x) =>
+      Array.isArray(x) &&
+      x.length === 2 &&
+      x.every((n) => Number.isFinite(n) && n > 0) &&
+      x[0] <= x[1];
+  for (const [id, a] of Object.entries(mv.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`around: "${id}" is no city of ours`);
+    for (const x of Object.keys(a)) if (!KEYS.includes(x)) err(`around ${id}: unknown key ${x}`);
+    if (!a.pay?.length || a.pay.length > 4) err(`around ${id}: 1-4 ways to pay`);
+    for (const p of a.pay || [])
+      if (!PAY.includes(p[0]) || typeof p[1] !== 'string' || p[1].length > 44)
+        err(`around ${id}: pay [kind, short words]`);
+    if (!a.apps?.length) err(`around ${id}: needs apps`);
+    for (const p of a.apps || [])
+      if (!ROLE.includes(p[1]) || !p[0]) err(`around ${id}: app [name, map|taxi]`);
+    for (const x of ['ride', 'taxi']) if (a[x] && !pair(a[x])) err(`around ${id}: ${x} [a,b]`);
+    if (a.pass && (typeof a.pass[0] !== 'string' || !(a.pass[1] > 0)))
+      err(`around ${id}: pass [name, cost]`);
+    if (a.last && (typeof a.last !== 'string' || a.last.length > 44))
+      err(`around ${id}: last is a short string`);
+    if (a.tip && (typeof a.tip !== 'string' || a.tip.length > 160))
+      err(`around ${id}: tip is one short line`);
+    for (const x of ['url', 'src'])
+      if ((x === 'url' || a[x]) && !/^https:\/\//.test(a[x] || ''))
+        err(`around ${id}: ${x} needs https`);
+  }
+}
 // Where to stay (data/stay.json, src/wherestay.js): 2-4 areas per city, each pictured by one of
 // the city's own places near it, with tags and meters the card knows.
 {

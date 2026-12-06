@@ -1,0 +1,748 @@
+{
+  "checked": "2026-12",
+  "cities": {
+    "tokyo": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap: subways, not JR"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [180, 330],
+      "taxi": [2000, 3000],
+      "last": "About 00:30",
+      "pass": ["Subway 24-hour ticket", 1000],
+      "tip": "Trains are packed 7:30–9:30 on weekdays. Walking one stop is often quicker than changing lines.",
+      "url": "https://en.wikivoyage.org/wiki/Tokyo#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "yokohama": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap on the subway"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [210, 400],
+      "taxi": [1800, 2800],
+      "last": "About 00:15",
+      "tip": "Minato Mirai, Chinatown and Yamashita Park sit in one easy walk along the water.",
+      "url": "https://en.wikivoyage.org/wiki/Yokohama#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "kyoto": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["no", "No bank card tap yet"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [230, 360],
+      "taxi": [1500, 2500],
+      "last": "Buses ~22:00, subway ~23:30",
+      "tip": "City buses get very full. Take the subway or a train to the far sights, then walk.",
+      "url": "https://en.wikivoyage.org/wiki/Kyoto#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "osaka": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap: Osaka Metro, not JR"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [190, 390],
+      "taxi": [2000, 3000],
+      "last": "About midnight",
+      "tip": "Tapping the same bank card all day on Osaka Metro stops charging at one day's fare.",
+      "url": "https://en.wikivoyage.org/wiki/Osaka#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "kobe": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap on the subway"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [210, 380],
+      "taxi": [1500, 2500],
+      "last": "About 23:30",
+      "tip": "Sannomiya to Kitano and the harbour is a short walk each way.",
+      "url": "https://en.wikivoyage.org/wiki/Kobe#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "nara": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["cash", "Coins welcome on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [230, 260],
+      "taxi": [1500, 2500],
+      "last": "Trains to Osaka, Kyoto ~23:30",
+      "tip": "The park, the deer and the big temples are all a walk from Kintetsu Nara station.",
+      "url": "https://en.wikivoyage.org/wiki/Nara#Get_around"
+    },
+    "nagoya": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap on the subway"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [210, 340],
+      "taxi": [1500, 2500],
+      "last": "About midnight",
+      "pass": ["Weekend subway day pass", 620],
+      "tip": "The Me~guru loop bus links the castle, Noritake and the Toyota museum.",
+      "url": "https://en.wikivoyage.org/wiki/Nagoya#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "sapporo": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap on the subways"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [210, 380],
+      "taxi": [1500, 2500],
+      "last": "About midnight",
+      "tip": "In winter, walk the warm underground paths between Sapporo Station and Susukino.",
+      "url": "https://en.wikivoyage.org/wiki/Sapporo#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "fukuoka": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["tap", "Bank card tap: subway, Nishitetsu"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [210, 380],
+      "taxi": [1500, 2500],
+      "last": "About 00:25",
+      "tip": "The airport is five minutes from Hakata on the subway.",
+      "url": "https://en.wikivoyage.org/wiki/Fukuoka#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "hiroshima": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["no", "No bank card tap yet"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [240, 240],
+      "taxi": [1500, 2500],
+      "last": "Trams ~23:00",
+      "tip": "Trams reach the Peace Park. For Miyajima, ride to Miyajimaguchi, then the 10-minute ferry.",
+      "url": "https://en.wikivoyage.org/wiki/Hiroshima#Get_around",
+      "src": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    "okinawa": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["phone", "Suica in iPhone Wallet"],
+        ["cash", "Coins on many buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [230, 370],
+      "taxi": [1200, 2000],
+      "last": "Monorail ~23:30",
+      "tip": "The monorail covers Naha. For beaches and the north, a rental car is far easier.",
+      "url": "https://en.wikivoyage.org/wiki/Naha#Get_around"
+    },
+    "kanazawa": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["cash", "Coins or a bus day pass"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"]
+      ],
+      "taxi": [1500, 2500],
+      "last": "Buses ~21:00",
+      "tip": "Loop buses leave from the station's east exit. Kenroku-en, the castle and Higashi Chaya are walks apart.",
+      "url": "https://en.wikivoyage.org/wiki/Kanazawa#Get_around"
+    },
+    "takayama": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["ic", "Suica, PASMO or ICOCA card"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1200, 2000],
+      "last": "Local buses stop early",
+      "tip": "The old town, the morning markets and the station are all within a 15-minute walk.",
+      "url": "https://en.wikivoyage.org/wiki/Takayama#Get_around"
+    },
+    "matsumoto": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["ic", "Suica, PASMO or ICOCA card"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1200, 2000],
+      "last": "Town buses stop ~19:00",
+      "tip": "The castle is a flat 20-minute walk from the station, through Nakamachi.",
+      "url": "https://en.wikivoyage.org/wiki/Matsumoto#Get_around"
+    },
+    "nikko": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["cash", "Coins on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1500, 2500],
+      "last": "Buses ~19:00",
+      "tip": "Buses from the stations to the shrines take 10 minutes; the walk is about 30.",
+      "url": "https://en.wikivoyage.org/wiki/Nikko#Get_around"
+    },
+    "hakone": {
+      "pay": [
+        ["pass", "Hakone Freepass"],
+        ["ic", "Suica, PASMO or ICOCA card"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [2000, 4000],
+      "last": "Buses ~19:00–20:00",
+      "tip": "The loop of train, cable car, ropeway and boat stops when the wind is strong; check before you set out.",
+      "url": "https://en.wikivoyage.org/wiki/Hakone#Get_around"
+    },
+    "fuji-five-lakes": {
+      "pay": [
+        ["pass", "Sightseeing bus pass"],
+        ["cash", "Coins on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [2000, 3500],
+      "last": "Buses ~18:00",
+      "tip": "Rent a bike to circle Lake Kawaguchi; buses cover the north shore.",
+      "url": "https://en.wikivoyage.org/wiki/Fuji_Five_Lakes#Get_around"
+    },
+    "koyasan": {
+      "pay": [
+        ["cash", "Coins or a bus day pass"],
+        ["ic", "Suica, PASMO or ICOCA card"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1500, 2500],
+      "last": "Buses ~19:00",
+      "tip": "The town is long and quiet. Buses run every 15–30 minutes; most temples are a walk apart.",
+      "url": "https://en.wikivoyage.org/wiki/Koyasan#Get_around"
+    },
+    "ise": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["cash", "Coins on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1500, 2500],
+      "last": "Buses ~20:00",
+      "tip": "Visit the Outer Shrine first, then a 15-minute bus to the Inner Shrine.",
+      "url": "https://en.wikivoyage.org/wiki/Ise#Get_around"
+    },
+    "naoshima": {
+      "pay": [
+        ["cash", "Coins on the town bus"],
+        ["pass", "Bike or e-bike hire"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "ride": [100, 100],
+      "last": "Check the last ferry back",
+      "tip": "Town buses fill up on weekends. A bike or e-bike from the port is the calm way round.",
+      "url": "https://en.wikivoyage.org/wiki/Naoshima#Get_around"
+    },
+    "nagasaki": {
+      "pay": [
+        ["ic", "Suica, PASMO or ICOCA card"],
+        ["cash", "Coins on trams"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GO", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [140, 140],
+      "taxi": [1200, 2000],
+      "last": "Trams ~23:00",
+      "tip": "Trams reach almost everything. Glover Garden and Dejima are short walks from their stops.",
+      "url": "https://en.wikivoyage.org/wiki/Nagasaki#Get_around"
+    },
+    "bangkok": {
+      "pay": [
+        ["tap", "Bank card tap: MRT and BTS"],
+        ["ic", "Rabbit card (BTS)"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [17, 65],
+      "taxi": [100, 200],
+      "last": "About midnight",
+      "tip": "Ask street taxis to use the meter, or book through Grab or Bolt. River boats dodge the traffic.",
+      "url": "https://en.wikivoyage.org/wiki/Bangkok#Get_around"
+    },
+    "istanbul": {
+      "pay": [
+        ["ic", "Istanbulkart"],
+        ["tap", "Bank card tap: metro, tram"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["BiTaksi", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "last": "About midnight",
+      "tip": "Ferries are the nicest ride across the Bosphorus. The Marmaray needs an Istanbulkart.",
+      "url": "https://en.wikivoyage.org/wiki/Istanbul#Get_around"
+    },
+    "london": {
+      "pay": [
+        ["tap", "Bank card or phone tap everywhere"],
+        ["ic", "Oyster card"]
+      ],
+      "apps": [
+        ["Citymapper", "map"],
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2, 4],
+      "taxi": [15, 25],
+      "last": "About 00:30; some Tubes all night Fri, Sat",
+      "tip": "Use one card or phone for every ride: a daily cap stops the charges. Buses take no cash.",
+      "url": "https://en.wikivoyage.org/wiki/London#Get_around"
+    },
+    "hong-kong": {
+      "pay": [
+        ["ic", "Octopus card"],
+        ["phone", "Octopus in iPhone Wallet"],
+        ["tap", "Bank card tap on the MTR"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["HKTaxi", "taxi"]
+      ],
+      "ride": [5, 30],
+      "taxi": [70, 120],
+      "last": "About 01:00",
+      "tip": "The Star Ferry and the old trams are cheap, slow and lovely.",
+      "url": "https://en.wikivoyage.org/wiki/Hong_Kong#Get_around"
+    },
+    "dubai": {
+      "pay": [
+        ["ic", "Nol card"],
+        ["app", "Nol Pay day ticket (QR)"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Careem", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [3, 9],
+      "taxi": [25, 45],
+      "last": "About midnight; Fri ~01:00",
+      "tip": "No eating or drinking on the metro: fines are real. The front car is Gold class.",
+      "url": "https://en.wikivoyage.org/wiki/Dubai#Get_around"
+    },
+    "paris": {
+      "pay": [
+        ["ic", "Navigo Easy card"],
+        ["app", "Tickets on your phone (IDFM app)"],
+        ["tap", "Bank card tap on buses only"]
+      ],
+      "apps": [
+        ["Citymapper", "map"],
+        ["Google Maps", "map"],
+        ["G7", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [2.5, 2.5],
+      "taxi": [18, 30],
+      "last": "About 00:40; Fri, Sat ~01:40",
+      "tip": "A bank card on the metro is not ready yet (from 2027). Watch your phone on line 1.",
+      "url": "https://en.wikivoyage.org/wiki/Paris#Get_around",
+      "src": "https://www.iledefrance-mobilites.fr/en/actualites/valider-transports-carte-bancaire-ile-de-france"
+    },
+    "singapore": {
+      "pay": [["tap", "Bank card or phone tap everywhere"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"]
+      ],
+      "ride": [1.2, 2.5],
+      "taxi": [12, 20],
+      "last": "About 23:30–00:00",
+      "tip": "Trains and buses are cool, clean and simple. No eating or drinking on board.",
+      "url": "https://en.wikivoyage.org/wiki/Singapore#Get_around"
+    },
+    "new-york": {
+      "pay": [["tap", "Bank card or phone tap (OMNY)"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [3, 3],
+      "taxi": [20, 35],
+      "last": "Subway runs all night",
+      "tip": "After 12 rides in 7 days on the same card, the rest of the week is free.",
+      "url": "https://en.wikivoyage.org/wiki/New_York_City#Get_around"
+    },
+    "rome": {
+      "pay": [
+        ["tap", "Bank card tap: metro, buses"],
+        ["cash", "Paper tickets at tobacconists"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["itTaxi", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [1.5, 1.5],
+      "taxi": [12, 20],
+      "last": "Metro ~23:30; Fri, Sat ~01:30",
+      "tip": "The old centre is best on foot; buses there are slow. Hold bags close on bus 64.",
+      "url": "https://en.wikivoyage.org/wiki/Rome#Get_around"
+    },
+    "barcelona": {
+      "pay": [
+        ["tap", "Bank card tap on buses, some metro gates"],
+        ["pass", "T-casual: 10 rides"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "ride": [2.5, 3],
+      "taxi": [12, 20],
+      "last": "Metro ~00:00; Fri 02:00; Sat all night",
+      "tip": "Pickpockets work the metro, above all line 3 and the Rambla. Keep phones in a front pocket.",
+      "url": "https://en.wikivoyage.org/wiki/Barcelona#Get_around",
+      "src": "https://www.tmb.cat/en/barcelona-fares-metro-bus/bank-card-validation"
+    },
+    "seoul": {
+      "pay": [
+        ["ic", "T-money card (corner shops)"],
+        ["pass", "Climate Card for days of rides"]
+      ],
+      "apps": [
+        ["Naver Map", "map"],
+        ["KakaoMap", "map"],
+        ["Kakao T", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [1550, 1550],
+      "taxi": [10000, 16000],
+      "last": "About midnight",
+      "pass": ["Climate Card 1 day", 5000],
+      "tip": "Google Maps gives no walking or transit routes in Korea; Naver Map does, in English.",
+      "url": "https://en.wikivoyage.org/wiki/Seoul#Get_around"
+    },
+    "taipei": {
+      "pay": [
+        ["ic", "EasyCard"],
+        ["tap", "Bank card tap on the MRT"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["55688", "taxi"]
+      ],
+      "ride": [20, 65],
+      "taxi": [200, 350],
+      "last": "About midnight",
+      "tip": "No eating, drinking or gum past the MRT gates. YouBike hire works with an EasyCard.",
+      "url": "https://en.wikivoyage.org/wiki/Taipei#Get_around",
+      "src": "https://focustaiwan.tw/business/202606300020"
+    },
+    "kuala-lumpur": {
+      "pay": [
+        ["ic", "Touch 'n Go card"],
+        ["cash", "Tokens: machines take cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "ride": [1, 6],
+      "taxi": [15, 30],
+      "last": "About 23:30–00:00",
+      "tip": "Grab is the easy, fair-priced way round. The free GoKL buses loop the centre.",
+      "url": "https://en.wikivoyage.org/wiki/Kuala_Lumpur#Get_around"
+    },
+    "amsterdam": {
+      "pay": [["tap", "Bank card or phone tap (OVpay)"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["9292", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2, 4],
+      "taxi": [20, 30],
+      "last": "Trams ~00:30; night buses",
+      "tip": "Tap in and tap out on trams. Watch for bikes: the red lanes are theirs.",
+      "url": "https://en.wikivoyage.org/wiki/Amsterdam#Get_around"
+    },
+    "lisbon": {
+      "pay": [
+        ["tap", "Bank card tap on the metro"],
+        ["ic", "Navegante card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [2, 4],
+      "taxi": [6, 12],
+      "last": "Metro ~01:00",
+      "tip": "Hills are steep: ride Bolt or Uber up, walk down. Tram 28 is slow and packed; ride early.",
+      "url": "https://en.wikivoyage.org/wiki/Lisbon#Get_around",
+      "src": "https://www.metrolisboa.pt/en/metro-bank-card/"
+    },
+    "prague": {
+      "pay": [
+        ["app", "PID Lítačka app tickets"],
+        ["tap", "Bank card tap on tram ticket machines"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"],
+        ["Liftago", "taxi"]
+      ],
+      "ride": [30, 50],
+      "taxi": [200, 350],
+      "last": "Metro ~00:00; night trams",
+      "tip": "Buy the ticket before you ride. Street taxis in the old town often overcharge; book in an app.",
+      "url": "https://en.wikivoyage.org/wiki/Prague#Get_around"
+    },
+    "vienna": {
+      "pay": [
+        ["app", "WienMobil app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [3.2, 3.2],
+      "taxi": [15, 25],
+      "last": "U-Bahn all night Fri, Sat",
+      "tip": "No gates: stamp a paper ticket before you board. A 24-hour or weekly ticket soon pays off.",
+      "url": "https://en.wikivoyage.org/wiki/Vienna#Get_around"
+    },
+    "berlin": {
+      "pay": [
+        ["app", "BVG app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.5, 4.5],
+      "taxi": [15, 25],
+      "last": "U-Bahn all night Fri, Sat; night buses",
+      "tip": "No gates: stamp a paper ticket on the platform before you ride. A day ticket is usually the best buy.",
+      "url": "https://en.wikivoyage.org/wiki/Berlin#Get_around"
+    },
+    "madrid": {
+      "pay": [
+        ["tap", "Bank card or phone tap on the metro"],
+        ["ic", "Multi card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Cabify", "taxi"],
+        ["Uber", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [1.5, 2],
+      "taxi": [10, 18],
+      "last": "Metro ~01:30",
+      "tip": "Every metro gate takes a bank card tap since June 2026.",
+      "url": "https://en.wikivoyage.org/wiki/Madrid#Get_around",
+      "src": "https://www.metromadrid.es/en/press-release/2026-05-25/the-community-of-madrid-launches-direct-payment-by-bank-card-at-metro-turnstiles-in-june"
+    },
+    "milan": {
+      "pay": [["tap", "Bank card tap on the metro"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"],
+        ["itTaxi", "taxi"]
+      ],
+      "ride": [2.2, 2.2],
+      "taxi": [15, 25],
+      "last": "Metro ~00:30",
+      "tip": "Tap the same card in and out all day and it stops at a day ticket's price.",
+      "url": "https://en.wikivoyage.org/wiki/Milan#Get_around"
+    },
+    "venice": {
+      "pay": [
+        ["ic", "Vaporetto pass"],
+        ["cash", "Single boat tickets"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "ride": [9.5, 9.5],
+      "last": "Night boats run",
+      "pass": ["Vaporetto 1 day", 25],
+      "tip": "No cars or bikes: you walk or take a boat. A day pass beats two single rides.",
+      "url": "https://en.wikivoyage.org/wiki/Venice#Get_around"
+    },
+    "florence": {
+      "pay": [
+        ["tap", "Bank card tap on trams"],
+        ["cash", "Tickets at tobacconists"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["itTaxi", "taxi"]
+      ],
+      "ride": [1.7, 1.7],
+      "taxi": [10, 18],
+      "last": "Trams ~00:30",
+      "tip": "The centre is small and mostly car-free. Taxis wait at ranks; they rarely stop on the street.",
+      "url": "https://en.wikivoyage.org/wiki/Florence#Get_around"
+    },
+    "los-angeles": {
+      "pay": [
+        ["ic", "TAP card"],
+        ["phone", "TAP in iPhone or Google Wallet"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"],
+        ["Waymo", "taxi"]
+      ],
+      "ride": [1.75, 1.75],
+      "taxi": [20, 35],
+      "last": "Metro ~00:00",
+      "tip": "The city is spread out. Base yourself near the sights you most want, and ride between areas.",
+      "url": "https://en.wikivoyage.org/wiki/Los_Angeles#Get_around"
+    },
+    "san-francisco": {
+      "pay": [
+        ["ic", "Clipper card"],
+        ["phone", "Clipper in your phone's wallet"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"],
+        ["Waymo", "taxi"]
+      ],
+      "ride": [2.5, 7],
+      "taxi": [20, 35],
+      "last": "BART ~00:00; Muni owl buses",
+      "tip": "Hills are steep; plan walks downhill. Cable cars are a fun ride, not a fast one.",
+      "url": "https://en.wikivoyage.org/wiki/San_Francisco#Get_around"
+    },
+    "las-vegas": {
+      "pay": [
+        ["app", "RTC app day pass"],
+        ["cash", "Monorail machines take cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "last": "Strip buses run all night",
+      "tip": "Casinos look close but are far apart, and it is hot. Rides pick up at marked rideshare zones.",
+      "url": "https://en.wikivoyage.org/wiki/Las_Vegas#Get_around"
+    },
+    "mexico-city": {
+      "pay": [
+        ["tap", "Bank card tap: Metro, Metrobús"],
+        ["ic", "Integrated mobility card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [5, 6],
+      "taxi": [80, 180],
+      "last": "Metro ~00:00",
+      "tip": "Book a ride in an app or take a sitio (rank) taxi; don't hail on the street. Front cars are women and children only.",
+      "url": "https://en.wikivoyage.org/wiki/Mexico_City#Get_around",
+      "src": "https://idconline.mx/finanzas/2026/06/29/metro-y-metrobus-ya-aceptan-pagos-sin-contacto-en-tarjetas-internacionales"
+    },
+    "sydney": {
+      "pay": [["tap", "Bank card or phone tap (Opal)"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [3, 9],
+      "taxi": [25, 40],
+      "last": "Trains ~00:00–01:00; night buses",
+      "tip": "The same tap works on ferries: Circular Quay to Manly is the city's best cheap ride.",
+      "url": "https://en.wikivoyage.org/wiki/Sydney#Get_around"
+    }
+  }
+}
