@@ -9716,6 +9716,3944 @@
           "url": "https://www.visitmorocco.com/en"
         }
       ]
+    },
+    "belgrade": {
+      "areas": [
+        {
+          "name": "Republic Square & Skadarlija",
+          "lat": 44.817,
+          "lon": 20.46,
+          "r": 700,
+          "photo": "belgrade-beg-skadarlija",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Bohemian street, fortress park and cafes."
+        },
+        {
+          "name": "Dorćol",
+          "lat": 44.822,
+          "lon": 20.457,
+          "r": 600,
+          "photo": "belgrade-beg-rakija",
+          "for": ["night", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Bars, rakija and the riverside walk."
+        },
+        {
+          "name": "Vračar",
+          "lat": 44.8,
+          "lon": 20.472,
+          "r": 800,
+          "photo": "belgrade-beg-sava",
+          "for": ["quiet", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy streets near Saint Sava."
+        },
+        {
+          "name": "Zemun",
+          "lat": 44.846,
+          "lon": 20.41,
+          "r": 800,
+          "photo": "belgrade-beg-zemun",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Old river town with fish restaurants."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Belgrade",
+          "url": "https://en.wikivoyage.org/wiki/Belgrade"
+        },
+        {
+          "title": "Belgrade Tourist Org. (official)",
+          "url": "https://www.tob.rs/en"
+        },
+        {
+          "title": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/belgrade-boroughs-tour-top-neighbourhoods"
+        }
+      ]
+    },
+    "bucharest": {
+      "areas": [
+        {
+          "name": "Old Town",
+          "local": "Centrul Vechi",
+          "lat": 44.431,
+          "lon": 26.101,
+          "r": 500,
+          "photo": "bucharest-buh-oldtown",
+          "for": ["first", "night", "old"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Lively lanes, beer halls and old churches."
+        },
+        {
+          "name": "Piața Romană & Victoriei",
+          "lat": 44.443,
+          "lon": 26.097,
+          "r": 900,
+          "photo": "bucharest-buh-revolution",
+          "for": ["hub", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Grand avenue, metro and the Athenaeum."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bucharest",
+          "url": "https://en.wikivoyage.org/wiki/Bucharest"
+        },
+        {
+          "title": "Romania Tourism (official)",
+          "url": "https://romania.travel/"
+        },
+        {
+          "title": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/hidden-glory-a-guide-to-bucharests-neighbourhoods"
+        }
+      ]
+    },
+    "sofia": {
+      "areas": [
+        {
+          "name": "Vitosha Boulevard",
+          "lat": 42.692,
+          "lon": 23.321,
+          "r": 700,
+          "photo": "sofia-sof-shopska",
+          "for": ["first", "food", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Car-free street with cafes and mountain views."
+        },
+        {
+          "name": "Centre & cathedral",
+          "lat": 42.697,
+          "lon": 23.33,
+          "r": 700,
+          "photo": "sofia-sof-nevsky",
+          "for": ["old", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Gold domes, Roman ruins and the metro."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Sofia",
+          "url": "https://en.wikivoyage.org/wiki/Sofia"
+        },
+        {
+          "title": "Visit Sofia (official)",
+          "url": "https://www.visitsofia.bg/en/"
+        }
+      ]
+    },
+    "bratislava": {
+      "areas": [
+        {
+          "name": "Old Town",
+          "local": "Staré Mesto",
+          "lat": 48.144,
+          "lon": 17.108,
+          "r": 500,
+          "photo": "bratislava-bts-oldtown",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Small cobbled centre, all on foot."
+        },
+        {
+          "name": "Castle Hill & riverside",
+          "lat": 48.142,
+          "lon": 17.101,
+          "r": 500,
+          "photo": "bratislava-bts-castle",
+          "for": ["quiet", "nature"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Danube views below the castle."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bratislava",
+          "url": "https://en.wikivoyage.org/wiki/Bratislava"
+        },
+        {
+          "title": "Visit Bratislava (official)",
+          "url": "https://www.visitbratislava.com/"
+        }
+      ]
+    },
+    "zagreb": {
+      "areas": [
+        {
+          "name": "Lower Town",
+          "local": "Donji grad",
+          "lat": 45.812,
+          "lon": 15.977,
+          "r": 700,
+          "photo": "zagreb-zag-jelacic",
+          "for": ["first", "hub", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Main square, trams and cafe terraces."
+        },
+        {
+          "name": "Upper Town & Tkalčićeva",
+          "local": "Gornji grad",
+          "lat": 45.817,
+          "lon": 15.975,
+          "r": 500,
+          "photo": "zagreb-zag-tkalciceva",
+          "for": ["old", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Gas lamps above, a bar street below."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Zagreb",
+          "url": "https://en.wikivoyage.org/wiki/Zagreb"
+        },
+        {
+          "title": "Zagreb Tourist Board (official)",
+          "url": "https://www.infozagreb.hr/en"
+        }
+      ]
+    },
+    "gdansk": {
+      "areas": [
+        {
+          "name": "Main Town",
+          "local": "Główne Miasto",
+          "lat": 54.349,
+          "lon": 18.653,
+          "r": 600,
+          "photo": "gdansk-gdn-longmarket",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Painted merchant houses and the river."
+        },
+        {
+          "name": "Granary Island & waterfront",
+          "local": "Wyspa Spichrzów",
+          "lat": 54.348,
+          "lon": 18.66,
+          "r": 500,
+          "photo": "gdansk-gdn-crane",
+          "for": ["food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "New riverside hotels and bars."
+        },
+        {
+          "name": "Sopot",
+          "lat": 54.443,
+          "lon": 18.565,
+          "r": 1000,
+          "photo": "gdansk-gdn-sopot",
+          "for": ["beach", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Seaside town 20 min by train."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Gdańsk",
+          "url": "https://en.wikivoyage.org/wiki/Gda%C5%84sk"
+        },
+        {
+          "title": "Visit Gdańsk (official)",
+          "url": "https://visitgdansk.com/en"
+        }
+      ]
+    },
+    "wroclaw": {
+      "areas": [
+        {
+          "name": "Old Town",
+          "local": "Stare Miasto",
+          "lat": 51.11,
+          "lon": 17.032,
+          "r": 600,
+          "photo": "wroclaw-wro-rynek",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Grand square, dwarfs and cellar bars."
+        },
+        {
+          "name": "Cathedral Island & Nadodrze",
+          "local": "Ostrów Tumski",
+          "lat": 51.116,
+          "lon": 17.042,
+          "r": 700,
+          "photo": "wroclaw-wro-tumski",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Gas-lit lanes and river islands."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Wrocław",
+          "url": "https://en.wikivoyage.org/wiki/Wroc%C5%82aw"
+        },
+        {
+          "title": "Visit Wrocław (official)",
+          "url": "https://visitwroclaw.eu/en"
+        }
+      ]
+    },
+    "thessaloniki": {
+      "areas": [
+        {
+          "name": "Aristotelous & Ladadika",
+          "lat": 40.634,
+          "lon": 22.941,
+          "r": 600,
+          "photo": "thessaloniki-thes-modiano",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Markets, tavernas and the seafront."
+        },
+        {
+          "name": "Waterfront & White Tower",
+          "lat": 40.627,
+          "lon": 22.95,
+          "r": 700,
+          "photo": "thessaloniki-thes-whitetower",
+          "for": ["nature", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Sea walks and the museums."
+        },
+        {
+          "name": "Ano Poli",
+          "lat": 40.642,
+          "lon": 22.954,
+          "r": 600,
+          "photo": "thessaloniki-thes-anopoli",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Hillside old town with sunset views."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Thessaloniki",
+          "url": "https://en.wikivoyage.org/wiki/Thessaloniki"
+        },
+        {
+          "title": "Thessaloniki Tourism (official)",
+          "url": "https://thessaloniki.travel/en/"
+        }
+      ]
+    },
+    "sarajevo": {
+      "areas": [
+        {
+          "name": "Baščaršija",
+          "lat": 43.859,
+          "lon": 18.43,
+          "r": 400,
+          "photo": "sarajevo-sjj-bascarsija",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Bazaar, mosques and ćevapi."
+        },
+        {
+          "name": "Ferhadija & centre",
+          "lat": 43.858,
+          "lon": 18.424,
+          "r": 500,
+          "photo": "sarajevo-sjj-latin",
+          "for": ["shop", "hub"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Where East meets West on one street."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Sarajevo",
+          "url": "https://en.wikivoyage.org/wiki/Sarajevo"
+        },
+        {
+          "title": "Visit Sarajevo (official)",
+          "url": "https://www.visitsarajevo.ba/"
+        }
+      ]
+    },
+    "tirana": {
+      "areas": [
+        {
+          "name": "Blloku",
+          "lat": 41.32,
+          "lon": 19.816,
+          "r": 500,
+          "photo": "tirana-tir-blloku",
+          "for": ["night", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Cafes and bars in the old elite quarter."
+        },
+        {
+          "name": "Skanderbeg Square area",
+          "lat": 41.328,
+          "lon": 19.82,
+          "r": 600,
+          "photo": "tirana-tir-square",
+          "for": ["first", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Museums, bunkers and buses out of town."
+        },
+        {
+          "name": "Pazari i Ri",
+          "lat": 41.331,
+          "lon": 19.825,
+          "r": 400,
+          "photo": "tirana-tir-pazari",
+          "for": ["budget", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Market quarter with local food."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Tirana",
+          "url": "https://en.wikivoyage.org/wiki/Tirana"
+        },
+        {
+          "title": "Albania Tourism (official)",
+          "url": "https://albania.al/"
+        }
+      ]
+    },
+    "yerevan": {
+      "areas": [
+        {
+          "name": "Kentron near Republic Square",
+          "lat": 40.178,
+          "lon": 44.513,
+          "r": 900,
+          "photo": "yerevan-evn-khorovats",
+          "for": ["first", "food", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Pink stone streets, cafes and the metro."
+        },
+        {
+          "name": "Cascade & Opera",
+          "lat": 40.19,
+          "lon": 44.516,
+          "r": 700,
+          "photo": "yerevan-evn-cascade",
+          "for": ["quiet", "nature"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Sculpture gardens and Ararat views."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Yerevan",
+          "url": "https://en.wikivoyage.org/wiki/Yerevan"
+        },
+        {
+          "title": "Armenia Travel (official)",
+          "url": "https://armenia.travel/en/"
+        }
+      ]
+    },
+    "baku": {
+      "areas": [
+        {
+          "name": "Old City",
+          "local": "İçərişəhər",
+          "lat": 40.366,
+          "lon": 49.835,
+          "r": 400,
+          "photo": "baku-bak-oldcity",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Walled lanes and the Maiden Tower."
+        },
+        {
+          "name": "Boulevard & Fountain Square",
+          "lat": 40.369,
+          "lon": 49.84,
+          "r": 700,
+          "photo": "baku-bak-plov",
+          "for": ["food", "night", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Seafront walks and busy cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Baku",
+          "url": "https://en.wikivoyage.org/wiki/Baku"
+        },
+        {
+          "title": "Azerbaijan Tourism (official)",
+          "url": "https://azerbaijan.travel/"
+        }
+      ]
+    },
+    "turin": {
+      "areas": [
+        {
+          "name": "Centro",
+          "lat": 45.069,
+          "lon": 7.684,
+          "r": 800,
+          "photo": "turin-tur-sancarlo",
+          "for": ["first", "old", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Arcaded squares, palaces and museums."
+        },
+        {
+          "name": "Quadrilatero Romano",
+          "lat": 45.074,
+          "lon": 7.68,
+          "r": 500,
+          "photo": "turin-tur-agnolotti",
+          "for": ["food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Old lanes full of bars and trattorias."
+        },
+        {
+          "name": "San Salvario",
+          "lat": 45.061,
+          "lon": 7.683,
+          "r": 600,
+          "photo": "turin-tur-aperitivo",
+          "for": ["budget", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 1,
+          "night": 3,
+          "note": "Aperitivo bars by the station and park."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Turin",
+          "url": "https://en.wikivoyage.org/wiki/Turin"
+        },
+        {
+          "title": "Turismo Torino (official)",
+          "url": "https://www.turismotorino.org/en"
+        }
+      ]
+    },
+    "catania": {
+      "areas": [
+        {
+          "name": "Centro storico",
+          "lat": 37.504,
+          "lon": 15.087,
+          "r": 600,
+          "photo": "catania-cat-duomo",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Black lava baroque and the fish market."
+        },
+        {
+          "name": "Via Etnea north",
+          "lat": 37.511,
+          "lon": 15.086,
+          "r": 600,
+          "photo": "catania-cat-granita",
+          "for": ["quiet", "shop"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Shops, gardens and granita cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Catania",
+          "url": "https://en.wikivoyage.org/wiki/Catania"
+        },
+        {
+          "title": "Visit Sicily (official)",
+          "url": "https://www.visitsicily.info/en/"
+        }
+      ]
+    },
+    "dresden": {
+      "areas": [
+        {
+          "name": "Altstadt",
+          "lat": 51.052,
+          "lon": 13.739,
+          "r": 600,
+          "photo": "dresden-dresden-frauenkirche",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Baroque domes by the river."
+        },
+        {
+          "name": "Neustadt",
+          "lat": 51.064,
+          "lon": 13.752,
+          "r": 900,
+          "photo": "dresden-dresden-semperoper",
+          "for": ["night", "food", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Courtyards, bars and street art."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Dresden",
+          "url": "https://en.wikivoyage.org/wiki/Dresden"
+        },
+        {
+          "title": "Dresden Tourism (official)",
+          "url": "https://www.dresden.de/tourism"
+        }
+      ]
+    },
+    "nuremberg": {
+      "areas": [
+        {
+          "name": "Altstadt north (Sebald)",
+          "lat": 49.456,
+          "lon": 11.076,
+          "r": 500,
+          "photo": "nuremberg-nue-hauptmarkt",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Castle, market square and beer halls."
+        },
+        {
+          "name": "Lorenz & station side",
+          "lat": 49.449,
+          "lon": 11.077,
+          "r": 600,
+          "photo": "nuremberg-nue-gnm",
+          "for": ["hub", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Shops, museum and the main station."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Nuremberg",
+          "url": "https://en.wikivoyage.org/wiki/Nuremberg"
+        },
+        {
+          "title": "Nuremberg Tourism (official)",
+          "url": "https://tourismus.nuernberg.de/en/"
+        }
+      ]
+    },
+    "rotterdam": {
+      "areas": [
+        {
+          "name": "Centrum & Blaak",
+          "lat": 51.92,
+          "lon": 4.484,
+          "r": 800,
+          "photo": "rotterdam-rtm-markthal",
+          "for": ["first", "food", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Markthal, cube houses and the metro."
+        },
+        {
+          "name": "Kop van Zuid",
+          "lat": 51.906,
+          "lon": 4.488,
+          "r": 700,
+          "photo": "rotterdam-rtm-erasmus",
+          "for": ["luxe", "nature"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Towers and views by the Erasmus Bridge."
+        },
+        {
+          "name": "Delfshaven",
+          "lat": 51.907,
+          "lon": 4.448,
+          "r": 500,
+          "photo": "rotterdam-rtm-delfshaven",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Old harbour with brown cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Rotterdam",
+          "url": "https://en.wikivoyage.org/wiki/Rotterdam"
+        },
+        {
+          "title": "Rotterdam Info (official)",
+          "url": "https://en.rotterdam.info/"
+        }
+      ]
+    },
+    "the-hague": {
+      "areas": [
+        {
+          "name": "City centre",
+          "lat": 52.079,
+          "lon": 4.311,
+          "r": 700,
+          "photo": "the-hague-hag-binnenhof",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Museums, palaces and Indonesian food."
+        },
+        {
+          "name": "Scheveningen",
+          "lat": 52.108,
+          "lon": 4.274,
+          "r": 800,
+          "photo": "the-hague-hag-scheveningen",
+          "for": ["beach", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Beach and pier, 15 min by tram."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: The Hague",
+          "url": "https://en.wikivoyage.org/wiki/The_Hague"
+        },
+        {
+          "title": "Visit The Hague (official)",
+          "url": "https://www.denhaag.com/en"
+        }
+      ]
+    },
+    "utrecht": {
+      "areas": [
+        {
+          "name": "Binnenstad",
+          "lat": 52.09,
+          "lon": 5.12,
+          "r": 700,
+          "photo": "utrecht-utr-oudegracht",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 3,
+          "note": "Canal-side cafes under the Dom Tower."
+        },
+        {
+          "name": "Museumkwartier",
+          "lat": 52.084,
+          "lon": 5.125,
+          "r": 500,
+          "photo": "utrecht-utr-miffy",
+          "for": ["quiet", "family"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Calm streets, museums and Miffy."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Utrecht",
+          "url": "https://en.wikivoyage.org/wiki/Utrecht"
+        },
+        {
+          "title": "Visit Utrecht (official)",
+          "url": "https://www.discover-utrecht.com/"
+        }
+      ]
+    },
+    "ghent": {
+      "areas": [
+        {
+          "name": "Historic centre",
+          "lat": 51.055,
+          "lon": 3.722,
+          "r": 600,
+          "photo": "ghent-ghent-graslei",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Canal-side guildhalls and towers."
+        },
+        {
+          "name": "Patershol",
+          "lat": 51.058,
+          "lon": 3.723,
+          "r": 300,
+          "photo": "ghent-ghent-patershol",
+          "for": ["quiet", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Tiny lanes of restaurants by the castle."
+        },
+        {
+          "name": "Citadelpark & station",
+          "lat": 51.04,
+          "lon": 3.722,
+          "r": 700,
+          "photo": "ghent-ghent-msk",
+          "for": ["hub", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "Near trains, park and the art museums."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Ghent",
+          "url": "https://en.wikivoyage.org/wiki/Ghent"
+        },
+        {
+          "title": "Visit Gent (official)",
+          "url": "https://visit.gent.be/en"
+        }
+      ]
+    },
+    "strasbourg": {
+      "areas": [
+        {
+          "name": "Cathedral & Grande Île",
+          "lat": 48.582,
+          "lon": 7.75,
+          "r": 500,
+          "photo": "strasbourg-strasbourg-cathedral",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Old timbered streets by the cathedral."
+        },
+        {
+          "name": "Petite France",
+          "lat": 48.581,
+          "lon": 7.741,
+          "r": 400,
+          "photo": "strasbourg-petite-france",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Canals and half-timbered houses."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Strasbourg · Alsace",
+          "url": "https://en.wikivoyage.org/wiki/Strasbourg_%C2%B7_Alsace"
+        },
+        {
+          "title": "Visit Strasbourg (official)",
+          "url": "https://www.visitstrasbourg.fr/en/"
+        }
+      ]
+    },
+    "cork": {
+      "areas": [
+        {
+          "name": "City centre island",
+          "lat": 51.898,
+          "lon": -8.474,
+          "r": 700,
+          "photo": "cork-crk-market",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "English Market, pubs and trad music."
+        },
+        {
+          "name": "Shandon",
+          "lat": 51.903,
+          "lon": -8.477,
+          "r": 400,
+          "photo": "cork-crk-shandon",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Hillside lanes under the Shandon Bells."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cork",
+          "url": "https://en.wikivoyage.org/wiki/Cork"
+        },
+        {
+          "title": "Pure Cork (official)",
+          "url": "https://purecork.ie/"
+        }
+      ]
+    },
+    "galway": {
+      "areas": [
+        {
+          "name": "Latin Quarter",
+          "lat": 53.272,
+          "lon": -9.053,
+          "r": 400,
+          "photo": "galway-gal-latin",
+          "for": ["first", "night", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 3,
+          "note": "Buskers, pubs and trad music nightly."
+        },
+        {
+          "name": "West End & Salthill road",
+          "lat": 53.268,
+          "lon": -9.06,
+          "r": 700,
+          "photo": "galway-gal-cathedral",
+          "for": ["quiet", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Calmer B&Bs over the river."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Galway",
+          "url": "https://en.wikivoyage.org/wiki/Galway"
+        },
+        {
+          "title": "Galway Tourism (official)",
+          "url": "https://www.galwaytourism.ie/"
+        }
+      ]
+    },
+    "cardiff": {
+      "areas": [
+        {
+          "name": "City centre",
+          "lat": 51.481,
+          "lon": -3.179,
+          "r": 600,
+          "photo": "cardiff-cdf-castle",
+          "for": ["first", "shop", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Castle, arcades and the stadium."
+        },
+        {
+          "name": "Cardiff Bay",
+          "lat": 51.463,
+          "lon": -3.164,
+          "r": 800,
+          "photo": "cardiff-cdf-bay",
+          "for": ["quiet", "food", "family"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Waterfront walks and restaurants."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cardiff",
+          "url": "https://en.wikivoyage.org/wiki/Cardiff"
+        },
+        {
+          "title": "Visit Cardiff (official)",
+          "url": "https://www.visitcardiff.com/"
+        }
+      ]
+    },
+    "liverpool": {
+      "areas": [
+        {
+          "name": "Waterfront & Albert Dock",
+          "lat": 53.401,
+          "lon": -2.993,
+          "r": 600,
+          "photo": "liverpool-liverpool-albert-dock",
+          "for": ["first", "family"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Docks, museums and The Beatles Story."
+        },
+        {
+          "name": "Ropewalks & Mathew Street",
+          "lat": 53.404,
+          "lon": -2.983,
+          "r": 600,
+          "photo": "liverpool-liverpool-cavern",
+          "for": ["night", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "The Cavern, live music and bars."
+        },
+        {
+          "name": "Georgian Quarter",
+          "lat": 53.4,
+          "lon": -2.972,
+          "r": 600,
+          "photo": "liverpool-liverpool-cathedral",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Elegant terraces by both cathedrals."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Liverpool",
+          "url": "https://en.wikivoyage.org/wiki/Liverpool"
+        },
+        {
+          "title": "Visit Liverpool (official)",
+          "url": "https://www.visitliverpool.com/"
+        },
+        {
+          "title": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/best-neighborhoods-in-liverpool"
+        }
+      ]
+    },
+    "oxford": {
+      "areas": [
+        {
+          "name": "City centre",
+          "lat": 51.753,
+          "lon": -1.256,
+          "r": 600,
+          "photo": "oxford-oxford-radcliffe",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Colleges, libraries and the Covered Market."
+        },
+        {
+          "name": "Jericho",
+          "lat": 51.759,
+          "lon": -1.264,
+          "r": 500,
+          "photo": "oxford-oxford-ashmolean",
+          "for": ["quiet", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Canal-side lanes, pubs and cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Oxford",
+          "url": "https://en.wikivoyage.org/wiki/Oxford"
+        },
+        {
+          "title": "Experience Oxfordshire (official)",
+          "url": "https://www.experienceoxfordshire.org/"
+        }
+      ]
+    },
+    "cambridge": {
+      "areas": [
+        {
+          "name": "City centre",
+          "lat": 52.205,
+          "lon": 0.119,
+          "r": 600,
+          "photo": "cambridge-cam-kings",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Colleges, market and punts in town."
+        },
+        {
+          "name": "Trumpington Street & south",
+          "lat": 52.199,
+          "lon": 0.12,
+          "r": 600,
+          "photo": "cambridge-cam-fitz",
+          "for": ["quiet"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 1,
+          "note": "Calm road by the Fitzwilliam, near trains."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cambridge",
+          "url": "https://en.wikivoyage.org/wiki/Cambridge"
+        },
+        {
+          "title": "Visit Cambridge (official)",
+          "url": "https://www.visitcambridge.org/"
+        }
+      ]
+    },
+    "york": {
+      "areas": [
+        {
+          "name": "Inside the walls",
+          "lat": 53.96,
+          "lon": -1.081,
+          "r": 600,
+          "photo": "york-york-shambles",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Minster, Shambles and tea rooms."
+        },
+        {
+          "name": "Station side & Leeman Road",
+          "lat": 53.958,
+          "lon": -1.093,
+          "r": 600,
+          "photo": "york-york-railway-museum",
+          "for": ["hub", "family"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 1,
+          "note": "By the trains and railway museum."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: York",
+          "url": "https://en.wikivoyage.org/wiki/York"
+        },
+        {
+          "title": "Visit York (official)",
+          "url": "https://www.visityork.org/"
+        }
+      ]
+    },
+    "bath": {
+      "areas": [
+        {
+          "name": "City centre",
+          "lat": 51.381,
+          "lon": -2.36,
+          "r": 500,
+          "photo": "bath-bath-roman-baths",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Roman Baths, abbey and spa."
+        },
+        {
+          "name": "Upper Town",
+          "lat": 51.386,
+          "lon": -2.366,
+          "r": 500,
+          "photo": "bath-bath-royal-crescent",
+          "for": ["quiet", "luxe", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Georgian crescents and calm streets."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bath",
+          "url": "https://en.wikivoyage.org/wiki/Bath"
+        },
+        {
+          "title": "Visit Bath (official)",
+          "url": "https://visitbath.co.uk/"
+        }
+      ]
+    },
+    "ottawa": {
+      "areas": [
+        {
+          "name": "ByWard Market",
+          "lat": 45.428,
+          "lon": -75.692,
+          "r": 500,
+          "photo": "ottawa-ott-byward",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Market stalls, patios and bars."
+        },
+        {
+          "name": "Centretown & Parliament",
+          "lat": 45.421,
+          "lon": -75.698,
+          "r": 800,
+          "photo": "ottawa-ott-parliament",
+          "for": ["hub", "old"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Parliament, canal and the light rail."
+        },
+        {
+          "name": "The Glebe",
+          "lat": 45.401,
+          "lon": -75.69,
+          "r": 700,
+          "photo": "ottawa-ott-brunch",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Leafy streets and brunch by the canal."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Ottawa",
+          "url": "https://en.wikivoyage.org/wiki/Ottawa"
+        },
+        {
+          "title": "Ottawa Tourism (official)",
+          "url": "https://ottawatourism.ca/en"
+        }
+      ]
+    },
+    "halifax": {
+      "areas": [
+        {
+          "name": "Downtown & waterfront",
+          "lat": 44.647,
+          "lon": -63.572,
+          "r": 700,
+          "photo": "halifax-hfx-maritime",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Boardwalk, pubs and the harbour ferry."
+        },
+        {
+          "name": "Citadel Hill & North End",
+          "lat": 44.65,
+          "lon": -63.583,
+          "r": 700,
+          "photo": "halifax-hfx-citadel",
+          "for": ["quiet", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Hillside fort and indie cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Halifax",
+          "url": "https://en.wikivoyage.org/wiki/Halifax"
+        },
+        {
+          "title": "Discover Halifax (official)",
+          "url": "https://discoverhalifaxns.com/"
+        }
+      ]
+    },
+    "victoria": {
+      "areas": [
+        {
+          "name": "Inner Harbour",
+          "lat": 48.421,
+          "lon": -123.369,
+          "r": 500,
+          "photo": "victoria-vic-harbour",
+          "for": ["first", "old", "luxe"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Seaplanes, the Empress and the museum."
+        },
+        {
+          "name": "Downtown & Chinatown",
+          "lat": 48.428,
+          "lon": -123.367,
+          "r": 600,
+          "photo": "victoria-vic-chinatown",
+          "for": ["food", "shop", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Old brick streets and cafes."
+        },
+        {
+          "name": "James Bay",
+          "lat": 48.416,
+          "lon": -123.375,
+          "r": 800,
+          "photo": "victoria-vic-fishermans",
+          "for": ["quiet", "nature"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Seaside walks to Fisherman's Wharf."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Victoria",
+          "url": "https://en.wikivoyage.org/wiki/Victoria_(British_Columbia)"
+        },
+        {
+          "title": "Destination Greater Victoria (official)",
+          "url": "https://www.tourismvictoria.com/"
+        }
+      ]
+    },
+    "san-sebastian": {
+      "areas": [
+        {
+          "name": "Parte Vieja",
+          "lat": 43.324,
+          "lon": -1.985,
+          "r": 400,
+          "photo": "san-sebastian-san-sebastian-pintxos",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Pintxos bars on every corner."
+        },
+        {
+          "name": "Centro & La Concha",
+          "lat": 43.318,
+          "lon": -1.983,
+          "r": 600,
+          "photo": "san-sebastian-la-concha-beach",
+          "for": ["beach", "shop"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Smart streets above the famous bay."
+        },
+        {
+          "name": "Gros",
+          "lat": 43.323,
+          "lon": -1.975,
+          "r": 500,
+          "photo": "san-sebastian-gandarias",
+          "for": ["beach", "quiet", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Surf beach and calmer pintxos bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: San Sebastián",
+          "url": "https://en.wikivoyage.org/wiki/San_Sebasti%C3%A1n"
+        },
+        {
+          "title": "San Sebastián Turismo (official)",
+          "url": "https://www.sansebastianturismoa.eus/en/"
+        }
+      ]
+    },
+    "cordoba": {
+      "areas": [
+        {
+          "name": "Judería",
+          "lat": 37.88,
+          "lon": -4.78,
+          "r": 400,
+          "photo": "cordoba-cdb-juderia",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Flower patios beside the Mezquita."
+        },
+        {
+          "name": "Plaza de la Corredera & centre",
+          "lat": 37.885,
+          "lon": -4.777,
+          "r": 600,
+          "photo": "cordoba-cdb-corredera",
+          "for": ["food", "night", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Tapas bars and fair prices."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Córdoba",
+          "url": "https://en.wikivoyage.org/wiki/C%C3%B3rdoba_(Spain)"
+        },
+        {
+          "title": "Turismo de Córdoba (official)",
+          "url": "https://www.turismodecordoba.org/"
+        }
+      ]
+    },
+    "ibiza": {
+      "areas": [
+        {
+          "name": "Ibiza Town & Dalt Vila",
+          "lat": 38.908,
+          "lon": 1.434,
+          "r": 700,
+          "photo": "ibiza-ibz-daltvila",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Old walled town above the marina."
+        },
+        {
+          "name": "Playa d'en Bossa",
+          "lat": 38.88,
+          "lon": 1.404,
+          "r": 1200,
+          "photo": "ibiza-ibz-clubs",
+          "for": ["night", "beach"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Long beach beside the superclubs."
+        },
+        {
+          "name": "Santa Gertrudis & inland",
+          "lat": 38.999,
+          "lon": 1.432,
+          "r": 1500,
+          "photo": "ibiza-ibz-santa-gertrudis",
+          "for": ["quiet", "nature", "luxe"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Farm hotels and village squares."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Ibiza",
+          "url": "https://en.wikivoyage.org/wiki/Ibiza"
+        },
+        {
+          "title": "Ibiza Tourism (official)",
+          "url": "https://ibiza.travel/en/"
+        }
+      ]
+    },
+    "mykonos": {
+      "areas": [
+        {
+          "name": "Chora",
+          "lat": 37.446,
+          "lon": 25.328,
+          "r": 500,
+          "photo": "mykonos-myk-chora",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Whitewashed lanes and Little Venice."
+        },
+        {
+          "name": "South coast beaches",
+          "lat": 37.41,
+          "lon": 25.35,
+          "r": 2000,
+          "photo": "mykonos-myk-beaches",
+          "for": ["beach", "night", "luxe"],
+          "walk": 1,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Beach clubs with buses and boats to town."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Mykonos",
+          "url": "https://en.wikivoyage.org/wiki/Mykonos"
+        },
+        {
+          "title": "Visit Greece (official)",
+          "url": "https://www.visitgreece.gr/islands/cyclades/mykonos/"
+        }
+      ]
+    },
+    "antalya": {
+      "areas": [
+        {
+          "name": "Kaleiçi",
+          "lat": 36.884,
+          "lon": 30.706,
+          "r": 500,
+          "photo": "antalya-kaleici-old-town-and-harbour",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Old town lanes above the harbour."
+        },
+        {
+          "name": "Konyaaltı",
+          "lat": 36.88,
+          "lon": 30.665,
+          "r": 1500,
+          "photo": "antalya-7-mehmet",
+          "for": ["beach", "family"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Pebble beach with mountain views."
+        },
+        {
+          "name": "Lara",
+          "lat": 36.85,
+          "lon": 30.785,
+          "r": 2500,
+          "photo": "antalya-lower-duden-waterfall",
+          "for": ["beach", "luxe", "family"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Big resorts on a sandy beach."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Antalya",
+          "url": "https://en.wikivoyage.org/wiki/Antalya"
+        },
+        {
+          "title": "Go Türkiye (official)",
+          "url": "https://goturkiye.com/antalya"
+        }
+      ]
+    },
+    "izmir": {
+      "areas": [
+        {
+          "name": "Alsancak",
+          "lat": 38.436,
+          "lon": 27.143,
+          "r": 700,
+          "photo": "izmir-alsancak-dostlar-firini",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Seafront Kordon, bars and bakeries."
+        },
+        {
+          "name": "Konak & Kemeraltı",
+          "lat": 38.419,
+          "lon": 27.131,
+          "r": 600,
+          "photo": "izmir-kemeralti-bazaar",
+          "for": ["old", "budget", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Bazaar lanes and the clock tower."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: İzmir",
+          "url": "https://en.wikivoyage.org/wiki/%C4%B0zmir"
+        },
+        {
+          "title": "Go Türkiye (official)",
+          "url": "https://goturkiye.com/izmir"
+        }
+      ]
+    },
+    "montevideo": {
+      "areas": [
+        {
+          "name": "Ciudad Vieja",
+          "lat": -34.907,
+          "lon": -56.207,
+          "r": 600,
+          "photo": "montevideo-mvd-mercado",
+          "for": ["old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Old port streets; quiet after dark."
+        },
+        {
+          "name": "Centro",
+          "lat": -34.906,
+          "lon": -56.195,
+          "r": 700,
+          "photo": "montevideo-mvd-salvo",
+          "for": ["first", "hub", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Main avenue, buses and fair hotels."
+        },
+        {
+          "name": "Pocitos",
+          "lat": -34.916,
+          "lon": -56.15,
+          "r": 900,
+          "photo": "montevideo-mvd-mate",
+          "for": ["beach", "quiet", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Beach, Rambla walks and cafes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Montevideo",
+          "url": "https://en.wikivoyage.org/wiki/Montevideo"
+        },
+        {
+          "title": "Uruguay Natural (official)",
+          "url": "https://uruguaynatural.com/"
+        }
+      ]
+    },
+    "quito": {
+      "areas": [
+        {
+          "name": "La Floresta",
+          "lat": -0.206,
+          "lon": -78.484,
+          "r": 600,
+          "photo": "quito-urko",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Arty cafes and good restaurants."
+        },
+        {
+          "name": "Centro Histórico",
+          "lat": -0.22,
+          "lon": -78.512,
+          "r": 700,
+          "photo": "quito-old-town",
+          "for": ["old", "first"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Churches and plazas; taxi after dark."
+        },
+        {
+          "name": "La Mariscal",
+          "lat": -0.202,
+          "lon": -78.49,
+          "r": 700,
+          "photo": "quito-el-maple",
+          "for": ["night", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Hostels and bars; mind your bag."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Quito",
+          "url": "https://en.wikivoyage.org/wiki/Quito"
+        },
+        {
+          "title": "Visit Quito (official)",
+          "url": "https://www.quito-turismo.gob.ec/en/"
+        }
+      ]
+    },
+    "cali": {
+      "areas": [
+        {
+          "name": "San Antonio",
+          "lat": 3.447,
+          "lon": -76.539,
+          "r": 500,
+          "photo": "cali-cli-sanantonio",
+          "for": ["first", "old", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Hilltop colonial barrio with hostels."
+        },
+        {
+          "name": "Granada & El Peñón",
+          "lat": 3.456,
+          "lon": -76.539,
+          "r": 700,
+          "photo": "cali-cli-gato",
+          "for": ["food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Restaurants by the river and the cat."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cali",
+          "url": "https://en.wikivoyage.org/wiki/Cali"
+        },
+        {
+          "title": "Colombia Travel (official)",
+          "url": "https://colombia.travel/en/cali"
+        }
+      ]
+    },
+    "santa-marta": {
+      "areas": [
+        {
+          "name": "Centro Histórico",
+          "lat": 11.242,
+          "lon": -74.211,
+          "r": 600,
+          "photo": "santa-marta-smr-centro",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Plazas, restaurants and tour buses."
+        },
+        {
+          "name": "Taganga",
+          "lat": 11.267,
+          "lon": -74.19,
+          "r": 600,
+          "photo": "santa-marta-smr-taganga",
+          "for": ["beach", "budget"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Fishing village with dive shops."
+        },
+        {
+          "name": "Minca",
+          "lat": 11.143,
+          "lon": -74.119,
+          "r": 1500,
+          "photo": "santa-marta-smr-minca",
+          "for": ["nature", "quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Cool hills with birds and coffee farms."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Santa Marta and Tayrona",
+          "url": "https://en.wikivoyage.org/wiki/Santa_Marta_and_Tayrona"
+        },
+        {
+          "title": "Colombia Travel (official)",
+          "url": "https://colombia.travel/en/santa-marta"
+        }
+      ]
+    },
+    "mendoza": {
+      "areas": [
+        {
+          "name": "Centro near Plaza Independencia",
+          "lat": -32.89,
+          "lon": -68.845,
+          "r": 700,
+          "photo": "mendoza-mdz-plaza",
+          "for": ["first", "food", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Leafy plazas and wine bars."
+        },
+        {
+          "name": "Parque San Martín side",
+          "lat": -32.889,
+          "lon": -68.865,
+          "r": 800,
+          "photo": "mendoza-mdz-sanmartin",
+          "for": ["quiet", "nature"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Calm streets by the big park."
+        },
+        {
+          "name": "Maipú wine country",
+          "lat": -32.967,
+          "lon": -68.755,
+          "r": 2500,
+          "photo": "mendoza-mdz-maipu",
+          "for": ["nature", "quiet", "luxe"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Stay among vineyards; bike to wineries."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Mendoza",
+          "url": "https://en.wikivoyage.org/wiki/Mendoza"
+        },
+        {
+          "title": "Mendoza Tourism (official)",
+          "url": "https://www.mendoza.gov.ar/turismo/"
+        }
+      ]
+    },
+    "jakarta": {
+      "areas": [
+        {
+          "name": "Menteng",
+          "lat": -6.196,
+          "lon": 106.832,
+          "r": 1000,
+          "photo": "jakarta-jkt-satay",
+          "for": ["quiet", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy old villas and satay stalls."
+        },
+        {
+          "name": "Thamrin",
+          "lat": -6.188,
+          "lon": 106.823,
+          "r": 900,
+          "photo": "jakarta-jkt-nasigoreng",
+          "for": ["first", "hub", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Malls, MRT and big hotels."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Jakarta",
+          "url": "https://en.wikivoyage.org/wiki/Jakarta"
+        },
+        {
+          "title": "Wonderful Indonesia (official)",
+          "url": "https://www.indonesia.travel/"
+        }
+      ]
+    },
+    "cebu": {
+      "areas": [
+        {
+          "name": "Mactan Island",
+          "lat": 10.3,
+          "lon": 123.965,
+          "r": 2500,
+          "photo": "cebu-cebu-mactan",
+          "for": ["beach", "family", "luxe"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Beach resorts near the airport."
+        },
+        {
+          "name": "Cebu City uptown",
+          "lat": 10.325,
+          "lon": 123.9,
+          "r": 1500,
+          "photo": "cebu-cebu-taoist",
+          "for": ["hub", "food", "shop"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Malls, IT Park and city food."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cebu City",
+          "url": "https://en.wikivoyage.org/wiki/Cebu_City"
+        },
+        {
+          "title": "Philippines Tourism (official)",
+          "url": "https://philippines.travel/"
+        }
+      ]
+    },
+    "bengaluru": {
+      "areas": [
+        {
+          "name": "MG Road & Cubbon Park",
+          "lat": 12.974,
+          "lon": 77.6,
+          "r": 1000,
+          "photo": "bengaluru-blr-cubbon",
+          "for": ["first", "hub", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Central metro, parks and pubs."
+        },
+        {
+          "name": "Indiranagar",
+          "lat": 12.975,
+          "lon": 77.64,
+          "r": 1200,
+          "photo": "bengaluru-blr-beer",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 3,
+          "note": "Brewpubs, cafes and boutiques."
+        },
+        {
+          "name": "Basavanagudi",
+          "lat": 12.943,
+          "lon": 77.573,
+          "r": 1000,
+          "photo": "bengaluru-blr-vidyarthi",
+          "for": ["old", "food", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 1,
+          "note": "Old Bangalore, temples and dosas."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Bengaluru",
+          "url": "https://en.wikivoyage.org/wiki/Bengaluru"
+        },
+        {
+          "title": "Karnataka Tourism (official)",
+          "url": "https://www.karnatakatourism.org/"
+        }
+      ]
+    },
+    "chennai": {
+      "areas": [
+        {
+          "name": "Mylapore",
+          "lat": 13.034,
+          "lon": 80.27,
+          "r": 800,
+          "photo": "chennai-che-kapaleeshwarar",
+          "for": ["first", "old", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Temple streets and banana-leaf meals."
+        },
+        {
+          "name": "Egmore",
+          "lat": 13.072,
+          "lon": 80.257,
+          "r": 800,
+          "photo": "chennai-che-museum",
+          "for": ["hub", "budget"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 1,
+          "note": "Train station, museum and fair hotels."
+        },
+        {
+          "name": "T. Nagar",
+          "lat": 13.041,
+          "lon": 80.234,
+          "r": 900,
+          "photo": "chennai-che-dosa",
+          "for": ["shop", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Busy silk and gold shopping streets."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Chennai",
+          "url": "https://en.wikivoyage.org/wiki/Chennai"
+        },
+        {
+          "title": "Tamil Nadu Tourism (official)",
+          "url": "https://www.tamilnadutourism.tn.gov.in/"
+        }
+      ]
+    },
+    "kolkata": {
+      "areas": [
+        {
+          "name": "Park Street",
+          "lat": 22.554,
+          "lon": 88.353,
+          "r": 700,
+          "photo": "kolkata-kol-fish",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 3,
+          "note": "Old restaurants, bars and live music."
+        },
+        {
+          "name": "Sudder Street & New Market",
+          "lat": 22.56,
+          "lon": 88.352,
+          "r": 500,
+          "photo": "kolkata-kol-kathi",
+          "for": ["budget", "shop"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Backpacker hotels by the big market."
+        },
+        {
+          "name": "Near the Maidan",
+          "lat": 22.547,
+          "lon": 88.346,
+          "r": 900,
+          "photo": "kolkata-kol-victoria",
+          "for": ["quiet", "nature"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 1,
+          "note": "Green park views by Victoria Memorial."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kolkata",
+          "url": "https://en.wikivoyage.org/wiki/Kolkata"
+        },
+        {
+          "title": "West Bengal Tourism (official)",
+          "url": "https://wbtourism.gov.in/"
+        }
+      ]
+    },
+    "goa": {
+      "areas": [
+        {
+          "name": "Panaji & Fontainhas",
+          "lat": 15.496,
+          "lon": 73.831,
+          "r": 800,
+          "photo": "goa-goa-fontainhas",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Portuguese houses and river cafes."
+        },
+        {
+          "name": "Anjuna & Vagator",
+          "lat": 15.592,
+          "lon": 73.745,
+          "r": 2000,
+          "photo": "goa-goa-anjuna",
+          "for": ["beach", "night"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Cliffs, markets and beach parties."
+        },
+        {
+          "name": "Candolim",
+          "lat": 15.51,
+          "lon": 73.767,
+          "r": 2000,
+          "photo": "goa-goa-fort-aguada",
+          "for": ["beach", "family"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Long easy beach by Fort Aguada."
+        },
+        {
+          "name": "Palolem",
+          "lat": 15.01,
+          "lon": 74.023,
+          "r": 1000,
+          "photo": "goa-goa-palolem",
+          "for": ["beach", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Calm curved bay in the far south."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Goa",
+          "url": "https://en.wikivoyage.org/wiki/Goa"
+        },
+        {
+          "title": "Goa Tourism (official)",
+          "url": "https://goa-tourism.com/"
+        }
+      ]
+    },
+    "kochi": {
+      "areas": [
+        {
+          "name": "Fort Kochi",
+          "lat": 9.966,
+          "lon": 76.242,
+          "r": 700,
+          "photo": "kochi-kochi-st-francis",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Old homestays by the fishing nets."
+        },
+        {
+          "name": "Mattancherry & Jew Town",
+          "lat": 9.958,
+          "lon": 76.259,
+          "r": 500,
+          "photo": "kochi-kochi-paradesi-synagogue",
+          "for": ["old", "shop", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Spice shops, antiques and the palace."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kochi",
+          "url": "https://en.wikivoyage.org/wiki/Kochi_(India)"
+        },
+        {
+          "title": "Kerala Tourism (official)",
+          "url": "https://www.keralatourism.org/"
+        }
+      ]
+    },
+    "udaipur": {
+      "areas": [
+        {
+          "name": "Old city & Lal Ghat",
+          "lat": 24.579,
+          "lon": 73.683,
+          "r": 500,
+          "photo": "udaipur-udaipur-rooftops",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Rooftop cafes above the lake."
+        },
+        {
+          "name": "Hanuman Ghat",
+          "lat": 24.578,
+          "lon": 73.679,
+          "r": 400,
+          "photo": "udaipur-udaipur-ambrai",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Lake views back to the City Palace."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Udaipur",
+          "url": "https://en.wikivoyage.org/wiki/Udaipur"
+        },
+        {
+          "title": "Rajasthan Tourism (official)",
+          "url": "https://www.tourism.rajasthan.gov.in/"
+        }
+      ]
+    },
+    "jodhpur": {
+      "areas": [
+        {
+          "name": "Blue City",
+          "lat": 26.296,
+          "lon": 73.022,
+          "r": 500,
+          "photo": "jodhpur-jodhpur-blue-city",
+          "for": ["first", "old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Haveli guesthouses below the fort."
+        },
+        {
+          "name": "Clock Tower",
+          "lat": 26.294,
+          "lon": 73.025,
+          "r": 400,
+          "photo": "jodhpur-jodhpur-sardar-market",
+          "for": ["food", "budget", "shop"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Market, lassi and mirchi vada."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Jodhpur",
+          "url": "https://en.wikivoyage.org/wiki/Jodhpur"
+        },
+        {
+          "title": "Rajasthan Tourism (official)",
+          "url": "https://www.tourism.rajasthan.gov.in/"
+        }
+      ]
+    },
+    "varanasi": {
+      "areas": [
+        {
+          "name": "Dashashwamedh ghats",
+          "lat": 25.308,
+          "lon": 83.01,
+          "r": 600,
+          "photo": "varanasi-varanasi-dashashwamedh",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Evening aarti steps from your door."
+        },
+        {
+          "name": "Assi Ghat",
+          "lat": 25.29,
+          "lon": 83.006,
+          "r": 600,
+          "photo": "varanasi-varanasi-boat-ride",
+          "for": ["quiet", "budget"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Calmer ghat with cafes and yoga."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Varanasi",
+          "url": "https://en.wikivoyage.org/wiki/Varanasi"
+        },
+        {
+          "title": "UP Tourism (official)",
+          "url": "https://uptourism.gov.in/"
+        }
+      ]
+    },
+    "phnom-penh": {
+      "areas": [
+        {
+          "name": "Riverside",
+          "lat": 11.567,
+          "lon": 104.93,
+          "r": 700,
+          "photo": "phnom-penh-pnh-palace",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Palace, museum and Mekong sunsets."
+        },
+        {
+          "name": "BKK1",
+          "local": "Boeung Keng Kang",
+          "lat": 11.552,
+          "lon": 104.924,
+          "r": 700,
+          "photo": "phnom-penh-pnh-nombanhchok",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Leafy expat area with good cafes."
+        },
+        {
+          "name": "Russian Market",
+          "local": "Toul Tom Poung",
+          "lat": 11.541,
+          "lon": 104.919,
+          "r": 600,
+          "photo": "phnom-penh-pnh-russian",
+          "for": ["budget", "shop"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Local market, cafes and fair prices."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Phnom Penh",
+          "url": "https://en.wikivoyage.org/wiki/Phnom_Penh"
+        },
+        {
+          "title": "Tourism of Cambodia (official)",
+          "url": "https://www.tourismcambodia.com/"
+        }
+      ]
+    },
+    "luang-prabang": {
+      "areas": [
+        {
+          "name": "Peninsula old town",
+          "lat": 19.895,
+          "lon": 102.14,
+          "r": 600,
+          "photo": "luang-prabang-wat-xieng-thong",
+          "for": ["first", "old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Temples, alms giving and river views."
+        },
+        {
+          "name": "Night market & main street",
+          "lat": 19.891,
+          "lon": 102.135,
+          "r": 400,
+          "photo": "luang-prabang-night-market-food",
+          "for": ["food", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Food alley and the evening market."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Luang Prabang",
+          "url": "https://en.wikivoyage.org/wiki/Luang_Prabang"
+        },
+        {
+          "title": "Laos Tourism (official)",
+          "url": "https://www.tourismlaos.org/"
+        }
+      ]
+    },
+    "vientiane": {
+      "areas": [
+        {
+          "name": "Riverside centre",
+          "lat": 17.963,
+          "lon": 102.607,
+          "r": 700,
+          "photo": "vientiane-vte-mekong",
+          "for": ["first", "food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Night market and Mekong sunsets."
+        },
+        {
+          "name": "Patuxai & Lane Xang",
+          "lat": 17.969,
+          "lon": 102.618,
+          "r": 700,
+          "photo": "vientiane-vte-patuxai",
+          "for": ["quiet", "hub"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Wide avenues near the victory gate."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Vientiane",
+          "url": "https://en.wikivoyage.org/wiki/Vientiane"
+        },
+        {
+          "title": "Laos Tourism (official)",
+          "url": "https://www.tourismlaos.org/"
+        }
+      ]
+    },
+    "yogyakarta": {
+      "areas": [
+        {
+          "name": "Malioboro",
+          "lat": -7.793,
+          "lon": 110.366,
+          "r": 700,
+          "photo": "yogyakarta-yog-malioboro",
+          "for": ["first", "shop", "hub"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Main street, batik shops and the station."
+        },
+        {
+          "name": "Kraton",
+          "lat": -7.806,
+          "lon": 110.364,
+          "r": 600,
+          "photo": "yogyakarta-yog-kraton",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 1,
+          "note": "Sultan's palace quarter and old lanes."
+        },
+        {
+          "name": "Prawirotaman",
+          "lat": -7.817,
+          "lon": 110.369,
+          "r": 600,
+          "photo": "yogyakarta-yog-tamansari",
+          "for": ["budget", "food", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Cafes, guesthouses and art."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Yogyakarta",
+          "url": "https://en.wikivoyage.org/wiki/Yogyakarta"
+        },
+        {
+          "title": "Wonderful Indonesia (official)",
+          "url": "https://www.indonesia.travel/"
+        }
+      ]
+    },
+    "shenzhen": {
+      "areas": [
+        {
+          "name": "Futian",
+          "lat": 22.54,
+          "lon": 114.055,
+          "r": 1200,
+          "photo": "shenzhen-sz-pingan",
+          "for": ["first", "hub", "luxe"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Towers, parks and fast metro."
+        },
+        {
+          "name": "Nanshan & OCT",
+          "lat": 22.537,
+          "lon": 113.985,
+          "r": 1500,
+          "photo": "shenzhen-sz-oct",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Art lofts and Shenzhen Bay walks."
+        },
+        {
+          "name": "Luohu",
+          "lat": 22.545,
+          "lon": 114.11,
+          "r": 1000,
+          "photo": "shenzhen-sz-hakka",
+          "for": ["budget", "hub"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Next to the Hong Kong border."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Shenzhen",
+          "url": "https://en.wikivoyage.org/wiki/Shenzhen"
+        },
+        {
+          "title": "Shenzhen Government (official)",
+          "url": "https://www.sz.gov.cn/en/"
+        }
+      ]
+    },
+    "guangzhou": {
+      "areas": [
+        {
+          "name": "Tianhe & Zhujiang New Town",
+          "lat": 23.12,
+          "lon": 113.322,
+          "r": 1300,
+          "photo": "guangzhou-gz-canton",
+          "for": ["luxe", "hub", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Towers, malls and the Canton Tower."
+        },
+        {
+          "name": "Yuexiu",
+          "lat": 23.135,
+          "lon": 113.262,
+          "r": 1000,
+          "photo": "guangzhou-gz-yuexiu",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Old temples, dim sum and the metro."
+        },
+        {
+          "name": "Shamian & Liwan",
+          "lat": 23.112,
+          "lon": 113.242,
+          "r": 700,
+          "photo": "guangzhou-gz-shamian",
+          "for": ["quiet", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Colonial island and old Canton lanes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Guangzhou",
+          "url": "https://en.wikivoyage.org/wiki/Guangzhou"
+        },
+        {
+          "title": "Guangzhou Government (official)",
+          "url": "https://www.gz.gov.cn/"
+        }
+      ]
+    },
+    "suzhou": {
+      "areas": [
+        {
+          "name": "Pingjiang Road",
+          "lat": 31.314,
+          "lon": 120.63,
+          "r": 500,
+          "photo": "suzhou-suzhou-pingjiang",
+          "for": ["first", "old", "quiet"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Canal-side lanes and guesthouses."
+        },
+        {
+          "name": "Guanqian Street",
+          "lat": 31.311,
+          "lon": 120.624,
+          "r": 600,
+          "photo": "suzhou-suzhou-noodles",
+          "for": ["food", "shop"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Shops, noodles and the metro."
+        },
+        {
+          "name": "Gardens quarter",
+          "lat": 31.325,
+          "lon": 120.624,
+          "r": 600,
+          "photo": "suzhou-suzhou-humble",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Walk to the gardens and museum."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Suzhou",
+          "url": "https://en.wikivoyage.org/wiki/Suzhou"
+        },
+        {
+          "title": "Suzhou Government (official)",
+          "url": "https://www.suzhou.gov.cn/"
+        }
+      ]
+    },
+    "jeju": {
+      "areas": [
+        {
+          "name": "Jeju City",
+          "lat": 33.51,
+          "lon": 126.525,
+          "r": 1500,
+          "photo": "jeju-jeju-black-pork",
+          "for": ["first", "food", "hub"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Airport, markets and black pork."
+        },
+        {
+          "name": "Seogwipo",
+          "lat": 33.247,
+          "lon": 126.562,
+          "r": 1500,
+          "photo": "jeju-jeju-cheonjiyeon",
+          "for": ["nature", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Waterfalls and the warm south coast."
+        },
+        {
+          "name": "Jungmun",
+          "lat": 33.245,
+          "lon": 126.415,
+          "r": 1500,
+          "photo": "jeju-jeju-jusangjeolli",
+          "for": ["luxe", "family", "beach"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Resort hotels by the cliffs."
+        },
+        {
+          "name": "Seongsan",
+          "lat": 33.458,
+          "lon": 126.93,
+          "r": 1000,
+          "photo": "jeju-jeju-seongsan",
+          "for": ["nature", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Sunrise peak and the Udo ferry."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Jeju",
+          "url": "https://en.wikivoyage.org/wiki/Jeju"
+        },
+        {
+          "title": "Visit Jeju (official)",
+          "url": "https://www.visitjeju.net/en"
+        }
+      ]
+    },
+    "kaohsiung": {
+      "areas": [
+        {
+          "name": "Formosa Boulevard & centre",
+          "lat": 22.63,
+          "lon": 120.3,
+          "r": 900,
+          "photo": "kaohsiung-khh-formosa",
+          "for": ["first", "hub", "food"],
+          "walk": 2,
+          "trains": 3,
+          "price": 1,
+          "night": 2,
+          "note": "Metro hub with night markets."
+        },
+        {
+          "name": "Pier-2 & Yancheng",
+          "lat": 22.621,
+          "lon": 120.284,
+          "r": 700,
+          "photo": "kaohsiung-khh-pier2",
+          "for": ["food", "old"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Warehouse art and the ferry to Cijin."
+        },
+        {
+          "name": "Zuoying",
+          "lat": 22.682,
+          "lon": 120.3,
+          "r": 1200,
+          "photo": "kaohsiung-khh-lotus",
+          "for": ["hub", "quiet"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "High-speed rail and Lotus Pond."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kaohsiung",
+          "url": "https://en.wikivoyage.org/wiki/Kaohsiung"
+        },
+        {
+          "title": "Kaohsiung Travel (official)",
+          "url": "https://khh.travel/en/"
+        }
+      ]
+    },
+    "tainan": {
+      "areas": [
+        {
+          "name": "West Central",
+          "lat": 22.996,
+          "lon": 120.2,
+          "r": 800,
+          "photo": "tainan-tnn-shennong",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Temples, old lanes and snacks."
+        },
+        {
+          "name": "Anping",
+          "lat": 23.002,
+          "lon": 120.163,
+          "r": 700,
+          "photo": "tainan-tnn-anping",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Old fort, tree house and seafood."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Tainan",
+          "url": "https://en.wikivoyage.org/wiki/Tainan"
+        },
+        {
+          "title": "Tainan Travel (official)",
+          "url": "https://www.twtainan.net/en"
+        }
+      ]
+    },
+    "muscat": {
+      "areas": [
+        {
+          "name": "Mutrah",
+          "lat": 23.619,
+          "lon": 58.565,
+          "r": 700,
+          "photo": "muscat-mct-mutrah",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Souq, Corniche and the harbour."
+        },
+        {
+          "name": "Shatti Al Qurum",
+          "lat": 23.613,
+          "lon": 58.47,
+          "r": 1300,
+          "photo": "muscat-mct-opera",
+          "for": ["beach", "luxe"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Beach hotels near the Opera House."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Muscat",
+          "url": "https://en.wikivoyage.org/wiki/Muscat"
+        },
+        {
+          "title": "Experience Oman (official)",
+          "url": "https://experienceoman.om/"
+        }
+      ]
+    },
+    "casablanca": {
+      "areas": [
+        {
+          "name": "Centre (Art Deco)",
+          "lat": 33.592,
+          "lon": -7.617,
+          "r": 800,
+          "photo": "casablanca-casa-artdeco",
+          "for": ["first", "hub", "food"],
+          "walk": 3,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Art Deco streets, tram and fish market."
+        },
+        {
+          "name": "Ain Diab corniche",
+          "lat": 33.59,
+          "lon": -7.67,
+          "r": 1500,
+          "photo": "casablanca-casa-corniche",
+          "for": ["beach", "night"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 3,
+          "note": "Seafront hotels, beach clubs and bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Casablanca",
+          "url": "https://en.wikivoyage.org/wiki/Casablanca"
+        },
+        {
+          "title": "Visit Morocco (official)",
+          "url": "https://www.visitmorocco.com/en"
+        }
+      ]
+    },
+    "tangier": {
+      "areas": [
+        {
+          "name": "Kasbah & Medina",
+          "lat": 35.786,
+          "lon": -5.813,
+          "r": 500,
+          "photo": "tangier-tng-kasbah",
+          "for": ["first", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Riads with views over the strait."
+        },
+        {
+          "name": "Ville Nouvelle",
+          "lat": 35.778,
+          "lon": -5.812,
+          "r": 800,
+          "photo": "tangier-tng-fish",
+          "for": ["hub", "food", "shop"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Boulevard cafes near the port and trains."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Tangier",
+          "url": "https://en.wikivoyage.org/wiki/Tangier"
+        },
+        {
+          "title": "Visit Morocco (official)",
+          "url": "https://www.visitmorocco.com/en"
+        }
+      ]
+    },
+    "johannesburg": {
+      "areas": [
+        {
+          "name": "Rosebank",
+          "lat": -26.146,
+          "lon": 28.042,
+          "r": 900,
+          "photo": "johannesburg-jnb-braai",
+          "for": ["first", "food", "shop"],
+          "walk": 2,
+          "trains": 3,
+          "price": 2,
+          "night": 2,
+          "note": "Gautrain station, malls and art."
+        },
+        {
+          "name": "Braamfontein",
+          "lat": -26.192,
+          "lon": 28.036,
+          "r": 700,
+          "photo": "johannesburg-jnb-neighbourgoods",
+          "for": ["food", "night", "budget"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 3,
+          "note": "Student quarter with a Saturday market."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Johannesburg",
+          "url": "https://en.wikivoyage.org/wiki/Johannesburg"
+        },
+        {
+          "title": "Joburg Tourism (official)",
+          "url": "https://joburgtourism.com/"
+        },
+        {
+          "title": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/johannesburgs-best-neighbourhoods"
+        }
+      ]
+    },
+    "durban": {
+      "areas": [
+        {
+          "name": "Beachfront",
+          "lat": -29.852,
+          "lon": 31.036,
+          "r": 1500,
+          "photo": "durban-dur-goldenmile",
+          "for": ["first", "beach", "family"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Golden Mile promenade and surf."
+        },
+        {
+          "name": "Umhlanga",
+          "lat": -29.727,
+          "lon": 31.084,
+          "r": 1200,
+          "photo": "durban-dur-umhlanga",
+          "for": ["luxe", "beach", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Smart beach town with seafood."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Durban",
+          "url": "https://en.wikivoyage.org/wiki/Durban"
+        },
+        {
+          "title": "Durban Tourism (official)",
+          "url": "https://www.visitdurban.travel/"
+        }
+      ]
+    },
+    "accra": {
+      "areas": [
+        {
+          "name": "Osu",
+          "lat": 5.557,
+          "lon": -0.182,
+          "r": 900,
+          "photo": "accra-acc-jollof",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Oxford Street, bars and street food."
+        },
+        {
+          "name": "Labadi",
+          "lat": 5.562,
+          "lon": -0.145,
+          "r": 900,
+          "photo": "accra-acc-labadi",
+          "for": ["beach"],
+          "walk": 1,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Beach hotels and weekend music."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Accra",
+          "url": "https://en.wikivoyage.org/wiki/Accra"
+        },
+        {
+          "title": "Visit Ghana (official)",
+          "url": "https://visitghana.com/"
+        }
+      ]
+    },
+    "dakar": {
+      "areas": [
+        {
+          "name": "Plateau",
+          "lat": 14.668,
+          "lon": -17.433,
+          "r": 800,
+          "photo": "dakar-dak-sandaga",
+          "for": ["first", "hub", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Markets, museums and the Gorée ferry."
+        },
+        {
+          "name": "Ngor & Almadies",
+          "lat": 14.745,
+          "lon": -17.51,
+          "r": 1500,
+          "photo": "dakar-dak-ngor",
+          "for": ["beach", "quiet"],
+          "walk": 1,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Surf beaches at the western tip."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Dakar",
+          "url": "https://en.wikivoyage.org/wiki/Dakar"
+        },
+        {
+          "title": "Senegal Tourism (official)",
+          "url": "https://www.visitezlesenegal.com/"
+        }
+      ]
+    },
+    "kigali": {
+      "areas": [
+        {
+          "name": "Kiyovu",
+          "lat": -1.95,
+          "lon": 30.06,
+          "r": 800,
+          "photo": "kigali-kgl-coffee",
+          "for": ["first", "quiet", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Calm hill near town with good cafes."
+        },
+        {
+          "name": "Kacyiru & Kimihurura",
+          "lat": -1.944,
+          "lon": 30.087,
+          "r": 1200,
+          "photo": "kigali-kgl-inema",
+          "for": ["food", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Arts centre, restaurants and bars."
+        },
+        {
+          "name": "Nyamirambo",
+          "lat": -1.99,
+          "lon": 30.045,
+          "r": 900,
+          "photo": "kigali-kgl-nyamirambo",
+          "for": ["budget", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Lively local streets and food."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Kigali",
+          "url": "https://en.wikivoyage.org/wiki/Kigali"
+        },
+        {
+          "title": "Visit Rwanda (official)",
+          "url": "https://www.visitrwanda.com/"
+        }
+      ]
+    },
+    "zanzibar": {
+      "areas": [
+        {
+          "name": "Stone Town",
+          "lat": -6.162,
+          "lon": 39.19,
+          "r": 600,
+          "photo": "zanzibar-stone-town-historic-lanes",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Carved doors, rooftops and night food."
+        },
+        {
+          "name": "Shangani seafront",
+          "lat": -6.16,
+          "lon": 39.187,
+          "r": 300,
+          "photo": "zanzibar-forodhani-gardens",
+          "for": ["luxe", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Sea-view hotels by Forodhani Gardens."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Stone Town",
+          "url": "https://en.wikivoyage.org/wiki/Stone_Town"
+        },
+        {
+          "title": "Zanzibar Commission for Tourism (official)",
+          "url": "https://www.zanzibartourism.go.tz/"
+        }
+      ]
+    },
+    "guayaquil": {
+      "areas": [
+        {
+          "name": "Malecón & Centro",
+          "lat": -2.192,
+          "lon": -79.882,
+          "r": 800,
+          "photo": "guayaquil-gye-malecon",
+          "for": ["first", "hub"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Riverside walk and the iguana park."
+        },
+        {
+          "name": "Las Peñas",
+          "lat": -2.181,
+          "lon": -79.878,
+          "r": 400,
+          "photo": "guayaquil-gye-penas",
+          "for": ["old", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Painted hill houses with bars."
+        },
+        {
+          "name": "Urdesa",
+          "lat": -2.168,
+          "lon": -79.908,
+          "r": 900,
+          "photo": "guayaquil-gye-cangrejo",
+          "for": ["food", "quiet"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Restaurant strip in a calm area."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Guayaquil",
+          "url": "https://en.wikivoyage.org/wiki/Guayaquil"
+        },
+        {
+          "title": "Ecuador Travel (official)",
+          "url": "https://ecuador.travel/en/"
+        }
+      ]
+    },
+    "la-paz": {
+      "areas": [
+        {
+          "name": "Sopocachi",
+          "lat": -16.51,
+          "lon": -68.128,
+          "r": 800,
+          "photo": "la-paz-saltenas",
+          "for": ["first", "food", "quiet"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Calmer cafes and salteñas."
+        },
+        {
+          "name": "Historic centre",
+          "lat": -16.496,
+          "lon": -68.136,
+          "r": 700,
+          "photo": "la-paz-popular",
+          "for": ["old", "budget", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Witches' Market, museums and cable cars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: La Paz",
+          "url": "https://en.wikivoyage.org/wiki/La_Paz"
+        },
+        {
+          "title": "Bolivia Tourism (official)",
+          "url": "https://www.boliviaturismo.com.bo/"
+        }
+      ]
+    },
+    "arequipa": {
+      "areas": [
+        {
+          "name": "Plaza de Armas",
+          "lat": -16.398,
+          "lon": -71.537,
+          "r": 600,
+          "photo": "arequipa-plaza",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "White stone streets and the monastery."
+        },
+        {
+          "name": "Yanahuara",
+          "lat": -16.388,
+          "lon": -71.543,
+          "r": 500,
+          "photo": "arequipa-yanahuara",
+          "for": ["quiet", "old"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Volcano views from a calm old suburb."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Arequipa",
+          "url": "https://en.wikivoyage.org/wiki/Arequipa"
+        },
+        {
+          "title": "Peru Travel (official)",
+          "url": "https://www.peru.travel/en"
+        }
+      ]
+    },
+    "cuenca": {
+      "areas": [
+        {
+          "name": "Historic centre",
+          "lat": -2.898,
+          "lon": -79.005,
+          "r": 700,
+          "photo": "cuenca-cue-cathedral",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Blue domes, markets and cafes."
+        },
+        {
+          "name": "Riverside & El Barranco",
+          "lat": -2.905,
+          "lon": -78.998,
+          "r": 600,
+          "photo": "cuenca-cue-pumapungo",
+          "for": ["quiet", "nature"],
+          "walk": 3,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "River walks and Inca ruins."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Cuenca",
+          "url": "https://en.wikivoyage.org/wiki/Cuenca_(Ecuador)"
+        },
+        {
+          "title": "Cuenca Tourism (official)",
+          "url": "https://cuencaecuador.com.ec/"
+        }
+      ]
+    },
+    "puebla": {
+      "areas": [
+        {
+          "name": "Centro Histórico",
+          "lat": 19.043,
+          "lon": -98.198,
+          "r": 700,
+          "photo": "puebla-pue-cathedral",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Tiled churches, mole and the Zócalo."
+        },
+        {
+          "name": "Los Sapos & Analco",
+          "lat": 19.041,
+          "lon": -98.194,
+          "r": 400,
+          "photo": "puebla-pue-sapos",
+          "for": ["night", "shop"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Antique market, bars and live music."
+        },
+        {
+          "name": "Cholula",
+          "lat": 19.06,
+          "lon": -98.302,
+          "r": 1000,
+          "photo": "puebla-pue-cholula",
+          "for": ["quiet", "budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Pyramid town with student bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Puebla",
+          "url": "https://en.wikivoyage.org/wiki/Puebla"
+        },
+        {
+          "title": "Visit Puebla (official)",
+          "url": "https://visitpuebla.mx/en"
+        }
+      ]
+    },
+    "merida": {
+      "areas": [
+        {
+          "name": "Centro Histórico",
+          "lat": 20.967,
+          "lon": -89.623,
+          "r": 700,
+          "photo": "merida-merida-centro",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Colonial plazas and free evening shows."
+        },
+        {
+          "name": "Paseo de Montejo",
+          "lat": 20.98,
+          "lon": -89.619,
+          "r": 700,
+          "photo": "merida-paseo-de-montejo",
+          "for": ["luxe", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 1,
+          "note": "Mansions and shade on the grand avenue."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Mérida",
+          "url": "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Mexico)"
+        },
+        {
+          "title": "Yucatán Travel (official)",
+          "url": "https://www.yucatan.travel/en/"
+        }
+      ]
+    },
+    "san-miguel-de-allende": {
+      "areas": [
+        {
+          "name": "Centro",
+          "lat": 20.914,
+          "lon": -100.744,
+          "r": 600,
+          "photo": "san-miguel-de-allende-san-miguel-centro",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 3,
+          "night": 2,
+          "note": "Pink church, galleries and rooftops."
+        },
+        {
+          "name": "Guadalupe & Aurora",
+          "lat": 20.922,
+          "lon": -100.741,
+          "r": 600,
+          "photo": "san-miguel-de-allende-fabrica-la-aurora",
+          "for": ["quiet", "shop"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Murals and the design factory."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: San Miguel de Allende · Guanajuato",
+          "url": "https://en.wikivoyage.org/wiki/San_Miguel_de_Allende_%C2%B7_Guanajuato"
+        },
+        {
+          "title": "Visit San Miguel (official)",
+          "url": "https://visitsanmiguel.travel/en/"
+        }
+      ]
+    },
+    "antigua-guatemala": {
+      "areas": [
+        {
+          "name": "Near the Arch",
+          "lat": 14.56,
+          "lon": -90.734,
+          "r": 500,
+          "photo": "antigua-guatemala-ant-arch",
+          "for": ["first", "old", "food"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Cobbled streets and volcano views."
+        },
+        {
+          "name": "Parque Central",
+          "lat": 14.557,
+          "lon": -90.733,
+          "r": 500,
+          "photo": "antigua-guatemala-ant-plaza",
+          "for": ["hub", "shop"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Main square, shuttles and cafes."
+        },
+        {
+          "name": "Market side",
+          "lat": 14.558,
+          "lon": -90.741,
+          "r": 500,
+          "photo": "antigua-guatemala-ant-market",
+          "for": ["budget"],
+          "walk": 3,
+          "trains": 1,
+          "price": 1,
+          "night": 2,
+          "note": "Hostels near buses and the market."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Antigua Guatemala",
+          "url": "https://en.wikivoyage.org/wiki/Antigua_Guatemala"
+        },
+        {
+          "title": "Visit Guatemala (official)",
+          "url": "https://www.visitguatemala.com/en/"
+        }
+      ]
+    },
+    "san-jose-cr": {
+      "areas": [
+        {
+          "name": "Barrio Amón",
+          "lat": 9.937,
+          "lon": -84.073,
+          "r": 500,
+          "photo": "san-jose-cr-sjo-coffee",
+          "for": ["old", "quiet"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Old mansions now boutique hotels."
+        },
+        {
+          "name": "Barrio Escalante",
+          "lat": 9.935,
+          "lon": -84.063,
+          "r": 600,
+          "photo": "san-jose-cr-sjo-escalante",
+          "for": ["food", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Best food street in the city."
+        },
+        {
+          "name": "Centre",
+          "lat": 9.933,
+          "lon": -84.077,
+          "r": 600,
+          "photo": "san-jose-cr-sjo-theatre",
+          "for": ["first", "hub", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Museums, theatre and market sodas."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: San José",
+          "url": "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)"
+        },
+        {
+          "title": "Visit Costa Rica (official)",
+          "url": "https://www.visitcostarica.com/en"
+        },
+        {
+          "title": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/best-neighborhoods-in-san-jose-costa-rica"
+        }
+      ]
+    },
+    "salvador": {
+      "areas": [
+        {
+          "name": "Pelourinho",
+          "lat": -12.971,
+          "lon": -38.508,
+          "r": 600,
+          "photo": "salvador-ssa-pelourinho",
+          "for": ["first", "old", "night"],
+          "walk": 3,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Colourful square, music and drums."
+        },
+        {
+          "name": "Barra",
+          "lat": -13.008,
+          "lon": -38.528,
+          "r": 900,
+          "photo": "salvador-ssa-barra",
+          "for": ["beach", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 2,
+          "note": "Lighthouse beach and sunsets."
+        },
+        {
+          "name": "Rio Vermelho",
+          "lat": -13.008,
+          "lon": -38.492,
+          "r": 900,
+          "photo": "salvador-ssa-acaraje",
+          "for": ["night", "food"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Bohemian bars and acarajé stands."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Salvador",
+          "url": "https://en.wikivoyage.org/wiki/Salvador_(Bahia)"
+        },
+        {
+          "title": "Visit Salvador (official)",
+          "url": "https://visitsalvadordabahia.com/"
+        }
+      ]
+    },
+    "florianopolis": {
+      "areas": [
+        {
+          "name": "Lagoa da Conceição",
+          "lat": -27.6,
+          "lon": -48.47,
+          "r": 1200,
+          "photo": "florianopolis-flp-sequencia",
+          "for": ["first", "food", "night"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 3,
+          "note": "Lagoon bars and buses to beaches."
+        },
+        {
+          "name": "Centro",
+          "lat": -27.595,
+          "lon": -48.558,
+          "r": 1000,
+          "photo": "florianopolis-flp-bridge",
+          "for": ["hub", "budget"],
+          "walk": 3,
+          "trains": 2,
+          "price": 1,
+          "night": 2,
+          "note": "Bus hub, market and the bridge."
+        },
+        {
+          "name": "Ribeirão da Ilha",
+          "lat": -27.715,
+          "lon": -48.56,
+          "r": 1000,
+          "photo": "florianopolis-flp-oysters",
+          "for": ["quiet", "old"],
+          "walk": 2,
+          "trains": 1,
+          "price": 2,
+          "night": 1,
+          "note": "Azorean village with oyster bars."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Florianópolis",
+          "url": "https://en.wikivoyage.org/wiki/Florian%C3%B3polis"
+        },
+        {
+          "title": "Visit Florianópolis (official)",
+          "url": "https://www.visitefloripa.com/"
+        }
+      ]
+    },
+    "valparaiso": {
+      "areas": [
+        {
+          "name": "Cerro Alegre & Concepción",
+          "lat": -33.042,
+          "lon": -71.627,
+          "r": 500,
+          "photo": "valparaiso-vap-cerros",
+          "for": ["first", "old", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 2,
+          "night": 2,
+          "note": "Painted hills, murals and cafes."
+        },
+        {
+          "name": "Viña del Mar",
+          "lat": -33.024,
+          "lon": -71.552,
+          "r": 1200,
+          "photo": "valparaiso-vap-vina",
+          "for": ["beach", "family"],
+          "walk": 2,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Beach city 15 min by train."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Valparaíso",
+          "url": "https://en.wikivoyage.org/wiki/Valpara%C3%ADso"
+        },
+        {
+          "title": "Chile Travel (official)",
+          "url": "https://chile.travel/en/"
+        }
+      ]
+    },
+    "riyadh": {
+      "areas": [
+        {
+          "name": "Olaya",
+          "lat": 24.7,
+          "lon": 46.68,
+          "r": 1500,
+          "photo": "riyadh-kingdom-centre-sky-bridge",
+          "for": ["first", "hub", "shop"],
+          "walk": 1,
+          "trains": 3,
+          "price": 3,
+          "night": 2,
+          "note": "Towers, malls and the metro."
+        },
+        {
+          "name": "Diriyah",
+          "lat": 24.733,
+          "lon": 46.575,
+          "r": 1000,
+          "photo": "riyadh-riyadh-bujairi-terrace",
+          "for": ["old", "luxe", "food"],
+          "walk": 2,
+          "trains": 2,
+          "price": 3,
+          "night": 2,
+          "note": "Mud-brick old town and terraces."
+        },
+        {
+          "name": "Al Murabba & old centre",
+          "lat": 24.645,
+          "lon": 46.712,
+          "r": 1200,
+          "photo": "riyadh-national-museum-of-saudi-arabia",
+          "for": ["old", "budget"],
+          "walk": 1,
+          "trains": 2,
+          "price": 2,
+          "night": 1,
+          "note": "Museum, fort and souqs."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikivoyage: Riyadh",
+          "url": "https://en.wikivoyage.org/wiki/Riyadh"
+        },
+        {
+          "title": "Visit Saudi (official)",
+          "url": "https://www.visitsaudi.com/en"
+        }
+      ]
     }
   }
 }
