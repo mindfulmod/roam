@@ -353,7 +353,22 @@ function tsFold(box, op) {
     drop(
       (o) => (o.k === 'p:vote' || o.k === 'p:unvote') && o.trip === op.trip && o.item === op.item,
     );
-  else if (op.k === 'p:del') {
+  // Easing the trip (groupease.js): your last energy answer for a day and your last mark at a
+  // meeting point stand; a meeting point or cost removed before it was sent never leaves.
+  else if (op.k === 'p:genergy')
+    drop((o) => o.k === 'p:genergy' && o.trip === op.trip && o.day === op.day);
+  else if (op.k === 'p:gmark')
+    drop((o) => o.k === 'p:gmark' && o.trip === op.trip && o.meet === op.meet);
+  else if (op.k === 'p:gunmeet' || op.k === 'p:gunspend') {
+    const add = op.k === 'p:gunmeet' ? 'p:gmeet' : 'p:gspend',
+      id = op.meet || op.spend,
+      i = find(add, (o) => o.row.id === id);
+    if (i >= 0) {
+      box.splice(i, 1);
+      drop((o) => o.meet === id);
+      return;
+    }
+  } else if (op.k === 'p:del') {
     const i = find('p:add', (o) => o.row.id === op.item);
     if (i >= 0) {
       box.splice(i, 1);

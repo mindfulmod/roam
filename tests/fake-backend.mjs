@@ -54,6 +54,11 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     votes = [], // { trip_id, item_id, account_id, option_id, created_at }
     ticks = [], // { trip_id, item_id, account_id }
     replies = new Map(), // id -> { id, trip_id, item_id, author_id, body, created_at }
+    // Easing a trip with friends (supabase/migrations/20261206000100_group_ease.sql).
+    energy = [], // { trip_id, account_id, day, level }
+    meets = new Map(), // id -> { id, trip_id, added_by, day, at, place_id, label, lat, lng }
+    marks = [], // { trip_id, meet_id, account_id, state, late_min, updated_at }
+    spends = new Map(), // id -> { id, trip_id, added_by, paid_by, shared_by, amount, ... }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -222,6 +227,11 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       for (const f of ['added_by', 'owner_id', 'done_by']) if (it[f] === id) it[f] = null;
     }
     if (routes.get(trip)?.updated_by === id) routes.get(trip).updated_by = null;
+    for (const list of [energy, marks])
+      for (let i = list.length - 1; i >= 0; i--)
+        if (list[i].trip_id === trip && list[i].account_id === id) list.splice(i, 1);
+    for (const m of [...meets.values(), ...spends.values()])
+      if (m.trip_id === trip && m.added_by === id) m.added_by = null;
   }
   const isOpenPoll = (it) => it?.kind === 'poll' && Date.parse(it.closes_at) > at();
   const secretResults = (trip) =>
@@ -307,6 +317,50 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         item: x.item_id,
         by: x.author_id,
         body: x.body,
+        at: x.created_at,
+      })),
+      energy_mine: mine(energy)
+        .filter((e) => e.account_id === me)
+        .map((e) => ({ day: e.day, level: e.level })),
+      energy: [...new Set(mine(energy).map((e) => e.day))].sort().map((day) => {
+        const of = mine(energy).filter((e) => e.day === day),
+          all = travellers
+            .filter((x) => x.trip_id === trip && x.status === 'active')
+            .every((x) => of.some((e) => e.account_id === x.account_id));
+        return {
+          day,
+          answered: of.map((e) => e.account_id).sort(),
+          lowest: of.length >= 2 && all ? Math.min(...of.map((e) => e.level)) : null,
+        };
+      }),
+      meets: mine([...meets.values()]).map((m) => ({
+        id: m.id,
+        by: m.added_by,
+        day: m.day,
+        at: hm(m.at),
+        place: m.place_id || null,
+        label: m.label,
+        lat: m.lat ?? null,
+        lng: m.lng ?? null,
+        made: m.created_at,
+      })),
+      marks: mine(marks).map((k) => ({
+        meet: k.meet_id,
+        who: k.account_id,
+        state: k.state,
+        late: k.late_min ?? null,
+        at: k.updated_at,
+      })),
+      spends: mine([...spends.values()]).map((x) => ({
+        id: x.id,
+        by: x.added_by,
+        paid: x.paid_by,
+        for: x.shared_by,
+        amount: x.amount,
+        currency: x.currency,
+        what: x.what,
+        note: x.note || null,
+        day: x.day,
         at: x.created_at,
       })),
     };
@@ -464,6 +518,86 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       replies.delete(r.id);
       planBump(r.trip_id);
       return [200, [r]];
+    }
+    return easeRest(me, method, table, q, body, again, no);
+  }
+  function easeRest(me, method, table, q, body, again, no) {
+    const dup = () => (again ? [201, null] : [409, { code: '23505', message: 'duplicate key' }]);
+    if (table === 'trip_energy' && method === 'POST') {
+      if (body.account_id !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (!(body.level >= 1 && body.level <= 3)) return no('level');
+      const e = energy.find(
+        (x) => x.trip_id === body.trip_id && x.account_id === me && x.day === body.day,
+      );
+      if (e) return dup();
+      energy.push({ ...body });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_energy' && method === 'PATCH') {
+      const e = energy.find(
+        (x) => x.trip_id === eq(q, 'trip_id') && x.account_id === me && x.day === eq(q, 'day'),
+      );
+      if (!e || eq(q, 'account_id') !== me) return [200, []];
+      e.level = body.level;
+      planBump(e.trip_id);
+      return [200, [e]];
+    }
+    if (table === 'trip_meets' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (meets.has(body.id)) return dup();
+      if (!plain(body.label) || !/\S/.test(body.label || ''))
+        return unplain(table, 'trip_meets_label');
+      meets.set(body.id, { ...body, created_at: now() });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_meets' && method === 'DELETE') {
+      const m = meets.get(eq(q, 'id'));
+      if (!m || !traveller(me, m.trip_id) || (m.added_by && m.added_by !== me)) return [200, []];
+      meets.delete(m.id);
+      for (let i = marks.length - 1; i >= 0; i--) if (marks[i].meet_id === m.id) marks.splice(i, 1);
+      planBump(m.trip_id);
+      return [200, [m]];
+    }
+    if (table === 'trip_meet_marks' && method === 'POST') {
+      if (body.account_id !== me || !traveller(me, body.trip_id) || !meets.has(body.meet_id))
+        return refused(table);
+      if (marks.some((k) => k.meet_id === body.meet_id && k.account_id === me)) return dup();
+      marks.push({ late_min: null, ...body, updated_at: now() });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_meet_marks' && (method === 'PATCH' || method === 'DELETE')) {
+      const k = marks.find((x) => x.meet_id === eq(q, 'meet_id') && x.account_id === me);
+      if (!k || eq(q, 'account_id') !== me) return [200, []];
+      if (method === 'DELETE') marks.splice(marks.indexOf(k), 1);
+      else Object.assign(k, body, { updated_at: now() });
+      planBump(k.trip_id);
+      return [200, [k]];
+    }
+    if (table === 'trip_spends' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id)) return refused(table);
+      if (spends.has(body.id)) return dup();
+      const on = (id) => traveller(id, body.trip_id);
+      if (!on(body.paid_by)) return no('Whoever paid is on the trip');
+      const ids = body.shared_by || [];
+      if (!ids.length || !ids.every(on) || new Set(ids).size !== ids.length)
+        return no('A cost is shared by people on the trip, each once');
+      if (!(body.amount > 0)) return no('amount');
+      if (body.what === 'back' && (ids.length !== 1 || ids[0] === body.paid_by))
+        return unplain(table, 'trip_spends_back');
+      spends.set(body.id, { note: null, ...body, created_at: now() });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_spends' && method === 'DELETE') {
+      const x = spends.get(eq(q, 'id'));
+      if (!x || !traveller(me, x.trip_id)) return [200, []];
+      if (x.added_by && x.added_by !== me && x.paid_by !== me) return [200, []];
+      spends.delete(x.id);
+      planBump(x.trip_id);
+      return [200, [x]];
     }
     return null;
   }
@@ -1666,6 +1800,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     votes,
     ticks,
     replies,
+    energy,
+    meets,
+    marks,
+    spends,
     offline,
     lose,
     // A trip made directly, with these members already travelling on it. Returns its id.
