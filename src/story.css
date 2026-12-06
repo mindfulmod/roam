@@ -320,6 +320,21 @@
   /* The day colour, pulled towards the text colour so the small label reads in both themes. */
   color: color-mix(in srgb, var(--day) 62%, var(--ink));
 }
+.st-feel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--day) 14%, transparent);
+  font-weight: 650;
+}
+.st-feel .icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
 .st-day h3 {
   font-size: 26px;
   line-height: 1.15;
