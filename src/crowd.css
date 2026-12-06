@@ -1,0 +1,80 @@
+/* Crowds and queues (src/crowd.js): place sheet tiles, "Calmer nearby", Today and day plan marks. */
+.cr-meter i:nth-child(1) {
+  height: 45%;
+}
+.cr-meter i:nth-child(2) {
+  height: 72%;
+}
+.cr-meter i:nth-child(3) {
+  height: 100%;
+}
+.g-tile small .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  opacity: 0.7;
+}
+.cr-alt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin: 10px 0 0;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cr-alt > :first-child {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cr-alt > :first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-alt span {
+  flex: 1;
+  min-width: 0;
+}
+.cr-alt small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cr-alt small .icon {
+  width: 14px;
+  height: 14px;
+}
+.cr-alt b {
+  display: block;
+  font-size: 15px;
+}
+.cr-alt > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  opacity: 0.6;
+}
+.rd-stop.cr-off {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.cr-pill .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+}

@@ -53,6 +53,10 @@ const roofs = (await readJson('data/roof.json')).places;
 for (const c of cities)
   for (const it of c.items)
     if (roofs[it.id]) [it.roof, it.when] = [roofs[it.id][0], roofs[it.id][1].split(' ')];
+// Crowds and queues at busy sights (data/crowd.json, src/crowd.js): how busy, calmest time, days
+// shut, a calmer place nearby.
+const crowds = (await readJson('data/crowd.json')).places;
+for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = crowds[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 const climate = (await readJson('data/climate.json')).cities;
@@ -298,6 +302,7 @@ const MORE_ITEM = [
   'seasonal',
   'roof',
   'when',
+  'crowd',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
@@ -382,6 +387,8 @@ const css =
   (await read('src/pack.css')) +
   '\n' +
   (await read('src/jetlag.css')) +
+  '\n' +
+  (await read('src/crowd.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.

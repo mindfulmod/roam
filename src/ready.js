@@ -264,8 +264,10 @@ function rdCalls(text) {
 function rdTodayHtml(dates) {
   const list = rdDayList(),
     i = tpDays(dates.first, dates.today),
-    d = list[i];
-  if (!d) return '';
+    d0 = list[i];
+  if (!d0) return '';
+  // Open stops first, the busiest early one leading; shut ones last (src/crowd.js).
+  const d = d0.items ? { ...d0, items: crTodayOrder(d0.items, dates.today) } : d0;
   const c = d.city,
     here = d.to ? d.to : c,
     k = here.countryGuide || {},
@@ -281,7 +283,7 @@ function rdTodayHtml(dates) {
     ? `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
-        `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${esc(p.name)}</span></button>`)}</div>`
+        `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${esc(p.name)}</span></button>`)}</div>`
       : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
   const tomorrow =
     next?.to && !d.to
@@ -293,7 +295,7 @@ function rdTodayHtml(dates) {
       ? `<details class="rd-arrive"${here.arrive ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
       : '';
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${jlTodayHtml(i)}${mvTodayHtml(here)}${d.to ? '' : pkTodayHtml(here, dates.today)}${nnTodayHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}<button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${d.to ? '' : crTodayHtml(d.items, dates.today)}${jlTodayHtml(i)}${mvTodayHtml(here)}${d.to ? '' : pkTodayHtml(here, dates.today)}${nnTodayHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}<button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
 }
 
 // The card for the plan's dates, or nothing once the trip is over.

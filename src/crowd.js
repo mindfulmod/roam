@@ -1,0 +1,76 @@
+// Crowds and queues at busy sights (data/crowd.json, attached by build.mjs as p.crowd): how packed
+// a place gets, its calmest time, the weekdays it is usually shut, and a calmer place nearby.
+// Shown as two tiles and one "Calmer nearby" button on the place sheet, a "Shut" pill in the day
+// plan, and in Today: shut stops go last and the busiest early stop goes first.
+const CR_CALM = {
+  early: 'Before 8 am',
+  open: 'At opening',
+  mid: 'Around midday',
+  pm: 'Afternoon',
+  late: 'Last hours',
+  eve: 'Evening',
+};
+const CR_BUSY = ['', 'Some crowds', 'Busy', 'Very busy'];
+const CR_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// Weekday (0 Sunday) of a YYYY-MM-DD date.
+const crWeekday = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
+function crShutOn(p, date) {
+  return !!(date && p?.crowd?.shut?.includes(crWeekday(date)));
+}
+// "Mondays", "Mon & Fri", or the open days when it is shut more than it is open.
+function crShutWords(p) {
+  const s = p?.crowd?.shut || [];
+  if (!s.length) return '';
+  if (s.length === 1) return CR_DAY[s[0]] + 'days';
+  if (s.length < 4) return s.map((d) => CR_DAY[d]).join(' & ');
+  return (
+    'Open ' +
+    [0, 1, 2, 3, 4, 5, 6]
+      .filter((d) => !s.includes(d))
+      .map((d) => CR_DAY[d])
+      .join(', ')
+  );
+}
+// Busy places worth reaching first thing.
+const crEarly = (p) => (p?.crowd?.busy || 0) >= 2 && ['early', 'open'].includes(p.crowd.calm);
+// Order key inside a day: busy early places first, places calmest late in the day last.
+function crRank(p) {
+  const k = p?.crowd;
+  if (!k || k.busy < 2) return null;
+  return { early: 0, open: 0, late: 4, eve: 5 }[k.calm] ?? null;
+}
+
+// Place sheet: Crowds (bars, word, calmest time) and Closed tiles.
+function crTilesHtml(p) {
+  const k = p.crowd;
+  if (!k) return '';
+  const shut = crShutWords(p);
+  return `<div class="g-tile g-crowd"><label>${icon('friends')}Crowds</label><div class="meter cr-meter" role="img" aria-label="${CR_BUSY[k.busy]}">${[1, 2, 3].map((i) => `<i class="${i <= k.busy ? 'on' : ''}"></i>`).join('')}</div><strong>${CR_BUSY[k.busy]}</strong><small>${icon('clock')}Calmest: ${CR_CALM[k.calm].toLowerCase()}${k.wd === false ? '' : ', weekdays'}</small></div>${shut ? `<div class="g-tile g-shut"><label>${icon('calendar')}Closed</label><strong>${shut}</strong><small>Holidays can move it</small></div>` : ''}`;
+}
+// A calmer place nearby with a similar feel, one tap away.
+function crAltHtml(p) {
+  const alt = P[p.crowd?.alt];
+  if (!alt) return '';
+  return `<button class="cr-alt" data-action="place" data-id="${alt.id}">${photoTag(alt.id)}<span><small>${icon('friends')}Calmer nearby</small><b>${esc(alt.name)}</b></span>${icon('arrow')}</button>`;
+}
+
+// Today: stops that are open come first, the busiest early one leads; shut ones wait at the end.
+function crTodayOrder(items, date) {
+  const open = items.filter((p) => !crShutOn(p, date)),
+    shut = items.filter((p) => crShutOn(p, date)),
+    lead = open.filter(crEarly).sort((a, b) => b.crowd.busy - a.crowd.busy)[0];
+  return lead ? [lead, ...open.filter((p) => p !== lead), ...shut] : [...open, ...shut];
+}
+// One line each, only when it matters: a stop that is shut today, and when to beat the crowds.
+function crTodayHtml(items, date) {
+  const shut = items.filter((p) => crShutOn(p, date)),
+    lead = items.find((p) => crEarly(p) && !crShutOn(p, date));
+  return (
+    (shut.length
+      ? `<p class="rd-line cr-line cr-shut">${icon('calendar')}Usually shut today: ${esc(listNames(shut.map((p) => p.name)))}</p>`
+      : '') +
+    (lead
+      ? `<p class="rd-line cr-line">${icon('clock')}Beat the crowds: ${esc(lead.name)}, ${CR_CALM[lead.crowd.calm].toLowerCase()}</p>`
+      : '')
+  );
+}
