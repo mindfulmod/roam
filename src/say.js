@@ -11,6 +11,11 @@ const SAY_WORDS = [
   ['price', 'How much?', 'coin'],
   ['no', 'No, thanks', 'close'],
 ];
+// Words for when something goes wrong (src/help.js), shown there rather than in Say it.
+const SAY_HELP = [
+  ['pharmacy', 'Pharmacy', 'health'],
+  ['doctor', 'I need a doctor', 'health'],
+];
 let sayAt = null;
 
 // Whether this phone can read a language aloud.
@@ -73,12 +78,22 @@ function sayWord(cid, key) {
 }
 
 // The words alone, as large as the screen allows.
+// From the help sheet, "Back" returns there.
 function sayShow(cid, key) {
   const w = sayWord(cid, key);
   if (!w) return;
-  const en = SAY_WORDS.find(([k]) => k === w.k)[1];
-  $('.say-sheet').outerHTML =
-    `<div class="say-sheet say-big"><b class="say-huge" lang="${esc(w.l.voice)}">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}<span class="say-en">${esc(en)}</span><button class="btn light" data-action="say" data-id="${cid}" data-key="${esc(w.l.code)}">${icon('left')} All words</button></div>`;
+  const en = [...SAY_WORDS, ...SAY_HELP].find(([k]) => k === w.k)[1],
+    fromHelp = SAY_HELP.some(([k]) => k === w.k),
+    inSheet = Boolean($('.say-sheet') || $('.help-sheet')),
+    back = !inSheet
+      ? `<button class="btn light" data-action="close-modal">${icon('left')} Back</button>`
+      : fromHelp
+        ? `<button class="btn light" data-action="help" data-id="${cid}">${icon('left')} Back</button>`
+        : `<button class="btn light" data-action="say" data-id="${cid}" data-key="${esc(w.l.code)}">${icon('left')} All words</button>`,
+    html = `<div class="say-sheet say-big"><b class="say-huge" lang="${esc(w.l.voice)}">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}<span class="say-en">${esc(en)}</span>${back}</div>`;
+  const at = $('.say-sheet') || $('.help-sheet');
+  if (at) at.outerHTML = html;
+  else showModal(html, en);
 }
 
 function sayPlay(cid, key) {

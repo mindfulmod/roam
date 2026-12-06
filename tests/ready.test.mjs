@@ -107,3 +107,23 @@ test('say it: local words from the Today card and the quick guide', async () => 
   assert.match(await city.textContent('.say-sheet'), /Dank u wel/);
   assert.deepEqual([...page.errors, ...city.errors], []);
 });
+
+test('if something goes wrong: help card on the Practical tab and a sheet from Today', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/city/kyoto?tab=arrival',
+    state: { budget: { origin: 'toronto', currency: 'CAD' } },
+  });
+  await page.waitForSelector('.helpcard');
+  const card = await page.textContent('.helpcard');
+  assert.match(card, /Feeling unwell/);
+  assert.match(card, /Lost passport/);
+  assert.match(card, /\+1 613 996 8885/, 'a Canadian gets Canada’s 24/7 line');
+  assert.ok(await page.$('.helpcard a[href="tel:119"]'), 'local ambulance number');
+  // The local word, shown big, and back.
+  await page.evaluate(() => (document.querySelector('#help-sick').open = true));
+  await page.click('.help-word');
+  assert.equal(await page.textContent('.say-huge'), '薬局');
+  await page.click('.say-big .btn');
+  assert.equal(await page.$('.modal-backdrop'), null);
+  assert.deepEqual(page.errors, []);
+});
