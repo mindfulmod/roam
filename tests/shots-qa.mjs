@@ -108,6 +108,27 @@ const scenes = {
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
+  nneat: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T12:30:00',
+    click: '.nn-mood[data-key=eat]',
+  }),
+  nnrest: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T15:00:00',
+    click: '.nn-mood[data-key=rest]',
+  }),
+  nnrain: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T10:00:00',
+    js: `localStorage.setItem('tr-near-rain', JSON.stringify({ day: new Date().toDateString() }))`,
+    click: '.nn-mood[data-key=see]',
+  }),
+  nnsee: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    click: '.nn-mood[data-key=see]',
+  }),
   money: plain('#/city/paris?tab=arrival'),
   spendtoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00', js: KEEP }),
   spendcost: plain('#/trip', {

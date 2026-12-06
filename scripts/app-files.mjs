@@ -36,6 +36,7 @@ export const FEATURE_FILES = [
   'src/arrive.js',
   'src/offline.js',
   'src/wherestay.js',
+  'src/nownear.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they go in a second
 // script (late.<hash>.js) that loads with the rest of the data (loadMore in src/app/01-core.js).
@@ -62,6 +63,7 @@ export const LATE_FILES = [
   'src/money.js',
   'src/arrive.js',
   'src/wherestay.js',
+  'src/nownear.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))
