@@ -275,7 +275,7 @@ function edStopSheet(uid) {
     )
       .map(
         (x, k) =>
-          `<div class="lg-photo ${x.hidden ? 'hidden' : ''}"><span class="lg-thumb">${photoTag(x.id, '', false)}</span><div><input name="cap${k}" value="${esc(x.caption)}" maxlength="80" aria-label="Caption"><small>${stAvatar(who[x.by] || { name: '?', color: '#627572' }, 'tiny')} ${esc(who[x.by]?.name || 'Someone')}'s photo${x.hidden ? ' · hidden from viewers' : ''}</small><span><button type="button" class="inline-link" data-action="ed-rmphoto" data-uid="${uid}" data-k="${k}">Remove</button></span></div></div>`,
+          `<div class="lg-photo ${x.hidden ? 'hidden' : ''}"><span class="lg-thumb">${photoTag(x.id, '', false, true)}</span><div><input name="cap${k}" value="${esc(x.caption)}" maxlength="80" aria-label="Caption"><small>${stAvatar(who[x.by] || { name: '?', color: '#627572' }, 'tiny')} ${esc(who[x.by]?.name || 'Someone')}'s photo${x.hidden ? ' · hidden from viewers' : ''}</small><span><button type="button" class="inline-link" data-action="ed-rmphoto" data-uid="${uid}" data-k="${k}">Remove</button></span></div></div>`,
       )
       .join(
         '',
@@ -304,7 +304,7 @@ function edCoverSheet() {
       ]),
     ].filter((id) => PHOTO[id]);
   showModal(
-    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Choose the cover</h2><p class="lead">From the photos in the story. Hidden photos can't be the cover.</p><div class="lg-covers ed-covers">${ids.map((id) => `<button class="lg-shot ${id === st.cover ? 'on' : ''}" data-action="ed-cover-pick" data-id="${id}" aria-pressed="${id === st.cover}" aria-label="Use as cover: ${esc(PHOTO[id].title || PHOTO[id].alt || id)}"><span class="lg-thumb">${photoTag(id, '', false)}</span><i>${icon('check')}</i></button>`).join('')}</div></div>`,
+    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Choose the cover</h2><p class="lead">From the photos in the story. Hidden photos can't be the cover.</p><div class="lg-covers ed-covers">${ids.map((id) => `<button class="lg-shot ${id === st.cover ? 'on' : ''}" data-action="ed-cover-pick" data-id="${id}" aria-pressed="${id === st.cover}" aria-label="Use as cover: ${esc(PHOTO[id].title || PHOTO[id].alt || id)}"><span class="lg-thumb">${photoTag(id, '', false, true)}</span><i>${icon('check')}</i></button>`).join('')}</div></div>`,
     'Choose the cover',
   );
 }
@@ -323,7 +323,7 @@ function edAddSheet(di) {
       .sort((a, b) => (at ? stKm(at, a) - stKm(at, b) : 0))
       .slice(0, 6);
   showModal(
-    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Add a place to Day ${di + 1}</h2><p class="lead">${esc(d.title)} · nearest to where the day ended.</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="ed-add-pick" data-day="${di}" data-id="${p.id}"><span class="lg-thumb">${photoTag(p.id, '', false)}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')}${at ? ` · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}` : ''}</small></span></button></li>`).join('')}</ul><form class="lg-add ed-form" data-kind="add" data-day="${di}"><label for="ed-newplace">Not listed? Add it yourself</label><div><input id="ed-newplace" name="name" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">Pinned by the day's last stop. Move it any time.</p></form></div>`,
+    `<div class="modalcontent lg-modal"><h2 id="modal-heading">Add a place to Day ${di + 1}</h2><p class="lead">${esc(d.title)} · nearest to where the day ended.</p><ul class="lg-pick">${near.map((p) => `<li><button data-action="ed-add-pick" data-day="${di}" data-id="${p.id}"><span class="lg-thumb">${photoTag(p.id, '', false, true)}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.area || '')}${at ? ` · ${stKm(at, p) < 1 ? Math.round(stKm(at, p) * 100) * 10 + ' m' : stKm(at, p).toFixed(1) + ' km'}` : ''}</small></span></button></li>`).join('')}</ul><form class="lg-add ed-form" data-kind="add" data-day="${di}"><label for="ed-newplace">Not listed? Add it yourself</label><div><input id="ed-newplace" name="name" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">Pinned by the day's last stop. Move it any time.</p></form></div>`,
     'Add a place',
   );
 }

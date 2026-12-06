@@ -340,8 +340,9 @@ function priceLabel(p) {
 }
 // Commons photos come in three widths, so the browser can pick one that fits the spot: a small
 // card on a phone no longer pulls the 960px file. Lazy photos let the browser measure the spot
-// itself ("auto"); others, and browsers without "auto", go by the guess after it. `small` marks
-// narrow cards (Top 5, home picks, feed pairs).
+// itself ("auto"); others go by the guess after it, which the watcher below swaps for the
+// measured width in browsers without "auto" (Safari). `small` marks narrow cards and thumbnails
+// (Top 5, home picks, feed pairs, log thumbnails).
 function photoSrc(p, lazy, small) {
   // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
   // for a card a third of the screen wide.
@@ -356,6 +357,27 @@ function photoSrc(p, lazy, small) {
       : `src="${p.data}"`;
   return `src="${p.data}" srcset="${commonsThumb(p.cm, 330)} 330w, ${commonsThumb(p.cm, 500)} 500w, ${p.data} 960w" sizes="${sizes}"`;
 }
+// Safari and other browsers without sizes="auto" take the guess after it, a full screen width,
+// so on a phone a 76 px thumbnail asked for the 960 px photo. Before the browser fetches a lazy
+// photo, give it the width it was actually laid out at ("auto, 76px"); browsers with "auto"
+// ignore the fallback. Photos inside closed folds measure 0 and keep the guess.
+(() => {
+  if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
+  const fit = (imgs) => {
+    const w = imgs.map((i) => i.getBoundingClientRect().width);
+    imgs.forEach((i, k) => {
+      if (w[k] >= 1) i.sizes = `auto, ${Math.ceil(w[k])}px`;
+    });
+  };
+  const sel = 'img[loading="lazy"][sizes^="auto, ("]';
+  new MutationObserver((list) => {
+    const imgs = [];
+    for (const m of list)
+      for (const n of m.addedNodes)
+        if (n.nodeType === 1) n.matches(sel) ? imgs.push(n) : imgs.push(...n.querySelectorAll(sel));
+    if (imgs.length) fit(imgs);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
 function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)

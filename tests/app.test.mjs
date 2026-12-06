@@ -1917,3 +1917,22 @@ test('A place with no photo, or whose photo fails to load, shows a drawing, neve
   assert.doesNotMatch(await page.locator('body').innerText(), /No photo yet/i);
   await page.context().close();
 });
+
+test('lazy photos tell browsers without sizes="auto" their measured width', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  await page.waitForSelector('#app img.photo[loading="lazy"]');
+  await page.waitForTimeout(300);
+  const sizes = await page.$$eval('#app img.photo[loading="lazy"][sizes^="auto"]', (imgs) =>
+    imgs
+      .filter((i) => i.getBoundingClientRect().width > 0)
+      .map((i) => [i.sizes, Math.ceil(i.getBoundingClientRect().width)]),
+  );
+  assert.ok(sizes.length, 'city page shows photos');
+  for (const [s, w] of sizes) assert.equal(s, `auto, ${w}px`);
+  // Log thumbnails are small even though they load at once.
+  const thumb = await page.evaluate(() =>
+    photoSrc({ data: 'images/photos/x.webp', s: 960 }, false, true),
+  );
+  assert.match(thumb, /images\/photos\/s\/x\.webp 480w/);
+  assert.deepEqual(page.errors, []);
+});
