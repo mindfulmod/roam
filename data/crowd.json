@@ -1,1803 +1,2432 @@
 {
-  "checked": "2026-12-06",
-  "note": "busy: how packed it gets at peak (1 some, 2 busy, 3 very busy). calm: the calmest time to go: early (before 8 am, always-open places), open (at opening), mid (midday), pm (afternoon), late (last hour or two before closing), eve (evening). wd: false when weekends are no busier. shut: weekdays it is usually closed (0 Sun to 6 Sat; holidays move it). alt: a calmer place nearby with a similar feel.",
-  "places": {
-    "agra-agra-fort": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "agra-baby-taj": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "agra-fatehpur-sikri": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "agra-mehtab-bagh": {
-      "busy": 1,
-      "calm": "eve"
-    },
-    "agra-taj-mahal": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [5],
-      "alt": "agra-mehtab-bagh"
-    },
-    "amsterdam-anne-frank-house": {
-      "busy": 3,
-      "calm": "eve"
-    },
-    "amsterdam-begijnhof": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "amsterdam-rijksmuseum": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "amsterdam-van-gogh-museum": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "amsterdam-zaanse-schans": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "athens-acropolis-and-parthenon": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "athens-ancient-agora"
-    },
-    "athens-acropolis-museum": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "athens-ancient-agora": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "athens-lycabettus-hill": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "athens-plaka-lanes": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "athens-temple-of-olympian-zeus": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "bangkok-chatuchak-weekend-market": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1, 2, 3, 4]
-    },
-    "bangkok-grand-palace-and-wat-phra-kaew": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "bangkok-wat-traimit"
-    },
-    "bangkok-jim-thompson-house": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "bangkok-king-power-mahanakhon-skywalk": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "bangkok-wat-arun": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "bangkok-wat-pho": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "barcelona-casa-batllo": {
-      "busy": 3,
-      "calm": "late",
-      "alt": "barcelona-la-pedrera-casa-mila"
-    },
-    "barcelona-la-boqueria-market": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [0]
-    },
-    "barcelona-la-pedrera-casa-mila": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "barcelona-la-rambla": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "barcelona-palau-de-la-musica-catalana": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "barcelona-park-guell": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "barcelona-picasso-museum-barcelona": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "barcelona-sagrada-familia": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "beijing-badaling-great-wall": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "beijing-mutianyu-great-wall"
-    },
-    "beijing-forbidden-city-palace-museum": {
-      "busy": 3,
-      "calm": "pm",
-      "shut": [1],
-      "alt": "beijing-jingshan-park"
-    },
-    "beijing-jingshan-park": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "beijing-mutianyu-great-wall": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "beijing-summer-palace": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "beijing-temple-of-heaven": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "beijing-yonghe-lama-temple": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "berlin-berlin-tv-tower": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "berlin-berlin-wall-memorial": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "berlin-brandenburg-gate": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "berlin-charlottenburg-palace": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "berlin-checkpoint-charlie": {
-      "busy": 2,
-      "calm": "early",
-      "alt": "berlin-berlin-wall-memorial"
-    },
-    "berlin-east-side-gallery": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "berlin-museum-island": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "berlin-reichstag-dome": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "budapest-buda-castle": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "budapest-fishermans-bastion": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "budapest-hungarian-parliament-building": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "budapest-st-stephens-basilica": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "budapest-szechenyi-thermal-bath": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "buenos-aires-ateneo": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "buenos-aires-caminito": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "buenos-aires-colon": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "buenos-aires-recoleta": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "cairo-cairo-citadel": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "cairo-egyptian-museum-in-tahrir": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "cairo-giza-pyramids-and-sphinx": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "cairo-saqqara-step-pyramid"
-    },
-    "cairo-grand-egyptian-museum": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "cairo-saqqara-step-pyramid": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "chiang-mai-wat-chedi-luang": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "chiang-mai-wat-pha-lat": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "chiang-mai-wat-phra-singh": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "chiang-mai-wat-phra-that-doi-suthep": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "chiang-mai-wat-pha-lat"
-    },
-    "cusco-historic-centre": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "cusco-machu-picchu": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "cusco-ollantaytambo": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "cusco-qorikancha": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "cusco-sacsayhuaman": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "delhi-humayuns-tomb": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "delhi-india-gate": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "delhi-jama-masjid-chandni-chowk": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "delhi-qutub-minar": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "delhi-red-fort": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "dubai-al-fahidi-historical-district": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "dubai-burj-khalifa-observation-decks": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "dubai-dubai-frame"
-    },
-    "dubai-dubai-frame": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "dubai-dubai-miracle-garden": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "dubai-global-village": {
-      "busy": 3,
-      "calm": "eve"
-    },
-    "dubai-museum-of-the-future": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "dublin-guinness-storehouse": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "dublin-kilmainham-gaol": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "dublin-st-patricks-cathedral": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "dublin-trinity-book-of-kells": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "dubrovnik-fort-lovrijenac": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "dubrovnik-lokrum-island": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "dubrovnik-mount-srd-cable-car": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "dubrovnik-stradun": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "dubrovnik-walls-of-dubrovnik": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "edinburgh-arthurs-seat": {
-      "busy": 2,
-      "calm": "early",
-      "alt": "edinburgh-calton-hill"
-    },
-    "edinburgh-edinburgh-castle": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "edinburgh-national-museum-of-scotland": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "edinburgh-royal-mile": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "florence-accademia-gallery": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [1]
-    },
-    "florence-basilica-of-santa-croce": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "florence-boboli-gardens": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "florence-duomo-and-brunelleschi-dome": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "florence-basilica-of-santa-croce"
-    },
-    "florence-piazza-della-signoria-and-palazzo-vecchio": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "florence-piazzale-michelangelo": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "florence-pitti-palace": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "florence-ponte-vecchio": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "florence-uffizi-gallery": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [1]
-    },
-    "fuji-five-lakes-chureito-pagoda": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "fuji-five-lakes-fuji-q-highland": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "fuji-five-lakes-fuji-subaru-line-5th-station": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "fuji-five-lakes-lake-kawaguchi": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "fuji-five-lakes-oshino-hakkai": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "fukuoka-dazaifu-tenmangu": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "fukuoka-kushida-shrine"
-    },
-    "hakone-hakone-ashi": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "hakone-hakone-openair": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "hakone-hakone-owakudani": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "hakone-hakone-ropeway": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "hakone-hakone-shrine": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "hanoi-hanoi-old-quarter": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "hanoi-ho-chi-minh-mausoleum-complex": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1, 5]
-    },
-    "hanoi-hoan-kiem-lake": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "hanoi-temple-of-literature": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "hanoi-thang-long-water-puppet-theatre": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "hanoi-vietnam-museum-of-ethnology": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "hiroshima-atomic-bomb-dome": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "hiroshima-daisho-in-temple": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "hiroshima-hiroshima-peace-memorial-museum": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "hiroshima-shukkeien-garden"
-    },
-    "hiroshima-itsukushima-shrine": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "hiroshima-daisho-in-temple"
-    },
-    "hiroshima-shukkeien-garden": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "ho-chi-minh-city-cu-chi-tunnels": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "ho-chi-minh-city-independence-palace": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "ho-chi-minh-city-saigon-central-post-office": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "ho-chi-minh-city-war-remnants-museum": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "hong-kong-hong-kong-disneyland": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "hong-kong-m-museum": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "hong-kong-ngong-ping-360": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "hong-kong-star-ferry-crossing": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "hong-kong-temple-street-night-market": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "hong-kong-tian-tan-buddha": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "hong-kong-chi-lin-nunnery-and-nan-lian-garden"
-    },
-    "hong-kong-victoria-peak": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "ise-ise-naiku": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "ise-ise-geku"
-    },
-    "istanbul-basilica-cistern": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "istanbul-blue-mosque": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "istanbul-suleymaniye-mosque"
-    },
-    "istanbul-dolmabahce-palace": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "istanbul-galata-tower": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "istanbul-grand-bazaar": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [0],
-      "alt": "istanbul-kadikoy-market-streets"
-    },
-    "istanbul-hagia-sophia": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "istanbul-suleymaniye-mosque"
-    },
-    "istanbul-suleymaniye-mosque": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "istanbul-topkapi-palace": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [2]
-    },
-    "kanazawa-21st-century-museum-of-contemporary-art": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1],
-      "alt": "kanazawa-dt-suzuki-museum"
-    },
-    "kanazawa-dt-suzuki-museum": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "kanazawa-higashi-chaya-district": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "kanazawa-nagamachi-samurai-district"
-    },
-    "kanazawa-kenroku-en": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "kobe-kobe-arima": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "kobe-kobe-himeji": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "koyasan-koyasan-kongobu-ji": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "koyasan-koyasan-okunoin": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "krakow-auschwitz-birkenau-memorial": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "krakow-kazimierz": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "krakow-main-market-square": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "krakow-oskar-schindlers-enamel-factory": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "krakow-wawel": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "krakow-wieliczka-salt-mine": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "kuala-lumpur-batu-caves": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "kuala-lumpur-islamic-arts-museum-malaysia": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "kuala-lumpur-kl-tower": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "kuala-lumpur-petronas-twin-towers": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "kyoto-arashiyama": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "kyoto-tenryu-ji"
-    },
-    "kyoto-fushimi": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "kyoto-ginkaku-ji": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "kyoto-nanzen-ji"
-    },
-    "kyoto-gion": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "kyoto-heian-shrine": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "kyoto-kibune-and-kurama": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "kyoto-kinkakuji": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "kyoto-ryoan-ji"
-    },
-    "kyoto-kiyomizu": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "kyoto-nanzen-ji"
-    },
-    "kyoto-kyoto-imperial-palace": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "kyoto-kyoto-railway-museum": {
-      "busy": 2,
-      "calm": "pm",
-      "shut": [3]
-    },
-    "kyoto-nanzen-ji": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "kyoto-nijo": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "kyoto-kyoto-imperial-palace"
-    },
-    "kyoto-philosophers-path": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "kyoto-ryoan-ji": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "kyoto-sanjusangen-do": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "kyoto-to-ji"
-    },
-    "kyoto-tenryu-ji": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "kyoto-to-ji": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "las-vegas-bellagio": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "las-vegas-hoover": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "las-vegas-red-rock": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "las-vegas-sphere": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "las-vegas-valley-fire": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "lima-historic": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "lima-larco": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "lisbon-belem-tower": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "lisbon-jeronimos-monastery": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "lisbon-lisbon-oceanarium": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "lisbon-national-tile-museum": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "lisbon-sao-jorge-castle": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "lisbon-sintra-and-pena-palace": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "lisbon-tram-28": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "london-british-museum": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "london-buckingham-palace": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "london-national-gallery": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "london-natural-history-museum": {
-      "busy": 3,
-      "calm": "late",
-      "alt": "london-victoria-and-albert-museum"
-    },
-    "london-st-pauls-cathedral": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [0]
-    },
-    "london-tate-modern": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "london-tower-of-london": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "london-victoria-and-albert-museum": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "london-westminster-abbey": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [0]
-    },
-    "los-angeles-los-angeles-disneyland": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "los-angeles-los-angeles-getty": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "los-angeles-los-angeles-griffith": {
-      "busy": 3,
-      "calm": "pm",
-      "shut": [1]
-    },
-    "los-angeles-los-angeles-hollywood": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "los-angeles-los-angeles-santa-monica": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "los-angeles-los-angeles-universal": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "luxor-karnak-temple": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "luxor-luxor-temple": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "luxor-medinet-habu": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "luxor-temple-of-hatshepsut": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "luxor-medinet-habu"
-    },
-    "luxor-valley-of-the-kings": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "madrid-plaza-mayor": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "madrid-prado-museum": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "madrid-thyssen-bornemisza-museum"
-    },
-    "madrid-reina-sofia-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "madrid-retiro-park": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "madrid-royal-palace-of-madrid": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "madrid-temple-of-debod": {
-      "busy": 3,
-      "calm": "pm",
-      "shut": [1]
-    },
-    "madrid-thyssen-bornemisza-museum": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "marrakech-bahia-palace": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "marrakech-ben-youssef-madrasa": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "marrakech-jardin-majorelle": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "marrakech-le-jardin-secret"
-    },
-    "marrakech-le-jardin-secret": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "marrakech-yves-saint-laurent-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [3]
-    },
-    "matsumoto-mts-castle": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "matsumoto-mts-kusama": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "mexico-city-anthropology": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "mexico-city-bellas-artes": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "mexico-city-chapultepec-castle": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "mexico-city-frida": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "mexico-city-teotihuacan": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "mexico-city-xochimilco": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "mexico-city-zocalo": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "milan-duomo-and-rooftops": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "milan-galleria-vittorio-emanuele-ii": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "milan-leonardo-da-vinci-science-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "milan-leonardo-s-last-supper": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "milan-pinacoteca-di-brera": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "milan-sforza-castle": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "nagasaki-nags-glover": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "nagasaki-nags-inasa": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "nagasaki-nags-museum": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "nagoya-nag-castle": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "nagoya-nag-ghibli": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [2]
-    },
-    "nagoya-nag-scmaglev": {
-      "busy": 2,
-      "calm": "pm",
-      "shut": [2]
-    },
-    "nagoya-nag-tokugawa": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "nagoya-nag-toyota": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "naoshima-nao-arthouse": {
-      "busy": 2,
-      "calm": "pm",
-      "shut": [1]
-    },
-    "naoshima-nao-bath": {
-      "busy": 1,
-      "calm": "eve",
-      "shut": [1]
-    },
-    "naoshima-nao-benesse": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "naoshima-nao-chichu": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "naoshima-nao-leeufan": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "naoshima-nao-pumpkin": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "naoshima-nao-teshima": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [2]
-    },
-    "naples-capodimonte-museum-and-park": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [3]
-    },
-    "naples-cappella-sansevero": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [2]
-    },
-    "naples-herculaneum-archaeological-park": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [3]
-    },
-    "naples-national-archaeological-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "naples-pompeii-archaeological-park": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "naples-herculaneum-archaeological-park"
-    },
-    "naples-spaccanapoli-walk": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "nara-isuien-garden": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [2]
-    },
-    "nara-kasuga-taisha": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "nara-kofuku-ji": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "nara-nara-national-museum": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "nara-nara-park": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "nara-isuien-garden"
-    },
-    "nara-todai-ji-great-buddha-hall": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "nara-kasuga-taisha"
-    },
-    "new-york-9-11-memorial-and-museum": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "new-york-american-museum-of-natural-history": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "new-york-brooklyn-bridge": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "new-york-central-park": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "new-york-empire-state-building": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "new-york-high-line": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "new-york-metropolitan-museum-of-art": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [3]
-    },
-    "new-york-museum-of-modern-art": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "new-york-statue-of-liberty": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "new-york-times-square": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "new-york-top-of-the-rock": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "new-york-empire-state-building"
-    },
-    "nikko-nikko-futarasan": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "nikko-nikko-kegon": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "nikko-nikko-shinkyo": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "nikko-nikko-toshogu": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "nikko-nikko-futarasan"
-    },
-    "okinawa-okinawa-churaumi": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "okinawa-okinawa-sefa-utaki": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "okinawa-okinawa-shuri": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "osaka-abeno-harukas-300": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "osaka-aquarium": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "osaka-castle": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "osaka-sumiyoshi"
-    },
-    "osaka-hozen-ji-and-hozenji-yokocho": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "osaka-nakanoshima-museum-of-art": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "osaka-osaka-museum-of-housing-and-living": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "osaka-shinsekai": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "osaka-shitenno-ji": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "osaka-sumiyoshi": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "osaka-teamlab-botanical-garden-osaka": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "osaka-umeda": {
-      "busy": 2,
-      "calm": "pm",
-      "alt": "osaka-abeno-harukas-300"
-    },
-    "osaka-usj": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "paris-arc-de-triomphe-and-the-champs-elysees": {
-      "busy": 2,
-      "calm": "eve"
-    },
-    "paris-catacombs-of-paris": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [1]
-    },
-    "paris-eiffel-tower": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "paris-louvre-museum": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [2],
-      "alt": "paris-musee-de-lorangerie"
-    },
-    "paris-montmartre-and-sacre-coeur": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "paris-musee-de-lorangerie": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "paris-musee-dorsay": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [1],
-      "alt": "paris-musee-de-lorangerie"
-    },
-    "paris-palace-of-versailles": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [1]
-    },
-    "paris-sainte-chapelle": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "prague-charles-bridge": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "prague-josefov": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [6]
-    },
-    "prague-old-town-square": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "prague-prague-castle": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "prague-vysehrad"
-    },
-    "prague-vysehrad": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "rio-de-janeiro-botanical-garden": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "rio-de-janeiro-christ": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "rio-de-janeiro-selaron": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "rio-de-janeiro-sugarloaf": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "rome-capitoline-museums": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "rome-castel-sant-angelo": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "rome-colosseum-and-roman-forum": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "rome-galleria-borghese": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "rome-pantheon": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "rome-piazza-navona": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "rome-spanish-steps": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "rome-st-peter-s-basilica": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "rome-trevi-fountain": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "rome-vatican-museums": {
-      "busy": 3,
-      "calm": "late",
-      "shut": [0]
-    },
-    "san-francisco-alcatraz-island": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "san-francisco-cable-cars-lombard": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "san-francisco-ferry-building": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "san-francisco-golden-gate-bridge": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "san-francisco-muir-woods": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "santorini-akrotiri-archaeological-site": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "santorini-fira-to-oia-caldera-walk": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "santorini-oia-village": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "santorini-pyrgos-village"
-    },
-    "santorini-pyrgos-village": {
-      "busy": 1,
-      "calm": "eve"
-    },
-    "sapporo-shiroi-koibito-park": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "seoul-bukchon-hanok-village": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "seoul-bukhansan-national-park": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "seoul-changdeokgung-palace": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "seoul-gyeongbokgung-palace": {
-      "busy": 3,
-      "calm": "open",
-      "shut": [2],
-      "alt": "seoul-changdeokgung-palace"
-    },
-    "seoul-n-seoul-tower": {
-      "busy": 3,
-      "calm": "pm"
-    },
-    "seoul-national-museum-of-korea": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "seoul-war-memorial-of-korea": {
-      "busy": 1,
-      "calm": "open",
-      "shut": [1]
-    },
-    "seville-barrio-santa-cruz": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "seville-cathedral-giralda": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "seville-metropol-parasol": {
-      "busy": 2,
-      "calm": "pm"
-    },
-    "seville-plaza-de-espana": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "seville-royal-alcazar-of-seville": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "shanghai-oriental-pearl-tower": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "shanghai-shanghai-tower-observation-deck": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "shanghai-the-bund": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "shanghai-yu-garden": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "shanghai-zhujiajiao-water-town": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "siem-reap-angkor-wat": {
-      "busy": 3,
-      "calm": "mid"
-    },
-    "siem-reap-banteay-srei": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "siem-reap-bayon": {
-      "busy": 3,
-      "calm": "mid"
-    },
-    "siem-reap-preah-khan": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "siem-reap-ta-prohm": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "siem-reap-preah-khan"
-    },
-    "singapore-gardens-by-the-bay": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "singapore-jewel-changi-airport": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "singapore-marina-bay-sands-skypark": {
-      "busy": 3,
-      "calm": "pm"
-    },
-    "singapore-merlion-park": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "singapore-national-gallery-singapore": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "singapore-singapore-zoo": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "sydney-blue-mountains": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "sydney-bondi-coogee-walk": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "sydney-manly-ferry": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "sydney-sydney-harbour-bridge": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "sydney-sydney-opera-house": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "taipei-beitou-hot-spring-district": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "taipei-chiang-kai-shek-memorial-hall": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "taipei-elephant-mountain-trail": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "taipei-lungshan-temple": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "taipei-maokong-gondola": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "taipei-national-palace-museum": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "taipei-taipei-101-observatory": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "takayama-tak-market": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "takayama-tak-sanmachi": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "takayama-tak-shirakawago": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "tokyo-ghibli-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "tokyo-golden-gai-and-omoide-yokocho": {
-      "busy": 3,
-      "calm": "eve"
-    },
-    "tokyo-gyoen": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1],
-      "alt": "tokyo-hama-rikyu-gardens"
-    },
-    "tokyo-hama-rikyu-gardens": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "tokyo-harajuku-and-takeshita-street": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "tokyo-yanaka-old-town"
-    },
-    "tokyo-imperial-palace-east-gardens": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1, 5],
-      "alt": "tokyo-hama-rikyu-gardens"
-    },
-    "tokyo-meiji": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "tokyo-nezu-shrine"
-    },
-    "tokyo-miraikan": {
-      "busy": 2,
-      "calm": "pm",
-      "shut": [2]
-    },
-    "tokyo-mori-art-museum-and-tokyo-city-view": {
-      "busy": 2,
-      "calm": "open",
-      "alt": "tokyo-tokyo-tower"
-    },
-    "tokyo-mount-takao": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "tokyo-museum": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [1]
-    },
-    "tokyo-nezu-shrine": {
-      "busy": 1,
-      "calm": "early"
-    },
-    "tokyo-sensoji": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "tokyo-nezu-shrine"
-    },
-    "tokyo-shibuya": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "tokyo-skytree": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "tokyo-tokyo-tower"
-    },
-    "tokyo-teamlab": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "tokyo-teamlab-borderless": {
-      "busy": 3,
-      "calm": "late"
-    },
-    "tokyo-tokyo-tower": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "tokyo-ueno-park": {
-      "busy": 2,
-      "calm": "early",
-      "alt": "tokyo-yanaka-old-town"
-    },
-    "tokyo-yanaka-old-town": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "ubud-campuhan-ridge-walk": {
-      "busy": 2,
-      "calm": "early"
-    },
-    "ubud-sacred-monkey-forest": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "ubud-tegallalang-rice-terraces": {
-      "busy": 3,
-      "calm": "early",
-      "alt": "ubud-campuhan-ridge-walk"
-    },
-    "ubud-tegenungan-waterfall": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "ubud-tirta-empul": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "venice-burano-island": {
-      "busy": 3,
-      "calm": "pm"
-    },
-    "venice-doges-palace": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "venice-gallerie-dell-accademia": {
-      "busy": 1,
-      "calm": "open"
-    },
-    "venice-peggy-guggenheim-collection": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "venice-rialto-bridge": {
-      "busy": 3,
-      "calm": "early"
-    },
-    "venice-st-marks-basilica": {
-      "busy": 3,
-      "calm": "open"
-    },
-    "vienna-belvedere": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "vienna-hofburg": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "vienna-kunsthistorisches-museum": {
-      "busy": 2,
-      "calm": "late"
-    },
-    "vienna-schonbrunn-palace": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "vienna-belvedere"
-    },
-    "vienna-st-stephens-cathedral": {
-      "busy": 2,
-      "calm": "open"
-    },
-    "yokohama-yoko-chinatown": {
-      "busy": 2,
-      "calm": "mid"
-    },
-    "yokohama-yoko-cupnoodles": {
-      "busy": 2,
-      "calm": "open",
-      "shut": [2]
-    },
-    "yokohama-yoko-kamakura": {
-      "busy": 3,
-      "calm": "open",
-      "alt": "yokohama-yoko-sankeien"
-    }
+ "checked": "2026-12-06",
+ "note": "busy: how packed it gets at peak (1 some, 2 busy, 3 very busy). calm: the calmest time to go: early (before 8 am, always-open places), open (at opening), mid (midday), pm (afternoon), late (last hour or two before closing), eve (evening). wd: false when weekends are no busier. shut: weekdays it is usually closed (0 Sun to 6 Sat; holidays move it). alt: a calmer place nearby with a similar feel.",
+ "places": {
+  "agra-agra-fort": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "agra-baby-taj": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "agra-fatehpur-sikri": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "agra-mehtab-bagh": {
+   "busy": 1,
+   "calm": "eve"
+  },
+  "agra-taj-mahal": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    5
+   ],
+   "alt": "agra-mehtab-bagh"
+  },
+  "amalfi-amalfi-cathedral": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "amalfi-capri": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "amalfi-path-of-the-gods": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "amalfi-positano": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "amalfi-ravello-villas": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "amsterdam-anne-frank-house": {
+   "busy": 3,
+   "calm": "eve"
+  },
+  "amsterdam-begijnhof": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "amsterdam-rijksmuseum": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "amsterdam-van-gogh-museum": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "amsterdam-zaanse-schans": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "athens-acropolis-and-parthenon": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "athens-ancient-agora"
+  },
+  "athens-acropolis-museum": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "athens-ancient-agora": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "athens-lycabettus-hill": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "athens-plaka-lanes": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "athens-temple-of-olympian-zeus": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "bangkok-chatuchak-weekend-market": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "bangkok-grand-palace-and-wat-phra-kaew": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "bangkok-wat-traimit"
+  },
+  "bangkok-jim-thompson-house": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "bangkok-king-power-mahanakhon-skywalk": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "bangkok-wat-arun": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "bangkok-wat-pho": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "barcelona-casa-batllo": {
+   "busy": 3,
+   "calm": "late",
+   "alt": "barcelona-la-pedrera-casa-mila"
+  },
+  "barcelona-la-boqueria-market": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    0
+   ]
+  },
+  "barcelona-la-pedrera-casa-mila": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "barcelona-la-rambla": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "barcelona-palau-de-la-musica-catalana": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "barcelona-park-guell": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "barcelona-picasso-museum-barcelona": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "barcelona-sagrada-familia": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "beijing-badaling-great-wall": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "beijing-mutianyu-great-wall"
+  },
+  "beijing-forbidden-city-palace-museum": {
+   "busy": 3,
+   "calm": "pm",
+   "shut": [
+    1
+   ],
+   "alt": "beijing-jingshan-park"
+  },
+  "beijing-jingshan-park": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "beijing-mutianyu-great-wall": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "beijing-summer-palace": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "beijing-temple-of-heaven": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "beijing-yonghe-lama-temple": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "berlin-berlin-tv-tower": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "berlin-berlin-wall-memorial": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "berlin-brandenburg-gate": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "berlin-charlottenburg-palace": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "berlin-checkpoint-charlie": {
+   "busy": 2,
+   "calm": "early",
+   "alt": "berlin-berlin-wall-memorial"
+  },
+  "berlin-east-side-gallery": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "berlin-museum-island": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "berlin-reichstag-dome": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "budapest-buda-castle": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "budapest-fishermans-bastion": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "budapest-hungarian-parliament-building": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "budapest-st-stephens-basilica": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "budapest-szechenyi-thermal-bath": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "buenos-aires-ateneo": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "buenos-aires-caminito": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "buenos-aires-colon": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "buenos-aires-recoleta": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "busan-beomeosa-temple": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "busan-gamcheon-culture-village": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "busan-haedong-yonggungsa": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "busan-beomeosa-temple"
+  },
+  "busan-haeundae-beach": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "busan-gwangalli-beach"
+  },
+  "busan-songdo-marine-cable-car": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cairo-cairo-citadel": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cairo-egyptian-museum-in-tahrir": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cairo-giza-pyramids-and-sphinx": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "cairo-saqqara-step-pyramid"
+  },
+  "cairo-grand-egyptian-museum": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "cairo-saqqara-step-pyramid": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "cape-town-boulders-beach-penguins": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "cape-town-cape-point": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cape-town-kirstenbosch-gardens": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cape-town-lion-s-head": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "cape-town-robben-island": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "cape-town-table-mountain": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "cape-town-lion-s-head"
+  },
+  "cartagena-getsemani": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "cartagena-rosario": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "cartagena-san-felipe": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cartagena-walls": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "chania-balos-lagoon-excursion": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "chania-elafonisi-beach-excursion": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "chania-old-venetian-harbour": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "chania-samaria-gorge-day-hike": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "chiang-mai-wat-chedi-luang": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "chiang-mai-wat-pha-lat": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "chiang-mai-wat-phra-singh": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "chiang-mai-wat-phra-that-doi-suthep": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "chiang-mai-wat-pha-lat"
+  },
+  "copenhagen-little-mermaid": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "copenhagen-nyhavn": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "copenhagen-rosenborg-castle": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "copenhagen-tivoli-gardens": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "cusco-historic-centre": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "cusco-machu-picchu": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "cusco-ollantaytambo": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "cusco-qorikancha": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "cusco-sacsayhuaman": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "da-nang-ba-na-hills-and-golden-bridge": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "da-nang-linh-ung-pagoda-and-lady-buddha": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "da-nang-the-marble-mountains": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "delhi-humayuns-tomb": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "delhi-india-gate": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "delhi-jama-masjid-chandni-chowk": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "delhi-qutub-minar": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "delhi-red-fort": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "dubai-al-fahidi-historical-district": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "dubai-burj-khalifa-observation-decks": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "dubai-dubai-frame"
+  },
+  "dubai-dubai-frame": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "dubai-dubai-miracle-garden": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "dubai-global-village": {
+   "busy": 3,
+   "calm": "eve"
+  },
+  "dubai-museum-of-the-future": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "dublin-guinness-storehouse": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "dublin-kilmainham-gaol": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "dublin-st-patricks-cathedral": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "dublin-trinity-book-of-kells": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "dubrovnik-fort-lovrijenac": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "dubrovnik-lokrum-island": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "dubrovnik-mount-srd-cable-car": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "dubrovnik-stradun": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "dubrovnik-walls-of-dubrovnik": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "edinburgh-arthurs-seat": {
+   "busy": 2,
+   "calm": "early",
+   "alt": "edinburgh-calton-hill"
+  },
+  "edinburgh-edinburgh-castle": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "edinburgh-national-museum-of-scotland": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "edinburgh-royal-mile": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "fez-al-attarine-madrasa": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "fez-bou-inania-madrasa": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "fez-chouara-tannery-viewpoint": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "fez-fes-el-bali-medina": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "flagstaff-grand-canyon": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "flagstaff-sedona": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "flagstaff-walnut": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "florence-accademia-gallery": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    1
+   ]
+  },
+  "florence-basilica-of-santa-croce": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "florence-boboli-gardens": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "florence-duomo-and-brunelleschi-dome": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "florence-basilica-of-santa-croce"
+  },
+  "florence-piazza-della-signoria-and-palazzo-vecchio": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "florence-piazzale-michelangelo": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "florence-pitti-palace": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "florence-ponte-vecchio": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "florence-uffizi-gallery": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    1
+   ]
+  },
+  "fuji-five-lakes-chureito-pagoda": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "fuji-five-lakes-fuji-q-highland": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "fuji-five-lakes-fuji-subaru-line-5th-station": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "fuji-five-lakes-lake-kawaguchi": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "fuji-five-lakes-oshino-hakkai": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "fukuoka-dazaifu-tenmangu": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "fukuoka-kushida-shrine"
+  },
+  "granada-albaicin": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "granada-alhambra": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "granada-granada-royal-chapel": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "granada-mirador-de-san-nicolas": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "hakone-hakone-ashi": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "hakone-hakone-openair": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "hakone-hakone-owakudani": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "hakone-hakone-ropeway": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "hakone-hakone-shrine": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "hanoi-hanoi-old-quarter": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "hanoi-ho-chi-minh-mausoleum-complex": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1,
+    5
+   ]
+  },
+  "hanoi-hoan-kiem-lake": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "hanoi-temple-of-literature": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "hanoi-thang-long-water-puppet-theatre": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "hanoi-vietnam-museum-of-ethnology": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "hiroshima-atomic-bomb-dome": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "hiroshima-daisho-in-temple": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "hiroshima-hiroshima-peace-memorial-museum": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "hiroshima-shukkeien-garden"
+  },
+  "hiroshima-itsukushima-shrine": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "hiroshima-daisho-in-temple"
+  },
+  "hiroshima-shukkeien-garden": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "ho-chi-minh-city-cu-chi-tunnels": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "ho-chi-minh-city-independence-palace": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "ho-chi-minh-city-saigon-central-post-office": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "ho-chi-minh-city-war-remnants-museum": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "hoi-an-ancient-town": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "hoi-an-japanese-covered-bridge": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "hoi-an-lantern-boats": {
+   "busy": 3,
+   "calm": "eve"
+  },
+  "hoi-an-my-son-sanctuary": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "hong-kong-hong-kong-disneyland": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "hong-kong-m-museum": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "hong-kong-ngong-ping-360": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "hong-kong-star-ferry-crossing": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "hong-kong-temple-street-night-market": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "hong-kong-tian-tan-buddha": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "hong-kong-chi-lin-nunnery-and-nan-lian-garden"
+  },
+  "hong-kong-victoria-peak": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "ise-ise-naiku": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "ise-ise-geku"
+  },
+  "istanbul-basilica-cistern": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "istanbul-blue-mosque": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "istanbul-suleymaniye-mosque"
+  },
+  "istanbul-dolmabahce-palace": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "istanbul-galata-tower": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "istanbul-grand-bazaar": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    0
+   ],
+   "alt": "istanbul-kadikoy-market-streets"
+  },
+  "istanbul-hagia-sophia": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "istanbul-suleymaniye-mosque"
+  },
+  "istanbul-suleymaniye-mosque": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "istanbul-topkapi-palace": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "jackson-grand-prismatic": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "jackson-jenny-lake": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "jackson-mormon-row": {
+   "busy": 2,
+   "calm": "early",
+   "alt": "jackson-schwabacher"
+  },
+  "jackson-old-faithful": {
+   "busy": 3,
+   "calm": "eve"
+  },
+  "jackson-tram": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "kanazawa-21st-century-museum-of-contemporary-art": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ],
+   "alt": "kanazawa-dt-suzuki-museum"
+  },
+  "kanazawa-dt-suzuki-museum": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "kanazawa-higashi-chaya-district": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "kanazawa-nagamachi-samurai-district"
+  },
+  "kanazawa-kenroku-en": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "kathmandu-boudhanath-stupa": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "kathmandu-kathmandu-durbar-square": {
+   "busy": 2,
+   "calm": "early",
+   "alt": "kathmandu-patan-durbar-square"
+  },
+  "kathmandu-pashupatinath": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "kathmandu-patan-durbar-square": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "kathmandu-swayambhunath": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "kobe-kobe-arima": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "kobe-kobe-himeji": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "koyasan-koyasan-kongobu-ji": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "koyasan-koyasan-okunoin": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "krakow-auschwitz-birkenau-memorial": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "krakow-kazimierz": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "krakow-main-market-square": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "krakow-oskar-schindlers-enamel-factory": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "krakow-wawel": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "krakow-wieliczka-salt-mine": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "kuala-lumpur-batu-caves": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "kuala-lumpur-islamic-arts-museum-malaysia": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "kuala-lumpur-kl-tower": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "kuala-lumpur-petronas-twin-towers": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "kyoto-arashiyama": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "kyoto-tenryu-ji"
+  },
+  "kyoto-fushimi": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "kyoto-ginkaku-ji": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "kyoto-nanzen-ji"
+  },
+  "kyoto-gion": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "kyoto-heian-shrine": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "kyoto-kibune-and-kurama": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "kyoto-kinkakuji": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "kyoto-ryoan-ji"
+  },
+  "kyoto-kiyomizu": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "kyoto-nanzen-ji"
+  },
+  "kyoto-kyoto-imperial-palace": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "kyoto-kyoto-railway-museum": {
+   "busy": 2,
+   "calm": "pm",
+   "shut": [
+    3
+   ]
+  },
+  "kyoto-nanzen-ji": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "kyoto-nijo": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "kyoto-kyoto-imperial-palace"
+  },
+  "kyoto-philosophers-path": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "kyoto-ryoan-ji": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "kyoto-sanjusangen-do": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "kyoto-to-ji"
+  },
+  "kyoto-tenryu-ji": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "kyoto-to-ji": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "la-paz-moon-valley": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "la-paz-teleferico": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "las-vegas-bellagio": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "las-vegas-hoover": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "las-vegas-red-rock": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "las-vegas-sphere": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "las-vegas-valley-fire": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "lima-historic": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "lima-larco": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "lisbon-belem-tower": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "lisbon-jeronimos-monastery": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "lisbon-lisbon-oceanarium": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "lisbon-national-tile-museum": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "lisbon-sao-jorge-castle": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "lisbon-sintra-and-pena-palace": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "lisbon-tram-28": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "london-british-museum": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "london-buckingham-palace": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "london-national-gallery": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "london-natural-history-museum": {
+   "busy": 3,
+   "calm": "late",
+   "alt": "london-victoria-and-albert-museum"
+  },
+  "london-st-pauls-cathedral": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    0
+   ]
+  },
+  "london-tate-modern": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "london-tower-of-london": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "london-victoria-and-albert-museum": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "london-westminster-abbey": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    0
+   ]
+  },
+  "los-angeles-los-angeles-disneyland": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "los-angeles-los-angeles-getty": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "los-angeles-los-angeles-griffith": {
+   "busy": 3,
+   "calm": "pm",
+   "shut": [
+    1
+   ]
+  },
+  "los-angeles-los-angeles-hollywood": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "los-angeles-los-angeles-santa-monica": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "los-angeles-los-angeles-universal": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "luxor-karnak-temple": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "luxor-luxor-temple": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "luxor-medinet-habu": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "luxor-temple-of-hatshepsut": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "luxor-medinet-habu"
+  },
+  "luxor-valley-of-the-kings": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "madrid-plaza-mayor": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "madrid-prado-museum": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "madrid-thyssen-bornemisza-museum"
+  },
+  "madrid-reina-sofia-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "madrid-retiro-park": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "madrid-royal-palace-of-madrid": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "madrid-temple-of-debod": {
+   "busy": 3,
+   "calm": "pm",
+   "shut": [
+    1
+   ]
+  },
+  "madrid-thyssen-bornemisza-museum": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "mariposa-glacier": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "mariposa-sequoias": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "mariposa-tunnel-view": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "mariposa-valley": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "marrakech-bahia-palace": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "marrakech-ben-youssef-madrasa": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "marrakech-jardin-majorelle": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "marrakech-le-jardin-secret"
+  },
+  "marrakech-le-jardin-secret": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "marrakech-yves-saint-laurent-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    3
+   ]
+  },
+  "matsumoto-mts-castle": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "matsumoto-mts-kusama": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "medellin-antioquia": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "medellin-comuna13": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "medellin-guatape": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "medellin-metrocable": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "mexico-city-anthropology": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "mexico-city-bellas-artes": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "mexico-city-chapultepec-castle": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "mexico-city-frida": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "mexico-city-teotihuacan": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "mexico-city-xochimilco": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "mexico-city-zocalo": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "milan-duomo-and-rooftops": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "milan-galleria-vittorio-emanuele-ii": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "milan-leonardo-da-vinci-science-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "milan-leonardo-s-last-supper": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "milan-pinacoteca-di-brera": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "milan-sforza-castle": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "moab-dead-horse": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "moab-delicate": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "moab-island-sky": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "moab-mesa-arch": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "moab-windows": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "munich-munich-deutsches-museum": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "munich-munich-english-garden": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "munich-munich-marienplatz": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "munich-munich-neuschwanstein": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "munich-munich-residenz": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nagasaki-nags-glover": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "nagasaki-nags-inasa": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "nagasaki-nags-museum": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nagoya-nag-castle": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nagoya-nag-ghibli": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "nagoya-nag-scmaglev": {
+   "busy": 2,
+   "calm": "pm",
+   "shut": [
+    2
+   ]
+  },
+  "nagoya-nag-tokugawa": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "nagoya-nag-toyota": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "nairobi-giraffe-centre": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "nairobi-nairobi-national-park-safari": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nairobi-sheldrick-elephant-nursery": {
+   "busy": 3,
+   "calm": "mid"
+  },
+  "naoshima-nao-arthouse": {
+   "busy": 2,
+   "calm": "pm",
+   "shut": [
+    1
+   ]
+  },
+  "naoshima-nao-bath": {
+   "busy": 1,
+   "calm": "eve",
+   "shut": [
+    1
+   ]
+  },
+  "naoshima-nao-benesse": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "naoshima-nao-chichu": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "naoshima-nao-leeufan": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "naoshima-nao-pumpkin": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "naoshima-nao-teshima": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "naples-capodimonte-museum-and-park": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    3
+   ]
+  },
+  "naples-cappella-sansevero": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "naples-herculaneum-archaeological-park": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    3
+   ]
+  },
+  "naples-national-archaeological-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "naples-pompeii-archaeological-park": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "naples-herculaneum-archaeological-park"
+  },
+  "naples-spaccanapoli-walk": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "nara-isuien-garden": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "nara-kasuga-taisha": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nara-kofuku-ji": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nara-nara-national-museum": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "nara-nara-park": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "nara-isuien-garden"
+  },
+  "nara-todai-ji-great-buddha-hall": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "nara-kasuga-taisha"
+  },
+  "new-york-9-11-memorial-and-museum": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "new-york-american-museum-of-natural-history": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "new-york-brooklyn-bridge": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "new-york-central-park": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "new-york-empire-state-building": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "new-york-high-line": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "new-york-metropolitan-museum-of-art": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    3
+   ]
+  },
+  "new-york-museum-of-modern-art": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "new-york-statue-of-liberty": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "new-york-times-square": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "new-york-top-of-the-rock": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "new-york-empire-state-building"
+  },
+  "nikko-nikko-futarasan": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "nikko-nikko-kegon": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "nikko-nikko-shinkyo": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "nikko-nikko-toshogu": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "nikko-nikko-futarasan"
+  },
+  "okinawa-okinawa-churaumi": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "okinawa-okinawa-sefa-utaki": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "okinawa-okinawa-shuri": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "osaka-abeno-harukas-300": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "osaka-aquarium": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "osaka-castle": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "osaka-sumiyoshi"
+  },
+  "osaka-hozen-ji-and-hozenji-yokocho": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "osaka-nakanoshima-museum-of-art": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "osaka-osaka-museum-of-housing-and-living": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "osaka-shinsekai": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "osaka-shitenno-ji": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "osaka-sumiyoshi": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "osaka-teamlab-botanical-garden-osaka": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "osaka-umeda": {
+   "busy": 2,
+   "calm": "pm",
+   "alt": "osaka-abeno-harukas-300"
+  },
+  "osaka-usj": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "paris-arc-de-triomphe-and-the-champs-elysees": {
+   "busy": 2,
+   "calm": "eve"
+  },
+  "paris-catacombs-of-paris": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "paris-eiffel-tower": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "paris-louvre-museum": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    2
+   ],
+   "alt": "paris-musee-de-lorangerie"
+  },
+  "paris-montmartre-and-sacre-coeur": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "paris-musee-de-lorangerie": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "paris-musee-dorsay": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    1
+   ],
+   "alt": "paris-musee-de-lorangerie"
+  },
+  "paris-palace-of-versailles": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    1
+   ]
+  },
+  "paris-sainte-chapelle": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "phuket-big-buddha": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "phuket-phang-nga-bay": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "phuket-phi-phi-islands": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "phuket-phuket-old-town": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "phuket-promthep-cape": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "porto-clerigos-tower": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "porto-gaia-port-lodges": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "porto-livraria-lello": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "porto-ribeira-dom-luis-bridge": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "porto-sao-bento-station": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "prague-charles-bridge": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "prague-josefov": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    6
+   ]
+  },
+  "prague-old-town-square": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "prague-prague-castle": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "prague-vysehrad"
+  },
+  "prague-vysehrad": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "puerto-iguazu-brazil": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "puerto-iguazu-garganta": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "puerto-iguazu-upper-lower": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "quito-compania": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "quito-mitad-mundo": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "quito-old-town": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "quito-teleferico": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "reykjavik-blue-lagoon": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "reykjavik-golden-circle": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "reykjavik-hallgrimskirkja": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "reykjavik-south-coast": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "rio-de-janeiro-botanical-garden": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "rio-de-janeiro-christ": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "rio-de-janeiro-selaron": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "rio-de-janeiro-sugarloaf": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "rome-capitoline-museums": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "rome-castel-sant-angelo": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "rome-colosseum-and-roman-forum": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "rome-galleria-borghese": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "rome-pantheon": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "rome-piazza-navona": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "rome-spanish-steps": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "rome-st-peter-s-basilica": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "rome-trevi-fountain": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "rome-vatican-museums": {
+   "busy": 3,
+   "calm": "late",
+   "shut": [
+    0
+   ]
+  },
+  "san-francisco-alcatraz-island": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "san-francisco-cable-cars-lombard": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "san-francisco-ferry-building": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "san-francisco-golden-gate-bridge": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "san-francisco-muir-woods": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "santiago-chascona": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "santiago-memoria": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "santiago-precolombino": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "santiago-san-cristobal": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "santiago-sky-costanera": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "santorini-akrotiri-archaeological-site": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "santorini-fira-to-oia-caldera-walk": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "santorini-oia-village": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "santorini-pyrgos-village"
+  },
+  "santorini-pyrgos-village": {
+   "busy": 1,
+   "calm": "eve"
+  },
+  "sapporo-shiroi-koibito-park": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "seoul-bukchon-hanok-village": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "seoul-bukhansan-national-park": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "seoul-changdeokgung-palace": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "seoul-gyeongbokgung-palace": {
+   "busy": 3,
+   "calm": "open",
+   "shut": [
+    2
+   ],
+   "alt": "seoul-changdeokgung-palace"
+  },
+  "seoul-n-seoul-tower": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "seoul-national-museum-of-korea": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "seoul-war-memorial-of-korea": {
+   "busy": 1,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "seville-barrio-santa-cruz": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "seville-cathedral-giralda": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "seville-metropol-parasol": {
+   "busy": 2,
+   "calm": "pm"
+  },
+  "seville-plaza-de-espana": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "seville-royal-alcazar-of-seville": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "shanghai-oriental-pearl-tower": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "shanghai-shanghai-tower-observation-deck": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "shanghai-the-bund": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "shanghai-yu-garden": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "shanghai-zhujiajiao-water-town": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "siem-reap-angkor-wat": {
+   "busy": 3,
+   "calm": "mid"
+  },
+  "siem-reap-banteay-srei": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "siem-reap-bayon": {
+   "busy": 3,
+   "calm": "mid"
+  },
+  "siem-reap-preah-khan": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "siem-reap-ta-prohm": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "siem-reap-preah-khan"
+  },
+  "singapore-gardens-by-the-bay": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "singapore-jewel-changi-airport": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "singapore-marina-bay-sands-skypark": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "singapore-merlion-park": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "singapore-national-gallery-singapore": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "singapore-singapore-zoo": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "springdale-angels": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "springdale-bryce": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "springdale-canyon-overlook": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "springdale-narrows": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "springdale-zion-canyon": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "stockholm-stockholm-city-hall": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "stockholm-stockholm-gamla-stan": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "stockholm-stockholm-skansen": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "stockholm-stockholm-vasa": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "sydney-blue-mountains": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "sydney-bondi-coogee-walk": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "sydney-manly-ferry": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "sydney-sydney-harbour-bridge": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "sydney-sydney-opera-house": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "taipei-beitou-hot-spring-district": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "taipei-chiang-kai-shek-memorial-hall": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "taipei-elephant-mountain-trail": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "taipei-lungshan-temple": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "taipei-maokong-gondola": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "taipei-national-palace-museum": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "taipei-taipei-101-observatory": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "takayama-tak-market": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "takayama-tak-sanmachi": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "takayama-tak-shirakawago": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "tokyo-ghibli-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "tokyo-golden-gai-and-omoide-yokocho": {
+   "busy": 3,
+   "calm": "eve"
+  },
+  "tokyo-gyoen": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ],
+   "alt": "tokyo-hama-rikyu-gardens"
+  },
+  "tokyo-hama-rikyu-gardens": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "tokyo-harajuku-and-takeshita-street": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "tokyo-yanaka-old-town"
+  },
+  "tokyo-imperial-palace-east-gardens": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1,
+    5
+   ],
+   "alt": "tokyo-hama-rikyu-gardens"
+  },
+  "tokyo-meiji": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "tokyo-nezu-shrine"
+  },
+  "tokyo-miraikan": {
+   "busy": 2,
+   "calm": "pm",
+   "shut": [
+    2
+   ]
+  },
+  "tokyo-mori-art-museum-and-tokyo-city-view": {
+   "busy": 2,
+   "calm": "open",
+   "alt": "tokyo-tokyo-tower"
+  },
+  "tokyo-mount-takao": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "tokyo-museum": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    1
+   ]
+  },
+  "tokyo-nezu-shrine": {
+   "busy": 1,
+   "calm": "early"
+  },
+  "tokyo-sensoji": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "tokyo-nezu-shrine"
+  },
+  "tokyo-shibuya": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "tokyo-skytree": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "tokyo-tokyo-tower"
+  },
+  "tokyo-teamlab": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "tokyo-teamlab-borderless": {
+   "busy": 3,
+   "calm": "late"
+  },
+  "tokyo-tokyo-tower": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "tokyo-ueno-park": {
+   "busy": 2,
+   "calm": "early",
+   "alt": "tokyo-yanaka-old-town"
+  },
+  "tokyo-yanaka-old-town": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "ubud-campuhan-ridge-walk": {
+   "busy": 2,
+   "calm": "early"
+  },
+  "ubud-sacred-monkey-forest": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "ubud-tegallalang-rice-terraces": {
+   "busy": 3,
+   "calm": "early",
+   "alt": "ubud-campuhan-ridge-walk"
+  },
+  "ubud-tegenungan-waterfall": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "ubud-tirta-empul": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "venice-burano-island": {
+   "busy": 3,
+   "calm": "pm"
+  },
+  "venice-doges-palace": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "venice-gallerie-dell-accademia": {
+   "busy": 1,
+   "calm": "open"
+  },
+  "venice-peggy-guggenheim-collection": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "venice-rialto-bridge": {
+   "busy": 3,
+   "calm": "early"
+  },
+  "venice-st-marks-basilica": {
+   "busy": 3,
+   "calm": "open"
+  },
+  "vienna-belvedere": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "vienna-hofburg": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "vienna-kunsthistorisches-museum": {
+   "busy": 2,
+   "calm": "late"
+  },
+  "vienna-schonbrunn-palace": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "vienna-belvedere"
+  },
+  "vienna-st-stephens-cathedral": {
+   "busy": 2,
+   "calm": "open"
+  },
+  "yokohama-yoko-chinatown": {
+   "busy": 2,
+   "calm": "mid"
+  },
+  "yokohama-yoko-cupnoodles": {
+   "busy": 2,
+   "calm": "open",
+   "shut": [
+    2
+   ]
+  },
+  "yokohama-yoko-kamakura": {
+   "busy": 3,
+   "calm": "open",
+   "alt": "yokohama-yoko-sankeien"
   }
+ }
 }
