@@ -149,7 +149,9 @@ function cityGuide(c) {
       ),
     ]);
   // The city page's older practical notes now live in the guide, each beside its own topic.
-  if (c.arrival) rows.push(['around', qgRow('arrival', 'train', 'Arriving', '', esc(c.arrival))]);
+  // A city with a Getting in card (src/arrive.js) shows it right under the guide instead.
+  if (c.arrival && !c.arrive)
+    rows.push(['around', qgRow('arrival', 'train', 'Arriving', '', esc(c.arrival))]);
   if (c.baseArea) rows.push(['around', qgRow('base', 'pin', 'Where to stay', '', esc(c.baseArea))]);
   // Staying safe and well
   if (kk.advisory) {

@@ -1,0 +1,1081 @@
+{
+  "checked": "2026-12",
+  "cities": {
+    "tokyo": {
+      "hubs": [
+        {
+          "name": "Haneda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Shinagawa",
+              "min": [15, 20],
+              "cost": [330, 330],
+              "line": "Keikyu",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Hamamatsuchō",
+              "min": [15, 25],
+              "cost": [520, 520],
+              "line": "Monorail"
+            },
+            {
+              "by": "bus",
+              "to": "Big hotels, Shinjuku",
+              "min": [35, 75],
+              "cost": [1300, 1400],
+              "line": "Limousine bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Tokyo",
+              "min": [25, 50],
+              "cost": [7000, 12000],
+              "note": "Fixed fares to central wards"
+            }
+          ],
+          "url": "https://tokyo-haneda.com/en/access/",
+          "code": "HND"
+        },
+        {
+          "name": "Narita Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Nippori, Ueno",
+              "min": [36, 45],
+              "cost": [2470, 2470],
+              "line": "Skyliner",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Tokyo, Shinjuku",
+              "min": [55, 70],
+              "cost": [3140, 3330],
+              "line": "Narita Express"
+            },
+            {
+              "by": "train",
+              "to": "Asakusa, Nihonbashi",
+              "min": [55, 80],
+              "cost": [1290, 1290],
+              "line": "Access Express"
+            },
+            {
+              "by": "bus",
+              "to": "Tokyo Station, Ginza",
+              "min": [60, 120],
+              "cost": [1000, 1300],
+              "line": "Airport bus",
+              "note": "Cheaper booked online"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Tokyo",
+              "min": [60, 120],
+              "cost": [23000, 35000],
+              "note": "Fixed fares plus tolls; book ahead"
+            }
+          ],
+          "url": "https://www.narita-airport.jp/en/access/",
+          "code": "NRT"
+        },
+        {
+          "name": "Tokyo Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Anywhere in the city",
+              "min": [10, 30],
+              "cost": [180, 330],
+              "line": "Metro or JR",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Tokyo",
+              "min": [10, 30],
+              "cost": [1500, 4000]
+            }
+          ],
+          "url": "https://www.jreast.co.jp/multi/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "yokohama": {
+      "hubs": [
+        {
+          "name": "Haneda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Yokohama Station",
+              "min": [25, 35],
+              "cost": [370, 400],
+              "line": "Keikyu",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Yokohama Station",
+              "min": [30, 45],
+              "cost": [650, 750],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Yokohama",
+              "min": [25, 40],
+              "cost": [8000, 12000]
+            }
+          ],
+          "url": "https://tokyo-haneda.com/en/access/",
+          "code": "HND"
+        },
+        {
+          "name": "Narita Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Yokohama City Air Terminal",
+              "min": [90, 120],
+              "cost": [3700, 3700],
+              "line": "Airport bus",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Yokohama Station",
+              "min": [90, 100],
+              "cost": [4480, 4480],
+              "line": "Narita Express"
+            }
+          ],
+          "url": "https://www.narita-airport.jp/en/access/",
+          "code": "NRT"
+        },
+        {
+          "name": "Shin-Yokohama (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Yokohama Station",
+              "min": [11, 15],
+              "cost": [250, 250],
+              "line": "Blue Line subway",
+              "easy": true
+            }
+          ],
+          "url": "https://www.jreast.co.jp/multi/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "kyoto": {
+      "hubs": [
+        {
+          "name": "Kansai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kyoto Station",
+              "min": [75, 80],
+              "cost": [3060, 3590],
+              "line": "Haruka",
+              "easy": true,
+              "note": "Less with the ICOCA & Haruka deal"
+            },
+            {
+              "by": "bus",
+              "to": "Kyoto Station",
+              "min": [90, 105],
+              "cost": [2800, 2800],
+              "line": "Limousine bus"
+            }
+          ],
+          "url": "https://www.kansai-airport.or.jp/en/access/",
+          "code": "KIX"
+        },
+        {
+          "name": "Itami (Osaka) Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kyoto Station",
+              "min": [55, 65],
+              "cost": [1400, 1400],
+              "line": "Limousine bus",
+              "easy": true
+            }
+          ],
+          "url": "https://www.osaka-airport.co.jp/en/",
+          "code": "ITM"
+        },
+        {
+          "name": "Kyoto Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Downtown, Gion",
+              "min": [10, 20],
+              "cost": [220, 260],
+              "line": "Subway",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Temples across town",
+              "min": [15, 45],
+              "cost": [230, 230],
+              "line": "City bus",
+              "note": "Buses fill up; the subway is calmer"
+            },
+            {
+              "by": "taxi",
+              "to": "Most hotels",
+              "min": [10, 25],
+              "cost": [1200, 3000]
+            }
+          ],
+          "url": "https://www.westjr.co.jp/global/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "osaka": {
+      "hubs": [
+        {
+          "name": "Kansai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Namba",
+              "min": [34, 45],
+              "cost": [970, 1490],
+              "line": "Nankai rapi:t or express",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Tennōji, Shin-Osaka",
+              "min": [30, 50],
+              "cost": [1820, 2900],
+              "line": "Haruka"
+            },
+            {
+              "by": "bus",
+              "to": "Umeda, Namba",
+              "min": [50, 65],
+              "cost": [1800, 1800],
+              "line": "Limousine bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Osaka",
+              "min": [50, 70],
+              "cost": [15000, 20000]
+            }
+          ],
+          "url": "https://www.kansai-airport.or.jp/en/access/",
+          "code": "KIX"
+        },
+        {
+          "name": "Itami Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Umeda, Namba",
+              "min": [25, 35],
+              "cost": [680, 710],
+              "line": "Limousine bus",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Umeda",
+              "min": [25, 35],
+              "cost": [430, 450],
+              "line": "Monorail + Hankyu"
+            }
+          ],
+          "url": "https://www.osaka-airport.co.jp/en/",
+          "code": "ITM"
+        },
+        {
+          "name": "Shin-Osaka (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Umeda, Namba",
+              "min": [6, 15],
+              "cost": [240, 290],
+              "line": "Midōsuji subway",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Osaka",
+              "min": [10, 25],
+              "cost": [1500, 3500]
+            }
+          ],
+          "url": "https://www.westjr.co.jp/global/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "kobe": {
+      "hubs": [
+        {
+          "name": "Kobe Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Sannomiya",
+              "min": [18, 20],
+              "cost": [340, 350],
+              "line": "Port Liner",
+              "easy": true
+            }
+          ],
+          "url": "https://www.kairport.co.jp/en/",
+          "code": "UKB"
+        },
+        {
+          "name": "Kansai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Kobe Airport, then Sannomiya",
+              "min": [30, 50],
+              "cost": [500, 1850],
+              "line": "Bay Shuttle",
+              "easy": true,
+              "note": "¥500 for visitors: show your passport"
+            },
+            {
+              "by": "bus",
+              "to": "Sannomiya",
+              "min": [65, 75],
+              "cost": [2200, 2200],
+              "line": "Limousine bus"
+            }
+          ],
+          "url": "https://www.kansai-airport.or.jp/en/access/",
+          "code": "KIX"
+        },
+        {
+          "name": "Shin-Kobe (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Sannomiya",
+              "min": [2, 5],
+              "cost": [210, 240],
+              "line": "Subway",
+              "easy": true
+            }
+          ],
+          "url": "https://www.westjr.co.jp/global/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "nara": {
+      "hubs": [
+        {
+          "name": "From Kyoto",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kintetsu Nara",
+              "min": [37, 46],
+              "cost": [760, 1280],
+              "line": "Kintetsu",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "JR Nara",
+              "min": [45, 70],
+              "cost": [720, 720],
+              "line": "JR Nara line"
+            }
+          ],
+          "url": "https://www.kintetsu.co.jp/foreign/english/"
+        },
+        {
+          "name": "From Osaka",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kintetsu Nara",
+              "min": [35, 45],
+              "cost": [680, 680],
+              "line": "Kintetsu from Namba",
+              "easy": true
+            }
+          ],
+          "url": "https://www.kintetsu.co.jp/foreign/english/"
+        },
+        {
+          "name": "Kansai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kintetsu Nara",
+              "min": [85, 100],
+              "cost": [2400, 2400],
+              "line": "Limousine bus",
+              "easy": true
+            }
+          ],
+          "url": "https://www.kansai-airport.or.jp/en/access/",
+          "code": "KIX"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "nagoya": {
+      "hubs": [
+        {
+          "name": "Chubu Centrair Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Nagoya Station",
+              "min": [28, 40],
+              "cost": [1340, 1340],
+              "line": "Meitetsu μSKY",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Nagoya",
+              "min": [45, 60],
+              "cost": [15000, 18000]
+            }
+          ],
+          "url": "https://www.centrair.jp/en/access/",
+          "code": "NGO"
+        },
+        {
+          "name": "Nagoya Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Sakae",
+              "min": [5, 10],
+              "cost": [210, 240],
+              "line": "Higashiyama subway",
+              "easy": true
+            }
+          ],
+          "url": "https://global.jr-central.co.jp/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "sapporo": {
+      "hubs": [
+        {
+          "name": "New Chitose Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Sapporo Station",
+              "min": [37, 40],
+              "cost": [1230, 1230],
+              "line": "JR Rapid Airport",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Susukino, hotels",
+              "min": [70, 90],
+              "cost": [1300, 1300],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Sapporo",
+              "min": [50, 70],
+              "cost": [15000, 20000]
+            }
+          ],
+          "url": "https://www.new-chitose-airport.jp/en/access/",
+          "code": "CTS"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "fukuoka": {
+      "hubs": [
+        {
+          "name": "Fukuoka Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Hakata, Tenjin",
+              "min": [5, 11],
+              "cost": [260, 260],
+              "line": "Subway",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Hakata, Tenjin",
+              "min": [15, 25],
+              "cost": [1600, 2500]
+            }
+          ],
+          "url": "https://www.fukuoka-airport.jp/en/access/",
+          "code": "FUK"
+        },
+        {
+          "name": "Hakata Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Tenjin",
+              "min": [5, 7],
+              "cost": [210, 260],
+              "line": "Subway",
+              "easy": true
+            }
+          ],
+          "url": "https://www.jrkyushu.co.jp/english/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "hiroshima": {
+      "hubs": [
+        {
+          "name": "Hiroshima Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Hiroshima Station",
+              "min": [45, 60],
+              "cost": [1500, 1500],
+              "line": "Limousine bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Hiroshima",
+              "min": [50, 60],
+              "cost": [15000, 18000]
+            }
+          ],
+          "url": "https://www.hij.airport.jp/en/access/",
+          "code": "HIJ"
+        },
+        {
+          "name": "Hiroshima Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Peace Park",
+              "min": [15, 20],
+              "cost": [220, 240],
+              "line": "Streetcar 2 or 6",
+              "easy": true
+            }
+          ],
+          "url": "https://www.westjr.co.jp/global/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "okinawa": {
+      "hubs": [
+        {
+          "name": "Naha Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kokusai-dōri",
+              "min": [12, 15],
+              "cost": [270, 300],
+              "line": "Yui Rail monorail",
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Rental cars by shuttle",
+              "min": [15, 30],
+              "cost": [5000, 10000],
+              "note": "A car helps outside Naha; per day"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Naha",
+              "min": [10, 20],
+              "cost": [1200, 2000]
+            }
+          ],
+          "url": "https://www.naha-airport.co.jp/en/access/",
+          "code": "OKA"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "kanazawa": {
+      "hubs": [
+        {
+          "name": "Kanazawa Station (bullet trains)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kenroku-en, Higashi Chaya",
+              "min": [10, 20],
+              "cost": [210, 250],
+              "line": "Loop bus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [10, 15],
+              "cost": [1000, 1800]
+            }
+          ],
+          "url": "https://www.westjr.co.jp/global/en/"
+        },
+        {
+          "name": "Komatsu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kanazawa Station",
+              "min": [40, 50],
+              "cost": [1300, 1300],
+              "line": "Airport bus",
+              "easy": true
+            }
+          ],
+          "url": "https://www.japan-guide.com/e/e4208.html",
+          "code": "KMQ"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "takayama": {
+      "hubs": [
+        {
+          "name": "From Nagoya",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Takayama Station",
+              "min": [135, 155],
+              "cost": [6140, 6140],
+              "line": "Hida limited express",
+              "easy": true
+            }
+          ],
+          "url": "https://global.jr-central.co.jp/en/"
+        },
+        {
+          "name": "From Kanazawa",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Takayama, via Shirakawa-gō",
+              "min": [120, 135],
+              "cost": [4400, 4400],
+              "line": "Nōhi bus",
+              "easy": true,
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://www.japan-guide.com/bus/shirakawago.html"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "matsumoto": {
+      "hubs": [
+        {
+          "name": "From Tokyo (Shinjuku)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Matsumoto Station",
+              "min": [150, 165],
+              "cost": [5720, 5720],
+              "line": "Azusa limited express",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Matsumoto bus terminal",
+              "min": [190, 210],
+              "cost": [3800, 4300],
+              "line": "Highway bus"
+            }
+          ],
+          "url": "https://www.jreast.co.jp/multi/en/"
+        },
+        {
+          "name": "From Nagoya",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Matsumoto Station",
+              "min": [120, 130],
+              "cost": [5600, 5800],
+              "line": "Shinano limited express",
+              "easy": true
+            }
+          ],
+          "url": "https://global.jr-central.co.jp/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "nikko": {
+      "hubs": [
+        {
+          "name": "From Tokyo (Asakusa)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Tōbu-Nikkō",
+              "min": [110, 125],
+              "cost": [2800, 3340],
+              "line": "Tōbu Spacia X or Revaty",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "JR Nikkō via Utsunomiya",
+              "min": [100, 120],
+              "cost": [5500, 5600],
+              "line": "Bullet train + JR"
+            }
+          ],
+          "url": "https://www.tobu.co.jp/spaciax/en/guide/"
+        },
+        {
+          "name": "Nikkō stations",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Shrines (Tōshōgū)",
+              "min": [5, 10],
+              "cost": [200, 320],
+              "line": "World Heritage bus",
+              "easy": true
+            },
+            {
+              "by": "walk",
+              "to": "Shrines",
+              "min": [25, 35],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://www.tobu.co.jp/spaciax/en/guide/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "hakone": {
+      "hubs": [
+        {
+          "name": "From Tokyo (Shinjuku)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Hakone-Yumoto",
+              "min": [80, 90],
+              "cost": [2470, 2500],
+              "line": "Romancecar",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Lake Ashi, Gōra",
+              "min": [120, 140],
+              "cost": [2400, 2500],
+              "line": "Highway bus"
+            }
+          ],
+          "url": "https://www.odakyu.jp/english/"
+        },
+        {
+          "name": "From the bullet train",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Odawara, then Hakone-Yumoto",
+              "min": [50, 70],
+              "cost": [3900, 4300],
+              "line": "Shinkansen + Hakone Tozan",
+              "easy": true
+            }
+          ],
+          "url": "https://www.hakonenavi.jp/international/en/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport. The Hakone Freepass covers most trains, buses, ropeways and boats here.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "fuji-five-lakes": {
+      "hubs": [
+        {
+          "name": "From Tokyo (Shinjuku)",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kawaguchiko Station",
+              "min": [105, 140],
+              "cost": [1500, 2600],
+              "line": "Highway bus",
+              "easy": true,
+              "note": "Book ahead in summer"
+            },
+            {
+              "by": "train",
+              "to": "Kawaguchiko Station",
+              "min": [110, 120],
+              "cost": [4000, 4200],
+              "line": "Fuji Excursion"
+            }
+          ],
+          "url": "https://www.fujikyu-railway.jp/en/"
+        },
+        {
+          "name": "Haneda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kawaguchiko Station",
+              "min": [150, 180],
+              "cost": [3500, 3800],
+              "line": "Airport bus",
+              "easy": true
+            }
+          ],
+          "url": "https://tokyo-haneda.com/en/access/",
+          "code": "HND"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport. Retro buses loop the lakes from Kawaguchiko Station.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "koyasan": {
+      "hubs": [
+        {
+          "name": "From Osaka (Namba)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Gokurakubashi",
+              "min": [80, 100],
+              "cost": [1000, 1900],
+              "line": "Nankai Kōya line",
+              "easy": true
+            },
+            {
+              "by": "cable",
+              "to": "Kōyasan Station",
+              "min": [5, 5],
+              "cost": [500, 500],
+              "line": "Cable car",
+              "then": true
+            },
+            {
+              "by": "bus",
+              "to": "Temples, Okunoin",
+              "min": [10, 20],
+              "cost": [300, 450],
+              "line": "Nankai bus",
+              "then": true
+            }
+          ],
+          "url": "https://www.nankai.co.jp/en_railway/"
+        }
+      ],
+      "card": "Buy the Kōyasan World Heritage ticket at Namba: train, cable car and buses in one.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "ise": {
+      "hubs": [
+        {
+          "name": "From Nagoya",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Ise-shi, Ujiyamada",
+              "min": [80, 90],
+              "cost": [1500, 3000],
+              "line": "Kintetsu",
+              "easy": true
+            }
+          ],
+          "url": "https://www.kintetsu.co.jp/foreign/english/"
+        },
+        {
+          "name": "From Osaka (Namba)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Ise-shi, Ujiyamada",
+              "min": [105, 120],
+              "cost": [2000, 3700],
+              "line": "Kintetsu",
+              "easy": true
+            }
+          ],
+          "url": "https://www.kintetsu.co.jp/foreign/english/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "naoshima": {
+      "hubs": [
+        {
+          "name": "Uno Port (from Okayama)",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Uno Port",
+              "min": [50, 60],
+              "cost": [590, 600],
+              "line": "JR Uno line",
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "Miyanoura Port",
+              "min": [20, 20],
+              "cost": [300, 300],
+              "line": "Ferry",
+              "then": true
+            }
+          ],
+          "url": "https://www.naoshima.net/en/access/"
+        },
+        {
+          "name": "Takamatsu Port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Miyanoura Port",
+              "min": [30, 60],
+              "cost": [680, 1590],
+              "line": "Ferry or fast boat",
+              "easy": true
+            }
+          ],
+          "url": "https://www.naoshima.net/en/access/"
+        }
+      ],
+      "card": "Ferries take cash and IC cards; island buses are cheap and run with the ferries. Art sites need timed tickets.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "nagasaki": {
+      "hubs": [
+        {
+          "name": "Nagasaki Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Nagasaki Station",
+              "min": [40, 50],
+              "cost": [1400, 1400],
+              "line": "Airport bus",
+              "easy": true
+            }
+          ],
+          "url": "https://nagasaki-airport.jp/en/access/bus/",
+          "code": "NGS"
+        },
+        {
+          "name": "From Fukuoka (Hakata)",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Nagasaki Station",
+              "min": [80, 90],
+              "cost": [5500, 6100],
+              "line": "Relay express + Kamome bullet train",
+              "easy": true
+            }
+          ],
+          "url": "https://www.jrkyushu.co.jp/english/"
+        }
+      ],
+      "card": "Suica, PASMO or ICOCA: one tap card for trains, buses and shops anywhere in Japan. Add it to your phone's wallet, or buy one at the airport. Trams run across town for a flat fare.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    }
+  }
+}

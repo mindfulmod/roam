@@ -290,6 +290,42 @@ for (const id of meta.cityOrder) {
       if (!s.title || !/^https:\/\//.test(s.url)) err(`money ${k}: bad source`);
   }
 }
+// Getting in (data/arrival.json, src/arrive.js): airports and stations, ways in, rough costs.
+{
+  const ar = await readJson('data/arrival.json'),
+    BY = ['train', 'metro', 'tram', 'cable', 'bus', 'taxi', 'car', 'ferry', 'walk'],
+    KIND = ['air', 'rail', 'bus', 'port'],
+    pair = (x) =>
+      Array.isArray(x) &&
+      x.length === 2 &&
+      x.every((n) => Number.isFinite(n) && n >= 0) &&
+      x[0] <= x[1];
+  for (const [id, a] of Object.entries(ar.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`arrival: "${id}" is no city of ours`);
+    for (const x of Object.keys(a))
+      if (!['hubs', 'card', 'watch'].includes(x)) err(`arrival ${id}: unknown key ${x}`);
+    if (!a.hubs?.length) err(`arrival ${id}: needs hubs`);
+    for (const x of ['card', 'watch'])
+      if (a[x] && (typeof a[x] !== 'string' || a[x].length > 220))
+        err(`arrival ${id}: ${x} is one short string`);
+    for (const h of a.hubs || []) {
+      if (!h.name || !KIND.includes(h.kind)) err(`arrival ${id}: hub needs name + kind`);
+      if (h.code && !/^[A-Z]{3}$/.test(h.code)) err(`arrival ${id}: bad code ${h.code}`);
+      if (!/^https:\/\//.test(h.url || '')) err(`arrival ${id} ${h.name}: needs a source url`);
+      if (!h.ways?.length) err(`arrival ${id} ${h.name}: no ways`);
+      if ((h.ways || []).filter((w) => w.easy).length > 1)
+        err(`arrival ${id} ${h.name}: one easy way at most`);
+      for (const w of h.ways || []) {
+        if (!BY.includes(w.by) || !w.to) err(`arrival ${id} ${h.name}: way needs by + to`);
+        if (!pair(w.min) || w.min[1] > 600) err(`arrival ${id} ${h.name} ${w.to}: min [a,b]`);
+        if (!pair(w.cost)) err(`arrival ${id} ${h.name} ${w.to}: cost [a,b]`);
+        for (const x of Object.keys(w))
+          if (!['by', 'to', 'line', 'min', 'cost', 'easy', 'note', 'then'].includes(x))
+            err(`arrival ${id}: way key ${x}`);
+      }
+    }
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(
