@@ -4560,6 +4560,751 @@
         }
       ],
       "watch": "Cars can't reach the riverside lanes; your guesthouse can meet you at Godowlia crossing."
+    },
+    "los-angeles": {
+      "hubs": [
+        {
+          "name": "LAX Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Union Station, downtown",
+              "min": [35, 60],
+              "cost": [12.75, 12.75],
+              "line": "FlyAway",
+              "easy": true,
+              "note": "Up to 90 min in traffic"
+            },
+            {
+              "by": "metro",
+              "to": "Downtown, via the LAX/Metro Transit Center",
+              "min": [60, 80],
+              "cost": [1.75, 1.75],
+              "line": "Free shuttle, then K and E lines"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [30, 60],
+              "cost": [50, 70],
+              "note": "Taxis and ride apps leave from LAX-it, a free shuttle ride away"
+            }
+          ],
+          "url": "https://www.flylax.com/",
+          "code": "LAX"
+        }
+      ],
+      "card": "TAP: tap your bank card or phone on Metro trains and buses."
+    },
+    "las-vegas": {
+      "hubs": [
+        {
+          "name": "Harry Reid Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Strip hotels",
+              "min": [10, 25],
+              "cost": [21, 29],
+              "easy": true,
+              "note": "Flat fare by zone; paying by card adds $3"
+            }
+          ],
+          "url": "https://www.harryreidairport.com/",
+          "code": "LAS"
+        }
+      ]
+    },
+    "honolulu": {
+      "hubs": [
+        {
+          "name": "Honolulu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Waikiki",
+              "min": [25, 45],
+              "cost": [45, 60],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Waikiki, via Ala Moana",
+              "min": [50, 75],
+              "cost": [3.25, 3.25],
+              "line": "TheBus W Line",
+              "note": "One suitcase and a small bag only"
+            }
+          ],
+          "url": "https://airports.hawaii.gov/hnl/",
+          "code": "HNL"
+        }
+      ]
+    },
+    "san-diego": {
+      "hubs": [
+        {
+          "name": "San Diego Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown, Broadway & Kettner",
+              "min": [15, 25],
+              "cost": [2.5, 2.5],
+              "line": "Route 992",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [10, 20],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://www.san.org/",
+          "code": "SAN"
+        }
+      ],
+      "card": "Tap your bank card or phone when you board."
+    },
+    "chicago": {
+      "hubs": [
+        {
+          "name": "O'Hare Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "The Loop",
+              "min": [40, 45],
+              "cost": [5, 5],
+              "line": "Blue Line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "The Loop",
+              "min": [25, 90],
+              "cost": [40, 50],
+              "note": "Plus tip"
+            }
+          ],
+          "url": "https://www.flychicago.com/ohare/home/pages/default.aspx",
+          "code": "ORD"
+        },
+        {
+          "name": "Midway Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "The Loop",
+              "min": [20, 25],
+              "cost": [2.5, 2.5],
+              "line": "Orange Line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "The Loop",
+              "min": [15, 40],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.flychicago.com/midway/home/pages/default.aspx",
+          "code": "MDW"
+        }
+      ],
+      "card": "Ventra: tap your bank card or phone at the gates."
+    },
+    "boston": {
+      "hubs": [
+        {
+          "name": "Logan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "South Station",
+              "min": [20, 35],
+              "cost": [0, 0],
+              "line": "Silver Line SL1",
+              "easy": true,
+              "note": "Free from the airport"
+            },
+            {
+              "by": "metro",
+              "to": "Government Center, downtown",
+              "min": [20, 30],
+              "cost": [2.4, 2.4],
+              "line": "Free shuttle, then Blue Line"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [15, 40],
+              "cost": [30, 45]
+            }
+          ],
+          "url": "https://www.massport.com/logan-airport",
+          "code": "BOS"
+        }
+      ],
+      "card": "Tap your bank card or phone, or use a CharlieCard."
+    },
+    "washington-dc": {
+      "hubs": [
+        {
+          "name": "Reagan National Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Downtown",
+              "min": [15, 25],
+              "cost": [2.25, 3],
+              "line": "Yellow or Blue Line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [15, 30],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://www.flyreagan.com/",
+          "code": "DCA"
+        },
+        {
+          "name": "Dulles Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Metro Center, downtown",
+              "min": [50, 60],
+              "cost": [2.5, 6.75],
+              "line": "Silver Line",
+              "easy": true,
+              "note": "Cheapest at weekends"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [35, 60],
+              "cost": [70, 90]
+            }
+          ],
+          "url": "https://www.flydulles.com/",
+          "code": "IAD"
+        }
+      ],
+      "card": "Add a SmarTrip card to your phone wallet and tap at the gates."
+    },
+    "seattle": {
+      "hubs": [
+        {
+          "name": "Seattle-Tacoma Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Westlake, downtown",
+              "min": [35, 40],
+              "cost": [3, 3],
+              "line": "Link 1 Line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [25, 45],
+              "cost": [50, 65],
+              "note": "Flat rate by zip code"
+            }
+          ],
+          "url": "https://www.portseattle.org/sea-tac",
+          "code": "SEA"
+        }
+      ],
+      "card": "Buy an ORCA card or use the Transit GO app; tap before you board."
+    },
+    "miami": {
+      "hubs": [
+        {
+          "name": "Miami Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Government Center, downtown",
+              "min": [25, 35],
+              "cost": [2.25, 2.25],
+              "line": "Metrorail Orange Line",
+              "easy": true,
+              "note": "Free MIA Mover to the station first"
+            },
+            {
+              "by": "bus",
+              "to": "Miami Beach",
+              "min": [45, 70],
+              "cost": [2.25, 2.25],
+              "line": "Route 150 Airport Express"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [15, 30],
+              "cost": [27, 27],
+              "note": "Flat fare"
+            },
+            {
+              "by": "taxi",
+              "to": "Miami Beach",
+              "min": [25, 45],
+              "cost": [35, 50],
+              "note": "Metered"
+            }
+          ],
+          "url": "https://www.miami-airport.com/",
+          "code": "MIA"
+        }
+      ],
+      "card": "Tap your bank card or phone at the gates and on buses."
+    },
+    "orlando": {
+      "hubs": [
+        {
+          "name": "Orlando Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Disney area hotels",
+              "min": [45, 90],
+              "cost": [18, 19],
+              "line": "Mears Connect",
+              "easy": true,
+              "note": "Shared shuttle; book ahead"
+            },
+            {
+              "by": "taxi",
+              "to": "Disney area hotels",
+              "min": [30, 45],
+              "cost": [55, 75]
+            }
+          ],
+          "url": "https://flymco.com/",
+          "code": "MCO"
+        }
+      ]
+    },
+    "new-orleans": {
+      "hubs": [
+        {
+          "name": "New Orleans Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "French Quarter or downtown",
+              "min": [25, 40],
+              "cost": [36, 36],
+              "easy": true,
+              "note": "Flat fare for 1–2; $15 each for 3 or more"
+            },
+            {
+              "by": "bus",
+              "to": "Downtown, Elk Place",
+              "min": [40, 50],
+              "cost": [1.25, 1.25],
+              "line": "Airport Express 202"
+            }
+          ],
+          "url": "https://flymsy.com/",
+          "code": "MSY"
+        }
+      ]
+    },
+    "toronto": {
+      "hubs": [
+        {
+          "name": "Pearson Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Union Station",
+              "min": [25, 25],
+              "cost": [12.35, 12.35],
+              "line": "UP Express",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Kipling, then subway",
+              "min": [45, 60],
+              "cost": [3.3, 3.5],
+              "line": "TTC 900 Airport Express"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [30, 60],
+              "cost": [60, 75],
+              "note": "Flat fare by area, no surge"
+            }
+          ],
+          "url": "https://www.torontopearson.com/",
+          "code": "YYZ"
+        }
+      ],
+      "card": "Tap your bank card or phone on the TTC; PRESTO works too."
+    },
+    "montreal": {
+      "hubs": [
+        {
+          "name": "Montréal-Trudeau Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown",
+              "min": [45, 70],
+              "cost": [11, 11],
+              "line": "747",
+              "easy": true,
+              "note": "Ticket is a 24-hour pass for all transit"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [25, 45],
+              "cost": [45, 55],
+              "note": "Flat fare to downtown"
+            }
+          ],
+          "url": "https://www.admtl.com/en",
+          "code": "YUL"
+        }
+      ],
+      "card": "Buy the 747 ticket at the machines by door 28; the bus takes coins only."
+    },
+    "melbourne": {
+      "hubs": [
+        {
+          "name": "Melbourne Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Southern Cross Station",
+              "min": [20, 40],
+              "cost": [25.9, 25.9],
+              "line": "SkyBus",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [60, 100],
+              "note": "Plus road toll"
+            }
+          ],
+          "url": "https://www.melbourneairport.com.au/",
+          "code": "MEL"
+        }
+      ]
+    },
+    "brisbane": {
+      "hubs": [
+        {
+          "name": "Brisbane Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [19, 24],
+              "line": "Airtrain",
+              "easy": true,
+              "note": "Cheaper booked online"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 35],
+              "cost": [50, 75]
+            }
+          ],
+          "url": "https://www.bne.com.au/",
+          "code": "BNE"
+        }
+      ]
+    },
+    "auckland": {
+      "hubs": [
+        {
+          "name": "Auckland Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Britomart, city centre",
+              "min": [50, 75],
+              "cost": [4, 7],
+              "line": "AirportLink bus, then train at Puhinui",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [30, 60],
+              "cost": [50, 80]
+            }
+          ],
+          "url": "https://www.aucklandairport.co.nz/",
+          "code": "AKL"
+        }
+      ],
+      "card": "Tap your bank card or phone on buses, trains and ferries."
+    },
+    "stockholm": {
+      "hubs": [
+        {
+          "name": "Arlanda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Central Station",
+              "min": [18, 20],
+              "cost": [199, 349],
+              "line": "Arlanda Express",
+              "easy": true,
+              "note": "Two together pay 498 kr"
+            },
+            {
+              "by": "bus",
+              "to": "City Terminal",
+              "min": [40, 50],
+              "cost": [119, 129],
+              "line": "Flygbussarna"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [35, 50],
+              "cost": [650, 750],
+              "note": "Agree the fixed price first"
+            }
+          ],
+          "url": "https://www.swedavia.com/arlanda/",
+          "code": "ARN"
+        }
+      ]
+    },
+    "oslo": {
+      "hubs": [
+        {
+          "name": "Oslo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Oslo S",
+              "min": [19, 22],
+              "cost": [276, 276],
+              "line": "Flytoget",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [35, 50],
+              "cost": [700, 900],
+              "note": "Fixed prices on the screens outside"
+            }
+          ],
+          "url": "https://avinor.no/en/airport/oslo-airport/",
+          "code": "OSL"
+        }
+      ]
+    },
+    "helsinki": {
+      "hubs": [
+        {
+          "name": "Helsinki Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Central Station",
+              "min": [27, 32],
+              "cost": [4.8, 4.8],
+              "line": "I or P train",
+              "easy": true,
+              "note": "ABC ticket"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [40, 55]
+            }
+          ],
+          "url": "https://www.finavia.fi/en/airports/helsinki-airport",
+          "code": "HEL"
+        }
+      ],
+      "card": "Tap your bank card or phone on trains, trams, metro and buses."
+    },
+    "munich": {
+      "hubs": [
+        {
+          "name": "Munich Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Marienplatz or main station",
+              "min": [35, 45],
+              "cost": [15.1, 15.1],
+              "line": "S1 or S8",
+              "easy": true,
+              "note": "Day ticket €17.50"
+            },
+            {
+              "by": "bus",
+              "to": "Main station",
+              "min": [45, 45],
+              "cost": [13, 13],
+              "line": "Lufthansa Express Bus"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [40, 50],
+              "cost": [80, 90]
+            }
+          ],
+          "url": "https://www.munich-airport.com/",
+          "code": "MUC"
+        }
+      ]
+    },
+    "frankfurt": {
+      "hubs": [
+        {
+          "name": "Frankfurt Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Main station",
+              "min": [15, 15],
+              "cost": [6.9, 6.9],
+              "line": "S8 or S9",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [40, 55]
+            }
+          ],
+          "url": "https://www.frankfurt-airport.com/",
+          "code": "FRA"
+        }
+      ]
+    },
+    "zurich": {
+      "hubs": [
+        {
+          "name": "Zurich Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Main station",
+              "min": [10, 15],
+              "cost": [7.2, 7.2],
+              "easy": true,
+              "note": "Trains every few minutes"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [15, 25],
+              "cost": [50, 70]
+            }
+          ],
+          "url": "https://www.flughafen-zuerich.ch/en",
+          "code": "ZRH"
+        }
+      ]
+    },
+    "brussels": {
+      "hubs": [
+        {
+          "name": "Brussels Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Central Station",
+              "min": [18, 20],
+              "cost": [10.5, 12],
+              "easy": true,
+              "note": "Includes the €6.90 airport fee"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [45, 55]
+            }
+          ],
+          "url": "https://www.brusselsairport.be/en",
+          "code": "BRU"
+        }
+      ]
+    },
+    "doha": {
+      "hubs": [
+        {
+          "name": "Hamad Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Msheireb, city centre",
+              "min": [20, 25],
+              "cost": [2, 2],
+              "line": "Red Line",
+              "easy": true,
+              "note": "Buy a travel card first (QR 10)"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [40, 70],
+              "line": "Karwa"
+            }
+          ],
+          "url": "https://dohahamadairport.com/",
+          "code": "DOH"
+        }
+      ]
     }
   }
 }
