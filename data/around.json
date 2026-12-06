@@ -1883,6 +1883,883 @@
       "taxi": [300, 500],
       "tip": "Island taxis are dear and rarely use meters; apps show the price first.",
       "url": "https://en.wikivoyage.org/wiki/Ko_Samui#Get_around"
+    },
+    "porto": {
+      "pay": [
+        ["ic", "Andante card"],
+        ["app", "Anda app"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [1.4, 2],
+      "taxi": [8, 14],
+      "last": "Metro ~01:00",
+      "tip": "Hills are steep: ride up, walk down to the river.",
+      "url": "https://en.wikivoyage.org/wiki/Porto#Get_around"
+    },
+    "chania": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["cash", "Cash on KTEL buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 20],
+      "tip": "The old harbour is all walking. Buses to the beaches leave from the KTEL station.",
+      "url": "https://en.wikivoyage.org/wiki/Chania#Get_around"
+    },
+    "fez": {
+      "pay": [["cash", "Cash dirhams for red petit taxis"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["InDrive", "taxi"]
+      ],
+      "taxi": [15, 30],
+      "tip": "Inside the medina you walk. Ask taxis for the meter (compteur) or agree first.",
+      "url": "https://en.wikivoyage.org/wiki/Fes#Get_around"
+    },
+    "nairobi": {
+      "pay": [
+        ["app", "Card in Uber or Bolt"],
+        ["app", "M-Pesa or cash for matatus"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"],
+        ["Little", "taxi"]
+      ],
+      "taxi": [400, 800],
+      "tip": "Book rides in an app; don't walk far after dark. Traffic is heavy at rush hour.",
+      "url": "https://en.wikivoyage.org/wiki/Nairobi#Get_around"
+    },
+    "arusha": {
+      "pay": [["cash", "Cash shillings for taxis"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [10000, 20000],
+      "tip": "Safari companies usually collect you from your stay. Agree taxi fares first.",
+      "url": "https://en.wikivoyage.org/wiki/Arusha#Get_around"
+    },
+    "arequipa": {
+      "pay": [["cash", "Small notes for taxis"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "taxi": [5, 10],
+      "tip": "The old centre is walkable. Take app taxis at night.",
+      "url": "https://en.wikivoyage.org/wiki/Arequipa#Get_around"
+    },
+    "zanzibar": {
+      "pay": [["cash", "Cash for taxis and dala-dalas"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10000, 25000],
+      "tip": "Stone Town is a maze for walking. Agree taxi fares to the beaches before you set off.",
+      "url": "https://en.wikivoyage.org/wiki/Zanzibar#Get_around"
+    },
+    "amalfi": {
+      "pay": [
+        ["cash", "Bus tickets at tobacconists"],
+        ["pass", "Ferries between towns"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Ferries skip the narrow coast road and its queues. Summer buses fill fast; start early.",
+      "url": "https://en.wikivoyage.org/wiki/Amalfi_Coast#Get_around"
+    },
+    "petra": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The site is long and uphill on the way back: start early, wear good shoes and carry water.",
+      "url": "https://en.wikivoyage.org/wiki/Petra#Get_around"
+    },
+    "luang-prabang": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["cash", "Cash kip for tuk-tuks"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["LOCA", "taxi"]
+      ],
+      "taxi": [30000, 60000],
+      "tip": "The old town is small: walk or rent a bike. Agree tuk-tuk fares first.",
+      "url": "https://en.wikivoyage.org/wiki/Luang_Prabang#Get_around"
+    },
+    "queenstown": {
+      "pay": [
+        ["ic", "Bee Card for buses"],
+        ["cash", "Cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [2, 4],
+      "taxi": [20, 35],
+      "tip": "Town is walkable. Buses run to Arrowtown and Frankton; the Bee Card halves the fare.",
+      "url": "https://en.wikivoyage.org/wiki/Queenstown_%28New_Zealand%29#Get_around"
+    },
+    "banff": {
+      "pay": [
+        ["app", "Roam Transit app"],
+        ["cash", "Card or cash on board"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "No private cars to Moraine Lake: book the Parks Canada shuttle ahead.",
+      "url": "https://en.wikivoyage.org/wiki/Banff#Get_around"
+    },
+    "victoria-falls": {
+      "pay": [["cash", "US dollars cash for taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [5, 10],
+      "tip": "Town to the falls is an easy 20-minute walk. Watch for elephants and baboons on the road.",
+      "url": "https://en.wikivoyage.org/wiki/Victoria_Falls_%28Zimbabwe%29#Get_around"
+    },
+    "galapagos": {
+      "pay": [["cash", "Cash for taxis and water taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [1.5, 3],
+      "tip": "White pickup taxis cross town for a couple of dollars; water taxis across the bay are about $1.",
+      "url": "https://en.wikivoyage.org/wiki/Gal%C3%A1pagos_Islands#Get_around"
+    },
+    "chiang-rai": {
+      "pay": [
+        ["app", "Card in Grab"],
+        ["cash", "Cash for tuk-tuks"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "taxi": [100, 200],
+      "tip": "The White Temple is 20 minutes out: take Grab or the local bus from the old bus station.",
+      "url": "https://en.wikivoyage.org/wiki/Chiang_Rai#Get_around"
+    },
+    "ayutthaya": {
+      "pay": [
+        ["cash", "Cash for bikes and tuk-tuks"],
+        ["app", "Card in Grab"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "taxi": [100, 200],
+      "tip": "Rent a bike for the ruins, or hire a tuk-tuk by the hour.",
+      "url": "https://en.wikivoyage.org/wiki/Ayutthaya#Get_around"
+    },
+    "koh-phi-phi": {
+      "pay": [["cash", "Cash for longtail boats"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "No cars or roads: walk the village and take longtail boats to the beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Ko_Phi_Phi#Get_around"
+    },
+    "bordeaux": {
+      "pay": [
+        ["app", "TBM app tickets"],
+        ["cash", "Tram machines take cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [1.9, 2],
+      "taxi": [12, 20],
+      "last": "Trams ~00:30",
+      "tip": "Trams reach everything in the centre; the riverside is flat and walkable.",
+      "url": "https://en.wikivoyage.org/wiki/Bordeaux#Get_around"
+    },
+    "strasbourg": {
+      "pay": [
+        ["app", "CTS app tickets"],
+        ["cash", "Tram machines take cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [2, 2.2],
+      "taxi": [12, 20],
+      "last": "Trams ~00:30",
+      "tip": "The old town island is mostly car-free; bikes are everywhere.",
+      "url": "https://en.wikivoyage.org/wiki/Strasbourg#Get_around"
+    },
+    "avignon": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 18],
+      "tip": "Everything inside the walls is a short walk. TGV trains stop out of town; a shuttle train runs in.",
+      "url": "https://en.wikivoyage.org/wiki/Avignon#Get_around"
+    },
+    "san-sebastian": {
+      "pay": [
+        ["cash", "Cash or card on Dbus"],
+        ["cash", "Mostly walking"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "ride": [1.85, 1.85],
+      "taxi": [8, 15],
+      "tip": "The old town, beach and Monte Igueldo are along one flat walk by the bay.",
+      "url": "https://en.wikivoyage.org/wiki/San_Sebasti%C3%A1n#Get_around"
+    },
+    "palma": {
+      "pay": [["tap", "Bank card tap on EMT buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Cabify", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [2, 2],
+      "taxi": [10, 18],
+      "tip": "The old town is for walking. Bus 1 runs from the airport along the seafront.",
+      "url": "https://en.wikivoyage.org/wiki/Palma_de_Mallorca#Get_around"
+    },
+    "tulum": {
+      "pay": [["cash", "Cash pesos for colectivos and taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [150, 300],
+      "tip": "Rent a bike for town to beach. Taxis are pricey: agree the fare first.",
+      "url": "https://en.wikivoyage.org/wiki/Tulum#Get_around"
+    },
+    "merida": {
+      "pay": [
+        ["app", "Card in Uber or DiDi"],
+        ["cash", "Mostly walking"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "taxi": [60, 120],
+      "tip": "The centre's grid is easy to walk; it's hottest from noon to 4 pm.",
+      "url": "https://en.wikivoyage.org/wiki/M%C3%A9rida_%28Mexico%29#Get_around"
+    },
+    "oaxaca": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["cash", "Cash for taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["DiDi", "taxi"]
+      ],
+      "taxi": [60, 100],
+      "tip": "The centre is compact and walkable. Colectivos go out to Monte Albán and the villages.",
+      "url": "https://en.wikivoyage.org/wiki/Oaxaca_%28city%29#Get_around"
+    },
+    "san-miguel-de-allende": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["cash", "Cash for taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [60, 100],
+      "tip": "Cobbles and hills: wear good shoes. Taxis are cheap for the climb home.",
+      "url": "https://en.wikivoyage.org/wiki/San_Miguel_de_Allende#Get_around"
+    },
+    "goa": {
+      "pay": [
+        ["app", "GoaMiles app taxis"],
+        ["cash", "Cash for local taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["GoaMiles", "taxi"]
+      ],
+      "taxi": [500, 900],
+      "tip": "Beaches are far apart. Use GoaMiles, the state taxi app, or hire a driver for the day.",
+      "url": "https://en.wikivoyage.org/wiki/Goa#Get_around"
+    },
+    "varanasi": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["app", "Card in Uber or Ola"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"]
+      ],
+      "taxi": [150, 300],
+      "tip": "The ghats are a walk or a boat ride. Cars can't reach the old lanes; e-rickshaws stop at the edge.",
+      "url": "https://en.wikivoyage.org/wiki/Varanasi#Get_around"
+    },
+    "denver": {
+      "pay": [
+        ["app", "MyRide app tickets"],
+        ["ic", "MyRide card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2.75, 2.75],
+      "taxi": [15, 25],
+      "tip": "The A Line train runs between the airport and Union Station.",
+      "url": "https://en.wikivoyage.org/wiki/Denver#Get_around"
+    },
+    "austin": {
+      "pay": [["app", "CapMetro app tickets"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"],
+        ["Waymo (in Uber)", "taxi"]
+      ],
+      "ride": [1.25, 1.25],
+      "taxi": [15, 25],
+      "tip": "Downtown and South Congress are walkable; most else needs a ride.",
+      "url": "https://en.wikivoyage.org/wiki/Austin#Get_around"
+    },
+    "portland": {
+      "pay": [
+        ["tap", "Bank card or phone tap (Hop)"],
+        ["ic", "Hop card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2.8, 2.8],
+      "taxi": [15, 25],
+      "last": "MAX ~00:30",
+      "tip": "MAX light rail runs from the airport to downtown.",
+      "url": "https://en.wikivoyage.org/wiki/Portland_%28Oregon%29#Get_around"
+    },
+    "philadelphia": {
+      "pay": [
+        ["tap", "Bank card tap on SEPTA"],
+        ["ic", "SEPTA Key card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2.5, 2.9],
+      "taxi": [15, 25],
+      "tip": "Old City, the Liberty Bell and the museums are a walk or a short bus ride apart.",
+      "url": "https://en.wikivoyage.org/wiki/Philadelphia#Get_around"
+    },
+    "glasgow": {
+      "pay": [["tap", "Bank card or phone tap everywhere"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Glasgow Taxis", "taxi"]
+      ],
+      "ride": [1.75, 3],
+      "taxi": [10, 18],
+      "last": "Subway ~23:30; Sun ~18:00",
+      "tip": "The Subway is a simple loop. On Sundays it closes early.",
+      "url": "https://en.wikivoyage.org/wiki/Glasgow#Get_around"
+    },
+    "perth": {
+      "pay": [
+        ["ic", "SmartRider card"],
+        ["cash", "Card or cash for paper tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [2.8, 3.5],
+      "taxi": [20, 35],
+      "tip": "Free CAT buses loop the city centre. One flat fare goes anywhere.",
+      "url": "https://en.wikivoyage.org/wiki/Perth#Get_around"
+    },
+    "adelaide": {
+      "pay": [["ic", "metroCARD"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "taxi": [20, 30],
+      "tip": "Free city loop buses and the tram through the centre to Glenelg beach.",
+      "url": "https://en.wikivoyage.org/wiki/Adelaide#Get_around"
+    },
+    "wellington": {
+      "pay": [
+        ["ic", "Snapper card"],
+        ["cash", "Cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [20, 30],
+      "tip": "The centre is compact and windy. The cable car to the Botanic Garden is the classic ride.",
+      "url": "https://en.wikivoyage.org/wiki/Wellington#Get_around"
+    },
+    "warsaw": {
+      "pay": [
+        ["tap", "Bank card tap at machines on board"],
+        ["app", "Jakdojade app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [4.4, 6.8],
+      "taxi": [25, 45],
+      "last": "Metro ~00:00; Fri, Sat ~02:30",
+      "tip": "Buy and stamp a ticket before you ride; inspectors are common.",
+      "url": "https://en.wikivoyage.org/wiki/Warsaw#Get_around"
+    },
+    "riga": {
+      "pay": [
+        ["app", "Mobilly app tickets"],
+        ["ic", "e-talons card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [5, 10],
+      "tip": "The old town is car-free and small. Bolt is cheap and easy.",
+      "url": "https://en.wikivoyage.org/wiki/Riga#Get_around"
+    },
+    "tallinn": {
+      "pay": [
+        ["tap", "Bank card tap on board"],
+        ["app", "Pilet.ee tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2, 2],
+      "taxi": [6, 12],
+      "tip": "The old town is on foot. Bolt started here and is the easy ride.",
+      "url": "https://en.wikivoyage.org/wiki/Tallinn#Get_around"
+    },
+    "vilnius": {
+      "pay": [
+        ["app", "Judu app tickets"],
+        ["ic", "Vilniečio card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [5, 10],
+      "tip": "The old town is walkable; buses and trolleybuses cover the rest.",
+      "url": "https://en.wikivoyage.org/wiki/Vilnius#Get_around"
+    },
+    "manchester": {
+      "pay": [["tap", "Bank card or phone tap everywhere"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2, 3],
+      "taxi": [10, 18],
+      "last": "Trams ~00:30",
+      "tip": "Bee Network buses are a flat £2. Trams go from the airport to the city centre.",
+      "url": "https://en.wikivoyage.org/wiki/Manchester#Get_around"
+    },
+    "ottawa": {
+      "pay": [
+        ["tap", "Bank card tap on OC Transpo"],
+        ["ic", "PRESTO card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [3.8, 3.8],
+      "taxi": [15, 25],
+      "tip": "Parliament, the ByWard Market and the canal are a short walk apart.",
+      "url": "https://en.wikivoyage.org/wiki/Ottawa#Get_around"
+    },
+    "quebec-city": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["app", "RTC Nomade app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [12, 20],
+      "tip": "The old city is steep: the funicular links the upper and lower town.",
+      "url": "https://en.wikivoyage.org/wiki/Quebec_City#Get_around"
+    },
+    "hamburg": {
+      "pay": [
+        ["app", "HVV app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.9, 4.5],
+      "taxi": [15, 25],
+      "last": "U-Bahn all night Fri, Sat",
+      "tip": "Harbour ferry 62 is a normal transit ride and a cheap harbour tour.",
+      "url": "https://en.wikivoyage.org/wiki/Hamburg#Get_around"
+    },
+    "cologne": {
+      "pay": [
+        ["app", "KVB app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.5, 4],
+      "taxi": [12, 20],
+      "tip": "The cathedral, old town and Rhine walk are all close together.",
+      "url": "https://en.wikivoyage.org/wiki/Cologne#Get_around"
+    },
+    "bergen": {
+      "pay": [["app", "Skyss app tickets"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [44, 50],
+      "taxi": [200, 350],
+      "tip": "The centre is small and often rainy. The Fløibanen funicular needs its own ticket.",
+      "url": "https://en.wikivoyage.org/wiki/Bergen#Get_around"
+    },
+    "salzburg": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["pass", "Salzburg Card covers buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [12, 20],
+      "tip": "The old town is car-free and small. The Salzburg Card covers buses and most sights.",
+      "url": "https://en.wikivoyage.org/wiki/Salzburg#Get_around"
+    },
+    "innsbruck": {
+      "pay": [
+        ["app", "IVB app tickets"],
+        ["pass", "Innsbruck Card covers buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [12, 20],
+      "tip": "The Nordkette cable car starts a short walk from the old town.",
+      "url": "https://en.wikivoyage.org/wiki/Innsbruck#Get_around"
+    },
+    "zagreb": {
+      "pay": [
+        ["app", "ZET app tickets"],
+        ["cash", "Tickets at kiosks"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [6, 12],
+      "tip": "Trams cover the city; the funicular climbs to the Upper Town in a minute.",
+      "url": "https://en.wikivoyage.org/wiki/Zagreb#Get_around"
+    },
+    "ljubljana": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["ic", "Urbana card (no cash on buses)"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [8, 15],
+      "tip": "The centre is car-free. Buses take only the Urbana card, sold at kiosks.",
+      "url": "https://en.wikivoyage.org/wiki/Ljubljana#Get_around"
+    },
+    "bratislava": {
+      "pay": [
+        ["app", "IDS BK app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [6, 12],
+      "tip": "The old town is small and walkable; the castle is a short climb.",
+      "url": "https://en.wikivoyage.org/wiki/Bratislava#Get_around"
+    },
+    "bucharest": {
+      "pay": [
+        ["tap", "Bank card tap on buses, trams"],
+        ["app", "24pay app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [15, 30],
+      "tip": "Traffic is heavy: the metro is often quickest. Book taxis in an app.",
+      "url": "https://en.wikivoyage.org/wiki/Bucharest#Get_around"
+    },
+    "sofia": {
+      "pay": [["tap", "Bank card tap on the metro"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["TaxiMe", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [0.8, 0.8],
+      "taxi": [4, 8],
+      "tip": "Use yellow taxis from big companies or an app; avoid street touts at stations.",
+      "url": "https://en.wikivoyage.org/wiki/Sofia#Get_around"
+    },
+    "tbilisi": {
+      "pay": [
+        ["tap", "Bank card tap: metro, buses"],
+        ["ic", "Metromoney card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Yandex Go", "taxi"]
+      ],
+      "ride": [1, 1],
+      "taxi": [5, 10],
+      "tip": "Bolt is cheap and saves haggling. The old town is steep and cobbled.",
+      "url": "https://en.wikivoyage.org/wiki/Tbilisi#Get_around"
+    },
+    "valletta": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["ic", "Tallinja card for buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["eCabs", "taxi"]
+      ],
+      "taxi": [10, 20],
+      "tip": "Valletta is car-light and small. Ferries cross to Sliema and the Three Cities.",
+      "url": "https://en.wikivoyage.org/wiki/Valletta#Get_around"
+    },
+    "gdansk": {
+      "pay": [["tap", "Bank card tap at machines on board"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [20, 35],
+      "tip": "SKM trains run to Sopot and Gdynia every few minutes.",
+      "url": "https://en.wikivoyage.org/wiki/Gda%C5%84sk#Get_around"
+    },
+    "halifax": {
+      "pay": [
+        ["app", "HFXGO app tickets"],
+        ["cash", "Exact cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [12, 20],
+      "tip": "The harbour ferry to Dartmouth is a normal bus fare and a lovely ride.",
+      "url": "https://en.wikivoyage.org/wiki/Halifax#Get_around"
+    },
+    "victoria": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["app", "Umo app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [12, 20],
+      "tip": "Downtown and the harbour are walkable. Harbour ferries hop around the inner harbour.",
+      "url": "https://en.wikivoyage.org/wiki/Victoria_%28British_Columbia%29#Get_around"
+    },
+    "cairns": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["cash", "Card or cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [15, 25],
+      "tip": "Reef boats leave from the marina, a walk from the Esplanade.",
+      "url": "https://en.wikivoyage.org/wiki/Cairns#Get_around"
+    },
+    "penang": {
+      "pay": [
+        ["app", "Card in Grab"],
+        ["cash", "Cash on Rapid Penang buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "taxi": [10, 20],
+      "tip": "The free CAT bus loops George Town. Grab is cheap for the rest.",
+      "url": "https://en.wikivoyage.org/wiki/Penang#Get_around"
+    },
+    "belfast": {
+      "pay": [["tap", "Bank card or phone tap everywhere"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["FonaCab", "taxi"]
+      ],
+      "taxi": [8, 15],
+      "tip": "The centre is walkable; Glider buses run to Titanic Belfast and East and West Belfast.",
+      "url": "https://en.wikivoyage.org/wiki/Belfast#Get_around"
+    },
+    "liverpool": {
+      "pay": [["tap", "Bank card or phone tap everywhere"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [2, 3],
+      "taxi": [8, 15],
+      "tip": "The waterfront, centre and cathedrals are walkable. Merseyrail runs under the city.",
+      "url": "https://en.wikivoyage.org/wiki/Liverpool#Get_around"
+    },
+    "muscat": {
+      "pay": [
+        ["app", "Card in OTaxi"],
+        ["cash", "Cash on Mwasalat buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["OTaxi", "taxi"]
+      ],
+      "taxi": [3, 6],
+      "tip": "Sights are spread along the coast; taxis or a rental car are the easy way.",
+      "url": "https://en.wikivoyage.org/wiki/Muscat#Get_around"
+    },
+    "baku": {
+      "pay": [["ic", "BakuCard: metro and buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The old city and boulevard are walkable. App taxis avoid haggling.",
+      "url": "https://en.wikivoyage.org/wiki/Baku#Get_around"
+    },
+    "amman": {
+      "pay": [
+        ["app", "Card in Careem or Uber"],
+        ["cash", "Cash for yellow taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Careem", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [2, 4],
+      "tip": "The city is hilly and spread out; taxis are cheap. Ask yellow taxis to use the meter.",
+      "url": "https://en.wikivoyage.org/wiki/Amman#Get_around"
+    },
+    "christchurch": {
+      "pay": [
+        ["ic", "Metrocard"],
+        ["cash", "Cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [15, 25],
+      "tip": "The centre is flat and walkable; the heritage tram loops the main sights.",
+      "url": "https://en.wikivoyage.org/wiki/Christchurch#Get_around"
+    },
+    "hobart": {
+      "pay": [
+        ["ic", "Greencard"],
+        ["cash", "Cash on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "taxi": [15, 25],
+      "tip": "The waterfront and Salamanca are on foot. The ferry is the nice way to MONA.",
+      "url": "https://en.wikivoyage.org/wiki/Hobart#Get_around"
+    },
+    "yerevan": {
+      "pay": [["ic", "Metro and bus card"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Yandex Go", "taxi"],
+        ["GG", "taxi"]
+      ],
+      "tip": "The centre is walkable. App taxis are cheap and save haggling.",
+      "url": "https://en.wikivoyage.org/wiki/Yerevan#Get_around"
+    },
+    "bruges": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 18],
+      "tip": "The whole centre is a walk or a canal boat ride. Bikes are easy to hire by the station.",
+      "url": "https://en.wikivoyage.org/wiki/Bruges#Get_around"
+    },
+    "york": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [8, 15],
+      "tip": "Walk the city walls for an easy way around the centre.",
+      "url": "https://en.wikivoyage.org/wiki/York#Get_around"
+    },
+    "bath": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [8, 15],
+      "tip": "The centre is compact but hilly towards the Royal Crescent.",
+      "url": "https://en.wikivoyage.org/wiki/Bath#Get_around"
+    },
+    "oxford": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [8, 15],
+      "tip": "Walk or cycle between the colleges; cars are kept out of the centre.",
+      "url": "https://en.wikivoyage.org/wiki/Oxford#Get_around"
+    },
+    "cambridge": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [8, 15],
+      "tip": "Walk or hire a bike; punting the Backs is the best ride in town.",
+      "url": "https://en.wikivoyage.org/wiki/Cambridge#Get_around"
     }
   }
 }
