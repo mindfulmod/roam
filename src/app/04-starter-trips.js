@@ -118,7 +118,7 @@ function guideOrCards(c) {
     cards = [
       !guide && ['train', 'From the airport / station', c.arrival],
       !guide && ['route', 'Getting around', c.gettingAround],
-      !guide && ['pin', 'Where to base yourself', c.baseArea],
+      !guide && !c.stayAreas && ['pin', 'Where to base yourself', c.baseArea],
       !guide &&
         c.cashTip && [
           'wallet',
@@ -152,7 +152,7 @@ const SRC_FIRST = 6;
 const sourceRow = (s) =>
   `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(new URL(s.url).hostname)}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`;
 function cityTabLegacy(c, tab) {
-  if (tab === 'arrival') return guideOrCards(c);
+  if (tab === 'arrival') return cityStayAreas(c) + guideOrCards(c);
   if (tab === 'sources')
     return `<div class="reviewstrip">${icon('star')}<p>Sights: most read on Wikipedia. Food and shopping: our editors’ picks.<br>${external(c.reviewSource, 'What visitors say on Tripadvisor ↗')}</p></div><div class="source-list">${c.sources.slice(0, SRC_FIRST).map(sourceRow).join('')}</div>${c.sources.length > SRC_FIRST ? `<details class="soft-fold src-more"><summary>All ${c.sources.length} sources</summary><div class="source-list">${c.sources.slice(SRC_FIRST).map(sourceRow).join('')}</div></details>` : ''}<p class="filter-note">${icon('calendar')} Checked ${CHECKED}. Recheck hours and tickets before you go.</p><details class="about-sec credits-fold"><summary><h3 id="photo-credits">Photo credits</h3></summary><p class="muted">Title, author and licence for every photo here. Shown resized with a small colour boost; originals unchanged.</p><div class="source-list" id="photo-credits-list">${[
       c.id,

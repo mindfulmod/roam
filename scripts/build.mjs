@@ -35,6 +35,11 @@ for (const c of cities) {
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
 }
+// Where to stay (data/stay.json, src/wherestay.js): a few areas per city, with the date checked.
+const stayAreas = await readJson('data/stay.json');
+for (const c of cities)
+  if (stayAreas.cities[c.id])
+    c.stayAreas = { ...stayAreas.cities[c.id], checked: stayAreas.checked };
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -100,6 +105,7 @@ const CITY_DETAIL = [
   'countryGuide',
   'say',
   'money',
+  'stayAreas',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -257,6 +263,8 @@ const css =
   '\n' +
   (await read('src/ready.css')) +
   (await read('src/money.css')) +
+  '\n' +
+  (await read('src/wherestay.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.

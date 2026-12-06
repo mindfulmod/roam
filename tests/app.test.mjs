@@ -1840,8 +1840,11 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await page.waitForSelector('#city-guide #qg-english');
   assert.equal(await page.locator('#qg-transit').count(), 1);
   // The older practical notes sit inside the guide, each topic once, not as separate cards.
-  for (const id of ['arrival', 'base', 'food', 'buy'])
+  for (const id of ['arrival', 'food', 'buy'])
     assert.equal(await page.locator('#city-guide #qg-' + id).count(), 1, id);
+  // Where to stay has its own card (src/wherestay.js) in place of the guide's one-line row.
+  assert.equal(await page.locator('#city-guide #qg-base').count(), 0);
+  assert.equal(await page.locator('#city-stay').count(), 1);
   const cards = await page.$$eval('.infogrid .infocard h3', (hs) => hs.map((h) => h.textContent));
   for (const t of ['Getting around', 'Cash to carry', 'What to eat', 'From the airport'])
     assert.ok(!cards.some((c) => c.includes(t)), t + ' is not repeated as a card');
