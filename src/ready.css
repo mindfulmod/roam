@@ -512,3 +512,14 @@ div.rd-row {
     animation: none;
   }
 }
+/* "Now" stays beside the title on narrow phones; a long title wraps under itself instead. */
+.rd-row .qg-top {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.rd-row .qg-top h4 {
+  min-width: 0;
+}
+.rd-soon {
+  flex-shrink: 0;
+}
