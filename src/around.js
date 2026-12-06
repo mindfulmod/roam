@@ -63,12 +63,22 @@ function mvStopsHtml(c, items, stopHtml) {
   return out;
 }
 
+// "00:30" -> "12:30 am", "00:00" -> "midnight": the same clock as the rest of the app.
+const mvClock = (t) =>
+  t.replace(/\b([01]\d|2[0-3]):([0-5]\d)\b/g, (_, h, m) =>
+    h === '00' && m === '00'
+      ? 'midnight'
+      : `${Number(h) % 12 || 12}${m === '00' ? '' : ':' + m} ${h < 12 ? 'am' : 'pm'}`,
+  );
+const mvLast = (t) =>
+  /^About /.test(t) ? `Last ride about ${mvClock(t.slice(6))}` : `Last ride: ${mvClock(t)}`;
+
 // The line under Today's stops: how to pay and when the last ride goes, a tap to the full card.
 function mvTodayHtml(c) {
   const a = c.around;
   if (!a) return '';
   const pay = a.pay.find(([k]) => k !== 'no');
-  return `<button type="button" class="mv-today" data-action="qg-jump" data-id="${c.id}" data-key="around" aria-label="Getting around ${esc(c.name)}">${pay ? `<span>${icon(MV_PAY_ICON[pay[0]] || 'card')}${esc(pay[1])}</span>` : ''}${a.last ? `<span>${icon('moon')}${esc(a.last)}</span>` : ''}${icon('arrow')}</button>`;
+  return `<button type="button" class="mv-today" data-action="qg-jump" data-id="${c.id}" data-key="around" aria-label="Getting around ${esc(c.name)}">${pay ? `<span>${icon(MV_PAY_ICON[pay[0]] || 'card')}${esc(pay[1])}</span>` : ''}${a.last ? `<span>${icon('moon')}${esc(mvLast(a.last))}</span>` : ''}${icon('arrow')}</button>`;
 }
 
 function mvCost(r, cur) {
@@ -95,7 +105,7 @@ function aroundHtml(c) {
     a.taxi && mvTile('taxi', '15 min taxi', a.taxi, cur),
     a.pass && mvTile('calendar', a.pass[0], [a.pass[1], a.pass[1]], cur),
     a.last &&
-      `<li class="mv-tile mv-last">${icon('moon')}<small>Last ride</small><b>${esc(a.last)}</b></li>`,
+      `<li class="mv-tile mv-last">${icon('moon')}<small>Last ride</small><b>${esc(mvClock(a.last))}</b></li>`,
   ].filter(Boolean);
   const roles = [
     ['map', 'map', 'Find the way'],

@@ -252,6 +252,36 @@ const scenes = {
     },
     clock: '2027-01-13T10:00:00',
   }),
+  // Body clock (#262): a Toronto phone going to Tokyo, before the trip and its first days there.
+  body: plain('#/trip', {
+    state: TRIP,
+    tz: 'America/Toronto',
+    clock: '2027-06-25T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-body"] summary'],
+  }),
+  bodyland: plain('#/trip', {
+    state: TRIP,
+    tz: 'America/Toronto',
+    clock: '2027-06-25T10:00:00',
+    js: `localStorage.setItem('tr-land:2027-07-10:tokyo', '15:30')`,
+    click: ['.rd-ready summary', '[data-keep="rd-body"] summary'],
+  }),
+  bodyday1: plain('#/trip', {
+    state: TRIP,
+    tz: 'Asia/Tokyo',
+    clock: '2027-07-10T10:00:00',
+    js: `localStorage.setItem('tr-home-tz', 'America/Toronto')`,
+  }),
+  bodyday2: plain('#/trip', {
+    state: TRIP,
+    tz: 'Asia/Tokyo',
+    clock: '2027-07-11T10:00:00',
+    js: `localStorage.setItem('tr-home-tz', 'America/Toronto')`,
+  }),
+  // Getting around (#259, #260).
+  bangkokin: plain('#/city/bangkok?tab=arrival'),
+  marrakechin: plain('#/city/marrakech?tab=arrival'),
+  parisin: plain('#/city/paris?tab=arrival'),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
@@ -278,8 +308,8 @@ for (const sz of sizeArg)
         await page.reload();
       }
       await page.waitForTimeout(1400);
-      if (opts.click) {
-        await page.evaluate((s) => document.querySelector(s)?.click(), opts.click);
+      for (const sel of [].concat(opts.click || [])) {
+        await page.evaluate((s) => document.querySelector(s)?.click(), sel);
         await page.waitForTimeout(800);
       }
       const m = await page.evaluate(() => {
