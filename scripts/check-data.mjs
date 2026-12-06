@@ -290,6 +290,26 @@ for (const id of meta.cityOrder) {
       if (!s.title || !/^https:\/\//.test(s.url)) err(`money ${k}: bad source`);
   }
 }
+// Usual weather (data/climate.json, scripts/fetch-climate.mjs, src/pack.js): twelve sane months.
+{
+  const cl = await readJson('data/climate.json'),
+    twelve = (x, lo, hi) =>
+      Array.isArray(x) &&
+      x.length === 12 &&
+      x.every((v) => Number.isInteger(v) && v >= lo && v <= hi);
+  if (!/^https:\/\//.test(cl.url || '') || !cl.source) err('climate: needs source and url');
+  for (const id of meta.cityOrder) if (!cl.cities[id]) warn(`climate: no usual weather for ${id}`);
+  for (const [id, w] of Object.entries(cl.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`climate: "${id}" is no city of ours`);
+    if (!twelve(w.hi, -40, 50) || !twelve(w.lo, -50, 40))
+      err(`climate ${id}: hi/lo need 12 whole °C`);
+    else if (w.hi.some((h, i) => h < w.lo[i])) err(`climate ${id}: a high below its low`);
+    if (!twelve(w.wet, 0, 31)) err(`climate ${id}: wet needs 12 day counts`);
+    if (!twelve(w.mm, 0, 3000)) err(`climate ${id}: mm needs 12 rain totals`);
+    if (w.rh && !w.rh.every((v) => v === null || (Number.isInteger(v) && v >= 0 && v <= 100)))
+      err(`climate ${id}: rh is a percentage`);
+  }
+}
 // Getting in (data/arrival.json, src/arrive.js): airports and stations, ways in, rough costs.
 {
   const ar = await readJson('data/arrival.json'),

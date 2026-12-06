@@ -307,3 +307,25 @@
     transform: none;
   }
 }
+/* More city ideas, folded so the list stays short. */
+.pk-more summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.pk-more summary::-webkit-details-marker {
+  display: none;
+}
+.pk-more summary .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+.pk-more[open] summary .icon {
+  transform: rotate(180deg);
+}

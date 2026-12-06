@@ -112,7 +112,9 @@ async function main() {
   } catch {
     data = { source: '', period: '', cities: {} };
   }
-  const ids = (only.length ? only : meta.cityOrder).filter((id) => all || only.length || !data.cities[id]);
+  const ids = (only.length ? only : meta.cityOrder).filter(
+    (id) => all || only.length || !data.cities[id],
+  );
   const cities = [];
   for (const id of ids) {
     const c = await readJson(`data/cities/${id}.json`);
@@ -163,7 +165,9 @@ async function main() {
   );
   for (const id of ['tokyo', 'cusco', 'reykjavik', 'singapore'])
     if (sorted[id]) console.log(id, JSON.stringify(sorted[id]));
-  console.log(`Wrote ${Object.keys(sorted).length} cities; ${failed.length} failed: ${failed.join(' ')}`);
+  console.log(
+    `Wrote ${Object.keys(sorted).length} cities; ${failed.length} failed: ${failed.join(' ')}`,
+  );
   if (failed.length > cities.length / 10) process.exit(1);
 }
 

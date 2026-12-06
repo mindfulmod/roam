@@ -185,7 +185,7 @@ function rdItems() {
     'bag',
     'Pack',
     pkShort(),
-    `${pkCount().l.dated ? `<ul class="pk-tiles mini">${pkList().stops.map(pkTile).join('')}</ul>` : ''}<button class="btn light small" data-action="pk-open">${icon('bag')} Open the list</button>`,
+    `${S.startDate && pkCount().l.dated ? `<ul class="pk-tiles mini">${pkList().stops.map(pkTile).join('')}</ul>` : ''}<button class="btn light small" data-action="pk-open">${icon('bag')} Open the list</button>`,
   );
   add(
     'offline',

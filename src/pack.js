@@ -9,7 +9,20 @@
 // Ticks are kept with the plan (S.checklist, ids start "pk-"). Opens from the Ready to go row.
 // "Today" shows the day's usual weather from the same data.
 
-const PK_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const PK_MONTH = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 const PK_WEEK = 7; // clothes for a week at most; past that, wash
 let pkPickMonth = 0; // month picked in the sheet when the plan has no dates yet
 
@@ -82,20 +95,62 @@ const PK_SAME =
 // What the trip's own places ask for.
 function pkPlaceRows(places) {
   const rows = [],
-    names = (ps) => [...new Set(ps.map((p) => p.name))],
+    names = (ps) => [...new Set(ps.map((p) => p.where))],
     holy = places.filter((p) => (p.experienceTypes || []).includes('Spiritual')),
     trail = places.filter(
       (p) =>
         (p.experienceTypes || []).includes('Adventure') ||
         /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`),
     ),
-    beach = places.filter((p) => /\b(beach|snorkel|lagoon|swim)/i.test(`${p.name} ${p.summary || ''}`));
+    beach = places.filter((p) =>
+      /\b(beach|snorkel|lagoon|swim)/i.test(`${p.name} ${p.summary || ''}`),
+    );
   if (holy.length)
-    rows.push({ id: 'cover', ico: 'shirt', title: 'Clothes that cover shoulders and knees', why: names(holy) });
-  if (trail.length) rows.push({ id: 'trail', ico: 'walk', title: 'Shoes for trails', why: names(trail) });
+    rows.push({
+      id: 'cover',
+      ico: 'shirt',
+      title: 'Clothes that cover shoulders and knees',
+      why: names(holy),
+    });
+  if (trail.length)
+    rows.push({ id: 'trail', ico: 'walk', title: 'Shoes for trails', why: names(trail) });
   if (beach.length) rows.push({ id: 'swim', ico: 'drop', title: 'Swimwear', why: names(beach) });
   return rows;
 }
+
+const PK_NOTES = 4; // city notes shown before the fold
+const PK_MONTHS = [
+  /\bjan(uary)?\b/i,
+  /\bfeb(ruary)?\b/i,
+  /\bmar(ch)?\b/i,
+  /\bapr(il)?\b/i,
+  /\bmay\b/i,
+  /\bjune?\b/i,
+  /\bjuly?\b/i,
+  /\baug(ust)?\b/i,
+  /\bsep(tember)?\b/i,
+  /\boct(ober)?\b/i,
+  /\bnov(ember)?\b/i,
+  /\bdec(ember)?\b/i,
+];
+// A city note that names a season or months only counts when the trip is in them.
+function pkInSeason(t, w) {
+  const named = PK_MONTHS.map((r, i) => (r.test(t) ? i : -1)).filter((i) => i >= 0);
+  if (named.length && !named.some((m) => w.months.includes(m))) return false;
+  if (/\bsummer\b/i.test(t) && w.hi < 25) return false;
+  if (/\bwinter\b/i.test(t) && w.coolHi > 10) return false;
+  return true;
+}
+// The words that matter in a note, to spot the same advice worded twice.
+const pkKey = (t) =>
+  new Set(
+    t
+      .split(':')[0]
+      .toLowerCase()
+      .match(/[a-z]{4,}/g)
+      ?.filter((x) => !/^(with|that|your|from|some|good|easy|they|them|there|this|for)$/.test(x)) ||
+      [],
+  );
 
 const pkSlug = (s) =>
   s
@@ -122,28 +177,52 @@ function pkList() {
   const dated = stops.filter((s) => s.w);
   for (const [id, ico, title, test] of PK_RULES) {
     const where = dated.filter((s) => test(s.w)).map((s) => s.c.name);
-    if (where.length) weather.push({ id, ico, title, why: where.length < dated.length ? where : [] });
+    if (where.length)
+      weather.push({ id, ico, title, why: where.length < dated.length ? where : [] });
   }
   const has = new Set(weather.map((r) => r.id));
   // A rain jacket covers an umbrella in the same cities; a coat covers a jumper.
-  if (has.has('rainjacket') && has.has('umbrella')) weather.splice(weather.findIndex((r) => r.id === 'umbrella'), 1);
-  if (has.has('coat') && has.has('jumper')) weather.splice(weather.findIndex((r) => r.id === 'jumper'), 1);
-  const places = rdDayList().flatMap((d) => d.items || []);
-  const theirs = pkPlaceRows(places);
-  const notes = new Map();
+  if (has.has('rainjacket') && has.has('umbrella'))
+    weather.splice(
+      weather.findIndex((r) => r.id === 'umbrella'),
+      1,
+    );
+  if (has.has('coat') && has.has('jumper'))
+    weather.splice(
+      weather.findIndex((r) => r.id === 'jumper'),
+      1,
+    );
+  const places = rdDayList().flatMap((d) =>
+    (d.items || []).map((p) => ({ ...p, where: d.city.name })),
+  );
+  const theirs = pkPlaceRows(places).map((r) =>
+    r.why.length >= stops.length ? { ...r, why: [] } : r,
+  );
+  const notes = [];
   for (const s of stops)
     for (const raw of s.c.guide?.pack || []) {
       if (dated.length && PK_SAME.test(raw)) continue;
-      // "In summer: sunscreen, ..." only when the trip is hot there; "In winter:" when cold.
-      const season = raw.match(/^in (summer|winter)\s*:\s*/i);
-      if (season && s.w && (season[1].toLowerCase() === 'summer' ? s.w.hi < 25 : s.w.coolHi > 10))
-        continue;
-      const t = season ? raw.slice(season[0].length).replace(/^./, (x) => x.toUpperCase()) : raw;
-      const k = pkSlug(t);
-      if (!notes.has(k)) notes.set(k, { id: 'n-' + k, ico: 'bag', title: t, why: [] });
-      notes.get(k).why.push(s.c.name);
+      if (s.w && !pkInSeason(raw, s.w)) continue;
+      const t = raw
+        .replace(/^in (summer|winter)\s*:\s*/i, '')
+        .replace(/^./, (x) => x.toUpperCase());
+      const k = pkKey(t),
+        same = notes.find(
+          (n) => [...k].every((x) => n.k.has(x)) || [...n.k].every((x) => k.has(x)),
+        );
+      if (same) {
+        if (!same.why.includes(s.c.name)) same.why.push(s.c.name);
+        if (t.length < same.title.length) same.title = t;
+      } else notes.push({ id: 'n-' + pkSlug(t), ico: 'bag', title: t, why: [s.c.name], k });
     }
-  const local = [...notes.values()].map((r) => ({ ...r, why: r.why.length < stops.length ? r.why : [] }));
+  // The shortest few city notes stay in the list; the rest wait in a fold.
+  notes.sort((a, b) => b.why.length - a.why.length || a.title.length - b.title.length);
+  const local = notes.map(({ k, ...r }) => ({
+    ...r,
+    why: r.why.length < stops.length ? r.why : [],
+  }));
+  const mine = [...theirs, ...local],
+    keep = Math.max(theirs.length, PK_NOTES);
   const always = [
     { id: 'shoes', ico: 'walk', title: 'Shoes you have already walked in', why: [] },
     { id: 'charger', ico: 'phone', title: 'Charger and power bank', why: [] },
@@ -157,7 +236,7 @@ function pkList() {
     clothes,
     groups: [
       ['For the weather', weather],
-      ['For your places', [...theirs, ...local]],
+      ['For your places', mine.slice(0, keep), mine.slice(keep)],
       ['Every trip', always],
     ].filter(([, rows]) => rows.length),
   };
@@ -166,14 +245,17 @@ function pkList() {
 const pkTicked = (id) => S.checklist.includes('pk-' + id);
 function pkCount() {
   const l = pkList(),
-    ids = [...l.clothes.map(([id]) => id), ...l.groups.flatMap(([, rows]) => rows.map((r) => r.id))];
+    ids = [
+      ...l.clothes.map(([id]) => id),
+      ...l.groups.flatMap(([, rows]) => rows.map((r) => r.id)),
+    ];
   return { done: ids.filter(pkTicked).length, all: ids.length, l };
 }
 
 // The Ready to go row's short line: "Warm, some rain · 5 of 14 packed".
 function pkShort() {
   const { done, all, l } = pkCount();
-  if (!l.dated) return done ? `${done} of ${all} packed` : 'A list for this trip';
+  if (!l.dated || !S.startDate) return done ? `${done} of ${all} packed` : 'A list for this trip';
   const hi = Math.max(...l.stops.filter((s) => s.w).map((s) => s.w.hi)),
     lo = Math.min(...l.stops.filter((s) => s.w).map((s) => s.w.lo));
   return `${lo}–${hi}° · ${done} of ${all} packed`;
@@ -187,8 +269,11 @@ function pkTile(s) {
   if (!s.w)
     return `<li class="pk-tile none"><span class="pk-city">${esc(s.c.name)}</span>${icon('cloud')}<small>No weather yet</small></li>`;
   const [ico, say] = pkSky(s.w),
-    when = [...s.months].sort((a, b) => a - b).map((m) => PK_MONTH[m - 1]).join('–');
-  return `<li class="pk-tile sky-${ico}"><span class="pk-city">${esc(s.c.name)}</span><span class="pk-sky" role="img" aria-label="${say}">${icon(ico)}</span><span class="pk-temp" aria-label="Highs about ${s.w.hi}°C, lows about ${s.w.lo}°C"><b>${s.w.hi}°</b><small>${s.w.lo}°</small></span><span class="pk-rain" aria-label="Rain on about ${s.w.wet} days a month">${icon('drop')}${s.w.wet}d</span><small class="pk-when">${when}</small></li>`;
+    when = [...s.months]
+      .sort((a, b) => a - b)
+      .map((m) => PK_MONTH[m - 1])
+      .join('–');
+  return `<li class="pk-tile sky-${ico}"><span class="pk-city">${esc(s.c.name)}</span><span class="pk-sky" role="img" aria-label="${say}">${icon(ico)}</span><span class="pk-temp" aria-label="Highs about ${s.w.hi}°C, lows about ${s.w.lo}°C"><b>${s.w.hi}°</b><small>${s.w.lo}°</small></span><span class="pk-rain" aria-label="Rain on about ${s.w.wet} days a month">${icon('drop')}${s.w.wet} days</span><small class="pk-when">${when}</small></li>`;
 }
 
 function pkRow(r) {
@@ -198,7 +283,7 @@ function pkRow(r) {
 
 function pkSheet() {
   const l = pkList();
-  const months = l.dated
+  const months = S.startDate
     ? ''
     : `<div class="pk-months" role="group" aria-label="Month you go">${PK_MONTH.map((m, i) => `<button type="button" data-action="pk-month" data-id="${i + 1}" aria-pressed="${pkPickMonth === i + 1}"${pkPickMonth === i + 1 ? ' class="on"' : ''}>${m}</button>`).join('')}</div>`;
   const clothes = `<section class="pk-group"><h3>${icon('shirt')}Clothes for ${l.wear} day${l.wear > 1 ? 's' : ''}${l.wash ? '<small>then wash once</small>' : ''}</h3><ul class="pk-clothes">${l.clothes
@@ -208,7 +293,10 @@ function pkSheet() {
     })
     .join('')}</ul></section>`;
   const groups = l.groups
-    .map(([t, rows]) => `<section class="pk-group"><h3>${esc(t)}</h3><ul class="pk-rows">${rows.map(pkRow).join('')}</ul></section>`)
+    .map(
+      ([t, rows, more = []]) =>
+        `<section class="pk-group"><h3>${esc(t)}</h3><ul class="pk-rows">${rows.map(pkRow).join('')}</ul>${more.length ? `<details class="pk-more"><summary>${more.length} more idea${more.length > 1 ? 's' : ''}${icon('down')}</summary><ul class="pk-rows">${more.map(pkRow).join('')}</ul></details>` : ''}</section>`,
+    )
     .join('');
   return `<div class="pk-sheet"><h2>Pack for this trip</h2>${months}<ul class="pk-tiles" aria-label="Usual weather">${l.stops.map(pkTile).join('')}</ul>${clothes}${groups}<p class="pk-tip">${icon('bag')}Lay it all out, then put a third back.</p><p class="pk-foot">Usual weather, not a forecast · <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a></p></div>`;
 }
@@ -230,7 +318,7 @@ function pkTodayHtml(c, dateStr) {
   const m = Number(dateStr.slice(5, 7)) - 1,
     day = { hi: w.hi[m], lo: w.lo[m], coolHi: w.hi[m], wet: w.wet[m], rh: w.rh?.[m] || 0 },
     [ico, say] = pkSky(day);
-  return `<p class="rd-line pk-today">${icon(ico)}<span>Usually <b>${day.hi}°</b> / ${day.lo}°${day.wet >= 8 ? ` · ${icon('umbrella')}${esc(say.toLowerCase())}` : ''}</span></p>`;
+  return `<p class="rd-line pk-today">${icon(ico)}<span>Usually <b>${day.hi}°</b> / ${day.lo}°${day.wet >= 8 ? ` · ${esc(say.toLowerCase())}` : ''}</span></p>`;
 }
 
 document.addEventListener('click', (e) => {
