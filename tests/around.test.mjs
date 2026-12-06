@@ -27,7 +27,7 @@ test('city page: Getting around card with pay, fares, apps and last ride', async
   assert.match(tiles, /One ride/);
   assert.match(tiles, /¥180–330/);
   assert.match(tiles, /≈ CA\$/);
-  assert.match(tiles, /00:30/);
+  assert.match(tiles, /About 12:30 am/);
   assert.match(await page.textContent('.mv-apps'), /GO/);
   // It sits right under Getting in.
   assert.ok(await page.$('.arrivecard + .aroundcard'));
@@ -58,7 +58,7 @@ test('Today: walk or ride minutes between stops, from the stay, and the pay line
   }));
   assert.match(leg.href, /google\.com\/maps\/dir\/.*travelmode=(walking|transit)/);
   assert.match(leg.label, /(min walk|by train or bus) to .+: directions$/);
-  assert.match(await page.textContent('.rd-today .mv-today'), /Suica/);
+  assert.match(await page.textContent('.rd-today .mv-today'), /Suica.*Last ride about 12:30 am/);
   await page.click('.rd-today .mv-today');
   await page.waitForSelector('#qg-around');
   assert.match(page.url(), /#\/city\/tokyo\?tab=arrival$/);

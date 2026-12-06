@@ -125,7 +125,7 @@ const jlShort = (j) => `${j.c.name} ${jlAhead(j)} · about ${j.days} days to set
 function jlBar(l, label) {
   const seg = (r, cls, ico) =>
     r
-      ? `<span class="jl-seg ${cls}" style="left:${((r[0] - 6) / 18) * 100}%;width:${((r[1] - r[0]) / 18) * 100}%">${icon(ico)}</span>`
+      ? `<span class="jl-seg ${cls}" style="left:${((r[0] - 6) / 18) * 100}%;width:${((r[1] - r[0]) / 18) * 100}%">${r[1] - r[0] >= 3 ? icon(ico) : ''}</span>`
       : '';
   return `<div class="jl-day"><b>${esc(label)}</b><div class="jl-bar" role="img" aria-label="${esc(label)}: ${l.sun ? `daylight ${jlSpan(l.sun)}` : ''}${l.sun && l.dim ? ', ' : ''}${l.dim ? `low light ${jlSpan(l.dim)}` : ''}">${seg(l.dim, 'dim', 'eyeoff')}${seg(l.sun, 'sun', 'sun')}</div></div>`;
 }
@@ -183,7 +183,7 @@ function jlReadyHtml(j) {
 <h5>${icon('bag')}Landing</h5>
 <label class="jl-land">Lands at <input type="time" id="jl-land" value="${esc(jlLand())}"></label>
 <div class="jl-land-tip" aria-live="polite">${jlLandTip()}</div>
-${days ? `<h5>${icon('sun')}First days in ${place}</h5>${jlKeys()}${days}<p class="jl-axis" aria-hidden="true"><span></span><span><i>6 am</i><i>noon</i><i>6 pm</i><i>12</i></span></p>` : ''}
+${days ? `<h5>${icon('sun')}First days in ${place}</h5>${jlKeys()}${days}<p class="jl-axis" aria-hidden="true"><span></span><span><i>noon</i><i>6 pm</i></span></p>` : ''}
 <p class="jl-src">Sleep pills or melatonin? Ask a doctor first. Advice from ${external('https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html', 'CDC')} and ${external('https://www.nhs.uk/conditions/jet-lag/', 'NHS')}.</p>
 </div>`;
 }
@@ -193,7 +193,7 @@ function jlTodayHtml(k) {
   const j = jlInfo(),
     l = j && k < 3 && jlLight(j, k);
   if (!l || !(l.sun || l.dim)) return '';
-  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : ''}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('moon')}Nap 20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
+  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : ''}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('clock')}Nap 20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
 }
 
 document.addEventListener('change', (e) => {
