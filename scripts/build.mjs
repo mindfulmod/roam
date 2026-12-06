@@ -364,55 +364,49 @@ if (!single) {
 // Escape "</" so data can never close the surrounding <script> tag.
 const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + ';';
 
-const css =
-  (await read('vendor/leaflet/leaflet.css')) +
-  '\n' +
-  (await read('src/styles.css')) +
-  '\n' +
-  (await read('src/story.css')) +
-  '\n' +
-  (await read('src/social.css')) +
-  '\n' +
-  (await read('src/log.css')) +
-  '\n' +
-  (await read('src/edit.css')) +
-  '\n' +
-  (await read('src/trips.css')) +
-  '\n' +
-  (await read('src/plan.css')) +
-  '\n' +
-  (await read('src/groupease.css')) +
-  '\n' +
-  (await read('src/motion.css')) +
-  '\n' +
-  (await read('src/look.css')) +
-  '\n' +
-  (await read('src/ready.css')) +
-  '\n' +
-  (await read('src/planstart.css')) +
-  '\n' +
-  (await read('src/wrapup.css')) +
-  '\n' +
-  (await read('src/money.css')) +
-  '\n' +
-  (await read('src/arrive.css')) +
-  (await read('src/around.css')) +
-  '\n' +
-  (await read('src/help.css')) +
-  (await read('src/food.css')) +
-  (await read('src/safe.css')) +
-  '\n' +
-  (await read('src/wherestay.css')) +
-  '\n' +
-  (await read('src/nownear.css')) +
-  '\n' +
-  (await read('src/pack.css')) +
-  '\n' +
-  (await read('src/jetlag.css')) +
-  '\n' +
-  (await read('src/crowd.css')) +
-  '\n' +
-  (await read('src/theme.css'));
+// The styles, in cascade order. The hosted build sends the ones marked true (the map library and the
+// feature files in LATE_FILES) inside late.<hash>.js instead of the page, into empty <style> tags
+// kept at the same spots, so the order and so every rule's weight stay the same.
+const CSS_FILES = [
+  ['vendor/leaflet/leaflet.css', true],
+  ['src/styles.css', false],
+  ['src/story.css', true],
+  ['src/social.css', true],
+  ['src/log.css', true],
+  ['src/edit.css', true],
+  ['src/trips.css', false],
+  ['src/plan.css', true],
+  ['src/groupease.css', true],
+  ['src/motion.css', false],
+  ['src/look.css', false],
+  ['src/ready.css', true],
+  ['src/planstart.css', true],
+  ['src/wrapup.css', true],
+  ['src/money.css', true],
+  ['src/arrive.css', true],
+  ['src/around.css', true],
+  ['src/help.css', true],
+  ['src/food.css', true],
+  ['src/safe.css', true],
+  ['src/wherestay.css', true],
+  ['src/nownear.css', true],
+  ['src/pack.css', true],
+  ['src/jetlag.css', true],
+  ['src/crowd.css', true],
+  ['src/theme.css', false],
+];
+const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));
+// Runs of early or late files: early runs go in the page, late runs leave an empty marked tag.
+const cssRuns = [];
+for (const [t, late] of cssParts) {
+  const run = cssRuns.at(-1);
+  if (run && run.late === (late && !single)) run.text += '\n' + t;
+  else cssRuns.push({ late: late && !single, text: t });
+}
+const lateCss = cssRuns.filter((r) => r.late).map((r) => r.text);
+const cssHtml = cssRuns
+  .map((r) => (r.late ? '<style data-late></style>' : `<style>${r.text}</style>`))
+  .join('');
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
@@ -429,7 +423,12 @@ const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 // (a function kept from earlier, such as an event handler, still reaches it). Every page but
 // home waits for the file, so the stand-ins only ever meet calls like "leave this page".
 const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
-const lateJs = single ? '' : 'void 0;\n' + lateSrc.join('\n;\n');
+const lateJs = single
+  ? ''
+  : 'void 0;\n' +
+    // The late styles first, so nothing this file draws is ever seen without them.
+    `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
+    lateSrc.join('\n;\n');
 const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
 const lateNames = [
   ...new Set(
@@ -456,7 +455,7 @@ const js = [
   (await Promise.all(APP_FILES.map(read))).join(''),
 ];
 let html = await read('src/index.html');
-html = html.replace('<!-- build:css -->', () => `<style>${css}</style>`);
+html = html.replace('<!-- build:css -->', () => cssHtml);
 // The hosted build links the PNG icons and the web app manifest; the single file keeps only the inline SVG favicon.
 html = html.replace(
   '<!-- build:icons -->',
