@@ -1,0 +1,190 @@
+/* After the trip (src/wrapup.js): the "Plan in four steps" road with three stamps, on the story. */
+.wu-card {
+  position: relative;
+}
+.wu-shut {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.wu-road {
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  margin-inline: 30px;
+}
+.wu-road::before {
+  left: calc(50% / var(--n, 3));
+  right: calc(50% / var(--n, 3));
+}
+.wu-one {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.wu-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.wu-hint .icon {
+  color: var(--teal);
+}
+.wu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+}
+.wu-ph {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+  cursor: pointer;
+}
+.wu-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s;
+}
+.wu-ph:not(.on) img {
+  opacity: 0.78;
+}
+.wu-ph i {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.38);
+  color: #fff;
+}
+.wu-ph i .icon {
+  width: 17px;
+  height: 17px;
+}
+.wu-ph.on {
+  outline: 3px solid var(--teal-fill);
+  outline-offset: -3px;
+}
+.wu-ph.on i {
+  background: var(--teal-fill);
+}
+.wu-ph.on i .icon {
+  fill: currentColor;
+}
+.wu-ph em {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 650;
+}
+.wu-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.wu-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+  font-size: 17px;
+}
+.wu-draft {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.wu-draft img,
+.wu-noimg {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.wu-noimg {
+  display: grid;
+  place-items: center;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.wu-draft div {
+  display: grid;
+  gap: 6px;
+}
+.wu-draft input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.wu-title {
+  font-weight: 700 !important;
+  font-size: 17px !important;
+}
+.wu-blurb {
+  font-size: 14px !important;
+  color: var(--muted) !important;
+}
+.wu-post {
+  display: grid;
+  place-items: center;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 1080 / 1350;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--teal2);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+}
+.wu-post img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wu-wait {
+  color: var(--teal);
+  animation: wu-wait 1.2s ease-in-out infinite alternate;
+}
+@keyframes wu-wait {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wu-wait {
+    animation: none;
+  }
+}
+.wu-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}

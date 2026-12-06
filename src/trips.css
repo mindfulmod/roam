@@ -316,3 +316,14 @@
   width: auto;
   max-width: 440px;
 }
+
+/* The finished trip's story, one tap from the "This trip is over" card. */
+.tp-next .tp-storylink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: -10px;
+  color: var(--teal);
+  text-decoration: none;
+}
