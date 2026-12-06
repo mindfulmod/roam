@@ -234,3 +234,14 @@
   width: 16px;
   height: 16px;
 }
+/* The place sheet's "In rain" tile (data/roof.json). */
+.g-roof {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.g-roof .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

@@ -44,6 +44,12 @@ const stayAreas = await readJson('data/stay.json');
 for (const c of cities)
   if (stayAreas.cities[c.id])
     c.stayAreas = { ...stayAreas.cities[c.id], checked: stayAreas.checked };
+// Under a roof or in the open, and the parts of the day a place is at its best (data/roof.json,
+// src/nownear.js): checked by hand, so rainy-day and time hints need not guess from words.
+const roofs = (await readJson('data/roof.json')).places;
+for (const c of cities)
+  for (const it of c.items)
+    if (roofs[it.id]) [it.roof, it.when] = [roofs[it.id][0], roofs[it.id][1].split(' ')];
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -271,6 +277,8 @@ const MORE_ITEM = [
   'wikidata',
   'bestTime',
   'seasonal',
+  'roof',
+  'when',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
