@@ -27,13 +27,16 @@ for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
 const guide = await readJson('data/guide.json'),
   phrases = await readJson('data/phrases.json'),
   money = await readJson('data/money.json'),
-  arrival = await readJson('data/arrival.json');
+  arrival = await readJson('data/arrival.json'),
+  around = await readJson('data/around.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
   if (money.countries[c.country]) c.money = money.countries[c.country];
   // Getting in from the airport or station (data/arrival.json, src/arrive.js).
   if (arrival.cities[c.id]) c.arrive = arrival.cities[c.id];
+  // Getting around day to day (data/around.json, src/around.js): paying, apps, last rides.
+  if (around.cities[c.id]) c.around = around.cities[c.id];
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
@@ -139,6 +142,7 @@ const CITY_DETAIL = [
   'say',
   'money',
   'arrive',
+  'around',
   'stayAreas',
   'climate',
   'tz',
@@ -367,6 +371,7 @@ const css =
   (await read('src/money.css')) +
   '\n' +
   (await read('src/arrive.css')) +
+  (await read('src/around.css')) +
   '\n' +
   (await read('src/help.css')) +
   '\n' +
