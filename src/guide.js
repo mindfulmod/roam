@@ -138,7 +138,7 @@ function cityGuide(c) {
       qgRow(
         'transit',
         'train',
-        'Getting around',
+        'Without a car',
         QG.transit[gg.transit[0]],
         esc(gg.transit[1]) +
           (gg.transit[0] <= 2 && kk.drive

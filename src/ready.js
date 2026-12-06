@@ -57,6 +57,8 @@ const rdCountries = () => {
   return seen;
 };
 const rdJoin = (xs) => listNames([...new Set(xs)]);
+// A currency by the sign on its notes: "¥", "€", "MX$"; letters only where there is no sign.
+const rdCash = (cur) => priceFmt(0, cur).replace(/[\d.,\s]/g, '');
 
 // The rows for this trip, from its countries' quick guide and the places in its days.
 function rdItems() {
@@ -149,7 +151,7 @@ function rdItems() {
     'cash',
     'coin',
     cashy.length ? 'Some cash' : 'Cards',
-    cashy.length ? `Carry some ${money.join(', ')}` : 'Cards work almost everywhere',
+    cashy.length ? `Carry some ${rdJoin(money.map(rdCash))}` : 'Cards work almost everywhere',
     [...k]
       .filter(([, g]) => g.pay?.[1])
       .map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.pay[1])}</p>`)

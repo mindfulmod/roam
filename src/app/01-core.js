@@ -328,15 +328,39 @@ function num(n) {
 function money(n, c) {
   return `${c} ${num(n)}`;
 }
-function range(r, c) {
-  return r[0] === r[1] ? money(r[0], c) : `${c} ${num(r[0])}–${num(r[1])}`;
-}
 function priceLabel(p) {
   if (p.price[1] === 0)
     return /pass|admission|included|ticket/i.test(p.priceNote || '')
       ? 'Covered by entry / pass'
       : 'Free to explore';
   return range(p.price, p.currency);
+}
+// Prices the way tags show them there ("¥2,100–3,000", "€15"), like the Money card, not "JPY 2,100".
+const PRICE_FMT = {};
+function priceFmt(n, cur) {
+  let f = PRICE_FMT[cur];
+  if (f === undefined) {
+    try {
+      const make = (display) =>
+        new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: cur,
+          currencyDisplay: display,
+          maximumFractionDigits: 0,
+        });
+      f = make('narrowSymbol');
+      // A bare "$" away from the US could be anyone's dollar: say "MX$", "A$" instead.
+      if (cur !== 'USD' && f.format(1).startsWith('$')) f = make('symbol');
+    } catch (e) {
+      f = null;
+    }
+    PRICE_FMT[cur] = f;
+  }
+  return f ? f.format(n) : money(n, cur);
+}
+function range(r, cur) {
+  const a = priceFmt(r[0], cur);
+  return r[0] === r[1] ? a : `${a}–${priceFmt(r[1], cur).replace(/^[^\d]+/, '')}`;
 }
 // Commons photos come in three widths, so the browser can pick one that fits the spot: a small
 // card on a phone no longer pulls the 960px file. Lazy photos let the browser measure the spot

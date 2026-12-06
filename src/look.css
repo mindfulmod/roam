@@ -525,9 +525,8 @@ hr {
 .qg-tag small {
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .qg-group {
   padding: 8px 20px 4px;
@@ -546,11 +545,10 @@ hr {
   }
 }
 .qg-gh {
-  margin: 12px 0 2px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin: 14px 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 .qg-row {

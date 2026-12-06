@@ -37,7 +37,7 @@ export const hardText = (page, opts = {}) =>
       const probs = [];
       if (fs < MIN - 0.01) probs.push(`${fs}px`);
       if (fw < 400) probs.push(`weight ${fw}`);
-      if (cs.textTransform === 'uppercase' && t.split(/\s+/).length > 3) probs.push('long caps');
+      if (cs.textTransform === 'uppercase' && t.split(/\s+/).length > 2) probs.push('long caps');
       const lh = parseFloat(cs.lineHeight);
       if (r.height > fs * 3 && lh && lh / fs < 1.35 && cs.display !== 'inline' && t.length > 80)
         probs.push(`line-height ${(lh / fs).toFixed(2)}`);
