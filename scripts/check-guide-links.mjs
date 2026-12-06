@@ -1,14 +1,19 @@
-// Checks every source link in the traveller's quick guide (data/guide.json) answers. Runs in
+// Checks every source link in the traveller's quick guide (data/guide.json) and the Getting in
+// cards (data/arrival.json) answers. Runs in
 // Actions (guide-links.yml), as most of these sites can't be reached from the build container.
 import { readFile } from 'node:fs/promises';
 
 const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.meta.url), 'utf8'));
+const arrival = JSON.parse(
+  await readFile(new URL('../data/arrival.json', import.meta.url), 'utf8'),
+);
 const urls = [
-  ...new Set(
-    [...Object.values(guide.countries), ...Object.values(guide.cities)].flatMap((g) =>
+  ...new Set([
+    ...[...Object.values(guide.countries), ...Object.values(guide.cities)].flatMap((g) =>
       (g.sources || []).map((s) => s.url),
     ),
-  ),
+    ...Object.values(arrival.cities).flatMap((a) => a.hubs.map((h) => h.url)),
+  ]),
 ];
 const bad = [];
 async function check(url) {

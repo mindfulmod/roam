@@ -1,0 +1,69 @@
+// Browser checks for Getting in (src/arrive.js): the city's airports and stations with the easy
+// way into town, time and rough cost in local money and yours, and the same help on the day you
+// arrive in Today. Run `npm run build` first.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, serveDist, openApp } from './helpers.mjs';
+
+let browser, server, origin;
+before(async () => {
+  ({ server, origin } = await serveDist());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+const CAD = { budget: { origin: 'toronto', currency: 'CAD' } };
+
+test('city page: Getting in card with airports, the easy way, time and cost', async () => {
+  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  await page.waitForSelector('.arrivecard');
+  const hubs = await page.$$eval('.ar-hub', (xs) =>
+    xs.map((x) => x.querySelector('.ar-stamp b')?.textContent),
+  );
+  assert.deepEqual(hubs.slice(0, 2), ['HND', 'NRT']);
+  // Only the first airport is open; the rest fold.
+  assert.deepEqual(await page.$$eval('.ar-hub', (xs) => xs.map((x) => x.open)), [
+    true,
+    false,
+    false,
+  ]);
+  const easy = await page.textContent('.ar-hub[open] .ar-way.easy');
+  assert.match(easy, /Keikyu/);
+  assert.match(easy, /Shinagawa/);
+  assert.match(easy, /15–20 min/);
+  assert.match(easy, /¥330/);
+  assert.match(await page.textContent('.ar-hub[open] .ar-way.easy .ar-cost small'), /^≈ CA\$\d+$/);
+  assert.match(await page.textContent('.arrivecard .ar-tips'), /Suica/);
+  // The guide no longer repeats the old one-line note.
+  assert.equal(await page.$('#qg-arrival'), null);
+  // The card fits a small phone without sideways scrolling.
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  assert.deepEqual(page.errors, []);
+});
+
+test('legs in a row: train, then cable car', async () => {
+  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/koyasan?tab=arrival' });
+  await page.waitForSelector('.arrivecard');
+  assert.equal((await page.$$('.ar-way.then')).length, 2);
+  assert.match(await page.getAttribute('.ar-way.then', 'aria-label'), /^Then Cable car/);
+});
+
+test('arrival day: Today shows the way in, open', async () => {
+  const state = {
+    ...CAD,
+    trip: ['kyoto', 'osaka'],
+    days: { kyoto: 3, osaka: 2 },
+    startDate: '2027-07-10',
+  };
+  const page = await openApp(browser, origin, { state, hash: '#/trip' });
+  await page.clock.install({ time: new Date('2027-07-10T09:00:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  assert.ok(await page.$eval('.rd-arrive', (d) => d.open));
+  assert.match(await page.textContent('.rd-arrive .ar-way.easy'), /Haruka/);
+  assert.match(await page.textContent('.rd-arrive'), /KIX/);
+  assert.deepEqual(page.errors, []);
+});

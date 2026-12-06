@@ -31,6 +31,7 @@ export const FEATURE_FILES = [
   'src/ready.js',
   'src/say.js',
   'src/money.js',
+  'src/arrive.js',
   'src/offline.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

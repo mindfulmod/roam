@@ -1,11 +1,11 @@
 name: Guide links
 
-# Do the quick guide's source links still open? Runs when data/guide.json changes on a branch,
+# Do the quick guide's and Getting in cards' source links still open? Runs when either file changes on a branch,
 # and by hand.
 on:
   push:
     branches: ['claude/**']
-    paths: ['data/guide.json']
+    paths: ['data/guide.json', 'data/arrival.json']
   workflow_dispatch:
 
 permissions:
