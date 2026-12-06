@@ -31,7 +31,7 @@ self.addEventListener('activate', (e) => {
       // Older versions of the app code are never asked for again.
       const keep = await caches.open(KEEP);
       for (const r of await keep.keys())
-        if (/\/((app|data|sky)\.[0-9a-f]+\.js|world\.[0-9a-f]+\.json)$/.test(r.url))
+        if (/\/((app|data|sky|leaflet)\.[0-9a-f]+\.js|(world|more)\.[0-9a-f]+\.json)$/.test(r.url))
           await keep.delete(r);
       await self.clients.claim();
     })(),
@@ -58,7 +58,14 @@ self.addEventListener('fetch', (e) => {
     (async () => {
       const hit = await caches.match(r, { ignoreSearch: true });
       if (hit) return hit;
-      const res = await fetch(r);
+      // A card's small copy of a photo (images/photos/s/): with no signal, the full photo kept
+      // for the trip does as well.
+      const full = url.pathname.replace('/images/photos/s/', '/images/photos/');
+      const res = await fetch(r).catch(async (e) => {
+        const kept = full !== url.pathname && (await caches.match(full));
+        if (kept) return kept;
+        throw e;
+      });
       if (
         res.ok &&
         /\/(city|images)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest)$/.test(url.pathname)

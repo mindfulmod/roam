@@ -15,7 +15,7 @@ const PLACES = CITIES.flatMap((c) =>
 const DETAIL = DATA.detail || {},
   GALLERY_N = DATA.galleryN || {},
   cityLoads = {};
-const cityReady = (id) => !DETAIL[id] || cityLoads[id]?.done === true;
+const cityReady = (id) => moreDone && (!DETAIL[id] || cityLoads[id]?.done === true);
 function mergeCity(id, d) {
   const c = C[id],
     own = Object.fromEntries(c.items.map((x) => [x.id, x]));
@@ -35,23 +35,86 @@ function loadCity(id) {
   let job = cityLoads[id];
   if (!job || job.failed) {
     job = cityLoads[id] = { done: false };
-    job.p = fetch(DETAIL[id])
-      .then((r) => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(
-        (d) => {
-          mergeCity(id, d);
-          job.done = true;
-        },
-        (e) => {
-          job.failed = true;
-          throw e;
-        },
-      );
+    const detail = DETAIL[id]
+      ? fetch(DETAIL[id]).then((r) => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+      : null;
+    job.p = Promise.all([detail, loadMore()]).then(
+      ([d]) => {
+        if (d && !job.done) mergeCity(id, d);
+        job.done = true;
+      },
+      (e) => {
+        job.failed = true;
+        throw e;
+      },
+    );
   }
   return job.p;
+}
+// The hosted build sends the words the home page never shows (place summaries, dishes, diet
+// notes, areas, local names, links between cities, photo descriptions) in a second file, fetched
+// as soon as the app starts (scripts/build.mjs, DATA.moreFile), with the map library beside it.
+// The words land on the same objects. Every page but home waits for both (route() in
+// 10-router.js); so do city details (loadCity) and so everything that opens from them.
+let moreDone = !DATA.moreFile,
+  moreJob = null;
+function loadMore() {
+  if (moreDone) return Promise.resolve();
+  if (!moreJob || moreJob.failed) {
+    const job = (moreJob = {});
+    job.p = Promise.all([
+      fetch(DATA.moreFile).then((r) =>
+        r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)),
+      ),
+      leafletLoad(),
+    ]).then(
+      ([m]) => {
+        leafletSetup();
+        mergeMore(m);
+      },
+      (e) => {
+        job.failed = true;
+        throw e;
+      },
+    );
+  }
+  return moreJob.p;
+}
+// The map library, a file of its own in the hosted build (LEAFLET_FILE); inline in the single file.
+let leafletJob = null;
+function leafletLoad() {
+  if (typeof L !== 'undefined') return Promise.resolve();
+  if (!leafletJob)
+    leafletJob = new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = LEAFLET_FILE;
+      s.onload = done;
+      s.onerror = () => {
+        s.remove();
+        leafletJob = null;
+        fail(new Error('Map library did not load'));
+      };
+      document.head.append(s);
+    });
+  return leafletJob;
+}
+function mergeMore(m) {
+  if (moreDone) return;
+  const own = {};
+  for (const c of CITIES) for (const x of c.items) own[x.id] = x;
+  for (const [id, x] of Object.entries(m.c || {})) if (C[id]) Object.assign(C[id], x);
+  for (const [id, x] of Object.entries(m.i || {}))
+    for (const t of [own[id], P[id]]) if (t) Object.assign(t, x);
+  for (const [id, x] of Object.entries(m.p || {})) if (PHOTO[id]) Object.assign(PHOTO[id], x);
+  Object.assign(GALLERY_N, m.g || {});
+  moreDone = true;
+  // Search reads the new words too: build its list again, and redo what is already typed.
+  searchIndex = null;
+  const q = $('#browse-search')?.value;
+  if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
 }
 const loadCities = (ids) => Promise.all([...new Set(ids)].filter(validCity).map(loadCity));
 // Runs `then` at once when the cities are here (returns true). Otherwise fetches them, shows
@@ -274,12 +337,17 @@ function priceLabel(p) {
 // itself ("auto"); others, and browsers without "auto", go by the guess after it. `small` marks
 // narrow cards (Top 5, home picks, feed pairs).
 function photoSrc(p, lazy, small) {
-  if (!p.cm) return `src="${p.data}"`;
   // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
   // for a card a third of the screen wide.
   const sizes = small
     ? '(max-width: 760px) 40vw, 240px'
     : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
+  // The app's own photos: cards and tiles may take the 480 px copy (p.s, the deploy makes it);
+  // covers and sheets keep the full photo.
+  if (!p.cm)
+    return p.s && (lazy || small)
+      ? `src="${p.data}" srcset="${p.data.replace('images/photos/', 'images/photos/s/')} 480w, ${p.data} ${p.s}w" sizes="${sizes}"`
+      : `src="${p.data}"`;
   return `src="${p.data}" srcset="${commonsThumb(p.cm, 330)} 330w, ${commonsThumb(p.cm, 500)} 500w, ${p.data} 960w" sizes="${sizes}"`;
 }
 function photoTag(id, cls = '', lazy = true, small = false) {

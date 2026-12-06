@@ -440,11 +440,21 @@ window.addEventListener('offline', () => {
 });
 applyTheme();
 iconFill();
+if (moreDone) leafletSetup();
+else loadMore().catch(() => {});
 route();
 motionStart();
 if (!storageOK)
   setTimeout(() => toast('Browser storage is unavailable. Use Export to keep your trip.'), 500);
 // The offline helper keeps the app and the cities you open on this phone, so it opens with no
-// signal. Only in the hosted build (the single file works offline already) and on https.
-if ('serviceWorker' in navigator && DATA.detail && window.isSecureContext)
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// signal. Only in the hosted build (the single file works offline already) and on https. It
+// starts once the rest of the app is here too, so it copies files already downloaded instead of
+// fetching them a second time while they are still on their way.
+if ('serviceWorker' in navigator && DATA.detail && window.isSecureContext) {
+  const loaded = new Promise((r) =>
+    document.readyState === 'complete' ? r() : window.addEventListener('load', r),
+  );
+  Promise.all([loaded, loadMore().catch(() => {})]).then(() =>
+    navigator.serviceWorker.register('sw.js').catch(() => {}),
+  );
+}

@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { FEATURE_FILES, APP_FILES } from './app-files.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,6 +63,21 @@ for (const p of Object.values(photos)) {
   } else p.data = u;
 }
 for (const p of Object.values(photos)) if (p.context === false) delete p.context;
+// Hosted build: the app's own photos that have a 480 px copy (scripts/small-photos.mjs, made by
+// the deploy) say so with their full width (s), so cards on phones can ask for the small one.
+const SMALL_DIR = path.join(root, '.cache/photos-480');
+const smallMade = single
+  ? {}
+  : await readFile(path.join(SMALL_DIR, 'made-from.json'), 'utf8')
+      .then(JSON.parse)
+      .catch(() => ({}));
+const smallFiles = [];
+for (const p of Object.values(photos)) {
+  const f = /^images\/photos\/([^/]+\.webp)$/.exec(p.data || '')?.[1];
+  if (!f || !(smallMade[f]?.[1] > 560) || !existsSync(path.join(SMALL_DIR, f))) continue;
+  p.s = smallMade[f][1];
+  smallFiles.push(f);
+}
 // Alt text that only says "Place, City" is rebuilt by the app from the place itself.
 for (const c of cities)
   for (const it of c.items)
@@ -241,6 +257,60 @@ if (!single) {
   delete DATA.world;
   DATA.worldFile = worldFile[0];
 }
+// Hosted build: words the home page never shows (place and city summaries, dishes, diet notes,
+// areas, local names, links between cities, photo descriptions, gallery counts) go in a second
+// file. The app fetches it as soon as it starts, so the first screen waits on less; every other
+// page waits for it (src/app/01-core.js loadMore, src/app/10-router.js).
+const MORE_CITY = ['summary', 'connections', 'dayClusters', 'events', 'local', 'wikidata'];
+const MORE_ITEM = [
+  'summary',
+  'mustOrder',
+  'dietary',
+  'area',
+  'local',
+  'wikidata',
+  'bestTime',
+  'seasonal',
+];
+// Keep in step with MOOD_WORDS in src/choose.js.
+const MOOD_WORDS = {
+  beach: /beach|island|snorkel|lagoon|reef|surf/g,
+  quiet: /quiet|calm|slow|village|unhurried|peaceful/g,
+};
+let moreFile = null;
+if (!single) {
+  const more = { c: {}, i: {}, p: {}, g: DATA.galleryN };
+  const take = (o, keys) => {
+    const out = {};
+    for (const k of keys) if (k in o) ((out[k] = o[k]), delete o[k]);
+    return out;
+  };
+  const cityIds = new Set(cities.map((c) => c.id));
+  for (const c of cities) {
+    // The home page's mood pictures rank cities partly by words in their summaries, so those
+    // counts stay up front (same patterns as moodScores in src/choose.js).
+    const text = [c.tagline, c.summary, ...c.items.map((p) => p.name + ' ' + p.summary)]
+      .join(' ')
+      .toLowerCase();
+    c.mw = [MOOD_WORDS.beach, MOOD_WORDS.quiet].map((re) => (text.match(re) || []).length);
+    more.c[c.id] = take(c, MORE_CITY);
+    for (const it of c.items) {
+      const x = take(it, MORE_ITEM);
+      if (Object.keys(x).length) more.i[it.id] = x;
+    }
+  }
+  // City covers keep their alt text and title up front (city cards are on the home page). A place
+  // photo reads "Place, City" until its own alt text arrives (src/app/01-core.js).
+  for (const [id, p] of Object.entries(photos)) {
+    if (cityIds.has(id)) continue;
+    const x = take(p, ['alt', 'title', 'contextNote']);
+    if (Object.keys(x).length) more.p[id] = x;
+  }
+  delete DATA.galleryN;
+  const text = JSON.stringify(more);
+  moreFile = [`more.${hash(text)}.json`, text];
+  DATA.moreFile = moreFile[0];
+}
 // Escape "</" so data can never close the surrounding <script> tag.
 const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + ';';
 
@@ -279,10 +349,15 @@ const css =
 const SKY_SRC = 'src/skyline.js';
 const skyJs = await read(SKY_SRC);
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
+// Leaflet, the map library, is only for map pages: the hosted build serves it as its own file
+// (LEAFLET_FILE) that the app fetches just after the home page draws.
+const leafletJs = await read('vendor/leaflet/leaflet.js');
+const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 const js = [
-  await read('vendor/leaflet/leaflet.js'),
+  leafletJs,
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   ...(await Promise.all(FEATURE_FILES.filter((f) => !skyFile || f !== SKY_SRC).map(read))),
@@ -310,9 +385,7 @@ if (single) {
   html = html.replace('<!-- build:js -->', () => js.map((s) => `<script>${s}</script>`).join(''));
   html = html.replace('<!-- build:boot -->', '').replace('<!-- build:preload -->', '');
 } else {
-  const lib = js[0],
-    app = js.slice(2).join('\n;\n');
-  files[1][1] = lib + '\n;\n' + app;
+  files[1][1] = js.slice(2).join('\n;\n');
   files[1][0] = `app.${hash(files[1][1])}.js`;
   html = html.replace('<!-- build:js -->', () =>
     files.map(([name]) => `<script defer src="${name}"></script>`).join(''),
@@ -377,9 +450,16 @@ if (single) {
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
   await writeFile(path.join(dist, skyFile), skyJs);
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
+  await writeFile(path.join(dist, moreFile[0]), moreFile[1]);
+  await writeFile(path.join(dist, leafletFile), leafletJs);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
+  if (smallFiles.length) {
+    await mkdir(path.join(dist, 'images/photos/s'));
+    for (const f of new Set(smallFiles))
+      await cp(path.join(SMALL_DIR, f), path.join(dist, 'images/photos/s', f));
+  }
   await cp(path.join(root, 'src/manifest.webmanifest'), path.join(dist, 'manifest.webmanifest'));
   // The offline helper: told this version's name and the files the page needs to open at all.
   const core = [
@@ -387,6 +467,8 @@ if (single) {
     'index.html',
     ...files.map(([name]) => name),
     worldFile[0],
+    moreFile[0],
+    leafletFile,
     skyFile,
     'manifest.webmanifest',
     photos.kyoto.data,
