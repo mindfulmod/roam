@@ -518,3 +518,84 @@
     display: none;
   }
 }
+
+/* Parts with nothing yet are picture tiles (Dec 2026, calm pages): an icon and one word each,
+   three to a row. An open tile takes the whole row for its form. */
+.pl-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.pl-row.pl-tile {
+  padding: 0;
+  border-top: 0;
+}
+.pl-tile .pl-add {
+  padding-left: 0;
+}
+.pl-tile:has(.pl-add[open]) {
+  grid-column: 1 / -1;
+}
+.pl-tile .pl-add > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 84px;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.pl-tile .pl-add[open] > summary {
+  flex-direction: row;
+  min-height: 48px;
+  border-color: var(--teal);
+}
+.pl-tile-ic {
+  position: relative;
+  display: inline-flex;
+}
+.pl-tile .pl-tile-ic > .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.pl-tile-ic i {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.pl-tile-ic i .icon {
+  width: 11px;
+  height: 11px;
+}
+.pl-who small .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+.pl-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pl-left .icon {
+  width: 14px;
+  height: 14px;
+}

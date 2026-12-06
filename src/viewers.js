@@ -401,7 +401,7 @@ const vwNeedsHtml = (n) =>
   (n?.viewers || [])
     .map(
       (v) =>
-        `<article class="soc-need acct-need vw-need"><span class="soc-rowwho">${acctAvatar(v)}<span><strong>Let ${esc(v.name)} see “${esc(v.title)}”?</strong><small>${esc(v.by)} suggested it. Every traveller says yes first.</small></span></span><div class="soc-need-acts"><button class="btn small" data-action="vw-yes" data-id="${v.id}" data-trip="${v.trip}">Say yes</button><button class="btn small ghost" data-action="vw-no" data-id="${v.id}" data-trip="${v.trip}">No</button></div></article>`,
+        `<article class="soc-need acct-need vw-need"><span class="soc-rowwho">${acctAvatar(v)}<span><strong>Let ${esc(v.name)} see “${esc(v.title)}”?</strong><small>${esc(v.by)} suggested it</small></span></span><div class="soc-need-acts"><button class="btn small" data-action="vw-yes" data-id="${v.id}" data-trip="${v.trip}">Say yes</button><button class="btn small ghost" data-action="vw-no" data-id="${v.id}" data-trip="${v.trip}">No</button></div></article>`,
     )
     .join('');
 

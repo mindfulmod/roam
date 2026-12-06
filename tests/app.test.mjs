@@ -631,9 +631,13 @@ test('the feed clears what needs you, and profile text a person typed is shown a
   const needs = () => page.locator('.soc-need').count();
   const before = await needs();
   assert.ok(before > 0, 'nothing under Needs you');
-  // Two show at once; the rest wait behind one button.
-  assert.ok((await page.locator('.soc-need:visible').count()) <= 2, 'every need shows at once');
-  if (before > 2) {
+  // One shows at a time; the rest wait behind one button.
+  assert.equal(
+    await page.locator('.soc-need:visible').count(),
+    1,
+    'more than one need shows at once',
+  );
+  if (before > 1) {
     await page.locator('[data-action="soc-needs-all"]').click();
     assert.equal(await page.locator('.soc-need:visible').count(), before);
   }
@@ -835,6 +839,7 @@ test('editing a story in place: reorder, hide, remove, add, undo, and typed text
 
 test('an after-trip poll marks the group’s pick on the story, and a where-next poll can be sent', async () => {
   const page = await openApp(browser, origin, { hash: '#/feed' });
+  await page.locator('[data-action="soc-needs-all"]').click();
   await page.locator('[data-need="pick-best-view"] [data-k="0"]').click();
   await go(page, '#/story/japan-sample');
   const picks = await page.locator('.soc-grouppick').allTextContents();

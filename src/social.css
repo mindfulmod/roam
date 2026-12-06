@@ -1374,7 +1374,7 @@
 }
 
 /* Needs you: two at a time, the rest behind one button. */
-.soc-needlist.folded > .soc-need:nth-child(n + 3) {
+.soc-needlist.folded > .soc-need:nth-child(n + 2) {
   display: none;
 }
 .soc-needs-more {
@@ -1757,4 +1757,155 @@
 }
 .acct-welcome-go {
   margin-top: 18px;
+}
+
+/* ---------- Calm social pages (Dec 2026): small icon chips instead of sentences ---------- */
+.soc-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.soc-left .icon,
+.soc-row small .icon,
+.soc-switch small .icon,
+.soc-counts small .icon,
+.soc-ripples small .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+.soc-yes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+}
+/* The eyebrow over each "needs you" card reads as a label, not a shout. */
+.soc-need-head .eyebrow {
+  letter-spacing: 0.01em;
+}
+/* Send to: an icon beside the main action, so each card has one clear button. */
+.soc-item-acts .soc-send {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  color: var(--muted);
+}
+.soc-item-acts {
+  flex-wrap: nowrap;
+}
+.soc-item-acts .soc-hearts > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc-item-acts .soc-hearts {
+  min-width: 0;
+}
+.soc-promises {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.soc-promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.soc-promises .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--teal);
+}
+.soc-rowacts .iconbtn {
+  width: 44px;
+  height: 44px;
+}
+/* The Feed tab shows a soft dot when something waits, never a number in a red pill. The
+   number stays in the text for screen readers. */
+.nav .count.feed-count:not([data-zero]) {
+  font-size: 0;
+  width: 9px;
+  height: 9px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.soc-item-acts .st-act {
+  flex: none;
+  white-space: nowrap;
+}
+.soc-private .soc-fine a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.soc-private .soc-fine a .icon {
+  margin: 0;
+}
+.soc-setfold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.soc-setfold > summary::-webkit-details-marker {
+  display: none;
+}
+.soc-setfold > summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.soc-setfold > summary h2 .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.soc-setfold > summary > .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: rotate 0.2s;
+}
+.soc-setfold[open] > summary {
+  margin-bottom: 6px;
+}
+.soc-setfold[open] > summary > .icon {
+  rotate: 180deg;
+}
+.soc-setfold > summary + .soc-switch {
+  border-top: 0;
+}
+/* The small "i" for photo credits keeps a 44px touch area round it. */
+.soc-photo-credit {
+  position: relative;
+  z-index: 3;
+}
+.soc-photo-credit summary {
+  position: relative;
+}
+.soc-photo-credit summary::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
 }
