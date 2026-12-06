@@ -5639,6 +5639,1032 @@
           "code": "VNO"
         }
       ]
+    },
+    "abu-dhabi": {
+      "hubs": [
+        {
+          "name": "Zayed International Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Al Wahda and the central bus station",
+              "min": [40, 50],
+              "cost": [4, 4],
+              "line": "A1",
+              "easy": true,
+              "note": "Every 30–60 min, day and night"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [75, 95]
+            }
+          ],
+          "url": "https://admobility.gov.ae/en/pb-bus-service/hafilat-public-buses-fees",
+          "code": "AUH"
+        }
+      ],
+      "card": "Buses take only a Hafilat card: buy one at the kiosk in arrivals."
+    },
+    "macau": {
+      "hubs": [
+        {
+          "name": "Macau Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your hotel",
+              "min": [15, 30],
+              "cost": [0, 0],
+              "line": "Free hotel shuttles",
+              "easy": true,
+              "note": "From the North Exit car park"
+            },
+            {
+              "by": "bus",
+              "to": "Barrier Gate via the ferry terminal",
+              "min": [30, 45],
+              "cost": [6, 6],
+              "line": "AP1"
+            },
+            {
+              "by": "taxi",
+              "to": "Senado Square",
+              "min": [20, 30],
+              "cost": [90, 130],
+              "note": "Airport pickup adds MOP 8"
+            }
+          ],
+          "url": "https://www.macau-airport.com/en/transportation/public-transport",
+          "code": "MFM"
+        }
+      ]
+    },
+    "marseille": {
+      "hubs": [
+        {
+          "name": "Marseille Provence Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Saint-Charles station",
+              "min": [30, 50],
+              "cost": [15, 15],
+              "line": "Airport shuttle",
+              "easy": true,
+              "note": "Every 10 min by day"
+            },
+            {
+              "by": "taxi",
+              "to": "Vieux-Port",
+              "min": [30, 45],
+              "cost": [55, 70]
+            }
+          ],
+          "url": "https://www.marseille.aeroport.fr/parkings-et-acces/acces/bus/marseille-gare-st-charles",
+          "code": "MRS"
+        },
+        {
+          "name": "Saint-Charles station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Vieux-Port",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Down the grand stairs"
+            }
+          ],
+          "url": "https://www.marseille-tourisme.com/offres/navette-marseille-aeroport-gare-st-charles-marseille-1er-fr-3382452/"
+        }
+      ]
+    },
+    "manchester": {
+      "hubs": [
+        {
+          "name": "Manchester Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Piccadilly",
+              "min": [15, 20],
+              "cost": [5, 6],
+              "easy": true,
+              "note": "Cheaper booked ahead"
+            },
+            {
+              "by": "tram",
+              "to": "St Peter's Square",
+              "min": [45, 55],
+              "cost": [4.6, 4.6],
+              "line": "Metrolink Airport line"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 40],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.manchesterairport.co.uk/getting-to-and-from/by-tram/",
+          "code": "MAN"
+        }
+      ]
+    },
+    "ottawa": {
+      "hubs": [
+        {
+          "name": "Ottawa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Rideau or Parliament",
+              "min": [45, 55],
+              "cost": [4.1, 4.1],
+              "line": "O-Train Lines 4, 2 and 1",
+              "easy": true,
+              "note": "Change at South Keys and Bayview"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [20, 30],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://www.octranspo.com/en/our-services/o-train-network/line-4",
+          "code": "YOW"
+        }
+      ],
+      "card": "Tap a bank card at the O-Train gates; one fare covers 2 hours of rides."
+    },
+    "quebec-city": {
+      "hubs": [
+        {
+          "name": "Québec City Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old Québec",
+              "min": [50, 70],
+              "cost": [3.85, 3.85],
+              "line": "80, then 1 or 11",
+              "note": "Buy the ticket in the terminal"
+            },
+            {
+              "by": "taxi",
+              "to": "Old Québec",
+              "min": [20, 30],
+              "cost": [45, 55],
+              "note": "Flat rate, a bit more at night"
+            }
+          ],
+          "url": "https://www.aeroportdequebec.com/en/airport-access/public-transportation",
+          "code": "YQB"
+        }
+      ]
+    },
+    "hamburg": {
+      "hubs": [
+        {
+          "name": "Hamburg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Main station",
+              "min": [25, 25],
+              "cost": [4.1, 4.1],
+              "line": "S1",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [30, 40]
+            }
+          ],
+          "url": "https://hvv.de/en/tickets/single-day-tickets",
+          "code": "HAM"
+        }
+      ]
+    },
+    "cologne": {
+      "hubs": [
+        {
+          "name": "Cologne Bonn Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Köln Hbf, by the cathedral",
+              "min": [15, 15],
+              "cost": [3.8, 3.8],
+              "line": "S19",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [20, 25],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://airmundo.com/en/cologne-bonn-airport/public-transport/",
+          "code": "CGN"
+        }
+      ]
+    },
+    "bergen": {
+      "hubs": [
+        {
+          "name": "Bergen Airport Flesland",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "City centre",
+              "min": [45, 45],
+              "cost": [51, 51],
+              "line": "Bybanen light rail",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 30],
+              "cost": [189, 220],
+              "line": "Flybussen",
+              "note": "Cheaper booked online"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [580, 890],
+              "note": "Fixed price"
+            }
+          ],
+          "url": "https://en.visitbergen.com/visitor-information/travel-information/getting-here/to-bergen-by-plane/bergen-airport-flesland-to-bergen-city-center",
+          "code": "BGO"
+        }
+      ]
+    },
+    "salzburg": {
+      "hubs": [
+        {
+          "name": "Salzburg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old town",
+              "min": [15, 20],
+              "cost": [2.4, 2.6],
+              "line": "10",
+              "easy": true,
+              "note": "Mon to Sat; on Sundays take 2"
+            },
+            {
+              "by": "bus",
+              "to": "Main station",
+              "min": [20, 25],
+              "cost": [2.4, 2.6],
+              "line": "2"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 20],
+              "cost": [20, 25]
+            }
+          ],
+          "url": "https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/public-transportation",
+          "code": "SZG"
+        }
+      ]
+    },
+    "innsbruck": {
+      "hubs": [
+        {
+          "name": "Innsbruck Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre and main station",
+              "min": [20, 20],
+              "cost": [2.8, 2.8],
+              "line": "F",
+              "easy": true,
+              "note": "Every 15 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [10, 15],
+              "cost": [18, 25]
+            }
+          ],
+          "url": "https://www.ivb.at/en/passenger/mobility/airport-express",
+          "code": "INN"
+        }
+      ]
+    },
+    "zagreb": {
+      "hubs": [
+        {
+          "name": "Zagreb Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Main bus station",
+              "min": [35, 45],
+              "cost": [8, 8],
+              "line": "Airport shuttle",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Ban Jelačić Square",
+              "min": [25, 35],
+              "cost": [30, 45]
+            }
+          ],
+          "url": "https://zagreb-airport.hr/en/passengers/to-from-the-airport/by-bus/89",
+          "code": "ZAG"
+        }
+      ]
+    },
+    "ljubljana": {
+      "hubs": [
+        {
+          "name": "Ljubljana Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Bus station",
+              "min": [45, 50],
+              "cost": [4, 4],
+              "easy": true,
+              "note": "Last one around 9 pm"
+            },
+            {
+              "by": "car",
+              "to": "Your door",
+              "min": [30, 35],
+              "cost": [9, 14],
+              "line": "GoOpti shared shuttle",
+              "note": "Book ahead"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [25, 30],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://www.inyourpocket.com/ljubljana/getting-to-and-from-the-airport_130700v",
+          "code": "LJU"
+        }
+      ]
+    },
+    "bratislava": {
+      "hubs": [
+        {
+          "name": "Bratislava Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Main station",
+              "min": [25, 25],
+              "cost": [1.2, 1.2],
+              "line": "61",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 20],
+              "cost": [12, 20]
+            }
+          ],
+          "url": "https://www.bts.aero/en/parking-and-transport/transport-from-the-airport/",
+          "code": "BTS"
+        }
+      ]
+    },
+    "bucharest": {
+      "hubs": [
+        {
+          "name": "Henri Coandă Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Piața Unirii",
+              "min": [45, 60],
+              "cost": [3, 3],
+              "line": "100",
+              "easy": true,
+              "note": "Tap a bank card on board"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [30, 45],
+              "cost": [45, 70],
+              "note": "Order at the touch screens in arrivals"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/bucharest-otp/transport",
+          "code": "OTP"
+        }
+      ]
+    },
+    "sofia": {
+      "hubs": [
+        {
+          "name": "Sofia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Serdika",
+              "min": [18, 20],
+              "cost": [0.8, 0.8],
+              "line": "M4 from Terminal 2",
+              "easy": true,
+              "note": "Free shuttle bus from Terminal 1"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [7, 12],
+              "note": "Use OK Taxi or an app"
+            }
+          ],
+          "url": "https://www.metrosofia.com/en/article/gradskiyat-transport-v-sofiya-preminava-kam-evro-novite-tseni-vlizat-v-sila-ot-1-yanuari-2026",
+          "code": "SOF"
+        }
+      ],
+      "card": "Tap a bank card at the metro gate; no ticket needed."
+    },
+    "tbilisi": {
+      "hubs": [
+        {
+          "name": "Tbilisi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Rustaveli Avenue",
+              "min": [40, 50],
+              "cost": [1, 1],
+              "line": "337",
+              "easy": true,
+              "note": "7 am to 11 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [25, 35],
+              "cost": [25, 40],
+              "note": "Bolt is cheapest"
+            }
+          ],
+          "url": "https://www.tbilisiairport.com/en-EN/bus/page/bus",
+          "code": "TBS"
+        }
+      ],
+      "card": "Tap a bank card on buses and the metro."
+    },
+    "valletta": {
+      "hubs": [
+        {
+          "name": "Malta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Valletta bus terminus",
+              "min": [20, 30],
+              "cost": [3, 3],
+              "line": "Airport Direct TD4",
+              "easy": true,
+              "note": "Cash or contactless on board"
+            },
+            {
+              "by": "bus",
+              "to": "Valletta bus terminus",
+              "min": [25, 35],
+              "cost": [2, 2.5],
+              "line": "X4",
+              "note": "€2.50 in summer"
+            },
+            {
+              "by": "taxi",
+              "to": "Valletta",
+              "min": [20, 25],
+              "cost": [20, 25],
+              "note": "Fixed price at the desk"
+            }
+          ],
+          "url": "https://www.publictransport.com.mt/en/airportdirect",
+          "code": "MLA"
+        }
+      ]
+    },
+    "gdansk": {
+      "hubs": [
+        {
+          "name": "Gdańsk Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Gdańsk Główny",
+              "min": [30, 45],
+              "cost": [3.8, 3.8],
+              "line": "PKM",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Main station",
+              "min": [35, 50],
+              "cost": [3.2, 3.2],
+              "line": "210"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [25, 30],
+              "cost": [50, 80]
+            }
+          ],
+          "url": "https://www.airport.gdansk.pl/passenger-area/transportation/bus-p99.html",
+          "code": "GDN"
+        }
+      ]
+    },
+    "halifax": {
+      "hubs": [
+        {
+          "name": "Halifax Stanfield Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown Halifax",
+              "min": [45, 60],
+              "cost": [4.75, 4.75],
+              "line": "320",
+              "easy": true,
+              "note": "Exact change"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [30, 40],
+              "cost": [64, 70],
+              "note": "Fixed rate from the booth in arrivals"
+            }
+          ],
+          "url": "https://discoverhalifaxns.com/plan/getting-to-and-from-the-halifax-airport/",
+          "code": "YHZ"
+        }
+      ]
+    },
+    "victoria": {
+      "hubs": [
+        {
+          "name": "Victoria Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Downtown",
+              "min": [60, 75],
+              "cost": [6, 6],
+              "line": "88, then 70",
+              "easy": true,
+              "note": "Day pass costs the same"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [25, 35],
+              "cost": [60, 75]
+            }
+          ],
+          "url": "https://princeoftravel.com/airports/victoria-yyj/",
+          "code": "YYJ"
+        }
+      ]
+    },
+    "cairns": {
+      "hubs": [
+        {
+          "name": "Cairns Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your city hotel",
+              "min": [15, 25],
+              "cost": [25, 25],
+              "line": "Airport shuttle",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [10, 15],
+              "cost": [30, 40]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cairns#Get_in",
+          "code": "CNS"
+        }
+      ]
+    },
+    "penang": {
+      "hubs": [
+        {
+          "name": "Penang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Komtar, George Town",
+              "min": [60, 90],
+              "cost": [2, 3],
+              "line": "102 or 401E"
+            },
+            {
+              "by": "taxi",
+              "to": "George Town",
+              "min": [30, 45],
+              "cost": [38, 38],
+              "note": "Prepaid coupon; +50% midnight to 6 am"
+            },
+            {
+              "by": "car",
+              "to": "George Town",
+              "min": [30, 45],
+              "cost": [25, 35],
+              "line": "Grab",
+              "easy": true
+            }
+          ],
+          "url": "https://penangsentral.com/penang_airport/public_transport.htm",
+          "code": "PEN"
+        }
+      ]
+    },
+    "belfast": {
+      "hubs": [
+        {
+          "name": "Belfast International Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 40],
+              "cost": [9.5, 9.5],
+              "line": "Airport Express 300",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [35, 45]
+            }
+          ],
+          "url": "https://www.belfastairport.com/to-from/by-buscoach",
+          "code": "BFS"
+        }
+      ]
+    },
+    "liverpool": {
+      "hubs": [
+        {
+          "name": "Liverpool John Lennon Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Liverpool ONE and Lime Street",
+              "min": [30, 35],
+              "cost": [2, 2],
+              "line": "500",
+              "easy": true,
+              "note": "Every 30 min"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Liverpool#Get_in",
+          "code": "LPL"
+        }
+      ]
+    },
+    "muscat": {
+      "hubs": [
+        {
+          "name": "Muscat Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ruwi",
+              "min": [40, 60],
+              "cost": [1, 1],
+              "line": "Mwasalat 1"
+            },
+            {
+              "by": "car",
+              "to": "Muttrah or Ruwi",
+              "min": [25, 35],
+              "cost": [9, 10],
+              "line": "Taxi app",
+              "easy": true,
+              "note": "Licensed apps at the rank"
+            }
+          ],
+          "url": "https://www.muscatdaily.com/2025/12/15/muscat-airport-ruwi-bus-fare-revised-to-ro1/",
+          "code": "MCT"
+        }
+      ]
+    },
+    "baku": {
+      "hubs": [
+        {
+          "name": "Baku Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "28 May metro and the railway station",
+              "min": [30, 40],
+              "cost": [0.8, 0.8],
+              "line": "Aero Express H1",
+              "easy": true,
+              "note": "Day and night; pay with a BakuCard"
+            },
+            {
+              "by": "taxi",
+              "to": "Old City",
+              "min": [25, 35],
+              "cost": [15, 20]
+            }
+          ],
+          "url": "https://www.airport.az/en/transport/aero-express/",
+          "code": "GYD"
+        }
+      ],
+      "card": "Buy a BakuCard at the machines by the bus stop; one card works for a group."
+    },
+    "amman": {
+      "hubs": [
+        {
+          "name": "Queen Alia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "7th Circle",
+              "min": [45, 60],
+              "cost": [3.3, 3.3],
+              "line": "Sariyah Airport Express",
+              "easy": true,
+              "note": "Every 30 min, 6 am to 1 am"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [35, 50],
+              "cost": [25, 35],
+              "note": "Careem or Uber is cheaper"
+            }
+          ],
+          "url": "https://airconnect.live/en/airports/amman-airport-bus-guide",
+          "code": "AMM"
+        }
+      ]
+    },
+    "christchurch": {
+      "hubs": [
+        {
+          "name": "Christchurch Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 35],
+              "cost": [3, 3],
+              "line": "29",
+              "easy": true,
+              "note": "Tap a bank card; no cash"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [55, 70]
+            }
+          ],
+          "url": "https://metroinfo.co.nz/timetables/getting-to-the-airport",
+          "code": "CHC"
+        }
+      ]
+    },
+    "hobart": {
+      "hubs": [
+        {
+          "name": "Hobart Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [25, 35],
+              "cost": [24, 24],
+              "line": "SkyBus",
+              "easy": true,
+              "note": "Meets main flights"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25],
+              "cost": [50, 60]
+            }
+          ],
+          "url": "https://www.skybus.com.au/hobart-express/fares",
+          "code": "HBA"
+        }
+      ]
+    },
+    "yerevan": {
+      "hubs": [
+        {
+          "name": "Zvartnots Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [30, 45],
+              "cost": [0.8, 0.8],
+              "line": "201 minibus",
+              "note": "Hard with big bags"
+            },
+            {
+              "by": "car",
+              "to": "City centre",
+              "min": [20, 30],
+              "cost": [6, 11],
+              "line": "GG or Yandex Go app",
+              "easy": true
+            }
+          ],
+          "url": "https://airconnect.live/en/airports/yerevan-airport-transport-guide",
+          "code": "EVN"
+        }
+      ]
+    },
+    "bruges": {
+      "hubs": [
+        {
+          "name": "Bruges station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Markt",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [5, 10],
+              "cost": [12, 18]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bruges#Get_in"
+        }
+      ]
+    },
+    "york": {
+      "hubs": [
+        {
+          "name": "York station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "York Minster",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Over the river, inside the walls"
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/york/"
+        }
+      ]
+    },
+    "bath": {
+      "hubs": [
+        {
+          "name": "Bath Spa station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Roman Baths",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/bath-spa/"
+        }
+      ]
+    },
+    "oxford": {
+      "hubs": [
+        {
+          "name": "Oxford station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Carfax and the colleges",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [5, 10],
+              "cost": [8, 12]
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/oxford/"
+        }
+      ]
+    },
+    "cambridge": {
+      "hubs": [
+        {
+          "name": "Cambridge station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Market Square",
+              "min": [20, 25],
+              "cost": [0, 0]
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [10, 15],
+              "cost": [2, 3],
+              "line": "Universal or Citi 1",
+              "easy": true
+            }
+          ],
+          "url": "https://www.nationalrail.co.uk/stations/cambridge/"
+        }
+      ]
     }
   }
 }
