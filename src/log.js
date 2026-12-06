@@ -20,7 +20,7 @@ const lgT = (m) =>
 const lgSpan = (a, b) => stDur(Math.max(5, stMins(b) - stMins(a)));
 const lgControl = (html) => `<div class="lg-control"><span>Sample control</span>${html}</div>`;
 const lgThumb = (x, cls = '') =>
-  `<span class="lg-thumb ${cls}" style="--pos:${x.pos ?? 50}%">${photoTag(x.id, '', false)}</span>`;
+  `<span class="lg-thumb ${cls}" style="--pos:${x.pos ?? 50}%">${photoTag(x.id, '', false, true)}</span>`;
 
 // The mock is scripted around two Kyoto days, so it only opens on a story that has them.
 const logCan = (id) =>
