@@ -10546,3 +10546,51 @@ img.ph-filled {
 .tripteaser .tag {
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------
+   Calm map: fewer words, clearer pins, one filter row
+   ------------------------------------------------------------------ */
+/* Only the top ten of each kind carry a number. The rest are small dots with a full-size
+   tap area around them (the pin's box is 44px, the dot inside it 14px). */
+.map-pin.mini {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  margin: 15px;
+  padding: 0;
+  border-width: 2px;
+  box-shadow: 0 1px 4px #2c282340;
+}
+.map-pin.mini.selected {
+  transform: scale(1.3);
+}
+.map-pin.mini.focused {
+  transform: scale(1.7);
+}
+/* The diet picker only shows with Eat picked; its own display rules must not bring it back. */
+#map-diet[hidden],
+.mapaside .chips > #map-diet[hidden] {
+  display: none !important;
+}
+.map-bottom:empty {
+  display: none;
+}
+.maplist-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.maplist-order > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.maplist-order .icon {
+  width: 16px;
+  height: 16px;
+}
+.maplist-order .inline-link {
+  min-height: 32px;
+}

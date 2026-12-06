@@ -88,8 +88,9 @@ function typesFor(p) {
     ? p.experienceTypes
     : [p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'History'];
 }
-function typeChips(p) {
+function typeChips(p, most = 9) {
   return typesFor(p)
+    .slice(0, most)
     .map((t) => `<span class="typechip type-${t.toLowerCase()}">${esc(t)}</span>`)
     .join('');
 }
@@ -379,7 +380,5 @@ function citiesByVisits() {
 }
 function countryVisitors(country) {
   const a = ARRIVALS[country];
-  return a
-    ? `${compact(a.arrivals)} international visitors · ${a.year}`
-    : 'No comparable visitor figure';
+  return a ? `${compact(a.arrivals)} visitors a year` : '';
 }

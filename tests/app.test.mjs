@@ -1563,6 +1563,33 @@ test('the phone map card steps to the next place by arrow or swipe', async () =>
   await page.context().close();
 });
 
+test('the city map is calm: ten numbers per kind, diet only with Eat, a save heart on the card', async () => {
+  const page = await openApp(browser, origin, { hash: '#/map/tokyo' });
+  await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 1);
+  const nums = await page.$$eval('.map-pin:not(.mini)', (l) => l.map((x) => Number(x.textContent)));
+  assert.ok(nums.length > 0 && nums.every((n) => n >= 1 && n <= 10), `numbered pins: ${nums}`);
+  assert.ok((await page.locator('.map-pin.mini').count()) > 0, 'no quiet dots');
+  assert.equal(await page.locator('.map-pin.mini').first().textContent(), '');
+  // Diet choices hide until Eat is picked, and leave again (reset) when it is not.
+  assert.equal(await page.locator('#map-diet').isVisible(), false);
+  await page.locator('[data-action="map-kind"][data-id="eat"]').click();
+  assert.equal(await page.locator('#map-diet').isVisible(), true);
+  await page.selectOption('#map-diet', 'vegetarian');
+  await page.locator('[data-action="map-kind"][data-id="see"]').click();
+  assert.equal(await page.locator('#map-diet').isVisible(), false);
+  assert.ok((await page.evaluate(() => mapOrder.length)) > 0, 'a hidden diet filter emptied See');
+  // The card saves the place in one tap.
+  const id = await page.evaluate(() => (showMapCard(mapOrder[0]), mapOrder[0]));
+  await page.locator('#map-card [data-action="save"]').click();
+  assert.ok(await page.evaluate((x) => saved(x), id));
+  // The world list says its order in a few words.
+  await go(page, '#/map');
+  await page.locator('.sheet-handle').click();
+  assert.match(await page.innerText('.maplist-order'), /Busiest first/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('saved places are a compact list on phones', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/tokyo' });
   await page.waitForSelector('.cityhero');
