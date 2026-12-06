@@ -295,6 +295,13 @@ for (const id of meta.cityOrder) {
       for (const k of [...new Set([...FOOD, ...Object.keys(l.f)])])
         if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
           err(`phrases ${code}.f.${k}: unknown food word or empty`);
+  // Words to show when unwell (src/help.js HP_FEEL): all eight, or none.
+  const FEEL = ['hurt', 'fever', 'stomach', 'breath', 'allergy', 'ambulance', 'english', 'insured'];
+  for (const [code, l] of Object.entries(ph.langs))
+    if (l.h)
+      for (const k of [...new Set([...FEEL, ...Object.keys(l.h)])])
+        if (!FEEL.includes(k) || typeof l.h[k] !== 'string' || !l.h[k])
+          err(`phrases ${code}.h.${k}: unknown feel word or empty`);
 }
 // How eating works (data/food.json, src/food.js): per country, ordering rows and diet levels.
 {
