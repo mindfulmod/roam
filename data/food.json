@@ -1,0 +1,556 @@
+{
+  "checked": "2026-12",
+  "countries": {
+    "Japan": {
+      "how": [
+        ["sign", "Ramen and set-meal shops: buy a ticket at the machine, hand it over"],
+        ["friends", "Wait at the door to be shown a seat"],
+        ["chat", "Call staff with “Sumimasen!” or the table bell"],
+        ["coin", "Take the bill to the till by the door to pay"],
+        ["cup", "Izakaya add a small starter and seat charge (otōshi)"]
+      ],
+      "veg": [
+        3,
+        "Hard: fish stock (dashi) is in most soups, sauces and noodles. Look for temple food (shōjin ryōri) and vegan cafés."
+      ],
+      "halal": [
+        3,
+        "Few halal places outside Tokyo, Osaka and Kyoto; mirin and sake are in many sauces."
+      ],
+      "gf": [3, "Hard: soy sauce has wheat, and it is in almost everything."],
+      "street": [1, "Festival and market stalls are clean and safe."],
+      "know": "Allergen labels on packs list 8 main allergens; restaurants rarely do, so show your card.",
+      "url": "https://en.wikivoyage.org/wiki/Japan#Eat"
+    },
+    "United States": {
+      "how": [
+        ["friends", "Wait to be seated unless a sign says seat yourself"],
+        ["chat", "Your server takes the order and checks back"],
+        ["card", "The bill comes to the table; pay there by card"],
+        ["cup", "Free tap water and soft drink refills are common"]
+      ],
+      "veg": [1, "Easy: veggie and vegan choices on most menus."],
+      "halal": [2, "Halal places in big cities; few in small towns."],
+      "gf": [1, "Easy: menus often mark gluten-free."],
+      "street": [1, "Food trucks are inspected and safe."],
+      "know": "Portions are big; sharing or taking leftovers home is normal.",
+      "url": "https://en.wikivoyage.org/wiki/United_States_of_America#Eat"
+    },
+    "Canada": {
+      "how": [
+        ["friends", "Wait to be seated unless told to seat yourself"],
+        ["chat", "Your server takes the order and brings the bill"],
+        ["card", "The card machine comes to the table and asks for the tip"],
+        ["coin", "Menu prices leave out tax; it is added to the bill"]
+      ],
+      "veg": [1, "Easy: veggie and vegan choices on most menus."],
+      "halal": [1, "Easy in Toronto, Montréal and Vancouver."],
+      "gf": [1, "Easy: staff know gluten-free."],
+      "street": [1, "Food trucks are inspected and safe."],
+      "url": "https://en.wikivoyage.org/wiki/Canada#Eat"
+    },
+    "United Kingdom": {
+      "how": [
+        ["friends", "Pubs: find a table, then order and pay at the bar"],
+        ["chat", "Restaurants: wait to be seated, order at the table"],
+        ["card", "Cards and phone pay almost everywhere"],
+        ["coin", "Check the bill for a service charge before you tip"]
+      ],
+      "veg": [1, "Easy: veggie and vegan options everywhere."],
+      "halal": [1, "Easy in big cities; fewer in the countryside."],
+      "gf": [1, "Easy: ask staff."],
+      "street": [1, "Markets and food stalls are safe."],
+      "know": "By law, staff must tell you which of the 14 main allergens are in any dish.",
+      "url": "https://en.wikivoyage.org/wiki/United_Kingdom#Eat"
+    },
+    "Australia": {
+      "how": [
+        ["sign", "Cafés: order and pay at the counter, take a number to your table"],
+        ["friends", "Restaurants: wait to be seated"],
+        ["card", "Card and phone pay almost everywhere; small card fees are common"],
+        ["cup", "Free tap water on the table"]
+      ],
+      "veg": [1, "Easy: veggie and vegan choices everywhere."],
+      "halal": [2, "Easy in Sydney and Melbourne; fewer elsewhere."],
+      "gf": [1, "Easy: GF is marked on most menus."],
+      "street": [1, "Safe."],
+      "know": "Some restaurants are BYO: bring your own wine for a small fee.",
+      "url": "https://en.wikivoyage.org/wiki/Australia#Eat"
+    },
+    "New Zealand": {
+      "how": [
+        ["sign", "Cafés: order and pay at the counter"],
+        ["friends", "Restaurants: wait to be seated"],
+        ["card", "Card and phone pay everywhere"],
+        ["cup", "Free tap water on the table"]
+      ],
+      "veg": [1, "Easy: veggie and vegan choices everywhere."],
+      "halal": [2, "In Auckland and other cities."],
+      "gf": [1, "Easy: GF is marked on most menus."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/New_Zealand#Eat"
+    },
+    "Italy": {
+      "how": [
+        ["friends", "Wait to be seated; lunch 12:30 to 2:30, dinner from 7:30"],
+        ["coin", "A small cover charge per person (coperto) is normal"],
+        ["chat", "Ask for the bill: “Il conto, per favore”"],
+        ["cup", "Coffee at the bar: pay at the till first, then order"]
+      ],
+      "veg": [1, "Easy: pasta, pizza and vegetable dishes everywhere."],
+      "halal": [2, "Mainly in big cities; cured pork is in many sauces."],
+      "gf": [1, "Easy: Italy knows coeliac well. Ask for “senza glutine”."],
+      "street": [1, "Street food is safe."],
+      "know": "Kitchens close between lunch and dinner in many towns.",
+      "url": "https://en.wikivoyage.org/wiki/Italy#Eat"
+    },
+    "France": {
+      "how": [
+        ["friends", "Wait to be seated; lunch 12 to 2, dinner from 7:30"],
+        ["list", "The set menu (formule) is the best deal"],
+        ["chat", "The bill comes when you ask: “L’addition, s’il vous plaît”"],
+        ["cup", "Ask for “une carafe d’eau”: tap water is free"]
+      ],
+      "veg": [2, "Easier in cities; fewer choices in the countryside."],
+      "halal": [2, "Easy in big cities."],
+      "gf": [2, "Ask for “sans gluten”; bread and flour sauces are everywhere."],
+      "street": [1, "Safe."],
+      "know": "Kitchens often close between lunch and dinner.",
+      "url": "https://en.wikivoyage.org/wiki/France#Eat"
+    },
+    "Spain": {
+      "how": [
+        ["list", "Lunch is the big meal (2 to 4 pm): try the menú del día"],
+        ["friends", "Tapas bars: stand at the bar and order as you go"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"],
+        ["clock", "Dinner starts around 9 pm"]
+      ],
+      "veg": [
+        2,
+        "Ham and tuna turn up in salads and vegetable dishes; ask “sin carne ni pescado”."
+      ],
+      "halal": [2, "In big cities and the south."],
+      "gf": [1, "Easy: Spain knows coeliac well (“sin gluten”)."],
+      "street": [1, "Safe."],
+      "know": "Ham and chorizo hide in many vegetable dishes.",
+      "url": "https://en.wikivoyage.org/wiki/Spain#Eat"
+    },
+    "Portugal": {
+      "how": [
+        ["friends", "Wait to be seated; tables are often shared at lunch"],
+        ["coin", "Bread, olives and butter set on the table are charged if you eat them"],
+        ["list", "The dish of the day (prato do dia) is the best deal"],
+        ["chat", "Ask for the bill: “A conta, por favor”"]
+      ],
+      "veg": [2, "Easy in Lisbon and Porto; stews elsewhere use meat."],
+      "halal": [2, "In Lisbon."],
+      "gf": [2, "Ask for “sem glúten”."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Portugal#Eat"
+    },
+    "Greece": {
+      "how": [
+        ["friends", "Seat yourself in most tavernas"],
+        ["list", "Share plates (mezedes) for the table"],
+        ["coin", "Bread and water may be added to the bill"],
+        ["chat", "Ask for the bill: “To logariasmó, parakaló”"]
+      ],
+      "veg": [2, "Many vegetable dishes; fasting food (nistísimo) is vegan."],
+      "halal": [3, "Rare outside Athens."],
+      "gf": [2, "Grilled food and salads help; ask about flour in sauces."],
+      "street": [1, "Gyros and souvlaki stands are safe."],
+      "know": "Dinner starts late, often 9 pm or after.",
+      "url": "https://en.wikivoyage.org/wiki/Greece#Eat"
+    },
+    "Germany": {
+      "how": [
+        ["friends", "Seat yourself in casual places; shared tables are normal"],
+        ["cup", "Water is not free; still water: “stilles Wasser”"],
+        ["coin", "Some places take cash only"],
+        ["chat", "Pay at the table; say the total you want to pay, tip included"]
+      ],
+      "veg": [1, "Easy in cities; sausage and pork lead in the country."],
+      "halal": [1, "Easy: Turkish places everywhere."],
+      "gf": [2, "Ask for “glutenfrei”; bread and beer are everywhere."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Germany#Eat"
+    },
+    "Austria": {
+      "how": [
+        ["friends", "Seat yourself in casual places"],
+        ["cup", "A glass of tap water often comes with coffee"],
+        ["coin", "Cash is still common"],
+        ["chat", "Pay at the table and round up"]
+      ],
+      "veg": [2, "Easier in Vienna; meat leads elsewhere."],
+      "halal": [2, "In Vienna."],
+      "gf": [2, "Ask for “glutenfrei”."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Austria#Eat"
+    },
+    "Switzerland": {
+      "how": [
+        ["friends", "Wait to be seated"],
+        ["coin", "Service is in the price"],
+        ["card", "Cards and TWINT almost everywhere"],
+        ["cup", "Tap water is fine; ask for it"]
+      ],
+      "veg": [1, "Easy in cities."],
+      "halal": [2, "In Zürich and Geneva."],
+      "gf": [1, "Easy: ask for “glutenfrei” or “sans gluten”."],
+      "street": [1, "Safe."],
+      "know": "Eating out is dear; supermarket deli counters help.",
+      "url": "https://en.wikivoyage.org/wiki/Switzerland#Eat"
+    },
+    "Netherlands": {
+      "how": [
+        ["friends", "Seat yourself in cafés"],
+        ["card", "Debit card or phone; some places take no cash"],
+        ["cup", "Tap water is fine; you may need to ask"],
+        ["chat", "Wave for the bill; staff will not rush you"]
+      ],
+      "veg": [1, "Easy: veggie and vegan choices everywhere."],
+      "halal": [1, "Easy in big cities."],
+      "gf": [2, "Ask for “glutenvrij”."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Netherlands#Eat"
+    },
+    "Czechia": {
+      "how": [
+        ["friends", "Seat yourself in pubs; shared tables are normal"],
+        ["list", "Staff tick your beers on a paper slip"],
+        ["coin", "Bread and nibbles on the table are charged if eaten"],
+        ["chat", "Pay at the table; say the total, tip included"]
+      ],
+      "veg": [2, "Easy in Prague; fried cheese elsewhere."],
+      "halal": [2, "In Prague."],
+      "gf": [2, "Ask for “bez lepku”."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Czech_Republic#Eat"
+    },
+    "Poland": {
+      "how": [
+        ["sign", "Milk bars (bar mleczny): order and pay at the counter, cheap"],
+        ["friends", "Seat yourself in casual places"],
+        ["card", "Card and phone pay everywhere"],
+        ["chat", "Saying “dziękuję” as you pay means “keep the change”"]
+      ],
+      "veg": [1, "Easy: pierogi with cheese, potato or cabbage."],
+      "halal": [2, "In big cities."],
+      "gf": [2, "Ask for “bez glutenu”."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Poland#Eat"
+    },
+    "Croatia": {
+      "how": [
+        ["friends", "Seat yourself in konobas and cafés"],
+        ["list", "Fresh fish is priced by the kilo"],
+        ["card", "Cards widely; cash for small places"],
+        ["chat", "Ask for the bill: “Račun, molim”"]
+      ],
+      "veg": [2, "Easier on the coast; grilled meat leads inland."],
+      "halal": [3, "Rare."],
+      "gf": [2, "Grilled fish and salads help."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Croatia#Eat"
+    },
+    "Türkiye": {
+      "how": [
+        ["friends", "Seat yourself in casual places (lokanta)"],
+        ["list", "In a lokanta, point at the dishes on show"],
+        ["coin", "Bread is free; some places add a service charge"],
+        ["chat", "Ask for the bill: “Hesap, lütfen”"]
+      ],
+      "veg": [2, "Many olive-oil vegetable dishes (zeytinyağlı); check for meat stock."],
+      "halal": [1, "Easy: meat is halal almost everywhere."],
+      "gf": [2, "Bread comes with everything; grills and salads help."],
+      "street": [1, "Mostly safe; pick busy stalls."],
+      "know": "Pork is rare; alcohol is easy to find in cities.",
+      "url": "https://en.wikivoyage.org/wiki/Turkey#Eat"
+    },
+    "Mexico": {
+      "how": [
+        ["friends", "Seat yourself in casual places"],
+        ["chat", "The bill comes only when you ask: “La cuenta, por favor”"],
+        ["coin", "Carry cash for small places and stalls"],
+        ["cup", "Drinks and ice in restaurants use purified water"]
+      ],
+      "veg": [2, "Ask for “sin carne”; beans can be cooked with lard."],
+      "halal": [3, "Rare."],
+      "gf": [1, "Easy: corn tortillas are gluten-free."],
+      "street": [2, "Pick busy stalls; skip raw salsas if your stomach is tender."],
+      "know": "Lard (manteca) is in many beans and tamales.",
+      "url": "https://en.wikivoyage.org/wiki/Mexico#Eat"
+    },
+    "Colombia": {
+      "how": [
+        ["list", "Lunch menu (menú del día): soup, main and drink, cheap"],
+        ["friends", "Seat yourself in casual places"],
+        ["coin", "A 10% tip (propina) is suggested on the bill; you can say no"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"]
+      ],
+      "veg": [2, "Growing in cities; soups often use meat stock."],
+      "halal": [3, "Rare."],
+      "gf": [1, "Easy: arepas are corn."],
+      "street": [2, "Pick busy stalls; cut fruit is riskier."],
+      "url": "https://en.wikivoyage.org/wiki/Colombia#Eat"
+    },
+    "Peru": {
+      "how": [
+        ["list", "Lunch menú: starter, main and drink, cheap"],
+        ["friends", "Seat yourself in casual places"],
+        ["coin", "Cash for small places; some add 10% service"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"]
+      ],
+      "veg": [2, "Easier in Lima and Cusco; ask for “sin carne”."],
+      "halal": [3, "Rare."],
+      "gf": [1, "Easy: potatoes, rice and corn are everywhere."],
+      "street": [3, "Pick busy stalls; eat ceviche only at busy places, at lunch."],
+      "know": "Ceviche is a lunch dish, best before 3 pm.",
+      "url": "https://en.wikivoyage.org/wiki/Peru#Eat"
+    },
+    "Ecuador": {
+      "how": [
+        ["list", "Lunch (almuerzo): soup, main and juice, cheap"],
+        ["friends", "Seat yourself in casual places"],
+        ["coin", "10% service and tax are often added"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"]
+      ],
+      "veg": [2, "Easier in Quito and Cuenca; soups often use meat stock."],
+      "halal": [3, "Rare."],
+      "gf": [1, "Easy: rice, potatoes, corn and plantain."],
+      "street": [3, "Pick busy stalls; skip raw salads."],
+      "url": "https://en.wikivoyage.org/wiki/Ecuador#Eat"
+    },
+    "Chile": {
+      "how": [
+        ["friends", "Wait to be seated"],
+        ["coin", "A 10% tip is suggested on the bill"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"],
+        ["clock", "Lunch is the big meal; dinner from 8:30"]
+      ],
+      "veg": [2, "Easy in Santiago; fewer choices elsewhere."],
+      "halal": [3, "Rare."],
+      "gf": [2, "Ask for “sin gluten”; bread comes with everything."],
+      "street": [1, "Mostly safe."],
+      "url": "https://en.wikivoyage.org/wiki/Chile#Eat"
+    },
+    "Argentina": {
+      "how": [
+        ["friends", "Wait to be seated; dinner from 9 pm"],
+        ["coin", "A bread and table charge (cubierto) is common"],
+        ["chat", "Ask for the bill: “La cuenta, por favor”"],
+        ["card", "Cash in pesos can get a better price"]
+      ],
+      "veg": [2, "Pizza, pasta and empanadas help; it is a beef country."],
+      "halal": [3, "Rare."],
+      "gf": [1, "Easy: “sin TACC” marks gluten-free."],
+      "street": [1, "Safe."],
+      "know": "Steak comes medium unless you ask for “jugoso” (rare).",
+      "url": "https://en.wikivoyage.org/wiki/Argentina#Eat"
+    },
+    "Brazil": {
+      "how": [
+        ["list", "Buffets “por quilo”: fill a plate, pay by weight"],
+        ["friends", "Seat yourself in casual places"],
+        ["coin", "10% service is usually added to the bill"],
+        ["card", "Cards and Pix almost everywhere"]
+      ],
+      "veg": [2, "Buffets help; beans may be cooked with pork."],
+      "halal": [3, "Rare outside São Paulo."],
+      "gf": [1, "Easy: packs must say if they contain gluten; tapioca is gluten-free."],
+      "street": [2, "Pick busy stalls."],
+      "url": "https://en.wikivoyage.org/wiki/Brazil#Eat"
+    },
+    "China": {
+      "how": [
+        ["list", "Picture menus, or scan the table’s QR code to order"],
+        ["friends", "Dishes are shared by the table"],
+        ["phone", "Pay with Alipay or WeChat Pay; many places take no foreign card"],
+        ["cup", "Tea or hot water is served; drink bottled water"]
+      ],
+      "veg": [2, "Buddhist vegetarian places exist; elsewhere meat stock and lard are common."],
+      "halal": [2, "Hui and Uyghur restaurants in every city; look for 清真."],
+      "gf": [3, "Hard: soy sauce and wheat are in most dishes."],
+      "street": [2, "Pick busy stalls cooking hot food."],
+      "url": "https://en.wikivoyage.org/wiki/China#Eat"
+    },
+    "Hong Kong SAR": {
+      "how": [
+        ["friends", "Share tables at busy places"],
+        ["list", "Dim sum: tick a paper card; tea is topped up free"],
+        ["coin", "10% service is added at restaurants"],
+        ["card", "Octopus card pays at many cafés"]
+      ],
+      "veg": [2, "Buddhist vegetarian places exist; oyster sauce and meat stock are common."],
+      "halal": [2, "A few halal places, many near the Kowloon Mosque."],
+      "gf": [3, "Hard: soy sauce is in most dishes."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Hong_Kong#Eat"
+    },
+    "Taiwan": {
+      "how": [
+        ["list", "Tick the paper menu with a pencil and hand it in"],
+        ["coin", "Night markets: cash, pay at each stall"],
+        ["card", "EasyCard pays at convenience stores"],
+        ["friends", "Seat yourself; tables are shared"]
+      ],
+      "veg": [1, "Easy: many Buddhist vegetarian places (素食)."],
+      "halal": [2, "Some in Taipei; look for the halal sign."],
+      "gf": [3, "Hard: soy sauce and wheat are in most dishes."],
+      "street": [1, "Night market food is safe; pick busy stalls."],
+      "url": "https://en.wikivoyage.org/wiki/Taiwan#Eat"
+    },
+    "South Korea": {
+      "how": [
+        ["list", "Many places want one dish per person; barbecue often needs two"],
+        ["chat", "Press the call button on the table"],
+        ["coin", "Pay at the counter by the door"],
+        ["cup", "Water is free; serve yourself"]
+      ],
+      "veg": [3, "Hard: anchovy stock and fish sauce are in most dishes, even kimchi."],
+      "halal": [2, "In Seoul’s Itaewon; rare elsewhere."],
+      "gf": [3, "Hard: soy sauce and gochujang have wheat."],
+      "street": [1, "Street food is safe."],
+      "know": "Side dishes (banchan) are free and refilled.",
+      "url": "https://en.wikivoyage.org/wiki/South_Korea#Eat"
+    },
+    "Thailand": {
+      "how": [
+        ["friends", "Seat yourself at most casual places"],
+        ["list", "Point at the menu; dishes come as they are ready, to share"],
+        ["coin", "Pay at the table: say “check bin”"],
+        ["cup", "Ice in tubes with a hole is factory-made and safe"]
+      ],
+      "veg": [2, "Ask for “jay” (vegan) food; fish sauce is in most dishes."],
+      "halal": [2, "Easy in the south and in Bangkok’s Muslim areas; look for the halal sign."],
+      "gf": [2, "Rice and rice noodles help; soy and oyster sauces have wheat."],
+      "street": [2, "Mostly fine: pick busy stalls cooking to order."],
+      "know": "Say “mai phet” for not spicy.",
+      "url": "https://en.wikivoyage.org/wiki/Thailand#Eat"
+    },
+    "Vietnam": {
+      "how": [
+        ["friends", "Sit on the low stools; many stalls make one dish"],
+        ["list", "Point at what others are eating"],
+        ["coin", "Pay at the end, in cash"],
+        ["cup", "Ice in cities is made from clean water"]
+      ],
+      "veg": [2, "Look for “chay” (Buddhist vegan) places; fish sauce is in most food."],
+      "halal": [3, "Rare, apart from a few places in Ho Chi Minh City."],
+      "gf": [2, "Rice noodles and rice paper help; soy sauce has wheat."],
+      "street": [2, "Pick busy stalls cooking hot food."],
+      "know": "Herbs come raw on the side; skip them if your stomach is tender.",
+      "url": "https://en.wikivoyage.org/wiki/Vietnam#Eat"
+    },
+    "Malaysia": {
+      "how": [
+        ["list", "Hawker centres: order at each stall, pay when served"],
+        ["friends", "Find a table first; tables are shared"],
+        ["cup", "A drinks seller comes to your table"],
+        ["coin", "Cash at stalls; cards in restaurants"]
+      ],
+      "veg": [2, "Indian and Chinese Buddhist vegetarian places are easy to find."],
+      "halal": [1, "Easy: most food is halal; look for the JAKIM halal sign."],
+      "gf": [2, "Rice helps; soy sauce has wheat."],
+      "street": [1, "Hawker food is safe; pick busy stalls."],
+      "know": "Chinese stalls may serve pork; the halal sign tells you.",
+      "url": "https://en.wikivoyage.org/wiki/Malaysia#Eat"
+    },
+    "Singapore": {
+      "how": [
+        ["list", "Hawker centres: order and pay at each stall"],
+        ["friends", "A tissue packet on a seat means it is taken"],
+        ["sign", "Return your tray: it is the rule at hawker centres"],
+        ["coin", "Restaurants add 10% service and 9% tax"]
+      ],
+      "veg": [1, "Easy: Indian and Buddhist vegetarian stalls everywhere."],
+      "halal": [1, "Easy: look for the halal sign at stalls."],
+      "gf": [2, "Rice helps; soy sauce has wheat."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/Singapore#Eat"
+    },
+    "Indonesia": {
+      "how": [
+        ["list", "Warungs: point at the dishes, or get mixed rice (nasi campur)"],
+        ["friends", "Seat yourself"],
+        ["coin", "Cash at warungs; cards in cafés"],
+        ["cup", "At small stalls, ask for “tanpa es” (no ice)"]
+      ],
+      "veg": [2, "Tempeh and tofu are everywhere; shrimp paste hides in sambal."],
+      "halal": [1, "Easy: most food is halal, Bali less so."],
+      "gf": [2, "Rice helps; sweet soy sauce can have wheat."],
+      "street": [2, "Pick busy stalls cooking hot food."],
+      "know": "Bali is mostly Hindu, so pork is common there.",
+      "url": "https://en.wikivoyage.org/wiki/Indonesia#Eat"
+    },
+    "India": {
+      "how": [
+        ["friends", "Seat yourself in casual places; the waiter takes the order"],
+        ["food", "Eat with your right hand; ask for a spoon any time"],
+        ["chat", "Ask for the bill; pay at the table or the counter"],
+        ["coin", "Many places add a service charge; check the bill"]
+      ],
+      "veg": [1, "Easiest anywhere: many places are fully vegetarian (“pure veg”)."],
+      "halal": [1, "Easy: halal meat is common, and many places serve no pork."],
+      "gf": [2, "Rice dishes help; wheat breads are everywhere."],
+      "street": [3, "Pick busy stalls cooking hot food; skip salads, cut fruit and ice."],
+      "know": "Spice runs high: ask for “less spicy”.",
+      "url": "https://en.wikivoyage.org/wiki/India#Eat"
+    },
+    "Egypt": {
+      "how": [
+        ["friends", "Seat yourself in casual places"],
+        ["sign", "Koshary and fuul shops: order and pay at the counter first"],
+        ["coin", "Restaurants add service and tax to the bill"],
+        ["chat", "Agree on the price first at stalls"]
+      ],
+      "veg": [1, "Easy: koshary, fuul and falafel (ta’ameya) are vegan."],
+      "halal": [1, "Halal everywhere."],
+      "gf": [2, "Bread comes with everything; rice and grills help."],
+      "street": [3, "Pick very busy stalls cooking hot food; skip salads and ice."],
+      "know": "In Ramadan many places close by day and open at sunset.",
+      "url": "https://en.wikivoyage.org/wiki/Egypt#Eat"
+    },
+    "Morocco": {
+      "how": [
+        ["friends", "Seat yourself in cafés and food stalls"],
+        ["list", "Share plates and scoop with bread, using your right hand"],
+        ["chat", "Agree on prices first at stalls in the souks"],
+        ["cup", "Mint tea is the welcome"]
+      ],
+      "veg": [2, "Vegetable tagines and couscous, but the stock may be meat."],
+      "halal": [1, "Halal everywhere."],
+      "gf": [2, "Bread and couscous (wheat) are everywhere."],
+      "street": [2, "Pick busy stalls cooking hot food."],
+      "know": "In Ramadan many places close by day and open at sunset.",
+      "url": "https://en.wikivoyage.org/wiki/Morocco#Eat"
+    },
+    "United Arab Emirates": {
+      "how": [
+        ["friends", "Wait to be seated"],
+        ["coin", "Service and tax are often added to the bill"],
+        ["card", "Cards almost everywhere"],
+        ["clock", "In Ramadan, eat discreetly in public by day"]
+      ],
+      "veg": [1, "Easy: Indian and Lebanese food has plenty."],
+      "halal": [1, "Halal everywhere; pork only in marked places."],
+      "gf": [1, "Easy in Dubai and Abu Dhabi."],
+      "street": [1, "Safe."],
+      "url": "https://en.wikivoyage.org/wiki/United_Arab_Emirates#Eat"
+    },
+    "South Africa": {
+      "how": [
+        ["friends", "Wait to be seated"],
+        ["chat", "Your server takes the order and brings the bill"],
+        ["card", "The card machine comes to the table"],
+        ["food", "Braai (barbecue) is the classic meal"]
+      ],
+      "veg": [1, "Easy in cities."],
+      "halal": [1, "Easy: Cape Town has many halal places."],
+      "gf": [2, "Easier in cities; ask."],
+      "street": [2, "Pick busy places."],
+      "url": "https://en.wikivoyage.org/wiki/South_Africa#Eat"
+    }
+  }
+}

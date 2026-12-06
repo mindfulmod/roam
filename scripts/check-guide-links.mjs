@@ -1,5 +1,5 @@
 // Checks every source link in the traveller's quick guide (data/guide.json) and the Getting in
-// cards (data/arrival.json) and Getting around cards (data/around.json) answers. Runs in
+// cards (data/arrival.json), Getting around cards (data/around.json) and eating cards (data/food.json) answers. Runs in
 // Actions (guide-links.yml), as most of these sites can't be reached from the build container.
 import { readFile } from 'node:fs/promises';
 
@@ -8,6 +8,7 @@ const arrival = JSON.parse(
   await readFile(new URL('../data/arrival.json', import.meta.url), 'utf8'),
 );
 const around = JSON.parse(await readFile(new URL('../data/around.json', import.meta.url), 'utf8'));
+const food = JSON.parse(await readFile(new URL('../data/food.json', import.meta.url), 'utf8'));
 // Airport and rail sites often turn away scripts (403) while the page opens fine in a browser.
 const arrivalUrls = new Set([
   ...Object.values(arrival.cities).flatMap((a) => a.hubs.map((h) => h.url)),
@@ -20,6 +21,7 @@ const urls = [
     ),
     ...Object.values(arrival.cities).flatMap((a) => a.hubs.map((h) => h.url)),
     ...Object.values(around.cities).flatMap((a) => [a.url, a.src].filter(Boolean)),
+    ...Object.values(food.countries).map((f) => f.url.replace(/#.*/, '')),
   ]),
 ];
 const bad = [];
