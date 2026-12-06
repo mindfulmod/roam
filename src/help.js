@@ -49,7 +49,13 @@ function helpBody(c) {
       : `Contact your embassy: ${external(helpMaps(c, home ? `${home} embassy` : 'embassy'), 'find it on the map')}`
   }</li><li>A photo of your passport on your phone makes it quicker.</li></ol>`;
   const lost = `<ol class="help-steps"><li>Lock your card in your bank app, or call the number on its back.</li><li>Find your phone from any browser: ${external('https://www.icloud.com/find', 'iPhone')} · ${external('https://www.google.com/android/find', 'Android')}</li><li>A police report helps with insurance.</li></ol>`;
-  const scam = `${watch ? `<p class="help-watch">${esc(watch)}</p>` : ''}<p class="help-tip">${icon('coin')}Ask the price first. It’s fine to smile and walk away.</p>`;
+  // The city's known tricks (src/safe.js), each one line.
+  const tricks = (c.safe?.tricks || [])
+    .map(
+      ([ico, name, tell]) => `<li>${icon(ico)}<span><b>${esc(name)}</b> ${esc(tell)}</span></li>`,
+    )
+    .join('');
+  const scam = `${watch ? `<p class="help-watch">${esc(watch)}</p>` : ''}${tricks ? `<ul class="sf-list">${tricks}</ul>` : ''}<p class="help-tip">${icon('coin')}Ask the price first. It’s fine to smile and walk away.</p>`;
   return `${calls ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
 }
 
