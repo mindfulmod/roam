@@ -1289,6 +1289,600 @@
       "last": "Buses ~23:30",
       "tip": "The centre is flat and walkable; ride Sevici bikes along the river. Summer afternoons are very hot.",
       "url": "https://en.wikivoyage.org/wiki/Seville#Get_around"
+    },
+    "honolulu": {
+      "pay": [
+        ["ic", "HOLO card"],
+        ["app", "HOLO app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [3, 3],
+      "taxi": [20, 30],
+      "last": "Some buses run all night",
+      "tip": "TheBus reaches most beaches and hikes, but not with big luggage or surfboards.",
+      "url": "https://en.wikivoyage.org/wiki/Honolulu#Get_around"
+    },
+    "san-diego": {
+      "pay": [
+        ["app", "PRONTO app"],
+        ["ic", "PRONTO card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2.5, 2.5],
+      "taxi": [15, 25],
+      "last": "Trolley ~00:00",
+      "tip": "The trolley runs to the Mexican border at San Ysidro. Old Town to the Gaslamp is one ride.",
+      "url": "https://en.wikivoyage.org/wiki/San_Diego#Get_around"
+    },
+    "seattle": {
+      "pay": [
+        ["ic", "ORCA card"],
+        ["phone", "ORCA in your phone's wallet"],
+        ["app", "Transit GO app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [3, 3.25],
+      "taxi": [18, 30],
+      "last": "Link light rail ~01:00",
+      "tip": "Link light rail runs from the airport to downtown and the university.",
+      "url": "https://en.wikivoyage.org/wiki/Seattle#Get_around"
+    },
+    "miami": {
+      "pay": [
+        ["tap", "Bank card tap on Metrorail, buses"],
+        ["ic", "EASY Card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2.25, 2.25],
+      "taxi": [15, 30],
+      "last": "Metrorail ~00:00",
+      "tip": "The downtown Metromover loop is free. Miami Beach is easiest by car or ride.",
+      "url": "https://en.wikivoyage.org/wiki/Miami#Get_around"
+    },
+    "orlando": {
+      "pay": [
+        ["app", "Card in Uber or Lyft"],
+        ["cash", "LYNX buses: card or app"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2, 2],
+      "taxi": [20, 40],
+      "tip": "The parks are far apart: plan on rides or a car. Many hotels run free park shuttles.",
+      "url": "https://en.wikivoyage.org/wiki/Orlando#Get_around"
+    },
+    "new-orleans": {
+      "pay": [
+        ["app", "Le Pass app tickets"],
+        ["cash", "Exact cash on streetcars"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [1.25, 1.25],
+      "taxi": [12, 25],
+      "last": "Some streetcars run all night",
+      "tip": "The St. Charles streetcar is the nicest ride in town. Take a ride after dark rather than walking far.",
+      "url": "https://en.wikivoyage.org/wiki/New_Orleans#Get_around"
+    },
+    "brisbane": {
+      "pay": [
+        ["tap", "Bank card or phone tap everywhere"],
+        ["ic", "go card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [0.5, 0.5],
+      "taxi": [20, 35],
+      "last": "Trains ~00:00; later Fri, Sat",
+      "tip": "Every bus, train and ferry ride is 50 cents. The free CityHopper ferry crosses the river.",
+      "url": "https://en.wikivoyage.org/wiki/Brisbane#Get_around",
+      "src": "https://www.translink.com.au/tickets-and-fares/contactless-payments/how-to-use-contactless-payments"
+    },
+    "auckland": {
+      "pay": [
+        ["tap", "Bank card tap: buses, trains, ferries"],
+        ["ic", "AT HOP card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Zoomy", "taxi"]
+      ],
+      "ride": [2.5, 5],
+      "taxi": [25, 40],
+      "last": "About midnight",
+      "tip": "Bank card rides stop at $20 a day. Waiheke ferries take tickets, not bank cards.",
+      "url": "https://en.wikivoyage.org/wiki/Auckland#Get_around",
+      "src": "https://at.govt.nz/bus-train-ferry/contactless-payments/using-contactless-payments-on-auckland-public-transport"
+    },
+    "oslo": {
+      "pay": [
+        ["app", "Ruter app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [44, 46],
+      "taxi": [250, 400],
+      "last": "Metro ~00:30; night buses Fri, Sat",
+      "tip": "One ticket covers metro, trams, buses and the island ferries for an hour.",
+      "url": "https://en.wikivoyage.org/wiki/Oslo#Get_around"
+    },
+    "helsinki": {
+      "pay": [
+        ["tap", "Bank card tap at HSL readers"],
+        ["app", "HSL app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [3.2, 3.2],
+      "taxi": [20, 30],
+      "last": "Metro ~23:30",
+      "tip": "Bank card rides stop at a day ticket's price. The Suomenlinna ferry is a normal ride.",
+      "url": "https://en.wikivoyage.org/wiki/Helsinki#Get_around",
+      "src": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment"
+    },
+    "frankfurt": {
+      "pay": [
+        ["app", "RMV app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.5, 4],
+      "taxi": [15, 25],
+      "last": "U-Bahn ~01:00; night buses",
+      "tip": "No gates: buy before you ride; inspectors fine on the spot. A day ticket often pays off.",
+      "url": "https://en.wikivoyage.org/wiki/Frankfurt#Get_around"
+    },
+    "zurich": {
+      "pay": [
+        ["app", "ZVV or SBB app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2.8, 4.6],
+      "taxi": [30, 50],
+      "last": "Trams ~00:30; night lines Fri, Sat",
+      "tip": "Taxis are very dear; trams go almost everywhere. Lake boats are part of the same tickets.",
+      "url": "https://en.wikivoyage.org/wiki/Z%C3%BCrich#Get_around"
+    },
+    "brussels": {
+      "pay": [
+        ["tap", "Bank card or phone tap everywhere"],
+        ["ic", "MOBIB card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2.1, 2.6],
+      "taxi": [15, 25],
+      "last": "Metro ~00:30",
+      "tip": "The centre is small and walkable. Keep bags close around Gare du Midi and the metro.",
+      "url": "https://en.wikivoyage.org/wiki/Brussels#Get_around"
+    },
+    "doha": {
+      "pay": [["ic", "Travel card (metro, buses)"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"],
+        ["Karwa", "taxi"]
+      ],
+      "ride": [2, 2],
+      "taxi": [20, 40],
+      "last": "Metro ~23:00; Fri ~01:00",
+      "tip": "Metro cars have a family class. Free metrolink buses run from many stations.",
+      "url": "https://en.wikivoyage.org/wiki/Doha#Get_around"
+    },
+    "abu-dhabi": {
+      "pay": [
+        ["ic", "Hafilat card"],
+        ["app", "Card in Uber or Careem"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "ride": [2, 4],
+      "taxi": [25, 50],
+      "tip": "Sights are far apart and it's hot: taxis are cheap and the easy way round.",
+      "url": "https://en.wikivoyage.org/wiki/Abu_Dhabi#Get_around"
+    },
+    "macau": {
+      "pay": [
+        ["ic", "Macau Pass card"],
+        ["cash", "Exact coins on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Macau taxi app", "taxi"]
+      ],
+      "ride": [6, 6],
+      "taxi": [60, 100],
+      "last": "Buses ~00:00",
+      "tip": "Big hotels run free shuttle buses between the ferry piers, the airport and their casinos.",
+      "url": "https://en.wikivoyage.org/wiki/Macau#Get_around"
+    },
+    "krakow": {
+      "pay": [
+        ["tap", "Bank card tap at tram machines"],
+        ["app", "Jakdojade app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [4, 6],
+      "taxi": [25, 40],
+      "last": "Trams ~23:30; night trams",
+      "tip": "The Old Town and Kazimierz are a walk apart. Validate paper tickets on board.",
+      "url": "https://en.wikivoyage.org/wiki/Krak%C3%B3w#Get_around"
+    },
+    "dubrovnik": {
+      "pay": [
+        ["cash", "Cash or card on Libertas buses"],
+        ["app", "Libertas app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [2, 2.7],
+      "taxi": [15, 30],
+      "tip": "The old town is car-free. Buses up to Pile Gate are packed when cruise ships are in.",
+      "url": "https://en.wikivoyage.org/wiki/Dubrovnik#Get_around"
+    },
+    "valencia": {
+      "pay": [
+        ["tap", "Bank card tap on EMT buses"],
+        ["ic", "SUMA card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "ride": [1.5, 1.5],
+      "taxi": [8, 15],
+      "last": "Metro ~00:00",
+      "tip": "The Turia gardens make a green, car-free path across the city by foot or Valenbisi bike.",
+      "url": "https://en.wikivoyage.org/wiki/Valencia#Get_around"
+    },
+    "malaga": {
+      "pay": [
+        ["tap", "Bank card tap on EMT buses"],
+        ["cash", "Cash on board"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "ride": [1.4, 1.4],
+      "taxi": [8, 15],
+      "last": "Buses ~23:30",
+      "tip": "The old centre, the port and the Alcazaba are all a short walk apart.",
+      "url": "https://en.wikivoyage.org/wiki/M%C3%A1laga#Get_around"
+    },
+    "granada": {
+      "pay": [["cash", "Cash or card on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "ride": [1.4, 1.4],
+      "taxi": [8, 15],
+      "last": "Buses ~23:00",
+      "tip": "Small C30 to C35 buses climb to the Alhambra and the Albaicín, saving steep walks.",
+      "url": "https://en.wikivoyage.org/wiki/Granada#Get_around"
+    },
+    "lyon": {
+      "pay": [
+        ["app", "TCL app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["G7", "taxi"]
+      ],
+      "ride": [2.1, 2.2],
+      "taxi": [15, 25],
+      "last": "Metro ~00:30",
+      "tip": "The funiculars up to Fourvière use a normal ticket.",
+      "url": "https://en.wikivoyage.org/wiki/Lyon#Get_around"
+    },
+    "marseille": {
+      "pay": [
+        ["app", "RTM app tickets"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [1.7, 2],
+      "taxi": [15, 25],
+      "last": "Metro ~00:30",
+      "tip": "The little ferry across the Old Port is nearly free. Hold bags close in the metro.",
+      "url": "https://en.wikivoyage.org/wiki/Marseille#Get_around"
+    },
+    "tel-aviv": {
+      "pay": [
+        ["ic", "Rav-Kav card"],
+        ["app", "Moovit or HopOn app"],
+        ["no", "No cash on buses"]
+      ],
+      "apps": [
+        ["Moovit", "map"],
+        ["Google Maps", "map"],
+        ["Gett", "taxi"],
+        ["Yango", "taxi"]
+      ],
+      "ride": [5.5, 8],
+      "taxi": [35, 60],
+      "last": "Few buses on Shabbat",
+      "tip": "Most buses and trains stop from Friday afternoon to Saturday evening. Bike lanes run along the sea.",
+      "url": "https://en.wikivoyage.org/wiki/Tel_Aviv#Get_around"
+    },
+    "jerusalem": {
+      "pay": [
+        ["ic", "Rav-Kav card"],
+        ["app", "Moovit or HopOn app"],
+        ["no", "No cash on buses"]
+      ],
+      "apps": [
+        ["Moovit", "map"],
+        ["Google Maps", "map"],
+        ["Gett", "taxi"],
+        ["Yango", "taxi"]
+      ],
+      "ride": [5.5, 8],
+      "taxi": [35, 60],
+      "last": "No light rail on Shabbat",
+      "tip": "Transit stops from Friday afternoon to Saturday evening. The Old City is walking only.",
+      "url": "https://en.wikivoyage.org/wiki/Jerusalem#Get_around"
+    },
+    "jaipur": {
+      "pay": [
+        ["app", "Card in Uber or Ola"],
+        ["cash", "Cash for autos"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"],
+        ["Rapido", "taxi"]
+      ],
+      "taxi": [150, 300],
+      "tip": "Agree auto-rickshaw fares first, or book one in Uber or Ola. Amber Fort is a 30-minute ride out.",
+      "url": "https://en.wikivoyage.org/wiki/Jaipur#Get_around"
+    },
+    "agra": {
+      "pay": [
+        ["app", "Card in Uber or Ola"],
+        ["cash", "Cash for autos"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"]
+      ],
+      "taxi": [150, 300],
+      "tip": "Only electric carts and walkers go near the Taj Mahal. Ignore touts offering 'shortcuts'.",
+      "url": "https://en.wikivoyage.org/wiki/Agra#Get_around"
+    },
+    "siem-reap": {
+      "pay": [
+        ["cash", "US dollars or riel for tuk-tuks"],
+        ["app", "Card in Grab or PassApp"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["PassApp", "taxi"]
+      ],
+      "taxi": [2, 5],
+      "tip": "Hire a tuk-tuk for the whole temple day; agree the loop and the price the night before.",
+      "url": "https://en.wikivoyage.org/wiki/Siem_Reap#Get_around"
+    },
+    "ubud": {
+      "pay": [
+        ["cash", "Cash rupiah for drivers"],
+        ["app", "Card in Grab or Gojek"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"]
+      ],
+      "taxi": [50000, 120000],
+      "tip": "In central Ubud, app cars often can't pick up; walk to the edge of town or book a local driver.",
+      "url": "https://en.wikivoyage.org/wiki/Ubud#Get_around"
+    },
+    "santorini": {
+      "pay": [["cash", "Cash on KTEL buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Santorini taxi", "taxi"]
+      ],
+      "ride": [2, 2.5],
+      "taxi": [25, 45],
+      "tip": "Buses all run via Fira. Taxis are few: book ahead for early ferries or flights.",
+      "url": "https://en.wikivoyage.org/wiki/Santorini#Get_around"
+    },
+    "kathmandu": {
+      "pay": [
+        ["cash", "Cash rupees for taxis"],
+        ["app", "Pathao or InDrive"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Pathao", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "taxi": [300, 600],
+      "tip": "Agree taxi fares first. Thamel to Durbar Square is a 20-minute walk; dust masks help.",
+      "url": "https://en.wikivoyage.org/wiki/Kathmandu#Get_around"
+    },
+    "cartagena": {
+      "pay": [
+        ["cash", "Cash pesos for taxis"],
+        ["app", "Card in Uber or DiDi"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "taxi": [10000, 20000],
+      "tip": "The walled city is best on foot. Taxis have no meters: agree the fare first.",
+      "url": "https://en.wikivoyage.org/wiki/Cartagena#Get_around"
+    },
+    "medellin": {
+      "pay": [
+        ["ic", "Cívica card"],
+        ["cash", "Single tickets at stations"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "ride": [3500, 4100],
+      "taxi": [10000, 20000],
+      "last": "Metro ~23:00",
+      "tip": "The metro cable cars up the hills are part of the ride and the best views in town.",
+      "url": "https://en.wikivoyage.org/wiki/Medell%C3%ADn#Get_around"
+    },
+    "bogota": {
+      "pay": [
+        ["ic", "TuLlave card"],
+        ["app", "Card in Uber or DiDi"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["DiDi", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "ride": [3200, 3600],
+      "taxi": [12000, 25000],
+      "last": "TransMilenio ~23:00",
+      "tip": "Book rides in an app rather than hailing. TransMilenio is packed at rush hour; mind your pockets.",
+      "url": "https://en.wikivoyage.org/wiki/Bogot%C3%A1#Get_around"
+    },
+    "santiago": {
+      "pay": [
+        ["ic", "bip! card"],
+        ["app", "Card in Uber or Cabify"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"],
+        ["DiDi", "taxi"]
+      ],
+      "ride": [800, 900],
+      "taxi": [5000, 9000],
+      "last": "Metro ~23:00",
+      "tip": "The metro is clean and fast. Keep phones in hand on crowded platforms.",
+      "url": "https://en.wikivoyage.org/wiki/Santiago#Get_around"
+    },
+    "quito": {
+      "pay": [
+        ["cash", "Coins for buses and the metro"],
+        ["app", "Card in Uber or Cabify"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "ride": [0.45, 0.45],
+      "taxi": [3, 6],
+      "last": "Metro ~22:00",
+      "tip": "At 2,850 m, slow down your first day. Take a ride at night rather than walking.",
+      "url": "https://en.wikivoyage.org/wiki/Quito#Get_around"
+    },
+    "krabi": {
+      "pay": [
+        ["cash", "Cash for songthaews and boats"],
+        ["app", "Card in Grab or Bolt"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [50, 60],
+      "taxi": [200, 400],
+      "tip": "Longtail boats from Ao Nang to Railay leave when full; the last one back goes at sunset.",
+      "url": "https://en.wikivoyage.org/wiki/Krabi#Get_around"
+    },
+    "koh-samui": {
+      "pay": [
+        ["cash", "Cash for songthaews"],
+        ["app", "Card in Grab or Bolt"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [50, 100],
+      "taxi": [300, 500],
+      "tip": "Island taxis are dear and rarely use meters; apps show the price first.",
+      "url": "https://en.wikivoyage.org/wiki/Ko_Samui#Get_around"
     }
   }
 }
