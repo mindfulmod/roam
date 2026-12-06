@@ -94,6 +94,12 @@
   overflow-wrap: anywhere;
   /* Long words (Japanese has no spaces) split into even lines, not one stray character. */
   text-wrap: balance;
+  text-align: start;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+.help-word b:lang(ko) {
+  word-break: keep-all;
 }
 .help-links {
   display: flex;
@@ -186,6 +192,7 @@
 /* The insurer: a ticket stub with a call button. */
 .hp-ins {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 0 0 10px;
@@ -200,14 +207,18 @@
   color: var(--teal);
 }
 .hp-ins > span {
-  flex: 1;
+  flex: 1 1 150px;
   display: grid;
   min-width: 0;
 }
 .hp-ins small {
   color: var(--muted);
   font-size: 13px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* On a narrow phone the name keeps its width and the buttons drop under it, at the end. */
+.hp-ins > .btn {
+  margin-left: auto;
 }
 .hp-ins-add {
   margin: 0 0 10px;

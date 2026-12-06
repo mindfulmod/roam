@@ -435,6 +435,7 @@ div.rd-row {
   font-size: clamp(40px, 13vw, 88px);
   line-height: 1.15;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .say-big .say-sound {
   font-size: 20px;

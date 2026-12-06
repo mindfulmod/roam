@@ -94,6 +94,22 @@ function sayShow(cid, key) {
   const at = $('.say-sheet') || $('.help-sheet');
   if (at) at.outerHTML = html;
   else showModal(html, en);
+  sayFit();
+}
+
+// Big words stay whole: a long word ("Reisekrankenversicherung") shrinks the text until it fits
+// on its line, rather than breaking mid-word. Past 32px it hyphenates instead of shrinking more.
+// CJK and Thai still break between letters or at phrases (CSS on .say-huge).
+function sayFit(el = $('.say-huge')) {
+  if (!el || !el.clientWidth) return;
+  el.style.cssText = 'overflow-wrap: normal; max-width: 100%';
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 32) {
+    fs = Math.max(32, Math.floor(fs * 0.92));
+    el.style.fontSize = `${fs}px`;
+  }
+  if (el.scrollWidth > el.clientWidth + 1)
+    el.style.cssText += '; hyphens: auto; overflow-wrap: anywhere';
 }
 
 function sayPlay(cid, key) {

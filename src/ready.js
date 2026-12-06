@@ -249,19 +249,22 @@ function rdReadyHtml(dates) {
 
 // "110 police · 119 ambulance, fire" -> call buttons.
 function rdCalls(text) {
-  const out = [];
-  for (const part of String(text || '').split(/·|;/)) {
-    const m = part.trim().match(/^(\d{2,4})\s*(?:\(([^)]*)\))?\s*(.*)$/);
-    if (!m) continue;
-    const what = (m[3] || 'all emergencies').split(',')[0].trim();
-    out.push(
-      `<a class="rd-call" href="tel:${m[1]}">${icon('phone')}<b>${m[1]}</b><small>${esc(what.charAt(0).toUpperCase() + what.slice(1))}</small></a>`,
-    );
-    const inner = m[2]?.match(/^(\d{2,4})\s*(.*)$/);
-    if (inner)
+  const out = [],
+    cap = (t) => t.charAt(0).toUpperCase() + t.slice(1),
+    call = (n, what) =>
       out.push(
-        `<a class="rd-call" href="tel:${inner[1]}">${icon('phone')}<b>${inner[1]}</b><small>${esc(inner[2] ? inner[2].charAt(0).toUpperCase() + inner[2].slice(1) : '')}</small></a>`,
+        `<a class="rd-call" href="tel:${n}">${icon('phone')}<b>${n}</b><small>${esc(cap(what))}</small></a>`,
       );
+  // "112 (100 police, 102 ambulance)", "999 or 112", "10111 police", "107 ambulance (Buenos Aires)".
+  for (const part of String(text || '').split(/·|;/)) {
+    const m = part.trim().match(/^(\d{2,5})((?:\s+or\s+\d{2,5})*)\s*(?:\(([^)]*)\))?\s*(.*)$/);
+    if (!m) continue;
+    const what = (m[4] || 'all emergencies').split(',')[0].trim();
+    for (const n of [m[1], ...(m[2].match(/\d{2,5}/g) || [])]) call(n, what);
+    for (const sub of (m[3] || '').split(',')) {
+      const inner = sub.trim().match(/^(\d{2,5})\s*(.*)$/);
+      if (inner) call(inner[1], inner[2]);
+    }
   }
   return out.join('');
 }

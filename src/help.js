@@ -70,6 +70,7 @@ function hpShow(cid, k) {
   const at = $('.say-sheet') || $('.help-sheet');
   if (at) at.outerHTML = html;
   else showModal(html, f[1]);
+  sayFit();
 }
 
 // The traveller's insurer: name, 24/7 phone and policy number, kept on this phone only, so it is
@@ -166,7 +167,7 @@ function helpWords(c) {
   return `<div class="help-words">${SAY_HELP.filter(([k]) => l.p[k])
     .map(
       ([k, en]) =>
-        `<button type="button" class="help-word" data-action="say-show" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="${esc(en)} in ${esc(l.name)}: show it big"><small>${esc(en)}</small><b lang="${esc(l.voice)}">${esc(l.p[k][0])}</b></button>`,
+        `<button type="button" class="help-word" data-action="say-show" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="${esc(en)} in ${esc(l.name)}: show it big"><small>${esc(en)}</small><b lang="${esc(l.voice)}" dir="auto">${esc(l.p[k][0])}</b></button>`,
     )
     .join('')}</div>`;
 }
@@ -182,7 +183,12 @@ function helpBody(c) {
     abroad = !home || home !== c.country,
     line = HELP_HOME[home],
     calls = typeof rdCalls === 'function' ? rdCalls(k.emergency) : '',
-    watch = (g.watch || k.watch)?.[1];
+    w = g.watch || k.watch,
+    // A bare "Low." means nothing on its own here: say what is low.
+    watch =
+      w?.[1] && w[1].length < 16 && typeof QG_SHORT !== 'undefined'
+        ? `${QG_SHORT.watch[w[0]] || w[1]}.`
+        : w?.[1];
   // With no signal the map links cannot open: point to the words and the stay instead.
   const online = typeof navigator === 'undefined' || navigator.onLine !== false;
   const sick = `${helpWords(c)}${hpFeelHtml(c)}${
@@ -223,3 +229,7 @@ function helpOpen(cid) {
   if ($('.say-sheet')) $('.say-sheet').outerHTML = html;
   else showModal(html, 'If something goes wrong');
 }
+
+// Signal comes and goes on a trip: swap the map links and the no-signal hint as it does.
+window.addEventListener('online', hpRedraw);
+window.addEventListener('offline', hpRedraw);
