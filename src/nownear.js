@@ -194,7 +194,7 @@ function nnSheet() {
         `<option value="${f.key}"${f.key === from.key ? ' selected' : ''}>${esc(f.label)}</option>`,
     )
     .join('');
-  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul><p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
+  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul>${geAskHtml(rows)}<p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
 }
 
 function nnRedraw() {

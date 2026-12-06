@@ -1,0 +1,29 @@
+# Easing a trip with friends
+
+On the trip itself, the travellers of a shared trip get four small helps inside the Today card
+(and at the top of the group's plan). The rules are in the database
+(`supabase/migrations/20261206000100_group_ease.sql`, tested in `supabase/tests/99_group_ease.sql`);
+the screens are in `src/groupease.js`.
+
+Why these four: surveys of friend-group trips put money first (Experian 2025: over half of
+Gen Z and millennials have had a money disagreement with friends on a trip; YouTrip: 1 in 3
+argued over expenses, late repayments and wrong sums the top triggers, the "accountant" chasing
+for days; CardRates 2026: 66% travelled with someone on a smaller budget, 70% of them felt
+tension). Next come different energy and pace, decision fatigue, and splitting up and finding
+each other again.
+
+| Help              | What it does                                                                                                                                                    | Privacy                                                                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Energy today**  | Each of you taps Gentle, Usual or Big day. Once everyone has, the group sees the lowest: "Gentle day for the group", with Rest spots                            | Like a secret poll: your answer is yours alone, the group sees who answered and only the lowest, never whose. Today, yesterday or tomorrow only |
+| **Meet again**    | Split up for a few hours: pick the stay, one of today's stops or where you are, and a time. Everyone sees a ticket with the time, Go, "I'm here" and "Late +15" | Travellers only. Whoever set it removes it. No live location, ever                                                                              |
+| **Even up**       | Add what you paid and for whom. Each of you sees only your own lines ("You send Sam ¥3,200"). "Sent it" adds a paid-back row, so it evens itself                | Travellers only. Never who paid most, no totals per person. Rows are never rewritten, only removed (by who added or paid)                       |
+| **Ask the group** | In What now?, a 30-minute poll of the top three places, shown in everyone's Today. Or Pick for us, at random                                                    | An ordinary poll of the plan                                                                                                                    |
+
+Plus a small **New** on what friends added to the plan since you last looked (kept on the phone).
+
+Leaving the trip takes your energy answers and marks; meeting points and money rows stay with
+the group without your name, so the sums still hold.
+
+AM decided in November to leave expense splitting out. On 6 December, with research pointing at
+money as the top friction, the light even-up was proposed and built as recommended while AM was
+away. To switch it off, drop the "Even up" rows in `geBoxInner` and `geTogetherHtml`.

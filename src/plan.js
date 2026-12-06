@@ -135,6 +135,61 @@ function plClean(j) {
         body: tsText(r.body, 1000),
         at: tsText(r.at, 40),
       })),
+    // Easing the trip together (src/groupease.js): your own energy answers, what the group may
+    // know of each day's, meeting points with who is there or late, and who paid what.
+    energyMine: arr(j.energy_mine)
+      .filter((e) => validDate(e?.day) && [1, 2, 3].includes(Number(e.level)))
+      .map((e) => ({ day: e.day, level: Number(e.level) })),
+    energy: arr(j.energy)
+      .filter((e) => validDate(e?.day))
+      .map((e) => ({
+        day: e.day,
+        answered: arr(e.answered).filter(tsId),
+        lowest: [1, 2, 3].includes(Number(e.lowest)) ? Number(e.lowest) : 0,
+      })),
+    meets: arr(j.meets)
+      .filter((m) => tsId(m?.id) && validDate(m.day) && /^\d\d:\d\d/.test(m.at || ''))
+      .map((m) => ({
+        id: m.id,
+        by: tsId(m.by),
+        day: m.day,
+        at: m.at.slice(0, 5),
+        place: typeof m.place === 'string' ? m.place : '',
+        label: tsText(m.label, 120) || '…',
+        lat: Number.isFinite(num(m.lat)) ? num(m.lat) : null,
+        lng: Number.isFinite(num(m.lng)) ? num(m.lng) : null,
+        made: tsText(m.made, 40),
+      })),
+    marks: arr(j.marks)
+      .filter((k) => tsId(k?.meet) && tsId(k.who) && ['here', 'late'].includes(k.state))
+      .map((k) => ({
+        meet: k.meet,
+        who: k.who,
+        state: k.state,
+        late: Number(k.late) || 0,
+        at: tsText(k.at, 40),
+      })),
+    spends: arr(j.spends)
+      .filter(
+        (x) =>
+          tsId(x?.id) &&
+          tsId(x.paid) &&
+          Number(x.amount) > 0 &&
+          /^[A-Z]{3}$/.test(x.currency || '') &&
+          arr(x.for).filter(tsId).length,
+      )
+      .map((x) => ({
+        id: x.id,
+        by: tsId(x.by),
+        paid: x.paid,
+        for: arr(x.for).filter(tsId),
+        amount: Number(x.amount),
+        currency: x.currency,
+        what: GE_WHAT[x.what] ? x.what : 'other',
+        note: tsText(x.note, 80),
+        day: validDate(x.day) ? x.day : '',
+        at: tsText(x.at, 40),
+      })),
   };
 }
 
@@ -249,6 +304,7 @@ const plNow = () => new Date().toISOString();
 function plQueue(trip, ops) {
   if (!tsQueue(trip, ops)) return false;
   plChanged(trip);
+  geRefresh();
   return true;
 }
 function plFromRow(row) {
@@ -329,6 +385,7 @@ function plApply(plan, op, me) {
       at: plNow(),
     });
   else if (op.k === 'p:unreply') plan.replies = drop(plan.replies, (r) => r.id === op.reply);
+  else geApply(plan, op, me);
 }
 // What the plan page shows: the plan as fetched, with what was sent since and what still waits.
 function plView(trip) {
@@ -341,6 +398,8 @@ function plView(trip) {
       ...(t.sent || []).filter((o) => o.k?.startsWith('p:') && o.sentAt >= (t.planAt || 0)),
       ...(tsStore().outbox || []).filter((o) => o.trip === trip && o.k.startsWith('p:')),
     ];
+  // A copy kept by an older version of the app has none of these yet.
+  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends']) plan[k] ||= [];
   for (const op of ops) plApply(plan, op, me);
   return plan;
 }
@@ -385,7 +444,10 @@ async function plSend(op, me) {
   else if (op.k === 'p:reply')
     r = await tsIns('trip_plan_replies', { ...op.row, trip_id: t, author_id: me });
   else if (op.k === 'p:unreply') r = await bkRemove('trip_plan_replies', `id=eq.${op.reply}`);
-  else return { why: 'This change is from a newer version of the app.' };
+  else if (op.k.startsWith('p:g')) {
+    r = await geSend(op, me);
+    if (r.ok === true && !('status' in r)) return r;
+  } else return { why: 'This change is from a newer version of the app.' };
   // Something removed while a change to it waited has nothing left to change.
   if (!r.ok && r.data?.code === '23503' && op.k !== 'p:add') return { ok: true };
   return tsOutcome(r, op);
@@ -402,6 +464,12 @@ const PL_WHAT = {
   'p:untick': 'unticking something packed',
   'p:reply': 'your reply',
   'p:unreply': 'removing your reply',
+  'p:genergy': 'how much energy you have today',
+  'p:gmeet': 'a place to meet',
+  'p:gunmeet': 'removing a place to meet',
+  'p:gmark': 'saying you are there or late',
+  'p:gspend': 'something someone paid',
+  'p:gunspend': 'removing something paid',
 };
 
 // ---------------------------------------------------------------- small pieces
@@ -867,7 +935,7 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${geTogetherHtml(plan)}${
     // Jumps only help once the plan is long.
     full.length >= 3
       ? `<nav class="pl-jump" aria-label="Parts of the plan">${full
@@ -917,6 +985,7 @@ function plDraw() {
         ? plKey(document.activeElement)
         : '';
   box.innerHTML = plBodyHtml(PL.trip);
+  geNewDots(PL.trip);
   // The page's own heading follows the trip's name and dates, which come with the plan.
   const t = plView(PL.trip)?.trip;
   if (PL.page && t?.title) {
@@ -954,6 +1023,7 @@ function plChanged(trip) {
 function plWatch(trip) {
   clearInterval(plTick);
   if (!plView(trip)) $('#pl-body') && ($('#pl-body').innerHTML = plBodyHtml(trip));
+  geNewDots(trip);
   tsPush()
     .then(() => plPull(trip))
     .then(() => plChanged(trip))
@@ -991,8 +1061,9 @@ function plTripCardHtml() {
             plOpen(i) &&
             !plan.votes.some((v) => v.item === i.id && v.who === me),
         ).length
-      : 0;
-  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${waiting ? `${waiting} ${waiting === 1 ? 'poll' : 'polls'} for you · ` : ''}Ideas, polls, bookings, packing</small></span>${icon('arrow')}</button>`;
+      : 0,
+    fresh = plan ? geNewCount(plan, S.with) : 0;
+  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${fresh ? `<span class="ge-new">${fresh} new</span> · ` : ''}${waiting ? `${waiting} ${waiting === 1 ? 'poll' : 'polls'} for you · ` : ''}Ideas, polls, bookings, packing</small></span>${icon('arrow')}</button>`;
 }
 
 // ---------------------------------------------------------------- taps
