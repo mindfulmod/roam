@@ -131,11 +131,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 218923,
-          "period": "202511-202610",
+          "views": 221808,
+          "period": "202512-202611",
           "title": "Schönbrunn Palace",
           "url": "https://en.wikipedia.org/wiki/Sch%C3%B6nbrunn_Palace",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -192,11 +192,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 177855,
-          "period": "202511-202610",
+          "views": 172442,
+          "period": "202512-202611",
           "title": "St. Stephen's Cathedral, Vienna",
           "url": "https://en.wikipedia.org/wiki/St._Stephen's_Cathedral%2C_Vienna",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -252,11 +252,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 156944,
-          "period": "202511-202610",
+          "views": 150401,
+          "period": "202512-202611",
           "title": "Hofburg",
           "url": "https://en.wikipedia.org/wiki/Hofburg",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -309,11 +309,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 93303,
-          "period": "202511-202610",
+          "views": 91292,
+          "period": "202512-202611",
           "title": "Kunsthistorisches Museum",
           "url": "https://en.wikipedia.org/wiki/Kunsthistorisches_Museum",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -369,11 +369,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 109884,
-          "period": "202511-202610",
+          "views": 106763,
+          "period": "202512-202611",
           "title": "Belvedere, Vienna",
           "url": "https://en.wikipedia.org/wiki/Belvedere%2C_Vienna",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -430,11 +430,11 @@
       ],
       "signals": {
         "wikipedia": {
-          "views": 72479,
-          "period": "202511-202610",
+          "views": 70505,
+          "period": "202512-202611",
           "title": "Vienna State Opera",
           "url": "https://en.wikipedia.org/wiki/Vienna_State_Opera",
-          "checked": "2026-11-30"
+          "checked": "2026-12-06"
         }
       },
       "review": {
@@ -445,8 +445,8 @@
       "id": "vienna-wiener-riesenrad",
       "name": "Wiener Riesenrad",
       "kind": "see",
-      "lat": 48.2166,
-      "lon": 16.3958,
+      "lat": 48.21665,
+      "lon": 16.39595,
       "wiki": "Wiener Riesenrad",
       "summary": "The 1897 giant Ferris wheel in the Prater park.",
       "expect": "The ride is slow and short; the funfair around it is busy in summer.",
@@ -487,7 +487,16 @@
         "The ride is slow and short; the funfair around it is busy in summer.",
         "Walk the green Hauptallee after the ride."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 29101,
+          "period": "202512-202611",
+          "title": "Wiener Riesenrad",
+          "url": "https://en.wikipedia.org/wiki/Wiener_Riesenrad",
+          "checked": "2026-12-06"
+        }
+      },
+      "wikidata": "Q697578"
     },
     {
       "id": "vienna-figlmuller",
@@ -736,7 +745,7 @@
       }
     }
   ],
-  "enriched": "2026-11-15",
+  "enriched": "2026-12-06",
   "wikidata": "Q1741",
   "local": {
     "name": "Wien",
