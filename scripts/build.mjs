@@ -54,6 +54,10 @@ for (const c of cities)
 // (src/pack.js): highs, lows, rainy days, humidity.
 const climate = (await readJson('data/climate.json')).cities;
 for (const c of cities) if (climate[c.id]) c.climate = climate[c.id];
+// Each city's time zone (data/tz.json, scripts/city-tz.mjs) for the body clock helper
+// (src/jetlag.js); home cities get theirs in costs below.
+const zones = await readJson('data/tz.json');
+for (const c of cities) if (zones.cities[c.id]) c.tz = zones.cities[c.id];
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -137,6 +141,7 @@ const CITY_DETAIL = [
   'arrive',
   'stayAreas',
   'climate',
+  'tz',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -237,6 +242,11 @@ if (!single) {
 // Weekly exchange rates (data/fx.json, scripts/refresh-fx.mjs) laid over the fixed ones in costs.json.
 // fxAsOf dates the fresh rates; fxFrom says where each came from, so the app can tell a currency
 // still on its fixed November rate apart.
+// Home cities' time zones (data/tz.json) as o.zone, for the body clock helper (src/jetlag.js).
+// Kept apart from o.tz, which only guesses the home city from the browser's own zone.
+function withZones(costs) {
+  return { ...costs, origins: costs.origins.map((o) => ({ ...o, zone: zones.origins[o.id] })) };
+}
 function withFx(costs, fx) {
   if (!fx?.asOf || !fx.rates) return costs;
   return { ...costs, fx: { ...costs.fx, ...fx.rates }, fxAsOf: fx.asOf, fxFrom: fx.from || {} };
@@ -249,7 +259,7 @@ const parts = {
   gallery,
   popularity: await readJson('data/popularity.json'),
   countryArrivals: await readJson('data/country-arrivals.json'),
-  costs: withFx(await readJson('data/costs.json'), await readJson('data/fx.json')),
+  costs: withZones(withFx(await readJson('data/costs.json'), await readJson('data/fx.json'))),
   world: await readJson('data/world.geojson'),
   stories: await readJson('data/stories.json'),
   social: await readJson('data/social.json'),
@@ -365,6 +375,8 @@ const css =
   (await read('src/nownear.css')) +
   '\n' +
   (await read('src/pack.css')) +
+  '\n' +
+  (await read('src/jetlag.css')) +
   '\n' +
   (await read('src/theme.css'));
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.

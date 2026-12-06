@@ -1,0 +1,238 @@
+/* Body clock (src/jetlag.js): nights as small moon tickets, light as a bar from 6 am to midnight
+   with a warm daylight stretch and a hatched low-light stretch. */
+.jl h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-size: 15px;
+}
+.jl h5:first-child {
+  margin-top: 4px;
+}
+.jl h5 .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.jl-sub {
+  margin: -4px 0 8px 25px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.jl-nights {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jl-nights li {
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+}
+.jl-nights .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.jl-nights b {
+  font-size: 15px;
+}
+.jl-nights small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.jl-plane {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jl-plane li,
+.jl-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+}
+.jl-plane li small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.jl-plane .icon,
+.jl-tip .icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.jl-land {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.jl-land input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+}
+.jl-land-tip {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.jl-land-tip:empty {
+  display: none;
+}
+/* Light over the day: 6 am on the left, midnight on the right. */
+.jl-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.jl-keys > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.jl-keys .icon {
+  width: 14px;
+  height: 14px;
+}
+.jl-keys .sun .icon {
+  color: var(--teal);
+}
+.jl-day {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+.jl-day b {
+  font-size: 14px;
+}
+.jl-bar {
+  position: relative;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  overflow: hidden;
+}
+/* Faint marks at noon and 6 pm. */
+.jl-bar::before,
+.jl-bar::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.jl-bar::before {
+  left: 33.33%;
+}
+.jl-bar::after {
+  left: 66.67%;
+}
+.jl-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+.jl-seg .icon {
+  width: 14px;
+  height: 14px;
+}
+.jl-seg.sun {
+  background: var(--teal-fill);
+  color: #fff;
+}
+.jl-seg.dim {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--ink) 16%, transparent) 0 4px,
+    transparent 4px 8px
+  );
+  color: var(--muted);
+}
+.jl-src {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Today: the bar and its hours as chips. */
+.jl-today {
+  margin: 10px 0 0;
+}
+.jl-today .jl-day {
+  grid-template-columns: auto 1fr;
+  margin: 0 0 6px;
+}
+.jl-today .pm-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.jl-today .pm .icon {
+  color: var(--teal);
+}
+.jl-axis {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.jl-axis > span {
+  position: relative;
+  height: 18px;
+}
+.jl-axis i {
+  position: absolute;
+  font-style: normal;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.jl-axis i:nth-child(1) {
+  left: 0;
+  translate: 0 0;
+}
+.jl-axis i:nth-child(2) {
+  left: 33.33%;
+}
+.jl-axis i:nth-child(3) {
+  left: 66.67%;
+}
+.jl-axis i:nth-child(4) {
+  left: 100%;
+  translate: -100% 0;
+}

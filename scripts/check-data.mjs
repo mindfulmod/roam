@@ -310,6 +310,27 @@ for (const id of meta.cityOrder) {
       err(`climate ${id}: rh is a percentage`);
   }
 }
+// Time zones (data/tz.json, scripts/city-tz.mjs, src/jetlag.js): every city and home city has
+// one the browser knows.
+{
+  const z = await readJson('data/tz.json'),
+    known = (n) => {
+      try {
+        new Intl.DateTimeFormat('en', { timeZone: n });
+        return /\//.test(n);
+      } catch {
+        return false;
+      }
+    };
+  for (const id of meta.cityOrder)
+    if (!z.cities[id]) err(`tz: no time zone for ${id} (node scripts/city-tz.mjs)`);
+  for (const [id, n] of Object.entries(z.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`tz: "${id}" is no city of ours`);
+    if (!known(n)) err(`tz ${id}: "${n}" is no time zone`);
+  }
+  for (const o of costs.origins)
+    if (!known(z.origins[o.id] || '')) err(`tz: no time zone for home city ${o.id}`);
+}
 // Getting in (data/arrival.json, src/arrive.js): airports and stations, ways in, rough costs.
 {
   const ar = await readJson('data/arrival.json'),
