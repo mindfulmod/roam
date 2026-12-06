@@ -84,6 +84,7 @@ const WRAP = `(async () => {
   }
   localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops }));
 })()`;
+const FOODJS = `localStorage.setItem('tr-food', JSON.stringify({ dont: ['meat','fish','shell','stock','egg','milk'], allergic: ['peanut','sesame'] }))`;
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -306,6 +307,35 @@ const scenes = {
     clock: '2027-07-12T08:30:00',
     click: '.rd-today .rd-stop[data-id="tokyo-ueno-park"]',
   }),
+  // Eating abroad (#271): How eating works on Practical, the pick sheet, and the card per script.
+  eattokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-eat' }),
+  eatcairo: plain('#/city/cairo?tab=arrival'),
+  eatdelhi: plain('#/city/delhi?tab=arrival', { js: FOODJS }),
+  fdpick: plain('#/city/tokyo?tab=arrival', { click: '.eatcard [data-action="food"]' }),
+  ...Object.fromEntries(
+    [
+      'tokyo',
+      'cairo',
+      'tel-aviv',
+      'delhi',
+      'bangkok',
+      'seoul',
+      'athens',
+      'beijing',
+      'hong-kong',
+      'casablanca',
+      'chennai',
+      'stockholm',
+      'hanoi',
+    ].map((id) => [
+      `fd-${id}`,
+      plain(`#/city/${id}?tab=arrival`, {
+        js: FOODJS,
+        click: `[data-action="food"][data-id="${id}"]`,
+      }),
+    ]),
+  ),
+  fdsay: plain('#/city/cairo?tab=arrival', { js: FOODJS, click: ['[data-action="say"]'] }),
   crlong: plain('#/city/kyoto', { click: '[data-id="kyoto-kinkakuji"]' }),
   crmany: plain('#/city/tokyo', { click: '[data-id="tokyo-imperial-palace-east-gardens"]' }),
   stay: plain('#/trip', {

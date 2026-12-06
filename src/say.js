@@ -40,7 +40,7 @@ function sayCards(c, l) {
     .map(([k, en, ico]) => {
       const [local, sound] = l.p[k],
         voice = sayVoice(l.voice);
-      return `<div class="say-card${k === 'help' ? ' say-help' : ''}"><button class="say-main" data-action="say-show" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="${esc(en)} in ${esc(l.name)}: show it big"><span class="say-en">${icon(ico)}${esc(en)}</span><b class="say-local" lang="${esc(l.voice)}">${esc(local)}</b>${sound ? `<span class="say-sound">${esc(sound)}</span>` : ''}</button>${voice ? `<button class="iconbtn say-play" data-action="say-play" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="Play ${esc(en)} aloud">${icon('chat')}</button>` : ''}</div>`;
+      return `<div class="say-card${k === 'help' ? ' say-help' : ''}"><button class="say-main" data-action="say-show" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="${esc(en)} in ${esc(l.name)}: show it big"><span class="say-en">${icon(ico)}${esc(en)}</span><b class="say-local" lang="${esc(l.voice)}" dir="auto">${esc(local)}</b>${sound ? `<span class="say-sound">${esc(sound)}</span>` : ''}</button>${voice ? `<button class="iconbtn say-play" data-action="say-play" data-id="${c.id}" data-key="${esc(l.code)}:${k}" aria-label="Play ${esc(en)} aloud">${icon('chat')}</button>` : ''}</div>`;
     })
     .join('');
 }
@@ -90,7 +90,7 @@ function sayShow(cid, key) {
       : fromHelp
         ? `<button class="btn light" data-action="help" data-id="${cid}">${icon('left')} Back</button>`
         : `<button class="btn light" data-action="say" data-id="${cid}" data-key="${esc(w.l.code)}">${icon('left')} All words</button>`,
-    html = `<div class="say-sheet say-big"><b class="say-huge" lang="${esc(w.l.voice)}">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}<span class="say-en">${esc(en)}</span>${back}</div>`;
+    html = `<div class="say-sheet say-big"><b class="say-huge" lang="${esc(w.l.voice)}" dir="auto">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}<span class="say-en">${esc(en)}</span>${back}</div>`;
   const at = $('.say-sheet') || $('.help-sheet');
   if (at) at.outerHTML = html;
   else showModal(html, en);
