@@ -78,6 +78,8 @@ export const LATE_FILES = [
   'src/wherestay.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/jetlag.js',
+  'src/crowd.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))

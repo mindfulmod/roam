@@ -69,11 +69,22 @@ function moodScores() {
     };
   }
   moodCache = {};
+  // Standing = share of other cities scoring lower: sort once, then a binary search per city
+  // (counting with a filter per city was ~550 x 550 steps a mood, ~0.2 s on a mid phone).
   for (const [k] of MOODS) {
-    const vals = CITIES.map((c) => raw[c.id][k]);
+    const vals = CITIES.map((c) => raw[c.id][k]).sort((a, b) => a - b),
+      below = (x) => {
+        let lo = 0,
+          hi = vals.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (vals[mid] < x) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo;
+      };
     for (const c of CITIES)
-      (moodCache[c.id] ??= {})[k] =
-        vals.filter((v) => v < raw[c.id][k]).length / Math.max(1, vals.length - 1);
+      (moodCache[c.id] ??= {})[k] = below(raw[c.id][k]) / Math.max(1, vals.length - 1);
   }
   return moodCache;
 }
