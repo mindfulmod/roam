@@ -128,6 +128,13 @@ const scenes = {
     js: KEEP,
     click: '.rd-ready summary',
   }),
+  tokyoin: plain('#/city/tokyo?tab=arrival'),
+  londonin: plain('#/city/london?tab=arrival'),
+  arriveday: plain('#/trip', { state: TRIP, clock: '2027-07-10T10:00:00' }),
+  mapcity: plain('#/map/kyoto'),
+  maptrip: plain('#/map/trip', { state: TRIP }),
+  feedin: signed('#/feed'),
+  mein: signed('#/me'),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',

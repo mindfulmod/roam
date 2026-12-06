@@ -196,6 +196,19 @@
   width: 12px;
   height: 12px;
 }
+/* Small phones: the name and where it goes get the whole width; time and fare share a line below. */
+@media (max-width: 440px) {
+  .ar-way {
+    grid-template-areas: 'by what what' 'by time cost';
+    row-gap: 4px;
+    align-items: start;
+  }
+  .ar-time {
+    justify-self: start;
+    align-self: start;
+    margin-top: 2px;
+  }
+}
 /* The tap card and the taxi note. */
 .ar-tips {
   list-style: none;
