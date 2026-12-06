@@ -35,6 +35,30 @@ export const FEATURE_FILES = [
   'src/offline.js',
   'src/wherestay.js',
 ];
+// Hosted build: these feature files are not needed to draw the home page, so they go in a second
+// script (late.<hash>.js) that loads with the rest of the data (loadMore in src/app/01-core.js).
+// Pages that use them wait for it. The single file keeps them all inline, in the order above.
+export const LATE_FILES = [
+  'src/story.js',
+  'src/social.js',
+  'src/account.js',
+  'src/log.js',
+  'src/triplog.js',
+  'src/tlphotos.js',
+  'src/tlcatch.js',
+  'src/tlstory.js',
+  'src/tlsync.js',
+  'src/tlgroup.js',
+  'src/viewers.js',
+  'src/plan.js',
+  'src/edit.js',
+  'src/guide.js',
+  'src/ready.js',
+  'src/say.js',
+  'src/money.js',
+  'src/arrive.js',
+  'src/wherestay.js',
+];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))
   .filter((f) => f.endsWith('.js'))

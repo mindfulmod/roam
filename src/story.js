@@ -1,7 +1,8 @@
 // Trip stories: a logged trip told as a route on a map and a day-by-day timeline, with the time
 // spent at each place and a few picked photos. The first one is a made-up sample (data/stories.json)
 // so the format can be judged before accounts and real logging exist.
-const STORIES = DATA.stories || {};
+// The stories themselves (STORIES) and the home page's door into them (storyTile) are in
+// trips.js, which the home page loads first.
 const LOVES_KEY = 'roam-story-loves';
 // One colour per day, so the route reads in order on the map and in the timeline.
 const ST_COLORS = [
@@ -1169,14 +1170,6 @@ function storyLeave() {
   storyMap?.remove();
   storyMap = null;
   storyNow = null;
-}
-// The home page's small door into the sample story, beside Help me choose. Once you have a trip
-// of your own, your stories live in the Trip tab and this door closes.
-function storyTile() {
-  const id = Object.keys(STORIES)[0],
-    st = STORIES[id];
-  if (!st || tpTrips().length) return '';
-  return `<a class="hq hq-story" href="#/story/${id}">${photoTag(st.cover)}<span><strong>Trip stories</strong><small>A Japan sample</small></span></a>`;
 }
 let stLastTap = 0,
   stTapTimer;

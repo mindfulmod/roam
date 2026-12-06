@@ -56,7 +56,8 @@ function loadCity(id) {
 }
 // The hosted build sends the words the home page never shows (place summaries, dishes, diet
 // notes, areas, local names, links between cities, photo descriptions) in a second file, fetched
-// as soon as the app starts (scripts/build.mjs, DATA.moreFile), with the map library beside it.
+// as soon as the app starts (scripts/build.mjs, DATA.moreFile), with the map library and the
+// rest of the app's code beside it.
 // The words land on the same objects. Every page but home waits for both (route() in
 // 10-router.js); so do city details (loadCity) and so everything that opens from them.
 let moreDone = !DATA.moreFile,
@@ -70,6 +71,7 @@ function loadMore() {
         r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)),
       ),
       leafletLoad(),
+      scriptLoad(LATE_FILE),
     ]).then(
       ([m]) => {
         leafletSetup();
@@ -83,24 +85,26 @@ function loadMore() {
   }
   return moreJob.p;
 }
-// The map library, a file of its own in the hosted build (LEAFLET_FILE); inline in the single file.
-let leafletJob = null;
-function leafletLoad() {
-  if (typeof L !== 'undefined') return Promise.resolve();
-  if (!leafletJob)
-    leafletJob = new Promise((done, fail) => {
-      const s = document.createElement('script');
-      s.src = LEAFLET_FILE;
-      s.onload = done;
-      s.onerror = () => {
-        s.remove();
-        leafletJob = null;
-        fail(new Error('Map library did not load'));
-      };
-      document.head.append(s);
-    });
-  return leafletJob;
+// A script file of the hosted build, added once (again after a failure). The single file has
+// everything inline, so its names are '' and there is nothing to fetch.
+const scriptJobs = {};
+function scriptLoad(src) {
+  if (!src) return Promise.resolve();
+  return (scriptJobs[src] ??= new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = done;
+    s.onerror = () => {
+      s.remove();
+      delete scriptJobs[src];
+      fail(new Error(src + ' did not load'));
+    };
+    document.head.append(s);
+  }));
 }
+// The map library (LEAFLET_FILE) and the feature code the home page does not use (LATE_FILE,
+// see scripts/app-files.mjs) are files of their own in the hosted build.
+const leafletLoad = () => (typeof L !== 'undefined' ? Promise.resolve() : scriptLoad(LEAFLET_FILE));
 function mergeMore(m) {
   if (moreDone) return;
   const own = {};
@@ -111,6 +115,8 @@ function mergeMore(m) {
   for (const [id, x] of Object.entries(m.p || {})) if (PHOTO[id]) Object.assign(PHOTO[id], x);
   Object.assign(GALLERY_N, m.g || {});
   moreDone = true;
+  // The header's counts, sign-in face and Trip link use code that has just arrived.
+  updateCounts();
   // Search reads the new words too: build its list again, and redo what is already typed.
   searchIndex = null;
   const q = $('#browse-search')?.value;

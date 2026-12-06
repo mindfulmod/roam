@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
-import { FEATURE_FILES, APP_FILES } from './app-files.mjs';
+import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
@@ -353,14 +353,35 @@ const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
 const leafletJs = await read('vendor/leaflet/leaflet.js');
 const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
+// Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
+// own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
+// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one
+// (a function kept from earlier, such as an event handler, still reaches it). Every page but
+// home waits for the file, so the stand-ins only ever meet calls like "leave this page".
+const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
+const lateJs = single ? '' : 'void 0;\n' + lateSrc.join('\n;\n');
+const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
+const lateNames = [
+  ...new Set(
+    lateSrc.flatMap((t) => [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1])),
+  ),
+];
+const lateStubs = single
+  ? ''
+  : 'function lateStub(name) {\n  const stub = function (...a) {\n    const f = window[name];\n    if (f !== stub) return f.apply(this, a);\n  };\n  return stub;\n}\n' +
+    lateNames.map((n) => `var ${n} = lateStub('${n}');`).join('\n');
 const js = [
   leafletJs,
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
+  `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
-  ...(await Promise.all(FEATURE_FILES.filter((f) => !skyFile || f !== SKY_SRC).map(read))),
+  lateStubs,
+  ...(await Promise.all(
+    FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),
+  )),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),
 ];
@@ -452,6 +473,7 @@ if (single) {
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await writeFile(path.join(dist, moreFile[0]), moreFile[1]);
   await writeFile(path.join(dist, leafletFile), leafletJs);
+  await writeFile(path.join(dist, lateFile), lateJs);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
@@ -469,6 +491,7 @@ if (single) {
     worldFile[0],
     moreFile[0],
     leafletFile,
+    lateFile,
     skyFile,
     'manifest.webmanifest',
     photos.kyoto.data,
