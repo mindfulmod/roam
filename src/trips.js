@@ -421,7 +421,7 @@ function tpRedraw() {
 // A trip that is over keeps its plan until you plan the next one.
 function tpNextHtml(t) {
   const bare = tpBare(t);
-  return `<section class="tp-next"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} Planning the next trip clears this plan. Your saved places stay.</small></span><button class="btn" data-action="tp-next">Plan the next trip</button></section>`;
+  return `<section class="tp-next"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} Planning the next trip clears this plan. Your saved places stay.</small>${bare || !t.story ? '' : `<a class="tp-storylink" href="${esc(t.story)}">${icon('route')}<b>The story</b></a>`}</span><button class="btn" data-action="tp-next">Plan the next trip</button></section>`;
 }
 function tpNextTrip() {
   const was = { trip: S.trip, startDate: S.startDate, with: S.with };

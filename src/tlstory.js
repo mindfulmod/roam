@@ -56,22 +56,26 @@ async function tlStoryBuild(r) {
         : `${list.slice(0, 2).join(', ')} and ${list.length - 2} more`,
     firstPhoto = ids.find((id) => PHOTO[id]),
     firstPlace = stops.find((s) => s.place)?.place;
-  return (STORIES[`${TL_STORY}-${r.from}`] = {
-    local: true,
-    title: cityIds.length ? names(cityIds.map((id) => C[id].name)) : 'Your trip',
-    blurb: 'Logged as it happened',
-    cover: firstPhoto || firstPlace || '',
-    country: [...new Set(cityIds.map((id) => C[id].country))].join(' and '),
-    travellers: [me],
-    audience: 'travellers',
-    viewers: [],
-    days: dates.map((d) => ({
-      date: d,
-      city: [...new Set(byDate[d].map((s) => C[s.city]?.name).filter(Boolean))].join(' and '),
-      title: names(byDate[d].map((s) => (s.place ? P[s.place].name : s.name))),
-      stops: byDate[d],
-    })),
-  });
+  const id = `${TL_STORY}-${r.from}`;
+  return (STORIES[id] = wuApply(
+    {
+      local: true,
+      title: cityIds.length ? names(cityIds.map((id) => C[id].name)) : 'Your trip',
+      blurb: 'Logged as it happened',
+      cover: firstPhoto || firstPlace || '',
+      country: [...new Set(cityIds.map((id) => C[id].country))].join(' and '),
+      travellers: [me],
+      audience: 'travellers',
+      viewers: [],
+      days: dates.map((d) => ({
+        date: d,
+        city: [...new Set(byDate[d].map((s) => C[s.city]?.name).filter(Boolean))].join(' and '),
+        title: names(byDate[d].map((s) => (s.place ? P[s.place].name : s.name))),
+        stops: byDate[d],
+      })),
+    },
+    id,
+  ));
 }
 // `arg` is a day of the trip to show, "next" for the one still to come, or "" for the latest.
 function renderMyStory(arg = '') {

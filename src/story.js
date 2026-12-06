@@ -428,6 +428,7 @@ function renderStory(id) {
     `<div class="wrap story-page">` +
     tpBarHtml(trip, 'story') +
     stHeroHtml(m) +
+    (stEditing ? '' : wuCardHtml(id, m) || '') +
     stFactsHtml(m) +
     (stEditing ? edBanner(m) : stRipStrip(m)) +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.i + 1}</button>`).join('')}` : ''}</div></div>` +
@@ -441,6 +442,7 @@ function renderStory(id) {
     '</div>';
   storyMapInit(m);
   storyWatch();
+  wuFillCard();
   if (stEditing) edBar();
   if (stStacked() && location.hash.split('/')[3] === 'tap') storyTap(0);
 }

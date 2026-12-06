@@ -339,6 +339,8 @@ const css =
   '\n' +
   (await read('src/planstart.css')) +
   '\n' +
+  (await read('src/wrapup.css')) +
+  '\n' +
   (await read('src/money.css')) +
   '\n' +
   (await read('src/arrive.css')) +
