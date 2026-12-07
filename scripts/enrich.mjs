@@ -56,7 +56,8 @@ async function get(url, gap = 250, tries = 6) {
     const res = await fetch(url, { headers: { 'User-Agent': UA } });
     if (res.ok) return res;
     if (res.status === 404) return null;
-    if (i >= tries || (res.status < 500 && res.status !== 429)) throw new Error(`${res.status} ${url}`);
+    if (i >= tries || (res.status < 500 && res.status !== 429))
+      throw new Error(`${res.status} ${url}`);
     const ra = Number(res.headers.get('retry-after'));
     await sleep(ra > 0 ? ra * 1000 : 1500 * 2 ** i);
   }
@@ -68,9 +69,26 @@ async function resolve(titles) {
   const out = new Map();
   for (let i = 0; i < titles.length; i += 50) {
     const batch = titles.slice(i, i + 50);
-    const base = { action: 'query', format: 'json', formatversion: '2', redirects: '1', titles: batch.join('|') };
+    const base = {
+      action: 'query',
+      format: 'json',
+      formatversion: '2',
+      redirects: '1',
+      titles: batch.join('|'),
+    };
     const j = await getJson(
-      WIKI + '?' + new URLSearchParams({ ...base, prop: 'coordinates|pageprops|pageimages', ppprop: 'disambiguation', colimit: 'max', coprimary: 'primary', piprop: 'name', pilimit: 'max', pilicense: 'free' }),
+      WIKI +
+        '?' +
+        new URLSearchParams({
+          ...base,
+          prop: 'coordinates|pageprops|pageimages',
+          ppprop: 'disambiguation',
+          colimit: 'max',
+          coprimary: 'primary',
+          piprop: 'name',
+          pilimit: 'max',
+          pilicense: 'free',
+        }),
     );
     const norm = new Map((j.query.normalized || []).map((n) => [n.from, n.to]));
     const redir = new Map((j.query.redirects || []).map((r) => [r.from, r.to]));
@@ -80,13 +98,18 @@ async function resolve(titles) {
       const page = pages.get(redir.get(n) || n);
       if (!page || page.missing || page.pageprops?.disambiguation !== undefined) continue;
       const c = page.coordinates?.[0];
-      out.set(t, { title: page.title, coords: c ? { lat: c.lat, lon: c.lon } : null, image: page.pageimage || null });
+      out.set(t, {
+        title: page.title,
+        coords: c ? { lat: c.lat, lon: c.lon } : null,
+        image: page.pageimage || null,
+      });
     }
   }
   return out;
 }
 
-const BAD = /(map|logo|flag|icon|plan|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite)/i;
+const BAD =
+  /(map|logo|flag|icon|plan|diagram|coat[_ ]of[_ ]arms|seal|locator|location|symbol|emblem|banner|signature|chart|graph|portrait|bust|painting|drawing|engraving|stamp|coin|banknote|poster|montage|collage|infobox|composite)/i;
 const OLD = /\b(1[0-8]\d\d|19[0-7]\d)\b/;
 const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 async function imageInfo(files, width) {
@@ -96,7 +119,16 @@ async function imageInfo(files, width) {
     const j = await getJson(
       WIKI +
         '?' +
-        new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: String(width), iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription', titles: batch.map((f) => 'File:' + f).join('|') }),
+        new URLSearchParams({
+          action: 'query',
+          format: 'json',
+          formatversion: '2',
+          prop: 'imageinfo',
+          iiprop: 'url|size|mime|extmetadata',
+          iiurlwidth: String(width),
+          iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription',
+          titles: batch.map((f) => 'File:' + f).join('|'),
+        }),
     );
     const norm = new Map((j?.query?.normalized || []).map((n) => [n.to, n.from]));
     for (const p of j?.query?.pages || []) {
@@ -148,7 +180,11 @@ const photoEntry = (r, alt, caption, data) => ({
 async function geocode(name, city) {
   const u =
     'https://nominatim.openstreetmap.org/search?' +
-    new URLSearchParams({ q: `${name}, ${city.name.split(' · ')[0]}, ${city.country}`, format: 'jsonv2', limit: '5' });
+    new URLSearchParams({
+      q: `${name}, ${city.name.split(' · ')[0]}, ${city.country}`,
+      format: 'jsonv2',
+      limit: '5',
+    });
   const j = (await getJson(u, 1200).catch(() => null)) || [];
   return j.map((x) => ({ lat: +x.lat, lon: +x.lon }));
 }
@@ -162,7 +198,9 @@ for (const id of meta.cityOrder) {
   const city = await readJson(file);
   if (only ? !only.includes(id) : !(city.added && !city.enriched)) continue;
   const notes = [];
-  const titles = [...new Set([city.wiki, city.coverWiki, ...city.items.map((p) => p.wiki)].filter(Boolean))];
+  const titles = [
+    ...new Set([city.wiki, city.coverWiki, ...city.items.map((p) => p.wiki)].filter(Boolean)),
+  ];
   const pages = await resolve(titles);
   const wikiUses = new Map();
   for (const p of city.items) wikiUses.set(p.wiki, (wikiUses.get(p.wiki) || 0) + 1);
@@ -173,7 +211,10 @@ for (const id of meta.cityOrder) {
     if (!p.pinApproximate) continue;
     const page = pages.get(p.wiki);
     const own = page?.coords && p.wiki !== city.wiki && wikiUses.get(p.wiki) === 1;
-    if (p.kind === 'see' && !page) notes.push(`${p.name}: no Wikipedia article called "${p.wiki}" (no readership number or photo)`);
+    if (p.kind === 'see' && !page)
+      notes.push(
+        `${p.name}: no Wikipedia article called "${p.wiki}" (no readership number or photo)`,
+      );
     if (own) {
       const d = km(p, page.coords);
       const limit = p.kind !== 'see' ? 3 : p.excursion || p.duration >= 6 ? 80 : 10;
@@ -184,7 +225,10 @@ for (const id of meta.cityOrder) {
         fixed++;
         continue;
       }
-      if (p.kind === 'see') notes.push(`${p.name}: the article "${page.title}" is ${Math.round(d)} km from the seed pin; pin left approximate`);
+      if (p.kind === 'see')
+        notes.push(
+          `${p.name}: the article "${page.title}" is ${Math.round(d)} km from the seed pin; pin left approximate`,
+        );
     }
     if (p.venueType === 'food-area') continue;
     const hits = await geocode(p.name, city);
@@ -195,7 +239,9 @@ for (const id of meta.cityOrder) {
       delete p.pinApproximate;
       fixed++;
     } else if (p.kind !== 'see')
-      notes.push(`${p.name}: not found on OpenStreetMap near the seed pin${best ? ` (nearest match ${best.d.toFixed(1)} km away)` : ''}; check it is still open and where it is`);
+      notes.push(
+        `${p.name}: not found on OpenStreetMap near the seed pin${best ? ` (nearest match ${best.d.toFixed(1)} km away)` : ''}; check it is still open and where it is`,
+      );
   }
 
   // 2. Photos
@@ -206,10 +252,18 @@ for (const id of meta.cityOrder) {
     if (p.kind !== 'see' && !(page.coords && km(p, page.coords) <= 3)) continue;
     // An article without coordinates is about a thing (a dish, the aurora), not this place: its photo could be from anywhere.
     if (!page.coords) continue;
-    if (p.kind === 'see' && km(p, page.coords) > (p.excursion || p.duration >= 6 ? 100 : 15)) continue;
+    if (p.kind === 'see' && km(p, page.coords) > (p.excursion || p.duration >= 6 ? 100 : 15))
+      continue;
     want.set(p.id, page.image);
   }
-  const coverCandidates = [city.coverWiki, ...city.items.filter((p) => p.kind === 'see' && !p.excursion).sort((a, b) => a.priority - b.priority).map((p) => p.wiki), city.wiki]
+  const coverCandidates = [
+    city.coverWiki,
+    ...city.items
+      .filter((p) => p.kind === 'see' && !p.excursion)
+      .sort((a, b) => a.priority - b.priority)
+      .map((p) => p.wiki),
+    city.wiki,
+  ]
     .map((t) => pages.get(t))
     .filter((pg) => pg?.image && pg.coords && km(city, pg.coords) <= 60)
     .map((pg) => pg.image);
@@ -230,9 +284,20 @@ for (const id of meta.cityOrder) {
       const big = (await imageInfo([r.file], 1280)).get(r.file);
       const buf = Buffer.from(await (await get(big.thumb, 400)).arrayBuffer());
       const out = `images/photos/${id}.webp`;
-      await sharp(buf).resize(960, 960, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(root, out));
-      photos[id] = photoEntry(r, `${city.name.split(' · ')[0]}, ${city.country}`, r.file.replace(/\.[a-z]+$/i, '').replaceAll('_', ' '), out);
-    } else notes.push('No usable cover photo found; pick one with scripts/covers (requests.json, then picks.json)');
+      await sharp(buf)
+        .resize(960, 960, { fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toFile(path.join(root, out));
+      photos[id] = photoEntry(
+        r,
+        `${city.name.split(' · ')[0]}, ${city.country}`,
+        r.file.replace(/\.[a-z]+$/i, '').replaceAll('_', ' '),
+        out,
+      );
+    } else
+      notes.push(
+        'No usable cover photo found; pick one with scripts/covers (requests.json, then picks.json)',
+      );
   }
   city.enriched = today;
   await writeJson(file, city);
@@ -249,15 +314,22 @@ if (!skipRefresh)
   for (const id of done)
     for (const script of ['refresh-signals.mjs', 'refresh-gallery.mjs']) {
       try {
-        execFileSync('node', [path.join(root, 'scripts', script), '--city', id], { stdio: 'inherit' });
+        execFileSync('node', [path.join(root, 'scripts', script), '--city', id], {
+          stdio: 'inherit',
+        });
       } catch (e) {
-        report.push(`- ${id}: ${script} failed (${e.message.split('\n')[0]}); the weekly refresh will retry`);
+        report.push(
+          `- ${id}: ${script} failed (${e.message.split('\n')[0]}); the weekly refresh will retry`,
+        );
       }
     }
 if (done.length) {
   await mkdir(path.join(root, 'seeds/reports'), { recursive: true });
   const f = path.join(root, `seeds/reports/${today}.md`);
-  const prev = await readFile(f, 'utf8').catch(() => `# Enrichment report, ${today}\n\nThings to double-check after adding cities. Pins that could not be confirmed stay marked approximate in the app.\n`);
+  const prev = await readFile(f, 'utf8').catch(
+    () =>
+      `# Enrichment report, ${today}\n\nThings to double-check after adding cities. Pins that could not be confirmed stay marked approximate in the app.\n`,
+  );
   await writeFile(f, prev + '\n' + report.join('\n'));
 }
 console.log(`Enriched ${done.length} cities`);
