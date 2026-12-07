@@ -54,6 +54,29 @@ const TRIP = {
     },
   },
 };
+// At the border (#280): homes and trips for the card and Ready to go rows.
+const TORONTO = { budget: { origin: 'toronto' } };
+const EN_EU = {
+  ...TORONTO,
+  trip: ['paris', 'rome', 'florence', 'barcelona', 'reykjavik', 'london'],
+  days: { paris: 21, rome: 21, florence: 21, barcelona: 21, reykjavik: 10, london: 5 },
+  startDate: '2027-08-31',
+};
+const EN_ASIA = {
+  ...TORONTO,
+  trip: ['bangkok', 'siem-reap', 'hanoi', 'bali', 'delhi'],
+  days: { bangkok: 3, 'siem-reap': 2, hanoi: 3, bali: 4, delhi: 3 },
+  startDate: '2027-02-10',
+};
+const EN_READY = {
+  clock: '2027-01-05T10:00:00',
+  open: [
+    '.rd-ready',
+    '[data-keep="rd-passport"]',
+    '[data-keep="rd-permit"]',
+    '[data-keep="rd-forms"]',
+  ],
+};
 // Crowds (#265): 12 July 2027 is a Monday in Ueno, when Tokyo National Museum is shut.
 const CROWD = {
   trip: ['tokyo'],
@@ -454,6 +477,41 @@ const scenes = {
     clock: '2027-07-11T19:30:00',
     click: '[data-action="help"]',
   }),
+  // At the border (#280): the Practical card per kind of entry, and Ready to go's three rows for
+  // a Schengen trip, an Asia trip, a passport that runs out, a UK home and a trip into Canada.
+  ...Object.fromEntries(
+    ['tokyo', 'hanoi', 'delhi', 'bali', 'london', 'nairobi', 'siem-reap', 'paris', 'toronto'].map(
+      (id) => [
+        `en-${id}`,
+        plain(`#/city/${id}?tab=arrival`, { state: TORONTO, click: '#qg-entry' }),
+      ],
+    ),
+  ),
+  enuk: plain('#/city/tokyo?tab=arrival', { state: { budget: { origin: 'london' } } }),
+  enuktoronto: plain('#/city/toronto?tab=arrival', { state: { budget: { origin: 'london' } } }),
+  enschengen: plain('#/trip', { ...EN_READY, state: EN_EU }),
+  enasia: plain('#/trip', { ...EN_READY, state: EN_ASIA }),
+  enexpired: plain('#/trip', {
+    ...EN_READY,
+    state: EN_ASIA,
+    js: "localStorage.setItem('tr-passport-v1', '2027-05-01')",
+  }),
+  enokpass: plain('#/trip', {
+    ...EN_READY,
+    state: EN_ASIA,
+    js: "localStorage.setItem('tr-passport-v1', '2030-05-01')",
+  }),
+  enukhome: plain('#/trip', { ...EN_READY, state: { ...EN_ASIA, budget: { origin: 'london' } } }),
+  enukcanada: plain('#/trip', {
+    ...EN_READY,
+    state: {
+      ...EN_EU,
+      trip: ['toronto', 'paris'],
+      days: { toronto: 3, paris: 3 },
+      budget: { origin: 'london' },
+    },
+  }),
+  ennodate: plain('#/trip', { ...EN_READY, state: { ...EN_ASIA, startDate: '' } }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
@@ -480,6 +538,10 @@ for (const sz of sizeArg)
         await page.reload();
       }
       await page.waitForTimeout(1400);
+      if (opts.open)
+        await page.evaluate((l) => {
+          for (const s of l) for (const d of document.querySelectorAll(s)) d.open = true;
+        }, opts.open);
       for (const sel of [].concat(opts.click || [])) {
         await page.evaluate((s) => document.querySelector(s)?.click(), sel);
         await page.waitForTimeout(800);

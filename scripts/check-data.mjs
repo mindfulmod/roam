@@ -664,6 +664,7 @@ for (const id of meta.cityOrder) {
     'url',
     'days',
     'per',
+    'zone',
     'pp',
     'pages',
     'before',
@@ -688,6 +689,8 @@ for (const id of meta.cityOrder) {
     )
       err(`${w}: pp is [0] or [months, 'in'|'out']`);
     if (v.days && (!Number.isInteger(v.days) || v.days < 1 || v.days > 365)) err(`${w}: days`);
+    if (v.zone && (v.zone !== 'Schengen' || v.per !== 180 || v.days !== 90))
+      err(`${w}: zone is Schengen with 90 days in 180`);
     if (v.soon && !['ETIAS'].includes(v.soon))
       err(`${w}: soon must be a permit src/entry.js knows`);
     if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
