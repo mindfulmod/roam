@@ -703,6 +703,28 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Going home (data/leave.json, src/leave.js): countries are guide countries, the refund kind is
+// one src/leave.js draws, a minimum has its currency, notes stay one short line.
+{
+  const lv = await readJson('data/leave.json'),
+    gc = await readJson('data/guide.json');
+  if (!lv.checked) err('leave: no checked date');
+  for (const [k, v] of Object.entries(lv.countries)) {
+    const w = `leave ${k}`,
+      t = v.tax;
+    if (!gc.countries[k]) err(`${w}: no such country in the guide`);
+    if (!t || !['stamp', 'japan', 'after', 'desk', 'none'].includes(t.how)) err(`${w}: tax.how`);
+    if (t?.how !== 'none' && !/^https:\/\/\S+$/.test(t?.src || '')) err(`${w}: tax.src`);
+    if (t && 'min' in t && (!(t.min >= 0) || !/^[A-Z]{3}$/.test(t.cur || '')))
+      err(`${w}: min needs a number and a currency code`);
+    if (t?.note && t.note.length > 120) err(`${w}: note, one short line`);
+    if (v.bags && v.bags.length > 120) err(`${w}: bags, one short line`);
+    const extra = Object.keys(t || {}).filter(
+      (x) => !['how', 'min', 'cur', 'over', 'eu', 'note', 'src'].includes(x),
+    );
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

@@ -1,0 +1,200 @@
+/* Going home (src/leave.js): check-out, the airport, tax back, last coins, customs at home.
+   Same family as At the border: a paper ticket with a round badge and luggage tags; the steps
+   run along a two-lane road, the logo's road, with a stop for each. */
+.leavecard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.leavecard .mv-sub {
+  margin-top: 14px;
+}
+
+/* The road: a band split by a dashed centre line, a round stop for each step. */
+.lv-road {
+  --lane: color-mix(in srgb, var(--teal-fill) 22%, transparent);
+  position: relative;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 0 0 4px;
+  display: grid;
+  gap: 10px;
+}
+.lv-road::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  bottom: 14px;
+  width: 10px;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--teal-fill) 50%, transparent 0) center / 2px 8px repeat-y,
+    var(--lane);
+}
+.lv-road li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  min-height: 34px;
+}
+.lv-road li > .icon {
+  grid-row: 1 / span 2;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+  color: var(--teal);
+}
+.lv-road b {
+  font-size: 16px;
+}
+.lv-road small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lv-road li:last-child > .icon {
+  background: var(--teal-fill);
+  color: var(--paper);
+}
+.lv-by {
+  color: var(--teal);
+}
+
+/* Folds: a quiet line each, opened on tap. */
+.lv-fold {
+  margin-top: 6px;
+  border-top: 1px dashed var(--perf);
+}
+.lv-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lv-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.lv-fold > summary .icon {
+  width: 18px;
+  height: 18px;
+}
+.lv-fold > summary > .icon:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.lv-fold[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.lv-fold > :not(summary):last-child {
+  margin-bottom: 10px;
+}
+.lv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.lv-list li,
+.lv-body {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+}
+.lv-body {
+  margin: 0 0 8px;
+}
+.lv-list .icon,
+.lv-body .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.lv-list span,
+.lv-body span {
+  display: grid;
+}
+.lv-list small,
+.lv-body small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lv-links {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Today, on the last day. */
+.lv-today {
+  margin: 12px 0 4px;
+  padding: 12px 14px 4px;
+  border: 1px dashed var(--perf);
+  border-radius: 14px;
+}
+.lv-today h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+}
+.lv-today h3 .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.lv-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.lv-fly,
+.lv-taxbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+}
+.lv-fly .icon,
+.lv-taxbtn .icon {
+  width: 18px;
+  height: 18px;
+}
+.lv-fly input {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.lv-taxbtn {
+  cursor: pointer;
+}
+.lv-taxbtn[aria-pressed='true'] {
+  border-color: var(--teal-fill);
+  background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
+  color: var(--teal);
+}

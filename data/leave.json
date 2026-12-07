@@ -1,0 +1,401 @@
+{
+  "about": "Going home (src/leave.js): tourist tax refunds per country and a few bag notes. min is in cur, per shop (South Africa: per trip); over = more than min. how: stamp (customs before check-in, then a desk), japan, after (refund after passport control), desk (Australia TRS), none.",
+  "checked": "2026-12-07",
+  "countries": {
+    "Australia": {
+      "tax": {
+        "how": "desk",
+        "min": 300,
+        "cur": "AUD",
+        "note": "Bought in the last 60 days. Original receipts. Be at the desk 90 min before you fly.",
+        "src": "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme/trs-common-questions"
+      }
+    },
+    "Austria": {
+      "tax": {
+        "how": "stamp",
+        "min": 75,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Belgium": {
+      "tax": {
+        "how": "stamp",
+        "min": 125,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Bulgaria": {
+      "tax": {
+        "how": "stamp",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Canada": {
+      "tax": {
+        "how": "none"
+      }
+    },
+    "China": {
+      "tax": {
+        "how": "after",
+        "min": 200,
+        "cur": "CNY",
+        "note": "Leave within 90 days of buying. About 9% comes back.",
+        "src": "https://english.shanghai.gov.cn/en-Individuals-ShoppingandTaxRefund-Departuretaxrefund/20260813/469b30ac4ff348b8ac3a1259f0e12d23.html"
+      }
+    },
+    "Croatia": {
+      "tax": {
+        "how": "stamp",
+        "min": 100,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Cyprus": {
+      "tax": {
+        "how": "stamp",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Czechia": {
+      "tax": {
+        "how": "stamp",
+        "min": 2000,
+        "cur": "CZK",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Denmark": {
+      "tax": {
+        "how": "stamp",
+        "min": 300,
+        "cur": "DKK",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Estonia": {
+      "tax": {
+        "how": "stamp",
+        "min": 38,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Finland": {
+      "tax": {
+        "how": "stamp",
+        "min": 40,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "France": {
+      "tax": {
+        "how": "stamp",
+        "min": 100,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Germany": {
+      "tax": {
+        "how": "stamp",
+        "min": 50,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Greece": {
+      "tax": {
+        "how": "stamp",
+        "min": 50,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Hong Kong SAR": {
+      "tax": {
+        "how": "none"
+      }
+    },
+    "Hungary": {
+      "tax": {
+        "how": "stamp",
+        "min": 70000,
+        "cur": "HUF",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Iceland": {
+      "tax": {
+        "how": "stamp",
+        "min": 12000,
+        "cur": "ISK",
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Ireland": {
+      "tax": {
+        "how": "stamp",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Italy": {
+      "tax": {
+        "how": "stamp",
+        "min": 70,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Japan": {
+      "tax": {
+        "how": "japan",
+        "min": 5000,
+        "cur": "JPY",
+        "note": "From 1 Nov 2026 shops charge the tax and pay it back after the airport check. Keep buys unused and with you.",
+        "src": "https://www.japan-guide.com/news/tax-free-shopping.html"
+      },
+      "bags": "Station lockers for a day. Big bags can go to the airport by courier, a day or two ahead."
+    },
+    "Latvia": {
+      "tax": {
+        "how": "stamp",
+        "min": 44,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Lithuania": {
+      "tax": {
+        "how": "stamp",
+        "min": 40,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Macau (China)": {
+      "tax": {
+        "how": "none"
+      }
+    },
+    "Malta": {
+      "tax": {
+        "how": "stamp",
+        "min": 50,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Morocco": {
+      "tax": {
+        "how": "stamp",
+        "min": 2000,
+        "cur": "MAD",
+        "note": "Leave within 3 months of buying.",
+        "src": "https://en.bladi.net/morocco-unveils-tax-free-shopping-tourists-000-dirham-threshold-unlocks-vat,116312.html"
+      }
+    },
+    "Netherlands": {
+      "tax": {
+        "how": "stamp",
+        "min": 50,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "New Zealand": {
+      "tax": {
+        "how": "none"
+      }
+    },
+    "Norway": {
+      "tax": {
+        "how": "stamp",
+        "min": 315,
+        "cur": "NOK",
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Poland": {
+      "tax": {
+        "how": "stamp",
+        "min": 200,
+        "cur": "PLN",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Portugal": {
+      "tax": {
+        "how": "stamp",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Puerto Rico": {
+      "tax": {
+        "how": "none"
+      }
+    },
+    "Romania": {
+      "tax": {
+        "how": "stamp",
+        "min": 250,
+        "cur": "RON",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Singapore": {
+      "tax": {
+        "how": "stamp",
+        "min": 100,
+        "cur": "SGD",
+        "note": "Use the eTRS kiosk at the airport. Goods in a bag you check: show them before check-in.",
+        "src": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/tourist-refund-scheme"
+      }
+    },
+    "Slovakia": {
+      "tax": {
+        "how": "stamp",
+        "min": 100,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Slovenia": {
+      "tax": {
+        "how": "stamp",
+        "min": 50,
+        "cur": "EUR",
+        "over": true,
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "South Africa": {
+      "tax": {
+        "how": "stamp",
+        "min": 250,
+        "cur": "ZAR",
+        "over": true,
+        "note": "All buys on the trip together. Refund offices at Johannesburg, Cape Town and Durban airports.",
+        "src": "https://www.sars.gov.za/types-of-tax/value-added-tax/vat-refunds-for-tourists-and-foreign-enterprises/"
+      }
+    },
+    "South Korea": {
+      "tax": {
+        "how": "stamp",
+        "min": 15000,
+        "cur": "KRW",
+        "note": "Under ₩1 million a buy, many shops take the tax off at the till.",
+        "src": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=248765"
+      }
+    },
+    "Spain": {
+      "tax": {
+        "how": "stamp",
+        "min": 0,
+        "cur": "EUR",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Sweden": {
+      "tax": {
+        "how": "stamp",
+        "min": 200,
+        "cur": "SEK",
+        "eu": true,
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Switzerland": {
+      "tax": {
+        "how": "stamp",
+        "min": 300,
+        "cur": "CHF",
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-rates-in-europe"
+      }
+    },
+    "Taiwan": {
+      "tax": {
+        "how": "stamp",
+        "min": 2000,
+        "cur": "TWD",
+        "src": "https://www.taipeitourism.org/taiwan-tax-refund-tourists/"
+      }
+    },
+    "Thailand": {
+      "tax": {
+        "how": "stamp",
+        "min": 2000,
+        "cur": "THB",
+        "note": "Per shop per day. Leave within 60 days. Jewellery and watches: show them again after passport control.",
+        "src": "https://www.tourismthailand.org/Articles/plan-your-trip-vat-tax-refund"
+      }
+    },
+    "Türkiye": {
+      "tax": {
+        "how": "stamp",
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-refunds"
+      }
+    },
+    "United Arab Emirates": {
+      "tax": {
+        "how": "stamp",
+        "min": 250,
+        "cur": "AED",
+        "note": "About 85% of the tax comes back, less a small fee.",
+        "src": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/tax-refund-for-tourists"
+      }
+    },
+    "United Kingdom": {
+      "tax": {
+        "how": "none",
+        "src": "https://www.ricksteves.com/travel-tips/money/vat-refunds"
+      }
+    },
+    "United States": {
+      "tax": {
+        "how": "none"
+      }
+    }
+  }
+}
