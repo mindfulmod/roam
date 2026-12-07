@@ -1,0 +1,251 @@
+/* How the trip feels (src/tripfit.js): three stamps (Pace, Way, Big sights), one panel open,
+   or one calm line once all three are fine. */
+.tf-card {
+  margin: 14px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--k-fff-s);
+  padding: 12px 14px 14px;
+}
+.tf-card.tf-good:has(.tf-okline) {
+  padding: 6px 8px;
+}
+.tf-okline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tf-stamp {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  background: var(--teal2);
+  color: var(--teal);
+  transform: rotate(-8deg);
+}
+.tf-stamp .icon {
+  width: 18px;
+  height: 18px;
+}
+.tf-mini {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--teal);
+}
+.tf-mini .icon {
+  width: 16px;
+  height: 16px;
+}
+.tf-tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.tf-tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 84px;
+  padding: 8px 4px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.tf-tile small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tf-tile b {
+  font-size: 15px;
+  color: var(--k-8b6024-t);
+}
+.tf-tile.ok b {
+  color: var(--ink);
+}
+.tf-ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--k-fff-s);
+  color: var(--teal);
+}
+.tf-tile.ok .tf-ico {
+  background: var(--teal2);
+}
+.tf-ico .icon {
+  width: 18px;
+  height: 18px;
+}
+.tf-tile.on {
+  border-style: solid;
+  border-color: var(--teal-fill);
+  box-shadow: 0 0 0 1px var(--teal-fill);
+}
+.tf-panel {
+  margin-top: 12px;
+  border-top: 1.5px dashed var(--perf, var(--line));
+  padding-top: 12px;
+}
+.tf-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.tf-line .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.tf-meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0 0 10px;
+}
+.tf-meter span {
+  padding: 6px 0;
+  border-radius: 999px;
+  background: var(--teal2);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.tf-meter span.on {
+  background: var(--teal-fill);
+  color: #fff;
+  font-weight: 650;
+}
+.tf-rows {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.tf-rows li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+}
+.tf-rows img,
+.tf-rows .nophoto,
+.tf-rows .placeart {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  overflow: hidden;
+}
+.tf-rows li > b,
+.tf-what {
+  flex: 1;
+  min-width: 0;
+}
+.tf-rows small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tf-rows small .icon {
+  width: 14px;
+  height: 14px;
+}
+.tf-what {
+  display: grid;
+}
+.tf-what .inline-link {
+  text-align: left;
+  font-weight: 650;
+}
+.tf-add {
+  color: var(--teal);
+}
+.tf-fit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tf-fit > b,
+.tf-fit .ps-step b {
+  min-width: 28px;
+  text-align: center;
+  font-size: 17px;
+}
+.tf-fit .btn {
+  margin-left: auto;
+}
+.tf-save {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  color: var(--teal);
+}
+.tf-road {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-weight: 650;
+}
+.tf-road .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--teal);
+}
+.tf-road.now {
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.tf-have {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tf-have img,
+.tf-have .nophoto,
+.tf-have .placeart {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  border: 2px solid var(--teal2);
+}
+.tf-have i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}

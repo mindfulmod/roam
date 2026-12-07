@@ -114,14 +114,12 @@ function hav(a, b) {
 function routeDist(ids) {
   return ids.slice(1).reduce((s, id, i) => s + hav(C[ids[i]], C[id]), 0);
 }
-function optimizeRoute() {
-  if (S.trip.length < 3) {
-    toast('Add at least three destinations to compare the order.');
-    return;
-  }
-  const original = [...S.trip],
-    left = S.trip.slice(1),
-    out = [S.trip[0]];
+// The shortest way through the trip's cities, first city kept. Returns the order as it was
+// when no shorter one is found.
+function bestOrder(ids) {
+  if (ids.length < 3) return [...ids];
+  const left = ids.slice(1),
+    out = [ids[0]];
   while (left.length) {
     left.sort((a, b) => hav(C[out.at(-1)], C[a]) - hav(C[out.at(-1)], C[b]));
     out.push(left.shift());
@@ -140,8 +138,14 @@ function optimizeRoute() {
       }
     }
   }
-  if (routeDist(out) > routeDist(original)) S.trip = original;
-  else S.trip = out;
+  return routeDist(out) > routeDist(ids) ? [...ids] : out;
+}
+function optimizeRoute() {
+  if (S.trip.length < 3) {
+    toast('Add at least three destinations to compare the order.');
+    return;
+  }
+  S.trip = bestOrder(S.trip);
   persist();
   renderTrip();
   toast('Suggested order updated. First city kept fixed; check actual transport links.');
@@ -578,7 +582,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + psCardHtml() + rdCardHtml() + mnTodayHtml() + tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + psCardHtml() + tfCardHtml() + rdCardHtml() + mnTodayHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') tripMapSoon();

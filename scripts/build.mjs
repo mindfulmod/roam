@@ -381,6 +381,7 @@ const CSS_FILES = [
   ['src/look.css', false],
   ['src/ready.css', true],
   ['src/planstart.css', true],
+  ['src/tripfit.css', true],
   ['src/wrapup.css', true],
   ['src/money.css', true],
   ['src/arrive.css', true],
