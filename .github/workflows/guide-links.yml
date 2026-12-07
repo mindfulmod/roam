@@ -5,7 +5,7 @@ name: Guide links
 on:
   push:
     branches: ['claude/**']
-    paths: ['data/guide.json', 'data/arrival.json']
+    paths: ['data/guide.json', 'data/arrival.json', 'data/entry.json']
   workflow_dispatch:
 
 permissions:

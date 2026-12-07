@@ -644,6 +644,62 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// At the border (data/entry.json, src/entry.js): every guide country has an entry, its kind is
+// known, links go to https sites, chips are short and use icons the app draws.
+{
+  const en = await readJson('data/entry.json'),
+    gc = await readJson('data/guide.json'),
+    icons = new Set(
+      [
+        ...(await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8')).matchAll(
+          /^  (\w+): \{/gm,
+        ),
+      ].map((m) => m[1]),
+    );
+  if (!en.checked) err('entry: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!en.countries[k]) err(`entry: no entry for ${k}`);
+  const KEYS = [
+    'need',
+    'name',
+    'url',
+    'days',
+    'per',
+    'pp',
+    'pages',
+    'before',
+    'soon',
+    'note',
+    'form',
+    'bring',
+    'src',
+  ];
+  const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
+  for (const [k, v] of Object.entries(en.countries)) {
+    const w = `entry ${k}`;
+    if (!gc.countries[k]) err(`${w}: no such country in the guide`);
+    if (!['free', 'eta', 'evisa', 'arrival', 'visa', 'home'].includes(v.need)) err(`${w}: need`);
+    if (['eta', 'evisa'].includes(v.need) && !https(v.url))
+      err(`${w}: online permits need the official url`);
+    if (v.url && !https(v.url)) err(`${w}: url`);
+    if (!https(v.src)) err(`${w}: src`);
+    if (
+      !Array.isArray(v.pp) ||
+      !(v.pp[0] === 0 || (v.pp[0] > 0 && v.pp[0] <= 6 && ['in', 'out'].includes(v.pp[1])))
+    )
+      err(`${w}: pp is [0] or [months, 'in'|'out']`);
+    if (v.days && (!Number.isInteger(v.days) || v.days < 1 || v.days > 365)) err(`${w}: days`);
+    if (v.soon && !['ETIAS'].includes(v.soon))
+      err(`${w}: soon must be a permit src/entry.js knows`);
+    if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
+    if (v.form && (!v.form.name || !https(v.form.url) || !v.form.when || v.form.when.length > 40))
+      err(`${w}: form needs name, https url and a short when`);
+    for (const b of v.bring || [])
+      if (!Array.isArray(b) || !icons.has(b[0]) || !b[1] || b[1].length > 22)
+        err(`${w}: bring chips are [icon, ≤22 chars]`);
+    const extra = Object.keys(v).filter((x) => !KEYS.includes(x));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

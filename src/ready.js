@@ -13,9 +13,9 @@
 const RD_DUE = {
   passport: 90,
   flights: 75,
+  permit: 60,
   stays: 45,
   health: 42,
-  permit: 30,
   book: 30,
   insurance: 21,
   medicine: 14,
@@ -24,6 +24,7 @@ const RD_DUE = {
   data: 7,
   body: 4,
   pack: 3,
+  forms: 3,
   offline: 2,
 };
 const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
@@ -68,7 +69,10 @@ function rdItems() {
   const k = rdCountries(),
     rows = [];
   const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
-  add('passport', 'book', 'Passport', 'Valid 6+ months after you fly home');
+  // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
+  const border = enReadyRows();
+  if (border.length) rows.push(...border);
+  else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
@@ -88,27 +92,6 @@ function rdItems() {
         )
         .join('')}</ul>`,
     );
-  const permits = [];
-  for (const [n, g] of k)
-    for (const r of g.rules || [])
-      if (/ETIAS|\bETA\b|NepaliPort|e-?visa|Electronic Travel/i.test(r)) permits.push([n, r]);
-  if (permits.length) {
-    const kind = (r) =>
-      /ETIAS/.test(r)
-        ? 'ETIAS'
-        : /NepaliPort/.test(r)
-          ? 'NepaliPort'
-          : /e-?visa/i.test(r)
-            ? 'e-visa'
-            : 'ETA';
-    add(
-      'permit',
-      'sign',
-      'Entry permit',
-      `${rdJoin(permits.map(([, r]) => kind(r)))} online`,
-      permits.map(([n, r]) => `<p><b>${esc(n)}</b> ${esc(r)}</p>`).join(''),
-    );
-  }
   const places = rdDayList().flatMap((d) => d.items || []),
     must = places.filter((p) => RD_MUST.has(p.reservation)),
     worth = places.filter((p) => p.reservation === 'Recommended');
@@ -208,7 +191,8 @@ function rdItems() {
     ...r,
     due: RD_DUE[r.id],
     done:
-      S.checklist.includes('rd-' + r.id) ||
+      (!r.warn && r.auto) ||
+      (!r.warn && S.checklist.includes('rd-' + r.id)) ||
       (r.id === 'offline' && offReady()) ||
       (r.id === 'pack' && pkDone()) ||
       (r.id === 'stays' && r.short === 'Every city set'),
@@ -217,8 +201,8 @@ function rdItems() {
 
 function rdRow(r, left) {
   const soon = !r.done && left != null && left <= r.due;
-  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${soon ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
-  const cls = `rd-row${r.done ? ' done' : ''}`;
+  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${soon || r.warn ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
+  const cls = `rd-row${r.done ? ' done' : ''}${r.warn ? ' warn' : ''}`;
   return r.more
     ? `<details class="${cls}" data-keep="rd-${r.id}"><summary>${top}${icon('down')}</summary><div class="qg-more">${r.more}</div></details>`
     : `<div class="${cls}">${top}</div>`;

@@ -1,0 +1,198 @@
+/* At the border (src/entry.js): visa, stay, passport, the online arrival form, things to leave
+   at home. Same family as Getting around: a paper ticket with a round badge and luggage tags. */
+.entrycard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+/* Tags: the Getting around tag shapes (src/around.css), with names of their own. */
+.en-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.en-tag {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 2px;
+  align-content: start;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+}
+.en-tag .icon {
+  width: 18px;
+  height: 18px;
+}
+.en-tag b {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.en-tag small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.en-tiles .en-free {
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+  border-style: solid;
+  border-color: transparent;
+}
+/* A form tag is a link to the official site: the whole tag is the tap. */
+.en-tiles .en-form {
+  display: block;
+  padding: 0;
+}
+.en-tiles .en-form a {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 9px 10px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.en-form a:hover b,
+.en-form a:focus-visible b {
+  text-decoration: underline;
+}
+.en-form b {
+  color: var(--teal);
+}
+.en-when {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
+}
+.en-note,
+.en-warn {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  font-size: 15px;
+}
+.en-warn {
+  background: color-mix(in srgb, var(--teal-fill) 13%, transparent);
+  box-shadow: inset 3px 0 0 var(--teal-fill);
+}
+.en-note .icon,
+.en-warn .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.en-calm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.en-calm .icon {
+  width: 15px;
+  height: 15px;
+}
+.entrycard .fd-actions {
+  margin-top: 12px;
+}
+.entrycard .mv-sub,
+.en-h {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+/* Things to leave at home: small stamped chips, struck through with the accent. */
+.en-bring {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.en-bring li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border: 1px dashed var(--perf);
+  border-radius: 999px;
+  font-size: 14px;
+}
+.en-bring .icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.75;
+}
+.en-bring span {
+  text-decoration: line-through;
+  text-decoration-color: var(--teal-fill);
+  text-decoration-thickness: 2px;
+}
+/* Ready to go: a country per line, its need beside it. */
+.en-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.en-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 15px;
+}
+.en-list .icon {
+  width: 16px;
+  height: 16px;
+}
+.en-list span {
+  color: var(--muted);
+}
+.en-list .inline-link {
+  margin-left: auto;
+}
+.en-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.en-end .icon {
+  width: 18px;
+  height: 18px;
+}
+.en-end input {
+  min-height: 44px;
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.rd-row.warn .rd-short {
+  color: var(--teal);
+  font-weight: 600;
+}

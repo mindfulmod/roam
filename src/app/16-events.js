@@ -369,7 +369,8 @@ document.addEventListener('change', (e) => {
     persist();
     rdTicked(t);
     if (t.closest('.ps-card')) tripChange = true;
-  } else if (t.id === 'source-city' || t.id === 'source-type') renderSources();
+  } else if (t.id === 'en-pass-end') enPassChanged(t);
+  else if (t.id === 'source-city' || t.id === 'source-type') renderSources();
   if (tripChange) {
     persist();
     const y = window.scrollY;
