@@ -120,6 +120,30 @@ const WU_LONG = Array.from({ length: 14 }, (_, i) => [
 ]);
 const WU9 = WU_LONG.slice(0, 9);
 const FOODJS = `localStorage.setItem('tr-food', JSON.stringify({ dont: ['meat','fish','shell','stock','egg','milk'], allergic: ['peanut','sesame'] }))`;
+// How the trip feels (#281): before the trip, Route tab.
+const TF_CLOCK = '2027-06-01T10:00:00';
+const ITALY = {
+  trip: ['rome', 'florence', 'venice', 'milan', 'naples', 'pisa'],
+  days: { rome: 1, florence: 1, venice: 1, milan: 1, naples: 1, pisa: 1 },
+  startDate: '2027-07-10',
+};
+const EURO = {
+  trip: [
+    'london',
+    'rome',
+    'paris',
+    'berlin',
+    'madrid',
+    'amsterdam',
+    'vienna',
+    'prague',
+    'lisbon',
+    'barcelona',
+    'athens',
+  ],
+  days: {},
+  startDate: '2027-07-10',
+};
 const plain = (hash, extra) => ({ hash, ...extra });
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -161,6 +185,20 @@ const scenes = {
   drawnfood: plain('#/city/geneva?tab=food'),
   sources: plain('#/city/kyoto?tab=sources'),
   ranks: plain('#/city/kyoto', { click: '[data-action="ranking-method"]' }),
+  tf: plain('#/trip', { state: TRIP, clock: TF_CLOCK }),
+  tfbig: plain('#/trip', { state: TRIP, clock: TF_CLOCK, click: '.tf-tile[data-id="big"]' }),
+  tfrush: plain('#/trip', { state: ITALY, clock: TF_CLOCK }),
+  tfway: plain('#/trip', { state: ITALY, clock: TF_CLOCK, click: '.tf-tile[data-id="way"]' }),
+  tfitbig: plain('#/trip', { state: ITALY, clock: TF_CLOCK, click: '.tf-tile[data-id="big"]' }),
+  tfmany: plain('#/trip', { state: EURO, clock: TF_CLOCK }),
+  tfone: plain('#/trip', {
+    state: { trip: ['tokyo'], days: { tokyo: 1 }, startDate: '2027-07-10' },
+    clock: TF_CLOCK,
+  }),
+  tfgood: plain('#/trip', {
+    state: { trip: ['tokyo', 'kyoto'], days: { tokyo: 5, kyoto: 4 }, startDate: '' },
+  }),
+  tfnodate: plain('#/trip', { state: { ...ITALY, startDate: '' } }),
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),

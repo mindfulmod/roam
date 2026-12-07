@@ -5,9 +5,12 @@
 // skip a sight), and when all three are fine the card is one calm line: you've got the
 // essentials. Shown before the trip starts only. Skips live in S.checklist as tf-skip-<place>.
 let tfOpen = null,
-  tfWant = null;
+  tfWant = null,
+  tfWantFor = '';
 
-const tfDays = (id) => S.days[id] || C[id].days,
+// Most days one trip can hold: 21 a city (the day stepper's top) plus travel days.
+const tfMaxDays = () => tfIds().length * 21 + transferDays(),
+  tfDays = (id) => S.days[id] || C[id].days,
   tfIds = () => S.trip.filter((id) => C[id]),
   tfSkipped = (id) => S.checklist.includes('tf-skip-' + id);
 
@@ -81,7 +84,10 @@ function tfSplit(n) {
             ? 2 - a[id] / w(id)
             : -a[id] / w(id);
   for (let r = avail - ids.length; r > 0; r--) {
-    const id = ids.reduce((m, x) => (score(x) > score(m) ? x : m));
+    // Ties go to the city most people stay longer in (Sapporo before Nara).
+    const id = ids.reduce((m, x) =>
+      score(x) > score(m) || (score(x) === score(m) && w(x) > w(m)) ? x : m,
+    );
     if (score(id) === -Infinity) break;
     a[id]++;
   }
@@ -106,7 +112,7 @@ function tfTiles() {
       key: 'way',
       ico: 'route',
       label: 'Way',
-      state: way.better ? 'Shorter way' : 'Smooth',
+      state: way.better ? 'Zigzag' : 'Smooth',
       ok: !way.better,
       way,
     },
@@ -129,10 +135,16 @@ function tfPanel(t) {
       rows = t.pace.short
         .map(
           (id) =>
-            `<li>${photoTag(id, '', true, true)}<b>${esc(C[id].name)}</b><small>${icon('clock')}1 day</small><button class="btn light small" data-action="days" data-id="${id}" data-dir="1" aria-label="One more day in ${esc(C[id].name)}">${icon('plus')} 1 day</button></li>`,
+            `<li>${photoTag(id, '', true, true)}<b>${esc(shortName(C[id]))}</b><small>${icon('clock')}1 day</small><button class="btn light small" data-action="days" data-id="${id}" data-dir="1" aria-label="One more day in ${esc(C[id].name)}">${icon('plus')} 1 day</button></li>`,
         )
         .join('');
-    return `<div class="tf-meter" role="img" aria-label="Pace: ${t.state}"><span class="${t.pace.level === 0 ? 'on' : ''}">Calm</span><span class="${t.pace.level === 1 ? 'on' : ''}">Busy</span><span class="${t.pace.level === 2 ? 'on' : ''}">Rushed</span></div>${t.ok ? '' : `<p class="tf-line">${icon('moon')}2–3 days a place feels calm</p>`}${rows ? `<ul class="tf-rows">${rows}</ul>` : ''}<div class="tf-fit"><span>I have</span><span class="ps-step"><button class="iconbtn" data-action="tf-want" data-dir="-1" aria-label="One day fewer">−</button><b>${want}</b><button class="iconbtn" data-action="tf-want" data-dir="1" aria-label="One day more">+</button></span><span>days</span><button class="btn small" data-action="tf-fit" data-id="${want}" ${split && want !== all ? '' : 'disabled'}>${icon('check')} Share out</button></div>${split ? '' : `<p class="tf-line">${icon('info')}Too few for ${tfIds().length} cities</p>`}`;
+    return `<div class="tf-meter" role="img" aria-label="Pace: ${t.state}"><span class="${t.pace.level === 0 ? 'on' : ''}">Calm</span><span class="${t.pace.level === 1 ? 'on' : ''}">Busy</span><span class="${t.pace.level === 2 ? 'on' : ''}">Rushed</span></div>${t.ok ? '' : `<p class="tf-line">${icon('moon')}2–3 days a place feels calm</p>`}${rows ? `<ul class="tf-rows">${rows}</ul>` : ''}<div class="tf-fit"><span>I have</span><span class="ps-step"><button class="iconbtn" data-action="tf-want" data-dir="-1" aria-label="One day fewer">−</button><b>${want}</b><button class="iconbtn" data-action="tf-want" data-dir="1" aria-label="One day more">+</button></span><span>days</span><button class="btn small" data-action="tf-fit" data-id="${want}" ${split && want !== all ? '' : 'disabled'}>${icon('check')} Share out</button></div>${
+      !split
+        ? `<p class="tf-line">${icon('info')}Too few for ${tfIds().length} cities</p>`
+        : want - transferDays() < tfIds().length * 2
+          ? `<p class="tf-line">${icon('info')}Fewer cities would feel calmer</p>`
+          : ''
+    }`;
   }
   if (t.key === 'way') {
     const road = (ids) =>
@@ -142,17 +154,25 @@ function tfPanel(t) {
       : `<p class="tf-road now">${road(tfIds())}</p><p class="tf-road">${road(t.way.best)}</p><div class="tf-fit"><span class="tf-save">${icon('route')}${Math.round(t.way.save).toLocaleString('en')} km less</span><button class="btn small" data-action="tf-way">${icon('shuffle')} Use it</button></div>`;
   }
   const miss = t.big.filter((b) => !b.fit && !b.skipped),
-    fit = t.big.filter((b) => b.fit);
+    fit = t.big.filter((b) => b.fit),
+    link = (p) =>
+      `<button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>`,
+    // Sights waiting on a day are one row a city: one "+ 1 day" covers them all.
+    rows = [];
+  for (const b of miss) {
+    const row = b.why === 'room' && rows.find((r) => r.why === 'room' && r.c === b.c);
+    row ? row.ps.push(b.p) : rows.push({ why: b.why, c: b.c, ps: [b.p] });
+  }
   return `${
-    miss.length
-      ? `<ul class="tf-rows">${miss
+    rows.length
+      ? `<ul class="tf-rows">${rows
           .map(
-            ({ p, c, why }) =>
-              `<li>${visualTag(p.id, '', true, true)}<span class="tf-what"><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button><small>${esc(c.name)}</small></span>${
+            ({ ps, c, why }) =>
+              `<li>${visualTag(ps[0].id, '', true, true)}<span class="tf-what"><span class="tf-names">${link(ps[0])}</span><small>${esc(shortName(c))}${ps.length > 1 ? ` · ${ps.length - 1}\u00a0more` : ''}</small></span>${
                 why === 'pick'
-                  ? `<button class="iconbtn tf-add" data-action="tf-add" data-id="${p.id}" aria-label="Add ${esc(p.name)} to your days">${icon('heart')}</button>`
+                  ? `<button class="iconbtn tf-add" data-action="tf-add" data-id="${ps[0].id}" aria-label="Add ${esc(ps[0].name)} to your days">${icon('heart')}</button>`
                   : `<button class="btn light small" data-action="days" data-id="${c.id}" data-dir="1" aria-label="One more day in ${esc(c.name)}">${icon('plus')} 1 day</button>`
-              }<button class="iconbtn" data-action="tf-skip" data-id="${p.id}" aria-label="Skip ${esc(p.name)}">${icon('close')}</button></li>`,
+              }<button class="iconbtn" data-action="tf-skip" data-id="${ps.map((p) => p.id).join(' ')}" aria-label="Skip ${esc(ps.map((p) => p.name).join(', '))}">${icon('close')}</button></li>`,
           )
           .join('')}</ul>`
       : `<p class="tf-line">${icon('check')}All in your days</p>`
@@ -165,6 +185,8 @@ function tfPanel(t) {
 // The card, or nothing once the trip has started.
 function tfCardHtml() {
   if (!tfIds().length) return '';
+  const key = tfIds().join();
+  if (key !== tfWantFor) [tfWant, tfWantFor] = [null, key];
   const dates = rdDates();
   if (dates && dates.today >= dates.first) return '';
   const tiles = tfTiles(),
@@ -198,7 +220,7 @@ document.addEventListener('click', (e) => {
   } else if (a === 'tf-want') {
     tfWant = Math.max(
       1,
-      Math.min(90, (tfWant ?? totalDays() + transferDays()) + Number(b.dataset.dir)),
+      Math.min(tfMaxDays(), (tfWant ?? totalDays() + transferDays()) + Number(b.dataset.dir)),
     );
   } else if (a === 'tf-fit') {
     const split = tfSplit(Number(id));
@@ -207,7 +229,7 @@ document.addEventListener('click', (e) => {
     S.days = { ...S.days, ...split };
     tfWant = null;
     persist();
-    toast(`${id} days shared out`, {
+    toast(`${totalDays() + transferDays()} days shared out`, {
       label: 'Undo',
       run: () => {
         S.days = before;
@@ -230,12 +252,13 @@ document.addEventListener('click', (e) => {
   } else if (a === 'tf-add') {
     if (!saved(id)) toggleSave(id, true);
   } else if (a === 'tf-skip') {
-    S.checklist = [...new Set([...S.checklist, 'tf-skip-' + id])];
+    const keys = id.split(' ').map((x) => 'tf-skip-' + x);
+    S.checklist = [...new Set([...S.checklist, ...keys])];
     persist();
     toast('Skipped. That is fine.', {
       label: 'Undo',
       run: () => {
-        S.checklist = S.checklist.filter((x) => x !== 'tf-skip-' + id);
+        S.checklist = S.checklist.filter((x) => !keys.includes(x));
         persist();
         tfRedraw();
       },
