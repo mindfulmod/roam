@@ -40,6 +40,7 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
     'entry',
     'wx',
     'money',
+    'connect',
     'arrive',
     'stay',
     'around',
@@ -58,6 +59,7 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   }
   assert.match(await page.textContent('#pr-money .pr-fact'), /¥8,700–19,000 a day/);
   assert.match(await page.textContent('#pr-arrive .pr-fact'), /HND · NRT/);
+  assert.match(await page.textContent('#pr-connect .pr-fact'), /No adapter needed/);
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);

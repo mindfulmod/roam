@@ -225,8 +225,11 @@ function pkList() {
     keep = Math.max(theirs.length, PK_NOTES);
   const always = [
     { id: 'shoes', ico: 'walk', title: 'Shoes you have already walked in', why: [] },
-    { id: 'charger', ico: 'phone', title: 'Charger and power bank', why: [] },
+    { id: 'charger', ico: 'phone', title: 'Charger, and a power bank for carry-on', why: [] },
   ];
+  // The plug adapter, when a country on the trip needs one (src/connect.js).
+  const adapter = cnPackRow();
+  if (adapter) always.push(adapter);
   return {
     stops,
     dated: dated.length > 0,

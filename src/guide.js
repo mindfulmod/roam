@@ -265,7 +265,8 @@ function cityGuide(c) {
     ['taste', 'Eating and shopping'],
   ];
   const tags = [
-    kk.plugs && ['plug', 'Plugs', kk.plugs],
+    // Sockets are drawn in Phone and power (src/connect.js) wherever that card shows them.
+    kk.plugs && !(c.connect && cnHome().country !== c.country) && ['plug', 'Plugs', kk.plugs],
     // Emergency numbers are call buttons in "Something wrong?" (src/help.js).
     kk.drive && ['car', 'Driving', kk.drive === 'L' ? 'On the left' : 'On the right'],
   ].filter(Boolean);
