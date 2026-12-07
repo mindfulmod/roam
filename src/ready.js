@@ -150,25 +150,11 @@ function rdItems() {
       .map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.pay[1])}</p>`)
       .join(''),
   );
-  const plugs = [...k].filter(([, g]) => g.plugs);
-  if (plugs.length)
-    add(
-      'plug',
-      'plug',
-      'Plug adapter',
-      `Type ${rdJoin(
-        plugs.flatMap(([, g]) =>
-          g.plugs
-            .split('·')[0]
-            .split(',')
-            .map((x) => x.trim()),
-        ),
-      )}`,
-      plugs.length > 1
-        ? plugs.map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.plugs)}</p>`).join('')
-        : `<p>${esc(plugs[0][1].plugs)}</p>`,
-    );
-  add('data', 'phone', 'Phone data', 'eSIM or roaming plan');
+  // Plug adapter and phone data, from each country's sockets and phone facts (src/connect.js).
+  const plug = cnPlugRow(),
+    data = cnDataRow();
+  if (plug) rows.push({ id: 'plug', ico: 'plug', ...plug });
+  if (data) rows.push({ id: 'data', ico: 'wifi', ...data });
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));

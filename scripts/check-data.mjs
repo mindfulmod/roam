@@ -700,6 +700,31 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Phone and power (data/connect.json, src/connect.js): every guide country has an entry with a
+// wifi level 1-3; names and notes stay short; sources are https.
+{
+  const cn = await readJson('data/connect.json'),
+    gc = await readJson('data/guide.json');
+  if (!cn.checked) err('connect: no checked date');
+  for (const k of Object.keys(gc.countries))
+    if (!cn.countries[k]) err(`connect: no entry for ${k}`);
+  const KEYS = ['wifi', 'eu', 'chat', 'map', 'pay', 'calls', 'block', 'sim', 'plug', 'fly', 'src'];
+  for (const [k, v] of Object.entries(cn.countries)) {
+    const w = `connect ${k}`;
+    if (!gc.countries[k]) err(`${w}: no such country in the guide`);
+    if (![1, 2, 3].includes(v.wifi)) err(`${w}: wifi is 1, 2 or 3`);
+    if ('eu' in v && v.eu !== true) err(`${w}: eu is only ever true`);
+    if (v.calls && !['blocked', 'patchy'].includes(v.calls)) err(`${w}: calls`);
+    for (const f of ['chat', 'map', 'pay'])
+      if (v[f] && v[f].length > 24) err(`${w}: ${f} too long`);
+    for (const f of ['sim', 'plug', 'fly'])
+      if (v[f] && v[f].length > 70) err(`${w}: ${f}, one short line`);
+    if (v.block && v.block.length > 140) err(`${w}: block, two short lines at most`);
+    for (const u of v.src || []) if (!/^https:\/\/\S+$/.test(u)) err(`${w}: src`);
+    const extra = Object.keys(v).filter((x) => !KEYS.includes(x));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

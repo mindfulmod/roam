@@ -31,7 +31,8 @@ const guide = await readJson('data/guide.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
   safe = await readJson('data/safe.json'),
-  entry = await readJson('data/entry.json');
+  entry = await readJson('data/entry.json'),
+  connect = await readJson('data/connect.json');
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
@@ -57,6 +58,8 @@ for (const c of cities) {
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // At the border (data/entry.json, src/entry.js): visa, passport date, arrival forms.
   if (entry.countries[c.country]) c.entry = entry.countries[c.country];
+  // Phone and power (data/connect.json, src/connect.js): wifi, apps, blocks, SIM notes.
+  if (connect.countries[c.country]) c.connect = connect.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
@@ -169,6 +172,7 @@ const CITY_DETAIL = [
   'food',
   'safe',
   'entry',
+  'connect',
   'stayAreas',
   'climate',
   'tz',
@@ -274,8 +278,16 @@ if (!single) {
 // still on its fixed November rate apart.
 // Home cities' time zones (data/tz.json) as o.zone, for the body clock helper (src/jetlag.js).
 // Kept apart from o.tz, which only guesses the home city from the browser's own zone.
+// Home plugs and volts (o.plug, from the quick guide) for the Phone and power card (src/connect.js).
 function withZones(costs) {
-  return { ...costs, origins: costs.origins.map((o) => ({ ...o, zone: zones.origins[o.id] })) };
+  return {
+    ...costs,
+    origins: costs.origins.map((o) => ({
+      ...o,
+      zone: zones.origins[o.id],
+      plug: guide.countries[o.country]?.plugs || connect.home[o.country],
+    })),
+  };
 }
 function withFx(costs, fx) {
   if (!fx?.asOf || !fx.rates) return costs;
@@ -394,6 +406,7 @@ const CSS_FILES = [
   ['src/food.css', true],
   ['src/safe.css', true],
   ['src/entry.css', true],
+  ['src/connect.css', true],
   ['src/wherestay.css', true],
   ['src/nownear.css', true],
   ['src/pack.css', true],
