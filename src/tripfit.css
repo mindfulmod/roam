@@ -249,3 +249,12 @@
   font-size: 13px;
   color: var(--muted);
 }
+.tf-names .inline-link {
+  display: inline;
+}
+.tf-names i {
+  white-space: nowrap;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}

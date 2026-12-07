@@ -59,7 +59,7 @@ test('a way that doubles back: a shorter one, set with one tap', async () => {
     days: { tokyo: 3, osaka: 3, hakone: 2, kyoto: 3 },
   });
   await openTile(page, 'way');
-  assert.match(await page.textContent('.tf-tile[data-id="way"]'), /Shorter way/);
+  assert.match(await page.textContent('.tf-tile[data-id="way"]'), /Zigzag/);
   await shot(page, 'way');
   await page.click('[data-action="tf-way"]');
   assert.deepEqual(await page.evaluate(() => S.trip), ['tokyo', 'hakone', 'kyoto', 'osaka']);
@@ -85,6 +85,31 @@ test('big sights: one left out can be added or skipped, then all is calm', async
   assert.match(await page.textContent('.tf-okline'), /You've got the essentials/);
   await shot(page, 'good');
   assert.deepEqual(page.errors, []);
+});
+
+test('sights short of a day are one row a city, skipped together', async () => {
+  const page = await at({
+    trip: ['rome', 'florence'],
+    days: { rome: 1, florence: 1 },
+  });
+  await openTile(page, 'big');
+  const rows = await page.$$eval('.tf-rows li', (l) => l.length);
+  assert.equal(rows, 2, 'Rome and Florence, one row each');
+  assert.equal(await page.$$eval('.tf-rows [data-action="days"]', (l) => l.length), 2);
+  const ids = await page.getAttribute('.tf-rows [data-action="tf-skip"]', 'data-id');
+  assert.ok(ids.split(' ').length > 1);
+  await page.click('.tf-rows [data-action="tf-skip"]');
+  assert.equal(await page.$$eval('.tf-rows li', (l) => l.length), 1);
+  assert.deepEqual(page.errors, []);
+});
+
+test('I have N days stops where the days can go, and the toast says what was set', async () => {
+  const page = await at({ trip: ['nara'], days: { nara: 1 } });
+  await openTile(page, 'pace');
+  for (let i = 0; i < 25; i++) await page.click('[data-action="tf-want"][data-dir="1"]');
+  assert.equal(await page.textContent('.tf-fit .ps-step b'), '21');
+  await page.click('[data-action="tf-fit"]');
+  assert.match(await page.textContent('.toast'), /21 days shared out/);
 });
 
 test('gone once the trip starts', async () => {
