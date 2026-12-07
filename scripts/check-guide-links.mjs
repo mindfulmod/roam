@@ -10,6 +10,13 @@ const arrival = JSON.parse(
 const around = JSON.parse(await readFile(new URL('../data/around.json', import.meta.url), 'utf8'));
 const food = JSON.parse(await readFile(new URL('../data/food.json', import.meta.url), 'utf8'));
 const entry = JSON.parse(await readFile(new URL('../data/entry.json', import.meta.url), 'utf8'));
+// Official visa sites the US runners cannot reach at all, checked by hand on 7 Dec 2026 (each
+// government names it on its own pages): Cambodia, Tanzania, Namibia.
+const entryFar = new Set([
+  'https://www.evisa.gov.kh/',
+  'https://visa.immigration.go.tz/',
+  'https://eservices.mhaiss.gov.na/',
+]);
 // Official visa and arrival-form sites (data/entry.json) often turn away scripts too.
 const entryUrls = new Set(
   Object.values(entry.countries).flatMap((e) => [e.url, e.form?.url].filter(Boolean)),
@@ -51,6 +58,7 @@ async function check(url) {
       }
       if (i === 2) bad.push(`${r.status} ${url}`);
     } catch (e) {
+      if (entryFar.has(url)) return;
       if (i === 2) bad.push(`error ${url} ${e.message}`);
     }
     await new Promise((r) => setTimeout(r, 1500));
