@@ -198,3 +198,19 @@
   background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
   color: var(--teal);
 }
+
+/* Phones: two tiles a row, so the card is not a tall stack of one-line boxes. */
+.leavecard .en-tiles,
+.lv-today .en-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+}
+/* The day before: the line, then the flight time beside it or under it. */
+.lv-tomorrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.lv-tomorrow .rd-next {
+  flex: 1 1 180px;
+}
