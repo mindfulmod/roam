@@ -134,3 +134,48 @@ test('home outside Canada: visa rules point to your own government', async () =>
   );
   assert.deepEqual(page.errors, []);
 });
+
+test('Ready to go: Schengen days add up across countries; one line for countries alike', async () => {
+  const page = await openApp(browser, origin, {
+    state: {
+      ...TRIP,
+      trip: ['paris', 'rome', 'florence', 'barcelona', 'reykjavik'],
+      days: { paris: 21, rome: 21, florence: 21, barcelona: 21, reykjavik: 10 },
+      startDate: '2027-08-31',
+    },
+    hash: '#/trip',
+  });
+  await page.clock.install({ time: new Date('2027-01-05T10:00:00') });
+  await page.reload();
+  await ready(page);
+  const visa = await row(page, 'permit');
+  // Every country alone is under 90 days; together they are not.
+  assert.match(visa, /Schengen countries: \d+ days planned, 90 allowed in all of them together/);
+  assert.match(visa, /Too many days in Schengen countries/);
+  assert.match(visa, /France, Italy, Spain, Iceland/);
+  assert.match(await row(page, 'passport'), /France, Italy, Spain, Iceland/);
+  // 31 Aug plus 6 months lands on 29 Feb (a leap year), not 2 Mar.
+  assert.equal(
+    await page.evaluate(() => enIso(enAddMonths(new Date('2027-08-31T12:00:00Z'), 6))),
+    '2028-02-29',
+  );
+  assert.deepEqual(page.errors, []);
+});
+
+test('home outside Canada: a trip into Canada still gets a card', async () => {
+  const page = await openApp(browser, origin, {
+    state: { budget: { origin: 'london' } },
+    hash: '#/city/toronto?tab=arrival',
+  });
+  await page.waitForSelector('.entrycard');
+  assert.match(await page.textContent('.entrycard'), /Getting into Canada/);
+  assert.match(await page.textContent('.entrycard'), /Check for your passport/);
+  await page.goto(origin + '/#/city/toronto?tab=arrival');
+  await page.evaluate(() => {
+    S.budget.origin = 'toronto';
+    route();
+  });
+  await page.waitForTimeout(300);
+  assert.ok(!(await page.$('.entrycard')));
+  assert.deepEqual(page.errors, []);
+});

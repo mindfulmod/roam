@@ -47,6 +47,10 @@ function enPassText(pp) {
   return `${m} month${m > 1 ? 's' : ''} ${at === 'in' ? 'when you land' : 'after you leave'}`;
 }
 const enDays = (e) => (e.days ? `${e.days} days${e.per ? ` in ${e.per}` : ''}` : '');
+// "e-visa" -> "E-visa" where a name stands alone as a value.
+const enCap = (t) => String(t).replace(/^./, (x) => x.toUpperCase());
+// Countries that share one stay allowance (Schengen: 90 days in 180 across all of them).
+const enZoneText = (e) => (e.zone ? `All ${e.zone} countries together` : '');
 
 // One official link, opening outside the app.
 const enLink = (url, text) =>
@@ -64,16 +68,17 @@ function enBringHtml(bring) {
 // The country's card on the Practical tab.
 function entryHtml(c) {
   const e = c.entry;
-  if (!e || e.need === 'home') return '';
+  if (!e) return '';
   const home = enHome(),
     ours = home === EN_FOR;
+  if (e.need === 'home' && ours) return '';
   if (home === c.country) return '';
   const need = EN_NEED[e.need] || EN_NEED.visa;
   const tiles = ours
     ? [
-        `<li class="en-tag en-need en-${e.need}">${icon(need[1])}<small>Visa</small><b>${esc(e.need === 'free' ? need[0] : e.need === 'eta' ? `${e.name} online` : e.name || need[0])}</b></li>`,
+        `<li class="en-tag en-need en-${e.need}">${icon(need[1])}<small>Visa</small><b>${esc(enCap(e.need === 'free' ? need[0] : e.need === 'eta' ? `${e.name} online` : e.name || need[0]))}</b></li>`,
         e.days &&
-          `<li class="en-tag">${icon('calendar')}<small>Stay up to</small><b>${esc(enDays(e))}</b></li>`,
+          `<li class="en-tag">${icon('calendar')}<small>Stay up to</small><b>${esc(enDays(e))}</b>${e.zone ? `<span class="en-when">${esc(enZoneText(e))}</span>` : ''}</li>`,
         `<li class="en-tag">${icon('passport')}<small>Passport</small><b>${esc(enPassText(e.pp))}</b>${e.pages ? `<span class="en-when">${e.pages} blank page${e.pages > 1 ? 's' : ''}</span>` : ''}</li>`,
       ]
     : [
@@ -103,11 +108,17 @@ function enTripCountries() {
   list.forEach((d, i) => {
     for (const c of d.to ? [d.city, d.to] : [d.city]) {
       if (!c?.entry) continue;
-      const x = out.get(c.country) || { name: c.country, e: c.entry, first: i, last: i, days: 0 };
+      const x = out.get(c.country) || {
+        name: c.country,
+        e: c.entry,
+        first: i,
+        last: i,
+        at: new Set(),
+      };
+      x.at.add(i);
       x.last = i;
       out.set(c.country, x);
     }
-    if (!d.to && d.city?.entry) out.get(d.city.country).days++;
   });
   const at = (i) => {
     if (!dates) return null;
@@ -116,8 +127,10 @@ function enTripCountries() {
     return t;
   };
   const home = enHome();
+  // Days in a country count the travel days in and out too, as border officers count them.
+  for (const x of out.values()) x.days = x.at.size;
   return [...out.values()]
-    .filter((x) => x.e.need !== 'home' && x.name !== home)
+    .filter((x) => (x.e.need !== 'home' || home !== EN_FOR) && x.name !== home)
     .map((x) => ({ ...x, inDate: at(x.first), outDate: at(x.last) }));
 }
 
@@ -128,10 +141,19 @@ function enPassNeed(list) {
     if (!x.outDate) continue;
     const [m, at] = x.e.pp || [0];
     const d = new Date((at === 'in' ? x.inDate : x.outDate).getTime());
-    if (m) d.setUTCMonth(d.getUTCMonth() + m);
+    if (m) enAddMonths(d, m);
     if (!best || d > best.d) best = { d, x };
   }
   return best;
+}
+// Add months without spilling over: 31 Aug + 6 months is 28 Feb (29 in a leap year), not 3 Mar.
+function enAddMonths(d, m) {
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + m);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, last));
+  return d;
 }
 const enIso = (d) => d.toISOString().slice(0, 10);
 const enDate = (d) =>
@@ -173,7 +195,7 @@ function enReadyRows() {
   const ok = need && end ? end >= enIso(need.d) : null;
   const byCountry =
     ours && list.length > 1
-      ? `<ul class="en-list">${list.map((x) => `<li>${icon('passport')}<b>${esc(x.name)}</b><span>${esc(enPassText(x.e.pp))}</span></li>`).join('')}</ul>`
+      ? `<ul class="en-list">${[...enByRule(list)].map(([rule, xs]) => `<li>${icon('passport')}<b>${esc(xs.map((x) => x.name).join(', '))}</b><span>${esc(rule)}</span></li>`).join('')}</ul>`
       : '';
   rows.push({
     id: 'passport',
@@ -192,16 +214,16 @@ function enReadyRows() {
   // Visa: only what this trip asks for; a calm "none" otherwise.
   const asks = ours ? list.filter((x) => x.e.need !== 'free') : [],
     soon = [...new Set(list.map((x) => x.e.soon).filter(Boolean))],
-    long = ours ? list.filter((x) => x.e.days && x.days > x.e.days) : [],
+    long = ours ? enLongStays(list) : [],
     bring = list
       .flatMap((x) => (x.e.bring || []).map((b) => [...b, x.name]))
       .filter((b, i, a) => a.findIndex((y) => y[1] === b[1]) === i);
   const visaMore = [
     ours
-      ? `<ul class="en-list">${list
+      ? `<ul class="en-list">${enFreeGrouped(list)
           .map((x) => {
             const n = EN_NEED[x.e.need] || EN_NEED.visa;
-            return `<li class="en-${x.e.need}">${icon(n[1])}<b>${esc(x.name)}</b><span>${esc(x.e.need === 'free' ? `${n[0]}${x.e.days ? ` · ${enDays(x.e)}` : ''}` : x.e.name || n[0])}</span>${x.e.need !== 'free' && x.e.url ? `<a class="inline-link" href="${esc(x.e.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>` : ''}</li>`;
+            return `<li class="en-${x.e.need}">${icon(n[1])}<b>${esc(x.name)}</b><span>${esc(x.e.need === 'free' ? `${n[0]}${x.e.days ? ` · ${enDays(x.e)}${x.e.zone ? ` (${x.e.zone})` : ''}` : ''}` : enCap(x.e.name || n[0]))}</span>${x.e.need !== 'free' && x.e.url ? `<a class="inline-link" href="${esc(x.e.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>` : ''}</li>`;
           })
           .join(
             '',
@@ -209,7 +231,7 @@ function enReadyRows() {
       : `<p>${external(enAdvice(home), `Check ${home}’s advice for each country ↗`)}</p>`,
     ...long.map(
       (x) =>
-        `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed.</span></p>`,
+        `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed${x.zone ? ' in all of them together' : ''}.</span></p>`,
     ),
     ...soon.map(
       (s) =>
@@ -225,15 +247,19 @@ function enReadyRows() {
     title: 'Visa',
     short: !ours
       ? 'Check for your passport'
-      : asks.length
-        ? asks
-            .map(
-              (x) =>
-                `${x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
-            )
-            .join(' · ')
-            .replace(/^./, (s) => s.toUpperCase())
-        : 'None needed',
+      : long.length
+        ? `Too many days in ${long.map((x) => x.name).join(', ')}`
+        : asks.length > 2
+          ? `Needed for ${asks.map((x) => x.name).join(', ')}`
+          : asks.length
+            ? asks
+                .map(
+                  (x) =>
+                    `${x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
+                )
+                .join(' · ')
+                .replace(/^./, (s) => s.toUpperCase())
+            : 'None needed',
     more: visaMore,
     auto: ours && !asks.length && !long.length,
     warn: long.length > 0,
@@ -246,12 +272,76 @@ function enReadyRows() {
       ico: 'phone',
       title: forms.length > 1 ? 'Arrival forms' : 'Arrival form',
       short:
-        forms.length > 1
-          ? forms.map((x) => x.e.form.name).join(' · ')
-          : `${forms[0].e.form.name} · ${forms[0].e.form.when.toLowerCase()}`,
+        forms.length > 2
+          ? `For ${forms.map((x) => x.name).join(', ')}`
+          : forms.length > 1
+            ? forms.map((x) => x.e.form.name).join(' · ')
+            : `${forms[0].e.form.name} · ${forms[0].e.form.when.toLowerCase()}`,
       more: `<ul class="en-tiles">${forms.map((x) => enFormTile(x.e.form, forms.length > 1 ? x.name : '')).join('')}</ul><p class="en-calm">${icon('shield')}Free on the official site.</p>`,
     });
   return rows;
+}
+
+// Countries grouped by passport rule, so five "6 months when you land" read as one line.
+function enByRule(list) {
+  const m = new Map();
+  for (const x of list) {
+    const k = enPassText(x.e.pp);
+    m.set(k, [...(m.get(k) || []), x]);
+  }
+  return m;
+}
+
+// The Visa list, with countries that need nothing and share one rule on one line
+// ("France, Italy, Spain: No visa · 90 days in 180 (Schengen)").
+function enFreeGrouped(list) {
+  const out = [],
+    seen = new Map();
+  for (const x of list) {
+    if (x.e.need !== 'free') {
+      out.push(x);
+      continue;
+    }
+    const k = `${x.e.days}|${x.e.per}|${x.e.zone}`,
+      g = seen.get(k);
+    if (g) g.name += `, ${x.name}`;
+    else {
+      const y = { ...x };
+      seen.set(k, y);
+      out.push(y);
+    }
+  }
+  return out;
+}
+
+// Stays longer than allowed: per country, and per zone where countries share one allowance
+// (Schengen counts every day in any of them).
+function enLongStays(list) {
+  // Schengen days are counted as one set of dates, so a France to Italy travel day counts once.
+  const out = [],
+    zones = new Map();
+  for (const x of list) {
+    if (!x.e.days) continue;
+    if (!x.e.zone) {
+      if (x.days > x.e.days) out.push(x);
+      continue;
+    }
+    const z = zones.get(x.e.zone) || {
+      name: `${x.e.zone} countries`,
+      zone: x.e.zone,
+      at: new Set(),
+      e: x.e,
+      n: 0,
+    };
+    for (const i of x.at) z.at.add(i);
+    z.days = z.at.size;
+    z.n++;
+    zones.set(x.e.zone, z);
+  }
+  for (const z of zones.values())
+    if (z.days > z.e.days)
+      out.push(z.n > 1 ? z : { ...z, name: list.find((x) => x.e.zone === z.zone).name, zone: '' });
+  return out;
 }
 
 // The passport date changed: keep it and draw Ready to go again.

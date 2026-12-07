@@ -164,6 +164,13 @@
 .en-list .icon {
   width: 16px;
   height: 16px;
+  flex: none;
+}
+/* A long list of names ("Thailand, Cambodia, Indonesia") wraps beside its icon, not under it. */
+.en-list b {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 24px);
 }
 .en-list span {
   color: var(--muted);
