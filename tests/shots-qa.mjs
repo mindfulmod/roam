@@ -256,6 +256,10 @@ const scenes = {
   trip: plain('#/trip'),
   story: plain('#/story/japan-sample'),
   storylog: plain('#/story/japan-sample/log'),
+  // A friend's story as a viewer sees it (#296): full-width photos, the tap-through, the end picks.
+  friendstory: plain('#/story/istanbul-sample'),
+  friendtap: plain('#/story/istanbul-sample/tap', { js: "''" }),
+  friendend: plain('#/story/istanbul-sample', { click: '#st-end .st-pick-btn' }),
   signin: plain('#/signin'),
   log: plain('#/log'),
   place: plain('#/city/kyoto', { click: '.placecard' }),
