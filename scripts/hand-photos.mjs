@@ -201,6 +201,22 @@ for (const cid of meta.cityOrder) {
   });
   for (const it of c.items) places.set(it.id, { ...it, city: cityName, country: c.country, cid });
 }
+// A feel's own picture ("<city>~<tag>", e.g. "sapporo~snow"): for a feel whose places have no
+// fitting photo, or only a summer one. src/ideas.js feelPic uses it before any place photo.
+const moods = await readJson('data/moods.json');
+for (const [cid, m] of Object.entries(moods.cities)) {
+  const c = places.get(cid);
+  if (!c) continue;
+  for (const tag of m.feel)
+    places.set(`${cid}~${tag}`, {
+      id: `${cid}~${tag}`,
+      name: moods.tags[tag]?.label || tag,
+      city: c.city,
+      country: c.country,
+      cid,
+      feel: true,
+    });
+}
 const log = [];
 
 // 1. Picks.
@@ -256,7 +272,7 @@ for (const [id, pk] of Object.entries(picks)) {
     log.push(`${id}: saved ${out} ${img.width}x${img.height}`);
   } else log.push(`${id}: ${r.file} (${r.width}x${r.height})`);
   photos[id] = entry;
-  if (!p.cover && !pk.local) filled[id] = pk.context ? 'hand-representative' : 'hand';
+  if (!p.cover && !p.feel && !pk.local) filled[id] = pk.context ? 'hand-representative' : 'hand';
 }
 if (Object.keys(picks).length && fillReq.skip) {
   fillReq.skip = fillReq.skip.filter((x) => !picks[x] || !photos[x]);
