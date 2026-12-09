@@ -371,6 +371,22 @@ const scenes = {
     click: '.nn-mood[data-key=see]',
   }),
   money: plain('#/city/paris?tab=arrival'),
+  // Day costs from one model (#301): a park fee named, eight-digit rials, CFP francs, a mix on a trip.
+  moneyfee: plain('#/city/maasai-mara?tab=arrival'),
+  moneyirr: plain('#/city/mashhad?tab=arrival'),
+  moneyxpf: plain('#/city/tahiti?tab=arrival'),
+  cmpfee: plain('#/compare/maasai-mara,serengeti,kyoto', {
+    state: { budget: { origin: 'toronto' } },
+  }),
+  costmix: plain('#/trip', {
+    state: {
+      trip: ['kyoto', 'bangkok', 'mashhad', 'tahiti'],
+      days: { kyoto: 3, bangkok: 3, mashhad: 2, tahiti: 3 },
+      budget: { origin: 'toronto' },
+    },
+    click: '.triptabs [data-id="cost"]',
+  }),
+  budgetto: plain('#/budget', { state: { budget: { origin: 'toronto' } } }),
   spendtoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00', js: KEEP }),
   spendcost: plain('#/trip', {
     state: TRIP,

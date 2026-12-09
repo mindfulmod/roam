@@ -88,6 +88,9 @@ for (const c of cities) {
   const m = moodData.cities[c.id];
   if (m) ((c.mood = m.mood), (c.feel = m.feel));
 }
+// Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
+const dayFees = (await readJson('data/day-costs.json')).fees;
+for (const c of cities) if (dayFees[c.id]?.short) c.dayFee = dayFees[c.id].short;
 const climate = (await readJson('data/climate.json')).cities;
 for (const c of cities) if (climate[c.id]) c.climate = climate[c.id];
 // Each city's time zone (data/tz.json, scripts/city-tz.mjs) for the body clock helper

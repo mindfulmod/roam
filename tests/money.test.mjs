@@ -98,6 +98,31 @@ async function on(clock, state = TRIP, hash = '#/trip') {
   return page;
 }
 
+test('day costs: rials short, CFP francs by code, a counted park fee named', async () => {
+  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/mashhad?tab=arrival' });
+  await page.waitForSelector('.moneycard');
+  assert.match(await page.textContent('.mn-day b'), /^IRR 19M–41M$/);
+  await page.evaluate(() => (location.hash = '#/city/tahiti?tab=arrival'));
+  await page.waitForFunction(() =>
+    /CFP franc/.test(document.querySelector('.moneycard')?.textContent),
+  );
+  assert.match(
+    await page.textContent('.mn-day b'),
+    /^XPF\s[\d,]+–[\d,]+$/,
+    'not euros, not "CFPF"',
+  );
+  await page.evaluate(() => (location.hash = '#/city/maasai-mara?tab=arrival'));
+  await page.waitForFunction(() =>
+    /Kenyan/.test(document.querySelector('.moneycard')?.textContent),
+  );
+  assert.match(await page.textContent('.mn-what'), /sights, reserve fee$/);
+  await page.evaluate(() => (location.hash = '#/compare/maasai-mara,kyoto'));
+  await page.waitForSelector('.cp-row[data-row="day"]');
+  assert.match(await page.textContent('.cp-row[data-row="day"]'), /with reserve fee/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('before the trip: no spending line', async () => {
   const page = await on('2027-06-25T10:00:00');
   assert.equal(await page.$('.mn-today'), null);

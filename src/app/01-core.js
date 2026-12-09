@@ -348,7 +348,8 @@ function priceFmt(n, cur) {
           currencyDisplay: display,
           maximumFractionDigits: 0,
         });
-      f = make('narrowSymbol');
+      // CFP francs read "XPF" on price tags there; Intl's own sign is "CFPF".
+      f = make(cur === 'XPF' ? 'code' : 'narrowSymbol');
       // A bare "$" away from the US could be anyone's dollar: say "MX$", "A$" instead.
       if (cur !== 'USD' && f.format(1).startsWith('$')) f = make('symbol');
     } catch (e) {
@@ -359,8 +360,13 @@ function priceFmt(n, cur) {
   return f ? f.format(n) : money(n, cur);
 }
 function range(r, cur) {
-  const a = priceFmt(r[0], cur);
-  return r[0] === r[1] ? a : `${a}–${priceFmt(r[1], cur).replace(/^[^\d]+/, '')}`;
+  // Eight-digit amounts (Iranian rials) read as "IRR 19M–41M", like the Money card.
+  const f =
+    priceFmt(r[1], cur).length > 12 && typeof mnShort === 'function'
+      ? (n) => mnShort(n, cur)
+      : (n) => priceFmt(n, cur);
+  const a = f(r[0]);
+  return r[0] === r[1] ? a : `${a}–${f(r[1]).replace(/^[^\d]+/, '')}`;
 }
 // Commons photos come in three widths, so the browser can pick one that fits the spot: a small
 // card on a phone no longer pulls the 960px file. Lazy photos let the browser measure the spot

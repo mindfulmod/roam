@@ -135,3 +135,19 @@ test('compare: long names fit three narrow columns whole', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('compare: a feel tag pictures a place that fits it from the start of a word', async () => {
+  const page = await openApp(browser, origin, { hash: '#/compare/rome,anchorage' });
+  await page.waitForSelector('.cp-row[data-row="feel"], .cp-mood');
+  const got = await page.evaluate(() => [
+    P[feelPhoto(C.rome, 'art')]?.name,
+    feelPhoto(C.anchorage, 'wildlife'),
+    feelIcon('wildlife'),
+  ]);
+  // "Art" was the Colosseum (a summary saying "part"), Wildlife a reindeer sausage ("Reindeer").
+  assert.equal(got[0], 'Vatican Museums');
+  assert.equal(got[1], null);
+  assert.equal(got[2], 'paw');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
