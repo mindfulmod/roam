@@ -1,0 +1,249 @@
+/* Phone and power (src/connect.js): the sockets drawn as you will see them in the wall, three
+   tickets for data, a wifi meter and the apps people use. Same family as Getting around. */
+.connectcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+/* Socket faces: a rounded wall plate per type, the one your plug fits in the accent colour. */
+.cn-faces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cn-face {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 56px;
+}
+.cn-face svg {
+  width: 52px;
+  height: 52px;
+}
+.cn-plate {
+  fill: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+  stroke-width: 1.2;
+}
+.cn-slot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.cn-hole {
+  fill: var(--ink);
+}
+.cn-pin {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.cn-face.fits .cn-plate {
+  fill: color-mix(in srgb, var(--teal-fill) 14%, var(--paper));
+  stroke: var(--teal-fill);
+  stroke-width: 1.8;
+}
+.cn-face b {
+  font-size: 15px;
+}
+.cn-face small {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.cn-face small .icon {
+  width: 14px;
+  height: 14px;
+}
+.cn-tags {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cn-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font-size: 14px;
+}
+.cn-tags li.ok {
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+  font-weight: 600;
+}
+.cn-tags li.warn {
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+}
+.cn-tags .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* Ways to get data: tickets, the easiest one for this trip lifted. */
+.cn-ways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+.cn-way {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.cn-way > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.cn-way > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.cn-way b {
+  font-size: 16px;
+}
+.cn-way small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.cn-way em {
+  justify-self: start;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.cn-way.best {
+  border-style: solid;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+}
+/* Free wifi: three bars, like the phone's own. */
+.cn-wifi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.cn-wifi > .icon {
+  width: 20px;
+  height: 20px;
+}
+.cn-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.cn-bars i {
+  width: 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.cn-bars i:nth-child(1) {
+  height: 6px;
+}
+.cn-bars i:nth-child(2) {
+  height: 10px;
+}
+.cn-bars i:nth-child(3) {
+  height: 14px;
+}
+.cn-bars i.on {
+  background: var(--teal-fill);
+}
+.cn-apps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.cn-apps li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+}
+.cn-apps .icon {
+  width: 18px;
+  height: 18px;
+}
+.cn-apps small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.cn-apps b {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.connectcard .mv-sub {
+  margin-top: 14px;
+}
+.cn-small {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cn-small .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.cn-ready-plug + .cn-ready-plug {
+  margin-top: 12px;
+}
+.cn-ready-plug > b {
+  display: block;
+  margin-bottom: 6px;
+}
+/* Ready to go: the apps to get as small wrapping chips, the country under each name. */
+.cn-apps.mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cn-apps.mini li {
+  display: inline-grid;
+  padding: 6px 10px;
+}
+.cn-apps.mini b {
+  font-size: 14px;
+}
