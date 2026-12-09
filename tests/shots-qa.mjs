@@ -203,6 +203,11 @@ const scenes = {
   'acct-in': signed('#/account'),
   'trips-in': signed('#/trip'),
   plan: signed('#/plan/TRIP'),
+  join: () => {
+    const { fake, alex } = group();
+    return { hash: `#/join/${fake.invite(alex)}?from=Alex`, backend: fake };
+  },
+  welcome: signed('#/welcome'),
   'log-in': signed('#/log'),
   drawn: plain('#/city/havana', { click: '[data-id="havana-hav-music"]' }),
   drawnfood: plain('#/city/geneva?tab=food'),

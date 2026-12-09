@@ -1423,6 +1423,12 @@
 .acct-born small {
   grid-column: 1 / -1;
 }
+.acct-born > span {
+  display: contents;
+}
+.acct-born > span[hidden] {
+  display: none;
+}
 .acct-code {
   font-size: 26px !important;
   letter-spacing: 0.35em;
@@ -1757,6 +1763,204 @@
 }
 .acct-welcome-go {
   margin-top: 18px;
+}
+
+/* The invite: three postcards fanned over the top, the inviter's initial as a round stamp,
+   and icon chips instead of rules. */
+.acct-cards {
+  display: flex;
+  justify-content: center;
+  height: 132px;
+  margin: 6px 0 10px;
+}
+.acct-card {
+  width: 108px;
+  height: 124px;
+  padding: 5px 5px 18px;
+  background: #fffdf8;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 var(--line),
+    0 8px 18px rgb(0 0 0 / 0.14);
+  margin: 0 -14px;
+  transform: rotate(-7deg) translateY(6px);
+}
+.acct-card:nth-child(2) {
+  transform: rotate(2deg);
+  z-index: 1;
+}
+.acct-card:nth-child(3) {
+  transform: rotate(8deg) translateY(8px);
+}
+.acct-card .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+.acct-join .soc-top,
+.acct-join .soc-top h1 {
+  text-align: center;
+}
+.acct-join .soc-top > div {
+  width: 100%;
+}
+.acct-join .acct-kicker {
+  justify-content: center;
+}
+.acct-join .muted {
+  margin-top: 4px;
+}
+.acct-join .acct-form,
+.acct-join .acct-chips,
+.acct-join .soc-fine {
+  margin-left: auto;
+  margin-right: auto;
+}
+.acct-from {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 13px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--teal-fill);
+}
+.acct-chips {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 6px;
+  max-width: 520px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.acct-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+.acct-chips .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--teal);
+}
+.acct-join .soc-fine {
+  text-align: center;
+  max-width: 520px;
+}
+.acct-join.is-code .acct-chips,
+.acct-join.is-code .soc-fine {
+  display: none;
+}
+.acct-form label small {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+@media (max-width: 380px) {
+  .acct-cards {
+    height: 112px;
+  }
+  .acct-card {
+    width: 92px;
+    height: 106px;
+  }
+}
+
+/* The welcome: how it works as three picture tiles, words kept to a title each. */
+.acct-welcome .acct-steps {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.acct-welcome .acct-steps li {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  font-size: 14px;
+}
+.acct-welcome .acct-steps li > .icon {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+
+/* A trip invite: the trip's picture beside it, or across the top on the welcome. */
+.tg-invite {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.tg-invite > .soc-need-acts {
+  grid-column: 1 / -1;
+}
+.tg-invite-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+}
+.tg-invite-pic .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tg-invite:has(.tg-invite-pic) .soc-rowwho > .icon {
+  display: none;
+}
+.acct-welcome .tg-invite {
+  border-left-width: 1px;
+  padding: 0 0 14px;
+  overflow: hidden;
+}
+.acct-welcome .tg-invite-pic {
+  grid-column: 1 / -1;
+  width: auto;
+  height: 150px;
+  border-radius: 0;
+  margin-bottom: 12px;
+}
+.acct-welcome .tg-invite > .soc-rowwho,
+.acct-welcome .tg-invite > .soc-need-acts {
+  grid-column: 1 / -1;
+  padding: 0 16px;
+}
+.acct-welcome .tg-invite strong {
+  font-size: 18px;
+}
+.tg-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-right: auto;
+}
+.tg-wait .icon {
+  width: 16px;
+  height: 16px;
 }
 
 /* ---------- Calm social pages (Dec 2026): small icon chips instead of sentences ---------- */

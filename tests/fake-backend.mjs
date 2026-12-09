@@ -1826,9 +1826,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       makeMember(id, name, '18+');
       return id;
     },
-    // An invite link made by a member. Returns its code.
-    invite(from, note = null) {
-      return rpc.create_friend_invite(from, { p_note: note })[1];
+    // An invite link made by a member, onto one of their trips if given. Returns its code.
+    invite(from, note = null, trip = null) {
+      return rpc.create_friend_invite(from, { p_note: note, p_trip: trip })[1];
     },
     // A trip shared with these viewers: every traveller says yes and picks "after the trip".
     share(trip, ids, live = false) {
