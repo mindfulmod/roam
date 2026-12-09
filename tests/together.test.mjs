@@ -580,3 +580,54 @@ test('an invite link made from a trip: the new friend joins Tandem Roads and fin
   );
   await done(a, k);
 });
+
+test('photos on a group trip: one tap from Today joins a friend’s visit by time, a new place works with no signal', async () => {
+  const fake = onTrip(`${DAY}T15:00:00`),
+    alex = fake.member('Alex'),
+    sam = fake.member('Sam');
+  fake.befriend(alex, sam);
+  const trip = fake.trip('Kyoto', '2027-07-10', '2027-07-16', [alex, sam]),
+    kiyo = randomUUID();
+  fake.stops.set(kiyo, {
+    id: kiyo,
+    trip_id: trip,
+    place_id: 'kyoto-kiyomizu',
+    day: DAY,
+    arrived_at: '09:20',
+    left_at: '10:30',
+    est: false,
+    note: null,
+    logged_by: sam,
+    created_at: `${DAY}T00:20:00.000Z`,
+  });
+  // Today on the Route tab: the camera tile belongs to the group's trip.
+  const a = await phone(fake, alex, { time: `${DAY}T15:00:00`, hash: '#/trip' });
+  await a.waitForSelector(`.rd-today .sn-row[data-trip="${trip}"]`);
+  await a.setInputFiles('.sn-row input.sn-pick', fx('kyoto-0930.jpg'));
+  await a.waitForSelector('#tg-bar .tg-logs');
+  await waitToast(a, /first photo, at Kiyomizu/);
+  await until(
+    () => fake.photos.size === 1 && [...fake.photos.values()][0].stop_id === kiyo,
+    'the photo did not join Sam’s visit',
+  );
+  assert.equal(fake.stops.get(kiyo).logged_by, sam, 'Sam’s stop changed hands');
+  // No signal: a photo that fits no visit asks where, and is kept until signal returns.
+  await a.context().setOffline(true);
+  await a.setInputFiles('.lg-here input.sn-pick', fx('kyoto-1410.jpg'));
+  await a.waitForSelector('.modal .sn-where');
+  await tap(a, '.sn-opt[data-action="sn-at"]');
+  await a.waitForFunction(() => document.querySelectorAll('.lg-card img.tl-photo[src]').length);
+  assert.equal(fake.stops.size, 1, 'sent with no signal');
+  await a.context().setOffline(false);
+  await refresh(a);
+  await until(() => fake.stops.size === 2 && fake.photos.size === 2, 'not sent once back online');
+  const mine = [...fake.stops.values()].find((x) => x.id !== kiyo);
+  assert.deepEqual([mine.logged_by, mine.arrived_at, mine.left_at], [alex, '14:05', null]);
+  // Back on Today, both photos sit in the day's row.
+  await a.evaluate(() => (location.hash = '#/trip'));
+  await a.waitForFunction(
+    () => document.querySelectorAll('.sn-row .sn-shot img.tl-photo[src]').length === 2,
+  );
+  assert.deepEqual(a.errors, []);
+  await a.context().close();
+});
