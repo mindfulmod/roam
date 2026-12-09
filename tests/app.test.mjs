@@ -464,7 +464,9 @@ test('logging photos: picked photos are shrunk on the phone, location dropped, f
     () => document.querySelectorAll('.lg-card img.tl-photo[src]').length === 5,
   );
   assert.match(await page.innerText('.toast'), /holds 5, so 1 was left out/);
-  assert.equal(await page.locator('.lg-card .tl-addphoto input').isDisabled(), true);
+  // Full: the button offers to swap one in the fix sheet instead of going grey.
+  assert.equal(await page.locator('.lg-card .tl-addphoto input').count(), 0);
+  assert.match(await page.innerText('.lg-card .tl-addphoto'), /5 of 5 · swap one/);
   // Remove one from the fix sheet, and the photos survive a reload.
   await page.$eval('.tl-list [data-action="tl-fix"]', (el) => el.click());
   await page.waitForTimeout(200);
