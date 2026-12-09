@@ -171,3 +171,77 @@ test('ideas: Help me choose offers feel paths that fit the picks', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('ideas: each feel picture shows the thing, never a food stop, shop or checked-wrong photo', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const { feelPics, FOOD_FEELS, SHOP_FEELS } = await import('../scripts/feel-pics.mjs');
+  const json = async (f) => JSON.parse(await readFile(new URL('../' + f, import.meta.url)));
+  const moods = await json('data/moods.json'),
+    photos = await json('data/photos.json'),
+    pick = {};
+  for (const f of await readdir(new URL('../data/cities', import.meta.url))) {
+    const c = await json('data/cities/' + f),
+      feel = moods.cities[c.id].feel;
+    feelPics(c, feel, photos, moods).fp.forEach((k, i) => {
+      const p = c.items[k];
+      pick[feel[i] + ' ' + c.id] = p?.id;
+      if (!p) return;
+      assert.ok(photos[p.id], `${p.id} has no photo`);
+      assert.ok(!moods.notPic?.[feel[i]]?.includes(p.id), `${p.id} is marked not ${feel[i]}`);
+      if (p.kind === 'eat')
+        assert.ok(FOOD_FEELS.has(feel[i]), `${p.id}, a food stop, as ${feel[i]}`);
+      if (p.kind === 'shop') assert.ok(SHOP_FEELS.has(feel[i]), `${p.id}, a shop, as ${feel[i]}`);
+    });
+  }
+  // The landmark wins over a lesser place further down; a lake named Bear is no wildlife.
+  assert.equal(pick['churches cologne'], 'cologne-cologne-cathedral');
+  assert.equal(pick['beaches playa-del-carmen'], 'playa-del-carmen-pdc-beach');
+  assert.notEqual(pick['wildlife estes-park'], 'estes-park-est-bearlake');
+  assert.notEqual(pick['wildlife jackson'], 'jackson-wildlife-art');
+});
+
+test('ideas: a feel with its own season leads the home row while it is on', async () => {
+  const page = await openApp(browser, origin, { state: { budget: { month: 1 } } });
+  await page.waitForSelector('.feelrow .feeltile');
+  const tags = await page.$$eval('.feelrow .feeltile', (a) =>
+    a.map((x) => x.getAttribute('href').split('?')[0].slice(7)),
+  );
+  assert.deepEqual(tags.slice(0, 2).sort(), ['northern-lights', 'snow']);
+  await page.context().close();
+});
+
+test('ideas: back from a city, then back again, keeps your place on each page', async () => {
+  const page = await openApp(browser, origin, { viewport: { width: 360, height: 740 } });
+  await page.waitForSelector('.feelrow .feeltile');
+  const homeY = await page.evaluate(() => {
+    scrollTo(0, document.querySelector('.feelrow').offsetTop - 80);
+    return Math.round(scrollY);
+  });
+  await page.evaluate(() => {
+    location.hash = '#/feel/beaches?m=1';
+  });
+  await page.waitForSelector('.fp-more');
+  await page.locator('.fp-more').first().click();
+  await page.waitForFunction(() => document.querySelectorAll('.feelcard').length > 24);
+  const shown = await page.locator('.feelcard').count();
+  await page.evaluate(() => scrollTo(0, 6000));
+  await page.waitForTimeout(200);
+  const y = await page.evaluate(() => Math.round(scrollY));
+  await page.evaluate(() => {
+    [...document.querySelectorAll('.fc-city')]
+      .find((a) => a.getBoundingClientRect().top > 0)
+      .click();
+  });
+  await page.waitForFunction(() => location.hash.startsWith('#/city/'));
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#/feel/beaches?m=1');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('.feelcard').count(), shown, 'Show more was undone');
+  assert.ok(Math.abs((await page.evaluate(() => scrollY)) - y) < 5, 'path lost its place');
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#/' || location.hash === '');
+  await page.waitForTimeout(300);
+  assert.ok(Math.abs((await page.evaluate(() => scrollY)) - homeY) < 5, 'home lost its place');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

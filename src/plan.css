@@ -677,6 +677,15 @@
   flex: none;
   scroll-snap-align: start;
 }
+/* With a mouse and room to spare, the strip wraps: a sideways strip with no scrollbar hides
+   its end from someone without a touch screen. */
+@media (min-width: 900px) and (hover: hover) {
+  .pl-strip {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    overflow: visible;
+  }
+}
 .pl-news,
 .pl-tix,
 .pl-need {

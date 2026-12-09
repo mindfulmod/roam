@@ -235,6 +235,9 @@ const scenes = {
   choosefeel: plain('#/choose', {
     js: 'document.querySelector(".choosefeels")?.scrollIntoView()',
   }),
+  feelsnow: plain('#/feel/snow?m=1'),
+  feellights: plain('#/feel/northern-lights?m=11'),
+  feelhome: plain('#/', { js: 'document.querySelector(".feelrow")?.scrollIntoView()' }),
   map: plain('#/map'),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),

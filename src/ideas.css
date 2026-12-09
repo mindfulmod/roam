@@ -176,6 +176,14 @@
   height: 100%;
   object-fit: cover;
 }
+/* When to go sits low on the photo, clear of the + Trip button up top (a 150px card has no
+   room for both side by side: "Sep–Mar" was cut to "Sep–M"). */
+.fc-photo .city-rankpill {
+  top: auto;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  white-space: nowrap;
+}
 .feelcard > .addcity {
   position: absolute;
   right: 10px;
