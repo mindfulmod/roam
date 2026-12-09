@@ -53,7 +53,7 @@ function arWay(w, cur, solo) {
   const k = arCost(w.cost, cur),
     word = AR_WORD[w.by] || w.by;
   const label = `${word}${w.line ? ': ' + w.line : ''} to ${w.to}, ${arTime(w.min)}, ${k.local}${w.easy ? ', the easy way' : ''}`;
-  return `<li class="ar-way${w.easy ? ' easy' : ''}${w.then ? ' then' : ''}" aria-label="${esc((w.then ? 'Then ' : '') + label)}"><span class="ar-by" title="${esc(word)}">${icon(AR_ICON[w.by] || 'route')}</span><span class="ar-what"><b>${esc(w.line || word)}${w.easy ? `<span class="ar-easy" title="The easy way">${icon('star')}</span>` : ''}</b><span>${icon('arrow')}${esc(w.to)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ''}</span><span class="ar-time">${icon('clock')}${esc(arTime(w.min))}</span><span class="ar-cost"><b>${esc(k.local)}</b>${k.home ? `<small>${esc(k.home)}</small>` : ''}</span></li>`;
+  return `<li class="ar-way${w.easy ? ' easy' : ''}${w.then ? ' then' : ''}" aria-label="${esc((w.then ? 'Then ' : '') + label)}"><span class="ar-by" title="${esc(word)}">${icon(AR_ICON[w.by] || 'route')}</span><span class="ar-what"><b>${esc(w.line || word)}${w.easy ? `<span class="ar-easy" title="The easy way">${icon('star')}</span>` : ''}</b><span>${icon('arrow')}${esc(w.to)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ''}</span><span class="ar-tc"><span class="ar-time">${icon('clock')}${esc(arTime(w.min))}</span><span class="ar-cost"><b>${esc(k.local)}</b>${k.home ? `<small>${esc(k.home)}</small>` : ''}</span></span></li>`;
 }
 
 function arHub(h, cur, open) {
