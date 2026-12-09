@@ -1,7 +1,7 @@
 // QA pictures of every main page at small phone, phone and desktop sizes, light + dark, with a
 // layout check (sideways overflow, elements past the screen edge, page and console errors).
 // Not a test. `npm run build`, then `node tests/shots-qa.mjs <folder> [scene...] [--sizes=s,p,d]`.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
@@ -70,6 +70,22 @@ const SAVEDMANY = {
   ],
   shops: ['tokyo-shop-takeshita-street'],
 };
+// Saved at its edges: one place; 120+ from 30 cities (5 trip stops), drawn from the city files.
+const SAVEDHUGE = (() => {
+  const ids = readdirSync('data/cities')
+    .sort()
+    .filter((_, i) => i % 18 === 0)
+    .slice(0, 30);
+  const saved = ids.flatMap((f) =>
+    JSON.parse(readFileSync('data/cities/' + f, 'utf8'))
+      .items.slice(0, 4)
+      .map((x) => x.id),
+  );
+  const trip = ['tokyo', 'kyoto', ...ids.slice(0, 3).map((f) => f.replace('.json', ''))];
+  for (const c of ['tokyo', 'kyoto'])
+    saved.push(...JSON.parse(readFileSync(`data/cities/${c}.json`, 'utf8')).items.map((x) => x.id));
+  return { trip, days: Object.fromEntries(trip.map((c) => [c, 2])), saved };
+})();
 // At the border (#280): homes and trips for the card and Ready to go rows.
 const TORONTO = { budget: { origin: 'toronto' } };
 const EN_EU = {
@@ -210,6 +226,23 @@ const scenes = {
     ...signed('#/saved')(),
     state: SAVEDMANY,
     click: '[data-action="sv-move"][data-id="paris"]',
+  }),
+  savedone: plain('#/saved', { state: { saved: ['kyoto-fushimi'] } }),
+  savedhuge: plain('#/saved', { state: SAVEDHUGE }),
+  savedhugenear: plain('#/saved', {
+    state: SAVEDHUGE,
+    geo: true,
+    click: '[data-action="sv-near"]',
+  }),
+  savedhugefind: plain('#/saved', { state: SAVEDHUGE, type: ['#sv-search', 'temple'] }),
+  savedneardeny: plain('#/saved', { state: SAVEDMANY, click: '[data-action="sv-near"]' }),
+  savednear: plain('#/saved', { state: SAVEDMANY, geo: true, click: '[data-action="sv-near"]' }),
+  savedin: () => ({ ...signed('#/saved')(), state: SAVEDMANY }),
+  savedemptyin: () => ({ ...signed('#/saved')(), state: { saved: [] } }),
+  savedmovemine: () => ({
+    ...signed('#/saved')(),
+    state: SAVEDMANY,
+    click: '[data-action="sv-move"][data-id="rome"]',
   }),
   tripsaved: plain('#/trip', { state: SAVEDMANY }),
   tripsavedqp: plain('#/trip', { state: SAVEDMANY, click: '.rc-saved' }),
@@ -651,6 +684,11 @@ for (const sz of sizeArg)
       const consoleErr = [];
       page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
       if (dark) await page.emulateMedia({ colorScheme: 'dark' });
+      // Near me: a phone in Kyoto that shares its place; without geo the site is refused.
+      if (opts.geo) {
+        await page.context().grantPermissions(['geolocation']);
+        await page.context().setGeolocation({ latitude: 35.0116, longitude: 135.7681 });
+      }
       if (opts.clock) await page.clock.install({ time: new Date(opts.clock) });
       if (opts.clock || opts.js) await page.reload();
       if (opts.js) {
@@ -666,6 +704,10 @@ for (const sz of sizeArg)
       for (const sel of [].concat(opts.click || [])) {
         await page.evaluate((s) => document.querySelector(s)?.click(), sel);
         await page.waitForTimeout(800);
+      }
+      if (opts.type) {
+        await page.fill(opts.type[0], opts.type[1]);
+        await page.waitForTimeout(500);
       }
       const m = await page.evaluate(() => {
         const W = innerWidth;

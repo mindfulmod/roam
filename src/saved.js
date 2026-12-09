@@ -46,16 +46,49 @@ function svItems() {
 function svPlanned(x, groups) {
   return inTrip(x.cityId) || (!x.shop && groups.some((t) => plIdeaOf(t.id, x.id)));
 }
+// Words a saved place can be found by: its names, what it is, where it is. Accents and case
+// don't matter, every word typed must be there, and kinds answer to everyday words ("temple"
+// finds a shrine kept as Spiritual).
+const SV_TYPE_WORDS = {
+  Spiritual: 'temple shrine church mosque cathedral monastery',
+  Art: 'museum gallery',
+  Nature: 'park garden beach lake',
+  Viewpoint: 'view lookout',
+  Food: 'food restaurant',
+  Shopping: 'shop market',
+  History: 'old historic',
+};
+const svWords = new Map();
+function svText(x) {
+  if (!svWords.has(x.id)) {
+    const c = C[x.cityId];
+    svWords.set(
+      x.id,
+      plain(
+        [
+          x.name,
+          x.local?.name,
+          x.area,
+          x.cuisine,
+          x.summary,
+          ...(x.mustOrder || []),
+          ...(x.experienceTypes || []).map((t) => t + ' ' + (SV_TYPE_WORDS[t] || '')),
+          x.kind === 'eat' ? 'eat food' : x.kind === 'shop' ? 'shop shopping' : '',
+          c.name,
+          c.local?.name,
+          c.country,
+        ].join(' '),
+      ),
+    );
+  }
+  return svWords.get(x.id);
+}
 function svMatch(x, groups) {
-  const q = svQuery.trim().toLowerCase();
+  const q = plain(svQuery);
   return (
     (svKind === 'all' || x.kind === svKind) &&
     (!svOpen || !svPlanned(x, groups)) &&
-    (!q ||
-      [x.name, x.area, x.cuisine, C[x.cityId].name, C[x.cityId].country]
-        .join(' ')
-        .toLowerCase()
-        .includes(q))
+    (!q || q.split(' ').every((w) => (' ' + svText(x)).includes(' ' + w)))
   );
 }
 const svKm = (x) => (svNear && svHere ? hav(svHere, x) : null);
@@ -73,15 +106,22 @@ function svChips(items, groups) {
           )
           .join('')
       : ''
-  }<button class="chip sv-chip${svNear ? ' active' : ''}" data-action="sv-near" aria-pressed="${svNear}">${icon('locate')}Near me</button>${
-    open || svOpen
+  }${
+    items.length > 1 || svNear
+      ? `<button class="chip sv-chip${svNear ? ' active' : ''}" data-action="sv-near" aria-pressed="${svNear}">${icon('locate')}Near me</button>`
+      : ''
+  }${
+    (open && open < items.length) || svOpen
       ? `<button class="chip sv-chip${svOpen ? ' active' : ''}" data-action="sv-open" aria-pressed="${svOpen}">${icon('route')}Not planned<b>${open}</b></button>`
       : ''
   }`;
 }
 
 function svTile(x, km) {
-  const far = km === null ? '' : `<span class="sv-far">${icon('walk')}${distanceText(km)}</span>`;
+  const far =
+    km === null || km > 50
+      ? ''
+      : `<span class="sv-far">${icon(km <= 3 ? 'walk' : 'pin')}${distanceText(km)}</span>`;
   if (!x.shop) return placeCard(P[x.id], far);
   return `<article class="shopcard">${shopSave(x.id)}<div class="shopcard-top"><span class="pill gray">${icon('bag')} Shopping</span><small>${esc(x.area)}</small></div><h4>${esc(x.name)}</h4><p>${esc(x.summary)}</p>${external(shopMapsUrl(C[x.cityId], x), icon('pin') + ' Google Maps', 'inline-link shopmap')}</article>`;
 }
@@ -145,7 +185,7 @@ function svBody() {
     ids.length ? `<h2 class="sv-band">${icon(ic)}${title}</h2>${draw(ids)}` : '';
   return (
     band('route', 'On your trip', trip) +
-    band('compass', trip.length ? 'Another time' : 'Your places', rest)
+    (trip.length ? band('compass', 'Another time', rest) : draw(rest))
   );
 }
 
@@ -155,20 +195,23 @@ function renderSaved() {
     cities = new Set(all.map((x) => x.cityId));
   if (!all.length) {
     $('#app').innerHTML =
-      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>Start with one of these</h2></div><div class="placegrid pics">${starterPlaces()
+      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>Start with one of these</h2></div><div class="placegrid pics">${starterPlaces(
+        matchMedia('(min-width: 761px)').matches ? 3 : 4,
+      )
         .map((p) => placeCard(p))
         .join(
           '',
         )}</div><div class="actions trip-start"><a href="#/" class="btn">Explore more ${icon('arrow')}</a></div>${footer()}</div>`;
     return;
   }
-  const groups = svGroupTrips();
+  const groups = svGroupTrips(),
+    chips = svChips(all, groups);
   $('#app').innerHTML =
-    `<div class="wrap savedpage sv"><div class="pagehead"><div><h1>Saved</h1><p class="sv-count">${icon('heart')}${all.length} · ${icon('pin')}${cities.size} ${cities.size === 1 ? 'city' : 'cities'}</p></div></div><div class="sv-bar">${
+    `<div class="wrap savedpage sv"><div class="pagehead"><div><h1>Saved</h1><p class="sv-count">${icon('heart')}${all.length} · ${icon('pin')}${cities.size} ${cities.size === 1 ? 'city' : 'cities'}</p></div></div><div class="sv-bar"${chips ? '' : ' hidden'}>${
       all.length >= 8
         ? `<div class="searchbox sv-search">${icon('search')}<input id="sv-search" type="search" placeholder="Find a saved place" aria-label="Find a saved place" value="${esc(svQuery)}" autocomplete="off"></div>`
         : ''
-    }<div class="sv-chips" id="sv-chips" role="toolbar" aria-label="Show">${svChips(all, groups)}</div></div><div id="sv-list">${svBody()}</div>${footer()}</div>`;
+    }<div class="sv-chips" id="sv-chips" role="toolbar" aria-label="Show">${chips}</div></div><div id="sv-list">${svBody()}</div>${footer()}</div>`;
 }
 // Redraw the list and the chips' counts, not the search box (it keeps its focus).
 function svRedraw() {
@@ -229,7 +272,7 @@ function svMove(cid) {
     }),
   ];
   showModal(
-    `<div class="modalcontent sv-move"><h2 id="modal-heading">${icon('heart')} ${esc(c.name)} · ${mine.length || ''}</h2><ul class="sv-tos">${rows.join('')}</ul></div>`,
+    `<div class="modalcontent sv-move"><h2 id="modal-heading">${esc(c.name)}</h2>${mine.length ? `<p class="sv-move-n">${icon('heart')}${mine.length} saved</p>` : ''}<ul class="sv-tos">${rows.join('')}</ul></div>`,
     `Plan ${c.name}`,
   );
 }

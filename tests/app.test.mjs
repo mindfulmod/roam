@@ -1681,6 +1681,9 @@ test('saved places: photo groups by city, quick filters, fold and add to trip', 
   // Search finds by name.
   await page.fill('#sv-search', 'skytree');
   assert.equal(await page.locator('.sv .placecard').count(), 1);
+  // ...and by everyday words for what it is: Senso-ji is kept as Spiritual, not "temple".
+  await page.fill('#sv-search', 'Temple');
+  assert.ok(await page.locator('.sv [data-id="tokyo-sensoji"]').count());
   await page.fill('#sv-search', 'zzzz');
   await page.click('[data-action="sv-clear"]');
   // + Trip puts Tokyo on the trip in one tap.
@@ -1709,6 +1712,28 @@ test('saved: near me sorts by distance and shows it on each photo', async () => 
     'sv-paris',
   ]);
   assert.match(await page.innerText('#sv-tokyo .sv-far >> nth=0'), /km|m/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('saved: one place needs no filters; Near me says so when location is off', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/saved',
+    state: { saved: ['kyoto-fushimi'] },
+  });
+  await page.waitForSelector('.sv-group');
+  assert.ok(await page.locator('.sv-bar').isHidden());
+  // No "Your places" heading over the only group.
+  assert.equal(await page.locator('.sv-band').count(), 0);
+  await page.evaluate(() => {
+    S.saved.push('kyoto-kiyomizu');
+    renderSaved();
+  });
+  // Two places, no location allowed: the city order stays and a short message says why.
+  await page.click('[data-action="sv-near"]');
+  await page.waitForSelector('.toast', { state: 'attached' });
+  assert.match(await page.innerText('.toast'), /Location is off/);
+  assert.equal(await page.locator('.sv-far').count(), 0);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
