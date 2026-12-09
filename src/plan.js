@@ -1039,7 +1039,14 @@ function plNews(plan, trip, skip) {
     const it = plan.items.find((i) => i.id === id);
     if (it) out.push({ id, at: x.at, by: x.by, what: 'Replied', title: it.title, pic: plPic(it) });
   }
-  return { since, list: out.sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 12) };
+  // What friends booked or finished leads: it has no time of its own (only when it was added),
+  // so by time it would sink to the end and fall off a long strip.
+  return {
+    since,
+    list: out
+      .sort((a, b) => Boolean(b.did) - Boolean(a.did) || String(b.at).localeCompare(String(a.at)))
+      .slice(0, 12),
+  };
 }
 function plDailyHtml(plan, trip) {
   const needs = plNeeds(plan),
@@ -1081,7 +1088,7 @@ function plDailyHtml(plan, trip) {
       `<div class="pl-day-part"><h3>${icon('calendar')} Coming up</h3><ul class="pl-strip pl-next">${next
         .map(
           (it) =>
-            `<li><button type="button" class="pl-tix${it.done ? ' did' : ''}" data-action="pl-to" data-id="${it.id}"><span class="pl-pic">${plPic(it, it.type === 'flight' ? '' : route1)}<span class="pl-stamp"><b>${esc(stDate(it.from, { day: 'numeric' }))}</b>${esc(stDate(it.from, { month: 'short' }))}</span></span><b>${icon(plIcon(it))}<span>${esc(it.title)}</span></b><small>${it.done ? `${icon('check')} Booked` : 'Not booked yet'}</small></button></li>`,
+            `<li><button type="button" class="pl-tix${it.done ? ' did' : ''}" data-action="pl-to" data-id="${it.id}"><span class="pl-pic">${plPic(it, it.type === 'flight' || it.type === 'train' ? '' : route1)}<span class="pl-stamp"><b>${esc(stDate(it.from, { day: 'numeric' }))}</b>${esc(stDate(it.from, { month: 'short' }))}</span></span><b>${icon(plIcon(it))}<span>${esc(it.title)}</span></b><small>${it.done ? `${icon('check')} Booked` : 'Not booked yet'}</small></button></li>`,
         )
         .join('')}</ul></div>`,
     );

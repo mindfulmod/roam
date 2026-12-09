@@ -396,6 +396,12 @@ test('checking in each day: what friends did since you looked, what needs you, t
   const poll = [...fake.items.values()].find((i) => i.kind === 'poll');
   await tap(a, `.pl-poll[data-id="${poll.id}"] .pl-opt`);
   await has(a, '.pl-needs', /Needs you\s*1/);
+  // What Sam booked leads the news (it has no time of its own, only when it was added).
+  assert.match(news[0], /Booked Hotel in Tokyo/);
+  // A reload or pull to refresh a minute later still shows what was new.
+  await a.reload();
+  await pull(a);
+  await has(a, '.pl-daily', /Since you looked\s*3 hours ago[\s\S]*Booked\s*Hotel in Tokyo/);
   await fits(a);
   await done(a, b);
 });
