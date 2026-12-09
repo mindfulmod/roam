@@ -221,7 +221,7 @@ function renderTripLog(day, params = null) {
   tlOffline();
   setTimeout(() => TL?.map === map && (map.invalidateSize(), tlMap()), 120);
   tgWake(shared);
-  if (!shared) snResume();
+  snResume();
 }
 // Getting ready for no signal: the trip's cities and photos are kept while there is signal
 // (src/offline.js). Skipped when the phone asks to save data.
@@ -307,7 +307,7 @@ function tlNowHtml() {
     );
   }
   const g = tlSuggest(),
-    snap = TL.shared ? '' : `<div class="sn-logrow">${snLogButton()}</div>`,
+    snap = `<div class="sn-logrow">${snLogButton()}</div>`,
     locBtn = `<button class="btn text" data-action="tl-locate">${icon('locate')} ${tlFresh() ? 'Check my location again' : 'Use my location'}</button>`;
   let card;
   if (g)

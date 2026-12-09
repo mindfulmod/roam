@@ -7,7 +7,8 @@
 //   3. a photo that fits no stop asks "Where was this?" with today's places as pictures, one tap
 //      each. Photos from several moments go to the log's catch up instead (src/tlcatch.js).
 // Everything is kept on this phone first (IndexedDB + the log in localStorage), so it works with
-// no signal. A trip logged with friends keeps its own photo button on the open stop (tlgroup.js).
+// no signal. On a trip logged with friends the photos join the group's visits the same way, go
+// out through the trip's send queue (tlsync.js), and any traveller can still hide one.
 const SN_PICK = 10;
 const SN_GRACE = 15;
 // Photos added a moment ago, so they can land with a small pop where they appear.
@@ -15,9 +16,12 @@ const snNew = new Set();
 let snWait = null,
   snHand = null;
 
-// The log this works on: the open log page's own (not a shared trip), or the one on this phone.
-const snLive = () => (TL && !TL.shared ? TL : null);
+// The log this works on: the open log page's own (this phone's or a shared trip's), or else the
+// one kept on this phone.
+const snLive = () => TL || null;
 const snLog = () => snLive()?.log || tlRead();
+// The shared trip under way today, which Today's photos go to, when signed in.
+const snShared = () => (bkSignedIn() ? tgPickLog(null) : '');
 const snNowMins = () => stMins(tlNow());
 
 // The stop a photo belongs to: on its day, from 15 minutes before arriving to 15 after leaving
@@ -27,7 +31,8 @@ function snCover(log, shot, add) {
     today = tlToday();
   return (
     log.stops.findLast((s) => {
-      if (s.date !== shot.date || s.photos.length + (add.get(s) || 0) >= TLP_MAX) return false;
+      if (s.date !== shot.date || s.away || s.photos.length + (add.get(s) || 0) >= TLP_MAX)
+        return false;
       const end = s.out ? stMins(s.out) : s.date === today ? Math.max(snNowMins(), t) : 24 * 60;
       return t >= stMins(s.in) - SN_GRACE && t <= end + SN_GRACE;
     }) || null
@@ -50,16 +55,19 @@ function snMoments(shots) {
 // Today's photo row on the Today card: a camera tile, then today's photos, newest first.
 function snTodayHtml(cityId, ids) {
   const today = tlToday(),
-    shots = tlRead()
-      .stops.filter((s) => s.date === today)
-      .flatMap((s) => s.photos.map((x) => ({ ...x, name: s.name })))
+    trip = snShared(),
+    stops = trip ? tsVisits(trip)?.visits || [] : tlRead().stops,
+    href = trip ? `#/log?trip=${trip}` : tpPhoneLog(),
+    shots = stops
+      .filter((s) => s.date === today)
+      .flatMap((s) => s.photos.filter((x) => !x.hidden).map((x) => ({ ...x, name: s.name })))
       .reverse();
   const add = `<label class="sn-add${shots.length ? '' : ' sn-first'}">${icon('camera')}<span>${shots.length ? 'Add' : 'Add a photo'}</span><input type="file" accept="image/*" multiple class="sn-pick" aria-label="Add a photo from today"></label>`;
-  return `<div class="sn-row" data-city="${esc(cityId)}" data-places="${esc(ids.join(','))}">${add}${shots
+  return `<div class="sn-row" data-city="${esc(cityId)}" data-places="${esc(ids.join(','))}" data-trip="${esc(trip)}">${add}${shots
     .slice(0, 12)
     .map(
       (x) =>
-        `<a class="sn-shot" href="${esc(tpPhoneLog())}" aria-label="${esc(x.name)}">${tlpImg(x.id)}</a>`,
+        `<a class="sn-shot" href="${esc(href)}" aria-label="${esc(x.name)}">${tlpImg(x.id).replace('<img ', `<img data-trip="${esc(trip)}" `)}</a>`,
     )
     .join('')}</div>`;
 }
@@ -90,9 +98,19 @@ async function snPicked(input) {
   const files = [...(input.files || [])].filter((f) => f.type.startsWith('image/')),
     row = input.closest('.sn-row'),
     places = (row?.dataset.places || '').split(',').filter(validPlace),
-    city = row?.dataset.city || '';
+    city = row?.dataset.city || '',
+    trip = row?.dataset.trip || '';
   input.value = '';
   if (!files.length) return;
+  // Today, on a trip with friends: the group's log takes it from here, with the same files.
+  if (row && trip && tsId(trip)) {
+    snHand = { files, places, city };
+    location.hash = `#/log?trip=${trip}`;
+    return;
+  }
+  return snPlace(files, row, places, city);
+}
+async function snPlace(files, row, places, city) {
   const n = Math.min(files.length, SN_PICK);
   row
     ?.querySelector('.sn-add')
@@ -101,7 +119,7 @@ async function snPicked(input) {
       '<span class="sn-shot sn-wait" aria-hidden="true"></span>'.repeat(n),
     );
   if (!row) toast('Adding…', null, 20000);
-  const kept = await tlpAdd(files, SN_PICK, ''),
+  const kept = await tlpAdd(files, SN_PICK, snLive()?.shared || ''),
     today = tlToday(),
     now = tlNow();
   // A photo with no time in it (a screenshot, a saved image) is taken as just now: it was picked
@@ -197,7 +215,7 @@ function snAt(id) {
 function snToCatch(plan, rest) {
   if (plan.placed.length) snCommit({ ...plan, quiet: true });
   if (snLive()) return snCatch(rest);
-  snHand = rest;
+  snHand = { rest };
   closeModal();
   location.hash = tpPhoneLog();
 }
@@ -210,65 +228,63 @@ function snCatch(rest) {
 }
 // The log page asks for photos handed over from Today once it is drawn (triplog.js).
 function snResume() {
-  const rest = snHand;
+  const h = snHand;
   snHand = null;
-  if (rest?.length && snLive()) snCatch(rest);
+  if (!h || !snLive()) return;
+  if (h.rest?.length) snCatch(h.rest);
+  else if (h.files?.length) snPlace(h.files, null, h.places, h.city);
 }
 
-// Everything goes in as one change, with one Undo.
+// Everything goes in as one change, with one Undo. On the log page that is the log's own change
+// (tlChange: saved, or on a shared trip queued to send); on Today it is this phone's log.
 function snCommit({ placed = [], stop = null, shots = [], extra = 0, skipped = 0, quiet = false }) {
   const live = snLive(),
     log = live ? live.log : tlRead(),
-    before = JSON.stringify(log.stops),
     today = tlToday(),
-    hadToday = log.stops.some((s) => s.date === today && s.photos.length);
-  const names = new Set();
-  for (const [uid, x] of placed) {
-    const s = log.stops.find((y) => y.uid === uid);
-    if (!s) continue;
-    s.photos.push({ id: x.id, t: x.t, caption: '' });
-    names.add(s.name);
-  }
-  if (stop) {
-    stop.photos = shots.slice(0, TLP_MAX).map((x) => ({ id: x.id, t: x.t, caption: '' }));
-    extra += Math.max(0, shots.length - TLP_MAX);
-    log.stops.push(stop);
-    names.add(stop.name);
-  }
-  tlSort(log.stops);
-  const n = placed.length + (stop ? stop.photos.length : 0);
+    find = (uid) => log.stops.find((y) => y.uid === uid),
+    hits = placed.filter(([uid]) => find(uid)),
+    own = stop ? shots.slice(0, TLP_MAX).map((x) => ({ id: x.id, t: x.t, caption: '' })) : [],
+    n = hits.length + own.length;
   if (!n) return;
+  const names = new Set([...hits.map(([uid]) => find(uid).name), ...(stop ? [stop.name] : [])]),
+    first =
+      (stop?.date === today || hits.some(([uid]) => find(uid).date === today)) &&
+      !log.stops.some((s) => s.date === today && s.photos.length),
+    where = names.size === 1 ? [...names][0] : `${names.size} places`,
+    left = extra + skipped + (stop ? Math.max(0, shots.length - TLP_MAX) : 0),
+    msg = quiet
+      ? 'Added.'
+      : (first
+          ? `Today’s first photo, at ${where}.`
+          : `${n === 1 ? 'Added' : `${n} added`} to ${where}.`) +
+        (left ? ` ${left} left out: a place holds ${TLP_MAX}.` : '');
+  const apply = () => {
+    for (const [uid, x] of hits) find(uid).photos.push({ id: x.id, t: x.t, caption: '' });
+    if (stop) {
+      log.stops.push({ ...stop, photos: own });
+      if (live) live.day = stop.date;
+    }
+  };
+  [...hits.map(([, x]) => x.id), ...own.map((x) => x.id)].forEach((id) => snNew.add(id));
+  navigator.vibrate?.(12);
+  if (live) return tlChange(apply, msg);
+  const before = JSON.stringify(log.stops);
+  apply();
+  tlSort(log.stops);
   try {
     localStorage.setItem(TL_KEY, JSON.stringify(log));
   } catch {
-    log.stops = JSON.parse(before);
     return toast('This phone would not save the photo. Free some space and try again.');
   }
-  [...placed.map(([, x]) => x.id), ...(stop?.photos || []).map((x) => x.id)].forEach((id) =>
-    snNew.add(id),
-  );
-  if (live && stop) live.day = stop.date;
   snRedraw();
-  navigator.vibrate?.(12);
   if (quiet) return;
-  const first = !hadToday && log.stops.some((s) => s.date === today && s.photos.length),
-    where = names.size === 1 ? [...names][0] : `${names.size} places`,
-    left = extra + skipped;
-  toast(
-    (first
-      ? `Today’s first photo, at ${where}.`
-      : `${n === 1 ? 'Added' : `${n} added`} to ${where}.`) +
-      (left ? ` ${left} left out: a place holds ${TLP_MAX}.` : ''),
-    {
-      label: 'Undo',
-      run() {
-        const l = snLive() ? TL.log : null;
-        if (l) l.stops = JSON.parse(before);
-        localStorage.setItem(TL_KEY, JSON.stringify({ v: 1, stops: JSON.parse(before) }));
-        snRedraw();
-      },
+  toast(msg, {
+    label: 'Undo',
+    run() {
+      localStorage.setItem(TL_KEY, JSON.stringify({ v: 1, stops: JSON.parse(before) }));
+      snRedraw();
     },
-  );
+  });
 }
 
 document.addEventListener('change', (ev) => {
