@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
+import { feelPics } from './feel-pics.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
@@ -102,17 +103,9 @@ const photos = await readJson('data/photos.json');
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
   if (photos[id]) photos[id].tone = tone;
 // One picture per feel tag, picked here while every place's summary is at hand (the home page's
-// feel paths draw before summaries arrive): the city's best-ranked place whose name or summary fits
-// the tag's pattern, own photos before stand-ins, as its index in c.items (-1: none).
-// src/ideas.js feelPic reads it.
-for (const c of cities) {
-  if (!c.feel) continue;
-  c.fp = c.feel.map((tag) => {
-    const re = new RegExp(moodData.tags[tag]?.find || '$^', 'i'),
-      fits = c.items.filter((p) => photos[p.id] && re.test(p.name + ' ' + (p.summary || '')));
-    return c.items.indexOf(fits.find((p) => !photos[p.id].context) || fits[0]);
-  });
-}
+// feel paths draw before summaries arrive), as its index in c.items (-1: none). See
+// scripts/feel-pics.mjs; src/ideas.js feelPic reads it. c.fs marks the photos that surely show it.
+for (const c of cities) if (c.feel) Object.assign(c, feelPics(c, c.feel, photos, moodData));
 // Commons thumbnails are stored as their hash folder and file name ("65/Torre.jpg"); the app
 // builds the full address at whatever width a spot needs (see commonsThumb in 01-core.js).
 // The long addresses with tracking tags were a fifth of the main data file.

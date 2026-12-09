@@ -1,32 +1,35 @@
 {
-  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). months (on a few tags) = when that thing happens, for every city with it, which the feel paths use instead of the city's best months. feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags.",
+  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). months (on a few tags) = when that thing happens, for every city with it, which the feel paths use instead of the city's best months. feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags. notPic = places whose photo was checked by eye and does not show that tag, so scripts/feel-pics.mjs picks another (or the city cover).",
   "moods": ["food", "nature", "history", "beach", "bigcity", "quiet"],
   "tags": {
     "adventure": {
       "label": "Adventure",
-      "find": "adventure|zip|raft|canyoning|bungee|jet ?boat|paraglid"
+      "find": "adventure|zip ?line|zip\\b|raft|canyoning|bungee|jet ?boat|paraglid"
     },
-    "art": { "label": "Art", "find": "art|gallery|museum of (modern|fine)|painting" },
+    "art": {
+      "label": "Art",
+      "find": "arts?\\b|artist|artwork|gallery|museum of (modern|fine)|painting"
+    },
     "balloons": { "label": "Balloon rides", "find": "balloon" },
     "bbq": { "label": "Barbecue", "find": "bbq|barbecue|asado|parrilla|smokehouse" },
     "beaches": { "label": "Beaches", "find": "beach|playa|praia|plage" },
     "beef": { "label": "Kobe beef", "find": "beef|wagyu|steak" },
-    "beer": { "label": "Beer", "find": "beer|brew|bier|pub" },
+    "beer": { "label": "Beer", "find": "beer|brew|bier|pubs?\\b" },
     "birds": { "label": "Birds", "find": "bird|heron|toucan|hummingbird" },
     "boats": {
       "label": "Boat trips",
       "find": "boat|airboat|cruise|ferry|kayak|sail|gondola|felucca|mokoro"
     },
-    "boulders": { "label": "Boulder hills", "find": "boulder|hill|matanga|hemakuta" },
+    "boulders": { "label": "Boulder hills", "find": "boulder|hills?\\b|matanga|hemakuta" },
     "bridges": { "label": "Bridges", "find": "bridge|puente|ponte" },
     "cafes": { "label": "Cafés", "find": "caf[eé]|coffee|kaffee|patisserie|bakery" },
     "camels": { "label": "Camel treks", "find": "camel|dune|erg" },
     "canals": { "label": "Canals", "find": "canal|gracht|waterway" },
-    "canyons": { "label": "Canyons", "find": "canyon|gorge|arch|hoodoo|valley" },
+    "canyons": { "label": "Canyons", "find": "canyon|gorge|arch(es)?\\b|hoodoo|valley" },
     "casinos": { "label": "Casinos", "find": "casino|strip|resort" },
     "castles": {
       "label": "Castles",
-      "find": "castle|fort|citadel|alcazar|burg|schloss|château|chateau"
+      "find": "castle|fort\\b|fortress|fortif|citadel|alcazar|burg\\b|schloss|château|chateau"
     },
     "caves": { "label": "Caves", "find": "cave|grotto|cavern|sassi" },
     "cenotes": { "label": "Cenotes", "find": "cenote" },
@@ -35,12 +38,12 @@
       "label": "Churches",
       "find": "church|cathedral|basilica|abbey|chapel|monastery|duomo|igreja|iglesia"
     },
-    "classic-cars": { "label": "Classic cars", "find": "car|malec[oó]n|plaza" },
-    "cliffs": { "label": "Cliffs", "find": "cliff|headland|apostles|rock|cape" },
-    "climbing": { "label": "Rock climbing", "find": "climb|boulder|rock" },
+    "classic-cars": { "label": "Classic cars", "find": "cars?\\b|malec[oó]n|plaza" },
+    "cliffs": { "label": "Cliffs", "find": "cliff|headland|apostles|rocks?\\b|cape\\b" },
+    "climbing": { "label": "Rock climbing", "find": "climb|boulder|rocks?\\b" },
     "coastline": {
       "label": "Coastline",
-      "find": "coast|bay|harbou?r|cliff|lighthouse|promenade|corniche"
+      "find": "coast|bay\\b|harbou?r|cliff|lighthouse|promenade|corniche"
     },
     "coffee": { "label": "Coffee", "find": "coffee|caf[eé]|finca" },
     "colleges": { "label": "Old colleges", "find": "college|university|library" },
@@ -58,23 +61,26 @@
     "desert": { "label": "Desert", "find": "desert|dune|sahara|outback|salt flat|wadi" },
     "design": { "label": "Design", "find": "design|modern|architect|museum of design|cube" },
     "dim-sum": { "label": "Dim sum", "find": "dim sum|dumpling|yum cha|tea house|teahouse" },
-    "diving": { "label": "Diving", "find": "div|snorkel|reef|underwater|marine" },
-    "dunes": { "label": "Dunes", "find": "dune|sossusvlei|deadvlei|sand" },
-    "festivals": { "label": "Festivals", "find": "festival|carnival|fiesta|market|fair" },
+    "diving": {
+      "label": "Diving",
+      "find": "div(e|es|ing|er|ers)\\b|snorkel|reef|underwater|marine"
+    },
+    "dunes": { "label": "Dunes", "find": "dune|sossusvlei|deadvlei|sands?\\b|sandboard" },
+    "festivals": { "label": "Festivals", "find": "festival|carnival|fiesta|market|fairs?\\b" },
     "film": { "label": "Film", "find": "film|studio|hollywood|cinema" },
     "fine-dining": { "label": "Fine dining", "find": "tasting|michelin|restaurant|chef" },
     "fjords": { "label": "Fjords", "find": "fjord|fiord|sound" },
     "flamenco": { "label": "Flamenco", "find": "flamenco|tablao|peña" },
     "food-halls": { "label": "Food halls", "find": "market ?hall|markthal|food hall" },
     "football": { "label": "Football", "find": "football|stadium|anfield|old trafford" },
-    "forests": { "label": "Big trees", "find": "forest|tree|sequoia|redwood|grove" },
-    "gardens": { "label": "Gardens", "find": "garden|park|jardin|jardim|botanic" },
-    "glaciers": { "label": "Glaciers", "find": "glacier|ice|glaciar" },
-    "harbours": { "label": "Harbours", "find": "harbou?r|port|wharf|pier|waterfront" },
-    "hiking": { "label": "Hiking", "find": "trail|hike|walk|trek|track|path" },
+    "forests": { "label": "Big trees", "find": "forest|trees?\\b|sequoia|redwood|grove" },
+    "gardens": { "label": "Gardens", "find": "garden|parks?\\b|jardin|jardim|botanic" },
+    "glaciers": { "label": "Glaciers", "find": "glacier|ice\\b|icefield|iceberg|glaciar" },
+    "harbours": { "label": "Harbours", "find": "harbou?r|ports?\\b|wharf|piers?\\b|waterfront" },
+    "hiking": { "label": "Hiking", "find": "trail|hike|walk|trek|track|paths?\\b" },
     "hot-springs": {
       "label": "Hot springs",
-      "find": "onsen|hot spring|thermal|bath|spa|geyser|geothermal|travertine"
+      "find": "onsen|hot spring|thermal|baths?\\b|spas?\\b|geyser|geothermal|travertine"
     },
     "indigenous": {
       "label": "First peoples",
@@ -89,23 +95,23 @@
     "lakes": { "label": "Lakes", "find": "lake|lago|loch|see\\b|lac\\b" },
     "live-music": {
       "label": "Live music",
-      "find": "music|jazz|concert|blues|honky|club|opera|reggae|fado"
+      "find": "music|jazz|concert|blues|honky|club\\b|opera|reggae|fado"
     },
     "markets": {
       "label": "Markets",
       "find": "market|bazaar|souk|mercado|marché|tianguis|grand bazaar"
     },
     "monasteries": { "label": "Monasteries", "find": "monaster|sumela" },
-    "monuments": { "label": "Monuments", "find": "memorial|monument|mall|capitol" },
+    "monuments": { "label": "Monuments", "find": "memorial|monument|mall\\b|capitol" },
     "mosques": { "label": "Mosques", "find": "mosque|masjid|madrasa|camii|shrine|haram" },
     "mountains": {
       "label": "Mountains",
-      "find": "mount|peak|alp|summit|cable car|range|volcano|hill"
+      "find": "mount|peak|alps?\\b|alpine|summit|cable car|range|volcano|hills?\\b"
     },
     "murals": { "label": "Murals", "find": "mural|peace wall|street art" },
     "museums": { "label": "Museums", "find": "museum|museo|musée|gallery" },
     "night-markets": { "label": "Night markets", "find": "night market" },
-    "nightlife": { "label": "Nightlife", "find": "night|bar|club|rooftop|cocktail" },
+    "nightlife": { "label": "Nightlife", "find": "night|bars?\\b|club\\b|rooftop|cocktail" },
     "northern-lights": {
       "label": "Northern lights",
       "find": "aurora|northern light",
@@ -116,23 +122,23 @@
       "find": "old town|old city|medina|altstadt|historic|quarter|walls|stari"
     },
     "opera": { "label": "Opera", "find": "opera|arena|theatre|theater" },
-    "paella": { "label": "Paella", "find": "paella|albufera|rice" },
+    "paella": { "label": "Paella", "find": "paella|albufera|rice\\b" },
     "palaces": {
       "label": "Palaces",
-      "find": "palace|palais|palazzo|alcázar|alhambra|fort|mahal|residenz"
+      "find": "palace|palais|palazzo|alcázar|alhambra|fort\\b|fortress|mahal|residenz"
     },
     "paragliding": { "label": "Paragliding", "find": "paraglid|babadağ|sarangkot" },
-    "peace": { "label": "Peace park", "find": "peace|memorial|a-bomb|dome" },
+    "peace": { "label": "Peace park", "find": "peace|memorial|a-bomb|dome\\b" },
     "pilgrimage": {
       "label": "Pilgrimage",
       "find": "pilgrim|holy|sacred|shrine|ghat|sanctuary|kaaba|haram|stupa|temple"
     },
     "pizza": { "label": "Pizza", "find": "pizz" },
-    "pubs": { "label": "Pubs", "find": "pub|tavern|inn|bar" },
+    "pubs": { "label": "Pubs", "find": "pub|tavern|inns?\\b|bars?\\b" },
     "ramen": { "label": "Ramen", "find": "ramen|noodle|chinatown" },
     "resorts": { "label": "Resorts", "find": "resort|beach|lagoon|water villa" },
-    "rice-fields": { "label": "Rice fields", "find": "rice|terrace|paddy|tegallalang" },
-    "rivers": { "label": "Riversides", "find": "river|riverside|embankment|bank|canal|ghat" },
+    "rice-fields": { "label": "Rice fields", "find": "rice\\b|terrace|paddy|tegallalang" },
+    "rivers": { "label": "Riversides", "find": "river|riverside|embankment|banks?\\b|canal|ghat" },
     "rugby": { "label": "Rugby", "find": "rugby|stadium|principality" },
     "ruins": {
       "label": "Ruins",
@@ -140,56 +146,173 @@
     },
     "safari": { "label": "Safari", "find": "safari|game drive|reserve|national park|big five" },
     "sake": { "label": "Sake", "find": "sake|brewer" },
-    "saunas": { "label": "Saunas", "find": "sauna|löyly|bath" },
+    "saunas": { "label": "Saunas", "find": "sauna|löyly|baths?\\b" },
     "seafood": { "label": "Seafood", "find": "seafood|fish|oyster|crab|lobster|prawn|market" },
-    "shopping": { "label": "Shopping", "find": "mall|shopping|market|street|arcade" },
-    "shows": { "label": "Shows", "find": "show|cirque|theatre|fountain" },
+    "shopping": { "label": "Shopping", "find": "mall\\b|shopping|market|street|arcade" },
+    "shows": { "label": "Shows", "find": "shows?\\b|cirque|theatre|fountain" },
     "shrines": { "label": "Shrines", "find": "shrine|jinja|torii|taisha|gū\\b|toshogu" },
     "skyline": {
       "label": "Skyline",
-      "find": "tower|skyline|skyscraper|observation|sky|deck|rooftop"
+      "find": "tower|skyline|skyscraper|observation|sky\\b|skytree|deck\\b|rooftop"
     },
-    "snow": { "label": "Snow", "find": "ski|snow|glacier|winter", "months": [12, 1, 2, 3] },
+    "snow": {
+      "label": "Snow",
+      "find": "ski\\b|skiing|skis\\b|snow|glacier|winter",
+      "months": [12, 1, 2, 3]
+    },
     "spice": { "label": "Spice", "find": "spice|pepper|clove" },
-    "stargazing": { "label": "Stargazing", "find": "star|dark sky|observatory|night sky" },
-    "street-art": { "label": "Street art", "find": "street art|mural|graffiti|lane" },
+    "stargazing": {
+      "label": "Stargazing",
+      "find": "stars?\\b|starry|stargaz|dark sky|observatory|night sky"
+    },
+    "street-art": { "label": "Street art", "find": "street art|mural|graffiti|lanes?\\b|laneway" },
     "street-food": {
       "label": "Street food",
       "find": "street food|stall|hawker|market|food street|night market|taco"
     },
     "sunsets": { "label": "Sunsets", "find": "sunset|mallory" },
     "surf": { "label": "Surf", "find": "surf|break|beach" },
-    "tapas": { "label": "Tapas", "find": "tapas|pintxo|bar|taberna" },
+    "tapas": { "label": "Tapas", "find": "tapas|pintxo|bars?\\b|taberna" },
     "tea": {
       "label": "Tea",
       "find": "tea\\b|tea (house|garden|estate|plantation)|teahouse|matcha"
     },
-    "tech": { "label": "Tech", "find": "tech|science|robot|electronic|future" },
+    "tech": { "label": "Tech", "find": "tech\\b|technolog|science|robot|electronic|future" },
     "temples": {
       "label": "Temples",
-      "find": "temple|wat\\b|pagoda|stupa|-ji\\b|dera|gompa|monaster"
+      "find": "temple|wat\\b|pagoda|stupa|ji\\b|dera|gompa|monaster"
     },
     "tequila": { "label": "Tequila", "find": "tequila|agave|mezcal" },
     "theatre": { "label": "Theatre", "find": "theatre|theater|broadway|west end|playhouse" },
-    "theme-parks": { "label": "Theme parks", "find": "theme park|disney|universal|legoland|park" },
-    "tides": { "label": "Tides", "find": "tide|bay|abbey" },
-    "trains": { "label": "Scenic trains", "find": "train|railway|toy train|gornergrat|line" },
+    "theme-parks": {
+      "label": "Theme parks",
+      "find": "theme park|disney|universal|legoland|amusement"
+    },
+    "tides": { "label": "Tides", "find": "tide|bay\\b|abbey" },
+    "trains": { "label": "Scenic trains", "find": "train|railway|toy train|gornergrat|line\\b" },
     "trams": { "label": "Trams", "find": "tram|elevador|funicular" },
     "viewpoints": {
       "label": "Viewpoints",
-      "find": "view|lookout|mirador|miradouro|overlook|tower|hill"
+      "find": "view\\b|views\\b|viewpoint|lookout|mirador|miradouro|overlook|tower|hills?\\b"
     },
     "villages": { "label": "Villages", "find": "village|hamlet|town" },
     "volcanoes": { "label": "Volcanoes", "find": "volcan|crater|caldera|lava|mount" },
     "waterfalls": { "label": "Waterfalls", "find": "waterfall|falls|cascad|cachoeira" },
-    "wellness": { "label": "Wellness", "find": "vortex|spa|yoga|retreat" },
+    "wellness": { "label": "Wellness", "find": "vortex|spas?\\b|yoga|retreat" },
     "whales": { "label": "Whales", "find": "whale|dolphin" },
     "whisky": { "label": "Whisky", "find": "whisk|distiller" },
     "wildlife": {
       "label": "Wildlife",
-      "find": "wildlife|zoo|animal|safari|sanctuary|penguin|seal|monkey|deer|elephant|bear|kangaroo|koala|turtle"
+      "find": "wildlife|zoo\\b|animal|safari|sanctuary|penguin|seals?\\b|monkey|deer\\b|elephant|bears?\\b|kangaroo|koala|turtle"
     },
-    "wine": { "label": "Wine", "find": "wine|vineyard|winery|bodega|cellar|vin" }
+    "wine": { "label": "Wine", "find": "wine|vineyard|winery|bodega|cellar|vin\\b|vino\\b|vinho" }
+  },
+  "notPic": {
+    "art": ["santa-fe-sfe-plaza", "sao-paulo-sao-masp"],
+    "beaches": [
+      "adelaide-adl-glenelg",
+      "apollo-bay-apo-lochard",
+      "haifa-haifa-stella-maris",
+      "los-cabos-cab-todos",
+      "tenerife-tfe-anaga"
+    ],
+    "beer": ["brussels-brussels-moules"],
+    "birds": ["kruger-kru-balloon", "mindo-min-birds"],
+    "boats": ["bay-of-islands-boi-hole", "knysna-kny-featherbed"],
+    "cafes": [
+      "tirana-tir-blloku",
+      "utrecht-utr-ledigerf",
+      "utrecht-utr-wharf",
+      "zagreb-zag-jelacic"
+    ],
+    "canyons": ["alula-alula-dadan-ikmah", "alula-maraya"],
+    "castles": ["valletta-vlt-gozo", "valletta-vlt-threecities"],
+    "cliffs": ["ronda-ron-alameda"],
+    "coffee": ["da-lat-dl-coffee"],
+    "crafts": ["kyoto-ginkaku-ji", "mashhad-mashhad-torqabeh", "otavalo-ota-market"],
+    "diving": ["galapagos-tortuga-bay"],
+    "festivals": ["karbala-karbala-souks"],
+    "fine-dining": ["bordeaux-la-tupina"],
+    "fjords": ["oslo-oslo-opera"],
+    "forests": ["flagstaff-wupatki"],
+    "gardens": ["funchal-fun-monte", "washington-dc-washington-dc-georgetown"],
+    "hiking": ["bwindi-bwi-village", "hong-kong-avenue-of-stars", "jeju-jeju-manjanggul"],
+    "hot-springs": ["nha-trang-nha-mud", "siwa-siw-sandsea"],
+    "islands": ["hiroshima-shukkeien-garden"],
+    "jungle": ["franz-josef-fj-pools", "iquitos-iqt-lodge"],
+    "lakes": [
+      "granada-nicaragua-grn-masaya",
+      "kampala-kla-entebbe",
+      "kampala-kla-jinja",
+      "lake-tahoe-tah-sand",
+      "ohrid-ohr-beach"
+    ],
+    "live-music": [
+      "accra-acc-labadi",
+      "chicago-chicago-millennium-park",
+      "salzburg-salzburg-mirabell"
+    ],
+    "markets": [
+      "ajmer-ajmer-biryani",
+      "brisbane-bne-bugs",
+      "cali-cli-alameda",
+      "catania-cat-pescheria",
+      "delhi-jama-masjid-chandni-chowk",
+      "istanbul-kadikoy-market-streets",
+      "lyon-la-croix-rousse",
+      "phnom-penh-pnh-russian",
+      "windhoek-wdh-katutura"
+    ],
+    "mountains": ["kota-kinabalu-kk-signal", "mariposa-mining-museum", "pokhara-pkr-museum"],
+    "nightlife": [
+      "boracay-bor-white",
+      "koh-phangan-koh-phangan-haad-rin",
+      "osaka-teamlab-botanical-garden-osaka",
+      "phuket-patong-beach",
+      "tel-aviv-tel-aviv-beaches",
+      "thessaloniki-thes-whitetower",
+      "tirana-tir-blloku",
+      "tirana-tir-square"
+    ],
+    "old-town": [
+      "cordoba-cdb-azahara",
+      "ohrid-ohr-beach",
+      "stellenbosch-stb-dorp",
+      "stellenbosch-stb-spier"
+    ],
+    "resorts": ["maldives-mle-biolum", "maldives-mle-housereef", "palm-springs-ps-modern"],
+    "rivers": ["asuncion-asu-palacio", "bonito-bon-prata", "colonia-col-ferrando"],
+    "ruins": ["alula-alula-dadan-ikmah", "selcuk-temple-of-artemis"],
+    "seafood": [
+      "chania-nea-chora-cretan-meal",
+      "lunenburg-lun-museum",
+      "puglia-puglia-monopoli",
+      "vancouver-granville-island-public-market"
+    ],
+    "shopping": ["orlando-orlando-lake-eola"],
+    "skyline": ["panama-city-pty2-casco", "panama-city-pty2-causeway"],
+    "snow": ["whistler-wh-skiing"],
+    "spice": ["kochi-kochi-paradesi-synagogue", "zanzibar-emerson-spice-tea-house"],
+    "street-art": ["bogota-la-candelaria"],
+    "street-food": ["nagoya-nag-osu"],
+    "surf": ["jericoacoara-jer-pedra"],
+    "tea": [
+      "chengdu-cd-peoplespark",
+      "chengdu-cd-wenshu",
+      "trabzon-tra-boztepe",
+      "trabzon-tra-rize"
+    ],
+    "villages": ["fatima-fatima-aljustrel", "san-cristobal-sc-guadalupe"],
+    "waterfalls": ["banos-ban-cascadas", "victoria-falls-victoria-falls-bridge"],
+    "wildlife": [
+      "estes-park-est-bearlake",
+      "guayaquil-gye-historico",
+      "jackson-craig-thomas",
+      "jackson-wildlife-art",
+      "kruger-kru-moholoholo",
+      "labuan-bajo-lab-kanawa"
+    ],
+    "wine": ["perth-per-margaret", "verona-verona-amarone"]
   },
   "cities": {
     "abu-dhabi": { "mood": [0, 0, 1, 1, 2, 0], "feel": ["mosques", "museums", "desert"] },
