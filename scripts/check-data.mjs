@@ -178,6 +178,9 @@ for (const id of meta.cityOrder) {
     if (read && c.items.some((x) => x !== p && x.signals?.wikipedia?.title === read))
       warn(`${p.id}: shares Wikipedia readers (${read}) with another place`);
     const ph = photos[p.id];
+    // AM's rule: no place without a real photo (hand-photos.mjs finds one; a labelled
+    // stand-in is fine).
+    if (!ph) err(`${p.id}: no photo (pick one with scripts/hand-photos.mjs)`);
     if (ph && !/^https?:/.test(ph.data) && !existsSync(path.join(root, ph.data)))
       err(`${p.id}: photo file ${ph.data} is missing`);
   }

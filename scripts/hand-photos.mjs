@@ -323,7 +323,11 @@ for (const id of want) {
   const commons = found.filter((f) => usable(info.get(f))).slice(0, request.openverse ? 5 : 10);
   const ov = [];
   if (request.openverse)
-    for (const q of [...(request.ovQueries?.[id] || []), ...(extra[id] || []), `${p.name} ${p.city}`])
+    for (const q of [
+      ...(request.ovQueries?.[id] || []),
+      ...(extra[id] || []),
+      `${p.name} ${p.city}`,
+    ])
       for (const f of await ovSearch(q, 8)) if (!ov.includes(f) && usable(info.get(f))) ov.push(f);
   log.push(`${id}: ${commons.length} Commons, ${ov.length} Openverse`);
   cands[id] = [...commons, ...ov].slice(0, 10);
@@ -332,7 +336,9 @@ if (want.length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
   const out = {};
   for (const [id, fs] of Object.entries(cands))
-    out[id] = fs.map((f) => (f.startsWith('ov:') ? `${f} | ${info.get(f)?.desc} | ${info.get(f)?.url}` : f));
+    out[id] = fs.map((f) =>
+      f.startsWith('ov:') ? `${f} | ${info.get(f)?.desc} | ${info.get(f)?.url}` : f,
+    );
   await writeJson('seeds/photos/hand/candidates.json', out);
   sharp ||= (await import('sharp')).default;
   const esc = (s) =>
