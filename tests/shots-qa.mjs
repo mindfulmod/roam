@@ -825,6 +825,17 @@ const scenes = {
   frdelhi: plain('#/city/delhi?tab=arrival', { click: '#qg-fair' }),
   frtoronto: plain('#/city/toronto?tab=arrival', { click: '#qg-fair' }),
   frjiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-fair' }),
+  // Easy on the legs: hills, underfoot, lifts, the go-easy switch, sights by effort (Kyoto,
+  // Paris with one step-free line, Venice without a lift tag), a climb in a sheet, Today's line.
+  ezkyoto: plain('#/city/kyoto?tab=arrival&card=legs', { shot: '#qg-legs' }),
+  ezparis: plain('#/city/paris?tab=arrival&card=legs', { shot: '#qg-legs' }),
+  ezvenice: plain('#/city/venice?tab=arrival&card=legs', { shot: '#qg-legs' }),
+  ezsheet: plain('#/city/kyoto', { click: '[data-id="kyoto-fushimi"]' }),
+  eztoday: plain('#/trip', {
+    state: { trip: ['kyoto'], days: { kyoto: 3 }, startDate: '2027-07-10' },
+    clock: '2027-07-11T08:00:00',
+    shot: '.rd-today',
+  }),
   // Local manners: do and don't tiles, folds for holy places and baths, How to visit in a sheet
   // (Kyoto with its own tiles and the shrine fold open, Bangkok, Istanbul, Reykjavik, Toronto).
   etkyoto: plain('#/city/kyoto?tab=arrival', { click: '#qg-manners' }),
