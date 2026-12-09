@@ -162,27 +162,60 @@
 }
 .pl-route {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
+  margin: 0 -4px;
+  padding: 4px 4px 8px;
   list-style: none;
   counter-reset: pl-city;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
 }
+.pl-route::-webkit-scrollbar {
+  display: none;
+}
+/* Each city is a small postcard: its photo, a numbered stamp, the name and the days. */
 .pl-route li {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--paper);
+  flex: none;
+  width: 116px;
   counter-increment: pl-city;
+  scroll-snap-align: start;
+  position: relative;
+}
+.pl-route a {
+  display: grid;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+.pl-route .photo,
+.pl-route .placeart {
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 4px;
 }
 .pl-route li::before {
   content: counter(pl-city);
-  color: var(--teal);
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
   font-weight: 700;
   font-size: 13px;
+}
+.pl-route strong {
+  font-size: 14px;
+  line-height: 1.25;
 }
 .pl-route small {
   color: var(--muted);

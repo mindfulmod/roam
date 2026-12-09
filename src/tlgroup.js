@@ -572,13 +572,20 @@ function renderTripStory(trip) {
 }
 
 // ---------------------------------------------------------------- needs you, on the Feed
+// A trip invite carries a picture of where its name points (acctTripCity in account.js).
+function tgInvitePic(title) {
+  const id = typeof acctTripCity === 'function' ? acctTripCity(title) : '';
+  return id
+    ? `<span class="tg-invite-pic" aria-hidden="true">${photoTag(id, '', true, true)}</span>`
+    : '';
+}
 function tgNeedsHtml() {
   const n = tsNeeds();
   if (!n) return '';
   return [
     ...n.invites.map(
       (i) =>
-        `<article class="soc-need acct-need"><span class="soc-rowwho">${icon('friends')}<span><strong>${esc(i.by)} invited you to travel</strong><small>${esc(i.title)}${i.ready ? '' : ' · waiting for everyone on it to say yes'}</small></span></span><div class="soc-need-acts"><button class="btn small" data-action="tg-join" data-id="${i.trip}" ${i.ready ? '' : 'disabled'}>Join</button><button class="btn small ghost" data-action="tg-no" data-id="${i.trip}">No thanks</button></div></article>`,
+        `<article class="soc-need acct-need tg-invite">${tgInvitePic(i.title)}<span class="soc-rowwho">${icon('friends')}<span><strong>${esc(i.by)} invited you to travel</strong><small>${esc(i.title)}</small></span></span><div class="soc-need-acts">${i.ready ? `<button class="btn small" data-action="tg-join" data-id="${i.trip}">Join</button>` : `<span class="tg-wait">${icon('clock')} The others say yes first</span>`}<button class="btn small ghost" data-action="tg-no" data-id="${i.trip}">No thanks</button></div></article>`,
     ),
     ...n.approvals.map(
       (a) =>

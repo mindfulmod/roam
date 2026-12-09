@@ -19,6 +19,41 @@ const acctFromName = (v) =>
     .trim()
     .slice(0, 40);
 
+// Someone born in year y is now-y or now-y-1. Only two years leave 16 (and 18) open, so only
+// those ask for the month as well.
+function acctAgeOpen(y) {
+  const d = new Date().getFullYear() - y;
+  return d === 16 || d === 18;
+}
+function acctBornMonth(y) {
+  const row = $('#acct-born-mrow');
+  if (row) row.hidden = !acctAgeOpen(Number(y));
+}
+// A few photos for the invite, from the app's own cities, fanned like postcards.
+const ACCT_POSTCARDS = ['kyoto', 'santorini', 'banff', 'marrakech', 'lisbon', 'cape-town'];
+function acctPostcards(n = 3) {
+  const ids = ACCT_POSTCARDS.filter((id) => C[id] && PHOTO[id]).slice(0, n);
+  return ids.length
+    ? `<div class="acct-cards" aria-hidden="true">${ids.map((id) => `<span class="acct-card">${photoTag(id, '', false, true)}</span>`).join('')}</div>`
+    : '';
+}
+// The city a trip's name points at, for its picture: a city named in it, else the best-known
+// city of a country named in it. Names only, so a trip called "Summer" gets no picture.
+function acctTripCity(title) {
+  const words = (x) =>
+      ` ${String(x || '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim()} `,
+    t = words(title),
+    named = (n) => words(n).trim() && t.includes(words(n)),
+    rank = (c) => c.popularity?.tourism?.rank || 999,
+    top = (list) => list.sort((a, b) => rank(a) - rank(b) || b.items.length - a.items.length)[0];
+  const city = top(CITIES.filter((c) => PHOTO[c.id] && named(c.name)));
+  if (city) return city.id;
+  return top(CITIES.filter((c) => PHOTO[c.id] && named(c.country)))?.id || '';
+}
+
 function acctForget() {
   ACCT = null;
   acctJob = null;
@@ -159,7 +194,7 @@ function renderSignIn(params) {
 const acctEmailBox = (kind, next) =>
   `<form class="soc-set acct-form" data-acct-form="email" data-kind="${kind}" data-next="${esc(next)}" novalidate><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`;
 const acctCodeBox = (f) =>
-  `<form class="soc-set acct-form" data-acct-form="code" novalidate><p class="acct-sent">${icon('check')} A code is on its way to <strong>${esc(f.email)}</strong>. It works for 15 minutes.</p><div class="field"><label for="acct-code">Six-digit code</label><input id="acct-code" class="acct-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">${f.invite ? 'Join Tandem Roads' : 'Sign in'}</button><p class="acct-again">No email? Look in spam, or <button type="button" class="inline-link" data-action="acct-resend">send a new code</button>. <button type="button" class="inline-link" data-action="acct-restart">Use another email</button></p></form>`;
+  `<form class="soc-set acct-form" data-acct-form="code" novalidate><p class="acct-sent">${icon('check')} Sent to <strong>${esc(f.email)}</strong></p><div class="field"><label for="acct-code">6-digit code <small>Works for 15 minutes</small></label><input id="acct-code" class="acct-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">${f.invite ? 'Join' : 'Sign in'}</button><p class="acct-again">Not there? Check spam, or <button type="button" class="inline-link" data-action="acct-resend">send a new one</button>. <button type="button" class="inline-link" data-action="acct-restart">Use another email</button></p></form>`;
 function acctOff() {
   $('#app').innerHTML =
     `<div class="wrap"><div class="empty">${icon('friends')}<h1>Accounts are not switched on yet.</h1><p>The Feed, profiles and Account show a sample until they are.</p><a class="btn" href="#/feed">See the sample</a></div></div>`;
@@ -183,10 +218,18 @@ async function acctSendCode(form) {
     if (!name) return acctShowProblem(form, 'Add your name, so your friend knows it is you.');
     if (/[\x00-\x1f\x7f-\x9f‪-‮⁦-⁩﻿]/.test(name))
       return acctShowProblem(form, 'Use plain letters, numbers and punctuation in your name.');
-    if (!y || !m) return acctShowProblem(form, 'Pick the month and year you were born.');
-    const now = new Date();
-    // To the month only, so a birthday this month counts as not yet.
-    const age = now.getFullYear() - y - (now.getMonth() + 1 <= m ? 1 : 0);
+    if (!y) return acctShowProblem(form, 'Pick the year you were born.');
+    const now = new Date(),
+      open = acctAgeOpen(y);
+    if (open && !m) {
+      acctBornMonth(y);
+      return acctShowProblem(form, 'Pick your birth month too.');
+    }
+    // To the month only, so a birthday this month counts as not yet. A year that settles it on
+    // its own (most do) needs no month.
+    const age = open
+      ? now.getFullYear() - y - (now.getMonth() + 1 <= m ? 1 : 0)
+      : now.getFullYear() - y - 1;
     if (age < 16) {
       acctFlowKeep(null);
       $('#app').innerHTML =
@@ -216,6 +259,7 @@ async function acctSendCode(form) {
     ...(join ? { invite: code, name, band } : {}),
   };
   acctFlowKeep(f);
+  form.closest('.acct-join')?.classList.add('is-code');
   form.outerHTML = acctCodeBox(f);
   $('#acct-code')?.focus();
 }
@@ -319,14 +363,17 @@ function renderJoin(code, params) {
   const f = acctFlow(),
     from = acctFromName(params?.get('from')),
     now = new Date().getFullYear(),
-    years = Array.from({ length: 101 }, (_, i) => now - i);
+    years = Array.from({ length: 101 }, (_, i) => now - i),
+    coding = f?.invite === code;
+  // Postcards first, then three short fields. The month of birth shows only for the two years
+  // where it decides 16 (or 18).
   $('#app').innerHTML =
-    `<div class="wrap soc-page acct-page acct-join"><header class="soc-top"><div><p class="acct-kicker">${icon('friends')} ${from ? `${esc(from)} invited you` : 'A friend invited you'}</p><h1>Join Tandem Roads</h1><p class="muted">Plan trips with friends. Only people you know see you.</p></div></header>` +
-    (f?.invite === code
+    `<div class="wrap soc-page acct-page acct-join${coding ? ' is-code' : ''}">${acctPostcards()}<header class="soc-top"><div><p class="acct-kicker">${from ? `<span class="acct-from" aria-hidden="true">${esc([...from][0].toUpperCase())}</span> ${esc(from)} invited you` : `${icon('friends')} A friend invited you`}</p><h1>Join Tandem Roads</h1><p class="muted">Plan trips with friends, just for you.</p></div></header>` +
+    (coding
       ? acctCodeBox(f)
-      : `<form class="soc-set acct-form" data-acct-form="email" data-kind="join" data-code="${esc(code)}" data-next="feed" novalidate><div class="field"><label for="acct-name">Your name</label><input id="acct-name" maxlength="40" autocomplete="name" required></div><fieldset class="field acct-born"><legend>When were you born?</legend><select id="acct-born-m" aria-label="Month"><option value="">Month</option>${SOC_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select><select id="acct-born-y" aria-label="Year"><option value="">Year</option>${years.map((y) => `<option>${y}</option>`).join('')}</select><small>Only to check you are 16 or over. It is not kept.</small></fieldset><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required><small>We email you a six-digit code. No password. Friends never see your email.</small></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`) +
-    `<ul class="st-rules acct-rules"><li>Joining makes you friends with ${from ? esc(from) : 'whoever sent the link'}.</li><li>A trip is seen only by people all its travellers approve.</li><li>You can download everything, or leave, at any time.</li></ul>` +
-    `<p class="soc-fine">Already a member? Signing in with this link makes you friends too.</p></div>`;
+      : `<form class="soc-set acct-form" data-acct-form="email" data-kind="join" data-code="${esc(code)}" data-next="feed" novalidate><div class="field"><label for="acct-name">Your name</label><input id="acct-name" maxlength="40" autocomplete="name" required></div><div class="field"><label for="acct-email">Your email</label><input id="acct-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required><small>For a 6-digit code. No password.</small></div><fieldset class="field acct-born"><legend>Year you were born</legend><select id="acct-born-y" aria-label="Year you were born" data-acct-born><option value="">Year</option>${years.map((y) => `<option>${y}</option>`).join('')}</select><span id="acct-born-mrow" hidden><select id="acct-born-m" aria-label="Month you were born"><option value="">Month</option>${SOC_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></span><small>To check you’re 16+. Not kept.</small></fieldset><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">Send my code</button></form>`) +
+    `<ul class="acct-chips" aria-label="How it works"><li>${icon('friends')}Friends with ${from ? esc(from) : 'them'}</li><li>${icon('shield')}Private trips</li><li>${icon('download')}Leave any time</li></ul>` +
+    `<p class="soc-fine">Already a member? Same steps, same email.</p></div>`;
 }
 
 // ---------------------------------------------------------------- welcome, once, after joining
@@ -340,33 +387,27 @@ function renderWelcome() {
     friend = JSON.parse(sessionStorage.getItem(ACCT_WELCOME) || '{}') || {};
   } catch {}
   tsPullNeeds().catch(() => {});
+  // A trip invite waits for everyone on the trip to say yes: look again now and then, so Join
+  // lights up here without a reload.
+  clearInterval(renderWelcome.tick);
+  renderWelcome.tick = setInterval(() => {
+    if (location.hash !== '#/welcome') return clearInterval(renderWelcome.tick);
+    if (document.visibilityState === 'visible' && tsNeeds()?.invites.some((i) => !i.ready))
+      tsPullNeeds().catch(() => {});
+  }, 20000);
   acctPage('feed', 'Welcome', (a) => {
     const first = esc(String(a.me?.name || '').split(/\s+/)[0]),
       who = BK_UUID.test(friend.id || '') && acctPerson(friend.id);
     return (
-      `<div class="wrap soc-page acct-page acct-welcome"><header class="soc-top"><div><h1>Welcome${first ? ', ' + first : ''}</h1><p class="muted">${who ? `You and <a href="#/people/${who.id}">${esc(who.name)}</a> are friends now.` : 'You’re in.'} Here is the short version.</p></div></header>` +
+      `<div class="wrap soc-page acct-page acct-welcome"><header class="soc-top"><div><h1>Welcome${first ? ', ' + first : ''}</h1><p class="muted">${who ? `You and <a href="#/people/${who.id}">${esc(who.name)}</a> are friends now.` : 'You’re in.'}</p></div></header>` +
       `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
-      `<ol class="acct-steps">` +
+      `<ol class="acct-steps" aria-label="How it works">` +
       [
-        [
-          'heart',
-          'Save places you like',
-          'Tap the heart on a sight, a meal or a shop. Saved keeps them by city.',
-        ],
-        [
-          'route',
-          'Plan a trip together',
-          'Travellers share one plan: the route, ideas, polls, bookings and costs.',
-        ],
-        [
-          'camera',
-          'Log it as you go',
-          'Tap “I’m here” at each stop. It becomes a story only the people you choose see.',
-        ],
+        ['heart', 'Save places'],
+        ['route', 'Plan together'],
+        ['camera', 'Log as you go'],
       ]
-        .map(
-          ([i, h, p]) => `<li>${icon(i)}<span><strong>${h}</strong><small>${p}</small></span></li>`,
-        )
+        .map(([i, h]) => `<li>${icon(i)}<strong>${h}</strong></li>`)
         .join('') +
       `</ol>` +
       `<details class="soc-set acct-about"><summary><span><strong>Add a little about you</strong><small>Optional. Friends see it.</small></span>${icon('down')}</summary><div class="soc-fields"><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(a.me?.home || '')}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(a.me?.line || '')}" autocomplete="off" placeholder="Slow mornings, long walks"></div></div></details>` +
@@ -706,6 +747,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches?.('[data-acct-field]') && bkSignedIn()) acctSaveField(t.dataset.acctField, t.value);
+  if (t.matches?.('[data-acct-born]')) acctBornMonth(t.value);
 });
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-action^="acct-"]');

@@ -112,7 +112,6 @@ test('a friend opens the link, joins with a code from their email, and is friend
   friend = await openApp(browser, origin, { allow, hash: '#/' + link.split('#/')[1] });
   await friend.waitForSelector('#acct-name');
   await friend.fill('#acct-name', 'Sam');
-  await friend.selectOption('#acct-born-m', '3');
   await friend.selectOption('#acct-born-y', '1994');
   await friend.fill('#acct-email', FRIEND);
   await sendAndEnterCode(friend, FRIEND);

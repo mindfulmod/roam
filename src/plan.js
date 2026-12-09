@@ -543,9 +543,9 @@ function plRouteHtml(plan, trip) {
     here = S.with === trip,
     cities = (r?.cities || []).filter((c) => validCity(c.city));
   const line = cities.length
-    ? `<ol class="pl-route">${cities.map((c) => `<li><strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
+    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
     : `<p class="pl-meta">No route yet.</p>`;
-  return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Plan the route on this phone' : 'Start the route'}</button>`}</div></section>`;
+  return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
 }
 function plPollHtml(plan, it) {
   const opts = plan.options.filter((o) => o.item === it.id).sort((a, b) => a.pos - b.pos),
@@ -935,7 +935,11 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${geTogetherHtml(plan)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
+    // Even up waits below the route until someone has paid for something (or set a meeting
+    // point): a friend opening the plan for the first time sees where the trip goes first.
+    plan.spends.length || geMeetNow(plan) ? geTogetherHtml(plan) : ''
+  }${
     // Jumps only help once the plan is long.
     full.length >= 3
       ? `<nav class="pl-jump" aria-label="Parts of the plan">${full
@@ -945,7 +949,7 @@ function plBodyHtml(trip) {
           )
           .join('')}</nav>`
       : ''
-  }<div class="pl-secs">${plRouteHtml(plan, trip)}${full.map((k) => plSectionHtml(plan, k)).join('')}${
+  }<div class="pl-secs">${plRouteHtml(plan, trip)}${plan.spends.length || geMeetNow(plan) ? '' : geTogetherHtml(plan)}${full.map((k) => plSectionHtml(plan, k)).join('')}${
     bare.length
       ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
       : ''

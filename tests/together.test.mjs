@@ -545,7 +545,6 @@ test('an invite link made from a trip: the new friend joins Tandem Roads and fin
   const k = await openApp(browser, origin, { backend: fake, hash: '#/' + link.split('#/')[1] });
   await has(k, '.acct-kicker', /Alex invited you/);
   await k.fill('#acct-name', 'Kim');
-  await k.selectOption('#acct-born-m', '4');
   await k.selectOption('#acct-born-y', '1993');
   await k.fill('#acct-email', 'kim@example.test');
   await tap(k, '[data-acct-form="email"] [type="submit"]');
@@ -553,7 +552,10 @@ test('an invite link made from a trip: the new friend joins Tandem Roads and fin
   await k.fill('#acct-code', fake.codes.get('kim@example.test'));
   await k.waitForFunction(() => location.hash === '#/welcome');
   await has(k, '.acct-welcome .soc-needs', /Alex invited you to travel/);
-  await has(k, '.acct-welcome .soc-needs', /waiting for everyone on it to say yes/);
+  await has(k, '.acct-welcome .soc-needs', /The others say yes first/);
+  // The trip's name points at Japan, so the invite carries a picture of it.
+  assert.equal(await k.locator('.acct-welcome .tg-invite-pic img').count(), 1);
+  assert.equal(await k.locator('.acct-welcome [data-action="tg-join"]').count(), 0);
   const kim = fake.travellers.find((t) => t.trip_id === trip && t.status === 'invited');
   assert.equal(kim?.invited_by, alex, 'Kim was not invited onto the trip by Alex');
   // Sam says yes too; Kim joins from the Feed, and a trip still to come opens on its plan.
@@ -563,5 +565,18 @@ test('an invite link made from a trip: the new friend joins Tandem Roads and fin
   await tap(k, '#tg-needs [data-action="tg-join"]');
   await waitToast(k, /the plan you make together/);
   await k.waitForFunction((t) => location.hash === `#/plan/${t}`, trip);
+  // The first look at the plan leads with the route, before evening up.
+  await k.waitForSelector('#pl-body .pl-routebox');
+  assert.ok(
+    await k.evaluate(
+      () =>
+        !document.querySelector('.ge-row') ||
+        document
+          .querySelector('.pl-routebox')
+          .compareDocumentPosition(document.querySelector('.ge-row')) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
+    'Even up came before the route on a plan with nothing paid yet',
+  );
   await done(a, k);
 });

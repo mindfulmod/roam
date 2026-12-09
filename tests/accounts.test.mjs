@@ -123,7 +123,6 @@ test('an invite link: made by a member, opened by a friend who joins, and then u
     'the sample avatar showed on the invite',
   );
   await sam.fill('#acct-name', 'Sam');
-  await sam.selectOption('#acct-born-m', '3');
   await sam.selectOption('#acct-born-y', '1994');
   await signInWithCode(sam, fake, 'sam@example.test');
   // One short welcome, instead of a tour: who you are friends with and how it works.
@@ -159,7 +158,6 @@ test('an invite link: made by a member, opened by a friend who joins, and then u
   const kim = await openApp(browser, origin, { backend: fake, hash: '#/' + link.split('#/')[1] });
   await kim.waitForSelector('#acct-name');
   await kim.fill('#acct-name', 'Kim');
-  await kim.selectOption('#acct-born-m', '5');
   await kim.selectOption('#acct-born-y', '1990');
   await kim.fill('#acct-email', 'kim@example.test');
   await kim.click('[data-acct-form="email"] [type="submit"]');
@@ -178,7 +176,6 @@ test('an invite stopped while the code is on its way: told plainly, and not let 
   const page = await openApp(browser, origin, { backend: fake, hash: '#/join/' + code });
   await page.waitForSelector('#acct-name');
   await page.fill('#acct-name', 'Lee');
-  await page.selectOption('#acct-born-m', '7');
   await page.selectOption('#acct-born-y', '1992');
   await page.fill('#acct-email', 'lee@example.test');
   await page.click('[data-acct-form="email"] [type="submit"]');
@@ -212,7 +209,12 @@ test('under 16 cannot join, and nothing is sent', async () => {
     hash: '#/join/abcdefghijklmnopqrstuv',
   });
   await page.fill('#acct-name', 'Young');
-  await page.selectOption('#acct-born-m', '1');
+  // Only a year that leaves 16 open asks for the month as well.
+  assert.ok(await page.locator('#acct-born-mrow').isHidden());
+  await page.selectOption('#acct-born-y', String(new Date().getFullYear() - 16));
+  await page.waitForSelector('#acct-born-mrow:not([hidden])');
+  await page.selectOption('#acct-born-y', String(new Date().getFullYear() - 30));
+  assert.ok(await page.locator('#acct-born-mrow').isHidden());
   await page.selectOption('#acct-born-y', String(new Date().getFullYear() - 14));
   await page.fill('#acct-email', 'young@example.test');
   await page.click('[data-acct-form="email"] [type="submit"]');
