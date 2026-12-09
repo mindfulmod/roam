@@ -1603,19 +1603,96 @@ test('the city map is calm: ten numbers per kind, diet only with Eat, a save hea
   await page.context().close();
 });
 
-test('saved places are a compact list on phones', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/tokyo' });
-  await page.waitForSelector('.cityhero');
-  const ids = await page.evaluate(() => C.tokyo.items.map((p) => p.id).slice(0, 6));
+test('saved places: photo groups by city, quick filters, fold and add to trip', async () => {
+  const state = {
+    trip: ['kyoto'],
+    saved: [
+      ...['sensoji', 'meiji', 'shibuya', 'gyoen', 'teamlab', 'skytree', 'tsukiji'].map(
+        (x) => 'tokyo-' + x,
+      ),
+      'kyoto-fushimi',
+      'kyoto-nishiki',
+    ],
+  };
+  const page = await openApp(browser, origin, { hash: '#/saved', state });
+  await page.waitForSelector('.sv-group');
+  // Trip city first, then the rest; Tokyo's 7 fold to 4 with "Show all 7".
+  assert.deepEqual(await page.locator('.sv-group').evaluateAll((g) => g.map((x) => x.id)), [
+    'sv-kyoto',
+    'sv-tokyo',
+  ]);
+  assert.match(await page.innerText('#sv-kyoto .sv-stop'), /Stop 1/);
+  assert.equal(await page.locator('#sv-tokyo .placecard').count(), 4);
+  await page.click('#sv-tokyo [data-action="sv-wide"]');
+  assert.equal(await page.locator('#sv-tokyo .placecard').count(), 7);
+  // Two tiles a row on phones.
+  const [a, b] = await page
+    .locator('#sv-tokyo .placecard')
+    .evaluateAll((l) => l.slice(0, 2).map((x) => x.getBoundingClientRect().top));
+  assert.equal(a, b);
+  // Eat: only food.
+  await page.click('[data-action="sv-kind"][data-id="eat"]');
+  assert.equal(await page.locator('.sv .placecard').count(), 2);
+  await page.click('[data-action="sv-kind"][data-id="all"]');
+  // Not planned: Kyoto is on the trip, so only Tokyo is left.
+  await page.click('[data-action="sv-open"]');
+  assert.deepEqual(await page.locator('.sv-group').evaluateAll((g) => g.map((x) => x.id)), [
+    'sv-tokyo',
+  ]);
+  // Search finds by name.
+  await page.fill('#sv-search', 'skytree');
+  assert.equal(await page.locator('.sv .placecard').count(), 1);
+  await page.fill('#sv-search', 'zzzz');
+  await page.click('[data-action="sv-clear"]');
+  // + Trip puts Tokyo on the trip in one tap.
+  await page.click('#sv-tokyo [data-action="sv-move"]');
+  assert.deepEqual(await page.evaluate(() => S.trip), ['kyoto', 'tokyo']);
+  await page.waitForSelector('#sv-tokyo .sv-stop');
+  // Unsaving a place takes it off the page.
+  await page.locator('#sv-kyoto [data-action="save"]').first().click();
+  assert.equal(await page.locator('#sv-kyoto .placecard').count(), 1);
+  assert.deepEqual(page.errors, []);
   await page.context().close();
-  const saved = await openApp(browser, origin, { hash: '#/saved', state: { saved: ids } });
-  const card = saved.locator('.savedpage .placecard').first();
-  await card.waitFor();
-  assert.ok((await card.boundingBox()).height < 160);
-  await card.locator('[data-action="save"]').click();
-  assert.equal(await saved.locator('.savedpage .placecard').count(), 5);
-  assert.deepEqual(saved.errors, []);
-  await saved.context().close();
+});
+
+test('saved: near me sorts by distance and shows it on each photo', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/saved',
+    state: { saved: ['paris-louvre-museum', 'tokyo-sensoji', 'tokyo-skytree'] },
+  });
+  await page.context().grantPermissions(['geolocation']);
+  await page.context().setGeolocation({ latitude: 35.71, longitude: 139.8 });
+  await page.waitForSelector('.sv-group');
+  await page.click('[data-action="sv-near"]');
+  await page.waitForSelector('.sv-far');
+  assert.deepEqual(await page.locator('.sv-group').evaluateAll((g) => g.map((x) => x.id)), [
+    'sv-tokyo',
+    'sv-paris',
+  ]);
+  assert.match(await page.innerText('#sv-tokyo .sv-far >> nth=0'), /km|m/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('trip stop: saved count opens its saved places; kind icons on each', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/trip',
+    state: { trip: ['kyoto'], saved: ['kyoto-nishiki', 'kyoto-fushimi'] },
+  });
+  await page.waitForSelector('.rc-saved');
+  // Sights before food.
+  assert.deepEqual(
+    await page
+      .locator('.routecard .rc-place:not(.add)')
+      .evaluateAll((l) => l.map((x) => x.dataset.id)),
+    ['kyoto-fushimi', 'kyoto-nishiki'],
+  );
+  await page.click('.rc-saved');
+  await page.waitForSelector('.qp');
+  assert.match(await page.innerText('#qp-chips .active'), /Saved/);
+  assert.equal(await page.locator('.qp-row').count(), 2);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });
 
 test('your trip: the Trip tab opens it at its stage, and the bar moves between plan, log and story', async () => {

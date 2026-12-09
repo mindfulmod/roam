@@ -519,6 +519,11 @@ function starterCard(t) {
     est = o ? pick(templateCost(t).total) : 0;
   return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h2>${esc(t.title)}</h2><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
 }
+// A stop's saved places, sights first, then food, then shopping, each kind by rank.
+function rcSorted(list) {
+  const at = (p) => ['see', 'eat', 'shop'].indexOf(p.kind);
+  return [...list].sort((a, b) => at(a) - at(b) || comparePlaces(a, b, 'popularity'));
+}
 function tripCityCard(id, i) {
   const c = C[id],
     l = i ? leg(C[S.trip[i - 1]], c) : null,
@@ -526,7 +531,16 @@ function tripCityCard(id, i) {
     arrivalDate = cityArrivalDate(id),
     m = arrivalDate ? arrivalDate.getMonth() + 1 : 0,
     days = S.days[id] || c.days;
-  return `${l ? `<div class="leg"><strong>${icon('route')} ${esc(l.mode)} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${days} day${days > 1 ? 's' : ''} · ${mine.length} saved</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${mine.map((p) => `<button class="rc-place" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}<button class="rc-place add" data-action="trip-pick" data-id="${id}" aria-label="${mine.length ? 'Add places' : 'Choose places'} in ${esc(c.name)}"><i>${icon('plus')}</i><span>${mine.length ? 'Add places' : 'Choose places'}</span></button>${mine.length ? '' : `<button class="rc-place add" data-action="save-top5" data-id="${id}"><i>${icon('heart')}</i><span>Save the top 5</span></button>`}</div><div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></div></div>${m && !c.bestMonths.includes(m) ? `<details class="season-warning"><summary>${icon('sun')} ${new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' })} here: what to expect</summary><p>${esc(c.seasonNote)}</p></details>` : ''}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
+  return `${l ? `<div class="leg"><strong>${icon('route')} ${esc(l.mode)} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${days} day${days > 1 ? 's' : ''}${mine.length ? ` · <button class="inline-link rc-saved" data-action="trip-pick" data-id="${id}" data-key="saved">${icon('heart')}${mine.length}</button>` : ''}</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${rcSorted(
+    mine,
+  )
+    .map(
+      (p) =>
+        `<button class="rc-place" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}<b class="rc-kind">${icon(QP_ICON[p.kind] || 'eye')}</b><span>${esc(p.name)}</span></button>`,
+    )
+    .join(
+      '',
+    )}<button class="rc-place add" data-action="trip-pick" data-id="${id}" aria-label="${mine.length ? 'Add places' : 'Choose places'} in ${esc(c.name)}"><i>${icon('plus')}</i><span>${mine.length ? 'Add places' : 'Choose places'}</span></button>${mine.length ? '' : `<button class="rc-place add" data-action="save-top5" data-id="${id}"><i>${icon('heart')}</i><span>Save the top 5</span></button>`}</div><div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></div></div>${m && !c.bestMonths.includes(m) ? `<details class="season-warning"><summary>${icon('sun')} ${new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' })} here: what to expect</summary><p>${esc(c.seasonNote)}</p></details>` : ''}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
 }
 function tripPlanTab() {
   return `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
@@ -774,6 +788,7 @@ const QP_KINDS = [
   ['shop', 'Shopping'],
   ['saved', 'Saved'],
 ];
+const QP_ICON = { see: 'eye', eat: 'food', shop: 'bag', saved: 'heart' };
 function qpPlaces(c) {
   const q = qpQuery.trim().toLowerCase();
   return c.items
@@ -800,7 +815,7 @@ function qpChips(c) {
   )
     .map(
       ([k, t]) =>
-        `<button class="chip ${qpFilter === k ? 'active' : ''}" data-action="qp-filter" data-id="${k}" aria-pressed="${qpFilter === k}">${t}${k === 'saved' ? ` <b class="qp-n">${n}</b>` : ''}</button>`,
+        `<button class="chip qp-chip ${qpFilter === k ? 'active' : ''}" data-action="qp-filter" data-id="${k}" aria-pressed="${qpFilter === k}">${icon(QP_ICON[k])}${t}${k === 'saved' ? ` <b class="qp-n">${n}</b>` : ''}</button>`,
     )
     .join('');
 }
@@ -817,12 +832,12 @@ function qpSub(c) {
     ? `${n} saved for this stop. Tap a heart to add or remove.`
     : 'Tap a heart to add a place to this stop.';
 }
-function openQuickPlaces(cid, back = false) {
+function openQuickPlaces(cid, back = false, kind = 'see') {
   if (!validCity(cid)) return;
-  if (!withCities([cid], () => openQuickPlaces(cid, back))) return;
+  if (!withCities([cid], () => openQuickPlaces(cid, back, kind))) return;
   const c = C[cid];
   if (!back || qpCity !== cid) {
-    qpFilter = 'see';
+    qpFilter = kind;
     qpQuery = '';
     qpShown = 30;
     qpScroll = 0;

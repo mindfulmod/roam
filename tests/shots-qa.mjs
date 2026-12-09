@@ -54,6 +54,22 @@ const TRIP = {
     },
   },
 };
+// Saved, grown big (#294): two trip cities, three others, a shopping spot.
+const SAVEDMANY = {
+  trip: ['tokyo', 'kyoto'],
+  days: { tokyo: 3, kyoto: 2 },
+  saved: [
+    ...['sensoji', 'meiji', 'shibuya', 'gyoen', 'teamlab', 'skytree', 'tsukiji'].map(
+      (x) => 'tokyo-' + x,
+    ),
+    ...['fushimi', 'kiyomizu', 'nishiki'].map((x) => 'kyoto-' + x),
+    ...['eiffel-tower', 'louvre-museum', 'le-potager-du-marais'].map((x) => 'paris-' + x),
+    'rome-pantheon',
+    'rome-rifugio-romano',
+    'lisbon-pasteis-de-belem',
+  ],
+  shops: ['tokyo-shop-takeshita-street'],
+};
 // At the border (#280): homes and trips for the card and Ready to go rows.
 const TORONTO = { budget: { origin: 'toronto' } };
 const EN_EU = {
@@ -186,6 +202,17 @@ const scenes = {
   practical: plain('#/city/kyoto?tab=arrival'),
   saved: plain('#/saved'),
   savedfull: plain('#/saved', { state: TRIP }),
+  savedmany: plain('#/saved', { state: SAVEDMANY }),
+  savedeat: plain('#/saved', { state: SAVEDMANY, click: '[data-action="sv-kind"][data-id="eat"]' }),
+  savedopen: plain('#/saved', { state: SAVEDMANY, click: '[data-action="sv-open"]' }),
+  savedwide: plain('#/saved', { state: SAVEDMANY, click: '[data-action="sv-wide"]' }),
+  savedmove: () => ({
+    ...signed('#/saved')(),
+    state: SAVEDMANY,
+    click: '[data-action="sv-move"][data-id="paris"]',
+  }),
+  tripsaved: plain('#/trip', { state: SAVEDMANY }),
+  tripsavedqp: plain('#/trip', { state: SAVEDMANY, click: '.rc-saved' }),
   feed: plain('#/feed'),
   me: plain('#/me'),
   people: plain('#/people/sam'),
