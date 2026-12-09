@@ -1,0 +1,1043 @@
+{
+  "checked": "2026-12-09",
+  "note": "Usual storm and rainy seasons by month (1-12); peak = the busiest storm months. storm.kind: typhoon, hurricane, cyclone or flash (summer flash floods). Heat comes from data/climate.json. City entries override their country; null removes a season. From national weather services (JMA, CWA, HKO, PAGASA, KMA, NHC, BoM, IMD) and Wikivoyage.",
+  "sources": [
+    {
+      "title": "Japan Meteorological Agency: typhoon climatology",
+      "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/index.html"
+    },
+    {
+      "title": "Japan Ministry of the Environment: Heat Stroke Alerts",
+      "url": "https://www.wbgt.env.go.jp/en/"
+    },
+    {
+      "title": "JR East: when typhoons stop trains",
+      "url": "https://www.jreast.co.jp/multi/ticket/pdf/typhoons_e.pdf"
+    },
+    {
+      "title": "US National Hurricane Center: climatology",
+      "url": "https://www.nhc.noaa.gov/climo/"
+    },
+    {
+      "title": "Bureau of Meteorology: tropical cyclones",
+      "url": "https://www.bom.gov.au/cyclone/"
+    },
+    {
+      "title": "Wikivoyage: Tropical cyclones",
+      "url": "https://en.wikivoyage.org/wiki/Tropical_cyclones"
+    }
+  ],
+  "countries": {
+    "Japan": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9, 10],
+        "peak": [8, 9]
+      },
+      "wet": {
+        "name": "Rainy season (tsuyu)",
+        "m": [6, 7]
+      },
+      "warn": [
+        "Safety tips app (Japan Tourism Agency)",
+        "https://www.jnto.go.jp/safety-tips/eng/app.html"
+      ],
+      "heat": [
+        "Heat Stroke Alerts (Ministry of the Environment)",
+        "https://www.wbgt.env.go.jp/en/"
+      ],
+      "hot": "A Heat Stroke Alert the evening before means stay in at midday. Konbini sell cold drinks, salt sweets and cooling towels; libraries and shops marked Cooling Shelter let anyone sit in the cool.",
+      "trains": "Trains, the Shinkansen too, stop for a typhoon, often announced the day before. Fares for stopped trains are refunded at the ticket office."
+    },
+    "Taiwan": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9, 10],
+        "peak": [8, 9]
+      },
+      "wet": {
+        "name": "Plum rain",
+        "m": [5, 6]
+      },
+      "warn": ["Central Weather Administration", "https://www.cwa.gov.tw/eng/"],
+      "trains": "A typhoon day off is announced the night before: offices shut, trains and ferries may stop."
+    },
+    "Philippines": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10]
+      },
+      "warn": ["PAGASA", "https://www.pagasa.dost.gov.ph/"],
+      "trains": "Ferries and small planes stop first when a storm signal is up. Leave a spare day before your flight home."
+    },
+    "Hong Kong SAR": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [6, 7, 8, 9, 10],
+        "peak": [7, 8, 9]
+      },
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9]
+      },
+      "warn": ["Hong Kong Observatory", "https://www.hko.gov.hk/en/"],
+      "trains": "At Signal 8 shops shut and buses and ferries stop; the MTR keeps running underground."
+    },
+    "Macau (China)": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [6, 7, 8, 9, 10],
+        "peak": [7, 8, 9]
+      },
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9]
+      },
+      "warn": ["Macao Meteorological Bureau", "https://www.smg.gov.mo/en"],
+      "trains": "At Signal 8 buses and ferries to Hong Kong stop."
+    },
+    "South Korea": {
+      "storm": {
+        "kind": "typhoon",
+        "m": [8, 9],
+        "peak": [8]
+      },
+      "wet": {
+        "name": "Monsoon (jangma)",
+        "m": [7]
+      },
+      "warn": ["Korea Meteorological Administration", "https://www.weather.go.kr/w/eng/index.do"],
+      "trains": "Flights and ferries to Jeju stop first in a typhoon; KTX trains mostly run."
+    },
+    "Vietnam": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "Thailand": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10]
+      },
+      "warn": ["Thai Meteorological Department", "https://www.tmd.go.th/en/"]
+    },
+    "Cambodia": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10]
+      }
+    },
+    "Laos": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10]
+      }
+    },
+    "Indonesia": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "India": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [7, 8, 9]
+      },
+      "warn": ["India Meteorological Department", "https://mausam.imd.gov.in/"]
+    },
+    "Nepal": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "Bhutan": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "Maldives": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "Mauritius": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3],
+        "peak": [1, 2]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3, 4]
+      }
+    },
+    "Madagascar": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Rainy season",
+        "m": [11, 12, 1, 2, 3]
+      }
+    },
+    "Fiji": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      },
+      "warn": ["Fiji Meteorological Service", "https://www.met.gov.fj/"]
+    },
+    "Vanuatu": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "Samoa": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "Cook Islands": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "French Polynesia": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "Bahamas": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "Cuba": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"],
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10]
+      }
+    },
+    "Dominican Republic": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "Puerto Rico": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "Jamaica": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "Belize": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"],
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9, 10, 11]
+      }
+    },
+    "Honduras": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"],
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12, 1]
+      }
+    },
+    "Nicaragua": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "Mexico": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "Costa Rica": {
+      "wet": {
+        "name": "Green season",
+        "m": [5, 6, 7, 8, 9, 10, 11]
+      }
+    },
+    "Guatemala": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "Panama": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    },
+    "Bolivia": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "Kenya": {
+      "wet": {
+        "name": "Long rains",
+        "m": [4, 5]
+      }
+    },
+    "Tanzania": {
+      "wet": {
+        "name": "Long rains",
+        "m": [3, 4, 5]
+      }
+    },
+    "Uganda": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [3, 4, 5]
+      }
+    },
+    "Rwanda": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [3, 4, 5]
+      }
+    },
+    "Senegal": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [7, 8, 9, 10]
+      }
+    },
+    "Ghana": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6]
+      }
+    },
+    "Botswana": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "Zimbabwe": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    }
+  },
+  "cities": {
+    "sapporo": {
+      "wet": null,
+      "storm": {
+        "kind": "typhoon",
+        "m": [8, 9],
+        "peak": []
+      }
+    },
+    "okinawa": {
+      "wet": {
+        "name": "Rainy season (tsuyu)",
+        "m": [5, 6]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [6, 7, 8, 9, 10],
+        "peak": [8, 9]
+      }
+    },
+    "shanghai": {
+      "wet": {
+        "name": "Plum rain",
+        "m": [6, 7]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      }
+    },
+    "suzhou": {
+      "wet": {
+        "name": "Plum rain",
+        "m": [6, 7]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      }
+    },
+    "hangzhou": {
+      "wet": {
+        "name": "Plum rain",
+        "m": [6, 7]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      }
+    },
+    "guangzhou": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8, 9]
+      }
+    },
+    "shenzhen": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8, 9]
+      }
+    },
+    "guilin": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [4, 5, 6, 7]
+      }
+    },
+    "hanoi": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      }
+    },
+    "halong-bay": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "trains": "Bay cruises are cancelled when a storm comes; ask about a free change of date."
+    },
+    "ninh-binh": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [7, 8, 9],
+        "peak": [8]
+      }
+    },
+    "sapa": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "hue": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [9, 10, 11, 12]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [9, 10, 11],
+        "peak": [10]
+      }
+    },
+    "hoi-an": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [9, 10, 11, 12]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [9, 10, 11],
+        "peak": [10]
+      }
+    },
+    "da-nang": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [9, 10, 11, 12]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [9, 10, 11],
+        "peak": [10]
+      }
+    },
+    "nha-trang": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12]
+      },
+      "storm": {
+        "kind": "typhoon",
+        "m": [10, 11],
+        "peak": []
+      }
+    },
+    "koh-samui": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12]
+      }
+    },
+    "koh-phangan": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12]
+      }
+    },
+    "koh-tao": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12]
+      }
+    },
+    "phuket": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "krabi": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "koh-lanta": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "koh-phi-phi": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [5, 6, 7, 8, 9, 10]
+      }
+    },
+    "penang": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [9, 10]
+      }
+    },
+    "langkawi": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [9, 10]
+      }
+    },
+    "kota-kinabalu": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [11, 12, 1]
+      }
+    },
+    "colombo": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [5, 6, 7, 8, 9]
+      }
+    },
+    "galle": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [5, 6, 7, 8, 9]
+      }
+    },
+    "kandy": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [10, 11, 12]
+      }
+    },
+    "ella": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [10, 11, 12]
+      }
+    },
+    "mumbai": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "goa": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "kochi": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "munnar": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "darjeeling": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      }
+    },
+    "chennai": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [10, 11, 12]
+      },
+      "storm": {
+        "kind": "cyclone",
+        "m": [10, 11, 12],
+        "peak": [11]
+      }
+    },
+    "kolkata": {
+      "wet": {
+        "name": "Monsoon",
+        "m": [6, 7, 8, 9]
+      },
+      "storm": {
+        "kind": "cyclone",
+        "m": [10, 11],
+        "peak": []
+      }
+    },
+    "leh": {
+      "wet": null
+    },
+    "cairns": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      },
+      "warn": ["Bureau of Meteorology", "https://www.bom.gov.au/cyclone/"]
+    },
+    "darwin": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      },
+      "warn": ["Bureau of Meteorology", "https://www.bom.gov.au/cyclone/"]
+    },
+    "broome": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      },
+      "warn": ["Bureau of Meteorology", "https://www.bom.gov.au/cyclone/"]
+    },
+    "airlie-beach": {
+      "storm": {
+        "kind": "cyclone",
+        "m": [12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
+      },
+      "wet": {
+        "name": "Wet season",
+        "m": [12, 1, 2, 3]
+      },
+      "warn": ["Bureau of Meteorology", "https://www.bom.gov.au/cyclone/"]
+    },
+    "cancun": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "tulum": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "playa-del-carmen": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "holbox": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "bacalar": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "merida": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "los-cabos": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"],
+      "wet": {
+        "name": "Rainy season",
+        "m": [8, 9, 10]
+      }
+    },
+    "puerto-vallarta": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "miami": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "key-west": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "orlando": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "everglades": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "charleston": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "savannah": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "new-orleans": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": [8, 9, 10]
+      },
+      "warn": ["US National Hurricane Center", "https://www.nhc.noaa.gov/"]
+    },
+    "honolulu": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": []
+      },
+      "warn": ["Central Pacific Hurricane Center", "https://www.nhc.noaa.gov/?cpac"]
+    },
+    "maui": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": []
+      },
+      "warn": ["Central Pacific Hurricane Center", "https://www.nhc.noaa.gov/?cpac"]
+    },
+    "hilo": {
+      "storm": {
+        "kind": "hurricane",
+        "m": [6, 7, 8, 9, 10, 11],
+        "peak": []
+      },
+      "warn": ["Central Pacific Hurricane Center", "https://www.nhc.noaa.gov/?cpac"]
+    },
+    "roatan": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [10, 11, 12, 1]
+      }
+    },
+    "bocas-del-toro": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [11, 12, 1]
+      }
+    },
+    "cusco": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "puno": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "huaraz": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "arequipa": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [1, 2, 3]
+      }
+    },
+    "rio-de-janeiro": {
+      "wet": {
+        "name": "Summer storms",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "sao-paulo": {
+      "wet": {
+        "name": "Summer storms",
+        "m": [12, 1, 2, 3]
+      }
+    },
+    "salvador": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [4, 5, 6, 7]
+      }
+    },
+    "manaus": {
+      "wet": {
+        "name": "Rainy season",
+        "m": [1, 2, 3, 4, 5]
+      }
+    },
+    "serengeti": {
+      "wet": {
+        "name": "Long rains",
+        "m": [3, 4, 5]
+      }
+    },
+    "page": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "moab": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "springdale": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "sedona": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "flagstaff": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "monument-valley": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "bryce": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "death-valley": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    },
+    "santa-fe": {
+      "storm": {
+        "kind": "flash",
+        "m": [7, 8, 9],
+        "peak": [8]
+      },
+      "warn": ["National Weather Service", "https://www.weather.gov/"]
+    }
+  }
+}

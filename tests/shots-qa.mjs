@@ -55,6 +55,13 @@ const TRIP = {
     },
   },
 };
+// Japan in late August, Okinawa at the end: heat, typhoon peak.
+const JPAUG = {
+  trip: ['tokyo', 'kyoto', 'okinawa'],
+  days: { tokyo: 3, kyoto: 3, okinawa: 3 },
+  startDate: '2027-08-20',
+  saved: ['tokyo-sensoji', 'tokyo-meiji', 'kyoto-fushimi', 'kyoto-kiyomizu'],
+};
 // Saved, grown big (#294): two trip cities, three others, a shopping spot.
 const SAVEDMANY = {
   trip: ['tokyo', 'kyoto'],
@@ -322,6 +329,32 @@ const scenes = {
   tfnodate: plain('#/trip', { state: { ...ITALY, startDate: '' } }),
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
+  // Hot or stormy days (src/wx.js): the city's year, its sheet, the trip row, Today's chip.
+  wxcity: plain('#/city/tokyo?tab=arrival', {
+    js: 'document.querySelector("#qg-wx")?.scrollIntoView()',
+  }),
+  wxcitysheet: plain('#/city/tokyo?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxcancun: plain('#/city/cancun?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxmoab: plain('#/city/moab?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxcalm: plain('#/city/paris?tab=arrival', {
+    js: 'document.querySelector("#qg-wx")?.scrollIntoView()',
+  }),
+  wxready: plain('#/trip', {
+    state: JPAUG,
+    clock: '2027-07-25T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-weather"] summary'],
+  }),
+  wxsheet: plain('#/trip', {
+    state: JPAUG,
+    clock: '2027-07-25T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-weather"] summary', '[data-action="wx-open"]'],
+  }),
+  wxtoday: plain('#/trip', { state: JPAUG, clock: '2027-08-21T10:00:00' }),
+  wxtodaysheet: plain('#/trip', {
+    state: JPAUG,
+    clock: '2027-08-21T10:00:00',
+    click: '.rd-today .wx-today',
+  }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
   // Travel days (src/moveday.js): the train time set, a flight move, seats in Ready to go, the plan.
   tvtime: plain('#/trip', {

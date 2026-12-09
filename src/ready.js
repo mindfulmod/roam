@@ -26,6 +26,7 @@ const RD_DUE = {
   body: 4,
   airport: 3,
   pack: 3,
+  weather: 14,
   forms: 3,
   offline: 2,
 };
@@ -188,6 +189,9 @@ function rdItems() {
     pkShort(),
     `${S.startDate && pkCount().l.dated ? `<ul class="pk-tiles mini">${pkList().stops.map(pkTile).join('')}</ul>` : ''}<button class="btn light small" data-action="pk-open">${icon('bag')} Open the list</button>`,
   );
+  // Heat, a rainy season or a storm season on the trip's dates (src/wx.js).
+  const wx = wxReadyRow();
+  if (wx) rows.push(wx);
   add(
     'offline',
     'download',
@@ -312,7 +316,7 @@ function rdTodayHtml(dates) {
   return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
-  )}${geTodayHtml()}${d.to ? '' : crTodayHtml(d.items, dates.today)}${jlTodayHtml(i)}${mvTodayHtml(here)}${sfTodayHtml(here)}${d.to ? '' : pkTodayHtml(here, dates.today)}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}${last ? lvTodayHtml(here, dates) : ''}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
+  )}${geTodayHtml()}${d.to ? '' : crTodayHtml(d.items, dates.today)}${jlTodayHtml(i)}${mvTodayHtml(here)}${sfTodayHtml(here)}${d.to ? '' : pkTodayHtml(here, dates.today)}${d.to ? '' : wxTodayHtml(here, dates.today)}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}${last ? lvTodayHtml(here, dates) : ''}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
 }
 
 // The card for the plan's dates, or nothing once the trip is over.

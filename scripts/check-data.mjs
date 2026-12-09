@@ -569,6 +569,41 @@ for (const id of meta.cityOrder) {
       err(`climate ${id}: rh is a percentage`);
   }
 }
+// Storm and rainy seasons (data/wx.json, src/wx.js): months 1-12, known storm kinds, real
+// countries and cities, https links.
+{
+  const wx = await readJson('data/wx.json'),
+    gc = await readJson('data/guide.json'),
+    KINDS = ['typhoon', 'hurricane', 'cyclone', 'flash'],
+    months = (m) =>
+      Array.isArray(m) && m.length > 0 && m.every((v) => Number.isInteger(v) && v >= 1 && v <= 12);
+  const one = (where, x) => {
+    for (const [k, v] of Object.entries(x)) {
+      if (v === null) continue;
+      if (k === 'storm') {
+        if (!KINDS.includes(v.kind)) err(`wx ${where}: storm kind "${v.kind}"`);
+        if (!months(v.m)) err(`wx ${where}: storm months`);
+        if (!Array.isArray(v.peak) || v.peak.some((m) => !v.m.includes(m)))
+          err(`wx ${where}: peak months must sit inside the season`);
+      } else if (k === 'wet') {
+        if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
+      } else if (k === 'warn' || k === 'heat') {
+        if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
+          err(`wx ${where}: ${k} needs [title, https url]`);
+      } else if (k === 'trains' || k === 'hot') {
+        if (typeof v !== 'string' || v.length > 260) err(`wx ${where}: ${k} is one short line`);
+      } else err(`wx ${where}: unknown key ${k}`);
+    }
+  };
+  for (const [n, x] of Object.entries(wx.countries)) {
+    if (!gc.countries[n]) err(`wx: "${n}" is no country of ours`);
+    one(n, x);
+  }
+  for (const [id, x] of Object.entries(wx.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`wx: "${id}" is no city of ours`);
+    one(id, x);
+  }
+}
 // Time zones (data/tz.json, scripts/city-tz.mjs, src/jetlag.js): every city and home city has
 // one the browser knows.
 {

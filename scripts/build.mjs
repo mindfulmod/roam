@@ -119,6 +119,14 @@ const dayFees = (await readJson('data/day-costs.json')).fees;
 for (const c of cities) if (dayFees[c.id]?.short) c.dayFee = dayFees[c.id].short;
 const climate = (await readJson('data/climate.json')).cities;
 for (const c of cities) if (climate[c.id]) c.climate = climate[c.id];
+// Storm and rainy seasons by month (data/wx.json, src/wx.js): the country's, with the city's own
+// over them (null takes one away). Heat comes from the climate above.
+const wx = await readJson('data/wx.json');
+for (const c of cities) {
+  const w = { ...(wx.countries[c.country] || {}), ...(wx.cities[c.id] || {}) };
+  for (const k of Object.keys(w)) if (w[k] == null) delete w[k];
+  if (Object.keys(w).length) c.wx = w;
+}
 // Each city's time zone (data/tz.json, scripts/city-tz.mjs) for the body clock helper
 // (src/jetlag.js); home cities get theirs in costs below.
 const zones = await readJson('data/tz.json');
@@ -231,6 +239,7 @@ const CITY_DETAIL = [
   'moveDrop',
   'stayAreas',
   'climate',
+  'wx',
   'tz',
   // Kept for the data tools only: the app never reads these.
   'wiki',
@@ -462,6 +471,7 @@ const CSS_FILES = [
   ['src/wherestay.css', true],
   ['src/nownear.css', true],
   ['src/pack.css', true],
+  ['src/wx.css', true],
   ['src/jetlag.css', true],
   ['src/crowd.css', true],
   ['src/leave.css', true],

@@ -1,0 +1,328 @@
+/* Hot or stormy days (src/wx.js): the year as twelve small tickets, the trip's months punched;
+   heat warm, a storm season filled, a rainy season dashed. Same paper family as Getting around. */
+.wxcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.wx-strip {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+.wx-cell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 5px 0 4px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background: color-mix(in srgb, var(--muted) 8%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.wx-cell small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.wx-cell b {
+  font-size: 13px;
+  font-weight: 650;
+}
+.wx-cell b i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.wx-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+.wx-mark .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.wx-cell.heat {
+  background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
+}
+.wx-cell.heat.h2 {
+  background: color-mix(in srgb, var(--teal-fill) 28%, transparent);
+}
+.wx-cell.heat b {
+  color: var(--teal);
+}
+.wx-cell.storm.peak.heat b {
+  color: color-mix(in srgb, var(--teal-fill) 60%, var(--paper));
+}
+.wx-cell.wet {
+  border: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+  background: none;
+}
+.wx-cell.storm,
+.wx-cell.storm.heat {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.wx-cell.storm.peak {
+  background: var(--ink);
+  color: var(--paper);
+}
+.wx-cell.storm.peak small,
+.wx-cell.storm.peak b i {
+  color: color-mix(in srgb, var(--paper) 75%, transparent);
+}
+.wx-cell.storm.peak .wx-mark .icon {
+  color: var(--paper);
+  --icon-acc: var(--teal-fill);
+}
+/* The trip's own months: punched like a used ticket. */
+.wx-cell.on {
+  border: 2px solid var(--teal-fill);
+  box-shadow: 0 0 0 1px var(--paper) inset;
+}
+.wx-cell.on small {
+  color: var(--teal);
+}
+.wx-cell.storm.peak.on small {
+  color: var(--paper);
+}
+@media (max-width: 420px) {
+  .wx-strip:not(.only) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+.wx-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wx-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wx-k .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.wxcard .fd-actions {
+  margin-top: 10px;
+}
+
+/* The sheet. */
+.wx-sheet {
+  padding: 4px 16px 26px;
+}
+.wx-sheet h2 {
+  margin: 12px 0 12px;
+  padding-right: 48px;
+}
+.wx-city.mini > b small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.wx-city {
+  margin: 10px 0 0;
+}
+.wx-city h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.wx-city.mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.wx-city.mini > b {
+  flex: 1;
+  min-width: 0;
+}
+.wx-strip.only,
+.wx-strip.only {
+  display: flex;
+  margin: 0;
+}
+.wx-strip.only .wx-cell {
+  width: 46px;
+}
+.wx-city.mini b {
+  font-size: 15px;
+}
+.wx-sheet .wx-key {
+  margin-bottom: 6px;
+}
+.wx-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.wx-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.wx-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+}
+.wx-ico .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.wx-steps b {
+  display: block;
+  font-size: 15px;
+}
+.wx-steps small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wx-fold .help-body {
+  padding-left: 0;
+}
+.wx-local,
+.wx-link,
+.wx-calm {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.wx-local {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
+  box-shadow: inset 3px 0 0 var(--teal-fill);
+}
+.wx-local .icon,
+.wx-link .icon,
+.wx-calm .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+.wx-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wx-sub .icon {
+  width: 16px;
+  height: 16px;
+}
+.wx-cool {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.wx-cool button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wx-pic {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+}
+.wx-pic img,
+.wx-pic .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wx-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wx-cool small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.wx-cool small .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Today: one chip on a hot or stormy-season day. */
+.wx-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.wx-today > span {
+  flex: 1;
+  min-width: 0;
+}
+.wx-today .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.wx-today > .icon:last-child {
+  color: var(--muted);
+}
