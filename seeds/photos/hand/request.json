@@ -1,36 +1,33 @@
 {
   "openverse": true,
-  "checkRemote": true,
   "picks": {
-    "havana-hav-music": {
-      "file": "ov:80273fd6-70e6-41d7-a7e6-7efaab0cf8ee",
+    "mancora-man-mud": {
+      "file": "Valle del río Tumbes (9106226962).jpg",
       "context": true,
-      "caption": "A salsa night in Cuba",
-      "note": "Representative photo of salsa with a live band in Cuba; not Casa de la Música itself."
-    },
-    "punta-cana-punta-cana-ojos": {
-      "file": "Dominican Republic Hoyo Azul.jpg",
-      "context": true,
-      "caption": "Hoyo Azul, a lagoon near Punta Cana",
-      "note": "A similar freshwater lagoon near Punta Cana; not Indigenous Eyes itself."
-    },
-    "zakopane-zak-termy": {
-      "file": "Chochołów.jpg",
-      "context": true,
-      "caption": "Chochołów, the village by the baths",
-      "note": "The wooden village of Chochołów, home of the baths; not the pools themselves."
+      "caption": "Dry forest in Peru's far north",
+      "note": "The dry forest of the far north, like the hills around the mud pools; not the pools themselves."
     }
   },
   "candidates": [
-    "mancora-man-mud"
+    "lhasa-lhasa-potala",
+    "hue-hue-citadel",
+    "nha-trang-nha-mud"
   ],
   "queries": {
-    "mancora-man-mud": [
-      "Cerros de Amotape",
-      "bosque seco Piura",
-      "Quebrada Fernández Máncora",
-      "Parque Nacional Cerros de Amotape",
-      "dry forest Tumbes"
+    "lhasa-lhasa-potala": [
+      "Potala Palace",
+      "Potala Palace Lhasa"
+    ],
+    "hue-hue-citadel": [
+      "Imperial City Hue",
+      "Hue Citadel Ngo Mon",
+      "Đại Nội Huế"
+    ],
+    "nha-trang-nha-mud": [
+      "Thap Ba Nha Trang",
+      "Tháp Bà hot spring",
+      "I-Resort Nha Trang mud",
+      "Nha Trang mud bath tubs"
     ]
   }
 }
