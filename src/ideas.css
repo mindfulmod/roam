@@ -272,14 +272,22 @@
   }
 }
 
-/* "Surprise me" on a path: top right, beside the feel's name. */
+/* "Surprise me" on a path: beside the feel's name, or under it when the name is long. */
 .fp-head {
-  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+.fp-head h1 {
+  min-width: 0;
 }
 .fp-surprise {
-  position: absolute;
-  top: 6px;
-  right: 0;
+  margin: 8px 0 10px;
+}
+.fp-head p {
+  flex-basis: 100%;
 }
 /* The surprise sheet: the feel written on its picture, the city's other feels below. */
 .feelsurprise .sp-main {

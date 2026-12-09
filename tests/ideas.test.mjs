@@ -143,17 +143,17 @@ test('ideas: Surprise me picks a city for the feel, and Another picks a differen
   assert.equal(await page.locator('.modal .sp-row figure').count(), 2);
   await page.locator('.modal [data-action="feel-surprise"]').click();
   await page.waitForFunction((n) => document.querySelector('.modal h2')?.innerText !== n, first);
-  // A feel's own picture is credited on the city's Sources tab.
-  const pic = await page.evaluate(() => Object.keys(PHOTO).find((k) => k.includes('~')));
-  if (pic) {
-    const [cid] = pic.split('~');
-    await go(page, `#/city/${cid}/sources`);
-    await page.waitForSelector('#photo-credits-list');
-    assert.match(
-      await page.locator('#photo-credits-list').innerHTML(),
-      new RegExp(pic.split('~')[1] === 'snow' ? 'Snow' : '.'),
-    );
-  }
+  // A feel's own picture (sapporo~snow) shows on the path and is credited on the city's Sources.
+  await page.keyboard.press('Escape');
+  await go(page, '#/feel/snow?m=1');
+  await page.waitForSelector('.feelpage .feelcard');
+  assert.equal(await page.evaluate(() => feelPic(C.sapporo, 'snow')), 'sapporo~snow');
+  await go(page, '#/city/sapporo?tab=sources');
+  await page.waitForSelector('#photo-credits-list', { state: 'attached' });
+  assert.match(
+    await page.locator('#photo-credits-list').textContent(),
+    /Snow.*Sapporo Snow Festival/,
+  );
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
