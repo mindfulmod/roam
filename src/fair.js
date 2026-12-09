@@ -101,5 +101,5 @@ function frTodayHtml(c) {
   if (!f) return '';
   const other = !mnSame(c.currency);
   if (!other && f.taxi === 'meter') return '';
-  return `<button type="button" class="mv-today fr-today" data-action="qg-jump" data-id="${c.id}" data-key="fair" aria-label="Fair prices in ${esc(c.name)}"><span>${icon('taxi')}${esc(FR_TAXI[f.taxi][0])}</span>${other ? `<span>${icon('card')}Pay in ${esc(mnCurName(c.currency))}</span>` : ''}${icon('arrow')}</button>`;
+  return `<button type="button" class="fr-today" data-action="qg-jump" data-id="${c.id}" data-key="fair" aria-label="Fair prices in ${esc(c.name)}"><span>${icon('taxi')}${esc(FR_TAXI[f.taxi][0])}</span>${other ? `<span>${icon('card')}Pay in ${esc(mnCurName(c.currency))}</span>` : ''}${icon('arrow')}</button>`;
 }
