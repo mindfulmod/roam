@@ -68,7 +68,7 @@ const BAD =
   /(map|logo|flag|icon|diagram|coat[_ ]of[_ ]arms|locator|symbol|emblem|signature|chart|graph|banknote|poster|menu|\.svg$|\.gif$|\.tif)/i;
 const info = new Map();
 async function imageInfo(files) {
-  const todo = [...new Set(files.filter((f) => f && !info.has(f)))];
+  const todo = [...new Set(files.filter((f) => f && !info.has(f) && !f.startsWith('ov:')))];
   for (let i = 0; i < todo.length; i += 40) {
     const batch = todo.slice(i, i + 40);
     const j = await api({
@@ -133,6 +133,55 @@ async function near(p, radius) {
   return (j?.query?.geosearch || []).map((g) => g.title.replace(/^File:/, ''));
 }
 
+// Openverse (CC search over Flickr and others): a second source for places Commons lacks.
+// Ids look like "ov:<uuid>"; only licences that allow reuse and changes are kept, and picks are
+// always saved as local copies.
+const OV = 'https://api.openverse.org/v1/images/';
+const OV_LIC = { by: 'CC BY', 'by-sa': 'CC BY-SA', cc0: 'CC0', pdm: 'Public domain' };
+const ovRow = (x) =>
+  OV_LIC[x.license]
+    ? {
+        file: 'ov:' + x.id,
+        width: x.width || 1024,
+        height: x.height || 768,
+        mime: 'image/jpeg',
+        thumb: x.url,
+        sheet: OV + x.id + '/thumb/',
+        url: x.foreign_landing_url || x.url,
+        author: strip(x.creator) || (x.source || 'Openverse') + ' contributor',
+        license: `${OV_LIC[x.license]}${x.license_version && !/^(cc0|pdm)$/.test(x.license) ? ' ' + x.license_version : ''}`,
+        licenseUrl: x.license_url || x.foreign_landing_url,
+        desc: strip(x.title),
+        provider: x.provider === 'flickr' ? 'Flickr' : strip(x.source || x.provider || 'Openverse'),
+      }
+    : null;
+async function ovSearch(q, n = 10) {
+  const res = await get(
+    OV +
+      '?' +
+      new URLSearchParams({
+        q,
+        license_type: 'commercial,modification',
+        page_size: String(n),
+        mature: 'false',
+      }),
+  ).catch(() => null);
+  const j = await res?.json().catch(() => null);
+  const out = [];
+  for (const x of j?.results || []) {
+    if (/wikimedia/i.test(x.source || x.provider || '')) continue;
+    const r = ovRow(x);
+    if (r) (info.set(r.file, r), out.push(r.file));
+  }
+  return out;
+}
+async function ovInfo(file) {
+  if (info.get(file)) return;
+  const res = await get(OV + file.slice(3) + '/').catch(() => null);
+  const x = await res?.json().catch(() => null);
+  info.set(file, x ? ovRow(x) : null);
+}
+
 const meta = await readJson('data/meta.json');
 const photos = await readJson('data/photos.json');
 const filled = await readJson('seeds/photos/filled.json', {});
@@ -163,23 +212,26 @@ for (const [id, pk] of Object.entries(picks)) {
     log.push(`${id}: unknown place`);
     continue;
   }
-  await imageInfo([pk.file]);
+  if (pk.file.startsWith('ov:')) {
+    await ovInfo(pk.file);
+    pk.local = true;
+  } else await imageInfo([pk.file]);
   const r = info.get(pk.file);
   if (!r?.thumb || !FREE.test(r.license)) {
     log.push(`${id}: ${pk.file} not usable (${r ? r.license : 'missing'})`);
     continue;
   }
   const entry = {
-    id: 'commons:' + r.file,
-    title: r.file.replaceAll(' ', '_'),
-    commonsTitle: r.file,
+    ...(r.provider
+      ? { id: r.file, title: r.desc || p.name }
+      : { id: 'commons:' + r.file, title: r.file.replaceAll(' ', '_'), commonsTitle: r.file }),
     alt:
       pk.alt || (pk.context ? `${pk.caption || p.name} (representative)` : `${p.name}, ${p.city}`),
     url: r.url,
     author: r.author,
     license: r.license,
     licenseUrl: r.licenseUrl,
-    provider: 'Wikimedia Commons',
+    provider: r.provider || 'Wikimedia Commons',
     context: !!pk.context,
     ...(pk.note ? { contextNote: pk.note } : {}),
     caption: pk.caption || (p.cover ? r.desc || p.name : p.name),
@@ -253,7 +305,12 @@ for (const id of want) {
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);
-  cands[id] = found.filter((f) => usable(info.get(f))).slice(0, 10);
+  const commons = found.filter((f) => usable(info.get(f))).slice(0, request.openverse ? 5 : 10);
+  const ov = [];
+  if (request.openverse)
+    for (const q of [...(request.ovQueries?.[id] || []), ...(extra[id] || []), `${p.name} ${p.city}`])
+      for (const f of await ovSearch(q, 8)) if (!ov.includes(f) && usable(info.get(f))) ov.push(f);
+  cands[id] = [...commons, ...ov].slice(0, 10);
 }
 if (want.length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
@@ -297,7 +354,7 @@ if (want.length) {
       for (const [ci, f] of cands[id].entries()) {
         try {
           const r = info.get(f);
-          const res = await get(r.thumb.replace(/\/\d+px-/, '/330px-'));
+          const res = await get(r.sheet || r.thumb.replace(/\/\d+px-/, '/330px-'));
           const img = await sharp(Buffer.from(await res.arrayBuffer()))
             .resize(W, H, { fit: 'contain', background: '#eee' })
             .toBuffer();
