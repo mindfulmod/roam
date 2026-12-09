@@ -1,79 +1,36 @@
 {
   "openverse": true,
+  "checkRemote": true,
   "picks": {
-    "alula-harrat-viewpoint": {
-      "file": "ov:e9aabf89-41bf-41a1-b581-20ccc29eeef5"
-    },
-    "everglades-evg-robert": {
-      "file": "ov:e376a2b3-4b1e-4cfb-bf99-b8a18c33d927",
-      "caption": "A shake at Robert Is Here"
-    },
-    "labuan-bajo-lab-cunca": {
-      "file": "ov:ec956676-dfb3-4cf0-8682-75eabc07d189",
-      "caption": "The forest walk to Cunca Wulang"
-    },
-    "asuncion-asu-loma": {
-      "file": "Estacioneros del barrio San Jerónimo de Asunción.jpg",
-      "caption": "Easter singers in Loma San Jerónimo"
-    },
-    "nha-trang-nha-mud": {
-      "file": "ov:d92a124e-d80c-4f34-b98c-1b2d0a929bef",
+    "havana-hav-music": {
+      "file": "ov:80273fd6-70e6-41d7-a7e6-7efaab0cf8ee",
       "context": true,
-      "caption": "A mud bath in Vietnam",
-      "note": "Representative photo of a Vietnamese mud bath; not verified as Thap Ba."
+      "caption": "A salsa night in Cuba",
+      "note": "Representative photo of salsa with a live band in Cuba; not Casa de la Música itself."
     },
-    "geneva-gva-chocolate": {
-      "file": "Chocolate Shop.jpg",
+    "punta-cana-punta-cana-ojos": {
+      "file": "Dominican Republic Hoyo Azul.jpg",
       "context": true,
-      "caption": "A chocolate counter",
-      "note": "Representative photo (chocolate shop), not from Du Rhône."
+      "caption": "Hoyo Azul, a lagoon near Punta Cana",
+      "note": "A similar freshwater lagoon near Punta Cana; not Indigenous Eyes itself."
     },
-    "jeddah-hayy-jameel": {
-      "file": "Performing Art Centre Jeddah Saudi Arabia 003.jpg",
+    "zakopane-zak-termy": {
+      "file": "Chochołów.jpg",
       "context": true,
-      "caption": "An arts venue in Jeddah",
-      "note": "Another Jeddah arts venue; not Hayy Jameel itself."
-    },
-    "san-andres-sad-crab": {
-      "file": "San Andres y Providencia.JPG",
-      "context": true,
-      "caption": "A pier over the water on San Andrés",
-      "note": "Taken on the islands; not La Regatta itself."
+      "caption": "Chochołów, the village by the baths",
+      "note": "The wooden village of Chochołów, home of the baths; not the pools themselves."
     }
   },
   "candidates": [
-    "havana-hav-music",
-    "punta-cana-punta-cana-ojos",
-    "zakopane-zak-termy",
     "mancora-man-mud"
   ],
   "queries": {
-    "havana-hav-music": [
-      "Casa de la Música Havana",
-      "Casa de la Musica Centro Habana",
-      "Havana nightclub salsa",
-      "Miramar Havana Avenida Quinta"
-    ],
-    "punta-cana-punta-cana-ojos": [
-      "Ojos Indigenas Reserve",
-      "Indigenous Eyes Reserve",
-      "Puntacana lagoon",
-      "Dominican Republic freshwater lagoon",
-      "Hoyo Azul"
-    ],
-    "zakopane-zak-termy": [
-      "Chochołów",
-      "Termy Podhale",
-      "Polish thermal baths",
-      "Termy Bukovina",
-      "Szaflary termy",
-      "Termy Zakopiańskie"
-    ],
     "mancora-man-mud": [
-      "Fuente de la Juventud Máncora",
-      "Poza de barro",
-      "barro medicinal Piura",
-      "Mancora pozas"
+      "Cerros de Amotape",
+      "bosque seco Piura",
+      "Quebrada Fernández Máncora",
+      "Parque Nacional Cerros de Amotape",
+      "dry forest Tumbes"
     ]
   }
 }
