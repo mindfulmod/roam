@@ -1,0 +1,194 @@
+// Ideas by feel: picture-led paths through every city that shares a feel tag (data/moods.json,
+// "Temples", "Street food", "Viewpoints"...), ordered for the month you are going, and "More like
+// this" on each city page. Pictures come from the city's own place for that tag (c.fp, picked in
+// scripts/build.mjs), so a path reads as photos of the thing itself rather than skylines.
+const IDEA_STEP = 12;
+let feelIndex = null,
+  ideaShown = IDEA_STEP;
+const feelTileCache = {};
+
+// Cities by tag, each list in data order.
+function feelCities(tag) {
+  if (!feelIndex) {
+    feelIndex = {};
+    for (const c of CITIES) for (const t of c.feel || []) (feelIndex[t] ??= []).push(c);
+  }
+  return feelIndex[tag] || [];
+}
+const feelLabel = (tag) => DATA.feel?.[tag]?.label || tag;
+// The city's own place picture for a tag, or its cover when no place fits.
+function feelPic(c, tag) {
+  const k = c.fp?.[(c.feel || []).indexOf(tag)];
+  return k >= 0 && c.items[k] ? c.items[k].id : c.id;
+}
+// Good that month: the tag's own season where it has one (northern lights, snow), else the city's
+// best months.
+function feelGood(c, tag, m) {
+  const s = DATA.feel?.[tag]?.months;
+  return s ? s.includes(m) : bestIn(c, m);
+}
+// The month ideas are for: the one you picked, else next month (people plan ahead).
+function ideaMonth() {
+  return budgetMonth() || ((new Date().getMonth() + 1) % 12) + 1;
+}
+// A path in order: good that month first, then cities where the tag is strongest, then most loved.
+function feelPath(tag, m) {
+  const rank = (c) => cityRanking(c, 'tourism')?.rank ?? 1e4;
+  return [...feelCities(tag)].sort(
+    (a, b) =>
+      feelGood(b, tag, m) - feelGood(a, tag, m) ||
+      a.feel.indexOf(tag) - b.feel.indexOf(tag) ||
+      rank(a) - rank(b),
+  );
+}
+// The tags worth a path this month: at least four cities, most of them at their best then.
+// Each tile shows a different city, so the row never repeats a picture.
+function feelTiles(m, n = 12) {
+  if (feelTileCache[m + '/' + n]) return feelTileCache[m + '/' + n];
+  const used = new Set();
+  return (feelTileCache[m + '/' + n] = Object.keys(DATA.feel || {})
+    .map((tag) => {
+      const list = feelCities(tag),
+        good = list.filter((c) => feelGood(c, tag, m)).length;
+      return { tag, n: list.length, good, score: good / Math.sqrt(list.length || 1) };
+    })
+    .filter((x) => x.n >= 4 && x.good >= 2)
+    .sort((a, b) => b.score - a.score || b.n - a.n)
+    .slice(0, n)
+    .map((x) => {
+      const path = feelPath(x.tag, m),
+        c =
+          path.find((c) => !used.has(c.id) && feelPic(c, x.tag) !== c.id) ||
+          path.find((c) => !used.has(c.id)) ||
+          path[0];
+      used.add(c.id);
+      return { ...x, pic: feelPic(c, x.tag) };
+    }));
+}
+function feelTile(x, m) {
+  return `<a class="feeltile" href="#/feel/${x.tag}?m=${m}">${photoTag(x.pic, '', true, true)}<span>${esc(feelLabel(x.tag))}</span></a>`;
+}
+// Home: a row of picture tiles, one per feel, for the month.
+function feelSection() {
+  const m = ideaMonth(),
+    tiles = feelTiles(m);
+  if (!tiles.length) return '';
+  return `<section class="feelrow" aria-labelledby="feel-h"><div class="rowhead"><h2 id="feel-h">Ideas for ${MONTHS_LONG[m - 1]}</h2></div><div class="hrow feeltiles">${tiles.map((x) => feelTile(x, m)).join('')}</div></section>`;
+}
+
+// One city on a path: the tag's own picture, the city, and the place it shows.
+function feelCard(c, tag, m) {
+  const pic = feelPic(c, tag),
+    good = feelGood(c, tag, m),
+    // Cities good that month sit under a heading that says so; the rest show when to go, short.
+    s = DATA.feel?.[tag]?.months,
+    best = good ? '' : s ? `Best ${MONTHS[s[0] - 1]} to ${MONTHS[s.at(-1) - 1]}` : bestLabel(c, 0),
+    when = best.replace(/^Best (in )?/, '').replace(' to ', '–');
+  return `<article class="feelcard${good ? ' good' : ''}"><a class="fc-photo" href="#/city/${c.id}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(pic, '', true)}${when ? `<span class="city-rankpill bestmark" title="${best}">${icon('sun')} ${when}</span>` : ''}</a>${cityAdd(c.id, true)}<div class="fc-body"><a class="fc-city" href="#/city/${c.id}">${esc(c.name)}</a><span class="fc-country">${esc(c.country)}</span>${pic !== c.id ? `<button class="fc-place" data-action="place" data-id="${pic}">${icon('pin')}${esc(P[pic]?.name || '')}</button>` : ''}</div></article>`;
+}
+// Tags that often go with this one, for "Close to this".
+function feelNear(tag, n = 6) {
+  const count = {};
+  for (const c of feelCities(tag))
+    for (const t of c.feel) if (t !== tag) count[t] = (count[t] || 0) + 1;
+  return Object.entries(count)
+    .filter(([t]) => feelCities(t).length >= 3)
+    .sort((a, b) => b[1] - a[1] || feelCities(b[0]).length - feelCities(a[0]).length)
+    .slice(0, n)
+    .map(([t]) => t);
+}
+function feelCardsHtml(list, tag, m) {
+  const shown = list.slice(0, ideaShown);
+  return (
+    shown.map((c) => feelCard(c, tag, m)).join('') +
+    (list.length > shown.length
+      ? `<button class="btn light fp-more" data-action="feel-more">Show ${list.length - shown.length} more</button>`
+      : '')
+  );
+}
+// #/feel/<tag>?m=<month>: the path itself, with a month row to see it another time of year.
+function renderFeel(tag, params, keep = false) {
+  headerActive('explore');
+  if (!keep) ideaShown = IDEA_STEP;
+  if (!DATA.feel?.[tag]) return (location.hash = '#/');
+  const m = Number(params?.get('m')) || ideaMonth(),
+    list = feelPath(tag, m),
+    good = list.filter((c) => feelGood(c, tag, m)),
+    later = list.filter((c) => !feelGood(c, tag, m)),
+    near = feelNear(tag),
+    used = new Set();
+  const nearTiles = near.map((t) => {
+    const c = feelPath(t, m).find((x) => !used.has(x.id)) || feelCities(t)[0];
+    used.add(c.id);
+    return feelTile({ tag: t, pic: feelPic(c, t) }, m);
+  });
+  $('#app').innerHTML =
+    `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ''}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
+    (good.length
+      ? `<div class="fp-grid">${feelCardsHtml(good, tag, m)}</div>${later.length ? `<h2 class="fp-later">Better another time</h2><div class="fp-grid fp-grid-later">${feelCardsHtml(later, tag, m)}</div>` : ''}`
+      : `<div class="fp-grid">${feelCardsHtml(list, tag, m)}</div>`) +
+    (nearTiles.length
+      ? `<section class="feelrow fp-near"><div class="rowhead"><h2>Close to this</h2></div><div class="hrow feeltiles">${nearTiles.join('')}</div></section>`
+      : '') +
+    `${footer()}</div>`;
+  const on = $('.fp-months .active');
+  if (on) on.parentElement.scrollLeft = on.offsetLeft - 16;
+}
+
+// City page: its three feels as small picture links into their paths.
+function cityFeels(c) {
+  if (!c.feel?.length) return '';
+  const m = ideaMonth();
+  return `<nav class="cityfeels" aria-label="${esc(c.name)} is known for">${c.feel.map((t) => `<a href="#/feel/${t}?m=${m}">${photoTag(feelPic(c, t), '', true, true)}<span>${esc(feelLabel(t))}</span></a>`).join('')}</nav>`;
+}
+// "More like Kyoto": cities anywhere that share its feels (strongest tags count most), then its
+// moods. At most two from one country, so the row travels.
+function likeCities(c, n = 8) {
+  const mine = c.feel || [],
+    mv = c.mood || [],
+    norm = (v) => Math.hypot(...v) || 1,
+    perCountry = {};
+  return CITIES.filter((x) => x.id !== c.id && x.feel)
+    .map((x) => {
+      const shared = x.feel.filter((t) => mine.includes(t)),
+        tagScore = shared.reduce((s, t) => s + 3 - (mine.indexOf(t) + x.feel.indexOf(t)) / 2, 0),
+        mood =
+          x.mood && mv.length
+            ? mv.reduce((s, v, i) => s + v * x.mood[i], 0) / (norm(mv) * norm(x.mood))
+            : 0;
+      return { x, shared, score: tagScore + 2 * mood };
+    })
+    .filter((o) => o.shared.length)
+    .sort((a, b) => b.score - a.score)
+    .filter((o) => (perCountry[o.x.country] = (perCountry[o.x.country] || 0) + 1) <= 2)
+    .slice(0, n);
+}
+function moreLikeThis(c) {
+  const like = likeCities(c);
+  if (like.length < 3) return '';
+  return `<section class="feelrow likerow" aria-labelledby="like-h"><div class="rowhead"><h2 id="like-h">More like ${esc(c.name)}</h2></div><div class="hrow feeltiles liketiles">${like
+    .map(
+      ({ x, shared }) =>
+        `<a class="feeltile" href="#/city/${x.id}">${photoTag(feelPic(x, shared[0]), '', true, true)}<span>${esc(x.name)}<small>${esc(shared.map(feelLabel).join(' · '))}</small></span></a>`,
+    )
+    .join('')}</div></section>`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action="feel-month"], [data-action="feel-more"]');
+  if (!b) return;
+  const [, tag] = location.hash.split('?')[0].match(/^#\/feel\/([\w-]+)/) || [];
+  if (!tag) return;
+  if (b.dataset.action === 'feel-more') {
+    ideaShown += 24;
+    const y = scrollY;
+    renderFeel(tag, new URLSearchParams(location.hash.split('?')[1] || ''), true);
+    scrollTo({ top: y, behavior: 'instant' });
+    return;
+  }
+  ideaShown = IDEA_STEP;
+  history.replaceState(null, '', `#/feel/${tag}?m=${b.dataset.id}`);
+  const y = scrollY;
+  renderFeel(tag, new URLSearchParams('m=' + b.dataset.id), true);
+  scrollTo({ top: Math.min(y, $('.fp-months')?.offsetTop ?? y), behavior: 'instant' });
+});

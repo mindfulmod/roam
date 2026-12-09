@@ -122,6 +122,7 @@ function route() {
   else if (parts[0] === 'budget') renderBudget();
   else if (parts[0] === 'choose') renderChoose(params);
   else if (parts[0] === 'compare') renderCompare(parts[1] || '');
+  else if (parts[0] === 'feel') renderFeel(parts[1] || '', params);
   else if (parts[0] === 't' && parts[1]) renderShared(parts[1]);
   else if (parts[0] === 'my-trips') return renderMyTrips();
   else if (parts[0] === 'log') renderTripLog(parts[1] || '', params);

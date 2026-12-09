@@ -51,6 +51,7 @@ export const FEATURE_FILES = [
   'src/fly.js',
   'src/saved.js',
   'src/compare.js',
+  'src/ideas.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they go in a second
 // script (late.<hash>.js) that loads with the rest of the data (loadMore in src/app/01-core.js).
