@@ -370,9 +370,14 @@ function range(r, cur) {
 function photoSrc(p, lazy, small) {
   // Narrow cards take about two pixels per screen dot even on sharper phone screens, plenty
   // for a card a third of the screen wide.
-  const sizes = small
-    ? '(max-width: 760px) 40vw, 240px'
-    : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
+  // Place cards ('tile') are two to a row on phones: the 500px copy is sharp there even on 3x
+  // screens, and decodes in a quarter of the time of the 960px one while the list scrolls.
+  const sizes =
+    small === 'tile'
+      ? '(max-width: 600px) 40vw, (max-width: 760px) 100vw, 480px'
+      : small
+        ? '(max-width: 760px) 40vw, 240px'
+        : (lazy ? 'auto, ' : '') + '(max-width: 760px) 100vw, 480px';
   // The app's own photos: cards and tiles may take the 480 px copy (p.s, the deploy makes it);
   // covers and sheets keep the full photo.
   if (!p.cm)

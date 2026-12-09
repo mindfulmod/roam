@@ -10,6 +10,7 @@
 /* A stand-in photo keeps its label; the short form fits a narrow tile. The time chip on the
    photo only shows on tiles. */
 .photo-context .pc-s,
+.place-rankpill .rp-s,
 .pc-time {
   display: none;
 }
@@ -21,6 +22,11 @@
   }
   .pics .placecard {
     border-radius: 14px;
+    /* Tiles off screen skip layout and paint, so a long list scrolls like a short one. The size
+       is close to a real tile (square photo, two lines of name, price), so the scroll bar and a
+       return to the page land where they should. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 250px;
   }
   .pics .placeimage {
     height: auto;
@@ -34,10 +40,15 @@
     font-size: 15px;
     line-height: 1.25;
     display: -webkit-box;
+    overflow-wrap: anywhere;
+  }
+  /* The name is a button, and a button is one solid box to its heading, so the heading cannot
+     clamp it: the button clamps itself (long names ran to four lines). */
+  .pics .placecard .placebody h3 .cardlink {
+    display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    overflow-wrap: anywhere;
   }
   .placegrid.pics .placecard .placebody > p,
   .pics .dietlabels,
@@ -93,6 +104,13 @@
     left: 6px;
     top: 6px;
     padding: 2px 8px 2px 19px;
+  }
+  /* "If you have time" ran under the heart on a 360px phone; the tile says "Spare time". */
+  .pics .place-rankpill .rp-s {
+    display: inline;
+  }
+  .pics .place-rankpill:has(.rp-s) .rp-l {
+    display: none;
   }
   .pics .place-rankpill::before {
     left: 8px;
@@ -154,13 +172,15 @@
     left: 10px;
     top: 10px;
   }
+  /* Previous / next sit in the bottom corners, under the thumb and clear of the close button
+     in the top corner (on a short photo the middle ones touched it). The count and a stand-in
+     label share the bottom middle. */
   .mc-step {
     position: absolute;
-    top: 50%;
+    bottom: 8px;
     z-index: 2;
     width: 44px;
     height: 44px;
-    margin-top: -22px;
     display: grid;
     place-items: center;
     border: 0;
@@ -179,10 +199,23 @@
   .mc-step.next {
     right: 8px;
   }
+  .map-card.pics .mc-photo .photo-context {
+    left: 50%;
+    bottom: 18px;
+    z-index: 2;
+    transform: translateX(calc(-100% - 3px));
+  }
+  .map-card.pics .photo-context .pc-l {
+    display: none;
+  }
+  .map-card.pics .photo-context .pc-s {
+    display: inline;
+  }
   .mc-at {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
     z-index: 2;
     padding: 2px 9px;
     border-radius: 20px;
@@ -191,11 +224,15 @@
     font-size: 13px;
     font-weight: 600;
   }
+  .mc-photo:has(.photo-context) .mc-at {
+    transform: translateX(3px);
+  }
 }
 
 /* ---------- Photo pins: a city's top picks as small round pictures ---------- */
 .map-pin.ph {
   position: relative;
+  margin: 2px;
   width: 40px;
   height: 40px;
   min-width: 40px;

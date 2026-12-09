@@ -202,7 +202,7 @@ function popupHtml(p, isCity) {
 // The phone map card: the same parts as the popup, with the photo on top in its own frame (so a
 // whole photo gets its blurred fill) and the rank tag on it, and one short line of words.
 function mapCardHtml(p, isCity, over) {
-  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
 function mapCardWarm(id) {
   const ph = PHOTO[id];
@@ -276,8 +276,8 @@ function renderMapPins(fit = false) {
             html: pic
               ? `<div class="map-pin ph ${p.kind} ${saved(p.id) ? 'selected' : ''}">${pic}<b>${popularityRank(p)}</b></div>`
               : `<div class="map-pin ${p.kind}${big ? '' : ' mini'} ${saved(p.id) ? 'selected' : ''}">${big ? popularityRank(p) : ''}</div>`,
-            iconSize: pic ? [40, 40] : big ? [32, 32] : [44, 44],
-            iconAnchor: pic ? [20, 20] : big ? [16, 16] : [22, 22],
+            iconSize: pic ? [44, 44] : big ? [32, 32] : [44, 44],
+            iconAnchor: pic ? [22, 22] : big ? [16, 16] : [22, 22],
           }),
           // Higher picks sit on top where pins touch (1 over 8, not hidden under it).
           zIndexOffset: big ? 20000 - popularityRank(p) * 1000 : 0,
