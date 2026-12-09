@@ -335,6 +335,10 @@ const scenes = {
   }),
   wxcitysheet: plain('#/city/tokyo?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
   wxcancun: plain('#/city/cancun?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxnairobi: plain('#/city/nairobi?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxseoul: plain('#/city/seoul?tab=arrival', {
+    js: 'document.querySelector("#qg-wx")?.scrollIntoView()',
+  }),
   wxmoab: plain('#/city/moab?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
   wxcalm: plain('#/city/paris?tab=arrival', {
     js: 'document.querySelector("#qg-wx")?.scrollIntoView()',
