@@ -369,6 +369,12 @@ const scenes = {
     clock: '2027-07-11T12:30:00',
     click: '.nn-mood[data-key=eat]',
   }),
+  // Eat in Paris, where only some places are easy alone, so those get the quiet mark.
+  nneatparis: plain('#/trip', {
+    state: { trip: ['paris'], days: { paris: 3 }, startDate: '2027-07-10' },
+    clock: '2027-07-11T12:30:00',
+    click: '.nn-mood[data-key=eat]',
+  }),
   nnrest: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T15:00:00',

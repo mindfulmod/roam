@@ -180,3 +180,12 @@
   width: 14px;
   height: 14px;
 }
+/* Small phones: keep two tiles a row (one a row made four tall photos). */
+@media (max-width: 400px) {
+  .so-pics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .so-pic b {
+    font-size: 14px;
+  }
+}

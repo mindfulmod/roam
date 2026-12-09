@@ -340,3 +340,12 @@
 .choosefeels {
   margin-top: 28px;
 }
+/* Short phones: smaller pictures so the city's name shows above the buttons. */
+@media (max-height: 760px) {
+  .surprise .sp-main {
+    height: min(260px, 32dvh);
+  }
+  .surprise .sp-row figure {
+    height: 84px;
+  }
+}

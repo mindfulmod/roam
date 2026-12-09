@@ -591,7 +591,11 @@
     "kandy": { "mood": [0, 2, 3, 0, 0, 0], "feel": ["temples", "gardens", "lakes"] },
     "kangaroo-island": { "mood": [0, 3, 0, 1, 0, 3], "feel": ["wildlife", "beaches", "cliffs"] },
     "kaohsiung": { "mood": [2, 0, 0, 0, 1, 0], "feel": ["street-food", "harbours", "art"] },
-    "karbala": { "mood": [0, 0, 3, 0, 0, 0], "feel": ["pilgrimage", "mosques", "festivals"] },
+    "karbala": {
+      "mood": [0, 0, 3, 0, 0, 0],
+      "feel": ["pilgrimage", "mosques", "festivals"],
+      "season": { "festivals": [6, 7] }
+    },
     "kas": { "mood": [0, 2, 0, 2, 0, 2], "feel": ["diving", "ruins", "boats"] },
     "kathmandu": { "mood": [0, 1, 3, 0, 0, 0], "feel": ["temples", "markets", "mountains"] },
     "key-west": { "mood": [0, 0, 0, 2, 0, 1], "feel": ["sunsets", "boats", "nightlife"] },
