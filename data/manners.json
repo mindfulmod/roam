@@ -502,7 +502,7 @@
       ],
       "dont": [
         ["walk", "Shaking hands over a door", "A threshold brings bad luck"],
-        ["cup", "A full cup of tea", "Half full means stay longer"],
+        ["cup", "Pouring a full cup", "Hosts pour half; full hints “time to go”"],
         ["camera", "Photos of officials", "Police, border, military"]
       ],
       "at": {
@@ -529,7 +529,7 @@
         ["heart", "Kissing in public", "Affection stays private"],
         ["food", "Eating in public in Ramadan", "In daytime, out of respect"],
         ["hand", "Rude gestures", "Even online or in traffic: arrest"],
-        ["camera", "Photos of people", "Ask first; never of women or officials"]
+        ["camera", "Photos of people", "Ask first; without consent it’s a crime"]
       ],
       "at": {
         "mosque": [
@@ -537,9 +537,15 @@
           "Arms and legs covered; women cover hair",
           "Shoes off at the door",
           "Walk behind people who pray",
-          "Abayas are lent at the big mosques"
+          "Come covered: Abu Dhabi’s big mosque lends no abaya"
         ]
-      }
+      },
+      "sources": [
+        {
+          "title": "Sheikh Zayed Grand Mosque: mosque manners",
+          "url": "https://szgmc.gov.ae/en/worshippers/en-v-mosque-manners-details"
+        }
+      ]
     },
     "Qatar": {
       "do": [
@@ -732,7 +738,7 @@
         ["shoe", "Shoes off at home", "And in every mosque"]
       ],
       "dont": [
-        ["hand", "The OK sign", "It can be rude or political"],
+        ["hand", "The OK sign", "It can read as an insult"],
         ["chat", "Insulting Atatürk or the flag", "It is a crime"],
         ["heart", "Kissing in public", "Outside the big cities"],
         ["clock", "Visiting at prayer times", "Mosques close to visitors then"]
@@ -1102,7 +1108,7 @@
       ],
       "dont": [
         ["camera", "Photos of people", "Ask first, above all in Indigenous villages"],
-        ["chat", "Calling the US “America”", "All of the continent is America"],
+        ["chat", "Calling the US “America”", "To many here, America is the whole continent"],
         ["cup", "Drinking in the street", "Banned in most cities"]
       ],
       "at": {
@@ -1259,7 +1265,7 @@
         ["trash", "Leave beaches clean", "Take rubbish back"]
       ],
       "dont": [
-        ["chat", "Calling it a foreign country", "It is part of the US"],
+        ["chat", "Calling it a state", "A US territory with its own culture"],
         ["paw", "Touching coral", "Or bioluminescent bays"],
         ["walk", "Swimwear in town", "Cover up off the beach"]
       ]
@@ -1312,7 +1318,7 @@
       ],
       "dont": [
         ["hand", "Touching Inca walls", "Or climbing them at Machu Picchu"],
-        ["ban", "Drones at sites", "Need a permit"],
+        ["ban", "Drones at Machu Picchu", "Banned, with selfie sticks and tripods"],
         ["chat", "Raising your voice", "Calm and polite works"]
       ],
       "at": {
@@ -1323,7 +1329,13 @@
           "No photos during a service",
           "No photos in many Cusco churches"
         ]
-      }
+      },
+      "sources": [
+        {
+          "title": "Machu Picchu: code of conduct",
+          "url": "https://machupicchu.gob.pe/code-of-conduct/?lang=en"
+        }
+      ]
     },
     "Bolivia": {
       "do": [
@@ -1429,12 +1441,12 @@
     "Spain": {
       "do": [
         ["clock", "Eat late", "Lunch at 2, dinner from 9"],
-        ["hand", "Two cheek kisses", "Right cheek first"],
+        ["hand", "Two cheek kisses", "With friends; a handshake is fine"],
         ["chat", "Say hola", "Greet when you walk into a shop"]
       ],
       "dont": [
         ["walk", "Swimwear in town", "Fined in Barcelona and Mallorca"],
-        ["chat", "Calling Catalans Spanish", "In Barcelona, it can rankle"],
+        ["chat", "Calling Catalan a dialect", "It is a language of its own"],
         ["cup", "Drinking in the street", "Fines in many cities"]
       ],
       "at": {
@@ -1470,11 +1482,12 @@
       "do": [
         ["chat", "Bonjour first", "Always greet before asking anything"],
         ["food", "Ask for the bill", "It won’t come until you do"],
-        ["shirt", "Cover up in churches", "Shoulders and knees"]
+        ["shirt", "Cover up in churches", "Shoulders and knees"],
+        ["clock", "Dinner from 7:30 pm", "Most kitchens open late"]
       ],
       "dont": [
         ["chat", "Loud voices", "In restaurants and on trains"],
-        ["food", "Eating before 7 pm", "Most kitchens open later"],
+        ["coin", "Big tips", "Service is in the price; round up"],
         ["walk", "Swimwear in town", "Cover up off the beach"]
       ],
       "at": {
@@ -1500,7 +1513,7 @@
       "at": {
         "church": [
           "Shoulders and knees covered",
-          "Women: skirt and a scarf on the hair",
+          "Monasteries: women in skirts, men in trousers",
           "Wraps often wait at the door",
           "Quiet; no photos in services"
         ]
@@ -1574,7 +1587,7 @@
       ],
       "dont": [
         ["chat", "Calling all of it England", "Scotland, Wales and Northern Ireland are their own"],
-        ["chat", "Talking on the Tube", "Quiet is normal"],
+        ["chat", "Loud calls on trains", "Quiet coaches mean quiet"],
         ["cup", "Tipping in pubs", "Not expected"]
       ]
     },
@@ -1684,7 +1697,7 @@
         ["onsen", "Sauna is serious", "Shower first"]
       ],
       "dont": [
-        ["chat", "Calling it Russian", "Or ex-Soviet"],
+        ["chat", "Calling it Russian", "It has its own language and story"],
         ["chat", "Loud voices", "Quiet is comfortable"],
         ["walk", "Crossing on red", "Fines"]
       ]
@@ -1696,7 +1709,7 @@
         ["clock", "Be on time", "Late is rude"]
       ],
       "dont": [
-        ["chat", "Calling it Russian", "Or ex-Soviet"],
+        ["chat", "Calling it Russian", "It has its own language and story"],
         ["walk", "Crossing on red", "Fines"],
         ["cup", "Drinking in the street", "Banned"]
       ]
@@ -1708,7 +1721,7 @@
         ["shirt", "Cover up in churches", "Shoulders and knees"]
       ],
       "dont": [
-        ["chat", "Calling it Russian", "Or ex-Soviet"],
+        ["chat", "Calling it Russian", "It has its own language and story"],
         ["hand", "Shaking over a threshold", "Bad luck"],
         ["cup", "Drinking in the street", "Banned"]
       ],
@@ -1971,7 +1984,6 @@
       ],
       "dont": [
         ["chat", "Dracula jokes", "Locals tire of them"],
-        ["chat", "Mixing up Romanians and Roma", "Different peoples"],
         ["hand", "Shaking over a threshold", "Bad luck"]
       ],
       "at": {
@@ -2024,7 +2036,7 @@
       "dont": [
         ["paw", "Feeding wildlife", "Banned in national parks"],
         ["cup", "Open alcohol in public", "Banned in most places"],
-        ["walk", "Crossing anywhere", "Jaywalking can be fined"]
+        ["walk", "Crossing mid-street", "Jaywalking is fined in many cities"]
       ]
     },
     "Australia": {
