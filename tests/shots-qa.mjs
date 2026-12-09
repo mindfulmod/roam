@@ -789,6 +789,16 @@ const scenes = {
   sowindhoek: plain('#/city/windhoek?tab=arrival', { click: '#qg-solo' }),
   sojiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-solo' }),
   soone: plain('#/city/seoul?tab=arrival', { click: '.so-one' }),
+  // Fair prices: shop prices, taxi, which money to pick, normal charges, the trap meal, haggling
+  // (Rome, Marrakech with the haggle fold open, Bangkok ++, Delhi, home money, no local words).
+  frrome: plain('#/city/rome?tab=arrival', { click: '#qg-fair' }),
+  frmarrakech: plain('#/city/marrakech?tab=arrival', {
+    click: ['#qg-fair', '.fr-haggle > summary'],
+  }),
+  frbangkok: plain('#/city/bangkok?tab=arrival', { click: '#qg-fair' }),
+  frdelhi: plain('#/city/delhi?tab=arrival', { click: '#qg-fair' }),
+  frtoronto: plain('#/city/toronto?tab=arrival', { click: '#qg-fair' }),
+  frjiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-fair' }),
   sftoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T19:30:00' }),
   sfmorning: plain('#/trip', { state: TRIP, clock: '2027-07-11T09:00:00' }),
   sfhelp: plain('#/trip', {

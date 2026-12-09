@@ -440,6 +440,47 @@ for (const id of meta.cityOrder) {
     for (const pid of list) if (!eats.has(pid)) err(`solo ${id}: ${pid} is no eat place there`);
   }
 }
+// Fair prices (data/fair.json, src/fair.js): every guide country says whether to haggle and how
+// taxis charge; normal charges are short, with a known icon.
+{
+  const fr = await readJson('data/fair.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    taxis = ['meter', 'agree', 'app'],
+    icons = new Set(
+      (await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8'))
+        .match(/^  [a-z]+(?=:)/gm)
+        .map((x) => x.trim()),
+    );
+  if (!fr.checked) err('fair: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!fr.countries[k]) err(`fair: no entry for ${k}`);
+  const both = (w, v) => {
+    if (v.haggle !== undefined && ![0, 1, 2].includes(v.haggle)) err(`${w}: haggle 0-2`);
+    if (v.taxi !== undefined && !taxis.includes(v.taxi)) err(`${w}: taxi meter, agree or app`);
+  };
+  for (const [k, v] of Object.entries(fr.countries)) {
+    if (!gc.countries[k]) err(`fair: ${k} is no guide country`);
+    if (v.haggle === undefined || !v.taxi) err(`fair ${k}: needs haggle and taxi`);
+    both(`fair ${k}`, v);
+    for (const x of Object.keys(v))
+      if (!['haggle', 'taxi', 'ok', 'sources'].includes(x)) err(`fair ${k}: unknown key ${x}`);
+    if (v.ok && (!Array.isArray(v.ok) || v.ok.length > 2)) err(`fair ${k}: ok, two at most`);
+    for (const [ico, name, tell] of v.ok || []) {
+      if (!icons.has(ico)) err(`fair ${k}: no icon ${ico}`);
+      if (!name || name.length > 24) err(`fair ${k}: ok name, 24 letters at most`);
+      if (!tell || tell.length > 96) err(`fair ${k}: ok "${name}", 96 letters at most`);
+    }
+    for (const s of v.sources || [])
+      if (!/^https:\/\//.test(s.url) || !s.title) err(`fair ${k}: source`);
+  }
+  for (const [id, v] of Object.entries(fr.cities)) {
+    if (!ids.has(id)) err(`fair: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['haggle', 'taxi'].includes(x)) err(`fair ${id}: unknown key ${x}`);
+    both(`fair ${id}`, v);
+  }
+}
 // Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
 // what its country's price level predicts, so one city can't read cheaper than it is (Kyoto under
 // Bangkok) or carry a hotel or safari inside "a day, each". Fix outliers with the model, or a city

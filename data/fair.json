@@ -1,0 +1,601 @@
+{
+  "checked": "2026-12",
+  "countries": {
+    "Albania": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Argentina": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["food", "Cubierto", "A small table charge per person for bread. Normal."]]
+    },
+    "Armenia": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Australia": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Austria": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Azerbaijan": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Bahamas": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Belgium": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Belize": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Bhutan": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Bolivia": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Bosnia and Herzegovina": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Botswana": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Brazil": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [["receipt", "10% serviço", "Bars and restaurants add 10%. Optional, but most pay it."]]
+    },
+    "Bulgaria": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Cambodia": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Canada": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "Tax at the till", "Sales tax is added on top of price tags. Normal."]]
+    },
+    "Chile": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [
+        ["receipt", "Propina sugerida", "The bill suggests a 10% tip. Saying yes or no is fine."]
+      ]
+    },
+    "China": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Colombia": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [
+        ["receipt", "Servicio voluntario", "A 10% tip is suggested on the bill. You may say no."]
+      ]
+    },
+    "Cook Islands": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Costa Rica": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Croatia": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Cuba": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Cyprus": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Czechia": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Denmark": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Dominican Republic": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Ecuador": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Egypt": {
+      "haggle": 2,
+      "taxi": "app",
+      "ok": [["receipt", "Service and tax", "Restaurants add 12% service and 14% tax. Normal."]]
+    },
+    "Estonia": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Ethiopia": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Faroe Islands": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Fiji": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Finland": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "France": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        [
+          "check",
+          "Service compris",
+          "Service is already in menu prices. A little extra is a kind choice, not a must."
+        ],
+        ["home", "City tax at the hotel", "A small nightly tax (taxe de séjour). Normal."]
+      ]
+    },
+    "French Polynesia": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Georgia": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Germany": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Ghana": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Greece": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        ["food", "Bread on the table", "Bread and water set down may be a small charge. Normal."]
+      ]
+    },
+    "Guatemala": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Honduras": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Hong Kong SAR": {
+      "haggle": 1,
+      "taxi": "meter",
+      "ok": [["receipt", "10% service", "Most sit-down places add it. No tip needed on top."]]
+    },
+    "Hungary": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "Service charge", "Many add 10–15%. If it is on the bill, no tip on top."]]
+    },
+    "Iceland": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "India": {
+      "haggle": 2,
+      "taxi": "app",
+      "ok": [["receipt", "Service charge", "It is optional by law. Ask for it off if you like."]],
+      "sources": [
+        {
+          "title": "Delhi High Court upholds CCPA rule: service charge is voluntary (2025)",
+          "url": "https://www.newsonair.gov.in/delhi-hc-rules-restaurants-cant-impose-mandatory-service-charge-in-bills"
+        }
+      ]
+    },
+    "Indonesia": {
+      "haggle": 2,
+      "taxi": "app",
+      "ok": [
+        ["receipt", "Tax and service", "Restaurants often add about 15–21% for tax and service."]
+      ]
+    },
+    "Iran": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Iraq": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Ireland": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Israel and Palestine": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Italy": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        [
+          "food",
+          "Coperto",
+          "A cover charge per person, a few euros. Normal, and it should be on the menu."
+        ],
+        ["home", "City tax at the hotel", "A small nightly tax paid at check-out. Normal."]
+      ]
+    },
+    "Jamaica": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Japan": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        [
+          "cup",
+          "Otoshi",
+          "A small starter at izakaya bars, a few hundred yen. It is the seat charge."
+        ]
+      ]
+    },
+    "Jordan": {
+      "haggle": 2,
+      "taxi": "meter"
+    },
+    "Kazakhstan": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Kenya": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Laos": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Latvia": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Lithuania": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Macau (China)": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "10% service", "Most sit-down places add it. No tip needed on top."]]
+    },
+    "Madagascar": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Malaysia": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [
+        [
+          "receipt",
+          "Service charge",
+          "Many restaurants add 10% service plus tax. It is on the menu."
+        ]
+      ]
+    },
+    "Maldives": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Malta": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Mauritius": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Mexico": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [
+        [
+          "receipt",
+          "Tip on the bill",
+          "A tip already added must be optional. Check before tipping twice."
+        ]
+      ]
+    },
+    "Montenegro": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Morocco": {
+      "haggle": 2,
+      "taxi": "meter"
+    },
+    "Namibia": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Nepal": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Netherlands": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "New Zealand": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Nicaragua": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "North Macedonia": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "Norway": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Oman": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Panama": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Paraguay": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Peru": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Philippines": {
+      "haggle": 1,
+      "taxi": "app",
+      "ok": [["receipt", "Service charge", "Restaurants often add 10% service. Normal."]]
+    },
+    "Poland": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Portugal": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        [
+          "food",
+          "Bread and olives",
+          "Starters set on the table cost extra. Send them back untouched and you pay nothing."
+        ]
+      ],
+      "sources": [
+        {
+          "title": "DECO PROteste: rules for couvert, ice and tap water",
+          "url": "https://www.deco.proteste.pt/familia-consumo/ferias-lazer/noticias/restaurantes-regras-cobranca-entradas-gelo-copos-agua"
+        }
+      ]
+    },
+    "Puerto Rico": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Qatar": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Romania": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Rwanda": {
+      "haggle": 1,
+      "taxi": "agree"
+    },
+    "Samoa": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Saudi Arabia": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "Senegal": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Serbia": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Seychelles": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Singapore": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "++ on menus", "++ means 10% service and 9% GST are added at the end."]]
+    },
+    "Slovakia": {
+      "haggle": 0,
+      "taxi": "app"
+    },
+    "Slovenia": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "South Africa": {
+      "haggle": 1,
+      "taxi": "app"
+    },
+    "South Korea": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Spain": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Sri Lanka": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Sweden": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Switzerland": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Taiwan": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "10% service", "Sit-down restaurants often add it. Night markets don’t."]]
+    },
+    "Tanzania": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "Thailand": {
+      "haggle": 1,
+      "taxi": "meter",
+      "ok": [["receipt", "++ on menus", "++ means 10% service and tax are added at the end."]]
+    },
+    "Tunisia": {
+      "haggle": 2,
+      "taxi": "meter"
+    },
+    "Türkiye": {
+      "haggle": 2,
+      "taxi": "meter"
+    },
+    "Uganda": {
+      "haggle": 2,
+      "taxi": "agree"
+    },
+    "United Arab Emirates": {
+      "haggle": 1,
+      "taxi": "meter"
+    },
+    "United Kingdom": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [
+        [
+          "receipt",
+          "12.5% service",
+          "Often added in restaurants. It is optional: you can ask for it off."
+        ]
+      ],
+      "sources": [
+        {
+          "title": "GOV.UK: Distributing tips fairly, code of practice",
+          "url": "https://www.gov.uk/government/publications/distributing-tips-fairly-statutory-code-of-practice"
+        }
+      ]
+    },
+    "United States": {
+      "haggle": 0,
+      "taxi": "meter",
+      "ok": [["receipt", "Tax at the till", "Sales tax is added on top of price tags. Normal."]]
+    },
+    "Uruguay": {
+      "haggle": 0,
+      "taxi": "meter"
+    },
+    "Uzbekistan": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Vanuatu": {
+      "haggle": 0,
+      "taxi": "agree"
+    },
+    "Vietnam": {
+      "haggle": 2,
+      "taxi": "app"
+    },
+    "Zimbabwe": {
+      "haggle": 1,
+      "taxi": "agree"
+    }
+  },
+  "cities": {
+    "phuket": {
+      "taxi": "agree"
+    },
+    "krabi": {
+      "taxi": "agree"
+    },
+    "koh-samui": {
+      "taxi": "agree"
+    },
+    "marrakech": {
+      "taxi": "agree"
+    },
+    "fez": {
+      "taxi": "agree"
+    },
+    "goa": {
+      "taxi": "agree"
+    },
+    "ubud": {
+      "taxi": "agree"
+    },
+    "cancun": {
+      "taxi": "agree"
+    },
+    "tulum": {
+      "taxi": "agree"
+    },
+    "lima": {
+      "taxi": "app"
+    },
+    "cairo": {
+      "taxi": "app"
+    },
+    "venice": {
+      "taxi": "agree"
+    }
+  }
+}

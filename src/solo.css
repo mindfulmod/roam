@@ -44,7 +44,8 @@
   color: var(--muted);
 }
 /* "Just me" as a stub to show at the door; tap fills the screen. */
-.so-one {
+.so-one,
+.fr-word {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -60,29 +61,34 @@
   text-align: start;
   cursor: pointer;
 }
-.so-one small {
+.so-one small,
+.fr-word small {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
   color: var(--muted);
 }
-.so-one small .icon {
+.so-one small .icon,
+.fr-word small .icon {
   width: 16px;
   height: 16px;
 }
-.so-one b {
+.so-one b,
+.fr-word b {
   grid-column: 1;
   font-size: 24px;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.so-one > span {
+.so-one > span,
+.fr-word > span {
   grid-column: 1;
   font-size: 14px;
   color: var(--muted);
 }
-.so-one > .icon {
+.so-one > .icon,
+.fr-word > .icon {
   grid-column: 2;
   grid-row: 1 / span 3;
   width: 22px;
@@ -90,7 +96,9 @@
   color: var(--teal);
 }
 .so-one:hover,
-.so-one:focus-visible {
+.so-one:focus-visible,
+.fr-word:hover,
+.fr-word:focus-visible {
   border-color: var(--teal-fill);
 }
 .solocard .mv-sub {

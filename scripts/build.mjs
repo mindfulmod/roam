@@ -32,6 +32,7 @@ const guide = await readJson('data/guide.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
   safe = await readJson('data/safe.json'),
+  fair = await readJson('data/fair.json'),
   solo = await readJson('data/solo.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
@@ -74,6 +75,9 @@ for (const c of cities) {
     if (sc.dark) c.safe.dark = sc.dark;
     if (tricks.length) c.safe.tricks = tricks.slice(0, 3);
   }
+  // Fair prices (data/fair.json, src/fair.js): haggling, the taxi, normal charges; city over country.
+  const fk = fair.countries[c.country];
+  if (fk) c.fair = { ...fk, ...(fair.cities[c.id] || {}) };
   // On your own (data/solo.json, src/solo.js): eating alone in the country, the city's own
   // notes over it, and the city's places that are easy alone.
   const so = solo.countries[c.country];
@@ -231,6 +235,7 @@ const CITY_DETAIL = [
   'around',
   'food',
   'safe',
+  'fair',
   'solo',
   'entry',
   'leave',
@@ -466,6 +471,7 @@ const CSS_FILES = [
   ['src/help.css', true],
   ['src/food.css', true],
   ['src/safe.css', true],
+  ['src/fair.css', true],
   ['src/solo.css', true],
   ['src/entry.css', true],
   ['src/wherestay.css', true],
