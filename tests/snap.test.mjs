@@ -115,3 +115,30 @@ test('log: with no stop open, the "I\'m here" card has a camera that places the 
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('today: at a place that holds five, the rest are left out (not asked where) and Swap one keeps the sheet open', async () => {
+  const page = await today([
+    { uid: 'a1', date: '2027-07-12', in: '09:20', out: '10:30', place: 'kyoto-kiyomizu' },
+  ]);
+  await page.waitForSelector('.sn-row');
+  const two = [fx('kyoto-0930.jpg'), fx('kyoto-0942.jpg')];
+  await page.setInputFiles('.sn-row input.sn-pick', [...two, ...two, ...two, two[0]]);
+  await page.waitForFunction(
+    () => document.querySelectorAll('.sn-row .sn-shot img.tl-photo[src]').length === 5,
+  );
+  assert.equal(await page.locator('.modal').count(), 0, 'a sheet asked where');
+  assert.match(await page.innerText('.toast'), /2 left out: a place holds 5/);
+  // One more, taken there too: a toast offers the swap, which opens the stop's sheet on the log.
+  await page.setInputFiles('.sn-row input.sn-pick', two[1]);
+  await page.waitForFunction(() =>
+    /5 photos already/.test(document.querySelector('.toast')?.innerText),
+  );
+  await page.click('.toast button');
+  await page.waitForSelector('.tl-modal .tl-fixphotos .tl-fullnote');
+  await page.$eval('[data-action="tl-unphoto"]', (el) => el.click());
+  await page.waitForSelector('.tl-modal .tl-fixphotos .tl-addphoto input');
+  assert.equal(await page.locator('.tl-modal [data-action="tl-unphoto"]').count(), 4);
+  assert.deepEqual(await stops(page), [['kyoto-kiyomizu', '09:20', '10:30', 4]]);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

@@ -624,20 +624,26 @@ function tlFix(uid) {
   // A stop friends logged too stays when you remove your part of it.
   const others = TL.shared ? s.rows.filter((r) => r.by && r.by !== tsMe()).map((r) => r.by) : [];
   showModal(
-    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><form class="lg-times tl-fix" data-id="${s.uid}"><label>Arrived<input type="time" name="in" value="${s.in}" required></label><label>Left<input type="time" name="out" value="${s.out}" ${s.out ? 'required' : ''}></label><div class="tl-note tl-fixphotos"><span>Photos <small>${s.photos.length} of ${TLP_MAX}</small></span><div class="tl-strip">${s.photos.map((x) => `<span class="tl-shot">${tlpImg(x.id)}${x.mine === false ? '' : `<button type="button" data-action="tl-unphoto" data-id="${s.uid}" data-k="${esc(x.id)}" aria-label="Remove this photo">${icon('close')}</button>`}</span>`).join('')}</div>${tlAddPhoto(s)}</div><label class="tl-note">Note<textarea name="note" maxlength="600" rows="3" placeholder="What happened here?">${esc(s.note)}</textarea></label><div class="actions"><button class="btn">Save</button><button type="button" class="btn text tl-remove" data-action="tl-remove" data-id="${s.uid}">${others.length ? 'Remove what you logged' : 'Remove this stop'}</button></div></form>${others.length ? `<p class="filter-note">${esc(tgNames([...new Set(others)].map((id) => tgName(TL.view.log, id))))} logged it too, so the stop stays with their part.</p>` : ''}${s.out ? '' : '<p class="filter-note">Leave "Left" empty while you are still here.</p>'}</div>`,
+    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><form class="lg-times tl-fix" data-id="${s.uid}"><label>Arrived<input type="time" name="in" value="${s.in}" required></label><label>Left<input type="time" name="out" value="${s.out}" ${s.out ? 'required' : ''}></label>${tlFixPhotos(s)}<label class="tl-note">Note<textarea name="note" maxlength="600" rows="3" placeholder="What happened here?">${esc(s.note)}</textarea></label><div class="actions"><button class="btn">Save</button><button type="button" class="btn text tl-remove" data-action="tl-remove" data-id="${s.uid}">${others.length ? 'Remove what you logged' : 'Remove this stop'}</button></div></form>${others.length ? `<p class="filter-note">${esc(tgNames([...new Set(others)].map((id) => tgName(TL.view.log, id))))} logged it too, so the stop stays with their part.</p>` : ''}${s.out ? '' : '<p class="filter-note">Leave "Left" empty while you are still here.</p>'}</div>`,
     'Fix the stop',
   );
   tlpFill($('.tl-modal'));
 }
+// The fix sheet's photos: each with a remove button, then the way to add more, or, when the stop
+// holds five, how to make room (removing one keeps the sheet open, so a swap is two taps).
+const tlFixPhotos = (s) =>
+  `<div class="tl-note tl-fixphotos"><span>Photos <small>${s.photos.length} of ${TLP_MAX}</small></span><div class="tl-strip">${s.photos.map((x) => `<span class="tl-shot">${tlpImg(x.id)}${x.mine === false ? '' : `<button type="button" data-action="tl-unphoto" data-id="${s.uid}" data-k="${esc(x.id)}" aria-label="Remove this photo">${icon('close')}</button>`}</span>`).join('')}</div>${tlAddPhoto(s, false, s.photos.some((x) => x.mine !== false) ? 'Tap × on one to make room.' : '')}</div>`;
 // A stop's photos as a row of small squares, and the button that adds more.
 const tlStrip = (s) =>
   s.photos.length
     ? `<div class="tl-strip">${s.photos.map((x) => tlpImg(x.id)).join('')}</div>`
     : '';
-const tlAddPhoto = (s, swap = false) =>
-  swap && s.photos.length >= TLP_MAX
-    ? `<button class="st-act tl-addphoto" data-action="tl-fix" data-id="${s.uid}">${icon('camera')}<span>${TLP_MAX} of ${TLP_MAX} · swap one</span></button>`
-    : `<label class="st-act tl-addphoto ${s.photos.length >= TLP_MAX ? 'full' : ''}">${icon('camera')}<span>${s.photos.length ? `${s.photos.length} of ${TLP_MAX} photos` : 'Add a photo'}</span><input type="file" accept="image/*" multiple data-uid="${s.uid}" ${s.photos.length >= TLP_MAX ? 'disabled' : ''}></label>`;
+const tlAddPhoto = (s, swap = false, room = '') =>
+  s.photos.length < TLP_MAX
+    ? `<label class="st-act tl-addphoto">${icon('camera')}<span>${s.photos.length ? `${s.photos.length} of ${TLP_MAX} photos` : 'Add a photo'}</span><input type="file" accept="image/*" multiple data-uid="${s.uid}"></label>`
+    : swap
+      ? `<button class="st-act tl-addphoto" data-action="tl-fix" data-id="${s.uid}">${icon('camera')}<span>${TLP_MAX} of ${TLP_MAX} · swap one</span></button>`
+      : `<p class="tl-fullnote">A place holds ${TLP_MAX}.${room ? ' ' + room : ''}</p>`;
 async function tlPhotos(input) {
   const s = TL?.log.stops.find((x) => x.uid === input.dataset.uid),
     files = [...(input.files || [])];
@@ -701,8 +707,13 @@ document.addEventListener('click', (ev) => {
   else if (a === 'tl-unphoto') {
     const s = TL.log.stops.find((x) => x.uid === b.dataset.id);
     if (!s) return;
-    closeModal('user');
     tlChange(() => (s.photos = s.photos.filter((x) => x.id !== b.dataset.k)), 'Photo removed.');
+    // The sheet stays open with the photos redrawn, so the add button is right there for a swap.
+    const box = $('.tl-modal .tl-fixphotos'),
+      now = TL?.log.stops.find((x) => x.uid === b.dataset.id);
+    if (!box || !now) return closeModal('user');
+    box.outerHTML = tlFixPhotos(now);
+    tlpFill($('.tl-modal'));
   } else if (a === 'tl-remove') {
     const s = TL.log.stops.find((x) => x.uid === b.dataset.id);
     if (!s) return;

@@ -26,13 +26,15 @@ const snNowMins = () => stMins(tlNow());
 
 // The stop a photo belongs to: on its day, from 15 minutes before arriving to 15 after leaving
 // (a stop still open runs until now). The latest such stop wins, and it needs room for one more.
-function snCover(log, shot, add) {
+// With room false it finds the stop even when full, so a photo taken there is left out, not
+// asked about as if it were somewhere else.
+function snCover(log, shot, add, room = true) {
   const t = stMins(shot.t),
     today = tlToday();
   return (
     log.stops.findLast((s) => {
-      if (s.date !== shot.date || s.away || s.photos.length + (add.get(s) || 0) >= TLP_MAX)
-        return false;
+      if (s.date !== shot.date || s.away) return false;
+      if (room && s.photos.length + (add.get(s) || 0) >= TLP_MAX) return false;
       const end = s.out ? stMins(s.out) : s.date === today ? Math.max(snNowMins(), t) : 24 * 60;
       return t >= stMins(s.in) - SN_GRACE && t <= end + SN_GRACE;
     }) || null
@@ -131,16 +133,23 @@ async function snPlace(files, row, places, city) {
   const log = snLog(),
     add = new Map(),
     placed = [],
-    rest = [];
+    rest = [],
+    full = [];
   for (const x of kept) {
     const s = snCover(log, x, add);
     if (s) {
       add.set(s, (add.get(s) || 0) + 1);
       placed.push([s.uid, x]);
-    } else rest.push(x);
+    } else {
+      const f = snCover(log, x, add, false);
+      if (f) full.push(f);
+      else rest.push(x);
+    }
   }
-  const extra = files.length - n,
+  const extra = files.length - n + full.length,
     plan = { placed, extra, skipped: n - kept.length };
+  // Every photo was taken at a place that already holds five: offer the swap there.
+  if (!placed.length && !rest.length && full.length) return snFull(full[0]);
   if (!rest.length) return snCommit(plan);
   const moments = snMoments(rest);
   // Several moments, or one on another day: the catch up sorts them out, a place at a time.
@@ -149,6 +158,16 @@ async function snPlace(files, row, places, city) {
   snAsk();
 }
 
+function snFull(stop) {
+  toast(`${stop.name} has ${TLP_MAX} photos already.`, {
+    label: 'Swap one',
+    run() {
+      if (snLive()) return tlFix(stop.uid);
+      snHand = { fix: stop.uid };
+      location.hash = snShared() ? `#/log?trip=${snShared()}` : tpPhoneLog();
+    },
+  });
+}
 // "Where was this?": the photo, and today's places as pictures. One tap logs it there.
 function snOptions(city, places) {
   const live = snLive(),
@@ -231,7 +250,8 @@ function snResume() {
   const h = snHand;
   snHand = null;
   if (!h || !snLive()) return;
-  if (h.rest?.length) snCatch(h.rest);
+  if (h.fix) tlFix(h.fix);
+  else if (h.rest?.length) snCatch(h.rest);
   else if (h.files?.length) snPlace(h.files, null, h.places, h.city);
 }
 
