@@ -157,7 +157,7 @@ function enAddMonths(d, m) {
 }
 const enIso = (d) => d.toISOString().slice(0, 10);
 const enDate = (d) =>
-  d.toLocaleDateString('en-GB', {
+  dateGB(d, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

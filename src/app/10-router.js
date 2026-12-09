@@ -32,9 +32,21 @@ document.addEventListener(
   },
   true,
 );
+// Where each sideways row was scrolled, noted as it scrolls. Reading scrollLeft on leaving a page
+// made the browser lay out every row the page had skipped (content-visibility), ~40-80 ms on a
+// slow phone each time you left home or a city.
+const rowLeft = new WeakMap();
+document.addEventListener(
+  'scroll',
+  (e) => e.target.classList?.contains('hrow') && rowLeft.set(e.target, e.target.scrollLeft),
+  { capture: true, passive: true },
+);
 function rememberScroll() {
   if (!$('#app')?.children.length) return;
-  scrollMemo[routePath] = { y: window.scrollY, rows: $$('#app .hrow').map((r) => r.scrollLeft) };
+  scrollMemo[routePath] = {
+    y: window.scrollY,
+    rows: $$('#app .hrow').map((r) => rowLeft.get(r) || 0),
+  };
 }
 function restoreScroll(path, jump) {
   const m = scrollMemo[path];

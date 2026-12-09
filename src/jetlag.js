@@ -161,7 +161,7 @@ function jlReadyHtml(j) {
       if (!S.startDate) return `${n - k} night${n - k > 1 ? 's' : ''} before`;
       const d = new Date(S.startDate + 'T12:00:00Z');
       d.setUTCDate(d.getUTCDate() - (n - k));
-      return d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+      return dateGB(d, { weekday: 'short', timeZone: 'UTC' });
     },
     nights = Array.from(
       { length: n },

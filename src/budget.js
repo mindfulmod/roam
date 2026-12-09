@@ -67,7 +67,7 @@ function niceRound(x) {
 function cash(usd, cur = budgetCurrency()) {
   const v = niceRound(fromUSD(usd, cur));
   try {
-    return new Intl.NumberFormat('en-US', {
+    return intlFmt('NumberFormat', 'en-US', {
       style: 'currency',
       currency: cur,
       maximumFractionDigits: 0,
@@ -469,7 +469,7 @@ function cityPriceLinks(c, days) {
   const o = budgetOrigin(),
     d = searchStart(c.id),
     back = d && addDays(d, days);
-  return `<div class="pricelinks"><span>Check real prices${d ? ` for ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}–${back.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && hav(o, c) >= COSTS.groundKm ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
+  return `<div class="pricelinks"><span>Check real prices${d ? ` for ${dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && hav(o, c) >= COSTS.groundKm ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
 }
 function tripPriceLinks() {
   const o = budgetOrigin(),
