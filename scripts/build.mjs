@@ -32,6 +32,7 @@ const guide = await readJson('data/guide.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
   safe = await readJson('data/safe.json'),
+  solo = await readJson('data/solo.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json');
 for (const c of cities) {
@@ -56,6 +57,10 @@ for (const c of cities) {
     if (sc.dark) c.safe.dark = sc.dark;
     if (tricks.length) c.safe.tricks = tricks.slice(0, 3);
   }
+  // On your own (data/solo.json, src/solo.js): eating alone in the country, the city's own
+  // notes over it, and the city's places that are easy alone.
+  const so = solo.countries[c.country];
+  if (so) c.solo = { ...so, ...(solo.cities[c.id] || {}), places: solo.places[c.id] || [] };
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // At the border (data/entry.json, src/entry.js): visa, passport date, arrival forms.
   if (entry.countries[c.country]) c.entry = entry.countries[c.country];
@@ -192,6 +197,7 @@ const CITY_DETAIL = [
   'around',
   'food',
   'safe',
+  'solo',
   'entry',
   'leave',
   'stayAreas',
@@ -421,6 +427,7 @@ const CSS_FILES = [
   ['src/help.css', true],
   ['src/food.css', true],
   ['src/safe.css', true],
+  ['src/solo.css', true],
   ['src/entry.css', true],
   ['src/wherestay.css', true],
   ['src/nownear.css', true],

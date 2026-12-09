@@ -400,6 +400,46 @@ for (const id of meta.cityOrder) {
         if (a !== b && (low(a).includes(low(b)) || low(b).includes(low(a))))
           err(`safe ${id}: trick "${a}" doubles the country's "${b}"; use one name`);
 }
+// On your own (data/solo.json, src/solo.js): every guide country says how easy eating alone is
+// and where a lone diner fits in; the places easy alone are eat places of that city.
+{
+  const so = await readJson('data/solo.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    line = (w, k, v, n) =>
+      v !== undefined &&
+      (typeof v !== 'string' || !v || v.length > n) &&
+      err(`${w}: ${k}, one short line`);
+  if (!so.checked) err('solo: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!so.countries[k]) err(`solo: no entry for ${k}`);
+  for (const [k, v] of Object.entries(so.countries)) {
+    if (![1, 2, 3].includes(v.eat)) err(`solo ${k}: eat 1-3`);
+    if (!v.seat) err(`solo ${k}: no seat`);
+    line(`solo ${k}`, 'seat', v.seat, 64);
+    line(`solo ${k}`, 'meet', v.meet, 64);
+  }
+  for (const [id, v] of Object.entries(so.cities)) {
+    if (!ids.has(id)) err(`solo: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['eat', 'seat', 'meet'].includes(x)) err(`solo ${id}: unknown key ${x}`);
+    if (v.eat && ![1, 2, 3].includes(v.eat)) err(`solo ${id}: eat 1-3`);
+    line(`solo ${id}`, 'seat', v.seat, 64);
+    line(`solo ${id}`, 'meet', v.meet, 64);
+  }
+  for (const [id, list] of Object.entries(so.places)) {
+    if (!ids.has(id)) {
+      err(`solo: no city ${id}`);
+      continue;
+    }
+    const eats = new Set(
+      (await readJson(`data/cities/${id}.json`)).items
+        .filter((p) => p.kind === 'eat')
+        .map((p) => p.id),
+    );
+    for (const pid of list) if (!eats.has(pid)) err(`solo ${id}: ${pid} is no eat place there`);
+  }
+}
 // Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
 // what its country's price level predicts, so one city can't read cheaper than it is (Kyoto under
 // Bangkok) or carry a hotel or safari inside "a day, each". Fix outliers with the model, or a city

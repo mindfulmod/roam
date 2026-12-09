@@ -1,5 +1,16 @@
 {
-  "phrases": ["hello", "thanks", "sorry", "help", "toilet", "price", "no", "pharmacy", "doctor"],
+  "phrases": [
+    "hello",
+    "thanks",
+    "sorry",
+    "help",
+    "toilet",
+    "price",
+    "no",
+    "pharmacy",
+    "doctor",
+    "one"
+  ],
   "langs": {
     "ja": {
       "name": "Japanese",
@@ -13,7 +24,8 @@
         "price": ["いくらですか？", "ee-koo-rah des-ka"],
         "no": ["いいえ、結構です", "ee-eh, keck-koh des"],
         "pharmacy": ["薬局", "yak-kyoku"],
-        "doctor": ["医者が必要です", "ee-sha ga hi-tsu-yoh des"]
+        "doctor": ["医者が必要です", "ee-sha ga hi-tsu-yoh des"],
+        "one": ["ひとりです", "hee-toh-ree des"]
       },
       "f": {
         "dont": "食べられないもの：",
@@ -57,7 +69,8 @@
         "price": ["多少钱？", "dwaw-shaow chyen"],
         "no": ["不用了，谢谢", "boo yong luh, shyeh-shyeh"],
         "pharmacy": ["药店", "yao dyen"],
-        "doctor": ["我需要看医生", "wo shoo-yao kan ee-shung"]
+        "doctor": ["我需要看医生", "wo shoo-yao kan ee-shung"],
+        "one": ["一位", "ee way"]
       },
       "f": {
         "dont": "我不吃：",
@@ -101,7 +114,8 @@
         "price": ["多少錢？", "dwaw-shaow chyen"],
         "no": ["不用了，謝謝", "boo yong luh, shyeh-shyeh"],
         "pharmacy": ["藥局", "yao jü"],
-        "doctor": ["我需要看醫生", "wo shoo-yao kan ee-shung"]
+        "doctor": ["我需要看醫生", "wo shoo-yao kan ee-shung"],
+        "one": ["一位", "ee way"]
       },
       "f": {
         "dont": "我不吃：",
@@ -145,7 +159,8 @@
         "price": ["幾多錢？", "gay-daw cheen"],
         "no": ["唔使喇，唔該", "mm sai lah, mm goy"],
         "pharmacy": ["藥房", "yeuk fong"],
-        "doctor": ["我要睇醫生", "ngo yiu tai yee-sang"]
+        "doctor": ["我要睇醫生", "ngo yiu tai yee-sang"],
+        "one": ["一位", "yut wai"]
       },
       "f": {
         "dont": "我唔食：",
@@ -189,7 +204,8 @@
         "price": ["얼마예요?", "ul-ma-yeh-yo"],
         "no": ["괜찮아요", "gwen-chan-ah-yo"],
         "pharmacy": ["약국", "yak-gook"],
-        "doctor": ["의사가 필요해요", "ui-sa-ga pi-ryo-hae-yo"]
+        "doctor": ["의사가 필요해요", "ui-sa-ga pi-ryo-hae-yo"],
+        "one": ["한 명이요", "hahn myung-ee-yo"]
       },
       "f": {
         "dont": "저는 이것을 먹지 않아요:",
@@ -233,7 +249,8 @@
         "price": ["เท่าไหร่?", "tao rai"],
         "no": ["ไม่เอา ขอบคุณ", "mai ao, kop-koon"],
         "pharmacy": ["ร้านขายยา", "raan kaai yaa"],
-        "doctor": ["ต้องการหาหมอ", "dtong-gaan haa mor"]
+        "doctor": ["ต้องการหาหมอ", "dtong-gaan haa mor"],
+        "one": ["คนเดียวครับ/ค่ะ", "kon dee-ow krap/ka"]
       },
       "f": {
         "dont": "ฉันไม่กิน:",
@@ -277,7 +294,8 @@
         "price": ["Bao nhiêu tiền?", "bow nyew tee-en"],
         "no": ["Không, cảm ơn", "khom, gahm uhn"],
         "pharmacy": ["Nhà thuốc", "nya too-ok"],
-        "doctor": ["Tôi cần bác sĩ", "toy kun bak see"]
+        "doctor": ["Tôi cần bác sĩ", "toy kun bak see"],
+        "one": ["Một người", "moht ngoo-ee"]
       },
       "f": {
         "dont": "Tôi không ăn:",
@@ -321,7 +339,8 @@
         "price": ["Berapa harganya?", "beh-ra-pa har-ga-nya"],
         "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"],
         "pharmacy": ["Apotek", "ah-po-tek"],
-        "doctor": ["Saya perlu dokter", "sah-yah per-loo dok-ter"]
+        "doctor": ["Saya perlu dokter", "sah-yah per-loo dok-ter"],
+        "one": ["Satu orang", "sa-too o-rang"]
       },
       "f": {
         "dont": "Saya tidak makan:",
@@ -365,7 +384,8 @@
         "price": ["Berapa harga?", "beh-ra-pa har-ga"],
         "no": ["Tidak, terima kasih", "tee-dak, teh-ree-ma ka-see"],
         "pharmacy": ["Farmasi", "far-ma-see"],
-        "doctor": ["Saya perlukan doktor", "sah-yah per-loo-kan dok-tor"]
+        "doctor": ["Saya perlukan doktor", "sah-yah per-loo-kan dok-tor"],
+        "one": ["Satu orang", "sa-too o-rang"]
       },
       "f": {
         "dont": "Saya tidak makan:",
@@ -409,7 +429,8 @@
         "price": ["Magkano?", "mag-ka-no"],
         "no": ["Hindi, salamat", "hin-dee, sa-la-mat"],
         "pharmacy": ["Botika", "bo-tee-kah"],
-        "doctor": ["Kailangan ko ng doktor", "kai-lah-ngan ko nang dok-tor"]
+        "doctor": ["Kailangan ko ng doktor", "kai-lah-ngan ko nang dok-tor"],
+        "one": ["Isa lang po", "ee-SA lahng poh"]
       }
     },
     "km": {
@@ -424,7 +445,8 @@
         "price": ["ថ្លៃប៉ុន្មាន?", "tlai pon-man"],
         "no": ["អត់ទេ អរគុណ", "ot tay, or-kun"],
         "pharmacy": ["ឱសថស្ថាន", "ao-sot-ta-sthan"],
-        "doctor": ["ខ្ញុំត្រូវការគ្រូពេទ្យ", "knyom trov-kar kru-pet"]
+        "doctor": ["ខ្ញុំត្រូវការគ្រូពេទ្យ", "knyom trov-kar kru-pet"],
+        "one": ["ម្នាក់", "m-neak"]
       }
     },
     "lo": {
@@ -439,7 +461,8 @@
         "price": ["ເທົ່າໃດ?", "tao dai"],
         "no": ["ບໍ່ ຂອບໃຈ", "bor, kop jai"],
         "pharmacy": ["ຮ້ານຂາຍຢາ", "hahn khai yah"],
-        "doctor": ["ຂ້ອຍຕ້ອງການໝໍ", "khoy tong-kahn mor"]
+        "doctor": ["ຂ້ອຍຕ້ອງການໝໍ", "khoy tong-kahn mor"],
+        "one": ["ຄົນດຽວ", "kon dee-o"]
       }
     },
     "ne": {
@@ -454,7 +477,8 @@
         "price": ["कति हो?", "ka-ti ho"],
         "no": ["पर्दैन, धन्यवाद", "par-dai-na, dhun-ya-baad"],
         "pharmacy": ["औषधि पसल", "au-sha-dhi pa-sal"],
-        "doctor": ["मलाई डाक्टर चाहियो", "ma-lai daak-tar chaa-hi-yo"]
+        "doctor": ["मलाई डाक्टर चाहियो", "ma-lai daak-tar chaa-hi-yo"],
+        "one": ["एक जना", "ek ja-na"]
       }
     },
     "hi": {
@@ -469,7 +493,8 @@
         "price": ["कितने का है?", "kit-nay ka hai"],
         "no": ["नहीं, धन्यवाद", "na-heen, dhun-ya-vaad"],
         "pharmacy": ["मेडिकल स्टोर", "may-di-kal store"],
-        "doctor": ["मुझे डॉक्टर चाहिए", "mu-jhe doc-tor chaa-hi-ye"]
+        "doctor": ["मुझे डॉक्टर चाहिए", "mu-jhe doc-tor chaa-hi-ye"],
+        "one": ["एक व्यक्ति", "ek vyak-tee"]
       },
       "f": {
         "dont": "मैं ये नहीं खाता/खाती:",
@@ -513,7 +538,8 @@
         "price": ["எவ்வளவு?", "ev-va-la-voo"],
         "no": ["வேண்டாம், நன்றி", "vain-daam, nun-dree"],
         "pharmacy": ["மருந்தகம்", "ma-run-tha-gam"],
-        "doctor": ["எனக்கு டாக்டர் வேண்டும்", "e-nak-ku daak-tar vaen-dum"]
+        "doctor": ["எனக்கு டாக்டர் வேண்டும்", "e-nak-ku daak-tar vaen-dum"],
+        "one": ["ஒருவர்", "o-ru-var"]
       }
     },
     "bn": {
@@ -528,7 +554,8 @@
         "price": ["কত দাম?", "ko-to daam"],
         "no": ["না, ধন্যবাদ", "na, dhon-no-baad"],
         "pharmacy": ["ফার্মেসি", "far-me-si"],
-        "doctor": ["আমার ডাক্তার দরকার", "aa-mar daak-tar dor-kar"]
+        "doctor": ["আমার ডাক্তার দরকার", "aa-mar daak-tar dor-kar"],
+        "one": ["একজন", "ek-jon"]
       }
     },
     "si": {
@@ -543,7 +570,8 @@
         "price": ["කීයද?", "kee-ya-da"],
         "no": ["එපා, ස්තූතියි", "eh-paa, stoo-tee-yi"],
         "pharmacy": ["ෆාමසිය", "faa-ma-si-ya"],
-        "doctor": ["මට දොස්තර කෙනෙක් ඕනේ", "ma-ta dos-ta-ra ke-nek o-ne"]
+        "doctor": ["මට දොස්තර කෙනෙක් ඕනේ", "ma-ta dos-ta-ra ke-nek o-ne"],
+        "one": ["එක්කෙනයි", "ek-ke-na-yi"]
       }
     },
     "ar": {
@@ -558,7 +586,8 @@
         "price": ["بكم؟", "bi-kam"],
         "no": ["لا، شكراً", "la, shook-ran"],
         "pharmacy": ["صيدلية", "say-da-lee-ya"],
-        "doctor": ["أحتاج إلى طبيب", "ah-taj ila ta-beeb"]
+        "doctor": ["أحتاج إلى طبيب", "ah-taj ila ta-beeb"],
+        "one": ["شخص واحد", "shakhs WAH-hid"]
       },
       "f": {
         "dont": "لا آكل:",
@@ -602,7 +631,8 @@
         "price": ["چنده؟", "chan-de"],
         "no": ["نه، ممنون", "na, mam-noon"],
         "pharmacy": ["داروخانه", "daa-roo-khaa-ne"],
-        "doctor": ["به دکتر نیاز دارم", "be dok-tor ni-yaaz daa-ram"]
+        "doctor": ["به دکتر نیاز دارم", "be dok-tor ni-yaaz daa-ram"],
+        "one": ["یک نفر", "yek na-FAR"]
       }
     },
     "he": {
@@ -617,7 +647,8 @@
         "price": ["כמה זה עולה?", "ka-ma zeh oh-leh"],
         "no": ["לא, תודה", "lo, toh-da"],
         "pharmacy": ["בית מרקחת", "beit mir-ka-khat"],
-        "doctor": ["אני צריך רופא", "a-ni tsa-rikh ro-fe"]
+        "doctor": ["אני צריך רופא", "a-ni tsa-rikh ro-fe"],
+        "one": ["אחד, בבקשה", "eh-KHAD, be-va-ka-SHA"]
       },
       "f": {
         "dont": "אני לא אוכל/ת:",
@@ -661,7 +692,8 @@
         "price": ["Ne kadar?", "neh ka-dar"],
         "no": ["Hayır, teşekkürler", "ha-yur, teh-shek-kur-ler"],
         "pharmacy": ["Eczane", "ej-zah-neh"],
-        "doctor": ["Doktora ihtiyacım var", "dok-to-ra ih-ti-ya-jum var"]
+        "doctor": ["Doktora ihtiyacım var", "dok-to-ra ih-ti-ya-jum var"],
+        "one": ["Bir kişi", "beer kee-SHEE"]
       },
       "f": {
         "dont": "Bunları yemiyorum:",
@@ -705,7 +737,8 @@
         "price": ["Πόσο κάνει;", "PO-so KA-nee"],
         "no": ["Όχι, ευχαριστώ", "O-hee, ef-ha-ree-STO"],
         "pharmacy": ["Φαρμακείο", "far-ma-kee-o"],
-        "doctor": ["Χρειάζομαι γιατρό", "khree-a-zo-meh ya-tro"]
+        "doctor": ["Χρειάζομαι γιατρό", "khree-a-zo-meh ya-tro"],
+        "one": ["Ένα άτομο", "EH-na AH-to-mo"]
       },
       "f": {
         "dont": "Δεν τρώω:",
@@ -749,7 +782,8 @@
         "price": ["Quanto costa?", "KWAN-toh KOS-tah"],
         "no": ["No, grazie", "no, GRAH-tsee-eh"],
         "pharmacy": ["Farmacia", "far-ma-chee-a"],
-        "doctor": ["Ho bisogno di un medico", "oh bee-zon-yo dee oon meh-dee-ko"]
+        "doctor": ["Ho bisogno di un medico", "oh bee-zon-yo dee oon meh-dee-ko"],
+        "one": ["Uno, per favore", "OO-no, pehr fa-VO-reh"]
       },
       "f": {
         "dont": "Non mangio:",
@@ -793,7 +827,8 @@
         "price": ["¿Cuánto cuesta?", "KWAN-toh KWES-ta"],
         "no": ["No, gracias", "no, GRAH-see-as"],
         "pharmacy": ["Farmacia", "far-ma-see-a"],
-        "doctor": ["Necesito un médico", "neh-seh-see-to oon meh-dee-ko"]
+        "doctor": ["Necesito un médico", "neh-seh-see-to oon meh-dee-ko"],
+        "one": ["Una persona, por favor", "OO-na pehr-SO-na, por fa-VOR"]
       },
       "f": {
         "dont": "No como:",
@@ -837,7 +872,8 @@
         "price": ["Quanto custa?", "KWAN-too KOOSH-ta"],
         "no": ["Não, obrigado", "now, oh-bree-GAH-doo"],
         "pharmacy": ["Farmácia", "far-ma-see-a"],
-        "doctor": ["Preciso de um médico", "pre-see-zo de oom meh-dee-ko"]
+        "doctor": ["Preciso de um médico", "pre-see-zo de oom meh-dee-ko"],
+        "one": ["Uma pessoa, por favor", "OO-ma peh-SO-a, poor fa-VOR"]
       },
       "f": {
         "dont": "Não como:",
@@ -881,7 +917,8 @@
         "price": ["Quanto custa?", "KWAN-too KOOS-ta"],
         "no": ["Não, obrigado", "now, oh-bree-GAH-doo"],
         "pharmacy": ["Farmácia", "far-ma-see-a"],
-        "doctor": ["Preciso de um médico", "pre-see-zo jee oom meh-jee-ko"]
+        "doctor": ["Preciso de um médico", "pre-see-zo jee oom meh-jee-ko"],
+        "one": ["Uma pessoa, por favor", "OO-ma peh-SO-a, poor fa-VOR"]
       },
       "f": {
         "dont": "Não como:",
@@ -925,7 +962,8 @@
         "price": ["C'est combien ?", "say kom-BYAN"],
         "no": ["Non, merci", "non, mehr-SEE"],
         "pharmacy": ["Pharmacie", "far-ma-see"],
-        "doctor": ["J'ai besoin d'un médecin", "zhay buh-zwan dun med-san"]
+        "doctor": ["J'ai besoin d'un médecin", "zhay buh-zwan dun med-san"],
+        "one": ["Une personne, s’il vous plaît", "oon pehr-SON, seel voo PLEH"]
       },
       "f": {
         "dont": "Je ne mange pas :",
@@ -969,7 +1007,8 @@
         "price": ["Wie viel kostet das?", "vee feel KOS-tet das"],
         "no": ["Nein, danke", "nine, DAHN-kuh"],
         "pharmacy": ["Apotheke", "ah-po-tay-ke"],
-        "doctor": ["Ich brauche einen Arzt", "ikh brow-khe eye-nen artst"]
+        "doctor": ["Ich brauche einen Arzt", "ikh brow-khe eye-nen artst"],
+        "one": ["Für eine Person, bitte", "fewr EYE-neh per-ZOHN, BIT-teh"]
       },
       "f": {
         "dont": "Ich esse nicht:",
@@ -1013,7 +1052,8 @@
         "price": ["Hoeveel kost het?", "HOO-fayl kost et"],
         "no": ["Nee, dank u", "nay, dahnk oo"],
         "pharmacy": ["Apotheek", "ah-po-tayk"],
-        "doctor": ["Ik heb een dokter nodig", "ik hep un dok-ter no-dikh"]
+        "doctor": ["Ik heb een dokter nodig", "ik hep un dok-ter no-dikh"],
+        "one": ["Voor één persoon, graag", "vor ayn pehr-SOHN, khrahkh"]
       },
       "f": {
         "dont": "Ik eet geen:",
@@ -1057,7 +1097,8 @@
         "price": ["Kolik to stojí?", "KO-lik to STO-yee"],
         "no": ["Ne, děkuji", "neh, DYEH-koo-yi"],
         "pharmacy": ["Lékárna", "leh-kar-na"],
-        "doctor": ["Potřebuji lékaře", "pot-rzhe-bu-yi leh-ka-rzhe"]
+        "doctor": ["Potřebuji lékaře", "pot-rzhe-bu-yi leh-ka-rzhe"],
+        "one": ["Pro jednoho, prosím", "pro YED-no-ho, PRO-seem"]
       },
       "f": {
         "dont": "Nejím:",
@@ -1101,7 +1142,8 @@
         "price": ["Koľko to stojí?", "KOL-ko to STO-yee"],
         "no": ["Nie, ďakujem", "nyeh, DYA-koo-yem"],
         "pharmacy": ["Lekáreň", "le-ka-ren"],
-        "doctor": ["Potrebujem lekára", "pot-re-bu-yem le-ka-ra"]
+        "doctor": ["Potrebujem lekára", "pot-re-bu-yem le-ka-ra"],
+        "one": ["Pre jedného, prosím", "preh YED-nay-ho, PRO-seem"]
       }
     },
     "pl": {
@@ -1116,7 +1158,8 @@
         "price": ["Ile kosztuje?", "EE-leh kosh-TOO-yeh"],
         "no": ["Nie, dziękuję", "nyeh, jen-KOO-yeh"],
         "pharmacy": ["Apteka", "ap-te-ka"],
-        "doctor": ["Potrzebuję lekarza", "pot-she-bu-ye le-ka-zha"]
+        "doctor": ["Potrzebuję lekarza", "pot-she-bu-ye le-ka-zha"],
+        "one": ["Dla jednej osoby, proszę", "dla YED-ney o-SO-bi, PRO-sheh"]
       },
       "f": {
         "dont": "Nie jem:",
@@ -1160,7 +1203,8 @@
         "price": ["Mennyibe kerül?", "MEN-nyi-beh KEH-rul"],
         "no": ["Nem, köszönöm", "nem, KUH-suh-num"],
         "pharmacy": ["Gyógyszertár", "dyoj-ser-tar"],
-        "doctor": ["Orvosra van szükségem", "or-vosh-ro von sook-shay-gem"]
+        "doctor": ["Orvosra van szükségem", "or-vosh-ro von sook-shay-gem"],
+        "one": ["Egy főre, kérem", "edj FUH-reh, KAY-rem"]
       },
       "f": {
         "dont": "Nem eszem:",
@@ -1204,7 +1248,8 @@
         "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
         "no": ["Ne, hvala", "neh, HVAH-la"],
         "pharmacy": ["Ljekarna", "lye-kar-na"],
-        "doctor": ["Trebam liječnika", "tre-bam lee-yech-nee-ka"]
+        "doctor": ["Trebam liječnika", "tre-bam lee-yech-nee-ka"],
+        "one": ["Za jednu osobu, molim", "za YED-noo O-so-boo, MO-leem"]
       },
       "f": {
         "dont": "Ne jedem:",
@@ -1248,7 +1293,8 @@
         "price": ["Koliko košta?", "KO-lee-ko KOSH-ta"],
         "no": ["Ne, hvala", "neh, HVAH-la"],
         "pharmacy": ["Apoteka", "a-po-te-ka"],
-        "doctor": ["Trebam doktora", "tre-bam dok-to-ra"]
+        "doctor": ["Trebam doktora", "tre-bam dok-to-ra"],
+        "one": ["Za jednu osobu, molim", "za YED-noo O-so-boo, MO-leem"]
       }
     },
     "sr": {
@@ -1263,7 +1309,8 @@
         "price": ["Колико кошта?", "KO-lee-ko KOSH-ta"],
         "no": ["Не, хвала", "neh, HVAH-la"],
         "pharmacy": ["Апотека", "a-po-te-ka"],
-        "doctor": ["Треба ми лекар", "tre-ba mee le-kar"]
+        "doctor": ["Треба ми лекар", "tre-ba mee le-kar"],
+        "one": ["За једну особу, молим", "za YED-noo O-so-boo, MO-leem"]
       }
     },
     "sl": {
@@ -1278,7 +1325,8 @@
         "price": ["Koliko stane?", "ko-LEE-ko STAH-neh"],
         "no": ["Ne, hvala", "neh, HVAH-la"],
         "pharmacy": ["Lekarna", "le-kar-na"],
-        "doctor": ["Potrebujem zdravnika", "po-tre-bu-yem zdrav-nee-ka"]
+        "doctor": ["Potrebujem zdravnika", "po-tre-bu-yem zdrav-nee-ka"],
+        "one": ["Za eno osebo, prosim", "za EH-no o-SEH-bo, PRO-seem"]
       }
     },
     "mk": {
@@ -1293,7 +1341,8 @@
         "price": ["Колку чини?", "KOL-koo CHEE-nee"],
         "no": ["Не, благодарам", "neh, bla-GO-da-ram"],
         "pharmacy": ["Аптека", "ap-te-ka"],
-        "doctor": ["Ми треба лекар", "mee tre-ba le-kar"]
+        "doctor": ["Ми треба лекар", "mee tre-ba le-kar"],
+        "one": ["За едно лице, ве молам", "za ED-no LEE-tseh, veh MO-lam"]
       }
     },
     "bg": {
@@ -1308,7 +1357,8 @@
         "price": ["Колко струва?", "KOL-ko STROO-va"],
         "no": ["Не, благодаря", "neh, bla-go-da-RYA"],
         "pharmacy": ["Аптека", "ap-te-ka"],
-        "doctor": ["Трябва ми лекар", "tryab-va mi le-kar"]
+        "doctor": ["Трябва ми лекар", "tryab-va mi le-kar"],
+        "one": ["За един, моля", "za eh-DEEN, MO-lya"]
       }
     },
     "ro": {
@@ -1323,7 +1373,8 @@
         "price": ["Cât costă?", "kuht KOS-tuh"],
         "no": ["Nu, mulțumesc", "noo, mool-tsoo-MESK"],
         "pharmacy": ["Farmacie", "far-ma-chee-e"],
-        "doctor": ["Am nevoie de un doctor", "am ne-vo-ye de oon dok-tor"]
+        "doctor": ["Am nevoie de un doctor", "am ne-vo-ye de oon dok-tor"],
+        "one": ["O persoană, vă rog", "o pehr-SWA-nuh, vuh rog"]
       }
     },
     "sq": {
@@ -1338,7 +1389,8 @@
         "price": ["Sa kushton?", "sa koosh-TON"],
         "no": ["Jo, faleminderit", "yo, fa-leh-meen-DEH-reet"],
         "pharmacy": ["Farmaci", "far-ma-tsee"],
-        "doctor": ["Kam nevojë për mjek", "kam ne-vo-yuh pur myek"]
+        "doctor": ["Kam nevojë për mjek", "kam ne-vo-yuh pur myek"],
+        "one": ["Një person, ju lutem", "nyuh pehr-SON, yoo LOO-tem"]
       }
     },
     "ka": {
@@ -1353,7 +1405,8 @@
         "price": ["რა ღირს?", "ra ghirs"],
         "no": ["არა, მადლობა", "A-ra, mad-LO-ba"],
         "pharmacy": ["აფთიაქი", "ap-ti-a-ki"],
-        "doctor": ["ექიმი მჭირდება", "e-ki-mi mchir-de-ba"]
+        "doctor": ["ექიმი მჭირდება", "e-ki-mi mchir-de-ba"],
+        "one": ["ერთი ადამიანი", "er-ti a-da-mi-a-ni"]
       }
     },
     "hy": {
@@ -1368,7 +1421,8 @@
         "price": ["Ի՞նչ արժե", "inch ar-ZHEH"],
         "no": ["Ոչ, շնորհակալություն", "voch, shnor-ha-ka-loo-TYOON"],
         "pharmacy": ["Դեղատուն", "degh-a-toon"],
-        "doctor": ["Ինձ բժիշկ է պետք", "indz bzhishk e petk"]
+        "doctor": ["Ինձ բժիշկ է պետք", "indz bzhishk e petk"],
+        "one": ["Մեկ հոգի", "mek ho-GEE"]
       }
     },
     "az": {
@@ -1383,7 +1437,8 @@
         "price": ["Neçəyədir?", "neh-cheh-YEH-deer"],
         "no": ["Xeyr, təşəkkür edirəm", "khayr, teh-shek-KOOR eh-dee-REM"],
         "pharmacy": ["Aptek", "ap-tek"],
-        "doctor": ["Mənə həkim lazımdır", "me-ne he-kim la-zum-dur"]
+        "doctor": ["Mənə həkim lazımdır", "me-ne he-kim la-zum-dur"],
+        "one": ["Bir nəfər", "beer na-FAR"]
       }
     },
     "ru": {
@@ -1398,7 +1453,8 @@
         "price": ["Сколько стоит?", "SKOL-ka STO-eet"],
         "no": ["Нет, спасибо", "nyet, spa-SEE-ba"],
         "pharmacy": ["Аптека", "ap-tye-ka"],
-        "doctor": ["Мне нужен врач", "mnye noo-zhen vrach"]
+        "doctor": ["Мне нужен врач", "mnye noo-zhen vrach"],
+        "one": ["Один человек", "a-DEEN chee-la-VYEK"]
       },
       "f": {
         "dont": "Я не ем:",
@@ -1442,7 +1498,8 @@
         "price": ["Qancha turadi?", "kan-CHA too-ra-DEE"],
         "no": ["Yo'q, rahmat", "yok, rakh-MAT"],
         "pharmacy": ["Dorixona", "do-ri-kho-na"],
-        "doctor": ["Menga shifokor kerak", "men-ga shi-fo-kor ke-rak"]
+        "doctor": ["Menga shifokor kerak", "men-ga shi-fo-kor ke-rak"],
+        "one": ["Bir kishi", "beer kee-SHEE"]
       }
     },
     "sw": {
@@ -1457,7 +1514,8 @@
         "price": ["Bei gani?", "bay GA-nee"],
         "no": ["Hapana, asante", "ha-PA-na, a-SAN-teh"],
         "pharmacy": ["Duka la dawa", "doo-ka la da-wa"],
-        "doctor": ["Nahitaji daktari", "na-hee-ta-jee dak-ta-ree"]
+        "doctor": ["Nahitaji daktari", "na-hee-ta-jee dak-ta-ree"],
+        "one": ["Mtu mmoja", "m-too m-MO-ja"]
       }
     },
     "am": {
@@ -1472,7 +1530,8 @@
         "price": ["ስንት ነው?", "sint NEW"],
         "no": ["አይ፣ አመሰግናለሁ", "ay, a-meh-seg-NA-leh-hu"],
         "pharmacy": ["ፋርማሲ", "far-ma-si"],
-        "doctor": ["ሐኪም ያስፈልገኛል", "ha-kim yas-fel-li-ge-nal"]
+        "doctor": ["ሐኪም ያስፈልገኛል", "ha-kim yas-fel-li-ge-nal"],
+        "one": ["አንድ ሰው", "and sew"]
       }
     },
     "mg": {
@@ -1483,7 +1542,8 @@
         "thanks": ["Misaotra", "mee-SOH-tra"],
         "sorry": ["Azafady", "a-za-FA-dee"],
         "price": ["Ohatrinona?", "oh-a-TREEN-na"],
-        "no": ["Tsia, misaotra", "tsee, mee-SOH-tra"]
+        "no": ["Tsia, misaotra", "tsee, mee-SOH-tra"],
+        "one": ["Olona iray", "OO-loo-na EE-ray"]
       }
     },
     "rw": {
@@ -1494,7 +1554,8 @@
         "thanks": ["Murakoze", "moo-ra-KO-zeh"],
         "sorry": ["Mbabarira", "mba-ba-REE-ra"],
         "price": ["Ni angahe?", "nee an-GA-heh"],
-        "no": ["Oya, murakoze", "O-ya, moo-ra-KO-zeh"]
+        "no": ["Oya, murakoze", "O-ya, moo-ra-KO-zeh"],
+        "one": ["Umuntu umwe", "oo-MOON-too OOM-weh"]
       }
     },
     "da": {
@@ -1509,7 +1570,8 @@
         "price": ["Hvad koster det?", "va KOS-ter deh"],
         "no": ["Nej tak", "nye tahk"],
         "pharmacy": ["Apotek", "ah-po-tek"],
-        "doctor": ["Jeg har brug for en læge", "yai har broo for en lay-e"]
+        "doctor": ["Jeg har brug for en læge", "yai har broo for en lay-e"],
+        "one": ["Én person, tak", "ayn pehr-SOHN, tahk"]
       },
       "h": {
         "hurt": "Det gør ondt her",
@@ -1534,7 +1596,8 @@
         "price": ["Vad kostar det?", "va KOS-tar deh"],
         "no": ["Nej tack", "nay tahk"],
         "pharmacy": ["Apotek", "ah-po-tek"],
-        "doctor": ["Jag behöver en läkare", "yah be-hur-ver en lair-ka-re"]
+        "doctor": ["Jag behöver en läkare", "yah be-hur-ver en lair-ka-re"],
+        "one": ["En person, tack", "ehn pehr-SOON, tahk"]
       },
       "h": {
         "hurt": "Det gör ont här",
@@ -1559,7 +1622,8 @@
         "price": ["Hva koster det?", "va KOS-ter deh"],
         "no": ["Nei takk", "nay tahk"],
         "pharmacy": ["Apotek", "ah-po-tek"],
-        "doctor": ["Jeg trenger en lege", "yai tren-ger en lay-ge"]
+        "doctor": ["Jeg trenger en lege", "yai tren-ger en lay-ge"],
+        "one": ["Én person, takk", "ayn pehr-SOON, tahk"]
       },
       "h": {
         "hurt": "Det gjør vondt her",
@@ -1584,7 +1648,8 @@
         "price": ["Paljonko se maksaa?", "PAL-yon-ko seh MAK-saa"],
         "no": ["Ei kiitos", "ay KEE-tos"],
         "pharmacy": ["Apteekki", "ap-tayk-ki"],
-        "doctor": ["Tarvitsen lääkärin", "tar-vit-sen laa-ka-rin"]
+        "doctor": ["Tarvitsen lääkärin", "tar-vit-sen laa-ka-rin"],
+        "one": ["Yksi henkilö", "UK-si HEN-ki-luh"]
       }
     },
     "is": {
@@ -1599,7 +1664,8 @@
         "price": ["Hvað kostar þetta?", "kvath KOS-tar THET-ta"],
         "no": ["Nei takk", "nay tahk"],
         "pharmacy": ["Apótek", "ah-po-tek"],
-        "doctor": ["Ég þarf lækni", "yeg tharf laik-ni"]
+        "doctor": ["Ég þarf lækni", "yeg tharf laik-ni"],
+        "one": ["Einn, takk", "aytn, tahk"]
       }
     },
     "et": {
@@ -1614,7 +1680,8 @@
         "price": ["Kui palju see maksab?", "kwee PAL-yoo seh MAK-sab"],
         "no": ["Ei, aitäh", "ay, EYE-tah"],
         "pharmacy": ["Apteek", "ap-teek"],
-        "doctor": ["Mul on arsti vaja", "mul on ars-ti va-ya"]
+        "doctor": ["Mul on arsti vaja", "mul on ars-ti va-ya"],
+        "one": ["Üks inimene", "ewks IN-i-meh-neh"]
       }
     },
     "lv": {
@@ -1629,7 +1696,8 @@
         "price": ["Cik tas maksā?", "tsik tas MAK-sah"],
         "no": ["Nē, paldies", "neh, PAL-dee-es"],
         "pharmacy": ["Aptieka", "ap-tie-ka"],
-        "doctor": ["Man vajag ārstu", "man va-yag aar-stu"]
+        "doctor": ["Man vajag ārstu", "man va-yag aar-stu"],
+        "one": ["Vienam, lūdzu", "VYEH-nam, LOOD-zoo"]
       }
     },
     "lt": {
@@ -1644,7 +1712,8 @@
         "price": ["Kiek kainuoja?", "kyek kai-NWO-ya"],
         "no": ["Ne, ačiū", "neh, AH-choo"],
         "pharmacy": ["Vaistinė", "vais-ti-ney"],
-        "doctor": ["Man reikia gydytojo", "man rey-kia gee-dee-to-yo"]
+        "doctor": ["Man reikia gydytojo", "man rey-kia gee-dee-to-yo"],
+        "one": ["Vienam, prašau", "vyeh-NAHM, pra-SHOW"]
       }
     },
     "fo": {
@@ -1654,7 +1723,8 @@
         "hello": ["Hey", "hay"],
         "thanks": ["Takk", "tahk"],
         "sorry": ["Orsaka", "OR-sa-ka"],
-        "no": ["Nei takk", "nai tahk"]
+        "no": ["Nei takk", "nai tahk"],
+        "one": ["Ein persónur", "ayn PEHR-sow-noor"]
       }
     },
     "dz": {
@@ -1662,7 +1732,8 @@
       "voice": "dz-BT",
       "p": {
         "hello": ["Kuzuzangpo la", "koo-zoo-ZANG-po la"],
-        "thanks": ["Kadrinchey la", "ka-DRIN-chey la"]
+        "thanks": ["Kadrinchey la", "ka-DRIN-chey la"],
+        "one": ["Mi chi", "mee chee"]
       }
     },
     "sm": {
@@ -1671,7 +1742,8 @@
       "p": {
         "hello": ["Talofa", "ta-LO-fa"],
         "thanks": ["Fa'afetai", "fa-a-feh-TAI"],
-        "sorry": ["Tulou", "too-LO-oo"]
+        "sorry": ["Tulou", "too-LO-oo"],
+        "one": ["Toʻatasi", "to-a-TA-si"]
       }
     },
     "fj": {
@@ -1680,7 +1752,8 @@
       "p": {
         "hello": ["Bula", "MBOO-la"],
         "thanks": ["Vinaka", "vee-NA-ka"],
-        "sorry": ["Tulou", "too-LO-oo"]
+        "sorry": ["Tulou", "too-LO-oo"],
+        "one": ["Dua ga", "NDOO-a nga"]
       }
     },
     "rar": {
@@ -1688,7 +1761,8 @@
       "voice": "rar-CK",
       "p": {
         "hello": ["Kia orana", "kee-a o-RA-na"],
-        "thanks": ["Meitaki", "may-TAH-kee"]
+        "thanks": ["Meitaki", "may-TAH-kee"],
+        "one": ["Taʻi tangata", "TA-ee TA-nga-ta"]
       }
     },
     "bi": {
@@ -1697,7 +1771,8 @@
       "p": {
         "hello": ["Halo", "HA-lo"],
         "thanks": ["Tangkyu tumas", "TANG-kyoo too-MAS"],
-        "sorry": ["Sori", "SO-ree"]
+        "sorry": ["Sori", "SO-ree"],
+        "one": ["Wan man nomo", "wan man NO-mo"]
       }
     }
   },
