@@ -81,6 +81,13 @@ const crowds = (await readJson('data/crowd.json')).places;
 for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = crowds[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
+// Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
+// feel tags (data/moods.json): the Choose ranking, mood pictures and the compare page read them.
+const moodData = await readJson('data/moods.json');
+for (const c of cities) {
+  const m = moodData.cities[c.id];
+  if (m) ((c.mood = m.mood), (c.feel = m.feel));
+}
 const climate = (await readJson('data/climate.json')).cities;
 for (const c of cities) if (climate[c.id]) c.climate = climate[c.id];
 // Each city's time zone (data/tz.json, scripts/city-tz.mjs) for the body clock helper
@@ -299,6 +306,7 @@ const parts = {
   gallery,
   popularity: await readJson('data/popularity.json'),
   countryArrivals: await readJson('data/country-arrivals.json'),
+  feel: moodData.tags,
   costs: withZones(withFx(await readJson('data/costs.json'), await readJson('data/fx.json'))),
   world: await readJson('data/world.geojson'),
   stories: await readJson('data/stories.json'),

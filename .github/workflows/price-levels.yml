@@ -1,0 +1,28 @@
+name: Fetch price levels
+
+# Fetch country price levels (World Bank PPPs) into data/price-levels.json and commit them to the
+# branch it ran on. Run by hand from Actions; the World Bank updates these once a year.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-price-levels.mjs
+      - run: |
+          if git diff --quiet -- data/price-levels.json && git ls-files --error-unmatch data/price-levels.json >/dev/null 2>&1; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/price-levels.json
+          git commit -m "Fetch country price levels (World Bank)"
+          git pull --rebase
+          git push

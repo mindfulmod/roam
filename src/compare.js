@@ -46,9 +46,13 @@ function cpFacts(c, o, m) {
     w = c.climate,
     d = c.dailyBudget;
   return {
-    feel: MOODS.map(([k]) => k)
-      .sort((a, b) => (ms[b] || 0) - (ms[a] || 0))
-      .slice(0, 2),
+    // The city's own three feel tags (data/moods.json); older data falls back to its top moods.
+    feel: c.feel?.length
+      ? c.feel.map((t) => ['tag', t])
+      : MOODS.map(([k]) => k)
+          .sort((a, b) => (ms[b] || 0) - (ms[a] || 0))
+          .slice(0, 2)
+          .map((k) => ['mood', k]),
     wx: w ? { hi: w.hi[m], lo: w.lo[m], wet: w.wet[m] } : null,
     best: c.bestMonths.includes(m + 1),
     day: d ? toUSD((d[0] + d[1]) / 2, c.currency) : null,
@@ -146,8 +150,12 @@ function renderCompare(arg = '') {
     },
     wins = cs.map((_, i) => CP_WINS.filter(([k]) => best[k].includes(i)).slice(0, 2)),
     n = cs.length,
-    mood = (k) =>
-      `<span class="cp-mood">${photoTag(moodCover(k), '', true, true)}<small>${MOODS.find((x) => x[0] === k)[1]}</small></span>`;
+    mood = (c, [kind, k]) => {
+      if (kind === 'mood')
+        return `<span class="cp-mood">${photoTag(moodCover(k), '', true, true)}<small>${MOODS.find((x) => x[0] === k)[1]}</small></span>`;
+      const pic = feelPhoto(c, k);
+      return `<span class="cp-mood">${pic ? photoTag(pic, '', true, true) : `<span class="photo cp-mood-ico" aria-hidden="true">${icon('heart')}</span>`}<small>${esc(FEEL[k]?.label || k)}</small></span>`;
+    };
 
   const heads = `<div class="cp-heads" style="--n:${n}">${cs
     .map(
@@ -165,7 +173,9 @@ function renderCompare(arg = '') {
       'feel',
       'heart',
       'Feels like',
-      f.map((x) => `<span class="cp-moods">${x.feel.map(mood).join('')}</span>`),
+      f.map(
+        (x, i) => `<span class="cp-moods">${x.feel.map((t) => mood(cs[i], t)).join('')}</span>`,
+      ),
     ),
     cpRow(
       'wx',
@@ -261,8 +271,23 @@ function renderCompare(arg = '') {
   cpWatchNames();
 }
 
+// A picture for a feel tag from the city's own places: the first (best ranked) place whose name
+// or summary fits the tag's pattern and has a photo; else the city's photo for its first tag.
+const FEEL = DATA.feel || {},
+  feelRe = {};
+function feelPhoto(c, tag) {
+  const t = FEEL[tag];
+  if (!t) return null;
+  const re = (feelRe[tag] ??= new RegExp(t.find, 'i')),
+    hit = c.items
+      .map((x) => P[x.id])
+      .find((p) => p && PHOTO[p.id] && re.test(p.name + ' ' + (p.summary || '')));
+  return hit ? hit.id : c.feel?.[0] === tag && PHOTO[c.id] ? c.id : null;
+}
+
 // On a city page: "Torn between?" with the nearby cities most like it, one tap to side by side.
-// Like = shares one of its two strongest moods; nearby first, as that is the choice people weigh.
+// Like = shares feel tags (then one of its two strongest moods); nearby first among equals, as
+// that is the choice people weigh.
 function cpTop(id) {
   const ms = moodScores()[id] || {};
   return MOODS.map(([k]) => k)
@@ -272,7 +297,13 @@ function cpTop(id) {
 function cpSuggest(c) {
   const mine = cpTop(c.id),
     near = CITIES.filter((x) => x.id !== c.id)
-      .map((x) => ({ x, km: hav(c, x), like: cpTop(x.id).some((k) => mine.includes(k)) }))
+      .map((x) => ({
+        x,
+        km: hav(c, x),
+        like:
+          2 * (x.feel || []).filter((t) => c.feel?.includes(t)).length +
+          cpTop(x.id).filter((k) => mine.includes(k)).length,
+      }))
       .filter((o) => o.km < 2500)
       .sort((a, b) => b.like - a.like || a.km - b.km)
       .slice(0, 3)

@@ -68,6 +68,20 @@ test('compare: three cities, a winner per row, bad links go home', async () => {
   );
   assert.deepEqual(fly, [false, true, false]);
   assert.ok((await page.locator('.cp-wins em').count()) >= 3, 'wins shown as stamps');
+  // Each city reads as itself (its own three feel tags, data/moods.json), not "Food / Big city".
+  const feel = await page.$$eval('.cp-row[data-row="feel"] .cp-cell', (c) =>
+    c.map((x) => [...x.querySelectorAll('.cp-mood small')].map((s) => s.textContent).join(' / ')),
+  );
+  assert.deepEqual(feel, [
+    'Temples / Gardens / Crafts',
+    'Viewpoints / Cafés / Trams',
+    'Street food / Temples / Nightlife',
+  ]);
+  // Day costs follow one price model (data/day-costs.json): Kyoto costs more a day than Bangkok.
+  const day = await page.$$eval('.cp-row[data-row="day"] .cp-cell', (c) =>
+    c.map((x) => Number(x.textContent.replace(/[^\d]/g, ''))),
+  );
+  assert.ok(day[0] > day[2], `Kyoto ${day[0]} above Bangkok ${day[2]}`);
   await page.evaluate(() => (location.hash = '#/compare/kyoto,nowhere'));
   await page.waitForFunction(() => location.hash === '#/');
   assert.deepEqual(page.errors, []);
