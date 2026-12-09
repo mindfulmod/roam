@@ -1,12 +1,9 @@
 name: Fetch price levels
 
 # Fetch country price levels (World Bank PPPs) into data/price-levels.json and commit them to the
-# branch it ran on. Run by hand (or on a push that changes the script); the data changes once a year.
+# branch it ran on. Run by hand from Actions; the World Bank updates these once a year.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: [scripts/fetch-price-levels.mjs]
 
 permissions:
   contents: write
