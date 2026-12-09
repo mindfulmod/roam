@@ -178,11 +178,13 @@ function nnSheet() {
     nnState.mood === 'rest' && st && Number.isFinite(st.lat) && from.key !== 'stay'
       ? `<li class="nn-item nn-home"><span class="nn-pic nn-bed">${icon('moon')}</span><span class="nn-name"><b>Back to your stay</b></span><span class="nn-walk">${icon('walk')}${nnWalkText(nnWalk(hav(from, st)))}</span>${external(nnGo(from, st, nnWalk(hav(from, st)) > 45), 'Go', 'btn light small nn-go')}</li>`
       : '';
+  // "Easy alone" only marks places when it sets them apart (not in Tokyo, where nearly all are).
+  const soMark = rows.filter(({ p }) => p.kind === 'eat' && soEasy(p)).length * 2 < rows.length;
   const list = rows.length
     ? rows
         .map(
           ({ p, min, late }) =>
-            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${late ? `<small>${icon('clock')}${nnBest(p)}</small>` : S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
+            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${late ? `<small>${icon('clock')}${nnBest(p)}</small>` : S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : soMark && p.kind === 'eat' && soEasy(p) ? `<small class="nn-solo">${icon('solo')}Easy alone</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
         )
         .join('')
     : rain

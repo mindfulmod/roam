@@ -32,7 +32,7 @@ test('city page: After dark card for Bangkok', async () => {
   const names = await page.$$eval('.sf-trick > summary span', (s) => s.map((x) => x.textContent));
   assert.deepEqual(names, ['The palace is closed', 'No meter', 'Ping pong shows']);
   assert.match(await page.textContent('.sf-ride'), /Grab or Bolt/);
-  assert.ok(Boolean(await page.$('.safecard + .helpcard')));
+  assert.ok(Boolean(await page.$('.safecard + .solocard + .helpcard')));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });

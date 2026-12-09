@@ -16,6 +16,8 @@ const SAY_HELP = [
   ['pharmacy', 'Pharmacy', 'health'],
   ['doctor', 'I need a doctor', 'health'],
 ];
+// "Just me, one person" for eating alone (src/solo.js), shown from the On your own card.
+const SAY_ONE = [['one', 'Just me, one person', 'solo']];
 let sayAt = null;
 
 // Whether this phone can read a language aloud.
@@ -82,7 +84,7 @@ function sayWord(cid, key) {
 function sayShow(cid, key) {
   const w = sayWord(cid, key);
   if (!w) return;
-  const en = [...SAY_WORDS, ...SAY_HELP].find(([k]) => k === w.k)[1],
+  const en = [...SAY_WORDS, ...SAY_HELP, ...SAY_ONE].find(([k]) => k === w.k)[1],
     fromHelp = SAY_HELP.some(([k]) => k === w.k),
     inSheet = Boolean($('.say-sheet') || $('.help-sheet')),
     back = !inSheet

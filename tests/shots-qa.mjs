@@ -672,6 +672,13 @@ const scenes = {
   sfnaples: plain('#/city/naples?tab=arrival', { click: '#qg-safe' }),
   sfcairo: plain('#/city/cairo?tab=arrival', { click: '#qg-safe' }),
   sfnoguide: plain('#/city/jiufen?tab=arrival', { click: '#qg-safe' }),
+  // On your own: eating alone, Just me, places easy alone, meet people (Tokyo, Paris, a lodge
+  // country, a small town without places, the big Just me words).
+  sotokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-solo' }),
+  soparis: plain('#/city/paris?tab=arrival', { click: '#qg-solo' }),
+  sowindhoek: plain('#/city/windhoek?tab=arrival', { click: '#qg-solo' }),
+  sojiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-solo' }),
+  soone: plain('#/city/seoul?tab=arrival', { click: '.so-one' }),
   sftoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T19:30:00' }),
   sfmorning: plain('#/trip', { state: TRIP, clock: '2027-07-11T09:00:00' }),
   sfhelp: plain('#/trip', {
