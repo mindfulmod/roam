@@ -1,18 +1,79 @@
 {
   "openverse": true,
-  "candidates": ["alula-harrat-viewpoint", "everglades-evg-robert", "labuan-bajo-lab-cunca", "jeddah-hayy-jameel", "punta-cana-punta-cana-ojos", "geneva-gva-chocolate", "havana-hav-music", "nha-trang-nha-mud", "asuncion-asu-loma", "san-andres-sad-crab", "zakopane-zak-termy", "mancora-man-mud"],
+  "picks": {
+    "alula-harrat-viewpoint": {
+      "file": "ov:e9aabf89-41bf-41a1-b581-20ccc29eeef5"
+    },
+    "everglades-evg-robert": {
+      "file": "ov:e376a2b3-4b1e-4cfb-bf99-b8a18c33d927",
+      "caption": "A shake at Robert Is Here"
+    },
+    "labuan-bajo-lab-cunca": {
+      "file": "ov:ec956676-dfb3-4cf0-8682-75eabc07d189",
+      "caption": "The forest walk to Cunca Wulang"
+    },
+    "asuncion-asu-loma": {
+      "file": "Estacioneros del barrio San Jerónimo de Asunción.jpg",
+      "caption": "Easter singers in Loma San Jerónimo"
+    },
+    "nha-trang-nha-mud": {
+      "file": "ov:d92a124e-d80c-4f34-b98c-1b2d0a929bef",
+      "context": true,
+      "caption": "A mud bath in Vietnam",
+      "note": "Representative photo of a Vietnamese mud bath; not verified as Thap Ba."
+    },
+    "geneva-gva-chocolate": {
+      "file": "Chocolate Shop.jpg",
+      "context": true,
+      "caption": "A chocolate counter",
+      "note": "Representative photo (chocolate shop), not from Du Rhône."
+    },
+    "jeddah-hayy-jameel": {
+      "file": "Performing Art Centre Jeddah Saudi Arabia 003.jpg",
+      "context": true,
+      "caption": "An arts venue in Jeddah",
+      "note": "Another Jeddah arts venue; not Hayy Jameel itself."
+    },
+    "san-andres-sad-crab": {
+      "file": "San Andres y Providencia.JPG",
+      "context": true,
+      "caption": "A pier over the water on San Andrés",
+      "note": "Taken on the islands; not La Regatta itself."
+    }
+  },
+  "candidates": [
+    "havana-hav-music",
+    "punta-cana-punta-cana-ojos",
+    "zakopane-zak-termy",
+    "mancora-man-mud"
+  ],
   "queries": {
-    "alula-harrat-viewpoint": ["Harrat Viewpoint AlUla"],
-    "everglades-evg-robert": ["Robert Is Here Homestead"],
-    "labuan-bajo-lab-cunca": ["Cunca Wulang", "Flores Indonesia waterfall", "Manggarai waterfall"],
-    "jeddah-hayy-jameel": ["Hayy Jameel", "Art Jameel", "Jeddah art centre"],
-    "punta-cana-punta-cana-ojos": ["Ojos Indígenas", "Puntacana Ecological Foundation", "Indigenous Eyes lagoon"],
-    "geneva-gva-chocolate": ["Du Rhône Genève chocolat", "Geneva chocolate shop", "Swiss chocolate truffles shop"],
-    "havana-hav-music": ["Casa de la Música Habana", "Casa de la Musica Miramar Havana", "Havana salsa band live"],
-    "nha-trang-nha-mud": ["Thap Ba mud bath", "Nha Trang mud bath", "I-Resort Nha Trang", "mud bath Vietnam"],
-    "asuncion-asu-loma": ["Barrio San Jerónimo Asunción", "San Jerónimo Asunción", "Loma San Jeronimo Asuncion Paraguay"],
-    "san-andres-sad-crab": ["La Regatta San Andres Colombia", "San Andrés restaurant pier", "cangrejo San Andrés"],
-    "zakopane-zak-termy": ["Termy Chochołowskie", "Chochołów termy", "Tatra thermal pool", "Termy Bania Białka"],
-    "mancora-man-mud": ["Poza de barro Máncora", "mud bath Peru", "Mancora mud pool"]
+    "havana-hav-music": [
+      "Casa de la Música Havana",
+      "Casa de la Musica Centro Habana",
+      "Havana nightclub salsa",
+      "Miramar Havana Avenida Quinta"
+    ],
+    "punta-cana-punta-cana-ojos": [
+      "Ojos Indigenas Reserve",
+      "Indigenous Eyes Reserve",
+      "Puntacana lagoon",
+      "Dominican Republic freshwater lagoon",
+      "Hoyo Azul"
+    ],
+    "zakopane-zak-termy": [
+      "Chochołów",
+      "Termy Podhale",
+      "Polish thermal baths",
+      "Termy Bukovina",
+      "Szaflary termy",
+      "Termy Zakopiańskie"
+    ],
+    "mancora-man-mud": [
+      "Fuente de la Juventud Máncora",
+      "Poza de barro",
+      "barro medicinal Piura",
+      "Mancora pozas"
+    ]
   }
 }
