@@ -351,6 +351,12 @@ const scenes = {
   mapcard: plain('#/map/kyoto', { click: '.map-pin:not(.mini)' }),
   maplist: plain('#/map/kyoto', { click: '[data-action="map-list"]' }),
   ranklist: plain('#/city/kyoto', { state: { placeView: 'ranking' } }),
+  // Picture-first tiles with the longest names and widest prices (#291 phone check).
+  picsdc: plain('#/city/washington-dc'),
+  picslapaz: plain('#/city/la-paz'),
+  picshalong: plain('#/city/halong-bay'),
+  picsarusha: plain('#/city/arusha'),
+  mapcarddc: plain('#/map/washington-dc', { click: '.map-pin:not(.mini)' }),
   feedin: signed('#/feed'),
   mein: signed('#/me'),
   // If something goes wrong (#241), Plan in four steps (#243), After the trip (#245).

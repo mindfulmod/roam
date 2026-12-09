@@ -1565,6 +1565,45 @@ test('the phone map card steps to the next place by arrow or swipe', async () =>
   await page.context().close();
 });
 
+test('phone place tiles: two-line names, short tier label, stand-in label on the map card', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/city/washington-dc',
+    viewport: { width: 360, height: 740 },
+  });
+  await page.waitForSelector('.placegrid.pics .placecard');
+  // The longest place name in the app stays on two lines.
+  const lines = await page.$$eval('.pics .placecard h3 .cardlink', (l) =>
+    l.map((b) =>
+      Math.round(b.getBoundingClientRect().height / parseFloat(getComputedStyle(b).lineHeight)),
+    ),
+  );
+  assert.ok(
+    lines.every((n) => n <= 2),
+    `name lines: ${lines}`,
+  );
+  // "If you have time" is "Spare time" on a tile, so it clears the heart.
+  const pill = page.locator('.pics .place-rankpill:has(.rp-s)').first();
+  if (await pill.count()) {
+    // Tiles off screen are not laid out (content-visibility), so bring this one in first.
+    await pill.scrollIntoViewIfNeeded();
+    assert.deepEqual(
+      await pill.evaluate((e) => [...e.children].map((x) => getComputedStyle(x).display)),
+      ['none', 'inline'],
+    );
+    const [a, b] = await Promise.all([
+      pill.boundingBox(),
+      pill.locator('xpath=../button[contains(@class,"iconbtn")]').boundingBox(),
+    ]);
+    assert.ok(a.x + a.width <= b.x, 'tier label runs under the heart');
+  }
+  await go(page, '#/map/arusha');
+  await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 1);
+  await page.evaluate(() => showMapCard('arusha-napuru-waterfall-walk'));
+  assert.equal(await page.locator('#map-card .photo-context').innerText(), 'Stand-in');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('the city map is calm: ten numbers per kind, diet only with Eat, a save heart on the card', async () => {
   const page = await openApp(browser, origin, { hash: '#/map/tokyo' });
   await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 1);
@@ -2013,18 +2052,32 @@ test('A place with no photo, or whose photo fails to load, shows a drawing, neve
 test('lazy photos tell browsers without sizes="auto" their measured width', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   await page.waitForSelector('#app img.photo[loading="lazy"]');
-  await page.waitForTimeout(300);
-  const sizes = await page.$$eval('#app img.photo[loading="lazy"][sizes^="auto"]', (imgs) =>
-    imgs
-      .filter((i) => i.getBoundingClientRect().width > 0)
-      .map((i) => [i.sizes, Math.ceil(i.getBoundingClientRect().width)]),
-  );
-  assert.ok(sizes.length, 'city page shows photos');
+  // Place tiles pick a fixed size (see the end), so two Commons photos are drawn into a box here
+  // and read straight after the watcher runs (the cloud blocks Commons, and a failed photo turns
+  // into a drawing).
+  const sizes = await page.evaluate(async () => {
+    const id = Object.keys(PHOTO).find((k) => PHOTO[k].cm && P[k]);
+    const box = document.createElement('div');
+    box.style.width = '203px';
+    box.innerHTML = photoTag(id) + photoTag(id);
+    document.querySelector('#app').prepend(box);
+    await Promise.resolve();
+    return [...box.querySelectorAll('img')].map((i) => [
+      i.sizes,
+      Math.ceil(i.getBoundingClientRect().width),
+    ]);
+  });
+  assert.equal(sizes.length, 2);
   for (const [s, w] of sizes) assert.equal(s, `auto, ${w}px`);
   // Log thumbnails are small even though they load at once.
   const thumb = await page.evaluate(() =>
     photoSrc({ data: 'images/photos/x.webp', s: 960 }, false, true),
   );
   assert.match(thumb, /images\/photos\/s\/x\.webp 480w/);
+  // Place tiles, two a row on phones, ask for the 500px copy, not the 960px one.
+  const tile = await page.evaluate(() =>
+    photoSrc({ data: 'https://x/960px-a.jpg', cm: 'a.jpg' }, true, 'tile'),
+  );
+  assert.match(tile, /sizes="\(max-width: 600px\) 40vw,/);
   assert.deepEqual(page.errors, []);
 });
