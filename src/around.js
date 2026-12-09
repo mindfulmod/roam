@@ -25,7 +25,9 @@ const MV_WALK_MAX = 20;
 function mvLeg(a, b, c) {
   const km = hav(a, b),
     walk = Math.max(1, Math.round((km * 1.25 * 60) / 4.5));
-  if (walk <= MV_WALK_MAX) return { by: 'walk', min: walk, mode: 'walking' };
+  // Going easy on the legs (src/legs.js): a ride sooner.
+  const max = typeof ezEasy === 'function' && ezEasy() ? EZ_WALK_MAX : MV_WALK_MAX;
+  if (walk <= max) return { by: 'walk', min: walk, mode: 'walking' };
   const transit = (c.guide?.transit?.[0] ?? 3) >= 3,
     min = transit ? 8 + (km * 1.3 * 60) / 20 : 4 + (km * 1.3 * 60) / 25;
   return {

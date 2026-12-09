@@ -340,6 +340,8 @@ function rdMoment(here, d, i, date, arriving) {
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
+    // On foot today: how far between stops, which stop is a climb (src/legs.js).
+    put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
   }
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));

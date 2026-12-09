@@ -1,0 +1,214 @@
+/* Easy on the legs (src/legs.js): hills, underfoot and lifts as luggage tags, a switch to go easy,
+   easier ways, then the city's sights by effort. Same paper ticket family as Getting around. */
+.legscard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.ez-tags .en-tag .qg-meter {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+.legscard .mv-sub {
+  margin-top: 16px;
+}
+
+/* The switch: a big row with a knob, the whole row is the tap. */
+.ez-easy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ez-easy > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.ez-easy > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.ez-easy b {
+  font-size: 16px;
+}
+.ez-easy small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ez-knob {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--line);
+  transition: background 0.2s;
+}
+.ez-knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s;
+}
+.ez-easy[aria-pressed='true'] {
+  border-color: var(--teal-fill);
+}
+.ez-easy[aria-pressed='true'] .ez-knob {
+  background: var(--teal-fill);
+}
+.ez-easy[aria-pressed='true'] .ez-knob::after {
+  transform: translateX(18px);
+}
+.ez-easy.small {
+  min-height: 48px;
+  margin-top: 8px;
+}
+
+/* Sights by effort: a photo and a few words, the easier way under them. */
+.ez-fold .help-body,
+.ez-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 12px;
+  display: grid;
+  gap: 8px;
+}
+.ez-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  padding: 6px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ez-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.ez-pic img,
+.ez-pic svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ez-words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ez-words b {
+  font-size: 15px;
+}
+.ez-words small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ez-way {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  color: var(--ink);
+}
+.ez-words small.ez-way,
+.ez-climb small.ez-way {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ez-way .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  color: var(--teal);
+}
+
+/* Place sheet: one stamped row under the glance tiles. */
+.ez-place {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  font-size: 15px;
+}
+.ez-place > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ez-place small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ez-ico .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.ez-place.ez-c0 {
+  border-style: solid;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
+}
+
+/* Today: the walking line and a climb to know about. */
+.ez-today .ez-walk span {
+  min-width: 0;
+}
+.ez-climb {
+  width: 100%;
+  align-items: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.ez-climb > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ez-climb small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ez-climb .icon:first-child {
+  margin-top: 2px;
+}
