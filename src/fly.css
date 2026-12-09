@@ -1,0 +1,148 @@
+/* Airport, step by step (src/fly.js). The steps ride the same two-lane road as Going home
+   (.lv-road in src/leave.css); two pill tabs for leaving and landing, as the pack sheet's chips. */
+.fl-sheet {
+  padding: 4px 16px 26px;
+}
+.fl-sheet h2 {
+  margin: 12px 0 12px;
+  padding-right: 48px;
+}
+.fl-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.fl-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+}
+.fl-tabs button .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.fl-tabs button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fl-tabs button.on {
+  background: var(--teal-fill);
+  border-color: var(--teal-fill);
+  color: #fff;
+}
+.fl-calm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fl-calm .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.fl-fly {
+  margin: 6px 0 4px;
+}
+.fl-road {
+  margin-bottom: 12px;
+}
+.fl-road li {
+  padding: 2px 0;
+}
+.fl-road li > small {
+  grid-column: 2;
+}
+.fl-road .fl-at {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--teal);
+  font-weight: 650;
+}
+.fl-road .fl-at .icon {
+  width: 14px;
+  height: 14px;
+}
+.fl-road li > .icon {
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+
+/* If they ask: the trip's own answers, question small, answer big. */
+.fl-ask {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--perf);
+  border-radius: 14px;
+}
+.fl-ask h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.fl-ask h3 .icon {
+  width: 18px;
+  height: 18px;
+}
+.fl-ask dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px 14px;
+  margin: 0;
+}
+.fl-ask dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.fl-ask dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.fl-sheet .en-tiles {
+  margin: 0 0 8px;
+}
+
+/* The Ready to go row: the day as a row of small stops. */
+.fl-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.fl-mini li {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+  color: var(--teal);
+}
+.fl-mini li .icon {
+  width: 16px;
+  height: 16px;
+}

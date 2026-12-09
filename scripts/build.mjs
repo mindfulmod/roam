@@ -404,6 +404,7 @@ const CSS_FILES = [
   ['src/jetlag.css', true],
   ['src/crowd.css', true],
   ['src/leave.css', true],
+  ['src/fly.css', true],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));

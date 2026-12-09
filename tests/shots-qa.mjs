@@ -225,6 +225,27 @@ const scenes = {
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
+  flout: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-08T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-airport"] summary', '[data-action="fl-open"]'],
+  }),
+  flouttime: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-08T10:00:00',
+    js: "localStorage.setItem('tr-flyout:2027-07-10:tokyo', '13:45')",
+    click: ['.rd-ready summary', '[data-keep="rd-airport"] summary', '[data-action="fl-open"]'],
+  }),
+  flin: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-10T10:00:00',
+    click: '.rd-today [data-action="fl-open"]',
+  }),
+  flparis: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-19T10:00:00',
+    click: ['.rd-today [data-action="fl-open"]', '[data-action="fl-side"][data-id="in"]'],
+  }),
   nneat: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T12:30:00',
