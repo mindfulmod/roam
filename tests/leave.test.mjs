@@ -116,3 +116,40 @@ test('Today: the day before says it; the last day has the road home', async () =
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('Today: early, after-midnight and no-airport flights read right', async () => {
+  // The day before carries the flight time, so a 6 am flight shows its 2 am start a day ahead.
+  let page = await at('2027-07-19T20:00:00');
+  await page.waitForSelector('.lv-tomorrow #lv-fly');
+  await page.fill('#lv-fly', '06:10');
+  await page.dispatchEvent('#lv-fly', 'change');
+  assert.match(await page.textContent('.lv-tomorrow'), /Tomorrow: going home · leave by 2:10 am/);
+  await page.close();
+  page = await at('2027-07-20T01:00:00');
+  await page.waitForSelector('.lv-today');
+  await page.fill('#lv-fly', '06:10');
+  await page.dispatchEvent('#lv-fly', 'change');
+  assert.match(
+    await page.textContent('.lv-today .lv-road'),
+    /Pay the bill the night before.*Leave by 2:10 am/,
+  );
+  // 1:30 am is tonight's red-eye, not last night's: leave in the evening of the last day.
+  await page.fill('#lv-fly', '01:30');
+  await page.dispatchEvent('#lv-fly', 'change');
+  const late = await page.textContent('.lv-today .lv-road');
+  assert.match(late, /late check-out.*Leave by 9:30 pm.*1:30 am, just after midnight/);
+  assert.doesNotMatch(late, /night before/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+  // Naoshima has no airport in Getting in: no made-up ride, the time to be at the airport.
+  page = await at('2027-07-14T08:00:00', {
+    ...JAPAN,
+    trip: ['osaka', 'naoshima'],
+    days: { osaka: 2, naoshima: 2 },
+  });
+  await page.waitForSelector('.lv-today');
+  await page.fill('#lv-fly', '15:00');
+  await page.dispatchEvent('#lv-fly', 'change');
+  assert.match(await page.textContent('.lv-today .lv-road'), /At the airport by 12 pm/);
+  await page.close();
+});

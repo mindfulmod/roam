@@ -199,27 +199,32 @@ function lvSet(k, v) {
     else localStorage.removeItem(k);
   } catch {}
 }
-// "1:45 pm", from minutes after midnight (the day before shows as such).
+// "1:45 pm", from minutes after midnight.
 function lvClock(m) {
-  const day = m < 0 ? ' (night before)' : '';
-  m = ((m % 1440) + 1440) % 1440;
-  return jlHour(m / 60) + day;
+  return jlHour((((m % 1440) + 1440) % 1440) / 60);
 }
 // When to leave the stay: the flight, less the time at the airport, the tax stop, the ride and a
-// quarter hour spare, rounded down to five minutes.
-function lvLeaveBy(c, fly, tax) {
-  const m = fly.match(/^(\d{1,2}):(\d{2})$/);
+// quarter hour spare, rounded down to five minutes. A flight so early that this lands before
+// midnight is read as tonight's, just after midnight (a red-eye after the last day), not the
+// night before the last day. Without a known ride (no airport in Getting in) there is no honest
+// leave-by, so the road says when to be at the airport instead.
+function lvPlan(c, d) {
+  const fly = lvGet(lvFlyKey(d)),
+    m = fly.match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
-  const ride = lvRide(c)?.min[1] ?? 60,
-    at = +m[1] * 60 + +m[2] - lvBeThere(c) - (tax ? 30 : 0) - ride - 15;
-  return Math.floor(at / 5) * 5;
+  const tax = lvGet(lvTaxKey(d)) === '1',
+    ride = lvRide(c)?.min[1],
+    at = +m[1] * 60 + +m[2] - lvBeThere(c) - (tax ? 30 : 0);
+  let flyAt = +m[1] * 60 + +m[2],
+    by = ride == null ? at : Math.floor((at - ride - 15) / 5) * 5;
+  const late = by < 0;
+  if (late) ((flyAt += 1440), (by += 1440));
+  return { flyAt, by, late, ride: ride != null, early: !late && by < 600 };
 }
 function lvLeaveText(c, d) {
-  const fly = lvGet(lvFlyKey(d)),
-    tax = lvGet(lvTaxKey(d)) === '1',
-    by = fly && lvLeaveBy(c, fly, tax);
-  if (by == null || by === '') return `${lvBeThere(c) / 60} h at the airport, plus the ride`;
-  return `Leave by ${lvClock(by)}`;
+  const p = lvPlan(c, d);
+  if (!p) return `${lvBeThere(c) / 60} h at the airport, plus the ride`;
+  return `${p.ride ? 'Leave by' : 'At the airport by'} ${lvClock(p.by)}`;
 }
 
 // Today on the last day: the road home and the folds.
@@ -229,19 +234,28 @@ function lvTodayHtml(c, dates) {
     taxy = t && t.how !== 'none' && lvAbroad(c),
     fly = lvGet(lvFlyKey(d)),
     tax = lvGet(lvTaxKey(d)) === '1',
-    r = lvRide(c);
+    r = lvRide(c),
+    p = lvPlan(c, d);
+  // Checking out before dawn: pay the night before. Flying after midnight: keep the bags till dark.
+  const out = p?.early
+    ? 'Pay the bill the night before'
+    : p?.late
+      ? 'Ask for a late check-out, or leave your bags'
+      : 'Ask them to keep your bags';
   const stops = [
-    ['key', 'Check out', 'Ask them to keep your bags'],
+    ['key', 'Check out', out],
     [
       r ? AR_ICON[r.way.by] || 'route' : 'route',
       `<span class="lv-by">${esc(lvLeaveText(c, d))}</span>`,
       r
         ? `${esc(lvWay(r))} to ${esc(r.hub.code || r.hub.name)} · ${esc(arTime(r.min))}`
-        : 'To the airport',
+        : p
+          ? 'Leave early enough for the ride there'
+          : 'To the airport',
       true,
     ],
     taxy && tax && ['receipt', 'Tax stamp', 'Before you check your bag'],
-    ['plane', 'Fly home', fly ? lvClock(+fly.slice(0, 2) * 60 + +fly.slice(3)) : ''],
+    ['plane', 'Fly home', p ? `${lvClock(p.flyAt)}${p.late ? ', just after midnight' : ''}` : ''],
   ].filter(Boolean);
   const road = `<ol class="lv-road lv-day">${stops.map(([ico, a, b, raw]) => `<li>${icon(ico)}<b>${raw ? a : esc(a)}</b>${b ? `<small>${raw ? b : esc(b)}</small>` : ''}</li>`).join('')}</ol>`;
   const inputs = `<div class="lv-inputs"><label class="lv-fly">${icon('plane')}My flight <input type="time" id="lv-fly" value="${esc(fly)}"></label>${taxy ? `<button type="button" class="lv-taxbtn" data-action="lv-tax" aria-pressed="${tax}">${icon('receipt')}Tax-free buys</button>` : ''}</div>`;
@@ -250,15 +264,28 @@ function lvTodayHtml(c, dates) {
     : '';
   return `<section class="lv-today" aria-label="Going home"><h3>${icon('home')}Going home</h3>${inputs}${road}${c.leave?.bags ? `<p class="en-note">${icon('bag')}<span>${esc(c.leave.bags)}</span></p>` : ''}${taxFold}${lvFolds(c, true)}</section>`;
 }
-// The day before: one line, so tonight's packing is not a surprise.
-const lvTomorrowHtml = () => `<p class="rd-line rd-next">${icon('home')}Tomorrow: going home</p>`;
+// The day before: one line, so tonight's packing is not a surprise, and the flight time, so an
+// early start shows a day ahead (Today on the last day comes too late for a 6 am flight).
+function lvTomorrowHtml(c, dates) {
+  const d = dates?.last,
+    p = c && lvPlan(c, d),
+    when = p ? ` · ${p.ride ? 'leave by' : 'at the airport by'} ${lvClock(p.by)}` : '';
+  return `<div class="lv-tomorrow"><p class="rd-line rd-next">${icon('home')}<span>Tomorrow: going home${esc(when)}</span></p>${c ? `<label class="lv-fly">${icon('plane')}My flight <input type="time" id="lv-fly" value="${esc(lvGet(lvFlyKey(d)))}"></label>` : ''}</div>`;
+}
 
 // Redraw the road when the flight time or the tax toggle changes, without drawing the page.
 function lvRedraw() {
   const box = $('.lv-today'),
     dates = typeof rdDates === 'function' ? rdDates() : null,
     c = C[S.trip.at(-1)];
-  if (!box || !dates || !c) return;
+  if (!dates || !c) return;
+  const tom = $('.lv-tomorrow');
+  if (tom) {
+    const t = document.createElement('div');
+    t.innerHTML = lvTomorrowHtml(c, dates);
+    tom.querySelector('.rd-next').replaceWith(t.querySelector('.rd-next'));
+  }
+  if (!box) return;
   const open = [...box.querySelectorAll('details[open]')].map((x) => x.dataset.keep),
     tmp = document.createElement('div');
   tmp.innerHTML = lvTodayHtml(c, dates);

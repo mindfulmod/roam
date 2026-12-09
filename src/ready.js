@@ -284,7 +284,7 @@ function rdTodayHtml(dates) {
       next?.to && !d.to
         ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>`
         : i === list.length - 2 && !d.to
-          ? lvTomorrowHtml()
+          ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';
   // Arriving somewhere new: the first day of the trip, or a travel day.
   const arrive =
