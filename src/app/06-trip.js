@@ -454,8 +454,13 @@ function buildDaysHtml() {
       html += `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} did not fit these days</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Add a day, or keep only favourites.</p></details>`;
     if (ci < S.trip.length - 1) {
       const next = C[S.trip[ci + 1]],
-        l = leg(c, next);
-      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon('train')} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p><details class="soft-fold"><summary>More</summary><p>${esc(l.note)} A whole day is kept free for the move. Short trips may give you part of it back.</p></details></article>`;
+        l = leg(c, next),
+        more = `<p class="muted">${esc(l.note)} A whole day is kept free for the move.</p>`,
+        // Check-out to check-in, seats and bags (src/moveday.js); a flight keeps the short note.
+        fold = tvShow(c, next)
+          ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, train, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
+          : `<details class="soft-fold"><summary>More</summary>${more}</details>`;
+      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon('train')} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${fold}</article>`;
       n++;
     }
   }

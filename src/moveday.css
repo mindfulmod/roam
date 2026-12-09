@@ -1,0 +1,45 @@
+/* Travel days (src/moveday.js): the road from check-out to check-in, seats, bags. Built from the
+   Going home pieces (the two-lane road, luggage-tag tiles, quiet folds). */
+.tv-day {
+  display: grid;
+  gap: 2px;
+}
+.tv-time {
+  justify-self: start;
+  margin-top: 10px;
+}
+.tv-aim {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.tv-aim .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.tv-road b {
+  overflow-wrap: anywhere;
+}
+.tv-today .en-tiles,
+.tv-fold .en-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+}
+.tv-fold .tv-day {
+  margin-bottom: 8px;
+}
+.tv-send {
+  align-items: flex-start;
+  font-weight: 400;
+}
+.tv-send .icon {
+  flex: none;
+  margin-top: 2px;
+}
+.tv-seats {
+  margin-bottom: 4px;
+}

@@ -1,0 +1,294 @@
+// Travel days between two cities, made calm. Moving day worries are small but stack up: when to
+// check out, what to do with the bags, which train, whether to book a seat, the big-suitcase
+// rule, and the empty hours before the next stay lets you in. So a travel day carries one road:
+//   check out -> leave the stay -> the train -> there -> check in
+// with the train time kept on this phone (the road fills in clock times from it), a few tiles
+// (seats and when they open, big bags, the fare, the side with the view), and a fold for the
+// bags: keep them at the stay, a station locker, send them ahead, or the arrival city's
+// same-day service.
+//   - the day plan's travel day folds it under its one line
+//   - Today on a travel day opens it; the day before says "send big bags today?" where that works
+//   - Ready to go has a "Train seats" row with the day each booking opens
+//
+// Data: data/moves.json {checked, kits{country:{out, in, keep, locker?, lockerNote?, send?, big?,
+// bigUrl?, rise?}}, cities{id:{drop, url}}, legs{"a|b":{by, line, at{id:station}, min[a,b],
+// cost?[a,b], seat book|both|free, opens? ex|month|bus, big?, view?{toId:words}, tip?, url}}},
+// attached by build.mjs as c.moves (by the other city's id), c.moveKit and c.moveDrop
+// (CITY_DETAIL, so the trip's offline copy keeps them).
+
+const TV_KIT = {
+  out: 11,
+  in: 15,
+  keep: 'Most stays keep bags before check-in and after check-out',
+};
+const TV_ICON = { shinkansen: 'train', train: 'train', bus: 'bus', ferry: 'ship', flight: 'plane' };
+// A ride from the stay to the station, and a little spare, before the train.
+const TV_TO_STATION = 30,
+  TV_SPARE = 15;
+// Tokaido and Sanyo Nozomi fares go up for tickets bought from this day (JR Central and JR West,
+// 16 Oct 2026); the unreserved fares stay as they are.
+const TV_RISE = ['2027-07-01', 'Nozomi fares go up for tickets bought from 1 Jul 2027'];
+
+const tvKit = (c) => c?.moveKit || TV_KIT;
+// Flights have their own help (Airport steps, Getting in), so a move by air with no stored facts
+// keeps its one line.
+const tvShow = (a, b) =>
+  Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
+const tvLeg = (a, b) => a?.moves?.[b.id] || null;
+const tvTimeKey = (d, a, b) => `tr-train:${d || ''}:${a.id}>${b.id}`;
+
+// "12 Jun", from YYYY-MM-DD.
+function tvDay(iso) {
+  return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+}
+// The same day a month earlier; a day the month before lacks (31 May -> 31 Apr) opens on the 1st.
+function tvMonthBefore(iso) {
+  const [y, m, d] = iso.split('-').map(Number),
+    py = m === 1 ? y - 1 : y,
+    pm = m === 1 ? 12 : m - 1,
+    last = new Date(Date.UTC(py, pm, 0)).getUTCDate();
+  if (d > last) return `${y}-${String(m).padStart(2, '0')}-01`;
+  return `${py}-${String(pm).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+const tvYearBefore = (iso) => `${+iso.slice(0, 4) - 1}${iso.slice(4)}`;
+
+// When the seats for a move go on sale: { now, short, more }.
+function tvOpens(l, date) {
+  const today = tlToday();
+  if (!l.opens || l.seat === 'free') return null;
+  // On the day itself (or after), only the ways to get a seat are left.
+  if (date && date <= today) return { now: false, short: 'At the station or app', more: '' };
+  if (l.opens === 'bus')
+    return {
+      now: date ? tvMonthBefore(date) <= today : false,
+      short: date && tvMonthBefore(date) <= today ? 'Open now' : 'About a month before',
+      more: date ? `From about ${tvDay(tvMonthBefore(date))}` : '',
+    };
+  const month = date && tvMonthBefore(date);
+  if (l.opens === 'month')
+    return {
+      now: Boolean(month && month <= today),
+      short: month
+        ? month <= today
+          ? 'Open now'
+          : `From ${tvDay(month)}, 10 am`
+        : 'A month before, 10 am',
+      more: '',
+    };
+  // Smart EX sells a year ahead (seats set a month before); station counters a month before.
+  const year = date && tvYearBefore(date);
+  return {
+    now: Boolean(year && year <= today),
+    short: year
+      ? year <= today
+        ? 'Open now on Smart EX'
+        : `Smart EX from ${tvDay(year)}`
+      : 'Smart EX, up to a year ahead',
+    more: month ? `Stations from ${tvDay(month)}` : 'Stations a month before',
+  };
+}
+
+// The train time kept for this move, as minutes after midnight, or null.
+function tvTrainAt(date, a, b) {
+  const m = lvGet(tvTimeKey(date, a, b)).match(/^(\d{1,2}):(\d{2})$/);
+  return m ? +m[1] * 60 + +m[2] : null;
+}
+
+// The road for the day: clock times once the train time is known, else a good time to aim for.
+function tvRoadHtml(a, b, date) {
+  const l = tvLeg(a, b),
+    k = tvKit(a),
+    kin = tvKit(b),
+    minutes = l ? l.min : leg(a, b).minutes ? [leg(a, b).minutes, leg(a, b).minutes] : null,
+    at = tvTrainAt(date, a, b),
+    by = l?.by || 'train',
+    what = l ? l.line : leg(a, b).mode,
+    from = l?.at?.[a.id],
+    to = l?.at?.[b.id];
+  const there = at != null && minutes ? at + minutes[1] : null,
+    gap = there != null ? kin.in * 60 - there - TV_TO_STATION : null;
+  const stops = [
+    ['key', 'Check out', `By ${lvClock(k.out * 60)} · the desk keeps your bags`],
+    at != null && [
+      'clock',
+      `<span class="lv-by">Leave by ${lvClock(Math.floor((at - TV_TO_STATION - TV_SPARE) / 5) * 5)}</span>`,
+      from ? `To ${esc(from)}` : 'To the station',
+      true,
+    ],
+    [
+      TV_ICON[by] || 'train',
+      what,
+      [
+        at != null ? lvClock(at) : '',
+        minutes ? arTime(minutes) : '',
+        at == null && from ? from : '',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    ],
+    there != null && ['pin', `There about ${lvClock(there)}`, to || b.name],
+    [
+      'home',
+      'Check in',
+      `From ${lvClock(kin.in * 60)}${
+        gap == null
+          ? ''
+          : gap >= 60
+            ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
+            : gap > 0
+              ? ' · drop bags, then a short walk'
+              : ' · straight in'
+      }`,
+    ],
+  ].filter(Boolean);
+  // No train time yet: a train that lands an hour before check-in leaves room to drop bags and eat.
+  let hint = '';
+  if (at == null && minutes) {
+    const aim = Math.max(
+      k.out * 60 + 60,
+      Math.round((kin.in * 60 - 60 - TV_TO_STATION - minutes[1]) / 30) * 30,
+    );
+    hint = `<p class="tv-aim">${icon('sun')}<span>A train around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
+  }
+  return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, raw]) => `<li>${icon(ico)}<b>${raw ? x : esc(x)}</b>${y ? `<small>${raw ? y : esc(y)}</small>` : ''}</li>`).join('')}</ol>`;
+}
+
+// Seats, big bags, the fare and the window, as tiles.
+function tvTilesHtml(a, b, date) {
+  const l = tvLeg(a, b);
+  if (!l) return '';
+  const k = tvKit(a),
+    o = tvOpens(l, date),
+    tile = (ico, small, big, when = '', free = false) =>
+      `<li class="en-tag${free ? ' en-free' : ''}">${icon(ico)}<small>${esc(small)}</small><b>${esc(big)}</b>${when ? `<span class="en-when">${esc(when)}</span>` : ''}</li>`;
+  const rise = /Nozomi/.test(l.line) && date && date >= TV_RISE[0] && tlToday() < TV_RISE[0];
+  const tiles = [
+    l.seat === 'free'
+      ? tile('check', 'Seats', 'Just get on', 'No booking', true)
+      : tile(
+          'calendar',
+          l.seat === 'book' ? 'Book seats' : 'Seats',
+          o?.short || (l.seat === 'book' ? 'Book ahead' : 'Free or reserved'),
+          o?.more || (l.seat === 'both' ? 'Free cars too' : ''),
+          o?.now,
+        ),
+    l.big && k.big && tile('bag', 'Big suitcase', 'Book bag space', 'Over 160 cm in all'),
+    l.cost &&
+      tile(
+        'coin',
+        'Fare',
+        mnRange(l.cost, a.currency),
+        [mnHomeRange(l.cost, a.currency), rise ? 'More if bought from 1 Jul 2027' : '']
+          .filter(Boolean)
+          .join(' · '),
+      ),
+    l.view?.[b.id] &&
+      tile('eye', 'The view', l.view[b.id].split(':')[0], l.view[b.id].split(':')[1]?.trim() || ''),
+  ].filter(Boolean);
+  return `<ul class="en-tiles tv-tiles">${tiles.join('')}</ul>${l.tip ? `<p class="en-note">${icon('info')}<span>${esc(l.tip)}</span></p>` : ''}`;
+}
+
+// Where the bags go today.
+function tvBagsHtml(a, b) {
+  const k = tvKit(a),
+    cur = a.currency,
+    drop = b.moveDrop,
+    rows = [
+      ['key', 'Keep at the stay', k.keep],
+      k.locker && [
+        'bag',
+        `Station locker · ${mnRange(k.locker, cur)}`,
+        k.lockerNote || 'A day, coins or a card',
+      ],
+      k.send && [
+        'route',
+        `Send ahead · ${mnRange(k.send.cost, cur)} a bag`,
+        `${k.send.name}: ${k.send.how}`,
+      ],
+      drop && ['home', `Same day in ${b.name}`, drop.drop],
+    ].filter(Boolean);
+  const links = [
+    k.send && external(k.send.url, `Sending bags · japan-guide ↗`),
+    drop && external(drop.url, `${esc(b.name)} bag service ↗`),
+    tvLeg(a, b)?.big && k.bigUrl && external(k.bigUrl, 'Big bags on the Shinkansen ↗'),
+  ].filter(Boolean);
+  return `<ul class="lv-list">${rows.map(([ico, x, y]) => `<li>${icon(ico)}<span><b>${esc(x)}</b><small>${esc(y)}</small></span></li>`).join('')}</ul>${links.length ? `<p class="lv-links">${links.join(' · ')}</p>` : ''}`;
+}
+
+// The whole travel day. Today opens the bags; the day plan keeps them folded.
+function tvDayHtml(a, b, date, today = false) {
+  const l = tvLeg(a, b),
+    k = tvKit(a),
+    t = lvGet(tvTimeKey(date, a, b));
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My train <input type="time" data-tv-time value="${esc(t)}" aria-label="My train from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}<details class="lv-fold" data-keep="tv-bags"${today ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
+}
+
+// Today on a travel day.
+function tvTodayHtml(a, b, date) {
+  return `<section class="lv-today tv-today" aria-label="Travel day">${tvDayHtml(a, b, date, true)}</section>`;
+}
+
+// The day before a move: where sending bags ahead works, today is the day to do it.
+function tvTomorrowHtml(a, b) {
+  const k = tvKit(a);
+  if (!k.send || !tvLeg(a, b)) return '';
+  return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(mnRange(k.send.cost, a.currency))} a bag at the front desk; they wait for you in ${esc(b.name)}</span></p>`;
+}
+
+// Ready to go: the moves that need a seat booked, each with the day it opens.
+function tvReadyRow() {
+  const list = rdDayList(),
+    first = S.startDate,
+    moves = [];
+  list.forEach((d, i) => {
+    if (!d.to) return;
+    const l = tvLeg(d.city, d.to);
+    if (!l || l.seat === 'free') return;
+    let date = null;
+    if (first) {
+      const x = new Date(first + 'T12:00:00Z');
+      x.setUTCDate(x.getUTCDate() + i);
+      date = x.toISOString().slice(0, 10);
+    }
+    moves.push({ a: d.city, b: d.to, l, date, o: tvOpens(l, date) });
+  });
+  if (!moves.length) return null;
+  const open = moves.filter((m) => m.o?.now).length,
+    rise = moves.some(
+      (m) => /Nozomi/.test(m.l.line) && m.date && m.date >= TV_RISE[0] && tlToday() < TV_RISE[0],
+    );
+  const later = moves
+    .filter((m) => !m.o?.now && m.date)
+    .map((m) => m.o?.short)
+    .filter(Boolean)[0];
+  return {
+    id: 'seats',
+    ico: 'train',
+    title: 'Train seats',
+    short: open ? `${open} of ${moves.length} open to book` : later || `${moves.length} to book`,
+    more: `<ul class="lv-list tv-seats">${moves
+      .map(
+        (m) =>
+          `<li>${icon(TV_ICON[m.l.by] || 'train')}<span><b>${esc(m.a.name)} → ${esc(m.b.name)} · ${esc(m.l.line)}</b><small>${esc([m.date ? tvDay(m.date) : '', m.o?.short, m.o?.more].filter(Boolean).join(' · '))}</small></span></li>`,
+      )
+      .join(
+        '',
+      )}</ul>${rise ? `<p class="en-note">${icon('coin')}<span>${esc(TV_RISE[1])}: book before then to keep today's price.</span></p>` : ''}${moves.some((m) => m.l.big && tvKit(m.a).big) ? `<p class="en-note">${icon('bag')}<span>${esc(tvKit(moves[0].a).big)}</span></p>` : ''}`,
+  };
+}
+
+// A new train time redraws the road in place.
+document.addEventListener('change', (e) => {
+  const x = e.target.closest?.('[data-tv-time]');
+  if (!x) return;
+  const box = x.closest('.tv-day'),
+    a = C[box.dataset.from],
+    b = C[box.dataset.to],
+    date = box.dataset.date || null;
+  lvSet(tvTimeKey(date, a, b), x.value);
+  box.querySelector('.tv-roadbox').innerHTML = tvRoadHtml(a, b, date);
+});

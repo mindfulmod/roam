@@ -322,6 +322,23 @@ const scenes = {
   ready: plain('#/trip', { state: TRIP, clock: '2027-06-25T10:00:00', click: '.rd-ready summary' }),
   today: plain('#/trip', { state: TRIP, clock: '2027-07-11T10:00:00' }),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
+  // Travel days (src/moveday.js): the train time set, a flight move, seats in Ready to go, the plan.
+  tvtime: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-13T08:00:00',
+    js: "localStorage.setItem('tr-train:2027-07-13:tokyo>kyoto', '10:30')",
+  }),
+  tvflight: plain('#/trip', { state: TRIP, clock: '2027-07-19T08:00:00' }),
+  tvseats: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-03-01T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-seats"] summary'],
+  }),
+  tvplan: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-03-01T10:00:00',
+    click: '.transferday .tv-fold > summary',
+  }),
   flout: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-08T10:00:00',
