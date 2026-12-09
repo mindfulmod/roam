@@ -460,6 +460,11 @@ for (const id of meta.cityOrder) {
     if (!meta.cityOrder.includes(id)) err(`moods: ${id} is no city of ours`);
   for (const [t, v] of Object.entries(md.tags)) {
     if (!v.label || !v.find) err(`moods tag ${t}: needs label and find`);
+    if (
+      v.months &&
+      !(v.months.length && v.months.every((x) => Number.isInteger(x) && x >= 1 && x <= 12))
+    )
+      err(`moods tag ${t}: months are 1-12`);
     try {
       new RegExp(v.find, 'i');
     } catch {

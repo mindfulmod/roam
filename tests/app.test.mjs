@@ -868,7 +868,10 @@ test('city details load on demand: none on the home page, then the place sheet h
   page.on('request', (r) => r.url().includes('/city/') && files.push(r.url()));
   await page.waitForTimeout(300);
   assert.equal(files.length, 0, 'home page fetched city files');
-  await page.locator('.vibecard').first().click();
+  await page.locator('.feelrow .feeltile').first().click();
+  await page.waitForSelector('.fc-place');
+  assert.equal(files.length, 0, 'a feel path fetched city files');
+  await page.locator('.fc-place').first().click();
   await page.waitForSelector('.modal [data-place]');
   assert.equal(files.length, 1);
   assert.ok((await page.locator('.modal').innerText()).length > 300, 'place sheet looks empty');

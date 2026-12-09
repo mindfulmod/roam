@@ -1,0 +1,273 @@
+/* Ideas by feel (src/ideas.js): picture tiles for a feel, the path of cities behind it, a city's
+   own feels as small picture links, and "More like this". */
+
+/* Feel tiles: tall pictures with the feel written on the photo behind a short two-lane dash. */
+.feelrow {
+  margin: 8px 0 40px;
+}
+.feeltiles.hrow {
+  grid-auto-columns: calc((100% - 5 * 14px) / 6);
+  gap: 14px;
+}
+.feeltile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--teal-fill);
+  color: #fff;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.feeltile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feeltile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#18161300 45%, var(--k-181613d9-s));
+  pointer-events: none;
+}
+.feeltile > span {
+  position: absolute;
+  left: 11px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  font-weight: 750;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.feeltile > span::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 7px;
+  margin-bottom: 6px;
+  background:
+    linear-gradient(#fff, #fff) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4px / 100% 2px no-repeat;
+}
+.feeltile small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* "More like": the shared feels may take two lines. */
+.liketiles .feeltile small {
+  white-space: normal;
+}
+.feeltile:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* A city's three feels, under its picture. */
+.cityfeels {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cityfeels::-webkit-scrollbar {
+  display: none;
+}
+.cityfeels a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 30px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+  text-decoration: none;
+}
+.cityfeels a img,
+.cityfeels a .nophoto {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.cityfeels a:hover {
+  border-color: var(--teal);
+}
+
+/* The path page. */
+.fp-head h1 {
+  margin: 6px 0 4px;
+  font-size: 40px;
+}
+.fp-head h1::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 7px;
+  margin-top: 10px;
+  background: var(--lanes);
+}
+.fp-head p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fp-head p .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--k-d99a2b-t);
+}
+.fp-months {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+}
+.fp-months::-webkit-scrollbar {
+  display: none;
+}
+.fp-months .chip {
+  flex: none;
+}
+.fp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 18px;
+}
+.fp-later {
+  margin: 44px 0 16px;
+  font-size: 20px;
+}
+.feelcard {
+  position: relative;
+  min-width: 0;
+}
+.fc-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--line);
+}
+.fc-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feelcard > .addcity {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+}
+.fc-body {
+  padding: 10px 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+.fc-city {
+  font-weight: 750;
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fc-country {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fc-place {
+  flex-basis: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.fc-place .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.fp-more {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.fp-near {
+  margin-top: 48px;
+}
+.likerow {
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .feeltiles.hrow {
+    grid-auto-columns: calc((100% - 3 * 12px) / 4);
+    gap: 12px;
+  }
+  .fp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  /* Room for a peek of the next tile, so the row reads as one to swipe. */
+  .feeltiles.hrow {
+    grid-auto-columns: 38%;
+    gap: 10px;
+    margin: 0 -15px;
+    padding: 0 15px 4px;
+    scroll-padding: 0 15px;
+  }
+  .fp-head h1 {
+    font-size: 32px;
+  }
+  .fp-grid {
+    gap: 20px 12px;
+  }
+  .fc-photo {
+    aspect-ratio: 1;
+  }
+  /* The first city leads full width, a magazine cover for the path. */
+  .fp-grid > .feelcard:first-child {
+    grid-column: 1 / -1;
+  }
+  .fp-grid > .feelcard:first-child .fc-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .fc-city {
+    font-size: 16px;
+  }
+}

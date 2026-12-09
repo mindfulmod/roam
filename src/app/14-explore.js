@@ -1,40 +1,13 @@
 // ---------------------------------------------------------------------------
-// Inspiration: browse the most popular places worldwide by vibe, "surprise
-// me", and "since you're going to X" suggestions on each city page.
+// Inspiration: "surprise me", the home page's feel paths (src/ideas.js) and "since you're going
+// to X" suggestions on each city page.
 // ---------------------------------------------------------------------------
-const VIBES = [
-  'History',
-  'Nature',
-  'Food',
-  'Architecture',
-  'Art',
-  'Viewpoint',
-  'Spiritual',
-  'Adventure',
-  'Shopping',
-  'Entertainment',
-];
-let vibe = 'History';
 // Cross-city order: the city-relative popularity score, then Wikipedia readership.
 function worldOrder(a, b) {
   return (
     (popularityScore(b) ?? -1) - (popularityScore(a) ?? -1) ||
     (b.signals?.wikipedia?.views ?? -1) - (a.signals?.wikipedia?.views ?? -1)
   );
-}
-function vibePlaces(v, n = 8) {
-  const pool = PLACES.filter((p) => typesFor(p).includes(v) && popularityRank(p) !== null).sort(
-    worldOrder,
-  );
-  // At most two per city, so one city can't fill the row.
-  const perCity = {};
-  return pool.filter((p) => (perCity[p.cityId] = (perCity[p.cityId] || 0) + 1) <= 2).slice(0, n);
-}
-function vibeCard(p) {
-  return `<article class="vibecard" data-action="place" data-id="${p.id}"><div class="vibeimage">${visualTag(p.id, '', true, true)}</div><div class="vibebody"><span class="vibecity">${esc(p.cityName)} · #${popularityRank(p)} there</span><h3><button type="button" class="cardlink" aria-label="Why go to ${esc(p.name)}">${esc(p.name)}</button></h3><p class="rankwhy">${esc(rankShort(p))}</p></div></article>`;
-}
-function vibeSection() {
-  return `<div class="rowhead" id="vibes"><h2>In the mood for…</h2></div><div class="chips" id="vibe-chips">${VIBES.map((v) => `<button class="chip ${vibe === v ? 'active' : ''}" data-action="vibe" data-id="${v}">${v}</button>`).join('')}</div><div class="hrow vibegrid" id="vibe-results">${vibePlaces(vibe).map(vibeCard).join('')}</div>`;
 }
 function surprise() {
   // A top-3 sight from a random city, so the surprise is always worth it.
@@ -83,11 +56,7 @@ function alsoFromHere(c) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]');
   if (!b) return;
-  if (b.dataset.action === 'vibe') {
-    vibe = b.dataset.id;
-    $$('[data-action="vibe"]').forEach((x) => x.classList.toggle('active', x.dataset.id === vibe));
-    $('#vibe-results').innerHTML = vibePlaces(vibe).map(vibeCard).join('');
-  } else if (b.dataset.action === 'surprise') surprise();
+  if (b.dataset.action === 'surprise') surprise();
 });
 
 function renderExplore() {
@@ -99,7 +68,7 @@ function renderExplore() {
       fresh
         ? homeStart() + (tile ? `<div class="home-quick one">${tile}</div>` : '')
         : `<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`
-    }${choosePill()}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick"><span>Sort</span><select id="browse-sort" aria-label="Sort destinations">${[
+    }${choosePill()}${feelSection()}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick"><span>Sort</span><select id="browse-sort" aria-label="Sort destinations">${[
       ['tourism', 'Most loved'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],
@@ -107,7 +76,7 @@ function renderExplore() {
       .map(([k, t]) => `<option value="${k}" ${browseSort === k ? 'selected' : ''}>${t}</option>`)
       .join(
         '',
-      )}</select></label><button class="iconbtn rank-info" data-action="ranking-method" aria-label="How we order places" title="How we order places">${icon('info')}</button></div><div id="browse-results"></div>${vibeSection()}<div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${TEMPLATES.slice(
+      )}</select></label><button class="iconbtn rank-info" data-action="ranking-method" aria-label="How we order places" title="How we order places">${icon('info')}</button></div><div id="browse-results"></div><div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${TEMPLATES.slice(
       0,
       6,
     )

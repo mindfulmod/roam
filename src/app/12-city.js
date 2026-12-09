@@ -1,7 +1,6 @@
 // "Best Mar to May": the first run of best months, or the chosen month when it is one of them.
-function bestLabel(c) {
-  const m = budgetMonth(),
-    b = c.bestMonths;
+function bestLabel(c, m = budgetMonth()) {
+  const b = c.bestMonths;
   if (m) return bestIn(c, m) ? `Best in ${MONTHS[m - 1]}` : '';
   if (!b.length) return '';
   let end = b[0];
@@ -321,7 +320,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap"><div class="backline"><a href="#/" aria-label="Compare destinations">${icon('left')}<span class="lbl-long"> Compare destinations</span><span class="lbl-short">Cities</span></a><div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}${cityGlance(c)}${guideStamps(c)}${cpSuggest(c)}${cityPrompts(c)}<div class="citytabs">${[
+    `<div class="wrap"><div class="backline"><a href="#/" aria-label="Compare destinations">${icon('left')}<span class="lbl-long"> Compare destinations</span><span class="lbl-short">Cities</span></a><div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}${cityGlance(c)}${guideStamps(c)}${cpSuggest(c)}${cityPrompts(c)}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
@@ -334,7 +333,7 @@ function renderCity(id, tab = 'places') {
       )
       .join(
         '',
-      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
+      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${moreLikeThis(c)}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
   qgAfterRender();
   wsAfterRender();
 }

@@ -1,5 +1,5 @@
 {
-  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags.",
+  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). months (on a few tags) = when that thing happens, for every city with it, which the feel paths use instead of the city's best months. feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags.",
   "moods": ["food", "nature", "history", "beach", "bigcity", "quiet"],
   "tags": {
     "adventure": {
@@ -106,7 +106,11 @@
     "museums": { "label": "Museums", "find": "museum|museo|musée|gallery" },
     "night-markets": { "label": "Night markets", "find": "night market" },
     "nightlife": { "label": "Nightlife", "find": "night|bar|club|rooftop|cocktail" },
-    "northern-lights": { "label": "Northern lights", "find": "aurora|northern light" },
+    "northern-lights": {
+      "label": "Northern lights",
+      "find": "aurora|northern light",
+      "months": [9, 10, 11, 12, 1, 2, 3]
+    },
     "old-town": {
       "label": "Old town",
       "find": "old town|old city|medina|altstadt|historic|quarter|walls|stari"
@@ -145,7 +149,7 @@
       "label": "Skyline",
       "find": "tower|skyline|skyscraper|observation|sky|deck|rooftop"
     },
-    "snow": { "label": "Snow", "find": "ski|snow|glacier|winter" },
+    "snow": { "label": "Snow", "find": "ski|snow|glacier|winter", "months": [12, 1, 2, 3] },
     "spice": { "label": "Spice", "find": "spice|pepper|clove" },
     "stargazing": { "label": "Stargazing", "find": "star|dark sky|observatory|night sky" },
     "street-art": { "label": "Street art", "find": "street art|mural|graffiti|lane" },

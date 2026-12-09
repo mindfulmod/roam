@@ -223,6 +223,11 @@ const scenes = {
   }),
   cmpthin: plain('#/compare/naoshima,siena,ayutthaya'),
   cmptorn: plain('#/city/kyoto', { js: 'document.querySelector(".cp-torn")?.scrollIntoView()' }),
+  // Ideas by feel (#/feel): a path in a month with picks, one with none, and the city's feels.
+  feel: plain('#/feel/temples?m=4'),
+  feelbeach: plain('#/feel/beaches?m=1'),
+  feelsmall: plain('#/feel/northern-lights?m=7'),
+  feellike: plain('#/city/kyoto', { js: 'document.querySelector(".likerow")?.scrollIntoView()' }),
   map: plain('#/map'),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),

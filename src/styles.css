@@ -3991,49 +3991,21 @@ small.rankwhy {
   font-size: 13px;
 }
 
-/* Inspiration: browse by vibe */
-.vibegrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  margin: 16px 0 48px;
-}
-.vibecard,
+/* Inspiration: since you're heading there */
 .alsocard {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--k-fff-s);
 }
-.vibeimage {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  overflow: hidden;
-}
-.vibeimage img,
 .alsoimage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.vibebody,
 .alsobody {
   padding: 12px 14px 14px;
 }
-.vibebody h3 {
-  margin: 8px 0 4px;
-  font-size: 1.05rem;
-}
-.vibebody h3 .inline-link {
-  font: inherit;
-  text-align: left;
-}
-
-/* Inspiration: since you're heading there */
 .alsofrom {
   margin: 40px 0;
 }
@@ -5336,41 +5308,6 @@ small.rankwhy {
   gap: 26px 18px;
 }
 
-/* Vibe and trip rows reuse the same quiet card. */
-.vibegrid.hrow {
-  display: grid;
-}
-.vibecard {
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-.vibecard .vibeimage {
-  aspect-ratio: 4 / 3.4;
-  border-radius: 18px;
-  overflow: hidden;
-  height: auto;
-}
-.vibecard .vibeimage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.vibecard .vibebody {
-  padding: 10px 2px 0;
-}
-.vibecity {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.vibecard h3 {
-  font-size: 15px;
-  margin: 1px 0 2px;
-  font-family: inherit;
-  font-weight: 700;
-}
 .hrow .tripteaser {
   cursor: pointer;
   margin: 0;
@@ -5645,9 +5582,6 @@ button.fact b {
     margin: 0 -16px;
     padding: 0 16px 4px;
     scroll-padding: 0 16px;
-  }
-  .vibegrid.hrow {
-    grid-auto-columns: 62%;
   }
   .citygrid {
     grid-template-columns: 1fr 1fr;
