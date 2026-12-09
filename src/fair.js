@@ -40,6 +40,17 @@ const FR_TRAP = [
   ['camera', 'Photo menu in many languages'],
   ['ban', 'No prices on the menu'],
 ];
+// Where picture menus are how everyone orders, a photo menu is no warning sign: show the
+// sea-food-by-weight trick there instead.
+const FR_PICMENU = new Set([
+  'Japan',
+  'South Korea',
+  'Taiwan',
+  'Hong Kong SAR',
+  'Macau (China)',
+  'China',
+]);
+const FR_WEIGHT = ['receipt', 'Priced by weight, no price shown'];
 
 function frSight(c) {
   const top = (c.items || [])
@@ -83,7 +94,10 @@ function fairHtml(c) {
     )
     .join('');
   const sight = frSight(c);
-  const trap = [...FR_TRAP, ['pin', sight ? `Next to ${sight}` : 'Next to the big sight']]
+  const trap = [
+    ...FR_TRAP.map((t, i) => (i === 1 && FR_PICMENU.has(c.country) ? FR_WEIGHT : t)),
+    ['pin', sight ? `Next to ${sight}` : 'Next to the big sight'],
+  ]
     .map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`)
     .join('');
   const haggle = f.haggle
@@ -101,5 +115,5 @@ function frTodayHtml(c) {
   if (!f) return '';
   const other = !mnSame(c.currency);
   if (!other && f.taxi === 'meter') return '';
-  return `<button type="button" class="fr-today" data-action="qg-jump" data-id="${c.id}" data-key="fair" aria-label="Fair prices in ${esc(c.name)}"><span>${icon('taxi')}${esc(FR_TAXI[f.taxi][0])}</span>${other ? `<span>${icon('card')}Pay in ${esc(mnCurName(c.currency))}</span>` : ''}${icon('arrow')}</button>`;
+  return `<button type="button" class="fr-today" data-action="qg-jump" data-id="${c.id}" data-key="fair" aria-label="Fair prices in ${esc(c.name)}"><span class="fr-tw"><span>${icon('taxi')}${esc(FR_TAXI[f.taxi][0])}</span>${other ? `<span>${icon('card')}Pay in ${esc(mnCurName(c.currency))}</span>` : ''}</span>${icon('arrow')}</button>`;
 }

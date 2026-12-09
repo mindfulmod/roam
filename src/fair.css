@@ -138,11 +138,31 @@
   margin-top: 10px;
 }
 .fr-haggle .fr-word {
-  margin-bottom: 12px;
+  margin-bottom: 0;
+}
+/* Today: the chips wrap among themselves, the arrow stays on the first line's end. */
+.fr-today {
+  flex-wrap: nowrap;
+}
+.fr-today .fr-tw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  flex: 1;
+  min-width: 0;
 }
 .faircard .fd-actions:empty {
   display: none;
 }
 .faircard .fd-actions {
   margin-top: 12px;
+}
+/* Big local words: Japanese/Chinese split at phrases into even lines, never one stray character. */
+.fr-word b {
+  text-wrap: balance;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+.fr-word b:lang(ko) {
+  word-break: keep-all;
 }

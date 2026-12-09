@@ -67,7 +67,25 @@ test('Today: the taxi and which money to pick, a tap to the card', async () => {
   const t = await page.textContent('.fr-today');
   assert.match(t, /Meter on/);
   assert.match(t, /Pay in Thai baht/);
+  // The arrow stays at the end of the first line, not alone on a row of its own.
+  const [a, b] = await page.$eval('.fr-today', (el) =>
+    [el.querySelector('.fr-tw span'), el.lastElementChild].map(
+      (x) => x.getBoundingClientRect().top,
+    ),
+  );
+  assert.ok(b < a + 20, `arrow top ${b} vs first chip ${a}`);
   await page.click('.fr-today');
   await page.waitForSelector('#qg-fair.qg-flash');
+  assert.deepEqual(page.errors, []);
+});
+
+test('Tokyo: picture menus are normal in Japan, so the trap sign is fish priced by weight', async () => {
+  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  await page.waitForSelector('.faircard');
+  const trap = await page.textContent('.fr-trap');
+  assert.doesNotMatch(trap, /Photo menu/);
+  assert.match(trap, /Priced by weight/);
+  assert.match(await page.textContent('.fr-ok'), /Otoshi/);
+  assert.match(await page.textContent('.faircard .mv-fine'), /JNTO/);
   assert.deepEqual(page.errors, []);
 });
