@@ -1,38 +1,126 @@
 {
-  "candidates": [],
-  "openverse": true,
-  "extraCandidates": [
-    "dolomites~snow", "innsbruck~snow", "jackson~snow", "lake-tahoe~snow", "rovaniemi~snow",
-    "sapporo~snow", "tromso~snow", "whistler~snow", "zakopane~snow", "zermatt~snow",
-    "cebu~whales", "monterey~whales", "reykjavik~whales", "tromso~whales",
-    "lofoten~northern-lights", "reykjavik~northern-lights", "rovaniemi~northern-lights",
-    "avignon~festivals", "cologne~festivals", "edinburgh~festivals", "montreal~festivals",
-    "new-orleans~festivals", "quebec-city~festivals", "rothenburg~festivals"
-  ],
-  "queries": {
-    "dolomites~snow": ["Cortina d'Ampezzo winter snow", "Dolomites winter skiing", "Alta Badia snow"],
-    "innsbruck~snow": ["Innsbruck winter snow", "Nordkette winter", "Innsbruck Christmas snow"],
-    "jackson~snow": ["Jackson Hole ski winter", "Teton winter snow", "Jackson Wyoming snow"],
-    "lake-tahoe~snow": ["Lake Tahoe winter snow", "Heavenly ski Lake Tahoe", "Palisades Tahoe skiing"],
-    "rovaniemi~snow": ["Rovaniemi winter snow", "Lapland snow forest Rovaniemi", "Rovaniemi reindeer winter"],
-    "sapporo~snow": ["Sapporo Snow Festival", "Sapporo winter snow", "Odori Park snow"],
-    "tromso~snow": ["Tromsø winter snow", "Tromsø snow", "Tromsø dog sledding"],
-    "whistler~snow": ["Whistler Blackcomb skiing", "Whistler winter snow", "Whistler Village snow"],
-    "zakopane~snow": ["Zakopane winter", "Kasprowy Wierch winter", "Tatra winter Zakopane"],
-    "zermatt~snow": ["Zermatt winter Matterhorn", "Zermatt ski", "Zermatt snow village"],
-    "cebu~whales": ["whale shark Oslob", "Oslob whale sharks", "whale shark Cebu"],
-    "monterey~whales": ["Monterey Bay whale", "humpback whale Monterey", "Monterey whale watching"],
-    "reykjavik~whales": ["Faxaflói whale", "whale watching Reykjavík", "minke whale Iceland"],
-    "tromso~whales": ["orca Tromsø", "humpback whale Norway winter", "killer whale Kvaløya"],
-    "lofoten~northern-lights": ["aurora Lofoten", "northern lights Lofoten", "aurora borealis Reine"],
-    "reykjavik~northern-lights": ["aurora Reykjavík", "northern lights Iceland Reykjavík", "aurora Grótta"],
-    "rovaniemi~northern-lights": ["aurora Rovaniemi", "northern lights Finnish Lapland", "aurora borealis Lapland Finland"],
-    "avignon~festivals": ["Festival d'Avignon", "Avignon festival off posters", "Avignon festival street"],
-    "cologne~festivals": ["Kölner Karneval Rosenmontag", "Cologne carnival", "Kölner Weihnachtsmarkt Dom"],
-    "edinburgh~festivals": ["Edinburgh Fringe Royal Mile", "Edinburgh Festival Fringe performer", "Edinburgh Military Tattoo"],
-    "montreal~festivals": ["Festival International de Jazz de Montréal", "Montreal jazz festival crowd", "Montreal festival Quartier des spectacles"],
-    "new-orleans~festivals": ["Mardi Gras New Orleans parade", "New Orleans Mardi Gras float", "New Orleans Jazz Fest"],
-    "quebec-city~festivals": ["Carnaval de Québec Bonhomme", "Quebec Winter Carnival", "Carnaval de Québec ice palace"],
-    "rothenburg~festivals": ["Rothenburg Reiterlesmarkt", "Rothenburg Christmas market", "Rothenburg ob der Tauber Weihnachtsmarkt"]
+  "picks": {
+    "dolomites~snow": {
+      "file": "Cappella Passo Falzarego Sass Stria.jpg",
+      "caption": "Passo Falzarego in winter",
+      "alt": "Passo Falzarego in winter"
+    },
+    "innsbruck~snow": {
+      "file": "Hafelekar station of the Nordkettenbahnen in winter, Innsbruck.jpg",
+      "caption": "Hafelekar above Innsbruck in winter",
+      "alt": "Hafelekar above Innsbruck in winter"
+    },
+    "jackson~snow": {
+      "file": "Grand Teton National Park (8478706637).jpg",
+      "caption": "Grand Teton in winter",
+      "alt": "Grand Teton in winter"
+    },
+    "lake-tahoe~snow": {
+      "file": "ov:0ea527ba-ed25-42a6-92fd-35b4081592ff",
+      "caption": "Skiing above Lake Tahoe",
+      "alt": "Skiing above Lake Tahoe"
+    },
+    "rovaniemi~snow": {
+      "file": "ov:632a30b1-6a23-4142-81a6-0f939b4d7445",
+      "caption": "Santa Claus Village in the snow",
+      "alt": "Santa Claus Village in the snow"
+    },
+    "sapporo~snow": {
+      "file": "71th Sapporo Snow Festival Tube Sliders.jpg",
+      "caption": "Sapporo Snow Festival",
+      "alt": "Sapporo Snow Festival"
+    },
+    "tromso~snow": {
+      "file": "Cyclist in a heavy snowfall in Tromsø, Norway (38452212).jpg",
+      "caption": "Snowfall in Tromsø",
+      "alt": "Snowfall in Tromsø"
+    },
+    "whistler~snow": {
+      "file": "2010-4 Whistler-Blackcomb day trip (16127495416).jpg",
+      "caption": "Whistler Blackcomb in winter",
+      "alt": "Whistler Blackcomb in winter"
+    },
+    "zakopane~snow": {
+      "file": "ov:fe904f4d-ac73-4810-a752-3429913ccd4a",
+      "caption": "The Tatras above Zakopane in winter",
+      "alt": "The Tatras above Zakopane in winter"
+    },
+    "zermatt~snow": {
+      "file": "Blick auf das Matterhorn im Winter.jpg",
+      "caption": "The Matterhorn in winter",
+      "alt": "The Matterhorn in winter"
+    },
+    "cebu~whales": {
+      "file": "Whale shark in Oslob, Cebu 01.jpg",
+      "caption": "Whale shark off Oslob",
+      "alt": "Whale shark off Oslob"
+    },
+    "monterey~whales": {
+      "file": "Monterey Bay Cruise 2009-02-15 (3367128280).jpg",
+      "caption": "Humpback whale in Monterey Bay",
+      "alt": "Humpback whale in Monterey Bay"
+    },
+    "reykjavik~whales": {
+      "file": "Humpback whale, Faxaflói Bay, Iceland, 20230507 1029 5616.jpg",
+      "caption": "Humpback whale in Faxaflói Bay",
+      "alt": "Humpback whale in Faxaflói Bay"
+    },
+    "tromso~whales": {
+      "file": "ov:ebdbb5b8-69d9-4695-ad05-349d959701dd",
+      "caption": "Humpback whale diving",
+      "alt": "Humpback whale diving (representative)",
+      "context": true,
+      "note": "A humpback off northern Norway, where they feed in winter; not a photo from a Tromsø trip."
+    },
+    "lofoten~northern-lights": {
+      "file": "Lofoten, Norway (Unsplash).jpg",
+      "caption": "Northern lights over Lofoten",
+      "alt": "Northern lights over Lofoten"
+    },
+    "reykjavik~northern-lights": {
+      "file": "Aurora Borealis outside Reykjavik.jpg",
+      "caption": "Northern lights outside Reykjavík",
+      "alt": "Northern lights outside Reykjavík"
+    },
+    "rovaniemi~northern-lights": {
+      "file": "Rovaniemi, Finland (49987283203).jpg",
+      "caption": "Northern lights over Rovaniemi",
+      "alt": "Northern lights over Rovaniemi"
+    },
+    "avignon~festivals": {
+      "file": "Festival d'Avignon - Cléopatre et Antoine 1.JPG",
+      "caption": "Festival d'Avignon",
+      "alt": "Festival d'Avignon"
+    },
+    "cologne~festivals": {
+      "file": "ov:c6cc7efa-9578-49d0-90db-cc82c5de7ec0",
+      "caption": "Cologne Carnival",
+      "alt": "Cologne Carnival"
+    },
+    "edinburgh~festivals": {
+      "file": "Fringe 2021 on the Royal Mile (51366709675).jpg",
+      "caption": "The Fringe on the Royal Mile",
+      "alt": "The Fringe on the Royal Mile"
+    },
+    "montreal~festivals": {
+      "file": "ov:30b04887-99f7-4adc-9f21-f305395587ad",
+      "caption": "Montreal Jazz Festival",
+      "alt": "Montreal Jazz Festival"
+    },
+    "new-orleans~festivals": {
+      "file": "Mardi Gras king - Rex parade, New Orleans, late 1940s.jpg",
+      "caption": "Rex parade at Mardi Gras",
+      "alt": "Rex parade at Mardi Gras"
+    },
+    "quebec-city~festivals": {
+      "file": "ov:5af634c7-9167-47ba-91a8-6f8e4dabcb71",
+      "caption": "Bonhomme at the Winter Carnival",
+      "alt": "Bonhomme at the Winter Carnival"
+    },
+    "rothenburg~festivals": {
+      "file": "Rothenburg ob der Tauber Christmas market.JPG",
+      "caption": "Rothenburg Christmas market",
+      "alt": "Rothenburg Christmas market"
+    }
   }
 }
