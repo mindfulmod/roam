@@ -12,7 +12,10 @@
 //
 // Data: data/moves.json {checked, kits{country:{out, in, keep, locker?, lockerNote?, send?, big?,
 // bigUrl?, rise?}}, cities{id:{drop, url}}, legs{"a|b":{by, line, at{id:station}, min[a,b],
-// cost?[a,b], seat book|both|free, opens? ex|month|bus, big?, view?{toId:words}, tip?, url}}},
+// cost?[a,b], cur? (cost's money when not the first city's), seat book|both|free,
+// opens? ex|month|bus|{months, about?, at?}|{text}, gate? (minutes early: Eurostar passports, Spain's
+// bag X-ray), big?, view?{toId:words}, tip?, url}}}. Kits may carry rule (bag rules line) and
+// send.days (days until sent bags arrive; the day-before nudge is for next-day services only),
 // attached by build.mjs as c.moves (by the other city's id), c.moveKit and c.moveDrop
 // (CITY_DETAIL, so the trip's offline copy keeps them).
 
@@ -62,6 +65,23 @@ function tvOpens(l, date) {
   if (!l.opens || l.seat === 'free') return null;
   // On the day itself (or after), only the ways to get a seat are left.
   if (date && date <= today) return { now: false, short: 'At the station or app', more: '' };
+  // Other operators: "about 4 months ahead", "2 months ahead at 7 am", or a few words.
+  if (typeof l.opens === 'object') {
+    const o = l.opens;
+    if (o.text) return { now: false, short: o.text, more: '' };
+    let from = date;
+    for (let i = 0; from && i < o.months; i++) from = tvMonthBefore(from);
+    const when = `${o.about ? 'About ' : ''}${o.months} month${o.months > 1 ? 's' : ''} ahead`;
+    return {
+      now: Boolean(from && from <= today),
+      short: from
+        ? from <= today
+          ? 'Open now'
+          : `From ${o.about ? 'about ' : ''}${tvDay(from)}`
+        : when,
+      more: [from ? when : '', o.at ? `Sales open ${o.at}` : ''].filter(Boolean).join(' · '),
+    };
+  }
   if (l.opens === 'bus')
     return {
       now: date ? tvMonthBefore(date) <= today : false,
@@ -92,6 +112,12 @@ function tvOpens(l, date) {
   };
 }
 
+// Minutes the clock moves from a to b on that day (0 in the same zone, or unknown).
+function tvShift(a, b, date) {
+  if (!a.tz || !b.tz || a.tz === b.tz || typeof jlOffset !== 'function') return 0;
+  const ms = Date.parse((date || tlToday()) + 'T12:00:00Z');
+  return jlOffset(b.tz, ms) - jlOffset(a.tz, ms);
+}
 // The train time kept for this move, as minutes after midnight, or null.
 function tvTrainAt(date, a, b) {
   const m = lvGet(tvTimeKey(date, a, b)).match(/^(\d{1,2}):(\d{2})$/);
@@ -109,14 +135,16 @@ function tvRoadHtml(a, b, date) {
     what = l ? l.line : leg(a, b).mode,
     from = l?.at?.[a.id],
     to = l?.at?.[b.id];
-  const there = at != null && minutes ? at + minutes[1] : null,
+  // Crossing a time zone (Paris to London): the arrival in the new city's own clock.
+  const shift = tvShift(a, b, date),
+    there = at != null && minutes ? at + minutes[1] + shift : null,
     gap = there != null ? kin.in * 60 - there - TV_TO_STATION : null;
   const stops = [
     ['key', 'Check out', `By ${lvClock(k.out * 60)} · the desk keeps your bags`],
     at != null && [
       'clock',
-      `<span class="lv-by">Leave by ${lvClock(Math.floor((at - TV_TO_STATION - TV_SPARE) / 5) * 5)}</span>`,
-      from ? `To ${esc(from)}` : 'To the station',
+      `<span class="lv-by">Leave by ${lvClock(Math.floor((at - TV_TO_STATION - (l?.gate || TV_SPARE)) / 5) * 5)}</span>`,
+      `${from ? `To ${esc(from)}` : 'To the station'}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
       true,
     ],
     [
@@ -130,7 +158,11 @@ function tvRoadHtml(a, b, date) {
         .filter(Boolean)
         .join(' · '),
     ],
-    there != null && ['pin', `There about ${lvClock(there)}`, to || b.name],
+    there != null && [
+      'pin',
+      `There about ${lvClock(there)}`,
+      `${to || b.name}${shift ? ` · ${b.name} time` : ''}`,
+    ],
     [
       'home',
       'Check in',
@@ -177,12 +209,19 @@ function tvTilesHtml(a, b, date) {
           o?.now,
         ),
     l.big && k.big && tile('bag', 'Big suitcase', 'Book bag space', 'Over 160 cm in all'),
+    l.gate &&
+      tile(
+        'clock',
+        'At the station',
+        `${l.gate} min before`,
+        l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
+      ),
     l.cost &&
       tile(
         'coin',
         'Fare',
-        mnRange(l.cost, a.currency),
-        [mnHomeRange(l.cost, a.currency), rise ? 'More if bought from 1 Jul 2027' : '']
+        mnRange(l.cost, l.cur || a.currency),
+        [mnHomeRange(l.cost, l.cur || a.currency), rise ? 'More if bought from 1 Jul 2027' : '']
           .filter(Boolean)
           .join(' · '),
       ),
@@ -199,9 +238,10 @@ function tvBagsHtml(a, b) {
     drop = b.moveDrop,
     rows = [
       ['key', 'Keep at the stay', k.keep],
-      k.locker && [
+      k.rule && ['info', 'Bag rules', k.rule],
+      (k.locker || k.lockerNote) && [
         'bag',
-        `Station locker · ${mnRange(k.locker, cur)}`,
+        `Station locker${k.locker ? ` · ${mnRange(k.locker, cur)}` : ''}`,
         k.lockerNote || 'A day, coins or a card',
       ],
       k.send && [
@@ -212,7 +252,7 @@ function tvBagsHtml(a, b) {
       drop && ['home', `Same day in ${b.name}`, drop.drop],
     ].filter(Boolean);
   const links = [
-    k.send && external(k.send.url, `Sending bags · japan-guide ↗`),
+    k.send && external(k.send.url, `Sending bags ↗`),
     drop && external(drop.url, `${esc(b.name)} bag service ↗`),
     tvLeg(a, b)?.big && k.bigUrl && external(k.bigUrl, 'Big bags on the Shinkansen ↗'),
   ].filter(Boolean);
@@ -235,7 +275,8 @@ function tvTodayHtml(a, b, date) {
 // The day before a move: where sending bags ahead works, today is the day to do it.
 function tvTomorrowHtml(a, b) {
   const k = tvKit(a);
-  if (!k.send || !tvLeg(a, b)) return '';
+  // Only where bags land the next day (Swiss stations take two: the card says so).
+  if (!k.send || (k.send.days || 1) !== 1 || !tvLeg(a, b)) return '';
   return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(mnRange(k.send.cost, a.currency))} a bag at the front desk; they wait for you in ${esc(b.name)}</span></p>`;
 }
 

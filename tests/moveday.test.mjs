@@ -113,15 +113,75 @@ test('Ready to go: train seats with the day each opens and the July fare rise', 
 test('a move with no stored facts still gets a calm road', async () => {
   const page = await at('2027-07-14T08:00:00', {
     ...JAPAN,
-    trip: ['paris', 'london'],
-    days: { paris: 4, london: 3 },
+    trip: ['lisbon', 'porto'],
+    days: { lisbon: 4, porto: 3 },
   });
-  assert.match(await page.textContent('.rd-today h2'), /Paris to London/);
+  assert.match(await page.textContent('.rd-today h2'), /Lisbon to Porto/);
   const text = await page.textContent('.tv-today');
   assert.match(text, /By 11 am/);
   assert.match(text, /Most stays keep bags/);
-  assert.doesNotMatch(text, /Takkyubin|Book bag space/);
+  assert.doesNotMatch(text, /Takkyubin|Book bag space|Station locker/);
   assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('Eurostar: be there 75 min early, leave-by counts it, bag labels in France', async () => {
+  const page = await at('2027-07-14T07:00:00', {
+    ...JAPAN,
+    trip: ['paris', 'london'],
+    days: { paris: 4, london: 3 },
+  });
+  const box = page.locator('.tv-today');
+  await box.locator('[data-tv-time]').fill('10:00');
+  await box.locator('[data-tv-time]').dispatchEvent('change');
+  const text = await box.textContent();
+  assert.match(text, /Eurostar/);
+  assert.match(text, /75 min before/);
+  assert.match(text, /Leave by 8:15 am/);
+  assert.match(text, /Gare du Nord/);
+  // 10:00 in Paris + 2 h 30 is 11:30 in London, an hour behind.
+  assert.match(text, /There about 11:30 am/);
+  assert.match(text, /London time/);
+  assert.match(text, /Label every bag/);
+  assert.match(text, /bag-storage apps/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('Ready to go: KTX opens two months ahead at 7 am; Swiss trains just get on', async () => {
+  const page = await at('2027-04-01T09:00:00', {
+    trip: ['seoul', 'busan'],
+    days: { seoul: 4, busan: 3 },
+    startDate: '2027-07-10',
+    budget: { origin: 'toronto', currency: 'CAD' },
+  });
+  await page.locator('.rd-ready > summary').click();
+  const row = page.locator('details[data-keep="rd-seats"]');
+  await row.locator(':scope > summary').click();
+  const text = await row.textContent();
+  assert.match(text, /Seoul → Busan · KTX/);
+  assert.match(text, /From 14 May/);
+  assert.match(text, /Sales open 7 am/);
+  await page.close();
+  const swiss = await at('2027-07-14T08:00:00', {
+    ...JAPAN,
+    trip: ['zurich', 'lucerne'],
+    days: { zurich: 4, lucerne: 3 },
+  });
+  const t = await swiss.textContent('.tv-today');
+  assert.match(t, /Just get on/);
+  assert.match(t, /SBB luggage/);
+  assert.deepEqual(swiss.errors, []);
+  await swiss.close();
+});
+
+test('the day before a Swiss move has no next-day bag nudge (SBB takes two days)', async () => {
+  const page = await at('2027-07-13T09:00:00', {
+    ...JAPAN,
+    trip: ['zurich', 'lucerne'],
+    days: { zurich: 4, lucerne: 3 },
+  });
+  assert.doesNotMatch(await page.textContent('.rd-today'), /Send big bags today/);
   await page.close();
 });
 

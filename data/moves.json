@@ -15,6 +15,77 @@
       },
       "big": "Suitcase over 160 cm in all? Book a seat with bag space, or pay ¥1,000 on board.",
       "bigUrl": "https://global.jr-central.co.jp/en/info/oversized-baggage"
+    },
+    "France": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Big stations have lockers; bag-storage apps (Bounce, Radical Storage) cover the rest",
+      "rule": "Label every bag with your name: unlabelled bags can stop a train. Ouigo charges for big bags."
+    },
+    "Italy": {
+      "out": 10,
+      "in": 14,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Big stations have a left-luggage desk (deposito bagagli); apps cover the rest"
+    },
+    "Spain": {
+      "out": 12,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Big stations have lockers; bag-storage apps (Bounce, Radical Storage) cover the rest",
+      "rule": "Bags go through an X-ray before the platform: be there 30 min early. Renfe: up to 3 bags; Ouigo charges for big ones."
+    },
+    "Germany": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Most big stations have lockers (cards or coins); apps cover the rest",
+      "rule": "No bag limits: carry them on, racks over the seats and at the car ends."
+    },
+    "Austria": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Big stations have lockers; bag-storage apps (Bounce, Radical Storage) cover the rest"
+    },
+    "Switzerland": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Lockers at most stations, cards accepted",
+      "send": {
+        "name": "SBB luggage",
+        "cost": [12, 12],
+        "how": "Hand in at the station; collect it at the other station two days later.",
+        "url": "https://www.sbb.ch/en/station-services/services/luggage/luggage/station-to-station.html",
+        "days": 2
+      }
+    },
+    "United Kingdom": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Few station lockers: big London stations have left-luggage desks"
+    },
+    "Netherlands": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Lockers at big stations, cards only"
+    },
+    "Belgium": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Big stations have lockers; bag-storage apps (Bounce, Radical Storage) cover the rest"
+    },
+    "South Korea": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Lockers at KTX stations take cards or T-money",
+      "rule": "Big suitcases go on the racks at the car ends: board early on busy trains."
     }
   },
   "cities": {
@@ -461,6 +532,1029 @@
       "seat": "both",
       "opens": "month",
       "url": "https://www.japan-guide.com/e/e6050.html"
+    },
+    "london|paris": {
+      "by": "train",
+      "line": "Eurostar",
+      "at": {
+        "london": "St Pancras",
+        "paris": "Gare du Nord"
+      },
+      "min": [135, 150],
+      "seat": "book",
+      "opens": {
+        "months": 10,
+        "about": true
+      },
+      "gate": 75,
+      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "url": "https://www.eurostar.com/"
+    },
+    "brussels|london": {
+      "by": "train",
+      "line": "Eurostar",
+      "at": {
+        "london": "St Pancras",
+        "brussels": "Brussels-Midi"
+      },
+      "min": [115, 125],
+      "seat": "book",
+      "opens": {
+        "months": 10,
+        "about": true
+      },
+      "gate": 75,
+      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "url": "https://www.eurostar.com/"
+    },
+    "amsterdam|london": {
+      "by": "train",
+      "line": "Eurostar",
+      "at": {
+        "london": "St Pancras",
+        "amsterdam": "Amsterdam Centraal"
+      },
+      "min": [235, 260],
+      "seat": "book",
+      "opens": {
+        "months": 10,
+        "about": true
+      },
+      "gate": 75,
+      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "url": "https://www.eurostar.com/"
+    },
+    "amsterdam|paris": {
+      "by": "train",
+      "line": "Eurostar",
+      "at": {
+        "paris": "Gare du Nord",
+        "amsterdam": "Amsterdam Centraal"
+      },
+      "min": [195, 215],
+      "seat": "book",
+      "opens": {
+        "months": 10,
+        "about": true
+      },
+      "url": "https://www.eurostar.com/"
+    },
+    "brussels|paris": {
+      "by": "train",
+      "line": "Eurostar",
+      "at": {
+        "paris": "Gare du Nord",
+        "brussels": "Brussels-Midi"
+      },
+      "min": [80, 95],
+      "seat": "book",
+      "opens": {
+        "months": 10,
+        "about": true
+      },
+      "url": "https://www.eurostar.com/"
+    },
+    "lyon|paris": {
+      "by": "train",
+      "line": "TGV",
+      "at": {
+        "paris": "Gare de Lyon",
+        "lyon": "Lyon Part-Dieu"
+      },
+      "min": [115, 125],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "marseille|paris": {
+      "by": "train",
+      "line": "TGV",
+      "at": {
+        "paris": "Gare de Lyon",
+        "marseille": "Marseille Saint-Charles"
+      },
+      "min": [195, 215],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Fares can jump from €25 to €120 in a few weeks, so book early.",
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "bordeaux|paris": {
+      "by": "train",
+      "line": "TGV",
+      "at": {
+        "paris": "Montparnasse",
+        "bordeaux": "Bordeaux Saint-Jean"
+      },
+      "min": [125, 140],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "avignon|paris": {
+      "by": "train",
+      "line": "TGV",
+      "at": {
+        "paris": "Gare de Lyon",
+        "avignon": "Avignon TGV, then shuttle train to town"
+      },
+      "min": [160, 175],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "paris|strasbourg": {
+      "by": "train",
+      "line": "TGV",
+      "at": {
+        "paris": "Gare de l'Est",
+        "strasbourg": "Strasbourg"
+      },
+      "min": [105, 115],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "geneva|paris": {
+      "by": "train",
+      "line": "TGV Lyria",
+      "at": {
+        "paris": "Gare de Lyon",
+        "geneva": "Geneva Cornavin"
+      },
+      "min": [190, 200],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "paris|zurich": {
+      "by": "train",
+      "line": "TGV Lyria",
+      "at": {
+        "paris": "Gare de Lyon",
+        "zurich": "Zurich HB"
+      },
+      "min": [240, 255],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "barcelona|paris": {
+      "by": "train",
+      "line": "TGV or AVE",
+      "at": {
+        "paris": "Gare de Lyon",
+        "barcelona": "Barcelona Sants"
+      },
+      "min": [400, 430],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Few direct trains a day, so they sell out first.",
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "avignon|marseille": {
+      "by": "train",
+      "line": "TER or TGV",
+      "at": {
+        "avignon": "Avignon Centre",
+        "marseille": "Marseille Saint-Charles"
+      },
+      "min": [30, 70],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "TER regional trains need no booking.",
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "avignon|lyon": {
+      "by": "train",
+      "line": "TGV or TER",
+      "at": {
+        "avignon": "Avignon TGV or Centre",
+        "lyon": "Lyon Part-Dieu"
+      },
+      "min": [60, 120],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "marseille|nice": {
+      "by": "train",
+      "line": "TER or TGV",
+      "at": {
+        "marseille": "Marseille Saint-Charles",
+        "nice": "Nice Ville"
+      },
+      "min": [155, 170],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Sit on the right going east for the sea.",
+      "url": "https://www.sncf-connect.com/en-en/tgv-inoui"
+    },
+    "florence|rome": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "rome": "Roma Termini",
+        "florence": "Firenze Santa Maria Novella"
+      },
+      "min": [90, 100],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "cost": [20, 55],
+      "cur": "EUR",
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "naples|rome": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "rome": "Roma Termini",
+        "naples": "Napoli Centrale"
+      },
+      "min": [70, 75],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "florence|milan": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "milan": "Milano Centrale",
+        "florence": "Firenze Santa Maria Novella"
+      },
+      "min": [115, 125],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "milan|venice": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "milan": "Milano Centrale",
+        "venice": "Venezia Santa Lucia"
+      },
+      "min": [140, 150],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Get off at Santa Lucia, not Mestre: the water bus is outside.",
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "florence|venice": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "florence": "Firenze Santa Maria Novella",
+        "venice": "Venezia Santa Lucia"
+      },
+      "min": [125, 140],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "cost": [20, 57],
+      "cur": "EUR",
+      "tip": "Get off at Santa Lucia, not Mestre: the water bus is outside.",
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "milan|rome": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "milan": "Milano Centrale",
+        "rome": "Roma Termini"
+      },
+      "min": [175, 190],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "bologna|florence": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "bologna": "Bologna Centrale",
+        "florence": "Firenze Santa Maria Novella"
+      },
+      "min": [37, 40],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Slow regional trains are cheaper and need no booking.",
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "bologna|milan": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "bologna": "Bologna Centrale",
+        "milan": "Milano Centrale"
+      },
+      "min": [60, 70],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "bologna|venice": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "bologna": "Bologna Centrale",
+        "venice": "Venezia Santa Lucia"
+      },
+      "min": [85, 95],
+      "seat": "book",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "milan|verona": {
+      "by": "train",
+      "line": "Frecciarossa or Italo",
+      "at": {
+        "milan": "Milano Centrale",
+        "verona": "Verona Porta Nuova"
+      },
+      "min": [75, 85],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "venice|verona": {
+      "by": "train",
+      "line": "Regional or Frecciarossa",
+      "at": {
+        "venice": "Venezia Santa Lucia",
+        "verona": "Verona Porta Nuova"
+      },
+      "min": [70, 90],
+      "seat": "both",
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "florence|pisa": {
+      "by": "train",
+      "line": "Regional train",
+      "at": {
+        "florence": "Firenze Santa Maria Novella",
+        "pisa": "Pisa Centrale"
+      },
+      "min": [50, 60],
+      "seat": "free",
+      "tip": "Paper ticket? Stamp it in the green machine before you board.",
+      "url": "https://www.seat61.com/train-travel-in-italy.htm"
+    },
+    "naples|sorrento": {
+      "by": "train",
+      "line": "Circumvesuviana",
+      "at": {
+        "naples": "Napoli Garibaldi",
+        "sorrento": "Sorrento"
+      },
+      "min": [65, 75],
+      "seat": "free",
+      "tip": "Crowded with little bag room. Keep bags close; a ferry is calmer in summer.",
+      "url": "https://en.wikivoyage.org/wiki/Sorrento#Get_in"
+    },
+    "barcelona|madrid": {
+      "by": "train",
+      "line": "AVE, Iryo or Ouigo",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "barcelona": "Barcelona Sants"
+      },
+      "min": [150, 190],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "madrid|seville": {
+      "by": "train",
+      "line": "AVE, Iryo or Ouigo",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "seville": "Sevilla Santa Justa"
+      },
+      "min": [150, 165],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "madrid|malaga": {
+      "by": "train",
+      "line": "AVE, Iryo or Ouigo",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "malaga": "Málaga María Zambrano"
+      },
+      "min": [160, 175],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "madrid|valencia": {
+      "by": "train",
+      "line": "AVE, Iryo or Ouigo",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "valencia": "València Joaquín Sorolla"
+      },
+      "min": [100, 115],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "cordoba|madrid": {
+      "by": "train",
+      "line": "AVE",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "cordoba": "Córdoba"
+      },
+      "min": [105, 120],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "granada|madrid": {
+      "by": "train",
+      "line": "AVE",
+      "at": {
+        "madrid": "Madrid Atocha",
+        "granada": "Granada"
+      },
+      "min": [200, 215],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "cordoba|seville": {
+      "by": "train",
+      "line": "AVE or Avant",
+      "at": {
+        "cordoba": "Córdoba",
+        "seville": "Sevilla Santa Justa"
+      },
+      "min": [45, 50],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "cordoba|malaga": {
+      "by": "train",
+      "line": "AVE or Avant",
+      "at": {
+        "cordoba": "Córdoba",
+        "malaga": "Málaga María Zambrano"
+      },
+      "min": [50, 60],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "barcelona|valencia": {
+      "by": "train",
+      "line": "Euromed or Intercity",
+      "at": {
+        "barcelona": "Barcelona Sants",
+        "valencia": "València Joaquín Sorolla"
+      },
+      "min": [160, 190],
+      "seat": "book",
+      "opens": {
+        "text": "Usually 1–4 months ahead"
+      },
+      "gate": 30,
+      "url": "https://www.seat61.com/Spain.htm"
+    },
+    "berlin|munich": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "munich": "München Hbf"
+      },
+      "min": [240, 270],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "A seat booking is extra (about €5.50) and worth it on Fridays and Sundays.",
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "berlin|hamburg": {
+      "by": "train",
+      "line": "ICE or IC",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "hamburg": "Hamburg Hbf"
+      },
+      "min": [105, 125],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "berlin|frankfurt": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "frankfurt": "Frankfurt Hbf"
+      },
+      "min": [240, 265],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "A seat booking is extra (about €5.50) and worth it on Fridays and Sundays.",
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "berlin|cologne": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "cologne": "Köln Hbf"
+      },
+      "min": [260, 285],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "frankfurt|munich": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "frankfurt": "Frankfurt Hbf",
+        "munich": "München Hbf"
+      },
+      "min": [195, 215],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "cologne|frankfurt": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "cologne": "Köln Hbf",
+        "frankfurt": "Frankfurt Hbf"
+      },
+      "min": [65, 80],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "munich|nuremberg": {
+      "by": "train",
+      "line": "ICE",
+      "at": {
+        "munich": "München Hbf",
+        "nuremberg": "Nürnberg Hbf"
+      },
+      "min": [65, 75],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "frankfurt|heidelberg": {
+      "by": "train",
+      "line": "IC or regional",
+      "at": {
+        "frankfurt": "Frankfurt Hbf",
+        "heidelberg": "Heidelberg Hbf"
+      },
+      "min": [55, 60],
+      "seat": "both",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "url": "https://www.seat61.com/train-travel-in-germany.htm"
+    },
+    "munich|salzburg": {
+      "by": "train",
+      "line": "Railjet or regional",
+      "at": {
+        "munich": "München Hbf",
+        "salzburg": "Salzburg Hbf"
+      },
+      "min": [90, 110],
+      "seat": "both",
+      "opens": {
+        "text": "Cheapest fares go first"
+      },
+      "url": "https://www.oebb.at/en/"
+    },
+    "salzburg|vienna": {
+      "by": "train",
+      "line": "Railjet or Westbahn",
+      "at": {
+        "salzburg": "Salzburg Hbf",
+        "vienna": "Wien Hbf or Westbahnhof"
+      },
+      "min": [140, 155],
+      "seat": "both",
+      "opens": {
+        "text": "Cheapest fares go first"
+      },
+      "url": "https://www.oebb.at/en/"
+    },
+    "prague|vienna": {
+      "by": "train",
+      "line": "Railjet",
+      "at": {
+        "prague": "Praha hl.n.",
+        "vienna": "Wien Hbf"
+      },
+      "min": [240, 255],
+      "seat": "both",
+      "opens": {
+        "text": "Cheapest fares go first"
+      },
+      "url": "https://www.oebb.at/en/"
+    },
+    "budapest|vienna": {
+      "by": "train",
+      "line": "Railjet",
+      "at": {
+        "budapest": "Budapest Keleti",
+        "vienna": "Wien Hbf"
+      },
+      "min": [155, 170],
+      "seat": "both",
+      "opens": {
+        "text": "Cheapest fares go first"
+      },
+      "url": "https://www.oebb.at/en/"
+    },
+    "lucerne|zurich": {
+      "by": "train",
+      "line": "IR or IC",
+      "at": {
+        "zurich": "Zurich HB",
+        "lucerne": "Luzern"
+      },
+      "min": [45, 50],
+      "seat": "free",
+      "url": "https://www.sbb.ch/en"
+    },
+    "interlaken|zurich": {
+      "by": "train",
+      "line": "IC, change at Bern",
+      "at": {
+        "zurich": "Zurich HB",
+        "interlaken": "Interlaken Ost"
+      },
+      "min": [120, 135],
+      "seat": "free",
+      "url": "https://www.sbb.ch/en"
+    },
+    "geneva|zurich": {
+      "by": "train",
+      "line": "IC",
+      "at": {
+        "geneva": "Geneva Cornavin",
+        "zurich": "Zurich HB"
+      },
+      "min": [165, 175],
+      "seat": "free",
+      "url": "https://www.sbb.ch/en"
+    },
+    "interlaken|lucerne": {
+      "by": "train",
+      "line": "Luzern–Interlaken Express",
+      "at": {
+        "lucerne": "Luzern",
+        "interlaken": "Interlaken Ost"
+      },
+      "min": [115, 125],
+      "seat": "free",
+      "tip": "Lakes and a mountain pass the whole way: sit by a window.",
+      "url": "https://www.sbb.ch/en"
+    },
+    "geneva|zermatt": {
+      "by": "train",
+      "line": "IC, then Matterhorn Gotthard",
+      "at": {
+        "geneva": "Geneva Cornavin",
+        "zermatt": "Zermatt"
+      },
+      "min": [215, 230],
+      "seat": "free",
+      "tip": "One change at Visp. Zermatt has no cars; e-taxis wait outside.",
+      "url": "https://www.sbb.ch/en"
+    },
+    "edinburgh|london": {
+      "by": "train",
+      "line": "LNER",
+      "at": {
+        "london": "King's Cross",
+        "edinburgh": "Edinburgh Waverley"
+      },
+      "min": [260, 290],
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "tip": "Sit on the right going north for the coast after Newcastle.",
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "london|york": {
+      "by": "train",
+      "line": "LNER",
+      "at": {
+        "london": "King's Cross",
+        "york": "York"
+      },
+      "min": [110, 125],
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "glasgow|london": {
+      "by": "train",
+      "line": "Avanti",
+      "at": {
+        "london": "Euston",
+        "glasgow": "Glasgow Central"
+      },
+      "min": [270, 300],
+      "seat": "book",
+      "opens": {
+        "months": 6,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "london|manchester": {
+      "by": "train",
+      "line": "Avanti",
+      "at": {
+        "london": "Euston",
+        "manchester": "Manchester Piccadilly"
+      },
+      "min": [125, 140],
+      "seat": "book",
+      "opens": {
+        "months": 6,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "liverpool|london": {
+      "by": "train",
+      "line": "Avanti",
+      "at": {
+        "london": "Euston",
+        "liverpool": "Liverpool Lime Street"
+      },
+      "min": [135, 150],
+      "seat": "book",
+      "opens": {
+        "months": 6,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "bath|london": {
+      "by": "train",
+      "line": "GWR",
+      "at": {
+        "london": "Paddington",
+        "bath": "Bath Spa"
+      },
+      "min": [80, 95],
+      "seat": "both",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "london|oxford": {
+      "by": "train",
+      "line": "GWR",
+      "at": {
+        "london": "Paddington",
+        "oxford": "Oxford"
+      },
+      "min": [55, 65],
+      "seat": "both",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "cambridge|london": {
+      "by": "train",
+      "line": "Great Northern or Greater Anglia",
+      "at": {
+        "london": "King's Cross or Liverpool St",
+        "cambridge": "Cambridge"
+      },
+      "min": [50, 75],
+      "seat": "free",
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "edinburgh|glasgow": {
+      "by": "train",
+      "line": "ScotRail",
+      "at": {
+        "edinburgh": "Edinburgh Waverley",
+        "glasgow": "Glasgow Queen Street"
+      },
+      "min": [50, 55],
+      "seat": "free",
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    "amsterdam|rotterdam": {
+      "by": "train",
+      "line": "NS Intercity Direct",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "rotterdam": "Rotterdam Centraal"
+      },
+      "min": [40, 45],
+      "seat": "free",
+      "tip": "Tap in and out with a bank card.",
+      "url": "https://www.ns.nl/en"
+    },
+    "amsterdam|the-hague": {
+      "by": "train",
+      "line": "NS Intercity",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "the-hague": "Den Haag Centraal"
+      },
+      "min": [50, 55],
+      "seat": "free",
+      "tip": "Tap in and out with a bank card.",
+      "url": "https://www.ns.nl/en"
+    },
+    "bruges|brussels": {
+      "by": "train",
+      "line": "SNCB IC",
+      "at": {
+        "brussels": "Brussels-Midi or Central",
+        "bruges": "Brugge"
+      },
+      "min": [60, 65],
+      "seat": "free",
+      "url": "https://www.belgiantrain.be/en"
+    },
+    "brussels|ghent": {
+      "by": "train",
+      "line": "SNCB IC",
+      "at": {
+        "brussels": "Brussels-Midi or Central",
+        "ghent": "Gent-Sint-Pieters"
+      },
+      "min": [30, 35],
+      "seat": "free",
+      "url": "https://www.belgiantrain.be/en"
+    },
+    "busan|seoul": {
+      "by": "train",
+      "line": "KTX",
+      "at": {
+        "seoul": "Seoul or Suseo",
+        "busan": "Busan Station"
+      },
+      "min": [135, 170],
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "at": "7 am"
+      },
+      "cost": [54400, 54400],
+      "tip": "Book on korail.com or the KORAIL+ app: station machines may refuse foreign cards.",
+      "url": "https://www.letskorail.com/"
+    },
+    "gyeongju|seoul": {
+      "by": "train",
+      "line": "KTX",
+      "at": {
+        "seoul": "Seoul or Suseo",
+        "gyeongju": "Gyeongju KTX, then bus to town"
+      },
+      "min": [125, 150],
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "at": "7 am"
+      },
+      "tip": "The KTX station is out of town: bus 700 or a taxi, about 20 min.",
+      "url": "https://www.letskorail.com/"
     }
   }
 }
