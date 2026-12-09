@@ -1,21 +1,4 @@
-function renderSaved() {
-  headerActive('saved');
-  const places = S.saved.map((id) => P[id]).filter(Boolean),
-    shops = S.shops.map((id) => SHOPS[id]).filter(Boolean),
-    cities = [...new Set([...places, ...shops].map((p) => p.cityId))];
-  $('#app').innerHTML =
-    `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>${cities.length ? 'Your places, by city.' : `Tap ${icon('heart')} on any place to keep it here.`}</p></div></div>${
-      cities.length
-        ? cities
-            .map((id) => {
-              const mine = places.filter((p) => p.cityId === id),
-                shop = shops.filter((x) => x.cityId === id);
-              return `<section class="savedgroup"><div class="sg-head"><a class="sg-city" href="#/city/${id}">${photoTag(id)}<span><strong>${esc(C[id].name)}</strong><small>${mine.length + shop.length} saved</small></span></a>${cityAdd(id)}</div>${mine.length ? `<div class="placegrid">${mine.map(placeCard).join('')}</div>` : ''}${shop.length ? `<div class="shopgrid savedshops">${shop.map((x) => `<article class="shopcard">${shopSave(x.id)}<div class="shopcard-top"><span class="pill gray">${icon('bag')} Shopping</span><small>${esc(x.area)}</small></div><h4>${esc(x.name)}</h4><p>${esc(x.summary)}</p>${external(shopMapsUrl(C[id], x), icon('pin') + ' Google Maps', 'inline-link shopmap')}</article>`).join('')}</div>` : ''}</section>`;
-            })
-            .join('')
-        : `<div class="rowhead"><h2>Start with one of these</h2></div><div class="placegrid">${starterPlaces().map(placeCard).join('')}</div><div class="actions trip-start"><a href="#/" class="btn">Explore more ${icon('arrow')}</a></div>`
-    }${footer()}</div>`;
-}
+// Saved (#/saved) lives in src/saved.js.
 function sourceRecords() {
   const records = new Map();
   for (const c of CITIES) {

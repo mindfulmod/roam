@@ -147,7 +147,7 @@ document.addEventListener('click', (e) => {
     e.stopPropagation();
     toggleShop(id);
   } else if (a === 'close-modal' || a === 'modal-down') closeModal('user');
-  else if (a === 'trip-pick') openQuickPlaces(id);
+  else if (a === 'trip-pick') openQuickPlaces(id, false, b.dataset.key || 'see');
   else if (a === 'qp-back') openQuickPlaces(qpCity, true);
   else if (a === 'qp-open') qpOpenPlace(id);
   else if (a === 'qp-more') {

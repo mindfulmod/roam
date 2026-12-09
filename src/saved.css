@@ -1,0 +1,340 @@
+/* Saved (src/saved.js): places grouped by city under the city's photo, quick filters on one row,
+   and "+ Trip" on each city. The place tiles are the city page's picture tiles (pics.css). */
+.sv-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.sv-count .icon {
+  width: 16px;
+  height: 16px;
+}
+.sv-count .icon:nth-of-type(2) {
+  margin-left: 6px;
+}
+.sv-bar {
+  margin: 0 0 18px;
+}
+.sv-search {
+  margin-bottom: 10px;
+}
+.sv-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+.sv-chips::-webkit-scrollbar {
+  display: none;
+}
+.sv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 44px;
+  padding: 6px 14px 6px 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--k-fff-s);
+}
+.sv-chip .icon {
+  width: 18px;
+  height: 18px;
+}
+.sv-chip b {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: var(--teal2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.sv-chip.active b {
+  background: #fff3;
+  color: #fff;
+}
+
+/* Two bands: the trip, then another time. A two-lane rule runs under the band name. */
+.sv-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 14px;
+  padding-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  background:
+    linear-gradient(var(--teal), var(--teal)) 0 calc(100% - 3px) / 36px 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+}
+.sv-band .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.sv-group {
+  margin-bottom: 28px;
+}
+
+/* The city's photo leads its group: a wide strip with the name on it. */
+.sv-head {
+  position: relative;
+  margin-bottom: 12px;
+}
+.sv-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: var(--k-2e2924-s);
+}
+.sv-cover > img,
+.sv-cover > .visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1d1b19d9 0%, #1d1b1966 55%, #1d1b1900 100%);
+}
+.sv-name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  max-width: 62%;
+}
+.sv-name strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.sv-name small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+.sv-name small .icon {
+  width: 14px;
+  height: 14px;
+  --icon-acc: #fff;
+}
+.sv-trip {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sv-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  box-shadow: 0 2px 8px #0004;
+}
+.sv-add .icon {
+  width: 18px;
+  height: 18px;
+  --icon-acc: currentColor;
+}
+/* On the trip: a rubber stamp with its stop number. */
+.sv-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transform: rotate(-4deg);
+  background: #c8501fcc;
+}
+.sv-stop .icon {
+  width: 15px;
+  height: 15px;
+  --icon-acc: #fff;
+}
+.sv-trip .sv-send {
+  position: static;
+  width: 40px;
+  height: 40px;
+}
+
+/* Distance from you, on the photo, when Near me is on. */
+.sv-far {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #1d1b19b8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sv-far .icon {
+  width: 14px;
+  height: 14px;
+  --icon-acc: #fff;
+}
+.sv .placecard:has(.sv-far) .photo-context {
+  display: none;
+}
+
+/* The rest of a big group, folded: three small photos and "Show all". */
+.sv-more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sv-peek {
+  width: 36px;
+  height: 36px;
+  margin-right: -16px;
+  border-radius: 50%;
+  border: 2px solid var(--paper, #fff);
+  overflow: hidden;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal2);
+}
+.sv-peek + span:not(.sv-peek) {
+  margin-left: 20px;
+}
+.sv-peek img,
+.sv-peek .visual,
+.sv-peek > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-peek .icon {
+  width: 18px;
+  height: 18px;
+}
+.sv-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 0;
+  color: var(--muted);
+}
+.sv-none .icon {
+  width: 32px;
+  height: 32px;
+}
+.sv-none p {
+  margin: 0;
+}
+
+/* Send a city's places to a trip. */
+.sv-tos {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.sv-to {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sv-to.done {
+  opacity: 0.6;
+  cursor: default;
+}
+.sv-to-pic {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.sv-to-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-to-text strong {
+  display: block;
+  font-size: 16px;
+}
+.sv-to-text small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sv-to > .icon {
+  color: var(--teal);
+}
+
+@media (min-width: 761px) {
+  .sv-chips {
+    flex-wrap: wrap;
+  }
+  .sv-cover {
+    height: 120px;
+  }
+}
