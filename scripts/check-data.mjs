@@ -440,6 +440,40 @@ for (const id of meta.cityOrder) {
     for (const pid of list) if (!eats.has(pid)) err(`solo ${id}: ${pid} is no eat place there`);
   }
 }
+// With kids (data/kids.json, src/kids.js): every guide country says how easy it is with kids, with
+// one short line each on the feel, food and loos; the sights listed are sights of that city.
+{
+  const kd = await readJson('data/kids.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder);
+  if (!kd.checked) err('kids: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!kd.countries[k]) err(`kids: no entry for ${k}`);
+  for (const [k, v] of Object.entries(kd.countries)) {
+    if (![1, 2, 3].includes(v.wel)) err(`kids ${k}: wel 1-3`);
+    for (const x of Object.keys(v))
+      if (!['wel', 'note', 'eat', 'loo', 'fare'].includes(x)) err(`kids ${k}: unknown key ${x}`);
+    for (const x of ['note', 'eat', 'loo', 'fare'])
+      if (
+        (x !== 'fare' || v[x] !== undefined) &&
+        (typeof v[x] !== 'string' || !v[x] || v[x].length > 64)
+      )
+        err(`kids ${k}: ${x}, one short line`);
+  }
+  for (const [id, list] of Object.entries(kd.places)) {
+    if (!ids.has(id)) {
+      err(`kids: no city ${id}`);
+      continue;
+    }
+    const sees = new Set(
+      (await readJson(`data/cities/${id}.json`)).items
+        .filter((p) => p.kind === 'see')
+        .map((p) => p.id),
+    );
+    if (list.length > 6) err(`kids ${id}: at most 6 places`);
+    for (const pid of list) if (!sees.has(pid)) err(`kids ${id}: ${pid} is no sight there`);
+  }
+}
 // Fair prices (data/fair.json, src/fair.js): every guide country says whether to haggle and how
 // taxis charge; normal charges are short, with a known icon.
 {

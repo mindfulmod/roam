@@ -840,6 +840,8 @@ const scenes = {
   soparis: plain('#/city/paris?tab=arrival', { click: '#qg-solo' }),
   sowindhoek: plain('#/city/windhoek?tab=arrival', { click: '#qg-solo' }),
   sojiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-solo' }),
+  kdtokyo: plain('#/city/tokyo?tab=arrival&card=kids'),
+  kdkathmandu: plain('#/city/kathmandu?tab=arrival&card=kids'),
   soone: plain('#/city/seoul?tab=arrival', { click: '.so-one' }),
   // Fair prices: shop prices, taxi, which money to pick, normal charges, the trap meal, haggling
   // (Rome, Marrakech with the haggle fold open, Bangkok ++, Delhi, home money, no local words).

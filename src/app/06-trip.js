@@ -216,10 +216,25 @@ function plannedHours(items) {
     }, 0)
   );
 }
+// Kids along (Trip settings, src/kids.js): hours off each day and the line above the days.
+const KD_HOURS = { '': 0, small: 2, big: 1 };
+const KD_SET = [
+  ['', 'No'],
+  ['small', 'Under 6'],
+  ['big', '6 to 12'],
+];
+const KD_PACE = {
+  small: 'Lighter days for little ones: two big things, a rest after lunch',
+  big: 'Days an hour shorter, with time to run around',
+};
 function citySchedule(c) {
   const days = S.days[c.id] || c.days,
-    cap = S.pace === 'relaxed' ? 5 : S.pace === 'full' ? 9 : 7,
-    maxStops = S.pace === 'relaxed' ? 2 : S.pace === 'full' ? 4 : 3;
+    // Kids along: little ones get two big things and a rest (naps); older kids an hour less.
+    cap = Math.max(4, (S.pace === 'relaxed' ? 5 : S.pace === 'full' ? 9 : 7) - KD_HOURS[S.kids]),
+    maxStops = Math.min(
+      S.pace === 'relaxed' ? 2 : S.pace === 'full' ? 4 : 3,
+      S.kids === 'small' ? 2 : 9,
+    );
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
   const manual = chosen.length > 0;
   if (!manual) chosen = c.items.map((p) => P[p.id]).sort((a, b) => a.priority - b.priority);
@@ -548,7 +563,7 @@ function tripCityCard(id, i) {
     )}<button class="rc-place add" data-action="trip-pick" data-id="${id}" aria-label="${mine.length ? 'Add places' : 'Choose places'} in ${esc(c.name)}"><i>${icon('plus')}</i><span>${mine.length ? 'Add places' : 'Choose places'}</span></button>${mine.length ? '' : `<button class="rc-place add" data-action="save-top5" data-id="${id}"><i>${icon('heart')}</i><span>Save the top 5</span></button>`}</div><div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></div></div>${m && !c.bestMonths.includes(m) ? `<details class="season-warning"><summary>${icon('sun')} ${new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' })} here: what to expect</summary><p>${esc(c.seasonNote)}</p></details>` : ''}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
 }
 function tripPlanTab() {
-  return `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
+  return `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
     ['relaxed', 'Unhurried · aim for 5 hours'],
     ['balanced', 'Balanced · aim for 7 hours'],
     ['full', 'Full days · aim for 9 hours'],
@@ -556,7 +571,7 @@ function tripPlanTab() {
     .map(([v, l]) => `<option value="${v}" ${S.pace === v ? 'selected' : ''}>${l}</option>`)
     .join(
       '',
-    )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div></div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details><div class="plan-toolbar"><h2>Day by day</h2></div><section id="day-plans">${buildDaysHtml()}</section>`;
+    )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details><div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}<section id="day-plans">${buildDaysHtml()}</section>`;
 }
 function tripShareTab() {
   return `<div class="sharepanel"><h2>Share with friends</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div><details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a backup file</button><button data-action="import">${icon('upload')} Open a backup file</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;

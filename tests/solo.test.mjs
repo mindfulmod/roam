@@ -25,10 +25,10 @@ test('city page: On your own for Tokyo', async () => {
   assert.match(await page.textContent('.so-eat'), /Ramen counters/);
   assert.equal((await page.$$('.so-eat .so-plates i.on')).length, 3);
   assert.match(await page.textContent('.so-one b'), /ひとりです/);
-  const pics = await page.$$eval('.so-pic', (b) => b.map((x) => x.dataset.id));
+  const pics = await page.$$eval('.solocard .so-pic', (b) => b.map((x) => x.dataset.id));
   assert.equal(pics.length, 4);
   assert.ok(pics.includes('tokyo-tsukiji'));
-  const links = await page.$$eval('.so-meet', (a) => a.map((x) => x.href));
+  const links = await page.$$eval('.solocard .so-meet', (a) => a.map((x) => x.href));
   assert.equal(links.length, 3);
   assert.match(links[0], /google\.com\/search\?q=free%20walking%20tour%20Tokyo/);
   assert.ok(Boolean(await page.$('.solocard [data-action="sf-share"]')));
@@ -57,7 +57,7 @@ test('a resort country reads harder, a place without easy spots has no tiles', a
   await page.waitForSelector('.solocard');
   assert.match(await page.textContent('.so-eat'), /Fewer easy spots for one/);
   assert.equal((await page.$$('.so-eat .so-plates i.on')).length, 1);
-  assert.equal(await page.$('.so-pics'), null);
+  assert.ok(!(await page.$('.solocard .so-pics')));
   assert.deepEqual(page.errors, []);
 });
 

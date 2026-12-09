@@ -230,6 +230,8 @@ function pkList() {
   // The plug adapter, when a country on the trip needs one (src/connect.js).
   const adapter = cnPackRow();
   if (adapter) always.push(adapter);
+  // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
+  if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   return {
     stops,
     dated: dated.length > 0,
