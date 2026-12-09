@@ -271,3 +271,56 @@
     font-size: 16px;
   }
 }
+
+/* "Surprise me" on a path: top right, beside the feel's name. */
+.fp-head {
+  position: relative;
+}
+.fp-surprise {
+  position: absolute;
+  top: 6px;
+  right: 0;
+}
+/* The surprise sheet: the feel written on its picture, the city's other feels below. */
+.feelsurprise .sp-main {
+  position: relative;
+}
+.feelsurprise .sp-row {
+  grid-template-columns: repeat(2, 1fr);
+}
+.feelsurprise .sp-row a {
+  display: block;
+  color: inherit;
+}
+.fs-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-weight: 750;
+  font-size: 14px;
+}
+.fs-where {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.fs-when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 650;
+}
+.fs-when .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--k-d99a2b-t);
+}
+/* Help me choose: the feel row sits under the picks. */
+.choosefeels {
+  margin-top: 28px;
+}

@@ -87,6 +87,9 @@ const moodData = await readJson('data/moods.json');
 for (const c of cities) {
   const m = moodData.cities[c.id];
   if (m) ((c.mood = m.mood), (c.feel = m.feel));
+  // A feel's own season in this city (whales off Maui Dec-Apr, off Hermanus Jun-Nov): months per
+  // tag, beside the tag's own months and the city's best months (src/ideas.js feelSeason).
+  if (m?.season) c.fs = m.season;
 }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
@@ -102,12 +105,14 @@ const photos = await readJson('data/photos.json');
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
   if (photos[id]) photos[id].tone = tone;
 // One picture per feel tag, picked here while every place's summary is at hand (the home page's
-// feel paths draw before summaries arrive): the city's best-ranked place whose name or summary fits
+// feel paths draw before summaries arrive): the feel's own picture if it has one, else the city's best-ranked place whose name or summary fits
 // the tag's pattern, own photos before stand-ins, as its index in c.items (-1: none).
 // src/ideas.js feelPic reads it.
 for (const c of cities) {
   if (!c.feel) continue;
   c.fp = c.feel.map((tag) => {
+    // A feel's own picture ("sapporo~snow", scripts/hand-photos.mjs) beats any place photo.
+    if (photos[`${c.id}~${tag}`]) return `${c.id}~${tag}`;
     const re = new RegExp(moodData.tags[tag]?.find || '$^', 'i'),
       fits = c.items.filter((p) => photos[p.id] && re.test(p.name + ' ' + (p.summary || '')));
     return c.items.indexOf(fits.find((p) => !photos[p.id].context) || fits[0]);

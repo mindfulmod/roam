@@ -155,10 +155,12 @@ function cityTabLegacy(c, tab) {
     return `<div class="reviewstrip">${icon('star')}<p>Sights: most read on Wikipedia. Food and shopping: our editors’ picks.<br>${external(c.reviewSource, 'What visitors say on Tripadvisor ↗')}</p></div><div class="source-list">${c.sources.slice(0, SRC_FIRST).map(sourceRow).join('')}</div>${c.sources.length > SRC_FIRST ? `<details class="soft-fold src-more"><summary>All ${c.sources.length} sources</summary><div class="source-list">${c.sources.slice(SRC_FIRST).map(sourceRow).join('')}</div></details>` : ''}<p class="filter-note">${icon('calendar')} Checked ${CHECKED}. Recheck hours and tickets before you go.</p><details class="about-sec credits-fold"><summary><h3 id="photo-credits">Photo credits</h3></summary><p class="muted">Title, author and licence for every photo here. Shown resized with a small colour boost; originals unchanged.</p><div class="source-list" id="photo-credits-list">${[
       c.id,
       ...c.items.map((p) => p.id),
+      // A feel's own picture (src/ideas.js feelPic), e.g. "sapporo~snow".
+      ...(c.feel || []).map((t) => `${c.id}~${t}`).filter((id) => PHOTO[id]),
     ]
       .map(
         (id) =>
-          `<div class="source-row"><div>${esc(id === c.id ? c.name : P[id].name)}<br><small>${photoCredit(id)}${PHOTO[id]?.context ? ' · representative image' : ''}</small>${galleryFor(
+          `<div class="source-row"><div>${esc(id === c.id ? c.name : P[id]?.name || feelLabel(id.split('~')[1]))}<br><small>${photoCredit(id)}${PHOTO[id]?.context ? ' · representative image' : ''}</small>${galleryFor(
             id,
           )
             .map((g) => `<br><small>Gallery · ${galleryCredit(g)}</small>`)

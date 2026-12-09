@@ -229,7 +229,7 @@ function renderChooseResults() {
     chooseView === 'map'
       ? '<div id="choose-map" aria-label="Picks on a map"></div>'
       : `<div class="pickgrid">${shown.map(pickCard).join('')}</div>`
-  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>`;
+  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>${chooseView === 'list' ? chooseFeels(list, B().month || ideaMonth()) : ''}`;
   if (chooseView === 'map') initChooseMap(list.slice(0, Math.max(12, chooseShown)));
 }
 function initChooseMap(list) {

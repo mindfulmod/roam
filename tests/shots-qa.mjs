@@ -228,6 +228,13 @@ const scenes = {
   feelbeach: plain('#/feel/beaches?m=1'),
   feelsmall: plain('#/feel/northern-lights?m=7'),
   feellike: plain('#/city/kyoto', { js: 'document.querySelector(".likerow")?.scrollIntoView()' }),
+  // Feel seasons per city (whales off Maui in Feb, Hermanus later), Surprise me, Choose feel row.
+  feelwhales: plain('#/feel/whales?m=2'),
+  feelfest: plain('#/feel/festivals?m=8'),
+  feelsurprise: plain('#/feel/snow?m=1', { click: '[data-action="feel-surprise"]' }),
+  choosefeel: plain('#/choose', {
+    js: 'document.querySelector(".choosefeels")?.scrollIntoView()',
+  }),
   map: plain('#/map'),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),
