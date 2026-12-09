@@ -68,24 +68,33 @@ function moodScores() {
       quiet: (big ? 0 : 1) + share(['Nature']) * 0.5 + (words(c, 'quiet') ? 0.3 : 0),
     };
   }
-  moodCache = {};
-  // Standing = share of other cities scoring lower: sort once, then a binary search per city
-  // (counting with a filter per city was ~550 x 550 steps a mood, ~0.2 s on a mid phone).
-  for (const [k] of MOODS) {
-    const vals = CITIES.map((c) => raw[c.id][k]).sort((a, b) => a - b),
-      below = (x) => {
-        let lo = 0,
-          hi = vals.length;
-        while (lo < hi) {
-          const mid = (lo + hi) >> 1;
-          if (vals[mid] < x) lo = mid + 1;
-          else hi = mid;
-        }
-        return lo;
-      };
-    for (const c of CITIES)
-      (moodCache[c.id] ??= {})[k] = below(raw[c.id][k]) / Math.max(1, vals.length - 1);
-  }
+  // Editor-set moods (c.mood, 0-3, data/moods.json) lead; the counted signals above only break
+  // ties between cities an editor scored the same. Without them, every city high on readership
+  // read "Food / Big city" and every small one "Quiet".
+  const standing = (get) => {
+    const out = {};
+    for (const [k] of MOODS) {
+      const vals = CITIES.map((c) => get(c, k)).sort((a, b) => a - b),
+        below = (x) => {
+          let lo = 0,
+            hi = vals.length;
+          while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (vals[mid] < x) lo = mid + 1;
+            else hi = mid;
+          }
+          return lo;
+        };
+      for (const c of CITIES)
+        (out[c.id] ??= {})[k] = below(get(c, k)) / Math.max(1, vals.length - 1);
+    }
+    return out;
+  };
+  const counted = standing((c, k) => raw[c.id][k]);
+  moodCache = standing((c, k) => {
+    const i = MOODS.findIndex(([m]) => m === k);
+    return (c.mood ? c.mood[i] : counted[c.id][k] * 3) + 0.3 * counted[c.id][k];
+  });
   return moodCache;
 }
 // One picture per mood, each from a different city. Food shows a dish, not a skyline.

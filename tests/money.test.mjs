@@ -21,7 +21,7 @@ test('city Money card: a day in yen and in dollars, tipping, price check', async
   await page.waitForSelector('.moneycard');
   const card = await page.textContent('.moneycard');
   assert.match(card, /Japanese yen/);
-  assert.match(card, /¥6,500–13,000/);
+  assert.match(card, /¥8,700–19,000/);
   assert.match(await page.textContent('.mn-home'), /^≈ CA\$\d+–\d+$/);
   assert.match(await page.textContent('.mn-tip-0'), /No tipping/);
   assert.equal((await page.$$('.mn-check li')).length, 3);

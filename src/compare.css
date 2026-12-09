@@ -262,11 +262,21 @@
   width: 50px;
 }
 .cp-mood img,
-.cp-mood .photo {
+.cp-mood .photo,
+.cp-mood .nophoto {
   width: 42px;
   height: 42px;
   border-radius: 50%;
   object-fit: cover;
+}
+.cp-mood .nophoto {
+  min-height: 0;
+  flex: none;
+}
+.cp-mood-ico {
+  display: grid;
+  place-items: center;
+  background: var(--card2, rgba(0, 0, 0, 0.06));
 }
 .cp-mood small {
   text-align: center;

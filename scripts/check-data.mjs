@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGIONS, TYPES } from './add-city.mjs';
+import { costModel } from './day-costs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
@@ -398,6 +399,76 @@ for (const id of meta.cityOrder) {
       for (const [, b] of sf.countries[cityCountry[id]]?.tricks || [])
         if (a !== b && (low(a).includes(low(b)) || low(b).includes(low(a))))
           err(`safe ${id}: trick "${a}" doubles the country's "${b}"; use one name`);
+}
+// Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
+// what its country's price level predicts, so one city can't read cheaper than it is (Kyoto under
+// Bangkok) or carry a hotel or safari inside "a day, each". Fix outliers with the model, or a city
+// factor or fee in day-costs.json, then run node scripts/day-costs.mjs --write.
+{
+  const { model, levels, fx: rates, expectedDay } = await costModel(),
+    [lo, hi] = model.tolerance;
+  for (const k of Object.keys(levels.manual || {}))
+    if (!levels.manual[k].why) err(`price-levels manual ${k}: say why`);
+  for (const [id, f] of Object.entries(model.fees))
+    if (!(f.usd > 0) || !f.why || !/^https:\/\//.test(f.url || ''))
+      err(`day-costs fee ${id}: needs usd, why and url`);
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`),
+      d = c.dailyBudget,
+      rate = rates[c.currency],
+      e = expectedDay(c);
+    if (!e) {
+      err(`${id}: no price level for ${c.country} (add it to price-levels.json manual)`);
+      continue;
+    }
+    if (!rate || !Array.isArray(d) || d.length !== 2) continue; // reported with the city keys
+    const spread = d[1] / d[0],
+      ratio = ((d[0] + d[1]) * rate) / (e[0] + e[1]);
+    if (!(spread >= 1.2 && spread <= 4))
+      err(`${id}: dailyBudget comfortable should be 1.2-4x thrifty (${d.join('-')})`);
+    if (ratio < lo || ratio > hi)
+      err(
+        `${id}: dailyBudget US$${d.map((n) => Math.round(n * rate)).join('-')} a day looks ${ratio < lo ? 'too low' : 'too high'}; expected about US$${e.map(Math.round).join('-')} (node scripts/day-costs.mjs)`,
+      );
+  }
+}
+// Moods and feel (data/moods.json): every city scored, known tags, cities that read apart.
+{
+  const md = await readJson('data/moods.json'),
+    seen = new Map();
+  for (const id of meta.cityOrder) {
+    const m = md.cities[id];
+    if (!m) {
+      err(`moods: no entry for ${id}`);
+      continue;
+    }
+    if (
+      !Array.isArray(m.mood) ||
+      m.mood.length !== 6 ||
+      !m.mood.every((v) => [0, 1, 2, 3].includes(v))
+    )
+      err(`moods ${id}: mood is six scores 0-3`);
+    else if (!m.mood.some(Boolean)) err(`moods ${id}: every mood is 0`);
+    else if (m.mood[4] >= 2 && m.mood[5] >= 2) err(`moods ${id}: big city and quiet both 2+`);
+    if (!Array.isArray(m.feel) || m.feel.length !== 3 || new Set(m.feel).size !== 3)
+      err(`moods ${id}: feel is three different tags`);
+    for (const t of m.feel || []) if (!md.tags[t]) err(`moods ${id}: unknown tag ${t}`);
+    const key = [...(m.feel || [])].sort().join(' ');
+    seen.set(key, [...(seen.get(key) || []), id]);
+  }
+  for (const id of Object.keys(md.cities))
+    if (!meta.cityOrder.includes(id)) err(`moods: ${id} is no city of ours`);
+  for (const [t, v] of Object.entries(md.tags)) {
+    if (!v.label || !v.find) err(`moods tag ${t}: needs label and find`);
+    try {
+      new RegExp(v.find, 'i');
+    } catch {
+      err(`moods tag ${t}: find is not a valid pattern`);
+    }
+  }
+  for (const [key, ids] of seen)
+    if (ids.length > 3)
+      err(`moods: ${ids.length} cities share the feel "${key}" (${ids.join(', ')})`);
 }
 // Money at a glance (data/money.json, src/money.js): a tipping chip for every country.
 {

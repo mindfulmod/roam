@@ -457,10 +457,31 @@
       "year": 2021
     }
   },
-  "manual": {},
-  "missing": [
-    "Cook Islands",
-    "Cuba",
-    "Taiwan"
-  ]
+  "manual": {
+    "Zimbabwe": {
+      "level": 0.6,
+      "why": "The official Zimbabwe dollar rate makes the World Bank ratio meaningless; Victoria Falls prices in US dollars."
+    },
+    "Iran": {
+      "level": 0.2,
+      "why": "Official rial rate is far from the open-market rate visitors get, so the World Bank ratio reads far too high."
+    },
+    "Argentina": {
+      "level": 0.7,
+      "why": "World Bank figure is from 2021; after the 2024 peso change Argentina costs visitors far more in dollars."
+    },
+    "Taiwan": {
+      "level": 0.55,
+      "why": "Not in World Bank data; set between South Korea (0.62) and Malaysia (0.33), nearer Korea."
+    },
+    "Cuba": {
+      "level": 0.5,
+      "why": "Not in recent World Bank data; visitors pay tourist prices, often in foreign currency."
+    },
+    "Cook Islands": {
+      "level": 0.95,
+      "why": "Not in World Bank data; uses the New Zealand dollar and imports most food."
+    }
+  },
+  "missing": ["Cook Islands", "Cuba", "Taiwan"]
 }
