@@ -1,0 +1,174 @@
+/* With kids (src/kids.js): how welcome kids are, food, loos and fares, sights kids enjoy, map
+   searches, kids along, split-up habits. Shares the On your own ticket parts (.so-*). */
+.kidscard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.kidscard .mv-sub {
+  margin-top: 14px;
+}
+/* Three small faces: a round head, filled with two eyes and a smile when it counts. */
+.kd-faces {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+}
+.kd-faces i {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal-fill);
+}
+.kd-faces i.on {
+  background: var(--teal-fill);
+}
+.kd-faces i.on::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2.5px;
+  height: 4px;
+  border: 1.5px solid var(--k-fff-s);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+.kd-facts {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.kd-facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.kd-facts .qg-ico {
+  flex: none;
+}
+.kd-facts li > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+.kd-facts small {
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Kids along? Two pressable pills; the plan gets lighter days. */
+.kd-along {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+}
+.kd-along > span {
+  display: inline-flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.kd-along > span .icon {
+  width: 18px;
+  height: 18px;
+}
+.kd-set {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.kd-set[aria-pressed='true'] {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+/* If you get split up: one quiet fold. */
+.kd-apart {
+  margin: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.kd-apart > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.kd-apart > summary::-webkit-details-marker {
+  display: none;
+}
+.kd-apart > summary .icon {
+  width: 18px;
+  height: 18px;
+}
+.kd-apart > summary > .icon:last-child {
+  margin-inline-start: auto;
+  transition: transform 0.2s;
+}
+.kd-apart[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.kd-apart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.kd-apart li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+.kd-apart li .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.kidscard .fd-actions {
+  margin-top: 12px;
+}
+/* Trip plan: the line above the days when kids are along. */
+.kd-pace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.kd-pace .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-apart > summary > .icon:last-child {
+    transition: none;
+  }
+}

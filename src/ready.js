@@ -13,6 +13,7 @@
 const RD_DUE = {
   passport: 90,
   flights: 75,
+  kids: 90,
   permit: 60,
   stays: 45,
   health: 42,
@@ -77,6 +78,9 @@ function rdItems() {
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
+  // Each child's passport and a consent letter, when kids are along (src/kids.js).
+  const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
+  if (kids) rows.push(kids);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
     booked = beds.filter((id) => S.stays[id]);

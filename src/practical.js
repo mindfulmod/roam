@@ -209,6 +209,19 @@ function prTiles(c) {
     c.solo ? SO_EAT[c.solo.eat][1] : '',
     icon('solo'),
   );
+  // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
+  const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
+  add(
+    'kids',
+    'days',
+    'With kids',
+    kidsHtml(
+      c,
+      t.some((x) => x.key === 'legs'),
+    ),
+    c.kids ? KD_WEL[c.kids.wel][1] : '',
+    kid ? visualTag(kid.id, '', true, true) : icon('kids'),
+  );
   add(
     'help',
     'leave',
