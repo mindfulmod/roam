@@ -32,7 +32,7 @@
 /* A tile: the picture and its stamp on one line, the words under them. */
 .et-t {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   align-content: start;
   column-gap: 8px;
@@ -117,6 +117,25 @@
 }
 .et-steps {
   margin-top: 2px;
+}
+/* Small phones: the picture and stamp kept the words from using the tile's full width (the
+   track grew past the tile at 320px), so the words ran into the dashed edge. */
+@media (max-width: 380px) {
+  .etcard {
+    padding: 14px 14px 10px;
+  }
+  .et-t {
+    padding: 10px 8px;
+    column-gap: 4px;
+  }
+  .et-pic {
+    width: 42px;
+    height: 42px;
+  }
+  .et-pic > .icon {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 /* Place sheet: "How to visit" for a holy place or a bath, folded under the glance tiles. */
