@@ -267,7 +267,7 @@ function tvDayHtml(a, b, date, today = false) {
   const l = tvLeg(a, b),
     k = tvKit(a),
     t = lvGet(tvTimeKey(date, a, b));
-  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My train <input type="time" data-tv-time value="${esc(t)}" aria-label="My train from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}<details class="lv-fold" data-keep="tv-bags"${today ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My train <input type="time" data-tv-time value="${esc(t)}" aria-label="My train from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
 
 // Today on a travel day.

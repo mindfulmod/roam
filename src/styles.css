@@ -1198,6 +1198,11 @@ small {
 }
 .routecardtop .routeinfo {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.routecardtop .reorder {
+  flex: none;
 }
 .routecardtop h3 {
   font-size: 20px;
@@ -2391,6 +2396,15 @@ small {
   .routecardtop img {
     width: 55px;
     height: 55px;
+  }
+  @media (max-width: 340px) {
+    .routecardtop img {
+      width: 40px;
+      height: 40px;
+    }
+    .routecardtop .reorder {
+      gap: 3px;
+    }
   }
   .routecardtop h3 {
     font-size: 18px;

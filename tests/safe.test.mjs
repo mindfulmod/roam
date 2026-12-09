@@ -95,7 +95,9 @@ test('Today in the morning: no Back to stay yet', async () => {
   const page = await openApp(browser, origin, { state: TRIP, hash: '#/trip' });
   await page.clock.install({ time: new Date('2027-02-11T09:00:00') });
   await page.reload();
-  await page.waitForSelector('.rd-today .sf-today');
+  await page.waitForSelector('.rd-today .rd-more .sf-today', { state: 'attached' });
+  // The night chip waits in More for today until the evening.
+  assert.equal(await page.locator('.rd-today .rd-now .sf-today').count(), 0);
   assert.ok(!(await page.$('.sf-home')));
   assert.deepEqual(page.errors, []);
 });
