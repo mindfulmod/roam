@@ -316,6 +316,9 @@ const scenes = {
   arriveday: plain('#/trip', { state: TRIP, clock: '2027-07-10T10:00:00' }),
   mapcity: plain('#/map/kyoto'),
   maptrip: plain('#/map/trip', { state: TRIP }),
+  mapcard: plain('#/map/kyoto', { click: '.map-pin:not(.mini)' }),
+  maplist: plain('#/map/kyoto', { click: '[data-action="map-list"]' }),
+  ranklist: plain('#/city/kyoto', { state: { placeView: 'ranking' } }),
   feedin: signed('#/feed'),
   mein: signed('#/me'),
   // If something goes wrong (#241), Plan in four steps (#243), After the trip (#245).
