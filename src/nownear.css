@@ -234,6 +234,36 @@
   width: 16px;
   height: 16px;
 }
+/* Small phones: walk time tucks under Go so names keep whole words. */
+@media (max-width: 360px) {
+  .nn-item:not(.nn-home) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: 'open go' 'open walk';
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  .nn-item:not(.nn-home) .nn-open {
+    grid-area: open;
+  }
+  .nn-item:not(.nn-home) .nn-go {
+    grid-area: go;
+    width: 64px;
+    justify-self: end;
+  }
+  .nn-item:not(.nn-home) .nn-walk {
+    grid-area: walk;
+    justify-self: end;
+    font-size: 13px;
+  }
+  .nn-item:not(.nn-home) .nn-walk .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .nn-name b {
+    overflow-wrap: break-word;
+  }
+}
 /* The place sheet's "In rain" tile (data/roof.json). */
 .g-tile .g-roof {
   display: flex;
