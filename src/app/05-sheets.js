@@ -15,8 +15,10 @@ function showModal(content, label = 'Details') {
   $('.modal-backdrop')?.remove();
   const x = document.createElement('div');
   x.className = 'modal-backdrop';
-  // The header bar is sticky, so Close stays in reach however far the sheet is scrolled.
-  x.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="modal-bar"><span class="modal-grab" aria-hidden="true"></span><span class="modal-bar-title" aria-hidden="true">${esc(label)}</span><button class="iconbtn close" data-action="close-modal" aria-label="Close dialog">${icon('close')}</button></div>${content}</section>`;
+  // The header bar is sticky, so Close stays in reach however far the sheet is scrolled. On phones
+  // a second, round Close waits at the bottom corner once the sheet is scrolled (src/reach.css),
+  // where a thumb reaches it on a tall phone; keyboards and screen readers use the top one.
+  x.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="modal-bar"><span class="modal-grab" aria-hidden="true"></span><span class="modal-bar-title" aria-hidden="true">${esc(label)}</span><button class="iconbtn close" data-action="close-modal" aria-label="Close dialog">${icon('close')}</button></div>${content}<div class="modal-thumb" aria-hidden="true"><button class="modal-down" data-action="modal-down" tabindex="-1" aria-label="Close">${icon('down')}</button></div></section>`;
   document.body.appendChild(x);
   document.body.style.overflow = 'hidden';
   const m = x.querySelector('.modal');

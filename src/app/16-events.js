@@ -146,7 +146,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'save-shop') {
     e.stopPropagation();
     toggleShop(id);
-  } else if (a === 'close-modal') closeModal('user');
+  } else if (a === 'close-modal' || a === 'modal-down') closeModal('user');
   else if (a === 'trip-pick') openQuickPlaces(id);
   else if (a === 'qp-back') openQuickPlaces(qpCity, true);
   else if (a === 'qp-open') qpOpenPlace(id);
