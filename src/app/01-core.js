@@ -113,6 +113,18 @@ function mergeMore(m) {
   for (const [id, x] of Object.entries(m.i || {}))
     for (const t of [own[id], P[id]]) if (t) Object.assign(t, x);
   for (const [id, x] of Object.entries(m.p || {})) if (PHOTO[id]) Object.assign(PHOTO[id], x);
+  // Shopping notes and spot details, in the same order as the ids and names kept up front.
+  for (const [id, { spots = [], ...x }] of Object.entries(m.s || {})) {
+    const g = C[id]?.shopping;
+    if (!g) continue;
+    Object.assign(g, x);
+    spots.forEach((d, i) => {
+      const s = g.spots[i];
+      if (!s) return;
+      Object.assign(s, d);
+      if (SHOPS[s.id]) Object.assign(SHOPS[s.id], d);
+    });
+  }
   Object.assign(GALLERY_N, m.g || {});
   moreDone = true;
   // The header's counts, sign-in face and Trip link use code that has just arrived.

@@ -420,7 +420,7 @@ const MOOD_WORDS = {
 };
 let moreFile = null;
 if (!single) {
-  const more = { c: {}, i: {}, p: {}, g: DATA.galleryN };
+  const more = { c: {}, i: {}, p: {}, s: {}, g: DATA.galleryN };
   const take = (o, keys) => {
     const out = {};
     for (const k of keys) if (k in o) ((out[k] = o[k]), delete o[k]);
@@ -435,6 +435,13 @@ if (!single) {
       .toLowerCase();
     c.mw = [MOOD_WORDS.beach, MOOD_WORDS.quiet].map((re) => (text.match(re) || []).length);
     more.c[c.id] = take(c, MORE_CITY);
+    // Shopping (60 cities, ~26 kB gzipped) shows only on city pages and Saved: up front each
+    // spot keeps its id and name (saved shops, the save button), the rest arrives with this file.
+    if (c.shopping) {
+      const { spots = [], ...rest } = c.shopping;
+      more.s[c.id] = { ...rest, spots: spots.map(({ id, name, ...x }) => x) };
+      c.shopping = { spots: spots.map(({ id, name }) => ({ id, name })) };
+    }
     for (const it of c.items) {
       const x = take(it, MORE_ITEM);
       if (Object.keys(x).length) more.i[it.id] = x;
