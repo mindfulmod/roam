@@ -78,3 +78,28 @@ test('map: overview, street detail and near me sit low on the right', async () =
   assert.ok(near.bottom <= sheet.top, 'above the list sheet');
   await page.close();
 });
+
+test('today dock: labels fit at 320/360px, a toast clears it, short screens keep it in the card', async () => {
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+  ]) {
+    const page = await openApp(browser, origin, { state: STATE, hash: '#/trip', viewport });
+    await page.clock.install({ time: new Date('2027-07-11T10:00:00') });
+    await page.reload();
+    await page.waitForSelector('.rd-today .rd-dock');
+    const clipped = await page.$$eval('.rd-dock .nn-mood, .rd-dock-btn', (b) =>
+      b.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent.trim()),
+    );
+    assert.deepEqual(clipped, [], `labels fit at ${viewport.width}px`);
+    const pos = await page.$eval('.rd-dock', (e) => getComputedStyle(e).position);
+    assert.equal(pos, viewport.height < 600 ? 'static' : 'sticky');
+    if (viewport.height > 600) {
+      await page.evaluate(() => toast('Saved to your trip', null, 60000));
+      const t = await box(page, '.toast');
+      const dock = await box(page, '.rd-dock');
+      assert.ok(t.bottom <= dock.top, 'toast sits above the dock');
+    }
+    await page.close();
+  }
+});
