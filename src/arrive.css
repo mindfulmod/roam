@@ -105,7 +105,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
-  grid-template-areas: 'by what cost' 'by what time';
+  grid-template-areas: 'by what tc';
   column-gap: 10px;
   align-items: center;
   padding: 8px 10px;
@@ -152,9 +152,14 @@
   font-size: 13px;
   color: var(--muted);
 }
+.ar-tc {
+  grid-area: tc;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 2px;
+}
 .ar-time {
-  grid-area: time;
-  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -167,8 +172,6 @@
   height: 14px;
 }
 .ar-cost {
-  grid-area: cost;
-  justify-self: end;
   text-align: right;
   white-space: nowrap;
 }
@@ -199,14 +202,23 @@
 /* Small phones: the name and where it goes get the whole width; time and fare share a line below. */
 @media (max-width: 440px) {
   .ar-way {
-    grid-template-areas: 'by what what' 'by time cost';
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-areas: 'by what' 'by tc';
     row-gap: 4px;
     align-items: start;
   }
+  /* Time left, fare right; when both can't fit (long ranges, 320 px), the fare drops under. */
+  .ar-tc {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    column-gap: 10px;
+  }
   .ar-time {
-    justify-self: start;
-    align-self: start;
     margin-top: 2px;
+  }
+  .ar-cost {
+    margin-left: auto;
   }
 }
 /* The tap card and the taxi note. */

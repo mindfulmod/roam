@@ -66,7 +66,9 @@ function prTiles(c) {
       k.english && QG_SHORT.english[k.english[0]],
     ]
       .filter(Boolean)
-      .join(' · '),
+      // One fact a line: a "· English" left at the start of a line reads as a stray dot.
+      .map((x) => `<span class="pr-line">${esc(x)}</span>`)
+      .join(''),
     icon('compass'),
   );
   const entry = entryHtml(c);

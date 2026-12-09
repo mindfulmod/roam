@@ -129,6 +129,9 @@
   color: var(--teal);
   overflow-wrap: anywhere;
 }
+.pr-line {
+  display: block;
+}
 .pr-sub {
   display: none;
   font-size: 13.5px;

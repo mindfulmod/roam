@@ -22,8 +22,12 @@ const STATE = {
   startDate: '2027-07-10',
   stays: { tokyo: { label: HOSTILE, address: HOSTILE, lat: 35.68, lon: 139.76 } },
 };
-async function at(clock, state = STATE) {
-  const page = await openApp(browser, origin, { state, hash: '#/trip' });
+async function at(clock, state = STATE, viewport) {
+  const page = await openApp(browser, origin, {
+    state,
+    hash: '#/trip',
+    ...(viewport && { viewport }),
+  });
   await page.clock.install({ time: new Date(clock) });
   await page.reload();
   await page.waitForSelector('.trippage .tripcover');
@@ -193,4 +197,34 @@ test('Today on the first day: Getting in opens until the evening', async () => {
   assert.deepEqual([...day.errors, ...late.errors], []);
   await day.close();
   await late.close();
+});
+
+test('Today on a 320 px phone: fares keep clear of times, help tiles in even rows', async () => {
+  const small = { width: 320, height: 568 };
+  const day = await at('2027-07-10T10:00:00', STATE, small);
+  await day.waitForSelector('.rd-today .rd-arrive .ar-way');
+  // Long times and fare ranges ("35 min–1 h 15", "¥1,300–1,400") never sit on top of each other.
+  const hits = await day.$$eval(
+    '.rd-today .ar-way',
+    (ls) =>
+      ls.filter((li) => {
+        const t = li.querySelector('.ar-time').getBoundingClientRect(),
+          c = li.querySelector('.ar-cost').getBoundingClientRect(),
+          l = li.getBoundingClientRect();
+        const meet =
+          t.right > c.left + 1 && t.left < c.right && t.bottom > c.top + 1 && t.top < c.bottom;
+        return meet || c.right > l.right + 1;
+      }).length,
+  );
+  assert.equal(hits, 0);
+  // A travel day has four help tiles: two rows of two, never three and a lone one.
+  const move = await at('2027-07-13T10:00:00', STATE, small);
+  await move.waitForSelector('.rd-tools');
+  const tops = await move.$$eval('.rd-tools > *', (l) =>
+    l.map((x) => Math.round(x.getBoundingClientRect().top)),
+  );
+  if (tops.length === 4) assert.equal(new Set(tops).size, 2);
+  assert.deepEqual([...day.errors, ...move.errors], []);
+  await day.close();
+  await move.close();
 });

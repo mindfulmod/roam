@@ -59,6 +59,11 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   }
   assert.match(await page.textContent('#pr-money .pr-fact'), /¥8,700–19,000 a day/);
   assert.match(await page.textContent('#pr-arrive .pr-fact'), /HND · NRT/);
+  // The quick guide tile puts one fact a line, no dot left at the start of a line.
+  assert.deepEqual(await page.$$eval('#pr-guide .pr-line', (l) => l.map((x) => x.textContent)), [
+    'Pickpockets: low',
+    'English: some',
+  ]);
   assert.match(await page.textContent('#pr-connect .pr-fact'), /No adapter needed/);
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');

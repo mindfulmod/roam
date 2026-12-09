@@ -631,3 +631,9 @@ div.rd-row {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* Four tiles make two even rows on phones, not three and a lone one. */
+@media (max-width: 760px) {
+  .rd-tools:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
