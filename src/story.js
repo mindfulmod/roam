@@ -895,7 +895,11 @@ function storyTap(k) {
   card.innerHTML =
     `<div class="st-tap-bg ${bg ? '' : 'plain'}${mosaic.length ? ' mosaic' : ''}">${bg}</div>` +
     `<button class="st-tap-zone prev" data-action="story-tap-prev" aria-label="Back"></button><button class="st-tap-zone next" data-action="story-tap-next" aria-label="Next"></button>` +
-    `<div class="st-tap-copy">${copy}</div>`;
+    `<div class="st-tap-copy${end ? ' end' : ''}">${copy}</div>`;
+  // On a short phone a long day or the end's picks would run up under the map: tighten the
+  // words and pictures first, so the map keeps its size.
+  const tapCopy = card.querySelector('.st-tap-copy');
+  if (tapCopy.scrollHeight > card.clientHeight) tapCopy.classList.add('tight');
   // The last picture fades out over the new one rather than cutting.
   if (was && !m.calm) {
     was.classList.add('leaving');

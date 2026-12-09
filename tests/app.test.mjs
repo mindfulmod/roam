@@ -1352,6 +1352,36 @@ test('a friend’s story ends with its places as pictures, each one tap from you
   await page.context().close();
 });
 
+test('on a short phone the tap-through never runs its words up under the map', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/story/istanbul-sample/tap',
+    viewport: { width: 360, height: 640 },
+  });
+  await page.waitForSelector('.st-tap-copy');
+  const fits = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('.st-tap-card').getBoundingClientRect(),
+        copy = document.querySelector('.st-tap-copy').getBoundingClientRect(),
+        map = document.querySelector('.st-tap-map').getBoundingClientRect();
+      return copy.top >= card.top - 1 && map.height > innerHeight * 0.4;
+    });
+  // A day of five stops, then the end with its picks.
+  await page.$eval('.st-tap-zone.next', (el) => el.click());
+  assert.ok(await fits(), 'the day ran under the map');
+  await page.evaluate(() => storyTap(storyNow.slides.length - 1));
+  await page.waitForSelector('.st-tap-copy.end');
+  assert.ok(await fits(), 'the end ran under the map');
+  // Its last buttons are still in reach, by scrolling the words.
+  await page.$eval('.st-tap-copy', (el) => (el.scrollTop = el.scrollHeight));
+  const b = await page.$eval(
+    '.st-tap-copy [data-action="story-tap-again"]',
+    (el) => el.getBoundingClientRect().bottom,
+  );
+  assert.ok(b <= 640);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('plan something like this: a friend’s story becomes your plan, replaced or added, with undo', async () => {
   const plan = { trip: ['kyoto'], startDate: '2027-07-10', saved: [] };
   const page = await openApp(browser, origin, { state: plan, hash: '#/story/istanbul-sample' });
