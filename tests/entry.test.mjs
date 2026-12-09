@@ -30,7 +30,7 @@ const row = (page, id) => page.textContent(`.rd-row:has(input[data-checklist="rd
 test('city page: Singapore card with the arrival form and gum left at home', async () => {
   const page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto' } },
-    hash: '#/city/singapore?tab=arrival',
+    hash: '#/city/singapore?tab=arrival&card=all',
   });
   await page.waitForSelector('.entrycard');
   const text = await page.textContent('.entrycard');
@@ -44,8 +44,8 @@ test('city page: Singapore card with the arrival form and gum left at home', asy
     await page.getAttribute('.en-form a', 'href'),
     'https://eservices.ica.gov.sg/sgarrivalcard/',
   );
-  // It comes before Getting in, the order things happen on arrival.
-  assert.ok(Boolean(await page.$('.entrycard ~ .arrivecard, .entrycard + *')));
+  // Its tile is in Before you go, ahead of Arriving with Getting in.
+  assert.ok(Boolean(await page.$('.pr-phase:has(#pr-entry) ~ .pr-phase #pr-arrive')));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });
@@ -53,17 +53,17 @@ test('city page: Singapore card with the arrival form and gum left at home', asy
 test('city page: a permit links its official site; Paris says ETIAS is not open yet', async () => {
   const page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto' } },
-    hash: '#/city/london?tab=arrival',
+    hash: '#/city/london?tab=arrival&card=all',
   });
   await page.waitForSelector('.entrycard');
   assert.match(await page.textContent('.en-need'), /ETA/);
   assert.equal(await page.getAttribute('.entrycard .en-go', 'href'), 'https://www.gov.uk/eta');
-  await page.goto(origin + '/#/city/paris?tab=arrival');
+  await page.goto(origin + '/#/city/paris?tab=arrival&card=all');
   await page.waitForSelector('.entrycard .en-note');
   assert.match(await page.textContent('.entrycard'), /ETIAS.*not before 2027/s);
   assert.match(await page.textContent('.entrycard'), /3 months after you leave/);
   // Home country: no border card.
-  await page.goto(origin + '/#/city/toronto?tab=arrival');
+  await page.goto(origin + '/#/city/toronto?tab=arrival&card=all');
   await page.waitForSelector('.citypage, .city-page, #city', { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(300);
   assert.equal(Boolean(await page.$('.entrycard')), false);
@@ -123,7 +123,7 @@ test('home outside Canada: visa rules point to your own government', async () =>
   await ready(page);
   assert.match(await row(page, 'permit'), /Check for your passport/);
   assert.match(await row(page, 'forms'), /SG Arrival Card/);
-  await page.goto(origin + '/#/city/hanoi?tab=arrival');
+  await page.goto(origin + '/#/city/hanoi?tab=arrival&card=all');
   await page.waitForSelector('.entrycard');
   const text = await page.textContent('.entrycard');
   assert.match(text, /Check for your passport/);
@@ -165,12 +165,12 @@ test('Ready to go: Schengen days add up across countries; one line for countries
 test('home outside Canada: a trip into Canada still gets a card', async () => {
   const page = await openApp(browser, origin, {
     state: { budget: { origin: 'london' } },
-    hash: '#/city/toronto?tab=arrival',
+    hash: '#/city/toronto?tab=arrival&card=all',
   });
   await page.waitForSelector('.entrycard');
   assert.match(await page.textContent('.entrycard'), /Getting into Canada/);
   assert.match(await page.textContent('.entrycard'), /Check for your passport/);
-  await page.goto(origin + '/#/city/toronto?tab=arrival');
+  await page.goto(origin + '/#/city/toronto?tab=arrival&card=all');
   await page.evaluate(() => {
     S.budget.origin = 'toronto';
     route();

@@ -88,9 +88,11 @@ function wsAfterRender() {
   wsLeave();
   if (wsJump) {
     wsJump = false;
-    requestAnimationFrame(() =>
-      $('#city-stay')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
-    );
+    requestAnimationFrame(() => {
+      const el = $('#city-stay');
+      prOpenFor(el);
+      el?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   }
   const el = $('.ws-map[data-city]');
   if (!el || typeof L === 'undefined') return;

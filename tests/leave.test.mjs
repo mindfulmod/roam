@@ -36,7 +36,7 @@ async function at(clock, state = JAPAN) {
 test('city page: Paris card with the airport, EU tax stamp and Canada customs', async () => {
   const page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto' } },
-    hash: '#/city/paris?tab=arrival',
+    hash: '#/city/paris?tab=arrival&card=all',
   });
   await page.waitForSelector('.leavecard');
   const text = await page.textContent('.leavecard');
@@ -57,14 +57,14 @@ test('city page: Paris card with the airport, EU tax stamp and Canada customs', 
 test('city page: no refund in London; at home in Toronto, no customs or coins', async () => {
   let page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto' } },
-    hash: '#/city/london?tab=arrival',
+    hash: '#/city/london?tab=arrival&card=all',
   });
   await page.waitForSelector('.leavecard');
   assert.match(await page.textContent('.leavecard'), /No tax refund for visitors/);
   await page.close();
   page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto' } },
-    hash: '#/city/vancouver?tab=arrival',
+    hash: '#/city/vancouver?tab=arrival&card=all',
   });
   await page.waitForSelector('.leavecard');
   const text = await page.textContent('.leavecard');

@@ -135,7 +135,18 @@ function cityMoney(c) {
   const check = steps.length
     ? `<div class="mn-check"><h4>${icon('sign')}Price check</h4><ul${steps.some((n) => mnShort(n, cur).length > 7) ? ' class="long"' : ''}>${steps.map((n) => `<li><b>${esc(mnShort(n, cur))}</b><span>≈ ${esc(mnHome(toUSD(n, cur)))}</span></li>`).join('')}</ul>${asOf}</div>`
     : asOf;
+  // The country's own words on paying, cash and tipping (data/guide.json) open first, so the
+  // quick guide does not say them a second time.
+  const cash = c.cashTip
+    ? c.cashTip +
+      (c.cashPerDay
+        ? ` Carry about ${range(c.cashPerDay, cur)} per person a day; it is part of your spending budget, not extra.`
+        : '')
+    : '';
   const tips = [
+    k.pay?.[1] && `<li class="mn-local">${icon('wallet')}<span>${esc(k.pay[1])}</span></li>`,
+    cash && `<li class="mn-local">${icon('bag')}<span><b>Cash.</b> ${esc(cash)}</span></li>`,
+    k.tip && `<li class="mn-local">${icon('coin')}<span><b>Tipping.</b> ${esc(k.tip)}</span></li>`,
     m.note && `<li class="mn-local">${icon('pin')}<span>${esc(m.note)}</span></li>`,
     ...MN_TIPS.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`),
   ].filter(Boolean);

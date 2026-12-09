@@ -78,14 +78,6 @@ const qgList = (xs) =>
 
 // A second paragraph inside a row, for the city page's own note on the same topic.
 const qgMore = (t) => (t ? `<p>${esc(t)}</p>` : '');
-// How much cash to carry, under "Cash or card".
-function qgCash(c) {
-  if (!c.cashTip) return '';
-  const per = c.cashPerDay
-    ? ` Carry about ${range(c.cashPerDay, c.currency)} per person a day; it is part of your spending budget, not extra.`
-    : '';
-  return `<p>${esc(c.cashTip)}${per}</p>`;
-}
 
 // The city's own places that are about the view, best ranked first.
 function qgViewPlaces(c) {
@@ -121,7 +113,29 @@ function guideStamps(c) {
     )}<button type="button" class="qg-stamp qg-more" data-action="qg-jump" data-id="${c.id}" data-key="top"><span>Quick guide</span>${icon('arrow')}</button></section>`;
 }
 
-// The quick guide: a ticket at the top of the Practical tab.
+// "Without a car": the transit verdict, its meter and the city's note on getting around.
+function qgTransit(c) {
+  const t = c.guide?.transit,
+    drive = c.countryGuide?.drive;
+  if (!t)
+    return c.gettingAround
+      ? qgRow('transit', 'train', 'Without a car', '', esc(c.gettingAround))
+      : '';
+  return qgRow(
+    'transit',
+    'train',
+    'Without a car',
+    QG.transit[t[0]],
+    esc(t[1]) +
+      (t[0] <= 2 && drive ? ` Traffic drives on the ${drive === 'L' ? 'left' : 'right'}.` : ''),
+    qgMeter(t[0], 5, `Getting around without a car: ${t[0]} of 5`),
+    qgMore(c.gettingAround),
+  );
+}
+
+// The quick guide: the first tile of the Practical tab (src/practical.js). Topics that have a
+// card of their own (money and tipping, getting around, eating, manners, emergency numbers) are
+// said in that card, not here too.
 function cityGuide(c) {
   const g = c.guide,
     k = c.countryGuide;
@@ -131,23 +145,9 @@ function cityGuide(c) {
     views = qgViewPlaces(c),
     rows = [];
   const watch = gg.watch || kk.watch;
-  // Getting there and around
-  if (gg.transit)
-    rows.push([
-      'around',
-      qgRow(
-        'transit',
-        'train',
-        'Without a car',
-        QG.transit[gg.transit[0]],
-        esc(gg.transit[1]) +
-          (gg.transit[0] <= 2 && kk.drive
-            ? ` Traffic drives on the ${kk.drive === 'L' ? 'left' : 'right'}.`
-            : ''),
-        qgMeter(gg.transit[0], 5, `Getting around without a car: ${gg.transit[0]} of 5`),
-        qgMore(c.gettingAround),
-      ),
-    ]);
+  // Getting there and around. A city with a Getting around card (src/around.js) carries the
+  // "Without a car" row there instead, so it is said once.
+  if (gg.transit && !c.around) rows.push(['around', qgTransit(c)]);
   // The city page's older practical notes now live in the guide, each beside its own topic.
   // A city with a Getting in card (src/arrive.js) shows it right under the guide instead.
   if (c.arrival && !c.arrive)
@@ -226,26 +226,12 @@ function cityGuide(c) {
           : '',
       ),
     ]);
-  if (kk.pay)
-    rows.push([
-      'in',
-      qgRow(
-        'pay',
-        'wallet',
-        'Cash or card',
-        QG.pay[kk.pay[0]],
-        esc(kk.pay[1] || ''),
-        qgMeter(4 - kk.pay[0], 3, `Cards accepted: ${QG.pay[kk.pay[0]]}`),
-        qgCash(c),
-      ),
-    ]);
-  else if (c.cashTip)
-    rows.push(['in', qgRow('pay', 'wallet', 'Cash to carry', '', '', '', qgCash(c))]);
-  if (kk.tip) rows.push(['in', qgRow('tip', 'coin', 'Tipping', '', esc(kk.tip))]);
+  // Cash or card, cash a day and tipping are in the Money card (src/money.js).
   const rules = [...(gg.rules || []), ...(kk.rules || [])];
   if (rules.length)
     rows.push(['in', qgRow('rules', 'sign', 'Local rules', '', '', '', qgList(rules))]);
-  if (kk.dress || c.manners)
+  // Dress is in the Local manners card where a city has one (src/manners.js).
+  if (kk.dress && !c.manners)
     rows.push([
       'in',
       qgRow('dress', 'hand', 'Manners', '', esc(kk.dress || ''), '', etJump(c) || ''),
@@ -267,7 +253,9 @@ function cityGuide(c) {
       ),
     ]);
   if (gg.wildlife) rows.push(['see', qgRow('wildlife', 'paw', 'Wildlife', '', esc(gg.wildlife))]);
-  if (c.foodTip) rows.push(['taste', qgRow('food', 'food', 'What to eat', '', esc(c.foodTip))]);
+  // What to eat sits in How eating works where a city has it (src/food.js).
+  if (c.foodTip && !c.food)
+    rows.push(['taste', qgRow('food', 'food', 'What to eat', '', esc(c.foodTip))]);
   if (c.buyTip) rows.push(['taste', qgRow('buy', 'bag', 'To bring home', '', esc(c.buyTip))]);
   const groups = [
     ['around', 'Getting around'],
@@ -278,7 +266,7 @@ function cityGuide(c) {
   ];
   const tags = [
     kk.plugs && ['plug', 'Plugs', kk.plugs],
-    kk.emergency && ['phone', 'Emergency', kk.emergency],
+    // Emergency numbers are call buttons in "Something wrong?" (src/help.js).
     kk.drive && ['car', 'Driving', kk.drive === 'L' ? 'On the left' : 'On the right'],
   ].filter(Boolean);
   const srcs = [...(gg.sources || []), ...(kk.sources || [])];
@@ -309,6 +297,8 @@ function qgAfterRender() {
   requestAnimationFrame(() => {
     const el = key === 'top' ? $('#city-guide') : $('#qg-' + key) || $('#city-guide');
     if (!el) return;
+    // The row may sit inside a folded tile of the Practical board (src/practical.js).
+    prOpenFor(el);
     if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: key === 'top' ? 'start' : 'center', behavior: 'instant' });
     if (key !== 'top') {

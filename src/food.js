@@ -171,7 +171,6 @@ function fdButton(c, cls = 'btn light small') {
 
 const FD_LEVEL = ['', 'Easy', 'Some care', 'Hard'];
 const FD_STREET = ['', 'Safe', 'Pick busy stalls', 'Take care'];
-const FD_WATER = ['', 'Tap water OK', 'Tap: bottled better', 'Bottled water'];
 function fdMeter(n, label) {
   return `<span class="fd-meter lv-${n}" role="img" aria-label="${esc(label)}">${[1, 2, 3].map((i) => `<i class="${i <= 4 - n ? 'on' : ''}"></i>`).join('')}</span>`;
 }
@@ -198,15 +197,11 @@ function fdDietRows(f) {
 function eatHtml(c) {
   const f = c.food;
   if (!f) return '';
-  const k = c.countryGuide || {},
-    tip = c.money?.tip?.[1] || (typeof k.tip === 'string' ? k.tip.split(/[.;:]/)[0] : ''),
-    how = f.how.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('');
+  const how = f.how.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('');
+  // Tap water is in the quick guide and tipping in the Money card, so they are not said here too.
   const tiles = [
-    k.water &&
-      `<li class="mv-tile fd-tile">${icon('drop')}<small>Water</small><b>${esc(FD_WATER[k.water[0]])}</b></li>`,
     `<li class="mv-tile fd-tile">${icon('food')}<small>Street food</small><b>${esc(FD_STREET[f.street[0]])}</b>${fdMeter(f.street[0], `Street food: ${FD_STREET[f.street[0]]}`)}</li>`,
-    tip && `<li class="mv-tile fd-tile">${icon('coin')}<small>Tip</small><b>${esc(tip)}</b></li>`,
-  ].filter(Boolean);
+  ];
   const diets = fdDietRows(f)
     .map(
       ([key, name]) =>
@@ -217,5 +212,5 @@ function eatHtml(c) {
     f.street[0] > 1
       ? `<p class="fd-street">${icon('info')}<span>${esc(f.street[1])}</span></p>`
       : '';
-  return `<section class="eatcard" id="qg-eat" aria-labelledby="fd-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('food')}</span><div><h3 id="fd-h-${c.id}">How eating works</h3><p>Ordering and paying in ${esc(c.country)}</p></div></header><ul class="fd-how">${how}</ul><ul class="mv-tiles fd-tiles">${tiles.join('')}</ul>${street}<h4 class="mv-sub">Diets</h4><ul class="fd-diets-list">${diets}</ul>${f.know ? `<p class="mv-tip">${icon('star')}<span>${esc(f.know)}</span></p>` : ''}<div class="fd-actions">${fdButton(c, 'btn small')}</div><p class="mv-fine">Checked ${esc(FD_CHECKED)} · ${external(f.url, 'Wikivoyage ↗')}</p></section>`;
+  return `<section class="eatcard" id="qg-eat" aria-labelledby="fd-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('food')}</span><div><h3 id="fd-h-${c.id}">How eating works</h3><p>Ordering and paying in ${esc(c.country)}</p></div></header><ul class="fd-how">${how}</ul><ul class="mv-tiles fd-tiles">${tiles.join('')}</ul>${street}${c.foodTip ? `<details class="soft-fold fd-what"><summary>What to eat here</summary><p>${esc(c.foodTip)}</p></details>` : ''}<h4 class="mv-sub">Diets</h4><ul class="fd-diets-list">${diets}</ul>${f.know ? `<p class="mv-tip">${icon('star')}<span>${esc(f.know)}</span></p>` : ''}<div class="fd-actions">${fdButton(c, 'btn small')}</div><p class="mv-fine">Checked ${esc(FD_CHECKED)} · ${external(f.url, 'Wikivoyage ↗')}</p></section>`;
 }

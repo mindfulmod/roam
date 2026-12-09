@@ -227,7 +227,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'import-merge') doImport(true);
   else if (a === 'import-replace') doImport(false);
   else if (a === 'print') {
-    $$('details.daycard, details.soft-fold').forEach((d) => (d.open = true));
+    $$('details.daycard, details.soft-fold, details.pr-tile').forEach((d) => (d.open = true));
     window.print();
   } else if (a === 'budget-detail') budgetDetail();
   else if (a === 'saved-to-trip') {

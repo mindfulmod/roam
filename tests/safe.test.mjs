@@ -25,23 +25,32 @@ const TRIP = {
 };
 
 test('city page: After dark card for Bangkok', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/bangkok?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/bangkok?tab=arrival&card=all',
+  });
   await page.waitForSelector('.safecard');
   assert.match(await page.textContent('.sf-night'), /Easy to walk about after dark/);
   assert.equal((await page.$$('.sf-night .sf-pips i.on')).length, 3);
   const names = await page.$$eval('.sf-trick > summary span', (s) => s.map((x) => x.textContent));
   assert.deepEqual(names, ['The palace is closed', 'No meter', 'Ping pong shows']);
   assert.match(await page.textContent('.sf-ride'), /Grab or Bolt/);
-  assert.ok(Boolean(await page.$('.safecard + .solocard + .helpcard')));
+  assert.ok(Boolean(await page.$('#pr-safe + #pr-solo')));
+  // Car apps and the last ride are in Getting around, one tap away, not said twice.
+  assert.equal(await page.$('.safecard .mv-last'), null);
+  assert.ok(await page.$('.safecard [data-action="qg-jump"][data-key="around"]'));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });
 
 test('city page: a calm city has no common tricks, Naples names the areas to skip', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/oslo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/oslo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.safecard');
   assert.match(await page.textContent('.safecard'), /None that are common/);
-  await page.goto(origin + '/#/city/naples?tab=arrival');
+  await page.goto(origin + '/#/city/naples?tab=arrival&card=all');
   await page.waitForSelector('.safecard .sf-dark');
   assert.match(await page.textContent('.sf-dark'), /Garibaldi/);
   assert.equal((await page.$$('.sf-night .sf-pips i.on')).length, 2);

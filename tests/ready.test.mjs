@@ -101,7 +101,7 @@ test('say it: local words from the Today card and the quick guide', async () => 
   assert.match(await page.textContent('.say-huge'), /トイレ/);
   await page.click('.say-big [data-action="say"]');
   assert.equal((await page.$$('.say-card')).length, 7);
-  const city = await openApp(browser, origin, { hash: '#/city/brussels?tab=arrival' });
+  const city = await openApp(browser, origin, { hash: '#/city/brussels?tab=arrival&card=all' });
   await city.waitForSelector('#qg-english');
   await city.evaluate(() => document.querySelector('#qg-english [data-action="say"]').click());
   await city.click('.say-langs [data-key="nl"]');
@@ -111,7 +111,7 @@ test('say it: local words from the Today card and the quick guide', async () => 
 
 test('if something goes wrong: help card on the Practical tab and a sheet from Today', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/kyoto?tab=arrival',
+    hash: '#/city/kyoto?tab=arrival&card=all',
     state: { budget: { origin: 'toronto', currency: 'CAD' } },
   });
   await page.waitForSelector('.helpcard');

@@ -17,7 +17,10 @@ after(async () => {
 const CAD = { budget: { origin: 'toronto', currency: 'CAD' } };
 
 test('city Money card: a day in yen and in dollars, tipping, price check', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.moneycard');
   const card = await page.textContent('.moneycard');
   assert.match(card, /Japanese yen/);
@@ -51,7 +54,7 @@ test('city Money card: a day in yen and in dollars, tipping, price check', async
 test('no conversion when the money is your own', async () => {
   const page = await openApp(browser, origin, {
     state: { budget: { origin: 'toronto', currency: 'CAD' } },
-    hash: '#/city/vancouver?tab=arrival',
+    hash: '#/city/vancouver?tab=arrival&card=all',
   });
   const ok = await page
     .waitForSelector('.moneycard', { timeout: 8000 })
@@ -66,7 +69,7 @@ test('no conversion when the money is your own', async () => {
 test('price check says long amounts short and fits a small phone', async () => {
   const page = await openApp(browser, origin, {
     state: CAD,
-    hash: '#/city/bukhara?tab=arrival',
+    hash: '#/city/bukhara?tab=arrival&card=all',
     viewport: { width: 360, height: 740 },
   });
   await page.waitForSelector('.mn-check li');
@@ -99,10 +102,13 @@ async function on(clock, state = TRIP, hash = '#/trip') {
 }
 
 test('day costs: rials short, CFP francs by code, a counted park fee named', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/mashhad?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/mashhad?tab=arrival&card=all',
+  });
   await page.waitForSelector('.moneycard');
   assert.match(await page.textContent('.mn-day b'), /^IRR 19M–41M$/);
-  await page.evaluate(() => (location.hash = '#/city/tahiti?tab=arrival'));
+  await page.evaluate(() => (location.hash = '#/city/tahiti?tab=arrival&card=all'));
   await page.waitForFunction(() =>
     /CFP franc/.test(document.querySelector('.moneycard')?.textContent),
   );
@@ -111,7 +117,7 @@ test('day costs: rials short, CFP francs by code, a counted park fee named', asy
     /^XPF\s[\d,]+–[\d,]+$/,
     'not euros, not "CFPF"',
   );
-  await page.evaluate(() => (location.hash = '#/city/maasai-mara?tab=arrival'));
+  await page.evaluate(() => (location.hash = '#/city/maasai-mara?tab=arrival&card=all'));
   await page.waitForFunction(() =>
     /Kenyan/.test(document.querySelector('.moneycard')?.textContent),
   );

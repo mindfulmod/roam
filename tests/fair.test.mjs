@@ -17,7 +17,10 @@ after(async () => {
 const CAD = { budget: { origin: 'toronto', currency: 'CAD' } };
 
 test('Rome: fixed prices, meter, coperto is fine, the trap meal names the big sight', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/rome?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/rome?tab=arrival&card=all',
+  });
   await page.waitForSelector('.faircard');
   const tiles = await page.textContent('.fr-tiles');
   assert.match(tiles, /Fixed prices/);
@@ -34,7 +37,10 @@ test('Rome: fixed prices, meter, coperto is fine, the trap meal names the big si
 });
 
 test('Marrakech: haggle kindly, agree the taxi first, How much? fills the screen', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/marrakech?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/marrakech?tab=arrival&card=all',
+  });
   await page.waitForSelector('.faircard');
   assert.match(await page.textContent('.fr-tiles'), /Haggle is normal/);
   assert.match(await page.textContent('.fr-tiles'), /Agree the price first/);
@@ -48,7 +54,10 @@ test('Marrakech: haggle kindly, agree the taxi first, How much? fills the screen
 });
 
 test('home money: no card-money tag, and the Visa source is left out', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/toronto?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/toronto?tab=arrival&card=all',
+  });
   await page.waitForSelector('.faircard');
   assert.equal(await page.$('.fr-dcc'), null);
   assert.match(await page.textContent('.fr-ok'), /Tax at the till/);
@@ -80,7 +89,10 @@ test('Today: the taxi and which money to pick, a tap to the card', async () => {
 });
 
 test('Tokyo: picture menus are normal in Japan, so the trap sign is fish priced by weight', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.faircard');
   const trap = await page.textContent('.fr-trap');
   assert.doesNotMatch(trap, /Photo menu/);

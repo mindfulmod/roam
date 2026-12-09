@@ -32,7 +32,7 @@ async function open(state, clock, hash = '#/trip') {
 }
 
 test('wx: the city year shows heat, tsuyu and typhoon months', async () => {
-  const page = await open({}, null, '#/city/tokyo?tab=arrival');
+  const page = await open({}, null, '#/city/tokyo?tab=arrival&card=all');
   await page.waitForSelector('#qg-wx .wx-cell');
   assert.equal(await page.locator('#qg-wx .wx-cell').count(), 12);
   const cls = await page.$$eval('#qg-wx .wx-cell', (x) => x.map((e) => e.className));

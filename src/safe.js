@@ -26,21 +26,17 @@ function sfPips(n) {
 function safeHtml(c) {
   const s = c.safe;
   if (!s) return '';
-  const taxis = (c.around?.apps || []).filter((x) => x[1] === 'taxi').map((x) => x[0]);
+  // Car apps and the last train are in Getting around (src/around.js), one tap away.
   const tiles = [
     `<li class="mv-app sf-ride">${icon('taxi')}<small>Ride home</small><b>${esc(s.ride)}</b></li>`,
-    taxis.length &&
-      `<li class="mv-app">${icon('phone')}<small>Car apps</small><b>${esc(taxis.join(' · '))}</b></li>`,
-    c.around?.last &&
-      `<li class="mv-app mv-last">${icon('moon')}<small>Last train or bus</small><b>${esc(mvClock(c.around.last))}</b></li>`,
-  ].filter(Boolean);
+  ];
   const tricks = (s.tricks || [])
     .map(
       ([ico, name, tell], i) =>
         `<details class="help-fold sf-trick" id="sf-${c.id}-${i}"><summary>${icon(ico)}<span>${esc(name)}</span>${icon('down')}</summary><div class="help-body"><p>${esc(tell)}</p></div></details>`,
     )
     .join('');
-  return `<section class="safecard" id="qg-safe" aria-labelledby="sf-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('moon')}</span><div><h3 id="sf-h-${c.id}">After dark</h3><p>Feeling easy in ${esc(c.name)}</p></div></header><p class="sf-night sf-n${s.night}">${sfPips(s.night)}<b>${esc(SF_NIGHT[s.night][0])}</b></p>${s.dark ? `<p class="sf-dark">${icon('eye')}<span><small>Late at night, skip</small>${esc(s.dark)}</span></p>` : ''}<ul class="mv-apps sf-tiles">${tiles.join('')}</ul><h4 class="mv-sub">${tricks ? 'Tricks to know' : 'Tricks'}</h4>${tricks || `<p class="sf-none">${icon('check')}None that are common.</p>`}<div class="fd-actions"><button type="button" class="btn small light" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button></div><p class="mv-fine">Checked ${esc(SF_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Common_scams', 'Wikivoyage ↗')}</p></section>`;
+  return `<section class="safecard" id="qg-safe" aria-labelledby="sf-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('moon')}</span><div><h3 id="sf-h-${c.id}">After dark</h3><p>Feeling easy in ${esc(c.name)}</p></div></header><p class="sf-night sf-n${s.night}">${sfPips(s.night)}<b>${esc(SF_NIGHT[s.night][0])}</b></p>${s.dark ? `<p class="sf-dark">${icon('eye')}<span><small>Late at night, skip</small>${esc(s.dark)}</span></p>` : ''}<ul class="mv-apps sf-tiles">${tiles.join('')}</ul><h4 class="mv-sub">${tricks ? 'Tricks to know' : 'Tricks'}</h4>${tricks || `<p class="sf-none">${icon('check')}None that are common.</p>`}<div class="fd-actions"><button type="button" class="btn small light" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button>${c.around ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="around">${icon('taxi')} Car apps, last ride</button>` : ''}</div><p class="mv-fine">Checked ${esc(SF_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Common_scams', 'Wikivoyage ↗')}</p></section>`;
 }
 
 // Today, on the trip: how easy the night is, the one local trick worth knowing, and in the

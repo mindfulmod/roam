@@ -18,7 +18,10 @@ after(async () => {
 const CAD = { budget: { origin: 'toronto', currency: 'CAD' } };
 
 test('city page: Getting in card with airports, the easy way, time and cost', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.arrivecard');
   const hubs = await page.$$eval('.ar-hub', (xs) =>
     xs.map((x) => x.querySelector('.ar-stamp b')?.textContent),
@@ -45,7 +48,10 @@ test('city page: Getting in card with airports, the easy way, time and cost', as
 });
 
 test('legs in a row: train, then cable car', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/koyasan?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/koyasan?tab=arrival&card=all',
+  });
   await page.waitForSelector('.arrivecard');
   assert.equal((await page.$$('.ar-way.then')).length, 2);
   assert.match(await page.getAttribute('.ar-way.then', 'aria-label'), /^Then Cable car/);

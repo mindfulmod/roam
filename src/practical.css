@@ -1,0 +1,246 @@
+/* The Practical tab as a board of picture tiles (src/practical.js). Closed: a picture band, a
+   name and one fact, two to a row on phones. Open: the tile runs across the row as a slim bar
+   with the whole card under it. */
+.pr-board {
+  margin: 4px 0 22px;
+}
+.pr-phase {
+  margin: 0 0 18px;
+}
+.pr-ph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.pr-nowtag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pr-nowtag .icon {
+  width: 15px;
+  height: 15px;
+}
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .pr-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .pr-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+.pr-tile {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+  overflow: hidden;
+  scroll-margin-top: 120px;
+}
+.pr-tile[open] {
+  grid-column: 1 / -1;
+}
+.pr-tile > summary {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+.pr-tile > summary::-webkit-details-marker {
+  display: none;
+}
+.pr-tile > summary:focus-visible {
+  outline: 3px solid var(--teal-fill);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+/* The picture: a photo, or the card's badge on a short stretch of two-lane road. */
+.pr-pic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 62px;
+  padding: 0 12px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 9px) / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--teal-fill) 0 10px, transparent 10px 18px) 0
+      calc(100% - 4px) / 100% 2px no-repeat,
+    color-mix(in srgb, var(--teal-fill) 10%, var(--k-fff-s));
+  color: var(--teal);
+  overflow: hidden;
+}
+.pr-pic > .icon {
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--k-fff-s);
+  box-shadow: 0 0 0 1.5px var(--teal-fill);
+}
+.pr-pic.photo {
+  padding: 0;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.pr-pic.photo > img,
+.pr-pic.photo > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pr-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px 11px;
+  min-width: 0;
+}
+.pr-words b {
+  font-size: 15.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pr-fact {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.pr-sub {
+  display: none;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pr-tile > summary > .icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+/* Open: a slim bar. */
+.pr-tile[open] > summary {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  height: auto;
+  min-height: 56px;
+  padding: 8px 14px 8px 8px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.pr-tile[open] .pr-pic {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background: none;
+}
+.pr-tile[open] .pr-pic > .icon {
+  margin: 0;
+}
+.pr-tile[open] .pr-pic.photo {
+  border-radius: 12px;
+}
+.pr-tile[open] .pr-words {
+  flex: 1;
+  padding: 0;
+}
+.pr-tile[open] .pr-words b {
+  font-size: 18px;
+}
+.pr-tile[open] .pr-fact {
+  display: none;
+}
+.pr-tile[open] .pr-sub {
+  display: block;
+}
+.pr-tile[open] > summary > .icon {
+  position: static;
+  opacity: 0.55;
+  width: 20px;
+  height: 20px;
+  transform: rotate(180deg);
+}
+.pr-tile > summary:hover .pr-words b {
+  color: var(--teal);
+}
+/* The card inside drops its own frame and heading: the bar is its heading now. */
+.pr-body > section {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 12px 16px 12px;
+}
+.pr-body > section > header:first-child,
+.pr-body > .infocard > h3:first-child {
+  display: none;
+}
+.pr-body > .quickguide {
+  padding-top: 4px;
+}
+.pr-body > .quickguide::before,
+.pr-body > .quickguide::after {
+  display: none;
+}
+.pr-when {
+  margin: 10px 0 4px;
+}
+.pr-when p {
+  margin: 0 0 4px;
+}
+.pr-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+@media (max-width: 360px) {
+  .pr-grid {
+    gap: 8px;
+  }
+  .pr-words {
+    padding: 8px 10px 10px;
+  }
+  .pr-words b {
+    font-size: 15px;
+  }
+}
+@media print {
+  .pr-tile {
+    break-inside: avoid-page;
+  }
+  .pr-foot {
+    display: none;
+  }
+}
+/* "Without a car" sits at the top of Getting around; its words keep off the card edge. */
+.pr-body .qg-more {
+  padding-right: 8px;
+}

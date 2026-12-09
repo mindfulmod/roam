@@ -537,6 +537,28 @@ const scenes = {
   }),
   tokyoin: plain('#/city/tokyo?tab=arrival'),
   londonin: plain('#/city/london?tab=arrival'),
+  // Practical tab board (src/practical.js): tiles, one open, all open, the trip's part first.
+  prmoney: plain('#/city/tokyo?tab=arrival&card=money'),
+  prall: plain('#/city/tokyo?tab=arrival&card=all'),
+  prguide: plain('#/city/kyoto?tab=arrival', { click: '#pr-guide > summary' }),
+  prhere: plain('#/city/tokyo?tab=arrival', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    shot: '.pr-board',
+  }),
+  prsoon: plain('#/city/kyoto?tab=arrival', {
+    state: TRIP,
+    clock: '2027-07-11T10:00:00',
+    shot: '.pr-board',
+  }),
+  prlast: plain('#/city/paris?tab=arrival', {
+    state: TRIP,
+    clock: '2027-07-21T10:00:00',
+    shot: '.pr-board',
+  }),
+  prsmall: plain('#/city/bukhara?tab=arrival', { shot: '.pr-board' }),
+  prboard: plain('#/city/tokyo?tab=arrival', { shot: '.pr-board' }),
+  prjump: plain('#/city/tokyo', { click: '.qg-stamp.qg-transit-5' }),
   zurichin: plain('#/city/zurich?tab=arrival'),
   delhiin: plain('#/city/delhi?tab=arrival'),
   hoiin: plain('#/city/hoi-an?tab=arrival'),
@@ -977,10 +999,20 @@ for (const sz of sizeArg)
           (page.errors.length ? ` ERR: ${page.errors.join(' | ').slice(0, 300)}` : '') +
           (consoleErr.length ? ` CONSOLE: ${consoleErr.join(' | ').slice(0, 300)}` : ''),
       );
-      await page.screenshot({
-        path: path.join(out, tag + '.png'),
-        fullPage: !args.includes('--top'),
-      });
+      // `shot` pictures one element (e.g. the Practical board) instead of the page.
+      const one = opts.shot && (await page.$(opts.shot));
+      if (one) {
+        // Bars that stay on screen would sit over the element as it scrolls into the picture.
+        await page.evaluate(() => {
+          for (const el of document.querySelectorAll('body *'))
+            if (/fixed|sticky/.test(getComputedStyle(el).position)) el.style.visibility = 'hidden';
+        });
+        await one.screenshot({ path: path.join(out, tag + '.png') });
+      } else
+        await page.screenshot({
+          path: path.join(out, tag + '.png'),
+          fullPage: !args.includes('--top'),
+        });
       await page.context().close();
     }
 console.log(report.join('\n'));

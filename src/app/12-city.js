@@ -139,7 +139,7 @@ function monthEventsNote(c) {
   const m = budgetMonth(),
     ev = m ? eventsIn(c, m) : [];
   if (!ev.length) return '';
-  return `<div class="info-note season-events">${icon('sun')}<span><strong>On in ${MONTHS[m - 1]}:</strong> ${ev.map((e) => esc(e.name)).join(' · ')}. <a href="#/city/${c.id}?tab=arrival">Festivals and seasons</a></span></div>`;
+  return `<div class="info-note season-events">${icon('sun')}<span><strong>On in ${MONTHS[m - 1]}:</strong> ${ev.map((e) => esc(e.name)).join(' · ')}. <a href="#/city/${c.id}?tab=arrival&card=events">Festivals and seasons</a></span></div>`;
 }
 function seasonTips(p) {
   const m = budgetMonth();
@@ -336,4 +336,5 @@ function renderCity(id, tab = 'places') {
       )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${moreLikeThis(c)}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
   qgAfterRender();
   wsAfterRender();
+  if (tab === 'arrival') prAfterRender();
 }
