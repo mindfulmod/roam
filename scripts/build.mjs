@@ -413,6 +413,7 @@ const CSS_FILES = [
   ['src/leave.css', true],
   ['src/fly.css', true],
   ['src/saved.css', true],
+  ['src/compare.css', true],
   ['src/reach.css', false],
   ['src/theme.css', false],
 ];

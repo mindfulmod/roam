@@ -1,0 +1,443 @@
+/* Side by side (src/compare.js): two or three cities in columns, picture first. Each row is a
+   ticket stub with an icon title; the best answer in a row gets an orange road mark under it. */
+.cp-page {
+  --cp-gap: 10px;
+}
+.cp-title {
+  margin: 4px 0 14px;
+  font-size: clamp(24px, 6vw, 34px);
+}
+.cp-heads,
+.cp-names,
+.cp-cells,
+.cp-picks {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--cp-gap);
+}
+.cp-heads:has(.cp-add) {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr)) minmax(0, 0.55fr);
+}
+.cp-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cp-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--line);
+}
+.cp-photo img,
+.cp-photo .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cp-head .cp-sky {
+  margin: -22px 0 4px;
+  position: relative;
+  pointer-events: none;
+}
+.cp-head .cp-sky .skyline {
+  height: 46px;
+  aspect-ratio: auto;
+}
+.cp-head strong {
+  font-size: 17px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cp-head > small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.cp-wins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.cp-wins em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 6px;
+  border: 1.5px solid var(--teal-fill);
+  border-radius: 6px;
+  color: var(--teal);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: rotate(-1.5deg);
+}
+.cp-wins em:nth-child(2) {
+  transform: rotate(1deg);
+}
+.cp-wins .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.cp-drop {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, #000 45%, transparent);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.cp-drop .icon {
+  width: 16px;
+  height: 16px;
+}
+.cp-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  aspect-ratio: 2 / 5;
+  max-height: 100%;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px;
+}
+.cp-add .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+
+/* The small names strip that stays under the top bar once the pictures scroll away. */
+.cp-names {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.cp-names.show {
+  opacity: 1;
+  visibility: visible;
+}
+.cp-names span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.cp-names img,
+.cp-names .photo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.cp-names b {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Sits in the flow only while hidden at its spot, so it costs no room above the month chips. */
+.cp-names:not(.show) {
+  height: 0;
+  padding: 0 16px;
+  border: 0;
+  overflow: hidden;
+}
+
+.cp-when {
+  margin: 14px 0 6px;
+}
+
+.cp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.cp-row {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.cp-row h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px dashed var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cp-row h3 .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.cp-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.cp-cell small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+/* The winner's mark: a short two-lane road, dark over orange, like the meters. */
+.cp-cell.win::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 3px / 100% 2px no-repeat;
+}
+.cp-cell.win .cp-big,
+.cp-cell.win .cp-wx b {
+  color: var(--teal);
+}
+.cp-big {
+  font-size: 19px;
+  line-height: 1.1;
+}
+.cp-none {
+  color: var(--muted);
+}
+.cp-cell .qg-meter {
+  display: flex;
+  width: 100%;
+  max-width: 110px;
+}
+.cp-cell .qg-meter i {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.cp-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cp-mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 50px;
+}
+.cp-mood img,
+.cp-mood .photo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.cp-mood small {
+  text-align: center;
+}
+.cp-wx {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.cp-wx .icon {
+  width: 20px;
+  height: 20px;
+  align-self: center;
+  color: var(--teal);
+}
+.cp-wx b {
+  font-size: 19px;
+}
+.cp-drops {
+  display: flex;
+  gap: 3px;
+}
+.cp-drops i {
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: inset 0 0 0 1.2px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.cp-drops i.on {
+  box-shadow: none;
+  background: #5b8fb0;
+}
+.cp-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  width: 100%;
+  max-width: 132px;
+  align-items: end;
+  height: 22px;
+  margin-bottom: 6px;
+}
+.cp-months i {
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.cp-months i.on {
+  height: 18px;
+  background: var(--teal-fill);
+}
+.cp-months i {
+  position: relative;
+}
+/* The month you picked: a dot under its bar. */
+.cp-months i.now::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.cp-fly {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cp-fly .icon {
+  width: 18px;
+  height: 18px;
+}
+.cp-picks {
+  margin: 14px 0 6px;
+}
+.cp-picks > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cp-picks .btn {
+  justify-content: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cp-fine {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+/* The pick bar is for getting here; on this page it would only repeat it. */
+body:has(.cp-page) .cmpbar {
+  display: none;
+}
+@media (min-width: 761px) {
+  .cp-page {
+    --cp-gap: 18px;
+    max-width: 920px;
+  }
+  .cp-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .cp-head .cp-sky .skyline {
+    height: 70px;
+  }
+  .cp-head strong {
+    font-size: 20px;
+  }
+  .cp-names {
+    margin: 0;
+  }
+  .cp-row h3 {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-names {
+    transition: none;
+  }
+}
+
+/* City page: "Torn between?" a row of nearby look-alike cities, each one tap to side by side. */
+.cp-torn {
+  margin: 18px 0 6px;
+}
+.cp-torn h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.cp-torn h2 .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.cp-torn-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 560px;
+}
+.cp-torn-row a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.cp-torn-row img,
+.cp-torn-row .photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.cp-torn-row span {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cp-torn-row small {
+  color: var(--muted);
+  font-weight: 500;
+}

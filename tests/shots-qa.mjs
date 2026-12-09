@@ -210,6 +210,10 @@ const signed = (hash) => () => {
 };
 const scenes = {
   home: plain('#/'),
+  // Side by side (#/compare): three cities, two with a home city set, and the pick bar on home.
+  compare3: plain('#/compare/kyoto,lisbon,bangkok', { state: { budget: { origin: 'toronto' } } }),
+  compare2: plain('#/compare/tokyo,seoul'),
+  comparebar: plain('#/', { click: ['.citycard [data-action="cmp"]'] }),
   map: plain('#/map'),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),

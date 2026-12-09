@@ -384,7 +384,7 @@ function choosePill() {
     : '';
 }
 
-// ---------- Compare up to three cities, with bars ----------
+// ---------- Compare up to three cities: pick them here, see them side by side in compare.js ----------
 let compareIds = [];
 function updateCompareBar() {
   let el = $('#cmpbar');
@@ -412,50 +412,6 @@ function toggleCompare(id) {
   });
   updateCompareBar();
 }
-function openCompare() {
-  const cs = compareIds.map((id) => C[id]),
-    o = budgetOrigin(),
-    ms = moodScores(),
-    rows = (title, vals, fmt, lowBest = true) => {
-      if (vals.some((v) => v === null)) return '';
-      const max = Math.max(...vals, 1),
-        best = lowBest ? Math.min(...vals) : Math.max(...vals);
-      return `<section class="cmp-metric"><h3>${title}</h3>${cs.map((c, i) => `<div class="cmp-row"><span>${esc(c.name)}</span><div class="cmp-track"><i class="${vals[i] === best ? 'best' : ''}" style="width:${Math.max(4, Math.round((vals[i] / max) * 100))}%"></i></div><b>${fmt(vals[i])}</b></div>`).join('')}</section>`;
-    };
-  showModal(
-    `<div class="modalcontent comparesheet"><h2>Side by side</h2><div class="cmp-heads">${cs.map((c) => `<a href="#/city/${c.id}">${photoTag(c.id)}<strong>${esc(c.name)}</strong><small>${esc(c.country)}</small></a>`).join('')}</div>${rows(
-      `Price for ${B().days} days${S.people > 1 ? ', each' : ''}`,
-      cs.map((c) => (o ? pick(cityCost(c).total) / S.people : null)),
-      (v) => cash(v),
-    )}${rows(
-      o ? `Travel time from ${esc(o.name)}` : '',
-      cs.map((c) => {
-        const f = flightHours(c);
-        return f ? (f.ground ? 2 : f.h) : null;
-      }),
-      (v) => `${v} h`,
-    )}${rows(
-      'Days needed',
-      cs.map((c) => c.days),
-      (v) => `${v} days`,
-    )}<section class="cmp-metric"><h3>Best months</h3>${cs.map((c) => `<div class="cmp-row"><span>${esc(c.name)}</span><div class="cmp-months">${MONTHS.map((m, i) => `<i class="${c.bestMonths.includes(i + 1) ? 'on' : ''}" title="${m}">${m[0]}</i>`).join('')}</div></div>`).join('')}</section><section class="cmp-metric"><h3>Strongest for</h3>${cs
-      .map(
-        (c) =>
-          `<div class="cmp-row"><span>${esc(c.name)}</span><div class="cmp-moods">${MOODS.map(
-            ([k]) => k,
-          )
-            .sort((a, b) => ms[c.id][b] - ms[c.id][a])
-            .slice(0, 2)
-            .map((k) => `<em>${MOOD_WORD[k]}</em>`)
-            .join('')}</div></div>`,
-      )
-      .join(
-        '',
-      )}</section><div class="actions cmp-add">${cs.map((c) => cityAdd(c.id)).join('')}</div></div>`,
-    'Compare',
-  );
-}
-
 // ---------- Search: cities, places and dishes, forgiving of typos ----------
 let searchIndex = null;
 function plain(t) {
@@ -649,7 +605,7 @@ document.addEventListener('click', (e) => {
       toggleCompare(x);
     });
     updateCompareBar();
-  } else if (a === 'cmp-open') openCompare();
+  } else if (a === 'cmp-open') location.hash = '#/compare/' + compareIds.join(',');
   else if (a === 'sg') {
     if (t.dataset.kind === 'city') location.hash = '#/city/' + id;
     else {

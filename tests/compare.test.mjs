@@ -1,0 +1,88 @@
+// Browser checks for Side by side (src/compare.js): pick cities with Compare on home, open the
+// page from the pick bar, see a column per city with rows and winner marks, change the month,
+// take a city out. Run `npm run build` first.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, serveDist, openApp } from './helpers.mjs';
+
+let browser, server, origin;
+before(async () => {
+  ({ server, origin } = await serveDist());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+test('compare: pick on Choose, open side by side, month, take one out', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/choose',
+    state: { budget: { origin: 'toronto', month: 7 } },
+  });
+  await page.waitForSelector('[data-action="cmp"]');
+  const ids = await page.$$eval('[data-action="cmp"]', (b) =>
+    [...new Set(b.map((x) => x.dataset.id))].slice(0, 2),
+  );
+  for (const id of ids)
+    await page.evaluate(
+      (i) => document.querySelector(`[data-action="cmp"][data-id="${i}"]`).click(),
+      id,
+    );
+  await page.evaluate(() => document.querySelector('[data-action="cmp-open"]').click());
+  await page.waitForSelector('.cp-page .cp-row');
+  assert.equal(await page.evaluate(() => location.hash), '#/compare/' + ids.join(','));
+  assert.equal(await page.locator('.cp-head').count(), 2);
+  assert.equal(await page.locator('.cp-add').count(), 1, 'room for a third city');
+  const rows = await page.$$eval('.cp-row', (r) => r.map((x) => x.dataset.row));
+  for (const k of ['feel', 'wx', 'months', 'day', 'fly', 'transit', 'crowd', 'night', 'english'])
+    assert.ok(rows.includes(k), 'row ' + k);
+  assert.match(await page.textContent('.cp-row[data-row="wx"] h3'), /July/);
+  assert.equal(await page.locator('.cp-row[data-row="day"] .cp-cell').count(), 2);
+  assert.equal(await page.locator('.cmpbar').isVisible(), false, 'pick bar hidden here');
+
+  await page.evaluate(() =>
+    document.querySelector('[data-action="cp-month"][data-id="1"]').click(),
+  );
+  await page.waitForFunction(() =>
+    /January/.test(document.querySelector('.cp-row[data-row="wx"] h3').textContent),
+  );
+
+  await page.evaluate(() => document.querySelector('[data-action="cp-drop"]').click());
+  await page.waitForFunction(() => location.hash.startsWith('#/city/'));
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('compare: three cities, a winner per row, bad links go home', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/compare/kyoto,lisbon,bangkok',
+    state: { budget: { origin: 'toronto' } },
+  });
+  await page.waitForSelector('.cp-page .cp-row');
+  assert.equal(await page.locator('.cp-head').count(), 3);
+  assert.equal(await page.locator('.cp-add').count(), 0);
+  // Lisbon is the shortest flight from Toronto.
+  const fly = await page.$$eval('.cp-row[data-row="fly"] .cp-cell', (c) =>
+    c.map((x) => x.classList.contains('win')),
+  );
+  assert.deepEqual(fly, [false, true, false]);
+  assert.ok((await page.locator('.cp-wins em').count()) >= 3, 'wins shown as stamps');
+  await page.evaluate(() => (location.hash = '#/compare/kyoto,nowhere'));
+  await page.waitForFunction(() => location.hash === '#/');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('compare: Torn between? on a city page opens side by side', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  await page.waitForSelector('.cp-torn a');
+  const names = await page.$$eval('.cp-torn a', (a) => a.map((x) => x.getAttribute('href')));
+  assert.ok(names.length >= 2);
+  assert.ok(names.every((h) => h.startsWith('#/compare/kyoto,')));
+  await page.evaluate(() => document.querySelector('.cp-torn a').click());
+  await page.waitForSelector('.cp-page .cp-row');
+  assert.equal(await page.locator('.cp-head').count(), 2);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
