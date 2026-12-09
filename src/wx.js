@@ -48,7 +48,7 @@ function wxMonth(c, m) {
 const wxAny = (d) => d.heat || d.wet || d.storm;
 
 // The strip: twelve small cells, the trip's months lit.
-function wxCell(c, m, on) {
+function wxCell(c, m, on, word = false) {
   const d = wxMonth(c, m),
     ico = d.storm ? 'storm' : d.heat ? 'thermo' : d.wet ? 'umbrella' : '',
     say = [
@@ -65,15 +65,15 @@ function wxCell(c, m, on) {
     on && 'on',
     d.storm && (d.peak ? 'storm peak' : 'storm'),
     d.heat && `heat h${d.heat}`,
-    !d.storm && !d.heat && d.wet && 'wet',
+    d.wet && 'wet',
   ]
     .filter(Boolean)
     .join(' ');
-  return `<li class="${cls}" aria-label="${esc(say)}"><small aria-hidden="true">${WX_M[m - 1]}</small><span class="wx-mark" aria-hidden="true">${ico ? icon(ico) : ''}</span><b aria-hidden="true">${d.hi ?? ''}<i>°</i></b></li>`;
+  return `<li class="${cls}" aria-label="${esc(say)}"><small aria-hidden="true">${word ? PK_MONTH[m - 1] : WX_M[m - 1]}</small><span class="wx-mark" aria-hidden="true">${ico ? icon(ico) : ''}</span><b aria-hidden="true">${d.hi ?? ''}<i>°</i></b></li>`;
 }
 function wxStrip(c, months = new Set(), only = false) {
-  const ms = only ? [...months].sort((a, b) => a - b) : WX_M.map((_, i) => i + 1);
-  return `<ol class="wx-strip${only ? ' only' : ''}" aria-label="${esc(c.name)} month by month">${ms.map((m) => wxCell(c, m, !only && months.has(m))).join('')}</ol>`;
+  const ms = only ? [...months] : WX_M.map((_, i) => i + 1);
+  return `<ol class="wx-strip${only ? ' only' : ''}" aria-label="${esc(c.name)} month by month">${ms.map((m) => wxCell(c, m, !only && months.has(m), only)).join('')}</ol>`;
 }
 // The kinds a strip shows, as a small key.
 function wxKey(stops) {
@@ -208,7 +208,7 @@ function wxSheet(stops, focus) {
       wxFold(
         'wet',
         'umbrella',
-        `${name.replace(/ \(.*\)$/, '')} days`,
+        `${name.replace(/ \(.*\)$/, '').replace(/^Long and short rains$/, 'Rainy')} days`,
         `<ol class="wx-steps">${[
           ['umbrella', 'Rain most days, often in bursts', 'Wait twenty minutes; it often stops'],
           ['home', 'Keep one dry plan a day', '“What now?” has a Raining switch'],

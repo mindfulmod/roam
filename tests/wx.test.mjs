@@ -39,6 +39,7 @@ test('wx: the city year shows heat, tsuyu and typhoon months', async () => {
   assert.match(cls[5], /\bwet\b/, 'June: rainy season');
   assert.match(cls[7], /storm peak/, 'August: typhoon peak');
   assert.match(cls[7], /\bheat\b/, 'August: hot too');
+  assert.match(cls[6], /storm.*wet|wet.*storm/, 'July: tsuyu still shows beside typhoons');
   assert.doesNotMatch(cls[0], /heat|wet|storm/, 'January: calm');
   await page.click('#qg-wx [data-action="wx-open"]');
   await page.waitForSelector('.wx-sheet');
@@ -58,9 +59,16 @@ test('wx: a late-August Japan trip gets a row, the sheet and a Today chip', asyn
   assert.match(await row.locator('.rd-short').textContent(), /^Hot · typhoon season$/);
   await row.locator('summary').click();
   assert.equal(await row.locator('.wx-cell').count(), 3, 'one August cell per city');
+  assert.equal(
+    (await row.locator('.wx-cell small').first().textContent()).trim(),
+    'Aug',
+    'a lone month says its name',
+  );
   await row.locator('[data-action="wx-open"]').click();
   await page.waitForSelector('.wx-sheet');
-  const says = await page.$$eval('.wx-sheet .wx-city > b small', (x) => x.map((e) => e.textContent));
+  const says = await page.$$eval('.wx-sheet .wx-city > b small', (x) =>
+    x.map((e) => e.textContent),
+  );
   assert.deepEqual(says, ['Hot · typhoon peak', 'Hot · typhoon peak', 'Hot · typhoon peak']);
   const folds = await page.$$eval('.wx-sheet .wx-fold', (x) => x.map((e) => e.dataset.wx));
   assert.deepEqual(folds, ['heat', 'typhoon'], 'no rainy season in late August');

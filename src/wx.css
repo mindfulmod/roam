@@ -64,7 +64,13 @@
 }
 .wx-cell.wet {
   border: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+}
+/* Rain alone: an open, dashed cell. With heat or storms the dash rides on their fill. */
+.wx-cell.wet:not(.heat, .storm) {
   background: none;
+}
+.wx-cell.storm.peak.wet {
+  border-color: color-mix(in srgb, var(--paper) 60%, transparent);
 }
 .wx-cell.storm,
 .wx-cell.storm.heat {
@@ -86,6 +92,9 @@
 .wx-cell.on {
   border: 2px solid var(--teal-fill);
   box-shadow: 0 0 0 1px var(--paper) inset;
+}
+.wx-cell.on.wet {
+  border-style: dashed;
 }
 .wx-cell.on small {
   color: var(--teal);
@@ -152,7 +161,6 @@
   flex: 1;
   min-width: 0;
 }
-.wx-strip.only,
 .wx-strip.only {
   display: flex;
   margin: 0;

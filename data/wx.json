@@ -25,6 +25,14 @@
     {
       "title": "Wikivoyage: Tropical cyclones",
       "url": "https://en.wikivoyage.org/wiki/Tropical_cyclones"
+    },
+    {
+      "title": "KMA: typhoons affecting Korea by month (1991–2020)",
+      "url": "https://www.weather.go.kr/plus/typ/statistic.jsp"
+    },
+    {
+      "title": "Meteo Rwanda: climatology (MAM and OND rains)",
+      "url": "https://www.meteorwanda.gov.rw/services/climatology-of-rwanda"
     }
   ],
   "countries": {
@@ -46,7 +54,7 @@
         "Heat Stroke Alerts (Ministry of the Environment)",
         "https://www.wbgt.env.go.jp/en/"
       ],
-      "hot": "A Heat Stroke Alert the evening before means stay in at midday. Konbini sell cold drinks, salt sweets and cooling towels; libraries and shops marked Cooling Shelter let anyone sit in the cool.",
+      "hot": "Heat Stroke Alert the night before? Stay in at midday. Konbini sell cold drinks and cooling towels; a Cooling Shelter sign means anyone can sit in the cool.",
       "trains": "Trains, the Shinkansen too, stop for a typhoon, often announced the day before. Fares for stopped trains are refunded at the ticket office."
     },
     "Taiwan": {
@@ -104,7 +112,7 @@
     "South Korea": {
       "storm": {
         "kind": "typhoon",
-        "m": [8, 9],
+        "m": [7, 8, 9],
         "peak": [8]
       },
       "wet": {
@@ -173,8 +181,8 @@
     "Mauritius": {
       "storm": {
         "kind": "cyclone",
-        "m": [12, 1, 2, 3],
-        "peak": [1, 2]
+        "m": [11, 12, 1, 2, 3, 4],
+        "peak": [1, 2, 3]
       },
       "wet": {
         "name": "Wet season",
@@ -184,7 +192,7 @@
     "Madagascar": {
       "storm": {
         "kind": "cyclone",
-        "m": [12, 1, 2, 3],
+        "m": [11, 12, 1, 2, 3, 4],
         "peak": [1, 2, 3]
       },
       "wet": {
@@ -354,26 +362,26 @@
     },
     "Kenya": {
       "wet": {
-        "name": "Long rains",
-        "m": [4, 5]
+        "name": "Long and short rains",
+        "m": [3, 4, 5, 10, 11, 12]
       }
     },
     "Tanzania": {
       "wet": {
-        "name": "Long rains",
-        "m": [3, 4, 5]
+        "name": "Long and short rains",
+        "m": [3, 4, 5, 11, 12]
       }
     },
     "Uganda": {
       "wet": {
-        "name": "Rainy season",
-        "m": [3, 4, 5]
+        "name": "Long and short rains",
+        "m": [3, 4, 5, 9, 10, 11]
       }
     },
     "Rwanda": {
       "wet": {
-        "name": "Rainy season",
-        "m": [3, 4, 5]
+        "name": "Long and short rains",
+        "m": [3, 4, 5, 10, 11, 12]
       }
     },
     "Senegal": {
@@ -698,7 +706,7 @@
       },
       "storm": {
         "kind": "cyclone",
-        "m": [10, 11],
+        "m": [5, 10, 11],
         "peak": []
       }
     },
@@ -963,8 +971,8 @@
     },
     "serengeti": {
       "wet": {
-        "name": "Long rains",
-        "m": [3, 4, 5]
+        "name": "Long and short rains",
+        "m": [3, 4, 5, 11, 12]
       }
     },
     "page": {
