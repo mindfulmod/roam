@@ -1,0 +1,148 @@
+/* Fair prices (src/fair.js): shop prices, the taxi, which money to pick, normal charges, the trap
+   meal by its signs, haggling kindly, "No, thanks". Same paper ticket family as After dark. */
+.faircard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.faircard .mv-sub {
+  margin-top: 14px;
+}
+.faircard .fr-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+}
+/* Phones: two tags a row, the money to pick across the full width under them. */
+@media (max-width: 600px) {
+  .fr-tiles .fr-dcc:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+.fr-tiles .mv-home {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* A price range keeps both ends together. */
+.fr-nw {
+  white-space: nowrap;
+}
+/* The one money to pick reads as the answer. */
+.fr-dcc b,
+.fr-t-agree b {
+  color: var(--teal);
+}
+.fr-note,
+.fr-good {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.fr-note .icon,
+.fr-good .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+/* Normal charges: a soft tick strip, so they read as calm, not as warnings. */
+.fr-ok {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.fr-ok li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+  box-shadow: inset 3px 0 0 var(--teal-fill);
+  font-size: 15px;
+}
+.fr-ok .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+/* The trap meal: four signs as tags, two a row on phones, each a big icon over a short line. */
+.fr-trap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+.fr-trap li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.fr-trap .icon {
+  width: 24px;
+  height: 24px;
+}
+.fr-good {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.fr-haggle {
+  margin-top: 12px;
+}
+/* Haggling as four numbered stops on a short road. */
+.fr-steps {
+  list-style: none;
+  counter-reset: fr;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fr-steps li {
+  counter-increment: fr;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.fr-steps li::before {
+  content: counter(fr);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 0 0 1.5px var(--teal-fill);
+}
+.fr-haggle .fr-note {
+  margin-top: 10px;
+}
+.fr-haggle .fr-word {
+  margin-bottom: 12px;
+}
+.faircard .fd-actions:empty {
+  display: none;
+}
+.faircard .fd-actions {
+  margin-top: 12px;
+}

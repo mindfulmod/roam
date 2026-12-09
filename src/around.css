@@ -205,7 +205,8 @@
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
 }
 /* The line under the stops: how to pay and the last ride, a tap to the city's card. */
-.mv-today {
+.mv-today,
+.fr-today {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -222,18 +223,21 @@
   text-align: left;
   cursor: pointer;
 }
-.mv-today span {
+.mv-today span,
+.fr-today span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-.mv-today .icon {
+.mv-today .icon,
+.fr-today .icon {
   flex: none;
   width: 18px;
   height: 18px;
   color: var(--teal);
 }
-.mv-today > .icon:last-child {
+.mv-today > .icon:last-child,
+.fr-today > .icon:last-child {
   margin-left: auto;
   color: var(--muted);
 }
