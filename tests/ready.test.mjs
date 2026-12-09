@@ -93,7 +93,9 @@ test('no day is planned past your pace: the rest wait as extras', async () => {
 
 test('say it: local words from the Today card and the quick guide', async () => {
   const page = await at('2027-07-13T10:00:00');
-  assert.match(await page.textContent('.rd-arrive'), /Getting in/);
+  // A train day: the road says where it lands, so no airports (Getting in) here.
+  assert.match(await page.textContent('.rd-today h2'), /Tokyo to Kyoto/);
+  assert.equal(await page.locator('.rd-today .rd-arrive').count(), 0);
   await page.click('.rd-today [data-action="say"]');
   assert.match(await page.textContent('.say-sheet h2'), /Japanese/);
   assert.equal((await page.$$('.say-card')).length, 7);
@@ -155,4 +157,40 @@ test('plan in four steps: days, dates, then a booking order', async () => {
 test('plan steps hide once the trip has begun', async () => {
   const page = await at('2027-07-11T10:00:00');
   assert.equal(await page.$('.ps-card'), null);
+});
+
+test('Today sorts its small lines by the hour, the rest folded in More for today', async () => {
+  const am = await at('2027-07-11T08:00:00');
+  await am.waitForSelector('.rd-today .rd-now');
+  // Morning: the weather (heat and usual temperatures as one row) and the body clock lead.
+  assert.equal(await am.locator('.rd-now .wx-today .pk-today').count(), 1);
+  assert.equal(await am.locator('.rd-today .pk-today').count(), 1);
+  assert.equal((await am.locator('.rd-now .jl-today').count()) <= 1, true);
+  assert.equal(await am.locator('.rd-now .sf-today').count(), 0);
+  assert.equal(await am.locator('.rd-more:not([open]) .sf-today').count(), 1);
+  // The fold shows what is inside as icons, each once.
+  const ic = await am.$$eval('.rd-more-ic .icon g', (l) => l.map((x) => x.getAttribute('mask')));
+  assert.equal(new Set(ic).size, ic.length);
+  const eve = await at('2027-07-11T20:30:00');
+  await eve.waitForSelector('.rd-today .rd-now');
+  // Evening: the night chip, the way back and the last ride; the weather waits.
+  assert.equal((await eve.locator('.rd-now .sf-today .sf-home').count()) <= 1, true);
+  assert.equal(await eve.locator('.rd-now .sf-today').count(), 1);
+  assert.equal(await eve.locator('.rd-now .mv-today').count(), 1);
+  assert.equal(await eve.locator('.rd-now .pk-today').count(), 0);
+  assert.deepEqual([...am.errors, ...eve.errors], []);
+  await am.close();
+  await eve.close();
+});
+
+test('Today on the first day: Getting in opens until the evening', async () => {
+  const day = await at('2027-07-10T15:00:00');
+  assert.ok(await day.$eval('.rd-today .rd-arrive', (d) => d.open));
+  // Getting in already tells the tap card and the taxis, so those lines wait in More.
+  assert.equal(await day.locator('.rd-now .mv-today, .rd-now .fr-today').count(), 0);
+  const late = await at('2027-07-10T21:00:00');
+  assert.equal(await late.$eval('.rd-today .rd-arrive', (d) => d.open), false);
+  assert.deepEqual([...day.errors, ...late.errors], []);
+  await day.close();
+  await late.close();
 });

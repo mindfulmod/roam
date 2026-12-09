@@ -63,6 +63,8 @@ test('Today: the taxi and which money to pick, a tap to the card', async () => {
   });
   await page.clock.install({ time: new Date('2027-07-11T12:30:00') });
   await page.reload();
+  // A reference line: it waits in More for today.
+  await page.click('.rd-today .rd-more > summary');
   await page.waitForSelector('.fr-today');
   const t = await page.textContent('.fr-today');
   assert.match(t, /Meter on/);

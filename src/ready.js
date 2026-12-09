@@ -307,16 +307,80 @@ function rdTodayHtml(dates) {
         : i === list.length - 2 && !d.to
           ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';
-  // Arriving somewhere new: the first day of the trip, or a travel day.
-  const arrive =
-    (i === 0 || d.to) && (here.arrive || here.arrival)
-      ? `<details class="rd-arrive"${here.arrive ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
-      : '';
+  // Arriving somewhere new: the first day of the trip, or a flying travel day. A train day's own
+  // road already says where it lands, so the airports would only be noise there.
+  const road = d.to && tvShow(c, d.to),
+    arrive =
+      (i === 0 || d.to) && !road && (here.arrive || here.arrival)
+        ? `<details class="rd-arrive"${here.arrive && new Date().getHours() < 17 ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
+        : '';
+  // What matters at this hour leads; the rest waits, folded, in "More for today".
+  const { now, more } = rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
-  )}${geTodayHtml()}${d.to ? '' : crTodayHtml(d.items, dates.today)}${jlTodayHtml(i)}${mvTodayHtml(here)}${sfTodayHtml(here)}${frTodayHtml(here)}${d.to ? '' : pkTodayHtml(here, dates.today)}${d.to ? '' : wxTodayHtml(here, dates.today)}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${arrive}${last ? lvTodayHtml(here, dates) : ''}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></section>`;
+  )}${geTodayHtml()}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${i === 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
+}
+
+// Today's small lines, sorted by the hour: mornings get the weather, the crowds and the body
+// clock; evenings get the night chip, the way back and the last ride. A line that already said its
+// piece elsewhere on the card (the Getting in card has the tap card and the taxis) waits in More.
+// Returns { now, more: [[icon, label, html]] }.
+function rdMoment(here, d, i, date, arriving) {
+  const h = new Date().getHours(),
+    eve = h >= 17,
+    am = h < 11,
+    travel = Boolean(d.to),
+    now = [],
+    more = [];
+  const put = (show, ico, label, html) => {
+    if (!html) return;
+    if (show) now.push(html);
+    else more.push([ico, label, html]);
+  };
+  if (!travel) {
+    // A shut stop matters all day; beating the crowds only before they come.
+    const shut = crTodayHtml(
+        (d.items || []).filter((p) => crShutOn(p, date)),
+        date,
+      ),
+      early = crTodayHtml(
+        (d.items || []).filter((p) => !crShutOn(p, date)),
+        date,
+      );
+    put(true, 'calendar', 'Shut today', shut);
+    put(am, 'clock', 'Crowds', early);
+    // One weather line: the usual high and low, with heat or storms in the same chip.
+    const wx = rdWeatherHtml(here, date);
+    put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
+  }
+  put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
+  put(eve, 'moon', 'After dark', sfTodayHtml(here));
+  put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
+  put(false, 'receipt', 'Fair prices', frTodayHtml(here));
+  return { now: now.join(''), more };
+}
+
+// The usual weather and, in heat or storm season, the chip that opens what to do, as one row.
+function rdWeatherHtml(c, date) {
+  const wx = wxTodayHtml(c, date),
+    pk = pkTodayHtml(c, date);
+  if (!wx) return pk;
+  if (!pk) return wx;
+  const w = c.climate,
+    m = Number(date.slice(5, 7)) - 1;
+  return wx.replace(
+    '</span>',
+    `<small class="rd-temp pk-today">Usually ${w.hi[m]}° / ${w.lo[m]}°</small></span>`,
+  );
+}
+
+// The folded rest of the day: its icons show on the closed fold, so it says what is inside
+// without words.
+function rdMoreHtml(more) {
+  if (!more.length) return '';
+  return `<details class="rd-more" data-keep="rd-more"><summary><span class="rd-more-t">More for today</span><span class="rd-more-ic" aria-hidden="true">${[...new Set(more.map(([ico]) => ico))].map((x) => icon(x)).join('')}</span>${icon('down')}</summary><div class="rd-more-body">${more.map(([, , html]) => html).join('')}</div></details>`;
 }
 
 // The card for the plan's dates, or nothing once the trip is over.

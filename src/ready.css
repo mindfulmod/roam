@@ -533,3 +533,101 @@ div.rd-row {
 .say-huge:lang(ko) {
   word-break: keep-all;
 }
+
+/* Today, calm on busy days: what matters at this hour, then one fold for the rest. */
+.rd-now {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+.rd-now > * {
+  margin-top: 0;
+}
+.wx-today .rd-temp {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.rd-more {
+  margin-top: 10px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.rd-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.rd-more > summary::-webkit-details-marker {
+  display: none;
+}
+.rd-more-ic {
+  display: inline-flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.rd-more-ic .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+  opacity: 0.75;
+}
+.rd-more > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+.rd-more[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.rd-more[open] .rd-more-ic {
+  visibility: hidden;
+}
+.rd-more-body {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.rd-more-body > * {
+  margin-top: 0;
+}
+/* The help row: emergency calls, then the day's tools as even tiles. */
+.rd-help {
+  display: grid;
+}
+.rd-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.rd-tools .rd-staybtn {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 66px;
+  margin: 0;
+  padding: 8px 6px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+.rd-tools .rd-staybtn .icon {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .rd-tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

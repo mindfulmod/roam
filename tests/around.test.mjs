@@ -59,6 +59,9 @@ test('Today: walk or ride minutes between stops, from the stay, and the pay line
   assert.match(leg.href, /google\.com\/maps\/dir\/.*travelmode=(walking|transit)/);
   assert.match(leg.label, /(min walk|by train or bus) to .+: directions$/);
   assert.match(await page.textContent('.rd-today .mv-today'), /Suica.*Last ride about 12:30 am/);
+  // In the morning the pay line waits in More for today (it leads in the evening).
+  assert.equal(await page.locator('.rd-today .rd-now .mv-today').count(), 0);
+  await page.click('.rd-today .rd-more > summary');
   await page.click('.rd-today .mv-today');
   await page.waitForSelector('#qg-around');
   assert.match(page.url(), /#\/city\/tokyo\?tab=arrival$/);
