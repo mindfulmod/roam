@@ -50,7 +50,15 @@
 .cp-head strong {
   font-size: 17px;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+/* Three columns on a small phone: a touch smaller so words like "Mountains" fit whole. */
+@media (max-width: 400px) {
+  .cp-heads[style*='--n:3'] .cp-head strong {
+    font-size: 15px;
+  }
 }
 .cp-head > small {
   color: var(--muted);
@@ -94,6 +102,12 @@
   background: color-mix(in srgb, #000 45%, transparent);
   color: #fff;
   backdrop-filter: blur(6px);
+}
+.cp-drop::before {
+  /* 44px to tap, 32px to see */
+  content: '';
+  position: absolute;
+  inset: -6px;
 }
 .cp-drop .icon {
   width: 16px;
@@ -364,9 +378,15 @@
 .cp-picks .btn {
   justify-content: center;
   width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-height: 44px;
+  padding-inline: 6px;
+  gap: 4px;
+  text-align: center;
+  line-height: 1.15;
+}
+/* "Add to trip" goes to two lines rather than being cut off in a narrow column. */
+.cp-picks .btn .icon {
+  flex: none;
 }
 .cp-fine {
   color: var(--muted);
@@ -445,7 +465,8 @@ body:has(.cp-page) .cmpbar {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .cp-torn-row small {
   color: var(--muted);

@@ -97,6 +97,41 @@ test('compare: Torn between? on a city page opens side by side', async () => {
   await page.evaluate(() => document.querySelector('.cp-torn a').click());
   await page.waitForSelector('.cp-page .cp-row');
   assert.equal(await page.locator('.cp-head').count(), 2);
+  // Back goes to the city you came from, also after changing the month.
+  await page.evaluate(() =>
+    document.querySelector('[data-action="cp-month"][data-id="3"]').click(),
+  );
+  await page.waitForFunction(() =>
+    /March/.test(document.querySelector('.cp-row[data-row="wx"] h3').textContent),
+  );
+  assert.equal(await page.getAttribute('.cp-page .backline a', 'href'), '#/city/kyoto');
+  assert.match(await page.textContent('.cp-page .backline a'), /Kyoto/);
+  await page.goBack();
+  await page.waitForSelector('.cp-torn a');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('compare: long names fit three narrow columns whole', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/compare/sequoia,gatlinburg,san-miguel-de-allende',
+    viewport: { width: 320, height: 568 },
+  });
+  await page.waitForSelector('.cp-page .cp-row');
+  const heads = await page.$$eval('.cp-head strong', (s) =>
+    s.map((x) => ({ t: x.textContent, over: x.scrollWidth > x.clientWidth + 1 })),
+  );
+  assert.deepEqual(
+    heads.map((h) => h.t),
+    ['Sequoia and Kings Canyon', 'Great Smoky Mountains', 'San Miguel de Allende'],
+  );
+  assert.ok(heads.every((h) => !h.over));
+  // Add to trip shows its whole label (wraps, not cut off), and the back link says Explore.
+  const cut = await page.$$eval('.cp-picks .btn', (b) =>
+    b.some((x) => x.scrollWidth > x.clientWidth + 1),
+  );
+  assert.equal(cut, false);
+  assert.equal(await page.getAttribute('.cp-page .backline a', 'href'), '#/');
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

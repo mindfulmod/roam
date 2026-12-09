@@ -21,6 +21,24 @@ const CP_SEASON = { L: 1, S: 2, H: 3, P: 4 };
 const cpCrowd = (c, m) => CP_SEASON[COSTS.seasons?.[c.id]?.[m]] || null;
 
 // The month the page talks about: the one picked on Choose, else this month.
+// A column is narrow on a phone: the name without its region or park note
+// ("Sequoia and Kings Canyon (Three Rivers)" -> "Sequoia and Kings Canyon").
+const cpName = (c) => shortName(c).replace(/\s*\([^)]*\)$/, '') || c.name;
+
+// Back goes where you came from: the city page (from Torn between?), Choose, else Explore.
+let cpFrom = '';
+function cpBackLink() {
+  if (prevRoutePath != null && !prevRoutePath.startsWith('compare')) cpFrom = prevRoutePath;
+  const [p, id] = cpFrom.split('/');
+  const [href, label] =
+    p === 'city' && C[id]
+      ? [`#/city/${id}`, shortName(C[id])]
+      : p === 'choose'
+        ? ['#/' + cpFrom, 'Choose']
+        : ['#/', 'Explore'];
+  return `<a href="${href}">${icon('left')} ${esc(label)}</a>`;
+}
+
 const cpMonth = () => (B().month ? B().month - 1 : new Date().getMonth());
 
 function cpFacts(c, o, m) {
@@ -142,13 +160,13 @@ function renderCompare(arg = '') {
   const heads = `<div class="cp-heads" style="--n:${n}">${cs
     .map(
       (c, i) =>
-        `<div class="cp-head"><a class="cp-photo" href="#/city/${c.id}" aria-label="Open ${esc(c.name)}">${photoTag(c.id, '', false, true)}</a>${c.skyline && typeof skylineSvg === 'function' ? `<div class="skyline-strip cp-sky" aria-hidden="true">${skylineSvg(c.id, c.skyline, '')}</div>` : ''}<strong>${esc(c.name)}</strong><small>${esc(c.country)}</small>${wins[i].length ? `<span class="cp-wins">${wins[i].map(([, ico, w]) => `<em>${icon(ico)}${w}</em>`).join('')}</span>` : ''}<button class="cp-drop iconbtn" data-action="cp-drop" data-id="${c.id}" aria-label="Take ${esc(c.name)} out">${icon('close')}</button></div>`,
+        `<div class="cp-head"><a class="cp-photo" href="#/city/${c.id}" aria-label="Open ${esc(c.name)}">${photoTag(c.id, '', false, true)}</a>${c.skyline && typeof skylineSvg === 'function' ? `<div class="skyline-strip cp-sky" aria-hidden="true">${skylineSvg(c.id, c.skyline, '')}</div>` : ''}<strong title="${esc(c.name)}">${esc(cpName(c))}</strong><small>${esc(c.country)}</small>${wins[i].length ? `<span class="cp-wins">${wins[i].map(([, ico, w]) => `<em>${icon(ico)}${w}</em>`).join('')}</span>` : ''}<button class="cp-drop iconbtn" data-action="cp-drop" data-id="${c.id}" aria-label="Take ${esc(c.name)} out">${icon('close')}</button></div>`,
     )
     .join(
       '',
     )}${n < CP_MAX ? `<a class="cp-add" href="#/choose">${icon('plus')}<span>Add a city</span></a>` : ''}</div>`;
   // Names stay in view as the rows scroll by.
-  const names = `<div class="cp-names" style="--n:${n}" aria-hidden="true">${cs.map((c) => `<span>${photoTag(c.id, '', true, true)}<b>${esc(c.name)}</b></span>`).join('')}</div>`;
+  const names = `<div class="cp-names" style="--n:${n}" aria-hidden="true">${cs.map((c) => `<span>${photoTag(c.id, '', true, true)}<b>${esc(cpName(c))}</b></span>`).join('')}</div>`;
 
   const rows = [
     cpRow(
@@ -247,7 +265,7 @@ function renderCompare(arg = '') {
   const now = new Date().getMonth(),
     months = MONTHS.map((_, i) => (now + i) % 12);
   $('#app').innerHTML =
-    `<div class="wrap cp-page"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><h1 class="cp-title">Side by side</h1>${heads}${names}<div class="cp-when chips rowchips" aria-label="Month">${months.map((i) => `<button class="chip ${i === m ? 'active' : ''}" data-action="cp-month" data-id="${i + 1}" aria-pressed="${i === m}">${MONTHS[i]}</button>`).join('')}</div><div class="cp-rows" style="--n:${n}">${rows}</div><div class="cp-picks" style="--n:${n}">${cs.map((c) => `<div>${cityAdd(c.id, false, true)}<a class="btn ghost small" href="#/city/${c.id}">Open</a></div>`).join('')}</div><p class="cp-fine">Our own rough guides: usual weather 2015–2024 (NASA POWER), day costs for food, getting around and sights, crowds by season.</p>${footer()}</div>`;
+    `<div class="wrap cp-page"><div class="backline">${cpBackLink()}</div><h1 class="cp-title">Side by side</h1>${heads}${names}<div class="cp-when chips rowchips" aria-label="Month">${months.map((i) => `<button class="chip ${i === m ? 'active' : ''}" data-action="cp-month" data-id="${i + 1}" aria-pressed="${i === m}">${MONTHS[i]}</button>`).join('')}</div><div class="cp-rows" style="--n:${n}">${rows}</div><div class="cp-picks" style="--n:${n}">${cs.map((c) => `<div>${cityAdd(c.id, false, true)}<a class="btn ghost small" href="#/city/${c.id}">Open</a></div>`).join('')}</div><p class="cp-fine">Our own rough guides: usual weather 2015–2024 (NASA POWER), day costs for food, getting around and sights, crowds by season.</p>${footer()}</div>`;
   const when = $('.cp-when .active');
   if (when) when.parentElement.scrollLeft = when.offsetLeft - 16;
   cpWatchNames();
@@ -291,7 +309,7 @@ function cpSuggest(c) {
       .slice(0, 3)
       .map((o) => o.x);
   if (near.length < 2) return '';
-  return `<section class="cp-torn" aria-labelledby="cp-torn-h"><h2 id="cp-torn-h">${icon('shuffle')}Torn between?</h2><div class="cp-torn-row">${near.map((x) => `<a href="#/compare/${c.id},${x.id}" aria-label="${esc(c.name)} or ${esc(x.name)}, side by side">${photoTag(x.id, '', true, true)}<span><small>or</small> ${esc(x.name)}</span></a>`).join('')}</div></section>`;
+  return `<section class="cp-torn" aria-labelledby="cp-torn-h"><h2 id="cp-torn-h">${icon('shuffle')}Torn between?</h2><div class="cp-torn-row">${near.map((x) => `<a href="#/compare/${c.id},${x.id}" aria-label="${esc(c.name)} or ${esc(x.name)}, side by side">${photoTag(x.id, '', true, true)}<span><small>or</small> ${esc(cpName(x))}</span></a>`).join('')}</div></section>`;
 }
 
 // The small names strip shows once the big pictures scroll away.
