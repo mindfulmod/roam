@@ -1887,7 +1887,9 @@ test('A place with no photo, or whose photo fails to load, shows a drawing, neve
   const page = await openApp(browser, origin, { hash: '#/city/jeddah' });
   await page.waitForSelector('.t5card');
   const r = await page.evaluate(async () => {
+    // Every place has a photo now, so take one away to see the drawing.
     const x = P['jeddah-hayy-jameel'];
+    delete PHOTO[x.id];
     const kinds = new Set(
       Object.values(P)
         .filter((p) => p.cityId)
@@ -1909,7 +1911,7 @@ test('A place with no photo, or whose photo fails to load, shows a drawing, neve
       swapped: !!box.querySelector('.nophoto svg') && !box.querySelector('img'),
     };
   });
-  assert.ok(r.none, 'Hayy Jameel has a photo now: pick another place without one');
+  assert.ok(r.none);
   assert.ok(r.drawn);
   assert.ok(!r.words);
   assert.ok(r.kinds >= 8, 'places draw as only a few kinds of scene');
