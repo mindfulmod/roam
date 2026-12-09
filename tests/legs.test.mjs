@@ -80,7 +80,10 @@ test('Today: the Fushimi day leads with the climb; going easy turns long walks i
   const walks = () =>
     page.$$eval('.rd-today .mv-leg.mv-walk b', (l) => l.map((x) => Number(x.textContent)));
   const before = await walks();
-  assert.ok(before.some((m) => m > 10), `walks before: ${before}`);
+  assert.ok(
+    before.some((m) => m > 10),
+    `walks before: ${before}`,
+  );
   await page.click('.rd-today .ez-easy');
   await page.waitForSelector('.rd-today .ez-easy[aria-pressed="true"]');
   const after = await walks();
