@@ -123,7 +123,7 @@ function tlpModified(f) {
   return { date: tlToday(d), t: tlNow(d), guess: true };
 }
 const tlpImg = (id, cls = '') =>
-  `<img class="tl-photo ${cls}" data-tlp="${esc(id)}" alt="${BK_UUID.test(id) ? 'Photo from the trip' : 'Your photo'}" decoding="async">`;
+  `<img class="tl-photo ${cls}${snNew.has(id) ? ' sn-new' : ''}" data-tlp="${esc(id)}" alt="${BK_UUID.test(id) ? 'Photo from the trip' : 'Your photo'}" decoding="async">`;
 // Fills in every photo on screen once its file is read from the phone's storage. A photo on a
 // shared trip that is not on this phone yet is fetched with your own sign-in.
 function tlpFill(root = document) {

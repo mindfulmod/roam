@@ -201,6 +201,7 @@ const EURO = {
   startDate: '2027-07-10',
 };
 const plain = (hash, extra) => ({ hash, ...extra });
+const SNAP = `localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops: [{ uid: 'a1', date: '2027-07-12', in: '09:00', out: '10:30', place: 'tokyo-sensoji' }] }))`;
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
   return {
@@ -762,6 +763,20 @@ const scenes = {
     },
   }),
   ennodate: plain('#/trip', { ...EN_READY, state: { ...EN_ASIA, startDate: '' } }),
+  // Trip photos in one or two taps (src/snap.js), on 12 July in Tokyo.
+  snapfirst: plain('#/trip', { state: TRIP, clock: '2027-07-12T15:00:00' }),
+  snaprow: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T15:00:00',
+    js: SNAP,
+    files: ['.sn-row input.sn-pick', ['kyoto-0930.jpg', 'kyoto-0942.jpg']],
+  }),
+  snapwhere: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T15:00:00',
+    files: ['.sn-row input.sn-pick', ['kyoto-1410.jpg']],
+  }),
+  snaplog: plain('#/log', { state: TRIP, clock: '2027-07-12T15:00:00', js: SNAP }),
   stay: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
@@ -800,6 +815,13 @@ for (const sz of sizeArg)
       for (const sel of [].concat(opts.click || [])) {
         await page.evaluate((s) => document.querySelector(s)?.click(), sel);
         await page.waitForTimeout(800);
+      }
+      if (opts.files) {
+        await page.setInputFiles(
+          opts.files[0],
+          opts.files[1].map((n) => `tests/fixtures/${n}`),
+        );
+        await page.waitForTimeout(1500);
       }
       if (opts.type) {
         await page.fill(opts.type[0], opts.type[1]);

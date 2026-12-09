@@ -604,7 +604,10 @@ function renderTrip() {
       )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : plTripCardHtml() + psCardHtml() + tfCardHtml() + rdCardHtml() + mnTodayHtml() + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
-  if (tripTab === 'plan') tripMapSoon();
+  if (tripTab === 'plan') {
+    tripMapSoon();
+    snFill();
+  }
 }
 // The route map sits below Ready to go / Today on phones, and building it costs a layout pass and
 // the world outline, so it is built once it nears the screen (at once where it is already there).

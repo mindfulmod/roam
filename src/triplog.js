@@ -221,6 +221,7 @@ function renderTripLog(day, params = null) {
   tlOffline();
   setTimeout(() => TL?.map === map && (map.invalidateSize(), tlMap()), 120);
   tgWake(shared);
+  if (!shared) snResume();
 }
 // Getting ready for no signal: the trip's cities and photos are kept while there is signal
 // (src/offline.js). Skipped when the phone asks to save data.
@@ -287,6 +288,7 @@ function tlShow() {
   if (TL.shared) tgHead();
   else tlHead();
   tlpFill($('#tl-panel'));
+  snFill($('#tl-panel'));
   tlMap();
 }
 
@@ -301,16 +303,17 @@ function tlNowHtml() {
       since = `Since ${open.in}${open.area ? ' · ' + esc(open.area) : ''}`;
     return (
       clock +
-      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Note or change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
+      `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open, true)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Note or change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
     );
   }
   const g = tlSuggest(),
+    snap = TL.shared ? '' : `<div class="sn-logrow">${snLogButton()}</div>`,
     locBtn = `<button class="btn text" data-action="tl-locate">${icon('locate')} ${tlFresh() ? 'Check my location again' : 'Use my location'}</button>`;
   let card;
   if (g)
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div></section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
   else
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div></section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div>${snap}</section>`;
   return (
     clock +
     card +
@@ -631,8 +634,10 @@ const tlStrip = (s) =>
   s.photos.length
     ? `<div class="tl-strip">${s.photos.map((x) => tlpImg(x.id)).join('')}</div>`
     : '';
-const tlAddPhoto = (s) =>
-  `<label class="st-act tl-addphoto ${s.photos.length >= TLP_MAX ? 'full' : ''}">${icon('camera')}<span>${s.photos.length ? `${s.photos.length} of ${TLP_MAX} photos` : 'Add a photo'}</span><input type="file" accept="image/*" multiple data-uid="${s.uid}" ${s.photos.length >= TLP_MAX ? 'disabled' : ''}></label>`;
+const tlAddPhoto = (s, swap = false) =>
+  swap && s.photos.length >= TLP_MAX
+    ? `<button class="st-act tl-addphoto" data-action="tl-fix" data-id="${s.uid}">${icon('camera')}<span>${TLP_MAX} of ${TLP_MAX} · swap one</span></button>`
+    : `<label class="st-act tl-addphoto ${s.photos.length >= TLP_MAX ? 'full' : ''}">${icon('camera')}<span>${s.photos.length ? `${s.photos.length} of ${TLP_MAX} photos` : 'Add a photo'}</span><input type="file" accept="image/*" multiple data-uid="${s.uid}" ${s.photos.length >= TLP_MAX ? 'disabled' : ''}></label>`;
 async function tlPhotos(input) {
   const s = TL?.log.stops.find((x) => x.uid === input.dataset.uid),
     files = [...(input.files || [])];
@@ -645,11 +650,16 @@ async function tlPhotos(input) {
   const fresh = TL.log.stops.find((x) => x.uid === s.uid);
   if (!kept.length || !fresh)
     return toast('That photo could not be added. Try another, or free some space.');
-  const extra = files.length - room;
+  const extra = files.length - room,
+    first = !TL.shared && !tlDay(tlToday()).some((x) => x.photos.length);
+  kept.forEach((x) => snNew.add(x.id));
+  navigator.vibrate?.(12);
   closeModal('user');
   tlChange(
     () => fresh.photos.push(...kept.map((x) => ({ id: x.id, t: x.t, caption: '' }))),
-    `${kept.length} ${kept.length === 1 ? 'photo' : 'photos'} added to ${fresh.name}.` +
+    (first && fresh.date === tlToday()
+      ? `Today’s first photo, at ${fresh.name}.`
+      : `${kept.length} ${kept.length === 1 ? 'photo' : 'photos'} added to ${fresh.name}.`) +
       (extra > 0
         ? ` A stop holds ${TLP_MAX}, so ${extra} ${extra === 1 ? 'was' : 'were'} left out.`
         : ''),

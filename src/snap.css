@@ -1,0 +1,203 @@
+/* Today's photos (src/snap.js): a camera tile, then the day's photos as little snapshots with a
+   paper edge, tilted a touch either way, as if tucked into the day. A new one lands with a pop. */
+.sn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px -4px 2px;
+  padding: 6px 4px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sn-row::-webkit-scrollbar {
+  display: none;
+}
+.sn-add {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border: 1.5px dashed var(--teal-fill);
+  border-radius: 14px;
+  background: var(--k-fff-s, #fff);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.sn-add .icon {
+  width: 22px;
+  height: 22px;
+}
+/* No photo yet today: a wide, warm invitation. */
+.sn-add.sn-first {
+  flex-direction: row;
+  gap: 10px;
+  width: auto;
+  height: 56px;
+  padding: 0 20px 0 16px;
+  font-size: 15px;
+}
+.sn-add input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.sn-add:focus-within {
+  outline: 2px solid var(--teal-fill);
+  outline-offset: 2px;
+}
+.sn-shot {
+  flex: none;
+  display: block;
+  width: 60px;
+  height: 60px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--k-fff-s, #fff);
+  box-shadow: 0 2px 6px #22201d2e;
+  transform: rotate(-2.5deg);
+}
+.sn-shot:nth-of-type(even) {
+  transform: rotate(2deg);
+}
+.sn-shot .tl-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+}
+.sn-wait {
+  background: linear-gradient(100deg, var(--line) 30%, var(--paper) 50%, var(--line) 70%) 0 0 / 300%
+    100%;
+}
+/* The log's "I'm here" card: the camera under the other ways. */
+.sn-logrow {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.sn-add.sn-logadd {
+  flex-direction: row;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  gap: 8px;
+}
+/* "Where was this?": the photo up top, today's places as pictures, one tap each. */
+.sn-where {
+  padding: 18px 18px 20px;
+}
+.sn-where h2 {
+  margin: 12px 0 14px;
+  text-align: center;
+}
+.sn-peek {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.sn-peek .tl-photo {
+  width: 104px;
+  height: 104px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--k-fff-s, #fff);
+  box-shadow: 0 3px 10px #22201d30;
+  transform: rotate(-2deg);
+}
+.sn-peek .tl-photo:nth-child(even) {
+  transform: rotate(2.5deg);
+}
+.sn-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sn-opt {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.sn-opt .photo,
+.sn-opt .nophoto {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+.sn-opt span {
+  padding: 8px 10px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.sn-opt.sn-else {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 92px;
+  border-style: dashed;
+  color: var(--teal);
+  text-align: center;
+}
+.sn-opt.sn-else .icon {
+  width: 24px;
+  height: 24px;
+}
+.sn-opts:has(.sn-opt:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sn-wait {
+    animation: sn-shine 1.2s linear infinite;
+  }
+  .tl-photo.sn-new {
+    animation: sn-pop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .sn-shot:has(.sn-new) {
+    animation: sn-land 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  .sn-shot:has(.sn-new) .tl-photo.sn-new {
+    animation: none;
+  }
+}
+@keyframes sn-shine {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes sn-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-10deg);
+  }
+}
+@keyframes sn-land {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.5) rotate(-14deg);
+  }
+}
+@media (min-width: 761px) {
+  .sn-opts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
