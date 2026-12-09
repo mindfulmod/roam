@@ -103,6 +103,75 @@ test('ideas: a city page links its three feels and shows cities like it', async 
   await page.context().close();
 });
 
+test('ideas: a feel with its own season per city (whales) leads with cities in season that month', async () => {
+  const page = await openApp(browser, origin, { hash: '#/feel/whales?m=2' });
+  await page.waitForSelector('.feelpage .feelcard');
+  const good = await page.$$eval('.fp-grid:not(.fp-grid-later) .fc-city', (a) =>
+    a.map((x) => x.getAttribute('href').slice(7)),
+  );
+  const later = await page.$$eval('.fp-grid-later .fc-city', (a) =>
+    a.map((x) => x.getAttribute('href').slice(7)),
+  );
+  assert.ok(good.includes('maui') && good.includes('los-cabos'), good.join());
+  assert.ok(later.includes('hermanus') && later.includes('reykjavik'), later.join());
+  // The season is the point, so every seasonal card says it, runs joined across the new year.
+  const maui = page.locator('.feelcard', { has: page.locator('a[href="#/city/maui"].fc-city') });
+  assert.match(await maui.locator('.bestmark').innerText(), /Dec–Apr/);
+  // A season in two parts reads as two runs, not one long one.
+  const runs = await page.evaluate(() => [seasonShort([2, 12]), seasonShort([11, 12, 1])]);
+  assert.deepEqual(runs, ['Feb · Dec', 'Nov–Jan']);
+  // In August it turns around.
+  await page.locator('[data-action="feel-month"][data-id="8"]').click();
+  await page.waitForFunction(() => location.hash === '#/feel/whales?m=8');
+  const goodAug = await page.$$eval('.fp-grid:not(.fp-grid-later) .fc-city', (a) =>
+    a.map((x) => x.getAttribute('href').slice(7)),
+  );
+  assert.ok(goodAug.includes('hermanus') && !goodAug.includes('maui'), goodAug.join());
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('ideas: Surprise me picks a city for the feel, and Another picks a different one', async () => {
+  const page = await openApp(browser, origin, { hash: '#/feel/snow?m=1' });
+  await page.waitForSelector('.fp-surprise');
+  await page.locator('.fp-surprise').click();
+  await page.waitForSelector('.modal .feelsurprise');
+  const first = await page.locator('.modal h2').innerText();
+  const city = await page.evaluate((n) => CITIES.find((c) => c.name === n), first);
+  assert.ok(city.feel.includes('snow'), first);
+  assert.equal(await page.locator('.modal .fs-tag').innerText(), 'Snow');
+  assert.equal(await page.locator('.modal .sp-row figure').count(), 2);
+  await page.locator('.modal [data-action="feel-surprise"]').click();
+  await page.waitForFunction((n) => document.querySelector('.modal h2')?.innerText !== n, first);
+  // A feel's own picture (sapporo~snow) shows on the path and is credited on the city's Sources.
+  await page.keyboard.press('Escape');
+  await go(page, '#/feel/snow?m=1');
+  await page.waitForSelector('.feelpage .feelcard');
+  assert.equal(await page.evaluate(() => feelPic(C.sapporo, 'snow')), 'sapporo~snow');
+  await go(page, '#/city/sapporo?tab=sources');
+  await page.waitForSelector('#photo-credits-list', { state: 'attached' });
+  assert.match(
+    await page.locator('#photo-credits-list').textContent(),
+    /Snow.*Sapporo Snow Festival/,
+  );
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('ideas: Help me choose offers feel paths that fit the picks', async () => {
+  const page = await openApp(browser, origin, { hash: '#/choose' });
+  await page.waitForSelector('.choosefeels .feeltile');
+  const n = await page.locator('.choosefeels .feeltile').count();
+  assert.ok(n >= 3 && n <= 6, `${n} feel tiles`);
+  const tags = await page.$$eval('.choosefeels .feeltile', (a) =>
+    a.map((x) => x.getAttribute('href').match(/feel\/([\w-]+)/)[1]),
+  );
+  // Each is a feel of one of the top picks' neighbours, never a dead path.
+  assert.ok(await page.evaluate((ts) => ts.every((t) => DATA.feel[t]), tags));
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('ideas: each feel picture shows the thing, never a food stop, shop or checked-wrong photo', async () => {
   const { readFile, readdir } = await import('node:fs/promises');
   const { feelPics, FOOD_FEELS, SHOP_FEELS } = await import('../scripts/feel-pics.mjs');

@@ -19,18 +19,34 @@ function feelCities(tag) {
   return feelIndex[tag] || [];
 }
 const feelLabel = (tag) => DATA.feel?.[tag]?.label || tag;
-// The city's own place picture for a tag, or its cover when no place fits.
+// The feel's own picture ("sapporo~snow", a winter shot), else the city's own place picture for
+// the tag, else its cover.
 function feelPic(c, tag) {
   const k = c.fp?.[(c.feel || []).indexOf(tag)];
+  if (typeof k === 'string') return k;
   return k >= 0 && c.items[k] ? c.items[k].id : c.id;
 }
 // The photo itself is of the thing (its caption names it), not just a place that has it.
 const feelSure = (c, tag) => (c.fs >> (c.feel || []).indexOf(tag)) & 1;
-// Good that month: the tag's own season where it has one (northern lights, snow), else the city's
-// best months.
+// When a feel happens: this city's own season for it (whales off Maui Dec–Apr, off Hermanus
+// Jun–Nov), else the tag's season (northern lights, snow), else none.
+const feelSeason = (c, tag) => c.sn?.[tag] || DATA.feel?.[tag]?.months;
+// Good that month: in the feel's season where it has one, else in the city's best months.
 function feelGood(c, tag, m) {
-  const s = DATA.feel?.[tag]?.months;
+  const s = feelSeason(c, tag);
   return s ? s.includes(m) : bestIn(c, m);
+}
+// A season as short months, runs joined: [12,1,2,3,4] "Dec–Apr", [2,12] "Feb · Dec", all "".
+function seasonShort(s) {
+  if (!s?.length || s.length >= 12) return '';
+  const on = new Set(s),
+    start = s.filter((m) => !on.has(m === 1 ? 12 : m - 1)),
+    runs = start.map((a) => {
+      let b = a;
+      while (on.has((b % 12) + 1) && (b % 12) + 1 !== a) b = (b % 12) + 1;
+      return a === b ? MONTHS[a - 1] : `${MONTHS[a - 1]}–${MONTHS[b - 1]}`;
+    });
+  return runs.join(' · ');
 }
 // The month ideas are for: the one you picked, else next month (people plan ahead).
 function ideaMonth() {
@@ -47,7 +63,7 @@ function feelPath(tag, m) {
   );
 }
 // The tags worth a path this month: at least four cities, most of them at their best then. Feels
-// with a season of their own (northern lights, snow) lead while it is on: that month is the
+// with a season of their own (northern lights, snow, whales) lead while it is on: that month is the
 // reason to go. Each tile shows a different city, its surest picture first, so the row never
 // repeats a picture.
 function feelTiles(m, n = 12) {
@@ -57,7 +73,13 @@ function feelTiles(m, n = 12) {
     .map((tag) => {
       const list = feelCities(tag),
         good = list.filter((c) => feelGood(c, tag, m)).length;
-      const own = DATA.feel[tag].months?.includes(m) ? 2 : 1;
+      // In season somewhere: the tag's own season, or a city's (whales off Maui in February).
+      const own = list.some((c) => {
+        const s = feelSeason(c, tag);
+        return s && s.length < 12 && s.includes(m);
+      })
+        ? 2
+        : 1;
       return { tag, n: list.length, good, score: (own * good) / Math.sqrt(list.length || 1) };
     })
     .filter((x) => x.n >= 4 && x.good >= 2)
@@ -90,10 +112,11 @@ function feelCard(c, tag, m) {
   const pic = feelPic(c, tag),
     good = feelGood(c, tag, m),
     // Cities good that month sit under a heading that says so; the rest show when to go, short.
-    s = DATA.feel?.[tag]?.months,
-    best = good ? '' : s ? `Best ${MONTHS[s[0] - 1]} to ${MONTHS[s.at(-1) - 1]}` : bestLabel(c, 0),
+    // A feel with its own season (whales, festivals) always shows it: the window is the point.
+    s = seasonShort(feelSeason(c, tag)),
+    best = s ? `Best ${s}` : good ? '' : bestLabel(c, 0),
     when = best.replace(/^Best (in )?/, '').replace(' to ', '–');
-  return `<article class="feelcard${good ? ' good' : ''}"><a class="fc-photo" href="#/city/${c.id}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(pic, '', true)}${when ? `<span class="city-rankpill bestmark" title="${best}">${icon('sun')} ${when}</span>` : ''}</a>${cityAdd(c.id, true)}<div class="fc-body"><a class="fc-city" href="#/city/${c.id}">${esc(c.name)}</a><span class="fc-country">${esc(c.country)}</span>${pic !== c.id ? `<button class="fc-place" data-action="place" data-id="${pic}">${icon('pin')}${esc(P[pic]?.name || '')}</button>` : ''}</div></article>`;
+  return `<article class="feelcard${good ? ' good' : ''}"><a class="fc-photo" href="#/city/${c.id}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(pic, '', true)}${when ? `<span class="city-rankpill bestmark" title="${best}">${icon('sun')} ${when}</span>` : ''}</a>${cityAdd(c.id, true)}<div class="fc-body"><a class="fc-city" href="#/city/${c.id}">${esc(c.name)}</a><span class="fc-country">${esc(c.country)}</span>${P[pic] && pic !== c.id ? `<button class="fc-place" data-action="place" data-id="${pic}">${icon('pin')}${esc(P[pic]?.name || '')}</button>` : ''}</div></article>`;
 }
 // Tags that often go with this one, for "Close to this".
 function feelNear(tag, n = 6) {
@@ -133,7 +156,7 @@ function renderFeel(tag, params, keep = false) {
     return feelTile({ tag: t, pic: feelPic(c, t) }, m);
   });
   $('#app').innerHTML =
-    `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ''}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
+    `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><button class="btn light small fp-surprise" data-action="feel-surprise">${icon('shuffle')} Surprise me</button><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ''}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
     (good.length
       ? `<div class="fp-grid">${feelCardsHtml(good, tag, m)}</div>${later.length ? `<h2 class="fp-later">Better another time</h2><div class="fp-grid fp-grid-later">${feelCardsHtml(later, tag, m)}</div>` : ''}`
       : `<div class="fp-grid">${feelCardsHtml(list, tag, m)}</div>`) +
@@ -184,7 +207,73 @@ function moreLikeThis(c) {
     .join('')}</div></section>`;
 }
 
+// "Surprise me" on a path: one city for this feel, picked from those good in the month, shown as
+// the feel's picture with the city's other two feels beside it. Never the same city twice running.
+const feelSeen = {};
+function feelSurprise(tag, m) {
+  const list = feelPath(tag, m),
+    good = list.filter((c) => feelGood(c, tag, m)),
+    seen = (feelSeen[tag] ??= []);
+  let pool = (good.length >= 3 ? good : list).filter((c) => !seen.includes(c.id));
+  if (!pool.length) {
+    seen.length = 0;
+    pool = good.length >= 3 ? good : list;
+  }
+  const c = pool[Math.floor(Math.random() * pool.length)],
+    pic = feelPic(c, tag),
+    s = seasonShort(feelSeason(c, tag)),
+    when = feelGood(c, tag, m)
+      ? `At its best in ${MONTHS_LONG[m - 1]}`
+      : s
+        ? `Best ${s}`
+        : bestLabel(c, 0);
+  seen.push(c.id);
+  const others = c.feel.filter((t) => t !== tag);
+  showModal(
+    `<div class="surprise feelsurprise"><div class="sp-main">${photoTag(pic, '', false)}<span class="fs-tag">${esc(feelLabel(tag))}</span></div><div class="sp-row">${others.map((t) => `<a href="#/feel/${t}?m=${m}"><figure>${photoTag(feelPic(c, t))}<figcaption>${esc(feelLabel(t))}</figcaption></figure></a>`).join('')}</div><div class="modalcontent"><span class="eyebrow">How about</span><h2>${esc(c.name)}</h2><p class="fs-where">${esc(c.country)}${P[pic] && pic !== c.id ? ` · ${esc(P[pic].name)}` : ''}</p>${when ? `<p class="fs-when">${icon('sun')} ${esc(when.replace(/^Best (in )?/, 'Best '))}</p>` : ''}</div></div><div class="sheet-actions"><button class="btn ghost" data-action="feel-surprise" data-tag="${tag}" data-m="${m}">${icon('shuffle')} Another</button><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a></div>`,
+    `${feelLabel(tag)}: ${c.name}`,
+  );
+}
+
+// Help me choose: below the picks, the feels the best matches share, as picture paths for the month
+// asked about. Each tile shows a different matching city.
+function chooseFeels(list, m) {
+  const weight = {},
+    top = list.slice(0, 12);
+  top.forEach((x, i) =>
+    (x.c.feel || []).forEach(
+      (t, j) => (weight[t] = (weight[t] || 0) + (12 - i) * (3 - j) * (feelCities(t).length >= 4)),
+    ),
+  );
+  const used = new Set(),
+    tiles = Object.entries(weight)
+      .filter(([, w]) => w > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([tag]) => {
+        const c =
+          top.map((x) => x.c).find((c) => c.feel?.includes(tag) && !used.has(c.id)) ||
+          feelPath(tag, m).find((c) => !used.has(c.id)) ||
+          feelCities(tag)[0];
+        used.add(c.id);
+        return feelTile({ tag, pic: feelPic(c, tag) }, m);
+      });
+  if (tiles.length < 3) return '';
+  return `<section class="feelrow choosefeels" aria-labelledby="chf-h"><div class="rowhead"><h2 id="chf-h">Or follow a feel</h2></div><div class="hrow feeltiles">${tiles.join('')}</div></section>`;
+}
+
 document.addEventListener('click', (e) => {
+  const sp = e.target.closest('[data-action="feel-surprise"]');
+  if (sp) {
+    const [, t] = location.hash.split('?')[0].match(/^#\/feel\/([\w-]+)/) || [],
+      tag = sp.dataset.tag || t;
+    if (!DATA.feel?.[tag]) return;
+    const m =
+      Number(sp.dataset.m) ||
+      Number(new URLSearchParams(location.hash.split('?')[1] || '').get('m')) ||
+      ideaMonth();
+    return feelSurprise(tag, m);
+  }
   const b = e.target.closest('[data-action="feel-month"], [data-action="feel-more"]');
   if (!b) return;
   const [, tag] = location.hash.split('?')[0].match(/^#\/feel\/([\w-]+)/) || [];

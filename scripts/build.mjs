@@ -88,6 +88,9 @@ const moodData = await readJson('data/moods.json');
 for (const c of cities) {
   const m = moodData.cities[c.id];
   if (m) ((c.mood = m.mood), (c.feel = m.feel));
+  // A feel's own season in this city (whales off Maui Dec-Apr, off Hermanus Jun-Nov): months per
+  // tag, beside the tag's own months and the city's best months (src/ideas.js feelSeason).
+  if (m?.season) c.sn = m.season;
 }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
@@ -106,6 +109,12 @@ for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json'))
 // feel paths draw before summaries arrive), as its index in c.items (-1: none). See
 // scripts/feel-pics.mjs; src/ideas.js feelPic reads it. c.fs marks the photos that surely show it.
 for (const c of cities) if (c.feel) Object.assign(c, feelPics(c, c.feel, photos, moodData));
+// A feel's own picture ("sapporo~snow", picked by eye with scripts/hand-photos.mjs) beats any place
+// photo, and surely shows the thing.
+for (const c of cities)
+  c.feel?.forEach((tag, i) => {
+    if (photos[`${c.id}~${tag}`]) ((c.fp[i] = `${c.id}~${tag}`), (c.fs |= 1 << i));
+  });
 // Commons thumbnails are stored as their hash folder and file name ("65/Torre.jpg"); the app
 // builds the full address at whatever width a spot needs (see commonsThumb in 01-core.js).
 // The long addresses with tracking tags were a fifth of the main data file.

@@ -869,6 +869,9 @@ test('city details load on demand: none on the home page, then the place sheet h
   await page.waitForTimeout(300);
   assert.equal(files.length, 0, 'home page fetched city files');
   await page.locator('.feelrow .feeltile').first().click();
+  await page.waitForSelector('.feelcard');
+  // A path whose pictures are places (snow paths show the feel's own winter photos instead).
+  await go(page, '#/feel/temples?m=4');
   await page.waitForSelector('.fc-place');
   assert.equal(files.length, 0, 'a feel path fetched city files');
   await page.locator('.fc-place').first().click();

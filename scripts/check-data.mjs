@@ -453,6 +453,13 @@ for (const id of meta.cityOrder) {
     if (!Array.isArray(m.feel) || m.feel.length !== 3 || new Set(m.feel).size !== 3)
       err(`moods ${id}: feel is three different tags`);
     for (const t of m.feel || []) if (!md.tags[t]) err(`moods ${id}: unknown tag ${t}`);
+    const okMonths = (v) =>
+      Array.isArray(v) && v.length && v.every((x) => Number.isInteger(x) && x >= 1 && x <= 12);
+    for (const [t, v] of Object.entries(m.season || {}))
+      if (!m.feel?.includes(t) || !okMonths(v))
+        err(`moods ${id}: season ${t} needs one of its feel tags and months 1-12`);
+    for (const k of Object.keys(m))
+      if (!['mood', 'feel', 'season'].includes(k)) err(`moods ${id}: unknown key ${k}`);
     const key = [...(m.feel || [])].sort().join(' ');
     seen.set(key, [...(seen.get(key) || []), id]);
   }

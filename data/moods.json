@@ -1,5 +1,5 @@
 {
-  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). months (on a few tags) = when that thing happens, for every city with it, which the feel paths use instead of the city's best months. feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags. notPic = places whose photo was checked by eye and does not show that tag, so scripts/feel-pics.mjs picks another (or the city cover).",
+  "about": "Each city's moods and feel, set by an editor (2026-12-09) so cities read apart. mood = how strongly the city answers each Choose mood, 0 to 3, in the order food, nature, history, beach, big city, quiet (3 = a reason to go, 0 = not really). months (on a few tags) = when that thing happens, for every city with it; season (on a few cities) = when one of its feels happens there (whales off Maui Dec-Apr, off Hermanus Jun-Nov), which wins over the tag months. The feel paths use these instead of the city's best months. feel = the city's three most distinctive things, strongest first, from tags (label + a pattern that finds the city's own place picture for the tag). check-data keeps tags known, at least one mood above 0, big city and quiet never both 2+, and no more than 3 cities sharing the same three feel tags. notPic = places whose photo was checked by eye and does not show that tag, so scripts/feel-pics.mjs picks another (or the city cover).",
   "moods": ["food", "nature", "history", "beach", "bigcity", "quiet"],
   "tags": {
     "adventure": {
@@ -348,7 +348,11 @@
     "athens": { "mood": [2, 0, 3, 0, 2, 0], "feel": ["ruins", "museums", "street-food"] },
     "auckland": { "mood": [0, 2, 0, 2, 2, 0], "feel": ["islands", "boats", "volcanoes"] },
     "austin": { "mood": [2, 0, 0, 0, 2, 0], "feel": ["live-music", "bbq", "nightlife"] },
-    "avignon": { "mood": [1, 0, 3, 0, 0, 1], "feel": ["palaces", "wine", "festivals"] },
+    "avignon": {
+      "mood": [1, 0, 3, 0, 0, 1],
+      "feel": ["palaces", "wine", "festivals"],
+      "season": { "festivals": [7] }
+    },
     "ayutthaya": { "mood": [0, 0, 3, 0, 0, 2], "feel": ["ruins", "temples", "rivers"] },
     "bacalar": { "mood": [0, 2, 0, 1, 0, 3], "feel": ["lakes", "boats", "cenotes"] },
     "baku": { "mood": [0, 0, 2, 0, 2, 0], "feel": ["old-town", "design", "skyline"] },
@@ -405,7 +409,11 @@
     "cartagena": { "mood": [0, 0, 3, 2, 0, 0], "feel": ["colonial", "old-town", "islands"] },
     "casablanca": { "mood": [0, 0, 1, 0, 2, 0], "feel": ["mosques", "coastline", "design"] },
     "catania": { "mood": [2, 2, 2, 0, 0, 0], "feel": ["volcanoes", "markets", "street-food"] },
-    "cebu": { "mood": [0, 2, 0, 2, 0, 0], "feel": ["diving", "waterfalls", "whales"] },
+    "cebu": {
+      "mood": [0, 2, 0, 2, 0, 0],
+      "feel": ["diving", "waterfalls", "whales"],
+      "season": { "whales": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    },
     "cesky-krumlov": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["castles", "rivers", "old-town"] },
     "chamonix": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["mountains", "glaciers", "adventure"] },
     "chania": { "mood": [2, 0, 2, 3, 0, 0], "feel": ["old-town", "beaches", "seafood"] },
@@ -420,7 +428,11 @@
     "christchurch": { "mood": [0, 2, 0, 0, 1, 0], "feel": ["gardens", "art", "mountains"] },
     "cinque-terre": { "mood": [0, 2, 0, 2, 0, 2], "feel": ["villages", "hiking", "coastline"] },
     "colmar": { "mood": [2, 0, 2, 0, 0, 2], "feel": ["canals", "wine", "old-town"] },
-    "cologne": { "mood": [0, 0, 2, 0, 1, 0], "feel": ["churches", "beer", "festivals"] },
+    "cologne": {
+      "mood": [0, 0, 2, 0, 1, 0],
+      "feel": ["churches", "beer", "festivals"],
+      "season": { "festivals": [2, 12] }
+    },
     "colombo": { "mood": [1, 0, 1, 0, 2, 0], "feel": ["colonial", "markets", "seafood"] },
     "colonia": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["colonial", "old-town", "rivers"] },
     "copenhagen": { "mood": [3, 0, 0, 0, 2, 0], "feel": ["fine-dining", "design", "canals"] },
@@ -451,7 +463,11 @@
     "dubrovnik": { "mood": [0, 0, 3, 2, 0, 0], "feel": ["old-town", "castles", "boats"] },
     "durban": { "mood": [2, 0, 0, 3, 0, 0], "feel": ["surf", "curry", "beaches"] },
     "easter-island": { "mood": [0, 2, 3, 0, 0, 3], "feel": ["ruins", "volcanoes", "stargazing"] },
-    "edinburgh": { "mood": [1, 0, 3, 0, 0, 0], "feel": ["castles", "old-town", "festivals"] },
+    "edinburgh": {
+      "mood": [1, 0, 3, 0, 0, 0],
+      "feel": ["castles", "old-town", "festivals"],
+      "season": { "festivals": [8] }
+    },
     "el-calafate": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["glaciers", "lakes", "wildlife"] },
     "el-chalten": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["hiking", "mountains", "glaciers"] },
     "el-nido": { "mood": [0, 3, 0, 3, 0, 0], "feel": ["islands", "boats", "diving"] },
@@ -496,7 +512,11 @@
     "guangzhou": { "mood": [3, 0, 0, 0, 3, 0], "feel": ["dim-sum", "markets", "skyline"] },
     "guatape": { "mood": [0, 2, 0, 0, 0, 2], "feel": ["lakes", "viewpoints", "villages"] },
     "guayaquil": { "mood": [1, 0, 0, 0, 1, 0], "feel": ["rivers", "seafood", "wildlife"] },
-    "guilin": { "mood": [0, 3, 0, 0, 0, 1], "feel": ["rivers", "rice-fields", "boats"] },
+    "guilin": {
+      "mood": [0, 3, 0, 0, 0, 1],
+      "feel": ["rivers", "rice-fields", "boats"],
+      "season": { "rice-fields": [5, 6, 7, 8, 9, 10] }
+    },
     "gyeongju": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["ruins", "temples", "museums"] },
     "haifa": { "mood": [0, 1, 2, 1, 0, 0], "feel": ["gardens", "viewpoints", "beaches"] },
     "hakone": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["hot-springs", "art", "viewpoints"] },
@@ -511,7 +531,11 @@
     "heidelberg": { "mood": [0, 0, 3, 0, 0, 1], "feel": ["castles", "rivers", "old-town"] },
     "helsinki": { "mood": [1, 0, 0, 0, 1, 0], "feel": ["design", "saunas", "coastline"] },
     "heraklion": { "mood": [1, 0, 3, 1, 0, 0], "feel": ["ruins", "museums", "wine"] },
-    "hermanus": { "mood": [0, 2, 0, 1, 0, 2], "feel": ["whales", "cliffs", "wine"] },
+    "hermanus": {
+      "mood": [0, 2, 0, 1, 0, 2],
+      "feel": ["whales", "cliffs", "wine"],
+      "season": { "whales": [6, 7, 8, 9, 10, 11] }
+    },
     "hilo": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["volcanoes", "waterfalls", "gardens"] },
     "hiroshima": { "mood": [2, 0, 3, 0, 0, 0], "feel": ["museums", "peace", "islands"] },
     "ho-chi-minh-city": {
@@ -555,7 +579,11 @@
       "feel": ["theme-parks", "street-food", "shopping"]
     },
     "joshua-tree": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["desert", "stargazing", "climbing"] },
-    "kaikoura": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["whales", "wildlife", "seafood"] },
+    "kaikoura": {
+      "mood": [0, 3, 0, 0, 0, 3],
+      "feel": ["whales", "wildlife", "seafood"],
+      "season": { "whales": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    },
     "kampala": { "mood": [1, 0, 0, 0, 1, 0], "feel": ["markets", "nightlife", "lakes"] },
     "kampot": { "mood": [0, 2, 0, 0, 0, 3], "feel": ["rivers", "spice", "villages"] },
     "kanazawa": { "mood": [2, 0, 3, 0, 0, 1], "feel": ["gardens", "crafts", "seafood"] },
@@ -617,7 +645,11 @@
     "lombok": { "mood": [0, 2, 0, 3, 0, 2], "feel": ["surf", "volcanoes", "waterfalls"] },
     "london": { "mood": [3, 0, 3, 0, 3, 0], "feel": ["museums", "theatre", "markets"] },
     "los-angeles": { "mood": [2, 0, 0, 2, 3, 0], "feel": ["beaches", "film", "street-food"] },
-    "los-cabos": { "mood": [0, 1, 0, 3, 0, 0], "feel": ["beaches", "whales", "boats"] },
+    "los-cabos": {
+      "mood": [0, 1, 0, 3, 0, 0],
+      "feel": ["beaches", "whales", "boats"],
+      "season": { "whales": [12, 1, 2, 3, 4] }
+    },
     "lourdes": { "mood": [0, 0, 2, 0, 0, 2], "feel": ["pilgrimage", "churches", "mountains"] },
     "luang-namtha": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["jungle", "hiking", "villages"] },
     "luang-prabang": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["temples", "markets", "waterfalls"] },
@@ -626,7 +658,11 @@
     "lunenburg": { "mood": [0, 0, 2, 1, 0, 3], "feel": ["boats", "seafood", "old-town"] },
     "luxor": { "mood": [0, 0, 3, 0, 0, 0], "feel": ["temples", "ruins", "boats"] },
     "lyon": { "mood": [3, 0, 2, 0, 1, 0], "feel": ["fine-dining", "markets", "old-town"] },
-    "maasai-mara": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["safari", "wildlife", "villages"] },
+    "maasai-mara": {
+      "mood": [0, 3, 0, 0, 0, 3],
+      "feel": ["safari", "wildlife", "villages"],
+      "season": { "safari": [7, 8, 9, 10] }
+    },
     "macau": { "mood": [2, 0, 1, 0, 2, 0], "feel": ["casinos", "street-food", "colonial"] },
     "madrid": { "mood": [3, 0, 2, 0, 3, 0], "feel": ["art", "tapas", "nightlife"] },
     "malacca": { "mood": [2, 0, 3, 0, 0, 0], "feel": ["colonial", "street-food", "rivers"] },
@@ -643,7 +679,11 @@
     "mashhad": { "mood": [0, 0, 3, 0, 0, 0], "feel": ["pilgrimage", "mosques", "crafts"] },
     "matera": { "mood": [0, 0, 3, 0, 0, 2], "feel": ["caves", "old-town", "viewpoints"] },
     "matsumoto": { "mood": [0, 2, 2, 0, 0, 2], "feel": ["castles", "mountains", "crafts"] },
-    "maui": { "mood": [0, 3, 0, 3, 0, 0], "feel": ["beaches", "volcanoes", "whales"] },
+    "maui": {
+      "mood": [0, 3, 0, 3, 0, 0],
+      "feel": ["beaches", "volcanoes", "whales"],
+      "season": { "whales": [12, 1, 2, 3, 4] }
+    },
     "mauritius": { "mood": [0, 2, 0, 3, 0, 0], "feel": ["beaches", "diving", "waterfalls"] },
     "mecca": { "mood": [0, 0, 3, 0, 0, 0], "feel": ["pilgrimage", "mosques", "skyline"] },
     "medellin": { "mood": [0, 1, 0, 0, 2, 0], "feel": ["street-art", "viewpoints", "nightlife"] },
@@ -661,10 +701,18 @@
     "mombasa": { "mood": [0, 0, 2, 2, 0, 0], "feel": ["beaches", "castles", "street-food"] },
     "mont-saint-michel": { "mood": [0, 0, 3, 0, 0, 2], "feel": ["churches", "villages", "tides"] },
     "montego-bay": { "mood": [0, 0, 0, 3, 0, 0], "feel": ["beaches", "resorts", "live-music"] },
-    "monterey": { "mood": [1, 2, 0, 1, 0, 0], "feel": ["whales", "coastline", "seafood"] },
+    "monterey": {
+      "mood": [1, 2, 0, 1, 0, 0],
+      "feel": ["whales", "coastline", "seafood"],
+      "season": { "whales": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    },
     "monteverde": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["jungle", "wildlife", "hiking"] },
     "montevideo": { "mood": [2, 0, 0, 1, 1, 0], "feel": ["bbq", "markets", "coastline"] },
-    "montreal": { "mood": [3, 0, 1, 0, 2, 0], "feel": ["cafes", "festivals", "markets"] },
+    "montreal": {
+      "mood": [3, 0, 1, 0, 2, 0],
+      "feel": ["cafes", "festivals", "markets"],
+      "season": { "festivals": [6, 7] }
+    },
     "monument-valley": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["desert", "canyons", "indigenous"] },
     "moshi": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["mountains", "hiking", "coffee"] },
     "mostar": { "mood": [0, 0, 3, 0, 0, 1], "feel": ["old-town", "rivers", "mosques"] },
@@ -687,7 +735,8 @@
     "naxos": { "mood": [1, 0, 0, 3, 0, 2], "feel": ["beaches", "villages", "ruins"] },
     "new-orleans": {
       "mood": [3, 0, 2, 0, 0, 0],
-      "feel": ["live-music", "street-food", "festivals"]
+      "feel": ["live-music", "street-food", "festivals"],
+      "season": { "festivals": [2, 3, 4, 5] }
     },
     "new-york": { "mood": [3, 0, 2, 0, 3, 0], "feel": ["skyline", "museums", "theatre"] },
     "nha-trang": { "mood": [0, 0, 0, 3, 0, 0], "feel": ["beaches", "diving", "hot-springs"] },
@@ -733,7 +782,11 @@
     "plitvice": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["lakes", "waterfalls", "hiking"] },
     "plovdiv": { "mood": [0, 0, 3, 0, 0, 1], "feel": ["ruins", "old-town", "art"] },
     "pokhara": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["lakes", "paragliding", "mountains"] },
-    "ponta-delgada": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["volcanoes", "lakes", "whales"] },
+    "ponta-delgada": {
+      "mood": [0, 3, 0, 0, 0, 2],
+      "feel": ["volcanoes", "lakes", "whales"],
+      "season": { "whales": [4, 5, 6, 7, 8, 9, 10] }
+    },
     "port-angeles": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["jungle", "coastline", "hiking"] },
     "port-vila": { "mood": [0, 2, 0, 3, 0, 0], "feel": ["diving", "volcanoes", "islands"] },
     "portland": { "mood": [3, 0, 0, 0, 1, 0], "feel": ["cafes", "beer", "markets"] },
@@ -748,13 +801,18 @@
     "puno": { "mood": [0, 2, 2, 0, 0, 2], "feel": ["lakes", "islands", "villages"] },
     "punta-cana": { "mood": [0, 0, 0, 3, 0, 0], "feel": ["beaches", "diving", "resorts"] },
     "punta-del-este": { "mood": [0, 0, 0, 3, 0, 0], "feel": ["beaches", "nightlife", "art"] },
-    "quebec-city": { "mood": [1, 0, 3, 0, 0, 0], "feel": ["old-town", "castles", "festivals"] },
+    "quebec-city": {
+      "mood": [1, 0, 3, 0, 0, 0],
+      "feel": ["old-town", "castles", "festivals"],
+      "season": { "festivals": [2, 7] }
+    },
     "queenstown": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["adventure", "lakes", "mountains"] },
     "quito": { "mood": [0, 1, 3, 0, 1, 0], "feel": ["colonial", "churches", "volcanoes"] },
     "rarotonga": { "mood": [0, 0, 0, 3, 0, 3], "feel": ["islands", "diving", "beaches"] },
     "reykjavik": {
       "mood": [0, 3, 0, 0, 0, 1],
-      "feel": ["northern-lights", "hot-springs", "whales"]
+      "feel": ["northern-lights", "hot-springs", "whales"],
+      "season": { "whales": [4, 5, 6, 7, 8, 9, 10] }
     },
     "rhodes": { "mood": [0, 0, 3, 2, 0, 0], "feel": ["castles", "old-town", "beaches"] },
     "riga": { "mood": [1, 0, 2, 0, 0, 0], "feel": ["design", "old-town", "markets"] },
@@ -767,10 +825,18 @@
     "roatan": { "mood": [0, 0, 0, 3, 0, 2], "feel": ["diving", "beaches", "jungle"] },
     "rome": { "mood": [3, 0, 3, 0, 2, 0], "feel": ["ruins", "churches", "art"] },
     "ronda": { "mood": [0, 2, 2, 0, 0, 2], "feel": ["viewpoints", "cliffs", "bridges"] },
-    "rothenburg": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["old-town", "villages", "festivals"] },
+    "rothenburg": {
+      "mood": [0, 0, 3, 0, 0, 3],
+      "feel": ["old-town", "villages", "festivals"],
+      "season": { "festivals": [12] }
+    },
     "rotorua": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["hot-springs", "volcanoes", "indigenous"] },
     "rotterdam": { "mood": [0, 0, 0, 0, 1, 0], "feel": ["design", "skyline", "food-halls"] },
-    "rovaniemi": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["northern-lights", "snow", "wildlife"] },
+    "rovaniemi": {
+      "mood": [0, 3, 0, 0, 0, 2],
+      "feel": ["northern-lights", "snow", "wildlife"],
+      "season": { "snow": [11, 12, 1, 2, 3, 4] }
+    },
     "salento": { "mood": [0, 3, 0, 0, 0, 3], "feel": ["coffee", "hiking", "villages"] },
     "salta": { "mood": [0, 2, 2, 0, 0, 1], "feel": ["colonial", "wine", "canyons"] },
     "salvador": { "mood": [0, 0, 3, 2, 0, 0], "feel": ["colonial", "live-music", "beaches"] },
@@ -798,7 +864,11 @@
     },
     "santorini": { "mood": [1, 0, 0, 2, 0, 1], "feel": ["viewpoints", "wine", "volcanoes"] },
     "sao-paulo": { "mood": [3, 0, 0, 0, 3, 0], "feel": ["fine-dining", "art", "nightlife"] },
-    "sapa": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["rice-fields", "hiking", "villages"] },
+    "sapa": {
+      "mood": [0, 3, 0, 0, 0, 2],
+      "feel": ["rice-fields", "hiking", "villages"],
+      "season": { "rice-fields": [6, 7, 8, 9] }
+    },
     "sapporo": { "mood": [3, 2, 0, 0, 0, 0], "feel": ["snow", "beer", "seafood"] },
     "sarajevo": { "mood": [1, 0, 3, 0, 0, 0], "feel": ["old-town", "mosques", "cafes"] },
     "sardinia": { "mood": [0, 2, 0, 3, 0, 2], "feel": ["beaches", "coastline", "villages"] },
@@ -848,12 +918,20 @@
     },
     "thimphu": { "mood": [0, 2, 2, 0, 0, 3], "feel": ["temples", "mountains", "crafts"] },
     "tirana": { "mood": [1, 0, 1, 0, 1, 0], "feel": ["cafes", "street-art", "nightlife"] },
-    "tofino": { "mood": [0, 3, 0, 2, 0, 2], "feel": ["surf", "whales", "jungle"] },
+    "tofino": {
+      "mood": [0, 3, 0, 2, 0, 2],
+      "feel": ["surf", "whales", "jungle"],
+      "season": { "whales": [3, 4, 5, 6, 7, 8, 9, 10] }
+    },
     "tokyo": { "mood": [3, 0, 2, 0, 3, 0], "feel": ["skyline", "shrines", "fine-dining"] },
     "toronto": { "mood": [2, 0, 0, 0, 3, 0], "feel": ["skyline", "markets", "museums"] },
     "trabzon": { "mood": [0, 2, 1, 0, 0, 0], "feel": ["monasteries", "mountains", "tea"] },
     "trinidad-cuba": { "mood": [0, 0, 3, 0, 0, 2], "feel": ["colonial", "live-music", "villages"] },
-    "tromso": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["northern-lights", "whales", "snow"] },
+    "tromso": {
+      "mood": [0, 3, 0, 0, 0, 0],
+      "feel": ["northern-lights", "whales", "snow"],
+      "season": { "whales": [11, 12, 1], "snow": [11, 12, 1, 2, 3] }
+    },
     "tulum": { "mood": [0, 0, 2, 3, 0, 0], "feel": ["ruins", "cenotes", "beaches"] },
     "tunis": { "mood": [0, 0, 3, 1, 0, 0], "feel": ["ruins", "old-town", "markets"] },
     "turin": { "mood": [2, 0, 2, 0, 1, 0], "feel": ["cafes", "museums", "chocolate"] },
@@ -871,7 +949,11 @@
     "varanasi": { "mood": [0, 0, 3, 0, 0, 0], "feel": ["pilgrimage", "rivers", "boats"] },
     "venice": { "mood": [0, 0, 3, 0, 0, 1], "feel": ["canals", "churches", "boats"] },
     "verona": { "mood": [1, 0, 3, 0, 0, 0], "feel": ["ruins", "opera", "wine"] },
-    "victoria": { "mood": [0, 1, 1, 0, 0, 1], "feel": ["gardens", "whales", "boats"] },
+    "victoria": {
+      "mood": [0, 1, 1, 0, 0, 1],
+      "feel": ["gardens", "whales", "boats"],
+      "season": { "whales": [5, 6, 7, 8, 9, 10] }
+    },
     "victoria-falls": {
       "mood": [0, 3, 0, 0, 0, 0],
       "feel": ["waterfalls", "adventure", "wildlife"]
@@ -888,7 +970,11 @@
       "mood": [0, 3, 0, 0, 0, 3],
       "feel": ["hot-springs", "wildlife", "waterfalls"]
     },
-    "whistler": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["snow", "mountains", "adventure"] },
+    "whistler": {
+      "mood": [0, 3, 0, 0, 0, 0],
+      "feel": ["snow", "mountains", "adventure"],
+      "season": { "snow": [12, 1, 2, 3, 4] }
+    },
     "windhoek": { "mood": [0, 1, 0, 0, 1, 0], "feel": ["markets", "beer", "wildlife"] },
     "wroclaw": { "mood": [0, 0, 2, 0, 0, 1], "feel": ["old-town", "rivers", "street-art"] },
     "xian": { "mood": [2, 0, 3, 0, 0, 0], "feel": ["ruins", "street-food", "mosques"] },
@@ -900,7 +986,11 @@
     "zakopane": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["mountains", "snow", "villages"] },
     "zakynthos": { "mood": [0, 2, 0, 3, 0, 0], "feel": ["beaches", "cliffs", "boats"] },
     "zanzibar": { "mood": [0, 0, 2, 3, 0, 0], "feel": ["beaches", "old-town", "spice"] },
-    "zermatt": { "mood": [0, 3, 0, 0, 0, 2], "feel": ["mountains", "snow", "trains"] },
+    "zermatt": {
+      "mood": [0, 3, 0, 0, 0, 2],
+      "feel": ["mountains", "snow", "trains"],
+      "season": { "snow": [12, 1, 2, 3, 4] }
+    },
     "zhangjiajie": { "mood": [0, 3, 0, 0, 0, 0], "feel": ["mountains", "viewpoints", "canyons"] },
     "zurich": { "mood": [1, 0, 0, 0, 2, 0], "feel": ["lakes", "art", "shopping"] }
   }
