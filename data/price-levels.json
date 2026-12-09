@@ -1,0 +1,466 @@
+{
+  "about": "Everyday price level next to the United States (1 = US prices): World Bank PPP conversion factor for household consumption / official exchange rate, latest year with both. Used by check-data.mjs to flag implausible city day costs. Countries the World Bank does not cover (or where official rates are far from street rates) get a hand-set level in \"manual\", with the reason.",
+  "source": "World Bank, World Development Indicators PA.NUS.PRVT.PP and PA.NUS.FCRF (CC BY 4.0)",
+  "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+  "fetched": "2026-12-09",
+  "levels": {
+    "Albania": {
+      "level": 0.543,
+      "year": 2025
+    },
+    "Argentina": {
+      "level": 0.453,
+      "year": 2021
+    },
+    "Armenia": {
+      "level": 0.41,
+      "year": 2025
+    },
+    "Australia": {
+      "level": 0.944,
+      "year": 2025
+    },
+    "Austria": {
+      "level": 0.848,
+      "year": 2025
+    },
+    "Azerbaijan": {
+      "level": 0.319,
+      "year": 2025
+    },
+    "Bahamas": {
+      "level": 1.09,
+      "year": 2025
+    },
+    "Belgium": {
+      "level": 0.872,
+      "year": 2025
+    },
+    "Belize": {
+      "level": 0.544,
+      "year": 2025
+    },
+    "Bhutan": {
+      "level": 0.242,
+      "year": 2025
+    },
+    "Bolivia": {
+      "level": 0.391,
+      "year": 2025
+    },
+    "Bosnia and Herzegovina": {
+      "level": 0.443,
+      "year": 2025
+    },
+    "Botswana": {
+      "level": 0.393,
+      "year": 2025
+    },
+    "Brazil": {
+      "level": 0.462,
+      "year": 2025
+    },
+    "Bulgaria": {
+      "level": 0.239,
+      "year": 2025
+    },
+    "Cambodia": {
+      "level": 0.367,
+      "year": 2025
+    },
+    "Canada": {
+      "level": 0.902,
+      "year": 2025
+    },
+    "Chile": {
+      "level": 0.512,
+      "year": 2025
+    },
+    "China": {
+      "level": 0.481,
+      "year": 2025
+    },
+    "Colombia": {
+      "level": 0.411,
+      "year": 2025
+    },
+    "Costa Rica": {
+      "level": 0.625,
+      "year": 2025
+    },
+    "Croatia": {
+      "level": 0.588,
+      "year": 2025
+    },
+    "Cyprus": {
+      "level": 0.669,
+      "year": 2025
+    },
+    "Czechia": {
+      "level": 0.67,
+      "year": 2025
+    },
+    "Denmark": {
+      "level": 1.045,
+      "year": 2025
+    },
+    "Dominican Republic": {
+      "level": 0.384,
+      "year": 2025
+    },
+    "Ecuador": {
+      "level": 0.442,
+      "year": 2025
+    },
+    "Egypt": {
+      "level": 0.157,
+      "year": 2025
+    },
+    "Estonia": {
+      "level": 0.759,
+      "year": 2025
+    },
+    "Ethiopia": {
+      "level": 0.297,
+      "year": 2024
+    },
+    "Faroe Islands": {
+      "level": 1.039,
+      "year": 2021
+    },
+    "Fiji": {
+      "level": 0.387,
+      "year": 2025
+    },
+    "Finland": {
+      "level": 0.906,
+      "year": 2025
+    },
+    "France": {
+      "level": 0.828,
+      "year": 2025
+    },
+    "French Polynesia": {
+      "level": 1.01,
+      "year": 2021
+    },
+    "Georgia": {
+      "level": 0.397,
+      "year": 2025
+    },
+    "Germany": {
+      "level": 0.812,
+      "year": 2025
+    },
+    "Ghana": {
+      "level": 0.418,
+      "year": 2025
+    },
+    "Greece": {
+      "level": 0.655,
+      "year": 2025
+    },
+    "Guatemala": {
+      "level": 0.447,
+      "year": 2025
+    },
+    "Honduras": {
+      "level": 0.486,
+      "year": 2025
+    },
+    "Hong Kong SAR": {
+      "level": 0.74,
+      "year": 2025
+    },
+    "Hungary": {
+      "level": 0.579,
+      "year": 2025
+    },
+    "Iceland": {
+      "level": 1.297,
+      "year": 2025
+    },
+    "India": {
+      "level": 0.228,
+      "year": 2025
+    },
+    "Indonesia": {
+      "level": 0.307,
+      "year": 2025
+    },
+    "Iran": {
+      "level": 2.109,
+      "year": 2023
+    },
+    "Iraq": {
+      "level": 0.42,
+      "year": 2025
+    },
+    "Ireland": {
+      "level": 1.021,
+      "year": 2025
+    },
+    "Israel and Palestine": {
+      "level": 1.059,
+      "year": 2025
+    },
+    "Italy": {
+      "level": 0.729,
+      "year": 2025
+    },
+    "Jamaica": {
+      "level": 0.617,
+      "year": 2025
+    },
+    "Japan": {
+      "level": 0.69,
+      "year": 2025
+    },
+    "Jordan": {
+      "level": 0.448,
+      "year": 2025
+    },
+    "Kazakhstan": {
+      "level": 0.366,
+      "year": 2025
+    },
+    "Kenya": {
+      "level": 0.348,
+      "year": 2025
+    },
+    "Laos": {
+      "level": 0.287,
+      "year": 2025
+    },
+    "Latvia": {
+      "level": 0.624,
+      "year": 2025
+    },
+    "Lithuania": {
+      "level": 0.621,
+      "year": 2025
+    },
+    "Macau (China)": {
+      "level": 0.616,
+      "year": 2025
+    },
+    "Madagascar": {
+      "level": 0.29,
+      "year": 2025
+    },
+    "Malaysia": {
+      "level": 0.334,
+      "year": 2025
+    },
+    "Maldives": {
+      "level": 0.621,
+      "year": 2025
+    },
+    "Malta": {
+      "level": 0.69,
+      "year": 2025
+    },
+    "Mauritius": {
+      "level": 0.437,
+      "year": 2025
+    },
+    "Mexico": {
+      "level": 0.588,
+      "year": 2025
+    },
+    "Montenegro": {
+      "level": 0.495,
+      "year": 2025
+    },
+    "Morocco": {
+      "level": 0.423,
+      "year": 2025
+    },
+    "Namibia": {
+      "level": 0.413,
+      "year": 2025
+    },
+    "Nepal": {
+      "level": 0.254,
+      "year": 2025
+    },
+    "Netherlands": {
+      "level": 0.867,
+      "year": 2025
+    },
+    "New Zealand": {
+      "level": 0.889,
+      "year": 2025
+    },
+    "Nicaragua": {
+      "level": 0.37,
+      "year": 2025
+    },
+    "North Macedonia": {
+      "level": 0.41,
+      "year": 2025
+    },
+    "Norway": {
+      "level": 0.962,
+      "year": 2025
+    },
+    "Oman": {
+      "level": 0.473,
+      "year": 2025
+    },
+    "Panama": {
+      "level": 0.497,
+      "year": 2025
+    },
+    "Paraguay": {
+      "level": 0.381,
+      "year": 2025
+    },
+    "Peru": {
+      "level": 0.54,
+      "year": 2025
+    },
+    "Philippines": {
+      "level": 0.357,
+      "year": 2025
+    },
+    "Poland": {
+      "level": 0.549,
+      "year": 2025
+    },
+    "Portugal": {
+      "level": 0.649,
+      "year": 2025
+    },
+    "Puerto Rico": {
+      "level": 0.897,
+      "year": 2021
+    },
+    "Qatar": {
+      "level": 0.757,
+      "year": 2024
+    },
+    "Romania": {
+      "level": 0.488,
+      "year": 2025
+    },
+    "Rwanda": {
+      "level": 0.261,
+      "year": 2025
+    },
+    "Samoa": {
+      "level": 0.674,
+      "year": 2025
+    },
+    "Saudi Arabia": {
+      "level": 0.499,
+      "year": 2025
+    },
+    "Senegal": {
+      "level": 0.389,
+      "year": 2025
+    },
+    "Serbia": {
+      "level": 0.509,
+      "year": 2025
+    },
+    "Seychelles": {
+      "level": 0.574,
+      "year": 2025
+    },
+    "Singapore": {
+      "level": 0.783,
+      "year": 2025
+    },
+    "Slovakia": {
+      "level": 0.639,
+      "year": 2025
+    },
+    "Slovenia": {
+      "level": 0.67,
+      "year": 2025
+    },
+    "South Africa": {
+      "level": 0.433,
+      "year": 2025
+    },
+    "South Korea": {
+      "level": 0.619,
+      "year": 2025
+    },
+    "Spain": {
+      "level": 0.687,
+      "year": 2025
+    },
+    "Sri Lanka": {
+      "level": 0.27,
+      "year": 2025
+    },
+    "Sweden": {
+      "level": 0.905,
+      "year": 2025
+    },
+    "Switzerland": {
+      "level": 1.282,
+      "year": 2025
+    },
+    "Tanzania": {
+      "level": 0.253,
+      "year": 2024
+    },
+    "Thailand": {
+      "level": 0.323,
+      "year": 2025
+    },
+    "Tunisia": {
+      "level": 0.327,
+      "year": 2025
+    },
+    "Türkiye": {
+      "level": 0.45,
+      "year": 2025
+    },
+    "Uganda": {
+      "level": 0.371,
+      "year": 2025
+    },
+    "United Arab Emirates": {
+      "level": 0.688,
+      "year": 2025
+    },
+    "United Kingdom": {
+      "level": 0.924,
+      "year": 2025
+    },
+    "United States": {
+      "level": 1,
+      "year": 2025
+    },
+    "Uruguay": {
+      "level": 0.725,
+      "year": 2025
+    },
+    "Uzbekistan": {
+      "level": 0.284,
+      "year": 2025
+    },
+    "Vanuatu": {
+      "level": 1.016,
+      "year": 2025
+    },
+    "Vietnam": {
+      "level": 0.296,
+      "year": 2024
+    },
+    "Zimbabwe": {
+      "level": 0,
+      "year": 2021
+    }
+  },
+  "manual": {},
+  "missing": [
+    "Cook Islands",
+    "Cuba",
+    "Taiwan"
+  ]
+}
