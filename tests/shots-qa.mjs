@@ -17,6 +17,7 @@ const themes = args.includes('--light')
     : [false, true];
 mkdirSync(out, { recursive: true });
 const SIZES = {
+  x: { width: 320, height: 568 },
   s: { width: 360, height: 740 },
   p: { width: 390, height: 844 },
   d: { width: 1280, height: 860 },
@@ -214,6 +215,14 @@ const scenes = {
   compare3: plain('#/compare/kyoto,lisbon,bangkok', { state: { budget: { origin: 'toronto' } } }),
   compare2: plain('#/compare/tokyo,seoul'),
   comparebar: plain('#/', { click: ['.citycard [data-action="cmp"]'] }),
+  cmplong: plain('#/compare/sequoia,gatlinburg,san-miguel-de-allende', {
+    state: { budget: { origin: 'toronto' } },
+  }),
+  cmpmonth: plain('#/compare/kyoto,lisbon,bangkok', {
+    click: '[data-action="cp-month"][data-id="1"]',
+  }),
+  cmpthin: plain('#/compare/naoshima,siena,ayutthaya'),
+  cmptorn: plain('#/city/kyoto', { js: 'document.querySelector(".cp-torn")?.scrollIntoView()' }),
   map: plain('#/map'),
   city: plain('#/city/kyoto'),
   cityparis: plain('#/city/paris'),
