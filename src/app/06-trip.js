@@ -765,12 +765,15 @@ function budgetDetail() {
   );
 }
 // Three real-photo places to start from when nothing is saved yet.
-function starterPlaces() {
-  const out = [];
+// One top place from each of the first few countries, so the picks show the world's spread.
+function starterPlaces(n = 3) {
+  const out = [],
+    seen = new Set();
   for (const c of CITIES) {
+    if (seen.has(c.country)) continue;
     const p = topFive(c.id).find((x) => !ART[x.id]);
-    if (p) out.push(p);
-    if (out.length === 3) break;
+    if (p) (out.push(p), seen.add(c.country));
+    if (out.length === n) break;
   }
   return out;
 }

@@ -338,3 +338,17 @@
     height: 120px;
   }
 }
+/* "+ Trip" sheet: the city's name alone as the title (names like "Rome · Vatican City" carry a
+   dot already), the count of saved places under it. */
+.sv-move-n {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sv-move-n .icon {
+  width: 16px;
+  height: 16px;
+}
