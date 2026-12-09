@@ -107,3 +107,33 @@ test('Today in the evening: the walking line waits in More for today', async () 
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('a sit-down on the way: one of our places near the middle, else cafés in Maps', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  await page.waitForFunction(() => typeof ezRestPick === 'function' && P['kyoto-gion-tokuya']);
+  const pick = await page.evaluate(() => {
+    const r = ezRestPick(
+      C.kyoto,
+      ['kyoto-kiyomizu', 'kyoto-gion', 'kyoto-sanjusangen-do'].map((id) => P[id]),
+    );
+    return r && [r.p.id, r.near.id, r.min];
+  });
+  assert.equal(pick?.[0], 'kyoto-gion-tokuya');
+  // Not a heavy day (no climb, short walks, not going easy): nothing to add.
+  assert.equal(
+    await page.evaluate(() => ezRestHtml(C.kyoto, [P['kyoto-gion'], P['kyoto-gion-tokuya']])),
+    '',
+  );
+  assert.deepEqual(page.errors, []);
+});
+
+test('Today and the day plan offer a sit-down on a heavy day', async () => {
+  const page = await at('2027-07-11T08:00:00');
+  const rest = page.locator('.rd-now .ez-today .ez-rest');
+  assert.match(await rest.textContent(), /A sit-down on the way.*After Fushimi Inari Taisha/);
+  assert.match(await rest.getAttribute('href'), /google\.com\/maps\/search\/cafe\/@34\.96/);
+  // The day plan shows it on the Fushimi day too.
+  assert.equal((await page.locator('.daycard .ez-rest').count()) >= 1, true);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

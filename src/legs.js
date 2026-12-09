@@ -7,6 +7,7 @@
 //   ones with their easier way, and the ones that are easy on the legs.
 // - Place sheet: a sight with a known climb says so, with its easier way (ezPlaceHtml).
 // - Today: about how far on foot between today's stops and which stop is a climb (ezTodayHtml).
+// - Today and the day plan: a place to sit near the middle of a heavy day's stops (ezRestHtml).
 // - "Go easy on my legs" (localStorage tr-legs-easy): Today's legs switch to a ride past 10 min
 //   on foot instead of 20 (around.js mvLeg), and the walking line shows every morning.
 //
@@ -142,12 +143,51 @@ function ezTodayHtml(c, items) {
     km >= 1 || easy
       ? `<p class="rd-line ez-walk">${icon('walk')}<span>${k} on foot between stops${easy ? ' · going easy' : ''}</span></p>`
       : '';
-  return `<div class="ez-today">${walk}${lines}${ezSwitch(' small')}</div>`;
+  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${ezSwitch(' small')}</div>`;
 }
 // Should Today lead with it: a climb or a long walk in the morning, or every morning when going easy.
 function ezTodayNow(c, items, am) {
   if (!am || !items?.length) return false;
   return ezEasy() || items.some((p) => P[p.id]?.legs?.[0] === 2) || ezWalk(c, items) >= 5;
+}
+
+// A place to sit along the day: a café, sweets, a garden or a quiet hall near the middle of the
+// day's stops (the same "rest" places What now? offers), within a short walk. Shown only when the
+// day asks a lot of the legs: going easy, a real climb, or about 4 km on foot.
+const EZ_REST_KM = 0.8;
+function ezHeavy(c, items) {
+  return ezEasy() || items.some((p) => P[p.id]?.legs?.[0] === 2) || ezWalk(c, items) >= 4;
+}
+function ezRestPick(c, items) {
+  if (!items || items.length < 2 || typeof nnFits !== 'function') return null;
+  const ids = new Set(items.map((p) => p.id)),
+    m = Math.floor((items.length - 1) / 2),
+    a = items[m],
+    b = items[m + 1],
+    mid = { lat: (a.lat + b.lat) / 2, lon: (a.lon + b.lon) / 2 };
+  if (![a.lat, b.lat, a.lon, b.lon].every(Number.isFinite)) return null;
+  let best = null,
+    bestKm = EZ_REST_KM;
+  for (const x of c.items) {
+    const p = P[x.id];
+    if (!p || ids.has(p.id) || !Number.isFinite(p.lat) || !nnFits(p, 'rest', false)) continue;
+    const km = hav(mid, p);
+    if (km < bestKm) ((best = p), (bestKm = km));
+  }
+  if (!best) return null;
+  const near = hav(a, best) <= hav(b, best) ? a : b;
+  return { p: best, near, min: nnWalk(hav(near, best)) };
+}
+const ezCafes = (p) => `https://www.google.com/maps/search/cafe/@${p.lat},${p.lon},17z`;
+function ezRestHtml(c, items) {
+  if (!items?.length || items.length < 2 || !ezHeavy(c, items)) return '';
+  const r = ezRestPick(c, items);
+  if (r)
+    return `<button type="button" class="ez-rest" data-action="place" data-id="${r.p.id}"><span class="ez-rpic" aria-hidden="true">${photoTag(r.p.id, '', true, true)}</span><span><small>${icon('bench')}A sit-down on the way</small><b>${esc(r.p.name)}</b><small>About ${r.min} min from ${esc(r.near.name)}</small></span></button>`;
+  // None of our places is close: a short pause after the middle stop, cafés there in Maps.
+  const at = items[Math.floor((items.length - 1) / 2)];
+  if (!Number.isFinite(at?.lat)) return '';
+  return `<a class="ez-rest" href="${esc(ezCafes(at))}" target="_blank" rel="noopener noreferrer"><span class="ez-rpic ez-bench" aria-hidden="true">${icon('bench')}</span><span><small>A sit-down on the way</small><b>After ${esc(at.name)}</b><small>Cafés nearby ↗</small></span></a>`;
 }
 
 document.addEventListener('click', (e) => {

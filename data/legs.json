@@ -599,6 +599,274 @@
       "hills": 0,
       "ground": 1,
       "easy": [["taxi", "Songthaew trucks and ride apps for longer hops"]]
+    },
+    "copenhagen": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 3,
+      "lw": "Every metro station has lifts",
+      "easy": [
+        ["ship", "Harbour buses (boats) are level and cheap"],
+        ["walk", "Flat city; mind the bike lanes when you step out"]
+      ]
+    },
+    "dublin": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["bus", "Luas trams are step-free"]]
+    },
+    "beijing": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most subway stations have lifts",
+      "easy": [["taxi", "Ride apps for long hops: the city is huge"]]
+    },
+    "shanghai": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most metro stations have lifts",
+      "easy": [["taxi", "Ride apps for long hops"]]
+    },
+    "busan": {
+      "hills": 2,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most metro stations have lifts",
+      "easy": [["taxi", "Taxis are cheap up the hillside villages"]]
+    },
+    "hanoi": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["taxi", "Grab cars beat pavements full of parked scooters"]]
+    },
+    "ho-chi-minh-city": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["taxi", "Grab cars beat pavements full of parked scooters"]]
+    },
+    "hoi-an": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["walk", "Flat old town, closed to motorbikes at set hours"]]
+    },
+    "delhi": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 2,
+      "lw": "Metro stations have lifts",
+      "easy": [["taxi", "Ride apps door to door; pavements are rough"]]
+    },
+    "mumbai": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 1,
+      "lw": "Metro lines have lifts; local trains have high steps",
+      "easy": [["taxi", "Ride apps and black-and-yellow taxis"]]
+    },
+    "lima": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["taxi", "Taxi apps for longer hops"]]
+    },
+    "reykjavik": {
+      "hills": 1,
+      "ground": 0,
+      "easy": [["bus", "City buses are step-free"]]
+    },
+    "marrakech": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["taxi", "Petit taxis stop at the medina gates; inside is on foot"]]
+    },
+    "cape-town": {
+      "hills": 2,
+      "ground": 0,
+      "easy": [
+        ["train", "The cableway does the Table Mountain climb"],
+        ["taxi", "Ride apps are the easy way around"]
+      ]
+    },
+    "vancouver": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every SkyTrain station has lifts",
+      "easy": [["ship", "SeaBus and the little harbour ferries are level"]]
+    },
+    "toronto": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most subway stations have lifts",
+      "easy": [["bus", "Streetcars are low-floor"]]
+    },
+    "montreal": {
+      "hills": 1,
+      "ground": 1,
+      "lift": 1,
+      "lw": "Some metro stations have lifts",
+      "easy": [["bus", "Buses kneel; bus 11 climbs Mount Royal"]]
+    },
+    "chicago": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most L stations are accessible",
+      "easy": [["bus", "Every bus has a ramp"]]
+    },
+    "washington-dc": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every Metrorail station has lifts",
+      "easy": [["bus", "The Mall is long: ride a bus or taxi between ends"]]
+    },
+    "boston": {
+      "hills": 1,
+      "ground": 2,
+      "lift": 2,
+      "lw": "Most T stations are accessible",
+      "easy": [["walk", "Beacon Hill and the North End are brick and cobbles"]]
+    },
+    "munich": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every U-Bahn station has a lift",
+      "easy": [["bus", "Trams are low-floor"]]
+    },
+    "stockholm": {
+      "hills": 1,
+      "ground": 1,
+      "lift": 2,
+      "lw": "Most T-bana stations have lifts",
+      "easy": [["ship", "Ferries between the islands have seats"]]
+    },
+    "melbourne": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["bus", "Free trams in the centre; level stops on the main streets"]]
+    },
+    "nice": {
+      "hills": 1,
+      "ground": 1,
+      "easy": [
+        ["bus", "Trams are step-free"],
+        ["train", "A free lift climbs Castle Hill from the seafront"]
+      ]
+    },
+    "seville": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["bus", "The little tram runs flat through the centre"]]
+    },
+    "san-diego": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["bus", "Trolley and buses are step-free"]]
+    },
+    "seattle": {
+      "hills": 2,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Link light rail stations have lifts",
+      "easy": [["bus", "Buses kneel and climb the hills"]]
+    },
+    "new-orleans": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["bus", "Buses kneel; old streetcars have steps"]]
+    },
+    "krakow": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["bus", "Most trams are low-floor"]]
+    },
+    "valencia": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most metro stations have lifts",
+      "easy": [["walk", "Turia Gardens: 9 km of flat park through the city"]]
+    },
+    "lyon": {
+      "hills": 2,
+      "ground": 1,
+      "lift": 2,
+      "lw": "Most metro stations have lifts",
+      "easy": [["train", "Funiculars from Vieux Lyon up to Fourvière"]]
+    },
+    "marseille": {
+      "hills": 2,
+      "ground": 1,
+      "lift": 2,
+      "lw": "Most metro stations have lifts",
+      "easy": [["bus", "Bus 60 climbs to Notre-Dame de la Garde"]]
+    },
+    "jaipur": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["taxi", "Jeeps carry you up to Amber Fort"]]
+    },
+    "siem-reap": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["taxi", "A tuk-tuk for the day between temples"]]
+    },
+    "kathmandu": {
+      "hills": 1,
+      "ground": 2,
+      "easy": [["taxi", "Taxis to the stupas save rough streets"]]
+    },
+    "oslo": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most T-bane stations have lifts",
+      "easy": [["bus", "Trams and buses are mostly low-floor"]]
+    },
+    "zurich": {
+      "hills": 2,
+      "ground": 0,
+      "easy": [
+        ["bus", "Trams are mostly low-floor"],
+        ["train", "Polybahn funicular up to the university terrace"]
+      ]
+    },
+    "bruges": {
+      "hills": 0,
+      "ground": 2,
+      "easy": [["walk", "Flat, but cobbles almost everywhere"]]
+    },
+    "york": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["walk", "Flat, compact centre"]]
+    },
+    "bath": {
+      "hills": 2,
+      "ground": 1,
+      "easy": [["bus", "Buses climb to the Royal Crescent side"]]
+    },
+    "cambridge": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [["ship", "Punts: the colleges from a seat"]]
+    },
+    "oxford": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["walk", "Flat centre; colleges have steps and gravel"]]
+    },
+    "cinque-terre": {
+      "hills": 2,
+      "ground": 2,
+      "easy": [
+        ["train", "Trains link the villages"],
+        ["ship", "Boats too, in summer"]
+      ]
     }
   },
   "places": {
@@ -880,6 +1148,107 @@
       "A funicular runs beside the stairs"
     ],
     "salzburg-salzburg-fortress": [2, "Steep climb up", "FestungsBahn funicular"],
-    "bergen-bergen-floyen": [0, "Funicular up; level paths on top"]
+    "bergen-bergen-floyen": [0, "Funicular up; level paths on top"],
+    "copenhagen-tivoli-gardens": [0, "Flat paths, benches everywhere"],
+    "beijing-jingshan-park": [1, "Steep stone steps to the top pavilion"],
+    "beijing-mutianyu-great-wall": [
+      2,
+      "Steep steps along the wall",
+      "Cable car or chairlift up; toboggan down"
+    ],
+    "beijing-badaling-great-wall": [2, "Steep steps along the wall", "Cable car up"],
+    "beijing-forbidden-city-palace-museum": [1, "About 1 km end to end on stone, with thresholds"],
+    "shanghai-shanghai-tower-observation-deck": [0, "Lifts all the way"],
+    "busan-gamcheon-culture-village": [
+      2,
+      "Steep hillside lanes and stairs",
+      "A taxi or bus to the top, then walk down"
+    ],
+    "busan-haedong-yonggungsa": [2, "108 steps down to the temple, then back up"],
+    "hoi-an-ancient-town": [0, "Flat lanes, quiet of motorbikes at set hours"],
+    "delhi-red-fort": [1, "Big grounds: long walks on gravel"],
+    "reykjavik-hallgrimskirkja": [0, "A lift goes up the tower"],
+    "marrakech-jardin-majorelle": [0, "Flat garden paths"],
+    "lima-miraflores": [0, "Flat clifftop parks"],
+    "cape-town-table-mountain": [
+      1,
+      "Cableway up; rocky paths on top",
+      "Stay by the upper station and its viewpoints"
+    ],
+    "vancouver-stanley-park": [0, "Flat seawall path"],
+    "vancouver-grouse-mountain": [0, "A gondola does the climb"],
+    "toronto-toronto-cn-tower": [0, "Lifts all the way"],
+    "montreal-montreal-mount-royal": [
+      2,
+      "Long climb up stairs to the lookout",
+      "Bus 11 runs near the top"
+    ],
+    "chicago-chicago-willis-tower": [0, "Lifts all the way"],
+    "chicago-chicago-millennium-park": [0, "Flat and paved"],
+    "boston-boston-freedom-trail": [
+      1,
+      "4 km on brick pavements, a hill at the end",
+      "Do it in parts"
+    ],
+    "boston-boston-beacon-hill": [2, "Steep brick lanes"],
+    "munich-munich-neuschwanstein": [
+      2,
+      "Steep 30-40 min uphill from the village",
+      "Horse carriage or bus most of the way"
+    ],
+    "munich-munich-english-garden": [0, "Flat park paths"],
+    "nice-castle-hill": [
+      2,
+      "Steep steps from the seafront",
+      "A free lift from the end of the Promenade"
+    ],
+    "seville-cathedral-giralda": [1, "The tower climbs 35 ramps, not steps"],
+    "san-diego-san-diego-balboa-park": [0, "Flat paths, free trams around the park"],
+    "seattle-seattle-kerry-park": [2, "On a very steep street"],
+    "seattle-seattle-chihuly": [0, "Level, with lifts"],
+    "krakow-wawel": [1, "Up a cobbled ramp to the hill"],
+    "valencia-turia-gardens": [0, "Flat park in the old riverbed"],
+    "lyon-basilica-of-notre-dame-de-fourviere": [
+      2,
+      "Steep hill above the old town",
+      "Funicular from Vieux Lyon"
+    ],
+    "marseille-mrs-calanques": [
+      2,
+      "Rocky trails with steep drops",
+      "See them by boat from the Old Port"
+    ],
+    "jaipur-amber-fort": [2, "Steep ramp up to the gate", "Jeeps from the road below"],
+    "siem-reap-angkor-wat": [
+      2,
+      "Very steep stairs to the top tier",
+      "The lower galleries are mostly level"
+    ],
+    "kathmandu-swayambhunath": [
+      2,
+      "365 steep steps up the east side",
+      "A road goes up the west side to near the top"
+    ],
+    "oslo-oslo-vigeland": [0, "Flat, wide paths"],
+    "oslo-oslo-akershus": [1, "Cobbled slopes"],
+    "york-york-walls": [1, "Narrow walkway with steps at each gate"],
+    "york-york-cliffords-tower": [2, "Steep steps up the mound"],
+    "cambridge-cam-stmary": [2, "123 steps up the tower"],
+    "bath-bath-royal-crescent": [1, "Uphill from the centre"],
+    "cinque-terre-ct-trail": [
+      2,
+      "Steep coastal path with many steps",
+      "Train or boat between the villages"
+    ],
+    "cinque-terre-ct-corniglia": [
+      2,
+      "On a cliff: about 380 steps up from the station",
+      "A shuttle bus runs from the station"
+    ],
+    "ubud-tegallalang-rice-terraces": [
+      2,
+      "Steep, slippery steps down into the terraces",
+      "The view from the road cafés at the top"
+    ]
   }
 }
