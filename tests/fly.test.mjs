@@ -76,7 +76,11 @@ test('Today, day one: landing in Tokyo with the trip’s answers', async () => {
   assert.match(text, /Passport control/);
   assert.match(text, /Fingers and a photo/);
   assert.match(text, /If they ask/);
-  assert.match(text, /Holiday/);
+  assert.match(text, /Tourism/);
+  // Paris comes after Japan, so the ticket out goes on, not home.
+  assert.match(text, /Onward ticket\?/);
+  // Two airports: the main one is named.
+  assert.match(text, /HND: Keikyu/);
   // Tokyo, Kyoto, Osaka and the travel days between: days in Japan.
   assert.match(text, /How long\?\s*\d+ days/);
   assert.match(text, /Add my stay/);
@@ -99,8 +103,53 @@ test('Today, flying travel day: leaving Osaka has a passport check; landing in P
   await page.click('[data-action="fl-side"][data-id="in"]');
   text = await page.textContent('.fl-sheet');
   assert.match(text, /Landing in Paris/);
-  assert.doesNotMatch(text, /Fingers and a photo/);
+  // The EU Entry/Exit System takes fingers and a photo on a first visit.
+  assert.match(text, /Fingers and a photo \(first visit\)/);
   assert.match(text, /How long\?\s*3 days/);
+  assert.match(text, /Ticket home\?/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('after-midnight take-off: times before midnight say which night', async () => {
+  let page = await at(
+    '2027-07-08T10:00:00',
+    TRIP,
+    "localStorage.setItem('tr-flyout:2027-07-10:tokyo', '00:40')",
+  );
+  await page.evaluate(() => flOpen('out', 'tokyo', '', '2027-07-10'));
+  let text = await page.textContent('.fl-sheet');
+  assert.match(text, /By 9:40\spm, the night before/);
+  assert.match(text, /Gate shuts 12:25\sam/);
+  assert.doesNotMatch(text, /12:25\sam, the night/);
+  await page.close();
+  // On the day itself, a 1 am take-off is tonight's late flight.
+  page = await at(
+    '2027-07-19T10:00:00',
+    TRIP,
+    "localStorage.setItem('tr-flyout:2027-07-19:paris', '01:05')",
+  );
+  await page.click('.rd-today [data-action="fl-open"]');
+  await page.waitForSelector('.fl-sheet');
+  text = await page.textContent('.fl-sheet');
+  assert.match(text, /By 10:05\spm tonight/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('first city without an airport: no made-up landing there', async () => {
+  const page = await at('2027-07-10T10:00:00', {
+    trip: ['siena', 'florence'],
+    days: { siena: 2, florence: 2 },
+    startDate: '2027-07-10',
+    budget: { origin: 'toronto' },
+  });
+  await page.click('.rd-today [data-action="fl-open"]');
+  await page.waitForSelector('.fl-sheet');
+  const text = await page.textContent('.fl-sheet');
+  assert.doesNotMatch(text, /Landing in Siena|Into Siena/);
+  assert.match(text, /On to Siena/);
+  assert.match(text, /No airport here/);
   assert.deepEqual(page.errors, []);
   await page.close();
 });

@@ -16,14 +16,27 @@
 const FL_SRC = 'https://www.catsa-acsta.gc.ca/en/liquids-non-solid-food-personal-items';
 // No passport check on the way out: leaving these countries, the airline checks the passport.
 const FL_NO_EXIT = new Set(['Canada', 'United States', 'United Kingdom', 'Ireland']);
-// Fingerprints and a photo for visitors at the desk: normal here, not a sign of trouble.
-const FL_BIO = new Set(['Japan', 'South Korea', 'China', 'United States', 'Singapore']);
+// What the desk scans from visitors: normal there, not a sign of trouble. Japan, South Korea and
+// China take fingers and a photo; the US photographs every non-citizen since 26 Dec 2025 (DHS
+// final rule, Canadians included); Singapore uses face and eyes (ICA); Schengen countries take
+// fingers and a photo on a first visit under the EES (fully running since 10 Apr 2026).
+const FL_BIO = {
+  Japan: 'Fingers and a photo',
+  'South Korea': 'Fingers and a photo',
+  China: 'Fingers and a photo',
+  'United States': 'A photo, sometimes fingers',
+  Singapore: 'A face and eye scan',
+};
+const flBio = (c) =>
+  FL_BIO[c.country] || (c.entry?.zone === 'Schengen' ? 'Fingers and a photo (first visit)' : '');
 
 let flSide = 'out',
   flCid = '',
   flFrom = '',
   flDate = '';
 
+// Today's date on this phone, as Ready to go / Today count it.
+const flToday = () => (typeof rdDates === 'function' ? rdDates()?.today : '') || '';
 const flKey = () => `tr-flyout:${flDate || 'any'}:${flCid}`;
 function flGet() {
   try {
@@ -92,16 +105,16 @@ function flInSteps(c) {
     abroad && [
       'passport',
       'Passport control',
-      FL_BIO.has(c.country)
-        ? 'Visitors’ line. Fingers and a photo: normal here'
-        : 'Visitors’ line. A few questions',
+      flBio(c) ? `Visitors’ line. ${flBio(c)}: normal here` : 'Visitors’ line. A few questions',
     ],
     ['bag', 'Your bag', 'Screen shows your flight’s belt. 20–40 min'],
     abroad && ['check', 'Customs', 'Nothing to declare: green. Food or lots of cash: red'],
     [
       ride ? AR_ICON[ride.way.by] || 'route' : 'home',
-      `Into ${c.name}`,
-      ride ? `${lvWay(ride)} · ${arTime(ride.min)}` : 'Taxi rank or train signs',
+      ride ? `Into ${c.name}` : `On to ${c.name}`,
+      ride
+        ? `${lvRides(c).length > 1 ? `${ride.hub.code || ride.hub.name}: ` : ''}${lvWay(ride)} · ${arTime(ride.min)}`
+        : 'No airport here. Train or bus from the nearest one',
     ],
   ].filter(Boolean);
 }
@@ -112,11 +125,15 @@ function flAsk(c) {
       (t) => t.name === c.country,
     ),
     stay = S.stays[c.id];
+  // A later country on the trip means the ticket out goes on, not home.
+  const all = typeof enTripCountries === 'function' ? enTripCountries() : [],
+    on = x && all.some((t) => t.first >= x.last && t.name !== x.name);
+  // "Tourism": the word every desk knows, in any language's English.
   const qa = [
-    ['Why are you here?', 'Holiday'],
+    ['Why are you here?', 'Tourism'],
     x?.days && ['How long?', `${x.days} day${x.days > 1 ? 's' : ''}`],
     ['Where are you staying?', stay ? stay.label : null],
-    ['Ticket home?', 'Yes, on my phone'],
+    [on ? 'Onward ticket?' : 'Ticket home?', 'Yes, on my phone'],
   ].filter(Boolean);
   return `<div class="fl-ask"><h3>${icon('chat')}If they ask</h3><dl>${qa
     .map(
@@ -129,7 +146,8 @@ function flAsk(c) {
 // A step's clock time ("by 9:30 am") with a flight time, else the rule ("Shuts about 60 min
 // before"), so the road is useful either way.
 function flAt(t, kind, at) {
-  if (at != null) return `${kind === 'by' ? 'By' : enCap(kind)} ${flClock(at - t)}`;
+  if (at != null)
+    return `${kind === 'by' ? 'By' : enCap(kind)} ${flClock(at - t)}${at - t < 0 ? (flDate && flDate === flToday() ? ' tonight' : ', the night before') : ''}`;
   return kind === 'by' ? '' : `${enCap(kind)} about ${t} min before`;
 }
 function flRoad(steps, at = null) {
@@ -153,7 +171,7 @@ function flSheet() {
     out = flSide === 'out',
     tabs = `<div class="fl-tabs" role="group" aria-label="Which part">${[
       ['out', `Leaving ${from}`],
-      ['in', `Landing in ${c.name}`],
+      ['in', lvRide(c) ? `Landing in ${c.name}` : 'Landing'],
     ]
       .map(
         ([k, t]) =>
