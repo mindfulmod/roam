@@ -211,8 +211,13 @@ function helpBody(c) {
   const scam = `${watch ? `<p class="help-watch">${esc(watch)}</p>` : ''}${tricks ? `<ul class="sf-list">${tricks}</ul>` : ''}<p class="help-tip">${icon('coin')}Ask the price first. It’s fine to smile and walk away.</p>`;
   // Missed a train, bus or flight: the people who sold it rebook first; receipts help later.
   const missed = `<ol class="help-steps"><li>Go to the desk or app of who sold the ticket. They can put you on the next one.</li><li>If they caused it, ask for food or a bed. Keep every receipt.</li><li>Your insurer may pay what’s left.</li></ol><div class="help-links"><button type="button" class="btn light small" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button></div>`;
+  // Flight late or bag lost: the rules for a flight home from here, and a bag that flew in (src/delay.js).
+  const late =
+    typeof dlOpen === 'function'
+      ? `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="flight" data-from="${c.id}" data-to="">${icon('clock')} Flight late</button><button type="button" class="btn light small" data-action="dl-open" data-tab="bag" data-from="" data-to="${c.id}">${icon('bag')} Bag late or lost</button></div>`
+      : '';
   const ins = hpInsCall();
-  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
+  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${late ? helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`) : ''}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
 }
 
 // The card on the Practical tab.

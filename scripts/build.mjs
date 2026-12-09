@@ -531,6 +531,7 @@ const CSS_FILES = [
   ['src/leave.css', true],
   ['src/moveday.css', true],
   ['src/fly.css', true],
+  ['src/delay.css', true],
   ['src/saved.css', true],
   ['src/compare.css', true],
   ['src/practical.css', true],
