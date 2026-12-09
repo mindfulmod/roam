@@ -114,7 +114,7 @@ function artCaption(id) {
 }
 function visualBadge(id) {
   return leadsWithArt(id)
-    ? '<span class="photo-context art-badge">Original AI illustration</span>'
+    ? '<span class="photo-context art-badge"><span class="pc-l">Original AI illustration</span><span class="pc-s">AI art</span></span>'
     : contextBadge(id);
 }
 function starterArt(t) {

@@ -199,6 +199,37 @@ function mapItems() {
 function popupHtml(p, isCity) {
   return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
+// The phone map card: the same parts as the popup, with the photo on top in its own frame (so a
+// whole photo gets its blurred fill) and the rank tag on it, and one short line of words.
+function mapCardHtml(p, isCity, over) {
+  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+}
+function mapCardWarm(id) {
+  const ph = PHOTO[id];
+  if (!ph) return;
+  const box = document.createElement('div');
+  box.innerHTML = photoTag(id);
+  const img = box.firstElementChild;
+  if (img?.tagName === 'IMG') {
+    img.loading = 'eager';
+    img.sizes = `${Math.ceil($('#map-card')?.offsetWidth || innerWidth)}px`;
+    img.decode?.().catch(() => {});
+  }
+}
+// A city's top picks show as small round photos with their number. Only a place's own photo,
+// never a stand-in (it would have no label on a pin), at the smallest size there is.
+function pinPhoto(id) {
+  const ph = PHOTO[id];
+  if (!ph || ph.context) return '';
+  const src = ph.cm
+    ? commonsThumb(ph.cm, 120)
+    : ph.t
+      ? ph.data.replace('images/photos/', 'images/photos/t/')
+      : ph.s
+        ? ph.data.replace('images/photos/', 'images/photos/s/')
+        : ph.data;
+  return `<img class="pin-ph" src="${esc(src)}" alt="" decoding="async" data-crop>`;
+}
 // Countries folded in the world list, kept while the app is open.
 const mapFolded = new Set();
 document.addEventListener(
@@ -234,16 +265,19 @@ function renderMapPins(fit = false) {
   // Bigger pins sit on top of the small ones.
   const order = dots ? items : [...items].sort((a, b) => numbered(a) - numbered(b));
   order.forEach((p) => {
-    const big = !dots && numbered(p);
+    const big = !dots && numbered(p),
+      pic = big ? pinPhoto(p.id) : '';
     const m = dots
       ? L.circleMarker([p.lat, p.lon], { renderer: dotRenderer, ...dotStyle(p, isCity) })
       : L.marker([p.lat, p.lon], {
           title: p.name,
           icon: L.divIcon({
             className: '',
-            html: `<div class="map-pin ${p.kind}${big ? '' : ' mini'} ${saved(p.id) ? 'selected' : ''}">${big ? popularityRank(p) : ''}</div>`,
-            iconSize: big ? [32, 32] : [44, 44],
-            iconAnchor: big ? [16, 16] : [22, 22],
+            html: pic
+              ? `<div class="map-pin ph ${p.kind} ${saved(p.id) ? 'selected' : ''}">${pic}<b>${popularityRank(p)}</b></div>`
+              : `<div class="map-pin ${p.kind}${big ? '' : ' mini'} ${saved(p.id) ? 'selected' : ''}">${big ? popularityRank(p) : ''}</div>`,
+            iconSize: pic ? [40, 40] : big ? [32, 32] : [44, 44],
+            iconAnchor: pic ? [20, 20] : big ? [16, 16] : [22, 22],
           }),
           // Higher picks sit on top where pins touch (1 over 8, not hidden under it).
           zIndexOffset: big ? 20000 - popularityRank(p) * 1000 : 0,
@@ -435,11 +469,13 @@ function showMapCard(id) {
   if (!card) return;
   const isCity = !P[id];
   const at = mapOrder.indexOf(id),
-    pager =
-      mapOrder.length > 1 && at >= 0
-        ? `<div class="map-card-pager"><button class="iconbtn" data-action="map-card-step" data-id="-1" aria-label="Previous place">${icon('left')}</button><span>${at + 1} of ${mapOrder.length}</span><button class="iconbtn" data-action="map-card-step" data-id="1" aria-label="Next place">${icon('arrow')}</button></div>`
-        : '';
-  card.innerHTML = `<button class="iconbtn close" data-action="map-card-close" aria-label="Close preview">${icon('close')}</button>${popupHtml(P[id] || C[id], isCity)}${pager}`;
+    n = mapOrder.length,
+    step = n > 1 && at >= 0;
+  // The photo leads, wide; previous / next sit on it, so a swipe is a flick through pictures.
+  card.classList.add('pics');
+  card.innerHTML = `<button class="iconbtn close" data-action="map-card-close" aria-label="Close preview">${icon('close')}</button>${mapCardHtml(P[id] || C[id], isCity, step ? `<button class="mc-step prev" data-action="map-card-step" data-id="-1" aria-label="Previous place">${icon('left')}</button><button class="mc-step next" data-action="map-card-step" data-id="1" aria-label="Next place">${icon('arrow')}</button><span class="mc-at">${at + 1} of ${n}</span>` : '')}`;
+  // The next picture is fetched now, so the next swipe shows it at once.
+  if (step) mapCardWarm(mapOrder[(at + 1) % n]);
   card.hidden = false;
   setMapSheet(false);
   $('.mapaside')?.classList.add('has-card');

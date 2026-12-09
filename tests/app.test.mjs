@@ -1544,7 +1544,9 @@ test('the phone map card steps to the next place by arrow or swipe', async () =>
     showMapCard(mapOrder[0]);
     return mapOrder.length;
   });
-  const pager = page.locator('#map-card .map-card-pager span');
+  const pager = page.locator('#map-card .mc-at');
+  // The photo leads the card.
+  assert.equal(await page.locator('#map-card .mc-photo img').count(), 1);
   assert.equal(await pager.textContent(), `1 of ${first}`);
   await page.locator('#map-card [data-action="map-card-step"][data-id="1"]').click();
   assert.equal(await pager.textContent(), `2 of ${first}`);
@@ -1570,6 +1572,17 @@ test('the city map is calm: ten numbers per kind, diet only with Eat, a save hea
   assert.ok(nums.length > 0 && nums.every((n) => n >= 1 && n <= 10), `numbered pins: ${nums}`);
   assert.ok((await page.locator('.map-pin.mini').count()) > 0, 'no quiet dots');
   assert.equal(await page.locator('.map-pin.mini').first().textContent(), '');
+  // Top picks with their own photo are small round pictures; stand-in photos never go on a pin.
+  const pics = await page.$$eval('.map-pin.ph', (l) => l.map((x) => x.textContent));
+  assert.ok(pics.length > 0, 'no photo pins');
+  assert.ok(
+    await page.evaluate(() =>
+      [...document.querySelectorAll('.map-pin.ph img')].every(
+        (i) => i.src && !i.src.includes('/960px-'),
+      ),
+    ),
+    'photo pins use small files',
+  );
   // Diet choices hide until Eat is picked, and leave again (reset) when it is not.
   assert.equal(await page.locator('#map-diet').isVisible(), false);
   await page.locator('[data-action="map-kind"][data-id="eat"]').click();

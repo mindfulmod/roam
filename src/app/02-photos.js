@@ -129,6 +129,13 @@ document.addEventListener(
   (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
+    // A photo pin that cannot load goes back to a plain numbered pin.
+    if (img.classList.contains('pin-ph')) {
+      const pin = img.closest('.map-pin');
+      pin?.classList.remove('ph');
+      if (pin) pin.textContent = pin.querySelector('b')?.textContent || '';
+      return;
+    }
     // Any other photo that fails keeps its frame and tone but drops the browser's broken-image
     // icon (seen in search results and saved lists when a Commons photo is unreachable). A
     // gallery photo used outside a gallery (story ripples, feed pairs) has nothing to drop out
@@ -811,6 +818,6 @@ function photoContext(id) {
 }
 function contextBadge(id) {
   return PHOTO[id]?.context
-    ? `<span class="photo-context" title="${esc(photoContext(id))}">Representative ${P[id]?.kind === 'eat' ? 'cuisine' : 'location'} photo</span>`
+    ? `<span class="photo-context" title="${esc(photoContext(id))}"><span class="pc-l">Representative ${P[id]?.kind === 'eat' ? 'cuisine' : 'location'} photo</span><span class="pc-s">Stand-in</span></span>`
     : '';
 }

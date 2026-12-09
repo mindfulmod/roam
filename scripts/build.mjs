@@ -114,9 +114,15 @@ const smallMade = single
   : await readFile(path.join(SMALL_DIR, 'made-from.json'), 'utf8')
       .then(JSON.parse)
       .catch(() => ({}));
-const smallFiles = [];
+const smallFiles = [],
+  tinyFiles = [];
 for (const p of Object.values(photos)) {
   const f = /^images\/photos\/([^/]+\.webp)$/.exec(p.data || '')?.[1];
+  // 120 px copies for the round photo pins on city maps (t: 1).
+  if (f && !single && existsSync(path.join(SMALL_DIR, 't', f))) {
+    p.t = 1;
+    tinyFiles.push(f);
+  }
   if (!f || !(smallMade[f]?.[1] > 560) || !existsSync(path.join(SMALL_DIR, f))) continue;
   p.s = smallMade[f][1];
   smallFiles.push(f);
@@ -387,6 +393,7 @@ const CSS_FILES = [
   ['src/groupease.css', true],
   ['src/motion.css', false],
   ['src/look.css', false],
+  ['src/pics.css', false],
   ['src/ready.css', true],
   ['src/planstart.css', true],
   ['src/tripfit.css', true],
@@ -563,6 +570,11 @@ if (single) {
     await mkdir(path.join(dist, 'images/photos/s'));
     for (const f of new Set(smallFiles))
       await cp(path.join(SMALL_DIR, f), path.join(dist, 'images/photos/s', f));
+  }
+  if (tinyFiles.length) {
+    await mkdir(path.join(dist, 'images/photos/t'));
+    for (const f of new Set(tinyFiles))
+      await cp(path.join(SMALL_DIR, 't', f), path.join(dist, 'images/photos/t', f));
   }
   await cp(path.join(root, 'src/manifest.webmanifest'), path.join(dist, 'manifest.webmanifest'));
   // The offline helper: told this version's name and the files the page needs to open at all.
