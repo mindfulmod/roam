@@ -37,7 +37,8 @@ const guide = await readJson('data/guide.json'),
   solo = await readJson('data/solo.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
-  moves = await readJson('data/moves.json');
+  moves = await readJson('data/moves.json'),
+  connect = await readJson('data/connect.json');
 // Travel days between two cities (data/moves.json, src/moveday.js): each city keeps the moves
 // that start or end there, by the other city's id, and its country's kit (check-out, bags).
 for (const [key, m] of Object.entries(moves.legs)) {
@@ -98,6 +99,8 @@ for (const c of cities) {
   if (entry.countries[c.country]) c.entry = entry.countries[c.country];
   // Going home (data/leave.json, src/leave.js): tax back and bag notes for the country.
   if (leave.countries[c.country]) c.leave = leave.countries[c.country];
+  // Phone and power (data/connect.json, src/connect.js): wifi, apps, blocks, SIM notes.
+  if (connect.countries[c.country]) c.connect = connect.countries[c.country];
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
@@ -254,6 +257,7 @@ const CITY_DETAIL = [
   'moves',
   'moveKit',
   'moveDrop',
+  'connect',
   'stayAreas',
   'climate',
   'wx',
@@ -360,8 +364,16 @@ if (!single) {
 // still on its fixed November rate apart.
 // Home cities' time zones (data/tz.json) as o.zone, for the body clock helper (src/jetlag.js).
 // Kept apart from o.tz, which only guesses the home city from the browser's own zone.
+// Home plugs and volts (o.plug, from the quick guide) for the Phone and power card (src/connect.js).
 function withZones(costs) {
-  return { ...costs, origins: costs.origins.map((o) => ({ ...o, zone: zones.origins[o.id] })) };
+  return {
+    ...costs,
+    origins: costs.origins.map((o) => ({
+      ...o,
+      zone: zones.origins[o.id],
+      plug: guide.countries[o.country]?.plugs || connect.home[o.country],
+    })),
+  };
 }
 function withFx(costs, fx) {
   if (!fx?.asOf || !fx.rates) return costs;
@@ -494,6 +506,7 @@ const CSS_FILES = [
   ['src/manners.css', true],
   ['src/solo.css', true],
   ['src/entry.css', true],
+  ['src/connect.css', true],
   ['src/wherestay.css', true],
   ['src/nownear.css', true],
   ['src/pack.css', true],

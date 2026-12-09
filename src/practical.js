@@ -1,5 +1,5 @@
 // The Practical tab as a calm board of picture tiles. Each card (quick guide, border, weather,
-// getting in, where to stay, getting around, eating, money, fair prices, manners, after dark,
+// phone and power, getting in, where to stay, getting around, eating, money, fair prices, manners, after dark,
 // on your own, help, going home, festivals) folds into one tile: a drawn badge or a photo, a name
 // and one fact. A tap opens the whole card across the row; nothing is left out, only folded.
 // Tiles sit in the order a trip runs: before you go, arriving, day to day, leaving. When the city
@@ -104,6 +104,24 @@ function prTiles(c) {
     cityMoney(c),
     c.dailyBudget ? `${mnRange(c.dailyBudget, c.currency)} a day` : '',
     icon('wallet'),
+  );
+  // Phone and power: the adapter to pack is the fact; at home, how easy free wifi is.
+  const pw = c.connect && cnHome().country !== c.country ? cnPower(c.countryGuide) : null;
+  add(
+    'connect',
+    'before',
+    'Phone and power',
+    connectHtml(c),
+    pw
+      ? pw.adapter
+        ? `Adapter: type ${cnBuyType(pw)}`
+        : 'No adapter needed'
+      : c.connect
+        ? ['', 'Wifi patchy, use data', 'Wifi at stays and cafés', 'Free wifi almost everywhere'][
+            c.connect.wifi
+          ]
+        : '',
+    icon('plug'),
   );
   const ev = cityEvents(c);
   add(

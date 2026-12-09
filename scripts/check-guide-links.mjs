@@ -10,6 +10,9 @@ const arrival = JSON.parse(
 const around = JSON.parse(await readFile(new URL('../data/around.json', import.meta.url), 'utf8'));
 const food = JSON.parse(await readFile(new URL('../data/food.json', import.meta.url), 'utf8'));
 const entry = JSON.parse(await readFile(new URL('../data/entry.json', import.meta.url), 'utf8'));
+const connect = JSON.parse(
+  await readFile(new URL('../data/connect.json', import.meta.url), 'utf8'),
+);
 // Official visa sites the US runners cannot reach at all, checked by hand on 7 Dec 2026 (each
 // government names it on its own pages): Cambodia, Tanzania, Namibia.
 const entryFar = new Set([
@@ -25,6 +28,9 @@ const entryUrls = new Set(
 const arrivalUrls = new Set([
   ...Object.values(arrival.cities).flatMap((a) => a.hubs.map((h) => h.url)),
   ...Object.values(around.cities).flatMap((a) => [a.src].filter(Boolean)),
+  // Phone and power sources (data/connect.json): news and carrier pages.
+  ...Object.values(connect.countries).flatMap((k) => k.src || []),
+  ...connect.sources.map((s) => s.url),
 ]);
 const urls = [
   ...new Set([
@@ -35,6 +41,8 @@ const urls = [
     ...Object.values(around.cities).flatMap((a) => [a.url, a.src].filter(Boolean)),
     ...Object.values(food.countries).map((f) => f.url.replace(/#.*/, '')),
     ...Object.values(entry.countries).flatMap((e) => [e.url, e.form?.url, e.src].filter(Boolean)),
+    ...Object.values(connect.countries).flatMap((k) => k.src || []),
+    ...connect.sources.map((s) => s.url),
   ]),
 ];
 const bad = [];
