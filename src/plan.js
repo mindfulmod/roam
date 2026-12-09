@@ -489,7 +489,9 @@ function plAgo(iso) {
   const m = Math.round((Date.now() - t) / 60e3);
   if (m < 2) return 'just now';
   if (m < 60) return `${m} minutes ago`;
-  if (m < 60 * 36) return `${Math.round(m / 60)} hours ago`;
+  if (m < 90) return 'an hour ago';
+  if (m < 60 * 20) return `${Math.round(m / 60)} hours ago`;
+  if (m < 60 * 44) return 'yesterday';
   return `${Math.round(m / 1440)} days ago`;
 }
 function plLeft(iso) {
@@ -527,7 +529,8 @@ const plRemove = (it) =>
     : '';
 function plReplies(plan, it) {
   const list = plan.replies.filter((r) => r.item === it.id);
-  return `<details class="pl-replies"${list.length && it.kind === 'question' ? ' open' : ''}><summary>${icon('chat')} ${list.length ? `${list.length} ${list.length === 1 ? 'reply' : 'replies'}` : 'Reply'}</summary>${list
+  // With no replies yet, a quiet speech mark in the item's corner, not a line of its own.
+  return `<details class="pl-replies${list.length ? '' : ' none'}"${list.length && it.kind === 'question' ? ' open' : ''}><summary${list.length ? '' : ` aria-label="Reply to “${esc(it.title)}”"`}>${icon('chat')}${list.length ? ` ${list.length} ${list.length === 1 ? 'reply' : 'replies'}` : ''}</summary>${list
     .map(
       (r) =>
         `<p class="pl-reply">${tgFace(plan, r.by)}<span><strong>${esc(plName(plan, r.by))}</strong> ${esc(r.body)} <small>${esc(plAgo(r.at))}</small></span>${r.by === plMe() ? `<button class="pl-x" data-action="pl-unreply" data-id="${r.id}" aria-label="Remove your reply">${icon('close')}</button>` : ''}</p>`,
@@ -543,7 +546,7 @@ function plRouteHtml(plan, trip) {
     here = S.with === trip,
     cities = (r?.cities || []).filter((c) => validCity(c.city));
   const line = cities.length
-    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta">${r.starts ? `From ${esc(stDate(r.starts, { day: 'numeric', month: 'short', year: 'numeric' }))} · ` : ''}${cities.reduce((n, c) => n + c.days, 0)} days in cities · changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</p>`
+    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, 0)} days</span><small>changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</small></p>`
     : `<p class="pl-meta">No route yet.</p>`;
   return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
 }
@@ -623,7 +626,7 @@ function plCostsHtml(plan) {
       sums[it.currency] = (sums[it.currency] || 0) + (it.per_person ? it.amount : it.amount / n);
   const list = Object.entries(sums);
   return list.length
-    ? `<p class="pl-costs">${icon('wallet')} <span>About <strong>${list.map(([c, v]) => esc(plMoney(Math.round(v), c))).join(' + ')}</strong> each in bookings so far</span></p>`
+    ? `<p class="pl-costs">${icon('wallet')} <span><strong>${list.map(([c, v]) => esc(plMoney(Math.round(v), c))).join(' + ')}</strong> each so far</span></p>`
     : '';
 }
 
@@ -878,7 +881,17 @@ function plSectionHtml(plan, kind) {
   // Tapping the tile opens its form across the card.
   if (!list.length)
     return `<div class="pl-row pl-tile" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h3 id="pl-h-${kind}" class="sr-only">${label}</h3>${plFormHtml(kind, plan, ic)}</div>`;
-  return `<section class="pl-sec" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h2 id="pl-h-${kind}">${icon(ic)} ${label}</h2>${kind === 'booking' ? plCostsHtml(plan) : ''}${list.map((it) => draw(plan, it)).join('')}${plFormHtml(kind, plan)}</section>`;
+  // What is done folds away under one line, so the list shows what is left.
+  const isDone = (it) =>
+      ['booking', 'todo', 'pack'].includes(it.kind) &&
+      (it.everyone ? plan.ticks.includes(it.id) : it.done),
+    left = list.filter((it) => !isDone(it)),
+    did = list.filter(isDone);
+  return `<section class="pl-sec" id="pl-${kind}" aria-labelledby="pl-h-${kind}"><h2 id="pl-h-${kind}">${icon(ic)} ${label}</h2>${kind === 'booking' ? plCostsHtml(plan) : ''}${left.map((it) => draw(plan, it)).join('')}${
+    did.length
+      ? `<details class="pl-donefold" data-kind="done-${kind}"><summary>${icon('check')} ${kind === 'booking' ? 'Booked' : kind === 'pack' ? 'Packed' : 'Done'} <small>${did.length}</small></summary>${did.map((it) => draw(plan, it)).join('')}</details>`
+      : ''
+  }${plFormHtml(kind, plan)}</section>`;
 }
 function plSyncHtml(trip) {
   const stuck = tsStuck(trip).filter((s) => s.op.k.startsWith('p:')),
@@ -886,7 +899,7 @@ function plSyncHtml(trip) {
       (o) => o.trip === trip && o.k.startsWith('p:'),
     ).length;
   return (
-    `<p class="pl-sync" id="pl-sync">${waiting ? `${icon('clock')} ${waiting} ${waiting === 1 ? 'change' : 'changes'} saved on this phone, sent when there is signal` : `${icon('check')} Up to date${navigator.onLine ? '' : ' as of the last signal'}`}</p>` +
+    `<p class="pl-sync${waiting || !navigator.onLine ? '' : ' ok'}" id="pl-sync">${waiting ? `${icon('clock')} ${waiting} ${waiting === 1 ? 'change' : 'changes'} saved on this phone, sent when there is signal` : navigator.onLine ? `${icon('check')}<span class="sr-only">Up to date</span>` : `${icon('check')} Up to date as of the last signal`}</p>` +
     (stuck.length
       ? `<section class="tg-stuck" role="alert"><h3>${stuck.length === 1 ? 'One change was not sent' : `${stuck.length} changes were not sent`}</h3><ul>${stuck
           .map(
@@ -897,25 +910,186 @@ function plSyncHtml(trip) {
       : '')
   );
 }
-// What needs you on this plan, at the top: polls to answer, and what you took on that is due soon.
-function plNudgeHtml(plan) {
+// ---------------------------------------------------------------- checking in each day
+// What a friend opening the plan wants first, as pictures: what friends did since they last
+// looked, what needs them, and the next bookings. Each taps through to its item. When this phone
+// last looked, and what was done then, is kept on this phone only (groupease.js geSeenStamp).
+const PL_NEWS = {
+  idea: 'New idea',
+  poll: 'New poll',
+  booking: 'To book',
+  todo: 'To-do',
+  pack: 'To pack',
+  note: 'Note',
+  question: 'Asked',
+};
+const PL_DID = { booking: 'Booked', todo: 'Done', pack: 'Packed', question: 'Answered' };
+const PL_ICON = { question: 'chat', note: 'book' };
+const PL_TYPE_ICON = { stay: 'key', flight: 'plane', train: 'train', ticket: 'card', food: 'food' };
+const plIcon = (it) =>
+  (it.kind === 'booking' && PL_TYPE_ICON[it.type]) ||
+  PL_ICON[it.kind] ||
+  PL_KINDS[it.kind]?.[1] ||
+  'pin';
+// An item's picture: the place, else its city, else its icon on a soft tile.
+function plPic(it, routeCity = '') {
+  const city = it.city && validCity(it.city) ? it.city : routeCity;
+  return validPlace(it.place)
+    ? visualTag(it.place, '', true, true)
+    : city
+      ? photoTag(city, '', true, true)
+      : `<span class="pl-pic-ic">${icon(plIcon(it))}</span>`;
+}
+// What is done now, kept for the next visit's "Booked" and "Done".
+function plSnapDone(trip, plan) {
+  try {
+    const all = JSON.parse(localStorage.getItem(GE_DONE_KEY) || '{}') || {};
+    all[trip] = plan.items.filter((i) => i.done).map((i) => i.id);
+    localStorage.setItem(GE_DONE_KEY, JSON.stringify(all));
+  } catch (e) {
+    /* private mode: no marks */
+  }
+}
+// The plan's items that need you: polls to answer, what you took on that is due within a week,
+// bookings due within two weeks that nobody took on, and friends' questions nobody answered.
+function plNeeds(plan) {
   const me = plMe(),
-    polls = plan.items.filter(
-      (i) =>
-        i.kind === 'poll' && plOpen(i) && !plan.votes.some((v) => v.item === i.id && v.who === me),
-    ),
-    due = plan.items.filter(
-      (i) => i.owner === me && !i.done && i.due && tpDays(tlToday(), i.due) <= 7,
+    today = tlToday(),
+    due = (it, n) => it.due && !it.done && tpDays(today, it.due) <= n,
+    out = [];
+  for (const it of plan.items) {
+    if (
+      it.kind === 'poll' &&
+      plOpen(it) &&
+      !plan.votes.some((v) => v.item === it.id && v.who === me)
+    )
+      out.push({
+        it,
+        chip: `${icon('clock')}${esc(plLeft(it.closes).replace(/^Closes in /, ''))} left`,
+        rank: 0,
+      });
+    else if (it.owner === me && due(it, 7))
+      out.push({ it, chip: plDue(it, it.kind === 'booking' ? 'Book by' : 'Due'), rank: 1 });
+    else if (it.kind === 'booking' && !it.owner && due(it, 14))
+      out.push({
+        it,
+        chip: `${plDue(it, 'Book by')} <span class="pl-chip">Nobody yet</span>`,
+        rank: 2,
+      });
+    else if (
+      it.kind === 'question' &&
+      !it.done &&
+      it.by &&
+      it.by !== me &&
+      !plan.replies.some((r) => r.item === it.id)
+    )
+      out.push({ it, chip: `${tgFace(plan, it.by)} ${esc(plName(plan, it.by))} asked`, rank: 3 });
+  }
+  return out.sort(
+    (a, b) =>
+      a.rank - b.rank ||
+      (a.it.due || a.it.closes || '').localeCompare(b.it.due || b.it.closes || ''),
+  );
+}
+// What friends did since this phone last looked, newest first: one picture each.
+function plNews(plan, trip, skip) {
+  const since = geSeenStamp(trip),
+    before = geSeenAt.trip === trip ? geSeenAt.done : null,
+    me = plMe(),
+    out = [],
+    seen = new Set();
+  if (!since) return null;
+  const r = plan.route;
+  if (r?.by && r.by !== me && r.at > since)
+    out.push({
+      id: 'route',
+      at: r.at,
+      by: r.by,
+      what: 'Route changed',
+      title: (r.cities || [])
+        .filter((c) => validCity(c.city))
+        .map((c) => C[c.city].name)
+        .join(', '),
+      pic: validCity(r.cities?.[0]?.city)
+        ? photoTag(r.cities[0].city, '', true, true)
+        : `<span class="pl-pic-ic">${icon('route')}</span>`,
+    });
+  for (const it of plan.items) {
+    if (skip.has(it.id)) continue;
+    const did = before && it.done && !before.has(it.id) && it.done_by && it.done_by !== me;
+    if (did || geIsNew(it, since)) {
+      seen.add(it.id);
+      out.push({
+        id: it.id,
+        at: it.at,
+        by: did ? it.done_by : it.by,
+        what: did ? PL_DID[it.kind] || 'Done' : PL_NEWS[it.kind] || 'New',
+        title: it.title,
+        pic: plPic(it),
+        did,
+      });
+    }
+  }
+  // Replies, one picture per item, for items not already shown.
+  const replied = new Map();
+  for (const x of plan.replies)
+    if (x.by && x.by !== me && x.at > since && !seen.has(x.item) && !skip.has(x.item))
+      replied.set(x.item, x);
+  for (const [id, x] of replied) {
+    const it = plan.items.find((i) => i.id === id);
+    if (it) out.push({ id, at: x.at, by: x.by, what: 'Replied', title: it.title, pic: plPic(it) });
+  }
+  return { since, list: out.sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 12) };
+}
+function plDailyHtml(plan, trip) {
+  const needs = plNeeds(plan),
+    news = plNews(plan, trip, new Set(needs.map((n) => n.it.id))),
+    today = tlToday(),
+    route1 = plan.route?.cities?.find((c) => validCity(c.city))?.city || '',
+    next = plan.items
+      .filter((i) => i.kind === 'booking' && i.from && i.from >= today)
+      .sort((a, b) => a.from.localeCompare(b.from))
+      .slice(0, 4);
+  plSnapDone(trip, plan);
+  const since = news?.since,
+    parts = [];
+  if (news?.list.length)
+    parts.push(
+      `<div class="pl-day-part"><h3>${icon('ripple')} Since you looked <small>${esc(plAgo(since))}</small></h3><ul class="pl-strip">${news.list
+        .map(
+          (n) =>
+            `<li><button type="button" class="pl-news${n.did ? ' did' : ''}" data-action="pl-to" data-id="${n.id}"><span class="pl-pic">${n.pic}${tgFace(plan, n.by)}${n.did ? `<span class="pl-pic-did">${icon('check')}</span>` : ''}</span><b>${esc(n.what)}</b><small>${esc(n.title)}</small></button></li>`,
+        )
+        .join('')}</ul></div>`,
     );
-  if (!polls.length && !due.length) return '';
-  return `<p class="pl-nudge">${icon('list')} <span>${[
-    polls.length ? `${polls.length} ${polls.length === 1 ? 'poll' : 'polls'} for you` : '',
-    due.length
-      ? `${esc(listNames(due.map((i) => `“${i.title}”`)))} ${due.length === 1 ? 'is' : 'are'} due soon`
-      : '',
-  ]
-    .filter(Boolean)
-    .join('. ')}.</span></p>`;
+  if (needs.length) {
+    const row = (n) =>
+      `<button type="button" class="pl-need" data-action="pl-to" data-id="${n.it.id}"><span class="pl-pic">${plPic(n.it)}</span><span><b>${esc(n.it.title)}${geIsNew(n.it, since) ? ' <span class="ge-new">New</span>' : ''}</b><small>${n.chip}</small></span>${icon('arrow')}</button>`;
+    parts.push(
+      `<div class="pl-day-part pl-needs"><h3>${icon('list')} Needs you <small>${needs.length}</small></h3>${needs
+        .slice(0, 3)
+        .map(row)
+        .join('')}${
+        needs.length > 3
+          ? `<details class="pl-needmore" data-kind="needmore"><summary>${needs.length - 3} more</summary>${needs.slice(3).map(row).join('')}</details>`
+          : ''
+      }</div>`,
+    );
+  }
+  if (next.length)
+    parts.push(
+      `<div class="pl-day-part"><h3>${icon('calendar')} Coming up</h3><ul class="pl-strip pl-next">${next
+        .map(
+          (it) =>
+            `<li><button type="button" class="pl-tix${it.done ? ' did' : ''}" data-action="pl-to" data-id="${it.id}"><span class="pl-pic">${plPic(it, it.type === 'flight' ? '' : route1)}<span class="pl-stamp"><b>${esc(stDate(it.from, { day: 'numeric' }))}</b>${esc(stDate(it.from, { month: 'short' }))}</span></span><b>${icon(plIcon(it))}<span>${esc(it.title)}</span></b><small>${it.done ? `${icon('check')} Booked` : 'Not booked yet'}</small></button></li>`,
+        )
+        .join('')}</ul></div>`,
+    );
+  if (!parts.length)
+    return since && plan.items.length
+      ? `<p class="pl-calm">${icon('check')} Nothing new since you looked ${esc(plAgo(since))}.</p>`
+      : '';
+  return `<section class="pl-sec pl-daily" aria-label="Today in the plan">${parts.join('')}</section>`;
 }
 // The plan's sections, for #/plan/<trip> and the plan page's "Together" tab.
 function plBodyHtml(trip) {
@@ -935,7 +1109,7 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plNudgeHtml(plan)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plDailyHtml(plan, trip)}${
     // Even up waits below the route until someone has paid for something (or set a meeting
     // point): a friend opening the plan for the first time sees where the trip goes first.
     plan.spends.length || geMeetNow(plan) ? geTogetherHtml(plan) : ''
@@ -969,6 +1143,7 @@ function renderGroupPlan(trip) {
   if (known?.title)
     Object.assign(t, { title: known.title, starts: known.starts, ends: known.ends });
   tpRemember(t, 'plan');
+  geSeenStamp(trip, true);
   PL = { trip, page: true };
   $('#app').innerHTML =
     `<div class="wrap trippage plpage">${tpBarHtml(t, 'plan')}<div class="pagehead"><div><h1>${esc(t.title)}</h1><p>${t.starts ? esc(tpRange(t.starts, t.ends)) : 'Planning together'}</p></div></div><div id="pl-body">${plBodyHtml(trip)}</div>${footer()}</div>`;
@@ -1049,6 +1224,7 @@ function plLeave() {
 const plTabOn = () => Boolean(bkSignedIn() && tsId(S.with));
 function plTabHtml() {
   PL = { trip: S.with };
+  geSeenStamp(S.with, true);
   setTimeout(() => PL?.trip === S.with && plWatch(S.with), 0);
   return `<div id="pl-body">${plBodyHtml(S.with)}</div>`;
 }
@@ -1071,6 +1247,22 @@ function plTripCardHtml() {
 }
 
 // ---------------------------------------------------------------- taps
+// From the top of the plan to the item itself, opening a fold it sits in, with a short glow.
+function plGoTo(id) {
+  const el =
+    id === 'route' ? $('#pl-body .pl-routebox') : $(`#pl-body article.pl-item[data-id="${id}"]`);
+  if (!el) return;
+  for (let d = el.closest('details'); d; d = d.parentElement?.closest('details'))
+    d.setAttribute('open', '');
+  el.scrollIntoView({
+    block: 'center',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
+  el.classList.remove('pl-glow');
+  void el.offsetWidth;
+  el.classList.add('pl-glow');
+  setTimeout(() => el.classList.remove('pl-glow'), 1800);
+}
 function plTrip(el) {
   return el.closest('.pl-body-wrap')?.dataset.trip || PL?.trip || '';
 }
@@ -1086,6 +1278,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     return $('#' + id)?.scrollIntoView({ block: 'start' });
   }
+  if (a === 'pl-to') return plGoTo(id);
   if (a === 'pl-retry' || a === 'pl-drop') {
     (a === 'pl-retry' ? tsRetry : tsDrop)(Number(id));
     return plChanged();

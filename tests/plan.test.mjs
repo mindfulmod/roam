@@ -169,7 +169,7 @@ test('polls show names, a secret one shows only the lowest answer, and Needs you
   await has(b, `.pl-poll[data-id="${open.id}"]`, /Two nights[\s\S]*Alex/);
   assert.doesNotMatch(await b.innerText(`.pl-poll[data-id="${secret.id}"] .pl-opts`), /Alex/);
   await has(b, `.pl-poll[data-id="${secret.id}"]`, /1 of 3 answered/);
-  await has(b, '.pl-nudge', /2 polls for you/);
+  await has(b, '.pl-needs', /Needs you\s*2[\s\S]*Two nights in Osaka\?[\s\S]*Hotel per night/);
   await tap(b, `.pl-poll[data-id="${secret.id}"] li:first-child .pl-opt`);
   await until(() => fake.votes.length === 3);
   // Noor answers through the database: everyone has answered, so the lowest answer shows.
@@ -328,4 +328,74 @@ test('saving a place on a trip with friends offers it to the group’s plan as a
   });
   assert.match(await toastOf(b), /^Saved\.\s*Undo$/);
   await done(b);
+});
+
+test('checking in each day: what friends did since you looked, what needs you, the next bookings', async () => {
+  const { fake, alex, sam, trip } = group();
+  const a = await phone(fake, alex, { hash: `#/plan/${trip}`, state: { trip: [] } });
+  await a.waitForSelector('.pl-form[data-kind="booking"]', { state: 'attached' });
+  await add(a, 'booking', { title: 'Hotel in Tokyo', type: 'stay', from: '2027-07-10' });
+  await until(() => fake.items.size === 1);
+  // A first look has nothing to compare with: no "Since you looked".
+  assert.equal(await a.locator('.pl-news').count(), 0);
+  const hotel = [...fake.items.values()][0];
+
+  // Sam books the hotel, has an idea, asks a poll and a question.
+  const b = await phone(fake, sam, {
+    hash: `#/plan/${trip}`,
+    state: { trip: [], saved: ['kyoto-fushimi'] },
+  });
+  await b.waitForSelector(`.pl-booking[data-id="${hotel.id}"]`);
+  await tap(b, `.pl-booking[data-id="${hotel.id}"] input[data-pl="done"]`);
+  await add(b, 'idea', { place: 'kyoto-fushimi' });
+  await add(b, 'poll', { title: 'Ryokan night?', options: 'One\nTwo' });
+  await add(b, 'note', { kind: 'question', title: 'Anyone have a JR Pass?' });
+  await until(
+    () => fake.items.size === 4 && fake.items.get(hotel.id).done,
+    `items ${[...fake.items.values()].map((i) => i.kind + i.done)}`,
+  );
+
+  // Alex opens the plan again later.
+  await a.evaluate(() => {
+    const all = JSON.parse(localStorage.getItem('tr-plan-seen'));
+    for (const k in all) all[k] = new Date(Date.now() - 3 * 3600e3).toISOString();
+    localStorage.setItem('tr-plan-seen', JSON.stringify(all));
+  });
+  await a.reload();
+  await pull(a);
+  await has(a, '.pl-daily', /Since you looked\s*3 hours ago/);
+  const news = await a.$$eval('.pl-news', (l) => l.map((x) => x.innerText.replace(/\s+/g, ' ')));
+  assert.ok(
+    news.some((t) => /S Booked Hotel in Tokyo/.test(t)),
+    news.join(' | '),
+  );
+  assert.ok(
+    news.some((t) => /New idea Fushimi Inari/.test(t)),
+    news.join(' | '),
+  );
+  // The poll and the question need Alex, so they sit in Needs you and not twice.
+  await has(
+    a,
+    '.pl-needs',
+    /Needs you\s*2[\s\S]*Ryokan night\?\s*New[\s\S]*left[\s\S]*Anyone have a JR Pass\?[\s\S]*Sam asked/,
+  );
+  assert.ok(!news.some((t) => /Ryokan|JR Pass/.test(t)));
+  // Coming up: the hotel as a dated ticket, booked.
+  await has(a, '.pl-next', /10\s*Jul[\s\S]*Hotel in Tokyo[\s\S]*Booked/);
+  // Done bookings fold away; a tap on the ticket opens the fold and shows the booking.
+  assert.equal(await a.getAttribute('.pl-donefold[data-kind="done-booking"]', 'open'), null);
+  await tap(a, `.pl-tix[data-id="${hotel.id}"]`);
+  assert.equal(await a.getAttribute('.pl-donefold[data-kind="done-booking"]', 'open'), '');
+  assert.ok(
+    await a.$eval(`.pl-booking[data-id="${hotel.id}"]`, (e) => e.classList.contains('pl-glow')),
+  );
+  // Drawn again while Alex reads: the news stays.
+  await pull(a);
+  assert.ok((await a.locator('.pl-news').count()) >= 2);
+  // Answering the poll takes it off Needs you.
+  const poll = [...fake.items.values()].find((i) => i.kind === 'poll');
+  await tap(a, `.pl-poll[data-id="${poll.id}"] .pl-opt`);
+  await has(a, '.pl-needs', /Needs you\s*1/);
+  await fits(a);
+  await done(a, b);
 });
