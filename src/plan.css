@@ -484,10 +484,6 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.pl-reply > span {
-  flex: 1;
-  min-width: 0;
-}
 .pl-reply small {
   color: var(--muted);
 }
@@ -631,4 +627,386 @@
 .pl-left .icon {
   width: 14px;
   height: 14px;
+}
+
+/* Checking in each day (#/plan top): since you looked, needs you, coming up. Picture first. */
+.pl-daily {
+  gap: 16px;
+}
+.pl-day-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.pl-day-part + .pl-day-part {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.pl-day-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 15px;
+}
+.pl-day-part h3 .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.pl-day-part h3 small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.pl-strip {
+  display: flex;
+  gap: 10px;
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.pl-strip::-webkit-scrollbar {
+  display: none;
+}
+.pl-strip li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.pl-news,
+.pl-tix,
+.pl-need {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.pl-news,
+.pl-tix {
+  display: grid;
+  gap: 2px;
+  width: 104px;
+}
+.pl-tix {
+  width: 136px;
+}
+.pl-pic {
+  position: relative;
+  display: block;
+  height: 78px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--teal2);
+}
+.pl-tix .pl-pic {
+  height: 84px;
+}
+.pl-need .pl-pic {
+  height: 48px;
+  border-radius: 10px;
+}
+.pl-pic > :first-child {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+}
+.pl-pic .photo,
+.pl-pic .placeart,
+.pl-pic-ic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.pl-tix .pl-pic .photo,
+.pl-tix .pl-pic .placeart,
+.pl-tix .pl-pic-ic {
+  height: 84px;
+}
+.pl-pic-ic .icon {
+  width: 30px;
+  height: 30px;
+}
+/* Who did it: their face on the picture's corner. */
+.pl-pic > .st-avatar {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--white);
+  font-size: 13px;
+}
+.pl-pic-did {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.pl-pic-did .icon {
+  width: 14px;
+  height: 14px;
+}
+.pl-news b,
+.pl-tix b {
+  font-size: 14px;
+  line-height: 1.25;
+}
+.pl-news small,
+.pl-tix small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.pl-tix b {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.pl-tix b .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+.pl-tix b span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.pl-tix small .icon {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  color: var(--teal);
+}
+.pl-tix.did small {
+  color: var(--ink);
+}
+/* A ticket's date, stamped on its picture. */
+.pl-stamp {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  justify-items: center;
+  min-width: 40px;
+  padding: 3px 6px 4px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+}
+.pl-stamp b {
+  font-size: 18px;
+  color: var(--teal);
+}
+.pl-need {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 4px 0;
+}
+.pl-need .pl-pic {
+  margin: 0;
+}
+.pl-need .pl-pic .photo,
+.pl-need .pl-pic .placeart,
+.pl-need .pl-pic-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
+.pl-need .pl-pic-ic .icon {
+  width: 22px;
+  height: 22px;
+}
+.pl-need > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pl-need b {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.pl-need small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pl-need small .icon {
+  width: 14px;
+  height: 14px;
+}
+.pl-need > .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+.pl-chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--teal2);
+  color: var(--ink);
+}
+.pl-needmore summary,
+.pl-donefold summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pl-needmore summary::-webkit-details-marker,
+.pl-donefold summary::-webkit-details-marker {
+  display: none;
+}
+.pl-donefold {
+  border-top: 1px solid var(--line);
+}
+.pl-donefold summary .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.pl-donefold[open] summary {
+  color: var(--ink);
+}
+.pl-calm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pl-calm .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.pl-routemeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.pl-routemeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.pl-routemeta .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--teal);
+}
+/* An item reached from the top glows for a moment. */
+.pl-item,
+.pl-routebox {
+  scroll-margin: 90px 0 120px;
+}
+.pl-glow {
+  animation: pl-glow 1.6s ease-out;
+}
+@keyframes pl-glow {
+  0%,
+  30% {
+    box-shadow: 0 0 0 3px var(--teal-fill);
+    background: var(--teal2);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+.pl-item.pl-glow {
+  border-radius: 10px;
+}
+/* No replies yet: a quiet speech mark in the item's corner instead of a "Reply" line. */
+.pl-item {
+  position: relative;
+}
+.pl-replies.none:not([open]) {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+}
+.pl-replies.none:not([open]) > summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.pl-replies.none:not([open]) > summary .icon {
+  width: 17px;
+  height: 17px;
+}
+.pl-item:has(> .pl-replies.none:not([open])),
+.pl-item > div:has(> .pl-replies.none:not([open])) {
+  padding-bottom: 6px;
+}
+.pl-item:has(> .pl-replies.none:not([open])) > .pl-acts,
+.pl-item > div:has(> .pl-replies.none:not([open])) > .pl-acts,
+.pl-item:has(> .pl-replies.none:not([open])) > .pl-opts,
+.pl-item:has(> .pl-replies.none:not([open])) > :nth-last-child(2) {
+  padding-right: 40px;
+}
+.pl-reply > span:not(.st-avatar) {
+  flex: 1;
+  min-width: 0;
+}
+.pl-reply > .st-avatar {
+  flex: none;
+}
+/* Up to date says nothing on screen: only a change still waiting, or no signal, shows. */
+.pl-sync.ok .icon {
+  display: none;
+}
+@media (min-width: 700px) {
+  .pl-need {
+    max-width: 620px;
+  }
 }

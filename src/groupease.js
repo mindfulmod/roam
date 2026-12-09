@@ -20,7 +20,8 @@ const GE_WHAT = {
   back: ['Paid back', 'coin'],
 };
 const GE_LEVELS = { 1: 'Gentle', 2: 'Usual', 3: 'Big day' };
-const GE_SEEN_KEY = 'tr-plan-seen';
+const GE_SEEN_KEY = 'tr-plan-seen',
+  GE_DONE_KEY = 'tr-plan-done';
 let geOpen = '', // which of our sheets is open: 'meet' or 'money'
   geMoney = { what: 'food', paid: '', for: null, cur: '' },
   geMeet = { where: '', when: 60, time: '', here: null },
@@ -474,15 +475,26 @@ function geWatch() {
 }
 
 // ---------------------------------------------------------------- what is new in the plan
-function geSeenStamp(trip) {
-  if (geSeenAt.trip === trip && Date.now() - geSeenAt.stamped < 10 * 60e3) return geSeenAt.at;
-  let all = {};
+// When this phone last looked at a trip's plan, and what was done then. Read once a visit: a
+// visit is the plan opened again (fresh) at least ten minutes after the last one, so the plan
+// drawn again while someone reads it keeps its "New" marks.
+function geSeenStamp(trip, fresh = false) {
+  if (geSeenAt.trip === trip && !(fresh && Date.now() - geSeenAt.stamped >= 10 * 60e3))
+    return geSeenAt.at;
+  let all = {},
+    done = null;
   try {
     all = JSON.parse(localStorage.getItem(GE_SEEN_KEY) || '{}') || {};
+    done = (JSON.parse(localStorage.getItem(GE_DONE_KEY) || '{}') || {})[trip] || null;
   } catch (e) {
     all = {};
   }
-  geSeenAt = { trip, at: all[trip] || '', stamped: Date.now() };
+  geSeenAt = {
+    trip,
+    at: all[trip] || '',
+    stamped: Date.now(),
+    done: Array.isArray(done) ? new Set(done) : null,
+  };
   all[trip] = new Date().toISOString();
   try {
     localStorage.setItem(GE_SEEN_KEY, JSON.stringify(all));
