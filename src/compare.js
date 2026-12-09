@@ -275,10 +275,7 @@ function renderCompare(arg = '') {
   cpWatchNames();
 }
 
-// A picture for a feel tag from the city's own places: the first (best ranked) place whose name
-// or summary fits the tag's pattern and has a photo; else the city's photo for its first tag.
-const FEEL = DATA.feel || {},
-  feelRe = {};
+const FEEL = DATA.feel || {};
 // A tag no place pictures gets a drawn icon near its meaning.
 const FEEL_ICON = [
   [/beach|surf|island|resort|lagoon|sunset|diving|cenote/, 'sun'],
@@ -306,15 +303,12 @@ const FEEL_ICON = [
   ],
 ];
 const feelIcon = (tag) => FEEL_ICON.find(([re]) => re.test(tag))?.[1] || 'compass';
+// The city's own picture for the tag (c.fp, picked at build by scripts/feel-pics.mjs, the same one
+// its feel path shows); a city's first feel falls back on its cover, others on an icon.
 function feelPhoto(c, tag) {
-  const t = FEEL[tag];
-  if (!t) return null;
-  // Patterns match from the start of a word: "art" in "Vatican Museums", not in "part" or "start".
-  const re = (feelRe[tag] ??= new RegExp(`(?:^|[^\\p{L}])(?:${t.find})`, 'iu')),
-    hit = c.items
-      .map((x) => P[x.id])
-      .find((p) => p && PHOTO[p.id] && re.test(p.name + ' ' + (p.summary || '')));
-  return hit ? hit.id : c.feel?.[0] === tag && PHOTO[c.id] ? c.id : null;
+  if (!FEEL[tag]) return null;
+  const pic = feelPic(c, tag);
+  return pic !== c.id ? pic : c.feel?.[0] === tag && PHOTO[c.id] ? c.id : null;
 }
 
 // On a city page: "Torn between?" with the nearby cities most like it, one tap to side by side.

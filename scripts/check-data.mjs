@@ -471,6 +471,14 @@ for (const id of meta.cityOrder) {
       err(`moods tag ${t}: find is not a valid pattern`);
     }
   }
+  // notPic: places checked by eye whose photo does not show the tag (scripts/feel-pics.mjs).
+  const placeIds = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) placeIds.add(p.id);
+  for (const [t, list] of Object.entries(md.notPic || {})) {
+    if (!md.tags[t]) err(`moods notPic: unknown tag ${t}`);
+    for (const id of list) if (!placeIds.has(id)) err(`moods notPic ${t}: no place ${id}`);
+  }
   for (const [key, ids] of seen)
     if (ids.length > 3)
       err(`moods: ${ids.length} cities share the feel "${key}" (${ids.join(', ')})`);

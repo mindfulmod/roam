@@ -1,5 +1,8 @@
 let routePath = '',
   prevRoutePath = null;
+// The pages walked through, so going back two steps (city -> feel path -> home) still lands
+// where you were on each page, not only the one just left.
+const routeTrail = [];
 // Where the city tabs sit in the page when not stuck (their sticky offset taken off), and the
 // current scroll. Used to keep your place when the tab changes.
 function cityTabsSpot() {
@@ -82,9 +85,17 @@ function route() {
   // Switching Sights, Food or Shopping on the same city keeps your place: the page stays where
   // it was, or, if you had scrolled into the list, the new list starts just under the tabs.
   const keep = parts[0] === 'city' && routePath === path ? cityTabsSpot() : null,
-    // Going back to the page you just came from (Back, or its own back link) also keeps your place.
-    back = path !== routePath && path === prevRoutePath;
-  if (path !== routePath) prevRoutePath = routePath;
+    // Going back to a page you came through (Back, or its own back link) also keeps your place.
+    back = path !== routePath && path === routeTrail.at(-2);
+  if (path !== routePath) {
+    prevRoutePath = routePath;
+    if (back) routeTrail.pop();
+    else {
+      if (!routeTrail.length) routeTrail.push(routePath);
+      routeTrail.push(path);
+      if (routeTrail.length > 30) routeTrail.shift();
+    }
+  }
   routePath = path;
   if (!keep) window.scrollTo(0, 0);
   // On a first visit only the home page can draw before the rest of the words and code arrive

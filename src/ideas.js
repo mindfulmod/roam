@@ -4,7 +4,10 @@
 // scripts/build.mjs), so a path reads as photos of the thing itself rather than skylines.
 const IDEA_STEP = 12;
 let feelIndex = null,
-  ideaShown = IDEA_STEP;
+  ideaShown = IDEA_STEP,
+  // The path the shown count is for: coming back to it (Back from a city) keeps what you had
+  // opened with Show more, so your place in the page is still there.
+  ideaFor = '';
 const feelTileCache = {};
 
 // Cities by tag, each list in data order.
@@ -21,6 +24,8 @@ function feelPic(c, tag) {
   const k = c.fp?.[(c.feel || []).indexOf(tag)];
   return k >= 0 && c.items[k] ? c.items[k].id : c.id;
 }
+// The photo itself is of the thing (its caption names it), not just a place that has it.
+const feelSure = (c, tag) => (c.fs >> (c.feel || []).indexOf(tag)) & 1;
 // Good that month: the tag's own season where it has one (northern lights, snow), else the city's
 // best months.
 function feelGood(c, tag, m) {
@@ -41,8 +46,10 @@ function feelPath(tag, m) {
       rank(a) - rank(b),
   );
 }
-// The tags worth a path this month: at least four cities, most of them at their best then.
-// Each tile shows a different city, so the row never repeats a picture.
+// The tags worth a path this month: at least four cities, most of them at their best then. Feels
+// with a season of their own (northern lights, snow) lead while it is on: that month is the
+// reason to go. Each tile shows a different city, its surest picture first, so the row never
+// repeats a picture.
 function feelTiles(m, n = 12) {
   if (feelTileCache[m + '/' + n]) return feelTileCache[m + '/' + n];
   const used = new Set();
@@ -50,7 +57,8 @@ function feelTiles(m, n = 12) {
     .map((tag) => {
       const list = feelCities(tag),
         good = list.filter((c) => feelGood(c, tag, m)).length;
-      return { tag, n: list.length, good, score: good / Math.sqrt(list.length || 1) };
+      const own = DATA.feel[tag].months?.includes(m) ? 2 : 1;
+      return { tag, n: list.length, good, score: (own * good) / Math.sqrt(list.length || 1) };
     })
     .filter((x) => x.n >= 4 && x.good >= 2)
     .sort((a, b) => b.score - a.score || b.n - a.n)
@@ -58,6 +66,7 @@ function feelTiles(m, n = 12) {
     .map((x) => {
       const path = feelPath(x.tag, m),
         c =
+          path.find((c) => !used.has(c.id) && feelSure(c, x.tag)) ||
           path.find((c) => !used.has(c.id) && feelPic(c, x.tag) !== c.id) ||
           path.find((c) => !used.has(c.id)) ||
           path[0];
@@ -109,10 +118,11 @@ function feelCardsHtml(list, tag, m) {
 // #/feel/<tag>?m=<month>: the path itself, with a month row to see it another time of year.
 function renderFeel(tag, params, keep = false) {
   headerActive('explore');
-  if (!keep) ideaShown = IDEA_STEP;
   if (!DATA.feel?.[tag]) return (location.hash = '#/');
-  const m = Number(params?.get('m')) || ideaMonth(),
-    list = feelPath(tag, m),
+  const m = Number(params?.get('m')) || ideaMonth();
+  if (!keep && ideaFor !== tag + m) ideaShown = IDEA_STEP;
+  ideaFor = tag + m;
+  const list = feelPath(tag, m),
     good = list.filter((c) => feelGood(c, tag, m)),
     later = list.filter((c) => !feelGood(c, tag, m)),
     near = feelNear(tag),
