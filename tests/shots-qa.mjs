@@ -325,7 +325,7 @@ const scenes = {
   helptoday: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T10:00:00',
-    click: '[data-action="help"]',
+    click: '.rd-help [data-action="help"]',
   }),
   psdays: plain('#/trip', {
     state: { ...TRIP, startDate: '' },
@@ -555,7 +555,7 @@ const scenes = {
   sfhelp: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T19:30:00',
-    click: '[data-action="help"]',
+    click: '.rd-help [data-action="help"]',
   }),
   // At the border (#280): the Practical card per kind of entry, and Ready to go's three rows for
   // a Schengen trip, an Asia trip, a passport that runs out, a UK home and a trip into Canada.

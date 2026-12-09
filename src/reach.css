@@ -1,0 +1,143 @@
+/* One-handed reach (Dec 2026). Travellers hold the phone in one hand while walking, carrying bags
+   or standing on a train, so on phones the things used most on the trip sit where a thumb lands:
+   near the bottom, never only at the top of a tall screen. */
+
+/* Sheets: a second, round Close waits in the bottom corner once the sheet is scrolled. It rides on
+   a zero-height sticky strip at the end of the sheet, so it takes no room and adds no scroll. */
+.modal-thumb {
+  display: none;
+}
+@media (max-width: 760px) {
+  .modal-thumb {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    height: 0;
+    pointer-events: none;
+  }
+  .modal-down {
+    position: absolute;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 6px 18px #22201d33;
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+  .modal-down .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .modal.scrolled .modal-down {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  /* Sheets with their own bottom bar (a place: Save, Map, Google Maps): sit just above it. */
+  .modal:has(.sheet-actions) .modal-down,
+  .modal:has(.filter-actions) .modal-down,
+  .modal:has(.modal-main-actions) .modal-down {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  /* Map: Overview, Street detail and Near me move from under the search to the lower right,
+     just above the list sheet, where the thumb already is when panning the map. */
+  .mapcanvas .map-top {
+    top: auto;
+    bottom: 112px;
+    transition: opacity 0.15s ease;
+  }
+  /* A place card covers that corner; the controls step aside until it closes. */
+  body:has(.mapaside.has-card) .mapcanvas .map-top {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Today on the trip: "What now?" plus "I'm here" and Help ride just above the tab bar while the
+     top of the card is read, then settle into their place in the card as it scrolls by. */
+  .rd-dock {
+    position: sticky;
+    bottom: calc(var(--tabbar-h) + 8px);
+    z-index: 30;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+    gap: 6px;
+    margin: 14px -10px 0;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--k-fffffff5-s);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 22px #22201d24;
+  }
+  .rd-dock:not(:has(.nn-row)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rd-dock .nn-row {
+    margin: 0;
+  }
+  .rd-dock .nn-q {
+    margin: 2px 0 4px 6px;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .rd-dock .nn-moods {
+    gap: 6px;
+  }
+  .rd-dock .nn-mood,
+  .rd-dock-btn {
+    min-height: 56px;
+    gap: 2px;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+  .rd-dock .nn-mood .icon,
+  .rd-dock-btn .icon {
+    width: 22px;
+    height: 22px;
+  }
+  .rd-dock-more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .rd-dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    background: var(--k-fff-s);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .rd-dock-btn .icon {
+    color: var(--teal);
+  }
+  .rd-dock-btn:active {
+    transform: scale(0.97);
+  }
+}
+@media (min-width: 761px) {
+  .rd-dock-more {
+    display: none;
+  }
+}
