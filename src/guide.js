@@ -245,7 +245,11 @@ function cityGuide(c) {
   const rules = [...(gg.rules || []), ...(kk.rules || [])];
   if (rules.length)
     rows.push(['in', qgRow('rules', 'sign', 'Local rules', '', '', '', qgList(rules))]);
-  if (kk.dress) rows.push(['in', qgRow('dress', 'shirt', 'Manners', '', esc(kk.dress))]);
+  if (kk.dress || c.manners)
+    rows.push([
+      'in',
+      qgRow('dress', 'hand', 'Manners', '', esc(kk.dress || ''), '', etJump(c) || ''),
+    ]);
   // Seeing
   if (gg.views || views.length)
     rows.push([

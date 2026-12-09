@@ -1,0 +1,167 @@
+/* Local manners (src/manners.js): do and don't tiles, each a drawn picture with a rubber stamp,
+   then short step folds for holy places, baths and homes. Same paper ticket family as Fair prices. */
+.etcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.etcard .mv-sub {
+  margin-top: 14px;
+}
+.et-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+/* Wider screens: the don'ts start their own row under the dos. */
+@media (min-width: 601px) {
+  .et-dont.et-first {
+    grid-column-start: 1;
+  }
+}
+@media (max-width: 600px) {
+  .et-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* A tile: the picture and its stamp on one line, the words under them. */
+.et-t {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: start;
+  column-gap: 8px;
+  row-gap: 4px;
+  padding: 10px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+}
+.et-t b,
+.et-t small {
+  grid-column: 1 / -1;
+}
+.et-t b {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.et-t small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+/* The picture: a paper disc with the drawn icon, and a small tick or no-sign pinned to it. */
+.et-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--ink);
+}
+.et-pic > .icon {
+  width: 28px;
+  height: 28px;
+}
+.et-mark {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+.et-mark .icon {
+  width: 14px;
+  height: 14px;
+}
+.et-do .et-mark {
+  color: var(--teal);
+}
+.et-dont .et-pic {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.et-dont .et-mark {
+  color: var(--ink);
+  --icon-acc: var(--ink);
+}
+/* "Do" and "Don't" are rubber stamps, pressed a little crooked. */
+.et-stamp {
+  justify-self: start;
+  padding: 1px 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  rotate: -4deg;
+  filter: url(#st-ink);
+}
+.et-do .et-stamp {
+  color: var(--teal);
+}
+.et-dont .et-stamp {
+  color: var(--ink);
+  rotate: 3deg;
+}
+.et-steps {
+  margin-top: 2px;
+}
+
+/* Place sheet: "How to visit" for a holy place or a bath, folded under the glance tiles. */
+.et-place {
+  margin: 12px 0;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  padding: 0 12px;
+}
+.et-place > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  cursor: pointer;
+  list-style: none;
+}
+.et-place > summary::-webkit-details-marker {
+  display: none;
+}
+.et-place > summary > .icon:first-child {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.et-place > summary > span {
+  flex: 1;
+  display: grid;
+}
+.et-place > summary small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.et-place > summary b {
+  font-size: 16px;
+}
+.et-place > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.et-place[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.et-place .et-steps {
+  padding-bottom: 12px;
+}

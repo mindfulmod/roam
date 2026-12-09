@@ -132,7 +132,7 @@ function guideOrCards(c) {
       !guide && ['bag', 'What to bring home', c.buyTip],
       ['sun', 'When to go', c.seasonNote],
     ].filter((x) => x && x[2]);
-  return `${guide}${entryHtml(c)}${wxCityHtml(c)}${arriveHtml(c)}${aroundHtml(c)}${eatHtml(c)}${cityMoney(c)}${fairHtml(c)}${safeHtml(c)}${soloHtml(c)}${helpCard(c)}${leaveHtml(c)}<div class="infogrid">${cards
+  return `${guide}${entryHtml(c)}${wxCityHtml(c)}${arriveHtml(c)}${aroundHtml(c)}${eatHtml(c)}${cityMoney(c)}${fairHtml(c)}${mannersHtml(c) || ''}${safeHtml(c)}${soloHtml(c)}${helpCard(c)}${leaveHtml(c)}<div class="infogrid">${cards
     .map(
       ([i, t, b]) =>
         `<section class="infocard"><h3>${icon(i)}${esc(t)}</h3>${foldText(b)}</section>`,
