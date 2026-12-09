@@ -1131,6 +1131,46 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Easy on the legs (data/legs.json, src/legs.js): known cities and places, scales, short words,
+// icons the app draws, https sources.
+{
+  const lg = await readJson('data/legs.json'),
+    icons = new Set(
+      (await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8'))
+        .match(/^  [a-z]+(?=:)/gm)
+        .map((x) => x.trim()),
+    ),
+    cityOf = new Map();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) cityOf.set(p.id, id);
+  if (!lg.checked) err('legs: no checked date');
+  const KEYS = ['hills', 'ground', 'lift', 'lw', 'easy', 'rest', 'help', 'bags', 'src'];
+  for (const [id, v] of Object.entries(lg.cities)) {
+    const w = `legs ${id}`;
+    if (!meta.cityOrder.includes(id)) err(`${w}: no city of ours`);
+    for (const f of ['hills', 'ground']) if (![0, 1, 2].includes(v[f])) err(`${w}: ${f} 0-2`);
+    if ('lift' in v && (![0, 1, 2, 3].includes(v.lift) || !v.lw || v.lw.length > 64))
+      err(`${w}: lift 0-3 with lw, one short line`);
+    if ('lw' in v && !('lift' in v)) err(`${w}: lw without lift`);
+    if (!v.easy?.length || v.easy.length > 3) err(`${w}: 1-3 easier ways`);
+    for (const e of v.easy || [])
+      if (!icons.has(e[0]) || !e[1] || e[1].length > 72) err(`${w}: easy [icon, short words]`);
+    for (const f of ['rest', 'help', 'bags'])
+      if (v[f] && v[f].length > 96) err(`${w}: ${f}, one short line`);
+    for (const s of v.src || [])
+      if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err(`${w}: src {title, https url}`);
+    const extra = Object.keys(v).filter((x) => !KEYS.includes(x));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+  for (const [id, v] of Object.entries(lg.places)) {
+    const w = `legs ${id}`;
+    if (!cityOf.has(id)) err(`${w}: no place of ours`);
+    if (!Array.isArray(v) || v.length < 2 || v.length > 3 || ![0, 1, 2].includes(v[0]))
+      err(`${w}: [climb 0-2, what, easier?]`);
+    if (!v[1] || v[1].length > 64) err(`${w}: what, one short line`);
+    if (v[2] !== undefined && (!v[2] || v[2].length > 80)) err(`${w}: easier, one short line`);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

@@ -1,5 +1,5 @@
 // The Practical tab as a calm board of picture tiles. Each card (quick guide, border, weather,
-// phone and power, getting in, where to stay, getting around, eating, money, fair prices, manners, after dark,
+// phone and power, getting in, where to stay, getting around, eating, money, fair prices, manners, legs, after dark,
 // on your own, help, going home, festivals) folds into one tile: a drawn badge or a photo, a name
 // and one fact. A tap opens the whole card across the row; nothing is left out, only folded.
 // Tiles sit in the order a trip runs: before you go, arriving, day to day, leaving. When the city
@@ -192,6 +192,7 @@ function prTiles(c) {
     c.manners ? `${c.manners.do.length + c.manners.dont.length} do and don’t` : '',
     icon('hand'),
   );
+  add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
   add(
     'safe',
     'days',

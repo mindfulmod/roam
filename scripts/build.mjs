@@ -34,6 +34,7 @@ const guide = await readJson('data/guide.json'),
   safe = await readJson('data/safe.json'),
   fair = await readJson('data/fair.json'),
   manners = await readJson('data/manners.json'),
+  legs = await readJson('data/legs.json'),
   solo = await readJson('data/solo.json'),
   kids = await readJson('data/kids.json'),
   entry = await readJson('data/entry.json'),
@@ -91,6 +92,8 @@ for (const c of cities) {
       dont: [...(mc.dont || []), ...mk.dont].slice(0, 4),
     };
   }
+  // Easy on the legs (data/legs.json, src/legs.js): hills, underfoot, lifts, easier ways.
+  if (legs.cities[c.id]) c.legs = legs.cities[c.id];
   // On your own (data/solo.json, src/solo.js): eating alone in the country, the city's own
   // notes over it, and the city's places that are easy alone.
   const so = solo.countries[c.country];
@@ -124,6 +127,9 @@ for (const c of cities)
 // shut, a calmer place nearby.
 const crowds = (await readJson('data/crowd.json')).places;
 for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = crowds[it.id];
+// How much climbing a sight takes, and the easier way (data/legs.json, src/legs.js).
+for (const c of cities)
+  for (const it of c.items) if (legs.places[it.id]) it.legs = legs.places[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -255,6 +261,7 @@ const CITY_DETAIL = [
   'safe',
   'fair',
   'manners',
+  'legs',
   'solo',
   'kids',
   'entry',
@@ -429,6 +436,7 @@ const MORE_ITEM = [
   'roof',
   'when',
   'crowd',
+  'legs',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
@@ -509,6 +517,7 @@ const CSS_FILES = [
   ['src/safe.css', true],
   ['src/fair.css', true],
   ['src/manners.css', true],
+  ['src/legs.css', true],
   ['src/solo.css', true],
   ['src/kids.css', true],
   ['src/entry.css', true],

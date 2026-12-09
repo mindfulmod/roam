@@ -239,6 +239,9 @@ const ICONS = {
     f: ring(12, 19.6, 1.4),
   },
   contrast: { d: ring(12, 12, 9), m: 'M12 3a9 9 0 0 1 0 18Z' },
+  stairs: { d: 'M2.5 20.5h5v-5h4.5v-5h4.5v-5h5', a: 'M3.5 13 14.5 3.5' },
+  bench: { d: 'M3 13h18M5.5 13v6.5M18.5 13v6.5', a: 'M4.5 8.5h15' },
+  lift: { d: 'M5 3h14v18H5Z', a: 'M9 10.5l3-3.2 3 3.2M9 13.5l3 3.2 3-3.2' },
 };
 
 let iconMasked = false;
