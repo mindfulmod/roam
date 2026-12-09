@@ -154,7 +154,7 @@ function renderCompare(arg = '') {
       if (kind === 'mood')
         return `<span class="cp-mood">${photoTag(moodCover(k), '', true, true)}<small>${MOODS.find((x) => x[0] === k)[1]}</small></span>`;
       const pic = feelPhoto(c, k);
-      return `<span class="cp-mood">${pic ? photoTag(pic, '', true, true) : `<span class="photo cp-mood-ico" aria-hidden="true">${icon('heart')}</span>`}<small>${esc(FEEL[k]?.label || k)}</small></span>`;
+      return `<span class="cp-mood">${pic ? photoTag(pic, '', true, true) : `<span class="photo cp-mood-ico" aria-hidden="true">${icon(feelIcon(k))}</span>`}<small>${esc(FEEL[k]?.label || k)}</small></span>`;
     };
 
   const heads = `<div class="cp-heads" style="--n:${n}">${cs
@@ -195,7 +195,11 @@ function renderCompare(arg = '') {
           'day',
           'wallet',
           'A day, each',
-          f.map((x) => (x.day ? `<b class="cp-big">${esc(cash(x.day))}</b>` : '–')),
+          f.map((x, i) =>
+            x.day
+              ? `<b class="cp-big">${esc(cash(x.day))}</b>${cs[i].dayFee ? `<small>with ${esc(cs[i].dayFee)}</small>` : ''}`
+              : '–',
+          ),
           best.day,
         )
       : '',
@@ -275,10 +279,38 @@ function renderCompare(arg = '') {
 // or summary fits the tag's pattern and has a photo; else the city's photo for its first tag.
 const FEEL = DATA.feel || {},
   feelRe = {};
+// A tag no place pictures gets a drawn icon near its meaning.
+const FEEL_ICON = [
+  [/beach|surf|island|resort|lagoon|sunset|diving|cenote/, 'sun'],
+  [/boat|whale|harbour|fjord|canal/, 'ship'],
+  [/wildlife|bird|safari|camel/, 'paw'],
+  [
+    /food|dining|tapas|curry|bbq|beef|ramen|pizza|paella|seafood|dim-sum|spice|chocolate|market/,
+    'food',
+  ],
+  [/cafe|coffee|tea|wine|beer|pub|sake|whisky|tequila/, 'cup'],
+  [/night|stargaz|northern|live-music|casino|show|theatre|opera|film|dance|flamenco/, 'moon'],
+  [
+    /hik|mountain|volcano|glacier|canyon|cliff|desert|dune|cave|climb|forest|jungle|waterfall|lake|river|boulder|adventure|paraglid|balloon/,
+    'walk',
+  ],
+  [/snow/, 'snow'],
+  [/hot-spring|sauna|wellness/, 'drop'],
+  [/train|tram/, 'train'],
+  [/cycl/, 'route'],
+  [/craft|shopping/, 'bag'],
+  [/skyline|viewpoint|design|tech|art|mural/, 'eye'],
+  [
+    /castle|ruin|temple|church|palace|old-town|museum|monaster|mosque|shrine|pilgrim|colonial|college|monument|peace|indigenous|bridge/,
+    'book',
+  ],
+];
+const feelIcon = (tag) => FEEL_ICON.find(([re]) => re.test(tag))?.[1] || 'compass';
 function feelPhoto(c, tag) {
   const t = FEEL[tag];
   if (!t) return null;
-  const re = (feelRe[tag] ??= new RegExp(t.find, 'i')),
+  // Patterns match from the start of a word: "art" in "Vatican Museums", not in "part" or "start".
+  const re = (feelRe[tag] ??= new RegExp(`(?:^|[^\\p{L}])(?:${t.find})`, 'iu')),
     hit = c.items
       .map((x) => P[x.id])
       .find((p) => p && PHOTO[p.id] && re.test(p.name + ' ' + (p.summary || '')));

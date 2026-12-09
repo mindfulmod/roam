@@ -40,7 +40,7 @@ function mnFmt(n, cur, display = 'narrowSymbol') {
       new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: cur,
-        currencyDisplay: display,
+        currencyDisplay: cur === 'XPF' ? 'code' : display,
         maximumFractionDigits: Math.abs(n) < 10 && n % 1 ? 2 : 0,
       }).format(n)
     );
@@ -56,7 +56,7 @@ function mnShort(n, cur) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: cur,
-      currencyDisplay: 'narrowSymbol',
+      currencyDisplay: cur === 'XPF' ? 'code' : 'narrowSymbol',
       notation: 'compact',
       minimumFractionDigits: 0,
       maximumFractionDigits: 1,
@@ -82,9 +82,9 @@ function mnHomeRange(r, cur) {
   return a === b ? `≈ ${a}` : `≈ ${a}–${b.replace(/^[^\d]+/, '')}`;
 }
 function mnRange(r, cur) {
-  return r[0] === r[1]
-    ? mnFmt(r[0], cur)
-    : `${mnFmt(r[0], cur)}–${mnFmt(r[1], cur).replace(/^[^\d]+/, '')}`;
+  // Eight-digit amounts (Iranian rials) read as "IRR 19M–41M".
+  const f = mnFmt(r[1], cur).length > 12 ? mnShort : mnFmt;
+  return r[0] === r[1] ? f(r[0], cur) : `${f(r[0], cur)}–${f(r[1], cur).replace(/^[^\d]+/, '')}`;
 }
 // Three everyday amounts in the local money, near a coffee, a meal and a big day out.
 function mnSteps(cur) {
@@ -147,7 +147,7 @@ function cityMoney(c) {
     },
     ...(home ? MN_FX_SRC : []),
   ];
-  return `<section class="moneycard" id="city-money" aria-labelledby="mn-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('wallet')}</span><div><h3 id="mn-h-${c.id}">Money</h3><p class="mn-cur">${esc(mnCurName(cur))}</p></div></header><div class="mn-day"><small>A day, each</small><b>${esc(mnRange(c.dailyBudget, cur))}</b>${home ? `<span class="mn-home">${esc(home)}</span>` : ''}<span class="mn-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, getting around, sights</span></span></div>${chips.length ? `<div class="mn-chips">${chips.join('')}</div>` : ''}${check}<details class="soft-fold mn-more"><summary>Money tips</summary><ul class="mn-tips">${tips.join('')}</ul><p class="mn-fine">${esc(c.budgetNote || 'Hotels, flights, shopping and big tours are extra.')} Rough ranges, not quotes.</p><p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p></details></section>`;
+  return `<section class="moneycard" id="city-money" aria-labelledby="mn-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('wallet')}</span><div><h3 id="mn-h-${c.id}">Money</h3><p class="mn-cur">${esc(mnCurName(cur))}</p></div></header><div class="mn-day"><small>A day, each</small><b>${esc(mnRange(c.dailyBudget, cur))}</b>${home ? `<span class="mn-home">${esc(home)}</span>` : ''}<span class="mn-what">${icon('food')}${icon('train')}${icon('pin')}<span>Food, getting around, sights${c.dayFee ? `, ${esc(c.dayFee)}` : ''}</span></span></div>${chips.length ? `<div class="mn-chips">${chips.join('')}</div>` : ''}${check}<details class="soft-fold mn-more"><summary>Money tips</summary><ul class="mn-tips">${tips.join('')}</ul><p class="mn-fine">${esc(c.budgetNote || 'Hotels, flights, shopping and big tours are extra.')} Rough ranges, not quotes.</p><p class="qg-src">${srcs.map((s) => external(s.url, esc(s.title) + ' ↗')).join(' · ')}</p></details></section>`;
 }
 // Credit for the rates (the Bank of Canada asks to be named; ours are converted through US dollars).
 const MN_FX_SRC = [

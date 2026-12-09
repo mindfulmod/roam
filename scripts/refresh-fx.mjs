@@ -49,6 +49,7 @@ export const PEGS = [
   ['MOP', 'HKD', 1.03],
   ['NAD', 'ZAR', 1],
   ['NPR', 'INR', 1.6],
+  ['XPF', 'EUR', 119.332],
 ];
 
 // Bank of Canada: series FXJPYCAD = Canadian dollars for one yen, newest observation last.

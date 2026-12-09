@@ -567,7 +567,7 @@ function tripCost() {
     plus(
       add(
         'Food, local transport & sights',
-        `${range(c.dailyBudget, c.currency)} a person a day`,
+        `${range(c.dailyBudget, c.currency)} a person a day${c.dayFee ? `, with ${esc(c.dayFee)}` : ''}`,
         x.parts.daily,
       ),
     );
@@ -601,7 +601,7 @@ function tripReceipt() {
     l.head
       ? `<div class="rc-city">${l.head}</div>`
       : `<div class="rc-line ${l.cls}"><span>${l.label}<small>${l.sub}</small></span><b>${cash(style === 'comfort' ? l.r[1] : l.r[0])}</b></div>`;
-  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${style === 'comfort' ? 'comfortable' : 'thrifty'} · ${S.startDate ? 'priced for your dates' : budgetMonth() ? `priced for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">Add where you’re leaving from</button>`}${lines.map(row).join('')}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}range ${cash(total[0])}–${cash(total[1])}</p>${budget ? `<p class="rc-fit fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} under your ${cash(budget)} budget` : `${cash(est - budget)} over your ${cash(budget)} budget`}</p>` : ''}<p class="rc-note">Rough averages, not live prices. Not included: shopping, big tours, park fees, insurance. <button class="inline-link" data-action="bud-method">How we estimate</button></p>${tripPriceLinks()}</div>`;
+  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${style === 'comfort' ? 'comfortable' : 'thrifty'} · ${S.startDate ? 'priced for your dates' : budgetMonth() ? `priced for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">Add where you’re leaving from</button>`}${lines.map(row).join('')}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}range ${cash(total[0])}–${cash(total[1])}</p>${budget ? `<p class="rc-fit fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} under your ${cash(budget)} budget` : `${cash(est - budget)} over your ${cash(budget)} budget`}</p>` : ''}<p class="rc-note">Rough averages, not live prices. Not included: shopping, big tours, ${S.trip.some((id) => C[id]?.dayFee) ? 'other park fees' : 'park fees'}, insurance. <button class="inline-link" data-action="bud-method">How we estimate</button></p>${tripPriceLinks()}</div>`;
 }
 // Which month a city in the planned trip is priced for: its arrival month once the trip has a
 // start date, otherwise the month picked in the budget settings (or the yearly average).
