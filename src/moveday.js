@@ -14,7 +14,7 @@
 // bigUrl?, rise?}}, cities{id:{drop, url}}, legs{"a|b":{by, line, at{id:station}, min[a,b],
 // cost?[a,b], cur? (cost's money when not the first city's), seat book|both|free,
 // opens? ex|month|bus|{months, about?, at?}|{text}, gate? (minutes early: Eurostar passports, Spain's
-// bag X-ray), big?, view?{toId:words}, tip?, url}}}. Kits may carry rule (bag rules line) and
+// bag X-ray), big?, view?{toId:words}, tip?, rule? (bag rules of this line, over the kit's), url}}}. Kits may carry rule (bag rules line) and
 // send.days (days until sent bags arrive; the day-before nudge is for next-day services only),
 // attached by build.mjs as c.moves (by the other city's id), c.moveKit and c.moveDrop
 // (CITY_DETAIL, so the trip's offline copy keeps them).
@@ -32,6 +32,8 @@ const TV_TO_STATION = 30,
 // 16 Oct 2026); the unreserved fares stay as they are.
 const TV_RISE = ['2027-07-01', 'Nozomi fares go up for tickets bought from 1 Jul 2027'];
 
+// A price range keeps its two ends together: "¥400–1,000" never breaks at the dash.
+const tvNb = (s) => String(s).replace(/(\S)–(\S)/g, '$1\u2060–\u2060$2');
 const tvKit = (c) => c?.moveKit || TV_KIT;
 // Flights have their own help (Airport steps, Getting in), so a move by air with no stored facts
 // keeps its one line.
@@ -236,9 +238,10 @@ function tvBagsHtml(a, b) {
   const k = tvKit(a),
     cur = a.currency,
     drop = b.moveDrop,
+    rule = tvLeg(a, b)?.rule || k.rule,
     rows = [
       ['key', 'Keep at the stay', k.keep],
-      k.rule && ['info', 'Bag rules', k.rule],
+      rule && ['info', 'Bag rules', rule],
       (k.locker || k.lockerNote) && [
         'bag',
         `Station locker${k.locker ? ` · ${mnRange(k.locker, cur)}` : ''}`,
@@ -256,7 +259,7 @@ function tvBagsHtml(a, b) {
     drop && external(drop.url, `${esc(b.name)} bag service ↗`),
     tvLeg(a, b)?.big && k.bigUrl && external(k.bigUrl, 'Big bags on the Shinkansen ↗'),
   ].filter(Boolean);
-  return `<ul class="lv-list">${rows.map(([ico, x, y]) => `<li>${icon(ico)}<span><b>${esc(x)}</b><small>${esc(y)}</small></span></li>`).join('')}</ul>${links.length ? `<p class="lv-links">${links.join(' · ')}</p>` : ''}`;
+  return `<ul class="lv-list">${rows.map(([ico, x, y]) => `<li>${icon(ico)}<span><b>${esc(tvNb(x))}</b><small>${esc(y)}</small></span></li>`).join('')}</ul>${links.length ? `<p class="lv-links">${links.join(' · ')}</p>` : ''}`;
 }
 
 // The whole travel day. Today opens the bags; the day plan keeps them folded.
@@ -277,7 +280,7 @@ function tvTomorrowHtml(a, b) {
   const k = tvKit(a);
   // Only where bags land the next day (Swiss stations take two: the card says so).
   if (!k.send || (k.send.days || 1) !== 1 || !tvLeg(a, b)) return '';
-  return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(mnRange(k.send.cost, a.currency))} a bag at the front desk; they wait for you in ${esc(b.name)}</span></p>`;
+  return `<p class="rd-line tv-send">${icon('bag')}<span>Send big bags today? ${esc(tvNb(mnRange(k.send.cost, a.currency)))} a bag at the front desk; they wait for you in ${esc(b.name)}</span></p>`;
 }
 
 // Ready to go: the moves that need a seat booked, each with the day it opens.

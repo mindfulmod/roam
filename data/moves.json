@@ -34,7 +34,7 @@
       "in": 15,
       "keep": "Most stays keep bags before check-in and after check-out",
       "lockerNote": "Big stations have lockers; bag-storage apps (Bounce, Radical Storage) cover the rest",
-      "rule": "Bags go through an X-ray before the platform: be there 30 min early. Renfe: up to 3 bags; Ouigo charges for big ones."
+      "rule": "Bags go through an X-ray before the platform. Renfe: up to 3 bags; Ouigo charges for big ones."
     },
     "Germany": {
       "out": 11,
@@ -218,7 +218,6 @@
       "cost": [2470, 2470],
       "seat": "book",
       "opens": "month",
-      "tip": "Hakone-Yumoto takes bags to your inn by 3 pm: drop them before noon.",
       "url": "https://www.hakonenavi.jp/hakone-luggage-transport-service/en"
     },
     "hakone|yokohama": {
@@ -547,7 +546,8 @@
         "about": true
       },
       "gate": 75,
-      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "tip": "Passports at the station, so be early.",
+      "rule": "Up to 2 big bags and 1 small each, with your name on them.",
       "url": "https://www.eurostar.com/"
     },
     "brussels|london": {
@@ -564,7 +564,8 @@
         "about": true
       },
       "gate": 75,
-      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "tip": "Passports at the station, so be early.",
+      "rule": "Up to 2 big bags and 1 small each, with your name on them.",
       "url": "https://www.eurostar.com/"
     },
     "amsterdam|london": {
@@ -581,7 +582,8 @@
         "about": true
       },
       "gate": 75,
-      "tip": "2 big bags + 1 small each. Passports at the station, so be early.",
+      "tip": "Passports at the station, so be early.",
+      "rule": "Up to 2 big bags and 1 small each, with your name on them.",
       "url": "https://www.eurostar.com/"
     },
     "amsterdam|paris": {
@@ -597,6 +599,7 @@
         "months": 10,
         "about": true
       },
+      "rule": "Up to 2 big bags and 1 small each, with your name on them.",
       "url": "https://www.eurostar.com/"
     },
     "brussels|paris": {
@@ -612,6 +615,7 @@
         "months": 10,
         "about": true
       },
+      "rule": "Up to 2 big bags and 1 small each, with your name on them.",
       "url": "https://www.eurostar.com/"
     },
     "lyon|paris": {
