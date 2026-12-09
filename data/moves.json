@@ -1,0 +1,466 @@
+{
+  "checked": "Dec 2026",
+  "kits": {
+    "Japan": {
+      "out": 10,
+      "in": 15,
+      "keep": "Stays keep bags free, before check-in and after check-out",
+      "locker": [400, 1000],
+      "lockerNote": "Big lockers fill by 10 am; station bag counters take the rest",
+      "send": {
+        "name": "Takkyubin",
+        "cost": [2500, 3500],
+        "how": "Front desk or a convenience store, the day before. Pack a small bag for that night.",
+        "url": "https://www.japan-guide.com/e/e2278.html"
+      },
+      "big": "Suitcase over 160 cm in all? Book a seat with bag space, or pay ¥1,000 on board.",
+      "bigUrl": "https://global.jr-central.co.jp/en/info/oversized-baggage"
+    }
+  },
+  "cities": {
+    "kyoto": {
+      "drop": "Kyoto Station sends bags to your stay the same day: hand them in before 2 pm.",
+      "url": "https://hands-free.kyoto.travel/service"
+    },
+    "hakone": {
+      "drop": "Hakone-Yumoto Station sends bags to your inn, ready after 3 pm: hand them in before noon.",
+      "url": "https://www.hakonenavi.jp/hakone-luggage-transport-service/en"
+    }
+  },
+  "legs": {
+    "kyoto|tokyo": {
+      "by": "shinkansen",
+      "line": "Nozomi",
+      "at": {
+        "tokyo": "Tokyo or Shinagawa",
+        "kyoto": "Kyoto Station"
+      },
+      "min": [130, 140],
+      "cost": [14170, 14170],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "view": {
+        "kyoto": "Seat E: Mount Fuji, about 40 min out",
+        "tokyo": "Seat E: Mount Fuji, about 1 h 30 in"
+      },
+      "tip": "Hikari is 20 min slower and fine with a JR Pass.",
+      "url": "https://smart-ex.jp/en/"
+    },
+    "osaka|tokyo": {
+      "by": "shinkansen",
+      "line": "Nozomi",
+      "at": {
+        "tokyo": "Tokyo or Shinagawa",
+        "osaka": "Shin-Osaka, then 5 min to Umeda"
+      },
+      "min": [145, 155],
+      "cost": [14720, 14720],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "view": {
+        "osaka": "Seat E: Mount Fuji, about 40 min out",
+        "tokyo": "Seat E: Mount Fuji, about 1 h 45 in"
+      },
+      "tip": "Hikari is 20 min slower and fine with a JR Pass.",
+      "url": "https://smart-ex.jp/en/"
+    },
+    "nagoya|tokyo": {
+      "by": "shinkansen",
+      "line": "Nozomi",
+      "at": {
+        "tokyo": "Tokyo or Shinagawa",
+        "nagoya": "Nagoya Station"
+      },
+      "min": [95, 105],
+      "cost": [11300, 11300],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "view": {
+        "nagoya": "Seat E: Mount Fuji, about 40 min out",
+        "tokyo": "Seat E: Mount Fuji, about 55 min in"
+      },
+      "url": "https://smart-ex.jp/en/"
+    },
+    "kyoto|nagoya": {
+      "by": "shinkansen",
+      "line": "Nozomi or Hikari",
+      "at": {
+        "nagoya": "Nagoya Station",
+        "kyoto": "Kyoto Station"
+      },
+      "min": [35, 40],
+      "seat": "both",
+      "opens": "ex",
+      "big": true,
+      "url": "https://smart-ex.jp/en/"
+    },
+    "kyoto|osaka": {
+      "by": "train",
+      "line": "JR Special Rapid or Hankyu",
+      "at": {
+        "kyoto": "Kyoto Station or Kawaramachi",
+        "osaka": "Osaka (Umeda)"
+      },
+      "min": [30, 45],
+      "cost": [410, 580],
+      "seat": "free",
+      "tip": "Skip 8–9 am, when trains are packed.",
+      "url": "https://www.japan-guide.com/e/e4002.html"
+    },
+    "fuji-five-lakes|tokyo": {
+      "by": "bus",
+      "line": "Highway bus or Fuji Excursion train",
+      "at": {
+        "tokyo": "Shinjuku",
+        "fuji-five-lakes": "Kawaguchiko Station"
+      },
+      "min": [110, 150],
+      "cost": [1800, 4130],
+      "seat": "book",
+      "opens": "bus",
+      "tip": "Big bags ride under the bus. Summer weekends sell out, so book.",
+      "url": "https://www.japan-guide.com/e/e6905.html"
+    },
+    "fuji-five-lakes|hakone": {
+      "by": "bus",
+      "line": "Bus via Gotemba",
+      "at": {
+        "fuji-five-lakes": "Kawaguchiko Station",
+        "hakone": "Gotemba, then Sengokuhara"
+      },
+      "min": [100, 140],
+      "seat": "free",
+      "tip": "Few buses a day: check the last one the night before.",
+      "url": "https://en.wikivoyage.org/wiki/Hakone#Get_in"
+    },
+    "hakone|tokyo": {
+      "by": "train",
+      "line": "Romancecar",
+      "at": {
+        "tokyo": "Shinjuku",
+        "hakone": "Hakone-Yumoto"
+      },
+      "min": [75, 90],
+      "cost": [2470, 2470],
+      "seat": "book",
+      "opens": "month",
+      "tip": "Hakone-Yumoto takes bags to your inn by 3 pm: drop them before noon.",
+      "url": "https://www.hakonenavi.jp/hakone-luggage-transport-service/en"
+    },
+    "hakone|yokohama": {
+      "by": "train",
+      "line": "Tokaido Line, change at Odawara",
+      "at": {
+        "yokohama": "Yokohama Station",
+        "hakone": "Hakone-Yumoto"
+      },
+      "min": [80, 100],
+      "seat": "free",
+      "url": "https://en.wikivoyage.org/wiki/Hakone#Get_in"
+    },
+    "tokyo|yokohama": {
+      "by": "train",
+      "line": "JR or Tokyu line",
+      "at": {
+        "tokyo": "Tokyo, Shibuya or Shinagawa",
+        "yokohama": "Yokohama Station"
+      },
+      "min": [25, 40],
+      "seat": "free",
+      "tip": "Skip the morning rush with big bags.",
+      "url": "https://www.japan-guide.com/e/e3200.html"
+    },
+    "nikko|tokyo": {
+      "by": "train",
+      "line": "Tobu Spacia X",
+      "at": {
+        "tokyo": "Asakusa",
+        "nikko": "Tobu-Nikko"
+      },
+      "min": [110, 130],
+      "seat": "book",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e3801.html"
+    },
+    "hiroshima|kyoto": {
+      "by": "shinkansen",
+      "line": "Nozomi",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "hiroshima": "Hiroshima Station"
+      },
+      "min": [100, 120],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "tip": "Hikari or Sakura (change at Shin-Osaka) is fine with a JR Pass.",
+      "url": "https://smart-ex.jp/en/"
+    },
+    "hiroshima|osaka": {
+      "by": "shinkansen",
+      "line": "Nozomi or Sakura",
+      "at": {
+        "osaka": "Shin-Osaka",
+        "hiroshima": "Hiroshima Station"
+      },
+      "min": [80, 90],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "url": "https://smart-ex.jp/en/"
+    },
+    "hiroshima|kobe": {
+      "by": "shinkansen",
+      "line": "Nozomi or Sakura",
+      "at": {
+        "kobe": "Shin-Kobe",
+        "hiroshima": "Hiroshima Station"
+      },
+      "min": [65, 75],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "url": "https://smart-ex.jp/en/"
+    },
+    "fukuoka|hiroshima": {
+      "by": "shinkansen",
+      "line": "Nozomi or Sakura",
+      "at": {
+        "hiroshima": "Hiroshima Station",
+        "fukuoka": "Hakata"
+      },
+      "min": [60, 70],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "url": "https://smart-ex.jp/en/"
+    },
+    "fukuoka|osaka": {
+      "by": "shinkansen",
+      "line": "Nozomi or Mizuho",
+      "at": {
+        "osaka": "Shin-Osaka",
+        "fukuoka": "Hakata"
+      },
+      "min": [145, 155],
+      "seat": "book",
+      "opens": "ex",
+      "big": true,
+      "url": "https://smart-ex.jp/en/"
+    },
+    "fukuoka|nagasaki": {
+      "by": "train",
+      "line": "Relay Kamome, then Kamome",
+      "at": {
+        "fukuoka": "Hakata",
+        "nagasaki": "Nagasaki Station"
+      },
+      "min": [80, 100],
+      "seat": "book",
+      "opens": "month",
+      "big": true,
+      "tip": "One quick change at Takeo-Onsen, across the platform.",
+      "url": "https://www.japan-guide.com/e/e4400.html"
+    },
+    "nara|osaka": {
+      "by": "train",
+      "line": "Kintetsu or JR Yamatoji",
+      "at": {
+        "osaka": "Namba or Tennoji",
+        "nara": "Kintetsu-Nara"
+      },
+      "min": [40, 50],
+      "seat": "free",
+      "tip": "Kintetsu-Nara is closest to the deer park.",
+      "url": "https://www.japan-guide.com/e/e4100.html"
+    },
+    "kyoto|nara": {
+      "by": "train",
+      "line": "Kintetsu or JR Nara Line",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "nara": "Kintetsu-Nara"
+      },
+      "min": [35, 50],
+      "seat": "both",
+      "opens": "month",
+      "tip": "A Kintetsu limited express seat is a small extra.",
+      "url": "https://www.japan-guide.com/e/e4100.html"
+    },
+    "kobe|osaka": {
+      "by": "train",
+      "line": "JR or Hankyu",
+      "at": {
+        "osaka": "Osaka (Umeda)",
+        "kobe": "Sannomiya"
+      },
+      "min": [25, 35],
+      "seat": "free",
+      "url": "https://www.japan-guide.com/e/e3550.html"
+    },
+    "kobe|kyoto": {
+      "by": "train",
+      "line": "JR Special Rapid",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "kobe": "Sannomiya"
+      },
+      "min": [50, 60],
+      "seat": "free",
+      "url": "https://www.japan-guide.com/e/e3550.html"
+    },
+    "koyasan|osaka": {
+      "by": "train",
+      "line": "Nankai, then cable car",
+      "at": {
+        "osaka": "Namba",
+        "koyasan": "Koyasan Station, then bus"
+      },
+      "min": [100, 120],
+      "seat": "both",
+      "opens": "month",
+      "tip": "Steep and small: send big bags on to your next city.",
+      "url": "https://www.japan-guide.com/e/e4900.html"
+    },
+    "koyasan|kyoto": {
+      "by": "train",
+      "line": "Via Osaka, then Nankai",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "koyasan": "Koyasan Station, then bus"
+      },
+      "min": [150, 180],
+      "seat": "both",
+      "opens": "month",
+      "tip": "Steep and small: send big bags on to your next city.",
+      "url": "https://www.japan-guide.com/e/e4900.html"
+    },
+    "ise|osaka": {
+      "by": "train",
+      "line": "Kintetsu Limited Express",
+      "at": {
+        "osaka": "Namba or Osaka-Uehommachi",
+        "ise": "Iseshi"
+      },
+      "min": [100, 110],
+      "seat": "book",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e4300.html"
+    },
+    "ise|kyoto": {
+      "by": "train",
+      "line": "Kintetsu Limited Express",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "ise": "Iseshi"
+      },
+      "min": [115, 130],
+      "seat": "book",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e4300.html"
+    },
+    "kanazawa|tokyo": {
+      "by": "shinkansen",
+      "line": "Kagayaki",
+      "at": {
+        "tokyo": "Tokyo or Ueno",
+        "kanazawa": "Kanazawa Station"
+      },
+      "min": [150, 170],
+      "seat": "book",
+      "opens": "month",
+      "tip": "Kagayaki is all reserved; Hakutaka takes 30 min more.",
+      "url": "https://www.japan-guide.com/e/e2018_hokuriku.html"
+    },
+    "kanazawa|kyoto": {
+      "by": "train",
+      "line": "Thunderbird, then Shinkansen",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "kanazawa": "Kanazawa Station"
+      },
+      "min": [130, 150],
+      "seat": "book",
+      "opens": "month",
+      "tip": "One change at Tsuruga, a short walk between platforms.",
+      "url": "https://www.japan-guide.com/e/e2018_hokuriku.html"
+    },
+    "kanazawa|osaka": {
+      "by": "train",
+      "line": "Thunderbird, then Shinkansen",
+      "at": {
+        "osaka": "Osaka (Umeda)",
+        "kanazawa": "Kanazawa Station"
+      },
+      "min": [150, 170],
+      "seat": "book",
+      "opens": "month",
+      "tip": "One change at Tsuruga, a short walk between platforms.",
+      "url": "https://www.japan-guide.com/e/e2018_hokuriku.html"
+    },
+    "kanazawa|takayama": {
+      "by": "bus",
+      "line": "Nohi bus via Shirakawa-go",
+      "at": {
+        "kanazawa": "Kanazawa Station",
+        "takayama": "Takayama bus station"
+      },
+      "min": [135, 150],
+      "seat": "book",
+      "opens": "bus",
+      "tip": "Stop off in Shirakawa-go: lockers there take big bags.",
+      "url": "https://www.japan-guide.com/e/e5950.html"
+    },
+    "nagoya|takayama": {
+      "by": "train",
+      "line": "Hida Limited Express",
+      "at": {
+        "nagoya": "Nagoya Station",
+        "takayama": "Takayama Station"
+      },
+      "min": [140, 160],
+      "seat": "both",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e5900.html"
+    },
+    "matsumoto|tokyo": {
+      "by": "train",
+      "line": "Azusa Limited Express",
+      "at": {
+        "tokyo": "Shinjuku",
+        "matsumoto": "Matsumoto Station"
+      },
+      "min": [155, 175],
+      "seat": "book",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e6050.html"
+    },
+    "matsumoto|takayama": {
+      "by": "bus",
+      "line": "Alpico bus",
+      "at": {
+        "matsumoto": "Matsumoto bus terminal",
+        "takayama": "Takayama bus station"
+      },
+      "min": [140, 160],
+      "seat": "book",
+      "opens": "bus",
+      "url": "https://www.japan-guide.com/e/e6050.html"
+    },
+    "matsumoto|nagoya": {
+      "by": "train",
+      "line": "Shinano Limited Express",
+      "at": {
+        "nagoya": "Nagoya Station",
+        "matsumoto": "Matsumoto Station"
+      },
+      "min": [115, 130],
+      "seat": "both",
+      "opens": "month",
+      "url": "https://www.japan-guide.com/e/e6050.html"
+    }
+  }
+}

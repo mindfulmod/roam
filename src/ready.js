@@ -17,6 +17,7 @@ const RD_DUE = {
   stays: 45,
   health: 42,
   book: 30,
+  seats: 30,
   insurance: 21,
   medicine: 14,
   cash: 7,
@@ -176,6 +177,9 @@ function rdItems() {
   // The airport, step by step, before a first flight abroad (src/fly.js).
   const fly = flReadyRow();
   if (fly) rows.push(fly);
+  // Seats for the moves between cities, each with the day it opens (src/moveday.js).
+  const seats = tvReadyRow();
+  if (seats) rows.push(seats);
   // What to pack for this trip's weather and places (src/pack.js).
   add(
     'pack',
@@ -282,8 +286,11 @@ function rdTodayHtml(dates) {
     : d.items.length
       ? areas.slice(0, 2).join(' & ') || c.name
       : 'A free day';
+  // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
-    ? `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
+    ? tvShow(c, d.to)
+      ? tvTodayHtml(c, d.to, dates.today)
+      : `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
         `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${esc(p.name)}</span></button>`)}</div>`
@@ -292,7 +299,7 @@ function rdTodayHtml(dates) {
   const last = i === list.length - 1 && !d.to,
     tomorrow =
       next?.to && !d.to
-        ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>`
+        ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
         : i === list.length - 2 && !d.to
           ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';

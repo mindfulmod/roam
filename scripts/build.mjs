@@ -34,7 +34,24 @@ const guide = await readJson('data/guide.json'),
   safe = await readJson('data/safe.json'),
   solo = await readJson('data/solo.json'),
   entry = await readJson('data/entry.json'),
-  leave = await readJson('data/leave.json');
+  leave = await readJson('data/leave.json'),
+  moves = await readJson('data/moves.json');
+// Travel days between two cities (data/moves.json, src/moveday.js): each city keeps the moves
+// that start or end there, by the other city's id, and its country's kit (check-out, bags).
+for (const [key, m] of Object.entries(moves.legs)) {
+  const [a, b] = key.split('|');
+  for (const [x, y] of [
+    [a, b],
+    [b, a],
+  ]) {
+    const c = cities.find((k) => k.id === x);
+    if (c) (c.moves ??= {})[y] = m;
+  }
+}
+for (const c of cities) {
+  if (moves.kits[c.country]) c.moveKit = { ...moves.kits[c.country], checked: moves.checked };
+  if (moves.cities[c.id]) c.moveDrop = moves.cities[c.id];
+}
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
@@ -209,6 +226,9 @@ const CITY_DETAIL = [
   'solo',
   'entry',
   'leave',
+  'moves',
+  'moveKit',
+  'moveDrop',
   'stayAreas',
   'climate',
   'tz',
@@ -444,6 +464,7 @@ const CSS_FILES = [
   ['src/jetlag.css', true],
   ['src/crowd.css', true],
   ['src/leave.css', true],
+  ['src/moveday.css', true],
   ['src/fly.css', true],
   ['src/saved.css', true],
   ['src/compare.css', true],

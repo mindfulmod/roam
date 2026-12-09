@@ -626,6 +626,54 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Travel days (data/moves.json, src/moveday.js): moves between two cities, country kits.
+{
+  const mv = await readJson('data/moves.json'),
+    BY = ['shinkansen', 'train', 'bus', 'ferry', 'flight'],
+    SEAT = ['book', 'both', 'free'],
+    OPENS = ['ex', 'month', 'bus'],
+    KEYS = ['by', 'line', 'at', 'min', 'cost', 'seat', 'opens', 'big', 'view', 'tip', 'url'],
+    pair = (x) =>
+      Array.isArray(x) &&
+      x.length === 2 &&
+      x.every((n) => Number.isFinite(n) && n > 0) &&
+      x[0] <= x[1];
+  if (!/^[A-Z][a-z]{2} \d{4}$/.test(mv.checked || '')) err('moves: checked "Dec 2026"');
+  for (const [key, l] of Object.entries(mv.legs)) {
+    const ids = key.split('|');
+    if (ids.length !== 2 || ids[0] >= ids[1]) err(`moves: key "${key}" is "a|b" in name order`);
+    for (const id of ids)
+      if (!meta.cityOrder.includes(id)) err(`moves: "${id}" is no city of ours`);
+    for (const x of Object.keys(l)) if (!KEYS.includes(x)) err(`moves ${key}: unknown key ${x}`);
+    if (!BY.includes(l.by) || !l.line || l.line.length > 40) err(`moves ${key}: by + short line`);
+    if (!ids.every((id) => l.at?.[id])) err(`moves ${key}: a station at each end`);
+    if (!pair(l.min) || l.min[1] > 900) err(`moves ${key}: min [a,b]`);
+    if (l.cost && !pair(l.cost)) err(`moves ${key}: cost [a,b]`);
+    if (!SEAT.includes(l.seat)) err(`moves ${key}: seat book|both|free`);
+    if (l.opens && !OPENS.includes(l.opens)) err(`moves ${key}: opens ex|month|bus`);
+    if (l.seat !== 'free' && !l.opens && l.by !== 'ferry') err(`moves ${key}: when do seats open?`);
+    for (const id of Object.keys(l.view || {}))
+      if (!ids.includes(id) || !/^[^:]{2,24}: .{2,60}$/.test(l.view[id]))
+        err(`moves ${key}: view {toId: "Seat E: words"}`);
+    if (l.tip && (typeof l.tip !== 'string' || l.tip.length > 120)) err(`moves ${key}: short tip`);
+    if (!/^https:\/\//.test(l.url || '')) err(`moves ${key}: needs a source url`);
+  }
+  for (const [n, k] of Object.entries(mv.kits)) {
+    if (!(k.out > 0 && k.out < 14 && k.in > 10 && k.in < 20)) err(`moves kit ${n}: out/in hours`);
+    if (!k.keep) err(`moves kit ${n}: keep words`);
+    if (k.locker && !pair(k.locker)) err(`moves kit ${n}: locker [a,b]`);
+    if (
+      k.send &&
+      (!k.send.name || !pair(k.send.cost) || !k.send.how || !/^https:/.test(k.send.url))
+    )
+      err(`moves kit ${n}: send {name, cost, how, url}`);
+  }
+  for (const [id, d] of Object.entries(mv.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`moves: "${id}" is no city of ours`);
+    if (!d.drop || d.drop.length > 120 || !/^https:/.test(d.url || ''))
+      err(`moves ${id}: drop words + url`);
+  }
+}
 // Getting around (data/around.json, src/around.js): ways to pay, apps, rough fares, last ride.
 {
   const mv = await readJson('data/around.json'),
