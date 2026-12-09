@@ -859,6 +859,13 @@ const scenes = {
   ezparis: plain('#/city/paris?tab=arrival&card=legs', { shot: '#qg-legs' }),
   ezvenice: plain('#/city/venice?tab=arrival&card=legs', { shot: '#qg-legs' }),
   ezsheet: plain('#/city/kyoto', { click: '[data-id="kyoto-fushimi"]' }),
+  ezmontreal: plain('#/city/montreal?tab=arrival&card=legs', { shot: '#qg-legs' }),
+  ezplan: plain('#/trip', {
+    state: { trip: ['kyoto'], days: { kyoto: 3 }, startDate: '2027-07-10' },
+    clock: '2027-07-11T08:00:00',
+    open: ['.daycard'],
+    shot: '#day-plans',
+  }),
   eztoday: plain('#/trip', {
     state: { trip: ['kyoto'], days: { kyoto: 3 }, startDate: '2027-07-10' },
     clock: '2027-07-11T08:00:00',
