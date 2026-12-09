@@ -799,6 +799,10 @@ const scenes = {
   frdelhi: plain('#/city/delhi?tab=arrival', { click: '#qg-fair' }),
   frtoronto: plain('#/city/toronto?tab=arrival', { click: '#qg-fair' }),
   frjiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-fair' }),
+  frtokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-fair' }),
+  frlima: plain('#/city/lima?tab=arrival', { click: '#qg-fair' }),
+  fristanbul: plain('#/city/istanbul?tab=arrival', { click: ['#qg-fair', '.fr-haggle > summary'] }),
+  frlondon: plain('#/city/london?tab=arrival', { click: '#qg-fair' }),
   sftoday: plain('#/trip', { state: TRIP, clock: '2027-07-11T19:30:00' }),
   sfmorning: plain('#/trip', { state: TRIP, clock: '2027-07-11T09:00:00' }),
   sfhelp: plain('#/trip', {
