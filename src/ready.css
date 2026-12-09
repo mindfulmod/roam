@@ -637,3 +637,18 @@ div.rd-row {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* Narrow phones: the title and its Now pill flow as one line of words, so "Places to sleep" and
+   "Kids' papers" keep whole words together instead of stacking one word a line beside the pill. */
+@media (max-width: 400px) {
+  .rd-row .qg-top {
+    display: block;
+  }
+  .rd-row .qg-top h4 {
+    display: inline;
+  }
+  .rd-row .qg-top .rd-soon {
+    display: inline-block;
+    margin-inline-start: 6px;
+    vertical-align: 1px;
+  }
+}
