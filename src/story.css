@@ -1555,3 +1555,306 @@ a.st-act {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Viewing a story on a phone: pictures lead, loves feel good, the end asks "want to go?"
+   ------------------------------------------------------------------ */
+/* On a phone a stop's photos and buttons run the card's full width, under the time column. */
+@media (max-width: 760px) {
+  .st-stop .st-photos,
+  .st-stop .st-acts,
+  .st-stop .st-rips {
+    margin-left: calc(-62px - 11px);
+  }
+  .st-photos:not(.n2) .st-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Small hearts float up from a love. */
+.st-burst {
+  position: fixed;
+  z-index: 1200;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.st-burst i {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  color: var(--orange);
+  animation: st-float 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc((var(--k) + 1) * 60ms);
+}
+.st-burst i:nth-child(2) {
+  animation-delay: 0s;
+}
+.st-burst .icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: currentColor;
+}
+@keyframes st-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--k) * 6px), -10px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--k) * 18px), -58px) scale(0.8) rotate(calc(var(--k) * 14deg));
+  }
+}
+/* The heart in the button itself gives a little bounce. */
+.st-act.beat .icon {
+  animation: st-beat 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes st-beat {
+  40% {
+    scale: 1.35;
+  }
+}
+
+/* Opening a stop slides it up; opening the tap-through fades it in. */
+.st-sheet.opening {
+  animation: st-fade 0.22s ease-out both;
+}
+.st-sheet.opening .st-sheet-panel {
+  animation: st-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.st-tap.opening {
+  animation: st-fade 0.3s ease-out both;
+}
+@keyframes st-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes st-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0.6;
+  }
+}
+
+/* Tap-through: one picture fades into the next and drifts slowly while you read. */
+.st-tap-bg img {
+  animation: st-drift 9s ease-out both;
+  transform-origin: 60% 40%;
+}
+@keyframes st-drift {
+  from {
+    transform: scale(1.001);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+.st-tap-bg.leaving {
+  animation: st-fade-out 0.45s ease-in both;
+}
+.st-tap-bg.leaving img {
+  animation: none;
+}
+@keyframes st-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.st-tap-copy {
+  animation: st-copy-in 0.35s ease-out both;
+}
+@keyframes st-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* A day opens on three of its pictures side by side. */
+.st-tap-bg.mosaic {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+}
+.st-tap-bg.mosaic img:first-child {
+  grid-row: span 2;
+}
+.st-tap-bg.mosaic img {
+  min-height: 0;
+}
+.st-tap .st-act.on {
+  border-color: #fff;
+  background: #ffffffe0;
+  color: #1d1a17;
+}
+.st-tap-more {
+  padding-inline: 11px;
+}
+
+/* "Want to go?": a friend's places as pictures, each one tap from your list. */
+.st-picks {
+  margin: 4px 0 18px;
+  text-align: left;
+}
+.st-end p.st-picks-head,
+.st-picks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.st-picks-n {
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-picks-row {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(116px, 32%);
+  gap: 10px;
+  margin: 0 -24px;
+  padding: 0 24px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 24px;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.st-picks-row::-webkit-scrollbar {
+  display: none;
+}
+.st-pick {
+  position: relative;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.st-pick-pic {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--line);
+}
+.st-pick-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--photo-filter);
+}
+.st-pick-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.st-pick-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1d1a17;
+}
+.st-pick-btn::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fffffff0;
+  box-shadow: 0 2px 8px #0003;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.st-pick-btn .icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.st-pick-btn.on {
+  color: #fff;
+}
+.st-pick-btn.on::before {
+  background: var(--teal-fill);
+}
+.st-pick-btn.rippling::before {
+  animation: st-beat 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.st-pick-btn.rippling::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  animation: st-ring 0.7s ease-out both;
+}
+@keyframes st-ring {
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+/* In the tap-through the picks sit on the dark picture. */
+.st-tap .st-picks {
+  margin: 12px -16px 0;
+  padding: 0 16px;
+}
+.st-tap .st-picks-head {
+  color: #fff;
+}
+.st-tap .st-picks-n {
+  color: #ffffffb3;
+}
+.st-tap .st-picks-row {
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+  grid-auto-columns: minmax(96px, 27%);
+  scroll-padding: 0 16px;
+}
+.st-tap .st-pick-pic {
+  aspect-ratio: 1;
+}
+.st-tap .st-pick-name {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-burst,
+  .st-act.beat .icon,
+  .st-sheet.opening,
+  .st-sheet.opening .st-sheet-panel,
+  .st-tap.opening,
+  .st-tap-bg img,
+  .st-tap-copy,
+  .st-pick-btn.rippling::before,
+  .st-pick-btn.rippling::after {
+    animation: none;
+  }
+  .st-burst {
+    display: none;
+  }
+}

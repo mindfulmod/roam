@@ -379,9 +379,45 @@ const stNextHtml = (m, cls) =>
   stMine(m.st)
     ? `<a class="${cls}" href="#/trip">${icon('calendar')}<span>Plan your next trip</span></a>`
     : `<button class="${cls}" data-action="story-plan">${icon('plus')}<span>Plan something like this</span></button>`;
+// A friend's story ends with its places as pictures, each one tap from your list: the ones you
+// loved first, then the ones its travellers loved most. One per place, six at most.
+function stPicks(m) {
+  if (stMine(m.st)) return [];
+  const mine = (s) =>
+      m.st.shared ? s.lovers.some((l) => l.who === tsMe()) : stLoves().has(m.id + ':' + s.i),
+    seen = new Set();
+  return m.stops
+    .filter((s) => s.id && !seen.has(s.id) && seen.add(s.id))
+    .map((s, j) => ({
+      s,
+      j,
+      w: (mine(s) ? 1000 : 0) + (s.loves || s.lovers.length) * 10 + (s.photos.length ? 5 : 0),
+    }))
+    .sort((a, b) => b.w - a.w || a.j - b.j)
+    .slice(0, 6)
+    .map((x) => x.s);
+}
+const stPickBtn = (id) => {
+  const on = saved(id);
+  return `<button class="st-pick-btn ${on ? 'on' : ''}" data-action="story-want" data-id="${id}" aria-pressed="${on}" aria-label="${on ? 'On my list' : 'Want to go'}: ${esc(P[id].name)}">${icon(on ? 'check' : 'plus')}</button>`;
+};
+const stPickCount = (picks) => {
+  const n = picks.filter((s) => saved(s.id)).length;
+  return n ? `${n} on your list` : 'Tap + to keep a place';
+};
+function stPicksHtml(m) {
+  const picks = stPicks(m);
+  if (!picks.length) return '';
+  return `<div class="st-picks"><p class="st-picks-head"><strong>Want to go?</strong><span class="st-picks-n">${stPickCount(picks)}</span></p><ul class="st-picks-row">${picks
+    .map(
+      (s) =>
+        `<li class="st-pick" style="--day:${stColor(s.day)}"><button class="st-pick-pic" data-action="story-stop" data-i="${s.i}" aria-label="Open ${esc(s.name)}">${s.photos[0] ? photoTag(s.photos[0].id) : photoTag(s.id)}</button><span class="st-pick-name">${esc(s.name)}</span>${stPickBtn(s.id)}</li>`,
+    )
+    .join('')}</ul></div>`;
+}
 // The end of the timeline. Reading down to it draws the whole route again on the map.
 function stEndHtml(m) {
-  return `<section class="st-end" id="st-end"><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stNextHtml(m, 'btn')}</section>`;
+  return `<section class="st-end" id="st-end"><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stPicksHtml(m)}${stNextHtml(m, 'btn')}</section>`;
 }
 
 function renderStory(id) {
@@ -802,6 +838,10 @@ function storyTap(k) {
     // On a phone a stop first peeks up to about half height, so the map and the day stay in
     // view; scrolling the stop, or tapping its top bar, brings it up to full height.
     if (matchMedia('(max-width: 760px)').matches) el.classList.add('peek');
+    if (!m.calm) {
+      el.classList.add('opening');
+      setTimeout(() => el.classList.remove('opening'), 450);
+    }
     document.body.append(el);
     document.body.classList.add('st-noscroll');
     el.querySelector('.st-tap-map').append($('#story-map'));
@@ -819,13 +859,13 @@ function storyTap(k) {
   if (cover)
     copy = `<p class="st-tap-when">${esc(stRange(m))}</p><h2>${esc(m.st.title)}</h2><p class="st-tap-area">${esc(m.st.blurb)}</p>${stRibbon(m)}<p class="st-tap-hint">Tap to start ${icon('arrow')}</p>`;
   else if (end)
-    copy = `<p class="st-tap-when">The end · ${esc(stRange(m))}</p><h2>${esc(m.st.title)}</h2><p class="st-tap-area">${stSum(m)}</p><div class="st-tap-acts">${stNextHtml(m, 'st-act')}<button class="st-act" data-action="story-tap-again">${icon('route')}<span>Watch again</span></button></div>`;
+    copy = `<p class="st-tap-when">The end · ${esc(stRange(m))}</p><h2>${esc(m.st.title)}</h2><p class="st-tap-area">${stSum(m)}</p>${stPicksHtml(m)}<div class="st-tap-acts">${stNextHtml(m, 'st-act')}<button class="st-act" data-action="story-tap-again">${icon('route')}<span>Watch again</span></button></div>`;
   else if (stop) {
     // Who took the photo, or logged the stop, unless they were the only one travelling.
     const who = shot ? shot.by : stop.by,
       by = stShowBy(m.st, who),
       line = [shot ? shot.caption || '' : '', stop.area].filter(Boolean);
-    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${stop.in} · ${stDur(stop.mins)} here</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts"><button class="st-act" data-action="story-stop" data-i="${stop.i}">${icon('list')}<span>${stop.comments.length ? stCommentWord(stop.comments.length) : 'Details'}</span></button>${stLinks(stop)}</div>`;
+    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${stop.in} · ${stDur(stop.mins)} here</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts">${stLoveBtn(stop)}${stWantBtn(stop)}<button class="st-act st-tap-more" data-action="story-stop" data-i="${stop.i}"${stop.comments.length ? ` data-to="comments" aria-label="${stCommentWord(stop.comments.length)}">${icon('chat')}<span>${stop.comments.length}</span>` : ` aria-label="More about ${esc(stop.name)}">${icon('list')}`}</button></div>`;
   } else {
     // A long day lists its first six stops; they all follow one by one anyway.
     const list = dayStops.length > 7 ? dayStops.slice(0, 6) : dayStops;
@@ -840,11 +880,28 @@ function storyTap(k) {
     : end
       ? 'The end'
       : `Day ${day.i + 1} · ${day.title}`;
-  const bg = whole ? photoTag(m.st.cover, '', false) : shot ? photoTag(shot.id, '', false) : '';
-  el.querySelector('.st-tap-card').innerHTML =
-    `<div class="st-tap-bg ${bg ? '' : 'plain'}">${bg}</div>` +
+  // A day opens on a few of its own pictures, so its first stop's photo is not shown twice running.
+  const dayShots = !whole && !stop ? dayStops.flatMap((s) => s.photos.slice(0, 1)) : [],
+    mosaic = dayShots.length > 2 ? dayShots.slice(1, 4) : [],
+    bg = mosaic.length
+      ? mosaic.map((x) => photoTag(x.id, '', false)).join('')
+      : whole
+        ? photoTag(m.st.cover, '', false)
+        : shot
+          ? photoTag(shot.id, '', false)
+          : '';
+  const card = el.querySelector('.st-tap-card'),
+    was = card.querySelector('.st-tap-bg');
+  card.innerHTML =
+    `<div class="st-tap-bg ${bg ? '' : 'plain'}${mosaic.length ? ' mosaic' : ''}">${bg}</div>` +
     `<button class="st-tap-zone prev" data-action="story-tap-prev" aria-label="Back"></button><button class="st-tap-zone next" data-action="story-tap-next" aria-label="Next"></button>` +
     `<div class="st-tap-copy">${copy}</div>`;
+  // The last picture fades out over the new one rather than cutting.
+  if (was && !m.calm) {
+    was.classList.add('leaving');
+    card.querySelector('.st-tap-bg').after(was);
+    setTimeout(() => was.remove(), 500);
+  }
   // The map follows: whole route on the cover, the day's stops on a day, then each stop in turn.
   clearTimeout(m.fly);
   if (stop) {
@@ -902,6 +959,10 @@ function stSheetEl() {
     // On a phone a stop first peeks up to about half height, so the map and the day stay in
     // view; scrolling the stop, or tapping its top bar, brings it up to full height.
     if (matchMedia('(max-width: 760px)').matches) el.classList.add('peek');
+    if (!storyNow.calm) {
+      el.classList.add('opening');
+      setTimeout(() => el.classList.remove('opening'), 450);
+    }
     document.body.append(el);
     document.body.classList.add('st-noscroll');
     history.pushState({ ...(history.state || {}), roamStop: 1 }, '');
@@ -1143,10 +1204,16 @@ function storyWant(id) {
         : `On your list. ${others.length > 1 ? others.slice(0, -1).join(', ') + ' and ' + others.at(-1) : others[0]} will see that their story sent you here.`,
     );
   } else toast('Taken off your list.');
+  const picks = stPicks(storyNow);
+  $$('.st-picks-n').forEach((x) => (x.textContent = stPickCount(picks)));
   $$(`[data-action="story-want"][data-id="${id}"]`).forEach((b) => {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
-    b.innerHTML = `${icon(on ? 'check' : 'plus')}<span>${on ? 'On my list' : 'Want to go'}</span>`;
+    if (b.matches('.st-pick-btn')) {
+      b.innerHTML = icon(on ? 'check' : 'plus');
+      b.setAttribute('aria-label', `${on ? 'On my list' : 'Want to go'}: ${P[id].name}`);
+    } else
+      b.innerHTML = `${icon(on ? 'check' : 'plus')}<span>${on ? 'On my list' : 'Want to go'}</span>`;
     // A ring spreads out from the button: the ripple starting.
     if (on && !storyNow.calm) {
       b.classList.remove('rippling');
@@ -1176,13 +1243,15 @@ function storyLeave() {
 let stLastTap = 0,
   stTapTimer;
 // A heart pops on the photo. Double-tapping only ever adds a love; the heart button takes it back.
-function stDoubleLove(b) {
-  const i = storyNow.sheet;
+function stDoubleLove(b, i = storyNow.sheet) {
   if (i == null) return;
   const loved = storyNow.st.shared
     ? storyNow.stops[i].lovers.some((l) => l.who === tsMe())
     : stLoves().has(storyNow.id + ':' + i);
-  if (!loved) storyLove(i);
+  if (!loved) {
+    storyLove(i);
+    stBurst($(`[data-action="story-love"][data-i="${i}"]`));
+  }
   b.querySelector('.st-pop')?.remove();
   b.insertAdjacentHTML(
     'beforeend',
@@ -1191,6 +1260,22 @@ function stDoubleLove(b) {
   setTimeout(() => b.querySelector('.st-pop')?.remove(), 900);
   try {
     navigator.vibrate?.(12);
+  } catch {}
+}
+// Loving a stop sends a few small hearts up from the button. They float above the page, so a
+// redraw of the button (a shared trip repaints once the love is saved) does not cut them short.
+function stBurst(b) {
+  if (!b || storyNow?.calm) return;
+  const r = b.getBoundingClientRect(),
+    box = document.createElement('span');
+  box.className = 'st-burst';
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = `left:${r.left + 20}px;top:${r.top + r.height / 2}px`;
+  box.innerHTML = [-1, 0, 1].map((k) => `<i style="--k:${k}">${icon('heart')}</i>`).join('');
+  document.body.append(box);
+  setTimeout(() => box.remove(), 900);
+  try {
+    navigator.vibrate?.(10);
   } catch {}
 }
 document.addEventListener('click', (e) => {
@@ -1220,8 +1305,15 @@ document.addEventListener('click', (e) => {
   else if (a === 'story-day') storyDay(b.dataset.id);
   else if (a === 'story-goto') storyGoto(Number(b.dataset.i));
   else if (a === 'story-audience') storyAudience();
-  else if (a === 'story-love') storyLove(Number(b.dataset.i), b);
-  else if (a === 'story-want') storyWant(b.dataset.id);
+  else if (a === 'story-love') {
+    const on = !b.classList.contains('on');
+    if (on) stBurst(b);
+    storyLove(Number(b.dataset.i), b);
+    if (on)
+      $$(`[data-action="story-love"][data-i="${b.dataset.i}"]`).forEach((x) =>
+        x.classList.add('beat'),
+      );
+  } else if (a === 'story-want') storyWant(b.dataset.id);
   else if (a === 'story-photo') {
     // Two quick taps love the stop, as on Instagram; one tap still opens the photo, a moment later.
     clearTimeout(stTapTimer);
@@ -1231,6 +1323,17 @@ document.addEventListener('click', (e) => {
     } else {
       stLastTap = Date.now();
       stTapTimer = setTimeout(() => openViewer(b.dataset.id, 0), 300);
+    }
+  } else if (a === 'story-stop' && b.matches('.st-photo') && b.closest('#story-timeline')) {
+    // On a trip-log photo too, two quick taps love the stop; one tap opens it a moment later.
+    clearTimeout(stTapTimer);
+    const i = Number(b.dataset.i);
+    if (Date.now() - stLastTap < 300) {
+      stLastTap = 0;
+      stDoubleLove(b, i);
+    } else {
+      stLastTap = Date.now();
+      stTapTimer = setTimeout(() => storyNow && storyStop(i, Number(b.dataset.k || 0)), 300);
     }
   } else if (a === 'story-stop' && b.closest('.st-sheet-foot')) {
     $('.st-sheet')?.classList.remove('peek');

@@ -1310,6 +1310,48 @@ test('a shared plan link added to your plan keeps its trip with friends, and one
   await page.context().close();
 });
 
+test('a friend’s story ends with its places as pictures, each one tap from your list; two taps on a photo love it', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
+  await page.waitForSelector('#st-end .st-pick');
+  // Loving a stop puts it first among the picks.
+  await page.$eval('#st-stop-3 [data-action="story-love"]', (el) => el.click());
+  await page.reload();
+  await page.waitForSelector('#st-end .st-pick');
+  const first = await page.$eval('#st-end .st-pick-btn', (el) => el.dataset.id);
+  assert.equal(
+    first,
+    await page.$eval('#st-stop-3 [data-action="story-want"]', (el) => el.dataset.id),
+  );
+  assert.ok((await page.locator('#st-end .st-pick').count()) <= 6);
+  assert.match(await page.innerText('#st-end .st-picks-n'), /Tap \+/);
+  await page.$eval('#st-end .st-pick-btn', (el) => el.click());
+  assert.match(await page.innerText('#st-end .st-picks-n'), /1 on your list/);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('roam-atlas-v1')).saved);
+  assert.ok(saved.includes(first));
+  // The stop's own Want to go button agrees.
+  assert.equal(
+    await page.getAttribute(`#st-stop-3 [data-action="story-want"]`, 'aria-pressed'),
+    'true',
+  );
+  // Two quick taps on a trip-log photo love its stop and open nothing.
+  await page.$eval('#st-stop-0 .st-photo', (el) => (el.click(), el.click()));
+  await page.waitForTimeout(450);
+  assert.equal(
+    await page.getAttribute('#st-stop-0 [data-action="story-love"]', 'aria-pressed'),
+    'true',
+  );
+  assert.equal(await page.locator('.st-sheet').count(), 0);
+  // One tap still opens the stop.
+  await page.$eval('#st-stop-0 .st-photo', (el) => el.click());
+  await page.waitForSelector('.st-sheet');
+  // Your own story has no picks: those places are yours already.
+  await go(page, '#/story/japan-sample');
+  await page.waitForSelector('#st-end');
+  assert.equal(await page.locator('#st-end .st-pick').count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('plan something like this: a friend’s story becomes your plan, replaced or added, with undo', async () => {
   const plan = { trip: ['kyoto'], startDate: '2027-07-10', saved: [] };
   const page = await openApp(browser, origin, { state: plan, hash: '#/story/istanbul-sample' });
