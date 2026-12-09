@@ -246,6 +246,27 @@ const scenes = {
     clock: '2027-07-19T10:00:00',
     click: ['.rd-today [data-action="fl-open"]', '[data-action="fl-side"][data-id="in"]'],
   }),
+  flmidnight: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-08T10:00:00',
+    js: "localStorage.setItem('tr-flyout:2027-07-10:tokyo', '00:40')",
+    click: ['.rd-ready summary', '[data-keep="rd-airport"] summary', '[data-action="fl-open"]'],
+  }),
+  flparisout: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-19T10:00:00',
+    js: "localStorage.setItem('tr-flyout:2027-07-19:paris', '1:05')",
+    click: '.rd-today [data-action="fl-open"]',
+  }),
+  flnoair: plain('#/trip', {
+    state: {
+      trip: ['siena', 'florence'],
+      days: { siena: 2, florence: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-07-10T10:00:00',
+    click: ['.rd-today [data-action="fl-open"]', '[data-action="fl-side"][data-id="in"]'],
+  }),
   nneat: plain('#/trip', {
     state: TRIP,
     clock: '2027-07-11T12:30:00',
