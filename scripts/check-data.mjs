@@ -481,6 +481,70 @@ for (const id of meta.cityOrder) {
     both(`fair ${id}`, v);
   }
 }
+// Local manners (data/manners.json, src/manners.js): every guide country has do and don't
+// tiles with a known icon and few words; folds are short steps for a known kind of place.
+{
+  const mn = await readJson('data/manners.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    kinds = [
+      'shrine',
+      'temple',
+      'mosque',
+      'church',
+      'gurdwara',
+      'wall',
+      'onsen',
+      'bath',
+      'sauna',
+      'home',
+      'village',
+      'marae',
+    ],
+    icons = new Set(
+      (await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8'))
+        .match(/^  [a-z]+(?=:)/gm)
+        .map((x) => x.trim()),
+    );
+  if (!mn.checked) err('manners: no checked date');
+  for (const k of Object.keys(gc.countries))
+    if (!mn.countries[k]) err(`manners: no entry for ${k}`);
+  const tiles = (w, v, need) => {
+    for (const side of ['do', 'dont']) {
+      const xs = v[side];
+      if (xs === undefined && !need) continue;
+      if (!Array.isArray(xs) || xs.length < (need ? 2 : 1) || xs.length > 4)
+        err(`${w}: ${side}, ${need ? 2 : 1} to 4 tiles`);
+      for (const [ico, title, tell] of xs || []) {
+        if (!icons.has(ico)) err(`${w}: no icon ${ico}`);
+        if (!title || title.length > 32) err(`${w}: "${title}", 32 letters at most`);
+        if (!tell || tell.length > 56) err(`${w}: "${title}" tell, 56 letters at most`);
+      }
+    }
+  };
+  for (const [k, v] of Object.entries(mn.countries)) {
+    if (!gc.countries[k]) err(`manners: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['do', 'dont', 'at', 'sources'].includes(x)) err(`manners ${k}: unknown key ${x}`);
+    tiles(`manners ${k}`, v, true);
+    for (const [kind, steps] of Object.entries(v.at || {})) {
+      if (!kinds.includes(kind)) err(`manners ${k}: no fold kind ${kind}`);
+      if (!Array.isArray(steps) || steps.length < 2 || steps.length > 5)
+        err(`manners ${k} ${kind}: 2 to 5 steps`);
+      for (const s of steps || [])
+        if (!s || s.length > 56) err(`manners ${k} ${kind}: "${s}" too long`);
+    }
+    for (const s of v.sources || [])
+      if (!/^https:\/\//.test(s.url) || !s.title) err(`manners ${k}: source`);
+  }
+  for (const [id, v] of Object.entries(mn.cities)) {
+    if (!ids.has(id)) err(`manners: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['do', 'dont'].includes(x)) err(`manners ${id}: unknown key ${x}`);
+    tiles(`manners ${id}`, v, false);
+  }
+}
 // Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
 // what its country's price level predicts, so one city can't read cheaper than it is (Kyoto under
 // Bangkok) or carry a hotel or safari inside "a day, each". Fix outliers with the model, or a city

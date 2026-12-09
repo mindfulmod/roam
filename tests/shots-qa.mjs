@@ -803,6 +803,17 @@ const scenes = {
   frdelhi: plain('#/city/delhi?tab=arrival', { click: '#qg-fair' }),
   frtoronto: plain('#/city/toronto?tab=arrival', { click: '#qg-fair' }),
   frjiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-fair' }),
+  // Local manners: do and don't tiles, folds for holy places and baths, How to visit in a sheet
+  // (Kyoto with its own tiles and the shrine fold open, Bangkok, Istanbul, Reykjavik, Toronto).
+  etkyoto: plain('#/city/kyoto?tab=arrival', { click: '#qg-manners' }),
+  etshrine: plain('#/city/kyoto?tab=arrival', {
+    click: ['#qg-manners', '#et-shrine-kyoto > summary'],
+  }),
+  etbangkok: plain('#/city/bangkok?tab=arrival', { click: '#qg-manners' }),
+  etistanbul: plain('#/city/istanbul?tab=arrival', { click: '#qg-manners' }),
+  etreykjavik: plain('#/city/reykjavik?tab=arrival', { click: '#qg-manners' }),
+  ettoronto: plain('#/city/toronto?tab=arrival', { click: '#qg-manners' }),
+  etsheet: plain('#/city/kyoto', { click: ['[data-id="kyoto-fushimi"]', '.et-place > summary'] }),
   frtokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-fair' }),
   frlima: plain('#/city/lima?tab=arrival', { click: '#qg-fair' }),
   fristanbul: plain('#/city/istanbul?tab=arrival', { click: ['#qg-fair', '.fr-haggle > summary'] }),
