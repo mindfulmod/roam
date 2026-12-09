@@ -645,6 +645,7 @@ for (const id of meta.cityOrder) {
       'big',
       'view',
       'tip',
+      'rule',
       'url',
     ],
     pair = (x) =>
@@ -678,6 +679,8 @@ for (const id of meta.cityOrder) {
       if (!ids.includes(id) || !/^[^:]{2,24}: .{2,60}$/.test(l.view[id]))
         err(`moves ${key}: view {toId: "Seat E: words"}`);
     if (l.tip && (typeof l.tip !== 'string' || l.tip.length > 120)) err(`moves ${key}: short tip`);
+    if (l.rule && (typeof l.rule !== 'string' || l.rule.length > 120))
+      err(`moves ${key}: short rule`);
     if (!/^https:\/\//.test(l.url || '')) err(`moves ${key}: needs a source url`);
   }
   for (const [n, k] of Object.entries(mv.kits)) {

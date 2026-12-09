@@ -348,6 +348,41 @@ const scenes = {
     },
     clock: '2027-07-13T07:00:00',
   }),
+  tveve: plain('#/trip', { state: TRIP, clock: '2027-07-12T18:00:00' }),
+  tvitaly: plain('#/trip', {
+    state: {
+      trip: ['rome', 'florence', 'venice'],
+      days: { rome: 3, florence: 2, venice: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-07-13T07:00:00',
+  }),
+  tvspain: plain('#/trip', {
+    state: {
+      trip: ['madrid', 'seville'],
+      days: { madrid: 3, seville: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-07-13T07:00:00',
+    js: "localStorage.setItem('tr-train:2027-07-13:madrid>seville', '09:00')",
+  }),
+  tvuk: plain('#/trip', {
+    state: {
+      trip: ['london', 'edinburgh'],
+      days: { london: 3, edinburgh: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-05-01T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-seats"] summary'],
+  }),
+  tvhakone: plain('#/trip', {
+    state: {
+      trip: ['tokyo', 'hakone', 'kyoto'],
+      days: { tokyo: 3, hakone: 1, kyoto: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-07-13T07:00:00',
+  }),
   tvseats: plain('#/trip', {
     state: TRIP,
     clock: '2027-03-01T10:00:00',

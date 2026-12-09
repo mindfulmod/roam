@@ -49,6 +49,8 @@ test('Today on the travel day: road, aim time, seats, big bags, fare, Fuji, bags
   assert.match(text, /Seat E/);
   assert.match(text, /Takkyubin/);
   assert.match(text, /Same day in Kyoto/);
+  // Price ranges keep both ends together (a word joiner each side of the dash).
+  assert.match(text, /¥400\u2060–\u20601,000/);
   // The bags fold is open on the day itself.
   assert.ok(await box.locator('details[data-keep="tv-bags"]').evaluate((d) => d.open));
   // A train time fills in the clock times and the free hours before check-in.
@@ -125,7 +127,7 @@ test('a move with no stored facts still gets a calm road', async () => {
   await page.close();
 });
 
-test('Eurostar: be there 75 min early, leave-by counts it, bag labels in France', async () => {
+test('Eurostar: be there 75 min early, leave-by counts it, its own bag rules', async () => {
   const page = await at('2027-07-14T07:00:00', {
     ...JAPAN,
     trip: ['paris', 'london'],
@@ -142,7 +144,9 @@ test('Eurostar: be there 75 min early, leave-by counts it, bag labels in France'
   // 10:00 in Paris + 2 h 30 is 11:30 in London, an hour behind.
   assert.match(text, /There about 11:30 am/);
   assert.match(text, /London time/);
-  assert.match(text, /Label every bag/);
+  // Eurostar's own bag rules, not the TGV ones (no Ouigo on this train).
+  assert.match(text, /Up to 2 big bags and 1 small each/);
+  assert.doesNotMatch(text, /Ouigo/);
   assert.match(text, /bag-storage apps/);
   assert.deepEqual(page.errors, []);
   await page.close();
