@@ -632,7 +632,21 @@ for (const id of meta.cityOrder) {
     BY = ['shinkansen', 'train', 'bus', 'ferry', 'flight'],
     SEAT = ['book', 'both', 'free'],
     OPENS = ['ex', 'month', 'bus'],
-    KEYS = ['by', 'line', 'at', 'min', 'cost', 'seat', 'opens', 'big', 'view', 'tip', 'url'],
+    KEYS = [
+      'by',
+      'line',
+      'at',
+      'min',
+      'cost',
+      'cur',
+      'seat',
+      'opens',
+      'gate',
+      'big',
+      'view',
+      'tip',
+      'url',
+    ],
     pair = (x) =>
       Array.isArray(x) &&
       x.length === 2 &&
@@ -650,7 +664,15 @@ for (const id of meta.cityOrder) {
     if (!pair(l.min) || l.min[1] > 900) err(`moves ${key}: min [a,b]`);
     if (l.cost && !pair(l.cost)) err(`moves ${key}: cost [a,b]`);
     if (!SEAT.includes(l.seat)) err(`moves ${key}: seat book|both|free`);
-    if (l.opens && !OPENS.includes(l.opens)) err(`moves ${key}: opens ex|month|bus`);
+    const o = l.opens;
+    if (
+      o &&
+      !OPENS.includes(o) &&
+      !(typeof o === 'object' && (o.text?.length <= 40 || (o.months >= 1 && o.months <= 13)))
+    )
+      err(`moves ${key}: opens ex|month|bus|{months, about?, at?}|{text}`);
+    if (l.cur && !/^[A-Z]{3}$/.test(l.cur)) err(`moves ${key}: cur is a currency code`);
+    if (l.gate != null && !(l.gate >= 10 && l.gate <= 120)) err(`moves ${key}: gate minutes`);
     if (l.seat !== 'free' && !l.opens && l.by !== 'ferry') err(`moves ${key}: when do seats open?`);
     for (const id of Object.keys(l.view || {}))
       if (!ids.includes(id) || !/^[^:]{2,24}: .{2,60}$/.test(l.view[id]))

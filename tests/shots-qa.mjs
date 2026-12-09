@@ -329,6 +329,24 @@ const scenes = {
     js: "localStorage.setItem('tr-train:2027-07-13:tokyo>kyoto', '10:30')",
   }),
   tvflight: plain('#/trip', { state: TRIP, clock: '2027-07-19T08:00:00' }),
+  tveu: plain('#/trip', {
+    state: { trip: ['paris', 'london'], days: { paris: 3, london: 3 }, startDate: '2027-07-10' },
+    clock: '2027-07-13T07:00:00',
+    js: "localStorage.setItem('tr-train:2027-07-13:paris>london', '10:00')",
+  }),
+  tvktx: plain('#/trip', {
+    state: { trip: ['seoul', 'busan'], days: { seoul: 3, busan: 3 }, startDate: '2027-07-10' },
+    clock: '2027-04-01T10:00:00',
+    click: ['.rd-ready summary', '[data-keep="rd-seats"] summary'],
+  }),
+  tvswiss: plain('#/trip', {
+    state: {
+      trip: ['zurich', 'lucerne'],
+      days: { zurich: 3, lucerne: 2 },
+      startDate: '2027-07-10',
+    },
+    clock: '2027-07-13T07:00:00',
+  }),
   tvseats: plain('#/trip', {
     state: TRIP,
     clock: '2027-03-01T10:00:00',
