@@ -24,8 +24,8 @@ const SCREENS = [
   '#/city/tokyo?tab=food',
   '#/city/tokyo?tab=shop',
   '#/city/tokyo?tab=practical',
-  '#/city/tokyo?tab=arrival',
-  '#/city/paris?tab=arrival',
+  '#/city/tokyo?tab=arrival&card=all',
+  '#/city/paris?tab=arrival&card=all',
   '#/city/tokyo?tab=sources',
   '#/map',
   '#/map/kyoto',
@@ -2004,7 +2004,7 @@ test('a big budget draws a dozen places, then more on request', async () => {
 });
 
 test('festivals and summer tips: listed on Practical, named on Sights for the trip month, tips on the place', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival' });
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival&card=all' });
   await page.waitForSelector('#city-events');
   const card = await page.locator('#city-events').innerText();
   assert.match(card, /Gion Matsuri/);
@@ -2078,18 +2078,12 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await page.waitForSelector('#qg-water.qg-flash');
   assert.match(page.url(), /tab=arrival/);
   const guide = page.locator('#city-guide');
-  for (const id of [
-    'advisory',
-    'transit',
-    'watch',
-    'english',
-    'pay',
-    'tip',
-    'rules',
-    'views',
-    'pack',
-  ])
+  for (const id of ['advisory', 'watch', 'english', 'rules', 'views', 'pack'])
     assert.equal(await guide.locator('#qg-' + id).count(), 1, id);
+  // Rows with a card of their own are said there: transit in Getting around, pay and tip in Money.
+  for (const id of ['transit', 'pay', 'tip'])
+    assert.equal(await guide.locator('#qg-' + id).count(), 0, id);
+  assert.equal(await page.locator('.aroundcard #qg-transit').count(), 1);
   // Rows are one line each; the detail opens on tap. Views lists the city's own viewpoints.
   assert.equal(await guide.locator('#qg-water[open]').count(), 1, 'the stamp opened its row');
   assert.equal(await guide.locator('details.qg-row[open]').count(), 1, 'other rows stay folded');
@@ -2097,22 +2091,25 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
   await guide.locator('.qg-place').first().click();
   await page.waitForSelector('.modal');
   // Another country's city mixes its own notes with its country's.
-  await go(page, '#/city/paris?tab=arrival');
+  await go(page, '#/city/paris?tab=arrival&card=all');
   await page.waitForSelector('#city-guide #qg-english');
   assert.equal(await page.locator('#qg-transit').count(), 1);
-  // The older practical notes sit inside the guide, each topic once, not as separate cards.
-  for (const id of ['food', 'buy'])
-    assert.equal(await page.locator('#city-guide #qg-' + id).count(), 1, id);
+  // The older practical notes sit beside their topic, each once: what to eat in How eating works,
+  // what to bring home in the guide.
+  assert.equal(await page.locator('#city-guide #qg-buy').count(), 1);
+  assert.equal(await page.locator('#city-guide #qg-food').count(), 0);
+  assert.equal(await page.locator('.eatcard .fd-what').count(), 1);
   // Arriving has its own Getting in card (src/arrive.js) instead of a guide row.
   assert.equal(await page.locator('#city-arrive').count(), 1);
   assert.equal(await page.locator('#qg-arrival').count(), 0);
   // Where to stay has its own card (src/wherestay.js) in place of the guide's one-line row.
   assert.equal(await page.locator('#city-guide #qg-base').count(), 0);
   assert.equal(await page.locator('#city-stay').count(), 1);
-  const cards = await page.$$eval('.infogrid .infocard h3', (hs) => hs.map((h) => h.textContent));
-  for (const t of ['Getting around', 'Cash to carry', 'What to eat', 'From the airport'])
-    assert.ok(!cards.some((c) => c.includes(t)), t + ' is not repeated as a card');
-  assert.ok(cards.some((c) => c.includes('When to go')));
+  const tiles = await page.$$eval('.pr-tile .pr-words b', (bs) => bs.map((b) => b.textContent));
+  for (const t of ['Cash to carry', 'What to eat', 'From the airport'])
+    assert.ok(!tiles.includes(t), t + ' is not repeated as a tile');
+  // When to go sits with the weather.
+  assert.equal(await page.locator('#pr-wx .pr-when').count(), 1);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

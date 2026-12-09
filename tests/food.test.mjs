@@ -15,22 +15,31 @@ after(async () => {
 });
 
 test('city page: How eating works card for Japan', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/kyoto?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/kyoto?tab=arrival&card=all',
+  });
   await page.waitForSelector('.eatcard');
   assert.match(await page.textContent('.fd-how'), /ticket at the machine/);
+  // Tap water is said in the quick guide and tipping in Money, not here again.
   const tiles = await page.textContent('.fd-tiles');
-  assert.match(tiles, /Tap water OK/);
-  assert.match(tiles, /No tipping/);
+  assert.doesNotMatch(tiles, /Tap water|tipping/i);
+  assert.match(await page.textContent('#qg-water'), /Drink from the tap/);
+  assert.match(await page.textContent('.moneycard'), /No tipping/);
+  assert.match(await page.textContent('.eatcard .fd-what'), /What to eat here/);
   // With nothing picked, all three diets show.
   assert.equal((await page.$$('.fd-diet-row')).length, 3);
   assert.match(await page.textContent('.fd-diets-list'), /Veggie · hard/);
-  assert.ok(Boolean(await page.$('.aroundcard + .eatcard')));
+  assert.ok(Boolean(await page.$('#pr-around + #pr-eat')));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });
 
 test('food card: pick vegetarian and peanuts, see it in Japanese', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.eatcard');
   await page.click('.eatcard [data-action="food"]');
   await page.waitForSelector('.fd-pick');
@@ -59,7 +68,10 @@ test('food card: pick vegetarian and peanuts, see it in Japanese', async () => {
 });
 
 test('food card: a language without food words gets English and a translate link', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/reykjavik?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/reykjavik?tab=arrival&card=all',
+  });
   await page.evaluate(() =>
     localStorage.setItem('tr-food', JSON.stringify({ dont: [], allergic: ['sesame'] })),
   );
@@ -74,7 +86,10 @@ test('food card: a language without food words gets English and a translate link
 });
 
 test('food card: Arabic reads right to left, English lines stay left to right', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/cairo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/cairo?tab=arrival&card=all',
+  });
   await page.evaluate(() =>
     localStorage.setItem('tr-food', JSON.stringify({ dont: ['pork'], allergic: [] })),
   );

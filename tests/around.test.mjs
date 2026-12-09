@@ -18,7 +18,10 @@ after(async () => {
 const CAD = { budget: { origin: 'toronto', currency: 'CAD' } };
 
 test('city page: Getting around card with pay, fares, apps and last ride', async () => {
-  const page = await openApp(browser, origin, { state: CAD, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.aroundcard');
   const pays = await page.$$eval('.mv-pay', (xs) => xs.map((x) => x.textContent));
   assert.match(pays[0], /Suica/);
@@ -29,8 +32,9 @@ test('city page: Getting around card with pay, fares, apps and last ride', async
   assert.match(tiles, /≈ CA\$/);
   assert.match(tiles, /About 12:30 am/);
   assert.match(await page.textContent('.mv-apps'), /GO/);
-  // It sits right under Getting in.
-  assert.ok(await page.$('.arrivecard + .aroundcard'));
+  // Its tile leads Day to day, and the guide's "Without a car" row sits in it, said once.
+  assert.ok(await page.$('#pr-h-days + .pr-grid > #pr-around:first-child #qg-transit'));
+  assert.equal(await page.$$eval('#qg-transit', (x) => x.length), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });

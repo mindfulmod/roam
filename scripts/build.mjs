@@ -498,6 +498,7 @@ const CSS_FILES = [
   ['src/fly.css', true],
   ['src/saved.css', true],
   ['src/compare.css', true],
+  ['src/practical.css', true],
   ['src/reach.css', false],
   ['src/theme.css', false],
 ];

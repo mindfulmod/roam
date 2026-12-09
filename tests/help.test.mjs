@@ -20,7 +20,7 @@ const openSick = (page) =>
 
 test('feeling unwell: eight cards in local words, English small', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/kyoto?tab=arrival',
+    hash: '#/city/kyoto?tab=arrival&card=all',
     state: { budget: { origin: 'toronto', currency: 'CAD' } },
   });
   await page.waitForSelector('.helpcard');
@@ -36,7 +36,7 @@ test('feeling unwell: eight cards in local words, English small', async () => {
 });
 
 test('a language without the words shows English big and a translate link', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/reykjavik?tab=arrival' });
+  const page = await openApp(browser, origin, { hash: '#/city/reykjavik?tab=arrival&card=all' });
   await page.waitForSelector('.helpcard');
   await openSick(page);
   await page.click('.helpcard .hp-tile[data-key="ambulance"]');
@@ -47,7 +47,7 @@ test('a language without the words shows English big and a translate link', asyn
 
 test('the insurer: kept on this phone, called from the top row, ticks Ready to go', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/paris?tab=arrival',
+    hash: '#/city/paris?tab=arrival&card=all',
     state: { budget: { origin: 'new-york', currency: 'USD' } },
   });
   await page.waitForSelector('.helpcard');
@@ -76,7 +76,7 @@ test('the insurer: kept on this phone, called from the top row, ticks Ready to g
 
 test('a US traveller gets the US line; with no signal the map links become a hint', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/rome?tab=arrival',
+    hash: '#/city/rome?tab=arrival&card=all',
     state: { budget: { origin: 'new-york', currency: 'USD' } },
   });
   await page.waitForSelector('.helpcard');
@@ -93,7 +93,7 @@ test('a US traveller gets the US line; with no signal the map links become a hin
 
 test('phone check: every number a button, long words whole, right-to-left words, plain watch line', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/berlin?tab=arrival',
+    hash: '#/city/berlin?tab=arrival&card=all',
     viewport: { width: 360, height: 740 },
   });
   await page.waitForSelector('.helpcard');
@@ -131,7 +131,7 @@ test('phone check: every number a button, long words whole, right-to-left words,
   assert.deepEqual(page.errors, []);
   // Arabic cards read right to left; a bare "Low." says what is low.
   const ar = await openApp(browser, origin, {
-    hash: '#/city/abu-dhabi?tab=arrival',
+    hash: '#/city/abu-dhabi?tab=arrival&card=all',
     state: { budget: { origin: 'toronto', currency: 'CAD' } },
   });
   await ar.waitForSelector('.helpcard');

@@ -1,0 +1,289 @@
+// The Practical tab as a calm board of picture tiles. Each card (quick guide, border, weather,
+// getting in, where to stay, getting around, eating, money, fair prices, manners, after dark,
+// on your own, help, going home, festivals) folds into one tile: a drawn badge or a photo, a name
+// and one fact. A tap opens the whole card across the row; nothing is left out, only folded.
+// Tiles sit in the order a trip runs: before you go, arriving, day to day, leaving. When the city
+// is on your trip, the part that matters now comes first and says so.
+//
+// Links in: ?tab=arrival&card=<key> opens one tile (card=all opens every tile), and the quick
+// guide's stamps and the Today chips (data-action qg-jump) open the tile that holds their row.
+
+const PR_PHASES = [
+  ['before', 'Before you go'],
+  ['arrive', 'Arriving'],
+  ['days', 'Day to day'],
+  ['leave', 'Help and going home'],
+];
+const PR_NOW = {
+  before: 'Your trip is coming',
+  arrive: 'You arrive soon',
+  days: 'You are here',
+  leave: 'Your last day',
+};
+
+// Where this city sits in your trip today: the part of the board to lead with, or ''.
+function prNow(c) {
+  if (!S.trip.includes(c.id) || typeof rdDates !== 'function') return '';
+  const dates = rdDates();
+  if (!dates || dates.today < dates.first) return 'before';
+  if (dates.today > dates.last) return '';
+  const list = rdDayList(),
+    i = tpDays(dates.first, dates.today),
+    d = list[i];
+  if (!d) return '';
+  const here = d.to || d.city;
+  if (here.id !== c.id) {
+    // Still to come on this trip: how to get in leads; already left: no lead.
+    const later = list.slice(i + 1).some((x) => (x.to || x.city).id === c.id);
+    return later ? 'arrive' : '';
+  }
+  if (d.to || i === 0) return 'arrive';
+  if (i === list.length - 1) return 'leave';
+  return 'days';
+}
+
+// The card's own subtitle ("Getting into Japan"), shown on the open tile's bar.
+const prSub = (html) =>
+  html.match(/^<section[^>]*><header[^>]*>[\s\S]*?<\/h3><p[^>]*>(.*?)<\/p>/)?.[1] || '';
+// A short emergency line: "110 police" from "110 police · 119 ambulance, fire".
+const prFirst = (t) => String(t || '').split(/\s*[·;,]\s*|\s+or\s+/)[0];
+
+// Every tile this city has, in board order within each phase.
+function prTiles(c) {
+  const g = c.guide || {},
+    k = c.countryGuide || {},
+    t = [];
+  const add = (key, phase, title, html, fact = '', pic = '') =>
+    html && t.push({ key, phase, title, html, fact, pic });
+  const guide = cityGuide(c);
+  add(
+    'guide',
+    'before',
+    `${c.name} in a minute`,
+    guide,
+    [
+      (g.watch || k.watch) && QG_SHORT.watch[(g.watch || k.watch)[0]],
+      k.english && QG_SHORT.english[k.english[0]],
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    icon('compass'),
+  );
+  const entry = entryHtml(c);
+  add(
+    'entry',
+    'before',
+    'At the border',
+    entry,
+    entry.match(/<small>Visa<\/small><b>(.*?)<\/b>/)?.[1] || '',
+    icon('passport'),
+  );
+  // Weather by month carries the city's "when to go" note, so the two never sit apart.
+  let wx = wxCityHtml(c);
+  const when = c.seasonNote
+    ? `<div class="pr-when"><h4 class="mv-sub">When to go</h4>${foldText(c.seasonNote)}</div>`
+    : '';
+  if (wx) wx = wx.replace(/<p class="mv-fine">/, `${when}<p class="mv-fine">`);
+  else if (when) wx = `<section class="infocard pr-legacy">${when}</section>`;
+  const m = budgetMonth(),
+    hi = m ? c.climate?.hi?.[m - 1] : null;
+  add(
+    'wx',
+    'before',
+    wxCityHtml(c) ? 'Weather' : 'When to go',
+    wx,
+    Number.isFinite(hi) ? `${MONTHS[m - 1]}: ${Math.round(hi)}° highs` : 'Month by month',
+    icon('sun'),
+  );
+  add(
+    'money',
+    'before',
+    'Money',
+    cityMoney(c),
+    c.dailyBudget ? `${mnRange(c.dailyBudget, c.currency)} a day` : '',
+    icon('wallet'),
+  );
+  const ev = cityEvents(c);
+  add(
+    'events',
+    'before',
+    'Festivals',
+    ev,
+    `${c.events?.length || 0} through the year`,
+    icon('star'),
+  );
+  // Arriving
+  const arr = arriveHtml(c);
+  add(
+    'arrive',
+    'arrive',
+    'Getting in',
+    arr,
+    (() => {
+      const hubs = c.arrive?.hubs || [],
+        codes = hubs.map((h) => h.code).filter(Boolean);
+      // Airport codes read short; a city of stations names its first.
+      return codes.length ? codes.slice(0, 3).join(' · ') : hubs[0]?.name || '';
+    })(),
+    icon('plane'),
+  );
+  const area = c.stayAreas?.areas?.[0];
+  add(
+    'stay',
+    'arrive',
+    'Where to stay',
+    cityStayAreas(c),
+    c.stayAreas ? `${c.stayAreas.areas.length} areas` : '',
+    area ? visualTag(area.photo, '', true, true) : icon('pin'),
+  );
+  // Day to day
+  add(
+    'around',
+    'days',
+    'Getting around',
+    aroundHtml(c),
+    g.transit ? QG_SHORT.transit[g.transit[0]] : '',
+    icon('route'),
+  );
+  const food = c.items
+    .map((x) => P[x.id])
+    .find((p) => p && p.kind === 'eat' && PHOTO[p.id] && !PHOTO[p.id].context);
+  add(
+    'eat',
+    'days',
+    'Eating',
+    eatHtml(c),
+    c.food ? `Street food: ${FD_STREET[c.food.street[0]].toLowerCase()}` : '',
+    food ? photoTag(food.id, '', true, true) : icon('food'),
+  );
+  add(
+    'fair',
+    'days',
+    'Fair prices',
+    fairHtml(c),
+    c.fair ? FR_TAXI[c.fair.taxi]?.[0] || '' : '',
+    icon('receipt'),
+  );
+  add(
+    'manners',
+    'days',
+    'Manners',
+    mannersHtml(c) || '',
+    c.manners ? `${c.manners.do.length + c.manners.dont.length} do and don’t` : '',
+    icon('hand'),
+  );
+  add(
+    'safe',
+    'days',
+    'After dark',
+    safeHtml(c),
+    c.safe ? SF_NIGHT[c.safe.night][1] : '',
+    icon('moon'),
+  );
+  add(
+    'solo',
+    'days',
+    'On your own',
+    soloHtml(c),
+    c.solo ? SO_EAT[c.solo.eat][1] : '',
+    icon('solo'),
+  );
+  add(
+    'help',
+    'leave',
+    'Something wrong?',
+    helpCard(c),
+    k.emergency ? prFirst(k.emergency) : 'One step at a time',
+    icon('shield'),
+  );
+  // Leaving
+  add('leave', 'leave', 'Going home', leaveHtml(c), 'Airport and tax back', icon('home'));
+  // Cities without a quick guide keep their older notes, each as its own tile.
+  if (!guide) {
+    const old = [
+      !c.arrive && ['oldin', 'arrive', 'From the airport', 'train', c.arrival],
+      ['oldaround', 'days', 'Getting around', 'route', c.gettingAround],
+      !c.stayAreas && ['oldbase', 'arrive', 'Where to stay', 'pin', c.baseArea],
+      c.cashTip && [
+        'oldcash',
+        'before',
+        'Cash to carry',
+        'wallet',
+        c.cashTip +
+          (c.cashPerDay
+            ? ` Carry about ${range(c.cashPerDay, c.currency)} per person a day; it is part of your spending budget, not extra.`
+            : ''),
+      ],
+      ['oldfood', 'days', 'What to eat', 'food', c.foodTip],
+      ['oldbuy', 'leave', 'To bring home', 'bag', c.buyTip],
+    ].filter((x) => x && x[4]);
+    for (const [key, phase, title, ico, body] of old)
+      add(
+        key,
+        phase,
+        title,
+        `<section class="infocard pr-legacy"><h3>${icon(ico)}${esc(title)}</h3>${foldText(body)}</section>`,
+        '',
+        icon(ico),
+      );
+  }
+  return t;
+}
+
+function prTileHtml(x, open) {
+  const sub = prSub(x.html);
+  return `<details class="pr-tile pr-${x.key}" id="pr-${x.key}" data-key="${x.key}"${open ? ' open' : ''}><summary><span class="pr-pic${/<img|<svg class="art/.test(x.pic) ? ' photo' : ''}" aria-hidden="true">${x.pic}</span><span class="pr-words"><b>${esc(x.title)}</b>${x.fact ? `<small class="pr-fact">${x.fact}</small>` : ''}${sub ? `<small class="pr-sub">${sub}</small>` : ''}</span>${icon('down')}</summary><div class="pr-body">${x.html}</div></details>`;
+}
+
+// The whole tab.
+function practicalHtml(c) {
+  const tiles = prTiles(c),
+    now = prNow(c),
+    want = new URLSearchParams(location.hash.split('?')[1] || '').get('card') || '',
+    order = now
+      ? [PR_PHASES.find((p) => p[0] === now), ...PR_PHASES.filter((p) => p[0] !== now)]
+      : PR_PHASES;
+  const phases = order
+    .map(([ph, name]) => {
+      const xs = tiles.filter((x) => x.phase === ph);
+      if (!xs.length) return '';
+      return `<section class="pr-phase${ph === now ? ' now' : ''}" aria-labelledby="pr-h-${ph}"><h3 class="pr-ph" id="pr-h-${ph}">${esc(name)}${ph === now ? `<span class="pr-nowtag">${icon('calendar')}${esc(PR_NOW[ph])}</span>` : ''}</h3><div class="pr-grid">${xs.map((x) => prTileHtml(x, want === 'all' || want === x.key)).join('')}</div></section>`;
+    })
+    .join('');
+  return `<div class="pr-board" data-city="${c.id}">${phases}<div class="pr-foot"><button type="button" class="btn small light" data-action="pr-all">${icon('list')} <span>Open all</span></button></div></div>`;
+}
+
+// Open the tile that holds an element (a row the quick guide stamps jump to, a card).
+function prOpenFor(el) {
+  const t = el?.closest?.('details.pr-tile');
+  if (t && !t.open) t.open = true;
+  return t;
+}
+// After the tab draws: open and show the tile a link asked for.
+function prAfterRender() {
+  const want = new URLSearchParams(location.hash.split('?')[1] || '').get('card');
+  if (!want || want === 'all') return;
+  const t = $('#pr-' + want);
+  if (t) requestAnimationFrame(() => t.scrollIntoView({ block: 'start', behavior: 'instant' }));
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action="pr-all"]');
+  if (!b) return;
+  const all = $$('.pr-board details.pr-tile'),
+    open = !all.every((d) => d.open);
+  all.forEach((d) => (d.open = open));
+  b.querySelector('span').textContent = open ? 'Fold all' : 'Open all';
+});
+// A tile opened by tap: keep its bar in view (it may have moved down a row).
+document.addEventListener('click', (e) => {
+  const sum = e.target.closest('.pr-tile > summary');
+  if (!sum) return;
+  const d = sum.parentElement;
+  setTimeout(() => {
+    if (!d.open) return;
+    const r = d.getBoundingClientRect();
+    if (r.top < 60 || r.top > innerHeight - 160)
+      d.scrollIntoView({ block: 'start', behavior: smoothly() });
+  }, 30);
+});

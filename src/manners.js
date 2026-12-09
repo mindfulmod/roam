@@ -90,7 +90,7 @@ function mannersHtml(c) {
     ...(m.sources || []),
     gac && { title: 'Government of Canada: laws and culture', url: gac.url + '#laws' },
   ].filter(Boolean);
-  return `<section class="etcard" id="qg-manners" aria-labelledby="et-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('hand')}</span><div><h3 id="et-h-${c.id}">Local manners</h3><p>Small things people notice</p></div></header><ul class="et-tiles">${tiles.join('')}</ul>${folds ? `<h4 class="mv-sub">Where it matters most</h4>${folds}` : ''}<p class="mv-fine">${[`Checked ${esc(ET_CHECKED)}`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗'))].join(' · ')}</p></section>`;
+  return `<section class="etcard" id="qg-manners" aria-labelledby="et-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('hand')}</span><div><h3 id="et-h-${c.id}">Local manners</h3><p>Small things people notice</p></div></header><ul class="et-tiles">${tiles.join('')}</ul>${folds ? `<h4 class="mv-sub">Where it matters most</h4>${folds}` : ''}${c.countryGuide?.dress ? `<p class="mv-tip">${icon('shirt')}<span>${esc(c.countryGuide.dress)}</span></p>` : ''}<p class="mv-fine">${[`Checked ${esc(ET_CHECKED)}`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗'))].join(' · ')}</p></section>`;
 }
 
 // Place sheet: the steps for this kind of place, at the gate.

@@ -16,7 +16,10 @@ after(async () => {
 });
 
 test('city page: On your own for Tokyo', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/tokyo?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/tokyo?tab=arrival&card=all',
+  });
   await page.waitForSelector('.solocard');
   assert.match(await page.textContent('.so-eat'), /Easy to eat alone/);
   assert.match(await page.textContent('.so-eat'), /Ramen counters/);
@@ -34,7 +37,10 @@ test('city page: On your own for Tokyo', async () => {
 });
 
 test('Just me fills the screen', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/paris?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/paris?tab=arrival&card=all',
+  });
   await page.waitForSelector('.so-one');
   await page.click('.so-one');
   await page.waitForSelector('.say-big');
@@ -44,7 +50,10 @@ test('Just me fills the screen', async () => {
 });
 
 test('a resort country reads harder, a place without easy spots has no tiles', async () => {
-  const page = await openApp(browser, origin, { state: {}, hash: '#/city/maldives?tab=arrival' });
+  const page = await openApp(browser, origin, {
+    state: {},
+    hash: '#/city/maldives?tab=arrival&card=all',
+  });
   await page.waitForSelector('.solocard');
   assert.match(await page.textContent('.so-eat'), /Fewer easy spots for one/);
   assert.equal((await page.$$('.so-eat .so-plates i.on')).length, 1);

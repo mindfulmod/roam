@@ -16,17 +16,11 @@ after(async () => {
 });
 
 test('Practical tab opens with the areas to stay in, a map and one ticket per area', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival' });
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival&card=all' });
   await page.waitForSelector('.staycard');
-  // The card comes first on the tab, before the quick guide.
-  assert.equal(
-    await page.evaluate(() => {
-      const s = document.querySelector('#city-stay'),
-        g = document.querySelector('#city-guide');
-      return Boolean(g && s.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING);
-    }),
-    true,
-  );
+  // Its tile sits in Arriving, beside Getting in, with an area's picture and the count.
+  assert.ok(await page.$('#pr-h-arrive + .pr-grid #pr-stay #city-stay'));
+  assert.match(await page.textContent('#pr-stay .pr-fact'), /^4 areas$/);
   const names = await page.$$eval('.ws-area h4', (h) => h.map((x) => x.textContent));
   assert.equal(names.length, 4);
   assert.match(names.join('|'), /Gion & Higashiyama/);
@@ -59,7 +53,7 @@ test('Practical tab opens with the areas to stay in, a map and one ticket per ar
 
 test('a saved stay is marked on its area, on the ticket and the map', async () => {
   const page = await openApp(browser, origin, {
-    hash: '#/city/tokyo?tab=arrival',
+    hash: '#/city/tokyo?tab=arrival&card=all',
     state: { stays: { tokyo: { lat: 35.7118, lon: 139.7966, label: 'My ryokan' } } },
   });
   await page.waitForSelector('.ws-area.mine');
@@ -76,7 +70,7 @@ test('a city without areas has no card', async () => {
   const meta = JSON.parse(await readFile(root + '/data/meta.json', 'utf8'));
   const id = meta.cityOrder.find((c) => !stay.cities[c]);
   if (!id) return;
-  const page = await openApp(browser, origin, { hash: `#/city/${id}?tab=arrival` });
+  const page = await openApp(browser, origin, { hash: `#/city/${id}?tab=arrival&card=all` });
   await page.waitForSelector('#city-guide, .infogrid');
   assert.equal(await page.$('.staycard'), null);
   assert.deepEqual(page.errors, []);

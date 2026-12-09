@@ -16,7 +16,7 @@ after(async () => {
 });
 
 test('Kyoto: Gion lanes first, shoes off, no calls on trains, the shrine steps', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival' });
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival&card=all' });
   await page.waitForSelector('.etcard');
   const dos = await page.$$eval('.et-do b', (xs) => xs.map((x) => x.textContent));
   const donts = await page.$$eval('.et-dont b', (xs) => xs.map((x) => x.textContent));
@@ -35,13 +35,15 @@ test('Kyoto: Gion lanes first, shoes off, no calls on trains, the shrine steps',
   assert.deepEqual(page.errors, []);
 });
 
-test('quick guide Manners row jumps to the card', async () => {
+test('Manners tile opens the card, which holds the dress line the quick guide used to', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/bangkok?tab=arrival' });
-  await page.waitForSelector('#qg-dress');
-  await page.click('#qg-dress > summary');
-  await page.click('#qg-dress [data-key="manners"]');
-  await page.waitForSelector('#qg-manners.qg-flash');
+  await page.waitForSelector('#pr-manners');
+  assert.equal(await page.$('#qg-dress'), null);
+  assert.equal(await page.isVisible('#qg-manners'), false);
+  await page.click('#pr-manners > summary');
+  await page.waitForSelector('#qg-manners', { state: 'visible' });
   assert.match(await page.textContent('#qg-manners'), /Touching heads/);
+  assert.ok(await page.$('#qg-manners .mv-tip'));
   assert.deepEqual(page.errors, []);
 });
 
