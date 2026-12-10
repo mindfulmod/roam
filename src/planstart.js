@@ -12,7 +12,7 @@ function psSteps() {
   const stays = S.trip.filter((id) => C[id]).every((id) => S.stays[id]) || psDone('rd-stays'),
     must = rdDayList()
       .flatMap((d) => d.items || [])
-      .filter((p) => RD_MUST.has(p.reservation)),
+      .filter(rdMust),
     trains = S.trip
       .slice(1)
       .some((id, i) => /train|rail|shinkansen|bus|ferry/i.test(leg(C[S.trip[i]], C[id]).mode)),
@@ -54,7 +54,7 @@ function psPanel(st) {
   return `<ol class="ps-book">${st.book
     .map(
       (b) =>
-        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.when)}</small></span>${
+        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(bwWhen(b.id) || b.when)}</small></span>${
           b.id === 'rd-flights'
             ? external(
                 flights,
@@ -68,7 +68,7 @@ function psPanel(st) {
                 : ''
         }</li>`,
     )
-    .join('')}</ol>`;
+    .join('')}</ol>${bwExtraHtml()}`;
 }
 
 // The card, or nothing once every stop is done or the trip has started.

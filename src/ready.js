@@ -33,6 +33,14 @@ const RD_DUE = {
   offline: 2,
 };
 const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
+// Must-book, also when the editors wrote it their own way ("Timed tickets", "A month ahead",
+// "Essential: timed tickets go on sale on the 10th..."). Not "Recommended", "Same day" or the
+// "reserve if offered" / "check the venue" lines.
+const rdMust = (p) =>
+  RD_MUST.has(p.reservation) ||
+  /^(essential|timed|book (timed|a time|seats|ahead)|online|a (day|week|month|few days)|one to|several weeks|weeks ahead|1 to 2)/i.test(
+    p.reservation || '',
+  );
 
 // Today as a date string, and the plan's first and last days.
 function rdDates() {
@@ -101,7 +109,7 @@ function rdItems() {
         .join('')}</ul>`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
-    must = places.filter((p) => RD_MUST.has(p.reservation)),
+    must = places.filter(rdMust),
     worth = places.filter((p) => p.reservation === 'Recommended');
   if (must.length || worth.length) {
     const link = (p) =>
@@ -113,7 +121,7 @@ function rdItems() {
       must.length
         ? `${must.length} must-book${worth.length ? `, ${worth.length} worth it` : ''}`
         : `${worth.length} worth booking`,
-      `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}`,
+      `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}${typeof bwTickets === 'function' && bwTickets().length ? bwTicketList(bwTickets()) : ''}`,
     );
   }
   // Travel insurance for this trip: what home pays, care costs, what to cover (src/insure.js).

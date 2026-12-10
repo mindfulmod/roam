@@ -1,0 +1,120 @@
+/* When to book (src/bookwhen.js): opening days with a photo, a "just turn up" count, two folds. */
+.bw-h,
+.bw-free {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.bw-h {
+  font-weight: 650;
+}
+.bw-h .icon,
+.bw-free .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--teal);
+}
+.bw-free {
+  color: var(--muted);
+}
+.bw-free b {
+  color: var(--ink);
+}
+.bw-open {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bw-open li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.bw-pic {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+  cursor: pointer;
+}
+.bw-pic img,
+.bw-pic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bw-open li > span {
+  display: grid;
+  min-width: 0;
+}
+.bw-open small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bw-open small .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.bw-fold {
+  margin-top: 8px;
+}
+.bw-calm,
+.bw-later {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bw-calm {
+  display: grid;
+  gap: 10px;
+}
+.bw-calm li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.bw-calm .icon,
+.bw-later .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.bw-later {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bw-later li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+.bw-src {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+/* In Ready to go's Book ahead row the list sits under the place names. */
+.rd-more .bw-open {
+  margin-top: 10px;
+}
