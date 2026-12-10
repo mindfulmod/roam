@@ -445,7 +445,7 @@ function rdShowStay(cid) {
     c = C[cid];
   if (!s) return;
   showModal(
-    `<div class="rd-stay"><span class="eyebrow">${esc(c.name)}</span><h2>${esc(s.label)}</h2>${s.address ? `<p class="rd-address">${esc(s.address)}</p>` : ''}<div class="actions">${external(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`, `${icon('route')} Directions`, 'btn')}</div></div>`,
+    `<div class="rd-stay"><span class="eyebrow">${esc(c.name)}</span><h2>${esc(s.label)}</h2>${sayHereLine(c)}${s.address ? `<p class="rd-address">${esc(s.address)}</p>` : ''}<div class="actions">${external(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`, `${icon('route')} Directions`, 'btn')}</div></div>`,
     'My stay',
   );
 }

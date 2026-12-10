@@ -171,6 +171,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'rd-day') rdOpenDay(id);
   else if (a === 'say') sayOpen(id, b.dataset.key);
   else if (a === 'say-show') sayShow(id, b.dataset.key);
+  else if (a === 'say-here') sayHere(id);
   else if (a === 'help') helpOpen(id);
   else if (a === 'sf-share') sfShare(id);
   else if (a === 'food') foodOpen(id, b.dataset.key);

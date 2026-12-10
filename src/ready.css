@@ -666,3 +666,60 @@ div.rd-row {
 .rd-fold .rd-more-t {
   white-space: nowrap;
 }
+
+/* Show a driver: the place's own name, big, under "Please take me here" in the local tongue. */
+.local-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: -2px 0 10px;
+}
+.local-row .local-name {
+  margin: 0;
+}
+.say-here-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.say-here-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+.say-here-ask {
+  display: grid;
+  text-wrap: balance;
+  gap: 2px;
+  margin: 0;
+  justify-items: center;
+}
+.say-here-ask b {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.rd-stay .say-here-ask {
+  justify-items: start;
+  margin: 4px 0 8px;
+}
+.say-driver {
+  padding: 36px 12px 12px;
+}
+.say-here-ask .say-sound {
+  hyphens: none;
+}
+.say-driver .say-en {
+  font-weight: 600;
+}
+.say-driver .actions {
+  justify-content: center;
+}
