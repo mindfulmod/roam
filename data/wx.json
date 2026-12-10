@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-09",
-  "note": "Usual storm and rainy seasons by month (1-12); peak = the busiest storm months. storm.kind: typhoon, hurricane, cyclone or flash (summer flash floods). Heat comes from data/climate.json. City entries override their country; null removes a season. From national weather services (JMA, CWA, HKO, PAGASA, KMA, NHC, BoM, IMD) and Wikivoyage.",
+  "checked": "2026-12-10",
+  "note": "Usual storm and rainy seasons by month (1-12); peak = the busiest storm months. storm.kind: typhoon, hurricane, cyclone or flash (summer flash floods). Heat comes from data/climate.json. City entries override their country; null removes a season. From national weather services (JMA, CWA, HKO, PAGASA, KMA, NHC, BoM, IMD) and Wikivoyage. Cold comes from climate.json too; cold = one line for a freezing day, chill = [title, url] of cold warnings.",
   "sources": [
     {
       "title": "Japan Meteorological Agency: typhoon climatology",
@@ -33,6 +33,18 @@
     {
       "title": "Meteo Rwanda: climatology (MAM and OND rains)",
       "url": "https://www.meteorwanda.gov.rw/services/climatology-of-rwanda"
+    },
+    {
+      "title": "CDC: preventing hypothermia and frostbite",
+      "url": "https://www.cdc.gov/winter-weather/prevention/index.html"
+    },
+    {
+      "title": "Environment Canada: wind chill index",
+      "url": "https://www.canada.ca/en/services/environment/weather/severeweather/wind-chill-index.html"
+    },
+    {
+      "title": "Open-Meteo forecast API (CC BY 4.0)",
+      "url": "https://open-meteo.com/"
     }
   ],
   "countries": {
@@ -55,7 +67,8 @@
         "https://www.wbgt.env.go.jp/en/"
       ],
       "hot": "Heat Stroke Alert the night before? Stay in at midday. Konbini sell cold drinks and cooling towels; a Cooling Shelter sign means anyone can sit in the cool.",
-      "trains": "Trains, the Shinkansen too, stop for a typhoon, often announced the day before. Fares for stopped trains are refunded at the ticket office."
+      "trains": "Trains, the Shinkansen too, stop for a typhoon, often announced the day before. Fares for stopped trains are refunded at the ticket office.",
+      "cold": "Snow can slow buses and mountain roads. Leave some slack on travel days."
     },
     "Taiwan": {
       "storm": {
@@ -407,6 +420,80 @@
         "name": "Rainy season",
         "m": [12, 1, 2, 3]
       }
+    },
+    "Canada": {
+      "chill": [
+        "Extreme cold warnings (Environment Canada)",
+        "https://www.canada.ca/en/services/environment/weather/severeweather/extreme-cold-warning.html"
+      ],
+      "cold": "Extreme cold warning? At a wind chill of −28, bare skin can freeze in 10 to 30 minutes. Cover your face and keep outings short."
+    },
+    "United States": {
+      "chill": [
+        "Cold weather safety (National Weather Service)",
+        "https://www.weather.gov/safety/cold"
+      ],
+      "cold": "Park roads and mountain passes can close after snow. Check the park’s road page before you drive."
+    },
+    "Serbia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Romania": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Slovakia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Hungary": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Czechia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "France": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Italy": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Germany": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Austria": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Finland": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Switzerland": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Poland": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Norway": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Croatia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Latvia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Bosnia and Herzegovina": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Bulgaria": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Sweden": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Estonia": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
+    },
+    "Lithuania": {
+      "chill": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"]
     }
   },
   "cities": {
@@ -416,7 +503,12 @@
         "kind": "typhoon",
         "m": [8, 9],
         "peak": []
-      }
+      },
+      "cold": "Shoe spikes are sold at most convenience stores. Take small, gliding steps; sand is spread on icy corners.",
+      "chill": [
+        "Winter walking tips (Sapporo)",
+        "https://www.sapporo.travel/en/useful_information/sapporo_winter_walking_tips/"
+      ]
     },
     "okinawa": {
       "wet": {

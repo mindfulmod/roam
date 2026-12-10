@@ -334,3 +334,55 @@
 .wx-today > .icon:last-child {
   color: var(--muted);
 }
+
+/* Freezing months: a frost cap on the ticket, like snow on a roof; very cold, a thicker cap. */
+.wx-cell.cold {
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ink) 38%, transparent);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.wx-cell.cold.c2 {
+  box-shadow: inset 0 5px 0 color-mix(in srgb, var(--ink) 62%, transparent);
+}
+.wx-cell.cold:not(.heat, .storm) .wx-mark .icon,
+.wx-k.cold .icon {
+  color: var(--ink);
+}
+
+/* A forecast heatwave or cold snap: the one weather line that stands out in Today. */
+.wx-fc.on {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--teal-fill);
+}
+.wx-fc.on.cold {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.wx-fc.on.cold > .icon:first-child {
+  color: var(--ink);
+}
+.wx-fc small,
+.wx-fcline small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.wx-fcline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 4px 0 12px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.wx-fcline b {
+  font-size: 22px;
+}
+.wx-fcline .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
