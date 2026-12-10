@@ -164,7 +164,7 @@ function cityGuide(c) {
         'info',
         'Travel advice',
         QG.advisory[kk.advisory[0]],
-        `Government of Canada: level ${kk.advisory[0]} of 4, as of ${esc(new Date(kk.advisory[1] + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. Advice can change overnight, and some regions have their own level.${gc ? ' ' + external(gc.url, 'Read the current advice ↗') : ''}`,
+        `Government of Canada: level ${kk.advisory[0]} of 4, as of ${esc(dateGB(new Date(kk.advisory[1] + 'T12:00:00Z'), { day: 'numeric', month: 'long', year: 'numeric' }))}. Advice can change overnight, and some regions have their own level.${gc ? ' ' + external(gc.url, 'Read the current advice ↗') : ''}`,
         qgMeter(kk.advisory[0], 4, `Advice level ${kk.advisory[0]} of 4`),
       ),
     ]);

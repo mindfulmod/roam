@@ -37,7 +37,7 @@ function mnFmt(n, cur, display = 'narrowSymbol') {
     const us = cur === 'USD' && budgetCurrency() !== 'USD' ? 'US' : '';
     return (
       us +
-      new Intl.NumberFormat('en-US', {
+      intlFmt('NumberFormat', 'en-US', {
         style: 'currency',
         currency: cur,
         currencyDisplay: cur === 'XPF' ? 'code' : display,
@@ -53,7 +53,7 @@ function mnShort(n, cur) {
   const full = mnFmt(n, cur);
   if (full.length <= 9 || Math.abs(n) < 1000) return full;
   try {
-    return new Intl.NumberFormat('en-US', {
+    return intlFmt('NumberFormat', 'en-US', {
       style: 'currency',
       currency: cur,
       currencyDisplay: cur === 'XPF' ? 'code' : 'narrowSymbol',
@@ -100,7 +100,7 @@ function mnSteps(cur) {
 function mnCurName(cur) {
   try {
     // "Japanese Yen" reads as a heading; "Japanese yen" as a word.
-    const n = new Intl.DisplayNames(['en'], { type: 'currency' }).of(cur);
+    const n = intlFmt('DisplayNames', 'en', { type: 'currency' }).of(cur);
     return n.replace(/ (\w+)$/, (_, w) => ' ' + w.toLowerCase());
   } catch (e) {
     return cur;

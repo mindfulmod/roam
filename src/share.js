@@ -83,7 +83,7 @@ function tripLength(st) {
   );
 }
 function shortDate(d) {
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return dateGB(d, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 async function shareTrip() {
   if (!S.trip.length) {
@@ -148,7 +148,7 @@ async function renderShared(code) {
         arrive = start && new Date(start.getTime() + offset * 864e5),
         picks = st.saved.filter((p) => P[p].cityId === id);
       offset += days + 1;
-      return `<article class="shared-stop"><button class="shared-photo" data-action="city" data-id="${id}" aria-label="Explore ${esc(c.name)}">${photoTag(id)}<span class="route-number">${i + 1}</span></button><div class="shared-body"><h3><a href="#/city/${id}">${esc(c.name)}</a></h3><p>${esc(c.country)} · ${days} day${days > 1 ? 's' : ''}${arrive ? ` · from ${arrive.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : ''}</p>${picks.length ? `<div class="shared-picks">${picks.map((p) => `<button class="chip" data-action="place" data-id="${p}">${icon('heart')} ${esc(P[p].name)}</button>`).join('')}</div>` : `<p class="muted shared-tag">${esc(c.tagline)}</p>`}</div></article>`;
+      return `<article class="shared-stop"><button class="shared-photo" data-action="city" data-id="${id}" aria-label="Explore ${esc(c.name)}">${photoTag(id)}<span class="route-number">${i + 1}</span></button><div class="shared-body"><h3><a href="#/city/${id}">${esc(c.name)}</a></h3><p>${esc(c.country)} · ${days} day${days > 1 ? 's' : ''}${arrive ? ` · from ${dateGB(arrive, { day: 'numeric', month: 'short' })}` : ''}</p>${picks.length ? `<div class="shared-picks">${picks.map((p) => `<button class="chip" data-action="place" data-id="${p}">${icon('heart')} ${esc(P[p].name)}</button>`).join('')}</div>` : `<p class="muted shared-tag">${esc(c.tagline)}</p>`}</div></article>`;
     })
     .join('');
   const meta = [

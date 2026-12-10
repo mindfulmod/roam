@@ -146,7 +146,7 @@ function acctAvatar(p, cls = '') {
 }
 const acctDate = (t, year = true) =>
   t
-    ? new Date(t).toLocaleDateString('en-GB', {
+    ? dateGB(new Date(t), {
         day: 'numeric',
         month: 'short',
         ...(year ? { year: 'numeric' } : {}),

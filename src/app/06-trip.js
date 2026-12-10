@@ -437,7 +437,7 @@ function dayDirections(points, stay = null) {
 function buildDaysHtml() {
   let n = 1;
   const start = S.startDate ? new Date(S.startDate + 'T12:00:00') : null;
-  const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+  const dayFmt = intlFmt('DateTimeFormat', 'en-GB', { day: 'numeric', month: 'short' });
   function datelabel(day) {
     if (!start) return '';
     const d = new Date(start);

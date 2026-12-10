@@ -337,6 +337,19 @@ let browseQuery = '',
 // One formatter, made once: toLocaleString builds a new one on every call, which added up to
 // ~50 ms on a slow phone for a city page full of prices.
 const NUM_FMT = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+// The same for every other Intl formatter: each one made is a few ms on a slow phone, and the
+// Practical tab, Today and Ready to go format dozens of prices and dates. Kept by kind + options.
+const INTL_FMTS = new Map();
+function intlFmt(kind, locale, opts) {
+  const k = kind + locale + JSON.stringify(opts);
+  let f = INTL_FMTS.get(k);
+  if (!f) INTL_FMTS.set(k, (f = new Intl[kind](locale, opts)));
+  return f;
+}
+// A date in British order ("12 Jun 2027") as toLocaleDateString('en-GB') gives it, on a kept formatter.
+function dateGB(d, opts) {
+  return isNaN(d) ? 'Invalid Date' : intlFmt('DateTimeFormat', 'en-GB', opts).format(d);
+}
 function num(n) {
   return NUM_FMT.format(Number(n));
 }

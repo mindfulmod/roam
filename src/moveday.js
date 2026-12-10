@@ -44,7 +44,7 @@ const tvTimeKey = (d, a, b) => `tr-train:${d || ''}:${a.id}>${b.id}`;
 
 // "12 Jun", from YYYY-MM-DD.
 function tvDay(iso) {
-  return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', {
+  return dateGB(new Date(iso + 'T12:00:00Z'), {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
