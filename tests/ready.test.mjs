@@ -277,3 +277,40 @@ test('Ready to go three days out: almost everything is due, so nothing is folded
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('when to book: real dates, ticket opening days, what can wait', async () => {
+  const state = {
+    trip: ['amsterdam', 'paris', 'rome'],
+    days: { amsterdam: 3, paris: 3, rome: 3 },
+    startDate: '2027-05-04',
+    checklist: ['pl-days'],
+  };
+  const page = await at('2027-03-01T10:00:00', state);
+  await page.waitForSelector('.ps-book');
+  const when = await page.$$eval('.ps-book .ps-what small', (s) => s.map((x) => x.textContent));
+  assert.equal(when[0], 'Now is a good time', 'flights: 64 days out is past the 75-day mark');
+  assert.equal(when[1], 'By 20 Mar', 'stays: 45 days before');
+  // Anne Frank House: the Tuesday six weeks before its day, at 10:00.
+  const open = await page.textContent('.bw-open');
+  assert.match(open, /Anne Frank House.*Opens 23 Mar, 10:00 Amsterdam time/);
+  assert.match(open, /Colosseum and Roman Forum.*Opens 14 Apr/);
+  assert.match(await page.textContent('.bw-free'), /\d+ of \d+ places: just turn up/);
+  assert.equal(await page.locator('.bw-fold').count(), 2);
+  assert.deepEqual(page.errors, []);
+});
+
+test('when to book: Japan trains open a month before, busy summer books sooner', async () => {
+  const state = {
+    trip: ['tokyo', 'kyoto'],
+    days: { tokyo: 4, kyoto: 3 },
+    startDate: '2027-07-10',
+    checklist: ['pl-days'],
+  };
+  const page = await at('2027-03-01T10:00:00', state);
+  await page.waitForSelector('.ps-book');
+  const when = await page.$$eval('.ps-book .ps-what small', (s) => s.map((x) => x.textContent));
+  assert.equal(when[0], 'By 1 Apr · busy season');
+  assert.equal(when.at(-1), 'Seats open 14 Jun', 'the Tokyo to Kyoto day, less 30 days');
+  assert.match(await page.textContent('.bw-calm'), /Japan trains/);
+  assert.deepEqual(page.errors, []);
+});

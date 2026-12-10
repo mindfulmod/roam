@@ -507,6 +507,7 @@ const CSS_FILES = [
   ['src/ready.css', true],
   ['src/snap.css', true],
   ['src/planstart.css', true],
+  ['src/bookwhen.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
   ['src/homenow.css', true],
