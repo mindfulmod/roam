@@ -127,3 +127,35 @@ function sayPlay(cid, key) {
     speechSynthesis.speak(u);
   } catch {}
 }
+
+// Show a driver: a place's name in its own script, filling the screen, under "Please take me
+// here" in the city's language. For the worry "the driver won't know where I mean". Only places
+// with a local name (p.local) get the button; the words line is left out where the language has
+// no "here" phrase yet.
+function sayHereWords(c) {
+  const l = c?.say?.find((x) => x.p.here);
+  return l ? { l, local: l.p.here[0], sound: l.p.here[1] } : null;
+}
+function sayHereBtn(p) {
+  return p?.local
+    ? `<button type="button" class="say-here-btn" data-action="say-here" data-id="${p.id}">${icon('taxi')}<span>Show a driver</span></button>`
+    : '';
+}
+function sayHereLine(c) {
+  const w = sayHereWords(c);
+  return w
+    ? `<p class="say-here-ask"><b lang="${esc(w.l.voice)}" dir="auto">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}</p>`
+    : '';
+}
+function sayHere(pid) {
+  const p = P[pid],
+    c = p && C[p.cityId];
+  if (!p?.local) return;
+  const w = sayHereWords(c),
+    voice = w && sayVoice(w.l.voice);
+  showModal(
+    `<div class="say-sheet say-big say-driver">${sayHereLine(c)}<b class="say-huge" lang="${esc(p.local.lang || '')}" dir="auto">${esc(p.local.name)}</b><span class="say-en">${icon('pin')}${esc(p.name)}${p.area ? ` · ${esc(p.area)}` : ''}</span><div class="actions">${voice ? `<button class="btn light" data-action="say-play" data-id="${c.id}" data-key="${esc(w.l.code)}:here">${icon('chat')} Play</button>` : ''}${external(mapsPin(p), `${icon('map')} Map`, 'btn light')}<button class="btn light" data-action="place" data-id="${p.id}">${icon('left')} Back</button></div></div>`,
+    'Show a driver',
+  );
+  sayFit();
+}
