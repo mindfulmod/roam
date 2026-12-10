@@ -80,6 +80,16 @@
   font-size: 24px;
   line-height: 1.25;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* Korean breaks between words, not inside one (어디예 / 요?); Japanese between phrases. */
+.so-one b:lang(ko),
+.fr-word b:lang(ko) {
+  word-break: keep-all;
+}
+.so-one b:lang(ja),
+.fr-word b:lang(ja) {
+  word-break: auto-phrase;
 }
 .so-one > span,
 .fr-word > span {

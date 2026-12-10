@@ -15,8 +15,10 @@ const WV = {
   'Bosnia and Herzegovina': 'Bosnia and Herzegovina',
   'Faroe Islands': 'Faroe Islands',
 };
-const LOO = /\b(toilets?|restrooms?|WCs?|loos?|lavator\w*|bathrooms?|squat\w*|bidets?|washlets?|toilet paper|tissues?|bum gun|hose)\b/i;
-const WATER = /\b(tap water|drinking water|drink the water|water is (safe|potable|drinkable|fine)|bottled water|potable|refill|water fountains?|drinking fountains?)\b/i;
+const LOO =
+  /\b(toilets?|restrooms?|WCs?|loos?|lavator\w*|bathrooms?|squat\w*|bidets?|washlets?|toilet paper|tissues?|bum gun|hose)\b/i;
+const WATER =
+  /\b(tap water|drinking water|drink the water|water is (safe|potable|drinkable|fine)|bottled water|potable|refill|water fountains?|drinking fountains?)\b/i;
 const strip = (s) =>
   s
     .replace(/\{\{[^{}]*\}\}/g, ' ')
@@ -33,28 +35,42 @@ const html = (h) =>
     .replace(/&amp;/g, '&')
     .replace(/&#39;|&rsquo;/g, '’')
     .replace(/\s+/g, ' ');
-const pick = (t, re, n) => [
-  ...new Set(
-    t
-      .split(/(?<=[.!?])\s+|\n+/)
-      .map((s) => s.trim())
-      .filter((s) => s.length > 20 && s.length < 400 && re.test(s)),
-  ),
-].slice(0, n);
+const pick = (t, re, n) =>
+  [
+    ...new Set(
+      t
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 20 && s.length < 400 && re.test(s)),
+    ),
+  ].slice(0, n);
 const get = async (url) => {
-  const r = await fetch(url, { headers: { 'user-agent': 'TandemRoadsDataCheck/1.0 (github actions)' } });
+  const r = await fetch(url, {
+    headers: { 'user-agent': 'TandemRoadsDataCheck/1.0 (github actions)' },
+  });
   return r.ok ? r.text() : '';
 };
 for (const name of Object.keys(loo.countries)) {
   if (only.length && !only.includes(name)) continue;
   const o = loo.countries[name];
   const w = guide.countries[name]?.water;
-  console.log(`### ${name}  [ours: pay ${o.pay} ${o.coin || ''} | seat ${o.seat} | bin ${!!o.bin} | wash ${o.wash || '-'} | water ${w?.[0]}]`);
+  console.log(
+    `### ${name}  [ours: pay ${o.pay} ${o.coin || ''} | seat ${o.seat} | bin ${!!o.bin} | wash ${o.wash || '-'} | water ${w?.[0]}]`,
+  );
   try {
-    const raw = strip(await get(`https://en.wikivoyage.org/w/index.php?title=${encodeURIComponent((WV[name] || name).replace(/ /g, '_'))}&action=raw&redirect=yes`));
+    const raw = strip(
+      await get(
+        `https://en.wikivoyage.org/w/index.php?title=${encodeURIComponent((WV[name] || name).replace(/ /g, '_'))}&action=raw&redirect=yes`,
+      ),
+    );
     let t = raw;
     const red = raw.match(/^#REDIRECT\s*(.+)/i);
-    if (red) t = strip(await get(`https://en.wikivoyage.org/w/index.php?title=${encodeURIComponent(red[1].trim().replace(/ /g, '_'))}&action=raw`));
+    if (red)
+      t = strip(
+        await get(
+          `https://en.wikivoyage.org/w/index.php?title=${encodeURIComponent(red[1].trim().replace(/ /g, '_'))}&action=raw`,
+        ),
+      );
     for (const l of pick(t, LOO, 10)) console.log('- WV loo: ' + l);
     for (const l of pick(t, WATER, 6)) console.log('- WV water: ' + l);
   } catch (e) {
@@ -63,7 +79,11 @@ for (const name of Object.keys(loo.countries)) {
   const src = (guide.countries[name]?.sources || []).find((s) => s.url.includes('travel.gc.ca'));
   if (src)
     try {
-      for (const l of pick(html(await get(src.url)), /\b(tap water|drinking water|boiled|bottled water|water supply|water quality)\b/i, 4))
+      for (const l of pick(
+        html(await get(src.url)),
+        /\b(tap water|drinking water|boiled|bottled water|water supply|water quality)\b/i,
+        4,
+      ))
         console.log('- GC water: ' + l);
     } catch (e) {
       console.log('- GC ERROR ' + e.message);

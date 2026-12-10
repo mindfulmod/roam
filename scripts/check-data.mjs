@@ -507,7 +507,7 @@ for (const id of meta.cityOrder) {
       if (!['pay', 'coin', 'seat', 'bin', 'tissue', 'wash', 'find', 'refill'].includes(x))
         err(`loo ${k}: unknown key ${x}`);
     if (![0, 1, 2].includes(v.pay)) err(`loo ${k}: pay 0-2`);
-    if (v.pay && !v.coin) err(`loo ${k}: a fee needs its coin`);
+    if (v.pay === 2 && !v.coin) err(`loo ${k}: an often-paid toilet needs its coin`);
     if (![1, 2, 3].includes(v.seat)) err(`loo ${k}: seat 1-3`);
     if (v.wash && !['washlet', 'hose', 'bidet'].includes(v.wash)) err(`loo ${k}: wash`);
     for (const b of ['bin', 'tissue'])
