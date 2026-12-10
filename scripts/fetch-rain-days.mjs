@@ -216,15 +216,19 @@ async function main() {
       for (const s of q.near) {
         try {
           const csv = await getText(`${ACCESS}/${s.id}.csv`);
-          const r = csv && (stationMonths(csv) || stationMonths(csv, true));
+          const strict = csv && stationMonths(csv),
+            r = strict || (csv && stationMonths(csv, true));
           if (!r) continue;
           // A station whose year of rain is far from the grid's is likely broken or on the
           // wrong side of a mountain; try the next.
           const grid = data.cities[q.id]?.mm,
             gy = grid ? grid.reduce((a, b) => a + b, 0) : 0,
             sy = r.mm.reduce((a, b) => a + b, 0);
-          if (gy > 100 && (sy < gy * 0.4 || sy > gy * 2.5)) {
-            console.log(`${q.id}: skip ${s.id} ${s.name}, ${sy} mm a year vs grid ${gy}`);
+          // Blanks read as dry need a closer match, as missing wet days would also look like this.
+          if (gy > 100 && (sy < gy * (strict ? 0.4 : 0.6) || sy > gy * 2.5)) {
+            console.log(
+              `${q.id}: skip ${s.id} ${s.name}${strict ? '' : ' (blanks as dry)'}, ${sy} mm a year vs grid ${gy}`,
+            );
             continue;
           }
           found[q.id] = { ...r, station: s, lat: q.lat };
