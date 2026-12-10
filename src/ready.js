@@ -115,13 +115,8 @@ function rdItems() {
       `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}`,
     );
   }
-  add(
-    'insurance',
-    'shield',
-    'Travel insurance',
-    'Health cover abroad',
-    typeof hpInsRow === 'function' ? hpInsRow() : '',
-  );
+  // Travel insurance for this trip: what home pays, care costs, what to cover (src/insure.js).
+  rows.push(isReadyRow());
   const clinic = [...k].filter(([, g]) =>
     /malaria|yellow fever|travel clinic|typhoid|rabies|hepatitis/i.test(g.health || ''),
   );

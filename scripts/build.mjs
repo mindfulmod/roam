@@ -513,6 +513,7 @@ const CSS_FILES = [
   ['src/arrive.css', true],
   ['src/around.css', true],
   ['src/help.css', true],
+  ['src/insure.css', true],
   ['src/food.css', true],
   ['src/safe.css', true],
   ['src/fair.css', true],

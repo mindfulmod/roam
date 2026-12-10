@@ -1,0 +1,167 @@
+/* Travel insurance (src/insure.js), inside the Ready to go row: one plain line on what home pays,
+   luggage-tag tiles for care costs (from src/entry.css), a checklist of what to cover, the credit
+   card questions as a soft fold. */
+.is-say {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.is-say .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+  margin-top: 1px;
+}
+/* Three dots: how costly care is for a visitor. */
+.is-meter {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.is-wrap .is-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+.is-tiles .is-meter {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+.is-meter i {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+[data-lv='1'] .is-meter i:nth-child(-n + 1),
+[data-lv='2'] .is-meter i:nth-child(-n + 2),
+[data-lv='3'] .is-meter i:nth-child(-n + 3) {
+  background: var(--teal-fill);
+}
+.is-h {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.is-must,
+.is-asks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.is-must li,
+.is-asks li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 0;
+  border-top: 1px dashed var(--perf, var(--line));
+  line-height: 1.35;
+}
+.is-must li:first-child,
+.is-asks li:first-child {
+  border-top: 0;
+}
+.is-must .icon,
+.is-asks .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.is-must span,
+.is-asks span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+.is-must b {
+  font-size: 15px;
+}
+.is-must small,
+.is-asks small {
+  font-size: 13px;
+  color: var(--muted);
+}
+/* This trip's own risky things stand out with a soft fill. */
+.is-must .is-act {
+  margin: 4px -8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+}
+.is-must .is-act + li {
+  border-top: 0;
+}
+.is-wrap .en-warn {
+  margin-top: 10px;
+}
+.is-card {
+  margin: 12px 0 4px;
+  border: 1px dashed var(--perf, var(--line));
+  border-radius: 12px;
+  padding: 0 12px;
+}
+.is-card > summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.is-card > summary::-webkit-details-marker {
+  display: none;
+}
+.is-card > summary > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.is-card > summary small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.is-card > summary > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.is-card > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.is-card[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.is-card .en-calm {
+  margin: 4px 0 12px;
+}
+.is-wrap .hp-ins-row {
+  margin-top: 12px;
+}
+/* The Feeling unwell fold: care costs for a visitor here. */
+.is-chip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 15px;
+}
+.is-chip > .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+  flex: none;
+}
+.is-chip > span:first-of-type {
+  flex: 1 1 180px;
+}
