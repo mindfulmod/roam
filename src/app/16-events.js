@@ -177,6 +177,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'sf-share') sfShare(id);
   else if (a === 'food') foodOpen(id, b.dataset.key);
   else if (a === 'menu') mnOpen(id, b.dataset.key);
+  else if (a === 'menu-diet') mnDietToggle(id, b.dataset.key);
   else if (a === 'fd-edit') fdEdit(id);
   else if (a === 'fd-pick') fdPick(id, b.dataset.key);
   else if (a === 'fd-diet') fdDiet(id, b.dataset.key);

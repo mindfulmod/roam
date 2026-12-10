@@ -13,7 +13,13 @@
 // Data: data/menu.json langs{code:{chicken..spicy: [local, easy way to say it?], note?}} and
 // countries{name:{dishes:[[local, latin, meaning, tags]], steps?:{title, rows, words?}}}, attached
 // by build.mjs as c.menu (each dish with a photo from data/dish-photos.json gets a fifth field,
-// [src, w, h, {t, a, u, l, lu} credit]) {spot:[{code,name,voice,w}], dishes?, steps?, checked}.
+// [src, w, h, {t, a, u, l, lu} credit]) {spot:[{code,name,voice,w}], dishes?, steps?, safe?, checked}.
+//
+// Safe picks: when a diet makes most everyday dishes fade (every Thai one does for a vegetarian),
+// the sheet opens with dishes that are safe to order for that diet, as photos to point at, and
+// the exact words to ask with (Thai "gin jay", Greek "nistísima"). countries[*].safe is
+// {lang?, ask:{veg|vegan|halal|gf: [local, say, en] or a one-line note where it is easy},
+// dishes:[[local, latin, meaning, tags, diets]]}; build adds the photo as the fifth field.
 
 const MN_SPOT = [
   ['chicken', 'hen', 'Chicken'],
@@ -35,6 +41,68 @@ function mnWatch() {
     w = new Set(all.filter((k) => MN_EN[k]));
   if (all.includes('meat')) ['chicken', 'pork', 'beef'].forEach((k) => w.add(k));
   return w;
+}
+
+// Diets for safe picks, from My food card: vegan beats veggie, and a veggie pick already keeps
+// pork out, so halal only counts on its own.
+const MN_DIETS = [
+  ['veg', 'Veggie'],
+  ['vegan', 'Vegan'],
+  ['halal', 'Halal'],
+  ['gf', 'Gluten-free'],
+];
+function mnNeeds() {
+  const m = fdMine(),
+    no = (k) => m.dont.includes(k) || m.allergic.includes(k),
+    veg = no('meat') && no('fish'),
+    out = [];
+  if (veg) out.push(no('egg') && no('milk') ? 'vegan' : 'veg');
+  if (!veg && no('pork')) out.push('halal');
+  if (no('wheat')) out.push('gf');
+  return out;
+}
+// The diets the sheet shows picks for: My food card's, until a chip on the sheet changes them.
+let mnDiet = null;
+function mnDietToggle(cid, key) {
+  const now = new Set(mnDiet || mnNeeds());
+  if (now.has(key)) now.delete(key);
+  else {
+    now.add(key);
+    if (key === 'veg') now.delete('vegan');
+    if (key === 'vegan') now.delete('veg');
+  }
+  mnDiet = MN_DIETS.map(([k]) => k).filter((k) => now.has(k));
+  mnOpen(cid, $('.mn-sheet')?.dataset.code);
+}
+
+// One dish ticket: its photo, its local name big, what is in it, and its marks.
+function mnDishLi(c, [local, latin, meaning, tags, pic], lang, no, credits) {
+  const q = encodeURIComponent(`${latin || local} ${c.country} food`),
+    has = tags.map((t) => MN_EN[t].toLowerCase()).join(', ');
+  if (pic && !credits.some(([n]) => n === (latin || local))) credits.push([latin || local, pic[3]]);
+  return `<li class="mn-dish${no ? ' mn-no' : ''}"><a href="https://www.google.com/search?tbm=isch&amp;q=${q}" target="_blank" rel="noopener noreferrer">${pic ? `<span class="mn-pic"><img class="photo" src="${esc(pic[0])}" width="${pic[1]}" height="${pic[2]}" alt="${esc(latin || local)}" loading="lazy" decoding="async" /></span>` : ''}<b${lang}>${esc(local)}</b>${latin ? `<span class="mn-latin">${esc(latin)}</span>` : ''}<small>${esc(meaning)}</small><span class="mn-tags" role="img" aria-label="${esc(has ? `Usually has: ${has}` : 'Varies')}${no ? '. Has something you don’t eat' : ''}">${tags.map((t) => icon(MN_ICON[t])).join('')}${no ? `<span class="mn-ban">${icon('ban')}</span>` : ''}</span><span class="sr-only">(opens pictures)</span></a></li>`;
+}
+
+// Safe picks: diet chips, the words to ask with, and dishes that fit every chosen diet.
+function mnSafeHtml(c, sel, credits) {
+  const sf = c.menu.safe,
+    l = c.menu.spot.find((x) => x.code === sf.lang) || c.menu.spot[0],
+    lang = ` lang="${esc(l.voice)}" dir="auto"`,
+    easy = (k) => typeof sf.ask[k] === 'string';
+  const chips = `<div class="chips mn-diets" role="group" aria-label="My diet">${MN_DIETS.map(([k, name]) => `<button type="button" class="chip${sel.includes(k) ? ' active' : ''}" aria-pressed="${sel.includes(k)}" data-action="menu-diet" data-id="${c.id}" data-key="${k}">${esc(name)}</button>`).join('')}</div>`;
+  if (!sel.length)
+    return `<section class="mn-safe"><h3 class="mn-sub">Safe picks for</h3>${chips}</section>`;
+  const asks = sel
+    .map((k) =>
+      easy(k)
+        ? `<p class="mn-note">${icon('check')}<span>${esc(sf.ask[k])}</span></p>`
+        : `<p class="mn-ask"><b${lang}>${esc(sf.ask[k][0])}</b><small>${sf.ask[k][1] ? `${esc(sf.ask[k][1])} · ` : ''}${esc(sf.ask[k][2])}</small></p>`,
+    )
+    .join('');
+  const fits = (d) =>
+    sel.every((k) => easy(k) || d[5].includes(k) || (k === 'veg' && d[5].includes('vegan')));
+  const dishes = sf.dishes.filter(fits);
+  return `<section class="mn-safe on"><h3 class="mn-sub">Safe picks for</h3>${chips}<div class="mn-asks">${asks}</div>${dishes.length ? `<ul class="mn-dishes">${dishes.map((d) => mnDishLi(c, d, lang, false, credits)).join('')}</ul>` : `<p class="mn-none">${icon('info')}<span>No sure dish here. Show the words above.</span></p>`}</section>`;
 }
 
 function mnButton(c, cls = 'btn light small') {
@@ -66,29 +134,28 @@ function mnHtml(c, code) {
     ? `<p class="mn-note">${icon('info')}<span>${esc(l.w.note)}</span></p>`
     : '';
   // Dishes: the ones fine for you first; the rest faded at the end, in their usual order.
-  const credits = [];
+  const credits = [],
+    sel = mnDiet || mnNeeds(),
+    safe = m.safe ? mnSafeHtml(c, sel, credits) : '';
   const dishes = (m.dishes || [])
     .map((d, i) => ({ d, i, no: d[3].some((t) => watch.has(t)) }))
     .sort((a, b) => a.no - b.no || a.i - b.i)
-    .map(({ d: [local, latin, meaning, tags, pic], no }) => {
-      const q = encodeURIComponent(`${latin || local} ${c.country} food`),
-        has = tags.map((t) => MN_EN[t].toLowerCase()).join(', ');
-      if (pic) credits.push([latin || local, pic[3]]);
-      return `<li class="mn-dish${no ? ' mn-no' : ''}"><a href="https://www.google.com/search?tbm=isch&amp;q=${q}" target="_blank" rel="noopener noreferrer">${pic ? `<span class="mn-pic"><img class="photo" src="${esc(pic[0])}" width="${pic[1]}" height="${pic[2]}" alt="${esc(latin || local)}" loading="lazy" decoding="async" /></span>` : ''}<b${lang}>${esc(local)}</b>${latin ? `<span class="mn-latin">${esc(latin)}</span>` : ''}<small>${esc(meaning)}</small><span class="mn-tags" role="img" aria-label="${esc(has ? `Usually has: ${has}` : 'Varies')}${no ? '. Has something you don’t eat' : ''}">${tags.map((t) => icon(MN_ICON[t])).join('')}${no ? `<span class="mn-ban">${icon('ban')}</span>` : ''}</span><span class="sr-only">(opens pictures)</span></a></li>`;
-    })
+    .map(({ d, no }) => mnDishLi(c, d, lang, no, credits))
     .join('');
   const st = m.steps;
   const steps = st
     ? `<section class="mn-steps"><h3>${esc(st.title)}</h3><ol>${st.rows.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('')}</ol>${st.words?.length ? `<ul class="mn-words">${st.words.map(([w, s, en]) => `<li><b${lang}>${esc(w)}</b><small>${esc(s)} · ${esc(en)}</small></li>`).join('')}</ul>` : ''}</section>`
     : '';
-  return `<div class="mn-sheet"><h2>Read the menu</h2>${tabs}<h3 class="mn-sub">Spot these</h3><ul class="mn-spots">${spot}</ul>${note}${dishes ? `<h3 class="mn-sub">On most menus</h3><ul class="mn-dishes">${dishes}</ul>` : ''}${steps}<p class="mn-cam">${icon('camera')}<span>Google Translate’s camera reads any menu. Get ${esc(l.name)} offline first.</span></p><div class="fd-actions">${fdButton(c)}</div><p class="fd-fine">Usual recipes; ask if it matters. Checked ${esc(m.checked || '')}.</p>${credits.length ? `<details class="mn-credits"><summary>Photo credits</summary><ul>${credits.map(([n, k]) => `<li><b>${esc(n)}</b>: ${commonsCredit(k.t, k.a, k.u, k.l, k.lu, 'resized')}</li>`).join('')}</ul></details>` : ''}</div>`;
+  // Someone with a diet sees their safe picks first; everyone else finds the chips after the dishes.
+  return `<div class="mn-sheet" data-code="${esc(l.code)}"><h2>Read the menu</h2>${tabs}${sel.length ? safe : ''}<h3 class="mn-sub">Spot these</h3><ul class="mn-spots">${spot}</ul>${note}${dishes ? `<h3 class="mn-sub">On most menus</h3><ul class="mn-dishes mn-usual">${dishes}</ul>` : ''}${sel.length ? '' : safe}${steps}<p class="mn-cam">${icon('camera')}<span>Google Translate’s camera reads any menu. Get ${esc(l.name)} offline first.</span></p><div class="fd-actions">${fdButton(c)}</div><p class="fd-fine">Usual recipes; ask if it matters. Checked ${esc(m.checked || '')}.</p>${credits.length ? `<details class="mn-credits"><summary>Photo credits</summary><ul>${credits.map(([n, k]) => `<li><b>${esc(n)}</b>: ${commonsCredit(k.t, k.a, k.u, k.l, k.lu, 'resized')}</li>`).join('')}</ul></details>` : ''}</div>`;
 }
 
 function mnOpen(cid, code) {
   const c = C[cid];
   if (!c?.menu) return;
-  const html = mnHtml(c, code),
-    at = $('.mn-sheet');
+  const at = $('.mn-sheet');
+  if (!at) mnDiet = null;
+  const html = mnHtml(c, code);
   if (at) at.outerHTML = html;
   else showModal(html, 'Read the menu');
 }
