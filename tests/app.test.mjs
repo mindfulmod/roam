@@ -2155,15 +2155,15 @@ test('lazy photos tell browsers without sizes="auto" their measured width', asyn
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   await page.waitForSelector('#app img.photo[loading="lazy"]');
   // Place tiles pick a fixed size (see the end), so two Commons photos are drawn into a box here
-  // and read straight after the watcher runs (the cloud blocks Commons, and a failed photo turns
-  // into a drawing).
+  // and read once the next frame's layout has run the watcher (the cloud blocks Commons, and a
+  // failed photo turns into a drawing).
   const sizes = await page.evaluate(async () => {
     const id = Object.keys(PHOTO).find((k) => PHOTO[k].cm && P[k]);
     const box = document.createElement('div');
     box.style.width = '203px';
     box.innerHTML = photoTag(id) + photoTag(id);
     document.querySelector('#app').prepend(box);
-    await Promise.resolve();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     return [...box.querySelectorAll('img')].map((i) => [
       i.sizes,
       Math.ceil(i.getBoundingClientRect().width),

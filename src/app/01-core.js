@@ -427,13 +427,27 @@ function photoSrc(p, lazy, small) {
 // so on a phone a 76 px thumbnail asked for the 960 px photo. Before the browser fetches a lazy
 // photo, give it the width it was actually laid out at ("auto, 76px"); browsers with "auto"
 // ignore the fallback. Photos inside closed folds measure 0 and keep the guess.
+// The width is read by a ResizeObserver, which the browser runs right after its own layout and
+// before it decides which lazy photos to fetch: asking for it straight away (getBoundingClientRect
+// as the page was put in) made the browser lay the whole new page out an extra time, 25-65 ms on
+// the trip page on a mid phone.
 (() => {
   if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
-  const fit = (imgs) => {
-    const w = imgs.map((i) => i.getBoundingClientRect().width);
-    imgs.forEach((i, k) => {
-      if (w[k] >= 1) i.sizes = `auto, ${Math.ceil(w[k])}px`;
+  const set = (i, w) => {
+    if (w >= 1) i.sizes = `auto, ${Math.ceil(w)}px`;
+  };
+  const ro =
+    typeof ResizeObserver !== 'undefined' &&
+    new ResizeObserver((list) => {
+      for (const e of list) {
+        ro.unobserve(e.target);
+        set(e.target, e.borderBoxSize?.[0]?.inlineSize ?? e.target.getBoundingClientRect().width);
+      }
     });
+  const fit = (imgs) => {
+    if (ro) return imgs.forEach((i) => ro.observe(i));
+    const w = imgs.map((i) => i.getBoundingClientRect().width);
+    imgs.forEach((i, k) => set(i, w[k]));
   };
   const sel = 'img[loading="lazy"][sizes^="auto, ("]';
   new MutationObserver((list) => {
