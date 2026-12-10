@@ -1,11 +1,16 @@
 name: Guide links
 
-# Do the quick guide's and Getting in cards' source links still open? Runs when either file changes on a branch,
-# and by hand.
+# Do the source links in the app's data files still open? Runs when a data file or the check
+# changes on a branch, and by hand. Photo files are checked by the photo sweeps instead.
 on:
   push:
     branches: ['claude/**']
-    paths: ['data/guide.json', 'data/arrival.json', 'data/entry.json']
+    paths:
+      - 'data/*.json'
+      - '!data/photos.json'
+      - '!data/gallery.json'
+      - 'scripts/check-guide-links.mjs'
+      - '.github/workflows/guide-links.yml'
   workflow_dispatch:
 
 permissions:
@@ -14,7 +19,7 @@ permissions:
 jobs:
   links:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
