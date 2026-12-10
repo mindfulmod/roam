@@ -1,0 +1,182 @@
+/* Read the menu (src/menu.js): drawn marks with the local word, then everyday dishes as paper
+   tickets. Marks for what the traveller doesn't eat get an orange ring; dishes with them fade. */
+.mn-sheet {
+  padding: 4px 18px 26px;
+}
+.mn-sheet h2 {
+  margin: 14px 0 10px;
+  padding-right: 48px;
+}
+.mn-sub {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.mn-spots,
+.mn-dishes,
+.mn-words,
+.mn-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mn-spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 8px;
+}
+.mn-spot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+  min-width: 0;
+}
+.mn-spot > .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.mn-spot > span {
+  display: grid;
+  min-width: 0;
+}
+.mn-spot b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mn-v {
+  white-space: nowrap;
+}
+.mn-spot small,
+.mn-dish small,
+.mn-words small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mn-watch {
+  border-color: var(--teal-fill);
+  box-shadow: inset 0 0 0 1px var(--teal-fill);
+}
+.mn-note,
+.mn-cam {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.mn-note .icon,
+.mn-cam .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.mn-cam {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
+}
+.mn-dishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 8px;
+}
+.mn-dish a {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+  color: inherit;
+  text-decoration: none;
+  /* A ticket stub: a dashed tear line above the marks. */
+  background-image: linear-gradient(90deg, var(--line) 50%, transparent 0);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 calc(100% - 38px);
+}
+.mn-dish b {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mn-latin {
+  font-size: 15px;
+  font-weight: 600;
+}
+.mn-tags {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 8px;
+  padding-top: 6px;
+}
+.mn-tags .icon {
+  width: 20px;
+  height: 20px;
+}
+.mn-ban {
+  margin-left: auto;
+  display: inline-flex;
+}
+.mn-no a {
+  opacity: 0.55;
+}
+.mn-steps {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.mn-steps h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.mn-steps ol {
+  display: grid;
+  gap: 6px;
+  counter-reset: mn;
+}
+.mn-steps ol li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+.mn-steps ol .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.mn-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.mn-words li {
+  display: grid;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.mn-words b {
+  font-size: 18px;
+  font-weight: 600;
+}

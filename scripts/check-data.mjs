@@ -333,6 +333,54 @@ for (const id of meta.cityOrder) {
       err(`food ${k}: url is a Wikivoyage page`);
   }
 }
+// Read the menu (data/menu.json, src/menu.js): words to spot per language, dishes per country.
+{
+  const mn = await readJson('data/menu.json'),
+    fd = await readJson('data/food.json'),
+    ph = await readJson('data/phrases.json'),
+    SPOT = ['chicken', 'pork', 'beef', 'fish', 'shell', 'veg', 'egg', 'spicy'],
+    STEP_ICONS = ['coin', 'grid', 'receipt', 'card'],
+    word = (w) =>
+      Array.isArray(w) &&
+      w.length >= 1 &&
+      w.length <= 2 &&
+      w.every((x) => typeof x === 'string' && x && x.length <= 32);
+  for (const [code, l] of Object.entries(mn.langs)) {
+    if (!ph.langs[code]) err(`menu: no phrases language ${code}`);
+    for (const k of Object.keys(l))
+      if (k !== 'note' && !SPOT.includes(k)) err(`menu ${code}: unknown word ${k}`);
+    for (const k of SPOT) if (!word(l[k])) err(`menu ${code}.${k}: [local, easy way to say it?]`);
+    if (l.note && (typeof l.note !== 'string' || l.note.length > 90))
+      err(`menu ${code}: note is one short line`);
+  }
+  for (const [k, m] of Object.entries(mn.countries)) {
+    // A country's dishes show inside its How eating works card, in its own language.
+    if (!fd.countries[k]) err(`menu: "${k}" has no How eating works card`);
+    if (!(ph.countries[k] || []).some((code) => mn.langs[code]))
+      err(`menu ${k}: no spot words for its language`);
+    if (!Array.isArray(m.dishes) || m.dishes.length < 4 || m.dishes.length > 8)
+      err(`menu ${k}: 4-8 dishes`);
+    for (const d of m.dishes || [])
+      if (
+        !d[0] ||
+        typeof d[1] !== 'string' ||
+        !d[2] ||
+        d[2].length > 48 ||
+        !Array.isArray(d[3]) ||
+        d[3].some((t) => !SPOT.includes(t))
+      )
+        err(`menu ${k}: dish [local, latin, meaning <=48, tags] ${d[0]}`);
+    if (m.steps) {
+      if (!m.steps.title || !m.steps.rows?.length || m.steps.rows.length > 3)
+        err(`menu ${k}: steps title + 1-3 rows`);
+      for (const r of m.steps.rows || [])
+        if (!STEP_ICONS.includes(r[0]) || !r[1] || r[1].length > 70)
+          err(`menu ${k}: step [icon, words <=70]`);
+      for (const w of m.steps.words || [])
+        if (w.length !== 3 || !w[0] || !w[2]) err(`menu ${k}: step word [local, say, en]`);
+    }
+  }
+}
 // After dark (data/safe.json, src/safe.js): every guide country has a night level and a ride
 // home; tricks use icons the app draws and stay short.
 {

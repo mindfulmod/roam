@@ -53,7 +53,7 @@ function sayHtml(c, code) {
     c.say.length > 1
       ? `<div class="chips say-langs" role="group" aria-label="Language">${c.say.map((x) => `<button class="chip${x === l ? ' active' : ''}" aria-pressed="${x === l}" data-action="say" data-id="${c.id}" data-key="${esc(x.code)}">${esc(x.name)}</button>`).join('')}</div>`
       : '';
-  return `<div class="say-sheet"><h2>${esc(l.name)}</h2>${tabs}<div class="say-grid">${sayCards(c, l)}</div><div class="fd-actions">${fdButton(c)}</div></div>`;
+  return `<div class="say-sheet"><h2>${esc(l.name)}</h2>${tabs}<div class="say-grid">${sayCards(c, l)}</div><div class="fd-actions">${fdButton(c)}${mnButton(c)}</div></div>`;
 }
 
 function sayOpen(cid, code) {

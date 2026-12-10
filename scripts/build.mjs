@@ -31,6 +31,7 @@ const guide = await readJson('data/guide.json'),
   arrival = await readJson('data/arrival.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
+  menu = await readJson('data/menu.json'),
   safe = await readJson('data/safe.json'),
   fair = await readJson('data/fair.json'),
   manners = await readJson('data/manners.json'),
@@ -111,6 +112,13 @@ for (const c of cities) {
   // Words to say there (data/phrases.json, src/say.js): the city's languages, else its country's.
   const tongues = phrases.cities[c.id] || phrases.countries[c.country];
   if (tongues) c.say = tongues.map((code) => ({ code, ...phrases.langs[code] }));
+  // Read the menu (data/menu.json, src/menu.js): words to spot in each of the city's languages
+  // that has them, and the country's everyday dishes.
+  const spot = (c.say || [])
+    .filter((l) => menu.langs[l.code])
+    .map((l) => ({ code: l.code, name: l.name, voice: l.voice, w: menu.langs[l.code] }));
+  if (spot.length && c.food)
+    c.menu = { spot, ...(menu.countries[c.country] || {}), checked: menu.checked };
 }
 // Where to stay (data/stay.json, src/wherestay.js): a few areas per city, with the date checked.
 const stayAreas = await readJson('data/stay.json');
@@ -258,6 +266,7 @@ const CITY_DETAIL = [
   'arrive',
   'around',
   'food',
+  'menu',
   'safe',
   'fair',
   'manners',
@@ -518,6 +527,7 @@ const CSS_FILES = [
   ['src/insure.css', true],
   ['src/athome.css', true],
   ['src/food.css', true],
+  ['src/menu.css', true],
   ['src/safe.css', true],
   ['src/fair.css', true],
   ['src/manners.css', true],
