@@ -113,7 +113,8 @@
   color: var(--muted);
 }
 
-/* Since yesterday: a few pictures, one line each. Scrolls sideways if it must, never wraps. */
+/* Since yesterday: a few pictures, one line each. Three at most, so on a small phone they wrap
+   to a second row rather than leave one cut in half at the edge. */
 .hn-since {
   margin: 0 0 8px;
   color: var(--muted);
@@ -122,21 +123,15 @@
 }
 .hn-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 -4px;
-  padding: 0 4px 2px;
-}
-.hn-chips::-webkit-scrollbar {
-  display: none;
 }
 .hn-chip {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: 240px;
+  max-width: 100%;
   min-height: 44px;
   padding: 4px 14px 4px 4px;
   border: 1px solid var(--line);
@@ -176,12 +171,16 @@
 .hn-chip .hn-faces .st-avatar {
   width: 36px;
   height: 36px;
+  margin: 0;
+  border: 0;
   font-size: 15px;
+  vertical-align: 0;
+  box-shadow: 0 0 0 2px var(--white);
 }
 .hn-chip .hn-faces .st-avatar + .st-avatar {
   margin-left: -12px;
 }
-.hn-chip > span {
+.hn-chip > span:not(.hn-faces) {
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;

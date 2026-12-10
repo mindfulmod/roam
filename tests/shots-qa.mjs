@@ -31,7 +31,7 @@ function group() {
   fake.befriend(alex, sam);
   fake.befriend(alex, noor);
   const trip = fake.trip('Japan, the three of us', '2027-07-10', '2027-07-20', [alex, sam, noor]);
-  return { fake, alex, trip };
+  return { fake, alex, sam, noor, trip };
 }
 // A planned Japan + Paris trip, for Ready to go (before it) and Today (during it).
 const TRIP = {
@@ -232,6 +232,48 @@ const scenes = {
     clock: '2027-03-02T10:00:00',
     js: `localStorage.setItem('tr-home-visit', JSON.stringify({ at: '2027-02-26T09:00:00.000Z', month: 1, lastMonth: 2, seen: [] }))`,
   }),
+  // A shared trip, back on home days later: Sam and Noor added to the plan meanwhile (#338).
+  homeshared: () => {
+    const { fake, alex, sam, noor, trip } = group();
+    for (const [i, [who, kind, title]] of [
+      [sam, 'idea', 'Tea at Ippodo'],
+      [noor, 'note', 'Ryokan has an onsen'],
+      [sam, 'todo', 'Book the Shinkansen'],
+    ].entries())
+      fake.items.set(`9b2c5a1e-0000-4000-8000-00000000000${i}`, {
+        id: `9b2c5a1e-0000-4000-8000-00000000000${i}`,
+        trip_id: trip,
+        kind,
+        title,
+        added_by: who,
+        body: null,
+        place_id: null,
+        city_id: null,
+        due_on: null,
+        starts_on: null,
+        ends_on: null,
+        booking_type: null,
+        owner_id: null,
+        done: false,
+        done_by: null,
+        amount: null,
+        currency: null,
+        per_person: true,
+        everyone: false,
+        secret: false,
+        closes_at: null,
+        decided: null,
+        created_at: '2027-02-01T09:00:00.000Z',
+      });
+    return {
+      hash: '#/',
+      backend: fake,
+      session: { ...fake.sessionFor(alex), expires_at: LATER },
+      state: { ...TRIP, with: trip },
+      clock: '2027-02-01T10:00:00',
+      js: `localStorage.setItem('tr-home-visit', JSON.stringify({ at: '2027-01-29T09:00:00.000Z', month: 1, lastMonth: 1, seen: [] })); localStorage.setItem('tr-plan-seen', JSON.stringify({ '${trip}': '2027-01-29T09:00:00.000Z' }))`,
+    };
+  },
   // Side by side (#/compare): three cities, two with a home city set, and the pick bar on home.
   compare3: plain('#/compare/kyoto,lisbon,bangkok', { state: { budget: { origin: 'toronto' } } }),
   compare2: plain('#/compare/tokyo,seoul'),
