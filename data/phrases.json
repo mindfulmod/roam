@@ -474,7 +474,8 @@
         "no": ["ບໍ່ ຂອບໃຈ", "bor, kop jai"],
         "pharmacy": ["ຮ້ານຂາຍຢາ", "hahn khai yah"],
         "doctor": ["ຂ້ອຍຕ້ອງການໝໍ", "khoy tong-kahn mor"],
-        "one": ["ຄົນດຽວ", "kon dee-o"]
+        "one": ["ຄົນດຽວ", "kon dee-o"],
+        "here": ["ກະລຸນາພາຂ້ອຍໄປບ່ອນນີ້", "ka-lu-NA pha KHOY pai BON nee"]
       }
     },
     "ne": {
@@ -555,8 +556,8 @@
         "doctor": ["எனக்கு டாக்டர் வேண்டும்", "e-nak-ku daak-tar vaen-dum"],
         "one": ["ஒருவர்", "o-ru-var"],
         "here": [
-          "தயவுசெய்து என்னை இங்கே கொண்டு செல்லுங்கள்",
-          "tha-ya-voo-sey-thoo en-nai ing-gay kon-doo sel-loong-gal"
+          "தயவுசெய்து என்னை இந்த இடத்திற்கு கொண்டு செல்லுங்கள்",
+          "tha-ya-voo-sey-thoo en-nai in-dha i-dath-thir-ku kon-doo sel-loong-gal"
         ]
       }
     },
@@ -593,7 +594,11 @@
         "no": ["එපා, ස්තූතියි", "eh-paa, stoo-tee-yi"],
         "pharmacy": ["ෆාමසිය", "faa-ma-si-ya"],
         "doctor": ["මට දොස්තර කෙනෙක් ඕනේ", "ma-ta dos-ta-ra ke-nek o-ne"],
-        "one": ["එක්කෙනයි", "ek-ke-na-yi"]
+        "one": ["එක්කෙනයි", "ek-ke-na-yi"],
+        "here": [
+          "කරුණාකර මාව මෙතැනට එක්කගෙන යන්න",
+          "ka-ROO-naa-ka-ra MAA-va meh-THA-na-ta EK-ka-geh-na YAN-na"
+        ]
       }
     },
     "ar": {
@@ -610,7 +615,7 @@
         "pharmacy": ["صيدلية", "say-da-lee-ya"],
         "doctor": ["أحتاج إلى طبيب", "ah-taj ila ta-beeb"],
         "one": ["شخص واحد", "shakhs WAH-hid"],
-        "here": ["من فضلك، خذني إلى هنا", "min FAD-lak, KHUD-nee EE-la HU-na"]
+        "here": ["من فضلك، خذني إلى هذا المكان", "min FAD-lak, KHUD-nee EE-la HAA-dha al-ma-KAAN"]
       },
       "f": {
         "dont": "لا آكل:",
@@ -903,7 +908,7 @@
         "pharmacy": ["Farmácia", "far-ma-see-a"],
         "doctor": ["Preciso de um médico", "pre-see-zo de oom meh-dee-ko"],
         "one": ["Uma pessoa, por favor", "OO-ma peh-SO-a, poor fa-VOR"],
-        "here": ["Leve-me até aqui, por favor", "LEH-veh-meh ah-TEH ah-KEE, poor fa-VOR"]
+        "here": ["Leve-me a este local, por favor", "LEH-veh-meh ah EHSH-teh loo-KAHL, poor fa-VOR"]
       },
       "f": {
         "dont": "Não como:",
@@ -949,7 +954,7 @@
         "pharmacy": ["Farmácia", "far-ma-see-a"],
         "doctor": ["Preciso de um médico", "pre-see-zo jee oom meh-jee-ko"],
         "one": ["Uma pessoa, por favor", "OO-ma peh-SO-a, poor fa-VOR"],
-        "here": ["Me leva até aqui, por favor", "mee LEH-va ah-TEH ah-KEE, por fa-VOR"]
+        "here": ["Por favor, me leve a este lugar", "por fa-VOR, mee LEH-vee ah EHS-chee loo-GAR"]
       },
       "f": {
         "dont": "Não como:",
@@ -995,7 +1000,10 @@
         "pharmacy": ["Pharmacie", "far-ma-see"],
         "doctor": ["J'ai besoin d'un médecin", "zhay buh-zwan dun med-san"],
         "one": ["Une personne, s’il vous plaît", "oon pehr-SON, seel voo PLEH"],
-        "here": ["Emmenez-moi ici, s’il vous plaît", "ahm-NEH-mwah ee-SEE, seel voo PLEH"]
+        "here": [
+          "Emmenez-moi à cet endroit, s’il vous plaît",
+          "ahm-neh-MWAH ah set ahn-DRWAH, seel voo PLEH"
+        ]
       },
       "f": {
         "dont": "Je ne mange pas :",
@@ -1452,7 +1460,8 @@
         "no": ["არა, მადლობა", "A-ra, mad-LO-ba"],
         "pharmacy": ["აფთიაქი", "ap-ti-a-ki"],
         "doctor": ["ექიმი მჭირდება", "e-ki-mi mchir-de-ba"],
-        "one": ["ერთი ადამიანი", "er-ti a-da-mi-a-ni"]
+        "one": ["ერთი ადამიანი", "er-ti a-da-mi-a-ni"],
+        "here": ["გთხოვთ, წამიყვანეთ აქ", "gt-KHOVT, tsa-mee-KVA-net ak"]
       }
     },
     "hy": {
@@ -1585,7 +1594,8 @@
         "no": ["አይ፣ አመሰግናለሁ", "ay, a-meh-seg-NA-leh-hu"],
         "pharmacy": ["ፋርማሲ", "far-ma-si"],
         "doctor": ["ሐኪም ያስፈልገኛል", "ha-kim yas-fel-li-ge-nal"],
-        "one": ["አንድ ሰው", "and sew"]
+        "one": ["አንድ ሰው", "and sew"],
+        "here": ["እባክዎ ወደዚህ ቦታ ይውሰዱኝ", "eh-bah-KEH-woh weh-deh-ZEEH BOH-tah yi-wih-seh-DUGN"]
       }
     },
     "mg": {
@@ -1723,7 +1733,8 @@
         "no": ["Nei takk", "nay tahk"],
         "pharmacy": ["Apótek", "ah-po-tek"],
         "doctor": ["Ég þarf lækni", "yeg tharf laik-ni"],
-        "one": ["Einn, takk", "aytn, tahk"]
+        "one": ["Einn, takk", "aytn, tahk"],
+        "here": ["Viltu keyra mig hingað?", "VIL-tu KAY-ra mikh HING-ath"]
       }
     },
     "et": {
@@ -1757,7 +1768,10 @@
         "pharmacy": ["Aptieka", "ap-tie-ka"],
         "doctor": ["Man vajag ārstu", "man va-yag aar-stu"],
         "one": ["Vienam, lūdzu", "VYEH-nam, LOOD-zoo"],
-        "here": ["Lūdzu, aizvediet mani šeit", "LOO-dzoo, AIZ-veh-dyet MA-nee sheit"]
+        "here": [
+          "Lūdzu, aizvediet mani uz šo vietu",
+          "LOO-dzoo, AIZ-veh-dyet MA-nee ooz shwo VYEH-too"
+        ]
       }
     },
     "lt": {
@@ -1774,7 +1788,10 @@
         "pharmacy": ["Vaistinė", "vais-ti-ney"],
         "doctor": ["Man reikia gydytojo", "man rey-kia gee-dee-to-yo"],
         "one": ["Vienam, prašau", "vyeh-NAHM, pra-SHOW"],
-        "here": ["Prašau nuvežti mane čia", "PRA-show noo-VEZH-tee ma-NEH chah"]
+        "here": [
+          "Prašau, nuvežkite mane į šią vietą",
+          "pra-SHOW, noo-VEZH-kee-teh ma-NEH ee shyah VYEH-tah"
+        ]
       }
     },
     "fo": {
