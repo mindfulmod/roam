@@ -1,0 +1,438 @@
+{
+  "checked": "Dec 2026",
+  "langs": {
+    "ja": {
+      "chicken": ["鶏 · チキン", "tori"],
+      "pork": ["豚 · ポーク", "buta"],
+      "beef": ["牛 · ビーフ", "gyū"],
+      "fish": ["魚", "sakana"],
+      "shell": ["海老 · エビ", "ebi"],
+      "veg": ["野菜", "yasai"],
+      "egg": ["卵 · 玉子", "tamago"],
+      "spicy": ["辛", "kara"],
+      "note": "Most broth (dashi) is made from fish, even in veg dishes."
+    },
+    "zh": {
+      "chicken": ["鸡", "jī"],
+      "pork": ["猪 · 肉", "zhū"],
+      "beef": ["牛", "niú"],
+      "fish": ["鱼", "yú"],
+      "shell": ["虾", "xiā"],
+      "veg": ["素 · 蔬菜", "sù"],
+      "egg": ["蛋", "dàn"],
+      "spicy": ["辣", "là"],
+      "note": "On its own, 肉 (ròu) usually means pork."
+    },
+    "zh-TW": {
+      "chicken": ["雞", "jī"],
+      "pork": ["豬 · 肉", "zhū"],
+      "beef": ["牛", "niú"],
+      "fish": ["魚", "yú"],
+      "shell": ["蝦", "xiā"],
+      "veg": ["素 · 蔬菜", "sù"],
+      "egg": ["蛋", "dàn"],
+      "spicy": ["辣", "là"],
+      "note": "On its own, 肉 (ròu) usually means pork."
+    },
+    "yue": {
+      "chicken": ["雞", "gai"],
+      "pork": ["豬", "jyu"],
+      "beef": ["牛", "ngau"],
+      "fish": ["魚", "jyu"],
+      "shell": ["蝦", "ha"],
+      "veg": ["菜 · 素", "choi"],
+      "egg": ["蛋", "daan"],
+      "spicy": ["辣", "laat"]
+    },
+    "ko": {
+      "chicken": ["닭 · 치킨", "dak"],
+      "pork": ["돼지 · 제육", "dwaeji"],
+      "beef": ["소고기 · 우", "sogogi"],
+      "fish": ["생선", "saengseon"],
+      "shell": ["새우", "saeu"],
+      "veg": ["채소 · 야채", "chaeso"],
+      "egg": ["계란 · 달걀", "gyeran"],
+      "spicy": ["매운", "maeun"],
+      "note": "Many soups use beef or anchovy broth, even with no meat on top."
+    },
+    "th": {
+      "chicken": ["ไก่", "gai"],
+      "pork": ["หมู", "moo"],
+      "beef": ["เนื้อ", "neua"],
+      "fish": ["ปลา", "pla"],
+      "shell": ["กุ้ง", "goong"],
+      "veg": ["ผัก", "pak"],
+      "egg": ["ไข่", "kai"],
+      "spicy": ["เผ็ด", "pet"],
+      "note": "Fish sauce goes in most dishes. Jay (เจ) on a yellow flag means vegan."
+    },
+    "vi": {
+      "chicken": ["Gà"],
+      "pork": ["Heo · Lợn"],
+      "beef": ["Bò"],
+      "fish": ["Cá"],
+      "shell": ["Tôm"],
+      "veg": ["Rau · Chay"],
+      "egg": ["Trứng"],
+      "spicy": ["Cay"],
+      "note": "Chay means vegetarian, often whole restaurants (quán chay)."
+    },
+    "el": {
+      "chicken": ["Κοτόπουλο", "kotópoulo"],
+      "pork": ["Χοιρινό", "chirinó"],
+      "beef": ["Μοσχάρι", "moschári"],
+      "fish": ["Ψάρι", "psári"],
+      "shell": ["Γαρίδες", "garídes"],
+      "veg": ["Λαχανικά", "lachaniká"],
+      "egg": ["Αυγό", "avgó"],
+      "spicy": ["Καυτερό", "kafteró"]
+    },
+    "tr": {
+      "chicken": ["Tavuk"],
+      "pork": ["Domuz"],
+      "beef": ["Dana · Sığır"],
+      "fish": ["Balık"],
+      "shell": ["Karides"],
+      "veg": ["Sebze"],
+      "egg": ["Yumurta"],
+      "spicy": ["Acı"],
+      "note": "Etli means with meat, etsiz without."
+    },
+    "ar": {
+      "chicken": ["دجاج · فراخ", "dajaj · firakh"],
+      "pork": ["خنزير", "khinzir"],
+      "beef": ["لحم بقري", "lahm baqari"],
+      "fish": ["سمك", "samak"],
+      "shell": ["جمبري", "gambari"],
+      "veg": ["خضار", "khudar"],
+      "egg": ["بيض", "bayd"],
+      "spicy": ["حار", "harr"]
+    },
+    "hi": {
+      "chicken": ["चिकन · मुर्गा", "chicken · murga"],
+      "pork": ["पोर्क · सूअर", "pork · suar"],
+      "beef": ["बीफ़", "beef"],
+      "fish": ["मछली", "machhli"],
+      "shell": ["झींगा", "jhinga"],
+      "veg": ["शाकाहारी", "shakahari"],
+      "egg": ["अंडा", "anda"],
+      "spicy": ["तीखा", "teekha"],
+      "note": "Veg and non-veg are often set apart; a green dot means vegetarian."
+    },
+    "id": {
+      "chicken": ["Ayam"],
+      "pork": ["Babi"],
+      "beef": ["Sapi"],
+      "fish": ["Ikan"],
+      "shell": ["Udang"],
+      "veg": ["Sayur"],
+      "egg": ["Telur"],
+      "spicy": ["Pedas"],
+      "note": "Tidak pedas means not spicy."
+    },
+    "ms": {
+      "chicken": ["Ayam"],
+      "pork": ["Babi"],
+      "beef": ["Daging · Lembu"],
+      "fish": ["Ikan"],
+      "shell": ["Udang"],
+      "veg": ["Sayur"],
+      "egg": ["Telur"],
+      "spicy": ["Pedas"],
+      "note": "Tak pedas means not spicy."
+    },
+    "es": {
+      "chicken": ["Pollo"],
+      "pork": ["Cerdo · Puerco"],
+      "beef": ["Res · Ternera"],
+      "fish": ["Pescado"],
+      "shell": ["Gambas · Camarones"],
+      "veg": ["Verduras"],
+      "egg": ["Huevo"],
+      "spicy": ["Picante"]
+    },
+    "it": {
+      "chicken": ["Pollo"],
+      "pork": ["Maiale"],
+      "beef": ["Manzo"],
+      "fish": ["Pesce"],
+      "shell": ["Gamberi"],
+      "veg": ["Verdure"],
+      "egg": ["Uova"],
+      "spicy": ["Piccante"]
+    },
+    "fr": {
+      "chicken": ["Poulet"],
+      "pork": ["Porc"],
+      "beef": ["Bœuf"],
+      "fish": ["Poisson"],
+      "shell": ["Crevettes"],
+      "veg": ["Légumes"],
+      "egg": ["Œuf"],
+      "spicy": ["Épicé · Piquant"]
+    },
+    "pt": {
+      "chicken": ["Frango"],
+      "pork": ["Porco"],
+      "beef": ["Vaca · Novilho"],
+      "fish": ["Peixe"],
+      "shell": ["Camarão"],
+      "veg": ["Legumes"],
+      "egg": ["Ovo"],
+      "spicy": ["Picante"]
+    },
+    "pt-BR": {
+      "chicken": ["Frango"],
+      "pork": ["Porco"],
+      "beef": ["Carne · Boi"],
+      "fish": ["Peixe"],
+      "shell": ["Camarão"],
+      "veg": ["Legumes"],
+      "egg": ["Ovo"],
+      "spicy": ["Apimentado"]
+    },
+    "de": {
+      "chicken": ["Hähnchen · Huhn"],
+      "pork": ["Schwein"],
+      "beef": ["Rind"],
+      "fish": ["Fisch"],
+      "shell": ["Garnelen"],
+      "veg": ["Gemüse"],
+      "egg": ["Ei"],
+      "spicy": ["Scharf"]
+    },
+    "nl": {
+      "chicken": ["Kip"],
+      "pork": ["Varken"],
+      "beef": ["Rund"],
+      "fish": ["Vis"],
+      "shell": ["Garnalen"],
+      "veg": ["Groenten"],
+      "egg": ["Ei"],
+      "spicy": ["Pittig"]
+    },
+    "cs": {
+      "chicken": ["Kuřecí"],
+      "pork": ["Vepřové"],
+      "beef": ["Hovězí"],
+      "fish": ["Ryba"],
+      "shell": ["Krevety"],
+      "veg": ["Zelenina"],
+      "egg": ["Vejce"],
+      "spicy": ["Pálivé"]
+    },
+    "pl": {
+      "chicken": ["Kurczak"],
+      "pork": ["Wieprzowina"],
+      "beef": ["Wołowina"],
+      "fish": ["Ryba"],
+      "shell": ["Krewetki"],
+      "veg": ["Warzywa"],
+      "egg": ["Jajko"],
+      "spicy": ["Ostre"]
+    },
+    "hr": {
+      "chicken": ["Piletina"],
+      "pork": ["Svinjetina"],
+      "beef": ["Govedina"],
+      "fish": ["Riba"],
+      "shell": ["Kozice · Škampi"],
+      "veg": ["Povrće"],
+      "egg": ["Jaje"],
+      "spicy": ["Ljuto"]
+    }
+  },
+  "countries": {
+    "Japan": {
+      "dishes": [
+        ["ラーメン", "Rāmen", "Noodles in broth, often pork", ["pork", "egg"]],
+        ["うどん", "Udon", "Thick wheat noodles, fish broth", ["fish"]],
+        ["そば", "Soba", "Buckwheat noodles, fish broth or dip", ["fish"]],
+        ["天ぷら", "Tempura", "Shrimp and veg fried in batter", ["shell"]],
+        ["牛丼", "Gyūdon", "Beef and onion on rice", ["beef"]],
+        ["親子丼", "Oyakodon", "Chicken and egg on rice", ["chicken", "egg"]],
+        ["とんかつ", "Tonkatsu", "Fried breaded pork cutlet", ["pork"]],
+        ["焼き鳥", "Yakitori", "Grilled chicken skewers", ["chicken"]]
+      ],
+      "steps": {
+        "title": "Ticket machine",
+        "rows": [
+          ["coin", "Money in first; old ones take coins and ¥1,000 notes"],
+          ["grid", "Press a lit button; top left is often the main dish"],
+          ["receipt", "Take ticket and change, hand the ticket over"]
+        ],
+        "words": [
+          ["食券", "shokken", "Meal ticket"],
+          ["並", "nami", "Regular"],
+          ["大盛", "ōmori", "Large"],
+          ["トッピング", "toppingu", "Topping"],
+          ["おつり", "otsuri", "Change"]
+        ]
+      }
+    },
+    "China": {
+      "dishes": [
+        ["宫保鸡丁", "Gōngbǎo jīdīng", "Chicken, peanuts and chili", ["chicken", "spicy"]],
+        ["麻婆豆腐", "Mápó dòufu", "Tofu in chili sauce, minced pork", ["pork", "spicy"]],
+        ["饺子", "Jiǎozi", "Dumplings, often pork", ["pork"]],
+        ["番茄炒蛋", "Fānqié chǎo dàn", "Tomato and egg stir-fry", ["egg", "veg"]],
+        ["炒饭", "Chǎofàn", "Fried rice with egg", ["egg"]],
+        ["牛肉面", "Niúròu miàn", "Beef noodle soup", ["beef"]],
+        ["鱼香肉丝", "Yúxiāng ròusī", "Pork strips, sweet chili (no fish)", ["pork", "spicy"]],
+        ["地三鲜", "Dì sān xiān", "Potato, eggplant and pepper", ["veg"]]
+      ]
+    },
+    "Taiwan": {
+      "dishes": [
+        ["滷肉飯", "Lǔròu fàn", "Braised pork on rice", ["pork"]],
+        ["牛肉麵", "Niúròu miàn", "Beef noodle soup", ["beef"]],
+        ["小籠包", "Xiǎolóngbāo", "Soup dumplings, pork", ["pork"]],
+        ["蚵仔煎", "Ô-á-tsian", "Oyster omelette", ["shell", "egg"]],
+        ["雞排", "Jī pái", "Big fried chicken cutlet", ["chicken"]],
+        ["臭豆腐", "Chòu dòufu", "Fermented tofu, fried", ["veg"]],
+        ["刈包", "Guà bāo", "Steamed bun with braised pork", ["pork"]],
+        ["蔥油餅", "Cōngyóubǐng", "Scallion pancake", ["veg"]]
+      ]
+    },
+    "Hong Kong SAR": {
+      "dishes": [
+        ["叉燒飯", "Char siu faan", "Barbecue pork on rice", ["pork"]],
+        ["白切雞", "Baak cit gai", "Poached chicken, ginger dip", ["chicken"]],
+        ["雲吞麵", "Wan tan min", "Shrimp wonton noodle soup", ["shell"]],
+        ["蝦餃", "Har gow", "Shrimp dumplings (dim sum)", ["shell"]],
+        ["燒賣", "Siu mai", "Pork and shrimp dumplings", ["pork", "shell"]],
+        ["乾炒牛河", "Gon chaau ngau ho", "Fried rice noodles with beef", ["beef"]],
+        ["菠蘿包", "Bo lo baau", "Sweet bun (no pineapple in it)", ["egg"]],
+        ["蛋撻", "Daan taat", "Egg tart", ["egg"]]
+      ]
+    },
+    "South Korea": {
+      "dishes": [
+        ["비빔밥", "Bibimbap", "Rice, veg, egg, chili paste, often beef", ["beef", "egg", "spicy"]],
+        ["김치찌개", "Kimchi jjigae", "Kimchi stew, often pork", ["pork", "spicy"]],
+        ["불고기", "Bulgogi", "Sweet grilled beef", ["beef"]],
+        ["삼겹살", "Samgyeopsal", "Pork belly you grill", ["pork"]],
+        ["떡볶이", "Tteokbokki", "Rice cakes, chili sauce, fish cake", ["fish", "spicy"]],
+        ["냉면", "Naengmyeon", "Cold noodles in beef broth", ["beef", "egg"]],
+        ["김밥", "Gimbap", "Rice rolls, often ham and egg", ["pork", "egg"]],
+        ["순두부찌개", "Sundubu jjigae", "Soft tofu stew, seafood or pork", ["shell", "spicy"]]
+      ],
+      "steps": {
+        "title": "Order screen",
+        "rows": [
+          ["grid", "Cafés and fast food often order at a screen; look for English"],
+          ["card", "Most screens take cards only"],
+          ["receipt", "Your number shows on a screen or a buzzer"]
+        ]
+      }
+    },
+    "Thailand": {
+      "dishes": [
+        ["ผัดไทย", "Phat Thai", "Fried noodles, shrimp, egg, peanuts", ["shell", "egg"]],
+        ["ต้มยำกุ้ง", "Tom yam kung", "Hot and sour shrimp soup", ["shell", "spicy"]],
+        ["แกงเขียวหวาน", "Kaeng khiao wan", "Green curry, often chicken", ["chicken", "spicy"]],
+        ["ส้มตำ", "Som tam", "Green papaya salad, fish sauce", ["fish", "spicy"]],
+        ["ข้าวผัด", "Khao phat", "Fried rice with egg", ["egg"]],
+        ["ผัดกะเพรา", "Phat kaphrao", "Holy basil stir-fry, fried egg", ["spicy", "egg"]],
+        ["ข้าวมันไก่", "Khao man kai", "Poached chicken on rice", ["chicken"]],
+        ["มัสมั่น", "Matsaman", "Mild curry, often chicken", ["chicken"]]
+      ]
+    },
+    "Vietnam": {
+      "dishes": [
+        ["Phở bò", "", "Beef noodle soup", ["beef"]],
+        ["Phở gà", "", "Chicken noodle soup", ["chicken"]],
+        ["Bánh mì", "", "Baguette sandwich, often pork", ["pork"]],
+        ["Bún chả", "", "Grilled pork, noodles, herbs", ["pork"]],
+        ["Gỏi cuốn", "", "Fresh rolls, shrimp and pork", ["shell", "pork"]],
+        ["Cơm tấm", "", "Broken rice, grilled pork", ["pork", "egg"]],
+        ["Bún bò Huế", "", "Spicy beef noodle soup", ["beef", "spicy"]],
+        ["Cơm chay", "", "Vegetarian rice plate", ["veg"]]
+      ]
+    },
+    "Greece": {
+      "dishes": [
+        ["Μουσακάς", "Mousakás", "Baked eggplant and minced meat", ["beef"]],
+        ["Σουβλάκι", "Souvláki", "Grilled skewers, often pork", ["pork"]],
+        ["Γύρος", "Gýros", "Pita with sliced pork or chicken", ["pork", "chicken"]],
+        ["Χωριάτικη", "Choriátiki", "Greek salad with feta", ["veg"]],
+        ["Γεμιστά", "Gemistá", "Tomatoes and peppers stuffed with rice", ["veg"]],
+        ["Σπανακόπιτα", "Spanakópita", "Spinach and feta pie", ["veg", "egg"]],
+        ["Γαρίδες σαγανάκι", "Garídes saganáki", "Shrimp in tomato and feta", ["shell"]],
+        ["Φασολάδα", "Fasoláda", "Bean soup", ["veg"]]
+      ]
+    },
+    "Türkiye": {
+      "dishes": [
+        ["Döner", "", "Sliced roast beef or chicken", ["beef", "chicken"]],
+        ["Mercimek çorbası", "", "Red lentil soup", ["veg"]],
+        ["Lahmacun", "", "Thin flatbread, spiced mince", ["beef", "spicy"]],
+        ["İskender", "", "Döner on bread, yogurt, butter", ["beef"]],
+        ["Menemen", "", "Eggs with tomato and pepper", ["egg", "veg"]],
+        ["Mantı", "", "Little dumplings in yogurt", ["beef"]],
+        ["Balık ekmek", "", "Grilled fish sandwich", ["fish"]],
+        ["Pide", "", "Boat flatbread, cheese or meat", []]
+      ]
+    },
+    "Egypt": {
+      "dishes": [
+        ["كشري", "Koshari", "Rice, lentils, pasta, tomato sauce", ["veg"]],
+        ["فول مدمس", "Ful medames", "Stewed fava beans", ["veg"]],
+        ["طعمية", "Ta’ameya", "Green falafel from fava beans", ["veg"]],
+        ["ملوخية", "Molokhia", "Green leaf soup, often chicken", ["chicken"]],
+        ["محشي", "Mahshi", "Vegetables stuffed with rice", ["veg"]],
+        ["شاورما", "Shawarma", "Wrap with sliced beef or chicken", ["beef", "chicken"]],
+        ["كفتة", "Kofta", "Grilled minced meat", ["beef"]],
+        ["سمك مشوي", "Samak mashwi", "Grilled fish", ["fish"]]
+      ]
+    },
+    "Morocco": {
+      "dishes": [
+        ["طاجين", "Tajine", "Slow-cooked stew, chicken, lamb or veg", ["chicken"]],
+        ["كسكس", "Couscous", "Steamed semolina with veg and meat", []],
+        ["حريرة", "Harira", "Tomato, lentil and chickpea soup, often lamb", []],
+        ["بسطيلة", "Pastilla", "Sweet and savoury chicken pie", ["chicken", "egg"]],
+        ["طنجية", "Tanjia", "Beef slow-cooked in a clay pot", ["beef"]],
+        ["كفتة", "Kefta", "Grilled minced meat", ["beef"]],
+        ["زعلوك", "Zaalouk", "Smoky eggplant and tomato dip", ["veg"]],
+        ["بيصارة", "Bissara", "Fava bean soup", ["veg"]]
+      ]
+    },
+    "India": {
+      "dishes": [
+        ["दाल", "Dal", "Lentil stew", ["veg"]],
+        ["पनीर", "Paneer", "Fresh cheese in a curry", ["veg"]],
+        ["बिरयानी", "Biryani", "Spiced rice, often chicken or mutton", ["chicken", "spicy"]],
+        ["छोले", "Chole", "Chickpea curry", ["veg", "spicy"]],
+        ["थाली", "Thali", "Set plate of many small dishes", ["veg"]],
+        ["दोसा", "Dosa", "Crisp rice and lentil pancake", ["veg"]],
+        ["तंदूरी चिकन", "Tandoori chicken", "Chicken roasted in a clay oven", ["chicken", "spicy"]],
+        ["आलू गोभी", "Aloo gobi", "Potato and cauliflower", ["veg"]]
+      ]
+    },
+    "Indonesia": {
+      "dishes": [
+        ["Nasi goreng", "", "Fried rice, often egg and chicken", ["egg", "chicken"]],
+        ["Mie goreng", "", "Fried noodles", ["egg"]],
+        ["Sate ayam", "", "Chicken skewers, peanut sauce", ["chicken"]],
+        ["Rendang", "", "Slow-cooked spicy beef", ["beef", "spicy"]],
+        ["Gado-gado", "", "Veg salad, peanut sauce", ["veg", "egg"]],
+        ["Bakso", "", "Beef meatball soup", ["beef"]],
+        ["Babi guling", "", "Roast pig (Bali)", ["pork"]],
+        ["Tempe goreng", "", "Fried soybean cake", ["veg"]]
+      ]
+    },
+    "Malaysia": {
+      "dishes": [
+        ["Nasi lemak", "", "Coconut rice, anchovies, egg, chili", ["fish", "egg", "spicy"]],
+        ["Char kway teow", "", "Fried flat noodles, shrimp, egg", ["shell", "egg"]],
+        ["Roti canai", "", "Flaky flatbread, curry dip", ["veg"]],
+        ["Laksa", "", "Spicy noodle soup, seafood", ["shell", "spicy"]],
+        ["Satay", "", "Chicken or beef skewers", ["chicken"]],
+        ["Nasi kandar", "", "Rice with mixed curries", ["chicken", "spicy"]],
+        ["Hokkien mee", "", "Noodles in dark sauce, often pork", ["pork"]],
+        ["Mee goreng mamak", "", "Spicy fried noodles", ["egg", "spicy"]]
+      ]
+    }
+  }
+}
