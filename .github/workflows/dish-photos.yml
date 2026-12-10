@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/dish-photos.json images/dishes seeds/dishes
+          git add -A data/dish-photos.json images seeds/dishes
           git diff --cached --quiet && exit 0
           git commit -m "Dish photos and menu sources (automated)"
           git pull --rebase origin "${{ github.ref_name }}"
