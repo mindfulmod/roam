@@ -1,0 +1,27 @@
+name: Toilets and water check
+
+# Prints Wikivoyage's toilet and water lines and Canada's travel advice water lines for each
+# country in data/loo.json, to fact-check the Toilets and water card. Run by hand.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/loo-check.mjs', '.github/workflows/loo-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  loo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/loo-check.mjs | tee loo-check.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loo-check
+          path: loo-check.txt

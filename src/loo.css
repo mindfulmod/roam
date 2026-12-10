@@ -46,6 +46,7 @@
   font-size: 13px;
   color: var(--muted);
   line-height: 1.3;
+  text-wrap: balance;
 }
 /* The seat's buttons, drawn as a little panel: Stop in the accent colour. */
 .lo-keys {

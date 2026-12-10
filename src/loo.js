@@ -17,6 +17,13 @@
 // refill?}}, cities{id:{find?, refill?}}; build.mjs merges them into c.loo.
 
 const LO_CHECKED = 'Dec 2026';
+// Wikivoyage's page name where it differs from ours (the source link).
+const LO_WV = {
+  'Hong Kong SAR': 'Hong Kong',
+  'Macau (China)': 'Macau',
+  'Israel and Palestine': 'Israel',
+  Türkiye: 'Turkey',
+};
 const LO_PAY = ['Free', 'Sometimes a fee', 'Often paid'];
 const LO_SEAT = ['', 'Seated', 'Mostly seated', 'Squat is common'];
 const LO_SEAT_NOTE = ['', '', 'Some squat ones', 'Seated in hotels'];
@@ -90,7 +97,11 @@ function looHtml(c) {
   const o = c.loo;
   if (!o) return '';
   const tiles = [
-    loTile(o.pay ? 'coin' : 'free', LO_PAY[o.pay], o.pay ? o.coin : 'Cafés and stations'),
+    loTile(
+      o.pay ? 'coin' : 'free',
+      LO_PAY[o.pay],
+      o.pay ? o.coin || 'Carry small change' : 'Cafés and stations',
+    ),
     loTile(o.seat === 3 ? 'squat' : 'seat', LO_SEAT[o.seat], LO_SEAT_NOTE[o.seat]),
     loTile(
       o.bin ? 'bin' : 'flush',
@@ -114,7 +125,7 @@ function looHtml(c) {
     ? `<button type="button" class="so-one lo-ask" data-action="say-show" data-id="${c.id}" data-key="${esc(w.l.code)}:toilet" aria-label="Where is the toilet, in ${esc(w.l.name)}: show it big"><small>${icon('chat')}Ask the way</small><b lang="${esc(w.l.voice)}" dir="auto">${esc(w.local)}</b>${w.sound ? `<span>${esc(w.sound)}</span>` : ''}${icon('expand')}</button>`
     : '';
   const refill = loRefill(c);
-  return `<section class="loocard" id="qg-loo" aria-labelledby="lo-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('drop')}</span><div><h3 id="lo-h-${c.id}">Toilets and water</h3><p>Finding one, and a bottle refill</p></div></header><ul class="lo-tiles">${tiles}</ul>${wash}<p class="lo-line">${icon('pin')}<span>${esc(o.find)}</span></p>${refill ? `<p class="lo-line">${icon('cup')}<span>${esc(refill)}</span></p>` : ''}${word}<p class="mv-fine">Checked ${esc(LO_CHECKED)} · ${external('https://www.ricksteves.com/travel-tips/health/toilet-tricks', 'Rick Steves ↗')}</p></section>`;
+  return `<section class="loocard" id="qg-loo" aria-labelledby="lo-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('drop')}</span><div><h3 id="lo-h-${c.id}">Toilets and water</h3><p>Finding one, and a bottle refill</p></div></header><ul class="lo-tiles">${tiles}</ul>${wash}<p class="lo-line">${icon('pin')}<span>${esc(o.find)}</span></p>${refill ? `<p class="lo-line">${icon('cup')}<span>${esc(refill)}</span></p>` : ''}${word}<p class="mv-fine">Checked ${esc(LO_CHECKED)} · ${external(`https://en.wikivoyage.org/wiki/${encodeURIComponent((LO_WV[c.country] || c.country).replace(/ /g, '_'))}`, 'Wikivoyage ↗')} · ${external('https://www.ricksteves.com/travel-tips/health/toilet-tricks', 'Rick Steves ↗')}</p></section>`;
 }
 
 // Today: one quiet chip, the toilet's shape and whether to have coins ready; opens the card.
