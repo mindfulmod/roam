@@ -146,17 +146,32 @@ const request = await readJson('seeds/dishes/request.json', {});
 const dishes = new Map();
 for (const [country, m] of Object.entries(menu.countries))
   for (const d of m.dishes) dishes.set(dishSlug(country, d[1] || d[0]), { country, d });
+// Safe picks for diets (countries[*].safe.dishes) share the same photos when a dish is in both.
+const safeOnly = new Set();
+for (const [country, m] of Object.entries(menu.countries))
+  for (const d of m.safe?.dishes || []) {
+    const slug = dishSlug(country, d[1] || d[0]);
+    if (!dishes.has(slug)) {
+      dishes.set(slug, { country, d });
+      safeOnly.add(slug);
+    }
+  }
 const log = [];
 await mkdir(path.join(root, 'seeds/dishes'), { recursive: true });
 
 // 1. Facts.
 if (request.facts) {
   const facts = { dishes: {}, words: {} };
-  for (const [slug, { country, d }] of request.facts === 'words' ? [] : dishes) {
+  // "facts": "safe" looks up only the safe picks that are not everyday dishes too.
+  const pick =
+    request.facts === 'words'
+      ? []
+      : [...dishes].filter(([s]) => request.facts !== 'safe' || safeOnly.has(s));
+  for (const [slug, { country, d }] of pick) {
     const t = request.candidates?.[slug]?.wiki || request.wiki?.[slug] || d[1] || d[0];
     facts.dishes[slug] = { country, dish: d, wiki: await wiki(t) };
   }
-  for (const [code, l] of Object.entries(menu.langs))
+  for (const [code, l] of Object.entries(request.facts === 'safe' ? {} : menu.langs))
     for (const [k, w] of Object.entries(l)) {
       if (k === 'note') continue;
       for (const v of w[0].split(' · ')) {

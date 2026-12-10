@@ -379,6 +379,67 @@ for (const id of meta.cityOrder) {
       else if (!existsSync(path.join(root, ph.data)) || !ph.author || !ph.license || !ph.url)
         err(`menu ${k}: photo for ${d[1] || d[0]} needs a local file, author, licence and page`);
     }
+    // Safe picks per diet: words to ask with (or a one-line note where the diet is easy) and
+    // dishes that fit, each with its own credited photo.
+    if (m.safe) {
+      const DIETS = ['veg', 'vegan', 'halal', 'gf'],
+        sf = m.safe;
+      if (sf.lang && !mn.langs[sf.lang]) err(`menu ${k}: safe.lang ${sf.lang} has no spot words`);
+      for (const dk of DIETS) {
+        const a = sf.ask?.[dk];
+        if (typeof a === 'string') {
+          if (!a || a.length > 70) err(`menu ${k}: safe.ask.${dk} note <=70`);
+        } else if (
+          !Array.isArray(a) ||
+          a.length !== 3 ||
+          !a[0] ||
+          typeof a[1] !== 'string' ||
+          !a[2] ||
+          a[2].length > 48
+        )
+          err(`menu ${k}: safe.ask.${dk} [local, say, en <=48]`);
+      }
+      if (!Array.isArray(sf.dishes) || sf.dishes.length < 3 || sf.dishes.length > 6)
+        err(`menu ${k}: safe.dishes 3-6`);
+      for (const d of sf.dishes || []) {
+        if (
+          !d[0] ||
+          typeof d[1] !== 'string' ||
+          !d[2] ||
+          d[2].length > 48 ||
+          !Array.isArray(d[3]) ||
+          d[3].some((t) => !SPOT.includes(t)) ||
+          !Array.isArray(d[4]) ||
+          !d[4].length ||
+          d[4].some((t) => !DIETS.includes(t))
+        )
+          err(`menu ${k}: safe dish [local, latin, meaning <=48, tags, diets] ${d[0]}`);
+        // A vegan dish is veggie too; a dish with meat or fish can't be either.
+        if (d[4]?.includes('vegan') && !d[4].includes('veg'))
+          err(`menu ${k}: ${d[0]} vegan, not veg`);
+        if (
+          d[4]?.some((t) => t === 'veg' || t === 'vegan') &&
+          d[3]?.some((t) => ['chicken', 'pork', 'beef', 'fish', 'shell'].includes(t))
+        )
+          err(`menu ${k}: ${d[0]} has meat or fish but is marked veggie`);
+        if (d[4]?.includes('vegan') && d[3]?.includes('egg'))
+          err(`menu ${k}: ${d[0]} vegan with egg`);
+        if (d[4]?.includes('halal') && d[3]?.includes('pork'))
+          err(`menu ${k}: ${d[0]} halal with pork`);
+        const ph = dishPhotos[dishSlug(k, d[1] || d[0])];
+        if (!ph) err(`menu ${k}: no photo for safe pick ${d[1] || d[0]} (scripts/dish-photos.mjs)`);
+        else if (!existsSync(path.join(root, ph.data)) || !ph.author || !ph.license || !ph.url)
+          err(`menu ${k}: photo for ${d[1] || d[0]} needs a local file, author, licence and page`);
+      }
+      // Every diet has at least one dish, unless it is easy there.
+      for (const dk of DIETS)
+        if (
+          typeof sf.ask?.[dk] !== 'string' &&
+          dk !== 'gf' &&
+          !(sf.dishes || []).some((d) => d[4]?.includes(dk))
+        )
+          err(`menu ${k}: no safe pick for ${dk}`);
+    }
     if (m.steps) {
       if (!m.steps.title || !m.steps.rows?.length || m.steps.rows.length > 3)
         err(`menu ${k}: steps title + 1-3 rows`);

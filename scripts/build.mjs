@@ -128,21 +128,31 @@ for (const c of cities) {
     c.menu = { spot, ...mc, checked: menu.checked };
     // Each dish's own photo (scripts/dish-photos.mjs) as a fifth field: [src, w, h, credit].
     // The single-file build leaves them out rather than inline them in every city.
-    if (mc.dishes && !single)
-      c.menu.dishes = mc.dishes.map((d) => {
-        const ph = dishPhotos[dishSlug(c.country, d[1] || d[0])];
-        return ph
-          ? [
-              ...d,
-              [
-                ph.data,
-                ph.w,
-                ph.h,
-                { t: ph.title, a: ph.author, u: ph.url, l: ph.license, lu: ph.licenseUrl },
-              ],
-            ]
-          : d;
-      });
+    const pic = (d) => {
+      const ph = !single && dishPhotos[dishSlug(c.country, d[1] || d[0])];
+      return ph
+        ? [
+            ph.data,
+            ph.w,
+            ph.h,
+            { t: ph.title, a: ph.author, u: ph.url, l: ph.license, lu: ph.licenseUrl },
+          ]
+        : 0;
+    };
+    if (mc.dishes && !single) c.menu.dishes = mc.dishes.map((d) => (pic(d) ? [...d, pic(d)] : d));
+    // Safe picks per diet: [local, latin, meaning, tags, photo or 0, diets].
+    if (mc.safe)
+      c.menu.safe = {
+        ...mc.safe,
+        dishes: mc.safe.dishes.map(([l, la, me, tags, diets]) => [
+          l,
+          la,
+          me,
+          tags,
+          pic([l, la]),
+          diets,
+        ]),
+      };
   }
 }
 // Where to stay (data/stay.json, src/wherestay.js): a few areas per city, with the date checked.
