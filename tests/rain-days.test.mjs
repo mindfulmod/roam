@@ -92,3 +92,14 @@ test('the grid counts rain days at the line it is given', () => {
   assert.equal(summarise(j, 0, 3).wet[0], 8);
   assert.equal(summarise(j, 0).steps[WET_STEPS.indexOf(3)][0], 8);
 });
+
+test('a report station that leaves dry days blank is read with fill', () => {
+  const lines = csv().split('\n');
+  const head = lines[0] + ',"TMAX","TMAX_ATTRIBUTES"';
+  const body = lines
+    .slice(1)
+    .map((l) => (/,"0",",,S"$/.test(l) ? l.replace(/,"0",",,S"$/, ',"",""') : l) + ',"250",",,S"');
+  const gappy = [head, ...body].join('\n');
+  assert.equal(stationMonths(gappy), null);
+  assert.deepEqual(stationMonths(gappy, true).wet, Array(12).fill(1));
+});

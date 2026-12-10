@@ -6,6 +6,9 @@
 //   node scripts/fetch-rain-days.mjs --all        # every city again, and calibrate the fallback
 //   node scripts/fetch-rain-days.mjs tokyo kyoto  # only these
 //
+// A blank rain reading on a day with a temperature reading is read as dry when the station
+// otherwise has too few whole months (see stationMonths), checked against the grid's year of
+// rain below.
 // Why: NASA POWER's grid (MERRA-2 reanalysis) drizzles a little on far too many days, so
 // counting its days with 1 mm or more gave Tokyo 18 rain days in July where the Japan
 // Meteorological Agency counts about 12. Weather services count a "rain day" as 1 mm or more
@@ -100,12 +103,15 @@ function cells(line) {
 
 // GHCN-Daily access CSV -> {wet[12], mm[12], years[12]} or null when too thin.
 // PRCP is in tenths of a mm; a reading with a quality flag is dropped; "T" (trace) is 0.
-export function stationMonths(csv) {
+// With fill, a day that has a temperature reading but no rain reading counts as dry: stations
+// whose records come from daily weather reports (GSOD) often leave a dry day blank.
+export function stationMonths(csv, fill = false) {
   const lines = csv.split('\n'),
     head = cells(lines[0]);
   const iDate = head.indexOf('DATE'),
     iP = head.indexOf('PRCP'),
-    iA = head.indexOf('PRCP_ATTRIBUTES');
+    iA = head.indexOf('PRCP_ATTRIBUTES'),
+    iT = ['TMAX', 'TMIN', 'TAVG'].map((k) => head.indexOf(k)).filter((i) => i >= 0);
   if (iDate < 0 || iP < 0) return null;
   const my = new Map(); // "YYYY-MM" -> {n, wet, tenths}
   for (let k = 1; k < lines.length; k++) {
@@ -113,10 +119,16 @@ export function stationMonths(csv) {
     const c = cells(lines[k]),
       date = c[iDate],
       y = Number(date.slice(0, 4));
-    if (y < FIRST || y > LAST || c[iP] === '') continue;
-    const attr = (c[iA] || '').split(',');
-    if (attr[1] && attr[1].trim()) continue;
-    const v = Number(c[iP]);
+    if (y < FIRST || y > LAST) continue;
+    let v;
+    if (c[iP] === '') {
+      if (!fill || !iT.some((i) => c[i])) continue;
+      v = 0;
+    } else {
+      const attr = (c[iA] || '').split(',');
+      if (attr[1] && attr[1].trim()) continue;
+      v = Number(c[iP]);
+    }
     if (!Number.isFinite(v) || v < 0) continue;
     const key = date.slice(0, 7),
       s = my.get(key) || { n: 0, wet: 0, tenths: 0 };
@@ -204,7 +216,7 @@ async function main() {
       for (const s of q.near) {
         try {
           const csv = await getText(`${ACCESS}/${s.id}.csv`);
-          const r = csv && stationMonths(csv);
+          const r = csv && (stationMonths(csv) || stationMonths(csv, true));
           if (!r) continue;
           // A station whose year of rain is far from the grid's is likely broken or on the
           // wrong side of a mountain; try the next.
