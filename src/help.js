@@ -195,7 +195,7 @@ function helpBody(c) {
     online
       ? `<div class="help-links">${external(helpMaps(c, 'pharmacy'), `${icon('pin')}Pharmacies nearby`, 'btn light small')}${external(helpMaps(c, 'hospital'), `${icon('health')}Hospitals`, 'btn light small')}</div>`
       : `<p class="help-tip hp-nosignal">${icon('kept')}No signal: show a card above, or ask at your stay.</p>`
-  }${hpInsHtml(c.id)}<p class="help-tip">${icon('phone')}Call your insurer early: they find a clinic and can pay it.</p>`;
+  }${typeof isCareChip === 'function' ? isCareChip(c) : ''}${hpInsHtml(c.id)}<p class="help-tip">${icon('phone')}Call your insurer early: they find a clinic and can pay it.</p><p class="help-tip">${icon('receipt')}Before you fly home, get the doctor’s report. Keep every receipt.</p>`;
   const passport = `<ol class="help-steps"><li>Tell the police and keep the report.</li><li>${
     line
       ? `Call ${esc(line[1])}: <a class="help-tel" href="tel:${line[0].replace(/\s/g, '')}">${esc(line[0])}</a>`
