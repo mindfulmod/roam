@@ -953,6 +953,44 @@ const scenes = {
     clock: '2027-07-11T10:00:00',
     click: '[data-action="rd-stay"]',
   }),
+  // Flight late, bag lost (src/delay.js): from the Airport sheet, the help card, and by route.
+  dlflight: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-08T10:00:00',
+    click: [
+      '.rd-ready summary',
+      '[data-keep="rd-airport"] summary',
+      '[data-action="fl-open"]',
+      '[data-keep="fl-late"] > summary',
+      '[data-keep="fl-late"] [data-action="dl-open"]',
+    ],
+  }),
+  dlbag: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-10T10:00:00',
+    click: [
+      '.rd-today [data-action="fl-open"]',
+      '[data-keep="fl-lost"] > summary',
+      '[data-keep="fl-lost"] [data-action="dl-open"]',
+    ],
+  }),
+  dlhelp: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T10:00:00',
+    click: ['.rd-help [data-action="help"]', '#help-late > summary'],
+  }),
+  ...Object.fromEntries(
+    [
+      ['paris', 'toronto'],
+      ['london', 'new-york'],
+      ['tokyo', 'osaka'],
+      ['dublin', 'paphos'],
+      ['tokyo', 'honolulu'],
+    ].map(([a, b]) => [
+      `dl-${a}-${b}`,
+      plain('#/trip', { state: TRIP, run: `dlOpen('flight', '${a}', '${b}')` }),
+    ]),
+  ),
 };
 const { server, origin } = await serveDist();
 const browser = await chromium.launch();
@@ -985,6 +1023,11 @@ for (const sz of sizeArg)
         }, opts.open);
       for (const sel of [].concat(opts.click || [])) {
         await page.evaluate((s) => document.querySelector(s)?.click(), sel);
+        await page.waitForTimeout(800);
+      }
+      // `run`: script after the clicks (e.g. open a sheet for a given route).
+      if (opts.run) {
+        await page.evaluate(opts.run);
         await page.waitForTimeout(800);
       }
       if (opts.files) {

@@ -119,3 +119,10 @@
     grid-template-columns: 1fr;
   }
 }
+/* Phones: the round Close (src/reach.css) waits in the bottom corner of a scrolled sheet. Room
+   under the last line of the Airport and Flight late sheets, so it never sits on the words. */
+@media (max-width: 760px) {
+  .fl-sheet {
+    padding-bottom: 64px;
+  }
+}
