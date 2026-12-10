@@ -5,7 +5,7 @@ name: Toilets and water check
 on:
   push:
     branches: ['claude/**']
-    paths: ['scripts/loo-check.mjs']
+    paths: ['scripts/loo-check.mjs', '.github/workflows/loo-check.yml']
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/loo-check.mjs > loo-check.txt; tail -c 3000 loo-check.txt
+      - run: node scripts/loo-check.mjs | tee loo-check.txt
       - uses: actions/upload-artifact@v4
         with:
           name: loo-check
