@@ -31,11 +31,17 @@ function crShutWords(p) {
     : listNames(open.map((d) => CR_DAY[d])).replace(/ and /g, ' & ');
 }
 // Busy places worth reaching first thing.
-const crEarly = (p) => (p?.crowd?.busy || 0) >= 2 && ['early', 'open'].includes(p.crowd.calm);
+// A place the plan saves for the evening only (Shibuya's lights, a sunset deck) keeps its evening:
+// the crowd tip never pulls it to the morning. "Early morning or evening" still gets the tip.
+const crLate = (p) =>
+  /evening|night|sunset|dusk|after dark/i.test(p?.bestTime || '') &&
+  !/morning|sunrise|opening|first/i.test(p.bestTime);
+const crEarly = (p) =>
+  (p?.crowd?.busy || 0) >= 2 && ['early', 'open'].includes(p.crowd.calm) && !crLate(p);
 // Order key inside a day: busy early places first, places calmest late in the day last.
 function crRank(p) {
   const k = p?.crowd;
-  if (!k || k.busy < 2) return null;
+  if (!k || k.busy < 2 || (crLate(p) && ['early', 'open'].includes(k.calm))) return null;
   return { early: 0, open: 0, late: 4, eve: 5 }[k.calm] ?? null;
 }
 

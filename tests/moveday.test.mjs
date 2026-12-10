@@ -201,3 +201,33 @@ test('a flight between cities keeps its one line (Airport steps covers it)', asy
   assert.deepEqual(page.errors, []);
   await page.close();
 });
+
+test('Kawaguchiko to Kyoto: bus to Mishima then the Hikari, a ride, never a ferry', async () => {
+  const page = await at('2027-07-14T08:00:00', {
+    ...JAPAN,
+    trip: ['fuji-five-lakes', 'kyoto'],
+    days: { 'fuji-five-lakes': 4, kyoto: 3 },
+  });
+  const t = await page.textContent('.tv-today');
+  assert.match(t, /Mishima/);
+  assert.match(t, /My ride/);
+  assert.match(t, /A ride around/);
+  assert.match(t, /¥13,600/);
+  const plan = await page.textContent('.transferday');
+  assert.match(plan, /Bus and bullet train/);
+  assert.doesNotMatch(plan, /ferry/i);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('a move with no stored ride says so plainly and never offers ferry dates', async () => {
+  const page = await at('2027-07-01T08:00:00', {
+    ...JAPAN,
+    trip: ['nara', 'kobe'],
+    days: { nara: 4, kobe: 3 },
+  });
+  const plan = await page.textContent('#app');
+  assert.doesNotMatch(plan, /ferry/i);
+  assert.doesNotMatch(plan, /Geographic proximity/);
+  await page.close();
+});

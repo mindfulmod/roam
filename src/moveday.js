@@ -25,6 +25,18 @@ const TV_KIT = {
   keep: 'Most stays keep bags before check-in and after check-out',
 };
 const TV_ICON = { shinkansen: 'train', train: 'train', bus: 'bus', ferry: 'ship', flight: 'plane' };
+// What the ride is called on the road: "My bus", "A boat around 11 am"; a line that is a bus or a
+// train (Tokyo to Kawaguchiko) is a ride.
+const tvNoun = (l) =>
+  !l
+    ? 'train'
+    : /bus/i.test(l.line) && /train|shinkansen|hikari|nozomi/i.test(l.line)
+      ? 'ride'
+      : l.by === 'bus'
+        ? 'bus'
+        : l.by === 'ferry'
+          ? 'boat'
+          : 'train';
 // A ride from the stay to the station, and a little spare, before the train.
 const TV_TO_STATION = 30,
   TV_SPARE = 15;
@@ -186,7 +198,7 @@ function tvRoadHtml(a, b, date) {
       k.out * 60 + 60,
       Math.round((kin.in * 60 - 60 - TV_TO_STATION - minutes[1]) / 30) * 30,
     );
-    hint = `<p class="tv-aim">${icon('sun')}<span>A train around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
+    hint = `<p class="tv-aim">${icon('sun')}<span>A ${tvNoun(tvLeg(a, b))} around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
   }
   return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, raw]) => `<li>${icon(ico)}<b>${raw ? x : esc(x)}</b>${y ? `<small>${raw ? y : esc(y)}</small>` : ''}</li>`).join('')}</ol>`;
 }
@@ -267,7 +279,7 @@ function tvDayHtml(a, b, date, today = false) {
   const l = tvLeg(a, b),
     k = tvKit(a),
     t = lvGet(tvTimeKey(date, a, b));
-  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My train <input type="time" data-tv-time value="${esc(t)}" aria-label="My train from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My ${tvNoun(l)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvNoun(l)} from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
 
 // Today on a travel day.

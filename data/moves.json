@@ -195,6 +195,35 @@
       "tip": "Big bags ride under the bus. Summer weekends sell out, so book.",
       "url": "https://www.japan-guide.com/e/e6905.html"
     },
+    "fuji-five-lakes|kyoto": {
+      "by": "bus",
+      "line": "Bus to Mishima, then the Hikari",
+      "at": {
+        "fuji-five-lakes": "Kawaguchiko Station",
+        "kyoto": "Kyoto Station"
+      },
+      "min": [230, 290],
+      "cost": [13600, 13800],
+      "seat": "book",
+      "opens": "bus",
+      "big": true,
+      "tip": "The bus to Mishima takes about 90 min. Or the Fujiyama Liner night bus: 8:30 pm, Kyoto by 6 am.",
+      "url": "https://livejapan.com/en/article-a0006006/"
+    },
+    "fuji-five-lakes|osaka": {
+      "by": "bus",
+      "line": "Bus to Mishima, then the Hikari",
+      "at": {
+        "fuji-five-lakes": "Kawaguchiko Station",
+        "osaka": "Shin-Osaka"
+      },
+      "min": [250, 310],
+      "seat": "book",
+      "opens": "bus",
+      "big": true,
+      "tip": "The bus to Mishima takes about 90 min.",
+      "url": "https://livejapan.com/en/article-a0006006/"
+    },
     "fuji-five-lakes|hakone": {
       "by": "bus",
       "line": "Bus via Gotemba",

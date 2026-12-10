@@ -80,3 +80,17 @@ test('crowds: Today order, shut stop, place sheet tiles and a calmer place', asy
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('crowds: an evening-only sight (Shibuya lights) keeps its evening; the shrine leads', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...STATE, startDate: '2027-07-10', saved: ['tokyo-meiji', 'tokyo-shibuya'] },
+    hash: '#/trip',
+  });
+  await page.clock.install({ time: new Date('2027-07-10T08:30:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  const ids = await page.$$eval('.rd-today .rd-stop', (b) => b.map((x) => x.dataset.id));
+  assert.deepEqual(ids, ['tokyo-meiji', 'tokyo-shibuya']);
+  assert.doesNotMatch(await page.textContent('.rd-today'), /Beat the crowds: Shibuya/);
+  await page.close();
+});

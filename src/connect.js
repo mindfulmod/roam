@@ -94,10 +94,11 @@ function cnFace(t, fits) {
 function cnFacesHtml(pw) {
   return `<ul class="cn-faces" aria-label="Plug types ${esc(pw.types.join(', '))}${pw.fits.length ? `; your plug fits type ${esc(pw.fits.join(', '))}` : ''}">${pw.types.map((t) => cnFace(t, pw.fits.includes(t))).join('')}</ul>`;
 }
-// Two small tags under the sockets: adapter or none, and the volts with what that means.
-function cnPowerTags(pw) {
+// Two small tags under the sockets: adapter or none, and the volts with what that means. `said`:
+// the row above already says adapter or none (Ready to go, one country), so it isn't said twice.
+function cnPowerTags(pw, said = false) {
   const v = pw.volts.length ? `${pw.volts.join(' or ')} V` : '';
-  return `<ul class="cn-tags"><li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${pw.gap ? `<li class="warn">${icon('info')}<span>${pw.low ? 'Hair tools from home run weak' : 'Hair tools: only if they say 100–240 V'}</span></li>` : ''}</ul>`;
+  return `<ul class="cn-tags">${said ? '' : `<li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>`}${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${pw.gap ? `<li class="warn">${icon('info')}<span>${pw.low ? 'Hair tools from home run weak' : 'Hair tools: only if they say 100–240 V'}</span></li>` : ''}</ul>`;
 }
 
 // The three ways to stay online, as tickets. Day pass prices only where we know the carriers.
@@ -179,7 +180,8 @@ function cnTrip() {
     const c = d.city;
     if (!c || c.country === home || !c.countryGuide) continue;
     const x = out.get(c.country) || { name: c.country, c, days: 0, cities: [] };
-    if (!d.to) x.days++;
+    // Travel days need data too (maps, tickets, the next stay's address).
+    x.days++;
     if (!x.cities.includes(c.name)) x.cities.push(c.name);
     out.set(c.country, x);
   }
@@ -201,7 +203,7 @@ function cnPlugRow() {
   const more = trip
     .map(
       (x) =>
-        `<div class="cn-ready-plug">${trip.length > 1 ? `<b>${esc(x.name)}</b>` : ''}${cnFacesHtml(x.pw)}${cnPowerTags(x.pw)}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`,
+        `<div class="cn-ready-plug">${trip.length > 1 ? `<b>${esc(x.name)}</b>` : ''}${cnFacesHtml(x.pw)}${cnPowerTags(x.pw, trip.length === 1)}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`,
     )
     .join('');
   return {
