@@ -414,6 +414,33 @@ const scenes = {
     clock: '2027-08-21T10:00:00',
     click: '.rd-today .wx-today',
   }),
+  // Freezing months and a forecast heatwave or cold snap (src/wx.js).
+  wxmontreal: plain('#/city/montreal?tab=arrival', {
+    js: 'document.querySelector("#qg-wx")?.scrollIntoView()',
+  }),
+  wxcoldsheet: plain('#/city/montreal?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxtromso: plain('#/city/tromso?tab=arrival', { click: '#qg-wx [data-action="wx-open"]' }),
+  wxsapporo: plain('#/trip', {
+    state: { trip: ['sapporo'], days: { sapporo: 4 }, startDate: '2027-01-10' },
+    clock: '2027-01-11T09:00:00',
+  }),
+  ...Object.fromEntries(
+    [
+      ['wxheatwave', '2027-06-20', '2027-06-21', [27, 16], [37, 22]],
+      ['wxcoldsnap', '2027-01-20', '2027-01-21', [1, -6], [-4, -13]],
+    ].flatMap(([name, start, today, a, b]) => {
+      const state = { trip: ['paris'], days: { paris: 4 }, startDate: start },
+        d2 = today.slice(0, 8) + String(Number(today.slice(8)) + 1).padStart(2, '0'),
+        js = `localStorage.setItem('tr-wx-fc', JSON.stringify({ paris: { at: '${today}', d: [['${today}', ${a}], ['${d2}', ${b}]] } }))`;
+      return [
+        [name, plain('#/trip', { state, clock: `${today}T09:00:00`, js })],
+        [
+          `${name}sheet`,
+          plain('#/trip', { state, clock: `${today}T09:00:00`, js, click: '.rd-today .wx-fc.on' }),
+        ],
+      ];
+    }),
+  ),
   travelday: plain('#/trip', { state: TRIP, clock: '2027-07-13T10:00:00' }),
   // Travel days (src/moveday.js): the train time set, a flight move, seats in Ready to go, the plan.
   tvtime: plain('#/trip', {

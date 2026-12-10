@@ -7,6 +7,9 @@
 //   - "A very hot day", "Rainy season days", "Typhoon day": a few short steps each, the country's
 //     own alert service and train rules, and the city's places under a roof as cool swaps
 //   - Ready to go row before the trip, and one chip in Today on a hot or stormy-season day
+//   - Freezing months too (icy paths, short light, numb fingers), and in Today a live check of
+//     the next three days that flags a heatwave or cold snap well past the usual (Open-Meteo,
+//     asked only for the city's own point, never the traveller's).
 // Data: data/wx.json (seasons by month per country, city over country, merged into c.wx by
 // build.mjs) and data/climate.json (heat, from highs and humidity). Usual seasons, not forecasts.
 
@@ -32,6 +35,31 @@ function wxHeat(c, m0) {
   return 0;
 }
 
+// 0 fine, 1 freezing (icy paths likely), 2 very cold (bare skin hurts within minutes in wind).
+function wxCold(c, m0) {
+  const w = c?.climate;
+  if (!w) return 0;
+  const hi = w.hi[m0],
+    lo = w.lo[m0];
+  if (hi <= -4 || lo <= -13) return 2;
+  if (lo <= -3 && hi <= 4) return 1;
+  return 0;
+}
+
+// Hours of daylight in the middle of a month (1-12): sunrise to sunset with the usual 0.833°
+// for refraction and the sun's disc. 0 = polar night, 24 = midnight sun.
+function wxLight(c, m) {
+  if (!Number.isFinite(c?.lat)) return null;
+  const rad = Math.PI / 180,
+    n = Math.round(15 + 30.44 * (m - 1)),
+    dec = 23.44 * Math.sin((2 * Math.PI * (284 + n)) / 365) * rad,
+    lat = c.lat * rad,
+    x = (Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+  if (x >= 1) return 0;
+  if (x <= -1) return 24;
+  return (2 * Math.acos(x)) / rad / 15;
+}
+
 // What a month (1-12) usually brings in a city.
 function wxMonth(c, m) {
   const x = c?.wx || {},
@@ -39,22 +67,24 @@ function wxMonth(c, m) {
   return {
     m,
     heat: wxHeat(c, m - 1),
+    cold: wxCold(c, m - 1),
     wet: x.wet?.m.includes(m) ? x.wet.name : null,
     storm,
     peak: Boolean(storm && x.storm.peak?.includes(m)),
     hi: c?.climate?.hi[m - 1],
   };
 }
-const wxAny = (d) => d.heat || d.wet || d.storm;
+const wxAny = (d) => d.heat || d.cold || d.wet || d.storm;
 
 // The strip: twelve small cells, the trip's months lit.
 function wxCell(c, m, on, word = false) {
   const d = wxMonth(c, m),
-    ico = d.storm ? 'storm' : d.heat ? 'thermo' : d.wet ? 'umbrella' : '',
+    ico = d.storm ? 'storm' : d.heat ? 'thermo' : d.cold ? 'snow' : d.wet ? 'umbrella' : '',
     say = [
       PK_MONTH[m - 1],
       d.hi != null && `highs about ${d.hi}°C`,
       d.heat === 2 ? 'very hot' : d.heat ? 'hot' : '',
+      d.cold === 2 ? 'very cold' : d.cold ? 'freezing' : '',
       d.wet && d.wet.toLowerCase(),
       d.storm && (d.peak ? 'peak ' : '') + WX_STORM[d.storm][1].toLowerCase(),
     ]
@@ -65,6 +95,7 @@ function wxCell(c, m, on, word = false) {
     on && 'on',
     d.storm && (d.peak ? 'storm peak' : 'storm'),
     d.heat && `heat h${d.heat}`,
+    d.cold && `cold c${d.cold}`,
     d.wet && 'wet',
   ]
     .filter(Boolean)
@@ -83,6 +114,7 @@ function wxKey(stops) {
     kinds = [...new Set(all.map((d) => d.storm).filter(Boolean))],
     bits = [
       all.some((d) => d.heat) && ['thermo', 'Hot', 'heat'],
+      all.some((d) => d.cold) && ['snow', 'Freezing', 'cold'],
       all.some((d) => d.wet) && [
         'umbrella',
         [...new Set(all.map((d) => d.wet).filter(Boolean))][0],
@@ -99,10 +131,12 @@ function wxKey(stops) {
 function wxSay(c, months) {
   const ds = [...months].map((m) => wxMonth(c, m)),
     heat = Math.max(0, ...ds.map((d) => d.heat)),
+    cold = Math.max(0, ...ds.map((d) => d.cold)),
     storm = ds.find((d) => d.peak) || ds.find((d) => d.storm),
     wet = ds.find((d) => d.wet);
   const bits = [
     heat === 2 ? 'Very hot' : heat ? 'Hot' : '',
+    cold === 2 ? 'Very cold' : cold ? 'Freezing' : '',
     wet && wet.wet.replace(/ \(.*\)$/, '').toLowerCase(),
     storm && `${WX_STORM[storm.storm][0].toLowerCase()} ${storm.peak ? 'peak' : 'season'}`,
   ].filter(Boolean);
@@ -111,12 +145,26 @@ function wxSay(c, months) {
 
 // What the given months hold across some cities: { heat: [names], wet: [names], storm: {kind: [names]} }.
 function wxWhat(stops) {
-  const out = { heat: [], hot2: false, wet: [], storm: {}, peak: false };
+  const out = {
+    heat: [],
+    hot2: false,
+    cold: [],
+    cold2: false,
+    coldM: {},
+    wet: [],
+    storm: {},
+    peak: false,
+  };
   for (const { c, months } of stops)
     for (const m of months) {
       const d = wxMonth(c, m);
       if (d.heat && !out.heat.includes(c.name)) out.heat.push(c.name);
       if (d.heat === 2) out.hot2 = true;
+      if (d.cold && !out.cold.includes(c.name)) out.cold.push(c.name);
+      if (d.cold === 2) out.cold2 = true;
+      // The coldest month a city is seen in, for its hours of light.
+      if (d.cold && !(c.climate.hi[out.coldM[c.name] - 1] <= c.climate.hi[m - 1]))
+        out.coldM[c.name] = m;
       if (d.wet && !out.wet.includes(c.name)) out.wet.push(c.name);
       if (d.storm) {
         const l = (out.storm[d.storm] ??= []);
@@ -125,6 +173,27 @@ function wxWhat(stops) {
       }
     }
   return out;
+}
+
+// The sheet's name from what it holds: "Hot or stormy days", "Cold days", "Rainy days".
+function wxTitle(what) {
+  const w = [
+    what.heat.length && 'hot',
+    what.cold.length && 'cold',
+    Object.keys(what.storm).length ? 'stormy' : what.wet.length && 'rainy',
+  ].filter(Boolean);
+  if (!w.length) return 'Hot or stormy days';
+  const t = w.length > 1 ? `${w.slice(0, -1).join(', ')} or ${w.at(-1)}` : w[0];
+  return `${t[0].toUpperCase()}${t.slice(1)} days`;
+}
+
+// "About 7 h of light", "No sunrise" or nothing when days are long enough not to matter.
+function wxLightStep(c, m) {
+  const h = wxLight(c, m);
+  if (h == null || h >= 10) return null;
+  if (h < 0.5)
+    return ['moon', 'No sunrise this month', 'Blue twilight at midday; city lights after'];
+  return ['sun', `About ${Math.round(h)} h of daylight`, 'Outdoor sights around midday'];
 }
 
 // The emergency number that sends an ambulance.
@@ -167,12 +236,22 @@ function wxFold(key, ico, title, body, open) {
 }
 
 // The sheet: each city's months, then what to do on the day for each kind that is coming.
-function wxSheet(stops, focus) {
+// fc: a forecast heatwave or cold snap from Today ({ kind, c, t, day, usual }), which brings its
+// fold in even outside the usual season.
+function wxSheet(stops, focus, fc) {
   const what = wxWhat(stops),
     firsts = stops.map((s) => s.c),
-    near = (names) => firsts.find((c) => names.includes(c.name)) || firsts[0],
     trip = stops.some((s) => s.trip),
     folds = [];
+  if (fc?.kind === 'heat') what.heat = [fc.c.name, ...what.heat.filter((n) => n !== fc.c.name)];
+  if (fc?.kind === 'cold') {
+    what.cold = [fc.c.name, ...what.cold.filter((n) => n !== fc.c.name)];
+    what.coldM[fc.c.name] ??= Number(fc.day.slice(5, 7));
+    if (fc.t <= -15) what.cold2 = true;
+  }
+  if (fc?.kind === 'heat' && fc.t >= 38) what.hot2 = true;
+  if (fc && !firsts.includes(fc.c)) firsts.unshift(fc.c);
+  const near = (names) => firsts.find((c) => names.includes(c.name)) || firsts[0];
   if (what.heat.length) {
     const c = near(what.heat),
       x = c.wx || {},
@@ -201,6 +280,36 @@ function wxSheet(stops, focus) {
       ),
     );
   }
+  if (what.cold.length) {
+    const c = near(what.cold),
+      x = c.wx || {},
+      n = wxAmbulance(c),
+      light = wxLightStep(c, what.coldM[c.name] || 1);
+    folds.push(
+      wxFold(
+        'cold',
+        'snow',
+        what.cold2 ? 'A very cold day' : 'A freezing day',
+        `<ol class="wx-steps">${[
+          ['shirt', 'Loose layers, hat, mittens', 'Scarf over the face. Stay dry: sweat chills.'],
+          ['walk', 'Icy paths: small, flat steps', 'Shoes with grip; slip-on spikes help'],
+          light,
+          ['cup', 'Warm up every hour or two', 'A café, a museum, a station'],
+          [
+            'health',
+            'Numb, white or waxy skin?',
+            `Indoors, warm water (not hot), don’t rub. Shivering hard, confused or drowsy${n ? `: call ${n}` : ': get help'}.`,
+          ],
+        ]
+          .filter(Boolean)
+          .map(wxStep)
+          .join(
+            '',
+          )}</ol>${x.cold ? `<p class="wx-local">${icon('pin')}<span>${esc(x.cold)}</span></p>` : ''}${wxLink(x.chill, 'Alerts:')}${what.heat.length ? '' : wxCoolHtml(c, stops.find((s) => s.c === c)?.ids || [], `Warm places in ${c.name}`)}`,
+        focus === 'cold',
+      ),
+    );
+  }
   if (what.wet.length) {
     const c = near(what.wet),
       name = c.wx?.wet?.name || 'Rainy season';
@@ -217,7 +326,7 @@ function wxSheet(stops, focus) {
           .map(wxStep)
           .join(
             '',
-          )}</ol>${what.heat.length ? '' : wxCoolHtml(c, stops.find((s) => s.c === c)?.ids || [], `Under a roof in ${c.name}`)}`,
+          )}</ol>${what.heat.length || what.cold.length ? '' : wxCoolHtml(c, stops.find((s) => s.c === c)?.ids || [], `Under a roof in ${c.name}`)}`,
         focus === 'wet',
       ),
     );
@@ -254,11 +363,15 @@ function wxSheet(stops, focus) {
   const rows = stops
     .map((s) =>
       trip
-        ? `<div class="wx-city mini"><b>${esc(s.c.name)}<small>${esc(wxSay(s.c, s.months))}</small></b>${wxStrip(s.c, s.months, true)}</div>`
+        ? `<div class="wx-city mini"><b>${esc(s.c.name)}<small>${esc(fc?.c === s.c && wxSay(s.c, s.months) === 'Calm' ? (fc.kind === 'heat' ? 'Heatwave due' : 'Cold snap due') : wxSay(s.c, s.months))}</small></b>${wxStrip(s.c, s.months, true)}</div>`
         : `<section class="wx-city"><h3>${esc(s.c.name)}</h3>${wxStrip(s.c)}</section>`,
     )
     .join('');
-  return `<div class="wx-sheet"><h2>Hot or stormy days</h2>${rows}${trip ? '' : wxKey(stops.map((s) => ({ c: s.c })))}${folds.join('') || `<p class="wx-calm">${icon('sun')}No heat or storm season${trip ? ' on your dates' : ''}.</p>`}<p class="pk-foot">Usual seasons, not a forecast · ${external('https://en.wikivoyage.org/wiki/Tropical_cyclones', 'Wikivoyage ↗')}</p></div>`;
+  const title = wxTitle(what),
+    fcLine = fc
+      ? `<p class="wx-fcline">${icon(fc.kind === 'heat' ? 'thermo' : 'snow')}<span><b>${fc.t}°</b> ${esc(wxDayWord(fc.day))} in ${esc(fc.c.name)}<small>Usually ${fc.usual}°</small></span></p>`
+      : '';
+  return `<div class="wx-sheet"><h2>${title}</h2>${fcLine}${rows}${trip ? '' : wxKey(stops.map((s) => ({ c: s.c })))}${folds.join('') || `<p class="wx-calm">${icon('sun')}No heat, cold or storm season${trip ? ' on your dates' : ''}.</p>`}<p class="pk-foot">${fc ? `Forecast by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CC BY 4.0) · ` : ''}Usual seasons, not a forecast · ${external('https://en.wikivoyage.org/wiki/Tropical_cyclones', 'Wikivoyage ↗')}</p></div>`;
 }
 
 // The trip's cities with their months and stops; or one city across its whole year.
@@ -279,17 +392,26 @@ function wxCityStops(c) {
   return [{ c, months, ids: [], trip: false }];
 }
 
-function wxOpen(id, focus) {
-  const stops = id === 'trip' ? wxTripStops() : C[id] ? wxCityStops(C[id]) : [];
-  if (!stops.length) return;
-  showModal(wxSheet(stops, focus), 'Hot or stormy days');
+function wxOpen(id, focus, fcCity) {
+  const stops = id === 'trip' ? wxTripStops() : C[id] ? wxCityStops(C[id]) : [],
+    fc = fcCity && C[fcCity] ? wxFcAlert(C[fcCity], wxIso(new Date())) : null;
+  if (!stops.length && !fc) return;
+  const html = wxSheet(stops, fc?.kind || focus, fc);
+  showModal(html, html.match(/<h2>(.*?)<\/h2>/)[1]);
+}
+
+// The card's button: the sheet's own name, with snow when cold is all there is.
+function wxCityButton(c) {
+  const what = wxWhat(wxCityStops(c)),
+    only = !what.heat.length && !what.wet.length && !Object.keys(what.storm).length;
+  return `${icon(only ? 'snow' : 'storm')} ${wxTitle(what)}`;
 }
 
 // The city's card on the Practical tab: the year at a glance.
 function wxCityHtml(c) {
   if (!c.climate) return '';
   const any = WX_M.some((_, i) => wxAny(wxMonth(c, i + 1)));
-  return `<section class="wxcard" id="qg-wx" aria-labelledby="wx-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('sun')}</span><div><h3 id="wx-h-${c.id}">Weather by month</h3><p>Usual highs, heat and storms</p></div></header>${wxStrip(c)}${wxKey([{ c }])}${any ? `<div class="fd-actions"><button type="button" class="btn small light" data-action="wx-open" data-id="${c.id}">${icon('storm')} Hot or stormy days</button></div>` : ''}<p class="mv-fine">Usual, not a forecast · NASA POWER 2015–2024</p></section>`;
+  return `<section class="wxcard" id="qg-wx" aria-labelledby="wx-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('sun')}</span><div><h3 id="wx-h-${c.id}">Weather by month</h3><p>Usual highs, heat and storms</p></div></header>${wxStrip(c)}${wxKey([{ c }])}${any ? `<div class="fd-actions"><button type="button" class="btn small light" data-action="wx-open" data-id="${c.id}">${wxCityButton(c)}</button></div>` : ''}<p class="mv-fine">Usual, not a forecast · NASA POWER 2015–2024</p></section>`;
 }
 
 // Ready to go: one row when the trip's dates meet heat, a rainy season or a storm season.
@@ -298,9 +420,10 @@ function wxReadyRow() {
   const stops = wxTripStops(),
     what = wxWhat(stops),
     kinds = Object.keys(what.storm);
-  if (!what.heat.length && !what.wet.length && !kinds.length) return null;
+  if (!what.heat.length && !what.cold.length && !what.wet.length && !kinds.length) return null;
   const bits = [
     what.heat.length && (what.hot2 ? 'Very hot' : 'Hot'),
+    what.cold.length && (what.cold2 ? 'Very cold' : 'Freezing'),
     what.wet.length && 'rainy season',
     ...kinds.map((k) => WX_STORM[k][1].toLowerCase()),
   ].filter(Boolean);
@@ -308,11 +431,17 @@ function wxReadyRow() {
       .slice(0, 2)
       .join(' · ')
       .replace(/^./, (x) => x.toUpperCase()),
-    ico = kinds.length ? 'storm' : what.heat.length ? 'thermo' : 'umbrella';
+    ico = kinds.length
+      ? 'storm'
+      : what.heat.length
+        ? 'thermo'
+        : what.cold.length
+          ? 'snow'
+          : 'umbrella';
   return {
     id: 'weather',
     ico,
-    title: 'Hot or stormy days',
+    title: wxTitle(what),
     short,
     more: `${stops.map((s) => `<div class="wx-city mini"><b>${esc(s.c.name)}<small>${esc(wxSay(s.c, s.months))}</small></b>${wxStrip(s.c, s.months, true)}</div>`).join('')}<button class="btn light small" data-action="wx-open" data-id="trip">${icon(ico)} What to do on the day</button>`,
   };
@@ -332,11 +461,104 @@ function wxTodayHtml(c, dateStr) {
       ]
     : d.heat
       ? ['thermo', d.heat === 2 ? 'Very hot · in by 11' : 'Hot · out early, in at midday', 'heat']
-      : ['umbrella', `${d.wet.replace(/ \(.*\)$/, '')} · keep a dry plan`, 'wet'];
+      : d.cold
+        ? [
+            'snow',
+            d.cold === 2 ? 'Very cold · cover up, warm up often' : 'Freezing · icy paths',
+            'cold',
+          ]
+        : ['umbrella', `${d.wet.replace(/ \(.*\)$/, '')} · keep a dry plan`, 'wet'];
   return `<button type="button" class="wx-today" data-action="wx-open" data-id="trip" data-key="${key}">${icon(ico)}<span>${esc(say)}</span>${icon('arrow')}</button>`;
+}
+
+// A heatwave or a cold snap: the next three days' forecast for the day's city, checked once a
+// day, flagged only when it runs well past the usual for the month. Asks Open-Meteo (free for
+// non-commercial apps, CC BY 4.0) with the city's own point; nothing about the traveller.
+const WX_FC_KEY = 'tr-wx-fc';
+const wxFcAsked = new Set();
+const wxIso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function wxFcAll() {
+  try {
+    return JSON.parse(localStorage.getItem(WX_FC_KEY) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+// "today", "tomorrow" or the weekday.
+function wxDayWord(day) {
+  const t = new Date(),
+    d = new Date(`${day}T12:00:00`),
+    n = Math.round((d - new Date(`${wxIso(t)}T12:00:00`)) / 864e5);
+  if (n <= 0) return 'today';
+  if (n === 1) return 'tomorrow';
+  return d.toLocaleDateString('en', { weekday: 'long' });
+}
+// The first of the next three days that runs far past the usual: heat at 35° or 6° over a warm
+// usual high; cold at -15°, a high of -10° or less, or a low 8° under a freezing usual.
+function wxFcAlert(c, from) {
+  const f = wxFcAll()[c.id],
+    w = c.climate;
+  if (!f || !w) return null;
+  for (const [day, hi, lo] of f.d) {
+    if (day < from) continue;
+    if (day > wxIso(new Date(new Date(`${from}T12:00:00`).getTime() + 2 * 864e5))) break;
+    const m = Number(day.slice(5, 7)) - 1;
+    if (hi >= 35 || (hi >= 31 && hi >= w.hi[m] + 6))
+      return { kind: 'heat', c, t: Math.round(hi), day, usual: w.hi[m] };
+    if (lo <= -15 || hi <= -10 || (lo <= -5 && lo <= w.lo[m] - 8))
+      return { kind: 'cold', c, t: Math.round(lo), day, usual: w.lo[m] };
+  }
+  return null;
+}
+function wxFcChip(c, date) {
+  const a = wxFcAlert(c, date);
+  if (!a) return `<span class="wx-fc" data-city="${c.id}" data-date="${date}" hidden></span>`;
+  const heat = a.kind === 'heat',
+    day = wxDayWord(a.day);
+  return `<button type="button" class="wx-today wx-fc on ${a.kind}" data-action="wx-open" data-id="trip" data-fc="${c.id}" data-city="${c.id}" data-date="${date}">${icon(heat ? 'thermo' : 'snow')}<span>${heat ? 'Heatwave' : 'Cold snap'} ${esc(day)} · ${a.t}°<small>Usually ${a.usual}°</small></span>${icon('arrow')}</button>`;
+}
+// Today's line: the chip from what is kept, and a fresh look once a day when online.
+function wxFcHtml(c, date) {
+  if (!c?.climate || !Number.isFinite(c.lat)) return '';
+  const f = wxFcAll()[c.id],
+    today = wxIso(new Date());
+  if ((!f || f.at !== today) && !wxFcAsked.has(c.id) && navigator.onLine !== false)
+    wxFcFetch(c, today);
+  return wxFcChip(c, date);
+}
+async function wxFcFetch(c, today) {
+  wxFcAsked.add(c.id);
+  try {
+    const q = new URLSearchParams({
+        latitude: c.lat.toFixed(2),
+        longitude: c.lon.toFixed(2),
+        daily: 'temperature_2m_max,temperature_2m_min',
+        timezone: 'auto',
+        forecast_days: '4',
+      }),
+      r = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`);
+    if (!r.ok) return;
+    const j = await r.json(),
+      t = j.daily?.time || [],
+      d = t
+        .map((day, i) => [day, j.daily.temperature_2m_max[i], j.daily.temperature_2m_min[i]])
+        .filter(([, hi, lo]) => Number.isFinite(hi) && Number.isFinite(lo));
+    if (!d.length) return;
+    const all = wxFcAll();
+    // Keep only fresh entries: old cities drop off after a day.
+    for (const k of Object.keys(all)) if (all[k].at !== today) delete all[k];
+    all[c.id] = { at: today, d };
+    localStorage.setItem(WX_FC_KEY, JSON.stringify(all));
+    document.querySelectorAll(`.wx-fc[data-city="${c.id}"]`).forEach((el) => {
+      el.outerHTML = wxFcChip(c, el.dataset.date);
+    });
+  } catch {
+    // Offline or blocked: the usual-season chip still stands.
+  }
 }
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action="wx-open"]');
-  if (b) wxOpen(b.dataset.id, b.dataset.key);
+  if (b) wxOpen(b.dataset.id, b.dataset.key, b.dataset.fc);
 });
