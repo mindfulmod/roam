@@ -228,3 +228,52 @@ test('Today on a 320 px phone: fares keep clear of times, help tiles in even row
   await day.close();
   await move.close();
 });
+
+test('Ready to go shows only what is worth doing now; the rest waits in Later and Done', async () => {
+  // 15 days out: passport, flights, stays, bookings are due; pack, airport, offline are not.
+  const page = await at(
+    '2027-06-25T10:00:00',
+    { ...STATE, checklist: ['rd-flights'] },
+    {
+      width: 360,
+      height: 740,
+    },
+  );
+  await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  const out = await page.$$eval('#rd-rows > .rd-row h4', (h) => h.map((x) => x.textContent));
+  assert.ok(out.includes('Passport') && out.includes('Places to sleep'));
+  assert.ok(!out.includes('Pack') && !out.includes('Airport steps') && !out.includes('Flights'));
+  const later = page.locator('details.rd-fold[data-keep="rd-later"]');
+  assert.match(await later.locator(':scope > summary').textContent(), /Later · \d+/);
+  assert.equal(
+    await later.locator(':scope > summary .rd-more-ic .icon').count(),
+    await later.locator('.rd-row').count(),
+  );
+  assert.ok(await later.locator('[data-keep="rd-pack"]').count());
+  assert.equal(await later.evaluate((d) => d.open), false);
+  assert.ok(
+    await page.locator('.rd-fold[data-keep="rd-done"] [data-checklist="rd-flights"]').count(),
+  );
+  // No "Now" pill on rows that are simply due: being out of the fold says it.
+  assert.equal(await page.locator('#rd-rows > .rd-row:not(.warn) .rd-soon').count(), 0);
+  // A row opened from elsewhere opens its fold, so it never opens out of sight.
+  await page.evaluate(() => (document.querySelector('[data-keep="rd-pack"]').open = true));
+  await page.waitForFunction(() => document.querySelector('[data-keep="rd-later"]').open);
+  // The card stays short on a phone.
+  await page.evaluate(() => (document.querySelector('[data-keep="rd-later"]').open = false));
+  const h = await page.evaluate(() => document.querySelector('.rd-ready').offsetHeight);
+  assert.ok(h < 800, `Ready to go is ${h}px tall`);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('Ready to go three days out: almost everything is due, so nothing is folded away', async () => {
+  const page = await at('2027-07-07T10:00:00');
+  await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  // Only rows not due yet go in Later; a fold of one or two is not worth it.
+  const later = await page.locator('.rd-fold[data-keep="rd-later"] .rd-row').count();
+  assert.ok(later === 0 || later >= 3);
+  assert.ok(await page.locator('#rd-rows > .rd-row [data-checklist="rd-pack"]').count());
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

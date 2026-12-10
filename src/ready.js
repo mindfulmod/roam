@@ -200,9 +200,8 @@ function rdItems() {
   }));
 }
 
-function rdRow(r, left) {
-  const soon = !r.done && left != null && left <= r.due;
-  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${soon || r.warn ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
+function rdRow(r) {
+  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${r.warn && !r.done ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
   const cls = `rd-row${r.done ? ' done' : ''}${r.warn ? ' warn' : ''}`;
   return r.more
     ? `<details class="${cls}" data-keep="rd-${r.id}"><summary>${top}${icon('down')}</summary><div class="qg-more">${r.more}</div></details>`
@@ -229,7 +228,37 @@ function rdReadyHtml(dates) {
               : left < 120
                 ? `${Math.round(left / 7)} weeks to go`
                 : `${Math.round(left / 30.4)} months to go`;
-  return `<details class="rd-card rd-ready" data-keep="ready"><summary>${ring}<span class="rd-title"><h2>${done === rows.length ? 'All set' : 'Ready to go'}</h2><small>${icon('calendar')}${esc(when)}</small></span>${offSlot()}${icon('down')}</summary><div class="rd-rows" id="rd-rows">${order.map((r) => rdRow(r, left)).join('')}</div></details>`;
+  return `<details class="rd-card rd-ready" data-keep="ready"><summary>${ring}<span class="rd-title"><h2>${done === rows.length ? 'All set' : 'Ready to go'}</h2><small>${icon('calendar')}${esc(when)}</small></span>${offSlot()}${icon('down')}</summary><div class="rd-rows" id="rd-rows">${rdGroupsHtml(order, left)}</div></details>`;
+}
+
+// Eighteen rows at once is a wall. Only what's worth doing now stays out (at least 3, so
+// months ahead still shows the next steps); the rest wait in a "Later" fold that shows their
+// icons, and ticked rows go into "Done". A row moves up by itself when its time comes.
+function rdSplit(order, left) {
+  const now = [],
+    later = [],
+    done = [];
+  for (const r of order) {
+    if (r.done) done.push(r);
+    else if (r.warn || (left != null && left <= r.due)) now.push(r);
+    else later.push(r);
+  }
+  while (now.length < 3 && later.length) now.push(later.shift());
+  // A fold of one or two rows saves nothing.
+  if (later.length < 3) return { now: [...now, ...later], later: [], done };
+  return { now, later, done };
+}
+function rdGroupsHtml(order, left) {
+  const { now, later, done } = rdSplit(order, left),
+    fold = (key, label, rows, ics) =>
+      rows.length
+        ? `<details class="rd-more rd-fold" data-keep="${key}"><summary><span class="rd-more-t">${label}</span><span class="rd-more-ic" aria-hidden="true">${ics ? rows.map((r) => icon(r.ico)).join('') : ''}</span>${icon('down')}</summary><div class="rd-more-body">${rows.map(rdRow).join('')}</div></details>`
+        : '';
+  return (
+    now.map(rdRow).join('') +
+    fold('rd-later', `Later · ${later.length}`, later, true) +
+    fold('rd-done', `Done · ${done.length}`, done, false)
+  );
 }
 
 // "110 police · 119 ambulance, fire" -> call buttons.
@@ -423,3 +452,14 @@ function rdOpenDay(n) {
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   });
 }
+
+// A row opened inside a closed fold (kept open from last time, or opened from elsewhere)
+// opens its fold too, so it never opens out of sight.
+document.addEventListener(
+  'toggle',
+  (e) => {
+    const d = e.target;
+    if (d.open && d.matches?.('.rd-fold .rd-row')) d.closest('.rd-fold').open = true;
+  },
+  true,
+);

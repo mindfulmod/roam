@@ -105,3 +105,10 @@ export async function go(page, hash) {
   }, hash);
   await page.waitForTimeout(350);
 }
+
+// Ready to go keeps rows that aren't due yet in a "Later" fold and ticked ones in "Done":
+// open the card and both folds so any row can be tapped.
+export const openReady = (page) =>
+  page.evaluate(() => {
+    for (const d of document.querySelectorAll('.rd-ready, .rd-fold')) d.open = true;
+  });

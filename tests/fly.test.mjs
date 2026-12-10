@@ -4,7 +4,7 @@
 // trip at home. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -41,9 +41,11 @@ test('Ready to go: Airport steps row opens the leaving road with clock times', a
     "localStorage.setItem('tr-flyout:2027-07-10:tokyo', '13:45')",
   );
   await page.click('.rd-ready summary');
+  await openReady(page);
   const row = page.locator('[data-keep="rd-airport"]');
   assert.match(await row.textContent(), /Airport steps/);
-  assert.match(await row.textContent(), /Now/);
+  // Due two days out, so it sits with the rows to do now, not in the Later fold.
+  assert.equal(await page.locator('.rd-fold [data-keep="rd-airport"]').count(), 0);
   await row.locator('summary').click();
   await row.locator('[data-action="fl-open"]').click();
   await page.waitForSelector('.fl-sheet');

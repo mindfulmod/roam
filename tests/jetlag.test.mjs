@@ -3,7 +3,7 @@
 // days, a short first day in the plan, and Today's light line. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -34,6 +34,7 @@ async function at(clock, state = JAPAN) {
 test('body clock: Toronto to Tokyo in Ready to go', async () => {
   const page = await at('2027-06-25T10:00:00');
   await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  await openReady(page);
   const row = page.locator('[data-keep="rd-body"]');
   // July: Toronto is UTC-4, Tokyo UTC+9. The body goes 11 h later, about 1.5 h a day.
   assert.match(await row.locator('.rd-short').textContent(), /^Tokyo \+13 h · about 8 days/);
@@ -51,7 +52,7 @@ test('body clock: Toronto to Tokyo in Ready to go', async () => {
   assert.match(await row.locator('.jl-land-tip').textContent(), /3 pm.*Nap 20 min/);
   await page.reload();
   await page.waitForSelector('.rd-ready');
-  await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  await openReady(page);
   await page.locator('[data-keep="rd-body"] summary').click();
   assert.equal(await page.inputValue('#jl-land'), '09:30');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
@@ -87,6 +88,7 @@ test('body clock: east to Paris, and nothing for a short hop', async () => {
     budget: { origin: 'toronto' },
   });
   await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  await openReady(page);
   const row = page.locator('[data-keep="rd-body"]');
   assert.match(await row.locator('.rd-short').textContent(), /^Paris \+6 h · about 6 days/);
   await row.locator('summary').click();

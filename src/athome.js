@@ -231,7 +231,7 @@ function hmTodayHtml(c, i, date) {
         .replace(/\s/g, ' '),
       best = hmBest(t.diff),
       good = hmAwake(h) && hmAwake(hmWrap(h + t.diff));
-    clock = `<span class="hm-clock">${icon('home')}<span><small>${esc(hmHomeName(t.home))}</small><b>${esc(at)}</b></span></span>${good ? `<span class="hm-good">${icon('phone')}Good time to call</span>` : best ? `<span class="hm-later">${icon('phone')}Call ${esc(hmSpan(best))}</span>` : ''}`;
+    clock = `<span class="hm-clock">${icon('home')}<span><small>${esc(hmHomeName(t.home))}</small><b>${esc(at)}</b></span></span>${good ? `<span class="hm-good">${icon('phone')}Good time to call</span>` : best ? `<span class="hm-later">${icon('phone')}Call ${esc(hmSpan(best))} here</span>` : ''}`;
   }
   const faces = HM_FACES.map(
     ([k, label]) =>

@@ -3,7 +3,7 @@
 // for a calm trip. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -55,6 +55,7 @@ test('wx: a late-August Japan trip gets a row, the sheet and a Today chip', asyn
   const page = await open(JPAUG, '2027-07-25T10:00:00');
   await page.waitForSelector('.rd-ready');
   await page.click('.rd-ready > summary');
+  await openReady(page);
   const row = page.locator('[data-keep="rd-weather"]');
   assert.match(await row.locator('.rd-short').textContent(), /^Hot · typhoon season$/);
   await row.locator('summary').click();
