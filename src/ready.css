@@ -707,12 +707,59 @@ div.rd-row {
   font-size: 20px;
   line-height: 1.3;
 }
+.say-driver .say-here-ask b {
+  font-size: 24px;
+  line-height: 1.25;
+}
 .rd-stay .say-here-ask {
   justify-items: start;
   margin: 4px 0 8px;
 }
+/* The card fills the whole phone screen, so it reads at arm's length through a taxi window;
+   the name takes every bit of room the ask and buttons leave (sayHereFit in src/say.js). */
+.modal:has(.say-driver) {
+  display: flex;
+  flex-direction: column;
+  height: 92dvh;
+}
+@media (max-width: 760px) {
+  .modal-backdrop:has(.say-driver) {
+    padding: 0;
+  }
+  .modal:has(.say-driver) {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
 .say-driver {
-  padding: 36px 12px 12px;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  padding: 60px 16px max(16px, env(safe-area-inset-bottom));
+}
+.say-fitbox {
+  flex: 1 1 0;
+  min-height: 96px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.say-driver .say-huge {
+  max-width: 100%;
+  line-height: 1.12;
+}
+.say-driver .say-en {
+  display: block;
+  max-width: 40ch;
+}
+.say-driver .say-en .icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
 }
 .say-here-ask .say-sound {
   hyphens: none;

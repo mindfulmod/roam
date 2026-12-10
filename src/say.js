@@ -151,11 +151,81 @@ function sayHere(pid) {
   const p = P[pid],
     c = p && C[p.cityId];
   if (!p?.local) return;
+  // Voices arrive late on some phones (Chrome on Android): draw again once they are known.
+  try {
+    if (!speechSynthesis.getVoices().length)
+      speechSynthesis.addEventListener(
+        'voiceschanged',
+        () => $(`.say-driver[data-id="${pid}"]`) && sayHere(pid),
+        { once: true },
+      );
+  } catch {}
   const w = sayHereWords(c),
-    voice = w && sayVoice(w.l.voice);
-  showModal(
-    `<div class="say-sheet say-big say-driver">${sayHereLine(c)}<b class="say-huge" lang="${esc(p.local.lang || '')}" dir="auto">${esc(p.local.name)}</b><span class="say-en">${icon('pin')}${esc(p.name)}${p.area ? ` · ${esc(p.area)}` : ''}</span><div class="actions">${voice ? `<button class="btn light" data-action="say-play" data-id="${c.id}" data-key="${esc(w.l.code)}:here">${icon('chat')} Play</button>` : ''}${external(mapsPin(p), `${icon('map')} Map`, 'btn light')}<button class="btn light" data-action="place" data-id="${p.id}">${icon('left')} Back</button></div></div>`,
-    'Show a driver',
-  );
-  sayFit();
+    voice = sayVoice(p.local.lang || '') || (w && sayVoice(w.l.voice)),
+    html = `<div class="say-sheet say-big say-driver" data-id="${p.id}">${sayHereLine(c)}<div class="say-fitbox"><b class="say-huge" lang="${esc(p.local.lang || '')}" dir="auto">${esc(p.local.name)}</b></div><span class="say-en">${icon('pin')} ${esc(p.name)}${p.area ? ` · ${esc(p.area)}` : ''}</span><div class="actions">${voice ? `<button class="btn light" data-action="say-here-play" data-id="${p.id}">${icon('chat')} Play</button>` : ''}${external(mapsPin(p), `${icon('map')} Map`, 'btn light')}<button class="btn light" data-action="place" data-id="${p.id}">${icon('left')} Back</button></div></div>`;
+  if ($('.say-driver')) $('.say-driver').outerHTML = html;
+  else showModal(html, 'Show a driver');
+  sayHereFit();
+  if (!sayHereFit.on) {
+    sayHereFit.on = true;
+    addEventListener('resize', () => $('.say-driver') && sayHereFit());
+  }
+}
+
+// The name as big as the screen holds, held at arm's length: grow or shrink it until it fills
+// the space between the ask and the buttons, words kept whole (turning the phone sideways
+// redraws it). Only when even 28px can't hold a word does it break inside one.
+function sayHereFit() {
+  const box = $('.say-driver .say-fitbox'),
+    el = box?.firstElementChild;
+  if (!el || !box.clientWidth) return;
+  el.style.cssText = 'overflow-wrap: normal';
+  const fits = (fs) => {
+    el.style.fontSize = `${fs}px`;
+    return el.scrollWidth <= box.clientWidth + 1 && el.offsetHeight <= box.clientHeight + 1;
+  };
+  const best = (lo, hi) => {
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (fits(mid)) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  };
+  // A short name ("浅草寺") stays on one line when one line can still be big.
+  el.style.whiteSpace = 'nowrap';
+  const one = fits(56) ? best(56, 181) : 0;
+  el.style.whiteSpace = '';
+  if (one) {
+    el.style.whiteSpace = 'nowrap';
+    fits(one);
+    return;
+  }
+  let lo = 28;
+  if (!fits(lo)) {
+    el.style.cssText = `font-size: ${lo}px; overflow-wrap: anywhere; hyphens: auto`;
+    return;
+  }
+  fits(best(lo, Math.min(180, Math.floor(box.clientWidth / 2))));
+}
+
+// Play says the place's name in its own tongue, then "Please take me here" in the city's.
+function sayHerePlay(pid) {
+  const p = P[pid],
+    w = sayHereWords(p && C[p.cityId]);
+  if (!p?.local) return;
+  try {
+    speechSynthesis.cancel();
+    const say = (text, lang) => {
+      const v = sayVoice(lang);
+      if (!v) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.voice = v;
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
+    };
+    say(p.local.name, p.local.lang || '');
+    if (w) say(w.local.replace(/\/.*$/, ''), w.l.voice);
+  } catch {}
 }
