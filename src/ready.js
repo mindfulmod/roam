@@ -389,6 +389,7 @@ function rdMoment(here, d, i, date, arriving) {
   put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
+  put(false, 'drop', 'Toilets', looTodayHtml(here));
   return { now: now.join(''), more };
 }
 

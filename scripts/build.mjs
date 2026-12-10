@@ -37,6 +37,7 @@ const guide = await readJson('data/guide.json'),
   manners = await readJson('data/manners.json'),
   legs = await readJson('data/legs.json'),
   solo = await readJson('data/solo.json'),
+  loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
@@ -99,6 +100,9 @@ for (const c of cities) {
   // notes over it, and the city's places that are easy alone.
   const so = solo.countries[c.country];
   if (so) c.solo = { ...so, ...(solo.cities[c.id] || {}), places: solo.places[c.id] || [] };
+  // Toilets and water (data/loo.json, src/loo.js): the country's toilets, the city's notes over it.
+  const lo = loo.countries[c.country];
+  if (lo) c.loo = { ...lo, ...(loo.cities[c.id] || {}) };
   // With kids (data/kids.json, src/kids.js): the country's lines and the city's sights for kids.
   const kd = kids.countries[c.country];
   if (kd) c.kids = { ...kd, places: kids.places[c.id] || [] };
@@ -272,6 +276,7 @@ const CITY_DETAIL = [
   'manners',
   'legs',
   'solo',
+  'loo',
   'kids',
   'entry',
   'leave',
@@ -533,6 +538,7 @@ const CSS_FILES = [
   ['src/manners.css', true],
   ['src/legs.css', true],
   ['src/solo.css', true],
+  ['src/loo.css', true],
   ['src/kids.css', true],
   ['src/entry.css', true],
   ['src/connect.css', true],

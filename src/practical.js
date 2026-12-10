@@ -209,6 +209,14 @@ function prTiles(c) {
     c.solo ? SO_EAT[c.solo.eat][1] : '',
     icon('solo'),
   );
+  add(
+    'loo',
+    'days',
+    'Toilets and water',
+    looHtml(c),
+    c.loo ? [LO_PAY[c.loo.pay], c.loo.bin && 'paper in the bin'].filter(Boolean).join(', ') : '',
+    icon('drop'),
+  );
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(

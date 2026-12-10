@@ -970,6 +970,8 @@ const scenes = {
   // country, a small town without places, the big Just me words).
   sotokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-solo' }),
   soparis: plain('#/city/paris?tab=arrival', { click: '#qg-solo' }),
+  lotokyo: plain('#/city/tokyo?tab=arrival', { click: '#qg-loo' }),
+  lobangkok: plain('#/city/bangkok?tab=arrival', { click: '#qg-loo' }),
   sowindhoek: plain('#/city/windhoek?tab=arrival', { click: '#qg-solo' }),
   sojiufen: plain('#/city/jiufen?tab=arrival', { click: '#qg-solo' }),
   kdtokyo: plain('#/city/tokyo?tab=arrival&card=kids'),
