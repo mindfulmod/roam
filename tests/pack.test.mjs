@@ -3,7 +3,7 @@
 // kept, and Today shows the usual weather. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -33,6 +33,7 @@ test('pack: a list for this trip, from its weather and places', async () => {
   const page = await open(STATE, '2026-12-20T10:00:00');
   await page.waitForSelector('.rd-ready');
   await page.click('.rd-ready > summary');
+  await openReady(page);
   const row = page.locator('[data-keep="rd-pack"]');
   assert.match(await row.locator('.rd-short').textContent(), /°.*0 of \d+ packed/);
   await row.locator('summary').click();

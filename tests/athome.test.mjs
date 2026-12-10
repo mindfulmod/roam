@@ -3,7 +3,7 @@
 // and the faces, the low one opening "Go easy today". Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -38,6 +38,7 @@ async function at(clock, state = JAPAN, tz) {
 test('home: Ready to go shows when to call and keeps the rhythm', async () => {
   const page = await at('2027-06-25T10:00:00');
   await page.evaluate(() => (document.querySelector('.rd-ready').open = true));
+  await openReady(page);
   const row = page.locator('[data-keep="rd-home"]');
   // July: Tokyo is 13 h ahead of Toronto. 8-11 am in Tokyo is 7-10 pm the evening before.
   assert.equal(await row.locator('.rd-short').textContent(), 'Calls 8–11 am · Agree a check-in');
@@ -94,7 +95,7 @@ test('home: Today has the clock at home, I am OK and the faces', async () => {
   page = await at('2027-07-15T14:00:00+09:00', JAPAN, 'Asia/Tokyo');
   assert.equal(await page.$('.rd-today .rd-now .hm-today'), null);
   assert.ok(await page.$('.rd-today .rd-more .hm-today'));
-  assert.match(await page.locator('.rd-more .hm-later').textContent(), /Call 8–11 am/);
+  assert.match(await page.locator('.rd-more .hm-later').textContent(), /Call 8–11 am here/, 'the local clock, not home');
   assert.deepEqual(page.errors, []);
   await page.close();
 });

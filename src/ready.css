@@ -652,3 +652,17 @@ div.rd-row {
     vertical-align: 1px;
   }
 }
+/* Ready to go's "Later" and "Done" folds: rows sit flush, the fold line takes the row's dash. */
+.rd-fold {
+  margin-top: 0;
+}
+.rd-fold > summary {
+  padding-left: 54px;
+}
+.rd-fold .rd-more-body {
+  gap: 0;
+  padding-bottom: 0;
+}
+.rd-fold .rd-more-t {
+  white-space: nowrap;
+}

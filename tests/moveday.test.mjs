@@ -4,7 +4,7 @@
 // the "Train seats" row in Ready to go. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -96,6 +96,7 @@ test('Ready to go: train seats with the day each opens and the July fare rise', 
   // Months ahead: Smart EX (a year ahead) is open, stations not yet.
   const page = await at('2026-12-09T09:00:00');
   await page.locator('.rd-ready > summary').click();
+  await openReady(page);
   const row = page.locator('details[data-keep="rd-seats"]');
   await row.waitFor();
   assert.match(await row.locator(':scope > summary').textContent(), /Train seats/);
@@ -160,6 +161,7 @@ test('Ready to go: KTX opens two months ahead at 7 am; Swiss trains just get on'
     budget: { origin: 'toronto', currency: 'CAD' },
   });
   await page.locator('.rd-ready > summary').click();
+  await openReady(page);
   const row = page.locator('details[data-keep="rd-seats"]');
   await row.locator(':scope > summary').click();
   const text = await row.textContent();
