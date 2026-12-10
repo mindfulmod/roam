@@ -2760,6 +2760,112 @@
       "taxi": [8, 15],
       "tip": "Walk or hire a bike; punting the Backs is the best ride in town.",
       "url": "https://en.wikivoyage.org/wiki/Cambridge#Get_around"
+    },
+    "bologna": {
+      "pay": [
+        ["tap", "Bank card tap on buses, €9 day cap"],
+        ["cash", "Tickets at tobacconists"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "ride": [2.3, 2.3],
+      "taxi": [10, 18],
+      "tip": "The old centre is a walk under miles of porticoes; buses climb to San Luca and the hills.",
+      "url": "https://en.wikivoyage.org/wiki/Bologna#Get_around"
+    },
+    "verona": {
+      "pay": [["cash", "Bus tickets at tobacconists and kiosks"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 18],
+      "tip": "The old town is compact: most sights are a walk from Piazza Bra.",
+      "url": "https://en.wikivoyage.org/wiki/Verona#Get_around"
+    },
+    "turin": {
+      "pay": [
+        ["tap", "Bank card tap on metro and trams"],
+        ["cash", "Tickets at tobacconists"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 20],
+      "tip": "Metro line 1 links Porta Nuova and Porta Susa; trams cover the rest. Arcades keep walks dry.",
+      "url": "https://en.wikivoyage.org/wiki/Turin#Get_around"
+    },
+    "palermo": {
+      "pay": [["cash", "Bus tickets at tobacconists"]],
+      "apps": [["Google Maps", "map"]],
+      "taxi": [10, 20],
+      "tip": "The old centre is best on foot; streets are narrow and busy with scooters.",
+      "url": "https://en.wikivoyage.org/wiki/Palermo#Get_around"
+    },
+    "split": {
+      "pay": [
+        ["app", "Promet Split app tickets"],
+        ["cash", "Pay the driver: costs a bit more"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "taxi": [10, 20],
+      "tip": "The old town inside the palace walls is all on foot; ferries leave from the port beside it.",
+      "url": "https://en.wikivoyage.org/wiki/Split#Get_around"
+    },
+    "thessaloniki": {
+      "pay": [
+        ["app", "ThessTicket app"],
+        ["cash", "Paper tickets at kiosks and machines"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [0.6, 0.6],
+      "taxi": [6, 12],
+      "tip": "The new metro runs under the centre; the waterfront is a long, flat walk.",
+      "url": "https://en.wikivoyage.org/wiki/Thessaloniki#Get_around"
+    },
+    "dresden": {
+      "pay": [
+        ["app", "DVB or VVO app tickets"],
+        ["cash", "Ticket machines at stops and on trams"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.6, 3.6],
+      "pass": ["Day ticket", 9.5],
+      "taxi": [12, 20],
+      "tip": "Stamp paper tickets on board. The old town and Neustadt are a walk apart across the river.",
+      "url": "https://en.wikivoyage.org/wiki/Dresden#Get_around"
+    },
+    "nuremberg": {
+      "pay": [
+        ["app", "VGN app tickets"],
+        ["cash", "Machines at stations"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"]
+      ],
+      "ride": [3.9, 3.9],
+      "taxi": [10, 18],
+      "tip": "The walled old town is a walk; U-Bahn for the station, trams to the rally grounds.",
+      "url": "https://en.wikivoyage.org/wiki/Nuremberg#Get_around"
+    },
+    "kaohsiung": {
+      "pay": [
+        ["ic", "iPASS or EasyCard"],
+        ["cash", "Single tokens at MRT machines"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [20, 60],
+      "taxi": [150, 300],
+      "tip": "Light rail circles the harbour; YouBike stands are everywhere.",
+      "url": "https://en.wikivoyage.org/wiki/Kaohsiung#Get_around"
     }
   }
 }
