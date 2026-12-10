@@ -62,7 +62,8 @@ function pkWeather(c, months) {
   };
 }
 
-// Sun, cloud, rain or snow for a tile.
+// Sun, cloud, rain or snow for a tile. Rain days are weather-service days with 1 mm or more
+// (about 8 a month in London, 12 in Tokyo's rainy season, 19 in Bangkok's September).
 function pkSky(w) {
   if (w.lo <= 0 && w.wet >= 5) return ['snow', 'Snow likely'];
   if (w.wet >= 12) return ['umbrella', 'Rain often'];
@@ -85,8 +86,8 @@ const PK_RULES = [
   ['woolly', 'shirt', 'Hat, gloves and scarf', (w) => w.lo <= 2],
   ['thermals', 'shirt', 'A thermal layer', (w) => w.coolHi <= 2],
   ['umbrella', 'umbrella', 'Folding umbrella', (w) => w.wet >= 7],
-  ['rainjacket', 'umbrella', 'Rain jacket', (w) => w.wet >= 13 || (w.wet >= 8 && w.coolHi <= 15)],
-  ['dryshoes', 'walk', 'Shoes that dry fast', (w) => w.wet >= 15],
+  ['rainjacket', 'umbrella', 'Rain jacket', (w) => w.wet >= 12 || (w.wet >= 8 && w.coolHi <= 15)],
+  ['dryshoes', 'walk', 'Shoes that dry fast', (w) => w.wet >= 14],
   ['grip', 'walk', 'Shoes with grip for ice', (w) => w.lo <= -3],
 ];
 // City notes already covered by a weather row above, so the list never says it twice.

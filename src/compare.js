@@ -78,11 +78,12 @@ function cpBest(vals, better) {
 const cpMeter = (n, of, label) =>
   n ? qgMeter(n, of, label) : '<span class="cp-none" aria-label="Not known">–</span>';
 
-// Weather in a month: an icon, the usual high and low, and rainy days as drops.
+// Weather in a month: an icon, the usual high and low, and rainy days as drops (one per 4 days
+// with 1 mm or more past 2: London's 8 shows 2, Tokyo's July 11 shows 3, Bangkok's September 4).
 function cpWx(w) {
   if (!w) return '<span class="cp-none" aria-label="Not known">–</span>';
   const [ico, word] = pkSky(w);
-  return `<span class="cp-wx" role="img" aria-label="${esc(word)}, about ${w.hi}° by day, ${w.lo}° at night, ${w.wet} wet days">${icon(ico)}<b>${w.hi}°</b><small>${w.lo}°</small></span><span class="cp-drops" aria-hidden="true">${Array.from({ length: 4 }, (_, i) => `<i class="${w.wet > i * 5 + 2 ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<span class="cp-wx" role="img" aria-label="${esc(word)}, about ${w.hi}° by day, ${w.lo}° at night, ${w.wet} rain days">${icon(ico)}<b>${w.hi}°</b><small>${w.lo}°</small></span><span class="cp-drops" aria-hidden="true">${Array.from({ length: 4 }, (_, i) => `<i class="${w.wet > i * 4 + 2 ? 'on' : ''}"></i>`).join('')}</span>`;
 }
 
 function cpMonths(c, m) {

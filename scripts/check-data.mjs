@@ -715,7 +715,10 @@ for (const id of meta.cityOrder) {
     if (!(id in rs))
       err(`climate ${id}: rain days not checked against a station (run climate.yml)`);
   for (const [id, v] of Object.entries(rs))
-    if (v !== null && !(Array.isArray(v) && /^[A-Z0-9]{11}$/.test(v[0]) && v[1] >= 0 && v[1] <= 40))
+    if (
+      v !== null &&
+      !(Array.isArray(v) && /^[A-Z0-9-]{11}$/.test(v[0]) && v[1] >= 0 && v[1] <= 40)
+    )
       err(`climate ${id}: rain station should be [GHCN id, km]`);
 }
 // Storm and rainy seasons (data/wx.json, src/wx.js): months 1-12, known storm kinds, real
