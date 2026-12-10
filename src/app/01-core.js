@@ -357,8 +357,11 @@ function money(n, c) {
   return `${c} ${num(n)}`;
 }
 function priceLabel(p) {
+  // Most notes are the editors' stock line ("Planning estimate ... what is included"); only a note
+  // of its own says the place comes with a park or site ticket.
   if (p.price[1] === 0)
-    return /pass|admission|included|ticket/i.test(p.priceNote || '')
+    return !/^(Planning|Per-person)/.test(p.priceNote || '') &&
+      /pass|admission|included|ticket/i.test(p.priceNote || '')
       ? 'Covered by entry / pass'
       : 'Free to explore';
   return range(p.price, p.currency);

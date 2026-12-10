@@ -158,11 +158,9 @@ function leg(a, b) {
     return { mode: known.mode, minutes: known.minutes, note: known.note, known: true, distance: d };
   return {
     mode:
-      d > 850 || a.region !== b.region
-        ? 'Check flights / connections'
-        : 'Check rail, road or ferry',
+      d > 850 || a.region !== b.region ? 'Check flights / connections' : 'Check trains and buses',
     minutes: null,
-    note: 'No verified direct transport link is stored for this pair. Geographic proximity alone does not establish a usable route.',
+    note: 'We have no ride stored between these two yet.',
     known: false,
     distance: d,
   };
@@ -426,7 +424,7 @@ function dayDirections(points, stay = null) {
   if (!points.length) return '';
   if (points.length === 1) {
     const p = points[0];
-    return `<div class="actions">${external(mapsPin(p), icon('pin') + ' Locate in Google Maps', 'btn ghost small')}${p.sourceUrls?.[0] ? external(p.sourceUrls[0], icon('external') + ' Check official access / source', 'btn ghost small') : ''}</div><small class="muted">Check the actual entrance, trailhead, rail/shuttle or tour meeting point. A site pin is not a driving destination.</small>`;
+    return `<div class="actions">${external(mapsPin(p), icon('pin') + ' Open in Maps', 'btn ghost small')}${p.sourceUrls?.[0] ? external(p.sourceUrls[0], icon('external') + ' Official site', 'btn ghost small') : ''}</div><small class="muted">Check where the way in is.</small>`;
   }
   const maxLeg = points.slice(1).reduce((m, p, i) => Math.max(m, hav(points[i], p)), 0),
     mode = maxLeg > 2 ? 'driving' : 'walking',
@@ -497,7 +495,7 @@ function intercityLink(a, b, l) {
         encodeURIComponent('flights ' + a.name + ' to ' + b.name),
       'Check flights / connections ↗',
     );
-  if (/ferry|boat/i.test(l.mode))
+  if (l.known && /ferry|boat/i.test(l.mode))
     return external(
       'https://www.google.com/search?q=' +
         encodeURIComponent(a.name + ' ' + b.name + ' official ferry schedule'),
