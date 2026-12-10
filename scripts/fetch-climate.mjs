@@ -10,7 +10,10 @@
 // https://power.larc.nasa.gov/), ten whole years. We work the averages out ourselves from the
 // daily values, so nothing hangs on how an averaged product defines "maximum":
 //   hi  average daily high, °C        lo  average daily low, °C
-//   wet average days a month with 1 mm of rain or more
+//   wet average days a month with rain; replaced by a real rain gauge's days with 1 mm or more
+//       where one is near (scripts/fetch-rain-days.mjs, run right after this). The grid drizzles
+//       on too many days, so where no gauge is near we count its days over a higher line
+//       (rain.gridMm in climate.json, by latitude band, worked out against the gauges).
 //   mm  average rain a month, mm      rh  average humidity, %
 // POWER's grid is about 50 km wide, so its ground can sit far above or below the city (Cusco,
 // La Paz, a coast beside mountains). Temperatures are moved to the city's own height with the
@@ -34,6 +37,12 @@ const MAX_WARM = 6;
 const HEIGHT = { tenerife: 50, 'bora-bora': 5, sequoia: 1900 };
 const KEEP_GRID = new Set(['lima']);
 const OUT = 'data/climate.json';
+const STEPS_OUT = 'seeds/climate/wet-steps.json';
+// Lines (mm a day) at which the grid's rain days are counted, kept per city in STEPS_OUT so
+// fetch-rain-days.mjs can pick the one that matches real gauges best.
+export const WET_STEPS = [1, 2, 3, 4, 5, 6, 8, 10];
+export const band = (lat) =>
+  Math.abs(lat) < 23.5 ? 'tropics' : Math.abs(lat) < 40 ? 'warm' : 'cool';
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -64,14 +73,22 @@ async function elevations(points) {
   return out;
 }
 
-export function summarise(json, cityElev) {
+export function summarise(json, cityElev, wetMm = 1) {
   const p = json?.properties?.parameter,
     fill = json?.header?.fill_value ?? -999;
   if (!p?.T2M_MAX) throw new Error('no data');
   const gridElev = json.geometry?.coordinates?.[2];
   const drop = Number.isFinite(gridElev) && Number.isFinite(cityElev) ? gridElev - cityElev : 0;
   const shift = drop > 0 ? Math.min(MAX_WARM, (drop / 1000) * LAPSE_DOWN) : (drop / 1000) * LAPSE;
-  const m = Array.from({ length: 12 }, () => ({ hi: [], lo: [], mm: [], rh: [], days: 0, wet: 0 }));
+  const m = Array.from({ length: 12 }, () => ({
+    hi: [],
+    lo: [],
+    mm: [],
+    rh: [],
+    days: 0,
+    wet: 0,
+    steps: WET_STEPS.map(() => 0),
+  }));
   const years = new Set();
   for (const [day, hi] of Object.entries(p.T2M_MAX)) {
     const k = m[Number(day.slice(4, 6)) - 1],
@@ -85,7 +102,8 @@ export function summarise(json, cityElev) {
     k.mm.push(mm);
     if (rh != null && rh !== fill) k.rh.push(rh);
     k.days++;
-    if (mm >= 1) k.wet++;
+    if (mm >= wetMm) k.wet++;
+    WET_STEPS.forEach((t, i) => mm >= t && k.steps[i]++);
   }
   const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -96,9 +114,32 @@ export function summarise(json, cityElev) {
     wet: m.map((k, i) => Math.round((k.wet / k.days) * DAYS[i])),
     mm: m.map((k, i) => Math.round(avg(k.mm) * DAYS[i])),
     rh: m.map((k) => (k.rh.length ? Math.round(avg(k.rh)) : null)),
+    steps: WET_STEPS.map((_, i) => m.map((k, mo) => Math.round((k.steps[i] / k.days) * DAYS[mo]))),
     shift: Math.round(shift * 10) / 10,
     years: years.size,
   };
+}
+
+// One line per city keeps diffs readable. Keeps the rain-gauge notes (fetch-rain-days.mjs).
+export async function writeClimate(data) {
+  const sorted = {};
+  for (const id of Object.keys(data.cities).sort()) sorted[id] = data.cities[id];
+  data.cities = sorted;
+  const body = Object.entries(sorted)
+    .map(([id, v]) => `    ${JSON.stringify(id)}: ${JSON.stringify(v)}`)
+    .join(',\n');
+  const stations = data.rain?.stations || data.rainStations || {};
+  const rain = data.rain
+    ? `  "rain": ${JSON.stringify({ ...data.rain, stations: undefined })},\n  "rainStations": {\n${Object.entries(
+        stations,
+      )
+        .map(([id, v]) => `    ${JSON.stringify(id)}: ${JSON.stringify(v)}`)
+        .join(',\n')}\n  },\n`
+    : '';
+  await writeFile(
+    path.join(root, OUT),
+    `{\n  "source": ${JSON.stringify(data.source)},\n  "url": ${JSON.stringify(data.url)},\n  "period": ${JSON.stringify(data.period)},\n${rain}  "cities": {\n${body}\n  }\n}\n`,
+  );
 }
 
 async function main() {
@@ -120,6 +161,11 @@ async function main() {
     const c = await readJson(`data/cities/${id}.json`);
     cities.push({ id, lat: c.lat, lon: c.lon });
   }
+  let steps = {};
+  try {
+    steps = await readJson(STEPS_OUT);
+  } catch {}
+  const gridMm = data.rain?.gridMm || {};
   console.log(`${cities.length} cities to fetch`);
   let elev = [];
   try {
@@ -137,9 +183,10 @@ async function main() {
     for (let c; (c = queue.shift()); ) {
       const url = `https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M&community=RE&longitude=${c.lon.toFixed(4)}&latitude=${c.lat.toFixed(4)}&start=${START}0101&end=${END}1231&format=JSON`;
       try {
-        const s = summarise(await getJson(url), c.elev);
-        const { shift, years, ...keep } = s;
+        const s = summarise(await getJson(url), c.elev, gridMm[band(c.lat)] || 1);
+        const { shift, years, steps: st, ...keep } = s;
         data.cities[c.id] = keep;
+        steps[c.id] = st;
         if (Math.abs(shift) >= 3) console.log(`${c.id}: moved ${shift} °C to the city's height`);
       } catch (e) {
         failed.push(c.id);
@@ -152,17 +199,19 @@ async function main() {
   data.source = 'NASA POWER daily data (MERRA-2), CC BY 4.0';
   data.url = 'https://power.larc.nasa.gov/';
   data.period = `${START}–${END}`;
-  const sorted = {};
-  for (const id of Object.keys(data.cities).sort()) sorted[id] = data.cities[id];
-  data.cities = sorted;
-  // One line per city keeps diffs readable.
-  const body = Object.entries(sorted)
-    .map(([id, v]) => `    ${JSON.stringify(id)}: ${JSON.stringify(v)}`)
-    .join(',\n');
-  await writeFile(
-    path.join(root, OUT),
-    `{\n  "source": ${JSON.stringify(data.source)},\n  "url": ${JSON.stringify(data.url)},\n  "period": ${JSON.stringify(data.period)},\n  "cities": {\n${body}\n  }\n}\n`,
+  await writeClimate(data);
+  const sortedSteps = Object.fromEntries(
+    Object.keys(steps)
+      .sort()
+      .map((k) => [k, steps[k]]),
   );
+  await writeFile(
+    path.join(root, STEPS_OUT),
+    `{\n${Object.entries(sortedSteps)
+      .map(([id, v]) => `  ${JSON.stringify(id)}: ${JSON.stringify(v)}`)
+      .join(',\n')}\n}\n`,
+  );
+  const sorted = data.cities;
   for (const id of ['tokyo', 'cusco', 'reykjavik', 'singapore'])
     if (sorted[id]) console.log(id, JSON.stringify(sorted[id]));
   console.log(

@@ -78,11 +78,12 @@ function cpBest(vals, better) {
 const cpMeter = (n, of, label) =>
   n ? qgMeter(n, of, label) : '<span class="cp-none" aria-label="Not known">–</span>';
 
-// Weather in a month: an icon, the usual high and low, and rainy days as drops.
+// Weather in a month: an icon, the usual high and low, and rainy days as drops (one per 4 days
+// with 1 mm or more past 2: London's 8 shows 2, Tokyo's July 11 shows 3, Bangkok's September 4).
 function cpWx(w) {
   if (!w) return '<span class="cp-none" aria-label="Not known">–</span>';
   const [ico, word] = pkSky(w);
-  return `<span class="cp-wx" role="img" aria-label="${esc(word)}, about ${w.hi}° by day, ${w.lo}° at night, ${w.wet} wet days">${icon(ico)}<b>${w.hi}°</b><small>${w.lo}°</small></span><span class="cp-drops" aria-hidden="true">${Array.from({ length: 4 }, (_, i) => `<i class="${w.wet > i * 5 + 2 ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<span class="cp-wx" role="img" aria-label="${esc(word)}, about ${w.hi}° by day, ${w.lo}° at night, ${w.wet} rain days">${icon(ico)}<b>${w.hi}°</b><small>${w.lo}°</small></span><span class="cp-drops" aria-hidden="true">${Array.from({ length: 4 }, (_, i) => `<i class="${w.wet > i * 4 + 2 ? 'on' : ''}"></i>`).join('')}</span>`;
 }
 
 function cpMonths(c, m) {
@@ -269,7 +270,7 @@ function renderCompare(arg = '') {
   const now = new Date().getMonth(),
     months = MONTHS.map((_, i) => (now + i) % 12);
   $('#app').innerHTML =
-    `<div class="wrap cp-page"><div class="backline">${cpBackLink()}</div><h1 class="cp-title">Side by side</h1>${heads}${names}<div class="cp-when chips rowchips" aria-label="Month">${months.map((i) => `<button class="chip ${i === m ? 'active' : ''}" data-action="cp-month" data-id="${i + 1}" aria-pressed="${i === m}">${MONTHS[i]}</button>`).join('')}</div><div class="cp-rows" style="--n:${n}">${rows}</div><div class="cp-picks" style="--n:${n}">${cs.map((c) => `<div>${cityAdd(c.id, false, true)}<a class="btn ghost small" href="#/city/${c.id}">Open</a></div>`).join('')}</div><p class="cp-fine">Our own rough guides: usual weather 2015–2024 (NASA POWER), day costs for food, getting around and sights, crowds by season.</p>${footer()}</div>`;
+    `<div class="wrap cp-page"><div class="backline">${cpBackLink()}</div><h1 class="cp-title">Side by side</h1>${heads}${names}<div class="cp-when chips rowchips" aria-label="Month">${months.map((i) => `<button class="chip ${i === m ? 'active' : ''}" data-action="cp-month" data-id="${i + 1}" aria-pressed="${i === m}">${MONTHS[i]}</button>`).join('')}</div><div class="cp-rows" style="--n:${n}">${rows}</div><div class="cp-picks" style="--n:${n}">${cs.map((c) => `<div>${cityAdd(c.id, false, true)}<a class="btn ghost small" href="#/city/${c.id}">Open</a></div>`).join('')}</div><p class="cp-fine">Our own rough guides: usual weather 2015–2024 (NASA POWER, rain days from NOAA stations), day costs for food, getting around and sights, crowds by season.</p>${footer()}</div>`;
   const when = $('.cp-when .active');
   if (when) when.parentElement.scrollLeft = when.offsetLeft - 16;
   cpWatchNames();
