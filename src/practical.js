@@ -11,9 +11,12 @@
 const PR_PHASES = [
   ['before', 'Before you go'],
   ['arrive', 'Arriving'],
-  ['days', 'Day to day'],
+  ['days', 'Out and about'],
+  ['eat', 'Food and people'],
   ['leave', 'Help and going home'],
 ];
+// Phases that lead together: while you are there, both day-to-day groups come first.
+const PR_WITH = { days: ['days', 'eat'] };
 const PR_NOW = {
   before: 'Your trip is coming',
   arrive: 'You arrive soon',
@@ -48,6 +51,70 @@ const prSub = (html) =>
 // A short emergency line: "110 police" from "110 police · 119 ambulance, fire".
 const prFirst = (t) => String(t || '').split(/\s*[·;,]\s*|\s+or\s+/)[0];
 
+// Short facts, one a line (a "· x" left at a line start reads as a stray dot).
+const prLines = (...xs) =>
+  xs
+    .filter(Boolean)
+    .map((x) => `<span class="pr-line">${esc(x)}</span>`)
+    .join('');
+// Text back out of a card's HTML, to be escaped once more by prLines.
+const prText = (h) =>
+  h &&
+  h.replace(
+    /&(amp|lt|gt|quot|#39);/g,
+    (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k],
+  );
+// The next festival from this month (or the trip's month): "Sanja Matsuri, May".
+function prNextEvent(c) {
+  const ev = c.events || [];
+  if (!ev.length) return '';
+  const from = budgetMonth() || new Date().getMonth() + 1,
+    gap = (e) => Math.min(...e.months.map((x) => (x - from + 12) % 12)),
+    e = [...ev].sort((a, b) => gap(a) - gap(b))[0],
+    mo = e.months.find((x) => (x - from + 12) % 12 === gap(e));
+  return prLines(`${e.name}, ${MONTHS[mo - 1]}`, ev.length > 1 && `+${ev.length - 1} more`);
+}
+// Going home at a glance: when to be at the airport, and the tax back threshold.
+function prLeaveFact(c) {
+  if (typeof lvBeThere !== 'function') return '';
+  const t = c.leave?.tax,
+    hub = (c.arrive?.hubs || []).some((h) => h.code);
+  return (
+    prLines(
+      hub && `Airport ${lvBeThere(c) / 60} h before`,
+      t && t.how !== 'none' && lvAbroad(c) && `Tax back: ${lvMin(t).toLowerCase()}`,
+    ) || 'Check-out and customs'
+  );
+}
+// The board's running order: a trip from start to end, and a day from morning to night.
+const PR_ORDER = [
+  'guide',
+  'entry',
+  'wx',
+  'events',
+  'money',
+  'oldcash',
+  'connect',
+  'arrive',
+  'oldin',
+  'stay',
+  'oldbase',
+  'around',
+  'oldaround',
+  'loo',
+  'legs',
+  'safe',
+  'eat',
+  'oldfood',
+  'fair',
+  'manners',
+  'solo',
+  'kids',
+  'help',
+  'leave',
+  'oldbuy',
+];
+
 // Every tile this city has, in board order within each phase.
 function prTiles(c) {
   const g = c.guide || {},
@@ -77,7 +144,10 @@ function prTiles(c) {
     'before',
     'At the border',
     entry,
-    entry.match(/<small>Visa<\/small><b>(.*?)<\/b>/)?.[1] || '',
+    prLines(
+      prText(entry.match(/<small>Visa<\/small><b>(.*?)<\/b>/)?.[1]),
+      prText(entry.match(/<small>Stay up to<\/small><b>(.*?)<\/b>/)?.[1])?.replace(/^/, 'Up to '),
+    ),
     icon('passport'),
   );
   // Weather by month carries the city's "when to go" note, so the two never sit apart.
@@ -94,7 +164,9 @@ function prTiles(c) {
     'before',
     wxCityHtml(c) ? 'Weather' : 'When to go',
     wx,
-    Number.isFinite(hi) ? `${MONTHS[m - 1]}: ${Math.round(hi)}° highs` : 'Month by month',
+    Number.isFinite(hi)
+      ? `${MONTHS[m - 1]}: ${Math.round(hi)}° highs`
+      : esc(bestLabel(c, 0) || 'Month by month'),
     icon('sun'),
   );
   add(
@@ -124,14 +196,7 @@ function prTiles(c) {
     icon('plug'),
   );
   const ev = cityEvents(c);
-  add(
-    'events',
-    'before',
-    'Festivals',
-    ev,
-    `${c.events?.length || 0} through the year`,
-    icon('star'),
-  );
+  add('events', 'before', 'Festivals', ev, prNextEvent(c), icon('star'));
   // Arriving
   const arr = arriveHtml(c);
   add(
@@ -153,7 +218,13 @@ function prTiles(c) {
     'arrive',
     'Where to stay',
     cityStayAreas(c),
-    c.stayAreas ? `${c.stayAreas.areas.length} areas` : '',
+    c.stayAreas
+      ? esc(
+          c.stayAreas.areas.length > 1
+            ? `${c.stayAreas.areas[0].name} +${c.stayAreas.areas.length - 1}`
+            : c.stayAreas.areas[0].name,
+        )
+      : '',
     area ? visualTag(area.photo, '', true, true) : icon('pin'),
   );
   // Day to day
@@ -170,7 +241,7 @@ function prTiles(c) {
     .find((p) => p && p.kind === 'eat' && PHOTO[p.id] && !PHOTO[p.id].context);
   add(
     'eat',
-    'days',
+    'eat',
     'Eating',
     eatHtml(c),
     c.food ? `Street food: ${FD_STREET[c.food.street[0]].toLowerCase()}` : '',
@@ -178,18 +249,24 @@ function prTiles(c) {
   );
   add(
     'fair',
-    'days',
+    'eat',
     'Fair prices',
     fairHtml(c),
-    c.fair ? FR_TAXI[c.fair.taxi]?.[0] || '' : '',
+    c.fair
+      ? prLines(
+          FR_HAGGLE[c.fair.haggle]?.[0],
+          FR_TAXI[c.fair.taxi] && `Taxi: ${FR_TAXI[c.fair.taxi][0].toLowerCase()}`,
+        )
+      : '',
     icon('receipt'),
   );
   add(
     'manners',
-    'days',
+    'eat',
     'Manners',
     mannersHtml(c) || '',
-    c.manners ? `${c.manners.do.length + c.manners.dont.length} do and don’t` : '',
+    // The first "do" says more at a glance than a count of them.
+    c.manners ? esc(c.manners.do[0]?.[1] || `${c.manners.dont.length} don’ts`) : '',
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
@@ -201,27 +278,20 @@ function prTiles(c) {
     c.safe ? SF_NIGHT[c.safe.night][1] : '',
     icon('moon'),
   );
-  add(
-    'solo',
-    'days',
-    'On your own',
-    soloHtml(c),
-    c.solo ? SO_EAT[c.solo.eat][1] : '',
-    icon('solo'),
-  );
+  add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
   add(
     'loo',
     'days',
     'Toilets and water',
     looHtml(c),
-    c.loo ? [LO_PAY[c.loo.pay], c.loo.bin && 'paper in the bin'].filter(Boolean).join(', ') : '',
+    c.loo ? prLines(LO_PAY[c.loo.pay], c.loo.bin ? 'Paper in the bin' : LO_SEAT[c.loo.seat]) : '',
     icon('drop'),
   );
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(
     'kids',
-    'days',
+    'eat',
     'With kids',
     kidsHtml(
       c,
@@ -239,7 +309,7 @@ function prTiles(c) {
     icon('shield'),
   );
   // Leaving
-  add('leave', 'leave', 'Going home', leaveHtml(c), 'Airport and tax back', icon('home'));
+  add('leave', 'leave', 'Going home', leaveHtml(c), prLeaveFact(c), icon('home'));
   // Cities without a quick guide keep their older notes, each as its own tile.
   if (!guide) {
     const old = [
@@ -256,7 +326,7 @@ function prTiles(c) {
             ? ` Carry about ${range(c.cashPerDay, c.currency)} per person a day; it is part of your spending budget, not extra.`
             : ''),
       ],
-      ['oldfood', 'days', 'What to eat', 'food', c.foodTip],
+      ['oldfood', 'eat', 'What to eat', 'food', c.foodTip],
       ['oldbuy', 'leave', 'To bring home', 'bag', c.buyTip],
     ].filter((x) => x && x[4]);
     for (const [key, phase, title, ico, body] of old)
@@ -269,7 +339,8 @@ function prTiles(c) {
         icon(ico),
       );
   }
-  return t;
+  const at = (x) => (PR_ORDER.includes(x.key) ? PR_ORDER.indexOf(x.key) : 99);
+  return t.sort((a, b) => at(a) - at(b));
 }
 
 function prTileHtml(x, open) {
@@ -282,14 +353,18 @@ function practicalHtml(c) {
   const tiles = prTiles(c),
     now = prNow(c),
     want = new URLSearchParams(location.hash.split('?')[1] || '').get('card') || '',
+    lead = PR_WITH[now] || [now],
     order = now
-      ? [PR_PHASES.find((p) => p[0] === now), ...PR_PHASES.filter((p) => p[0] !== now)]
+      ? [
+          ...PR_PHASES.filter((p) => lead.includes(p[0])),
+          ...PR_PHASES.filter((p) => !lead.includes(p[0])),
+        ]
       : PR_PHASES;
   const phases = order
     .map(([ph, name]) => {
       const xs = tiles.filter((x) => x.phase === ph);
       if (!xs.length) return '';
-      return `<section class="pr-phase${ph === now ? ' now' : ''}" aria-labelledby="pr-h-${ph}"><h3 class="pr-ph" id="pr-h-${ph}">${esc(name)}${ph === now ? `<span class="pr-nowtag">${icon('calendar')}${esc(PR_NOW[ph])}</span>` : ''}</h3><div class="pr-grid">${xs.map((x) => prTileHtml(x, want === 'all' || want === x.key)).join('')}</div></section>`;
+      return `<section class="pr-phase${lead.includes(ph) ? ' now' : ''}" aria-labelledby="pr-h-${ph}"><h3 class="pr-ph" id="pr-h-${ph}">${esc(name)}${ph === now ? `<span class="pr-nowtag">${icon('calendar')}${esc(PR_NOW[ph])}</span>` : ''}</h3><div class="pr-grid">${xs.map((x) => prTileHtml(x, want === 'all' || want === x.key)).join('')}</div></section>`;
     })
     .join('');
   return `<div class="pr-board" data-city="${c.id}">${phases}<div class="pr-foot"><button type="button" class="btn small light" data-action="pr-all">${icon('list')} <span>Open all</span></button></div></div>`;

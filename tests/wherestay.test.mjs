@@ -20,7 +20,7 @@ test('Practical tab opens with the areas to stay in, a map and one ticket per ar
   await page.waitForSelector('.staycard');
   // Its tile sits in Arriving, beside Getting in, with an area's picture and the count.
   assert.ok(await page.$('#pr-h-arrive + .pr-grid #pr-stay #city-stay'));
-  assert.match(await page.textContent('#pr-stay .pr-fact'), /^4 areas$/);
+  assert.match(await page.textContent('#pr-stay .pr-fact'), /^Downtown \+3$/);
   const names = await page.$$eval('.ws-area h4', (h) => h.map((x) => x.textContent));
   assert.equal(names.length, 4);
   assert.match(names.join('|'), /Gion & Higashiyama/);

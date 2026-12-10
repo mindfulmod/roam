@@ -24,7 +24,7 @@ test('city page: On your own for Tokyo', async () => {
   assert.match(await page.textContent('.so-eat'), /Easy to eat alone/);
   assert.match(await page.textContent('.so-eat'), /Ramen counters/);
   assert.equal((await page.$$('.so-eat .so-plates i.on')).length, 3);
-  assert.match(await page.textContent('.so-one b'), /ひとりです/);
+  assert.match(await page.textContent('.solocard .so-one b'), /ひとりです/);
   const pics = await page.$$eval('.solocard .so-pic', (b) => b.map((x) => x.dataset.id));
   assert.equal(pics.length, 4);
   assert.ok(pics.includes('tokyo-tsukiji'));
@@ -41,8 +41,8 @@ test('Just me fills the screen', async () => {
     state: {},
     hash: '#/city/paris?tab=arrival&card=all',
   });
-  await page.waitForSelector('.so-one');
-  await page.click('.so-one');
+  await page.waitForSelector('.solocard .so-one');
+  await page.click('.solocard .so-one');
   await page.waitForSelector('.say-big');
   assert.match(await page.textContent('.say-huge'), /Une personne/);
   assert.match(await page.textContent('.say-big'), /Just me, one person/);

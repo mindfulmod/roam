@@ -77,9 +77,11 @@ function fairHtml(c) {
   if (!f) return '';
   const cur = c.currency,
     other = !mnSame(cur),
-    taxi = c.around?.taxi,
+    // Getting around owns the taxi fare and the car apps; this card says only how to pay.
+    owned = typeof aroundHtml === 'function' && !!aroundHtml(c),
+    taxi = owned ? null : c.around?.taxi,
     apps =
-      f.taxi === 'app'
+      f.taxi === 'app' && !owned
         ? (c.around?.apps || []).filter((x) => x[1] === 'taxi').map((x) => x[0])
         : [];
   const tiles = [
@@ -106,7 +108,7 @@ function fairHtml(c) {
   const no = frStub(c, 'no', 'Say no kindly, keep walking', 'close', 'No, thanks');
   const tricks = c.safe?.tricks?.length || 0;
   const srcs = [...(f.sources || []), other && FAIR_DCC].filter(Boolean);
-  return `<section class="faircard" id="qg-fair" aria-labelledby="fr-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('receipt')}</span><div><h3 id="fr-h-${c.id}">Fair prices</h3><p>Paying what locals pay</p></div></header><ul class="mv-apps fr-tiles">${tiles.join('')}</ul>${f.taxi === 'agree' ? `<p class="fr-note">${icon('taxi')}${esc(FR_TAXI.agree[1])}</p>` : ''}${ok ? `<h4 class="mv-sub">On the bill, and fine</h4><ul class="fr-ok">${ok}</ul>` : ''}<h4 class="mv-sub">Skip the trap meal</h4><ul class="fr-trap">${trap}</ul><p class="fr-good">${icon('check')}<span>Locals inside, a short menu with prices. Two streets away is often better.</span></p>${haggle}${no}<div class="fd-actions">${tricks ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="safe">${icon('eye')} Tricks to know (${tricks})</button>` : ''}</div><p class="mv-fine">${[`Checked ${esc(FR_CHECKED)}`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗')), external('https://en.wikivoyage.org/wiki/Common_scams', 'Wikivoyage ↗')].join(' · ')}</p></section>`;
+  return `<section class="faircard" id="qg-fair" aria-labelledby="fr-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('receipt')}</span><div><h3 id="fr-h-${c.id}">Fair prices</h3><p>Paying what locals pay</p></div></header><ul class="mv-apps fr-tiles">${tiles.join('')}</ul>${f.taxi === 'agree' ? `<p class="fr-note">${icon('taxi')}${esc(FR_TAXI.agree[1])}</p>` : ''}${ok ? `<h4 class="mv-sub">On the bill, and fine</h4><ul class="fr-ok">${ok}</ul>` : ''}<h4 class="mv-sub">Skip the trap meal</h4><ul class="fr-trap">${trap}</ul><p class="fr-good">${icon('check')}<span>Locals inside, a short menu with prices. Two streets away is often better.</span></p>${haggle}${no}<div class="fd-actions">${owned && (c.around.taxi || f.taxi === 'app') ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="around">${icon('taxi')} Taxi fares and apps</button>` : ''}${tricks ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="safe">${icon('eye')} Tricks to know (${tricks})</button>` : ''}</div><p class="mv-fine">${[`Checked ${esc(FR_CHECKED)}`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗')), external('https://en.wikivoyage.org/wiki/Common_scams', 'Wikivoyage ↗')].join(' · ')}</p></section>`;
 }
 
 // Today, on the trip: the taxi and which money to pick, a tap to the card.

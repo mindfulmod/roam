@@ -31,7 +31,8 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   assert.deepEqual(await phases(page), [
     'Before you go',
     'Arriving',
-    'Day to day',
+    'Out and about',
+    'Food and people',
     'Help and going home',
   ]);
   const keys = await page.$$eval('.pr-tile', (t) => t.map((x) => x.dataset.key));
@@ -65,6 +66,21 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
     'English: some',
   ]);
   assert.match(await page.textContent('#pr-connect .pr-fact'), /No adapter needed/);
+  // Each folded tile gives an answer, not a count: the visa and stay, the best months, the next
+  // festival, the first area, the first "do", when to be at the airport.
+  const fact = (k) => page.textContent(`#pr-${k} .pr-fact`);
+  assert.match(await fact('entry'), /No visa.*Up to 90 days/);
+  assert.match(await fact('wx'), /Best Mar to May/);
+  assert.match(await fact('events'), /, [A-Z][a-z]{2}\+\d+ more/);
+  assert.match(await fact('stay'), /^Shinjuku \+3$/);
+  assert.match(await fact('manners'), /Shoes off/);
+  assert.match(await fact('fair'), /Fixed prices.*Taxi: meter on/);
+  assert.match(await fact('leave'), /Airport 3 h before.*Tax back: from ¥5,000/);
+  // A day runs morning to night: getting around first, after dark last.
+  assert.deepEqual(
+    await page.$$eval('#pr-h-days + .pr-grid > .pr-tile', (t) => t.map((x) => x.dataset.key)),
+    ['around', 'loo', 'legs', 'safe'],
+  );
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
@@ -81,6 +97,23 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   assert.equal(await page.$('.pr-tile:not([open])'), null);
   await page.click('[data-action="pr-all"]');
   assert.equal(await page.$('.pr-tile[open]'), null);
+  assert.deepEqual(page.errors, []);
+});
+
+test('Practical tab: each fact said once across the cards', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/tokyo?tab=arrival&card=all' });
+  await page.waitForSelector('#city-help', { state: 'visible' });
+  // Something feels off points to After dark's tricks instead of listing them again.
+  assert.equal(await page.$('#city-help .sf-list'), null);
+  assert.match(
+    await page.textContent('#city-help #help-scam'),
+    /Pickpockets: low\.\s*Tricks to know \(1\)/,
+  );
+  // Money leaves "which money to pick" to Fair prices and tax back to Going home.
+  const tips = await page.textContent('#city-money .mn-tips');
+  assert.doesNotMatch(tips, /pick the local currency|Tax-free/);
+  assert.match(await page.textContent('.fr-dcc'), /Japanese yen/);
+  assert.match(await page.textContent('.leavecard'), /Tax back/);
   assert.deepEqual(page.errors, []);
 });
 
@@ -106,7 +139,7 @@ test('Practical tab: the part of the trip you are in comes first', async () => {
     return r;
   };
   let [p, tag] = await at('#/city/tokyo?tab=arrival', '2027-07-11T10:00:00');
-  assert.equal(p[0], 'Day to day');
+  assert.deepEqual(p.slice(0, 2), ['Out and about', 'Food and people']);
   assert.match(tag, /You are here/);
   [p, tag] = await at('#/city/kyoto?tab=arrival', '2027-07-11T10:00:00');
   assert.equal(p[0], 'Arriving');

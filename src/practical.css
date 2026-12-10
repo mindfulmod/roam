@@ -79,7 +79,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 62px;
+  height: 54px;
   padding: 0 12px;
   background:
     linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 9px) / 100% 2px no-repeat,
@@ -93,7 +93,7 @@
   box-sizing: content-box;
   width: 22px;
   height: 22px;
-  padding: 10px;
+  padding: 8px;
   margin-bottom: 8px;
   border-radius: 50%;
   background: var(--k-fff-s);

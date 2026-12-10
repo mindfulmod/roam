@@ -162,8 +162,13 @@ function cityMoney(c) {
     k.pay?.[1] && `<li class="mn-local">${icon('wallet')}<span>${esc(k.pay[1])}</span></li>`,
     cash && `<li class="mn-local">${icon('bag')}<span><b>Cash.</b> ${esc(cash)}</span></li>`,
     k.tip && `<li class="mn-local">${icon('coin')}<span><b>Tipping.</b> ${esc(k.tip)}</span></li>`,
-    m.note && `<li class="mn-local">${icon('pin')}<span>${esc(m.note)}</span></li>`,
-    ...MN_TIPS.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`),
+    // Going home owns tax back; Fair prices owns "which money to pick" when it shows that tile.
+    m.note &&
+      !(/tax-free|tax back|refund/i.test(m.note) && c.leave?.tax && c.leave.tax.how !== 'none') &&
+      `<li class="mn-local">${icon('pin')}<span>${esc(m.note)}</span></li>`,
+    ...MN_TIPS.filter((x, i) => i || !(c.fair && !mnSame(cur))).map(
+      ([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`,
+    ),
   ].filter(Boolean);
   const srcs = [
     ...(m.sources || []),
