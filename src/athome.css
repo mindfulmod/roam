@@ -1,0 +1,279 @@
+/* Home, far away (src/athome.js): two lanes for here and home with the shared hours lit, the
+   check-in rhythm as chips, and on Today the clock at home, "I'm OK" and three drawn faces. */
+.hm h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-size: 15px;
+}
+.hm h5:first-child {
+  margin-top: 4px;
+}
+.hm h5 .icon,
+.hm-part h3 .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+/* Two lanes, 6 am to midnight in the city's time. */
+.hm-lanes {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 6px 10px;
+}
+.hm-lane-n {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hm-lane {
+  position: relative;
+  height: 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  overflow: hidden;
+}
+.hm-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.hm-seg.on {
+  background: var(--teal-fill);
+}
+.hm-axis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hm-axis > span {
+  position: relative;
+  height: 18px;
+}
+.hm-axis i {
+  position: absolute;
+  font-style: normal;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.hm-axis i:nth-child(1) {
+  left: 33.33%;
+}
+.hm-axis i:nth-child(2) {
+  left: 66.67%;
+}
+.hm-call {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.hm-call > .icon {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.hm-call small {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hm-chips,
+.hm-tastes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.hm-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hm-chip.on {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.hm-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.hm-tip .icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.hm-fine {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Today */
+.hm-today {
+  margin: 10px 0 4px;
+}
+.hm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+.hm-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hm-clock > .icon {
+  width: 20px;
+  height: 20px;
+}
+.hm-clock small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hm-clock b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.hm-good,
+.hm-later {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hm-good {
+  background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
+  color: var(--teal);
+}
+.hm-later {
+  color: var(--muted);
+}
+.hm-good .icon,
+.hm-later .icon {
+  width: 15px;
+  height: 15px;
+}
+.hm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.hm-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.hm-ok .icon {
+  width: 17px;
+  height: 17px;
+}
+.hm-ok.sent {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.hm-faces {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: auto;
+}
+.hm-face {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.hm-face .hm-ico {
+  width: 30px;
+  height: 30px;
+}
+.hm-f,
+.hm-m {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.hm-e {
+  fill: currentColor;
+  stroke: none;
+}
+.hm-face.on .hm-m {
+  stroke: var(--teal);
+}
+.hm-face.on {
+  background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
+  color: var(--teal);
+}
+.hm-face.on .hm-f {
+  fill: color-mix(in srgb, var(--teal-fill) 18%, transparent);
+}
+/* Go easy today */
+.hm-sheet {
+  padding: 4px 18px 26px;
+}
+.hm-sheet h2 {
+  margin: 14px 0 4px;
+  padding-right: 48px;
+}
+.hm-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.hm-part {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.hm-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.hm-part .hm-tastes {
+  margin: 0;
+}

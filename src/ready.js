@@ -25,6 +25,7 @@ const RD_DUE = {
   plug: 7,
   data: 7,
   body: 4,
+  home: 7,
   airport: 3,
   pack: 3,
   weather: 14,
@@ -160,6 +161,9 @@ function rdItems() {
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));
+  // Home: when to call, how often to check in, the route sent home once (src/athome.js).
+  const hm = hmReadyRow();
+  if (hm) rows.push(hm);
   // The airport, step by step, before a first flight abroad (src/fly.js).
   const fly = flReadyRow();
   if (fly) rows.push(fly);
@@ -344,6 +348,8 @@ function rdMoment(here, d, i, date, arriving) {
   }
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
+  // Home: the clock there, a good time to call, "I'm OK" and how today feels (src/athome.js).
+  put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
   return { now: now.join(''), more };
