@@ -9749,6 +9749,24 @@ img.photo {
     aspect-ratio: 4 / 3;
   }
 }
+/* The smallest phones (320 wide): the search hint fits whole, and the two small doors put their
+   names on two lines instead of cutting them ("Help me …"); the line under each name steps aside. */
+@media (max-width: 359px) {
+  .doors {
+    margin-left: 6px;
+    margin-right: 6px;
+  }
+  .hero-search input {
+    padding-right: 8px;
+  }
+  .home-quick:not(.one) .hq strong {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .home-quick:not(.one) .hq small {
+    display: none;
+  }
+}
 
 /* ==========================================================================
    Shorter city page on phones (2026-11-28): days, daily cost and When to go

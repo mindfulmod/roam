@@ -60,12 +60,13 @@ document.addEventListener('click', (e) => {
 });
 
 function renderExplore() {
-  headerActive('explore');
   const tile = storyTile(),
     fresh = homeFresh(),
     // A return visit (homenow.js): the hero follows the trip, one focus card, what is new.
     back = moreDone && !fresh ? hnHome() : null,
     hero = back?.hero || { pic: 'kyoto', h1: 'Where to next?' };
+  homeTicket = back?.ph.k === 'plan' || back?.ph.k === 'on';
+  headerActive('explore');
   $('#app').innerHTML =
     `<div class="wrap home${back ? ' hn-' + back.ph.k : ''}"><section class="home-hero">${photoTag(hero.pic, '', false)}<div class="home-hero-copy"><h1>${esc(hero.h1)}</h1></div><span class="hero-credit">${photoCredit(hero.pic)}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${
       fresh

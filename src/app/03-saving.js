@@ -130,6 +130,8 @@ function savedIn(cid) {
   return S.saved.map((id) => P[id]).filter((p) => p && p.cityId === cid);
 }
 // Phones: a small "cart" above the tab bar once something is saved, so the trip is one tap away.
+// Home on a planned or running trip already has the trip's ticket (homenow.js): no second way in.
+let homeTicket = false;
 function updateMiniCart() {
   const el = $('#minicart');
   if (!el) return;
@@ -138,6 +140,7 @@ function updateMiniCart() {
   // there the bar only covers what you came to read; the Trip tab's count still shows the trip.
   const hidden =
     (!S.trip.length && !savedCount()) ||
+    (page === '' && homeTicket) ||
     !['', 'city', 'choose', 'budget', 'saved', 'guide'].includes(page);
   document.body.classList.toggle('has-minicart', !hidden);
   el.hidden = hidden;

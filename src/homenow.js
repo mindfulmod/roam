@@ -238,7 +238,8 @@ function hnNews(v, ph) {
         const by = [...new Set(fresh.map((it) => it.by))].slice(0, 2);
         out.push({
           href: `#/plan/${trip}`,
-          pic: `<span class="hn-faces">${by.map((id) => `<span class="st-avatar" aria-hidden="true">${esc((plName(plan, id) || '?')[0])}</span>`).join('')}</span>`,
+          // Each friend in their own colour, as in the plan itself.
+          pic: `<span class="hn-faces">${by.map((id) => tgFace(plan, id)).join('')}</span>`,
           text: `${fresh.length} new in the plan`,
           label: `${fresh.length} new in the group plan`,
         });
