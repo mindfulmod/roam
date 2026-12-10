@@ -1,7 +1,8 @@
 // Read the menu. A menu in another script is one of the quiet stresses of eating abroad: you sit
 // down, nothing on the page means anything, and you either point at random or leave hungry. Two
 // small things fix most of it: knowing the handful of marks that say what is in a dish (chicken,
-// pork, beef, fish, shrimp, veg, egg, spicy), and knowing the dishes every menu there has.
+// pork, beef, fish, shrimp, veg, egg, spicy), and knowing the dishes every menu there has, by
+// sight as well as by name.
 //
 // The sheet shows those marks big, as drawn pictures with the local word beside them, then the
 // country's eight everyday dishes with what is in them. Picks from My food card (src/food.js)
@@ -11,7 +12,8 @@
 //
 // Data: data/menu.json langs{code:{chicken..spicy: [local, easy way to say it?], note?}} and
 // countries{name:{dishes:[[local, latin, meaning, tags]], steps?:{title, rows, words?}}}, attached
-// by build.mjs as c.menu {spot:[{code,name,voice,w}], dishes?, steps?, checked}.
+// by build.mjs as c.menu (each dish with a photo from data/dish-photos.json gets a fifth field,
+// [src, w, h, {t, a, u, l, lu} credit]) {spot:[{code,name,voice,w}], dishes?, steps?, checked}.
 
 const MN_SPOT = [
   ['chicken', 'hen', 'Chicken'],
@@ -64,20 +66,22 @@ function mnHtml(c, code) {
     ? `<p class="mn-note">${icon('info')}<span>${esc(l.w.note)}</span></p>`
     : '';
   // Dishes: the ones fine for you first; the rest faded at the end, in their usual order.
+  const credits = [];
   const dishes = (m.dishes || [])
     .map((d, i) => ({ d, i, no: d[3].some((t) => watch.has(t)) }))
     .sort((a, b) => a.no - b.no || a.i - b.i)
-    .map(({ d: [local, latin, meaning, tags], no }) => {
+    .map(({ d: [local, latin, meaning, tags, pic], no }) => {
       const q = encodeURIComponent(`${latin || local} ${c.country} food`),
         has = tags.map((t) => MN_EN[t].toLowerCase()).join(', ');
-      return `<li class="mn-dish${no ? ' mn-no' : ''}"><a href="https://www.google.com/search?tbm=isch&amp;q=${q}" target="_blank" rel="noopener noreferrer"><b${lang}>${esc(local)}</b>${latin ? `<span class="mn-latin">${esc(latin)}</span>` : ''}<small>${esc(meaning)}</small><span class="mn-tags" role="img" aria-label="${esc(has ? `Usually has: ${has}` : 'Varies')}${no ? '. Has something you don’t eat' : ''}">${tags.map((t) => icon(MN_ICON[t])).join('')}${no ? `<span class="mn-ban">${icon('ban')}</span>` : ''}</span><span class="sr-only">(opens pictures)</span></a></li>`;
+      if (pic) credits.push([latin || local, pic[3]]);
+      return `<li class="mn-dish${no ? ' mn-no' : ''}"><a href="https://www.google.com/search?tbm=isch&amp;q=${q}" target="_blank" rel="noopener noreferrer">${pic ? `<span class="mn-pic"><img class="photo" src="${esc(pic[0])}" width="${pic[1]}" height="${pic[2]}" alt="${esc(latin || local)}" loading="lazy" decoding="async" /></span>` : ''}<b${lang}>${esc(local)}</b>${latin ? `<span class="mn-latin">${esc(latin)}</span>` : ''}<small>${esc(meaning)}</small><span class="mn-tags" role="img" aria-label="${esc(has ? `Usually has: ${has}` : 'Varies')}${no ? '. Has something you don’t eat' : ''}">${tags.map((t) => icon(MN_ICON[t])).join('')}${no ? `<span class="mn-ban">${icon('ban')}</span>` : ''}</span><span class="sr-only">(opens pictures)</span></a></li>`;
     })
     .join('');
   const st = m.steps;
   const steps = st
     ? `<section class="mn-steps"><h3>${esc(st.title)}</h3><ol>${st.rows.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('')}</ol>${st.words?.length ? `<ul class="mn-words">${st.words.map(([w, s, en]) => `<li><b${lang}>${esc(w)}</b><small>${esc(s)} · ${esc(en)}</small></li>`).join('')}</ul>` : ''}</section>`
     : '';
-  return `<div class="mn-sheet"><h2>Read the menu</h2>${tabs}<h3 class="mn-sub">Spot these</h3><ul class="mn-spots">${spot}</ul>${note}${dishes ? `<h3 class="mn-sub">On most menus</h3><ul class="mn-dishes">${dishes}</ul>` : ''}${steps}<p class="mn-cam">${icon('camera')}<span>Google Translate’s camera reads any menu. Get ${esc(l.name)} offline first.</span></p><div class="fd-actions">${fdButton(c)}</div><p class="fd-fine">Usual recipes; ask if it matters. Checked ${esc(m.checked || '')}.</p></div>`;
+  return `<div class="mn-sheet"><h2>Read the menu</h2>${tabs}<h3 class="mn-sub">Spot these</h3><ul class="mn-spots">${spot}</ul>${note}${dishes ? `<h3 class="mn-sub">On most menus</h3><ul class="mn-dishes">${dishes}</ul>` : ''}${steps}<p class="mn-cam">${icon('camera')}<span>Google Translate’s camera reads any menu. Get ${esc(l.name)} offline first.</span></p><div class="fd-actions">${fdButton(c)}</div><p class="fd-fine">Usual recipes; ask if it matters. Checked ${esc(m.checked || '')}.</p>${credits.length ? `<details class="mn-credits"><summary>Photo credits</summary><ul>${credits.map(([n, k]) => `<li><b>${esc(n)}</b>: ${commonsCredit(k.t, k.a, k.u, k.l, k.lu, 'resized')}</li>`).join('')}</ul></details>` : ''}</div>`;
 }
 
 function mnOpen(cid, code) {

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
+import { dishSlug } from './dish-slug.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
@@ -32,6 +33,7 @@ const guide = await readJson('data/guide.json'),
   around = await readJson('data/around.json'),
   food = await readJson('data/food.json'),
   menu = await readJson('data/menu.json'),
+  dishPhotos = await readJson('data/dish-photos.json'),
   safe = await readJson('data/safe.json'),
   fair = await readJson('data/fair.json'),
   manners = await readJson('data/manners.json'),
@@ -121,8 +123,27 @@ for (const c of cities) {
   const spot = (c.say || [])
     .filter((l) => menu.langs[l.code])
     .map((l) => ({ code: l.code, name: l.name, voice: l.voice, w: menu.langs[l.code] }));
-  if (spot.length && c.food)
-    c.menu = { spot, ...(menu.countries[c.country] || {}), checked: menu.checked };
+  if (spot.length && c.food) {
+    const mc = menu.countries[c.country] || {};
+    c.menu = { spot, ...mc, checked: menu.checked };
+    // Each dish's own photo (scripts/dish-photos.mjs) as a fifth field: [src, w, h, credit].
+    // The single-file build leaves them out rather than inline them in every city.
+    if (mc.dishes && !single)
+      c.menu.dishes = mc.dishes.map((d) => {
+        const ph = dishPhotos[dishSlug(c.country, d[1] || d[0])];
+        return ph
+          ? [
+              ...d,
+              [
+                ph.data,
+                ph.w,
+                ph.h,
+                { t: ph.title, a: ph.author, u: ph.url, l: ph.license, lu: ph.licenseUrl },
+              ],
+            ]
+          : d;
+      });
+  }
 }
 // Where to stay (data/stay.json, src/wherestay.js): a few areas per city, with the date checked.
 const stayAreas = await readJson('data/stay.json');
