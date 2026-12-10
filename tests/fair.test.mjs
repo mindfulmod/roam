@@ -25,7 +25,9 @@ test('Rome: fixed prices, meter, coperto is fine, the trap meal names the big si
   const tiles = await page.textContent('.fr-tiles');
   assert.match(tiles, /Fixed prices/);
   assert.match(tiles, /Meter on/);
-  assert.match(tiles, /15 min: €12–20/);
+  // Getting around owns the taxi fare; this card points there.
+  assert.doesNotMatch(tiles, /15 min/);
+  assert.match(await page.textContent('.faircard .fd-actions'), /Taxi fares and apps/);
   assert.match(await page.textContent('.fr-dcc'), /Euro/);
   assert.match(await page.textContent('.fr-ok'), /Coperto/);
   assert.match(await page.textContent('.fr-trap'), /Next to Colosseum and Roman Forum/);

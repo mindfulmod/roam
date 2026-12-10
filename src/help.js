@@ -176,7 +176,9 @@ function helpFold(key, ico, title, body, open) {
   return `<details class="help-fold" id="help-${key}"${open ? ' open' : ''}><summary>${icon(ico)}<span>${esc(title)}</span>${icon('down')}</summary><div class="help-body">${body}</div></details>`;
 }
 
-function helpBody(c) {
+// onBoard: on the Practical tab, where the quick guide and After dark already say the
+// watch-your-bag words and the tricks, so this fold points to them instead of saying them again.
+function helpBody(c, onBoard = false) {
   const k = c.countryGuide || {},
     g = c.guide || {},
     home = typeof budgetOrigin === 'function' ? budgetOrigin()?.country : '',
@@ -208,7 +210,9 @@ function helpBody(c) {
       ([ico, name, tell]) => `<li>${icon(ico)}<span><b>${esc(name)}</b> ${esc(tell)}</span></li>`,
     )
     .join('');
-  const scam = `${watch ? `<p class="help-watch">${esc(watch)}</p>` : ''}${tricks ? `<ul class="sf-list">${tricks}</ul>` : ''}<p class="help-tip">${icon('coin')}Ask the price first. It’s fine to smile and walk away.</p>`;
+  const short = w && typeof QG_SHORT !== 'undefined' ? QG_SHORT.watch[w[0]] : '',
+    board = onBoard && c.safe;
+  const scam = `${board ? (short ? `<p class="help-watch">${esc(short)}.</p>` : '') : watch ? `<p class="help-watch">${esc(watch)}</p>` : ''}${board ? (tricks ? `<div class="help-links"><button type="button" class="btn light small" data-action="qg-jump" data-id="${c.id}" data-key="safe">${icon('eye')} Tricks to know (${c.safe.tricks.length})</button></div>` : '') : tricks ? `<ul class="sf-list">${tricks}</ul>` : ''}<p class="help-tip">${icon('coin')}Ask the price first. It’s fine to smile and walk away.</p>`;
   // Missed a train, bus or flight: the people who sold it rebook first; receipts help later.
   const missed = `<ol class="help-steps"><li>Go to the desk or app of who sold the ticket. They can put you on the next one.</li><li>If they caused it, ask for food or a bed. Keep every receipt.</li><li>Your insurer may pay what’s left.</li></ol><div class="help-links"><button type="button" class="btn light small" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button></div>`;
   // Flight late or bag lost: the rules for a flight home from here, and a bag that flew in (src/delay.js).
@@ -223,7 +227,7 @@ function helpBody(c) {
 // The card on the Practical tab.
 function helpCard(c) {
   if (!c.countryGuide && !c.guide) return '';
-  return `<section class="helpcard" id="city-help" data-city="${c.id}" aria-labelledby="help-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('shield')}</span><div><h3 id="help-h-${c.id}">If something goes wrong</h3><p class="mn-cur">One step at a time</p></div></header>${helpBody(c)}</section>`;
+  return `<section class="helpcard" id="city-help" data-city="${c.id}" aria-labelledby="help-h-${c.id}"><header class="mn-head"><span class="mn-coin" aria-hidden="true">${icon('shield')}</span><div><h3 id="help-h-${c.id}">If something goes wrong</h3><p class="mn-cur">One step at a time</p></div></header>${helpBody(c, true)}</section>`;
 }
 
 // The sheet, from Today on the trip.

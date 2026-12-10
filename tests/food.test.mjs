@@ -30,7 +30,8 @@ test('city page: How eating works card for Japan', async () => {
   // With nothing picked, all three diets show.
   assert.equal((await page.$$('.fd-diet-row')).length, 3);
   assert.match(await page.textContent('.fd-diets-list'), /Veggie · hard/);
-  assert.ok(Boolean(await page.$('#pr-around + #pr-eat')));
+  // Eating leads the Food and people group.
+  assert.ok(Boolean(await page.$('#pr-h-eat + .pr-grid > #pr-eat:first-child')));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });

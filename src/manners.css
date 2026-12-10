@@ -184,3 +184,13 @@
 .et-place .et-steps {
   padding-bottom: 12px;
 }
+/* The country's words on manners and dress: the first sentence, the rest under More. */
+.et-dress > div {
+  min-width: 0;
+}
+.et-dress p {
+  margin: 0;
+}
+.et-dress .soft-fold {
+  margin-top: 4px;
+}

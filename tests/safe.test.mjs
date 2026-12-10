@@ -35,7 +35,8 @@ test('city page: After dark card for Bangkok', async () => {
   const names = await page.$$eval('.sf-trick > summary span', (s) => s.map((x) => x.textContent));
   assert.deepEqual(names, ['The palace is closed', 'No meter', 'Ping pong shows']);
   assert.match(await page.textContent('.sf-ride'), /Grab or Bolt/);
-  assert.ok(Boolean(await page.$('#pr-safe + #pr-solo')));
+  // After dark closes the day's group, after Easy on the legs.
+  assert.ok(Boolean(await page.$('#pr-safe:last-child')));
   // Car apps and the last ride are in Getting around, one tap away, not said twice.
   assert.equal(await page.$('.safecard .mv-last'), null);
   assert.ok(await page.$('.safecard [data-action="qg-jump"][data-key="around"]'));
