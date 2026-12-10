@@ -31,6 +31,21 @@ const MN_KINDS = [
 const MN_KIND = Object.fromEntries(MN_KINDS.map((k) => [k[0], k]));
 
 // Money in a currency, the way price tags show it there ("¥1,000", "€20", "$200" in Mexico).
+// A bare "$" away from the US could be anyone's dollar: "NT$35", "A$22", "MX$60" (as priceFmt does).
+function mnSign(cur, display = 'narrowSymbol') {
+  if (cur === 'XPF') return 'code';
+  if (display !== 'narrowSymbol' || cur === 'USD') return display;
+  try {
+    const one = intlFmt('NumberFormat', 'en-US', {
+      style: 'currency',
+      currency: cur,
+      currencyDisplay: display,
+    }).format(1);
+    return one.startsWith('$') ? 'symbol' : display;
+  } catch (e) {
+    return display;
+  }
+}
 function mnFmt(n, cur, display = 'narrowSymbol') {
   try {
     // US dollars shown to someone whose own money is another dollar: "US$0.80", not "$0.80".
@@ -40,7 +55,7 @@ function mnFmt(n, cur, display = 'narrowSymbol') {
       intlFmt('NumberFormat', 'en-US', {
         style: 'currency',
         currency: cur,
-        currencyDisplay: cur === 'XPF' ? 'code' : display,
+        currencyDisplay: mnSign(cur, display),
         maximumFractionDigits: Math.abs(n) < 10 && n % 1 ? 2 : 0,
       }).format(n)
     );
@@ -56,7 +71,7 @@ function mnShort(n, cur) {
     return intlFmt('NumberFormat', 'en-US', {
       style: 'currency',
       currency: cur,
-      currencyDisplay: cur === 'XPF' ? 'code' : 'narrowSymbol',
+      currencyDisplay: mnSign(cur),
       notation: 'compact',
       minimumFractionDigits: 0,
       maximumFractionDigits: 1,
