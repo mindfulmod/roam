@@ -18,7 +18,8 @@
 //   EU 261/2004 (europa.eu): flights leaving the EU, Iceland, Norway or Switzerland on any airline,
 //   and flights landing there on a European airline. Care at 2 / 3 / 4 h by distance (1,500 /
 //   3,500 km); refund at 5 h; 3 h+ late arriving, not extraordinary circumstances: €250 / €400 /
-//   €600 by distance. The 2026 reform (Reg. 2026/2202) applies only from 23 Oct 2027.
+//   €600 by distance (a flight inside the EU over 3,500 km stays at 3 h / €400). Strikes by the
+//   airline's own staff still pay (CJEU C-28/20), so the chip says "if the airline caused it". The 2026 reform (Reg. 2026/2202) applies only from 23 Oct 2027.
 //   UK261 (caa.co.uk): the same shape for flights leaving the UK, or landing there on a UK or EU
 //   airline: £220 / £350 / £520 (£260 when a long flight is 3-4 h late).
 //   US (transportation.gov, automatic refund rule): no cash for delays by law. Cancelled, or 3 h
@@ -108,14 +109,16 @@ function dlLaws(a, b) {
 }
 
 // The chips for one set of rules: [icon, when, what you get].
-function dlChips(k, km) {
-  const band = km > 3500 ? 2 : km > 1500 ? 1 : 0,
+// Inside Europe (both ends EU/EEA/Swiss) a long flight stays in the middle band: 3 h care, €400.
+// usHome: both ends in the US (3 h counts as late; abroad it is 6 h).
+function dlChips(k, km, inEU = false, usHome = false) {
+  const band = km > 3500 && !inEU ? 2 : km > 1500 ? 1 : 0,
     care = `${[2, 3, 4][band]} h late`;
   if (k === 'ca')
     return {
       name: 'Canada rules',
       chips: [
-        ['cup', '2 h late', 'Food, drink, wifi'],
+        ['cup', '2 h late', 'Food, drink, wifi. Not for weather'],
         ['home', 'Overnight', 'Hotel and a ride. Not for weather'],
         ['route', '3 h late', 'Next flight or your money back'],
         ['coin', 'Airline’s fault', 'Up to $1,000 CAD, by hours late'],
@@ -133,7 +136,7 @@ function dlChips(k, km) {
         [
           'coin',
           '3 h late landing',
-          `${pay[band]}${km ? '' : ' or less'}, unless weather or strikes`,
+          `${pay[band]}${km ? '' : ' or less'}, if the airline caused it`,
         ],
       ],
       claim: 'Ask the airline first. Keep their answer.',
@@ -143,15 +146,15 @@ function dlChips(k, km) {
     name: 'US rules',
     chips: [
       ['route', 'Cancelled', 'Cash back if you don’t fly'],
-      ['clock', '3 h late (6 h abroad)', 'Cash back if you don’t fly'],
+      ['clock', usHome ? '3 h late' : '6 h late', 'Cash back if you don’t fly'],
       ['coin', 'Late, no cash', 'By law. Ask anyway: meals, hotel'],
     ],
     claim: 'Refunds come in 7 business days to a card.',
   };
 }
 
-function dlLawHtml(l, km) {
-  const r = dlChips(l.k, km),
+function dlLawHtml(l, km, inEU, usHome) {
+  const r = dlChips(l.k, km, inEU, usHome),
     [url, src] = DL_SRC[l.k];
   return `<section class="dl-law" aria-label="${esc(r.name)}"><header><span class="dl-stamp">${esc(r.name)}</span>${l.only ? `<small>${esc(l.only)}</small>` : ''}</header><ul class="dl-chips">${r.chips
     .map(([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`)
@@ -169,7 +172,9 @@ const dlRoad = (rows) => (typeof flRoad === 'function' ? flRoad(rows) : dlList(r
 
 function dlFlightHtml(a, b) {
   const km = dlKm(a, b),
-    laws = dlLaws(a, b);
+    laws = dlLaws(a, b),
+    inEU = DL_EU.has(a?.country) && DL_EU.has(b?.country),
+    usHome = DL_US.has(a?.country) && DL_US.has(b?.country);
   const steps = dlRoad([
     ['phone', 'Rebook in the app', 'While you queue. Often quicker'],
     ['chat', 'Ask why', 'Weather or the airline? It decides the money'],
@@ -177,7 +182,7 @@ function dlFlightHtml(a, b) {
     ['home', 'Stuck overnight?', 'Ask for a hotel and a ride'],
   ]);
   const rules = laws.length
-    ? `${laws.map((l) => dlLawHtml(l, km)).join('')}${laws.filter((l) => !l.only).length > 1 ? `<p class="dl-note">${icon('info')}Claim the money under one of these, not both.</p>` : ''}`
+    ? `${laws.map((l) => dlLawHtml(l, km, inEU, usHome)).join('')}${laws.filter((l) => !l.only && l.k !== 'us').length > 1 ? `<p class="dl-note">${icon('info')}Claim the money under one of these, not both.</p>` : ''}`
     : `<section class="dl-law dl-none"><header><span class="dl-stamp">No set rules here</span></header><ul class="dl-chips"><li>${icon('chat')}<span><b>Ask the desk</b><small>Next flight, food, a bed</small></span></li><li>${icon('shield')}<span><b>Your insurer</b><small>May pay the rest. Keep receipts</small></span></li></ul></section>`;
   return `${steps}<h3 class="dl-h">${icon('shield')}What you’re owed</h3>${rules}`;
 }

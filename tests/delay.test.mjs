@@ -112,6 +112,38 @@ test('rules by route: UK short hop, US refunds, a flight inside Japan', async ()
   await page.close();
 });
 
+test('rules by route: inside the EU, US at home and abroad, who pays only once', async () => {
+  const page = await ready(await openApp(browser, origin, { state: HOME, hash: '#/' }));
+  // Dublin to Paphos is over 3,500 km but stays inside the EU: 3 h care and €400, never €600.
+  await page.evaluate(() => dlOpen('flight', 'dublin', 'paphos'));
+  let text = await sheet(page);
+  assert.match(text, /€400/);
+  assert.match(text, /3 h late\s*Food/);
+  assert.doesNotMatch(text, /€600|On a European airline/);
+  // EU money hangs on the airline's doing (its own staff striking still pays).
+  assert.match(text, /if the airline caused it/);
+  assert.doesNotMatch(text, /strikes/);
+  // US law pays no cash, so London to New York needs no "not both" line; abroad is 6 h.
+  await page.evaluate(() => dlOpen('flight', 'london', 'new-york'));
+  text = await sheet(page);
+  assert.match(text, /£520/);
+  assert.match(text, /6 h late/);
+  assert.doesNotMatch(text, /not both/);
+  // Inside the US: 3 h.
+  await page.evaluate(() => dlOpen('flight', 'honolulu', 'san-juan'));
+  text = await sheet(page);
+  assert.match(text, /US rules/);
+  assert.match(text, /3 h late\s*Cash back/);
+  assert.doesNotMatch(text, /6 h late/);
+  // Canada care is not owed for weather.
+  await page.evaluate(() => dlOpen('flight', 'toronto', 'new-york'));
+  text = await sheet(page);
+  assert.match(text, /Food, drink, wifi\. Not for weather/);
+  assert.doesNotMatch(text, /not both/);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
 test('pack list: hand bag and bag photo rows for a trip abroad', async () => {
   const page = await ready(await openApp(browser, origin, { state: TRIP, hash: '#/trip' }));
   await page.waitForFunction(() => typeof pkList === 'function');
