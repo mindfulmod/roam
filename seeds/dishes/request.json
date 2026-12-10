@@ -1,0 +1,423 @@
+{
+ "facts": true,
+ "candidates": {
+  "japan-ramen": {
+   "wiki": "Ramen"
+  },
+  "japan-udon": {
+   "wiki": "Udon"
+  },
+  "japan-soba": {
+   "wiki": "Soba"
+  },
+  "japan-tempura": {
+   "wiki": "Tempura"
+  },
+  "japan-gyudon": {
+   "wiki": "Gyūdon"
+  },
+  "japan-oyakodon": {
+   "wiki": "Oyakodon"
+  },
+  "japan-tonkatsu": {
+   "wiki": "Tonkatsu"
+  },
+  "japan-yakitori": {
+   "wiki": "Yakitori"
+  },
+  "china-gongbao-jiding": {
+   "wiki": "Kung Pao chicken"
+  },
+  "china-mapo-doufu": {
+   "wiki": "Mapo tofu"
+  },
+  "china-jiaozi": {
+   "wiki": "Jiaozi"
+  },
+  "china-fanqie-chao-dan": {
+   "wiki": "Tomato and egg stir-fry"
+  },
+  "china-chaofan": {
+   "wiki": "Fried rice"
+  },
+  "china-niurou-mian": {
+   "wiki": "Beef noodle soup",
+   "queries": [
+    "Lanzhou beef noodles",
+    "牛肉面"
+   ]
+  },
+  "china-yuxiang-rousi": {
+   "wiki": "Yuxiang shredded pork",
+   "queries": [
+    "Yuxiang rousi",
+    "鱼香肉丝"
+   ]
+  },
+  "china-di-san-xian": {
+   "wiki": "Di san xian",
+   "queries": [
+    "地三鲜"
+   ]
+  },
+  "taiwan-lurou-fan": {
+   "wiki": "Minced pork rice"
+  },
+  "taiwan-niurou-mian": {
+   "wiki": "Beef noodle soup"
+  },
+  "taiwan-xiaolongbao": {
+   "wiki": "Xiaolongbao"
+  },
+  "taiwan-o-a-tsian": {
+   "wiki": "Oyster omelette"
+  },
+  "taiwan-ji-pai": {
+   "wiki": "Taiwanese fried chicken",
+   "queries": [
+    "Jipai Taiwan",
+    "雞排"
+   ]
+  },
+  "taiwan-chou-doufu": {
+   "wiki": "Stinky tofu"
+  },
+  "taiwan-gua-bao": {
+   "wiki": "Gua bao"
+  },
+  "taiwan-congyoubing": {
+   "wiki": "Scallion pancake"
+  },
+  "hong-kong-sar-char-siu-faan": {
+   "wiki": "Char siu",
+   "queries": [
+    "Char siu rice",
+    "叉燒飯"
+   ]
+  },
+  "hong-kong-sar-baak-cit-gai": {
+   "wiki": "White cut chicken"
+  },
+  "hong-kong-sar-wan-tan-min": {
+   "wiki": "Wonton noodles"
+  },
+  "hong-kong-sar-har-gow": {
+   "wiki": "Har gow"
+  },
+  "hong-kong-sar-siu-mai": {
+   "wiki": "Shumai"
+  },
+  "hong-kong-sar-gon-chaau-ngau-ho": {
+   "wiki": "Beef chow fun"
+  },
+  "hong-kong-sar-bo-lo-baau": {
+   "wiki": "Pineapple bun"
+  },
+  "hong-kong-sar-daan-taat": {
+   "wiki": "Egg tart"
+  },
+  "south-korea-bibimbap": {
+   "wiki": "Bibimbap"
+  },
+  "south-korea-kimchi-jjigae": {
+   "wiki": "Kimchi-jjigae"
+  },
+  "south-korea-bulgogi": {
+   "wiki": "Bulgogi"
+  },
+  "south-korea-samgyeopsal": {
+   "wiki": "Samgyeopsal"
+  },
+  "south-korea-tteokbokki": {
+   "wiki": "Tteokbokki"
+  },
+  "south-korea-naengmyeon": {
+   "wiki": "Naengmyeon"
+  },
+  "south-korea-gimbap": {
+   "wiki": "Gimbap"
+  },
+  "south-korea-sundubu-jjigae": {
+   "wiki": "Sundubu-jjigae"
+  },
+  "thailand-phat-thai": {
+   "wiki": "Pad thai"
+  },
+  "thailand-tom-yam-kung": {
+   "wiki": "Tom yum"
+  },
+  "thailand-kaeng-khiao-wan": {
+   "wiki": "Green curry"
+  },
+  "thailand-som-tam": {
+   "wiki": "Green papaya salad"
+  },
+  "thailand-khao-phat": {
+   "wiki": "Khao phat",
+   "queries": [
+    "Thai fried rice"
+   ]
+  },
+  "thailand-phat-kaphrao": {
+   "wiki": "Phat kaphrao",
+   "queries": [
+    "Pad kra pao",
+    "Phat kaphrao mu sap"
+   ]
+  },
+  "thailand-khao-man-kai": {
+   "wiki": "Hainanese chicken rice"
+  },
+  "thailand-matsaman": {
+   "wiki": "Massaman curry"
+  },
+  "vietnam-pho-bo": {
+   "wiki": "Pho",
+   "queries": [
+    "Phở bò"
+   ]
+  },
+  "vietnam-pho-ga": {
+   "wiki": "Pho",
+   "queries": [
+    "Phở gà",
+    "Pho ga chicken"
+   ]
+  },
+  "vietnam-banh-mi": {
+   "wiki": "Bánh mì"
+  },
+  "vietnam-bun-cha": {
+   "wiki": "Bún chả"
+  },
+  "vietnam-goi-cuon": {
+   "wiki": "Gỏi cuốn"
+  },
+  "vietnam-com-tam": {
+   "wiki": "Cơm tấm"
+  },
+  "vietnam-bun-bo-hue": {
+   "wiki": "Bún bò Huế"
+  },
+  "vietnam-com-chay": {
+   "wiki": "Vietnamese cuisine",
+   "queries": [
+    "Cơm chay",
+    "Vietnamese vegetarian food"
+   ]
+  },
+  "greece-mousakas": {
+   "wiki": "Moussaka"
+  },
+  "greece-souvlaki": {
+   "wiki": "Souvlaki"
+  },
+  "greece-gyros": {
+   "wiki": "Gyros"
+  },
+  "greece-choriatiki": {
+   "wiki": "Greek salad"
+  },
+  "greece-gemista": {
+   "wiki": "Gemista"
+  },
+  "greece-spanakopita": {
+   "wiki": "Spanakopita"
+  },
+  "greece-garides-saganaki": {
+   "wiki": "Saganaki",
+   "queries": [
+    "Garides saganaki",
+    "Shrimp saganaki"
+   ]
+  },
+  "greece-fasolada": {
+   "wiki": "Fasolada"
+  },
+  "turkiye-doner": {
+   "wiki": "Doner kebab"
+  },
+  "turkiye-mercimek-corbasi": {
+   "wiki": "Lentil soup",
+   "queries": [
+    "Mercimek çorbası"
+   ]
+  },
+  "turkiye-lahmacun": {
+   "wiki": "Lahmacun"
+  },
+  "turkiye-iskender": {
+   "wiki": "İskender kebap"
+  },
+  "turkiye-menemen": {
+   "wiki": "Menemen (food)"
+  },
+  "turkiye-manti": {
+   "wiki": "Manti (food)"
+  },
+  "turkiye-balik-ekmek": {
+   "wiki": "Balık ekmek"
+  },
+  "turkiye-pide": {
+   "wiki": "Pide"
+  },
+  "egypt-koshari": {
+   "wiki": "Koshary"
+  },
+  "egypt-ful-medames": {
+   "wiki": "Ful medames"
+  },
+  "egypt-ta-ameya": {
+   "wiki": "Falafel",
+   "queries": [
+    "Taameya",
+    "Egyptian falafel"
+   ]
+  },
+  "egypt-molokhia": {
+   "wiki": "Mulukhiyah"
+  },
+  "egypt-mahshi": {
+   "wiki": "Mahshi"
+  },
+  "egypt-shawarma": {
+   "wiki": "Shawarma"
+  },
+  "egypt-kofta": {
+   "wiki": "Kofta",
+   "queries": [
+    "Kofta Egypt"
+   ]
+  },
+  "egypt-samak-mashwi": {
+   "wiki": "Egyptian cuisine",
+   "queries": [
+    "Grilled fish Egypt",
+    "Samak mashwi"
+   ]
+  },
+  "morocco-tajine": {
+   "wiki": "Tajine"
+  },
+  "morocco-couscous": {
+   "wiki": "Couscous"
+  },
+  "morocco-harira": {
+   "wiki": "Harira"
+  },
+  "morocco-pastilla": {
+   "wiki": "Pastilla"
+  },
+  "morocco-tanjia": {
+   "wiki": "Tanjia"
+  },
+  "morocco-kefta": {
+   "wiki": "Kofta",
+   "queries": [
+    "Kefta Morocco"
+   ]
+  },
+  "morocco-zaalouk": {
+   "wiki": "Zaalouk"
+  },
+  "morocco-bissara": {
+   "wiki": "Bissara"
+  },
+  "india-dal": {
+   "wiki": "Dal"
+  },
+  "india-paneer": {
+   "wiki": "Paneer"
+  },
+  "india-biryani": {
+   "wiki": "Biryani"
+  },
+  "india-chole": {
+   "wiki": "Chana masala"
+  },
+  "india-thali": {
+   "wiki": "Thali",
+   "queries": [
+    "Indian thali"
+   ]
+  },
+  "india-dosa": {
+   "wiki": "Dosa (food)"
+  },
+  "india-tandoori-chicken": {
+   "wiki": "Tandoori chicken"
+  },
+  "india-aloo-gobi": {
+   "wiki": "Aloo gobi"
+  },
+  "indonesia-nasi-goreng": {
+   "wiki": "Nasi goreng"
+  },
+  "indonesia-mie-goreng": {
+   "wiki": "Mie goreng"
+  },
+  "indonesia-sate-ayam": {
+   "wiki": "Satay",
+   "queries": [
+    "Sate ayam"
+   ]
+  },
+  "indonesia-rendang": {
+   "wiki": "Rendang"
+  },
+  "indonesia-gado-gado": {
+   "wiki": "Gado-gado"
+  },
+  "indonesia-bakso": {
+   "wiki": "Bakso"
+  },
+  "indonesia-babi-guling": {
+   "wiki": "Babi guling"
+  },
+  "indonesia-tempe-goreng": {
+   "wiki": "Tempeh",
+   "queries": [
+    "Tempe goreng"
+   ]
+  },
+  "malaysia-nasi-lemak": {
+   "wiki": "Nasi lemak"
+  },
+  "malaysia-char-kway-teow": {
+   "wiki": "Char kway teow"
+  },
+  "malaysia-roti-canai": {
+   "wiki": "Roti canai"
+  },
+  "malaysia-laksa": {
+   "wiki": "Laksa",
+   "queries": [
+    "Asam laksa",
+    "Curry laksa"
+   ]
+  },
+  "malaysia-satay": {
+   "wiki": "Satay",
+   "queries": [
+    "Satay Malaysia",
+    "Satay Kajang"
+   ]
+  },
+  "malaysia-nasi-kandar": {
+   "wiki": "Nasi kandar"
+  },
+  "malaysia-hokkien-mee": {
+   "wiki": "Hokkien mee",
+   "queries": [
+    "Hokkien mee Kuala Lumpur",
+    "Hokkien char mee"
+   ]
+  },
+  "malaysia-mee-goreng-mamak": {
+   "wiki": "Mee goreng",
+   "queries": [
+    "Mee goreng mamak"
+   ]
+  }
+ }
+}

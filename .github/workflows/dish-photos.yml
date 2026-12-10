@@ -1,0 +1,38 @@
+name: Dish photos and menu sources
+
+# Facts, contact sheets and picked photos for Read the menu (scripts/dish-photos.mjs).
+# Push seeds/dishes/request.json on a claude/** branch to run it. Results are committed back;
+# delete seeds/dishes/sheets, facts.json and candidates.json before merging.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['seeds/dishes/request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dish-photos-${{ github.ref }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save sharp@0.34.3
+      - run: node scripts/dish-photos.mjs
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/dish-photos.json images/dishes seeds/dishes
+          git diff --cached --quiet && exit 0
+          git commit -m "Dish photos and menu sources (automated)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:${{ github.ref_name }}
