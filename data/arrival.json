@@ -6665,6 +6665,253 @@
           "url": "https://www.nationalrail.co.uk/stations/cambridge/"
         }
       ]
+    },
+    "bologna": {
+      "hubs": [
+        {
+          "code": "BLQ",
+          "name": "Bologna Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Bologna Centrale",
+              "min": [7, 10],
+              "cost": [12.8, 12.8],
+              "line": "Marconi Express",
+              "easy": true,
+              "note": "Tap a bank card at the gate"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 25],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://marconiexpress.it/en/tickets/fares"
+        }
+      ]
+    },
+    "verona": {
+      "hubs": [
+        {
+          "code": "VRN",
+          "name": "Verona Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Verona Porta Nuova",
+              "min": [15, 20],
+              "cost": [6, 6],
+              "line": "Verona Airlink",
+              "easy": true,
+              "note": "Buy in the Trenitalia app or at the airport"
+            },
+            {
+              "by": "taxi",
+              "to": "Piazza Bra",
+              "min": [15, 25],
+              "cost": [30, 40]
+            }
+          ],
+          "url": "https://www.trenitalia.com/en/connections/verona-airlink.html"
+        }
+      ]
+    },
+    "turin": {
+      "hubs": [
+        {
+          "code": "TRN",
+          "name": "Turin Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Porta Susa and Porta Nuova",
+              "min": [30, 45],
+              "cost": [7.5, 7.5],
+              "easy": true,
+              "note": "Arriva airport bus; express runs under 30 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [25, 35],
+              "cost": [40, 55]
+            }
+          ],
+          "url": "https://www.aeroportoditorino.it/en/tomove/parking-transport/by-bus"
+        }
+      ]
+    },
+    "palermo": {
+      "hubs": [
+        {
+          "code": "PMO",
+          "name": "Palermo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Politeama and Centrale station",
+              "min": [45, 75],
+              "cost": [6.3, 6.3],
+              "line": "Prestia e Comandè",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Palermo Centrale",
+              "min": [35, 40],
+              "cost": [6.8, 6.8],
+              "note": "Not every half hour: check the time"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [30, 45],
+              "cost": [35, 45],
+              "note": "Agree the fixed fare before you get in"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Palermo#Get_in"
+        }
+      ]
+    },
+    "split": {
+      "hubs": [
+        {
+          "code": "SPU",
+          "name": "Split Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Main bus station by the port",
+              "min": [30, 40],
+              "cost": [8, 8],
+              "line": "Airport shuttle",
+              "easy": true,
+              "note": "Leaves 30 to 40 min after each landing"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [25, 35],
+              "cost": [35, 50]
+            }
+          ],
+          "url": "https://plesoprijevoz.hr/en/split-croatia"
+        }
+      ]
+    },
+    "thessaloniki": {
+      "hubs": [
+        {
+          "code": "SKG",
+          "name": "Makedonia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre and rail station",
+              "min": [40, 60],
+              "cost": [2, 2],
+              "line": "X1",
+              "easy": true,
+              "note": "Ticket booth or machine in arrivals, by exit 4"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 30],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-294"
+        }
+      ]
+    },
+    "dresden": {
+      "hubs": [
+        {
+          "code": "DRS",
+          "name": "Dresden Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Neustadt and Hauptbahnhof",
+              "min": [15, 25],
+              "cost": [3.6, 3.6],
+              "line": "S2",
+              "easy": true,
+              "note": "A Dresden zone ticket covers it"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [20, 25],
+              "cost": [25, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Dresden#Get_in"
+        }
+      ]
+    },
+    "nuremberg": {
+      "hubs": [
+        {
+          "code": "NUE",
+          "name": "Nuremberg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Hauptbahnhof",
+              "min": [12, 13],
+              "cost": [3.9, 3.9],
+              "line": "U2",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 20],
+              "cost": [20, 30]
+            }
+          ],
+          "url": "https://www.vgn.de/en/getting-around/nuernberg-airport/"
+        }
+      ]
+    },
+    "kaohsiung": {
+      "hubs": [
+        {
+          "code": "KHH",
+          "name": "Kaohsiung Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Formosa Boulevard",
+              "min": [18, 20],
+              "cost": [35, 35],
+              "line": "Red line",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 30],
+              "cost": [300, 500]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaohsiung#Get_in"
+        }
+      ]
     }
   }
 }
