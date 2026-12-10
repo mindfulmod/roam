@@ -32,6 +32,15 @@ test('Japan: marks, dishes and the ticket machine from How eating works', async 
   assert.match(await page.textContent('.mn-cam'), /Japanese offline/);
   const href = await page.$eval('.mn-dish a', (a) => a.href);
   assert.match(href, /google\.com\/search\?tbm=isch&q=R%C4%81men/);
+  // Every dish has its own photo, credited in the fold at the end.
+  const pics = await page.$$eval('.mn-pic img', (a) =>
+    a.map((i) => [i.getAttribute('src'), i.alt]),
+  );
+  assert.equal(pics.length, 8);
+  assert.deepEqual(pics[0], ['images/dishes/japan-ramen.webp', 'Rāmen']);
+  const credits = await page.textContent('.mn-credits');
+  assert.match(credits, /Photo credits[\s\S]*Rāmen[\s\S]*Wikimedia Commons[\s\S]*CC/);
+  assert.equal((await page.$$('.mn-credits li')).length, 8);
   // Nothing picked: no ringed marks, no faded dishes.
   assert.equal((await page.$$('.mn-watch, .mn-no')).length, 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -62,7 +71,8 @@ test('vegetarian picks ring the meat marks and sink meat dishes to the end', asy
     order,
     [...order].sort((a, b) => a - b),
   );
-  assert.match(await page.textContent('.mn-dish:first-child'), /ข้าวผัด/);
+  // Every Thai everyday dish has meat, fish or shrimp (even fried rice): all fade, in order.
+  assert.match(await page.textContent('.mn-dish:first-child'), /ผัดไทย/);
   assert.match(
     await page.$eval('.mn-no .mn-tags', (e) => e.getAttribute('aria-label')),
     /you don’t eat/,

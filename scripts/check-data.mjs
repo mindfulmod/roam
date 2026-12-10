@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGIONS, TYPES } from './add-city.mjs';
 import { costModel } from './day-costs.mjs';
+import { dishSlug } from './dish-slug.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
@@ -337,6 +338,7 @@ for (const id of meta.cityOrder) {
 {
   const mn = await readJson('data/menu.json'),
     fd = await readJson('data/food.json'),
+    dishPhotos = await readJson('data/dish-photos.json'),
     ph = await readJson('data/phrases.json'),
     SPOT = ['chicken', 'pork', 'beef', 'fish', 'shell', 'veg', 'egg', 'spicy'],
     STEP_ICONS = ['coin', 'grid', 'receipt', 'card'],
@@ -370,6 +372,13 @@ for (const id of meta.cityOrder) {
         d[3].some((t) => !SPOT.includes(t))
       )
         err(`menu ${k}: dish [local, latin, meaning <=48, tags] ${d[0]}`);
+    // Each dish's own photo (scripts/dish-photos.mjs), saved locally with its credits.
+    for (const d of m.dishes || []) {
+      const ph = dishPhotos[dishSlug(k, d[1] || d[0])];
+      if (!ph) err(`menu ${k}: no photo for ${d[1] || d[0]} (scripts/dish-photos.mjs)`);
+      else if (!existsSync(path.join(root, ph.data)) || !ph.author || !ph.license || !ph.url)
+        err(`menu ${k}: photo for ${d[1] || d[0]} needs a local file, author, licence and page`);
+    }
     if (m.steps) {
       if (!m.steps.title || !m.steps.rows?.length || m.steps.rows.length > 3)
         err(`menu ${k}: steps title + 1-3 rows`);
