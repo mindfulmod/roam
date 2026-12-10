@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "note": "hills 0 flat 1 some 2 steep. ground 0 smooth 1 some gravel or cobbles 2 cobbles and steps. lift 0 few 1 some 2 most 3 all stations step-free (lw says it). places: [climb 0 easy 1 some 2 steep, what it is, easier way].",
   "cities": {
     "tokyo": {
@@ -867,6 +867,490 @@
         ["train", "Trains link the villages"],
         ["ship", "Boats too, in summer"]
       ]
+    },
+    "dubai": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every metro and tram station is step-free",
+      "easy": [
+        ["train", "Metro and tram are level, with lifts and a Gold class seat"],
+        ["taxi", "Taxis are cheap; outdoor walks are hard in summer heat"]
+      ],
+      "rest": "Air-cooled malls and hotel lobbies to sit in; shade is scarce outdoors."
+    },
+    "abu-dhabi": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [
+        ["taxi", "Sights are far apart: taxis are cheap and air-cooled"],
+        ["bus", "City buses are low-floor and cooled"]
+      ],
+      "rest": "Air-cooled malls and hotel lobbies to sit in; shade is scarce outdoors."
+    },
+    "doha": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every metro station has lifts",
+      "easy": [
+        ["train", "Metro is step-free with lifts at every station"],
+        ["taxi", "Ride apps for the gaps; little shade outside"]
+      ],
+      "rest": "Air-cooled malls and hotel lobbies to sit in; shade is scarce outdoors."
+    },
+    "milan": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 2,
+      "lw": "M3, M4, M5 step-free; M1 and M2 only some stations",
+      "easy": [
+        ["bus", "Low-floor trams and buses cover the centre"],
+        ["train", "Use M3, M4 or M5 when you can"]
+      ],
+      "src": [
+        {
+          "title": "YesMilano: metro accessibility",
+          "url": "https://yesmilano-test.ecaas.comune.milano.it/en/urban-public-transport-accessibility-underground"
+        }
+      ]
+    },
+    "kuala-lumpur": {
+      "hills": 1,
+      "ground": 1,
+      "lift": 2,
+      "lw": "Most rail stations have lifts",
+      "easy": [
+        ["train", "Rail and monorail stations mostly have lifts"],
+        ["taxi", "Grab rides beat broken pavements and the heat"]
+      ],
+      "rest": "Malls with cool air and food courts at most stations."
+    },
+    "las-vegas": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [
+        ["walk", "The Strip is about 6 km long: hotels look closer than they are"],
+        ["taxi", "Rides between resorts save long indoor walks"]
+      ],
+      "rest": "Casinos and malls have seats; outside, shade is rare."
+    },
+    "mexico-city": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 1,
+      "lw": "Lifts at about 76 of 195 metro stations",
+      "easy": [
+        ["taxi", "Ride apps are cheap for longer hops"],
+        ["bus", "Metrobús stations are level with the bus"]
+      ],
+      "rest": "At 2,240 m: go slowly the first day and drink water.",
+      "src": [
+        {
+          "title": "Publimetro: lifts in the Metro (Dec 2024)",
+          "url": "https://www.publimetro.com.mx/noticias/2024/12/26/movilidad-cuantos-elevadores-existen-en-el-metro-de-la-ciudad-de-mexico/"
+        }
+      ]
+    },
+    "santiago": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most metro stations have lifts; some are often broken",
+      "easy": [
+        ["train", "Funicular and cable car up Cerro San Cristóbal"],
+        ["taxi", "Ride apps are cheap for uphill trips"]
+      ],
+      "help": "Lift out of order? Metro staff can call a free taxi to the next working station.",
+      "src": [
+        {
+          "title": "Meganoticias: Metro free taxis when lifts fail (May 2026)",
+          "url": "https://www.meganoticias.cl/nacional/522012-metro-taxis-gratis-ascensores-escaleras-mecanicas-fuera-servicio-como-funciona-ayuda-13-05-2026.html"
+        }
+      ]
+    },
+    "los-angeles": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every Metro rail station has a lift",
+      "easy": [
+        ["car", "Sights are far apart: plan rides, not walks"],
+        ["bus", "DASH buses climb to Griffith Observatory"]
+      ]
+    },
+    "sydney": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most central stations have lifts; Metro all step-free",
+      "easy": [
+        ["ship", "Ferries are a seated way to see the harbour"],
+        ["train", "Metro stations are all step-free"]
+      ]
+    },
+    "miami": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every Metrorail and Metromover station has a lift",
+      "easy": [
+        ["train", "Free Metromover loops downtown"],
+        ["taxi", "Ride apps between beach and mainland"]
+      ],
+      "rest": "Air-cooled malls and hotel lobbies to sit in; shade is scarce outdoors."
+    },
+    "honolulu": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [
+        ["bus", "TheBus has ramps and covers the island"],
+        ["walk", "Waikīkī is flat with a long beach path"]
+      ]
+    },
+    "brussels": {
+      "hills": 1,
+      "ground": 2,
+      "lift": 1,
+      "lw": "Only some metro stations have lifts",
+      "easy": [
+        ["bus", "Low-floor trams and buses are often easier than the metro"],
+        ["walk", "Cobbles round the Grand-Place; the upper town is uphill"]
+      ]
+    },
+    "frankfurt": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most U- and S-Bahn stations have lifts",
+      "easy": [
+        ["bus", "Low-floor trams link the old town and museum bank"],
+        ["walk", "Flat centre; the riverside is level"]
+      ]
+    },
+    "hamburg": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 2,
+      "lw": "Most U- and S-Bahn stations have lifts",
+      "easy": [
+        ["ship", "Harbour ferries take a normal transit ticket"],
+        ["walk", "Flat streets round the Alster and Speicherstadt"]
+      ]
+    },
+    "warsaw": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 3,
+      "lw": "Every metro station has a lift",
+      "easy": [
+        ["train", "Every metro station has a lift"],
+        ["bus", "Low-floor buses on almost every line"]
+      ],
+      "src": [
+        {
+          "title": "EMTA: Warsaw transport without barriers",
+          "url": "https://www.emta.com/news/warsaw-transport-without-barriers/"
+        }
+      ]
+    },
+    "helsinki": {
+      "hills": 0,
+      "ground": 1,
+      "lift": 3,
+      "lw": "Every metro station has a lift",
+      "easy": [
+        ["bus", "Low-floor trams cross the centre"],
+        ["ship", "Suomenlinna ferry is a normal transit ticket"]
+      ]
+    },
+    "tallinn": {
+      "hills": 1,
+      "ground": 2,
+      "easy": [
+        ["walk", "Old Town is cobbled; Pikk jalg is the gentler lane up Toompea"],
+        ["taxi", "Ride apps are cheap for the hill"]
+      ]
+    },
+    "riga": {
+      "hills": 0,
+      "ground": 2,
+      "easy": [
+        ["walk", "Old Town is flat but cobbled"],
+        ["bus", "Low-floor trams for the Art Nouveau district"]
+      ]
+    },
+    "ljubljana": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["train", "Funicular up to the castle"],
+        ["bus", "Free electric Kavalir carts in the car-free centre"]
+      ]
+    },
+    "zagreb": {
+      "hills": 1,
+      "ground": 1,
+      "easy": [
+        ["train", "Funicular up to the Upper Town in a minute"],
+        ["bus", "Trams cover the lower town"]
+      ]
+    },
+    "malaga": {
+      "hills": 1,
+      "ground": 0,
+      "easy": [
+        ["bus", "Bus 35 climbs to Gibralfaro castle; walk down"],
+        ["walk", "The centre and port promenade are flat"]
+      ]
+    },
+    "sapporo": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Lifts at every subway station",
+      "easy": [
+        ["train", "Ropeway and mini cable car do the Mount Moiwa climb"],
+        ["walk", "Underground walkways link Odori and the station"]
+      ],
+      "help": "Tell station staff where you’re going: they bring a ramp and call ahead so help meets you.",
+      "rest": "Benches in stations and parks; konbini and cafés on most corners.",
+      "bags": "Send big bags to the next stay (takkyubin) and ride with a small one.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
+    },
+    "fukuoka": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Lifts at every subway station",
+      "easy": [
+        ["train", "Subway runs flat from airport to centre"],
+        ["taxi", "Taxis are easy for the yatai at night"]
+      ],
+      "help": "Tell station staff where you’re going: they bring a ramp and call ahead so help meets you.",
+      "rest": "Benches in stations and parks; konbini and cafés on most corners.",
+      "bags": "Send big bags to the next stay (takkyubin) and ride with a small one.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
+    },
+    "nagoya": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Lifts at every subway station",
+      "easy": [
+        ["bus", "Me-guru loop bus stops by the castle and sights"],
+        ["taxi", "Taxis for Atsuta and Osu Kannon"]
+      ],
+      "help": "Tell station staff where you’re going: they bring a ramp and call ahead so help meets you.",
+      "rest": "Benches in stations and parks; konbini and cafés on most corners.",
+      "bags": "Send big bags to the next stay (takkyubin) and ride with a small one.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
+    },
+    "okinawa": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Every monorail station has a lift",
+      "easy": [
+        ["train", "Monorail runs from the airport to Shuri"],
+        ["car", "Out of Naha, a car or tour bus beats waiting"]
+      ],
+      "help": "Tell station staff where you’re going: they bring a ramp and call ahead so help meets you.",
+      "rest": "Shade is scarce in summer; konbini and cafés to cool off.",
+      "bags": "Send big bags to the next stay (takkyubin) and ride with a small one.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
+    },
+    "macau": {
+      "hills": 1,
+      "ground": 2,
+      "easy": [
+        ["walk", "Old town has stone mosaic lanes and steps"],
+        ["bus", "Free casino shuttles link the ferry and Cotai"]
+      ]
+    },
+    "penang": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["walk", "George Town is flat; pavements come and go"],
+        ["taxi", "Grab is cheap in the heat"]
+      ],
+      "rest": "Kopitiams (coffee shops) on every street to sit and cool off."
+    },
+    "phuket": {
+      "hills": 1,
+      "ground": 1,
+      "easy": [
+        ["taxi", "Sights are spread out; book rides, not walks"],
+        ["ship", "Island boats: ask for help on and off at the pier"]
+      ]
+    },
+    "auckland": {
+      "hills": 1,
+      "ground": 0,
+      "easy": [
+        ["ship", "Ferries to Devonport and the islands are seated"],
+        ["bus", "Buses kneel; ask the driver"]
+      ]
+    },
+    "wellington": {
+      "hills": 2,
+      "ground": 0,
+      "easy": [
+        ["train", "Cable car climbs to the Botanic Garden"],
+        ["walk", "The waterfront is flat; streets behind are steep"]
+      ]
+    },
+    "queenstown": {
+      "hills": 1,
+      "ground": 0,
+      "easy": [
+        ["train", "Skyline Gondola does the climb"],
+        ["walk", "The lakefront path is flat and smooth"]
+      ]
+    },
+    "medellin": {
+      "hills": 2,
+      "ground": 0,
+      "easy": [
+        ["train", "Metrocable gondolas climb the hillsides"],
+        ["walk", "Comuna 13 has outdoor escalators up the slope"]
+      ]
+    },
+    "bogota": {
+      "hills": 1,
+      "ground": 1,
+      "easy": [
+        ["train", "Cable car or funicular up Monserrate"],
+        ["taxi", "Ride apps are cheap; at 2,600 m walk slowly"]
+      ],
+      "rest": "At 2,600 m: rest more the first day."
+    },
+    "cartagena": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["walk", "Old town is flat; kerbs are high and pavements narrow"],
+        ["taxi", "Taxis for San Felipe and La Popa"]
+      ],
+      "rest": "Go out early and late; rest in the midday heat."
+    },
+    "oaxaca": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["walk", "Andador Macedonio Alcalá is flat and car-free"],
+        ["taxi", "Taxis are cheap; at 1,550 m pace yourself"]
+      ]
+    },
+    "tel-aviv": {
+      "hills": 0,
+      "ground": 0,
+      "lift": 3,
+      "lw": "Light rail stations all have lifts",
+      "easy": [
+        ["walk", "The beach promenade is long and flat"],
+        ["taxi", "Taxis or Gett up to Old Jaffa"]
+      ]
+    },
+    "tbilisi": {
+      "hills": 2,
+      "ground": 2,
+      "lift": 0,
+      "lw": "Deep metro with escalators only",
+      "easy": [
+        ["train", "Cable car from Rike Park up to Narikala"],
+        ["taxi", "Bolt rides are cheap: ride up, walk down"]
+      ]
+    },
+    "glasgow": {
+      "hills": 1,
+      "ground": 0,
+      "lift": 0,
+      "lw": "Subway: only a few stations are step-free",
+      "easy": [
+        ["bus", "Buses are step-free; easier than the subway"],
+        ["taxi", "Black cabs take a wheelchair"]
+      ]
+    },
+    "bordeaux": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["bus", "Low-floor trams run along the river and old town"],
+        ["walk", "The quays are long, flat and smooth"]
+      ]
+    },
+    "san-sebastian": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [
+        ["walk", "La Concha promenade is flat"],
+        ["train", "Funicular up Monte Igueldo"]
+      ]
+    },
+    "agra": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["taxi", "Electric carts run the last stretch to the Taj gates"],
+        ["car", "A driver for the day saves long hot walks"]
+      ]
+    },
+    "varanasi": {
+      "hills": 1,
+      "ground": 2,
+      "easy": [
+        ["ship", "See the ghats from a boat: no steps"],
+        ["walk", "Ghat steps are steep; old lanes are narrow"]
+      ]
+    },
+    "fez": {
+      "hills": 2,
+      "ground": 2,
+      "easy": [
+        ["walk", "Start at Bab Boujloud, at the top, and walk downhill"],
+        ["taxi", "Petit taxis wait at the medina gates"]
+      ],
+      "rest": "Riad courtyards and cafés are calm places to sit."
+    },
+    "quito": {
+      "hills": 2,
+      "ground": 1,
+      "lift": 3,
+      "lw": "The new metro line has lifts at every station",
+      "easy": [
+        ["train", "TelefériQo cable car climbs to 3,900 m"],
+        ["taxi", "Taxis are cheap; at 2,850 m walk slowly"]
+      ]
+    },
+    "luang-prabang": {
+      "hills": 0,
+      "ground": 1,
+      "easy": [
+        ["walk", "The old town peninsula is flat"],
+        ["taxi", "Tuk-tuks for the waterfall and caves"]
+      ]
     }
   },
   "places": {
@@ -1249,6 +1733,138 @@
       2,
       "Steep, slippery steps down into the terraces",
       "The view from the road cafés at the top"
-    ]
+    ],
+    "milan-duomo-and-rooftops": [
+      1,
+      "Rooftop terraces: lift ticket or about 250 steps",
+      "Buy the lift ticket; a few steps remain at the top"
+    ],
+    "kuala-lumpur-batu-caves": [
+      2,
+      "272 steep steps up to the cave temple",
+      "The temples at the foot need no climb"
+    ],
+    "santiago-san-cristobal": [
+      2,
+      "A steep hill: about an hour on foot",
+      "The funicular and cable car ride to the top"
+    ],
+    "mexico-city-chapultepec-castle": [
+      1,
+      "A steep paved road up the hill",
+      "A small tourist train runs up"
+    ],
+    "mexico-city-teotihuacan": [
+      2,
+      "A long, sunny site at 2,300 m; pyramids are steep",
+      "Walk the flat Avenue of the Dead and skip the climbs"
+    ],
+    "los-angeles-los-angeles-griffith": [
+      1,
+      "On a hill; paths up from the car parks",
+      "DASH Observatory bus stops at the door"
+    ],
+    "sydney-bondi-coogee-walk": [
+      1,
+      "6 km cliff path with many steps",
+      "Walk just Bondi to Tamarama and ride back"
+    ],
+    "sydney-blue-mountains": [
+      2,
+      "Steep stairs down into the valley",
+      "Scenic Railway and Skyway ride down and up"
+    ],
+    "honolulu-honolulu-diamond-head": [
+      2,
+      "Steep trail with stairs and a tunnel: about 1 h up",
+      "Go early before the heat; the crater floor is flat"
+    ],
+    "bogota-monserrate": [
+      2,
+      "At 3,150 m: the stair path is steep and long",
+      "Take the cable car or funicular up"
+    ],
+    "medellin-comuna13": [
+      1,
+      "Hillside lanes up the slope",
+      "Outdoor escalators do most of the climb"
+    ],
+    "cartagena-san-felipe": [1, "Ramps and tunnels up the fort hill", "Go early: little shade"],
+    "oaxaca-monte-alban": [
+      1,
+      "Hilltop site with steep platform steps",
+      "The main plaza is level; skip the platforms"
+    ],
+    "tbilisi-tbs-narikala": [
+      2,
+      "Steep walk up to the fortress",
+      "Cable car from Rike Park goes up"
+    ],
+    "glasgow-glasgow-cathedral": [
+      1,
+      "The Necropolis behind is a steep hill",
+      "The cathedral itself is level"
+    ],
+    "san-sebastian-monte-igueldo": [
+      1,
+      "Hill at the end of the bay",
+      "An old funicular goes to the top"
+    ],
+    "fez-fes-el-bali-medina": [
+      1,
+      "Steep, uneven lanes and no cars",
+      "Enter at Bab Boujloud and walk downhill"
+    ],
+    "penang-penang-kek-lok-si": [
+      1,
+      "Hillside temple with many steps",
+      "An inclined lift goes up to the Guan Yin statue"
+    ],
+    "phuket-big-buddha": [1, "Hilltop on a steep road", "A taxi to the top car park"],
+    "macau-macau-st-pauls": [
+      1,
+      "A wide stone stairway up to the facade",
+      "Fine to view from the foot of the steps"
+    ],
+    "tallinn-tll-toompea": [
+      1,
+      "Steep cobbled lanes up the hill",
+      "Pikk jalg is a slope; Lühike jalg is steps"
+    ],
+    "ljubljana-lju-castle": [
+      1,
+      "Steep paths up the castle hill",
+      "The funicular from the old town takes a minute"
+    ],
+    "zagreb-zag-stmarks": [
+      1,
+      "Upper Town sits on a steep hill",
+      "The funicular rides up from Ilica"
+    ],
+    "malaga-malaga-alcazaba": [
+      2,
+      "Steep paths up to Gibralfaro castle",
+      "Bus 35 goes up; walk down through the Alcazaba"
+    ],
+    "varanasi-varanasi-dashashwamedh": [
+      1,
+      "Steep ghat steps down to the river",
+      "Watch the evening ceremony from a boat"
+    ],
+    "quito-basilica": [2, "Tower climb on steep ladders", "The lower balconies need fewer steps"],
+    "okinawa-okinawa-shuri": [1, "Stone slopes and steps up to the castle"],
+    "sapporo-mount-moiwa": [0, "Ropeway and mini cable car do the whole climb"],
+    "wellington-wlg-victoria": [
+      1,
+      "Steep walk up from town",
+      "A taxi or bus 20 goes to the lookout"
+    ],
+    "queenstown-queenstown-hill": [
+      2,
+      "Steep track, about 1 h up",
+      "The gondola gives a similar view with no climb"
+    ],
+    "auckland-auckland-rangitoto": [2, "Lava-rock path to the summit, about 1 h up"],
+    "helsinki-hel-suomenlinna": [1, "Gravel paths and cobbles across the islands"]
   }
 }
