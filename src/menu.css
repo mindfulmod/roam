@@ -225,6 +225,8 @@
   padding: 2px 0 6px;
 }
 .mn-diets {
+  flex-wrap: wrap;
+  overflow: visible;
   margin: 0 0 10px;
 }
 .mn-asks {
