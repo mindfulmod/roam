@@ -6,8 +6,10 @@
 //     sooner in busy weeks (June to August, late December)
 //   - when tickets open: famous sights that only sell a set time ahead get the day they open,
 //     worked out from the day they sit on in the plan (Ghibli Museum on the 10th of the month
-//     before, Colosseum 30 days ahead...). Japan's trains open one month before, so no need
-//     to book them early.
+//     before, Colosseum 30 days ahead...). A set release hour shows in the phone's own time
+//     ("Opens 9 Jun at 9 pm (10 am in Japan)"): from Toronto, Ghibli opens the evening before.
+//   - trains: the day each line's seats go on sale, from data/moves.json (src/moveday.js, the
+//     same as Ready to go's "Train seats" row).
 //   - what can wait: the count of places that need no booking, and the things to sort on arrival,
 //     plus how to keep bookings free to change.
 // The same opening days show in Ready to go's "Book ahead" row (src/ready.js).
@@ -17,7 +19,9 @@
 const BW_OPEN = {
   'tokyo-ghibli-museum': {
     m10: 1,
-    at: '10:00 Japan time',
+    tz: 'Asia/Tokyo',
+    h: 10,
+    where: 'Japan',
     src: 'https://ghibli-museum.jp/en/tickets/',
   },
   'rome-colosseum-and-roman-forum': {
@@ -28,9 +32,12 @@ const BW_OPEN = {
     d: 60,
     src: 'https://www.toureiffel.paris/en/news/visit/all-our-tips-buying-ticket-visit-eiffel-tower',
   },
+  // Each Tuesday releases the Monday-to-Sunday week six weeks later (10 Nov 2026 sold 21-27 Dec).
   'amsterdam-anne-frank-house': {
-    tue: 42,
-    at: '10:00 Amsterdam time',
+    tue: 41,
+    tz: 'Europe/Amsterdam',
+    h: 10,
+    where: 'Amsterdam',
     src: 'https://www.annefrank.org/en/museum/tickets/',
   },
   'cusco-machu-picchu': {
@@ -48,8 +55,26 @@ const bwDay = (iso, n) => {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 };
-const bwFmt = (iso) =>
-  dateGB(new Date(iso + 'T12:00:00Z'), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// "26 Apr"; a day more than ~10 months off keeps its year ("14 Jan 2028"), or it reads as this one.
+const bwFmt = (iso, today = tlToday()) =>
+  dateGB(new Date(iso + 'T12:00:00Z'), {
+    day: 'numeric',
+    month: 'short',
+    ...(Date.parse(iso) - Date.parse(today) > 300 * 864e5 ? { year: 'numeric' } : {}),
+    timeZone: 'UTC',
+  });
+// "9 pm", "10:30 am".
+const bwClock = (d) => {
+  const h = d.getHours(),
+    m = d.getMinutes();
+  return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`;
+};
+// The moment a timed release opens (h o'clock in the venue's zone), as ms.
+function bwAt(x) {
+  const guess = Date.parse(`${x.open}T${String(x.h).padStart(2, '0')}:00:00Z`);
+  return typeof jlOffset === 'function' ? guess - jlOffset(x.tz, guess) * 60e3 : guess;
+}
+const bwIsOpen = (x, today = tlToday()) => (x.tz ? Date.now() >= bwAt(x) : x.open <= today);
 // Busy weeks book up sooner: summer holidays and the end of the year.
 const bwBusy = (iso) => {
   const m = +iso.slice(5, 7),
@@ -74,25 +99,30 @@ function bwOpens(id, visit) {
   if (r.m10) {
     const d = new Date(visit.slice(0, 7) + '-10T12:00:00Z');
     d.setUTCMonth(d.getUTCMonth() - 1);
-    return { open: d.toISOString().slice(0, 10), at: r.at, src: r.src };
+    return { open: d.toISOString().slice(0, 10), tz: r.tz, h: r.h, where: r.where, src: r.src };
   }
   if (r.d) return { open: bwDay(visit, -r.d), src: r.src };
   if (r.tue) {
-    // The Tuesday on or before six weeks ahead.
-    const d = new Date(bwDay(visit, -r.tue) + 'T12:00:00Z');
-    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 5) % 7));
-    return { open: d.toISOString().slice(0, 10), at: r.at, src: r.src };
+    // The Monday of the visit's week, less 41 days, is the Tuesday that sells it.
+    const v = new Date(visit + 'T12:00:00Z');
+    v.setUTCDate(v.getUTCDate() - ((v.getUTCDay() + 6) % 7) - r.tue);
+    return { open: v.toISOString().slice(0, 10), tz: r.tz, h: r.h, where: r.where, src: r.src };
   }
   const lead = r.peak.includes(+visit.slice(5, 7)) ? r.lead : r.off;
   return { by: bwDay(visit, -lead), src: r.src };
 }
 
-// The first day this trip rides a train in Japan, if it does (seats open one month before).
+// The first day this trip rides a train in Japan, if it does, for a line moves.json lacks.
 function bwJapanTrain() {
   if (!S.startDate) return '';
   let i = 0;
   for (const d of rdDayList()) {
-    if (d.to && d.city.country === 'Japan' && /train|rail|shinkansen/i.test(d.leg?.mode || ''))
+    if (
+      d.to &&
+      d.city.country === 'Japan' &&
+      /train|rail|shinkansen/i.test(d.leg?.mode || '') &&
+      !(typeof tvLeg === 'function' && tvLeg(d.city, d.to))
+    )
       return bwDay(S.startDate, i);
     i++;
   }
@@ -110,14 +140,27 @@ function bwWhen(id) {
     return today >= by ? 'Now is a good time' : `By ${bwFmt(by)}${busy ? ' · busy season' : ''}`;
   }
   if (id === 'pl-trains') {
+    // Each line's own sale day (Smart EX a year ahead, Eurostar ~10 months, Japan's JR a month).
+    const row = typeof tvReadyRow === 'function' && tvReadyRow();
+    if (row) return /^(\d+) of \1 open/.test(row.short) ? 'Open to book now' : row.short;
     const t = bwJapanTrain();
-    if (!t) return '';
-    const open = bwDay(t, -30);
+    if (!t) {
+      // Every ride is a known line with no seats to book (Kyoto to Osaka): say so.
+      const rides = rdDayList().filter((d) => d.to);
+      return rides.length &&
+        typeof tvLeg === 'function' &&
+        rides.every((d) => tvLeg(d.city, d.to)?.seat === 'free')
+        ? 'No seats to book'
+        : '';
+    }
+    // JR: the same day a month before (31 Mar sells from 1 Mar).
+    const open = typeof tvMonthBefore === 'function' ? tvMonthBefore(t) : bwDay(t, -30);
     return today >= open ? 'Seats are open' : `Seats open ${bwFmt(open)}`;
   }
   if (id === 'rd-book') {
-    const opens = bwTickets().filter((x) => x.open && x.open > today);
-    return opens.length ? `First opens ${bwFmt(opens[0].open)}` : '';
+    const opens = bwTickets().filter((x) => x.open && !bwIsOpen(x, today));
+    const x = opens[0];
+    return x ? `First opens ${bwFmt(x.tz ? tlToday(new Date(bwAt(x))) : x.open, today)}` : '';
   }
   return '';
 }
@@ -133,10 +176,17 @@ function bwTickets() {
   return out.sort((a, b) => (a.open || a.by).localeCompare(b.open || b.by));
 }
 
-// "Opens 10 Jun, 10:00 Japan time" / "Open now" / "Book by 3 Apr".
+// "Opens 14 Apr" / "Opens 9 Jun at 9 pm (10 am in Japan)" / "Open now" / "Book by 3 Apr".
+// A set hour shows in the phone's own time, so the day can be the evening before.
 function bwTicketLine(x, today = tlToday()) {
-  if (x.by) return today >= x.by ? 'Book now' : `Book by ${bwFmt(x.by)}`;
-  return x.open > today ? `Opens ${bwFmt(x.open)}${x.at ? `, ${x.at}` : ''}` : 'Open now';
+  if (x.by) return today >= x.by ? 'Book now' : `Book by ${bwFmt(x.by, today)}`;
+  if (bwIsOpen(x, today)) return 'Open now';
+  if (!x.tz) return `Opens ${bwFmt(x.open, today)}`;
+  const at = new Date(bwAt(x)),
+    day = tlToday(at),
+    there = `${x.h % 12 || 12} ${x.h < 12 ? 'am' : 'pm'}`,
+    here = bwClock(at);
+  return `Opens ${day === today ? 'today' : bwFmt(day, today)} at ${here}${here === there && day === x.open ? '' : ` (${there} in ${x.where})`}`;
 }
 
 const bwTicketList = (list) =>
@@ -150,7 +200,9 @@ const bwTicketList = (list) =>
 // Below the Book list: tickets that open on a set day, then two quiet folds.
 function bwExtraHtml() {
   const tickets = bwTickets(),
-    train = bwJapanTrain(),
+    train = rdDayList().some(
+      (d) => d.to && d.city.country === 'Japan' && /train|rail|shinkansen/i.test(d.leg?.mode || ''),
+    ),
     places = rdDayList().flatMap((d) => d.items || []),
     free = places.filter((p) => !rdMust(p) && p.reservation !== 'Recommended').length,
     us = S.trip.some((id) => C[id]?.country === 'United States');
@@ -159,7 +211,7 @@ function bwExtraHtml() {
     [
       'plane',
       'Flights',
-      'The cheapest fares rarely change. If dates may move, pay a little for one that can.',
+      'The cheapest fares rarely allow changes. If dates may move, pay a little for one that does.',
     ],
     us && [
       'clock',
@@ -169,7 +221,7 @@ function bwExtraHtml() {
     train && [
       'train',
       'Japan trains',
-      'Seats only open one month before. Nothing to do until then.',
+      'Seats rarely sell out outside big holidays. No need to book early.',
     ],
   ].filter(Boolean);
   const later = [

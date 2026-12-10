@@ -22,11 +22,12 @@ const STATE = {
   startDate: '2027-07-10',
   stays: { tokyo: { label: HOSTILE, address: HOSTILE, lat: 35.68, lon: 139.76 } },
 };
-async function at(clock, state = STATE, viewport) {
+async function at(clock, state = STATE, viewport, tz) {
   const page = await openApp(browser, origin, {
     state,
     hash: '#/trip',
     ...(viewport && { viewport }),
+    ...(tz && { tz }),
   });
   await page.clock.install({ time: new Date(clock) });
   await page.reload();
@@ -290,16 +291,16 @@ test('when to book: real dates, ticket opening days, what can wait', async () =>
   const when = await page.$$eval('.ps-book .ps-what small', (s) => s.map((x) => x.textContent));
   assert.equal(when[0], 'Now is a good time', 'flights: 64 days out is past the 75-day mark');
   assert.equal(when[1], 'By 20 Mar', 'stays: 45 days before');
-  // Anne Frank House: the Tuesday six weeks before its day, at 10:00.
+  // Anne Frank House: the Tuesday that sells its week, 10 am there (9 am on a UTC phone).
   const open = await page.textContent('.bw-open');
-  assert.match(open, /Anne Frank House.*Opens 23 Mar, 10:00 Amsterdam time/);
+  assert.match(open, /Anne Frank House.*Opens 23 Mar at 9 am \(10 am in Amsterdam\)/);
   assert.match(open, /Colosseum and Roman Forum.*Opens 14 Apr/);
   assert.match(await page.textContent('.bw-free'), /\d+ of \d+ places: just turn up/);
   assert.equal(await page.locator('.bw-fold').count(), 2);
   assert.deepEqual(page.errors, []);
 });
 
-test('when to book: Japan trains open a month before, busy summer books sooner', async () => {
+test('when to book: Japan trains follow each line sale day, busy summer books sooner', async () => {
   const state = {
     trip: ['tokyo', 'kyoto'],
     days: { tokyo: 4, kyoto: 3 },
@@ -310,7 +311,59 @@ test('when to book: Japan trains open a month before, busy summer books sooner',
   await page.waitForSelector('.ps-book');
   const when = await page.$$eval('.ps-book .ps-what small', (s) => s.map((x) => x.textContent));
   assert.equal(when[0], 'By 1 Apr · busy season');
-  assert.equal(when.at(-1), 'Seats open 14 Jun', 'the Tokyo to Kyoto day, less 30 days');
+  assert.equal(when.at(-1), 'Open to book now', 'Tokyo to Kyoto: Smart EX sells a year ahead');
   assert.match(await page.textContent('.bw-calm'), /Japan trains/);
   assert.deepEqual(page.errors, []);
+});
+
+test('when to book: release hours in the phone time, far dates keep their year', async () => {
+  // From Toronto, the Ghibli Museum's 10 am Japan release is 9 pm the evening before.
+  const japan = {
+    trip: ['tokyo', 'kyoto'],
+    days: { tokyo: 8, kyoto: 3 },
+    startDate: '2027-07-10',
+    checklist: ['pl-days'],
+  };
+  let page = await at('2027-03-01T15:00:00Z', japan, undefined, 'America/Toronto');
+  await page.waitForSelector('.bw-open');
+  assert.match(
+    await page.textContent('.bw-open'),
+    /Ghibli Museum.*Opens 9 Jun at 9 pm \(10 am in Japan\)/,
+  );
+  await page.close();
+  // A Monday at the Anne Frank House is sold by the Tuesday before its week, not a week sooner.
+  const ams = {
+    trip: ['amsterdam'],
+    days: { amsterdam: 3 },
+    startDate: '2027-05-02', // its second day, Monday 3 May
+    checklist: ['pl-days'],
+  };
+  page = await at('2027-03-01T10:00:00Z', ams);
+  await page.waitForSelector('.bw-open');
+  assert.match(await page.textContent('.bw-open'), /Opens 23 Mar/);
+  await page.close();
+  // A trip more than a year off: "By 14 Jan 2028", not a January that reads as next month.
+  const far = {
+    trip: ['tokyo', 'rome'],
+    days: { tokyo: 4, rome: 3 },
+    startDate: '2028-03-29',
+    checklist: ['pl-days'],
+  };
+  page = await at('2026-12-10T15:00:00Z', far, undefined, 'America/Toronto');
+  await page.waitForSelector('.ps-book');
+  const when = await page.$$eval('.ps-book .ps-what small', (s) => s.map((x) => x.textContent));
+  assert.equal(when[0], 'By 14 Jan 2028');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+  // Kyoto to Osaka has no seats to book.
+  const kansai = {
+    trip: ['kyoto', 'osaka'],
+    days: { kyoto: 3, osaka: 3 },
+    startDate: '2027-04-01',
+    checklist: ['pl-days'],
+  };
+  page = await at('2027-01-10T10:00:00Z', kansai);
+  await page.waitForSelector('.ps-book');
+  assert.match(await page.textContent('.ps-book'), /No seats to book/);
+  await page.close();
 });

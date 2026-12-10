@@ -674,6 +674,83 @@ const scenes = {
     state: { ...TRIP, checklist: ['pl-days'] },
     clock: '2027-03-01T10:00:00',
   }),
+  // When to book (#345): Book step with real dates, ticket opening days, year turns, US rule.
+  bwjp: plain('#/trip', {
+    state: {
+      trip: ['tokyo', 'kyoto'],
+      days: { tokyo: 4, kyoto: 3 },
+      startDate: '2027-07-10',
+      checklist: ['pl-days'],
+    },
+    clock: '2027-03-01T10:00:00',
+    shot: '.ps-card',
+  }),
+  bweu: plain('#/trip', {
+    state: {
+      trip: ['amsterdam', 'paris', 'rome'],
+      days: { amsterdam: 3, paris: 3, rome: 3 },
+      startDate: '2027-05-03',
+      checklist: ['pl-days'],
+    },
+    clock: '2027-03-01T10:00:00',
+    tz: 'America/Toronto',
+    shot: '.ps-card',
+    open: ['.bw-fold'],
+  }),
+  bwfar: plain('#/trip', {
+    state: {
+      trip: ['tokyo', 'rome'],
+      days: { tokyo: 4, rome: 3 },
+      startDate: '2028-03-29',
+      checklist: ['pl-days'],
+    },
+    clock: '2026-12-10T10:00:00',
+    tz: 'America/Toronto',
+    shot: '.ps-card',
+  }),
+  bwjan: plain('#/trip', {
+    state: {
+      trip: ['tokyo', 'kyoto'],
+      days: { tokyo: 4, kyoto: 3 },
+      startDate: '2027-01-02',
+      checklist: ['pl-days'],
+    },
+    clock: '2026-12-10T10:00:00',
+    tz: 'America/Toronto',
+    shot: '.ps-card',
+  }),
+  bwus: plain('#/trip', {
+    state: {
+      trip: ['new-york', 'cusco'],
+      days: { 'new-york': 3, cusco: 3 },
+      startDate: '2027-06-20',
+      checklist: ['pl-days'],
+    },
+    clock: '2027-06-01T10:00:00',
+    shot: '.ps-card',
+    open: ['.bw-fold'],
+  }),
+  bwnodate: plain('#/trip', {
+    state: {
+      trip: ['paris', 'rome'],
+      days: { paris: 3, rome: 3 },
+      startDate: '',
+      checklist: ['pl-days'],
+    },
+    clock: '2027-03-01T10:00:00',
+    click: '[data-action="ps-step"][data-id="book"]',
+    shot: '.ps-card',
+  }),
+  bwready: plain('#/trip', {
+    state: {
+      trip: ['amsterdam', 'paris', 'rome'],
+      days: { amsterdam: 3, paris: 3, rome: 3 },
+      startDate: '2027-05-03',
+      checklist: ['pl-days', 'rd-flights', 'rd-stays', 'rd-book'],
+    },
+    clock: '2027-04-20T10:00:00',
+    open: ['.rd-ready', 'details.rd-fold', '[data-keep="rd-book"]'],
+  }),
   wrapfav: plain('#/story/my-trip', { clock: '2027-07-20T10:00:00', js: WRAP }),
   wrapshare: plain('#/story/my-trip', {
     clock: '2027-07-20T10:00:00',
