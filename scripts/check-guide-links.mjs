@@ -99,7 +99,51 @@ async function run(list) {
   return out;
 }
 
-let results = await run([...urls.keys()]);
+// Wikivoyage turns away quick page loads (429), so its pages are checked through its API, 50 at
+// a time: a page that no longer exists comes back as missing.
+async function wikivoyage(list) {
+  const out = new Map();
+  const byHost = new Map();
+  for (const u of list) {
+    const { host, pathname } = new URL(u);
+    const title = decodeURIComponent(pathname.replace(/^\/wiki\//, '')).replace(/_/g, ' ');
+    byHost.set(host, [...(byHost.get(host) || []), [u, title]]);
+  }
+  for (const [host, pairs] of byHost) {
+    for (let i = 0; i < pairs.length; i += 50) {
+      const part = pairs.slice(i, i + 50);
+      const api = `https://${host}/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(part.map((p) => p[1]).join('|'))}`;
+      let j = null;
+      for (let t = 0; t < 4 && !j; t++) {
+        try {
+          const r = await fetch(api, {
+            headers: { 'user-agent': 'TandemRoadsLinkCheck/1.0 (github.com/mindfulmod/roam)' },
+            signal: AbortSignal.timeout(25000),
+          });
+          if (r.ok) j = await r.json();
+        } catch {
+          /* tried again below */
+        }
+        if (!j) await wait(5000 * (t + 1));
+      }
+      const norm = new Map((j?.query?.normalized || []).map((n) => [n.from, n.to]));
+      const missing = new Set(
+        (j?.query?.pages || []).filter((p) => p.missing || p.invalid).map((p) => p.title),
+      );
+      for (const [u, title] of part) {
+        if (!j) out.set(u, 'flaky wikivoyage api');
+        else out.set(u, missing.has(norm.get(title) || title) ? 'dead 404 (no such page)' : 'ok');
+      }
+    }
+  }
+  return out;
+}
+
+const isWv = (u) => /^https:\/\/[a-z]+\.wikivoyage\.org\/wiki\//.test(u);
+let results = new Map([
+  ...(await wikivoyage([...urls.keys()].filter(isWv))),
+  ...(await run([...urls.keys()].filter((u) => !isWv(u)))),
+]);
 const again = [...results]
   .filter(([, r]) => r !== 'ok' && !r.startsWith('blocked'))
   .map(([u]) => u);
