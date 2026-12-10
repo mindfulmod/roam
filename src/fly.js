@@ -163,6 +163,12 @@ function flTakeoff() {
   return m ? +m[1] * 60 + +m[2] : null;
 }
 
+// "What you're owed": the Flight late, bag lost sheet (src/delay.js) for this flight.
+function flOwed(tab) {
+  if (typeof dlOpen !== 'function') return '';
+  return `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="${tab}" data-from="${esc(flFrom)}" data-to="${esc(flCid)}" data-back="1">${icon('shield')} What you’re owed</button></div>`;
+}
+
 function flSheet() {
   const c = C[flCid];
   if (!c) return '';
@@ -188,16 +194,26 @@ function flSheet() {
         .map(
           ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`,
         )
-        .join('')}</ul></details>`
-    : `${flRoad(flInSteps(c))}${abroad ? flAsk(c) : ''}${abroad && c.entry?.form ? `<ul class="en-tiles">${enFormTile(c.entry.form)}</ul>` : ''}${abroad && c.entry?.bring?.length ? `<details class="lv-fold" data-keep="fl-customs"><summary>${icon('ban')}Declare or leave home${icon('down')}</summary><ul class="en-bring">${c.entry.bring.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`).join('')}</ul></details>` : ''}<details class="lv-fold" data-keep="fl-lost"><summary>${icon('bag')}Bag not there?${icon('down')}</summary><ul class="lv-list">${[
-        ['sign', 'Stay in the hall', 'Baggage desk, before you leave'],
-        ['receipt', 'Keep the tag sticker', 'From check-in, on your pass'],
-        ['home', 'They bring it to you', 'Give your stay’s address'],
+        .join(
+          '',
+        )}</ul></details><details class="lv-fold" data-keep="fl-late"><summary>${icon('clock')}Flight late or cancelled?${icon('down')}</summary><ul class="lv-list">${[
+        ['phone', 'Rebook in the app', 'While you queue'],
+        ['receipt', 'Keep receipts', 'Food, hotel, rides'],
       ]
         .map(
           ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`,
         )
-        .join('')}</ul></details>`;
+        .join('')}</ul>${flOwed('flight')}</details>`
+    : `${flRoad(flInSteps(c))}${abroad ? flAsk(c) : ''}${abroad && c.entry?.form ? `<ul class="en-tiles">${enFormTile(c.entry.form)}</ul>` : ''}${abroad && c.entry?.bring?.length ? `<details class="lv-fold" data-keep="fl-customs"><summary>${icon('ban')}Declare or leave home${icon('down')}</summary><ul class="en-bring">${c.entry.bring.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`).join('')}</ul></details>` : ''}<details class="lv-fold" data-keep="fl-lost"><summary>${icon('bag')}Bag not there?${icon('down')}</summary><ul class="lv-list">${[
+        ['sign', 'Stay in the hall', 'Baggage desk, before you leave'],
+        ['receipt', 'Keep the tag sticker', 'From check-in, on your pass'],
+        ['home', 'They bring it to you', 'Give your stay’s address'],
+        ['pencil', 'Write within 21 days', 'Broken bag: 7 days'],
+      ]
+        .map(
+          ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`,
+        )
+        .join('')}</ul>${flOwed('bag')}</details>`;
   const change = `<details class="lv-fold" data-keep="fl-change"><summary>${icon('route')}Changing planes?${icon('down')}</summary><ul class="lv-list">${[
     ['sign', 'Follow Transfers', 'Not Exit, not Baggage'],
     ['list', 'Next gate on the screens', 'Your next flight number'],

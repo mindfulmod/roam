@@ -1,0 +1,121 @@
+/* Flight late, bag lost (src/delay.js). Rides on the Airport sheet's look (src/fly.css): pill tabs,
+   the two-lane road of steps. Each set of rules is a paper ticket with a perforated top and a
+   crooked inked stamp for its name; what you get sits in two-line chips, two to a row. */
+.dl-back {
+  margin: 14px 0 0;
+}
+.dl-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: 650;
+}
+.dl-route .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.dl-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 8px;
+  font-size: 17px;
+}
+.dl-h .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.dl-law {
+  margin: 0 0 12px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--line);
+  border-top: 2px dashed var(--perf, var(--line));
+  border-radius: 4px 4px 14px 14px;
+  background: var(--k-fff-s, transparent);
+}
+.dl-law header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 10px;
+}
+.dl-law header small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.dl-stamp {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 14px;
+  rotate: -2deg;
+}
+.dl-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dl-chips li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+}
+.dl-chips .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.dl-chips span {
+  display: grid;
+  min-width: 0;
+}
+.dl-chips b {
+  font-size: 15px;
+  overflow-wrap: break-word;
+}
+.dl-chips small {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.dl-claim,
+.dl-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dl-note {
+  margin: -4px 0 12px;
+}
+.dl-claim .icon,
+.dl-note .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+@media (max-width: 340px) {
+  .dl-chips {
+    grid-template-columns: 1fr;
+  }
+}

@@ -227,6 +227,18 @@ function pkList() {
     { id: 'shoes', ico: 'walk', title: 'Shoes you have already walked in', why: [] },
     { id: 'charger', ico: 'phone', title: 'Charger, and a power bank for carry-on', why: [] },
   ];
+  // Flying abroad: what a late bag can't take from you, and what finds it (src/delay.js).
+  const first = C[S.trip[0]];
+  if (first && typeof enHome === 'function' && first.country !== enHome())
+    always.push(
+      {
+        id: 'carryon',
+        ico: 'health',
+        title: 'In your hand bag: medicines, one change, papers',
+        why: [],
+      },
+      { id: 'bagphoto', ico: 'camera', title: 'A photo of your bag, your name inside', why: [] },
+    );
   // The plug adapter, when a country on the trip needs one (src/connect.js).
   const adapter = cnPackRow();
   if (adapter) always.push(adapter);
