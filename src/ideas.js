@@ -100,9 +100,13 @@ function feelTile(x, m) {
   return `<a class="feeltile" href="#/feel/${x.tag}?m=${m}">${photoTag(x.pic, '', true, true)}<span>${esc(feelLabel(x.tag))}</span></a>`;
 }
 // Home: a row of picture tiles, one per feel, for the month.
-function feelSection() {
+// `turn`: a return visit starts the row further along each day, so home does not open on the
+// same pictures every time (homenow.js hnTurn).
+function feelSection(turn = 0) {
   const m = ideaMonth(),
-    tiles = feelTiles(m);
+    all = feelTiles(m),
+    k = all.length ? turn % all.length : 0,
+    tiles = [...all.slice(k), ...all.slice(0, k)];
   if (!tiles.length) return '';
   return `<section class="feelrow" aria-labelledby="feel-h"><div class="rowhead"><h2 id="feel-h">Ideas for ${MONTHS_LONG[m - 1]}</h2></div><div class="hrow feeltiles">${tiles.map((x) => feelTile(x, m)).join('')}</div></section>`;
 }

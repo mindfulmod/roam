@@ -62,13 +62,18 @@ document.addEventListener('click', (e) => {
 function renderExplore() {
   headerActive('explore');
   const tile = storyTile(),
-    fresh = homeFresh();
+    fresh = homeFresh(),
+    // A return visit (homenow.js): the hero follows the trip, one focus card, what is new.
+    back = moreDone && !fresh ? hnHome() : null,
+    hero = back?.hero || { pic: 'kyoto', h1: 'Where to next?' };
   $('#app').innerHTML =
-    `<div class="wrap home"><section class="home-hero">${photoTag('kyoto', '', false)}<div class="home-hero-copy"><h1>Where to next?</h1></div><span class="hero-credit">${photoCredit('kyoto')}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${moreDone ? wuNudgeHtml() : ''}${
+    `<div class="wrap home${back ? ' hn-' + back.ph.k : ''}"><section class="home-hero">${photoTag(hero.pic, '', false)}<div class="home-hero-copy"><h1>${esc(hero.h1)}</h1></div><span class="hero-credit">${photoCredit(hero.pic)}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${
       fresh
         ? homeStart() + (tile ? `<div class="home-quick one">${tile}</div>` : '')
-        : `<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`
-    }${choosePill()}${feelSection()}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick"><span>Sort</span><select id="browse-sort" aria-label="Sort destinations">${[
+        : back?.top != null && back.ph.k !== 'dream'
+          ? `<div class="hn-top">${back.top}</div>`
+          : `${back?.top ? `<div class="hn-top">${back.top}</div>` : ''}<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`
+    }${choosePill()}${feelSection(back ? hnTurn() : 0)}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick"><span>Sort</span><select id="browse-sort" aria-label="Sort destinations">${[
       ['tourism', 'Most loved'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],

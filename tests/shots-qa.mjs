@@ -219,6 +219,19 @@ const signed = (hash) => () => {
 };
 const scenes = {
   home: plain('#/'),
+  // Home on a return visit, by trip phase: dreaming (saved only), planning, on the trip, back home.
+  homedream: plain('#/', { state: { saved: ['kyoto-fushimi', 'lisbon-pasteis-de-belem'] } }),
+  homeplan: plain('#/', { state: TRIP, clock: '2027-06-01T10:00:00' }),
+  homesoon: plain('#/', { state: TRIP, clock: '2027-07-07T10:00:00' }),
+  homeon: plain('#/', { state: TRIP, clock: '2027-07-12T10:00:00' }),
+  homeback: plain('#/', { clock: '2027-07-20T10:00:00', js: wuSeed(WU4) }),
+  homedates: plain('#/', { state: { trip: ['lisbon', 'porto'], days: { lisbon: 3, porto: 2 } } }),
+  // Back after a few days, into a new month: saved cities whose best months came, new ideas.
+  homenews: plain('#/', {
+    state: { saved: ['kyoto-fushimi', 'lisbon-pasteis-de-belem', 'rome-pantheon'] },
+    clock: '2027-03-02T10:00:00',
+    js: `localStorage.setItem('tr-home-visit', JSON.stringify({ at: '2027-02-26T09:00:00.000Z', month: 1, lastMonth: 2, seen: [] }))`,
+  }),
   // Side by side (#/compare): three cities, two with a home city set, and the pick bar on home.
   compare3: plain('#/compare/kyoto,lisbon,bangkok', { state: { budget: { origin: 'toronto' } } }),
   compare2: plain('#/compare/tokyo,seoul'),

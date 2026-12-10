@@ -509,6 +509,7 @@ const CSS_FILES = [
   ['src/planstart.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
+  ['src/homenow.css', true],
   ['src/money.css', true],
   ['src/arrive.css', true],
   ['src/around.css', true],
