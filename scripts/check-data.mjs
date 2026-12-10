@@ -488,6 +488,43 @@ for (const id of meta.cityOrder) {
     for (const pid of list) if (!eats.has(pid)) err(`solo ${id}: ${pid} is no eat place there`);
   }
 }
+// Toilets and water (data/loo.json, src/loo.js): every guide country says whether toilets cost,
+// what shape they are and where the paper goes; a fee comes with its usual amount.
+{
+  const lo = await readJson('data/loo.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    line = (w, k, v, n) =>
+      v !== undefined &&
+      (typeof v !== 'string' || !v || v.length > n) &&
+      err(`${w}: ${k}, one short line`);
+  if (!lo.checked) err('loo: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!lo.countries[k]) err(`loo: no entry for ${k}`);
+  for (const [k, v] of Object.entries(lo.countries)) {
+    if (!gc.countries[k]) err(`loo: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['pay', 'coin', 'seat', 'bin', 'tissue', 'wash', 'find', 'refill'].includes(x))
+        err(`loo ${k}: unknown key ${x}`);
+    if (![0, 1, 2].includes(v.pay)) err(`loo ${k}: pay 0-2`);
+    if (v.pay && !v.coin) err(`loo ${k}: a fee needs its coin`);
+    if (![1, 2, 3].includes(v.seat)) err(`loo ${k}: seat 1-3`);
+    if (v.wash && !['washlet', 'hose', 'bidet'].includes(v.wash)) err(`loo ${k}: wash`);
+    for (const b of ['bin', 'tissue'])
+      if (v[b] !== undefined && v[b] !== true) err(`loo ${k}: ${b} true or left out`);
+    if (!v.find) err(`loo ${k}: no find`);
+    line(`loo ${k}`, 'find', v.find, 64);
+    line(`loo ${k}`, 'refill', v.refill, 64);
+    line(`loo ${k}`, 'coin', v.coin, 32);
+  }
+  for (const [id, v] of Object.entries(lo.cities)) {
+    if (!ids.has(id)) err(`loo: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['find', 'refill'].includes(x)) err(`loo ${id}: unknown key ${x}`);
+    line(`loo ${id}`, 'find', v.find, 64);
+    line(`loo ${id}`, 'refill', v.refill, 64);
+  }
+}
 // With kids (data/kids.json, src/kids.js): every guide country says how easy it is with kids, with
 // one short line each on the feel, food and loos; the sights listed are sights of that city.
 {

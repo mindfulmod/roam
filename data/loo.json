@@ -1,0 +1,846 @@
+{
+  "checked": "Dec 2026",
+  "note": "Toilets and refills. pay 0 free, 1 sometimes a small fee, 2 often paid (coin = usual fee). seat 1 seated, 2 mostly seated with some squat, 3 squat common outside hotels. bin = used paper goes in the bin. tissue = carry your own paper. wash: washlet (seat with buttons), hose (spray by the toilet), bidet (low basin). From Claude’s knowledge, cross-read with Rick Steves and travel guides.",
+  "countries": {
+    "Albania": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés and bars; buy a coffee",
+      "coin": "ALL 30–50",
+      "bin": true,
+      "tissue": true
+    },
+    "Argentina": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, malls and big petrol stations",
+      "bin": true,
+      "tissue": true,
+      "wash": "bidet"
+    },
+    "Armenia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés and malls; few public ones",
+      "coin": "AMD 100–200",
+      "bin": true,
+      "tissue": true
+    },
+    "Australia": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Free public toilets in parks, beaches and malls",
+      "refill": "Free drinking fountains in parks"
+    },
+    "Austria": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés and museums; stations charge",
+      "coin": "€0.50–1",
+      "refill": "Free fountains in towns; mountain spring water"
+    },
+    "Azerbaijan": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Malls, cafés and metro stations",
+      "coin": "AZN 0.20–0.50",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Bahamas": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Hotels, restaurants and beach bars"
+    },
+    "Belgium": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés may charge non-guests; stations charge",
+      "coin": "€0.50–1"
+    },
+    "Belize": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Restaurants and bars",
+      "bin": true,
+      "tissue": true
+    },
+    "Bhutan": {
+      "pay": 0,
+      "seat": 2,
+      "find": "Hotels, cafés and stops on the road",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Bolivia": {
+      "pay": 2,
+      "seat": 2,
+      "find": "Paid toilets; the attendant sells paper",
+      "coin": "Bs 1–2",
+      "bin": true,
+      "tissue": true
+    },
+    "Bosnia and Herzegovina": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and mosque courtyards",
+      "coin": "KM 0.50–1",
+      "tissue": true
+    },
+    "Botswana": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Lodges, malls and petrol stations",
+      "tissue": true
+    },
+    "Brazil": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, cafés and petrol stations",
+      "bin": true
+    },
+    "Bulgaria": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and stations",
+      "coin": "€0.25–0.50",
+      "bin": true,
+      "tissue": true
+    },
+    "Cambodia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, hotels and temple gates",
+      "coin": "KHR 500–1,000",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Canada": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, libraries and coffee shops",
+      "refill": "Fountains in parks, malls and stations"
+    },
+    "Chile": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and cafés; some public ones charge",
+      "coin": "CLP 300–500",
+      "bin": true,
+      "tissue": true
+    },
+    "China": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Malls, metro stations and big hotels",
+      "bin": true,
+      "tissue": true,
+      "refill": "Hot water dispensers in stations and on trains"
+    },
+    "Colombia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and cafés; public ones charge",
+      "coin": "COP 1,000–2,000",
+      "bin": true,
+      "tissue": true
+    },
+    "Cook Islands": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, beaches and resorts"
+    },
+    "Costa Rica": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Restaurants, sodas and petrol stations",
+      "bin": true
+    },
+    "Croatia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés and bars; some public ones charge",
+      "coin": "€0.50–1"
+    },
+    "Cuba": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Hotels and restaurants; bring your own paper",
+      "coin": "Tip the attendant",
+      "bin": true,
+      "tissue": true
+    },
+    "Cyprus": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, beaches and malls",
+      "bin": true
+    },
+    "Czechia": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés and malls; stations charge",
+      "coin": "CZK 10–20"
+    },
+    "Denmark": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Free public toilets in towns and stations",
+      "refill": "Free taps in parks and stations"
+    },
+    "Dominican Republic": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Hotels, restaurants and malls",
+      "bin": true,
+      "tissue": true
+    },
+    "Ecuador": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and cafés; public ones charge",
+      "coin": "$0.25–0.50",
+      "bin": true,
+      "tissue": true
+    },
+    "Egypt": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Hotels, cafés and sites; an attendant hands paper",
+      "coin": "Tip EGP 5–10",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Estonia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, malls and the old town",
+      "coin": "€0.50"
+    },
+    "Ethiopia": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Hotels and cafés",
+      "bin": true,
+      "tissue": true
+    },
+    "Faroe Islands": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, harbours and sights"
+    },
+    "Fiji": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Resorts, cafés and malls"
+    },
+    "Finland": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls, libraries and stations",
+      "coin": "€0.50–1",
+      "wash": "hose"
+    },
+    "France": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés if you buy a coffee; free street toilets in towns",
+      "coin": "€0.50–1",
+      "refill": "Free fountains in parks and squares"
+    },
+    "French Polynesia": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Resorts, cafés and ferry ports"
+    },
+    "Georgia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and metro stations",
+      "coin": "GEL 0.50–1",
+      "bin": true,
+      "tissue": true
+    },
+    "Germany": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés and malls; stations charge",
+      "coin": "€0.50–1",
+      "refill": "Cafés may fill a bottle; look for Refill stickers"
+    },
+    "Ghana": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Hotels, malls and restaurants",
+      "coin": "GHS 1–2",
+      "bin": true,
+      "tissue": true
+    },
+    "Greece": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, museums and beaches",
+      "coin": "€0.50",
+      "bin": true
+    },
+    "Guatemala": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Restaurants and cafés; public ones charge",
+      "coin": "GTQ 1–3",
+      "bin": true,
+      "tissue": true
+    },
+    "Honduras": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Restaurants and petrol stations",
+      "coin": "HNL 5–10",
+      "bin": true,
+      "tissue": true
+    },
+    "Hong Kong SAR": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls and MTR stations, free",
+      "tissue": true,
+      "refill": "Free water dispensers in parks and trail starts"
+    },
+    "Hungary": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés and malls; stations charge",
+      "coin": "HUF 200–400"
+    },
+    "Iceland": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Petrol stations and cafés; some sights charge",
+      "coin": "ISK 200–500",
+      "refill": "Tap water is cold and clean; fill anywhere"
+    },
+    "India": {
+      "pay": 1,
+      "seat": 3,
+      "find": "Malls, cafés and big hotels",
+      "coin": "₹5–10",
+      "tissue": true,
+      "wash": "hose",
+      "refill": "Sealed bottles only; many stays have filtered water"
+    },
+    "Indonesia": {
+      "pay": 1,
+      "seat": 3,
+      "find": "Malls, cafés and petrol stations",
+      "coin": "IDR 2,000–5,000",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose",
+      "refill": "Refill stations in Bali cafés and stays"
+    },
+    "Iran": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Mosques, parks and malls",
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Iraq": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Hotels, malls and mosques",
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Ireland": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Pubs, cafés and shopping centres"
+    },
+    "Israel and Palestine": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, malls and petrol stations"
+    },
+    "Italy": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Bars if you buy a coffee; stations charge",
+      "coin": "€1–1.50",
+      "tissue": true,
+      "wash": "bidet",
+      "refill": "Street fountains run all day in many towns"
+    },
+    "Jamaica": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Hotels, restaurants and beach bars"
+    },
+    "Japan": {
+      "pay": 0,
+      "seat": 2,
+      "find": "Free and clean at stations, konbini and malls",
+      "wash": "washlet",
+      "refill": "Tap water is fine; vending machines on every street"
+    },
+    "Jordan": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Hotels, cafés and big sites",
+      "coin": "Tip JOD 0.50",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Kazakhstan": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Malls, cafés and stations",
+      "coin": "KZT 50–100",
+      "tissue": true
+    },
+    "Kenya": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Malls, hotels and petrol stations",
+      "coin": "KES 10–20",
+      "tissue": true
+    },
+    "Laos": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, hotels and temple grounds",
+      "coin": "LAK 2,000–5,000",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Latvia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, malls and stations",
+      "coin": "€0.50"
+    },
+    "Lithuania": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, malls and stations",
+      "coin": "€0.50"
+    },
+    "Macau (China)": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Casinos, malls and hotels, free",
+      "tissue": true
+    },
+    "Madagascar": {
+      "pay": 1,
+      "seat": 3,
+      "find": "Hotels and restaurants",
+      "coin": "MGA 200–500",
+      "bin": true,
+      "tissue": true
+    },
+    "Malaysia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Malls and petrol stations",
+      "coin": "MYR 0.20–1",
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Maldives": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Resorts, cafés and ferry jetties",
+      "wash": "hose"
+    },
+    "Malta": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, beaches and bus stations"
+    },
+    "Mauritius": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Hotels, malls and beaches",
+      "tissue": true
+    },
+    "Mexico": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and cafés; public ones charge",
+      "coin": "MXN 5–10",
+      "bin": true,
+      "tissue": true
+    },
+    "Montenegro": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, beaches and bus stations",
+      "coin": "€0.50",
+      "bin": true,
+      "tissue": true
+    },
+    "Morocco": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés and hotels; bring your own paper",
+      "coin": "Tip MAD 2–5",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Namibia": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Lodges, malls and petrol stations",
+      "tissue": true
+    },
+    "Nepal": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Hotels, cafés and tea houses",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Netherlands": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés, museums and big shops; stations charge",
+      "coin": "€0.50–1",
+      "refill": "Free tap water points in cities"
+    },
+    "New Zealand": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Free public toilets in towns and parks",
+      "refill": "Free drinking fountains in towns"
+    },
+    "Nicaragua": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Restaurants and cafés",
+      "bin": true,
+      "tissue": true
+    },
+    "North Macedonia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and bus stations",
+      "coin": "MKD 20–30",
+      "bin": true,
+      "tissue": true
+    },
+    "Norway": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls, libraries and cafés",
+      "coin": "NOK 10–20",
+      "refill": "Tap water is clean; fill anywhere"
+    },
+    "Oman": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, mosques and petrol stations",
+      "wash": "hose"
+    },
+    "Panama": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, hotels and restaurants",
+      "bin": true,
+      "tissue": true
+    },
+    "Paraguay": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls and restaurants",
+      "bin": true,
+      "tissue": true
+    },
+    "Peru": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés and malls; public ones charge",
+      "coin": "PEN 0.50–1",
+      "bin": true,
+      "tissue": true
+    },
+    "Philippines": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and fast-food places",
+      "coin": "PHP 5–10",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Poland": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Cafés and malls; stations charge",
+      "coin": "PLN 2–3"
+    },
+    "Portugal": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, malls and museums"
+    },
+    "Puerto Rico": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, hotels and restaurants"
+    },
+    "Qatar": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, mosques and the metro",
+      "wash": "hose"
+    },
+    "Romania": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, malls and stations",
+      "coin": "RON 1–2",
+      "tissue": true
+    },
+    "Rwanda": {
+      "pay": 0,
+      "seat": 2,
+      "find": "Hotels, cafés and malls",
+      "tissue": true
+    },
+    "Samoa": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Resorts, cafés and markets",
+      "tissue": true
+    },
+    "Saudi Arabia": {
+      "pay": 0,
+      "seat": 2,
+      "find": "Malls, mosques and petrol stations",
+      "wash": "hose"
+    },
+    "Senegal": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Hotels and restaurants",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Serbia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and stations",
+      "coin": "RSD 50–100",
+      "tissue": true
+    },
+    "Seychelles": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Hotels, beaches and cafés"
+    },
+    "Singapore": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Malls and MRT stations, free",
+      "coin": "S$0.10–0.20 at hawker centres",
+      "tissue": true,
+      "wash": "hose",
+      "refill": "Water coolers in malls and parks"
+    },
+    "Slovakia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés, malls and stations",
+      "coin": "€0.50"
+    },
+    "Slovenia": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Cafés and malls",
+      "coin": "€0.50–1"
+    },
+    "South Africa": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, petrol stations and cafés"
+    },
+    "South Korea": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Free and clean in subway stations",
+      "wash": "washlet",
+      "refill": "Water dispensers in stations and cafés"
+    },
+    "Spain": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Bars and cafés; buy a drink"
+    },
+    "Sri Lanka": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Hotels, cafés and temple grounds",
+      "coin": "LKR 20–50",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Sweden": {
+      "pay": 2,
+      "seat": 1,
+      "find": "Malls, libraries and cafés",
+      "coin": "SEK 5–10, often card"
+    },
+    "Switzerland": {
+      "pay": 1,
+      "seat": 1,
+      "find": "Stations, malls and cafés",
+      "coin": "CHF 1–2",
+      "refill": "Town fountains are free to drink unless marked"
+    },
+    "Taiwan": {
+      "pay": 0,
+      "seat": 2,
+      "find": "Free in MRT stations and convenience stores",
+      "tissue": true,
+      "refill": "Hot and cold water dispensers in MRT stations"
+    },
+    "Tanzania": {
+      "pay": 1,
+      "seat": 3,
+      "find": "Hotels and restaurants",
+      "coin": "TZS 200–500",
+      "bin": true,
+      "tissue": true
+    },
+    "Thailand": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Malls, cafés and petrol stations",
+      "coin": "THB 5–10",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose",
+      "refill": "Refill machines in towns, a few baht a litre"
+    },
+    "Tunisia": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés and hotels",
+      "coin": "TND 0.50",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Türkiye": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Mosques, malls and cafés",
+      "coin": "TRY 10–20",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose"
+    },
+    "Uganda": {
+      "pay": 0,
+      "seat": 3,
+      "find": "Hotels and restaurants",
+      "bin": true,
+      "tissue": true
+    },
+    "United Arab Emirates": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Malls, metro stations and mosques",
+      "wash": "hose"
+    },
+    "United Kingdom": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Big stations, cafés and department stores",
+      "refill": "Cafés will fill your bottle; ask"
+    },
+    "United States": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, malls, libraries and big stores",
+      "refill": "Fountains in parks, malls and airports"
+    },
+    "Uruguay": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Cafés, malls and petrol stations",
+      "bin": true,
+      "wash": "bidet"
+    },
+    "Uzbekistan": {
+      "pay": 1,
+      "seat": 3,
+      "find": "Hotels, cafés and sites",
+      "coin": "UZS 1,000–2,000",
+      "bin": true,
+      "tissue": true
+    },
+    "Vanuatu": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Resorts and cafés",
+      "tissue": true
+    },
+    "Vietnam": {
+      "pay": 1,
+      "seat": 2,
+      "find": "Cafés, malls and hotels",
+      "coin": "VND 2,000–5,000",
+      "bin": true,
+      "tissue": true,
+      "wash": "hose",
+      "refill": "Many stays and cafés refill bottles"
+    },
+    "Zimbabwe": {
+      "pay": 0,
+      "seat": 1,
+      "find": "Lodges, malls and petrol stations",
+      "tissue": true
+    }
+  },
+  "cities": {
+    "paris": {
+      "find": "Free Sanisette street toilets, open all day"
+    },
+    "rome": {
+      "refill": "Nasoni street fountains everywhere, free"
+    },
+    "london": {
+      "find": "Free at big stations, museums and department stores"
+    },
+    "tokyo": {
+      "find": "Free at every station, konbini and department store"
+    },
+    "kyoto": {
+      "find": "Free at stations, temples and konbini"
+    },
+    "osaka": {
+      "find": "Free at stations, konbini and department stores"
+    },
+    "munich": {
+      "find": "Beer gardens and cafés; stations charge"
+    },
+    "venice": {
+      "find": "Paid public toilets €1.50; cafés for customers"
+    },
+    "amsterdam": {
+      "find": "Cafés, museums and big shops; few public ones"
+    }
+  }
+}
