@@ -152,7 +152,7 @@ await mkdir(path.join(root, 'seeds/dishes'), { recursive: true });
 // 1. Facts.
 if (request.facts) {
   const facts = { dishes: {}, words: {} };
-  for (const [slug, { country, d }] of dishes) {
+  for (const [slug, { country, d }] of request.facts === 'words' ? [] : dishes) {
     const t = request.candidates?.[slug]?.wiki || request.wiki?.[slug] || d[1] || d[0];
     facts.dishes[slug] = { country, dish: d, wiki: await wiki(t) };
   }
@@ -160,11 +160,16 @@ if (request.facts) {
     for (const [k, w] of Object.entries(l)) {
       if (k === 'note') continue;
       for (const v of w[0].split(' · ')) {
-        const res = await get(
-          'https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(v),
-          2,
-        ).catch(() => null);
-        const j = await res?.json().catch(() => null);
+        // Menus write words capitalised; Wiktionary keeps most words lower case.
+        let j = null;
+        for (const t of [...new Set([v, v.toLowerCase()])]) {
+          const res = await get(
+            'https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(t),
+            2,
+          ).catch(() => null);
+          j = await res?.json().catch(() => null);
+          if (j && Object.keys(j).some((k) => k === code.split('-')[0])) break;
+        }
         const senses = Object.values(j || {})
           .flat()
           .filter((x) => x?.definitions)

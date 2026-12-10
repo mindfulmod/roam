@@ -47,7 +47,7 @@
     "ko": {
       "chicken": ["닭 · 치킨", "dak"],
       "pork": ["돼지 · 제육", "dwaeji"],
-      "beef": ["소고기 · 우", "sogogi"],
+      "beef": ["소고기 · 한우", "sogogi"],
       "fish": ["생선", "saengseon"],
       "shell": ["새우", "saeu"],
       "veg": ["채소 · 야채", "chaeso"],
@@ -273,10 +273,15 @@
     "China": {
       "dishes": [
         ["宫保鸡丁", "Gōngbǎo jīdīng", "Chicken, peanuts and chili", ["chicken", "spicy"]],
-        ["麻婆豆腐", "Mápó dòufu", "Tofu in chili sauce, minced pork", ["pork", "spicy"]],
+        [
+          "麻婆豆腐",
+          "Mápó dòufu",
+          "Tofu in chili sauce, minced beef or pork",
+          ["beef", "pork", "spicy"]
+        ],
         ["饺子", "Jiǎozi", "Dumplings, often pork", ["pork"]],
         ["番茄炒蛋", "Fānqié chǎo dàn", "Tomato and egg stir-fry", ["egg", "veg"]],
-        ["炒饭", "Chǎofàn", "Fried rice with egg", ["egg"]],
+        ["炒饭", "Chǎofàn", "Fried rice with egg, often meat or shrimp", ["egg"]],
         ["牛肉面", "Niúròu miàn", "Beef noodle soup", ["beef"]],
         ["鱼香肉丝", "Yúxiāng ròusī", "Pork strips, sweet chili (no fish)", ["pork", "spicy"]],
         ["地三鲜", "Dì sān xiān", "Potato, eggplant and pepper", ["veg"]]
@@ -332,10 +337,20 @@
         ["ต้มยำกุ้ง", "Tom yam kung", "Hot and sour shrimp soup", ["shell", "spicy"]],
         ["แกงเขียวหวาน", "Kaeng khiao wan", "Green curry, often chicken", ["chicken", "spicy"]],
         ["ส้มตำ", "Som tam", "Green papaya salad, fish sauce", ["fish", "spicy"]],
-        ["ข้าวผัด", "Khao phat", "Fried rice with egg", ["egg"]],
-        ["ผัดกะเพรา", "Phat kaphrao", "Holy basil stir-fry, fried egg", ["spicy", "egg"]],
+        [
+          "ข้าวผัด",
+          "Khao phat",
+          "Fried rice, egg, often chicken or shrimp",
+          ["egg", "chicken", "shell"]
+        ],
+        [
+          "ผัดกะเพรา",
+          "Phat kaphrao",
+          "Basil stir-fry, pork or chicken, fried egg",
+          ["pork", "chicken", "spicy", "egg"]
+        ],
         ["ข้าวมันไก่", "Khao man kai", "Poached chicken on rice", ["chicken"]],
-        ["มัสมั่น", "Matsaman", "Mild curry, often chicken", ["chicken"]]
+        ["มัสมั่น", "Matsaman", "Mild curry, potato, peanuts, often chicken", ["chicken"]]
       ]
     },
     "Vietnam": {
@@ -346,7 +361,7 @@
         ["Bún chả", "", "Grilled pork, noodles, herbs", ["pork"]],
         ["Gỏi cuốn", "", "Fresh rolls, shrimp and pork", ["shell", "pork"]],
         ["Cơm tấm", "", "Broken rice, grilled pork", ["pork", "egg"]],
-        ["Bún bò Huế", "", "Spicy beef noodle soup", ["beef", "spicy"]],
+        ["Bún bò Huế", "", "Spicy beef noodle soup, often pork too", ["beef", "pork", "spicy"]],
         ["Cơm chay", "", "Vegetarian rice plate", ["veg"]]
       ]
     },
@@ -404,7 +419,7 @@
         ["पनीर", "Paneer", "Fresh cheese in a curry", ["veg"]],
         ["बिरयानी", "Biryani", "Spiced rice, often chicken or mutton", ["chicken", "spicy"]],
         ["छोले", "Chole", "Chickpea curry", ["veg", "spicy"]],
-        ["थाली", "Thali", "Set plate of many small dishes", ["veg"]],
+        ["थाली", "Thali", "Set plate of small dishes, veg or non-veg", []],
         ["दोसा", "Dosa", "Crisp rice and lentil pancake", ["veg"]],
         ["तंदूरी चिकन", "Tandoori chicken", "Chicken roasted in a clay oven", ["chicken", "spicy"]],
         ["आलू गोभी", "Aloo gobi", "Potato and cauliflower", ["veg"]]
@@ -412,8 +427,18 @@
     },
     "Indonesia": {
       "dishes": [
-        ["Nasi goreng", "", "Fried rice, often egg and chicken", ["egg", "chicken"]],
-        ["Mie goreng", "", "Fried noodles", ["egg"]],
+        [
+          "Nasi goreng",
+          "",
+          "Fried rice, egg, often chicken, shrimp paste",
+          ["egg", "chicken", "shell"]
+        ],
+        [
+          "Mie goreng",
+          "",
+          "Fried noodles, egg, often chicken or prawn",
+          ["egg", "chicken", "shell"]
+        ],
         ["Sate ayam", "", "Chicken skewers, peanut sauce", ["chicken"]],
         ["Rendang", "", "Slow-cooked spicy beef", ["beef", "spicy"]],
         ["Gado-gado", "", "Veg salad, peanut sauce", ["veg", "egg"]],
@@ -426,9 +451,14 @@
       "dishes": [
         ["Nasi lemak", "", "Coconut rice, anchovies, egg, chili", ["fish", "egg", "spicy"]],
         ["Char kway teow", "", "Fried flat noodles, shrimp, egg", ["shell", "egg"]],
-        ["Roti canai", "", "Flaky flatbread, curry dip", ["veg"]],
-        ["Laksa", "", "Spicy noodle soup, seafood", ["shell", "spicy"]],
-        ["Satay", "", "Chicken or beef skewers", ["chicken"]],
+        ["Roti canai", "", "Flaky flatbread, dal or curry dip", ["veg"]],
+        [
+          "Laksa",
+          "",
+          "Spicy noodle soup, prawns, fish or chicken",
+          ["shell", "fish", "chicken", "spicy"]
+        ],
+        ["Satay", "", "Chicken or beef skewers, peanut sauce", ["chicken", "beef"]],
         ["Nasi kandar", "", "Rice with mixed curries", ["chicken", "spicy"]],
         ["Hokkien mee", "", "Noodles in dark sauce, often pork", ["pork"]],
         ["Mee goreng mamak", "", "Spicy fried noodles", ["egg", "spicy"]]
