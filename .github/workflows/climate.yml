@@ -3,7 +3,8 @@ name: Fetch usual weather
 # Month-by-month usual weather per city (NASA POWER daily data, scripts/fetch-climate.mjs) for
 # the "Pack for this trip" list, then rain days from the nearest rain gauge (NOAA GHCN-Daily,
 # scripts/fetch-rain-days.mjs). Push seeds/climate/request.json ({"cities": [] = every city
-# without an entry, or a list of ids; "all": true = every city again}) to a claude/ branch to run
+# without an entry, or a list of ids; "all": true = every city again; "rainOnly": true = rain
+# gauges only}) to a claude/ branch to run
 # it; data/climate.json is committed back to that branch.
 on:
   push:
@@ -29,7 +30,10 @@ jobs:
       - name: Fetch
         run: |
           ARGS=$(node -e "const r=require('./seeds/climate/request.json');console.log(r.all?'--all':(r.cities||[]).join(' '))")
-          node scripts/fetch-climate.mjs $ARGS
+          # "rainOnly": true redoes only the rain gauges, from the grid counts already kept.
+          if [ "$(node -p "require('./seeds/climate/request.json').rainOnly===true")" != true ]; then
+            node scripts/fetch-climate.mjs $ARGS
+          fi
           node scripts/fetch-rain-days.mjs $ARGS
       - name: Commit results
         run: |

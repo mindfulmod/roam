@@ -12,7 +12,7 @@
 // at a rain gauge, so we do the same with the gauge itself:
 //   NOAA GHCN-Daily (https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily,
 //   free to use), the nearest station within MAX_KM that has at least MIN_YEARS good years for
-//   every month in FIRST..LAST. A month-year counts when 90% of its days have a reading without a
+//   every month in FIRST..LAST. A month-year counts when 80% of its days have a reading without a
 //   quality flag. We take both the rain days (>= 1 mm) and the rain total from it.
 // Cities with no such station keep NASA POWER, counted at a higher line that best matches the
 // stations in the same latitude band (worked out here with --all, saved as rain.gridMm, and
@@ -28,7 +28,7 @@ const GHCN = 'https://www.ncei.noaa.gov/pub/data/ghcn/daily';
 const ACCESS = 'https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access';
 const FIRST = 1995,
   LAST = 2024,
-  MAX_KM = 25,
+  MAX_KM = 40,
   MIN_YEARS = 8;
 const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
@@ -128,7 +128,7 @@ export function stationMonths(csv) {
   const m = Array.from({ length: 12 }, () => ({ wet: [], mm: [] }));
   for (const [key, s] of my) {
     const i = Number(key.slice(5, 7)) - 1;
-    if (s.n < DAYS[i] * 0.9) continue;
+    if (s.n < DAYS[i] * 0.8) continue;
     m[i].wet.push((s.wet / s.n) * DAYS[i]);
     m[i].mm.push((s.tenths / 10 / s.n) * DAYS[i]);
   }
@@ -194,7 +194,7 @@ async function main() {
       .map((s) => ({ ...s, km: km(c, s) }))
       .filter((s) => s.km <= MAX_KM)
       .sort((a, b) => a.km - b.km)
-      .slice(0, 4);
+      .slice(0, 6);
     queue.push({ id, lat: c.lat, near });
   }
   const found = {};
@@ -221,6 +221,10 @@ async function main() {
           console.warn(`${q.id} ${s.id}: ${e.message}`);
         }
       }
+      if (!found[q.id])
+        console.log(
+          `${q.id}: no station (${q.near.length} within ${MAX_KM} km${q.near[0] ? `, nearest ${q.near[0].id} ${q.near[0].name}` : ''})`,
+        );
       if (++done % 25 === 0) console.log(`${done}/${ids.length}`);
     }
   }

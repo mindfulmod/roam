@@ -2,7 +2,8 @@
 // Packing is the part of a trip most people find hard (65% in a OnePoll survey of 2,000
 // Americans), overpacking is the mistake seasoned travellers repeat most (38%, Global Rescue
 // 2026), and weather is the top reason people buy clothes once they are there (50%). So:
-//   - the usual weather in each city for the trip's own month (data/climate.json, NASA POWER)
+//   - the usual weather in each city for the trip's own month (data/climate.json, NASA POWER;
+//     rain days from the nearest NOAA GHCN-Daily rain gauge where there is one)
 //   - what that weather asks for, with the cities it applies to
 //   - clothes counted for at most a week, washed once, never one outfit per day
 //   - what the trip's own places ask for (temples, trails, beaches) and the cities' own notes
@@ -315,7 +316,7 @@ function pkSheet() {
         `<section class="pk-group"><h3>${esc(t)}</h3><ul class="pk-rows">${rows.map(pkRow).join('')}</ul>${more.length ? `<details class="pk-more"><summary>${more.length} more idea${more.length > 1 ? 's' : ''}${icon('down')}</summary><ul class="pk-rows">${more.map(pkRow).join('')}</ul></details>` : ''}</section>`,
     )
     .join('');
-  return `<div class="pk-sheet"><h2>Pack for this trip</h2>${months}<ul class="pk-tiles" aria-label="Usual weather">${l.stops.map(pkTile).join('')}</ul>${clothes}${groups}<p class="pk-tip">${icon('bag')}Lay it all out, then put a third back.</p><p class="pk-foot">Usual weather, not a forecast · <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a></p></div>`;
+  return `<div class="pk-sheet"><h2>Pack for this trip</h2>${months}<ul class="pk-tiles" aria-label="Usual weather">${l.stops.map(pkTile).join('')}</ul>${clothes}${groups}<p class="pk-tip">${icon('bag')}Lay it all out, then put a third back.</p><p class="pk-foot">Usual weather, not a forecast · <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a> · rain days from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily" target="_blank" rel="noopener">NOAA</a> weather stations</p></div>`;
 }
 
 function pkOpen() {
