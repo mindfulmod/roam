@@ -15,6 +15,8 @@ const WS_FOR = {
   beach: ['drop', 'Beach'],
   hub: ['train', 'Easy trains'],
   old: ['book', 'Old town'],
+  // One area per city is easy on your own: central, lit at night, travellers about (src/solo.js).
+  solo: ['solo', 'Good alone'],
 };
 const WS_METERS = [
   [
