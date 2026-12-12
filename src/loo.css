@@ -142,3 +142,20 @@
     font-size: 15px;
   }
 }
+/* Small phones: long first words ("Sometimes", "Squat") stay inside their dashed tile. */
+@media (max-width: 360px) {
+  .loocard {
+    padding: 14px 14px 10px;
+  }
+  .lo-tiles {
+    gap: 6px;
+  }
+  .lo-tile {
+    padding: 10px 3px 8px;
+  }
+  .lo-tile b {
+    font-size: 14px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}

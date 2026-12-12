@@ -40,7 +40,9 @@
     font-size: 15px;
     line-height: 1.25;
     display: -webkit-box;
-    overflow-wrap: anywhere;
+    /* A long single word breaks with a hyphen ("Gyeongbok-gung"), not at a random letter. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   /* The name is a button, and a button is one solid box to its heading, so the heading cannot
      clamp it: the button clamps itself (long names ran to four lines). */
