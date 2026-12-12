@@ -141,7 +141,7 @@ A new screen gets its own file. Put it before `16-events.js`, add its link to `1
 
 ## Checks
 
-`npm test` lints the app, builds it and runs the checks in `tests/`. The same checks run on every pull request (`.github/workflows/check.yml`).
+`npm test` lints the app, builds it and runs the checks in `tests/`. The same checks run on every pull request (`.github/workflows/check.yml`). `npm run test:slow` runs them with the browser at a third of its speed, the way a busy CI runner or an old phone sees the app: a test that passes on a fast laptop but sometimes fails in CI usually fails there every time.
 
 - `scripts/lint.mjs` (`npm run lint`): ESLint over the app's files joined in build order (the list is `scripts/app-files.mjs`, which the build uses too), so a misspelt or undefined name, or code nothing uses any more, fails the check. Problems are reported against the original file and line.
 - The hosted page carries a Content Security Policy (added in `scripts/build.mjs`): scripts only from the site itself and the page's two inline scripts by hash, so no inline `onerror="…"`-style handlers. Images say how to fail with `data-drop` instead. Anything the policy refuses counts as an error in the tests.
