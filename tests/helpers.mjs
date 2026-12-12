@@ -87,6 +87,12 @@ export async function openApp(
       }
     }, state);
   const page = await context.newPage();
+  // TEST_SLOW=4 runs every page at a quarter of this machine's speed, to bring out timing races
+  // a slow CI runner meets but a fast laptop never does.
+  if (process.env.TEST_SLOW) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.TEST_SLOW) });
+  }
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
   // Anything the page's security policy refuses counts as an error too.
@@ -94,16 +100,28 @@ export async function openApp(
     if (/Content Security Policy/i.test(m.text())) page.errors.push(m.text());
   });
   await page.goto(origin + '/' + hash);
-  await page.waitForFunction(() => document.querySelector('#app')?.children.length > 0);
+  await drawn(page);
   return page;
 }
 
-// Go to another screen of the single-page app and let it draw.
+// The page has drawn its screen: not empty, and not the grey loading shape (.skel-page) that
+// every page but home shows until the rest of the app's code and words arrive (route() in
+// 10-router.js). A fast machine has them before the first draw, a slow CI runner often does not,
+// so a test that only waited for "something in #app" raced the real page there.
+export async function drawn(page) {
+  await page.waitForFunction(() => {
+    const app = document.querySelector('#app');
+    return app?.children.length > 0 && !app.querySelector('.skel-page');
+  });
+}
+
+// Go to another screen of the single-page app and let it draw: at least 350 ms, as before, and
+// until it is past its loading shape however slow the machine is.
 export async function go(page, hash) {
   await page.evaluate((h) => {
     location.hash = h;
   }, hash);
-  await page.waitForTimeout(350);
+  await Promise.all([page.waitForTimeout(350), drawn(page)]);
 }
 
 // Ready to go keeps rows that aren't due yet in a "Later" fold and ticked ones in "Done":

@@ -9,7 +9,7 @@ import test, { before, after } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, serveDist, openApp, root, PHONE } from './helpers.mjs';
+import { chromium, serveDist, openApp, drawn, root, PHONE } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
 
 let browser, server, origin;
@@ -39,7 +39,7 @@ async function phone(fake, id, { hash = '#/log', time = `${DAY}T09:00:00`, state
   });
   await page.clock.install({ time: new Date(time) });
   await page.reload();
-  await page.waitForFunction(() => document.querySelector('#app')?.children.length > 0);
+  await drawn(page);
   if (hash.startsWith('#/log')) await page.waitForSelector('#tg-bar .tg-logs');
   return page;
 }
@@ -215,6 +215,37 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
   await refresh(a);
   await has(a, '#tg-bar', /You and Sam/);
   await done(a, b);
+});
+
+// A slow phone gets the late file (the shared trips' code) after the first fetch of your trips is
+// due, 600 ms in: that fetch waits for it instead of failing, and the Trip tab still finds your
+// trips (the old run had a ReferenceError and skipped fetching for two minutes; seen in CI).
+test('a slow phone: the first fetch of shared trips waits for the code that reads them', async () => {
+  const { fake, alex } = friends();
+  fake.trip('Japan', DAY, '2027-07-20', [alex]);
+  const page = await openApp(browser, origin, {
+    backend: fake,
+    session: { ...fake.sessionFor(alex), expires_at: LATER },
+  });
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route(/\/late\.\w+\.js$/, async (r) => {
+    await held;
+    await r.continue();
+  });
+  const fetched = () => fake.calls.some((c) => c.path.includes('my_trips'));
+  fake.calls.length = 0;
+  // The page's load event waits for the held file, so only wait for the new page to start.
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForTimeout(1200);
+  assert.ok(!fetched(), 'trips were fetched before the code that reads them');
+  release();
+  await page.waitForFunction(() => moreDone);
+  await until(fetched, 'the shared trips were never fetched');
+  await page.waitForFunction(
+    () => document.querySelector('.nav a[data-nav="trip"]')?.getAttribute('href') !== '#/trip',
+  );
+  await done(page);
 });
 
 test('two phones: taps at one place are one visit, no signal waits, a lost answer never doubles', async () => {

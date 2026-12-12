@@ -300,6 +300,9 @@ function tpOfStory(id) {
 let tpPullAt = 0;
 function tpPull() {
   if (!bkSignedIn() || !navigator.onLine || Date.now() - tpPullAt < 120e3) return;
+  // The shared trips' code (tlsync.js) is in the late file: on a slow phone the first pull, due
+  // 600 ms after opening, can come before it, so it waits for that file rather than failing.
+  if (!moreDone) return void loadMore().then(tpPull, () => {});
   tpPullAt = Date.now();
   const seen = () => JSON.stringify(tsTrips().map((t) => [t.id, t.title, t.starts, t.ends])),
     was = seen();
