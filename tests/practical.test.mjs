@@ -84,7 +84,8 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
-  assert.ok((await (await page.$('.pr-board')).boundingBox()).height < 1700);
+  // (1,800: Sleeping well added a row under Arriving, #374.)
+  assert.ok((await (await page.$('.pr-board')).boundingBox()).height < 1800);
   // A tap opens the card across the row with its own subtitle on the bar.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });
