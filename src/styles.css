@@ -7039,7 +7039,16 @@ a.fact b {
   display: none;
 }
 .trip-start {
-  margin: 22px 0 8px;
+  margin: 6px 0 18px;
+}
+/* The empty Trip page leads with your own cities; ready-made trips come after (Dec 2026). */
+.trip-or {
+  margin: 26px 0 12px;
+  font-size: 17px;
+}
+.trip-import {
+  display: inline-flex;
+  margin-top: 18px;
 }
 
 /* Saved, grouped by city. */
@@ -7108,6 +7117,10 @@ a.fact b {
 }
 .tc-total b {
   font-size: 19px;
+}
+.tc-total small.tc-each {
+  display: inline;
+  margin-left: 4px;
 }
 .triptabs {
   margin-top: 14px;

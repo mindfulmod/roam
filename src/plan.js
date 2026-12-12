@@ -220,6 +220,9 @@ async function plPull(trip) {
   plCameBack(trip, before);
   // A trip with no route yet gets the plan this phone has for it.
   if (j && S.with === trip && !plStored(trip)?.route) plPhoneChanged(true);
+  // Everyone on the trip counts as a traveller in the plan (cover, costs): redraw once they do.
+  if (j && S.with === trip && plGroupSize() > S.people && location.hash.startsWith('#/trip'))
+    if (!$('.modal-backdrop')) rerenderTrip();
   return j !== null;
 }
 
@@ -1226,6 +1229,18 @@ function plWatch(trip) {
 function plLeave() {
   PL = null;
   clearInterval(plTick);
+}
+// How many are travelling on the shared trip this phone plans (0 until its plan has loaded).
+let plSizeAsked = '';
+function plGroupSize() {
+  const plan = plView(S.with);
+  if (plan) return plActive(plan).length;
+  // Not fetched on this phone yet: ask once, and plPull redraws the trip when it comes.
+  if (plSizeAsked !== S.with) {
+    plSizeAsked = S.with;
+    setTimeout(() => plPull(S.with).catch(() => {}), 0);
+  }
+  return 0;
 }
 // The plan page's "Together" tab, for the plan of a shared trip.
 const plTabOn = () => Boolean(bkSignedIn() && tsId(S.with));

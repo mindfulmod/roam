@@ -19,7 +19,12 @@ function psSteps() {
     book = [
       ['rd-flights', 'plane', 'Flights', '2–3 months before'],
       ['rd-stays', 'moon', 'Stays', 'Right after flights', stays],
-      must.length && ['rd-book', 'calendar', `${must.length} must-book`, 'When tickets open'],
+      must.length && [
+        'rd-book',
+        'calendar',
+        must.length === 1 ? must[0].name : `${must.length} must-book`,
+        'When tickets open',
+      ],
       trains && ['pl-trains', 'train', 'Trains', 'A few weeks before'],
     ]
       .filter(Boolean)

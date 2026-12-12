@@ -206,8 +206,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'choose-cities') chooseCities();
   else if (a === 'finish-cities') {
     closeModal();
+    $('.toast')?.remove();
     location.hash = '#/trip';
     renderTrip();
+    // Open the trip from the top, where the next step waits (the city list was tapped far down).
+    window.scrollTo(0, 0);
   } else if (a === 'days') {
     S.days[id] = Math.max(1, Math.min(21, (S.days[id] || C[id].days) + Number(b.dataset.dir)));
     persist();
