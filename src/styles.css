@@ -10460,3 +10460,45 @@ img.ph-filled {
 .maplist-order .inline-link {
   min-height: 32px;
 }
+/* Small phones (320 px): the month and sort pickers shrink inside their row instead of running
+   under the "Sort" word, which hides there (the picker keeps its own spoken name). */
+.browse-tools .sortpick select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (max-width: 340px) {
+  .browse-tools .sortpick > span:not(.visually-hidden) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .browse-tools .sortpick > .icon {
+    display: none;
+  }
+  .browse-tools .sortpick select {
+    padding: 6px 6px 6px 10px;
+  }
+  /* Trip cities: a whole name fits beside the move buttons ("Sapporo" broke as "Sappor / o"). */
+  .routecardtop .routeinfo {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .routecardtop h3 {
+    font-size: 16px;
+  }
+  /* City page: the back arrow alone (it keeps its spoken name), so "Add to trip" shows whole. */
+  .backline .lbl-short {
+    display: none;
+  }
+  .backline > a {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .backline .actions .btn {
+    padding: 6px 10px;
+  }
+}
