@@ -11,7 +11,7 @@
       "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
     }
   ],
-  "fixNote": "Hand heights win over the lookup: islands and regions where Wikidata gives the highest peak, and sights where visitors stop below the summit (top stations, lookouts).",
+  "fixNote": "Hand heights win over the lookup: islands and regions where Wikidata gives the highest peak, and sights where visitors stop below the summit (top stations, lookouts), and city centres where the lookup point sat off the usual height (Lhasa, Nairobi, Bogotá).",
   "fix": {
     "cities": {
       "dolomites": 1224,
@@ -25,7 +25,11 @@
       "paros": 4,
       "zakynthos": 7,
       "tahiti": 2,
-      "sequoia": 1900
+      "sequoia": 1900,
+      "lhasa": 3650,
+      "nairobi": 1795,
+      "bogota": 2640,
+      "monument-valley": 1680
     },
     "places": {
       "hallstatt-hallstatt-five-fingers": 2108,
@@ -43,7 +47,14 @@
       "lucerne-luz-titlis": 3020,
       "interlaken-int-jungfraujoch": 3454,
       "chamonix-cha-lacblanc": 2352,
-      "chamonix-cha-skyway": 3466
+      "chamonix-cha-skyway": 3466,
+      "maui-mau-haleakala": 3050,
+      "tenerife-tfe-teide": 3555,
+      "quito-teleferico": 3945,
+      "sequoia-seq-kingscanyon": 1400,
+      "dolomites-dolomites-tre-cime": 2400,
+      "cusco-sacsayhuaman": 3700,
+      "moshi-mos-daytrek": 2720
     }
   },
   "lower": {

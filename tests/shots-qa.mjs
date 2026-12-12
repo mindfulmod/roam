@@ -632,6 +632,9 @@ const scenes = {
     shot: '[data-keep="rd-high"]',
   }),
   hitoday: plain('#/trip', { state: PERU, clock: '2027-07-13T09:00:00', shot: '.rd-today' }),
+  hilapaz: plain('#/city/la-paz?tab=arrival&card=high', { shot: '#hi-card' }),
+  himaui: plain('#/city/maui?tab=arrival&card=high', { shot: '#hi-card' }),
+  hiplace: plain('#/city/interlaken?tab=arrival&card=high', { click: '#hi-card .ez-row' }),
   prall: plain('#/city/tokyo?tab=arrival&card=all'),
   prguide: plain('#/city/kyoto?tab=arrival', { click: '#pr-guide > summary' }),
   prhere: plain('#/city/tokyo?tab=arrival', {

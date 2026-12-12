@@ -258,3 +258,21 @@
   font-size: 13px;
   color: var(--muted);
 }
+/* 320 px phones: picture, name, "+ 1 day" and skip on one row ran 25 px past the edge. */
+@media (max-width: 360px) {
+  .tf-rows li {
+    gap: 6px;
+  }
+  .tf-rows img,
+  .tf-rows .nophoto,
+  .tf-rows .placeart {
+    width: 40px;
+    height: 40px;
+  }
+  .tf-rows .btn.small {
+    padding-inline: 8px;
+  }
+  .tf-names .inline-link {
+    overflow-wrap: anywhere;
+  }
+}

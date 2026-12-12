@@ -21,7 +21,7 @@ const HI_START = 1500; // the card shows from here
 const HI_HIGH = 2500; // where altitude sickness starts for many (NHS, CDC)
 const HI_VERY = 3500;
 // A sight this far above its city (or at HI_HIGH and above it) is a "trip up high".
-const HI_ABOVE = 600;
+const HI_ABOVE = 600; // "above town" from here; a sight half this above still counts as a trip up
 const HI_LEVEL = [
   ['A little high', 'Stairs may leave you puffed'],
   ['High', 'Many get a headache the first nights'],
@@ -70,6 +70,11 @@ function hiRoad(points, label) {
     path = pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`).join(' '),
     band = y(HI_HIGH);
   // A soft ridge behind the road: the hills the road climbs into.
+  // "2,500 m" sits at the end where the road is furthest from the line, on the far side of it.
+  const ends = [pts[0], pts.at(-1)].map(([, b]) => b),
+    right = Math.abs(ends[1] - band) >= Math.abs(ends[0] - band),
+    roadY = ends[right ? 1 : 0],
+    bandY = roadY > band ? band - 5 : band + 13;
   const ridge = `M0 ${bottom} ${pts.map(([a, b]) => `L${a.toFixed(1)} ${(b - 8).toFixed(1)}`).join(' ')} L${W} ${bottom} Z`;
   const dots = pts
     .map(([a, b], i) => {
@@ -82,7 +87,7 @@ function hiRoad(points, label) {
       return `<g class="hi-dot${p.m >= HI_HIGH ? ' up' : ''}"><circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5"/><text x="${(a + dx).toFixed(1)}" y="${(below ? b + 20 : b - 12).toFixed(1)}" text-anchor="${anchor}">${esc(hiM(p.m))}</text><text class="hi-name" x="${(a + dx).toFixed(1)}" y="${H - 6}" text-anchor="${anchor}">${esc(p.short || p.name)}</text></g>`;
     })
     .join('');
-  return `<svg class="hi-road" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><path class="hi-ridge" d="${ridge}"/><line class="hi-line" x1="0" x2="${W}" y1="${band.toFixed(1)}" y2="${band.toFixed(1)}"/><text class="hi-bandword" x="${W}" y="${(band + 13).toFixed(1)}" text-anchor="end">${esc(hiM(HI_HIGH))}</text><line class="hi-sea" x1="0" x2="${W}" y1="${bottom}" y2="${bottom}"/><path class="hi-lane" d="${path}"/><path class="hi-mid" d="${path}"/>${dots}</svg>`;
+  return `<svg class="hi-road" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><path class="hi-ridge" d="${ridge}"/><line class="hi-line" x1="0" x2="${W}" y1="${band.toFixed(1)}" y2="${band.toFixed(1)}"/><text class="hi-bandword" x="${right ? W : 0}" y="${bandY.toFixed(1)}" text-anchor="${right ? 'end' : 'start'}">${esc(hiM(HI_HIGH))}</text><line class="hi-sea" x1="0" x2="${W}" y1="${bottom}" y2="${bottom}"/><path class="hi-lane" d="${path}"/><path class="hi-mid" d="${path}"/>${dots}</svg>`;
 }
 // Short names under the road, so four or five fit on a phone.
 const hiShort = (name) => (name.length > 14 ? name.split(/[\s,(/-]/)[0] : name);
@@ -114,11 +119,12 @@ function hiStartTips(c, m) {
 
 // "Feeling it?": what's normal and what to do, then the signs that mean go down now.
 function hiFeelHtml(c, open = false) {
-  return `<details class="help-fold hi-feel"${open ? ' open' : ''}><summary>${icon('health')}<span>Feeling it?</span>${icon('down')}</summary><div class="help-body"><p class="hi-say">Headache, short of breath, poor sleep, not hungry: common at first.</p>${hiTip('bench', 'Rest and drink water')}${hiTip('ban', 'Don’t go higher until it passes')}${hiTip('arrow', 'Worse, or not better after a day: go down 500 m or more')}<div class="hi-now"><p><b>Go down now and get help</b></p><ul class="hi-signs"><li>${icon('lungs')}Breathless sitting still</li><li>${icon('walk')}Wobbly walking</li><li>${icon('info')}Confused or very drowsy</li><li>${icon('chat')}A cough that won’t stop</li></ul><button type="button" class="btn light small" data-action="help" data-id="${c.id}">${icon('shield')} Something wrong?</button></div></div></details>`;
+  return `<details class="help-fold hi-feel"${open ? ' open' : ''}><summary>${icon('health')}<span>Feeling it?</span>${icon('down')}</summary><div class="help-body"><p class="hi-say">Headache, short of breath, poor sleep, not hungry: common at first.</p>${hiTip('bench', 'Rest, drink water, tell your group')}${hiTip('ban', 'Don’t go higher until it passes')}${hiTip('arrow', 'Worse, or not better after a day: go down 300–1,000 m')}<div class="hi-now"><p><b>Go down now and get help</b></p><ul class="hi-signs"><li>${icon('lungs')}Breathless sitting still</li><li>${icon('walk')}Wobbly walking</li><li>${icon('info')}Confused or very drowsy</li><li>${icon('chat')}Cough with frothy spit</li><li>${icon('lungs')}Blue or grey lips</li></ul><button type="button" class="btn light small" data-action="help" data-id="${c.id}">${icon('shield')} Something wrong?</button></div></div></details>`;
 }
 
 function hiPlaceRow(p, cityM) {
-  const above = p.height - cityM >= HI_ABOVE;
+  // "above town" only says something new when the town itself is up a hill.
+  const above = p.height - cityM >= HI_ABOVE && cityM >= 300;
   return `<li><button type="button" class="ez-row" data-action="place" data-id="${p.id}"><span class="ez-pic">${photoTag(p.id, '', true, true)}</span><span class="ez-words"><b>${esc(p.name)}</b><small>${hiM(p.height)}${above ? ` · ${hiM(p.height - cityM)} above town` : ''}</small>${cityM >= HI_HIGH ? `<small class="ez-way">${icon('arrow')}Go after 2–3 days here</small>` : ''}</span></button></li>`;
 }
 

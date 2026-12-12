@@ -26,6 +26,10 @@ const errors = [],
   warnings = [];
 const err = (m) => errors.push(m),
   warn = (m) => warnings.push(m);
+// A stock placeholder alt ("a photo of a monument in Peru, identified by ID") reads out as nonsense.
+for (const [id, ph] of Object.entries(photos))
+  if (/identified by ID|^This is a photo of/i.test(ph?.alt || ''))
+    err(`${id}: photo alt is a placeholder; name the place`);
 
 // Weekly rates (data/fx.json): each one positive, known, and within 2x of the fixed rate, so a
 // bad feed can't slip through; an old date is a warning (the refresh workflow has stopped).
