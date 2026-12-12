@@ -181,9 +181,8 @@ test('wx: a forecast heatwave in a mild month shows in Today and opens the heat 
   ]);
   await page.waitForSelector('.rd-today .wx-fc.on.heat');
   const chip = await page.textContent('.rd-today .wx-fc.on');
-  assert.match(chip, /Heatwave tomorrow · 37°/);
-  assert.match(chip, /Usually \d+°/);
-  assert.ok(page.asked[0].includes('latitude=48.8'), 'asks for the city, not the traveller');
+  assert.match(chip, /Heatwave tomorrow37° · usually \d+°/);
+    assert.ok(page.asked[0].includes('latitude=48.8'), 'asks for the city, not the traveller');
   await page.click('.rd-today .wx-fc.on');
   await page.waitForSelector('.wx-sheet [data-wx="heat"][open]');
   assert.match(await page.textContent('.wx-sheet .wx-fcline'), /37° tomorrow in Paris/);
@@ -209,17 +208,86 @@ test('wx: an ordinary forecast adds nothing; a deep cold snap does', async () =>
   assert.equal(await calm.locator('.rd-today .wx-fc.on').count(), 0);
   await calm.context().close();
 
+  // A normal deep-winter night in Montreal or a normal 43° May in Agra is not a cold snap or a
+  // heatwave: the usual-season chip covers those, so the forecast stays quiet.
+  for (const [id, start, days] of [
+    [
+      'montreal',
+      '2027-01-20',
+      [
+        ['2027-01-21', -8, -16],
+        ['2027-01-22', -10, -19],
+        ['2027-01-23', -7, -15],
+      ],
+    ],
+    [
+      'agra',
+      '2027-05-20',
+      [
+        ['2027-05-21', 43, 29],
+        ['2027-05-22', 44, 30],
+        ['2027-05-23', 42, 28],
+      ],
+    ],
+  ]) {
+    const p = await withForecast(
+      { trip: [id], days: { [id]: 4 }, startDate: start },
+      `${days[0][0]}T09:00:00`,
+      days,
+    );
+    await p.waitForSelector('.rd-today');
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator('.rd-today .wx-fc.on').count(), 0, `${id} usual weather`);
+    await p.context().close();
+  }
+
   const snap = await withForecast(trip, '2027-01-21T09:00:00', [
     ['2027-01-21', 1, -6],
     ['2027-01-22', -4, -13],
     ['2027-01-23', 0, -9],
   ]);
   await snap.waitForSelector('.rd-today .wx-fc.on.cold');
-  assert.match(await snap.textContent('.rd-today .wx-fc.on'), /Cold snap tomorrow · -13°/);
+  assert.match(
+    await snap.textContent('.rd-today .wx-fc.on'),
+    /Cold snap tomorrow−13° · usual low −?\d+°/,
+  );
   await snap.click('.rd-today .wx-fc.on');
   await snap.waitForSelector('.wx-sheet [data-wx="cold"][open]');
   assert.match(await snap.textContent('.wx-sheet h2'), /old/);
   assert.match(await snap.textContent('.wx-sheet [data-wx="cold"]'), /Meteoalarm/);
   assert.deepEqual(snap.errors, []);
   await snap.context().close();
+});
+
+test('wx: a forecast that fails or a phone offline shows nothing and breaks nothing', async () => {
+  const state = { trip: ['paris'], days: { paris: 4 }, startDate: '2027-01-20' };
+  const page = await openApp(browser, origin, {
+    state,
+    hash: '#/trip',
+    allow: ['https://api.open-meteo.com'],
+  });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  let asked = 0;
+  await page.context().route('https://api.open-meteo.com/**', (r) => {
+    asked++;
+    r.abort('failed');
+  });
+  await page.clock.install({ time: new Date('2027-01-21T09:00:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  await page.waitForTimeout(300);
+  assert.ok(asked >= 1);
+  assert.equal(await page.locator('.rd-today .wx-fc.on').count(), 0);
+  assert.equal(await page.locator('.rd-today .wx-fc[hidden]').count(), 1);
+  // Offline (the phone says so): no ask at all.
+  asked = 0;
+  await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+  await page.evaluate(() => localStorage.removeItem('tr-wx-fc'));
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  await page.waitForTimeout(300);
+  assert.equal(asked, 0);
+  assert.deepEqual(errors, []);
+  await page.context().close();
 });
