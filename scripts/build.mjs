@@ -40,6 +40,7 @@ const guide = await readJson('data/guide.json'),
   legs = await readJson('data/legs.json'),
   height = await readJson('data/height.json'),
   ride = await readJson('data/ride.json'),
+  traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -191,6 +192,10 @@ for (const c of cities) {
   if (ride.towns[c.id]) c.rideIn = ride.towns[c.id];
   for (const it of c.items) if (ride.places[it.id]) it.ride = ride.places[it.id];
 }
+// Tricks at the sight (data/traps.json, src/traps.js): in the main data, since the place sheet
+// says them before the trip pages load.
+for (const c of cities)
+  for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -588,6 +593,7 @@ const CSS_FILES = [
   ['src/legs.css', true],
   ['src/high.css', true],
   ['src/ride.css', true],
+  ['src/traps.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
   ['src/kids.css', true],

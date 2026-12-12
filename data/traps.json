@@ -1,0 +1,585 @@
+{
+  "checked": "Dec 2026",
+  "note": "Tricks tied to one sight: what happens, what to do, and the official ticket site where fakes are common. City-wide tricks live in safe.json.",
+  "sources": [
+    {
+      "title": "Wikivoyage: Common scams",
+      "url": "https://en.wikivoyage.org/wiki/Common_scams"
+    },
+    {
+      "title": "Government of Canada: travel advice by country",
+      "url": "https://travel.gc.ca/travelling/advisories"
+    },
+    {
+      "title": "Colosseum: opening times and tickets (official)",
+      "url": "https://colosseo.it/en/info/opening-times-and-tickets/"
+    },
+    {
+      "title": "Anne Frank House: tickets (official)",
+      "url": "https://www.annefrank.org/en/museum/tickets/"
+    },
+    {
+      "title": "Statue of Liberty fees (NPS)",
+      "url": "https://home.nps.gov/stli/planyourvisit/fees.htm"
+    },
+    {
+      "title": "Battery Park ticket scams (ABC7 NY)",
+      "url": "https://abc7ny.com/post/battery-park-scam-alert-statue-of-liberty-ticket-scammers-preying-on-tourists/14833441/"
+    },
+    {
+      "title": "Rome bans sitting on the Spanish Steps (ANSA)",
+      "url": "https://ansa.it/english/news/2019/08/06/sitting-on-romes-spanish-steps-banned_6d9d8906-4ed8-478e-9ea3-fd46f956eeb4.html"
+    },
+    {
+      "title": "Gion private lanes photo ban (Lonely Planet)",
+      "url": "https://www.lonelyplanet.com/articles/kyoto-gion-photography-ban-geisha"
+    },
+    {
+      "title": "Petra: horse riding on the main trail (official)",
+      "url": "https://visitpetra.jo/en/Thingstodo/111"
+    },
+    {
+      "title": "Machu Picchu: online tickets (official)",
+      "url": "https://www.machupicchu.gob.pe/online-tickets/?lang=en"
+    }
+  ],
+  "places": {
+    "rome-colosseum-and-roman-forum": {
+      "w": [
+        [
+          "tix",
+          "Sites by the gate and online sell tickets at 2-3×",
+          "Buy on the official site or at the ticket office"
+        ],
+        [
+          "photo",
+          "Men dressed as gladiators want money after a photo",
+          "Ask the price first, or smile and walk on"
+        ]
+      ],
+      "real": "https://colosseo.it/en/info/opening-times-and-tickets/"
+    },
+    "rome-vatican-museums": {
+      "w": [
+        [
+          "tix",
+          "Touts in the queue sell pricey “skip the line” tours",
+          "Book a timed ticket on the Vatican site"
+        ]
+      ],
+      "real": "https://tickets.museivaticani.va/"
+    },
+    "rome-st-peter-s-basilica": {
+      "w": [
+        [
+          "guide",
+          "Touts say the queue takes hours and sell a tour",
+          "Entry is free and the line moves fast"
+        ]
+      ]
+    },
+    "rome-trevi-fountain": {
+      "w": [
+        [
+          "gift",
+          "A rose is pushed into your hand, then a fee",
+          "Keep your hands free; a firm no is fine"
+        ],
+        ["pocket", "Pickpockets work the crowd at the rail", "Bag in front, phone in hand"]
+      ]
+    },
+    "rome-spanish-steps": {
+      "w": [
+        [
+          "rule",
+          "Sitting on the steps can bring a €250+ fine",
+          "Sit in the square or the Pincio gardens"
+        ],
+        ["gift", "A bracelet tied to your wrist, then a fee", "Hands in pockets; walk on"]
+      ]
+    },
+    "rome-piazza-navona": {
+      "w": [
+        ["shop", "Tables on the square charge 2-3× for a coffee", "Stand at a bar a street back"]
+      ]
+    },
+    "paris-eiffel-tower": {
+      "w": [
+        [
+          "tix",
+          "Sellers under the tower and lookalike sites",
+          "Buy on the official site or at the tower"
+        ],
+        ["talk", "A clipboard “charity” petition, then a lifted wallet", "Don’t sign; keep walking"]
+      ],
+      "real": "https://www.toureiffel.paris/en"
+    },
+    "paris-louvre-museum": {
+      "w": [
+        ["tix", "Lookalike sites sell tickets at a markup", "Buy on the Louvre’s own site"],
+        ["pocket", "Pickpockets in the Mona Lisa crowd", "Bag in front, zipped"]
+      ],
+      "real": "https://www.louvre.fr/en/visit"
+    },
+    "paris-montmartre-and-sacre-coeur": {
+      "w": [
+        [
+          "gift",
+          "Men tie a string bracelet on you at the steps, then want money",
+          "Hands in pockets, or take the funicular"
+        ]
+      ]
+    },
+    "paris-seine-and-notre-dame-exterior": {
+      "w": [
+        [
+          "gift",
+          "A gold ring “found” at your feet, then a request for cash",
+          "Say it isn’t yours; walk on"
+        ]
+      ]
+    },
+    "barcelona-sagrada-familia": {
+      "w": [
+        ["tix", "Resale sites charge more for timed tickets", "Buy on the basilica’s own site"],
+        ["pocket", "Pickpockets around the crowded facades", "Bag in front, phone in hand"]
+      ],
+      "real": "https://sagradafamilia.org/en/tickets"
+    },
+    "barcelona-park-guell": {
+      "w": [["tix", "Unofficial sites resell the timed entry", "Buy on the park’s own site"]],
+      "real": "https://parkguell.barcelona/en"
+    },
+    "barcelona-la-boqueria-market": {
+      "w": [
+        [
+          "pocket",
+          "Pickpockets in the packed front aisles",
+          "Bag in front; walk to the calmer back stalls"
+        ]
+      ]
+    },
+    "granada-alhambra": {
+      "w": [
+        [
+          "tix",
+          "Resale sites charge far more, and names must match ID",
+          "Buy on the official site; bring that passport"
+        ],
+        [
+          "gift",
+          "Women hand you rosemary, then want money for a palm reading",
+          "Smile, say no thanks, walk on"
+        ]
+      ],
+      "real": "https://tickets.alhambra-patronato.es/en/"
+    },
+    "madrid-plaza-mayor": {
+      "w": [
+        [
+          "pocket",
+          "Pickpockets at Sol and the costume figures",
+          "Bag in front, phone off café tables"
+        ]
+      ]
+    },
+    "amsterdam-anne-frank-house": {
+      "w": [
+        ["tix", "Tickets are sold only on the museum’s own site", "Any other seller is not real"]
+      ],
+      "real": "https://www.annefrank.org/en/museum/tickets/"
+    },
+    "amsterdam-dam-square-and-the-royal-palace": {
+      "w": [["pocket", "Pickpockets in the crowds by the palace", "Bag in front, zipped"]]
+    },
+    "prague-charles-bridge": {
+      "w": [["pocket", "Pickpockets in the mid-bridge crowd", "Bag in front; go early for calm"]]
+    },
+    "prague-old-town-square": {
+      "w": [
+        [
+          "pocket",
+          "Pickpockets in the crowd at the hourly clock show",
+          "Bag in front while you watch"
+        ]
+      ]
+    },
+    "prague-wenceslas-square": {
+      "w": [
+        [
+          "swap",
+          "Street money changers hand over useless foreign notes",
+          "Use a bank ATM, never a street offer"
+        ]
+      ]
+    },
+    "berlin-brandenburg-gate": {
+      "w": [["talk", "A clipboard petition, then a lifted wallet", "Don’t sign; keep walking"]]
+    },
+    "florence-uffizi-gallery": {
+      "w": [["tix", "Resellers charge extra for timed entry", "Buy on the gallery’s own site"]],
+      "real": "https://www.uffizi.it/en/tickets"
+    },
+    "florence-duomo-and-brunelleschi-dome": {
+      "w": [
+        [
+          "guide",
+          "Touts sell “skip the line” for the free cathedral",
+          "Cathedral is free; dome tickets on the official site"
+        ]
+      ],
+      "real": "https://duomo.firenze.it/en/home"
+    },
+    "milan-duomo-and-rooftops": {
+      "w": [
+        [
+          "gift",
+          "A string bracelet or pigeon seed in your hand, then a fee",
+          "Keep hands to yourself; walk on"
+        ]
+      ],
+      "real": "https://www.duomomilano.it/en/"
+    },
+    "milan-leonardo-s-last-supper": {
+      "w": [
+        [
+          "tix",
+          "Resellers buy up slots and charge 3-4×",
+          "Buy on the official site; new slots open often"
+        ]
+      ],
+      "real": "https://cenacolovinciano.org/en/"
+    },
+    "venice-st-marks-basilica": {
+      "w": [["rule", "Feeding the pigeons is banned, with fines", "Watch them, don’t feed them"]]
+    },
+    "venice-rialto-bridge": {
+      "w": [["pocket", "Pickpockets on the packed steps", "Bag in front; cross early"]]
+    },
+    "pisa-psa-tower": {
+      "w": [
+        [
+          "gift",
+          "Sellers push bracelets and selfie sticks as you pose",
+          "A firm no; keep your bag closed"
+        ]
+      ],
+      "real": "https://www.opapisa.it/en/"
+    },
+    "london-westminster-and-big-ben-walk": {
+      "w": [
+        [
+          "shop",
+          "Three-cup games on the bridge are rigged",
+          "Walk past; the “winners” are in on it"
+        ],
+        ["pocket", "Pickpockets work the bridge crowd", "Bag in front, phone in hand"]
+      ]
+    },
+    "london-buckingham-palace": {
+      "w": [
+        ["pocket", "Pickpockets in the Changing of the Guard crowd", "Bag in front while you watch"]
+      ]
+    },
+    "athens-acropolis-and-parthenon": {
+      "w": [["tix", "Lookalike sites resell entry", "Buy on the official Greek ticket site"]],
+      "real": "https://hhticket.gr/"
+    },
+    "istanbul-hagia-sophia": {
+      "w": [
+        [
+          "shut",
+          "“Closed for prayer”, then a walk to a carpet shop",
+          "Check the door yourself; breaks are short"
+        ]
+      ]
+    },
+    "istanbul-blue-mosque": {
+      "w": [
+        [
+          "shut",
+          "A friendly “guide” says it is closed and leads you to a shop",
+          "Check the door yourself; entry is free"
+        ]
+      ]
+    },
+    "istanbul-grand-bazaar": {
+      "w": [
+        [
+          "shop",
+          "First prices are often 2-3× the fair one",
+          "Smile, offer about half, walk away if unsure"
+        ]
+      ]
+    },
+    "istanbul-spice-bazaar-tasting-stop": {
+      "w": [
+        [
+          "shop",
+          "Cheap “saffron” is often safflower",
+          "Real saffron is dear; buy small from a known stall"
+        ]
+      ]
+    },
+    "cairo-giza-pyramids-and-sphinx": {
+      "w": [
+        ["ride", "Camel or horse prices change halfway", "Agree price, length and currency first"],
+        [
+          "guide",
+          "“Officials” say a path is shut and offer a ride",
+          "Only staff at the ticket gates are official"
+        ]
+      ]
+    },
+    "marrakech-jemaa-el-fnaa-evening-food": {
+      "w": [
+        [
+          "photo",
+          "Snake charmers and monkey handlers charge for photos",
+          "Agree a small price first, or don’t film"
+        ],
+        [
+          "shop",
+          "Bread and olives you didn’t order show up on the bill",
+          "Check the stall’s price board first"
+        ]
+      ]
+    },
+    "marrakech-medina-souks": {
+      "w": [
+        [
+          "guide",
+          "Boys say a lane is closed, then guide you for a fee",
+          "Trust your offline map; say no thanks"
+        ]
+      ]
+    },
+    "fez-fes-el-bali-medina": {
+      "w": [
+        [
+          "guide",
+          "Unofficial guides at the gates lead you to shops",
+          "Book an official guide through your stay"
+        ]
+      ]
+    },
+    "petra-siq-treasury": {
+      "w": [["ride", "A short horse ride comes with your ticket", "Only a small tip is expected"]]
+    },
+    "agra-taj-mahal": {
+      "w": [
+        [
+          "tix",
+          "Touts sell fake tickets and “guides” at the gate",
+          "Buy online or at the official booth"
+        ],
+        ["shop", "Drivers stop at “marble factory” shops", "Say no shops, before you set off"]
+      ],
+      "real": "https://tajmahal.gov.in/"
+    },
+    "jaipur-amber-fort": {
+      "w": [
+        [
+          "shop",
+          "Guides end the tour at a gem or textile shop",
+          "Say no shops; never buy gems to resell"
+        ]
+      ]
+    },
+    "ajmer-ajmer-pushkar": {
+      "w": [
+        [
+          "gift",
+          "A “priest” hands you a flower, then wants a big donation",
+          "Don’t take it, or give a small coin"
+        ]
+      ]
+    },
+    "varanasi-varanasi-manikarnika": {
+      "w": [
+        [
+          "guide",
+          "Men ask for money “for the wood” at the ghat",
+          "You don’t need to pay; watch from a distance"
+        ]
+      ]
+    },
+    "varanasi-varanasi-boat-ride": {
+      "w": [
+        [
+          "ride",
+          "Boat prices rise once you’re on the water",
+          "Agree price and length before you step on"
+        ]
+      ]
+    },
+    "mumbai-mumbai-gateway": {
+      "w": [["talk", "Offers of a “film extra” day or a photo, then a fee", "Smile, no thanks"]]
+    },
+    "bangkok-grand-palace-and-wat-phra-kaew": {
+      "w": [
+        [
+          "shut",
+          "A friendly man says the palace is closed and offers a tuk-tuk",
+          "It’s open most days; walk to the gate"
+        ]
+      ]
+    },
+    "bangkok-wat-pho": {
+      "w": [
+        ["shut", "“Closed today” and a cheap tuk-tuk to a gem shop", "Walk to the gate yourself"]
+      ]
+    },
+    "siem-reap-angkor-wat": {
+      "w": [
+        ["tix", "Passes are sold only at the official office or site", "Skip any other seller"]
+      ],
+      "real": "https://www.angkorenterprise.gov.kh/"
+    },
+    "beijing-forbidden-city-palace-museum": {
+      "w": [
+        [
+          "tix",
+          "Touts sell tickets outside; none are sold at the gate",
+          "Book ahead online with your passport"
+        ]
+      ]
+    },
+    "beijing-badaling-great-wall": {
+      "w": [
+        [
+          "shop",
+          "Cheap tour buses stop at jade and tea shops",
+          "Take the train, or a tour with “no shops”"
+        ]
+      ]
+    },
+    "shanghai-the-bund": {
+      "w": [
+        ["talk", "Friendly “students” invite you for tea; the bill is huge", "Pick your own café"]
+      ]
+    },
+    "hanoi-hanoi-old-quarter": {
+      "w": [
+        [
+          "photo",
+          "A fruit seller hands you her pole for a photo, then wants money",
+          "Agree first, or a polite no"
+        ]
+      ]
+    },
+    "bali-bali-uluwatu": {
+      "w": [
+        [
+          "paw",
+          "Monkeys snatch glasses and phones, then trade them for fruit",
+          "Glasses, hats and phones away before you go in"
+        ]
+      ]
+    },
+    "kuala-lumpur-batu-caves": {
+      "w": [["paw", "Monkeys grab food and bags on the stairs", "Keep food packed away"]]
+    },
+    "kyoto-gion": {
+      "w": [
+        [
+          "rule",
+          "Photos on Gion’s private lanes can bring a ¥10,000 fine",
+          "Don’t follow or photograph geiko"
+        ]
+      ]
+    },
+    "nara-nara-park": {
+      "w": [
+        ["paw", "Deer nip and butt once they see crackers", "Show empty hands when you’re done"]
+      ]
+    },
+    "new-york-times-square": {
+      "w": [
+        [
+          "photo",
+          "Costume characters want money after a photo",
+          "Agree first, or wave and walk on"
+        ],
+        ["gift", "A “free” CD, then a demand for money", "Don’t take it"]
+      ]
+    },
+    "new-york-statue-of-liberty": {
+      "w": [
+        [
+          "tix",
+          "Sellers in Battery Park sell boats that don’t land",
+          "Only Statue City Cruises goes to the island"
+        ]
+      ],
+      "real": "https://www.statuecitycruises.com/"
+    },
+    "los-angeles-los-angeles-hollywood": {
+      "w": [
+        [
+          "photo",
+          "Costume characters want money after a photo",
+          "Agree first, or wave and walk on"
+        ],
+        ["gift", "A “free” CD signed to you, then a fee", "Don’t take it"]
+      ]
+    },
+    "san-francisco-alcatraz-island": {
+      "w": [
+        ["tix", "Resellers charge more; one firm runs the boats", "Buy on the official boat site"]
+      ],
+      "real": "https://www.cityexperiences.com/san-francisco/city-cruises/alcatraz/"
+    },
+    "san-francisco-golden-gate-bridge": {
+      "w": [
+        [
+          "car",
+          "Break-ins at the viewpoint car parks",
+          "Leave nothing in the car, not even in the boot"
+        ]
+      ]
+    },
+    "new-orleans-new-orleans-french-quarter": {
+      "w": [
+        ["talk", "“I bet I know where you got your shoes,” then a fee", "Say no and keep walking"]
+      ]
+    },
+    "mexico-city-xochimilco": {
+      "w": [
+        [
+          "ride",
+          "Boatmen ask more than the posted hourly price",
+          "Check the board at the dock first"
+        ]
+      ]
+    },
+    "cusco-machu-picchu": {
+      "w": [
+        [
+          "tix",
+          "Resellers sell fakes; names must match your passport",
+          "Buy on the official site only"
+        ]
+      ],
+      "real": "https://www.machupicchu.gob.pe/online-tickets/?lang=en"
+    },
+    "rio-de-janeiro-christ": {
+      "w": [
+        [
+          "ride",
+          "Unofficial vans charge more and drop you short",
+          "Take the Corcovado train or the official vans"
+        ]
+      ]
+    },
+    "cartagena-walls": {
+      "w": [
+        [
+          "shop",
+          "“Free” massages and samples, then a big bill",
+          "Say no clearly before anything starts"
+        ]
+      ]
+    }
+  }
+}
