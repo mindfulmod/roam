@@ -429,9 +429,9 @@
           [
             "素食自助餐",
             "Sùshí zìzhùcān",
-            "Veggie buffet, pay by weight",
+            "Veggie buffet by weight; some dishes have egg",
             ["veg"],
-            ["veg", "vegan", "halal"]
+            ["veg", "halal"]
           ],
           [
             "豆花",
@@ -530,7 +530,7 @@
           "veg": [
             "고기, 생선, 젓갈 빼 주세요",
             "gogi, saengseon, jeotgal ppae juseyo",
-            "No meat, fish or fish sauce, please"
+            "No meat, fish or salted seafood, please"
           ],
           "vegan": [
             "고기, 생선, 계란, 우유 빼 주세요",
@@ -703,7 +703,7 @@
           "vegan": [
             "Έχετε νηστίσιμα;",
             "échete nistísima?",
-            "Any fasting dishes? (no meat, egg, dairy)"
+            "Fasting food? Vegan, but may have squid"
           ],
           "halal": [
             "Χωρίς χοιρινό, χωρίς κρασί",
@@ -785,7 +785,13 @@
             ["veg", "spicy"],
             ["veg", "vegan", "halal"]
           ],
-          ["Mercimek çorbası", "", "Red lentil soup", ["veg"], ["veg", "halal"]],
+          [
+            "Mercimek çorbası",
+            "",
+            "Red lentil soup; some use meat stock",
+            ["veg"],
+            ["veg", "halal"]
+          ],
           ["Gözleme", "", "Thin flatbread; pick spinach or cheese", ["veg"], ["veg", "halal"]]
         ]
       }
@@ -808,7 +814,11 @@
             "ana nabati, min gheir lahma wala firakh wala samak",
             "I’m vegetarian: no meat, chicken or fish"
           ],
-          "vegan": ["عندكم أكل صيامي؟", "andokum akl seyami?", "Any fasting (no animal) food?"],
+          "vegan": [
+            "عندكم أكل صيامي؟",
+            "andokum akl seyami?",
+            "Fasting food? Vegan, but may have fish"
+          ],
           "halal": "Almost all food here is halal.",
           "gf": ["من غير عيش ولا دقيق", "min gheir ʿeish wala diʾiʾ", "No bread or flour"]
         },
@@ -983,11 +993,17 @@
         "dishes": [
           ["Tempe goreng", "", "Fried soybean cake", ["veg"], ["veg", "vegan", "gf", "halal"]],
           ["Tahu goreng", "", "Fried tofu", ["veg"], ["veg", "vegan", "gf", "halal"]],
-          ["Gado-gado", "", "Veg salad, peanut sauce", ["veg", "egg"], ["veg", "halal"]],
+          [
+            "Gado-gado",
+            "",
+            "Veg salad, peanut sauce; ask: no terasi",
+            ["veg", "egg"],
+            ["veg", "halal"]
+          ],
           [
             "Pecel",
             "",
-            "Blanched greens with peanut sauce",
+            "Greens in peanut sauce; ask: no terasi",
             ["veg", "spicy"],
             ["veg", "vegan", "halal"]
           ]

@@ -171,6 +171,32 @@ test('Practical tab: facts once each across the cards', async () => {
   assert.deepEqual(page.errors, []);
 });
 
+test('Practical tab: tile facts answer, with no bracket left open or sign lowered', async () => {
+  const fact = async (page, key) =>
+    (await page.textContent(`#pr-${key} .pr-fact`).catch(() => '')) || '';
+  const page = await openApp(browser, origin, { hash: '#/city/delhi?tab=arrival' });
+  await page.waitForSelector('.pr-board');
+  // "112 (100 police, 102 ambulance)" shows as 112, not "112 (100 police".
+  assert.equal(await fact(page, 'help'), '112');
+  // Every city says when to be at the airport, as its card does.
+  assert.match(await fact(page, 'leave'), /^Airport \d h before/);
+  for (const [cid, check] of [
+    ['melbourne', (f) => assert.match(f.leave, /from A\$300/)],
+    ['springdale', (f) => assert.doesNotMatch(f.manners, /^Tip/)],
+    ['karbala', (f) => assert.equal(f.help, 'Call your insurer first')],
+  ]) {
+    await page.goto(`${origin}/#/city/${cid}?tab=arrival`);
+    await page.reload();
+    await page.waitForSelector('.pr-board');
+    check({
+      leave: await fact(page, 'leave'),
+      manners: await fact(page, 'manners'),
+      help: await fact(page, 'help'),
+    });
+  }
+  assert.deepEqual(page.errors, []);
+});
+
 test('Practical tab: a city with no quick guide keeps its notes as tiles', async () => {
   const id = await (async () => {
     const page = await openApp(browser, origin, { hash: '#/city/tokyo' });

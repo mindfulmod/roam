@@ -48,8 +48,12 @@ function prNow(c) {
 // The card's own subtitle ("Getting into Japan"), shown on the open tile's bar.
 const prSub = (html) =>
   html.match(/^<section[^>]*><header[^>]*>[\s\S]*?<\/h3><p[^>]*>(.*?)<\/p>/)?.[1] || '';
-// A short emergency line: "110 police" from "110 police · 119 ambulance, fire".
-const prFirst = (t) => String(t || '').split(/\s*[·;,]\s*|\s+or\s+/)[0];
+// A short emergency line: "110 police" from "110 police · 119 ambulance, fire", and "112"
+// from "112 (100 police, 102 ambulance)" rather than a bracket left open.
+const prFirst = (t) => {
+  const s = String(t || '').split(/\s*[·;,]\s*|\s+or\s+/)[0];
+  return s.split('(').length > s.split(')').length ? s.replace(/\s*\(.*$/, '') : s;
+};
 
 // Short facts, one a line (a "· x" left at a line start reads as a stray dot).
 const prLines = (...xs) =>
@@ -77,13 +81,15 @@ function prNextEvent(c) {
 // Going home at a glance: when to be at the airport, and the tax back threshold.
 function prLeaveFact(c) {
   if (typeof lvBeThere !== 'function') return '';
-  const t = c.leave?.tax,
-    hub = (c.arrive?.hubs || []).some((h) => h.code);
-  return (
-    prLines(
-      hub && `Airport ${lvBeThere(c) / 60} h before`,
-      t && t.how !== 'none' && lvAbroad(c) && `Tax back: ${lvMin(t).toLowerCase()}`,
-    ) || 'Check-out and customs'
+  // The card always says when to be at the airport, so the tile does too. Only the first word
+  // goes lower case: "from A$300", not "from a$300".
+  const t = c.leave?.tax;
+  return prLines(
+    `Airport ${lvBeThere(c) / 60} h before`,
+    t &&
+      t.how !== 'none' &&
+      lvAbroad(c) &&
+      `Tax back: ${lvMin(t).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}`,
   );
 }
 // The board's running order: a trip from start to end, and a day from morning to night.
@@ -265,8 +271,13 @@ function prTiles(c) {
     'eat',
     'Manners',
     mannersHtml(c) || '',
-    // The first "do" says more at a glance than a count of them.
-    c.manners ? esc(c.manners.do[0]?.[1] || `${c.manners.dont.length} don’ts`) : '',
+    // The first "do" says more at a glance than a count of them; tipping is Money's to say.
+    c.manners
+      ? esc(
+          c.manners.do.find(([, t]) => !/^tip\b/i.test(t))?.[1] ||
+            `${c.manners.dont.length} don’ts`,
+        )
+      : '',
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
@@ -305,7 +316,7 @@ function prTiles(c) {
     'leave',
     'Something wrong?',
     helpCard(c),
-    k.emergency ? prFirst(k.emergency) : 'One step at a time',
+    k.emergency ? prFirst(k.emergency) : 'Call your insurer first',
     icon('shield'),
   );
   // Leaving
