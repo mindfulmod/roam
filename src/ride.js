@@ -83,7 +83,7 @@ function rsQueasyHtml(rides) {
     seaOnly = rides.length && rides.every((r) => r.x.k === 'sea');
   const before = rsList([
     ['health', 'Pills: 30–60 min before', 'Most make you sleepy. Ask a pharmacist'],
-    ['food', 'A light meal, 2–3 h before', 'No alcohol'],
+    ['food', 'Eat light before', 'Nothing heavy or spicy. No alcohol'],
     ['leaf', 'Ginger sweets or tea', 'Helps some people'],
   ]);
   const seat = [
@@ -118,7 +118,7 @@ function rsPlaneHtml() {
   ]
     .map(([i, a, b]) => `<li>${icon(i)}<b>${esc(a)}</b><small>${esc(b)}</small></li>`)
     .join('')}</ol>`;
-  const bumps = `<section class="dl-law rs-bumps" aria-label="Bumps"><ul class="dl-chips"><li>${icon('car')}<span><b>Like a car on gravel</b><small>Planes are built for far more</small></span></li><li>${icon('check')}<span><b>Belt on whenever you sit</b><small>The one thing that keeps you safe</small></span></li></ul></section>`;
+  const bumps = `<section class="dl-law rs-bumps" aria-label="Bumps"><ul class="dl-chips"><li>${icon('car')}<span><b>Like a car on gravel</b><small>Planes are built for far more</small></span></li><li>${icon('check')}<span><b>Belt on whenever you sit</b><small>It keeps you safe in sudden bumps</small></span></li></ul></section>`;
   const help = rsList([
     ['pin', 'A seat over the wing', 'Bumps feel smallest there'],
     ['chat', 'Tell the crew you’re nervous', 'They’re used to it, and kind'],

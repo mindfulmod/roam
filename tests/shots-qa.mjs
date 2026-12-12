@@ -208,6 +208,11 @@ const EURO = {
   startDate: '2027-07-10',
 };
 const plain = (hash, extra) => ({ hash, ...extra });
+const NZRIDE = {
+  trip: ['christchurch', 'kaikoura'],
+  days: { christchurch: 2, kaikoura: 2 },
+  startDate: '2027-02-10',
+};
 const SNAP = `localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops: [{ uid: 'a1', date: '2027-07-12', in: '09:00', out: '10:30', place: 'tokyo-sensoji' }] }))`;
 const signed = (hash) => () => {
   const { fake, alex, trip } = group();
@@ -632,6 +637,28 @@ const scenes = {
     shot: '[data-keep="rd-high"]',
   }),
   hitoday: plain('#/trip', { state: PERU, clock: '2027-07-13T09:00:00', shot: '.rd-today' }),
+  // Ride easy (src/ride.js): place lines, both sheet tabs, Ready to go, pack, Today.
+  rsplace: plain('#/city/kaikoura', { run: "openPlace('kaikoura-kai-whales')" }),
+  rscalm: plain('#/city/hakone', { run: "openPlace('hakone-hakone-ashi')" }),
+  rsroad: plain('#/city/maui', { run: "openPlace('maui-mau-hana')" }),
+  rsready: plain('#/trip', {
+    state: NZRIDE,
+    clock: '2027-01-20T09:00:00',
+    open: ['.rd-ready', '.rd-ready details', '[data-keep="rd-ride"]'],
+    shot: '[data-keep="rd-ride"]',
+  }),
+  rssheet: plain('#/trip', { state: NZRIDE, clock: '2027-01-20T09:00:00', run: "rsOpen('sea')" }),
+  rsplane: plain('#/trip', { state: NZRIDE, clock: '2027-01-20T09:00:00', run: "rsOpen('plane')" }),
+  rstoday: plain('#/trip', { state: NZRIDE, clock: '2027-02-14T08:00:00', shot: '.rd-today' }),
+  rspai: plain('#/trip', {
+    state: {
+      trip: ['chiang-mai', 'pai'],
+      days: { 'chiang-mai': 2, pai: 2 },
+      startDate: '2027-02-10',
+    },
+    clock: '2027-01-20T09:00:00',
+    run: "rsOpen('sea')",
+  }),
   hilapaz: plain('#/city/la-paz?tab=arrival&card=high', { shot: '#hi-card' }),
   himaui: plain('#/city/maui?tab=arrival&card=high', { shot: '#hi-card' }),
   hiplace: plain('#/city/interlaken?tab=arrival&card=high', { click: '#hi-card .ez-row' }),

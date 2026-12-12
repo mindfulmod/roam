@@ -19,6 +19,7 @@ button.ez-place.rs-r1 {
 /* "Can rock" with its meter, on one line under the ride's name. */
 .rs-tag {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   font-size: 13px;

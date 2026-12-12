@@ -593,6 +593,8 @@ div.rd-row {
 }
 .rd-more-body {
   display: grid;
+  /* minmax(0, 1fr): one long row (a ride's name, tag and meter) must not widen every row. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding-bottom: 6px;
 }

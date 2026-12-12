@@ -65,6 +65,25 @@ test('Ready to go: queasy rides on the trip, pills in the pack list', async () =
   assert.deepEqual(page.errors, []);
 });
 
+test('Ready to go: the rides row keeps every row inside a 320 px phone', async () => {
+  const page = await openApp(browser, origin, {
+    state: NZ,
+    hash: '#/trip',
+    viewport: { width: 320, height: 568 },
+  });
+  await page.clock.install({ time: new Date('2027-01-20T09:00:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-ready');
+  const wide = await page.evaluate(() => {
+    document.querySelectorAll('.rd-ready details, .rd-ready').forEach((d) => (d.open = true));
+    return [...document.querySelectorAll('.rd-ready details.rd-row')]
+      .filter((d) => d.getBoundingClientRect().right > innerWidth + 1)
+      .map((d) => d.dataset.keep);
+  });
+  assert.deepEqual(wide, []);
+  assert.deepEqual(page.errors, []);
+});
+
 test('Today: a whale watch day leads with the seat and the pills', async () => {
   const page = await openApp(browser, origin, { state: NZ, hash: '#/trip' });
   // Christchurch days 1-2, travel day 3, Kaikoura days 4-5; the boats fall on day 5.
