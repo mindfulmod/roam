@@ -156,6 +156,29 @@ for (const [country, m] of Object.entries(menu.countries))
       safeOnly.add(slug);
     }
   }
+
+// Wiktionary senses for a word in a language ('no entry' when it has none).
+async function define(code, v) {
+  // Menus write words capitalised; Wiktionary keeps most words lower case.
+  let j = null;
+  for (const t of [...new Set([v, v.toLowerCase()])]) {
+    const res = await get(
+      'https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(t),
+      2,
+    ).catch(() => null);
+    j = await res?.json().catch(() => null);
+    if (j && Object.keys(j).some((k) => k === code.split('-')[0])) break;
+  }
+  const senses = Object.values(j || {})
+    .flat()
+    .filter((x) => x?.definitions)
+    .map((x) => ({
+      lang: x.language,
+      pos: x.partOfSpeech,
+      defs: x.definitions.slice(0, 3).map((y) => strip(y.definition, 120)),
+    }));
+  return senses.length ? senses : 'no entry';
+}
 const log = [];
 await mkdir(path.join(root, 'seeds/dishes'), { recursive: true });
 
@@ -163,39 +186,21 @@ await mkdir(path.join(root, 'seeds/dishes'), { recursive: true });
 if (request.facts) {
   const facts = { dishes: {}, words: {} };
   // "facts": "safe" looks up only the safe picks that are not everyday dishes too.
-  const pick =
-    request.facts === 'words'
+  // "facts": "ask" looks up only the "words" list below.
+  const pick = ['words', 'ask'].includes(request.facts)
       ? []
       : [...dishes].filter(([s]) => request.facts !== 'safe' || safeOnly.has(s));
   for (const [slug, { country, d }] of pick) {
     const t = request.candidates?.[slug]?.wiki || request.wiki?.[slug] || d[1] || d[0];
     facts.dishes[slug] = { country, dish: d, wiki: await wiki(t) };
   }
-  for (const [code, l] of Object.entries(request.facts === 'safe' ? {} : menu.langs))
+  for (const [code, l] of Object.entries(['safe', 'ask'].includes(request.facts) ? {} : menu.langs))
     for (const [k, w] of Object.entries(l)) {
       if (k === 'note') continue;
-      for (const v of w[0].split(' · ')) {
-        // Menus write words capitalised; Wiktionary keeps most words lower case.
-        let j = null;
-        for (const t of [...new Set([v, v.toLowerCase()])]) {
-          const res = await get(
-            'https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(t),
-            2,
-          ).catch(() => null);
-          j = await res?.json().catch(() => null);
-          if (j && Object.keys(j).some((k) => k === code.split('-')[0])) break;
-        }
-        const senses = Object.values(j || {})
-          .flat()
-          .filter((x) => x?.definitions)
-          .map((x) => ({
-            lang: x.language,
-            pos: x.partOfSpeech,
-            defs: x.definitions.slice(0, 3).map((y) => strip(y.definition, 120)),
-          }));
-        facts.words[`${code}.${k}: ${v}`] = senses.length ? senses : 'no entry';
-      }
+      for (const v of w[0].split(' · ')) facts.words[`${code}.${k}: ${v}`] = await define(code, v);
     }
+  // "words": [[langCode, word], ...] looks up any other words, such as the safe picks' ask words.
+  for (const [code, v] of request.words || []) facts.words[`${code}: ${v}`] = await define(code, v);
   await writeJson('seeds/dishes/facts.json', facts);
   log.push(`facts: ${dishes.size} dishes`);
 }
