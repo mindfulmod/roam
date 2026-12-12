@@ -1303,6 +1303,44 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Tricks at the sight (data/traps.json, src/traps.js): each names one of our places, one or two
+// tricks of a known kind in words that fit a phone, and an https real ticket site.
+{
+  const tp = await readJson('data/traps.json'),
+    placeIds = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) placeIds.add(p.id);
+  const KINDS = [
+    'tix',
+    'photo',
+    'gift',
+    'shut',
+    'guide',
+    'ride',
+    'pocket',
+    'shop',
+    'talk',
+    'swap',
+    'paw',
+    'car',
+    'rule',
+  ];
+  for (const [id, t] of Object.entries(tp.places)) {
+    const w = `traps ${id}`;
+    if (!placeIds.has(id)) err(`${w}: no place of ours`);
+    if (!Array.isArray(t.w) || !t.w.length || t.w.length > 2) err(`${w}: w has 1 or 2 tricks`);
+    for (const x of t.w || []) {
+      if (!KINDS.includes(x[0])) err(`${w}: kind ${x[0]}`);
+      if (typeof x[1] !== 'string' || !x[1] || x[1].length > 64) err(`${w}: what, 64 at most`);
+      if (typeof x[2] !== 'string' || !x[2] || x[2].length > 56) err(`${w}: do, 56 at most`);
+    }
+    if (t.real != null && !/^https:\/\/\S+$/.test(t.real)) err(`${w}: real is an https url`);
+    const extra = Object.keys(t).filter((k) => !['w', 'real'].includes(k));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+  for (const s of tp.sources || [])
+    if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('traps sources: {title, https url}');
+}
 // Ride easy (data/ride.json, src/ride.js): boats and bendy roads name our own places and towns,
 // with a kind, a 1-3 roughness and short words that fit one line on a phone.
 {

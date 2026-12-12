@@ -230,7 +230,7 @@ function bwExtraHtml() {
     ['taxi', 'Rides in town'],
     ['bag', 'Shopping'],
   ];
-  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${
+  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${tpRealHtml(places)}${
     places.length
       ? `<p class="bw-free">${icon('check')}<span><b>${free} of ${places.length}</b> places: just turn up</span></p>`
       : ''
