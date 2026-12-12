@@ -96,31 +96,76 @@ test('Out alone: back by goes home, Today keeps the time, I am back clears it', 
       stays: { kyoto: { label: 'Gion Inn', address: 'Gion', lat: 35.0037, lon: 135.775 } },
     },
     hash: '#/trip',
+    tz: 'Asia/Tokyo',
   });
-  await page.clock.install({ time: new Date('2027-07-11T18:10:00') });
+  await page.clock.install({ time: new Date('2027-07-11T18:10:00+09:00') });
   await page.reload();
   await page.waitForSelector('.rd-today');
   await page.evaluate(() => {
     window.__sent = [];
     navigator.share = async ({ text }) => window.__sent.push(text);
   });
-  // Travelling alone, the pick waits in More for today.
+  // Travelling alone, the pick waits in More for today, on the 12-hour clock.
   await page.click('.rd-more > summary');
   const times = await page.$$eval('.rd-today .so-by', (b) => b.map((x) => x.dataset.key));
   assert.deepEqual(times, ['20:00', '21:00', '22:00']);
+  assert.match(await page.textContent('.rd-today .so-out'), /Out alone\?.*8 pm.*9 pm.*10 pm/);
   await page.click('.rd-today .so-by[data-key="21:00"]');
   await page.waitForSelector('.rd-today .so-now');
   const sent = await page.evaluate(() => window.__sent[0]);
   assert.match(sent, /Out on my own in Kyoto/);
-  assert.match(sent, /Back at Gion Inn by 21:00/);
-  assert.match(sent, /by 22:00\? Please call me/);
+  assert.match(sent, /Back at Gion Inn by 9 pm/);
+  assert.match(sent, /by 10 pm.*\? Please call me/);
   // Drawn again, a running time leads Today (not folded).
   await page.evaluate(() => route());
   await page.waitForSelector('.rd-now .so-now');
   assert.ok(!(await page.$('.rd-now .so-later')), 'no +1 h while there is time');
+  // Left open, the clock moves it on by itself: close (+1 h), then past.
+  await page.clock.runFor(2.5 * 3600e3);
+  await page.waitForSelector('.rd-now .so-later');
+  await page.clock.runFor(3600e3);
+  await page.waitForSelector('.rd-now .so-now.late');
   await page.click('.rd-now .so-back');
   await page.waitForSelector('.rd-today .so-out');
   assert.match(await page.evaluate(() => window.__sent[1]), /Back at my stay in Kyoto/);
   assert.equal(await page.evaluate(() => localStorage.getItem('tr-out')), null);
+  assert.deepEqual(page.errors, []);
+});
+
+test('Out alone: city time on a phone still on home time, and past midnight', async () => {
+  // A phone left on Toronto time, in Kyoto at 10:40 pm there.
+  const page = await openApp(browser, origin, {
+    state: {
+      trip: ['kyoto'],
+      days: { kyoto: 3 },
+      startDate: '2027-07-10',
+      people: 1,
+    },
+    hash: '#/city/kyoto?tab=arrival&card=solo',
+    tz: 'America/Toronto',
+  });
+  await page.clock.install({ time: new Date('2027-07-11T22:40:00+09:00') });
+  await page.reload();
+  await page.waitForSelector('.solocard .so-by');
+  await page.evaluate(() => {
+    window.__sent = [];
+    navigator.share = async ({ text }) => window.__sent.push(text);
+  });
+  const times = await page.$$eval('.solocard .so-by', (b) => b.map((x) => x.textContent));
+  assert.deepEqual(times, ['1 am', '2 am', '3 am'], 'Kyoto hours, not Toronto ones');
+  await page.click('.solocard .so-by[data-key="01:00"]');
+  await page.waitForSelector('.solocard .so-now');
+  const o = await page.evaluate(() => JSON.parse(localStorage.getItem('tr-out')));
+  assert.equal(o.byAt, Date.parse('2027-07-12T01:00:00+09:00'), 'the next morning, not today');
+  const sent = await page.evaluate(() => window.__sent[0]);
+  assert.match(sent, /by 1 am \(12 pm your time\)/, 'and the hour at home');
+  // +1 h when close: 1 am becomes 2 am, still the same night.
+  await page.clock.runFor(2 * 3600e3);
+  await page.waitForSelector('.solocard .so-later');
+  await page.click('.solocard .so-later');
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('tr-out')).by === '02:00');
+  const o2 = await page.evaluate(() => JSON.parse(localStorage.getItem('tr-out')));
+  assert.equal(o2.byAt, Date.parse('2027-07-12T02:00:00+09:00'));
+  assert.match(await page.evaluate(() => window.__sent[1]), /Back by 2 am/);
   assert.deepEqual(page.errors, []);
 });
