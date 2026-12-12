@@ -395,6 +395,10 @@ function rdMoment(here, d, i, date, arriving) {
 
 // The usual weather and, in heat or storm season, the chip that opens what to do, as one row.
 function rdWeatherHtml(c, date) {
+  // A forecast heatwave or cold snap (src/wx.js) sits under the usual line; fills in when it comes.
+  return rdUsualWeather(c, date) + wxFcHtml(c, date);
+}
+function rdUsualWeather(c, date) {
   const wx = wxTodayHtml(c, date),
     pk = pkTodayHtml(c, date);
   if (!wx) return pk;

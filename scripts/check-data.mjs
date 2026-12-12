@@ -894,10 +894,10 @@ for (const id of meta.cityOrder) {
           err(`wx ${where}: peak months must sit inside the season`);
       } else if (k === 'wet') {
         if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
-      } else if (k === 'warn' || k === 'heat') {
+      } else if (k === 'warn' || k === 'heat' || k === 'chill') {
         if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
           err(`wx ${where}: ${k} needs [title, https url]`);
-      } else if (k === 'trains' || k === 'hot') {
+      } else if (k === 'trains' || k === 'hot' || k === 'cold') {
         if (typeof v !== 'string' || v.length > 260) err(`wx ${where}: ${k} is one short line`);
       } else err(`wx ${where}: unknown key ${k}`);
     }
