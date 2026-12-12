@@ -173,6 +173,9 @@ for (const c of cities)
 // shut, a calmer place nearby.
 const crowds = (await readJson('data/crowd.json')).places;
 for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = crowds[it.id];
+// What this one sight asks of a visitor: dress, shoes, photos (data/manners.json, src/manners.js).
+for (const c of cities)
+  for (const it of c.items) if (manners.places[it.id]) it.et = manners.places[it.id];
 // How much climbing a sight takes, and the easier way (data/legs.json, src/legs.js).
 for (const c of cities)
   for (const it of c.items) if (legs.places[it.id]) it.legs = legs.places[it.id];

@@ -98,7 +98,16 @@ const PK_SAME =
 function pkPlaceRows(places) {
   const rows = [],
     names = (ps) => [...new Set(ps.map((p) => p.where))],
-    holy = places.filter((p) => (p.experienceTypes || []).includes('Spiritual')),
+    // A place's own dress rule when the manners data knows its kind (a Japanese shrine asks no
+    // covered shoulders; a Thai temple does), else any holy place (src/manners.js).
+    wear = (p) => (p._c?.manners ? etWear(P[p.id] || p, p._c) : null),
+    holy = places.filter((p) => {
+      const w = wear(p);
+      return w
+        ? w.includes('cover') || w.includes('long')
+        : (p.experienceTypes || []).includes('Spiritual');
+    }),
+    scarf = places.filter((p) => wear(p)?.includes('scarf')),
     trail = places.filter(
       (p) =>
         (p.experienceTypes || []).includes('Adventure') ||
@@ -113,6 +122,13 @@ function pkPlaceRows(places) {
       ico: 'shirt',
       title: 'Clothes that cover shoulders and knees',
       why: names(holy),
+    });
+  if (scarf.length)
+    rows.push({
+      id: 'scarf',
+      ico: 'shirt',
+      title: 'A scarf to cover your hair',
+      why: names(scarf),
     });
   if (trail.length)
     rows.push({ id: 'trail', ico: 'walk', title: 'Shoes for trails', why: names(trail) });
@@ -195,7 +211,7 @@ function pkList() {
       1,
     );
   const places = rdDayList().flatMap((d) =>
-    (d.items || []).map((p) => ({ ...p, where: d.city.name })),
+    (d.items || []).map((p) => ({ ...p, where: d.city.name, _c: d.city })),
   );
   const theirs = pkPlaceRows(places).map((r) =>
     r.why.length >= stops.length ? { ...r, why: [] } : r,
