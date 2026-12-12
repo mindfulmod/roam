@@ -217,6 +217,7 @@ const signed = (hash) => () => {
     session: { ...fake.sessionFor(alex), expires_at: LATER },
   };
 };
+const PERU = { trip: ['lima', 'cusco'], days: { lima: 2, cusco: 4 }, startDate: '2027-07-10' };
 const scenes = {
   home: plain('#/'),
   // Home on a return visit, by trip phase: dreaming (saved only), planning, on the trip, back home.
@@ -621,6 +622,16 @@ const scenes = {
   londonin: plain('#/city/london?tab=arrival'),
   // Practical tab board (src/practical.js): tiles, one open, all open, the trip's part first.
   prmoney: plain('#/city/tokyo?tab=arrival&card=money'),
+  // Up high (src/high.js): a high city, a low town with a day up, Ready to go and Today.
+  hicusco: plain('#/city/cusco?tab=arrival&card=high', { shot: '#hi-card' }),
+  hiinter: plain('#/city/interlaken?tab=arrival&card=high', { shot: '#hi-card' }),
+  hiready: plain('#/trip', {
+    state: PERU,
+    clock: '2027-05-01T09:00:00',
+    open: ['.rd-ready', '.rd-ready [data-keep="rd-later"]', '[data-keep="rd-high"]'],
+    shot: '[data-keep="rd-high"]',
+  }),
+  hitoday: plain('#/trip', { state: PERU, clock: '2027-07-13T09:00:00', shot: '.rd-today' }),
   prall: plain('#/city/tokyo?tab=arrival&card=all'),
   prguide: plain('#/city/kyoto?tab=arrival', { click: '#pr-guide > summary' }),
   prhere: plain('#/city/tokyo?tab=arrival', {
