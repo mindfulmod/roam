@@ -1,0 +1,84 @@
+/* Ride easy (src/ride.js): boats that rock, bendy roads and a nervous flyer. Reuses the stamped row
+   of Easy on the legs (.ez-place, .ez-row) and the Airport sheet's tabs and road. */
+button.ez-place.rs-place {
+  width: 100%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+/* Calm water reads as good news: a soft filled stamp, not a dashed warning. */
+button.ez-place.rs-r1 {
+  border-style: solid;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
+}
+
+/* "Can rock" with its meter, on one line under the ride's name. */
+.rs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.rs-tag .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.rs-tag .qg-meter {
+  margin-left: 2px;
+}
+.rs-pic {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+}
+.rs-pic .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--teal);
+}
+.rs-rows {
+  margin: 0 0 4px;
+}
+.rd-row .rs-rows {
+  margin: 2px 0 10px;
+}
+
+/* Today: the same one-line row as a climb. */
+button.rs-today {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rs-today > span {
+  display: grid;
+}
+.rs-today small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* The Airport sheet's way in to the flyer tab. */
+.rs-nervous {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  min-height: 44px;
+}
+.rs-nervous .icon {
+  width: 18px;
+  height: 18px;
+}
+.rs-bumps .dl-chips {
+  margin-top: 0;
+}

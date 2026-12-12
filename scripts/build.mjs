@@ -39,6 +39,7 @@ const guide = await readJson('data/guide.json'),
   manners = await readJson('data/manners.json'),
   legs = await readJson('data/legs.json'),
   height = await readJson('data/height.json'),
+  ride = await readJson('data/ride.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -183,6 +184,12 @@ for (const c of cities) {
     const h = height.fix?.places?.[it.id] ?? height.places[it.id];
     if (Number.isFinite(h)) it.height = h;
   }
+}
+// Boats that rock and bendy roads (data/ride.json, src/ride.js): kept in the main data, since the
+// place sheet says how a ride feels before the trip pages load.
+for (const c of cities) {
+  if (ride.towns[c.id]) c.rideIn = ride.towns[c.id];
+  for (const it of c.items) if (ride.places[it.id]) it.ride = ride.places[it.id];
 }
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
@@ -580,6 +587,7 @@ const CSS_FILES = [
   ['src/manners.css', true],
   ['src/legs.css', true],
   ['src/high.css', true],
+  ['src/ride.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
   ['src/kids.css', true],
@@ -656,6 +664,8 @@ const js = [
   // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
   `const HEIGHT_LOWER = ${JSON.stringify(height.lower || {})};`,
   `const HEIGHT_SRC = ${JSON.stringify(height.sources || [])};`,
+  // Ride easy (src/ride.js): the advice pages behind the sheet.
+  `const RIDE_SRC = ${JSON.stringify(ride.sources || [])};`,
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),

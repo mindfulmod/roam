@@ -18,6 +18,7 @@ const RD_DUE = {
   stays: 45,
   health: 42,
   high: 42,
+  ride: 14,
   book: 30,
   seats: 30,
   insurance: 21,
@@ -141,6 +142,9 @@ function rdItems() {
   // Sleeping high or a sight up high: the trip by height, an easy first day (src/high.js).
   const high = hiReadyRow();
   if (high) rows.push(high);
+  // Boats that rock and bendy roads on the trip, the seat and the pills (src/ride.js).
+  const ride = rsReadyRow();
+  if (ride) rows.push(ride);
   const meds = [...k].flatMap(([n, g]) =>
     (g.rules || [])
       .filter((r) => /medicin|prescription|pseudoephedrine|codeine/i.test(r))
@@ -389,6 +393,8 @@ function rdMoment(here, d, i, date, arriving) {
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
   }
+  // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
+  put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Home: the clock there, a good time to call, "I'm OK" and how today feels (src/athome.js).

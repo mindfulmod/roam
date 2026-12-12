@@ -1303,6 +1303,36 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Ride easy (data/ride.json, src/ride.js): boats and bendy roads name our own places and towns,
+// with a kind, a 1-3 roughness and short words that fit one line on a phone.
+{
+  const rd = await readJson('data/ride.json'),
+    placeIds = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) placeIds.add(p.id);
+  const KEYS = ['k', 'r', 'm', 's', 'w', 'e', 'how'];
+  const one = (w, x, town) => {
+    if (!['sea', 'road'].includes(x.k)) err(`${w}: k is sea or road`);
+    if (![1, 2, 3].includes(x.r)) err(`${w}: r is 1, 2 or 3`);
+    if (x.m != null && !(Number.isInteger(x.m) && x.m > 0 && x.m <= 600)) err(`${w}: m minutes`);
+    for (const k of ['w', 'e', 'how'])
+      if (x[k] != null && (typeof x[k] !== 'string' || !x[k] || x[k].length > 40))
+        err(`${w}: ${k}, 40 characters at most`);
+    if (town && !x.how) err(`${w}: a town ride says how (the bus, the road)`);
+    const extra = Object.keys(x).filter((k) => !KEYS.includes(k));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  };
+  for (const [id, x] of Object.entries(rd.places)) {
+    if (!placeIds.has(id)) err(`ride ${id}: no place of ours`);
+    one(`ride ${id}`, x, false);
+  }
+  for (const [id, x] of Object.entries(rd.towns)) {
+    if (!meta.cityOrder.includes(id)) err(`ride ${id}: no city of ours`);
+    one(`ride ${id}`, x, true);
+  }
+  for (const s of rd.sources || [])
+    if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('ride sources: {title, https url}');
+}
 // Up high (data/height.json, src/high.js): every city has a height (a new city needs the
 // "Fetch city heights" workflow, or a hand fix), heights make sense, lower hints and fixes name
 // our own cities and places.
