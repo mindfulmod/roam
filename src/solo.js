@@ -12,6 +12,14 @@
 //   at the door (data/phrases.json key "one", through sayShow).
 // - Meet people: where travellers meet there, and three gentle group things to search for.
 // - Let someone know (sfShare) and the After dark card.
+// - Sleep easy: the one Where to stay area that is easy alone (central, lit at night, travellers
+//   about: the "solo" tag in data/stay.json), and what to look for in the place itself.
+// - Meeting people, kept easy: somewhere busy first, your own way home, your drink in sight
+//   (Government of Canada, Advice for women travellers; Global Rescue 2025: 44% of solo
+//   travellers pick lodging with security around the clock).
+// - Out alone: "Back by" sends someone at home where you are and when you'll be back; Today then
+//   carries the time and an "I'm back" button (and "+1 h" when it gets close). The time is kept
+//   on this phone only (localStorage tr-out); the app sends nothing itself.
 // What now? (src/nownear.js) marks the places that are easy alone.
 //
 // Data: data/solo.json countries{name:{eat 1-3, seat, meet?}}, cities{id:{eat?, seat?, meet?}},
@@ -30,6 +38,19 @@ const SO_MEET = [
   ['food', 'Cooking class', 'cooking class'],
   ['map', 'Food tour', 'street food tour'],
 ];
+
+// What to look for in a stay, and three easy rules for meeting people. An icon, few words.
+const SO_STAY = [
+  ['clock', 'Desk open all night'],
+  ['friends', 'A lounge to meet'],
+  ['key', 'Room number to yourself'],
+];
+const SO_SAFE = [
+  ['sun', 'Meet somewhere busy'],
+  ['taxi', 'Your own way home'],
+  ['cup', 'Drink in sight'],
+];
+const SO_OUT_KEY = 'tr-out';
 
 const soEasy = (p) => Boolean(p && C[p.cityId]?.solo?.places?.includes(p.id));
 
@@ -70,5 +91,152 @@ function soloHtml(c) {
     ([ico, label, w]) =>
       `<a class="so-meet" href="${esc(q(w))}" target="_blank" rel="noopener noreferrer">${icon(ico)}<span>${esc(label)}</span></a>`,
   ).join('');
-  return `<section class="solocard" id="qg-solo" aria-labelledby="so-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('solo')}</span><div><h3 id="so-h-${c.id}">On your own</h3><p>Travelling alone, or a day apart</p></div></header><p class="so-eat so-n${s.eat}">${soPlates(s.eat)}<span class="so-eat-t"><b>${esc(SO_EAT[s.eat][0])}</b><small>${esc(s.seat)}</small></span></p>${word}${tiles}<h4 class="mv-sub">Meet people</h4>${s.meet ? `<p class="so-where">${icon('friends')}<span>${esc(s.meet)}</span></p>` : ''}<div class="so-meets">${meet}</div><div class="fd-actions"><button type="button" class="btn small light" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button>${c.safe ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="safe">${icon('moon')} After dark</button>` : ''}</div><p class="mv-fine">Checked ${esc(SO_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Solo_travel', 'Wikivoyage ↗')}</p></section>`;
+  return `<section class="solocard" id="qg-solo" aria-labelledby="so-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('solo')}</span><div><h3 id="so-h-${c.id}">On your own</h3><p>Travelling alone, or a day apart</p></div></header><p class="so-eat so-n${s.eat}">${soPlates(s.eat)}<span class="so-eat-t"><b>${esc(SO_EAT[s.eat][0])}</b><small>${esc(s.seat)}</small></span></p>${word}${tiles}${soStayHtml(c)}<h4 class="mv-sub">Meet people</h4>${s.meet ? `<p class="so-where">${icon('friends')}<span>${esc(s.meet)}</span></p>` : ''}<div class="so-meets">${meet}</div>${soChips(SO_SAFE, 'so-safe', 'Meeting people, kept easy')}${soOutHtml(c)}<div class="fd-actions">${c.safe ? `<button type="button" class="btn small light" data-action="qg-jump" data-id="${c.id}" data-key="safe">${icon('moon')} After dark</button>` : ''}</div><p class="mv-fine">Checked ${esc(SO_CHECKED)} · ${external('https://en.wikivoyage.org/wiki/Solo_travel', 'Wikivoyage ↗')}</p></section>`;
 }
+
+// Small icon chips: a word or three each.
+function soChips(list, cls, label) {
+  return `<ul class="so-chips ${cls}" aria-label="${esc(label)}">${list.map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+}
+
+// Sleep: the Where to stay area tagged easy alone, as one photo tile that opens it.
+function soStayHtml(c) {
+  const areas = c.stayAreas?.areas || [],
+    i = areas.findIndex((a) => a.for.includes('solo'));
+  const a = areas[i],
+    tile = a
+      ? `<button type="button" class="so-stay" data-action="qg-jump" data-id="${c.id}" data-key="ws-${c.id}-${i}"><span class="so-ph">${PHOTO[a.photo] ? photoTag(a.photo, '', true, true) : visualTag(a.photo, '', true, true)}</span><span class="so-stay-t"><small>${icon('solo')}Good alone</small><b>${esc(a.name)}</b></span>${icon('arrow')}</button>`
+      : '';
+  return `<h4 class="mv-sub">Sleep easy</h4>${tile}${soChips(SO_STAY, 'so-look', 'Look for')}`;
+}
+
+// ---- Out alone: back by a time ----
+function soOut() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SO_OUT_KEY) || 'null');
+    if (!o?.by || !C[o.cid]) return null;
+    // Done with once the time is long gone.
+    if (Date.now() - soByMs(o) > 12 * 3600e3) {
+      soOutSet(null);
+      return null;
+    }
+    return o;
+  } catch {
+    return null;
+  }
+}
+function soOutSet(o) {
+  try {
+    if (o) localStorage.setItem(SO_OUT_KEY, JSON.stringify(o));
+    else localStorage.removeItem(SO_OUT_KEY);
+  } catch {}
+}
+// The moment of "back by": the day it was set, or the next one when that hour had already gone.
+function soByMs(o) {
+  const [h, m] = o.by.split(':').map(Number),
+    d = new Date(o.at);
+  d.setHours(h, m, 0, 0);
+  if (d.getTime() < o.at - 30 * 60e3) d.setDate(d.getDate() + 1);
+  return d.getTime();
+}
+const soHM = (d) =>
+  `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+// Three times to pick: about two, three and four hours from now, on the hour.
+function soByChoices(now = new Date()) {
+  return [2, 3, 4].map((n) => {
+    const d = new Date(now);
+    d.setMinutes(0, 0, 0);
+    d.setHours(d.getHours() + n + (now.getMinutes() >= 30 ? 1 : 0));
+    return soHM(d);
+  });
+}
+function soAddHour(by) {
+  const [h, m] = by.split(':').map(Number);
+  return `${String((h + 1) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+// Today's stops in this city, when the trip is on.
+function soStops(cid) {
+  const dates = typeof rdDates === 'function' ? rdDates() : null;
+  if (!dates || dates.today < dates.first || dates.today > dates.last) return [];
+  const d = rdDayList()[tpDays(dates.first, dates.today)];
+  return d?.city?.id === cid && d.items ? d.items.map((p) => p.name) : [];
+}
+function soOutText(cid, by) {
+  const c = C[cid],
+    st = S.stays[cid],
+    stops = soStops(cid);
+  return [
+    `Out on my own in ${c.name}${stops.length ? `: ${stops.slice(0, 4).join(', ')}` : ''}.`,
+    `Back at ${st ? st.label : 'my stay'} by ${by}.`,
+    `No word from me by ${soAddHour(by)}? Please call me.`,
+  ].join('\n');
+}
+
+// The slot holds either the pick (three times) or, once sent, the running time.
+function soSlotInner(cid, o = soOut()) {
+  if (o && o.cid === cid) return soOutNow(o);
+  return `<div class="so-out" role="group" aria-label="Back by: tell someone at home"><span class="so-out-l">${icon('clock')}Back by</span>${soByChoices()
+    .map(
+      (t) =>
+        `<button type="button" class="so-by" data-action="so-by" data-id="${cid}" data-key="${t}" aria-label="Back by ${t}: send it home">${t}</button>`,
+    )
+    .join('')}</div>`;
+}
+const soSlot = (cid) => `<div class="so-slot" data-id="${cid}">${soSlotInner(cid)}</div>`;
+function soOutHtml(c) {
+  return `<h4 class="mv-sub">Out alone</h4>${soSlot(c.id)}`;
+}
+// Out now: the time, "I'm back", and "+1 h" once it gets close.
+function soOutNow(o, now = Date.now()) {
+  const left = soByMs(o) - now,
+    late = left < 0,
+    close = left < 45 * 60e3;
+  return `<div class="so-now${late ? ' late' : ''}" role="group" aria-label="Out alone, back by ${esc(o.by)}"><span class="so-now-t">${icon(late ? 'clock' : 'solo')}<span><small>${late ? 'Past' : 'Back by'}</small><b>${esc(o.by)}</b></span></span>${close ? `<button type="button" class="btn light small so-later" data-action="so-later" aria-label="An hour later: tell home">+1 h</button>` : ''}<button type="button" class="btn small so-back" data-action="so-back">${icon('check')}<span>I'm back</span></button></div>`;
+}
+
+// Today: a running "back by" leads; on a trip alone the pick waits in More.
+function soTodayNow(here) {
+  const o = soOut();
+  return Boolean(o && o.cid === here.id);
+}
+function soTodayHtml(here) {
+  if (!here.solo) return '';
+  if (!soTodayNow(here) && S.people !== 1) return '';
+  return `<div class="so-today">${soSlot(here.id)}</div>`;
+}
+
+function soRedraw() {
+  const o = soOut();
+  for (const slot of $$('.so-slot')) slot.innerHTML = soSlotInner(slot.dataset.id, o);
+}
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-action^="so-"]');
+  if (!b) return;
+  const a = b.dataset.action;
+  if (a === 'so-by') {
+    const cid = b.dataset.id,
+      by = b.dataset.key;
+    if (await hmShare(soOutText(cid, by), 'Out alone')) {
+      soOutSet({ cid, by, at: Date.now() });
+      soRedraw();
+    }
+  } else if (a === 'so-later') {
+    const o = soOut();
+    if (!o) return;
+    const by = soAddHour(o.by);
+    if (await hmShare(`Running a bit late. Back by ${by} now.`, 'Running late')) {
+      soOutSet({ ...o, by });
+      soRedraw();
+    }
+  } else if (a === 'so-back') {
+    const o = soOut();
+    if (!o) return;
+    if (await hmShare(`Back at my stay in ${C[o.cid].name}. All good.`, "I'm back")) {
+      soOutSet(null);
+      soRedraw();
+      toast('Back safe. Rest well.');
+    }
+  }
+});

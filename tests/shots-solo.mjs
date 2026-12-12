@@ -18,7 +18,7 @@ for (const dark of [false, true]) {
   for (const id of (process.env.SO_IDS || 'tokyo,paris,windhoek').split(',')) {
     const page = await openApp(browser, origin, {
       state: {},
-      hash: `#/city/${id}?tab=arrival`,
+      hash: `#/city/${id}?tab=arrival&card=all`,
       viewport: { width: 390, height: 1700 },
     });
     if (dark) await page.emulateMedia({ colorScheme: 'dark' });
@@ -57,6 +57,26 @@ for (const dark of [false, true]) {
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${out}/whatnow-eat${sfx}.png` });
   await page.context().close();
+  // Out alone on Today: back by 21:00, twenty minutes to go (+1 h shows).
+  const today = await openApp(browser, origin, {
+    state: { ...TRIP, people: 1 },
+    hash: '#/trip',
+    viewport: { width: 390, height: 844 },
+  });
+  if (dark) await today.emulateMedia({ colorScheme: 'dark' });
+  await today.clock.install({ time: new Date('2027-07-11T20:40:00') });
+  await today.evaluate(() =>
+    localStorage.setItem(
+      'tr-out',
+      JSON.stringify({ cid: 'tokyo', by: '21:00', at: new Date('2027-07-11T18:00:00').getTime() }),
+    ),
+  );
+  await today.reload();
+  await today.waitForSelector('.rd-now .so-now');
+  await today.$eval('.rd-now', (e) => e.scrollIntoView({ block: 'center' }));
+  await today.waitForTimeout(500);
+  await today.screenshot({ path: `${out}/today-back-by${sfx}.png` });
+  await today.context().close();
 }
 await browser.close();
 server.close();

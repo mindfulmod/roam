@@ -296,7 +296,11 @@ function qgAfterRender() {
   const key = qgJump;
   qgJump = '';
   requestAnimationFrame(() => {
-    const el = key === 'top' ? $('#city-guide') : $('#qg-' + key) || $('#city-guide');
+    // A Where to stay area (ws-<city>-<i>) is opened by its own id (src/solo.js).
+    const el =
+      key === 'top'
+        ? $('#city-guide')
+        : $('#qg-' + key) || (/^ws-[\w-]+$/.test(key) && $('#' + key)) || $('#city-guide');
     if (!el) return;
     // The row may sit inside a folded tile of the Practical board (src/practical.js).
     prOpenFor(el);

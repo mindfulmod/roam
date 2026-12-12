@@ -1120,6 +1120,7 @@ for (const id of meta.cityOrder) {
       'beach',
       'hub',
       'old',
+      'solo',
     ],
     KEYS = [
       'name',
@@ -1158,10 +1159,10 @@ for (const id of meta.cityOrder) {
       if (
         !Array.isArray(a.for) ||
         !a.for.length ||
-        a.for.length > 3 ||
+        a.for.filter((t) => t !== 'solo').length > 3 ||
         a.for.some((t) => !TAGS.includes(t))
       )
-        err(`${w}: 1-3 known tags`);
+        err(`${w}: 1-3 known tags (plus solo)`);
       for (const k of ['walk', 'trains', 'price', 'night'])
         if (![1, 2, 3].includes(a[k])) err(`${w}: ${k} is 1-3`);
       const p = c.items.find((i) => i.id === a.photo);
@@ -1170,6 +1171,9 @@ for (const id of meta.cityOrder) {
       if (photosUsed.has(a.photo)) err(`${w}: photo used twice`);
       photosUsed.add(a.photo);
     }
+    // On your own (src/solo.js) shows the one area that is easy alone.
+    if ((s.areas || []).filter((a) => a.for?.includes('solo')).length !== 1)
+      err(`stay ${id}: needs exactly one area tagged solo`);
   }
 }
 // Indoor/outdoor and time of day (data/roof.json, src/nownear.js): known places, known words.

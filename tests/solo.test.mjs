@@ -31,7 +31,13 @@ test('city page: On your own for Tokyo', async () => {
   const links = await page.$$eval('.solocard .so-meet', (a) => a.map((x) => x.href));
   assert.equal(links.length, 3);
   assert.match(links[0], /google\.com\/search\?q=free%20walking%20tour%20Tokyo/);
-  assert.ok(Boolean(await page.$('.solocard [data-action="sf-share"]')));
+  // Sleep easy: the area good alone; Out alone: three back-by times.
+  assert.match(await page.textContent('.solocard .so-stay b'), /Shinjuku/);
+  assert.equal((await page.$$('.solocard .so-by')).length, 3);
+  await page.click('.solocard .so-stay');
+  await page.waitForFunction(() =>
+    document.querySelector('#ws-tokyo-0')?.classList.contains('qg-flash'),
+  );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });
@@ -77,5 +83,44 @@ test('What now? marks places easy alone only where it sets them apart', async ()
   await page.click('.nn-mood[data-key=eat]');
   await page.waitForSelector('.nn-sheet .nn-item');
   assert.equal((await page.$$('.nn-solo')).length, 0, 'Tokyo: nearly all are easy alone');
+  assert.deepEqual(page.errors, []);
+});
+
+test('Out alone: back by goes home, Today keeps the time, I am back clears it', async () => {
+  const page = await openApp(browser, origin, {
+    state: {
+      trip: ['kyoto'],
+      days: { kyoto: 3 },
+      startDate: '2027-07-10',
+      people: 1,
+      stays: { kyoto: { label: 'Gion Inn', address: 'Gion', lat: 35.0037, lon: 135.775 } },
+    },
+    hash: '#/trip',
+  });
+  await page.clock.install({ time: new Date('2027-07-11T18:10:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  await page.evaluate(() => {
+    window.__sent = [];
+    navigator.share = async ({ text }) => window.__sent.push(text);
+  });
+  // Travelling alone, the pick waits in More for today.
+  await page.click('.rd-more > summary');
+  const times = await page.$$eval('.rd-today .so-by', (b) => b.map((x) => x.dataset.key));
+  assert.deepEqual(times, ['20:00', '21:00', '22:00']);
+  await page.click('.rd-today .so-by[data-key="21:00"]');
+  await page.waitForSelector('.rd-today .so-now');
+  const sent = await page.evaluate(() => window.__sent[0]);
+  assert.match(sent, /Out on my own in Kyoto/);
+  assert.match(sent, /Back at Gion Inn by 21:00/);
+  assert.match(sent, /by 22:00\? Please call me/);
+  // Drawn again, a running time leads Today (not folded).
+  await page.evaluate(() => route());
+  await page.waitForSelector('.rd-now .so-now');
+  assert.ok(!(await page.$('.rd-now .so-later')), 'no +1 h while there is time');
+  await page.click('.rd-now .so-back');
+  await page.waitForSelector('.rd-today .so-out');
+  assert.match(await page.evaluate(() => window.__sent[1]), /Back at my stay in Kyoto/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('tr-out')), null);
   assert.deepEqual(page.errors, []);
 });

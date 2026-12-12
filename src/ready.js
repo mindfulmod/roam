@@ -401,6 +401,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(h < 13, 'shield', 'Heads-up', tpTodayHtml(here, d));
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
+  // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
+  put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));
   // Home: the clock there, a good time to call, "I'm OK" and how today feels (src/athome.js).
   put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
