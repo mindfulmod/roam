@@ -11,7 +11,7 @@
 //   city's own places that are easy alone as photo tiles, and "Just me" in big local words to show
 //   at the door (data/phrases.json key "one", through sayShow).
 // - Meet people: where travellers meet there, and three gentle group things to search for.
-// - Let someone know (sfShare) and the After dark card.
+// - The After dark card (Let someone know lives there and on Today).
 // - Sleep easy: the one Where to stay area that is easy alone (central, lit at night, travellers
 //   about: the "solo" tag in data/stay.json), and what to look for in the place itself.
 // - Meeting people, kept easy: somewhere busy first, your own way home, your drink in sight
@@ -111,6 +111,9 @@ function soStayHtml(c) {
 }
 
 // ---- Out alone: back by a time ----
+// Times are the city's own clock (its time zone, c.tz), so a phone still on home time, or a look
+// at the card before the trip, picks the hour as it will be there. Kept as {cid, by, at, byAt}:
+// byAt is the exact moment (older records without it fall back to the phone's clock).
 function soOut() {
   try {
     const o = JSON.parse(localStorage.getItem(SO_OUT_KEY) || 'null');
@@ -131,28 +134,52 @@ function soOutSet(o) {
     else localStorage.removeItem(SO_OUT_KEY);
   } catch {}
 }
-// The moment of "back by": the day it was set, or the next one when that hour had already gone.
+// The moment of "back by": byAt, else the day it was set (the next one when that hour had gone).
 function soByMs(o) {
+  if (o.byAt) return o.byAt;
   const [h, m] = o.by.split(':').map(Number),
     d = new Date(o.at);
   d.setHours(h, m, 0, 0);
   if (d.getTime() < o.at - 30 * 60e3) d.setDate(d.getDate() + 1);
   return d.getTime();
 }
-const soHM = (d) =>
-  `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-// Three times to pick: about two, three and four hours from now, on the hour.
-function soByChoices(now = new Date()) {
-  return [2, 3, 4].map((n) => {
-    const d = new Date(now);
-    d.setMinutes(0, 0, 0);
-    d.setHours(d.getHours() + n + (now.getMinutes() >= 30 ? 1 : 0));
-    return soHM(d);
-  });
+// Minutes past midnight on the city's clock (the phone's clock when the zone is unknown).
+function soWall(cid, ms = Date.now()) {
+  const z = C[cid]?.tz;
+  if (z && typeof jlOffset === 'function') {
+    try {
+      const d = new Date(ms + jlOffset(z, ms) * 60e3);
+      return d.getUTCHours() * 60 + d.getUTCMinutes();
+    } catch {}
+  }
+  const d = new Date(ms);
+  return d.getHours() * 60 + d.getMinutes();
 }
-function soAddHour(by) {
+const soHM = (min) =>
+  `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+const soMin = (by) => {
   const [h, m] = by.split(':').map(Number);
-  return `${String((h + 1) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  return h * 60 + m;
+};
+// "21:00" -> "9 pm", "00:30" -> "12:30 am", "00:00" -> "midnight": the app's 12-hour clock.
+function soClock(by) {
+  const [h, m] = by.split(':').map(Number);
+  if (!h && !m) return 'midnight';
+  return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`;
+}
+// Three times to pick: about two, three and four hours from now there, on the hour.
+function soByChoices(cid, ms = Date.now()) {
+  const w = soWall(cid, ms),
+    h = Math.floor(w / 60) + (w % 60 >= 30 ? 1 : 0);
+  return [2, 3, 4].map((n) => soHM(((h + n) % 24) * 60));
+}
+const soAddHour = (by) => soHM((soMin(by) + 60) % 1440);
+// The same hour at home, for the person reading it there (src/athome.js hmDiff).
+function soHomeClock(cid, by) {
+  const t = typeof hmDiff === 'function' ? hmDiff(C[cid]) : null;
+  if (!t || !t.diff) return '';
+  const min = (((soMin(by) + Math.round(t.diff * 60)) % 1440) + 1440) % 1440;
+  return ` (${soClock(soHM(min))} your time)`;
 }
 
 // Today's stops in this city, when the trip is on.
@@ -165,25 +192,30 @@ function soStops(cid) {
 function soOutText(cid, by) {
   const c = C[cid],
     st = S.stays[cid],
-    stops = soStops(cid);
+    stops = soStops(cid),
+    later = soAddHour(by);
   return [
     `Out on my own in ${c.name}${stops.length ? `: ${stops.slice(0, 4).join(', ')}` : ''}.`,
-    `Back at ${st ? st.label : 'my stay'} by ${by}.`,
-    `No word from me by ${soAddHour(by)}? Please call me.`,
+    `Back at ${st ? st.label : 'my stay'} by ${soClock(by)}${soHomeClock(cid, by)}.`,
+    `No word from me by ${soClock(later)}${soHomeClock(cid, later)}? Please call me.`,
   ].join('\n');
 }
 
-// The slot holds either the pick (three times) or, once sent, the running time.
-function soSlotInner(cid, o = soOut()) {
+// The slot holds either the pick (three times) or, once sent, the running time. On Today the
+// pick says what it is for, since there is no "Out alone" heading above it.
+function soSlotInner(cid, today, o = soOut()) {
   if (o && o.cid === cid) return soOutNow(o);
-  return `<div class="so-out" role="group" aria-label="Back by: tell someone at home"><span class="so-out-l">${icon('clock')}Back by</span>${soByChoices()
+  return `<div class="so-out" role="group" aria-label="Back by: tell someone at home"><span class="so-out-l">${icon('clock')}${today ? 'Out alone? Tell home: back by' : 'Back by'}</span>${soByChoices(
+    cid,
+  )
     .map(
       (t) =>
-        `<button type="button" class="so-by" data-action="so-by" data-id="${cid}" data-key="${t}" aria-label="Back by ${t}: send it home">${t}</button>`,
+        `<button type="button" class="so-by" data-action="so-by" data-id="${cid}" data-key="${t}" aria-label="Back by ${soClock(t)}: send it home">${soClock(t)}</button>`,
     )
     .join('')}</div>`;
 }
-const soSlot = (cid) => `<div class="so-slot" data-id="${cid}">${soSlotInner(cid)}</div>`;
+const soSlot = (cid, today = false) =>
+  `<div class="so-slot"${today ? ' data-today="1"' : ''} data-id="${cid}">${soSlotInner(cid, today)}</div>`;
 function soOutHtml(c) {
   return `<h4 class="mv-sub">Out alone</h4>${soSlot(c.id)}`;
 }
@@ -191,25 +223,43 @@ function soOutHtml(c) {
 function soOutNow(o, now = Date.now()) {
   const left = soByMs(o) - now,
     late = left < 0,
-    close = left < 45 * 60e3;
-  return `<div class="so-now${late ? ' late' : ''}" role="group" aria-label="Out alone, back by ${esc(o.by)}"><span class="so-now-t">${icon(late ? 'clock' : 'solo')}<span><small>${late ? 'Past' : 'Back by'}</small><b>${esc(o.by)}</b></span></span>${close ? `<button type="button" class="btn light small so-later" data-action="so-later" aria-label="An hour later: tell home">+1 h</button>` : ''}<button type="button" class="btn small so-back" data-action="so-back">${icon('check')}<span>I'm back</span></button></div>`;
+    close = left < 45 * 60e3,
+    t = soClock(o.by);
+  return `<div class="so-now${late ? ' late' : ''}" role="group" aria-label="Out alone, back by ${esc(t)}"><span class="so-now-t">${icon(late ? 'clock' : 'solo')}<span><small>${late ? 'Past' : 'Back by'}</small><b>${esc(t)}</b></span></span>${close ? `<button type="button" class="btn light small so-later" data-action="so-later" aria-label="An hour later: tell home">+1 h</button>` : ''}<button type="button" class="btn small so-back" data-action="so-back">${icon('check')}<span>I'm back</span></button></div>`;
 }
 
-// Today: a running "back by" leads; on a trip alone the pick waits in More.
+// Today: a running "back by" leads; travelling alone the pick waits in More (not on a trip
+// shared with friends, src/groupease.js geTrip).
 function soTodayNow(here) {
   const o = soOut();
   return Boolean(o && o.cid === here.id);
 }
 function soTodayHtml(here) {
   if (!here.solo) return '';
-  if (!soTodayNow(here) && S.people !== 1) return '';
-  return `<div class="so-today">${soSlot(here.id)}</div>`;
+  const alone = S.people === 1 && !(typeof geTrip === 'function' && geTrip());
+  if (!soTodayNow(here) && !alone) return '';
+  return `<div class="so-today">${soSlot(here.id, true)}</div>`;
 }
 
 function soRedraw() {
   const o = soOut();
-  for (const slot of $$('.so-slot')) slot.innerHTML = soSlotInner(slot.dataset.id, o);
+  for (const slot of $$('.so-slot')) {
+    const html = soSlotInner(slot.dataset.id, Boolean(slot.dataset.today), o);
+    // Only when something changed, so a button is not swapped under a finger.
+    if (slot.soHtml !== html) {
+      slot.innerHTML = html;
+      slot.soHtml = html;
+    }
+  }
 }
+// Keep the times fresh while the page stays open: the three picks move on with the clock, and a
+// running time turns close (+1 h) and then Past on its own.
+setInterval(() => {
+  if (!document.hidden && document.querySelector('.so-slot')) soRedraw();
+}, 60e3);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && document.querySelector('.so-slot')) soRedraw();
+});
 
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-action^="so-"]');
@@ -217,26 +267,35 @@ document.addEventListener('click', async (e) => {
   const a = b.dataset.action;
   if (a === 'so-by') {
     const cid = b.dataset.id,
-      by = b.dataset.key;
+      by = b.dataset.key,
+      at = Date.now(),
+      ahead = (((soMin(by) - soWall(cid, at)) % 1440) + 1440) % 1440;
+    // A pick left on screen past its hour: show fresh ones rather than mean tomorrow.
+    if (ahead > 18 * 60) return soRedraw();
     if (await hmShare(soOutText(cid, by), 'Out alone')) {
-      soOutSet({ cid, by, at: Date.now() });
+      soOutSet({ cid, by, at, byAt: at - (at % 60e3) + ahead * 60e3 });
       soRedraw();
     }
   } else if (a === 'so-later') {
     const o = soOut();
     if (!o) return;
     const by = soAddHour(o.by);
-    if (await hmShare(`Running a bit late. Back by ${by} now.`, 'Running late')) {
-      soOutSet({ ...o, by });
+    if (
+      await hmShare(
+        `Running a bit late. Back by ${soClock(by)}${soHomeClock(o.cid, by)} now.`,
+        'Running late',
+      )
+    ) {
+      soOutSet({ ...o, by, byAt: soByMs(o) + 3600e3 });
       soRedraw();
     }
   } else if (a === 'so-back') {
     const o = soOut();
     if (!o) return;
-    if (await hmShare(`Back at my stay in ${C[o.cid].name}. All good.`, "I'm back")) {
-      soOutSet(null);
-      soRedraw();
-      toast('Back safe. Rest well.');
-    }
+    // Back is back: the time clears even when the message is not sent (share closed).
+    const sent = await hmShare(`Back at my stay in ${C[o.cid].name}. All good.`, "I'm back");
+    soOutSet(null);
+    soRedraw();
+    if (sent) toast('Back safe. Rest well.');
   }
 });

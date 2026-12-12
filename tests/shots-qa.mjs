@@ -208,6 +208,9 @@ const EURO = {
   startDate: '2027-07-10',
 };
 const plain = (hash, extra) => ({ hash, ...extra });
+// A running Out alone "back by" in Tokyo (src/solo.js), set at `at`.
+const OUT = (by, at) =>
+  `localStorage.setItem('tr-out', JSON.stringify({ cid: 'tokyo', by: '${by}', at: ${Date.parse(at)} }))`;
 const NZRIDE = {
   trip: ['christchurch', 'kaikoura'],
   days: { christchurch: 2, kaikoura: 2 },
@@ -1079,6 +1082,41 @@ const scenes = {
   kdtokyo: plain('#/city/tokyo?tab=arrival&card=kids'),
   kdkathmandu: plain('#/city/kathmandu?tab=arrival&card=kids'),
   soone: plain('#/city/seoul?tab=arrival', { click: '.so-one' }),
+  // On your own round 2 (#370): Sleep easy ticket, meeting people chips, Out alone "Back by" on
+  // the card and on Today (pick in More, running, close with +1 h, past, past midnight).
+  socard: plain('#/city/tokyo?tab=arrival&card=solo', { shot: '#qg-solo' }),
+  socardlong: plain('#/city/rio-de-janeiro?tab=arrival&card=solo', { shot: '#qg-solo' }),
+  sotdmore: plain('#/trip', {
+    tz: 'Asia/Tokyo',
+    state: { ...TRIP, people: 1 },
+    clock: '2027-07-11T13:00:00',
+    click: '.rd-more > summary',
+    shot: '.rd-today',
+  }),
+  sotdfar: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T19:00:00',
+    js: OUT('21:00', '2027-07-11T18:00:00'),
+    shot: '.rd-today',
+  }),
+  sotdclose: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T20:40:00',
+    js: OUT('21:00', '2027-07-11T18:00:00'),
+    shot: '.rd-today',
+  }),
+  sotdlate: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-11T21:30:00',
+    js: OUT('21:00', '2027-07-11T18:00:00'),
+    shot: '.rd-today',
+  }),
+  sotdmid: plain('#/trip', {
+    state: TRIP,
+    clock: '2027-07-12T00:30:00',
+    js: OUT('01:00', '2027-07-11T22:40:00'),
+    shot: '.rd-today',
+  }),
   // Fair prices: shop prices, taxi, which money to pick, normal charges, the trap meal, haggling
   // (Rome, Marrakech with the haggle fold open, Bangkok ++, Delhi, home money, no local words).
   frrome: plain('#/city/rome?tab=arrival', { click: '#qg-fair' }),
