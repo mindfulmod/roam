@@ -145,18 +145,8 @@ function rdItems() {
   // Boats that rock and bendy roads on the trip, the seat and the pills (src/ride.js).
   const ride = rsReadyRow();
   if (ride) rows.push(ride);
-  const meds = [...k].flatMap(([n, g]) =>
-    (g.rules || [])
-      .filter((r) => /medicin|prescription|pseudoephedrine|codeine/i.test(r))
-      .map((r) => [n, r]),
-  );
-  add(
-    'medicine',
-    'bag',
-    'Medicines',
-    meds.length ? `Rules in ${rdJoin(meds.map(([n]) => n))}` : 'Pack in your carry-on',
-    meds.map(([n, r]) => `<p><b>${esc(n)}</b> ${esc(r)}</p>`).join(''),
-  );
+  // Medicines: what this trip's countries say about the ones you bring (src/meds.js).
+  rows.push(mdReadyRow());
   const cashy = [...k].filter(([, g]) => (g.pay?.[0] || 1) >= 2),
     money = [...new Set(S.trip.map((id) => C[id].currency).filter(Boolean))];
   add(
@@ -206,7 +196,7 @@ function rdItems() {
   );
   return rows.map((r) => ({
     ...r,
-    due: RD_DUE[r.id],
+    due: r.due ?? RD_DUE[r.id],
     done:
       (!r.warn && r.auto) ||
       (!r.warn && S.checklist.includes('rd-' + r.id)) ||
@@ -408,6 +398,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
   put(false, 'drop', 'Toilets', looTodayHtml(here));
+  // Medicine time in local time, leading in the two hours before it (src/meds.js).
+  put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   return { now: now.join(''), more };
 }
 

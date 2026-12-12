@@ -1400,6 +1400,37 @@ for (const id of meta.cityOrder) {
   for (const s of rd.sources || [])
     if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('ride sources: {title, https url}');
 }
+// Medicines across borders (data/meds.json, src/meds.js): every kind has a default, strict
+// countries are guide countries, levels 1-4 with short words, a permit says how many days ahead.
+{
+  const md = await readJson('data/meds.json'),
+    gc = await readJson('data/guide.json'),
+    KINDS = ['rx', 'adhd', 'pain', 'sleep', 'cold', 'needle', 'cbd'];
+  const rule = (w, r) => {
+    if (!Array.isArray(r) || ![1, 2, 3, 4].includes(r[0])) err(`${w}: [level 1-4, words]`);
+    else if (typeof r[1] !== 'string' || !r[1] || r[1].length > 120)
+      err(`${w}: words, 120 characters at most`);
+  };
+  if (!/^\d{4}-\d\d-\d\d$/.test(md.checked || '')) err('meds: checked date');
+  for (const k of KINDS) rule(`meds default ${k}`, md.default?.[k]);
+  for (const [n, c] of Object.entries(md.countries || {})) {
+    if (!gc.countries[n]) err(`meds ${n}: not a guide country`);
+    for (const [k, v] of Object.entries(c)) {
+      if (k === 'src') {
+        if (!v.length || v.some((s) => !s.title || !/^https:\/\/\S+$/.test(s.url)))
+          err(`meds ${n}: src [{title, https url}]`);
+      } else if (k === 'apply') {
+        if (!Number.isInteger(v.days) || v.days < 1 || v.days > 60 || !v.name)
+          err(`meds ${n}: apply {days, name, url?}`);
+        if (v.url && !/^https:\/\/\S+$/.test(v.url)) err(`meds ${n}: apply url`);
+      } else if (KINDS.includes(k)) rule(`meds ${n} ${k}`, v);
+      else err(`meds ${n}: unknown ${k}`);
+    }
+    if (!c.src) err(`meds ${n}: needs a source`);
+  }
+  for (const s of md.sources || [])
+    if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('meds sources: {title, https url}');
+}
 // Up high (data/height.json, src/high.js): every city has a height (a new city needs the
 // "Fetch city heights" workflow, or a hand fix), heights make sense, lower hints and fixes name
 // our own cities and places.
