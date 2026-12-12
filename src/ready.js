@@ -392,6 +392,8 @@ function rdMoment(here, d, i, date, arriving) {
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
+    // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).
+    put(h < 12, 'shirt', 'Wear today', etTodayHtml(here, d));
   }
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));

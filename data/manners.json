@@ -32,6 +32,12 @@
           "No swimsuit: baths are by sex",
           "Towel stays out of the water",
           "Tattoos may bar you; ask or use a private bath"
+        ],
+        "church": [
+          "Hat off inside; voices low",
+          "No photos or video inside",
+          "Stay out during Mass and weddings",
+          "No food or drink in the church"
         ]
       },
       "sources": [
@@ -50,8 +56,18 @@
         {
           "title": "Japan Tourism Agency: responsible traveler",
           "url": "https://www.mlit.go.jp/kankocho/responsible-traveler/en.html"
+        },
+        {
+          "title": "Nagasaki churches: visiting manners",
+          "url": "https://kyoukaigun.jp/en/manners"
         }
-      ]
+      ],
+      "wear": {
+        "shrine": ["coins"],
+        "temple": ["socks", "coins"],
+        "onsen": ["towel"],
+        "church": []
+      }
     },
     "Thailand": {
       "do": [
@@ -2175,6 +2191,322 @@
     },
     "ubud": {
       "dont": [["paw", "Snacks at the Monkey Forest", "Hide food and shiny things; no feeding"]]
+    }
+  },
+  "places": {
+    "tokyo-sensoji": {
+      "w": [
+        ["temple", "Waft the incense smoke over you", "For good health; then pray, no clapping"],
+        ["sign", "Bad fortune slip? Tie it up", "Leave it on the rack by the fortune stalls"],
+        ["walk", "Eat by the stall on Nakamise", "The street asks you not to walk and eat"]
+      ]
+    },
+    "tokyo-meiji": {
+      "w": [
+        ["torii", "Bow at each big torii", "Then walk to one side; the middle is for the gods"],
+        ["sign", "Write a wish on an ema", "Wooden plaques by the main hall; leave it hung"]
+      ]
+    },
+    "tokyo-ghibli-museum": {
+      "w": [["camera", "No photos inside", "Only on the rooftop, by the robot"]],
+      "src": "https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-842"
+    },
+    "kyoto-fushimi": {
+      "w": [
+        ["walk", "Keep to one side of the gates", "People pass both ways; step aside for photos"],
+        ["trash", "Carry your rubbish down", "Few bins on the mountain"]
+      ]
+    },
+    "kyoto-kiyomizu": {
+      "w": [
+        [
+          "drop",
+          "Otowa spring: pick one stream",
+          "One sip from one of the three; cup back in the box"
+        ]
+      ]
+    },
+    "kyoto-arashiyama": {
+      "w": [["walk", "Stay on the path", "Carving names hurts the bamboo for good"]]
+    },
+    "kyoto-nijo": {
+      "wear": ["socks"],
+      "w": [
+        ["camera", "No photos inside the palace", "Ninomaru rooms; take them in the garden"],
+        ["shoe", "Shoes off in the palace", "The floors “sing” as you walk"]
+      ]
+    },
+    "kyoto-uji": {
+      "k": "temple",
+      "w": [["camera", "No photos inside Phoenix Hall", "The hall from the pond is fine"]]
+    },
+    "kyoto-ryoan-ji": {
+      "w": [
+        ["shoe", "Shoes off to sit by the rocks", "Sit on the veranda; voices low"],
+        ["eye", "Try to see all 15 stones", "From any spot, one stays hidden"]
+      ]
+    },
+    "kyoto-nanzen-ji": {
+      "w": [["shoe", "Shoes off in the abbot’s hall", "Socks help on cold wooden floors"]]
+    },
+    "kyoto-sanjusangen-do": {
+      "k": "temple",
+      "w": [
+        ["camera", "No photos inside the hall", "1,001 statues: take them in, shoot outside"],
+        ["shoe", "Shoes off at the door", "Bags carry in; floors are cold in winter"]
+      ],
+      "src": "https://www.inyourpocket.com/japan/kyoto/venues/sanjusangen-do"
+    },
+    "kyoto-kibune-and-kurama": {
+      "w": [["drop", "Float your fortune on water", "Kibune’s slips show their words when wet"]]
+    },
+    "hiroshima-hiroshima-peace-memorial-museum": {
+      "w": [
+        ["hand", "Voices low inside", "Hard rooms; rest outside whenever you need"],
+        ["heart", "Paper cranes are welcome", "Leave them at the Children’s Peace Monument"]
+      ]
+    },
+    "hiroshima-itsukushima-shrine": {
+      "w": [["torii", "At low tide, walk to the torii", "Don’t push coins into its wood"]]
+    },
+    "hiroshima-daisho-in-temple": {
+      "w": [["temple", "Spin the wheels by the steps", "Each turn counts as reading a sutra"]]
+    },
+    "ise-ise-naiku": {
+      "w": [
+        ["camera", "No photos at the main sanctuary", "From the foot of its stone steps on"],
+        ["walk", "Keep right on the paths", "Old custom here (left at Gekū)"]
+      ],
+      "src": "https://www.japan-guide.com/e/e4300.html"
+    },
+    "ise-ise-geku": {
+      "w": [["walk", "Visit here before Naikū", "Old custom; keep left on the paths"]]
+    },
+    "koyasan-koyasan-okunoin": {
+      "k": "temple",
+      "w": [
+        ["camera", "No photos past Gobyōbashi", "No food or drink there either"],
+        ["hand", "Bow at the bridge first", "Toward Kōbō Daishi’s hall, then cross"]
+      ],
+      "src": "https://www.japan-guide.com/e/e4901.html"
+    },
+    "koyasan-koyasan-kongobu-ji": {
+      "w": [["shoe", "Shoes off for the rooms", "Tea and a sweet come with the visit"]]
+    },
+    "koyasan-koyasan-shukubo": {
+      "k": "temple",
+      "w": [
+        ["clock", "Dawn prayers start early", "Around 6 am; come quietly, sit at the back"],
+        ["food", "Meals are vegetarian", "Shōjin ryōri; eat what comes, say thanks"]
+      ]
+    },
+    "nikko-nikko-toshogu": {
+      "k": "shrine",
+      "w": [
+        ["camera", "No photos in the halls", "Main shrine and the Yakushidō dragon"],
+        ["shoe", "Shoes off at the main shrine", "By the Karamon gate, on the right"]
+      ],
+      "src": "https://livejapan.com/en/in-tokyo/in-pref-tochigi/in-nikko/article-a0003341"
+    },
+    "fukuoka-dazaifu-tenmangu": {
+      "k": "shrine",
+      "w": [["sign", "Students pray here for exams", "Write an ema; touch the ox statue for luck"]]
+    },
+    "fuji-five-lakes-chureito-pagoda": {
+      "k": "none",
+      "w": [["home", "Hush in the streets below", "People live here; no photos from private steps"]]
+    },
+    "naoshima-nao-bath": {
+      "k": "onsen",
+      "w": [["camera", "No photos in bathing hours", "Usual onsen rules inside"]],
+      "src": "https://benesse-artsite.jp/en/photography.html"
+    },
+    "naoshima-nao-chichu": {
+      "w": [
+        ["camera", "No photos past reception", "Bags and cameras go in lockers"],
+        ["shoe", "Slippers in the Monet room", "Shoes off at its door; staff show you"]
+      ],
+      "src": "https://benesse-artsite.jp/en/photography.html"
+    },
+    "naoshima-nao-leeufan": {
+      "w": [["camera", "No photos inside", "Outdoor works and reception are fine"]],
+      "src": "https://benesse-artsite.jp/en/photography.html"
+    },
+    "naoshima-nao-teshima": {
+      "wear": ["socks"],
+      "w": [
+        ["camera", "No photos inside", "Only outside and in the café and shop"],
+        ["shoe", "Shoes off, voices hushed", "Sit as long as you like; watch the water"]
+      ],
+      "src": "https://benesse-artsite.jp/en/photography.html"
+    },
+    "nagasaki-nags-oura": {
+      "w": [["camera", "No photos inside", "Nagasaki’s churches ask this; outside is fine"]],
+      "src": "https://kyoukaigun.jp/en/manners"
+    },
+    "okinawa-okinawa-sefa-utaki": {
+      "w": [
+        ["leaf", "Stay on the path", "Sacred site: don’t touch stones or pass ropes"],
+        ["calendar", "Shut on some ritual days", "Check before you go"]
+      ]
+    },
+    "osaka-hozen-ji-and-hozenji-yokocho": {
+      "w": [["drop", "Splash water on the mossy statue", "Ladle water over Fudō Myōō, then pray"]]
+    },
+    "rome-vatican-museums": {
+      "wear": ["cover"],
+      "w": [
+        [
+          "camera",
+          "No photos in the Sistine Chapel",
+          "Silence there too; elsewhere fine, no flash"
+        ],
+        ["shirt", "No bare shoulders, short shorts", "Hats off too; checked at the door"]
+      ],
+      "src": "https://www.museivaticani.va/content/museivaticani/en/organizza-visita/consigli-utili.html"
+    },
+    "rome-st-peter-s-basilica": {
+      "w": [
+        ["shirt", "Shoulders and knees covered", "Checked at the security line"],
+        ["camera", "Photos fine, no flash", "Hush near people praying"]
+      ],
+      "src": "https://www.basilicasanpietro.va/en/faq/what-are-the-rules-of-conduct-to-be-respected-inside-st-peters-basilica"
+    },
+    "barcelona-sagrada-familia": {
+      "w": [["shirt", "Shorts or skirts to mid-thigh", "No see-through clothes; hats off inside"]],
+      "src": "https://sagradafamilia.org/en/faqs"
+    },
+    "milan-duomo-and-rooftops": {
+      "k": "church",
+      "w": [["shirt", "Shoulders and knees covered", "Checked at the cathedral door"]]
+    },
+    "venice-st-marks-basilica": {
+      "w": [["bag", "No backpacks inside", "Free bag drop nearby; shoulders covered"]]
+    },
+    "bangkok-grand-palace-and-wat-phra-kaew": {
+      "w": [
+        ["shirt", "Strict dress at the gate", "No sleeveless, see-through, short or torn"],
+        ["camera", "No photos of the Emerald Buddha", "Shoes off in its hall"]
+      ],
+      "src": "https://www.royalgrandpalace.th/en/visit/practical-information"
+    },
+    "bangkok-wat-pho": {
+      "w": [["coin", "Coins in the 108 bowls", "Behind the Reclining Buddha, for luck"]]
+    },
+    "chiang-rai-white-temple": {
+      "w": [["camera", "No photos inside the main hall", "Shoes off; the murals are for looking"]]
+    },
+    "abu-dhabi-abu-dhabi-grand-mosque": {
+      "wear": ["long"],
+      "w": [
+        ["shirt", "Long, loose clothes for all", "Ankle length; women cover their hair"],
+        ["clock", "Fridays: shut 11:30 to 2:30", "Prayer time; open again after"]
+      ],
+      "src": "https://szgmc.gov.ae/en/worshippers/en-v-faqs"
+    },
+    "istanbul-hagia-sophia": {
+      "k": "mosque",
+      "w": [["dome", "Visitors see it from the gallery", "Own entrance; women cover their hair"]],
+      "src": "https://www.lonelyplanet.com/articles/istanbul-hagia-sophia-entry-rules"
+    },
+    "istanbul-blue-mosque": {
+      "w": [
+        ["clock", "Shut to visitors at prayer times", "About an hour each; check the board"],
+        ["shirt", "Cover-ups free at the door", "Women cover hair; shoes go in a bag"]
+      ]
+    },
+    "delhi-jama-masjid-chandni-chowk": {
+      "w": [["clock", "Shut to visitors at prayer times", "Robes to borrow at the gate"]]
+    },
+    "agra-taj-mahal": {
+      "wear": ["cover"],
+      "w": [
+        ["calendar", "Shut on Fridays", "Prayers only; plan another day"],
+        ["camera", "No photos inside the tomb", "Shoe covers come with your ticket"]
+      ],
+      "src": "https://tajmahal.gov.in/dos-and-donts.aspx"
+    },
+    "amritsar-amritsar-golden-temple": {
+      "w": [
+        ["shirt", "Cover your head", "Free scarves at the gate, for everyone"],
+        ["shoe", "Shoes off, wash your feet", "Free shoe stand; walk through the foot pool"],
+        ["ban", "No tobacco or alcohol", "Not even in a pocket"]
+      ]
+    },
+    "amritsar-amritsar-langar": {
+      "w": [["food", "Sit on the floor in rows", "Take bread with both hands, cupped"]]
+    },
+    "siem-reap-angkor-wat": {
+      "w": [
+        ["shirt", "Knees and shoulders covered", "Needed for the top tier (Bakan)"],
+        ["hand", "Don’t touch the carvings", "No sitting or leaning on old stones"]
+      ],
+      "src": "https://www.angkorenterprise.gov.kh/en/visitor-code-of-conduct"
+    },
+    "yogyakarta-yog-borobudur": {
+      "w": [
+        ["shoe", "Climbing? Wear the sandals given", "Upanat sandals protect the stones"],
+        ["hand", "Don’t touch the stupas", "Old luck rituals now harm them"]
+      ],
+      "src": "https://injourneydestination.id/en/2025/07/22/naik-candi-borobudur-bisa-tiap-hari/"
+    },
+    "kandy-kandy-temple-of-the-tooth": {
+      "w": [
+        ["shirt", "Shoulders and knees covered", "White clothes are welcome; hats off"],
+        ["camera", "Never pose back to a Buddha", "Sri Lanka takes it seriously"]
+      ]
+    },
+    "kathmandu-boudhanath-stupa": {
+      "w": [["walk", "Walk round clockwise", "Spin prayer wheels with your right hand"]]
+    },
+    "kathmandu-swayambhunath": {
+      "k": "temple",
+      "w": [["walk", "Walk round clockwise", "Spin prayer wheels with your right hand"]]
+    },
+    "kathmandu-pashupatinath": {
+      "w": [
+        ["ban", "Main temple: Hindus only", "Watch from the east bank"],
+        ["camera", "No close photos of cremations", "Keep back; these are families"]
+      ]
+    },
+    "jerusalem-western-wall": {
+      "w": [
+        ["calendar", "No photos on Shabbat", "Friday sunset to Saturday night"],
+        ["shirt", "Men cover heads; two sides", "Paper kippahs free at the entrance"]
+      ]
+    },
+    "jerusalem-jerusalem-al-aqsa": {
+      "wear": ["cover"],
+      "w": [["ban", "Non-Muslims: plaza only", "Short visiting hours; no prayer or holy items"]]
+    },
+    "kuala-lumpur-batu-caves": {
+      "wear": ["cover"],
+      "w": [["shirt", "Knees covered to climb", "Sarongs to rent at the foot of the steps"]]
+    },
+    "uluru-ulu-base": {
+      "w": [
+        ["camera", "No photos at signed sites", "Aṉangu ask; signs and maps show where"],
+        ["walk", "Stay on the marked walk", "Some parts are sacred and closed"]
+      ],
+      "src": "https://uluru.gov.au/things-do/activities/photography/"
+    },
+    "beijing-yonghe-lama-temple": {
+      "w": [["walk", "Walk round clockwise", "Free incense comes with the ticket"]]
+    },
+    "lhasa-lhasa-jokhang": {
+      "w": [["walk", "Walk the kora clockwise", "Go with the pilgrims, never against"]]
+    },
+    "lhasa-lhasa-potala": {
+      "k": "temple",
+      "w": [["camera", "No photos inside", "Time inside is short; keep moving"]]
+    },
+    "casablanca-casa-hassan": {
+      "w": [["clock", "Visitors by guided tour only", "Set times; dress covered"]]
+    },
+    "muscat-mct-mosque": {
+      "w": [
+        ["clock", "Visitors: mornings, not Friday", "Women cover hair; long sleeves, long legs"]
+      ]
     }
   }
 }

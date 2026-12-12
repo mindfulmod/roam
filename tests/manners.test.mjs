@@ -74,8 +74,54 @@ test('places that are not holy or baths get no steps', async () => {
   await page.waitForSelector('.placecard');
   const n = await page.evaluate(() => {
     const c = C.kyoto;
-    return c.items.filter((p) => p.kind === 'eat' && etKind(p, c)).length;
+    // Uji (matcha and Byodo-in) names its kind itself.
+    return c.items.filter((p) => p.kind === 'eat' && !p.et && etKind(p, c)).length;
   });
   assert.equal(n, 0);
+  assert.deepEqual(page.errors, []);
+});
+
+test('place sheet: a sight’s own rules first, with what to wear, then the steps', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  await page.waitForFunction(() => C.kyoto?.manners);
+  await page.evaluate(() => openPlace('kyoto-sanjusangen-do'));
+  await page.waitForSelector('.et-here');
+  const lines = await page.$$eval('.et-lines b', (xs) => xs.map((x) => x.textContent));
+  assert.match(lines[0], /No photos inside the hall/);
+  const chips = await page.$$eval('.et-here .et-chip', (xs) => xs.map((x) => x.textContent));
+  assert.deepEqual(chips, ['Easy shoes, clean socks', 'A few coins to offer']);
+  assert.match(await page.textContent('.et-src a'), /inyourpocket/);
+  assert.match(await page.textContent('.et-place summary'), /At a temple/);
+  // Okunoin has no temple word in its name; its entry names the kind.
+  await page.evaluate(() => openPlace('koyasan-koyasan-okunoin'));
+  await page.waitForFunction(() => /Gobyōbashi/.test(document.querySelector('.et-here')?.textContent));
+  assert.match(await page.textContent('.et-place summary'), /At a temple/);
+  // A mosque: long clothes say more than covered shoulders.
+  await page.evaluate(() => (location.hash = '#/city/abu-dhabi'));
+  await page.waitForFunction(() => C['abu-dhabi']?.manners);
+  await page.evaluate(() => openPlace('abu-dhabi-abu-dhabi-grand-mosque'));
+  await page.waitForSelector('.et-here');
+  const m = await page.$$eval('.et-here .et-chip', (xs) => xs.map((x) => x.textContent));
+  assert.ok(m.includes('Long, loose clothes') && m.includes('A scarf for your hair'));
+  assert.ok(!m.includes('Shoulders and knees covered'));
+  assert.deepEqual(page.errors, []);
+});
+
+test('Today: one “Wear today” line in the morning on a temple day', async () => {
+  const state = {
+    trip: ['kyoto'],
+    days: { kyoto: 3 },
+    startDate: '2027-07-10',
+    plan: {},
+  };
+  const page = await openApp(browser, origin, { state, hash: '#/trip' });
+  await page.clock.install({ time: new Date('2027-07-10T08:00:00') });
+  await page.reload();
+  await page.waitForSelector('.rd-today');
+  const line = await page.$('.rd-now .et-today');
+  assert.ok(Boolean(line), 'morning: leads the card');
+  assert.match(await line.textContent(), /Wear today.*socks/s);
+  assert.match(await line.textContent(), /For /);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });
