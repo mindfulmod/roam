@@ -1,0 +1,568 @@
+{
+  "places": {
+    "airlie-beach-arl-sail": {
+      "k": "sea",
+      "r": 2,
+      "w": "Nights at anchor are calmer"
+    },
+    "airlie-beach-arl-reef": {
+      "k": "sea",
+      "r": 3,
+      "m": 120,
+      "w": "Open water out to the reef"
+    },
+    "amalfi-capri": {
+      "k": "sea",
+      "r": 2,
+      "m": 50,
+      "s": 1,
+      "w": "Choppier in the afternoon"
+    },
+    "sorrento-sor-capri": {
+      "k": "sea",
+      "r": 2,
+      "m": 25,
+      "s": 1,
+      "w": "The Blue Grotto shuts in a swell"
+    },
+    "amalfi-positano": {
+      "k": "road",
+      "r": 2,
+      "m": 40,
+      "w": "By the coast bus",
+      "e": "The ferry, April to October"
+    },
+    "amalfi-ravello-villas": {
+      "k": "road",
+      "r": 2,
+      "m": 25,
+      "w": "The bus up from Amalfi"
+    },
+    "anchorage-anc-seward": {
+      "k": "sea",
+      "r": 2,
+      "m": 240,
+      "w": "Long tours leave the bay: rougher",
+      "e": "Shorter tours stay in the bay"
+    },
+    "auckland-auckland-waiheke": {
+      "k": "sea",
+      "r": 1,
+      "m": 40
+    },
+    "bali-bali-nusa-penida": {
+      "k": "sea",
+      "r": 3,
+      "m": 45,
+      "s": 1,
+      "w": "Fast boats slam on the waves",
+      "e": "Morning boats are calmer"
+    },
+    "bar-harbor-aca-whale": {
+      "k": "sea",
+      "r": 3,
+      "m": 180,
+      "w": "Out on the open sea"
+    },
+    "bay-of-islands-boi-hole": {
+      "k": "sea",
+      "r": 2,
+      "m": 90,
+      "w": "Choppy out at the rock"
+    },
+    "bergen-bergen-fjord-cruise": {
+      "k": "sea",
+      "r": 1,
+      "m": 180
+    },
+    "bergen-bergen-flam": {
+      "k": "sea",
+      "r": 1,
+      "m": 120
+    },
+    "bocas-del-toro-bdt-zapatilla": {
+      "k": "sea",
+      "r": 2,
+      "m": 60,
+      "s": 1
+    },
+    "bodrum-bodrum-gulet-day": {
+      "k": "sea",
+      "r": 1
+    },
+    "bora-bora-bob-lagoon": {
+      "k": "sea",
+      "r": 1
+    },
+    "boracay-bor-islandhop": {
+      "k": "sea",
+      "r": 2,
+      "s": 1
+    },
+    "cairns-cns-reef": {
+      "k": "sea",
+      "r": 3,
+      "m": 90,
+      "w": "Open water out to the reef"
+    },
+    "cairns-cns-greenisland": {
+      "k": "sea",
+      "r": 2,
+      "m": 45
+    },
+    "cancun-isla-mujeres": {
+      "k": "sea",
+      "r": 1,
+      "m": 20
+    },
+    "cape-town-robben-island": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "w": "Called off in a big swell"
+    },
+    "cartagena-rosario": {
+      "k": "sea",
+      "r": 3,
+      "m": 60,
+      "s": 1,
+      "w": "Speedboats bang hard",
+      "e": "Bigger boats are steadier"
+    },
+    "chiloe-chi-penguins": {
+      "k": "sea",
+      "r": 2,
+      "m": 20,
+      "s": 1
+    },
+    "el-calafate-fte-upsala": {
+      "k": "sea",
+      "r": 1,
+      "m": 180
+    },
+    "el-nido-el-nido-bacuit": {
+      "k": "sea",
+      "r": 2,
+      "s": 1
+    },
+    "fethiye-fethiye-12-islands-boat": {
+      "k": "sea",
+      "r": 1
+    },
+    "fethiye-butterfly-valley": {
+      "k": "sea",
+      "r": 2,
+      "m": 30
+    },
+    "fiji-fji-mamanuca": {
+      "k": "sea",
+      "r": 2,
+      "m": 60
+    },
+    "galapagos-day-boat": {
+      "k": "sea",
+      "r": 3,
+      "m": 120,
+      "w": "Open sea: many feel it"
+    },
+    "galle-gal-mirissa": {
+      "k": "sea",
+      "r": 3,
+      "m": 240,
+      "w": "Long, rolling hours out"
+    },
+    "hakone-hakone-ashi": {
+      "k": "sea",
+      "r": 1,
+      "m": 25
+    },
+    "halong-bay-halong-cruise": {
+      "k": "sea",
+      "r": 1
+    },
+    "hermanus-her-boat": {
+      "k": "sea",
+      "r": 2,
+      "m": 120
+    },
+    "holbox-hol-whaleshark": {
+      "k": "sea",
+      "r": 2,
+      "m": 90,
+      "s": 1,
+      "w": "A long way out"
+    },
+    "hurghada-hrg-giftun": {
+      "k": "sea",
+      "r": 2,
+      "m": 45
+    },
+    "ibiza-ibz-formentera": {
+      "k": "sea",
+      "r": 2,
+      "m": 30
+    },
+    "istanbul-bosphorus-ferry-from-eminonu": {
+      "k": "sea",
+      "r": 1,
+      "m": 90
+    },
+    "jakarta-jkt-thousand": {
+      "k": "sea",
+      "r": 2,
+      "m": 60,
+      "s": 1
+    },
+    "kaikoura-kai-whales": {
+      "k": "sea",
+      "r": 3,
+      "m": 150,
+      "w": "Deep water swells"
+    },
+    "kaikoura-kai-albatross": {
+      "k": "sea",
+      "r": 3,
+      "m": 150,
+      "s": 1,
+      "w": "Small boat, open sea"
+    },
+    "kas-kas-meis-ferry": {
+      "k": "sea",
+      "r": 2,
+      "m": 20
+    },
+    "key-west-kw-tortugas": {
+      "k": "sea",
+      "r": 3,
+      "m": 135,
+      "w": "Open sea, 2 h each way",
+      "e": "The seaplane, if it suits"
+    },
+    "key-west-kw-reef": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "s": 1
+    },
+    "koh-lanta-lan-rok": {
+      "k": "sea",
+      "r": 3,
+      "m": 60,
+      "s": 1
+    },
+    "koh-phangan-ang-thong-marine-park-day-trip": {
+      "k": "sea",
+      "r": 2,
+      "m": 90
+    },
+    "kotor-ktr-blue-cave": {
+      "k": "sea",
+      "r": 2,
+      "m": 40,
+      "s": 1
+    },
+    "kotor-ktr-ladder": {
+      "k": "road",
+      "r": 3,
+      "m": 45,
+      "w": "25 hairpins up"
+    },
+    "labuan-bajo-lab-manta": {
+      "k": "sea",
+      "r": 2,
+      "m": 60,
+      "s": 1,
+      "w": "Strong currents"
+    },
+    "lagos-lagos-piedade": {
+      "k": "sea",
+      "r": 2,
+      "m": 60,
+      "s": 1
+    },
+    "langkawi-lgk-islandhop": {
+      "k": "sea",
+      "r": 1
+    },
+    "los-cabos-cab-arch": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "s": 1
+    },
+    "los-cabos-cab-whales": {
+      "k": "sea",
+      "r": 2,
+      "m": 120
+    },
+    "lunenburg-lun-sail": {
+      "k": "sea",
+      "r": 2,
+      "m": 120
+    },
+    "mancora-man-whales": {
+      "k": "sea",
+      "r": 3,
+      "m": 120
+    },
+    "manuel-antonio-mna-catamaran": {
+      "k": "sea",
+      "r": 2,
+      "m": 180
+    },
+    "marseille-mrs-cassis": {
+      "k": "sea",
+      "r": 2,
+      "m": 60
+    },
+    "maui-mau-molokini": {
+      "k": "sea",
+      "r": 2,
+      "m": 60,
+      "w": "Mornings are calmest"
+    },
+    "maui-mau-whales": {
+      "k": "sea",
+      "r": 2,
+      "m": 120
+    },
+    "maui-mau-hana": {
+      "k": "road",
+      "r": 3,
+      "m": 150,
+      "w": "About 620 bends"
+    },
+    "mombasa-mom-kisite": {
+      "k": "sea",
+      "r": 2,
+      "m": 60
+    },
+    "nassau-nas-exumas": {
+      "k": "sea",
+      "r": 3,
+      "m": 120,
+      "s": 1,
+      "e": "The flight"
+    },
+    "nha-trang-nha-hon-mun": {
+      "k": "sea",
+      "r": 2,
+      "m": 30
+    },
+    "paphos-pap-akamas": {
+      "k": "sea",
+      "r": 2,
+      "m": 60
+    },
+    "paracas-prc-ballestas": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "s": 1
+    },
+    "pattaya-pty-kohlarn": {
+      "k": "sea",
+      "r": 1,
+      "m": 45
+    },
+    "phuket-phi-phi-islands": {
+      "k": "sea",
+      "r": 3,
+      "m": 60,
+      "s": 1,
+      "e": "The big ferry: slower, steadier"
+    },
+    "phuket-phang-nga-bay": {
+      "k": "sea",
+      "r": 1
+    },
+    "playa-del-carmen-pdc-cozumel": {
+      "k": "sea",
+      "r": 2,
+      "m": 40,
+      "w": "Rocks on windy days"
+    },
+    "tulum-cozumel": {
+      "k": "sea",
+      "r": 2,
+      "m": 40,
+      "w": "Rocks on windy days"
+    },
+    "ponta-delgada-pdl-whales": {
+      "k": "sea",
+      "r": 3,
+      "m": 180
+    },
+    "puerto-vallarta-pvr-whales": {
+      "k": "sea",
+      "r": 2,
+      "m": 120
+    },
+    "punta-del-este-pde-lobos": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "s": 1
+    },
+    "queenstown-milford-sound": {
+      "k": "road",
+      "r": 2,
+      "m": 240,
+      "w": "Long, bendy road; the boat is calm",
+      "e": "Fly in from Queenstown"
+    },
+    "san-pedro-belize-spb-bluehole": {
+      "k": "sea",
+      "r": 3,
+      "m": 120,
+      "s": 1,
+      "e": "The scenic flight"
+    },
+    "sydney-manly-ferry": {
+      "k": "sea",
+      "r": 2,
+      "m": 30,
+      "w": "Rolls at the Heads in a swell"
+    },
+    "tenerife-tfe-gigantes": {
+      "k": "sea",
+      "r": 2,
+      "m": 90
+    },
+    "tofino-tof-whales": {
+      "k": "sea",
+      "r": 3,
+      "m": 150
+    },
+    "tofino-tof-hotsprings": {
+      "k": "sea",
+      "r": 3,
+      "m": 90,
+      "s": 1,
+      "e": "The floatplane"
+    },
+    "ushuaia-ush-beagle": {
+      "k": "sea",
+      "r": 2,
+      "m": 180
+    },
+    "victoria-vic-whales": {
+      "k": "sea",
+      "r": 2,
+      "m": 180,
+      "s": 1
+    },
+    "zanzibar-prison-island-excursion": {
+      "k": "sea",
+      "r": 1,
+      "m": 25
+    },
+    "guilin-guilin-liriver": {
+      "k": "sea",
+      "r": 1,
+      "m": 240
+    },
+    "killarney-kil-ring": {
+      "k": "road",
+      "r": 2,
+      "m": 300
+    },
+    "melbourne-melbourne-great-ocean-road": {
+      "k": "road",
+      "r": 2,
+      "m": 240
+    },
+    "hue-hue-haivan": {
+      "k": "road",
+      "r": 2,
+      "m": 60
+    },
+    "ouarzazate-oua-dades": {
+      "k": "road",
+      "r": 2,
+      "m": 90
+    },
+    "arequipa-colca": {
+      "k": "road",
+      "r": 3,
+      "m": 180,
+      "w": "Bends and a very high pass"
+    },
+    "cusco-rainbow-mountain-vinicunca": {
+      "k": "road",
+      "r": 2,
+      "m": 180,
+      "w": "Bumpy dirt road at the end"
+    },
+    "monterey-mon-bigsur": {
+      "k": "road",
+      "r": 2,
+      "m": 120
+    },
+    "sapa-sapa-oquyho": {
+      "k": "road",
+      "r": 3,
+      "m": 60
+    },
+    "nikko-nikko-chuzenji": {
+      "k": "road",
+      "r": 3,
+      "m": 30,
+      "w": "48 hairpins up from town"
+    },
+    "nikko-nikko-kegon": {
+      "k": "road",
+      "r": 3,
+      "m": 30,
+      "w": "48 hairpins up from town"
+    },
+    "glacier-gla-sunroad": {
+      "k": "road",
+      "r": 2,
+      "m": 60
+    },
+    "port-angeles-pa-hurricane": {
+      "k": "road",
+      "r": 2,
+      "m": 45
+    }
+  },
+  "towns": {
+    "pai": {
+      "k": "road",
+      "r": 3,
+      "m": 180,
+      "how": "Minibus from Chiang Mai",
+      "w": "762 bends",
+      "e": "A big bus or a car: steadier"
+    },
+    "amalfi": {
+      "k": "road",
+      "r": 2,
+      "m": 90,
+      "how": "The coast road bus",
+      "e": "The ferry, April to October"
+    },
+    "hakone": {
+      "k": "road",
+      "r": 2,
+      "m": 40,
+      "how": "Buses up to Lake Ashi",
+      "e": "Train, cable car and ropeway"
+    }
+  },
+  "sources": [
+    {
+      "title": "NHS: motion sickness",
+      "url": "https://www.nhs.uk/conditions/motion-sickness/"
+    },
+    {
+      "title": "medSask: travel sickness pills",
+      "url": "https://medsask.usask.ca/sites/medsask/files/2023-02/scopolamine-discontinued.pdf"
+    },
+    {
+      "title": "FAA: turbulence",
+      "url": "https://www.faa.gov/travelers/fly_safe/turbulence"
+    }
+  ]
+}

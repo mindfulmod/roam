@@ -222,7 +222,7 @@ function flSheet() {
   ]
     .map(([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`)
     .join('')}</ul></details>`;
-  return `<div class="fl-sheet"><h2>Airport, step by step</h2>${tabs}<p class="fl-calm">${icon('friends')}Everyone follows the same signs. Staff in vests help.</p>${body}${change}<p class="pk-foot">Usual times, airlines differ · ${external(FL_SRC, 'CATSA ↗')}</p></div>`;
+  return `<div class="fl-sheet"><h2>Airport, step by step</h2>${tabs}<p class="fl-calm">${icon('friends')}Everyone follows the same signs. Staff in vests help.</p>${out && typeof rsOpen === 'function' ? `<button type="button" class="inline-link rs-nervous" data-action="rs-open" data-tab="plane">${icon('plane')}Nervous about the flight?</button>` : ''}${body}${change}<p class="pk-foot">Usual times, airlines differ · ${external(FL_SRC, 'CATSA ↗')}</p></div>`;
 }
 
 function flOpen(side = 'out', cid = S.trip[0], from = '', date = S.startDate || '') {

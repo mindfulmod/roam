@@ -244,6 +244,9 @@ function pkList() {
   // The plug adapter, when a country on the trip needs one (src/connect.js).
   const adapter = cnPackRow();
   if (adapter) always.push(adapter);
+  // A boat that rocks or a bendy road on the trip (src/ride.js).
+  const ride = typeof rsPackRow === 'function' ? rsPackRow() : null;
+  if (ride) always.push(ride);
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   return {
