@@ -199,7 +199,7 @@ function wxLightStep(c, m) {
 // The emergency number that sends an ambulance.
 function wxAmbulance(c) {
   const t = c.countryGuide?.emergency || '',
-    part = t.split(/·|;/).find((x) => /ambulance/i.test(x)) || t;
+    part = t.split(/·|;/).find((x) => /ambulance|medical/i.test(x)) || t;
   return part.match(/\d{2,5}/)?.[0] || '';
 }
 
@@ -369,7 +369,7 @@ function wxSheet(stops, focus, fc) {
     .join('');
   const title = wxTitle(what),
     fcLine = fc
-      ? `<p class="wx-fcline">${icon(fc.kind === 'heat' ? 'thermo' : 'snow')}<span><b>${fc.t}°</b> ${esc(wxDayWord(fc.day))} in ${esc(fc.c.name)}<small>Usually ${fc.usual}°</small></span></p>`
+      ? `<p class="wx-fcline">${icon(fc.kind === 'heat' ? 'thermo' : 'snow')}<span><b>${wxDeg(fc.t)}</b> ${esc(wxDayWord(fc.day))} in ${esc(fc.c.name)}<small>${wxUsual(fc)}</small></span></p>`
       : '';
   return `<div class="wx-sheet"><h2>${title}</h2>${fcLine}${rows}${trip ? '' : wxKey(stops.map((s) => ({ c: s.c })))}${folds.join('') || `<p class="wx-calm">${icon('sun')}No heat, cold or storm season${trip ? ' on your dates' : ''}.</p>`}<p class="pk-foot">${fc ? `Forecast by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CC BY 4.0) · ` : ''}Usual seasons, not a forecast · ${external('https://en.wikivoyage.org/wiki/Tropical_cyclones', 'Wikivoyage ↗')}</p></div>`;
 }
@@ -494,8 +494,9 @@ function wxDayWord(day) {
   if (n === 1) return 'tomorrow';
   return d.toLocaleDateString('en', { weekday: 'long' });
 }
-// The first of the next three days that runs far past the usual: heat at 35° or 6° over a warm
-// usual high; cold at -15°, a high of -10° or less, or a low 8° under a freezing usual.
+// The first of the next three days that runs far past the usual: heat at 31° and 6° over the
+// usual high, or 35° and 3° over; cold at a low of -5° and 8° under the usual low, -15° and 4°
+// under, or a high of -10° and 5° under the usual high.
 function wxFcAlert(c, from) {
   const f = wxFcAll()[c.id],
     w = c.climate;
@@ -504,19 +505,31 @@ function wxFcAlert(c, from) {
     if (day < from) continue;
     if (day > wxIso(new Date(new Date(`${from}T12:00:00`).getTime() + 2 * 864e5))) break;
     const m = Number(day.slice(5, 7)) - 1;
-    if (hi >= 35 || (hi >= 31 && hi >= w.hi[m] + 6))
-      return { kind: 'heat', c, t: Math.round(hi), day, usual: w.hi[m] };
-    if (lo <= -15 || hi <= -10 || (lo <= -5 && lo <= w.lo[m] - 8))
-      return { kind: 'cold', c, t: Math.round(lo), day, usual: w.lo[m] };
+    // Always past the usual too, so a normal 43° May in Agra or -17° January night in
+    // Montreal stays quiet: the usual-season chip already covers those.
+    const uh = w.hi[m],
+      ul = w.lo[m];
+    if ((hi >= 31 && hi >= uh + 6) || (hi >= 35 && hi >= uh + 3))
+      return { kind: 'heat', c, t: Math.round(hi), day, usual: uh };
+    if ((lo <= -5 && lo <= ul - 8) || (lo <= -15 && lo <= ul - 4))
+      return { kind: 'cold', c, t: Math.round(lo), day, usual: ul };
+    if (hi <= -10 && hi <= uh - 5)
+      return { kind: 'cold', c, t: Math.round(hi), day, usual: uh, high: true };
   }
   return null;
 }
+// −13° with a true minus (a hyphen reads as a dash at a glance), and what it is measured against.
+const wxDeg = (n) => `${n < 0 ? '−' : ''}${Math.abs(n)}°`;
+const wxUsual = (a) =>
+  a.kind === 'heat'
+    ? `Usually ${wxDeg(a.usual)}`
+    : `Usual ${a.high ? 'high' : 'low'} ${wxDeg(a.usual)}`;
 function wxFcChip(c, date) {
   const a = wxFcAlert(c, date);
   if (!a) return `<span class="wx-fc" data-city="${c.id}" data-date="${date}" hidden></span>`;
   const heat = a.kind === 'heat',
     day = wxDayWord(a.day);
-  return `<button type="button" class="wx-today wx-fc on ${a.kind}" data-action="wx-open" data-id="trip" data-fc="${c.id}" data-city="${c.id}" data-date="${date}">${icon(heat ? 'thermo' : 'snow')}<span>${heat ? 'Heatwave' : 'Cold snap'} ${esc(day)} · ${a.t}°<small>Usually ${a.usual}°</small></span>${icon('arrow')}</button>`;
+  return `<button type="button" class="wx-today wx-fc on ${a.kind}" data-action="wx-open" data-id="trip" data-fc="${c.id}" data-city="${c.id}" data-date="${date}">${icon(heat ? 'thermo' : 'snow')}<span>${heat ? 'Heatwave' : 'Cold snap'} ${esc(day)}<small><b class="wx-t">${wxDeg(a.t)}</b> · ${wxUsual(a).toLowerCase()}</small></span>${icon('arrow')}</button>`;
 }
 // Today's line: the chip from what is kept, and a fresh look once a day when online.
 function wxFcHtml(c, date) {

@@ -386,3 +386,9 @@
   height: 22px;
   color: var(--teal);
 }
+
+/* The forecast number leads the second line: "−13° · usual low 1°". */
+.wx-fc .wx-t {
+  font-weight: 700;
+  color: var(--ink);
+}
