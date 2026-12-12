@@ -1431,6 +1431,38 @@ for (const id of meta.cityOrder) {
   for (const s of md.sources || [])
     if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('meds sources: {title, https url}');
 }
+// Sleep well (data/sleep.json, src/sleep.js): countries are guide countries, cities are ours, dawn
+// angles are real Fajr angles, a city's sounds say what helps, sources are links.
+{
+  const sl = await readJson('data/sleep.json'),
+    gc = await readJson('data/guide.json'),
+    ICONS = (await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8'))
+      .match(/^  [a-z]+(?=: )/gm)
+      .map((x) => x.trim());
+  if (!/^\d{4}-\d\d-\d\d$/.test(sl.checked || '')) err('sleep: checked date');
+  const country = (w, n) => !gc.countries[n] && err(`sleep ${w} ${n}: not a guide country`),
+    city = (w, id) => !meta.cityOrder.includes(id) && err(`sleep ${w} ${id}: no city of ours`),
+    angle = (w, a) => !(a >= 12 && a <= 20) && err(`sleep ${w}: a Fajr angle is 12-20°`);
+  for (const n of [...(sl.noAir || []), ...(sl.late || [])]) country('list', n);
+  for (const [n, a] of Object.entries(sl.call?.countries || {})) (country('call', n), angle(n, a));
+  for (const [id, a] of Object.entries(sl.call?.cities || {})) (city('call', id), angle(id, a));
+  for (const id of sl.call?.not || []) city('call not', id);
+  for (const [id, rows] of Object.entries(sl.cities || {})) {
+    city('cities', id);
+    for (const r of rows)
+      if (
+        !Array.isArray(r) ||
+        !ICONS.includes(r[0]) ||
+        !r[1] ||
+        r[1].length > 40 ||
+        !r[2] ||
+        r[2].length > 60
+      )
+        err(`sleep ${id}: [icon, title up to 40, what helps up to 60]`);
+  }
+  for (const s of sl.sources || [])
+    if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('sleep sources: {title, https url}');
+}
 // Up high (data/height.json, src/high.js): every city has a height (a new city needs the
 // "Fetch city heights" workflow, or a hand fix), heights make sense, lower hints and fixes name
 // our own cities and places.

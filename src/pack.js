@@ -266,6 +266,9 @@ function pkList() {
   // A doctor's note and prescription copies, when a medicine needs them there (src/meds.js).
   const meds = typeof mdPackRow === 'function' ? mdPackRow() : null;
   if (meds) always.push(meds);
+  // Earplugs and an eye mask, for early light or loud nights on the trip (src/sleep.js).
+  const sleep = typeof slPackRow === 'function' ? slPackRow() : null;
+  if (sleep) always.push(sleep);
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   return {

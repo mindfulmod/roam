@@ -1,0 +1,74 @@
+{
+  "about": "Sleep well (src/sleep.js). Sunrise, sunset and the dawn call to prayer are worked out from each city's place and time zone; nights from data/climate.json. noAir: countries where many hotels have no air con. call: where the dawn call to prayer is heard across town, with the twilight angle the local authority uses for Fajr (countries, extra cities, cities left out). late: countries whose streets stay lively past midnight. cities: a city's own night sounds [icon, title, what helps].",
+  "checked": "2026-12-12",
+  "noAir": [
+    "Austria",
+    "Belgium",
+    "Czechia",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Netherlands",
+    "Norway",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom"
+  ],
+  "call": {
+    "countries": {
+      "Egypt": 19.5,
+      "Indonesia": 20,
+      "Iran": 17.7,
+      "Iraq": 16,
+      "Jordan": 18,
+      "Malaysia": 20,
+      "Morocco": 19,
+      "Oman": 18,
+      "Qatar": 18,
+      "Saudi Arabia": 18.5,
+      "Senegal": 19.5,
+      "Tunisia": 18,
+      "Türkiye": 18,
+      "United Arab Emirates": 18.2
+    },
+    "cities": {
+      "dar-es-salaam": 18,
+      "jerusalem": 18,
+      "mostar": 18,
+      "sarajevo": 18,
+      "zanzibar": 18
+    },
+    "not": ["bali", "ubud"]
+  },
+  "late": ["Argentina", "Greece", "Spain"],
+  "cities": {
+    "hanoi": [["scooter", "Scooters and horns from early", "A high room at the back"]],
+    "ho-chi-minh-city": [["scooter", "Scooters and horns from early", "A high room at the back"]],
+    "ubud": [["hen", "Roosters crow at dawn", "Earplugs, and a room away from the lane"]]
+  },
+  "sources": [
+    {
+      "title": "Brown University: the first-night effect",
+      "url": "https://www.brown.edu/news/2016-04-21/sleep"
+    },
+    {
+      "title": "Sleep Foundation: best temperature for sleep",
+      "url": "https://www.sleepfoundation.org/bedroom-environment/best-temperature-for-sleep"
+    },
+    {
+      "title": "Wego: air con in Europe",
+      "url": "https://blog.wego.com/air-conditioning-in-europe/"
+    },
+    {
+      "title": "PrayTimes: how prayer times are worked out",
+      "url": "https://praytimes.org/docs/methods"
+    },
+    {
+      "title": "Lonely Planet: Spain's late nights",
+      "url": "https://www.lonelyplanet.com/articles/late-night-dining-spanish-culture"
+    }
+  ]
+}

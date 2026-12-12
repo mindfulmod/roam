@@ -105,6 +105,7 @@ const PR_ORDER = [
   'oldin',
   'stay',
   'oldbase',
+  'sleep',
   'high',
   'around',
   'oldaround',
@@ -234,6 +235,8 @@ function prTiles(c) {
       : '',
     area ? visualTag(area.photo, '', true, true) : icon('pin'),
   );
+  // Sleep well (src/sleep.js): light, warm nights, sounds, quieter areas, what to ask.
+  add('sleep', 'arrive', 'Sleeping well', sleepHtml(c), slFact(c), icon('moon'));
   // Day to day
   add(
     'around',
