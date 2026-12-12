@@ -234,6 +234,9 @@ test('a slow phone: the first fetch of shared trips waits for the code that read
     await r.continue();
   });
   const fetched = () => fake.calls.some((c) => c.path.includes('my_trips'));
+  // Let the first load's own fetch (600 ms in) land before counting: on a slow runner it could
+  // still be on its way after the count was cleared and look like the reloaded page's (#368 CI).
+  await until(fetched, 'the first load never fetched its trips');
   fake.calls.length = 0;
   // The page's load event waits for the held file, so only wait for the new page to start.
   await page.reload({ waitUntil: 'commit' });
