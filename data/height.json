@@ -1,11 +1,55 @@
 {
   "source": "Wikidata elevation (P2044); else Open-Meteo elevation API (Copernicus DEM GLO-90)",
   "url": "https://open-meteo.com/en/docs/elevation-api",
-  "sources": [],
-  "lower": {},
+  "sources": [
+    {
+      "title": "NHS: altitude sickness",
+      "url": "https://www.nhs.uk/conditions/altitude-sickness/"
+    },
+    {
+      "title": "CDC Yellow Book: high-altitude travel",
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+    }
+  ],
+  "fixNote": "Hand heights win over the lookup: islands and regions where Wikidata gives the highest peak, and sights where visitors stop below the summit (top stations, lookouts).",
   "fix": {
-    "cities": {},
-    "places": {}
+    "cities": {
+      "dolomites": 1224,
+      "goa": 10,
+      "hakone": 400,
+      "hobart": 14,
+      "isle-of-skye": 19,
+      "jeju": 63,
+      "lake-district": 56,
+      "naxos": 7,
+      "paros": 4,
+      "zakynthos": 7,
+      "tahiti": 2,
+      "sequoia": 1900
+    },
+    "places": {
+      "hallstatt-hallstatt-five-fingers": 2108,
+      "catania-cat-etna": 2900,
+      "taormina-tao-etna": 2900,
+      "denver-den-rmnp": 3713,
+      "seattle-seattle-mount-rainier": 1646,
+      "moshi-mos-kili": 5895,
+      "lijiang-lij-yulong": 4680,
+      "leh-leh-nubra": 3100,
+      "yogyakarta-yog-merapi": 1300,
+      "kigali-kgl-gorillas": 2800,
+      "wanaka-wan-robroy": 1100,
+      "innsbruck-innsbruck-nordkette": 2256,
+      "lucerne-luz-titlis": 3020,
+      "interlaken-int-jungfraujoch": 3454,
+      "chamonix-cha-lacblanc": 2352,
+      "chamonix-cha-skyway": 3466
+    }
+  },
+  "lower": {
+    "cusco": "the Sacred Valley (about 2,900 m), an hour away",
+    "puno": "Arequipa (2,300 m) on the way up",
+    "uyuni": "Sucre (2,800 m) for a few days"
   },
   "cities": {
     "abu-dhabi": 14,

@@ -1299,6 +1299,31 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Up high (data/height.json, src/high.js): every city has a height (a new city needs the
+// "Fetch city heights" workflow, or a hand fix), heights make sense, lower hints and fixes name
+// our own cities and places.
+{
+  const h = await readJson('data/height.json'),
+    placeIds = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) placeIds.add(p.id);
+  const ok = (m) => Number.isFinite(m) && m >= 0 && m < 9000;
+  for (const id of meta.cityOrder)
+    if (!ok(h.fix?.cities?.[id] ?? h.cities[id]))
+      err(`height ${id}: no height (push seeds/heights/request.json or add a fix)`);
+  for (const [k, list] of [
+    ['cities', new Set(meta.cityOrder)],
+    ['places', placeIds],
+  ])
+    for (const [id, m] of [...Object.entries(h[k]), ...Object.entries(h.fix?.[k] || {})]) {
+      if (!list.has(id)) err(`height ${id}: no ${k === 'cities' ? 'city' : 'place'} of ours`);
+      if (!ok(m)) err(`height ${id}: metres 0-9000`);
+    }
+  for (const [id, w] of Object.entries(h.lower || {}))
+    if (!meta.cityOrder.includes(id) || !w || w.length > 60) err(`height lower ${id}: short words`);
+  for (const s of h.sources || [])
+    if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('height sources: {title, https url}');
+}
 // Easy on the legs (data/legs.json, src/legs.js): known cities and places, scales, short words,
 // icons the app draws, https sources.
 {

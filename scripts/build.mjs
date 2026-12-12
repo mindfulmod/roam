@@ -38,6 +38,7 @@ const guide = await readJson('data/guide.json'),
   fair = await readJson('data/fair.json'),
   manners = await readJson('data/manners.json'),
   legs = await readJson('data/legs.json'),
+  height = await readJson('data/height.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -173,6 +174,16 @@ for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = 
 // How much climbing a sight takes, and the easier way (data/legs.json, src/legs.js).
 for (const c of cities)
   for (const it of c.items) if (legs.places[it.id]) it.legs = legs.places[it.id];
+// How high a city and its high sights are (data/height.json, src/high.js): a hand fix wins over
+// the terrain lookup. Kept in the main data, since Ready to go draws the whole trip by height.
+for (const c of cities) {
+  const m = height.fix?.cities?.[c.id] ?? height.cities[c.id];
+  if (Number.isFinite(m)) c.height = m;
+  for (const it of c.items) {
+    const h = height.fix?.places?.[it.id] ?? height.places[it.id];
+    if (Number.isFinite(h)) it.height = h;
+  }
+}
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -568,6 +579,7 @@ const CSS_FILES = [
   ['src/fair.css', true],
   ['src/manners.css', true],
   ['src/legs.css', true],
+  ['src/high.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
   ['src/kids.css', true],
@@ -641,6 +653,9 @@ const js = [
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
+  // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
+  `const HEIGHT_LOWER = ${JSON.stringify(height.lower || {})};`,
+  `const HEIGHT_SRC = ${JSON.stringify(height.sources || [])};`,
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),

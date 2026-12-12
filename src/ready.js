@@ -17,6 +17,7 @@ const RD_DUE = {
   permit: 60,
   stays: 45,
   health: 42,
+  high: 42,
   book: 30,
   seats: 30,
   insurance: 21,
@@ -137,6 +138,9 @@ function rdItems() {
       '6 weeks before',
       clinic.map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.health)}</p>`).join(''),
     );
+  // Sleeping high or a sight up high: the trip by height, an easy first day (src/high.js).
+  const high = hiReadyRow();
+  if (high) rows.push(high);
   const meds = [...k].flatMap(([n, g]) =>
     (g.rules || [])
       .filter((r) => /medicin|prescription|pseudoephedrine|codeine/i.test(r))
@@ -382,6 +386,8 @@ function rdMoment(here, d, i, date, arriving) {
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
+    // The first two days in a high city, and a high sight today (src/high.js).
+    put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
   }
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));

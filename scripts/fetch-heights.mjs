@@ -47,7 +47,6 @@ async function elevations(points) {
   return out.map((m) => Math.max(0, Math.round(m)));
 }
 
-
 const WD = 'https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=';
 const FOOT = 'http://www.wikidata.org/entity/Q3710';
 // Wikidata elevations in metres, by Q id.
@@ -68,7 +67,8 @@ async function wikidata(ids) {
 }
 const hav = (a, b) => {
   const r = Math.PI / 180,
-    x = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
+    x =
+      Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
       Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(x));
 };
@@ -116,14 +116,20 @@ const out = {
   source: 'Wikidata elevation (P2044); else Open-Meteo elevation API (Copernicus DEM GLO-90)',
   url: 'https://open-meteo.com/en/docs/elevation-api',
   sources: old.sources || [],
-  lower: old.lower || {},
+  fixNote: old.fixNote,
   fix: old.fix || { cities: {}, places: {} },
+  lower: old.lower || {},
   cities: cityM,
-  places: Object.fromEntries(Object.entries(placeM).filter(([, m]) => m >= PLACE_MIN).sort()),
+  places: Object.fromEntries(
+    Object.entries(placeM)
+      .filter(([, m]) => m >= PLACE_MIN)
+      .sort(),
+  ),
 };
 await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
 console.log(
   `${Object.keys(cityM).length} of ${cities.length} cities, ${Object.keys(out.places).length} places at ${PLACE_MIN} m or more`,
 );
-for (const [id, m] of Object.entries(cityM).filter(([, m]) => m >= 1500)) console.log(`  ${id} ${m}`);
+for (const [id, m] of Object.entries(cityM).filter(([, m]) => m >= 1500))
+  console.log(`  ${id} ${m}`);
 for (const [id, m] of Object.entries(out.places)) console.log(`  place ${id} ${m}`);

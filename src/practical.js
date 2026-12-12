@@ -105,6 +105,7 @@ const PR_ORDER = [
   'oldin',
   'stay',
   'oldbase',
+  'high',
   'around',
   'oldaround',
   'loo',
@@ -281,6 +282,8 @@ function prTiles(c) {
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
+  // Up high (src/high.js): a city at 1,500 m or more, or one with sights high above it.
+  add('high', 'arrive', 'Up high', highHtml(c), hiFact(c), icon('peak'));
   add(
     'safe',
     'days',
