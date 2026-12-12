@@ -17,7 +17,7 @@ const OUT = path.join(root, 'data/height.json');
 const PLACE_MIN = 2000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function getJson(url, tries = 5) {
+async function getJson(url, tries = 6) {
   for (let i = 1; ; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -26,7 +26,7 @@ async function getJson(url, tries = 5) {
     } catch (e) {
       if (i >= tries) throw e;
     }
-    await sleep(4000 * i);
+    await sleep(30000 * i);
   }
 }
 async function elevations(points) {
@@ -38,7 +38,8 @@ async function elevations(points) {
       `https://api.open-meteo.com/v1/elevation?latitude=${q('lat')}&longitude=${q('lon')}`,
     );
     out.push(...j.elevation);
-    await sleep(700);
+    // Open-Meteo counts each point as a call (600 a minute): one batch every 12 s.
+    await sleep(12000);
   }
   return out.map((m) => Math.max(0, Math.round(m)));
 }
