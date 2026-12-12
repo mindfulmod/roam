@@ -2154,6 +2154,9 @@ test('A place with no photo, or whose photo fails to load, shows a drawing, neve
 test('lazy photos tell browsers without sizes="auto" their measured width', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   await page.waitForSelector('#app img.photo[loading="lazy"]');
+  // Commons photos stay loading (not refused at once): a refused photo turns into a drawing,
+  // which raced the two frames below and left no img to measure.
+  await page.route(/upload\.wikimedia\.org/, () => {});
   // Place tiles pick a fixed size (see the end), so two Commons photos are drawn into a box here
   // and read once the next frame's layout has run the watcher (the cloud blocks Commons, and a
   // failed photo turns into a drawing).
