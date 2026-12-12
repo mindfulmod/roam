@@ -593,16 +593,23 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button><button class="inline-link" data-action="import">${icon('upload')} Open a backup file</button></div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details>${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div></div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')} Open a backup file</button>${footer()}</div>`;
     return;
   }
   // The plan of a trip with friends has their plan beside it: ideas, polls, bookings and more.
   if (tripTab === 'together' && !plTabOn()) tripTab = 'plan';
+  // A trip with friends is for all of them: count everyone travelling (only ever upward, so a
+  // bigger number set by hand stays).
+  const group = plTabOn() ? plGroupSize() : 0;
+  if (group > S.people) {
+    S.people = group;
+    persist();
+  }
   const cost = tripCost(),
     days = totalDays() + transferDays(),
     when = trip.starts ? tpRange(trip.starts, trip.ends) : 'Your trip';
   $('#app').innerHTML =
-    `<div class="wrap trippage">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est)}</b></button></section><div class="citytabs triptabs" role="tablist">${[
+    `<div class="wrap trippage">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover">${photoTag(S.trip[0], '', false)}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 ? '<small class="tc-each">each</small>' : ''}</button></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
       ...(plTabOn() ? [['together', 'Together']] : []),
       ['cost', 'Cost'],
@@ -707,7 +714,7 @@ function chooseCityList(q) {
   if (!trip.length)
     return citiesByVisits()
       .filter(hit)
-      .map((c) => row(c, `${c.country} · ${c.days} suggested days`))
+      .map((c) => row(c, `${c.country} · ${c.days} days`))
       .join('');
   const near = (c) => {
     let best = null;
