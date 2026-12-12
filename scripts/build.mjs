@@ -41,6 +41,7 @@ const guide = await readJson('data/guide.json'),
   height = await readJson('data/height.json'),
   ride = await readJson('data/ride.json'),
   meds = await readJson('data/meds.json'),
+  sleep = await readJson('data/sleep.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
@@ -598,6 +599,7 @@ const CSS_FILES = [
   ['src/high.css', true],
   ['src/ride.css', true],
   ['src/meds.css', true],
+  ['src/sleep.css', true],
   ['src/traps.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
@@ -679,6 +681,8 @@ const js = [
   `const RIDE_SRC = ${JSON.stringify(ride.sources || [])};`,
   // Medicines across borders (src/meds.js): each level per kind, the strict countries, sources.
   `const MEDS = ${JSON.stringify(meds)};`,
+  // Sleep well (src/sleep.js): air con, the dawn call, late streets, city sounds, sources.
+  `const SLEEP = ${JSON.stringify({ ...sleep, about: undefined })};`,
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),

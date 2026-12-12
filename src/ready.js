@@ -23,6 +23,7 @@ const RD_DUE = {
   seats: 30,
   insurance: 21,
   medicine: 14,
+  sleep: 7,
   cash: 7,
   plug: 7,
   data: 7,
@@ -147,6 +148,9 @@ function rdItems() {
   if (ride) rows.push(ride);
   // Medicines: what this trip's countries say about the ones you bring (src/meds.js).
   rows.push(mdReadyRow());
+  // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
+  const sleep = slReadyRow();
+  if (sleep) rows.push(sleep);
   const cashy = [...k].filter(([, g]) => (g.pay?.[0] || 1) >= 2),
     money = [...new Set(S.trip.map((id) => C[id].currency).filter(Boolean))];
   add(
@@ -400,6 +404,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(false, 'drop', 'Toilets', looTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
+  // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
+  put(h >= 19, 'moon', 'Tonight', slTodayHtml(here, d, i, date));
   return { now: now.join(''), more };
 }
 

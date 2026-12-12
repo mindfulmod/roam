@@ -1,0 +1,114 @@
+/* Sleep well (src/sleep.js): the Practical tile, the sheet, Ready to go and Today lines. Reuses the
+   plain icon list of Going home (.lv-list) and the chips of the Airport sheet (.dl-chips). */
+.sleepcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.sleepcard .mv-sub {
+  margin-top: 14px;
+}
+.sleepcard .fd-actions {
+  margin-top: 14px;
+}
+/* A night that needs a little help: a soft orange wash behind its row, no alarm. */
+.sl-rows {
+  gap: 6px;
+}
+.sl-rows li {
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+.sl-rows li.sl-keen {
+  background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
+}
+.sl-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sl-areas .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.sl-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sl-ask li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+.sl-ask .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.sl-ask b {
+  font-weight: 600;
+}
+/* The sheet: one fold a city, the count of nights that need help on its bar. */
+.sl-city summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sl-city summary > b {
+  flex: 1;
+}
+.sl-n {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--teal-fill) 16%, transparent);
+  color: var(--ink);
+}
+.sl-city .sl-rows {
+  margin: 8px 0;
+}
+.sl-ready {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.sl-rc {
+  display: grid;
+}
+.sl-rc small {
+  color: var(--muted);
+  font-size: 14px;
+}
+/* Today: the same one-line row as a rough ride. */
+button.sl-today {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sl-today > span {
+  display: grid;
+}
+.sl-today small {
+  color: var(--muted);
+  font-size: 13px;
+}
