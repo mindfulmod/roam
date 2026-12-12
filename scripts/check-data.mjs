@@ -695,6 +695,7 @@ for (const id of meta.cityOrder) {
       'village',
       'marae',
     ],
+    wears = ['cover', 'long', 'scarf', 'shoes', 'socks', 'coins', 'towel'],
     icons = new Set(
       (await readFile(path.join(root, 'src/app/00-icons.js'), 'utf8'))
         .match(/^  [a-z]+(?=:)/gm)
@@ -719,7 +720,12 @@ for (const id of meta.cityOrder) {
   for (const [k, v] of Object.entries(mn.countries)) {
     if (!gc.countries[k]) err(`manners: ${k} is no guide country`);
     for (const x of Object.keys(v))
-      if (!['do', 'dont', 'at', 'sources'].includes(x)) err(`manners ${k}: unknown key ${x}`);
+      if (!['do', 'dont', 'at', 'wear', 'sources'].includes(x))
+        err(`manners ${k}: unknown key ${x}`);
+    for (const [kind, xs] of Object.entries(v.wear || {})) {
+      if (!kinds.includes(kind)) err(`manners ${k}: wear for no kind ${kind}`);
+      for (const w of xs) if (!wears.includes(w)) err(`manners ${k}: no wear ${w}`);
+    }
     tiles(`manners ${k}`, v, true);
     for (const [kind, steps] of Object.entries(v.at || {})) {
       if (!kinds.includes(kind)) err(`manners ${k}: no fold kind ${kind}`);
@@ -736,6 +742,25 @@ for (const id of meta.cityOrder) {
     for (const x of Object.keys(v))
       if (!['do', 'dont'].includes(x)) err(`manners ${id}: unknown key ${x}`);
     tiles(`manners ${id}`, v, false);
+  }
+  // One sight's own lines (dress, shoes, photo rules), each checked against a source or a sign.
+  const places = new Set();
+  for (const f of await readdir(path.join(root, 'data/cities')))
+    for (const it of (await readJson(path.join('data/cities', f))).items) places.add(it.id);
+  for (const [id, v] of Object.entries(mn.places || {})) {
+    const w = `manners place ${id}`;
+    if (!places.has(id)) err(`${w}: no such place`);
+    for (const x of Object.keys(v))
+      if (!['w', 'k', 'wear', 'src'].includes(x)) err(`${w}: unknown key ${x}`);
+    if (v.k && v.k !== 'none' && !kinds.includes(v.k)) err(`${w}: no fold kind ${v.k}`);
+    for (const x of v.wear || []) if (!wears.includes(x)) err(`${w}: no wear ${x}`);
+    if (v.src && !/^https:\/\//.test(v.src)) err(`${w}: source`);
+    if (!Array.isArray(v.w) || v.w.length < 1 || v.w.length > 3) err(`${w}: 1 to 3 lines`);
+    for (const [ico, title, tell] of v.w || []) {
+      if (!icons.has(ico)) err(`${w}: no icon ${ico}`);
+      if (!title || title.length > 32) err(`${w}: "${title}", 32 letters at most`);
+      if (!tell || tell.length > 56) err(`${w}: "${title}" tell, 56 letters at most`);
+    }
   }
 }
 // Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
