@@ -76,7 +76,8 @@ function mdApplyBy(days) {
 }
 const mdApplyLine = (r) => {
   const a = r.c.apply;
-  if (!a || r.lvl < 3) return '';
+  // CBD and cold pills can't be fixed with a paper here: no permit link under them.
+  if (!a || r.lvl < 3 || r.kind === 'cbd' || r.kind === 'cold') return '';
   const by = mdApplyBy(a.days);
   return `<small class="md-apply">${icon('calendar')}<span>${by ? `Apply by ${esc(bwFmt(by))}` : `Apply ${a.days}+ days ahead`}${a.url ? ` · ${external(a.url, `${esc(a.name)} ↗`)}` : ` · ${esc(a.name)}`}</span></small>`;
 };
@@ -149,6 +150,22 @@ function mdTimesHtml() {
   return `<details class="lv-fold md-fold" data-keep="md-times"${t ? ' open' : ''}><summary>${icon('clock')}Pill times there${icon('down')}</summary><label class="md-time-in">${icon('pill')}<span>My time at home</span><input type="time" id="md-pill" value="${esc(t)}"></label>${rows}<p class="md-swap">${icon('chat')}<span>Some need care when the clock moves (the pill, insulin): ask your pharmacist how to shift</span></p></details>`;
 }
 
+// A strict rule that still has a way in with a permit (Japan: Vyvanse yes, Adderall no).
+const mdLineFor = (r) => (r.lvl === 4 && r.c.apply && !['cbd', 'cold'].includes(r.kind) ? r : null);
+
+// Countries where a pick needs a paper or more: the embassy has the last word.
+function mdStrictFor(picked, countries) {
+  return countries.filter((n) =>
+    picked.some((k) => MEDS.countries[n]?.[k] && mdRule(n, k).lvl >= 2),
+  );
+}
+function mdEmbassy(picked, countries) {
+  const strict = mdStrictFor(picked, countries);
+  return strict.length
+    ? `<p class="md-swap md-embassy">${icon('passport')}<span>${esc(rdJoin(strict))}: confirm with ${strict.length > 1 ? 'each' : 'the'} embassy before you fly</span></p>`
+    : '';
+}
+
 function mdSheet() {
   const picked = mdPicked(),
     countries = mdCountries();
@@ -158,7 +175,7 @@ function mdSheet() {
   ).join('')}</div>`;
   const order = MD_KINDS.map((x) => x[0]).filter((k) => picked.includes(k));
   const results = order.length
-    ? `<h3 class="dl-h">${icon('passport')}${countries.length ? 'On this trip' : 'Anywhere'}</h3><ul class="md-kinds">${order.map((k) => mdKindHtml(k, countries)).join('')}</ul>`
+    ? `<h3 class="dl-h">${icon('passport')}${countries.length ? 'On this trip' : 'Anywhere'}</h3><ul class="md-kinds">${order.map((k) => mdKindHtml(k, countries)).join('')}</ul>${mdEmbassy(order, countries)}`
     : '';
   const home = typeof enHome === 'function' ? enHome() : 'Canada';
   const carry = mdList(
@@ -179,7 +196,7 @@ function mdSheet() {
       ]),
     ).values(),
   ].map((s) => external(s.url, esc(s.title) + ' ↗'));
-  return `<div class="fl-sheet md-sheet"><h2>Medicines</h2><p class="fl-calm">${icon('friends')}Most medicines travel fine. A few need a paper first.</p><h3 class="dl-h">${icon('pill')}What do you bring?</h3>${tiles}<p class="md-fine">Kept on this phone only.</p>${results}<h3 class="dl-h">${icon('bag')}Pack them like this</h3>${carry}${mdTimesHtml()}<p class="pk-foot">${[`Rules change: check before you go · checked ${MEDS.checked}. Not medical advice`, ...srcs].join(' · ')}</p></div>`;
+  return `<div class="fl-sheet md-sheet"><h2>Medicines</h2><p class="fl-calm">${icon('friends')}Most medicines travel fine. A few need a paper first.</p><h3 class="dl-h">${icon('pill')}What do you bring?</h3>${tiles}<p class="md-fine">Kept on this phone only.</p>${results}<h3 class="dl-h">${icon('bag')}Pack them like this</h3>${carry}${mdTimesHtml()}<p class="pk-foot">${[`Rules change: check before you go · checked ${esc(dateGB(new Date(MEDS.checked + 'T12:00:00Z'), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}. Not medical advice`, ...srcs].join(' · ')}</p></div>`;
 }
 
 function mdOpen() {
@@ -229,12 +246,24 @@ function mdReadyRow() {
       more: `<p class="mv-tip">${icon('info')}<span>${strict.length ? 'Some ADHD, pain, sleep or cold pills need a paper first there' : 'Labelled box, prescription copy, doctor’s note'}</span></p>${btn}`,
     };
   }
+  // The longest permit any pick needs on this trip (CBD and cold pills have none).
+  const permitDays = Math.max(
+    0,
+    ...picked.flatMap((k) =>
+      countries.map((n) => {
+        const r = mdRule(n, k);
+        return mdLineFor(r) || (r.lvl === 3 && r.c.apply) ? r.c.apply?.days || 0 : 0;
+      }),
+    ),
+  );
   const w = mdWorst(picked, countries),
     kindName = mdKind(w.kind)[2],
     by = w.lvl >= 3 && w.c.apply ? mdApplyBy(w.c.apply.days) : '';
   const short =
     w.lvl === 4
-      ? `${kindName}: leave home${w.country ? ` for ${w.country}` : ''}`
+      ? mdLineFor(w)
+        ? `${kindName}: some not allowed in ${w.country}`
+        : `${kindName}: leave home${w.country ? ` for ${w.country}` : ''}`
       : w.lvl === 3
         ? `Permit for ${w.country}${by ? ` by ${bwFmt(by)}` : ''}`
         : w.lvl === 2
@@ -250,8 +279,8 @@ function mdReadyRow() {
     title: 'Medicines',
     short,
     // A permit takes the office's days, plus time to get the doctor's papers.
-    due: w.lvl >= 3 && w.c.apply ? w.c.apply.days + 21 : undefined,
-    more: `<ul class="md-kinds mini">${lines}</ul>${btn}`,
+    due: permitDays ? permitDays + 21 : undefined,
+    more: `<ul class="md-kinds mini">${lines}</ul>${mdEmbassy(picked, countries)}${btn}`,
   };
 }
 
