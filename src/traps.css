@@ -85,12 +85,16 @@
 /* Today: a quiet line that opens the place. */
 button.rd-line.tp-today {
   width: 100%;
+  padding: 0;
   background: none;
   border: 0;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+.tp-today .icon {
+  flex: none;
 }
 .tp-today small {
   color: var(--muted);

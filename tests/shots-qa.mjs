@@ -222,6 +222,19 @@ const signed = (hash) => () => {
     session: { ...fake.sessionFor(alex), expires_at: LATER },
   };
 };
+const TPTRIP = {
+  trip: ['rome', 'paris'],
+  days: { rome: 3, paris: 3 },
+  startDate: '2027-05-03',
+  saved: [
+    'rome-colosseum-and-roman-forum',
+    'rome-trevi-fountain',
+    'rome-vatican-museums',
+    'rome-spanish-steps',
+    'paris-eiffel-tower',
+    'paris-louvre-museum',
+  ],
+};
 const PERU = { trip: ['lima', 'cusco'], days: { lima: 2, cusco: 4 }, startDate: '2027-07-10' };
 const scenes = {
   home: plain('#/'),
@@ -659,6 +672,22 @@ const scenes = {
     clock: '2027-01-20T09:00:00',
     run: "rsOpen('sea')",
   }),
+  // Tricks at the sight (src/traps.js): place sheet stamp, Book step real sites, Today, After dark.
+  tpplace: plain('#/city/rome', {
+    run: "openPlace('rome-colosseum-and-roman-forum')",
+  }),
+  tprule: plain('#/city/kyoto', { run: "openPlace('kyoto-gion')" }),
+  tplong: plain('#/city/marrakech', {
+    run: "openPlace('marrakech-jemaa-el-fnaa-evening-food')",
+  }),
+  tpbook: plain('#/trip', {
+    state: { ...TPTRIP, checklist: ['pl-days'] },
+    clock: '2027-03-01T10:00:00',
+    shot: '.ps-card',
+  }),
+  tptoday: plain('#/trip', { state: TPTRIP, clock: '2027-05-04T08:30:00', shot: '.rd-today' }),
+  tpdark: plain('#/city/rome?tab=arrival', { click: '#qg-safe' }),
+  tpdarkparis: plain('#/city/paris?tab=arrival', { click: '#qg-safe' }),
   hilapaz: plain('#/city/la-paz?tab=arrival&card=high', { shot: '#hi-card' }),
   himaui: plain('#/city/maui?tab=arrival&card=high', { shot: '#hi-card' }),
   hiplace: plain('#/city/interlaken?tab=arrival&card=high', { click: '#hi-card .ez-row' }),
