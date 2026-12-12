@@ -263,6 +263,9 @@ function pkList() {
   // A boat that rocks or a bendy road on the trip (src/ride.js).
   const ride = typeof rsPackRow === 'function' ? rsPackRow() : null;
   if (ride) always.push(ride);
+  // A doctor's note and prescription copies, when a medicine needs them there (src/meds.js).
+  const meds = typeof mdPackRow === 'function' ? mdPackRow() : null;
+  if (meds) always.push(meds);
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   return {

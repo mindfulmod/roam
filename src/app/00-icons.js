@@ -250,6 +250,15 @@ const ICONS = {
     a: 'M2.5 15.5c2.4 0 2.4-2.5 4.75-2.5S9.6 15.5 12 15.5s2.4-2.5 4.75-2.5 2.35 2.5 4.75 2.5',
   },
   // A road of bends, for winding drives (src/ride.js).
+  // Medicines (src/meds.js): a capsule split in two, and a pen-style syringe.
+  pill: {
+    d: 'M8.55 20.55a3.6 3.6 0 0 1-5.1-5.1l12-12a3.6 3.6 0 0 1 5.1 5.1Z',
+    a: 'M9.45 9.45l5.1 5.1',
+  },
+  needle: {
+    d: 'M14 5l5 5M16.5 7.5l-9 9-2.5.5.5-2.5 9-9M5.3 18.7 3.5 20.5',
+    a: 'M10.5 11.5l2 2',
+  },
   bend: {
     d: 'M6.5 20.5c0-3.4 11-2.6 11-6.3S6.5 11.6 6.5 7.9c0-2.4 3-3.4 5.5-4.4',
     a: 'M12 3.5h4.2M12 3.5l2.4 2.6',

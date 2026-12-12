@@ -1,0 +1,292 @@
+{
+  "checked": "2026-12-12",
+  "default": {
+    "rx": [1, "In its labelled box, with a copy of the prescription"],
+    "adhd": [2, "Labelled box, prescription and a doctor's note. Only what the trip needs"],
+    "pain": [2, "Labelled box, prescription and a doctor's note. Only what the trip needs"],
+    "sleep": [2, "Labelled box, prescription and a doctor's note. Only what the trip needs"],
+    "cold": [1, "Fine in its box"],
+    "needle": [2, "A doctor's note for the needles. Insulin stays in your hand bag"],
+    "cbd": [4, "Taking cannabis or CBD across Canada's border is illegal"]
+  },
+  "countries": {
+    "Japan": {
+      "rx": [1, "Up to a month is fine. More needs an import paper, online, before you go"],
+      "adhd": [
+        4,
+        "Adderall and other amphetamines: never allowed. Vyvanse: permit 14+ days ahead. Ritalin, Concerta: fine up to a month"
+      ],
+      "pain": [
+        3,
+        "Codeine, Tylenol 3, oxycodone, morphine: permit 14+ days ahead. Tramadol: fine up to a month"
+      ],
+      "sleep": [1, "Fine in usual amounts, up to about a month"],
+      "cold": [
+        4,
+        "Pseudoephedrine (Sudafed, many sinus pills) needs a permit. Leave it home; chemists there sell cold medicine"
+      ],
+      "needle": [1, "Pens and pre-filled syringes: fine up to a month"],
+      "cbd": [4, "Any trace of THC is illegal here too"],
+      "apply": {
+        "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+        "days": 14,
+        "name": "Japan's narcotics office"
+      },
+      "src": [
+        {
+          "title": "MHLW: medicines for personal use",
+          "url": "https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html"
+        },
+        {
+          "title": "Narcotics Control Department: application guide",
+          "url": "https://www.ncd.mhlw.go.jp/en/application2.html"
+        }
+      ]
+    },
+    "United Arab Emirates": {
+      "rx": [2, "Carry the prescription for what you bring"],
+      "adhd": [
+        3,
+        "Controlled here: get the free permit online from the Ministry of Health before you fly"
+      ],
+      "pain": [3, "Codeine, tramadol and other strong ones: free permit online before you fly"],
+      "sleep": [3, "Most sleeping and calming pills: free permit online before you fly"],
+      "cbd": [4, "Zero tolerance, even traces in your blood"],
+      "apply": {
+        "url": "https://mohap.gov.ae/en/w/issue-of-permit-to-import-medicines-for-personal-use",
+        "days": 14,
+        "name": "UAE Ministry of Health"
+      },
+      "src": [
+        {
+          "title": "UAE Embassy: bringing medication into the UAE",
+          "url": "https://www.uae-embassy.org/permitted-prescriptionsdrugs-while-entering-uae"
+        }
+      ]
+    },
+    "Singapore": {
+      "rx": [2, "Up to 3 months, with the prescription or a doctor's letter, in original packs"],
+      "adhd": [3, "Controlled: apply to HSA 2+ weeks before you land. Never more than 3 months"],
+      "pain": [3, "Controlled: apply to HSA 2+ weeks before you land. Never more than 3 months"],
+      "sleep": [3, "Controlled: apply to HSA 2+ weeks before you land. Never more than 3 months"],
+      "cbd": [4, "Cannabis products are banned. Customs can test you on arrival"],
+      "apply": {
+        "url": "https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/",
+        "days": 14,
+        "name": "Singapore's HSA"
+      },
+      "src": [
+        {
+          "title": "HSA: travelling with medicines to Singapore",
+          "url": "https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/"
+        }
+      ]
+    },
+    "South Korea": {
+      "rx": [2, "Up to 3 months or 6 bottles, with the prescription or pharmacy label"],
+      "adhd": [
+        3,
+        "Apply online to the MFDS before you fly. Amphetamines like Adderall may be refused: ask first"
+      ],
+      "pain": [3, "Codeine and other narcotics: apply online to the MFDS before you fly"],
+      "sleep": [3, "Calming and sleeping pills: apply online to the MFDS before you fly"],
+      "cbd": [4, "CBD oil counts as a narcotic here"],
+      "apply": {
+        "url": "https://www.mofa.go.kr/us-atlanta-en/brd/m_4842/view.do?seq=761460",
+        "days": 14,
+        "name": "Korea's MFDS"
+      },
+      "src": [
+        {
+          "title": "Korean consulate: bringing medicines into Korea",
+          "url": "https://www.mofa.go.kr/us-atlanta-en/brd/m_4842/view.do?seq=761460"
+        },
+        {
+          "title": "Denmark in Korea: prescription drugs",
+          "url": "https://um.dk/sydkorea/en/travel-and-residence/other-inquiries/bringing-prescription-drugs-into-the-republic-of-korea/"
+        }
+      ]
+    },
+    "Hong Kong SAR": {
+      "cbd": [4, "CBD is a dangerous drug here since February 2023. Jail is possible"],
+      "src": [
+        {
+          "title": "Hong Kong government: CBD is a dangerous drug",
+          "url": "https://www.info.gov.hk/gia/general/202302/08/P2023020800794.htm"
+        }
+      ]
+    },
+    "China": {
+      "rx": [1, "Reasonable amounts for yourself are fine"],
+      "adhd": [
+        2,
+        "A doctor's diagnosis paper and your passport; one prescription's worth. Declare at customs"
+      ],
+      "pain": [
+        2,
+        "A doctor's diagnosis paper and your passport; one prescription's worth. Declare at customs"
+      ],
+      "sleep": [2, "A doctor's diagnosis paper and your passport. Declare at customs"],
+      "src": [
+        {
+          "title": "Shanghai government: medicines for personal use",
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html"
+        }
+      ]
+    },
+    "Thailand": {
+      "rx": [2, "Up to 30 days, with the prescription"],
+      "adhd": [3, "Check the drug on the Thai FDA traveller site. Many need a permit online first"],
+      "pain": [3, "Check the drug on the Thai FDA traveller site. Many need a permit online first"],
+      "sleep": [
+        3,
+        "Check the drug on the Thai FDA traveller site. Many need a permit online first"
+      ],
+      "apply": {
+        "url": "https://permitfortraveler.fda.moph.go.th/",
+        "days": 14,
+        "name": "Thai FDA"
+      },
+      "src": [
+        {
+          "title": "Thai consulate: bringing medication into Thailand",
+          "url": "https://cgchicago.thaiembassy.org/en/page/bringing-medication-into-thailand"
+        }
+      ]
+    },
+    "Indonesia": {
+      "rx": [2, "A doctor's letter in English, original packs, no more than the trip"],
+      "adhd": [
+        3,
+        "Can count as narcotics here: declare, bring an English doctor's letter, ask the embassy first"
+      ],
+      "pain": [
+        3,
+        "Can count as narcotics here: declare, bring an English doctor's letter, ask the embassy first"
+      ],
+      "sleep": [
+        3,
+        "Can count as narcotics here: declare, bring an English doctor's letter, ask the embassy first"
+      ],
+      "src": [
+        {
+          "title": "CDC: travelling with restricted medicines",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/traveling-with-prohibited-or-restricted-medications.html"
+        }
+      ]
+    },
+    "Qatar": {
+      "rx": [2, "Carry the prescription for what you bring"],
+      "adhd": [
+        3,
+        "Controlled: apply online to the Ministry of Public Health 5+ working days before"
+      ],
+      "pain": [
+        3,
+        "Controlled: apply online to the Ministry of Public Health 5+ working days before"
+      ],
+      "sleep": [
+        3,
+        "Controlled: apply online to the Ministry of Public Health 5+ working days before"
+      ],
+      "cbd": [4, "Zero tolerance for drugs"],
+      "apply": {
+        "days": 7,
+        "name": "Qatar's Ministry of Public Health"
+      },
+      "src": [
+        {
+          "title": "Khaleej Times: Qatar's online permit for controlled medicines",
+          "url": "https://www.khaleejtimes.com/world/gulf/qatar-online-permit-travellers-controlled-medicines"
+        }
+      ]
+    },
+    "Saudi Arabia": {
+      "adhd": [3, "Get a clearance permit on the SFDA Controlled Drugs System before you fly"],
+      "pain": [3, "Get a clearance permit on the SFDA Controlled Drugs System before you fly"],
+      "sleep": [3, "Get a clearance permit on the SFDA Controlled Drugs System before you fly"],
+      "cbd": [4, "Drugs are illegal, with harsh penalties"],
+      "apply": {
+        "url": "https://cds.sfda.gov.sa/",
+        "days": 14,
+        "name": "Saudi SFDA"
+      },
+      "src": [
+        {
+          "title": "The Peninsula: Saudi permits for controlled drugs",
+          "url": "https://thepeninsulaqatar.com/article/16/08/2025/saudi-arabia-introduces-digital-process-for-travellers-carrying-controlled-drugs"
+        }
+      ]
+    },
+    "Egypt": {
+      "rx": [2, "Up to 3 months, in original packs"],
+      "adhd": [
+        4,
+        "Narcotic and calming medicines are taken at the border, even with a prescription"
+      ],
+      "pain": [
+        4,
+        "Narcotic and calming medicines are taken at the border, even with a prescription"
+      ],
+      "sleep": [
+        4,
+        "Narcotic and calming medicines are taken at the border, even with a prescription"
+      ],
+      "src": [
+        {
+          "title": "Government of Canada: Egypt travel advice",
+          "url": "https://travel.gc.ca/destinations/egypt"
+        }
+      ]
+    },
+    "Uzbekistan": {
+      "adhd": [
+        2,
+        "Declare at customs with the prescription and a doctor's letter: diagnosis, dose, how long"
+      ],
+      "pain": [
+        2,
+        "Declare at customs with the prescription and a doctor's letter: diagnosis, dose, how long"
+      ],
+      "sleep": [
+        2,
+        "Declare at customs with the prescription and a doctor's letter: diagnosis, dose, how long"
+      ],
+      "src": [
+        {
+          "title": "Government of Canada: Uzbekistan travel advice",
+          "url": "https://travel.gc.ca/destinations/uzbekistan"
+        }
+      ]
+    },
+    "United Kingdom": {
+      "adhd": [2, "A signed letter: your name, dates, each medicine and dose. Up to 3 months"],
+      "pain": [2, "A signed letter: your name, dates, each medicine and dose. Up to 3 months"],
+      "sleep": [2, "A signed letter: your name, dates, each medicine and dose. Up to 3 months"],
+      "src": [
+        {
+          "title": "GOV.UK: take medicine in or out of the UK",
+          "url": "https://www.gov.uk/take-medicine-in-or-out-uk"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "title": "Government of Canada: travelling with medication",
+      "url": "https://travel.gc.ca/travelling/health-safety/medication"
+    },
+    {
+      "title": "Health Canada: controlled medicines and the border",
+      "url": "https://www.canada.ca/en/health-canada/services/health-concerns/controlled-substances-precursor-chemicals/controlled-substances/compliance-monitoring/travelling-into-and-out-of-canada-with-prescription-medication-containing-controlled-substances.html"
+    },
+    {
+      "title": "Government of Canada: cannabis and the border",
+      "url": "https://www.canada.ca/en/services/health/campaigns/cannabis/border.html"
+    },
+    {
+      "title": "CDC: travelling with restricted medicines",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/traveling-with-prohibited-or-restricted-medications.html"
+    }
+  ]
+}

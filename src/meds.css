@@ -1,0 +1,290 @@
+/* Medicines across borders (src/meds.js). Picture tiles to pick what you bring, then a rubber
+   stamp per country (the passport-ticket look of the other trip cards): Fine is a soft fill,
+   Bring a note and Permit first are inked outlines, Leave home is the one full orange stamp. */
+.md-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin: 0 0 6px;
+}
+button.md-pick {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 64px;
+  padding: 10px 30px 10px 10px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.md-pick > .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.md-pick span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.md-pick b {
+  font-size: 15px;
+}
+.md-pick small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.md-tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+}
+.md-tick .icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+}
+button.md-pick[aria-pressed='true'] {
+  border-style: solid;
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal-fill) 9%, var(--card));
+}
+.md-pick[aria-pressed='true'] .md-tick {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.md-pick[aria-pressed='true'] .md-tick .icon {
+  opacity: 1;
+}
+.md-fine {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Each pick: its name, then one stamped line a country. */
+.md-kinds {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.md-kind {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.md-kind.md-l4 {
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+}
+.md-kind-h {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 8px;
+}
+.md-kind-h .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.md-kind-h span,
+.md-lines > li > span:not(.md-stamp) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.md-kind-h small,
+.md-lines small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.md-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.md-lines > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: start;
+}
+.md-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+.md-stamp .icon {
+  width: 14px;
+  height: 14px;
+}
+.md-stamp.md-l1 {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+}
+.md-stamp.md-l3 {
+  color: var(--teal);
+  border-style: dashed;
+}
+.md-stamp.md-l4 {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.md-apply {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 2px;
+  color: var(--ink) !important;
+}
+.md-apply .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.md-swap {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.md-swap .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+/* Inside the Ready to go row: tighter, no card. */
+.md-kinds.mini {
+  margin: 2px 0 10px;
+  gap: 8px;
+}
+.md-kinds.mini .md-kind {
+  padding: 8px 10px;
+}
+
+/* Pill times: the home clock, an arrow, the clock there. */
+.md-fold {
+  margin-top: 12px;
+}
+.md-time-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 15px;
+}
+.md-time-in .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.md-time-in input {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+.md-times {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.md-times li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.md-times li > .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.md-clock {
+  display: grid;
+  min-width: 84px;
+  padding: 6px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+.md-clock small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.md-clock b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today: the same one-line row as a ride. */
+button.md-today {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Narrow places (the Ready to go row, small phones): the stamp sits above its words. */
+.md-kind,
+.md-lines > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.md-kinds.mini .md-lines > li {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+@media (max-width: 359px) {
+  .md-lines > li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+.md-kind p.md-swap,
+.qg-more p.md-swap {
+  font-size: 13px;
+  line-height: 1.4;
+}
