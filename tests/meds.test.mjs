@@ -28,7 +28,7 @@ async function ready(page) {
   return page.locator('details[data-keep="rd-medicine"]');
 }
 
-test('Ready to go: Japan needs a permit for some; picking ADHD says leave it home', async () => {
+test('Ready to go: Japan needs a permit for some; picking ADHD says some are not allowed', async () => {
   const page = await openApp(browser, origin, { state: JP, hash: '#/trip', tz: 'America/Toronto' });
   await page.clock.install({ time: new Date('2027-05-20T09:00:00') });
   await page.reload();
@@ -47,7 +47,11 @@ test('Ready to go: Japan needs a permit for some; picking ADHD says leave it hom
   // The row behind the sheet already says it.
   assert.match(
     await page.textContent('details[data-keep="rd-medicine"] .rd-short'),
-    /ADHD: leave home for Japan/,
+    /ADHD: some not allowed in Japan/,
+  );
+  assert.match(
+    await page.textContent('.md-sheet'),
+    /Japan: confirm with the embassy before you fly/,
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
@@ -91,6 +95,26 @@ test('A plain trip: daily pills are fine, CBD stays home (Canada’s border)', a
   assert.match(t, /Fine/);
   assert.match(t, /across Canada's border is illegal/);
   assert.doesNotMatch(t, /Ask your doctor/);
+  // Only Canada's own rule here: no other embassy to ask.
+  assert.doesNotMatch(await page.textContent('.md-sheet'), /embassy/);
+  assert.deepEqual(page.errors, []);
+});
+
+test('CBD and cold pills in Japan: leave home, with no permit link under them', async () => {
+  const page = await openApp(browser, origin, { state: JP, hash: '#/trip', tz: 'America/Toronto' });
+  await page.clock.install({ time: new Date('2027-05-20T09:00:00') });
+  await page.evaluate(() => localStorage.setItem('tr-meds', '["cold","cbd"]'));
+  await page.reload();
+  const row = await ready(page);
+  assert.match(
+    await row.locator('.rd-short').textContent(),
+    /Cold and sinus: leave home for Japan/,
+  );
+  await row.locator('[data-action="md-open"]').click();
+  await page.waitForSelector('.md-sheet .md-kind.md-l4');
+  assert.equal(await page.locator('.md-sheet .md-apply').count(), 0);
+  // Nothing to apply for, so the row has no early due date.
+  assert.equal(await page.evaluate(() => mdReadyRow().due), undefined);
   assert.deepEqual(page.errors, []);
 });
 
