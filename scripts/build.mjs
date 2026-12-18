@@ -644,6 +644,7 @@ const CSS_FILES = [
   ['src/duel.css', false],
   ['src/practical.css', true],
   ['src/reach.css', false],
+  ['src/clear.css', false],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));

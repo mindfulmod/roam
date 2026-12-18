@@ -6935,14 +6935,14 @@ a.fact b {
 }
 .hero-credit:has(a):not(.open)::after,
 .photo-caption:has(a):not(:has(br)):not(.open)::after {
-  content: 'i';
+  content: '©';
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
   color: #fff;
   font:
-    italic 800 13px/1 Georgia,
+    700 14px/1 Georgia,
     'Times New Roman',
     serif;
 }

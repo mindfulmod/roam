@@ -876,7 +876,7 @@ body.st-noscroll {
     display: none;
   }
   .leaflet-container .st-credit:not(.open)::after {
-    content: 'i';
+    content: '©';
     position: absolute;
     inset: 0;
     display: grid;
@@ -884,7 +884,7 @@ body.st-noscroll {
     color: #333;
     font-size: 13px;
     font-weight: 800;
-    font-style: italic;
+    font-style: normal;
   }
 }
 
