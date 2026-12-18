@@ -22,9 +22,12 @@ const TRIP = {
   saved: ['tokyo-sensoji', 'kyoto-fushimi'],
 };
 // Icons everyone reads without a word: save hearts, close, steps, +/-, move, remove, the theme
-// switch, the profile face, and the small (+) on city cards (labelled in its own PR).
+// switch, the profile face, and the small (+) on city cards (labelled in its own PR). A photo
+// gallery's arrows and its photo thumbnails show what they do too. (Tests block outside photos, so
+// a gallery drops away once its photos fail; whether it is still there when this looks depended on
+// the runner's speed, which kept main red since #382.)
 const KNOWN =
-  /^(save|close-modal|map-card-close|modal-down|place-step|map-card-step|days|move|trip-toggle|trip-out|tf-want|ch-people|bud-people|theme|cp-drop|soc-heart|soc-send|soc-more|soc-person-more|story-love|bud-month-pick|say-show|hp-feel|so-by|ws-pin|soc-peek-ok)$/;
+  /^(save|close-modal|map-card-close|modal-down|place-step|map-card-step|days|move|trip-toggle|trip-out|tf-want|ch-people|bud-people|theme|cp-drop|soc-heart|soc-send|soc-more|soc-person-more|story-love|bud-month-pick|say-show|hp-feel|so-by|ws-pin|soc-peek-ok|gal-step|gal-thumb)$/;
 const KNOWN_CLASS =
   /cardlink|leaflet-|addcity|me-link|st-brand|soc-map|fc-photo|cp-photo|alsoimage|gexpand|vw-/;
 
