@@ -630,6 +630,31 @@ for (const id of meta.cityOrder) {
       err(`wash ${k}: note, one short line`);
   }
 }
+// Bites and bugs (data/bugs.json, src/bugs.js): every guide country gives its mosquito level;
+// malaria comes with where, and stays in step with the country's health line.
+{
+  const bb = await readJson('data/bugs.json'),
+    gc = await readJson('data/guide.json');
+  if (!bb.checked) err('bugs: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!bb.countries[k]) err(`bugs: no entry for ${k}`);
+  for (const [k, v] of Object.entries(bb.countries)) {
+    if (!gc.countries[k]) err(`bugs: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['mos', 'malaria', 'tick', 'rabies', 'sea', 'note'].includes(x))
+        err(`bugs ${k}: unknown key ${x}`);
+    if (![0, 1, 2, 3].includes(v.mos)) err(`bugs ${k}: mos 0-3`);
+    if (v.mos === 3 && !v.malaria) err(`bugs ${k}: mos 3 is for malaria, so say where`);
+    if (v.malaria && v.mos < 2) err(`bugs ${k}: malaria goes with mos 2 or 3`);
+    for (const b of ['tick', 'rabies', 'sea'])
+      if (v[b] !== undefined && v[b] !== true) err(`bugs ${k}: ${b} true or left out`);
+    for (const t of ['malaria', 'note'])
+      if (v[t] !== undefined && (typeof v[t] !== 'string' || !v[t] || v[t].length > 64))
+        err(`bugs ${k}: ${t}, one short line`);
+    const health = gc.countries[k].health || '';
+    if (/malaria/i.test(health) !== Boolean(v.malaria))
+      err(`bugs ${k}: malaria here and in the guide's health line disagree`);
+  }
+}
 // Driving here (data/drive.json, src/drive.js): every guide country says which side cars keep
 // (the same as the quick guide), what a Canadian licence needs, and a few short lines.
 {
