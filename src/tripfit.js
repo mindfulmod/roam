@@ -170,9 +170,9 @@ function tfPanel(t) {
             ({ ps, c, why }) =>
               `<li>${visualTag(ps[0].id, '', true, true)}<span class="tf-what"><span class="tf-names">${link(ps[0])}</span><small>${esc(shortName(c))}${ps.length > 1 ? ` · ${ps.length - 1}\u00a0more` : ''}</small></span>${
                 why === 'pick'
-                  ? `<button class="iconbtn tf-add" data-action="tf-add" data-id="${ps[0].id}" aria-label="Add ${esc(ps[0].name)} to your days">${icon('heart')}</button>`
+                  ? `<button class="btn light small tf-add" data-action="tf-add" data-id="${ps[0].id}" aria-label="Add ${esc(ps[0].name)} to your days">${icon('plus')} Add</button>`
                   : `<button class="btn light small" data-action="days" data-id="${c.id}" data-dir="1" aria-label="One more day in ${esc(c.name)}">${icon('plus')} 1 day</button>`
-              }<button class="iconbtn" data-action="tf-skip" data-id="${ps.map((p) => p.id).join(' ')}" aria-label="Skip ${esc(ps.map((p) => p.name).join(', '))}">${icon('close')}</button></li>`,
+              }<button class="btn ghost small tf-skip" data-action="tf-skip" data-id="${ps.map((p) => p.id).join(' ')}" aria-label="Skip ${esc(ps.map((p) => p.name).join(', '))}">Skip</button></li>`,
           )
           .join('')}</ul>`
       : `<p class="tf-line">${icon('check')}All in your days</p>`

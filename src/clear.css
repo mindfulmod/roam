@@ -1,0 +1,130 @@
+/* Clear without guessing (Dec 2026): every control says what it does in a word, so a first visit
+   never has to tap an unlabelled icon to find out. */
+
+/* Home: "When" and "Order" are two quiet pills, the icon inside each; "Why this order?" sits by
+   the row it explains instead of a lone (i) button. */
+.browse-tools {
+  gap: 8px;
+}
+.browse-tools .pill-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--k-fff-s);
+}
+.browse-tools .pill-pick > .icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.browse-tools .pill-pick select {
+  min-height: 40px;
+  padding: 6px 12px 6px 34px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rowhead > h2 + .inline-link[data-action='ranking-method'] {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+/* Phones: the map's side buttons carry a one-word name under the icon (World, Streets, Near me). */
+.map-top .lbl-s {
+  display: none;
+}
+@media (max-width: 760px) {
+  .map-top .btn {
+    flex-direction: column;
+    gap: 1px;
+    width: 56px;
+    height: 52px;
+    min-height: 52px;
+  }
+  .map-top .lbl-s {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .map-top .btn .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* City page: the filter button says "Filters". */
+  .placetools .filterbtn .lbl {
+    display: inline;
+  }
+  .placetools .filterbtn {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 6px;
+  }
+}
+
+/* Place sheet: the middle button is our own map ("Map"), told apart from Google Maps. */
+.sheet-actions .btn.maponly {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* Feed, profile, account: the Sample stamp says "What's this?" instead of an (i). */
+.soc-about > .icon {
+  display: none;
+}
+.soc-about::after {
+  content: 'What’s this?';
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Small phones (320 px): the pills drop their icons so the words fit. */
+@media (max-width: 340px) {
+  .browse-tools .pill-pick select {
+    padding-left: 12px;
+    padding-right: 6px;
+  }
+}
+
+/* Trip "Big sights": "+ Add" / "+ 1 day" and "Skip" are words now, so on phones they sit on their
+   own line under the sight's name instead of squeezing it. */
+@media (max-width: 400px) {
+  .tf-rows li {
+    display: grid;
+    grid-template-columns: 44px auto auto 1fr;
+    column-gap: 8px;
+    row-gap: 6px;
+    align-items: center;
+  }
+  .tf-rows li > :first-child {
+    grid-row: span 2;
+    align-self: start;
+    width: 44px;
+    height: 44px;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+  .tf-rows .tf-what {
+    grid-column: 2 / -1;
+  }
+}
