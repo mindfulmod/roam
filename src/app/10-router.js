@@ -167,6 +167,9 @@ function route() {
   else if (parts[0] === 'join') renderJoin(parts[1] || '', params);
   else if (parts[0] === 'welcome') renderWelcome();
   else renderExplore();
+  // Pages that set no tab (a story that isn't there, sign-in...) would otherwise keep the trip
+  // bar of the page before.
+  updateMiniCart();
   if (!keep) restoreScroll(path, jump || back);
   pageSettled(moved, !parts[0]);
 }

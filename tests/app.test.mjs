@@ -1439,6 +1439,10 @@ test('the trip bar shows only where you pick places, and a failed photo shows no
     await go(page, h);
     assert.equal(await page.locator('#minicart').isVisible(), false, `trip bar covers ${h}`);
   }
+  // A page that sets no tab of its own (a story that isn't there) does not keep the bar either.
+  await go(page, '#/city/kyoto');
+  await go(page, '#/story/no-such-story');
+  assert.equal(await page.locator('#minicart').isVisible(), false, 'bar left over from the city');
   await go(page, '#/story/japan-sample');
   await page.waitForTimeout(600);
   // Photo hosts are blocked in tests, so every guide photo here has failed.
