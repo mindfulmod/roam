@@ -1,20 +1,19 @@
 {
-  "candidates": [
-    "reykjavik~northern-lights",
-    "lofoten~northern-lights",
-    "rovaniemi~northern-lights",
-    "tromso~northern-lights",
-    "las-vegas-neon-museum"
-  ],
-  "queries": {
-    "reykjavik~northern-lights": [
-      "Aurora borealis Iceland",
-      "Northern lights Reykjavik",
-      "Aurora borealis Þingvellir"
-    ],
-    "lofoten~northern-lights": ["Aurora borealis Lofoten", "Northern lights Lofoten"],
-    "rovaniemi~northern-lights": ["Aurora borealis Rovaniemi", "Aurora borealis Lapland Finland"],
-    "tromso~northern-lights": ["Aurora borealis Tromsø", "Northern lights Tromsø"],
-    "las-vegas-neon-museum": ["Neon Museum Las Vegas", "Neon Boneyard Las Vegas"]
+  "picks": {
+    "reykjavik~northern-lights": {
+      "file": "Iceland Aurora 6.jpg",
+      "caption": "Northern lights in Iceland",
+      "alt": "Bright green northern lights over dark hills in Iceland"
+    },
+    "tromso~northern-lights": {
+      "file": "Northern Lights - Aurora Borealis Ringvassøya Tromsø Norway.jpg",
+      "caption": "Northern lights over Ringvassøya, Tromsø",
+      "alt": "Green northern lights over Ringvassøya near Tromsø"
+    },
+    "las-vegas-neon-museum": {
+      "file": "Neon Boneyard — Las Vegas - Flickr - iamkory.jpg",
+      "caption": "The Neon Boneyard",
+      "alt": "Old casino signs in the Neon Museum's boneyard, Las Vegas"
+    }
   }
 }
