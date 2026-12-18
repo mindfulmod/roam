@@ -193,14 +193,23 @@ function psPickMonth(k) {
 }
 
 // The card, or nothing once every stop is done or the trip has started.
-function psCardHtml() {
-  if (!S.trip.length) return '';
+// The step the card has open, with all steps, or null when the card is not shown.
+function psOpenStep() {
+  if (!S.trip.length) return null;
   const dates = rdDates();
-  if (dates && dates.today >= dates.first) return '';
+  if (dates && dates.today >= dates.first) return null;
   const steps = psSteps();
-  if (steps.every((s) => s.done)) return '';
-  const next = steps.find((s) => !s.done),
-    open = steps.find((s) => s.key === psOpen) || next;
+  if (steps.every((s) => s.done)) return null;
+  const next = steps.find((s) => !s.done);
+  return { steps, open: steps.find((s) => s.key === psOpen) || next };
+}
+// While the card's Days step is open, its own − / + rows are the one place to change days; the
+// city cards below show the number only, so the same control is not on screen twice.
+const psDaysHere = () => psOpenStep()?.open.key === 'days';
+function psCardHtml() {
+  const at = psOpenStep();
+  if (!at) return '';
+  const { steps, open } = at;
   return `<section class="ps-card" aria-label="Plan in four steps"><ol class="ps-road">${steps
     .map(
       (s, i) =>
