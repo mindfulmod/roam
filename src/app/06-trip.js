@@ -73,7 +73,9 @@ function toggleTrip(id, quiet = false) {
     if (b.closest('.reorder')) return;
     const sm = b.classList.contains('addcity');
     b.classList.toggle('saved', !had);
-    b.innerHTML = icon(had ? 'plus' : 'check') + (sm ? '' : tripLabel(id, b.dataset.short));
+    b.innerHTML =
+      icon(had ? 'plus' : 'check') +
+      (sm ? '<span class="ac-w" aria-hidden="true">Trip</span>' : tripLabel(id, b.dataset.short));
     b.setAttribute(
       'aria-label',
       `${had ? 'Add' : 'Remove'} ${C[id].name} ${had ? 'to' : 'from'} trip`,

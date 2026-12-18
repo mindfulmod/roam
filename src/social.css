@@ -2113,3 +2113,49 @@
   position: absolute;
   inset: -11px;
 }
+
+/* First look at the sample feed: who these people are, in one line. */
+.soc-peek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  border: 1.5px dashed var(--perf, var(--line));
+}
+.soc-peek-faces {
+  display: flex;
+  flex-shrink: 0;
+}
+.soc-peek-faces .st-avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  margin-left: -9px;
+  box-shadow: 0 0 0 2px var(--k-fff-s);
+}
+.soc-peek-faces .st-avatar:first-child {
+  margin-left: 0;
+}
+.soc-peek > div:not(.soc-peek-acts) {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.soc-peek small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.soc-peek-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.soc-peek-acts .iconbtn {
+  border-color: transparent;
+  width: 44px;
+  height: 44px;
+}

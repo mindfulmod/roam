@@ -10584,3 +10584,44 @@ img.ph-filled {
     padding: 0 14px;
   }
 }
+
+/* Add to trip on a card says what it adds to: "+ Trip" / "✓ Trip", not a bare plus that could
+   mean save, more or zoom. */
+.iconbtn.addcity,
+.cityimage .iconbtn.addcity {
+  width: auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px 0 9px;
+  gap: 4px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.iconbtn.addcity .icon {
+  width: 16px;
+  height: 16px;
+}
+.iconbtn.addcity::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.maplistitem .iconbtn.addcity,
+.map-popup .iconbtn.addcity {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .map-card .map-popup .actions .iconbtn.addcity {
+    width: auto;
+    height: 46px;
+    padding: 0 14px 0 11px;
+  }
+}
+/* On city cards it sits at the photo's foot, clear of the best-months tag along the top. */
+.cityimage .iconbtn.addcity {
+  top: auto;
+  bottom: 10px;
+  right: 10px;
+}

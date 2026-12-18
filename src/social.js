@@ -168,7 +168,9 @@ function socHeader() {
     e.textContent = n;
     e.toggleAttribute('data-zero', !n);
   });
-  const me = real ? null : socPerson(socMe());
+  // The sample's "you" (Alex) only shows up top once the feed has said it is a sample, so a
+  // first visit does not look signed in as somebody else.
+  const me = real || !seen ? null : socPerson(socMe());
   $$('.me-link').forEach((a) => {
     if (me) a.innerHTML = socAvatar(me.id);
     a.hidden = !me;
@@ -504,6 +506,20 @@ function socStripHtml(fresh) {
     )
     .join('')}</div>`;
 }
+// A first look at the feed says plainly what it is: made-up friends showing how it works,
+// with one way forward. Gone for good once dismissed.
+function socPeekHtml() {
+  try {
+    if (localStorage.getItem('tandem-peek-ok')) return '';
+  } catch {
+    /* private browsing: it shows each time */
+  }
+  const faces = socFriends()
+    .slice(0, 3)
+    .map((id) => socAvatar(id))
+    .join('');
+  return `<section class="soc-peek" aria-label="About this page"><span class="soc-peek-faces">${faces}</span><div><strong>Made-up friends, for a peek</strong><small>Your feed once real friends join</small></div><div class="soc-peek-acts">${BK.on ? '<a class="btn small" href="#/signin">Sign in</a>' : ''}<button class="iconbtn" data-action="soc-peek-ok" aria-label="Got it">${icon('close')}</button></div></section>`;
+}
 function renderFeed() {
   if (bkSignedIn()) return acctFeed();
   headerActive('feed');
@@ -520,6 +536,7 @@ function renderFeed() {
     old = items.filter((f) => SOCS.seen.includes(f.id));
   $('#app').innerHTML =
     `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
+    socPeekHtml() +
     socNeedsHtml() +
     socLookHtml() +
     socMyPollsHtml() +
@@ -1207,7 +1224,14 @@ document.addEventListener('click', (e) => {
     closeModal('user');
     toast('Reports open with accounts. Each one is reviewed within 48 hours.');
   } else if (a === 'soc-about') socAbout();
-  else if (a === 'soc-reset') socReset();
+  else if (a === 'soc-peek-ok') {
+    try {
+      localStorage.setItem('tandem-peek-ok', '1');
+    } catch {
+      /* private browsing */
+    }
+    b.closest('.soc-peek')?.remove();
+  } else if (a === 'soc-reset') socReset();
   else if (a === 'soc-invite') socInvite();
   else if (a === 'soc-person-more') socPersonMore(id);
   else if (a === 'soc-plan') socPlan(id, b.dataset.city);
