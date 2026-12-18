@@ -38,11 +38,45 @@ function rankingRows(items) {
 }
 function cityResults(c) {
   const places = getCityPlaces(c);
-  if (!places.length)
-    return '<div class="no-results"><h3>No matches for these filters.</h3><p>Missing dietary evidence means “unverified”, not “no suitable food exists”. Clear a filter, check a venue’s current menu, or search nearby on Google Maps.</p><button class="btn light" data-action="clear-place-filters">Clear filters</button></div>';
-  return placeView === 'ranking'
-    ? rankingRows(places)
-    : `<div class="placegrid pics">${places.map(placeCard).join('')}</div>`;
+  if (!places.length) return placeQuery.trim() ? notHere(c) : noFilterMatch();
+  return (
+    (places.close ? closeNote(placeQuery) : '') +
+    (placeView === 'ranking'
+      ? rankingRows(places)
+      : `<div class="placegrid pics">${places.map(placeCard).join('')}</div>`)
+  );
+}
+function noFilterMatch() {
+  return `<div class="no-results"><h3>No matches for these filters.</h3>${foodHalal !== 'all' || foodVeg !== 'all' ? '<p>Missing dietary evidence means “unverified”, not “no suitable food exists”. Check a venue’s current menu, or search nearby on Google Maps.</p>' : ''}<button class="btn light" data-action="clear-place-filters">Clear filters</button></div>`;
+}
+// A search that finds nothing is never a dead end. Places in this city that another tab or filter
+// hides come first ("ramen" typed on Sights), then the same words across every city ("teamlab"
+// typed in Kyoto finds the ones in Tokyo), as pictures to tap.
+function notHere(c) {
+  const kind = { see: 'Sight', eat: 'Food', shop: 'Shopping' },
+    here = forgive(
+      c.items.map((p) => P[p.id]),
+      placeQuery,
+      'city',
+      cityPlaceNames,
+      cityPlaceMore,
+    )
+      .slice(0, 4)
+      .map((p) => ({ kind: 'place', id: p.id, label: p.name, sub: `${kind[p.kind]} · ${p.area}` })),
+    elsewhere = searchSuggest(placeQuery)
+      .filter((e) => (e.kind === 'place' ? P[e.id]?.cityId !== c.id : e.id !== c.id))
+      .slice(0, Math.max(2, 4 - here.length)),
+    all = [...here, ...elsewhere];
+  return `<div class="no-results not-here"><h3>${here.length ? 'Not with these filters' : 'Not in ' + esc(c.name)}</h3>${
+    all.length
+      ? `<p>${here.length ? 'Found these' : 'Found elsewhere'}</p><div class="nh-list">${all
+          .map(
+            (e) =>
+              `<button data-action="${e.kind === 'city' ? 'nh-city' : 'place'}" data-id="${e.id}">${e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
+          )
+          .join('')}</div>`
+      : ''
+  }<button class="btn light" data-action="clear-place-search">Clear search</button></div>`;
 }
 function refreshCityResults() {
   const c = C[activeCityId];
@@ -94,7 +128,10 @@ function filterButton() {
   return `<button class="btn ghost filterbtn ${n ? 'on' : ''}" data-action="place-filters" aria-label="Sort and filter${n ? ', ' + n + ' active' : ''}">${icon('sliders')}<span class="lbl"> Filters</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
 }
 function resultLine(c) {
-  const n = getCityPlaces(c).length;
+  const found = getCityPlaces(c),
+    n = found.length;
+  // Nothing found, or close spellings: the list itself says so, a count and order would not help.
+  if (placeQuery.trim() && (!n || found.close)) return '';
   return `${n} place${n === 1 ? '' : 's'} · ${SORT_LABELS[placeSort] || 'Most popular'} first <button class="inline-link" data-action="ranking-method">How ranks work</button>`;
 }
 function openFilters() {

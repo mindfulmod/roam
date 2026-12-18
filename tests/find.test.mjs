@@ -1,0 +1,102 @@
+// Browser checks for the forgiving search boxes (forgive() in src/choose.js): accents, word order
+// and small slips all find the place, names lead, close spellings say so, and a search that finds
+// nothing in a city offers the same words elsewhere. Run `npm run build` first.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, serveDist, openApp } from './helpers.mjs';
+
+let browser, server, origin;
+before(async () => {
+  ({ server, origin } = await serveDist());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+const names = (page, sel) => page.$$eval(sel, (els) => els.map((e) => e.textContent.trim()));
+
+test('city page search: word order, slips, other tabs, other cities', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/tokyo' });
+  const search = async (q) => {
+    await page.fill('#place-search', q);
+    await page.waitForTimeout(120);
+  };
+  await search('tower tokyo');
+  assert.equal((await names(page, '#city-places .placecard h3'))[0], 'Tokyo Tower');
+  assert.equal(await page.locator('#city-places .close-note').count(), 0);
+
+  await search('skytre');
+  assert.ok((await names(page, '#city-places .placecard h3')).includes('Tokyo Skytree'));
+
+  await search('tokio towr');
+  assert.match(await page.locator('#city-places .close-note').innerText(), /Closest to/);
+  assert.equal((await names(page, '#city-places .placecard h3'))[0], 'Tokyo Tower');
+  assert.equal(await page.locator('#place-result-count').innerText(), '');
+
+  // Ramen is on the Food tab: the Sights tab points there instead of saying nothing.
+  await search('ramen');
+  assert.match(await page.locator('.not-here h3').innerText(), /Not with these filters/);
+  assert.ok((await page.locator('.nh-list button[data-action="place"]').count()) > 0);
+
+  // Not in Tokyo at all: the Eiffel Tower in Paris, one tap away.
+  await search('eiffel');
+  assert.match(await page.locator('.not-here h3').innerText(), /Not in Tokyo/);
+  assert.match(await page.locator('.nh-list').innerText(), /Eiffel Tower/);
+  await page.click('.nh-list button');
+  await page.waitForSelector('.modal');
+  assert.match(await page.locator('.modal').innerText(), /Eiffel Tower/);
+  await page.keyboard.press('Escape');
+
+  await page.click('[data-action="clear-place-search"]');
+  assert.equal(await page.inputValue('#place-search'), '');
+  assert.ok((await page.locator('#city-places .placecard').count()) > 5);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('trip city picker: accents, slips, sights and nothing found', async () => {
+  const page = await openApp(browser, origin, { hash: '#/trip' });
+  await page.getByRole('button', { name: /Choose my own cities/ }).click();
+  await page.waitForSelector('#choose-city-search');
+  const pick = async (q) => {
+    await page.fill('#choose-city-search', q);
+    await page.waitForTimeout(120);
+    return names(page, '#choose-city-list .compactcity h4');
+  };
+  assert.equal((await pick('malaga'))[0], 'Málaga · Costa del Sol');
+  assert.equal((await pick('sao paulo'))[0], 'São Paulo');
+  assert.equal((await pick('kyotto'))[0], 'Kyoto');
+  assert.match(await page.locator('#choose-city-list .close-note').innerText(), /kyotto/);
+  // A sight finds its city, named under it.
+  assert.equal((await pick('eiffel'))[0], 'Paris');
+  assert.match(
+    await page.locator('#choose-city-list .compactcity p').first().innerText(),
+    /Eiffel Tower is here/,
+  );
+  // A country's own cities come before a city with a place that has the word in its name.
+  assert.equal((await pick('japan'))[0], 'Tokyo');
+  assert.deepEqual(await pick('qqqzzx'), []);
+  assert.equal(await page.locator('.pick-none a[href="#/choose"]').count(), 1);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('map search forgives accents and slips', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/map',
+    viewport: { width: 1280, height: 860 },
+  });
+  await page.waitForSelector('#map-search');
+  await page.fill('#map-search', 'sagrada famlia');
+  await page.waitForTimeout(200);
+  const list = await page.locator('#map-list').innerText();
+  assert.match(list, /Closest to/);
+  assert.match(list, /Sagrada Fam[ií]lia/);
+  await page.fill('#map-search', 'cafe paris');
+  await page.waitForTimeout(200);
+  assert.ok(Number((await page.locator('#map-count').innerText()).match(/\d+/)[0]) > 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

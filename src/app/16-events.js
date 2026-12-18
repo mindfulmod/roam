@@ -21,6 +21,14 @@ document.addEventListener('click', (e) => {
       x.classList.toggle('active', x.dataset.id === id),
     );
     refreshCityResults();
+  } else if (a === 'clear-place-search') {
+    placeQuery = '';
+    const box = $('#place-search');
+    if (box) box.value = '';
+    refreshCityResults();
+    box?.focus();
+  } else if (a === 'nh-city') {
+    location.hash = '#/city/' + id;
   } else if (a === 'clear-place-filters') {
     experienceFilter = 'all';
     foodHalal = 'all';
