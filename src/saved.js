@@ -189,14 +189,26 @@ function svBody() {
   );
 }
 
+// With a trip planned, the first places offered are its own: the best of each city in turn, not
+// famous sights in countries the trip does not go to.
+function svTripStarters(n) {
+  const lists = S.trip.map((id) => topFive(id).filter((p) => !ART[p.id])),
+    out = [];
+  for (let i = 0; out.length < n && lists.some((l) => l[i]); i++)
+    for (const l of lists) if (l[i] && out.length < n) out.push(l[i]);
+  return out;
+}
 function renderSaved() {
   headerActive('saved');
   const all = svItems(),
     cities = new Set(all.map((x) => x.cityId));
   if (!all.length) {
+    const n = matchMedia('(min-width: 761px)').matches ? 3 : 4,
+      mine = svTripStarters(n);
     $('#app').innerHTML =
-      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>Start with one of these</h2></div><div class="placegrid pics">${starterPlaces(
-        matchMedia('(min-width: 761px)').matches ? 3 : 4,
+      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>${mine.length ? `For ${esc(tripTitle(S.trip))}` : 'Start with one of these'}</h2></div><div class="placegrid pics">${(mine.length
+        ? mine
+        : starterPlaces(n)
       )
         .map((p) => placeCard(p))
         .join(
