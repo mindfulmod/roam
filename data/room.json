@@ -1,0 +1,819 @@
+{
+  "about": "Checking in (src/room.js). countries: in/out usual hours (24 h), id card = photo ID and a card instead of a passport, tax 1 = a small city tax is usual or {amt, per pp|room|pct|trip, how?, src, note?}, n = what is normal in the room (keys in src/room.js), stairs = old buildings often have no lift, late = one line for a late arrival. cities: tax as above, door = [icon, title, sub] finding the door.",
+  "checked": "2026-12-18",
+  "sources": [
+    {
+      "title": "Japan MHLW: passport at lodging",
+      "url": "https://www.mhlw.go.jp/english/topics/lodging/index.html"
+    },
+    {
+      "title": "The Points Guy: hotel card holds",
+      "url": "https://thepointsguy.com/guide/why-do-hotel-credit-card-holds-last-so-long/"
+    },
+    {
+      "title": "FTC fee rule: hotels show the total",
+      "url": "https://www.hoteldive.com/news/ftc-junk-fees-rule-takes-effect-hotels/747738/"
+    }
+  ],
+  "countries": {
+    "Albania": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Argentina": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Armenia": {},
+    "Australia": {
+      "id": "card",
+      "n": [
+        "kettle",
+        "floor0"
+      ]
+    },
+    "Austria": {
+      "tax": 1,
+      "n": [
+        "quiet",
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Azerbaijan": {},
+    "Bahamas": {
+      "n": [
+        "hold"
+      ]
+    },
+    "Belgium": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Belize": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Bhutan": {},
+    "Bolivia": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Bosnia and Herzegovina": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Botswana": {},
+    "Brazil": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Bulgaria": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Cambodia": {
+      "in": 14,
+      "out": 12
+    },
+    "Canada": {
+      "id": "card",
+      "n": [
+        "hold"
+      ]
+    },
+    "Chile": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "China": {
+      "in": 14,
+      "out": 12
+    },
+    "Colombia": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Cook Islands": {},
+    "Costa Rica": {
+      "n": [
+        "hold",
+        "floor0"
+      ]
+    },
+    "Croatia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1,
+      "late": "Flats: agree a time, the host meets you"
+    },
+    "Cuba": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Cyprus": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Czechia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1
+    },
+    "Denmark": {
+      "n": [
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Dominican Republic": {
+      "n": [
+        "hold",
+        "floor0"
+      ]
+    },
+    "Ecuador": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Egypt": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Estonia": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Ethiopia": {},
+    "Faroe Islands": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Fiji": {},
+    "Finland": {
+      "n": [
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "France": {
+      "tax": 1,
+      "n": [
+        "nokettle",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1
+    },
+    "French Polynesia": {},
+    "Georgia": {},
+    "Germany": {
+      "tax": 1,
+      "n": [
+        "quiet",
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Ghana": {},
+    "Greece": {
+      "tax": {
+        "amt": "€0.50–€15",
+        "per": "room",
+        "src": "https://greektriplanner.me/insights/greece-tourism-taxes-fees-2025",
+        "note": "More from April to October"
+      },
+      "n": [
+        "nokettle",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1,
+      "late": "Small stays: agree a time, someone meets you"
+    },
+    "Guatemala": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Honduras": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Hong Kong SAR": {
+      "n": [
+        "small",
+        "floor0"
+      ]
+    },
+    "Hungary": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Iceland": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "India": {
+      "in": 14,
+      "out": 12
+    },
+    "Indonesia": {
+      "in": 14,
+      "out": 12,
+      "n": [
+        "plus"
+      ]
+    },
+    "Iran": {},
+    "Iraq": {},
+    "Ireland": {
+      "id": "card",
+      "n": [
+        "kettle",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Israel and Palestine": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Italy": {
+      "tax": 1,
+      "n": [
+        "nokettle",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1,
+      "late": "Flats and B&Bs: agree a time, late may cost extra"
+    },
+    "Jamaica": {
+      "n": [
+        "hold"
+      ]
+    },
+    "Japan": {
+      "out": 10,
+      "tax": 1,
+      "n": [
+        "shoes",
+        "kit",
+        "small",
+        "kettle"
+      ],
+      "late": "Ryokan serve dinner at a set time: call if late"
+    },
+    "Jordan": {},
+    "Kazakhstan": {},
+    "Kenya": {},
+    "Laos": {
+      "in": 14,
+      "out": 12
+    },
+    "Latvia": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Lithuania": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Macau (China)": {},
+    "Madagascar": {},
+    "Malaysia": {
+      "in": 14,
+      "out": 12,
+      "tax": {
+        "amt": "RM10",
+        "per": "room",
+        "src": "https://theedgemalaysia.com/article/malaysians-exempted-tourism-tax-foreigners-pay-rm10-flat-rate"
+      },
+      "n": [
+        "plus",
+        "floor0"
+      ]
+    },
+    "Maldives": {
+      "in": 14,
+      "out": 12
+    },
+    "Malta": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1
+    },
+    "Mauritius": {},
+    "Mexico": {
+      "n": [
+        "hold",
+        "floor0"
+      ]
+    },
+    "Montenegro": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1
+    },
+    "Morocco": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Namibia": {},
+    "Nepal": {
+      "in": 14,
+      "out": 12
+    },
+    "Netherlands": {
+      "tax": 1,
+      "n": [
+        "beds",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1
+    },
+    "New Zealand": {
+      "id": "card",
+      "n": [
+        "kettle",
+        "floor0"
+      ]
+    },
+    "Nicaragua": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "North Macedonia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Norway": {
+      "tax": 1,
+      "n": [
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Oman": {},
+    "Panama": {
+      "n": [
+        "hold",
+        "floor0"
+      ]
+    },
+    "Paraguay": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Peru": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Philippines": {
+      "in": 14,
+      "out": 12
+    },
+    "Poland": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Portugal": {
+      "tax": 1,
+      "n": [
+        "nokettle",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1,
+      "late": "Flats and B&Bs: agree a time, late may cost extra"
+    },
+    "Puerto Rico": {
+      "n": [
+        "hold"
+      ]
+    },
+    "Qatar": {
+      "n": [
+        "hold"
+      ]
+    },
+    "Romania": {
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Rwanda": {},
+    "Samoa": {},
+    "Saudi Arabia": {},
+    "Senegal": {},
+    "Serbia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Seychelles": {},
+    "Singapore": {
+      "n": [
+        "plus"
+      ]
+    },
+    "Slovakia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Slovenia": {
+      "tax": 1,
+      "n": [
+        "floor0",
+        "cloth"
+      ]
+    },
+    "South Africa": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "South Korea": {
+      "n": [
+        "shoes",
+        "brush"
+      ]
+    },
+    "Spain": {
+      "in": 14,
+      "out": 12,
+      "tax": 1,
+      "n": [
+        "nokettle",
+        "floor0",
+        "cloth"
+      ],
+      "stairs": 1,
+      "late": "Flats and B&Bs: agree a time, late may cost extra"
+    },
+    "Sri Lanka": {
+      "in": 14,
+      "out": 12
+    },
+    "Sweden": {
+      "n": [
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Switzerland": {
+      "tax": 1,
+      "n": [
+        "quiet",
+        "beds",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "Taiwan": {
+      "n": [
+        "brush"
+      ]
+    },
+    "Tanzania": {},
+    "Thailand": {
+      "in": 14,
+      "out": 12,
+      "n": [
+        "plus"
+      ]
+    },
+    "Tunisia": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Türkiye": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Uganda": {},
+    "United Arab Emirates": {
+      "n": [
+        "hold"
+      ]
+    },
+    "United Kingdom": {
+      "id": "card",
+      "n": [
+        "kettle",
+        "floor0",
+        "cloth"
+      ]
+    },
+    "United States": {
+      "id": "card",
+      "n": [
+        "hold",
+        "nokettle"
+      ]
+    },
+    "Uruguay": {
+      "n": [
+        "floor0"
+      ]
+    },
+    "Uzbekistan": {},
+    "Vanuatu": {},
+    "Vietnam": {
+      "in": 14,
+      "out": 12
+    },
+    "Zimbabwe": {}
+  },
+  "cities": {
+    "kyoto": {
+      "tax": {
+        "amt": "¥200–¥10,000",
+        "per": "pp",
+        "src": "https://kyoto.travel/en/news/tax-change/",
+        "note": "By room price"
+      },
+      "door": [
+        [
+          "key",
+          "Townhouse stays use a key box",
+          "Read the host’s door photos first"
+        ]
+      ]
+    },
+    "osaka": {
+      "tax": {
+        "amt": "¥200–¥500",
+        "per": "pp",
+        "src": "https://osaka-info.jp/en/information/to-tourist/news-lodging-tax/",
+        "note": "None under ¥5,000 a night"
+      }
+    },
+    "tokyo": {
+      "tax": {
+        "amt": "¥100–¥200",
+        "per": "pp",
+        "src": "https://en.japantravel.com/news/tokyo-to-introduce-3-percent-lodging-tax-from-2027/72095",
+        "note": "None under ¥10,000; 3% planned for 2027"
+      },
+      "door": [
+        [
+          "pin",
+          "Addresses go by block, not street",
+          "Follow the map pin, not the street name"
+        ]
+      ]
+    },
+    "paris": {
+      "tax": {
+        "amt": "€2.60–€15.60",
+        "per": "pp",
+        "src": "https://parisjetaime.com/paris-pratique/argent/taxe-de-s%c3%a9jour",
+        "note": "By hotel stars"
+      }
+    },
+    "barcelona": {
+      "tax": {
+        "amt": "Up to €15",
+        "per": "pp",
+        "src": "https://www.idealista.com/en/news/financial-advice-in-spain/2026/04/02/886033-barcelona-s-tourist-tax-is-now-double-here-s-what-to-know",
+        "note": "Doubled in April 2026"
+      }
+    },
+    "rome": {
+      "tax": {
+        "amt": "€3–€10",
+        "per": "pp",
+        "src": "https://www.immobiliare.it/news/en/living-in/rome/how-much-is-the-tourist-tax-in-rome-344414/",
+        "note": "First 10 nights; under 10s free"
+      }
+    },
+    "edinburgh": {
+      "tax": {
+        "amt": "5%",
+        "per": "pct",
+        "src": "https://www.edinburgh.gov.uk/visitor-levy-summary",
+        "note": "First 5 nights, since July 2026"
+      }
+    },
+    "amsterdam": {
+      "tax": {
+        "amt": "12.5%",
+        "per": "pct",
+        "src": "https://nltimes.nl/2026/11/12/amsterdam-approves-sharp-tourist-tax-increase-despite-objections-businesses",
+        "note": "16% from 2027"
+      },
+      "door": [
+        [
+          "stairs",
+          "Steep, narrow stairs",
+          "Ask for a low floor or a lift"
+        ]
+      ]
+    },
+    "dubai": {
+      "tax": {
+        "amt": "AED 7–20",
+        "per": "room",
+        "src": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/where-to-stay-in-the-uae/taxes-in-tourist-facilities",
+        "note": "By hotel class"
+      }
+    },
+    "bali": {
+      "tax": {
+        "amt": "Rp150,000",
+        "per": "trip",
+        "how": "online",
+        "src": "https://lovebali.baliprov.go.id/faq",
+        "note": "Pay online before you land"
+      }
+    },
+    "ubud": {
+      "tax": {
+        "amt": "Rp150,000",
+        "per": "trip",
+        "how": "online",
+        "src": "https://lovebali.baliprov.go.id/faq",
+        "note": "Pay online before you land"
+      },
+      "door": [
+        [
+          "pin",
+          "Villas down rice field paths",
+          "Ask for a pickup after dark"
+        ]
+      ]
+    },
+    "venice": {
+      "door": [
+        [
+          "ship",
+          "Arrive by water bus or on foot",
+          "Ask which stop, and how many bridges"
+        ],
+        [
+          "bag",
+          "Bridges have steps",
+          "Roll a small case; porters wait at the bus square"
+        ]
+      ]
+    },
+    "marrakech": {
+      "door": [
+        [
+          "pin",
+          "Riads hide down lanes",
+          "Ask to be met where the taxi stops"
+        ],
+        [
+          "moon",
+          "Come in daylight if you can",
+          "Lanes look alike at night"
+        ]
+      ]
+    },
+    "fez": {
+      "door": [
+        [
+          "pin",
+          "Riads hide down lanes",
+          "Ask to be met at the nearest gate"
+        ],
+        [
+          "moon",
+          "Come in daylight if you can",
+          "Lanes look alike at night"
+        ]
+      ]
+    },
+    "chefchaouen": {
+      "door": [
+        [
+          "car",
+          "Cars stop at the old town edge",
+          "Ask to be met for the bags"
+        ]
+      ]
+    },
+    "dubrovnik": {
+      "door": [
+        [
+          "stairs",
+          "Old town: steps, no cars",
+          "Taxis stop at the gate: pack light"
+        ]
+      ]
+    },
+    "santorini": {
+      "door": [
+        [
+          "stairs",
+          "Cliff stays have many steps",
+          "Ask for a porter for the bags"
+        ]
+      ]
+    },
+    "amalfi": {
+      "door": [
+        [
+          "stairs",
+          "Steps to most doors",
+          "Ask how many, and about a porter"
+        ]
+      ]
+    },
+    "cinque-terre": {
+      "door": [
+        [
+          "stairs",
+          "Steep lanes, no cars",
+          "Pack light; ask how many steps"
+        ]
+      ]
+    },
+    "las-vegas": {
+      "door": [
+        [
+          "receipt",
+          "A resort fee each night",
+          "Now shown in the total price"
+        ]
+      ]
+    }
+  }
+}

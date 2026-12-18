@@ -26,6 +26,7 @@ const RD_DUE = {
   drive: 21,
   medicine: 14,
   sleep: 7,
+  room: 5,
   cash: 7,
   plug: 7,
   data: 7,
@@ -153,6 +154,9 @@ function rdItems() {
   if (ride) rows.push(ride);
   // Medicines: what this trip's countries say about the ones you bring (src/meds.js).
   rows.push(mdReadyRow());
+  // Checking in: hours, city taxes and door notes for each stay (src/room.js).
+  const room = typeof rmReadyRow === 'function' ? rmReadyRow() : null;
+  if (room) rows.push(room);
   // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
   const sleep = slReadyRow();
   if (sleep) rows.push(sleep);
@@ -416,6 +420,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
+  // The day you reach a city: when check-in opens and the door code (src/room.js).
+  put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
   put(h >= 19, 'moon', 'Tonight', slTodayHtml(here, d, i, date));
   return { now: now.join(''), more };
@@ -478,7 +484,7 @@ function rdShowStay(cid) {
     c = C[cid];
   if (!s) return;
   showModal(
-    `<div class="rd-stay"><span class="eyebrow">${esc(c.name)}</span><h2>${esc(s.label)}</h2>${sayHereLine(c)}${s.address ? `<p class="rd-address">${esc(s.address)}</p>` : ''}<div class="actions">${external(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`, `${icon('route')} Directions`, 'btn')}</div></div>`,
+    `<div class="rd-stay"><span class="eyebrow">${esc(c.name)}</span><h2>${esc(s.label)}</h2>${sayHereLine(c)}${s.address ? `<p class="rd-address">${esc(s.address)}</p>` : ''}${rmDoorBig(cid)}<div class="actions">${external(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`, `${icon('route')} Directions`, 'btn')}<button type="button" class="btn light" data-action="rm-door" data-id="${cid}">${icon('key')} Door notes</button></div></div>`,
     'My stay',
   );
 }

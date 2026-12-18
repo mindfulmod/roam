@@ -1,0 +1,236 @@
+/* Checking in (src/room.js): the Practical card, door notes, Ready to go and Today lines.
+   Tiles are the dashed ticket stubs of Driving here; rows are the plain icon list. */
+.roomcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.roomcard .mv-sub {
+  margin-top: 14px;
+}
+.roomcard .fd-actions {
+  margin-top: 14px;
+}
+.roomcard .lv-fold {
+  margin-top: 12px;
+}
+.rm-tiles {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rm-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.rm-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.rm-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.rm-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.rm-tile .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--teal);
+}
+.rm-tnote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.rm-tnote .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.rm-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rm-rows li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rm-rows li > .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.rm-rows span {
+  display: grid;
+  min-width: 0;
+}
+.rm-rows b {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.rm-rows small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.roomcard .rm-late .rm-rows,
+.roomcard .rm-book .rm-chips {
+  margin: 10px 0 4px;
+}
+.rm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.rm-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+}
+.rm-chips .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.rm-chips b {
+  font-weight: 600;
+}
+
+/* Door notes, big enough to read at a dark door. */
+.rm-big {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.rm-big > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 8%, transparent);
+}
+.rm-big dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rm-big dt .icon {
+  width: 16px;
+  height: 16px;
+}
+.rm-big dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.rm-big .rm-code dd {
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.rm-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.rm-field {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 14px;
+}
+.rm-field .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.rm-field input {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  font-size: 17px;
+}
+.rm-today {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.rm-today > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.rm-today small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rm-ready li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rm-ready .inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.rm-ready .inline-link .icon {
+  width: 16px;
+  height: 16px;
+}
+.rm-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.rm-tip .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--teal);
+}

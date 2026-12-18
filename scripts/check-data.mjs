@@ -640,6 +640,69 @@ for (const id of meta.cityOrder) {
   for (const [k, v] of Object.entries(dv.home || {}))
     if (!['L', 'R'].includes(v.side) || ![0, 1, 2].includes(v.bac)) err(`drive home ${k}`);
 }
+// Checking in (data/room.json, src/room.js): every guide country has an entry; hours are whole
+// hours, taxes say how much and per what with a source, room norms are known keys, lines are short.
+{
+  const rm = await readJson('data/room.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    NORMS = [
+      'plus',
+      'hold',
+      'shoes',
+      'kit',
+      'brush',
+      'small',
+      'quiet',
+      'beds',
+      'kettle',
+      'nokettle',
+      'floor0',
+      'cloth',
+    ],
+    short = (w, v, n) =>
+      (typeof v !== 'string' || !v || v.length > n) && err(`${w}: one short line`);
+  const tax = (w, t) => {
+    if (t === 1) return;
+    if (!t || typeof t !== 'object') return err(`${w}: tax is 1 or {amt, per, src}`);
+    for (const x of Object.keys(t))
+      if (!['amt', 'per', 'how', 'src', 'note'].includes(x)) err(`${w}: tax key ${x}`);
+    short(`${w} tax amt`, t.amt, 24);
+    if (!['pp', 'room', 'pct', 'trip'].includes(t.per)) err(`${w}: tax per pp|room|pct|trip`);
+    if (t.how !== undefined && t.how !== 'online') err(`${w}: tax how is online or left out`);
+    if (!/^https:\/\//.test(t.src || '')) err(`${w}: tax needs a source`);
+    if (t.note !== undefined) short(`${w} tax note`, t.note, 48);
+  };
+  if (!rm.checked) err('room: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!rm.countries[k]) err(`room: no entry for ${k}`);
+  for (const [k, v] of Object.entries(rm.countries)) {
+    const w = `room ${k}`;
+    if (!gc.countries[k]) err(`${w}: no guide country`);
+    for (const x of Object.keys(v))
+      if (!['in', 'out', 'id', 'tax', 'n', 'stairs', 'late'].includes(x))
+        err(`${w}: unknown key ${x}`);
+    for (const h of ['in', 'out'])
+      if (v[h] !== undefined && !(Number.isInteger(v[h]) && v[h] >= 6 && v[h] <= 18))
+        err(`${w}: ${h} hour`);
+    if (v.id !== undefined && v.id !== 'card') err(`${w}: id is card or left out`);
+    if (v.tax !== undefined) tax(w, v.tax);
+    for (const n of v.n || []) if (!NORMS.includes(n)) err(`${w}: unknown norm ${n}`);
+    if (v.stairs !== undefined && v.stairs !== 1) err(`${w}: stairs is 1 or left out`);
+    if (v.late !== undefined) short(`${w} late`, v.late, 60);
+  }
+  for (const [id, v] of Object.entries(rm.cities)) {
+    const w = `room ${id}`;
+    if (!ids.has(id)) err(`${w}: no city`);
+    for (const x of Object.keys(v)) if (!['tax', 'door'].includes(x)) err(`${w}: unknown key ${x}`);
+    if (v.tax !== undefined) tax(w, v.tax);
+    if (v.door && (!Array.isArray(v.door) || v.door.length > 2)) err(`${w}: up to 2 door lines`);
+    for (const d of v.door || []) {
+      if (!Array.isArray(d) || d.length !== 3) err(`${w}: door line is [icon, title, sub]`);
+      else (short(`${w} door`, d[1], 40), short(`${w} door`, d[2], 56));
+    }
+  }
+}
 // With kids (data/kids.json, src/kids.js): every guide country says how easy it is with kids, with
 // one short line each on the feel, food and loos; the sights listed are sights of that city.
 {
