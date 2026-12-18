@@ -191,7 +191,7 @@ function renderTripLog(day, params = null) {
   const trip = shared ? tpSharedById(shared) : tlTrip();
   tpRemember(trip, 'log');
   $('#app').innerHTML =
-    `<div class="wrap story-page log-page tl-page">${tpBarHtml(trip, 'log', { row: false })}<header class="lg-head"><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : trip.named ? esc(trip.title) : 'Log the trip'}</h1><p class="muted">${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
+    `<div class="wrap story-page log-page tl-page">${tpBarHtml(trip, 'log', { row: false })}<header class="lg-head"><h1 id="tl-title">${shared ? esc(TL.view.log.trip.title || 'Our trip') : trip.named ? esc(trip.title) : 'Log the trip'}</h1><p class="muted"${!shared && tlSoon() ? ' hidden' : ''}>${shared ? 'Tap "I\'m here" when you arrive somewhere. Everyone on the trip sees it. It is saved on this phone first, signal or not.' : 'Tap "I\'m here" when you arrive somewhere. It is saved on this phone straight away, signal or not.'}</p><div id="tg-bar">${tgBarHtml()}${shared ? tgPeopleHtml() : ''}</div></header>` +
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="tl-map" aria-label="Map of the places logged"></div></div><div class="chips story-days" id="tl-days" role="tablist"></div></div>` +
     `<div class="story-timeline lg-panel" id="tl-panel"></div></div>${footer()}</div>`;
   const map = (TL.map = L.map('tl-map', {
@@ -382,6 +382,7 @@ function tlMap() {
     color = tlInk(),
     pts = list.map((s) => [s.lat, s.lon]);
   layer.clearLayers();
+  if (!TL.catch && TL.day === tlToday() && tlSoon()) return tlSoonMap(color);
   if (pts.length > 1) L.polyline(pts, { color, weight: 3, opacity: 0.9 }).addTo(layer);
   list.forEach((s, i) =>
     L.marker([s.lat, s.lon], {
@@ -415,6 +416,37 @@ function tlMap() {
     maxZoom: 15,
     animate: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   });
+}
+// Before the trip the map shows the road ahead: the trip's cities in order, named, dashed between,
+// in place of a close-up of the first city with nothing on it.
+function tlSoonMap(color) {
+  const { map, layer } = TL,
+    cities = S.trip.map((id) => C[id]).filter(Boolean),
+    pts = cities.map((c) => [c.lat, c.lon]);
+  if (!pts.length) return;
+  if (pts.length > 1)
+    L.polyline(pts, { color, weight: 3, opacity: 0.8, dashArray: '2 8' }).addTo(layer);
+  cities.forEach((c, i) =>
+    L.marker([c.lat, c.lon], {
+      title: c.name,
+      keyboard: false,
+      icon: L.divIcon({
+        className: '',
+        html: `<div class="st-pin tl-soon-pin" style="--day:${color}">${i + 1}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      }),
+    }).addTo(layer),
+  );
+  // Names as layers of their own, so clearing the layer takes them too.
+  cities.forEach((c) =>
+    L.tooltip({ permanent: true, direction: 'right', offset: [14, 0], className: 'tl-soon-tip' })
+      .setLatLng([c.lat, c.lon])
+      .setContent(esc(c.name))
+      .addTo(layer),
+  );
+  if (pts.length === 1) return map.setView(pts[0], 10, { animate: false });
+  map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 10, animate: false });
 }
 
 // Every change goes through here: snapshot, change, save, redraw, and offer to undo. On a shared
