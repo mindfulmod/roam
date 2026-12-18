@@ -10625,3 +10625,49 @@ img.ph-filled {
   bottom: 10px;
   right: 10px;
 }
+
+/* City page: the section tabs ride under the top bar before the real ones are reached. */
+.city-jump {
+  display: none;
+}
+@media (max-width: 760px) {
+  .city-jump:not([hidden]) {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: space-around;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 14px #22201d14;
+    animation: city-jump-in 0.18s ease-out;
+  }
+  .city-jump button {
+    flex: 1;
+    min-height: 46px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .city-jump button.active {
+    color: var(--teal);
+    border-color: var(--teal);
+  }
+}
+@keyframes city-jump-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-jump:not([hidden]) {
+    animation: none;
+  }
+}

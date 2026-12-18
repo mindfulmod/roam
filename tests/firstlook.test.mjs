@@ -40,3 +40,22 @@ test('the sample feed says its friends are made up, and the sample avatar waits 
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('on a phone the city sections ride under the top bar and a tap lands on that list', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/barcelona' });
+  const bar = page.locator('.city-jump');
+  assert.equal(await bar.evaluate((n) => n.hidden), true, 'shown over the cover');
+  await page.evaluate(() => scrollTo(0, 700));
+  await page.waitForFunction(() => !document.querySelector('.city-jump').hidden);
+  await bar.locator('[data-tab="food"]').click();
+  await page.waitForFunction(
+    () => document.querySelector('.citytabs .active')?.dataset.tab === 'food',
+  );
+  const top = await page.evaluate(
+    () => document.querySelector('.citytabs').getBoundingClientRect().top,
+  );
+  assert.ok(Math.abs(top - 54) < 6, `the tabs sit at ${top}, not under the top bar`);
+  assert.equal(await bar.evaluate((n) => n.hidden), true, 'two tab rows at once');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

@@ -133,9 +133,18 @@ function route() {
       placeQuery = '';
     }
     renderCity(parts[1], tab);
+    const jumped = cityJump;
+    cityJump = false;
+    if (jumped && !keep) {
+      const now = cityTabsSpot();
+      if (now) window.scrollTo({ top: now.top, behavior: 'instant' });
+    }
     if (keep) {
       const now = cityTabsSpot();
-      window.scrollTo({ top: now && keep.y > keep.top ? now.top : keep.y, behavior: 'instant' });
+      window.scrollTo({
+        top: now && (keep.y > keep.top || jumped) ? now.top : keep.y,
+        behavior: 'instant',
+      });
     }
   } else if (parts[0] === 'map') renderMap(parts[1] || '');
   else if (parts[0] === 'trip') renderTrip();
