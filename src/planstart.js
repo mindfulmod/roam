@@ -62,8 +62,7 @@ function psPanel(st) {
     const move = transferDays();
     return `<ul class="ps-days">${rows}</ul><p class="ps-line">${icon('route')}${totalDays() + move} days${move ? ` · ${move} on the move` : ''}</p><button class="btn small" data-action="ps-ok" data-id="pl-days">${icon('check')} Looks good</button>`;
   }
-  if (st.key === 'dates')
-    return `<label class="ps-date">${icon('calendar')}<span>First day</span><input type="date" id="plan-date" value="${esc(S.startDate)}" min="${tlToday()}"></label>`;
+  if (st.key === 'dates') return psDatesHtml();
   const from = budgetOrigin()?.name,
     to = C[S.trip[0]]?.name,
     flights = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
@@ -85,6 +84,112 @@ function psPanel(st) {
         }</li>`,
     )
     .join('')}</ol>${bwExtraHtml()}`;
+}
+
+// ---------- Dates: pick a month by how it will feel, then the day ----------
+// A bare date box asks "when?" with nothing to go on. Above it, the next twelve months as small
+// tickets for this trip's cities: a star when every city is at its best, the weather that month
+// usually brings (storm, heat, cold, rain) and a queue when it is peak season. One tap puts the
+// first day on a Saturday in that month (or the same day of the month you had); the box below
+// fine-tunes it, and the trip's last day shows right away.
+const PS_CROWD = 'LSHP';
+function psMonthList() {
+  const t = new Date(tlToday() + 'T12:00:00Z'),
+    out = [];
+  // Late in a month, this month is nearly gone: start with the next one.
+  let y = t.getUTCFullYear(),
+    m = t.getUTCMonth() + 1 + (t.getUTCDate() > 20 ? 1 : 0);
+  for (let i = 0; i < 12; i++, m++) {
+    if (m > 12) ((m = 1), y++);
+    out.push({ y, m });
+  }
+  return out;
+}
+function psMonthInfo(m) {
+  const cs = S.trip.map((id) => C[id]).filter(Boolean),
+    w = cs.map((c) => (typeof wxMonth === 'function' ? wxMonth(c, m) : {})),
+    crowd = Math.max(...cs.map((c) => PS_CROWD.indexOf(COSTS.seasons?.[c.id]?.[m - 1] || 'S'))),
+    storm = w.some((d) => d.storm),
+    heat = Math.max(0, ...w.map((d) => d.heat || 0)),
+    cold = Math.max(0, ...w.map((d) => d.cold || 0)),
+    wet = w.some((d) => d.wet);
+  return {
+    best: cs.length > 0 && cs.every((c) => bestIn(c, m)),
+    ico: storm ? 'storm' : heat ? 'thermo' : cold ? 'snow' : wet ? 'umbrella' : '',
+    say: [
+      cs.every((c) => bestIn(c, m)) && 'best time',
+      storm && 'storm season',
+      heat === 2 ? 'very hot' : heat && 'hot',
+      cold && 'freezing',
+      wet && 'rainy season',
+      crowd >= 3 ? 'peak crowds' : crowd === 2 ? 'busy' : crowd === 0 && 'quiet',
+    ].filter(Boolean),
+    peak: crowd >= 3,
+  };
+}
+// The first day a month ticket picks: the day of the month you had, else that month's first
+// Saturday; never earlier than a week from today.
+function psMonthDay(y, m) {
+  const pad = (n) => String(n).padStart(2, '0'),
+    soon = new Date(tlToday() + 'T12:00:00Z');
+  soon.setUTCDate(soon.getUTCDate() + 7);
+  const had = S.startDate ? Number(S.startDate.slice(8, 10)) : 0,
+    last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let d;
+  if (had && had <= last) d = new Date(Date.UTC(y, m - 1, had, 12));
+  else {
+    d = new Date(Date.UTC(y, m - 1, 1, 12));
+    d.setUTCDate(1 + ((6 - d.getUTCDay() + 7) % 7));
+  }
+  if (d < soon) d = soon;
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+}
+const psDay = (iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+function psDatesHtml() {
+  const on = S.startDate?.slice(0, 7),
+    list = psMonthList(),
+    names = S.trip.length === 1 ? C[S.trip[0]].name : 'your cities',
+    tiles = list
+      .map(({ y, m }, i) => {
+        const k = `${y}-${String(m).padStart(2, '0')}`,
+          x = psMonthInfo(m),
+          year = m === 1 && i > 0 ? `<i>${y}</i>` : '';
+        return `<li><button type="button" class="ps-mo${x.best ? ' best' : ''}${k === on ? ' on' : ''}" data-action="ps-month" data-id="${k}" aria-pressed="${k === on}" aria-label="${esc(`${PK_MONTH[m - 1]} ${y}${x.say.length ? ': ' + x.say.join(', ') : ''}`)}"><small aria-hidden="true">${PK_MONTH[m - 1]}${year}</small><span class="ps-mo-ic" aria-hidden="true">${x.best ? icon('star') : ''}${x.ico ? icon(x.ico) : ''}${x.peak ? icon('queue') : ''}</span></button></li>`;
+      })
+      .join(''),
+    span = rdDates();
+  // A small key for only the marks this trip's months show, one word each.
+  const marks = list.map(({ m }) => psMonthInfo(m)),
+    key = [
+      ['storm', 'Storms'],
+      ['thermo', 'Hot'],
+      ['snow', 'Freezing'],
+      ['umbrella', 'Rainy'],
+    ]
+      .filter(([ico]) => marks.some((x) => x.ico === ico))
+      .concat(marks.some((x) => x.peak) ? [['queue', 'Crowds']] : [])
+      .map(([ico, t]) => `<span>${icon(ico)}${t}</span>`)
+      .join('');
+  return `<p class="ps-mo-h">${icon('star')}<span>Best time for ${esc(names)}</span></p><ol class="ps-months" aria-label="Pick a month">${tiles}</ol>${key ? `<p class="ps-mo-key" aria-hidden="true">${key}</p>` : ''}<label class="ps-date">${icon('calendar')}<span>First day</span><input type="date" id="plan-date" value="${esc(S.startDate)}" min="${tlToday()}"></label>${
+    span
+      ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p><button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
+      : ''
+  }`;
+}
+function psPickMonth(k) {
+  const [y, m] = k.split('-').map(Number);
+  S.startDate = psMonthDay(y, m);
+  psOpen = 'dates';
+  persist();
+  const sy = window.scrollY;
+  renderTrip();
+  window.scrollTo(0, sy);
 }
 
 // The card, or nothing once every stop is done or the trip has started.
