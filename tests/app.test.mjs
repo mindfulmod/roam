@@ -2027,46 +2027,114 @@ test('festivals and summer tips: listed on Practical, named on Sights for the tr
   await page.close();
 });
 
-test('photos show whole: a tall photo in a wide frame is not cropped and sits on a blurred copy of itself', async () => {
-  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
-  const tall = await import('node:fs/promises').then((f) =>
-    f.readFile(path.join(root, 'tests/fixtures/tall.jpg')),
-  );
-  await page
-    .context()
-    .route(/upload\.wikimedia\.org/, (r) =>
-      r.fulfill({ status: 200, contentType: 'image/jpeg', body: tall }),
+// AM (Dec 2026): blurred fills around whole photos looked rough, made the place sheet's
+// thumbnails look blurred and left grey bars on the map. Photos now fill their frames, cropped
+// around the subject, and gallery slides take their photo's own shape.
+test('photos are sharp and fill their frames: no blurred fill, gallery slides shaped like their photos, crisp thumbnails', async () => {
+  for (const viewport of [PHONE, { width: 1280, height: 860 }]) {
+    const page = await openApp(browser, origin, { hash: '#/city/barcelona', viewport });
+    const tall = await import('node:fs/promises').then((f) =>
+      f.readFile(path.join(root, 'tests/fixtures/tall.jpg')),
     );
-  await page.reload();
-  await page.waitForFunction(() => document.querySelectorAll('img.ph-filled').length > 2, null, {
-    timeout: 15000,
-  });
-  // Photos that arrive together are measured a frame later, so give the last few that frame.
-  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 300))));
-  const r = await page.evaluate(() =>
-    [...document.querySelectorAll('img.photo')]
-      .filter(
-        (i) => i.complete && i.naturalWidth > 2 && i.clientWidth > 30 && !i.closest('.home-hero'),
-      )
-      .map((i) => {
-        const cover = getComputedStyle(i).objectFit === 'cover';
-        const loss =
-          1 -
-          Math.min(
-            i.naturalWidth / i.naturalHeight / (i.clientWidth / i.clientHeight),
-            i.clientWidth / i.clientHeight / (i.naturalWidth / i.naturalHeight),
-          );
-        return { cover, loss, fill: Boolean(i.parentElement.querySelector(':scope > .ph-fill')) };
+    const asked = [];
+    await page.context().route(/upload\.wikimedia\.org/, (r) => {
+      asked.push(r.request().url());
+      r.fulfill({ status: 200, contentType: 'image/jpeg', body: tall });
+    });
+    await page.reload();
+    await page.waitForSelector('#app .placecard img.photo');
+    await page.evaluate(() => openPlace('barcelona-sagrada-familia'));
+    const scope = page.locator('[data-gscope][data-place]');
+    await scope.locator('.gslide[data-k="1"][style*="--r"] > img').waitFor({ state: 'attached' });
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll('[data-place] .gthumb img').length > 2 &&
+        [...document.querySelectorAll('[data-place] .gthumb img')].every((i) => i.complete),
+      null,
+      { timeout: 15000 },
+    );
+    await page.evaluate(
+      () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 300))),
+    );
+    const r = await page.evaluate(() => ({
+      fills: document.querySelectorAll('.ph-fill, img.ph-fit, img.ph-filled').length,
+      contained: [...document.querySelectorAll('img.photo')].filter(
+        (i) => getComputedStyle(i).objectFit === 'contain' && !i.closest('.viewer'),
+      ).length,
+      slides: [...document.querySelectorAll('[data-place] .gslide')].map((s) => {
+        const img = s.querySelector('img');
+        return {
+          r: Number(s.style.getPropertyValue('--r')),
+          box: s.clientWidth / s.clientHeight,
+          capped: s.clientWidth >= s.parentElement.clientWidth - 1,
+          cover: img ? getComputedStyle(img).objectFit : 'cover',
+        };
       }),
-  );
-  assert.ok(r.length > 3, 'photos loaded');
-  assert.deepEqual(
-    r.filter((x) => x.cover && x.loss > 0.08),
-    [],
-    'no photo loses more than a sliver',
-  );
-  assert.ok(r.filter((x) => x.fill).length > 2, 'contained photos have the blurred fill');
-  assert.deepEqual(page.errors, []);
+      thumbs: [...document.querySelectorAll('[data-place] .gthumb img')].map((i) => ({
+        w: i.clientWidth,
+        h: i.clientHeight,
+        bw: i.parentElement.clientWidth,
+        fit: getComputedStyle(i).objectFit,
+        src: i.currentSrc || i.src,
+        mask: getComputedStyle(i).maskImage || getComputedStyle(i).webkitMaskImage || 'none',
+        filter: getComputedStyle(i).filter,
+      })),
+    }));
+    assert.equal(r.fills, 0, 'no blurred fill anywhere');
+    assert.equal(r.contained, 0, 'no photo sits in a frame with bars around it');
+    assert.ok(r.slides.length > 2, 'gallery slides');
+    for (const s of r.slides.filter((x) => x.r)) {
+      assert.equal(s.cover, 'cover');
+      // A slide is as wide as its photo at the gallery's height, unless the gallery is narrower.
+      if (!s.capped) assert.ok(Math.abs(s.box / s.r - 1) < 0.03, `slide shaped ${s.box} vs ${s.r}`);
+    }
+    assert.ok(r.thumbs.length > 2, 'thumbnails');
+    for (const t of r.thumbs) {
+      assert.equal(t.fit, 'cover', 'a thumbnail fills its square');
+      assert.ok(t.w >= t.bw - 1 && t.h >= t.bw - 1, 'the photo fills the whole thumbnail');
+      assert.equal(t.mask, 'none', 'no faded edges');
+      assert.doesNotMatch(t.filter, /blur/);
+      // Sharp on a 3x phone screen: the file is at least 3 times as wide as the thumbnail.
+      const w = Number(/\/(\d+)px-[^/]+$/.exec(t.src)?.[1] || 0);
+      if (w) assert.ok(w >= 3 * t.bw, `thumbnail file ${w}px for a ${t.bw}px square`);
+    }
+    // Stepping through: the count follows every photo to the last, even where several fit at once.
+    const n = r.slides.length;
+    for (let i = 1; i < n; i++) await scope.locator('.gnav.next').click();
+    await page.waitForFunction(
+      (n) => document.querySelector('[data-place] .gcount')?.textContent === `${n} / ${n}`,
+      n,
+    );
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+});
+
+test('a photo whose small copy is missing shows the full photo, not its drawing', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.waitForSelector('.feeltile');
+  await page.route(/\/images\/photos\/s\//, (r) => r.fulfill({ status: 404, body: '' }));
+  const ok = await page.evaluate(async () => {
+    // The deploy makes small copies (images/photos/s/); here there are none, as if one were missing.
+    PHOTO['athens-avit'].s = 960;
+    const box = document.createElement('div');
+    box.style.width = '180px';
+    box.innerHTML = photoTag('athens-avit', '', false, true);
+    document.body.append(box);
+    const img = box.querySelector('img');
+    await new Promise((done) => setTimeout(done, 1500));
+    const now = box.querySelector('img');
+    return {
+      img: Boolean(now),
+      drawn: Boolean(box.querySelector('.nophoto')),
+      w: now?.naturalWidth,
+      src: now?.currentSrc,
+      same: img === now,
+    };
+  });
+  assert.equal(ok.drawn, false, 'not swapped for the drawing');
+  assert.ok(ok.w > 100, 'the full photo loaded');
+  assert.doesNotMatch(ok.src, /\/s\//);
   await page.context().close();
 });
 

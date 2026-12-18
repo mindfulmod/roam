@@ -458,10 +458,18 @@ function photoSrc(p, lazy, small) {
     if (imgs.length) fit(imgs);
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+// A photo's own soft colour while it loads, and its focus point (data/photo-look.json), so a crop
+// keeps the subject.
+function photoStyle(p) {
+  const st = [];
+  if (/^#[0-9a-f]{6}$/.test(p.tone || '')) st.push(`background-color:${p.tone}`);
+  if (Array.isArray(p.f)) st.push(`object-position:${p.f[0]}% ${p.f[1]}%`);
+  return st.length ? ` style="${st.join(';')}"` : '';
+}
 function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)
-    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}"${P[id] ? ` data-pa="${esc(id)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async"${/^#[0-9a-f]{6}$/.test(p.tone || '') ? ` style="background-color:${p.tone}"` : ''}>`;
+    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}"${P[id] ? ` data-pa="${esc(id)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async"${photoStyle(p)}>`;
   // A place with no free photo gets a drawing in the app's own style (02-placeart.js), never a
   // borrowed image and never an empty box.
   const x = P[id];

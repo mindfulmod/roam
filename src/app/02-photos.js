@@ -1,6 +1,6 @@
 // Extra photos per place/city from Wikimedia Commons (hotlinked thumbnails, loaded on demand).
 // data/gallery.json stores each photo as [file, hash, width, height, author, licence].
-const galleryEntry = ([f, hh, w, h, a, l]) => ({ f, hh, w, h, a, l });
+const galleryEntry = ([f, hh, w, h, a, l, fx]) => ({ f, hh, w, h, a, l, fx });
 const GALLERY = Object.fromEntries(
   Object.entries(DATA.gallery || {}).map(([id, list]) => [id, list.map(galleryEntry)]),
 );
@@ -41,7 +41,7 @@ function galleryUrl(g, w = 960) {
 // sideways strip at once, so these wait (data-src) until the swipe gets near (galleryWake).
 function galleryImg(g, lazy = true, sizes = '(max-width: 700px) 100vw, 760px', later = false) {
   const p = later ? 'data-' : '';
-  return `<img class="photo" ${p}src="${esc(galleryUrl(g, 960))}" ${p}srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery">`;
+  return `<img class="photo" ${p}src="${esc(galleryUrl(g, 960))}" ${p}srcset="${esc(galleryUrl(g, 500))} 500w, ${esc(galleryUrl(g, 960))} 960w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(g.f.replace(/\.[a-z]+$/i, '').replace(/[_-]+/g, ' '))}" ${lazy ? 'loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" data-drop="gallery"${g.fx ? ` style="object-position:${focusPos(g.fx)}"` : ''}>`;
 }
 function galleryCredit(g) {
   const page = 'https://commons.wikimedia.org/wiki/File:' + commonsName(g.f);
@@ -68,27 +68,29 @@ function galleryHero(id, firstSlide, label) {
   return galleryCarousel(id, firstSlide, label);
 }
 // One thumbnail button. A Commons thumbnail that fails to load drops out of the strip.
-function galleryThumb(src, i, n, commons) {
-  return `<button class="gthumb${i ? '' : ' on'}" data-action="gal-thumb" data-i="${i}" aria-label="Photo ${i + 1} of ${n}"${i ? '' : ' aria-current="true"'}><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${commons ? ' data-drop="thumb"' : ''}></button>`;
+function galleryThumb(src, i, n, commons, f) {
+  return `<button class="gthumb${i ? '' : ' on'}" data-action="gal-thumb" data-i="${i}" aria-label="Photo ${i + 1} of ${n}"${i ? '' : ' aria-current="true"'}><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${commons ? ' data-drop="thumb"' : ''}${f ? ` style="object-position:${focusPos(f)}"` : ''}></button>`;
 }
 // The thumbnail strip under a place's carousel. `first` is the main visual's image URL.
 function galleryThumbs(id, first) {
   const gal = galleryFor(id),
     n = gal.length + 1;
   if (!gal.length) return '';
-  return `<div class="gthumbs" role="group" aria-label="Choose a photo">${first ? galleryThumb(first, 0, n) : ''}${gal.map((g, i) => galleryThumb(galleryUrl(g, 250), i + 1, n, true)).join('')}</div>`;
+  return `<div class="gthumbs" role="group" aria-label="Choose a photo">${first ? galleryThumb(first, 0, n, false, PHOTO[id]?.f) : ''}${gal.map((g, i) => galleryThumb(galleryUrl(g, 250), i + 1, n, true, g.fx)).join('')}</div>`;
 }
+// A slide's shape, when the photo's is known before it loads (gallery rows carry their size).
+const slideShape = (r) => (r > 0 ? ` style="--r:${(+r).toFixed(3)}"` : '');
 // Swipeable carousel: first slide is the existing main visual, then the Commons photos.
 function galleryCarousel(id, firstSlide, label) {
   const gal = galleryFor(id),
     open = (i) =>
       `data-action="gal-open" data-id="${id}" data-i="${i}" role="button" tabindex="-1" aria-label="View photo ${i + 1} full screen"`;
   const slides =
-    `<figure class="gslide" data-gslide data-k="0" id="place-visual-main" ${open(0)}>${firstSlide}</figure>` +
+    `<figure class="gslide" data-gslide data-k="0" id="place-visual-main" ${open(0)}${slideShape(PHOTO[id]?.r)}>${firstSlide}</figure>` +
     gal
       .map(
         (g, i) =>
-          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}>${galleryImg(g, true, undefined, i > 0)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+          `<figure class="gslide" data-gslide data-k="${i + 1}" ${open(i + 1)}${slideShape(g.w / g.h)}>${galleryImg(g, true, undefined, i > 0)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
       )
       .join('');
   // A drawing alone has nothing more to see full screen, so it carries no expand mark.
@@ -108,7 +110,11 @@ function galleryGo(scope, i) {
   const slides = t.querySelectorAll('[data-gslide]');
   i = Math.max(0, Math.min(slides.length - 1, i));
   galleryWake(t, i);
-  t.scrollTo({ left: slides[i].offsetLeft, behavior: smoothly() });
+  t.dataset.want = i;
+  const left = Math.min(slides[i].offsetLeft - slides[0].offsetLeft, t.scrollWidth - t.clientWidth);
+  // Near the end the gallery may already be as far as it goes: nothing scrolls, so say it here.
+  if (Math.abs(left - t.scrollLeft) < 2) gallerySync(t, i);
+  else t.scrollTo({ left, behavior: smoothly() });
 }
 // Thumbnails keep the number of the photo they show, so a photo that fails to load can drop
 // out without the strip pointing at the wrong slide.
@@ -147,6 +153,15 @@ document.addEventListener(
         !img.classList.contains('vw-img') &&
         !img.dataset.dead
       ) {
+        // The app's own photo has a small copy made at deploy: if that copy is missing, the full
+        // photo is still there, so try it once before giving up (Street food once showed its
+        // drawing on home for this).
+        if (img.srcset && !img.dataset.retry && /^images\/photos\//.test(img.getAttribute('src'))) {
+          img.dataset.retry = '1';
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          return;
+        }
         img.dataset.dead = '1';
         // A place's own photo that cannot load turns into its drawing, so nothing looks broken.
         const x = P[img.dataset.pa];
@@ -165,68 +180,36 @@ document.addEventListener(
   },
   true,
 );
-// Whole photos (AM, Dec 2026): a photo whose shape differs from its frame by more than a sliver
-// is shown whole (object-fit: contain) instead of cropped, and the space around it is filled with
-// a soft, blurred copy of the same picture so cards and rows keep their tidy shapes. The copy
-// reuses the file the browser already has, so it costs no download. Photos that nearly match
-// their frame stay edge to edge, since cropping a few percent hides nothing.
-const PH_FIT_SKIP = '.home-hero,.hq,.st-tap-bg,.vw-slide,.vw-thumb,.map-dot,[data-crop]';
-const PH_FIT_LOSS = 0.08;
-const PH_FIT_IMGS = 'img.photo, img.art, img.tl-photo, .gthumb img, .ranking-thumb img';
-// Measuring and changing are split so a batch of photos reads every size first and then writes,
-// in one layout pass: mixing the two forced a fresh layout per photo (~0.4 s on a slow phone).
+// How photos meet their frames (AM, Dec 2026). A blurred copy used to fill the space around
+// whole photos; it looked rough, shrank thumbnails into soft slivers and left grey bars where it
+// could not reach. Now:
+//  - Gallery slides (place sheet, city page) take their photo's own shape, so every photo shows
+//    whole and edge to edge, with the next one peeking in beside it (galleryShape).
+//  - Every other frame is filled, cropped around the photo's subject: its focus point from
+//    data/photo-look.json (scripts/photo-look.mjs) where known, else a tall photo keeps its upper
+//    part (towers, faces, mountain tops) and a wide one its middle. The whole photo is one tap
+//    away in the gallery or the full-screen viewer.
+const PH_FIT_IMGS = '[data-gslide] > img, .map-popup > img.photo';
+// A focus point as an object-position: [x, y] in percent of the photo.
+const focusPos = (f) => (Array.isArray(f) ? `${f[0]}% ${f[1]}%` : '');
+// Only gallery slides need measuring: one whose photo's shape was not known when it was drawn
+// takes it once the photo arrives. Reads come before writes for a whole batch (one layout pass).
+// The map's photo popup on wide screens grows taller for a tall photo, so a tower keeps its top.
 function photoFitMeasure(img) {
-  if (img.dataset.dead || img.closest(PH_FIT_SKIP)) return null;
-  const w = img.clientWidth,
-    h = img.clientHeight,
-    nw = img.naturalWidth,
+  const box = img.parentElement?.matches('[data-gslide]') ? img.parentElement : img;
+  if (box.style.getPropertyValue('--r')) return null;
+  const nw = img.naturalWidth,
     nh = img.naturalHeight;
-  // A frame that is not drawn yet (a folded sheet, a slide not woken) is checked when it shows.
-  if (!w || !h || nw < 3 || nh < 3) return null;
-  const nr = nw / nh,
-    br = w / h,
-    fit = 1 - Math.min(nr / br, br / nr) > PH_FIT_LOSS;
-  const box = img.parentElement,
-    m = { img, fit, box, old: box?.querySelector(':scope > .ph-fill') };
-  if (!fit || !box || box.matches('[data-gtrack], .tl-strip')) return m;
-  // The blurred copy only goes behind photos that fill their frame; others get the plain tone.
-  const r = box.getBoundingClientRect(),
-    ir = img.getBoundingClientRect();
-  if (Math.abs(r.width - ir.width) > 2 || Math.abs(r.height - ir.height) > 2) return m;
-  const src = img.currentSrc || img.src;
-  if (!src || src.startsWith('data:image/gif')) return m;
-  const cs = getComputedStyle(box);
-  // The photo's own edges melt into the blur instead of stopping at a hard line: a band across
-  // the top and bottom (a wide photo) or down the sides (a tall one), as wide as the gap.
-  const wide = nr > br;
-  m.fill = {
-    src,
-    static: cs.position === 'static',
-    // Frames that do not round their own corners take the photo's.
-    radius: parseFloat(cs.borderRadius) ? '' : getComputedStyle(img).borderRadius,
-    wide,
-    gap: wide ? (h - w / nr) / 2 : (w - h * nr) / 2,
-  };
-  return m;
+  return nw > 2 && nh > 2 ? { slide: box, r: nw / nh } : null;
 }
 function photoFitApply(m) {
   if (!m) return;
-  const { img, fit, box, old, fill } = m;
-  img.classList.toggle('ph-fit', fit);
-  img.classList.remove('ph-filled', 'ph-lb', 'ph-pb');
-  if (!fit) return old?.remove();
-  if (!fill) return;
-  const f = old || document.createElement('i');
-  f.className = 'ph-fill';
-  f.setAttribute('aria-hidden', 'true');
-  if (!old) f.append(document.createElement('i'));
-  f.firstChild.style.backgroundImage = `url("${fill.src.replace(/"/g, '%22')}")`;
-  if (img.style.backgroundColor) f.style.backgroundColor = img.style.backgroundColor;
-  if (fill.static) box.style.position = 'relative';
-  if (fill.radius) f.style.borderRadius = fill.radius;
-  if (!old) box.prepend(f);
-  img.style.setProperty('--ph-a', Math.max(0, fill.gap).toFixed(1) + 'px');
-  img.classList.add('ph-filled', fill.wide ? 'ph-lb' : 'ph-pb');
+  galleryShape(m.slide, m.r);
+  if (m.slide.matches('.map-popup > img')) mapPopupRefit();
+}
+// A gallery slide as wide as its photo is at the gallery's height (never wider than the gallery).
+function galleryShape(slide, r) {
+  slide.style.setProperty('--r', r.toFixed(3));
 }
 const photoFitAll = (imgs) => imgs.map(photoFitMeasure).forEach(photoFitApply);
 const phFitQueue = new Set();
@@ -234,6 +217,10 @@ function photoFitQueued() {
   const list = [...phFitQueue].filter((i) => i.isConnected);
   phFitQueue.clear();
   photoFitAll(list);
+  // Narrow (tall) slides leave room for more photos in view than the one scrolled to: those
+  // start loading too.
+  for (const t of new Set(list.map((i) => i.closest('[data-gtrack]')).filter(Boolean)))
+    galleryWake(t, galleryIndex(t));
 }
 document.addEventListener(
   'load',
@@ -246,15 +233,6 @@ document.addEventListener(
   },
   true,
 );
-// A turned phone or resized window changes frame shapes, so photos are checked again.
-let phFitTimer = 0;
-addEventListener('resize', () => {
-  clearTimeout(phFitTimer);
-  phFitTimer = setTimeout(
-    () => photoFitAll([...document.querySelectorAll(PH_FIT_IMGS)].filter((i) => i.complete)),
-    200,
-  );
-});
 function galleryDrop(img) {
   const slide = img.closest('[data-gslide],.cityphoto,.gtile'),
     scope = img.closest('[data-gscope]');
@@ -290,13 +268,30 @@ function galleryDrop(img) {
   });
 }
 const galleryDropWait = new Set();
+// The slide in view: the one whose left edge is nearest where the gallery is scrolled to. Slides
+// take their photos' shapes, so near the end several fit at once and the gallery cannot scroll
+// the later ones to its left edge: there, the one asked for (a thumbnail or arrow) counts, else
+// the last.
 function galleryIndex(t) {
-  return Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+  const slides = t.querySelectorAll('[data-gslide]'),
+    x = t.scrollLeft,
+    n = slides.length;
+  if (!n) return 0;
+  const base = slides[0].offsetLeft;
+  let best = 0;
+  for (let j = 1; j < n; j++)
+    if (Math.abs(slides[j].offsetLeft - base - x) < Math.abs(slides[best].offsetLeft - base - x))
+      best = j;
+  if (n > 1 && x > 0 && x >= t.scrollWidth - t.clientWidth - 2) {
+    const want = Number(t.dataset.want);
+    return want >= best && want < n ? want : n - 1;
+  }
+  return best;
 }
 // Starts loading the slides next to the one in view (see galleryImg's `later`).
 function galleryWake(t, i) {
   const slides = t.querySelectorAll('[data-gslide]');
-  for (let j = Math.max(0, i - 1); j <= i + 2 && j < slides.length; j++)
+  for (let j = Math.max(0, i - 1); j <= i + 3 && j < slides.length; j++)
     for (const img of slides[j].querySelectorAll('img[data-src]')) {
       img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
@@ -308,28 +303,30 @@ document.addEventListener(
   'scroll',
   (e) => {
     const t = e.target;
-    if (!(t instanceof Element) || !t.matches('[data-gtrack]')) return;
-    const scope = galleryScope(t),
-      i = galleryIndex(t),
-      n = t.querySelectorAll('[data-gslide]').length;
-    galleryWake(t, i);
-    const c = scope.querySelector('.gcount'),
-      k = t.querySelectorAll('[data-gslide]')[i]?.dataset.k;
-    if (c) c.textContent = `${i + 1} / ${n}`;
-    scope.querySelectorAll('.gthumb').forEach((b) => {
-      const on = b.dataset.i === k;
-      b.classList.toggle('on', on);
-      if (!on) return b.removeAttribute('aria-current');
-      b.setAttribute('aria-current', 'true');
-      const strip = b.parentElement;
-      strip.scrollTo({
-        left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2,
-        behavior: smoothly(),
-      });
-    });
+    if (t instanceof Element && t.matches('[data-gtrack]')) gallerySync(t, galleryIndex(t));
   },
   true,
 );
+// The count and thumbnails follow the slide in view.
+function gallerySync(t, i) {
+  const scope = galleryScope(t),
+    n = t.querySelectorAll('[data-gslide]').length;
+  galleryWake(t, i);
+  const c = scope.querySelector('.gcount'),
+    k = t.querySelectorAll('[data-gslide]')[i]?.dataset.k;
+  if (c) c.textContent = `${i + 1} / ${n}`;
+  scope.querySelectorAll('.gthumb').forEach((b) => {
+    const on = b.dataset.i === k;
+    b.classList.toggle('on', on);
+    if (!on) return b.removeAttribute('aria-current');
+    b.setAttribute('aria-current', 'true');
+    const strip = b.parentElement;
+    strip.scrollTo({
+      left: b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2,
+      behavior: smoothly(),
+    });
+  });
+}
 document.addEventListener('keydown', (e) => {
   const t = e.target;
   if (!(t instanceof Element) || !t.matches('[data-gtrack]')) return;
@@ -348,7 +345,7 @@ function cityPhotos(c) {
   const slides = gal
     .map(
       (g, i) =>
-        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}>${galleryImg(g, true, '(max-width: 700px) 100vw, 900px', i > 1)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
+        `<figure class="gslide" data-gslide data-k="${i}" ${open(i)}${slideShape(g.w / g.h)}>${galleryImg(g, true, '(max-width: 700px) 100vw, 900px', i > 1)}<figcaption class="photo-caption">${galleryCredit(g)}</figcaption></figure>`,
     )
     .join('');
   const nav =
@@ -357,7 +354,7 @@ function cityPhotos(c) {
       : '';
   const thumbs =
     n > 1
-      ? `<div class="gthumbs" role="group" aria-label="Choose a photo">${gal.map((g, i) => galleryThumb(galleryUrl(g, 250), i, n, true)).join('')}</div>`
+      ? `<div class="gthumbs" role="group" aria-label="Choose a photo">${gal.map((g, i) => galleryThumb(galleryUrl(g, 250), i, n, true, g.fx)).join('')}</div>`
       : '';
   return `<section class="cityphotos" aria-label="Photos of ${esc(c.name)}" data-gscope><div class="cityphotos-head"><h3>${icon('camera')} See what to expect</h3><small>${n} photos · Wikimedia Commons</small></div><div class="citygallery"><div class="gtrack" tabindex="0" aria-label="Photos of ${esc(c.name)}" data-gtrack>${slides}</div>${nav}</div>${thumbs}</section>`;
 }
@@ -532,7 +529,10 @@ function closeViewer(how = 'user') {
   // Leave the sheet's carousel on the photo you were last looking at.
   const t = v.scope?.querySelector('[data-gtrack]');
   const s = t?.querySelectorAll('[data-gslide]')[v.i];
-  if (s) t.scrollLeft = s.offsetLeft;
+  if (s) {
+    t.dataset.want = v.i;
+    t.scrollLeft = s.offsetLeft - t.querySelector('[data-gslide]').offsetLeft;
+  }
   if (how !== 'swap' && v.focus?.isConnected) v.focus.focus({ preventScroll: true });
   if (v.history && how !== 'history' && history.state?.roamViewer) history.back();
 }

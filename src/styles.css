@@ -1627,6 +1627,10 @@ small {
 }
 .map-popup img {
   height: 110px;
+}
+/* A tall photo gets a taller frame (--r set on load, see photoFit). */
+.map-popup > img.photo[style*='--r'] {
+  height: clamp(110px, calc(215px / var(--r)), 200px);
   border-radius: 7px;
   margin-bottom: 9px;
 }
@@ -9323,9 +9327,6 @@ img.photo {
 :root {
   --waiting: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20180%20180%27%20preserveAspectRatio=%27xMidYMid%20slice%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23c8501f%27%20stroke-width=%271.1%27%20stroke-opacity=%27.12%27%3E%3Cpath%20d=%27M-10%2026c34-14%2058%2010%2094%200s62-22%20106-6%27/%3E%3Cpath%20d=%27M-10%2044c36-12%2060%2012%2096%202s60-20%20104-4%27/%3E%3Cpath%20d=%27M-10%20136c30%2010%2056-14%2090-6s64%2022%20110%208%27/%3E%3Cpath%20d=%27M-10%20154c32%208%2058-12%2092-4s62%2020%20108%206%27/%3E%3C/g%3E%3Cg%20fill=%27none%27%20stroke=%27%23c8501f%27%20stroke-linecap=%27round%27%3E%3Cpath%20d=%27M-10%20104c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.2%27%20stroke-width=%271.4%27/%3E%3Cpath%20d=%27M-10%2092c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.2%27%20stroke-width=%271.4%27/%3E%3Cpath%20d=%27M-10%2098c44-6%2066-34%20100-34s58%2024%20100%2018%27%20stroke-opacity=%27.22%27%20stroke-width=%271.2%27%20stroke-dasharray=%275%207%27/%3E%3C/g%3E%3C/svg%3E');
 }
-img.ph-fit {
-  background-image: none;
-}
 .skel-page {
   display: grid;
   gap: 14px;
@@ -10333,59 +10334,41 @@ details.unfit > p.muted {
     color: var(--teal);
   }
 }
-/* ---------- Whole photos (see photoFit in 02-photos.js) ---------- */
-img.ph-fit {
-  object-fit: contain !important;
+/* ---------- How photos meet their frames (see photoFit in 02-photos.js) ---------- */
+/* Frames are filled and cropped around the subject. Without a focus point of its own
+   (photo-look.json), a tall photo keeps its upper part and a wide one its middle. */
+img.photo,
+img.tl-photo,
+.ranking-thumb img,
+.gthumb img {
+  object-position: 50% 38%;
 }
-/* Photos without a tone of their own sit on a soft neutral; with the blurred copy behind them,
-   on nothing. */
-img.ph-fit:not([style*='background-color']) {
-  background: var(--line);
+/* Gallery slides take their photo's own shape (--r, width over height): the whole photo shows,
+   edge to edge, and the next one peeks in beside it. Never wider than the gallery itself. */
+.gtrack {
+  gap: 4px;
 }
-img.ph-filled {
-  background: transparent !important;
+.gtrack > .gslide[style*='--r'] {
+  flex: 0 0 auto;
+  width: auto;
+  aspect-ratio: var(--r);
+  max-width: 100%;
 }
-:where(img.ph-fit) {
-  position: relative;
+.gtrack > .gslide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-/* The blurred copy spills past its frame so its edges stay solid; the frame trims it. */
-.ph-fill {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  background: var(--line);
-  pointer-events: none;
+/* One photo alone sits in the middle of its space on the page's own colour. */
+.gtrack.single {
+  justify-content: center;
 }
-.ph-fill > i {
-  position: absolute;
-  inset: -40px;
-  background: center / cover no-repeat;
-  filter: var(--photo-filter) blur(26px) saturate(1.15);
+/* A slide still waiting to load shows its tone, not a broken-image mark. */
+.gslide > img[data-src] {
+  visibility: hidden;
 }
-/* The photo fades into its blurred copy over the last few pixels of each open edge (--ph-a is
-   the gap beside the photo, set in photoFit), so there is no seam. */
-img.ph-filled.ph-lb {
-  --ph-mask: linear-gradient(
-    to bottom,
-    transparent var(--ph-a),
-    #000 calc(var(--ph-a) + 18px),
-    #000 calc(100% - var(--ph-a) - 18px),
-    transparent calc(100% - var(--ph-a))
-  );
-}
-img.ph-filled.ph-pb {
-  --ph-mask: linear-gradient(
-    to right,
-    transparent var(--ph-a),
-    #000 calc(var(--ph-a) + 18px),
-    #000 calc(100% - var(--ph-a) - 18px),
-    transparent calc(100% - var(--ph-a))
-  );
-}
-img.ph-filled {
-  -webkit-mask-image: var(--ph-mask);
-  mask-image: var(--ph-mask);
+.gtrack.single > .gslide[style*='--r'] {
+  background: transparent;
 }
 
 /* Easy reading: a trip day's route line sits at the same 13px floor as all other text. */

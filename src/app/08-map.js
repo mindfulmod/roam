@@ -99,6 +99,12 @@ function renderMap(id = '') {
     worldCopyJump: true,
     attributionControl: true,
   }).setView([21, 40], 2);
+  // A popup's photo can finish loading before the popup is on the page (it was already fetched
+  // for the pin), when the page-wide load listener cannot see it: shape it as the popup opens.
+  map.on('popupopen', (e) => {
+    const img = e.popup.getElement()?.querySelector('.map-popup > img.photo');
+    if (img?.complete) photoFitAll([img]);
+  });
   map.createPane('offline-outline');
   map.getPane('offline-outline').style.zIndex = '150';
   // The outline and the city dots are drawn on canvas rather than as hundreds of separate page
@@ -199,8 +205,20 @@ function mapItems() {
 function popupHtml(p, isCity) {
   return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
+// A popup whose photo arrived taller than the space it opened with: place it again and pan so
+// all of it is in view.
+function mapPopupRefit() {
+  for (const m of Object.values(mapMarkers))
+    if (m.isPopupOpen?.()) {
+      // Not update(): that draws the content again, a new photo, and so round in a loop.
+      const pp = m.getPopup();
+      pp._updateLayout?.();
+      pp._updatePosition?.();
+      pp._adjustPan?.();
+    }
+}
 // The phone map card: the same parts as the popup, with the photo on top in its own frame (so a
-// whole photo gets its blurred fill) and the rank tag on it, and one short line of words.
+// photo is cropped around its subject) and the rank tag on it, and one short line of words.
 function mapCardHtml(p, isCity, over) {
   return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
