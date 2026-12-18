@@ -50,9 +50,9 @@ test('pack: a list for this trip, from its weather and places', async () => {
   );
   assert.ok(rows.some((r) => /^Hat, gloves and scarf/.test(r)));
   assert.ok(!rows.some((r) => /^Sunscreen|^Light, airy/.test(r)), 'no summer things in winter');
-  // Eleven days: clothes for a week, washed once.
+  // Eleven days: clothes for a week, washed once on the day the trip picks (src/wash.js).
   const head = await page.textContent('.pk-sheet .pk-group h3');
-  assert.match(head, /Clothes for 7 days.*then wash once/);
+  assert.match(head, /Clothes for 7 days.*then wash on day \d+/);
   assert.equal(await page.textContent('.pk-clothes li:first-child b'), '7');
   // Ticks are kept with the plan.
   await page.click('.pk-clothes li:first-child label');

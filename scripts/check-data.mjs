@@ -599,6 +599,37 @@ for (const id of meta.cityOrder) {
     line(`loo ${id}`, 'refill', v.refill, 64);
   }
 }
+// Clean clothes (data/wash.json, src/wash.js): every guide country says the usual way to wash,
+// how clothes dry, and a rough price range (US dollars) per load, kilo, bag or piece.
+{
+  const cw = await readJson('data/wash.json'),
+    gc = await readJson('data/guide.json');
+  if (!cw.checked) err('wash: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!cw.countries[k]) err(`wash: no entry for ${k}`);
+  for (const [k, v] of Object.entries(cw.countries)) {
+    if (!gc.countries[k]) err(`wash: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['way', 'also', 'dry', 'usd', 'per', 'note'].includes(x))
+        err(`wash ${k}: unknown key ${x}`);
+    const ways = ['coin', 'drop', 'stay'];
+    if (!ways.includes(v.way)) err(`wash ${k}: way coin, drop or stay`);
+    if (v.also !== undefined && (!ways.includes(v.also) || v.also === v.way))
+      err(`wash ${k}: also is a second, different way`);
+    if (![0, 1, 2].includes(v.dry)) err(`wash ${k}: dry 0-2`);
+    if (!['load', 'kg', 'bag', 'piece'].includes(v.per))
+      err(`wash ${k}: per load, kg, bag or piece`);
+    if (
+      !Array.isArray(v.usd) ||
+      v.usd.length !== 2 ||
+      !(v.usd[0] > 0) ||
+      v.usd[1] < v.usd[0] ||
+      v.usd[1] > 40
+    )
+      err(`wash ${k}: usd [low, high], a rough price`);
+    if (v.note !== undefined && (typeof v.note !== 'string' || !v.note || v.note.length > 64))
+      err(`wash ${k}: note, one short line`);
+  }
+}
 // Driving here (data/drive.json, src/drive.js): every guide country says which side cars keep
 // (the same as the quick guide), what a Canadian licence needs, and a few short lines.
 {

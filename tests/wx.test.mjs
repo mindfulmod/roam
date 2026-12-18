@@ -182,7 +182,7 @@ test('wx: a forecast heatwave in a mild month shows in Today and opens the heat 
   await page.waitForSelector('.rd-today .wx-fc.on.heat');
   const chip = await page.textContent('.rd-today .wx-fc.on');
   assert.match(chip, /Heatwave tomorrow37° · usually \d+°/);
-    assert.ok(page.asked[0].includes('latitude=48.8'), 'asks for the city, not the traveller');
+  assert.ok(page.asked[0].includes('latitude=48.8'), 'asks for the city, not the traveller');
   await page.click('.rd-today .wx-fc.on');
   await page.waitForSelector('.wx-sheet [data-wx="heat"][open]');
   assert.match(await page.textContent('.wx-sheet .wx-fcline'), /37° tomorrow in Paris/);
