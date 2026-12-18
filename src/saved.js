@@ -206,7 +206,7 @@ function renderSaved() {
     const n = matchMedia('(min-width: 761px)').matches ? 3 : 4,
       mine = svTripStarters(n);
     $('#app').innerHTML =
-      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>${mine.length ? `For ${esc(tripTitle(S.trip))}` : 'Start with one of these'}</h2></div><div class="placegrid pics">${(mine.length
+      `<div class="wrap savedpage"><div class="pagehead"><div><h1>Saved</h1><p>Tap ${icon('heart')} on any place to keep it here.</p></div></div><div class="rowhead"><h2>${mine.length ? `For ${esc(tpCities(S.trip))}` : 'Start with one of these'}</h2></div><div class="placegrid pics">${(mine.length
         ? mine
         : starterPlaces(n)
       )

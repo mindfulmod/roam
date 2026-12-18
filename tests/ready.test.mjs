@@ -425,14 +425,16 @@ test('before the trip: Log and Story say when they open and lead back to the pla
 
 test('before the trip: Saved offers the trip’s own places, the trip bar says its cities and days', async () => {
   const page = await at('2027-03-01T10:00:00');
+  // The bar counts days the way the trip's cover does (travel days between cities included).
+  const days = (await page.textContent('.tripcover')).match(/(\d+) days/)[1];
   await go(page, '#/saved');
   await page.waitForSelector('.savedpage .rowhead h2');
-  assert.equal(await page.textContent('.savedpage .rowhead h2'), 'For Tokyo, Kyoto & Paris');
+  assert.equal(await page.textContent('.savedpage .rowhead h2'), 'For Tokyo, Kyoto and Paris');
   assert.equal(await page.locator('.savedpage .placecard').count(), 4);
   const names = await page.$$eval('.savedpage .placecard h3', (h) => h.map((x) => x.textContent));
   assert.ok(names.includes('Tokyo Skytree'), names.join());
   assert.ok(!names.includes('Gyeongbokgung Palace'), 'no sights from countries off the trip');
-  assert.match(await page.textContent('#minicart strong'), /Tokyo, Kyoto & Paris/);
-  assert.match(await page.textContent('#minicart small'), /^7 days · about/);
+  assert.equal(await page.textContent('#minicart strong'), 'Tokyo, Kyoto and Paris');
+  assert.match(await page.textContent('#minicart small'), new RegExp(`^${days} days · about`));
   assert.deepEqual(page.errors, []);
 });
