@@ -27,12 +27,11 @@ const OUT = path.join(root, 'data/access.json');
 const OVERPASS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 
-async function overpass(q, tries = 6) {
+async function overpass(q, tries = 4) {
   for (let i = 1; ; i++) {
     const url = OVERPASS[(i - 1) % OVERPASS.length];
     try {
@@ -44,11 +43,13 @@ async function overpass(q, tries = 6) {
       const t = await r.text();
       // A busy server can answer 200 with an XML error page instead of JSON.
       if (r.ok && t.startsWith('{')) return JSON.parse(t);
-      if (i >= tries) throw new Error(`${r.status} ${url}: ${t.slice(0, 200)}`);
+      const why = (t.match(/<p><strong[^>]*>Error<\/strong>:([^<]+)/) || [])[1] || t.slice(0, 120);
+      console.log(`    try ${i}: ${r.status} ${url.split('/')[2]}: ${why.trim()}`);
+      if (i >= tries) throw new Error(`${r.status} ${url}`);
     } catch (e) {
       if (i >= tries) throw e;
     }
-    await sleep(15000 * i);
+    await sleep(10000 * i);
   }
 }
 async function getJson(url, tries = 5) {
@@ -168,14 +169,45 @@ for (const f of (await readdir(path.join(root, 'data/cities'))).sort()) {
 const found = {};
 const how = { wikidata: 0, name: 0, wd: 0 };
 
+// Written every 50 cities too, so a run the servers cut short still keeps what it found.
+async function save() {
+  const keep = only.length
+    ? Object.fromEntries(
+        Object.entries(old.places || {}).filter(([id]) => !places.some((p) => p.id === id)),
+      )
+    : {};
+  const out = {
+    source:
+      'OpenStreetMap wheelchair tags (© OpenStreetMap contributors, ODbL); else Wikidata P2846',
+    url: 'https://wiki.openstreetmap.org/wiki/Key:wheelchair',
+    checked: new Date().toISOString().slice(0, 10),
+    fixNote: old.fixNote || 'Hand fixes win: [level, toilet, note] or null to drop a wrong match.',
+    fix: old.fix || {},
+    places: Object.fromEntries(
+      Object.entries({ ...keep, ...found })
+        .map(([id, v]) => [id, v[2] ? v : [v[0], v[1], '', v[3]]])
+        .sort(([a], [b]) => (a < b ? -1 : 1)),
+    ),
+  };
+  await writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
+}
+
 // 1 and 2: every object with a wheelchair tag within 200 m of each pin, one query per city;
 // a place takes the objects that carry its Wikidata id, else the ones with its name.
 const cities = [...new Set(places.map((p) => p.city))];
 for (const [n, city] of cities.entries()) {
   const ps = places.filter((p) => p.city === city);
   const q =
-    '[out:json][timeout:150];(' +
-    ps.map((p) => `nwr["wheelchair"](around:200,${p.lat},${p.lon});`).join('') +
+    '[out:json][timeout:90];(' +
+    ps
+      .map((p) => {
+        // A box about 200 m each way: box filters are the cheapest thing to ask Overpass.
+        const d = 0.002,
+          e = d / Math.max(0.2, Math.cos((p.lat * Math.PI) / 180));
+        const b = [p.lat - d, p.lon - e, p.lat + d, p.lon + e].map((x) => x.toFixed(5));
+        return `nwr["wheelchair"](${b.join(',')});`;
+      })
+      .join('') +
     ');out tags center;';
   let j;
   try {
@@ -211,6 +243,7 @@ for (const [n, city] of cities.entries()) {
   }
   if (n % 25 === 0)
     console.log(`OSM ${n + 1}/${cities.length} cities, ${Object.keys(found).length} found`);
+  if (n % 50 === 49) await save();
   await sleep(2000);
 }
 const withQ = places.filter((p) => p.q);
@@ -224,25 +257,7 @@ try {
   console.warn(`Wikidata lookup stopped (${e.message})`);
 }
 
-const keep = only.length
-  ? Object.fromEntries(
-      Object.entries(old.places || {}).filter(([id]) => !places.some((p) => p.id === id)),
-    )
-  : {};
-const out = {
-  source:
-    'OpenStreetMap wheelchair tags (© OpenStreetMap contributors, ODbL); else Wikidata P2846',
-  url: 'https://wiki.openstreetmap.org/wiki/Key:wheelchair',
-  checked: new Date().toISOString().slice(0, 10),
-  fixNote: old.fixNote || 'Hand fixes win: [level, toilet, note] or null to drop a wrong match.',
-  fix: old.fix || {},
-  places: Object.fromEntries(
-    Object.entries({ ...keep, ...found })
-      .map(([id, v]) => [id, v[2] ? v : [v[0], v[1], '', v[3]]])
-      .sort(([a], [b]) => (a < b ? -1 : 1)),
-  ),
-};
-await writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
+await save();
 const lv = [0, 0, 0];
 for (const v of Object.values(found)) lv[v[0]]++;
 console.log(

@@ -18,18 +18,21 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node scripts/fetch-access.mjs | tee access-log.txt
+        timeout-minutes: 270
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: access-log
           path: access-log.txt
       - name: Commit results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
