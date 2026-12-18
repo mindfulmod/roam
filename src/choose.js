@@ -620,7 +620,8 @@ document.addEventListener('click', (e) => {
     updateCompareBar();
   } else if (a === 'cmp-open') location.hash = '#/compare/' + compareIds.join(',');
   else if (a === 'sg') {
-    if (t.dataset.kind === 'city') location.hash = '#/city/' + id;
+    if (t.dataset.kind === 'city')
+      location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');
     else {
       placeList = [];
       openPlace(id);

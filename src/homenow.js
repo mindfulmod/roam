@@ -279,11 +279,28 @@ function hnNews(v, ph) {
   }
   return out.slice(0, 3);
 }
+// What the group plan still waits on you for (an open poll, a question, a booking due), shown
+// on every visit until it is done, not only when it is new: picking up starts there.
+function hnWaiting() {
+  if (!bkSignedIn() || typeof plNeeds !== 'function') return null;
+  const trip = tsId(S.with) ? S.with : '',
+    plan = trip && typeof plStored === 'function' ? plStored(trip) : null,
+    n = plan ? plNeeds(plan).length : 0;
+  if (!n) return null;
+  return {
+    href: `#/plan/${trip}`,
+    pic: `<i>${icon('check')}</i>`,
+    text: n === 1 ? 'One waits for you' : `${n} wait for you`,
+    label: `${n} in the group plan ${n === 1 ? 'waits' : 'wait'} for you`,
+  };
+}
 function hnNewsHtml(v, ph) {
-  if (!v.since) return '';
-  const list = hnNews(v, ph);
+  const news = v.since ? hnNews(v, ph) : [],
+    wait = hnWaiting(),
+    list = (wait ? [wait, ...news] : news).slice(0, 3);
   if (!list.length) return '';
-  return `<section class="hn-news" aria-label="${esc(hnSinceLabel(v.since))}"><p class="hn-since">${esc(hnSinceLabel(v.since))}</p><div class="hn-chips">${list.map((x) => `<a class="hn-chip" href="${x.href}" aria-label="${x.label}">${x.pic}<span>${x.text}</span></a>`).join('')}</div></section>`;
+  const head = news.length ? hnSinceLabel(v.since) : 'Waiting on you';
+  return `<section class="hn-news" aria-label="${esc(head)}"><p class="hn-since">${esc(head)}</p><div class="hn-chips">${list.map((x) => `<a class="hn-chip" href="${x.href}" aria-label="${x.label}">${x.pic}<span>${x.text}</span></a>`).join('')}</div></section>`;
 }
 
 // Everything home shows on a return visit, for renderExplore: the hero's words and picture, and
