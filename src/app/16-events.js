@@ -132,6 +132,8 @@ document.addEventListener('click', (e) => {
   if (a === 'save') {
     e.stopPropagation();
     toggleSave(id);
+  } else if (a === 'trip-out') {
+    if (inTrip(id)) toggleTrip(id);
   } else if (a === 'trip-toggle') {
     e.stopPropagation();
     toggleTrip(id);
@@ -263,19 +265,13 @@ document.addEventListener('click', (e) => {
     if (isMobile()) showMapCard(id);
     else mapMarkers[id]?.openPopup();
   } else if (a === 'map-reset') {
-    mapCity = '';
-    mapKind = 'all';
-    mapQuery = '';
-    mapDiet = 'all';
-    $('#map-diet').value = 'all';
-    $('#map-city').value = '';
-    $('#map-search').value = '';
-    $$('[data-action="map-kind"]').forEach((x) =>
-      x.classList.toggle('active', x.dataset.id === 'all'),
-    );
-    routeLayer.clearLayers();
-    renderMapPins(true);
-    history.replaceState(null, '', '#/map');
+    // Back to the world: the step that came in from it, so Back and this button agree.
+    if (mapCity && history.state?.mapFromWorld) history.back();
+    else {
+      mapToWorld();
+      history.replaceState(null, '', '#/map');
+      lastHash = location.hash;
+    }
   } else if (a === 'map-fold-all') mapFoldAll();
   else if (a === 'map-list') setMapSheet(!$('#map-sheet').classList.contains('open'));
   else if (a === 'map-card-close') hideMapCard();
@@ -341,9 +337,9 @@ document.addEventListener('change', (e) => {
   } else if (t.id === 'map-city') {
     if (t.value) setMapCity(t.value);
     else {
-      mapCity = '';
+      mapToWorld();
       history.replaceState(null, '', '#/map');
-      renderMapPins(true);
+      lastHash = location.hash;
     }
   } else if (t.id === 'trip-date' || t.id === 'plan-date') {
     S.startDate = t.value;
@@ -432,7 +428,16 @@ let growFrom = null,
 // the top bar and tab bar stay put. Other moves keep a short cross-fade.
 const TAB_ORDER = ['', 'map', 'feed', 'saved', 'trip'];
 const tabOf = (h) => TAB_ORDER.indexOf(tpTabOf(h.replace(/^#\/?/, '').split('?')[0].split('/')));
+// The map going in and out of a city is one page: Back from a city returns to the world view
+// in place, where you left it, instead of drawing the whole map again.
+const mapRoute = (h) => /^#\/map(\/(?!trip)[\w-]+)?$/.test(h);
 window.addEventListener('hashchange', () => {
+  if (map && $('#atlasmap') && mapRoute(lastHash) && mapRoute(location.hash)) {
+    lastHash = location.hash;
+    const id = location.hash.split('/')[2] || '';
+    if (!id) return mapToWorld();
+    if (validCity(id)) return id === mapCity || setMapCity(id, false);
+  }
   const img = growFrom,
     from = tabOf(lastHash),
     to = tabOf(location.hash);

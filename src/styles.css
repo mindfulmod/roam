@@ -10515,3 +10515,72 @@ img.ph-filled {
     padding: 6px 10px;
   }
 }
+
+/* Map: one city on the map. A way back out to the world and the city's full guide. */
+.map-citybar:empty {
+  display: none;
+}
+.map-citybar {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  order: 5;
+  flex-basis: 100%;
+}
+.mcb-back,
+.mcb-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mcb-back .icon,
+.mcb-city .icon {
+  width: 18px;
+  height: 18px;
+}
+.mcb-city {
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  background: var(--teal-fill);
+  border-color: transparent;
+  color: #fff;
+}
+.mcb-city b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mcb-city span {
+  margin-left: auto;
+  font-weight: 600;
+  opacity: 0.92;
+}
+@media (max-width: 760px) {
+  .mapaside > .map-citybar {
+    grid-row: 3;
+    grid-column: 1 / span 2;
+    align-self: start;
+    margin: 0;
+  }
+  .mcb-back,
+  .mcb-city {
+    border-color: transparent;
+    box-shadow: 0 3px 14px #22201d26;
+  }
+  .map-card .map-popup .actions .btn.light.mc-zoom {
+    width: auto;
+    padding: 0 14px;
+  }
+}
