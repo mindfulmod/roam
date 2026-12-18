@@ -676,6 +676,35 @@ for (const id of meta.cityOrder) {
       err(`quake ${k}: app [name, https address]`);
   }
 }
+// At the beach (data/beach.json, src/beach.js): every guide country says which flags it uses and
+// when lifeguards are on; city notes only for real cities.
+{
+  const bc = await readJson('data/beach.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    short = (w, t, v) =>
+      v !== undefined &&
+      (typeof v !== 'string' || !v || v.length > 64) &&
+      err(`${w}: ${t}, one short line`);
+  if (!bc.checked) err('beach: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!bc.countries[k]) err(`beach: no entry for ${k}`);
+  for (const [k, v] of Object.entries(bc.countries)) {
+    if (!gc.countries[k]) err(`beach: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['flags', 'guard', 'note', 'reef'].includes(x)) err(`beach ${k}: unknown key ${x}`);
+    if (!['between', 'colour'].includes(v.flags)) err(`beach ${k}: flags between or colour`);
+    if (!v.guard) err(`beach ${k}: no guard`);
+    for (const t of ['guard', 'note', 'reef']) short(`beach ${k}`, t, v[t]);
+  }
+  for (const [id, v] of Object.entries(bc.cities)) {
+    if (!ids.has(id)) err(`beach: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['lake', 'reef'].includes(x)) err(`beach ${id}: unknown key ${x}`);
+    if (v.lake !== undefined && v.lake !== true) err(`beach ${id}: lake true or left out`);
+    short(`beach ${id}`, 'reef', v.reef);
+  }
+}
 // Driving here (data/drive.json, src/drive.js): every guide country says which side cars keep
 // (the same as the quick guide), what a Canadian licence needs, and a few short lines.
 {

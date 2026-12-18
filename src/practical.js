@@ -114,6 +114,7 @@ const PR_ORDER = [
   'loo',
   'wash',
   'bugs',
+  'beach',
   'legs',
   'safe',
   'eat',
@@ -317,6 +318,16 @@ function prTiles(c) {
   add('wash', 'days', 'Clean clothes', washHtml(c), cwFact(c), icon('shirt'));
   // Bites and bugs (src/bugs.js): mosquito months, malaria, ticks, animals, the bed.
   add('bugs', 'days', 'Bites and bugs', bugsHtml(c), bbFact(c), icon('shield'));
+  // At the beach (src/beach.js): only where beaches are among the places.
+  const sea = bcBeaches(c)[0];
+  add(
+    'beach',
+    'days',
+    'At the beach',
+    beachHtml(c),
+    bcFact(c),
+    sea && PHOTO[sea.id] ? visualTag(sea.id, '', true, true) : icon('wave'),
+  );
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(
