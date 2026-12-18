@@ -1179,3 +1179,43 @@
 .tg-logs:not(:has(.chip:nth-child(4))) {
   mask-image: none;
 }
+/* Before the trip (tlSoon in src/triplog.js): when the log opens, what it does, back to the plan. */
+.tl-soon h2 {
+  margin: 4px 0 14px;
+}
+.tl-soon-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.tl-soon-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+.tl-soon-steps .icon {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.tl-early {
+  margin: 14px 0 0;
+}
+.tl-early > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tl-early[open] > summary {
+  margin-bottom: 8px;
+}

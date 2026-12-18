@@ -284,7 +284,7 @@ function tlShow() {
           : '') +
       tlListHtml(TL.day) +
       tlStoryDoor() +
-      tlCatchDoor();
+      (TL.day === today && tlSoon() ? '' : tlCatchDoor());
   if (TL.shared) tgHead();
   else tlHead();
   tlpFill($('#tl-panel'));
@@ -292,9 +292,31 @@ function tlShow() {
   tlMap();
 }
 
+// Before the trip: the log is months early, so it says when it opens and what it will do, with
+// the plan one tap away. Logging still works (a trip that is not planned here), folded under.
+function tlSoon() {
+  if (TL.shared || tlOpen() || tlDay(tlToday()).length) return null;
+  const d = typeof rdDates === 'function' && rdDates();
+  if (!d || d.today >= d.first) return null;
+  const days = Math.round(
+    (new Date(d.first + 'T12:00:00Z') - new Date(d.today + 'T12:00:00Z')) / 864e5,
+  );
+  return { first: d.first, days };
+}
+function tlSoonHtml(s, card) {
+  const left =
+      s.days === 1
+        ? 'Tomorrow'
+        : s.days < 60
+          ? `${s.days} days to go`
+          : `${Math.round(s.days / 30.44)} months to go`,
+    step = (ico, t) => `<li>${icon(ico)}<span>${t}</span></li>`;
+  return `<section class="lg-card tl-soon"><p class="lg-kicker">${icon('calendar')} Opens ${esc(stDate(s.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</p><h2>${left}</h2><ol class="tl-soon-steps">${step('pin', 'Tap I’m here at each place')}${step('camera', 'Add a photo or two')}${step('ripple', 'It becomes your story')}</ol><a class="btn light" href="#/trip">${icon('calendar')} Back to the plan</a></section><details class="tl-early"><summary>Travelling now? Log a place anyway</summary>${card}</details>`;
+}
 function tlNowHtml() {
-  const open = tlOpen(),
-    city = C[tlCityToday()],
+  const soon = tlSoon(),
+    open = tlOpen(),
+    city = soon ? null : C[tlCityToday()],
     when = stDate(tlToday(), { weekday: 'short', day: 'numeric', month: 'short' });
   const clock = `<div class="lg-clock"><div><span class="eyebrow">${esc(when)}${city ? ' · ' + esc(city.name) : ''}</span><strong>${tlNow()}</strong></div><span class="tl-saved" id="tl-sync">${TL.shared ? tgSavedHtml() : `${icon('check')} Saved<span class="tl-saved-where"> on this phone</span>`}</span></div>`;
   if (open) {
@@ -314,6 +336,8 @@ function tlNowHtml() {
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
   else
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div>${snap}</section>`;
+  if (soon)
+    return tlSoonHtml(soon, card + `<p class="filter-note">Location used once, never kept.</p>`);
   return (
     clock +
     card +

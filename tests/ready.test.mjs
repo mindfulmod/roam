@@ -3,7 +3,7 @@
 // call buttons and stay, and nothing once the trip is over. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, go } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -381,4 +381,25 @@ test('when to book: release hours in the phone time, far dates keep their year',
   await page.waitForSelector('.ps-book');
   assert.match(await page.textContent('.ps-book'), /No seats to book/);
   await page.close();
+});
+
+test('before the trip: Log and Story say when they open and lead back to the plan', async () => {
+  const page = await at('2027-03-01T10:00:00');
+  await go(page, '#/log');
+  await page.waitForSelector('.tl-soon');
+  assert.match(await page.textContent('.tl-soon .lg-kicker'), /Opens Sat 10 Jul/);
+  assert.match(await page.textContent('.tl-soon h2'), /4 months to go/);
+  assert.equal(await page.locator('.lg-clock').count(), 0, 'no clock in a city you are not in');
+  assert.ok(await page.locator('.tl-early').count(), 'logging anyway is one tap away');
+  assert.ok(await page.locator('.tl-early:not([open])').count(), 'folded');
+  await go(page, '#/story/my-trip-next');
+  await page.waitForSelector('.empty h1');
+  assert.match(await page.textContent('.empty h1'), /Your story starts Sat 10 Jul/);
+  assert.equal(await page.getAttribute('.empty .btn', 'href'), '#/trip');
+  // On the trip, the log is the usual one.
+  const on = await at('2027-07-11T10:00:00');
+  await go(on, '#/log');
+  await on.waitForSelector('.lg-here, .lg-card');
+  assert.equal(await on.locator('.tl-soon').count(), 0);
+  assert.deepEqual(page.errors, []);
 });
