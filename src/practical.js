@@ -98,6 +98,7 @@ const PR_ORDER = [
   'entry',
   'wx',
   'events',
+  'hol',
   'money',
   'oldcash',
   'connect',
@@ -207,6 +208,8 @@ function prTiles(c) {
   );
   const ev = cityEvents(c);
   add('events', 'before', 'Festivals', ev, prNextEvent(c), icon('star'));
+  // Holidays and days off (src/holidays.js): shut doors and full trains, on your dates.
+  add('hol', 'before', 'Holidays and days off', holidaysHtml(c), hdFact(c), icon('calendar'));
   // Arriving
   const arr = arriveHtml(c);
   add(

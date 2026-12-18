@@ -35,6 +35,7 @@ const RD_DUE = {
   airport: 3,
   pack: 3,
   weather: 14,
+  hol: 30,
   forms: 3,
   offline: 2,
 };
@@ -157,6 +158,9 @@ function rdItems() {
   // Checking in: hours, city taxes and door notes for each stay (src/room.js).
   const room = typeof rmReadyRow === 'function' ? rmReadyRow() : null;
   if (room) rows.push(room);
+  // Holidays, big weeks and shut Sundays on the trip's dates (src/holidays.js).
+  const hol = typeof hdReadyRow === 'function' ? hdReadyRow() : null;
+  if (hol) rows.push(hol);
   // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
   const sleep = slReadyRow();
   if (sleep) rows.push(sleep);
@@ -390,6 +394,9 @@ function rdMoment(here, d, i, date, arriving) {
         date,
       );
     put(true, 'calendar', 'Shut today', shut);
+    // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
+    const hol = hdTodayHtml(here, date) || '';
+    put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     put(am, 'clock', 'Crowds', early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
@@ -422,6 +429,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
   put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  // Shops shut tomorrow: buy water and snacks today (src/holidays.js).
+  put(eve, 'bag', 'Tomorrow', hdTomorrowHtml(here, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
   put(h >= 19, 'moon', 'Tonight', slTodayHtml(here, d, i, date));
   return { now: now.join(''), more };
