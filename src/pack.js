@@ -272,6 +272,9 @@ function pkList() {
   // Earplugs and an eye mask, for early light or loud nights on the trip (src/sleep.js).
   const sleep = typeof slPackRow === 'function' ? slPackRow() : null;
   if (sleep) always.push(sleep);
+  // Wash sheets and a bag, when the trip has a wash day (src/wash.js).
+  const washKit = typeof cwPackRow === 'function' ? cwPackRow() : null;
+  if (washKit) always.push(washKit);
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.
@@ -335,7 +338,7 @@ function pkSheet() {
   const months = S.startDate
     ? ''
     : `<div class="pk-months" role="group" aria-label="Month you go">${PK_MONTH.map((m, i) => `<button type="button" data-action="pk-month" data-id="${i + 1}" aria-pressed="${pkPickMonth === i + 1}"${pkPickMonth === i + 1 ? ' class="on"' : ''}>${m}</button>`).join('')}</div>`;
-  const clothes = `<section class="pk-group"><h3>${icon('shirt')}Clothes for ${l.wear} day${l.wear > 1 ? 's' : ''}${l.wash ? '<small>then wash once</small>' : ''}</h3><ul class="pk-clothes">${l.clothes
+  const clothes = `<section class="pk-group"><h3>${icon('shirt')}Clothes for ${l.wear} day${l.wear > 1 ? 's' : ''}${l.wash ? `<small>${esc((typeof cwPackWhen === 'function' && cwPackWhen()) || 'then wash once')}</small>` : ''}</h3><ul class="pk-clothes">${l.clothes
     .map(([id, n, t]) => {
       const on = pkTicked(id);
       return `<li class="${on ? 'done' : ''}"><label><input type="checkbox" data-checklist="pk-${id}" ${on ? 'checked' : ''}><b>${n}</b><span>${esc(t)}</span></label></li>`;

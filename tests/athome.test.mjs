@@ -95,7 +95,11 @@ test('home: Today has the clock at home, I am OK and the faces', async () => {
   page = await at('2027-07-15T14:00:00+09:00', JAPAN, 'Asia/Tokyo');
   assert.equal(await page.$('.rd-today .rd-now .hm-today'), null);
   assert.ok(await page.$('.rd-today .rd-more .hm-today'));
-  assert.match(await page.locator('.rd-more .hm-later').textContent(), /Call 8–11 am here/, 'the local clock, not home');
+  assert.match(
+    await page.locator('.rd-more .hm-later').textContent(),
+    /Call 8–11 am here/,
+    'the local clock, not home',
+  );
   assert.deepEqual(page.errors, []);
   await page.close();
 });

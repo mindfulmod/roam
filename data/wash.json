@@ -1,0 +1,800 @@
+{
+  "checked": "Dec 2026",
+  "about": "Clean clothes on the road. way: coin = self-service laundrette, drop = drop-off washed, dried and folded, stay = your stay washes it (or the flat has a washer). also = a second common way. dry: 0 dryers usual, 1 laundrettes dry but homes hang to dry, 2 hanging to dry is normal. usd = rough cost [low, high] per unit (load, kg, bag, piece), shown in local money. From Claude’s knowledge, cross-read with Wikivoyage’s Laundry page, Rick Steves and safari outfitters’ FAQs.",
+  "sources": [
+    ["Wikivoyage: Laundry", "https://en.wikivoyage.org/wiki/Laundry"],
+    [
+      "Rick Steves: Doing laundry in Europe",
+      "https://www.ricksteves.com/travel-tips/health/laundry"
+    ],
+    [
+      "Yellow Zebra Safaris: Laundry on safari",
+      "https://yellowzebrasafaris.com/us/faqs/clothing-footwear-and-laundry/"
+    ]
+  ],
+  "countries": {
+    "Albania": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Argentina": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Armenia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Australia": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [6, 10],
+      "per": "load",
+      "note": "Caravan parks, hostels and motels usually have guest laundry"
+    },
+    "Austria": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "also": "coin",
+      "note": "Laundrettes are few; flats often have a washer"
+    },
+    "Azerbaijan": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Bahamas": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [8, 15],
+      "per": "bag"
+    },
+    "Belgium": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "Belize": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [8, 15],
+      "per": "load"
+    },
+    "Bhutan": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [0.5, 2],
+      "per": "piece"
+    },
+    "Bolivia": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Bosnia and Herzegovina": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Botswana": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    },
+    "Brazil": {
+      "way": "coin",
+      "also": "drop",
+      "dry": 0,
+      "usd": [7, 12],
+      "per": "load",
+      "note": "Self-service lavanderias in most city areas"
+    },
+    "Bulgaria": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Cambodia": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 2],
+      "per": "kg"
+    },
+    "Canada": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [5, 9],
+      "per": "load"
+    },
+    "Chile": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [2, 4],
+      "per": "kg"
+    },
+    "China": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [3, 8],
+      "per": "load",
+      "note": "Many mid-range hotels have a free or cheap guest laundry"
+    },
+    "Colombia": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Cook Islands": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag",
+      "note": "Laundromats in Avarua; many stays have a machine"
+    },
+    "Costa Rica": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [2, 4],
+      "per": "kg"
+    },
+    "Croatia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Cuba": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 15],
+      "per": "bag",
+      "note": "Casa hosts wash a bag for you; bring your own soap"
+    },
+    "Cyprus": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "Czechia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Denmark": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Laundrettes are rare; flats share a laundry room, booked by slot"
+    },
+    "Dominican Republic": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [5, 10],
+      "per": "load"
+    },
+    "Ecuador": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Egypt": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag"
+    },
+    "Estonia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Ethiopia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag"
+    },
+    "Faroe Islands": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Ask your stay; there are few laundrettes"
+    },
+    "Fiji": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag"
+    },
+    "Finland": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Laundrettes are rare; flats share a laundry room, booked by slot"
+    },
+    "France": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "note": "Laveries: pay at a central box, then press your machine number"
+    },
+    "French Polynesia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [15, 30],
+      "per": "bag"
+    },
+    "Georgia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Germany": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "also": "coin",
+      "note": "Laundrettes are few; flats often have a washer"
+    },
+    "Ghana": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag"
+    },
+    "Greece": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "note": "Islands: many rooms have a line on the balcony"
+    },
+    "Guatemala": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Honduras": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Hong Kong SAR": {
+      "way": "drop",
+      "also": "coin",
+      "dry": 0,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Laundry shops wash by weight, back the same evening"
+    },
+    "Hungary": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Iceland": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Laundrettes are rare; hostels and guesthouses have machines"
+    },
+    "India": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [0.3, 1],
+      "per": "piece"
+    },
+    "Indonesia": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 2],
+      "per": "kg",
+      "note": "Bali: laundry shops on most streets, back next day"
+    },
+    "Iran": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag"
+    },
+    "Iraq": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag"
+    },
+    "Ireland": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "note": "Ask for a \"service wash\": they do it while you are out"
+    },
+    "Israel and Palestine": {
+      "way": "coin",
+      "also": "drop",
+      "dry": 1,
+      "usd": [8, 14],
+      "per": "load"
+    },
+    "Italy": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load",
+      "note": "Lavanderia self-service in most old towns"
+    },
+    "Jamaica": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [8, 15],
+      "per": "bag"
+    },
+    "Japan": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [5, 9],
+      "per": "load",
+      "note": "Most machines add the soap for you; many hotels have them"
+    },
+    "Jordan": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag"
+    },
+    "Kazakhstan": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Hotels wash for you; flats often have a washer"
+    },
+    "Kenya": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    },
+    "Laos": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 2],
+      "per": "kg"
+    },
+    "Latvia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Lithuania": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Macau (China)": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [6, 12],
+      "per": "load"
+    },
+    "Madagascar": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag"
+    },
+    "Malaysia": {
+      "way": "coin",
+      "also": "drop",
+      "dry": 0,
+      "usd": [3, 6],
+      "per": "load",
+      "note": "Self-service dobi shops in every town, open late"
+    },
+    "Maldives": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [2, 8],
+      "per": "piece",
+      "note": "Resorts charge by the piece: a sink wash saves a lot"
+    },
+    "Malta": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "Mauritius": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag"
+    },
+    "Mexico": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg",
+      "note": "Ask for \"lavado por kilo\": back the same day"
+    },
+    "Montenegro": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Morocco": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag",
+      "note": "Riads wash a bag for you; clothes dry on the roof"
+    },
+    "Namibia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Lodges wash for you; dust means one wash a week"
+    },
+    "Nepal": {
+      "way": "drop",
+      "dry": 2,
+      "usd": [1, 2],
+      "per": "kg",
+      "note": "Thamel and Lakeside shops wash by the kilo; trek days: sink"
+    },
+    "Netherlands": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "New Zealand": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [6, 10],
+      "per": "load",
+      "note": "Holiday parks, hostels and motels usually have guest laundry"
+    },
+    "Nicaragua": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "North Macedonia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Norway": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Laundrettes are rare; flats share a laundry room, booked by slot"
+    },
+    "Oman": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [0.5, 2],
+      "per": "piece",
+      "note": "Laundry shops wash and iron by the piece, back next day"
+    },
+    "Panama": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1.5, 3.5],
+      "per": "kg"
+    },
+    "Paraguay": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg"
+    },
+    "Peru": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 3],
+      "per": "kg",
+      "note": "Ask for \"lavado por kilo\": back the same day"
+    },
+    "Philippines": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [3, 6],
+      "per": "load",
+      "note": "Priced by the load, often 7–8 kg"
+    },
+    "Poland": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Portugal": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "Puerto Rico": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [4, 8],
+      "per": "load"
+    },
+    "Qatar": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [0.5, 2],
+      "per": "piece",
+      "note": "Laundry shops wash and iron by the piece, back next day"
+    },
+    "Romania": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Rwanda": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    },
+    "Samoa": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag"
+    },
+    "Saudi Arabia": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [0.5, 2],
+      "per": "piece",
+      "note": "Laundry shops wash and iron by the piece, back next day"
+    },
+    "Senegal": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag"
+    },
+    "Serbia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Seychelles": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag"
+    },
+    "Singapore": {
+      "way": "coin",
+      "also": "drop",
+      "dry": 0,
+      "usd": [6, 10],
+      "per": "load"
+    },
+    "Slovakia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "Slovenia": {
+      "way": "stay",
+      "also": "coin",
+      "dry": 2,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Flats often have a washer but no dryer"
+    },
+    "South Africa": {
+      "way": "drop",
+      "also": "stay",
+      "dry": 0,
+      "usd": [6, 12],
+      "per": "load",
+      "note": "Laundry shops wash, dry and fold the same day"
+    },
+    "South Korea": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [6, 9],
+      "per": "load",
+      "note": "Self laundry cafés, many open all night"
+    },
+    "Spain": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [7, 13],
+      "per": "load"
+    },
+    "Sri Lanka": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [0.3, 1],
+      "per": "piece"
+    },
+    "Sweden": {
+      "way": "stay",
+      "dry": 0,
+      "usd": [8, 18],
+      "per": "load",
+      "note": "Laundrettes are rare; flats share a laundry room, booked by slot"
+    },
+    "Switzerland": {
+      "way": "stay",
+      "dry": 1,
+      "usd": [10, 20],
+      "per": "load",
+      "note": "Flats share a laundry room with a booking list"
+    },
+    "Taiwan": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [3, 6],
+      "per": "load",
+      "note": "Self-service laundries on many streets, open all night"
+    },
+    "Tanzania": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    },
+    "Thailand": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 2],
+      "per": "kg",
+      "also": "coin",
+      "note": "Coin machines outside 7-Elevens and on soi corners too"
+    },
+    "Tunisia": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 12],
+      "per": "bag"
+    },
+    "Türkiye": {
+      "way": "drop",
+      "also": "stay",
+      "dry": 1,
+      "usd": [8, 15],
+      "per": "load",
+      "note": "Laundry shops (çamaşırhane) wash by the load"
+    },
+    "Uganda": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    },
+    "United Arab Emirates": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [0.5, 2],
+      "per": "piece",
+      "note": "Laundry shops wash and iron by the piece, back next day"
+    },
+    "United Kingdom": {
+      "way": "coin",
+      "dry": 1,
+      "usd": [9, 15],
+      "per": "load",
+      "note": "Ask for a \"service wash\": they do it while you are out"
+    },
+    "United States": {
+      "way": "coin",
+      "dry": 0,
+      "usd": [4, 8],
+      "per": "load",
+      "note": "Many motels have coin machines; quarters or an app"
+    },
+    "Uruguay": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [2, 4],
+      "per": "kg"
+    },
+    "Uzbekistan": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 10],
+      "per": "load",
+      "note": "Guesthouses wash for you, or for a small fee"
+    },
+    "Vanuatu": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [8, 20],
+      "per": "bag"
+    },
+    "Vietnam": {
+      "way": "drop",
+      "dry": 0,
+      "usd": [1, 2],
+      "per": "kg"
+    },
+    "Zimbabwe": {
+      "way": "stay",
+      "dry": 2,
+      "usd": [5, 15],
+      "per": "bag",
+      "note": "Safari camps often wash all but underwear: pack soap for those"
+    }
+  }
+}

@@ -94,7 +94,9 @@ test('place sheet: a sight’s own rules first, with what to wear, then the step
   assert.match(await page.textContent('.et-place summary'), /At a temple/);
   // Okunoin has no temple word in its name; its entry names the kind.
   await page.evaluate(() => openPlace('koyasan-koyasan-okunoin'));
-  await page.waitForFunction(() => /Gobyōbashi/.test(document.querySelector('.et-here')?.textContent));
+  await page.waitForFunction(() =>
+    /Gobyōbashi/.test(document.querySelector('.et-here')?.textContent),
+  );
   assert.match(await page.textContent('.et-place summary'), /At a temple/);
   // A mosque: long clothes say more than covered shoulders.
   await page.evaluate(() => (location.hash = '#/city/abu-dhabi'));

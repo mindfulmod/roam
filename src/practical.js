@@ -112,6 +112,7 @@ const PR_ORDER = [
   'oldaround',
   'drive',
   'loo',
+  'wash',
   'legs',
   'safe',
   'eat',
@@ -310,6 +311,8 @@ function prTiles(c) {
     c.loo ? prLines(LO_PAY[c.loo.pay], c.loo.bin ? 'Paper in the bin' : LO_SEAT[c.loo.seat]) : '',
     icon('drop'),
   );
+  // Clean clothes (src/wash.js): the usual way to wash, drying, a sink wash, your wash day.
+  add('wash', 'days', 'Clean clothes', washHtml(c), cwFact(c), icon('shirt'));
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(

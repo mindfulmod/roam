@@ -27,6 +27,7 @@ const RD_DUE = {
   medicine: 14,
   sleep: 7,
   room: 5,
+  wash: 3,
   cash: 7,
   plug: 7,
   data: 7,
@@ -157,6 +158,9 @@ function rdItems() {
   // Checking in: hours, city taxes and door notes for each stay (src/room.js).
   const room = typeof rmReadyRow === 'function' ? rmReadyRow() : null;
   if (room) rows.push(room);
+  // Past a week: the days to wash, and how it works in each city (src/wash.js).
+  const wash = typeof cwReadyRow === 'function' ? cwReadyRow() : null;
+  if (wash) rows.push(wash);
   // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
   const sleep = slReadyRow();
   if (sleep) rows.push(sleep);
@@ -416,6 +420,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
   put(false, 'drop', 'Toilets', looTodayHtml(here));
+  // A wash day: the usual way and its price, leading all day (src/wash.js).
+  put(true, 'shirt', 'Wash day', cwTodayHtml(here, i));
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).

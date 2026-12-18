@@ -79,7 +79,7 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   // A day runs morning to night: getting around first, after dark last.
   assert.deepEqual(
     await page.$$eval('#pr-h-days + .pr-grid > .pr-tile', (t) => t.map((x) => x.dataset.key)),
-    ['around', 'drive', 'loo', 'legs', 'safe'],
+    ['around', 'drive', 'loo', 'wash', 'legs', 'safe'],
   );
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
