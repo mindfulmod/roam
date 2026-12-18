@@ -74,6 +74,7 @@ export const FEATURE_FILES = [
   'src/delay.js',
   'src/saved.js',
   'src/compare.js',
+  'src/duel.js',
   'src/ideas.js',
   'src/practical.js',
 ];
@@ -140,6 +141,7 @@ export const LATE_FILES = [
   'src/delay.js',
   'src/saved.js',
   'src/compare.js',
+  'src/duel.js',
   'src/practical.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

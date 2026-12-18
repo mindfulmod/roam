@@ -640,6 +640,7 @@ const CSS_FILES = [
   ['src/delay.css', true],
   ['src/saved.css', true],
   ['src/compare.css', true],
+  ['src/duel.css', false],
   ['src/practical.css', true],
   ['src/reach.css', false],
   ['src/theme.css', false],

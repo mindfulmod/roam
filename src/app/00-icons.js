@@ -116,6 +116,8 @@ const ICONS = {
   expand: { d: 'M14 4h6v6M10 20H4v-6', a: 'M20 4l-6.5 6.5M4 20l6.5-6.5' },
   zoomin: { d: ring(10.5, 10.5, 6.5) + 'M20.5 20.5l-5-5', a: 'M10.5 7.8v5.4M7.8 10.5h5.4' },
   zoomout: { d: ring(10.5, 10.5, 6.5) + 'M20.5 20.5l-5-5', a: 'M7.8 10.5h5.4' },
+  // A fork in the road, one way taken: This or that.
+  fork: { d: 'M12 21.5V13L5 3.5', a: 'M12 13l7-9.5' },
   grid: { d: 'M3.5 3.5h7v7h-7ZM13.5 13.5h7v7h-7Z', a: 'M13.5 3.5h7v7h-7ZM3.5 13.5h7v7h-7Z' },
   moon: { d: 'M20.5 14A8.5 8.5 0 1 1 10 3.5a6.5 6.5 0 0 0 10.5 10.5Z' },
   shield: {
