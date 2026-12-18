@@ -29,7 +29,13 @@ const OVERPASS = [
   'https://overpass.kumi.systems/api/interpreter',
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+// City ids from the command line, else seeds/access/request.json "cities" (how the workflow is
+// told to retry just the cities a busy server skipped); none = every city.
+const request = JSON.parse(
+  await readFile(path.join(root, 'seeds/access/request.json'), 'utf8').catch(() => '{}'),
+);
+const args = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+const only = args.length ? args : request.cities || [];
 
 async function overpass(q, tries = 4) {
   for (let i = 1; ; i++) {
