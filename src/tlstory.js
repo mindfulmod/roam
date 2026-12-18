@@ -90,8 +90,13 @@ function renderMyStory(arg = '') {
     const trip = tpPlanHome(runs)?.alone ? tpPlanTrip() : tpPhoneNow();
     if (trip.run) return location.replace(trip.story);
     tpRemember(trip, 'story');
-    $('#app').innerHTML =
-      `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+    // Before the planned trip begins there is nothing to log yet: say when, and lead back to the
+    // plan, not to a log that is months early.
+    const d = typeof rdDates === 'function' && rdDates(),
+      early = d && d.today < d.first && tpPlanHome(runs)?.alone;
+    $('#app').innerHTML = early
+      ? `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Your story starts ${esc(stDate(d.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</h1><p class="muted">Each place you log on the trip lands here, on a map.</p><a class="btn" href="#/trip">${icon('calendar')} Back to the plan</a></section>${tpExampleHtml()}</div>`
+      : `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
     return;
   }
   $('#app').innerHTML = loadingPage();

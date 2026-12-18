@@ -1883,7 +1883,9 @@ test('your trip: the Trip tab opens it at its stage, and the bar moves between p
   assert.equal(await page.innerText('#tl-title'), 'Kyoto');
   assert.equal(await stages(page), 'Plan+ Log* Story');
   await page.click('.tp-bar a[href="#/story/my-trip-next"]');
-  await page.waitForSelector('.empty .btn[href="#/log"]');
+  // Before the trip the story says when it starts and leads back to the plan, not to the log.
+  await page.waitForSelector('.empty .btn[href="#/trip"]');
+  assert.match(await page.innerText('.empty h1'), /Your story starts Sat 10 Jul/);
   assert.equal(await stages(page), 'Plan+ Log Story*');
   assert.equal(await page.locator('.tp-example').count(), 1, 'no door to the sample story');
   // The tab brings you back to the trip page you had open, and old links land there too.
