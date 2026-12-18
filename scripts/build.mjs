@@ -264,7 +264,7 @@ for (const p of Object.values(photos)) if (p.context === false) delete p.context
 const photoLook = existsSync(path.join(root, 'data/photo-look.json'))
   ? await readJson('data/photo-look.json')
   : { photos: {}, gallery: {} };
-const offAim = (v) => v && (Math.abs(v[1] - 50) > 3 || Math.abs(v[2] - 38) > 3);
+const offAim = (v) => v && (Math.abs(v[1] - 50) > 8 || Math.abs(v[2] - 38) > 8);
 for (const [id, p] of Object.entries(photos))
   if (offAim(photoLook.photos[id])) p.f = photoLook.photos[id].slice(1, 3);
 // Hosted build: the app's own photos that have a 480 px copy (scripts/small-photos.mjs, made by

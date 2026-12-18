@@ -139,10 +139,16 @@ const jobs = [];
 for (const [id, p] of Object.entries(photos)) {
   if (look.photos[id]) continue;
   const m =
-    /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/([0-9a-f])\/(\1[0-9a-f])\/([^/]+)\/960px-\3/.exec(
+    /^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/([0-9a-f])\/(\1[0-9a-f])\/([^/]+)\/960px-\3$/.exec(
       (p.data || '').replace(/\?.*$/, ''),
     );
-  if (m) jobs.push(['photos', id, `${m[0].replace(/\/960px-[^/]+$/, '')}/330px-${m[3]}`]);
+  // Hotlinks are stored on either Wikimedia host; thumbnails are fetched from upload.
+  if (m)
+    jobs.push([
+      'photos',
+      id,
+      `https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${m[3]}/330px-${m[3]}`,
+    ]);
 }
 const seen = new Set();
 for (const list of Object.values(gallery))
