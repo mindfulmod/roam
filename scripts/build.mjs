@@ -604,6 +604,7 @@ const CSS_FILES = [
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
   ['src/homenow.css', true],
+  ['src/again.css', true],
   ['src/money.css', true],
   ['src/arrive.css', true],
   ['src/around.css', true],

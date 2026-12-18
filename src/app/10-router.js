@@ -133,6 +133,7 @@ function route() {
       placeQuery = '';
     }
     renderCity(parts[1], tab);
+    agSeen('city', parts[1], tab);
     if (keep) {
       const now = cityTabsSpot();
       window.scrollTo({ top: now && keep.y > keep.top ? now.top : keep.y, behavior: 'instant' });
