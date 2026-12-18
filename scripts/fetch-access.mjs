@@ -1,0 +1,257 @@
+// Step-free access at each place, for wheelchair users and anyone who can't do steps
+// (src/access.js). Writes data/access.json places {id: [level, toilet, note?, osm?]}:
+//   level 2 = step-free (OSM wheelchair=yes|designated, Wikidata "wheelchair accessible")
+//   level 1 = partly (wheelchair=limited, "partially accessible")
+//   level 0 = steps, no step-free way in (wheelchair=no, "wheelchair inaccessible")
+//   toilet 1 = an accessible toilet on record (toilets:wheelchair=yes), else 0
+//   note = wheelchair:description(:en), when short and in English
+//   osm = "n123" / "w123" / "r123" the OpenStreetMap object it came from (source link)
+// Only places where OpenStreetMap or Wikidata says something are written: no guess for the rest.
+// Run by .github/workflows/access.yml (the cloud sandbox cannot reach these hosts). Hand fixes go
+// in data/access.json "fix" ({id: [level, toilet, note]} or {id: null} to drop a wrong match).
+//
+// How a place meets its OpenStreetMap object:
+//   1. by Wikidata id (the OSM object carries wikidata=Q…): exact, used whenever it exists;
+//   2. else by name within 150 m of the pin (OSM name, name:en or int_name matching the place's
+//      name word for word after folding accents and dropping "the", "museum" style words is not
+//      done: the whole folded name must be equal, or one must contain the other with 2+ words).
+// When several objects match and disagree, the one with tourism/amenity/historic/leisure wins;
+// a remaining tie is "partly".
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const UA = 'TandemRoads/2.0 (https://github.com/mindfulmod/roam)';
+const OUT = path.join(root, 'data/access.json');
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
+
+async function overpass(q, tries = 6) {
+  for (let i = 1; ; i++) {
+    const url = OVERPASS[(i - 1) % OVERPASS.length];
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(q),
+      });
+      if (r.ok) return await r.json();
+      if (i >= tries) throw new Error(`${r.status} ${url}`);
+    } catch (e) {
+      if (i >= tries) throw e;
+    }
+    await sleep(15000 * i);
+  }
+}
+async function getJson(url, tries = 5) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (r.ok) return await r.json();
+      if (i >= tries || (r.status < 500 && r.status !== 429)) throw new Error(`${r.status} ${url}`);
+    } catch (e) {
+      if (i >= tries) throw e;
+    }
+    await sleep(20000 * i);
+  }
+}
+
+const LEVEL = { yes: 2, designated: 2, limited: 1, no: 0 };
+const MAIN = ['tourism', 'amenity', 'historic', 'leisure', 'building'];
+const fold = (s) =>
+  String(s || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9\u3040-\u9fff\uac00-\ud7af]+/g, ' ')
+    .replace(/\b(the|of|la|le|il|el|de|du|des)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+const words = (s) => fold(s).split(' ').filter(Boolean);
+function sameName(a, b) {
+  const x = fold(a),
+    y = fold(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [s, l] = x.length < y.length ? [x, y] : [y, x];
+  return words(s).length >= 2 && (' ' + l + ' ').includes(' ' + s + ' ');
+}
+const osmRef = (e) => e.type[0] + e.id;
+function note(t) {
+  const d = t['wheelchair:description:en'] || t['wheelchair:description'] || '';
+  // English only (the app's language), and short enough for one line.
+  if (!d || d.length > 110 || /[^\x20-\x7e\u2019\u2013\u2014]/.test(d)) return '';
+  if (
+    !/\b(the|a|an|is|are|via|at|on|ramp|lift|elevator|entrance|step|steps|door|access)\b/i.test(d)
+  )
+    return '';
+  return d.replace(/\s+/g, ' ').trim();
+}
+// One verdict from several OSM objects for the same place.
+function pick(els) {
+  const tagged = els.filter((e) => e.tags?.wheelchair in LEVEL);
+  if (!tagged.length) return null;
+  const main = tagged.filter((e) => MAIN.some((k) => e.tags[k]));
+  const use = main.length ? main : tagged;
+  const levels = [...new Set(use.map((e) => LEVEL[e.tags.wheelchair]))];
+  const best = use.find((e) => note(e.tags)) || use[0];
+  const level = levels.length === 1 ? levels[0] : 1;
+  const toilet = use.some((e) => e.tags['toilets:wheelchair'] === 'yes') ? 1 : 0;
+  return [level, toilet, note(best.tags), osmRef(best)];
+}
+
+// Wikidata P2846 (wheelchair accessibility): a second source for places OSM leaves blank.
+const WD = 'https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=';
+// The value items, read by their English label so no Q id is guessed here.
+function wdLevel(label) {
+  const l = String(label || '').toLowerCase();
+  if (/inaccessible|not accessible/.test(l)) return 0;
+  if (/partial|limited/.test(l)) return 1;
+  if (/accessible/.test(l)) return 2;
+  return null;
+}
+async function wikidata(ids) {
+  const raw = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const j = await getJson(WD + ids.slice(i, i + 50).join('|'));
+    for (const [q, e] of Object.entries(j.entities || {})) {
+      const v = (e.claims?.P2846 || []).find((c) => c.rank !== 'deprecated')?.mainsnak?.datavalue
+        ?.value?.id;
+      if (v) raw[q] = v;
+    }
+    await sleep(300);
+  }
+  const vals = [...new Set(Object.values(raw))];
+  const level = {};
+  for (let i = 0; i < vals.length; i += 50) {
+    const j = await getJson(
+      'https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=' +
+        vals.slice(i, i + 50).join('|'),
+    );
+    for (const [q, e] of Object.entries(j.entities || {})) {
+      level[q] = wdLevel(e.labels?.en?.value);
+      console.log(`  Wikidata value ${q} "${e.labels?.en?.value}" -> ${level[q]}`);
+    }
+  }
+  const out = {};
+  for (const [q, v] of Object.entries(raw)) if (level[v] != null) out[q] = level[v];
+  return out;
+}
+
+const old = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+const places = [];
+for (const f of (await readdir(path.join(root, 'data/cities'))).sort()) {
+  const c = JSON.parse(await readFile(path.join(root, 'data/cities', f), 'utf8'));
+  if (only.length && !only.includes(c.id)) continue;
+  for (const it of c.items || [])
+    if (Number.isFinite(it.lat) && Number.isFinite(it.lon))
+      places.push({
+        id: it.id,
+        city: c.id,
+        name: it.name,
+        local: it.local?.name || it.local || '',
+        lat: it.lat,
+        lon: it.lon,
+        q: it.wikidata,
+        approx: !!it.pinApproximate,
+      });
+}
+const found = {};
+const how = { wikidata: 0, name: 0, wd: 0 };
+
+// 1. By Wikidata id.
+const withQ = places.filter((p) => p.q);
+const byQ = {};
+for (let i = 0; i < withQ.length; i += 150) {
+  const qs = withQ.slice(i, i + 150).map((p) => p.q);
+  const j = await overpass(
+    `[out:json][timeout:180];nwr["wikidata"~"^(${qs.join('|')})$"];out tags;`,
+  );
+  for (const e of j.elements || []) (byQ[e.tags.wikidata] ||= []).push(e);
+  console.log(`OSM by Wikidata ${Math.min(i + 150, withQ.length)}/${withQ.length}`);
+  await sleep(3000);
+}
+for (const p of withQ) {
+  const v = byQ[p.q] && pick(byQ[p.q]);
+  if (v) ((found[p.id] = v), how.wikidata++);
+}
+
+// 2. By name near the pin, one query per city.
+const rest = places.filter((p) => !found[p.id] && !p.approx);
+const cities = [...new Set(rest.map((p) => p.city))];
+for (const [n, city] of cities.entries()) {
+  const ps = rest.filter((p) => p.city === city);
+  const q =
+    '[out:json][timeout:120];(' +
+    ps.map((p) => `nwr["wheelchair"](around:150,${p.lat},${p.lon});`).join('') +
+    ');out tags center;';
+  let j;
+  try {
+    j = await overpass(q);
+  } catch (e) {
+    console.warn(`  ${city}: ${e.message}`);
+    continue;
+  }
+  for (const p of ps) {
+    const near = (j.elements || []).filter((e) => {
+      const at = e.center || e;
+      if (!Number.isFinite(at.lat)) return false;
+      const d =
+        Math.hypot(
+          (at.lat - p.lat) * 111,
+          (at.lon - p.lon) * 111 * Math.cos((p.lat * Math.PI) / 180),
+        ) * 1000;
+      if (d > 160) return false;
+      const t = e.tags || {};
+      return [t.name, t['name:en'], t.int_name, t.alt_name].some(
+        (x) => x && (sameName(x, p.name) || (p.local && sameName(x, p.local))),
+      );
+    });
+    const v = near.length && pick(near);
+    if (v) ((found[p.id] = v), how.name++);
+  }
+  if (n % 25 === 0) console.log(`OSM by name ${n + 1}/${cities.length} cities`);
+  await sleep(2500);
+}
+
+// 3. Wikidata's own statement, where OSM said nothing.
+try {
+  const wd = await wikidata([...new Set(withQ.filter((p) => !found[p.id]).map((p) => p.q))]);
+  for (const p of withQ)
+    if (!found[p.id] && p.q in wd) ((found[p.id] = [wd[p.q], 0, '', 'wd:' + p.q]), how.wd++);
+} catch (e) {
+  console.warn(`Wikidata lookup stopped (${e.message})`);
+}
+
+const keep = only.length
+  ? Object.fromEntries(
+      Object.entries(old.places || {}).filter(([id]) => !places.some((p) => p.id === id)),
+    )
+  : {};
+const out = {
+  source:
+    'OpenStreetMap wheelchair tags (© OpenStreetMap contributors, ODbL); else Wikidata P2846',
+  url: 'https://wiki.openstreetmap.org/wiki/Key:wheelchair',
+  checked: new Date().toISOString().slice(0, 10),
+  fixNote: old.fixNote || 'Hand fixes win: [level, toilet, note] or null to drop a wrong match.',
+  fix: old.fix || {},
+  places: Object.fromEntries(
+    Object.entries({ ...keep, ...found })
+      .map(([id, v]) => [id, v[2] ? v : [v[0], v[1], '', v[3]]])
+      .sort(([a], [b]) => (a < b ? -1 : 1)),
+  ),
+};
+await writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
+const lv = [0, 0, 0];
+for (const v of Object.values(found)) lv[v[0]]++;
+console.log(
+  `${Object.keys(found).length} of ${places.length} places: step-free ${lv[2]}, partly ${lv[1]}, steps ${lv[0]}`,
+);
+console.log(`  by Wikidata id ${how.wikidata}, by name ${how.name}, Wikidata only ${how.wd}`);
