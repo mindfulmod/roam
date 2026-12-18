@@ -38,6 +38,8 @@ const guide = await readJson('data/guide.json'),
   fair = await readJson('data/fair.json'),
   manners = await readJson('data/manners.json'),
   legs = await readJson('data/legs.json'),
+  // Missing until scripts/fetch-access.mjs has run once.
+  access = await readJson('data/access.json').catch(() => ({ places: {} })),
   height = await readJson('data/height.json'),
   ride = await readJson('data/ride.json'),
   meds = await readJson('data/meds.json'),
@@ -185,6 +187,13 @@ for (const c of cities)
 // How much climbing a sight takes, and the easier way (data/legs.json, src/legs.js).
 for (const c of cities)
   for (const it of c.items) if (legs.places[it.id]) it.legs = legs.places[it.id];
+// Step-free way in, from OpenStreetMap / Wikidata (data/access.json, src/stepfree.js). A hand
+// fix wins; a fix of null drops a wrong match.
+for (const c of cities)
+  for (const it of c.items) {
+    const v = it.id in (access.fix || {}) ? access.fix[it.id] : access.places[it.id];
+    if (v) it.step = v;
+  }
 // How high a city and its high sights are (data/height.json, src/high.js): a hand fix wins over
 // the terrain lookup. Kept in the main data, since Ready to go draws the whole trip by height.
 for (const c of cities) {
@@ -530,6 +539,7 @@ const MORE_ITEM = [
   'when',
   'crowd',
   'legs',
+  'step',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
@@ -617,6 +627,7 @@ const CSS_FILES = [
   ['src/fair.css', true],
   ['src/manners.css', true],
   ['src/legs.css', true],
+  ['src/stepfree.css', true],
   ['src/high.css', true],
   ['src/ride.css', true],
   ['src/meds.css', true],
@@ -645,6 +656,7 @@ const CSS_FILES = [
   ['src/practical.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
+  ['src/bigtext.css', false],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));

@@ -50,7 +50,17 @@ export const PHONE = { width: 390, height: 844 };
 export async function openApp(
   browser,
   origin,
-  { state, viewport = PHONE, hash = '#/', sw = false, backend, session, allow = [], tz } = {},
+  {
+    state,
+    viewport = PHONE,
+    hash = '#/',
+    sw = false,
+    backend,
+    session,
+    allow = [],
+    tz,
+    textScale,
+  } = {},
 ) {
   // Reduced motion turns off the page's smooth scrolling, which otherwise races Playwright's own
   // scroll-into-view and leaves clicks below the fold retrying forever.
@@ -58,6 +68,8 @@ export async function openApp(
     viewport,
     hasTouch: viewport.width < 800,
     reducedMotion: 'reduce',
+    // Large text: a phone's text-size setting (Android Chrome scales every font this way).
+    ...(textScale ? { isMobile: true } : {}),
     ...(tz ? { timezoneId: tz } : {}),
     // The offline helper is off unless a test is about it: it would answer requests that
     // tests slow down or block on purpose.
@@ -79,6 +91,19 @@ export async function openApp(
         sessionStorage.setItem('test-session', '1');
       }
     }, session);
+  // Large text goes into the page itself, so it is there before the app's first line runs.
+  if (textScale)
+    await context.route(
+      (u) => u.origin === origin && (u.pathname === '/' || u.pathname === '/index.html'),
+      async (r) => {
+        const res = await r.fetch();
+        const css = `html{-webkit-text-size-adjust:${textScale}%!important;text-size-adjust:${textScale}%!important}`;
+        r.fulfill({
+          response: res,
+          body: (await res.text()).replace('<head>', `<head><style>${css}</style>`),
+        });
+      },
+    );
   if (state !== undefined)
     await context.addInitScript((s) => {
       if (!sessionStorage.getItem('test-seeded')) {

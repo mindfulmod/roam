@@ -1,0 +1,60 @@
+/* Step-free way in (src/stepfree.js): place sheet line, legs card folds, day plan marks. */
+.wc-place {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
+}
+.wc-place.wc-l0 {
+  background: none;
+  border: 1px dashed var(--perf);
+}
+.wc-place > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.wc-place small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wc-ico .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.wc-loo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wc-loo .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--teal);
+}
+.wc-place .wc-src a {
+  color: inherit;
+}
+.wc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wc-pill .icon {
+  width: 15px;
+  height: 15px;
+}
+.wc-pill.wc-l0 {
+  background: none;
+  border: 1px dashed var(--perf);
+}
+.wc-fine {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}

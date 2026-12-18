@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Big text and zoom (Dec 2026). A phone's large-text setting or a zoomed-in page leaves fewer
+   letters across the screen. fitText() in 01-core.js sets, on <html>:
+     .big      text is 1.3 times the size the page asked for, or more
+     .tight    under about 340 page pixels of normal text across (150% zoom, 320 phones)
+     .tighter  under about 240 (200% zoom, or 200% text)
+   Rows that sat side by side stack, so words never get squeezed into slivers or cut off.
+   The few bits of chrome that sit in a fixed space (tab bar, top bar, face letters) grow less.
+   ========================================================================== */
+
+/* Chrome in a fixed space grows a little, not twice. */
+html.big .nav a {
+  -webkit-text-size-adjust: 130%;
+  text-size-adjust: 130%;
+}
+html.big .nav .count,
+html.big .brand {
+  -webkit-text-size-adjust: 115%;
+  text-size-adjust: 115%;
+}
+/* A face's letter is a drawing; the name is always written beside it. */
+html.big :is(.st-avatar, .soc-av, .cn-face, .hm-face, .st-spread-face) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---- Tight: rows stack ---- */
+/* Tab bar: each tab as wide as its word, so "Explore" never runs into "Map". */
+html.tight .nav a {
+  flex: 1 1 auto;
+  padding-inline: 2px;
+}
+html.tight .nav a .icon {
+  padding-inline: 6px;
+}
+/* A section title and its link: the link goes under the title when both don't fit. */
+html.tight .rowhead {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+/* City page top row: back arrow, Add to trip, City map. Add to trip keeps its words. */
+html.tight .backline {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+html.tight .backline .actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+html.tight .backline .actions .tripadd {
+  flex: none;
+  white-space: normal;
+  overflow: visible;
+}
+/* Trip cost and Your stay: one under the other. */
+html.tight .city-prompts {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Page titles with a Sample stamp and "What's this?" beside them. */
+html.tight :is(.soc-top, .soc-phead-acts, .fp-head p, .duel-link) {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* Place sheet: Save, Map, Google Maps wrap onto two rows. */
+html.tight .sheet-actions {
+  flex-wrap: wrap;
+}
+html.tight .sheet-actions > * {
+  flex: 1 1 auto;
+}
+
+/* ---- Tighter: a very zoomed or very big-text phone ---- */
+/* The tab bar keeps its icons, bigger; the words stay for screen readers. With five tabs in a
+   screen this narrow there is no room for a word under each. */
+html.tighter .nav a {
+  gap: 0;
+  padding: 8px 4px;
+}
+html.tighter .nav .nl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.tighter .nav a .icon {
+  width: 26px;
+  height: 26px;
+  padding-inline: 4px;
+}
+/* The name beside the mark goes; the mark stays and still says "Tandem Roads" to a reader. */
+html.tighter .wordmark {
+  display: none;
+}
+html.tighter .topinner {
+  gap: 8px;
+}
+html.tighter .moodgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Fields and pickers never reach past the screen edge. */
+html.tight #app :is(input, select, textarea),
+html.tight .sheet :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+/* Trip dates: start and end one under the other. */
+html.tight .tg-dates {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Ideas by feel: a city's best place link wraps under the name. */
+html.tight .fc-place {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+html.tight .fc-place .icon {
+  margin-right: 4px;
+}
+/* Quick guide stamps wrap their words inside the frame. */
+html.tighter .qg-stamp {
+  max-width: 100%;
+  white-space: normal;
+}
+/* When to go: twelve thin month bars share whatever room there is. */
+html.tighter .ybars {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+/* Profile top: face, words and buttons one under the other. */
+html.tighter .soc-phead {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Today's tools: one or two a row, never past the edge. */
+html.tighter .rd-tools {
+  grid-template-columns: repeat(auto-fill, minmax(min(96px, 100%), 1fr));
+}
+html.tighter .rd-calls {
+  flex-wrap: wrap;
+}
+/* Trip log clock: the time, then "Saved on this phone" under it. */
+html.tight .lg-clock {
+  flex-wrap: wrap;
+}
+/* A page heading that takes focus for screen readers draws no ring. */
+#app h1[tabindex='-1']:focus {
+  outline: none;
+}
+/* New trip, days per city: the name on top, the − 3 + steps and remove under it. */
+html.tight .ps-days li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name name' 'hint hint' 'step out';
+  row-gap: 4px;
+}
+/* Trip cost: your own hotel and flight sums, one under the other. */
+html.tight .budget-custom {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.tight .fp-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Ideas by feel: one city card a row. */
+html.tighter .fp-grid {
+  grid-template-columns: minmax(0, 1fr);
+}

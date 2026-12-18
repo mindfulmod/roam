@@ -15,6 +15,10 @@ const themes = args.includes('--light')
   : args.includes('--dark')
     ? [true]
     : [false, true];
+// --text=200: the phone's large-text setting (every font twice the size); --zoom=2: the page
+// zoomed in, as Safari's page zoom does (the screen is half as wide in page pixels).
+const textScale = Number((args.find((a) => a.startsWith('--text=')) || '').slice(7)) || 0;
+const zoom = Number((args.find((a) => a.startsWith('--zoom=')) || '').slice(7)) || 1;
 mkdirSync(out, { recursive: true });
 const SIZES = {
   x: { width: 320, height: 568 },
@@ -1139,6 +1143,18 @@ const scenes = {
   ezparis: plain('#/city/paris?tab=arrival&card=legs', { shot: '#qg-legs' }),
   ezvenice: plain('#/city/venice?tab=arrival&card=legs', { shot: '#qg-legs' }),
   ezsheet: plain('#/city/kyoto', { click: '[data-id="kyoto-fushimi"]' }),
+  // Step-free way in (src/stepfree.js): the sheet line, and day plan marks when going easy.
+  wcsheet: plain('#/city/kyoto', {
+    click: '[data-id="kyoto-fushimi"]',
+    js: 'document.querySelector(".wc-place")?.scrollIntoView({block:"center"})',
+  }),
+  wcplan: plain('#/trip', {
+    state: { trip: ['kyoto'], days: { kyoto: 3 }, startDate: '2027-07-10' },
+    clock: '2027-07-11T08:00:00',
+    js: "localStorage.setItem('tr-legs-easy', '1')",
+    open: ['.daycard'],
+    shot: '#day-plans',
+  }),
   ezmontreal: plain('#/city/montreal?tab=arrival&card=legs', { shot: '#qg-legs' }),
   ezplan: plain('#/trip', {
     state: { trip: ['kyoto'], days: { kyoto: 3 }, startDate: '2027-07-10' },
@@ -1280,7 +1296,11 @@ for (const sz of sizeArg)
     for (const [name, sc] of Object.entries(scenes)) {
       if (only.length && !only.includes(name)) continue;
       const opts = typeof sc === 'function' ? sc() : sc;
-      const page = await openApp(browser, origin, { ...opts, viewport: SIZES[sz] });
+      const vp = {
+        width: Math.round(SIZES[sz].width / zoom),
+        height: Math.round(SIZES[sz].height / zoom),
+      };
+      const page = await openApp(browser, origin, { ...opts, viewport: vp, textScale });
       const consoleErr = [];
       page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
       if (dark) await page.emulateMedia({ colorScheme: 'dark' });
@@ -1352,7 +1372,42 @@ for (const sz of sizeArg)
               );
           }
         }
+        // Words cut off: a box that hides overflow while its own text is bigger than it.
+        const cut = [];
+        const own = (el) =>
+          [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+        for (const el of document.querySelectorAll('#app *, .sheet *, body > nav *')) {
+          const cs = getComputedStyle(el);
+          if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+          const hides = /hidden|clip/.test(cs.overflowX + cs.overflowY);
+          // A short peek that ends in … on purpose is fine; words simply chopped off are not.
+          if (!hides || !own(el) || cs.webkitLineClamp !== 'none' || cs.textOverflow === 'ellipsis')
+            continue;
+          if (el.closest('.sr-only, .visually-hidden, [aria-hidden="true"]') || el.clientWidth <= 2)
+            continue;
+          if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)
+            cut.push(
+              el.tagName.toLowerCase() +
+                (typeof el.className === 'string' && el.className
+                  ? '.' + el.className.trim().split(/\s+/)[0]
+                  : '') +
+                `“${el.textContent.trim().slice(0, 18)}”`,
+            );
+        }
+        // Bars that stay on screen and eat it.
+        const bars = [...document.querySelectorAll('body *')]
+          .filter((el) => getComputedStyle(el).position === 'fixed')
+          .map((el) => [el, el.getBoundingClientRect()])
+          .filter(([, r]) => r.width > innerWidth * 0.6 && r.height > innerHeight * 0.22)
+          .filter(([el]) => !el.closest('.sheet, dialog, [role="dialog"], .modal-backdrop'))
+          .map(
+            ([el, r]) =>
+              `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 40) +
+              ` ${Math.round(r.height)}px`,
+          );
         return {
+          cut: [...new Set(cut)].slice(0, 10),
+          bars,
           w: document.documentElement.scrollWidth,
           h: document.documentElement.scrollHeight,
           past: [...new Set(past)].slice(0, 8),
@@ -1361,10 +1416,17 @@ for (const sz of sizeArg)
       });
       const tag = `${name}-${sz}${dark ? '-dark' : ''}`;
       const bad =
-        m.w > SIZES[sz].width + 1 || m.past.length || page.errors.length || consoleErr.length;
+        m.w > vp.width + 1 ||
+        m.cut.length ||
+        m.bars.length ||
+        m.past.length ||
+        page.errors.length ||
+        consoleErr.length;
       report.push(
         `${bad ? '!!' : 'ok'} ${tag}: ${m.w}x${m.h} ${m.n} els` +
           (m.past.length ? ` PAST: ${m.past.join(', ')}` : '') +
+          (m.cut.length ? ` CUT: ${m.cut.join(', ')}` : '') +
+          (m.bars.length ? ` BARS: ${m.bars.join(', ')}` : '') +
           (page.errors.length ? ` ERR: ${page.errors.join(' | ').slice(0, 300)}` : '') +
           (consoleErr.length ? ` CONSOLE: ${consoleErr.join(' | ').slice(0, 300)}` : ''),
       );

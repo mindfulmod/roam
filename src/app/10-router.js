@@ -108,6 +108,8 @@ function route() {
       if (routeTrail.length > 30) routeTrail.shift();
     }
   }
+  const moved = routedOnce && path !== routePath;
+  routedOnce = true;
   routePath = path;
   if (!keep) window.scrollTo(0, 0);
   // On a first visit only the home page can draw before the rest of the words and code arrive
@@ -166,4 +168,31 @@ function route() {
   else if (parts[0] === 'welcome') renderWelcome();
   else renderExplore();
   if (!keep) restoreScroll(path, jump || back);
+  pageSettled(moved, !parts[0]);
+}
+
+// Screen readers (VoiceOver, TalkBack): a new page says its name. The tab title follows the
+// page's heading, and after you go somewhere the heading takes focus without scrolling, so the
+// reader starts at the top of the new page instead of somewhere in the old one.
+let routedOnce = false;
+function pageSettled(moved, home, tries = 12) {
+  const at = location.hash;
+  requestAnimationFrame(() => {
+    const h = $('#app h1');
+    // A page still fetching its details (a city on a slow line) draws its heading a moment later.
+    if (!h || $('#app .skel-page')) {
+      if (tries > 0)
+        setTimeout(() => location.hash === at && pageSettled(moved, home, tries - 1), 150);
+      return;
+    }
+    const name = h.textContent.replace(/\s+/g, ' ').trim();
+    if (name && !home && document.title.startsWith('Tandem Roads —'))
+      document.title = `${name} · Tandem Roads`;
+    if (!moved || $('.modal-backdrop')) return;
+    const a = document.activeElement;
+    // Typing somewhere already (a search box on the new page): leave it there.
+    if (a && a !== document.body && a.matches('input, textarea, select')) return;
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+  });
 }
