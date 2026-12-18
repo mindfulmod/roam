@@ -1,0 +1,27 @@
+name: Driving check
+
+# Prints Wikivoyage's licence and road lines and Canada's travel advice driving lines for each
+# country in data/drive.json, to fact-check the Driving here card. Run by hand.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['data/drive.json', 'scripts/drive-check.mjs', '.github/workflows/drive-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/drive-check.mjs | tee drive-check.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drive-check
+          path: drive-check.txt

@@ -260,6 +260,9 @@ function pkList() {
   // The plug adapter, when a country on the trip needs one (src/connect.js).
   const adapter = cnPackRow();
   if (adapter) always.push(adapter);
+  // The driving licence and IDP, for a trip city where a car helps (src/drive.js).
+  const drive = typeof dvPackRow === 'function' ? dvPackRow() : null;
+  if (drive) always.push(drive);
   // A boat that rocks or a bendy road on the trip (src/ride.js).
   const ride = typeof rsPackRow === 'function' ? rsPackRow() : null;
   if (ride) always.push(ride);
