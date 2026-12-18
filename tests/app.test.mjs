@@ -1791,7 +1791,11 @@ test('saved: near me sorts by distance and shows it on each photo', async () => 
     'sv-tokyo',
     'sv-paris',
   ]);
-  assert.match(await page.innerText('#sv-tokyo .sv-far >> nth=0'), /km|m/);
+  // Phone tiles skip drawing while off screen (content-visibility in pics.css), and innerText of
+  // a skipped tile is empty: bring the first one into view before reading what it says.
+  const far = page.locator('#sv-tokyo .sv-far').first();
+  await far.scrollIntoViewIfNeeded();
+  assert.match(await far.innerText(), /km|m/);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
