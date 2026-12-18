@@ -144,8 +144,12 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   assert.match(await page.textContent('.ps-panel'), /Tokyo/);
   await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="1"]');
   assert.match(await page.textContent('.ps-days li:first-child'), /5\+Suits most/);
+  // While the Days step is open its rows are the one place to change days: no second − / +
+  // on each city card below. Once it is done, the city cards have theirs back.
+  assert.equal(await page.locator('.tripcities .stepper').count(), 0);
   await page.click('[data-action="ps-ok"]');
   assert.ok(await page.$('#plan-date'), 'dates step next');
+  assert.equal(await page.locator('.tripcities .stepper').count(), 2);
   // Twelve month tickets from this month: Tokyo and Kyoto at their best in April, storms in
   // August; one tap gives a Saturday in that month and the trip's last day.
   const months = await page.$$eval('.ps-mo', (b) => b.map((x) => x.getAttribute('aria-label')));
