@@ -214,7 +214,11 @@ document.addEventListener('click', (e) => {
       $('.triptabs').scrollIntoView({ block: 'start' });
   } else if (a === 'save-top5') saveTopFive(id);
   else if (a === 'choose-cities') chooseCities();
-  else if (a === 'finish-cities') {
+  else if (a === 'pick-region') {
+    pickRegion = id;
+    $('#pick-regions').innerHTML = pickRegionChips();
+    $('#choose-city-list').innerHTML = chooseCityList($('#choose-city-search')?.value || '');
+  } else if (a === 'finish-cities') {
     closeModal();
     $('.toast')?.remove();
     location.hash = '#/trip';

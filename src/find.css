@@ -88,3 +88,18 @@
   margin: 0 0 10px;
   font-size: 15px;
 }
+/* Trip city picker (chooseCities in src/app/06-trip.js): a part of the world at a time. */
+.pick-regions {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: -8px -4px 10px;
+  padding: 4px;
+  scrollbar-width: none;
+}
+.pick-regions::-webkit-scrollbar {
+  display: none;
+}
+.pick-regions .chip {
+  flex-shrink: 0;
+}
