@@ -158,18 +158,16 @@ function moreGrid() {
 function renderBrowse() {
   gridShown = GRID_STEP;
   gridWatch?.disconnect();
-  const q = browseQuery.toLowerCase().trim();
-  const list = browseOrder(
-    CITIES.filter(
-      (c) =>
-        (browseRegion === 'All' || c.region === browseRegion) &&
-        (!q ||
-          [c.name, c.country, c.tagline, ...c.items.map((p) => p.name + ' ' + p.summary)]
-            .join(' ')
-            .toLowerCase()
-            .includes(q)),
+  const found = forgive(
+      CITIES.filter((c) => browseRegion === 'All' || c.region === browseRegion),
+      browseQuery,
+      'browse',
+      (c) => [c.name, c.local?.name, c.country],
+      (c) => [c.tagline, ...c.items.map((p) => p.name + ' ' + p.summary)],
+      browseOrder,
     ),
-  );
+    list = found,
+    q = browseQuery.trim();
   const el = $('#browse-results');
   if (!el) return;
   if (!list.length) {
@@ -210,7 +208,7 @@ function renderBrowse() {
   }
   const m = budgetMonth();
   if (m) list.sort((a, b) => bestIn(b, m) - bestIn(a, m));
-  el.innerHTML = `<p class="muted result-count">${list.length} destination${list.length > 1 ? 's' : ''}${m ? ` · ${list.filter((c) => bestIn(c, m)).length} at their best in ${MONTHS_LONG[m - 1]}` : ''}${browseRegion !== 'All' ? ' in ' + esc(browseRegion) + ` · <button class="inline-link" data-action="region" data-id="All">Show everywhere</button>` : ''}</p><div class="citygrid">${list.slice(0, gridShown).map(cityCard).join('')}</div>${list.length > gridShown ? `<button class="btn light grid-more" id="grid-more" data-action="grid-more">Show ${list.length - gridShown} more</button>` : ''}`;
+  el.innerHTML = `${found.close ? closeNote(q) : ''}<p class="muted result-count">${list.length} destination${list.length > 1 ? 's' : ''}${m ? ` · ${list.filter((c) => bestIn(c, m)).length} at their best in ${MONTHS_LONG[m - 1]}` : ''}${browseRegion !== 'All' ? ' in ' + esc(browseRegion) + ` · <button class="inline-link" data-action="region" data-id="All">Show everywhere</button>` : ''}</p><div class="citygrid">${list.slice(0, gridShown).map(cityCard).join('')}</div>${list.length > gridShown ? `<button class="btn light grid-more" id="grid-more" data-action="grid-more">Show ${list.length - gridShown} more</button>` : ''}`;
   $('#browse-results .citygrid')._list = list;
   const btn = $('#grid-more');
   if (btn && 'IntersectionObserver' in window) {

@@ -552,6 +552,62 @@ function searchSuggest(query) {
     .filter((e, i, all) => !e.fuzzy || all.slice(0, i).filter((x) => x.fuzzy).length < 3)
     .slice(0, 7);
 }
+// ---------- The same forgiveness for every other search box ----------
+// A city's place search, the trip's city picker, the map, quick places, the log's "Where was
+// this?" and the destinations list all filter with this. Every word typed has to be found, in any
+// order, with accents and case ignored: "malaga" finds Málaga, "tower tokyo" finds Tokyo Tower.
+// Names (`names`) also forgive a slip or two ("kyotto", "colloseum"), but only when nothing is
+// spelt that way, so close spellings never crowd out real hits; `more` (summaries, dishes) is
+// matched as written. Returns the list in its own order (or `order`'s), name matches first, or
+// best guesses first when nothing matched, flagged `close`.
+const forgiveWords = new Map();
+function forgiveText(key, x, names, more) {
+  let m = forgiveWords.get(key);
+  if (!m) forgiveWords.set(key, (m = new WeakMap()));
+  let t = m.get(x);
+  if (!t) {
+    const n = names(x).filter(Boolean);
+    m.set(
+      x,
+      (t = {
+        n: plain(n.join(' ')),
+        all: ' ' + plain([...n, ...(more?.(x) || [])].filter(Boolean).join(' ')),
+      }),
+    );
+  }
+  return t;
+}
+function forgive(list, query, key, names, more, order = (l) => l) {
+  const words = plain(query).split(' ').filter(Boolean);
+  if (!words.length) return Object.assign(order(list.slice()), { close: false });
+  const text = (x) => forgiveText(key, x, names, more),
+    exact = order(list.filter((x) => words.every((w) => text(x).all.includes(w))));
+  // Name matches lead ("japan" puts Tokyo before Portland's Japanese Garden), each part in order.
+  if (exact.length || words.join('').length < 4) {
+    const named = (x) => words.every((w) => text(x).n.includes(w));
+    return Object.assign([...exact.filter(named), ...exact.filter((x) => !named(x))], {
+      close: false,
+    });
+  }
+  const close = [];
+  for (const x of list) {
+    const t = text(x);
+    let s = 999;
+    for (const w of words) {
+      s = Math.min(s, t.all.includes(w) ? 60 : w.length >= 4 ? searchScore(w, t.n) : 0);
+      if (!s) break;
+    }
+    if (s) close.push([x, s]);
+  }
+  return Object.assign(
+    close.sort((a, b) => b[1] - a[1]).map(([x]) => x),
+    { close: close.length > 0 },
+  );
+}
+// The quiet line above best guesses, so a list of near spellings never looks like a mistake.
+function closeNote(query) {
+  return `<p class="close-note">${icon('search')}<span>Closest to “${esc(query.trim())}”</span></p>`;
+}
 function renderSuggest(query) {
   const el = $('#search-suggest');
   if (!el) return;
