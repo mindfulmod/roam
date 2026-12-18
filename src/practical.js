@@ -123,6 +123,7 @@ const PR_ORDER = [
   'solo',
   'kids',
   'help',
+  'quake',
   'leave',
   'oldbuy',
 ];
@@ -338,6 +339,8 @@ function prTiles(c) {
     icon('shield'),
   );
   // Leaving
+  // If the ground shakes (src/quake.js): only where quakes, tsunamis or volcanoes matter.
+  add('quake', 'leave', 'If the ground shakes', qkHtml(c), qkFact(c), icon('wave'));
   add('leave', 'leave', 'Going home', leaveHtml(c), prLeaveFact(c), icon('home'));
   // Cities without a quick guide keep their older notes, each as its own tile.
   if (!guide) {

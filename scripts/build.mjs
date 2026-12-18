@@ -47,6 +47,7 @@ const guide = await readJson('data/guide.json'),
   room = await readJson('data/room.json'),
   wash = await readJson('data/wash.json'),
   bugs = await readJson('data/bugs.json'),
+  quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
@@ -642,6 +643,7 @@ const CSS_FILES = [
   ['src/loo.css', true],
   ['src/wash.css', true],
   ['src/bugs.css', true],
+  ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
   ['src/gentle.css', true],
@@ -733,6 +735,8 @@ const js = [
   `const WASH = ${JSON.stringify({ ...wash, about: undefined })};`,
   // Bites and bugs (src/bugs.js): mosquitoes, malaria, ticks, rabies per country.
   `const BUGS = ${JSON.stringify({ ...bugs, about: undefined })};`,
+  // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
+  `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),

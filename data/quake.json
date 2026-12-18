@@ -1,0 +1,284 @@
+{
+  "checked": "Dec 2026",
+  "about": "If the ground shakes. Only countries where quakes, tsunamis or active volcanoes are part of the picture. q: 1 felt now and then in parts, 2 strong quakes happen, 3 one of the most active places on Earth. coast: tsunami routes and \"go high\" matter. fire: active volcanoes that visitors go near. alert: how phones warn you there. app: [name, url] when a local app adds something. From Claude’s knowledge (USGS, national alert services), cross-read with Ready.gov and travel.gc.ca natural disaster sections.",
+  "sources": [
+    ["Ready.gov: Earthquakes", "https://www.ready.gov/earthquakes"],
+    ["Ready.gov: Tsunamis", "https://www.ready.gov/tsunamis"]
+  ],
+  "countries": {
+    "Albania": {
+      "q": 2,
+      "coast": true
+    },
+    "Argentina": {
+      "q": 1,
+      "note": "Mostly the Andes side: Mendoza, Salta"
+    },
+    "Armenia": {
+      "q": 2
+    },
+    "Azerbaijan": {
+      "q": 2
+    },
+    "Bhutan": {
+      "q": 2
+    },
+    "Bolivia": {
+      "q": 1
+    },
+    "Bosnia and Herzegovina": {
+      "q": 1
+    },
+    "Bulgaria": {
+      "q": 1
+    },
+    "Canada": {
+      "q": 1,
+      "coast": true,
+      "note": "Only the BC coast: Vancouver and Victoria"
+    },
+    "Chile": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own",
+      "note": "Coast towns mark the tsunami route: follow the arrows uphill"
+    },
+    "China": {
+      "q": 2,
+      "alert": "Phones get loud emergency alerts on their own",
+      "note": "Strongest in the west: Sichuan, Yunnan, Tibet"
+    },
+    "Colombia": {
+      "q": 2,
+      "coast": true,
+      "fire": true
+    },
+    "Cook Islands": {
+      "q": 1,
+      "coast": true
+    },
+    "Costa Rica": {
+      "q": 2,
+      "coast": true,
+      "fire": true
+    },
+    "Croatia": {
+      "q": 1,
+      "coast": true
+    },
+    "Cyprus": {
+      "q": 1,
+      "coast": true
+    },
+    "Dominican Republic": {
+      "q": 2,
+      "coast": true
+    },
+    "Ecuador": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Ethiopia": {
+      "q": 1,
+      "fire": true
+    },
+    "Fiji": {
+      "q": 2,
+      "coast": true
+    },
+    "French Polynesia": {
+      "q": 1,
+      "coast": true
+    },
+    "Georgia": {
+      "q": 2
+    },
+    "Greece": {
+      "q": 2,
+      "coast": true,
+      "note": "Santorini is a volcano: follow any closures on the island"
+    },
+    "Guatemala": {
+      "q": 2,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own",
+      "note": "Climb volcanoes only with a registered guide"
+    },
+    "Honduras": {
+      "q": 2,
+      "coast": true
+    },
+    "Iceland": {
+      "q": 2,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own",
+      "app": ["112 Iceland", "https://safetravel.is/"],
+      "note": "Eruption sites close fast: check SafeTravel the day you go"
+    },
+    "India": {
+      "q": 1,
+      "note": "Mostly the Himalayan north"
+    },
+    "Indonesia": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own",
+      "app": ["Info BMKG", "https://www.bmkg.go.id/"],
+      "note": "Volcano trips: check the alert level the morning you go"
+    },
+    "Iran": {
+      "q": 3
+    },
+    "Israel and Palestine": {
+      "q": 1
+    },
+    "Italy": {
+      "q": 2,
+      "coast": true,
+      "fire": true,
+      "note": "Etna and Stromboli trips: go with the official guides"
+    },
+    "Jamaica": {
+      "q": 2,
+      "coast": true
+    },
+    "Japan": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones sound a loud alarm seconds before strong shaking",
+      "app": ["Safety tips", "https://apps.apple.com/app/858357174"],
+      "note": "Hotel room doors show the way out and the meeting spot"
+    },
+    "Jordan": {
+      "q": 1
+    },
+    "Kazakhstan": {
+      "q": 2,
+      "note": "Almaty sits on a fault line; most visits feel nothing"
+    },
+    "Kenya": {
+      "q": 1
+    },
+    "Malaysia": {
+      "q": 1,
+      "note": "Only Sabah, around Kinabalu"
+    },
+    "Mexico": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Mexico City sounds street sirens before a big quake",
+      "note": "Siren: walk out if you are on a low floor, else drop and cover"
+    },
+    "Montenegro": {
+      "q": 2,
+      "coast": true
+    },
+    "Morocco": {
+      "q": 2,
+      "coast": true
+    },
+    "Nepal": {
+      "q": 3,
+      "note": "Old brick buildings are the risk: stay clear of walls"
+    },
+    "New Zealand": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Emergency Mobile Alert reaches every phone on its own",
+      "app": ["Get Ready", "https://getready.govt.nz/"],
+      "note": "Long or strong at the coast: go high, don’t wait for a siren"
+    },
+    "Nicaragua": {
+      "q": 2,
+      "coast": true,
+      "fire": true
+    },
+    "North Macedonia": {
+      "q": 2
+    },
+    "Panama": {
+      "q": 1,
+      "coast": true
+    },
+    "Peru": {
+      "q": 3,
+      "coast": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Philippines": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Portugal": {
+      "q": 1,
+      "coast": true
+    },
+    "Puerto Rico": {
+      "q": 2,
+      "coast": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Romania": {
+      "q": 1,
+      "note": "Bucharest feels a deep quake now and then"
+    },
+    "Rwanda": {
+      "q": 1,
+      "fire": true
+    },
+    "Samoa": {
+      "q": 2,
+      "coast": true
+    },
+    "Serbia": {
+      "q": 1
+    },
+    "Slovenia": {
+      "q": 1
+    },
+    "South Korea": {
+      "q": 1,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Taiwan": {
+      "q": 3,
+      "coast": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "Tanzania": {
+      "q": 1
+    },
+    "Türkiye": {
+      "q": 3,
+      "coast": true,
+      "alert": "Phones get loud emergency alerts on their own"
+    },
+    "United States": {
+      "q": 2,
+      "coast": true,
+      "fire": true,
+      "alert": "Phones get loud emergency alerts on their own",
+      "app": ["MyShake", "https://myshake.berkeley.edu/"],
+      "note": "Shaking is mainly a West Coast, Alaska and Hawaii thing"
+    },
+    "Uzbekistan": {
+      "q": 1
+    },
+    "Vanuatu": {
+      "q": 3,
+      "coast": true,
+      "fire": true,
+      "note": "Volcano trips: check the alert level the morning you go"
+    }
+  }
+}

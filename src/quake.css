@@ -1,0 +1,110 @@
+/* If the ground shakes (src/quake.js): how often, three drawn moves, calm lines after. Same
+   paper ticket family as Toilets and water and Bites and bugs. */
+.qkcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.qk-level {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 0;
+}
+.qk-level > span:last-child {
+  display: grid;
+}
+.qk-level b {
+  font-size: 15px;
+}
+.qk-level small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.qk-dots {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.qk-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--teal-fill);
+}
+.qk-dots i.on {
+  background: var(--teal-fill);
+}
+.qk-pic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qk-pic .qk-acc {
+  stroke: var(--teal-fill);
+}
+.qk-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.qk-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.qk-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.qk-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.qk-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.qk-line .icon {
+  flex: none;
+  margin-top: 1px;
+}
+.qk-warn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+}
+.qkcard .fd-actions {
+  margin-top: 14px;
+}
+@media (max-width: 360px) {
+  .qkcard {
+    padding: 14px 14px 10px;
+  }
+  .qk-tiles {
+    gap: 6px;
+  }
+  .qk-tile {
+    padding: 10px 3px 8px;
+  }
+}

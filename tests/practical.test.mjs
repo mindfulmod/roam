@@ -85,9 +85,10 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
   // (1,800: Sleeping well added a row under Arriving, #374; 1,950: Driving here a row under Out
-  // and about; 2,100: Clean clothes and Bites and bugs a row there too.)
+  // and about; 2,100: Clean clothes and Bites and bugs a row there too; 2,250: If the ground
+  // shakes, a row under Help and going home in quake countries.)
   const tall = (await (await page.$('.pr-board')).boundingBox()).height;
-  assert.ok(tall < 2100, String(tall));
+  assert.ok(tall < 2250, String(tall));
   // A tap opens the card across the row with its own subtitle on the bar.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });

@@ -29,6 +29,7 @@ const RD_DUE = {
   room: 5,
   wash: 3,
   bugs: 7,
+  quake: 3,
   cash: 7,
   plug: 7,
   data: 7,
@@ -165,6 +166,9 @@ function rdItems() {
   // Dengue, malaria, ticks or rabies on the trip: repellent, the clinic, hands off (src/bugs.js).
   const bugs = typeof bbReadyRow === 'function' ? bbReadyRow() : null;
   if (bugs) rows.push(bugs);
+  // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
+  const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
+  if (quake) rows.push(quake);
   // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
   const sleep = slReadyRow();
   if (sleep) rows.push(sleep);

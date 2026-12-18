@@ -655,6 +655,27 @@ for (const id of meta.cityOrder) {
       err(`bugs ${k}: malaria here and in the guide's health line disagree`);
   }
 }
+// If the ground shakes (data/quake.json, src/quake.js): only guide countries, each with how often
+// it shakes; an app comes with its name and an https address.
+{
+  const qk = await readJson('data/quake.json'),
+    gc = await readJson('data/guide.json');
+  if (!qk.checked) err('quake: no checked date');
+  for (const [k, v] of Object.entries(qk.countries)) {
+    if (!gc.countries[k]) err(`quake: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['q', 'coast', 'fire', 'alert', 'app', 'note'].includes(x))
+        err(`quake ${k}: unknown key ${x}`);
+    if (![1, 2, 3].includes(v.q)) err(`quake ${k}: q 1-3`);
+    for (const b of ['coast', 'fire'])
+      if (v[b] !== undefined && v[b] !== true) err(`quake ${k}: ${b} true or left out`);
+    for (const t of ['alert', 'note'])
+      if (v[t] !== undefined && (typeof v[t] !== 'string' || !v[t] || v[t].length > 64))
+        err(`quake ${k}: ${t}, one short line`);
+    if (v.app && !(v.app.length === 2 && v.app[0] && /^https:\/\//.test(v.app[1])))
+      err(`quake ${k}: app [name, https address]`);
+  }
+}
 // Driving here (data/drive.json, src/drive.js): every guide country says which side cars keep
 // (the same as the quick guide), what a Canadian licence needs, and a few short lines.
 {
