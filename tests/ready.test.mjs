@@ -146,7 +146,22 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   assert.match(await page.textContent('.ps-days li:first-child'), /5\+Suits most/);
   await page.click('[data-action="ps-ok"]');
   assert.ok(await page.$('#plan-date'), 'dates step next');
+  // Twelve month tickets from this month: Tokyo and Kyoto at their best in April, storms in
+  // August; one tap gives a Saturday in that month and the trip's last day.
+  const months = await page.$$eval('.ps-mo', (b) => b.map((x) => x.getAttribute('aria-label')));
+  assert.equal(months.length, 12);
+  assert.match(months[0], /^Mar 2027/);
+  assert.match(months[1], /^Apr 2027: best time/);
+  assert.match(months[5], /^Aug 2027: .*storm season/);
+  assert.match(months[10], /^Jan 2028/);
+  assert.match(await page.textContent('.ps-mo-key'), /Storms/);
+  await page.click('.ps-mo[data-id="2027-04"]');
+  assert.equal(await page.inputValue('#plan-date'), '2027-04-03', 'first Saturday in April');
+  assert.ok(await page.$('.ps-mo[data-id="2027-04"].on'));
+  assert.match(await page.textContent('.ps-span'), /Sat, Apr 3 → Sun, Apr 11\s*9 days/);
   await page.fill('#plan-date', '2027-07-10');
+  assert.match(await page.textContent('.ps-span'), /Sat, Jul 10/);
+  await page.click('.ps-panel [data-action="ps-step"][data-id="book"]');
   await page.waitForSelector('.ps-book');
   const book = await page.$$eval('.ps-book b', (b) => b.map((x) => x.textContent));
   assert.equal(book[0], 'Flights');

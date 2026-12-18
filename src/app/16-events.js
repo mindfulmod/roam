@@ -191,6 +191,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'fd-edit') fdEdit(id);
   else if (a === 'fd-pick') fdPick(id, b.dataset.key);
   else if (a === 'fd-diet') fdDiet(id, b.dataset.key);
+  else if (a === 'ps-month') psPickMonth(id);
   else if (a === 'ps-step' || a === 'ps-ok') {
     if (a === 'ps-ok') S.checklist = [...new Set([...S.checklist, id])];
     psOpen = a === 'ps-step' ? id : null;
@@ -356,7 +357,7 @@ document.addEventListener('change', (e) => {
     }
   } else if (t.id === 'trip-date' || t.id === 'plan-date') {
     S.startDate = t.value;
-    if (t.id === 'plan-date') psOpen = null;
+    if (t.id === 'plan-date') psOpen = 'dates';
     tripChange = true;
   } else if (t.id === 'trip-pace') {
     S.pace = t.value;
