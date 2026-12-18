@@ -74,7 +74,7 @@ function renderExplore() {
         : back?.top != null && back.ph.k !== 'dream'
           ? `<div class="hn-top">${back.top}</div>`
           : `${back?.top ? `<div class="hn-top">${back.top}</div>` : ''}<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`
-    }${choosePill()}${feelSection(back ? hnTurn() : 0)}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick"><span>Sort</span><select id="browse-sort" aria-label="Sort destinations">${[
+    }${choosePill()}${feelSection(back ? hnTurn() : 0)}<div class="chips region-chips" id="region-chips">${['All', 'Asia', 'Europe', 'Africa', 'South America', 'North America', 'Oceania'].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
       ['tourism', 'Most loved'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],
@@ -82,7 +82,7 @@ function renderExplore() {
       .map(([k, t]) => `<option value="${k}" ${browseSort === k ? 'selected' : ''}>${t}</option>`)
       .join(
         '',
-      )}</select></label><button class="iconbtn rank-info" data-action="ranking-method" aria-label="How we order places" title="How we order places">${icon('info')}</button></div><div id="browse-results"></div><div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${TEMPLATES.slice(
+      )}</select></label></div><div id="browse-results"></div><div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${TEMPLATES.slice(
       0,
       6,
     )
@@ -96,7 +96,7 @@ function renderExplore() {
 // "When can I go?": one menu of months. The pick also prices every estimate for that month.
 function monthPick() {
   const m = budgetMonth();
-  return `<label class="sortpick month-pick">${icon('calendar')}<span class="visually-hidden">When are you going?</span><select id="month-pick" aria-label="When are you going?"><option value="0" ${m ? '' : 'selected'}>Any time</option>${MONTHS_LONG.map((t, i) => `<option value="${i + 1}" ${m === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  return `<label class="sortpick month-pick pill-pick">${icon('calendar')}<span class="visually-hidden">When are you going?</span><select id="month-pick" aria-label="When are you going?"><option value="0" ${m ? '' : 'selected'}>Any time</option>${MONTHS_LONG.map((t, i) => `<option value="${i + 1}" ${m === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
 }
 function syncMonthChips() {
   const el = $('#month-pick');
@@ -128,10 +128,10 @@ function cityGlance(c) {
 const ROW_MAX = 12,
   GRID_STEP = 24;
 let gridShown = GRID_STEP;
-function cityRow(title, list, region = '', skip = []) {
+function cityRow(title, list, region = '', skip = [], aside = '') {
   const more = region && list.length > ROW_MAX,
     shown = skip.length ? list.filter((c) => !skip.includes(c)) : list;
-  return `<section class="cityrow"><div class="rowhead"><h2>${title}</h2>${region ? `<button class="inline-link" data-action="region" data-id="${region}" data-jump>See all ${list.length} ${icon('arrow')}</button>` : ''}</div><div class="hrow">${shown
+  return `<section class="cityrow"><div class="rowhead"><h2>${title}</h2>${aside}${region ? `<button class="inline-link" data-action="region" data-id="${region}" data-jump>See all ${list.length} ${icon('arrow')}</button>` : ''}</div><div class="hrow">${shown
     .slice(0, region ? ROW_MAX : 20)
     .map(cityCard)
     .join(
@@ -195,6 +195,9 @@ function renderBrowse() {
         : cityRow(
             browseSort === 'arrivals' ? 'Most visited in the world' : 'Most loved worldwide',
             top,
+            '',
+            [],
+            `<button class="inline-link" data-action="ranking-method">Why this order?</button>`,
           )) +
       regions
         .map((r) => [r, list.filter((c) => c.region === r)])

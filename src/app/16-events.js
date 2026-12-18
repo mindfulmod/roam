@@ -286,7 +286,8 @@ document.addEventListener('click', (e) => {
     }
     drawAtlasLabels();
     $('#tile-toggle').innerHTML =
-      icon('map') + `<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span>`;
+      icon('map') +
+      `<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span><span class="lbl-s">Streets</span>`;
     $('#tile-toggle').classList.toggle('on', S.street);
     $('#tile-toggle').setAttribute('aria-label', 'Street detail ' + (S.street ? 'on' : 'off'));
     $('#map-note').textContent = S.street

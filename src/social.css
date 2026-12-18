@@ -322,7 +322,7 @@
   display: none;
 }
 .leaflet-container .soc-credit:not(.open)::after {
-  content: 'i';
+  content: '©';
   position: absolute;
   inset: 0;
   display: grid;
@@ -330,7 +330,7 @@
   color: #333;
   font-size: 13px;
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
 }
 .soc-item-head {
   display: flex;
@@ -442,8 +442,8 @@
   height: 22px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  font-style: italic;
-  font-weight: 800;
+  font-style: normal;
+  font-weight: 700;
   cursor: pointer;
   list-style: none;
 }
@@ -1666,7 +1666,7 @@
   background: #ffffffd9;
   color: #333;
   font:
-    italic 800 13px/22px system-ui,
+    700 14px/22px system-ui,
     sans-serif;
   cursor: pointer;
 }
