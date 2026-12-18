@@ -317,6 +317,30 @@ function citySkyline(c) {
     return `<figure class="skyline-strip" data-sky="${esc(c.id)}"></figure>`;
   return `<figure class="skyline-strip">${skylineSvg(c.id, c.skyline, `${esc(c.name)} skyline, drawn for Tandem Roads`)}</figure>`;
 }
+// The city page's way back names the page you came from (your trip, Saved, the map, another
+// city...), not "Compare destinations" whatever the way in. Opened straight from a link: Explore.
+const CITY_BACK = {
+  '': 'Explore',
+  trip: 'Your trip',
+  saved: 'Saved',
+  map: 'Map',
+  feed: 'Feed',
+  choose: 'Choose',
+  compare: 'Side by side',
+  duel: 'This or that',
+  budget: 'Budget',
+  feel: 'Ideas',
+  plan: 'Trip plan',
+  log: 'Log',
+  story: 'Story',
+};
+function cityBackLink(id) {
+  const from = routeTrail.at(-1) === 'city/' + id ? routeTrail.at(-2) : null,
+    [p, x] = (from ?? '').split('/'),
+    label = p === 'city' ? C[x] && x !== id && shortName(C[x]) : CITY_BACK[p],
+    href = label ? '#/' + from : '#/';
+  return `<a href="${href}">${icon('left')} ${esc(label || 'Explore')}</a>`;
+}
 function renderCity(id, tab = 'places') {
   if (!validCity(id)) {
     location.hash = '#/';
@@ -357,7 +381,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap"><div class="backline"><a href="#/" aria-label="Compare destinations">${icon('left')}<span class="lbl-long"> Compare destinations</span><span class="lbl-short">Cities</span></a><div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}${cityGlance(c)}${guideStamps(c)}${cpSuggest(c)}${cityPrompts(c)}<div class="citytabs">${[
+    `<div class="wrap"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}${cityGlance(c)}${guideStamps(c)}${cpSuggest(c)}${cityPrompts(c)}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
