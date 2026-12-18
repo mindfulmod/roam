@@ -274,6 +274,8 @@ function pkList() {
   if (sleep) always.push(sleep);
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
+  // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.
+  if (typeof gnPackRows === 'function') always.push(...gnPackRows());
   return {
     stops,
     dated: dated.length > 0,

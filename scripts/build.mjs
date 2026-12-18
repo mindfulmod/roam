@@ -625,6 +625,7 @@ const CSS_FILES = [
   ['src/loo.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
+  ['src/gentle.css', true],
   ['src/entry.css', true],
   ['src/connect.css', true],
   ['src/wherestay.css', true],

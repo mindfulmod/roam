@@ -247,6 +247,8 @@ const defaultState = () => ({
   people: 1,
   // Kids along (src/kids.js): '' none, 'small' under 6, 'big' 6 to 12. Lighter days for them.
   kids: '',
+  // Older parents or slower walkers along (src/gentle.js): two things a day and a rest.
+  gentle: false,
   lodging: {},
   extra: {},
   street: true,
@@ -301,6 +303,7 @@ function cleanState(s) {
   d.pace = ['relaxed', 'balanced', 'full'].includes(s.pace) ? s.pace : 'balanced';
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
+  d.gentle = s.gentle === true;
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
   d.checklist = Array.isArray(s.checklist)
