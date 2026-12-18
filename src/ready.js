@@ -14,6 +14,7 @@ const RD_DUE = {
   passport: 90,
   flights: 75,
   kids: 90,
+  assist: 30,
   permit: 60,
   stays: 45,
   health: 42,
@@ -93,6 +94,9 @@ function rdItems() {
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
   if (kids) rows.push(kids);
+  // Help at the airport, when older parents or slower walkers are along (src/gentle.js).
+  const assist = typeof gnReadyRow === 'function' ? gnReadyRow() : null;
+  if (assist) rows.push(assist);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
     booked = beds.filter((id) => S.stays[id]);
@@ -384,6 +388,8 @@ function rdMoment(here, d, i, date, arriving) {
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
+    // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
+    put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d));
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
     // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).

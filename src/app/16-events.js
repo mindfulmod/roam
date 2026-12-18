@@ -351,6 +351,10 @@ document.addEventListener('change', (e) => {
   } else if (t.id === 'trip-kids') {
     S.kids = ['small', 'big'].includes(t.value) ? t.value : '';
     tripChange = true;
+  } else if (t.id === 'trip-gentle') {
+    if (typeof gnSet === 'function') gnSet(t.value === '1');
+    else S.gentle = t.value === '1';
+    tripChange = true;
   } else if (t.id === 'trip-people') {
     S.people = Math.max(1, Math.min(20, Math.round(Number(t.value) || 1)));
     tripChange = true;

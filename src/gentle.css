@@ -1,0 +1,91 @@
+/* Gentle days (src/gentle.js): a rest after lunch between the day's stops, Today's rest line,
+   the "Kids like it" mark and the Good with kids line on the place sheet. Same paper ticket
+   family as the legs card: dashed perforation, a round badge. */
+.gn-rest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 8px 12px 8px 8px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--teal-fill) 6%, transparent);
+}
+.gn-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+  color: var(--teal);
+}
+.gn-badge .icon {
+  width: 22px;
+  height: 22px;
+}
+.gn-words {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.gn-words b {
+  font-size: 15px;
+}
+.gn-words small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.gn-rest + .gn-spot {
+  margin: -4px 0 12px;
+}
+.gn-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.gn-today .gn-line {
+  flex: 1 1 200px;
+  margin: 0;
+}
+.gn-kid {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 6px 0 0;
+}
+.gn-kid .icon {
+  width: 14px;
+  height: 14px;
+}
+.gn-kidline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+}
+.gn-kidline > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.gn-kidline > span {
+  display: grid;
+  gap: 1px;
+}
+.gn-kidline b {
+  font-size: 15px;
+}
+.gn-kidline small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.gn-along .gn-set {
+  flex: 1 1 100%;
+}
