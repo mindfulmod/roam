@@ -119,6 +119,25 @@
   font-size: 13px;
   color: var(--muted);
 }
+/* "Most stay 5": a quiet link-like button with a full 44px touch area that does not grow the row. */
+.ps-days .ps-most {
+  grid-area: hint;
+  justify-self: start;
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  margin: -12px 0 -12px -8px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 .ps-days small .icon {
   width: 14px;
   height: 14px;
