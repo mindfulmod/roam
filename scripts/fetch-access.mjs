@@ -41,8 +41,10 @@ async function overpass(q, tries = 6) {
         headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'data=' + encodeURIComponent(q),
       });
-      if (r.ok) return await r.json();
-      if (i >= tries) throw new Error(`${r.status} ${url}`);
+      const t = await r.text();
+      // A busy server can answer 200 with an XML error page instead of JSON.
+      if (r.ok && t.startsWith('{')) return JSON.parse(t);
+      if (i >= tries) throw new Error(`${r.status} ${url}: ${t.slice(0, 200)}`);
     } catch (e) {
       if (i >= tries) throw e;
     }
@@ -166,31 +168,14 @@ for (const f of (await readdir(path.join(root, 'data/cities'))).sort()) {
 const found = {};
 const how = { wikidata: 0, name: 0, wd: 0 };
 
-// 1. By Wikidata id.
-const withQ = places.filter((p) => p.q);
-const byQ = {};
-for (let i = 0; i < withQ.length; i += 150) {
-  const qs = withQ.slice(i, i + 150).map((p) => p.q);
-  const j = await overpass(
-    `[out:json][timeout:180];nwr["wikidata"~"^(${qs.join('|')})$"];out tags;`,
-  );
-  for (const e of j.elements || []) (byQ[e.tags.wikidata] ||= []).push(e);
-  console.log(`OSM by Wikidata ${Math.min(i + 150, withQ.length)}/${withQ.length}`);
-  await sleep(3000);
-}
-for (const p of withQ) {
-  const v = byQ[p.q] && pick(byQ[p.q]);
-  if (v) ((found[p.id] = v), how.wikidata++);
-}
-
-// 2. By name near the pin, one query per city.
-const rest = places.filter((p) => !found[p.id] && !p.approx);
-const cities = [...new Set(rest.map((p) => p.city))];
+// 1 and 2: every object with a wheelchair tag within 200 m of each pin, one query per city;
+// a place takes the objects that carry its Wikidata id, else the ones with its name.
+const cities = [...new Set(places.map((p) => p.city))];
 for (const [n, city] of cities.entries()) {
-  const ps = rest.filter((p) => p.city === city);
+  const ps = places.filter((p) => p.city === city);
   const q =
-    '[out:json][timeout:120];(' +
-    ps.map((p) => `nwr["wheelchair"](around:150,${p.lat},${p.lon});`).join('') +
+    '[out:json][timeout:150];(' +
+    ps.map((p) => `nwr["wheelchair"](around:200,${p.lat},${p.lon});`).join('') +
     ');out tags center;';
   let j;
   try {
@@ -199,27 +184,36 @@ for (const [n, city] of cities.entries()) {
     console.warn(`  ${city}: ${e.message}`);
     continue;
   }
+  const els = j.elements || [];
   for (const p of ps) {
-    const near = (j.elements || []).filter((e) => {
+    const byQ = p.q ? els.filter((e) => e.tags?.wikidata === p.q) : [];
+    let v = byQ.length && pick(byQ);
+    if (v) {
+      ((found[p.id] = v), how.wikidata++);
+      continue;
+    }
+    if (p.approx) continue;
+    const near = els.filter((e) => {
       const at = e.center || e;
       if (!Number.isFinite(at.lat)) return false;
-      const d =
-        Math.hypot(
-          (at.lat - p.lat) * 111,
-          (at.lon - p.lon) * 111 * Math.cos((p.lat * Math.PI) / 180),
-        ) * 1000;
-      if (d > 160) return false;
+      // Near this pin (a big park's middle can sit a little way off), not another place's.
+      const km =
+        Math.hypot(at.lat - p.lat, (at.lon - p.lon) * Math.cos((p.lat * Math.PI) / 180)) * 111;
+      if (km > 0.6) return false;
       const t = e.tags || {};
+      if (t.wikidata && p.q && t.wikidata !== p.q) return false;
       return [t.name, t['name:en'], t.int_name, t.alt_name].some(
         (x) => x && (sameName(x, p.name) || (p.local && sameName(x, p.local))),
       );
     });
-    const v = near.length && pick(near);
+    v = near.length && pick(near);
     if (v) ((found[p.id] = v), how.name++);
   }
-  if (n % 25 === 0) console.log(`OSM by name ${n + 1}/${cities.length} cities`);
-  await sleep(2500);
+  if (n % 25 === 0)
+    console.log(`OSM ${n + 1}/${cities.length} cities, ${Object.keys(found).length} found`);
+  await sleep(2000);
 }
+const withQ = places.filter((p) => p.q);
 
 // 3. Wikidata's own statement, where OSM said nothing.
 try {
