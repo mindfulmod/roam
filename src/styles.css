@@ -10348,6 +10348,11 @@ img.tl-photo,
 .gtrack {
   gap: 4px;
 }
+/* The gaps between photo-shaped slides show the page, not a dark strip. */
+.citygallery,
+.modalphoto.gallery {
+  background: transparent;
+}
 .gtrack > .gslide[style*='--r'] {
   flex: 0 0 auto;
   width: auto;
