@@ -597,6 +597,7 @@ const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + '
 const CSS_FILES = [
   ['vendor/leaflet/leaflet.css', true],
   ['src/styles.css', false],
+  ['src/find.css', false],
   ['src/story.css', true],
   ['src/social.css', true],
   ['src/log.css', true],

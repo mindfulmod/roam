@@ -305,9 +305,16 @@ function dietaryDetail(p) {
   const d = p.dietary || {};
   return `<section class="dietary-detail"><h3>Food that fits you</h3><div class="actions">${dietaryLabels(p) || '<span class="pill gray">Dietary status unverified</span>'}</div><p>${esc(d.note || 'Ask this venue about the specific dish, ingredients and preparation. No halal or vegetarian evidence has been verified for this stop.')}</p><small>Halal: ${esc({ certified: 'certifier evidence linked', 'operator-stated': 'operator claim; no independent certification established', options: 'specific options only; verify preparation', none: 'not halal', unverified: 'not verified' }[d.halal] || 'not verified')}. Vegetarian: ${esc({ vegan: 'plant-based menu', 'fully-vegetarian': 'vegetarian menu', options: 'some dishes only', none: 'no verified options', unverified: 'not verified' }[d.vegetarian] || 'not verified')}. Vegetarian food may contain alcohol and is not automatically halal. Check sauces, stock, shared preparation and the current branch menu.</small><div class="source-links">${(d.evidence || []).map((x) => external(x.url, esc(x.label || x.title || 'Dietary source') + ' ↗') + ` <span>retrieved ${esc(x.checked || DATA.retrieved)}</span>`).join('<br>')}</div></section>`;
 }
+// What a city's place search reads: names forgive slips, the rest is matched as written.
+const cityPlaceNames = (p) => [p.name, p.local?.name, p.area, p.cuisine],
+  cityPlaceMore = (p) => [
+    p.summary,
+    ...(p.mustOrder || []),
+    ...typesFor(p),
+    p.michelin ? 'michelin star ' + p.michelin.label : '',
+  ];
 function getCityPlaces(c) {
-  const q = placeQuery.trim().toLowerCase();
-  return c.items
+  const list = c.items
     .map((p) => P[p.id])
     .filter(
       (p) =>
@@ -317,21 +324,11 @@ function getCityPlaces(c) {
           (cityFilter === 'restaurants' && p.kind === 'eat' && p.venueType === 'restaurant') ||
           (cityFilter === 'michelin' && p.michelin)) &&
         (experienceFilter === 'all' || typesFor(p).includes(experienceFilter)) &&
-        (!(foodHalal !== 'all' || foodVeg !== 'all') || (p.kind === 'eat' && matchesDiet(p))) &&
-        (!q ||
-          [
-            p.name,
-            p.area,
-            p.summary,
-            p.cuisine,
-            ...(p.mustOrder || []),
-            p.michelin ? 'michelin star ' + p.michelin.label : '',
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(q)),
-    )
-    .sort(comparePlaces);
+        (!(foodHalal !== 'all' || foodVeg !== 'all') || (p.kind === 'eat' && matchesDiet(p))),
+    );
+  return forgive(list, placeQuery, 'city', cityPlaceNames, cityPlaceMore, (l) =>
+    l.sort(comparePlaces),
+  );
 }
 function cityRanking(c, metric = browseSort) {
   if (metric === 'arrivals') {

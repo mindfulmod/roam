@@ -494,12 +494,13 @@ const tlPickDate = () =>
       ? TL.catch.groups[TL.picking].date
       : tlToday();
 function tlPickHtml(q) {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean),
-    open = TL.picking === -1 ? tlOpen()?.place : '',
-    list = tlCandidates(tlPickDate())
-      .filter((p) => p.id !== open)
-      .filter((p) => words.every((w) => `${p.name} ${p.area || ''}`.toLowerCase().includes(w)))
-      .slice(0, 30);
+  const open = TL.picking === -1 ? tlOpen()?.place : '',
+    list = forgive(
+      tlCandidates(tlPickDate()).filter((p) => p.id !== open),
+      q,
+      'tlpick',
+      (p) => [p.name, p.local?.name, p.area],
+    ).slice(0, 30);
   if (!list.length) return `<li class="tl-none">No match in your trip’s cities. Add it below.</li>`;
   return list
     .map(

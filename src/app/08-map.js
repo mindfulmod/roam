@@ -168,8 +168,9 @@ function enableStreet() {
 function mapUsesPlaces() {
   return Boolean(mapCity || mapKind !== 'all' || mapDiet !== 'all' || mapQuery.trim());
 }
+const mapNames = (p) => [p.name, p.local?.name, p.cityName, p.area, C[p.cityId].country],
+  mapMore = (p) => [p.summary, ...typesFor(p)];
 function mapItems() {
-  const q = mapQuery.toLowerCase().trim();
   let items = mapCity
     ? C[mapCity].items.map((p) => P[p.id])
     : mapUsesPlaces()
@@ -178,15 +179,10 @@ function mapItems() {
         : PLACES
       : citiesByVisits();
   if (!mapUsesPlaces()) return items;
-  return items
-    .filter(
+  const found = forgive(
+    items.filter(
       (p) =>
         (mapKind === 'all' || p.kind === mapKind || (mapKind === 'saved' && saved(p.id))) &&
-        (!q ||
-          [p.name, p.cityName, p.area, C[p.cityId].country, p.summary, ...typesFor(p)]
-            .join(' ')
-            .toLowerCase()
-            .includes(q)) &&
         (mapDiet === 'all' ||
           (p.kind === 'eat' &&
             p.dietary?.evidence?.length &&
@@ -195,12 +191,19 @@ function mapItems() {
               : mapDiet === 'vegan'
                 ? p.dietary.vegetarian === 'vegan'
                 : ['fully-vegetarian', 'vegan', 'options'].includes(p.dietary.vegetarian)))),
-    )
-    .sort((a, b) =>
-      mapCity && S.stays[mapCity]
-        ? hav(S.stays[mapCity], a) - hav(S.stays[mapCity], b)
-        : comparePlaces(a, b, 'popularity'),
-    );
+    ),
+    mapQuery,
+    'map',
+    mapNames,
+    mapMore,
+    (l) =>
+      l.sort((a, b) =>
+        mapCity && S.stays[mapCity]
+          ? hav(S.stays[mapCity], a) - hav(S.stays[mapCity], b)
+          : comparePlaces(a, b, 'popularity'),
+      ),
+  );
+  return found;
 }
 function popupHtml(p, isCity) {
   return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
@@ -375,7 +378,7 @@ function renderMapPins(fit = false) {
                 `<details class="maplist-group" data-country="${esc(g.country)}"${mapFolded.has(g.country) ? '' : ' open'}><summary class="maplist-country"><span>${esc(g.country)}${countryVisitors(g.country) ? `<small>${esc(countryVisitors(g.country))}</small>` : ''}</span><em>${g.list.length} ${g.list.length === 1 ? 'city' : 'cities'}${icon('down')}</em></summary>${g.list.map(row).join('')}</details>`,
             )
             .join('')
-        : items.map(row).join('')
+        : (items.close ? closeNote(mapQuery) : '') + items.map(row).join('')
       : '<p class="muted">No matching places. Try another filter.</p>';
   if (!isMobile() || $('#map-sheet')?.classList.contains('open')) mapListDraw();
   else $('#map-list').innerHTML = '';

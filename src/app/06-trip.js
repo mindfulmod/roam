@@ -727,16 +727,30 @@ function chooseCities() {
 }
 // Once a trip has a city, the list leads with what is near it: after Rome, Florence and
 // Naples, not Tokyo. Cities already in the trip sit at the top so they can be taken out.
+// Typing a sight finds its city too: "eiffel" gives Paris, with the place named under it.
+const pickCityNames = (c) => [c.name, c.local?.name, c.country],
+  pickCityMore = (c) => c.items.map((p) => p.name);
+function pickNote(c, q, fallback) {
+  const words = plain(q).split(' ').filter(Boolean);
+  if (!words.length || words.every((w) => plain(pickCityNames(c).join(' ')).includes(w)))
+    return fallback;
+  const p = c.items.find((x) => words.every((w) => plain(x.name).includes(w)));
+  return p ? `${p.name} is here` : fallback;
+}
 function chooseCityList(q) {
   const trip = S.trip.map((id) => C[id]).filter(Boolean),
-    hit = (c) => (c.name + ' ' + c.country).toLowerCase().includes(q.toLowerCase()),
+    pick = (list) => forgive(list, q, 'pick', pickCityNames, pickCityMore),
     row = (c, note) =>
-      `<div class="compactcity">${photoTag(c.id)}<div class="text"><h4>${esc(c.name)}</h4><p>${esc(note)}</p></div>${cityAdd(c.id, false, true)}</div>`;
-  if (!trip.length)
-    return citiesByVisits()
-      .filter(hit)
-      .map((c) => row(c, `${c.country} · ${c.days} days`))
-      .join('');
+      `<div class="compactcity">${photoTag(c.id)}<div class="text"><h4>${esc(c.name)}</h4><p>${esc(pickNote(c, q, note))}</p></div>${cityAdd(c.id, false, true)}</div>`,
+    none = () =>
+      `<div class="pick-none"><p>Not in the guide yet.</p><a class="btn light small" href="#/choose">Help me choose</a></div>`;
+  if (!trip.length) {
+    const list = pick(citiesByVisits());
+    return list.length
+      ? (list.close ? closeNote(q) : '') +
+          list.map((c) => row(c, `${c.country} · ${c.days} days`)).join('')
+      : none();
+  }
   const near = (c) => {
     let best = null;
     for (const t of trip) {
@@ -745,10 +759,20 @@ function chooseCityList(q) {
     }
     return best;
   };
-  const added = trip.filter(hit),
-    rest = CITIES.filter((c) => !inTrip(c.id) && hit(c))
-      .map((c) => ({ c, n: near(c) }))
-      .sort((a, b) => a.n.km - b.n.km);
+  const nearest = new Map(),
+    km = (c) => (nearest.has(c) ? nearest : nearest.set(c, near(c))).get(c).km,
+    added = pick(trip),
+    // Real matches go nearest first; best guesses for a misspelling keep their own order.
+    found = forgive(
+      CITIES.filter((c) => !inTrip(c.id)),
+      q,
+      'pick',
+      pickCityNames,
+      pickCityMore,
+      (l) => l.sort((a, b) => km(a) - km(b)),
+    ),
+    rest = found.map((c) => ({ c, n: (km(c), nearest.get(c)) }));
+  if (!added.length && !rest.length) return none();
   const head = (t) => `<h3 class="compact-head">${t}</h3>`;
   return (
     (added.length
@@ -757,9 +781,11 @@ function chooseCityList(q) {
       : '') +
     (rest.length
       ? head(
-          trip.length === 1
-            ? `Near ${esc(shortName(trip[0]))} first`
-            : 'Nearest to your trip first',
+          found.close
+            ? 'Closest spellings'
+            : trip.length === 1
+              ? `Near ${esc(shortName(trip[0]))} first`
+              : 'Nearest to your trip first',
         ) +
         rest
           .map(({ c, n }) => row(c, `${c.country} · ${tripKm(n.km)} from ${shortName(n.t)}`))
@@ -842,16 +868,17 @@ const QP_KINDS = [
 ];
 const QP_ICON = { see: 'eye', eat: 'food', shop: 'bag', saved: 'heart' };
 function qpPlaces(c) {
-  const q = qpQuery.trim().toLowerCase();
-  return c.items
-    .map((x) => P[x.id])
-    .filter(
-      (p) =>
-        p &&
-        (qpFilter === 'saved' ? saved(p.id) : p.kind === qpFilter) &&
-        (!q || [p.name, p.area, p.cuisine, p.summary].join(' ').toLowerCase().includes(q)),
-    )
-    .sort((a, b) => comparePlaces(a, b, 'popularity'));
+  const found = forgive(
+    c.items
+      .map((x) => P[x.id])
+      .filter((p) => p && (qpFilter === 'saved' ? saved(p.id) : p.kind === qpFilter)),
+    qpQuery,
+    'city',
+    cityPlaceNames,
+    cityPlaceMore,
+    (l) => l.sort((a, b) => comparePlaces(a, b, 'popularity')),
+  );
+  return found;
 }
 function qpKindLabel(p) {
   if (p.kind === 'eat') return p.cuisine || (p.venueType === 'restaurant' ? 'Restaurant' : 'Food');
