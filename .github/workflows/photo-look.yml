@@ -1,0 +1,42 @@
+name: Photo look (focus points, dark photos)
+
+# Measures every photo's focus point and brightness into data/photo-look.json
+# (scripts/photo-look.mjs), fetching Commons photos, which only Actions can reach. Runs when the
+# script or this file changes on a claude/** branch; results are committed back. Photos already
+# measured are skipped, so a second push carries on where a run stopped.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/photo-look.mjs', '.github/workflows/photo-look.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photo-look-${{ github.ref }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save sharp@0.34.3
+      - run: node scripts/photo-look.mjs
+        env:
+          LOOK_MINUTES: 150
+      - run: node scripts/photo-look.mjs --report
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/photo-look.json seeds/photos/weak.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Photo look: focus points and brightness (automated)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:${{ github.ref_name }}

@@ -259,6 +259,14 @@ for (const p of Object.values(photos)) {
   } else p.data = u;
 }
 for (const p of Object.values(photos)) if (p.context === false) delete p.context;
+// Each photo's focus point (scripts/photo-look.mjs), so a crop keeps the subject. Only where it
+// is away from the app's default aim (50% 38%, set in styles.css).
+const photoLook = existsSync(path.join(root, 'data/photo-look.json'))
+  ? await readJson('data/photo-look.json')
+  : { photos: {}, gallery: {} };
+const offAim = (v) => v && (Math.abs(v[1] - 50) > 3 || Math.abs(v[2] - 38) > 3);
+for (const [id, p] of Object.entries(photos))
+  if (offAim(photoLook.photos[id])) p.f = photoLook.photos[id].slice(1, 3);
 // Hosted build: the app's own photos that have a 480 px copy (scripts/small-photos.mjs, made by
 // the deploy) say so with their full width (s), so cards on phones can ask for the small one.
 const SMALL_DIR = path.join(root, '.cache/photos-480');
@@ -287,6 +295,10 @@ for (const c of cities)
 const art = await readJson('data/art.json');
 // Extra Wikimedia Commons photos per place; hotlinked, so never inlined (see scripts/gallery/).
 const gallery = await readJson('data/gallery.json');
+// A gallery photo's focus point rides along as a seventh field, for its thumbnail's crop.
+for (const list of Object.values(gallery))
+  for (const g of list)
+    if (offAim(photoLook.gallery[g[0]])) g[6] = photoLook.gallery[g[0]].slice(1, 3);
 
 const mime = {
   webp: 'image/webp',
