@@ -1538,9 +1538,9 @@ test('the map is kept between visits: same dots, your filter, and saves made els
     true,
     'the dots were not redrawn after a save',
   );
-  // A different city starts a fresh map.
+  // Going into a city from the world map happens in place, on the same map.
   await go(page, '#/map/kyoto');
-  assert.notEqual(await leaflet(), first);
+  assert.equal(await leaflet(), first);
   assert.match(await page.innerText('#map-count'), /Kyoto/);
   assert.deepEqual(page.errors, []);
   await page.context().close();

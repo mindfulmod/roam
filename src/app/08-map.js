@@ -91,7 +91,7 @@ function renderMap(id = '') {
       )
       .join(
         '',
-      )}<select id="map-diet" aria-label="Diet" hidden><option value="all">Any diet</option><option value="halal">Halal</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>` : ''}</div></div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note"></div></div></section>`;
+      )}<select id="map-diet" aria-label="Diet" hidden><option value="all">Any diet</option><option value="halal">Halal</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>` : ''}</div></div><div id="map-citybar" class="map-citybar">${mapCityBar()}</div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span></button></div><div class="map-bottom" id="map-note"></div></div></section>`;
   map = L.map('atlasmap', {
     zoomControl: !isMobile(),
     minZoom: 1,
@@ -197,12 +197,50 @@ function mapItems() {
     );
 }
 function popupHtml(p, isCity) {
-  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
 // The phone map card: the same parts as the popup, with the photo on top in its own frame (so a
 // whole photo gets its blurred fill) and the rank tag on it, and one short line of words.
 function mapCardHtml(p, isCity, over) {
-  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions"><button class="btn small" data-action="${isCity ? 'map-city-open' : 'place'}" data-id="${p.id}">${isCity ? 'Explore' : 'Open'} ${icon('arrow')}</button>${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+}
+// A city on the map opens two ways, like a shop window: its full guide (the same page as from
+// home) or a closer look at its places right here on the map.
+function mapCityButtons(id) {
+  return `<a class="btn small" href="#/city/${id}">City guide ${icon('arrow')}</a><button class="btn light small mc-zoom" data-action="map-city-open" data-id="${id}">${icon('map')} Places</button>`;
+}
+// While one city fills the map: a plain way back out to the whole world (to where you were),
+// and its full guide one tap away.
+function mapCityBar() {
+  const c = C[mapCity];
+  if (!c) return '';
+  return `<button class="mcb-back" data-action="map-reset">${icon('left')}<span>World</span></button><a class="mcb-city" href="#/city/${c.id}"><b>${esc(c.name)}</b><span>City guide</span>${icon('arrow')}</a>`;
+}
+function mapCityBarDraw() {
+  const bar = $('#map-citybar');
+  if (bar) bar.innerHTML = mapCityBar();
+}
+// The world view you left when you went into a city, so coming back puts you where you were.
+let mapWorldView = null;
+function mapToWorld() {
+  mapCity = '';
+  mapKind = 'all';
+  mapQuery = '';
+  mapDiet = 'all';
+  $('#map-diet').value = 'all';
+  $('#map-city').value = '';
+  $('#map-search').value = '';
+  $$('[data-action="map-kind"]').forEach((x) =>
+    x.classList.toggle('active', x.dataset.id === 'all'),
+  );
+  routeLayer.clearLayers();
+  hideMapCard();
+  const back = mapWorldView;
+  mapWorldView = null;
+  renderMapPins(!back);
+  if (back) map.setView(back[0], back[1], { animate: false });
+  mapCityBarDraw();
+  $('#map-stay-control').innerHTML = '';
 }
 function mapCardWarm(id) {
   const ph = PHOTO[id];
@@ -505,8 +543,10 @@ function unfocusPins() {
   if (focusedPin) markPin(focusedPin, 'focused', false);
   focusedPin = '';
 }
-function setMapCity(id) {
+function setMapCity(id, push = true) {
   if (!validCity(id)) return;
+  if (!mapCity) mapWorldView = [map.getCenter(), map.getZoom()];
+  const from = mapCity;
   mapCity = id;
   mapKind = 'all';
   mapQuery = '';
@@ -520,7 +560,15 @@ function setMapCity(id) {
   routeLayer.clearLayers();
   renderMapPins(true);
   setMapSheet(false);
-  history.replaceState(null, '', '#/map/' + id);
+  hideMapCard();
+  mapCityBarDraw();
+  // In from the world view, Back comes out to it again; one city to the next just swaps.
+  const to = '#/map/' + id;
+  if (push && location.hash !== to) {
+    if (!from) history.pushState({ mapFromWorld: true }, '', to);
+    else history.replaceState(history.state, '', to);
+    lastHash = location.hash;
+  }
 }
 function mapLocate() {
   if (!navigator.geolocation) {

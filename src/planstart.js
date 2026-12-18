@@ -37,15 +37,26 @@ function psSteps() {
   ];
 }
 
+// Take a city out in one tap, like an item in a checkout basket (Undo comes up after).
+const psOut = (id) =>
+  `<button class="iconbtn ps-out" data-action="trip-out" data-id="${id}" aria-label="Remove ${esc(C[id].name)} from trip" title="Remove">${icon('close')}</button>`;
+
 function psPanel(st) {
   if (st.key === 'cities')
-    return `<p class="ps-line">${esc(listNames(S.trip.map((id) => C[id].name)))}</p><button class="btn light small" data-action="choose-cities">${icon('plus')} Add a city</button>`;
+    return `<ul class="ps-cities">${S.trip
+      .map(
+        (id) =>
+          `<li>${photoTag(id, '', true, true)}<a href="#/city/${id}"><b>${esc(C[id].name)}</b><small>${esc(C[id].country)}</small></a>${psOut(id)}</li>`,
+      )
+      .join(
+        '',
+      )}</ul><button class="btn light small" data-action="choose-cities">${icon('plus')} Add a city</button>`;
   if (st.key === 'days') {
     const rows = S.trip
       .map((id) => {
         const c = C[id],
           n = S.days[id] || c.days;
-        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></span>${n !== c.days ? `<small>${c.days} suits most</small>` : `<small>${icon('check')}Suits most</small>`}</li>`;
+        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></span>${psOut(id)}${n !== c.days ? `<small>${c.days} suits most</small>` : `<small>${icon('check')}Suits most</small>`}</li>`;
       })
       .join('');
     const move = transferDays();
