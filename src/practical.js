@@ -113,6 +113,7 @@ const PR_ORDER = [
   'drive',
   'loo',
   'wash',
+  'bugs',
   'legs',
   'safe',
   'eat',
@@ -313,6 +314,8 @@ function prTiles(c) {
   );
   // Clean clothes (src/wash.js): the usual way to wash, drying, a sink wash, your wash day.
   add('wash', 'days', 'Clean clothes', washHtml(c), cwFact(c), icon('shirt'));
+  // Bites and bugs (src/bugs.js): mosquito months, malaria, ticks, animals, the bed.
+  add('bugs', 'days', 'Bites and bugs', bugsHtml(c), bbFact(c), icon('shield'));
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(

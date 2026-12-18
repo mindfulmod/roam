@@ -1,0 +1,472 @@
+{
+  "checked": "Dec 2026",
+  "about": "Bites and bugs. mos: 0 hardly any mosquitoes, 1 summer biters, 2 mosquitoes spread dengue (malaria may be there too, in places), 3 malaria is the main mosquito risk; malaria = where, short. tick: ticks carry tick-borne encephalitis. rabies: dogs and monkeys can carry rabies. sea: marine stingers. Kept in step with each country’s health line in guide.json (travel.gc.ca, CDC). Mosquito months come from each city’s usual weather (climate.json).",
+  "countries": {
+    "Albania": {
+      "mos": 1
+    },
+    "Argentina": {
+      "mos": 2
+    },
+    "Armenia": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Australia": {
+      "mos": 1,
+      "sea": true,
+      "note": "Box jellyfish up north, Nov to May: swim in stinger nets"
+    },
+    "Austria": {
+      "mos": 1,
+      "tick": true
+    },
+    "Azerbaijan": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Bahamas": {
+      "mos": 2
+    },
+    "Belgium": {
+      "mos": 1
+    },
+    "Belize": {
+      "mos": 2
+    },
+    "Bhutan": {
+      "mos": 3,
+      "malaria": "Southern border lowlands",
+      "rabies": true
+    },
+    "Bolivia": {
+      "mos": 2,
+      "malaria": "Amazon lowlands only",
+      "rabies": true
+    },
+    "Bosnia and Herzegovina": {
+      "mos": 1
+    },
+    "Botswana": {
+      "mos": 3,
+      "malaria": "The north (Okavango, Chobe)",
+      "rabies": true,
+      "note": "Tsetse flies like dark blue and black: wear light colours"
+    },
+    "Brazil": {
+      "mos": 2,
+      "malaria": "The Amazon region"
+    },
+    "Bulgaria": {
+      "mos": 1
+    },
+    "Cambodia": {
+      "mos": 2,
+      "malaria": "Some rural areas",
+      "rabies": true
+    },
+    "Canada": {
+      "mos": 1,
+      "note": "Black flies and mosquitoes in the woods, May to July"
+    },
+    "Chile": {
+      "mos": 1
+    },
+    "China": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Colombia": {
+      "mos": 2,
+      "malaria": "Rural lowlands and jungle"
+    },
+    "Cook Islands": {
+      "mos": 2
+    },
+    "Costa Rica": {
+      "mos": 2,
+      "malaria": "A few rural areas"
+    },
+    "Croatia": {
+      "mos": 1,
+      "note": "Tiger mosquitoes bite by day in summer"
+    },
+    "Cuba": {
+      "mos": 2,
+      "rabies": true
+    },
+    "Cyprus": {
+      "mos": 1
+    },
+    "Czechia": {
+      "mos": 1,
+      "tick": true
+    },
+    "Denmark": {
+      "mos": 1
+    },
+    "Dominican Republic": {
+      "mos": 2,
+      "malaria": "Some rural areas",
+      "rabies": true
+    },
+    "Ecuador": {
+      "mos": 2,
+      "malaria": "Amazon and some coast, not Galápagos"
+    },
+    "Egypt": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Estonia": {
+      "mos": 1,
+      "tick": true
+    },
+    "Ethiopia": {
+      "mos": 3,
+      "malaria": "The lowlands",
+      "rabies": true
+    },
+    "Faroe Islands": {
+      "mos": 0
+    },
+    "Fiji": {
+      "mos": 2
+    },
+    "Finland": {
+      "mos": 1,
+      "tick": true,
+      "note": "Lapland mosquitoes swarm in June and July"
+    },
+    "France": {
+      "mos": 1,
+      "note": "Tiger mosquitoes bite by day in summer in the south"
+    },
+    "French Polynesia": {
+      "mos": 2
+    },
+    "Georgia": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Germany": {
+      "mos": 1,
+      "tick": true
+    },
+    "Ghana": {
+      "mos": 3,
+      "malaria": "The whole country",
+      "rabies": true
+    },
+    "Greece": {
+      "mos": 1,
+      "note": "Tiger mosquitoes bite by day in summer"
+    },
+    "Guatemala": {
+      "mos": 2,
+      "malaria": "Rural lowlands, not Antigua",
+      "rabies": true
+    },
+    "Honduras": {
+      "mos": 2,
+      "malaria": "Parts of the country, some Bay Islands",
+      "rabies": true
+    },
+    "Hong Kong SAR": {
+      "mos": 1
+    },
+    "Hungary": {
+      "mos": 1
+    },
+    "Iceland": {
+      "mos": 0,
+      "note": "No mosquitoes at all; midges by Mývatn in summer"
+    },
+    "India": {
+      "mos": 2,
+      "malaria": "Many parts, some cities too",
+      "rabies": true,
+      "note": "Temple monkeys snatch food: keep bags shut"
+    },
+    "Indonesia": {
+      "mos": 2,
+      "malaria": "Eastern islands; Bali and Jakarta low",
+      "rabies": true,
+      "note": "Bali monkeys grab sunglasses and bite: hide food"
+    },
+    "Iran": {
+      "mos": 3,
+      "malaria": "The rural south-east",
+      "rabies": true
+    },
+    "Iraq": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Ireland": {
+      "mos": 1
+    },
+    "Israel and Palestine": {
+      "mos": 1
+    },
+    "Italy": {
+      "mos": 1,
+      "note": "Tiger mosquitoes bite by day in summer"
+    },
+    "Jamaica": {
+      "mos": 2
+    },
+    "Japan": {
+      "mos": 1,
+      "note": "Hornets in late-summer woods: walk away slowly"
+    },
+    "Jordan": {
+      "mos": 1
+    },
+    "Kazakhstan": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Kenya": {
+      "mos": 3,
+      "malaria": "Most areas, safari parks too",
+      "rabies": true,
+      "note": "Tsetse flies like dark blue and black: wear light colours"
+    },
+    "Laos": {
+      "mos": 2,
+      "malaria": "Some rural areas",
+      "rabies": true
+    },
+    "Latvia": {
+      "mos": 1,
+      "tick": true
+    },
+    "Lithuania": {
+      "mos": 1,
+      "tick": true
+    },
+    "Macau (China)": {
+      "mos": 1
+    },
+    "Madagascar": {
+      "mos": 3,
+      "malaria": "The whole country",
+      "rabies": true
+    },
+    "Malaysia": {
+      "mos": 2,
+      "malaria": "Forest areas, mostly Borneo",
+      "rabies": true,
+      "note": "Leeches on rainforest trails: long socks help"
+    },
+    "Maldives": {
+      "mos": 2
+    },
+    "Malta": {
+      "mos": 1
+    },
+    "Mauritius": {
+      "mos": 2
+    },
+    "Mexico": {
+      "mos": 2,
+      "malaria": "A few rural areas, mainly Chiapas"
+    },
+    "Montenegro": {
+      "mos": 1
+    },
+    "Morocco": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Namibia": {
+      "mos": 3,
+      "malaria": "The north",
+      "rabies": true
+    },
+    "Nepal": {
+      "mos": 2,
+      "malaria": "Southern lowlands, Chitwan too",
+      "rabies": true,
+      "note": "Leeches on monsoon trails: long socks help"
+    },
+    "Netherlands": {
+      "mos": 1
+    },
+    "New Zealand": {
+      "mos": 1,
+      "note": "Sandflies on the West Coast and Fiordland: repellent"
+    },
+    "Nicaragua": {
+      "mos": 2,
+      "malaria": "Rural areas, Caribbean side"
+    },
+    "North Macedonia": {
+      "mos": 1
+    },
+    "Norway": {
+      "mos": 1,
+      "note": "Northern mosquitoes swarm in June and July"
+    },
+    "Oman": {
+      "mos": 1
+    },
+    "Panama": {
+      "mos": 2,
+      "malaria": "Rural areas; ask a clinic"
+    },
+    "Paraguay": {
+      "mos": 2
+    },
+    "Peru": {
+      "mos": 2,
+      "malaria": "The Amazon, not Cusco or Lima",
+      "rabies": true
+    },
+    "Philippines": {
+      "mos": 2,
+      "malaria": "Rural Palawan and Mindanao",
+      "rabies": true
+    },
+    "Poland": {
+      "mos": 1,
+      "tick": true
+    },
+    "Portugal": {
+      "mos": 1
+    },
+    "Puerto Rico": {
+      "mos": 2
+    },
+    "Qatar": {
+      "mos": 1
+    },
+    "Romania": {
+      "mos": 1,
+      "tick": true
+    },
+    "Rwanda": {
+      "mos": 3,
+      "malaria": "The whole country",
+      "rabies": true
+    },
+    "Samoa": {
+      "mos": 2
+    },
+    "Saudi Arabia": {
+      "mos": 3,
+      "malaria": "South-west border (Jazan, Asir)"
+    },
+    "Senegal": {
+      "mos": 3,
+      "malaria": "The whole country",
+      "rabies": true
+    },
+    "Serbia": {
+      "mos": 1
+    },
+    "Seychelles": {
+      "mos": 2
+    },
+    "Singapore": {
+      "mos": 2
+    },
+    "Slovakia": {
+      "mos": 1,
+      "tick": true
+    },
+    "Slovenia": {
+      "mos": 1,
+      "tick": true
+    },
+    "South Africa": {
+      "mos": 3,
+      "malaria": "Kruger and the far north-east",
+      "rabies": true
+    },
+    "South Korea": {
+      "mos": 1
+    },
+    "Spain": {
+      "mos": 1,
+      "note": "Tiger mosquitoes bite by day in summer"
+    },
+    "Sri Lanka": {
+      "mos": 2,
+      "rabies": true,
+      "note": "Leeches in wet forests like Sinharaja: leech socks"
+    },
+    "Sweden": {
+      "mos": 1,
+      "tick": true,
+      "note": "Northern mosquitoes swarm in June and July"
+    },
+    "Switzerland": {
+      "mos": 1,
+      "tick": true
+    },
+    "Taiwan": {
+      "mos": 2
+    },
+    "Tanzania": {
+      "mos": 3,
+      "malaria": "Most areas, Zanzibar too",
+      "rabies": true,
+      "note": "Tsetse flies like dark blue and black: wear light colours"
+    },
+    "Thailand": {
+      "mos": 2,
+      "malaria": "Forested borders only",
+      "rabies": true,
+      "note": "Keep away from temple monkeys and street dogs"
+    },
+    "Tunisia": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Türkiye": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Uganda": {
+      "mos": 3,
+      "malaria": "The whole country",
+      "rabies": true,
+      "note": "Tsetse flies like dark blue and black: wear light colours"
+    },
+    "United Arab Emirates": {
+      "mos": 1
+    },
+    "United Kingdom": {
+      "mos": 1,
+      "note": "Highland midges bite on still summer days"
+    },
+    "United States": {
+      "mos": 1,
+      "note": "Ticks on eastern trails carry Lyme: check after hikes"
+    },
+    "Uruguay": {
+      "mos": 1
+    },
+    "Uzbekistan": {
+      "mos": 1,
+      "rabies": true
+    },
+    "Vanuatu": {
+      "mos": 2,
+      "malaria": "Some outer islands"
+    },
+    "Vietnam": {
+      "mos": 2,
+      "malaria": "Remote forests and highlands",
+      "rabies": true
+    },
+    "Zimbabwe": {
+      "mos": 3,
+      "malaria": "Most areas, Victoria Falls too",
+      "rabies": true,
+      "note": "Tsetse flies like dark blue and black: wear light colours"
+    }
+  }
+}

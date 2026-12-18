@@ -275,6 +275,8 @@ function pkList() {
   // Wash sheets and a bag, when the trip has a wash day (src/wash.js).
   const washKit = typeof cwPackRow === 'function' ? cwPackRow() : null;
   if (washKit) always.push(washKit);
+  // Repellent, long sleeves for dusk, a tick remover (src/bugs.js).
+  if (typeof bbPackRows === 'function') always.push(...bbPackRows());
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.
