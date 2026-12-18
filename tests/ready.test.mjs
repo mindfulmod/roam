@@ -396,6 +396,16 @@ test('before the trip: Log and Story say when they open and lead back to the pla
   assert.equal(await page.locator('.lg-clock').count(), 0, 'no clock in a city you are not in');
   assert.ok(await page.locator('.tl-early').count(), 'logging anyway is one tap away');
   assert.ok(await page.locator('.tl-early:not([open])').count(), 'folded');
+  // The map shows the road ahead: the trip's cities, named, not an empty close-up.
+  assert.ok((await page.$eval('#tl-map', (m) => m.offsetHeight)) > 150, 'the log map has a size');
+  // (A redraw fades the old names out over 200 ms, so wait for the one set.)
+  await page.waitForFunction(() => document.querySelectorAll('.tl-soon-tip').length === 3);
+  assert.deepEqual(await page.$$eval('.tl-soon-tip', (t) => t.map((x) => x.textContent)), [
+    'Tokyo',
+    'Kyoto',
+    'Paris',
+  ]);
+  assert.ok(await page.locator('.lg-head > p.muted[hidden]').count(), 'no "Tap I\'m here" yet');
   await go(page, '#/story/my-trip-next');
   await page.waitForSelector('.empty h1');
   assert.match(await page.textContent('.empty h1'), /Your story starts Sat 10 Jul/);
