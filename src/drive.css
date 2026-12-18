@@ -1,0 +1,198 @@
+/* Driving here (src/drive.js): whether a car helps, the drawn road with the car in its lane,
+   three tiles (licence, speed, drinks), the few local rules, and habits for the other side.
+   Same paper ticket family as Toilets and water. */
+.drivecard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.dv-need {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 8%, transparent);
+}
+.dv-need > span,
+.dv-today > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.dv-need b {
+  font-size: 16px;
+}
+.dv-need small,
+.dv-side small,
+.dv-today small {
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The road: the side cars keep, drawn big, with "Opposite to home" in the accent colour. */
+.dv-side {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0 0;
+}
+.dv-side p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.dv-side b {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.dv-side .dv-flip {
+  color: var(--teal-fill);
+  font-weight: 600;
+}
+.dv-road {
+  width: 96px;
+  height: 77px;
+  flex: none;
+}
+.dv-tar {
+  fill: color-mix(in srgb, var(--ink, #2a2724) 12%, transparent);
+}
+.dv-edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.dv-mid {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.dv-car {
+  fill: var(--teal-fill);
+}
+.dv-glass {
+  fill: var(--k-fff-s);
+  opacity: 0.85;
+}
+.dv-way {
+  fill: none;
+  stroke: var(--teal-fill);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dv-tiles {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dv-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.dv-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.dv-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.dv-tile .icon {
+  width: 26px;
+  height: 26px;
+}
+.dv-idp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.dv-idp > span {
+  flex: 1 1 12em;
+}
+.dv-rules,
+.dv-habits {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.dv-rules li,
+.dv-habits li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+.dv-rules .icon,
+.dv-habits .icon {
+  flex: none;
+  margin-top: 1px;
+}
+.drivecard .dv-swap {
+  margin-top: 14px;
+}
+.dv-habits {
+  margin: 4px 0 6px;
+}
+.dv-ready .inline-link {
+  flex: none;
+}
+/* Today: one quiet chip, the way to look when crossing. */
+.dv-today {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (max-width: 360px) {
+  .drivecard {
+    padding: 14px 14px 10px;
+  }
+  .dv-side b {
+    font-size: 20px;
+  }
+  .dv-road {
+    width: 80px;
+    height: 64px;
+  }
+  .dv-tiles {
+    gap: 6px;
+  }
+  .dv-tile {
+    padding: 10px 3px 8px;
+  }
+  .dv-tile b {
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+}

@@ -1,0 +1,965 @@
+{
+  "checked": "2026-12-18",
+  "countries": {
+    "Albania": {
+      "side": "R",
+      "p": 2,
+      "sp": [40, 110],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Watch for animals and potholes on country roads"]
+    },
+    "Argentina": {
+      "side": "R",
+      "p": 1,
+      "sp": [40, 130],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Zero alcohol on national routes", "Headlights on, day and night"]
+    },
+    "Armenia": {
+      "side": "R",
+      "p": 2,
+      "sp": [60, 110],
+      "bac": 1,
+      "toll": 0
+    },
+    "Australia": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 3,
+      "rules": [
+        "Kangaroos at dawn and dusk: slow down",
+        "City motorway tolls are by camera: the rental bills you"
+      ]
+    },
+    "Austria": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 2,
+      "rules": ["Motorways need a digital vignette: rentals have one"]
+    },
+    "Azerbaijan": {
+      "side": "R",
+      "p": 2,
+      "sp": [60, 110],
+      "bac": 0,
+      "toll": 0
+    },
+    "Bahamas": {
+      "side": "L",
+      "p": 1,
+      "u": "mph",
+      "sp": [30, 45],
+      "bac": 2,
+      "toll": 0
+    },
+    "Belgium": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["30 km/h in all of Brussels", "Give way to cars from the right unless signed"]
+    },
+    "Belize": {
+      "side": "R",
+      "p": 1,
+      "u": "mph",
+      "bac": 2,
+      "toll": 0,
+      "rules": ["Speed bumps without warning on town edges"]
+    },
+    "Bhutan": {
+      "side": "L",
+      "p": 3,
+      "hire": true,
+      "note": "Your trip comes with a driver",
+      "bac": 0
+    },
+    "Bolivia": {
+      "side": "R",
+      "p": 2,
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Mountain roads are narrow: daylight only"]
+    },
+    "Bosnia and Herzegovina": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Headlights on, day and night", "Stay on paved roads: old landmines off them"]
+    },
+    "Botswana": {
+      "side": "L",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 2,
+      "toll": 0,
+      "rules": ["Cattle and donkeys on the road: no driving at night"]
+    },
+    "Brazil": {
+      "side": "R",
+      "p": 1,
+      "sp": [60, 110],
+      "bac": 0,
+      "toll": 1
+    },
+    "Bulgaria": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 140],
+      "bac": 1,
+      "toll": 2,
+      "rules": ["Motorways need an e-vignette: rentals have one", "Headlights on, day and night"]
+    },
+    "Cambodia": {
+      "side": "R",
+      "p": 3,
+      "hire": true,
+      "note": "Hire a driver or a tuk-tuk",
+      "bac": 1
+    },
+    "Canada": {
+      "side": "R",
+      "p": 0,
+      "sp": [50, 110],
+      "bac": 2,
+      "toll": 0
+    },
+    "Chile": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 0,
+      "toll": 3,
+      "rules": ["Santiago motorways charge by tag: the rental bills you"]
+    },
+    "China": {
+      "side": "R",
+      "p": 3,
+      "hire": true,
+      "note": "Needs a Chinese licence",
+      "bac": 0
+    },
+    "Colombia": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["City days are limited by plate number (pico y placa)"]
+    },
+    "Cook Islands": {
+      "side": "L",
+      "p": 1,
+      "sp": [40, 50],
+      "bac": 2,
+      "toll": 0,
+      "rules": ["Scooters need a local licence"]
+    },
+    "Costa Rica": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Dirt roads to Monteverde and parks: get a 4x4", "Never drive through a river"]
+    },
+    "Croatia": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Headlights on in winter (late Oct to late Mar)"]
+    },
+    "Cuba": {
+      "side": "R",
+      "p": 1,
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Few signs and fuel stops: fill up when you can"]
+    },
+    "Cyprus": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 100],
+      "bac": 1,
+      "toll": 0
+    },
+    "Czechia": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 2,
+      "rules": ["Motorways need an e-vignette: rentals have one", "Headlights on, day and night"]
+    },
+    "Denmark": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Headlights on, day and night", "Bikes have right of way when you turn"]
+    },
+    "Dominican Republic": {
+      "side": "R",
+      "p": 2,
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Motorbikes weave everywhere: drive in daylight"]
+    },
+    "Ecuador": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 100],
+      "bac": 0,
+      "toll": 1
+    },
+    "Egypt": {
+      "side": "R",
+      "p": 1,
+      "hire": true,
+      "note": "Most visitors hire a driver",
+      "bac": 0,
+      "toll": 1
+    },
+    "Estonia": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Headlights on, day and night", "Winter tyres from Dec to Mar"]
+    },
+    "Ethiopia": {
+      "side": "R",
+      "p": 2,
+      "hire": true,
+      "note": "Most visitors hire a driver",
+      "bac": 1
+    },
+    "Faroe Islands": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 80],
+      "bac": 0,
+      "toll": 3,
+      "rules": ["Sheep on the road", "Undersea tunnels charge by camera: the rental bills you"]
+    },
+    "Fiji": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 80],
+      "bac": 2,
+      "toll": 0,
+      "rules": ["Drive in daylight: dark roads, animals and walkers"]
+    },
+    "Finland": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Headlights on, day and night", "Moose and reindeer: slow down at dusk"]
+    },
+    "France": {
+      "side": "R",
+      "p": 1,
+      "note": "Needed if your licence isn’t in French",
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": [
+        "Some junctions give way to the right",
+        "City centres need a Crit’Air sticker: rentals have one"
+      ]
+    },
+    "French Polynesia": {
+      "side": "R",
+      "p": 2,
+      "note": "Not needed with a licence in French",
+      "sp": [50, 80],
+      "bac": 1,
+      "toll": 0
+    },
+    "Georgia": {
+      "side": "R",
+      "p": 1,
+      "sp": [60, 110],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Cows on mountain roads, and fast passing"]
+    },
+    "Germany": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Some Autobahn stretches have no limit: keep right", "Never pass on the right"]
+    },
+    "Ghana": {
+      "side": "R",
+      "p": 2,
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Drive in daylight: dark roads and few lights"]
+    },
+    "Greece": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Slower cars drive half on the shoulder to let you by"]
+    },
+    "Guatemala": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Drive in daylight only, never at night"]
+    },
+    "Honduras": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Drive in daylight only, never at night"]
+    },
+    "Hong Kong SAR": {
+      "side": "L",
+      "p": 1,
+      "note": "Few visitors drive: trains do it",
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 3
+    },
+    "Hungary": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 2,
+      "rules": ["Motorways need an e-vignette: rentals have one", "Headlights on outside towns"]
+    },
+    "Iceland": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 90],
+      "bac": 0,
+      "toll": 0,
+      "rules": [
+        "Off-road driving is illegal, fines are big",
+        "F-roads need a 4x4; check road.is daily"
+      ]
+    },
+    "India": {
+      "side": "L",
+      "p": 2,
+      "hire": true,
+      "note": "Hire a car with a driver",
+      "bac": 0,
+      "toll": 1
+    },
+    "Indonesia": {
+      "side": "L",
+      "p": 2,
+      "hire": true,
+      "note": "Hire a driver for the day",
+      "bac": 0,
+      "toll": 1
+    },
+    "Iran": {
+      "side": "R",
+      "p": 2,
+      "hire": true,
+      "bac": 0
+    },
+    "Iraq": {
+      "side": "R",
+      "p": 2,
+      "hire": true,
+      "bac": 0
+    },
+    "Ireland": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 1,
+      "rules": [
+        "Country roads are narrow: pull in to let cars pass",
+        "Dublin’s M50 toll is by camera: pay online by 8 pm next day"
+      ]
+    },
+    "Israel and Palestine": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 3,
+      "rules": [
+        "Route 6 charges by camera: the rental bills you",
+        "Rental cars can’t enter most of the West Bank"
+      ]
+    },
+    "Italy": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Old towns are ZTL zones: cameras fine you by mail", "Headlights on outside towns"]
+    },
+    "Jamaica": {
+      "side": "L",
+      "p": 0,
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Narrow, winding roads: drive in daylight"]
+    },
+    "Japan": {
+      "side": "L",
+      "p": 2,
+      "sp": [40, 100],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Stop fully at every rail crossing", "Passengers of a drunk driver are fined too"]
+    },
+    "Jordan": {
+      "side": "R",
+      "p": 1,
+      "sp": [60, 110],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Police checkpoints: keep passport and papers handy"]
+    },
+    "Kazakhstan": {
+      "side": "R",
+      "p": 2,
+      "sp": [60, 110],
+      "bac": 0,
+      "toll": 1
+    },
+    "Kenya": {
+      "side": "L",
+      "p": 0,
+      "hire": true,
+      "note": "Safaris come with a driver",
+      "bac": 1
+    },
+    "Laos": {
+      "side": "R",
+      "p": 2,
+      "hire": true,
+      "note": "Hire a driver or a tuk-tuk",
+      "bac": 1
+    },
+    "Latvia": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Lithuania": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Macau (China)": {
+      "side": "L",
+      "p": 1,
+      "hire": true,
+      "note": "Few visitors drive: buses and taxis do it",
+      "bac": 1
+    },
+    "Madagascar": {
+      "side": "R",
+      "p": 0,
+      "hire": true,
+      "note": "Rental cars come with a driver"
+    },
+    "Malaysia": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 3,
+      "rules": ["Tolls take a Touch ’n Go card: ask the rental"]
+    },
+    "Maldives": {
+      "side": "L",
+      "p": 3,
+      "hire": true,
+      "note": "No driving: boats and walking",
+      "bac": 0
+    },
+    "Malta": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 80],
+      "bac": 1,
+      "toll": 0
+    },
+    "Mauritius": {
+      "side": "L",
+      "p": 1,
+      "sp": [40, 110],
+      "bac": 1,
+      "toll": 0
+    },
+    "Mexico": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 1,
+      "toll": 1,
+      "rules": [
+        "Speed bumps (topes) without warning",
+        "Mexican car insurance is the law: rentals sell it"
+      ]
+    },
+    "Montenegro": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 100],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Morocco": {
+      "side": "R",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Police speed checks are common; fines on the spot"]
+    },
+    "Namibia": {
+      "side": "L",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Gravel roads: under 80 km/h, never at night"]
+    },
+    "Nepal": {
+      "side": "L",
+      "p": 2,
+      "hire": true,
+      "note": "Hire a car with a driver",
+      "bac": 0
+    },
+    "Netherlands": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 100],
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Bikes come first: look before every turn"]
+    },
+    "New Zealand": {
+      "side": "L",
+      "p": 1,
+      "sp": [50, 100],
+      "bac": 1,
+      "toll": 3,
+      "rules": [
+        "One-lane bridges: the sign says who waits",
+        "A few toll roads charge by camera: pay online"
+      ]
+    },
+    "Nicaragua": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 0,
+      "rules": ["Drive in daylight only"]
+    },
+    "North Macedonia": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Norway": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 0,
+      "toll": 3,
+      "rules": [
+        "Headlights on, day and night",
+        "Tolls and ferries charge by camera: the rental bills you"
+      ]
+    },
+    "Oman": {
+      "side": "R",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Speed cameras everywhere, fines are steep"]
+    },
+    "Panama": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 3
+    },
+    "Paraguay": {
+      "side": "R",
+      "p": 2,
+      "bac": 0,
+      "toll": 1
+    },
+    "Peru": {
+      "side": "R",
+      "p": 0,
+      "hire": true,
+      "note": "Your licence works; most visitors still hire a driver",
+      "bac": 1,
+      "toll": 1
+    },
+    "Philippines": {
+      "side": "R",
+      "p": 1,
+      "hire": true,
+      "bac": 1,
+      "toll": 1
+    },
+    "Poland": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 140],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Portugal": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 3,
+      "rules": ["Some motorways are camera-only: ask the rental for a Via Verde tag"]
+    },
+    "Puerto Rico": {
+      "side": "R",
+      "p": 0,
+      "u": "mph",
+      "sp": [25, 65],
+      "bac": 2,
+      "toll": 3,
+      "rules": [
+        "Signs show km for distance but mph for speed",
+        "Tolls are camera-only (AutoExpreso): rentals have it"
+      ]
+    },
+    "Qatar": {
+      "side": "R",
+      "p": 1,
+      "note": "Your licence works for 7 days, then an IDP",
+      "sp": [60, 120],
+      "bac": 0,
+      "toll": 0
+    },
+    "Romania": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 2,
+      "rules": ["Roads need an e-vignette (rovinieta): rentals have one"]
+    },
+    "Rwanda": {
+      "side": "R",
+      "p": 2,
+      "hire": true,
+      "note": "Most visitors hire a driver",
+      "sp": [40, 60],
+      "bac": 1
+    },
+    "Samoa": {
+      "side": "L",
+      "p": 3,
+      "note": "Get a temporary Samoan licence on arrival",
+      "sp": [40, 56],
+      "bac": 2,
+      "toll": 0
+    },
+    "Saudi Arabia": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 140],
+      "bac": 0,
+      "toll": 0,
+      "rules": ["Speed cameras everywhere, fines are steep"]
+    },
+    "Senegal": {
+      "side": "R",
+      "p": 0,
+      "hire": true,
+      "note": "Your licence works for 90 days",
+      "bac": 1
+    },
+    "Serbia": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Seychelles": {
+      "side": "L",
+      "p": 1,
+      "sp": [40, 65],
+      "bac": 2,
+      "toll": 0,
+      "rules": ["Steep, narrow mountain roads with deep drains"]
+    },
+    "Singapore": {
+      "side": "L",
+      "p": 2,
+      "note": "Few visitors drive: trains do it",
+      "sp": [50, 90],
+      "bac": 2,
+      "toll": 3
+    },
+    "Slovakia": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 0,
+      "toll": 2,
+      "rules": ["Motorways need an e-vignette: rentals have one", "Headlights on, day and night"]
+    },
+    "Slovenia": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 130],
+      "bac": 1,
+      "toll": 2,
+      "rules": ["Motorways need an e-vignette: rentals have one", "Headlights on, day and night"]
+    },
+    "South Africa": {
+      "side": "L",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 1,
+      "toll": 1,
+      "rules": [
+        "At four-way stops, first to arrive goes first",
+        "Doors locked at lights; don’t stop for strangers at night"
+      ]
+    },
+    "South Korea": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 110],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Use Naver or Kakao maps: Google can’t drive here"]
+    },
+    "Spain": {
+      "side": "R",
+      "p": 2,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Broken down? Use the car’s V16 light, not a triangle"]
+    },
+    "Sri Lanka": {
+      "side": "L",
+      "p": 2,
+      "hire": true,
+      "note": "Hire a car with a driver",
+      "bac": 0
+    },
+    "Sweden": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 0,
+      "toll": 3,
+      "rules": ["Headlights on, day and night", "Moose at dusk: slow down"]
+    },
+    "Switzerland": {
+      "side": "R",
+      "p": 0,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 2,
+      "rules": [
+        "Motorways need a vignette: rentals have one",
+        "Speed fines are huge and go by income"
+      ]
+    },
+    "Taiwan": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 110],
+      "bac": 0,
+      "toll": 3,
+      "rules": ["Scooters fill every lane: check mirrors often"]
+    },
+    "Tanzania": {
+      "side": "L",
+      "p": 2,
+      "hire": true,
+      "note": "Safaris come with a driver",
+      "bac": 2
+    },
+    "Thailand": {
+      "side": "L",
+      "p": 2,
+      "sp": [80, 120],
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Scooters need a motorbike licence, or insurance won’t pay"]
+    },
+    "Tunisia": {
+      "side": "R",
+      "p": 1,
+      "bac": 1,
+      "toll": 1,
+      "rules": ["Police checkpoints: slow down and keep papers handy"]
+    },
+    "Türkiye": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 120],
+      "bac": 1,
+      "toll": 3,
+      "rules": ["Motorway tolls by HGS tag: rentals have one"]
+    },
+    "Uganda": {
+      "side": "L",
+      "p": 1,
+      "hire": true,
+      "note": "Most visitors hire a driver",
+      "bac": 2
+    },
+    "United Arab Emirates": {
+      "side": "R",
+      "p": 2,
+      "note": "Dubai takes your licence alone",
+      "sp": [60, 140],
+      "bac": 0,
+      "toll": 3,
+      "rules": ["Dubai tolls (Salik) by camera: the rental bills you"]
+    },
+    "United Kingdom": {
+      "side": "L",
+      "p": 0,
+      "u": "mph",
+      "sp": [30, 70],
+      "bac": 2,
+      "toll": 1,
+      "rules": [
+        "Country lanes are narrow: pull into passing places",
+        "London charges by camera: pay online the same day"
+      ]
+    },
+    "United States": {
+      "side": "R",
+      "p": 0,
+      "u": "mph",
+      "sp": [25, 70],
+      "bac": 2,
+      "toll": 3,
+      "rules": [
+        "Right on red after a full stop, unless signed",
+        "Stop both ways for a school bus with red lights"
+      ]
+    },
+    "Uruguay": {
+      "side": "R",
+      "p": 1,
+      "sp": [45, 110],
+      "bac": 0,
+      "toll": 1,
+      "rules": ["Headlights on, day and night"]
+    },
+    "Uzbekistan": {
+      "side": "R",
+      "p": 2,
+      "bac": 0,
+      "toll": 0
+    },
+    "Vanuatu": {
+      "side": "R",
+      "p": 1,
+      "sp": [50, 80],
+      "bac": 1,
+      "toll": 0
+    },
+    "Vietnam": {
+      "side": "R",
+      "p": 3,
+      "hire": true,
+      "note": "Canadian licences and IDPs aren’t valid",
+      "bac": 0
+    },
+    "Zimbabwe": {
+      "side": "L",
+      "p": 1,
+      "sp": [60, 120],
+      "bac": 2,
+      "toll": 1,
+      "rules": ["Police roadblocks: slow down, papers ready"]
+    }
+  },
+  "cities": {
+    "banff": {
+      "car": 2,
+      "carNote": "Parks and lakes are a drive apart; Roam buses in summer"
+    },
+    "springdale": {
+      "car": 1,
+      "carNote": "Zion’s canyon road is shuttle only in season"
+    },
+    "flagstaff": {
+      "car": 2
+    },
+    "denali": {
+      "car": 1,
+      "carNote": "Park buses take you in; cars stop at mile 15"
+    },
+    "holbox": {
+      "car": 0,
+      "carNote": "No cars: golf carts and bikes"
+    },
+    "lamu": {
+      "car": 0,
+      "carNote": "No cars: walk or take a dhow"
+    },
+    "koh-phi-phi": {
+      "car": 0,
+      "carNote": "No roads: walk or take a longtail boat"
+    }
+  },
+  "home": {
+    "Nigeria": {
+      "side": "R",
+      "bac": 1
+    }
+  }
+}
