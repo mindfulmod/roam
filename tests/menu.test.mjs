@@ -37,7 +37,9 @@ test('Japan: marks, dishes and the ticket machine from How eating works', async 
     a.map((i) => [i.getAttribute('src'), i.alt]),
   );
   assert.equal(pics.length, 8);
-  assert.deepEqual(pics[0], ['images/dishes/japan-ramen.webp', 'Rāmen']);
+  // The dish's name is written beside its photo, so the photo is quiet to a screen reader
+  // (quietPhotos in 01-core.js) rather than saying "Rāmen" twice.
+  assert.deepEqual(pics[0], ['images/dishes/japan-ramen.webp', '']);
   const credits = await page.textContent('.mn-credits');
   assert.match(credits, /Photo credits[\s\S]*Rāmen[\s\S]*Wikimedia Commons[\s\S]*CC/);
   assert.equal((await page.$$('.mn-credits li')).length, 8);

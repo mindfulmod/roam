@@ -200,6 +200,51 @@ function validDate(value) {
 }
 // Scrolls glide unless the device asks for less motion.
 const smoothly = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+// Big text and zoom (src/bigtext.css). A phone's large-text setting makes every letter bigger,
+// and zooming in makes the page narrower; either way fewer letters fit across. `--ts` is how much
+// bigger text is than the page asked for; html.tight / html.tighter mark a screen that fits
+// fewer than about 340 / 240 page pixels of normal text across, so rows stack instead of
+// squeezing words into slivers. html.big marks text scaled 1.3 times or more.
+function fitText() {
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;font-size:16px;line-height:1';
+  probe.textContent = 'x';
+  document.body.append(probe);
+  const ts = Math.max(1, parseFloat(getComputedStyle(probe).fontSize) / 16 || 1);
+  probe.remove();
+  const room = innerWidth / ts,
+    h = document.documentElement;
+  h.style.setProperty('--ts', ts.toFixed(2));
+  h.classList.toggle('big', ts >= 1.3);
+  h.classList.toggle('tight', room < 340);
+  h.classList.toggle('tighter', room < 240);
+}
+if (document.body) fitText();
+else document.addEventListener('DOMContentLoaded', fitText);
+addEventListener('resize', fitText);
+addEventListener('pageshow', fitText);
+
+// A photo inside a link or button that has its own words is decoration to a screen reader:
+// "Street food", not "Delicious tacos al pastor with pineapple… Street food". The photo's
+// words stay wherever it stands alone (galleries, the photo viewer, a picture-only link).
+function quietPhotos(root) {
+  for (const img of root.querySelectorAll?.(
+    'a img[alt]:not([alt=""]), button img[alt]:not([alt=""])',
+  ) || []) {
+    const box = img.closest('a, button');
+    if (box && !box.hasAttribute('aria-label') && box.textContent.trim()) img.alt = '';
+  }
+}
+let quietSoon = false;
+new MutationObserver(() => {
+  if (quietSoon) return;
+  quietSoon = true;
+  requestAnimationFrame(() => {
+    quietSoon = false;
+    quietPhotos(document.body);
+  });
+}).observe(document.documentElement, { childList: true, subtree: true });
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const esc = (s) =>
