@@ -100,3 +100,42 @@ test('map search forgives accents and slips', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('trip city picker opens on what you liked, then a part of the world at a time', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/trip',
+    state: { saved: ['kyoto-fushimi'] },
+  });
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'tr-recent',
+      JSON.stringify([{ k: 'city', id: 'lisbon', at: Date.now() }]),
+    ),
+  );
+  await page.getByRole('button', { name: /Choose my own cities/ }).click();
+  await page.waitForSelector('#choose-city-list .compactcity');
+  const heads = await names(page, '#choose-city-list .compact-head');
+  assert.deepEqual(heads, ['From what you liked', 'Most loved first']);
+  const rows = await names(page, '#choose-city-list .compactcity h4');
+  assert.deepEqual(rows.slice(0, 2), ['Lisbon', 'Kyoto']);
+  assert.equal(rows.filter((r) => r === 'Kyoto').length, 1, 'a liked city is not listed twice');
+
+  await page.click('[data-action="pick-region"][data-id="Asia"]');
+  const asia = await names(page, '#choose-city-list .compactcity h4');
+  assert.equal(asia[0], 'Kyoto');
+  assert.ok(!asia.includes('Lisbon'));
+  assert.deepEqual(await names(page, '#choose-city-list .compact-head'), [
+    'From what you liked',
+    'Asia, most loved first',
+  ]);
+  await page.fill('#choose-city-search', 'paris');
+  await page.waitForTimeout(120);
+  assert.match(await page.locator('.pick-none').innerText(), /Not in Asia/);
+  await page.click('.pick-none [data-action="pick-region"]');
+  assert.equal((await names(page, '#choose-city-list .compactcity h4'))[0], 'Paris');
+
+  await page.click('#choose-city-list .compactcity .tripadd');
+  assert.match(await page.locator('#pick-finish').innerText(), /See my trip · 1 city/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

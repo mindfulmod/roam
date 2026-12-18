@@ -84,6 +84,8 @@ function toggleTrip(id, quiet = false) {
   // In the city picker, the list re-sorts around the trip as it grows.
   const pick = $('#choose-city-list');
   if (pick) pick.innerHTML = chooseCityList($('#choose-city-search')?.value || '');
+  const fin = $('#pick-finish');
+  if (fin) fin.innerHTML = pickFinish();
   if (quiet) return;
   if (had)
     toast(`${C[id].name} removed from your trip.`, {
@@ -719,9 +721,54 @@ function initTripMap() {
   else tripMap.setView(pts[0], 6);
   setTimeout(() => tripMap?.invalidateSize(), 100);
 }
+// The picker opens on what you already like (cities you looked at or saved places in), then a
+// part of the world at a time, so the first look is a few known faces, not 549 rows from Spain.
+let pickRegion = 'All';
+const PICK_REGIONS = [
+  'All',
+  'Asia',
+  'Europe',
+  'North America',
+  'South America',
+  'Africa',
+  'Oceania',
+];
+function pickRegionChips() {
+  return PICK_REGIONS.filter((r) => r === 'All' || CITIES.some((c) => c.region === r))
+    .map(
+      (r) =>
+        `<button class="chip ${pickRegion === r ? 'active' : ''}" data-action="pick-region" data-id="${r}" aria-pressed="${pickRegion === r}">${r === 'All' ? 'Everywhere' : r}</button>`,
+    )
+    .join('');
+}
+const pickInRegion = (c) => pickRegion === 'All' || c.region === pickRegion;
+// The best-loved cities first (the same order as home's Most loved), then the rest by visitors:
+// Paris, Tokyo, Rome, not every Spanish town before the first city outside Spain.
+let pickOrderList = null;
+function pickOrder() {
+  if (pickOrderList) return pickOrderList;
+  const r = (c) => cityRanking(c, 'tourism')?.rank ?? Infinity,
+    ranked = CITIES.filter((c) => r(c) < Infinity).sort((a, b) => r(a) - r(b)),
+    top = new Set(ranked);
+  return (pickOrderList = [...ranked, ...citiesByVisits().filter((c) => !top.has(c))]);
+}
+function pickFinish() {
+  const n = S.trip.length;
+  return `${n ? `See my trip · ${n} ${n === 1 ? 'city' : 'cities'}` : 'See my trip'} ${icon('arrow')}`;
+}
+// Cities you have shown a liking for: looked at lately (newest first), then where your saved
+// places are. Only on this phone, nothing new is kept for it.
+function pickLiked() {
+  const ids = [];
+  for (const x of (typeof agRead === 'function' && agRead()) || [])
+    ids.push(x.k === 'city' ? x.id : P[x.id]?.cityId);
+  for (const id of S.saved) ids.push(P[id]?.cityId);
+  return [...new Set(ids.filter((id) => id && C[id] && !inTrip(id)))].map((id) => C[id]);
+}
 function chooseCities() {
+  pickRegion = 'All';
   showModal(
-    `<div class="modalcontent">${S.trip.length ? '<h2>Add another city</h2>' : '<span class="eyebrow">One city or a grand adventure</span><h2>Where would you like to go?</h2>'}<div class="searchbox" style="margin-bottom:20px">${icon('search')}<input id="choose-city-search" type="search" placeholder="Search destinations…" aria-label="Search destinations to add"></div><div class="compact-citylist" id="choose-city-list">${chooseCityList('')}</div><div class="actions" style="margin-top:20px"><button class="btn" data-action="finish-cities">See my trip ${icon('arrow')}</button></div></div>`,
+    `<div class="modalcontent">${S.trip.length ? '<h2>Add another city</h2>' : '<span class="eyebrow">One city or a grand adventure</span><h2>Where would you like to go?</h2>'}<div class="searchbox" style="margin-bottom:20px">${icon('search')}<input id="choose-city-search" type="search" placeholder="Search destinations…" aria-label="Search destinations to add"></div><div class="pick-regions" id="pick-regions" role="group" aria-label="Part of the world">${pickRegionChips()}</div><div class="compact-citylist" id="choose-city-list">${chooseCityList('')}</div><div class="actions" style="margin-top:20px"><button class="btn" data-action="finish-cities" id="pick-finish">${pickFinish()}</button></div></div>`,
     'Choose destinations',
   );
 }
@@ -743,13 +790,29 @@ function chooseCityList(q) {
     row = (c, note) =>
       `<div class="compactcity">${photoTag(c.id)}<div class="text"><h4>${esc(c.name)}</h4><p>${esc(pickNote(c, q, note))}</p></div>${cityAdd(c.id, false, true)}</div>`,
     none = () =>
-      `<div class="pick-none"><p>Not in the guide yet.</p><a class="btn light small" href="#/choose">Help me choose</a></div>`;
+      pickRegion !== 'All'
+        ? `<div class="pick-none"><p>Not in ${esc(pickRegion)}.</p><button class="btn light small" data-action="pick-region" data-id="All">Look everywhere</button></div>`
+        : `<div class="pick-none"><p>Not in the guide yet.</p><a class="btn light small" href="#/choose">Help me choose</a></div>`;
+  const head = (t) => `<h3 class="compact-head">${t}</h3>`;
   if (!trip.length) {
-    const list = pick(citiesByVisits());
-    return list.length
-      ? (list.close ? closeNote(q) : '') +
-          list.map((c) => row(c, `${c.country} · ${c.days} days`)).join('')
-      : none();
+    const list = pick(pickOrder().filter(pickInRegion)),
+      liked = q.trim() ? [] : pickLiked().filter(pickInRegion).slice(0, 6),
+      seen = new Set(liked.map((c) => c.id)),
+      days = (c) => `${c.country} · ${c.days} days`;
+    if (!list.length) return none();
+    if (list.close) return closeNote(q) + list.map((c) => row(c, days(c))).join('');
+    return (
+      (liked.length
+        ? head('From what you liked') + liked.map((c) => row(c, days(c))).join('')
+        : '') +
+      (q.trim()
+        ? ''
+        : head(pickRegion === 'All' ? 'Most loved first' : `${pickRegion}, most loved first`)) +
+      list
+        .filter((c) => !seen.has(c.id))
+        .map((c) => row(c, days(c)))
+        .join('')
+    );
   }
   const near = (c) => {
     let best = null;
@@ -764,7 +827,7 @@ function chooseCityList(q) {
     added = pick(trip),
     // Real matches go nearest first; best guesses for a misspelling keep their own order.
     found = forgive(
-      CITIES.filter((c) => !inTrip(c.id)),
+      CITIES.filter((c) => !inTrip(c.id) && pickInRegion(c)),
       q,
       'pick',
       pickCityNames,
@@ -773,7 +836,6 @@ function chooseCityList(q) {
     ),
     rest = found.map((c) => ({ c, n: (km(c), nearest.get(c)) }));
   if (!added.length && !rest.length) return none();
-  const head = (t) => `<h3 class="compact-head">${t}</h3>`;
   return (
     (added.length
       ? head('In your trip') +
