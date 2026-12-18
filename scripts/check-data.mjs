@@ -599,6 +599,47 @@ for (const id of meta.cityOrder) {
     line(`loo ${id}`, 'refill', v.refill, 64);
   }
 }
+// Driving here (data/drive.json, src/drive.js): every guide country says which side cars keep
+// (the same as the quick guide), what a Canadian licence needs, and a few short lines.
+{
+  const dv = await readJson('data/drive.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    line = (w, k, v, n) =>
+      v !== undefined &&
+      (typeof v !== 'string' || !v || v.length > n) &&
+      err(`${w}: ${k}, one short line`);
+  if (!dv.checked) err('drive: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!dv.countries[k]) err(`drive: no entry for ${k}`);
+  for (const [k, v] of Object.entries(dv.countries)) {
+    if (!gc.countries[k]) err(`drive: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['side', 'p', 'hire', 'note', 'u', 'sp', 'bac', 'toll', 'rules'].includes(x))
+        err(`drive ${k}: unknown key ${x}`);
+    if (v.side !== gc.countries[k].drive) err(`drive ${k}: side differs from the quick guide`);
+    if (![0, 1, 2, 3].includes(v.p)) err(`drive ${k}: p 0-3`);
+    if (v.hire !== undefined && v.hire !== true) err(`drive ${k}: hire true or left out`);
+    if (v.u !== undefined && v.u !== 'mph') err(`drive ${k}: u is mph or left out`);
+    if (v.sp && !(v.sp.length === 2 && v.sp.every(Number.isInteger) && v.sp[0] < v.sp[1]))
+      err(`drive ${k}: sp [town, fastest road]`);
+    if (v.bac !== undefined && ![0, 1, 2].includes(v.bac)) err(`drive ${k}: bac 0-2`);
+    if (v.toll !== undefined && ![0, 1, 2, 3].includes(v.toll)) err(`drive ${k}: toll 0-3`);
+    line(`drive ${k}`, 'note', v.note, 56);
+    if (v.rules && (!Array.isArray(v.rules) || v.rules.length > 2))
+      err(`drive ${k}: up to 2 rules`);
+    for (const r of v.rules || []) line(`drive ${k}`, 'rule', r, 72);
+  }
+  for (const [id, v] of Object.entries(dv.cities)) {
+    if (!ids.has(id)) err(`drive: no city ${id}`);
+    for (const x of Object.keys(v))
+      if (!['car', 'carNote'].includes(x)) err(`drive ${id}: unknown key ${x}`);
+    if (v.car !== undefined && ![0, 1, 2].includes(v.car)) err(`drive ${id}: car 0-2`);
+    line(`drive ${id}`, 'carNote', v.carNote, 64);
+  }
+  for (const [k, v] of Object.entries(dv.home || {}))
+    if (!['L', 'R'].includes(v.side) || ![0, 1, 2].includes(v.bac)) err(`drive home ${k}`);
+}
 // With kids (data/kids.json, src/kids.js): every guide country says how easy it is with kids, with
 // one short line each on the feel, food and loos; the sights listed are sights of that city.
 {

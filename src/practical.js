@@ -109,6 +109,7 @@ const PR_ORDER = [
   'high',
   'around',
   'oldaround',
+  'drive',
   'loo',
   'legs',
   'safe',
@@ -296,6 +297,8 @@ function prTiles(c) {
     icon('moon'),
   );
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
+  // Driving here (src/drive.js): the side of the road, the licence, whether a car helps.
+  add('drive', 'days', 'Driving', driveHtml(c), dvFact(c), icon('car'));
   add(
     'loo',
     'days',

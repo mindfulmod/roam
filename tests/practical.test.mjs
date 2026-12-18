@@ -79,13 +79,15 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   // A day runs morning to night: getting around first, after dark last.
   assert.deepEqual(
     await page.$$eval('#pr-h-days + .pr-grid > .pr-tile', (t) => t.map((x) => x.dataset.key)),
-    ['around', 'loo', 'legs', 'safe'],
+    ['around', 'drive', 'loo', 'legs', 'safe'],
   );
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
-  // (1,800: Sleeping well added a row under Arriving, #374.)
-  assert.ok((await (await page.$('.pr-board')).boundingBox()).height < 1800);
+  // (1,800: Sleeping well added a row under Arriving, #374; 1,950: Driving here a row under Out
+  // and about.)
+  const tall = (await (await page.$('.pr-board')).boundingBox()).height;
+  assert.ok(tall < 1950, String(tall));
   // A tap opens the card across the row with its own subtitle on the bar.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });
@@ -161,7 +163,13 @@ test('Practical tab: facts once each across the cards', async () => {
   assert.equal(await page.$('#qg-pay'), null);
   assert.match(await page.textContent('.mn-tips'), /tip/i);
   // Emergency numbers: only as call buttons in Something wrong?
-  assert.doesNotMatch(await page.textContent('.qg-tags'), /Emergency/);
+  assert.doesNotMatch(
+    (await page.$$eval('#city-guide .qg-tag', (t) => t.map((x) => x.textContent))).join(' '),
+    /Emergency/,
+  );
+  // The side of the road: only in Driving here (src/drive.js), drawn.
+  assert.match(await page.textContent('.drivecard .dv-side'), /Keep left/);
+  assert.equal(await page.$('#city-guide .qg-tags'), null);
   assert.match(await page.textContent('.helpcard'), /110/);
   // "Without a car" lives in Getting around, What to eat in How eating works.
   assert.equal(await page.$('#city-guide #qg-transit'), null);

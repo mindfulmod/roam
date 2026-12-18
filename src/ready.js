@@ -22,6 +22,7 @@ const RD_DUE = {
   book: 30,
   seats: 30,
   insurance: 21,
+  drive: 21,
   medicine: 14,
   sleep: 7,
   cash: 7,
@@ -168,6 +169,9 @@ function rdItems() {
     data = cnDataRow();
   if (plug) rows.push({ id: 'plug', ico: 'plug', ...plug });
   if (data) rows.push({ id: 'data', ico: 'wifi', ...data });
+  // Driving: licence and IDP for the trip's cities where a car helps (src/drive.js).
+  const drive = dvReadyRow();
+  if (drive) rows.push(drive);
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));
@@ -402,6 +406,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(eve || (!arriving && i === 0), 'card', 'Getting around', mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
   put(false, 'drop', 'Toilets', looTodayHtml(here));
+  // Cars keep the other side from home: which way to look first, up front on arrival day.
+  put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).

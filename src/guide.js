@@ -267,8 +267,14 @@ function cityGuide(c) {
   const tags = [
     // Sockets are drawn in Phone and power (src/connect.js) wherever that card shows them.
     kk.plugs && !(c.connect && cnHome().country !== c.country) && ['plug', 'Plugs', kk.plugs],
-    // Emergency numbers are call buttons in "Something wrong?" (src/help.js).
-    kk.drive && ['car', 'Driving', kk.drive === 'L' ? 'On the left' : 'On the right'],
+    // Emergency numbers are call buttons in "Something wrong?" (src/help.js). The side of the
+    // road is drawn in Driving here (src/drive.js) wherever that card shows.
+    kk.drive &&
+      !(c.drive && typeof dvHome === 'function' && c.country !== dvHome()) && [
+        'car',
+        'Driving',
+        kk.drive === 'L' ? 'On the left' : 'On the right',
+      ],
   ].filter(Boolean);
   const srcs = [...(gg.sources || []), ...(kk.sources || [])];
   return `<section class="quickguide" id="city-guide"><header class="qg-head"><div><span class="eyebrow">Before you go</span><h3>${esc(c.name)} in a minute</h3></div><span class="qg-stub">${esc(c.country)}</span></header>${tags.length ? `<div class="qg-tags">${tags.map(([i, t, v]) => `<span class="qg-tag">${icon(i)}<small>${t}</small><b>${esc(v)}</b></span>`).join('')}</div>` : ''}<div class="qg-body">${groups

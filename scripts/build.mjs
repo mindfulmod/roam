@@ -49,7 +49,8 @@ const guide = await readJson('data/guide.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
-  connect = await readJson('data/connect.json');
+  connect = await readJson('data/connect.json'),
+  drive = await readJson('data/drive.json');
 // Travel days between two cities (data/moves.json, src/moveday.js): each city keeps the moves
 // that start or end there, by the other city's id, and its country's kit (check-out, bags).
 for (const [key, m] of Object.entries(moves.legs)) {
@@ -110,6 +111,9 @@ for (const c of cities) {
   // Toilets and water (data/loo.json, src/loo.js): the country's toilets, the city's notes over it.
   const lo = loo.countries[c.country];
   if (lo) c.loo = { ...lo, ...(loo.cities[c.id] || {}) };
+  // Driving here (data/drive.json, src/drive.js): the country's roads, the city's own word on a car.
+  const dv = drive.countries[c.country];
+  if (dv) c.drive = { ...dv, ...(drive.cities[c.id] || {}) };
   // With kids (data/kids.json, src/kids.js): the country's lines and the city's sights for kids.
   const kd = kids.countries[c.country];
   if (kd) c.kids = { ...kd, places: kids.places[c.id] || [] };
@@ -348,6 +352,7 @@ const CITY_DETAIL = [
   'legs',
   'solo',
   'loo',
+  'drive',
   'kids',
   'entry',
   'leave',
@@ -469,6 +474,9 @@ function withZones(costs) {
       ...o,
       zone: zones.origins[o.id],
       plug: guide.countries[o.country]?.plugs || connect.home[o.country],
+      // Home's side of the road and drink-drive band, for the Driving here card (src/drive.js).
+      drive: drive.countries[o.country]?.side || drive.home[o.country]?.side,
+      bac: drive.countries[o.country]?.bac ?? drive.home[o.country]?.bac,
     })),
   };
 }
@@ -615,6 +623,7 @@ const CSS_FILES = [
   ['src/traps.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
+  ['src/drive.css', true],
   ['src/kids.css', true],
   ['src/entry.css', true],
   ['src/connect.css', true],
