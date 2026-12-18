@@ -299,6 +299,12 @@ const scenes = {
   // Side by side (#/compare): three cities, two with a home city set, and the pick bar on home.
   compare3: plain('#/compare/kyoto,lisbon,bangkok', { state: { budget: { origin: 'toronto' } } }),
   compare2: plain('#/compare/tokyo,seoul'),
+  // This or that (#/duel): the first pair, and the end after seven picks.
+  duel: plain('#/duel', { state: { budget: { origin: 'toronto', month: 7 } } }),
+  duelend: plain('#/duel', {
+    state: { budget: { origin: 'toronto', month: 7 } },
+    click: Array(7).fill('.du-pick[data-side="0"]'),
+  }),
   comparebar: plain('#/', { click: ['.citycard [data-action="cmp"]'] }),
   cmplong: plain('#/compare/sequoia,gatlinburg,san-miguel-de-allende', {
     state: { budget: { origin: 'toronto' } },

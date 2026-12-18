@@ -1,0 +1,395 @@
+/* This or that (src/duel.js): two big pictures, tap one. A road of seven lanes shows how far
+   along you are; the end is the city you kept with its close second. Early, as Help me choose
+   and the first home both link here (.duel-link). */
+.duel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+}
+.duel-link .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.duel-link span {
+  color: var(--muted);
+}
+.duel-link b {
+  color: var(--teal);
+}
+.duel-link:hover b {
+  text-decoration: underline;
+}
+
+.du-page {
+  max-width: 960px;
+}
+.du-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+.du-top h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(22px, 5.5vw, 30px);
+}
+.du-top h1 .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--teal);
+}
+/* Seven short lanes: done ones filled, the one now outlined in orange. */
+.du-road {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.du-road i {
+  width: 14px;
+  height: 9px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: background 0.3s;
+}
+.du-road i.now {
+  box-shadow: inset 0 0 0 2px var(--teal-fill);
+}
+.du-road i.on {
+  box-shadow: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 6px / 100% 3px no-repeat;
+}
+
+.du-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.du-pick {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.28s,
+    filter 0.28s;
+}
+.du-pick .photo,
+.du-pick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.du-pick::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #0009);
+  pointer-events: none;
+}
+.du-name,
+.du-tags {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  z-index: 1;
+}
+.du-name {
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  text-shadow: 0 1px 8px #0008;
+}
+.du-name strong {
+  font-size: clamp(20px, 5vw, 26px);
+  line-height: 1.1;
+}
+.du-name small {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.du-tags {
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.du-tags em {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #22201dcc;
+  font-style: normal;
+  font-size: 13px;
+}
+.du-pick:hover {
+  transform: translateY(-2px);
+}
+.du-pick:focus-visible {
+  outline: 3px solid var(--teal-fill);
+  outline-offset: 3px;
+}
+.du-or {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 4px 14px #0003;
+  pointer-events: none;
+}
+/* The tap: the kept picture lifts, the other fades back. */
+.du-pair.going .du-pick {
+  opacity: 0.35;
+  transform: scale(0.96);
+  filter: saturate(0.4);
+}
+.du-pair.going .du-pick.kept {
+  opacity: 1;
+  transform: scale(1.02);
+  filter: none;
+  box-shadow:
+    0 0 0 3px var(--teal-fill),
+    var(--shadow);
+}
+.du-pair.going .du-or {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.du-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 16px 0 28px;
+}
+.du-foot .inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.du-foot .inline-link .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* The end: the city you kept, big, then the close second as a ticket to side by side. */
+.du-end {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.du-win {
+  animation: du-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.du-winphoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+  margin-bottom: 12px;
+}
+.du-winphoto .photo,
+.du-winphoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.du-winphoto .du-sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  pointer-events: none;
+}
+.du-winphoto .du-sky .skyline-strip {
+  margin: 0;
+}
+.du-winphoto .du-sky .skyline {
+  height: 52px;
+  width: 100%;
+  aspect-ratio: auto;
+}
+.du-win h1 {
+  margin: 2px 0 0;
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1.1;
+}
+.du-win .pk-why {
+  margin: 12px 0 14px;
+}
+.du-win .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.du-second {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 10px 14px 10px 10px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.du-second .photo,
+.du-second img {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.du-second span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.du-second small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.du-second strong {
+  font-size: 17px;
+}
+.du-second b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.du-second b .icon {
+  width: 18px;
+  height: 18px;
+}
+.du-calm {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.du-lean {
+  margin-top: 24px;
+}
+.du-lean h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.du-moods {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.du-mood {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--line);
+}
+.du-mood .photo,
+.du-mood img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.du-mood b {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  color: #fff;
+  font-size: 14px;
+  text-shadow: 0 1px 6px #000a;
+}
+.du-again {
+  margin: 26px 0 8px;
+}
+@keyframes du-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Phones: one picture above the other, both in view together with the road above. */
+@media (max-width: 600px) {
+  .du-pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .du-pick {
+    aspect-ratio: auto;
+    height: clamp(170px, calc((100dvh - var(--topbar-h) - 290px) / 2), 320px);
+  }
+  .du-top {
+    margin-bottom: 10px;
+  }
+  /* The "or" sits on the right edge, clear of the lower picture's feel labels. */
+  .du-or {
+    left: auto;
+    right: 18px;
+    margin: -23px 0 0;
+  }
+  .du-road i {
+    width: 11px;
+  }
+  .du-foot {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .du-pick,
+  .du-road i {
+    transition: none;
+  }
+  .du-win {
+    animation: none;
+  }
+}
+.choose-head .duel-link {
+  margin-bottom: 14px;
+}

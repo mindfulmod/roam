@@ -229,7 +229,7 @@ function renderChooseResults() {
     chooseView === 'map'
       ? '<div id="choose-map" aria-label="Picks on a map"></div>'
       : `<div class="pickgrid">${shown.map(pickCard).join('')}</div>`
-  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>${chooseView === 'list' ? chooseFeels(list, B().month || ideaMonth()) : ''}`;
+  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<a class="btn light" href="#/duel">${icon('fork')} This or that</a><button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>${chooseView === 'list' ? chooseFeels(list, B().month || ideaMonth()) : ''}`;
   if (chooseView === 'map') initChooseMap(list.slice(0, Math.max(12, chooseShown)));
 }
 function initChooseMap(list) {
@@ -297,7 +297,7 @@ function renderChoose(params) {
     chip = (on, action, id, label) =>
       `<button class="chip ${on ? 'active' : ''}" data-action="${action}" data-id="${id}" aria-pressed="${on}">${label}</button>`;
   $('#app').innerHTML =
-    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p></div>${
+    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p>${duelLink()}</div>${
       shared.length
         ? `<section class="sharedpicks"><div class="rowhead"><h2>A friend sent you these</h2></div><div class="pickgrid">${chooseRank()
             .filter((x) => shared.includes(x.c.id))
@@ -385,7 +385,11 @@ function homeFresh() {
   );
 }
 function homeStart() {
-  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div></section>`;
+  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div>${duelLink()}</section>`;
+}
+// Too many places to pick from: a game of two pictures at a time (src/duel.js).
+function duelLink() {
+  return `<a class="duel-link" href="#/duel">${icon('fork')}<span>Can't decide?</span><b>This or that</b></a>`;
 }
 function choosePill() {
   return chooseAnswered()
