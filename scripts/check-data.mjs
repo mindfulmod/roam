@@ -813,6 +813,24 @@ for (const id of meta.cityOrder) {
   }
   for (const id of wd.spray || []) if (!wd.cities[id]) err(`wild: spray city ${id} has no animals`);
 }
+// If there's a strike (data/strike.json, src/strike.js): guide countries, often 1|2, short
+// lines, https links.
+{
+  const st = await readJson('data/strike.json'),
+    gc = await readJson('data/guide.json');
+  if (!st.checked) err('strike: no checked date');
+  for (const [k, v] of Object.entries(st.countries)) {
+    if (!gc.countries[k]) err(`strike: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['often', 'min', 'look', 'note'].includes(x)) err(`strike ${k}: unknown key ${x}`);
+    if (![1, 2].includes(v.often)) err(`strike ${k}: often 1|2`);
+    if (typeof v.min !== 'string' || !v.min || v.min.length > 56) err(`strike ${k}: min, short`);
+    if (v.note !== undefined && (typeof v.note !== 'string' || !v.note || v.note.length > 72))
+      err(`strike ${k}: note, one short line`);
+    if (!Array.isArray(v.look) || !v.look[0] || !/^https:\/\//.test(v.look[1] || ''))
+      err(`strike ${k}: look [title, https url]`);
+  }
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {
