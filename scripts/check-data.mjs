@@ -1616,6 +1616,7 @@ for (const id of meta.cityOrder) {
     'note',
     'form',
     'bring',
+    'carry',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -1643,6 +1644,8 @@ for (const id of meta.cityOrder) {
     for (const b of v.bring || [])
       if (!Array.isArray(b) || !icons.has(b[0]) || !b[1] || b[1].length > 22)
         err(`${w}: bring chips are [icon, ≤22 chars]`);
+    if (v.carry !== undefined && !['orig', 'id', 'copy'].includes(v.carry))
+      err(`${w}: carry orig|id|copy`);
     const extra = Object.keys(v).filter((x) => !KEYS.includes(x));
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
