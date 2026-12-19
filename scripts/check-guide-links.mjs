@@ -104,7 +104,7 @@ async function look(url) {
         accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
         'accept-language': 'en',
       },
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(20000),
     });
     r.body?.cancel().catch(() => {});
     if (r.status === 404 || r.status === 410) return `dead ${r.status}`;
@@ -123,12 +123,12 @@ async function look(url) {
   }
 }
 
-async function check(url) {
+async function check(url, tries) {
   let last = '';
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < tries; i++) {
     last = await look(url);
     if (last === 'ok' || last.startsWith('blocked')) return last;
-    await wait([2000, 5000, 10000, 0][i]);
+    if (i < tries - 1) await wait([2000, 5000][i] ?? 5000);
   }
   return last;
 }
@@ -136,7 +136,7 @@ async function check(url) {
 // Same site one link at a time (kind to small servers), up to 12 sites at once. A big site (the
 // CDC and travel.gc.ca have over 100 pages each, some slow to answer) is split into runs of 30, so
 // it gets a few links at a time instead of holding up the whole check.
-async function run(list) {
+async function run(list, tries = 3) {
   const byHost = new Map();
   for (const u of list) {
     const h = new URL(u).host;
@@ -150,10 +150,16 @@ async function run(list) {
   // Longest runs first, so a big site never starts last.
   const hosts = [...byHost.keys()].sort((a, b) => byHost.get(b).length - byHost.get(a).length);
   const out = new Map();
+  // A site that never answered one link gets a single try for its other links: a whole site
+  // timing out (canada.ca from US runners) used to cost minutes per link.
+  const silent = new Set();
   async function worker() {
     while (hosts.length) {
       for (const u of byHost.get(hosts.shift())) {
-        out.set(u, await check(u));
+        const h = new URL(u).host;
+        const r = await check(u, silent.has(h) ? 1 : tries);
+        if (/timeout/i.test(r)) silent.add(h);
+        out.set(u, r);
         await wait(300);
       }
     }
@@ -213,7 +219,7 @@ const again = [...results]
 if (again.length) {
   console.log(`${again.length} links failed; trying them once more in 30 s`);
   await wait(30000);
-  for (const [u, r] of await run(again)) results.set(u, r);
+  for (const [u, r] of await run(again, 1)) results.set(u, r);
 }
 
 const bad = [];
