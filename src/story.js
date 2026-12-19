@@ -175,9 +175,10 @@ const stLoveBtn = (s) => {
   const mine = stLoves().has(storyNow.id + ':' + s.i);
   return `<button class="st-act ${mine ? 'on' : ''}" data-action="story-love" data-i="${s.i}" aria-pressed="${mine}" aria-label="Love this stop">${icon('heart')}<span>${s.loves + (mine ? 1 : 0) || ''}</span></button>`;
 };
+// Your own trip's places are places you've been: no "Want to go" on them.
 const stWantBtn = (s) => {
   const want = s.id && saved(s.id);
-  return s.id
+  return s.id && !stMine(storyNow.st)
     ? `<button class="st-act ${want ? 'on' : ''}" data-action="story-want" data-id="${s.id}" aria-pressed="${want}">${icon(want ? 'check' : 'plus')}<span>${want ? 'On my list' : 'Want to go'}</span></button>`
     : '';
 };
@@ -1374,6 +1375,80 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') storyTap(storyNow.tap + 1);
   else if (e.key === 'ArrowLeft') storyTap(storyNow.tap - 1);
   else if (e.key === 'Escape') storyTapClose();
+});
+// Swipe down closes Play or a stop's page, the way sheets close on a phone; in Play a sideways
+// swipe steps to the next or last slide. The map, photo strips and rows that scroll keep their
+// own drags, and a stop's page only follows the finger once it is scrolled to its top.
+let stSwipe = null;
+const stSwipeReset = (s) => {
+  if (!s?.panel) return;
+  s.panel.style.transition = '';
+  s.panel.style.transform = '';
+};
+document.addEventListener(
+  'touchstart',
+  (e) => {
+    stSwipe = null;
+    if (!storyNow || e.touches.length > 1) return;
+    const el = e.target.closest?.('.st-tap, .st-sheet');
+    if (
+      !el ||
+      e.target.closest(
+        '.st-tap-map, .leaflet-container, .st-sheet-photos, .st-picks-row, input, textarea',
+      )
+    )
+      return;
+    const sc = e.target.closest('.st-sheet-scroll');
+    if (sc && sc.scrollTop > 0) return;
+    const t = e.touches[0];
+    stSwipe = { el, x: t.clientX, y: t.clientY, dx: 0, dy: 0, axis: '' };
+  },
+  { passive: true },
+);
+document.addEventListener(
+  'touchmove',
+  (e) => {
+    const s = stSwipe;
+    if (!s) return;
+    const t = e.touches[0];
+    s.dx = t.clientX - s.x;
+    s.dy = t.clientY - s.y;
+    if (!s.axis && Math.hypot(s.dx, s.dy) > 10)
+      s.axis = Math.abs(s.dy) > Math.abs(s.dx) ? 'y' : 'x';
+    if (s.axis !== 'y') return;
+    // Up is the page's own scroll; only a pull down moves the sheet.
+    if (s.dy <= 0 && !s.panel) {
+      stSwipe = null;
+      return;
+    }
+    if (!s.panel)
+      s.panel = s.el.matches('.st-sheet') ? s.el.querySelector('.st-sheet-panel') : s.el;
+    s.panel.style.transition = 'none';
+    s.panel.style.transform = `translateY(${Math.max(0, s.dy)}px)`;
+    if (e.cancelable) e.preventDefault();
+  },
+  { passive: false },
+);
+document.addEventListener('touchend', () => {
+  const s = stSwipe;
+  stSwipe = null;
+  if (!s || !storyNow) return stSwipeReset(s);
+  if (s.axis === 'y' && s.dy > 90) {
+    const close = () => (s.el.matches('.st-tap') ? storyTapClose() : storyStopClose());
+    if (storyNow.calm) return close();
+    // It carries on down out of sight, then closes.
+    s.panel.style.transition = 'transform 0.18s ease-in';
+    s.panel.style.transform = 'translateY(100%)';
+    setTimeout(close, 170);
+    return;
+  }
+  stSwipeReset(s);
+  if (s.axis === 'x' && s.el.matches('.st-tap') && Math.abs(s.dx) > 60)
+    storyTap(storyNow.tap + (s.dx < 0 ? 1 : -1));
+});
+document.addEventListener('touchcancel', () => {
+  stSwipeReset(stSwipe);
+  stSwipe = null;
 });
 // In a story the bottom bar steps aside while you read down and returns when you scroll back up.
 let stLastY = 0;
