@@ -10,12 +10,20 @@
 // - Ready to go: "If the ground shakes" for trips with strong-quake countries: turn on the phone's
 //   emergency alerts, and the local app.
 //
-// Data: data/quake.json countries{name:{q 1-3, coast?, fire?, alert?, app? [name, url], note?}},
-// built in as const QUAKE (small, so the trip's list works before city details load).
+// Data: data/quake.json countries{name:{q 1-3, coast?, fire?, alert?, app? [name, url], note?,
+// only? [city ids], skip? [city ids], cities? {id: changes}}}, built in as const QUAKE (small, so
+// the trip's list works before city details load). `only` keeps the card to the cities where the
+// risk is (the US West Coast, not New York; Mexico City, not Cancún); `cities` changes a few keys
+// for one city (null removes one: no MyShake in Hawaii).
 
 const QK = typeof QUAKE !== 'undefined' ? QUAKE : { countries: {}, sources: [] };
 const QK_CHECKED = 'Dec 2026';
-const qkInfo = (c) => (c ? QK.countries[c.country] : null);
+function qkInfo(c) {
+  const x = c && QK.countries[c.country];
+  if (!x || (x.only && !x.only.includes(c.id)) || x.skip?.includes(c.id)) return null;
+  const o = x.cities?.[c.id];
+  return o ? { ...x, ...o } : x;
+}
 
 const QK_LEVEL = [
   '',

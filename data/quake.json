@@ -1,6 +1,6 @@
 {
   "checked": "Dec 2026",
-  "about": "If the ground shakes. Only countries where quakes, tsunamis or active volcanoes are part of the picture. q: 1 felt now and then in parts, 2 strong quakes happen, 3 one of the most active places on Earth. coast: tsunami routes and \"go high\" matter. fire: active volcanoes that visitors go near. alert: how phones warn you there. app: [name, url] when a local app adds something. From Claude’s knowledge (USGS, national alert services), cross-read with Ready.gov and travel.gc.ca natural disaster sections.",
+  "about": "If the ground shakes. Only countries where quakes, tsunamis or active volcanoes are part of the picture. q: 1 felt now and then in parts, 2 strong quakes happen, 3 one of the most active places on Earth. coast: tsunami routes and \"go high\" matter. fire: active volcanoes that visitors go near. alert: how phones warn you there. app: [name, url] when a local app adds something. only: city ids where it applies when the risk sits in one part of a big country (else no card); skip: city ids without it; cities: {id: changes} (null removes a key). From Claude’s knowledge (USGS, national alert services), cross-read with Ready.gov and travel.gc.ca natural disaster sections.",
   "sources": [
     ["Ready.gov: Earthquakes", "https://www.ready.gov/earthquakes"],
     ["Ready.gov: Tsunamis", "https://www.ready.gov/tsunamis"]
@@ -12,7 +12,7 @@
     },
     "Argentina": {
       "q": 1,
-      "note": "Mostly the Andes side: Mendoza, Salta"
+      "only": ["mendoza", "salta"]
     },
     "Armenia": {
       "q": 2
@@ -35,7 +35,13 @@
     "Canada": {
       "q": 1,
       "coast": true,
-      "note": "Only the BC coast: Vancouver and Victoria"
+      "only": ["vancouver", "victoria", "tofino", "whistler"],
+      "alert": "Phones get loud emergency alerts on their own",
+      "cities": {
+        "tofino": {
+          "note": "Tsunami route signs point uphill: follow them"
+        }
+      }
     },
     "Chile": {
       "q": 3,
@@ -47,7 +53,15 @@
     "China": {
       "q": 2,
       "alert": "Phones get loud emergency alerts on their own",
-      "note": "Strongest in the west: Sichuan, Yunnan, Tibet"
+      "only": ["chengdu", "lhasa", "lijiang", "beijing", "xian"],
+      "cities": {
+        "beijing": {
+          "q": 1
+        },
+        "xian": {
+          "q": 1
+        }
+      }
     },
     "Colombia": {
       "q": 2,
@@ -99,7 +113,12 @@
     "Greece": {
       "q": 2,
       "coast": true,
-      "note": "Santorini is a volcano: follow any closures on the island"
+      "cities": {
+        "santorini": {
+          "fire": true,
+          "note": "Santorini is a volcano: follow any closures on the island"
+        }
+      }
     },
     "Guatemala": {
       "q": 2,
@@ -121,7 +140,18 @@
     },
     "India": {
       "q": 1,
-      "note": "Mostly the Himalayan north"
+      "only": ["leh", "darjeeling", "rishikesh", "delhi", "amritsar"],
+      "cities": {
+        "leh": {
+          "note": "After a shake, hill roads can close for landslides"
+        },
+        "darjeeling": {
+          "note": "After a shake, hill roads can close for landslides"
+        },
+        "rishikesh": {
+          "note": "After a shake, hill roads can close for landslides"
+        }
+      }
     },
     "Indonesia": {
       "q": 3,
@@ -141,7 +171,45 @@
       "q": 2,
       "coast": true,
       "fire": true,
-      "note": "Etna and Stromboli trips: go with the official guides"
+      "skip": ["sardinia"],
+      "cities": {
+        "catania": {
+          "note": "Etna and Stromboli trips: go with the official guides"
+        },
+        "taormina": {
+          "note": "Etna and Stromboli trips: go with the official guides"
+        },
+        "palermo": {
+          "note": "Etna and Stromboli trips: go with the official guides"
+        },
+        "milan": {
+          "q": 1,
+          "fire": null,
+          "coast": null
+        },
+        "turin": {
+          "q": 1,
+          "fire": null,
+          "coast": null
+        },
+        "lake-como": {
+          "q": 1,
+          "fire": null,
+          "coast": null
+        },
+        "venice": {
+          "q": 1,
+          "fire": null
+        },
+        "lecce": {
+          "q": 1,
+          "fire": null
+        },
+        "puglia": {
+          "q": 1,
+          "fire": null
+        }
+      }
     },
     "Jamaica": {
       "q": 2,
@@ -167,14 +235,50 @@
     },
     "Malaysia": {
       "q": 1,
-      "note": "Only Sabah, around Kinabalu"
+      "only": ["kota-kinabalu"]
     },
     "Mexico": {
       "q": 3,
       "coast": true,
       "fire": true,
       "alert": "Mexico City sounds street sirens before a big quake",
-      "note": "Siren: walk out if you are on a low floor, else drop and cover"
+      "note": "Siren: walk out if you are on a low floor, else drop and cover",
+      "only": [
+        "mexico-city",
+        "oaxaca",
+        "puebla",
+        "guadalajara",
+        "puerto-vallarta",
+        "san-cristobal",
+        "los-cabos",
+        "san-miguel-de-allende"
+      ],
+      "cities": {
+        "guadalajara": {
+          "alert": null,
+          "note": null
+        },
+        "puerto-vallarta": {
+          "alert": null,
+          "note": null
+        },
+        "san-cristobal": {
+          "alert": null,
+          "note": null
+        },
+        "los-cabos": {
+          "q": 1,
+          "alert": null,
+          "note": null,
+          "fire": null
+        },
+        "san-miguel-de-allende": {
+          "q": 1,
+          "alert": null,
+          "note": null,
+          "coast": null
+        }
+      }
     },
     "Montenegro": {
       "q": 2,
@@ -211,7 +315,13 @@
     "Peru": {
       "q": 3,
       "coast": true,
-      "alert": "Phones get loud emergency alerts on their own"
+      "alert": "Phones get loud emergency alerts on their own",
+      "cities": {
+        "iquitos": {
+          "q": 1,
+          "coast": null
+        }
+      }
     },
     "Philippines": {
       "q": 3,
@@ -269,7 +379,55 @@
       "fire": true,
       "alert": "Phones get loud emergency alerts on their own",
       "app": ["MyShake", "https://myshake.berkeley.edu/"],
-      "note": "Shaking is mainly a West Coast, Alaska and Hawaii thing"
+      "only": [
+        "anchorage",
+        "denali",
+        "hilo",
+        "honolulu",
+        "maui",
+        "los-angeles",
+        "san-francisco",
+        "san-diego",
+        "monterey",
+        "napa",
+        "seattle",
+        "portland",
+        "port-angeles",
+        "lake-tahoe",
+        "mariposa",
+        "sequoia",
+        "death-valley",
+        "joshua-tree",
+        "palm-springs",
+        "west-yellowstone"
+      ],
+      "cities": {
+        "anchorage": {
+          "q": 3,
+          "app": null
+        },
+        "denali": {
+          "app": null
+        },
+        "hilo": {
+          "app": null,
+          "note": "Sirens test on the first working day of the month"
+        },
+        "honolulu": {
+          "app": null,
+          "note": "Sirens test on the first working day of the month"
+        },
+        "maui": {
+          "app": null,
+          "note": "Sirens test on the first working day of the month"
+        },
+        "west-yellowstone": {
+          "q": 1,
+          "coast": null,
+          "app": null,
+          "note": "Small shakes come in swarms; most go unfelt"
+        }
+      }
     },
     "Uzbekistan": {
       "q": 1

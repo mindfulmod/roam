@@ -334,7 +334,7 @@ function stRibbon(m) {
       legs.at(-1),
     ];
   }
-  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.a - 1)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}–${l.b}`}</span></li>`).join('')}</ol>`;
+  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.a - 1)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}\u2060–\u2060${l.b}`}</span></li>`).join('')}</ol>`;
 }
 const stRange = (m) => {
   const a = m.days[0].date,

@@ -1513,6 +1513,13 @@ body.st-noscroll {
     font-size: 13px;
   }
 }
+/* Four stops on a small phone: "Days 4–6" goes on two short lines rather than "Days 4…". */
+@media (max-width: 400px) {
+  .st-ribbon span {
+    white-space: normal;
+    overflow: visible;
+  }
+}
 /* A city label that would cover another one at this zoom waits for a closer look. */
 .leaflet-tooltip.st-tip-hid {
   visibility: hidden;

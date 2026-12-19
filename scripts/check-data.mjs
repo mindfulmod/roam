@@ -715,11 +715,29 @@ for (const id of meta.cityOrder) {
   const qk = await readJson('data/quake.json'),
     gc = await readJson('data/guide.json');
   if (!qk.checked) err('quake: no checked date');
+  const inCountry = {};
+  for (const f of await readdir(path.join(root, 'data/cities'))) {
+    const c = await readJson(`data/cities/${f}`);
+    (inCountry[c.country] ||= new Set()).add(c.id);
+  }
+  // Each city's own changes are checked like a country, after merging (null removes a key).
+  const each = [];
   for (const [k, v] of Object.entries(qk.countries)) {
     if (!gc.countries[k]) err(`quake: ${k} is no guide country`);
     for (const x of Object.keys(v))
-      if (!['q', 'coast', 'fire', 'alert', 'app', 'note'].includes(x))
+      if (!['q', 'coast', 'fire', 'alert', 'app', 'note', 'only', 'skip', 'cities'].includes(x))
         err(`quake ${k}: unknown key ${x}`);
+    for (const id of [...(v.only || []), ...(v.skip || []), ...Object.keys(v.cities || {})])
+      if (!inCountry[k]?.has(id)) err(`quake ${k}: ${id} is no city in ${k}`);
+    for (const [id, o] of Object.entries(v.cities || {})) {
+      if (v.only && !v.only.includes(id)) err(`quake ${k}: ${id} changed but not in only`);
+      const m = { ...v, ...o };
+      for (const x of Object.keys(m)) if (m[x] === null) delete m[x];
+      each.push([`${k} ${id}`, m]);
+    }
+    each.push([k, v]);
+  }
+  for (const [k, v] of each) {
     if (![1, 2, 3].includes(v.q)) err(`quake ${k}: q 1-3`);
     for (const b of ['coast', 'fire'])
       if (v[b] !== undefined && v[b] !== true) err(`quake ${k}: ${b} true or left out`);
