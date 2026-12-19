@@ -101,6 +101,7 @@ const PR_ORDER = [
   'money',
   'oldcash',
   'connect',
+  'bag',
   'arrive',
   'oldin',
   'stay',
@@ -111,17 +112,24 @@ const PR_ORDER = [
   'around',
   'oldaround',
   'drive',
+  'strike',
   'loo',
   'wash',
   'bugs',
   'beach',
+  'air',
   'legs',
+  'smoke',
+  'wild',
   'safe',
   'eat',
   'oldfood',
   'fair',
   'manners',
+  'tummy',
+  'drink',
   'solo',
+  'lgbtq',
   'kids',
   'help',
   'quake',
@@ -212,6 +220,8 @@ function prTiles(c) {
   const ev = cityEvents(c);
   add('events', 'before', 'Festivals', ev, prNextEvent(c), icon('star'));
   // Arriving
+  // Food in your bag (src/bag.js): meat, cheese, fruit at the border; declare it all where strict.
+  add('bag', 'arrive', 'Food in your bag', bagHtml(c), bgFact(c), icon('bag'));
   const arr = arriveHtml(c);
   add(
     'arrive',
@@ -293,6 +303,12 @@ function prTiles(c) {
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
+  // If there's a strike (src/strike.js): how often, the day-before check, what runs, refunds.
+  add('strike', 'days', 'If there’s a strike', strikeHtml(c), stFact(c), icon('megaphone'));
+  // Animals around (src/wild.js): bears, bison, monkeys, deer: the distance to keep, one do.
+  add('wild', 'days', 'Animals around', wildHtml(c), wdFact(c), icon('paw'));
+  // Smoking and vapes (src/smoke.js): vape bans, marked smoking spots, flying with a vape.
+  add('smoke', 'days', 'Smoking and vapes', smokeHtml(c), smFact(c), icon('smoke'));
   // Up high (src/high.js): a city at 1,500 m or more, or one with sights high above it.
   add('high', 'arrive', 'Up high', highHtml(c), hiFact(c), icon('peak'));
   add(
@@ -304,6 +320,12 @@ function prTiles(c) {
     icon('moon'),
   );
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
+  // Happy tummy (src/tummy.js): water, ice, fruit, street food, and what to do if it happens.
+  add('tummy', 'eat', 'Happy tummy', tummyHtml(c), tmFact(c), icon('tummy'));
+  // A drink here (src/drink.js): age, where, the street, buying it; or against the law.
+  add('drink', 'eat', 'A drink here', drinkHtml(c), dkFact(c), icon('glass'));
+  // LGBTQ+ travellers (src/lgbtq.js): how open you can be, hands, one bed, apps, the law.
+  add('lgbtq', 'eat', 'LGBTQ+ travellers', lgbtqHtml(c), lqFact(c), icon('heart'));
   // Driving here (src/drive.js): the side of the road, the licence, whether a car helps.
   add('drive', 'days', 'Driving', driveHtml(c), dvFact(c), icon('car'));
   add(
@@ -328,6 +350,8 @@ function prTiles(c) {
     bcFact(c),
     sea && PHOTO[sea.id] ? visualTag(sea.id, '', true, true) : icon('wave'),
   );
+  // Hazy air (src/air.js): smoke, smog and dust seasons, and what helps on a hazy day.
+  add('air', 'days', 'Hazy air', airHtml(c), aqFact(c), icon('cloud'));
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(

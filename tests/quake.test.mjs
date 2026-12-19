@@ -79,3 +79,27 @@ test('Ready to go: one row for Japan, fitting a 320 px phone; none for Paris', a
   assert.equal(await page.evaluate(() => qkReadyRow()), null);
   assert.deepEqual(page.errors, []);
 });
+
+test('Big countries: the card only where the risk is (LA yes, New York and Cancún no)', async () => {
+  const page = await openApp(browser, origin, { state: {}, hash: '#/' });
+  const got = await page.evaluate(() =>
+    Object.fromEntries(
+      ['los-angeles', 'honolulu', 'new-york', 'cancun', 'mexico-city', 'toronto', 'vancouver'].map(
+        (id) => {
+          const x = qkInfo(C[id]);
+          return [id, x ? `${x.q}${x.app ? ' ' + x.app[0] : ''}` : null];
+        },
+      ),
+    ),
+  );
+  assert.deepEqual(got, {
+    'los-angeles': '2 MyShake',
+    honolulu: '2',
+    'new-york': null,
+    cancun: null,
+    'mexico-city': '3',
+    toronto: null,
+    vancouver: '1',
+  });
+  assert.deepEqual(page.errors, []);
+});

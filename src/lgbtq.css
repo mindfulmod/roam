@@ -1,0 +1,113 @@
+/* LGBTQ+ travellers (src/lgbtq.js): a four-step level, drawn tiles, short lines. Same paper
+   ticket family as Bites and bugs. */
+.lqcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.lq-pic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lq-pic .lq-acc {
+  stroke: var(--teal-fill);
+}
+.lq-level {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 0;
+}
+.lq-level > span:last-child {
+  display: grid;
+}
+.lq-level b {
+  font-size: 17px;
+}
+.lq-level small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lq-dots {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.lq-dots i {
+  width: 12px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.lq-dots i.on {
+  background: var(--teal-fill);
+}
+.lq-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+.lq-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.lq-tile.lq-tw {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--teal-fill) 55%, transparent);
+}
+.lq-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.lq-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.lq-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.lq-line .lq-pic {
+  width: 28px;
+  height: 28px;
+}
+.lq-line .icon {
+  flex: none;
+}
+.lq-warn {
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+}
+@media (max-width: 360px) {
+  .lqcard {
+    padding: 14px 14px 10px;
+  }
+  .lq-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}

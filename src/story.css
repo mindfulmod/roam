@@ -373,6 +373,7 @@
 .st-time span {
   font-size: 13px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .st-bar {
   display: block;
@@ -494,6 +495,19 @@
 }
 .st-gap {
   padding: 9px 0 9px 20px;
+  font-variant-numeric: tabular-nums;
+}
+/* Time between stops: a small road marker on the dashed line, then just the minutes. */
+.st-gap > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 1px -25px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--paper, var(--bg));
+  vertical-align: middle;
 }
 .st-leg {
   display: flex;
@@ -561,16 +575,88 @@
 }
 .st-longest {
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
   font-size: 14px;
 }
-.st-longest li {
-  padding: 3px 0;
+/* Each long stop is a row with its photo and a bar for its time, in its day's colour. */
+.st-longest button {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 5px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.st-longest span {
-  float: right;
+.st-long-pic {
+  grid-row: 1 / 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sand, var(--line));
+}
+.st-long-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.st-long-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-longest em {
+  grid-column: 3;
+  grid-row: 1;
+  font-style: normal;
   color: var(--muted);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.st-long-bar {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: block;
+  height: 6px;
+  width: var(--w);
+  border-radius: 3px;
+  background: var(--day);
+  opacity: 0.75;
+  transform-origin: left;
+}
+.st-longest button:hover .st-long-name,
+.st-longest button:focus-visible .st-long-name {
+  text-decoration: underline;
+}
+.mv-bars .st-long-bar,
+.mv-bars.st-citybars i {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mv-grow .st-long-bar,
+.mv-grow.st-citybars i {
+  animation: st-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--n, 0) * 0.08s);
+}
+@keyframes st-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 .st-stamps {
   display: flex;
@@ -1513,6 +1599,13 @@ body.st-noscroll {
     font-size: 13px;
   }
 }
+/* Four stops on a small phone: "Days 4–6" goes on two short lines rather than "Days 4…". */
+@media (max-width: 400px) {
+  .st-ribbon span {
+    white-space: normal;
+    overflow: visible;
+  }
+}
 /* A city label that would cover another one at this zoom waits for a closer look. */
 .leaflet-tooltip.st-tip-hid {
   visibility: hidden;
@@ -1605,12 +1698,28 @@ a.st-act {
 /* ------------------------------------------------------------------
    Viewing a story on a phone: pictures lead, loves feel good, the end asks "want to go?"
    ------------------------------------------------------------------ */
-/* On a phone a stop's photos and buttons run the card's full width, under the time column. */
+/* On a phone a stop's photos and buttons run the card's full width, under the time column.
+   The card's body opens up into the card's grid: words sit beside the time column, and photos
+   and buttons take whole rows below it, so a short note never lets a photo cover the time. */
 @media (max-width: 760px) {
-  .st-stop .st-photos,
-  .st-stop .st-acts,
-  .st-stop .st-rips {
-    margin-left: calc(-62px - 11px);
+  .st-stop {
+    row-gap: 0;
+    align-items: start;
+  }
+  .st-stop .st-body {
+    display: contents;
+  }
+  .st-stop .st-body > * {
+    grid-column: 2;
+  }
+  .st-stop .st-time {
+    grid-row: 1 / span 3;
+  }
+  .st-stop .st-body > .st-photos,
+  .st-stop .st-body > .st-acts,
+  .st-stop .st-body > .st-rips,
+  .st-stop .st-body > .ed-tools {
+    grid-column: 1 / -1;
   }
   .st-photos:not(.n2) .st-photo {
     aspect-ratio: 4 / 3;

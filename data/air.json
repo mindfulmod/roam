@@ -1,0 +1,374 @@
+{
+  "about": "Smoky, hazy or dusty seasons per city (src/air.js). Each area: kind smoke (fires), smog (winter heating, traffic, still air) or dust (desert storms); m = months it happens (1-12); lvl 1 = hazy some days, 2 = often unhealthy for everyone (US AQI over 150 on many days); some = only in some years. Cities not listed have no known season. Checked against news and city air records, Dec 2026. Live air on the day comes from Open-Meteo (CAMS).",
+  "checked": "Dec 2026",
+  "sources": [
+    ["AQI basics, AirNow", "https://www.airnow.gov/aqi/aqi-basics/"],
+    [
+      "Smoke: protect yourself, Washington Health",
+      "https://doh.wa.gov/community-and-environment/air-quality/smoke-fires/protect-yourself-and-others"
+    ]
+  ],
+  "areas": [
+    {
+      "id": "north-thailand",
+      "kind": "smoke",
+      "title": "Burning season",
+      "note": "Farm and forest fires fill the hills",
+      "m": [2, 3, 4],
+      "peak": 3,
+      "lvl": 2,
+      "cities": ["chiang-mai", "chiang-rai", "pai"],
+      "src": [
+        "Al Jazeera",
+        "https://www.aljazeera.com/news/2023/4/12/how-chiang-mai-became-the-worlds-most-polluted-city"
+      ]
+    },
+    {
+      "id": "north-laos",
+      "kind": "smoke",
+      "title": "Burning season",
+      "note": "Field fires: hazy hills, red sun",
+      "m": [2, 3, 4],
+      "peak": 3,
+      "lvl": 2,
+      "cities": ["luang-prabang", "luang-namtha", "vang-vieng"]
+    },
+    {
+      "id": "mekong-dry",
+      "kind": "smoke",
+      "title": "Dry season haze",
+      "note": "Crop fires and still air",
+      "m": [1, 2, 3],
+      "lvl": 1,
+      "cities": [
+        "bangkok",
+        "ayutthaya",
+        "kanchanaburi",
+        "sukhothai",
+        "vientiane",
+        "phnom-penh",
+        "siem-reap"
+      ]
+    },
+    {
+      "id": "hanoi",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Traffic, factories and still air",
+      "m": [11, 12, 1, 2, 3],
+      "peak": 1,
+      "lvl": 2,
+      "cities": ["hanoi"]
+    },
+    {
+      "id": "red-river",
+      "kind": "smog",
+      "title": "Winter haze",
+      "note": "Smog drifts out from Hanoi",
+      "m": [12, 1, 2],
+      "lvl": 1,
+      "cities": ["ninh-binh", "halong-bay"]
+    },
+    {
+      "id": "north-india",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Stubble fires, traffic, cold still air",
+      "m": [11, 12, 1],
+      "peak": 11,
+      "lvl": 2,
+      "cities": ["delhi", "agra", "varanasi", "amritsar", "bodh-gaya"]
+    },
+    {
+      "id": "kolkata",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Traffic and cold still air",
+      "m": [12, 1, 2],
+      "lvl": 2,
+      "cities": ["kolkata"]
+    },
+    {
+      "id": "india-west",
+      "kind": "smog",
+      "title": "Winter haze",
+      "note": "Hazy mornings, clearer afternoons",
+      "m": [11, 12, 1],
+      "lvl": 1,
+      "cities": ["jaipur", "ajmer", "jodhpur", "mumbai"]
+    },
+    {
+      "id": "india-dust",
+      "kind": "dust",
+      "title": "Dust storms",
+      "note": "Hot winds before the monsoon",
+      "m": [4, 5, 6],
+      "lvl": 1,
+      "cities": ["delhi", "agra", "jaipur", "jodhpur", "ajmer", "amritsar"]
+    },
+    {
+      "id": "kathmandu",
+      "kind": "smoke",
+      "title": "Smoky dry season",
+      "note": "Forest fires and brick kilns in a bowl",
+      "m": [12, 1, 2, 3, 4],
+      "peak": 3,
+      "lvl": 2,
+      "cities": ["kathmandu", "lumbini"],
+      "src": [
+        "Kathmandu Post",
+        "https://kathmandupost.com/climate-environment/2026/11/05/kathmandu-valley-braces-for-another-season-of-air-pollution"
+      ]
+    },
+    {
+      "id": "pokhara",
+      "kind": "smoke",
+      "title": "Spring haze",
+      "note": "Fire smoke can hide the mountains",
+      "m": [3, 4],
+      "lvl": 1,
+      "cities": ["pokhara"]
+    },
+    {
+      "id": "xian",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Heating season in a basin",
+      "m": [11, 12, 1, 2],
+      "peak": 1,
+      "lvl": 2,
+      "cities": ["xian"]
+    },
+    {
+      "id": "china-winter",
+      "kind": "smog",
+      "title": "Winter haze",
+      "note": "Far cleaner than it was, still some grey days",
+      "m": [11, 12, 1, 2],
+      "lvl": 1,
+      "cities": ["beijing", "chengdu", "shanghai", "hangzhou", "suzhou"]
+    },
+    {
+      "id": "china-dust",
+      "kind": "dust",
+      "title": "Spring dust",
+      "note": "Gobi dust on windy days",
+      "m": [3, 4],
+      "lvl": 1,
+      "cities": ["beijing", "xian"]
+    },
+    {
+      "id": "pearl-river",
+      "kind": "smog",
+      "title": "Dry season haze",
+      "note": "Hazy views from the peaks",
+      "m": [10, 11, 12, 1, 2],
+      "lvl": 1,
+      "cities": ["hong-kong", "macau", "guangzhou", "shenzhen"]
+    },
+    {
+      "id": "korea",
+      "kind": "dust",
+      "title": "Fine dust",
+      "note": "Yellow dust and haze from the west",
+      "m": [1, 2, 3, 4],
+      "peak": 3,
+      "lvl": 1,
+      "cities": ["seoul"]
+    },
+    {
+      "id": "taiwan-south",
+      "kind": "smog",
+      "title": "Winter haze",
+      "note": "Still air traps it on the plain",
+      "m": [11, 12, 1, 2, 3],
+      "lvl": 1,
+      "cities": ["kaohsiung", "tainan"]
+    },
+    {
+      "id": "jakarta",
+      "kind": "smog",
+      "title": "Dry season smog",
+      "note": "Traffic and coal plants, no rain to wash it",
+      "m": [6, 7, 8, 9],
+      "peak": 8,
+      "lvl": 2,
+      "cities": ["jakarta"],
+      "src": [
+        "World Resources Institute",
+        "https://www.wri.org/insights/air-pollution-southeast-asia-cities-jakarta-el-nino"
+      ]
+    },
+    {
+      "id": "sea-haze",
+      "kind": "smoke",
+      "title": "Haze, some years",
+      "note": "Smoke from Sumatra and Borneo in dry years",
+      "m": [8, 9, 10],
+      "lvl": 1,
+      "some": true,
+      "cities": ["singapore", "kuala-lumpur", "malacca", "johor-bahru", "penang", "ipoh"]
+    },
+    {
+      "id": "almaty",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Coal heating trapped below the mountains",
+      "m": [11, 12, 1, 2, 3],
+      "peak": 1,
+      "lvl": 2,
+      "cities": ["almaty"],
+      "src": [
+        "Dialogue Earth",
+        "https://dialogue.earth/en/pollution/record-breaking-air-pollution-chokes-bishkek-and-almaty/"
+      ]
+    },
+    {
+      "id": "sarajevo",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Wood and coal smoke in the valley",
+      "m": [11, 12, 1, 2],
+      "peak": 12,
+      "lvl": 2,
+      "cities": ["sarajevo"]
+    },
+    {
+      "id": "coal-winter",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Stove smoke on cold, still days",
+      "m": [11, 12, 1, 2],
+      "lvl": 1,
+      "cities": ["krakow", "zakopane", "sofia", "plovdiv", "belgrade"]
+    },
+    {
+      "id": "cairo",
+      "kind": "smog",
+      "title": "Autumn haze",
+      "note": "Straw fires and traffic: the black cloud",
+      "m": [10, 11],
+      "lvl": 2,
+      "cities": ["cairo"]
+    },
+    {
+      "id": "khamsin",
+      "kind": "dust",
+      "title": "Sand winds",
+      "note": "Khamsin: hot, orange, dusty days",
+      "m": [3, 4, 5],
+      "lvl": 1,
+      "cities": ["cairo", "luxor", "aswan", "siwa"]
+    },
+    {
+      "id": "gulf-dust",
+      "kind": "dust",
+      "title": "Dust storms",
+      "note": "Shamal winds lift the desert",
+      "m": [3, 4, 5, 6, 7],
+      "lvl": 1,
+      "cities": ["dubai", "abu-dhabi", "doha", "riyadh", "najaf", "karbala"]
+    },
+    {
+      "id": "harmattan",
+      "kind": "dust",
+      "title": "Harmattan",
+      "note": "Sahara dust: hazy sky, dry eyes",
+      "m": [12, 1, 2],
+      "lvl": 1,
+      "cities": ["accra", "cape-coast", "dakar"]
+    },
+    {
+      "id": "west-fires",
+      "kind": "smoke",
+      "title": "Wildfire smoke, some summers",
+      "note": "Distant fires can haze the views for days",
+      "m": [7, 8, 9],
+      "peak": 8,
+      "lvl": 1,
+      "some": true,
+      "cities": [
+        "vancouver",
+        "victoria",
+        "whistler",
+        "banff",
+        "jasper",
+        "seattle",
+        "portland",
+        "port-angeles",
+        "lake-tahoe",
+        "mariposa",
+        "sequoia",
+        "napa",
+        "glacier",
+        "west-yellowstone",
+        "jackson",
+        "denver",
+        "estes-park"
+      ],
+      "src": [
+        "Washington Health",
+        "https://doh.wa.gov/community-and-environment/air-quality/smoke-fires/protect-yourself-and-others"
+      ]
+    },
+    {
+      "id": "east-smoke",
+      "kind": "smoke",
+      "title": "Wildfire smoke, some summers",
+      "note": "Smoke from fires far north can drift in",
+      "m": [6, 7, 8],
+      "lvl": 1,
+      "some": true,
+      "cities": ["montreal", "ottawa", "toronto", "quebec-city", "new-york", "chicago"]
+    },
+    {
+      "id": "athens",
+      "kind": "smoke",
+      "title": "Wildfire smoke, some summers",
+      "note": "Hot, windy days can bring fires near the city",
+      "m": [7, 8],
+      "lvl": 1,
+      "some": true,
+      "cities": ["athens"]
+    },
+    {
+      "id": "mexico-city",
+      "kind": "smog",
+      "title": "Ozone season",
+      "note": "Sunny, still days before the rains",
+      "m": [2, 3, 4, 5],
+      "lvl": 1,
+      "cities": ["mexico-city", "puebla"]
+    },
+    {
+      "id": "bogota",
+      "kind": "smoke",
+      "title": "Dry season haze",
+      "note": "Fires in the plains, alerts some years",
+      "m": [1, 2, 3],
+      "lvl": 1,
+      "cities": ["bogota"]
+    },
+    {
+      "id": "santiago",
+      "kind": "smog",
+      "title": "Winter smog",
+      "note": "Cold air trapped below the Andes",
+      "m": [5, 6, 7, 8],
+      "peak": 6,
+      "lvl": 1,
+      "cities": ["santiago"]
+    },
+    {
+      "id": "amazon-fires",
+      "kind": "smoke",
+      "title": "Fire season smoke",
+      "note": "Forest and field fires in dry years",
+      "m": [8, 9, 10],
+      "peak": 9,
+      "lvl": 1,
+      "some": true,
+      "cities": ["manaus", "brasilia", "asuncion"]
+    }
+  ]
+}

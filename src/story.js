@@ -28,6 +28,12 @@ function stDur(m) {
     r = m % 60;
   return h && r ? `${h} h ${r} min` : h ? `${h} h` : `${r} min`;
 }
+// The same on a stop card's narrow time column: "1 h 40", "2 h", "50 min"; never wraps.
+function stDurShort(m) {
+  const h = Math.floor(m / 60),
+    r = m % 60;
+  return h && r ? `${h} h ${String(r).padStart(2, '0')}` : h ? `${h} h` : `${r} min`;
+}
 function stKm(a, b) {
   const rad = Math.PI / 180,
     dLat = (b.lat - a.lat) * rad,
@@ -167,7 +173,7 @@ function stLinks(s) {
 const stLoveBtn = (s) => {
   if (storyNow.st.shared) return vwLoveBtn(s);
   const mine = stLoves().has(storyNow.id + ':' + s.i);
-  return `<button class="st-act ${mine ? 'on' : ''}" data-action="story-love" data-i="${s.i}" aria-pressed="${mine}" aria-label="Love this stop">${icon('heart')}<span>${s.loves + (mine ? 1 : 0)}</span></button>`;
+  return `<button class="st-act ${mine ? 'on' : ''}" data-action="story-love" data-i="${s.i}" aria-pressed="${mine}" aria-label="Love this stop">${icon('heart')}<span>${s.loves + (mine ? 1 : 0) || ''}</span></button>`;
 };
 const stWantBtn = (s) => {
   const want = s.id && saved(s.id);
@@ -243,7 +249,7 @@ function stCap(x) {
 }
 // A stop's card in the timeline. The whole card opens the stop's own page (storyStop).
 function stStopHtml(s, max) {
-  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><div class="st-time"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><strong>${s.in}</strong><span>${stDur(s.mins)}</span><i class="st-bar" style="--w:${Math.max(12, Math.round((Math.min(s.mins, max) / max) * 100))}%"></i></div><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-area">${storyNow?.st.local ? (s.id || s.osm ? esc(s.area) : 'Added by you') : `${esc(s.area)}${s.id || storyNow?.st.shared ? '' : ' · added by the group'}${stShowBy(storyNow?.st, s.by) ? ` ${stByFace(s.by)}` : ''}`}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${
+  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><div class="st-time"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><strong>${s.in}</strong><span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span><i class="st-bar" style="--w:${Math.max(12, Math.round((Math.min(s.mins, max) / max) * 100))}%"></i></div><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-area">${storyNow?.st.local ? (s.id || s.osm ? esc(s.area) : 'Added by you') : `${esc(s.area)}${s.id || storyNow?.st.shared ? '' : ' · added by the group'}${stShowBy(storyNow?.st, s.by) ? ` ${stByFace(s.by)}` : ''}`}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${
     s.photos.length
       ? `<div class="st-photos n${s.photos.length}">${s.photos.map((x, k) => (stEditing ? edPhotoHtml(s, x, k) : `<button class="st-photo${x.hidden ? ' hid' : ''}" data-action="story-stop" data-i="${s.i}" data-k="${k}" aria-label="${esc(x.caption ? `Open photo: ${x.caption}` : 'Open photo')}">${photoTag(x.id)}${stCap(x)}</button>`)).join('')}</div>`
       : ''
@@ -253,12 +259,13 @@ const stActsHtml = (s) =>
   `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`;
 
 function stDayHtml(day, max) {
-  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.i + 1} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'} · ${stDur(day.mins)} ${day.places === 1 ? 'there' : 'at places'}</p></header>`;
+  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.i + 1} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
     if (prev && !r.leg && !prev.leg) {
       const gap = stMins(r.in) - stMins(prev.out);
-      if (gap > 0) html += `<p class="st-gap">${stDur(gap)} to the next stop</p>`;
+      if (gap > 0)
+        html += `<p class="st-gap"><span>${stDur(gap)}</span><span class="sr-only"> to the next stop</span></p>`;
     }
     html += r.leg
       ? `<div class="st-leg">${icon('train')}<div><strong>${esc(r.name)}</strong><span>${r.in} to ${r.out} · ${stDur(r.mins)}</span>${r.note ? `<p>${esc(r.note)}</p>` : ''}</div></div>`
@@ -334,7 +341,7 @@ function stRibbon(m) {
       legs.at(-1),
     ];
   }
-  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.a - 1)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}–${l.b}`}</span></li>`).join('')}</ol>`;
+  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.a - 1)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}\u2060–\u2060${l.b}`}</span></li>`).join('')}</ol>`;
 }
 const stRange = (m) => {
   const a = m.days[0].date,
@@ -457,9 +464,8 @@ function renderStory(id) {
     top = stops.length > 2,
     time =
       bars || top
-        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s) => `<li><button class="inline-link" data-action="story-goto" data-i="${s.i}">${esc(s.name)}</button><span>${stDur(s.mins)}</span></li>`).join('')}</ol>` : ''}</div>`
-        : '',
-    stamps = `${cityMins.length} new ${cityMins.length === 1 ? 'stamp' : 'stamps'}`;
+        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${s.photos[0] ? photoTag(s.photos[0].id) : photoTag(s.id)}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
+        : '';
   $('#app').innerHTML =
     `<div class="wrap story-page">` +
     tpBarHtml(trip, 'story') +
@@ -470,7 +476,7 @@ function renderStory(id) {
     `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.i + 1}</button>`).join('')}` : ''}</div></div>` +
     `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d, max)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
     `<section class="st-after${time ? '' : ' one'}">${time}` +
-    `<div class="st-panel"><h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)} is now filled in on your map, and your passport has ${stamps}.` : `${esc(st.country)} is now filled in on ${stPeople(st).length} maps, and each traveller's passport has ${stamps}.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div><p class="filter-note">A preview. Maps and passports arrive in a later step.</p></div></section>` +
+    `<div class="st-panel"><h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)}, filled in on your map.` : `${esc(st.country)}, filled in on ${stPeople(st).length} maps.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div></div></section>` +
     (st.sample
       ? `<p class="st-samplenote">${icon('info')} This is a sample. The travellers and their notes are made up, and Tandem Roads' own photos stand in for theirs. Loves and your want-to-go list are saved on this device only.</p>`
       : '') +
@@ -869,7 +875,7 @@ function storyTap(k) {
   } else {
     // A long day lists its first six stops; they all follow one by one anyway.
     const list = dayStops.length > 7 ? dayStops.slice(0, 6) : dayStops;
-    copy = `<p class="st-tap-when">Day ${day.i + 1} of ${m.days.length} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p><h2>${esc(day.title)}</h2><p class="st-tap-area">${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'} · ${stDur(day.mins)} ${day.places === 1 ? 'there' : 'at places'}</p><ol class="st-tap-list">${list.map((s) => `<li><b class="st-num">${s.n}</b>${esc(s.name)}</li>`).join('')}${dayStops.length > list.length ? `<li class="st-tap-more">and ${dayStops.length - list.length} more</li>` : ''}</ol>`;
+    copy = `<p class="st-tap-when">Day ${day.i + 1} of ${m.days.length} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p><h2>${esc(day.title)}</h2><p class="st-tap-area">${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p><ol class="st-tap-list">${list.map((s) => `<li><b class="st-num">${s.n}</b>${esc(s.name)}</li>`).join('')}${dayStops.length > list.length ? `<li class="st-tap-more">and ${dayStops.length - list.length} more</li>` : ''}</ol>`;
   }
   el.style.setProperty('--day', whole ? 'var(--teal)' : stColor(day.i));
   el.querySelector('.st-tap-bars').innerHTML = mine
@@ -1190,7 +1196,8 @@ function storyLove(i, b) {
   $$(`[data-action="story-love"][data-i="${i}"]`).forEach((x) => {
     x.classList.toggle('on', on);
     x.setAttribute('aria-pressed', String(on));
-    x.querySelector('span').textContent = storyNow.stops[i].loves + (on ? 1 : 0);
+    // No loves yet shows a bare heart, not a zero.
+    x.querySelector('span').textContent = storyNow.stops[i].loves + (on ? 1 : 0) || '';
   });
 }
 function storyWant(id) {

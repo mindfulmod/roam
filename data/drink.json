@@ -1,0 +1,650 @@
+{
+  "about": "Alcohol rules per guide country for src/drink.js: age (to buy or drink; ageNote for exceptions), law open|licensed (licensed bars and hotels only)|resort|none, street ok|some (banned in some cities)|no, shop (when or where to buy), note (one line), fake (methanol cases reported in cheap or home-made spirits), ram (Ramadan changes things). cities: one line each. ramSkip: cities where Ramadan changes little. Checked against Wikipedia Legal drinking age and travel.gc.ca laws pages, Dec 2026.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Albania": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Argentina": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Armenia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Australia": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Austria": {
+      "age": 16,
+      "ageNote": "18 for spirits",
+      "law": "open",
+      "street": "ok"
+    },
+    "Azerbaijan": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Bahamas": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Belgium": {
+      "age": 16,
+      "ageNote": "18 for spirits",
+      "law": "open",
+      "street": "ok"
+    },
+    "Belize": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Bhutan": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "shop": "No sales on Tuesdays"
+    },
+    "Bolivia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Bosnia and Herzegovina": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Botswana": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Brazil": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Bulgaria": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Cambodia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "fake": 1
+    },
+    "Canada": {
+      "age": 19,
+      "ageNote": "18 in Alberta, Manitoba, Quebec",
+      "law": "open",
+      "street": "no",
+      "shop": "Rules vary by province"
+    },
+    "Chile": {
+      "age": 18,
+      "law": "open",
+      "street": "no"
+    },
+    "China": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Colombia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Cook Islands": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Costa Rica": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "fake": 1
+    },
+    "Croatia": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Cuba": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Cyprus": {
+      "age": 17,
+      "law": "open",
+      "street": "ok"
+    },
+    "Czechia": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Denmark": {
+      "age": 16,
+      "ageNote": "18 in bars",
+      "law": "open",
+      "street": "ok"
+    },
+    "Dominican Republic": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Ecuador": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Egypt": {
+      "age": 21,
+      "law": "licensed",
+      "street": "no",
+      "shop": "Hotels, tourist bars, a few shops",
+      "ram": 1
+    },
+    "Estonia": {
+      "age": 18,
+      "law": "open",
+      "street": "no",
+      "shop": "Shops sell 10 am to 10 pm"
+    },
+    "Ethiopia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Faroe Islands": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "shop": "Only at Rúsdrekkasøla shops"
+    },
+    "Fiji": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Finland": {
+      "age": 18,
+      "ageNote": "20 for spirits in shops",
+      "law": "open",
+      "street": "ok",
+      "shop": "Over 8% only at Alko shops"
+    },
+    "France": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "French Polynesia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Georgia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Germany": {
+      "age": 16,
+      "ageNote": "18 for spirits",
+      "law": "open",
+      "street": "ok"
+    },
+    "Ghana": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Greece": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Guatemala": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Honduras": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Hong Kong SAR": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Hungary": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Iceland": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "India": {
+      "age": 21,
+      "ageNote": "18 to 25, by state",
+      "law": "open",
+      "street": "ok",
+      "shop": "Dry days on national holidays",
+      "note": "Gujarat, Bihar, Nagaland and Mizoram are dry states."
+    },
+    "Indonesia": {
+      "age": 21,
+      "law": "open",
+      "street": "ok",
+      "fake": 1,
+      "ram": 1
+    },
+    "Iran": {
+      "law": "none"
+    },
+    "Iraq": {
+      "law": "none",
+      "note": "Banned since 2023; only Kurdistan is different."
+    },
+    "Ireland": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Israel and Palestine": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Italy": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Jamaica": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Japan": {
+      "age": 20,
+      "law": "open",
+      "street": "ok"
+    },
+    "Jordan": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Kazakhstan": {
+      "age": 21,
+      "law": "open",
+      "street": "ok",
+      "shop": "No shop sales 11 pm to 8 am"
+    },
+    "Kenya": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Laos": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "fake": 1
+    },
+    "Latvia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Lithuania": {
+      "age": 20,
+      "law": "open",
+      "street": "no",
+      "shop": "Shops 10 am to 8 pm, 3 pm Sundays"
+    },
+    "Macau (China)": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Madagascar": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Malaysia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Maldives": {
+      "age": 18,
+      "law": "resort",
+      "street": "no",
+      "shop": "None for visitors",
+      "note": "Don’t bring any in: it is taken at the airport."
+    },
+    "Malta": {
+      "age": 17,
+      "law": "open",
+      "street": "ok"
+    },
+    "Mauritius": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Mexico": {
+      "age": 18,
+      "law": "open",
+      "street": "no",
+      "fake": 1
+    },
+    "Montenegro": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Morocco": {
+      "age": 18,
+      "law": "licensed",
+      "street": "no",
+      "shop": "Some supermarkets in big cities",
+      "ram": 1
+    },
+    "Namibia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Nepal": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Netherlands": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "New Zealand": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Nicaragua": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "North Macedonia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Norway": {
+      "age": 18,
+      "ageNote": "20 for spirits",
+      "law": "open",
+      "street": "no",
+      "shop": "Over 4.7% only at Vinmonopolet"
+    },
+    "Oman": {
+      "age": 21,
+      "law": "licensed",
+      "street": "no",
+      "shop": "None for visitors",
+      "ram": 1
+    },
+    "Panama": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Paraguay": {
+      "age": 20,
+      "law": "open",
+      "street": "ok"
+    },
+    "Peru": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Philippines": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Poland": {
+      "age": 18,
+      "law": "open",
+      "street": "no",
+      "shop": "Some cities stop night sales"
+    },
+    "Portugal": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Puerto Rico": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Qatar": {
+      "age": 21,
+      "law": "licensed",
+      "street": "no",
+      "shop": "None for visitors",
+      "note": "Being drunk in public is a crime.",
+      "ram": 1
+    },
+    "Romania": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Rwanda": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Samoa": {
+      "age": 21,
+      "law": "open",
+      "street": "ok",
+      "shop": "No sales on Sundays"
+    },
+    "Saudi Arabia": {
+      "law": "none"
+    },
+    "Senegal": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Serbia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Seychelles": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Singapore": {
+      "age": 18,
+      "law": "open",
+      "street": "some",
+      "shop": "No shop sales 10:30 pm to 7 am",
+      "note": "No drinking in public from 10:30 pm to 7 am."
+    },
+    "Slovakia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Slovenia": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "South Africa": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "South Korea": {
+      "age": 19,
+      "law": "open",
+      "street": "ok"
+    },
+    "Spain": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "Sri Lanka": {
+      "age": 21,
+      "law": "open",
+      "street": "ok",
+      "shop": "No sales on Poya full moon days"
+    },
+    "Sweden": {
+      "age": 18,
+      "ageNote": "20 to buy in shops",
+      "law": "open",
+      "street": "some",
+      "shop": "Over 3.5% only at Systembolaget"
+    },
+    "Switzerland": {
+      "age": 16,
+      "ageNote": "18 for spirits",
+      "law": "open",
+      "street": "ok"
+    },
+    "Taiwan": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Tanzania": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Thailand": {
+      "age": 20,
+      "law": "open",
+      "street": "ok",
+      "shop": "Set hours only",
+      "fake": 1,
+      "note": "No alcohol sold on Buddhist holy days."
+    },
+    "Tunisia": {
+      "age": 18,
+      "law": "licensed",
+      "street": "no",
+      "shop": "Shops don’t sell on Fridays",
+      "ram": 1
+    },
+    "Türkiye": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "shop": "Shops stop selling at 10 pm",
+      "fake": 1
+    },
+    "Uganda": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "United Arab Emirates": {
+      "age": 21,
+      "law": "licensed",
+      "street": "no",
+      "shop": "Licensed shops",
+      "ram": 1
+    },
+    "United Kingdom": {
+      "age": 18,
+      "law": "open",
+      "street": "some"
+    },
+    "United States": {
+      "age": 21,
+      "law": "open",
+      "street": "no",
+      "shop": "Rules vary by state"
+    },
+    "Uruguay": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Uzbekistan": {
+      "age": 20,
+      "law": "open",
+      "street": "ok"
+    },
+    "Vanuatu": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    },
+    "Vietnam": {
+      "age": 18,
+      "law": "open",
+      "street": "ok",
+      "fake": 1
+    },
+    "Zimbabwe": {
+      "age": 18,
+      "law": "open",
+      "street": "ok"
+    }
+  },
+  "cities": {
+    "rishikesh": "A holy town: no alcohol or meat sold here.",
+    "bodh-gaya": "Bihar is a dry state: alcohol is banned.",
+    "amritsar": "No alcohol or smoking near the Golden Temple.",
+    "varanasi": "Don’t drink by the ghats or near temples.",
+    "new-orleans": "Drinks in plastic cups are fine on the street.",
+    "savannah": "To-go cups are fine in the old town.",
+    "las-vegas": "Drinks are fine on the Strip in plastic cups.",
+    "barcelona": "Fines for drinking in the street.",
+    "prague": "Drinking outside is banned in much of the centre.",
+    "budapest": "Drinking in the street is banned in most of the city.",
+    "amsterdam": "No drinking in the street in the old centre.",
+    "krakow": "Shops stop selling alcohol at 10 pm."
+  },
+  "ramSkip": ["bali", "ubud", "labuan-bajo"]
+}

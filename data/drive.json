@@ -124,7 +124,8 @@
       "p": 3,
       "hire": true,
       "note": "Hire a driver or a tuk-tuk",
-      "bac": 1
+      "bac": 1,
+      "cross": "Scooters flow around you: walk slowly and steadily, never stop or run."
     },
     "Canada": {
       "side": "R",
@@ -146,7 +147,8 @@
       "p": 3,
       "hire": true,
       "note": "Needs a Chinese licence",
-      "bac": 0
+      "bac": 0,
+      "cross": "Silent e-scooters ride pavements and turn on red: look both ways."
     },
     "Colombia": {
       "side": "R",
@@ -229,7 +231,8 @@
       "hire": true,
       "note": "Most visitors hire a driver",
       "bac": 0,
-      "toll": 1
+      "toll": 1,
+      "cross": "Cars rarely stop at crossings: cross with locals, at a steady pace."
     },
     "Estonia": {
       "side": "R",
@@ -368,7 +371,8 @@
       "hire": true,
       "note": "Hire a car with a driver",
       "bac": 0,
-      "toll": 1
+      "toll": 1,
+      "cross": "Traffic rarely stops at crossings: cross with locals, at a steady pace."
     },
     "Indonesia": {
       "side": "L",
@@ -376,7 +380,8 @@
       "hire": true,
       "note": "Hire a driver for the day",
       "bac": 0,
-      "toll": 1
+      "toll": 1,
+      "cross": "Scooters flow around you: walk at a steady pace and raise a hand."
     },
     "Iran": {
       "side": "R",
@@ -547,7 +552,8 @@
       "sp": [60, 120],
       "bac": 0,
       "toll": 1,
-      "rules": ["Police speed checks are common; fines on the spot"]
+      "rules": ["Police speed checks are common; fines on the spot"],
+      "cross": "Scooters and carts share the medina lanes: step aside at “Balak!”"
     },
     "Namibia": {
       "side": "L",
@@ -562,7 +568,8 @@
       "p": 2,
       "hire": true,
       "note": "Hire a car with a driver",
-      "bac": 0
+      "bac": 0,
+      "cross": "Traffic rarely stops: cross with locals, at a steady pace."
     },
     "Netherlands": {
       "side": "R",
@@ -833,7 +840,8 @@
       "sp": [80, 120],
       "bac": 1,
       "toll": 1,
-      "rules": ["Scooters need a motorbike licence, or insurance won’t pay"]
+      "rules": ["Scooters need a motorbike licence, or insurance won’t pay"],
+      "cross": "Cars don’t stop at zebra crossings: wait for a real gap."
     },
     "Tunisia": {
       "side": "R",
@@ -916,7 +924,8 @@
       "p": 3,
       "hire": true,
       "note": "Canadian licences and IDPs aren’t valid",
-      "bac": 0
+      "bac": 0,
+      "cross": "Scooters flow around you: walk slowly and steadily, never stop or run."
     },
     "Zimbabwe": {
       "side": "L",

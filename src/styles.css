@@ -129,6 +129,18 @@ h4,
 p {
   margin-top: 0;
 }
+/* Headings and card names share their words out across lines, so none ends on one lone word
+   ("Japan, the three of / us", "Where a trip ends / up"). */
+h1,
+h2,
+h3,
+h4,
+.cardlink,
+.tp-example strong,
+.acct-steps strong,
+.soc-next strong {
+  text-wrap: balance;
+}
 h1,
 h2,
 .serif {
@@ -163,8 +175,8 @@ small {
   letter-spacing: 0.01em;
 }
 .wrap {
-  max-width: 1360px;
-  padding: 0 42px;
+  max-width: var(--wrap-max, 1360px);
+  padding: 0 var(--wrap-pad, 42px);
   margin: auto;
 }
 .topbar {

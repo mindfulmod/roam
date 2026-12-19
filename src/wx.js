@@ -546,7 +546,7 @@ async function wxFcFetch(c, today) {
     const q = new URLSearchParams({
         latitude: c.lat.toFixed(2),
         longitude: c.lon.toFixed(2),
-        daily: 'temperature_2m_max,temperature_2m_min',
+        daily: 'temperature_2m_max,temperature_2m_min,uv_index_max',
         timezone: 'auto',
         forecast_days: '4',
       }),
@@ -555,7 +555,13 @@ async function wxFcFetch(c, today) {
     const j = await r.json(),
       t = j.daily?.time || [],
       d = t
-        .map((day, i) => [day, j.daily.temperature_2m_max[i], j.daily.temperature_2m_min[i]])
+        .map((day, i) => [
+          day,
+          j.daily.temperature_2m_max[i],
+          j.daily.temperature_2m_min[i],
+          // The day's strongest sun (src/sun.js); null where the forecast has none.
+          j.daily.uv_index_max?.[i] ?? null,
+        ])
         .filter(([, hi, lo]) => Number.isFinite(hi) && Number.isFinite(lo));
     if (!d.length) return;
     const all = wxFcAll();
@@ -566,6 +572,7 @@ async function wxFcFetch(c, today) {
     document.querySelectorAll(`.wx-fc[data-city="${c.id}"]`).forEach((el) => {
       el.outerHTML = wxFcChip(c, el.dataset.date);
     });
+    if (typeof uvSwap === 'function') uvSwap(c);
   } catch {
     // Offline or blocked: the usual-season chip still stands.
   }

@@ -79,16 +79,18 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   // A day runs morning to night: getting around first, after dark last.
   assert.deepEqual(
     await page.$$eval('#pr-h-days + .pr-grid > .pr-tile', (t) => t.map((x) => x.dataset.key)),
-    ['around', 'drive', 'loo', 'wash', 'bugs', 'legs', 'safe'],
+    ['around', 'drive', 'loo', 'wash', 'bugs', 'legs', 'smoke', 'safe'],
   );
   // Two tiles a row on a phone; the whole board is far shorter than the cards were.
   const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
   // (1,800: Sleeping well added a row under Arriving, #374; 1,950: Driving here a row under Out
   // and about; 2,100: Clean clothes and Bites and bugs a row there too; 2,250: If the ground
-  // shakes, a row under Help and going home in quake countries.)
+  // shakes, a row under Help and going home in quake countries; 2,400: LGBTQ+ travellers, a row
+  // under Food and people; 2,550: A drink here and Smoking and vapes, a row under Out and
+  // about; 2,700: Food in your bag, a row under Arriving.)
   const tall = (await (await page.$('.pr-board')).boundingBox()).height;
-  assert.ok(tall < 2250, String(tall));
+  assert.ok(tall < 2700, String(tall));
   // A tap opens the card across the row with its own subtitle on the bar.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });

@@ -438,3 +438,18 @@ test('before the trip: Saved offers the trip’s own places, the trip bar says i
   assert.match(await page.textContent('#minicart small'), new RegExp(`^${days} days · about`));
   assert.deepEqual(page.errors, []);
 });
+
+test('trip cost says when flights are not in the total yet', async () => {
+  const page = await at('2027-03-01T10:00:00');
+  await page.click('.triptabs [data-id="cost"]');
+  await page.waitForSelector('.tripcost');
+  assert.match(await page.textContent('.tripcost'), /Flights not in yet/);
+  assert.match(await page.textContent('.receipt .rc-note'), /Not included: flights there and back/);
+  assert.match(await page.textContent('.receipt'), /Add flights from your city/);
+  const home = await at('2027-03-01T10:00:00', { ...STATE, budget: { origin: 'toronto' } });
+  await home.click('.triptabs [data-id="cost"]');
+  await home.waitForSelector('.tripcost');
+  assert.doesNotMatch(await home.textContent('.tripcost'), /Flights not in yet/);
+  assert.doesNotMatch(await home.textContent('.receipt .rc-note'), /flights/);
+  assert.deepEqual(page.errors, []);
+});

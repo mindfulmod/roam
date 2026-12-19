@@ -400,7 +400,7 @@ function renderWelcome() {
       who = BK_UUID.test(friend.id || '') && acctPerson(friend.id);
     return (
       `<div class="wrap soc-page acct-page acct-welcome"><header class="soc-top"><div><h1>Welcome${first ? ', ' + first : ''}</h1><p class="muted">${who ? `You and <a href="#/people/${who.id}">${esc(who.name)}</a> are friends now.` : 'You’re in.'}</p></div></header>` +
-      `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
+      `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section></div>` +
       `<ol class="acct-steps" aria-label="How it works">` +
       [
         ['heart', 'Save places'],
@@ -427,7 +427,7 @@ function acctFeed() {
       `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div></header>` +
       acctLeavingNote(a) +
       // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
-      `<section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
+      `<div class="soc-rail"><section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
       `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div><div id="vw-feed">${vwFeedHtml()}</div>${
         friends.length
           ? `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`

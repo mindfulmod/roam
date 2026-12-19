@@ -25,6 +25,8 @@ const SIZES = {
   s: { width: 360, height: 740 },
   p: { width: 390, height: 844 },
   d: { width: 1280, height: 860 },
+  l: { width: 1440, height: 900 },
+  w: { width: 1920, height: 1080 },
 };
 const LATER = Math.floor(Date.parse('2031-01-01') / 1000);
 function group() {
@@ -379,6 +381,7 @@ const scenes = {
   trip: plain('#/trip'),
   story: plain('#/story/japan-sample'),
   storylog: plain('#/story/japan-sample/log'),
+  storyedit: plain('#/story/japan-sample/edit'),
   // A friend's story as a viewer sees it (#296): full-width photos, the tap-through, the end picks.
   friendstory: plain('#/story/istanbul-sample'),
   friendtap: plain('#/story/istanbul-sample/tap', { js: "''" }),

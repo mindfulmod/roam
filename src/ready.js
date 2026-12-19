@@ -29,6 +29,13 @@ const RD_DUE = {
   room: 5,
   wash: 3,
   bugs: 7,
+  air: 7,
+  lgbtq: 14,
+  drink: 3,
+  smoke: 7,
+  bag: 2,
+  pollen: 7,
+  away: 14,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -166,6 +173,26 @@ function rdItems() {
   // Dengue, malaria, ticks or rabies on the trip: repellent, the clinic, hands off (src/bugs.js).
   const bugs = typeof bbReadyRow === 'function' ? bbReadyRow() : null;
   if (bugs) rows.push(bugs);
+  // Smoke, smog or dust seasons on the trip's dates: masks, the morning check (src/air.js).
+  const air = typeof aqReadyRow === 'function' ? aqReadyRow() : null;
+  if (air) rows.push(air);
+  // A trip country where same-sex relations are illegal (src/lgbtq.js).
+  const lgbtq = typeof lqReadyRow === 'function' ? lqReadyRow() : null;
+  if (lgbtq) rows.push(lgbtq);
+  // A trip country that bans alcohol or takes it at the airport (src/drink.js).
+  const drink = typeof dkReadyRow === 'function' ? dkReadyRow() : null;
+  if (drink) rows.push(drink);
+  // A trip country that bans vapes (src/smoke.js).
+  const smoke = typeof smReadyRow === 'function' ? smReadyRow() : null;
+  if (smoke) rows.push(smoke);
+  // A trip country that wants all food declared at the border (src/bag.js).
+  const bag = typeof bgReadyRow === 'function' ? bgReadyRow() : null;
+  if (bag) rows.push(bag);
+  // Pollen seasons on the trip's dates: hay fever tablets (src/pollen.js).
+  const pollen = typeof poReadyRow === 'function' ? poReadyRow() : null;
+  if (pollen) rows.push(pollen);
+  // Mail, a key, plants, the heating: home while you're away (src/away.js).
+  if (typeof awReadyRow === 'function') rows.push(awReadyRow());
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -434,12 +461,30 @@ function rdMoment(here, d, i, date, arriving) {
   put(bbTodayNow(here), 'drop', 'Mosquitoes', bbTodayHtml(here, date));
   // A beach among today's stops: the flag to read, the lifeguards (src/beach.js).
   put(h < 15, 'wave', 'Beach', bcTodayHtml(here, d));
+  // The air forecast: a chip when it passes AQI 100, filled in when it comes; else a hazy season
+  // line in More (src/air.js).
+  put(true, 'cloud', 'Air', aqTodayHtml(here, date));
+  put(false, 'cloud', 'Air', aqSeasonToday(here, date));
+  // High pollen in the live forecast (Europe), else a season line in More (src/pollen.js).
+  put(h < 13, 'leaf', 'Pollen', poTodayHtml(here, date));
+  put(false, 'leaf', 'Pollen', poSeasonToday(here, date));
+  // UV 6+ in the day's forecast: shade, hat, sunscreen, leading until 3 pm (src/sun.js).
+  put(
+    !travel && (uvTodayNow(here, date) || !uvFor(here, date)),
+    'sun',
+    'Sun',
+    travel ? '' : uvTodayHtml(here, date),
+  );
+  // Passport on you where the law wants the real one or ID (src/entry.js); up front on arrival.
+  put(arriving && i === 0, 'passport', 'ID', enTodayHtml(here));
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
   put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
+  if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
   put(h >= 19, 'moon', 'Tonight', slTodayHtml(here, d, i, date));
   return { now: now.join(''), more };
@@ -481,6 +526,8 @@ function rdCardHtml() {
 
 // A tick changes the ring and the row in place, without drawing the page again.
 function rdTicked(input) {
+  // A small tick inside a row (Home while you're away) counts itself first.
+  if (input.dataset.checklist?.startsWith('aw-')) return awTicked(input);
   const row = input.closest('.rd-row');
   if (!row) return;
   row.classList.toggle('done', input.checked);

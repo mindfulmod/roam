@@ -1,6 +1,7 @@
 // Motion that belongs to Tandem Roads: moments that grow with how rare they are.
 //   - Stamps land: each stamp on a profile or story is pressed onto the page as it scrolls in.
 //   - The stamp lands big: the first place you log in a new country on a trip stamps the screen.
+//   - Time bars grow: a story's longest stops and city times grow in as they scroll in.
 //   - Numbers roll up: a story's or profile's totals count up from zero the first time you see them.
 // Everything here is skipped when the device asks for less motion, and nothing runs off screen.
 // One watcher looks at the page after each redraw, so pages need no hooks of their own.
@@ -19,6 +20,7 @@ function motionStart() {
         if (!e.isIntersecting) continue;
         mvIO.unobserve(e.target);
         if (e.target.classList.contains('mv-wait')) mvLand(e.target);
+        else if (e.target.classList.contains('mv-bars')) e.target.classList.add('mv-grow');
         else mvRoll(e.target);
       }
     },
@@ -43,6 +45,11 @@ function mvScan(app) {
     const row = [...s.parentNode.children].filter((x) => x.classList.contains('st-stamp'));
     s.style.setProperty('--mv-i', String(row.indexOf(s) % 4));
     mvIO.observe(s);
+  });
+  // Time bars on a story grow from nothing when they scroll in, one after another.
+  app.querySelectorAll('.st-longest:not(.mv-bars), .st-citybars:not(.mv-bars)').forEach((b) => {
+    b.classList.add('mv-bars');
+    mvIO.observe(b);
   });
   const page = location.hash.split('?')[0];
   app.querySelectorAll('.st-facts strong, .soc-counts strong').forEach((n) => {

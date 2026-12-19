@@ -15,6 +15,7 @@ function isDark() {
   return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 }
 function applyTheme(t = savedTheme()) {
+  themeInk.clear();
   const root = document.documentElement;
   if (t) root.dataset.theme = t;
   else delete root.dataset.theme;
@@ -44,8 +45,16 @@ function cycleTheme() {
       next ? `${next === 'dark' ? 'Dark' : 'Light'} theme on.` : 'Theme now matches your device.',
     );
 }
-// Colours read from CSS so map layers follow the theme.
+// Colours read from CSS so map layers follow the theme. Kept until the theme changes
+// (applyTheme), as each fresh read makes the browser work out the page's styles again: twice
+// while the map opens, ~25 ms each on a mid-range phone.
+const themeInk = new Map();
 function themeColor(name, fallback) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  if (!themeInk.has(name))
+    themeInk.set(
+      name,
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
+    );
+  return themeInk.get(name) || fallback;
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());

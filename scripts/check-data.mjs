@@ -655,17 +655,238 @@ for (const id of meta.cityOrder) {
       err(`bugs ${k}: malaria here and in the guide's health line disagree`);
   }
 }
+// Hazy air (data/air.json, src/air.js): areas name real cities, a kind with a drawing, months
+// 1-12 with the peak among them, a level, and short words that fit a tile.
+{
+  const aq = await readJson('data/air.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!aq.checked) err('air: no checked date');
+  const seen = new Set();
+  for (const a of aq.areas || []) {
+    const k = a.id || '?';
+    if (seen.has(k)) err(`air ${k}: id used twice`);
+    seen.add(k);
+    for (const x of Object.keys(a))
+      if (!['id', 'kind', 'title', 'note', 'm', 'peak', 'lvl', 'some', 'cities', 'src'].includes(x))
+        err(`air ${k}: unknown key ${x}`);
+    if (!['smoke', 'smog', 'dust'].includes(a.kind)) err(`air ${k}: kind smoke, smog or dust`);
+    if (![1, 2].includes(a.lvl)) err(`air ${k}: lvl 1 or 2`);
+    if (
+      !Array.isArray(a.m) ||
+      !a.m.length ||
+      a.m.some((m) => !Number.isInteger(m) || m < 1 || m > 12)
+    )
+      err(`air ${k}: months 1-12`);
+    if (a.peak !== undefined && !a.m?.includes(a.peak)) err(`air ${k}: peak is one of its months`);
+    if (a.some !== undefined && a.some !== true) err(`air ${k}: some true or left out`);
+    for (const t of ['title', 'note'])
+      if (typeof a[t] !== 'string' || !a[t] || a[t].length > 48)
+        err(`air ${k}: ${t}, one short line`);
+    if (!a.cities?.length) err(`air ${k}: no cities`);
+    for (const c of a.cities || []) if (!ids.has(c)) err(`air ${k}: no city ${c}`);
+    if (a.src && !(a.src.length === 2 && /^https:\/\//.test(a.src[1])))
+      err(`air ${k}: src [title, https url]`);
+  }
+}
+// LGBTQ+ travellers (data/lgbtq.json, src/lgbtq.js): every guide country has a level 0-3, a
+// short note at most; city lines name real cities.
+{
+  const lq = await readJson('data/lgbtq.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!lq.checked) err('lgbtq: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!lq.countries[k]) err(`lgbtq: no entry for ${k}`);
+  for (const [k, v] of Object.entries(lq.countries)) {
+    if (!gc.countries[k]) err(`lgbtq: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['lvl', 'note'].includes(x)) err(`lgbtq ${k}: unknown key ${x}`);
+    if (![0, 1, 2, 3].includes(v.lvl)) err(`lgbtq ${k}: lvl 0-3`);
+    if (v.note !== undefined && (typeof v.note !== 'string' || !v.note || v.note.length > 64))
+      err(`lgbtq ${k}: note, one short line`);
+  }
+  for (const [id, t] of Object.entries(lq.cities || {})) {
+    if (!ids.has(id)) err(`lgbtq: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`lgbtq ${id}: one short line`);
+  }
+}
+// A drink here (data/drink.json, src/drink.js): every guide country, known laws and street
+// words, ages 16-21, short lines; city lines name real cities.
+{
+  const dk = await readJson('data/drink.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  const short = (k, x, t, n) =>
+    t !== undefined &&
+    (typeof t !== 'string' || !t || t.length > n) &&
+    err(`drink ${k}: ${x} too long`);
+  if (!dk.checked) err('drink: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!dk.countries[k]) err(`drink: no entry for ${k}`);
+  for (const [k, v] of Object.entries(dk.countries)) {
+    if (!gc.countries[k]) err(`drink: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['age', 'ageNote', 'law', 'street', 'shop', 'note', 'fake', 'ram'].includes(x))
+        err(`drink ${k}: unknown key ${x}`);
+    if (!['open', 'licensed', 'resort', 'none'].includes(v.law)) err(`drink ${k}: law`);
+    if (v.law !== 'none') {
+      if (!Number.isInteger(v.age) || v.age < 16 || v.age > 21) err(`drink ${k}: age 16-21`);
+      if (!['ok', 'some', 'no'].includes(v.street)) err(`drink ${k}: street ok|some|no`);
+    }
+    short(k, 'ageNote', v.ageNote, 32);
+    short(k, 'shop', v.shop, 48);
+    short(k, 'note', v.note, 64);
+  }
+  for (const [id, t] of Object.entries(dk.cities || {})) {
+    if (!ids.has(id)) err(`drink: no city ${id}`);
+    short(id, 'line', t, 64);
+  }
+  for (const id of dk.ramSkip || []) if (!ids.has(id)) err(`drink: no city ${id}`);
+}
+// Smoking and vapes (data/smoke.json, src/smoke.js): guide countries, known vape words, short
+// lines; city lines name real cities.
+{
+  const sm = await readJson('data/smoke.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!sm.checked) err('smoke: no checked date');
+  for (const [k, v] of Object.entries(sm.countries)) {
+    if (!gc.countries[k]) err(`smoke: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['vape', 'smoke'].includes(x)) err(`smoke ${k}: unknown key ${x}`);
+    if (v.vape !== undefined && !['no', 'sale', 'rx'].includes(v.vape))
+      err(`smoke ${k}: vape no|sale|rx`);
+    if (v.smoke !== undefined && (typeof v.smoke !== 'string' || !v.smoke || v.smoke.length > 64))
+      err(`smoke ${k}: smoke, one short line`);
+    if (!v.vape && !v.smoke) err(`smoke ${k}: nothing to say`);
+  }
+  for (const [id, t] of Object.entries(sm.cities || {})) {
+    if (!ids.has(id)) err(`smoke: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`smoke ${id}: one short line`);
+  }
+}
+// Food in your bag (data/bag.json, src/bag.js): guide countries, lvl 1|2, known words, short
+// lines; city lines name real cities.
+{
+  const bg = await readJson('data/bag.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    words = ['no', 'declare', 'ok'];
+  if (!bg.checked) err('bag: no checked date');
+  for (const [k, v] of Object.entries(bg.countries)) {
+    if (!gc.countries[k]) err(`bag: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['lvl', 'meat', 'dairy', 'fruit', 'fine', 'note'].includes(x))
+        err(`bag ${k}: unknown key ${x}`);
+    if (![1, 2].includes(v.lvl)) err(`bag ${k}: lvl 1|2`);
+    for (const x of ['meat', 'dairy', 'fruit'])
+      if (!words.includes(v[x])) err(`bag ${k}: ${x} no|declare|ok`);
+    for (const [x, n] of [
+      ['fine', 48],
+      ['note', 72],
+    ])
+      if (v[x] !== undefined && (typeof v[x] !== 'string' || !v[x] || v[x].length > n))
+        err(`bag ${k}: ${x} too long`);
+  }
+  for (const [id, t] of Object.entries(bg.cities || {})) {
+    if (!ids.has(id)) err(`bag: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`bag ${id}: one short line`);
+  }
+}
+// Animals around (data/wild.json, src/wild.js): real cities, kinds src/wild.js draws, gaps in
+// metres, short lines.
+{
+  const wd = await readJson('data/wild.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    js = await readFile(path.join(root, 'src/wild.js'), 'utf8'),
+    kinds = new Set(
+      [...js.slice(js.indexOf('const WD_KIND')).matchAll(/^  (\w+): \[$/gm)].map((m) => m[1]),
+    );
+  if (!wd.checked) err('wild: no checked date');
+  for (const [id, list] of Object.entries(wd.cities)) {
+    if (!ids.has(id)) err(`wild: no city ${id}`);
+    if (!Array.isArray(list) || !list.length) err(`wild ${id}: a list`);
+    for (const [kind, gap, line] of list || []) {
+      if (!kinds.has(kind)) err(`wild ${id}: unknown kind ${kind}`);
+      if (gap !== '' && !/^\d+ m$/.test(gap)) err(`wild ${id}: gap like '91 m' or ''`);
+      if (typeof line !== 'string' || !line || line.length > 56)
+        err(`wild ${id}: line, one short do`);
+    }
+  }
+  for (const id of wd.spray || []) if (!wd.cities[id]) err(`wild: spray city ${id} has no animals`);
+}
+// If there's a strike (data/strike.json, src/strike.js): guide countries, often 1|2, short
+// lines, https links.
+{
+  const st = await readJson('data/strike.json'),
+    gc = await readJson('data/guide.json');
+  if (!st.checked) err('strike: no checked date');
+  for (const [k, v] of Object.entries(st.countries)) {
+    if (!gc.countries[k]) err(`strike: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['often', 'min', 'look', 'note'].includes(x)) err(`strike ${k}: unknown key ${x}`);
+    if (![1, 2].includes(v.often)) err(`strike ${k}: often 1|2`);
+    if (typeof v.min !== 'string' || !v.min || v.min.length > 56) err(`strike ${k}: min, short`);
+    if (v.note !== undefined && (typeof v.note !== 'string' || !v.note || v.note.length > 72))
+      err(`strike ${k}: note, one short line`);
+    if (!Array.isArray(v.look) || !v.look[0] || !/^https:\/\//.test(v.look[1] || ''))
+      err(`strike ${k}: look [title, https url]`);
+  }
+}
+// Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
+// months 1-12.
+{
+  const po = await readJson('data/pollen.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    kinds = ['cedar', 'tree', 'birch', 'grass', 'olive', 'ragweed'];
+  const list = (k, l) => {
+    if (!Array.isArray(l)) return err(`pollen ${k}: a list`);
+    for (const [kind, m] of l) {
+      if (!kinds.includes(kind)) err(`pollen ${k}: unknown kind ${kind}`);
+      if (!Array.isArray(m) || !m.length || m.some((x) => !Number.isInteger(x) || x < 1 || x > 12))
+        err(`pollen ${k}: months 1-12`);
+    }
+  };
+  for (const [k, l] of Object.entries(po.countries)) {
+    if (!gc.countries[k]) err(`pollen: ${k} is no guide country`);
+    list(k, l);
+  }
+  for (const [k, l] of Object.entries(po.cities || {})) {
+    if (!ids.has(k)) err(`pollen: no city ${k}`);
+    list(k, l);
+  }
+  for (const [k, t] of Object.entries(po.notes || {}))
+    if ((!gc.countries[k] && !ids.has(k)) || typeof t !== 'string' || t.length > 80)
+      err(`pollen note ${k}: a country or city, one short line`);
+}
 // If the ground shakes (data/quake.json, src/quake.js): only guide countries, each with how often
 // it shakes; an app comes with its name and an https address.
 {
   const qk = await readJson('data/quake.json'),
     gc = await readJson('data/guide.json');
   if (!qk.checked) err('quake: no checked date');
+  const inCountry = {};
+  for (const f of await readdir(path.join(root, 'data/cities'))) {
+    const c = await readJson(`data/cities/${f}`);
+    (inCountry[c.country] ||= new Set()).add(c.id);
+  }
+  // Each city's own changes are checked like a country, after merging (null removes a key).
+  const each = [];
   for (const [k, v] of Object.entries(qk.countries)) {
     if (!gc.countries[k]) err(`quake: ${k} is no guide country`);
     for (const x of Object.keys(v))
-      if (!['q', 'coast', 'fire', 'alert', 'app', 'note'].includes(x))
+      if (!['q', 'coast', 'fire', 'alert', 'app', 'note', 'only', 'skip', 'cities'].includes(x))
         err(`quake ${k}: unknown key ${x}`);
+    for (const id of [...(v.only || []), ...(v.skip || []), ...Object.keys(v.cities || {})])
+      if (!inCountry[k]?.has(id)) err(`quake ${k}: ${id} is no city in ${k}`);
+    for (const [id, o] of Object.entries(v.cities || {})) {
+      if (v.only && !v.only.includes(id)) err(`quake ${k}: ${id} changed but not in only`);
+      const m = { ...v, ...o };
+      for (const x of Object.keys(m)) if (m[x] === null) delete m[x];
+      each.push([`${k} ${id}`, m]);
+    }
+    each.push([k, v]);
+  }
+  for (const [k, v] of each) {
     if (![1, 2, 3].includes(v.q)) err(`quake ${k}: q 1-3`);
     for (const b of ['coast', 'fire'])
       if (v[b] !== undefined && v[b] !== true) err(`quake ${k}: ${b} true or left out`);
@@ -721,7 +942,7 @@ for (const id of meta.cityOrder) {
   for (const [k, v] of Object.entries(dv.countries)) {
     if (!gc.countries[k]) err(`drive: ${k} is no guide country`);
     for (const x of Object.keys(v))
-      if (!['side', 'p', 'hire', 'note', 'u', 'sp', 'bac', 'toll', 'rules'].includes(x))
+      if (!['side', 'p', 'hire', 'note', 'u', 'sp', 'bac', 'toll', 'rules', 'cross'].includes(x))
         err(`drive ${k}: unknown key ${x}`);
     if (v.side !== gc.countries[k].drive) err(`drive ${k}: side differs from the quick guide`);
     if (![0, 1, 2, 3].includes(v.p)) err(`drive ${k}: p 0-3`);
@@ -732,6 +953,7 @@ for (const id of meta.cityOrder) {
     if (v.bac !== undefined && ![0, 1, 2].includes(v.bac)) err(`drive ${k}: bac 0-2`);
     if (v.toll !== undefined && ![0, 1, 2, 3].includes(v.toll)) err(`drive ${k}: toll 0-3`);
     line(`drive ${k}`, 'note', v.note, 56);
+    line(`drive ${k}`, 'cross', v.cross, 72);
     if (v.rules && (!Array.isArray(v.rules) || v.rules.length > 2))
       err(`drive ${k}: up to 2 rules`);
     for (const r of v.rules || []) line(`drive ${k}`, 'rule', r, 72);
@@ -1276,8 +1498,15 @@ for (const id of meta.cityOrder) {
   }
   for (const [id, d] of Object.entries(mv.cities)) {
     if (!meta.cityOrder.includes(id)) err(`moves: "${id}" is no city of ours`);
-    if (!d.drop || d.drop.length > 120 || !/^https:/.test(d.url || ''))
+    if (d.drop !== undefined && (!d.drop || d.drop.length > 120 || !/^https:/.test(d.url || '')))
       err(`moves ${id}: drop words + url`);
+    for (const x of Object.keys(d))
+      if (!['drop', 'url', 'big'].includes(x)) err(`moves ${id}: unknown key ${x}`);
+    // Big stations: [[station, one tip]], shown on Getting around and travel days.
+    for (const b of d.big || [])
+      if (!Array.isArray(b) || !b[0] || !b[1] || b[0].length > 32 || b[1].length > 96)
+        err(`moves ${id}: big [[station, short tip]]`);
+    if (!d.drop && !d.big?.length) err(`moves ${id}: nothing to say`);
   }
 }
 // Getting around (data/around.json, src/around.js): ways to pay, apps, rough fares, last ride.
@@ -1464,6 +1693,7 @@ for (const id of meta.cityOrder) {
     'note',
     'form',
     'bring',
+    'carry',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -1491,6 +1721,8 @@ for (const id of meta.cityOrder) {
     for (const b of v.bring || [])
       if (!Array.isArray(b) || !icons.has(b[0]) || !b[1] || b[1].length > 22)
         err(`${w}: bring chips are [icon, ≤22 chars]`);
+    if (v.carry !== undefined && !['orig', 'id', 'copy'].includes(v.carry))
+      err(`${w}: carry orig|id|copy`);
     const extra = Object.keys(v).filter((x) => !KEYS.includes(x));
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }

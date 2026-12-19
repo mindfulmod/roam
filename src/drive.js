@@ -143,7 +143,7 @@ function driveHtml(c) {
       ? `<p class="dv-idp">${icon('passport')}<span>IDP: CAA, about $32, under an hour in store</span>${external(DV_IDP, 'CAA ↗')}</p>`
       : '';
   const src = (c.countryGuide?.sources || []).find((s) => s.url.includes('travel.gc.ca'));
-  return `<section class="drivecard" id="qg-drive" aria-labelledby="dv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('car')}</span><div><h3 id="dv-h-${c.id}">Driving here</h3><p>If you take the wheel</p></div></header>${carLine}<div class="dv-side">${dvRoad(d.side)}<p><b>Keep ${d.side === 'L' ? 'left' : 'right'}</b>${swap ? '<small class="dv-flip">Opposite to home</small>' : '<small>Same as home</small>'}</p></div><ul class="dv-tiles">${tiles}</ul>${idp}${lines ? `<ul class="dv-rules">${lines}</ul>` : ''}${habits}<p class="mv-fine">${[`Checked ${esc(DV_CHECKED)}`, src ? external(src.url + '#transport', 'Canada travel advice ↗') : '', external(DV_IDP, 'CAA ↗')].filter(Boolean).join(' · ')}</p></section>`;
+  return `<section class="drivecard" id="qg-drive" aria-labelledby="dv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('car')}</span><div><h3 id="dv-h-${c.id}">Driving here</h3><p>If you take the wheel</p></div></header>${carLine}<div class="dv-side">${dvRoad(d.side)}<p><b>Keep ${d.side === 'L' ? 'left' : 'right'}</b>${swap ? '<small class="dv-flip">Opposite to home</small>' : '<small>Same as home</small>'}</p></div>${d.cross ? `<p class="dv-need dv-cross">${icon('walk')}<span><b>Crossing the street</b><small>${esc(d.cross)}</small></span></p>` : ''}<ul class="dv-tiles">${tiles}</ul>${idp}${lines ? `<ul class="dv-rules">${lines}</ul>` : ''}${habits}<p class="mv-fine">${[`Checked ${esc(DV_CHECKED)}`, src ? external(src.url + '#transport', 'Canada travel advice ↗') : '', external(DV_IDP, 'CAA ↗')].filter(Boolean).join(' · ')}</p></section>`;
 }
 
 // The Practical board's one line: the side, then the licence.
@@ -156,8 +156,12 @@ function dvFact(c) {
 // Today, where cars keep the other side from home: which way to look when crossing.
 function dvTodayHtml(c) {
   const d = c?.drive;
-  if (!d || c.country === dvHome() || d.side === dvHomeSide()) return '';
+  if (!d || c.country === dvHome()) return '';
   const way = d.side === 'L' ? 'right' : 'left';
+  // Where traffic doesn't stop (scooter cities), how to cross; on the other side, which way first.
+  if (d.cross)
+    return `<button type="button" class="dv-today" data-action="qg-jump" data-id="${c.id}" data-key="drive" aria-label="Crossing the street in ${esc(c.name)}: ${esc(d.cross)}">${icon('walk')}<span><b>${d.side === dvHomeSide() ? 'Crossing the street' : `Look ${way} first`}</b><small>${esc(d.cross)}</small></span>${icon('arrow')}</button>`;
+  if (d.side === dvHomeSide()) return '';
   return `<button type="button" class="dv-today" data-action="qg-jump" data-id="${c.id}" data-key="drive" aria-label="Crossing the street in ${esc(c.name)}: cars come from the ${way}, look ${way} first">${icon('walk')}<span><b>Look ${way} first</b><small>Cars keep ${d.side === 'L' ? 'left' : 'right'} here</small></span>${icon('arrow')}</button>`;
 }
 
