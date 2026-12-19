@@ -121,6 +121,7 @@ const PR_ORDER = [
   'air',
   'legs',
   'smoke',
+  'drone',
   'wild',
   'safe',
   'eat',
@@ -314,6 +315,8 @@ function prTiles(c) {
   add('wild', 'days', 'Animals around', wildHtml(c), wdFact(c), icon('paw'));
   // Smoking and vapes (src/smoke.js): vape bans, marked smoking spots, flying with a vape.
   add('smoke', 'days', 'Smoking and vapes', smokeHtml(c), smFact(c), icon('smoke'));
+  // Flying a drone (src/drone.js): customs, permits, sign-ups and parks, every country.
+  add('drone', 'days', 'Flying a drone', droneHtml(c), drFact(c), icon('drone'));
   // Up high (src/high.js): a city at 1,500 m or more, or one with sights high above it.
   add('high', 'arrive', 'Up high', highHtml(c), hiFact(c), icon('peak'));
   add(

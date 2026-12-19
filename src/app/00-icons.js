@@ -134,8 +134,16 @@ const ICONS = {
   },
   // A drink here (src/drink.js): a wine glass.
   glass: { d: 'M7 3.5h10l-.4 4.8a4.6 4.6 0 0 1-9.2 0ZM12 13v7.5M8.5 20.5h7', a: 'M7.4 7h9.2' },
+  // Flying a drone (src/drone.js): a body with four rotors.
+  drone: {
+    d: 'M9.5 9.5h5v5h-5ZM9.5 9.5 7.5 7.5M14.5 9.5l2-2M9.5 14.5l-2 2M14.5 14.5l2 2',
+    a: ring(6, 6, 2.8) + ring(18, 6, 2.8) + ring(6, 18, 2.8) + ring(18, 18, 2.8),
+  },
   // Smoking and vapes (src/smoke.js): a cigarette with a wisp.
-  smoke: { d: 'M3.5 15.5h14v3.5h-14Z', a: 'M17.5 15.5h3v3.5h-3M18 12.5c-1.6-1.4.8-2.8-.6-4.4M15 12.5c-1.2-1 .6-2-.4-3' },
+  smoke: {
+    d: 'M3.5 15.5h14v3.5h-14Z',
+    a: 'M17.5 15.5h3v3.5h-3M18 12.5c-1.6-1.4.8-2.8-.6-4.4M15 12.5c-1.2-1 .6-2-.4-3',
+  },
   // If there's a strike (src/strike.js): a megaphone.
   megaphone: { d: 'M4 10v4h3l9 5V5L7 10Z', a: 'M19 9a4 4 0 0 1 0 6M7 14l1.5 5H11l-1-4.4' },
   cloud: {

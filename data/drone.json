@@ -1,0 +1,455 @@
+{
+  "about": "Flying a drone (src/drone.js). Every guide country. d: no (visitors can't bring or fly one: taken at customs or not allowed), permit (a permit or registration before flying, often weeks; the safe default where rules for visitors are unclear), small (only under 250 g), rules (sign up online first: w 0 = any drone with a camera, w N = N grams and over; no w = no sign-up, fly by the common rules). eu: one EU operator sign-up works in every EU/EEA country and Switzerland. note: one short line. park: national parks line. src: official page. Sources: drone-traveller.com country pages (Oct 2026), canibringto.com (Dec 2026), EASA, UK CAA (camera drones need an Operator ID from 1 Jan 2026), FAA, Transport Canada, Japan MLIT (100 g), travel.gc.ca laws pages; checked Dec 2026.",
+  "checked": "Dec 2026",
+  "eu": "https://www.easa.europa.eu/en/domains/drones-air-mobility",
+  "countries": {
+    "Albania": {
+      "d": "permit"
+    },
+    "Argentina": {
+      "d": "permit"
+    },
+    "Armenia": {
+      "d": "permit"
+    },
+    "Australia": {
+      "d": "rules",
+      "park": "Many national parks ban drones."
+    },
+    "Austria": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Azerbaijan": {
+      "d": "permit"
+    },
+    "Bahamas": {
+      "d": "permit"
+    },
+    "Belgium": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Belize": {
+      "d": "permit"
+    },
+    "Bhutan": {
+      "d": "permit"
+    },
+    "Bolivia": {
+      "d": "permit"
+    },
+    "Bosnia and Herzegovina": {
+      "d": "permit"
+    },
+    "Botswana": {
+      "d": "permit"
+    },
+    "Brazil": {
+      "d": "rules",
+      "w": 250
+    },
+    "Bulgaria": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Cambodia": {
+      "d": "permit"
+    },
+    "Canada": {
+      "d": "rules",
+      "w": 250,
+      "park": "No drones in national parks.",
+      "src": "https://tc.canada.ca/en/aviation/drone-safety"
+    },
+    "Chile": {
+      "d": "permit"
+    },
+    "China": {
+      "d": "rules",
+      "w": 250,
+      "note": "City centres and borders are no-fly."
+    },
+    "Colombia": {
+      "d": "permit"
+    },
+    "Cook Islands": {
+      "d": "permit"
+    },
+    "Costa Rica": {
+      "d": "permit"
+    },
+    "Croatia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Cuba": {
+      "d": "no"
+    },
+    "Cyprus": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Czechia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Denmark": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Dominican Republic": {
+      "d": "permit"
+    },
+    "Ecuador": {
+      "d": "permit"
+    },
+    "Egypt": {
+      "d": "no"
+    },
+    "Estonia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Ethiopia": {
+      "d": "no",
+      "note": "Seized ones are often not given back."
+    },
+    "Faroe Islands": {
+      "d": "permit"
+    },
+    "Fiji": {
+      "d": "permit"
+    },
+    "Finland": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "France": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "French Polynesia": {
+      "d": "rules",
+      "w": 0
+    },
+    "Georgia": {
+      "d": "permit"
+    },
+    "Germany": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Ghana": {
+      "d": "permit"
+    },
+    "Greece": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Guatemala": {
+      "d": "permit"
+    },
+    "Honduras": {
+      "d": "permit"
+    },
+    "Hong Kong SAR": {
+      "d": "rules",
+      "w": 250,
+      "note": "Much of the city is near the airport: check the map."
+    },
+    "Hungary": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Iceland": {
+      "d": "rules",
+      "w": 0,
+      "eu": true,
+      "park": "Many nature areas ban drones."
+    },
+    "India": {
+      "d": "no",
+      "note": "Visitors can’t fly one; it may be held at customs."
+    },
+    "Indonesia": {
+      "d": "permit"
+    },
+    "Iran": {
+      "d": "no"
+    },
+    "Iraq": {
+      "d": "no"
+    },
+    "Ireland": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Israel and Palestine": {
+      "d": "permit"
+    },
+    "Italy": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Jamaica": {
+      "d": "permit"
+    },
+    "Japan": {
+      "d": "rules",
+      "w": 100,
+      "note": "Over towns and cities you need a permit too.",
+      "src": "https://www.mlit.go.jp/en/koku/uas.html"
+    },
+    "Jordan": {
+      "d": "no"
+    },
+    "Kazakhstan": {
+      "d": "rules",
+      "w": 250
+    },
+    "Kenya": {
+      "d": "permit",
+      "park": "No drones in national parks."
+    },
+    "Laos": {
+      "d": "permit"
+    },
+    "Latvia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Lithuania": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Macau (China)": {
+      "d": "permit"
+    },
+    "Madagascar": {
+      "d": "permit"
+    },
+    "Malaysia": {
+      "d": "permit"
+    },
+    "Maldives": {
+      "d": "permit"
+    },
+    "Malta": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Mauritius": {
+      "d": "permit"
+    },
+    "Mexico": {
+      "d": "small",
+      "note": "Visitors can’t register a bigger one."
+    },
+    "Montenegro": {
+      "d": "permit"
+    },
+    "Morocco": {
+      "d": "no",
+      "note": "Only with papers from the aviation office."
+    },
+    "Namibia": {
+      "d": "permit"
+    },
+    "Nepal": {
+      "d": "permit"
+    },
+    "Netherlands": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "New Zealand": {
+      "d": "rules",
+      "park": "Conservation land needs a permit."
+    },
+    "Nicaragua": {
+      "d": "no"
+    },
+    "North Macedonia": {
+      "d": "permit"
+    },
+    "Norway": {
+      "d": "rules",
+      "w": 0,
+      "eu": true,
+      "park": "Some nature reserves ban drones."
+    },
+    "Oman": {
+      "d": "permit"
+    },
+    "Panama": {
+      "d": "permit"
+    },
+    "Paraguay": {
+      "d": "permit"
+    },
+    "Peru": {
+      "d": "permit",
+      "note": "Banned at Machu Picchu."
+    },
+    "Philippines": {
+      "d": "rules"
+    },
+    "Poland": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Portugal": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Puerto Rico": {
+      "d": "rules",
+      "w": 250
+    },
+    "Qatar": {
+      "d": "permit"
+    },
+    "Romania": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Rwanda": {
+      "d": "permit"
+    },
+    "Samoa": {
+      "d": "permit"
+    },
+    "Saudi Arabia": {
+      "d": "permit",
+      "note": "Visitors may not be able to register one."
+    },
+    "Senegal": {
+      "d": "permit"
+    },
+    "Serbia": {
+      "d": "permit"
+    },
+    "Seychelles": {
+      "d": "permit"
+    },
+    "Singapore": {
+      "d": "rules",
+      "w": 250,
+      "note": "Much of the island is near an airport or base."
+    },
+    "Slovakia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Slovenia": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "South Africa": {
+      "d": "rules",
+      "park": "No drones in national parks."
+    },
+    "South Korea": {
+      "d": "rules",
+      "note": "Most of Seoul is a no-fly zone."
+    },
+    "Spain": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Sri Lanka": {
+      "d": "permit"
+    },
+    "Sweden": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Switzerland": {
+      "d": "rules",
+      "w": 0,
+      "eu": true
+    },
+    "Taiwan": {
+      "d": "rules",
+      "w": 250,
+      "note": "Most of Taipei is a no-fly zone."
+    },
+    "Tanzania": {
+      "d": "permit",
+      "park": "No drones in national parks."
+    },
+    "Thailand": {
+      "d": "permit",
+      "note": "Register with two offices and get insurance first."
+    },
+    "Tunisia": {
+      "d": "no"
+    },
+    "Türkiye": {
+      "d": "permit",
+      "note": "Visitors need permission for each flight."
+    },
+    "Uganda": {
+      "d": "permit"
+    },
+    "United Arab Emirates": {
+      "d": "permit",
+      "note": "Register in the official app; many zones stay closed."
+    },
+    "United Kingdom": {
+      "d": "rules",
+      "w": 0,
+      "src": "https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/"
+    },
+    "United States": {
+      "d": "rules",
+      "w": 250,
+      "park": "No drones in national parks.",
+      "src": "https://www.faa.gov/uas/recreational_flyers"
+    },
+    "Uruguay": {
+      "d": "permit"
+    },
+    "Uzbekistan": {
+      "d": "no",
+      "note": "Only with a government permit, rarely given."
+    },
+    "Vanuatu": {
+      "d": "permit"
+    },
+    "Vietnam": {
+      "d": "permit",
+      "note": "The permit comes from the defence ministry and takes weeks."
+    },
+    "Zimbabwe": {
+      "d": "permit"
+    }
+  }
+}
