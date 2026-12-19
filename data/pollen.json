@@ -1,0 +1,156 @@
+{
+  "about": "Hay fever seasons (src/pollen.js): countries{name:[[kind, months]]}, cities override with their own list ([] = none). kinds: cedar, tree, birch, grass, olive, ragweed. Rough country seasons from national pollen services; live levels in Europe come from Open-Meteo (CAMS).",
+  "checked": "Dec 2026",
+  "notes": {
+    "Japan": "Japan's hay fever season: masks everywhere, tablets at any drugstore",
+    "melbourne": "Storm days in Nov can set off asthma, even without hay fever"
+  },
+  "countries": {
+    "United Kingdom": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Ireland": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "France": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]],
+      ["ragweed", [8, 9]]
+    ],
+    "Germany": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Netherlands": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Belgium": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Austria": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Switzerland": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Czechia": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Slovakia": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Poland": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Denmark": [
+      ["birch", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Sweden": [
+      ["birch", [4, 5]],
+      ["grass", [6, 7]]
+    ],
+    "Norway": [
+      ["birch", [4, 5]],
+      ["grass", [6, 7]]
+    ],
+    "Finland": [
+      ["birch", [4, 5]],
+      ["grass", [6, 7]]
+    ],
+    "Estonia": [
+      ["birch", [4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Latvia": [
+      ["birch", [4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Lithuania": [
+      ["birch", [4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Hungary": [
+      ["grass", [5, 6, 7]],
+      ["ragweed", [8, 9]]
+    ],
+    "Italy": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]],
+      ["ragweed", [8, 9]]
+    ],
+    "Spain": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]]
+    ],
+    "Portugal": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]]
+    ],
+    "Greece": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]]
+    ],
+    "Croatia": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]],
+      ["ragweed", [8, 9]]
+    ],
+    "Slovenia": [["grass", [5, 6, 7]]],
+    "Serbia": [
+      ["grass", [5, 6, 7]],
+      ["ragweed", [8, 9]]
+    ],
+    "Bosnia and Herzegovina": [["grass", [5, 6, 7]]],
+    "Montenegro": [["grass", [5, 6, 7]]],
+    "Albania": [["grass", [5, 6, 7]]],
+    "North Macedonia": [["grass", [5, 6, 7]]],
+    "Bulgaria": [
+      ["grass", [5, 6, 7]],
+      ["ragweed", [8, 9]]
+    ],
+    "Romania": [
+      ["grass", [5, 6, 7]],
+      ["ragweed", [8, 9]]
+    ],
+    "Malta": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]]
+    ],
+    "Cyprus": [
+      ["grass", [5, 6, 7]],
+      ["olive", [5, 6]]
+    ],
+    "Türkiye": [["olive", [5, 6]]],
+    "Tunisia": [["olive", [5, 6]]],
+    "Morocco": [["olive", [5, 6]]],
+    "United States": [
+      ["ragweed", [8, 9]],
+      ["tree", [3, 4, 5]],
+      ["grass", [5, 6, 7]]
+    ],
+    "Canada": [
+      ["ragweed", [8, 9]],
+      ["tree", [4, 5]],
+      ["grass", [6, 7]]
+    ],
+    "Japan": [["cedar", [2, 3, 4]]],
+    "South Korea": [["tree", [4, 5]]],
+    "Australia": [["grass", [10, 11, 12]]],
+    "New Zealand": [["grass", [11, 12, 1]]]
+  },
+  "cities": {
+    "okinawa": [],
+    "sapporo": [["birch", [5]]],
+    "melbourne": [["grass", [10, 11, 12]]]
+  }
+}

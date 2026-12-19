@@ -279,6 +279,8 @@ function pkList() {
   if (typeof bbPackRows === 'function') always.push(...bbPackRows());
   // N95 or KN95 masks where the trip's dates meet a smoky season (src/air.js).
   if (typeof aqPackRows === 'function') always.push(...aqPackRows());
+  // Hay fever tablets when the trip meets a pollen season (src/pollen.js).
+  if (typeof poPackRows === 'function') always.push(...poPackRows());
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.

@@ -269,7 +269,9 @@ async function aqFetch(c, today) {
     const q = new URLSearchParams({
         latitude: c.lat.toFixed(2),
         longitude: c.lon.toFixed(2),
-        hourly: 'us_aqi',
+        // Pollen comes back only in Europe; null elsewhere (src/pollen.js).
+        hourly:
+          'us_aqi,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen',
         timezone: 'auto',
         forecast_days: '3',
       }),
@@ -279,7 +281,20 @@ async function aqFetch(c, today) {
       t = j.hourly?.time || [],
       v = j.hourly?.us_aqi || [],
       hourNow = new Date().getHours(),
-      by = new Map();
+      by = new Map(),
+      pol = new Map(),
+      kinds = ['alder', 'birch', 'grass', 'mugwort', 'olive', 'ragweed'];
+    t.forEach((s, i) => {
+      const day = s.slice(0, 10);
+      if (day === today && Number(s.slice(11, 13)) < new Date().getHours()) return;
+      for (const k of kinds) {
+        const n = j.hourly?.[`${k}_pollen`]?.[i];
+        if (!Number.isFinite(n)) continue;
+        const o = pol.get(day) || {};
+        o[k] = Math.max(o[k] ?? 0, Math.round(n));
+        pol.set(day, o);
+      }
+    });
     t.forEach((s, i) => {
       const n = v[i],
         day = s.slice(0, 10);
@@ -288,14 +303,15 @@ async function aqFetch(c, today) {
       if (day === today && Number(s.slice(11, 13)) < hourNow) return;
       by.set(day, Math.max(by.get(day) ?? 0, n));
     });
-    if (!by.size) return;
+    if (!by.size && !pol.size) return;
     const all = aqFcAll();
     for (const k of Object.keys(all)) if (all[k].at !== today) delete all[k];
-    all[c.id] = { at: today, d: [...by] };
+    all[c.id] = { at: today, d: [...by], ...(pol.size ? { p: [...pol] } : {}) };
     localStorage.setItem(AQ_FC_KEY, JSON.stringify(all));
     document.querySelectorAll(`.aq-fc[data-city="${c.id}"]`).forEach((el) => {
       el.outerHTML = aqChip(c, el.dataset.date);
     });
+    if (typeof poSwap === 'function') poSwap(c);
   } catch {
     // Offline or blocked: the season line still stands.
   }
