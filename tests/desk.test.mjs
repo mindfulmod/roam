@@ -29,8 +29,12 @@ test('desktop: sideways rows move with back / next buttons, shown only when ther
   assert.match(await row.getAttribute('class'), /at-start/, 'back shows at the start');
   const left = () => row.locator('.hrow').evaluate((r) => r.scrollLeft);
   await row.locator('.hrow-go.next').click();
+  // The class follows the row's scroll event, which can land a frame after scrollLeft moves.
   await page.waitForFunction(
-    () => document.querySelector('.cityrow .hrow').scrollLeft > 100,
+    () => {
+      const r = document.querySelector('.cityrow .hrow');
+      return r.scrollLeft > 100 && !r.parentElement.classList.contains('at-start');
+    },
     null,
     { timeout: 3000 },
   );
