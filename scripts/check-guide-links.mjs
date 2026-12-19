@@ -133,14 +133,22 @@ async function check(url) {
   return last;
 }
 
-// Same site one link at a time (kind to small servers), up to 12 sites at once.
+// Same site one link at a time (kind to small servers), up to 12 sites at once. A big site (the
+// CDC and travel.gc.ca have over 100 pages each, some slow to answer) is split into runs of 30, so
+// it gets a few links at a time instead of holding up the whole check.
 async function run(list) {
   const byHost = new Map();
   for (const u of list) {
     const h = new URL(u).host;
     byHost.set(h, [...(byHost.get(h) || []), u]);
   }
-  const hosts = [...byHost.keys()];
+  for (const [h, us] of [...byHost]) {
+    if (us.length <= 30) continue;
+    byHost.delete(h);
+    for (let i = 0; i < us.length; i += 30) byHost.set(`${h}#${i}`, us.slice(i, i + 30));
+  }
+  // Longest runs first, so a big site never starts last.
+  const hosts = [...byHost.keys()].sort((a, b) => byHost.get(b).length - byHost.get(a).length);
   const out = new Map();
   async function worker() {
     while (hosts.length) {
