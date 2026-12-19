@@ -659,6 +659,7 @@ const CSS_FILES = [
   ['src/away.css', true],
   ['src/sun.css', true],
   ['src/pollen.css', true],
+  ['src/tummy.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],

@@ -121,6 +121,7 @@ const PR_ORDER = [
   'oldfood',
   'fair',
   'manners',
+  'tummy',
   'solo',
   'lgbtq',
   'kids',
@@ -305,6 +306,8 @@ function prTiles(c) {
     icon('moon'),
   );
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
+  // Happy tummy (src/tummy.js): water, ice, fruit, street food, and what to do if it happens.
+  add('tummy', 'eat', 'Happy tummy', tummyHtml(c), tmFact(c), icon('tummy'));
   // LGBTQ+ travellers (src/lgbtq.js): how open you can be, hands, one bed, apps, the law.
   add('lgbtq', 'eat', 'LGBTQ+ travellers', lgbtqHtml(c), lqFact(c), icon('heart'));
   // Driving here (src/drive.js): the side of the road, the licence, whether a car helps.
