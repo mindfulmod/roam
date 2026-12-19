@@ -31,6 +31,7 @@ const RD_DUE = {
   bugs: 7,
   air: 7,
   lgbtq: 14,
+  pollen: 7,
   away: 14,
   quake: 3,
   cash: 7,
@@ -175,6 +176,9 @@ function rdItems() {
   // A trip country where same-sex relations are illegal (src/lgbtq.js).
   const lgbtq = typeof lqReadyRow === 'function' ? lqReadyRow() : null;
   if (lgbtq) rows.push(lgbtq);
+  // Pollen seasons on the trip's dates: hay fever tablets (src/pollen.js).
+  const pollen = typeof poReadyRow === 'function' ? poReadyRow() : null;
+  if (pollen) rows.push(pollen);
   // Mail, a key, plants, the heating: home while you're away (src/away.js).
   if (typeof awReadyRow === 'function') rows.push(awReadyRow());
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
@@ -447,6 +451,9 @@ function rdMoment(here, d, i, date, arriving) {
   // line in More (src/air.js).
   put(true, 'cloud', 'Air', aqTodayHtml(here, date));
   put(false, 'cloud', 'Air', aqSeasonToday(here, date));
+  // High pollen in the live forecast (Europe), else a season line in More (src/pollen.js).
+  put(h < 13, 'leaf', 'Pollen', poTodayHtml(here, date));
+  put(false, 'leaf', 'Pollen', poSeasonToday(here, date));
   // UV 6+ in the day's forecast: shade, hat, sunscreen, leading until 3 pm (src/sun.js).
   put(
     !travel && (uvTodayNow(here, date) || !uvFor(here, date)),

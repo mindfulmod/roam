@@ -709,6 +709,33 @@ for (const id of meta.cityOrder) {
     if (typeof t !== 'string' || !t || t.length > 64) err(`lgbtq ${id}: one short line`);
   }
 }
+// Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
+// months 1-12.
+{
+  const po = await readJson('data/pollen.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    kinds = ['cedar', 'tree', 'birch', 'grass', 'olive', 'ragweed'];
+  const list = (k, l) => {
+    if (!Array.isArray(l)) return err(`pollen ${k}: a list`);
+    for (const [kind, m] of l) {
+      if (!kinds.includes(kind)) err(`pollen ${k}: unknown kind ${kind}`);
+      if (!Array.isArray(m) || !m.length || m.some((x) => !Number.isInteger(x) || x < 1 || x > 12))
+        err(`pollen ${k}: months 1-12`);
+    }
+  };
+  for (const [k, l] of Object.entries(po.countries)) {
+    if (!gc.countries[k]) err(`pollen: ${k} is no guide country`);
+    list(k, l);
+  }
+  for (const [k, l] of Object.entries(po.cities || {})) {
+    if (!ids.has(k)) err(`pollen: no city ${k}`);
+    list(k, l);
+  }
+  for (const [k, t] of Object.entries(po.notes || {}))
+    if ((!gc.countries[k] && !ids.has(k)) || typeof t !== 'string' || t.length > 80)
+      err(`pollen note ${k}: a country or city, one short line`);
+}
 // If the ground shakes (data/quake.json, src/quake.js): only guide countries, each with how often
 // it shakes; an app comes with its name and an https address.
 {
