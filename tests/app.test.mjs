@@ -1146,7 +1146,8 @@ test('a one-day log reads as one day: no range, no plural, no day switcher, own 
   assert.equal(await page.locator('#story-days [data-action="story-day"]').count(), 0);
   assert.equal(await page.locator('.st-ribbon').count(), 0, 'a one-city route is drawn');
   assert.equal(await page.locator('.st-citybars, .st-longest').count(), 0);
-  assert.match(await page.innerText('.st-after'), /your passport has 1 new stamp\./);
+  assert.match(await page.innerText('.st-after'), /filled in on your map\./);
+  assert.equal(await page.locator('.st-after .st-stamp').count(), 1);
   assert.ok((await page.evaluate(() => storyMap.getZoom())) <= 14, 'one place zooms past streets');
   // The end leads to the next trip. Played through, the trip is its cover, its stop and its end.
   assert.match(await page.innerText('#st-end'), /The end[\s\S]*1\sday · 1\scity · 1\splace/i);
@@ -2263,4 +2264,41 @@ test('lazy photos tell browsers without sizes="auto" their measured width', asyn
   );
   assert.match(tile, /sizes="\(max-width: 600px\) 40vw,/);
   assert.deepEqual(page.errors, []);
+});
+
+test('a story reads with fewer words: bare minutes between stops, photo rows for the longest stops, no zero hearts, photos clear of the time', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
+  await page.waitForSelector('.st-gap');
+  // Between stops only the minutes show; a screen reader still hears where they lead.
+  const gap = await page.innerText('.st-gap');
+  assert.match(gap, /^\d+\s*(h|min)/);
+  assert.doesNotMatch(await page.innerText('.st-gap > span:first-child'), /next stop/);
+  assert.match(await page.textContent('.st-gap'), /to the next stop/);
+  // Day headers say where and how many, not hours at places.
+  assert.doesNotMatch(await page.innerText('.st-day p'), /at places|there/);
+  // The longest stops are rows with a photo and a bar, each one tap from its stop.
+  const rows = page.locator('.st-longest li');
+  assert.ok((await rows.count()) >= 3);
+  assert.equal(await page.locator('.st-longest li .st-long-pic img').count(), await rows.count());
+  assert.equal(await page.locator('.st-longest li .st-long-bar').count(), await rows.count());
+  assert.doesNotMatch(await page.innerText('.st-after'), /A preview|later step/);
+  // A short duration stays on one line in the narrow time column.
+  const dur = page.locator('#st-stop-0 .st-time span');
+  assert.equal(await dur.innerText(), '1 h 40');
+  // On a phone a stop's photo starts below its time column, never over it.
+  const box = await page.evaluate(() => {
+    for (const card of document.querySelectorAll('.st-stop')) {
+      const ph = card.querySelector('.st-photos');
+      if (!ph) continue;
+      const t = card.querySelector('.st-time').getBoundingClientRect();
+      if (ph.getBoundingClientRect().top < t.bottom - 1) return card.id;
+    }
+    return '';
+  });
+  assert.equal(box, '', 'a photo covers the time column');
+  // A stop nobody has loved shows a bare heart, and one love shows 1.
+  const bare = await page.evaluate(() => stLoveBtn({ ...storyNow.stops[0], loves: 0 }));
+  assert.match(bare, /<span><\/span><\/button>$/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });
