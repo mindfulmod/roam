@@ -67,7 +67,8 @@ function loadMore() {
   if (!moreJob || moreJob.failed) {
     const job = (moreJob = {});
     job.p = Promise.all([
-      fetch(DATA.moreFile).then((r) =>
+      // High priority: every page but home waits on these, so they go ahead of the home photos.
+      fetch(DATA.moreFile, { priority: 'high' }).then((r) =>
         r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)),
       ),
       leafletLoad(),
@@ -76,6 +77,7 @@ function loadMore() {
       ([m]) => {
         leafletSetup();
         mergeMore(m);
+        worldReady();
       },
       (e) => {
         job.failed = true;
@@ -92,6 +94,7 @@ function scriptLoad(src) {
   if (!src) return Promise.resolve();
   return (scriptJobs[src] ??= new Promise((done, fail) => {
     const s = document.createElement('script');
+    s.fetchPriority = 'high';
     s.src = src;
     s.onload = done;
     s.onerror = () => {
@@ -162,22 +165,30 @@ const loadingPage = (head = '') =>
 const loadFailed = () =>
   `<div class="wrap"><div class="empty">${icon('globe')}<h2>This page didn’t load.</h2><p>Check your connection, then try again.</p><button class="btn" data-action="retry">Try again</button></div></div>`;
 // The world outline under every map (countries, from Natural Earth) is its own file in the hosted
-// build, fetched just after the app opens rather than holding up the first screen. A map drawn
-// before it arrives gets the outline a moment later.
-let WORLD = DATA.world || null;
+// build. It is fetched once the rest of the app has arrived (loadMore), or by the first map,
+// so it never competes with the first screen or the files every other page waits on. A map
+// drawn before it arrives gets the outline a moment later.
+let WORLD = DATA.world || null,
+  worldJob = null;
 const worldWait = [];
-const worldReady = !WORLD
-  ? fetch(DATA.worldFile)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-      .then((w) => {
-        WORLD = w;
-        for (const f of worldWait.splice(0)) f(w);
-      })
-      .catch(() => {})
-  : Promise.resolve();
+const worldReady = () =>
+  WORLD
+    ? Promise.resolve()
+    : (worldJob ??= fetch(DATA.worldFile)
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then((w) => {
+          WORLD = w;
+          for (const f of worldWait.splice(0)) f(w);
+        })
+        .catch(() => {
+          worldJob = null;
+        }));
 function worldOutline(opts) {
   const layer = L.geoJSON(WORLD, opts);
-  if (!WORLD) worldWait.push((w) => layer.addData(w));
+  if (!WORLD) {
+    worldWait.push((w) => layer.addData(w));
+    worldReady();
+  }
   return layer;
 }
 const PHOTO = DATA.photos,
@@ -185,7 +196,11 @@ const PHOTO = DATA.photos,
 // A Commons photo kept as "hash/file" (see scripts/build.mjs) at one of Wikimedia's standard widths.
 const commonsThumb = (cm, w) =>
   `https://upload.wikimedia.org/wikipedia/commons/thumb/${cm[0]}/${cm}/${w}px-${cm.slice(cm.indexOf('/') + 1)}`;
+// Focus points come packed in DATA.photoF (see scripts/build.mjs): four base-36 digits a photo.
+let photoAt = 0;
 for (const [id, p] of Object.entries(PHOTO)) {
+  const f = DATA.photoF?.slice(photoAt, (photoAt += 4));
+  if (f && f[0] !== '.') p.f = [parseInt(f.slice(0, 2), 36), parseInt(f.slice(2), 36)];
   if (p.cm) p.data = commonsThumb(p.cm, 960);
   if (!p.alt && P[id]) p.alt = `${P[id].name}, ${P[id].cityName}`;
 }
