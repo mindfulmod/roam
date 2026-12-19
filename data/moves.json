@@ -91,11 +91,51 @@
   "cities": {
     "kyoto": {
       "drop": "Kyoto Station sends bags to your stay the same day: hand them in before 2 pm.",
-      "url": "https://hands-free.kyoto.travel/service"
+      "url": "https://hands-free.kyoto.travel/service",
+      "big": [
+        [
+          "Kyoto Station",
+          "Shinkansen on the south (Hachijō) side; city buses leave from the north side"
+        ]
+      ]
     },
     "hakone": {
       "drop": "Hakone-Yumoto Station sends bags to your inn, ready after 3 pm: hand them in before noon.",
       "url": "https://www.hakonenavi.jp/hakone-luggage-transport-service/en"
+    },
+    "tokyo": {
+      "big": [
+        ["Tokyo Station", "Shinkansen gates are on the Yaesu side; allow 15 min from Marunouchi"],
+        [
+          "Shinjuku",
+          "Pick your exit name first; highway buses leave from Busta above the New South exit"
+        ],
+        ["Shibuya", "Meet at the Hachikō exit; building work moves the paths"],
+        ["Ikebukuro", "Seibu is on the east side and Tobu on the west, the wrong way round"]
+      ]
+    },
+    "osaka": {
+      "big": [
+        ["Shin-Osaka", "The Shinkansen stops here, not at Osaka Station: one JR stop apart"],
+        [
+          "Umeda",
+          "JR Osaka, Hankyu, Hanshin and three subway stops all mean Umeda: follow your line’s colour"
+        ]
+      ]
+    },
+    "london": {
+      "big": [
+        [
+          "King’s Cross St Pancras",
+          "Eurostar leaves from St Pancras, across the road from King’s Cross"
+        ]
+      ]
+    },
+    "new-york": {
+      "big": [["Penn Station", "Amtrak boards from Moynihan Train Hall, across 8th Avenue"]]
+    },
+    "seoul": {
+      "big": [["Seoul Station", "Airport trains (AREX) are on the lowest floors: allow 10 min"]]
     }
   },
   "legs": {
