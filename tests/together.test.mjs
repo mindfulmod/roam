@@ -186,7 +186,7 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
   await a.waitForSelector('#story-timeline .st-photo img');
   assert.doesNotMatch(await a.innerText('#story-timeline'), /logged by/i);
   assert.equal(await a.locator('#story-timeline .st-cap').count(), 0, 'a wordless photo has words');
-  assert.match(await a.innerText('.st-after'), /on your map, and your passport has 1 new stamp\./);
+  assert.match(await a.innerText('.st-after'), /filled in on your map\./);
   await tap(a, '.st-lock');
   // Who can see it: the share sheet, closed while Alex is the only traveller.
   await has(a, '.vw-sheet .vw-state', /Closed\. Only you can see it/);
