@@ -56,6 +56,7 @@ const guide = await readJson('data/guide.json'),
   strike = await readJson('data/strike.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
+  beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
@@ -672,6 +673,7 @@ const CSS_FILES = [
   ['src/dusk.css', true],
   ['src/strike.css', true],
   ['src/quake.css', true],
+  ['src/beach.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
   ['src/gentle.css', true],
@@ -757,6 +759,8 @@ const lateConsts = [
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
   `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
+  // At the beach (src/beach.js): flags, lifeguards, notes and sunscreen rules.
+  `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
 ];
 // Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
 // own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
