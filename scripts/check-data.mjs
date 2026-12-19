@@ -655,6 +655,39 @@ for (const id of meta.cityOrder) {
       err(`bugs ${k}: malaria here and in the guide's health line disagree`);
   }
 }
+// Hazy air (data/air.json, src/air.js): areas name real cities, a kind with a drawing, months
+// 1-12 with the peak among them, a level, and short words that fit a tile.
+{
+  const aq = await readJson('data/air.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!aq.checked) err('air: no checked date');
+  const seen = new Set();
+  for (const a of aq.areas || []) {
+    const k = a.id || '?';
+    if (seen.has(k)) err(`air ${k}: id used twice`);
+    seen.add(k);
+    for (const x of Object.keys(a))
+      if (!['id', 'kind', 'title', 'note', 'm', 'peak', 'lvl', 'some', 'cities', 'src'].includes(x))
+        err(`air ${k}: unknown key ${x}`);
+    if (!['smoke', 'smog', 'dust'].includes(a.kind)) err(`air ${k}: kind smoke, smog or dust`);
+    if (![1, 2].includes(a.lvl)) err(`air ${k}: lvl 1 or 2`);
+    if (
+      !Array.isArray(a.m) ||
+      !a.m.length ||
+      a.m.some((m) => !Number.isInteger(m) || m < 1 || m > 12)
+    )
+      err(`air ${k}: months 1-12`);
+    if (a.peak !== undefined && !a.m?.includes(a.peak)) err(`air ${k}: peak is one of its months`);
+    if (a.some !== undefined && a.some !== true) err(`air ${k}: some true or left out`);
+    for (const t of ['title', 'note'])
+      if (typeof a[t] !== 'string' || !a[t] || a[t].length > 48)
+        err(`air ${k}: ${t}, one short line`);
+    if (!a.cities?.length) err(`air ${k}: no cities`);
+    for (const c of a.cities || []) if (!ids.has(c)) err(`air ${k}: no city ${c}`);
+    if (a.src && !(a.src.length === 2 && /^https:\/\//.test(a.src[1])))
+      err(`air ${k}: src [title, https url]`);
+  }
+}
 // If the ground shakes (data/quake.json, src/quake.js): only guide countries, each with how often
 // it shakes; an app comes with its name and an https address.
 {

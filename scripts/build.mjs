@@ -47,6 +47,7 @@ const guide = await readJson('data/guide.json'),
   room = await readJson('data/room.json'),
   wash = await readJson('data/wash.json'),
   bugs = await readJson('data/bugs.json'),
+  air = await readJson('data/air.json'),
   quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
@@ -643,6 +644,7 @@ const CSS_FILES = [
   ['src/loo.css', true],
   ['src/wash.css', true],
   ['src/bugs.css', true],
+  ['src/air.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
@@ -735,6 +737,8 @@ const js = [
   `const WASH = ${JSON.stringify({ ...wash, about: undefined })};`,
   // Bites and bugs (src/bugs.js): mosquitoes, malaria, ticks, rabies per country.
   `const BUGS = ${JSON.stringify({ ...bugs, about: undefined })};`,
+  // Hazy air (src/air.js): smoke, smog and dust seasons by city.
+  `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
   `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
   lateStubs,

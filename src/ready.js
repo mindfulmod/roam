@@ -29,6 +29,7 @@ const RD_DUE = {
   room: 5,
   wash: 3,
   bugs: 7,
+  air: 7,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -166,6 +167,9 @@ function rdItems() {
   // Dengue, malaria, ticks or rabies on the trip: repellent, the clinic, hands off (src/bugs.js).
   const bugs = typeof bbReadyRow === 'function' ? bbReadyRow() : null;
   if (bugs) rows.push(bugs);
+  // Smoke, smog or dust seasons on the trip's dates: masks, the morning check (src/air.js).
+  const air = typeof aqReadyRow === 'function' ? aqReadyRow() : null;
+  if (air) rows.push(air);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -432,6 +436,10 @@ function rdMoment(here, d, i, date, arriving) {
   put(true, 'shirt', 'Wash day', cwTodayHtml(here, i));
   // Mosquito months: repellent in the morning for dengue, before dusk elsewhere (src/bugs.js).
   put(bbTodayNow(here), 'drop', 'Mosquitoes', bbTodayHtml(here, date));
+  // The air forecast: a chip when it passes AQI 100, filled in when it comes; else a hazy season
+  // line in More (src/air.js).
+  put(true, 'cloud', 'Air', aqTodayHtml(here, date));
+  put(false, 'cloud', 'Air', aqSeasonToday(here, date));
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
