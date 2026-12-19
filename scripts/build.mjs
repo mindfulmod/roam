@@ -668,6 +668,7 @@ const CSS_FILES = [
   ['src/smoke.css', true],
   ['src/bag.css', true],
   ['src/wild.css', true],
+  ['src/dusk.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],

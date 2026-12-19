@@ -1,0 +1,11 @@
+/* Before dark (src/dusk.js): Today's sunset line, styled like the quiet place lines. */
+div.rd-line.dusk-today {
+  align-items: flex-start;
+}
+.dusk-today > span {
+  display: grid;
+}
+.dusk-today small {
+  color: var(--muted);
+  font-weight: 400;
+}
