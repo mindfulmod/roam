@@ -531,6 +531,47 @@ function searchScore(q, t) {
   }
   return best <= max ? 40 - best * 8 : 0;
 }
+// "temples kyoto", "pizza naples", "museum paris", "beach thailand": a thing and a place in one
+// line. When nothing matches the whole line, a city (or else a country) named in it narrows the
+// places, and the other words pick among them by name, summary, kind of visit or dish, each word
+// from its start, plurals forgiven ("temples" finds a temple). A city with no such place is
+// offered itself, so the search never ends in "Nothing matches".
+function searchThingIn(q) {
+  const line = ` ${q} `,
+    hit = (n) => n && line.includes(` ${n} `),
+    named = CITIES.filter((c) => hit(plain(shortName(c)))),
+    cities = named.length ? named : CITIES.filter((c) => hit(plain(c.country)));
+  if (!cities.length) return [];
+  const gone = named.length ? named.map((c) => plain(shortName(c))) : [plain(cities[0].country)];
+  let rest = line;
+  for (const g of gone) rest = rest.replace(` ${g} `, ' ');
+  const words = rest.split(' ').filter((w) => w.length > 1);
+  if (!words.length) return [];
+  const forms = (w) => [w, ...(w.length > 3 ? [w.replace(/es$/, ''), w.replace(/s$/, '')] : [])];
+  const text = (p) =>
+      ' ' +
+      plain([p.name, p.summary, ...(p.experienceTypes || []), ...(p.mustOrder || [])].join(' ')),
+    fits = (t) => words.every((w) => forms(w).some((f) => t.includes(' ' + f)));
+  const places = cities
+    .flatMap((c) => (c.items || []).map((x) => ({ p: P[x.id] || x, c })))
+    .filter(({ p }) => fits(text(p)))
+    .sort(
+      (a, b) =>
+        fits(' ' + plain(b.p.name)) - fits(' ' + plain(a.p.name)) || comparePlaces(a.p, b.p),
+    )
+    .slice(0, 7)
+    .map(({ p, c }) => ({
+      kind: 'place',
+      id: p.id,
+      label: p.name,
+      sub: `${p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'Sight'} in ${c.name}`,
+    }));
+  return places.length
+    ? places
+    : named
+        .slice(0, 3)
+        .map((c) => ({ kind: 'city', id: c.id, label: c.name, sub: `City in ${c.country}` }));
+}
 function searchSuggest(query) {
   const q = plain(query);
   if (q.length < 2) return [];
@@ -540,6 +581,10 @@ function searchSuggest(query) {
   for (const e of searchIndex) {
     const s = searchScore(q, e.t);
     if (s) out.push({ ...e, s: s + e.w, fuzzy: s < 60 });
+  }
+  if (q.includes(' ') && !out.some((e) => !e.fuzzy)) {
+    const thing = searchThingIn(q);
+    if (thing.length) return thing;
   }
   return out
     .sort((a, b) => b.s - a.s || (a.r ?? 1e4) - (b.r ?? 1e4) || a.label.length - b.label.length)
