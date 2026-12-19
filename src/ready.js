@@ -36,6 +36,7 @@ const RD_DUE = {
   bag: 2,
   pollen: 7,
   away: 14,
+  planb: 7,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -194,6 +195,9 @@ function rdItems() {
   if (pollen) rows.push(pollen);
   // Mail, a key, plants, the heating: home while you're away (src/away.js).
   if (typeof awReadyRow === 'function') rows.push(awReadyRow());
+  // Find My, a second card, a paper copy: if the phone is lost (src/planb.js).
+  const planb = typeof pbReadyRow === 'function' ? pbReadyRow() : null;
+  if (planb) rows.push(planb);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -536,7 +540,7 @@ function rdCardHtml() {
 // A tick changes the ring and the row in place, without drawing the page again.
 function rdTicked(input) {
   // A small tick inside a row (Home while you're away) counts itself first.
-  if (input.dataset.checklist?.startsWith('aw-')) return awTicked(input);
+  if (/^(aw|pb)-/.test(input.dataset.checklist || '')) return awTicked(input);
   const row = input.closest('.rd-row');
   if (!row) return;
   row.classList.toggle('done', input.checked);
