@@ -52,6 +52,26 @@ const enCap = (t) => String(t).replace(/^./, (x) => x.toUpperCase());
 // Countries that share one stay allowance (Schengen: 90 days in 180 across all of them).
 const enZoneText = (e) => (e.zone ? `All ${e.zone} countries together` : '');
 
+// Carrying ID day to day (travel.gc.ca "Identification"): [tile word, small line, Today line].
+// orig: the passport itself; id: valid ID, the passport safest; copy: ID or a copy is fine.
+const EN_CARRY = {
+  orig: ['Passport on you', 'A copy won’t do', 'Passport on you: a copy won’t do'],
+  id: ['ID on you', 'Police can ask', 'Carry ID: police can ask'],
+  copy: ['ID or a copy', 'Passport can stay safe', ''],
+};
+function enCarryTile(e) {
+  const x = EN_CARRY[e?.carry];
+  return x
+    ? `<li class="en-tag en-carry">${icon('passport')}<small>Day to day</small><b>${esc(x[0])}</b><span class="en-when">${esc(x[1])}</span></li>`
+    : '';
+}
+// Today, in More (or up front on arrival day): carry the passport where a copy won't do.
+function enTodayHtml(c) {
+  const t = EN_CARRY[c?.entry?.carry]?.[2];
+  if (!t || enHome() === c.country) return '';
+  return `<button type="button" class="lo-today en-today" data-action="qg-jump" data-id="${c.id}" data-key="entry" aria-label="${esc(t)}">${icon('passport')}<span><b>${esc(EN_CARRY[c.entry.carry][0])}</b><small>${esc(EN_CARRY[c.entry.carry][1])}</small></span>${icon('arrow')}</button>`;
+}
+
 // One official link, opening outside the app.
 const enLink = (url, text) =>
   `<a class="btn light small en-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('external')} ${esc(text)}</a>`;
@@ -85,6 +105,7 @@ function entryHtml(c) {
         `<li class="en-tag en-form"><a href="${esc(enAdvice(home))}" target="_blank" rel="noopener noreferrer">${icon('passport')}<small>Visa</small><b>Check for your passport</b><span class="en-when">${esc(home)} advice ↗</span></a></li>`,
       ];
   if (e.form) tiles.push(enFormTile(e.form));
+  tiles.push(enCarryTile(e));
   const soon = e.soon && EN_SOON[e.soon];
   const lines = [
     ours && e.note && `<p class="en-note">${icon('info')}<span>${esc(e.note)}</span></p>`,

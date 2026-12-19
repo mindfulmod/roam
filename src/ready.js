@@ -473,6 +473,8 @@ function rdMoment(here, d, i, date, arriving) {
     'Sun',
     travel ? '' : uvTodayHtml(here, date),
   );
+  // Passport on you where the law wants the real one or ID (src/entry.js); up front on arrival.
+  put(arriving && i === 0, 'passport', 'ID', enTodayHtml(here));
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
