@@ -48,6 +48,7 @@ const guide = await readJson('data/guide.json'),
   wash = await readJson('data/wash.json'),
   bugs = await readJson('data/bugs.json'),
   air = await readJson('data/air.json'),
+  lgbtq = await readJson('data/lgbtq.json'),
   quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
@@ -653,6 +654,7 @@ const CSS_FILES = [
   ['src/wash.css', true],
   ['src/bugs.css', true],
   ['src/air.css', true],
+  ['src/lgbtq.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
@@ -722,6 +724,8 @@ const lateConsts = [
   `const BUGS = ${JSON.stringify({ ...bugs, about: undefined })};`,
   // Hazy air (src/air.js): smoke, smog and dust seasons by city.
   `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
+  // LGBTQ+ travellers (src/lgbtq.js): how open each country is, city scenes, sources.
+  `const LGBTQ = ${JSON.stringify({ ...lgbtq, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
   `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
 ];

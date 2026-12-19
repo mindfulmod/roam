@@ -65,6 +65,7 @@ const [app] = await lint('script', {
   WASH: 'readonly',
   BUGS: 'readonly',
   AIR: 'readonly',
+  LGBTQ: 'readonly',
   QUAKE: 'readonly',
 }).lintText(joined);
 for (const m of app.messages) out.push(`${where(m.line)}  ${m.message} (${m.ruleId})`);

@@ -122,6 +122,7 @@ const PR_ORDER = [
   'fair',
   'manners',
   'solo',
+  'lgbtq',
   'kids',
   'help',
   'quake',
@@ -304,6 +305,8 @@ function prTiles(c) {
     icon('moon'),
   );
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
+  // LGBTQ+ travellers (src/lgbtq.js): how open you can be, hands, one bed, apps, the law.
+  add('lgbtq', 'eat', 'LGBTQ+ travellers', lgbtqHtml(c), lqFact(c), icon('heart'));
   // Driving here (src/drive.js): the side of the road, the licence, whether a car helps.
   add('drive', 'days', 'Driving', driveHtml(c), dvFact(c), icon('car'));
   add(

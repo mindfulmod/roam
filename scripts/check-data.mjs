@@ -688,6 +688,27 @@ for (const id of meta.cityOrder) {
       err(`air ${k}: src [title, https url]`);
   }
 }
+// LGBTQ+ travellers (data/lgbtq.json, src/lgbtq.js): every guide country has a level 0-3, a
+// short note at most; city lines name real cities.
+{
+  const lq = await readJson('data/lgbtq.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!lq.checked) err('lgbtq: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!lq.countries[k]) err(`lgbtq: no entry for ${k}`);
+  for (const [k, v] of Object.entries(lq.countries)) {
+    if (!gc.countries[k]) err(`lgbtq: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['lvl', 'note'].includes(x)) err(`lgbtq ${k}: unknown key ${x}`);
+    if (![0, 1, 2, 3].includes(v.lvl)) err(`lgbtq ${k}: lvl 0-3`);
+    if (v.note !== undefined && (typeof v.note !== 'string' || !v.note || v.note.length > 64))
+      err(`lgbtq ${k}: note, one short line`);
+  }
+  for (const [id, t] of Object.entries(lq.cities || {})) {
+    if (!ids.has(id)) err(`lgbtq: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`lgbtq ${id}: one short line`);
+  }
+}
 // If the ground shakes (data/quake.json, src/quake.js): only guide countries, each with how often
 // it shakes; an app comes with its name and an https address.
 {
