@@ -30,6 +30,7 @@ const RD_DUE = {
   wash: 3,
   bugs: 7,
   air: 7,
+  lgbtq: 14,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -170,6 +171,9 @@ function rdItems() {
   // Smoke, smog or dust seasons on the trip's dates: masks, the morning check (src/air.js).
   const air = typeof aqReadyRow === 'function' ? aqReadyRow() : null;
   if (air) rows.push(air);
+  // A trip country where same-sex relations are illegal (src/lgbtq.js).
+  const lgbtq = typeof lqReadyRow === 'function' ? lqReadyRow() : null;
+  if (lgbtq) rows.push(lgbtq);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
