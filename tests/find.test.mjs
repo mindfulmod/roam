@@ -165,3 +165,33 @@ test('home search: a thing and a place in one line', async () => {
   assert.deepEqual(await sugg('nightlife lisbon'), ['Lisbon']);
   assert.deepEqual(page.errors, []);
 });
+
+test('home search: one activity word finds places about it, not close spellings', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  const sugg = async (q) => {
+    await page.fill('#browse-search', q);
+    await page.waitForTimeout(300);
+    return {
+      names: await names(page, '#search-suggest [role=option] strong'),
+      subs: await page.$$eval('#search-suggest small', (s) => s.map((x) => x.textContent)),
+    };
+  };
+  // "hiking" used to show one hike, then Hemingway as "Did you mean".
+  const hiking = await sugg('hiking');
+  assert.ok(hiking.names.length >= 3, hiking.names.join());
+  assert.ok(!hiking.names.some((n) => /hemingway/i.test(n)), hiking.names.join());
+  assert.ok(!hiking.subs.some((t) => /did you mean/i.test(t)), hiking.subs.join());
+  // Shortened forms take only usual endings: skiing finds ski jumps, never skink soup.
+  const skiing = await sugg('skiing');
+  assert.ok(
+    skiing.names.some((n) => /ski jump/i.test(n)),
+    skiing.names.join(),
+  );
+  assert.ok(!skiing.names.some((n) => /skink/i.test(n)), skiing.names.join());
+  assert.ok(!(await sugg('diving')).subs.some((t) => /did you mean/i.test(t)));
+  // A real slip still gets its best guess.
+  const kyotto = await sugg('kyotto');
+  assert.equal(kyotto.names[0], 'Kyoto');
+  assert.ok(kyotto.subs.every((t) => /did you mean/i.test(t)));
+  assert.deepEqual(page.errors, []);
+});

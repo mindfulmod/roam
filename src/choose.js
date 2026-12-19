@@ -536,6 +536,52 @@ function searchScore(q, t) {
 // places, and the other words pick among them by name, summary, kind of visit or dish, each word
 // from its start, plurals forgiven ("temples" finds a temple). A city with no such place is
 // offered itself, so the search never ends in "Nothing matches".
+// Places in `cities` whose name, summary, kinds or dishes hold every word, each one at a word's
+// start, with plurals and "-ing" forgiven ("hiking" finds hikes, "markets" finds Market). Name
+// matches lead, then the usual ranking. Text is kept per place, so a second search is quick.
+const thingText = new WeakMap();
+function thingPlaces(cities, words, n, skip) {
+  const forms = (w) => [
+    w,
+    ...(w.length > 3 ? [w.replace(/es$/, ''), w.replace(/s$/, '')] : []),
+    ...(w.length > 5 && w.endsWith('ing') ? [w.slice(0, -3), w.slice(0, -4)] : []),
+  ];
+  // The word as typed may start a longer word; a shortened form must end there or take a usual
+  // ending, so "skiing" finds Ski Jump but not Cullen skink.
+  const end = '(?:e|es|s|ed|er|ers|l?ing)?(?![a-z])';
+  const ws = words.map((w) =>
+    [...new Set(forms(w))]
+      .filter((f) => f.length > 2 || f === w)
+      .map((f) => new RegExp(' ' + f.replace(/[^a-z0-9]/g, '\\$&') + (f === w ? '' : end))),
+  );
+  const text = (p) => {
+      let t = thingText.get(p);
+      if (t == null) {
+        t =
+          ' ' +
+          plain(
+            [p.name, p.summary, ...(p.experienceTypes || []), ...(p.mustOrder || [])].join(' '),
+          );
+        thingText.set(p, t);
+      }
+      return t;
+    },
+    fits = (t) => ws.every((fs) => fs.some((f) => f.test(t)));
+  return cities
+    .flatMap((c) => (c.items || []).map((x) => ({ p: P[x.id] || x, c })))
+    .filter(({ p }) => !skip?.has(p.id) && fits(text(p)))
+    .sort(
+      (a, b) =>
+        fits(' ' + plain(b.p.name)) - fits(' ' + plain(a.p.name)) || comparePlaces(a.p, b.p),
+    )
+    .slice(0, n)
+    .map(({ p, c }) => ({
+      kind: 'place',
+      id: p.id,
+      label: p.name,
+      sub: `${p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'Sight'} in ${c.name}`,
+    }));
+}
 function searchThingIn(q) {
   const line = ` ${q} `,
     hit = (n) => n && line.includes(` ${n} `),
@@ -547,25 +593,7 @@ function searchThingIn(q) {
   for (const g of gone) rest = rest.replace(` ${g} `, ' ');
   const words = rest.split(' ').filter((w) => w.length > 1);
   if (!words.length) return [];
-  const forms = (w) => [w, ...(w.length > 3 ? [w.replace(/es$/, ''), w.replace(/s$/, '')] : [])];
-  const text = (p) =>
-      ' ' +
-      plain([p.name, p.summary, ...(p.experienceTypes || []), ...(p.mustOrder || [])].join(' ')),
-    fits = (t) => words.every((w) => forms(w).some((f) => t.includes(' ' + f)));
-  const places = cities
-    .flatMap((c) => (c.items || []).map((x) => ({ p: P[x.id] || x, c })))
-    .filter(({ p }) => fits(text(p)))
-    .sort(
-      (a, b) =>
-        fits(' ' + plain(b.p.name)) - fits(' ' + plain(a.p.name)) || comparePlaces(a.p, b.p),
-    )
-    .slice(0, 7)
-    .map(({ p, c }) => ({
-      kind: 'place',
-      id: p.id,
-      label: p.name,
-      sub: `${p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'Sight'} in ${c.name}`,
-    }));
+  const places = thingPlaces(cities, words, 7);
   return places.length
     ? places
     : named
@@ -586,16 +614,29 @@ function searchSuggest(query) {
     const thing = searchThingIn(q);
     if (thing.length) return thing;
   }
-  return out
+  const sorted = out
     .sort((a, b) => b.s - a.s || (a.r ?? 1e4) - (b.r ?? 1e4) || a.label.length - b.label.length)
     .filter((e) => {
       const k = e.kind + e.id + (e.dish ? e.label : '');
       if (seen.has(k)) return false;
       seen.add(k);
       return true;
-    })
-    .filter((e, i, all) => !e.fuzzy || all.slice(0, i).filter((x) => x.fuzzy).length < 3)
-    .slice(0, 7);
+    });
+  // Close spellings ("Did you mean") only when nothing is spelt that way: "hiking" should never
+  // offer Hemingway beside a real hike.
+  const real = sorted.filter((e) => !e.fuzzy);
+  if (!real.length) {
+    const words = q.split(' ').filter((w) => w.length > 2);
+    const topic = q.length >= 4 && words.length ? thingPlaces(CITIES, words, 7) : [];
+    return topic.length ? topic : sorted.slice(0, 3);
+  }
+  // A handful of hits for a word like "hiking" or "diving": top up with places about it.
+  if (real.length < 3 && q.length >= 4) {
+    const words = q.split(' ').filter((w) => w.length > 2);
+    const have = new Set(real.filter((e) => e.kind === 'place').map((e) => e.id));
+    if (words.length) real.push(...thingPlaces(CITIES, words, 7 - real.length, have));
+  }
+  return real.slice(0, 7);
 }
 // ---------- The same forgiveness for every other search box ----------
 // A city's place search, the trip's city picker, the map, quick places, the log's "Where was
