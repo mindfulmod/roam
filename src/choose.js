@@ -808,6 +808,23 @@ document.addEventListener('change', (e) => {
   if (band) setBand(band);
   rerenderChoose();
 });
+// The suggestion list works from the keyboard like any search: down arrow into the list, up and
+// down through it, up from the top back to typing, Escape closes it and keeps what was typed.
 document.addEventListener('keydown', (e) => {
-  if (e.target.id === 'browse-search' && e.key === 'Enter') $('#search-suggest button')?.click();
+  const box = $('#search-suggest');
+  if (!box || !(e.target.id === 'browse-search' || box.contains(e.target))) return;
+  const opts = [...box.querySelectorAll('button, a')],
+    at = opts.indexOf(e.target),
+    input = $('#browse-search');
+  if (e.target === input && e.key === 'Enter') opts.find((o) => o.matches('button'))?.click();
+  else if (e.key === 'Escape' && !box.hidden) {
+    input?.focus();
+    box.hidden = true;
+  } else if (e.key === 'ArrowDown' && !box.hidden && opts.length) {
+    e.preventDefault();
+    opts[Math.min(at + 1, opts.length - 1)].focus();
+  } else if (e.key === 'ArrowUp' && at >= 0) {
+    e.preventDefault();
+    (at ? opts[at - 1] : input)?.focus();
+  }
 });
