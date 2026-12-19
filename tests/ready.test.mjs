@@ -451,6 +451,8 @@ test('trip cost says when flights are not in the total yet', async () => {
   assert.match(await page.textContent('.tripcost'), /Flights not in yet/);
   assert.match(await page.textContent('.receipt .rc-note'), /Not included: flights there and back/);
   assert.match(await page.textContent('.receipt'), /Add flights from your city/);
+  // The other end of the range is named, not a bare "range $a–$b".
+  assert.match(await page.textContent('.receipt .rc-sub'), /^Comfortable: about \$[\d,]+$/);
   const home = await at('2027-03-01T10:00:00', { ...STATE, budget: { origin: 'toronto' } });
   await home.click('.triptabs [data-id="cost"]');
   await home.waitForSelector('.tripcost');
