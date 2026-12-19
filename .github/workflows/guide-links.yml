@@ -1,7 +1,8 @@
 name: Guide links
 
-# Do the source links in the app's data files still open? Runs when a data file or the check
-# changes on a branch, and by hand. Photo files are checked by the photo sweeps instead.
+# Do the source links in the app's data files still open? Photo files are checked by the photo
+# sweeps instead. A branch push checks only the links it adds (a few seconds to minutes); the full
+# list (~1,700 links) is checked every night, split by site into four parallel parts, and by hand.
 on:
   push:
     branches: ['claude/**']
@@ -11,6 +12,8 @@ on:
       - '!data/gallery.json'
       - 'scripts/check-guide-links.mjs'
       - '.github/workflows/guide-links.yml'
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,11 +21,29 @@ permissions:
 
 jobs:
   links:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-guide-links.mjs --changed=$(git merge-base origin/main HEAD)
+
+  sweep:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/check-guide-links.mjs
+      - run: node scripts/check-guide-links.mjs --shard=${{ matrix.shard }}/4
