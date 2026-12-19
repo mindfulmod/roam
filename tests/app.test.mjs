@@ -907,7 +907,7 @@ test('a slow city shows its real header and grey placeholders, then the full pag
 });
 
 test('a stop keeps love, want to go and comment in reach while its page scrolls', async () => {
-  const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
   await page.setViewportSize({ width: 390, height: 700 });
   await page.evaluate(() => storyStop(0));
   const foot = page.locator('.st-sheet-foot');
@@ -2299,6 +2299,57 @@ test('a story reads with fewer words: bare minutes between stops, photo rows for
   // A stop nobody has loved shows a bare heart, and one love shows 1.
   const bare = await page.evaluate(() => stLoveBtn({ ...storyNow.stops[0], loves: 0 }));
   assert.match(bare, /<span><\/span><\/button>$/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+// Drags a finger on the page with real touch events (the app reads touchstart/move/end).
+async function swipe(page, x, y, dx, dy) {
+  const cdp = await page.context().newCDPSession(page);
+  const at = (k) => [{ x: x + dx * k, y: y + dy * k }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (const k of [0.2, 0.4, 0.6, 0.8, 1])
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(k) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(250);
+}
+
+test('your own story has no "Want to go" on places you have been; a friend\'s does', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
+  await page.waitForSelector('#st-stop-0 .st-acts');
+  assert.equal(await page.locator('[data-action="story-want"]').count(), 0);
+  await page.evaluate(() => storyStop(0));
+  assert.equal(await page.locator('.st-sheet [data-action="story-want"]').count(), 0);
+  await page.goto(origin + '/#/story/istanbul-sample');
+  await page.waitForSelector('#st-stop-0 [data-action="story-want"]');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('swiping down closes Play and a stop page; sideways in Play steps through the slides', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
+  await page.$eval('.st-playchip', (el) => el.click());
+  await page.waitForSelector('.st-tap');
+  // Sideways on the card: on to the next slide, then back.
+  const card = await page.locator('.st-tap-card').boundingBox();
+  const cx = card.x + card.width / 2,
+    cy = card.y + card.height / 2;
+  await swipe(page, cx, cy, -150, 0);
+  assert.equal(await page.evaluate(() => storyNow.tap), 1);
+  await swipe(page, cx, cy, 150, 0);
+  assert.equal(await page.evaluate(() => storyNow.tap), 0);
+  // A short pull springs back; a long one closes and hands the map back.
+  await swipe(page, cx, cy, 0, 40);
+  assert.equal(await page.locator('.st-tap').count(), 1, 'a short pull closed Play');
+  assert.equal(await page.$eval('.st-tap', (el) => el.style.transform), '');
+  await swipe(page, cx, cy, 0, 220);
+  assert.equal(await page.locator('.st-tap').count(), 0, 'swiping down did not close Play');
+  assert.equal(await page.locator('.story-mapcol #story-map').count(), 1);
+  // A stop's page closes the same way from its top bar.
+  await page.evaluate(() => storyStop(1));
+  const bar = await page.locator('.st-sheet-bar').boundingBox();
+  await swipe(page, bar.x + bar.width / 2, bar.y + bar.height / 2, 0, 220);
+  assert.equal(await page.locator('.st-sheet').count(), 0, 'swiping down did not close the stop');
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
