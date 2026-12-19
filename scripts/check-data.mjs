@@ -831,6 +831,41 @@ for (const id of meta.cityOrder) {
       err(`strike ${k}: look [title, https url]`);
   }
 }
+// When things open (data/hours.json, src/hours.js): every guide country, meals in order and
+// inside 0-24, a shop gap inside shop hours, short lines.
+{
+  const oh = await readJson('data/hours.json'),
+    gc = await readJson('data/guide.json');
+  if (!oh.checked) err('hours: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!oh.countries[k]) err(`hours: ${k} has no hours`);
+  const span = (r, lo = 0) =>
+    Array.isArray(r) &&
+    r.length === 2 &&
+    r.every(Number.isFinite) &&
+    r[0] >= lo &&
+    r[0] < r[1] &&
+    r[1] <= 24;
+  for (const [k, v] of Object.entries(oh.countries)) {
+    if (!gc.countries[k]) err(`hours: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['b', 'l', 'd', 'k', 's', 'g', 'mid', 'note'].includes(x))
+        err(`hours ${k}: unknown key ${x}`);
+    for (const x of ['b', 'l', 'd', 's'])
+      if (!span(v[x], 5)) err(`hours ${k}: ${x} [from, to] in 5-24`);
+    if (!(v.b?.[1] <= v.l?.[0] + 0.5 && v.l?.[1] <= v.d?.[0]))
+      err(`hours ${k}: meals out of order`);
+    if (v.k !== undefined && ![0, 1].includes(v.k)) err(`hours ${k}: k 0|1`);
+    if (v.g !== undefined && !(span(v.g) && v.g[0] > v.s[0] && v.g[1] < v.s[1]))
+      err(`hours ${k}: g inside shop hours`);
+    for (const [x, n] of [
+      ['mid', 56],
+      ['note', 72],
+    ])
+      if (v[x] !== undefined && (typeof v[x] !== 'string' || !v[x] || v[x].length > n))
+        err(`hours ${k}: ${x}, one short line`);
+    if (v.mid && !v.k) err(`hours ${k}: mid only where kitchens close (k)`);
+  }
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {

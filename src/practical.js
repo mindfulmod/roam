@@ -124,6 +124,7 @@ const PR_ORDER = [
   'wild',
   'safe',
   'eat',
+  'hours',
   'oldfood',
   'fair',
   'manners',
@@ -324,6 +325,8 @@ function prTiles(c) {
   );
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
   // Happy tummy (src/tummy.js): water, ice, fruit, street food, and what to do if it happens.
+  // When things open (src/hours.js): meal hours, the kitchen gap, shop hours, on a drawn day.
+  add('hours', 'eat', 'When things open', hoursHtml(c), ohFact(c), icon('clock'));
   add('tummy', 'eat', 'Happy tummy', tummyHtml(c), tmFact(c), icon('tummy'));
   // A drink here (src/drink.js): age, where, the street, buying it; or against the law.
   add('drink', 'eat', 'A drink here', drinkHtml(c), dkFact(c), icon('glass'));
