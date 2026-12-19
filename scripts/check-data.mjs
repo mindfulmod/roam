@@ -709,6 +709,38 @@ for (const id of meta.cityOrder) {
     if (typeof t !== 'string' || !t || t.length > 64) err(`lgbtq ${id}: one short line`);
   }
 }
+// A drink here (data/drink.json, src/drink.js): every guide country, known laws and street
+// words, ages 16-21, short lines; city lines name real cities.
+{
+  const dk = await readJson('data/drink.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  const short = (k, x, t, n) =>
+    t !== undefined &&
+    (typeof t !== 'string' || !t || t.length > n) &&
+    err(`drink ${k}: ${x} too long`);
+  if (!dk.checked) err('drink: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!dk.countries[k]) err(`drink: no entry for ${k}`);
+  for (const [k, v] of Object.entries(dk.countries)) {
+    if (!gc.countries[k]) err(`drink: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['age', 'ageNote', 'law', 'street', 'shop', 'note', 'fake', 'ram'].includes(x))
+        err(`drink ${k}: unknown key ${x}`);
+    if (!['open', 'licensed', 'resort', 'none'].includes(v.law)) err(`drink ${k}: law`);
+    if (v.law !== 'none') {
+      if (!Number.isInteger(v.age) || v.age < 16 || v.age > 21) err(`drink ${k}: age 16-21`);
+      if (!['ok', 'some', 'no'].includes(v.street)) err(`drink ${k}: street ok|some|no`);
+    }
+    short(k, 'ageNote', v.ageNote, 32);
+    short(k, 'shop', v.shop, 48);
+    short(k, 'note', v.note, 64);
+  }
+  for (const [id, t] of Object.entries(dk.cities || {})) {
+    if (!ids.has(id)) err(`drink: no city ${id}`);
+    short(id, 'line', t, 64);
+  }
+  for (const id of dk.ramSkip || []) if (!ids.has(id)) err(`drink: no city ${id}`);
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {

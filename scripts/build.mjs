@@ -49,6 +49,7 @@ const guide = await readJson('data/guide.json'),
   bugs = await readJson('data/bugs.json'),
   air = await readJson('data/air.json'),
   lgbtq = await readJson('data/lgbtq.json'),
+  drink = await readJson('data/drink.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
@@ -660,6 +661,7 @@ const CSS_FILES = [
   ['src/sun.css', true],
   ['src/pollen.css', true],
   ['src/tummy.css', true],
+  ['src/drink.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
@@ -732,6 +734,8 @@ const lateConsts = [
   `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
   // LGBTQ+ travellers (src/lgbtq.js): how open each country is, city scenes, sources.
   `const LGBTQ = ${JSON.stringify({ ...lgbtq, about: undefined })};`,
+  // A drink here (src/drink.js): alcohol age, where, the street, buying it, per country.
+  `const DRINK = ${JSON.stringify({ ...drink, about: undefined })};`,
   // Hay fever (src/pollen.js): pollen seasons by country and city.
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
