@@ -1223,13 +1223,15 @@
 .tl-early {
   margin: 14px 0 0;
 }
+/* A list item keeps the fold's triangle (a flex summary loses it and reads as plain text). */
 .tl-early > summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
+  display: list-item;
+  list-style-position: inside;
+  padding: 12px 0;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--teal);
   font-size: 14px;
+  font-weight: 600;
 }
 .tl-early[open] > summary {
   margin-bottom: 8px;
