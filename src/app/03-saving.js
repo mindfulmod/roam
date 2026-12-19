@@ -22,7 +22,7 @@ function tripLabel(id, short) {
       : `Add ${esc(C[id].name)} to trip`;
 }
 function cityAdd(id, small = false, short = false) {
-  return `<button class="${small ? 'iconbtn addcity' : 'btn light small tripadd'} ${inTrip(id) ? 'saved' : ''}" data-action="trip-toggle" data-id="${id}" ${short ? 'data-short="1"' : ''} aria-label="${inTrip(id) ? 'Remove' : 'Add'} ${esc(C[id].name)} ${inTrip(id) ? 'from' : 'to'} trip">${icon(inTrip(id) ? 'check' : 'plus')}${small ? '' : tripLabel(id, short)}</button>`;
+  return `<button class="${small ? 'iconbtn addcity' : 'btn light small tripadd'} ${inTrip(id) ? 'saved' : ''}" data-action="trip-toggle" data-id="${id}" ${short ? 'data-short="1"' : ''} aria-label="${inTrip(id) ? 'Remove' : 'Add'} ${esc(C[id].name)} ${inTrip(id) ? 'from' : 'to'} trip">${icon(inTrip(id) ? 'check' : 'plus')}${small ? '<span class="ac-w" aria-hidden="true">Trip</span>' : tripLabel(id, short)}</button>`;
 }
 function mapsPin(p) {
   return (

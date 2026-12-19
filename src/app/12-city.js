@@ -188,6 +188,37 @@ function seasonTips(p) {
     )
     .join('');
 }
+const CITY_TABS = [
+  ['places', 'Sights'],
+  ['food', 'Food'],
+  ['shop', 'Shopping'],
+  ['arrival', 'Practical'],
+  ['sources', 'Sources'],
+];
+// On a phone the section tabs sit a long scroll down, under the city's glance cards. A copy
+// rides under the top bar from the moment the cover scrolls away, so a first-time visitor sees
+// Food, Shopping and Practical exist; a tap goes straight to that list. It steps aside once the
+// real tabs reach the top (they stick there themselves).
+let cityJump = false;
+function cityJumpHtml(id, tab) {
+  return `<nav class="city-jump" aria-label="Jump to a section" hidden>${CITY_TABS.slice(0, 4)
+    .map(
+      ([k, t]) =>
+        `<button class="${tab === k ? 'active' : ''}" data-action="city-tab" data-id="${id}" data-tab="${k}" data-jump="1">${t}</button>`,
+    )
+    .join('')}</nav>`;
+}
+function cityJumpWatch() {
+  const bar = $('.city-jump'),
+    hero = $('.cityhero'),
+    tabs = $('.citytabs');
+  if (!bar || !hero || !tabs) return;
+  const top = parseFloat(getComputedStyle(tabs).top) || 0;
+  const show =
+    hero.getBoundingClientRect().bottom < top && tabs.getBoundingClientRect().top > top + 4;
+  if (bar.hidden === show) bar.hidden = !show;
+}
+addEventListener('scroll', cityJumpWatch, { passive: true });
 function cityTabHtml(c, tab) {
   if (tab === 'arrival' || tab === 'sources') return cityTabLegacy(c, tab);
   if (tab === 'shop')
@@ -202,7 +233,7 @@ function cityTabHtml(c, tab) {
         ['saved', 'Saved'],
       ]
     : [
-        ['see', 'Sights'],
+        ['see', 'Just sights'],
         ['all', 'Everything'],
         ['saved', 'Saved'],
       ];
@@ -381,7 +412,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityJumpHtml(id, tab)}${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
@@ -397,5 +428,6 @@ function renderCity(id, tab = 'places') {
       )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${moreLikeThis(c)}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
   qgAfterRender();
   wsAfterRender();
+  cityJumpWatch();
   if (tab === 'arrival') prAfterRender();
 }
