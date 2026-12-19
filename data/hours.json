@@ -1,0 +1,912 @@
+{
+  "about": "When things open (src/hours.js): usual meal hours and shop hours per country, as decimal hours 0-24 (24 = midnight). b/l/d breakfast, lunch, dinner [from, to]; k 1 = many kitchens close between lunch and dinner; s shops [open, close] on a weekday; g small shops shut [from, to] midday; mid what is open in between (with k); note one short line. Editor-written from Wikivoyage Eat/Buy and local guides; usual times, places vary. Sunday and holidays are in holidays.json.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Albania": {
+      "b": [7.5, 10],
+      "l": [12.5, 15.5],
+      "d": [19.5, 23],
+      "k": 0,
+      "s": [8, 21],
+      "g": [13, 17],
+      "note": "Small shops close 1–5 pm; cafés stay open."
+    },
+    "Argentina": {
+      "b": [8, 10.5],
+      "l": [13, 15.5],
+      "d": [21, 24],
+      "k": 1,
+      "s": [10, 20],
+      "g": [13, 17],
+      "mid": "Cafés and bakeries all afternoon",
+      "note": "Dinner before 9 pm means an empty room."
+    },
+    "Armenia": {
+      "b": [9, 11],
+      "l": [13, 16],
+      "d": [19.5, 23],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Australia": {
+      "b": [7, 10.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [9, 17.5],
+      "note": "Cafés close mid-afternoon, about 3 pm."
+    },
+    "Austria": {
+      "b": [7, 10],
+      "l": [11.5, 13.5],
+      "d": [18, 21.5],
+      "k": 1,
+      "s": [9, 18.5],
+      "mid": "Cafés and bakeries in between",
+      "note": "Shops close at 6 pm Saturdays."
+    },
+    "Azerbaijan": {
+      "b": [8.5, 11],
+      "l": [13, 15.5],
+      "d": [19.5, 23],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Bahamas": {
+      "b": [7, 10],
+      "l": [11.5, 14],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [9, 17]
+    },
+    "Belgium": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18.5, 21.5],
+      "k": 1,
+      "s": [10, 18.5],
+      "mid": "Frites stands and cafés in between"
+    },
+    "Belize": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 18]
+    },
+    "Bhutan": {
+      "b": [7, 9],
+      "l": [12, 14],
+      "d": [18.5, 21],
+      "k": 0,
+      "s": [9, 20]
+    },
+    "Bolivia": {
+      "b": [7, 10],
+      "l": [12, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [9, 19],
+      "g": [12.5, 14.5],
+      "note": "Small shops close for a long lunch."
+    },
+    "Bosnia and Herzegovina": {
+      "b": [7.5, 10],
+      "l": [12.5, 15.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [8, 21]
+    },
+    "Botswana": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Brazil": {
+      "b": [7, 10],
+      "l": [12, 14.5],
+      "d": [20, 23],
+      "k": 0,
+      "s": [10, 22],
+      "note": "Kilo buffets (por quilo) are the easy lunch."
+    },
+    "Bulgaria": {
+      "b": [7.5, 10],
+      "l": [12.5, 15],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [9.5, 20]
+    },
+    "Cambodia": {
+      "b": [6, 9],
+      "l": [11.5, 13.5],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 20]
+    },
+    "Canada": {
+      "b": [7, 10],
+      "l": [11.5, 14],
+      "d": [17.5, 22],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Chile": {
+      "b": [7, 10],
+      "l": [13, 15.5],
+      "d": [20, 23],
+      "k": 0,
+      "s": [10, 20],
+      "note": "\"Once\" is a tea-time snack, around 6 pm."
+    },
+    "China": {
+      "b": [7, 9],
+      "l": [11.5, 13.5],
+      "d": [17.5, 20.5],
+      "k": 1,
+      "s": [10, 22],
+      "mid": "Noodle and dumpling shops all day"
+    },
+    "Colombia": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [9, 19.5],
+      "note": "Set lunch (menú del día) is the cheap main meal."
+    },
+    "Cook Islands": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 17]
+    },
+    "Costa Rica": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18, 21],
+      "k": 0,
+      "s": [9, 19],
+      "note": "Days start early: breakfast from 6:30."
+    },
+    "Croatia": {
+      "b": [7.5, 10],
+      "l": [12.5, 15.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [8, 20],
+      "g": [13, 17],
+      "note": "Coast towns: small shops can close 1–5 pm in summer."
+    },
+    "Cuba": {
+      "b": [7, 10],
+      "l": [12, 15],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [9, 17],
+      "note": "Shops have little stock; paladares (private places) are best."
+    },
+    "Cyprus": {
+      "b": [7.5, 10],
+      "l": [12.5, 15],
+      "d": [20, 23],
+      "k": 0,
+      "s": [9, 19.5],
+      "g": [14, 17],
+      "note": "Small shops close Wednesday and Saturday afternoons."
+    },
+    "Czechia": {
+      "b": [7, 9.5],
+      "l": [11.5, 14],
+      "d": [18, 22],
+      "k": 0,
+      "s": [9, 20]
+    },
+    "Denmark": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 19]
+    },
+    "Dominican Republic": {
+      "b": [7, 10],
+      "l": [12, 14.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [9, 19]
+    },
+    "Ecuador": {
+      "b": [7, 10],
+      "l": [12.5, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [9, 19],
+      "note": "Set lunch (almuerzo) is the cheap main meal."
+    },
+    "Egypt": {
+      "b": [8, 11],
+      "l": [14, 17],
+      "d": [20, 24],
+      "k": 0,
+      "s": [10, 23],
+      "note": "Cairo eats and shops late, past midnight."
+    },
+    "Estonia": {
+      "b": [7, 9.5],
+      "l": [12, 15],
+      "d": [18, 22],
+      "k": 0,
+      "s": [10, 20]
+    },
+    "Ethiopia": {
+      "b": [7, 9.5],
+      "l": [12, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [8.5, 19],
+      "note": "Wednesdays and Fridays many menus are vegan (fasting days)."
+    },
+    "Faroe Islands": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 17.5],
+      "note": "Few places to eat outside Tórshavn; plan dinner."
+    },
+    "Fiji": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 17]
+    },
+    "Finland": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 19]
+    },
+    "France": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [19.5, 22],
+      "k": 1,
+      "s": [10, 19],
+      "g": [12.5, 14],
+      "mid": "Bakeries and brasseries in between",
+      "note": "Kitchens are strict: lunch past 2 pm is hard outside Paris."
+    },
+    "French Polynesia": {
+      "b": [7, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18.5, 21],
+      "k": 0,
+      "s": [7.5, 17.5],
+      "g": [11.5, 13.5],
+      "note": "Shops close for lunch; roulottes (food trucks) at night."
+    },
+    "Georgia": {
+      "b": [9, 11],
+      "l": [13, 16],
+      "d": [20, 24],
+      "k": 0,
+      "s": [10, 21],
+      "note": "Days start late; long dinners go past midnight."
+    },
+    "Germany": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [10, 20]
+    },
+    "Ghana": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Greece": {
+      "b": [7.5, 10],
+      "l": [13, 16],
+      "d": [20.5, 23.5],
+      "k": 0,
+      "s": [9, 21],
+      "g": [14.5, 17.5],
+      "note": "Small shops close afternoons on Mon, Wed and Sat."
+    },
+    "Guatemala": {
+      "b": [7, 10],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [9, 19]
+    },
+    "Honduras": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [9, 19]
+    },
+    "Hong Kong SAR": {
+      "b": [7.5, 10],
+      "l": [12, 14.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [11, 22],
+      "note": "Shops open late morning and stay open late."
+    },
+    "Hungary": {
+      "b": [7, 9.5],
+      "l": [12, 15],
+      "d": [18.5, 22],
+      "k": 0,
+      "s": [10, 19]
+    },
+    "Iceland": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [10, 18],
+      "note": "Outside Reykjavík, kitchens close early."
+    },
+    "India": {
+      "b": [8, 10.5],
+      "l": [13, 15],
+      "d": [20, 23],
+      "k": 0,
+      "s": [10.5, 21],
+      "note": "Days start later: many shops open about 10:30."
+    },
+    "Indonesia": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [10, 22]
+    },
+    "Iran": {
+      "b": [7.5, 10.5],
+      "l": [12.5, 15],
+      "d": [20, 22.5],
+      "k": 0,
+      "s": [9, 21],
+      "g": [13, 17],
+      "note": "Shops and bazaars close for a long midday break."
+    },
+    "Iraq": {
+      "b": [7.5, 10.5],
+      "l": [13, 15.5],
+      "d": [20, 23],
+      "k": 0,
+      "s": [9, 21],
+      "g": [13, 16.5]
+    },
+    "Ireland": {
+      "b": [7, 10],
+      "l": [12.5, 14.5],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [9, 18],
+      "note": "Pubs serve food until about 9 pm."
+    },
+    "Israel and Palestine": {
+      "b": [7, 10],
+      "l": [12, 15],
+      "d": [19, 23],
+      "k": 0,
+      "s": [9.5, 20],
+      "note": "In Israel most shops close Friday afternoon to Saturday night."
+    },
+    "Italy": {
+      "b": [7, 10],
+      "l": [12.5, 14.5],
+      "d": [19.5, 22.5],
+      "k": 1,
+      "s": [9.5, 19.5],
+      "g": [13, 16],
+      "mid": "Bars sell panini; pizza by the slice all day",
+      "note": "Breakfast is a coffee and pastry, standing at the bar."
+    },
+    "Jamaica": {
+      "b": [7, 10],
+      "l": [11.5, 14],
+      "d": [18.5, 22],
+      "k": 0,
+      "s": [9, 18]
+    },
+    "Japan": {
+      "b": [7, 9],
+      "l": [11, 14.5],
+      "d": [17.5, 22],
+      "k": 1,
+      "s": [10, 20],
+      "mid": "Konbini (corner shops) open day and night",
+      "note": "Ramen, soba and chain places often stay open all day."
+    },
+    "Jordan": {
+      "b": [7.5, 10.5],
+      "l": [13, 16],
+      "d": [20, 23],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Kazakhstan": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [10, 22]
+    },
+    "Kenya": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Laos": {
+      "b": [6, 9],
+      "l": [11.5, 13.5],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 20],
+      "note": "Night markets are the late choice."
+    },
+    "Latvia": {
+      "b": [7, 9.5],
+      "l": [12, 15],
+      "d": [18, 22],
+      "k": 0,
+      "s": [10, 20]
+    },
+    "Lithuania": {
+      "b": [7, 9.5],
+      "l": [12, 15],
+      "d": [18, 22],
+      "k": 0,
+      "s": [10, 20]
+    },
+    "Macau (China)": {
+      "b": [6.5, 9.5],
+      "l": [12, 14.5],
+      "d": [19, 22],
+      "k": 0,
+      "s": [10.5, 22]
+    },
+    "Madagascar": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Malaysia": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [10, 22],
+      "note": "Hawker stalls and mamak shops run late."
+    },
+    "Maldives": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [19, 22],
+      "k": 0,
+      "s": [9, 23],
+      "note": "Resorts set their own meal times."
+    },
+    "Malta": {
+      "b": [7.5, 10],
+      "l": [12.5, 14.5],
+      "d": [19.5, 22.5],
+      "k": 1,
+      "s": [9, 19],
+      "g": [13, 16],
+      "mid": "Pastizzi shops all day"
+    },
+    "Mauritius": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [9.5, 17.5]
+    },
+    "Mexico": {
+      "b": [8, 11],
+      "l": [14, 17],
+      "d": [20, 23],
+      "k": 0,
+      "s": [10, 21],
+      "note": "Comida, the main meal, is mid-afternoon."
+    },
+    "Montenegro": {
+      "b": [7.5, 10],
+      "l": [12.5, 15.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [8, 21],
+      "g": [13.5, 17],
+      "note": "Small coast shops may close in the afternoon heat."
+    },
+    "Morocco": {
+      "b": [8, 10.5],
+      "l": [12.5, 15],
+      "d": [19.5, 22.5],
+      "k": 0,
+      "s": [9.5, 21],
+      "g": [13, 15.5],
+      "note": "Medina stalls close for Friday midday prayer."
+    },
+    "Namibia": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Nepal": {
+      "b": [7, 9.5],
+      "l": [10.5, 12.5],
+      "d": [18.5, 21],
+      "k": 0,
+      "s": [10, 20],
+      "note": "Dal bhat, the main meal, comes late morning."
+    },
+    "Netherlands": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 18],
+      "note": "Lunch is a quick sandwich; dinner is early."
+    },
+    "New Zealand": {
+      "b": [7, 10.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [9, 17.5],
+      "note": "Cafés close mid-afternoon, about 3 pm."
+    },
+    "Nicaragua": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 18.5]
+    },
+    "North Macedonia": {
+      "b": [7.5, 10],
+      "l": [12.5, 15.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [8, 20]
+    },
+    "Norway": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 19]
+    },
+    "Oman": {
+      "b": [7.5, 10.5],
+      "l": [13, 16],
+      "d": [20, 23.5],
+      "k": 0,
+      "s": [9, 22],
+      "g": [13, 16.5],
+      "note": "Souks close for the hot afternoon."
+    },
+    "Panama": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [19, 22],
+      "k": 0,
+      "s": [9.5, 20]
+    },
+    "Paraguay": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [20, 23],
+      "k": 0,
+      "s": [8, 19],
+      "g": [12, 15],
+      "note": "Small shops close for a midday siesta."
+    },
+    "Peru": {
+      "b": [7, 10],
+      "l": [12.5, 15.5],
+      "d": [19.5, 22.5],
+      "k": 0,
+      "s": [10, 21],
+      "note": "Ceviche places close mid-afternoon."
+    },
+    "Philippines": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Poland": {
+      "b": [7, 9.5],
+      "l": [13, 16],
+      "d": [18, 22],
+      "k": 0,
+      "s": [10, 21]
+    },
+    "Portugal": {
+      "b": [7.5, 10],
+      "l": [12.5, 15],
+      "d": [19.5, 22.5],
+      "k": 1,
+      "s": [9.5, 19.5],
+      "g": [13, 15],
+      "mid": "Pastry shops (pastelarias) all day"
+    },
+    "Puerto Rico": {
+      "b": [7, 10],
+      "l": [12, 14.5],
+      "d": [19, 22],
+      "k": 0,
+      "s": [10, 21],
+      "note": "San Juan eats later than the mainland US."
+    },
+    "Qatar": {
+      "b": [7.5, 10.5],
+      "l": [13, 16],
+      "d": [20, 23.5],
+      "k": 0,
+      "s": [10, 22],
+      "g": [12, 16],
+      "note": "Small shops close midday; malls stay open."
+    },
+    "Romania": {
+      "b": [7, 9.5],
+      "l": [13, 16],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [10, 20]
+    },
+    "Rwanda": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Samoa": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 17],
+      "note": "Sunday almost everything closes after church."
+    },
+    "Saudi Arabia": {
+      "b": [7.5, 10.5],
+      "l": [13, 16],
+      "d": [20.5, 24],
+      "k": 0,
+      "s": [10, 23],
+      "g": [12.5, 16],
+      "note": "Some small shops close briefly at prayer times."
+    },
+    "Senegal": {
+      "b": [7, 9.5],
+      "l": [13.5, 15.5],
+      "d": [20, 22.5],
+      "k": 0,
+      "s": [9, 19],
+      "g": [13, 15.5],
+      "note": "Small shops close for lunch and the Friday prayer."
+    },
+    "Serbia": {
+      "b": [7.5, 10],
+      "l": [13, 16],
+      "d": [20, 23.5],
+      "k": 0,
+      "s": [8, 21]
+    },
+    "Seychelles": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [8.5, 17],
+      "note": "Victoria shops close at noon Saturdays."
+    },
+    "Singapore": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18.5, 22],
+      "k": 0,
+      "s": [10, 22],
+      "note": "Hawker centres: many stalls shut one day a week."
+    },
+    "Slovakia": {
+      "b": [7, 9.5],
+      "l": [11.5, 14],
+      "d": [18, 22],
+      "k": 0,
+      "s": [9, 19]
+    },
+    "Slovenia": {
+      "b": [7, 9.5],
+      "l": [12, 15],
+      "d": [18.5, 22],
+      "k": 0,
+      "s": [8, 19.5]
+    },
+    "South Africa": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [9, 18],
+      "note": "Malls open longer; small towns close at 1 pm Saturdays."
+    },
+    "South Korea": {
+      "b": [7.5, 9.5],
+      "l": [11.5, 15],
+      "d": [17, 21.5],
+      "k": 1,
+      "s": [10.5, 22],
+      "mid": "Corner shops open day and night",
+      "note": "Kimbap and chain places often stay open all day."
+    },
+    "Spain": {
+      "b": [8, 10.5],
+      "l": [14, 16],
+      "d": [21, 23.5],
+      "k": 1,
+      "s": [10, 21],
+      "g": [14, 17],
+      "mid": "Tapas bars serve all afternoon",
+      "note": "Big shops and malls stay open through lunch."
+    },
+    "Sri Lanka": {
+      "b": [7, 9.5],
+      "l": [12, 14.5],
+      "d": [19, 21.5],
+      "k": 0,
+      "s": [9, 19]
+    },
+    "Sweden": {
+      "b": [7, 9.5],
+      "l": [11, 13.5],
+      "d": [17.5, 21.5],
+      "k": 0,
+      "s": [10, 19]
+    },
+    "Switzerland": {
+      "b": [7, 10],
+      "l": [11.5, 13.5],
+      "d": [18, 21.5],
+      "k": 1,
+      "s": [9, 18.5],
+      "mid": "Station shops open late and on Sundays",
+      "note": "Shops close at 5 pm Saturdays."
+    },
+    "Taiwan": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [17.5, 21],
+      "k": 0,
+      "s": [11, 22],
+      "note": "Night markets run about 5 pm to midnight."
+    },
+    "Tanzania": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "Thailand": {
+      "b": [6.5, 9.5],
+      "l": [11.5, 13.5],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [10, 22],
+      "note": "Street food runs from dawn to late night."
+    },
+    "Tunisia": {
+      "b": [7.5, 10],
+      "l": [12.5, 14.5],
+      "d": [19.5, 22.5],
+      "k": 0,
+      "s": [9, 19.5],
+      "g": [13, 15.5]
+    },
+    "Türkiye": {
+      "b": [8, 11],
+      "l": [12, 14.5],
+      "d": [19, 22.5],
+      "k": 0,
+      "s": [9.5, 21],
+      "note": "Lokanta (canteens) serve ready dishes all day."
+    },
+    "Uganda": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    },
+    "United Arab Emirates": {
+      "b": [7.5, 10.5],
+      "l": [13, 16],
+      "d": [20, 23.5],
+      "k": 0,
+      "s": [10, 22],
+      "note": "Malls open till late; small shops may close 1–4 pm."
+    },
+    "United Kingdom": {
+      "b": [7, 10],
+      "l": [12, 14],
+      "d": [18, 22],
+      "k": 0,
+      "s": [9, 17.5],
+      "note": "Pubs serve food all day; big city shops open later."
+    },
+    "United States": {
+      "b": [7, 10],
+      "l": [11.5, 14],
+      "d": [17.5, 22],
+      "k": 0,
+      "s": [10, 21],
+      "note": "Diners and big-city places serve late; small towns close early."
+    },
+    "Uruguay": {
+      "b": [7, 10],
+      "l": [13, 15.5],
+      "d": [21, 24],
+      "k": 1,
+      "s": [10, 20],
+      "mid": "Cafés and chivito bars all day"
+    },
+    "Uzbekistan": {
+      "b": [7, 9.5],
+      "l": [12, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [9, 19],
+      "note": "Plov is a lunch dish: it can be gone by 2 pm."
+    },
+    "Vanuatu": {
+      "b": [7, 9.5],
+      "l": [12, 14],
+      "d": [18, 21],
+      "k": 0,
+      "s": [8, 17]
+    },
+    "Vietnam": {
+      "b": [6, 9],
+      "l": [11.5, 13.5],
+      "d": [18, 21.5],
+      "k": 0,
+      "s": [8, 22],
+      "note": "Phở is breakfast; stalls can sell out by 10 am."
+    },
+    "Zimbabwe": {
+      "b": [7, 9.5],
+      "l": [12.5, 14.5],
+      "d": [18.5, 21.5],
+      "k": 0,
+      "s": [8.5, 17.5]
+    }
+  }
+}

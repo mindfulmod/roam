@@ -450,6 +450,9 @@ function rdMoment(here, d, i, date, arriving) {
     put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d));
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
+    // Lunch before kitchens close, dinner late or early, at the hour there (src/hours.js).
+    const oh = ohToday(here);
+    put(oh.lead, 'food', 'Meal times', oh.html);
     // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).
     put(h < 12, 'shirt', 'Wear today', etTodayHtml(here, d));
   }
