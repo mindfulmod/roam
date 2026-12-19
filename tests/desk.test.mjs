@@ -98,3 +98,18 @@ test('desktop: the feed shows Needs you beside the stream', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('desktop: the trip plan steps and How the trip feels sit side by side', async () => {
+  const page = await openApp(browser, origin, {
+    viewport: { width: 1440, height: 900 },
+    hash: '#/trip',
+    state: { trip: ['tokyo', 'kyoto'], days: { tokyo: 3, kyoto: 2 }, startDate: '2027-07-10' },
+  });
+  await page.waitForSelector('.triptab > .tf-card');
+  const steps = await box(page, '.triptab > .ps-card'),
+    feel = await box(page, '.triptab > .tf-card');
+  assert.ok(feel.l > steps.l + steps.w, 'How the trip feels is not beside the steps');
+  assert.ok(Math.abs(feel.t - steps.t) < 10);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
