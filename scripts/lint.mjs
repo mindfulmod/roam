@@ -68,6 +68,7 @@ const [app] = await lint('script', {
   LGBTQ: 'readonly',
   DRINK: 'readonly',
   SMOKE: 'readonly',
+  DRONE: 'readonly',
   BAG: 'readonly',
   WILD: 'readonly',
   STRIKE: 'readonly',

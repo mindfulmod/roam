@@ -894,6 +894,30 @@ for (const id of meta.cityOrder) {
         err(`care ${k}: ${x}, one short line (${n})`);
   }
 }
+// Flying a drone (data/drone.json, src/drone.js): every guide country once, known words, short
+// lines, official pages only on https. Drone facts live here, not in the guide's rules.
+{
+  const dr = await readJson('data/drone.json'),
+    gc = await readJson('data/guide.json');
+  if (!dr.checked) err('drone: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!dr.countries[k]) err(`drone: no entry for ${k}`);
+  for (const [k, v] of Object.entries(dr.countries)) {
+    if (!gc.countries[k]) err(`drone: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['d', 'w', 'eu', 'note', 'park', 'src'].includes(x)) err(`drone ${k}: unknown key ${x}`);
+    if (!['no', 'permit', 'small', 'rules'].includes(v.d)) err(`drone ${k}: d no|permit|small|rules`);
+    if (v.w !== undefined && (v.d !== 'rules' || ![0, 100, 250].includes(v.w)))
+      err(`drone ${k}: w 0, 100 or 250, only with rules`);
+    if (v.eu && v.d !== 'rules') err(`drone ${k}: eu only with rules`);
+    for (const f of ['note', 'park'])
+      if (v[f] !== undefined && (typeof v[f] !== 'string' || !v[f] || v[f].length > 64))
+        err(`drone ${k}: ${f}, one short line`);
+    if (v.src !== undefined && !/^https:\/\//.test(v.src)) err(`drone ${k}: src https`);
+  }
+  for (const [k, v] of Object.entries(gc.countries))
+    for (const r of v.rules || [])
+      if (/drone/i.test(r)) err(`guide ${k}: drone rule belongs in data/drone.json: ${r}`);
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {
