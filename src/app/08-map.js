@@ -133,7 +133,7 @@ function renderMap(id = '') {
   if (S.street && navigator.onLine) enableStreet();
   renderMapPins(true);
   drawAtlasLabels();
-  if (!WORLD) worldReady.then(() => map && drawAtlasLabels());
+  if (!WORLD) worldReady().then(() => map && drawAtlasLabels());
   if (id === 'trip' && S.trip.length) {
     const pts = S.trip.map((id) => [C[id].lat, C[id].lon]);
     if (pts.length > 1) {
