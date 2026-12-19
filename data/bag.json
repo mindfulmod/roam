@@ -1,0 +1,244 @@
+{
+  "about": "Food in your bag at the border (src/bag.js). Only countries with rules worth knowing. lvl 1: no meat, dairy or most fresh fruit from outside (EU, EEA, Switzerland, UK); lvl 2: declare all food, fines on the spot. meat/dairy/fruit: no | declare | ok. fine: one short line. note: one short line. cities: one line. Sources: EU personal imports rules, gov.uk, DAFF Australia, MPI NZ, MAFF Japan, CBP, SAG Chile; checked Dec 2026.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Australia": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no",
+      "fine": "Fines; your visa can be cancelled",
+      "note": "Declare all food, even a sandwich. Bins wait before the desk."
+    },
+    "Austria": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Belgium": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Bulgaria": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Chile": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "declare",
+      "fruit": "no",
+      "fine": "Fines if you don’t declare it",
+      "note": "Declare all food; even an apple from the plane counts."
+    },
+    "Cook Islands": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "declare",
+      "fruit": "no",
+      "fine": "Fines if you don’t declare it",
+      "note": "Declare all food on the arrival card."
+    },
+    "Croatia": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Cyprus": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Czechia": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Denmark": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Estonia": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Finland": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "France": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Germany": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Greece": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Hungary": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Ireland": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Italy": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Japan": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "ok",
+      "fruit": "no",
+      "fine": "Up to ¥3 million or prison for meat",
+      "note": "No meat at all: jerky, sausage, even meat in instant noodles."
+    },
+    "Lithuania": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Malta": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Netherlands": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "New Zealand": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "declare",
+      "fruit": "no",
+      "fine": "NZ$400 on the spot if not declared",
+      "note": "Declare all food, and clean mud off your hiking boots."
+    },
+    "Norway": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Poland": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Portugal": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Romania": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Slovakia": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Slovenia": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "South Korea": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "ok",
+      "fruit": "no",
+      "fine": "Big fines for meat not declared"
+    },
+    "Spain": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Sweden": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Switzerland": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no"
+    },
+    "Taiwan": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "ok",
+      "fruit": "no",
+      "fine": "NT$200,000 for pork; entry refused if unpaid",
+      "note": "Pork is the big one: snacks, mooncakes and noodles with pork."
+    },
+    "United Kingdom": {
+      "lvl": 1,
+      "meat": "no",
+      "dairy": "no",
+      "fruit": "no",
+      "note": "Since 2025 this goes for meat and cheese from the EU too."
+    },
+    "United States": {
+      "lvl": 2,
+      "meat": "no",
+      "dairy": "ok",
+      "fruit": "no",
+      "fine": "Fines if you don’t declare it",
+      "note": "Tick yes for food on the form; hard cheese and baked things are fine."
+    }
+  },
+  "cities": {
+    "galapagos": "Islands check bags again: no fresh food, seeds or soil.",
+    "honolulu": "Flying out to the mainland, bags are checked for fruit.",
+    "hilo": "Flying out to the mainland, bags are checked for fruit.",
+    "maui": "Flying out to the mainland, bags are checked for fruit."
+  }
+}

@@ -33,6 +33,7 @@ const RD_DUE = {
   lgbtq: 14,
   drink: 3,
   smoke: 7,
+  bag: 2,
   pollen: 7,
   away: 14,
   quake: 3,
@@ -184,6 +185,9 @@ function rdItems() {
   // A trip country that bans vapes (src/smoke.js).
   const smoke = typeof smReadyRow === 'function' ? smReadyRow() : null;
   if (smoke) rows.push(smoke);
+  // A trip country that wants all food declared at the border (src/bag.js).
+  const bag = typeof bgReadyRow === 'function' ? bgReadyRow() : null;
+  if (bag) rows.push(bag);
   // Pollen seasons on the trip's dates: hay fever tablets (src/pollen.js).
   const pollen = typeof poReadyRow === 'function' ? poReadyRow() : null;
   if (pollen) rows.push(pollen);
