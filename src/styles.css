@@ -10584,3 +10584,90 @@ img.tl-photo,
     padding: 0 14px;
   }
 }
+
+/* Add to trip on a card says what it adds to: "+ Trip" / "✓ Trip", not a bare plus that could
+   mean save, more or zoom. */
+.iconbtn.addcity,
+.cityimage .iconbtn.addcity {
+  width: auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px 0 9px;
+  gap: 4px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.iconbtn.addcity .icon {
+  width: 16px;
+  height: 16px;
+}
+.iconbtn.addcity::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.maplistitem .iconbtn.addcity,
+.map-popup .iconbtn.addcity {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .map-card .map-popup .actions .iconbtn.addcity {
+    width: auto;
+    height: 46px;
+    padding: 0 14px 0 11px;
+  }
+}
+/* On city cards it sits at the photo's foot, clear of the best-months tag along the top. */
+.cityimage .iconbtn.addcity {
+  top: auto;
+  bottom: 10px;
+  right: 10px;
+}
+
+/* City page: the section tabs ride under the top bar before the real ones are reached. */
+.city-jump {
+  display: none;
+}
+@media (max-width: 760px) {
+  .city-jump:not([hidden]) {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: space-around;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 14px #22201d14;
+    animation: city-jump-in 0.18s ease-out;
+  }
+  .city-jump button {
+    flex: 1;
+    min-height: 46px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .city-jump button.active {
+    color: var(--teal);
+    border-color: var(--teal);
+  }
+}
+@keyframes city-jump-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-jump:not([hidden]) {
+    animation: none;
+  }
+}
