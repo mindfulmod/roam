@@ -134,6 +134,8 @@ const ICONS = {
   },
   // A drink here (src/drink.js): a wine glass.
   glass: { d: 'M7 3.5h10l-.4 4.8a4.6 4.6 0 0 1-9.2 0ZM12 13v7.5M8.5 20.5h7', a: 'M7.4 7h9.2' },
+  // Smoking and vapes (src/smoke.js): a cigarette with a wisp.
+  smoke: { d: 'M3.5 15.5h14v3.5h-14Z', a: 'M17.5 15.5h3v3.5h-3M18 12.5c-1.6-1.4.8-2.8-.6-4.4M15 12.5c-1.2-1 .6-2-.4-3' },
   cloud: {
     d: 'M7.2 18.5a4.3 4.3 0 0 1-.7-8.55 5.8 5.8 0 0 1 11.1-1.2 4.9 4.9 0 0 1 .3 9.75Z',
     a: 'M9.6 14.6a2.6 2.6 0 0 1 2.6-2.6',

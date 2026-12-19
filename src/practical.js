@@ -116,6 +116,7 @@ const PR_ORDER = [
   'bugs',
   'air',
   'legs',
+  'smoke',
   'safe',
   'eat',
   'oldfood',
@@ -296,6 +297,8 @@ function prTiles(c) {
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
+  // Smoking and vapes (src/smoke.js): vape bans, marked smoking spots, flying with a vape.
+  add('smoke', 'days', 'Smoking and vapes', smokeHtml(c), smFact(c), icon('smoke'));
   // Up high (src/high.js): a city at 1,500 m or more, or one with sights high above it.
   add('high', 'arrive', 'Up high', highHtml(c), hiFact(c), icon('peak'));
   add(

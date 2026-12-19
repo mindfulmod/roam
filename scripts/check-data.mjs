@@ -741,6 +741,28 @@ for (const id of meta.cityOrder) {
   }
   for (const id of dk.ramSkip || []) if (!ids.has(id)) err(`drink: no city ${id}`);
 }
+// Smoking and vapes (data/smoke.json, src/smoke.js): guide countries, known vape words, short
+// lines; city lines name real cities.
+{
+  const sm = await readJson('data/smoke.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, '')));
+  if (!sm.checked) err('smoke: no checked date');
+  for (const [k, v] of Object.entries(sm.countries)) {
+    if (!gc.countries[k]) err(`smoke: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['vape', 'smoke'].includes(x)) err(`smoke ${k}: unknown key ${x}`);
+    if (v.vape !== undefined && !['no', 'sale', 'rx'].includes(v.vape))
+      err(`smoke ${k}: vape no|sale|rx`);
+    if (v.smoke !== undefined && (typeof v.smoke !== 'string' || !v.smoke || v.smoke.length > 64))
+      err(`smoke ${k}: smoke, one short line`);
+    if (!v.vape && !v.smoke) err(`smoke ${k}: nothing to say`);
+  }
+  for (const [id, t] of Object.entries(sm.cities || {})) {
+    if (!ids.has(id)) err(`smoke: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`smoke ${id}: one short line`);
+  }
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {
