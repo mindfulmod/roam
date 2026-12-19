@@ -1941,6 +1941,61 @@ for (const id of meta.cityOrder) {
     if (v[2] !== undefined && (!v[2] || v[2].length > 80)) err(`${w}: easier, one short line`);
   }
 }
+// Holidays and days off (data/holidays.json, src/holidays.js): every guide country has days,
+// dates are real and in order, week and big-week keys are ones the app words, and the dates still
+// reach a year ahead (else run scripts/holiday-dates.py again).
+{
+  const hd = await readJson('data/holidays.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder),
+    WEEK = ['sun', 'sunsoft', 'mon', 'montue', 'fri', 'frinoon', 'shabbat'],
+    SEASON = [
+      'jp-gw',
+      'jp-obon',
+      'jp-ny',
+      'cn-gw',
+      'cn-may',
+      'lny',
+      'chuseok',
+      'ramadan',
+      'ramadan2',
+      'holy',
+      'ferragosto',
+      'aout',
+      'thanks',
+    ],
+    iso = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T12:00:00Z'));
+  const ahead = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+  const days = (w, list) => {
+    let last = '';
+    for (const x of list) {
+      if (!Array.isArray(x) || !iso(x[0]) || !x[1] || x[1].length > 70)
+        err(`${w}: [date, name, flags?] ${JSON.stringify(x)}`);
+      if (x[2] !== undefined && !/^b?e?$/.test(x[2])) err(`${w}: flags b|e`);
+      if (x[0] < last) err(`${w}: dates out of order at ${x[0]}`);
+      last = x[0];
+    }
+  };
+  for (const k of Object.keys(gc.countries))
+    if (!hd.countries[k]) err(`holidays: no entry for ${k}`);
+  for (const [k, v] of Object.entries(hd.countries)) {
+    const w = `holidays ${k}`;
+    if (!['shut', 'mixed', 'open'].includes(v.on)) err(`${w}: on shut|mixed|open`);
+    if (!v.d?.length) err(`${w}: no days`);
+    days(w, v.d || []);
+    if (v.d?.length && v.d.at(-1)[0] < ahead)
+      warn(`${w}: dates end ${v.d.at(-1)[0]}, run scripts/holiday-dates.py`);
+    for (const x of v.w || []) if (!WEEK.includes(x)) err(`${w}: unknown week ${x}`);
+    for (const x of v.s || [])
+      if (!iso(x[0]) || !iso(x[1]) || x[0] > x[1] || !SEASON.includes(x[2]))
+        err(`${w}: season ${JSON.stringify(x)}`);
+  }
+  for (const [id, v] of Object.entries(hd.cities)) {
+    if (!ids.has(id)) err(`holidays ${id}: no such city`);
+    days(`holidays ${id}`, v);
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(

@@ -98,6 +98,7 @@ const PR_ORDER = [
   'entry',
   'wx',
   'events',
+  'hol',
   'money',
   'oldcash',
   'connect',
@@ -218,6 +219,8 @@ function prTiles(c) {
   );
   const ev = cityEvents(c);
   add('events', 'before', 'Festivals', ev, prNextEvent(c), icon('star'));
+  // Holidays and days off (src/holidays.js): shut doors and full trains, on your dates.
+  add('hol', 'before', 'Holidays and days off', holidaysHtml(c), hdFact(c), icon('calendar'));
   // Arriving
   // Food in your bag (src/bag.js): meat, cheese, fruit at the border; declare it all where strict.
   add('bag', 'arrive', 'Food in your bag', bagHtml(c), bgFact(c), icon('bag'));

@@ -64,7 +64,8 @@ const guide = await readJson('data/guide.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
   connect = await readJson('data/connect.json'),
-  drive = await readJson('data/drive.json');
+  drive = await readJson('data/drive.json'),
+  holidays = await readJson('data/holidays.json');
 // Travel days between two cities (data/moves.json, src/moveday.js): each city keeps the moves
 // that start or end there, by the other city's id, and its country's kit (check-out, bags).
 for (const [key, m] of Object.entries(moves.legs)) {
@@ -131,6 +132,16 @@ for (const c of cities) {
   // With kids (data/kids.json, src/kids.js): the country's lines and the city's sights for kids.
   const kd = kids.countries[c.country];
   if (kd) c.kids = { ...kd, places: kids.places[c.id] || [] };
+  // Holidays and days off (data/holidays.json, src/holidays.js): the country's days with the
+  // city's region's own, the big weeks and the weekly rhythm.
+  const hd = holidays.countries[c.country];
+  if (hd) {
+    const own = holidays.cities[c.id] || [];
+    c.hol = {
+      ...hd,
+      d: own.length ? [...hd.d, ...own].sort((x, y) => x[0].localeCompare(y[0])) : hd.d,
+    };
+  }
   if (guide.countries[c.country]) c.countryGuide = guide.countries[c.country];
   // At the border (data/entry.json, src/entry.js): visa, passport date, arrival forms.
   if (entry.countries[c.country]) c.entry = entry.countries[c.country];
@@ -374,6 +385,7 @@ const CITY_DETAIL = [
   'solo',
   'loo',
   'drive',
+  'hol',
   'kids',
   'entry',
   'leave',
@@ -673,6 +685,7 @@ const CSS_FILES = [
   ['src/strike.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
+  ['src/holidays.css', true],
   ['src/kids.css', true],
   ['src/gentle.css', true],
   ['src/entry.css', true],

@@ -45,6 +45,7 @@ const RD_DUE = {
   airport: 3,
   pack: 3,
   weather: 14,
+  hol: 30,
   forms: 3,
   offline: 2,
 };
@@ -196,6 +197,9 @@ function rdItems() {
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
+  // Holidays, big weeks and shut Sundays on the trip's dates (src/holidays.js).
+  const hol = typeof hdReadyRow === 'function' ? hdReadyRow() : null;
+  if (hol) rows.push(hol);
   // Early light, hot nights, a dawn call or loud streets on the trip (src/sleep.js).
   const sleep = slReadyRow();
   if (sleep) rows.push(sleep);
@@ -429,6 +433,9 @@ function rdMoment(here, d, i, date, arriving) {
         date,
       );
     put(true, 'calendar', 'Shut today', shut);
+    // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
+    const hol = hdTodayHtml(here, date) || '';
+    put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     put(am, 'clock', 'Crowds', early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
@@ -483,6 +490,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
+  // Shops shut tomorrow: buy water and snacks today (src/holidays.js).
+  put(eve, 'bag', 'Tomorrow', hdTomorrowHtml(here, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
   put(h >= 19, 'moon', 'Tonight', slTodayHtml(here, d, i, date));
   return { now: now.join(''), more };
