@@ -466,6 +466,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(true, 'shirt', 'Wash day', cwTodayHtml(here, i));
   // Mosquito months: repellent in the morning for dengue, before dusk elsewhere (src/bugs.js).
   put(bbTodayNow(here), 'drop', 'Mosquitoes', bbTodayHtml(here, date));
+  // A beach among today's stops: the flag to read, the lifeguards (src/beach.js).
+  put(h < 15, 'wave', 'Beach', bcTodayHtml(here, d));
   // The air forecast: a chip when it passes AQI 100, filled in when it comes; else a hazy season
   // line in More (src/air.js).
   put(true, 'cloud', 'Air', aqTodayHtml(here, date));

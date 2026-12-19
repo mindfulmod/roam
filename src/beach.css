@@ -1,0 +1,155 @@
+/* At the beach (src/beach.js): beach photo chips, drawn flags, the rip drawing, short lines. */
+.bccard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.bc-pic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bc-pic .bc-red {
+  fill: #d23b2a;
+  stroke: #d23b2a;
+}
+.bc-pic path.bc-red[d^='M24'] {
+  fill: none;
+}
+.bc-pic .bc-yel {
+  fill: #f2c230;
+  stroke: #f2c230;
+}
+.bc-pic .bc-grn {
+  fill: #2f9e5b;
+  stroke: #2f9e5b;
+}
+.bc-pic .bc-pur {
+  fill: #7a4bc2;
+  stroke: #7a4bc2;
+}
+.bc-pic .bc-sand {
+  stroke: #d9b26f;
+}
+.bc-pic .bc-acc {
+  stroke: var(--teal-fill);
+}
+.bc-spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.bc-spot {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bc-spot img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.bc-spot span {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.bc-flags {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.bc-flags li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.bc-flags span {
+  display: grid;
+}
+.bc-flags b {
+  font-size: 15px;
+}
+.bc-flags small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.bc-rip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+}
+.bc-rip .bc-pic {
+  width: 52px;
+  height: 52px;
+}
+.bc-rip span {
+  display: grid;
+  gap: 2px;
+}
+.bc-rip small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.bc-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.bc-line .icon {
+  flex: none;
+  margin-top: 1px;
+}
+.bc-today {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  border: 1px dashed var(--perf);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bc-today > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.bc-today small {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 360px) {
+  .bccard {
+    padding: 14px 14px 10px;
+  }
+}
