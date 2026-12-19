@@ -763,6 +763,34 @@ for (const id of meta.cityOrder) {
     if (typeof t !== 'string' || !t || t.length > 64) err(`smoke ${id}: one short line`);
   }
 }
+// Food in your bag (data/bag.json, src/bag.js): guide countries, lvl 1|2, known words, short
+// lines; city lines name real cities.
+{
+  const bg = await readJson('data/bag.json'),
+    gc = await readJson('data/guide.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    words = ['no', 'declare', 'ok'];
+  if (!bg.checked) err('bag: no checked date');
+  for (const [k, v] of Object.entries(bg.countries)) {
+    if (!gc.countries[k]) err(`bag: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['lvl', 'meat', 'dairy', 'fruit', 'fine', 'note'].includes(x))
+        err(`bag ${k}: unknown key ${x}`);
+    if (![1, 2].includes(v.lvl)) err(`bag ${k}: lvl 1|2`);
+    for (const x of ['meat', 'dairy', 'fruit'])
+      if (!words.includes(v[x])) err(`bag ${k}: ${x} no|declare|ok`);
+    for (const [x, n] of [
+      ['fine', 48],
+      ['note', 72],
+    ])
+      if (v[x] !== undefined && (typeof v[x] !== 'string' || !v[x] || v[x].length > n))
+        err(`bag ${k}: ${x} too long`);
+  }
+  for (const [id, t] of Object.entries(bg.cities || {})) {
+    if (!ids.has(id)) err(`bag: no city ${id}`);
+    if (typeof t !== 'string' || !t || t.length > 64) err(`bag ${id}: one short line`);
+  }
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {

@@ -101,6 +101,7 @@ const PR_ORDER = [
   'money',
   'oldcash',
   'connect',
+  'bag',
   'arrive',
   'oldin',
   'stay',
@@ -216,6 +217,8 @@ function prTiles(c) {
   const ev = cityEvents(c);
   add('events', 'before', 'Festivals', ev, prNextEvent(c), icon('star'));
   // Arriving
+  // Food in your bag (src/bag.js): meat, cheese, fruit at the border; declare it all where strict.
+  add('bag', 'arrive', 'Food in your bag', bagHtml(c), bgFact(c), icon('bag'));
   const arr = arriveHtml(c);
   add(
     'arrive',

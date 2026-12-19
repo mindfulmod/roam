@@ -51,6 +51,7 @@ const guide = await readJson('data/guide.json'),
   lgbtq = await readJson('data/lgbtq.json'),
   drink = await readJson('data/drink.json'),
   smoke = await readJson('data/smoke.json'),
+  bag = await readJson('data/bag.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
@@ -664,6 +665,7 @@ const CSS_FILES = [
   ['src/tummy.css', true],
   ['src/drink.css', true],
   ['src/smoke.css', true],
+  ['src/bag.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
@@ -740,6 +742,8 @@ const lateConsts = [
   `const DRINK = ${JSON.stringify({ ...drink, about: undefined })};`,
   // Smoking and vapes (src/smoke.js): vape bans and smoking spots, where there is something to know.
   `const SMOKE = ${JSON.stringify({ ...smoke, about: undefined })};`,
+  // Food in your bag (src/bag.js): meat, cheese, fruit and declaring at strict borders.
+  `const BAG = ${JSON.stringify({ ...bag, about: undefined })};`,
   // Hay fever (src/pollen.js): pollen seasons by country and city.
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
