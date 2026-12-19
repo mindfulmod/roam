@@ -55,6 +55,7 @@ const guide = await readJson('data/guide.json'),
   wild = await readJson('data/wild.json'),
   strike = await readJson('data/strike.json'),
   hours = await readJson('data/hours.json'),
+  care = await readJson('data/care.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
@@ -687,6 +688,7 @@ const CSS_FILES = [
   ['src/dusk.css', true],
   ['src/strike.css', true],
   ['src/hours.css', true],
+  ['src/care.css', true],
   ['src/quake.css', true],
   ['src/beach.css', true],
   ['src/drive.css', true],
@@ -773,6 +775,8 @@ const lateConsts = [
   `const STRIKE = ${JSON.stringify({ ...strike, about: undefined })};`,
   // When things open (src/hours.js): meal and shop hours per country.
   `const HOURS = ${JSON.stringify({ ...hours, about: undefined })};`,
+  // Pharmacy and doctor (src/care.js): the sign, the pharmacist, late, a doctor, per country.
+  `const CARE = ${JSON.stringify({ ...care, about: undefined })};`,
   // Hay fever (src/pollen.js): pollen seasons by country and city.
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.

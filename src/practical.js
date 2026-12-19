@@ -134,6 +134,7 @@ const PR_ORDER = [
   'lgbtq',
   'kids',
   'help',
+  'care',
   'quake',
   'leave',
   'oldbuy',
@@ -326,6 +327,8 @@ function prTiles(c) {
   add('solo', 'eat', 'On your own', soloHtml(c), c.solo ? SO_EAT[c.solo.eat][1] : '', icon('solo'));
   // Happy tummy (src/tummy.js): water, ice, fruit, street food, and what to do if it happens.
   // When things open (src/hours.js): meal hours, the kitchen gap, shop hours, on a drawn day.
+  // Pharmacy and doctor (src/care.js): the sign to look for, the pharmacist, late, a doctor.
+  add('care', 'leave', 'Pharmacy and doctor', careHtml(c), phFact(c), icon('pill'));
   add('hours', 'eat', 'When things open', hoursHtml(c), ohFact(c), icon('clock'));
   add('tummy', 'eat', 'Happy tummy', tummyHtml(c), tmFact(c), icon('tummy'));
   // A drink here (src/drink.js): age, where, the street, buying it; or against the law.
