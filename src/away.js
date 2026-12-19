@@ -50,11 +50,19 @@ function awList() {
   });
 }
 
-function awRowHtml(list, left) {
-  return `<ul class="aw-list">${list
+// The small ticks inside a row. Plan B (src/planb.js) uses the same list with its own prefix
+// and the words the row shows when none or all are done.
+function awRowHtml(
+  list,
+  left,
+  pre = 'aw',
+  done = 'Home is sorted',
+  none = 'Mail, a key, plants, the heating',
+) {
+  return `<ul class="aw-list" data-done="${esc(done)}" data-none="${esc(none)}">${list
     .map((x) => {
       const soon = !x.on && left != null && left <= x.due;
-      return `<li class="aw-item${x.on ? ' done' : ''}${soon ? ' soon' : ''}"><label><input type="checkbox" data-checklist="aw-${x.id}" ${x.on ? 'checked' : ''}><span class="aw-box" aria-hidden="true">${icon('check')}</span><span class="aw-ico">${icon(x.ico)}</span><span class="aw-what">${esc(x.title)}<small>${esc(x.note)}</small></span></label></li>`;
+      return `<li class="aw-item${x.on ? ' done' : ''}${soon ? ' soon' : ''}"><label><input type="checkbox" data-checklist="${pre}-${x.id}" ${x.on ? 'checked' : ''}><span class="aw-box" aria-hidden="true">${icon('check')}</span><span class="aw-ico">${icon(x.ico)}</span><span class="aw-what">${esc(x.title)}<small>${esc(x.note)}</small></span></label></li>`;
     })
     .join('')}</ul>`;
 }
@@ -91,14 +99,15 @@ function awTicked(input) {
     all = row.querySelectorAll('.aw-item input'),
     done = [...all].filter((x) => x.checked).length,
     next = [...all].find((x) => !x.checked),
-    short = row.querySelector('.rd-short');
+    short = row.querySelector('.rd-short'),
+    words = li.closest('.aw-list').dataset;
   if (short)
     short.textContent =
       done === all.length
-        ? 'Home is sorted'
+        ? words.done
         : done
           ? `${done} of ${all.length} · next: ${next.closest('label').querySelector('.aw-what').firstChild.textContent.toLowerCase()}`
-          : 'Mail, a key, plants, the heating';
+          : words.none;
   const main = row.querySelector('.rd-tick input');
   if (main && main.checked !== (done === all.length)) {
     main.checked = done === all.length;
