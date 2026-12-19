@@ -25,6 +25,8 @@ const SIZES = {
   s: { width: 360, height: 740 },
   p: { width: 390, height: 844 },
   d: { width: 1280, height: 860 },
+  l: { width: 1440, height: 900 },
+  w: { width: 1920, height: 1080 },
 };
 const LATER = Math.floor(Date.parse('2031-01-01') / 1000);
 function group() {

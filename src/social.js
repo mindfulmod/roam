@@ -520,9 +520,8 @@ function renderFeed() {
     old = items.filter((f) => SOCS.seen.includes(f.id));
   $('#app').innerHTML =
     `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
-    socNeedsHtml() +
-    socLookHtml() +
-    socMyPollsHtml() +
+    // On a big screen these stand in a column beside the stream (desk.css); on phones, above it.
+    `<div class="soc-rail">${socNeedsHtml() + socLookHtml() + socMyPollsHtml()}</div>` +
     `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
     `<section class="soc-end${items.length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="soc-invite">Invite a friend</button></div></section>` +
     footer() +

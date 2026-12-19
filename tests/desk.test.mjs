@@ -1,0 +1,100 @@
+// Browser checks for laptops and desktops (src/desk.css, src/app/17-desk.js): sideways rows get
+// back / next buttons with a mouse, the city page puts "Torn between?" beside its facts, the feed
+// keeps "Needs you" in a column beside the stream, and phones keep their own layout.
+// Run `npm run build` first.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, serveDist, openApp, go } from './helpers.mjs';
+
+let browser, server, origin;
+before(async () => {
+  ({ server, origin } = await serveDist());
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+const box = (page, sel) =>
+  page.$eval(sel, (e) => {
+    const r = e.getBoundingClientRect();
+    return { l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width) };
+  });
+
+test('desktop: sideways rows move with back / next buttons, shown only when there is more', async () => {
+  const page = await openApp(browser, origin, { viewport: { width: 1440, height: 900 } });
+  await page.waitForSelector('.cityrow .hrow-desk .hrow-go.next');
+  const row = page.locator('.cityrow .hrow-desk').first();
+  await row.scrollIntoViewIfNeeded();
+  assert.match(await row.getAttribute('class'), /at-start/, 'back shows at the start');
+  const left = () => row.locator('.hrow').evaluate((r) => r.scrollLeft);
+  await row.locator('.hrow-go.next').click();
+  await page.waitForFunction(
+    () => document.querySelector('.cityrow .hrow').scrollLeft > 100,
+    null,
+    { timeout: 3000 },
+  );
+  assert.doesNotMatch(await row.getAttribute('class'), /at-start/);
+  await row.locator('.hrow-go.back').click();
+  await page.waitForFunction(() => document.querySelector('.cityrow .hrow').scrollLeft < 4, null, {
+    timeout: 3000,
+  });
+  assert.equal(await left(), 0);
+  // The buttons stay out of the tab order (cards are reachable by Tab already).
+  assert.equal(await row.locator('.hrow-go.next').getAttribute('tabindex'), '-1');
+  // Back on home later, the row is where it was left.
+  await row.locator('.hrow-go.next').click();
+  await page.waitForTimeout(700);
+  const was = await left();
+  await go(page, '#/saved');
+  await go(page, '#/');
+  await page.waitForSelector('.cityrow .hrow-desk');
+  assert.ok(Math.abs((await left()) - was) < 4, 'the row lost its place');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('desktop: the city page puts Torn between beside the facts, place tiles four a row', async () => {
+  const page = await openApp(browser, origin, {
+    viewport: { width: 1440, height: 900 },
+    hash: '#/city/kyoto',
+  });
+  await page.waitForSelector('.city-mid .cp-torn a');
+  const glance = await box(page, '.cityglance'),
+    torn = await box(page, '.cp-torn');
+  assert.ok(torn.l > glance.l + glance.w, 'Torn between is not beside the facts');
+  assert.ok(Math.abs(torn.t - glance.t) < 30, 'Torn between does not start level with the facts');
+  const cols = await page.$eval(
+    '.placegrid',
+    (g) => getComputedStyle(g).gridTemplateColumns.split(' ').length,
+  );
+  assert.equal(cols, 4);
+  // Phones: everything stacks as before, and no row buttons.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  const g2 = await box(page, '.cityglance'),
+    t2 = await box(page, '.cp-torn');
+  assert.ok(t2.t > g2.t, 'on a phone Torn between comes under the facts');
+  assert.equal(await page.locator('.hrow-go:visible').count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('desktop: the feed shows Needs you beside the stream', async () => {
+  const page = await openApp(browser, origin, {
+    viewport: { width: 1440, height: 900 },
+    hash: '#/feed',
+  });
+  await page.waitForSelector('.soc-rail .soc-needs');
+  const rail = await box(page, '.soc-rail'),
+    stream = await box(page, '.soc-stream');
+  assert.ok(rail.l > stream.l + stream.w, 'Needs you is not beside the stream');
+  assert.ok(Math.abs(rail.t - stream.t) < 30);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  const r2 = await box(page, '.soc-needs'),
+    s2 = await box(page, '.soc-stream');
+  assert.ok(r2.t < s2.t, 'on a phone Needs you comes first');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

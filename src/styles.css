@@ -175,8 +175,8 @@ small {
   letter-spacing: 0.01em;
 }
 .wrap {
-  max-width: 1360px;
-  padding: 0 42px;
+  max-width: var(--wrap-max, 1360px);
+  padding: 0 var(--wrap-pad, 42px);
   margin: auto;
 }
 .topbar {

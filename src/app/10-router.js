@@ -6,8 +6,12 @@ const routeTrail = [];
 // Where the city tabs sit in the page when not stuck (their sticky offset taken off), and the
 // current scroll. Used to keep your place when the tab changes.
 function cityTabsSpot() {
-  const t = $('.citytabs'),
-    before = t?.previousElementSibling;
+  const t = $('.citytabs');
+  let before = t?.previousElementSibling;
+  // A holder that only groups for big screens (.city-mid, display: contents) has no box of its
+  // own on phones: measure what it holds.
+  while (before && getComputedStyle(before).display === 'contents')
+    before = before.lastElementChild;
   if (!t || !before) return null;
   const css = getComputedStyle(t),
     stick = (parseFloat(css.top) || 0) - (parseFloat(css.marginTop) || 0);

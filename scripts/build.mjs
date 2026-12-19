@@ -678,6 +678,7 @@ const CSS_FILES = [
   ['src/practical.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
+  ['src/desk.css', false],
   ['src/bigtext.css', false],
   ['src/theme.css', false],
 ];

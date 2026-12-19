@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Laptops and desktops (Dec 2026). Phones were tuned first; on a big screen the
+   pages sat in a 1,276 px column with wide empty sides, sideways rows could not
+   be moved with a mouse, and photos stayed phone-small. Here: a roomier canvas
+   on big screens, back / next buttons on rows, more and bigger pictures.
+   ========================================================================== */
+
+/* Sideways rows: round buttons at the sides (src/app/17-desk.js adds them, mouse only). */
+.hrow-desk {
+  position: relative;
+}
+.hrow-go {
+  position: absolute;
+  top: 36%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  box-shadow: 0 6px 18px #2b262129;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.hrow-go .icon {
+  width: 20px;
+  height: 20px;
+}
+/* Inside the row's edges: home's city rows contain their paint (content-visibility), so a
+   button hanging outside would be cut in half. */
+.hrow-go.back {
+  left: 10px;
+}
+.hrow-go.next {
+  right: 10px;
+}
+.hrow-go:hover {
+  transform: translateY(-50%) scale(1.08);
+  color: var(--teal);
+}
+.hrow-desk.at-start .hrow-go.back,
+.hrow-desk.at-end .hrow-go.next {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Feel tiles are short: the buttons sit at their middle. */
+.hrow-desk:has(.feeltiles) .hrow-go {
+  top: 50%;
+}
+@media (max-width: 760px) {
+  .hrow-go {
+    display: none;
+  }
+}
+
+/* A roomier canvas on big screens: more cards a row, bigger photos. */
+@media (min-width: 1600px) {
+  /* Through the variables, so pages with a width of their own (feed, compare) keep it. */
+  :root {
+    --wrap-max: 1640px;
+    --wrap-pad: 56px;
+  }
+  .hrow {
+    grid-auto-columns: calc((100% - 4 * 20px) / 5);
+    gap: 20px;
+  }
+}
+
+/* Place tiles: four a row once there is room, with taller photos (they were a thin strip). */
+@media screen and (min-width: 1100px) {
+  .placegrid.pics .placeimage,
+  .placegrid .placeimage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (min-width: 1400px) {
+  .placegrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* City page: the at-a-glance facts on the left, "Torn between?" as tall pictures beside them.
+   On phones the holders vanish and everything stacks as before. */
+.city-mid,
+.city-mid-main {
+  display: contents;
+}
+@media (min-width: 1100px) {
+  .city-mid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin: 18px 0 8px;
+  }
+  .city-mid-main {
+    display: block;
+  }
+  .city-mid-main > :first-child {
+    margin-top: 0;
+  }
+  .city-mid .cp-torn {
+    margin: 0;
+  }
+  .city-mid .cp-torn-row {
+    max-width: none;
+    gap: 14px;
+  }
+  .city-mid .cp-torn-row img,
+  .city-mid .cp-torn-row .photo {
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+  }
+  .city-mid .cp-torn-row span {
+    font-size: 15px;
+  }
+}
+
+/* Cards that lift a little under the mouse, so what can be opened shows itself. */
+@media (hover: hover) and (pointer: fine) {
+  .cp-torn-row a img,
+  .cp-torn-row a .photo {
+    transition: transform 0.25s;
+  }
+  .cp-torn-row a:hover img,
+  .cp-torn-row a:hover .photo {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrow-go,
+  .cp-torn-row a img,
+  .cp-torn-row a .photo {
+    transition: none;
+  }
+}
+
+/* Home: the one quick door (trip stories) as a small card, not a long empty bar. */
+@media (min-width: 1100px) {
+  .home-quick.one {
+    max-width: 380px;
+  }
+}
+
+/* Feed: what needs you (polls, invites) and the look back stand in a column beside the
+   friends' stream, so a big screen shows both without a long scroll. On phones the column
+   holder vanishes and they sit above the stream as before. */
+.soc-rail {
+  display: contents;
+}
+@media (min-width: 1200px) {
+  .soc-page.soc-feed:has(> .soc-rail > :not([hidden])) {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    column-gap: 36px;
+    align-items: start;
+  }
+  .soc-feed:has(> .soc-rail > :not([hidden])) > * {
+    grid-column: 1 / -1;
+  }
+  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-stream,
+  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-end {
+    grid-column: 1;
+  }
+  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-rail {
+    display: block;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+  .soc-rail > :first-child {
+    margin-top: 0;
+  }
+  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-stream {
+    grid-row: 2;
+  }
+  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-end {
+    grid-row: 3;
+  }
+}
+
+/* Side by side: room for bigger photos on a laptop. */
+@media (min-width: 1280px) {
+  .cp-page {
+    max-width: 1120px;
+  }
+}
+
+/* Trip pages are rows of names with buttons at the far end: they keep the narrower width. */
+@media (min-width: 1600px) {
+  .wrap.trippage {
+    max-width: 1360px;
+  }
+}
