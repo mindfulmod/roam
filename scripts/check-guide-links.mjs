@@ -9,7 +9,18 @@
 // government sites turn away scripts (401/403/429) or are slow from US runners; those are listed
 // as warnings, because the page opens fine in a browser. Every failure is tried again a few times,
 // then once more after a pause, so one slow answer doesn't fail a pull request.
+//
+// Two ways to run it (the full list is ~1,700 links and takes over 20 minutes in one go):
+//   node scripts/check-guide-links.mjs --changed=origin/main   only links that are new since that
+//                                                             commit (what a branch push runs)
+//   node scripts/check-guide-links.mjs --shard=2/4            one quarter of every link, split by
+//                                                             site (the nightly full sweep)
 import { readFile, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+
+const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
+const CHANGED = arg('changed');
+const SHARD = arg('shard'); // "i/n", i from 1
 
 const dataDir = new URL('../data/', import.meta.url);
 const SKIP_FILES = new Set(['photos.json', 'gallery.json']);
@@ -23,16 +34,60 @@ const FAR = new Set([
 ]);
 // Not pages: API bases and search links that need a query.
 const NOT_PAGES = [/[{}]/, /^https:\/\/power\.larc\.nasa\.gov\/api\//];
+// Checked through the wiki API instead of page loads (see wikiApi below).
+const isWiki = (u) =>
+  /^https:\/\/([a-z]+\.wikivoyage|commons\.wikimedia)\.org\/wiki\/[^?]+$/.test(u);
 
-const urls = new Map(); // url -> first file it appears in
-for (const name of (await readdir(dataDir)).sort()) {
-  if (!name.endsWith('.json') || SKIP_FILES.has(name)) continue;
-  const text = await readFile(new URL(name, dataDir), 'utf8');
+function linksIn(text, name, into) {
   for (const m of text.matchAll(/"(https?:\/\/[^"\s]+)"/g)) {
     const url = m[1].replace(/#.*/, '');
     if (NOT_PAGES.some((re) => re.test(url))) continue;
-    if (!urls.has(url)) urls.set(url, name);
+    if (!into.has(url)) into.set(url, name);
   }
+}
+
+const urls = new Map(); // url -> first file it appears in
+const names = (await readdir(dataDir)).filter((n) => n.endsWith('.json') && !SKIP_FILES.has(n));
+for (const name of names.sort())
+  linksIn(await readFile(new URL(name, dataDir), 'utf8'), name, urls);
+const total = urls.size;
+
+if (CHANGED) {
+  // Links already in the data at that commit were checked there (and by the nightly sweep).
+  const old = new Map();
+  for (const name of names) {
+    try {
+      const text = execFileSync('git', ['show', `${CHANGED}:data/${name}`], {
+        encoding: 'utf8',
+        maxBuffer: 1 << 28,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+      linksIn(text, name, old);
+    } catch {
+      /* a new file: every link in it is new */
+    }
+  }
+  for (const u of old.keys()) urls.delete(u);
+  console.log(`${urls.size} of ${total} links are new since ${CHANGED}`);
+}
+if (SHARD) {
+  // Split by site, so one site's links stay together and are still asked one at a time. Biggest
+  // sites first, each to the lightest part so far; Wikivoyage and Commons pages are cheap (API).
+  const [i, n] = SHARD.split('/').map(Number);
+  const cost = new Map();
+  for (const u of urls.keys()) {
+    const h = new URL(u).host;
+    cost.set(h, (cost.get(h) || 0) + (isWiki(u) ? 0.02 : 1));
+  }
+  const load = Array(n).fill(0);
+  const part = new Map();
+  for (const [h, c] of [...cost].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) {
+    const k = load.indexOf(Math.min(...load));
+    part.set(h, k);
+    load[k] += c;
+  }
+  for (const u of [...urls.keys()]) if (part.get(new URL(u).host) !== i - 1) urls.delete(u);
+  console.log(`Part ${i} of ${n}: ${urls.size} of ${total} links`);
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,7 +133,7 @@ async function check(url) {
   return last;
 }
 
-// Same site one link at a time (kind to small servers and Wikivoyage), up to 8 sites at once.
+// Same site one link at a time (kind to small servers), up to 12 sites at once.
 async function run(list) {
   const byHost = new Map();
   for (const u of list) {
@@ -95,13 +150,13 @@ async function run(list) {
       }
     }
   }
-  await Promise.all(Array.from({ length: 8 }, worker));
+  await Promise.all(Array.from({ length: 12 }, worker));
   return out;
 }
 
-// Wikivoyage turns away quick page loads (429), so its pages are checked through its API, 50 at
-// a time: a page that no longer exists comes back as missing.
-async function wikivoyage(list) {
+// Wikivoyage and Wikimedia Commons turn away quick page loads (429), so their pages are checked
+// through their API, 50 at a time: a page that no longer exists comes back as missing.
+async function wikiApi(list) {
   const out = new Map();
   const byHost = new Map();
   for (const u of list) {
@@ -139,11 +194,11 @@ async function wikivoyage(list) {
   return out;
 }
 
-const isWv = (u) => /^https:\/\/[a-z]+\.wikivoyage\.org\/wiki\//.test(u);
-let results = new Map([
-  ...(await wikivoyage([...urls.keys()].filter(isWv))),
-  ...(await run([...urls.keys()].filter((u) => !isWv(u)))),
+const [wikiResults, otherResults] = await Promise.all([
+  wikiApi([...urls.keys()].filter(isWiki)),
+  run([...urls.keys()].filter((u) => !isWiki(u))),
 ]);
+let results = new Map([...wikiResults, ...otherResults]);
 const again = [...results]
   .filter(([, r]) => r !== 'ok' && !r.startsWith('blocked'))
   .map(([u]) => u);
