@@ -201,3 +201,42 @@
     max-width: 1360px;
   }
 }
+
+/* Trip Route tab: the plan steps and "How the trip feels" side by side on a laptop, so each
+   city's name sits near its day buttons instead of a screen's width away. */
+@media (min-width: 1200px) {
+  .triptab:has(> .ps-card + .tf-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .triptab:has(> .ps-card + .tf-card) > * {
+    grid-column: 1 / -1;
+  }
+  .triptab:has(> .ps-card + .tf-card) > .ps-card {
+    grid-column: 1;
+  }
+  .triptab:has(> .ps-card + .tf-card) > .tf-card {
+    grid-column: 2;
+  }
+}
+
+/* Map: a wider list on big screens, with photos you can see and names you can read. */
+@media (min-width: 1440px) {
+  .map-layout {
+    grid-template-columns: 400px minmax(0, 1fr);
+  }
+  .maplistitem {
+    gap: 14px;
+  }
+  .maplistitem img,
+  .maplistitem .nophoto {
+    width: 88px;
+    height: 72px;
+    border-radius: 12px;
+  }
+  .maplistitem h4 {
+    font-size: 15px;
+  }
+}
