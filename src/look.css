@@ -1009,3 +1009,37 @@ ul.about-gist {
 #choose-results {
   scroll-margin-top: 64px;
 }
+
+/* The way into This or that (src/duel.js), on Help me choose and the first home. The page's own
+   styles are in duel.css, which loads late with duel.js. */
+.duel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+}
+.duel-link .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.duel-link span {
+  color: var(--muted);
+}
+.duel-link b {
+  color: var(--teal);
+}
+.duel-link:hover b {
+  text-decoration: underline;
+}
+
+.choose-head .duel-link {
+  margin-bottom: 14px;
+}

@@ -146,11 +146,17 @@ function updateMiniCart() {
   el.hidden = hidden;
   if (hidden) return;
   if (S.trip.length) {
-    const first = C[S.trip[0]].name,
-      places = S.saved.filter((id) => S.trip.includes(P[id]?.cityId)).length,
-      cost = tripCost();
+    // The trip as its cover names it, and what it holds: its places once there are some, its days
+    // before (a "0 places" line read like something was missing). Days and cost count the way the
+    // cover does: travel days between cities in, cost for each when there are several of you.
+    const places = S.saved.filter((id) => S.trip.includes(P[id]?.cityId)).length,
+      days = totalDays() + transferDays(),
+      cost = tripCost(),
+      holds = places
+        ? `${places} place${places === 1 ? '' : 's'}`
+        : `${days} day${days === 1 ? '' : 's'}`;
     el.href = '#/trip';
-    el.innerHTML = `<span class="mc-text"><strong>${esc(first)}${S.trip.length > 1 ? ` +${S.trip.length - 1}` : ''}</strong><small>${places} place${places === 1 ? '' : 's'} · about ${cash(cost.est)}</small></span><span class="mc-go">View trip ${icon('arrow')}</span>`;
+    el.innerHTML = `<span class="mc-text"><strong>${esc(tpCities(S.trip))}</strong><small>${holds} · about ${cash(cost.est / S.people)}${S.people > 1 ? ' each' : ''}</small></span><span class="mc-go">View trip ${icon('arrow')}</span>`;
   } else {
     el.href = '#/saved';
     el.innerHTML = `<span class="mc-text"><strong>${savedCount()} saved</strong><small>No city in your trip yet</small></span><span class="mc-go">Add to trip ${icon('arrow')}</span>`;

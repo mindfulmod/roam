@@ -592,6 +592,14 @@ if (!single) {
   moreFile = [`more.${hash(text)}.json`, text];
   DATA.moreFile = moreFile[0];
 }
+// Focus points travel as one string, four base-36 digits per photo ("...." where none) in the
+// order of DATA.photos: about 10 kB gzipped less than an "f" field on each photo. 01-core.js
+// puts them back as p.f before anything draws.
+DATA.photoF = '';
+for (const p of Object.values(DATA.photos)) {
+  DATA.photoF += p.f ? p.f.map((n) => Math.round(n).toString(36).padStart(2, '0')).join('') : '....';
+  delete p.f;
+}
 // Escape "</" so data can never close the surrounding <script> tag.
 const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + ';';
 
@@ -663,7 +671,7 @@ const CSS_FILES = [
   ['src/delay.css', true],
   ['src/saved.css', true],
   ['src/compare.css', true],
-  ['src/duel.css', false],
+  ['src/duel.css', true],
   ['src/practical.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
@@ -692,34 +700,9 @@ const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
 const leafletJs = await read('vendor/leaflet/leaflet.js');
 const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
-// Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
-// own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
-// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one
-// (a function kept from earlier, such as an event handler, still reaches it). Every page but
-// home waits for the file, so the stand-ins only ever meet calls like "leave this page".
-const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
-const lateJs = single
-  ? ''
-  : 'void 0;\n' +
-    // The late styles first, so nothing this file draws is ever seen without them.
-    `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
-    lateSrc.join('\n;\n');
-const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
-const lateNames = [
-  ...new Set(
-    lateSrc.flatMap((t) => [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1])),
-  ),
-];
-const lateStubs = single
-  ? ''
-  : 'function lateStub(name) {\n  const stub = function (...a) {\n    const f = window[name];\n    if (f !== stub) return f.apply(this, a);\n  };\n  return stub;\n}\n' +
-    lateNames.map((n) => `var ${n} = lateStub('${n}');`).join('\n');
-const js = [
-  leafletJs,
-  dataJs,
-  `const SKY_FILE = ${JSON.stringify(skyFile)};`,
-  `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
-  `const LATE_FILE = ${JSON.stringify(lateFile)};`,
+// Tables only the late feature files read. The hosted build puts them at the top of LATE_FILE,
+// so the first visit does not download them; the single file keeps them in the one script.
+const lateConsts = [
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
@@ -741,6 +724,39 @@ const js = [
   `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
   // At the beach (src/beach.js): flags, lifeguards, notes and sunscreen rules.
   `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
+];
+// Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
+// own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
+// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one
+// (a function kept from earlier, such as an event handler, still reaches it). Every page but
+// home waits for the file, so the stand-ins only ever meet calls like "leave this page".
+const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
+const lateJs = single
+  ? ''
+  : 'void 0;\n' +
+    // The late styles first, so nothing this file draws is ever seen without them.
+    `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
+    lateConsts.join('\n') +
+    '\n' +
+    lateSrc.join('\n;\n');
+const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
+const lateNames = [
+  ...new Set(
+    lateSrc.flatMap((t) => [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1])),
+  ),
+];
+const lateStubs = single
+  ? ''
+  : 'function lateStub(name) {\n  const stub = function (...a) {\n    const f = window[name];\n    if (f !== stub) return f.apply(this, a);\n  };\n  return stub;\n}\n' +
+    lateNames.map((n) => `var ${n} = lateStub('${n}');`).join('\n');
+const js = [
+  leafletJs,
+  dataJs,
+  `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
+  `const LATE_FILE = ${JSON.stringify(lateFile)};`,
+  // Single file: the late files' tables live with the rest (hosted: at the top of LATE_FILE).
+  ...(single ? lateConsts : []),
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),

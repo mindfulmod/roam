@@ -3,7 +3,7 @@
 // already know (heart, close, arrows, plus/minus, the theme switch). Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, go } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -98,4 +98,30 @@ test('map: World, Streets and Near me carry their names on phones', async () => 
   await page.click('#tile-toggle');
   assert.equal((await page.locator('#tile-toggle').innerText()).trim(), 'Streets');
   await page.context().close();
+});
+
+test('a city page’s way back names the page you came from', async () => {
+  const page = await openApp(browser, origin, { state: TRIP, hash: '#/city/kyoto' });
+  const back = async () => [
+    await page.getAttribute('.backline a', 'href'),
+    (await page.textContent('.backline a')).trim(),
+  ];
+  await page.waitForSelector('.backline a');
+  assert.deepEqual(await back(), ['#/', 'Explore'], 'opened straight: Explore');
+  await go(page, '#/');
+  await go(page, '#/trip');
+  await go(page, '#/city/kyoto');
+  assert.deepEqual(await back(), ['#/trip', 'Your trip']);
+  await go(page, '#/city/kyoto?tab=food');
+  assert.deepEqual(await back(), ['#/trip', 'Your trip'], 'a tab switch keeps it');
+  await go(page, '#/city/osaka');
+  assert.deepEqual(await back(), ['#/city/kyoto', 'Kyoto']);
+  await page.click('.backline a');
+  await page.waitForFunction(() => location.hash === '#/city/kyoto');
+  await page.waitForTimeout(300);
+  assert.deepEqual(await back(), ['#/trip', 'Your trip'], 'back again: no ping-pong');
+  await go(page, '#/saved');
+  await go(page, '#/city/tokyo');
+  assert.deepEqual(await back(), ['#/saved', 'Saved']);
+  assert.deepEqual(page.errors, []);
 });

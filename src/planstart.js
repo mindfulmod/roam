@@ -56,7 +56,12 @@ function psPanel(st) {
       .map((id) => {
         const c = C[id],
           n = S.days[id] || c.days;
-        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></span>${psOut(id)}${n !== c.days ? `<small>${c.days} suits most</small>` : `<small>${icon('check')}Suits most</small>`}</li>`;
+        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></span>${psOut(id)}${
+          // What most stay, said plainly; when yours differs it is one tap to take it.
+          n !== c.days
+            ? `<button type="button" class="ps-most" data-action="days" data-id="${id}" data-dir="${c.days - n}" aria-label="Set ${esc(c.name)} to ${c.days} days, what most stay">Most stay ${c.days}</button>`
+            : `<small>${icon('check')}Most stay ${n}</small>`
+        }</li>`;
       })
       .join('');
     const move = transferDays();
@@ -193,14 +198,23 @@ function psPickMonth(k) {
 }
 
 // The card, or nothing once every stop is done or the trip has started.
-function psCardHtml() {
-  if (!S.trip.length) return '';
+// The step the card has open, with all steps, or null when the card is not shown.
+function psOpenStep() {
+  if (!S.trip.length) return null;
   const dates = rdDates();
-  if (dates && dates.today >= dates.first) return '';
+  if (dates && dates.today >= dates.first) return null;
   const steps = psSteps();
-  if (steps.every((s) => s.done)) return '';
-  const next = steps.find((s) => !s.done),
-    open = steps.find((s) => s.key === psOpen) || next;
+  if (steps.every((s) => s.done)) return null;
+  const next = steps.find((s) => !s.done);
+  return { steps, open: steps.find((s) => s.key === psOpen) || next };
+}
+// While the card's Days step is open, its own − / + rows are the one place to change days; the
+// city cards below show the number only, so the same control is not on screen twice.
+const psDaysHere = () => psOpenStep()?.open.key === 'days';
+function psCardHtml() {
+  const at = psOpenStep();
+  if (!at) return '';
+  const { steps, open } = at;
   return `<section class="ps-card" aria-label="Plan in four steps"><ol class="ps-road">${steps
     .map(
       (s, i) =>

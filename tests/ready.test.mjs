@@ -143,9 +143,18 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   assert.ok(await page.$('.ps-road li.done'), 'cities step done');
   assert.match(await page.textContent('.ps-panel'), /Tokyo/);
   await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="1"]');
-  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Suits most/);
+  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Most stay 5/);
+  // Off what most stay, "Most stay 5" is one tap back to it.
+  await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="-1"]');
+  assert.match(await page.textContent('.ps-days li:first-child .ps-most'), /Most stay 5/);
+  await page.click('.ps-days li:first-child .ps-most');
+  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Most stay 5/);
+  // While the Days step is open its rows are the one place to change days: no second − / +
+  // on each city card below. Once it is done, the city cards have theirs back.
+  assert.equal(await page.locator('.tripcities .stepper').count(), 0);
   await page.click('[data-action="ps-ok"]');
   assert.ok(await page.$('#plan-date'), 'dates step next');
+  assert.equal(await page.locator('.tripcities .stepper').count(), 2);
   // Twelve month tickets from this month: Tokyo and Kyoto at their best in April, storms in
   // August; one tap gives a Saturday in that month and the trip's last day.
   const months = await page.$$eval('.ps-mo', (b) => b.map((x) => x.getAttribute('aria-label')));
@@ -392,6 +401,16 @@ test('before the trip: Log and Story say when they open and lead back to the pla
   assert.equal(await page.locator('.lg-clock').count(), 0, 'no clock in a city you are not in');
   assert.ok(await page.locator('.tl-early').count(), 'logging anyway is one tap away');
   assert.ok(await page.locator('.tl-early:not([open])').count(), 'folded');
+  // The map shows the road ahead: the trip's cities, named, not an empty close-up.
+  assert.ok((await page.$eval('#tl-map', (m) => m.offsetHeight)) > 150, 'the log map has a size');
+  // (A redraw fades the old names out over 200 ms, so wait for the one set.)
+  await page.waitForFunction(() => document.querySelectorAll('.tl-soon-tip').length === 3);
+  assert.deepEqual(await page.$$eval('.tl-soon-tip', (t) => t.map((x) => x.textContent)), [
+    'Tokyo',
+    'Kyoto',
+    'Paris',
+  ]);
+  assert.ok(await page.locator('.lg-head > p.muted[hidden]').count(), 'no "Tap I\'m here" yet');
   await go(page, '#/story/my-trip-next');
   await page.waitForSelector('.empty h1');
   assert.match(await page.textContent('.empty h1'), /Your story starts Sat 10 Jul/);
@@ -401,5 +420,21 @@ test('before the trip: Log and Story say when they open and lead back to the pla
   await go(on, '#/log');
   await on.waitForSelector('.lg-here, .lg-card');
   assert.equal(await on.locator('.tl-soon').count(), 0);
+  assert.deepEqual(page.errors, []);
+});
+
+test('before the trip: Saved offers the trip’s own places, the trip bar says its cities and days', async () => {
+  const page = await at('2027-03-01T10:00:00');
+  // The bar counts days the way the trip's cover does (travel days between cities included).
+  const days = (await page.textContent('.tripcover')).match(/(\d+) days/)[1];
+  await go(page, '#/saved');
+  await page.waitForSelector('.savedpage .rowhead h2');
+  assert.equal(await page.textContent('.savedpage .rowhead h2'), 'For Tokyo, Kyoto and Paris');
+  assert.equal(await page.locator('.savedpage .placecard').count(), 4);
+  const names = await page.$$eval('.savedpage .placecard h3', (h) => h.map((x) => x.textContent));
+  assert.ok(names.includes('Tokyo Skytree'), names.join());
+  assert.ok(!names.includes('Gyeongbokgung Palace'), 'no sights from countries off the trip');
+  assert.equal(await page.textContent('#minicart strong'), 'Tokyo, Kyoto and Paris');
+  assert.match(await page.textContent('#minicart small'), new RegExp(`^${days} days · about`));
   assert.deepEqual(page.errors, []);
 });
