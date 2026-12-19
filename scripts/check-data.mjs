@@ -1468,8 +1468,15 @@ for (const id of meta.cityOrder) {
   }
   for (const [id, d] of Object.entries(mv.cities)) {
     if (!meta.cityOrder.includes(id)) err(`moves: "${id}" is no city of ours`);
-    if (!d.drop || d.drop.length > 120 || !/^https:/.test(d.url || ''))
+    if (d.drop !== undefined && (!d.drop || d.drop.length > 120 || !/^https:/.test(d.url || '')))
       err(`moves ${id}: drop words + url`);
+    for (const x of Object.keys(d))
+      if (!['drop', 'url', 'big'].includes(x)) err(`moves ${id}: unknown key ${x}`);
+    // Big stations: [[station, one tip]], shown on Getting around and travel days.
+    for (const b of d.big || [])
+      if (!Array.isArray(b) || !b[0] || !b[1] || b[0].length > 32 || b[1].length > 96)
+        err(`moves ${id}: big [[station, short tip]]`);
+    if (!d.drop && !d.big?.length) err(`moves ${id}: nothing to say`);
   }
 }
 // Getting around (data/around.json, src/around.js): ways to pay, apps, rough fares, last ride.

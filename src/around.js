@@ -92,6 +92,13 @@ function mvTile(ico, label, r, cur) {
 }
 
 // The city's card on the Practical tab.
+// Big stations (data/moves.json cities[id].big): one tip each, folded so the card stays short.
+function mvBigHtml(c) {
+  const list = c.moveDrop?.big || [];
+  if (!list.length) return '';
+  return `<details class="lv-fold mv-big" data-keep="mv-big"><summary>${icon('pin')}Big stations${icon('down')}</summary><ul class="lv-list">${list.map(([n, t]) => `<li>${icon('train')}<span><b>${esc(n)}</b><small>${esc(t)}</small></span></li>`).join('')}</ul></details>`;
+}
+
 function aroundHtml(c) {
   const a = c.around;
   if (!a) return '';
@@ -123,5 +130,5 @@ function aroundHtml(c) {
   const links = [external(a.url, 'Wikivoyage ↗'), a.src && external(a.src, 'Official ↗')]
     .filter(Boolean)
     .join(' · ');
-  return `<section class="aroundcard" id="qg-around" aria-labelledby="mv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('route')}</span><div><h3 id="mv-h-${c.id}">Getting around</h3><p>Day to day in ${esc(c.name)}</p></div></header>${qgTransit(c)}<h4 class="mv-sub">Pay for rides</h4><ul class="mv-pays">${pay}</ul>${tiles.length ? `<ul class="mv-tiles">${tiles.join('')}</ul>` : ''}${roles ? `<ul class="mv-apps">${roles}</ul>` : ''}${a.tip ? `<p class="mv-tip">${icon('star')}<span>${esc(a.tip)}</span></p>` : ''}<p class="mv-fine">Rough fares, each · checked ${esc(MV_CHECKED)} · ${links}</p></section>`;
+  return `<section class="aroundcard" id="qg-around" aria-labelledby="mv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('route')}</span><div><h3 id="mv-h-${c.id}">Getting around</h3><p>Day to day in ${esc(c.name)}</p></div></header>${qgTransit(c)}<h4 class="mv-sub">Pay for rides</h4><ul class="mv-pays">${pay}</ul>${tiles.length ? `<ul class="mv-tiles">${tiles.join('')}</ul>` : ''}${roles ? `<ul class="mv-apps">${roles}</ul>` : ''}${a.tip ? `<p class="mv-tip">${icon('star')}<span>${esc(a.tip)}</span></p>` : ''}${mvBigHtml(c)}<p class="mv-fine">Rough fares, each · checked ${esc(MV_CHECKED)} · ${links}</p></section>`;
 }
