@@ -1,0 +1,88 @@
+/* Animals around (src/wild.js): one row per animal with a drawing, a short do and the distance
+   to keep. Same paper ticket family as Bites and bugs. */
+.wdcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.wd-pic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wd-pic .wd-acc {
+  stroke: var(--teal-fill);
+}
+.wd-rows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.wd-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+}
+.wd-say {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.wd-say b {
+  font-size: 15px;
+}
+.wd-say small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.wd-gap {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  min-width: 56px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+}
+.wd-gap b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wd-gap small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wd-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.wd-line .icon {
+  flex: none;
+  margin-top: 1px;
+}
+@media (max-width: 360px) {
+  .wdcard {
+    padding: 14px 14px 10px;
+  }
+  .wd-row {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+}

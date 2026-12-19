@@ -907,7 +907,7 @@ test('a slow city shows its real header and grey placeholders, then the full pag
 });
 
 test('a stop keeps love, want to go and comment in reach while its page scrolls', async () => {
-  const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
   await page.setViewportSize({ width: 390, height: 700 });
   await page.evaluate(() => storyStop(0));
   const foot = page.locator('.st-sheet-foot');
@@ -1146,7 +1146,8 @@ test('a one-day log reads as one day: no range, no plural, no day switcher, own 
   assert.equal(await page.locator('#story-days [data-action="story-day"]').count(), 0);
   assert.equal(await page.locator('.st-ribbon').count(), 0, 'a one-city route is drawn');
   assert.equal(await page.locator('.st-citybars, .st-longest').count(), 0);
-  assert.match(await page.innerText('.st-after'), /your passport has 1 new stamp\./);
+  assert.match(await page.innerText('.st-after'), /filled in on your map\./);
+  assert.equal(await page.locator('.st-after .st-stamp').count(), 1);
   assert.ok((await page.evaluate(() => storyMap.getZoom())) <= 14, 'one place zooms past streets');
   // The end leads to the next trip. Played through, the trip is its cover, its stop and its end.
   assert.match(await page.innerText('#st-end'), /The end[\s\S]*1\sday · 1\scity · 1\splace/i);
@@ -2263,4 +2264,92 @@ test('lazy photos tell browsers without sizes="auto" their measured width', asyn
   );
   assert.match(tile, /sizes="\(max-width: 600px\) 40vw,/);
   assert.deepEqual(page.errors, []);
+});
+
+test('a story reads with fewer words: bare minutes between stops, photo rows for the longest stops, no zero hearts, photos clear of the time', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
+  await page.waitForSelector('.st-gap');
+  // Between stops only the minutes show; a screen reader still hears where they lead.
+  const gap = await page.innerText('.st-gap');
+  assert.match(gap, /^\d+\s*(h|min)/);
+  assert.doesNotMatch(await page.innerText('.st-gap > span:first-child'), /next stop/);
+  assert.match(await page.textContent('.st-gap'), /to the next stop/);
+  // Day headers say where and how many, not hours at places.
+  assert.doesNotMatch(await page.innerText('.st-day p'), /at places|there/);
+  // The longest stops are rows with a photo and a bar, each one tap from its stop.
+  const rows = page.locator('.st-longest li');
+  assert.ok((await rows.count()) >= 3);
+  assert.equal(await page.locator('.st-longest li .st-long-pic img').count(), await rows.count());
+  assert.equal(await page.locator('.st-longest li .st-long-bar').count(), await rows.count());
+  assert.doesNotMatch(await page.innerText('.st-after'), /A preview|later step/);
+  // A short duration stays on one line in the narrow time column.
+  const dur = page.locator('#st-stop-0 .st-time span');
+  assert.equal(await dur.innerText(), '1 h 40');
+  // On a phone a stop's photo starts below its time column, never over it.
+  const box = await page.evaluate(() => {
+    for (const card of document.querySelectorAll('.st-stop')) {
+      const ph = card.querySelector('.st-photos');
+      if (!ph) continue;
+      const t = card.querySelector('.st-time').getBoundingClientRect();
+      if (ph.getBoundingClientRect().top < t.bottom - 1) return card.id;
+    }
+    return '';
+  });
+  assert.equal(box, '', 'a photo covers the time column');
+  // A stop nobody has loved shows a bare heart, and one love shows 1.
+  const bare = await page.evaluate(() => stLoveBtn({ ...storyNow.stops[0], loves: 0 }));
+  assert.match(bare, /<span><\/span><\/button>$/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+// Drags a finger on the page with real touch events (the app reads touchstart/move/end).
+async function swipe(page, x, y, dx, dy) {
+  const cdp = await page.context().newCDPSession(page);
+  const at = (k) => [{ x: x + dx * k, y: y + dy * k }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+  for (const k of [0.2, 0.4, 0.6, 0.8, 1])
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(k) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(250);
+}
+
+test('your own story has no "Want to go" on places you have been; a friend\'s does', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/japan-sample' });
+  await page.waitForSelector('#st-stop-0 .st-acts');
+  assert.equal(await page.locator('[data-action="story-want"]').count(), 0);
+  await page.evaluate(() => storyStop(0));
+  assert.equal(await page.locator('.st-sheet [data-action="story-want"]').count(), 0);
+  await page.goto(origin + '/#/story/istanbul-sample');
+  await page.waitForSelector('#st-stop-0 [data-action="story-want"]');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('swiping down closes Play and a stop page; sideways in Play steps through the slides', async () => {
+  const page = await openApp(browser, origin, { hash: '#/story/istanbul-sample' });
+  await page.$eval('.st-playchip', (el) => el.click());
+  await page.waitForSelector('.st-tap');
+  // Sideways on the card: on to the next slide, then back.
+  const card = await page.locator('.st-tap-card').boundingBox();
+  const cx = card.x + card.width / 2,
+    cy = card.y + card.height / 2;
+  await swipe(page, cx, cy, -150, 0);
+  assert.equal(await page.evaluate(() => storyNow.tap), 1);
+  await swipe(page, cx, cy, 150, 0);
+  assert.equal(await page.evaluate(() => storyNow.tap), 0);
+  // A short pull springs back; a long one closes and hands the map back.
+  await swipe(page, cx, cy, 0, 40);
+  assert.equal(await page.locator('.st-tap').count(), 1, 'a short pull closed Play');
+  assert.equal(await page.$eval('.st-tap', (el) => el.style.transform), '');
+  await swipe(page, cx, cy, 0, 220);
+  assert.equal(await page.locator('.st-tap').count(), 0, 'swiping down did not close Play');
+  assert.equal(await page.locator('.story-mapcol #story-map').count(), 1);
+  // A stop's page closes the same way from its top bar.
+  await page.evaluate(() => storyStop(1));
+  const bar = await page.locator('.st-sheet-bar').boundingBox();
+  await swipe(page, bar.x + bar.width / 2, bar.y + bar.height / 2, 0, 220);
+  assert.equal(await page.locator('.st-sheet').count(), 0, 'swiping down did not close the stop');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });

@@ -277,12 +277,17 @@ function pkList() {
   if (washKit) always.push(washKit);
   // Repellent, long sleeves for dusk, a tick remover (src/bugs.js).
   if (typeof bbPackRows === 'function') always.push(...bbPackRows());
+  // Mineral sunscreen where the common kind is banned (src/beach.js).
+  const reef = typeof bcPackRow === 'function' ? bcPackRow() : null;
+  if (reef) always.push(reef);
   // N95 or KN95 masks where the trip's dates meet a smoky season (src/air.js).
   if (typeof aqPackRows === 'function') always.push(...aqPackRows());
   // Hay fever tablets when the trip meets a pollen season (src/pollen.js).
   if (typeof poPackRows === 'function') always.push(...poPackRows());
   // Rehydration salts and hand gel where the water needs care (src/tummy.js).
   if (typeof tmPackRows === 'function') always.push(...tmPackRows());
+  // Bear spray in grizzly country, bought there (src/wild.js).
+  if (typeof wdPackRows === 'function') always.push(...wdPackRows());
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.

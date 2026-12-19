@@ -66,8 +66,14 @@ const [app] = await lint('script', {
   BUGS: 'readonly',
   AIR: 'readonly',
   LGBTQ: 'readonly',
+  DRINK: 'readonly',
+  SMOKE: 'readonly',
+  BAG: 'readonly',
+  WILD: 'readonly',
+  STRIKE: 'readonly',
   POLLEN: 'readonly',
   QUAKE: 'readonly',
+  BEACH: 'readonly',
 }).lintText(joined);
 for (const m of app.messages) out.push(`${where(m.line)}  ${m.message} (${m.ruleId})`);
 // The offline helper runs on its own, as a service worker.

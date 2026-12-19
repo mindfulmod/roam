@@ -1,0 +1,31 @@
+{
+  "about": "Smoking and vapes (src/smoke.js). Only places with something to know. vape: no (owning or bringing one in is against the law: fines, even jail), sale (sale and import banned: can be taken at the border), rx (nicotine vapes need a prescription or aren't sold), absent = allowed. smoke: one short line about where you can smoke. Sources: travel.gc.ca laws pages, Global Center for Good Governance in Tobacco Control ban list 2025, checked Dec 2026.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Thailand": { "vape": "no", "smoke": "No smoking on many beaches; fines are big." },
+    "Singapore": { "vape": "no", "smoke": "Only at yellow-box spots; Orchard Road is smoke-free." },
+    "Hong Kong SAR": { "vape": "no" },
+    "Laos": { "vape": "no" },
+    "Qatar": { "vape": "no" },
+    "Taiwan": { "vape": "no" },
+    "India": { "vape": "sale" },
+    "Vietnam": { "vape": "sale" },
+    "Cambodia": { "vape": "sale" },
+    "Macau (China)": { "vape": "sale" },
+    "Oman": { "vape": "sale" },
+    "Türkiye": { "vape": "sale" },
+    "Sri Lanka": { "vape": "sale" },
+    "Egypt": { "vape": "sale" },
+    "Mauritius": { "vape": "sale" },
+    "Mexico": { "vape": "sale", "smoke": "Smoking and vaping in public places can be fined." },
+    "Brazil": { "vape": "sale" },
+    "Argentina": { "vape": "sale" },
+    "Uruguay": { "vape": "sale" },
+    "Australia": { "vape": "rx" },
+    "Japan": { "vape": "rx", "smoke": "Only at marked smoking spots in cities, not walking." },
+    "France": { "smoke": "No smoking on beaches, in parks or at bus stops." }
+  },
+  "cities": {
+    "milan": "No smoking outdoors in public places, unless 10 m from others."
+  }
+}

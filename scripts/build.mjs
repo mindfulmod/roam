@@ -49,8 +49,14 @@ const guide = await readJson('data/guide.json'),
   bugs = await readJson('data/bugs.json'),
   air = await readJson('data/air.json'),
   lgbtq = await readJson('data/lgbtq.json'),
+  drink = await readJson('data/drink.json'),
+  smoke = await readJson('data/smoke.json'),
+  bag = await readJson('data/bag.json'),
+  wild = await readJson('data/wild.json'),
+  strike = await readJson('data/strike.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
+  beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
@@ -660,7 +666,14 @@ const CSS_FILES = [
   ['src/sun.css', true],
   ['src/pollen.css', true],
   ['src/tummy.css', true],
+  ['src/drink.css', true],
+  ['src/smoke.css', true],
+  ['src/bag.css', true],
+  ['src/wild.css', true],
+  ['src/dusk.css', true],
+  ['src/strike.css', true],
   ['src/quake.css', true],
+  ['src/beach.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
   ['src/gentle.css', true],
@@ -732,10 +745,22 @@ const lateConsts = [
   `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
   // LGBTQ+ travellers (src/lgbtq.js): how open each country is, city scenes, sources.
   `const LGBTQ = ${JSON.stringify({ ...lgbtq, about: undefined })};`,
+  // A drink here (src/drink.js): alcohol age, where, the street, buying it, per country.
+  `const DRINK = ${JSON.stringify({ ...drink, about: undefined })};`,
+  // Smoking and vapes (src/smoke.js): vape bans and smoking spots, where there is something to know.
+  `const SMOKE = ${JSON.stringify({ ...smoke, about: undefined })};`,
+  // Food in your bag (src/bag.js): meat, cheese, fruit and declaring at strict borders.
+  `const BAG = ${JSON.stringify({ ...bag, about: undefined })};`,
+  // Animals around (src/wild.js): animals you'll meet per city, the distance to keep.
+  `const WILD = ${JSON.stringify({ ...wild, about: undefined })};`,
+  // If there's a strike (src/strike.js): how often, what still runs, where it's listed.
+  `const STRIKE = ${JSON.stringify({ ...strike, about: undefined })};`,
   // Hay fever (src/pollen.js): pollen seasons by country and city.
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
   `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
+  // At the beach (src/beach.js): flags, lifeguards, notes and sunscreen rules.
+  `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
 ];
 // Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
 // own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
