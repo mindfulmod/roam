@@ -1,0 +1,65 @@
+/* Home while you're away (src/away.js): small ticks inside the Ready to go row. */
+.aw-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.aw-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.aw-item.soon label {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--teal-fill) 55%, transparent);
+}
+.aw-item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.aw-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  color: transparent;
+}
+.aw-item input:checked + .aw-box {
+  background: var(--teal-fill);
+  border-color: var(--teal-fill);
+  color: #fff;
+}
+.aw-item input:focus-visible + .aw-box {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.aw-ico {
+  flex: none;
+  color: var(--teal-fill);
+}
+.aw-what {
+  display: grid;
+  min-width: 0;
+  font-size: 15px;
+}
+.aw-what small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.aw-item.done .aw-what {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}

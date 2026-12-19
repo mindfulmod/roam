@@ -655,6 +655,7 @@ const CSS_FILES = [
   ['src/bugs.css', true],
   ['src/air.css', true],
   ['src/lgbtq.css', true],
+  ['src/away.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
