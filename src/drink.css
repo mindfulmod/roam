@@ -1,0 +1,120 @@
+/* A drink here (src/drink.js): drawn tiles and short lines. Same paper
+   ticket family as Toilets and water and Clean clothes. */
+.dkcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.dk-pic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dk-pic .dk-acc {
+  stroke: var(--teal-fill);
+}
+.dk-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dk-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.dk-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.dk-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.dk-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.dk-line .icon {
+  flex: none;
+  margin-top: 1px;
+}
+.dk-warn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+}
+.dk-age {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2.4px solid currentColor;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal-fill);
+}
+.dk-tile.dk-tw {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--teal-fill) 55%, transparent);
+}
+.dk-line .dk-pic {
+  width: 24px;
+  height: 24px;
+  stroke-width: 3;
+}
+.dk-none {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--teal-fill) 10%, transparent);
+}
+.dk-none > span {
+  display: grid;
+}
+.dk-none b {
+  font-size: 17px;
+}
+.dk-none small {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 360px) {
+  .dkcard {
+    padding: 14px 14px 10px;
+  }
+  .dk-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+@media (min-width: 700px) {
+  .dk-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

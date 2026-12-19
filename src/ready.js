@@ -31,6 +31,7 @@ const RD_DUE = {
   bugs: 7,
   air: 7,
   lgbtq: 14,
+  drink: 3,
   pollen: 7,
   away: 14,
   quake: 3,
@@ -176,6 +177,9 @@ function rdItems() {
   // A trip country where same-sex relations are illegal (src/lgbtq.js).
   const lgbtq = typeof lqReadyRow === 'function' ? lqReadyRow() : null;
   if (lgbtq) rows.push(lgbtq);
+  // A trip country that bans alcohol or takes it at the airport (src/drink.js).
+  const drink = typeof dkReadyRow === 'function' ? dkReadyRow() : null;
+  if (drink) rows.push(drink);
   // Pollen seasons on the trip's dates: hay fever tablets (src/pollen.js).
   const pollen = typeof poReadyRow === 'function' ? poReadyRow() : null;
   if (pollen) rows.push(pollen);
