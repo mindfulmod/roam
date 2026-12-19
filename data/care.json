@@ -1,5 +1,5 @@
 {
-  "about": "Pharmacy and doctor (src/care.js): per country, w the word on a pharmacy sign, k sign kind cross (green cross) | a (Germany/Austria red A) | word; p how much a pharmacist helps 1 little (see a doctor) to 3 (advises and sells most everyday medicines); n where to find one late; d where to see a doctor for small things; note one line. Editor-written from Wikivoyage Stay healthy sections and government health pages; checked Dec 2026.",
+  "about": "Pharmacy and doctor (src/care.js): per country, w the word on a pharmacy sign, k sign kind cross (green cross) | a (Germany/Austria red A) | word; p how much a pharmacist helps 1 little (see a doctor) to 3 (advises and sells most everyday medicines); n where to find one late; d where to see a doctor for small things; ask the name to ask for paracetamol (acetaminophen, Tylenol) there; note one line. Editor-written from Wikivoyage Stay healthy sections and government health pages; checked Dec 2026.",
   "checked": "Dec 2026",
   "countries": {
     "Albania": {
@@ -14,7 +14,8 @@
       "k": "cross",
       "p": 3,
       "n": "Farmacia de turno: see the door",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Tafirol"
     },
     "Armenia": {
       "w": "Դեղատուն",
@@ -28,14 +29,16 @@
       "k": "cross",
       "p": 3,
       "n": "Late chemists in cities",
-      "d": "A GP clinic; call 1800 022 222 for advice"
+      "d": "A GP clinic; call 1800 022 222 for advice",
+      "ask": "Panadol"
     },
     "Austria": {
       "w": "Apotheke",
       "k": "a",
       "p": 2,
       "n": "Notdienst: the duty pharmacy is on every door; 1455",
-      "d": "A GP; 141 at night"
+      "d": "A GP; 141 at night",
+      "ask": "Mexalen or Paracetamol"
     },
     "Azerbaijan": {
       "w": "Aptek",
@@ -56,7 +59,8 @@
       "k": "cross",
       "p": 3,
       "n": "Duty pharmacy: 0903 99 000 or the door",
-      "d": "A GP by appointment; hospital Urgences"
+      "d": "A GP by appointment; hospital Urgences",
+      "ask": "Dafalgan"
     },
     "Belize": {
       "w": "Pharmacy",
@@ -99,7 +103,8 @@
       "k": "cross",
       "p": 3,
       "n": "Drogasil, Pague Menos, many 24 hours",
-      "d": "A private hospital or clinic; pay first"
+      "d": "A private hospital or clinic; pay first",
+      "ask": "Tylenol or paracetamol"
     },
     "Bulgaria": {
       "w": "Аптека",
@@ -122,28 +127,32 @@
       "p": 3,
       "n": "Some Shoppers Drug Mart and Jean Coutu open late",
       "d": "A walk-in clinic",
-      "note": "Pharmacists can treat small things in most provinces."
+      "note": "Pharmacists can treat small things in most provinces.",
+      "ask": "Tylenol"
     },
     "Chile": {
       "w": "Farmacia",
       "k": "cross",
       "p": 3,
       "n": "Cruz Verde, Ahumada, some 24 hours",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Kitadol"
     },
     "China": {
       "w": "药店",
       "k": "word",
       "p": 2,
       "n": "Many open late in cities",
-      "d": "A big hospital’s international department; pay first"
+      "d": "A big hospital’s international department; pay first",
+      "ask": "Tylenol (泰诺林) or Panadol (必理通)"
     },
     "Colombia": {
       "w": "Droguería",
       "k": "cross",
       "p": 3,
       "n": "Many open 24 hours (Cruz Verde, Farmatodo)",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Dolex"
     },
     "Cook Islands": {
       "w": "Pharmacy",
@@ -187,14 +196,16 @@
       "k": "cross",
       "p": 2,
       "n": "Some open late in Prague",
-      "d": "A private clinic; pay first"
+      "d": "A private clinic; pay first",
+      "ask": "Paralen"
     },
     "Denmark": {
       "w": "Apotek",
       "k": "word",
       "p": 2,
       "n": "One 24-hour apotek in each big city",
-      "d": "Call 1813 (Copenhagen) or your GP line first"
+      "d": "Call 1813 (Copenhagen) or your GP line first",
+      "ask": "Panodil"
     },
     "Dominican Republic": {
       "w": "Farmacia",
@@ -215,7 +226,8 @@
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours and deliver",
-      "d": "A private hospital in Cairo; pay first"
+      "d": "A private hospital in Cairo; pay first",
+      "ask": "Panadol (بنادول)"
     },
     "Estonia": {
       "w": "Apteek",
@@ -251,14 +263,16 @@
       "k": "word",
       "p": 2,
       "n": "Late apteekki in big cities",
-      "d": "Call 116 117 first; a health station"
+      "d": "Call 116 117 first; a health station",
+      "ask": "Panadol or Para-Tabs"
     },
     "France": {
       "w": "Pharmacie",
       "k": "cross",
       "p": 3,
       "n": "Pharmacie de garde: call 3237 or see the door",
-      "d": "A GP (médecin), or SOS Médecins home visits"
+      "d": "A GP (médecin), or SOS Médecins home visits",
+      "ask": "Doliprane or Efferalgan"
     },
     "French Polynesia": {
       "w": "Pharmacie",
@@ -280,7 +294,8 @@
       "p": 2,
       "n": "Notdienst: the duty pharmacy is in every window",
       "d": "A GP (Hausarzt); 116 117 out of hours",
-      "note": "Even cold pills are sold only at the Apotheke."
+      "note": "Even cold pills are sold only at the Apotheke.",
+      "ask": "Paracetamol"
     },
     "Ghana": {
       "w": "Pharmacy",
@@ -294,7 +309,8 @@
       "k": "cross",
       "p": 3,
       "n": "One stays open at night: the list is on every door",
-      "d": "A private doctor or health centre"
+      "d": "A private doctor or health centre",
+      "ask": "Depon or Panadol"
     },
     "Guatemala": {
       "w": "Farmacia",
@@ -315,7 +331,8 @@
       "k": "word",
       "p": 2,
       "n": "Watsons and Mannings open late",
-      "d": "A private clinic (walk-in); pay first"
+      "d": "A private clinic (walk-in); pay first",
+      "ask": "Panadol (必理通)"
     },
     "Hungary": {
       "w": "Gyógyszertár",
@@ -336,14 +353,16 @@
       "k": "word",
       "p": 3,
       "n": "Look for “Chemist” or “Medical”; many open late",
-      "d": "A private hospital (Apollo, Fortis, Max)"
+      "d": "A private hospital (Apollo, Fortis, Max)",
+      "ask": "Crocin or Dolo 650"
     },
     "Indonesia": {
       "w": "Apotek",
       "k": "word",
       "p": 3,
       "n": "Kimia Farma and Guardian, some 24 hours",
-      "d": "A private clinic; in Bali many come to you"
+      "d": "A private clinic; in Bali many come to you",
+      "ask": "Panadol or paracetamol"
     },
     "Iran": {
       "w": "داروخانه",
@@ -364,14 +383,16 @@
       "k": "cross",
       "p": 3,
       "n": "Late pharmacies in cities; ask your stay",
-      "d": "A GP visit (about €60–70)"
+      "d": "A GP visit (about €60–70)",
+      "ask": "Paracetamol or Panadol"
     },
     "Israel and Palestine": {
       "w": "בית מרקחת",
       "k": "word",
       "p": 2,
       "n": "Super-Pharm, some late; a Shabbat rota",
-      "d": "A private urgent care (Terem) walk-in"
+      "d": "A private urgent care (Terem) walk-in",
+      "ask": "Acamol"
     },
     "Italy": {
       "w": "Farmacia",
@@ -379,7 +400,8 @@
       "p": 3,
       "n": "Farmacia di turno: the list is on every door",
       "d": "Guardia medica or hospital Pronto Soccorso",
-      "note": "Summer resorts run a tourist doctor (guardia medica turistica)."
+      "note": "Summer resorts run a tourist doctor (guardia medica turistica).",
+      "ask": "Tachipirina"
     },
     "Jamaica": {
       "w": "Pharmacy",
@@ -394,14 +416,16 @@
       "p": 2,
       "n": "Drugstores (ドラッグストア) open till about 10 pm",
       "d": "A clinic by day; JNTO lists English ones",
-      "note": "Pills are milder than at home: read the dose."
+      "note": "Pills are milder than at home: read the dose.",
+      "ask": "Tylenol A (タイレノールA)"
     },
     "Jordan": {
       "w": "صيدلية",
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours",
-      "d": "A walk-in private clinic; bring your passport"
+      "d": "A walk-in private clinic; bring your passport",
+      "ask": "Panadol (بنادول)"
     },
     "Kazakhstan": {
       "w": "Аптека",
@@ -415,7 +439,8 @@
       "k": "word",
       "p": 2,
       "n": "Goodlife and big chemists, some late",
-      "d": "A private hospital (Aga Khan, Nairobi Hospital)"
+      "d": "A private hospital (Aga Khan, Nairobi Hospital)",
+      "ask": "Panadol"
     },
     "Laos": {
       "w": "Pharmacie",
@@ -443,7 +468,8 @@
       "k": "word",
       "p": 2,
       "n": "Some open late",
-      "d": "A private clinic, or Kiang Wu hospital"
+      "d": "A private clinic, or Kiang Wu hospital",
+      "ask": "Panadol (必理通)"
     },
     "Madagascar": {
       "w": "Pharmacie",
@@ -458,7 +484,8 @@
       "k": "cross",
       "p": 3,
       "n": "Guardian and Watsons open late",
-      "d": "A private clinic (klinik), walk in"
+      "d": "A private clinic (klinik), walk in",
+      "ask": "Panadol"
     },
     "Maldives": {
       "w": "Pharmacy",
@@ -487,7 +514,8 @@
       "p": 3,
       "n": "Many open 24 hours (Farmacias del Ahorro)",
       "d": "A doctor beside the pharmacy: quick and cheap",
-      "note": "Chain pharmacies often have a doctor’s room (consultorio) next door."
+      "note": "Chain pharmacies often have a doctor’s room (consultorio) next door.",
+      "ask": "Tempra or Tylenol"
     },
     "Montenegro": {
       "w": "Apoteka",
@@ -501,7 +529,8 @@
       "k": "cross",
       "p": 3,
       "n": "Pharmacie de garde: the list is on every door",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Doliprane"
     },
     "Namibia": {
       "w": "Pharmacy",
@@ -523,14 +552,16 @@
       "p": 1,
       "n": "Dienstapotheek on duty: see the door",
       "d": "A GP (huisarts) by phone first",
-      "note": "Drugstores (Kruidvat, Etos) sell basic painkillers."
+      "note": "Drugstores (Kruidvat, Etos) sell basic painkillers.",
+      "ask": "Paracetamol"
     },
     "New Zealand": {
       "w": "Pharmacy",
       "k": "cross",
       "p": 3,
       "n": "Urgent pharmacies in cities",
-      "d": "Healthline 0800 611 116; an urgent care clinic"
+      "d": "Healthline 0800 611 116; an urgent care clinic",
+      "ask": "Panadol"
     },
     "Nicaragua": {
       "w": "Farmacia",
@@ -551,14 +582,16 @@
       "k": "word",
       "p": 2,
       "n": "Late apotek in big cities",
-      "d": "Call 116 117 for the legevakt (walk-in)"
+      "d": "Call 116 117 for the legevakt (walk-in)",
+      "ask": "Paracet"
     },
     "Oman": {
       "w": "صيدلية",
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours",
-      "d": "A walk-in private clinic; bring your passport"
+      "d": "A walk-in private clinic; bring your passport",
+      "ask": "Panadol (بنادول)"
     },
     "Panama": {
       "w": "Farmacia",
@@ -579,28 +612,32 @@
       "k": "cross",
       "p": 3,
       "n": "Inkafarma and Mifarma, many open late",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Panadol"
     },
     "Philippines": {
       "w": "Botika",
       "k": "word",
       "p": 2,
       "n": "Mercury Drug, many open 24 hours",
-      "d": "A private hospital’s outpatient desk"
+      "d": "A private hospital’s outpatient desk",
+      "ask": "Biogesic"
     },
     "Poland": {
       "w": "Apteka",
       "k": "cross",
       "p": 3,
       "n": "Some 24-hour apteka in each city",
-      "d": "A private clinic (przychodnia); pay first"
+      "d": "A private clinic (przychodnia); pay first",
+      "ask": "Apap"
     },
     "Portugal": {
       "w": "Farmácia",
       "k": "cross",
       "p": 3,
       "n": "Farmácia de serviço: the list is on every door",
-      "d": "Centro de saúde, or a private clinic"
+      "d": "Centro de saúde, or a private clinic",
+      "ask": "Ben-u-ron"
     },
     "Puerto Rico": {
       "w": "Farmacia",
@@ -614,14 +651,16 @@
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours",
-      "d": "A walk-in private clinic; bring your passport"
+      "d": "A walk-in private clinic; bring your passport",
+      "ask": "Panadol (بنادول)"
     },
     "Romania": {
       "w": "Farmacie",
       "k": "cross",
       "p": 3,
       "n": "Some open all night in cities",
-      "d": "A private clinic (Regina Maria, MedLife)"
+      "d": "A private clinic (Regina Maria, MedLife)",
+      "ask": "Paracetamol"
     },
     "Rwanda": {
       "w": "Pharmacie",
@@ -643,7 +682,8 @@
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours",
-      "d": "A walk-in private clinic; bring your passport"
+      "d": "A walk-in private clinic; bring your passport",
+      "ask": "Panadol (بنادول)"
     },
     "Senegal": {
       "w": "Pharmacie",
@@ -671,7 +711,8 @@
       "k": "word",
       "p": 2,
       "n": "Guardian and Watsons, some late",
-      "d": "A GP clinic, walk in; quick"
+      "d": "A GP clinic, walk in; quick",
+      "ask": "Panadol"
     },
     "Slovakia": {
       "w": "Lekáreň",
@@ -692,35 +733,40 @@
       "k": "word",
       "p": 3,
       "n": "Clicks and Dis-Chem, some late",
-      "d": "A GP or private hospital (Netcare, Mediclinic)"
+      "d": "A GP or private hospital (Netcare, Mediclinic)",
+      "ask": "Panado"
     },
     "South Korea": {
       "w": "약국",
       "k": "word",
       "p": 2,
       "n": "Pharmacies close by 9 pm; call 1330 for one open",
-      "d": "International clinics at big hospitals"
+      "d": "International clinics at big hospitals",
+      "ask": "Tylenol (타이레놀)"
     },
     "Spain": {
       "w": "Farmacia",
       "k": "cross",
       "p": 3,
       "n": "Farmacia de guardia: the list is on every door",
-      "d": "Centro de salud, or hospital Urgencias"
+      "d": "Centro de salud, or hospital Urgencias",
+      "ask": "Paracetamol or Gelocatil"
     },
     "Sri Lanka": {
       "w": "Pharmacy",
       "k": "word",
       "p": 3,
       "n": "Osu Sala and big chains, some 24 hours",
-      "d": "A private hospital (Asiri, Nawaloka)"
+      "d": "A private hospital (Asiri, Nawaloka)",
+      "ask": "Panadol"
     },
     "Sweden": {
       "w": "Apotek",
       "k": "word",
       "p": 2,
       "n": "Late apotek in big cities",
-      "d": "Call 1177 first; a health centre (vårdcentral)"
+      "d": "Call 1177 first; a health centre (vårdcentral)",
+      "ask": "Alvedon"
     },
     "Switzerland": {
       "w": "Apotheke",
@@ -728,14 +774,16 @@
       "p": 3,
       "n": "One stays open late in each city: see the door",
       "d": "Walk-in clinic (Permanence); pay first",
-      "note": "Pharmacists can check you and sell many medicines."
+      "note": "Pharmacists can check you and sell many medicines.",
+      "ask": "Dafalgan or Panadol"
     },
     "Taiwan": {
       "w": "藥局",
       "k": "word",
       "p": 2,
       "n": "Plenty, open into the evening",
-      "d": "A small clinic (walk-in), cheap"
+      "d": "A small clinic (walk-in), cheap",
+      "ask": "Panadol (普拿疼)"
     },
     "Tanzania": {
       "w": "Pharmacy",
@@ -749,21 +797,24 @@
       "k": "word",
       "p": 3,
       "n": "Boots and Watsons in malls till late",
-      "d": "A private hospital: quick, good, pay first"
+      "d": "A private hospital: quick, good, pay first",
+      "ask": "Tylenol or Sara"
     },
     "Tunisia": {
       "w": "Pharmacie",
       "k": "cross",
       "p": 3,
       "n": "Pharmacie de nuit in each town",
-      "d": "Private clinics are quickest; pay first"
+      "d": "Private clinics are quickest; pay first",
+      "ask": "Doliprane"
     },
     "Türkiye": {
       "w": "Eczane",
       "k": "word",
       "p": 3,
       "n": "Nöbetçi eczane: the list is on every door",
-      "d": "A private hospital is quick; pay first"
+      "d": "A private hospital is quick; pay first",
+      "ask": "Parol"
     },
     "Uganda": {
       "w": "Pharmacy",
@@ -777,7 +828,8 @@
       "k": "word",
       "p": 3,
       "n": "Many open 24 hours",
-      "d": "A walk-in private clinic; bring your passport"
+      "d": "A walk-in private clinic; bring your passport",
+      "ask": "Panadol (بنادول)"
     },
     "United Kingdom": {
       "w": "Pharmacy",
@@ -785,7 +837,8 @@
       "p": 3,
       "n": "Late chemists in towns; NHS 111 finds one",
       "d": "Call NHS 111; A&E for emergencies",
-      "note": "In England, pharmacists treat sore throats, earaches and more."
+      "note": "In England, pharmacists treat sore throats, earaches and more.",
+      "ask": "Paracetamol"
     },
     "United States": {
       "w": "Pharmacy",
@@ -793,7 +846,8 @@
       "p": 2,
       "n": "Some CVS and Walgreens stay open 24 hours",
       "d": "Urgent care (walk-in): costly, call your insurer",
-      "note": "Cold and pain pills are on the shelf; Sudafed is behind the counter."
+      "note": "Cold and pain pills are on the shelf; Sudafed is behind the counter.",
+      "ask": "Tylenol (acetaminophen)"
     },
     "Uruguay": {
       "w": "Farmacia",
@@ -822,7 +876,8 @@
       "k": "word",
       "p": 3,
       "n": "Many open late; Pharmacity, Long Châu",
-      "d": "An international clinic in big cities"
+      "d": "An international clinic in big cities",
+      "ask": "Panadol or Efferalgan"
     },
     "Zimbabwe": {
       "w": "Pharmacy",

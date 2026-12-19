@@ -25,9 +25,10 @@ test('Rome: Farmacia under a green cross, the duty rota, a doctor; fits 320 px',
   assert.ok(await page.$('.phcard .ph-sign .ph-cross'));
   assert.match(await page.textContent('.phcard .ph-look'), /Look for\s*Farmacia/);
   const tiles = await page.$$eval('.phcard .ph-tile', (t) => t.map((x) => x.textContent));
-  assert.equal(tiles.length, 3);
+  assert.equal(tiles.length, 4);
   assert.match(tiles[0], /Advises and sells most pills/);
-  assert.match(tiles[1], /Farmacia di turno/);
+  assert.match(tiles[1], /For fever or pain\s*Ask for Tachipirina/);
+  assert.match(tiles[2], /Farmacia di turno/);
   assert.match(await page.textContent('#pr-care .pr-fact'), /Look for “Farmacia”/);
   const wide = await page.evaluate(() =>
     [...document.querySelectorAll('.phcard *')]
@@ -63,7 +64,7 @@ test('Today help sheet in Tokyo shows the small sign and the late line', async (
   await page.waitForSelector('.ph-mini-row', { state: 'attached' });
   assert.match(
     await page.$eval('.ph-mini-row', (e) => e.textContent),
-    /look for\s*薬局\s*Helps with small things · Drugstores/,
+    /look for\s*薬局\s*Helps with small things · Drugstores.*Fever or pain: ask for Tylenol A/,
   );
   assert.deepEqual(page.errors, []);
 });
