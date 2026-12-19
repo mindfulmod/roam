@@ -218,3 +218,34 @@ test('home search: a kind of trip offers picks for that mood first', async () =>
   assert.deepEqual(await page.evaluate(() => S.moods), ['quiet']);
   assert.deepEqual(page.errors, []);
 });
+
+test('home search: arrow keys move through the suggestions, Escape closes them', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.fill('#browse-search', 'kyoto');
+  await page.waitForTimeout(300);
+  const focused = () =>
+    page.evaluate(
+      () => document.activeElement.id || document.activeElement.innerText.split('\n')[0],
+    );
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await focused(), 'Kyoto');
+  await page.keyboard.press('ArrowDown');
+  const second = await focused();
+  assert.notEqual(second, 'Kyoto');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await focused(), 'browse-search');
+  // Escape closes the list and keeps what was typed.
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  assert.equal(await focused(), 'browse-search');
+  assert.ok(await page.$eval('#search-suggest', (e) => e.hidden));
+  assert.equal(await page.inputValue('#browse-search'), 'kyoto');
+  // Enter on a focused row opens it.
+  await page.fill('#browse-search', 'kyoto');
+  await page.waitForTimeout(300);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => location.hash.startsWith('#/city/kyoto'));
+  assert.deepEqual(page.errors, []);
+});
