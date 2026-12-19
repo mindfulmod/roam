@@ -139,3 +139,29 @@ test('trip city picker opens on what you liked, then a part of the world at a ti
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('home search: a thing and a place in one line', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  const sugg = async (q) => {
+    await page.fill('#browse-search', q);
+    await page.waitForTimeout(300);
+    return names(page, '#search-suggest [role=option] strong');
+  };
+  // A city narrows the places, the other words pick among them; plurals are forgiven.
+  const temples = await sugg('temples kyoto');
+  assert.ok(temples.length >= 3, temples.join());
+  assert.ok(temples.includes('Tenryū-ji'), temples.join());
+  assert.ok(
+    (await page.$$eval('#search-suggest small', (s) => s.map((x) => x.textContent))).every((t) =>
+      /in Kyoto$/.test(t),
+    ),
+  );
+  assert.ok((await sugg('pizza naples')).some((n) => /pizz/i.test(n)));
+  assert.ok((await sugg('museum paris')).includes('Louvre Museum'));
+  // A country works too.
+  assert.ok((await sugg('castle japan')).includes('Himeji Castle'));
+  assert.ok((await sugg('beach thailand')).includes('Railay Beach'));
+  // A city with nothing that fits is offered itself, not "Nothing matches".
+  assert.deepEqual(await sugg('nightlife lisbon'), ['Lisbon']);
+  assert.deepEqual(page.errors, []);
+});
