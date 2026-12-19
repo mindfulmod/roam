@@ -53,6 +53,7 @@ const guide = await readJson('data/guide.json'),
   smoke = await readJson('data/smoke.json'),
   bag = await readJson('data/bag.json'),
   wild = await readJson('data/wild.json'),
+  strike = await readJson('data/strike.json'),
   pollen = await readJson('data/pollen.json'),
   quake = await readJson('data/quake.json'),
   traps = await readJson('data/traps.json'),
@@ -669,6 +670,7 @@ const CSS_FILES = [
   ['src/bag.css', true],
   ['src/wild.css', true],
   ['src/dusk.css', true],
+  ['src/strike.css', true],
   ['src/quake.css', true],
   ['src/drive.css', true],
   ['src/kids.css', true],
@@ -749,6 +751,8 @@ const lateConsts = [
   `const BAG = ${JSON.stringify({ ...bag, about: undefined })};`,
   // Animals around (src/wild.js): animals you'll meet per city, the distance to keep.
   `const WILD = ${JSON.stringify({ ...wild, about: undefined })};`,
+  // If there's a strike (src/strike.js): how often, what still runs, where it's listed.
+  `const STRIKE = ${JSON.stringify({ ...strike, about: undefined })};`,
   // Hay fever (src/pollen.js): pollen seasons by country and city.
   `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
   // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.

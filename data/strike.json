@@ -1,0 +1,52 @@
+{
+  "about": "Strikes (src/strike.js): countries where transport strikes are common enough to plan for. often 2 (several a year, a real chance on a week's trip) | 1 (now and then). min: what still runs. look: [title, https url] where strikes are listed or trains updated. note: one short line. Sources: Trenitalia 'In case of strike', Italian Ministry of Transport strike list, SNCF, Renfe, CP, SNCB, news 2025-2026; checked Dec 2026.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Italy": {
+      "often": 2,
+      "min": "Local trains 6–9 am and 6–9 pm, some fast trains",
+      "look": ["Strike list, Ministry of Transport", "https://scioperi.mit.gov.it/"],
+      "note": "Strikes are listed days ahead, often on a Friday."
+    },
+    "France": {
+      "often": 2,
+      "min": "Fewer trains; cancelled ones are refunded",
+      "look": ["Train updates, SNCF Connect", "https://www.sncf-connect.com/en-en/"],
+      "note": "Air traffic strikes hit summer flights too."
+    },
+    "Spain": {
+      "often": 1,
+      "min": "Minimum services set by the government",
+      "look": ["Train updates, Renfe", "https://www.renfe.com/es/en"]
+    },
+    "Portugal": {
+      "often": 2,
+      "min": "Minimum services, announced ahead",
+      "look": ["Train updates, CP", "https://www.cp.pt/passageiros/en"]
+    },
+    "Belgium": {
+      "often": 2,
+      "min": "A thinner timetable on action days",
+      "look": ["Train updates, SNCB", "https://www.belgiantrain.be/en"],
+      "note": "National action days stop trains, buses and some flights."
+    },
+    "Greece": {
+      "often": 2,
+      "min": "Little: ferries and trains can stop all day",
+      "look": ["Train updates, Hellenic Train", "https://www.hellenictrain.gr/en"],
+      "note": "Ferry strikes are 24 or 48 hours; keep a spare day before flights."
+    },
+    "Germany": {
+      "often": 1,
+      "min": "An emergency timetable",
+      "look": ["Train updates, Deutsche Bahn", "https://www.bahn.com/en"],
+      "note": "Train strikes come with a day or two of warning."
+    },
+    "Argentina": {
+      "often": 1,
+      "min": "Little: buses, trains and flights stop for the day",
+      "look": ["Flight updates, Aerolíneas Argentinas", "https://www.aerolineas.com.ar/en-us"],
+      "note": "General strikes are called a few days ahead."
+    }
+  }
+}

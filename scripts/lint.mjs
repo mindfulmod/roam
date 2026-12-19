@@ -70,6 +70,7 @@ const [app] = await lint('script', {
   SMOKE: 'readonly',
   BAG: 'readonly',
   WILD: 'readonly',
+  STRIKE: 'readonly',
   POLLEN: 'readonly',
   QUAKE: 'readonly',
 }).lintText(joined);
