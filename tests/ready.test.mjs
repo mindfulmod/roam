@@ -401,6 +401,11 @@ test('before the trip: Log and Story say when they open and lead back to the pla
   assert.equal(await page.locator('.lg-clock').count(), 0, 'no clock in a city you are not in');
   assert.ok(await page.locator('.tl-early').count(), 'logging anyway is one tap away');
   assert.ok(await page.locator('.tl-early:not([open])').count(), 'folded');
+  assert.equal(
+    await page.$eval('.tl-early > summary', (s) => getComputedStyle(s).display),
+    'list-item',
+    'the fold keeps its triangle, so it reads as something to open',
+  );
   // The map shows the road ahead: the trip's cities, named, not an empty close-up.
   assert.ok((await page.$eval('#tl-map', (m) => m.offsetHeight)) > 150, 'the log map has a size');
   // (A redraw fades the old names out over 200 ms, so wait for the one set.)
