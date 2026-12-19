@@ -202,8 +202,13 @@ document.addEventListener('click', (e) => {
   } else if (a === 'say-play') sayPlay(id, b.dataset.key);
   else if (a === 'city-tab') {
     const target = '#/city/' + id + '?tab=' + b.dataset.tab;
-    if (location.hash === target) renderCity(id, b.dataset.tab);
-    else location.hash = target;
+    if (location.hash === target) {
+      renderCity(id, b.dataset.tab);
+      if (b.dataset.jump) window.scrollTo({ top: cityTabsSpot()?.top || 0, behavior: 'instant' });
+    } else {
+      cityJump = Boolean(b.dataset.jump);
+      location.hash = target;
+    }
   } else if (a === 'city-filter') changeCityFilter(id);
   else if (a === 'shop-tier') setShopFilter('tier', id);
   else if (a === 'shop-style') setShopFilter('style', id);
