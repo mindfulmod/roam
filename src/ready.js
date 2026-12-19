@@ -447,6 +447,13 @@ function rdMoment(here, d, i, date, arriving) {
   // line in More (src/air.js).
   put(true, 'cloud', 'Air', aqTodayHtml(here, date));
   put(false, 'cloud', 'Air', aqSeasonToday(here, date));
+  // UV 6+ in the day's forecast: shade, hat, sunscreen, leading until 3 pm (src/sun.js).
+  put(
+    !travel && (uvTodayNow(here, date) || !uvFor(here, date)),
+    'sun',
+    'Sun',
+    travel ? '' : uvTodayHtml(here, date),
+  );
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
