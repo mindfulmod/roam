@@ -281,6 +281,8 @@ function pkList() {
   if (typeof aqPackRows === 'function') always.push(...aqPackRows());
   // Hay fever tablets when the trip meets a pollen season (src/pollen.js).
   if (typeof poPackRows === 'function') always.push(...poPackRows());
+  // Rehydration salts and hand gel where the water needs care (src/tummy.js).
+  if (typeof tmPackRows === 'function') always.push(...tmPackRows());
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.
