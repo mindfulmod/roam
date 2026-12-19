@@ -1,0 +1,137 @@
+/* Pharmacy and doctor (src/care.js): the sign to look for drawn on a plate (the real colours,
+   so it matches the street: green cross, red A), then paper ticket tiles. */
+.phcard {
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+  padding: 16px 20px 12px;
+}
+.ph-look {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 0;
+}
+.ph-look span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ph-look small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ph-look b {
+  font-size: 22px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ph-sign {
+  width: 88px;
+  height: 88px;
+  flex: none;
+}
+.ph-sign.ph-small {
+  width: 52px;
+  height: 52px;
+}
+.ph-plate {
+  fill: var(--k-fff-s);
+  stroke: var(--perf);
+  stroke-width: 2;
+}
+.ph-cross,
+.ph-mini {
+  fill: #2f9a5c;
+}
+.ph-a {
+  fill: #d0202e;
+  fill-rule: evenodd;
+}
+.ph-word {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.ph-tiles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ph-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  text-align: center;
+}
+.ph-tile > .icon {
+  width: 26px;
+  height: 26px;
+}
+.ph-tile.ph-tw {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--teal-fill) 55%, transparent);
+}
+.ph-tile b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.ph-tile small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.ph-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.ph-line .icon {
+  flex: none;
+}
+.ph-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.ph-mini-row span {
+  display: grid;
+  gap: 2px;
+}
+.ph-mini-row small {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .ph-tiles {
+    grid-template-columns: 1fr;
+  }
+  .ph-tile {
+    grid-template-columns: 30px minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+    column-gap: 10px;
+    padding: 10px 12px;
+  }
+  .ph-tile > .icon {
+    grid-row: span 2;
+    align-self: center;
+  }
+}
+@media (max-width: 360px) {
+  .phcard {
+    padding: 14px 14px 10px;
+  }
+}

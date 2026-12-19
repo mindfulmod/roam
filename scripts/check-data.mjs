@@ -866,6 +866,32 @@ for (const id of meta.cityOrder) {
     if (v.mid && !v.k) err(`hours ${k}: mid only where kitchens close (k)`);
   }
 }
+// Pharmacy and doctor (data/care.json, src/care.js): every guide country, a sign word and kind,
+// p 1-3, short lines.
+{
+  const ph = await readJson('data/care.json'),
+    gc = await readJson('data/guide.json');
+  if (!ph.checked) err('care: no checked date');
+  for (const k of Object.keys(gc.countries)) if (!ph.countries[k]) err(`care: ${k} has no entry`);
+  for (const [k, v] of Object.entries(ph.countries)) {
+    if (!gc.countries[k]) err(`care: ${k} is no guide country`);
+    for (const x of Object.keys(v))
+      if (!['w', 'k', 'p', 'n', 'd', 'note'].includes(x)) err(`care ${k}: unknown key ${x}`);
+    if (typeof v.w !== 'string' || !v.w || v.w.length > 14) err(`care ${k}: w, the sign word`);
+    if (!['cross', 'a', 'word'].includes(v.k)) err(`care ${k}: k cross|a|word`);
+    if (![1, 2, 3].includes(v.p)) err(`care ${k}: p 1-3`);
+    for (const [x, n] of [
+      ['n', 56],
+      ['d', 56],
+      ['note', 72],
+    ])
+      if (
+        (x !== 'note' || v[x] !== undefined) &&
+        (typeof v[x] !== 'string' || !v[x] || v[x].length > n)
+      )
+        err(`care ${k}: ${x}, one short line (${n})`);
+  }
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {

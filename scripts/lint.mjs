@@ -72,6 +72,7 @@ const [app] = await lint('script', {
   WILD: 'readonly',
   STRIKE: 'readonly',
   HOURS: 'readonly',
+  CARE: 'readonly',
   POLLEN: 'readonly',
   QUAKE: 'readonly',
   BEACH: 'readonly',

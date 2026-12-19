@@ -1,0 +1,836 @@
+{
+  "about": "Pharmacy and doctor (src/care.js): per country, w the word on a pharmacy sign, k sign kind cross (green cross) | a (Germany/Austria red A) | word; p how much a pharmacist helps 1 little (see a doctor) to 3 (advises and sells most everyday medicines); n where to find one late; d where to see a doctor for small things; note one line. Editor-written from Wikivoyage Stay healthy sections and government health pages; checked Dec 2026.",
+  "checked": "Dec 2026",
+  "countries": {
+    "Albania": {
+      "w": "Farmaci",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late in Tirana",
+      "d": "A private clinic is quickest"
+    },
+    "Argentina": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Farmacia de turno: see the door",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Armenia": {
+      "w": "Դեղատուն",
+      "k": "word",
+      "p": 3,
+      "n": "Some open all night in Yerevan",
+      "d": "A private clinic; pay first"
+    },
+    "Australia": {
+      "w": "Chemist",
+      "k": "cross",
+      "p": 3,
+      "n": "Late chemists in cities",
+      "d": "A GP clinic; call 1800 022 222 for advice"
+    },
+    "Austria": {
+      "w": "Apotheke",
+      "k": "a",
+      "p": 2,
+      "n": "Notdienst: the duty pharmacy is on every door; 1455",
+      "d": "A GP; 141 at night"
+    },
+    "Azerbaijan": {
+      "w": "Aptek",
+      "k": "word",
+      "p": 3,
+      "n": "Some open all night in Baku",
+      "d": "A private clinic; pay first"
+    },
+    "Bahamas": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late",
+      "d": "A walk-in clinic in Nassau"
+    },
+    "Belgium": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Duty pharmacy: 0903 99 000 or the door",
+      "d": "A GP by appointment; hospital Urgences"
+    },
+    "Belize": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late",
+      "d": "A private clinic; pay first"
+    },
+    "Bhutan": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 1,
+      "n": "Few pharmacies outside towns",
+      "d": "Your guide takes you to the hospital",
+      "note": "Bring every medicine you might need."
+    },
+    "Bolivia": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Bosnia and Herzegovina": {
+      "w": "Apoteka",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic; pay first"
+    },
+    "Botswana": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late",
+      "d": "A private hospital in Gaborone"
+    },
+    "Brazil": {
+      "w": "Farmácia",
+      "k": "cross",
+      "p": 3,
+      "n": "Drogasil, Pague Menos, many 24 hours",
+      "d": "A private hospital or clinic; pay first"
+    },
+    "Bulgaria": {
+      "w": "Аптека",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic; pay first"
+    },
+    "Cambodia": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Many open late in towns",
+      "d": "An international clinic in Phnom Penh or Siem Reap",
+      "note": "Buy at a big, clean pharmacy: fakes exist."
+    },
+    "Canada": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 3,
+      "n": "Some Shoppers Drug Mart and Jean Coutu open late",
+      "d": "A walk-in clinic",
+      "note": "Pharmacists can treat small things in most provinces."
+    },
+    "Chile": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Cruz Verde, Ahumada, some 24 hours",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "China": {
+      "w": "药店",
+      "k": "word",
+      "p": 2,
+      "n": "Many open late in cities",
+      "d": "A big hospital’s international department; pay first"
+    },
+    "Colombia": {
+      "w": "Droguería",
+      "k": "cross",
+      "p": 3,
+      "n": "Many open 24 hours (Cruz Verde, Farmatodo)",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Cook Islands": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 1,
+      "n": "Few, and they close early",
+      "d": "The hospital in the main town",
+      "note": "Bring every medicine you might need."
+    },
+    "Costa Rica": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open 24 hours in San José",
+      "d": "A private clinic or hospital (CIMA, Clínica Bíblica)"
+    },
+    "Croatia": {
+      "w": "Ljekarna",
+      "k": "cross",
+      "p": 2,
+      "n": "One stays open at night: the list is on every door",
+      "d": "Tourist clinic (ambulanta) in summer"
+    },
+    "Cuba": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 1,
+      "n": "Shelves are often empty",
+      "d": "Clínica Internacional for visitors",
+      "note": "Bring every medicine you might need."
+    },
+    "Cyprus": {
+      "w": "Φαρμακείο",
+      "k": "cross",
+      "p": 3,
+      "n": "One stays open at night: the list is on every door",
+      "d": "A private GP; hospital A&E"
+    },
+    "Czechia": {
+      "w": "Lékárna",
+      "k": "cross",
+      "p": 2,
+      "n": "Some open late in Prague",
+      "d": "A private clinic; pay first"
+    },
+    "Denmark": {
+      "w": "Apotek",
+      "k": "word",
+      "p": 2,
+      "n": "One 24-hour apotek in each big city",
+      "d": "Call 1813 (Copenhagen) or your GP line first"
+    },
+    "Dominican Republic": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Ecuador": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Egypt": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours and deliver",
+      "d": "A private hospital in Cairo; pay first"
+    },
+    "Estonia": {
+      "w": "Apteek",
+      "k": "word",
+      "p": 2,
+      "n": "Some open late in Tallinn",
+      "d": "Call 1220 first; a family doctor"
+    },
+    "Ethiopia": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Some open late in Addis",
+      "d": "A private hospital in Addis Ababa"
+    },
+    "Faroe Islands": {
+      "w": "Apotek",
+      "k": "word",
+      "p": 2,
+      "n": "Few, and they close early",
+      "d": "Health centre in Tórshavn"
+    },
+    "Fiji": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 1,
+      "n": "Few, and they close early",
+      "d": "The hospital in the main town",
+      "note": "Bring every medicine you might need."
+    },
+    "Finland": {
+      "w": "Apteekki",
+      "k": "word",
+      "p": 2,
+      "n": "Late apteekki in big cities",
+      "d": "Call 116 117 first; a health station"
+    },
+    "France": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Pharmacie de garde: call 3237 or see the door",
+      "d": "A GP (médecin), or SOS Médecins home visits"
+    },
+    "French Polynesia": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 2,
+      "n": "Pharmacie de garde on Tahiti",
+      "d": "A doctor in Papeete; few on small islands"
+    },
+    "Georgia": {
+      "w": "აფთიაქი",
+      "k": "word",
+      "p": 3,
+      "n": "Many open all night (PSP, Aversi)",
+      "d": "A private clinic; pay first"
+    },
+    "Germany": {
+      "w": "Apotheke",
+      "k": "a",
+      "p": 2,
+      "n": "Notdienst: the duty pharmacy is in every window",
+      "d": "A GP (Hausarzt); 116 117 out of hours",
+      "note": "Even cold pills are sold only at the Apotheke."
+    },
+    "Ghana": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Some open late in Accra",
+      "d": "A private hospital in Accra"
+    },
+    "Greece": {
+      "w": "Φαρμακείο",
+      "k": "cross",
+      "p": 3,
+      "n": "One stays open at night: the list is on every door",
+      "d": "A private doctor or health centre"
+    },
+    "Guatemala": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Honduras": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Hong Kong SAR": {
+      "w": "藥房",
+      "k": "word",
+      "p": 2,
+      "n": "Watsons and Mannings open late",
+      "d": "A private clinic (walk-in); pay first"
+    },
+    "Hungary": {
+      "w": "Gyógyszertár",
+      "k": "cross",
+      "p": 2,
+      "n": "One stays open at night in each district",
+      "d": "A private clinic; pay first"
+    },
+    "Iceland": {
+      "w": "Apótek",
+      "k": "word",
+      "p": 2,
+      "n": "Late pharmacies in Reykjavík",
+      "d": "Call 1700; a health centre"
+    },
+    "India": {
+      "w": "Chemist",
+      "k": "word",
+      "p": 3,
+      "n": "Look for “Chemist” or “Medical”; many open late",
+      "d": "A private hospital (Apollo, Fortis, Max)"
+    },
+    "Indonesia": {
+      "w": "Apotek",
+      "k": "word",
+      "p": 3,
+      "n": "Kimia Farma and Guardian, some 24 hours",
+      "d": "A private clinic; in Bali many come to you"
+    },
+    "Iran": {
+      "w": "داروخانه",
+      "k": "word",
+      "p": 3,
+      "n": "24-hour pharmacies (شبانه‌روزی) in cities",
+      "d": "A private hospital; pay first"
+    },
+    "Iraq": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "Ireland": {
+      "w": "Pharmacy",
+      "k": "cross",
+      "p": 3,
+      "n": "Late pharmacies in cities; ask your stay",
+      "d": "A GP visit (about €60–70)"
+    },
+    "Israel and Palestine": {
+      "w": "בית מרקחת",
+      "k": "word",
+      "p": 2,
+      "n": "Super-Pharm, some late; a Shabbat rota",
+      "d": "A private urgent care (Terem) walk-in"
+    },
+    "Italy": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Farmacia di turno: the list is on every door",
+      "d": "Guardia medica or hospital Pronto Soccorso",
+      "note": "Summer resorts run a tourist doctor (guardia medica turistica)."
+    },
+    "Jamaica": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late; ask your stay",
+      "d": "A private doctor or clinic; pay first"
+    },
+    "Japan": {
+      "w": "薬局",
+      "k": "word",
+      "p": 2,
+      "n": "Drugstores (ドラッグストア) open till about 10 pm",
+      "d": "A clinic by day; JNTO lists English ones",
+      "note": "Pills are milder than at home: read the dose."
+    },
+    "Jordan": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "Kazakhstan": {
+      "w": "Аптека",
+      "k": "word",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic; pay first"
+    },
+    "Kenya": {
+      "w": "Chemist",
+      "k": "word",
+      "p": 2,
+      "n": "Goodlife and big chemists, some late",
+      "d": "A private hospital (Aga Khan, Nairobi Hospital)"
+    },
+    "Laos": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 2,
+      "n": "Few open late",
+      "d": "An international clinic in Vientiane"
+    },
+    "Latvia": {
+      "w": "Aptieka",
+      "k": "word",
+      "p": 2,
+      "n": "Some open all night in Riga",
+      "d": "A private clinic; pay first"
+    },
+    "Lithuania": {
+      "w": "Vaistinė",
+      "k": "word",
+      "p": 2,
+      "n": "Some open all night in Vilnius",
+      "d": "A private clinic; pay first"
+    },
+    "Macau (China)": {
+      "w": "藥房",
+      "k": "word",
+      "p": 2,
+      "n": "Some open late",
+      "d": "A private clinic, or Kiang Wu hospital"
+    },
+    "Madagascar": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 2,
+      "n": "Pharmacie de garde in towns",
+      "d": "A private clinic in Antananarivo",
+      "note": "Bring every medicine you might need."
+    },
+    "Malaysia": {
+      "w": "Farmasi",
+      "k": "cross",
+      "p": 3,
+      "n": "Guardian and Watsons open late",
+      "d": "A private clinic (klinik), walk in"
+    },
+    "Maldives": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few on resort islands",
+      "d": "Resorts have a doctor; Malé has hospitals"
+    },
+    "Malta": {
+      "w": "Pharmacy",
+      "k": "cross",
+      "p": 3,
+      "n": "A Sunday and night rota: see the door",
+      "d": "Health centre (walk-in), or a private GP"
+    },
+    "Mauritius": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Some open late in towns",
+      "d": "A private clinic; pay first"
+    },
+    "Mexico": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Many open 24 hours (Farmacias del Ahorro)",
+      "d": "A doctor beside the pharmacy: quick and cheap",
+      "note": "Chain pharmacies often have a doctor’s room (consultorio) next door."
+    },
+    "Montenegro": {
+      "w": "Apoteka",
+      "k": "cross",
+      "p": 3,
+      "n": "One stays open at night: the list is on every door",
+      "d": "A health centre or private clinic"
+    },
+    "Morocco": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Pharmacie de garde: the list is on every door",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Namibia": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late",
+      "d": "A private hospital in Windhoek"
+    },
+    "Nepal": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 3,
+      "n": "Many near hospitals",
+      "d": "CIWEC clinic in Kathmandu, made for travellers"
+    },
+    "Netherlands": {
+      "w": "Apotheek",
+      "k": "cross",
+      "p": 1,
+      "n": "Dienstapotheek on duty: see the door",
+      "d": "A GP (huisarts) by phone first",
+      "note": "Drugstores (Kruidvat, Etos) sell basic painkillers."
+    },
+    "New Zealand": {
+      "w": "Pharmacy",
+      "k": "cross",
+      "p": 3,
+      "n": "Urgent pharmacies in cities",
+      "d": "Healthline 0800 611 116; an urgent care clinic"
+    },
+    "Nicaragua": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "North Macedonia": {
+      "w": "Аптека",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic; pay first"
+    },
+    "Norway": {
+      "w": "Apotek",
+      "k": "word",
+      "p": 2,
+      "n": "Late apotek in big cities",
+      "d": "Call 116 117 for the legevakt (walk-in)"
+    },
+    "Oman": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "Panama": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Paraguay": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open late; a turno rota in towns",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Peru": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Inkafarma and Mifarma, many open late",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Philippines": {
+      "w": "Botika",
+      "k": "word",
+      "p": 2,
+      "n": "Mercury Drug, many open 24 hours",
+      "d": "A private hospital’s outpatient desk"
+    },
+    "Poland": {
+      "w": "Apteka",
+      "k": "cross",
+      "p": 3,
+      "n": "Some 24-hour apteka in each city",
+      "d": "A private clinic (przychodnia); pay first"
+    },
+    "Portugal": {
+      "w": "Farmácia",
+      "k": "cross",
+      "p": 3,
+      "n": "Farmácia de serviço: the list is on every door",
+      "d": "Centro de saúde, or a private clinic"
+    },
+    "Puerto Rico": {
+      "w": "Farmacia",
+      "k": "word",
+      "p": 2,
+      "n": "Walgreens and CVS, some 24 hours",
+      "d": "Urgent care (walk-in) or a CDT clinic"
+    },
+    "Qatar": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "Romania": {
+      "w": "Farmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic (Regina Maria, MedLife)"
+    },
+    "Rwanda": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 2,
+      "n": "Some open late in Kigali",
+      "d": "King Faisal Hospital in Kigali"
+    },
+    "Samoa": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 1,
+      "n": "Few, and they close early",
+      "d": "The hospital in the main town",
+      "note": "Bring every medicine you might need."
+    },
+    "Saudi Arabia": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "Senegal": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Pharmacie de garde: see the door",
+      "d": "A private clinic in Dakar"
+    },
+    "Serbia": {
+      "w": "Апотека",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open all night in cities",
+      "d": "A private clinic; pay first"
+    },
+    "Seychelles": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few, mostly on Mahé",
+      "d": "Victoria Hospital or a private clinic"
+    },
+    "Singapore": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Guardian and Watsons, some late",
+      "d": "A GP clinic, walk in; quick"
+    },
+    "Slovakia": {
+      "w": "Lekáreň",
+      "k": "cross",
+      "p": 2,
+      "n": "One stays open at night: the list is on every door",
+      "d": "A private clinic; pay first"
+    },
+    "Slovenia": {
+      "w": "Lekarna",
+      "k": "cross",
+      "p": 2,
+      "n": "One stays open at night: the list is on every door",
+      "d": "A health centre (zdravstveni dom)"
+    },
+    "South Africa": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 3,
+      "n": "Clicks and Dis-Chem, some late",
+      "d": "A GP or private hospital (Netcare, Mediclinic)"
+    },
+    "South Korea": {
+      "w": "약국",
+      "k": "word",
+      "p": 2,
+      "n": "Pharmacies close by 9 pm; call 1330 for one open",
+      "d": "International clinics at big hospitals"
+    },
+    "Spain": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Farmacia de guardia: the list is on every door",
+      "d": "Centro de salud, or hospital Urgencias"
+    },
+    "Sri Lanka": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 3,
+      "n": "Osu Sala and big chains, some 24 hours",
+      "d": "A private hospital (Asiri, Nawaloka)"
+    },
+    "Sweden": {
+      "w": "Apotek",
+      "k": "word",
+      "p": 2,
+      "n": "Late apotek in big cities",
+      "d": "Call 1177 first; a health centre (vårdcentral)"
+    },
+    "Switzerland": {
+      "w": "Apotheke",
+      "k": "cross",
+      "p": 3,
+      "n": "One stays open late in each city: see the door",
+      "d": "Walk-in clinic (Permanence); pay first",
+      "note": "Pharmacists can check you and sell many medicines."
+    },
+    "Taiwan": {
+      "w": "藥局",
+      "k": "word",
+      "p": 2,
+      "n": "Plenty, open into the evening",
+      "d": "A small clinic (walk-in), cheap"
+    },
+    "Tanzania": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late; buy at big ones",
+      "d": "A private hospital in Arusha or Dar"
+    },
+    "Thailand": {
+      "w": "ร้านยา",
+      "k": "word",
+      "p": 3,
+      "n": "Boots and Watsons in malls till late",
+      "d": "A private hospital: quick, good, pay first"
+    },
+    "Tunisia": {
+      "w": "Pharmacie",
+      "k": "cross",
+      "p": 3,
+      "n": "Pharmacie de nuit in each town",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Türkiye": {
+      "w": "Eczane",
+      "k": "word",
+      "p": 3,
+      "n": "Nöbetçi eczane: the list is on every door",
+      "d": "A private hospital is quick; pay first"
+    },
+    "Uganda": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Few open late; buy at big ones",
+      "d": "A private clinic in Kampala"
+    },
+    "United Arab Emirates": {
+      "w": "صيدلية",
+      "k": "word",
+      "p": 3,
+      "n": "Many open 24 hours",
+      "d": "A walk-in private clinic; bring your passport"
+    },
+    "United Kingdom": {
+      "w": "Pharmacy",
+      "k": "cross",
+      "p": 3,
+      "n": "Late chemists in towns; NHS 111 finds one",
+      "d": "Call NHS 111; A&E for emergencies",
+      "note": "In England, pharmacists treat sore throats, earaches and more."
+    },
+    "United States": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Some CVS and Walgreens stay open 24 hours",
+      "d": "Urgent care (walk-in): costly, call your insurer",
+      "note": "Cold and pain pills are on the shelf; Sudafed is behind the counter."
+    },
+    "Uruguay": {
+      "w": "Farmacia",
+      "k": "cross",
+      "p": 3,
+      "n": "Some open 24 hours in cities",
+      "d": "Private clinics are quickest; pay first"
+    },
+    "Uzbekistan": {
+      "w": "Dorixona",
+      "k": "word",
+      "p": 3,
+      "n": "Some open late in cities",
+      "d": "A private clinic in Tashkent"
+    },
+    "Vanuatu": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 1,
+      "n": "Few, and they close early",
+      "d": "The hospital in the main town",
+      "note": "Bring every medicine you might need."
+    },
+    "Vietnam": {
+      "w": "Nhà thuốc",
+      "k": "word",
+      "p": 3,
+      "n": "Many open late; Pharmacity, Long Châu",
+      "d": "An international clinic in big cities"
+    },
+    "Zimbabwe": {
+      "w": "Pharmacy",
+      "k": "word",
+      "p": 2,
+      "n": "Shortages happen",
+      "d": "A private hospital in Harare",
+      "note": "Bring every medicine you might need."
+    }
+  }
+}

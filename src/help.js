@@ -193,7 +193,7 @@ function helpBody(c, onBoard = false) {
         : w?.[1];
   // With no signal the map links cannot open: point to the words and the stay instead.
   const online = typeof navigator === 'undefined' || navigator.onLine !== false;
-  const sick = `${helpWords(c)}${hpFeelHtml(c)}${
+  const sick = `${onBoard || typeof phMini !== 'function' ? '' : phMini(c)}${helpWords(c)}${hpFeelHtml(c)}${
     online
       ? `<div class="help-links">${external(helpMaps(c, 'pharmacy'), `${icon('pin')}Pharmacies nearby`, 'btn light small')}${external(helpMaps(c, 'hospital'), `${icon('health')}Hospitals`, 'btn light small')}</div>`
       : `<p class="help-tip hp-nosignal">${icon('kept')}No signal: show a card above, or ask at your stay.</p>`
