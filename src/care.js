@@ -9,7 +9,8 @@
 // - Today's help sheet (Feeling unwell): the sign small with the late line, so it's there when
 //   it's needed.
 //
-// Data: data/care.json countries{name:{w, k cross|a|word, p 1-3, n, d, note?}}, built in as
+// Data: data/care.json countries{name:{w, k cross|a|word, p 1-3, n, d, ask?, note?}}; ask is the
+// name to ask for paracetamol (Tylenol) there, built in as
 // const CARE (small, late only).
 
 const PH = typeof CARE !== 'undefined' ? CARE : { countries: {} };
@@ -29,7 +30,7 @@ function phSign(x, small = false) {
   const big = x.k === 'word',
     u = phUnits(x.w),
     size = big ? Math.max(12, Math.min(20, 64 / u)) : 13,
-    fit = u * size > 70 ? ' textLength="70" lengthAdjust="spacingAndGlyphs"' : '';
+    fit = u * size > 62 ? ' textLength="62" lengthAdjust="spacingAndGlyphs"' : '';
   const word = small
     ? ''
     : `<text class="ph-word" x="40" y="${big ? 40 + size / 2.6 + 6 : 72}" text-anchor="middle" style="font-size:${size.toFixed(1)}px"${fit}>${esc(x.w)}</text>`;
@@ -54,9 +55,12 @@ function careHtml(c) {
   const [help, helpNote] = PH_HELP[x.p];
   const tiles = [
     phTile('pill', help, helpNote, x.p === 1),
+    x.ask && phTile('thermo', 'For fever or pain', `Ask for ${x.ask}`),
     phTile('moon', 'Late or Sunday', x.n),
     phTile('health', 'A doctor', x.d),
-  ].join('');
+  ]
+    .filter(Boolean)
+    .join('');
   const note = x.note ? `<p class="ph-line">${icon('info')}<span>${esc(x.note)}</span></p>` : '';
   return `<section class="phcard" id="qg-care" aria-labelledby="ph-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('health')}</span><div><h3 id="ph-h-${c.id}">Pharmacy and doctor</h3><p>For small things in ${esc(c.country)}</p></div></header><div class="ph-look">${phSign(x)}<span><small>Look for</small><b lang="und">${esc(x.w)}</b></span></div><ul class="ph-tiles">${tiles}</ul>${note}<p class="mv-fine">Checked ${esc(PH.checked || 'Dec 2026')}</p></section>`;
 }
@@ -71,5 +75,5 @@ function phFact(c) {
 function phMini(c) {
   const x = phInfo(c);
   if (!x) return '';
-  return `<div class="ph-mini-row">${phSign(x, true)}<span><small>Pharmacy: look for</small><b>${esc(x.w)}</b><small>${esc(PH_HELP[x.p][0])} · ${esc(x.n)}</small></span></div>`;
+  return `<div class="ph-mini-row">${phSign(x, true)}<span><small>Pharmacy: look for</small><b>${esc(x.w)}</b><small>${esc(PH_HELP[x.p][0])} · ${esc(x.n)}</small>${x.ask ? `<small>Fever or pain: ask for ${esc(x.ask)}</small>` : ''}</span></div>`;
 }

@@ -876,7 +876,9 @@ for (const id of meta.cityOrder) {
   for (const [k, v] of Object.entries(ph.countries)) {
     if (!gc.countries[k]) err(`care: ${k} is no guide country`);
     for (const x of Object.keys(v))
-      if (!['w', 'k', 'p', 'n', 'd', 'note'].includes(x)) err(`care ${k}: unknown key ${x}`);
+      if (!['w', 'k', 'p', 'n', 'd', 'ask', 'note'].includes(x)) err(`care ${k}: unknown key ${x}`);
+    if (v.ask !== undefined && (typeof v.ask !== 'string' || !v.ask || v.ask.length > 40))
+      err(`care ${k}: ask, a short name`);
     if (typeof v.w !== 'string' || !v.w || v.w.length > 14) err(`care ${k}: w, the sign word`);
     if (!['cross', 'a', 'word'].includes(v.k)) err(`care ${k}: k cross|a|word`);
     if (![1, 2, 3].includes(v.p)) err(`care ${k}: p 1-3`);
