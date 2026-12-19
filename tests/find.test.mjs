@@ -195,3 +195,26 @@ test('home search: one activity word finds places about it, not close spellings'
   assert.ok(kyotto.subs.every((t) => /did you mean/i.test(t)));
   assert.deepEqual(page.errors, []);
 });
+
+test('home search: a kind of trip offers picks for that mood first', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.fill('#browse-search', 'beach holiday');
+  await page.waitForTimeout(300);
+  const first = page.locator('#search-suggest [role=option]').first();
+  assert.match(await first.innerText(), /Trips for beaches/);
+  // "nightlife" leans big city; a name search never gets the mood row.
+  await page.fill('#browse-search', 'nightlife');
+  await page.waitForTimeout(300);
+  assert.match(await first.innerText(), /big-city energy/);
+  await page.fill('#browse-search', 'kyoto');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('#search-suggest [data-kind=mood]').count(), 0);
+  // One tap: the same three picks home's mood pictures give.
+  await page.fill('#browse-search', 'quiet');
+  await page.waitForTimeout(300);
+  await first.click();
+  await page.waitForSelector('#choose-results .pickcard');
+  assert.equal(await page.evaluate(() => location.hash), '#/choose');
+  assert.deepEqual(await page.evaluate(() => S.moods), ['quiet']);
+  assert.deepEqual(page.errors, []);
+});

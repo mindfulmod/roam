@@ -600,20 +600,50 @@ function searchThingIn(q) {
         .slice(0, 3)
         .map((c) => ({ kind: 'city', id: c.id, label: c.name, sub: `City in ${c.country}` }));
 }
+// Typing a kind of trip ("beach", "quiet", "big city") rather than a name: offer the same
+// one-tap picks as home's mood pictures, ahead of any place that happens to share the word.
+const MOOD_SEARCH = {
+  food: ['food', 'foodie', 'eat', 'eating', 'cuisine', 'street food'],
+  nature: ['nature', 'outdoors', 'outdoor', 'mountains', 'mountain', 'wildlife', 'national park'],
+  history: ['history', 'historic', 'culture', 'ancient', 'ruins', 'old town'],
+  beach: ['beach', 'beaches', 'island', 'islands', 'seaside', 'coast', 'sun'],
+  bigcity: ['big city', 'city break', 'nightlife', 'city life'],
+  quiet: ['quiet', 'calm', 'relax', 'relaxing', 'peaceful', 'slow', 'chill'],
+};
+const MOOD_FILLER =
+  /\b(a|an|the|for|trip|trips|holiday|holidays|vacation|getaway|break|place|places|somewhere|ideas?)\b/g;
+function searchMood(q) {
+  const core = q.replace(MOOD_FILLER, ' ').replace(/\s+/g, ' ').trim();
+  if (!core) return null;
+  const k = Object.keys(MOOD_SEARCH).find((m) => MOOD_SEARCH[m].includes(core));
+  return k
+    ? {
+        kind: 'mood',
+        id: k,
+        label: `Trips for ${MOOD_WORD[k]}`,
+        sub: 'Three cities that fit, picked for you',
+      }
+    : null;
+}
 function searchSuggest(query) {
   const q = plain(query);
   if (q.length < 2) return [];
   searchIndex ??= buildSearchIndex();
-  const seen = new Set(),
-    out = [];
+  const out = [];
   for (const e of searchIndex) {
     const s = searchScore(q, e.t);
     if (s) out.push({ ...e, s: s + e.w, fuzzy: s < 60 });
   }
+  const mood = searchMood(q);
+  if (mood) return [mood, ...searchHits(q, out).filter((e) => !e.fuzzy)].slice(0, 7);
   if (q.includes(' ') && !out.some((e) => !e.fuzzy)) {
     const thing = searchThingIn(q);
     if (thing.length) return thing;
   }
+  return searchHits(q, out);
+}
+function searchHits(q, out) {
+  const seen = new Set();
   const sorted = out
     .sort((a, b) => b.s - a.s || (a.r ?? 1e4) - (b.r ?? 1e4) || a.label.length - b.label.length)
     .filter((e) => {
@@ -703,7 +733,7 @@ function renderSuggest(query) {
     ? list
         .map(
           (e) =>
-            `<button role="option" data-action="sg" data-kind="${e.kind}" data-id="${e.id}">${e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
+            `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : 'sg'}" data-kind="${e.kind}" data-id="${e.id}">${e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
         )
         .join('')
     : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;

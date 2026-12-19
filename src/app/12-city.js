@@ -64,7 +64,9 @@ function notHere(c) {
       .slice(0, 4)
       .map((p) => ({ kind: 'place', id: p.id, label: p.name, sub: `${kind[p.kind]} · ${p.area}` })),
     elsewhere = searchSuggest(placeQuery)
-      .filter((e) => (e.kind === 'place' ? P[e.id]?.cityId !== c.id : e.id !== c.id))
+      .filter((e) =>
+        e.kind === 'mood' ? false : e.kind === 'place' ? P[e.id]?.cityId !== c.id : e.id !== c.id,
+      )
       .slice(0, Math.max(2, 4 - here.length)),
     all = [...here, ...elsewhere];
   return `<div class="no-results not-here"><h3>${here.length ? 'Not with these filters' : 'Not in ' + esc(c.name)}</h3>${
