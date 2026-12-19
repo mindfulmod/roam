@@ -1,0 +1,59 @@
+{
+  "about": "Animals around (src/wild.js): wild animals a visitor will meet and how to be with them. cities{id: [[kind, gap, line]]}: kind is a drawing src/wild.js knows; gap is the legal or official distance as shown ('91 m'), or '' when there is no set number; line is one short do. spray: cities in grizzly country where the pack list adds bear spray (bought there: it can't fly). Sources: NPS wildlife viewing rules (100 yd bears and wolves, 25 yd others; Smokies 50 yd), Parks Canada (100 m bears, 30 m elk), Galápagos National Park (2 m), DOC NZ (20 m seals), NOAA Hawaii (3 m turtles, 15 m monk seals), SANParks; checked Dec 2026.",
+  "checked": "Dec 2026",
+  "cities": {
+    "glacier": [
+      ["bear", "91 m", "Grizzlies: carry bear spray, talk on the trail"],
+      ["elk", "23 m", "Goats, sheep and elk too"]
+    ],
+    "west-yellowstone": [
+      ["bison", "23 m", "Bison hurt more people here than bears"],
+      ["bear", "91 m", "Bears and wolves: carry bear spray"]
+    ],
+    "jackson": [
+      ["bear", "91 m", "Grizzlies and wolves: carry bear spray"],
+      ["bison", "23 m", "Bison, moose and elk"]
+    ],
+    "denali": [["bear", "", "Grizzlies: give them lots of room, carry bear spray"]],
+    "mariposa": [["bear", "", "Food goes in the bear locker, never in the car"]],
+    "sequoia": [["bear", "", "Food goes in the bear box, never in the car"]],
+    "lake-tahoe": [["bear", "", "Black bears: use bear boxes, no food in the car"]],
+    "port-angeles": [["bear", "91 m", "Black bears in the park: keep food packed away"]],
+    "gatlinburg": [["bear", "46 m", "Black bears and elk: 50 yards, the park’s rule"]],
+    "estes-park": [["elk", "23 m", "Elk walk through town; stay back in autumn"]],
+    "anchorage": [["moose", "", "Moose in town: give them lots of room, they kick"]],
+    "banff": [
+      ["bear", "100 m", "Bears, wolves and cougars"],
+      ["elk", "30 m", "Elk, deer and sheep"]
+    ],
+    "jasper": [
+      ["elk", "30 m", "Elk in town: worst in spring and autumn"],
+      ["bear", "100 m", "Bears and wolves: carry bear spray"]
+    ],
+    "springdale": [["squirrel", "", "Don’t feed the squirrels: they bite"]],
+    "everglades": [["croc", "", "Alligators: stay back from the edge, never feed"]],
+    "darwin": [["croc", "", "Saltwater crocs: never swim where signs say no"]],
+    "cairns": [["croc", "", "Crocs in creeks and some beaches: obey the signs"]],
+    "galapagos": [["seal", "2 m", "Sea lions, iguanas, birds: no touching, no flash"]],
+    "kaikoura": [["seal", "20 m", "Seals on the rocks: don’t get between them and the sea"]],
+    "hilo": [["turtle", "3 m", "Turtles 3 m, monk seals 15 m"]],
+    "maui": [["turtle", "3 m", "Turtles 3 m, monk seals 15 m"]],
+    "labuan-bajo": [["lizard", "", "Komodo dragons: walk only with a ranger"]],
+    "ubud": [["monkey", "", "Put away food, sunglasses and loose things"]],
+    "bali": [["monkey", "", "Temple monkeys grab sunglasses and phones"]],
+    "jaipur": [["monkey", "", "Temple monkeys: keep food out of sight"]],
+    "rishikesh": [["monkey", "", "Monkeys grab food: keep bags closed"]],
+    "varanasi": [["monkey", "", "Monkeys grab food on rooftops and ghats"]],
+    "kathmandu": [["monkey", "", "Temple monkeys: keep food out of sight"]],
+    "nikko": [["monkey", "", "Wild monkeys: feeding them is against the rules"]],
+    "nara": [["deer", "", "Feed only deer crackers; show empty hands when done"]],
+    "hiroshima": [["deer", "", "Miyajima deer eat paper: don’t feed them"]],
+    "cape-town": [["monkey", "", "Baboons: never feed, lock car doors"]],
+    "victoria-falls": [["elephant", "", "Elephants walk through town: no walks after dark"]],
+    "kruger": [["jeep", "", "Stay in the car, except at marked spots"]],
+    "maasai-mara": [["jeep", "", "Stay in the vehicle unless your guide says"]],
+    "serengeti": [["jeep", "", "Stay in the vehicle unless your guide says"]],
+    "okavango": [["jeep", "", "Walk only with a guide: hippos and elephants"]]
+  },
+  "spray": ["glacier", "west-yellowstone", "jackson", "denali", "banff", "jasper"]
+}

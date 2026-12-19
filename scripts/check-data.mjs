@@ -791,6 +791,28 @@ for (const id of meta.cityOrder) {
     if (typeof t !== 'string' || !t || t.length > 64) err(`bag ${id}: one short line`);
   }
 }
+// Animals around (data/wild.json, src/wild.js): real cities, kinds src/wild.js draws, gaps in
+// metres, short lines.
+{
+  const wd = await readJson('data/wild.json'),
+    ids = new Set((await readdir('data/cities')).map((f) => f.replace(/\.json$/, ''))),
+    js = await readFile(path.join(root, 'src/wild.js'), 'utf8'),
+    kinds = new Set(
+      [...js.slice(js.indexOf('const WD_KIND')).matchAll(/^  (\w+): \[$/gm)].map((m) => m[1]),
+    );
+  if (!wd.checked) err('wild: no checked date');
+  for (const [id, list] of Object.entries(wd.cities)) {
+    if (!ids.has(id)) err(`wild: no city ${id}`);
+    if (!Array.isArray(list) || !list.length) err(`wild ${id}: a list`);
+    for (const [kind, gap, line] of list || []) {
+      if (!kinds.has(kind)) err(`wild ${id}: unknown kind ${kind}`);
+      if (gap !== '' && !/^\d+ m$/.test(gap)) err(`wild ${id}: gap like '91 m' or ''`);
+      if (typeof line !== 'string' || !line || line.length > 56)
+        err(`wild ${id}: line, one short do`);
+    }
+  }
+  for (const id of wd.spray || []) if (!wd.cities[id]) err(`wild: spray city ${id} has no animals`);
+}
 // Hay fever (data/pollen.json, src/pollen.js): guide countries and real cities, known kinds,
 // months 1-12.
 {

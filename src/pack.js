@@ -283,6 +283,8 @@ function pkList() {
   if (typeof poPackRows === 'function') always.push(...poPackRows());
   // Rehydration salts and hand gel where the water needs care (src/tummy.js).
   if (typeof tmPackRows === 'function') always.push(...tmPackRows());
+  // Bear spray in grizzly country, bought there (src/wild.js).
+  if (typeof wdPackRows === 'function') always.push(...wdPackRows());
   // Kids along (src/kids.js): snacks, a spare set, something new for the plane.
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.

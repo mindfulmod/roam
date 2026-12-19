@@ -118,6 +118,7 @@ const PR_ORDER = [
   'air',
   'legs',
   'smoke',
+  'wild',
   'safe',
   'eat',
   'oldfood',
@@ -300,6 +301,8 @@ function prTiles(c) {
     icon('hand'),
   );
   add('legs', 'days', 'Easy on the legs', legsHtml(c), ezFact(c), icon('stairs'));
+  // Animals around (src/wild.js): bears, bison, monkeys, deer: the distance to keep, one do.
+  add('wild', 'days', 'Animals around', wildHtml(c), wdFact(c), icon('paw'));
   // Smoking and vapes (src/smoke.js): vape bans, marked smoking spots, flying with a vape.
   add('smoke', 'days', 'Smoking and vapes', smokeHtml(c), smFact(c), icon('smoke'));
   // Up high (src/high.js): a city at 1,500 m or more, or one with sights high above it.
