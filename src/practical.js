@@ -114,6 +114,7 @@ const PR_ORDER = [
   'loo',
   'wash',
   'bugs',
+  'air',
   'legs',
   'safe',
   'eat',
@@ -317,6 +318,8 @@ function prTiles(c) {
   add('wash', 'days', 'Clean clothes', washHtml(c), cwFact(c), icon('shirt'));
   // Bites and bugs (src/bugs.js): mosquito months, malaria, ticks, animals, the bed.
   add('bugs', 'days', 'Bites and bugs', bugsHtml(c), bbFact(c), icon('shield'));
+  // Hazy air (src/air.js): smoke, smog and dust seasons, and what helps on a hazy day.
+  add('air', 'days', 'Hazy air', airHtml(c), aqFact(c), icon('cloud'));
   // With kids: a sight kids enjoy as the picture; jumps to the tired legs card for prams.
   const kid = (c.kids?.places || []).map((id) => P[id]).find((p) => p && PHOTO[p.id]);
   add(
