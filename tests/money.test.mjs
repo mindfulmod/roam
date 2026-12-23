@@ -153,7 +153,7 @@ test('on the trip: note a spend, see it against the plan, undo a removal', async
   // Kept on this phone across a reload.
   await page.reload();
   await page.waitForSelector('.mn-today');
-  await page.click('[data-action="trip-tab"][data-id="cost"]');
+  await page.click('[role="tab"][data-id="cost"]');
   await page.waitForSelector('.mn-trip');
   const t = await page.textContent('.mn-trip');
   assert.match(t, /Day 2 of/);
@@ -182,7 +182,7 @@ test('a hostile stored entry is dropped, not drawn', async () => {
   await page.clock.install({ time: new Date('2027-07-10T12:00:00') });
   await page.reload();
   await page.waitForSelector('.trippage .tripcover');
-  await page.click('[data-action="trip-tab"][data-id="cost"]');
+  await page.click('[role="tab"][data-id="cost"]');
   await page.waitForSelector('.mn-trip');
   assert.match(await page.textContent('.mn-list summary'), /\(1\)/);
   assert.equal(await page.$('[data-injected]'), null);

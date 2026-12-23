@@ -29,7 +29,7 @@ Plus a small **New** on what friends added to the plan since you last looked (ke
 there is always a where and a when. While it lasts, on your own phone:
 
 - **Next up** shows your half's place, then the meeting once it is 45 minutes from time to leave,
-  counted from your half's place. A ticket or train of your own still comes first when sooner.
+  counted from your half's place. A split set the evening before starts in the morning. A ticket or train of your own still comes first when sooner.
 - **Bring** adds a way into the stay and a charged phone.
 - **Even up** starts a cost with the people in your half; one tap brings the others in.
 - **The log**: a stop someone in another half logs is marked "I wasn't there" for you. "I was

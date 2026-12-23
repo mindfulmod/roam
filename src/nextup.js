@@ -11,6 +11,7 @@
 const NU_NEAR = 180; // minutes ahead from which a timed thing leads over the next stop
 const NU_GRACE = 10; // still "now" for this long after its time
 const NU_SPARE = 10; // slack on top of the walk or ride
+const NU_OVER = 90; // a stop this long past its time is behind you, logged or not
 const NU_STOPS_UNTIL = 19 * 60; // no more "next stop" after this
 let nuTick = null;
 
@@ -21,16 +22,14 @@ const nuMins = (at) => {
 const nuDoneKey = (day) => `tr-nextup:${day}`;
 const nuDone = (day) => lvGet(nuDoneKey(day)).split(',').filter(Boolean);
 
-// Today's stops already behind you: ticked here, ticked as visited, or in today's log.
-function nuBeen(day) {
+// The places in the day's log that you were at: the group's on a shared trip, else your own.
+function nuToday(day) {
   const trip = snShared(),
     stops = (trip ? tsVisits(trip)?.visits : tlRead().stops) || [];
-  return new Set([
-    ...nuDone(day),
-    ...S.visited,
-    ...stops.filter((s) => s.date === day && !s.away).map((s) => s.place),
-  ]);
+  return stops.filter((s) => s.date === day && !s.away).map((s) => s.place);
 }
+// Today's stops already behind you: ticked here, ticked as visited, or in today's log.
+const nuBeen = (day) => new Set([...nuDone(day), ...S.visited, ...nuToday(day)]);
 const nuPoint = (p) => (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? p : null);
 
 // Everything with a time on one day of the plan, in minutes after midnight today (offset: 1440
@@ -76,16 +75,33 @@ function nuTimed(dates, list, day, offset, from) {
       by: from && from.id !== p.id && nuPoint(p) ? at - mvLeg(from, p, here).min - NU_SPARE : null,
     });
   }
-  // The group's bookings you are coming to.
+  // The group's bookings you are coming to. The day's own train and the flight home are already
+  // here (tvTrainAt and lvPlan read them too), with when to leave.
   for (const b of dyBookings(day)) {
     const at = nuMins(b.time);
     if (out.some((e) => Math.abs(e.at - at) <= 5)) continue;
-    out.push({ at, title: b.title, ico: PL_TYPE_ICON[b.type] || 'receipt', id: b.id });
+    if (b.type === 'train' && at === train) continue;
+    if (b.type === 'flight' && fly !== null && at === fly % 1440) continue;
+    const p = dyBookingPlace(b);
+    out.push({
+      at,
+      title: b.title,
+      ico: PL_TYPE_ICON[b.type] || 'receipt',
+      id: b.id,
+      place: p?.id,
+      go: nuPoint(p),
+      by: from && nuPoint(p) && from.id !== p.id ? at - mvLeg(from, p, here).min - NU_SPARE : null,
+    });
   }
   if (train !== null)
     out.push({
       at: train,
-      title: `${tvLeg(d.city, d.to)?.by ? tvNoun(tvLeg(d.city, d.to)) : 'Train'} to ${d.to.name}`,
+      title:
+        dyBookings(day).find((b) => b.type === 'train' && nuMins(b.time) === train)?.title ||
+        `${tvLeg(d.city, d.to)?.by ? tvNoun(tvLeg(d.city, d.to)) : 'Train'} to ${d.to.name}`.replace(
+          /^./,
+          (c) => c.toUpperCase(),
+        ),
       ico: TV_ICON[tvLeg(d.city, d.to)?.by] || 'train',
       by: train - station,
     });
@@ -121,13 +137,17 @@ function nuPick(dates, now = new Date()) {
   const apart = splNext(mins, been, from, here);
   if (apart) {
     const own = events.find(
-      (e) => !e.place && e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)),
+      (e) => (!e.place || e.id) && e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)),
     );
     return own && (own.by ?? own.at) - mins <= SPL_LEAVE && own.at < (apart.later?.at ?? apart.at)
       ? own
       : apart;
   }
-  if (meet) {
+  if (
+    meet &&
+    geToday(meet) &&
+    !plView(trip).marks.some((k) => k.meet === meet.id && k.who === plMe() && k.state === 'here')
+  ) {
     const p = validPlace(meet.place) ? P[meet.place] : null;
     const go = nuPoint(p || (meet.lat !== null ? { lat: meet.lat, lon: meet.lng } : null));
     events.push({
@@ -135,16 +155,68 @@ function nuPick(dates, now = new Date()) {
       title: `Meet at ${meet.label}`,
       ico: 'friends',
       go,
+      by:
+        meet.day === today && from && go && hav(from, go) > 0.2
+          ? Math.floor((nuMins(meet.at) - mvLeg(from, go, here).min - NU_SPARE) / 5) * 5
+          : null,
     });
   }
   events.sort((a, b) => a.at - b.at);
   const next = events.find(
     (e) => e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)) && !been.has(e.place),
   );
-  if (next && Math.min(next.by ?? next.at, next.at) - mins <= NU_NEAR) return next;
-  const stop = mins < NU_STOPS_UNTIL && items.find((p) => !been.has(p.id) && !crShutOn(p, today));
+  // An untimed stop the group put before it goes first while there is time for it.
+  const soon = next ? Math.min(next.by ?? next.at, next.at) - mins : Infinity,
+    before =
+      d.day?.agreed &&
+      next &&
+      items.slice(
+        0,
+        items.findIndex((p) => p.id === nuPlace(next)),
+      ),
+    fits = (before || []).some(
+      (p) =>
+        !been.has(p.id) &&
+        !crShutOn(p, today) &&
+        !d.day.at?.[p.id] &&
+        soon >= (p.duration || 1.5) * 60 + 20,
+    );
+  if (soon <= NU_NEAR && !fits) return next;
+  // On Hajj or an Umrah, the rite you are at, or the next one (src/journey.js).
+  const rite = jnNext(today, mins);
+  if (rite && (rite.at == null || rite.at < 1440)) return rite;
+  // Just arrived in a city: your bags and your bed come before the sights.
+  const bed = nuPoint(S.stays[here.id]),
+    bedId = `bed-${here.id}`,
+    lands = Math.max(17 * 60, ...events.filter(nuRide).map((e) => e.at)) + 180,
+    arrived = (today === dates.first && mins < lands) || (d.to && nuArrived(events, mins));
+  if (
+    arrived &&
+    bed &&
+    !nuDone(today).includes(bedId) &&
+    !nuToday(today).some((id) => P[id]?.cityId === here.id)
+  )
+    return {
+      id: bedId,
+      title: S.stays[here.id].label,
+      ico: 'key',
+      go: bed,
+      way: 'Drop your bags',
+      later: next && next.at < 1440 ? next : null,
+    };
+  // On a day the group set, breakfast is over once a later stop has been: nobody goes back for it.
+  const lastBeen = d.day?.agreed
+      ? items.findLastIndex(
+          (p) => been.has(p.id) || (d.day.at?.[p.id] && nuMins(d.day.at[p.id]) < mins - NU_OVER),
+        )
+      : -1,
+    over = (p) =>
+      items.indexOf(p) < lastBeen && !d.day.at?.[p.id] && DY_ABOUT[timeRank(p)] + 180 < mins,
+    stop =
+      mins < NU_STOPS_UNTIL &&
+      nuOrder(items, events, mins).find((p) => !been.has(p.id) && !over(p));
   // A stop with a time still to come says so, however far off it is.
-  const own = stop && events.find((e) => e.place === stop.id && e.at > mins - NU_GRACE);
+  const own = stop && events.find((e) => nuPlace(e) === stop.id && e.at > mins - NU_GRACE);
   if (own) return own;
   if (stop)
     return {
@@ -161,12 +233,64 @@ function nuPick(dates, now = new Date()) {
   day.setUTCDate(day.getUTCDate() + 1);
   const iso = day.toISOString().slice(0, 10),
     then = list[tpDays(dates.first, iso)];
-  if (!then) return null;
-  const base = nuPoint(S.stays[then.city.id]);
-  return nuTimed(dates, list, iso, 1440, base).sort((a, b) => a.at - b.at)[0] || null;
+  if (!then) return rite;
+  const base = nuPoint(S.stays[then.city.id]),
+    timed = [...nuTimed(dates, list, iso, 1440, base), ...(rite ? [rite] : [])].sort(
+      (a, b) => a.at - b.at,
+    )[0],
+    first = nuOrder(then.items ? dyOrder(then, iso) : [], timed ? [timed] : [], 1440).find(
+      (p) => !crShutOn(p, iso),
+    );
+  // With nothing at a set time before it, tomorrow's first stop.
+  return first && (!timed || (nuPlace(timed) !== first.id && timed.at > 1440 + 11 * 60))
+    ? {
+        title: first.name,
+        ico: 'pin',
+        place: first.id,
+        go: nuPoint(first),
+        way: base && nuPoint(first) ? mvLegWords(mvLeg(base, first, then.city)) : '',
+        later: timed ? { ...timed, at: timed.at - 1440 } : null,
+        far: true,
+      }
+    : timed || null;
+}
+// The guide place an event is at: its own, or its ticket's.
+const nuPlace = (e) => e.place || e.ticket?.place || '';
+// Whether the day's train (or bus, or boat) between two cities has gone, as far as we know.
+const nuRide = (e) => ['train', 'plane', 'bus', 'ship', 'car'].includes(e.ico);
+const nuArrived = (events, mins) => {
+  const t = events.find(nuRide);
+  return mins < 21 * 60 && (t ? mins > t.at + 60 : mins >= 14 * 60);
+};
+// The day's open stops as they are likely to happen: a stop with a time hours away lets the ones
+// with none go first, and one whose time is long past is behind you.
+function nuOrder(items, events = [], mins = nuMins(tlNow())) {
+  const today = tlToday(),
+    at = (p) => events.find((e) => nuPlace(e) === p.id)?.at ?? null,
+    open = items.filter(
+      (p) => !(mins < 1440 && (crShutOn(p, today) || (at(p) !== null && at(p) < mins - NU_OVER))),
+    ),
+    far = (p) => at(p) !== null && at(p) - mins > NU_NEAR;
+  return [...open.filter((p) => !far(p)), ...open.filter(far)];
 }
 const nuId = (e) => e.ticket?.id || e.place || e.id || `${e.ico}${e.at}`;
 
+// "1 pm · leave by 12:05 pm", "Tomorrow · About 25 min on foot".
+function nuWords(e, mins = nuMins(tlNow())) {
+  const far = e.far || e.at >= 1440;
+  return (
+    e.at == null
+      ? [far && 'Tomorrow', e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
+      : [
+          `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
+          e.by != null &&
+            e.at > mins &&
+            (e.by <= mins ? 'time to go' : `leave by ${lvClock(e.by)}`),
+        ]
+  )
+    .filter(Boolean)
+    .join(' · ');
+}
 function nuHtml() {
   const dates = rdDates();
   if (!dates || dates.today < dates.first || dates.today > dates.last) return '';
@@ -179,23 +303,18 @@ function nuHtml() {
   clearTimeout(nuTick);
   nuTick = setTimeout(nuRefresh, 60e3 - (Date.now() % 60e3) + 50);
   if (!e) return `<div class="nu" id="nu">${pouch(true)}</div>`;
-  const far = e.at >= 1440,
+  const far = e.far || e.at >= 1440,
     leave = e.by != null && e.at > mins,
-    words =
-      e.at == null
-        ? [e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
-        : [
-            `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
-            leave && (e.by <= mins ? 'time to go' : `leave by ${lvClock(e.by)}`),
-          ],
-    line = words.filter(Boolean).join(' · '),
+    line = nuWords(e, mins),
     body = `<span class="nu-ico">${icon(e.ico)}</span><span class="nu-t"><small>Next up</small><b>${esc(e.title)}</b>${line ? `<span class="nu-when${e.by != null && leave && e.by - mins <= 15 ? ' soon' : ''}">${esc(line)}</span>` : ''}</span>`;
   return `<div class="nu" id="nu" role="group" aria-label="Next up">${
     e.ticket
       ? `<button type="button" class="nu-main" data-action="tk-show" data-id="${e.ticket.id}">${body}</button>`
-      : e.place
-        ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
-        : `<div class="nu-main">${body}</div>`
+      : e.rite
+        ? `<a class="nu-main" href="${esc(e.rite)}">${body}</a>`
+        : e.place
+          ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
+          : `<div class="nu-main">${body}</div>`
   }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="Done, show what's next">${icon('check')}<span>Done</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.

@@ -175,7 +175,7 @@ function wuDaysHtml(st, v) {
       : many
         ? `<span class="wu-of">${i + 1} / ${days.length}</span>`
         : `<span class="wu-pips" aria-hidden="true">${days.map((x, j) => `<i class="${j === i ? 'on' : v.day[x.date] || v.feel[x.date] ? 'did' : ''}"></i>`).join('')}</span>`;
-  return `<div class="wu-days" data-date="${esc(d.date)}"><div class="wu-dayhead">${pips}<span class="wu-dayname"><b>Day ${i + 1}</b>${d.city ? `<span>${esc(d.city)}</span>` : ''}</span>${days.length > 1 ? `<button class="wu-best${v.best === d.date ? ' on' : ''}" data-action="wu-best" aria-pressed="${v.best === d.date}" aria-label="Best day">${icon('star')}</button>` : ''}</div>${
+  return `<div class="wu-days" data-date="${esc(d.date)}"><div class="wu-dayhead">${pips}<span class="wu-dayname"><b>Day ${stDayNo(days, i)}</b>${d.city ? `<span>${esc(d.city)}</span>` : ''}</span>${days.length > 1 ? `<button class="wu-best${v.best === d.date ? ' on' : ''}" data-action="wu-best" aria-pressed="${v.best === d.date}" aria-label="Best day">${icon('star')}</button>` : ''}</div>${
     ids.length
       ? `<div class="wu-strip" role="radiogroup" aria-label="Photo of day ${i + 1}">${ids
           .map(
@@ -281,7 +281,7 @@ async function wuPostcard(m) {
   g.fillText(
     [
       stRange(m),
-      `${m.days.length} ${m.days.length === 1 ? 'day' : 'days'}`,
+      `${stSpan(m)} ${stSpan(m) === 1 ? 'day' : 'days'}`,
       `${m.stops.length} ${m.stops.length === 1 ? 'place' : 'places'}`,
     ].join('  ·  '),
     60,

@@ -1,0 +1,472 @@
+{
+  "checked": "2026-12-23",
+  "city": "santiago-de-compostela",
+  "src": {
+    "office": ["The Pilgrim’s Office: the Compostela", "https://oficinadelperegrino.com/en/?p=292"],
+    "faq": ["The Pilgrim’s Office: questions", "https://oficinadelperegrino.com/en/faqs/"],
+    "where": [
+      "The Pilgrim’s Office: address and hours",
+      "https://oficinadelperegrino.com/en/?p=12"
+    ],
+    "dist": [
+      "The Pilgrim’s Office: distance certificate",
+      "https://oficinadelperegrino.com/en/certificate-of-distance"
+    ],
+    "jub": ["Santiago Cathedral: the Jubilee", "https://catedraldesantiago.es/en/?p=679"],
+    "holy": ["pilgrim.es: Holy Year 2027", "https://www.pilgrim.es/en/xacobeo-2027"],
+    "door": ["CaminoWays: the Holy Door in 2027", "https://caminoways.com/holy-door-santiago-2027"],
+    "five": [
+      "pilgrim.es: Sarria in 5 stages",
+      "https://www.pilgrim.es/en/experiences/french-way-from-sarria-5-stages/"
+    ],
+    "six": [
+      "pilgrim.es: Sarria in 6 stages",
+      "https://www.pilgrim.es/en/experiences/french-way-from-sarria-6-stages/"
+    ],
+    "tui": [
+      "pilgrim.es: Tui in 6 stages",
+      "https://www.pilgrim.es/en/experiences/portuguese-way-from-tui-6-stages/"
+    ],
+    "ferrol": ["pilgrim.es: the English Way", "https://www.pilgrim.es/en/?p=35703"],
+    "ccop": ["Canadian Company of Pilgrims", "https://santiago.ca/?p=27477"],
+    "bags": [
+      "Correos: Paq Mochila",
+      "https://www.elcaminoconcorreos.com/es/transporte-mochilas/paqs/de-sarria-a-santiago-de-compostela"
+    ],
+    "beds": [
+      "A public hostel’s rules, Palas de Rei",
+      "https://www.alberguescaminosantiago.com/albergues/albergue-de-peregrinos-de-la-xunta-de-galicia-palas-de-rei-lugo/"
+    ],
+    "alert": [
+      "AlertCops, Spain’s police app",
+      "https://alertcops.ses.mir.es/publico/alertcops/en/preguntas-frecuentes.html"
+    ]
+  },
+  "ways": {
+    "sarria5": {
+      "name": "French Way",
+      "start": "Sarria",
+      "note": "The best known, with the most beds and company. One long day.",
+      "stages": [
+        {
+          "id": "s-porto",
+          "a": "Sarria",
+          "b": "Portomarín",
+          "km": 22,
+          "h": 5,
+          "see": [
+            "Barbadelo’s church of Santiago",
+            "Portomarín’s stairway and the church of San Nicolás"
+          ],
+          "q": "Portomarín, Lugo, Spain",
+          "src": ["five"]
+        },
+        {
+          "id": "porto-palas",
+          "a": "Portomarín",
+          "b": "Palas de Rei",
+          "km": 24,
+          "h": 5.5,
+          "see": ["The old hill fort at Castromaior", "The church at Vilar de Donas, a detour"],
+          "q": "Palas de Rei, Lugo, Spain",
+          "src": ["five"]
+        },
+        {
+          "id": "palas-arzua",
+          "a": "Palas de Rei",
+          "b": "Arzúa",
+          "km": 28,
+          "h": 6.5,
+          "see": ["Melide, known for octopus", "The bridge at Ribadiso"],
+          "q": "Arzúa, A Coruña, Spain",
+          "src": ["five"],
+          "do": ["The longest day. Start early, and stop for lunch in Melide."]
+        },
+        {
+          "id": "arzua-pedrouzo",
+          "a": "Arzúa",
+          "b": "O Pedrouzo",
+          "km": 19,
+          "h": 4.5,
+          "see": ["The fountain at Santa Irene", "The watermill at Pontepedra"],
+          "q": "O Pedrouzo, A Coruña, Spain",
+          "src": ["five"]
+        },
+        {
+          "id": "pedrouzo-santiago",
+          "a": "O Pedrouzo",
+          "b": "Santiago",
+          "km": 19.5,
+          "h": 4.5,
+          "see": [
+            "Monte do Gozo, your first sight of the cathedral towers",
+            "Praza do Obradoiro, where the Way ends"
+          ],
+          "q": "Praza do Obradoiro, Santiago de Compostela, Spain",
+          "src": ["five"]
+        }
+      ],
+      "km": 112
+    },
+    "sarria6": {
+      "name": "French Way, gentler",
+      "start": "Sarria",
+      "note": "The same road with the long day cut in two.",
+      "stages": [
+        {
+          "id": "s-porto",
+          "a": "Sarria",
+          "b": "Portomarín",
+          "km": 22,
+          "h": 5,
+          "see": [
+            "Barbadelo’s church of Santiago",
+            "Portomarín’s stairway and the church of San Nicolás"
+          ],
+          "q": "Portomarín, Lugo, Spain",
+          "src": ["six"]
+        },
+        {
+          "id": "porto-palas",
+          "a": "Portomarín",
+          "b": "Palas de Rei",
+          "km": 24,
+          "h": 5.5,
+          "see": ["The old hill fort at Castromaior", "The church at Vilar de Donas, a detour"],
+          "q": "Palas de Rei, Lugo, Spain",
+          "src": ["six"]
+        },
+        {
+          "id": "palas-melide",
+          "a": "Palas de Rei",
+          "b": "Melide",
+          "km": 15,
+          "h": 3.5,
+          "see": ["Leboreiro’s old granary and church", "Melide, known for octopus"],
+          "q": "Melide, A Coruña, Spain",
+          "src": ["six"]
+        },
+        {
+          "id": "melide-arzua",
+          "a": "Melide",
+          "b": "Arzúa",
+          "km": 14,
+          "h": 3,
+          "see": ["The bridge at Ribadiso, a good place to rest", "Arzúa’s cheese"],
+          "q": "Arzúa, A Coruña, Spain",
+          "src": ["six"]
+        },
+        {
+          "id": "arzua-pedrouzo",
+          "a": "Arzúa",
+          "b": "O Pedrouzo",
+          "km": 19,
+          "h": 4.5,
+          "see": ["The fountain at Santa Irene", "The watermill at Pontepedra"],
+          "q": "O Pedrouzo, A Coruña, Spain",
+          "src": ["six"]
+        },
+        {
+          "id": "pedrouzo-santiago",
+          "a": "O Pedrouzo",
+          "b": "Santiago",
+          "km": 19.5,
+          "h": 4.5,
+          "see": [
+            "Monte do Gozo, your first sight of the cathedral towers",
+            "Praza do Obradoiro, where the Way ends"
+          ],
+          "q": "Praza do Obradoiro, Santiago de Compostela, Spain",
+          "src": ["six"]
+        }
+      ],
+      "km": 114
+    },
+    "tui": {
+      "name": "Portuguese Way",
+      "start": "Tui",
+      "note": "Gentle and mostly flat, from the border with Portugal.",
+      "stages": [
+        {
+          "id": "tui-porrino",
+          "a": "Tui",
+          "b": "O Porriño",
+          "km": 18,
+          "h": 4,
+          "see": ["The bridge at Orbenlle", "Vineyards and woods by the Miño"],
+          "q": "O Porriño, Pontevedra, Spain",
+          "src": ["tui"]
+        },
+        {
+          "id": "porrino-redondela",
+          "a": "O Porriño",
+          "b": "Redondela",
+          "km": 16,
+          "h": 3.5,
+          "see": ["Mos, a good place to stop", "The climb to the Santiaguiño chapel"],
+          "q": "Redondela, Pontevedra, Spain",
+          "src": ["tui"]
+        },
+        {
+          "id": "redondela-pontevedra",
+          "a": "Redondela",
+          "b": "Pontevedra",
+          "km": 19.6,
+          "h": 4,
+          "see": ["Views near the Vigo estuary", "The river path into Pontevedra"],
+          "q": "Pontevedra, Spain",
+          "src": ["tui"]
+        },
+        {
+          "id": "pontevedra-caldas",
+          "a": "Pontevedra",
+          "b": "Caldas de Reis",
+          "km": 21.1,
+          "h": 4.5,
+          "see": ["Dirt tracks from village to village"],
+          "q": "Caldas de Reis, Pontevedra, Spain",
+          "src": ["tui"]
+        },
+        {
+          "id": "caldas-padron",
+          "a": "Caldas de Reis",
+          "b": "Padrón",
+          "km": 18.6,
+          "h": 4,
+          "see": ["One of the prettiest days, with more hills"],
+          "q": "Padrón, A Coruña, Spain",
+          "src": ["tui"]
+        },
+        {
+          "id": "padron-santiago",
+          "a": "Padrón",
+          "b": "Santiago",
+          "km": 23.8,
+          "h": 4.5,
+          "see": ["A slow climb through small villages", "Praza do Obradoiro, where the Way ends"],
+          "q": "Praza do Obradoiro, Santiago de Compostela, Spain",
+          "src": ["tui"]
+        }
+      ],
+      "km": 117
+    },
+    "ferrol": {
+      "name": "English Way",
+      "start": "Ferrol",
+      "note": "Quiet and green, along the coast first. The hilliest of these.",
+      "stages": [
+        {
+          "id": "ferrol-pontedeume",
+          "a": "Ferrol",
+          "b": "Pontedeume",
+          "km": 28,
+          "h": 6.5,
+          "see": ["The monastery of San Martiño de Xubia"],
+          "q": "Pontedeume, A Coruña, Spain",
+          "src": ["ferrol"]
+        },
+        {
+          "id": "pontedeume-betanzos",
+          "a": "Pontedeume",
+          "b": "Betanzos",
+          "km": 20,
+          "h": 4.5,
+          "see": ["Atlantic forest", "The beaches at Miño"],
+          "q": "Betanzos, A Coruña, Spain",
+          "src": ["ferrol"],
+          "do": ["Very steep paths, often muddy."]
+        },
+        {
+          "id": "betanzos-bruma",
+          "a": "Betanzos",
+          "b": "Hospital de Bruma",
+          "km": 27,
+          "h": 6.5,
+          "see": ["Long quiet stretches of countryside"],
+          "q": "Hospital de Bruma, A Coruña, Spain",
+          "src": ["ferrol"],
+          "do": ["The hardest day, with long stretches and no shops. Buy food in Betanzos."],
+          "bring": ["food"]
+        },
+        {
+          "id": "bruma-sigueiro",
+          "a": "Hospital de Bruma",
+          "b": "Sigüeiro",
+          "km": 24,
+          "h": 5.5,
+          "see": ["The old bridge over the Tambre"],
+          "q": "Sigüeiro, A Coruña, Spain",
+          "src": ["ferrol"]
+        },
+        {
+          "id": "sigueiro-santiago",
+          "a": "Sigüeiro",
+          "b": "Santiago",
+          "km": 17,
+          "h": 4,
+          "see": [
+            "An industrial edge, then the old town",
+            "Praza do Obradoiro, where the Way ends"
+          ],
+          "q": "Praza do Obradoiro, Santiago de Compostela, Spain",
+          "src": ["ferrol"]
+        }
+      ],
+      "km": 116
+    }
+  },
+  "kit": {
+    "credencial": ["book", "Credencial, your stamp book", ""],
+    "water": ["cup", "Water", "supermarket"],
+    "rain": ["cloud", "Rain jacket", "outdoor store"],
+    "sun": ["sun", "Sunscreen and a hat", "pharmacy"],
+    "feet": ["rash", "Blister plasters and spare socks", "pharmacy"],
+    "food": ["food", "Food for the day", "supermarket"],
+    "power": ["plug", "Power bank", "electronics store"],
+    "shoes": ["shoe", "Walking shoes, already worn in", "outdoor store"],
+    "sleep": ["moon", "Light sleeping bag or liner", "outdoor store"],
+    "towel": ["shirt", "Quick-dry towel", "outdoor store"],
+    "plugs": ["pill", "Earplugs", "pharmacy"],
+    "sandals": ["shoe", "Sandals for the evening", "shoe store"]
+  },
+  "day": ["credencial", "water", "rain", "sun", "feet"],
+  "pack": [
+    "shoes",
+    "credencial",
+    "rain",
+    "sun",
+    "feet",
+    "water",
+    "sandals",
+    "sleep",
+    "towel",
+    "plugs",
+    "power"
+  ],
+  "before": [
+    {
+      "id": "cred",
+      "ico": "book",
+      "t": "Get your credencial",
+      "s": "The little book you collect stamps in",
+      "by": 45,
+      "p": [
+        "It shows you are a pilgrim, lets you into pilgrim hostels, and earns the Compostela.",
+        "From Canada: the Canadian Company of Pilgrims sells it to members for $5, posted within four weeks. Or get one in Spain, at a church or hostel where you start."
+      ],
+      "url": "https://santiago.ca/?p=27477",
+      "go": "Order from Canada",
+      "src": ["ccop", "faq"]
+    },
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "Beds along the way",
+      "s": "Book ahead in 2027",
+      "by": 120,
+      "p": [
+        "The Holy Year brings many more walkers. Private hostels, guesthouses and hotels can be booked.",
+        "Galicia’s public hostels take no bookings: about €10, first come, first served, and walkers go first."
+      ],
+      "src": ["beds", "holy"]
+    },
+    {
+      "id": "walk",
+      "ico": "shoe",
+      "t": "Practise walking",
+      "s": "In the shoes you will wear",
+      "by": 60,
+      "p": [
+        "Build up to two long days in a row, with your bag. New shoes are what hurts most people."
+      ]
+    },
+    {
+      "id": "start",
+      "ico": "train",
+      "t": "The ride to the start",
+      "s": "And a bed there the night before",
+      "by": 60,
+      "p": ["Arrive the day before you walk. Your trip here begins on the first walking day."]
+    },
+    {
+      "id": "bag",
+      "ico": "bag",
+      "t": "Send your bag ahead",
+      "s": "If you want to walk light",
+      "by": 7,
+      "p": [
+        "Spain’s post office moves one bag, up to 15 kg, to your next bed. Book by 8 pm the day before and leave it at reception by 8 am.",
+        "From November to Easter it runs only from Sarria and from Tui, and not on the holidays around Christmas and New Year."
+      ],
+      "url": "https://www.elcaminoconcorreos.com/en/rucksack-transfer/paqs/from-tui-to-santiago-de-compostela",
+      "go": "Open Correos",
+      "src": ["bags"]
+    },
+    {
+      "id": "alert",
+      "ico": "phone",
+      "t": "AlertCops on your phone",
+      "s": "The police app, in English",
+      "by": 3,
+      "p": [
+        "Its Guardian service shares where you are with the police while you walk. In an emergency, call 112."
+      ],
+      "src": ["alert"]
+    }
+  ],
+  "arrive": [
+    {
+      "id": "obradoiro",
+      "ico": "dome",
+      "t": "The cathedral",
+      "s": "Leave big bags first",
+      "at": "santiago-de-compostela-santiago-de-compostela-cathedral",
+      "p": [
+        "Large backpacks are not allowed inside.",
+        "The great swinging censer, the botafumeiro, has been away for repair since August 2026, with no return date yet. While the altar is being worked on, the Pilgrim’s Mass is in the church of San Agustín nearby. Check the times on the day."
+      ],
+      "src": ["door"]
+    },
+    {
+      "id": "office",
+      "ico": "book",
+      "t": "Your Compostela",
+      "s": "At the Pilgrim’s Office, Rúa Carretas 33",
+      "q": "Oficina del Peregrino, Rúa Carretas 33, Santiago de Compostela",
+      "p": [
+        "Open every day 10 am to 7 pm, except 25 December and 1 January; on those days ask in the cathedral.",
+        "Take a ticket with a QR code and watch your place in the queue. On busy days it may be ready only the next day.",
+        "Walked for sport or for the view? The Compostela is for religious or spiritual reasons. Anyone can ask for the distance certificate, €3."
+      ],
+      "src": ["where", "office", "dist"]
+    },
+    {
+      "id": "door",
+      "ico": "key",
+      "t": "The Holy Door",
+      "s": "Open all of 2027",
+      "year": "2027",
+      "q": "Porta Santa, Praza da Quintana, Santiago de Compostela",
+      "p": [
+        "Queue in Praza da Quintana. It is free, and early morning is usually quietest.",
+        "For Catholics, the Jubilee asks for three things: visit the Apostle’s tomb and pray, take Communion, and go to confession, here or anywhere, within fifteen days before or after.",
+        "It does not depend on having the Compostela, or on walking."
+      ],
+      "src": ["jub", "door"]
+    }
+  ],
+  "rules": [
+    "Walk at least the last 100 km, on one route, to the cathedral. By bike it is 200 km.",
+    "Collect at least two stamps a day on that stretch.",
+    "Go for a religious or spiritual reason."
+  ],
+  "holy": {
+    "year": "2027",
+    "opens": "2026-12-31",
+    "closes": "2027-12-31",
+    "busy": [
+      ["2027-03-21", "2027-03-28"],
+      ["2027-07-18", "2027-07-31"]
+    ]
+  }
+}

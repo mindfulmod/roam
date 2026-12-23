@@ -781,14 +781,18 @@ function renderSuggest(query) {
   if (!el) return;
   const list = searchSuggest(query);
   el.hidden = plain(query).length < 2;
-  el.innerHTML = list.length
-    ? list
-        .map(
-          (e) =>
-            `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : 'sg'}" data-kind="${e.kind}" data-id="${e.id}">${e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
-        )
-        .join('')
-    : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;
+  // Looking for the pilgrimage itself: its plan leads (src/journey.js).
+  const doors = typeof jnSearchHtml === 'function' ? jnSearchHtml(query) : '';
+  el.innerHTML =
+    list.length || doors
+      ? doors +
+        list
+          .map(
+            (e) =>
+              `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : 'sg'}" data-kind="${e.kind}" data-id="${e.id}">${e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
+          )
+          .join('')
+      : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;
 }
 
 document.addEventListener('click', (e) => {

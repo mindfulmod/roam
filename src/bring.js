@@ -40,7 +40,7 @@ function brWrite(day, d) {
 
 // Which outing a Next up line is about: its id, day, place and name.
 function brOuting(e, today) {
-  const far = e.at >= 1440,
+  const far = e.far || e.at >= 1440,
     next = new Date(today + 'T12:00:00Z');
   next.setUTCDate(next.getUTCDate() + 1);
   const place = e.place || e.ticket?.place || '';
@@ -51,15 +51,40 @@ function brOuting(e, today) {
     name: e.title,
     ico: e.ico,
     ticket: e.ticket || null,
+    needs: e.needs || null, // a rite brings its own list (src/journey.js)
     at: e.at == null ? null : e.at % 1440,
   };
 }
+// What today's later stops can't do without. You go from one to the next, not back to the stay, so
+// their tickets and what to wear are asked for before the first: [{ id, ico, t, of, for, at }].
+function brLater(o) {
+  const dates = rdDates();
+  if (!dates || o.day !== dates.today) return [];
+  const d = rdDayList()[tpDays(dates.first, o.day)],
+    been = nuBeen(o.day),
+    mins = nuMins(tlNow()),
+    out = [];
+  for (const p of d?.items || []) {
+    const at = d.day?.at?.[p.id] ? nuMins(d.day.at[p.id]) : null;
+    if (p.id === o.of || been.has(p.id) || crShutOn(p, o.day)) continue;
+    if (at !== null && at < mins - NU_OVER) continue;
+    const more = { of: p.id, for: p.name, at };
+    if (rdMust(p))
+      out.push({ id: `ticket-${p.id}`, ico: 'ticket', t: `Ticket, ${p.name}`, ...more });
+    if (C[p.cityId]?.manners)
+      for (const w of etWear(p, C[p.cityId]))
+        out.push({ id: w, ico: ET_WEAR[w][0], t: ET_WEAR[w][1], ...more });
+  }
+  return out;
+}
 // The things one outing asks for, the ones you can't get in without first: [{ id, ico, t }].
 function brNeeds(o) {
+  if (o.needs) return o.needs;
   const out = [],
-    add = (id, ico, t) => out.some((x) => x.id === id) || out.push({ id, ico, t });
+    add = (id, ico, t, more) => out.some((x) => x.id === id) || out.push({ id, ico, t, ...more }),
+    later = () => brLater(o).forEach(({ id, ico, t, ...more }) => add(id, ico, t, more));
   // Parting for a while: what you can't borrow from the others.
-  if (splPick(splNow(gePlan()))) {
+  if (splPick(splToday(gePlan()))) {
     add('staykey', 'key', 'A way into the stay');
     add('battery', 'phone', 'Phone charged');
   }
@@ -75,8 +100,8 @@ function brNeeds(o) {
       add('bags', 'bag', 'All your bags');
       add('charger', 'plug', 'Chargers and cables');
       add('roomkey', 'key', 'Room key, to hand back');
-    }
-    return out;
+    } else if (o.ico !== 'key') later();
+    return out.slice(0, BR_MAX);
   }
   const p = o.place,
     c = C[p.cityId];
@@ -87,6 +112,7 @@ function brNeeds(o) {
     if (r.id === 'swim' || r.id === 'trail' || !c.manners) add(r.id, r.ico, r.title);
   if (rsBumpy([rsPlace(p)].filter(Boolean)).length)
     add('ride', 'tummy', 'Travel sickness pills or ginger');
+  later();
   const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))]));
   if (w?.wet >= 12 && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
   if (w?.hi >= 28 && p.roof !== 'in') {
@@ -104,8 +130,8 @@ function brList(o) {
   return [...brNeeds(o), ...own].map((x) => {
     // A ticket already in the pouch for this place and day answers for itself.
     const kept =
-      x.id === `ticket-${o.of}` &&
-      tkList().some((t) => t.place === o.of && (!t.day || t.day === o.day));
+      x.id.startsWith('ticket-') &&
+      tkList().some((t) => t.place === x.id.slice(7) && (!t.day || t.day === o.day));
     return { ...x, s: kept ? BR_HAVE : d.items[x.id]?.s };
   });
 }
@@ -207,7 +233,8 @@ const BR_SHOP = {
   sunhat: 'pharmacy',
   charger: 'electronics store',
 };
-const BR_NO_SHOP = /^(roomkey|staykey|battery|bags|passport)$/;
+const BR_NO_SHOP =
+  /^(roomkey|staykey|battery|bags|passport|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),
@@ -220,7 +247,7 @@ function brSortHtml() {
         : BR_NO_SHOP.test(x.id)
           ? ''
           : external(
-              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BR_SHOP[x.id] || x.t} near me`)}`,
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BR_SHOP[x.id] || jnShop(x.id) || x.t} near me`)}`,
               `${icon('search')} Buy nearby`,
               'btn light small',
             );
@@ -239,9 +266,9 @@ document.addEventListener('click', (e) => {
     brMark(brNow.day, id, Number(key), {
       t: x.t,
       ico: x.ico,
-      of: brNow.of,
-      for: brNow.name,
-      at: brNow.at,
+      of: x.of || brNow.of,
+      for: x.for || brNow.name,
+      at: x.of ? x.at : brNow.at,
     });
     $(`#nu [data-action="br-mark"][data-id="${CSS.escape(id)}"][data-key="${key}"]`)?.focus({
       preventScroll: true,

@@ -505,7 +505,7 @@ function socStoryFrame(st, href, stops, id) {
     st.cover,
     ...new Set(stops.map((x) => x.id).filter((x) => x && x !== st.cover && PHOTO[x])),
   ].slice(0, 3);
-  return `<div class="soc-frame soc-storyframe"><a class="soc-cover" href="${href}"><span class="soc-mosaic n${pics.length}">${pics.map((x, k) => photoTag(x, '', true, k > 0)).join('')}</span><span class="soc-foot"><span><strong>${esc(st.title)}</strong><small>${st.days.length} days · ${stops.length} places</small><small>${esc(st.blurb)}</small></span></span></a>${stops.length > 1 ? socMapLink(id, href, st.title) : ''}</div>`;
+  return `<div class="soc-frame soc-storyframe"><a class="soc-cover" href="${href}"><span class="soc-mosaic n${pics.length}">${pics.map((x, k) => photoTag(x, '', true, k > 0)).join('')}</span><span class="soc-foot"><span><strong>${esc(st.title)}</strong><small>${stDayNo(st.days, st.days.length - 1)} days · ${stops.length} places</small><small>${esc(st.blurb)}</small></span></span></a>${stops.length > 1 ? socMapLink(id, href, st.title) : ''}</div>`;
 }
 // What a friend's trip will look like, for someone signed in whose friends have shared none yet.
 function socExamplePost() {
@@ -994,7 +994,7 @@ function renderProfile(id) {
       ? `<div class="soc-shelf">${stories
           .map((sid) => {
             const st = STORIES[sid];
-            return `<a class="soc-trip" href="#/story/${sid}">${photoTag(st.cover)}<span><strong>${esc(st.title)}</strong><small>${st.days.length} days · ${esc(socList(st.travellers.map((t) => (t.id === socMe() ? 'you' : t.name))))}</small></span></a>`;
+            return `<a class="soc-trip" href="#/story/${sid}">${photoTag(st.cover)}<span><strong>${esc(st.title)}</strong><small>${stDayNo(st.days, st.days.length - 1)} days · ${esc(socList(st.travellers.map((t) => (t.id === socMe() ? 'you' : t.name))))}</small></span></a>`;
           })
           .join('')}</div>`
       : `<p class="muted soc-none">No stories shared with you yet.</p>`

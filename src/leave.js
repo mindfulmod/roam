@@ -203,13 +203,15 @@ function lvSet(k, v) {
 function lvClock(m) {
   return jlHour((((m % 1440) + 1440) % 1440) / 60);
 }
+// The flight home: typed here, else the group's booking for the day.
+const lvFlyAt = (d) => lvGet(lvFlyKey(d)) || dyBookedAt('flight', d);
 // When to leave the stay: the flight, less the time at the airport, the tax stop, the ride and a
 // quarter hour spare, rounded down to five minutes. A flight so early that this lands before
 // midnight is read as tonight's, just after midnight (a red-eye after the last day), not the
 // night before the last day. Without a known ride (no airport in Getting in) there is no honest
 // leave-by, so the road says when to be at the airport instead.
 function lvPlan(c, d) {
-  const fly = lvGet(lvFlyKey(d)),
+  const fly = lvFlyAt(d),
     m = fly.match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
   const tax = lvGet(lvTaxKey(d)) === '1',
@@ -232,7 +234,7 @@ function lvTodayHtml(c, dates) {
   const d = dates.last,
     t = c.leave?.tax,
     taxy = t && t.how !== 'none' && lvAbroad(c),
-    fly = lvGet(lvFlyKey(d)),
+    fly = lvFlyAt(d),
     tax = lvGet(lvTaxKey(d)) === '1',
     r = lvRide(c),
     p = lvPlan(c, d);
@@ -270,7 +272,7 @@ function lvTomorrowHtml(c, dates) {
   const d = dates?.last,
     p = c && lvPlan(c, d),
     when = p ? ` · ${p.ride ? 'leave by' : 'at the airport by'} ${lvClock(p.by)}` : '';
-  return `<div class="lv-tomorrow"><p class="rd-line rd-next">${icon('home')}<span>Tomorrow: going home${esc(when)}</span></p>${c ? `<label class="lv-fly">${icon('plane')}My flight <input type="time" id="lv-fly" value="${esc(lvGet(lvFlyKey(d)))}"></label>` : ''}</div>`;
+  return `<div class="lv-tomorrow"><p class="rd-line rd-next">${icon('home')}<span>Tomorrow: going home${esc(when)}</span></p>${c ? `<label class="lv-fly">${icon('plane')}My flight <input type="time" id="lv-fly" value="${esc(lvFlyAt(d))}"></label>` : ''}</div>`;
 }
 
 // Redraw the road when the flight time or the tax toggle changes, without drawing the page.

@@ -106,6 +106,9 @@ function rdItems() {
   const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
   // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
   const border = enReadyRows();
+  // Hajj or Umrah on the trip: booking, visa, vaccine, each by its date (src/journey.js).
+  const rite = jnReadyRow();
+  if (rite) rows.push(rite);
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
@@ -366,7 +369,7 @@ function rdCalls(text) {
 // read, with "I'm here" and Help beside it, then settles into its place in the card (position:
 // sticky, src/reach.css). Desktop shows the plain row.
 function rdDockHtml(here, stops) {
-  return `<div class="rd-dock">${nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
+  return `<div class="rd-dock">${nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(snShared() ? `#/log?trip=${snShared()}` : tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
 }
 function rdTodayHtml(dates) {
   const list = rdDayList(),
@@ -383,9 +386,11 @@ function rdTodayHtml(dates) {
     areas = (d.items || []).map((p) => p.area).filter((x, j, a) => x && a.indexOf(x) === j);
   const title = d.to
     ? `${c.name} to ${d.to.name}`
-    : d.items.length
-      ? areas.slice(0, 2).join(' & ') || c.name
-      : 'A free day';
+    : d.day?.rite
+      ? d.day.rite
+      : d.items.length
+        ? areas.slice(0, 2).join(' & ') || c.name
+        : 'A free day';
   // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
     ? tvShow(c, d.to)
@@ -394,7 +399,9 @@ function rdTodayHtml(dates) {
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
         `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
-      : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
+      : d.day?.rite
+        ? '' // a day of walking the Camino: Next up has it
+        : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
     tomorrow =
@@ -444,6 +451,7 @@ function rdMoment(here, d, i, date, arriving) {
       early = crTodayHtml(
         (d.items || []).filter((p) => !crShutOn(p, date)),
         date,
+        d.day?.at,
       );
     put(true, 'calendar', 'Shut today', shut);
     // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
