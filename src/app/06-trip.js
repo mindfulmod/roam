@@ -68,6 +68,12 @@ function toggleTrip(id, quiet = false) {
   S.trip = had ? S.trip.filter((x) => x !== id) : [...S.trip, id];
   if (was) Object.assign(S, { with: '', startDate: over ? '' : S.startDate });
   if (!S.days[id]) S.days[id] = C[id].days;
+  // The first city added from Help me choose keeps the answers given there: its length and month.
+  if (!had && S.trip.length === 1 && location.hash.startsWith('#/choose') && chooseAnswered()) {
+    S.days[id] = Math.min(21, B().days);
+    if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
+    if (!S.startDate) psCarryMonth();
+  }
   persist();
   $$(`[data-action="trip-toggle"][data-id="${id}"]`).forEach((b) => {
     if (b.closest('.reorder')) return;
@@ -87,7 +93,7 @@ function toggleTrip(id, quiet = false) {
   const pick = $('#choose-city-list');
   if (pick) pick.innerHTML = chooseCityList($('#choose-city-search')?.value || '');
   const fin = $('#pick-finish');
-  if (fin) fin.innerHTML = pickFinish();
+  if (fin) ((fin.innerHTML = pickFinish()), (fin.hidden = !S.trip.length));
   if (quiet) return;
   if (had)
     toast(`${C[id].name} removed from your trip.`, {
@@ -99,6 +105,12 @@ function toggleTrip(id, quiet = false) {
         persist();
         route();
       },
+    });
+  // The first city makes a trip: the way to it comes before anything else.
+  else if (S.trip.length === 1 && !$('#pick-finish') && !location.hash.startsWith('#/trip'))
+    toast(`${C[id].name} added to your trip.`, {
+      label: 'See my trip',
+      run: () => (location.hash = '#/trip'),
     });
   else if (topFive(id).some((p) => !saved(p.id)))
     toast(`${C[id].name} added to your trip.`, {
@@ -600,6 +612,23 @@ function listNames(names) {
     ? names.join(' and ')
     : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
 }
+// The empty Trip page: a week in a country, already worked out (src/country.js).
+const WEEK_IN = {
+  Italy: 'rome',
+  Portugal: 'lisbon',
+  Japan: 'kyoto',
+  Mexico: 'oaxaca',
+  Greece: 'santorini',
+  Thailand: 'chiang-mai',
+};
+function weekTiles() {
+  return `<h2 class="trip-or">A week in…</h2><div class="moodgrid week-in">${Object.entries(WEEK_IN)
+    .map(
+      ([k, id]) =>
+        `<a class="moodtile" href="#/country/${countrySlug(k)}?d=7">${photoTag(id, '', true, true)}<span>${k}</span></a>`,
+    )
+    .join('')}</div>`;
+}
 function starterCard(t) {
   const o = budgetOrigin(),
     // A day to move between cities, as the trip itself counts them.
@@ -670,7 +699,7 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}${weekTiles()}<h2 class="trip-or">Or a longer, ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 2).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(2).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
     kpLastFill();
     return;
   }
@@ -832,7 +861,7 @@ function pickOrder() {
 }
 function pickFinish() {
   const n = S.trip.length;
-  return `${n ? `See my trip · ${n} ${n === 1 ? 'city' : 'cities'}` : 'See my trip'} ${icon('arrow')}`;
+  return `See my trip · ${n} ${n === 1 ? 'city' : 'cities'} ${icon('arrow')}`;
 }
 // Cities you have shown a liking for: looked at lately (newest first), then where your saved
 // places are. Only on this phone, nothing new is kept for it.
@@ -846,7 +875,7 @@ function pickLiked() {
 function chooseCities() {
   pickRegion = 'All';
   showModal(
-    `<div class="modalcontent">${S.trip.length ? '<h2>Add another city</h2>' : '<span class="eyebrow">One city or a grand adventure</span><h2>Where would you like to go?</h2>'}<div class="searchbox" style="margin-bottom:20px">${icon('search')}<input id="choose-city-search" type="search" placeholder="Search destinations…" aria-label="Search destinations to add"></div><div class="pick-regions" id="pick-regions" role="group" aria-label="Part of the world">${pickRegionChips()}</div><div class="compact-citylist" id="choose-city-list">${chooseCityList('')}</div><div class="actions" style="margin-top:20px"><button class="btn" data-action="finish-cities" id="pick-finish">${pickFinish()}</button></div></div>`,
+    `<div class="modalcontent">${S.trip.length ? '<h2>Add another city</h2>' : '<span class="eyebrow">One city or a grand adventure</span><h2>Where would you like to go?</h2>'}<div class="searchbox" style="margin-bottom:20px">${icon('search')}<input id="choose-city-search" type="search" placeholder="Search destinations…" aria-label="Search destinations to add"></div><div class="pick-regions" id="pick-regions" role="group" aria-label="Part of the world">${pickRegionChips()}</div><div class="compact-citylist" id="choose-city-list">${chooseCityList('')}</div><div class="actions" style="margin-top:20px"><button class="btn" data-action="finish-cities" id="pick-finish"${S.trip.length ? '' : ' hidden'}>${pickFinish()}</button></div></div>`,
     'Choose destinations',
   );
 }
@@ -876,7 +905,7 @@ function chooseCityList(q) {
     const list = pick(pickOrder().filter(pickInRegion)),
       liked = q.trim() ? [] : pickLiked().filter(pickInRegion).slice(0, 6),
       seen = new Set(liked.map((c) => c.id)),
-      days = (c) => `${c.country} · ${c.days} days`;
+      days = (c) => `${c.country} · ${c.days} day${c.days > 1 ? 's' : ''}`;
     if (!list.length) return none();
     if (list.close) return closeNote(q) + list.map((c) => row(c, days(c))).join('');
     return (
@@ -945,6 +974,7 @@ function tripKm(km) {
 function applyTemplate(id) {
   const t = TEMPLATES.find((x) => x.id === id);
   if (!t) return;
+  const was = { trip: [...S.trip], days: { ...S.days } };
   for (let i = 0; i < t.cities.length; i++) {
     const id = t.cities[i];
     if (!C[id]) continue;
@@ -958,7 +988,15 @@ function applyTemplate(id) {
   location.hash = '#/trip';
   if (location.hash === '#/trip') renderTrip();
   tripTab = 'plan';
-  toast('Trip added.');
+  // One tap on a picture made this, so one tap takes it back.
+  toast('Trip added.', {
+    label: 'Undo',
+    run: () => {
+      Object.assign(S, was);
+      persist();
+      route();
+    },
+  });
 }
 function budgetDetail() {
   showModal(
