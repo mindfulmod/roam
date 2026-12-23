@@ -128,9 +128,8 @@ hr {
   opacity: 0.5;
 }
 
-/* Ready-made trips and feed posts are tickets too: the tear sits above their actions. */
-.startercard .sc-body,
-.soc-item .soc-item-acts {
+/* Ready-made trips are tickets too: the tear sits above their words. */
+.startercard .sc-body {
   position: relative;
   border-top: 0;
   background-image: radial-gradient(circle, var(--perf) 1.6px, transparent 2px);
@@ -139,9 +138,7 @@ hr {
   background-position: 4px -3px;
 }
 .startercard .sc-body::before,
-.startercard .sc-body::after,
-.soc-item .soc-item-acts::before,
-.soc-item .soc-item-acts::after {
+.startercard .sc-body::after {
   content: '';
   position: absolute;
   top: -12px;
@@ -152,12 +149,10 @@ hr {
   box-shadow: inset 0 0 0 1px var(--line);
   z-index: 2;
 }
-.startercard .sc-body::before,
-.soc-item .soc-item-acts::before {
+.startercard .sc-body::before {
   left: -13px;
 }
-.startercard .sc-body::after,
-.soc-item .soc-item-acts::after {
+.startercard .sc-body::after {
   right: -13px;
 }
 

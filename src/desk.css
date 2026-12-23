@@ -151,43 +151,6 @@
   }
 }
 
-/* Feed: what needs you (polls, invites) and the look back stand in a column beside the
-   friends' stream, so a big screen shows both without a long scroll. On phones the column
-   holder vanishes and they sit above the stream as before. */
-.soc-rail {
-  display: contents;
-}
-@media (min-width: 1200px) {
-  .soc-page.soc-feed:has(> .soc-rail > :not([hidden])) {
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    column-gap: 36px;
-    align-items: start;
-  }
-  .soc-feed:has(> .soc-rail > :not([hidden])) > * {
-    grid-column: 1 / -1;
-  }
-  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-stream,
-  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-end {
-    grid-column: 1;
-  }
-  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-rail {
-    display: block;
-    grid-column: 2;
-    grid-row: 2 / span 2;
-  }
-  .soc-rail > :first-child {
-    margin-top: 0;
-  }
-  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-stream {
-    grid-row: 2;
-  }
-  .soc-feed:has(> .soc-rail > :not([hidden])) > .soc-end {
-    grid-row: 3;
-  }
-}
-
 /* Side by side: room for bigger photos on a laptop. */
 @media (min-width: 1280px) {
   .cp-page {
