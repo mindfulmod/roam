@@ -828,3 +828,106 @@ button.ca-today {
 .nu-next .lv-fly {
   margin: 0;
 }
+
+/* Paste a booking (src/booking.js): the text, then a card for each thing found in it. */
+#cf-text {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+}
+.cf-form,
+.cf-check {
+  display: grid;
+  gap: 14px;
+}
+.cf-form .field,
+.cf-card .field {
+  min-width: 0;
+  margin: 0;
+}
+.cf-say:empty {
+  display: none;
+}
+.cf-say {
+  margin: 0;
+}
+.cf-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.cf-card legend {
+  display: flex;
+  float: left;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font-weight: 650;
+}
+.cf-card legend > .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.cf-card legend .iconbtn {
+  margin-left: auto;
+}
+.cf-card .field input {
+  width: 100%;
+  min-width: 0;
+}
+.cf-ask {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.cf-ask b,
+.cf-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.cf-ask b .icon,
+.cf-note .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--teal);
+}
+.cf-ask > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cf-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--teal);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cf-where small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.tk-adds {
+  display: grid;
+  gap: 10px;
+}
+.cf-card .tk-two > [hidden] {
+  display: none;
+}
