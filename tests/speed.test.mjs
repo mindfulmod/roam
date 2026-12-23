@@ -192,6 +192,106 @@ test('a shared trip link shows where it goes before the app arrives', async () =
   await page.close();
 });
 
+// On a first visit every city's places are a file of their own, which home, a city link and a shared
+// trip do not wait for. Each opens whole while it is held back, and takes it in afterwards.
+test('a first visit opens before the places of every city, and nothing is lost when they come', async () => {
+  const held = async (hash) => {
+    const page = await browser.newPage({ serviceWorkers: 'block' });
+    page.errors = [];
+    page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+    page.on('console', (m) => {
+      if (/Content Security Policy/i.test(m.text())) page.errors.push(m.text());
+    });
+    let letPlaces;
+    const wait = new Promise((r) => (letPlaces = r));
+    await page.route(/\/places\.[0-9a-f]+\.js/, (r) => wait.then(() => r.continue()));
+    await page.goto(origin + '/' + hash, { waitUntil: 'commit' });
+    return { page, letPlaces };
+  };
+  const nothingMissing = (page) =>
+    page.evaluate(() => ({
+      places: PLACES.length === CITIES.reduce((n, c) => n + c.items.length, 0) && PLACES.length,
+      photos: PLACES.filter((p) => PHOTO[p.id]).length,
+      order:
+        CITIES.flatMap((c) => c.items.map((p) => p.id)).join() === PLACES.map((p) => p.id).join(),
+    }));
+
+  // Home, with its mood and feel pictures; a search typed early finds the place once it is here.
+  const { page: home, letPlaces: go1 } = await held('#/');
+  await home.waitForSelector('#browse-results .citycard');
+  assert.equal(await home.evaluate(() => placesDone), false);
+  assert.equal(await home.locator('.moodtile img, .moodtile .nophoto').count(), 6);
+  await home.fill('#browse-search', 'gyeongbokgung');
+  await home.waitForTimeout(400);
+  go1();
+  await home.waitForSelector('#search-suggest [data-id="seoul-gyeongbokgung-palace"]');
+  const all = await nothingMissing(home);
+  assert.ok(all.places > 5000 && all.photos > 4000 && all.order, JSON.stringify(all));
+  assert.deepEqual(home.errors, []);
+  await home.close();
+
+  // A city: its own places are whole, one saved meanwhile stays, the nearby cities' sights follow.
+  const { page, letPlaces } = await held('#/city/kyoto');
+  await page.waitForSelector('.citypage .placecard');
+  assert.equal(await page.evaluate(() => placesDone), false);
+  await page.evaluate(() => {
+    window.first = C.kyoto.items[0].id;
+    S.saved = [first, 'seoul-gyeongbokgung-palace', 'no-such-place'];
+    S.notes['seoul-gyeongbokgung-palace'] = 'early';
+    Object.assign(S, cleanState(S));
+  });
+  assert.equal(await page.locator('.alsocard ul:not([hidden])').count(), 0);
+  // A place in another city opens as soon as it can.
+  await page.evaluate(() => openPlace('seoul-gyeongbokgung-palace'));
+  letPlaces();
+  await page.waitForSelector('.modal [data-id="seoul-gyeongbokgung-palace"]');
+  assert.deepEqual(await page.evaluate(() => S.saved), [
+    await page.evaluate(() => first),
+    'seoul-gyeongbokgung-palace',
+  ]);
+  assert.equal(await page.evaluate(() => S.notes['seoul-gyeongbokgung-palace']), 'early');
+  assert.ok((await page.locator('.alsocard ul:not([hidden]) li').count()) > 2);
+  assert.ok(
+    await page.evaluate(() => P[first].summary && P[first] === PLACES.find((p) => p.id === first)),
+  );
+  assert.deepEqual(await nothingMissing(page), all);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  // A shared trip keeps the places picked in it.
+  const code =
+    'j' +
+    Buffer.from(
+      JSON.stringify({
+        v: 1,
+        t: ['seoul', 'kyoto'],
+        d: {},
+        s: ['seoul-gyeongbokgung-palace', 'x-y'],
+      }),
+    ).toString('base64url');
+  const { page: trip } = await held('#/t/' + code);
+  await trip.waitForSelector('.shared-picks');
+  assert.equal(await trip.evaluate(() => placesDone), false);
+  assert.deepEqual(await trip.evaluate(() => sharedTrip.saved), ['seoul-gyeongbokgung-palace']);
+  assert.deepEqual(trip.errors, []);
+  await trip.close();
+});
+
+test('with anything kept on the phone, every place is there before the app starts', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/',
+    state: { saved: ['seoul-gyeongbokgung-palace'], notes: { 'seoul-gyeongbokgung-palace': 'hi' } },
+  });
+  assert.equal(await page.evaluate(() => placesFirst && placesDone), true);
+  assert.equal(await page.evaluate(() => S.notes[S.saved[0]]), 'hi');
+  // The page's early list and the app's agree on which pages may open without them.
+  const src = await readFile(path.join(root, 'src/first-look.js'), 'utf8');
+  for (const p of (await page.evaluate(() => PLACELESS_PAGES)).filter(Boolean))
+    assert.match(src, new RegExp(`[(|]${p}[|)]`), p);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('odd links fall through to the app: no such city, a broken trip', async () => {
   for (const hash of ['#/city/atlantis', '#/city/<b>x', '#/t/zzz', '#/t/j']) {
     const { page } = await linkPage(hash);

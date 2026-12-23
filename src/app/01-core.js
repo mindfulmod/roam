@@ -1,10 +1,14 @@
 'use strict';
 const CITIES = DATA.cities,
   C = Object.fromEntries(CITIES.map((c) => [c.id, c]));
-const PLACES = CITIES.flatMap((c) =>
-    c.items.map((p) => ({ ...p, cityId: c.id, cityName: c.name, currency: c.currency })),
-  ),
-  P = Object.fromEntries(PLACES.map((p) => [p.id, p])),
+// The hosted build sends the cities first and their places in a file of their own (DATA.placesFile,
+// scripts/build.mjs). A device with anything kept on it gets both before the app starts. On a first
+// visit the app starts without the places (placesDone is false): each city's own come with its
+// details (mergeCity), and all of them soon after the first page (loadPlaces). PLACES is the
+// whole list in city order, or empty until then.
+let placesDone = !DATA.placesFile || !!DATA.places;
+const PLACES = [],
+  P = {},
   SHOPS = Object.fromEntries(
     CITIES.flatMap((c) => (c.shopping?.spots || []).map((x) => [x.id, { ...x, cityId: c.id }])),
   );
@@ -15,10 +19,31 @@ const PLACES = CITIES.flatMap((c) =>
 const DETAIL = DATA.detail || {},
   GALLERY_N = DATA.galleryN || {},
   cityLoads = {};
+function addPlaces(c, items) {
+  for (const p of items) P[p.id] = { ...p, cityId: c.id, cityName: c.name, currency: c.currency };
+}
+function allPlaces() {
+  for (const c of CITIES) {
+    c.items ??= [];
+    const items = DATA.places?.i[c.id];
+    // A city already opened keeps its own, with the details that came along.
+    if (items && !c.items.length) c.items.push(...items);
+    if (!P[c.items[0]?.id]) addPlaces(c, c.items);
+    for (const p of c.items) PLACES.push(P[p.id]);
+  }
+}
+if (placesDone) allPlaces();
+else for (const c of CITIES) c.items = [];
 const cityReady = (id) => codeDone && (!DETAIL[id] || cityLoads[id]?.done === true);
 function mergeCity(id, d) {
-  const c = C[id],
-    own = Object.fromEntries(c.items.map((x) => [x.id, x]));
+  const c = C[id];
+  if (d.b && !c.items.length) {
+    c.items.push(...d.b.i);
+    addPlaces(c, d.b.i);
+    addPhotos(d.b.p);
+    for (const [pid, list] of Object.entries(d.b.g)) GALLERY[pid] = list.map(galleryEntry);
+  }
+  const own = Object.fromEntries(c.items.map((x) => [x.id, x]));
   Object.assign(c, d.c);
   for (const [pid, x] of Object.entries(d.i || {}))
     for (const t of [own[pid], P[pid]]) {
@@ -97,16 +122,46 @@ function loadMoreSoon() {
     setTimeout(() => loadMore().catch(() => {}), 300),
   );
 }
+// Every city's places. What was read from the cities alone is worked out again.
+let placesJob = null;
+function loadPlaces() {
+  if (placesDone) return Promise.resolve();
+  return (placesJob ??= scriptLoad(DATA.placesFile).then(
+    () => {
+      allPlaces();
+      addPhotos(DATA.places.p, DATA.places.f);
+      for (const [id, list] of Object.entries(DATA.places.g)) GALLERY[id] = list.map(galleryEntry);
+      placesDone = true;
+      // Kept ids that could not be checked before (cleanState).
+      Object.assign(S, cleanState(S));
+      searchIndex = null;
+      forgiveWords.clear();
+      nearTopFill();
+      typedAgain();
+    },
+    (e) => {
+      placesJob = null;
+      throw e;
+    },
+  ));
+}
 function loadMore() {
   if (moreDone) return Promise.resolve();
   if (!moreJob || moreJob.failed) {
     const job = (moreJob = {});
+    // A page drawn already lets the places go ahead of the rest: they are what its search needs,
+    // then the code its links need, then the words.
+    // Any page that needs the code sooner asks for it itself (loadCode).
+    const places = loadPlaces(),
+      drawn = lightPage(),
+      code = drawn ? places.catch(() => {}).then(loadCode) : loadCode();
     job.p = Promise.all([
       // High priority: every page but home waits on these, so they go ahead of the home photos.
-      fetch(DATA.moreFile, { priority: 'high' }).then((r) =>
-        r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)),
-      ),
-      loadCode(),
+      (drawn ? code : Promise.resolve())
+        .then(() => fetch(DATA.moreFile, { priority: 'high' }))
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))),
+      places,
+      code,
     ]).then(
       ([m]) => {
         mergeMore(m);
@@ -170,6 +225,10 @@ function mergeMore(m) {
   // Search reads the new words too: build its list again, and redo what is already typed.
   searchIndex = null;
   forgiveWords.clear();
+  typedAgain();
+}
+// Places or words have arrived: whatever is already typed looks again.
+function typedAgain() {
   // A map already being searched looks through the new words too.
   if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
   // Adding a city, typed by its own name ("Roma"): look again.
@@ -238,17 +297,29 @@ const PHOTO = DATA.photos,
 const commonsThumb = (cm, w) =>
   `https://upload.wikimedia.org/wikipedia/commons/thumb/${cm[0]}/${cm}/${w}px-${cm.slice(cm.indexOf('/') + 1)}`;
 // Focus points come packed in DATA.photoF (see scripts/build.mjs): four base-36 digits a photo.
-let photoAt = 0;
-for (const [id, p] of Object.entries(PHOTO)) {
-  const f = DATA.photoF?.slice(photoAt, (photoAt += 4));
-  if (f && f[0] !== '.') p.f = [parseInt(f.slice(0, 2), 36), parseInt(f.slice(2), 36)];
-  if (p.cm) p.data = commonsThumb(p.cm, 960);
-  if (!p.alt && P[id]) p.alt = `${P[id].name}, ${P[id].cityName}`;
+function addPhotos(list, focus) {
+  let at = 0;
+  for (const [id, p] of Object.entries(list)) {
+    const f = focus?.slice(at, (at += 4));
+    // Here already: a city opened first, or a picture kept up front.
+    if (PHOTO[id] && list !== PHOTO) continue;
+    if (f && f[0] !== '.') p.f = [parseInt(f.slice(0, 2), 36), parseInt(f.slice(2), 36)];
+    if (p.cm) p.data = commonsThumb(p.cm, 960);
+    if (!p.alt && P[id]) p.alt = `${P[id].name}, ${P[id].cityName}`;
+    PHOTO[id] = p;
+  }
 }
+addPhotos(PHOTO, DATA.photoF);
+if (DATA.places) addPhotos(DATA.places.p, DATA.places.f);
 // The small version for a thumbnail strip.
 const photoThumb = (id) => (PHOTO[id]?.cm ? commonsThumb(PHOTO[id].cm, 250) : PHOTO[id]?.data);
 const validCity = (id) => typeof id === 'string' && Object.hasOwn(C, id),
-  validPlace = (id) => typeof id === 'string' && Object.hasOwn(P, id);
+  validPlace = (id) => typeof id === 'string' && Object.hasOwn(P, id),
+  // Before the places are here an id can't be checked, so it is kept for now rather than lost;
+  // loadPlaces cleans the state again.
+  keepPlace = (id) =>
+    validPlace(id) ||
+    (!placesDone && typeof id === 'string' && /^[a-z0-9-]{3,120}$/.test(id) && !validCity(id));
 function validDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const d = new Date(value + 'T12:00:00Z');
@@ -410,9 +481,7 @@ function cleanState(s) {
   s = stateWithOld(s);
   const d = defaultState();
   d.old = stateOld(s, d);
-  d.saved = [...new Set(Array.isArray(s.saved) ? s.saved : [])]
-    .filter(validPlace)
-    .slice(0, PLACES.length);
+  d.saved = [...new Set(Array.isArray(s.saved) ? s.saved : [])].filter(keepPlace).slice(0, 1e4);
   d.shops = [...new Set(Array.isArray(s.shops) ? s.shops : [])].filter((id) =>
     Object.hasOwn(SHOPS, id),
   );
@@ -422,7 +491,7 @@ function cleanState(s) {
   d.trip = [...new Set(Array.isArray(s.trip) ? s.trip : [])]
     .filter(validCity)
     .slice(0, CITIES.length);
-  d.visited = [...new Set(Array.isArray(s.visited) ? s.visited : [])].filter(validPlace);
+  d.visited = [...new Set(Array.isArray(s.visited) ? s.visited : [])].filter(keepPlace);
   for (const id of CITIES.map((c) => c.id)) {
     if (Number.isFinite(Number(s.days?.[id])))
       d.days[id] = Math.min(21, Math.max(1, Math.round(Number(s.days[id]))));
@@ -431,8 +500,9 @@ function cleanState(s) {
     if (Number.isFinite(Number(s.extra?.[id])))
       d.extra[id] = Math.min(1e9, Math.max(0, Number(s.extra[id])));
   }
-  for (const id of [...CITIES.map((c) => c.id), ...PLACES.map((p) => p.id)]) {
-    if (typeof s.notes?.[id] === 'string') d.notes[id] = s.notes[id].slice(0, NOTE_MAX);
+  for (const id of Object.keys(s.notes || {})) {
+    if ((validCity(id) || keepPlace(id)) && typeof s.notes[id] === 'string')
+      d.notes[id] = s.notes[id].slice(0, NOTE_MAX);
   }
   for (const id of CITIES.map((c) => c.id)) {
     const stay = normalStay(s.stays?.[id]);
@@ -483,7 +553,7 @@ function cleanAgreed(a, trip) {
     for (let n = 1; n <= 60; n++) {
       if (!Array.isArray(days[n])) continue;
       (out[city] ??= {})[n] = days[n]
-        .filter((x) => Array.isArray(x) && validPlace(x[0]) && !seen.has(x[0]) && seen.add(x[0]))
+        .filter((x) => Array.isArray(x) && keepPlace(x[0]) && !seen.has(x[0]) && seen.add(x[0]))
         .slice(0, 20)
         .map((x) => [x[0], /^([01]\d|2[0-3]):[0-5]\d$/.test(x[1]) ? x[1] : '']);
     }
@@ -648,7 +718,7 @@ function photoStyle(p) {
 function photoTag(id, cls = '', lazy = true, small = false) {
   const p = PHOTO[id];
   if (p)
-    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}"${P[id] ? ` data-pa="${esc(id)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async"${photoStyle(p)}>`;
+    return `<img ${photoSrc(p, lazy, small)} alt="${esc(p.alt || p.title)}" class="photo${cls ? ' ' + cls : ''}"${P[id] || (!placesDone && !C[id]) ? ` data-pa="${esc(id)}"` : ''} ${lazy ? 'loading="lazy"' : ''} decoding="async"${photoStyle(p)}>`;
   // A place with no free photo gets a drawing in the app's own style (02-placeart.js), never a
   // borrowed image and never an empty box.
   const x = P[id];

@@ -137,6 +137,18 @@ async function renderShared(code) {
       `<div class="wrap"><div class="empty">${icon('route')}<h2>This trip link doesn’t open.</h2><p>It may have been cut off when it was copied. Ask for the link again, or start your own trip.</p><a href="#/" class="btn">Start exploring ${icon('arrow')}</a></div>${footer()}</div>`;
     return;
   }
+  // The places in the link are named by its own cities.
+  const at = location.hash;
+  if (!placesDone) {
+    try {
+      await loadCities(sharedTrip.trip);
+    } catch {
+      if (location.hash === at) $('#app').innerHTML = loadFailed();
+      return;
+    }
+    if (location.hash !== at) return;
+    sharedTrip.saved = sharedTrip.saved.filter(validPlace);
+  }
   const st = sharedTrip,
     start = st.startDate ? new Date(st.startDate + 'T12:00:00') : null,
     total = tripLength(st);
