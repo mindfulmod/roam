@@ -743,12 +743,7 @@ function initTripMap() {
   }).addTo(tripMap);
   tripMap.attributionControl.setPrefix(false);
   foldCredit(tripMap);
-  if (S.street && navigator.onLine)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-      maxZoom: 19,
-    }).addTo(tripMap);
+  if (S.street && navigator.onLine) streetTiles().addTo(tripMap);
   const pts = S.trip.map((id) => [C[id].lat, C[id].lon]);
   if (pts.length > 1)
     L.polyline(pts, { color: '#e7764b', weight: 3, dashArray: '7 7' }).addTo(tripMap);

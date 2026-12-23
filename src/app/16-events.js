@@ -339,8 +339,7 @@ document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.id === 'browse-search') renderSuggest(t.value);
   else if (t.id === 'map-search') {
-    mapQuery = t.value;
-    renderMapPins(false);
+    mapSearchSoon(t.value);
   } else if (t.id === 'choose-city-search')
     $('#choose-city-list').innerHTML = chooseCityList(t.value);
   else if (t.dataset.note) {

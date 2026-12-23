@@ -5029,7 +5029,8 @@ small.rankwhy {
   }
 }
 
-/* ==========================================================================
+/* ===================================================================}
+
    Simplified navigation and feel (2026-11). Patterns borrowed from Airbnb
    (search first, horizontal rows, whole-card taps), Google Maps (chip rows,
    filters in a sheet, sticky actions) and AllTrails (verb-led quick actions).
@@ -10653,4 +10654,72 @@ img.tl-photo,
   100% {
     box-shadow: 0 0 0 3px transparent;
   }
+=======
+/* Map search: the cities it found first, then places, and city names on the map itself. */
+.maplist-h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 0 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.maplist-h .icon {
+  width: 16px;
+  height: 16px;
+}
+.maplist-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  cursor: pointer;
+  list-style: none;
+}
+.maplist-more > summary::-webkit-details-marker {
+  display: none;
+}
+.maplist-more > summary .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s;
+}
+.maplist-more[open] > summary .icon {
+  transform: rotate(180deg);
+}
+.maplist-end {
+  height: 1px;
+}
+/* Rows far down the list are not laid out or painted until you scroll near them. */
+.maplistitem {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
+}
+.map-cityname {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px 0 9px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0005;
+}
+.map-cityname .icon {
+  width: 15px;
+  height: 15px;
 }

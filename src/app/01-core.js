@@ -287,6 +287,8 @@ function repaintMapTheme() {
     m?.eachLayer((l) => {
       if (l.feature || l instanceof L.GeoJSON) l.setStyle?.(outlineStyle());
     });
+  // Street tiles are recoloured as they load (08-map.js), so a new theme asks for them again.
+  for (const l of streetLive) l.redraw();
   if (map) {
     dotInk = null;
     for (const id in mapMarkers) if (mapMarkers[id].setStyle) markPin(id, 'selected', saved(id));

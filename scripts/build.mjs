@@ -645,6 +645,7 @@ const CSS_FILES = [
   ['src/find.css', false],
   ['src/story.css', true],
   ['src/social.css', true],
+  ['src/feed.css', true],
   ['src/log.css', true],
   ['src/edit.css', true],
   ['src/trips.css', false],
