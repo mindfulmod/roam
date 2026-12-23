@@ -1,12 +1,11 @@
-// Saves the full text of the official pages the safety facts are checked against, one file per
-// country, so a person (or Claude) can read them side by side with data/*.json: the Government of
-// Canada and UK travel advice pages and the CDC traveller page. Runs in Actions
-// (official-advice.yml, by hand), which keeps the files as an artifact for a week.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// Prints the full text of the official pages the safety facts are checked against, so a person (or
+// Claude) can read them side by side with data/*.json: the Government of Canada and UK travel
+// advice pages and the CDC traveller page. Runs in Actions (official-advice.yml, by hand); each
+// page starts with a "@@@ <country> <ca|uk|cdc>" line in the log. Name countries to print only those.
+import { readFile } from 'node:fs/promises';
 
 const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.meta.url), 'utf8'));
-const out = process.argv[2] || 'advice';
-const only = process.argv.slice(3);
+const only = process.argv.slice(2);
 // gov.uk page names that are not just the country name in lower case with dashes.
 const UK = {
   Bahamas: 'bahamas',
@@ -70,23 +69,23 @@ const govuk = async (name) => {
   );
 };
 
-await mkdir(out, { recursive: true });
-let bad = 0;
-for (const [name, g] of Object.entries(guide.countries)) {
-  if (only.length && !only.includes(name)) continue;
-  const src = (host) => (g.sources || []).find((s) => s.url.includes(host))?.url;
-  const failed = (k) => (e) => {
-    bad++;
-    console.log(`${name} ${k}: ERROR ${e.message}`);
-    return `ERROR ${e.message}`;
-  };
-  const jobs = { uk: govuk(name).catch(failed('uk')) };
-  if (src('travel.gc.ca')) jobs.ca = page(src('travel.gc.ca')).catch(failed('ca'));
-  if (src('cdc.gov')) jobs.cdc = page(src('cdc.gov')).catch(failed('cdc'));
-  for (const [k, job] of Object.entries(jobs)) {
-    const t = await job;
-    await writeFile(`${out}/${slug(name)}.${k}.txt`, t + '\n');
+const failed = [];
+const queue = Object.entries(guide.countries).filter(([n]) => !only.length || only.includes(n));
+const worker = async () => {
+  while (queue.length) {
+    const [name, g] = queue.shift();
+    const src = (host) => (g.sources || []).find((s) => s.url.includes(host))?.url;
+    const jobs = { ca: src('travel.gc.ca'), uk: 'govuk', cdc: src('cdc.gov') };
+    for (const [k, url] of Object.entries(jobs)) {
+      if (!url) continue;
+      try {
+        const t = await (k === 'uk' ? govuk(name) : page(url));
+        console.log(`@@@ ${name} ${k}\n${t}`);
+      } catch (e) {
+        failed.push(`${name} ${k}: ${e.message}`);
+      }
+    }
   }
-  await new Promise((r) => setTimeout(r, 300));
-}
-console.log(`Done, ${bad} pages failed`);
+};
+await Promise.all(Array.from({ length: 6 }, worker));
+console.log(`@@@ DONE, ${failed.length} pages failed\n${failed.join('\n')}`);
