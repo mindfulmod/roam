@@ -1,0 +1,280 @@
+// What to bring for the next outing. Not the suitcase list (src/pack.js): the few things this one
+// stop needs, asked just before leaving. Each is "Have it" or "Don't". A "don't" becomes a bar
+// under the header on every screen until it is sorted out, so it can't be forgotten by tapping on
+// to something else.
+//
+//   - Shown under Next up on Today (src/nextup.js), at most five, plus your own.
+//   - What a place asks for: the ticket when it has to be booked, what to wear (src/manners.js),
+//     swimwear and trail shoes (src/pack.js), travel sickness pills (src/ride.js), then sun or rain.
+//   - Marks are for the day, so a hat you have at the first stop is still a hat at the second.
+//
+// Kept on this phone only, and dropped once the day is over.
+
+const BR_KEY = 'tr-bring'; // { "2027-07-11": { items: { id: { s, t, ico, of, for, at } }, own: { of: [id] } } }
+const BR_MAX = 5;
+const BR_HAVE = 1;
+const BR_MISSING = 0;
+const BR_WITHOUT = 2; // decided to go without it
+
+function brAll() {
+  try {
+    const all = JSON.parse(localStorage.getItem(BR_KEY) || '{}');
+    return all && typeof all === 'object' && !Array.isArray(all) ? all : {};
+  } catch {
+    return {};
+  }
+}
+function brDay(day) {
+  const d = brAll()[day];
+  return {
+    items: d?.items && typeof d.items === 'object' ? d.items : {},
+    own: d?.own && typeof d.own === 'object' ? d.own : {},
+  };
+}
+function brWrite(day, d) {
+  const today = tlToday(),
+    all = Object.fromEntries(Object.entries(brAll()).filter(([k]) => k >= today));
+  all[day] = d;
+  lvSet(BR_KEY, JSON.stringify(all));
+}
+
+// Which outing a Next up line is about: its id, day, place and name.
+function brOuting(e, today) {
+  const far = e.at >= 1440,
+    next = new Date(today + 'T12:00:00Z');
+  next.setUTCDate(next.getUTCDate() + 1);
+  const place = e.place || e.ticket?.place || '';
+  return {
+    of: place || nuId(e),
+    day: far ? next.toISOString().slice(0, 10) : today,
+    place: validPlace(place) ? P[place] : null,
+    name: e.title,
+    ico: e.ico,
+    ticket: e.ticket || null,
+    at: e.at == null ? null : e.at % 1440,
+  };
+}
+// The things one outing asks for, the ones you can't get in without first: [{ id, ico, t }].
+function brNeeds(o) {
+  const out = [],
+    add = (id, ico, t) => out.some((x) => x.id === id) || out.push({ id, ico, t });
+  if (o.ico === 'plane') {
+    add('passport', 'passport', 'Passport');
+    add('charger', 'plug', 'Chargers and cables');
+    add('roomkey', 'key', 'Room key, to hand back');
+    return out;
+  }
+  if (!o.place) {
+    if (!o.ticket && o.ico === 'train') add(`ticket-${o.of}`, 'ticket', 'Your ticket');
+    if (['train', 'bus', 'ship', 'car'].includes(o.ico)) {
+      add('bags', 'bag', 'All your bags');
+      add('charger', 'plug', 'Chargers and cables');
+      add('roomkey', 'key', 'Room key, to hand back');
+    }
+    return out;
+  }
+  const p = o.place,
+    c = C[p.cityId];
+  if (!c) return out;
+  if (rdMust(p) && !o.ticket) add(`ticket-${p.id}`, 'ticket', 'Your ticket');
+  if (c.manners) for (const w of etWear(p, c)) add(w, ...ET_WEAR[w]);
+  for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c }]))
+    if (r.id === 'swim' || r.id === 'trail' || !c.manners) add(r.id, r.ico, r.title);
+  if (rsBumpy([rsPlace(p)].filter(Boolean)).length)
+    add('ride', 'tummy', 'Travel sickness pills or ginger');
+  const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))]));
+  if (w?.wet >= 12 && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
+  if (w?.hi >= 28 && p.roof !== 'in') {
+    add('bottle', 'cup', 'Water');
+    add('sunhat', 'sun', 'Hat and sunscreen');
+  }
+  return out.slice(0, BR_MAX);
+}
+// Those, plus your own for this outing, each with its mark: 1, 0, 2 or undefined.
+function brList(o) {
+  const d = brDay(o.day),
+    own = (Array.isArray(d.own[o.of]) ? d.own[o.of] : [])
+      .filter((id) => d.items[id])
+      .map((id) => ({ id, ico: 'bag', t: tlStr(d.items[id].t, 60), own: true }));
+  return [...brNeeds(o), ...own].map((x) => {
+    // A ticket already in the pouch for this place and day answers for itself.
+    const kept =
+      x.id === `ticket-${o.of}` &&
+      tkList().some((t) => t.place === o.of && (!t.day || t.day === o.day));
+    return { ...x, s: kept ? BR_HAVE : d.items[x.id]?.s };
+  });
+}
+
+// ---------------------------------------------------------------- under Next up
+let brNow = null,
+  brAdding = false;
+function brHtml(e, today) {
+  brNow = brOuting(e, today);
+  const list = brList(brNow),
+    left = list.filter((x) => x.s === undefined).length,
+    missing = list.filter((x) => x.s === BR_MISSING).length;
+  const add = brAdding
+    ? `<form class="br-form"><input name="t" maxlength="60" aria-label="Something else to bring" placeholder="Something else" autocomplete="off"><button type="submit" class="btn small">Add</button></form>`
+    : `<button type="button" class="br-more" data-action="br-add">${icon('plus')}${list.length ? 'Add your own' : 'Anything to bring?'}</button>`;
+  if (!list.length) return `<div class="br">${add}</div>`;
+  const rows = list
+    .map(
+      (x) =>
+        `<li class="br-row${x.s === BR_HAVE ? ' have' : x.s === BR_MISSING ? ' missing' : x.s === BR_WITHOUT ? ' without' : ''}">${icon(x.ico)}<span>${esc(x.t)}</span><span class="br-ask" role="group" aria-label="${esc(x.t)}"><button type="button" data-action="br-mark" data-id="${esc(x.id)}" data-key="${BR_HAVE}" aria-pressed="${x.s === BR_HAVE}">${icon('check')}Have</button><button type="button" data-action="br-mark" data-id="${esc(x.id)}" data-key="${BR_MISSING}" aria-pressed="${x.s === BR_MISSING}">${icon('close')}Don’t</button></span></li>`,
+    )
+    .join('');
+  const say = missing
+    ? `${missing} missing`
+    : left
+      ? left === list.length
+        ? `${left} thing${left > 1 ? 's' : ''}`
+        : `${left} to check`
+      : 'All set';
+  return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${left || missing || brAdding ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${add}</details>`;
+}
+function brMark(day, id, s, more = {}) {
+  const d = brDay(day),
+    was = d.items[id];
+  if (s === was?.s) delete d.items[id].s;
+  else d.items[id] = { ...was, ...more, s };
+  brWrite(day, d);
+  brDraw();
+}
+function brDraw() {
+  nuRefresh();
+  brFlag();
+}
+
+// ---------------------------------------------------------------- the bar on every screen
+// What is missing for today's or tomorrow's outings that aren't behind you.
+function brMissing() {
+  if (!S.trip.length || !S.startDate) return [];
+  const today = tlToday(),
+    mins = nuMins(tlNow()),
+    out = [];
+  for (const [day, d] of Object.entries(brAll())) {
+    if (day < today || !d?.items || typeof d.items !== 'object') continue;
+    const done = day === today ? new Set(nuDone(day)) : new Set();
+    for (const [id, x] of Object.entries(d.items)) {
+      if (x?.s !== BR_MISSING || done.has(x.of) || S.visited.includes(x.of)) continue;
+      // Too late to matter: an hour after it began, or the end of the day for a stop with no time.
+      if (day === today && mins > (Number.isFinite(x.at) ? x.at + 60 : 21 * 60)) continue;
+      const kept =
+        id === `ticket-${x.of}` &&
+        tkList().some((t) => t.place === x.of && (!t.day || t.day === day));
+      if (!kept)
+        out.push({ day, id, t: tlStr(x.t, 60), ico: x.ico, for: tlStr(x.for, 120), of: x.of });
+    }
+  }
+  return out;
+}
+function brFlag() {
+  const list = brMissing(),
+    top = $('.topbar');
+  let bar = $('#br-flag');
+  document.documentElement.classList.toggle('br-on', list.length > 0);
+  if (!list.length || !top) return bar?.remove();
+  if (!bar) {
+    bar = document.createElement('button');
+    bar.type = 'button';
+    bar.id = 'br-flag';
+    bar.className = 'br-flag no-print';
+    bar.dataset.action = 'br-sort';
+    top.append(bar);
+  }
+  const names = listNames(list.map((x) => x.t));
+  bar.innerHTML = `${icon('info')}<span><b>Missing: ${esc(names)}</b><small>${esc(`For ${list[0].for}`)}</small></span><i>Sort it</i>`;
+}
+// The words a shop near you is found by.
+const BR_SHOP = {
+  cover: 'clothing store',
+  long: 'clothing store',
+  scarf: 'clothing store',
+  shoes: 'shoe store',
+  socks: 'socks',
+  towel: 'convenience store',
+  coins: 'ATM',
+  swim: 'swimwear store',
+  trail: 'outdoor store',
+  ride: 'pharmacy',
+  umbrella: 'convenience store',
+  bottle: 'convenience store',
+  sunhat: 'pharmacy',
+  charger: 'electronics store',
+};
+const BR_NO_SHOP = /^(roomkey|bags|passport)$/;
+function brSortHtml() {
+  const list = brMissing(),
+    today = tlToday(),
+    btn = (x, s, cls, words) =>
+      `<button type="button" class="btn ${cls}small" data-action="br-fix" data-id="${esc(x.id)}" data-day="${esc(x.day)}" data-key="${s}">${words}</button>`;
+  return `<div class="br-sheet"><h2 tabindex="-1">Still missing</h2><ul>${list
+    .map((x) => {
+      const find = x.id.startsWith('ticket-')
+        ? `<button type="button" class="btn light small" data-action="br-ticket">${icon('ticket')} Add it</button>`
+        : BR_NO_SHOP.test(x.id)
+          ? ''
+          : external(
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BR_SHOP[x.id] || x.t} near me`)}`,
+              `${icon('search')} Buy nearby`,
+              'btn light small',
+            );
+      return `<li><b>${icon(x.ico)}${esc(x.t)}</b><small>For ${esc(x.for)}${x.day > today ? ', tomorrow' : ''}</small><div class="br-acts">${btn(x, BR_HAVE, '', `${icon('check')} Got it`)}${find}${btn(x, BR_WITHOUT, 'light ', 'Go without')}</div></li>`;
+    })
+    .join('')}</ul></div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action^="br-"]');
+  if (!b) return;
+  const { action, id, day, key } = b.dataset;
+  if (action === 'br-mark' && brNow) {
+    const x = brList(brNow).find((i) => i.id === id);
+    if (!x) return;
+    brMark(brNow.day, id, Number(key), {
+      t: x.t,
+      ico: x.ico,
+      of: brNow.of,
+      for: brNow.name,
+      at: brNow.at,
+    });
+    $(`#nu [data-action="br-mark"][data-id="${CSS.escape(id)}"][data-key="${key}"]`)?.focus({
+      preventScroll: true,
+    });
+  } else if (action === 'br-add') {
+    brAdding = true;
+    nuRefresh();
+    $('.br-form input')?.focus({ preventScroll: true });
+  } else if (action === 'br-sort') showModal(brSortHtml(), 'Still missing');
+  else if (action === 'br-ticket') {
+    closeModal();
+    tkForm();
+  } else if (action === 'br-fix') {
+    brMark(day, id, Number(key));
+    if (!brMissing().length) return closeModal('user');
+    $('.br-sheet').outerHTML = brSortHtml();
+    $('.br-sheet h2')?.focus({ preventScroll: true });
+  }
+});
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches?.('.br-form')) return;
+  e.preventDefault();
+  const t = tlStr(new FormData(e.target).get('t'), 60);
+  brAdding = false;
+  e.target.reset();
+  if (t && brNow) {
+    const d = brDay(brNow.day),
+      id = tkUid();
+    d.items[id] = { t, ico: 'bag', of: brNow.of, for: brNow.name, at: brNow.at };
+    d.own[brNow.of] = [...(d.own[brNow.of] || []), id].slice(-8);
+    brWrite(brNow.day, d);
+  }
+  brDraw();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) brFlag();
+});
+// Another tab, or the day moving on while the app stays open.
+window.addEventListener('storage', (e) => e.key === BR_KEY && brDraw());
+setInterval(() => $('#br-flag') && brFlag(), 60e3);
+setTimeout(brFlag, 0);
