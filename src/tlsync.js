@@ -63,8 +63,7 @@ function tsEdit(fn) {
   const id = bkMyId(),
     d = tsLoad(id);
   if (!d) return false;
-  const was = Object.entries(d.trips).filter(([, t]) => !t.planGone),
-    out = fn(d);
+  const out = fn(d);
   try {
     localStorage.setItem(TS_KEY + id, JSON.stringify(d));
   } catch {
@@ -72,14 +71,14 @@ function tsEdit(fn) {
     toast('This phone would not save the change. Free some space and try again.');
     return false;
   }
-  for (const [trip, t] of was) if (!d.trips[trip] || d.trips[trip].planGone) tsOffTrip(trip, t);
   return out === undefined ? true : out;
 }
 // Off a trip, or signed out: where your friends sleep goes from this phone's plan (dayplan.js put
-// it there and noted what it took). A stay you set or changed yourself is yours, and stays.
+// it there and noted what it took). A stay you set or changed yourself is yours, and stays. Called
+// only when you left or the database said you are not on it, never when a copy is just tidied away.
 function tsOffTrip(trip, t, left = true) {
   let changed = false;
-  for (const [city, sig] of Object.entries(t.stayTook || {}))
+  for (const [city, sig] of Object.entries(t?.stayTook || {}))
     if (S.stays[city] && JSON.stringify(S.stays[city]) === sig) {
       delete S.stays[city];
       changed = true;
@@ -263,6 +262,7 @@ const tsNeedCount = () => {
 async function tsPullTrips() {
   const r = await bkRpc('my_trips');
   if (!r.ok || !Array.isArray(r.data)) return false;
+  const off = [];
   tsEdit((d) => {
     d.list = r.data
       .filter((t) => tsId(t?.id))
@@ -277,9 +277,13 @@ async function tsPullTrips() {
     // Friends' stories shared with you (viewers.js) are kept too.
     const on = new Set([...d.list.map((t) => t.id), ...(d.seen || []).map((t) => t.id)]);
     for (const id of Object.keys(d.trips))
-      if (!on.has(id) && !d.trips[id].fresh) delete d.trips[id];
+      if (!on.has(id) && !d.trips[id].fresh) {
+        off.push([id, d.trips[id]]);
+        delete d.trips[id];
+      }
     if (d.pick && d.pick !== 'phone' && !on.has(d.pick) && !d.trips[d.pick]) d.pick = '';
   });
+  for (const [id, t] of off) tsOffTrip(id, t);
   return true;
 }
 async function tsPullNeeds() {
@@ -296,7 +300,8 @@ async function tsPullLog(trip) {
     t0 = Date.now(),
     r = await bkRpc('trip_log', { p_trip: trip, p_version: have ? have.version : null });
   if (!r.ok) return false;
-  const j = r.data;
+  const j = r.data,
+    was = tsStore()?.trips[trip];
   let before = null;
   tsEdit((d) => {
     if (j === null) {
@@ -317,6 +322,7 @@ async function tsPullLog(trip) {
     const row = d.list.find((x) => x.id === trip);
     if (row) Object.assign(row, { title: t.log.trip.title, version: t.log.version });
   });
+  if (j === null) tsOffTrip(trip, was);
   if (before) tsNews(before, tsStore()?.trips[trip]?.log);
   splAway(trip);
   return true;

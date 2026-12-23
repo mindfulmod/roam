@@ -752,6 +752,7 @@ document.addEventListener('click', async (ev) => {
     const r = await bkRemove('trip_travellers', `trip_id=eq.${trip}&account_id=eq.${me}`);
     if (!r.ok) return toast(bkProblem(r));
     closeModal('user');
+    tsOffTrip(trip, tsStore()?.trips[trip]);
     tsEdit((d) => {
       delete d.trips[trip];
       d.list = d.list.filter((x) => x.id !== trip);
