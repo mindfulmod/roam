@@ -40,7 +40,7 @@ function brWrite(day, d) {
 
 // Which outing a Next up line is about: its id, day, place and name.
 function brOuting(e, today) {
-  const far = e.at >= 1440,
+  const far = e.far || e.at >= 1440,
     next = new Date(today + 'T12:00:00Z');
   next.setUTCDate(next.getUTCDate() + 1);
   const place = e.place || e.ticket?.place || '';
@@ -210,7 +210,7 @@ const BR_SHOP = {
   charger: 'electronics store',
 };
 const BR_NO_SHOP =
-  /^(roomkey|staykey|battery|bags|passport|rk-(passport|permit|card|stones\d+|meet))$/;
+  /^(roomkey|staykey|battery|bags|passport|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),

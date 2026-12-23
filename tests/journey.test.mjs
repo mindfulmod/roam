@@ -167,3 +167,72 @@ test('odd saved words do no harm', async () => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+const WALK = { on: true, way: 'sarria5' };
+const SANTIAGO = {
+  trip: ['santiago-de-compostela'],
+  days: { 'santiago-de-compostela': 7 },
+  startDate: '2027-05-03',
+};
+async function camino(hash, clock, { walk, state } = {}) {
+  const page = await openApp(browser, origin, { state: state || {}, hash });
+  await page.clock.install({ time: new Date(clock) });
+  await page.evaluate((j) => j && localStorage.setItem('tr-camino', JSON.stringify(j)), walk);
+  await page.reload();
+  await page.waitForSelector(hash.startsWith('#/journey') ? '.jn-page' : '#nu');
+  return page;
+}
+
+test('the Camino: pick a way and a day, and it is the trip; Undo takes it off', async () => {
+  const page = await camino('#/journey/camino', '2026-12-23T10:00:00');
+  assert.match(await text(page, '.jn-page'), /2027 is a Holy Year/);
+  await page.click('[data-action="cmn-way"][data-id="tui"]');
+  await page.fill('#cmn-from', '2027-05-03');
+  await page.click('[data-action="cmn-plan"]');
+  await page.waitForSelector('.jn-plan a[href="#/trip"]');
+  const s = await trip(page);
+  assert.deepEqual(s.trip, ['santiago-de-compostela']);
+  assert.equal(s.days['santiago-de-compostela'], 8, 'six days of walking and two in Santiago');
+  assert.equal(s.startDate, '2027-05-03');
+  await page.click('.toast button');
+  await page.waitForSelector('[data-action="cmn-plan"]');
+  assert.deepEqual((await trip(page)).trip, []);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('the Camino on Today: the day’s walk leads, then tomorrow’s once it is done', async () => {
+  const page = await camino('#/trip', '2027-05-05T07:00:00', { walk: WALK, state: SANTIAGO });
+  assert.match(await text(page, '#nu'), /Palas de Rei to Arzúa 28 km · about 6½ h/);
+  assert.match(await text(page, '.rd-today'), /Camino: Palas de Rei to Arzúa/);
+  assert.match(await text(page, '.br'), /Credencial/);
+  await page.click('[data-action="nu-done"]');
+  await page.waitForFunction(() => /O Pedrouzo/.test(document.querySelector('#nu').innerText));
+  assert.match(await text(page, '#nu'), /Tomorrow · 19 km/);
+  assert.equal(await page.$('[data-action="nu-done"]'), null, 'tomorrow can’t be done today');
+  const days = await page.evaluate(() =>
+    rdDayList().map((d) => [d.day.rite || '', d.items.length]),
+  );
+  assert.equal(days.filter(([r]) => r).length, 5);
+  const plan = await page.evaluate(() => buildDaysHtml(C['santiago-de-compostela']));
+  assert.match(plan, /22 km · about 5 h/);
+  assert.doesNotMatch(plan, /A free day|Dedicated excursion/, 'a day of walking isn’t empty');
+  assert.ok(days[5][1] > 0 && days[6][1] > 0, 'the sights share the days after');
+  await page.context().close();
+});
+
+test('two stamps a day are ticked, taken back and kept', async () => {
+  const page = await camino('#/journey/camino?step=s-porto', '2027-05-03T12:00:00', {
+    walk: WALK,
+    state: SANTIAGO,
+  });
+  await page.click('.cmn-stamp[data-n="1"]');
+  await page.click('.cmn-stamp[data-n="2"]');
+  assert.match(await text(page, '#cmn-stamps'), /Both stamps in/);
+  await page.reload();
+  await page.waitForSelector('#cmn-stamps');
+  assert.match(await text(page, '#cmn-stamps'), /Both stamps in/);
+  await page.click('.cmn-stamp[data-n="2"]');
+  assert.match(await text(page, '#cmn-stamps'), /1 of 2/);
+  await page.context().close();
+});

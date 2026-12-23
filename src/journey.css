@@ -512,3 +512,73 @@ a.nu-main {
     margin-inline: 0;
   }
 }
+
+/* The Camino (src/camino.js): which way, and the two stamps of the day. */
+.cmn-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+.cmn-way {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.cmn-way small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cmn-way[aria-pressed='true'] {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.cmn-way[aria-pressed='true'] small {
+  color: inherit;
+}
+.cmn-rules {
+  margin-top: 0;
+}
+.cmn-stamps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+}
+.cmn-stamp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px dashed var(--teal-fill);
+  border-radius: 50%;
+  background: none;
+  color: var(--teal);
+  cursor: pointer;
+}
+.cmn-stamp[aria-pressed='true'] {
+  border-style: solid;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.cmn-stamps p {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.cmn-stamps small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}

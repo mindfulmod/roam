@@ -399,7 +399,9 @@ function rdTodayHtml(dates) {
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
         `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
-      : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
+      : d.day?.rite
+        ? '' // a day of walking the Camino: Next up has it
+        : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
     tomorrow =
