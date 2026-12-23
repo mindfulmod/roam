@@ -670,7 +670,7 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a backup file</button>${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a backup file</button>${footer()}</div>`;
     return;
   }
   // The plan of a trip with friends has their plan beside it: ideas, polls, bookings and more.
@@ -707,7 +707,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + mnTodayHtml() + planning : planning + rdCardHtml() + mnTodayHtml()) + tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + hsOfferHtml(dates) + mnTodayHtml() + planning : hsOfferHtml(dates) + planning + rdCardHtml() + mnTodayHtml()) + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') {

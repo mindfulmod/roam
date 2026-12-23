@@ -17,7 +17,7 @@ alerts 10 minutes before and at the moment. What we could not confirm from any o
 whether each calendar keeps the alerts in a file. So the app never says you will be alerted: it says
 it depends on the calendar's settings, and "Try one first" adds a test 15 minutes ahead.
 
-The file is a copy. `tr-calendar` holds what was put in it, so Today says when the plan has moved on,
+The file is a copy. `tr-leave-times` holds what was put in it, so Today says when the plan has moved on,
 the next file has only the new times, and the sheet names the ones to delete. (iPhones were
 [reported](https://developer.apple.com/forums/thread/772082) to ignore an update to an event they
 already have, so a changed time is a new event.)

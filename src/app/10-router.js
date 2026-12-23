@@ -69,6 +69,8 @@ function restoreScroll(path, jump) {
 }
 // Nothing of this app kept on the device but the light or dark choice: a first visit.
 const deviceBare = () => {
+  // The iPhone app starts empty and offers to bring a trip over, which needs the late code.
+  if (hsApp() && hsIos()) return false;
   try {
     for (let i = 0; i < localStorage.length; i++)
       if (localStorage.key(i) !== 'roam-atlas-theme') return false;

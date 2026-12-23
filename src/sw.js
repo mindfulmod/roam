@@ -3,7 +3,8 @@
 //   - the page shell and the app's code are kept when they first arrive (named by version)
 //   - city details and photos are kept the first time they load, so a city you looked at once
 //     opens again offline; the log page fetches your trip's cities ahead of time
-//   - pages are asked of the network first, so a new version arrives as soon as there is signal
+//   - pages are asked of the network first, so a new version arrives as soon as there is signal;
+//     after three seconds of silence the kept page opens instead
 //   - when a trip is set, the page asks for its cities and their photos to be kept ahead of time
 //     (src/offline.js); those photos live on Wikimedia Commons, so they get a cache of their own
 // Map tiles are never kept or fetched ahead: OpenStreetMap's tile policy forbids offline copies.
@@ -51,11 +52,7 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return;
   if (r.mode === 'navigate') {
-    e.respondWith(
-      fetch(r).catch(
-        async () => (await caches.match('index.html', { cacheName: SHELL })) || Response.error(),
-      ),
-    );
+    e.respondWith(page(r));
     return;
   }
   e.respondWith(
@@ -81,6 +78,20 @@ self.addEventListener('fetch', (e) => {
     })(),
   );
 });
+
+// The page: the newest one when the network answers, else the kept one. One bar of signal in a
+// station can leave a request hanging for a minute, so after a few seconds the kept one opens.
+const PATIENCE = 3000;
+async function page(r) {
+  const net = fetch(r).catch(() => null),
+    first = await Promise.race([net, new Promise((ok) => setTimeout(ok, PATIENCE))]);
+  return (
+    first ||
+    (await caches.match('index.html', { cacheName: SHELL })) ||
+    (await net) ||
+    Response.error()
+  );
+}
 
 // A trip photo: the kept copy if there is one, else the network; with no signal, the same photo
 // kept at another width does (an image asks for the width that suits the screen).

@@ -5,17 +5,22 @@
 // one calendar file (.ics) with everything that has a time, each starting when to leave.
 //
 //   - It is a copy: a plan changed later is not changed there. What was put in the file is kept in
-//     `tr-calendar`, so Today can say "2 changed" and the next file holds only those.
+//     `tr-leave-times`, so Today can say "2 changed" and the next file holds only those.
 //   - Whether a calendar keeps the file's alerts is up to that calendar, and the app can't see it.
 //     So nothing here promises one, and "Try one first" lets each phone show what it does.
 //   - Times go in as UTC, from the clock of the city you are in, so they are right wherever it is added.
 //   - Booking numbers stay out of it: calendars are often shared.
 
-const CA_KEY = 'tr-calendar'; // { uid: "Leave for Sushi counter, 6:45 pm" }, everything put in a file so far
+const CA_KEY = 'tr-leave-times'; // { uid: "Leave for Sushi counter, 6:45 pm" }, everything put in a file so far
 
 function caSent() {
   try {
-    const all = JSON.parse(localStorage.getItem(CA_KEY) || '{}');
+    // It once shared a name with the Calendar page's own choices (tr-calendar); only times end in minutes.
+    const old = () =>
+      Object.entries(JSON.parse(localStorage.getItem('tr-calendar') || '{}') || {}).filter(
+        ([k, v]) => /-\d{7,}$/.test(k) && typeof v === 'string',
+      );
+    const all = JSON.parse(localStorage.getItem(CA_KEY) || 'null') || Object.fromEntries(old());
     return all && typeof all === 'object' && !Array.isArray(all) ? all : {};
   } catch {
     return {};

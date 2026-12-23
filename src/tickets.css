@@ -931,3 +931,109 @@ button.ca-today {
 .cf-card .tk-two > [hidden] {
   display: none;
 }
+
+/* The app's icon on the home screen (src/homescreen.js). */
+.hs-offer {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 12px 14px;
+  margin: 18px 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--k-fff-s);
+}
+.hs-offer img,
+.hs-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.hs-ico {
+  display: grid;
+  place-items: center;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.hs-ico .icon {
+  width: 26px;
+  height: 26px;
+}
+.hs-offer p {
+  margin: 0;
+}
+.hs-offer p b,
+.hs-offer p small {
+  display: block;
+}
+.hs-offer p small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.hs-acts {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.hs-steps {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hs;
+}
+.hs-steps li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 4px 12px;
+  justify-items: start;
+  counter-increment: hs;
+}
+.hs-steps li::before {
+  display: grid;
+  grid-row: 1 / span 4;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+  font-weight: 700;
+  content: counter(hs);
+}
+.hs-steps li > * {
+  grid-column: 2;
+}
+.hs-steps li > b {
+  line-height: 28px;
+}
+.hs-steps li > span {
+  color: var(--muted);
+}
+.hs-steps .btn {
+  margin-top: 6px;
+}
+.hs-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.hs-ok .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.hs-box {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: inherit;
+  font-size: 16px;
+}

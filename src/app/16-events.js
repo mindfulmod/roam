@@ -428,9 +428,11 @@ $('#import-file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
   if (!f) return;
   try {
-    if (f.size > 5e6)
-      throw Error('This backup is too large. Choose a Tandem Roads trip JSON under 5 MB.');
-    importPreview(JSON.parse(await f.text()));
+    // A whole trip carried over from Safari (src/homescreen.js) brings its pictures too.
+    if (f.size > 60e6) throw Error('This backup is too large.');
+    const back = JSON.parse(await f.text());
+    if (back?.schema === 2) await hsTake(back);
+    else importPreview(back);
   } catch (err) {
     toast(err.message || 'Could not read this backup.');
   }
@@ -511,6 +513,7 @@ window.addEventListener('offline', () => {
 });
 applyTheme();
 iconFill();
+hsLaunch();
 if (moreDone) leafletSetup();
 else if (!lightPage()) loadMore().catch(() => {});
 route();

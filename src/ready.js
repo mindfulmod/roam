@@ -30,6 +30,7 @@ const RD_DUE = {
   sleep: 7,
   room: 5,
   wash: 3,
+  homescreen: 30,
   bugs: 7,
   air: 7,
   lgbtq: 14,
@@ -216,6 +217,9 @@ function rdItems() {
   // Those times in the phone's own calendar, for when it is locked (src/calalert.js).
   const cal = caReadyRow();
   if (cal) rows.push(cal);
+  // The app's icon on the home screen, so the phone opens on what is next (src/homescreen.js).
+  const icn = hsReadyRow();
+  if (icn) rows.push(icn);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
