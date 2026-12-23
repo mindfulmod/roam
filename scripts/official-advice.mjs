@@ -20,7 +20,11 @@ const UK = {
   Türkiye: 'turkey',
   'United Kingdom': '',
 };
-const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const slug = (n) =>
+  n
+    .toLowerCase()
+    .replace(/[^a-z]+/g, '-')
+    .replace(/^-|-$/g, '');
 const text = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>/g, ' ')
@@ -71,18 +75,16 @@ let bad = 0;
 for (const [name, g] of Object.entries(guide.countries)) {
   if (only.length && !only.includes(name)) continue;
   const src = (host) => (g.sources || []).find((s) => s.url.includes(host))?.url;
-  const jobs = { ca: src('travel.gc.ca') && page(src('travel.gc.ca')), uk: govuk(name) };
-  if (src('cdc.gov')) jobs.cdc = page(src('cdc.gov'));
+  const failed = (k) => (e) => {
+    bad++;
+    console.log(`${name} ${k}: ERROR ${e.message}`);
+    return `ERROR ${e.message}`;
+  };
+  const jobs = { uk: govuk(name).catch(failed('uk')) };
+  if (src('travel.gc.ca')) jobs.ca = page(src('travel.gc.ca')).catch(failed('ca'));
+  if (src('cdc.gov')) jobs.cdc = page(src('cdc.gov')).catch(failed('cdc'));
   for (const [k, job] of Object.entries(jobs)) {
-    if (!job) continue;
-    let t;
-    try {
-      t = await job;
-    } catch (e) {
-      bad++;
-      t = `ERROR ${e.message}`;
-      console.log(`${name} ${k}: ${t}`);
-    }
+    const t = await job;
     await writeFile(`${out}/${slug(name)}.${k}.txt`, t + '\n');
   }
   await new Promise((r) => setTimeout(r, 300));
