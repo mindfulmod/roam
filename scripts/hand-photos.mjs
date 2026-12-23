@@ -59,12 +59,18 @@ async function get(url, tries = 6) {
     await sleep(ra > 0 ? ra * 1000 : 1500 * 2 ** i);
   }
 }
-const api = async (params) =>
-  (
-    await get(
-      COMMONS + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params }),
-    )
-  )?.json();
+// Commons answers 200 with an "error" when its search is busy: wait and ask again, or a busy
+// search reads as "no photos".
+async function api(params) {
+  const url =
+    COMMONS + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
+  for (let i = 1; ; i++) {
+    const j = await (await get(url))?.json();
+    if (!j?.error) return j;
+    if (i >= 3) throw new Error(`${j.error.code} ${url}`);
+    await sleep(1500 * 2 ** i);
+  }
+}
 
 const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const BAD =
@@ -115,13 +121,31 @@ const usable = (r) =>
   r.width / r.height >= 0.45 &&
   r.width / r.height <= 2.6;
 async function search(q, n = 12) {
+  // "wiki:<article>": the photos an English Wikipedia article uses, without Commons' search.
+  if (q.startsWith('wiki:')) {
+    const url =
+      'https://en.wikipedia.org/w/api.php?' +
+      new URLSearchParams({
+        format: 'json',
+        formatversion: '2',
+        action: 'query',
+        redirects: '1',
+        prop: 'images',
+        titles: q.slice(5),
+        imlimit: '100',
+      });
+    const j = await (await get(url))?.json();
+    return (j?.query?.pages?.[0]?.images || [])
+      .map((x) => x.title.replace(/^File:/, ''))
+      .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !BAD.test(f));
+  }
   const j = await api({
     action: 'query',
     list: 'search',
     srsearch: q + ' filetype:bitmap',
     srnamespace: '6',
     srlimit: String(n),
-  }).catch(() => null);
+  }).catch((e) => (log.push(`search "${q}" failed: ${e.message.slice(0, 120)}`), null));
   return (j?.query?.search || []).map((x) => x.title.replace(/^File:/, ''));
 }
 async function near(p, radius) {
@@ -330,12 +354,12 @@ for (const id of want) {
     p.wiki && p.wiki !== p.name ? p.wiki : null,
     p.name,
     ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).replace(/\s*\(.*\)$/, '')),
-  ].filter(Boolean);
+  ].filter((q) => q && (!request.wikiOnly || q.startsWith('wiki:')));
   const seen = new Set();
   const found = [];
   for (const q of [...new Set(qs)])
     for (const f of await search(q, 10)) if (!seen.has(f)) (seen.add(f), found.push(f));
-  if (p.lat && !p.cover)
+  if (p.lat && !p.cover && !request.wikiOnly)
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);
