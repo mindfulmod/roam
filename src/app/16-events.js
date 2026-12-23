@@ -173,9 +173,11 @@ document.addEventListener('click', (e) => {
     browseRegion = id;
     $$('#region-chips .chip').forEach((x) => x.classList.toggle('active', x.dataset.id === id));
     renderBrowse();
+    rowPickIntoView($('#region-chips .chip.active'));
     // From a row's "See all", bring the new grid into view instead of leaving you deep in the page.
     if (b.hasAttribute('data-jump')) $('#region-chips')?.scrollIntoView({ block: 'start' });
   } else if (a === 'grid-more') moreGrid();
+  else if (a === 'source-more') moreSources();
   else if (a === 'qg-jump') qgJumpTo(id, b.dataset.key);
   else if (a === 'rd-stay') rdShowStay(id);
   else if (a === 'rd-day') rdOpenDay(id);

@@ -895,6 +895,14 @@ function socProfileMap(p) {
 function socStampDate(h) {
   return h.month ? `${SOC_MONTHS[h.month - 1].slice(0, 3)} ${h.year}` : String(h.year);
 }
+const socCount = (n, i) =>
+  `<strong>${n}</strong> ${
+    [
+      ['country', 'countries'],
+      ['city', 'cities'],
+      ['trip', 'trips'],
+    ][i][n === 1 ? 0 : 1]
+  }`;
 function renderProfile(id) {
   if (bkSignedIn()) return acctProfile(id === socMe() ? bkMyId() : id);
   const p = socPerson(id),
@@ -922,7 +930,7 @@ function renderProfile(id) {
     cities = socCities(p);
   const founding = p.since <= '2028-05';
   const head = `<header class="soc-phead"><span class="st-avatar soc-av big" style="--who:${esc(p.color)}" aria-hidden="true">${esc(p.name[0] || '?')}</span><div class="soc-phead-text"><h1>${esc(p.name)}${own ? ' <span class="soc-you">You</span>' : ''}</h1><p class="soc-home">${icon('pin')}${esc(p.home)}</p>${p.line ? `<p class="soc-line">${esc(p.line)}</p>` : ''}<p class="soc-since">On the road since ${esc(socSince(p))}${founding ? ` <span class="soc-founding" title="Joined in the first year">${icon('star')}Founding traveller</span>` : ''}</p></div><div class="soc-phead-acts">${own ? `<a class="btn small ghost" href="#/account">${icon('sliders')} Edit and settings</a>` : `<button class="iconbtn" data-action="soc-person-more" data-id="${id}" aria-label="Options for ${esc(p.name)}">${icon('more')}</button>`}<button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></div></header>`;
-  const mapPart = `<section class="soc-mapsec" aria-label="${own ? 'Your' : esc(socPossessive(p.name))} map"><div id="soc-pmap" class="soc-pmap"></div><div class="soc-years"><label for="soc-year">Travels through <strong id="soc-year-label">${last}</strong></label><input type="range" id="soc-year" min="0" max="${years.length - 1}" value="${years.length - 1}" step="1" ${years.length < 2 ? 'disabled' : ''} aria-valuetext="${last}"><div class="soc-yearticks" aria-hidden="true">${years.map((y) => `<span>${y}</span>`).join('')}</div><p class="soc-yeartext" id="soc-year-text" aria-live="polite"><b>${last}</b> ${socYearText(p, last)}</p>${own ? `<p class="soc-counts"><span><strong>${countries.length}</strong> countries</span><span><strong>${cities.length}</strong> cities</span><span><strong>${p.history.length}</strong> trips</span><small>${icon('eyeoff')} Only you</small></p>` : ''}</div></section>`;
+  const mapPart = `<section class="soc-mapsec" aria-label="${own ? 'Your' : esc(socPossessive(p.name))} map"><div id="soc-pmap" class="soc-pmap"></div><div class="soc-years"><label for="soc-year">Travels through <strong id="soc-year-label">${last}</strong></label><input type="range" id="soc-year" min="0" max="${years.length - 1}" value="${years.length - 1}" step="1" ${years.length < 2 ? 'disabled' : ''} aria-valuetext="${last}"><div class="soc-yearticks" aria-hidden="true">${years.map((y) => `<span>${y}</span>`).join('')}</div><p class="soc-yeartext" id="soc-year-text" aria-live="polite"><b>${last}</b> ${socYearText(p, last)}</p>${own ? `<p class="soc-counts">${[countries, cities, p.history].map((x, i) => `<span>${socCount(x.length, i)}</span>`).join('')}<small>${icon('eyeoff')} Only you</small></p>` : ''}</div></section>`;
   // You and them: where your travels overlap, and what you could do next together.
   let overlap = '';
   if (!own) {
@@ -1020,7 +1028,7 @@ function renderProfile(id) {
       `<section class="soc-sec soc-private"><h2>Only you see this</h2>${
         SOCS.styleHidden || !p.style.length
           ? ''
-          : `<h3>Your travel style</h3><p class="soc-style">${p.style.map((s) => `<span>${esc(s)}</span>`).join('')}</p><p class="soc-fine"><a href="#/account">${icon('pencil')} Edit</a></p>`
+          : `<h3>Your travel style</h3><p class="soc-style">${p.style.map((s) => `<span>${esc(s)}</span>`).join('')}</p><p class="soc-fine"><a href="#/account?at=style">${icon('pencil')} Edit</a></p>`
       }<h3>Your ripples</h3>${
         ripples.length
           ? `<ul class="soc-ripples">${ripples
@@ -1050,6 +1058,11 @@ function renderProfile(id) {
     e.target.setAttribute('aria-valuetext', y);
     $('#soc-year-label').textContent = y;
     $('#soc-year-text').innerHTML = `<b>${y}</b> ${socYearText(p, y)}`;
+    // The totals follow the year too: beside "Travels through 2019" they read as 2019's.
+    const sums = [socCountries(p, y), socCities(p, y), p.history.filter((h) => h.year <= y)].map(
+      (x) => x.length,
+    );
+    $$('.soc-counts span').forEach((s, i) => (s.innerHTML = socCount(sums[i], i)));
     draw?.(y);
   });
 }
@@ -1105,6 +1118,7 @@ const socPromises = () =>
 const socSwitch = (key, on, label, sub, locked = false) =>
   `<label class="soc-switch${locked ? ' locked' : ''}"><span><strong>${label}</strong>${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-soc-set="${key}" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}><i aria-hidden="true"></i></label>`;
 function renderAccount() {
+  accountAt = location.hash.split('?at=')[1] || '';
   if (bkSignedIn()) return acctAccount();
   headerActive('me');
   document.title = 'Account · Tandem Roads';
@@ -1117,7 +1131,7 @@ function renderAccount() {
     (BK.on
       ? `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} A made-up sample, saved on this device.</p><div class="soc-row"><span><strong>Sign in</strong><small>${icon('shield')} Email code, no password</small></span><a class="btn small" href="#/signin?next=account">Sign in</a></div></section>`
       : `<section class="soc-set"><h2>Sign in</h2><p class="soc-set-note">${icon('info')} A made-up sample, saved on this device. Sign-in opens soon.</p><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em>Added at sign-in</em></div></section>`) +
-    `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends only</p><div class="soc-fields"><div class="field"><label for="soc-f-name">Name</label><input id="soc-f-name" data-soc-field="name" maxlength="30" value="${esc(me.name)}" autocomplete="off"></div><div class="field"><label for="soc-f-home">Home city</label><input id="soc-f-home" data-soc-field="home" maxlength="40" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-line">One line about how you travel</label><input id="soc-f-line" data-soc-field="line" maxlength="90" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-style">Travel style (up to 4)</label><input id="soc-f-style" data-soc-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"></div></div>${socSwitch('styleShown', !SOCS.styleHidden, 'Show it on my profile', 'Only you see it')}<div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(socSince(me))}</em></div></section>` +
+    `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends only</p><div class="soc-fields"><div class="field"><label for="soc-f-name">Name</label><input id="soc-f-name" data-soc-field="name" maxlength="30" value="${esc(me.name)}" autocomplete="off"></div><div class="field"><label for="soc-f-home">Home city</label><input id="soc-f-home" data-soc-field="home" maxlength="40" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="soc-f-line">One line about how you travel</label><textarea id="soc-f-line" class="grow1" data-soc-field="line" maxlength="90" rows="1" autocomplete="off">${esc(me.line)}</textarea></div><div class="field wide"><label for="soc-f-style">Travel style (up to 4)</label><textarea id="soc-f-style" class="grow1" data-soc-field="style" maxlength="120" rows="1" autocomplete="off">${esc(me.style.join(', '))}</textarea></div></div>${socSwitch('styleShown', !SOCS.styleHidden, 'Show it on my profile', 'Only you see it')}<div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(socSince(me))}</em></div></section>` +
     `<section class="soc-set"><h2>Who sees what</h2><div class="soc-row"><span><strong>Profile</strong><small>${icon('eyeoff')} Never public</small></span><em>Friends only</em></div>${me.next
       .filter((n) => C[n.city])
       .map((n) =>
@@ -1155,6 +1169,20 @@ function renderAccount() {
     `<section class="soc-set"><h2>Your data</h2><div class="soc-row"><span><strong>Download everything</strong><small>One file</small></span><button class="btn small ghost" data-action="soc-download">${icon('download')} Download</button></div><div class="soc-row"><span><strong>Delete my account</strong><small>30 days to change your mind</small></span><button class="btn small ghost" data-action="soc-delete">Delete</button></div>${socPromises()}</section>` +
     footer() +
     '</div>';
+  accountDrawn();
+}
+// The long answers show whole, on as many lines as they need. A profile's own Edit link
+// (#/account?at=style) lands on that box instead of at the top of a long page.
+let accountAt = '';
+function accountDrawn() {
+  wuGrow();
+  const box = accountAt && $('#soc-f-style, #acct-f-style');
+  if (!box) return;
+  accountAt = '';
+  requestAnimationFrame(() => {
+    box.scrollIntoView({ block: 'center', behavior: 'instant' });
+    box.focus({ preventScroll: true });
+  });
 }
 function socSetting(key, on) {
   if (key === 'weekly' || key === 'replies') SOCS[key] = on;
@@ -1168,6 +1196,7 @@ function socSetting(key, on) {
 }
 function socField(key, value) {
   if (!['name', 'home', 'line', 'style'].includes(key)) return;
+  value = wuOneLine(value);
   SOCS.profile[key] =
     key === 'style'
       ? value

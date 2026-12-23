@@ -5594,7 +5594,7 @@ button.fact b {
     scroll-padding: 0 16px;
   }
   .citygrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
   }
   .citygrid .citycard .citybody p {
@@ -7515,13 +7515,14 @@ a.fact b {
 }
 @media (max-width: 760px) {
   .toast {
-    width: auto;
+    width: max-content;
     max-width: calc(100vw - 24px);
     font-size: 14px;
   }
   .toast.has-action {
     left: 12px;
     right: 12px;
+    width: auto;
     transform: none;
     justify-content: space-between;
     animation: none;
@@ -8448,10 +8449,10 @@ a.srcchip:hover {
 .sp-row figcaption {
   padding: 6px 8px 0;
   font-size: 13px;
+  line-height: 1.3;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .sharelink {
   width: 100%;
@@ -9139,10 +9140,9 @@ html[data-slide='back']::view-transition-new(root) {
     background-position: -200% 0;
   }
 }
-/* Text rule: at most two lines before the next picture, chart or button. */
-.placebody > p:not(.must-order),
-.pagehead p,
-.modalcontent > .lead {
+/* Text rule: at most two lines on a card before the next picture, chart or button. A page or a
+   sheet shows its words whole: there is nowhere further to go to read the rest. */
+.placebody > p:not(.must-order) {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

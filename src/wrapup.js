@@ -416,21 +416,24 @@ function wuPanelDraw() {
 }
 // The title and line wrap onto as many lines as they need (a phone is too narrow for one), but
 // stay one line of text: Enter is done, and a pasted line break becomes a space.
+const GROW_BOXES = '.wu-draft textarea, .grow1';
 const wuOneLine = (x) =>
   String(x || '')
     .replace(/\s+/g, ' ')
     .trim();
 function wuGrow(el) {
-  for (const t of el ? [el] : document.querySelectorAll('.wu-draft textarea')) {
+  for (const t of el ? [el] : document.querySelectorAll(GROW_BOXES)) {
     t.style.height = 'auto';
+    // Inside a closed fold it has no size yet.
+    if (!t.offsetParent) continue;
     t.style.height = t.scrollHeight + 2 + 'px';
   }
 }
 document.addEventListener('input', (e) => {
-  if (e.target.matches?.('.wu-draft textarea')) wuGrow(e.target);
+  if (e.target.matches?.(GROW_BOXES)) wuGrow(e.target);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && e.target.matches?.('.wu-draft textarea')) {
+  if (e.key === 'Enter' && e.target.matches?.(GROW_BOXES)) {
     e.preventDefault();
     e.target.blur();
   }
