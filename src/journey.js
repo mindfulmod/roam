@@ -193,7 +193,7 @@ const jnShop = (id) => (id.startsWith('rk-') ? jnData()?.kit[id.slice(3)]?.[2] |
 // The rite as a Next up line: { id, title, ico, way | at, go, needs, rite } or null.
 function jnNext(today, mins) {
   const st = jnLive();
-  if (!st) return cmnNext(today, mins);
+  if (!st) return cmnNext(today, mins) || crcNext(today, mins);
   const f = jnFind(st, today, mins);
   if (!f) return null;
   const line = (x) => ({
@@ -224,7 +224,7 @@ function jnNext(today, mins) {
 // The day plan on the days of the rites: the rite's place and name, not sightseeing. A day someone
 // set by hand keeps their stops. Called by citySchedule (src/app/06-trip.js).
 function jnSchedule(c, sch) {
-  if (c.id !== 'mecca') return cmnSchedule(c, sch);
+  if (c.id !== 'mecca') return cmnSchedule(c, sch) || crcSchedule(c, sch);
   const st = jnLive();
   if (!st?.at) return null;
   const j = jnData()[st.id],
@@ -655,6 +655,7 @@ function jnPlanHtml(st) {
 }
 function renderJourney(id, params, keep = null) {
   if (CMN_IDS.includes(id)) return renderWalk(id, params, keep);
+  if (id === 'buddha') return renderCircuit(params, keep);
   if (!JN_IDS.includes(id)) return void (location.hash = '#/journey/hajj');
   headerActive('trip');
   if (
@@ -709,6 +710,7 @@ const JN_DOORS = {
   hajj: ['dome', 'Plan Hajj', 'Booking, days, rites'],
   umrah: ['dome', 'Plan Umrah', 'Permit, rites, packing'],
   camino: ['walk', 'Walk the Camino', 'Spain: stages, stamps, beds'],
+  buddha: ['temple', 'In the Buddha’s footsteps', 'India and Nepal: four holy places'],
   kumano: ['torii', 'Walk the Kumano Kodo', 'Japan: half a day, or more'],
   shikoku: ['temple', 'Walk Shikoku’s temples', 'Japan: the first 5, 10 or 17'],
 };
@@ -722,17 +724,26 @@ const jnDoors = (ids = Object.keys(JN_DOORS)) =>
         })
         .join('')}</nav>`;
 // Cities a short walk makes an easy side trip from.
-const JN_NEAR = { kumano: ['osaka', 'kyoto', 'koyasan'], shikoku: ['naoshima', 'kobe'] };
+const JN_NEAR = {
+  buddha: ['bodh-gaya', 'varanasi', 'kushinagar', 'lumbini'],
+  kumano: ['osaka', 'kyoto', 'koyasan'],
+  shikoku: ['naoshima', 'kobe'],
+};
 const jnCityHtml = (c) =>
   ['mecca', 'medina'].includes(c.id)
     ? jnDoors(['hajj', 'umrah'])
-    : jnDoors(CMN_IDS.filter((id) => CMN_CITIES[id] === c.id || JN_NEAR[id]?.includes(c.id)));
+    : jnDoors(
+        ['buddha', ...CMN_IDS].filter(
+          (id) => CMN_CITIES[id] === c.id || JN_NEAR[id]?.includes(c.id),
+        ),
+      );
 // What a search is asking for: "hajj", "camino", or any pilgrimage.
 function jnSearchHtml(q) {
   if (/\b(hajj?|umrah?)\b/i.test(q)) return jnDoors(['hajj', 'umrah']);
   if (/\b(camino|compostela|santiago de|way of st)/i.test(q)) return jnDoors(['camino']);
   if (/\b(kumano|hongu|nachi)\b/i.test(q)) return jnDoors(['kumano']);
   if (/\b(shikoku|henro|ohenro|88 temples?)\b/i.test(q)) return jnDoors(['shikoku']);
+  if (/\b(buddh\w*|bodh ?gaya|sarnath|kushinagar|lumbini)\b/i.test(q)) return jnDoors(['buddha']);
   return /\bpilgrim/i.test(q) ? jnDoors() : '';
 }
 

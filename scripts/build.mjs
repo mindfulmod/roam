@@ -291,7 +291,10 @@ for (const c of cities) if (zones.cities[c.id]) c.tz = zones.cities[c.id];
 // keeps them for no signal like the rest of the city.
 const journeys = await readJson('data/journeys.json');
 for (const c of cities) if (c.id === journeys.city) c.journeys = journeys;
-// The pilgrim walks (src/walks.js), each in its own city's file the same way.
+// The pilgrim walks (src/walks.js) and the Buddhist circuit (src/circuit.js), each in its own
+// city's file the same way.
+const circuit = await readJson('data/buddha.json');
+for (const c of cities) if (c.id === circuit.city) c.circuit = circuit;
 for (const id of ['camino', 'kumano', 'shikoku']) {
   const walk = await readJson(`data/${id}.json`);
   for (const c of cities) if (c.id === walk.city) c.walk = walk;
@@ -436,6 +439,7 @@ const CITY_DETAIL = [
   'tz',
   'journeys',
   'walk',
+  'circuit',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
