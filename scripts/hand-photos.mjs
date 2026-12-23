@@ -10,7 +10,9 @@
 //      file into data/photos.json with full credits. `local: true` saves a whole copy (longer
 //      side at most 960 px, real shape) to images/photos/<id>.webp, like the guide's own photos.
 //      Picked places come off the fill-photos skip list.
-//   3. "look": [placeId, ...] draws the photos those places have now, 36 to a sheet
+//      Each row starts with the photo the place has now. "quick": true asks only the hand queries,
+//      the place's Wikipedia article and one search, for long lists.
+//   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
 //
@@ -344,17 +346,27 @@ const want =
 want.unshift(...(request.extraCandidates || []));
 const cands = {};
 const extra = request.queries || {};
+// A slow day at Commons must not eat the whole run: after an hour of searching, draw what was found
+// (the log names the places left for the next run).
+const searchEnd = Date.now() + 60 * 60 * 1000;
 for (const id of want) {
+  if (Date.now() > searchEnd) {
+    log.push(`${id}: not searched, out of time`);
+    continue;
+  }
   const p = places.get(id);
   if (!p) continue;
+  const quick = [...(extra[id] || []), p.wiki && `wiki:${p.wiki}`, `${p.name} ${p.city}`];
   const qs = [
-    ...(extra[id] || []),
+    ...(request.quick ? quick : extra[id] || []),
     `${p.name} ${p.city}`,
     p.local?.name,
     p.wiki && p.wiki !== p.name ? p.wiki : null,
     p.name,
     ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).replace(/\s*\(.*\)$/, '')),
-  ].filter((q) => q && (!request.wikiOnly || q.startsWith('wiki:')));
+  ]
+    .filter((q) => q && (!request.wikiOnly || q.startsWith('wiki:')))
+    .filter((q) => !request.quick || quick.includes(q));
   const seen = new Set();
   const found = [];
   for (const q of [...new Set(qs)])
@@ -363,7 +375,16 @@ for (const id of want) {
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);
-  const commons = found.filter((f) => usable(info.get(f))).slice(0, request.openverse ? 5 : 10);
+  // Photos that fill the app's 3:2 frame come first.
+  const fits = (f) => {
+    const { width, height } = info.get(f);
+    return width >= 1000 && width / height >= 1.2 && width / height <= 2;
+  };
+  const free = found.filter((f) => usable(info.get(f)));
+  const commons = [...free.filter(fits), ...free.filter((f) => !fits(f))].slice(
+    0,
+    request.openverse ? 5 : 10,
+  );
   const ov = [];
   if (request.openverse)
     for (const q of [
@@ -389,9 +410,9 @@ if (want.length) {
       /[&<>"]/g,
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
     );
-  const W = 190,
-    H = 140,
-    PER = 8;
+  const W = 174,
+    H = 116,
+    PER = 13;
   const ids = Object.keys(cands);
   for (let s = 0; s * PER < ids.length; s++) {
     const rows = ids.slice(s * PER, s * PER + PER);
@@ -417,6 +438,23 @@ if (want.length) {
         left: 0,
         top: ri * (H + 4),
       });
+      // The photo it has now, to compare with.
+      const now = photos[id]?.data;
+      if (now)
+        try {
+          const buf = now.startsWith('http')
+            ? Buffer.from(
+                await (await get(now.replace(/\/\d+px-(?=[^/]*$)/, '/330px-'))).arrayBuffer(),
+              )
+            : await readFile(path.join(root, now));
+          tiles.push({
+            input: await sharp(buf).rotate().resize(W, H, { fit: 'cover' }).toBuffer(),
+            left: W + 4,
+            top: ri * (H + 4),
+          });
+        } catch (e) {
+          console.warn(id, 'now', e.message);
+        }
       for (const [ci, f] of cands[id].entries()) {
         try {
           const r = info.get(f);
@@ -431,7 +469,7 @@ if (want.length) {
             input: await sharp(img)
               .composite([{ input: label }])
               .toBuffer(),
-            left: (ci + 1) * (W + 4),
+            left: (ci + 2) * (W + 4),
             top: ri * (H + 4),
           });
         } catch (e) {
@@ -441,7 +479,7 @@ if (want.length) {
     }
     await sharp({
       create: {
-        width: 11 * (W + 4),
+        width: 12 * (W + 4),
         height: rows.length * (H + 4),
         channels: 3,
         background: '#fff',
@@ -456,11 +494,11 @@ if (want.length) {
 if (request.look?.length) {
   sharp ||= (await import('sharp')).default;
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
-  const W = 250,
-    H = 167,
-    FOOT = 32,
-    COLS = 6,
-    ROWS = 6;
+  const W = 240,
+    H = 160,
+    FOOT = 30,
+    COLS = 8,
+    ROWS = 9;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   for (let s = 0; s * COLS * ROWS < request.look.length; s++) {
     const tiles = [];
@@ -469,7 +507,7 @@ if (request.look?.length) {
       const ph = photos[id];
       const left = (i % COLS) * (W + 4);
       const top = Math.floor(i / COLS) * (H + FOOT);
-      const words = `<svg width="${W}" height="${FOOT}"><text x="2" y="12" font-size="12" font-weight="bold" font-family="sans-serif">${i + 1}. ${esc((p?.name || id).slice(0, 34))}</text><text x="2" y="26" font-size="10" font-family="sans-serif">${esc(id.slice(0, 40))}${ph?.context ? ' [stand-in]' : ''}</text></svg>`;
+      const words = `<svg width="${W}" height="${FOOT}"><text x="2" y="12" font-size="12" font-weight="bold" font-family="sans-serif">${i + 1}. ${esc((p?.name || id).slice(0, 34))}</text><text x="2" y="26" font-size="10" font-family="sans-serif">${ph?.context ? '[stand-in] ' : ''}${esc(`${p?.city || ''} · ${ph?.title || ''}`.slice(0, 44))}</text></svg>`;
       tiles.push({ input: Buffer.from(words), left, top: top + H });
       try {
         const d = ph.data;

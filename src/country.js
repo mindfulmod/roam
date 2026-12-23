@@ -4,103 +4,97 @@
 // Anything can be swapped below it. Opened from the home search, the empty Trip page and the
 // country name on a city page.
 
-// Classic first routes, in the order places join as a trip gets longer; the first is where it
-// starts. A country not listed here is worked out from its best-known places and travel times.
-const CN_CLASSIC = {
-  Italy: ['rome', 'florence', 'venice', 'naples'],
-  Japan: ['tokyo', 'kyoto', 'osaka', 'hiroshima'],
-  Spain: ['barcelona', 'madrid', 'seville', 'granada'],
-  Portugal: ['lisbon', 'porto', 'lagos', 'funchal'],
-  France: ['paris', 'lyon', 'nice', 'avignon'],
-  Greece: ['athens', 'santorini', 'chania', 'naxos'],
-  Germany: ['berlin', 'munich', 'hamburg', 'cologne'],
-  Netherlands: ['amsterdam', 'rotterdam', 'utrecht', 'the-hague'],
-  Austria: ['vienna', 'salzburg', 'hallstatt', 'innsbruck'],
-  Switzerland: ['zurich', 'interlaken', 'lucerne', 'zermatt'],
-  Belgium: ['brussels', 'bruges', 'ghent'],
-  Ireland: ['dublin', 'galway', 'killarney', 'cork'],
-  'United Kingdom': ['london', 'edinburgh', 'york', 'bath'],
-  Croatia: ['dubrovnik', 'split', 'hvar', 'zagreb'],
-  Poland: ['krakow', 'warsaw', 'gdansk', 'wroclaw'],
-  Norway: ['oslo', 'bergen', 'tromso', 'lofoten'],
-  Türkiye: ['istanbul', 'goreme', 'antalya', 'selcuk'],
-  Morocco: ['marrakech', 'fez', 'essaouira', 'chefchaouen'],
-  Egypt: ['cairo', 'luxor', 'aswan', 'hurghada'],
-  Kenya: ['nairobi', 'maasai-mara', 'mombasa', 'lamu'],
-  Tanzania: ['arusha', 'serengeti', 'zanzibar'],
-  'South Africa': ['cape-town', 'kruger', 'johannesburg', 'knysna'],
-  Thailand: ['bangkok', 'chiang-mai', 'phuket', 'krabi'],
-  Vietnam: ['hanoi', 'hoi-an', 'ho-chi-minh-city', 'halong-bay'],
-  Indonesia: ['ubud', 'bali', 'yogyakarta', 'lombok'],
-  Malaysia: ['kuala-lumpur', 'penang', 'langkawi', 'malacca'],
-  Philippines: ['manila', 'el-nido', 'cebu', 'boracay'],
-  Cambodia: ['siem-reap', 'phnom-penh', 'kampot'],
-  Laos: ['luang-prabang', 'vang-vieng', 'vientiane'],
-  'South Korea': ['seoul', 'busan', 'gyeongju', 'jeju'],
-  China: ['beijing', 'shanghai', 'xian', 'guilin'],
-  India: ['delhi', 'agra', 'jaipur', 'udaipur'],
-  'Sri Lanka': ['kandy', 'galle', 'ella', 'colombo'],
-  Australia: ['sydney', 'melbourne', 'cairns', 'uluru'],
-  'New Zealand': ['auckland', 'queenstown', 'rotorua', 'christchurch'],
-  Canada: ['toronto', 'montreal', 'quebec-city', 'ottawa'],
-  'United States': ['new-york', 'washington-dc', 'boston', 'philadelphia'],
-  Mexico: ['mexico-city', 'oaxaca', 'merida', 'tulum'],
-  'Costa Rica': ['la-fortuna', 'manuel-antonio', 'monteverde', 'san-jose-cr'],
-  Peru: ['lima', 'cusco', 'arequipa', 'puno'],
-  Colombia: ['bogota', 'cartagena', 'medellin', 'salento'],
-  Ecuador: ['quito', 'cuenca', 'banos', 'galapagos'],
-  Brazil: ['rio-de-janeiro', 'paraty', 'sao-paulo', 'salvador'],
-  Argentina: ['buenos-aires', 'puerto-iguazu', 'el-calafate', 'mendoza'],
-  Chile: ['santiago', 'san-pedro-de-atacama', 'valparaiso', 'puerto-natales'],
-};
 // Only Muslims may enter these, so they are never put in a route for you; they stay in the list.
 const CN_ASK_FIRST = ['mecca', 'medina'];
 let cnFor = '',
   cnIds = null,
+  cnEach = null,
+  cnSeason = false,
   cnShown = 6;
 
-// Best known first: the published tourism index where there is one, then readers.
-function cnCities(country) {
-  const rank = (c) => c.popularity?.tourism?.rank ?? 1e4;
-  return CITIES.filter((c) => c.country === country).sort(
-    (a, b) => rank(a) - rank(b) || cityReaders(b) - cityReaders(a),
-  );
+// "Southeast Asia", "Japan and South Korea": more than one country, or part of a big one.
+const cnPair = (name) =>
+  countryNames().get(plain(name)) ? null : name.split(' and ').map((n) => countryOf(n));
+const cnIsRegion = (name) => !CITIES.some((c) => c.country === name);
+const cnLevel = (name) => Math.max(...(cnPair(name) || [name]).map((n) => ADVISED[n] || 0));
+// Best known first: the published tourism index where there is one, then readers. A region is the
+// cities on its routes, then others close to them in the same countries.
+function cnCities(name) {
+  const pair = cnPair(name),
+    rank = (c) => c.popularity?.tourism?.rank ?? 1e4,
+    sort = (l) => l.sort((a, b) => rank(a) - rank(b) || cityReaders(b) - cityReaders(a));
+  if (pair) return sort(pair.flatMap(cnCities));
+  const own = CITIES.filter((c) => c.country === name),
+    on = [...new Set((ROUTES[name] || []).flatMap((l) => l.split(' ').filter((w) => C[w])))].map(
+      (id) => C[id],
+    );
+  if (own.length) return [...sort(own), ...on.filter((c) => c.country !== name)];
+  const lands = new Set(on.map((c) => c.country));
+  return [
+    ...sort([...on]),
+    ...sort(
+      CITIES.filter(
+        (c) => lands.has(c.country) && !on.includes(c) && on.some((x) => hav(x, c) < 500),
+      ),
+    ),
+  ].filter((c) => !CN_ASK_FIRST.includes(c.id));
 }
-// Minutes between two cities, guessed from the distance when no ride is stored.
-function cnMinutes(a, b) {
-  const l = leg(a, b);
-  return l.minutes || (l.distance > 700 ? 240 + l.distance / 12 : 45 + l.distance / 1.1);
-}
-// The cities for N days: another joins while each still gets about two and a half days (a day is
-// kept for every move), or while there is more time than the ones chosen need.
-function cnRoute(country, days) {
-  const pool = cnCities(country).filter((c) => !CN_ASK_FIRST.includes(c.id)),
-    queue = (CN_CLASSIC[country] || [])
-      .map((id) => C[id])
-      .filter((c) => c && c.country === country),
-    ids = [];
-  while (ids.length < pool.length) {
-    const left = pool.filter((c) => !ids.includes(c.id)),
-      far = (c) => Math.min(...ids.map((id) => cnMinutes(C[id], c))),
-      next =
-        queue.find((c) => !ids.includes(c.id)) ||
-        (ids.length
-          ? left
-              .map((c) => ({ c, s: Math.log2(pool.indexOf(c) + 2) + far(c) / 75 }))
-              .sort((a, b) => a.s - b.s)[0].c
-          : left[0]);
-    if (ids.length) {
-      const k = ids.length + 1,
-        stay = days - (k - 1),
-        need = ids.reduce((s, id) => s + C[id].days, next.days);
-      if (stay / k < 2.5 && need > stay) break;
-    }
-    ids.push(next.id);
+// The route for N days in a month: [city, days] stops written by hand (src/routes.js). n is how
+// long it is, shorter than asked where a place needs no more.
+function cnRoute(name, days, month = 0) {
+  const pair = cnPair(name);
+  if (!pair) {
+    const line = routeLine(name, days, month);
+    if (line) return line;
+    const c = cnCities(name).find((x) => !CN_ASK_FIRST.includes(x.id)),
+      n = Math.min(days, Math.max(3, c.days + 1));
+    return { stops: [[c.id, n]], n };
   }
-  return bestOrder(ids);
+  // Two countries: a route in each, joined where they lie closest. A long weekend is one city.
+  if (days < 5) return cnRoute(pair[0], days, month);
+  const half = Math.ceil((days - 1) / 2),
+    parts = [half, days - 1 - half].map((d, i) => {
+      const r = cnRoute(pair[i], d < 5 ? 3 : d < 7 ? 5 : 7, month),
+        stops = r.stops.map((x) => [...x]);
+      // Spare days go to the longest stay.
+      stops.reduce((a, b) => (b[1] > a[1] ? b : a))[1] += d - r.n;
+      return stops;
+    }),
+    flips = [false, true].flatMap((a) => [false, true].map((b) => [a, b])),
+    joined = flips.map(([a, b]) => [
+      ...(a ? [...parts[0]].reverse() : parts[0]),
+      ...(b ? [...parts[1]].reverse() : parts[1]),
+    ]),
+    stops = joined.reduce((a, b) =>
+      routeDist(b.map((x) => x[0])) < routeDist(a.map((x) => x[0])) - 1 ? b : a,
+    );
+  return { stops, n: days };
 }
+// Days for a set of cities you changed yourself.
 function cnDays(ids, days) {
   return tfSplit(Math.max(days, ids.length * 2 - 1), ids, ids.length - 1);
+}
+// A new place goes in where it adds the least travel; the rest keep their order.
+function cnInsert(ids, id) {
+  const ways = ids.map((_, i) => [...ids.slice(0, i + 1), id, ...ids.slice(i + 1)]);
+  return ways.reduce((a, b) => (routeDist(b) < routeDist(a) ? b : a));
+}
+// Months when at least half of the route's days fall in a place at its best.
+function cnBest(ids, each) {
+  const all = ids.reduce((s, id) => s + each[id], 0);
+  return MONTHS.map((_, i) => i + 1).filter(
+    (m) => ids.reduce((s, id) => s + (bestIn(C[id], m) ? each[id] : 0), 0) >= all / 2,
+  );
+}
+function cnWhen(ids, each) {
+  const m = B().month,
+    best = cnBest(ids, each),
+    short = seasonShort(best);
+  if (!m) return short ? `Best ${short}` : '';
+  const name = MONTHS_LONG[m - 1];
+  if (best.includes(m)) return `At its best in ${name}`;
+  if (cnSeason) return `Chosen for ${name}`;
+  return short ? `Quieter season in ${name}. Best ${short}` : '';
 }
 const cnLen = (d) => (CHOOSE_DAYS.some(([n]) => n === d) ? d : 7);
 const cnDaysWord = (n) => `${n} day${n === 1 ? '' : 's'}`;
@@ -110,18 +104,27 @@ function renderCountry(slug, params) {
   const country = countryOf(slug);
   if (!country) return (location.hash = '#/');
   const all = cnCities(country),
-    level = ADVISED[country] || 0,
+    level = cnLevel(country),
     days = cnLen(Number(params?.get('d')) || B().days),
-    key = slug + days;
+    month = B().month,
+    key = [slug, days, month].join();
   if (cnFor !== key) {
     cnFor = key;
     cnIds = null;
+    cnSeason = Boolean(ROUTE_SEASONS[country]?.some((x) => x.includes(month)));
     cnShown = 6;
   }
   // Where the advice is not to go, the places are here to read about, without a plan to book.
-  const plan = level < 3,
-    ids = plan ? (cnIds ??= cnRoute(country, days)) : [],
-    each = plan ? cnDays(ids, days) : {},
+  const plan = level < 3;
+  if (plan && !cnIds) {
+    const { stops } = cnRoute(country, days, month);
+    cnIds = stops.map(([id]) => id);
+    cnEach = Object.fromEntries(stops);
+  }
+  const ids = plan ? cnIds : [],
+    each = plan ? cnEach : {},
+    lands = new Set(ids.map((id) => C[id].country)),
+    when = plan ? cnWhen(ids, each) : '',
     total = plan ? Object.values(each).reduce((a, b) => a + b, ids.length - 1) : 0,
     est =
       plan && budgetOrigin()
@@ -131,12 +134,12 @@ function renderCountry(slug, params) {
     row = (id, i) => {
       const c = C[id],
         l = i ? leg(C[ids[i - 1]], c) : null;
-      return `${l ? `<li class="cn-ride">${icon(tvIcon(C[ids[i - 1]], c))}<span>${esc(l.mode)}${l.minutes ? ` · about ${durationLabel(l.minutes)}` : ''}</span></li>` : ''}<li class="cn-stop">${photoTag(id, '', true, true)}<a href="#/city/${id}"><b>${esc(shortName(c))}</b><small>${cnDaysWord(each[id])}</small></a>${ids.length > 1 ? `<button class="iconbtn" data-action="cn-out" data-id="${id}" aria-label="Leave out ${esc(c.name)}" title="Leave out">${icon('close')}</button>` : ''}</li>`;
+      return `${l ? `<li class="cn-ride">${icon(tvIcon(C[ids[i - 1]], c))}<span>${esc(l.mode)}${l.minutes ? ` · about ${durationLabel(l.minutes)}` : ''}</span></li>` : ''}<li class="cn-stop">${photoTag(id, '', true, true)}<a href="#/city/${id}"><b>${esc(shortName(c))}</b><small>${cnDaysWord(each[id])}${lands.size > 1 && c.country !== country ? ` · ${esc(c.country)}` : ''}</small></a>${ids.length > 1 ? `<button class="iconbtn" data-action="cn-out" data-id="${id}" aria-label="Leave out ${esc(c.name)}" title="Leave out">${icon('close')}</button>` : ''}</li>`;
     };
   $('#app').innerHTML =
     `<div class="wrap cnpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><h1>${esc(country)}</h1>${
       plan
-        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div><section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}</p><button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
+        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p><button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
         : `<p class="cn-advice">${icon('info')}<span>Canada’s advice: ${esc(QG.advisory[level].toLowerCase())}</span></p>`
     }${
       rest.length
@@ -162,9 +165,9 @@ function cnRedraw() {
 }
 // The plan becomes the trip: its days are settled, so the trip opens on Dates, with the month
 // picked while choosing already filled in.
-function cnUse(days) {
+function cnUse() {
   const fresh = !S.trip.length,
-    split = cnDays(cnIds, days),
+    split = cnEach,
     was = { trip: [...S.trip], days: { ...S.days }, checklist: [...S.checklist], at: S.startDate };
   for (const id of cnIds)
     if (!inTrip(id)) {
@@ -205,10 +208,21 @@ document.addEventListener('click', (e) => {
     history.replaceState(history.state, '', `#/country/${slug}?d=${id}`);
     B().days = Number(id);
     persist();
-  } else if (a === 'cn-out') cnIds = bestOrder(cnIds.filter((x) => x !== id));
-  else if (a === 'cn-in') cnIds = bestOrder([...cnIds, id]);
-  else if (a === 'cn-more') cnShown = 99;
-  else if (a === 'cn-use') return cnUse(days);
+  } else if (a === 'cn-out' || a === 'cn-in') {
+    // Taking one out shares its days among the rest; a new one stays within the days you have.
+    const was = Object.values(cnEach).reduce((x, y) => x + y, cnIds.length - 1);
+    cnIds = a === 'cn-out' ? cnIds.filter((x) => x !== id) : cnInsert(cnIds, id);
+    cnEach = cnDays(cnIds, a === 'cn-out' ? Math.min(was, days) : days);
+  }
+  if (a === 'cn-more') cnShown = 99;
+  else if (a === 'cn-use') return cnUse();
   cnRedraw();
   if (a === 'cn-in') $('.cn-plan')?.scrollIntoView({ block: 'nearest', behavior: smoothly() });
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'cn-when') return;
+  B().month = Number(e.target.value);
+  persist();
+  cnRedraw();
+  $('#cn-when')?.focus({ preventScroll: true });
 });

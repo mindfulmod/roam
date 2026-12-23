@@ -902,6 +902,12 @@ const lateConsts = [
         .map(([n, k]) => [n, k.advisory[0]]),
     ),
   )};`,
+  // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
+  `const EASY_ENTRY = ${JSON.stringify(
+    Object.entries(entry.countries)
+      .filter(([, k]) => k.need === 'free')
+      .map(([n]) => n),
+  )};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.

@@ -134,12 +134,24 @@ function setBand(usd) {
   B().amount = usd ? Math.round(fromUSD(usd * S.people)) : 0;
 }
 function chooseAnswered() {
-  return Boolean(B().warm || B().month || B().amount || S.moods.length || B().days !== 7);
+  return Boolean(
+    B().warm ||
+      B().cool ||
+      B().area ||
+      B().ideas.length ||
+      B().month ||
+      B().amount ||
+      S.moods.length ||
+      B().days !== 7,
+  );
 }
 function chooseSummary() {
   const b = B(),
     out = [];
+  out.push(...b.ideas.map(ideaLabel));
   if (b.warm) out.push('somewhere warm');
+  if (b.cool) out.push('somewhere cool');
+  if (b.area) out.push(b.area);
   if (b.month) out.push(MONTHS_LONG[b.month - 1]);
   out.push(CHOOSE_DAYS.find(([d]) => d === b.days)?.[1].toLowerCase() || `${b.days} days`);
   if (b.amount) out.push(`up to ${cash(budgetUSD() / S.people)} each`);
@@ -159,57 +171,82 @@ function chooseRank() {
     m = budgetMonth(),
     days = B().days,
     cap = budgetUSD(),
-    ms = moodScores();
-  const list = CITIES.map((c) => {
-    const why = [];
-    let score = -(c.popularity?.tourism?.rank ?? 150) / 1000,
-      est = null,
-      st = '';
-    if (o) {
-      est = pick(cityCost(c, days).total);
-      if (cap) {
-        st = fitState(est, cap);
-        const diff = cash(Math.abs(cap - est) / S.people);
-        if (st === 'fit') {
-          score += 3;
-          why.push(`${diff} under your budget`);
-        } else if (st === 'stretch') {
-          score += 1;
-          why.push(`A stretch, ${diff} over`);
-        } else {
-          score -= 3 * (est / cap);
-          why.push(`${diff} over your budget`);
+    ms = moodScores(),
+    { ideas, area } = B(),
+    near = area ? areaHas(area) : () => true,
+    here = CITIES.filter(near),
+    fits = ideas.length ? here.filter((c) => ideas.some((k) => ideaFits(c, k, m) > 0)) : here;
+  // Fewer than three that suit: those first, then the best of the rest nearby.
+  const list = (fits.length < 3 ? here : fits)
+    .map((c) => {
+      const why = [];
+      let score = -(c.popularity?.tourism?.rank ?? 150) / 1000,
+        est = null,
+        st = '';
+      if (o) {
+        est = pick(cityCost(c, days).total);
+        if (cap) {
+          st = fitState(est, cap);
+          const diff = cash(Math.abs(cap - est) / S.people);
+          if (st === 'fit') {
+            score += 3;
+            why.push(`${diff} under your budget`);
+          } else if (st === 'stretch') {
+            score += 1;
+            why.push(`A stretch, ${diff} over`);
+          } else {
+            score -= 3 * (est / cap);
+            why.push(`${diff} over your budget`);
+          }
         }
+      } else if (cap) {
+        // No home city yet, so no fare: go by what a stay costs once you are there.
+        const g = cityCostThere(c, days);
+        score += g > cap ? -3 : 0.6 * (1 - g / cap);
+        why.push(`About ${cash(g / S.people)} there, before flights`);
       }
-    } else if (cap) {
-      // No home city yet, so no fare: go by what a stay costs once you are there.
-      const g = cityCostThere(c, days);
-      score += g > cap ? -3 : 0.6 * (1 - g / cap);
-      why.push(`About ${cash(g / S.people)} there, before flights`);
-    }
-    if (B().warm) {
-      const hi = warmHigh(c, m);
-      if (hi >= WARM) {
-        score += 1.5;
-        why.push(m ? `Around ${hi}° by day in ${MONTHS_LONG[m - 1]}` : `Around ${hi}° by day`);
-      } else score -= 6;
-    }
-    if (m) {
-      if (bestIn(c, m)) {
-        score += 2;
-        why.push(`At its best in ${MONTHS_LONG[m - 1]}`);
-      } else score -= 1;
-    }
-    for (const k of S.moods) {
-      score += 2.5 * ms[c.id][k];
-      if (ms[c.id][k] >= 0.6) why.push(`Strong for ${MOOD_WORD[k]}`);
-    }
-    if (c.days <= days) score += 0.5;
-    else score -= 0.5;
-    if (why.length < 2)
-      why.push(c.days <= days ? `${c.days} days covers it` : `Best with ${c.days} days`);
-    return { c, est, st, why, score };
-  }).sort((a, b) => b.score - a.score);
+      if ((ADVISED[c.country] || 0) >= 3) score -= 6;
+      for (const k of ideas) {
+        const fit = ideaFits(c, k, m);
+        score += 2 * fit;
+        if (fit >= 1) why.push(ideaWhy(c, k));
+      }
+      if (B().cool) {
+        const hi = warmHigh(c, m);
+        score += (hi <= 22 ? 1.5 : -6) + (Math.abs(c.lat) > 45 ? 1 : 0);
+        if (hi <= 22)
+          why.push(m ? `Around ${hi}° by day in ${MONTHS_LONG[m - 1]}` : `Around ${hi}° by day`);
+      }
+      // A beach in a month too cool to swim is no beach trip.
+      if (m && S.moods.includes('beach') && !B().cool && warmHigh(c, m) < 22) score -= 3;
+      if (B().warm) {
+        const hi = warmHigh(c, m);
+        if (hi >= WARM) {
+          score += 1.5;
+          why.push(m ? `Around ${hi}° by day in ${MONTHS_LONG[m - 1]}` : `Around ${hi}° by day`);
+        } else score -= 6;
+      }
+      if (m) {
+        if (bestIn(c, m)) {
+          score += 2;
+          why.push(`At its best in ${MONTHS_LONG[m - 1]}`);
+        } else score -= 1;
+      }
+      for (const k of S.moods) {
+        score += 2.5 * ms[c.id][k];
+        if (ms[c.id][k] >= 0.6) why.push(`Strong for ${MOOD_WORD[k]}`);
+      }
+      if (c.days <= days) score += 0.5;
+      else score -= 0.5;
+      if (why.length < 2)
+        why.push(
+          c.days <= days
+            ? `${c.days} day${c.days > 1 ? 's cover' : ' covers'} it`
+            : `Best with ${c.days} days`,
+        );
+      return { c, est, st, why, score };
+    })
+    .sort((a, b) => b.score - a.score);
   // Three picks, three countries: the next best from somewhere else beats a second of the same.
   const top = [];
   for (const x of list.slice(0, 40))
@@ -250,7 +287,7 @@ function renderChooseResults() {
     chooseMap.remove();
     chooseMap = null;
   }
-  el.innerHTML = `<div class="rowhead choosehead"><h2>${chooseAnswered() ? 'Three picks for you' : 'Three to start with'}</h2><div class="viewtoggle" role="group" aria-label="Show picks as"><button class="${chooseView === 'list' ? 'active' : ''}" data-action="ch-view" data-id="list">${icon('list')} List</button><button class="${chooseView === 'map' ? 'active' : ''}" data-action="ch-view" data-id="map">${icon('map')} Map</button></div></div>${chooseQuick ? choosePills() : o ? '' : `<div class="ch-pills">${chooseFromPill()}</div>`}${chooseFix(list)}${
+  el.innerHTML = `<div class="rowhead choosehead"><h2>${chooseAnswered() ? 'Three picks for you' : 'Three to start with'}</h2><div class="viewtoggle" role="group" aria-label="Show picks as"><button class="${chooseView === 'list' ? 'active' : ''}" data-action="ch-view" data-id="list">${icon('list')} List</button><button class="${chooseView === 'map' ? 'active' : ''}" data-action="ch-view" data-id="map">${icon('map')} Map</button></div></div>${chooseQuick ? choosePills() : o && !ideaChips() ? '' : `<div class="ch-pills">${ideaChips()}${o ? '' : chooseFromPill()}</div>`}${chooseFix(list)}${
     chooseView === 'map'
       ? '<div id="choose-map" aria-label="Picks on a map"></div>'
       : `<div class="pickgrid">${shown.map(pickCard).join('')}</div>`
@@ -272,7 +309,7 @@ function choosePills() {
     band = chooseBand(),
     bands = bandsUSD().map((u) => [u, cash(u)]);
   if (b.amount && !band) bands.unshift([-1, cash(budgetUSD() / S.people)]);
-  return `<div class="ch-pills" role="group" aria-label="Your answers">${choosePillHtml(
+  return `<div class="ch-pills" role="group" aria-label="Your answers">${ideaChips()}${choosePillHtml(
     'ch-when',
     'calendar',
     'When?',
@@ -781,148 +818,16 @@ function searchThingIn(q) {
         .slice(0, 3)
         .map((c) => ({ kind: 'city', id: c.id, label: c.name, sub: `City in ${c.country}` }));
 }
-// ---------- Asking in plain words ----------
-// "italy", "a week in italy", "somewhere warm in february, not expensive": a country, a month, a
-// length, warm or cheap, in any order. Anything else left in the line and it is a name to look
-// up, not an ask.
-const ASK_COUNTRY = {
-  usa: 'United States',
-  us: 'United States',
-  america: 'United States',
-  uk: 'United Kingdom',
-  england: 'United Kingdom',
-  britain: 'United Kingdom',
-  'great britain': 'United Kingdom',
-  turkey: 'Türkiye',
-  holland: 'Netherlands',
-  korea: 'South Korea',
-  uae: 'United Arab Emirates',
-  'czech republic': 'Czechia',
-  bosnia: 'Bosnia and Herzegovina',
-};
-const ASK_FILL =
-  /\b(a|an|and|any|around|at|be|but|by|can|find|for|from|go|going|holiday|i|ideas?|in|is|it|like|me|my|not|of|on|or|place|please|quite|show|somewhere|the|to|too|travel|trip|trips|vacation|very|visit|want|week|weather|where|with)\b/g;
-let askCountries = null;
-// Countries with at least two cities here, by the plain spelling of the name.
-function countryNames() {
-  if (askCountries) return askCountries;
-  const n = {};
-  for (const c of CITIES) n[c.country] = (n[c.country] || 0) + 1;
-  return (askCountries = new Map(
-    Object.keys(n)
-      .filter((k) => n[k] > 1)
-      .map((k) => [plain(k), k]),
-  ));
-}
 const countrySlug = (country) => plain(country).replace(/ /g, '-');
-const countryOf = (slug) => countryNames().get(plain(slug || ''));
-function searchAsk(q) {
-  const out = { country: '', month: 0, days: 0, warm: false, cheap: false, moods: [] };
-  let t = ` ${q} `;
-  const take = (re, f) => {
-    t = t.replace(re, (...m) => (f(...m), ' '));
-  };
-  take(
-    / (?:not|isn t|nothing|without)(?: too| very| so)? (?:expensive|pricey) /,
-    () => (out.cheap = true),
-  );
-  take(
-    / (?:cheap|cheaper|cheaply|affordable|inexpensive|low cost|low budget|on a budget|budget) /g,
-    () => (out.cheap = true),
-  );
-  take(/ (?:warm|warmer|hot|sunny) /g, () => (out.warm = true));
-  take(/ (?:two weeks?|2 weeks?|fortnight) /, () => (out.days = 14));
-  take(/ (?:long )?weekend /, () => (out.days = 3));
-  take(/ (?:a|one|1) week /, () => (out.days = 7));
-  take(/ (\d{1,2}) (?:days?|nights?) /, (_, n) => {
-    out.days = CHOOSE_DAYS.map(([d]) => d).reduce((a, b) =>
-      Math.abs(b - n) < Math.abs(a - n) ? b : a,
-    );
-  });
-  MONTHS_LONG.forEach((name, i) =>
-    take(
-      new RegExp(` (?:${name.toLowerCase()}|${MONTHS[i].toLowerCase()}) `),
-      () => (out.month = i + 1),
-    ),
-  );
-  const names = [...countryNames(), ...Object.entries(ASK_COUNTRY)].sort(
-      (a, b) => b[0].length - a[0].length,
-    ),
-    named = names.find(([n]) => t.includes(` ${n} `));
-  if (named) {
-    out.country = named[1];
-    t = t.replace(` ${named[0]} `, ' ');
-  }
-  for (const [k, words] of Object.entries(MOOD_SEARCH))
-    for (const w of words)
-      if (out.moods.length < 2 && !out.moods.includes(k) && t.includes(` ${w} `)) {
-        out.moods.push(k);
-        t = t.replace(` ${w} `, ' ');
-      }
-  // "beach thailand" asks for places in it, which the place search answers.
-  if (out.country && out.moods.length) return null;
-  const rest = t.replace(ASK_FILL, ' ').trim();
-  // Still typing the country: "ital", "new z".
-  if (rest && !out.country && rest.length > 3) {
-    const near = names.find(([n]) => n.startsWith(rest));
-    if (near) return { ...out, country: near[1] };
-  }
-  return rest || !(out.country || out.month || out.days || out.warm || out.cheap) ? null : out;
-}
-function askRow(ask) {
-  const len = CHOOSE_DAYS.find(([d]) => d === ask.days)?.[1].toLowerCase();
-  if (ask.country) {
-    const q = new URLSearchParams();
-    if (ask.days) q.set('d', ask.days);
-    return {
-      kind: 'country',
-      id: `${countrySlug(ask.country)}${ask.days ? '?' + q : ''}`,
-      pic: CITIES.filter((c) => c.country === ask.country).sort(
-        (a, b) =>
-          (cityRanking(a, 'tourism')?.rank ?? 1e4) - (cityRanking(b, 'tourism')?.rank ?? 1e4),
-      )[0].id,
-      ask,
-      label: `Plan ${ask.country}: ${len || '1 week'}`,
-      sub: 'A route made for you, easy to change',
-    };
-  }
-  const words = [
-    ask.warm && 'somewhere warm',
-    ask.cheap && 'low cost',
-    ask.month && MONTHS_LONG[ask.month - 1],
-    len,
-    ...ask.moods.map((m) => MOOD_WORD[m]),
-  ].filter(Boolean);
-  const label = words.join(' · ');
-  return {
-    kind: 'ask',
-    id: '',
-    pic: ask.warm ? moodCover('beach') : moodCover(ask.moods[0] || 'bigcity'),
-    ask,
-    label: label[0].toUpperCase() + label.slice(1),
-    sub: 'Three cities that fit, picked for you',
-  };
-}
-// The ask becomes the answers on Help me choose; what was not said goes back to open.
-function askGo(ask) {
-  const b = B();
-  b.month = ask.month;
-  if (ask.days || !ask.country) b.days = ask.days || 7;
-  if (ask.country) return persist();
-  b.warm = ask.warm;
-  S.moods = ask.moods;
-  if (!b.origin) b.origin = guessOrigin();
-  setBand(ask.cheap ? bandsUSD()[1] : 0);
-  persist();
-  chooseLanding = true;
-  location.hash = '#/choose';
+function wishNone() {
+  Object.assign(B(), { ideas: [], area: '', cool: false });
 }
 const REGION_SEARCH = /^(asia|europe|africa|south america|north america|oceania)$/;
 // Typing a kind of trip ("beach", "quiet", "big city") rather than a name: offer the same
 // one-tap picks as home's mood pictures, ahead of any place that happens to share the word.
 const MOOD_SEARCH = {
   food: ['food', 'foodie', 'eat', 'eating', 'cuisine', 'street food'],
-  nature: ['nature', 'outdoors', 'outdoor', 'mountains', 'mountain', 'wildlife', 'national park'],
+  nature: ['nature', 'outdoors', 'outdoor', 'mountains', 'mountain'],
   history: ['history', 'historic', 'culture', 'ancient', 'ruins', 'old town'],
   beach: ['beach', 'beaches', 'island', 'islands', 'seaside', 'coast', 'sun'],
   bigcity: ['big city', 'city break', 'nightlife', 'city life'],
@@ -954,13 +859,35 @@ function searchSuggest(query) {
   }
   const mood = searchMood(q);
   if (mood) return [mood, ...searchHits(q, out).filter((e) => !e.fuzzy)].slice(0, 7);
-  const ask = searchAsk(q);
-  if (ask)
-    return [askRow(ask), ...searchHits(q, out).filter((e) => ask.country && !e.fuzzy)].slice(0, 7);
+  // "singapore" is the city; "a week in singapore" is a plan.
+  const ask = !CITIES.some((c) => plain(c.name) === q) && !REGION_SEARCH.test(q) && searchAsk(q);
+  // "food in japan": the places first, its plan after them.
+  if (ask?.within) {
+    const words = q.replace(ASK_FILL, ' ').replace(/ +/g, ' ').trim();
+    return [...searchThingIn(words).slice(0, 5), askRow(ask)];
+  }
+  // "petra jordan": the city, said with its country.
+  const full = CITIES.find((c) => q === plain(`${shortName(c)} ${c.country}`));
+  if (full)
+    return [{ kind: 'city', id: full.id, label: full.name, sub: `City in ${full.country}` }];
+  if (ask) {
+    // One thing and nothing else ("hiking"): the picks, then places about it.
+    const one = ask.ideas.length === 1 && !IDEAS[ask.ideas[0]] && !q.includes(' ');
+    return [
+      askRow(ask),
+      ...(one || ask.country
+        ? searchHits(
+            q,
+            out.filter((e) => !e.fuzzy),
+          ).filter((e) => !e.fuzzy)
+        : []),
+    ].slice(0, 7);
+  }
   if (REGION_SEARCH.test(q)) {
     const r = REGIONS.find((x) => x.toLowerCase() === q);
     return [
       { kind: 'region', id: r, pic: REGION_PIC[r], label: r, sub: 'All its cities' },
+      ...[searchAsk(q)].filter(Boolean).map((x) => askRow(x)),
       ...searchHits(q, out).filter((e) => !e.fuzzy),
     ].slice(0, 7);
   }
@@ -1097,6 +1024,7 @@ document.addEventListener('click', (e) => {
     id = t.dataset.id;
   if (a === 'home-mood') {
     S.moods = [id];
+    wishNone();
     persist();
     chooseLanding = true;
     location.hash = '#/choose';
@@ -1122,8 +1050,14 @@ document.addEventListener('click', (e) => {
   } else if (a === 'ch-view') {
     chooseView = id;
     renderChooseResults();
+  } else if (a === 'ch-idea') {
+    if (id === 'area') B().area = '';
+    else if (id === 'cool') B().cool = false;
+    else B().ideas = B().ideas.filter((k) => k !== id);
+    rerenderChoose();
   } else if (a === 'ch-warm') {
     B().warm = !B().warm;
+    if (B().warm) B().cool = false;
     rerenderChoose();
   } else if (a === 'ch-all') {
     chooseQuick = false;

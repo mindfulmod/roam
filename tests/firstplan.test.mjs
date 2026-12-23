@@ -45,21 +45,43 @@ test('typing a country and Enter gives a ready week; one tap makes it the trip',
   await page.context().close();
 });
 
-test('every country with two cities or more has a plan that fits the days asked for', async () => {
+test('every country and region has a plan that fits the days asked for, in every season', async () => {
   const page = await openApp(browser, origin, { hash: '#/country/italy' });
   const bad = await page.evaluate(() => {
     const out = [];
-    for (const country of countryNames().values())
-      for (const [d] of CHOOSE_DAYS) {
-        const ids = cnRoute(country, d),
-          each = Object.values(cnDays(ids, d)),
-          sum = each.reduce((a, b) => a + b, ids.length - 1);
-        if (sum !== d || each.some((n) => n < 1) || new Set(ids).size !== ids.length)
-          out.push([country, d, ids, each]);
-        if (ids.includes('mecca') || ids.includes('medina')) out.push([country, 'asks first']);
-      }
-    for (const [country, ids] of Object.entries(CN_CLASSIC))
-      for (const id of ids) if (C[id]?.country !== country) out.push([country, id]);
+    const check = (name, d, m) => {
+      const { stops, n } = cnRoute(name, d, m),
+        ids = stops.map(([id]) => id),
+        sum = stops.reduce((a, x) => a + x[1], stops.length - 1);
+      // Shorter than asked is fine where that covers it, longer never is.
+      if (
+        sum !== n ||
+        n > d ||
+        (d <= 5 && n < d) ||
+        stops.some(([id, k]) => !C[id] || k < 1) ||
+        new Set(ids).size !== ids.length
+      )
+        out.push([name, d, m, stops]);
+      if (ids.includes('mecca') || ids.includes('medina')) out.push([name, 'asks first']);
+      if (ids.some((id) => ADVISED[C[id].country] >= 3)) out.push([name, 'advice is not to go']);
+    };
+    for (const name of countryNames().values())
+      if (cnLevel(name) < 3)
+        for (const [d] of CHOOSE_DAYS) for (const m of [0, 1, 7, 10]) check(name, d, m);
+    for (const [d] of CHOOSE_DAYS) {
+      check('Japan and South Korea', d, 0);
+      check('Egypt and Jordan', d, 0);
+    }
+    // Every written line adds up to a length people can pick, and every name typed leads somewhere.
+    const lines = [...Object.values(ROUTES), ...Object.values(ROUTE_SEASONS).flat()].flat();
+    for (const l of lines.filter((x) => typeof x === 'string')) {
+      const n = l.match(/ \d+/g).map(Number);
+      if (![5, 7, 10, 14].includes(n.reduce((a, b) => a + b, n.length - 1))) out.push(l);
+    }
+    for (const k of [...Object.keys(REGION_ALIAS), ...Object.keys(ROUTE_SEASONS)])
+      if (!ROUTES[k]) out.push([k, 'no route']);
+    for (const [k, x] of Object.entries(IDEAS))
+      for (const id of x.ids?.split(' ') || []) if (!C[id]) out.push([k, id]);
     return out;
   });
   assert.deepEqual(bad, []);
@@ -134,6 +156,79 @@ test('plain asks are read, and names are still names', async () => {
     singapore: 'city:singapore',
   });
   assert.match(got['beach thailand'], /^place:/);
+  await page.context().close();
+});
+
+test('a region, a season and two countries each get a route', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.fill('#browse-search', 'two weeks in the balkans');
+  assert.match(await first(page).innerText(), /Plan the Balkans: 2 weeks/);
+  await first(page).click();
+  await page.waitForSelector('.cn-plan');
+  assert.match(await page.innerText('.cn-stop'), /Sarajevo[\s\S]*Bosnia and Herzegovina/);
+  // In January the Greek islands are shut: the same week goes to the mainland, and says so.
+  await go(page, '#/country/greece?d=7');
+  assert.match(await page.innerText('.cn-plan'), /Santorini/);
+  await page.selectOption('#cn-when', '1');
+  assert.doesNotMatch(await page.innerText('.cn-plan'), /Santorini/);
+  assert.match(await page.innerText('.cn-sum'), /Chosen for January/);
+  // The days on the page are the days in the trip.
+  await page.locator('[data-action="cn-use"]').click();
+  await page.waitForSelector('.trippage .ps-card');
+  assert.deepEqual(await page.evaluate(() => [S.trip, S.days, S.startDate.slice(5, 7)]), [
+    ['athens', 'nafplio', 'delphi'],
+    { athens: 3, nafplio: 1, delphi: 1 },
+    '01',
+  ]);
+  await go(page, '#/country/japan-and-south-korea?d=7');
+  assert.match(await page.innerText('.cn-plan'), /Tokyo[\s\S]*Seoul/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('plain wishes find three places that suit, and a tap on the wish drops it', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  const wishes = {
+    'beach with kids in march': /With kids · beaches · March/,
+    honeymoon: /For two/,
+    'skiing in january': /Snow · January/,
+    'christmas markets': /Christmas markets · December/,
+    'cool in august': /Somewhere cool · August/,
+    'cheap city break in europe': /Europe · low cost/,
+    'first trip alone': /On my own/,
+    'not too crowded in june': /quiet pace · June/,
+    'food trip, long weekend': /Food · long weekend/,
+    'us national parks': /Plan US national parks/,
+    'surprise me': /Surprise me/,
+    'petra jordan': /Petra/,
+  };
+  const got = await page.evaluate(
+    (list) => Object.fromEntries(list.map((q) => [q, searchSuggest(q)[0]?.label])),
+    Object.keys(wishes),
+  );
+  for (const [q, re] of Object.entries(wishes)) assert.match(got[q] || '', re, q);
+  // "food in japan": the places first, the plan after them.
+  assert.deepEqual(
+    await page.evaluate(() => {
+      const k = searchSuggest('food in japan').map((e) => e.kind);
+      return [k[0], k.at(-1)];
+    }),
+    ['place', 'country'],
+  );
+  await page.fill('#browse-search', 'beach with kids in march');
+  await first(page).click();
+  await page.waitForSelector('#choose-results .pickcard');
+  const picks = await page.evaluate(() =>
+    choosePicks.map((id) => [ideaFits(C[id], 'kids', 3), warmHigh(C[id], 3)]),
+  );
+  assert.ok(
+    picks.every(([k, hi]) => k && hi >= 22),
+    JSON.stringify(picks),
+  );
+  await page.locator('.ch-idea').click();
+  assert.equal(await page.locator('.ch-idea').count(), 0);
+  assert.deepEqual(await page.evaluate(() => S.budget.ideas), []);
+  assert.deepEqual(page.errors, []);
   await page.context().close();
 });
 
