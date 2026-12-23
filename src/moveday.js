@@ -24,7 +24,14 @@ const TV_KIT = {
   in: 15,
   keep: 'Most stays keep bags before check-in and after check-out',
 };
-const TV_ICON = { shinkansen: 'train', train: 'train', bus: 'bus', ferry: 'ship', flight: 'plane' };
+const TV_ICON = {
+  shinkansen: 'train',
+  train: 'train',
+  bus: 'bus',
+  ferry: 'ship',
+  flight: 'plane',
+  car: 'car',
+};
 // What the ride is called on the road: "My bus", "A boat around 11 am"; a line that is a bus or a
 // train (Tokyo to Kawaguchiko) is a ride.
 const tvNoun = (l) =>
@@ -52,6 +59,24 @@ const tvKit = (c) => c?.moveKit || TV_KIT;
 const tvShow = (a, b) =>
   Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
 const tvLeg = (a, b) => a?.moves?.[b.id] || null;
+// Where no facts are stored for a move, what it goes by, from the cities' own connections.
+function tvBy(a, b) {
+  const l = tvLeg(a, b);
+  if (l) return l.by;
+  const { mode, known } = leg(a, b);
+  if (/flight|plane/i.test(mode)) return 'flight';
+  if (/^(car|drive|road)\b/i.test(mode)) return 'car';
+  if (/ferry|boat/i.test(mode)) return 'ferry';
+  if (/bus|shuttle|overland/i.test(mode) && known) return 'bus';
+  // Nothing stored, and both ends are places you need a car for: a road trip.
+  return !known && a.country === b.country && dvCar(a) === 2 && dvCar(b) === 2 ? 'car' : 'train';
+}
+const tvDrive = (a, b) => tvBy(a, b) === 'car';
+const tvIcon = (a, b) => TV_ICON[tvBy(a, b)] || 'train';
+const tvWord = (a, b) =>
+  tvLeg(a, b)
+    ? tvNoun(tvLeg(a, b))
+    : { flight: 'flight', car: 'drive', ferry: 'boat', bus: 'bus' }[tvBy(a, b)] || 'train';
 const tvTimeKey = (d, a, b) => `tr-train:${d || ''}:${a.id}>${b.id}`;
 
 // "12 Jun", from YYYY-MM-DD.
@@ -132,6 +157,8 @@ function tvShift(a, b, date) {
   const ms = Date.parse((date || tlToday()) + 'T12:00:00Z');
   return jlOffset(b.tz, ms) - jlOffset(a.tz, ms);
 }
+const tvClockWords = (shift) =>
+  `${durationLabel(Math.abs(shift))} ${shift > 0 ? 'ahead' : 'behind'}`;
 // The train time kept for this move, as minutes after midnight, or null.
 function tvTrainAt(date, a, b) {
   // Typed here, else your own ticket, else the group's booking for the day.
@@ -149,8 +176,9 @@ function tvRoadHtml(a, b, date) {
     k = tvKit(a),
     kin = tvKit(b),
     minutes = l ? l.min : leg(a, b).minutes ? [leg(a, b).minutes, leg(a, b).minutes] : null,
-    at = tvTrainAt(date, a, b),
-    by = l?.by || 'train',
+    car = tvDrive(a, b),
+    at = car ? null : tvTrainAt(date, a, b),
+    by = tvBy(a, b),
     what = l ? l.line : leg(a, b).mode,
     from = l?.at?.[a.id],
     to = l?.at?.[b.id];
@@ -159,7 +187,7 @@ function tvRoadHtml(a, b, date) {
     there = at != null && minutes ? at + minutes[1] + shift : null,
     gap = there != null ? kin.in * 60 - there - TV_TO_STATION : null;
   const stops = [
-    ['key', 'Check out', `By ${lvClock(k.out * 60)} · the desk keeps your bags`],
+    ['key', 'Check out', `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`],
     at != null && [
       'clock',
       `<span class="lv-by">Leave by ${lvClock(Math.floor((at - TV_TO_STATION - (l?.gate || TV_SPARE)) / 5) * 5)}</span>`,
@@ -198,12 +226,15 @@ function tvRoadHtml(a, b, date) {
   ].filter(Boolean);
   // No train time yet: a train that lands an hour before check-in leaves room to drop bags and eat.
   let hint = '';
-  if (at == null && minutes) {
+  if (car) {
+    if (shift)
+      hint = `<p class="tv-aim">${icon('clock')}<span>${esc(b.name)}’s clock is <b>${esc(tvClockWords(shift))}</b></span></p>`;
+  } else if (at == null && minutes) {
     const aim = Math.max(
       k.out * 60 + 60,
       Math.round((kin.in * 60 - 60 - TV_TO_STATION - minutes[1]) / 30) * 30,
     );
-    hint = `<p class="tv-aim">${icon('sun')}<span>A ${tvNoun(tvLeg(a, b))} around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
+    hint = `<p class="tv-aim">${icon('sun')}<span>A ${tvWord(a, b)} around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
   }
   return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, raw]) => `<li>${icon(ico)}<b>${raw ? x : esc(x)}</b>${y ? `<small>${raw ? y : esc(y)}</small>` : ''}</li>`).join('')}</ol>`;
 }
@@ -252,6 +283,8 @@ function tvTilesHtml(a, b, date) {
   return `<ul class="en-tiles tv-tiles">${tiles.join('')}</ul>${l.tip ? `<p class="en-note">${icon('info')}<span>${esc(l.tip)}</span></p>` : ''}`;
 }
 
+const tvCarBags = () =>
+  `<ul class="lv-list"><li>${icon('bag')}<span><b>Out of sight in the trunk</b><small>At every stop on the way, not on the seats</small></span></li></ul>`;
 // Where the bags go today.
 function tvBagsHtml(a, b) {
   const k = tvKit(a),
@@ -308,7 +341,7 @@ function tvDayHtml(a, b, date, today = false) {
       at == null
         ? ''
         : `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
-  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My ${tvNoun(l)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvNoun(l)} from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}${tvStationsHtml(a, b)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}">${tvDrive(a, b) ? '' : `<label class="lv-fly tv-time">${icon(tvIcon(a, b))}My ${tvWord(a, b)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvWord(a, b)} from ${esc(a.name)}"></label>`}<div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}${tvStationsHtml(a, b)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvDrive(a, b) ? tvCarBags() : tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
 
 // Today on a travel day.

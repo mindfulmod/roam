@@ -95,10 +95,15 @@ function brNeeds(o) {
     return out;
   }
   if (!o.place) {
+    if (o.ico === 'car') {
+      add('fuel', 'car', 'A full tank');
+      add('snacks', 'cup', 'Water and snacks');
+      add('offmap', 'map', 'Map saved for no signal');
+    }
     if (!o.ticket && o.ico === 'train') add(`ticket-${o.of}`, 'ticket', 'Your ticket');
     if (['train', 'bus', 'ship', 'car'].includes(o.ico)) {
       add('bags', 'bag', 'All your bags');
-      add('charger', 'plug', 'Chargers and cables');
+      if (o.ico !== 'car') add('charger', 'plug', 'Chargers and cables');
       add('roomkey', 'key', 'Room key, to hand back');
     } else if (o.ico !== 'key') later();
     return out.slice(0, BR_MAX);
@@ -249,13 +254,15 @@ const BR_SHOP = {
   swim: 'swimwear store',
   trail: 'outdoor store',
   ride: 'pharmacy',
+  fuel: 'gas station',
+  snacks: 'grocery store',
   umbrella: 'convenience store',
   bottle: 'convenience store',
   sunhat: 'pharmacy',
   charger: 'electronics store',
 };
 const BR_NO_SHOP =
-  /^(roomkey|staykey|battery|bags|passport|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
+  /^(roomkey|staykey|battery|bags|passport|offmap|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),

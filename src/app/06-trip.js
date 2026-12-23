@@ -198,13 +198,19 @@ function timeRank(p) {
   // Busy sights go when they are calmest (data/crowd.json, src/crowd.js).
   const cr = crRank(p);
   if (cr != null) return cr;
-  const t = (p.bestTime || '').toLowerCase();
+  const t = (p.bestTime || '').toLowerCase().split(';')[0];
   if (/before departure|buy.*before|prepare|supplies/.test(t)) return -1;
-  if (/breakfast|sunrise|dawn|early morning|opening|early start/.test(t)) return 0;
-  if (/morning/.test(t)) return 1;
+  if (
+    /breakfast|sunrise|dawn|early morning|opening|early start|first (entry|ferry)|early (in the|departure|organised|arrival)/.test(
+      t,
+    )
+  )
+    return 0;
+  // A whole day out, or a slot you book: the day starts with it.
+  if (/morning|full day|entry window|reserved slot/.test(t)) return 1;
   if (/lunch|midday/.test(t)) return 2;
   if (/sunset|late afternoon/.test(t)) return 4;
-  if (/evening|night|dusk/.test(t)) return 5;
+  if (/evening|night|dusk|dinner|after dark/.test(t)) return 5;
   if (/afternoon/.test(t)) return 3;
   return 2;
 }
@@ -232,7 +238,7 @@ const KD_PACE = {
 // were set, the rest filled in from what is saved and not on a set day yet.
 // The days in one city. The days of Hajj or an Umrah show the rites instead (src/journey.js).
 function citySchedule(c) {
-  const sch = cityPlan(c);
+  const sch = tkDays(c, cityPlan(c));
   return (typeof jnSchedule === 'function' && jnSchedule(c, sch)) || sch;
 }
 function cityPlan(c) {
@@ -534,9 +540,9 @@ function buildDaysHtml() {
         more = `<p class="muted">${esc(l.note)} A whole day is kept free for the move.</p>`,
         // Check-out to check-in, seats and bags (src/moveday.js); a flight keeps the short note.
         fold = tvShow(c, next)
-          ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, train, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
+          ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, ${tvWord(c, next)}, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
           : `<details class="soft-fold"><summary>More</summary>${more}</details>`;
-      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon('train')} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${fold}</article>`;
+      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${fold}</article>`;
       n++;
     }
   }

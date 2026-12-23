@@ -816,3 +816,15 @@ button.ca-today {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* Missed a train or flight: the steps, then the next one's time. */
+.nu-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+.nu-next .lv-fly {
+  margin: 0;
+}
