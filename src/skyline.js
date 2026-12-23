@@ -920,7 +920,8 @@ function skylineSvg(id, spec, title = '') {
   for (const m of marks) {
     if (m.own) {
       // A city's own landmark: placed at the size it was drawn, kept out of the cropped top band.
-      const base = SKY_G - ground(m.x) + (m.o.y || 0),
+      // g: 1 stands it on the road, in front of the hill behind it.
+      const base = SKY_G - (m.o.g ? 0 : ground(m.x)) + (m.o.y || 0),
         sc = Math.min(m.s, (base - 54) / Math.max(1, m.own.top));
       own += `<g transform="translate(${skN(m.x)} ${skN(base)}) scale(${skN(sc * 100) / 100})">${m.own.svg}</g>`;
       continue;
