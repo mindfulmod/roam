@@ -93,13 +93,13 @@ function mvRoll(n) {
 
 // The big stamp: pressed onto the middle of the screen, then lifted away. Tapping clears it.
 // With less motion asked for it simply shows and fades.
-function mvBigStamp(city, date) {
+function mvBigStamp(city, date, words = `First stop in ${city?.country}`) {
   if (!city) return;
   document.querySelector('.mv-bigstamp')?.remove();
   const x = document.createElement('div');
   x.className = 'mv-bigstamp' + (mvCalm() ? ' calm' : '');
   x.setAttribute('role', 'status');
-  x.innerHTML = `${stStamp(city, date, 0)}<p>First stop in ${esc(city.country)}</p>`;
+  x.innerHTML = `${stStamp(city, date, 0)}<p>${esc(words)}</p>`;
   x.addEventListener('click', () => x.remove());
   document.body.appendChild(x);
   setTimeout(() => x.isConnected && x.classList.add('away'), 2100);

@@ -625,7 +625,7 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div></div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')} Open a backup file</button>${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')} Open a backup file</button>${footer()}</div>`;
     return;
   }
   // The plan of a trip with friends has their plan beside it: ideas, polls, bookings and more.

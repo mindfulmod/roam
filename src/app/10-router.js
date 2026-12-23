@@ -156,6 +156,7 @@ function route() {
   } else if (parts[0] === 'map') renderMap(parts[1] || '');
   else if (parts[0] === 'trip') renderTrip();
   else if (parts[0] === 'plan') renderGroupPlan(parts[1] || '');
+  else if (parts[0] === 'calendar') renderCalendar(parts[1] || '', params);
   else if (parts[0] === 'saved') renderSaved();
   else if (parts[0] === 'guide') renderGuide();
   else if (parts[0] === 'budget') renderBudget();

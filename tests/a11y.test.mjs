@@ -36,6 +36,8 @@ const SIGNED_OUT = [
   '#/budget',
   '#/choose',
   '#/trip',
+  '#/calendar/2026-09?who=friends',
+  '#/calendar/2026?who=friends',
   '#/story/japan-sample',
   '#/story/japan-sample/log',
   '#/signin',
@@ -108,6 +110,8 @@ const TOUCH = [
   '#/choose',
   '#/guide',
   '#/trip',
+  '#/calendar/2026-09?who=friends',
+  '#/calendar/2026?who=friends',
 ];
 const EXEMPT =
   /^(button\.ybar|button\.cardlink|button\.inline-link\[(place|ranking-method)\]|a (?=\d))/;

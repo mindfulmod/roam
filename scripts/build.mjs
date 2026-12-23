@@ -724,6 +724,7 @@ const CSS_FILES = [
   ['src/compare.css', true],
   ['src/duel.css', true],
   ['src/practical.css', true],
+  ['src/calendar.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/desk.css', false],
