@@ -10,7 +10,16 @@ const COSTS = DATA.costs || { fx: { USD: 1 }, origins: [], cities: {} },
   BUDGET_CURRENCIES = [...new Set(['USD', ...ORIGINS.map((o) => o.currency)])];
 
 function defaultBudget() {
-  return { amount: 0, currency: '', origin: '', days: 7, people: 1, style: 'thrifty', month: 0 };
+  return {
+    amount: 0,
+    currency: '',
+    origin: '',
+    days: 7,
+    people: 1,
+    style: 'thrifty',
+    month: 0,
+    warm: false,
+  };
 }
 function cleanBudget(b) {
   const d = defaultBudget();
@@ -24,6 +33,7 @@ function cleanBudget(b) {
   d.style = b.style === 'comfort' ? 'comfort' : 'thrifty';
   const m = Math.round(Number(b.month));
   d.month = m >= 1 && m <= 12 ? m : 0;
+  d.warm = b.warm === true;
   return d;
 }
 // A first guess at the home city from the browser's time zone, so most people never touch it.
@@ -162,6 +172,16 @@ function cityCost(c, days = B().days, people = S.people, o = budgetOrigin(), m =
     car: k.car ? [COSTS.car[0] * cars * days, COSTS.car[1] * cars * days] : [0, 0],
   };
   return { c, f, k, m, season: seasonOf(c, m), days, people, rooms, parts, total: sumParts(parts) };
+}
+// A stay without the fare: hotel, food and days out for the party, in USD.
+function cityCostThere(c, days = B().days, people = S.people, m = budgetMonth()) {
+  const k = COSTS.cities[c.id] || { hotel: [80, 160] },
+    hf = hotelFactor(c, m);
+  return (
+    pick(k.hotel) * hf * Math.ceil(people / 2) * days +
+    pick(dailyUSD(c)) * people * days +
+    (k.car ? pick(COSTS.car) * Math.ceil(people / 5) * days : 0)
+  );
 }
 function sumParts(parts) {
   return Object.values(parts).reduce((t, [a, b]) => [t[0] + a, t[1] + b], [0, 0]);

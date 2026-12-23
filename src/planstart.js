@@ -71,7 +71,7 @@ function psPanel(st) {
   const from = budgetOrigin()?.name,
     to = C[S.trip[0]]?.name,
     flights = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
-  return `<ol class="ps-book">${st.book
+  return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, when you like.</p><ol class="ps-book">${st.book
     .map(
       (b) =>
         `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(bwWhen(b.id) || b.when)}</small></span>${
@@ -186,6 +186,14 @@ function psDatesHtml() {
       ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p><button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
       : ''
   }`;
+}
+// A first plan made after saying when ("February" while choosing) opens on Dates with that month
+// picked, ready to say yes to or change.
+function psCarryMonth() {
+  const x = B().month && psMonthList().find(({ m }) => m === B().month);
+  if (!x) return;
+  S.startDate = psMonthDay(x.y, x.m);
+  psOpen = 'dates';
 }
 function psPickMonth(k) {
   const [y, m] = k.split('-').map(Number);

@@ -306,10 +306,13 @@ function rdReadyHtml(dates) {
     left = dates ? tpDays(dates.today, dates.first) : null,
     done = rows.filter((r) => r.done).length,
     order = [...rows].sort((a, b) => a.done - b.done || b.due - a.due),
-    ring = `<span class="rd-ring" style="--p:${Math.round((done / rows.length) * 100)}" role="img" aria-label="${done} of ${rows.length} ready"><b>${done}</b><small>/${rows.length}</small></span>`,
+    // Before there are dates nothing is due, so nothing is counted either.
+    ring = !dates
+      ? `<span class="rd-ring rd-idle" aria-hidden="true">${icon('check')}</span>`
+      : `<span class="rd-ring" style="--p:${Math.round((done / rows.length) * 100)}" role="img" aria-label="${done} of ${rows.length} ready"><b>${done}</b><small>/${rows.length}</small></span>`,
     when =
       left == null
-        ? 'Add dates to see when'
+        ? 'Starts once you pick dates'
         : left === 0
           ? 'Today!'
           : left === 1
