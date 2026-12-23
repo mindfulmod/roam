@@ -75,7 +75,12 @@ function acctPage(nav, title, draw) {
   }
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
-  acctLoad(Boolean(ACCT)).then(paint, (r) => {
+  const asked = () => {
+    // This page waited for that same answer, so it is used up: the next page asks again.
+    if (ACCT) ACCT.opening = false;
+    paint();
+  };
+  acctLoad(Boolean(ACCT)).then(asked, (r) => {
     if (location.hash !== at) return;
     if (!bkSignedIn()) return route();
     if (!ACCT) $('#app').innerHTML = loadFailed();
