@@ -146,7 +146,12 @@ test('with friends: one tap gives everyone the same days; the last change stands
   await s.evaluate(() => (tsRetryAt = 0));
   await pull(s);
   await pull(a);
-  assert.match(await a.innerText('.toast'), /Sam changed Mon 12 Jul/i);
+  // The toast before it may still be up for a moment.
+  await a.waitForFunction(() =>
+    [...document.querySelectorAll('.toast')].some((t) =>
+      /Sam changed Mon 12 Jul/i.test(t.innerText),
+    ),
+  );
   assert.deepEqual(await a.evaluate(() => S.agreed), await s.evaluate(() => S.agreed));
   assert.match(await a.innerText('.dy-card'), /Sam changed them/);
   // A longer stay is filled once, by the phone that changed the route.
