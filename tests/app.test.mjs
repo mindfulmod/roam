@@ -1060,6 +1060,8 @@ test('logging: the whole map finds any place, and a guide place found there stay
   await tap('[data-action="tl-else"]');
   await page.fill('.tl-search', 'inari');
   await tap('[data-action="tl-world"]');
+  // The answer comes over the network, so wait for the list, not for a time.
+  await page.waitForSelector('#tl-world-list li button', { state: 'attached' });
   assert.equal(asked.length, 1, 'the map was not searched');
   const q = asked[0].searchParams;
   assert.equal(q.get('q'), 'inari');

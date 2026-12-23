@@ -226,6 +226,10 @@ for (const c of cities)
 // shut, a calmer place nearby.
 const crowds = (await readJson('data/crowd.json')).places;
 for (const c of cities) for (const it of c.items) if (crowds[it.id]) it.crowd = crowds[it.id];
+// Closed for works, with dates (data/works.json, src/app/13-works.js): in the main data, since the
+// starting plan and the cards leave out or mark what is shut.
+const works = (await readJson('data/works.json')).places;
+for (const c of cities) for (const it of c.items) if (works[it.id]) it.works = works[it.id];
 // What this one sight asks of a visitor: dress, shoes, photos (data/manners.json, src/manners.js).
 for (const c of cities)
   for (const it of c.items) if (manners.places[it.id]) it.et = manners.places[it.id];
@@ -798,6 +802,7 @@ const CSS_FILES = [
   ['src/wx.css', true],
   ['src/jetlag.css', true],
   ['src/crowd.css', true],
+  ['src/works.css', false],
   ['src/leave.css', true],
   ['src/moveday.css', true],
   ['src/fly.css', true],
@@ -807,6 +812,7 @@ const CSS_FILES = [
   ['src/duel.css', true],
   ['src/practical.css', true],
   ['src/calendar.css', true],
+  ['src/pasttrips.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],

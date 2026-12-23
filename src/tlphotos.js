@@ -153,7 +153,10 @@ function tlpFill(root = document) {
 // log next opens.
 async function tlpTidy(stops) {
   try {
-    const used = new Set(stops.flatMap((s) => s.photos.map((x) => x.id))),
+    const used = new Set([
+        ...stops.flatMap((s) => s.photos.map((x) => x.id)),
+        ...S.past.flatMap((p) => p.photos), // older trips put on by hand
+      ]),
       held = await kpHeld(),
       gone = (await tlpKeys()).filter((k) => !used.has(k) && !held.has(k) && kpOld(k));
     if (gone.length) await tlpDel(gone);

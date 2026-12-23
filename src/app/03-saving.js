@@ -92,7 +92,7 @@ function toast(t, action, ms = 3500) {
 function topFive(cid) {
   return C[cid].items
     .map((x) => P[x.id])
-    .filter((p) => p.kind === 'see')
+    .filter((p) => p.kind === 'see' && !wkShutStay(p))
     .sort((a, b) => (popularityRank(a) ?? 999) - (popularityRank(b) ?? 999))
     .slice(0, 5);
 }
