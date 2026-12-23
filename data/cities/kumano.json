@@ -75,8 +75,8 @@
       "id": "kumano-hongu-taisha",
       "name": "Kumano Hongu Taisha",
       "kind": "see",
-      "lat": 33.8404,
-      "lon": 135.7737,
+      "lat": 33.84035,
+      "lon": 135.77363,
       "wiki": "Kumano Hongū Taisha",
       "summary": "The grand shrine where the old paths meet, with cypress-bark roofs above a long flight of steps lined with banners.",
       "expect": "158 stone steps up from the road.",
@@ -117,7 +117,15 @@
         "158 stone steps up from the road.",
         "Bow at the gate, and look for the three-legged crow that guides pilgrims."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 8838,
+          "period": "202512-202611",
+          "title": "Kumano Hongū Taisha",
+          "url": "https://en.wikipedia.org/wiki/Kumano_Hong%C5%AB_Taisha",
+          "checked": "2026-12-23"
+        }
+      }
     },
     {
       "id": "kumano-oyunohara",
@@ -165,7 +173,16 @@
         "No photos inside the old shrine ground itself.",
         "Come at dusk, when the day buses have gone."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 8838,
+          "period": "202512-202611",
+          "title": "Kumano Hongū Taisha",
+          "url": "https://en.wikipedia.org/wiki/Kumano_Hong%C5%AB_Taisha",
+          "checked": "2026-12-23"
+        }
+      }
     },
     {
       "id": "kumano-hosshinmon",
@@ -219,8 +236,8 @@
       "id": "kumano-yunomine",
       "name": "Yunomine Onsen",
       "kind": "see",
-      "lat": 33.829,
-      "lon": 135.7573,
+      "lat": 33.82872,
+      "lon": 135.75745,
       "wiki": "Yunomine Onsen",
       "summary": "A tiny hot spring village in a steaming ravine, where pilgrims have washed before the shrine for centuries.",
       "expect": "Tsuboyu, the little bath in a cabin over the stream, fits two people for 30 minutes, first come, first served.",
@@ -261,14 +278,22 @@
         "Tsuboyu, the little bath in a cabin over the stream, fits two people for 30 minutes, first come, first served.",
         "Wash first and leave swimwear outside, as in any onsen."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 4236,
+          "period": "202512-202611",
+          "title": "Yunomine Onsen",
+          "url": "https://en.wikipedia.org/wiki/Yunomine_Onsen",
+          "checked": "2026-12-23"
+        }
+      }
     },
     {
       "id": "kumano-nachi-falls",
       "name": "Nachi Falls",
       "kind": "see",
-      "lat": 33.6753,
-      "lon": 135.8877,
+      "lat": 33.672,
+      "lon": 135.891,
       "wiki": "Nachi Falls",
       "summary": "Japan's tallest single-drop waterfall, 133 metres, worshipped as a god long before there was a shrine beside it.",
       "expect": "A small fee for the closest platform.",
@@ -309,14 +334,27 @@
         "A small fee for the closest platform.",
         "The red pagoda of Seiganto-ji with the falls behind it is seen from the temple above."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 10749,
+          "period": "202512-202611",
+          "title": "Nachi Falls",
+          "url": "https://en.wikipedia.org/wiki/Nachi_Falls",
+          "checked": "2026-12-23"
+        }
+      },
+      "wikidata": "Q1365882",
+      "local": {
+        "name": "那智滝",
+        "lang": "ja"
+      }
     },
     {
       "id": "kumano-nachi-taisha",
       "name": "Kumano Nachi Taisha and Seiganto-ji",
       "kind": "see",
-      "lat": 33.6688,
-      "lon": 135.8902,
+      "lat": 33.66861,
+      "lon": 135.89056,
       "wiki": "Kumano Nachi Taisha",
       "summary": "A bright red grand shrine and an old Buddhist temple side by side on the mountain, the way the two faiths once were everywhere in Japan.",
       "expect": "A long climb of steps from the bus stop.",
@@ -357,14 +395,27 @@
         "A long climb of steps from the bus stop.",
         "Walk up by Daimonzaka, a cobbled slope between giant cedars."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 5154,
+          "period": "202512-202611",
+          "title": "Kumano Nachi Taisha",
+          "url": "https://en.wikipedia.org/wiki/Kumano_Nachi_Taisha",
+          "checked": "2026-12-23"
+        }
+      },
+      "wikidata": "Q710359",
+      "local": {
+        "name": "熊野那智大社",
+        "lang": "ja"
+      }
     },
     {
       "id": "kumano-hayatama-taisha",
       "name": "Kumano Hayatama Taisha",
       "kind": "see",
-      "lat": 33.7322,
-      "lon": 135.9836,
+      "lat": 33.73195,
+      "lon": 135.98372,
       "wiki": "Kumano Hayatama Taisha",
       "summary": "The third grand shrine, red and white by the river mouth in Shingu, with a sacred nagi tree about a thousand years old.",
       "expect": "In a town, so quieter in mood than the other two.",
@@ -405,7 +456,20 @@
         "In a town, so quieter in mood than the other two.",
         "Add Kamikura Shrine nearby: 538 steep stone steps to a boulder above the sea."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2850,
+          "period": "202512-202611",
+          "title": "Kumano Hayatama Taisha",
+          "url": "https://en.wikipedia.org/wiki/Kumano_Hayatama_Taisha",
+          "checked": "2026-12-23"
+        }
+      },
+      "wikidata": "Q335618",
+      "local": {
+        "name": "熊野速玉大社",
+        "lang": "ja"
+      }
     },
     {
       "id": "kumano-yuzutsu",
@@ -466,8 +530,8 @@
       "id": "kumano-katsuura-tuna",
       "name": "Tuna in Katsuura",
       "kind": "eat",
-      "lat": 33.6272,
-      "lon": 135.9423,
+      "lat": 33.63333,
+      "lon": 135.93333,
       "wiki": "Nachikatsuura, Wakayama",
       "summary": "The harbour town below Nachi lands a great deal of fresh, never-frozen tuna, served in small places around the port.",
       "expect": "Lunch places close early.",
@@ -506,7 +570,6 @@
         "Lunch places close early.",
         "Eat here on the way to or from Nachi Falls."
       ],
-      "pinApproximate": true,
       "venueType": "food-area",
       "cuisine": "Fresh tuna",
       "mustOrder": "A tuna rice bowl (maguro-don)",
@@ -521,8 +584,8 @@
       "id": "kumano-mehari-zushi",
       "name": "Mehari-zushi",
       "kind": "eat",
-      "lat": 33.7262,
-      "lon": 135.9917,
+      "lat": 33.71667,
+      "lon": 136,
       "wiki": "Shingū, Wakayama",
       "summary": "A big rice ball wrapped in a pickled green leaf, the old packed lunch of Kumano's foresters and walkers.",
       "expect": "Simple, salty and filling.",
@@ -561,7 +624,6 @@
         "Simple, salty and filling.",
         "Ask your inn for one as the next day's trail lunch."
       ],
-      "pinApproximate": true,
       "venueType": "food-area",
       "cuisine": "Rice in pickled mustard leaves",
       "mustOrder": "Mehari-zushi with miso soup",
@@ -572,5 +634,6 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-23"
 }
