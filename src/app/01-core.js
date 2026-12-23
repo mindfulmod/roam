@@ -366,7 +366,7 @@ const defaultState = () => ({
   visited: [],
   notes: {},
   startDate: '',
-  // Older trips put on the calendar by hand (calendar.js): { id, cities, from, to }.
+  // Older trips put on by hand (pasttrips.js): { id, cities, from, to, rough, places, word, photos }.
   past: [],
   // The trip with friends this plan is for, once one is started from it (trips.js).
   with: '',
@@ -387,6 +387,7 @@ const defaultState = () => ({
   // What this version of the app does not know: kept as it came (00-keep.js).
   old: {},
 });
+const PAST_ROUGH = ['year', 'month', 'spring', 'summer', 'autumn', 'winter'];
 const STATE_KEY = 'roam-atlas-v1';
 let S = defaultState(),
   storageOK = true,
@@ -450,6 +451,14 @@ function cleanState(s) {
       cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 12),
       from: p.from,
       to: p.to,
+      // What was put on later (pasttrips.js): how much of the time is known, the places loved, a
+      // word, and photos in this phone's own store.
+      rough: PAST_ROUGH.includes(p.rough) ? p.rough : '',
+      places: [...new Set(Array.isArray(p.places) ? p.places : [])].filter(validPlace).slice(0, 12),
+      word: typeof p.word === 'string' && /^[A-Z][a-z]{2,11}$/.test(p.word) ? p.word : '',
+      photos: [...new Set(Array.isArray(p.photos) ? p.photos : [])]
+        .filter((x) => /^u[a-z0-9]{6,30}$/.test(x))
+        .slice(0, 6),
     }))
     .filter((p, i, l) => p.cities.length && l.findIndex((x) => x.id === p.id) === i)
     .slice(-200);

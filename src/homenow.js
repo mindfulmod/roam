@@ -220,7 +220,16 @@ function hnSinceLabel(iso) {
 }
 // What changed while you were away, one picture each, three at most.
 function hnNews(v, ph) {
-  const out = [];
+  const out = [],
+    ago = ph.k === 'on' ? null : ptAgo();
+  // A trip of yours from this time of year, unless look backs are off.
+  if (ago && !SOCS.lookOff)
+    out.push({
+      href: esc(ptHref(ago.t)),
+      pic: clCover(ago.t) || `<i>${icon('calendar')}</i>`,
+      text: esc(ago.text),
+      label: esc(`Look back: ${ago.text}`),
+    });
   if (bkSignedIn()) {
     // Stories friends let you see that were not there last time.
     if (v.seen)
