@@ -154,7 +154,8 @@ function tlpFill(root = document) {
 async function tlpTidy(stops) {
   try {
     const used = new Set(stops.flatMap((s) => s.photos.map((x) => x.id))),
-      gone = (await tlpKeys()).filter((k) => !used.has(k));
+      held = await kpHeld(),
+      gone = (await tlpKeys()).filter((k) => !used.has(k) && !held.has(k) && kpOld(k));
     if (gone.length) await tlpDel(gone);
   } catch {
     // Nothing to tidy without IndexedDB.

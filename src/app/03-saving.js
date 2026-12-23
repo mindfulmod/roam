@@ -223,5 +223,5 @@ function placeNavPill(jump = false) {
 }
 addEventListener('resize', () => placeNavPill(true));
 function footer() {
-  return `<footer class="footer"><div>Tandem Roads · Made for the journey.</div><div><a href="#/guide">About & sources</a> · <button class="inline-link" data-action="export">Export your trip</button></div></footer>`;
+  return `<footer class="footer"><div>Tandem Roads · Made for the journey.</div><div><a href="#/guide">About & sources</a> · <button class="inline-link" data-action="export">Save a copy of your trip</button></div></footer>`;
 }

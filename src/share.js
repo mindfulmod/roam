@@ -194,7 +194,8 @@ function takeSharedTrip(mode) {
     );
     return;
   }
-  const add = mode === 'add';
+  const add = mode === 'add',
+    was = JSON.stringify(S);
   S.trip = add ? [...new Set([...S.trip, ...st.trip])] : [...st.trip];
   Object.assign(S.days, st.days);
   S.saved = [...new Set([...S.saved, ...st.saved])];
@@ -209,7 +210,14 @@ function takeSharedTrip(mode) {
   persist();
   closeModal();
   location.hash = '#/trip';
-  toast(add ? 'Added to your trip.' : 'This is now your trip. Make it your own.');
+  toast(add ? 'Added to your trip.' : 'This is now your trip. Make it your own.', {
+    label: 'Undo',
+    run() {
+      Object.assign(S, cleanState(JSON.parse(was)));
+      persist();
+      route();
+    },
+  });
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action]');

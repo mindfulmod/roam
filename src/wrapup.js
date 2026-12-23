@@ -50,11 +50,7 @@ function wuSet(id, fn) {
     v = wuGet(id);
   fn(v);
   all[id] = v;
-  try {
-    localStorage.setItem(WU_KEY, JSON.stringify(all));
-  } catch {
-    // Full or blocked storage: the change lasts until the page is closed.
-  }
+  keepWrite(WU_KEY, JSON.stringify(all));
 }
 
 // Lays your picks over a story built from your own log (tlstory.js), before it is drawn.

@@ -223,10 +223,11 @@ function brMissing() {
 function brFlag() {
   const list = brMissing(),
     go = location.hash.startsWith('#/trip') ? null : nuGoing(),
+    lost = unsaved.size > 0, // something could not be saved: before anything else (src/keep.js)
     top = $('.topbar');
   let bar = $('#br-flag');
-  document.documentElement.classList.toggle('br-on', Boolean(list.length || go));
-  if ((!list.length && !go) || !top) return bar?.remove();
+  document.documentElement.classList.toggle('br-on', Boolean(lost || list.length || go));
+  if ((!lost && !list.length && !go) || !top) return bar?.remove();
   if (!bar) {
     bar = document.createElement('button');
     bar.type = 'button';
@@ -234,7 +235,11 @@ function brFlag() {
     bar.className = 'br-flag no-print';
     top.append(bar);
   }
-  bar.dataset.action = list.length ? 'br-sort' : 'br-go';
+  bar.dataset.action = lost ? 'kp-unsaved' : list.length ? 'br-sort' : 'br-go';
+  if (lost) {
+    bar.innerHTML = `${icon('info')}<span><b>Not saved</b><small>Your last changes are only on this screen</small></span><i>Fix it</i>`;
+    return;
+  }
   if (!list.length) {
     bar.innerHTML = `${icon(go.ico)}<span><b>${esc(go.words)}</b><small>${esc(go.title)}</small></span><i>Open</i>`;
     return;

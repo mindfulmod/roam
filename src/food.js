@@ -68,9 +68,7 @@ function fdMine() {
   }
 }
 function fdSave(m) {
-  try {
-    localStorage.setItem(FD_KEY, JSON.stringify(m));
-  } catch {}
+  lvSet(FD_KEY, JSON.stringify(m));
 }
 const fdAny = (m = fdMine()) => m.dont.length + m.allergic.length > 0;
 
