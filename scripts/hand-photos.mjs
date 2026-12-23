@@ -450,9 +450,7 @@ if (request.look?.length) {
       try {
         const d = ph.data;
         const buf = d.startsWith('http')
-          ? Buffer.from(
-              await (await get(d.replace(/\/\d+px-(?=[^/]*$)/, '/330px-'))).arrayBuffer(),
-            )
+          ? Buffer.from(await (await get(d.replace(/\/\d+px-(?=[^/]*$)/, '/330px-'))).arrayBuffer())
           : await readFile(path.join(root, d));
         tiles.push({
           input: await sharp(buf).rotate().resize(W, H, { fit: 'cover' }).toBuffer(),
@@ -473,7 +471,9 @@ if (request.look?.length) {
     })
       .composite(tiles)
       .jpeg({ quality: 80 })
-      .toFile(path.join(root, `seeds/photos/hand/sheets/look${String(s + 1).padStart(2, '0')}.jpg`));
+      .toFile(
+        path.join(root, `seeds/photos/hand/sheets/look${String(s + 1).padStart(2, '0')}.jpg`),
+      );
   }
 }
 await writeFile(path.join(root, 'seeds/photos/hand/log.txt'), log.join('\n') + '\n');
