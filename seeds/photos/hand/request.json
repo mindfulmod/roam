@@ -1,752 +1,601 @@
 {
- "look": [
-  "mecca-mecca-masjid-al-haram",
-  "mecca-mecca-clock-tower-museum",
-  "mecca-mecca-cave-of-hira",
-  "mecca-mount-arafat",
-  "mecca-mina",
-  "mecca-mecca-two-holy-mosques-museum",
-  "mecca-mecca-al-baik",
-  "mecca-mecca-abraj-food-court",
-  "mecca-mecca-aziziyah-mandi",
-  "medina-medina-prophets-mosque",
-  "medina-quba-mosque",
-  "medina-medina-mount-uhud",
-  "medina-dar-al-madinah-museum",
-  "medina-medina-hejaz-railway",
-  "medina-medina-seven-mosques",
-  "medina-medina-dates-market",
-  "medina-medina-al-baik",
-  "medina-medina-quba-road-food",
-  "tokyo-shimokitazawa",
-  "tokyo-ginza-and-its-department-stores",
-  "tokyo-ameyoko-market",
-  "tokyo-ueno-park",
-  "tokyo-harajuku-and-takeshita-street",
-  "tokyo-golden-gai-and-omoide-yokocho",
-  "tokyo-ghibli-museum",
-  "tokyo-yanaka-old-town",
-  "tokyo-nezu-shrine",
-  "tokyo-mori-art-museum-and-tokyo-city-view",
-  "tokyo-odaiba",
-  "tokyo-mount-takao",
-  "tokyo-kanda",
-  "tokyo-depachika-food-halls",
-  "tokyo-daikokuya-tempura",
-  "tokyo-tsukishima-monja-street",
-  "kyoto-ippodo-tea",
-  "kyoto-sanjusangen-do",
-  "kyoto-tenryu-ji",
-  "kyoto-kibune-and-kurama",
-  "kyoto-to-ji",
-  "kyoto-heian-shrine",
-  "kyoto-kyoto-imperial-palace",
-  "kyoto-fushimi-sake-district",
-  "kyoto-hyotei",
-  "kyoto-komedokoro-inamoto",
-  "kyoto-pontocho-riverside-dining",
-  "kyoto-hirobun-nagashi-somen",
-  "kyoto-honke-owariya",
-  "osaka-den-den-town",
-  "osaka-abeno-harukas-300",
-  "osaka-hozen-ji-and-hozenji-yokocho",
-  "osaka-namba-yasaka-shrine",
-  "osaka-osaka-tenmangu-and-tenjinbashi-suji",
-  "osaka-minoo-park-waterfall",
-  "osaka-hajime",
-  "osaka-tonkatsu-minato",
-  "osaka-kushikatsu-daruma-shinsekai",
-  "osaka-usamitei-matsubaya",
-  "osaka-551-horai-namba",
-  "nara-akordu",
-  "nara-unagino-toyokawa",
-  "hakone-hakone-ashi",
-  "hakone-hakone-shrine",
-  "hakone-hakone-owakudani",
-  "hakone-hakone-openair",
-  "hakone-hakone-ropeway",
-  "hakone-hakone-onsen",
-  "hakone-hakone-tokaido",
-  "hakone-hakone-blackegg",
-  "hakone-hakone-tofu",
-  "hakone-hakone-soba",
-  "fuji-five-lakes-climbing-mount-fuji",
-  "fuji-five-lakes-chureito-pagoda",
-  "fuji-five-lakes-lake-kawaguchi",
-  "fuji-five-lakes-oshino-hakkai",
-  "fuji-five-lakes-fuji-subaru-line-5th-station",
-  "fuji-five-lakes-kitaguchi-hongu-fuji-sengen-shrine",
-  "fuji-five-lakes-narusawa-ice-cave",
-  "fuji-five-lakes-fuji-q-highland",
-  "fuji-five-lakes-hoto-fudo",
-  "fuji-five-lakes-yoshida-udon",
-  "fuji-five-lakes-yamanashi-fruit-stalls",
-  "kanazawa-kenroku-en",
-  "kanazawa-kanazawa-castle-park",
-  "kanazawa-higashi-chaya-district",
-  "kanazawa-21st-century-museum-of-contemporary-art",
-  "kanazawa-nagamachi-samurai-district",
-  "kanazawa-dt-suzuki-museum",
-  "kanazawa-omicho-market",
-  "kanazawa-mori-mori-sushi-omicho",
-  "kanazawa-hakuichi-gold-leaf-ice-cream",
-  "nikko-nikko-toshogu",
-  "nikko-nikko-shinkyo",
-  "nikko-nikko-rinnoji",
-  "nikko-nikko-futarasan",
-  "nikko-nikko-kanmangafuchi",
-  "nikko-nikko-kegon",
-  "nikko-nikko-chuzenji",
-  "nikko-nikko-senjogahara",
-  "nikko-nikko-yuba",
-  "nikko-nikko-soba",
-  "nikko-nikko-yokan",
-  "takayama-tak-sanmachi",
-  "takayama-tak-market",
-  "takayama-tak-jinya",
-  "takayama-tak-folkvillage",
-  "takayama-tak-festival",
-  "takayama-tak-shirakawago",
-  "takayama-tak-shinhotaka",
-  "takayama-tak-hidabeef",
-  "takayama-tak-ramen",
-  "takayama-tak-dango",
-  "naoshima-nao-chichu",
-  "naoshima-nao-pumpkin",
-  "naoshima-nao-benesse",
-  "naoshima-nao-arthouse",
-  "naoshima-nao-leeufan",
-  "naoshima-nao-bath",
-  "naoshima-nao-teshima",
-  "naoshima-nao-cafe",
-  "naoshima-nao-seafood",
-  "naoshima-nao-udon",
-  "kobe-kobe-harbor",
-  "kobe-kobe-kitano",
-  "kobe-kobe-nunobiki",
-  "kobe-kobe-rokko",
-  "kobe-kobe-ikuta",
-  "kobe-kobe-arima",
-  "kobe-kobe-himeji",
-  "kobe-kobe-beef",
-  "kobe-kobe-nankinmachi",
-  "kobe-kobe-akashiyaki",
-  "yokohama-yoko-minatomirai",
-  "yokohama-yoko-chinatown",
-  "yokohama-yoko-sankeien",
-  "yokohama-yoko-cupnoodles",
-  "yokohama-yoko-redbrick",
-  "yokohama-yoko-landmark",
-  "yokohama-yoko-kamakura",
-  "yokohama-yoko-nikuman",
-  "yokohama-yoko-iekei",
-  "yokohama-yoko-napolitan",
-  "paris-eiffel-tower",
-  "paris-arc-de-triomphe-and-the-champs-elysees",
-  "paris-catacombs-of-paris",
-  "paris-musee-de-lorangerie",
-  "london-buckingham-palace",
-  "london-st-pauls-cathedral",
-  "london-victoria-and-albert-museum",
-  "bangkok-benchakitti-park",
-  "istanbul-istiklal-avenue-and-taksim",
-  "istanbul-kadikoy-market-streets",
-  "rome-piazza-navona",
-  "rome-spanish-steps",
-  "rome-santa-maria-in-trastevere",
-  "new-york-central-park",
-  "new-york-metropolitan-museum-of-art",
-  "new-york-statue-of-liberty",
-  "new-york-brooklyn-bridge",
-  "new-york-times-square",
-  "new-york-9-11-memorial-and-museum",
-  "new-york-high-line",
-  "new-york-top-of-the-rock",
-  "new-york-empire-state-building",
-  "new-york-museum-of-modern-art",
-  "new-york-grand-central-terminal",
-  "new-york-american-museum-of-natural-history",
-  "dubai-al-fahidi-historical-district",
-  "dubai-museum-of-the-future",
-  "dubai-dubai-marina-walk",
-  "barcelona-la-rambla",
-  "barcelona-palau-de-la-musica-catalana",
-  "barcelona-barceloneta-beach",
-  "seoul-insadong",
-  "seoul-hongdae-streets",
-  "seoul-bongeunsa-temple",
-  "taipei-daan-forest-park",
-  "amsterdam-rijksmuseum",
-  "amsterdam-van-gogh-museum",
-  "amsterdam-anne-frank-house",
-  "amsterdam-canal-ring",
-  "amsterdam-zaanse-schans",
-  "amsterdam-dam-square-and-the-royal-palace",
-  "amsterdam-begijnhof",
-  "amsterdam-vondelpark",
-  "prague-charles-bridge",
-  "prague-prague-castle",
-  "prague-old-town-square",
-  "prague-josefov",
-  "prague-petrin-hill",
-  "prague-wenceslas-square",
-  "prague-riegrovy-sady",
-  "prague-vysehrad",
-  "madrid-prado-museum",
-  "madrid-royal-palace-of-madrid",
-  "madrid-retiro-park",
-  "madrid-plaza-mayor",
-  "madrid-reina-sofia-museum",
-  "madrid-toledo",
-  "madrid-thyssen-bornemisza-museum",
-  "madrid-temple-of-debod",
-  "madrid-malasana",
-  "vienna-schonbrunn-palace",
-  "vienna-st-stephens-cathedral",
-  "vienna-kunsthistorisches-museum",
-  "vienna-belvedere",
-  "vienna-hofburg",
-  "vienna-vienna-state-opera",
-  "vienna-wiener-riesenrad",
-  "florence-piazza-della-signoria-and-palazzo-vecchio",
-  "athens-temple-of-olympian-zeus",
-  "berlin-brandenburg-gate",
-  "berlin-reichstag-dome",
-  "berlin-holocaust-memorial",
-  "berlin-museum-island",
-  "berlin-east-side-gallery",
-  "berlin-berlin-wall-memorial",
-  "berlin-checkpoint-charlie",
-  "berlin-berlin-tv-tower",
-  "berlin-charlottenburg-palace",
-  "lisbon-belem-tower",
-  "lisbon-jeronimos-monastery",
-  "lisbon-sao-jorge-castle",
-  "lisbon-alfama",
-  "lisbon-sintra-and-pena-palace",
-  "lisbon-praca-do-comercio",
-  "lisbon-national-tile-museum",
-  "lisbon-tram-28",
-  "lisbon-lisbon-oceanarium",
-  "los-angeles-los-angeles-griffith",
-  "los-angeles-los-angeles-getty",
-  "los-angeles-los-angeles-venice",
-  "los-angeles-los-angeles-hollywood",
-  "los-angeles-los-angeles-universal",
-  "los-angeles-los-angeles-disneyland",
-  "los-angeles-los-angeles-santa-monica",
-  "san-francisco-golden-gate-bridge",
-  "san-francisco-alcatraz-island",
-  "san-francisco-cable-cars-lombard",
-  "san-francisco-chinatown-north-beach",
-  "san-francisco-ferry-building",
-  "san-francisco-muir-woods",
-  "san-francisco-painted-ladies",
-  "las-vegas-neon-museum",
-  "miami-miami-south-beach",
-  "miami-miami-wynwood",
-  "miami-miami-vizcaya",
-  "miami-miami-pamm",
-  "miami-miami-everglades",
-  "miami-miami-little-havana",
-  "toronto-toronto-cn-tower",
-  "toronto-toronto-rom",
-  "toronto-toronto-islands",
-  "toronto-toronto-kensington",
-  "toronto-toronto-niagara",
-  "toronto-toronto-distillery",
-  "toronto-toronto-ago",
-  "vancouver-stanley-park",
-  "vancouver-granville-island",
-  "vancouver-capilano-suspension-bridge-park",
-  "vancouver-grouse-mountain",
-  "vancouver-museum-of-anthropology",
-  "vancouver-gastown",
-  "montreal-montreal-old-town",
-  "montreal-montreal-notre-dame",
-  "montreal-montreal-mount-royal",
-  "montreal-montreal-plateau",
-  "montreal-montreal-quebec-city",
-  "montreal-montreal-oratory",
-  "montreal-montreal-mbam",
-  "montreal-montreal-jean-talon",
-  "sydney-sydney-opera-house",
-  "sydney-sydney-harbour-bridge",
-  "sydney-bondi-coogee-walk",
-  "sydney-manly-ferry",
-  "sydney-royal-botanic-garden",
-  "sydney-blue-mountains",
-  "melbourne-melbourne-hosier-lane",
-  "melbourne-melbourne-ngv",
-  "melbourne-melbourne-qvm",
-  "melbourne-melbourne-great-ocean-road",
-  "melbourne-melbourne-fed-square",
-  "melbourne-melbourne-botanic",
-  "melbourne-melbourne-mcg",
-  "melbourne-melbourne-st-kilda",
-  "melbourne-melbourne-phillip-island",
-  "bali-bali-uluwatu",
-  "bali-bali-tanah-lot",
-  "bali-bali-seminyak",
-  "bali-bali-nusa-penida",
-  "bali-bali-padang-padang",
-  "bali-bali-gwk",
-  "bali-bali-canggu",
-  "bali-sanur-beach-path",
-  "phuket-phang-nga-bay",
-  "phuket-phi-phi-islands",
-  "phuket-phuket-old-town",
-  "phuket-big-buddha",
-  "phuket-promthep-cape",
-  "phuket-kata-noi-beach",
-  "phuket-patong-beach",
-  "chiang-mai-warorot-market",
-  "chiang-mai-nimmanhaemin-road",
-  "hanoi-tran-quoc-pagoda",
-  "hoi-an-ancient-town",
-  "hoi-an-japanese-covered-bridge",
-  "hoi-an-my-son-sanctuary",
-  "hoi-an-an-bang-beach",
-  "hoi-an-lantern-boats",
-  "hoi-an-tra-que-vegetable-village",
-  "delhi-humayuns-tomb",
-  "delhi-red-fort",
-  "delhi-jama-masjid-chandni-chowk",
-  "delhi-qutub-minar",
-  "delhi-india-gate",
-  "delhi-gurudwara-bangla-sahib",
-  "agra-taj-mahal",
-  "agra-agra-fort",
-  "agra-baby-taj",
-  "agra-mehtab-bagh",
-  "agra-fatehpur-sikri",
-  "jaipur-amber-fort",
-  "jaipur-city-palace",
-  "jaipur-hawa-mahal",
-  "jaipur-jantar-mantar",
-  "jaipur-nahargarh-fort",
-  "mumbai-mumbai-gateway",
-  "mumbai-mumbai-cst",
-  "mumbai-mumbai-elephanta",
-  "mumbai-mumbai-marine-drive",
-  "mumbai-mumbai-csmvs",
-  "mumbai-mumbai-haji-ali",
-  "cairo-cairo-tower",
-  "rio-de-janeiro-copacabana-beach",
-  "cusco-rainbow-mountain-vinicunca",
-  "cancun-playa-delfines",
-  "cancun-isla-mujeres",
-  "cancun-cancun-musa",
-  "cancun-cancun-chichen-itza",
-  "cancun-cancun-museo-maya",
-  "cancun-cancun-downtown",
-  "beijing-sanlitun",
-  "shanghai-jingan-temple",
-  "xian-xian-terracotta",
-  "xian-xian-walls",
-  "xian-xian-mosque",
-  "xian-xian-museum",
-  "xian-xian-goose",
-  "xian-xian-bell",
-  "xian-xian-huashan",
-  "xian-xian-steles",
-  "budapest-hungarian-parliament-building",
-  "budapest-fishermans-bastion",
-  "budapest-szechenyi-thermal-bath",
-  "budapest-buda-castle",
-  "budapest-st-stephens-basilica",
-  "budapest-jewish-quarter-ruin-bars",
-  "edinburgh-edinburgh-castle",
-  "edinburgh-royal-mile",
-  "edinburgh-arthurs-seat",
-  "edinburgh-national-museum-of-scotland",
-  "edinburgh-calton-hill",
-  "edinburgh-palace-of-holyroodhouse",
-  "dublin-trinity-book-of-kells",
-  "dublin-guinness-storehouse",
-  "dublin-kilmainham-gaol",
-  "dublin-st-patricks-cathedral",
-  "dublin-national-museum-archaeology",
-  "dublin-howth-cliff-walk",
-  "copenhagen-nyhavn",
-  "copenhagen-tivoli-gardens",
-  "copenhagen-rosenborg-castle",
-  "copenhagen-christiansborg-palace",
-  "copenhagen-little-mermaid",
-  "copenhagen-freetown-christiania",
-  "reykjavik-hallgrimskirkja",
-  "reykjavik-golden-circle",
-  "reykjavik-south-coast",
-  "reykjavik-harpa-sun-voyager",
-  "reykjavik-blue-lagoon",
-  "reykjavik-northern-lights",
-  "munich-munich-marienplatz",
-  "munich-munich-residenz",
-  "munich-munich-english-garden",
-  "munich-munich-neuschwanstein",
-  "munich-munich-nymphenburg",
-  "munich-munich-deutsches-museum",
-  "munich-munich-dachau",
-  "jerusalem-western-wall",
-  "jerusalem-church-of-the-holy-sepulchre",
-  "jerusalem-jerusalem-al-aqsa",
-  "jerusalem-jerusalem-old-city",
-  "jerusalem-jerusalem-bethlehem",
-  "jerusalem-jerusalem-masada-dead-sea",
-  "jerusalem-mount-of-olives",
-  "jerusalem-yad-vashem",
-  "petra-siq-treasury",
-  "petra-monastery",
-  "petra-wadi-rum",
-  "petra-royal-tombs",
-  "petra-high-place-of-sacrifice",
-  "petra-petra-by-night",
-  "doha-doha-mia",
-  "doha-doha-national-museum",
-  "doha-doha-souq-waqif",
-  "doha-doha-inland-sea",
-  "doha-doha-corniche",
-  "doha-doha-katara",
-  "doha-doha-pearl",
-  "abu-dhabi-abu-dhabi-grand-mosque",
-  "abu-dhabi-abu-dhabi-louvre",
-  "abu-dhabi-abu-dhabi-qasr-al-watan",
-  "abu-dhabi-abu-dhabi-qasr-al-hosn",
-  "abu-dhabi-abu-dhabi-mangroves",
-  "abu-dhabi-abu-dhabi-saadiyat",
-  "abu-dhabi-abu-dhabi-yas",
-  "queenstown-skyline-gondola",
-  "queenstown-milford-sound",
-  "queenstown-kawarau-bridge-bungy",
-  "queenstown-queenstown-hill",
-  "queenstown-glenorchy-drive",
-  "queenstown-arrowtown",
-  "washington-dc-washington-dc-lincoln-memorial",
-  "washington-dc-washington-dc-air-and-space",
-  "washington-dc-washington-dc-nmaahc",
-  "washington-dc-washington-dc-capitol",
-  "washington-dc-washington-dc-library-of-congress",
-  "washington-dc-washington-dc-georgetown",
-  "washington-dc-washington-dc-arlington",
-  "chicago-chicago-millennium-park",
-  "chicago-chicago-art-institute",
-  "chicago-chicago-architecture-cruise",
-  "chicago-chicago-willis-tower",
-  "chicago-chicago-navy-pier",
-  "chicago-chicago-field-museum",
-  "chicago-chicago-wrigley-field"
- ],
+ "picks": {
+  "kyoto-teramachi": {
+   "file": "Japan 2010 DSCN3431 (5372685527).jpg",
+   "local": true
+  },
+  "kyoto-nijo": {
+   "file": "Nijo Castle.jpg",
+   "local": true
+  },
+  "tokyo-skytree": {
+   "file": "Asahi Breweries headquarters building with the Asahi Flame and Skytree at blue hour with full moon, Sumida-ku, Tokyo, Japan.jpg",
+   "local": true
+  },
+  "tokyo-tokyo-tower": {
+   "file": "Tokyo Tower, Minato City.jpg",
+   "local": true
+  },
+  "tokyo-imperial-palace-east-gardens": {
+   "file": "皇居東御苑 East Gardens of the Imperial Palace - panoramio (1).jpg",
+   "local": true
+  },
+  "osaka-umeda": {
+   "file": "Umeda Sky Buildng.jpg",
+   "local": true
+  },
+  "osaka-shinsaibashi": {
+   "file": "Shinsaibashi Shopping Arcade, Shinsaibashi (43477565784).jpg",
+   "local": true
+  },
+  "osaka-castle": {
+   "file": "Osaka Castle Nishinomaru Garden April 2005.JPG",
+   "local": true
+  },
+  "nara-naramachi": {
+   "file": "Naramachii01n3200.jpg",
+   "local": true
+  },
+  "istanbul-hagia-sophia": {
+   "file": "Hagia Sophia Mars 2013.jpg",
+   "local": true
+  },
+  "istanbul-blue-mosque": {
+   "file": "Sultan Ahmed Mosque 2022 5.jpg",
+   "local": true
+  },
+  "istanbul-bosphorus-ferry-from-eminonu": {
+   "file": "İstanbul Şehir hatları vapur IMG 0621.jpg",
+   "local": true
+  },
+  "bangkok-wat-arun": {
+   "file": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 05.jpg",
+   "local": true
+  },
+  "bangkok-king-power-mahanakhon-skywalk": {
+   "file": "Maha Nakhon Building from street.jpg",
+   "local": true
+  },
+  "london-national-gallery": {
+   "file": "Entrance hall of the National Gallery, looking south.jpg",
+   "local": true
+  },
+  "london-westminster-and-big-ben-walk": {
+   "file": "Palace of Westminster seen from the north bank of the Thames, London.jpg",
+   "local": true
+  },
+  "dubai-burj-khalifa-observation-decks": {
+   "file": "Emirates - panoramio (89).jpg",
+   "local": true
+  },
+  "dubai-dubai-frame": {
+   "file": "DONIS Dubai Frame Nighttime.jpg",
+   "local": true
+  },
+  "dubai-global-village": {
+   "file": "Global village dubai.jpg",
+   "local": true
+  },
+  "singapore-gardens-by-the-bay": {
+   "file": "Singapore Supertree-Grove-in-The-Gardens-01.jpg",
+   "local": true
+  },
+  "singapore-jewel-changi-airport": {
+   "file": "Rain Vortex Jewel Changi Airport.jpg",
+   "local": true
+  },
+  "hong-kong-victoria-peak": {
+   "file": "Hong Kong Skyscrapers.jpg",
+   "local": true
+  },
+  "hong-kong-avenue-of-stars": {
+   "file": "Avenue of Stars Hong Kong Bruce Lee Statue.jpg",
+   "local": true
+  },
+  "kuala-lumpur-petronas-twin-towers": {
+   "file": "Menara Berkembar Petronas, Kuala Lumpur, Malaysia (Unsplash).jpg",
+   "local": true
+  },
+  "seoul-gyeongbokgung-palace": {
+   "file": "Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg",
+   "local": true
+  },
+  "seoul-changdeokgung-palace": {
+   "file": "Exterior view of Seongjeonggak with blue sky at Changdeokgung Palace in Seoul.jpg",
+   "local": true
+  },
+  "taipei-taipei-101-observatory": {
+   "file": "Taipei Taiwan Taipei-101-Tower-01.jpg",
+   "local": true
+  },
+  "taipei-beitou-hot-spring-district": {
+   "file": "Thermal Valley.jpg",
+   "local": true
+  },
+  "florence-ponte-vecchio": {
+   "file": "Ponte Vecchio Arno Florence.jpg",
+   "local": true
+  },
+  "florence-piazzale-michelangelo": {
+   "file": "Cattedrale di Santa Maria del Fiore, Kathedrale von Florenz - panoramio.jpg",
+   "local": true
+  },
+  "athens-panathenaic-stadium": {
+   "file": "Panathenaic Stadium, Athens, 20240601 1007 0050.jpg",
+   "local": true
+  },
+  "athens-acropolis-and-parthenon": {
+   "file": "1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg",
+   "local": true
+  },
+  "athens-plaka-lanes": {
+   "file": "Building in Plaka, Athens, Greece.jpg",
+   "local": true
+  },
+  "santorini-ancient-thera": {
+   "file": "Alt-Thera 05.jpg",
+   "local": true
+  },
+  "santorini-kamari-black-sand-beach": {
+   "file": "Kamari Beach, Santorini, Greece - panoramio (1).jpg",
+   "local": true
+  },
+  "chiang-mai-wat-umong": {
+   "file": "Wat Umong (I).jpg",
+   "local": true
+  },
+  "hanoi-hanoi-old-quarter": {
+   "file": "Phố Hàng Mã, Hà Nội 001.JPG",
+   "local": true
+  },
+  "ho-chi-minh-city-bitexco-financial-tower-skydeck": {
+   "file": "Saigon Skydeck (53547463533).jpg",
+   "local": true
+  },
+  "siem-reap-bayon": {
+   "file": "Angkor - Bayon - 005 Tower Faces (8580723963).jpg",
+   "local": true
+  },
+  "cairo-giza-pyramids-and-sphinx": {
+   "file": "Great Sphinx of Giza, Giza, Egypt4.jpg",
+   "local": true
+  },
+  "cairo-al-azhar-park": {
+   "file": "Azhar Park.jpg",
+   "local": true
+  },
+  "cairo-cairo-citadel": {
+   "file": "Flickr - HuTect ShOts - Citadel of Salah El.Din and Masjid Muhammad Ali قلعة صلاح الدين الأيوبي ومسجد محمد علي - Cairo - Egypt - 17 04 2010 (4).jpg",
+   "local": true
+  },
+  "cape-town-table-mountain": {
+   "file": "Table Mountain DanieVDM.jpg",
+   "local": true
+  },
+  "rio-de-janeiro-christ": {
+   "file": "Christ the Redeemer - Cristo Redentor.jpg",
+   "local": true
+  },
+  "rio-de-janeiro-ipanema": {
+   "file": "Ipanema and Leblon as seen from Morro Dois Irmãos, with Lagoa and Cantagalo in the background, Rio de Janeiro, Brazil.jpg",
+   "local": true
+  },
+  "rio-de-janeiro-selaron": {
+   "file": "Colorful Selaron Stairs 3.jpg",
+   "local": true
+  },
+  "rio-de-janeiro-parque-lage": {
+   "file": "Parque Lage, Rio de Janeiro Project 2345 01.jpg",
+   "local": true
+  },
+  "buenos-aires-ateneo": {
+   "file": "El Ateneo Grand Splendid, Buenos Aires (38796014605).jpg",
+   "local": true
+  },
+  "cusco-maras": {
+   "file": "Salineras de Maras, Maras, Perú, 2015-07-30, DD 12.JPG",
+   "local": true
+  },
+  "cusco-historic-centre": {
+   "file": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73.JPG",
+   "local": true
+  },
+  "cusco-pisac": {
+   "file": "Pisaq, Overlook - 54686746258.jpg",
+   "local": true
+  },
+  "beijing-badaling-great-wall": {
+   "file": "Badaling China Great-Wall-of-China-01.jpg",
+   "local": true
+  },
+  "shanghai-shanghai-tower-observation-deck": {
+   "file": "Yangtze River and SWFC from Shanghai Tower.jpg",
+   "local": true
+  },
+  "shanghai-oriental-pearl-tower": {
+   "file": "Shanghai Oriental Pearl Tower-20150516-RM-123453.jpg",
+   "local": true
+  }
+ },
  "candidates": [
-  "kyoto-teramachi",
-  "kyoto-nijo",
-  "tokyo-skytree",
-  "tokyo-tokyo-tower",
-  "tokyo-imperial-palace-east-gardens",
-  "osaka-umeda",
-  "osaka-shinsaibashi",
-  "osaka-castle",
-  "nara-naramachi",
-  "istanbul-hagia-sophia",
-  "istanbul-blue-mosque",
-  "istanbul-bosphorus-ferry-from-eminonu",
+  "kathmandu-patan-durbar-square",
+  "kathmandu-kathmandu-durbar-square",
+  "kathmandu-bhaktapur-durbar-square",
+  "kathmandu-swayambhunath",
+  "chania-elafonisi-beach-excursion",
+  "chania-balos-lagoon-excursion",
+  "venice-cannaregio-cicchetti",
+  "la-paz-killi-killi",
+  "santiago-plaza-armas",
+  "cartagena-walls",
+  "cartagena-san-felipe",
+  "quito-old-town",
+  "quito-alabado",
+  "rio-de-janeiro-hippie-fair",
+  "puerto-iguazu-garganta",
+  "puerto-iguazu-boat",
+  "puerto-iguazu-macuco",
+  "fez-bou-inania-madrasa",
+  "fez-bab-boujloud",
+  "fez-fes-el-bali-medina",
+  "springdale-canyon-overlook",
+  "medellin-guatape",
+  "cartagena-la-popa",
+  "moab-sand-flats",
+  "moab-mesa-arch",
   "istanbul-galata-tower",
-  "bangkok-wat-arun",
-  "bangkok-king-power-mahanakhon-skywalk",
-  "london-national-gallery",
-  "london-westminster-and-big-ben-walk",
-  "dubai-burj-khalifa-observation-decks",
-  "dubai-dubai-frame",
-  "dubai-global-village",
-  "singapore-gardens-by-the-bay",
-  "singapore-jewel-changi-airport",
-  "hong-kong-victoria-peak",
-  "hong-kong-avenue-of-stars",
-  "kuala-lumpur-petronas-twin-towers",
   "kuala-lumpur-kl-tower",
   "seoul-n-seoul-tower",
-  "seoul-gyeongbokgung-palace",
-  "seoul-changdeokgung-palace",
-  "taipei-taipei-101-observatory",
-  "taipei-beitou-hot-spring-district",
-  "florence-ponte-vecchio",
-  "florence-piazzale-michelangelo",
-  "athens-panathenaic-stadium",
-  "athens-acropolis-and-parthenon",
-  "athens-plaka-lanes",
-  "santorini-ancient-thera",
-  "santorini-kamari-black-sand-beach",
-  "chiang-mai-wat-umong",
-  "hanoi-hanoi-old-quarter",
-  "ho-chi-minh-city-bitexco-financial-tower-skydeck",
-  "siem-reap-bayon",
-  "cairo-giza-pyramids-and-sphinx",
-  "cairo-al-azhar-park",
-  "cairo-cairo-citadel",
   "luxor-luxor-temple",
   "luxor-temple-of-hatshepsut",
-  "cape-town-table-mountain",
-  "rio-de-janeiro-christ",
-  "rio-de-janeiro-ipanema",
-  "rio-de-janeiro-selaron",
-  "rio-de-janeiro-parque-lage",
   "buenos-aires-recoleta",
-  "buenos-aires-ateneo",
   "buenos-aires-plaza-mayo",
   "lima-larco",
-  "cusco-maras",
-  "cusco-historic-centre",
-  "cusco-pisac",
-  "beijing-badaling-great-wall",
   "beijing-forbidden-city-palace-museum",
-  "shanghai-shanghai-tower-observation-deck",
-  "shanghai-oriental-pearl-tower"
+  "mecca-mecca-masjid-al-haram",
+  "tokyo-harajuku-and-takeshita-street",
+  "tokyo-mount-takao",
+  "tokyo-tsukishima-monja-street",
+  "kyoto-kyoto-imperial-palace",
+  "kyoto-hirobun-nagashi-somen",
+  "kyoto-hyotei",
+  "osaka-hajime",
+  "fuji-five-lakes-lake-kawaguchi",
+  "fuji-five-lakes-fuji-subaru-line-5th-station",
+  "nikko-nikko-kanmangafuchi",
+  "takayama-tak-sanmachi",
+  "naoshima-nao-pumpkin",
+  "kobe-kobe-rokko",
+  "yokohama-yoko-nikuman",
+  "new-york-empire-state-building",
+  "barcelona-la-rambla",
+  "miami-miami-wynwood",
+  "madrid-retiro-park",
+  "dubai-museum-of-the-future",
+  "vancouver-stanley-park",
+  "montreal-montreal-mount-royal",
+  "montreal-montreal-jean-talon",
+  "sydney-manly-ferry",
+  "hoi-an-my-son-sanctuary",
+  "hoi-an-lantern-boats",
+  "hoi-an-tra-que-vegetable-village",
+  "hoi-an-ancient-town",
+  "copenhagen-little-mermaid",
+  "munich-munich-residenz",
+  "munich-munich-dachau",
+  "munich-munich-deutsches-museum",
+  "mumbai-mumbai-gateway",
+  "abu-dhabi-abu-dhabi-grand-mosque",
+  "abu-dhabi-abu-dhabi-yas",
+  "doha-doha-pearl",
+  "doha-doha-inland-sea",
+  "petra-petra-by-night",
+  "petra-siq-treasury",
+  "reykjavik-golden-circle"
  ],
  "queries": {
-  "kyoto-teramachi": [
-   "Teramachi Kyoto arcade",
-   "Shinkyogoku Kyoto"
+  "kathmandu-patan-durbar-square": [
+   "Patan Durbar Square Krishna Mandir",
+   "Patan Durbar Square"
   ],
-  "kyoto-nijo": [
-   "Nijo Castle Ninomaru Palace",
-   "Nijo Castle Karamon"
+  "kathmandu-kathmandu-durbar-square": [
+   "Kathmandu Durbar Square Taleju",
+   "Hanuman Dhoka Kathmandu",
+   "Basantapur Durbar Square"
   ],
-  "tokyo-skytree": [
-   "Tokyo Skytree Sumida river",
-   "Tokyo Skytree"
+  "kathmandu-bhaktapur-durbar-square": [
+   "Nyatapola Temple Bhaktapur",
+   "Bhaktapur Durbar Square"
   ],
-  "tokyo-tokyo-tower": [
-   "Tokyo Tower Zojoji",
-   "Tokyo Tower"
+  "kathmandu-swayambhunath": [
+   "Swayambhunath stupa Kathmandu"
   ],
-  "tokyo-imperial-palace-east-gardens": [
-   "Tokyo Imperial Palace East Garden",
-   "Fujimi-yagura Tokyo Imperial Palace"
+  "chania-elafonisi-beach-excursion": [
+   "Elafonissi beach Crete",
+   "Elafonisi lagoon pink sand"
   ],
-  "osaka-umeda": [
-   "Umeda Sky Building",
-   "Umeda Sky Building Osaka"
+  "chania-balos-lagoon-excursion": [
+   "Balos lagoon Crete",
+   "Balos Gramvousa"
   ],
-  "osaka-shinsaibashi": [
-   "Shinsaibashi-suji",
-   "Shinsaibashi shopping arcade Osaka"
+  "venice-cannaregio-cicchetti": [
+   "Cicchetti Venezia",
+   "Fondamenta della Misericordia Venezia",
+   "Cannaregio canal Venice"
   ],
-  "osaka-castle": [
-   "Osaka Castle tower"
+  "la-paz-killi-killi": [
+   "Mirador Killi Killi La Paz",
+   "La Paz Bolivia Illimani"
   ],
-  "nara-naramachi": [
-   "Naramachi Nara",
-   "Naramachi traditional house"
+  "santiago-plaza-armas": [
+   "Plaza de Armas Santiago Chile cathedral",
+   "Santiago Metropolitan Cathedral"
   ],
-  "istanbul-hagia-sophia": [
-   "Hagia Sophia Istanbul exterior",
-   "Hagia Sophia"
+  "cartagena-walls": [
+   "Cartagena Colombia walled city",
+   "Murallas de Cartagena de Indias",
+   "Torre del Reloj Cartagena"
   ],
-  "istanbul-blue-mosque": [
-   "Sultan Ahmed Mosque Istanbul",
-   "Sultanahmet Camii"
+  "cartagena-san-felipe": [
+   "Castillo San Felipe de Barajas Cartagena"
   ],
-  "istanbul-bosphorus-ferry-from-eminonu": [
-   "Istanbul ferry Bosphorus",
-   "Şehir Hatları vapur"
+  "quito-old-town": [
+   "Plaza Grande Quito",
+   "Iglesia de San Francisco Quito"
+  ],
+  "quito-alabado": [
+   "Casa del Alabado museo Quito"
+  ],
+  "rio-de-janeiro-hippie-fair": [
+   "Feira Hippie de Ipanema",
+   "Feira hippie Ipanema Praça General Osório"
+  ],
+  "puerto-iguazu-garganta": [
+   "Garganta del Diablo Iguazú",
+   "Devil's Throat Iguazu Falls"
+  ],
+  "puerto-iguazu-boat": [
+   "Iguazu Falls boat",
+   "Iguazú lancha cataratas"
+  ],
+  "puerto-iguazu-macuco": [
+   "Salto Arrechea Iguazú",
+   "Sendero Macuco Iguazú",
+   "Iguazu rainforest trail"
+  ],
+  "fez-bou-inania-madrasa": [
+   "Bou Inania Madrasa Fez",
+   "Bou Inania Fes courtyard"
+  ],
+  "fez-bab-boujloud": [
+   "Bab Bou Jeloud Fez",
+   "Bab Boujloud blue gate"
+  ],
+  "fez-fes-el-bali-medina": [
+   "Fes el Bali medina view",
+   "Fez medina panorama"
+  ],
+  "springdale-canyon-overlook": [
+   "Canyon Overlook Trail Zion",
+   "Zion Canyon Overlook"
+  ],
+  "medellin-guatape": [
+   "Piedra del Peñol",
+   "El Peñón de Guatapé"
+  ],
+  "cartagena-la-popa": [
+   "Convento de la Popa Cartagena"
+  ],
+  "moab-sand-flats": [
+   "Slickrock Trail Moab",
+   "Sand Flats Recreation Area"
+  ],
+  "moab-mesa-arch": [
+   "Mesa Arch sunrise",
+   "Mesa Arch Canyonlands"
   ],
   "istanbul-galata-tower": [
-   "Galata Tower"
-  ],
-  "bangkok-wat-arun": [
-   "Wat Arun Chao Phraya",
-   "Wat Arun"
-  ],
-  "bangkok-king-power-mahanakhon-skywalk": [
-   "MahaNakhon tower Bangkok",
-   "King Power Mahanakhon"
-  ],
-  "london-national-gallery": [
-   "National Gallery London Trafalgar Square"
-  ],
-  "london-westminster-and-big-ben-walk": [
-   "Palace of Westminster Thames",
-   "Big Ben Westminster Bridge"
-  ],
-  "dubai-burj-khalifa-observation-decks": [
-   "Burj Khalifa",
-   "Burj Khalifa Dubai lake"
-  ],
-  "dubai-dubai-frame": [
-   "Dubai Frame"
-  ],
-  "dubai-global-village": [
-   "Global Village Dubai"
-  ],
-  "singapore-gardens-by-the-bay": [
-   "Supertree Grove Gardens by the Bay",
-   "Gardens by the Bay Singapore"
-  ],
-  "singapore-jewel-changi-airport": [
-   "Rain Vortex Jewel Changi",
-   "Jewel Changi Airport interior"
-  ],
-  "hong-kong-victoria-peak": [
-   "Hong Kong from Victoria Peak",
-   "Victoria Peak skyline night"
-  ],
-  "hong-kong-avenue-of-stars": [
-   "Avenue of Stars Hong Kong",
-   "Bruce Lee statue Avenue of Stars",
-   "Tsim Sha Tsui promenade skyline"
-  ],
-  "kuala-lumpur-petronas-twin-towers": [
-   "Petronas Towers"
+   "Galata Tower exterior Istanbul",
+   "Galata Kulesi Karaköy skyline Golden Horn"
   ],
   "kuala-lumpur-kl-tower": [
-   "Kuala Lumpur Tower",
-   "Menara Kuala Lumpur"
+   "KL Tower Bukit Nanas",
+   "Menara KL telecommunications tower"
   ],
   "seoul-n-seoul-tower": [
-   "N Seoul Tower Namsan",
-   "N Seoul Tower"
-  ],
-  "seoul-gyeongbokgung-palace": [
-   "Geunjeongjeon Gyeongbokgung",
-   "Gyeonghoeru"
-  ],
-  "seoul-changdeokgung-palace": [
-   "Changdeokgung Injeongjeon",
-   "Huwon Buyongji Changdeokgung"
-  ],
-  "taipei-taipei-101-observatory": [
-   "Taipei 101",
-   "Taipei 101 skyline"
-  ],
-  "taipei-beitou-hot-spring-district": [
-   "Beitou Thermal Valley",
-   "Beitou Hot Spring Museum"
-  ],
-  "florence-ponte-vecchio": [
-   "Ponte Vecchio Florence"
-  ],
-  "florence-piazzale-michelangelo": [
-   "Florence from Piazzale Michelangelo",
-   "Piazzale Michelangelo view"
-  ],
-  "athens-panathenaic-stadium": [
-   "Panathenaic Stadium",
-   "Kallimarmaro"
-  ],
-  "athens-acropolis-and-parthenon": [
-   "Parthenon Athens",
-   "Erechtheion Caryatids",
-   "Acropolis Athens"
-  ],
-  "athens-plaka-lanes": [
-   "Plaka Athens",
-   "Anafiotika Athens"
-  ],
-  "santorini-ancient-thera": [
-   "Ancient Thera ruins",
-   "Ancient Thera Santorini"
-  ],
-  "santorini-kamari-black-sand-beach": [
-   "Kamari beach Santorini",
-   "Kamari Santorini black sand"
-  ],
-  "chiang-mai-wat-umong": [
-   "Wat Umong",
-   "Wat Umong chedi"
-  ],
-  "hanoi-hanoi-old-quarter": [
-   "Hanoi Old Quarter street",
-   "Hanoi Old Quarter",
-   "Hàng Mã Hanoi"
-  ],
-  "ho-chi-minh-city-bitexco-financial-tower-skydeck": [
-   "Bitexco Financial Tower",
-   "Bitexco Saigon skyline"
-  ],
-  "siem-reap-bayon": [
-   "Bayon faces",
-   "Bayon Angkor Thom"
-  ],
-  "cairo-giza-pyramids-and-sphinx": [
-   "Great Sphinx of Giza pyramid",
-   "Sphinx Giza"
-  ],
-  "cairo-al-azhar-park": [
-   "Al-Azhar Park Cairo"
-  ],
-  "cairo-cairo-citadel": [
-   "Mosque of Muhammad Ali Cairo Citadel",
-   "Cairo Citadel"
+   "Namsan Tower Seoul day",
+   "YTN Seoul Tower Namsan mountain"
   ],
   "luxor-luxor-temple": [
-   "Luxor Temple pylon obelisk",
-   "Luxor Temple colonnade"
+   "Luxor Temple entrance pylon",
+   "Luxor Temple night",
+   "Temple de Louxor pylône obélisque"
   ],
   "luxor-temple-of-hatshepsut": [
-   "Mortuary Temple of Hatshepsut",
-   "Deir el-Bahari Hatshepsut"
-  ],
-  "cape-town-table-mountain": [
-   "Table Mountain Bloubergstrand",
-   "Table Mountain cable car"
-  ],
-  "rio-de-janeiro-christ": [
-   "Cristo Redentor Corcovado",
-   "Christ the Redeemer Rio"
-  ],
-  "rio-de-janeiro-ipanema": [
-   "Ipanema beach Dois Irmãos",
-   "Arpoador Ipanema"
-  ],
-  "rio-de-janeiro-selaron": [
-   "Escadaria Selarón",
-   "Selarón steps Lapa"
-  ],
-  "rio-de-janeiro-parque-lage": [
-   "Parque Lage palacete",
-   "Parque Lage pool Corcovado"
+   "Hatshepsut temple terraces cliffs",
+   "Djeser-Djeseru",
+   "Deir el-Bahari temple general view"
   ],
   "buenos-aires-recoleta": [
-   "La Recoleta Cemetery",
-   "Cementerio de la Recoleta"
-  ],
-  "buenos-aires-ateneo": [
-   "El Ateneo Grand Splendid interior",
-   "Librería El Ateneo Grand Splendid"
+   "Recoleta Cemetery mausoleums avenue",
+   "Recoleta cemetery Buenos Aires tombs"
   ],
   "buenos-aires-plaza-mayo": [
-   "Casa Rosada Buenos Aires",
-   "Plaza de Mayo Casa Rosada"
+   "Casa Rosada facade",
+   "Casa Rosada Buenos Aires day"
   ],
   "lima-larco": [
-   "Museo Larco Lima",
-   "Larco Museum garden"
-  ],
-  "cusco-maras": [
-   "Salineras de Maras",
-   "Maras salt ponds"
-  ],
-  "cusco-historic-centre": [
-   "Plaza de Armas Cusco",
-   "Cusco Cathedral"
-  ],
-  "cusco-pisac": [
-   "Pisac ruins terraces",
-   "Písac Inca"
-  ],
-  "beijing-badaling-great-wall": [
-   "Badaling Great Wall"
+   "Museo Larco exterior",
+   "Museo Larco jardín bougainvillea"
   ],
   "beijing-forbidden-city-palace-museum": [
-   "Hall of Supreme Harmony Forbidden City",
-   "Forbidden City Beijing"
+   "Forbidden City Taihedian",
+   "Forbidden City Meridian Gate",
+   "Forbidden City from Jingshan"
   ],
-  "shanghai-shanghai-tower-observation-deck": [
-   "Shanghai Tower",
-   "Shanghai Tower Lujiazui skyline"
+  "mecca-mecca-masjid-al-haram": [
+   "Kaaba",
+   "Kaaba tawaf Masjid al-Haram"
   ],
-  "shanghai-oriental-pearl-tower": [
-   "Oriental Pearl Tower",
-   "Oriental Pearl Tower Shanghai"
+  "tokyo-harajuku-and-takeshita-street": [
+   "Takeshita Street Harajuku",
+   "Takeshita-dori"
+  ],
+  "tokyo-mount-takao": [
+   "Mount Takao Yakuo-in",
+   "Mount Takao view Fuji",
+   "Takaosan"
+  ],
+  "tokyo-tsukishima-monja-street": [
+   "Monjayaki",
+   "Tsukishima Monja Street",
+   "Tsukishima Nishinaka-dori"
+  ],
+  "kyoto-kyoto-imperial-palace": [
+   "Kyoto Imperial Palace Shishinden",
+   "Kyoto Gosho Kenreimon"
+  ],
+  "kyoto-hirobun-nagashi-somen": [
+   "Nagashi somen",
+   "Kibune kawadoko"
+  ],
+  "kyoto-hyotei": [
+   "Kaiseki Kyoto",
+   "Kaiseki ryori"
+  ],
+  "osaka-hajime": [
+   "Fine dining dish plate",
+   "Haute cuisine plate French Japan"
+  ],
+  "fuji-five-lakes-lake-kawaguchi": [
+   "Lake Kawaguchi Mount Fuji",
+   "Kawaguchiko Fuji cherry"
+  ],
+  "fuji-five-lakes-fuji-subaru-line-5th-station": [
+   "Fuji Subaru Line 5th Station",
+   "Mount Fuji fifth station Yoshida"
+  ],
+  "nikko-nikko-kanmangafuchi": [
+   "Kanmangafuchi Jizo",
+   "Kanmangafuchi Nikko Bake Jizo"
+  ],
+  "takayama-tak-sanmachi": [
+   "Takayama Sanmachi street",
+   "Takayama old town Kamisannomachi"
+  ],
+  "naoshima-nao-pumpkin": [
+   "Naoshima pumpkin",
+   "Naoshima Kusama pumpkin pier"
+  ],
+  "kobe-kobe-rokko": [
+   "Kobe night view Rokko",
+   "Kobe night view Kikuseidai Maya"
+  ],
+  "yokohama-yoko-nikuman": [
+   "Nikuman",
+   "Yokohama Chinatown steamed bun"
+  ],
+  "new-york-empire-state-building": [
+   "Empire State Building",
+   "Empire State Building from Top of the Rock"
+  ],
+  "barcelona-la-rambla": [
+   "La Rambla Barcelona",
+   "Las Ramblas Barcelona trees"
+  ],
+  "miami-miami-wynwood": [
+   "Wynwood Walls mural",
+   "Wynwood Miami street art"
+  ],
+  "madrid-retiro-park": [
+   "Retiro Park Madrid pond Alfonso XII monument",
+   "Palacio de Cristal Retiro"
+  ],
+  "dubai-museum-of-the-future": [
+   "Museum of the Future Dubai"
+  ],
+  "vancouver-stanley-park": [
+   "Stanley Park seawall Vancouver",
+   "Siwash Rock Stanley Park",
+   "Stanley Park aerial Vancouver"
+  ],
+  "montreal-montreal-mount-royal": [
+   "Montreal from Mount Royal Kondiaronk",
+   "Mount Royal chalet Montreal skyline"
+  ],
+  "montreal-montreal-jean-talon": [
+   "Jean-Talon Market Montreal",
+   "Marché Jean-Talon fruits"
+  ],
+  "sydney-manly-ferry": [
+   "Manly ferry Sydney Harbour",
+   "Freshwater class ferry Sydney Opera House"
+  ],
+  "hoi-an-my-son-sanctuary": [
+   "Mỹ Sơn temple ruins",
+   "My Son Sanctuary Vietnam Cham towers"
+  ],
+  "hoi-an-lantern-boats": [
+   "Hoi An lantern boats river night",
+   "Hội An sông Hoài thuyền đèn",
+   "Hoi An river night"
+  ],
+  "hoi-an-tra-que-vegetable-village": [
+   "Trà Quế vegetable village",
+   "Tra Que Hoi An garden"
+  ],
+  "hoi-an-ancient-town": [
+   "Hoi An old town street lanterns",
+   "Hội An phố cổ"
+  ],
+  "copenhagen-little-mermaid": [
+   "Kastellet Copenhagen",
+   "Kastellet windmill Copenhagen"
+  ],
+  "munich-munich-residenz": [
+   "Antiquarium Residenz München",
+   "Munich Residenz facade",
+   "Residenz München Hofgarten"
+  ],
+  "munich-munich-dachau": [
+   "Dachau concentration camp memorial gate",
+   "Dachau memorial site"
+  ],
+  "munich-munich-deutsches-museum": [
+   "Deutsches Museum München Isar",
+   "Deutsches Museum Museumsinsel"
+  ],
+  "mumbai-mumbai-gateway": [
+   "Gateway of India Mumbai",
+   "Gateway of India Taj Mahal Palace"
+  ],
+  "abu-dhabi-abu-dhabi-grand-mosque": [
+   "Sheikh Zayed Grand Mosque",
+   "Sheikh Zayed Mosque courtyard"
+  ],
+  "abu-dhabi-abu-dhabi-yas": [
+   "Ferrari World Yas Island",
+   "Yas Marina hotel"
+  ],
+  "doha-doha-pearl": [
+   "The Pearl Qatar marina",
+   "Qanat Quartier Pearl Qatar",
+   "Porto Arabia Doha"
+  ],
+  "doha-doha-inland-sea": [
+   "Khor al Adaid dunes",
+   "Qatar desert dunes inland sea"
+  ],
+  "petra-petra-by-night": [
+   "Petra by Night Treasury candles"
+  ],
+  "petra-siq-treasury": [
+   "Al Khazneh Petra Siq",
+   "Petra Treasury day"
+  ],
+  "reykjavik-golden-circle": [
+   "Gullfoss waterfall",
+   "Gullfoss"
   ]
  }
 }
