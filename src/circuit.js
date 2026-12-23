@@ -183,12 +183,16 @@ function crcNotes(st) {
       ),
     day = st.from || (crcJoins() && S.startDate) || '',
     m = day && Number(day.slice(5, 7));
-  if (st.way.warn) note(...st.way.warn, true);
   for (const w of st.d.warn) if (w.m.includes(m)) note(w.ico, w.b, w.t, w.bad);
   for (const f of st.d.fest)
     if (st.from && f.on >= st.from && f.on <= st.end) note('calendar', '', f.t);
   return out.join('');
 }
+// Said right where the way was picked, not up under the cover.
+const crcWarn = ({ way: { warn } }) =>
+  warn
+    ? `<p class="jn-note bad">${icon(warn[0])}<span><b>${esc(warn[1])}</b> ${esc(warn[2])}</span></p>`
+    : '';
 function crcPlanHtml(st) {
   if (st.on && crcFits(st))
     return `<a class="btn light" href="#/trip">${icon('check')} On your trip. Open it</a>`;
@@ -220,7 +224,7 @@ function renderCircuit(params, keep = null) {
     set = crcAll().from || st.on;
   document.title = `${d.name} · Tandem Roads`;
   $('#app').innerHTML =
-    `<div class="wrap jn-page"><section class="cityhero jn-hero">${photoTag(CRC_CITY, '', false)}<span class="hero-credit">${photoCredit(CRC_CITY)}</span><div class="cityherotext"><h1>${esc(d.name)}</h1><p>${esc(st.from ? tpRange(st.from, st.end) : d.lede)}</p></div></section>${onTrip ? nuHtml() : ''}${crcNotes(st)}<details class="jn-fold jn-set" data-keep="crc-set"${keep ? (keep.has('crc-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My route</b><small>${esc(st.way.name)}</small>${icon('down')}</summary>${jnField(
+    `<div class="wrap jn-page">${jnBack()}<section class="cityhero jn-hero">${photoTag(CRC_CITY, '', false)}<span class="hero-credit">${photoCredit(CRC_CITY)}</span><div class="cityherotext"><h1>${esc(d.name)}</h1><p>${esc(st.from ? tpRange(st.from, st.end) : d.lede)}</p></div></section>${onTrip ? nuHtml() : ''}${crcNotes(st)}<details class="jn-fold jn-set" data-keep="crc-set"${keep ? (keep.has('crc-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My route</b><small>${esc(st.way.name)}</small>${icon('down')}</summary>${jnField(
       'Which way',
       `<div class="cmn-ways" role="group" aria-label="Which way">${Object.entries(d.ways)
         .map(
@@ -228,7 +232,7 @@ function renderCircuit(params, keep = null) {
             `<button type="button" class="cmn-way" aria-pressed="${k === st.wayId}" data-action="crc-way" data-id="${k}"><b>${esc(w.name)}</b><span>${esc(w.stops.map(([id]) => (id === 'varanasi' ? 'Sarnath' : C[id].name)).join(', '))}</span><small>${esc(w.note)}</small></button>`,
         )
         .join('')}</div>`,
-    )}${st.on || crcJoins() ? '' : jnField('First day', `<input type="date" id="crc-from" aria-label="First day" value="${st.from}">`)}</details><div class="jn-plan">${crcPlanHtml(st)}</div><h2>The holy places</h2><section class="jn-day"><ol>${st.cities
+    )}${st.on || crcJoins() ? '' : jnField('First day', `<input type="date" id="crc-from" aria-label="First day" value="${st.from}">`)}</details>${crcWarn(st)}<div class="jn-plan">${crcPlanHtml(st)}</div><h2>The holy places</h2><section class="jn-day"><ol>${st.cities
       .map((id, i) => {
         const s = d.stages[id],
           day = st.starts[id];

@@ -282,3 +282,37 @@ body:has(.toast) .answer-peek {
     padding-bottom: 4px;
   }
 }
+/* Tablets: three answers side by side, not three thin strips of photo one under the other. */
+@media (min-width: 700px) {
+  .pickgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* The three starters share one row, with no hole after the third. */
+  .savedpage .pagehead ~ .placegrid.pics:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) {
+  .budget-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* The country lines up under its city. */
+.pk-body .citycountry {
+  margin-left: 0;
+}
+/* Beside the map: a long city name takes the next line whole, not "Ky..." */
+.mcb-city span {
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .map-citybar {
+    flex-wrap: wrap;
+  }
+  .mcb-city {
+    flex: 1 1 max-content;
+    max-width: 100%;
+  }
+}
