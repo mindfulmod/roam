@@ -733,63 +733,65 @@
       "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
     },
     {
-      "id": "singapore-komala-vilas",
-      "name": "Komala Vilas",
+      "id": "singapore-ananda-bhavan",
+      "name": "Ananda Bhavan",
       "kind": "eat",
-      "lat": 1.30648,
-      "lon": 103.85197,
-      "wiki": "Komala Vilas",
-      "area": "Little India",
+      "lat": 1.307,
+      "lon": 103.8513,
+      "wiki": "South Indian cuisine",
+      "area": "Little India ·58 Serangoon Road",
       "duration": 1,
       "price": [
-        10,
-        22
+        8,
+        20
       ],
-      "summary": "South Indian rice meals and thosai make a complete dedicated-vegetarian meal.",
-      "expect": "Its long-running Little India setting adds food context to the neighbourhood walk.",
-      "tip": "The official site describes vegetarian cuisine. Dairy is used in some dishes; confirm vegan choices. No halal certification was verified.",
+      "summary": "South Indian dosas, rice meals and filter coffee at a vegetarian restaurant that dates back to 1924.",
+      "expect": "Plain, quick and busy at lunch and dinner.",
+      "tip": "Ask for the banana-leaf rice meal at lunch. Dairy is used in some dishes, so say if you eat vegan.",
       "bestTime": "Outside the busiest lunch or dinner hour.",
-      "reservation": "Reserve if offered; small counters and popular lunch spots can have queues.",
+      "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://komalavilas.com.sg/"
+        "https://www.anandabhavan.com/outlet",
+        "https://www.roots.gov.sg/places/places-landing/trails/landmarks/little-india-heritage-trail-shop-till-you-drop/ananda-bhavan"
       ],
       "priceNote": "Estimated per-person meal budget in local currency; menu changes, drinks, taxes and service can add to it.",
       "experienceTypes": [
         "Food"
       ],
       "whyVisit": [
-        "South Indian rice meals and thosai make a complete dedicated-vegetarian meal.",
-        "Its long-running Little India setting adds food context to the neighbourhood walk."
+        "South Indian dosas, rice meals and filter coffee at a vegetarian restaurant that dates back to 1924.",
+        "It is one of the oldest Indian vegetarian restaurants in Singapore, still run by the founder's family."
       ],
       "visitFlow": [
-        "Check the day’s menu and dietary preparation before ordering.",
-        "Order Thosai, Vegetarian rice meal."
+        "Pick a dosa or a rice meal at the counter.",
+        "Finish with a South Indian filter coffee."
       ],
       "bestFor": "Food enthusiasts",
       "tradeoffs": [
-        "The official site describes vegetarian cuisine. Dairy is used in some dishes; confirm vegan choices. No halal certification was verified."
+        "Plain, quick and busy at lunch and dinner."
       ],
       "venueType": "restaurant",
       "cuisine": "South Indian vegetarian",
       "mustOrder": [
-        "Thosai",
-        "Vegetarian rice meal"
+        "Masala dosa",
+        "Banana-leaf rice meal",
+        "Filter coffee"
       ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "fully-vegetarian",
         "evidence": [
           {
-            "url": "https://komalavilas.com.sg/",
-            "label": "Operator, tourism or review-platform dietary evidence; see note",
-            "checked": "2026-11-04"
+            "url": "https://www.anandabhavan.com/outlet",
+            "label": "Restaurant's own site",
+            "checked": "2026-12-23"
           }
         ],
-        "note": "The official site describes vegetarian cuisine. Dairy is used in some dishes; confirm vegan choices. No halal certification was verified."
+        "note": "A vegetarian restaurant. Dairy is used in some dishes; confirm vegan choices. No halal certification was verified."
       },
-      "photoQuery": "Thosai South Indian vegetarian",
-      "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
+      "noReadership": true,
+      "pinApproximate": true
     },
     {
       "id": "singapore-tian-tian-hainanese-chicken-rice",
