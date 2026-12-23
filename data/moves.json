@@ -1628,6 +1628,45 @@
       },
       "tip": "The KTX station is out of town: bus 700 or a taxi, about 20 min.",
       "url": "https://www.letskorail.com/"
+    },
+    "kumano|osaka": {
+      "by": "train",
+      "line": "Kuroshio to Kii-Tanabe, then bus",
+      "at": {
+        "osaka": "Shin-Osaka or Tennoji",
+        "kumano": "Hongu Taisha-mae bus stop"
+      },
+      "min": [250, 330],
+      "seat": "book",
+      "opens": "month",
+      "tip": "Every Kuroshio seat is reserved. Check the last bus from Kii-Tanabe first, then pick the train.",
+      "url": "https://ekitan.com/en/article/kuroshio"
+    },
+    "kumano|kyoto": {
+      "by": "train",
+      "line": "Kuroshio to Kii-Tanabe, then bus",
+      "at": {
+        "kyoto": "Kyoto Station",
+        "kumano": "Hongu Taisha-mae bus stop"
+      },
+      "min": [290, 370],
+      "seat": "book",
+      "opens": "month",
+      "tip": "Every Kuroshio seat is reserved. Check the last bus from Kii-Tanabe first, then pick the train.",
+      "url": "https://ekitan.com/en/article/kuroshio"
+    },
+    "osaka|tokushima": {
+      "by": "bus",
+      "line": "Highway bus",
+      "at": {
+        "osaka": "Osaka or Namba",
+        "tokushima": "Tokushima Station"
+      },
+      "min": [150, 190],
+      "seat": "book",
+      "opens": "month",
+      "tip": "Buses run often. Around the August dance festival, book weeks ahead.",
+      "url": "https://www.kosokubus.com/_en/bus_list/00027/00036/"
     }
   }
 }
