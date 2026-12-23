@@ -13,16 +13,16 @@ working with no signal.
   "Leave by" is the walk or ride plus ten minutes, or the travel day's own sum for a train. "Done"
   moves on (`tr-nextup:<day>`), as do "I'm here" in the log and a place ticked as visited.
   Through the day, from waking up to bed, it also says:
-  - *the first stop*: about when to be there (before the crowds, else its best hour), when to leave
+  - _the first stop_: about when to be there (before the crowds, else its best hour), when to leave
     the stay, and the evening before, when to be up. It is a guess, so it always says "about";
-  - *a first stop hours past its time with nothing ticked*: "Been here yet?", so a morning place
+  - _a first stop hours past its time with nothing ticked_: "Been here yet?", so a morning place
     does not stand there all day unnoticed;
-  - *between two cities*: "On the way to Kyoto", when it gets in, then the stay;
-  - *no time for the train or the flight home*: it asks for it, first thing that day. "Skip" ends it;
-  - *after the evening's last timed thing*: "Back to" the stay with the last ride, for four hours.
-  Within 15 minutes of a leave-by, every screen but Today carries it in the header bar
-  (`nuGoing`, drawn by `brFlag`); a missing thing keeps the bar and takes the leave-by into its
-  second line.
+  - _between two cities_: "On the way to Kyoto", when it gets in, then the stay;
+  - _no time for the train or the flight home_: it asks for it, first thing that day. "Skip" ends it;
+  - _after the evening's last timed thing_: "Back to" the stay with the last ride, for four hours.
+    Within 15 minutes of a leave-by, every screen but Today carries it in the header bar
+    (`nuGoing`, drawn by `brFlag`); a missing thing keeps the bar and takes the leave-by into its
+    second line.
 - **Tickets** (`src/tickets.js`): pictures and booking numbers, big on a lit screen in one tap.
   The list is `tr-tickets` in localStorage, the pictures are in IndexedDB `tandem-tickets`.
   Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the
@@ -34,4 +34,5 @@ working with no signal.
   stay. Marks are per day in `tr-bring`, and past days are dropped.
 
 What an outing asks for comes from data the app already has: booking rules, manners, swimwear and
-trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification.
+trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification; the
+times can go into the phone's own calendar instead (`src/calalert.js`, docs/locked-phone-alerts.md).

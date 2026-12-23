@@ -41,6 +41,7 @@ const RD_DUE = {
   away: 14,
   planb: 7,
   tickets: 10,
+  calendar: 3,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -212,6 +213,9 @@ function rdItems() {
   if (planb) rows.push(planb);
   // QR codes and bookings, gathered on this phone (src/tickets.js).
   rows.push(tkReadyRow());
+  // Those times in the phone's own calendar, for when it is locked (src/calalert.js).
+  const cal = caReadyRow();
+  if (cal) rows.push(cal);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -519,6 +523,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
+  // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).
+  put(caMoved(), 'calendar', 'Calendar', caTodayHtml());
   // Shops shut tomorrow: buy water and snacks today (src/holidays.js).
   put(eve, 'bag', 'Tomorrow', hdTomorrowHtml(here, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).
