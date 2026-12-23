@@ -654,6 +654,28 @@ button.soc-frame {
     hyphens: auto;
   }
 }
+/* A zoomed-in page on a small phone: smaller faces, and the actions may take two lines. */
+@media (max-width: 300px) {
+  .soc-page.soc-feed {
+    --fx: 12px;
+    --face: 30px;
+    --gut: 8px;
+  }
+  .soc-item-acts,
+  .soc-foot {
+    flex-wrap: wrap;
+  }
+  .soc-foot .soc-stub {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    justify-items: start;
+  }
+  .soc-pair figcaption {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .soc-cal:hover,
   .soc-side:hover,
