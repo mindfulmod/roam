@@ -1049,7 +1049,7 @@ function renderProfile(id) {
         )}<button class="soc-friend add" data-action="soc-invite"><span class="st-avatar soc-av mid" aria-hidden="true">+</span><span>Invite</span></button></div></section>`;
   }
   $('#app').innerHTML =
-    `<div class="wrap soc-page soc-profile">${head}${mapPart}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${stampsPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A made-up sample${own ? ', saved on this device' : ''}.</p>` +
+    `<div class="wrap soc-page soc-profile">${head}${own && ptMine().length ? `<a class="btn small pt-own" href="#/calendar/all">${icon('calendar')} Your own trips</a>` : ''}${mapPart}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${stampsPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A made-up sample${own ? ', saved on this device' : ''}.</p>` +
     footer() +
     '</div>';
   const draw = socProfileMap(p);

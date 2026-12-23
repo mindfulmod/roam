@@ -813,6 +813,7 @@ const CSS_FILES = [
   ['src/duel.css', true],
   ['src/practical.css', true],
   ['src/calendar.css', true],
+  ['src/pasttrips.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],

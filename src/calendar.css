@@ -921,8 +921,11 @@
   .cl-chip {
     padding: 0 11px;
   }
+  .cl-top h1 {
+    font-size: 26px;
+  }
   .cl-mode button {
-    padding: 0 12px;
+    padding: 0 10px;
   }
 }
 @media (min-width: 1000px) {

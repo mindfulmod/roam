@@ -560,7 +560,12 @@ let chooseLanding = false,
   chooseQuick = false;
 function homeFresh() {
   return (
-    !S.saved.length && !S.trip.length && !S.moods.length && !S.visited.length && !tpTrips().length
+    !S.saved.length &&
+    !S.trip.length &&
+    !S.moods.length &&
+    !S.visited.length &&
+    !S.past.length &&
+    !tpTrips().length
   );
 }
 // `tile`: the sample trip story, beside the game, on a first visit.
