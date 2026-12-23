@@ -327,7 +327,7 @@ test('the Buddhist circuit: India first, and the border said plainly for the oth
   assert.deepEqual(s.trip, ['bodh-gaya', 'varanasi', 'kushinagar', 'lumbini']);
   assert.equal(s.startDate, '2027-11-01');
   const before = await text(page, '.jn-before');
-  assert.match(before, /Nepal: visa at the border/);
+  assert.match(before, /Nepal: visa on arrival/);
   await page.click('.toast button');
   await page.waitForSelector('[data-action="crc-plan"]');
   assert.deepEqual((await trip(page)).trip, []);

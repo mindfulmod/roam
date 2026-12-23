@@ -115,8 +115,12 @@ const crcFits = (st) => st.way.stops.every(([id, n]) => crcStay(id) >= n);
 const crcBefore = (st) =>
   jnDated(
     st.d.before
-      .filter((x) => !x.nepal || crcNepal(st))
-      .map((x) => [x, st.from && tpShift(st.from, -x.by)]),
+      .filter((x) => !x.ways || x.ways.includes(st.wayId))
+      // Before you leave home, or before one of the places.
+      .map((x) => {
+        const day = x.at ? st.starts[x.at] : st.from;
+        return [x, day && tpShift(day, -x.by)];
+      }),
     st.from,
   );
 function crcReadyRows() {

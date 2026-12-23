@@ -120,8 +120,8 @@
     }
   },
   "kit": {
-    "cover": ["shirt", "Clothes that cover shoulders and knees", "clothes shop"],
-    "socks": ["shoe", "Shoes that slip off, and socks for hot stone", "shoe store"],
+    "cover": ["shirt", "Modest clothes", "clothes shop"],
+    "socks": ["shoe", "Slip-off shoes, and socks", "shoe store"],
     "water": ["cup", "Water", "supermarket"],
     "notes": ["coin", "Small notes, for rickshaws and offerings", "ATM"],
     "sun": ["sun", "Sunscreen and a hat", "pharmacy"],
@@ -160,10 +160,10 @@
     {
       "id": "visaN",
       "ico": "passport",
-      "t": "Nepal: visa at the border",
+      "t": "Nepal: visa on arrival",
       "s": "US$30 for 15 days",
       "by": 14,
-      "nepal": true,
+      "ways": ["four", "life"],
       "p": [
         "Bring a passport photo and clean US dollar notes. It is US$50 for 30 days. You can fill in the form online first.",
         "Indian notes above ₹100 are not allowed into Nepal. Change the big ones before you cross."
@@ -210,7 +210,8 @@
       "t": "The day you cross into Nepal",
       "s": "Sunauli to Belahiya, on foot",
       "by": 1,
-      "nepal": true,
+      "at": "lumbini",
+      "ways": ["four"],
       "p": [
         "Get India’s exit stamp first; it is easy to walk past the office. Then cross, and get Nepal’s visa and stamp at Belahiya.",
         "Go in the morning. Lumbini is about 45 minutes to an hour by taxi from there."
