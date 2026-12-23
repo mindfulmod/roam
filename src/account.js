@@ -428,7 +428,7 @@ function acctFeed() {
       acctLeavingNote(a) +
       // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
       `<div class="soc-rail"><section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
-      `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div><div id="vw-feed">${vwFeedHtml()}</div>${
+      `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div>${socCalLink()}<div id="vw-feed">${vwFeedHtml()}</div>${
         friends.length
           ? `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
           : ''
