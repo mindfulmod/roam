@@ -169,6 +169,9 @@ function mergeMore(m) {
   wordsCame();
   // Search reads the new words too: build its list again, and redo what is already typed.
   searchIndex = null;
+  forgiveWords.clear();
+  // A map already being searched looks through the new words too.
+  if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
   const q = $('#browse-search')?.value;
   if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
 }

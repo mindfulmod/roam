@@ -202,3 +202,47 @@ test('odd links fall through to the app: no such city, a broken trip', async () 
     await page.close();
   }
 });
+
+test('story, feed and map links open before the words of every city, and take them in after', async () => {
+  for (const [hash, ready] of [
+    ['#/story/japan-sample', '.story-page'],
+    ['#/feed', '.soc-feed, #app h1'],
+    ['#/map/medina', '.map-layout'],
+  ]) {
+    const { page, letApp } = await linkPage(hash, { holdApp: true });
+    await page.waitForSelector('.first-look .skel-hero');
+    letApp();
+    await page.waitForFunction(() => typeof codeDone !== 'undefined' && codeDone);
+    await page.waitForSelector(ready);
+    assert.equal(await page.locator('.skel-page').count(), 0);
+    assert.equal(await page.evaluate(() => moreDone), false, hash + ' waited for every city');
+    assert.doesNotMatch(await page.innerText('#app'), /undefined/);
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  }
+  // The world map: a card never says "undefined", and a search looks again once the words come.
+  const page = await browser.newPage({ serviceWorkers: 'block' });
+  let letWords;
+  const words = new Promise((r) => (letWords = r));
+  await page.route(/\/more\.[0-9a-f]+\.json/, (r) => words.then(() => r.continue()));
+  await page.goto(origin + '/#/map', { waitUntil: 'commit' });
+  await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 100);
+  const card = await page.evaluate(() => mapCardHtml(P[C.seoul.items[0].id], false, ''));
+  assert.doesNotMatch(card, /undefined/);
+  await page.evaluate(() => {
+    mapQuery = 'jongno-gu';
+    renderMapPins(false);
+    window.before = mapShown.length;
+  });
+  letWords();
+  await page.waitForFunction(() => moreDone);
+  const [before, after, fresh] = await page.evaluate(() => {
+    const after = mapShown.length;
+    forgiveWords.clear();
+    renderMapPins(false);
+    return [window.before, after, mapShown.length];
+  });
+  assert.equal(after, fresh, 'the search still read the old words');
+  assert.ok(after >= before);
+  await page.close();
+});

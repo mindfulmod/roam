@@ -160,6 +160,17 @@ function unparkMap(id) {
   return true;
 }
 function renderMap(id = '') {
+  // A city's map lists its places' areas, which come with the city.
+  if (
+    !moreDone &&
+    validCity(id) &&
+    !withCities(
+      [id],
+      () => renderMap(id),
+      () => ($('#app').innerHTML = loadingPage()),
+    )
+  )
+    return;
   if (unparkMap(id)) return;
   headerActive('map');
   mapCity = id === 'trip' ? '' : validCity(id) ? id : '';
@@ -483,7 +494,7 @@ function mapRowsMore(el, items, row) {
   mapMore40.observe(end);
 }
 function popupHtml(p, isCity) {
-  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : (p.area || p.cityName) + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
 // A popup whose photo arrived taller than the space it opened with: place it again and pan so
 // all of it is in view.
@@ -500,7 +511,7 @@ function mapPopupRefit() {
 // The phone map card: the same parts as the popup, with the photo on top in its own frame (so a
 // photo is cropped around its subject) and the rank tag on it, and one short line of words.
 function mapCardHtml(p, isCity, over) {
-  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p></div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
+  return `<div class="map-popup"><div class="mc-photo">${photoTag(p.id)}${isCity ? '' : contextBadge(p.id)}${isCity ? '' : `<span class="place-rankpill t-${tier(p).key}">${tier(p).label}</span>`}${over}</div><div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : (p.area || p.cityName) + ' · ' + priceLabel(p))}</p></div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
 }
 // A city on the map opens two ways, like a shop window: its full guide (the same page as from
 // home) or a closer look at its places right here on the map.
@@ -672,7 +683,7 @@ function renderMapPins(fit = false) {
   const cityRow = (c) =>
     `<div class="maplistitem"><div data-action="map-city-open" data-id="${c.id}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0" tabindex="0" role="button" aria-label="Show ${esc(c.name)} on the map">${photoTag(c.id)}<div class="text"><h4>${esc(c.name)}</h4><p>${esc(c.country)} · ${c.items.length} places</p></div></div>${cityAdd(c.id, true)}</div>`;
   const row = (p) =>
-    `<div class="maplistitem"><div data-action="map-focus" data-id="${p.id}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0" tabindex="0" role="button" aria-label="Find ${esc(p.name)} on the map">${photoTag(p.id)}<div class="text"><h4>${isCity ? '' : popularityRank(p) ? '#' + popularityRank(p) + ' ' : ''}${esc(p.name)}</h4><p>${esc(isCity ? p.tagline : (mapCity ? p.area : p.cityName) + ' · ' + p.duration + ' h')}</p></div></div>${isCity ? cityAdd(p.id, true) : saveButton(p.id)}</div>`;
+    `<div class="maplistitem"><div data-action="map-focus" data-id="${p.id}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0" tabindex="0" role="button" aria-label="Find ${esc(p.name)} on the map">${photoTag(p.id)}<div class="text"><h4>${isCity ? '' : popularityRank(p) ? '#' + popularityRank(p) + ' ' : ''}${esc(p.name)}</h4><p>${esc(isCity ? p.tagline : ((mapCity && p.area) || p.cityName) + ' · ' + p.duration + ' h')}</p></div></div>${isCity ? cityAdd(p.id, true) : saveButton(p.id)}</div>`;
   // The world list is grouped by country, most-visited first, so the order explains itself.
   // Each country folds away with one tap, so you can skip past one you are not interested in.
   const groups = [];

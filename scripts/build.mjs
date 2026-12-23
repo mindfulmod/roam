@@ -484,14 +484,14 @@ const PHOTO_DETAIL = [
 const hash = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10);
 const detailFiles = [],
   detailOf = new Map();
-let detail, galleryN;
+let detail,
+  galleryN,
+  pinned = '';
 if (!single) {
   detail = {};
   galleryN = {};
   // Gallery photos that the sample stories and feed show stay in the main file.
-  const pinned = await read('data/stories.json').then(
-    async (t) => t + (await read('data/social.json')),
-  );
+  pinned = await read('data/stories.json').then(async (t) => t + (await read('data/social.json')));
   const take = (o, keys) => {
     const out = {};
     for (const k of keys) if (k in o) ((out[k] = o[k]), delete o[k]);
@@ -632,7 +632,14 @@ if (!single) {
       c.shopping = { spots: spots.map(({ id, name }) => ({ id, name })) };
     }
     for (const it of c.items) {
-      const x = take(it, MORE_ITEM);
+      // A place in the sample stories or feed keeps its area and local name up front, so a story
+      // link opens without the rest.
+      const x = take(
+        it,
+        pinned.includes('"' + it.id + '"')
+          ? MORE_ITEM.filter((k) => k !== 'area' && k !== 'local')
+          : MORE_ITEM,
+      );
       if (Object.keys(x).length) more.i[it.id] = x;
     }
   }
@@ -640,7 +647,10 @@ if (!single) {
   // photo reads "Place, City" until its own alt text arrives (src/app/01-core.js).
   for (const [id, p] of Object.entries(photos)) {
     if (cityIds.has(id)) continue;
-    const x = take(p, ['alt', 'title', 'contextNote']);
+    const x = take(
+      p,
+      pinned.includes('"' + id + '"') ? ['alt', 'contextNote'] : ['alt', 'title', 'contextNote'],
+    );
     if (Object.keys(x).length) more.p[id] = x;
   }
   // Each city's own share of those words goes in its details file too, so a link straight to a
