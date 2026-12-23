@@ -1,57 +1,724 @@
 {
- "boston": ["Boston skyline Charles River", "Acorn Street Beacon Hill", "Boston Public Garden"],
- "broome": ["Cable Beach Broome camels", "Gantheaume Point"],
- "christchurch": ["Avon River Christchurch punting", "Christchurch Botanic Gardens"],
- "da-lat": ["Xuan Huong Lake Da Lat", "Da Lat city view", "Datanla falls"],
- "da-nang": ["Dragon Bridge Da Nang", "Golden Bridge Ba Na Hills", "My Khe beach Da Nang"],
- "dahab": ["Blue Hole Dahab", "Dahab coast Sinai", "Dahab lagoon"],
- "dakar": ["African Renaissance Monument", "Dakar coast Corniche", "Goree Island houses"],
- "darjeeling": ["Darjeeling Himalayan Railway", "Kangchenjunga from Darjeeling", "Darjeeling tea garden"],
- "colombo": ["Gangaramaya Temple", "Colombo Lotus Tower", "Galle Face Green", "Jami Ul-Alfar Mosque"],
- "doha": ["Museum of Islamic Art Doha", "Doha skyline West Bay", "Souq Waqif"],
- "florianopolis": ["Lagoa da Conceição", "Hercílio Luz Bridge", "Joaquina beach"],
- "galapagos": ["Galapagos giant tortoise", "Galapagos sea lion beach", "Bartolomé Island Pinnacle Rock"],
- "galle": ["Galle Fort lighthouse", "Galle Fort ramparts", "Galle Dutch Fort"],
- "gatlinburg": ["Great Smoky Mountains National Park view", "Great Smoky Mountains autumn", "Newfound Gap"],
- "glacier": ["Lake McDonald Glacier National Park", "Going-to-the-Sun Road Logan Pass", "Many Glacier Swiftcurrent Lake"],
- "guayaquil": ["Malecón 2000 Guayaquil", "Las Peñas Guayaquil", "Guayaquil Cerro Santa Ana"],
- "hakone": ["Hakone Shrine torii Lake Ashi", "Lake Ashi Mount Fuji", "Hakone pirate ship Lake Ashi"],
- "halifax": ["Halifax waterfront", "Halifax Citadel", "Peggy's Cove lighthouse"],
- "holbox": ["Isla Holbox beach", "Holbox island"],
- "hurghada": ["Hurghada marina", "Hurghada coral reef", "Giftun Island"],
- "ipoh": ["Ipoh railway station", "Kek Lok Tong", "Ipoh old town"],
- "izmir": ["Izmir Clock Tower Konak", "Izmir Kordon", "Kemeraltı"],
- "kaikoura": ["Kaikoura mountains coast", "Kaikōura Peninsula", "Kaikoura seal"],
- "kanchanaburi": ["Bridge over the River Kwai Kanchanaburi", "Erawan Falls"],
- "key-west": ["Southernmost point buoy Key West", "Key West Duval Street", "Key West sunset"],
- "kochi": ["Chinese fishing nets Kochi", "Fort Kochi beach", "Mattancherry Palace"],
- "koh-phangan": ["Haad Rin", "Ko Pha-ngan beach", "Thong Nai Pan"],
- "koh-tao": ["Ko Nang Yuan", "Ko Tao beach", "Sairee Beach"],
- "kota-kinabalu": ["Mount Kinabalu", "Kota Kinabalu waterfront sunset", "Kota Kinabalu City Mosque"],
- "kotor": ["Kotor old town from fortress", "Bay of Kotor", "Kotor Montenegro"],
- "lisbon": ["Belém Tower", "Lisbon tram Alfama", "Lisbon Praça do Comércio"],
- "manila": ["Manila Cathedral", "Intramuros", "Manila Bay sunset"],
- "montego-bay": ["Doctor's Cave Beach", "Montego Bay beach", "Rose Hall Great House"],
- "munich": ["Marienplatz Munich", "Munich Frauenkirche view", "Neues Rathaus Munich"],
- "munnar": ["Munnar tea plantation", "Munnar hills tea", "Kolukkumalai"],
- "nagasaki": ["Nagasaki night view Mount Inasa", "Glover Garden Nagasaki", "Oura Church"],
- "new-orleans": ["French Quarter balconies New Orleans", "St. Louis Cathedral New Orleans", "Bourbon Street"],
- "nice": ["Promenade des Anglais", "Baie des Anges Nice", "Nice Castle Hill view"],
- "ninh-binh": ["Tràng An", "Tam Cốc", "Hang Múa Ninh Bình"],
- "palm-springs": ["Palm Springs San Jacinto Mountains", "Palm Springs Aerial Tramway", "Palm Springs palm trees"],
- "pai": ["Pai Canyon", "Pai Thailand valley", "Wat Phra That Mae Yen"],
- "rhodes": ["Palace of the Grand Master Rhodes", "Lindos acropolis", "Rhodes old town street of the knights"],
- "ponta-delgada": ["Sete Cidades lagoon", "Ponta Delgada city gates", "Lagoa do Fogo"],
- "ronda": ["Puente Nuevo Ronda", "Ronda gorge bridge"],
- "sharm-el-sheikh": ["Ras Muhammad", "Naama Bay", "Sharm el Sheikh coral reef"],
- "stellenbosch": ["Stellenbosch vineyard mountains", "Stellenbosch Dorp Street", "Stellenbosch winelands"],
- "tahiti": ["Tahiti coast", "Teahupoo wave", "Tahiti beach"],
- "tofino": ["Chesterman Beach", "Long Beach Tofino", "Tofino harbour"],
- "varanasi": ["Varanasi ghats Ganges", "Dashashwamedh Ghat", "Ganga aarti Varanasi"],
- "zakopane": ["Morskie Oko", "Giewont Tatra", "Zakopane Tatra mountains"],
- "zurich": ["Zurich Limmat Grossmünster", "Zürich old town river", "Fraumünster Zurich"],
- "bayeux": ["Bayeux Cathedral", "Bayeux Aure river mill", "Bayeux old town"],
- "mancora": ["Máncora beach", "Máncora Peru"],
- "salta": ["Salta Cathedral", "San Francisco church Salta", "Cerro San Bernardo Salta"],
- "santa-marta": ["Tayrona National Park beach", "Santa Marta Colombia bay", "Santa Marta Cathedral"]
+  "mecca": [
+    "Kaaba Masjid al-Haram",
+    "Kaaba pilgrims tawaf",
+    "Great Mosque of Mecca Kaaba"
+  ],
+  "osaka": [
+    "Osaka Castle",
+    "Dotonbori",
+    "Osaka Castle tower cherry"
+  ],
+  "sapporo": [
+    "Sapporo Odori Park TV Tower",
+    "Former Hokkaido Government Office",
+    "Sapporo snow festival"
+  ],
+  "takayama": [
+    "Takayama Sanmachi",
+    "Hida Folk Village",
+    "Takayama Nakabashi bridge"
+  ],
+  "kobe": [
+    "Kobe Port Tower Maritime Museum",
+    "Kobe harbor night"
+  ],
+  "nagasaki": [
+    "Megane Bridge Nagasaki",
+    "Glover Garden Nagasaki",
+    "Nagasaki harbour view Mount Inasa"
+  ],
+  "naoshima": [
+    "Naoshima",
+    "Naoshima Honmura",
+    "Naoshima beach torii",
+    "Naoshima ferry terminal"
+  ],
+  "kumano": [
+    "Nachi Falls pagoda Seiganto-ji",
+    "Nachi Falls Kumano",
+    "Kumano Hongu Oyunohara torii"
+  ],
+  "el-chalten": [
+    "Fitz Roy El Chalten",
+    "Monte Fitz Roy Laguna de los Tres",
+    "Fitz Roy"
+  ],
+  "mendoza": [
+    "Mendoza vineyard Andes",
+    "Aconcagua",
+    "Viñedos Mendoza cordillera"
+  ],
+  "airlie-beach": [
+    "Whitehaven Beach Hill Inlet",
+    "Whitsunday Islands Hill Inlet",
+    "Whitehaven Beach aerial"
+  ],
+  "darwin": [
+    "Kakadu National Park Jim Jim",
+    "Mindil Beach sunset Darwin",
+    "Litchfield National Park falls",
+    "Darwin waterfront"
+  ],
+  "hobart": [
+    "Hobart Mount Wellington harbour",
+    "Constitution Dock Hobart",
+    "Hobart from Mount Wellington",
+    "Hobart waterfront"
+  ],
+  "melbourne": [
+    "Flinders Street Station Melbourne",
+    "Melbourne skyline Yarra",
+    "Melbourne skyline"
+  ],
+  "hallstatt": [
+    "Hallstatt village lake",
+    "Hallstatt",
+    "Hallstatt church lake"
+  ],
+  "mostar": [
+    "Stari Most Mostar",
+    "Mostar Old Bridge Neretva"
+  ],
+  "sarajevo": [
+    "Sebilj Sarajevo Baščaršija",
+    "Sarajevo Baščaršija",
+    "Sarajevo view Yellow Fortress"
+  ],
+  "okavango": [
+    "Okavango Delta aerial",
+    "Okavango Delta elephant",
+    "Mokoro Okavango",
+    "Moremi Game Reserve"
+  ],
+  "siem-reap": [
+    "Angkor Wat reflection",
+    "Angkor Wat",
+    "Bayon Angkor Thom"
+  ],
+  "halifax": [
+    "Peggys Cove lighthouse",
+    "Halifax waterfront Nova Scotia",
+    "Halifax Citadel clock"
+  ],
+  "toronto": [
+    "Toronto skyline CN Tower",
+    "Toronto skyline from Toronto Islands",
+    "CN Tower"
+  ],
+  "vancouver": [
+    "Vancouver skyline mountains",
+    "Vancouver Stanley Park skyline",
+    "Vancouver Coal Harbour"
+  ],
+  "hangzhou": [
+    "West Lake Hangzhou pavilion",
+    "Leifeng Pagoda",
+    "West Lake Hangzhou bridge"
+  ],
+  "medellin": [
+    "Medellín skyline",
+    "Comuna 13 Medellín",
+    "Plaza Botero Medellín"
+  ],
+  "salento": [
+    "Cocora Valley wax palms",
+    "Valle de Cocora",
+    "Salento Quindío"
+  ],
+  "monteverde": [
+    "Monteverde cloud forest hanging bridge",
+    "Monteverde Cloud Forest",
+    "Resplendent quetzal Costa Rica"
+  ],
+  "split": [
+    "Split Croatia Riva",
+    "Diocletian's Palace Peristyle Split",
+    "Split Croatia old town Marjan"
+  ],
+  "quito": [
+    "Quito Basilica del Voto Nacional",
+    "Quito historic center San Francisco",
+    "Quito El Panecillo cathedral"
+  ],
+  "otavalo": [
+    "Otavalo market textiles",
+    "Laguna Cuicocha",
+    "Lago San Pablo Imbabura"
+  ],
+  "guayaquil": [
+    "Las Peñas Guayaquil",
+    "Malecón 2000 Guayaquil",
+    "Guayaquil Cerro Santa Ana"
+  ],
+  "luxor": [
+    "Karnak temple Luxor",
+    "Hatshepsut temple Deir el-Bahari",
+    "Luxor Temple"
+  ],
+  "lalibela": [
+    "Bete Giyorgis Lalibela",
+    "Church of Saint George Lalibela"
+  ],
+  "aswan": [
+    "Philae temple Aswan",
+    "Abu Simbel temple",
+    "Aswan feluccas Nile"
+  ],
+  "banos": [
+    "Pailón del Diablo waterfall",
+    "Casa del Árbol Baños Ecuador swing",
+    "Baños de Agua Santa"
+  ],
+  "mont-saint-michel": [
+    "Mont Saint-Michel",
+    "Mont-Saint-Michel island tide",
+    "Mont Saint-Michel reflection"
+  ],
+  "marseille": [
+    "Vieux-Port Marseille Notre-Dame de la Garde",
+    "Marseille Vieux-Port",
+    "Calanques Marseille"
+  ],
+  "lourdes": [
+    "Lourdes basilica Rosary",
+    "Sanctuary of Our Lady of Lourdes",
+    "Basilique Lourdes"
+  ],
+  "cologne": [
+    "Cologne Cathedral Hohenzollern Bridge",
+    "Kölner Dom",
+    "Köln Panorama Dom Rhein"
+  ],
+  "heidelberg": [
+    "Heidelberg Castle",
+    "Heidelberg Old Bridge castle",
+    "Heidelberg Alte Brücke Schloss"
+  ],
+  "nuremberg": [
+    "Nuremberg Castle Kaiserburg",
+    "Nürnberg Weißgerbergasse",
+    "Nürnberg Hauptmarkt Schöner Brunnen",
+    "Heilig-Geist-Spital Nürnberg"
+  ],
+  "chania": [
+    "Chania lighthouse harbour",
+    "Chania old Venetian harbour",
+    "Chania Crete"
+  ],
+  "heraklion": [
+    "Knossos palace",
+    "Knossos north entrance",
+    "Koules fortress Heraklion"
+  ],
+  "mykonos": [
+    "Mykonos windmills",
+    "Little Venice Mykonos",
+    "Mykonos town"
+  ],
+  "paros": [
+    "Naoussa Paros",
+    "Parikia Paros",
+    "Paros Greece harbour"
+  ],
+  "rhodes": [
+    "Lindos acropolis Rhodes",
+    "Street of the Knights Rhodes",
+    "Mandraki harbour Rhodes"
+  ],
+  "hong-kong": [
+    "Hong Kong skyline Victoria Peak",
+    "Victoria Harbour Hong Kong skyline night",
+    "Star Ferry Hong Kong"
+  ],
+  "reykjavik": [
+    "Hallgrímskirkja Reykjavik",
+    "Reykjavík Hallgrímskirkja view",
+    "Harpa Reykjavik"
+  ],
+  "bengaluru": [
+    "Bangalore Palace",
+    "Vidhana Soudha",
+    "Lalbagh glass house Bangalore"
+  ],
+  "ajmer": [
+    "Ajmer Sharif Dargah",
+    "Ana Sagar Lake Ajmer",
+    "Pushkar lake"
+  ],
+  "udaipur": [
+    "Lake Palace Udaipur",
+    "City Palace Udaipur",
+    "Udaipur Lake Pichola"
+  ],
+  "roatan": [
+    "West Bay Beach Roatan",
+    "Roatan Honduras beach",
+    "Roatán"
+  ],
+  "bali": [
+    "Pura Ulun Danu Bratan",
+    "Tanah Lot",
+    "Uluwatu temple Bali"
+  ],
+  "jakarta": [
+    "National Monument Jakarta Monas",
+    "Jakarta skyline",
+    "Kota Tua Jakarta Fatahillah"
+  ],
+  "lombok": [
+    "Mount Rinjani Segara Anak",
+    "Lombok beach Tanjung Aan",
+    "Kuta Lombok"
+  ],
+  "galway": [
+    "Galway Long Walk Claddagh",
+    "Galway harbour houses",
+    "Cliffs of Moher",
+    "Galway Quay Street"
+  ],
+  "killarney": [
+    "Ross Castle Killarney",
+    "Muckross House Killarney",
+    "Lakes of Killarney"
+  ],
+  "dublin": [
+    "Ha'penny Bridge Dublin",
+    "Samuel Beckett Bridge Dublin",
+    "Temple Bar Dublin",
+    "Dublin River Liffey"
+  ],
+  "haifa": [
+    "Bahá'í gardens Haifa",
+    "Shrine of the Báb Haifa",
+    "Haifa Bahai terraces"
+  ],
+  "bologna": [
+    "Bologna due torri",
+    "Piazza Maggiore Bologna",
+    "Bologna skyline towers"
+  ],
+  "lake-garda": [
+    "Sirmione castle",
+    "Scaliger Castle Sirmione",
+    "Malcesine castle Lake Garda"
+  ],
+  "turin": [
+    "Mole Antonelliana Turin",
+    "Torino panorama Mole Antonelliana Alps"
+  ],
+  "pisa": [
+    "Leaning Tower of Pisa cathedral",
+    "Piazza dei Miracoli Pisa",
+    "Pisa tower"
+  ],
+  "montego-bay": [
+    "Doctor's Cave Beach Montego Bay",
+    "Montego Bay beach",
+    "Dunn's River Falls Jamaica",
+    "Montego Bay Jamaica"
+  ],
+  "aqaba": [
+    "Aqaba Red Sea beach",
+    "Wadi Rum",
+    "Aqaba coral reef",
+    "Aqaba fort"
+  ],
+  "petra": [
+    "Al Khazneh Petra",
+    "Petra Treasury",
+    "Petra Monastery Ad Deir"
+  ],
+  "lamu": [
+    "Lamu town waterfront",
+    "Lamu dhow",
+    "Shela beach Lamu",
+    "Lamu old town"
+  ],
+  "mombasa": [
+    "Fort Jesus Mombasa",
+    "Diani Beach",
+    "Mombasa tusks"
+  ],
+  "malacca": [
+    "Christ Church Malacca",
+    "Stadthuys Malacca Dutch Square",
+    "Malacca river"
+  ],
+  "johor-bahru": [
+    "Sultan Abu Bakar State Mosque",
+    "Johor Bahru skyline",
+    "Johor Bahru causeway"
+  ],
+  "kuala-lumpur": [
+    "Petronas Towers",
+    "Kuala Lumpur skyline Petronas",
+    "Batu Caves"
+  ],
+  "playa-del-carmen": [
+    "Playa del Carmen beach",
+    "Playa del Carmen Quintana Roo playa",
+    "Playa del Carmen"
+  ],
+  "casablanca": [
+    "Hassan II Mosque",
+    "Hassan II Mosque Casablanca sea"
+  ],
+  "puerto-vallarta": [
+    "Puerto Vallarta church Guadalupe",
+    "Puerto Vallarta malecon",
+    "Puerto Vallarta beach Los Muertos pier"
+  ],
+  "tulum": [
+    "Tulum El Castillo beach",
+    "Tulum ruins sea",
+    "Tulum archaeological site"
+  ],
+  "oaxaca": [
+    "Santo Domingo de Guzmán Oaxaca",
+    "Monte Albán Oaxaca",
+    "Oaxaca Santo Domingo church"
+  ],
+  "amsterdam": [
+    "Amsterdam canal houses",
+    "Amsterdam Keizersgracht canal",
+    "Amsterdam Damrak houses",
+    "Amsterdam canal bridge"
+  ],
+  "auckland": [
+    "Auckland skyline Sky Tower",
+    "Auckland harbour skyline",
+    "Auckland Mount Eden skyline"
+  ],
+  "bay-of-islands": [
+    "Bay of Islands New Zealand",
+    "Russell New Zealand Bay of Islands",
+    "Motukokako Hole in the Rock"
+  ],
+  "queenstown": [
+    "Queenstown New Zealand Lake Wakatipu Remarkables",
+    "Queenstown New Zealand gondola view",
+    "Queenstown New Zealand"
+  ],
+  "wellington": [
+    "Wellington Cable Car",
+    "Wellington harbour from Mount Victoria",
+    "Wellington city New Zealand waterfront"
+  ],
+  "cusco": [
+    "Plaza de Armas Cusco",
+    "Cusco Cathedral",
+    "Cusco Sacsayhuaman"
+  ],
+  "mancora": [
+    "Máncora beach Peru",
+    "Máncora",
+    "Playa Las Pocitas Máncora"
+  ],
+  "paracas": [
+    "Paracas National Reserve",
+    "Ballestas Islands",
+    "Playa Roja Paracas",
+    "Paracas Candelabra"
+  ],
+  "lisbon": [
+    "Praça do Comércio Lisbon",
+    "Belém Tower",
+    "Lisbon Alfama view",
+    "Lisbon tram 28"
+  ],
+  "ponta-delgada": [
+    "Sete Cidades lagoon Azores",
+    "Portas da Cidade Ponta Delgada",
+    "Lagoa do Fogo São Miguel"
+  ],
+  "el-nido": [
+    "El Nido Palawan lagoon",
+    "Bacuit Bay El Nido",
+    "El Nido big lagoon"
+  ],
+  "kigali": [
+    "Kigali Convention Centre",
+    "Kigali city view",
+    "Kigali skyline"
+  ],
+  "dakar": [
+    "African Renaissance Monument",
+    "Gorée island",
+    "Dakar mosque Divinity"
+  ],
+  "belgrade": [
+    "Church of Saint Sava Belgrade",
+    "Belgrade Fortress Kalemegdan",
+    "Belgrade Sava river panorama"
+  ],
+  "singapore": [
+    "Marina Bay Sands",
+    "Singapore Marina Bay skyline",
+    "Gardens by the Bay Supertrees",
+    "Merlion Singapore"
+  ],
+  "ljubljana": [
+    "Triple Bridge Ljubljana",
+    "Ljubljana castle Prešeren Square",
+    "Ljubljanica Ljubljana"
+  ],
+  "johannesburg": [
+    "Johannesburg skyline",
+    "Nelson Mandela Bridge Johannesburg",
+    "Orlando Towers Soweto"
+  ],
+  "cape-town": [
+    "Table Mountain Cape Town",
+    "Cape Town aerial Table Mountain",
+    "Bo-Kaap Cape Town"
+  ],
+  "seoul": [
+    "Gyeongbokgung Geunjeongjeon",
+    "Gyeongbokgung",
+    "Seoul N Seoul Tower skyline",
+    "Bukchon Hanok Village"
+  ],
+  "ronda": [
+    "Puente Nuevo Ronda",
+    "Ronda bridge Tajo"
+  ],
+  "santiago-de-compostela": [
+    "Santiago de Compostela Cathedral Obradoiro",
+    "Catedral de Santiago de Compostela fachada"
+  ],
+  "valencia": [
+    "Ciutat de les Arts i les Ciències Valencia",
+    "Hemisfèric Valencia",
+    "Valencia City of Arts and Sciences"
+  ],
+  "kandy": [
+    "Temple of the Tooth Kandy",
+    "Kandy Lake temple",
+    "Sri Dalada Maligawa"
+  ],
+  "barcelona": [
+    "Sagrada Família Barcelona",
+    "Barcelona Sagrada Família skyline",
+    "Park Güell Barcelona"
+  ],
+  "hua-hin": [
+    "Hua Hin railway station royal pavilion",
+    "Hua Hin beach",
+    "Hua Hin railway station"
+  ],
+  "pai": [
+    "Pai Canyon Thailand",
+    "Pai Mae Hong Son",
+    "Pai Thailand valley"
+  ],
+  "phuket": [
+    "Phuket beach Thailand Kata",
+    "Promthep Cape Phuket",
+    "Phuket Old Town",
+    "Wat Chalong Phuket"
+  ],
+  "krabi": [
+    "Railay Beach Krabi",
+    "Phra Nang beach Krabi",
+    "Krabi longtail boats"
+  ],
+  "antalya": [
+    "Antalya Kaleiçi harbour",
+    "Antalya old harbour",
+    "Hadrian's Gate Antalya",
+    "Düden waterfall Antalya"
+  ],
+  "bodrum": [
+    "Bodrum Castle",
+    "Bodrum harbour castle"
+  ],
+  "goreme": [
+    "Göreme hot air balloons",
+    "Cappadocia balloons",
+    "Göreme fairy chimneys"
+  ],
+  "bwindi": [
+    "Mountain gorilla Bwindi",
+    "Bwindi Impenetrable National Park",
+    "Gorilla beringei beringei Uganda"
+  ],
+  "dubai": [
+    "Burj Khalifa Dubai",
+    "Dubai skyline",
+    "Burj Al Arab",
+    "Dubai Marina"
+  ],
+  "isle-of-skye": [
+    "Old Man of Storr",
+    "Quiraing Skye",
+    "Neist Point Skye",
+    "Portree harbour"
+  ],
+  "inverness": [
+    "Inverness Castle River Ness",
+    "Urquhart Castle Loch Ness",
+    "Inverness Scotland river"
+  ],
+  "edinburgh": [
+    "Edinburgh Castle",
+    "Edinburgh Calton Hill view",
+    "Edinburgh skyline castle"
+  ],
+  "lake-district": [
+    "Lake District Buttermere",
+    "Derwentwater Keswick",
+    "Wastwater Lake District",
+    "Ashness Bridge"
+  ],
+  "cambridge": [
+    "King's College Chapel Cambridge",
+    "Cambridge punting Bridge of Sighs",
+    "King's College Cambridge Backs"
+  ],
+  "york": [
+    "York Minster",
+    "York Minster city walls",
+    "Shambles York"
+  ],
+  "bar-harbor": [
+    "Bass Harbor Head Light",
+    "Acadia National Park Jordan Pond",
+    "Bar Harbor Maine",
+    "Acadia Cadillac Mountain sunrise"
+  ],
+  "death-valley": [
+    "Zabriskie Point Death Valley",
+    "Mesquite Flat Sand Dunes Death Valley",
+    "Badwater Basin Death Valley"
+  ],
+  "chicago": [
+    "Cloud Gate Chicago",
+    "Chicago skyline lake",
+    "Chicago skyline"
+  ],
+  "denver": [
+    "Denver skyline mountains",
+    "Denver Union Station",
+    "Denver City Park skyline"
+  ],
+  "honolulu": [
+    "Diamond Head Waikiki",
+    "Waikiki Beach Honolulu",
+    "Diamond Head Honolulu"
+  ],
+  "nashville": [
+    "Nashville Broadway neon",
+    "Nashville skyline",
+    "Nashville Lower Broadway"
+  ],
+  "palm-springs": [
+    "Palm Springs California",
+    "Palm Springs windmills San Jacinto",
+    "Palm Springs Aerial Tramway",
+    "Palm Springs palm trees mountains"
+  ],
+  "jackson": [
+    "Grand Teton Snake River Overlook",
+    "Moulton Barn Grand Teton",
+    "Schwabacher Landing Teton",
+    "Oxbow Bend Teton"
+  ],
+  "new-york": [
+    "Statue of Liberty New York",
+    "Manhattan skyline Brooklyn Bridge",
+    "Empire State Building skyline",
+    "Lower Manhattan skyline"
+  ],
+  "san-diego": [
+    "San Diego skyline",
+    "Balboa Park San Diego California Tower",
+    "Hotel del Coronado",
+    "San Diego harbor skyline"
+  ],
+  "santa-fe": [
+    "San Miguel Mission Santa Fe",
+    "Cathedral Basilica Saint Francis Santa Fe",
+    "Loretto Inn Santa Fe adobe",
+    "New Mexico Museum of Art Santa Fe"
+  ],
+  "seattle": [
+    "Space Needle Seattle skyline",
+    "Seattle Kerry Park",
+    "Seattle skyline Mount Rainier"
+  ],
+  "springdale": [
+    "Zion Canyon Watchman",
+    "Zion National Park Virgin River",
+    "Zion Canyon Angels Landing"
+  ],
+  "washington-dc": [
+    "United States Capitol",
+    "Lincoln Memorial Washington",
+    "Washington Monument cherry blossoms",
+    "Jefferson Memorial Tidal Basin"
+  ],
+  "port-vila": [
+    "Port Vila harbour Vanuatu",
+    "Efate Vanuatu beach",
+    "Mele Cascades Vanuatu",
+    "Vanuatu lagoon"
+  ],
+  "da-lat": [
+    "Da Lat flower garden",
+    "Đà Lạt railway station",
+    "Da Lat Xuan Huong lake",
+    "Da Lat Vietnam"
+  ],
+  "hoi-an": [
+    "Hoi An lanterns",
+    "Hội An Thu Bồn river",
+    "Hoi An old town",
+    "Chùa Cầu Hội An"
+  ],
+  "ninh-binh": [
+    "Tam Coc Ninh Binh",
+    "Trang An Ninh Binh",
+    "Hang Mua Ninh Binh"
+  ],
+  "victoria-falls": [
+    "Victoria Falls Zambezi",
+    "Victoria Falls aerial",
+    "Victoria Falls rainbow"
+  ],
+  "serengeti": [
+    "Serengeti wildebeest migration",
+    "Serengeti lion",
+    "Serengeti National Park elephants acacia"
+  ],
+  "dar-es-salaam": [
+    "Dar es Salaam skyline",
+    "Azania Front Lutheran Church",
+    "Dar es Salaam city"
+  ],
+  "new-orleans": [
+    "French Quarter New Orleans balcony",
+    "St. Louis Cathedral New Orleans Jackson Square",
+    "New Orleans streetcar"
+  ],
+  "charleston": [
+    "Rainbow Row Charleston",
+    "Charleston South Carolina Battery houses",
+    "Charleston South Carolina St. Michael's"
+  ],
+  "colombo": [
+    "Gangaramaya Temple Colombo",
+    "Colombo skyline",
+    "Red Mosque Colombo Jami Ul-Alfar",
+    "Lotus Tower Colombo"
+  ],
+  "vilnius": [
+    "Vilnius old town Gediminas Tower",
+    "Vilnius Cathedral",
+    "Trakai Island Castle"
+  ],
+  "tirana": [
+    "Tirana Skanderbeg Square mosque",
+    "Tirana Et'hem Bey clock tower"
+  ]
 }
