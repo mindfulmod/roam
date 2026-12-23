@@ -116,6 +116,7 @@ test('an older trip is put on by hand, keeps through a reload, moves and comes o
   assert.equal(await page.locator('.cl-stamps .st-stamp').count(), 1);
   await go(page, '#/calendar/2026-05');
   await tap(page, '.cl-ticket');
+  await tap(page, '.pt-change summary');
   await page.fill('.cl-hand [name="from"]', '2026-03-03');
   await page.fill('.cl-hand [name="to"]', '2026-03-05');
   await tap(page, '.cl-hand button[type="submit"]');

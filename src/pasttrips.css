@@ -1,0 +1,345 @@
+/* Trips you took before the app (src/pasttrips.js): the sheet that puts them on, the page of all
+   of them, and one trip looked back on. */
+.pt-sheet .pt-row {
+  display: flex;
+  gap: 8px;
+  margin: 0 -4px 10px;
+  padding: 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pt-row[hidden],
+.pt-row .chip[hidden] {
+  display: none;
+}
+.pt-row::-webkit-scrollbar,
+.pt-stamps::-webkit-scrollbar {
+  display: none;
+}
+.pt-row .chip,
+.pt-words .chip {
+  flex: none;
+  min-height: 44px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#pt-q {
+  width: 100%;
+  min-height: 52px;
+  margin: 4px 0 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+#pt-go {
+  position: sticky;
+  z-index: 2;
+  top: 60px;
+}
+.pt-ask {
+  margin: 2px 0 14px;
+  font-weight: 700;
+}
+.pt-sheet .cl-save .icon {
+  flex: none;
+}
+/* The stamps put on so far, in a row that grows. */
+.pt-stamps {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pt-stamps button,
+.cl-stamps .st-stamps :is(a, button) {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pt-stamps .st-stamp {
+  display: block;
+  width: 78px;
+  height: 78px;
+}
+.pt-stamps .fresh .st-stamp {
+  animation: pt-press 0.42s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes pt-press {
+  from {
+    opacity: 0;
+    scale: 1.9;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.93;
+  }
+}
+#pt-left h3 {
+  margin: 4px 0;
+  font-size: 16px;
+}
+.pt-left {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.pt-left li {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px dotted var(--line);
+}
+.pt-left li > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.pt-left .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* Every trip. */
+.pt-map {
+  margin: 4px 0 18px;
+}
+.pt-time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.pt-time input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--teal-fill);
+}
+.pt-play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 700;
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+  cursor: pointer;
+}
+.pt-play .icon {
+  width: 26px;
+  height: 26px;
+}
+.pt-play.on .icon {
+  animation: pt-drive 0.5s ease-in-out infinite alternate;
+}
+@keyframes pt-drive {
+  to {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+}
+.pt-year {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 48px;
+  margin: 10px 0 0;
+}
+.pt-year b {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.pt-more {
+  margin: 16px 0 0;
+}
+.pt-yr {
+  break-inside: avoid;
+  padding-top: 26px;
+}
+.pt-yr h2 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 24px;
+}
+.pt-tickets {
+  display: grid;
+  gap: 12px;
+}
+.pt-none {
+  max-width: 460px;
+  margin: 36px auto;
+  text-align: center;
+}
+.pt-none .st-stamps {
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+.pt-none .st-stamp {
+  flex: 0 1 108px;
+  width: 30%;
+  min-width: 0;
+}
+
+/* One trip, looked back on. */
+.pt-pics {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.pt-pics img,
+.pt-pics .nophoto {
+  grid-column: span 2;
+  width: 100%;
+  height: 112px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+/* The first is the big one; the last row is always full. */
+.pt-pics > :first-child {
+  grid-column: 1 / -1;
+  height: 210px;
+}
+.pt-pics.n2 > :last-child {
+  grid-column: 1 / -1;
+}
+.pt-pics.n3 > :not(:first-child),
+.pt-pics.n5 > :not(:first-child),
+.pt-pics.n6 > :nth-child(2),
+.pt-pics.n6 > :nth-child(3) {
+  grid-column: span 3;
+}
+.pt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+.pt-head h2,
+.pt-head p {
+  margin: 0;
+}
+.pt-head p {
+  color: var(--muted);
+}
+.pt-head .st-stamp {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+.pt-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pt-acts .btn {
+  min-height: 44px;
+}
+.pt-photo {
+  position: relative;
+}
+.pt-photo:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.pt-trip h3 {
+  margin: 22px 0 10px;
+  font-size: 17px;
+}
+.pt-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pt-places .cl-city > b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--white);
+  color: var(--ink);
+}
+.pt-places .cl-city.on > b {
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+}
+.pt-places .cl-city > b .icon {
+  width: 19px;
+  height: 19px;
+}
+.pt-change {
+  margin-top: 24px;
+}
+
+/* On a city you have been to. */
+.pt-been {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 640px;
+  margin: 14px 0 0;
+  padding: 6px 16px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pt-been .st-stamp {
+  flex: none;
+  width: 66px;
+  height: 66px;
+}
+.pt-been span {
+  flex: 1;
+  min-width: 0;
+}
+.pt-been strong,
+.pt-been small {
+  display: block;
+}
+.pt-been small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.pt-own {
+  margin: 0 0 14px;
+}
+@media (min-width: 761px) {
+  .pt-list {
+    columns: 340px;
+    column-gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-stamps .fresh .st-stamp,
+  .pt-play.on .icon {
+    animation: none;
+  }
+}

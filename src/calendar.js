@@ -1,9 +1,9 @@
-// The calendar (#/calendar, #/calendar/2027-07, #/calendar/2027): every trip on one wall calendar.
+// The calendar (#/calendar, #/calendar/2027-07, #/calendar/2027, #/calendar/all): every trip on one wall calendar.
 // A trip is a road painted across its days, with each city's name on the tarmac where it starts;
 // on the road today, a little car sits on today. Past days carry a picture from that day, coming
 // days a picture of what is planned, and a finished trip leaves its stamp.
 //   - Yours come from tpTrips() (trips.js): the plan, what this phone logged, trips with friends;
-//     and from S.past, older trips put on the calendar by hand.
+//     and from S.past, older trips put on by hand (src/pasttrips.js, which also draws "All").
 //   - Friends' trips are off until asked for. Signed in, they are only the trips whose every
 //     traveller said yes to you (vwSeen, viewers.js); a friend's plans never show before that.
 //     Signed out, they are the sample's people. Nobody is counted, compared or put in order.
@@ -153,6 +153,10 @@ function clMine() {
     p.cities.forEach((c, i) =>
       clPut(days, tpShift(p.from, Math.floor((i * span) / p.cities.length)), c),
     );
+    // The places you loved go on the day their city begins, and your own photos on the first.
+    for (const id of p.places)
+      [...days.values()].find((x) => x.city === P[id].cityId)?.stops.push(id);
+    clPut(days, p.from).pics.push(...p.photos.map((id) => ({ id })));
     out.push(
       clTrip({
         key: 'past:' + p.id,
@@ -164,8 +168,14 @@ function clMine() {
         who: [],
         days,
         hand: p.id,
+        rough: p.rough,
+        label: ptLabel(p),
+        short: ptShort(p),
+        word: p.word,
       }),
     );
+    // More cities than days: every one still counts as been to.
+    out.at(-1).cities = [...p.cities];
   }
   return out;
 }
@@ -268,9 +278,12 @@ function clGather() {
   for (const w of [...f.trips.flatMap((t) => t.who), ...f.some.map((x) => x.who)])
     if (!people.has(w.id)) people.set(w.id, w);
   const on = (id) => clWho.friends && !clWho.off.includes(id),
-    mine = clMine();
+    all = clMine(),
+    // A trip whose days are not known has no road to draw: it stands under its month or its year.
+    mine = all.filter((t) => !t.rough);
   return {
     mine,
+    loose: clWho.me ? all.filter((t) => t.rough) : [],
     people: [...people.values()].sort((a, b) => a.name.localeCompare(b.name)),
     trips: [...(clWho.me ? mine : []), ...f.trips.filter((t) => t.who.some((w) => on(w.id)))].sort(
       (a, b) => b.mine - a.mine || a.from.localeCompare(b.from),
@@ -302,11 +315,13 @@ function renderCalendar(at, params) {
   if (m && y >= 1950 && y <= 2100 && (!m[2] || (Number(m[2]) >= 1 && Number(m[2]) <= 12)))
     clAt = { y, m: Number(m[2]) || clAt?.m || 1, year: !m[2] };
   else clAt = clOpenAt();
+  clAt.all = at === 'all';
   clSel = null;
   $('#app').innerHTML =
     `<div class="wrap cl-page"><header class="cl-top"><h1>Calendar</h1><div class="cl-mode" role="group" aria-label="Show">${[
       ['month', 'Month'],
       ['year', 'Year'],
+      ['all', 'All'],
     ]
       .map(([k, l]) => `<button data-action="cl-mode" data-id="${k}">${l}</button>`)
       .join(
@@ -314,6 +329,8 @@ function renderCalendar(at, params) {
       )}</div></header><div id="cl-who"></div><div id="cl-body"></div><div id="cl-bar" aria-live="polite"></div>${footer()}</div>`;
   clDraw();
   clAddress();
+  // A link to one trip put on by hand opens it over the rest.
+  if (clAt.all && params?.get('trip')) ptSheet(params.get('trip'));
   // What the pictures and the names of each day need, if it is not here yet.
   const need = S.startDate ? S.trip.filter((id) => !cityReady(id)) : [];
   if (need.length) loadCities(need).then(clAgain, () => {});
@@ -329,7 +346,9 @@ const clHere = () => location.hash.startsWith('#/calendar') && Boolean($('.cl-pa
 const clAgain = () => clHere() && clDraw();
 // The address follows the leaf, so Back from a story returns to the month it was opened from.
 function clAddress() {
-  const path = `calendar/${clAt.y}${clAt.year ? '' : '-' + clPad(clAt.m)}`;
+  const path = clAt.all
+    ? 'calendar/all'
+    : `calendar/${clAt.y}${clAt.year ? '' : '-' + clPad(clAt.m)}`;
   if (location.hash === '#/' + path) return;
   history.replaceState(history.state, '', '#/' + path);
   if (routeTrail.at(-1) === routePath) routeTrail[routeTrail.length - 1] = path;
@@ -342,13 +361,15 @@ function clDraw(flip = 0) {
     old = flip && !clCalm() ? body.querySelector('.cl-leaf:not(.cl-ghost)') : null;
   clNow = g.trips;
   $$('[data-action="cl-mode"]').forEach((b) => {
-    const on = (b.dataset.id === 'year') === clAt.year;
+    const on = b.dataset.id === (clAt.all ? 'all' : clAt.year ? 'year' : 'month');
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  $('#cl-who').innerHTML = clWhoHtml(g);
-  body.innerHTML = clAt.year ? clYearHtml(g) : clMonthHtml(g);
+  $('#cl-who').innerHTML = clAt.all ? '' : clWhoHtml(g);
+  socLeave(); // the map of every trip, if it was on show
+  body.innerHTML = clAt.all ? ptAllHtml() : clAt.year ? clYearHtml(g) : clMonthHtml(g);
   body.classList.toggle('cl-is-year', clAt.year);
+  if (clAt.all) ptMapReady(ptMine());
   clSky();
   tlpFill(body);
   clBar();
@@ -386,12 +407,12 @@ function clFlip(old, dir) {
     leaf.classList.remove('cl-drop');
   }, 460);
 }
-function clGo(y, m, year = false) {
+function clGo(y, m, year = false, all = false) {
   const was = clAt.y * 12 + clAt.m,
     now = y * 12 + m,
-    same = clAt.year === year;
+    same = clAt.year === year && !clAt.all && !all;
   if (now < 1950 * 12 + 1 || now > 2100 * 12 + 12) return;
-  clAt = { y, m, year };
+  clAt = { y, m, year, all };
   clDraw(same ? Math.sign(now - was) : 0);
   clAddress();
 }
@@ -438,6 +459,7 @@ function clMonthHtml(g) {
     weeks = Math.ceil((lead + len) / 7),
     today = tlToday(),
     some = g.some.filter((x) => x.month === a.slice(0, 7)),
+    loose = g.loose.filter((t) => t.rough === 'month' && t.from === a),
     names = Array.from({ length: 7 }, (_, i) =>
       intlFmt('DateTimeFormat', 'en-GB', { weekday: 'short', timeZone: 'UTC' }).format(
         new Date(Date.UTC(2023, 0, 1 + clFirst + i, 12)),
@@ -452,14 +474,14 @@ function clMonthHtml(g) {
     rows += clWeekHtml(dates, trips, today);
   }
   const title = `${MONTHS_LONG[m - 1]} ${y}`,
-    idea = trips.length || some.length ? null : clIdea(m),
-    sky = clSkyCity(trips, a, b) || C[some[0]?.city] || idea;
+    idea = trips.length || some.length || loose.length ? null : clIdea(m),
+    sky = clSkyCity(trips, a, b) || C[loose[0]?.cities[0] || some[0]?.city] || idea;
   return (
     `<div class="cl-cols"><div class="cl-leafbox">${clHeadHtml(title)}<div class="cl-stack"><section class="cl-leaf" aria-label="${title}">` +
     `<div class="cl-sky" aria-hidden="true"${sky ? ` data-city="${sky.id}"` : ''}>${sky ? citySkyline(sky) : ''}</div>` +
     `<div class="cl-names" aria-hidden="true">${names.map((n) => `<span>${n}</span>`).join('')}</div>` +
     `<div class="cl-weeks">${rows}</div></section></div></div>` +
-    `<div class="cl-side">${trips.map(clTicketHtml).join('')}${clSomeHtml(some)}${clJumpHtml(g, a, b)}${idea ? clIdeaHtml(idea, m, b < today) : ''}</div></div>`
+    `<div class="cl-side">${[...trips, ...loose].map(clTicketHtml).join('')}${clSomeHtml(some)}${clJumpHtml(g, a, b)}${idea ? clIdeaHtml(idea, m, b < today) : ''}</div></div>`
   );
 }
 const clHeadHtml = (title) =>
@@ -583,11 +605,7 @@ function clTicketHtml(t) {
         : `<b>${icon('check')}</b><em>today</em>`;
   else if (t.kind === 'log')
     stub = `<b>${tpDays(t.from, today) + 1}</b><em>of ${tpDays(t.from, t.to) + 1}</em>`;
-  else
-    stub =
-      city && !t.bare
-        ? stStamp(C[city], clDay(t.from, { month: 'short', year: 'numeric' }), 0)
-        : `<b>${icon('calendar')}</b>`;
+  else stub = city && !t.bare ? stStamp(C[city], clStampDay(t), 0) : `<b>${icon('calendar')}</b>`;
   const faces = t.who.length
       ? `<span class="soc-faces cl-faces">${t.who
           .slice(0, 5)
@@ -595,11 +613,12 @@ function clTicketHtml(t) {
           .join('')}</span>`
       : '',
     names = t.mine ? '' : listNames(t.who.map((w) => w.name)),
-    body = `${pic || `<i>${icon('route')}</i>`}<span class="hn-tk-body"><strong>${esc(t.title)}</strong><small>${esc(tpRange(t.from, t.to))}</small>${faces ? `<small class="cl-with">${faces}<span${names ? '' : ' class="sr-only"'}>${esc(names || 'with ' + listNames(t.who.map((w) => w.name)))}</span></small>` : ''}</span><span class="hn-stub${t.kind === 'story' ? ' cl-stamped' : ''}">${stub}</span>`;
+    body = `${pic || `<i>${icon('route')}</i>`}<span class="hn-tk-body"><strong>${esc(t.title)}</strong><small>${esc(t.label || tpRange(t.from, t.to))}${t.word ? ` · ${esc(t.word)}` : ''}</small>${faces ? `<small class="cl-with">${faces}<span${names ? '' : ' class="sr-only"'}>${esc(names || 'with ' + listNames(t.who.map((w) => w.name)))}</span></small>` : ''}</span><span class="hn-stub${t.kind === 'story' ? ' cl-stamped' : ''}">${stub}</span>`;
   return t.hand
     ? `<button class="hn-ticket cl-ticket" data-action="cl-hand" data-id="${esc(t.hand)}">${body}</button>`
     : `<a class="hn-ticket cl-ticket" href="${esc(t.href)}">${body}</a>`;
 }
+const clStampDay = (t) => t.short || clDay(t.from, { month: 'short', year: 'numeric' });
 function clCover(t) {
   for (const x of t.list) if (x.pics.length) return clShot(x.pics[0]);
   const place = t.kind === 'story' ? t.list.flatMap((x) => x.stops).find((s) => PHOTO[s]) : '',
@@ -629,7 +648,7 @@ function clIdea(m) {
   return pool[(clAt.y * 5 + m) % (pool.length || 1)] || null;
 }
 function clIdeaHtml(c, m, past) {
-  return `<div class="cl-idea"><a href="#/city/${c.id}">${photoTag(c.id, '', true, true)}<span><strong>${esc(c.name)}</strong><small>At its best in ${MONTHS_LONG[m - 1]}</small></span></a><p>${icon('hand')}<span>${past ? 'Away this month? Tap the first and last day.' : 'Tap two days to start a trip.'}</span></p></div>`;
+  return `<div class="cl-idea"><a href="#/city/${c.id}">${photoTag(c.id, '', true, true)}<span><strong>${esc(c.name)}</strong><small>At its best in ${MONTHS_LONG[m - 1]}</small></span></a><p>${icon('hand')}<span>${past ? 'Away this month? Tap the first and last day.' : 'Tap two days to start a trip.'}</span></p>${past ? ptAddBtn('Or just say when', 'small ghost') : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- a year
@@ -637,7 +656,11 @@ function clYearHtml(g) {
   const y = clAt.y,
     today = tlToday(),
     trips = g.trips.filter((t) => clIn(t, y + '-01-01', y + '-12-31')),
-    mine = trips.filter((t) => t.mine && t.kind === 'story' && !t.bare && t.cities.length);
+    loose = g.loose.filter((t) => t.from.startsWith(y + '-')),
+    mine = [
+      ...trips.filter((t) => t.mine && t.kind === 'story' && !t.bare && t.cities.length),
+      ...loose,
+    ];
   const months = MONTHS_LONG.map((name, i) => {
     const m = i + 1,
       a = clIso(y, m, 1),
@@ -645,6 +668,7 @@ function clYearHtml(g) {
       b = clIso(y, m, len),
       here = trips.filter((t) => clIn(t, a, b)),
       some = g.some.filter((x) => x.month === a.slice(0, 7)),
+      month = loose.filter((t) => t.rough === 'month' && t.from === a),
       lead = (clWeekday(a) - clFirst + 7) % 7;
     let dots = '';
     for (let d = 1; d <= len; d++) {
@@ -652,9 +676,12 @@ function clYearHtml(g) {
         t = here.find((x) => iso >= x.from && iso <= x.to);
       dots += `<i${d === 1 ? ` style="--c:${lead + 1}${t && !t.mine ? `;--who:${esc(t.who[0]?.color || '')}` : ''}"` : t && !t.mine ? ` style="--who:${esc(t.who[0]?.color || '')}"` : ''} class="${t ? (t.mine ? 'mine' : 'theirs') : ''}${iso === today ? ' today' : ''}"></i>`;
     }
-    const c = clCover(here[0] || { list: [], cities: [] }),
-      words = [...here.map((t) => t.title), ...some.map((x) => `${x.who.name}, ${C[x.city].name}`)];
-    return `<button class="cl-mini${here.length ? ' has' : ''}" data-action="cl-to" data-id="${a}" aria-label="${esc([`${name} ${y}`, ...words].join(', '))}"><span class="cl-mini-h"><strong>${name.slice(0, 3)}</strong>${
+    const c = clCover(here[0] || month[0] || { list: [], cities: [] }),
+      words = [
+        ...[...here, ...month].map((t) => t.title),
+        ...some.map((x) => `${x.who.name}, ${C[x.city].name}`),
+      ];
+    return `<button class="cl-mini${here.length + month.length ? ' has' : ''}" data-action="cl-to" data-id="${a}" aria-label="${esc([`${name} ${y}`, ...words].join(', '))}"><span class="cl-mini-h"><strong>${name.slice(0, 3)}</strong>${
       c ||
       some
         .map((x) => clFace(x.who, 'tiny'))
@@ -664,13 +691,19 @@ function clYearHtml(g) {
   }).join('');
   const stamps = mine
     .sort((a, b) => a.from.localeCompare(b.from))
-    .flatMap((t) => t.cities.map((c) => [c, t.from]))
+    .flatMap((t) => t.cities.map((c) => [c, t]))
     .slice(0, 24);
   return `<div class="cl-leafbox">${clHeadHtml(y)}<div class="cl-stack"><section class="cl-leaf cl-year" aria-label="${y}">${months}</section></div></div>${
     stamps.length
-      ? `<section class="cl-stamps"><h3>Your ${y} in stamps</h3><div class="st-stamps">${stamps.map(([c, d], i) => stStamp(C[c], clDay(d, { month: 'short', year: 'numeric' }), i)).join('')}</div></section>`
+      ? `<section class="cl-stamps"><h3>Your ${y} in stamps</h3><div class="st-stamps">${stamps
+          .map(([c, t], i) =>
+            t.hand
+              ? `<button data-action="cl-hand" data-id="${esc(t.hand)}">${stStamp(C[c], clStampDay(t), i)}</button>`
+              : `<a href="${esc(t.href)}">${stStamp(C[c], clStampDay(t), i)}</a>`,
+          )
+          .join('')}</div></section>`
       : ''
-  }`;
+  }${String(y) <= today.slice(0, 4) ? `<div class="pt-more">${ptAddBtn('Add trips you took', 'small ghost')}</div>` : ''}`;
 }
 
 // ---------------------------------------------------------------- a day of a trip
@@ -748,7 +781,7 @@ function clStart() {
   const past = clPastSel(),
     a = !past && clSel.a < tlToday() ? tlToday() : clSel.a,
     plan = tpOfPlan();
-  clPick = { a, b: clSel.b, past, ids: [], edit: '' };
+  clPick = { a, b: clSel.b, past, ids: [] };
   // One plan at a time lives on the phone: offer to move it before starting another.
   if (!past && plan && plan.now !== 'story') return clMoveSheet(plan);
   clPickSheet();
@@ -792,17 +825,13 @@ function clPickDraw() {
     : '';
 }
 function clSave() {
-  const { a, b, past, ids, edit } = clPick,
+  const { a, b, past, ids } = clPick,
     span = tpDays(a, b) + 1;
   if (!ids.length) return;
   clPick = null;
   clSel = null;
   if (past) {
-    const id = edit || Date.now().toString(36);
-    S.past = [
-      ...S.past.filter((p) => p.id !== id),
-      { id, cities: ids.slice(0, Math.min(span, 12)), from: a, to: b },
-    ].slice(-CL_PAST_MAX);
+    ptPut({ ids, when: { from: a, to: b, rough: '' } });
     persist();
     closeModal();
     clWho.me = true;
@@ -853,15 +882,6 @@ function clMove() {
     },
   });
 }
-// A trip put on by hand: its dates, its cities, or take it off.
-function clHandSheet(id) {
-  const p = S.past.find((x) => x.id === id);
-  if (!p) return;
-  showModal(
-    `<div class="modalcontent cl-sheet"><h2 id="modal-heading">${esc(clNames(p.cities))}</h2><div class="st-stamps cl-handstamps">${p.cities.map((c, i) => stStamp(C[c], clDay(p.from, { month: 'short', year: 'numeric' }), i)).join('')}</div><form class="cl-hand" data-id="${esc(id)}"><label>From<input type="date" name="from" value="${p.from}" max="${tlToday()}" required></label><label>To<input type="date" name="to" value="${p.to}" max="${tlToday()}" required></label><button class="btn small" type="submit">Save dates</button></form><div class="actions"><button class="btn small ghost" data-action="cl-hand-cities" data-id="${esc(id)}">${icon('pin')} Change cities</button><button class="btn small ghost" data-action="cl-hand-off" data-id="${esc(id)}">${icon('trash')} Take it off</button></div></div>`,
-    'A trip you took',
-  );
-}
 function clHandOff(id) {
   const was = S.past;
   S.past = S.past.filter((p) => p.id !== id);
@@ -888,7 +908,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'cl-step') {
     clStep(Number(id));
     $(`[data-action="cl-step"][data-id="${id}"]`)?.focus({ preventScroll: true });
-  } else if (a === 'cl-mode') clGo(clAt.y, clAt.m, id === 'year');
+  } else if (a === 'cl-mode') clGo(clAt.y, clAt.m, id === 'year', id === 'all');
   else if (a === 'cl-to') {
     clGo(Number(id.slice(0, 4)), Number(id.slice(5, 7)));
     if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -927,14 +947,9 @@ document.addEventListener('click', (e) => {
         ? rdOpenDay(Number(id))
         : setTimeout(() => go(n - 1), 100);
     setTimeout(() => go(30), 60);
-  } else if (a === 'cl-hand') clHandSheet(id);
+  } else if (a === 'cl-hand') ptSheet(id);
   else if (a === 'cl-hand-off') clHandOff(id);
-  else if (a === 'cl-hand-cities') {
-    const p = S.past.find((x) => x.id === id);
-    if (!p) return;
-    clPick = { a: p.from, b: p.to, past: true, ids: [...p.cities], edit: id };
-    clPickSheet();
-  }
+  else if (a === 'cl-hand-cities') ptOpen(id);
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'cl-q') clPickDraw();
@@ -947,10 +962,11 @@ document.addEventListener('submit', (e) => {
     to = f.elements.to.value;
   if (!validDate(from) || !validDate(to)) return;
   if (to < from) return toast('The last day is before the first.');
-  S.past = S.past.map((p) => (p.id === f.dataset.id ? { ...p, from, to } : p));
+  S.past = S.past.map((p) => (p.id === f.dataset.id ? { ...p, from, to, rough: '' } : p));
   persist();
   closeModal();
-  if (clHere()) clGo(Number(from.slice(0, 4)), Number(from.slice(5, 7)));
+  if (clHere() && clAt.all) clDraw();
+  else if (clHere()) clGo(Number(from.slice(0, 4)), Number(from.slice(5, 7)));
 });
 document.addEventListener('keydown', (e) => {
   const b = e.target.closest?.('.cl-day');
