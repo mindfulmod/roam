@@ -69,9 +69,8 @@ function tfBig() {
 
 // Share N days (travel days included) out over the cities: two days each where most stay that
 // long, then up to what suits most, then the rest in proportion.
-function tfSplit(n) {
-  const ids = tfIds(),
-    avail = n - transferDays();
+function tfSplit(n, ids = tfIds(), moves = transferDays()) {
+  const avail = n - moves;
   if (avail < ids.length) return null;
   const a = Object.fromEntries(ids.map((id) => [id, 1])),
     w = (id) => C[id].days,
@@ -194,7 +193,11 @@ function tfCardHtml() {
   if (good && !tfOpen)
     return `<section class="tf-card tf-good" aria-label="How the trip feels"><button class="tf-okline" data-action="tf-open" data-id="${tiles[0].key}"><span class="tf-stamp">${icon('check')}</span><b>You've got the essentials</b><span class="tf-mini">${tiles.map((t) => icon(t.ico)).join('')}</span></button></section>`;
   const open =
-    tfOpen === 'shut' ? null : tiles.find((t) => t.key === tfOpen) || tiles.find((t) => !t.ok);
+    tfOpen === 'shut'
+      ? null
+      : tiles.find((t) => t.key === tfOpen) ||
+        // Dates first: before there are any, the tiles say how it is and wait to be tapped.
+        (dates ? tiles.find((t) => !t.ok) : null);
   return `<section class="tf-card${good ? ' tf-good' : ''}" aria-label="How the trip feels"><div class="tf-tiles">${tiles
     .map(
       (t) =>

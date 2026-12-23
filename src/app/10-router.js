@@ -235,6 +235,7 @@ function route() {
   else if (parts[0] === 'guide') renderGuide();
   else if (parts[0] === 'budget') renderBudget();
   else if (parts[0] === 'choose') renderChoose(params);
+  else if (parts[0] === 'country') renderCountry(parts[1] || '', params);
   else if (parts[0] === 'compare') renderCompare(parts[1] || '');
   else if (parts[0] === 'duel') renderDuel();
   else if (parts[0] === 'feel') renderFeel(parts[1] || '', params);

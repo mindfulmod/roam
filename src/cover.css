@@ -660,3 +660,19 @@
     padding: 22px 26px 0;
   }
 }
+
+/* A city's country opens its ready plan (src/country.js). */
+.ch-country {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 4px;
+  /* A full touch area that does not push the line apart. */
+  position: relative;
+  display: inline-block;
+}
+.ch-country::after {
+  content: '';
+  position: absolute;
+  inset: -15px -8px;
+}
