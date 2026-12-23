@@ -60,6 +60,8 @@ function acctPage(nav, title, draw) {
   const at = location.hash,
     paint = () => {
       if (location.hash !== at || !ACCT) return;
+      // The answer asked for as the app opened serves one page; the next one asks again.
+      ACCT.opening = false;
       $('#app').innerHTML = ACCT.member ? draw(ACCT) : acctNotMember();
       socHeader();
       tlpFill($('#app'));
@@ -67,10 +69,7 @@ function acctPage(nav, title, draw) {
       if (nav === 'feed') socFeedReady();
     };
   // Asked for as the app opened, moments ago: the first page to draw needs no second copy.
-  if (ACCT?.opening && Date.now() - ACCT.at < 10000) {
-    ACCT.opening = false;
-    return paint();
-  }
+  if (ACCT?.opening && Date.now() - ACCT.at < 10000) return paint();
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
   acctLoad(Boolean(ACCT)).then(paint, (r) => {
