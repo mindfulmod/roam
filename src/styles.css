@@ -10641,6 +10641,20 @@ img.tl-photo,
   }
 }
 
+/* The city just moved up or down the trip (16-events.js). */
+.routecard.just-moved {
+  animation: just-moved 1.6s ease-out;
+}
+@keyframes just-moved {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px var(--teal-fill);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
 /* Map search: the cities it found first, then places, and city names on the map itself. */
 .maplist-h {
   display: flex;

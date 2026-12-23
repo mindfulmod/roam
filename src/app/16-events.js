@@ -247,6 +247,10 @@ document.addEventListener('click', (e) => {
       const y = window.scrollY;
       renderTrip();
       window.scrollTo(0, y);
+      // Two cards swapped: a short glow says which one you moved.
+      $(`.routecard [data-action="move"][data-id="${id}"]`)
+        ?.closest('.routecard')
+        .classList.add('just-moved');
     }
   } else if (a === 'optimize') optimizeRoute();
   else if (a === 'export') exportTrip();

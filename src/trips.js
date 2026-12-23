@@ -19,6 +19,11 @@ const TP_STAGES = [
 ];
 // What the dot beside a stage says to a screen reader: the trip is at this stage now.
 const TP_NOW = { plan: 'coming up', log: 'happening now', story: 'finished' };
+// "3:30 pm", from "15:30".
+const tpClock = (at) => {
+  const [h, m] = at.split(':').map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+};
 const tpDays = (a, b) =>
   Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
 // "Tokyo, Kyoto and Osaka"; a long list keeps the first two: "Tokyo, Kyoto and 4 more".

@@ -229,9 +229,39 @@ const KD_PACE = {
   small: 'Lighter days for little ones: two big things, a rest after lunch',
   big: 'Days an hour shorter, with time to run around',
 };
+// A city's days: the ones set by hand or shared with the group (S.agreed, src/dayplan.js) as they
+// were set, the rest filled in from what is saved and not on a set day yet.
 function citySchedule(c) {
-  const days = S.days[c.id] || c.days,
-    // Kids along: little ones get two big things and a rest (naps); older kids an hour less.
+  const set = S.agreed[c.id],
+    total = S.days[c.id] || c.days;
+  if (!set) return cityAuto(c, total);
+  const on = (n) => (set[n] || []).filter(([id]) => S.with || !hasSaved(c) || saved(id)),
+    fixed = Array.from({ length: total }, (_, i) => i + 1).filter((n) => set[n]),
+    placed = new Set(fixed.flatMap((n) => on(n).map(([id]) => id))),
+    auto = cityAuto(c, total - fixed.length, placed),
+    rest = [...auto.bins];
+  return {
+    ...auto,
+    unplaced: auto.manual ? auto.unplaced : [],
+    bins: Array.from({ length: total }, (_, i) => {
+      if (!set[i + 1]) return rest.shift();
+      const stops = on(i + 1),
+        items = stops.map(([id]) => P[id]);
+      return {
+        items,
+        at: Object.fromEntries(stops.filter(([, at]) => at)),
+        hours: plannedHours(items),
+        excursion: items.some((p) => p.excursion || p.duration >= 6 || hav(c, p) > 40),
+        label: '',
+        note: '',
+        agreed: true,
+      };
+    }),
+  };
+}
+const hasSaved = (c) => c.items.some((p) => saved(p.id));
+function cityAuto(c, days, skip = new Set()) {
+  const // Kids along: little ones get two big things and a rest (naps); older kids an hour less.
     // Older parents or slower walkers (src/gentle.js): two things and two hours less, like naps.
     cap = Math.max(
       4,
@@ -245,6 +275,7 @@ function citySchedule(c) {
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
   const manual = chosen.length > 0;
   if (!manual) chosen = c.items.map((p) => P[p.id]).sort((a, b) => a.priority - b.priority);
+  chosen = chosen.filter((p) => !skip.has(p.id));
   const wanted = new Set(chosen.map((p) => p.id));
   const byTime = (items) => [...items].sort((a, b) => timeRank(a) - timeRank(b));
   let groups = [];
@@ -483,13 +514,16 @@ function buildDaysHtml() {
     html += `<div class="sectionhead"><div><div class="eyebrow">${esc(c.country)}</div><h2>${esc(c.name)}</h2></div><p>${sch.manual ? 'Using your saved places in this destination.' : 'A starting plan from the curated highlights. Save specific places to choose your own.'}</p></div>`;
     for (const [cityDay, day] of sch.bins.entries()) {
       const stopHtml = (p) =>
-        `<div class="day-stop${S.visited.includes(p.id) ? ' done' : ''}"><label class="tick" title="Tick it off when you've been"><input type="checkbox" data-visited="${p.id}" aria-label="Been to ${esc(p.name)}" ${S.visited.includes(p.id) ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${photoTag(p.id)}<div class="stoptext"><h4><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button><span class="been">Been here</span></h4><p class="pm-bits"><span class="pm">${icon('clock')}${p.duration} h${day.blockDays > 1 && day.items.length === 1 && p.duration > 12 ? ', whole trip' : ''}</span><span class="pm">${icon('sun')}${esc(p.bestTime)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span></p>${p.reservation !== 'Usually not needed' ? `<span class="pill warm">${esc(/[.;]/.test(p.reservation) ? p.reservation : p.reservation + ' booking')}</span>` : ''}${start && crShutOn(p, isoDay(n)) ? `<span class="pill warm cr-pill">${icon('calendar')}Usually shut that day</span>` : ''}${typeof gnKidPill === 'function' ? gnKidPill(p) : ''}${typeof wcStopPill === 'function' ? wcStopPill(p) : ''}<p>${esc(p.tip)}</p>${S.notes[p.id] ? `<p><strong>Your note:</strong> ${esc(S.notes[p.id])}</p>` : ''}</div>${external(mapsPin(p), icon('pin') + ' Maps', 'btn light small')}</div>`;
+        `<div class="day-stop${S.visited.includes(p.id) ? ' done' : ''}"><label class="tick" title="Tick it off when you've been"><input type="checkbox" data-visited="${p.id}" aria-label="Been to ${esc(p.name)}" ${S.visited.includes(p.id) ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${photoTag(p.id)}<div class="stoptext"><h4>${day.at?.[p.id] ? `<time class="dy-at">${tpClock(day.at[p.id])}</time>` : ''}<button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button><span class="been">Been here</span></h4><p class="pm-bits"><span class="pm">${icon('clock')}${p.duration} h${day.blockDays > 1 && day.items.length === 1 && p.duration > 12 ? ', whole trip' : ''}</span><span class="pm">${icon('sun')}${esc(p.bestTime)}</span><span class="pm">${icon('coin')}${priceLabel(p)}</span></p>${p.reservation !== 'Usually not needed' ? `<span class="pill warm">${esc(/[.;]/.test(p.reservation) ? p.reservation : p.reservation + ' booking')}</span>` : ''}${start && crShutOn(p, isoDay(n)) ? `<span class="pill warm cr-pill">${icon('calendar')}Usually shut that day</span>` : ''}${typeof gnKidPill === 'function' ? gnKidPill(p) : ''}${typeof wcStopPill === 'function' ? wcStopPill(p) : ''}<p>${esc(p.tip)}</p>${S.notes[p.id] ? `<p><strong>Your note:</strong> ${esc(S.notes[p.id])}</p>` : ''}</div>${external(mapsPin(p), icon('pin') + ' Maps', 'btn light small')}</div>`;
       const labels = day.items.map((p) => p.area).filter((x, i, a) => a.indexOf(x) === i);
-      html += `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''}${start && typeof hdDayPill === 'function' ? hdDayPill(c, isoDay(n)) || '' : ''}</h3><span>${day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.excursion ? 'Dedicated excursion' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length} stop${day.items.length > 1 ? 's' : ''} · ${esc(labels.slice(0, 3).join(', '))}</small>` : ''}${icon('down')}</summary>${day.label ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted day-route">${esc(labels.join(' → '))}${(c.id === 'cusco' && cityDay === 0) || day.easy ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : '<p class="muted day-route">A free day: rest, wander or add a tour.</p>'}${dayStopsHtml(c, day, stopHtml)}${day.extras?.length ? `<details class="day-extras" data-keep="extras-${n}"><summary>${icon('plus')}${day.extras.length} more if you have energy${icon('down')}</summary>${day.extras.map(stopHtml).join('')}</details>` : ''}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`;
+      html += `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''}${start && typeof hdDayPill === 'function' ? hdDayPill(c, isoDay(n)) || '' : ''}</h3><span>${day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.excursion ? 'Dedicated excursion' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length} stop${day.items.length > 1 ? 's' : ''} · ${esc(labels.slice(0, 3).join(', '))}</small>` : ''}${icon('down')}</summary>${day.label ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.continuation || day.blockDays ? '' : `<button type="button" class="btn light small dy-open" data-action="dy-open" data-id="${c.id}" data-n="${cityDay + 1}">${icon('clock')} Stops and times</button>`}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted day-route">${esc(labels.join(' → '))}${(c.id === 'cusco' && cityDay === 0) || day.easy ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : '<p class="muted day-route">A free day: rest, wander or add a tour.</p>'}${dayStopsHtml(c, day, stopHtml)}${day.extras?.length ? `<details class="day-extras" data-keep="extras-${n}"><summary>${icon('plus')}${day.extras.length} more if you have energy${icon('down')}</summary>${day.extras.map(stopHtml).join('')}</details>` : ''}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`;
       n++;
     }
     if (sch.unplaced.length)
-      html += `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} did not fit these days</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Add a day, or keep only favourites.</p></details>`;
+      // Left off by a day you set, or by there being too few days.
+      html += Object.keys(S.agreed?.[c.id] || {}).length
+        ? `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} not on a day yet</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Put them on a day with “Stops and times”, or add a day.</p></details>`
+        : `<details class="info-note unfit" data-keep="unfit-${c.id}"><summary>${sch.unplaced.length} more place${sch.unplaced.length > 1 ? 's' : ''} did not fit these days</summary><p>${sch.unplaced.map((p) => esc(p.name)).join(', ')}.</p><p class="muted">Add a day, or keep only favourites.</p></details>`;
     if (ci < S.trip.length - 1) {
       const next = C[S.trip[ci + 1]],
         l = leg(c, next),
@@ -601,7 +635,7 @@ function tripPlanTab() {
     .map(([v, l]) => `<option value="${v}" ${S.pace === v ? 'selected' : ''}>${l}</option>`)
     .join(
       '',
-    )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div></div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details><div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${S.gentle && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}<section id="day-plans">${buildDaysHtml()}</section>`;
+    )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div></div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details><div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${S.gentle && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}<section id="day-plans">${dyCardHtml()}${buildDaysHtml()}</section>`;
 }
 function tripShareTab() {
   return `<div class="sharepanel"><h2>Share with friends</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div><details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a backup file</button><button data-action="import">${icon('upload')} Open a backup file</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;

@@ -36,6 +36,8 @@ const PL_COL = {
   ends_on: 'to',
   booking_type: 'type',
   owner_id: 'owner',
+  starts_at: 'time',
+  who: 'who',
   done: 'done',
   amount: 'amount',
   currency: 'currency',
@@ -54,6 +56,7 @@ function plClean(j) {
   const arr = (v) => (Array.isArray(v) ? v : []),
     day = (v) => (validDate(v) ? v : ''),
     num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+  const booked = new Map(arr(j.booked).map((b) => [b?.item, b]));
   const route = j.route && typeof j.route === 'object' ? j.route : null;
   return {
     version: Number(j.version) || 0,
@@ -96,6 +99,9 @@ function plClean(j) {
         to: day(i.to),
         type: PL_TYPES[i.type] ? i.type : '',
         owner: tsId(i.owner),
+        time: tlTime(booked.get(i.id)?.time),
+        // Who is coming to a booking; nobody named is everyone.
+        who: Array.isArray(booked.get(i.id)?.who) ? booked.get(i.id).who.filter(tsId) : null,
         done: i.done === true,
         done_by: tsId(i.done_by),
         amount: Number.isFinite(num(i.amount)) ? num(i.amount) : null,
@@ -135,6 +141,28 @@ function plClean(j) {
         body: tsText(r.body, 1000),
         at: tsText(r.at, 40),
       })),
+    // One shared day (src/dayplan.js): each day's stops, and the stays someone chose to share.
+    days: arr(j.days)
+      .filter((d) => typeof d?.city === 'string' && Number.isInteger(d.n))
+      .map((d) => ({
+        city: d.city,
+        n: d.n,
+        stops: arr(d.stops)
+          .filter((s) => typeof s?.p === 'string')
+          .map((s) => [s.p, tlTime(s.at)]),
+        by: tsId(d.by),
+        at: tsText(d.at, 40),
+      })),
+    stays: arr(j.stays)
+      .filter((s) => typeof s?.city === 'string')
+      .map((s) => ({
+        city: s.city,
+        label: tsText(s.label, 160),
+        address: tsText(s.address, 300),
+        lat: num(s.lat),
+        lon: num(s.lng),
+        by: tsId(s.by),
+      })),
     // Easing the trip together (src/groupease.js): your own energy answers, what the group may
     // know of each day's, meeting points with who is there or late, and who paid what.
     energyMine: arr(j.energy_mine)
@@ -169,6 +197,7 @@ function plClean(j) {
         late: Number(k.late) || 0,
         at: tsText(k.at, 40),
       })),
+    splits: splClean(j.splits),
     spends: arr(j.spends)
       .filter(
         (x) =>
@@ -218,6 +247,8 @@ async function plPull(trip) {
     t.plan = plClean(j);
   });
   plCameBack(trip, before);
+  dyCameBack(trip, before);
+  splAway(trip);
   // A trip with no route yet gets the plan this phone has for it.
   if (j && S.with === trip && !plStored(trip)?.route) plPhoneChanged(true);
   // Everyone on the trip counts as a traveller in the plan (cover, costs): redraw once they do.
@@ -249,6 +280,7 @@ function plPhoneChanged(first = false) {
   });
   if (plRouteSig(plView(trip)?.route) === sig) return;
   tsQueue(trip, [{ k: 'p:route', cities: mine.cities, starts: mine.starts }]);
+  dyFill(trip);
 }
 // A newer route from a friend comes into the plan on this phone, unless a change of yours is
 // still on its way (then yours, sent last, stands).
@@ -313,7 +345,7 @@ function plQueue(trip, ops) {
 function plFromRow(row) {
   const it = {};
   for (const [k, v] of Object.entries(row))
-    if (PL_COL[k]) it[PL_COL[k]] = v ?? (k === 'done' ? false : '');
+    if (PL_COL[k]) it[PL_COL[k]] = v ?? (k === 'done' ? false : k === 'who' ? null : '');
   return it;
 }
 // One change laid on the plan as it was fetched.
@@ -337,6 +369,8 @@ function plApply(plan, op, me) {
       to: '',
       type: '',
       owner: '',
+      time: '',
+      who: null,
       done: false,
       done_by: '',
       amount: null,
@@ -388,6 +422,7 @@ function plApply(plan, op, me) {
       at: plNow(),
     });
   else if (op.k === 'p:unreply') plan.replies = drop(plan.replies, (r) => r.id === op.reply);
+  else if (op.k === 'p:day' || op.k === 'p:stay') dyApply(plan, op, me);
   else geApply(plan, op, me);
 }
 // What the plan page shows: the plan as fetched, with what was sent since and what still waits.
@@ -402,7 +437,8 @@ function plView(trip) {
       ...(tsStore().outbox || []).filter((o) => o.trip === trip && o.k.startsWith('p:')),
     ];
   // A copy kept by an older version of the app has none of these yet.
-  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends']) plan[k] ||= [];
+  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends', 'days', 'stays', 'splits'])
+    plan[k] ||= [];
   for (const op of ops) plApply(plan, op, me);
   return plan;
 }
@@ -447,6 +483,7 @@ async function plSend(op, me) {
   else if (op.k === 'p:reply')
     r = await tsIns('trip_plan_replies', { ...op.row, trip_id: t, author_id: me });
   else if (op.k === 'p:unreply') r = await bkRemove('trip_plan_replies', `id=eq.${op.reply}`);
+  else if (op.k === 'p:day' || op.k === 'p:stay') r = await dySend(op);
   else if (op.k.startsWith('p:g')) {
     r = await geSend(op, me);
     if (r.ok === true && !('status' in r)) return r;
@@ -471,6 +508,10 @@ const PL_WHAT = {
   'p:gmeet': 'a place to meet',
   'p:gunmeet': 'removing a place to meet',
   'p:gmark': 'saying you are there or late',
+  'p:gsplit': 'splitting up for a while',
+  'p:gside': 'a way to go',
+  'p:gpick': 'where you are off to',
+  'p:gregroup': 'being back together',
   'p:gspend': 'something someone paid',
   'p:gunspend': 'removing something paid',
 };
@@ -604,7 +645,7 @@ function plIdeaHtml(plan, it) {
 function plBookingHtml(plan, it) {
   const n = plActive(plan).length || 1,
     each = it.amount === null ? null : it.per_person ? it.amount : it.amount / n;
-  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Book by') + plOwnerSelect(plan, it)}</div>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
+  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.time ? ` ${tpClock(it.time)}` : ''}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Book by') + plOwnerSelect(plan, it)}</div>${dyWhoHtml(plan, it)}${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
 }
 function plTodoHtml(plan, it) {
   return `<article class="pl-item pl-todo${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Done</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Done${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Due') + plOwnerSelect(plan, it)}</div>${plReplies(plan, it)}</article>`;
@@ -664,7 +705,7 @@ function plFormHtml(kind, plan, tile = '') {
         .map(([k, v]) => `<option value="${k}">${v}</option>`)
         .join(
           '',
-        )}</select></div>${cityPick()}</div><div class="tg-dates"><div class="field"><label for="pl-b-from">From</label><input id="pl-b-from" type="date" name="from"></div><div class="field"><label for="pl-b-to">To</label><input id="pl-b-to" type="date" name="to"></div></div><div class="field"><label for="pl-b-due">Book by</label><input id="pl-b-due" type="date" name="due"></div><div class="tg-dates"><div class="field"><label for="pl-b-amount">Cost</label><input id="pl-b-amount" type="number" min="0" step="0.01" name="amount" inputmode="decimal"></div><div class="field"><label for="pl-b-cur">Currency</label><input id="pl-b-cur" name="currency" maxlength="3" value="${esc(plCurrency(plan))}" autocapitalize="characters"></div></div><label class="tg-bring"><input type="radio" name="per" value="each" checked><span>For each person</span></label><label class="tg-bring"><input type="radio" name="per" value="all"><span>For all of us together</span></label>`;
+        )}</select></div>${cityPick()}</div><div class="tg-dates"><div class="field"><label for="pl-b-from">From</label><input id="pl-b-from" type="date" name="from"></div><div class="field"><label for="pl-b-to">To</label><input id="pl-b-to" type="date" name="to"></div></div><div class="tg-dates"><div class="field"><label for="pl-b-time">Time</label><input id="pl-b-time" type="time" name="time"></div><div class="field"><label for="pl-b-due">Book by</label><input id="pl-b-due" type="date" name="due"></div></div>${dyWhoPick(plan)}<div class="tg-dates"><div class="field"><label for="pl-b-amount">Cost</label><input id="pl-b-amount" type="number" min="0" step="0.01" name="amount" inputmode="decimal"></div><div class="field"><label for="pl-b-cur">Currency</label><input id="pl-b-cur" name="currency" maxlength="3" value="${esc(plCurrency(plan))}" autocapitalize="characters"></div></div><label class="tg-bring"><input type="radio" name="per" value="each" checked><span>For each person</span></label><label class="tg-bring"><input type="radio" name="per" value="all"><span>For all of us together</span></label>`;
   else if (kind === 'todo')
     body =
       title('To-do', 'Look into the JR pass') +
@@ -765,6 +806,8 @@ function plAdd(f, trip) {
       city_id: validCity(v.get('city')) ? v.get('city') : null,
       starts_on: from,
       ends_on: to,
+      starts_at: tlTime(v.get('time')) || null,
+      who: dyWhoPicked(v, plan),
       due_on: day('due'),
       amount: amount === null ? null : Math.round(amount * 100) / 100,
       currency: amount === null ? null : cur,

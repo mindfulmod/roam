@@ -1,0 +1,118 @@
+/* Splitting up and regrouping (src/split.js), inside the Today card. */
+.spl {
+  padding: 14px;
+  border: 1.5px solid var(--teal-fill);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.spl h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.spl h3 .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.spl ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.spl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 4px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+}
+.spl-row.on {
+  border-color: var(--teal-fill);
+  background: var(--teal2);
+}
+.spl-row.on .btn {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+}
+.spl-pic {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.spl-pic.ic {
+  display: grid;
+  place-items: center;
+  background: var(--k-fff-s);
+  color: var(--teal);
+}
+.spl-pic.ic .icon {
+  width: 22px;
+  height: 22px;
+}
+.spl-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.spl-t {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.spl-t b {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.spl-who,
+.spl-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.spl-who small,
+.spl-quiet small,
+.spl-else {
+  color: var(--muted);
+  font-size: 14px;
+}
+.spl-row .btn {
+  flex: none;
+}
+.spl-quiet {
+  margin: 0 0 10px;
+}
+.spl .ge-meet {
+  background: var(--k-fff-s);
+  border-color: var(--line);
+}
+.spl-else {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.spl-else .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.spl-end {
+  width: 100%;
+}
+.spl-stops {
+  margin-bottom: 8px;
+}

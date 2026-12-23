@@ -140,10 +140,6 @@ function tkFill(root = document) {
 }
 
 // ---------------------------------------------------------------- words
-const tkClock = (at) => {
-  const [h, m] = at.split(':').map(Number);
-  return `${h % 12 || 12}:${tlPad(m)} ${h < 12 ? 'am' : 'pm'}`;
-};
 function tkDayWord(day) {
   const n = day ? tpDays(tlToday(), day) : null;
   if (n === null) return '';
@@ -156,7 +152,7 @@ function tkDayWord(day) {
     timeZone: 'UTC',
   });
 }
-const tkWhen = (t) => [tkDayWord(t.day), t.at && tkClock(t.at)].filter(Boolean).join(' · ');
+const tkWhen = (t) => [tkDayWord(t.day), t.at && tpClock(t.at)].filter(Boolean).join(' · ');
 const tkIcon = (t) => TK_KINDS[t.kind][1];
 
 // ---------------------------------------------------------------- the pouch
@@ -246,23 +242,24 @@ function tkPlaces() {
   for (const d of rdDayList()) for (const p of d.items || []) if (validPlace(p.id)) out.push(p);
   return out;
 }
-function tkForm(id = '') {
+function tkForm(id = '', from = null) {
   const t = tkList().find((x) => x.id === id),
     dates = rdDates();
-  tkDraft = { id: t?.id || '', kind: t?.kind || 'train', imgs: [...(t?.imgs || [])] };
+  tkDraft = { id: t?.id || '', kind: t?.kind || from?.kind || 'train', imgs: [...(t?.imgs || [])] };
   const day =
     t?.day ||
+    from?.day ||
     (!t && dates
       ? dates.today >= dates.first && dates.today <= dates.last
         ? dates.today
         : dates.first
       : '');
   tkPut(
-    `<div class="tk-sheet"><h2>${t ? 'Change ticket' : 'Add a ticket'}</h2><form class="tk-form" autocomplete="off"><div class="tk-pics">${tkPicsHtml()}</div><div class="tk-kinds" role="group" aria-label="Kind of ticket">${tkKindsHtml()}</div><div class="field"><label for="tk-title">What is it for?</label><input id="tk-title" name="title" maxlength="120" required list="tk-places" placeholder="Train to Kyoto" value="${esc(t?.title || '')}"><datalist id="tk-places">${tkPlaces()
+    `<div class="tk-sheet"><h2>${t ? 'Change ticket' : 'Add a ticket'}</h2><form class="tk-form" autocomplete="off"><div class="tk-pics">${tkPicsHtml()}</div><div class="tk-kinds" role="group" aria-label="Kind of ticket">${tkKindsHtml()}</div><div class="field"><label for="tk-title">What is it for?</label><input id="tk-title" name="title" maxlength="120" required list="tk-places" placeholder="Train to Kyoto" value="${esc(t?.title || from?.title || '')}"><datalist id="tk-places">${tkPlaces()
       .map((p) => `<option value="${esc(p.name)}"></option>`)
       .join(
         '',
-      )}</datalist></div><div class="tk-two"><div class="field"><label for="tk-day">Day</label><input id="tk-day" type="date" name="day" value="${esc(day)}"></div><div class="field"><label for="tk-at">Time</label><input id="tk-at" type="time" name="at" value="${esc(t?.at || '')}"></div></div><div class="field"><label for="tk-ref">Booking number or note</label><input id="tk-ref" name="ref" maxlength="200" value="${esc(t?.ref || '')}"></div><div class="tk-acts"><button type="submit" class="btn">${t ? 'Save' : 'Keep it'}</button><button type="button" class="btn light" data-action="${t ? 'tk-show' : 'tk-pouch'}" data-id="${esc(id)}">Cancel</button>${t ? `<button type="button" class="btn text" data-action="tk-remove" data-id="${t.id}">${icon('trash')} Remove</button>` : ''}</div></form></div>`,
+      )}</datalist></div><div class="tk-two"><div class="field"><label for="tk-day">Day</label><input id="tk-day" type="date" name="day" value="${esc(day)}"></div><div class="field"><label for="tk-at">Time</label><input id="tk-at" type="time" name="at" value="${esc(t?.at || from?.at || '')}"></div></div><div class="field"><label for="tk-ref">Booking number or note</label><input id="tk-ref" name="ref" maxlength="200" value="${esc(t?.ref || '')}"></div><div class="tk-acts"><button type="submit" class="btn">${t ? 'Save' : 'Keep it'}</button><button type="button" class="btn light" data-action="${t ? 'tk-show' : 'tk-pouch'}" data-id="${esc(id)}">Cancel</button>${t ? `<button type="button" class="btn text" data-action="tk-remove" data-id="${t.id}">${icon('trash')} Remove</button>` : ''}</div></form></div>`,
     t ? 'Change ticket' : 'Add a ticket',
   );
 }

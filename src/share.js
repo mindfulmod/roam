@@ -204,6 +204,7 @@ function takeSharedTrip(mode) {
     S.people = st.people;
     // Someone else's plan is a different trip from the one with friends yours was for.
     S.with = '';
+    S.agreed = {};
   }
   persist();
   closeModal();

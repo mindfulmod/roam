@@ -232,11 +232,12 @@ function soOutNow(o, now = Date.now()) {
 // shared with friends, src/groupease.js geTrip).
 function soTodayNow(here) {
   const o = soOut();
-  return Boolean(o && o.cid === here.id);
+  // On your own for the evening while the others are elsewhere (src/split.js): offered up front.
+  return Boolean(o && o.cid === here.id) || (splAlone() && new Date().getHours() >= 17);
 }
 function soTodayHtml(here) {
   if (!here.solo) return '';
-  const alone = S.people === 1 && !(typeof geTrip === 'function' && geTrip());
+  const alone = splAlone() || (S.people === 1 && !(typeof geTrip === 'function' && geTrip()));
   if (!soTodayNow(here) && !alone) return '';
   return `<div class="so-today">${soSlot(here.id, true)}</div>`;
 }

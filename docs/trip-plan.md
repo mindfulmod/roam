@@ -76,3 +76,21 @@ Taken as recommended, and easy to change:
 ## Not built yet
 
 Reminders by email, attaching files to bookings, and splitting costs (left out on purpose).
+
+## One shared day
+
+The route says which city; a day says what you do there. `src/dayplan.js` keeps the days the same
+on every phone:
+
+- Days are filled by the app from each phone's saved places until one is set by hand in "Stops and
+  times", or the group taps "Share our days". Set days are in `S.agreed`, counted from the city's
+  own first day, so a new start date moves nothing inside them.
+- Shared, a day is one row of `trip_days` and changes through `set_trip_day()`. The last change to
+  a day stands, and the others are told who made it. New days on a longer trip are filled once, by
+  the phone that changed the route.
+- Where you stay is shared a city at a time, only by its own tap, in `trip_stays`. A friend's own
+  stay is never replaced by it. "Stop sharing" takes it back for everyone who has not kept it.
+- A booking has a time and who is coming. Nobody named means everyone. Next up shows it only to
+  the people coming.
+
+Travellers only: viewers never see where or when the group will be somewhere.

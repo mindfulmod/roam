@@ -301,6 +301,7 @@ async function tsPullLog(trip) {
     if (row) Object.assign(row, { title: t.log.trip.title, version: t.log.version });
   });
   if (before) tsNews(before, tsStore()?.trips[trip]?.log);
+  splAway(trip);
   return true;
 }
 // A word when a suggestion of yours was answered, or a new one waits for you.
@@ -349,6 +350,10 @@ function tsFold(box, op) {
     };
   // The plan (plan.js): the last route sent stands, and so does your last answer to a poll.
   if (op.k === 'p:route') drop((o) => o.k === 'p:route' && o.trip === op.trip);
+  else if (op.k === 'p:day')
+    drop((o) => o.k === 'p:day' && o.trip === op.trip && o.city === op.city && o.n === op.n);
+  else if (op.k === 'p:stay')
+    drop((o) => o.k === 'p:stay' && o.trip === op.trip && o.city === op.city);
   else if (op.k === 'p:vote' || op.k === 'p:unvote')
     drop(
       (o) => (o.k === 'p:vote' || o.k === 'p:unvote') && o.trip === op.trip && o.item === op.item,
@@ -359,13 +364,17 @@ function tsFold(box, op) {
     drop((o) => o.k === 'p:genergy' && o.trip === op.trip && o.day === op.day);
   else if (op.k === 'p:gmark')
     drop((o) => o.k === 'p:gmark' && o.trip === op.trip && o.meet === op.meet);
+  else if (op.k === 'p:gpick')
+    drop((o) => o.k === 'p:gpick' && o.trip === op.trip && o.split === op.split);
   else if (op.k === 'p:gunmeet' || op.k === 'p:gunspend') {
     const add = op.k === 'p:gunmeet' ? 'p:gmeet' : 'p:gspend',
       id = op.meet || op.spend,
       i = find(add, (o) => o.row.id === id);
     if (i >= 0) {
       box.splice(i, 1);
-      drop((o) => o.meet === id);
+      const split = box.find((o) => o.k === 'p:gsplit' && o.row.meet_id === id)?.row.id;
+      drop((o) => o.meet === id || o.row?.meet_id === id);
+      if (split) drop((o) => o.split === split || o.row?.split_id === split);
       return;
     }
   } else if (op.k === 'p:del') {

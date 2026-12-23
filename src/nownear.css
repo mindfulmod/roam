@@ -108,10 +108,11 @@
   cursor: pointer;
 }
 .nn-tool.on {
-  border-color: var(--teal);
-  background: var(--teal2);
-  color: var(--teal);
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
   font-weight: 650;
+  --icon-acc: #fff;
 }
 .nn-from .icon,
 .nn-tool .icon {
