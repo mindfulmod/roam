@@ -39,7 +39,14 @@ async function api(params) {
   const u = new URL(API);
   for (const [k, v] of Object.entries({ format: 'json', formatversion: 2, ...params }))
     u.searchParams.set(k, v);
-  return (await get(u)).json();
+  // Commons answers 200 with an "error" when its search is busy; without a retry that reads as
+  // "no photos", even for Osaka Castle.
+  for (let i = 0; ; i++) {
+    const j = await (await get(u)).json();
+    if (!j.error) return j;
+    if (i >= 5) throw Error(`${j.error.code} ${u}`);
+    await sleep(3000 * 2 ** i);
+  }
 }
 const FREE = /^(cc0|cc[ -]by|cc[ -]by[ -]sa|public domain|pd)/i;
 function infoRow(page) {
@@ -91,9 +98,11 @@ async function candidates() {
     for (const q of queries) {
       let rows = await search(q, true);
       if (rows.length < 3) rows = rows.concat(await search(q, false));
+      let taken = 0; // at most 5 a search, so one search can't fill the sheet
       for (const r of rows) {
-        if (seen.has(r.title) || list.length >= 12) continue;
+        if (seen.has(r.title) || list.length >= 12 || taken >= 5) continue;
         seen.add(r.title);
+        taken++;
         list.push({ ...r, query: q });
       }
       await sleep(300);
