@@ -122,11 +122,7 @@ function wsDraw(el) {
     keyboard: false,
   });
   wsMap.attributionControl.setPrefix(false);
-  if (navigator.onLine)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 18,
-    }).addTo(wsMap);
+  if (navigator.onLine) streetTiles().addTo(wsMap);
   // The city's best-known sights as small dots, so you can see which area sits near them.
   c.items
     .filter((p) => p.kind === 'see')

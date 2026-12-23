@@ -170,10 +170,7 @@ function openPlace(id) {
     }).setView([p.lat, p.lon], 14);
     placeMap.attributionControl.setPrefix(false);
     let fails = 0;
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    })
+    streetTiles()
       .on('tileerror', () => ++fails === 3 && $('.minimap')?.classList.add('notiles'))
       .addTo(placeMap);
     L.marker([p.lat, p.lon], {

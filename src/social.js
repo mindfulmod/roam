@@ -181,12 +181,7 @@ function socHeader() {
 // Small maps on feed cards: where, at a glance. They do not pan or zoom, so the page scrolls
 // freely over them, and they are only built when a card comes near the screen.
 function socTiles(map) {
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution:
-      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    maxZoom: 19,
-    updateWhenIdle: true,
-  }).addTo(map);
+  streetTiles({ updateWhenIdle: true }).addTo(map);
 }
 function socBaseMap(el, opts) {
   // No animations: these maps are glances, and a page change mid-animation trips Leaflet.

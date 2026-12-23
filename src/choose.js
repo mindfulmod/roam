@@ -428,6 +428,33 @@ function toggleCompare(id) {
 }
 // ---------- Search: cities, places and dishes, forgiving of typos ----------
 let searchIndex = null;
+// Other names people type for a city, besides its own-language name (`local`).
+const CITY_ALSO = {
+  mecca: ['Makkah', 'Makka'],
+  medina: ['Madinah', 'Al Madinah', 'Madina'],
+  jeddah: ['Jiddah'],
+  jerusalem: ['Al Quds'],
+  mumbai: ['Bombay'],
+  kolkata: ['Calcutta'],
+  chennai: ['Madras'],
+  bengaluru: ['Bangalore'],
+  varanasi: ['Benares', 'Banaras'],
+  kochi: ['Cochin'],
+  'ho-chi-minh-city': ['Saigon', 'HCMC'],
+  beijing: ['Peking'],
+  guangzhou: ['Canton'],
+  macau: ['Macao'],
+  malacca: ['Melaka'],
+  yogyakarta: ['Jogja', 'Jogjakarta'],
+  marrakech: ['Marrakesh'],
+  fez: ['Fes'],
+  cusco: ['Cuzco'],
+  'new-york': ['NYC', 'New York'],
+  'los-angeles': ['LA'],
+  'san-francisco': ['SF'],
+  'washington-dc': ['DC'],
+  'fuji-five-lakes': ['Mt Fuji', 'Fuji Five Lakes'],
+};
 function plain(t) {
   return String(t)
     .toLowerCase()
@@ -469,6 +496,17 @@ function buildSearchIndex() {
         t: plain(c.local.name),
         w: 3,
         alt: true,
+      });
+    for (const n of CITY_ALSO[c.id] || [])
+      out.push({
+        kind: 'city',
+        id: c.id,
+        label: c.name,
+        sub: `${n} · City in ${c.country}`,
+        t: plain(n),
+        w: 3,
+        alt: true,
+        r,
       });
     for (const p of c.items) {
       const what = p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'Sight';
@@ -700,11 +738,24 @@ function forgive(list, query, key, names, more, order = (l) => l) {
   const text = (x) => forgiveText(key, x, names, more),
     exact = order(list.filter((x) => words.every((w) => text(x).all.includes(w))));
   // Name matches lead ("japan" puts Tokyo before Portland's Japanese Garden), each part in order.
+  // Within that, a word's start beats its middle: "ramen" is a noodle shop before it is
+  // Colonia del Sacramento.
   if (exact.length || words.join('').length < 4) {
-    const named = (x) => words.every((w) => text(x).n.includes(w));
-    return Object.assign([...exact.filter(named), ...exact.filter((x) => !named(x))], {
-      close: false,
-    });
+    const tiers = [[], [], [], []];
+    for (const x of exact) {
+      const t = text(x),
+        n = ' ' + t.n;
+      tiers[
+        words.every((w) => n.includes(' ' + w))
+          ? 0
+          : words.every((w) => t.all.includes(' ' + w))
+            ? 1
+            : words.every((w) => n.includes(w))
+              ? 2
+              : 3
+      ].push(x);
+    }
+    return Object.assign(tiers.flat(), { close: false });
   }
   const close = [];
   for (const x of list) {

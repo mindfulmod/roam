@@ -17,11 +17,7 @@ function openStay(id) {
     style: outlineStyle(),
     interactive: false,
   }).addTo(stayMap);
-  if (navigator.onLine)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(stayMap);
+  if (navigator.onLine) streetTiles().addTo(stayMap);
   stayMap.on('click', (e) =>
     selectStayPoint({ lat: e.latlng.lat, lon: e.latlng.lng, address: 'Pinned on the map' }),
   );
