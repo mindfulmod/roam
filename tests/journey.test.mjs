@@ -352,7 +352,7 @@ test('the Buddhist circuit joins a trip to India, and its places lead their firs
   assert.match(await text(page, '#nu'), /Bodh Gaya: the awakening/);
   const firsts = await page.evaluate(() =>
     rdDayList()
-      .filter((d) => d.day.rite)
+      .filter((d) => d.day?.rite)
       .map((d) => d.items[0].id),
   );
   assert.deepEqual(firsts, [
@@ -361,7 +361,7 @@ test('the Buddhist circuit joins a trip to India, and its places lead their firs
     'kushinagar-mahaparinirvana',
   ]);
   const twice = await page.evaluate(() => {
-    const all = rdDayList().flatMap((d) => d.items.map((p) => p.id));
+    const all = rdDayList().flatMap((d) => (d.items || []).map((p) => p.id));
     return all.length - new Set(all).size;
   });
   assert.equal(twice, 0, 'no place is planned twice');

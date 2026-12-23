@@ -1,29 +1,47 @@
 {
-  "candidates": [
-    "kushinagar-mahaparinirvana",
-    "kushinagar-ramabhar",
-    "kushinagar-matha-kuar",
-    "kushinagar-world-temples",
-    "kushinagar-museum",
-    "kushinagar-yama-cafe",
-    "kushinagar-dhabas",
-    "kushinagar-litti-chokha"
-  ],
-  "queries": {
-    "kushinagar-mahaparinirvana": [
-      "Parinirvana Temple Kushinagar",
-      "Mahaparinirvana Temple Kushinagar"
-    ],
-    "kushinagar-ramabhar": ["Ramabhar Stupa"],
-    "kushinagar-matha-kuar": ["Matha Kuar"],
-    "kushinagar-world-temples": [
-      "Wat Thai Kushinara",
-      "Kushinagar Thai temple",
-      "Kushinagar monastery"
-    ],
-    "kushinagar-museum": ["Kushinagar Museum", "Kushinagar ruins"],
-    "kushinagar-yama-cafe": ["Thukpa", "Kushinagar cafe"],
-    "kushinagar-dhabas": ["vegetarian thali Uttar Pradesh", "dhaba thali India"],
-    "kushinagar-litti-chokha": ["Litti chokha"]
+  "picks": {
+    "kushinagar-mahaparinirvana": {
+      "file": "Mahaparinirvan 3.jpg",
+      "caption": "The Mahaparinirvana Temple",
+      "alt": "The white Mahaparinirvana Temple and its round stupa in a green park"
+    },
+    "kushinagar-ramabhar": {
+      "file": "Ramabhar Stupa 7.jpg",
+      "caption": "Ramabhar Stupa",
+      "alt": "The great brick mound of Ramabhar Stupa"
+    },
+    "kushinagar-matha-kuar": {
+      "file": "Mata Kuar M2.jpg",
+      "caption": "The Buddha of Matha Kuar",
+      "alt": "A seated golden Buddha in a dark stone frame in the Matha Kuar shrine"
+    },
+    "kushinagar-world-temples": {
+      "file": "Thai Temple, Kushinagar 3.jpg",
+      "caption": "The Thai temple",
+      "alt": "The white and gold tiered roof of the Thai temple in Kushinagar"
+    },
+    "kushinagar-museum": {
+      "file": "Kushinagar Museum 1.jpg",
+      "caption": "Kushinagar Museum",
+      "alt": "The pink museum building behind a garden"
+    },
+    "kushinagar-yama-cafe": {
+      "file": "Veg Thukpa.jpg",
+      "caption": "Vegetable thukpa, a Tibetan noodle soup",
+      "alt": "A bowl of vegetable noodle soup",
+      "context": true
+    },
+    "kushinagar-litti-chokha": {
+      "file": "Litti Chokha 2.jpg",
+      "caption": "Litti chokha",
+      "alt": "Baked litti with mashed aubergine",
+      "context": true
+    },
+    "kushinagar-dhabas": {
+      "file": "Indian Thali.jpg",
+      "context": true,
+      "caption": "A vegetarian thali",
+      "alt": "A round steel plate of rice, breads and small bowls of curry"
+    }
   }
 }

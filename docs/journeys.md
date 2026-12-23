@@ -61,3 +61,17 @@ Look again each year:
   season and prices, the botafumeiro, and where the Pilgrim's Mass is held.
 - Kumano: the bus timetables (they change in April), the Dual Pilgrim rules and desk hours.
 - Shikoku: stamp fees and hours.
+
+## The Buddhist circuit
+
+`#/journey/buddha` (`src/circuit.js`, `data/buddha.json`, kept in Bodh Gaya's city file; state
+`tr-buddha`). Each stage is a holy place in its own city, so the plan is a whole route.
+
+- India comes before Nepal, because India's e-Visa lets you leave by land at Sunauli but not come in.
+  The way in the order of the Buddha's life starts in Nepal, and says so in red.
+- On the trip, each city's first day opens with its holy place (`crcSchedule`), and Next up leads with it.
+- In India or Nepal already, the route joins the trip after the last city there.
+- Events of faith are worded "Buddhists believe" or "is believed to". No tradition is put first.
+
+Look again each year: the list of entry points for India's e-Visa, Nepal's visa fees, Lumbini's ticket
+(it rose in May 2026), the phone rule at Bodh Gaya, and the date of Buddha Purnima (`fest`).
