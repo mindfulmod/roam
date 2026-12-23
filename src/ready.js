@@ -529,7 +529,9 @@ function rdMoment(here, d, i, date, arriving) {
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
-  put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  // A travel day's own road has it at its last step.
+  if (!(travel && tvShow(d.city, d.to)))
+    put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).

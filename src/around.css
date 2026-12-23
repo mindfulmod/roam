@@ -241,3 +241,13 @@
   margin-left: auto;
   color: var(--muted);
 }
+
+/* The published time to a place out of town (data/reach.json), on the place's own page. */
+.mv-place .mv-src {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -10px;
+  font-size: 13px;
+  color: var(--muted);
+}

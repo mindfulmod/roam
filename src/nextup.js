@@ -131,6 +131,8 @@ function nuTimed(dates, list, day, offset, from) {
     } else if (p) {
       ev.go = p;
       ev.by = nuBy(at, from, p, here);
+      // Out of town with a published time (data/reach.json): say which train.
+      ev.way = (from && mvRoad(from, p, here)?.words) || '';
       // Trains and buses that start too late for this slot (the entry's own `reach`).
       ev.early = Boolean(
         p.reach?.before && at < nuMins(p.reach.before) && hav(from || p, p) > p.reach.far,
@@ -548,6 +550,7 @@ function nuWords(e, mins = nuMins(tlNow())) {
             `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
             far && e.early && 'too early from here · go tonight, or ask for a later slot',
             !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
+            !e.early && e.by != null && e.at > mins && e.way,
             e.gate != null &&
               e.at > mins &&
               `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),
@@ -583,7 +586,11 @@ function nuHtml() {
     here = d.to || d.city,
     missed = e.missed || (nuRide(e) && nuTight(e, mins) ? e : null),
     how =
-      e.car || (mvWheels(here) && !/walk|shuttle|train/.test(e.way || '')) ? 'driving' : 'transit',
+      e.car ||
+      /by car/.test(e.way || '') ||
+      (mvWheels(here) && !/walk|shuttle|train/.test(e.way || ''))
+        ? 'driving'
+        : 'transit',
     far = e.far || e.at >= 1440,
     leave = e.by != null && e.at > mins,
     line = nuWords(e, mins),

@@ -85,6 +85,7 @@ test('Door notes: kept on this phone, big in My stay, on Today the day you reach
   // Day 5 is the first day in Kyoto.
   await page.clock.install({ time: new Date('2027-07-14T11:00:00') });
   await page.goto(origin + '/#/trip');
+  await page.locator('.tv-today summary', { hasText: 'Check in' }).click();
   await page.waitForSelector('.rm-today');
   const line = await page.textContent('.rm-today');
   assert.match(line, /Check in: 4 pm/);

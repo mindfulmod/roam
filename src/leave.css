@@ -34,7 +34,7 @@
     linear-gradient(var(--teal-fill) 50%, transparent 0) center / 2px 8px repeat-y,
     var(--lane);
 }
-.lv-road li {
+.lv-road > li {
   position: relative;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
@@ -42,7 +42,7 @@
   align-items: center;
   min-height: 34px;
 }
-.lv-road li > .icon {
+.lv-road > li > .icon {
   grid-row: 1 / span 2;
   width: 34px;
   height: 34px;
@@ -59,7 +59,7 @@
   font-size: 13px;
   color: var(--muted);
 }
-.lv-road li:last-child > .icon {
+.lv-road > li:last-child > .icon {
   background: var(--teal-fill);
   color: var(--paper);
 }
