@@ -138,7 +138,12 @@ async function bkToken(stale = '') {
       });
       const s = r.ok && bkFromAuth(r.data);
       if (s) bkKeep(s);
-      else if (r.status >= 400 && r.status < 500) bkSignedOut('expired');
+      else if (r.status >= 400 && r.status < 500) {
+        // Signing out also clears friends' trips off this phone, which is late code (tlsync.js).
+        // Without it nothing changes, and the next opening tries again.
+        await loadCode();
+        bkSignedOut('expired');
+      }
     };
     bkRefreshing = (navigator.locks?.request ? navigator.locks.request('tandem-auth', run) : run())
       .catch(() => {})
@@ -223,3 +228,79 @@ addEventListener('storage', (e) => {
     if (/^#\/(feed|me|people|account|signin|join)/.test(location.hash)) route();
   }
 });
+
+// ---------------------------------------------------------------- your account
+let ACCT = null,
+  acctJob = null;
+function acctForget() {
+  ACCT = null;
+  acctJob = null;
+}
+// Who you are and who your people are, fetched after sign-in and kept for a short while. Here
+// rather than in account.js, whose code comes late: the app asks as it opens (16-events.js), so
+// the answer is in by the time a signed-in page can draw.
+// `finish_sign_in()` with no invite changes nothing for a member: it reports where you stand.
+function acctLoad(fresh = false) {
+  if (!bkSignedIn()) return Promise.resolve(null);
+  if (ACCT && !fresh && Date.now() - ACCT.at < 30000) return Promise.resolve(ACCT);
+  if (acctJob) return acctJob;
+  const id = bkMyId();
+  const job = (acctJob = (async () => {
+    const st = await bkRpc('finish_sign_in');
+    if (!st.ok) throw st;
+    const out = {
+      at: Date.now(),
+      id,
+      member: st.data?.member === true,
+      admin: st.data?.admin === true,
+      leaving: st.data?.leaving || null,
+      me: null,
+      people: [],
+      invites: [],
+      reports: null,
+    };
+    if (out.member) {
+      const [me, priv, people, invites, reports] = await Promise.all([
+        bkRows('profiles', `select=id,display_name,home_city,bio,created_at&id=eq.${id}`),
+        bkRows('account_private', `select=travel_style,delete_after&id=eq.${id}`),
+        bkRpc('my_people'),
+        bkRows(
+          'friend_invites',
+          'select=id,note,created_at,expires_at,used_by,used_at&order=created_at.desc&limit=40',
+        ),
+        out.admin ? bkRpc('admin_reports', { p_status: 'open' }) : null,
+      ]);
+      for (const r of [me, priv, people, invites]) if (!r.ok) throw r;
+      const p = me.data?.[0];
+      if (p)
+        out.me = {
+          id,
+          name: p.display_name,
+          home: p.home_city || '',
+          line: p.bio || '',
+          joined: p.created_at,
+          style: Array.isArray(priv.data?.[0]?.travel_style) ? priv.data[0].travel_style : [],
+        };
+      out.people = (people.data || []).filter((x) => BK_UUID.test(x.id || ''));
+      out.invites = (invites.data || []).filter((x) => BK_UUID.test(x.id || ''));
+      out.reports = reports?.ok ? reports.data || [] : null;
+    }
+    if (bkMyId() === id) ACCT = out;
+    return out;
+  })().finally(() => {
+    if (acctJob === job) acctJob = null;
+  }));
+  return job;
+}
+// The stories shared with you, asked for as the app opens on the feed, so it never says "Nothing
+// from friends yet" first. Used once, by the feed's first look (vwPullShared in viewers.js).
+let bkSharedEarly = null;
+function acctOpen() {
+  if (!bkSignedIn()) return;
+  if (/^#\/feed\b/.test(location.hash))
+    bkSharedEarly = { id: bkMyId(), at: Date.now(), job: bkRpc('shared_with_me') };
+  acctLoad().then(
+    (a) => a && (a.opening = true),
+    () => {},
+  );
+}

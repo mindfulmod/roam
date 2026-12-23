@@ -509,6 +509,7 @@ window.addEventListener('offline', () => {
 applyTheme();
 iconFill();
 hsLaunch();
+acctOpen();
 if (moreDone) leafletSetup();
 else if (!lightPage()) loadMore().catch(() => {});
 route();

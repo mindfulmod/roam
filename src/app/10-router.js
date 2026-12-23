@@ -90,15 +90,18 @@ const LIGHT_PAGES = [
   'story',
   'map',
 ];
-// The sample feed carries its own words; a real one can name any place, so it waits.
-const SAMPLE_PAGES = ['feed', 'me', 'people', 'account'];
-// With a trip on this phone, parts of a page follow that trip's own cities, so it waits.
+// Your own pages. Signed in, they hold only what friends wrote and place names; signed out, the
+// sample carries its own words.
+const OWN_PAGES = ['feed', 'me', 'people', 'account'];
+// With a trip on this phone, parts of a page follow that trip's own cities, so it waits. Not the
+// signed-in pages: nothing on them reads the trip.
 const lightPage = () => {
   const [page, id] = location.hash.replace(/^#\/?/, '').split(/[/?]/);
   return (
-    !S.trip.length &&
-    (LIGHT_PAGES.includes(page) || (SAMPLE_PAGES.includes(page) && !bkSignedIn())) &&
-    (page !== 'compare' || !!id)
+    (OWN_PAGES.includes(page) && bkSignedIn()) ||
+    (!S.trip.length &&
+      (LIGHT_PAGES.includes(page) || OWN_PAGES.includes(page)) &&
+      (page !== 'compare' || !!id))
   );
 };
 function route() {
