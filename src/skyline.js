@@ -373,7 +373,7 @@ const SKY_MARKS = {
 // one-letter steps, painted in order. Units are strip px, x from the landmark's centre line, y up
 // from the ground.
 //   Colours  F ink, S shaded ink, L paper (windows, joints), W warm wall, A orange, Y gold,
-//            E green, K black in both themes
+//            E green, B blue, K black in both themes
 //   T dx dy s  move and scale everything after it (T alone resets)
 //   Before a shape:  ~ also mirrored,  x n dx  n copies side by side,  + n dy  n copies upward
 //   r cx y w h rect        t cx y w h [lean] triangle   z cx y w top h tapered block
@@ -391,6 +391,7 @@ const SKY_TONES = {
   A: 'a',
   Y: 'y',
   E: 'e',
+  B: 'b',
   K: 'k',
 };
 // A smooth path through points (Catmull-Rom as cubic curves).
