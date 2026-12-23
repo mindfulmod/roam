@@ -34,7 +34,9 @@ jobs:
       - run: node scripts/refresh-identity.mjs
       - run: node scripts/check-data.mjs
       - run: npm run build
+      # Even when the check asks for photos no article has: those are picked by eye next.
       - name: Commit results
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

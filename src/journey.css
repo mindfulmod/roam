@@ -513,7 +513,7 @@ a.nu-main {
   }
 }
 
-/* The Camino (src/camino.js): which way, and the two stamps of the day. */
+/* The pilgrim walks (src/walks.js): which way, and the stamps of the day. */
 .cmn-ways {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -581,4 +581,19 @@ a.nu-main {
   color: var(--muted);
   font-size: 14px;
   font-weight: 400;
+}
+/* One stamp a temple: smaller, in rows, each with the temple's number. */
+.cmn-stamps.many {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cmn-stamps.many .cmn-stamp {
+  width: 48px;
+  height: 48px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cmn-stamps.many p {
+  flex-basis: 100%;
 }

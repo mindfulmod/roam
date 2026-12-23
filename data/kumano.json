@@ -1,0 +1,349 @@
+{
+  "checked": "2026-12-23",
+  "city": "kumano",
+  "id": "kumano",
+  "tag": "Kumano Kodo",
+  "skip": ["kumano-hosshinmon", "kumano-hongu-taisha"],
+  "name": "Kumano Kodo",
+  "short": "The Kumano Kodo",
+  "the": "the Kumano Kodo",
+  "lede": "Forest paths to three grand shrines",
+  "goal": "Hongu",
+  "arriveT": "At the shrines",
+  "rest": 1,
+  "minKm": 7,
+  "after": ["osaka", "kyoto", "nara", "koyasan"],
+  "rulesT": "On the path",
+  "rulesSrc": ["tips"],
+  "follow": "Follow the signposts. Their numbers tell rescuers where you are. Ambulance 119, police 110.",
+  "warn": [
+    {
+      "m": [6, 7, 8, 9],
+      "ico": "sun",
+      "b": "Summer here is hot, humid and wet.",
+      "t": "The short walk is the kinder choice. Start early, carry plenty of water, and turn back if the heat gets to you. Don’t walk in a typhoon: paths flood and trains stop.",
+      "bad": true
+    },
+    {
+      "m": [12, 1, 2],
+      "ico": "cloud",
+      "b": "Snow and ice are possible",
+      "t": "on the higher paths. Fewer buses run in winter, and days are short."
+    },
+    {
+      "m": [3, 4, 5, 10, 11],
+      "ico": "bus",
+      "b": "This is the busy season.",
+      "t": "Early buses fill up. Take one sooner than you need, and book inns well ahead."
+    }
+  ],
+  "calm": "People of every faith, and none, have been welcome at Kumano for a thousand years.",
+  "src": {
+    "short": ["Kumano Tourism: Hosshinmon-oji to Hongu", "https://www.tb-kumano.jp/en/?p=4059"],
+    "tak": ["Kumano Tourism: Takijiri to Tsugizakura", "https://www.tb-kumano.jp/en/?p=247"],
+    "tsugi": ["Kumano Tourism: Tsugizakura to Hongu", "https://www.tb-kumano.jp/en/?p=251"],
+    "kogu": ["Kumano Tourism: Kogumotori-goe", "https://www.tb-kumano.jp/en/?p=261"],
+    "ogu": ["Kumano Tourism: Ogumotori-goe", "https://www.tb-kumano.jp/en/?p=263"],
+    "tips": ["Kumano Tourism: tips for walkers", "https://www.tb-kumano.jp/en/?p=224"],
+    "bus": ["Kumano Tourism: buses to Hongu", "https://www.tb-kumano.jp/en/?p=391"],
+    "busy": ["Kumano Tourism: crowded buses", "https://www.tb-kumano.jp/en/?p=15951"],
+    "dual": ["Kumano Tourism: Dual Pilgrim", "https://www.tb-kumano.jp/en/?p=234"],
+    "train": ["Kuroshio train: times and tickets", "https://ekitan.com/en/article/kuroshio"],
+    "nachi": [
+      "Visit Wakayama: Hongu, Shingu and Nachi",
+      "https://www.visitwakayama.jp/en/itineraries/detail_145.html"
+    ]
+  },
+  "ways": {
+    "short": {
+      "name": "A taste of it",
+      "start": "Hosshinmon-oji",
+      "note": "One easy half day, mostly downhill. The best side trip from Osaka or Kyoto.",
+      "stages": [
+        {
+          "id": "hoss-hongu",
+          "a": "Hosshinmon-oji",
+          "b": "Hongu",
+          "km": 7.5,
+          "h": 2.5,
+          "hs": "2 to 3 h",
+          "see": [
+            "Tea fields and quiet villages",
+            "Fushiogami, where pilgrims first saw the shrine and bowed",
+            "Kumano Hongu Taisha, at the end of the forest"
+          ],
+          "q": "Kumano Hongu Taisha, Tanabe, Wakayama, Japan",
+          "src": ["short"],
+          "do": ["Take a morning bus from Hongu up to Hosshinmon-oji, and walk back down."]
+        }
+      ],
+      "km": 7.5
+    },
+    "two": {
+      "name": "The classic two days",
+      "start": "Takijiri",
+      "note": "The old imperial road over the mountains. Hard climbs, one night at an inn on the way.",
+      "stages": [
+        {
+          "id": "tak-tsugi",
+          "a": "Takijiri",
+          "b": "Tsugizakura",
+          "km": 17,
+          "h": 8.5,
+          "hs": "7 to 10 h",
+          "see": [
+            "Takijiri-oji, where the sacred mountains begin",
+            "Takahara, a village with a wide view over the ridges",
+            "Chikatsuyu, with cafés and small shops"
+          ],
+          "q": "Tsugizakura-oji, Tanabe, Wakayama, Japan",
+          "src": ["tak"],
+          "do": ["It starts with a steep climb. Set off early, and aim to reach your inn by 5 pm."],
+          "bring": ["food"]
+        },
+        {
+          "id": "tsugi-hongu",
+          "a": "Tsugizakura",
+          "b": "Hongu",
+          "km": 21,
+          "h": 9.5,
+          "hs": "8 to 11 h",
+          "see": [
+            "Three mountain passes in deep forest",
+            "Hosshinmon-oji, the gate to the shrine’s own ground",
+            "Fushiogami, where pilgrims first saw the shrine and bowed"
+          ],
+          "q": "Kumano Hongu Taisha, Tanabe, Wakayama, Japan",
+          "src": ["tsugi"],
+          "do": [
+            "A long day with no restaurants on the way. Carry lunch, and start at first light."
+          ],
+          "bring": ["food", "torch"]
+        }
+      ],
+      "km": 38
+    },
+    "four": {
+      "name": "On to Nachi Falls",
+      "start": "Takijiri",
+      "end": "Nachi",
+      "note": "Four hard mountain days to the waterfall. For fit, experienced walkers.",
+      "stages": [
+        {
+          "id": "tak-tsugi",
+          "a": "Takijiri",
+          "b": "Tsugizakura",
+          "km": 17,
+          "h": 8.5,
+          "hs": "7 to 10 h",
+          "see": [
+            "Takijiri-oji, where the sacred mountains begin",
+            "Takahara, a village with a wide view over the ridges",
+            "Chikatsuyu, with cafés and small shops"
+          ],
+          "q": "Tsugizakura-oji, Tanabe, Wakayama, Japan",
+          "src": ["tak"],
+          "do": ["It starts with a steep climb. Set off early, and aim to reach your inn by 5 pm."],
+          "bring": ["food"]
+        },
+        {
+          "id": "tsugi-hongu",
+          "a": "Tsugizakura",
+          "b": "Hongu",
+          "km": 21,
+          "h": 9.5,
+          "hs": "8 to 11 h",
+          "see": [
+            "Three mountain passes in deep forest",
+            "Hosshinmon-oji, the gate to the shrine’s own ground",
+            "Fushiogami, where pilgrims first saw the shrine and bowed"
+          ],
+          "q": "Kumano Hongu Taisha, Tanabe, Wakayama, Japan",
+          "src": ["tsugi"],
+          "do": [
+            "A long day with no restaurants on the way. Carry lunch, and start at first light."
+          ],
+          "bring": ["food", "torch"]
+        },
+        {
+          "id": "hongu-koguchi",
+          "a": "Hongu",
+          "b": "Koguchi",
+          "km": 16,
+          "h": 6,
+          "hs": "5½ to 7 h",
+          "see": ["Hyakken-gura, a view over ridge after ridge", "The Kumano River at Ukegawa"],
+          "q": "Koguchi, Shingu, Wakayama, Japan",
+          "src": ["kogu", "nachi"],
+          "do": [
+            "Moss-covered steps near the end are slippery when wet.",
+            "Koguchi has very few rooms. If it is full, sleep near Hongu and take the bus."
+          ],
+          "bring": ["food"]
+        },
+        {
+          "id": "koguchi-nachi",
+          "a": "Koguchi",
+          "b": "Nachi",
+          "km": 14.5,
+          "h": 8,
+          "hs": "7 to 9 h",
+          "see": [
+            "Dogiri-zaka, the “body-breaking slope”",
+            "The sea from the Funami tea house",
+            "Nachi’s red pagoda and the waterfall"
+          ],
+          "q": "Kumano Nachi Taisha, Nachikatsuura, Wakayama, Japan",
+          "src": ["ogu", "nachi"],
+          "do": [
+            "The hardest day of all: the first climb gains about 800 m. Don’t start it in bad weather."
+          ],
+          "bring": ["food", "torch"]
+        }
+      ],
+      "km": 68.5
+    }
+  },
+  "kit": {
+    "water": ["cup", "Plenty of water", "supermarket"],
+    "rain": ["cloud", "Rain jacket", "outdoor store"],
+    "sun": ["sun", "Sunscreen and a hat", "pharmacy"],
+    "feet": ["rash", "Blister plasters and spare socks", "pharmacy"],
+    "bugs": ["shirt", "Light long sleeves and insect repellent", "pharmacy"],
+    "cash": ["coin", "Cash in yen, with small notes for the bus", "ATM"],
+    "food": ["food", "Lunch, packed by your inn", "supermarket"],
+    "torch": ["moon", "A small torch", "electronics store"],
+    "shoes": ["shoe", "Walking shoes with good grip, worn in", "outdoor store"],
+    "power": ["plug", "Power bank", "electronics store"],
+    "bell": ["paw", "A bell, to let animals hear you", "outdoor store"],
+    "book": ["book", "Pilgrim booklet, for the stamps", ""]
+  },
+  "day": ["water", "rain", "sun", "bugs", "cash"],
+  "pack": [
+    "shoes",
+    "rain",
+    "sun",
+    "bugs",
+    "feet",
+    "water",
+    "cash",
+    "book",
+    "bell",
+    "torch",
+    "power"
+  ],
+  "before": [
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "Inns along the way",
+      "s": "Few rooms, so book these first",
+      "by": 120,
+      "p": [
+        "Villages have only a handful of small inns. Ask for dinner and breakfast: there may be nowhere else to eat.",
+        "Arrive between 3 and 5 pm. Dinner is often at 6."
+      ],
+      "url": "https://www.tb-kumano.jp/en/?p=224",
+      "go": "Kumano Tourism",
+      "src": ["tips"]
+    },
+    {
+      "id": "train",
+      "ico": "train",
+      "t": "Kuroshio train to Kii-Tanabe",
+      "s": "All seats are reserved",
+      "by": 30,
+      "p": [
+        "About two hours from Shin-Osaka. Tickets open one month ahead.",
+        "Then a mountain bus from bus stop 2 outside the station."
+      ],
+      "src": ["train", "bus"]
+    },
+    {
+      "id": "bus",
+      "ico": "bus",
+      "t": "Check the bus times",
+      "s": "Only a few a day",
+      "by": 7,
+      "p": [
+        "Pick the bus first, then the train. The last bus down from Hosshinmon-oji is about 4:20 pm from April to November, and about 2:50 pm in winter.",
+        "Carry ¥1,000 notes or exact change: drivers can’t change large ones."
+      ],
+      "url": "https://www.tb-kumano.jp/en/?p=391",
+      "go": "Open the timetables",
+      "src": ["bus", "busy"]
+    },
+    {
+      "id": "bag",
+      "ico": "bag",
+      "t": "Send your big bag on",
+      "s": "Buses have little room",
+      "by": 7,
+      "p": [
+        "Book a luggage shuttle between inns, or send your suitcase straight to your next city and walk with a small one."
+      ],
+      "src": ["busy"]
+    },
+    {
+      "id": "cash",
+      "ico": "coin",
+      "t": "Take out cash",
+      "s": "Many inns take nothing else",
+      "by": 2,
+      "p": ["Machines are few once you leave Kii-Tanabe."],
+      "src": ["tips"]
+    }
+  ],
+  "arrive": [
+    {
+      "id": "hongu",
+      "ico": "torii",
+      "t": "Kumano Hongu Taisha",
+      "s": "The heart of Kumano",
+      "at": "kumano-hongu-taisha",
+      "p": [
+        "The path ends at the shrine’s back gate. Stamp your booklet here.",
+        "Then walk ten minutes through the fields to Oyunohara and its great torii, where the shrine stood until the flood of 1889."
+      ],
+      "src": ["short"]
+    },
+    {
+      "id": "bath",
+      "ico": "onsen",
+      "t": "A hot spring for tired legs",
+      "s": "Yunomine, Kawayu or Watarase",
+      "at": "kumano-yunomine",
+      "p": [
+        "All three villages are a short bus ride from Hongu. Pilgrims have bathed at Yunomine for centuries."
+      ]
+    },
+    {
+      "id": "nachi",
+      "ico": "route",
+      "t": "Nachi and Hayatama",
+      "s": "The other two grand shrines",
+      "at": "kumano-nachi-taisha",
+      "p": ["Reach them by bus through Shingu. Allow a full day, and check the last bus back."],
+      "src": ["nachi"]
+    },
+    {
+      "id": "dual",
+      "ico": "book",
+      "t": "Walked the Camino too?",
+      "s": "Become a Dual Pilgrim",
+      "q": "Kumano Hongu Heritage Center, Tanabe, Wakayama, Japan",
+      "p": [
+        "Kumano and Santiago share an honour for people who complete both, in either order.",
+        "On the Kumano side, the short walk to Hongu counts if you also visit Hayatama Taisha and Nachi Taisha. So does the two-day walk from Takijiri. On the Camino it is the last 100 km on foot, or 200 km by bike.",
+        "Show both stamp books at the Heritage Center in Hongu, 8:30 am to 5 pm, or at the tourist office beside Kii-Tanabe Station, 9 am to 6 pm."
+      ],
+      "src": ["dual"]
+    }
+  ],
+  "rules": [
+    "Bow at the shrine gate, and speak softly.",
+    "Stamp your booklet at the small wooden stands beside the oji shrines.",
+    "Keep to the path. Vipers, giant hornets and ticks are about in the warm months.",
+    "Set off early, so you are in by 5 pm."
+  ]
+}

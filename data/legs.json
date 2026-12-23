@@ -1351,6 +1351,34 @@
         ["walk", "The old town peninsula is flat"],
         ["taxi", "Tuk-tuks for the waterfall and caves"]
       ]
+    },
+    "kumano": {
+      "hills": 2,
+      "ground": 2,
+      "easy": [["bus", "Buses stop near the shrines, the falls and the hot springs"]],
+      "rest": "Benches at the shrines; the forest paths have few.",
+      "help": "The Tanabe tourist office beside Kii-Tanabe Station helps plan an easier day.",
+      "bags": "Send big bags on to your next city and walk with a small one.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
+    },
+    "tokushima": {
+      "hills": 0,
+      "ground": 0,
+      "easy": [["taxi", "Taxis reach every temple on this list"]],
+      "rest": "Benches at every temple and in the station.",
+      "help": "Tell station staff where you’re going: they bring a ramp and call ahead so help meets you.",
+      "bags": "Lockers at Tokushima Station.",
+      "src": [
+        {
+          "title": "JNTO: accessible travel",
+          "url": "https://www.japan.travel/en/plan/traveling-with-disability/"
+        }
+      ]
     }
   },
   "places": {
@@ -1865,6 +1893,10 @@
       "The gondola gives a similar view with no climb"
     ],
     "auckland-auckland-rangitoto": [2, "Lava-rock path to the summit, about 1 h up"],
-    "helsinki-hel-suomenlinna": [1, "Gravel paths and cobbles across the islands"]
+    "helsinki-hel-suomenlinna": [1, "Gravel paths and cobbles across the islands"],
+    "kumano-hongu-taisha": [2, "158 stone steps up to the shrine"],
+    "kumano-hosshinmon": [2, "7.5 km, mostly downhill, on forest path and village road"],
+    "kumano-nachi-taisha": [2, "Hundreds of steps up from the bus stop"],
+    "tokushima-kirihataji": [2, "333 stone steps from the foot of the hill"]
   }
 }

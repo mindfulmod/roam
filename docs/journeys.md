@@ -1,4 +1,4 @@
-# Hajj, Umrah and the Camino
+# Hajj, Umrah and the pilgrim walks
 
 `#/journey/hajj` and `#/journey/umrah` (`src/journey.js`, `src/journey.css`, `data/journeys.json`).
 
@@ -38,14 +38,26 @@ People rely on this for an act of worship. Three rules:
 - The fines notice, the last day to enter on an Umrah visa, and the Rawdah's hours.
 - The moon: about ten days before Hajj the first day of Dhu al-Hijjah is announced.
 
-## The Camino
+## The walks: the Camino, the Kumano Kodo and Shikoku
 
-`#/journey/camino` (`src/camino.js`, `data/camino.json`, kept in Santiago's city file). It borrows its
-rows, sheets and styles from `src/journey.js`, whose hooks hand over to `cmnNext`, `cmnSchedule` and
-`cmnReadyRow` when no Hajj or Umrah is on the trip.
+`#/journey/camino`, `/kumano` and `/shikoku` are one page (`src/walks.js`) over three files of facts
+(`data/camino.json`, `kumano.json`, `shikoku.json`), each kept in its city's own file (Santiago,
+`kumano`, `tokushima`). They borrow their rows, sheets and styles from `src/journey.js`, whose hooks hand
+over to `cmnNext` and `cmnSchedule` when no Hajj or Umrah is on the trip.
 
-- Santiago's first days on the trip are the stages; its sights share the days after.
-- Stages follow Spain's pilgrim site. `check-data` makes sure they join up and pass 100 km.
-- The two stamps a day are a reminder, not proof: the paper credencial is what counts.
-- Look again each year: the Holy Year (next after 2027 is 2032), the Pilgrim's Office hours and rules,
-  the Correos bag season and prices, the botafumeiro, and where the Pilgrim's Mass is held.
+- The city's first days on the trip are the stages; its sights share the days after. `skip` lists the
+  sights that are part of the walk itself.
+- A walk in a country the trip already visits joins it, after the last of its `after` cities. Anywhere
+  else it takes the place of the trip, after asking.
+- `warn` says plainly when a season is wrong for walking. It uses the trip's month before a day is picked.
+- Stamps are a reminder, not proof: two a day (`stamps`), or one at each temple (`tem`).
+- `check-data` makes sure stages join up, end where they should and are at least `minKm` long.
+- To add a walk: its JSON file, its city in `CMN_CITIES`, its id in `scripts/build.mjs` and
+  `scripts/check-data.mjs`, and a door in `JN_DOORS`.
+
+Look again each year:
+
+- Camino: the Holy Year (next after 2027 is 2032), the Pilgrim's Office hours and rules, the Correos bag
+  season and prices, the botafumeiro, and where the Pilgrim's Mass is held.
+- Kumano: the bus timetables (they change in April), the Dual Pilgrim rules and desk hours.
+- Shikoku: stamp fees and hours.
