@@ -1,0 +1,38 @@
+name: Fetch driving times
+
+# Driving times from each home city to the guide's cities near it (OSRM on OpenStreetMap roads,
+# scripts/fetch-drives.mjs), for the weekend trips page. Push seeds/weekend/request.json
+# ({"homes": [] = every home city, or a list of ids}) to a claude/ branch to run it;
+# data/weekend.json is committed back to that branch.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['seeds/weekend/request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drives-${{ github.ref }}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch
+        run: node scripts/fetch-drives.mjs $(node -p "(require('./seeds/weekend/request.json').homes||[]).join(' ')")
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weekend.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fetch driving times from home cities (automated)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:${{ github.ref_name }}
