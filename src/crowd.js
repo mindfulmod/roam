@@ -15,7 +15,7 @@ const CR_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 // Weekday (0 Sunday) of a YYYY-MM-DD date.
 const crWeekday = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
 function crShutOn(p, date) {
-  return !!(date && p?.crowd?.shut?.includes(crWeekday(date)));
+  return !!(date && (p?.crowd?.shut?.includes(crWeekday(date)) || wkShutOn(p, date)));
 }
 // "Mondays", "Mon & Fri", or, when it is shut more than it is open, the open days in week order
 // from Monday ("Fri–Sun" when they run together).

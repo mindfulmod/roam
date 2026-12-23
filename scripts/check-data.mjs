@@ -1908,6 +1908,34 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Closed for works (data/works.json, src/app/13-works.js): one of our places, real dates in order,
+// words that fit a phone and an https source. One that is over is a warning: take it out.
+{
+  const wk = await readJson('data/works.json'),
+    placeIds = new Set(),
+    today = new Date().toISOString().slice(0, 10),
+    isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d));
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) placeIds.add(p.id);
+  if (!isDay(wk.checked)) err('works: checked is a date');
+  for (const [id, v] of Object.entries(wk.places)) {
+    const w = `works ${id}`;
+    if (!placeIds.has(id)) err(`${w}: no place of ours`);
+    for (const k of ['from', 'to']) if (v[k] != null && !isDay(v[k])) err(`${w}: ${k} ${v[k]}`);
+    if (v.from && v.to && v.from > v.to) err(`${w}: from is after to`);
+    if (v.to && v.to < today) warn(`${w}: over since ${v.to}, take it out`);
+    if (v.until && !v.to) err(`${w}: until needs a to date, so it can end`);
+    if (v.until && v.until.length > 24) err(`${w}: until, 24 at most`);
+    if (typeof v.what !== 'string' || !v.what || v.what.length > 120)
+      err(`${w}: what, 120 at most`);
+    if (v.do != null && (!v.do || v.do.length > 110)) err(`${w}: do, 110 at most`);
+    if (!/^https:\/\/\S+$/.test(v.url || '')) err(`${w}: url is https`);
+    const extra = Object.keys(v).filter(
+      (k) => !['from', 'to', 'until', 'part', 'good', 'what', 'do', 'url'].includes(k),
+    );
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 // Tricks at the sight (data/traps.json, src/traps.js): each names one of our places, one or two
 // tricks of a known kind in words that fit a phone, and an https real ticket site.
 {

@@ -437,7 +437,7 @@
       "duration": 2,
       "price": [
         1300,
-        2300
+        3000
       ],
       "summary": "Explore castle grounds and the decorated Ninomaru Palace.",
       "expect": "Different ticket combinations; Honmaru Palace needs a separate advance reservation.",
@@ -449,7 +449,7 @@
         "https://kyoto.travel/en/destinations/nijojo-castle/",
         "https://ja.kyoto.travel/tourism/single01.php?category_id=8&tourism_id=2020"
       ],
-      "priceNote": "Official listing: entry + Ninomaru JPY 1,300; Honmaru add-on JPY 1,000 with reservation. Checked 4 Nov 2026.",
+      "priceNote": "Visitors from outside the city pay more from 1 June 2027: ¥2,000 with Ninomaru Palace, and ¥1,000 more for Honmaru. ¥1,300 before that.",
       "experienceTypes": [
         "History",
         "Architecture",
@@ -830,8 +830,8 @@
       "area": "Northern Higashiyama",
       "duration": 1.5,
       "price": [
-        500,
-        800
+        1000,
+        1000
       ],
       "summary": "The understated Silver Pavilion sits within moss gardens and sculpted sand.",
       "expect": "A short hillside circuit frames the temple against eastern Kyoto.",
@@ -1054,7 +1054,7 @@
       "area": "Umekoji",
       "duration": 3,
       "price": [
-        1500,
+        1900,
         2500
       ],
       "summary": "Full-size locomotives show the shift from steam trains to modern high-speed rail.",
@@ -1112,8 +1112,8 @@
       "area": "Higashiyama",
       "duration": 1,
       "price": [
-        6,
-        6
+        600,
+        600
       ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Opening time or late afternoon",
@@ -2115,31 +2115,32 @@
       }
     },
     {
-      "id": "kyoto-honke-owariya",
-      "name": "Honke Owariya",
+      "id": "kyoto-sohonke-nishin-soba-matsuba",
+      "name": "Sohonke Nishin Soba Matsuba",
       "kind": "eat",
-      "lat": 35.01275,
-      "lon": 135.76015,
+      "lat": 35.0037,
+      "lon": 135.7721,
       "wiki": "Soba",
-      "summary": "A soba house that began as a confectioner in 1465, serving buckwheat noodles in a wooden townhouse.",
-      "expect": "Lunch only, with a line at peak times.",
-      "tip": "Order the tiered hourai soba and try the soba-flour sweets to take home.",
-      "area": "Kurumaya-cho, central Kyoto",
+      "summary": "The soba house beside the Minamiza theatre that first put sweet simmered herring on hot noodles.",
+      "expect": "Quick table service over a few floors, and busy before and after a play at the theatre.",
+      "tip": "The herring sits under the noodles: let it warm in the broth, then break it up.",
+      "area": "Shijo Ohashi, Gion",
       "duration": 1,
       "price": [
-        1000,
+        1800,
         3000
       ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
-      "bestTime": "Early lunch",
+      "bestTime": "Late lunch",
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Honke%20Owariya%2C%20Kyoto",
-        "https://www.google.com/maps/search/?api=1&query=Honke%20Owariya%2C%20Kyoto"
+        "https://www.sobamatsuba.co.jp/access/",
+        "https://www.tripadvisor.com/Search?q=Sohonke%20Nishin%20Soba%20Matsuba%2C%20Kyoto",
+        "https://www.google.com/maps/search/?api=1&query=Sohonke%20Nishin%20Soba%20Matsuba%2C%20Kyoto"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Honke%20Owariya%2C%20Kyoto"
+        "url": "https://www.tripadvisor.com/Search?q=Sohonke%20Nishin%20Soba%20Matsuba%2C%20Kyoto"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
@@ -2147,33 +2148,33 @@
         "History"
       ],
       "whyVisit": [
-        "A soba house that began as a confectioner in 1465, serving buckwheat noodles in a wooden townhouse.",
-        "It is one of the oldest businesses in Japan still run by the same family."
+        "The soba house beside the Minamiza theatre that first put sweet simmered herring on hot noodles.",
+        "Nishin soba, now a Kyoto classic, was invented here in 1882."
       ],
       "visitFlow": [
-        "Order hourai soba with toppings.",
-        "Buy soba boro cookies at the counter."
+        "Order nishin soba, hot.",
+        "Buy a packed herring at the counter to take home."
       ],
       "bestFor": "Visitors interested in regional food and history and context",
       "tradeoffs": [
-        "Lunch only, with a line at peak times.",
-        "Order the tiered hourai soba and try the soba-flour sweets to take home."
+        "Quick table service over a few floors, and busy before and after a play at the theatre.",
+        "The herring sits under the noodles: let it warm in the broth, then break it up."
       ],
+      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Soba",
       "mustOrder": [
-        "Hourai soba",
-        "Cold zaru soba"
+        "Nishin soba"
       ],
       "dietary": {
         "halal": "unverified",
-        "vegetarian": "some",
+        "vegetarian": "no",
         "evidence": [],
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       },
       "noReadership": true,
       "local": {
-        "name": "本家尾張屋",
+        "name": "総本家にしんそば松葉",
         "lang": "ja",
         "by": "editor"
       }
@@ -2194,10 +2195,11 @@
         "kyoto-kiyomizu",
         "kyoto-gion",
         "kyoto-sanjusangen-do",
+        "kyoto-sohonke-nishin-soba-matsuba",
         "kyoto-pontocho-riverside-dining"
       ],
       "days": 1,
-      "note": "Start on the hillside, walk the historic lanes, and leave Gion for late afternoon or early evening. Sanjusangen-do fits before the hill; end with dinner on a Pontocho terrace (May to September)."
+      "note": "Start on the hillside, walk the historic lanes, and leave Gion for late afternoon or early evening. Sanjusangen-do fits before the hill; Matsuba’s herring soba is by the river at the edge of Gion; end with dinner on a Pontocho terrace (May to September)."
     },
     {
       "label": "Fushimi & downtown flavours",
@@ -2226,11 +2228,10 @@
       "label": "Castle day, with room to explore",
       "items": [
         "kyoto-nijo",
-        "kyoto-kyoto-imperial-palace",
-        "kyoto-honke-owariya"
+        "kyoto-kyoto-imperial-palace"
       ],
       "days": 1,
-      "note": "A lighter day for the castle, extra gardens or another personal interest. Book Honmaru if wanted. The Imperial Palace and Honke Owariya soba are both near the castle."
+      "note": "A lighter day for the castle, extra gardens or another personal interest. Book Honmaru if wanted. The Imperial Palace is near the castle."
     },
     {
       "label": "Northern Higashiyama walk",

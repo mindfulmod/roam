@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const UA = 'TandemRoads/2.0 (https://github.com/mindfulmod/roam)';
+const UA = 'hand-photos/1.0';
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
 const readJson = async (p, d) => {
   try {
