@@ -703,9 +703,7 @@ function storyDayLines(day) {
 }
 // Keeps the active day chip visible in its sideways-scrolling row without moving the page.
 function storyChipIntoView() {
-  const row = $('#story-days'),
-    chip = row?.querySelector('.chip.active');
-  if (chip) row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2 });
+  rowPickIntoView($('#story-days .chip.active'), $('#story-days .chip:not(.st-playchip)'));
 }
 // Scrolls so the element sits just under the pinned map on small screens, or mid-screen beside it.
 function storyScroll(el) {
@@ -778,6 +776,7 @@ function storyDay(id) {
     $('#story-now').textContent = '';
     storyDayLines(-1);
     storyFitAll(!m.calm);
+    storyChipIntoView();
     return;
   }
   const dayStops = m.stops.filter((s) => s.day === Number(id));

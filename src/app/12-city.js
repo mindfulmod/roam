@@ -251,7 +251,7 @@ function cityTabHtml(c, tab) {
         ['all', 'Everything'],
         ['saved', 'Saved'],
       ];
-  return `${tab === 'places' ? monthEventsNote(c) : ''}<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
+  return `${tab === 'places' ? `<div id="month-events">${monthEventsNote(c)}</div>` : ''}<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
     .map(
       ([k, t]) =>
         `<button class="chip ${cityFilter === k ? 'active' : ''}" data-action="city-filter" data-id="${k}">${t}</button>`,

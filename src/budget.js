@@ -385,7 +385,7 @@ function budgetPanel(c) {
       .filter(([, v]) => v > 0)
       .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
       .join('');
-  return `<section class="citycost" data-id="${c.id}" aria-label="Trip cost estimate"><div class="citycost-head"><div><h3>Trip from ${esc(budgetOrigin().name)}</h3><p><span class="stepper mini"><button data-action="bud-citydays" data-id="${c.id}" data-dir="-1" aria-label="Fewer days">−</button><strong>${x.days} days</strong><button data-action="bud-citydays" data-id="${c.id}" data-dir="1" aria-label="More days">+</button></span> · ${S.people} traveller${S.people > 1 ? 's' : ''} · ${b.style === 'comfort' ? 'comfortable' : 'thrifty'} <button class="inline-link" data-action="bud-edit">Change</button></p></div><div class="citycost-total"><b>≈ ${cash(est)}</b>${budget ? `<small class="fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} to spare` : `${cash(est - budget)} over budget`}</small>` : ''}</div></div><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul><button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the full math ${icon('arrow')}</button>${cityPriceLinks(c, x.days)}</section>`;
+  return `<section class="citycost" data-id="${c.id}" aria-label="Trip cost estimate"><div class="citycost-head"><div><h3>Trip from ${esc(budgetOrigin().name)}${budgetMonth() ? ` in ${MONTHS_LONG[budgetMonth() - 1]}` : ''}</h3><p><span class="stepper mini"><button data-action="bud-citydays" data-id="${c.id}" data-dir="-1" aria-label="Fewer days">−</button><strong>${x.days} days</strong><button data-action="bud-citydays" data-id="${c.id}" data-dir="1" aria-label="More days">+</button></span> · ${S.people} traveller${S.people > 1 ? 's' : ''} · ${b.style === 'comfort' ? 'comfortable' : 'thrifty'} <button class="inline-link" data-action="bud-edit">Change</button></p></div><div class="citycost-total"><b>≈ ${cash(est)}</b>${budget ? `<small class="fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} to spare` : `${cash(est - budget)} over budget`}</small>` : ''}</div></div><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul><button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the full math ${icon('arrow')}</button>${cityPriceLinks(c, x.days)}</section>`;
 }
 // Twelve bars, one per month: what this trip would cost if you left then. Tap one to price it.
 // Twelve months at a glance: bar height is the price (once a home city is known), colour is
@@ -403,10 +403,20 @@ function yearStrip(c, days = S.days[c.id] || c.days) {
       const h = o && hi > lo ? 28 + ((y.est - lo) / (hi - lo)) * 72 : 55,
         best = c.bestMonths.includes(y.m),
         sn = seasonOf(c, y.m) || 'S';
-      return `<button class="ybar s-${sn} ${y.m === m ? 'active' : ''} ${best ? 'best' : ''}" data-action="bud-month-pick" data-id="${y.m === m ? 0 : y.m}" aria-pressed="${y.m === m}" aria-label="${MONTHS_LONG[y.m - 1]}: ${busy[sn].toLowerCase()}${o ? `, about ${cash(y.est)}` : ''}${best ? ', one of the best months to visit' : ''}"><em>${best ? icon('sun') : ''}</em><i style="height:${h.toFixed(0)}%"></i><span>${MONTHS[y.m - 1][0]}</span></button>`;
+      return `<button class="ybar s-${sn} ${y.m === m ? 'active' : ''} ${best ? 'best' : ''}" data-action="bud-month-pick" data-id="${y.m === m ? 0 : y.m}" aria-pressed="${y.m === m}" aria-label="${MONTHS_LONG[y.m - 1]}: ${busy[sn].toLowerCase()}${o ? `, about ${cash(y.est)}` : ''}${best ? ', one of the best months to visit' : ''}"><em>${best ? icon('sun') : ''}</em><i style="height:${h.toFixed(0)}%"></i><span>${y.m === m ? MONTHS[y.m - 1] : MONTHS[y.m - 1][0]}</span></button>`;
     })
     .join('');
-  return `<div class="yearstrip"><div class="yearstrip-head"><strong>When to go</strong>${o ? `<small>Cheapest in ${MONTHS_LONG[cheap.m - 1]}, about ${cash(cheap.est)}</small>` : ''}</div><div class="ybars" role="group" aria-label="The year by month">${bars}</div><div class="yearstrip-key"><span>${icon('sun')} best</span><span><i class="s-L"></i> quiet</span><span><i class="s-S"></i> moderate</span><span><i class="s-H"></i> busy</span><span><i class="s-P"></i> very busy</span>${o ? '<span>taller = pricier</span>' : ''}${m ? `<button class="inline-link" data-action="bud-month-pick" data-id="0">Any time</button>` : ''}</div></div>`;
+  // The picked month is written out in full above the bars, so the numbers below have a name.
+  const said = m
+    ? `<strong>${MONTHS_LONG[m - 1]}</strong><span>${[
+        c.bestMonths.includes(m) ? `${icon('sun')} best` : '',
+        busy[seasonOf(c, m) || 'S'].toLowerCase(),
+        o ? `≈ ${cash(year[m - 1].est)}` : '',
+      ]
+        .filter(Boolean)
+        .join(' · ')}</span>`
+    : `<span>${o ? `Cheapest in ${MONTHS_LONG[cheap.m - 1]}, about ${cash(cheap.est)}` : 'Tap a month'}</span>`;
+  return `<div class="yearstrip" data-id="${c.id}"><div class="yearstrip-head"><strong>When to go</strong>${m ? '<button class="inline-link" data-action="bud-month-pick" data-id="0">Any time</button>' : ''}</div><div class="ys-pick">${said}</div><div class="ybars ${m ? 'picked' : ''}" role="group" aria-label="The year by month">${bars}</div><div class="yearstrip-key"><span>${icon('sun')} best</span><span><i class="s-L"></i> quiet</span><span><i class="s-S"></i> moderate</span><span><i class="s-H"></i> busy</span><span><i class="s-P"></i> very busy</span>${o ? '<span>taller = pricier</span>' : ''}</div></div>`;
 }
 // Rough door-to-door flying time from the home city, from the distance.
 function flightHours(c, o = budgetOrigin()) {
@@ -658,6 +668,22 @@ function budgetChanged() {
   if (panel) panel.outerHTML = budgetPanel(C[panel.dataset.id]);
   const pair = $('.city-prompts[data-id]');
   if (pair && budgetReady()) pair.outerHTML = cityPrompts(C[pair.dataset.id]);
+  cityMonthChanged();
+}
+// The month bars and the lines on the city page that name the month follow the pick in place.
+function cityMonthChanged() {
+  const strip = $('.yearstrip[data-id]'),
+    c = strip && C[strip.dataset.id];
+  if (!c) return;
+  const held = strip.contains(document.activeElement),
+    i = $$('.yearstrip .ybar').indexOf(document.activeElement);
+  strip.outerHTML = yearStrip(c);
+  // Someone on a keyboard stays on the bar they pressed; after "Any time", on the first bar.
+  if (held) $$('.yearstrip .ybar')[Math.max(0, i)]?.focus({ preventScroll: true });
+  const note = $('#month-events');
+  if (note) note.innerHTML = monthEventsNote(c);
+  const ev = $('#city-events');
+  if (ev) ev.outerHTML = cityEvents(c);
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action]');

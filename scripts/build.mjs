@@ -728,6 +728,7 @@ const CSS_FILES = [
   ['src/calendar.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
+  ['src/picked.css', false],
   ['src/desk.css', false],
   ['src/cover.css', false],
   ['src/bigtext.css', false],
