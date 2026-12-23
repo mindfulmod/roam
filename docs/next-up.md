@@ -12,9 +12,22 @@ working with no signal.
   flight bookings give the travel day and the last day their times.
   "Leave by" is the walk or ride plus ten minutes, or the travel day's own sum for a train. "Done"
   moves on (`tr-nextup:<day>`), as do "I'm here" in the log and a place ticked as visited.
+  Through the day, from waking up to bed, it also says:
+  - *the first stop*: about when to be there (before the crowds, else its best hour), when to leave
+    the stay, and the evening before, when to be up. It is a guess, so it always says "about";
+  - *a first stop hours past its time with nothing ticked*: "Been here yet?", so a morning place
+    does not stand there all day unnoticed;
+  - *between two cities*: "On the way to Kyoto", when it gets in, then the stay;
+  - *no time for the train or the flight home*: it asks for it, first thing that day. "Skip" ends it;
+  - *after the evening's last timed thing*: "Back to" the stay with the last ride, for four hours.
+  Within 15 minutes of a leave-by, every screen but Today carries it in the header bar
+  (`nuGoing`, drawn by `brFlag`); a missing thing keeps the bar and takes the leave-by into its
+  second line.
 - **Tickets** (`src/tickets.js`): pictures and booking numbers, big on a lit screen in one tap.
   The list is `tr-tickets` in localStorage, the pictures are in IndexedDB `tandem-tickets`.
-  Nothing is uploaded; "Send" uses the phone's share sheet.
+  Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the
+  day's train or flight. One for a place the guide does not know can be given an address ("Where is
+  it?", Photon, one search a tap), kept as `spot`, so it gets a "Go" and a leave-by too.
 - **Bring** (`src/bring.js`): at most five things the next outing asks for, plus your own, each
   "Have" or "Don't". A "Don't" puts a bar in the header of every screen until it is "Got it",
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the

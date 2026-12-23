@@ -473,7 +473,8 @@ function rdMoment(here, d, i, date, arriving) {
     const oh = ohToday(here);
     put(oh.lead, 'food', 'Meal times', oh.html);
     // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).
-    put(h < 12, 'shirt', 'Wear today', etTodayHtml(here, d));
+    // Bring, under Next up, already asks for the same things when they are for today.
+    put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));

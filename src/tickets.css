@@ -72,6 +72,14 @@ button.nu-main {
   flex: 1 1 auto;
   gap: 6px;
 }
+/* Longer words on the smallest phones take a second row. */
+.nu-acts:has([data-action='nu-set'], [data-key='where']) {
+  flex-wrap: wrap;
+}
+/* Next up already has the way back. */
+.rd-today:has(#nu [data-id^='night-']) .sf-home {
+  display: none;
+}
 .nu-act,
 .nu-pouch {
   display: inline-flex;
@@ -547,6 +555,55 @@ button.nu-main {
   color: var(--ink);
   font: inherit;
   font-size: 16px;
+}
+
+.tk-find {
+  display: flex;
+  gap: 8px;
+}
+.tk-find input {
+  flex: 1;
+  min-width: 0;
+}
+.tk-find .btn {
+  flex: none;
+}
+.tk-found:not(:empty) {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tk-found p {
+  margin: 0;
+}
+.tk-found button,
+.tk-spot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-found button {
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tk-found button span {
+  display: grid;
+  min-width: 0;
+}
+.tk-found .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
 }
 
 /* The bar is part of the header, so pages measured from it (the map, sticky rows) make room. */
