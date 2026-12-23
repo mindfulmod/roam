@@ -186,7 +186,7 @@ document.addEventListener('click', (e) => {
     const go = () => {
       if (location.hash !== '#/duel') return;
       renderDuel();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (!duel.winner) $('.du-pick')?.focus({ preventScroll: true });
     };
     duelCalm() ? go() : setTimeout(go, 280);

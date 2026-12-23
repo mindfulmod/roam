@@ -36,6 +36,15 @@ document.addEventListener(
   },
   true,
 );
+// A card or link you just tapped opens its page at the top, even one you came through earlier.
+// Only the browser's Back (no tap in the page) and a page's own back link keep your place there.
+let tapAt = -Infinity;
+const noteTap = (e) => {
+  if (e.type === 'keydown' && e.key !== 'Enter') return;
+  tapAt = e.target.closest?.('.backline a') ? -Infinity : performance.now();
+};
+document.addEventListener('click', noteTap, true);
+document.addEventListener('keydown', noteTap, true);
 // Where each sideways row was scrolled, noted as it scrolls. Reading scrollLeft on leaving a page
 // made the browser lay out every row the page had skipped (content-visibility), ~40-80 ms on a
 // slow phone each time you left home or a city.
@@ -69,6 +78,8 @@ const deviceBare = () => {
 function route() {
   const jump = tabJump;
   tabJump = false;
+  const tapped = performance.now() - tapAt < 1000;
+  tapAt = -Infinity;
   rememberScroll();
   closeModal();
   storyLeave();
@@ -102,7 +113,7 @@ function route() {
   // it was, or, if you had scrolled into the list, the new list starts just under the tabs.
   const keep = parts[0] === 'city' && routePath === path ? cityTabsSpot() : null,
     // Going back to a page you came through (Back, or its own back link) also keeps your place.
-    back = path !== routePath && path === routeTrail.at(-2);
+    back = !tapped && path !== routePath && path === routeTrail.at(-2);
   if (path !== routePath) {
     prevRoutePath = routePath;
     if (back) routeTrail.pop();
@@ -115,7 +126,9 @@ function route() {
   const moved = routedOnce && path !== routePath;
   routedOnce = true;
   routePath = path;
-  if (!keep) window.scrollTo(0, 0);
+  // At once: a smooth scroll up can be stopped partway by the page being drawn or by a hand still
+  // on the trackpad.
+  if (!keep) window.scrollTo({ top: 0, behavior: 'instant' });
   // On a first visit only the home page can draw before the rest of the words and code arrive
   // (loadMore in 01-core.js); any other page shows its loading shape for that moment.
   // A page that has never been used on this device (only the theme remembered) draws home at once;
