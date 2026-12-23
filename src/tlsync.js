@@ -260,7 +260,7 @@ const tsNeedCount = () => {
 
 // ---------------------------------------------------------------- getting news
 async function tsPullTrips() {
-  const r = await bkRpc('my_trips');
+  const r = await bkRpcOnce('my_trips');
   if (!r.ok || !Array.isArray(r.data)) return false;
   const off = [];
   tsEdit((d) => {

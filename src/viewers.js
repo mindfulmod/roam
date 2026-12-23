@@ -26,11 +26,7 @@ const vwWho = (t) => tsText(t, 40) || 'Someone';
 const vwSeen = () => tsStore()?.seen || [];
 const vwSeenTrip = (id) => vwSeen().find((t) => t.id === id) || null;
 async function vwPullShared() {
-  const early = bkSharedEarly;
-  bkSharedEarly = null;
-  const r = await (early?.id === bkMyId() && Date.now() - early.at < 20000
-    ? early.job
-    : bkRpc('shared_with_me'));
+  const r = await bkRpcOnce('shared_with_me');
   if (!r.ok || !Array.isArray(r.data)) return false;
   tsEdit((d) => {
     d.seen = r.data
