@@ -5029,8 +5029,7 @@ small.rankwhy {
   }
 }
 
-/* ===================================================================}
-
+/* ==========================================================================
    Simplified navigation and feel (2026-11). Patterns borrowed from Airbnb
    (search first, horizontal rows, whole-card taps), Google Maps (chip rows,
    filters in a sheet, sticky actions) and AllTrails (verb-led quick actions).
@@ -10654,7 +10653,8 @@ img.tl-photo,
   100% {
     box-shadow: 0 0 0 3px transparent;
   }
-=======
+}
+
 /* Map search: the cities it found first, then places, and city names on the map itself. */
 .maplist-h {
   display: flex;
