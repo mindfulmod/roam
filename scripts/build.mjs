@@ -689,6 +689,7 @@ const CSS_FILES = [
   ['src/lgbtq.css', true],
   ['src/away.css', true],
   ['src/planb.css', true],
+  ['src/tickets.css', true],
   ['src/sun.css', true],
   ['src/pollen.css', true],
   ['src/tummy.css', true],
