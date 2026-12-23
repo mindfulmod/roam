@@ -566,12 +566,7 @@ function storyLayers(m) {
 // Street tiles from OpenStreetMap, the same as every other map in the app. They label places in
 // the local script; English labels everywhere would need a keyed provider (Esri asks for a key).
 function storyTiles(map = storyMap) {
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution:
-      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    maxZoom: 19,
-    updateWhenIdle: true,
-  }).addTo(map);
+  streetTiles({ updateWhenIdle: true }).addTo(map);
 }
 // City labels for the zoomed-out view, where single stops are too close together to tell apart.
 function storyCityLabels(m) {

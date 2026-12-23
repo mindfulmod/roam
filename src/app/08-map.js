@@ -16,6 +16,95 @@ function leafletSetup() {
     return leafletRemove.call(this);
   };
   LaneDots = L.Canvas.extend(laneDotsLook);
+  StreetTiles = L.TileLayer.extend(streetTilesLook);
+}
+// ---------- Street tiles, shared by every map in the app ----------
+// OpenStreetMap has no dark style. In the dark theme each tile is recoloured once, as it arrives,
+// and kept as a picture. (A CSS filter over the whole map did the same job, but the browser had to
+// redo it on every frame of a drag, and it left the land almost black.) A tile that fails to load
+// is asked for again a few times, so one bad moment never leaves a hole in the map for good.
+let StreetTiles = null;
+const streetLive = new Set(),
+  TILE_AGAIN = [1500, 5000, 15000];
+const streetTiles = (opts = {}) =>
+  new StreetTiles('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:
+      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 19,
+    ...opts,
+  });
+const streetTilesLook = {
+  onAdd(m) {
+    streetLive.add(this);
+    return L.TileLayer.prototype.onAdd.call(this, m);
+  },
+  onRemove(m) {
+    streetLive.delete(this);
+    return L.TileLayer.prototype.onRemove.call(this, m);
+  },
+  createTile(coords, done) {
+    const dark = isDark(),
+      img = document.createElement('img'),
+      tile = dark ? document.createElement('canvas') : img,
+      url = this.getTileUrl(coords);
+    let tries = 0;
+    img.alt = '';
+    if (dark) {
+      tile.width = tile.height = 256;
+      tile.setAttribute('role', 'presentation');
+      // Lets the page read the tile's colours; OpenStreetMap allows it for any site.
+      img.crossOrigin = 'anonymous';
+    }
+    img.onload = () => {
+      if (dark) {
+        nightTile(tile, img);
+        // Leaflet asks this of a tile to tell a finished one from one still on its way.
+        tile.complete = true;
+      }
+      if (tries) this.fire('tileback');
+      else done(null, tile);
+    };
+    img.onerror = (e) => {
+      if (!tries) done(e, tile);
+      const wait = TILE_AGAIN[tries++];
+      if (wait)
+        setTimeout(() => {
+          if (this._map && this._tiles[this._tileCoordsToKey(coords)]?.el === tile) img.src = url;
+        }, wait);
+    };
+    img.src = url;
+    return tile;
+  },
+};
+// Inverted and turned back to true hues, then the darkest tones opened up so land, streets and
+// buildings can be told apart from each other and from the page around the map.
+const NIGHT = Uint8ClampedArray.from({ length: 256 }, (_, i) => 18 + 219 * (i / 255) ** 0.72);
+function nightTile(tile, img) {
+  const ctx = tile.getContext('2d');
+  ctx.drawImage(img, 0, 0, 256, 256);
+  const pic = ctx.getImageData(0, 0, 256, 256),
+    px = new Uint32Array(pic.data.buffer),
+    clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v | 0);
+  // Tiles are mostly runs of one colour, so the last answer is usually the next one too.
+  let was = -1,
+    now = 0;
+  for (let i = 0; i < px.length; i++) {
+    const v = px[i];
+    if (v !== was) {
+      const r = 255 - (v & 255),
+        g = 255 - ((v >> 8) & 255),
+        b = 255 - ((v >> 16) & 255);
+      now =
+        ((255 << 24) |
+          (NIGHT[clamp(0.426 * r + 1.43 * g - 0.856 * b)] << 16) |
+          (NIGHT[clamp(0.426 * r + 0.43 * g + 0.144 * b)] << 8) |
+          NIGHT[clamp(-0.574 * r + 1.43 * g + 0.144 * b)]) >>>
+        0;
+      was = v;
+    }
+    px[i] = now;
+  }
+  ctx.putImageData(pic, 0, 0);
 }
 const mapLook = () =>
   [document.documentElement.dataset.theme || '', isMobile(), JSON.stringify(S.stays)].join('|');
@@ -74,11 +163,12 @@ function renderMap(id = '') {
   if (unparkMap(id)) return;
   headerActive('map');
   mapCity = id === 'trip' ? '' : validCity(id) ? id : '';
+  mapSearchFrom = mapSearchAt = null;
   mapKind = 'all';
   mapQuery = '';
   mapDiet = 'all';
   $('#app').innerHTML =
-    `<section class="map-layout"><div class="mapaside"><h1>Follow your curiosity.</h1><select id="map-city" aria-label="Map destination"><option value="">Whole world</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="Search places…" aria-label="Search map places"></div><div class="chips">${[
+    `<section class="map-layout"><div class="mapaside"><h1>Follow your curiosity.</h1><select id="map-city" aria-label="Map destination"><option value="">Whole world</option>${CITIES.map((c) => `<option value="${c.id}" ${mapCity === c.id ? 'selected' : ''}>${esc(c.name)}, ${esc(c.country)}</option>`).join('')}</select><button class="map-mobile-toggle" data-action="map-list" aria-label="Show places list">${icon('list')}</button><div class="searchbox">${icon('search')}<input id="map-search" type="search" placeholder="City or place…" autocomplete="off" aria-label="Search the map for a city or place"></div><div class="chips">${[
       ['all', 'All'],
       ['see', 'See'],
       ['eat', 'Eat'],
@@ -146,12 +236,8 @@ function renderMap(id = '') {
 function enableStreet() {
   if (!map) return;
   if (streetLayer) return;
-  streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution:
-      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    maxZoom: 19,
-    updateWhenIdle: true,
-  });
+  // On a computer the edges fill in during a drag; phones wait for the finger to lift.
+  streetLayer = streetTiles({ updateWhenIdle: isMobile() });
   let failures = 0;
   streetLayer.on('tileerror', () => {
     failures++;
@@ -162,6 +248,14 @@ function enableStreet() {
     }
     if (failures >= 3 && $('#map-note'))
       $('#map-note').textContent = 'Street map offline. Pins still work.';
+  });
+  // The street map came back by itself: put away the stand-in names and the note.
+  streetLayer.on('tileback', () => {
+    if (!streetLayer?.broken) return;
+    failures = 0;
+    streetLayer.broken = false;
+    drawAtlasLabels();
+    if ($('#map-note')) $('#map-note').textContent = '';
   });
   streetLayer.addTo(map);
 }
@@ -204,6 +298,173 @@ function mapItems() {
       ),
   );
   return found;
+}
+// ---------- Searching the map ----------
+// A search over the whole world looks for cities first ("medina" is the city, then its places,
+// then every other medina), and the map goes to what the list shows. Inside one city it filters
+// that city's places, and still offers another city you name.
+const mapWide = () => !mapCity && mapKind === 'all' && mapDiet === 'all' && !!mapQuery.trim();
+// One or two letters are the start of a city's name; as a place they would match thousands.
+// (Two characters can be a whole word in Japanese or Chinese, so those search places at once.)
+const mapShort = () => mapWide() && /^[ -~]{1,2}$/.test(plain(mapQuery));
+const cityCalled = (c) =>
+  // "Rome · Vatican City", "Granada (Nicaragua)": each part is a name people use for it.
+  [...c.name.split(/ · |\(|\)/), c.name, c.local?.name, ...(CITY_ALSO[c.id] || [])]
+    .filter(Boolean)
+    .map(plain)
+    .filter(Boolean);
+let cityCalls = null;
+function mapCityHits() {
+  const q = plain(mapQuery);
+  if (!q || mapKind !== 'all' || mapDiet !== 'all' || (mapCity && q.length < 3)) return [];
+  cityCalls ??= CITIES.map((c) => ({ c, names: cityCalled(c), country: plain(c.country) }));
+  const words = q.split(' '),
+    starts = (t, w) => (' ' + t).includes(' ' + w),
+    out = [];
+  for (const { c, names, country } of cityCalls) {
+    if (c.id === mapCity) continue;
+    const score = names.includes(q)
+      ? 0
+      : names.some((n) => n.startsWith(q))
+        ? 1
+        : q.length > 1 && words.every((w) => names.some((n) => starts(n, w)))
+          ? 2
+          : !mapCity &&
+              q.length > 2 &&
+              words.every((w) => starts(country, w) || names.some((n) => starts(n, w)))
+            ? 3
+            : -1;
+    if (score >= 0) out.push({ c, score });
+  }
+  const rank = (c) => c.popularity?.tourism?.rank ?? 1e4;
+  out.sort((a, b) => a.score - b.score || rank(a.c) - rank(b.c));
+  return out;
+}
+// Nothing is spelt that way: the cities that come closest ("medinna").
+function mapCityGuess() {
+  const q = plain(mapQuery);
+  if (q.length < 4 || mapKind !== 'all' || mapDiet !== 'all') return [];
+  mapCityHits();
+  return cityCalls
+    .map(({ c, names }) => ({ c, s: Math.max(...names.map((n) => searchScore(q, n))) }))
+    .filter((x) => x.s && x.c.id !== mapCity)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3)
+    .map((x) => x.c);
+}
+// The one city the search names in full, if there is just one.
+let mapNamed = '';
+// The list for what is typed: cities, and the named city's own places ahead of the rest.
+function mapFind() {
+  const hits = mapUsesPlaces() && mapQuery.trim() ? mapCityHits() : [],
+    full = hits.filter((h) => !h.score),
+    items = mapShort() ? [] : mapItems();
+  let cities = hits.map((h) => h.c);
+  const guess = !cities.length && !!mapQuery.trim() && (items.close || !items.length);
+  if (guess) cities = mapCityGuess();
+  mapNamed = !mapCity && full.length === 1 ? full[0].c.id : '';
+  // Names only near what was typed say so, once, above everything.
+  if (!mapNamed) return { cities, items, near: items.close || (guess && cities.length > 0) };
+  // All of the city's places, whichever of its names was typed ("makkah").
+  const own = C[mapNamed].items
+      .map((x) => P[x.id])
+      .sort((a, b) => comparePlaces(a, b, 'popularity')),
+    rest = items.close ? [] : items.filter((p) => p.cityId !== mapNamed);
+  return { cities, items: [...own, ...rest], near: false };
+}
+// The map follows a world search: to the city you name, or out to hold every hit. Clearing the
+// box puts back the view you had.
+let mapSearchFrom = null,
+  mapSearchAt = null;
+function mapFollow(cities, items) {
+  if (mapCity) return;
+  if (!mapQuery.trim()) {
+    if (mapSearchFrom) map.setView(mapSearchFrom[0], mapSearchFrom[1], { animate: false });
+    mapSearchFrom = mapSearchAt = null;
+    return;
+  }
+  if (!mapWide() || plain(mapQuery).length < 2) return;
+  const show = mapNamed ? C[mapNamed].items.map((x) => P[x.id]) : cities.length ? cities : items,
+    at = mapNamed || show.map((x) => x.id).join();
+  if (!show.length || at === mapSearchAt) return;
+  mapSearchFrom ||= [map.getCenter(), map.getZoom()];
+  mapSearchAt = at;
+  map.fitBounds(cities.length && !mapNamed ? show.map((c) => [c.lat, c.lon]) : corePoints(show), {
+    ...mapRoom(),
+    maxZoom: cities.length && !mapNamed ? 8 : 13,
+    animate: false,
+  });
+}
+// Room for what floats over the map: on a phone the search, chips and city bar at the top, the
+// buttons at the side and the list handle below, so no pin starts out hidden under them.
+const mapRoom = () =>
+  isMobile() ? { paddingTopLeft: [36, 190], paddingBottomRight: [70, 170] } : { padding: [50, 70] };
+// Typing never waits for the map: the letters show at once, and the pins and list are drawn when
+// the typing pauses for a moment.
+let mapTyping = 0;
+function mapSearchSoon(q) {
+  mapQuery = q;
+  clearTimeout(mapTyping);
+  mapTyping = setTimeout(mapSearchNow, 110);
+}
+function mapSearchNow() {
+  clearTimeout(mapTyping);
+  mapTyping = 0;
+  if (!map || !$('#map-search')) return;
+  renderMapPins(false);
+  // On a phone the answers show in the list; the map is behind it, already in the right place.
+  if (isMobile()) setMapSheet(!!mapQuery.trim());
+}
+document.addEventListener('keydown', (e) => {
+  if (e.target.id !== 'map-search') return;
+  if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  if (mapTyping) mapSearchNow();
+  const first = $('#map-list .maplistitem [role="button"]');
+  if (!first || !mapQuery.trim()) return;
+  if (e.key === 'ArrowDown') return first.focus();
+  e.target.blur();
+  first.click();
+});
+// The words of every place are made ready as you reach for the box, a few at a time, so the first
+// letters do not wait for all of them.
+let mapWordsReady = false;
+document.addEventListener('focusin', (e) => {
+  if (e.target.id !== 'map-search' || mapWordsReady) return;
+  mapWordsReady = true;
+  let i = 0;
+  const some = () => {
+    for (const end = i + 150; i < end && i < PLACES.length; i++)
+      forgiveText('map', PLACES[i], mapNames, mapMore);
+    if (i < PLACES.length) setTimeout(some, 8);
+  };
+  setTimeout(some, 30);
+});
+// Rows after the first few dozen are drawn as you scroll to them.
+const MAP_ROWS = 40;
+let mapMore40 = null;
+function mapRowsMore(el, items, row) {
+  mapMore40?.disconnect();
+  const end = el.querySelector('.maplist-end');
+  if (!end) return;
+  let n = MAP_ROWS;
+  const add = () => {
+    end.insertAdjacentHTML(
+      'beforebegin',
+      items
+        .slice(n, n + MAP_ROWS)
+        .map(row)
+        .join(''),
+    );
+    n += MAP_ROWS;
+    if (n < items.length) return;
+    mapMore40.disconnect();
+    end.remove();
+  };
+  mapMore40 = new IntersectionObserver((es) => es.some((x) => x.isIntersecting) && add(), {
+    rootMargin: '600px 0px',
+  });
+  mapMore40.observe(end);
 }
 function popupHtml(p, isCity) {
   return `<div class="map-popup">${photoTag(p.id)}<div class="map-popup-body"><h3>${esc(p.name)}</h3><p>${esc(isCity ? p.tagline : p.area + ' · ' + priceLabel(p))}</p>${isCity ? '' : `<div class="map-popup-tags">${typeChips(p, 1)}<span class="pill tierpill t-${tier(p).key}">${tier(p).label}</span></div>`}</div><div class="actions">${isCity ? mapCityButtons(p.id) : `<button class="btn small" data-action="place" data-id="${p.id}">Open ${icon('arrow')}</button>`}${isCity ? cityAdd(p.id, true) : saveButton(p.id) + external(mapsPin(p), icon('pin') + '<span class="visually-hidden">Open in Google Maps</span>', 'btn light small')}</div></div>`;
@@ -251,6 +512,7 @@ function mapToWorld() {
   $('#map-diet').value = 'all';
   $('#map-city').value = '';
   $('#map-search').value = '';
+  mapSearchFrom = mapSearchAt = null;
   $$('[data-action="map-kind"]').forEach((x) =>
     x.classList.toggle('active', x.dataset.id === 'all'),
   );
@@ -313,16 +575,26 @@ function renderMapPins(fit = false) {
   markerLayer.clearLayers();
   mapMarkers = {};
   dotInk = null;
-  const items = mapItems(),
+  const { cities, items, near } = mapFind(),
     isCity = !mapUsesPlaces();
   // Numbered pins only while there are few enough to read; the world view and big searches get dots.
   const dots = isCity || items.length > DOT_OVER;
-  mapOrder = items.map((p) => p.id);
+  mapOrder = [...cities, ...items].map((p) => p.id);
+  mapShown = items;
+  mapFollow(cities, items);
   // Only the top ten of each kind carry a number; the rest are small quiet dots, so a city
   // reads as a few clear picks instead of a pile of numbered badges.
   const numbered = (p) => (popularityRank(p) || 99) <= PIN_NUMBERED;
   // Bigger pins sit on top of the small ones.
   const order = dots ? items : [...items].sort((a, b) => numbered(a) - numbered(b));
+  // The pop-up is written when it opens: hundreds of them, unread, slowed every letter typed.
+  const tapCard = (m, p, isCity) =>
+    isMobile()
+      ? m.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          showMapCard(p.id);
+        })
+      : m.bindPopup(() => popupHtml(p, isCity));
   order.forEach((p) => {
     const big = !dots && numbered(p),
       pic = big ? pinPhoto(p.id) : '';
@@ -341,16 +613,39 @@ function renderMapPins(fit = false) {
           // Higher picks sit on top where pins touch (1 over 8, not hidden under it).
           zIndexOffset: big ? 20000 - popularityRank(p) * 1000 : 0,
         });
-    if (isMobile())
-      m.on('click', (e) => {
-        L.DomEvent.stopPropagation(e);
-        showMapCard(p.id);
-      });
-    else m.bindPopup(popupHtml(p, isCity));
+    tapCard(m, p, isCity);
     m.addTo(markerLayer);
     if (dots && !isMobile()) m.bindTooltip(p.name, { direction: 'top', offset: [0, -5] });
     mapMarkers[p.id] = m;
   });
+  // Cities a search found, by name on the map (the first few; the rest are dots). The one you
+  // named in full fills the map instead, so it needs no pin.
+  // A name that would cover another stays a dot too.
+  const taken = [];
+  cities.forEach((c, i) => {
+    if (c.id === mapNamed) return;
+    const at = map.latLngToContainerPoint([c.lat, c.lon]),
+      half = c.name.length * 4 + 22,
+      free = !taken.some((t) => Math.abs(t.x - at.x) < t.half + half && Math.abs(t.y - at.y) < 36),
+      named = i < 8 && free;
+    if (named) taken.push({ x: at.x, y: at.y, half });
+    const m = named
+      ? L.marker([c.lat, c.lon], {
+          title: c.name,
+          icon: L.divIcon({
+            className: 'map-cityname-at',
+            html: `<span class="map-cityname">${icon('pin')}${esc(c.name)}</span>`,
+            iconSize: [0, 0],
+          }),
+          zIndexOffset: 40000 - i,
+        })
+      : L.circleMarker([c.lat, c.lon], { renderer: dotRenderer, ...dotStyle(c, true) });
+    tapCard(m, c, true);
+    m.addTo(markerLayer);
+    mapMarkers[c.id] = m;
+  });
+  const cityRow = (c) =>
+    `<div class="maplistitem"><div data-action="map-city-open" data-id="${c.id}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0" tabindex="0" role="button" aria-label="Show ${esc(c.name)} on the map">${photoTag(c.id)}<div class="text"><h4>${esc(c.name)}</h4><p>${esc(c.country)} · ${c.items.length} places</p></div></div>${cityAdd(c.id, true)}</div>`;
   const row = (p) =>
     `<div class="maplistitem"><div data-action="map-focus" data-id="${p.id}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0" tabindex="0" role="button" aria-label="Find ${esc(p.name)} on the map">${photoTag(p.id)}<div class="text"><h4>${isCity ? '' : popularityRank(p) ? '#' + popularityRank(p) + ' ' : ''}${esc(p.name)}</h4><p>${esc(isCity ? p.tagline : (mapCity ? p.area : p.cityName) + ' · ' + p.duration + ' h')}</p></div></div>${isCity ? cityAdd(p.id, true) : saveButton(p.id)}</div>`;
   // The world list is grouped by country, most-visited first, so the order explains itself.
@@ -366,8 +661,16 @@ function renderMapPins(fit = false) {
   mapListDraw = () => {
     mapListDraw = null;
     const el = $('#map-list');
-    if (el) el.innerHTML = listHtml();
+    if (!el) return;
+    el.innerHTML = (near ? closeNote(mapQuery) : '') + cityHtml() + listHtml();
+    // A new answer starts at its top.
+    if (mapQuery.trim()) (isMobile() ? el : $('.mapaside')).scrollTop = 0;
+    if (!isCity) mapRowsMore(el, items, row);
   };
+  const cityHtml = () =>
+    cities.length
+      ? `<h2 class="maplist-h">${icon('pin')}${cities.length === 1 ? 'City' : 'Cities'}</h2>${cities.slice(0, 6).map(cityRow).join('')}${cities.length > 6 ? `<details class="maplist-more"><summary>${cities.length - 6} more ${cities.length === 7 ? 'city' : 'cities'}${icon('down')}</summary>${cities.slice(6).map(cityRow).join('')}</details>` : ''}${items.length ? `<h2 class="maplist-h">${icon('star')}Places</h2>` : ''}`
+      : '';
   const listHtml = () =>
     items.length
       ? isCity
@@ -378,14 +681,22 @@ function renderMapPins(fit = false) {
                 `<details class="maplist-group" data-country="${esc(g.country)}"${mapFolded.has(g.country) ? '' : ' open'}><summary class="maplist-country"><span>${esc(g.country)}${countryVisitors(g.country) ? `<small>${esc(countryVisitors(g.country))}</small>` : ''}</span><em>${g.list.length} ${g.list.length === 1 ? 'city' : 'cities'}${icon('down')}</em></summary>${g.list.map(row).join('')}</details>`,
             )
             .join('')
-        : (items.close ? closeNote(mapQuery) : '') + items.map(row).join('')
-      : '<p class="muted">No matching places. Try another filter.</p>';
+        : items.slice(0, MAP_ROWS).map(row).join('') +
+          (items.length > MAP_ROWS ? '<div class="maplist-end" aria-hidden="true"></div>' : '')
+      : cities.length
+        ? ''
+        : `<p class="muted">${mapShort() ? 'Keep typing…' : 'No matching places. Try another filter.'}</p>`;
   if (!isMobile() || $('#map-sheet')?.classList.contains('open')) mapListDraw();
   else $('#map-list').innerHTML = '';
   if ($('#map-count'))
     $('#map-count').textContent =
-      `${items.length} ${isCity ? 'cities' : items.length === 1 ? 'place' : 'places'}` +
-      (mapCity ? ' in ' + C[mapCity].name : '');
+      (cities.length
+        ? `${cities.length} ${cities.length === 1 ? 'city' : 'cities'}${items.length ? ', ' : ''}`
+        : '') +
+      (items.length || !cities.length
+        ? `${items.length} ${isCity ? 'cities' : items.length === 1 ? 'place' : 'places'}` +
+          (mapCity ? ' in ' + C[mapCity].name : '')
+        : '');
   hideMapCard();
   // Diet choices only mean something for places to eat, so they show only with Eat picked.
   const diet = $('#map-diet');
@@ -411,7 +722,7 @@ function renderMapPins(fit = false) {
     if (isCity) {
       map.setView([21, 35], 2);
     } else {
-      map.fitBounds(corePoints(items), { padding: [50, 70], maxZoom: 13 });
+      map.fitBounds(corePoints(items), { ...mapRoom(), maxZoom: 13 });
     }
   }
 }
@@ -424,7 +735,8 @@ function corePoints(items) {
     m = { lat: mid(0), lon: mid(1) },
     far = pts.map((x) => hav(m, { lat: x[0], lon: x[1] })),
     cut = [...far].sort((a, b) => a - b)[Math.floor(pts.length * 0.85)];
-  return pts.filter((_, i) => far[i] <= Math.max(cut, 3));
+  // A sight just past the rest (Mount Uhud, by Medina) still belongs in the view.
+  return pts.filter((_, i) => far[i] <= Math.max(cut * 1.6, 3));
 }
 const PIN_NUMBERED = 10;
 // City dots and big result sets are canvas circles: their look lives here, not in CSS.
@@ -486,6 +798,8 @@ function markPin(id, cls, on) {
   } else m.getElement()?.querySelector('.map-pin')?.classList.toggle(cls, on);
 }
 let mapListDraw = null;
+// The places drawn now, in list order.
+let mapShown = [];
 // The phone preview card steps through the places in list order, by arrows or a sideways swipe,
 // so you can browse without hunting for small dots.
 let mapOrder = [];
@@ -567,7 +881,8 @@ function unfocusPins() {
 }
 function setMapCity(id, push = true) {
   if (!validCity(id)) return;
-  if (!mapCity) mapWorldView = [map.getCenter(), map.getZoom()];
+  if (!mapCity) mapWorldView = mapSearchFrom || [map.getCenter(), map.getZoom()];
+  mapSearchFrom = mapSearchAt = null;
   const from = mapCity;
   mapCity = id;
   mapKind = 'all';
@@ -750,9 +1065,7 @@ function drawAtlasLabels() {
     };
     // Places first inside a city (names beside their numbered pins), most popular first.
     if (placeMode && z >= 12)
-      for (const p of mapItems()
-        .filter((p) => inView(p.lat, p.lon))
-        .slice(0, 60))
+      for (const p of mapShown.filter((p) => inView(p.lat, p.lon)).slice(0, 60))
         put(
           [p.lat, p.lon],
           p.name.length > 24 ? p.name.slice(0, 23) + '…' : p.name,
