@@ -366,7 +366,7 @@ async function kpTake(got) {
     other = f.trip && ours.trip && !kpSame(f.s, ours.s),
     newer = mine && theirs && Date.parse(mine) > Date.parse(theirs);
   kpDraw(
-    `<div class="ca-sheet kp-sheet"><h2 tabindex="-1">${icon('route')} Bring this copy in?</h2>${Date.parse(got.at) ? `<p>Saved ${esc(kpWhen(got.at))}. ${mine ? (newer ? `<b>This ${kpHere()} has newer changes.</b>` : 'It is newer than what’s here.') : ''}</p>` : ''}${kpFactsHtml(f)}<div class="kp-ways"><button type="button" class="btn" data-action="kp-add">Add what’s missing</button><small>${other ? `${esc(f.trip)} goes after ${esc(ours.trip)}.` : 'Nothing here changes. Things you took out come back.'}</small><button type="button" class="btn light" data-action="kp-swap">Use the copy instead</button><small>What’s here is kept as an earlier copy.</small></div></div>`,
+    `<div class="ca-sheet kp-sheet"><h2 tabindex="-1">${icon('route')} Bring this copy in?</h2>${Date.parse(got.at) ? `<p>Saved ${esc(kpWhen(got.at))}. ${!mine || mine === theirs ? '' : newer ? `<b>This ${kpHere()} has newer changes.</b>` : 'It is newer than what’s here.'}</p>` : ''}${kpFactsHtml(f)}<div class="kp-ways"><button type="button" class="btn" data-action="kp-add">Add what’s missing</button><small>${other ? `${esc(f.trip)} goes after ${esc(ours.trip)}.` : 'Nothing here changes. Things you took out come back.'}</small><button type="button" class="btn light" data-action="kp-swap">Use the copy instead</button><small>What’s here is kept as an earlier copy.</small></div></div>`,
     'Bring this copy in',
   );
 }

@@ -112,6 +112,8 @@ function keepWrite(key, text) {
     else toast('This could not be saved. Your browser is full or private.');
     return false;
   }
+  // The day of the last real change, not of a mark about copies or a forecast.
+  if (/^tr-(kept|homescreen|\w+-fc)$/.test(key)) return true;
   try {
     localStorage.setItem('tr-changed', new Date().toISOString());
   } catch {}
