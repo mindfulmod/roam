@@ -63,7 +63,11 @@ or change a city, edit its JSON file in `data/cities/` (add new cities to `cityO
 
 In the hosted build, each city's long text (practical notes, why-go reasons, visit steps, source
 links and the extra Commons photos) is split into its own `city/<id>.<hash>.json`. `data.*.js` keeps
-everything that lists, search, the map, rankings and budgets need (about 1 MB gzipped instead of 2 MB).
+the cities, `places.*.js` every city's places and their photos: together, everything that lists, search,
+the map, rankings and budgets need. A phone with anything kept on it, and most pages, get both before
+the app starts. On a first visit to home, a city or a shared trip the app starts without the places
+(`placesFirst` in `src/first-look.js`): each city's file carries its own, and all of them follow
+(`loadPlaces`). Code on those pages must not read another city's `items` while `placesDone` is false.
 The app fetches a city's file the first time that city, one of its places or a trip with it opens
 (`withCities` in `src/app/01-core.js`). The field lists are `CITY_DETAIL` and `ITEM_DETAIL` in
 `scripts/build.mjs`: a new field that only the city page or place sheet reads can go there; anything

@@ -572,15 +572,7 @@ function jnNotes(st) {
         `<b>Ramadan.</b> Umrah is loved then, and it is the busiest time${st.at >= ram.last10 ? ', these last ten nights most of all' : ''}. Book early.`,
       );
   }
-  if (enHome() === EN_FOR) {
-    const adv = C.mecca.countryGuide?.advisory;
-    if (adv?.[0] >= 3)
-      add(
-        'shield',
-        `<b>Canada’s advice for Saudi Arabia: ${esc(QG.advisory[adv[0]].toLowerCase())}</b> (${esc(jnDay(adv[1], { day: 'numeric', month: 'long' }))}). Check that your travel insurance still covers you. ${external(jnData().src.advice[1], 'Read it now ↗')}`,
-        true,
-      );
-  } else
+  if (enHome() !== EN_FOR)
     add(
       'globe',
       'Written for people going from Canada. Your country may have its own Hajj office and rules.',
@@ -679,7 +671,7 @@ function renderJourney(id, params, keep = null) {
     set = jnAll()[id].at || jnAll().school || jnAll().who;
   document.title = `${j[id].name} · Tandem Roads`;
   $('#app').innerHTML =
-    `<div class="wrap jn-page">${jnBack()}<nav class="jn-seg" aria-label="Journey">${JN_IDS.map((x) => `<a href="#/journey/${x}"${x === id ? ' aria-current="page"' : ''}>${j[x].name}</a>`).join('')}</nav><section class="cityhero jn-hero">${photoTag('mecca', '', false)}<span class="hero-credit">${photoCredit('mecca')}</span><div class="cityherotext"><h1>${j[id].name}</h1><p>${esc(when)}</p>${hajj ? '<p class="jn-moon">Expected dates. The new moon confirms them about ten days before.</p>' : ''}</div></section>${onTrip ? nuHtml() : ''}${jnMoonHtml(st)}${jnNotes(st)}<details class="jn-fold jn-set" data-keep="jn-set"${keep ? (keep.has('jn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My ${j[id].name}</b><small>${esc([hajj ? j.types[st.type][0] : st.at ? jnDay(st.at) : 'Add a date', st.school ? j.schools[st.school] : 'All schools'].join(' · '))}</small>${icon('down')}</summary>${jnSetHtml(st)}</details><div class="jn-plan">${jnPlanHtml(st)}</div><h2>Before you go</h2><div class="rd-rows jn-before">${jnBeforeHtml(st)}</div>${jnPackHtml(st)}<h2>${hajj ? 'Day by day' : 'Step by step'}</h2>${jnDaysHtml(st)}<details class="jn-fold" data-keep="jn-diffs"><summary>${icon('book')}<b>Where the schools differ</b>${icon('down')}</summary>${jnDiffs([...new Set(jnSteps({ ...st, school: '', type: 'tamattu' }).flatMap((s) => s.diff || [])), 'nisa'], st)}</details><details class="jn-fold" data-keep="jn-help"><summary>${icon('phone')}<b>Numbers to keep</b>${icon('down')}</summary><div class="rd-calls">${[
+    `<div class="wrap jn-page">${jnBack()}<nav class="jn-seg" aria-label="Journey">${JN_IDS.map((x) => `<a href="#/journey/${x}"${x === id ? ' aria-current="page"' : ''}>${j[x].name}</a>`).join('')}</nav><section class="cityhero jn-hero">${photoTag('mecca', '', false)}<span class="hero-credit">${photoCredit('mecca')}</span><div class="cityherotext"><h1>${j[id].name}</h1><p>${esc(when)}</p>${hajj ? '<p class="jn-moon">Expected dates. The new moon confirms them about ten days before.</p>' : ''}</div></section>${adHtml(C.mecca, true)}${onTrip ? nuHtml() : ''}${jnMoonHtml(st)}${jnNotes(st)}<details class="jn-fold jn-set" data-keep="jn-set"${keep ? (keep.has('jn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My ${j[id].name}</b><small>${esc([hajj ? j.types[st.type][0] : st.at ? jnDay(st.at) : 'Add a date', st.school ? j.schools[st.school] : 'All schools'].join(' · '))}</small>${icon('down')}</summary>${jnSetHtml(st)}</details><div class="jn-plan">${jnPlanHtml(st)}</div><h2>Before you go</h2><div class="rd-rows jn-before">${jnBeforeHtml(st)}</div>${jnPackHtml(st)}<h2>${hajj ? 'Day by day' : 'Step by step'}</h2>${jnDaysHtml(st)}<details class="jn-fold" data-keep="jn-diffs"><summary>${icon('book')}<b>Where the schools differ</b>${icon('down')}</summary>${jnDiffs([...new Set(jnSteps({ ...st, school: '', type: 'tamattu' }).flatMap((s) => s.diff || [])), 'nisa'], st)}</details><details class="jn-fold" data-keep="jn-help"><summary>${icon('phone')}<b>Numbers to keep</b>${icon('down')}</summary><div class="rd-calls">${[
       ['911', 'Emergency'],
       ['1966', 'Hajj and Umrah help'],
       ['937', 'Medical advice'],

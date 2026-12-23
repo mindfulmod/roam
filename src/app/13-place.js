@@ -81,7 +81,15 @@ function placeStep(dir) {
   if (placeList.includes(id) && next) openPlace(next);
 }
 function openPlace(id) {
-  if (!validPlace(id)) return;
+  if (!validPlace(id)) {
+    // On a first visit, a place in a city whose own have not come yet.
+    if (!placesDone && keepPlace(id))
+      loadPlaces().then(
+        () => openPlace(id),
+        () => toast('That place didn’t load. Check your connection and try again.'),
+      );
+    return;
+  }
   if (!withCities([P[id].cityId], () => openPlace(id))) return;
   agSeen('place', id);
   const p = P[id],
