@@ -618,7 +618,7 @@ function storyCityLabels(m) {
       zIndexOffset: 2000,
     })
       .bindTooltip(
-        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} places`,
+        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
         {
           permanent: true,
           direction: 'top',
