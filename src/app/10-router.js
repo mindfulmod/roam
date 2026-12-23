@@ -78,7 +78,8 @@ const deviceBare = () => {
   return true;
 };
 // Pages that read nothing from cities they are not about, so they need not wait for the rest of
-// the words (loadMore): the ones people send each other.
+// the words (loadMore): the ones people send each other, and those that show other cities by name
+// and photo only. Before adding one, hold the words back (tests/speed.test.mjs) and use the page.
 const LIGHT_PAGES = [
   'city',
   't',
@@ -90,6 +91,13 @@ const LIGHT_PAGES = [
   'story',
   'map',
   '', // home
+  'trip',
+  'my-trips',
+  'calendar',
+  'choose',
+  'budget',
+  'duel',
+  'guide',
 ];
 // Your own pages. Signed in, they hold only what friends wrote and place names; signed out, the
 // sample carries its own words.
@@ -181,8 +189,8 @@ function route() {
     // A trip city that will not come: the words of every city hold its own too.
     Promise.all([loadCode(), ...due.map(loadCity)])
       .catch(() => loadMore())
-      // Home leads with your next trip, which may be one with friends.
-      .then(() => !parts[0] && tpFirst())
+      // Home leads with your next trip and the Trip tab lists them all, those with friends too.
+      .then(() => ['', 'trip', 'my-trips'].includes(parts[0]) && tpFirst())
       .then(
         () => location.hash === at && route(),
         () => location.hash === at && ($('#app').innerHTML = loadFailed()),

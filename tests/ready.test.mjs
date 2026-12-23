@@ -3,7 +3,7 @@
 // call buttons and stay, and nothing once the trip is over. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp, go } from './helpers.mjs';
+import { chromium, serveDist, openApp, openReady, go } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -459,4 +459,22 @@ test('trip cost says when flights are not in the total yet', async () => {
   assert.doesNotMatch(await home.textContent('.tripcost'), /Flights not in yet/);
   assert.doesNotMatch(await home.textContent('.receipt .rc-note'), /flights/);
   assert.deepEqual(page.errors, []);
+});
+
+test('before there are dates, a row can still be ticked', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/trip',
+    state: { trip: ['tokyo', 'kyoto'], days: { tokyo: 3, kyoto: 2 } },
+  });
+  await openReady(page);
+  const row = await page.evaluate(() => {
+    const tick =
+      document.querySelector('.rd-ready .rd-idle') &&
+      document.querySelector('.rd-tick input:not(:checked)');
+    tick.click();
+    return tick.closest('.rd-row').classList.contains('done');
+  });
+  assert.equal(row, true);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });
