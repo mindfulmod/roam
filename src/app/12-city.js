@@ -210,6 +210,18 @@ function cityJumpHtml(id, tab) {
     )
     .join('')}</nav>`;
 }
+// The city's intro on its cover. On phones it starts at two lines (styles.css) and More shows the
+// rest; it stays open while you switch tabs in that city.
+let heroOpen = '';
+const cityIntro = (c) =>
+  `<p id="city-intro">${esc(c.summary)}</p><button class="hero-more" data-action="hero-more" data-id="${c.id}" aria-controls="city-intro" aria-expanded="${heroOpen === c.id}">${heroOpen === c.id ? 'Less' : 'More'}</button>`;
+function toggleCityIntro(b, id) {
+  const open = heroOpen !== id;
+  heroOpen = open ? id : '';
+  b.closest('.cityhero').classList.toggle('open', open);
+  b.setAttribute('aria-expanded', open);
+  b.textContent = open ? 'Less' : 'More';
+}
 function cityJumpWatch() {
   const bar = $('.city-jump'),
     hero = $('.cityhero'),
@@ -388,7 +400,7 @@ function renderCity(id, tab = 'places') {
       // The name, summary and cover photo ship with the app, so the real header shows at once.
       () =>
         ($('#app').innerHTML = loadingPage(
-          `<section class="cityhero">${photoTag(id, '', false)}<div class="cityherotext"><div class="eyebrow">${esc(C[id].country)} · ${esc(C[id].region)}</div><h1>${esc(C[id].name)}</h1>${localName(C[id])}<p>${esc(C[id].summary)}</p></div></section>`,
+          `<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(id, '', false)}<div class="cityherotext"><div class="eyebrow">${esc(C[id].country)} · ${esc(C[id].region)}</div><h1>${esc(C[id].name)}</h1>${localName(C[id])}${cityIntro(C[id])}</div></section>`,
         )),
     )
   )
@@ -414,7 +426,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}<p>${esc(c.summary)}</p></div></section>${cityJumpHtml(id, tab)}${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}</div></section>${cityJumpHtml(id, tab)}${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],

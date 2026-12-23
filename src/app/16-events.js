@@ -200,6 +200,7 @@ document.addEventListener('click', (e) => {
     renderTrip();
     window.scrollTo(0, y);
   } else if (a === 'say-play') sayPlay(id, b.dataset.key);
+  else if (a === 'hero-more') toggleCityIntro(b, id);
   else if (a === 'city-tab') {
     const target = '#/city/' + id + '?tab=' + b.dataset.tab;
     if (location.hash === target) {

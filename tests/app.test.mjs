@@ -2353,3 +2353,52 @@ test('swiping down closes Play and a stop page; sideways in Play steps through t
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('city intro: whole on a computer, More shows the rest on a phone', async () => {
+  const cut = (page) => page.$eval('#city-intro', (p) => p.scrollHeight - p.clientHeight > 2);
+  // Words stay inside the cover and clear of the photo credit at its top.
+  const fits = (page) =>
+    page.evaluate(() => {
+      const hero = document.querySelector('.cityhero').getBoundingClientRect(),
+        first = document.querySelector('.cityherotext .eyebrow').getBoundingClientRect(),
+        words = document.querySelector('#city-intro').getBoundingClientRect(),
+        credit = document.querySelector('.cityhero .hero-credit').getBoundingClientRect();
+      return first.top >= credit.bottom && words.bottom <= hero.bottom;
+    });
+  // Medina is the one AM could not read; Mashhad has the longest intro.
+  for (const width of [1440, 1000, 700, 481]) {
+    const page = await openApp(browser, origin, {
+      viewport: { width, height: 900 },
+      hash: '#/city/mashhad',
+    });
+    for (const id of ['mashhad', 'medina']) {
+      await go(page, '#/city/' + id);
+      await page.waitForSelector('.cityhero .hero-credit');
+      assert.equal(await cut(page), false, `${id} is cut at ${width}px`);
+      assert.ok(await fits(page), `${id} spills at ${width}px`);
+      assert.equal(await page.locator('.hero-more').isVisible(), false);
+    }
+    await page.context().close();
+  }
+  for (const [width, textScale] of [[390], [320], [390, 200]]) {
+    const page = await openApp(browser, origin, {
+      viewport: { width, height: 844 },
+      hash: '#/city/mashhad',
+      textScale,
+    });
+    await page.waitForSelector('.cityhero .hero-credit');
+    assert.equal(await cut(page), true);
+    await page.click('.hero-more');
+    assert.equal(await cut(page), false, `still cut at ${width}px`);
+    assert.ok(await fits(page), `spills at ${width}px`);
+    assert.equal(await page.getAttribute('.hero-more', 'aria-expanded'), 'true');
+    // Still open after switching tabs.
+    await page.click('.citytabs [data-tab="food"]');
+    await page.waitForSelector('.citytabs [data-tab="food"].active');
+    assert.equal(await cut(page), false);
+    await page.click('.hero-more');
+    assert.equal(await cut(page), true);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+});
