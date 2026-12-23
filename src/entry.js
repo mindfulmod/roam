@@ -192,7 +192,8 @@ function enTripCountries() {
       if (!c?.entry) continue;
       const x = out.get(c.country) || {
         name: c.country,
-        e: c.entry,
+        // On Hajj, only a Hajj visa will do (src/journey.js).
+        e: jnEntry(c),
         first: i,
         last: i,
         at: new Set(),
@@ -337,7 +338,7 @@ function enReadyRows() {
             ? asks
                 .map(
                   (x) =>
-                    `${x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
+                    `${x.e.short ? x.e.short : x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
                 )
                 .join(' · ')
                 .replace(/^./, (s) => s.toUpperCase())

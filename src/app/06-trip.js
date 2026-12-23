@@ -231,7 +231,12 @@ const KD_PACE = {
 };
 // A city's days: the ones set by hand or shared with the group (S.agreed, src/dayplan.js) as they
 // were set, the rest filled in from what is saved and not on a set day yet.
+// The days in one city. The days of Hajj or an Umrah show the rites instead (src/journey.js).
 function citySchedule(c) {
+  const sch = cityPlan(c);
+  return (typeof jnSchedule === 'function' && jnSchedule(c, sch)) || sch;
+}
+function cityPlan(c) {
   const set = S.agreed[c.id],
     total = S.days[c.id] || c.days;
   if (!set) return cityAuto(c, total);

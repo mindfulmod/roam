@@ -106,6 +106,9 @@ function rdItems() {
   const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
   // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
   const border = enReadyRows();
+  // Hajj or Umrah on the trip: booking, visa, vaccine, each by its date (src/journey.js).
+  const rite = jnReadyRow();
+  if (rite) rows.push(rite);
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
@@ -383,9 +386,11 @@ function rdTodayHtml(dates) {
     areas = (d.items || []).map((p) => p.area).filter((x, j, a) => x && a.indexOf(x) === j);
   const title = d.to
     ? `${c.name} to ${d.to.name}`
-    : d.items.length
-      ? areas.slice(0, 2).join(' & ') || c.name
-      : 'A free day';
+    : d.day?.rite
+      ? d.day.rite
+      : d.items.length
+        ? areas.slice(0, 2).join(' & ') || c.name
+        : 'A free day';
   // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
     ? tvShow(c, d.to)
