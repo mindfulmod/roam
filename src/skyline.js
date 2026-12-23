@@ -367,6 +367,182 @@ const SKY_MARKS = {
   },
 };
 
+// ---------- Drawn landmarks ----------
+// Each city's own landmarks are drawn from short recipes in data/landmarks.json, which travel with
+// the city's details (spec.d), so a phone only downloads the ones it shows. A recipe is a string of
+// one-letter steps, painted in order. Units are strip px, x from the landmark's centre line, y up
+// from the ground.
+//   Colours  F ink, S shaded ink, L paper (windows, joints), W warm wall, A orange, Y gold,
+//            E green, K black in both themes
+//   T dx dy s  move and scale everything after it (T alone resets)
+//   Before a shape:  ~ also mirrored,  x n dx  n copies side by side,  + n dy  n copies upward
+//   r cx y w h rect        t cx y w h [lean] triangle   z cx y w top h tapered block
+//   d cx y w h dome        o cx y w h onion dome        p cx y w h pointed dome
+//   c cx cy r [ry] disc    g cx y w h round arch        n cx y w h pointed arch
+//   k cx y w h n battlements      h cx y w h [ridge] curved eaves roof      m cx y w h [n] minaret
+//   y x y ... polygon      b x y ... smooth closed shape
+//   q cx x y ... outline of the right side, top to bottom, mirrored        e the same, smooth
+//   i w x y ... line       j w x y ... smooth line
+const SKY_TONES = {
+  F: 'f',
+  S: 's',
+  L: 'l',
+  W: 'w',
+  A: 'a',
+  Y: 'y',
+  E: 'e',
+  K: 'k',
+};
+// A smooth path through points (Catmull-Rom as cubic curves).
+function skSmooth(pts, closed) {
+  const n = pts.length,
+    at = (i) => (closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]);
+  let d = `M${skN(pts[0][0])} ${skN(pts[0][1])}`;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [p, a, b, c] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += `C${skN(a[0] + (b[0] - p[0]) / 6)} ${skN(a[1] + (b[1] - p[1]) / 6)} ${skN(b[0] - (c[0] - a[0]) / 6)} ${skN(b[1] - (c[1] - a[1]) / 6)} ${skN(b[0])} ${skN(b[1])}`;
+  }
+  return closed ? d + 'Z' : d;
+}
+// All closed shapes run the same way round, so overlapping ones in one path never cancel out.
+const skWound = (pts) => {
+  let a = 0;
+  pts.forEach((p, i) => {
+    const q = pts[(i + 1) % pts.length];
+    a += p[0] * q[1] - q[0] * p[1];
+  });
+  return a < 0 ? pts.slice().reverse() : pts;
+};
+const SKY_SHAPES = {
+  r: (x, y, w, h) => skRect(x - w / 2, -y - h, w, h),
+  t: (x, y, w, h, lean = 0) =>
+    skPoly([
+      [x - w / 2, -y],
+      [x + lean, -y - h],
+      [x + w / 2, -y],
+    ]),
+  z: (x, y, w, u, h) =>
+    skPoly([
+      [x - w / 2, -y],
+      [x - u / 2, -y - h],
+      [x + u / 2, -y - h],
+      [x + w / 2, -y],
+    ]),
+  d: (x, y, w, h) => skDome(x, -y, w / 2, h),
+  o: (x, y, w, h) =>
+    `M${skN(x - w * 0.36)} ${skN(-y)}C${skN(x - w * 0.72)} ${skN(-y - h * 0.36)} ${skN(x - w * 0.3)} ${skN(-y - h * 0.62)} ${skN(x)} ${skN(-y - h)}C${skN(x + w * 0.3)} ${skN(-y - h * 0.62)} ${skN(x + w * 0.72)} ${skN(-y - h * 0.36)} ${skN(x + w * 0.36)} ${skN(-y)}Z`,
+  p: (x, y, w, h) =>
+    `M${skN(x - w / 2)} ${skN(-y)}C${skN(x - w * 0.54)} ${skN(-y - h * 0.5)} ${skN(x - w * 0.24)} ${skN(-y - h * 0.78)} ${skN(x)} ${skN(-y - h)}C${skN(x + w * 0.24)} ${skN(-y - h * 0.78)} ${skN(x + w * 0.54)} ${skN(-y - h * 0.5)} ${skN(x + w / 2)} ${skN(-y)}Z`,
+  c: (x, y, r, q = r) =>
+    `M${skN(x - r)} ${skN(-y)}a${skN(r)} ${skN(q)} 0 1 1 ${skN(2 * r)} 0a${skN(r)} ${skN(q)} 0 1 1 ${skN(-2 * r)} 0Z`,
+  g: (x, y, w, h) => skArch(x, -y, w, Math.max(h, w / 2)),
+  n: (x, y, w, h) => skLancet(x, -y, w, h),
+  k: (x, y, w, h, n) => {
+    const s = w / (n * 2 - 1);
+    let d = '';
+    for (let i = 0; i < n; i++) d += skRect(x - w / 2 + 2 * i * s, -y - h, s, h + 0.4);
+    return d;
+  },
+  h: (x, y, w, h, ridge = 0.5) => {
+    const a = w / 2,
+      u = (w * ridge) / 2;
+    return `M${skN(x - a)} ${skN(-y - h * 0.22)}Q${skN(x - u - (a - u) * 0.35)} ${skN(-y - h * 0.3)} ${skN(x - u)} ${skN(-y - h)}H${skN(x + u)}Q${skN(x + u + (a - u) * 0.35)} ${skN(-y - h * 0.3)} ${skN(x + a)} ${skN(-y - h * 0.22)}Q${skN(x + a * 0.86)} ${skN(-y)} ${skN(x + a * 0.7)} ${skN(-y)}H${skN(x - a * 0.7)}Q${skN(x - a * 0.86)} ${skN(-y)} ${skN(x - a)} ${skN(-y - h * 0.22)}Z`;
+  },
+  m: (x, y, w, h, n = 2) => skShift(skMinaret(0, h, w, n), x, -y),
+};
+// Steps that take a run of points rather than a centre and a size.
+const SKY_RUNS = {
+  y: (p) => skPoly(skWound(p)),
+  b: (p) => skSmooth(skWound(p), true),
+  i: (p) => 'M' + p.map((v) => `${skN(v[0])} ${skN(v[1])}`).join('L'),
+  j: (p) => skSmooth(p, false),
+};
+// Reads a recipe. Returns { svg, top, half }: the drawing, its height and its half width.
+const skDrawn = {};
+function skDraw(recipe) {
+  if (skDrawn[recipe]) return skDrawn[recipe];
+  let tone = 'f',
+    out = '',
+    open = '',
+    openTone = '',
+    top = 0,
+    half = 0,
+    T = [0, 0, 1],
+    mirror = false,
+    nx = [1, 0],
+    ny = [1, 0];
+  const flush = () => {
+    if (open) out += `<path class="sk-t${openTone}" d="${open}"/>`;
+    open = '';
+  };
+  const seen = (x, y) => {
+    top = Math.max(top, y);
+    half = Math.max(half, Math.abs(x));
+  };
+  for (const [, k, args] of recipe.matchAll(/([a-zA-Z~+])([^a-zA-Z~+]*)/g)) {
+    const a = args.trim() ? args.trim().split(/\s+/).map(Number) : [];
+    if (SKY_TONES[k]) tone = SKY_TONES[k];
+    else if (k === 'T') T = a.length ? [a[0], a[1], a[2] ?? 1] : [0, 0, 1];
+    else if (k === '~') mirror = true;
+    else if (k === 'x') nx = a;
+    else if (k === '+') ny = a;
+    else {
+      const [tx, ty, s] = T,
+        line = k === 'i' || k === 'j',
+        run = line || k === 'y' || k === 'b' || k === 'q' || k === 'e';
+      for (let v = 0; v < ny[0]; v++)
+        for (let u = 0; u < nx[0]; u++)
+          for (const side of mirror ? [1, -1] : [1]) {
+            const ox = (u - (nx[0] - 1) / 2) * nx[1],
+              oy = v * ny[1];
+            const X = (x) => tx + s * side * (x + ox),
+              Y = (y) => ty + s * (y + oy);
+            let d, w;
+            if (run) {
+              const sym = k === 'q' || k === 'e',
+                from = line || sym ? 1 : 0;
+              let pts = [];
+              for (let i = from; i + 1 < a.length; i += 2) pts.push([a[i], a[i + 1]]);
+              if (sym)
+                pts = [...pts, ...pts.map(([x, y]) => [-x, y]).reverse()].map(([x, y]) => [
+                  x + a[0],
+                  y,
+                ]);
+              pts = pts.map(([x, y]) => [X(x), Y(y)]);
+              pts.forEach((p) => seen(p[0], p[1]));
+              pts = pts.map(([x, y]) => [x, -y]);
+              d = SKY_RUNS[k === 'q' ? 'y' : k === 'e' ? 'b' : k](pts);
+              w = line ? a[0] * s : 0;
+            } else {
+              const b = a.slice();
+              b[0] = X(a[0]);
+              b[1] = Y(a[1]);
+              // Counts (battlements, balconies) and the ridge share stay as written.
+              const fixed = k === 'k' || k === 'h' || k === 'm' ? 4 : 9;
+              for (let i = 2; i < b.length; i++) if (i < fixed) b[i] = a[i] * s;
+              if (k === 't' && b[4]) b[4] *= side;
+              d = SKY_SHAPES[k](...b);
+              if (k === 'c') seen(Math.abs(b[0]) + b[2], b[1] + (b[3] ?? b[2]));
+              else seen(Math.abs(b[0]) + b[2] / 2, b[1] + (k === 'z' ? b[4] : b[3]));
+            }
+            if (line) {
+              flush();
+              out += `<path class="sk-t${tone} sk-ln" stroke-width="${skN(w)}" d="${d}"/>`;
+            } else {
+              if (openTone !== tone) flush();
+              openTone = tone;
+              open += d;
+            }
+          }
+      mirror = false;
+      nx = [1, 0];
+      ny = [1, 0];
+    }
+  }
+  flush();
+  return (skDrawn[recipe] = { svg: out, top, half });
+}
+
 // ---------- Land ----------
 // Land is a height field (one number per 4 px). Kinds, as [kind, x 0..1, height, width, layer]:
 //   alps (a range of sharp peaks), hills (soft), cone (a volcano with a snow cap), mesa, dunes,
@@ -683,6 +859,7 @@ const skMask = (id, cut) =>
     : '';
 
 // spec: { b: building style, l: [[kind, x, h, w, layer?], ...] land, m: [[mark, x, scale, 'a'|{opts}], ...],
+//         d: { name: recipe } the city's own drawn landmarks (added by the build), named in m,
 //         w: [[x0, x1], ...] water, sun: x (0..1, or -1 for none), bh: building height scale }
 let skSeq = 0;
 function skylineSvg(id, spec, title = '') {
@@ -704,12 +881,13 @@ function skylineSvg(id, spec, title = '') {
     s,
     o: o && typeof o === 'object' ? o : {},
     acc: o === 'a' || !!(o && o.a),
+    own: spec.d?.[k] ? skDraw(spec.d[k]) : null,
   }));
   const keep = (x) => {
     if (inWater(x)) return 0;
     let v = 1;
     for (const m of marks) {
-      const dd = Math.abs(x - m.x) / (36 * m.s);
+      const dd = Math.abs(x - m.x) / (m.own ? Math.max(20, m.own.half * m.s * 0.62) : 36 * m.s);
       v = Math.min(v, 0.3 + Math.min(0.7, dd * dd * 0.22));
     }
     return v * Math.min(1, 0.5 + Math.min(x, SKY_W - x) / 200);
@@ -736,9 +914,17 @@ function skylineSvg(id, spec, title = '') {
   const keepMid = tall ? (x) => keep(x) * (0.4 + 0.6 * duck(x)) : keep;
   const mid = skBuildings(b, rnd, keepMid, ground, spec.bh || 1);
   let front = '',
+    own = '',
     acc = '',
     cut = '';
   for (const m of marks) {
+    if (m.own) {
+      // A city's own landmark: placed at the size it was drawn, kept out of the cropped top band.
+      const base = SKY_G - ground(m.x) + (m.o.y || 0),
+        sc = Math.min(m.s, (base - 54) / Math.max(1, m.own.top));
+      own += `<g transform="translate(${skN(m.x)} ${skN(base)}) scale(${skN(sc * 100) / 100})">${m.own.svg}</g>`;
+      continue;
+    }
     const f = SKY_MARKS[m.k];
     if (!f) continue;
     const [s, c] = f(m.o);
@@ -804,6 +990,7 @@ function skylineSvg(id, spec, title = '') {
     `<path class="sk-mid" d="${skFieldPath(fields[2])}${mid[0]}"${mid[1] ? ` mask="url(#${uid}m)"` : ''}/>` +
     frontCut +
     `<g${cut ? ` mask="url(#${uid}f)"` : ''}><g class="sk-front">${front}</g>${acc ? `<g class="sk-acc">${acc}</g>` : ''}</g>` +
+    (own ? `<g class="sk-own">${own}</g>` : '') +
     `<path class="sk-road" d="M0 ${SKY_G}h${SKY_W}v7.6H0ZM0 ${SKY_G + 11.6}h${SKY_W}v7.6H0Z"/><path class="sk-line" d="${dash}"/>` +
     `</svg>`
   );

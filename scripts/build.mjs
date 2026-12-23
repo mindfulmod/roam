@@ -23,7 +23,15 @@ for (const c of cities)
   if (shopping.cities[c.id]) c.shopping = { ...shopping.cities[c.id], checked: shopping.checked };
 // Each city's drawn skyline recipe (src/skyline.js draws it); it travels with the city's details.
 const skylines = await readJson('data/skylines.json');
-for (const c of cities) if (skylines[c.id]) c.skyline = skylines[c.id];
+const landmarks = await readJson('data/landmarks.json');
+for (const c of cities) {
+  if (!skylines[c.id]) continue;
+  c.skyline = skylines[c.id];
+  // Landmarks drawn for this city go along with its recipe.
+  const own = (c.skyline.m || []).filter(([k]) => landmarks[k]);
+  if (own.length)
+    c.skyline = { ...c.skyline, d: Object.fromEntries(own.map(([k]) => [k, landmarks[k]])) };
+}
 // The traveller's quick guide (src/guide.js): the city's own notes and its country's, which travel
 // with the city's details.
 const guide = await readJson('data/guide.json'),
@@ -620,7 +628,9 @@ if (!single) {
 // puts them back as p.f before anything draws.
 DATA.photoF = '';
 for (const p of Object.values(DATA.photos)) {
-  DATA.photoF += p.f ? p.f.map((n) => Math.round(n).toString(36).padStart(2, '0')).join('') : '....';
+  DATA.photoF += p.f
+    ? p.f.map((n) => Math.round(n).toString(36).padStart(2, '0')).join('')
+    : '....';
   delete p.f;
 }
 // Escape "</" so data can never close the surrounding <script> tag.

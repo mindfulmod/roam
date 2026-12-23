@@ -82,18 +82,26 @@ test('every city has a drawn skyline that draws', async () => {
     ctx,
   );
   const { SKY_MARKS, SKY_STYLE, skylineSvg } = ctx.out;
-  const sky = await json('data/skylines.json');
+  const sky = await json('data/skylines.json'),
+    landmarks = await json('data/landmarks.json'),
+    used = new Set();
   const lands = ['alps', 'hills', 'cone', 'mesa', 'dunes', 'loaf', 'karst', 'cliff', 'horn'];
   assert.deepEqual(Object.keys(sky).sort(), [...meta.cityOrder].sort());
   for (const [id, s] of Object.entries(sky)) {
     if (s.b) assert.ok(SKY_STYLE[s.b], `${id}: building style ${s.b}`);
     for (const l of s.l || []) assert.ok(lands.includes(l[0]), `${id}: land ${l[0]}`);
     for (const m of s.m || []) {
-      assert.ok(SKY_MARKS[m[0]], `${id}: mark ${m[0]}`);
+      assert.ok(SKY_MARKS[m[0]] || landmarks[m[0]], `${id}: mark ${m[0]}`);
+      if (landmarks[m[0]]) used.add(m[0]);
       assert.ok(m[1] >= 0.05 && m[1] <= 0.95, `${id}: ${m[0]} sits off the strip`);
     }
-    const svg = skylineSvg(id, s, id);
+    const svg = skylineSvg(id, { ...s, d: landmarks }, id);
     assert.ok(!/NaN|undefined/.test(svg), `${id} draws bad numbers`);
+  }
+  // A landmark nobody uses is a typo or a leftover; one that shares a shared mark's name hides it.
+  for (const k of Object.keys(landmarks)) {
+    assert.ok(used.has(k), `landmark ${k} is not on any skyline`);
+    assert.ok(!SKY_MARKS[k], `landmark ${k} has the same name as a shared mark`);
   }
 });
 
