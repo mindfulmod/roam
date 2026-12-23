@@ -110,9 +110,12 @@ function driveHtml(c) {
   const home = dvHomeSide(),
     swap = d.side !== home;
   const [lt, ln] = dvLicence(d);
-  const unit = d.u || 'km/h';
+  const unit = d.u || 'km/h',
+    car = dvCar(c),
+    hire = d.hire && car > 0;
   const tiles = [
-    dvTile('passport', lt, ln),
+    // The line above already says it where the advice is to hire a driver.
+    dvTile('passport', lt, hire && d.p !== 3 && ln === d.note ? '' : ln),
     d.sp
       ? dvTile('clock', `${d.sp[0]} · ${d.sp[1]} ${unit}`, 'Town · fastest road')
       : dvTile('clock', `Signs in ${unit}`, unit === 'mph' ? 'Miles, not km' : ''),
@@ -124,11 +127,10 @@ function driveHtml(c) {
     .filter(Boolean)
     .map((r) => `<li>${icon('info')}<span>${esc(r)}</span></li>`)
     .join('');
-  const car = dvCar(c);
   const carLine =
     car === null
       ? ''
-      : d.hire && car > 0
+      : hire
         ? `<p class="dv-need dv-need-2">${icon('taxi')}<span><b>Hire a driver</b><small>${esc(d.note && d.p !== 3 ? d.note : 'Easier than driving yourself')}</small></span></p>`
         : `<p class="dv-need dv-need-${car}">${icon(car ? 'car' : 'train')}<span><b>${esc(DV_CAR[car][0])}</b><small>${esc(c.drive.carNote || DV_CAR[car][1])}</small></span></p>`;
   const habits = swap

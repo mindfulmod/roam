@@ -651,3 +651,12 @@
     clip-path: inset(50%);
   }
 }
+/* Tablets: the page's margins are narrower here, and the photo ran past the screen's edge. */
+@media (min-width: 761px) and (max-width: 899px) {
+  .home-hero {
+    margin: 0 -26px;
+  }
+  .home-hero-copy {
+    padding: 22px 26px 0;
+  }
+}

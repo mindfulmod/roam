@@ -83,6 +83,7 @@ function arriveHtml(c, today = false) {
       paid && 'rough fares, each',
       `checked ${esc(AR_CHECKED)}`,
     ].filter(Boolean);
+  if (!key[0].startsWith('<')) key[0] = key[0][0].toUpperCase() + key[0].slice(1);
   const fine = `<p class="ar-fine">${key.join(' · ')}<br>${links}</p>`;
   // The badge and line say what you arrive at: a station-only town shows a train, not a plane.
   const kinds = new Set(a.hubs.map((h) => h.kind)),

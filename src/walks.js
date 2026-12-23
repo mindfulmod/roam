@@ -317,7 +317,7 @@ function renderWalk(id, params, keep = null) {
     arrive = d.arrive.filter((x) => !x.year || !st.end || st.end.startsWith(x.year));
   document.title = `${d.name} · Tandem Roads`;
   $('#app').innerHTML =
-    `<div class="wrap jn-page"><section class="cityhero jn-hero">${photoTag(city, '', false)}<span class="hero-credit">${photoCredit(city)}</span><div class="cityherotext"><h1>${esc(d.name)}</h1><p>${esc(st.from ? `${st.way.start} to ${st.way.end || d.goal}, ${tpRange(st.from, st.end)}` : d.lede)}</p></div></section>${onTrip ? nuHtml() : ''}${cmnNotes(st)}<details class="jn-fold jn-set" data-keep="cmn-set"${keep ? (keep.has('cmn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My walk</b><small>${esc(`${st.way.name} · ${cmnMany(n, 'day')}`)}</small>${icon('down')}</summary>${jnField(
+    `<div class="wrap jn-page">${jnBack()}<section class="cityhero jn-hero">${photoTag(city, '', false)}<span class="hero-credit">${photoCredit(city)}</span><div class="cityherotext"><h1>${esc(d.name)}</h1><p>${esc(st.from ? `${st.way.start} to ${st.way.end || d.goal}, ${tpRange(st.from, st.end)}` : d.lede)}</p></div></section>${onTrip ? nuHtml() : ''}${cmnNotes(st)}<details class="jn-fold jn-set" data-keep="cmn-set"${keep ? (keep.has('cmn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My walk</b><small>${esc(`${st.way.name} · ${cmnMany(n, 'day')}`)}</small>${icon('down')}</summary>${jnField(
       'Which way',
       `<div class="cmn-ways" role="group" aria-label="Which way">${Object.entries(d.ways)
         .map(

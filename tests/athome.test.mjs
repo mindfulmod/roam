@@ -86,7 +86,7 @@ test('home: Today has the clock at home, I am OK and the faces', async () => {
   await sheet.waitFor();
   assert.match(await sheet.textContent(), /Go easy today/);
   const tastes = await sheet.locator('.hm-tastes a').allTextContents();
-  assert.deepEqual(tastes.slice(0, 2), ['Brunch ↗', 'Diner ↗']);
+  assert.deepEqual(tastes.slice(0, 2), ['Brunch\u00a0↗', 'Diner\u00a0↗']);
   await sheet.locator('[data-action="hm-calm"]').click();
   await page.locator('.nn-sheet .nn-tab.on[data-key="rest"]').waitFor();
   assert.deepEqual(page.errors, []);

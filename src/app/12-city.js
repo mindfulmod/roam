@@ -385,9 +385,10 @@ const CITY_BACK = {
   log: 'Log',
   story: 'Story',
 };
-function cityBackLink(id) {
-  const from = routeTrail.at(-1) === 'city/' + id ? routeTrail.at(-2) : null,
-    [p, x] = (from ?? '').split('/'),
+const cityBackLink = (id) =>
+  backLinkTo(routeTrail.at(-1) === 'city/' + id ? routeTrail.at(-2) : null, id);
+function backLinkTo(from, id = '') {
+  const [p, x] = (from ?? '').split('/'),
     label = p === 'city' ? C[x] && x !== id && shortName(C[x]) : CITY_BACK[p],
     href = label ? '#/' + from : '#/';
   return `<a href="${href}">${icon('left')} <span class="back-word">${esc(label || 'Explore')}</span></a>`;

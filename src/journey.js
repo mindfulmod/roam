@@ -335,7 +335,7 @@ function jnRowsHtml(list, ticked, pre, src) {
   return list
     .map(
       (x) =>
-        `<details class="rd-row jn-row${ticked[x.id] ? ' done' : ''}${x.late && !ticked[x.id] ? ' warn' : ''}" data-keep="${pre}-${x.id}"><summary><label class="tick rd-tick"><input type="checkbox" data-${pre}-tick="${x.id}" aria-label="${esc(x.t)} done" ${ticked[x.id] ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(x.ico)}</span><span class="qg-main"><span class="qg-top"><h3>${esc(x.t)}</h3>${x.late && !ticked[x.id] ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(x.s)}${x.when ? ` · <b class="nowrap">${esc(x.when)}</b>` : ''}</span></span>${icon('down')}</summary><div class="qg-more">${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}${x.url ? external(x.url, `${esc(x.go)} ↗`, 'btn light small') : ''}${x.src ? jnLinks(x.src, src) : ''}</div></details>`,
+        `<details class="rd-row jn-row${ticked[x.id] ? ' done' : ''}${x.late && !ticked[x.id] ? ' warn' : ''}" data-keep="${pre}-${x.id}"><summary><label class="tick rd-tick"><input type="checkbox" data-${pre}-tick="${x.id}" aria-label="${esc(x.t)} done" ${ticked[x.id] ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(x.ico)}</span><span class="qg-main"><span class="qg-top"><h3>${esc(x.t)}</h3>${x.late && !ticked[x.id] ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(x.s)}${x.when ? `<b class="jn-by">${esc(x.when)}</b>` : ''}</span></span>${icon('down')}</summary><div class="qg-more">${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}${x.url ? external(x.url, `${esc(x.go)} ↗`, 'btn light small') : ''}${x.src ? jnLinks(x.src, src) : ''}</div></details>`,
     )
     .join('');
 }
@@ -679,7 +679,7 @@ function renderJourney(id, params, keep = null) {
     set = jnAll()[id].at || jnAll().school || jnAll().who;
   document.title = `${j[id].name} · Tandem Roads`;
   $('#app').innerHTML =
-    `<div class="wrap jn-page"><nav class="jn-seg" aria-label="Journey">${JN_IDS.map((x) => `<a href="#/journey/${x}"${x === id ? ' aria-current="page"' : ''}>${j[x].name}</a>`).join('')}</nav><section class="cityhero jn-hero">${photoTag('mecca', '', false)}<span class="hero-credit">${photoCredit('mecca')}</span><div class="cityherotext"><h1>${j[id].name}</h1><p>${esc(when)}</p>${hajj ? '<p class="jn-moon">Expected dates. The new moon confirms them about ten days before.</p>' : ''}</div></section>${onTrip ? nuHtml() : ''}${jnMoonHtml(st)}${jnNotes(st)}<details class="jn-fold jn-set" data-keep="jn-set"${keep ? (keep.has('jn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My ${j[id].name}</b><small>${esc([hajj ? j.types[st.type][0] : st.at ? jnDay(st.at) : 'Add a date', st.school ? j.schools[st.school] : 'All schools'].join(' · '))}</small>${icon('down')}</summary>${jnSetHtml(st)}</details><div class="jn-plan">${jnPlanHtml(st)}</div><h2>Before you go</h2><div class="rd-rows jn-before">${jnBeforeHtml(st)}</div>${jnPackHtml(st)}<h2>${hajj ? 'Day by day' : 'Step by step'}</h2>${jnDaysHtml(st)}<details class="jn-fold" data-keep="jn-diffs"><summary>${icon('book')}<b>Where the schools differ</b>${icon('down')}</summary>${jnDiffs([...new Set(jnSteps({ ...st, school: '', type: 'tamattu' }).flatMap((s) => s.diff || [])), 'nisa'], st)}</details><details class="jn-fold" data-keep="jn-help"><summary>${icon('phone')}<b>Numbers to keep</b>${icon('down')}</summary><div class="rd-calls">${[
+    `<div class="wrap jn-page">${jnBack()}<nav class="jn-seg" aria-label="Journey">${JN_IDS.map((x) => `<a href="#/journey/${x}"${x === id ? ' aria-current="page"' : ''}>${j[x].name}</a>`).join('')}</nav><section class="cityhero jn-hero">${photoTag('mecca', '', false)}<span class="hero-credit">${photoCredit('mecca')}</span><div class="cityherotext"><h1>${j[id].name}</h1><p>${esc(when)}</p>${hajj ? '<p class="jn-moon">Expected dates. The new moon confirms them about ten days before.</p>' : ''}</div></section>${onTrip ? nuHtml() : ''}${jnMoonHtml(st)}${jnNotes(st)}<details class="jn-fold jn-set" data-keep="jn-set"${keep ? (keep.has('jn-set') ? ' open' : '') : set ? '' : ' open'}><summary>${icon('sliders')}<b>My ${j[id].name}</b><small>${esc([hajj ? j.types[st.type][0] : st.at ? jnDay(st.at) : 'Add a date', st.school ? j.schools[st.school] : 'All schools'].join(' · '))}</small>${icon('down')}</summary>${jnSetHtml(st)}</details><div class="jn-plan">${jnPlanHtml(st)}</div><h2>Before you go</h2><div class="rd-rows jn-before">${jnBeforeHtml(st)}</div>${jnPackHtml(st)}<h2>${hajj ? 'Day by day' : 'Step by step'}</h2>${jnDaysHtml(st)}<details class="jn-fold" data-keep="jn-diffs"><summary>${icon('book')}<b>Where the schools differ</b>${icon('down')}</summary>${jnDiffs([...new Set(jnSteps({ ...st, school: '', type: 'tamattu' }).flatMap((s) => s.diff || [])), 'nisa'], st)}</details><details class="jn-fold" data-keep="jn-help"><summary>${icon('phone')}<b>Numbers to keep</b>${icon('down')}</summary><div class="rd-calls">${[
       ['911', 'Emergency'],
       ['1966', 'Hajj and Umrah help'],
       ['937', 'Medical advice'],
@@ -699,12 +699,21 @@ function renderJourney(id, params, keep = null) {
 function jnRedraw(focus) {
   const id = location.hash.split(/[/?]/)[2];
   if (!$('.jn-page')) return;
+  // What was tapped stays under the finger, also when a note above it comes or goes.
   const y = window.scrollY,
+    top = focus && $(focus)?.getBoundingClientRect().top,
     open = new Set($$('.jn-page details[open][data-keep]').map((d) => d.dataset.keep));
   renderJourney(id, null, open);
   window.scrollTo({ top: y, behavior: 'instant' });
-  if (focus) $(focus)?.focus({ preventScroll: true });
+  const at = focus && $(focus);
+  if (!at) return;
+  if (top != null)
+    window.scrollBy({ top: at.getBoundingClientRect().top - top, behavior: 'instant' });
+  at.focus({ preventScroll: true });
 }
+// The way back to the page that led here, past any switch between Hajj and Umrah.
+const jnBack = () =>
+  `<div class="backline">${backLinkTo(routeTrail.findLast((p) => !p.startsWith('journey/')))}</div>`;
 // The doors to them: on their cities' pages, on the pilgrimage feel, and in the search on Explore.
 const JN_DOORS = {
   hajj: ['dome', 'Plan Hajj', 'Booking, days, rites'],
