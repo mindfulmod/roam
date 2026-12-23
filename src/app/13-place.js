@@ -157,34 +157,38 @@ function openPlace(id) {
     },
     { passive: true },
   );
-  if ($('#place-minimap') && typeof L !== 'undefined') {
-    placeMap = L.map('place-minimap', {
-      zoomControl: false,
-      attributionControl: true,
-      dragging: false,
-      touchZoom: false,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      boxZoom: false,
-      keyboard: false,
-    }).setView([p.lat, p.lon], 14);
-    placeMap.attributionControl.setPrefix(false);
-    let fails = 0;
-    streetTiles()
-      .on('tileerror', () => ++fails === 3 && $('.minimap')?.classList.add('notiles'))
-      .addTo(placeMap);
-    L.marker([p.lat, p.lon], {
-      icon: L.divIcon({
-        className: 'trip-pin',
-        html: '<b></b>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
-      }),
-      interactive: false,
-      keyboard: false,
-    }).addTo(placeMap);
-    setTimeout(() => placeMap?.invalidateSize(), 320);
-  }
+  // The sheet shows first; its little map is built once it is on screen.
+  const spot = $('#place-minimap');
+  if (spot && typeof L !== 'undefined') afterPaint(() => spot.isConnected && placeMapDraw(p));
+}
+function placeMapDraw(p) {
+  closePlaceMap();
+  placeMap = L.map('place-minimap', {
+    zoomControl: false,
+    attributionControl: true,
+    dragging: false,
+    touchZoom: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+    boxZoom: false,
+    keyboard: false,
+  }).setView([p.lat, p.lon], 14);
+  placeMap.attributionControl.setPrefix(false);
+  let fails = 0;
+  streetTiles()
+    .on('tileerror', () => ++fails === 3 && $('.minimap')?.classList.add('notiles'))
+    .addTo(placeMap);
+  L.marker([p.lat, p.lon], {
+    icon: L.divIcon({
+      className: 'trip-pin',
+      html: '<b></b>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+    }),
+    interactive: false,
+    keyboard: false,
+  }).addTo(placeMap);
+  setTimeout(() => placeMap?.invalidateSize(), 320);
 }
 // How ranks work: one short line per kind of rank, the full method one tap away.
 function showRankingMethod() {

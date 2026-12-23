@@ -1770,7 +1770,8 @@ test('the city map is calm: ten numbers per kind, diet only with Eat, a save hea
   await page.selectOption('#map-diet', 'vegetarian');
   await page.locator('[data-action="map-kind"][data-id="see"]').click();
   assert.equal(await page.locator('#map-diet').isVisible(), false);
-  assert.ok((await page.evaluate(() => mapOrder.length)) > 0, 'a hidden diet filter emptied See');
+  // The pins follow the tapped filter a moment later.
+  await page.waitForFunction(() => mapOrder.length && mapOrder.every((id) => P[id].kind === 'see'));
   // The card saves the place in one tap.
   const id = await page.evaluate(() => (showMapCard(mapOrder[0]), mapOrder[0]));
   await page.locator('#map-card [data-action="save"]').click();
