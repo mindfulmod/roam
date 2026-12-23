@@ -16,6 +16,8 @@ const RD_DUE = {
   kids: 90,
   assist: 30,
   permit: 60,
+  back: 90,
+  yfcard: 42,
   stays: 45,
   health: 42,
   high: 42,

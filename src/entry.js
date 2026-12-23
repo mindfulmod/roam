@@ -6,8 +6,12 @@
 // you land).
 //
 // Data: data/entry.json countries{name:{need, name?, url?, days?, per?, pp:[months, 'in'|'out'] or
-// [0], pages?, before?, soon?, note?, form?:{name,url,when,optional?}, bring?:[[icon, chip]], src}},
+// [0], pages?, before?, soon?, note?, form?:{name,url,when,optional?} (or a list of them),
+// bring?:[[icon, chip]], yf?, yfRisk?, back?, src}},
 // read from the Government of Canada's travel advice pages, so it is for Canadian passports.
+// yf is who has to show a yellow fever card: 'all', 'ask' (officials can ask), 'from' (coming from
+// a yfRisk country) or a list of the countries it asks about. back is a rule for flying home to
+// Canada after being there: {title, text, days, until, url}.
 // build.mjs attaches c.entry (CITY_DETAIL). Anyone whose home is elsewhere gets the parts that hold
 // for every passport (arrival forms, things to leave at home) and a link to their own government.
 
@@ -76,6 +80,8 @@ function enTodayHtml(c) {
 const enLink = (url, text) =>
   `<a class="btn light small en-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('external')} ${esc(text)}</a>`;
 
+// A country's arrival forms, as a list (most have one, India and a few others two).
+const enForms = (e) => [].concat(e?.form || []);
 function enFormTile(f, where = '') {
   return `<li class="en-tag en-form"><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${icon('phone')}<small>${where ? `${esc(where)} · ` : ''}${f.optional ? 'Optional' : 'Online form'}</small><b>${esc(f.name)}</b><span class="en-when">${esc(f.when)}</span></a></li>`;
 }
@@ -104,10 +110,13 @@ function entryHtml(c) {
     : [
         `<li class="en-tag en-form"><a href="${esc(enAdvice(home))}" target="_blank" rel="noopener noreferrer">${icon('passport')}<small>Visa</small><b>Check for your passport</b><span class="en-when">${esc(home)} advice ↗</span></a></li>`,
       ];
-  if (e.form) tiles.push(enFormTile(e.form));
+  tiles.push(...enForms(e).map((f) => enFormTile(f)));
   tiles.push(enCarryTile(e));
   const soon = e.soon && EN_SOON[e.soon];
+  const fever = EN_YF[e.yf] || enFever().find((x) => x.name === c.country)?.why;
   const lines = [
+    ours && e.back && enBackOn(e.back) && enBackHtml(e.back),
+    fever && `<p class="en-note">${icon('health')}<span>${esc(fever)}</span></p>`,
     ours && e.note && `<p class="en-note">${icon('info')}<span>${esc(e.note)}</span></p>`,
     soon &&
       `<p class="en-note">${icon('clock')}<span><b>${esc(e.soon)}</b>, a small online permit for Europe, is coming: ${esc(soon.when)}. Nothing to do yet.</span></p>`,
@@ -117,6 +126,58 @@ function entryHtml(c) {
       ? `<div class="fd-actions">${enLink(e.url, 'Official site')}</div><p class="en-calm">${icon('shield')}Copy sites charge more. Use this one.</p>`
       : '';
   return `<section class="entrycard" id="qg-entry" aria-labelledby="en-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('passport')}</span><div><h3 id="en-h-${c.id}">At the border</h3><p>Getting into ${esc(c.country)}</p></div></header><ul class="en-tiles">${tiles.filter(Boolean).join('')}</ul>${lines.join('')}${go}${enBringHtml(e.bring)}<p class="mv-fine">${ours ? 'For Canadian passports · ' : ''}Checked ${esc(EN_CHECKED)} · ${external(ours ? e.src : enAdvice(home), ours ? 'travel.gc.ca ↗' : 'Your government ↗')}${ours ? ` · ${external(EN_ANY, 'Other passport? ↗')}` : ''}</p></section>`;
+}
+
+// ---------- Yellow fever cards, and rules for coming home ----------
+
+// The card is proof of the vaccine; it counts from 10 days after the jab.
+const EN_YF = {
+  all: 'Everyone needs a yellow fever card to get in.',
+  ask: 'Officials can ask for a yellow fever card.',
+};
+const EN_YF_CARD =
+  'https://www.canada.ca/en/public-health/services/travel-health/yellow-fever.html#select-centre';
+// Trip countries where the card is needed, and why: everyone, or because an earlier stop is a
+// country with yellow fever (Peru, then Costa Rica).
+function enFever(list = enTripCountries()) {
+  const out = [];
+  for (const x of list) {
+    const { yf } = x.e;
+    if (!yf) continue;
+    if (EN_YF[yf]) {
+      out.push({ name: x.name, why: EN_YF[yf], all: yf === 'all' });
+      continue;
+    }
+    const from = list.filter(
+      (r) =>
+        r.e.yfRisk &&
+        r.name !== x.name &&
+        r.first < x.last &&
+        (!Array.isArray(yf) || yf.includes(r.name)),
+    );
+    if (from.length)
+      out.push({
+        name: x.name,
+        why: `Yellow fever card needed, coming from ${listNames(from.map((r) => r.name))}.`,
+        all: true,
+      });
+  }
+  return out;
+}
+
+// A rule for flying home still holds on a day (today, or the trip's last day).
+const enBackOn = (b, iso = tlToday()) => iso <= b.until;
+const enBackHtml = (b) =>
+  `<p class="en-warn">${icon('health')}<span><b>${esc(b.title)}.</b> ${esc(b.text)}, until ${esc(enDate(new Date(b.until + 'T12:00:00Z')))}. ${external(b.url, 'The rule ↗')}</span></p>`;
+// Trip countries whose rule would catch this trip: home before it ends, within its days of leaving.
+function enBackHome(list) {
+  const end = list.reduce((m, x) => (x.outDate > m ? x.outDate : m), null);
+  return list.filter(
+    ({ e, outDate }) =>
+      e.back &&
+      enBackOn(e.back) &&
+      (!end || (enBackOn(e.back, enIso(end)) && (end - outDate) / 864e5 < e.back.days)),
+  );
 }
 
 // ---------- Ready to go ----------
@@ -286,7 +347,7 @@ function enReadyRows() {
     warn: long.length > 0,
   });
   // Arrival forms: the online ones some countries want before you land.
-  const forms = list.filter((x) => x.e.form);
+  const forms = list.flatMap((x) => enForms(x.e).map((form) => ({ name: x.name, form })));
   if (forms.length)
     rows.push({
       id: 'forms',
@@ -294,11 +355,34 @@ function enReadyRows() {
       title: forms.length > 1 ? 'Arrival forms' : 'Arrival form',
       short:
         forms.length > 2
-          ? `For ${forms.map((x) => x.name).join(', ')}`
+          ? `For ${[...new Set(forms.map((x) => x.name))].join(', ')}`
           : forms.length > 1
-            ? forms.map((x) => x.e.form.name).join(' · ')
-            : `${forms[0].e.form.name} · ${forms[0].e.form.when.toLowerCase()}`,
-      more: `<ul class="en-tiles">${forms.map((x) => enFormTile(x.e.form, forms.length > 1 ? x.name : '')).join('')}</ul><p class="en-calm">${icon('shield')}Free on the official site.</p>`,
+            ? forms.map((x) => x.form.name).join(' · ')
+            : `${forms[0].form.name} · ${forms[0].form.when.toLowerCase()}`,
+      more: `<ul class="en-tiles">${forms.map((x) => enFormTile(x.form, forms.length > 1 ? x.name : '')).join('')}</ul><p class="en-calm">${icon('shield')}Free on the official site.</p>`,
+    });
+  // Yellow fever card: the vaccine has to be 10 days old, so it comes up with the clinic.
+  const fever = enFever(list),
+    must = fever.filter((x) => x.all);
+  if (fever.length)
+    rows.push({
+      id: 'yfcard',
+      ico: 'health',
+      title: 'Yellow fever card',
+      short: must.length
+        ? `Needed for ${listNames(must.map((x) => x.name))}`
+        : `${listNames(fever.map((x) => x.name))} can ask for it`,
+      more: `<ul class="en-list">${fever.map((x) => `<li>${icon('health')}<b>${esc(x.name)}</b><span>${esc(x.why)}</span></li>`).join('')}</ul><p class="en-calm">${icon('calendar')}Get the vaccine at least 10 days before. ${external(EN_YF_CARD, 'Find a clinic ↗')}</p>`,
+    });
+  // A rule waiting at home, such as a quarantine: worth knowing before anything is booked.
+  const back = ours ? enBackHome(list) : [];
+  if (back.length)
+    rows.push({
+      id: 'back',
+      ico: 'home',
+      title: back[0].e.back.title,
+      short: `After ${listNames(back.map((x) => x.name))}`,
+      more: back.map((x) => enBackHtml(x.e.back)).join(''),
     });
   return rows;
 }

@@ -905,7 +905,8 @@ for (const id of meta.cityOrder) {
     if (!gc.countries[k]) err(`drone: ${k} is no guide country`);
     for (const x of Object.keys(v))
       if (!['d', 'w', 'eu', 'note', 'park', 'src'].includes(x)) err(`drone ${k}: unknown key ${x}`);
-    if (!['no', 'permit', 'small', 'rules'].includes(v.d)) err(`drone ${k}: d no|permit|small|rules`);
+    if (!['no', 'permit', 'small', 'rules'].includes(v.d))
+      err(`drone ${k}: d no|permit|small|rules`);
     if (v.w !== undefined && (v.d !== 'rules' || ![0, 100, 250].includes(v.w)))
       err(`drone ${k}: w 0, 100 or 250, only with rules`);
     if (v.eu && v.d !== 'rules') err(`drone ${k}: eu only with rules`);
@@ -1781,6 +1782,9 @@ for (const id of meta.cityOrder) {
     'form',
     'bring',
     'carry',
+    'yf',
+    'yfRisk',
+    'back',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -1803,8 +1807,22 @@ for (const id of meta.cityOrder) {
     if (v.soon && !['ETIAS'].includes(v.soon))
       err(`${w}: soon must be a permit src/entry.js knows`);
     if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
-    if (v.form && (!v.form.name || !https(v.form.url) || !v.form.when || v.form.when.length > 40))
-      err(`${w}: form needs name, https url and a short when`);
+    for (const f of [].concat(v.form || []))
+      if (!f.name || !https(f.url) || !f.when || f.when.length > 40)
+        err(`${w}: form needs name, https url and a short when`);
+    if (v.yf !== undefined && !['all', 'ask', 'from'].includes(v.yf))
+      for (const r of Array.isArray(v.yf) ? v.yf : [''])
+        if (!en.countries[r]?.yfRisk) err(`${w}: yf all|ask|from or a list of yfRisk countries`);
+    if (v.yfRisk !== undefined && v.yfRisk !== true) err(`${w}: yfRisk true or left out`);
+    if (
+      v.back &&
+      (!v.back.title ||
+        !v.back.text ||
+        !(v.back.days > 0) ||
+        !/^\d{4}-\d\d-\d\d$/.test(v.back.until) ||
+        !https(v.back.url))
+    )
+      err(`${w}: back needs title, text, days, until and an https url`);
     for (const b of v.bring || [])
       if (!Array.isArray(b) || !icons.has(b[0]) || !b[1] || b[1].length > 22)
         err(`${w}: bring chips are [icon, ≤22 chars]`);
