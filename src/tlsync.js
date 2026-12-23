@@ -349,6 +349,10 @@ function tsFold(box, op) {
     };
   // The plan (plan.js): the last route sent stands, and so does your last answer to a poll.
   if (op.k === 'p:route') drop((o) => o.k === 'p:route' && o.trip === op.trip);
+  else if (op.k === 'p:day')
+    drop((o) => o.k === 'p:day' && o.trip === op.trip && o.city === op.city && o.n === op.n);
+  else if (op.k === 'p:stay')
+    drop((o) => o.k === 'p:stay' && o.trip === op.trip && o.city === op.city);
   else if (op.k === 'p:vote' || op.k === 'p:unvote')
     drop(
       (o) => (o.k === 'p:vote' || o.k === 'p:unvote') && o.trip === op.trip && o.item === op.item,

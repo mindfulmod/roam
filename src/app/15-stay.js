@@ -171,6 +171,7 @@ function saveStay() {
   });
   const id = stayCity;
   persist();
+  if (typeof dyStayMoved === 'function') dyStayMoved(id);
   closeModal();
   if (location.hash.startsWith('#/trip')) renderTrip();
   else if (map) {

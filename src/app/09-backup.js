@@ -110,6 +110,7 @@ function doImport(merge) {
       notes: { ...S.notes, ...incoming.notes },
       lodging: { ...S.lodging, ...incoming.lodging },
       extra: { ...S.extra, ...incoming.extra },
+      agreed: { ...S.agreed, ...incoming.agreed },
       stays: { ...S.stays, ...incoming.stays },
       checklist: [...new Set([...S.checklist, ...incoming.checklist])],
       with: S.with || incoming.with,

@@ -374,7 +374,7 @@ function rdTodayHtml(dates) {
     d0 = list[i];
   if (!d0) return '';
   // Open stops first, the busiest early one leading; shut ones last (src/crowd.js).
-  const d = d0.items ? { ...d0, items: crTodayOrder(d0.items, dates.today) } : d0;
+  const d = d0.items ? { ...d0, items: dyOrder(d0, dates.today) } : d0;
   const c = d.city,
     here = d.to ? d.to : c,
     k = here.countryGuide || {},
@@ -393,7 +393,7 @@ function rdTodayHtml(dates) {
       : `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
-        `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${esc(p.name)}</span></button>`)}</div>`
+        `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
       : `<p class="rd-line">${icon('sun')}Rest, wander, or add a place</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
@@ -413,7 +413,7 @@ function rdTodayHtml(dates) {
   // What matters at this hour leads; the rest waits, folded, in "More for today".
   const { now, more } = rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
   )}${geTodayHtml()}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${i === 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;

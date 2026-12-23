@@ -316,6 +316,8 @@ const defaultState = () => ({
   street: true,
   checklist: [],
   stays: {},
+  // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
+  agreed: {},
   budget: defaultBudget(),
 });
 let S = defaultState(),
@@ -357,6 +359,7 @@ function cleanState(s) {
     const stay = normalStay(s.stays?.[id]);
     if (stay) d.stays[id] = stay;
   }
+  d.agreed = cleanAgreed(s.agreed, d.trip);
   d.startDate = validDate(s.startDate) ? s.startDate : '';
   d.with =
     typeof s.with === 'string' && /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s.with)
@@ -382,6 +385,23 @@ function cleanState(s) {
     ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 30)
     : [];
   return d;
+}
+// Only this trip's cities, real places and real times; a place is on one day of its city.
+function cleanAgreed(a, trip) {
+  const out = {};
+  for (const city of trip) {
+    const days = a?.[city],
+      seen = new Set();
+    if (!days || typeof days !== 'object') continue;
+    for (let n = 1; n <= 60; n++) {
+      if (!Array.isArray(days[n])) continue;
+      (out[city] ??= {})[n] = days[n]
+        .filter((x) => Array.isArray(x) && validPlace(x[0]) && !seen.has(x[0]) && seen.add(x[0]))
+        .slice(0, 20)
+        .map((x) => [x[0], /^([01]\d|2[0-3]):[0-5]\d$/.test(x[1]) ? x[1] : '']);
+    }
+  }
+  return out;
 }
 function persist() {
   try {

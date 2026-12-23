@@ -1,0 +1,204 @@
+/* One shared day (src/dayplan.js): a day's stops and times, and sharing the days. */
+.dy-at {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--teal);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rd-stop .dy-at {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+}
+.dy-open {
+  margin: 4px 0 10px;
+}
+.dy-today {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0 0 4px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dy-today .icon {
+  width: 16px;
+  height: 16px;
+}
+.dy-sheet {
+  padding: 4px 18px 26px;
+}
+.dy-sheet h2 {
+  margin: 0 48px 0 0;
+}
+.dy-sheet h2:focus {
+  outline: none;
+}
+.dy-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 12px;
+  color: var(--muted);
+}
+.dy-sub .icon {
+  width: 16px;
+  height: 16px;
+}
+.dy-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.dy-list li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+}
+.dy-list li > :first-child {
+  grid-row: 1 / 3;
+  width: 52px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.dy-list b {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dy-ctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dy-ctl .dy-time {
+  flex: 1;
+  min-width: 0;
+  max-width: 160px;
+  min-height: 44px;
+  margin-right: auto;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.dy-ctl .iconbtn[disabled] {
+  opacity: 0.3;
+}
+.dy-none {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.dy-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1.5px solid var(--teal-fill);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.dy-card.on {
+  border: 1px solid var(--line);
+}
+.dy-card > span:not(.dy-ico),
+.dy-stays span {
+  display: grid;
+  min-width: 0;
+}
+.dy-card small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.dy-card > .btn,
+.dy-stays {
+  grid-column: 1 / -1;
+}
+.dy-ico .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--teal);
+}
+.dy-stays {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 2px dashed var(--line);
+  list-style: none;
+}
+.dy-stays li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dy-stays li > span {
+  flex: 1 1 120px;
+}
+.dy-stays .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.dy-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.dy-faces {
+  display: flex;
+  flex: 1 1 140px;
+  align-items: center;
+  gap: 6px;
+}
+.dy-faces small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.dy-pick {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dy-pick legend {
+  padding: 0;
+  font-weight: 600;
+}
+@media (max-width: 345px) {
+  .dy-list li {
+    gap: 4px 8px;
+  }
+  .dy-ctl .dy-time {
+    padding: 0 8px;
+  }
+  .dy-ctl .dy-time::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}

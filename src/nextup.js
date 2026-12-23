@@ -62,6 +62,26 @@ function nuTimed(dates, list, day, offset, from) {
     }
     out.push(ev);
   }
+  // Stops with a time of their own (src/dayplan.js), unless a ticket already says it.
+  for (const p of d.items || []) {
+    const time = d.day?.at?.[p.id];
+    if (!time || out.some((e) => e.ticket?.place === p.id)) continue;
+    const at = nuMins(time);
+    out.push({
+      at,
+      title: p.name,
+      ico: 'pin',
+      place: p.id,
+      go: nuPoint(p),
+      by: from && from.id !== p.id && nuPoint(p) ? at - mvLeg(from, p, here).min - NU_SPARE : null,
+    });
+  }
+  // The group's bookings you are coming to.
+  for (const b of dyBookings(day)) {
+    const at = nuMins(b.time);
+    if (out.some((e) => Math.abs(e.at - at) <= 5)) continue;
+    out.push({ at, title: b.title, ico: PL_TYPE_ICON[b.type] || 'receipt', id: b.id });
+  }
   if (train !== null)
     out.push({
       at: train,
@@ -89,7 +109,7 @@ function nuPick(dates, now = new Date()) {
   const mins = now.getHours() * 60 + now.getMinutes(),
     here = d.to || d.city,
     been = nuBeen(today),
-    items = d.items ? crTodayOrder(d.items, today) : [],
+    items = d.items ? dyOrder(d, today) : [],
     stay = nuPoint(S.stays[d.city.id]),
     last = nuPoint(items.findLast((p) => been.has(p.id))),
     from = last || stay,
@@ -107,9 +127,14 @@ function nuPick(dates, now = new Date()) {
     });
   }
   events.sort((a, b) => a.at - b.at);
-  const next = events.find((e) => e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)));
+  const next = events.find(
+    (e) => e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)) && !been.has(e.place),
+  );
   if (next && Math.min(next.by ?? next.at, next.at) - mins <= NU_NEAR) return next;
   const stop = mins < NU_STOPS_UNTIL && items.find((p) => !been.has(p.id) && !crShutOn(p, today));
+  // A stop with a time still to come says so, however far off it is.
+  const own = stop && events.find((e) => e.place === stop.id && e.at > mins - NU_GRACE);
+  if (own) return own;
   if (stop)
     return {
       title: stop.name,
@@ -129,7 +154,7 @@ function nuPick(dates, now = new Date()) {
   const base = nuPoint(S.stays[then.city.id]);
   return nuTimed(dates, list, iso, 1440, base).sort((a, b) => a.at - b.at)[0] || null;
 }
-const nuId = (e) => (e.ticket ? e.ticket.id : `${e.ico}${e.at}`);
+const nuId = (e) => e.ticket?.id || e.place || e.id || `${e.ico}${e.at}`;
 
 function nuHtml() {
   const dates = rdDates();
@@ -144,13 +169,14 @@ function nuHtml() {
   nuTick = setTimeout(nuRefresh, 60e3 - (Date.now() % 60e3) + 50);
   if (!e) return `<div class="nu" id="nu">${pouch(true)}</div>`;
   const far = e.at >= 1440,
-    leave = e.by != null && e.by > mins - NU_GRACE,
-    words = e.place
-      ? [e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
-      : [
-          `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
-          leave && (e.by <= mins ? 'time to go' : `leave by ${lvClock(e.by)}`),
-        ],
+    leave = e.by != null && e.at > mins,
+    words =
+      e.at == null
+        ? [e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
+        : [
+            `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
+            leave && (e.by <= mins ? 'time to go' : `leave by ${lvClock(e.by)}`),
+          ],
     line = words.filter(Boolean).join(' · '),
     body = `<span class="nu-ico">${icon(e.ico)}</span><span class="nu-t"><small>Next up</small><b>${esc(e.title)}</b>${line ? `<span class="nu-when${e.by != null && leave && e.by - mins <= 15 ? ' soon' : ''}">${esc(line)}</span>` : ''}</span>`;
   return `<div class="nu" id="nu" role="group" aria-label="Next up">${
@@ -159,7 +185,7 @@ function nuHtml() {
       : e.place
         ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
         : `<div class="nu-main">${body}</div>`
-  }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([e.place || nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="Done, show what's next">${icon('check')}<span>Done</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+  }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="Done, show what's next">${icon('check')}<span>Done</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
 function nuRefresh() {

@@ -59,6 +59,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     meets = new Map(), // id -> { id, trip_id, added_by, day, at, place_id, label, lat, lng }
     marks = [], // { trip_id, meet_id, account_id, state, late_min, updated_at }
     spends = new Map(), // id -> { id, trip_id, added_by, paid_by, shared_by, amount, ... }
+    // One shared day (supabase/migrations/20261223000100_shared_days.sql).
+    days = new Map(), // 'trip:city:n' -> { trip_id, city_id, n, stops, updated_by, updated_at }
+    stays = new Map(), // 'trip:city' -> { trip_id, city_id, label, address, lat, lng, updated_by }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -232,6 +235,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         if (list[i].trip_id === trip && list[i].account_id === id) list.splice(i, 1);
     for (const m of [...meets.values(), ...spends.values()])
       if (m.trip_id === trip && m.added_by === id) m.added_by = null;
+    for (const d of [...days.values(), ...stays.values()])
+      if (d.trip_id === trip && d.updated_by === id) d.updated_by = null;
+    for (const i of items.values())
+      if (i.trip_id === trip && i.who) i.who = i.who.filter((x) => x !== id);
   }
   const isOpenPoll = (it) => it?.kind === 'poll' && Date.parse(it.closes_at) > at();
   const secretResults = (trip) =>
@@ -351,6 +358,24 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         late: k.late_min ?? null,
         at: k.updated_at,
       })),
+      days: mine([...days.values()]).map((d) => ({
+        city: d.city_id,
+        n: d.n,
+        stops: d.stops,
+        by: d.updated_by,
+        at: d.updated_at,
+      })),
+      stays: mine([...stays.values()]).map((s) => ({
+        city: s.city_id,
+        label: s.label,
+        address: s.address,
+        lat: s.lat,
+        lng: s.lng,
+        by: s.updated_by,
+      })),
+      booked: mine([...items.values()])
+        .filter((i) => i.starts_at || i.who)
+        .map((i) => ({ item: i.id, time: hm(i.starts_at), who: i.who || null })),
       spends: mine([...spends.values()]).map((x) => ({
         id: x.id,
         by: x.added_by,
@@ -375,6 +400,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     'ends_on',
     'booking_type',
     'owner_id',
+    'starts_at',
+    'who',
     'done',
     'amount',
     'currency',
@@ -912,6 +939,52 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       if (a.p_version != null && Number(a.p_version) === (t.plan_version || 0))
         return [200, { version: t.plan_version || 0, same: true }];
       return [200, tripPlan(me, t.id)];
+    },
+    set_trip_day(me, a) {
+      if (!traveller(me, a.p_trip))
+        return [403, { code: '42501', message: 'That trip is not one of yours' }];
+      const ok =
+        Array.isArray(a.p_stops) &&
+        a.p_stops.length <= 20 &&
+        a.p_n >= 1 &&
+        a.p_n <= 60 &&
+        a.p_stops.every(
+          (s) =>
+            /^[a-z0-9-]{1,120}$/.test(s?.p || '') &&
+            (s.at == null || /^([01]\d|2[0-3]):[0-5]\d$/.test(s.at)) &&
+            Object.keys(s).every((k) => k === 'p' || k === 'at'),
+        );
+      if (!ok) return [400, { code: '23514', message: 'Each stop is a place and a time' }];
+      days.set(`${a.p_trip}:${a.p_city}:${a.p_n}`, {
+        trip_id: a.p_trip,
+        city_id: a.p_city,
+        n: a.p_n,
+        stops: a.p_stops,
+        updated_by: me,
+        updated_at: now(),
+      });
+      planBump(a.p_trip);
+      return [200, null];
+    },
+    set_trip_stay(me, a) {
+      if (!traveller(me, a.p_trip))
+        return [403, { code: '42501', message: 'That trip is not one of yours' }];
+      const key = `${a.p_trip}:${a.p_city}`;
+      if (a.p_label == null) stays.delete(key);
+      else if (!/\S/.test(a.p_label) || a.p_lat == null || a.p_lng == null)
+        return [400, { code: '23514', message: 'A stay is a point on the map' }];
+      else
+        stays.set(key, {
+          trip_id: a.p_trip,
+          city_id: a.p_city,
+          label: a.p_label,
+          address: a.p_address || null,
+          lat: a.p_lat,
+          lng: a.p_lng,
+          updated_by: me,
+        });
+      planBump(a.p_trip);
+      return [200, null];
     },
     set_trip_route(me, a) {
       if (!traveller(me, a.p_trip))
