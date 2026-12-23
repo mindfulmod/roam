@@ -25,7 +25,7 @@ const TRIP = {
 // switch, the profile face, the small (+) on city cards (labelled in its own PR), and a photo
 // gallery's own arrows and thumbnails (the picture is the word; drawn only once photos load).
 const KNOWN =
-  /^(save|gal-step|gal-thumb|close-modal|map-card-close|modal-down|place-step|map-card-step|days|move|trip-toggle|trip-out|tf-want|ch-people|bud-people|theme|cp-drop|soc-heart|soc-send|soc-more|soc-person-more|story-love|bud-month-pick|say-show|hp-feel|so-by|ws-pin|soc-peek-ok)$/;
+  /^(save|gal-step|gal-thumb|close-modal|map-card-close|modal-down|place-step|map-card-step|days|move|trip-toggle|trip-out|tf-want|ch-people|bud-people|theme|cp-drop|soc-heart|soc-send|soc-more|soc-person-more|story-love|bud-month-pick|say-show|hp-feel|so-by|ws-pin|soc-peek-ok|cl-step|cl-day)$/;
 const KNOWN_CLASS =
   /cardlink|leaflet-|addcity|me-link|st-brand|soc-map|soc-linepic|fc-photo|cp-photo|alsoimage|gexpand|vw-/;
 
@@ -63,6 +63,8 @@ for (const [name, hash, state, click] of [
   ['place sheet', '#/city/kyoto', undefined, '.placecard'],
   ['saved', '#/saved', TRIP],
   ['trip', '#/trip', TRIP],
+  ['calendar', '#/calendar', TRIP],
+  ['calendar year', '#/calendar/2027', TRIP],
   ['feed', '#/feed'],
   ['profile', '#/me'],
 ]) {

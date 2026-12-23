@@ -280,18 +280,20 @@
    stay on the first screen without shrinking the map. So the bar slims down, and the trip's name
    is left to screen readers: the bar already says this is the log. */
 @media (max-width: 760px) and (max-height: 720px) {
-  .tl-page .tp-bar {
+  .tl-page .tp-line {
     margin-top: 6px;
+  }
+  .tl-page .tp-bar {
     padding: 3px;
   }
   .tl-page .tp-stage {
     min-height: 34px;
     padding: 4px 8px;
   }
-  .tl-page .tp-bar + .lg-head {
+  .tl-page .tp-line + .lg-head {
     padding: 0 0 4px;
   }
-  .tl-page .tp-bar + .lg-head h1 {
+  .tl-page .tp-line + .lg-head h1 {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -305,7 +307,7 @@
 }
 
 @media print {
-  .tp-bar,
+  .tp-line,
   .tp-trips {
     display: none;
   }
@@ -326,4 +328,52 @@
   margin-bottom: -10px;
   color: var(--teal);
   text-decoration: none;
+}
+
+/* Today's calendar leaf beside the bar: the way to the calendar. */
+.tp-leaf {
+  flex: none;
+  display: grid;
+  grid-template-rows: 20px 1fr;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+.tp-leaf small {
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.tp-leaf b {
+  align-self: center;
+  font-family: var(--display);
+  font-size: 19px;
+}
+.tp-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.tp-line .tp-bar {
+  flex: 1;
+  margin: 0;
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .tl-page .tp-leaf {
+    grid-template-rows: 18px 1fr;
+    height: 44px;
+  }
+  .tl-page .tp-leaf small {
+    line-height: 18px;
+  }
 }
