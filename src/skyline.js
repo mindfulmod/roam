@@ -372,7 +372,7 @@ const SKY_MARKS = {
 // the city's details (spec.d), so a phone only downloads the ones it shows. A recipe is a string of
 // one-letter steps, painted in order. Units are strip px, x from the landmark's centre line, y up
 // from the ground.
-//   Colours  F ink, S shaded ink, L paper (windows, joints), W warm wall, A orange, Y gold,
+//   Colours  F ink, S shaded ink, L paper (windows, joints), O white wall with an ink edge, W warm wall, A orange, Y gold,
 //            E green, B blue, K black in both themes
 //   T dx dy s  move and scale everything after it (T alone resets)
 //   Before a shape:  ~ also mirrored,  x n dx  n copies side by side,  + n dy  n copies upward
@@ -387,6 +387,7 @@ const SKY_TONES = {
   F: 'f',
   S: 's',
   L: 'l',
+  O: 'o',
   W: 'w',
   A: 'a',
   Y: 'y',

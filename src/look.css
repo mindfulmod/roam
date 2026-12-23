@@ -327,6 +327,15 @@ hr {
 .sk-tl {
   color: var(--paper);
 }
+.sk-to {
+  color: var(--sk-front);
+}
+.sk-own .sk-to:not(.sk-ln) {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
 .sk-tw {
   color: var(--sk-mid);
 }
