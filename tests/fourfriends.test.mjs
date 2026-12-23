@@ -167,6 +167,36 @@ test('the run-up: friends are asked from the plan, and the one who joins has it 
   await done(a, s);
 });
 
+test('a slow answer never takes back what a friend just added', async () => {
+  const { fake, alex, sam, state } = four('2027-02-01T10:00');
+  const a = await phone(fake, alex, '2027-02-01T10:00', { state, hash: '#/trip' }),
+    s = await phone(fake, sam, '2027-02-01T10:00', { state, hash: '#/trip' });
+  await pull(s);
+  await a.evaluate(() => plSuggest(S.with, 'kyoto-kiyomizu'));
+  await a.evaluate(() => tsPush());
+  // Sam's phone asks for the plan and the log, and both answers get stuck on the way.
+  await s.evaluate(() => {
+    const real = window.fetch,
+      gate = new Promise((ok) => (window.free = ok));
+    let held = 0;
+    window.fetch = async (...q) => {
+      const answer = await real(...q);
+      if (/rpc\/trip_(plan|log)/.test(q[0].url || q[0]) && ++held <= 2) await gate;
+      return answer;
+    };
+    window.slow = Promise.all([plPull(S.with), tsPullLog(S.with)]);
+  });
+  await s.waitForTimeout(400);
+  await a.evaluate(() => plSuggest(S.with, 'kyoto-fushimi'));
+  await a.evaluate(() => tsPush());
+  await pull(s);
+  const idea = () => s.evaluate(() => Boolean(plIdeaOf(S.with, 'kyoto-fushimi')));
+  assert.ok(await idea(), 'the idea arrives');
+  await s.evaluate(() => (window.free(), window.slow));
+  assert.ok(await idea(), 'and stays when the older answer lands');
+  await done(a, s);
+});
+
 test('the trip days: what is next, when to leave and what to bring, for the group’s own bookings', async () => {
   const { fake, alex, state } = four('2027-07-10T18:00');
   const a = await phone(fake, alex, '2027-07-10T18:00', { state, hash: '#/trip' });

@@ -295,11 +295,22 @@ async function tsPullNeeds() {
   tgNeedsChanged();
   return true;
 }
+// On a poor signal two questions can be answered out of order. An answer to an older question never
+// replaces a newer one's: it would take back what a friend just added until the next look.
+let tsAsks = 0;
+const tsAnswered = {};
+function tsInOrder(key, ask) {
+  if (tsAnswered[key] > ask) return false;
+  tsAnswered[key] = ask;
+  return true;
+}
 async function tsPullLog(trip) {
   const have = tsStore()?.trips[trip]?.log,
     t0 = Date.now(),
+    ask = ++tsAsks,
     r = await bkRpc('trip_log', { p_trip: trip, p_version: have ? have.version : null });
   if (!r.ok) return false;
+  if (!tsInOrder('log:' + trip, ask)) return true;
   const j = r.data,
     was = tsStore()?.trips[trip];
   let before = null;
