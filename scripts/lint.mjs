@@ -56,6 +56,8 @@ const [app] = await lint('script', {
   LEAFLET_FILE: 'readonly',
   LATE_FILE: 'readonly',
   STAY_CITIES: 'readonly',
+  WARM_HI: 'readonly',
+  ADVISED: 'readonly',
   HEIGHT_LOWER: 'readonly',
   HEIGHT_SRC: 'readonly',
   RIDE_SRC: 'readonly',

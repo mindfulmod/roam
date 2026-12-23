@@ -377,6 +377,7 @@ const CITY_BACK = {
   map: 'Map',
   feed: 'Feed',
   choose: 'Choose',
+  country: 'Plan',
   compare: 'Side by side',
   duel: 'This or that',
   budget: 'Budget',
@@ -434,7 +435,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof jnCityHtml === 'function' && jnCityHtml(c)) || ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${countryNames().has(plain(c.country)) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof jnCityHtml === 'function' && jnCityHtml(c)) || ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],

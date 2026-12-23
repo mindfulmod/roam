@@ -316,3 +316,77 @@ body:has(.toast) .answer-peek {
     max-width: 100%;
   }
 }
+
+/* Help me choose, beside the picks: the answers as small menus, two to a row on a phone. */
+.ch-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 0 16px;
+}
+.ch-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--k-fff-s);
+}
+.ch-pill.on {
+  border-color: var(--teal);
+}
+.ch-pill > .icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+  pointer-events: none;
+}
+.ch-pill select {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 30px 6px 38px;
+  border: 0;
+  border-radius: 30px;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.ch-warm {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.ch-warm .icon {
+  width: 17px;
+  height: 17px;
+}
+.cq > .ch-warm {
+  margin: 0 0 18px;
+}
+.ch-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 10px;
+}
+.ch-quick .backline {
+  margin-bottom: 0;
+}
+.ch-quick .choosehead {
+  margin-top: 0;
+}
+.ch-pill:not(.ch-from) select {
+  padding-right: 26px;
+}
+#pick-finish[hidden] {
+  display: none;
+}

@@ -33,6 +33,7 @@ const SCREENS = [
   '#/trip',
   '#/budget',
   '#/choose',
+  '#/country/italy',
   '#/guide',
   '#/story/japan-sample',
   '#/story/japan-sample/log',

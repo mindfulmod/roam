@@ -134,16 +134,24 @@ function setBand(usd) {
   B().amount = usd ? Math.round(fromUSD(usd * S.people)) : 0;
 }
 function chooseAnswered() {
-  return Boolean(B().month || B().amount || S.moods.length || B().days !== 7);
+  return Boolean(B().warm || B().month || B().amount || S.moods.length || B().days !== 7);
 }
 function chooseSummary() {
   const b = B(),
     out = [];
+  if (b.warm) out.push('somewhere warm');
   if (b.month) out.push(MONTHS_LONG[b.month - 1]);
   out.push(CHOOSE_DAYS.find(([d]) => d === b.days)?.[1].toLowerCase() || `${b.days} days`);
   if (b.amount) out.push(`up to ${cash(budgetUSD() / S.people)} each`);
   if (S.moods.length) out.push(S.moods.map((m) => MOOD_WORD[m]).join(' and '));
   return out.join(' · ');
+}
+// Warm: a usual daytime high from here up. With no month said, the city's average over the year.
+const WARM = 25;
+function warmHigh(c, m) {
+  const hi = [...(WARM_HI[c.id] || '')].map((x) => x.charCodeAt(0) - 65);
+  if (!hi.length) return 0;
+  return m ? hi[m - 1] : Math.round(hi.reduce((a, b) => a + b, 0) / 12);
 }
 // Every city scored against the answers, best fit first, each with its reasons.
 function chooseRank() {
@@ -152,7 +160,7 @@ function chooseRank() {
     days = B().days,
     cap = budgetUSD(),
     ms = moodScores();
-  return CITIES.map((c) => {
+  const list = CITIES.map((c) => {
     const why = [];
     let score = -(c.popularity?.tourism?.rank ?? 150) / 1000,
       est = null,
@@ -173,6 +181,18 @@ function chooseRank() {
           why.push(`${diff} over your budget`);
         }
       }
+    } else if (cap) {
+      // No home city yet, so no fare: go by what a stay costs once you are there.
+      const g = cityCostThere(c, days);
+      score += g > cap ? -3 : 0.6 * (1 - g / cap);
+      why.push(`About ${cash(g / S.people)} there, before flights`);
+    }
+    if (B().warm) {
+      const hi = warmHigh(c, m);
+      if (hi >= WARM) {
+        score += 1.5;
+        why.push(m ? `Around ${hi}° by day in ${MONTHS_LONG[m - 1]}` : `Around ${hi}° by day`);
+      } else score -= 6;
     }
     if (m) {
       if (bestIn(c, m)) {
@@ -190,6 +210,11 @@ function chooseRank() {
       why.push(c.days <= days ? `${c.days} days covers it` : `Best with ${c.days} days`);
     return { c, est, st, why, score };
   }).sort((a, b) => b.score - a.score);
+  // Three picks, three countries: the next best from somewhere else beats a second of the same.
+  const top = [];
+  for (const x of list.slice(0, 40))
+    if (top.length < 3 && !top.some((t) => t.c.country === x.c.country)) top.push(x);
+  return [...top, ...list.filter((x) => !top.includes(x))];
 }
 function pickCard(x) {
   const c = x.c;
@@ -225,13 +250,44 @@ function renderChooseResults() {
     chooseMap.remove();
     chooseMap = null;
   }
-  el.innerHTML = `<div class="rowhead choosehead"><h2>${chooseAnswered() ? 'Three picks for you' : 'Three to start with'}</h2><div class="viewtoggle" role="group" aria-label="Show picks as"><button class="${chooseView === 'list' ? 'active' : ''}" data-action="ch-view" data-id="list">${icon('list')} List</button><button class="${chooseView === 'map' ? 'active' : ''}" data-action="ch-view" data-id="map">${icon('map')} Map</button></div></div>${o ? '' : '<p class="muted">Choose where you are leaving from to see prices.</p>'}${chooseFix(list)}${
+  el.innerHTML = `<div class="rowhead choosehead"><h2>${chooseAnswered() ? 'Three picks for you' : 'Three to start with'}</h2><div class="viewtoggle" role="group" aria-label="Show picks as"><button class="${chooseView === 'list' ? 'active' : ''}" data-action="ch-view" data-id="list">${icon('list')} List</button><button class="${chooseView === 'map' ? 'active' : ''}" data-action="ch-view" data-id="map">${icon('map')} Map</button></div></div>${chooseQuick ? choosePills() : o ? '' : `<div class="ch-pills">${chooseFromPill()}</div>`}${chooseFix(list)}${
     chooseView === 'map'
       ? '<div id="choose-map" aria-label="Picks on a map"></div>'
       : `<div class="pickgrid">${shown.map(pickCard).join('')}</div>`
-  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<a class="btn light" href="#/duel">${icon('fork')} This or that</a><button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>${chooseView === 'list' ? chooseFeels(list, B().month || ideaMonth()) : ''}`;
+  }<div class="actions chooseactions">${chooseView === 'list' && chooseShown < list.length ? `<button class="btn light" data-action="ch-more">Show more</button>` : ''}<a class="btn light" href="#/duel">${icon('fork')} This or that</a><button class="btn light" data-action="ch-surprise">${icon('shuffle')} Surprise me</button><button class="btn" data-action="ch-send">${icon('share')} Send these three to friends</button></div>${chooseView !== 'list' ? '' : chooseQuick ? `<button class="inline-link ch-all" data-action="ch-all">${icon('sliders')} All the questions</button>` : chooseFeels(list, B().month || ideaMonth())}`;
   if (chooseView === 'map') initChooseMap(list.slice(0, Math.max(12, chooseShown)));
 }
+// Beside the picks, the answers that shape them: each a small menu that says what it is set to.
+// Coming from a picture or a search the picks are the page, and these stand in for the questions.
+const choosePillHtml = (id, ico, label, opts, on) =>
+  `<label class="ch-pill${on ? ' on' : ''}">${icon(ico)}<select id="${id}" aria-label="${label}">${opts}</select></label>`;
+const chooseOpts = (list, now) =>
+  list
+    .map(([v, t]) => `<option value="${v}" ${v === now ? 'selected' : ''}>${esc(t)}</option>`)
+    .join('');
+const chooseFromPill = () =>
+  `<span class="ch-pill ch-from">${icon('plane')}${originSelect('ch-from', 'Leaving from')}</span>`;
+function choosePills() {
+  const b = B(),
+    band = chooseBand(),
+    bands = bandsUSD().map((u) => [u, cash(u)]);
+  if (b.amount && !band) bands.unshift([-1, cash(budgetUSD() / S.people)]);
+  return `<div class="ch-pills" role="group" aria-label="Your answers">${choosePillHtml(
+    'ch-when',
+    'calendar',
+    'When?',
+    chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], b.month),
+    b.month,
+  )}${choosePillHtml('ch-long', 'clock', 'How long?', chooseOpts(CHOOSE_DAYS, b.days), false)}${choosePillHtml(
+    'ch-spend',
+    'coin',
+    'Budget for each person',
+    chooseOpts([[0, 'Any budget'], ...bands], b.amount ? band || -1 : 0),
+    b.amount,
+  )}${chooseFromPill()}${warmChip()}</div>`;
+}
+const warmChip = () =>
+  `<button class="chip ch-warm ${B().warm ? 'active' : ''}" data-action="ch-warm" aria-pressed="${B().warm}">${icon('sun')} Somewhere warm</button>`;
 function initChooseMap(list) {
   if (typeof L === 'undefined') return;
   chooseMap = L.map('choose-map', {
@@ -304,9 +360,9 @@ function choosePins() {
     kept.push(at(y || 0));
   }
 }
-function originSelect(id) {
+function originSelect(id, none = 'Choose a city') {
   const byCountry = ORIGINS.reduce((m, o) => ((m[o.country] ??= []).push(o), m), {});
-  return `<select id="${id}" aria-label="Leaving from"><option value="">Choose a city</option>${Object.entries(
+  return `<select id="${id}" aria-label="Leaving from"><option value="">${none}</option>${Object.entries(
     byCountry,
   )
     .map(
@@ -317,6 +373,8 @@ function originSelect(id) {
 }
 function renderChoose(params) {
   headerActive('explore');
+  if (chooseLanding) chooseQuick = true;
+  chooseLanding = false;
   if (!B().origin) {
     B().origin = guessOrigin();
     if (B().origin) persist();
@@ -328,6 +386,11 @@ function renderChoose(params) {
     shared = (params?.get('pick') || '').split(',').filter(validCity).slice(0, 3),
     chip = (on, action, id, label) =>
       `<button class="chip ${on ? 'active' : ''}" data-action="${action}" data-id="${id}" aria-pressed="${on}">${label}</button>`;
+  if (chooseQuick && !shared.length) {
+    $('#app').innerHTML =
+      `<div class="wrap choosepage ch-quick"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><h1 class="visually-hidden">Picks for you</h1><div id="choose-results"></div>${footer()}</div>`;
+    return renderChooseResults();
+  }
   $('#app').innerHTML =
     `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p>${duelLink()}</div>${
       shared.length
@@ -336,20 +399,13 @@ function renderChoose(params) {
             .map(pickCard)
             .join('')}</div></section>`
         : ''
-    }<section class="cq"><h2>When?</h2><div class="chips rowchips" id="ch-months">${chip(!b.month, 'ch-month', 0, 'Any time')}${months.map((i) => chip(b.month === i + 1, 'ch-month', i + 1, MONTHS_LONG[i])).join('')}</div><h2>How long?</h2><div class="chips rowchips">${CHOOSE_DAYS.map(([d, l]) => chip(b.days === d, 'ch-days', d, l)).join('')}</div></section><section class="cq"><h2>Budget for each person</h2><p class="cq-note">The whole trip: flights, hotel, food and fun.</p><div class="chips rowchips">${chip(!b.amount, 'ch-band', 0, 'Any budget')}${bandsUSD()
+    }<section class="cq"><h2>When?</h2><div class="chips rowchips" id="ch-months">${chip(!b.month, 'ch-month', 0, 'Any time')}${months.map((i) => chip(b.month === i + 1, 'ch-month', i + 1, MONTHS_LONG[i])).join('')}</div>${warmChip()}<h2>How long?</h2><div class="chips rowchips">${CHOOSE_DAYS.map(([d, l]) => chip(b.days === d, 'ch-days', d, l)).join('')}</div></section><section class="cq"><h2>Budget for each person</h2><p class="cq-note">The whole trip: flights, hotel, food and fun.</p><div class="chips rowchips">${chip(!b.amount, 'ch-band', 0, 'Any budget')}${bandsUSD()
       .map((u) => chip(band === u, 'ch-band', u, 'Up to ' + cash(u)))
       .join(
         '',
       )}${b.amount && !band ? chip(true, 'bud-edit', '', cash(budgetUSD() / S.people) + ' each') : ''}</div><div class="cq-from"><label>From ${originSelect('ch-origin')}</label><div class="stepper"><button data-action="ch-people" data-dir="-1" aria-label="Fewer travellers">−</button><strong>${S.people} traveller${S.people > 1 ? 's' : ''}</strong><button data-action="ch-people" data-dir="1" aria-label="More travellers">+</button></div></div></section><section class="cq"><h2>In the mood for?</h2><p class="cq-note">Pick up to two.</p><div class="moodgrid">${MOODS.map(([k, l]) => `<button class="moodtile ${S.moods.includes(k) ? 'active' : ''}" data-action="ch-mood" data-id="${k}" aria-pressed="${S.moods.includes(k)}">${photoTag(moodCover(k))}<span>${l}</span>${icon('check')}</button>`).join('')}</div></section><div id="choose-results"></div>${footer()}</div>`;
   renderChooseResults();
   $$('.cq .rowchips').forEach((r) => rowPickIntoView(r.querySelector('.active')));
-  // Arriving from a mood on home: the picks are the answer, so they come into view first.
-  if (chooseLanding) {
-    chooseLanding = false;
-    requestAnimationFrame(() =>
-      $('#choose-results')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
-    );
-  }
 }
 function rerenderChoose() {
   const y = window.scrollY,
@@ -368,6 +424,7 @@ function rerenderChoose() {
     if (over > 0) r.scrollLeft += over;
   });
   window.scrollTo({ top: y, behavior: 'instant' });
+  if (chooseQuick) return;
   const said = chooseSummary();
   answerPeek(
     '#choose-results',
@@ -461,7 +518,9 @@ async function chooseSend() {
 // Home: the remembered answers as one pill, and the Dream / Save / Trip strip.
 // A first visit opens on pictures, not tools: six moods, one tap each, straight to three
 // cities that fit. It steps aside once you have saved, planned or picked a mood.
-let chooseLanding = false;
+let chooseLanding = false,
+  // Opened by a mood or a search: just the picks, until all the questions are asked for.
+  chooseQuick = false;
 function homeFresh() {
   return (
     !S.saved.length && !S.trip.length && !S.moods.length && !S.visited.length && !tpTrips().length
@@ -722,6 +781,143 @@ function searchThingIn(q) {
         .slice(0, 3)
         .map((c) => ({ kind: 'city', id: c.id, label: c.name, sub: `City in ${c.country}` }));
 }
+// ---------- Asking in plain words ----------
+// "italy", "a week in italy", "somewhere warm in february, not expensive": a country, a month, a
+// length, warm or cheap, in any order. Anything else left in the line and it is a name to look
+// up, not an ask.
+const ASK_COUNTRY = {
+  usa: 'United States',
+  us: 'United States',
+  america: 'United States',
+  uk: 'United Kingdom',
+  england: 'United Kingdom',
+  britain: 'United Kingdom',
+  'great britain': 'United Kingdom',
+  turkey: 'Türkiye',
+  holland: 'Netherlands',
+  korea: 'South Korea',
+  uae: 'United Arab Emirates',
+  'czech republic': 'Czechia',
+  bosnia: 'Bosnia and Herzegovina',
+};
+const ASK_FILL =
+  /\b(a|an|and|any|around|at|be|but|by|can|find|for|from|go|going|holiday|i|ideas?|in|is|it|like|me|my|not|of|on|or|place|please|quite|show|somewhere|the|to|too|travel|trip|trips|vacation|very|visit|want|week|weather|where|with)\b/g;
+let askCountries = null;
+// Countries with at least two cities here, by the plain spelling of the name.
+function countryNames() {
+  if (askCountries) return askCountries;
+  const n = {};
+  for (const c of CITIES) n[c.country] = (n[c.country] || 0) + 1;
+  return (askCountries = new Map(
+    Object.keys(n)
+      .filter((k) => n[k] > 1)
+      .map((k) => [plain(k), k]),
+  ));
+}
+const countrySlug = (country) => plain(country).replace(/ /g, '-');
+const countryOf = (slug) => countryNames().get(plain(slug || ''));
+function searchAsk(q) {
+  const out = { country: '', month: 0, days: 0, warm: false, cheap: false, moods: [] };
+  let t = ` ${q} `;
+  const take = (re, f) => {
+    t = t.replace(re, (...m) => (f(...m), ' '));
+  };
+  take(
+    / (?:not|isn t|nothing|without)(?: too| very| so)? (?:expensive|pricey) /,
+    () => (out.cheap = true),
+  );
+  take(
+    / (?:cheap|cheaper|cheaply|affordable|inexpensive|low cost|low budget|on a budget|budget) /g,
+    () => (out.cheap = true),
+  );
+  take(/ (?:warm|warmer|hot|sunny) /g, () => (out.warm = true));
+  take(/ (?:two weeks?|2 weeks?|fortnight) /, () => (out.days = 14));
+  take(/ (?:long )?weekend /, () => (out.days = 3));
+  take(/ (?:a|one|1) week /, () => (out.days = 7));
+  take(/ (\d{1,2}) (?:days?|nights?) /, (_, n) => {
+    out.days = CHOOSE_DAYS.map(([d]) => d).reduce((a, b) =>
+      Math.abs(b - n) < Math.abs(a - n) ? b : a,
+    );
+  });
+  MONTHS_LONG.forEach((name, i) =>
+    take(
+      new RegExp(` (?:${name.toLowerCase()}|${MONTHS[i].toLowerCase()}) `),
+      () => (out.month = i + 1),
+    ),
+  );
+  const names = [...countryNames(), ...Object.entries(ASK_COUNTRY)].sort(
+      (a, b) => b[0].length - a[0].length,
+    ),
+    named = names.find(([n]) => t.includes(` ${n} `));
+  if (named) {
+    out.country = named[1];
+    t = t.replace(` ${named[0]} `, ' ');
+  }
+  for (const [k, words] of Object.entries(MOOD_SEARCH))
+    for (const w of words)
+      if (out.moods.length < 2 && !out.moods.includes(k) && t.includes(` ${w} `)) {
+        out.moods.push(k);
+        t = t.replace(` ${w} `, ' ');
+      }
+  // "beach thailand" asks for places in it, which the place search answers.
+  if (out.country && out.moods.length) return null;
+  const rest = t.replace(ASK_FILL, ' ').trim();
+  // Still typing the country: "ital", "new z".
+  if (rest && !out.country && rest.length > 3) {
+    const near = names.find(([n]) => n.startsWith(rest));
+    if (near) return { ...out, country: near[1] };
+  }
+  return rest || !(out.country || out.month || out.days || out.warm || out.cheap) ? null : out;
+}
+function askRow(ask) {
+  const len = CHOOSE_DAYS.find(([d]) => d === ask.days)?.[1].toLowerCase();
+  if (ask.country) {
+    const q = new URLSearchParams();
+    if (ask.days) q.set('d', ask.days);
+    return {
+      kind: 'country',
+      id: `${countrySlug(ask.country)}${ask.days ? '?' + q : ''}`,
+      pic: CITIES.filter((c) => c.country === ask.country).sort(
+        (a, b) =>
+          (cityRanking(a, 'tourism')?.rank ?? 1e4) - (cityRanking(b, 'tourism')?.rank ?? 1e4),
+      )[0].id,
+      ask,
+      label: `Plan ${ask.country}: ${len || '1 week'}`,
+      sub: 'A route made for you, easy to change',
+    };
+  }
+  const words = [
+    ask.warm && 'somewhere warm',
+    ask.cheap && 'low cost',
+    ask.month && MONTHS_LONG[ask.month - 1],
+    len,
+    ...ask.moods.map((m) => MOOD_WORD[m]),
+  ].filter(Boolean);
+  const label = words.join(' · ');
+  return {
+    kind: 'ask',
+    id: '',
+    pic: ask.warm ? moodCover('beach') : moodCover(ask.moods[0] || 'bigcity'),
+    ask,
+    label: label[0].toUpperCase() + label.slice(1),
+    sub: 'Three cities that fit, picked for you',
+  };
+}
+// The ask becomes the answers on Help me choose; what was not said goes back to open.
+function askGo(ask) {
+  const b = B();
+  b.month = ask.month;
+  if (ask.days || !ask.country) b.days = ask.days || 7;
+  if (ask.country) return persist();
+  b.warm = ask.warm;
+  S.moods = ask.moods;
+  if (!b.origin) b.origin = guessOrigin();
+  setBand(ask.cheap ? bandsUSD()[1] : 0);
+  persist();
+  chooseLanding = true;
+  location.hash = '#/choose';
+}
+const REGION_SEARCH = /^(asia|europe|africa|south america|north america|oceania)$/;
 // Typing a kind of trip ("beach", "quiet", "big city") rather than a name: offer the same
 // one-tap picks as home's mood pictures, ahead of any place that happens to share the word.
 const MOOD_SEARCH = {
@@ -758,6 +954,16 @@ function searchSuggest(query) {
   }
   const mood = searchMood(q);
   if (mood) return [mood, ...searchHits(q, out).filter((e) => !e.fuzzy)].slice(0, 7);
+  const ask = searchAsk(q);
+  if (ask)
+    return [askRow(ask), ...searchHits(q, out).filter((e) => ask.country && !e.fuzzy)].slice(0, 7);
+  if (REGION_SEARCH.test(q)) {
+    const r = REGIONS.find((x) => x.toLowerCase() === q);
+    return [
+      { kind: 'region', id: r, pic: REGION_PIC[r], label: r, sub: 'All its cities' },
+      ...searchHits(q, out).filter((e) => !e.fuzzy),
+    ].slice(0, 7);
+  }
   if (q.includes(' ') && !out.some((e) => !e.fuzzy)) {
     const thing = searchThingIn(q);
     if (thing.length) return thing;
@@ -872,13 +1078,16 @@ function renderSuggest(query) {
         list
           .map(
             (e) =>
-              `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : 'sg'}" data-kind="${e.kind}" data-id="${e.id}">${e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
+              `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : e.kind === 'region' ? 'region' : 'sg'}"${e.kind === 'region' ? ' data-jump' : ''} data-kind="${e.kind}" data-id="${e.id}">${e.pic ? visualTag(e.pic) : e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
           )
           .join('')
       : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;
 }
 
 document.addEventListener('click', (e) => {
+  // A link to Help me choose means all of it; the way back from a city keeps what was there.
+  const link = e.target.closest('a[href="#/choose"]');
+  if (link && !link.closest('.backline')) chooseQuick = false;
   const t = e.target.closest('[data-action]');
   if (!t) {
     if (!e.target.closest('.door')) $('#search-suggest')?.setAttribute('hidden', '');
@@ -913,6 +1122,12 @@ document.addEventListener('click', (e) => {
   } else if (a === 'ch-view') {
     chooseView = id;
     renderChooseResults();
+  } else if (a === 'ch-warm') {
+    B().warm = !B().warm;
+    rerenderChoose();
+  } else if (a === 'ch-all') {
+    chooseQuick = false;
+    route();
   } else if (a === 'ch-more') {
     chooseShown += 6;
     renderChooseResults();
@@ -931,7 +1146,12 @@ document.addEventListener('click', (e) => {
     updateCompareBar();
   } else if (a === 'cmp-open') location.hash = '#/compare/' + compareIds.join(',');
   else if (a === 'sg') {
-    if (t.dataset.kind === 'city')
+    const ask =
+      /^(ask|country)$/.test(t.dataset.kind) && searchAsk(plain($('#browse-search').value));
+    if (ask) {
+      askGo(ask);
+      if (ask.country) location.hash = '#/country/' + id;
+    } else if (t.dataset.kind === 'city')
       location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');
     else {
       placeList = [];
@@ -941,10 +1161,16 @@ document.addEventListener('click', (e) => {
   }
 });
 document.addEventListener('change', (e) => {
-  if (e.target.id !== 'ch-origin') return;
-  const band = chooseBand();
-  B().origin = e.target.value;
-  if (band) setBand(band);
+  const { id, value } = e.target,
+    // The same step in the new home's money: "Up to $2,000" becomes "Up to CA$2,000".
+    step = bandsUSD().indexOf(chooseBand());
+  if (id === 'ch-origin' || id === 'ch-from') B().origin = value;
+  else if (id === 'ch-when') B().month = Number(value);
+  else if (id === 'ch-long') B().days = Number(value);
+  else if (id === 'ch-spend') {
+    if (Number(value) >= 0) setBand(Number(value));
+  } else return;
+  if (step >= 0 && id !== 'ch-spend') setBand(bandsUSD()[step]);
   rerenderChoose();
 });
 // The suggestion list works from the keyboard like any search: down arrow into the list, up and

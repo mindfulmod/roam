@@ -739,6 +739,7 @@ const CSS_FILES = [
   ['src/ready.css', true],
   ['src/snap.css', true],
   ['src/planstart.css', true],
+  ['src/country.css', true],
   ['src/bookwhen.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
@@ -883,6 +884,24 @@ const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 // Tables only the late feature files read. The hosted build puts them at the top of LATE_FILE,
 // so the first visit does not download them; the single file keeps them in the one script.
 const lateConsts = [
+  // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
+  // (src/choose.js): a city's full climate arrives only with the city.
+  `const WARM_HI = ${JSON.stringify(
+    Object.fromEntries(
+      Object.entries(climate).map(([id, w]) => [
+        id,
+        String.fromCharCode(...w.hi.map((t) => 65 + Math.max(-20, Math.round(t)))),
+      ]),
+    ),
+  )};`,
+  // Countries Canada advises against (level 3 or 4), so no plan is offered (src/country.js).
+  `const ADVISED = ${JSON.stringify(
+    Object.fromEntries(
+      Object.entries(guide.countries)
+        .filter(([, k]) => k.advisory?.[0] >= 3)
+        .map(([n, k]) => [n, k.advisory[0]]),
+    ),
+  )};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
