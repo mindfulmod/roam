@@ -1,0 +1,597 @@
+{
+  "checked": "2026-12",
+  "note": "Small things to spot: optional details to notice, taste, hear or try in a city, each with a drawing of its own and the page it was checked on. Drawing: 64x64, parts split by |, first letter is the colour (src/spots.js SP_INK), capital filled, small letter a line.",
+  "cities": {
+    "tokyo": [
+      {
+        "id": "tokyo-sandals",
+        "kind": "look",
+        "name": "The giant’s sandals",
+        "hint": "Walk through the second gate, then look back. Each straw sandal is 4.5 metres long.",
+        "place": "tokyo-sensoji",
+        "art": "SM9 8h46a3 3 0 0 1 3 3v42a3 3 0 0 1 -3 3h-46a3 3 0 0 1 -3 -3v-42a3 3 0 0 1 3 -3z|YM12 32a9 19 0 1 0 18 0a9 19 0 1 0 -18 0zM34 32a9 19 0 1 0 18 0a9 19 0 1 0 -18 0z|tM14 20h14M14 26h14M14 38h14M14 44h14M36 20h14M36 26h14M36 38h14M36 44h14|kM21 22c-5 3-7 7-7 11M21 22c5 3 7 7 7 11M43 22c-5 3-7 7-7 11M43 22c5 3 7 7 7 11",
+        "url": "https://en.wikipedia.org/wiki/H%C5%8Dz%C5%8Dmon"
+      },
+      {
+        "id": "tokyo-lantern-dragon",
+        "kind": "look",
+        "name": "Dragon under the lantern",
+        "hint": "Stand right under the big red lantern at Kaminarimon gate and look up.",
+        "place": "tokyo-sensoji",
+        "art": "KM3 32a29 29 0 1 0 58 0a29 29 0 1 0 -58 0z|OM7 32a25 25 0 1 0 50 0a25 25 0 1 0 -50 0z|kM32 7v9M32 48v9M7 32h9M48 32h9M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7|KM14 32a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z|YM31 17c-9 0-15 7-15 15s7 15 16 15 14-7 14-13l3-1-6-4-2 5c0 5-4 8-9 8s-11-4-11-10 4-10 9-10l1 4 5-1 6 1 1-4-4-3 3-3-5 1-2-2z|KM32.7 22a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0z|yM20 21l-3-2M17 30l-4-1M19 40l-3 2M28 46l-1 3",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R1-01373.html"
+      },
+      {
+        "id": "tokyo-zodiac",
+        "kind": "look",
+        "name": "Zodiac in the station domes",
+        "hint": "Eight of the twelve animals circle Tokyo Station’s domes. Which four are missing?",
+        "art": "YM5 32a27 27 0 1 0 54 0a27 27 0 1 0 -54 0z|SM12 32a20 20 0 1 0 40 0a20 20 0 1 0 -40 0z|kM32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5|OM24 26l-4-7 8 3h8l8-3-4 7c2 9-2 16-8 16s-10-7-8-16z|KM26.4 30a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM34.4 30a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM29 37a3 2 0 1 0 6 0a3 2 0 1 0 -6 0z",
+        "url": "https://soranews24.com/2012/10/09/tokyo-station-newly-renovated-to-its-former-splendor-but-where-are-the-remaining-four-zodiac-signs"
+      },
+      {
+        "id": "tokyo-chime",
+        "kind": "sound",
+        "name": "The five o’clock song",
+        "hint": "Loudspeakers play a soft tune, later in summer. It also tests the emergency speakers.",
+        "art": "RM30 20h4v38h-4z|KM12 10l18 6v10l-18 6zM52 10l-18 6v10l18 6z|OM30 14h4a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z|oM7 14c-3 4-3 10 0 14M57 14c3 4 3 10 0 14|YM43 47a4 3 0 1 0 8 0a4 3 0 1 0 -8 0zM13 50a4 3 0 1 0 8 0a4 3 0 1 0 -8 0z|yM50.5 47V35l5 3M20.5 50V38l5 3",
+        "url": "https://japantimes.co.jp/news/2013/04/16/reference/bosai-musen"
+      },
+      {
+        "id": "tokyo-godzilla",
+        "kind": "look",
+        "name": "Godzilla over the rooftops",
+        "hint": "He peers down from the eighth floor of the Toho building in Kabukicho.",
+        "art": "SM3 40h14v18h-14zM47 34h14v24h-14z|TM14 46h36v12h-36z|KM18 46V30c0-12 8-19 18-17l12 5v7l-10 2 9 3-2 4-9 2 2 10z|OM31 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z|CM39 27l2-3 2 2 2-3 1 3zM38 28l2 3 2-2 2 2z|kM18 30l-6-2 5-4-5-4 8-1",
+        "url": "https://www.gotokyo.org/en/spot/1864/index.html"
+      },
+      {
+        "id": "tokyo-cats",
+        "kind": "look",
+        "name": "Yanaka’s wooden cats",
+        "hint": "Seven lucky cats hide along the shopping street.",
+        "place": "tokyo-yanaka-old-town",
+        "art": "TM6 48h52a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2z|KM22 48c-3-12 1-18 5-21l-1-9 5 4h5l5-4-1 9c5 4 8 11 5 21z|CM27 28a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM35 28a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z|OM28 34h10a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1z|kM44 47c8 0 10-7 6-12|YM30.6 39a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z",
+        "url": "https://www.timeout.com/tokyo/things-to-do/yanaka-ginza"
+      },
+      {
+        "id": "tokyo-wine",
+        "kind": "look",
+        "name": "Wine at a shrine",
+        "hint": "Barrels from Burgundy face the sake on the forest path. Emperor Meiji liked wine.",
+        "place": "tokyo-meiji",
+        "art": "TM6 44a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM34 44a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM20 20a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z|SM9.5 44a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0zM37.5 44a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0zM23.5 20a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0z|OM15 44a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM43 44a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM29 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z|kM9 36h18M37 36h18M23 12h18|KM4 56h56v3h-56z",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/H30-00514.html"
+      },
+      {
+        "id": "tokyo-kappa",
+        "kind": "look",
+        "name": "The kappa of Kitchen Town",
+        "hint": "A river spirit in bronze, 1.5 metres tall, stands among the pot and knife shops.",
+        "place": "tokyo-kappabashi",
+        "art": "RM17 50h30a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-30a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z|GM20 50c-2-14 3-20 12-20s14 6 12 20zM21 22a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z|YM27 24l5 7 5-7z|CM24 12a8 3 0 1 0 16 0a8 3 0 1 0 -16 0z|KM26.3 20a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0zM34.3 20a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z|kM21 14l-3 5M43 14l3 5M44 38l9-10",
+        "url": "https://www.kotsu.metro.tokyo.jp/bus/shitamachi/english/information/kappabashi/5.html"
+      }
+    ],
+    "kyoto": [
+      {
+        "id": "kyoto-fox-key",
+        "kind": "look",
+        "name": "A fox with a key",
+        "hint": "Look at what each stone fox holds in its mouth. The key opens the rice store.",
+        "place": "kyoto-fushimi",
+        "art": "RM14 52h34v6h-34z|CM22 52c-3-12 0-20 6-24l-2-14 7 7 9-5-1 11 8 5-8 4c1 6 3 10 2 16z|kM22 52c-3-12 0-20 6-24l-2-14 7 7 9-5-1 11 8 5-8 4c1 6 3 10 2 16z|OM28 36l12 2-1 5-12-2z|KM37.5 26a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z|yM46 34h12M54 34v5M58 34v4|YM43.8 34a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z",
+        "url": "https://www.ana.co.jp/en/au/japan-travel-planner/kyoto/0000002.html"
+      },
+      {
+        "id": "kyoto-singing-floor",
+        "kind": "sound",
+        "name": "The floor that chirps",
+        "hint": "Walk softly and listen. The boards sing like birds under your feet.",
+        "place": "kyoto-nijo",
+        "art": "TM4 44h56v14H4z|kM4 49h56M4 54h56M22 44v5M42 49v5M30 54v4|GM20 38c0-9 7-14 15-13 3-5 10-4 11 1l5 2-5 2c0 8-6 13-13 13-5 0-9-1-13-5z|kM30 43v3M35 43v3|KM40.6 27a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z|SM26 34c4-3 9-2 11 1-3 4-8 4-11-1z|oM54 16c3 2 3 6 0 8M58 12c5 4 5 12 0 16",
+        "url": "https://en.wikipedia.org/wiki/Nightingale_floor"
+      },
+      {
+        "id": "kyoto-hidden-stone",
+        "kind": "look",
+        "name": "The stone you can’t see",
+        "hint": "There are fifteen. Sit anywhere and count: one always hides.",
+        "place": "kyoto-ryoan-ji",
+        "art": "CM6 24h52a2 2 0 0 1 2 2v26a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-26a2 2 0 0 1 2 -2z|sM7 30h50M7 36h50M7 42h50M7 48h50|GM7 44a10 4 0 1 0 20 0a10 4 0 1 0 -20 0zM35 48a9 3 0 1 0 18 0a9 3 0 1 0 -18 0zM28 33a8 3 0 1 0 16 0a8 3 0 1 0 -16 0z|RM11 43c1-8 4-11 7-10s5 5 5 10zM39 47c1-5 3-7 5-6s4 3 5 6zM32 32c0-4 2-6 4-6s4 3 5 6z|oM50 22c1-7 7-7 8-2 0 3-3 3-3 6|OM53.6 30a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z|KM4 54h56v4h-56z",
+        "url": "https://www.japan.travel/en/spot/1145"
+      },
+      {
+        "id": "kyoto-turtle-stones",
+        "kind": "try",
+        "name": "Turtles across the river",
+        "hint": "Hop over the Kamo near Demachiyanagi. Only when the water is low and calm.",
+        "art": "BM9 12h46a6 6 0 0 1 6 6v34a6 6 0 0 1 -6 6h-46a6 6 0 0 1 -6 -6v-34a6 6 0 0 1 6 -6z|sM8 20h12M42 18h12M8 52h10M46 54h10|RM9 43a13 9 0 1 0 26 0a13 9 0 1 0 -26 0zM29 24a13 9 0 1 0 26 0a13 9 0 1 0 -26 0z|TM13 41a9 6 0 1 0 18 0a9 6 0 1 0 -18 0zM33 22a9 6 0 1 0 18 0a9 6 0 1 0 -18 0z|kM22 35v12M14 41h16M42 16v12M34 22h16|RM32.5 46a3.5 3 0 1 0 7 0a3.5 3 0 1 0 -7 0zM52.5 27a3.5 3 0 1 0 7 0a3.5 3 0 1 0 -7 0z",
+        "url": "https://www.atlasobscura.com/places/kamogawa-river-turtle-stepping-stones"
+      },
+      {
+        "id": "kyoto-three-streams",
+        "kind": "try",
+        "name": "Drink from one stream",
+        "hint": "Three fall side by side. Choose one, pour it into your hand, and put the ladle back.",
+        "place": "kyoto-kiyomizu",
+        "art": "RM6 10h52v7h-52zM6 17h6v14h-6zM52 17h6v14h-6z|bM19 17v31M32 17v31M45 17v31|BM6 52a26 6 0 1 0 52 0a26 6 0 1 0 -52 0z|tM34 60l20-24|TM29 32h6a3 3 0 0 1 3 3v3a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-3a3 3 0 0 1 3 -3z|SM26 33a6 2 0 1 0 12 0a6 2 0 1 0 -12 0z",
+        "url": "https://www.japan.travel/en/spot/2199/"
+      },
+      {
+        "id": "kyoto-octopus-egg",
+        "kind": "taste",
+        "name": "Octopus with an egg inside",
+        "hint": "Tako tamago: a baby octopus on a stick with a quail egg in its head. Eat it by the stall.",
+        "place": "kyoto-nishiki",
+        "art": "tM32 60V8|OM20 24c0-10 6-15 12-15s12 5 12 15c0 5-2 8-4 10H24c-2-2-4-5-4-10z|oM24 33c-1 6-7 6-8 2M28 34c0 8-6 10-9 8M36 34c0 8 6 10 9 8M40 33c1 6 7 6 8 2|CM25 19a7 6 0 1 0 14 0a7 6 0 1 0 -14 0z|YM28.6 19a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z|KM25.5 28a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM35.5 28a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z",
+        "url": "https://byfood.com/blog/kyoto/nishiki-market-street-food-guide"
+      },
+      {
+        "id": "kyoto-quiet-signs",
+        "kind": "look",
+        "name": "Shop signs gone quiet",
+        "hint": "Bright logos turn brown or white here, so the city stays calm. Find a famous one.",
+        "art": "TM10 8h44a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-44a4 4 0 0 1 -4 -4v-24a4 4 0 0 1 4 -4z|cM12 12h40a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-40a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2z|CM22 19h16v6c0 5-3 8-8 8s-8-3-8-8z|cM38 21c6-1 6 7-1 6|KM16 40h4v18h-4zM44 40h4v18h-4zM10 56h44v3h-44z",
+        "url": "https://www.tsunagujapan.com/en/kyoto-signboard-trivia/"
+      },
+      {
+        "id": "kyoto-aqueduct",
+        "kind": "look",
+        "name": "Brick arches by a temple",
+        "hint": "Water for the city still runs along the top.",
+        "place": "kyoto-nanzen-ji",
+        "art": "BM4 10h56v5h-56z|OM4 15h56v42h-9V38a8 8 0 0 0-16 0v19h-6V38a8 8 0 0 0-16 0v19H4z|tM4 21h56M8 27h5M30 27h5M52 27h6|GM1 57a7 4 0 1 0 14 0a7 4 0 1 0 -14 0zM49 57a7 4 0 1 0 14 0a7 4 0 1 0 -14 0z",
+        "url": "https://www.biwakososui.city.kyoto.lg.jp/en/place/detail/32"
+      }
+    ],
+    "osaka": [
+      {
+        "id": "osaka-mossy-statue",
+        "kind": "try",
+        "name": "The statue in a coat of moss",
+        "hint": "Splash a little water on him, as people here do for luck. That is why he is green.",
+        "place": "osaka-hozen-ji-and-hozenji-yokocho",
+        "art": "RM14 52h36v6h-36z|GM20 52c-4-16 1-24 6-26-2-12 14-12 12 0 6 2 10 10 6 26z|KM27.7 21a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM33.7 21a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0z|sM25 36c4 4 10 4 14 0M24 44c5 3 11 3 16 0|bM50 10c-6 2-10 6-11 10M55 16c-5 1-8 4-9 8|BM45.6 28a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM50 34a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM42 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "url": "https://www.japan.travel/en/spot/1109/"
+      },
+      {
+        "id": "osaka-billiken",
+        "kind": "try",
+        "name": "Rub Billiken’s feet",
+        "hint": "The grinning lucky figure sits on the fifth floor of Tsutenkaku tower.",
+        "place": "osaka-shinsekai",
+        "art": "RM12 52h40v6h-40z|YM16 50c0-14 5-20 16-20s16 6 16 20zM21 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM32 6l5 9H27z|CM17 46a6 7.5 0 1 0 12 0a6 7.5 0 1 0 -12 0zM35 46a6 7.5 0 1 0 12 0a6 7.5 0 1 0 -12 0z|kM26 23l4 1M38 23l-4 1M27 28c3 4 7 4 10 0M20 44h6M38 44h6",
+        "url": "https://www.gltjp.com/en/article/item/20340/"
+      },
+      {
+        "id": "osaka-octopus-stone",
+        "kind": "look",
+        "name": "The octopus in the stone",
+        "hint": "The castle’s biggest wall stone weighs 108 tons. Look at the lower left.",
+        "place": "osaka-castle",
+        "art": "SM3 8h58v50h-58z|RM11 16h42a3 3 0 0 1 3 3v30a3 3 0 0 1 -3 3h-42a3 3 0 0 1 -3 -3v-30a3 3 0 0 1 3 -3z|TM14 45c-3-8 2-13 7-13s9 5 7 13c-1 3-3 1-3-2 0 4-3 4-4 0 0 4-4 4-4 0 0 3-2 5-3 2z|KM17.8 38a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM21.8 38a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z|tM3 14h58M20 8v6M44 8v6M3 54h58",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R1-01757.html"
+      },
+      {
+        "id": "osaka-lion",
+        "kind": "look",
+        "name": "Inside the lion’s mouth",
+        "hint": "This shrine stage is a lion’s head, twelve metres high.",
+        "place": "osaka-namba-yasaka-shrine",
+        "art": "KM6 54h52v5h-52z|GM8 54V28c0-14 10-22 24-22s24 8 24 22v26z|OM15 54V40c0-6 7-9 17-9s17 3 17 9v14z|KM20 42h24v12h-24z|CM18 37l4 6 4-7zM46 37l-4 6-4-7z|YM16 22a6 6 0 1 0 12 0a6 6 0 1 0 -12 0zM36 22a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z|KM19.5 22a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM39.5 22a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z|OM28 28a4 3 0 1 0 8 0a4 3 0 1 0 -8 0z",
+        "url": "https://www.timeout.com/osaka/things-to-do/namba-yasaka-shrine"
+      },
+      {
+        "id": "osaka-right-side",
+        "kind": "try",
+        "name": "Stand on the other side",
+        "hint": "Tokyo stands on the left of escalators. Osaka stands on the right.",
+        "art": "RM4 58L46 16h14v8H50L16 58z|sM10 58L50 18|KM22 22a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM25 27h2a3 3 0 0 1 3 3v9a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-9a3 3 0 0 1 3 -3zM38 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM41 13h2a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z|oM8 28h9M8 28l4-4M8 28l4 4|OM22 31h8v3h-8zM38 17h8v3h-8z",
+        "url": "https://soranews24.com/2022/04/26/do-people-in-kyoto-really-stand-to-the-right-on-escalators/"
+      },
+      {
+        "id": "osaka-mixed-juice",
+        "kind": "taste",
+        "name": "Mixed juice",
+        "hint": "A café here first made it from fruit a little too ripe to sell.",
+        "place": "osaka-shinsekai",
+        "art": "CM20 16h24l-4 40H24z|YM21 24h22l-3 32H24z|kM20 16h24l-4 40H24z|oM36 24l6-18h7|OM13 16a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z|CM16 16a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z|SM28 20a5 2.5 0 1 0 10 0a5 2.5 0 1 0 -10 0z|TM16 56h32v3h-32z",
+        "url": "https://grapee.jp/en/147666"
+      }
+    ],
+    "fuji-five-lakes": [
+      {
+        "id": "fuji-five-lakes-cloud-hat",
+        "kind": "view",
+        "name": "Fuji wearing a hat",
+        "hint": "A round cloud on the peak often means rain within a day.",
+        "art": "SM3 34a29 24 0 1 0 58 0a29 24 0 1 0 -58 0z|BM4 56l20-28h16l20 28z|CM24 28h16l6 8-5-2-4 5-5-4-5 4-4-5-5 2z|CM13 21a19 5 0 1 0 38 0a19 5 0 1 0 -38 0zM20 15a12 4 0 1 0 24 0a12 4 0 1 0 -24 0z|tM14 23c8 5 28 5 36 0",
+        "url": "https://kshouse.jp/articles/en/fuji-cloud-e/"
+      },
+      {
+        "id": "fuji-five-lakes-banknote",
+        "kind": "view",
+        "name": "The view on the money",
+        "hint": "Older 1,000 yen notes show Fuji from Lake Motosu. Hold one up at the shore.",
+        "art": "GM7 14h50a3 3 0 0 1 3 3v30a3 3 0 0 1 -3 3h-50a3 3 0 0 1 -3 -3v-30a3 3 0 0 1 3 -3z|SM9 18h46a1 1 0 0 1 1 1v26a1 1 0 0 1 -1 1h-46a1 1 0 0 1 -1 -1v-26a1 1 0 0 1 1 -1z|BM18 40l12-14h6l12 14z|CM30 26h6l4 5-4-1-3 3-3-3-4 1z|bM14 43h38|OM45 24a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z|KM11 21h9v3h-9z",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R1-00145.html"
+      },
+      {
+        "id": "fuji-five-lakes-firm-udon",
+        "kind": "taste",
+        "name": "Very chewy noodles",
+        "hint": "Yoshida udon comes with cabbage, at lunch, in shops that look like houses.",
+        "place": "fuji-five-lakes-yoshida-udon",
+        "art": "CM7 32a25 7 0 1 0 50 0a25 7 0 1 0 -50 0z|cM14 30c6-6 30-6 36 0|OM7 32h50c0 14-10 22-25 22S7 46 7 32z|GM16 30a6 3 0 1 0 12 0a6 3 0 1 0 -12 0z|TM36 31a6 3 0 1 0 12 0a6 3 0 1 0 -12 0z|kM28 26V8M33 26V8M38 26V8|yM28 24v-8M33 24v-8|KM22 54h20v4h-20z",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R1-00165.html"
+      },
+      {
+        "id": "fuji-five-lakes-mirror-pond",
+        "kind": "view",
+        "name": "Fuji upside down",
+        "hint": "On a still, clear day, Kagami-ike pond holds the whole mountain.",
+        "place": "fuji-five-lakes-oshino-hakkai",
+        "art": "SM4 6h56v26h-56z|BM10 32l16-20h12l16 20z|CM26 12h12l5 6-5-1-6 4-6-4-5 1z|BM4 32h56v26h-56z|TM10 34l16 18h12l16-18z|cM12 42h16M34 48h14M20 54h20|KM4 31h56v2.5h-56z",
+        "url": "https://www.gltjp.com/en/article/item/21250/"
+      },
+      {
+        "id": "fuji-five-lakes-400-steps",
+        "kind": "try",
+        "name": "Count the steps",
+        "hint": "There are nearly 400 up to the red pagoda. What do you get?",
+        "place": "fuji-five-lakes-chureito-pagoda",
+        "art": "SM40 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z|RM4 58v-8h9v-7h9v-7h9v-7h9v-7h8v36z|cM4 50h9v-7h9v-7h9v-7h9v-7h8|OM36 17h20l-4-5H40zM38 10h16l-3-4H41z|KM41 17h10v6h-10z|kM46 6V2",
+        "url": "https://japan-guide.com/e/e6917.html"
+      }
+    ],
+    "paris": [
+      {
+        "id": "paris-four-ladies",
+        "kind": "look",
+        "name": "Four ladies holding a roof",
+        "hint": "Each woman on a green Wallace fountain is different. The water is free, spring to autumn.",
+        "art": "GM18 16c0-8 6-12 14-12s14 4 14 12zM16 16h32v4h-32zM20 44h24v6h-24zM17 50h30a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-30a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z|GM23 20h1a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2zM40 20h1a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2z|SM21 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM38 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z|bM32 20v22|YM30 3.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/339035-the-little-history-of-parisian-furniture-the-wallace-fountain-a-gift-that-saved-paris-from-thirst"
+      },
+      {
+        "id": "paris-brass-line",
+        "kind": "look",
+        "name": "A line across Paris",
+        "hint": "Small bronze discs marked Arago, N and S sit in the ground. Try around the Louvre.",
+        "place": "paris-louvre-museum",
+        "art": "RM5 10h54a2 2 0 0 1 2 2v42a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-42a2 2 0 0 1 2 -2z|cM3 25h58M3 41h58M20 10v15M44 10v15M12 25v16M52 25v16M20 41v15M44 41v15|YM17 33a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z|tM21 33a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z|KM32 20l3 6h-6zM32 46l3-6h-6zM25 31h14a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z",
+        "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/339388-discover-the-hidden-story-of-the-arago-medallions-and-their-secret-locations-beneath-the-streets-of-paris"
+      },
+      {
+        "id": "paris-sparkle",
+        "kind": "view",
+        "name": "Five minutes of sparkle",
+        "hint": "After dark, the tower glitters at the start of each hour.",
+        "place": "paris-eiffel-tower",
+        "art": "KM31 4h2l3 22 9 32h-8c-1-7-3-10-5-10s-4 3-5 10h-8l9-32z|SM26 26h12v2.5h-12zM23 38h18v2.5h-18z|YM14 10l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8zM50 7l2.1 4.9 4.9 2.1-4.9 2.1-2.1 4.9-2.1-4.9-4.9-2.1 4.9-2.1zM52 32l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8zM12 35l2.1 4.9 4.9 2.1-4.9 2.1-2.1 4.9-2.1-4.9-4.9-2.1 4.9-2.1zM42 22.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1zM24 10.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z",
+        "url": "https://www.toureiffel.paris/en/news/visit/what-time-does-eiffel-tower-light-and-sparkle"
+      },
+      {
+        "id": "paris-invader",
+        "kind": "look",
+        "name": "Little tile invaders",
+        "hint": "Look up at street corners. A street artist has put up about 1,500 in and around Paris.",
+        "art": "SM6 8h52a2 2 0 0 1 2 2v44a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-44a2 2 0 0 1 2 -2z|OM18 14h3.7v3.7h-3.7zM42 14h3.7v3.7h-3.7zM22 18h3.7v3.7h-3.7zM38 18h3.7v3.7h-3.7zM18 22h3.7v3.7h-3.7zM22 22h3.7v3.7h-3.7zM26 22h3.7v3.7h-3.7zM30 22h3.7v3.7h-3.7zM34 22h3.7v3.7h-3.7zM38 22h3.7v3.7h-3.7zM42 22h3.7v3.7h-3.7zM14 26h3.7v3.7h-3.7zM18 26h3.7v3.7h-3.7zM26 26h3.7v3.7h-3.7zM30 26h3.7v3.7h-3.7zM34 26h3.7v3.7h-3.7zM42 26h3.7v3.7h-3.7zM46 26h3.7v3.7h-3.7zM10 30h3.7v3.7h-3.7zM14 30h3.7v3.7h-3.7zM18 30h3.7v3.7h-3.7zM22 30h3.7v3.7h-3.7zM26 30h3.7v3.7h-3.7zM30 30h3.7v3.7h-3.7zM34 30h3.7v3.7h-3.7zM38 30h3.7v3.7h-3.7zM42 30h3.7v3.7h-3.7zM46 30h3.7v3.7h-3.7zM50 30h3.7v3.7h-3.7zM10 34h3.7v3.7h-3.7zM18 34h3.7v3.7h-3.7zM22 34h3.7v3.7h-3.7zM26 34h3.7v3.7h-3.7zM30 34h3.7v3.7h-3.7zM34 34h3.7v3.7h-3.7zM38 34h3.7v3.7h-3.7zM42 34h3.7v3.7h-3.7zM50 34h3.7v3.7h-3.7zM10 38h3.7v3.7h-3.7zM18 38h3.7v3.7h-3.7zM42 38h3.7v3.7h-3.7zM50 38h3.7v3.7h-3.7zM22 42h3.7v3.7h-3.7zM26 42h3.7v3.7h-3.7zM34 42h3.7v3.7h-3.7zM38 42h3.7v3.7h-3.7z",
+        "url": "https://csmonitor.com/World/Europe/2024/0305/In-the-alleys-of-Paris-a-mysterious-Invader-turns-street-art-into-sport"
+      }
+    ],
+    "london": [
+      {
+        "id": "london-monkeys",
+        "kind": "look",
+        "name": "Monkeys climbing the arches",
+        "hint": "Look up in the great hall. 78 of them climb the stone.",
+        "place": "london-natural-history-museum",
+        "art": "TM4 58V32C4 16 16 6 32 6s28 10 28 26v26h-9V33c0-11-8-18-19-18s-19 7-19 18v25z|KM14.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0zM11 28a4 6 0 1 0 8 0a4 6 0 1 0 -8 0zM42.5 34a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0zM48 42a4 6 0 1 0 8 0a4 6 0 1 0 -8 0z|kM18 30l5 5M12 34l-3 8M54 48l-2 8M48 40l-5 3M11 24l-5-2|SM18 20.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM44 34.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "url": "https://londonist.com/london/secret/secrets-of-the-natural-history-museum"
+      },
+      {
+        "id": "london-ravens",
+        "kind": "look",
+        "name": "The Tower’s ravens",
+        "hint": "At least six always live here. Watch, but don’t feed them.",
+        "place": "london-tower-of-london",
+        "art": "RM4 58V46h8v5h8v-5h8v5h8v-5h8v5h8v-5h8v12z|KM14 40c4-6 10-10 16-14-1-8 5-12 11-11 4 1 6 4 6 7l9 3-9 3c0 9-6 16-15 17l-14 2 3-4z|CM40.5 21a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z|kM30 44v5M36 43v6|YM43.9 38a0.1 0.1 0 1 0 0.2 0a0.1 0.1 0 1 0 -0.2 0z",
+        "url": "https://www.hrp.org.uk/tower-of-london/whats-on/the-ravens/"
+      },
+      {
+        "id": "london-post-box",
+        "kind": "look",
+        "name": "Letters on a post box",
+        "hint": "They name the king or queen when it was made. VR is Victoria.",
+        "art": "OM16 16c0-7 7-11 16-11s16 4 16 11zM18 18h28v36h-28zM16 54h32a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-32a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z|KM24 22h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z|CM24 29h16a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z|yM25 42l3 7 3-7M34 49v-7h3c3 0 3 4 0 4l3 3|KM16 15h32v2.5h-32z",
+        "url": "https://lbsg.org/about-boxes/"
+      }
+    ],
+    "new-york": [
+      {
+        "id": "new-york-whisper",
+        "kind": "sound",
+        "name": "A whisper across the arch",
+        "hint": "By the Oyster Bar, face opposite corners and whisper to each other.",
+        "place": "new-york-grand-central-terminal",
+        "art": "TM4 58V30C4 14 16 6 32 6s28 8 28 24v28h-8V31c0-10-8-17-20-17s-20 7-20 17v27z|sM8 32l4 2M10 22l5 3M18 14l3 5M46 14l-3 5M54 22l-5 3M56 32l-4 2|KM14 42a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM17 47h2a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM42 42a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM45 47h2a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3z|oM22 38c2-10 18-10 20 0",
+        "url": "https://away.mta.info/articles/grand-central-terminal-tour-secrets-fun-facts-history/"
+      },
+      {
+        "id": "new-york-dark-patch",
+        "kind": "look",
+        "name": "One dark patch of sky",
+        "hint": "A small corner of the star ceiling was left uncleaned. Look to the northwest.",
+        "place": "new-york-grand-central-terminal",
+        "art": "BM7 8h50a3 3 0 0 1 3 3v42a3 3 0 0 1 -3 3h-50a3 3 0 0 1 -3 -3v-42a3 3 0 0 1 3 -3z|yM14 44l10-10 10 4 8-12 10 4M24 34l-4-12|YM11.5 44a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM21.5 34a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM31.5 38a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM39.5 26a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM49.5 30a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM17.5 22a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z|KM42 42h12v8h-12z",
+        "url": "https://away.mta.info/articles/grand-central-terminal-tour-secrets-fun-facts-history/"
+      },
+      {
+        "id": "new-york-hum",
+        "kind": "sound",
+        "name": "The humming grate",
+        "hint": "An artwork you hear, not see. Stand on the Broadway island between 45th and 46th.",
+        "place": "new-york-times-square",
+        "art": "RM6 30h52a2 2 0 0 1 2 2v22a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-22a2 2 0 0 1 2 -2z|KM11 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM19 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM27 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM35 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM43 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM51 34h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z|oM14 24c4-6 8-6 12 0s8 6 12 0 8-6 12 0M20 13c4-5 8-5 12 0s8 5 12 0|YM6 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM54 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "url": "https://www.diaart.org/visit/visit-our-locations-sites/max-neuhaus-times-square"
+      },
+      {
+        "id": "new-york-lamp",
+        "kind": "look",
+        "name": "Lampposts that know the way",
+        "hint": "The first two digits on the plate are the nearest street.",
+        "place": "new-york-central-park",
+        "art": "GM30 22h4v30h-4zM24 58l3-8h10l3 8z|YM25 10h14l-3 12h-8z|GM23 10l9-7 9 7z|CM41 34h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z|KM42 38h3v6h-3zM46.5 38h3v6h-3zM51 38h3v6h-3zM55 38h2v6h-2z|kM34 41h5",
+        "url": "https://www.centralparknyc.org/blog/central-park-secrets"
+      },
+      {
+        "id": "new-york-little-people",
+        "kind": "look",
+        "name": "Tiny bronze people",
+        "hint": "They live in the 14 Street station on the A, C, E and L.",
+        "art": "RM3 50h58v8h-58z|YM14 24a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM12 50c0-10 4-16 10-16s10 6 10 16z|KM17.7 23a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM23.7 23a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM14 12h16a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v0a2 2 0 0 1 2 -2zM18 6h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2z|YM43.5 36a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0zM47 41h2a3 3 0 0 1 3 3v3a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-3a3 3 0 0 1 3 -3z|kM31 40l8-4M52 44l5-6|OM35 33a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z",
+        "url": "https://www.mta.info/agency/arts-design/collection/life-underground"
+      }
+    ],
+    "rome": [
+      {
+        "id": "rome-trick-fountain",
+        "kind": "try",
+        "name": "The fountain trick",
+        "hint": "Block the spout of a street fountain with a finger. Water jumps up to drink.",
+        "art": "GM18 12h14a2 2 0 0 1 2 2v38a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-38a2 2 0 0 1 2 -2zM15 12c0-6 4-9 10-9s10 3 10 9zM13 54h26a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-26a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z|gM34 26c8-2 13 2 13 9|bM42 25c1-14 14-14 15 0|BM54.8 30a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z|SM46 34h2a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-2a3 3 0 0 1 -3 -3v-1a3 3 0 0 1 3 -3z|sM18 20h14M18 46h14",
+        "url": "https://www.turismoroma.it/en/page/nasoni-fountains-rome"
+      },
+      {
+        "id": "rome-keyhole",
+        "kind": "view",
+        "name": "A dome in a keyhole",
+        "hint": "Peek through the green door at Piazza dei Cavalieri di Malta 3. St Peter’s is framed inside.",
+        "art": "KM8 4h48a4 4 0 0 1 4 4v48a4 4 0 0 1 -4 4h-48a4 4 0 0 1 -4 -4v-48a4 4 0 0 1 4 -4z|SM32 10a14 14 0 0 1 9 25l5 21H18l5-21a14 14 0 0 1 9-25z|GM18 56l5-21c3 6 4 14 4 21zM46 56l-5-21c-3 6-4 14-4 21z|RM25 30c0-6 3-9 7-9s7 3 7 9zM24 30h16v6h-16z|kM32 21v-5M28 30v6M32 30v6M36 30v6",
+        "url": "https://www.orderofmalta.int/government/st-peter-basilica-through-the-keyhole/"
+      },
+      {
+        "id": "rome-rain-holes",
+        "kind": "look",
+        "name": "Holes for the rain",
+        "hint": "The roof is open to the sky, so the floor has 22 small drains. Find a few.",
+        "place": "rome-pantheon",
+        "art": "SM6 34h52a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2z|TM4 34C4 16 16 6 26 5h12c10 1 22 11 22 29z|CM25 8a7 2.5 0 1 0 14 0a7 2.5 0 1 0 -14 0z|bM29 13v14M35 13v18M32 18v16|KM20.2 42a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM30.2 42a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM40.2 42a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM25.2 48a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM35.2 48a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM30.2 54a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM15.2 48a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0zM45.2 48a1.8 1.2 0 1 0 3.6 0a1.8 1.2 0 1 0 -3.6 0z",
+        "url": "https://turismoroma.it/en/places/pantheon"
+      },
+      {
+        "id": "rome-elephant",
+        "kind": "look",
+        "name": "An elephant with an obelisk",
+        "hint": "Bernini’s little elephant stands in Piazza della Minerva, behind the Pantheon.",
+        "art": "TM29 3l3-2 3 2 2 25H27z|tM32 8v14|RM14 50V37c0-7 5-10 12-10h12c6 0 9 3 10 8 5 1 8 5 8 10h-4c0-3-1-5-4-5v10h-7v-7H22v7z|KM44.6 34a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z|sM38 30c4 2 5 8 1 11|OM25 25h14a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z|SM11 50h40a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-40a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z",
+        "url": "https://www.finestresullarte.info/en/news/minerva-elephant-reattached-damaged-tusk-and-completed-maintenance"
+      }
+    ],
+    "istanbul": [
+      {
+        "id": "istanbul-medusa",
+        "kind": "look",
+        "name": "Medusa upside down",
+        "hint": "Two stone heads hold up columns at the far end. The other lies on its side.",
+        "place": "istanbul-basilica-cistern",
+        "art": "BM5 46h54a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z|SM24 4h16v18h-16z|tM28 4v18M32 4v18M36 4v18|RM16 22h32c2 12-4 26-16 26S14 34 16 22z|KM24 38a2 1.5 0 1 0 4 0a2 1.5 0 1 0 -4 0zM36 38a2 1.5 0 1 0 4 0a2 1.5 0 1 0 -4 0z|kM27 28c3-3 7-3 10 0M32 32v5|gM17 44c-6 0-6 6-2 7M47 44c6 0 6 6 2 7M24 47c-2 5 2 7 4 4M40 47c2 5-2 7-4 4",
+        "url": "https://istanbul.com/blog/sightseeing-in-istanbul/medusa-heads-basilica-cistern"
+      },
+      {
+        "id": "istanbul-leaning-cat",
+        "kind": "look",
+        "name": "The cat who leaned",
+        "hint": "Tombili, a much-loved street cat, now rests on a step in bronze.",
+        "place": "istanbul-kadikoy-market-streets",
+        "art": "RM4 50h56v8h-56zM40 38h20v12h-20z|TM14 50c-4-10 2-20 12-20l1-9 5 4h5l5-4 1 10c3 4 2 9-3 11 3 4 3 6 0 8z|KM30.6 29a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0zM37.6 29a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z|kM34 34l2 1 2-1M40 42l9-5M14 48c-6-1-8-7-5-11|SM22 42a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z",
+        "url": "https://en.wikipedia.org/wiki/Tombili"
+      },
+      {
+        "id": "istanbul-bird-palace",
+        "kind": "look",
+        "name": "Palaces for birds",
+        "hint": "Look high on old mosque walls for tiny carved houses.",
+        "art": "SM5 4h54a2 2 0 0 1 2 2v50a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-50a2 2 0 0 1 2 -2z|sM3 18h58|TM14 28h36v20h-36z|OM12 28l9-9 9 9zM34 28l9-9 9 9z|KM18 38a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM38 38a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM32 34h0a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z|RM16 48h32l-6 8H22z|kM10 13c2-3 4-3 5 0 1-3 3-3 5 0M44 11c2-3 4-3 5 0 1-3 3-3 5 0",
+        "url": "https://dailysabah.com/turkiye/istanbuls-bird-palaces-reflect-ottoman-architectural-brilliance/news"
+      }
+    ],
+    "barcelona": [
+      {
+        "id": "barcelona-flower",
+        "kind": "look",
+        "name": "The flower underfoot",
+        "hint": "Four petals in a paving tile, all over the city’s pavements.",
+        "art": "RM8 5h48a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-48a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3z|SM23 20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM23 44a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM11 32a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM35 32a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z|TM26 32a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z|kM32 14v8M32 42v8M14 32h8M42 32h8|rM11 9h42a2 2 0 0 1 2 2v42a2 2 0 0 1 -2 2h-42a2 2 0 0 1 -2 -2v-42a2 2 0 0 1 2 -2z",
+        "url": "https://en.wikipedia.org/wiki/Panot"
+      },
+      {
+        "id": "barcelona-33",
+        "kind": "try",
+        "name": "Always thirty-three",
+        "hint": "On the Passion side, add any row, column or corner to corner of the number square.",
+        "place": "barcelona-sagrada-familia",
+        "art": "SM9 6h46a3 3 0 0 1 3 3v46a3 3 0 0 1 -3 3h-46a3 3 0 0 1 -3 -3v-46a3 3 0 0 1 3 -3z|tM19 6v52M32 6v52M45 6v52M6 19h52M6 32h52M6 45h52|OM6 19h52v13h-52z|cM10 23h4l-2 2.5c3 0 3 4-1 4M23 23h4l-2 2.5c3 0 3 4-1 4M37 23h4l-2 2.5c3 0 3 4-1 4M50 23h4l-2 2.5c3 0 3 4-1 4|KM10.9 12.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM10.9 38.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM10.9 51.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM23.9 12.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM23.9 38.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM23.9 51.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM36.9 12.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM36.9 38.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM36.9 51.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM49.9 12.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM49.9 38.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM49.9 51.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z",
+        "url": "https://blog.sagradafamilia.org/en/the-magic-square-on-the-passion-facade/"
+      },
+      {
+        "id": "barcelona-geese",
+        "kind": "look",
+        "name": "Thirteen white geese",
+        "hint": "They live in the cathedral cloister, one for each year of Saint Eulalia’s life.",
+        "place": "barcelona-gothic-quarter-walk",
+        "art": "BM4 52a28 7 0 1 0 56 0a28 7 0 1 0 -56 0z|CM12 46c-2-8 4-12 12-12l6-2V18c0-8 12-8 12 0l6 3-6 2v14c0 10-8 13-16 13s-12-1-14-4z|kM12 46c-2-8 4-12 12-12l6-2V18c0-8 12-8 12 0v19c0 10-8 13-16 13s-12-1-14-4zM20 40c4 4 9 3 12-1|OM42 17l8 3-8 3z|KM35.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z",
+        "url": "https://catedralbcn.org/en/the-cathedral/traditions/"
+      },
+      {
+        "id": "barcelona-miro",
+        "kind": "look",
+        "name": "Standing on a Miró",
+        "hint": "Most people walk over his round mosaic near the Liceu without noticing.",
+        "place": "barcelona-la-rambla",
+        "art": "SM4 32a28 28 0 1 0 56 0a28 28 0 1 0 -56 0z|CM10 32a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z|OM18 24c8-8 18-4 16 6s-16 8-16-6z|BM35 40a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z|YM19 43a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z|kM34 12c8 6 0 14 6 18s10-2 10-6M16 34c6 4 12 14 24 14|KM37 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z",
+        "url": "https://thisisbarcelona.com/arts-and-design/visual-arts/walls-murals-and-mosaics/pla-de-l-os"
+      }
+    ],
+    "amsterdam": [
+      {
+        "id": "amsterdam-hook",
+        "kind": "look",
+        "name": "Hooks on the gables",
+        "hint": "The stairs are narrow, so furniture goes up outside. Many houses lean forward to help.",
+        "place": "amsterdam-canal-ring",
+        "art": "TM14 58V26h5v-6h5v-6h16v6h5v6h5v32z|CM20 30h8v10h-8zM36 30h8v10h-8zM20 46h8v10h-8zM36 46h8v12h-8z|KM29 16h6v3h-6zM14 24h36v2h-36z|kM32 18h18M48 18v14c0 4 5 4 5 0|OM44 38h10a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1z|kM49 32v6",
+        "url": "https://amsterdamian.com/see/amsterdam/why-dutch-houses-have-those-hooks-on-the-facades/"
+      },
+      {
+        "id": "amsterdam-crosses",
+        "kind": "look",
+        "name": "Three crosses on a post",
+        "hint": "The little red-brown posts carry the city’s mark. They are slowly disappearing.",
+        "art": "OM20 58V20l4-14h16l4 14v38z|KM18 56h28a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-28a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1zM20 18h24v3h-24z|cM28 24l8 7M36 24l-8 7M28 34l8 7M36 34l-8 7M28 44l8 7M36 44l-8 7",
+        "url": "https://en.wikipedia.org/wiki/Amsterdammertje"
+      },
+      {
+        "id": "amsterdam-stone",
+        "kind": "look",
+        "name": "A picture for an address",
+        "hint": "Before house numbers, a carved stone told people which house was yours.",
+        "art": "OM5 6h54a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2z|tM3 14h58M3 50h58M20 6v8M44 6v8M12 50v8M34 50v8M54 50v8|SM13 17h38a2 2 0 0 1 2 2v26a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-26a2 2 0 0 1 2 -2z|BM14 36h36v8h-36z|KM18 34h28l-5 7H23z|CM31 20v12H20zM34 22l10 10H34z|kM32.5 19v15",
+        "url": "https://en.wikipedia.org/wiki/Gable_stone"
+      }
+    ],
+    "singapore": [
+      {
+        "id": "singapore-cub",
+        "kind": "look",
+        "name": "The Merlion’s cub",
+        "hint": "Two metres tall, close to the big one. Most photos miss it.",
+        "place": "singapore-merlion-park",
+        "art": "BM5 55a27 5 0 1 0 54 0a27 5 0 1 0 -54 0z|SM18 54c-3-10 2-20 13-20s18 8 15 20z|kM24 43c2 3 5 3 6 0 2 3 5 3 6 0M27 50c2 3 5 3 6 0 2 3 5 3 6 0|YM30 4l5 4 6-1 2 6 6 3-1 6 3 5-4 5v6l-6 1-4 4-7-2-7 2-4-4-6-1v-6l-4-5 3-5-1-6 6-3 2-6 6 1z|CM19 24a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z|CM16.5 14a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM36.5 14a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z|KM24.4 22a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM32.4 22a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM27.5 26h5l-2.5 3z|bM31 32c10-2 20 4 22 18",
+        "url": "https://www.roots.gov.sg/Collection-Landing/listing/1182763"
+      },
+      {
+        "id": "singapore-kopi",
+        "kind": "taste",
+        "name": "Order a kopi like a local",
+        "hint": "Kopi is sweet and milky. Kopi-O is black with sugar. Add kosong for no sugar.",
+        "art": "SM6 50a26 6 0 1 0 52 0a26 6 0 1 0 -52 0z|CM12 22h34v14c0 9-7 14-17 14s-17-5-17-14z|GM12 28h34v3h-34z|kM46 26c10-2 10 14-1 13|TM12 22a17 4.5 0 1 0 34 0a17 4.5 0 1 0 -34 0z|tM22 14c-3-4 3-5 0-9M32 14c-3-4 3-5 0-9",
+        "url": "https://www.sbs.com.au/food/article/how-to-order-kopi-like-a-singaporean-local/g3d3ehkpx"
+      },
+      {
+        "id": "singapore-otters",
+        "kind": "look",
+        "name": "Wild otters in the city",
+        "hint": "Watch from a distance, quietly. No food, no flash.",
+        "art": "BM8 44h48a5 5 0 0 1 5 5v4a5 5 0 0 1 -5 5h-48a5 5 0 0 1 -5 -5v-4a5 5 0 0 1 5 -5z|TM8 48c0-12 4-20 10-20s9 6 9 20zM28 48c0-15 5-24 12-24s11 8 11 24zM11 25a7 6 0 1 0 14 0a7 6 0 1 0 -14 0zM32 20a8 7 0 1 0 16 0a8 7 0 1 0 -16 0z|SM16 28a4 3 0 1 0 8 0a4 3 0 1 0 -8 0zM37.5 24a4.5 3.5 0 1 0 9 0a4.5 3.5 0 1 0 -9 0z|KM13.8 24a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM19.8 24a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM35.7 19a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM42.7 19a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM18.5 26.5a1.5 1 0 1 0 3 0a1.5 1 0 1 0 -3 0zM40.3 22a1.7 1.2 0 1 0 3.4 0a1.7 1.2 0 1 0 -3.4 0z|cM8 52h12M34 53h14",
+        "url": "https://avs.nparks.gov.sg/wildlife/encountering-wildlife/otters/"
+      }
+    ],
+    "venice": [
+      {
+        "id": "venice-lion-box",
+        "kind": "look",
+        "name": "A letterbox for complaints",
+        "hint": "Venetians slipped notes about wrongdoers into a stone lion’s mouth.",
+        "place": "venice-doges-palace",
+        "art": "SM7 4h50a2 2 0 0 1 2 2v50a2 2 0 0 1 -2 2h-50a2 2 0 0 1 -2 -2v-50a2 2 0 0 1 2 -2z|YM11 30a21 21 0 1 0 42 0a21 21 0 1 0 -42 0z|TM18 30a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z|KM24.2 26a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM36.2 26a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM28 31h8l-4 4zM27 37h10a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v0a2 2 0 0 1 2 -2z|CM27 40h10v14H27z|kM30 46h5M30 50h4",
+        "url": "https://www.nationalgeographic.com/travel/article/need-to-complain-heres-how-renaissance-era-venetians-did-it"
+      },
+      {
+        "id": "venice-four-emperors",
+        "kind": "look",
+        "name": "Four hugging emperors",
+        "hint": "Find them on the corner of the basilica. One has a pale new foot: the old heel is in Istanbul.",
+        "place": "venice-st-marks-basilica",
+        "art": "RM6 54h52v5h-52z|OM11 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM21 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM34 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM44 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM14 24h14a3 3 0 0 1 3 3v18a3 3 0 0 1 -3 3h-14a3 3 0 0 1 -3 -3v-18a3 3 0 0 1 3 -3zM37 24h14a3 3 0 0 1 3 3v18a3 3 0 0 1 -3 3h-14a3 3 0 0 1 -3 -3v-18a3 3 0 0 1 3 -3zM12 46h6v8h-6zM23 46h6v8h-6zM36 46h6v8h-6z|KM12 10h8a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1zM22 10h8a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1zM35 10h8a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1zM45 10h8a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z|kM16 32h12M39 32h12|CM48 48h5a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z",
+        "url": "https://en.wikipedia.org/wiki/Portrait_of_the_Four_Tetrarchs"
+      },
+      {
+        "id": "venice-bedsheet",
+        "kind": "look",
+        "name": "Street names on bedsheets",
+        "hint": "The white painted signs are called nizioleti, little sheets.",
+        "art": "TM5 6h54a2 2 0 0 1 2 2v46a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-46a2 2 0 0 1 2 -2z|CM8 18h48v24h-48z|kM8 18h48v24h-48zM15 26h9M28 26h20M15 34h22M41 34h8|oM14 50h8M42 12h10",
+        "url": "https://historywalksvenice.com/glossary/nizioleto/"
+      }
+    ],
+    "florence": [
+      {
+        "id": "florence-wine-window",
+        "kind": "look",
+        "name": "A tiny door for wine",
+        "hint": "About 170 are left in old palace walls. A few pour again.",
+        "art": "SM5 4h54a2 2 0 0 1 2 2v50a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-50a2 2 0 0 1 2 -2z|RM16 54V26c0-10 7-16 16-16s16 6 16 16v28z|KM22 54V27c0-7 4-11 10-11s10 4 10 11v27z|OM27 30h12c0 7-2 10-5 10.500V47h4v2H28v-2h4v-6.500c-3-.5-5-3.5-5-10.500z|CM27 28h12v3h-12z|TM13 54h38v4h-38z",
+        "url": "https://www.visittuscany.com/en/ideas/the-wine-windows-of-florence/"
+      },
+      {
+        "id": "florence-scratched-face",
+        "kind": "look",
+        "name": "A face scratched in the wall",
+        "hint": "Near the corner of Palazzo Vecchio. Legend says Michelangelo did it.",
+        "place": "florence-piazza-della-signoria-and-palazzo-vecchio",
+        "art": "SM6 5h52a2 2 0 0 1 2 2v49a2 2 0 0 1 -2 2h-52a2 2 0 0 1 -2 -2v-49a2 2 0 0 1 2 -2z|sM4 24h56|tM4 32h12M46 32h14M4 46h14M44 46h16M24 5v9M44 5v8|kM26 14c12-4 18 3 16 10l5 7-5 1 1 3-3 2c1 5-2 7-7 6v6M24 18c-4 8-2 18 0 30|KM35.3 25a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z",
+        "url": "https://en.wikipedia.org/wiki/Importuno_di_Michelangelo"
+      },
+      {
+        "id": "florence-bull",
+        "kind": "look",
+        "name": "A bull on the cathedral",
+        "hint": "One bull’s head looks down from the left side, above the Porta della Mandorla.",
+        "place": "florence-duomo-and-brunelleschi-dome",
+        "art": "SM4 36h56v22h-56z|tM4 46h56M20 36v10M42 46v12|TM18 40h28v6h-28z|CM24 20h16l-2 16c-1 5-11 5-12 0zM24 22l-8-1 6-4zM40 22l8-1-6-4z|kM24 18c-8 0-10-5-8-11M40 18c8 0 10-5 8-11|KM26.5 25a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM34.5 25a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM29 35a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM33 35a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z",
+        "url": "https://www.atlasobscura.com/places/the-bull-of-santa-maria-del-fiore"
+      }
+    ],
+    "prague": [
+      {
+        "id": "prague-skeleton",
+        "kind": "sound",
+        "name": "The skeleton rings the bell",
+        "hint": "On the hour, 9 am to 11 pm. Watch him, not just the apostles.",
+        "place": "prague-old-town-square",
+        "art": "SM7 4h50a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-50a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3z|CM17 20a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM24 27h6a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2z|KM20.4 20a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM28.4 20a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM27 24l1.5 3h-3z|kM27 34v18M19 38h16M20 43h14M21 48h12M35 38l9-8M24 30v3M27 30v3M30 30v3|yM44 30V14|YM38 24c1-8 3-10 6-10s5 2 6 10l2 3H36zM42 29a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "url": "https://prague.eu/en/objevujte/astronomical-clock"
+      },
+      {
+        "id": "prague-kafka",
+        "kind": "look",
+        "name": "Kafka’s turning head",
+        "hint": "42 steel layers turn apart by day, then slide back into a face.",
+        "art": "RM24 4h18a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-18a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM18 9.8h29a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-29a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM16 21.4h32a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-32a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM11 27.2h36a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-36a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM14 38.8h29a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-29a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM16 44.6h24a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-24a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM28 50.4h15a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-15a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z|OM19 15.6h33a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-33a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM20 33h31a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-31a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z|KM20.1 24a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM16 56.5h36v3h-36z",
+        "url": "https://www.expats.cz/czech-news/article/inside-kafka-s-head-prague-s-most-famous-moving-sculpture-to-get-makeover"
+      },
+      {
+        "id": "prague-bearded-man",
+        "kind": "look",
+        "name": "The bearded man in the wall",
+        "hint": "By the river at the Old Town end. When water reached him, people knew a flood was coming.",
+        "place": "prague-charles-bridge",
+        "art": "TM5 4h54a2 2 0 0 1 2 2v36a2 2 0 0 1 -2 2h-54a2 2 0 0 1 -2 -2v-36a2 2 0 0 1 2 -2z|tM3 17h58|SM20 24a12 13 0 1 0 24 0a12 13 0 1 0 -24 0z|RM20 27c2 5 22 5 24 0 1 12-4 18-12 18s-13-6-12-18z|KM25.4 22a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM35.4 22a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z|kM24 18l5 1M40 18l-5 1M29 32h6|BM3 44c5-4 10-4 14 0s10 4 15 0 10-4 15 0 10 4 14 0v14H3z",
+        "url": "https://www.atlasobscura.com/places/bradac"
+      }
+    ]
+  }
+}

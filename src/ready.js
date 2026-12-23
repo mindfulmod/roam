@@ -498,6 +498,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   // A trick to know at one of today's stops, before setting off (src/traps.js).
   put(h < 13, 'shield', 'Heads-up', tpTodayHtml(here, d));
+  // Something small to look for, never more than a line in the fold (src/spots.js).
+  put(false, 'eye', 'To spot', spTodayHtml(here, d));
   put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
