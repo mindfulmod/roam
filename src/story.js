@@ -450,6 +450,18 @@ function renderStory(id) {
       `<div class="wrap"><section class="empty"><h1>This story isn't here.</h1><p class="muted">The link may be old, or the story is no longer shared with you.</p><a class="btn" href="#/">Start exploring</a></section></div>`;
     return;
   }
+  // On a first visit the words of its cities may still be on their way (areas, local names). The
+  // samples carry theirs with the app.
+  if (
+    !moreDone &&
+    !m.st.sample &&
+    !withCities(
+      m.cityIds,
+      () => renderStory(id),
+      () => ($('#app').innerHTML = loadingPage()),
+    )
+  )
+    return;
   storyNow = m;
   const { st, stops, days } = m;
   // Your own story is the last stage of your trip, under Trip; a friend's comes to you in the Feed.

@@ -48,14 +48,26 @@ window.firstLook = (() => {
     if (text) e.textContent = text;
     return e;
   };
+  const pageBox = (cls) => {
+    const wrap = el('div', 'wrap skel-page first-look ' + cls);
+    wrap.setAttribute('aria-busy', 'true');
+    wrap.dataset.at = location.hash;
+    return wrap;
+  };
+  // Until its words come, and for every other page, the shape of a page rather than a blank.
+  const shape = () => {
+    const wrap = pageBox('');
+    for (const cls of ['skel-hero', 'skel-line skel-title w50', 'skel-line w90', 'skel-line w70'])
+      wrap.append(el('div', 'skel ' + cls));
+    document.getElementById('app').append(wrap);
+  };
   const draw = (c) => {
     const app = document.getElementById('app');
     // The app got here first, or the person has gone somewhere else.
-    if (!c || [...app.children].some((e) => e.tagName !== 'SCRIPT')) return;
-    const wrap = el('div', 'wrap skel-page first-look' + (c.shared ? ' shared-page' : ' citypage')),
+    if (!c || app.querySelector('.first-look')?.dataset.at !== location.hash) return;
+    const wrap = pageBox(c.shared ? 'shared-page' : 'citypage'),
       hero = el('section', c.shared ? 'shared-hero' : 'cityhero'),
       words = el('div', c.shared ? 'shared-hero-copy' : 'cityherotext');
-    wrap.setAttribute('aria-busy', 'true');
     if (c.photo) {
       const img = el('img', 'photo');
       img.alt = '';
@@ -95,6 +107,7 @@ window.firstLook = (() => {
     if (!page) img.src = img.dataset.src;
     else {
       boot.remove();
+      shape();
       asked.then(draw);
     }
   };
