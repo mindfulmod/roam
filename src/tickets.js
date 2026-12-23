@@ -48,10 +48,13 @@ function tkClean(t) {
   };
 }
 function tkList() {
+  let text = '';
   try {
-    const list = JSON.parse(localStorage.getItem(TK_KEY) || '[]');
+    text = localStorage.getItem(TK_KEY) || '[]';
+    const list = JSON.parse(text);
     return (Array.isArray(list) ? list : []).map(tkClean).filter(Boolean).sort(tkOrder);
   } catch {
+    keepBad(TK_KEY, text);
     return [];
   }
 }
@@ -59,13 +62,9 @@ function tkList() {
 const tkOrder = (a, b) =>
   (a.day || '9').localeCompare(b.day || '9') || (a.at || '99').localeCompare(b.at || '99');
 function tkWrite(list) {
-  try {
-    localStorage.setItem(TK_KEY, JSON.stringify(list));
-    return true;
-  } catch {
-    toast('This browser could not keep the ticket.');
-    return false;
-  }
+  if (keepWrite(TK_KEY, JSON.stringify(list))) return true;
+  toast('This browser could not keep the ticket.');
+  return false;
 }
 // When your train or flight goes on a day, by its ticket: "11:00", or ''.
 const tkAt = (kind, day) =>
@@ -161,7 +160,10 @@ async function tkTidy() {
   tkTidied = true;
   try {
     const used = new Set(tkList().flatMap((t) => t.imgs)),
-      gone = (await tkTx('readonly', (s) => s.getAllKeys())).filter((k) => !used.has(k));
+      held = await kpHeld(),
+      gone = (await tkTx('readonly', (s) => s.getAllKeys())).filter(
+        (k) => !used.has(k) && !held.has(k) && kpOld(k),
+      );
     if (gone.length) await tkTx('readwrite', (s) => gone.forEach((k) => s.delete(k)));
   } catch {
     // Nothing to tidy without IndexedDB.

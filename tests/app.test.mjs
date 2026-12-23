@@ -303,7 +303,8 @@ test('hostile text typed into search boxes is shown as text', async () => {
 });
 
 test('hostile text in a trip backup file is shown as text after import', async () => {
-  const page = await openApp(browser, origin, { hash: '#/trip' });
+  // Something here already, so the copy asks before it comes in.
+  const page = await openApp(browser, origin, { hash: '#/trip', state: { trip: ['rome'] } });
   const backup = {
     app: 'Tandem Roads',
     schema: 1,
@@ -325,8 +326,9 @@ test('hostile text in a trip backup file is shown as text after import', async (
     });
     await page.waitForTimeout(300);
     assert.deepEqual(await injected(page), clean, 'hostile backup ran in the import prompt');
-    await page.evaluate(() => document.querySelector('[data-action="import-replace"]')?.click());
-    await page.waitForTimeout(300);
+    await page.evaluate(() => (window.before = true));
+    await page.click('[data-action="kp-swap"]');
+    await page.waitForFunction(() => !window.before && document.querySelector('.tripcover'));
     for (const hash of ['#/trip', '#/city/kyoto', '#/saved', '#/map/kyoto']) {
       await go(page, hash);
       assert.deepEqual(await injected(page), clean, 'hostile backup ran on ' + hash);

@@ -19,12 +19,12 @@ offer, and carrying a trip over), `src/sw.js` (no signal). Tests: `tests/homescr
 | Asking from inside a page | Not possible: steps are shown                                                                                                                            | `beforeinstallprompt`    |
 
 So on an iPhone the trip is copied first and pasted once in the app, by the clipboard or, past three
-million characters, a file: `{ app, schema: 2, keys, pics, photos }`. It holds everything kept under
+million bytes, a file: `{ app, schema: 2, keys, pics, photos }`. It holds everything kept under
 `tr-`, `roam-` and `rm-door:` (a new kind of note comes along by itself if it uses those names), the
 tickets' pictures and the log's photos. Never the sign-in (`tandem-session-v1`), nor trips shared with
 friends, which arrive with the sign-in. The two copies do not follow each other afterwards.
 
-"Save a backup" is a different file (schema 1): the plan alone, safe to give to a friend.
+"Save a copy" makes the same file (docs/keeping-trips.md).
 
 ## When it is offered
 

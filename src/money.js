@@ -213,11 +213,8 @@ function mnLoad() {
   }
 }
 function mnStore(list) {
-  try {
-    localStorage.setItem(MN_KEY, JSON.stringify(list.slice(-3000)));
-  } catch (e) {
+  if (!keepWrite(MN_KEY, JSON.stringify(list.slice(-3000))))
     toast('This browser can’t keep spending notes.');
-  }
 }
 // The trip's dates and where today is, or null without a start date.
 function mnTrip() {

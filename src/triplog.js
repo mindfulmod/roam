@@ -57,26 +57,50 @@ function tlClean(s) {
 const tlUid = () =>
   TL?.shared ? tsUuid() : 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function tlRead() {
+  let text = '';
   try {
-    const raw = JSON.parse(localStorage.getItem(TL_KEY) || 'null');
-    const stops = (Array.isArray(raw?.stops) ? raw.stops : [])
-      .slice(0, TL_MAX)
-      .map(tlClean)
-      .filter(Boolean);
-    return { v: 1, stops: tlSort(stops) };
+    text = localStorage.getItem(TL_KEY) || '';
+    return tlParse(text);
   } catch {
+    keepBad(TL_KEY, text);
     return { v: 1, stops: [] };
   }
 }
-function tlWrite() {
+function tlParse(text) {
+  const raw = JSON.parse(text || 'null');
+  const stops = (Array.isArray(raw?.stops) ? raw.stops : [])
+    .slice(0, TL_MAX)
+    .map(tlClean)
+    .filter(Boolean);
+  return { v: 1, stops: tlSort(stops) };
+}
+// Stops another tab logged since this one last looked are laid in, stop by stop (00-keep.js).
+function tlTake() {
   try {
-    localStorage.setItem(TL_KEY, JSON.stringify(TL.log));
+    const now = localStorage.getItem(TL_KEY);
+    if (TL.shared || !now || now === TL.raw) return false;
+    const base = tlParse(TL.raw || '').stops;
+    TL.log.stops = tlSort(merge3List(base, TL.log.stops, tlParse(now).stops, (s) => s.uid));
+    TL.raw = now;
     return true;
   } catch {
-    toast('This phone would not save the log. Free some space and try again.');
     return false;
   }
 }
+function tlWrite() {
+  tlTake();
+  const text = JSON.stringify(TL.log);
+  if (keepWrite(TL_KEY, text)) {
+    TL.raw = text;
+    return true;
+  }
+  toast('This phone would not save the log. Free some space and try again.');
+  return false;
+}
+window.addEventListener('storage', (e) => {
+  if (e.key === TL_KEY && TL && !TL.catch && !$('.modal-backdrop') && !hsBusy() && tlTake())
+    tlShow();
+});
 const tlSort = (list) =>
   list.sort((a, b) => a.date.localeCompare(b.date) || stMins(a.in) - stMins(b.in));
 // The phone's own date and time, so a day in Kyoto is Kyoto's day.
@@ -179,6 +203,7 @@ function renderTripLog(day, params = null) {
   tsWatch(false);
   const shared = tgPickLog(params);
   TL = {
+    raw: lvGet(TL_KEY),
     log: shared ? { v: 1, stops: [] } : tlRead(),
     day: validDate(day) ? day : tlToday(),
     // The day in the address, kept for drawing the page again (TL.day falls back to today).

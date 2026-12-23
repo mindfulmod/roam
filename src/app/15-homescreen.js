@@ -30,7 +30,6 @@ function hsTripDay() {
 // Before the first page is drawn.
 function hsLaunch() {
   if (!hsApp()) return;
-  if (S.trip.length) navigator.storage?.persist?.().catch(() => {});
   if (/^#?\/?$/.test(location.hash) && hsTripDay()) history.replaceState(null, '', '#/trip');
 }
 // Something half written stays where it is.

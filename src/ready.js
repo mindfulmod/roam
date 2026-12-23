@@ -277,7 +277,7 @@ function rdItems() {
     'download',
     'Offline copy',
     offReady() ? 'Kept on this phone' : 'Open the app once on wifi',
-    `<p>Pages you open stay on this phone. Save a backup too.</p><button class="btn light small" data-action="export">${icon('download')} Save a backup</button>`,
+    `<p>Pages you open stay on this phone. ${kpNote().at ? `Last copy of your trip: ${esc(kpWhen(kpNote().at))}.` : 'Save a copy of your trip too.'}</p><button class="btn light small" data-action="export">${icon('download')} Save a copy</button>`,
   );
   return rows.map((r) => ({
     ...r,

@@ -130,7 +130,8 @@ layout without changing behaviour; both builds render the same as the original.
 | `06-trip.js`            | Saving, the trip, route and day planning, the Trip page                                |
 | `07-saved-and-about.js` | The Saved page and the About and sources page                                          |
 | `08-map.js`             | The Map page                                                                           |
-| `09-backup.js`          | Trip backup files: export and import                                                   |
+| `00-keep.js`            | Two tabs at once, saves that fail, places a version does not know (docs/keeping-trips.md) |
+| `09-backup.js`          | Downloads: pins for Google My Maps, and the file picker for a copy                     |
 | `10-router.js`          | Which screen a link opens                                                              |
 | `11-ranking.js`         | Why a place ranks where it does: sources, popularity, dietary notes, stays             |
 | `12-city.js`            | City cards and the City page, with filters and shopping                                |
