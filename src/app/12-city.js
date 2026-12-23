@@ -399,6 +399,7 @@ function renderCity(id, tab = 'places') {
       () => renderCity(id, tab),
       // The name, summary and cover photo ship with the app, so the real header shows at once.
       () =>
+        $('#app > .first-look') ||
         ($('#app').innerHTML = loadingPage(
           `<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(id, '', false)}<div class="cityherotext"><div class="eyebrow">${esc(C[id].country)} · ${esc(C[id].region)}</div><h1>${esc(C[id].name)}</h1>${localName(C[id])}${cityIntro(C[id])}</div></section>`,
         )),

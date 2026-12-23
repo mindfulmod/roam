@@ -15,7 +15,7 @@ const PLACES = CITIES.flatMap((c) =>
 const DETAIL = DATA.detail || {},
   GALLERY_N = DATA.galleryN || {},
   cityLoads = {};
-const cityReady = (id) => moreDone && (!DETAIL[id] || cityLoads[id]?.done === true);
+const cityReady = (id) => codeDone && (!DETAIL[id] || cityLoads[id]?.done === true);
 function mergeCity(id, d) {
   const c = C[id],
     own = Object.fromEntries(c.items.map((x) => [x.id, x]));
@@ -29,6 +29,8 @@ function mergeCity(id, d) {
     }
   for (const [gid, list] of Object.entries(d.g || {})) GALLERY[gid] = list.map(galleryEntry);
   for (const [pid, x] of Object.entries(d.p || {})) if (PHOTO[pid]) Object.assign(PHOTO[pid], x);
+  // Its own share of the words in DATA.moreFile, for when that has not come yet.
+  if (!moreDone && d.w) mergeWords(d.w, [c]);
 }
 function loadCity(id) {
   if (cityReady(id)) return Promise.resolve();
@@ -41,7 +43,7 @@ function loadCity(id) {
           return r.json();
         })
       : null;
-    job.p = Promise.all([detail, loadMore()]).then(
+    job.p = Promise.all([detail, loadCode()]).then(
       ([d]) => {
         if (d && !job.done) mergeCity(id, d);
         job.done = true;
@@ -58,10 +60,43 @@ function loadCity(id) {
 // notes, areas, local names, links between cities, photo descriptions) in a second file, fetched
 // as soon as the app starts (scripts/build.mjs, DATA.moreFile), with the map library and the
 // rest of the app's code beside it.
-// The words land on the same objects. Every page but home waits for both (route() in
-// 10-router.js); so do city details (loadCity) and so everything that opens from them.
+// The words land on the same objects. Most pages wait for both (route() in 10-router.js). A page
+// about a city or two waits only for the code: each city's details bring its own words along, so a
+// link a friend sends opens long before the words of all the others are here.
 let moreDone = !DATA.moreFile,
-  moreJob = null;
+  codeDone = moreDone,
+  moreJob = null,
+  codeJob = null,
+  wordsCame;
+const wordsHere = new Promise((r) => (wordsCame = r));
+if (moreDone) wordsCame();
+function loadCode() {
+  if (codeDone) return Promise.resolve();
+  if (!codeJob || codeJob.failed) {
+    const job = (codeJob = {});
+    job.p = Promise.all([scriptLoad(LATE_FILE), leafletLoad()]).then(
+      () => {
+        if (codeDone) return;
+        leafletSetup();
+        codeDone = true;
+        // The header's counts, sign-in face and Trip link use code that has just arrived.
+        updateCounts();
+      },
+      (e) => {
+        job.failed = true;
+        throw e;
+      },
+    );
+  }
+  return codeJob.p;
+}
+// The rest of the words, once the page someone came for is drawn and nothing more is due for it.
+function loadMoreSoon() {
+  if (moreDone || moreJob) return;
+  Promise.allSettled(Object.values(cityLoads).map((j) => j.p)).then(() =>
+    setTimeout(() => loadMore().catch(() => {}), 300),
+  );
+}
 function loadMore() {
   if (moreDone) return Promise.resolve();
   if (!moreJob || moreJob.failed) {
@@ -71,11 +106,9 @@ function loadMore() {
       fetch(DATA.moreFile, { priority: 'high' }).then((r) =>
         r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)),
       ),
-      leafletLoad(),
-      scriptLoad(LATE_FILE),
+      loadCode(),
     ]).then(
       ([m]) => {
-        leafletSetup();
         mergeMore(m);
         worldReady();
       },
@@ -108,10 +141,9 @@ function scriptLoad(src) {
 // The map library (LEAFLET_FILE) and the feature code the home page does not use (LATE_FILE,
 // see scripts/app-files.mjs) are files of their own in the hosted build.
 const leafletLoad = () => (typeof L !== 'undefined' ? Promise.resolve() : scriptLoad(LEAFLET_FILE));
-function mergeMore(m) {
-  if (moreDone) return;
+function mergeWords(m, cities) {
   const own = {};
-  for (const c of CITIES) for (const x of c.items) own[x.id] = x;
+  for (const c of cities) for (const x of c.items) own[x.id] = x;
   for (const [id, x] of Object.entries(m.c || {})) if (C[id]) Object.assign(C[id], x);
   for (const [id, x] of Object.entries(m.i || {}))
     for (const t of [own[id], P[id]]) if (t) Object.assign(t, x);
@@ -129,9 +161,12 @@ function mergeMore(m) {
     });
   }
   Object.assign(GALLERY_N, m.g || {});
+}
+function mergeMore(m) {
+  if (moreDone) return;
+  mergeWords(m, CITIES);
   moreDone = true;
-  // The header's counts, sign-in face and Trip link use code that has just arrived.
-  updateCounts();
+  wordsCame();
   // Search reads the new words too: build its list again, and redo what is already typed.
   searchIndex = null;
   const q = $('#browse-search')?.value;

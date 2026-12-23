@@ -135,3 +135,70 @@ test('the hosted files are squeezed, and the page is not held up by its own down
     'the styles come before the other downloads are asked for',
   );
 });
+
+// A friend's link on a first visit. The words of every other city (more.*.json) never arrive
+// here, so whatever shows did not wait for them.
+const linkPage = async (hash, { holdApp = false } = {}) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'block',
+  });
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  page.on('console', (m) => {
+    if (/Content Security Policy/i.test(m.text())) page.errors.push(m.text());
+  });
+  let letApp;
+  const wait = new Promise((r) => (letApp = r));
+  await page.route(/\/more\.[0-9a-f]+\.json/, () => {});
+  if (holdApp) await page.route(/\/app\.[0-9a-f]+\.js/, (r) => wait.then(() => r.continue()));
+  await page.goto(origin + '/' + hash, { waitUntil: 'commit' });
+  return { page, letApp };
+};
+
+test('a link to a city shows its name and photo before the app, and its page before every other city', async () => {
+  const { page, letApp } = await linkPage('#/city/kyoto', { holdApp: true });
+  await page.waitForSelector('.first-look h1');
+  assert.equal(await page.innerText('.first-look h1'), 'Kyoto');
+  assert.match(await page.getAttribute('.first-look img', 'src'), /kyoto/);
+  letApp();
+  await page.waitForSelector('.citypage:not(.first-look) .placecard');
+  assert.equal(await page.locator('.first-look').count(), 0);
+  assert.equal(await page.evaluate(() => moreDone), false, 'it waited for every city');
+  assert.ok(await page.evaluate(() => C.kyoto.items.every((x) => P[x.id].summary)));
+  assert.match(await page.innerText('.citypage'), /Osaka/);
+  // A place opens too.
+  await page.evaluate(() => openPlace(C.kyoto.items[0].id));
+  await page.waitForSelector('.modal .lead');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('a shared trip link shows where it goes before the app arrives', async () => {
+  const code =
+    'z' +
+    zlib
+      .deflateRawSync(JSON.stringify({ v: 1, t: ['tokyo', 'kyoto', 'osaka', 'paris'], d: {} }))
+      .toString('base64url');
+  const { page, letApp } = await linkPage('#/t/' + code, { holdApp: true });
+  await page.waitForSelector('.first-look h1');
+  const early = await page.innerText('.first-look h1');
+  letApp();
+  await page.waitForSelector('.shared-stops');
+  assert.equal(await page.innerText('.shared-hero h1'), early);
+  assert.equal(await page.evaluate(() => moreDone), false, 'it waited for every city');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
+test('odd links fall through to the app: no such city, a broken trip', async () => {
+  for (const hash of ['#/city/atlantis', '#/city/<b>x', '#/t/zzz', '#/t/j']) {
+    const { page } = await linkPage(hash);
+    await page.waitForFunction(
+      () => typeof route === 'function' && document.querySelector('#app h1, #app h2'),
+    );
+    assert.equal(await page.locator('.first-look').count(), 0);
+    assert.deepEqual(page.errors, []);
+    await page.close();
+  }
+});

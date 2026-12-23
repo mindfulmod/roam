@@ -386,7 +386,14 @@ if (single) {
 // goes in its own small file that the app fetches when that city or one of its places opens.
 // Everything lists, search, maps, ranking and budgets need stays in the main data file.
 // The single-file build keeps everything inline so it still works offline.
+// Which cities name this one as an easy hop, so its page need not read all the others
+// (alsoFromHere in src/app/14-explore.js).
+for (const c of cities) c.from = [];
+for (const o of cities)
+  for (const x of o.connections || [])
+    cities.find((c) => c.id === x.to)?.from.push({ ...x, to: o.id });
 const CITY_DETAIL = [
+  'from',
   'seasonNote',
   'arrival',
   'cashTip',
@@ -473,7 +480,8 @@ const PHOTO_DETAIL = [
   'contextNote',
 ];
 const hash = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10);
-const detailFiles = [];
+const detailFiles = [],
+  detailOf = new Map();
 let detail, galleryN;
 if (!single) {
   detail = {};
@@ -517,10 +525,7 @@ if (!single) {
           PHOTO_DETAIL.filter((k) => !keep.includes(k)),
         );
       }
-    const text = JSON.stringify(d);
-    const name = `city/${c.id}.${hash(text)}.json`;
-    detail[c.id] = name;
-    detailFiles.push([name, text]);
+    detailOf.set(c.id, { d, ids });
   }
 }
 
@@ -636,11 +641,42 @@ if (!single) {
     const x = take(p, ['alt', 'title', 'contextNote']);
     if (Object.keys(x).length) more.p[id] = x;
   }
+  // Each city's own share of those words goes in its details file too, so a link straight to a
+  // city opens without waiting for every other city's (loadCity in src/app/01-core.js).
+  const some = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
+  for (const [id, { d, ids }] of detailOf) {
+    const w = { c: some(more.c, [id]), s: some(more.s, [id]) };
+    for (const k of ['i', 'p', 'g']) w[k] = some(more[k], ids);
+    const text = JSON.stringify({ ...d, w });
+    detail[id] = `city/${id}.${hash(text)}.json`;
+    detailFiles.push([detail[id], text]);
+  }
   delete DATA.galleryN;
   const text = JSON.stringify(more);
   moreFile = [`more.${hash(text)}.json`, text];
   DATA.moreFile = moreFile[0];
 }
+// The few words and the cover a link to a city shows first (src/first-look.js). Named by the city
+// alone: the page asks for it before it knows any file's version.
+const lookFiles = single
+  ? []
+  : cities.map((c) => {
+      const w = JSON.parse(moreFile[1]).c[c.id] || {},
+        p = photos[c.id];
+      return [
+        c.id,
+        JSON.stringify({
+          name: c.name,
+          at: `${c.country} · ${c.region}`,
+          local: w.local,
+          text: w.summary,
+          photo: p?.cm
+            ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.cm[0]}/${p.cm}/960px-${p.cm.slice(p.cm.indexOf('/') + 1)}`
+            : p?.data,
+          focus: p?.f,
+        }),
+      ];
+    });
 // Focus points travel as one string, four base-36 digits per photo ("...." where none) in the
 // order of DATA.photos: about 10 kB gzipped less than an "f" field on each photo. 01-core.js
 // puts them back as p.f before anything draws.
@@ -905,7 +941,20 @@ const js = [
   (await Promise.all(APP_FILES.map(read))).join(''),
 ];
 let html = await read('src/index.html');
+// What a link shows before the app arrives (src/first-look.js), run in the page's head.
+const firstLook = (await squeezeJs(await read('src/first-look.js')))
+  .trim()
+  .replace('__COVER__', () => photos.kyoto.data);
 html = html.replace('<!-- build:css -->', () => cssHtml);
+// The tab bar's icons are drawn into the page, so they show before the script does (it draws them
+// again, with everything else's, in iconFill).
+const { ICONS } = new Function((await read('src/app/00-icons.js')) + ';return { ICONS };')();
+html = html.replace(/(<svg class="icon" data-icon="(\w+)"[^>]*>)\s*<\/svg/g, (_, open, k) => {
+  const v = ICONS[k],
+    lane = (cls, d) => (d ? `<path class="${cls}" pathLength="1" d="${d}"/>` : ''),
+    cut = `<mask id="nav-${k}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><path d="${(v.d || '') + (v.a || '')}" fill="none" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></mask>`;
+  return `${open}${cut}<g mask="url(#nav-${k})">${lane('ln', v.d)}${lane('la', v.a)}</g>${lane('ln', v.n)}${v.m ? `<path class="lm" d="${v.m}"/>` : ''}${v.f ? `<path class="lf" d="${v.f}"/>` : ''}</svg`;
+});
 // The hosted build links the PNG icons and the web app manifest; the single file keeps only the inline SVG favicon.
 html = html.replace(
   '<!-- build:icons -->',
@@ -933,7 +982,7 @@ if (single) {
   html = html.replace(
     '<!-- build:preload -->',
     () =>
-      `<link rel="preload" as="image" href="${photos.kyoto.data}" />` +
+      `<script>${firstLook}</script>` +
       `<link rel="preload" as="font" type="font/woff2" crossorigin href="${fontFiles.at(-1)}" />` +
       files.map(([name]) => `<link rel="preload" as="script" href="${name}" />`).join(''),
   );
@@ -941,7 +990,7 @@ if (single) {
   html = html.replace(
     '<!-- build:boot -->',
     () =>
-      `<div class="wrap home" id="boot"><div class="home-cover"><section class="home-hero"><img class="photo" src="${photos.kyoto.data}" alt="" /><div class="home-hero-copy"><h1>Where to next?</h1></div></section><section class="doors"><div class="door skeleton"></div></section></div></div><script>if (!/^#?\\/?$/.test(location.hash)) document.getElementById('boot').remove();</script>`,
+      `<div class="wrap home" id="boot"><div class="home-cover"><section class="home-hero"><img class="photo" data-src="${photos.kyoto.data}" alt="" /><div class="home-hero-copy"><h1>Where to next?</h1></div></section><section class="doors"><div class="door skeleton"></div></section></div></div><script>firstLook();</script>`,
   );
 }
 
@@ -996,6 +1045,8 @@ if (single) {
   await writeFile(path.join(dist, lateFile), lateJs);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
+  await mkdir(path.join(dist, 'look'));
+  for (const [id, text] of lookFiles) await writeFile(path.join(dist, `look/${id}.json`), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
   await cp(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
   if (smallFiles.length) {

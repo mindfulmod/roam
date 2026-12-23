@@ -75,6 +75,14 @@ const deviceBare = () => {
   } catch {}
   return true;
 };
+// Pages that read nothing from cities they are not about, so they need not wait for the rest of
+// the words (loadMore): the ones people send each other.
+const LIGHT_PAGES = ['city', 't', 'compare', 'journey', 'join', 'welcome', 'signin'];
+// With a trip on this phone, parts of a page follow that trip's own cities, so it waits.
+const lightPage = () => {
+  const [page, id] = location.hash.replace(/^#\/?/, '').split(/[/?]/);
+  return !S.trip.length && LIGHT_PAGES.includes(page) && (page !== 'compare' || !!id);
+};
 function route() {
   const jump = tabJump;
   tabJump = false;
@@ -128,12 +136,26 @@ function route() {
   routePath = path;
   // At once: a smooth scroll up can be stopped partway by the page being drawn or by a hand still
   // on the trackpad.
-  if (!keep) window.scrollTo({ top: 0, behavior: 'instant' });
+  const look = $('#app > .first-look');
+  if (!keep && !look) window.scrollTo({ top: 0, behavior: 'instant' });
+  // A page about a city or a few needs only the app's code and those cities' own details, which
+  // are asked for together; everything else for every other city follows once it is drawn.
+  if (!codeDone && lightPage()) {
+    const at = location.hash;
+    if (parts[0] === 'city' && validCity(parts[1])) loadCity(parts[1]).catch(() => {});
+    if (parts[0] === 'city') skylineLoad();
+    if (!look) $('#app').innerHTML = loadingPage();
+    loadCode().then(
+      () => location.hash === at && route(),
+      () => location.hash === at && ($('#app').innerHTML = loadFailed()),
+    );
+    return;
+  }
   // On a first visit only the home page can draw before the rest of the words and code arrive
   // (loadMore in 01-core.js); any other page shows its loading shape for that moment.
   // A page that has never been used on this device (only the theme remembered) draws home at once;
   // with trips, saves or a sign-in to show, home waits too, which takes a moment from the phone.
-  if (!moreDone && (parts[0] || !deviceBare())) {
+  if (!moreDone && !lightPage() && (parts[0] || !deviceBare())) {
     const at = location.hash;
     $('#app').innerHTML = loadingPage();
     loadMore().then(
@@ -200,6 +222,7 @@ function route() {
   updateMiniCart();
   if (!keep) restoreScroll(path, jump || back);
   pageSettled(moved, !parts[0]);
+  loadMoreSoon();
 }
 
 // Screen readers (VoiceOver, TalkBack): a new page says its name. The tab title follows the

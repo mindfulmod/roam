@@ -26,9 +26,8 @@ function alsoFromHere(c) {
   const linked = new Map(
     (c.connections || []).filter((x) => validCity(x.to)).map((x) => [x.to, x]),
   );
-  for (const o of CITIES)
-    for (const x of o.connections || [])
-      if (x.to === c.id && !linked.has(o.id)) linked.set(o.id, { ...x, to: o.id });
+  // The cities that name this one (c.from, worked out by scripts/build.mjs).
+  for (const x of c.from || []) if (!linked.has(x.to)) linked.set(x.to, x);
   const near = CITIES.filter(
     (o) => o.id !== c.id && !linked.has(o.id) && (o.country === c.country || hav(c, o) < 600),
   )
