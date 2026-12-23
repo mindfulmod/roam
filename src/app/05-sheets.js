@@ -42,6 +42,8 @@ function showModal(content, label = 'Details') {
 function closeModal(how = '') {
   closeStayMap();
   closePlaceMap();
+  // The pages of a trip book are big: they go with their sheet (src/keepsake.js).
+  if (typeof ksClose === 'function') ksClose();
   $('.modal-backdrop')?.remove();
   qpCity = null;
   document.body.style.overflow = '';

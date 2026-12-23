@@ -813,6 +813,7 @@ const CSS_FILES = [
   ['src/practical.css', true],
   ['src/calendar.css', true],
   ['src/pasttrips.css', true],
+  ['src/keepsake.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],
@@ -878,6 +879,10 @@ const cssHtml =
 const SKY_SRC = 'src/skyline.js';
 const skyJs = await squeezeJs(await read(SKY_SRC));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
+// The picture and the book of a finished trip, fetched when one is made (src/wrapup.js).
+const KEEP_SRC = 'src/keepsake.js';
+const keepJs = await squeezeJs(await read(KEEP_SRC));
+const keepFile = single ? '' : `keepsake.${hash(keepJs)}.js`;
 // Leaflet, the map library, is only for map pages: the hosted build serves it as its own file
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
 const leafletJs = await read('vendor/leaflet/leaflet.js');
@@ -983,13 +988,16 @@ const js = [
   leafletJs,
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  `const KEEP_FILE = ${JSON.stringify(keepFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   // Single file: the late files' tables live with the rest (hosted: at the top of LATE_FILE).
   ...(single ? lateConsts : []),
   lateStubs,
   ...(await Promise.all(
-    FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),
+    FEATURE_FILES.filter(
+      (f) => single || (f !== SKY_SRC && f !== KEEP_SRC && !LATE_FILES.includes(f)),
+    ).map(read),
   )),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),
@@ -1093,6 +1101,7 @@ if (single) {
   await writeFile(path.join(dist, 'index.html'), html);
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
   await writeFile(path.join(dist, skyFile), skyJs);
+  await writeFile(path.join(dist, keepFile), keepJs);
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await writeFile(path.join(dist, moreFile[0]), moreFile[1]);
   await writeFile(path.join(dist, leafletFile), leafletJs);
@@ -1124,6 +1133,7 @@ if (single) {
     leafletFile,
     lateFile,
     skyFile,
+    keepFile,
     'manifest.webmanifest',
     photos.kyoto.data,
     ...fontFiles,
