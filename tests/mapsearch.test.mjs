@@ -46,6 +46,11 @@ test('searching a city shows the city first, its places next, and takes the map 
   // Clearing the box puts the world back.
   await search(page, '');
   assert.equal(await page.evaluate(() => map.getZoom()), 2);
+  // Typed a letter at a time it ends up as close in as typed at once.
+  for (const q of ['med', 'medi', 'medin', 'medina']) await search(page, q);
+  assert.ok(await near(page, 'medina'), 'typing letter by letter stopped short of Medina');
+  await search(page, '');
+  assert.equal(await page.evaluate(() => map.getZoom()), 2);
   // The start of a name offers cities only, by name on the map; a country offers its cities.
   await search(page, 'me');
   const short = await rows(page);
