@@ -2,8 +2,11 @@
 // phone and power, getting in, where to stay, getting around, eating, money, fair prices, manners, legs, after dark,
 // on your own, help, going home, festivals) folds into one tile: a drawn badge or a photo, a name
 // and one fact. A tap opens the whole card across the row; nothing is left out, only folded.
-// Tiles sit in the order a trip runs: before you go, arriving, day to day, leaving. When the city
-// is on your trip, the part that matters now comes first and says so.
+//
+// Three parts, top to bottom (which topic goes where is src/practical-fit.js):
+// 1. "Know first": emergency numbers and the serious things in short lines.
+// 2. The handful of tiles this trip needs now, the part of the trip you are in first.
+// 3. "N more topics": every other card as a slim row, by part of the trip, folded.
 //
 // Links in: ?tab=arrival&card=<key> opens one tile (card=all opens every tile), and the quick
 // guide's stamps and the Today chips (data-action qg-jump) open the tile that holds their row.
@@ -439,20 +442,44 @@ function practicalHtml(c) {
           ...PR_PHASES.filter((p) => !lead.includes(p[0])),
         ]
       : PR_PHASES;
+  const tile = (x) => prTileHtml(x, want === 'all' || want === x.key),
+    keys = fitKeys(c, tiles, now),
+    // The shown tiles run in trip order too, the part you are in first.
+    shown = order.flatMap(([ph]) => tiles.filter((x) => x.phase === ph && keys.has(x.key))),
+    rest = tiles.filter((x) => !keys.has(x.key));
   const phases = order
     .map(([ph, name]) => {
-      const xs = tiles.filter((x) => x.phase === ph);
-      if (!xs.length) return '';
-      return `<section class="pr-phase${lead.includes(ph) ? ' now' : ''}" aria-labelledby="pr-h-${ph}"><h3 class="pr-ph" id="pr-h-${ph}">${esc(name)}${ph === now ? `<span class="pr-nowtag">${icon('calendar')}${esc(PR_NOW[ph])}</span>` : ''}</h3><div class="pr-grid">${xs.map((x) => prTileHtml(x, want === 'all' || want === x.key)).join('')}</div></section>`;
+      const xs = rest.filter((x) => x.phase === ph);
+      return xs.length
+        ? `<section class="pr-phase" aria-labelledby="pr-h-${ph}"><h4 class="pr-ph" id="pr-h-${ph}">${esc(name)}</h4><div class="pr-grid">${xs.map(tile).join('')}</div></section>`
+        : '';
     })
     .join('');
-  return `<div class="pr-board" data-city="${c.id}">${phases}<div class="pr-foot"><button type="button" class="btn small light" data-action="pr-all">${icon('list')} <span>Open all</span></button></div></div>`;
+  const more = rest.length
+    ? `<details class="pr-more"${want === 'all' || rest.some((x) => x.key === want) ? ' open' : ''}><summary>${icon('list')}<span><b>${rest.length} more topic${rest.length > 1 ? 's' : ''}</b><small>${esc(prPeek(rest))}</small></span>${icon('down')}</summary>${phases}</details>`
+    : '';
+  const title = now ? 'For your trip' : 'The basics';
+  return `<div class="pr-board" data-city="${c.id}">${knowHtml(c, tiles, now)}<section class="pr-main" aria-labelledby="pr-h-main"><h3 class="pr-ph" id="pr-h-main">${title}${now ? `<span class="pr-nowtag">${icon('calendar')}${esc(PR_NOW[now])}</span>` : ''}</h3><div class="pr-grid">${shown.map(tile).join('')}</div></section>${more}<div class="pr-foot"><button type="button" class="btn small light" data-action="pr-all">${icon('list')} <span>Open all</span></button></div></div>`;
+}
+
+// A taste of what the folded list holds: "Festivals, driving, clean clothes…".
+function prPeek(rest) {
+  const first = [...new Set(rest.map((x) => x.phase))].map((ph) =>
+    rest.find((x) => x.phase === ph),
+  );
+  const names = first
+    .slice(0, 3)
+    .map((x, i) => (i ? x.title.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase()) : x.title));
+  return names.join(', ') + (rest.length > names.length ? '…' : '');
 }
 
 // Open the tile that holds an element (a row the quick guide stamps jump to, a card).
 function prOpenFor(el) {
   const t = el?.closest?.('details.pr-tile');
   if (t && !t.open) t.open = true;
+  // The tile may itself wait in the "more topics" list.
+  const more = t?.closest('details.pr-more');
+  if (more) more.open = true;
   return t;
 }
 // After the tab draws: open and show the tile a link asked for.
@@ -466,10 +493,28 @@ function prAfterRender() {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action="pr-all"]');
   if (!b) return;
-  const all = $$('.pr-board details.pr-tile'),
-    open = !all.every((d) => d.open);
-  all.forEach((d) => (d.open = open));
+  const tiles = $$('.pr-board details.pr-tile'),
+    more = $('.pr-board details.pr-more'),
+    open = !(tiles.every((d) => d.open) && (!more || more.open));
+  tiles.forEach((d) => (d.open = open));
+  if (more) more.open = open;
   b.querySelector('span').textContent = open ? 'Fold all' : 'Open all';
+});
+// A "Know first" line or chip: open its card, or the quick guide row it came from, and show it.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action="pr-go"]');
+  if (!b) return;
+  const tile = $('#pr-' + b.dataset.key),
+    row = b.dataset.row && $('#qg-' + b.dataset.row),
+    el = row || tile;
+  if (!el) return;
+  prOpenFor(el);
+  if (row?.tagName === 'DETAILS') row.open = true;
+  el.scrollIntoView({ block: row ? 'center' : 'start', behavior: smoothly() });
+  el.classList.remove('qg-flash');
+  void el.offsetWidth;
+  el.classList.add('qg-flash');
+  tile.querySelector('summary').focus({ preventScroll: true });
 });
 // A tile opened by tap: keep its bar in view (it may have moved down a row).
 document.addEventListener('click', (e) => {

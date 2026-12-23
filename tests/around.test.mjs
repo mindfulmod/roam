@@ -32,8 +32,8 @@ test('city page: Getting around card with pay, fares, apps and last ride', async
   assert.match(tiles, /≈ CA\$/);
   assert.match(tiles, /About 12:30 am/);
   assert.match(await page.textContent('.mv-apps'), /GO/);
-  // Its tile leads Day to day, and the guide's "Without a car" row sits in it, said once.
-  assert.ok(await page.$('#pr-h-days + .pr-grid > #pr-around:first-child #qg-transit'));
+  // Its tile is one of the shown ones, and the guide's "Without a car" row sits in it, said once.
+  assert.ok(await page.$('.pr-main #pr-around #qg-transit'));
   assert.equal(await page.$$eval('#qg-transit', (x) => x.length), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);

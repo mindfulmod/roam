@@ -18,8 +18,8 @@ after(async () => {
 test('Practical tab opens with the areas to stay in, a map and one ticket per area', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/kyoto?tab=arrival&card=all' });
   await page.waitForSelector('.staycard');
-  // Its tile sits in Arriving, beside Getting in, with an area's picture and the count.
-  assert.ok(await page.$('#pr-h-arrive + .pr-grid #pr-stay #city-stay'));
+  // Its tile is one of the shown ones, with an area's picture and the count.
+  assert.ok(await page.$('.pr-main #pr-stay #city-stay'));
   assert.match(await page.textContent('#pr-stay .pr-fact'), /^Downtown \+3$/);
   const names = await page.$$eval('.ws-area h4', (h) => h.map((x) => x.textContent));
   assert.equal(names.length, 4);

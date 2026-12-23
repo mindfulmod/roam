@@ -1,6 +1,7 @@
-// Browser checks for the Practical tab board (src/practical.js): every card folds into a picture
-// tile, a tap opens it across the row, links open one tile, the trip's part leads, and facts that
-// used to repeat between cards are said once. Run `npm run build` first.
+// Browser checks for the Practical tab board (src/practical.js): the topics this trip
+// needs show as picture tiles (src/practical-fit.js), serious things sit in "Know first", every
+// other card waits in "more topics"; a tap opens a card across the row, links open one, the trip's
+// part leads, and facts that used to repeat between cards are said once. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, serveDist, openApp } from './helpers.mjs';
@@ -20,9 +21,11 @@ const TRIP = {
   days: { tokyo: 3, kyoto: 2, osaka: 2 },
   startDate: '2027-07-10',
 };
-const phases = (page) => page.$$eval('.pr-ph', (hs) => hs.map((h) => h.firstChild.textContent));
+const phases = (page) =>
+  page.$$eval('.pr-more .pr-ph', (hs) => hs.map((h) => h.firstChild.textContent));
+const shown = (page) => page.$$eval('.pr-main .pr-tile', (t) => t.map((x) => x.dataset.key));
 
-test('Practical tab: picture tiles in trip order, all folded, short', async () => {
+test('Practical tab: a few tiles, the rest in trip order behind one bar', async () => {
   const page = await openApp(browser, origin, {
     hash: '#/city/tokyo?tab=arrival',
     viewport: { width: 360, height: 740 },
@@ -35,6 +38,23 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
     'Food and people',
     'Help and going home',
   ]);
+  // Just looking: the basics, eight tiles, and everything else one tap away.
+  assert.deepEqual(await shown(page), [
+    'guide',
+    'entry',
+    'wx',
+    'money',
+    'stay',
+    'around',
+    'eat',
+    'help',
+  ]);
+  const tall = (await (await page.$('.pr-board')).boundingBox()).height;
+  assert.ok(tall < 1200, String(tall));
+  assert.match(await page.textContent('.pr-more > summary'), /25 more topics/);
+  assert.equal(await page.isVisible('#pr-drone'), false);
+  await page.click('.pr-more > summary');
+  assert.equal(await page.isVisible('#pr-drone'), true);
   const keys = await page.$$eval('.pr-tile', (t) => t.map((x) => x.dataset.key));
   for (const k of [
     'guide',
@@ -76,23 +96,14 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   assert.match(await fact('manners'), /Shoes off/);
   assert.match(await fact('fair'), /Fixed prices.*Taxi: meter on/);
   assert.match(await fact('leave'), /Airport 3 h before.*Tax back: from ¥5,000/);
-  // A day runs morning to night: getting around first, after dark last.
+  // A day runs morning to night: after dark last.
   assert.deepEqual(
     await page.$$eval('#pr-h-days + .pr-grid > .pr-tile', (t) => t.map((x) => x.dataset.key)),
-    ['around', 'drive', 'loo', 'wash', 'bugs', 'legs', 'smoke', 'drone', 'safe'],
+    ['drive', 'loo', 'wash', 'bugs', 'legs', 'smoke', 'drone', 'safe'],
   );
-  // Two tiles a row on a phone; the whole board is far shorter than the cards were.
-  const [a, b] = await page.$$('#pr-h-before + .pr-grid > .pr-tile');
+  // Two tiles a row on a phone.
+  const [a, b] = await page.$$('.pr-main .pr-tile');
   assert.equal((await a.boundingBox()).y, (await b.boundingBox()).y);
-  // (1,800: Sleeping well added a row under Arriving, #374; 1,950: Driving here a row under Out
-  // and about; 2,100: Clean clothes and Bites and bugs a row there too; 2,250: If the ground
-  // shakes, a row under Help and going home in quake countries; 2,400: LGBTQ+ travellers, a row
-  // under Food and people; 2,550: A drink here and Smoking and vapes, a row under Out and
-  // about; 2,700: Food in your bag, a row under Arriving; 2,850: Holidays and days off, a row
-  // under Before you go; 3,000: When things open, a row under Food and people; 3,150: Flying a
-  // drone, a row under Out and about.)
-  const tall = (await (await page.$('.pr-board')).boundingBox()).height;
-  assert.ok(tall < 3150, String(tall));
   // A tap opens the card across the row with its own subtitle on the bar.
   await page.click('#pr-entry > summary');
   await page.waitForSelector('#qg-entry', { state: 'visible' });
@@ -105,6 +116,64 @@ test('Practical tab: picture tiles in trip order, all folded, short', async () =
   assert.equal(await page.$('.pr-tile:not([open])'), null);
   await page.click('[data-action="pr-all"]');
   assert.equal(await page.$('.pr-tile[open]'), null);
+  assert.equal(await page.isVisible('#pr-drone'), false);
+  assert.deepEqual(page.errors, []);
+});
+
+test('Practical tab: serious things stay in view, and lead to their cards', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/cairo?tab=arrival' });
+  await page.waitForSelector('.kf');
+  // The words show before any tap: visa, health, laws and the numbers to call.
+  const words = await page.innerText('.kf');
+  for (const w of [
+    /visa at the airport/,
+    /Bottled water only/,
+    /Don’t pet animals/,
+    /No vapes/,
+    /No drones/,
+    /Same-sex relations illegal/,
+    /Some medicines banned/,
+    /Local rules/,
+    /122\s*Police/,
+  ])
+    assert.match(words, w);
+  assert.ok(Boolean(await page.$('.kf-calls a[href="tel:123"]')));
+  // A chip opens its card, even one waiting in the list, or the quick guide row it came from.
+  await page.click('.kf-row:has([data-key="smoke"]) > summary');
+  await page.click('.kf-chip[data-key="smoke"]');
+  await page.waitForSelector('.pr-more[open] #pr-smoke[open] .smcard', { state: 'visible' });
+  await page.click('.kf-chip[data-row="rules"]');
+  await page.waitForSelector('#pr-guide[open] #qg-rules[open]', { state: 'visible' });
+  // A country Canada says to avoid says so here.
+  const words2 = await page.evaluate(() => {
+    const c = {
+      ...C.cairo,
+      countryGuide: { ...C.cairo.countryGuide, advisory: [3, '2026-12-01'] },
+    };
+    return knowHtml(c, prTiles(c), '');
+  });
+  assert.match(words2, /Avoid non-essential travel/);
+  assert.deepEqual(page.errors, []);
+});
+
+test('Practical tab: who is going and when brings topics up', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...TRIP, startDate: '2027-08-11', kids: 'small' },
+    hash: '#/city/tokyo?tab=arrival',
+  });
+  await page.waitForSelector('.pr-board');
+  const keys = await shown(page);
+  // Kids along, Mountain Day and festivals on these dates; no drone.
+  for (const k of ['kids', 'legs', 'hol', 'events', 'connect', 'arrive'])
+    assert.ok(keys.includes(k), k);
+  assert.ok(!keys.includes('drone'));
+  // Every topic is in one place or the other, never both, never lost.
+  const [all, unique, want] = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('.pr-tile')].map((t) => t.dataset.key);
+    return [ids.length, new Set(ids).size, prTiles(C.tokyo).length];
+  });
+  assert.equal(all, unique);
+  assert.equal(all, want);
   assert.deepEqual(page.errors, []);
 });
 
@@ -142,21 +211,22 @@ test('Practical tab: the part of the trip you are in comes first', async () => {
     await page.clock.install({ time: new Date(time) });
     await page.reload();
     await page.waitForSelector('.pr-board');
-    const r = [await phases(page), await page.textContent('.pr-phase.now .pr-nowtag')];
+    const r = [await shown(page), await page.textContent('.pr-main .pr-nowtag')];
     await page.context().close();
     return r;
   };
   let [p, tag] = await at('#/city/tokyo?tab=arrival', '2027-07-11T10:00:00');
-  assert.deepEqual(p.slice(0, 2), ['Out and about', 'Food and people']);
+  assert.equal(p[0], 'around');
+  assert.ok(p.includes('hours') && !p.includes('entry'), String(p));
   assert.match(tag, /You are here/);
   [p, tag] = await at('#/city/kyoto?tab=arrival', '2027-07-11T10:00:00');
-  assert.equal(p[0], 'Arriving');
+  assert.equal(p[0], 'arrive');
   assert.match(tag, /You arrive soon/);
   [p, tag] = await at('#/city/osaka?tab=arrival', '2027-07-18T10:00:00');
-  assert.equal(p[0], 'Help and going home');
+  assert.deepEqual(p.slice(0, 2), ['help', 'leave']);
   assert.match(tag, /Your last day/);
   [p, tag] = await at('#/city/osaka?tab=arrival', '2027-06-01T10:00:00');
-  assert.equal(p[0], 'Before you go');
+  assert.equal(p[0], 'guide');
   assert.match(tag, /Your trip is coming/);
 });
 
