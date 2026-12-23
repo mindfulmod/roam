@@ -518,7 +518,9 @@
       "pinApproximate": true,
       "venueType": "food-area",
       "cuisine": "Onsen eggs and vegetables",
-      "mustOrder": "Eggs or sweet potatoes from the shop, lowered into the spring in a net",
+      "mustOrder": [
+        "Eggs or sweet potatoes from the shop, lowered into the spring in a net"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": true,
@@ -572,7 +574,9 @@
       ],
       "venueType": "food-area",
       "cuisine": "Fresh tuna",
-      "mustOrder": "A tuna rice bowl (maguro-don)",
+      "mustOrder": [
+        "A tuna rice bowl (maguro-don)"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
@@ -626,7 +630,9 @@
       ],
       "venueType": "food-area",
       "cuisine": "Rice in pickled mustard leaves",
-      "mustOrder": "Mehari-zushi with miso soup",
+      "mustOrder": [
+        "Mehari-zushi with miso soup"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
