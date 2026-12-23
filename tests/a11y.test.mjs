@@ -165,6 +165,8 @@ test('text on phone screens is 13px or larger, never thin, never long caps', asy
 // open cannot slip under it either.
 test('no style sets text under 13px', () => {
   const ok = /^(\.atlas-label[^{]*|\.st-stamp \.date) \{$/;
+  // The same stamp date, drawn onto the keepsake's paper: units of the drawing, not of the screen.
+  const paper = (f, m) => f === 'src/keepsake.js' && m === 'font-size:7.5px';
   const found = [];
   const files = [
     ...readdirSync('src')
@@ -180,7 +182,7 @@ test('no style sets text under 13px', () => {
         if (/\{\s*$/.test(line)) sel = line.trim();
         for (const m of line.matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?([\d.]+)(px|rem|em)\b/g)) {
           const px = m[2] === 'px' ? +m[1] : m[2] === 'rem' ? m[1] * 16 : null;
-          if (px !== null && px > 0 && px < 13 && !ok.test(sel))
+          if (px !== null && px > 0 && px < 13 && !ok.test(sel) && !paper(f, m[0]))
             found.push(`${f}:${i + 1} ${sel} ${m[0]}`);
         }
       });
