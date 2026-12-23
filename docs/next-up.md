@@ -46,6 +46,15 @@ working with no signal.
   Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the
   day's train or flight. One for a place the guide does not know can be given an address ("Where is
   it?", Photon, one search a tap), kept as `spot`, so it gets a "Go" and a leave-by too.
+- **Paste a booking** (`src/booking.js`): copy a flight, train, hotel, table or entry confirmation,
+  paste it, check it, keep it. `cfRead` works it out on the phone by rules: no server, no AI, and
+  the text is never stored. "Find on the map" is its own tap and sends only the address or name.
+  What it can't settle it asks, with the choices as buttons, and keeps nothing until answered: 05/06
+  with no other clue, a "7:30" with no am or pm, a weekday that doesn't match, several times with no
+  labels. A blank name or time stays blank. There-and-back is two tickets; the same booking pasted
+  again updates its ticket. A hotel found on the map becomes the stay if its city has none.
+  The shapes it reads are in `tests/booking.test.mjs`, all invented: add one there first when a real
+  one is misread, with its names and codes changed.
 - **Bring** (`src/bring.js`): at most five things the next outing asks for, plus your own, each
   "Have" or "Don't". A "Don't" puts a bar in the header of every screen until it is "Got it",
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
