@@ -60,6 +60,8 @@ working with no signal.
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
   stay. Marks are per day in `tr-bring`, and past days are dropped.
 
+The icon on the home screen opens on Today during a trip: docs/home-screen.md.
+
 What an outing asks for comes from data the app already has: booking rules, manners, swimwear and
 trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification; the
 times can go into the phone's own calendar instead (`src/calalert.js`, docs/locked-phone-alerts.md).

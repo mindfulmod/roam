@@ -444,7 +444,7 @@ function cleanState(s) {
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
   d.checklist = Array.isArray(s.checklist)
-    ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 30)
+    ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 120)
     : [];
   return d;
 }
