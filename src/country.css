@@ -68,6 +68,22 @@
 .cn-sum b {
   color: var(--ink);
 }
+.cn-sum span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cn-sum .icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--teal);
+}
+.cnpage > .ch-pill {
+  width: max-content;
+  margin-top: 10px;
+}
 .cn-plan > .btn {
   width: 100%;
   justify-content: center;

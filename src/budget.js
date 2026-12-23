@@ -19,6 +19,9 @@ function defaultBudget() {
     style: 'thrifty',
     month: 0,
     warm: false,
+    cool: false,
+    area: '',
+    ideas: [],
   };
 }
 function cleanBudget(b) {
@@ -34,6 +37,12 @@ function cleanBudget(b) {
   const m = Math.round(Number(b.month));
   d.month = m >= 1 && m <= 12 ? m : 0;
   d.warm = b.warm === true;
+  d.cool = b.cool === true && !d.warm;
+  // Names the late files know (src/wishes.js); anything else is dropped where they are read.
+  d.area = typeof b.area === 'string' ? b.area.slice(0, 40) : '';
+  d.ideas = Array.isArray(b.ideas)
+    ? b.ideas.filter((x) => typeof x === 'string' && /^[a-z-]{2,20}$/.test(x)).slice(0, 2)
+    : [];
   return d;
 }
 // A first guess at the home city from the browser's time zone, so most people never touch it.
