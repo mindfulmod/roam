@@ -197,7 +197,7 @@ test('Practical tab: tile facts answer, with no bracket left open or sign lowere
   for (const [cid, check] of [
     ['melbourne', (f) => assert.match(f.leave, /from A\$300/)],
     ['springdale', (f) => assert.doesNotMatch(f.manners, /^Tip/)],
-    ['karbala', (f) => assert.equal(f.help, 'Call your insurer first')],
+    ['karbala', (f) => assert.equal(f.help, '911')],
   ]) {
     await page.goto(`${origin}/#/city/${cid}?tab=arrival`);
     await page.reload();

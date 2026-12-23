@@ -179,3 +179,48 @@ test('home outside Canada: a trip into Canada still gets a card', async () => {
   assert.ok(!(await page.$('.entrycard')));
   assert.deepEqual(page.errors, []);
 });
+
+test('Ready to go: a yellow fever card only where the route asks for one', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...TRIP, trip: ['lima', 'san-jose-cr'], days: { lima: 3, 'san-jose-cr': 3 } },
+    hash: '#/trip',
+  });
+  await ready(page);
+  assert.match(await row(page, 'yfcard'), /Needed for Costa Rica/);
+  assert.match(await row(page, 'yfcard'), /coming from Peru/);
+  await page.goto(origin + '/#/city/san-jose-cr?tab=arrival&card=all');
+  await page.waitForSelector('.entrycard');
+  assert.match(await page.textContent('.entrycard'), /Yellow fever card needed, coming from Peru/);
+  assert.deepEqual(page.errors, []);
+  // The other way round, nothing to carry.
+  const back = await openApp(browser, origin, {
+    state: { ...TRIP, trip: ['san-jose-cr', 'lima'], days: { lima: 3, 'san-jose-cr': 3 } },
+    hash: '#/trip',
+  });
+  await ready(back);
+  assert.equal(await back.$('input[data-checklist="rd-yfcard"]'), null);
+  assert.deepEqual(back.errors, []);
+});
+
+test('Uganda: the quarantine back in Canada shows until the rule ends', async () => {
+  const state = { ...TRIP, trip: ['kampala'], days: { kampala: 5 }, startDate: '2027-02-01' };
+  const page = await openApp(browser, origin, { state, hash: '#/trip' });
+  await page.clock.install({ time: new Date('2027-01-05T10:00:00') });
+  await page.reload();
+  await ready(page);
+  assert.match(await row(page, 'back'), /21 days of quarantine in Canada/);
+  assert.match(await row(page, 'yfcard'), /Needed for Uganda/);
+  await page.goto(origin + '/#/city/kampala?tab=arrival&card=all');
+  await page.waitForSelector('.entrycard .en-warn');
+  assert.match(await page.textContent('.entrycard .en-warn'), /until 25 Feb 2027/);
+  // Home after the last day of the rule: no row.
+  const later = await openApp(browser, origin, {
+    state: { ...state, startDate: '2027-04-01' },
+    hash: '#/trip',
+  });
+  await later.clock.install({ time: new Date('2027-01-05T10:00:00') });
+  await later.reload();
+  await ready(later);
+  assert.equal(await later.$('input[data-checklist="rd-back"]'), null);
+  assert.deepEqual([...page.errors, ...later.errors], []);
+});

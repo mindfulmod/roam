@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-23",
  "for": "Canada",
  "soon": {
   "ETIAS": {
@@ -16,7 +16,8 @@
     3,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/albania"
+   "src": "https://travel.gc.ca/destinations/albania",
+   "yf": "from"
   },
   "Argentina": {
    "need": "free",
@@ -24,7 +25,8 @@
    "pp": [
     0
    ],
-   "src": "https://travel.gc.ca/destinations/argentina"
+   "src": "https://travel.gc.ca/destinations/argentina",
+   "yfRisk": true
   },
   "Armenia": {
    "need": "evisa",
@@ -54,7 +56,8 @@
      "Seeds, soil, wood"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/australia"
+   "src": "https://travel.gc.ca/destinations/australia",
+   "yf": "from"
   },
   "Austria": {
    "need": "free",
@@ -89,7 +92,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/bahamas"
+   "src": "https://travel.gc.ca/destinations/bahamas",
+   "yf": "from"
   },
   "Belgium": {
    "need": "free",
@@ -102,7 +106,8 @@
    ],
    "soon": "ETIAS",
    "carry": "id",
-   "src": "https://travel.gc.ca/destinations/belgium"
+   "src": "https://travel.gc.ca/destinations/belgium",
+   "note": "Bring proof of travel insurance: €30,000 of cover, valid across Europe."
   },
   "Belize": {
    "need": "free",
@@ -140,7 +145,9 @@
     "url": "https://travel.gc.ca/destinations/bolivia",
     "when": "Before you fly"
    },
-   "src": "https://travel.gc.ca/destinations/bolivia"
+   "src": "https://travel.gc.ca/destinations/bolivia",
+   "yf": "ask",
+   "yfRisk": true
   },
   "Bosnia and Herzegovina": {
    "need": "free",
@@ -158,7 +165,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/botswana"
+   "src": "https://travel.gc.ca/destinations/botswana",
+   "yf": "from"
   },
   "Brazil": {
    "need": "evisa",
@@ -169,7 +177,8 @@
     0
    ],
    "carry": "copy",
-   "src": "https://travel.gc.ca/destinations/brazil"
+   "src": "https://travel.gc.ca/destinations/brazil",
+   "yfRisk": true
   },
   "Bulgaria": {
    "need": "free",
@@ -181,7 +190,8 @@
     "out"
    ],
    "soon": "ETIAS",
-   "src": "https://travel.gc.ca/destinations/bulgaria"
+   "src": "https://travel.gc.ca/destinations/bulgaria",
+   "note": "Bring proof of travel insurance: €30,000 of cover, valid across Europe."
   },
   "Cambodia": {
    "need": "evisa",
@@ -197,7 +207,8 @@
     "url": "https://arrival.gov.kh/",
     "when": "Up to 7 days before"
    },
-   "src": "https://travel.gc.ca/destinations/cambodia"
+   "src": "https://travel.gc.ca/destinations/cambodia",
+   "yf": "from"
   },
   "Canada": {
    "need": "home",
@@ -229,7 +240,8 @@
    ],
    "note": "Your hotel registers you.",
    "carry": "orig",
-   "src": "https://travel.gc.ca/destinations/china"
+   "src": "https://travel.gc.ca/destinations/china",
+   "yf": "from"
   },
   "Colombia": {
    "need": "free",
@@ -242,7 +254,10 @@
     "url": "https://apps.migracioncolombia.gov.co/pre-registro/",
     "when": "1–72 hours before you fly"
    },
-   "src": "https://travel.gc.ca/destinations/colombia"
+   "src": "https://travel.gc.ca/destinations/colombia",
+   "yf": "ask",
+   "yfRisk": true,
+   "note": "Canadians pay an entry fee, about CA$90: online first, or by credit card on arrival."
   },
   "Cook Islands": {
    "need": "free",
@@ -259,7 +274,8 @@
    "pp": [
     0
    ],
-   "src": "https://travel.gc.ca/destinations/costa-rica"
+   "src": "https://travel.gc.ca/destinations/costa-rica",
+   "yf": "from"
   },
   "Croatia": {
    "need": "free",
@@ -286,7 +302,8 @@
     "when": "Up to 72 hours before"
    },
    "carry": "id",
-   "src": "https://travel.gc.ca/destinations/cuba"
+   "src": "https://travel.gc.ca/destinations/cuba",
+   "yf": "from"
   },
   "Cyprus": {
    "need": "free",
@@ -334,7 +351,10 @@
     "url": "https://eticket.migracion.gob.do/",
     "when": "Before you fly, and again to leave"
    },
-   "src": "https://travel.gc.ca/destinations/dominican-republic"
+   "src": "https://travel.gc.ca/destinations/dominican-republic",
+   "yf": [
+    "Brazil"
+   ]
   },
   "Ecuador": {
    "need": "free",
@@ -343,7 +363,11 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/ecuador"
+   "src": "https://travel.gc.ca/destinations/ecuador",
+   "yf": [
+    "Uganda"
+   ],
+   "yfRisk": true
   },
   "Egypt": {
    "need": "evisa",
@@ -360,7 +384,8 @@
      "Binoculars"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/egypt"
+   "src": "https://travel.gc.ca/destinations/egypt",
+   "yf": "from"
   },
   "Estonia": {
    "need": "free",
@@ -382,7 +407,13 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/ethiopia"
+   "src": "https://travel.gc.ca/destinations/ethiopia",
+   "yf": [
+    "Bolivia",
+    "Brazil",
+    "Peru"
+   ],
+   "yfRisk": true
   },
   "Faroe Islands": {
    "need": "free",
@@ -400,7 +431,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/fiji"
+   "src": "https://travel.gc.ca/destinations/fiji",
+   "yf": "from"
   },
   "Finland": {
    "need": "free",
@@ -434,7 +466,8 @@
     3,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/french-polynesia"
+   "src": "https://travel.gc.ca/destinations/french-polynesia",
+   "yf": "from"
   },
   "Georgia": {
    "need": "free",
@@ -466,8 +499,14 @@
     6,
     "out"
    ],
-   "note": "Bring your yellow fever card: everyone needs it.",
-   "src": "https://travel.gc.ca/destinations/ghana"
+   "src": "https://travel.gc.ca/destinations/ghana",
+   "yf": "all",
+   "yfRisk": true,
+   "form": {
+    "name": "Health declaration",
+    "url": "https://ehds.ghs.gov.gh/",
+    "when": "Before you fly"
+   }
   },
   "Greece": {
    "need": "free",
@@ -494,7 +533,8 @@
     "url": "https://travel.gc.ca/destinations/guatemala",
     "when": "Before you fly, and again to leave"
    },
-   "src": "https://travel.gc.ca/destinations/guatemala"
+   "src": "https://travel.gc.ca/destinations/guatemala",
+   "yf": "from"
   },
   "Honduras": {
    "need": "free",
@@ -508,7 +548,8 @@
     "url": "https://travel.gc.ca/destinations/honduras",
     "when": "Before you fly, and again to leave"
    },
-   "src": "https://travel.gc.ca/destinations/honduras"
+   "src": "https://travel.gc.ca/destinations/honduras",
+   "yf": "from"
   },
   "Hong Kong SAR": {
    "need": "free",
@@ -552,13 +593,27 @@
     "in"
    ],
    "pages": 2,
-   "form": {
-    "name": "e-Arrival Card",
-    "url": "https://indianvisaonline.gov.in/earrival/",
-    "when": "Up to 72 hours before"
-   },
+   "form": [
+    {
+     "name": "e-Arrival Card",
+     "url": "https://indianvisaonline.gov.in/earrival/",
+     "when": "Up to 72 hours before"
+    },
+    {
+     "name": "Air Suvidha health form",
+     "url": "https://airsuvidha.civilaviation.gov.in",
+     "when": "Up to 24 hours before"
+    }
+   ],
    "carry": "orig",
-   "src": "https://travel.gc.ca/destinations/india"
+   "src": "https://travel.gc.ca/destinations/india",
+   "yf": "from",
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ]
   },
   "Indonesia": {
    "need": "arrival",
@@ -576,7 +631,8 @@
     "when": "Up to 72 hours before"
    },
    "carry": "orig",
-   "src": "https://travel.gc.ca/destinations/indonesia"
+   "src": "https://travel.gc.ca/destinations/indonesia",
+   "yf": "from"
   },
   "Iran": {
    "need": "visa",
@@ -585,7 +641,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/iran"
+   "src": "https://travel.gc.ca/destinations/iran",
+   "yf": "from"
   },
   "Iraq": {
    "need": "visa",
@@ -641,7 +698,8 @@
     "when": "Before you fly, or on paper",
     "optional": true
    },
-   "src": "https://travel.gc.ca/destinations/jamaica"
+   "src": "https://travel.gc.ca/destinations/jamaica",
+   "yf": "from"
   },
   "Japan": {
    "need": "free",
@@ -677,7 +735,9 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/jordan"
+   "src": "https://travel.gc.ca/destinations/jordan",
+   "yf": "from",
+   "note": "Staying over 14 days? Register with the police in the first 13."
   },
   "Kazakhstan": {
    "need": "free",
@@ -688,7 +748,8 @@
    ],
    "note": "QazETA online is free and needed from 1 July 2027.",
    "carry": "orig",
-   "src": "https://travel.gc.ca/destinations/kazakhstan"
+   "src": "https://travel.gc.ca/destinations/kazakhstan",
+   "yf": "from"
   },
   "Kenya": {
    "need": "eta",
@@ -704,7 +765,9 @@
      "Plastic bags"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/kenya"
+   "src": "https://travel.gc.ca/destinations/kenya",
+   "yf": "from",
+   "yfRisk": true
   },
   "Laos": {
    "need": "evisa",
@@ -726,7 +789,8 @@
     "out"
    ],
    "soon": "ETIAS",
-   "src": "https://travel.gc.ca/destinations/latvia"
+   "src": "https://travel.gc.ca/destinations/latvia",
+   "note": "Bring proof of travel insurance for the whole stay."
   },
   "Lithuania": {
    "need": "free",
@@ -759,7 +823,8 @@
    ],
    "pages": 2,
    "note": "Pay the visa in cash: US$, euros or ariary.",
-   "src": "https://travel.gc.ca/destinations/madagascar"
+   "src": "https://travel.gc.ca/destinations/madagascar",
+   "yf": "from"
   },
   "Malaysia": {
    "need": "free",
@@ -773,7 +838,8 @@
     "url": "https://imigresen-online.imi.gov.my/mdac/main",
     "when": "Up to 3 days before"
    },
-   "src": "https://travel.gc.ca/destinations/malaysia"
+   "src": "https://travel.gc.ca/destinations/malaysia",
+   "yf": "from"
   },
   "Maldives": {
    "need": "arrival",
@@ -796,9 +862,14 @@
     [
      "food",
      "Pork"
+    ],
+    [
+     "cloud",
+     "Vapes"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/maldives"
+   "src": "https://travel.gc.ca/destinations/maldives",
+   "yf": "from"
   },
   "Malta": {
    "need": "free",
@@ -810,7 +881,8 @@
     "out"
    ],
    "soon": "ETIAS",
-   "src": "https://travel.gc.ca/destinations/malta"
+   "src": "https://travel.gc.ca/destinations/malta",
+   "yf": "from"
   },
   "Mauritius": {
    "need": "free",
@@ -869,7 +941,8 @@
     "in"
    ],
    "pages": 3,
-   "src": "https://travel.gc.ca/destinations/namibia"
+   "src": "https://travel.gc.ca/destinations/namibia",
+   "yf": "from"
   },
   "Nepal": {
    "need": "arrival",
@@ -885,7 +958,8 @@
     "url": "https://travel.gc.ca/destinations/nepal",
     "when": "When you land"
    },
-   "src": "https://travel.gc.ca/destinations/nepal"
+   "src": "https://travel.gc.ca/destinations/nepal",
+   "yf": "from"
   },
   "Netherlands": {
    "need": "free",
@@ -933,7 +1007,14 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/nicaragua"
+   "src": "https://travel.gc.ca/destinations/nicaragua",
+   "yf": "from",
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ]
   },
   "North Macedonia": {
    "need": "free",
@@ -965,7 +1046,14 @@
    ],
    "note": "Longer than 14 days: e-visa.",
    "url": "https://evisa.rop.gov.om/",
-   "src": "https://travel.gc.ca/destinations/oman"
+   "src": "https://travel.gc.ca/destinations/oman",
+   "yf": "from",
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ]
   },
   "Panama": {
    "need": "free",
@@ -975,7 +1063,9 @@
     "out"
    ],
    "note": "Have US$500 or a credit card to show.",
-   "src": "https://travel.gc.ca/destinations/panama"
+   "src": "https://travel.gc.ca/destinations/panama",
+   "yf": "from",
+   "yfRisk": true
   },
   "Paraguay": {
    "need": "free",
@@ -984,7 +1074,13 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/paraguay"
+   "src": "https://travel.gc.ca/destinations/paraguay",
+   "yf": [
+    "Bolivia",
+    "Brazil",
+    "Peru"
+   ],
+   "yfRisk": true
   },
   "Peru": {
    "need": "free",
@@ -994,7 +1090,8 @@
     "in"
    ],
    "carry": "id",
-   "src": "https://travel.gc.ca/destinations/peru"
+   "src": "https://travel.gc.ca/destinations/peru",
+   "yfRisk": true
   },
   "Philippines": {
    "need": "free",
@@ -1008,7 +1105,8 @@
     "url": "https://etravel.gov.ph/",
     "when": "Up to 72 hours before"
    },
-   "src": "https://travel.gc.ca/destinations/philippines"
+   "src": "https://travel.gc.ca/destinations/philippines",
+   "yf": "from"
   },
   "Poland": {
    "need": "free",
@@ -1041,7 +1139,8 @@
    "pp": [
     0
    ],
-   "src": "https://travel.gc.ca/destinations/united-states"
+   "src": "https://travel.gc.ca/destinations/united-states",
+   "note": "Staying 30+ days? Register online."
   },
   "Qatar": {
    "need": "free",
@@ -1050,8 +1149,9 @@
     6,
     "out"
    ],
-   "note": "Bring health insurance Qatar accepts.",
-   "src": "https://travel.gc.ca/destinations/qatar"
+   "note": "Staying over 30 days? You need health insurance Qatar accepts.",
+   "src": "https://travel.gc.ca/destinations/qatar",
+   "yf": "from"
   },
   "Romania": {
    "need": "free",
@@ -1082,7 +1182,8 @@
      "Vapes"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/rwanda"
+   "src": "https://travel.gc.ca/destinations/rwanda",
+   "yf": "from"
   },
   "Samoa": {
    "need": "free",
@@ -1091,7 +1192,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/samoa"
+   "src": "https://travel.gc.ca/destinations/samoa",
+   "yf": "from"
   },
   "Saudi Arabia": {
    "need": "evisa",
@@ -1102,7 +1204,8 @@
     6,
     "in"
    ],
-   "src": "https://travel.gc.ca/destinations/saudi-arabia"
+   "src": "https://travel.gc.ca/destinations/saudi-arabia",
+   "yf": "from"
   },
   "Senegal": {
    "need": "free",
@@ -1111,7 +1214,9 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/senegal"
+   "src": "https://travel.gc.ca/destinations/senegal",
+   "yf": "from",
+   "yfRisk": true
   },
   "Serbia": {
    "need": "free",
@@ -1129,7 +1234,8 @@
    "pp": [
     0
    ],
-   "src": "https://travel.gc.ca/destinations/seychelles"
+   "src": "https://travel.gc.ca/destinations/seychelles",
+   "yf": "from"
   },
   "Singapore": {
    "need": "free",
@@ -1153,7 +1259,8 @@
      "Vapes"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/singapore"
+   "src": "https://travel.gc.ca/destinations/singapore",
+   "yf": "from"
   },
   "Slovakia": {
    "need": "free",
@@ -1192,7 +1299,8 @@
     "url": "https://travel.gc.ca/destinations/south-africa",
     "when": "Before you fly"
    },
-   "src": "https://travel.gc.ca/destinations/south-africa"
+   "src": "https://travel.gc.ca/destinations/south-africa",
+   "yf": "from"
   },
   "South Korea": {
    "need": "free",
@@ -1230,7 +1338,8 @@
     6,
     "out"
    ],
-   "src": "https://travel.gc.ca/destinations/sri-lanka"
+   "src": "https://travel.gc.ca/destinations/sri-lanka",
+   "yf": "from"
   },
   "Sweden": {
    "need": "free",
@@ -1291,7 +1400,8 @@
      "Plastic bags"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/tanzania"
+   "src": "https://travel.gc.ca/destinations/tanzania",
+   "yf": "from"
   },
   "Thailand": {
    "need": "free",
@@ -1312,7 +1422,8 @@
     ]
    ],
    "carry": "copy",
-   "src": "https://travel.gc.ca/destinations/thailand"
+   "src": "https://travel.gc.ca/destinations/thailand",
+   "yf": "from"
   },
   "Tunisia": {
    "need": "free",
@@ -1341,8 +1452,22 @@
     6,
     "out"
    ],
-   "note": "Bring your yellow fever card: everyone needs it.",
-   "src": "https://travel.gc.ca/destinations/uganda"
+   "src": "https://travel.gc.ca/destinations/uganda",
+   "yf": "all",
+   "yfRisk": true,
+   "back": {
+    "title": "21 days of quarantine in Canada",
+    "text": "Ebola rule: for anyone in Uganda in the 21 days before flying home",
+    "days": 21,
+    "until": "2027-02-25",
+    "url": "https://www.canada.ca/en/public-health/services/diseases/ebola/border-measures.html"
+   },
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ]
   },
   "United Arab Emirates": {
    "need": "free",
@@ -1353,7 +1478,8 @@
     "in"
    ],
    "note": "Some medicines, like codeine, need a permit first.",
-   "src": "https://travel.gc.ca/destinations/united-arab-emirates"
+   "src": "https://travel.gc.ca/destinations/united-arab-emirates",
+   "yf": "from"
   },
   "United Kingdom": {
    "need": "eta",
@@ -1410,7 +1536,13 @@
     "out"
    ],
    "carry": "copy",
-   "src": "https://travel.gc.ca/destinations/vietnam"
+   "src": "https://travel.gc.ca/destinations/vietnam",
+   "bring": [
+    [
+     "cloud",
+     "Vapes"
+    ]
+   ]
   },
   "Zimbabwe": {
    "need": "arrival",
@@ -1428,7 +1560,8 @@
      "Camouflage clothes"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/zimbabwe"
+   "src": "https://travel.gc.ca/destinations/zimbabwe",
+   "yf": "from"
   }
  }
 }

@@ -8,8 +8,9 @@ const guide = JSON.parse(await readFile(new URL('../data/guide.json', import.met
 const only = process.argv.slice(2);
 // gov.uk page names that are not just the country name in lower case with dashes.
 const UK = {
-  Bahamas: 'bahamas',
-  Czechia: 'czech-republic',
+  Bahamas: 'the-bahamas',
+  Czechia: 'czechia',
+  'Cook Islands': '',
   'Hong Kong SAR': 'hong-kong',
   'Israel and Palestine': 'israel',
   'Macau (China)': 'macao',
@@ -61,7 +62,7 @@ const page = async (url) => {
 };
 const govuk = async (name) => {
   const s = UK[name] ?? slug(name);
-  if (!s) return '(no page: this is the UK)';
+  if (!s) return '(the UK has no page for it)';
   const j = await get(`https://www.gov.uk/api/content/foreign-travel-advice/${s}`, 'json');
   return (
     `Updated ${j.public_updated_at}: ${j.details.change_description || ''}\n` +
