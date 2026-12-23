@@ -170,8 +170,9 @@ function bwTickets() {
   const days = bwPlaceDays(),
     out = [];
   for (const [id, visit] of days) {
+    if (!P[id] || !tkToBook([P[id]]).length) continue;
     const o = bwOpens(id, visit);
-    if (o && P[id]) out.push({ id, name: P[id].name, visit, ...o });
+    if (o) out.push({ id, name: P[id].name, visit, ...o });
   }
   return out.sort((a, b) => (a.open || a.by).localeCompare(b.open || b.by));
 }
@@ -230,7 +231,7 @@ function bwExtraHtml() {
     ['taxi', 'Rides in town'],
     ['bag', 'Shopping'],
   ];
-  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${tpRealHtml(places)}${
+  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${tpRealHtml(tkToBook(places))}${
     places.length
       ? `<p class="bw-free">${icon('check')}<span><b>${free} of ${places.length}</b> places: just turn up</span></p>`
       : ''

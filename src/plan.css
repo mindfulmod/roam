@@ -1065,6 +1065,8 @@
   .trippage.on .tripcover {
     margin-top: 10px;
     border: 0;
+    /* With no box left, its round corner cut into the first letter. */
+    border-radius: 0;
     background: none;
     box-shadow: none;
   }

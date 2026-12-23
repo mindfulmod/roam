@@ -117,6 +117,7 @@ function storyModel(id) {
         mins,
         by: who[s.by],
         note: s.note || '',
+        myNote: s.myNote || '',
         // Travellers see photos hidden from viewers, marked; viewers never get them.
         photos: (s.photos || [])
           .map((x, k) => ({ ...x, k }))
@@ -319,8 +320,8 @@ function stStamp(c, date, i) {
   } else {
     // Round, the country round the top arc; shape 3 has a perforated outer rim.
     const rim = shape === 3 ? country : `★ ${country} ★`,
-      size = fit(rim, 119, 13);
-    body = `<circle cx="60" cy="60" r="54"${shape === 3 ? ' class="perf"' : ''} /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M22 60a38 38 0 0 1 76 0" fill="none" stroke="none" /><text class="rim"${size < 13 ? ` style="font-size:${size}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${cityText(68, 84)}${dateText(86)}`;
+      size = fit(rim, 106, 12);
+    body = `<circle cx="60" cy="60" r="54"${shape === 3 ? ' class="perf"' : ''} /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M26 60a34 34 0 0 1 68 0" fill="none" stroke="none" /><text class="rim"${size < 13 ? ` style="font-size:${size}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${cityText(68, 84)}${dateText(86)}`;
   }
   return `<svg class="st-stamp ${ink}" viewBox="0 0 120 120" style="--tilt:${tilt}deg" role="img" aria-label="${esc(c.name)} stamp, ${esc(date)}"><g class="ink">${body}</g></svg>`;
 }
@@ -432,7 +433,7 @@ function stPicksHtml(m) {
 }
 // The end of the timeline. Reading down to it draws the whole route again on the map.
 function stEndHtml(m) {
-  return `<section class="st-end" id="st-end"><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stPicksHtml(m)}${stNextHtml(m, 'btn')}</section>`;
+  return `<section class="st-end" id="st-end"><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stPicksHtml(m)}${keepsakeDoor(m.id, m)}${stNextHtml(m, 'btn')}</section>`;
 }
 
 function renderStory(id) {
@@ -616,7 +617,7 @@ function storyCityLabels(m) {
       zIndexOffset: 2000,
     })
       .bindTooltip(
-        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} places`,
+        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
         {
           permanent: true,
           direction: 'top',

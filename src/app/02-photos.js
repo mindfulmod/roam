@@ -164,12 +164,16 @@ document.addEventListener(
         }
         img.dataset.dead = '1';
         // A place's own photo that cannot load turns into its drawing, so nothing looks broken.
-        const x = P[img.dataset.pa];
-        if (x && !img.closest('.hq,.home-hero')) {
+        const draw = () => {
+          const x = P[img.dataset.pa];
+          if (!x || !img.isConnected || img.closest('.hq,.home-hero')) return false;
           const cls = [...img.classList].filter((c) => c !== 'photo').join(' ');
           img.outerHTML = placeArt(x, cls);
-          return;
-        }
+          return true;
+        };
+        if (draw()) return;
+        // Another city's place, on a first visit: it is drawn once the places are here.
+        if (img.dataset.pa && !placesDone) loadPlaces().then(draw, () => {});
         img.removeAttribute('srcset');
         img.src = BLANK_IMG;
       }

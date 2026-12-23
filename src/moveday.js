@@ -393,14 +393,15 @@ function tvReadyRow() {
       x.setUTCDate(x.getUTCDate() + i);
       date = x.toISOString().slice(0, 10);
     }
-    moves.push({ a: d.city, b: d.to, l, date, o: tvOpens(l, date) });
+    moves.push({ a: d.city, b: d.to, l, date, o: tvOpens(l, date), held: tkRide(date) });
   });
   if (!moves.length) return null;
-  const open = moves.filter((m) => m.o?.now).length,
+  const todo = moves.filter((m) => !m.held),
+    open = todo.filter((m) => m.o?.now).length,
     rise = moves.some(
       (m) => /Nozomi/.test(m.l.line) && m.date && m.date >= TV_RISE[0] && tlToday() < TV_RISE[0],
     );
-  const later = moves
+  const later = todo
     .filter((m) => !m.o?.now && m.date)
     .map((m) => m.o?.short)
     .filter(Boolean)[0];
@@ -408,11 +409,23 @@ function tvReadyRow() {
     id: 'seats',
     ico: 'train',
     title: 'Train seats',
-    short: open ? `${open} of ${moves.length} open to book` : later || `${moves.length} to book`,
+    auto: !todo.length,
+    short: !todo.length
+      ? 'Tickets kept'
+      : open
+        ? `${open} of ${todo.length} open to book`
+        : later || `${todo.length} to book`,
     more: `<ul class="lv-list tv-seats">${moves
       .map(
         (m) =>
-          `<li>${icon(TV_ICON[m.l.by] || 'train')}<span><b>${esc(m.a.name)} → ${esc(m.b.name)} · ${esc(m.l.line)}</b><small>${esc([m.date ? tvDay(m.date) : '', m.o?.short, m.o?.more].filter(Boolean).join(' · '))}</small></span></li>`,
+          `<li>${icon(m.held ? 'check' : TV_ICON[m.l.by] || 'train')}<span><b>${esc(m.a.name)} → ${esc(m.b.name)} · ${esc(m.l.line)}</b><small>${esc(
+            (m.held
+              ? [tvDay(m.date), 'Ticket kept']
+              : [m.date ? tvDay(m.date) : '', m.o?.short, m.o?.more]
+            )
+              .filter(Boolean)
+              .join(' · '),
+          )}</small></span></li>`,
       )
       .join(
         '',

@@ -621,7 +621,8 @@ const MOOD_WORDS = {
   beach: /beach|island|snorkel|lagoon|reef|surf/g,
   quiet: /quiet|calm|slow|village|unhurried|peaceful/g,
 };
-let moreFile = null;
+let moreFile = null,
+  placesFile = null;
 if (!single) {
   const more = { c: {}, i: {}, p: {}, s: {}, g: DATA.galleryN };
   const take = (o, keys) => {
@@ -667,13 +668,59 @@ if (!single) {
     );
     if (Object.keys(x).length) more.p[id] = x;
   }
+  // The places themselves, with their photos, are most of the data, and a first visit draws home or
+  // one city without the others'. They go in a script of their own (loadPlaces in 01-core.js);
+  // each city's details carry its own share (b). Up front stay the cities, the photos of the feel
+  // paths (src/ideas.js), and the counts and dishes behind the mood pictures (src/choose.js).
+  const typesOf = (p) =>
+      p.experienceTypes?.length
+        ? p.experienceTypes
+        : [p.kind === 'eat' ? 'Food' : p.kind === 'shop' ? 'Shopping' : 'History'],
+    placeOf = Object.fromEntries(
+      cities.flatMap((c) => c.items.map((p) => [p.id, `${p.name}, ${c.name}`])),
+    ),
+    places = { i: {}, p: {}, f: '', g: DATA.gallery },
+    front = {};
+  DATA.gallery = {};
+  for (const c of cities) {
+    const see = c.items.filter((p) => p.kind === 'see'),
+      eat = c.items.filter((p) => p.kind === 'eat'),
+      are = (types) => see.filter((p) => typesOf(p).some((t) => types.includes(t))).length;
+    c.mc = [
+      eat.length + 2 * eat.filter((p) => p.michelin).length,
+      see.length,
+      are(['Nature', 'Adventure']),
+      are(['History', 'Architecture', 'Spiritual', 'Art']),
+      are(['Nature']),
+    ];
+    if (c.mood?.[0] === 3) c.dish = eat.find((p) => photos[p.id] && !photos[p.id].context)?.id;
+    if (c.fp) c.fp = c.fp.map((k) => (k >= 0 && c.items[k] ? c.items[k].id : k));
+    for (const id of [c.id, c.dish, ...(c.fp || [])]) if (photos[id]) front[id] = photos[id];
+    places.i[c.id] = c.items;
+    delete c.items;
+  }
+  // Home's way in to the sample stories shows the first one's cover.
+  const cover = Object.values(DATA.stories)[0].cover;
+  front[cover] = photos[cover];
+  for (const [id, p] of Object.entries(photos)) {
+    // The feels' own pictures ("sapporo~snow") belong to no place: they stay up front too.
+    if (id.includes('~')) front[id] = p;
+    if (!front[id]) places.p[id] = p;
+  }
+  DATA.photos = Object.fromEntries(
+    Object.entries(front).map(([id, p]) => [
+      id,
+      placeOf[id] && !p.alt ? { ...p, alt: placeOf[id] } : p,
+    ]),
+  );
   // Each city's own share of those words goes in its details file too, so a link straight to a
   // city opens without waiting for every other city's (loadCity in src/app/01-core.js).
   const some = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
   for (const [id, { d, ids }] of detailOf) {
-    const w = { c: some(more.c, [id]), s: some(more.s, [id]) };
+    const w = { c: some(more.c, [id]), s: some(more.s, [id]) },
+      b = { i: places.i[id], p: some(photos, ids), g: some(places.g, ids) };
     for (const k of ['i', 'p', 'g']) w[k] = some(more[k], ids);
-    const text = JSON.stringify({ ...d, w });
+    const text = JSON.stringify({ ...d, b, w });
     detail[id] = `city/${id}.${hash(text)}.json`;
     detailFiles.push([detail[id], text]);
   }
@@ -681,6 +728,10 @@ if (!single) {
   const text = JSON.stringify(more);
   moreFile = [`more.${hash(text)}.json`, text];
   DATA.moreFile = moreFile[0];
+  places.f = packFocus(places.p);
+  const placesText = 'DATA.places=' + asScript(places) + ';';
+  placesFile = [`places.${hash(placesText)}.js`, placesText];
+  DATA.placesFile = placesFile[0];
 }
 // The few words and the cover a link to a city shows first (src/first-look.js). Named by the city
 // alone: the page asks for it before it knows any file's version.
@@ -706,15 +757,20 @@ const lookFiles = single
 // Focus points travel as one string, four base-36 digits per photo ("...." where none) in the
 // order of DATA.photos: about 10 kB gzipped less than an "f" field on each photo. 01-core.js
 // puts them back as p.f before anything draws.
-DATA.photoF = '';
-for (const p of Object.values(DATA.photos)) {
-  DATA.photoF += p.f
-    ? p.f.map((n) => Math.round(n).toString(36).padStart(2, '0')).join('')
-    : '....';
-  delete p.f;
+function packFocus(set) {
+  let out = '';
+  for (const p of Object.values(set)) {
+    out += p.f ? p.f.map((n) => Math.round(n).toString(36).padStart(2, '0')).join('') : '....';
+    delete p.f;
+  }
+  return out;
 }
+DATA.photoF = packFocus(DATA.photos);
 // Escape "</" so data can never close the surrounding <script> tag.
-const dataJs = 'const DATA=' + JSON.stringify(DATA).replaceAll('</', '<\\/') + ';';
+function asScript(o) {
+  return JSON.stringify(o).replaceAll('</', '<\\/');
+}
+const dataJs = 'const DATA=' + asScript(DATA) + ';';
 
 // The styles, in cascade order. The hosted build sends the ones marked true (the map library and the
 // feature files in LATE_FILES) inside late.<hash>.js instead of the page, into empty <style> tags
@@ -774,6 +830,7 @@ const CSS_FILES = [
   ['src/planb.css', true],
   ['src/tickets.css', true],
   ['src/keep.css', true],
+  ['src/advice.css', true],
   ['src/journey.css', true],
   ['src/dayplan.css', true],
   ['src/sun.css', true],
@@ -813,6 +870,7 @@ const CSS_FILES = [
   ['src/practical.css', true],
   ['src/calendar.css', true],
   ['src/pasttrips.css', true],
+  ['src/keepsake.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],
@@ -878,6 +936,10 @@ const cssHtml =
 const SKY_SRC = 'src/skyline.js';
 const skyJs = await squeezeJs(await read(SKY_SRC));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
+// The picture and the book of a finished trip, fetched when one is made (src/wrapup.js).
+const KEEP_SRC = 'src/keepsake.js';
+const keepJs = await squeezeJs(await read(KEEP_SRC));
+const keepFile = single ? '' : `keepsake.${hash(keepJs)}.js`;
 // Leaflet, the map library, is only for map pages: the hosted build serves it as its own file
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
 const leafletJs = await read('vendor/leaflet/leaflet.js');
@@ -983,13 +1045,16 @@ const js = [
   leafletJs,
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  `const KEEP_FILE = ${JSON.stringify(keepFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   // Single file: the late files' tables live with the rest (hosted: at the top of LATE_FILE).
   ...(single ? lateConsts : []),
   lateStubs,
   ...(await Promise.all(
-    FEATURE_FILES.filter((f) => !skyFile || (f !== SKY_SRC && !LATE_FILES.includes(f))).map(read),
+    FEATURE_FILES.filter(
+      (f) => single || (f !== SKY_SRC && f !== KEEP_SRC && !LATE_FILES.includes(f)),
+    ).map(read),
   )),
   // The numbered parts are joined end to end, so they read exactly as one file.
   (await Promise.all(APP_FILES.map(read))).join(''),
@@ -998,7 +1063,8 @@ let html = await read('src/index.html');
 // What a link shows before the app arrives (src/first-look.js), run in the page's head.
 const firstLook = (await squeezeJs(await read('src/first-look.js')))
   .trim()
-  .replace('__COVER__', () => photos.kyoto.data);
+  .replace('__COVER__', () => photos.kyoto.data)
+  .replace('__PLACES__', () => placesFile?.[0] || '');
 html = html.replace('<!-- build:css -->', () => cssHtml);
 // The tab bar's icons are drawn into the page, so they show before the script does (it draws them
 // again, with everything else's, in iconFill).
@@ -1030,8 +1096,14 @@ if (single) {
 } else {
   files[1][1] = await squeezeJs(js.slice(2).join('\n;\n'));
   files[1][0] = `app.${hash(files[1][1])}.js`;
-  html = html.replace('<!-- build:js -->', () =>
-    files.map(([name]) => `<script defer src="${name}"></script>`).join(''),
+  // Between the cities and the app: the places, where they are due first (src/first-look.js).
+  const defer = (name) => `<script defer src="${name}"></script>`;
+  html = html.replace(
+    '<!-- build:js -->',
+    () =>
+      defer(files[0][0]) +
+      `<script>placesFirst&&document.write('${defer(placesFile[0]).replace('</', '<\\/')}')</script>` +
+      defer(files[1][0]),
   );
   html = html.replace(
     '<!-- build:preload -->',
@@ -1093,8 +1165,10 @@ if (single) {
   await writeFile(path.join(dist, 'index.html'), html);
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
   await writeFile(path.join(dist, skyFile), skyJs);
+  await writeFile(path.join(dist, keepFile), keepJs);
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await writeFile(path.join(dist, moreFile[0]), moreFile[1]);
+  await writeFile(path.join(dist, placesFile[0]), placesFile[1]);
   await writeFile(path.join(dist, leafletFile), leafletJs);
   await writeFile(path.join(dist, lateFile), lateJs);
   await mkdir(path.join(dist, 'city'));
@@ -1121,9 +1195,11 @@ if (single) {
     ...files.map(([name]) => name),
     worldFile[0],
     moreFile[0],
+    placesFile[0],
     leafletFile,
     lateFile,
     skyFile,
+    keepFile,
     'manifest.webmanifest',
     photos.kyoto.data,
     ...fontFiles,

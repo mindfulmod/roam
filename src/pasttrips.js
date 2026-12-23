@@ -315,13 +315,26 @@ function ptDraw() {
           : g.when
             ? `${ptLabel(g.when)}: which city?`
             : '';
-  $('#pt-go').innerHTML = ready
-    ? `<button class="btn cl-save" data-action="pt-save">${icon('check')}<span>${esc(names)} · ${esc(ptLabel(g.when))}</span></button>`
-    : ask
-      ? `<p class="pt-ask" role="status">${esc(ask)}</p>`
-      : ptNow.done.length
-        ? `<button class="btn cl-save" data-action="pt-end">See them on your map</button>`
-        : '';
+  // Already logged in the app: the same trip twice would count twice on the map.
+  const logged =
+    ready &&
+    !ptNow.edit &&
+    clMine().find(
+      (t) =>
+        t.src?.run &&
+        t.from <= g.when.to &&
+        t.to >= g.when.from &&
+        g.ids.every((id) => [...t.days.values()].some((x) => x.city === id)),
+    );
+  $('#pt-go').innerHTML = logged
+    ? `<p class="pt-ask" role="status">${icon('check')} You logged this trip, it’s on your map</p>`
+    : ready
+      ? `<button class="btn cl-save" data-action="pt-save">${icon('check')}<span>${esc(names)} · ${esc(ptLabel(g.when))}</span></button>`
+      : ask
+        ? `<p class="pt-ask" role="status">${esc(ask)}</p>`
+        : ptNow.done.length
+          ? `<button class="btn cl-save" data-action="pt-end">See them on your map</button>`
+          : '';
   $('#pt-found').innerHTML = list.length
     ? list
         .map((c) => {
@@ -558,7 +571,7 @@ function ptSheet(id) {
       room > 0
         ? `<label class="btn small light pt-photo">${icon('camera')} Add a photo<input class="sr-only" type="file" accept="image/*" multiple data-pt-photos="${esc(id)}"></label>`
         : ''
-    }${p.photos.length ? `<button class="btn small ghost" data-action="pt-photo-off" data-id="${esc(id)}">Remove last photo</button>` : ''}</div><h3>In a word</h3><div class="pt-words" role="group" aria-label="In a word">${WU_FEELS.map((w) => `<button class="chip${p.word === w ? ' active' : ''}" data-action="pt-word" data-id="${w}" aria-pressed="${p.word === w}">${w}</button>`).join('')}</div><h3>What did you love?</h3><div class="cl-found pt-places">${ptPlacesOf(
+    }${p.photos.length ? `<button class="btn small ghost" data-action="pt-photo-off" data-id="${esc(id)}">Remove last photo</button>` : ''}<button class="btn small ghost" data-action="keepsake" data-id="picture" data-past="${esc(id)}">${icon('download')} Make a picture</button></div><h3>In a word</h3><div class="pt-words" role="group" aria-label="In a word">${WU_FEELS.map((w) => `<button class="chip${p.word === w ? ' active' : ''}" data-action="pt-word" data-id="${w}" aria-pressed="${p.word === w}">${w}</button>`).join('')}</div><h3>What did you love?</h3><div class="cl-found pt-places">${ptPlacesOf(
       p,
     )
       .map((x) => {
