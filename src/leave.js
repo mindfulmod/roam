@@ -194,9 +194,9 @@ function lvGet(k) {
   }
 }
 function lvSet(k, v) {
+  if (v) return void keepWrite(k, v);
   try {
-    if (v) localStorage.setItem(k, v);
-    else localStorage.removeItem(k);
+    localStorage.removeItem(k);
   } catch {}
 }
 // "1:45 pm", from minutes after midnight.

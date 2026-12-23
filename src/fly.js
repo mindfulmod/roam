@@ -47,10 +47,7 @@ function flGet() {
   }
 }
 function flSet(v) {
-  try {
-    if (v) localStorage.setItem(flKey(), v);
-    else localStorage.removeItem(flKey());
-  } catch {}
+  lvSet(flKey(), v);
 }
 // "1:45 pm" from minutes after midnight (src/jetlag.js), with "about" kept short.
 const flClock = (m) => jlHour((((m % 1440) + 1440) % 1440) / 60).replace(' ', ' ');

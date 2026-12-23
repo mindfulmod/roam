@@ -263,11 +263,9 @@ document.addEventListener('click', (e) => {
         .classList.add('just-moved');
     }
   } else if (a === 'optimize') optimizeRoute();
-  else if (a === 'export') exportTrip();
+  else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'import-merge') doImport(true);
-  else if (a === 'import-replace') doImport(false);
   else if (a === 'print') {
     $$('details.daycard, details.soft-fold, details.pr-tile, details.pr-more').forEach(
       (d) => (d.open = true),
@@ -356,7 +354,7 @@ document.addEventListener('input', (e) => {
   } else if (t.id === 'choose-city-search')
     $('#choose-city-list').innerHTML = chooseCityList(t.value);
   else if (t.dataset.note) {
-    S.notes[t.dataset.note] = t.value.slice(0, 4000);
+    S.notes[t.dataset.note] = t.value.slice(0, NOTE_MAX);
     persist();
   }
 });
@@ -428,13 +426,10 @@ $('#import-file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
   if (!f) return;
   try {
-    // A whole trip carried over from Safari (src/homescreen.js) brings its pictures too.
-    if (f.size > 60e6) throw Error('This backup is too large.');
-    const back = JSON.parse(await f.text());
-    if (back?.schema === 2) await hsTake(back);
-    else importPreview(back);
+    await loadCode();
+    await kpTake(await kpOpen(f));
   } catch (err) {
-    toast(err.message || 'Could not read this backup.');
+    toast(err.message || 'Could not read this copy.');
   }
   e.target.value = '';
 });
@@ -519,7 +514,10 @@ else if (!lightPage()) loadMore().catch(() => {});
 route();
 motionStart();
 if (!storageOK)
-  setTimeout(() => toast('Browser storage is unavailable. Use Export to keep your trip.'), 500);
+  setTimeout(
+    () => toast('This browser won’t keep anything here. Try one that isn’t private.'),
+    500,
+  );
 // The offline helper keeps the app and the cities you open on this phone, so it opens with no
 // signal. Only in the hosted build (the single file works offline already) and on https. It
 // starts once the rest of the app is here too, so it copies files already downloaded instead of

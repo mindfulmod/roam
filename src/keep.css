@@ -1,0 +1,87 @@
+/* A copy of your trip, and the earlier copies (src/keep.js). The sheet itself is .ca-sheet. */
+.kp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.kp-facts li:first-child:nth-last-child(n + 2) {
+  grid-column: 1 / -1;
+}
+.kp-facts .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.kp-facts span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kp-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.kp-pick input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--teal-fill);
+}
+.kp-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.kp-ways {
+  display: grid;
+  gap: 6px;
+}
+.kp-ways small {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.kp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kp-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+.kp-list li + li {
+  border-top: 1px solid var(--line);
+}
+.kp-list p {
+  min-width: 0;
+}
+.kp-list b,
+.kp-list small {
+  display: block;
+}
+.kp-list small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.kp-list .btn {
+  flex: none;
+}
+.kp-last {
+  margin-top: 8px;
+}

@@ -381,18 +381,31 @@ const defaultState = () => ({
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   budget: defaultBudget(),
+  // What this version of the app does not know: kept as it came (00-keep.js).
+  old: {},
 });
+const STATE_KEY = 'roam-atlas-v1';
 let S = defaultState(),
-  storageOK = true;
+  storageOK = true,
+  stateRaw = null, // the text this tab last read or wrote, to tell when another tab has written
+  stateBad = false; // there was a plan, but its text could not be read
 try {
-  const s = JSON.parse(localStorage.getItem('roam-atlas-v1') || 'null');
-  if (s) S = cleanState(s);
+  stateRaw = localStorage.getItem(STATE_KEY);
 } catch (e) {
   storageOK = false;
 }
+const stateOpen = stateRaw; // as it was when the app opened, for the earlier copies (src/keep.js)
+try {
+  if (stateRaw) S = cleanState(JSON.parse(stateRaw));
+} catch (e) {
+  stateBad = true;
+  keepBad(STATE_KEY, stateRaw);
+}
 function cleanState(s) {
   if (!s || typeof s !== 'object' || Array.isArray(s)) return defaultState();
+  s = stateWithOld(s);
   const d = defaultState();
+  d.old = stateOld(s, d);
   d.saved = [...new Set(Array.isArray(s.saved) ? s.saved : [])]
     .filter(validPlace)
     .slice(0, PLACES.length);
@@ -415,7 +428,7 @@ function cleanState(s) {
       d.extra[id] = Math.min(1e9, Math.max(0, Number(s.extra[id])));
   }
   for (const id of [...CITIES.map((c) => c.id), ...PLACES.map((p) => p.id)]) {
-    if (typeof s.notes?.[id] === 'string') d.notes[id] = s.notes[id].slice(0, 4000);
+    if (typeof s.notes?.[id] === 'string') d.notes[id] = s.notes[id].slice(0, NOTE_MAX);
   }
   for (const id of CITIES.map((c) => c.id)) {
     const stay = normalStay(s.stays?.[id]);
@@ -466,12 +479,9 @@ function cleanAgreed(a, trip) {
   return out;
 }
 function persist() {
-  try {
-    localStorage.setItem('roam-atlas-v1', JSON.stringify(S));
-  } catch (e) {
-    storageOK = false;
-    toast('Browser saving is unavailable. Export your trip to keep it.');
-  }
+  stateTake();
+  const text = JSON.stringify(S);
+  if (keepWrite(STATE_KEY, text)) stateRaw = text;
   updateCounts();
   plPhoneChanged();
   offSoon();

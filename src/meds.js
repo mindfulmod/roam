@@ -40,9 +40,7 @@ function mdPicked() {
   }
 }
 function mdSetPicked(list) {
-  try {
-    localStorage.setItem('tr-meds', JSON.stringify(list));
-  } catch {}
+  lvSet('tr-meds', JSON.stringify(list));
 }
 // Medicine time at home, "08:00", or ''.
 function mdPill() {
@@ -327,9 +325,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => {
   if (e.target?.id !== 'md-pill') return;
-  try {
-    if (e.target.value) localStorage.setItem('tr-pill', e.target.value);
-    else localStorage.removeItem('tr-pill');
-  } catch {}
+  lvSet('tr-pill', e.target.value);
   mdRedraw();
 });

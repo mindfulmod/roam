@@ -123,10 +123,7 @@ function hpInsSave(cid, back, clear) {
     toast('Add the phone number from your policy');
     return;
   }
-  try {
-    if (x) localStorage.setItem(HP_INS, JSON.stringify(x));
-    else localStorage.removeItem(HP_INS);
-  } catch {}
+  lvSet(HP_INS, x ? JSON.stringify(x) : '');
   // Saving a number means the insurance is sorted: tick it in Ready to go.
   if (x && !S.checklist.includes('rd-insurance')) {
     S.checklist = [...S.checklist, 'rd-insurance'];
