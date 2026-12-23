@@ -1,0 +1,24 @@
+name: Official advice text
+
+# Prints the full Canada, UK and CDC travel pages for every country in the quick guide, to recheck
+# visas, laws, health and emergency numbers against. Run by hand.
+# The text is in the job log.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/official-advice.mjs', '.github/workflows/official-advice.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/official-advice.mjs

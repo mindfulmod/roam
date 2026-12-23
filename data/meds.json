@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-23",
   "default": {
     "rx": [1, "In its labelled box, with a copy of the prescription"],
     "adhd": [2, "Labelled box, prescription and a doctor's note. Only what the trip needs"],
@@ -157,7 +157,7 @@
       ],
       "pain": [
         3,
-        "Can count as narcotics here: declare, bring an English doctor's letter, ask the embassy first"
+        "Codeine and morphine: illegal without an OK from the Ministry of Health first, even small amounts"
       ],
       "sleep": [
         3,
@@ -167,6 +167,10 @@
         {
           "title": "CDC: travelling with restricted medicines",
           "url": "https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/traveling-with-prohibited-or-restricted-medications.html"
+        },
+        {
+          "title": "Government of Canada: Indonesia",
+          "url": "https://travel.gc.ca/destinations/indonesia"
         }
       ]
     },
@@ -266,6 +270,195 @@
         {
           "title": "GOV.UK: take medicine in or out of the UK",
           "url": "https://www.gov.uk/take-medicine-in-or-out-uk"
+        }
+      ]
+    },
+    "Georgia": {
+      "rx": [2, "Original box and a copy of the prescription, translated"],
+      "adhd": [
+        3,
+        "Strictly controlled: certified prescription and doctor’s certificate, 31 days at most. Ask the embassy first"
+      ],
+      "pain": [
+        3,
+        "Codeine without certified papers can mean jail, even shop-bought. Leave it, or ask the embassy first"
+      ],
+      "sleep": [
+        3,
+        "Strictly controlled: certified prescription and doctor’s certificate, 31 days at most. Ask the embassy first"
+      ],
+      "src": [
+        {
+          "title": "Georgian foreign ministry: bringing medications",
+          "url": "https://newyork.mfa.gov.ge/en/bringing-medications-into-georgia"
+        },
+        {
+          "title": "Government of Canada: Georgia",
+          "url": "https://travel.gc.ca/destinations/georgia"
+        }
+      ]
+    },
+    "Oman": {
+      "rx": [2, "A doctor’s report or prescription for each one, three months at most"],
+      "adhd": [
+        3,
+        "Controlled: stamped prescription or report under 6 months old, one month at most. Check with the ministry first"
+      ],
+      "pain": [
+        3,
+        "Controlled: stamped prescription or report under 6 months old, one month at most. Check with the ministry first"
+      ],
+      "sleep": [
+        3,
+        "Controlled: stamped prescription or report under 6 months old, one month at most. Check with the ministry first"
+      ],
+      "cbd": [4, "Zero tolerance for drugs"],
+      "src": [
+        {
+          "title": "Oman Ministry of Health: medications and travel",
+          "url": "https://www.moh.gov.om/en/media-center/news/medications-travel/"
+        }
+      ]
+    },
+    "Taiwan": {
+      "rx": [2, "Carry the prescription, and only the amount on it"],
+      "adhd": [
+        3,
+        "Controlled: carry the prescription, and ask Taiwan’s FDA before you go. Never by mail"
+      ],
+      "pain": [
+        3,
+        "Controlled: carry the prescription, and ask Taiwan’s FDA before you go. Never by mail"
+      ],
+      "sleep": [
+        3,
+        "Controlled: carry the prescription, and ask Taiwan’s FDA before you go. Never by mail"
+      ],
+      "cbd": [4, "Cannabis oils are illegal here, prescribed or not"],
+      "src": [
+        {
+          "title": "Taiwan FDA: travelling with controlled drugs",
+          "url": "https://www.fda.gov.tw/ENG/newsContent.aspx?id=31314"
+        },
+        {
+          "title": "Government of Canada: Taiwan",
+          "url": "https://travel.gc.ca/destinations/taiwan"
+        }
+      ]
+    },
+    "Poland": {
+      "adhd": [
+        3,
+        "If it’s a narcotic or psychotropic: a paper permit, 30 days at most, with your prescription"
+      ],
+      "pain": [
+        3,
+        "If it’s a narcotic or psychotropic: a paper permit, 30 days at most, with your prescription"
+      ],
+      "sleep": [
+        3,
+        "If it’s a narcotic or psychotropic: a paper permit, 30 days at most, with your prescription"
+      ],
+      "apply": {
+        "url": "https://www.gov.pl/web/chief-pharmaceutical-inspectorate/transport-of-narcotic-and-psychotropic-substances-necessary-for-medical-treatment-when-crossing-the-border-of-the-republic-of-poland",
+        "days": 30,
+        "name": "Poland’s drug office"
+      },
+      "src": [
+        {
+          "title": "Poland’s Chief Pharmaceutical Inspectorate",
+          "url": "https://www.gov.pl/web/chief-pharmaceutical-inspectorate/transport-of-narcotic-and-psychotropic-substances-necessary-for-medical-treatment-when-crossing-the-border-of-the-republic-of-poland"
+        }
+      ]
+    },
+    "Mauritius": {
+      "rx": [2, "Carry a copy of the prescription"],
+      "adhd": [3, "Needs an OK from the Ministry of Health before you go"],
+      "pain": [3, "Needs an OK from the Ministry of Health before you go"],
+      "sleep": [3, "Needs an OK from the Ministry of Health before you go"],
+      "src": [
+        {
+          "title": "UK travel advice: Mauritius, health",
+          "url": "https://www.gov.uk/foreign-travel-advice/mauritius/health"
+        }
+      ]
+    },
+    "Montenegro": {
+      "rx": [2, "Labelled box and prescription, six months at most"],
+      "adhd": [
+        2,
+        "Declare it at customs: a month at most, with a doctor’s certificate under 90 days old"
+      ],
+      "pain": [
+        2,
+        "Declare it at customs: a month at most, with a doctor’s certificate under 90 days old"
+      ],
+      "sleep": [
+        2,
+        "Declare it at customs: a month at most, with a doctor’s certificate under 90 days old"
+      ],
+      "src": [
+        {
+          "title": "UK travel advice: Montenegro, entry rules",
+          "url": "https://www.gov.uk/foreign-travel-advice/montenegro/entry-requirements"
+        }
+      ]
+    },
+    "Finland": {
+      "rx": [1, "In its labelled box, 90 days at most"],
+      "adhd": [2, "Narcotics: 14 days at most, with a medical certificate"],
+      "pain": [2, "Narcotics: 14 days at most, with a medical certificate"],
+      "src": [
+        {
+          "title": "Government of Canada: Finland",
+          "url": "https://travel.gc.ca/destinations/finland"
+        }
+      ]
+    },
+    "New Zealand": {
+      "rx": [2, "Declare it on the arrival card, and carry the prescription"],
+      "adhd": [2, "Declare it on the arrival card, with the prescription. All codeine counts"],
+      "pain": [2, "Declare it on the arrival card, with the prescription. All codeine counts"],
+      "sleep": [2, "Declare it on the arrival card, with the prescription"],
+      "src": [
+        {
+          "title": "UK travel advice: New Zealand, health",
+          "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/health"
+        }
+      ]
+    },
+    "Vietnam": {
+      "rx": [
+        2,
+        "Carry the prescription. Some depression pills count as controlled: 7 days at most"
+      ],
+      "adhd": [
+        3,
+        "7 days’ supply at most, with the prescription and a doctor’s letter. Need more? Ask the embassy first"
+      ],
+      "pain": [
+        3,
+        "7 days’ supply at most, with the prescription and a doctor’s letter. Need more? Ask the embassy first"
+      ],
+      "sleep": [
+        3,
+        "7 days’ supply at most, with the prescription and a doctor’s letter. Need more? Ask the embassy first"
+      ],
+      "src": [
+        {
+          "title": "UK travel advice: Vietnam, health",
+          "url": "https://www.gov.uk/foreign-travel-advice/vietnam/health"
+        }
+      ]
+    },
+    "Italy": {
+      "adhd": [2, "Declare it when you arrive: a 30-day supply at most, with the prescription"],
+      "pain": [2, "Declare it when you arrive: a 30-day supply at most, with the prescription"],
+      "sleep": [2, "Declare it when you arrive: a 30-day supply at most, with the prescription"],
+      "src": [
+        {
+          "title": "Government of Canada: Italy",
+          "url": "https://travel.gc.ca/destinations/italy"
         }
       ]
     }

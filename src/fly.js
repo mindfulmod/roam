@@ -85,14 +85,14 @@ function flOutSteps() {
 // The steps in, for the city the flight lands in.
 function flInSteps(c) {
   const abroad = flAbroad(),
-    e = abroad ? c.entry : null,
+    forms = abroad ? enForms(c.entry).filter((f) => !f.optional) : [],
     ride = typeof lvRide === 'function' ? lvRide(c) : null;
   return [
     [
       'plane',
       'On the plane',
-      e?.form && !e.form.optional
-        ? `Fill in ${e.form.name} first`
+      forms.length
+        ? `Fill in ${listNames(forms.map((f) => f.name))} first`
         : abroad
           ? 'Water, a walk now and then. Fill any card they hand out'
           : 'Water, a walk now and then',
@@ -204,7 +204,13 @@ function flSheet() {
           ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`,
         )
         .join('')}</ul>${flOwed('flight')}</details>`
-    : `${flRoad(flInSteps(c))}${abroad ? flAsk(c) : ''}${abroad && c.entry?.form ? `<ul class="en-tiles">${enFormTile(c.entry.form)}</ul>` : ''}${abroad && c.entry?.bring?.length ? `<details class="lv-fold" data-keep="fl-customs"><summary>${icon('ban')}Declare or leave home${icon('down')}</summary><ul class="en-bring">${c.entry.bring.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`).join('')}</ul></details>` : ''}<details class="lv-fold" data-keep="fl-lost"><summary>${icon('bag')}Bag not there?${icon('down')}</summary><ul class="lv-list">${[
+    : `${flRoad(flInSteps(c))}${abroad ? flAsk(c) : ''}${
+        abroad && c.entry?.form
+          ? `<ul class="en-tiles">${enForms(c.entry)
+              .map((f) => enFormTile(f))
+              .join('')}</ul>`
+          : ''
+      }${abroad && c.entry?.bring?.length ? `<details class="lv-fold" data-keep="fl-customs"><summary>${icon('ban')}Declare or leave home${icon('down')}</summary><ul class="en-bring">${c.entry.bring.map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`).join('')}</ul></details>` : ''}<details class="lv-fold" data-keep="fl-lost"><summary>${icon('bag')}Bag not there?${icon('down')}</summary><ul class="lv-list">${[
         ['sign', 'Stay in the hall', 'Baggage desk, before you leave'],
         ['receipt', 'Keep the tag sticker', 'From check-in, on your pass'],
         ['home', 'They bring it to you', 'Give your stay’s address'],
