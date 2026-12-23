@@ -385,6 +385,32 @@ test('an expired session is refreshed; a refused one signs you out', async () =>
   await page.context().close();
 });
 
+test('a slow first answer is used up by the page that waited; the next page asks again', async () => {
+  const fake = fakeBackend();
+  const am = fake.member('Am', 'am@example.test');
+  const asked = () => fake.calls.filter((c) => c.path.includes('/rpc/finish_sign_in')).length;
+  const page = await openApp(browser, origin, {
+    backend: {
+      ...fake,
+      handle: async (route) => {
+        if (route.request().url().includes('/rpc/finish_sign_in'))
+          await new Promise((r) => setTimeout(r, 2500));
+        return fake.handle(route);
+      },
+    },
+    session: fake.sessionFor(am),
+    hash: '#/me',
+  });
+  await page.waitForSelector('.acct-profile h1');
+  const before = asked();
+  await go(page, '#/account');
+  await page.waitForSelector('[data-action="acct-download"]');
+  for (let i = 0; i < 50 && asked() === before; i++) await page.waitForTimeout(100);
+  assert.equal(asked(), before + 1, 'the next page showed the old copy without asking');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('the download holds the account and this device’s data, and signing out keeps your trip', async () => {
   const fake = fakeBackend();
   const am = fake.member('Am', 'am@example.test');
