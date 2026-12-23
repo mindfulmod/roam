@@ -161,6 +161,7 @@ function renderFeel(tag, params, keep = false) {
   });
   $('#app').innerHTML =
     `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><button class="btn light small fp-surprise" data-action="feel-surprise">${icon('shuffle')} Surprise me</button><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ''}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
+    ((tag === 'pilgrimage' && typeof jnDoors === 'function' && jnDoors()) || '') +
     (good.length
       ? `<div class="fp-grid">${feelCardsHtml(good, tag, m)}</div>${later.length ? `<h2 class="fp-later">Better another time</h2><div class="fp-grid fp-grid-later">${feelCardsHtml(later, tag, m)}</div>` : ''}`
       : `<div class="fp-grid">${feelCardsHtml(list, tag, m)}</div>`) +

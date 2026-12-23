@@ -1,0 +1,514 @@
+/* Hajj and Umrah (src/journey.js): the plan, one rite at a time, and the counter. Quiet on purpose. */
+.jn-page {
+  max-width: 760px;
+  padding-top: 12px;
+}
+.jn-page > h2 {
+  margin: 30px 0 10px;
+  font-size: 26px;
+}
+.jn-seg {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--teal2);
+}
+.jn-seg a {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 11px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.jn-seg a[aria-current] {
+  background: var(--teal-fill);
+  color: #fff;
+}
+.jn-hero .jn-moon {
+  font-size: 14px;
+}
+.jn-note,
+.jn-all,
+.jn-miqat,
+.jn-when {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  line-height: 1.45;
+}
+.jn-page :is(.jn-note, .jn-all, .jn-miqat, .jn-when) > .icon,
+.jn-sheet :is(.jn-note, .jn-all, .jn-miqat, .jn-when) > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+.jn-note {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.jn-note.bad {
+  border: 1.5px solid var(--teal-fill);
+}
+.jn-note a {
+  text-decoration: underline;
+}
+.jn-fold {
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.jn-fold > summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+}
+.jn-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.jn-fold > summary > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.jn-fold > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+}
+.jn-fold[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.jn-fold > summary small {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-fold[open] {
+  padding-bottom: 14px;
+}
+.jn-field {
+  padding: 10px 0;
+}
+.jn-field h3,
+.jn-sheet h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.jn-field p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.jn-chips .chip {
+  min-height: 44px;
+}
+.jn-field input[type='date'] {
+  width: 100%;
+  max-width: 260px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+a.nu-main {
+  text-decoration: none;
+}
+.jn-chips.chips {
+  mask-image: none;
+  -webkit-mask-image: none;
+  margin: 0;
+  padding: 0;
+}
+.jn-before .qg-top h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.jn-plan {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin-top: 16px;
+}
+.jn-plan small,
+.jn-calm {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.jn-calm {
+  margin: 14px 0 0;
+}
+
+/* The days: a plain list down the page, the rite you are at filled in. */
+.jn-day {
+  margin-top: 18px;
+}
+.jn-day header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.jn-day h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.jn-day header span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-day ol {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  list-style: none;
+}
+.jn-day li + li {
+  border-top: 1px solid var(--line);
+}
+.jn-day li button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.jn-day li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.jn-day li i .icon {
+  width: 22px;
+  height: 22px;
+}
+.jn-day li button > span:not(.sr-only) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.jn-day li em {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+}
+.jn-day li :is(small, time) {
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-day li time {
+  flex: 0 1 auto;
+  max-width: 34%;
+  text-align: right;
+}
+.jn-day li:is(.now, .key) i {
+  background: var(--teal-fill);
+  color: #fff;
+}
+.jn-day li.now time {
+  color: var(--teal);
+  font-weight: 650;
+}
+.jn-day li.done i {
+  background: var(--teal2);
+  color: var(--teal);
+}
+.jn-day li.done b {
+  font-weight: 450;
+}
+.jn-pack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-pack label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+.jn-pack input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--teal-fill);
+}
+.jn-pack .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+
+/* One rite */
+.modalcontent.jn-sheet {
+  max-width: 620px;
+}
+.jn-sheet h2 {
+  font-size: 30px;
+}
+.jn-sheet h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+.jn-sub {
+  margin: 0;
+  color: var(--muted);
+}
+.jn-do {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: do;
+}
+.jn-do li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.45;
+  counter-increment: do;
+}
+.jn-do li::before {
+  content: counter(do);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 650;
+}
+.jn-miqat b {
+  display: block;
+}
+.jn-dua {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.jn-dua figcaption {
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-dua p {
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+.jn-dua [lang='ar'] {
+  font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  font-size: 24px;
+  line-height: 1.9;
+}
+.jn-la {
+  font-style: italic;
+}
+.jn-no,
+.jn-kit {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-no li,
+.jn-kit li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+.jn-no .icon,
+.jn-kit .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.jn-diff + .jn-diff {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.jn-diff h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.jn-diff ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-diff li {
+  display: grid;
+  gap: 1px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--teal2);
+  line-height: 1.4;
+}
+.jn-diff li.mine {
+  box-shadow: inset 0 0 0 1.5px var(--teal-fill);
+}
+.jn-src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.jn-src a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.jn-foot {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.jn-foot .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Seven rounds: one big target, for a thumb in a crowd. */
+.jn-count {
+  display: grid;
+  justify-items: center;
+  margin-top: 18px;
+}
+.jn-ring {
+  display: grid;
+  place-content: center;
+  width: 176px;
+  height: 176px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--white) 86%, transparent 87%),
+    conic-gradient(var(--teal-fill) calc(var(--p) * 1%), var(--line) 0);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.jn-ring b {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+.jn-ring small {
+  color: var(--muted);
+  font-size: 16px;
+}
+.jn-ring.full {
+  opacity: 1;
+  cursor: default;
+}
+.jn-count p {
+  margin: 10px 0 0;
+  font-weight: 650;
+}
+.jn-count-acts {
+  display: flex;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+/* The doors on Mecca, Medina, the pilgrimage feel and in search */
+.jn-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.jn-doors a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.jn-doors span {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+}
+.jn-doors small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.jn-doors .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+@media (max-width: 600px) {
+  .jn-doors {
+    margin-inline: 16px;
+  }
+  .wrap .jn-doors {
+    margin-inline: 0;
+  }
+}

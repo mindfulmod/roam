@@ -51,11 +51,13 @@ function brOuting(e, today) {
     name: e.title,
     ico: e.ico,
     ticket: e.ticket || null,
+    needs: e.needs || null, // a rite brings its own list (src/journey.js)
     at: e.at == null ? null : e.at % 1440,
   };
 }
 // The things one outing asks for, the ones you can't get in without first: [{ id, ico, t }].
 function brNeeds(o) {
+  if (o.needs) return o.needs;
   const out = [],
     add = (id, ico, t) => out.some((x) => x.id === id) || out.push({ id, ico, t });
   // Parting for a while: what you can't borrow from the others.
@@ -207,7 +209,8 @@ const BR_SHOP = {
   sunhat: 'pharmacy',
   charger: 'electronics store',
 };
-const BR_NO_SHOP = /^(roomkey|staykey|battery|bags|passport)$/;
+const BR_NO_SHOP =
+  /^(roomkey|staykey|battery|bags|passport|rk-(passport|permit|card|stones\d+|meet))$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),
@@ -220,7 +223,7 @@ function brSortHtml() {
         : BR_NO_SHOP.test(x.id)
           ? ''
           : external(
-              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BR_SHOP[x.id] || x.t} near me`)}`,
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BR_SHOP[x.id] || jnShop(x.id) || x.t} near me`)}`,
               `${icon('search')} Buy nearby`,
               'btn light small',
             );

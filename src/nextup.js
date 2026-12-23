@@ -142,6 +142,9 @@ function nuPick(dates, now = new Date()) {
     (e) => e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)) && !been.has(e.place),
   );
   if (next && Math.min(next.by ?? next.at, next.at) - mins <= NU_NEAR) return next;
+  // On Hajj or an Umrah, the rite you are at, or the next one (src/journey.js).
+  const rite = jnNext(today, mins);
+  if (rite && (rite.at == null || rite.at < 1440)) return rite;
   const stop = mins < NU_STOPS_UNTIL && items.find((p) => !been.has(p.id) && !crShutOn(p, today));
   // A stop with a time still to come says so, however far off it is.
   const own = stop && events.find((e) => e.place === stop.id && e.at > mins - NU_GRACE);
@@ -161,9 +164,13 @@ function nuPick(dates, now = new Date()) {
   day.setUTCDate(day.getUTCDate() + 1);
   const iso = day.toISOString().slice(0, 10),
     then = list[tpDays(dates.first, iso)];
-  if (!then) return null;
+  if (!then) return rite;
   const base = nuPoint(S.stays[then.city.id]);
-  return nuTimed(dates, list, iso, 1440, base).sort((a, b) => a.at - b.at)[0] || null;
+  return (
+    [...nuTimed(dates, list, iso, 1440, base), ...(rite ? [rite] : [])].sort(
+      (a, b) => a.at - b.at,
+    )[0] || null
+  );
 }
 const nuId = (e) => e.ticket?.id || e.place || e.id || `${e.ico}${e.at}`;
 
@@ -193,9 +200,11 @@ function nuHtml() {
   return `<div class="nu" id="nu" role="group" aria-label="Next up">${
     e.ticket
       ? `<button type="button" class="nu-main" data-action="tk-show" data-id="${e.ticket.id}">${body}</button>`
-      : e.place
-        ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
-        : `<div class="nu-main">${body}</div>`
+      : e.rite
+        ? `<a class="nu-main" href="${esc(e.rite)}">${body}</a>`
+        : e.place
+          ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
+          : `<div class="nu-main">${body}</div>`
   }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="Done, show what's next">${icon('check')}<span>Done</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
