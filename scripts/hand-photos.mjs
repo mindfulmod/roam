@@ -67,7 +67,7 @@ async function api(params) {
   for (let i = 1; ; i++) {
     const j = await (await get(url))?.json();
     if (!j?.error) return j;
-    if (i >= 6) throw new Error(`${j.error.code} ${url}`);
+    if (i >= 3) throw new Error(`${j.error.code} ${url}`);
     await sleep(1500 * 2 ** i);
   }
 }
@@ -121,6 +121,24 @@ const usable = (r) =>
   r.width / r.height >= 0.45 &&
   r.width / r.height <= 2.6;
 async function search(q, n = 12) {
+  // "wiki:<article>": the photos an English Wikipedia article uses, without Commons' search.
+  if (q.startsWith('wiki:')) {
+    const url =
+      'https://en.wikipedia.org/w/api.php?' +
+      new URLSearchParams({
+        format: 'json',
+        formatversion: '2',
+        action: 'query',
+        redirects: '1',
+        prop: 'images',
+        titles: q.slice(5),
+        imlimit: '100',
+      });
+    const j = await (await get(url))?.json();
+    return (j?.query?.pages?.[0]?.images || [])
+      .map((x) => x.title.replace(/^File:/, ''))
+      .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !BAD.test(f));
+  }
   const j = await api({
     action: 'query',
     list: 'search',
@@ -336,12 +354,12 @@ for (const id of want) {
     p.wiki && p.wiki !== p.name ? p.wiki : null,
     p.name,
     ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).replace(/\s*\(.*\)$/, '')),
-  ].filter(Boolean);
+  ].filter((q) => q && (!request.wikiOnly || q.startsWith('wiki:')));
   const seen = new Set();
   const found = [];
   for (const q of [...new Set(qs)])
     for (const f of await search(q, 10)) if (!seen.has(f)) (seen.add(f), found.push(f));
-  if (p.lat && !p.cover)
+  if (p.lat && !p.cover && !request.wikiOnly)
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);

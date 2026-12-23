@@ -44,7 +44,7 @@ async function api(params) {
   for (let i = 0; ; i++) {
     const j = await (await get(u)).json();
     if (!j.error) return j;
-    if (i >= 5) throw Error(`${j.error.code} ${u}`);
+    if (i >= 2) throw Error(`${j.error.code} ${u}`);
     await sleep(3000 * 2 ** i);
   }
 }
@@ -67,6 +67,32 @@ function infoRow(page) {
     description: strip(m.ImageDescription?.value).slice(0, 220),
     free: FREE.test(license),
   };
+}
+// "wiki:<article>" lists the photos an English Wikipedia article uses. Editors chose those, and it
+// spares Commons' search, which is often too busy to answer.
+async function articlePhotos(title) {
+  const u = new URL('https://en.wikipedia.org/w/api.php');
+  for (const [k, v] of Object.entries({
+    format: 'json',
+    formatversion: 2,
+    action: 'query',
+    redirects: 1,
+    generator: 'images',
+    titles: title,
+    gimlimit: 100,
+    prop: 'imageinfo',
+    iiprop: 'url|size|extmetadata',
+    iiurlwidth: 360,
+  }))
+    u.searchParams.set(k, v);
+  const d = await (await get(u)).json();
+  return (d.query?.pages || [])
+    .filter((p) => p.imagerepository === 'shared' && /\.(jpe?g|png|webp)$/i.test(p.title))
+    .map(infoRow)
+    .filter((x) => {
+      const r = x ? x.width / x.height : 0;
+      return x && x.free && x.width >= 1400 && r >= 1.25 && r <= 2.1;
+    });
 }
 async function search(q, quality) {
   const filter = quality
@@ -96,11 +122,17 @@ async function candidates() {
     const seen = new Set(),
       list = [];
     for (const q of queries) {
-      let rows = await search(q, true);
-      if (rows.length < 3) rows = rows.concat(await search(q, false));
-      let taken = 0; // at most 5 a search, so one search can't fill the sheet
+      const wiki = q.startsWith('wiki:');
+      let rows = [];
+      try {
+        rows = wiki ? await articlePhotos(q.slice(5)) : await search(q, true);
+        if (!wiki && rows.length < 3) rows = rows.concat(await search(q, false));
+      } catch (e) {
+        console.warn(`${city}: "${q}" failed: ${e.message.slice(0, 120)}`);
+      }
+      let taken = 0; // a few a search, so one search can't fill the sheet
       for (const r of rows) {
-        if (seen.has(r.title) || list.length >= 12 || taken >= 5) continue;
+        if (seen.has(r.title) || list.length >= 16 || taken >= 8) continue;
         seen.add(r.title);
         taken++;
         list.push({ ...r, query: q });
