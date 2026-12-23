@@ -258,10 +258,7 @@ function enPassEnd() {
   }
 }
 function enPassSave(v) {
-  try {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) localStorage.setItem(EN_PASS, v);
-    else localStorage.removeItem(EN_PASS);
-  } catch {}
+  lvSet(EN_PASS, /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
 }
 
 // Three rows for Ready to go. ours=false keeps only what holds for every passport.

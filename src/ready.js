@@ -277,7 +277,7 @@ function rdItems() {
     'download',
     'Offline copy',
     offReady() ? 'Kept on this phone' : 'Open the app once on wifi',
-    `<p>Pages you open stay on this phone. Save a backup too.</p><button class="btn light small" data-action="export">${icon('download')} Save a backup</button>`,
+    `<p>Pages you open stay on this phone. ${kpNote().at ? `Last copy of your trip: ${esc(kpWhen(kpNote().at))}.` : 'Save a copy of your trip too.'}</p><button class="btn light small" data-action="export">${icon('download')} Save a copy</button>`,
   );
   return rows.map((r) => ({
     ...r,
@@ -306,10 +306,13 @@ function rdReadyHtml(dates) {
     left = dates ? tpDays(dates.today, dates.first) : null,
     done = rows.filter((r) => r.done).length,
     order = [...rows].sort((a, b) => a.done - b.done || b.due - a.due),
-    ring = `<span class="rd-ring" style="--p:${Math.round((done / rows.length) * 100)}" role="img" aria-label="${done} of ${rows.length} ready"><b>${done}</b><small>/${rows.length}</small></span>`,
+    // Before there are dates nothing is due, so nothing is counted either.
+    ring = !dates
+      ? `<span class="rd-ring rd-idle" aria-hidden="true">${icon('check')}</span>`
+      : `<span class="rd-ring" style="--p:${Math.round((done / rows.length) * 100)}" role="img" aria-label="${done} of ${rows.length} ready"><b>${done}</b><small>/${rows.length}</small></span>`,
     when =
       left == null
-        ? 'Add dates to see when'
+        ? 'Starts once you pick dates'
         : left === 0
           ? 'Today!'
           : left === 1
@@ -529,7 +532,9 @@ function rdMoment(here, d, i, date, arriving) {
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
-  put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  // A travel day's own road has it at its last step.
+  if (!(travel && tvShow(d.city, d.to)))
+    put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).

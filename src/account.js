@@ -4,8 +4,6 @@
 //
 // What is shown comes from the database, which decides what each person may see (see
 // docs/data-model.md); this file only lays it out. Other people's words are always escaped.
-let ACCT = null,
-  acctJob = null;
 const ACCT_FLOW = 'tandem-signin-v1';
 const ACCT_COLORS = ['#c2562b', '#2f6fa8', '#7a4fa3', '#165b4e', '#b0429f', '#a9820c'];
 const ACCT_EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@.]{2,}$/;
@@ -54,64 +52,6 @@ function acctTripCity(title) {
   return top(CITIES.filter((c) => PHOTO[c.id] && named(c.country)))?.id || '';
 }
 
-function acctForget() {
-  ACCT = null;
-  acctJob = null;
-}
-// Who you are and who your people are, fetched after sign-in and kept for a short while.
-// `finish_sign_in()` with no invite changes nothing for a member: it reports where you stand.
-function acctLoad(fresh = false) {
-  if (!bkSignedIn()) return Promise.resolve(null);
-  if (ACCT && !fresh && Date.now() - ACCT.at < 30000) return Promise.resolve(ACCT);
-  if (acctJob) return acctJob;
-  const id = bkMyId();
-  const job = (acctJob = (async () => {
-    const st = await bkRpc('finish_sign_in');
-    if (!st.ok) throw st;
-    const out = {
-      at: Date.now(),
-      id,
-      member: st.data?.member === true,
-      admin: st.data?.admin === true,
-      leaving: st.data?.leaving || null,
-      me: null,
-      people: [],
-      invites: [],
-      reports: null,
-    };
-    if (out.member) {
-      const [me, priv, people, invites, reports] = await Promise.all([
-        bkRows('profiles', `select=id,display_name,home_city,bio,created_at&id=eq.${id}`),
-        bkRows('account_private', `select=travel_style,delete_after&id=eq.${id}`),
-        bkRpc('my_people'),
-        bkRows(
-          'friend_invites',
-          'select=id,note,created_at,expires_at,used_by,used_at&order=created_at.desc&limit=40',
-        ),
-        out.admin ? bkRpc('admin_reports', { p_status: 'open' }) : null,
-      ]);
-      for (const r of [me, priv, people, invites]) if (!r.ok) throw r;
-      const p = me.data?.[0];
-      if (p)
-        out.me = {
-          id,
-          name: p.display_name,
-          home: p.home_city || '',
-          line: p.bio || '',
-          joined: p.created_at,
-          style: Array.isArray(priv.data?.[0]?.travel_style) ? priv.data[0].travel_style : [],
-        };
-      out.people = (people.data || []).filter((x) => BK_UUID.test(x.id || ''));
-      out.invites = (invites.data || []).filter((x) => BK_UUID.test(x.id || ''));
-      out.reports = reports?.ok ? reports.data || [] : null;
-    }
-    if (bkMyId() === id) ACCT = out;
-    return out;
-  })().finally(() => {
-    if (acctJob === job) acctJob = null;
-  }));
-  return job;
-}
 // Draws a signed-in page once your data is here: at once from what is kept, then again when a
 // fresh copy arrives. `draw(acct)` returns the page's HTML.
 function acctPage(nav, title, draw) {
@@ -126,6 +66,11 @@ function acctPage(nav, title, draw) {
       accountDrawn();
       if (nav === 'feed') socFeedReady();
     };
+  // Asked for as the app opened, moments ago: the first page to draw needs no second copy.
+  if (ACCT?.opening && Date.now() - ACCT.at < 10000) {
+    ACCT.opening = false;
+    return paint();
+  }
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
   acctLoad(Boolean(ACCT)).then(paint, (r) => {

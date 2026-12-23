@@ -51,8 +51,14 @@ test('Today on the travel day: road, aim time, seats, big bags, fare, Fuji, bags
   assert.match(text, /Same day in Kyoto/);
   // Price ranges keep both ends together (a word joiner each side of the dash).
   assert.match(text, /¥400\u2060–\u20601,000/);
-  // The bags fold is open on the day itself.
-  assert.ok(await box.locator('details[data-keep="tv-bags"]').evaluate((d) => d.open));
+  // One line a step: the whole day fits a phone, and a tap opens one step at a time.
+  assert.ok((await box.boundingBox()).height < 460);
+  assert.equal(await box.locator('details[open]').count(), 0);
+  await box.locator('summary', { hasText: 'Check out' }).click();
+  assert.match(await box.innerText(), /Takkyubin/);
+  await box.locator('summary', { hasText: 'Nozomi' }).click();
+  assert.match(await box.innerText(), /¥14,170/);
+  assert.doesNotMatch(await box.innerText(), /Takkyubin/);
   // A train time fills in the clock times and the free hours before check-in.
   await box.locator('[data-tv-time]').fill('10:30');
   await box.locator('[data-tv-time]').dispatchEvent('change');

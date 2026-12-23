@@ -291,11 +291,8 @@ function snCommit({ placed = [], stop = null, shots = [], extra = 0, skipped = 0
   const before = JSON.stringify(log.stops);
   apply();
   tlSort(log.stops);
-  try {
-    localStorage.setItem(TL_KEY, JSON.stringify(log));
-  } catch {
+  if (!keepWrite(TL_KEY, JSON.stringify(log)))
     return toast('This phone would not save the photo. Free some space and try again.');
-  }
   snRedraw();
   if (quiet) return;
   toast(msg, {

@@ -78,6 +78,7 @@ const guide = await readJson('data/guide.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
+  reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -258,6 +259,9 @@ for (const c of cities) {
 // says them before the trip pages load.
 for (const c of cities)
   for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
+// Published travel times to places out of town (data/reach.json, src/around.js).
+for (const c of cities)
+  for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -606,6 +610,7 @@ const MORE_ITEM = [
   'legs',
   'step',
   'reach',
+  'road',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
@@ -730,6 +735,7 @@ const CSS_FILES = [
   ['src/ready.css', true],
   ['src/snap.css', true],
   ['src/planstart.css', true],
+  ['src/country.css', true],
   ['src/bookwhen.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
@@ -763,6 +769,7 @@ const CSS_FILES = [
   ['src/away.css', true],
   ['src/planb.css', true],
   ['src/tickets.css', true],
+  ['src/keep.css', true],
   ['src/journey.css', true],
   ['src/dayplan.css', true],
   ['src/sun.css', true],
@@ -872,6 +879,30 @@ const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 // Tables only the late feature files read. The hosted build puts them at the top of LATE_FILE,
 // so the first visit does not download them; the single file keeps them in the one script.
 const lateConsts = [
+  // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
+  // (src/choose.js): a city's full climate arrives only with the city.
+  `const WARM_HI = ${JSON.stringify(
+    Object.fromEntries(
+      Object.entries(climate).map(([id, w]) => [
+        id,
+        String.fromCharCode(...w.hi.map((t) => 65 + Math.max(-20, Math.round(t)))),
+      ]),
+    ),
+  )};`,
+  // Countries Canada advises against (level 3 or 4), so no plan is offered (src/country.js).
+  `const ADVISED = ${JSON.stringify(
+    Object.fromEntries(
+      Object.entries(guide.countries)
+        .filter(([, k]) => k.advisory?.[0] >= 3)
+        .map(([n, k]) => [n, k.advisory[0]]),
+    ),
+  )};`,
+  // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
+  `const EASY_ENTRY = ${JSON.stringify(
+    Object.entries(entry.countries)
+      .filter(([, k]) => k.need === 'free')
+      .map(([n]) => n),
+  )};`,
   // Which cities have a Where to stay card, known before their details load (the trip's list).
   `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
   // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.

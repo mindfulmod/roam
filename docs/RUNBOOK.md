@@ -35,8 +35,10 @@ Every Monday `Refresh popularity signals` updates readership numbers and commits
 
 Until accounts exist, saved places live only in that person's browser. They are lost if the browser's data is cleared or the person changes phone.
 
-- Ask them to open Trip, then Share, then More, and press **Save a backup file** now and then.
-- A backup is restored from the same menu with **Open a backup file**.
+- Trip deleted or changed by mistake: Trip, Share, More, **Earlier copies**, then **Go back**.
+- Ask them to press **Save a copy** in the same menu now and then, and to keep it off the phone.
+- A copy is brought back from the same menu with **Open a copy**. It asks before touching what is there.
+- How it all works: `docs/keeping-trips.md`.
 
 ## Before accounts and photos arrive
 

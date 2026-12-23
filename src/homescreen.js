@@ -11,17 +11,11 @@
 // What opens when the icon is tapped is in src/app/15-homescreen.js.
 const HS_KEY = 'tr-homescreen'; // '' | 'no' (not now) | 'added'
 const HS_DAYS = 7;
-const HS_PASTE_MAX = 3e6; // characters; past this a file is the surer way
-// What is carried: everything this app keeps by these names, but not what is only this copy's own.
-const HS_CARRY = /^(tr-|roam-|rm-door:)[\w:.-]{0,80}$/;
-const HS_STAYS = ['tr-homescreen', 'tr-offline-v1', 'tr-home-visit', 'tr-air-fc', 'tr-wx-fc'];
-let hsCopy = null, // { text, big } made ready when the sheet opens
-  hsIn = null; // a trip waiting for "Replace what's here"
+const HS_PASTE_MAX = 3e6; // bytes; past this a file is the surer way
+let hsCopy = null; // { blob, text, big } made ready when the sheet opens (kpPack in src/keep.js)
 
 // Only the hosted app can be added; the single file has no icon of its own.
 const hsPhone = () => !!DATA.detail && (hsIos() || /Android/.test(navigator.userAgent));
-const hsKeys = () =>
-  Object.keys(localStorage).filter((k) => HS_CARRY.test(k) && !HS_STAYS.includes(k));
 
 // ---------------------------------------------------------------- the offer
 function hsOfferHtml(dates) {
@@ -80,41 +74,10 @@ async function hsIosSheet() {
   hsCopy = null;
   showModal(hsIosHtml(), 'Add to your home screen');
   // Made ready first: Safari only lets a tap copy what is there at that moment.
-  const text = JSON.stringify(await hsPack());
-  hsCopy = { text, big: text.length > HS_PASTE_MAX };
+  const { blob } = await kpPack(),
+    big = blob.size > HS_PASTE_MAX;
+  hsCopy = { blob, big, text: big ? '' : await blob.text() };
   hsIosDraw();
-}
-const hsData = (blob) =>
-  new Promise((ok, no) => {
-    const r = new FileReader();
-    r.onload = () => ok(r.result);
-    r.onerror = () => no(r.error);
-    r.readAsDataURL(blob);
-  });
-const hsBlob = (url) => {
-  const m = /^data:(image\/[a-z+]{2,12});base64,([A-Za-z0-9+/=]+)$/.exec(url);
-  return m && new Blob([Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0))], { type: m[1] });
-};
-// Everything of this trip on this phone.
-async function hsPack() {
-  const keys = Object.fromEntries(hsKeys().map((k) => [k, localStorage.getItem(k)])),
-    pics = {},
-    photos = {};
-  try {
-    for (const id of await tkTx('readonly', (s) => s.getAllKeys()))
-      pics[id] = await hsData(await tkTx('readonly', (s) => s.get(id)));
-  } catch {
-    /* no pictures kept, or a browser that will not open them: the rest still goes */
-  }
-  try {
-    for (const id of await tlpKeys()) {
-      const { blob, ...when } = await tlpGet(id);
-      photos[id] = { ...when, blob: await hsData(blob) };
-    }
-  } catch {
-    /* as above */
-  }
-  return { app: 'Tandem Roads', schema: 2, at: new Date().toISOString(), keys, pics, photos };
 }
 async function hsCopyTap() {
   if (!hsCopy) return;
@@ -128,17 +91,10 @@ async function hsCopyTap() {
   hsIosDraw();
 }
 async function hsFileTap() {
-  const name = 'Tandem-Roads-Trip.json',
-    file = new File([hsCopy.text], name, { type: 'application/json' });
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-    } catch (e) {
-      if (e?.name === 'AbortError') return;
-      download(name, hsCopy.text, 'application/json');
-    }
-  } else download(name, hsCopy.text, 'application/json');
-  Object.assign(hsCopy, { done: 'Saved to Files', file: true });
+  const done = await kpSend(hsCopy.blob, 'Tandem-Roads-Trip.json');
+  if (!done) return;
+  kpSaved();
+  Object.assign(hsCopy, { done, file: true });
   hsIosDraw();
 }
 
@@ -148,13 +104,6 @@ function hsBringHtml() {
   if (!hsApp() || !hsIos() || S.trip.length || lvGet(HS_KEY)) return '';
   return `<section class="hs-offer hs-bring" aria-label="Bring your trip"><span class="hs-ico">${icon('route')}</span><p><b>Planned a trip in Safari?</b><small>Copy it there, then paste it here.</small></p><div class="hs-acts"><button type="button" class="btn small" data-action="hs-paste">Paste my trip</button><button type="button" class="btn light small" data-action="import">Open the file</button><button type="button" class="btn text small" data-action="hs-none">No</button></div></section>`;
 }
-function hsRead(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
 async function hsPaste() {
   let text = '';
   try {
@@ -163,8 +112,8 @@ async function hsPaste() {
     /* not allowed: a box to paste into by hand */
     return hsBoxOpen();
   }
-  const got = hsRead(text);
-  if (got) hsTake(got).catch((e) => toast(e.message));
+  const got = kpRead(text);
+  if (got) hsTake(got);
   else hsBoxOpen(text ? 'That was something else. Copy your trip in Safari first.' : '');
 }
 function hsBoxOpen(why = '') {
@@ -173,53 +122,12 @@ function hsBoxOpen(why = '') {
     'Paste your trip',
   );
 }
-// Only what this app writes itself, in the shape it writes it.
-function hsClean(got) {
-  if (got?.app !== 'Tandem Roads' || got.schema !== 2 || typeof got.keys !== 'object')
-    throw Error('That is not a trip from this app.');
-  const map = (o, ok) =>
-    Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(ok));
-  return {
-    keys: map(
-      got.keys,
-      ([k, v]) => HS_CARRY.test(k) && !HS_STAYS.includes(k) && typeof v === 'string',
-    ),
-    pics: map(got.pics, ([k, v]) => /^t[a-z0-9]{6,30}$/.test(k) && typeof v === 'string'),
-    photos: map(got.photos, ([k, v]) => TLP_ID.test(k) && typeof v?.blob === 'string'),
-  };
-}
 async function hsTake(got) {
-  const inn = hsClean(got),
-    trip = cleanState(hsRead(inn.keys['roam-atlas-v1'] || 'null')).trip;
-  if (!S.trip.length && !S.saved.length && !tkList().length && !lvGet(TL_KEY)) return hsKeep(inn);
-  hsIn = inn;
-  showModal(
-    `<div class="ca-sheet hs-sheet"><h2 tabindex="-1">${icon('route')} Replace what’s here?</h2><p>${trip.length ? `The trip to <b>${esc(listNames(trip.map((id) => C[id].name)))}</b>` : 'The copy'} takes the place of the plan, tickets and log in this app.</p><div class="actions"><button type="button" class="btn" data-action="hs-replace">Replace</button><button type="button" class="btn light" data-action="close-modal">Keep what’s here</button></div></div>`,
-    'Replace what is here',
-  );
-}
-async function hsKeep(inn) {
-  const before = hsKeys().map((k) => [k, localStorage.getItem(k)]);
   try {
-    // Pictures first: with no room for them, nothing here has changed yet.
-    for (const [id, url] of Object.entries(inn.pics)) {
-      const blob = hsBlob(url);
-      if (blob) await tkTx('readwrite', (s) => s.put(blob, id));
-    }
-    for (const [id, { blob, date, t }] of Object.entries(inn.photos)) {
-      const pic = hsBlob(blob);
-      if (pic) await tlpPut(id, { blob: pic, date, t });
-    }
-    before.forEach(([k]) => localStorage.removeItem(k));
-    for (const [k, v] of Object.entries(inn.keys)) localStorage.setItem(k, v);
-  } catch {
-    hsKeys().forEach((k) => localStorage.removeItem(k));
-    before.forEach(([k, v]) => localStorage.setItem(k, v));
-    toast('This phone had no room for it. Nothing changed.');
-    return;
+    await kpTake(kpCheck(got));
+  } catch (e) {
+    toast(e.message);
   }
-  history.replaceState(null, '', '#/trip');
-  location.reload();
 }
 
 document.addEventListener('click', (e) => {
@@ -232,7 +140,6 @@ document.addEventListener('click', (e) => {
   } else if (a === 'hs-copy') hsCopyTap();
   else if (a === 'hs-file') hsFileTap();
   else if (a === 'hs-paste') hsPaste();
-  else if (a === 'hs-replace') hsKeep(hsIn);
   else if (a === 'hs-none') {
     lvSet(HS_KEY, 'no');
     route();
@@ -240,7 +147,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   if (!e.target.matches?.('.hs-box')) return;
-  const got = hsRead(e.target.value);
-  if (got) hsTake(got).catch((x) => toast(x.message));
+  const got = kpRead(e.target.value);
+  if (got) hsTake(got);
   else toast('That is not a trip from this app.');
 });

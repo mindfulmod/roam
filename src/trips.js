@@ -305,7 +305,8 @@ function tpOfStory(id) {
 // Signed in, the list of trips you log with friends comes from the database. The log fetches it
 // each time it opens (tlgroup.js); any other page of a trip, and the app as it starts, fetch it at
 // most every two minutes. What it changes is drawn again in place: the row, the bar and the tab.
-let tpPullAt = 0;
+let tpPullAt = 0,
+  tpPullJob = null;
 function tpPull() {
   if (!bkSignedIn() || !navigator.onLine || Date.now() - tpPullAt < 120e3) return;
   // The shared trips' code (tlsync.js) is in the late file: on a slow phone the first pull, due
@@ -314,7 +315,7 @@ function tpPull() {
   tpPullAt = Date.now();
   const seen = () => JSON.stringify(tsTrips().map((t) => [t.id, t.title, t.starts, t.ends])),
     was = seen();
-  tsPullTrips().then(
+  tpPullJob = tsPullTrips().then(
     (ok) => {
       if (!ok) tpPullAt = 0;
       tpNavHref();
@@ -322,6 +323,13 @@ function tpPull() {
     },
     () => (tpPullAt = 0),
   );
+}
+
+// The first home page of a visit waits a moment for that list, asked for as the app opened
+// (acctOpen in backend.js), so it opens on the trip you share instead of changing to it.
+function tpFirst() {
+  tpPull();
+  return tpPullJob && Promise.race([tpPullJob, new Promise((r) => setTimeout(r, 1500))]);
 }
 
 // ---------------------------------------------------------------- the Trip tab

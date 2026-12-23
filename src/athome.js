@@ -61,12 +61,7 @@ function hmGet(key, fallback = '') {
     return fallback;
   }
 }
-function hmSet(key, value) {
-  try {
-    if (value) localStorage.setItem(key, value);
-    else localStorage.removeItem(key);
-  } catch {}
-}
+const hmSet = (key, value) => lvSet(key, value);
 const hmPlan = () => hmGet(HM_PLAN_KEY);
 function hmSent() {
   try {

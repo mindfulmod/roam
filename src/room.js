@@ -119,10 +119,7 @@ function rmDoorSave(cid, v) {
       ])
       .filter(([, s]) => s),
   );
-  try {
-    if (Object.keys(keep).length) localStorage.setItem(rmDoorKey(cid), JSON.stringify(keep));
-    else localStorage.removeItem(rmDoorKey(cid));
-  } catch {}
+  lvSet(rmDoorKey(cid), Object.keys(keep).length ? JSON.stringify(keep) : '');
   return Object.keys(keep).length ? keep : null;
 }
 // A phone number made callable: digits and a leading +.

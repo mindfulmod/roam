@@ -89,17 +89,23 @@ const LIGHT_PAGES = [
   'signin',
   'story',
   'map',
+  '', // home
 ];
-// The sample feed carries its own words; a real one can name any place, so it waits.
-const SAMPLE_PAGES = ['feed', 'me', 'people', 'account'];
-// With a trip on this phone, parts of a page follow that trip's own cities, so it waits.
+// Your own pages. Signed in, they hold only what friends wrote and place names; signed out, the
+// sample carries its own words.
+const OWN_PAGES = ['feed', 'me', 'people', 'account'];
 const lightPage = () => {
   const [page, id] = location.hash.replace(/^#\/?/, '').split(/[/?]/);
-  return (
-    !S.trip.length &&
-    (LIGHT_PAGES.includes(page) || (SAMPLE_PAGES.includes(page) && !bkSignedIn())) &&
-    (page !== 'compare' || !!id)
-  );
+  // A long trip's cities together are no lighter than everything.
+  if (S.trip.length > 10 && !(OWN_PAGES.includes(page) && bkSignedIn())) return false;
+  return (LIGHT_PAGES.includes(page) || OWN_PAGES.includes(page)) && (page !== 'compare' || !!id);
+};
+// With a trip on this phone, parts of a page follow that trip's own cities, so they come first.
+// Not on the signed-in pages: nothing on those reads the trip.
+const tripDue = () => {
+  const page = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  if (moreDone || (OWN_PAGES.includes(page) && bkSignedIn())) return [];
+  return S.trip.filter((id) => validCity(id) && !cityReady(id));
 };
 function route() {
   const jump = tabJump;
@@ -149,7 +155,10 @@ function route() {
       if (routeTrail.length > 30) routeTrail.shift();
     }
   }
-  const moved = routedOnce && path !== routePath;
+  // A page that first waits for its code comes through here twice: it is still a move the second
+  // time, once there is a heading to read out.
+  const moved = routedOnce && (path !== routePath || movingTo === path);
+  movingTo = null;
   routedOnce = true;
   routePath = path;
   // At once: a smooth scroll up can be stopped partway by the page being drawn or by a hand still
@@ -160,24 +169,32 @@ function route() {
   if (!keep && !look) window.scrollTo({ top: 0, behavior: 'instant' });
   // A page about a city or a few needs only the app's code and those cities' own details, which
   // are asked for together; everything else for every other city follows once it is drawn.
-  if (!codeDone && lightPage()) {
+  const bare = !parts[0] && deviceBare(),
+    due = lightPage() ? tripDue() : [];
+  if (!moreDone && lightPage() && !bare && (!codeDone || due.length)) {
     const at = location.hash;
+    if (moved) movingTo = path;
     if (['city', 'map'].includes(parts[0]) && validCity(parts[1]))
       loadCity(parts[1]).catch(() => {});
     if (parts[0] === 'city') skylineLoad();
     if (!look) $('#app').innerHTML = loadingPage();
-    loadCode().then(
-      () => location.hash === at && route(),
-      () => location.hash === at && ($('#app').innerHTML = loadFailed()),
-    );
+    // A trip city that will not come: the words of every city hold its own too.
+    Promise.all([loadCode(), ...due.map(loadCity)])
+      .catch(() => loadMore())
+      // Home leads with your next trip, which may be one with friends.
+      .then(() => !parts[0] && tpFirst())
+      .then(
+        () => location.hash === at && route(),
+        () => location.hash === at && ($('#app').innerHTML = loadFailed()),
+      );
     return;
   }
-  // On a first visit only the home page can draw before the rest of the words and code arrive
-  // (loadMore in 01-core.js); any other page shows its loading shape for that moment.
-  // A page that has never been used on this device (only the theme remembered) draws home at once;
-  // with trips, saves or a sign-in to show, home waits too, which takes a moment from the phone.
-  if (!moreDone && !lightPage() && (parts[0] || !deviceBare())) {
+  // On a device never used before, home draws at once, before the rest of the code. With trips,
+  // saves or a sign-in to show it waits for that code, like the pages above. Any other page waits for the words
+  // of every city too (loadMore in 01-core.js), and shows its loading shape for that moment.
+  if (!moreDone && !lightPage() && !bare) {
     const at = location.hash;
+    if (moved) movingTo = path;
     $('#app').innerHTML = loadingPage();
     loadMore().then(
       () => location.hash === at && route(),
@@ -218,6 +235,7 @@ function route() {
   else if (parts[0] === 'guide') renderGuide();
   else if (parts[0] === 'budget') renderBudget();
   else if (parts[0] === 'choose') renderChoose(params);
+  else if (parts[0] === 'country') renderCountry(parts[1] || '', params);
   else if (parts[0] === 'compare') renderCompare(parts[1] || '');
   else if (parts[0] === 'duel') renderDuel();
   else if (parts[0] === 'feel') renderFeel(parts[1] || '', params);
@@ -249,7 +267,8 @@ function route() {
 // Screen readers (VoiceOver, TalkBack): a new page says its name. The tab title follows the
 // page's heading, and after you go somewhere the heading takes focus without scrolling, so the
 // reader starts at the top of the new page instead of somewhere in the old one.
-let routedOnce = false;
+let routedOnce = false,
+  movingTo = null;
 function pageSettled(moved, home, tries = 12) {
   const at = location.hash;
   requestAnimationFrame(() => {

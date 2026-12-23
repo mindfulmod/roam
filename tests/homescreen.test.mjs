@@ -258,14 +258,14 @@ test('iPhone: the whole trip is copied in Safari and pasted in the app', async (
   assert.deepEqual(got.pic, ['image/jpeg', Buffer.from(jpg, 'base64').length]);
   assert.ok(!got.keys.includes('tr-homescreen'));
 
-  // Pasting over a trip asks first; "Keep" leaves it alone.
+  // Pasting over a trip asks first; closing the sheet leaves it alone.
   await app.evaluate(async (t) => {
     const other = JSON.parse(t);
     other.keys['roam-atlas-v1'] = JSON.stringify({ trip: ['rome'], days: { rome: 3 } });
     await hsTake(other);
   }, text);
-  assert.match(await app.textContent('.hs-sheet'), /Rome/);
-  await app.click('.hs-sheet [data-action="close-modal"]');
+  assert.match(await app.textContent('.kp-sheet'), /Rome/);
+  await app.click('.modal .close');
   assert.deepEqual(await app.evaluate(() => S.trip), STATE.trip);
   await close(app);
 });

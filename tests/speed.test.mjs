@@ -7,6 +7,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { readFile, readdir } from 'node:fs/promises';
 import { chromium, serveDist, openApp, go, root } from './helpers.mjs';
+import { fakeBackend, useBackend } from './fake-backend.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -245,4 +246,113 @@ test('story, feed and map links open before the words of every city, and take th
   assert.equal(after, fresh, 'the search still read the old words');
   assert.ok(after >= before);
   await page.close();
+});
+
+const soon = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
+// Signed in, with a trip on the phone: the words of every city never arrive here either.
+const signedIn = async (hash, { expired = false, trip = true, shared = false } = {}) => {
+  const fake = fakeBackend(),
+    me = fake.member('Alex'),
+    sam = fake.member('Sam');
+  fake.befriend(me, sam);
+  fake.share(fake.trip('Kyoto in July', '2026-07-10', '2026-07-16', [sam]), [me]);
+  if (shared) fake.trip('Lisbon in spring', soon(30), soon(36), [me, sam]);
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'block',
+  });
+  await useBackend(context, fake);
+  await context.addInitScript(
+    ([s, store, state]) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('tandem-session-v1', JSON.stringify(s));
+      if (state) localStorage.setItem('roam-atlas-v1', state);
+      localStorage.setItem('tandem-trips-v1:' + s.user.id, store);
+    },
+    [
+      {
+        ...fake.sessionFor(me),
+        expires_at: expired ? 1 : Math.floor(Date.now() / 1000) + 3600,
+        ...(expired ? { refresh_token: 'spent' } : {}),
+      },
+      JSON.stringify({ v: 1, list: [], seen: [], outbox: [], stuck: [], trips: {} }),
+      trip ? '{"trip":["tokyo","kyoto"],"days":{"tokyo":3},"startDate":"2099-07-10"}' : '',
+    ],
+  );
+  const page = await context.newPage();
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  await page.route(/\/more\.[0-9a-f]+\.json/, () => {});
+  await page.goto(origin + '/' + hash.replace('SAM', sam), { waitUntil: 'commit' });
+  return { page, fake, me };
+};
+
+test('signed in, the feed, profiles and account open before the words of every city', async () => {
+  for (const [hash, ready, words] of [
+    ['#/feed', '.soc-feed .vw-trip', /Sam[\s\S]*Kyoto in July/],
+    ['#/me', '.acct-profile', /Alex/],
+    ['#/people/SAM', '.acct-profile', /Sam/],
+    ['#/account', '.acct-account', /Sam/],
+  ]) {
+    const { page, fake } = await signedIn(hash);
+    await page.waitForSelector(ready);
+    assert.match(await page.innerText('#app'), words);
+    assert.equal(await page.evaluate(() => moreDone), false, hash + ' waited for every city');
+    // Who you are is asked for once, as the app opens, not again by the page.
+    const asked = fake.calls.filter((c) => JSON.stringify(c).includes('finish_sign_in')).length;
+    assert.equal(asked, 1, hash);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+});
+
+test('a sign-in that ran out while away still clears friends’ trips off the phone', async () => {
+  const { page, me } = await signedIn('#/city/kyoto', { expired: true });
+  await page.waitForFunction(() => !localStorage.getItem('tandem-session-v1'));
+  assert.equal(
+    await page.evaluate((id) => localStorage.getItem('tandem-trips-v1:' + id), me),
+    null,
+  );
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('signed in, home opens on your trip before the words of every city', async () => {
+  // The trip on this phone: its own cities come first, the others after.
+  const own = await signedIn('#/');
+  await own.page.waitForSelector('.home .hn-ticket');
+  assert.match(await own.page.innerText('.home-hero h1'), /^Tokyo in /);
+  assert.deepEqual(
+    await own.page.evaluate(() => [
+      moreDone,
+      S.trip.every(cityReady),
+      !!P['tokyo-sensoji'].summary,
+    ]),
+    [false, true, true],
+  );
+  assert.deepEqual(own.page.errors, []);
+  await own.page.context().close();
+  // A new phone: the trip a friend shares is there from the first look.
+  const friend = await signedIn('#/', { trip: false, shared: true });
+  // Not the cover the page itself opens on (#boot in index.html).
+  await friend.page.waitForSelector('.home #browse-results');
+  assert.match(await friend.page.innerText('.home-hero h1'), /^Lisbon in spring in /);
+  assert.equal(await friend.page.evaluate(() => moreDone), false);
+  const asked = friend.fake.calls.filter((c) => JSON.stringify(c).includes('my_trips')).length;
+  assert.equal(asked, 1, 'the trips were asked for twice');
+  assert.deepEqual(friend.page.errors, []);
+  await friend.page.context().close();
+});
+
+test('home still opens when one of the trip’s cities will not load', async () => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await context.addInitScript(() =>
+    localStorage.setItem('roam-atlas-v1', '{"trip":["tokyo","kyoto"],"days":{}}'),
+  );
+  const page = await context.newPage();
+  await page.route(/\/city\/kyoto\./, (r) => r.abort());
+  await page.goto(origin + '/#/');
+  await page.waitForSelector('.home .hn-ticket');
+  await context.close();
 });

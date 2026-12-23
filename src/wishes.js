@@ -1,0 +1,495 @@
+// Plain wishes that are not a place, a month or a budget: "beach with kids", "honeymoon", "ski
+// trip", "Christmas markets". searchAsk (src/choose.js) reads them from the home search, and
+// Help me choose then picks from the places that suit, still by month, budget and distance.
+//
+// An idea is a list written by hand, or a feel ("wine", "hot springs") that cities are already
+// tagged with. `plan` ideas say who is going, so with a country they still mean its ready week.
+const IDEAS = {
+  kids: {
+    label: 'With kids',
+    why: 'Easy with kids',
+    plan: true,
+    words: [
+      'family friendly',
+      'family',
+      'families',
+      'kids',
+      'kid',
+      'children',
+      'child',
+      'toddler',
+      'toddlers',
+      'baby',
+    ],
+    ids: 'copenhagen orlando san-diego singapore barcelona lisbon rome london vancouver sydney honolulu maui bali phuket koh-samui punta-cana san-juan rhodes chania lagos palma tenerife la-fortuna manuel-antonio dubai gold-coast cairns playa-del-carmen paphos interlaken munich amsterdam osaka nara cape-town',
+  },
+  couple: {
+    label: 'For two',
+    why: 'Lovely for two',
+    plan: true,
+    words: [
+      'honeymoon',
+      'romantic',
+      'romance',
+      'anniversary',
+      'couple',
+      'couples',
+      'valentines',
+      'babymoon',
+    ],
+    ids: 'venice paris santorini bora-bora maldives ubud kyoto mauritius seychelles prague bruges lake-como florence udaipur cape-town amalfi seville zanzibar maui queenstown vienna hvar',
+  },
+  solo: {
+    label: 'On my own',
+    why: 'Easy on your own',
+    plan: true,
+    words: ['trip alone', 'alone', 'solo', 'by myself', 'on my own', 'single'],
+    ids: 'tokyo lisbon copenhagen singapore taipei seoul dublin edinburgh reykjavik melbourne vancouver amsterdam chiang-mai hoi-an porto queenstown berlin kyoto montreal ljubljana',
+  },
+  friends: {
+    label: 'With friends',
+    why: 'Great with a group',
+    plan: true,
+    words: [
+      'girls trip',
+      'girls weekend',
+      'guys trip',
+      'lads trip',
+      'bachelorette party',
+      'bachelorette',
+      'bachelor party',
+      'bachelor',
+      'hen party',
+      'stag party',
+      'stag do',
+      'hen do',
+      'group trip',
+      'birthday',
+    ],
+    ids: 'barcelona lisbon las-vegas nashville miami new-orleans berlin krakow budapest mexico-city ibiza amsterdam dublin cancun bangkok split',
+  },
+  nomad: {
+    label: 'Working away',
+    why: 'Good cafés and long stays',
+    words: ['digital nomad', 'digital nomads', 'remote work', 'working remotely', 'workation'],
+    ids: 'lisbon chiang-mai ubud mexico-city medellin budapest tbilisi taipei split cape-town kuala-lumpur',
+  },
+  yoga: {
+    label: 'Yoga and rest',
+    why: 'Known for yoga and retreats',
+    words: ['yoga retreat', 'yoga', 'wellness', 'retreat', 'meditation'],
+    ids: 'rishikesh ubud koh-samui koh-phangan goa kandy la-fortuna tulum chiang-mai',
+  },
+  easy: {
+    label: 'First big trip',
+    why: 'Easy for a first trip',
+    plan: true,
+    words: ['first trip', 'first time', 'first big trip', 'easy', 'beginner', 'never travelled'],
+    ids: 'london paris lisbon rome barcelona dublin amsterdam tokyo singapore copenhagen vancouver new-york sydney madrid edinburgh vienna',
+  },
+  parents: {
+    label: 'With parents',
+    why: 'Gentle days, good transport',
+    plan: true,
+    words: ['parents', 'grandparents', 'mom', 'mum', 'dad', 'seniors', 'older parents'],
+    ids: 'vienna kyoto florence victoria salzburg copenhagen bath quebec-city lucerne singapore amsterdam bruges funchal honolulu seville',
+  },
+  train: {
+    label: 'By train',
+    why: 'Great by train',
+    plan: true,
+    words: ['by train', 'train trip', 'train', 'trains', 'rail'],
+    ids: 'lucerne interlaken zermatt vienna paris kyoto florence amsterdam edinburgh milan prague salzburg tokyo barcelona',
+  },
+  road: {
+    label: 'Road trip',
+    why: 'A great road trip starts here',
+    plan: true,
+    words: ['road trip', 'roadtrip', 'driving', 'drive', 'campervan'],
+    ids: 'queenstown reykjavik las-vegas inverness killarney cape-town banff springdale san-francisco lofoten seville catania hobart chania split flagstaff',
+  },
+  novisa: {
+    label: 'No visa',
+    why: 'No visa on a Canadian passport',
+    words: ['no visa', 'visa free', 'without a visa', 'without visa'],
+    lands: () => EASY_ENTRY,
+  },
+  christmas: {
+    label: 'Christmas markets',
+    why: 'Known for its Christmas market',
+    month: 12,
+    words: ['christmas markets', 'christmas market', 'christmas', 'xmas'],
+    ids: 'strasbourg vienna nuremberg cologne prague colmar krakow budapest tallinn dresden munich brussels salzburg copenhagen zagreb riga',
+  },
+  newyear: {
+    label: 'New Year',
+    why: 'Big New Year’s Eve',
+    month: 12,
+    words: ['new years eve', 'new year s eve', 'new years', 'new year', 'nye'],
+    ids: 'sydney edinburgh new-york rio-de-janeiro reykjavik london dubai berlin bangkok funchal hong-kong lisbon',
+  },
+  blossom: {
+    label: 'Cherry blossom',
+    why: 'Blossom, late March to early April',
+    month: 4,
+    words: ['cherry blossoms', 'cherry blossom', 'sakura', 'blossom'],
+    ids: 'kyoto tokyo osaka nara yokohama nagoya kanazawa seoul gyeongju busan washington-dc',
+  },
+  veggie: {
+    label: 'Vegan and veggie',
+    why: 'Easy to eat vegan',
+    words: ['vegan food', 'vegetarian food', 'vegan', 'vegetarian', 'veggie', 'plant based'],
+    ids: 'berlin london taipei chiang-mai udaipur los-angeles portland ubud amsterdam singapore jaipur copenhagen warsaw lisbon',
+  },
+};
+// Feels, by the words people use for them.
+const IDEA_FEEL = {
+  snow: ['ski trip', 'skiing', 'ski', 'snowboarding', 'snow', 'snowy'],
+  'northern-lights': ['northern lights', 'aurora'],
+  safari: ['safari', 'safaris', 'big five'],
+  wildlife: ['wildlife', 'animals'],
+  whales: ['whale watching', 'whales'],
+  'hot-springs': ['hot springs', 'hot spring', 'onsen', 'thermal baths', 'spa'],
+  wine: ['wine', 'wineries', 'wine tasting', 'vineyards'],
+  beer: ['beer'],
+  hiking: ['hiking', 'hike', 'hikes', 'trekking', 'walking'],
+  diving: ['diving', 'scuba', 'snorkelling', 'snorkeling'],
+  surf: ['surfing', 'surf'],
+  temples: ['temples', 'temple'],
+  castles: ['castles'],
+  art: ['art'],
+  museums: ['museums'],
+  islands: ['island hopping'],
+  festivals: ['festivals', 'festival', 'carnival'],
+  adventure: ['adventure', 'adventures', 'adrenaline'],
+  desert: ['desert'],
+  jungle: ['jungle', 'rainforest'],
+  lakes: ['lakes', 'lake'],
+  volcanoes: ['volcanoes', 'volcano'],
+  waterfalls: ['waterfalls'],
+  stargazing: ['stargazing', 'stars'],
+  'theme-parks': ['theme parks', 'theme park'],
+  shopping: ['shopping'],
+  nightlife: ['party', 'partying', 'clubbing'],
+  'live-music': ['live music'],
+};
+// Where the snow is while the north has summer.
+const SOUTH_SNOW = ['queenstown', 'wanaka', 'bariloche'];
+const ideaLabel = (k) => IDEAS[k]?.label || feelLabel(k);
+let ideaWords = null;
+// Every phrase, longest first, so "christmas markets" is read before "christmas".
+const ideaPhrases = () =>
+  (ideaWords ??= [
+    ...Object.entries(IDEAS).flatMap(([k, x]) => x.words.map((w) => [w, k])),
+    ...Object.entries(IDEA_FEEL).flatMap(([k, l]) => l.map((w) => [w, k])),
+  ].sort((a, b) => b[0].length - a[0].length));
+// How well a city suits an idea in a month: 0 not at all, 1 yes, up to 2 when it is known for it.
+function ideaFits(c, k, m) {
+  const x = IDEAS[k];
+  if (x)
+    return x.lands
+      ? Number(x.lands().includes(c.country))
+      : Number(` ${x.ids} `.includes(` ${c.id} `));
+  if (k === 'snow' && SOUTH_SNOW.includes(c.id)) return [6, 7, 8, 9].includes(m) ? 2 : 0;
+  const at = (c.feel || []).indexOf(k);
+  if (at < 0) return 0;
+  const s = feelSeason(c, k);
+  return m && s && !s.includes(m) ? 0.2 : 2 - Math.min(at, 5) / 5;
+}
+function ideaWhy(c, k) {
+  if (IDEAS[k]) return IDEAS[k].why;
+  if (k === 'snow' && SOUTH_SNOW.includes(c.id)) return 'Known for snow, Jun–Sep';
+  const s = seasonShort(feelSeason(c, k));
+  return `Known for ${feelLabel(k).toLowerCase()}${s ? `, ${s}` : ''}`;
+}
+// "in Europe", "in the Balkans": the cities the picks are kept to.
+const areaHas = (area) => {
+  if (REGIONS.includes(area)) return (c) => c.region === area;
+  const ids = new Set(cnCities(area).map((c) => c.id));
+  return (c) => ids.has(c.id);
+};
+// The wish as chips beside the picks; a tap drops it.
+function ideaChips() {
+  const b = B(),
+    chip = (id, t) =>
+      `<button class="chip active ch-idea" data-action="ch-idea" data-id="${esc(id)}" aria-label="Remove ${esc(t)}">${esc(t)} ${icon('close')}</button>`;
+  return [
+    ...b.ideas.map((k) => chip(k, ideaLabel(k))),
+    b.area && chip('area', b.area),
+    b.cool && chip('cool', 'Somewhere cool'),
+  ]
+    .filter(Boolean)
+    .join('');
+}
+
+// ---------- Asking in plain words ----------
+// "italy", "a week in italy", "somewhere warm in february, not expensive": a country, a month, a
+// length, warm or cheap, in any order. Anything else left in the line and it is a name to look
+// up, not an ask.
+const ASK_COUNTRY = {
+  usa: 'United States',
+  us: 'United States',
+  america: 'United States',
+  uk: 'United Kingdom',
+  england: 'United Kingdom',
+  britain: 'United Kingdom',
+  'great britain': 'United Kingdom',
+  turkey: 'Türkiye',
+  holland: 'Netherlands',
+  korea: 'South Korea',
+  uae: 'United Arab Emirates',
+  'czech republic': 'Czechia',
+  bosnia: 'Bosnia and Herzegovina',
+};
+const ASK_FILL =
+  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friends|from|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|travel|traveling|travelling|trip|trips|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+let askCountries = null;
+// Countries with at least two cities here or a route of their own, and the regions there is a
+// route for (src/routes.js), by the plain spelling of the name.
+function countryNames() {
+  if (askCountries) return askCountries;
+  const n = {};
+  for (const c of CITIES) n[c.country] = (n[c.country] || 0) + 1;
+  return (askCountries = new Map(
+    [...new Set([...Object.keys(n).filter((k) => n[k] > 1), ...Object.keys(ROUTES)])].map((k) => [
+      plain(k),
+      k,
+    ]),
+  ));
+}
+// "japan-and-south-korea" is both: the plan covers the two.
+function countryOf(slug) {
+  const t = plain(slug || ''),
+    one = countryNames().get(t);
+  if (one) return one;
+  const two = t.split(' and ').map((x) => countryNames().get(x));
+  return two.length === 2 && two[0] && two[1] && two[0] !== two[1] ? two.join(' and ') : undefined;
+}
+const askAlias = () => [
+  ...countryNames(),
+  ...Object.entries(ASK_COUNTRY),
+  ...Object.entries(REGION_ALIAS).flatMap(([k, l]) => l.map((w) => [w, k])),
+];
+// Months a season means, north of the equator; south of it they turn round.
+const ASK_SEASON = { spring: 5, summer: 7, autumn: 10, fall: 10, winter: 1 };
+function searchAsk(q) {
+  const out = {
+    country: '',
+    month: 0,
+    days: 0,
+    cap: 0,
+    warm: false,
+    cool: false,
+    cheap: false,
+    surprise: false,
+    area: '',
+    moods: [],
+    ideas: [],
+  };
+  let t = ` ${q} `,
+    season = '';
+  const take = (re, f) => {
+    t = t.replace(re, (...m) => (f(...m), ' '));
+  };
+  take(/ (?:surprise me|surprise|anywhere|no idea|i don t know|don t know|idk) /, () => {
+    out.surprise = true;
+  });
+  // Places first: "New Zealand" before "new year", "Northern Ireland" before a season.
+  const names = askAlias().sort((a, b) => b[0].length - a[0].length),
+    named = [];
+  for (const [n, k] of names)
+    if (named.length < 2 && t.includes(` ${n} `)) {
+      named.push([t.indexOf(` ${n} `), n, k]);
+      t = t.replace(` ${n} `, '  ');
+    }
+  named.sort((a, b) => a[0] - b[0]);
+  t = t.replace(/ +/g, ' ');
+  take(
+    / (?:not|isn t|nothing|without)(?: too| very| so)? (?:expensive|pricey) /,
+    () => (out.cheap = true),
+  );
+  take(
+    / (?:cheap|cheaper|cheaply|affordable|inexpensive|low cost|low budget|on a budget|budget) /g,
+    () => (out.cheap = true),
+  );
+  take(
+    / (?:under|below|less than|up to|max|for) (\d{3,5})(?: dollars| cad| usd| euros?)? /,
+    (_, n) => {
+      out.cap = Number(n);
+    },
+  );
+  const quiet = () => {
+    if (!out.moods.includes('quiet')) out.moods.push('quiet');
+  };
+  take(
+    / (?:(?:not|isn t|nothing|without)(?: too| very| so| the)? (?:crowded|crowds|busy|touristy|tourists)|(?:few|fewer|less|no|avoid|away from)(?: the)? (?:crowds|tourists|people)|off the beaten (?:path|track)|hidden gems?|uncrowded) /,
+    quiet,
+  );
+  take(/ tropical /, () => {
+    out.warm = true;
+    out.moods.push('beach');
+  });
+  take(/ spring break /, () => {
+    out.warm = true;
+    out.month = 3;
+    out.moods.push('beach');
+  });
+  take(/ (?:backpacking|backpacker|backpackers|gap year) /, () => {
+    out.cheap = true;
+    out.ideas.push('solo');
+  });
+  take(/ winter sun /, () => {
+    out.warm = true;
+    out.month = 1;
+  });
+  for (const [w, k] of ideaPhrases())
+    if (out.ideas.length < 2 && !out.ideas.includes(k) && t.includes(` ${w} `)) {
+      out.ideas.push(k);
+      t = t.replace(` ${w} `, ' ');
+    }
+  take(
+    / (?:(?:not|isn t|nothing)(?: too| very| so)? hot|cool|cooler|cold|mild|escape the heat) /g,
+    () => (out.cool = true),
+  );
+  take(/ (?:warm|warmer|hot|sunny|sunshine) /g, () => (out.warm = true));
+  take(/ (?:[2-9]|two|three|four) weeks? | fortnight | (?:a|one|1) month /, () => (out.days = 14));
+  take(/ (?:long )?weekend | short (?:trip|break) /, () => (out.days = 3));
+  take(/ (?:a )?few days /, () => (out.days = 5));
+  take(/ (?:a|one|1) week /, () => (out.days = 7));
+  take(/ (\d{1,2}) (?:days?|nights?) /, (_, n) => {
+    out.days = CHOOSE_DAYS.map(([d]) => d).reduce((a, b) =>
+      Math.abs(b - n) < Math.abs(a - n) ? b : a,
+    );
+  });
+  const now = new Date().getMonth();
+  take(/ (?:last minute|this month|next week|soon) /, () => (out.month = now + 1));
+  take(/ next month /, () => (out.month = ((now + 1) % 12) + 1));
+  MONTHS_LONG.forEach((name, i) =>
+    take(
+      new RegExp(` (?:${name.toLowerCase()}|${MONTHS[i].toLowerCase()}) `),
+      () => (out.month = i + 1),
+    ),
+  );
+  take(/ easter /, () => (out.month = 4));
+  take(/ (spring|summer|autumn|fall|winter) /, (_, s) => (season = s));
+  if (named.length) out.country = named[0][2];
+  if (named.length > 1 && named[1][2] !== out.country) {
+    // Two names: a pair with its own route, or two countries; else the smaller place is meant
+    // ("Rockies, Canada").
+    const pair =
+      countryOf(named.map((x) => x[2]).join(' and ')) ||
+      countryOf(
+        named
+          .map((x) => x[2])
+          .reverse()
+          .join(' and '),
+      );
+    if (pair && named.every((x) => !cnIsRegion(x[2]))) out.country = pair;
+    else out.country = (named.find((x) => cnIsRegion(x[2])) || named[0])[2];
+  }
+  if (season) {
+    const south = out.country && !cnPair(out.country) && cnCities(out.country)[0]?.lat < -10;
+    out.month = ((ASK_SEASON[season] - 1 + (south ? 6 : 0)) % 12) + 1;
+  }
+  if (!out.month) out.month = out.ideas.map((k) => IDEAS[k]?.month).find(Boolean) || 0;
+  for (const [k, words] of Object.entries(MOOD_SEARCH))
+    for (const w of words)
+      if (out.moods.length < 2 && !out.moods.includes(k) && t.includes(` ${w} `)) {
+        out.moods.push(k);
+        t = t.replace(` ${w} `, ' ');
+      }
+  const things = out.moods.length || out.ideas.some((k) => !IDEAS[k]?.plan);
+  if (out.country && !cnPair(out.country) && cnIsRegion(out.country)) {
+    // "cheap city break in Europe": picks, kept to that part of the world.
+    if (things || out.cheap || out.cap || out.warm || out.cool || out.ideas.length) {
+      out.area = REGIONS.find((r) => plain(r) === named[0][1]) || out.country;
+      out.country = '';
+    }
+  }
+  // "beach thailand" asks for places in it, which the place search answers.
+  if (out.country && things) out.within = true;
+  if (out.country === 'United States' && out.ideas.includes('road'))
+    out.country = 'American Southwest';
+  const rest = t.replace(ASK_FILL, ' ').trim();
+  // Still typing the country: "ital", "new z".
+  if (rest && !out.country && rest.length > 3) {
+    const near = names.findLast(([n]) => n.startsWith(rest));
+    if (near) return { ...out, country: near[1] };
+  }
+  // "Where should we go?": nothing to go on yet, so three to start with.
+  if (!rest && q.split(' ').length > 2) out.open = true;
+  const said = Object.values(out).some((v) => (Array.isArray(v) ? v.length : v));
+  return rest || !said ? null : out;
+}
+function askRow(ask) {
+  const len = CHOOSE_DAYS.find(([d]) => d === ask.days)?.[1].toLowerCase();
+  if (ask.surprise)
+    return {
+      kind: 'ask',
+      id: '',
+      pic: moodCover('nature'),
+      ask,
+      label: 'Surprise me',
+      sub: 'One place at a time, until one feels right',
+    };
+  if (ask.country) {
+    const q = new URLSearchParams();
+    if (ask.days) q.set('d', ask.days);
+    return {
+      kind: 'country',
+      id: `${countrySlug(ask.country)}${ask.days ? '?' + q : ''}`,
+      pic: cnCities(ask.country)[0].id,
+      ask,
+      label: `Plan ${ask.country.replace(/^The /, 'the ')}: ${len || '1 week'}`,
+      sub: 'A route made for you, easy to change',
+    };
+  }
+  const words = [
+    ...ask.ideas.map(ideaLabel),
+    ask.warm && 'somewhere warm',
+    ask.cool && 'somewhere cool',
+    ...ask.moods.map((m) => MOOD_WORD[m]),
+    ask.area,
+    ask.cap ? `up to ${cash(askBand(ask))}` : ask.cheap && 'low cost',
+    ask.month && MONTHS_LONG[ask.month - 1],
+    len,
+  ].filter(Boolean);
+  const label = words.join(' · ') || 'three places to start with';
+  return {
+    kind: 'ask',
+    id: '',
+    pic: askPic(ask),
+    ask,
+    label: label[0].toUpperCase() + label.slice(1),
+    sub: 'Three cities that fit, picked for you',
+  };
+}
+// A picture of the wish itself where there is one: snow for snow, a beach for warm.
+function askPic(ask) {
+  const k = ask.ideas[0];
+  if (IDEAS[k]?.ids) return IDEAS[k].ids.split(' ')[0];
+  const c = k && !IDEAS[k] && feelCities(k).find((x) => feelSure(x, k));
+  if (c) return feelPic(c, k);
+  return moodCover(ask.moods[0] || (ask.warm ? 'beach' : ask.cool ? 'nature' : 'bigcity'));
+}
+// The money step nearest to the amount typed.
+const askBand = (ask) =>
+  bandsUSD().reduce((a, b) => (Math.abs(b - ask.cap) < Math.abs(a - ask.cap) ? b : a));
+// The ask becomes the answers on Help me choose; what was not said goes back to open.
+function askGo(ask) {
+  if (ask.surprise) return chooseSurprise();
+  const b = B();
+  b.month = ask.month;
+  if (ask.days || !ask.country) b.days = ask.days || 7;
+  if (ask.country) return persist();
+  b.warm = ask.warm;
+  b.cool = ask.cool;
+  b.ideas = ask.ideas;
+  b.area = ask.area;
+  S.moods = ask.moods.slice(0, 2);
+  if (!b.origin) b.origin = guessOrigin();
+  setBand(ask.cap ? askBand(ask) : ask.cheap ? bandsUSD()[1] : 0);
+  persist();
+  chooseLanding = true;
+  location.hash = '#/choose';
+}

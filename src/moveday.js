@@ -171,7 +171,9 @@ function tvTrainAt(date, a, b) {
 }
 
 // The road for the day: clock times once the train time is known, else a good time to aim for.
-function tvRoadHtml(a, b, date) {
+// Each step is one line; what it needs opens under it, one step at a time: the bags at check-out,
+// the way through a big station, seats and fare on the ride, the door code at check-in.
+function tvRoadHtml(a, b, date, today = false) {
   const l = tvLeg(a, b),
     k = tvKit(a),
     kin = tvKit(b),
@@ -186,13 +188,24 @@ function tvRoadHtml(a, b, date) {
   const shift = tvShift(a, b, date),
     there = at != null && minutes ? at + minutes[1] + shift : null,
     gap = there != null ? kin.in * 60 - there - TV_TO_STATION : null;
+  const leave =
+      at == null ? null : Math.floor((at - TV_TO_STATION - (l?.gate || TV_SPARE)) / 5) * 5,
+    // Where in the day you are, once the time is known.
+    m = new Date().getHours() * 60 + new Date().getMinutes(),
+    now =
+      !today || there == null || shift ? -1 : m < leave - 60 ? 0 : m < at ? 1 : m < there ? 2 : 4;
   const stops = [
-    ['key', 'Check out', `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`],
+    [
+      'key',
+      'Check out',
+      `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`,
+      car ? tvCarBags() : tvBagsHtml(a, b),
+    ],
     at != null && [
       'clock',
-      `<span class="lv-by">Leave by ${lvClock(Math.floor((at - TV_TO_STATION - (l?.gate || TV_SPARE)) / 5) * 5)}</span>`,
-      `${from ? `To ${esc(from)}` : 'To the station'}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
-      true,
+      `Leave by ${lvClock(leave)}`,
+      `${from ? `To ${from}` : 'To the station'}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
+      tvStationHtml(a, b, a),
     ],
     [
       TV_ICON[by] || 'train',
@@ -204,11 +217,15 @@ function tvRoadHtml(a, b, date) {
       ]
         .filter(Boolean)
         .join(' · '),
+      (at == null ? tvStationHtml(a, b, a) : '') +
+        tvTilesHtml(a, b, date) +
+        (at == null ? tvStationHtml(a, b, b) : ''),
     ],
     there != null && [
       'pin',
       `There about ${lvClock(there)}`,
       `${to || b.name}${shift ? ` · ${b.name} time` : ''}`,
+      tvStationHtml(a, b, b),
     ],
     [
       'home',
@@ -222,6 +239,7 @@ function tvRoadHtml(a, b, date) {
               ? ' · drop bags, then a short walk'
               : ' · straight in'
       }`,
+      today ? rmTodayHtml(b) : '',
     ],
   ].filter(Boolean);
   // No train time yet: a train that lands an hour before check-in leaves room to drop bags and eat.
@@ -236,7 +254,16 @@ function tvRoadHtml(a, b, date) {
     );
     hint = `<p class="tv-aim">${icon('sun')}<span>A ${tvWord(a, b)} around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
   }
-  return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, raw]) => `<li>${icon(ico)}<b>${raw ? x : esc(x)}</b>${y ? `<small>${raw ? y : esc(y)}</small>` : ''}</li>`).join('')}</ol>`;
+  return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, more], i) => tvStepHtml(ico, x, y, more, `tv-${a.id}-${ico}`, i === now)).join('')}</ol>`;
+}
+
+function tvStepHtml(ico, x, y, more, keep, now) {
+  const line = `<b>${esc(x)}</b>${y ? `<small>${esc(y)}</small>` : ''}`;
+  return `<li class="tv-step${now ? ' now' : ''}"${now ? ' aria-current="step"' : ''}>${icon(ico)}${
+    more
+      ? `<details data-keep="${keep}" name="tv-steps"><summary><span>${line}</span>${icon('down')}</summary><div class="tv-more">${more}</div></details>`
+      : `<div class="tv-line">${line}</div>`
+  }</li>`;
 }
 
 // Seats, big bags, the fare and the window, as tiles.
@@ -314,25 +341,19 @@ function tvBagsHtml(a, b) {
   return `<ul class="lv-list">${rows.map(([ico, x, y]) => `<li>${icon(ico)}<span><b>${esc(tvNb(x))}</b><small>${esc(y)}</small></span></li>`).join('')}</ul>${links.length ? `<p class="lv-links">${links.join(' · ')}</p>` : ''}`;
 }
 
-// Big stations on today's move: the tip for the station you leave from and the one you reach,
-// picked by name from the move's "at" words (Tokyo or Shinagawa -> Tokyo Station).
-function tvStationsHtml(a, b) {
-  const l = tvLeg(a, b);
-  const pick = (c) => {
-    const at = l?.at?.[c.id] || '',
-      list = c.moveDrop?.big || [];
-    return list.find(([n]) => at.includes(n) || at.includes(n.replace(/ Station$/, '')));
-  };
-  return [pick(a), pick(b)]
-    .filter(Boolean)
-    .map(
-      ([n, t]) =>
-        `<p class="en-note tv-station">${icon('pin')}<span><b>${esc(n)}</b> ${esc(t)}</span></p>`,
-    )
-    .join('');
+// A big station on the move: the tip for the one you leave from or the one you reach (`c`), picked
+// by name from the move's "at" words (Tokyo or Shinagawa -> Tokyo Station).
+function tvStationHtml(a, b, c) {
+  const at = tvLeg(a, b)?.at?.[c.id] || '',
+    big = (c.moveDrop?.big || []).find(
+      ([n]) => at.includes(n) || at.includes(n.replace(/ Station$/, '')),
+    );
+  return big
+    ? `<p class="en-note tv-station">${icon('pin')}<span><b>${esc(big[0])}</b> ${esc(big[1])}</span></p>`
+    : '';
 }
 
-// The whole travel day. Today opens the bags; the day plan keeps them folded.
+// The whole travel day: the train's time, then the road.
 function tvDayHtml(a, b, date, today = false) {
   const l = tvLeg(a, b),
     k = tvKit(a),
@@ -341,7 +362,7 @@ function tvDayHtml(a, b, date, today = false) {
       at == null
         ? ''
         : `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
-  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}">${tvDrive(a, b) ? '' : `<label class="lv-fly tv-time">${icon(tvIcon(a, b))}My ${tvWord(a, b)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvWord(a, b)} from ${esc(a.name)}"></label>`}<div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}${tvStationsHtml(a, b)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvDrive(a, b) ? tvCarBags() : tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}">${tvDrive(a, b) ? '' : `<label class="lv-fly tv-time">${icon(tvIcon(a, b))}My ${tvWord(a, b)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvWord(a, b)} from ${esc(a.name)}"></label>`}<div class="tv-roadbox">${tvRoadHtml(a, b, date, today)}</div>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
 
 // Today on a travel day.
@@ -408,5 +429,8 @@ document.addEventListener('change', (e) => {
     b = C[box.dataset.to],
     date = box.dataset.date || null;
   lvSet(tvTimeKey(date, a, b), x.value);
-  box.querySelector('.tv-roadbox').innerHTML = tvRoadHtml(a, b, date);
+  const road = box.querySelector('.tv-roadbox'),
+    open = road.querySelector('details[open]')?.dataset.keep;
+  road.innerHTML = tvRoadHtml(a, b, date, !!box.closest('.tv-today'));
+  if (open) road.querySelector(`[data-keep="${open}"]`)?.setAttribute('open', '');
 });

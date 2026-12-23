@@ -1879,6 +1879,35 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Published travel times to places out of town (data/reach.json, src/around.js): one of our places,
+// honest minutes, the town spot they count from, and the page they come from.
+{
+  const rc = await readJson('data/reach.json'),
+    where = new Map();
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`);
+    for (const p of c.items) where.set(p.id, c);
+  }
+  const span = (m) =>
+    Array.isArray(m) && m.length === 2 && m.every(Number.isInteger) && m[0] >= 10 && m[0] <= m[1];
+  for (const [id, r] of Object.entries(rc.places)) {
+    const w = `reach ${id}`,
+      c = where.get(id);
+    if (!c) err(`${w}: no place of ours`);
+    if (!span(r.min) || (r.car && !span(r.car))) err(`${w}: min and car are [shortest, longest]`);
+    if (!['train', 'bus', 'car'].includes(r.by)) err(`${w}: by ${r.by}`);
+    if (!r.way || r.way.length > 30 || !r.from || r.from.length > 30)
+      err(`${w}: way and from, 30 at most`);
+    if (!Array.isArray(r.at) || (c && Math.hypot(r.at[0] - c.lat, r.at[1] - c.lon) > 0.2))
+      err(`${w}: at is a spot in town`);
+    if (!/^https:\/\/\S+$/.test(r.src || '')) err(`${w}: src is the page the time comes from`);
+    if (r.on != null && !(Number.isInteger(r.on) && r.on > 0 && r.on <= 30)) err(`${w}: on`);
+    const extra = Object.keys(r).filter(
+      (k) => !['min', 'by', 'way', 'from', 'at', 'on', 'car', 'src'].includes(k),
+    );
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+}
 // Tricks at the sight (data/traps.json, src/traps.js): each names one of our places, one or two
 // tricks of a known kind in words that fit a phone, and an https real ticket site.
 {
