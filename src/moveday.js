@@ -134,7 +134,10 @@ function tvShift(a, b, date) {
 }
 // The train time kept for this move, as minutes after midnight, or null.
 function tvTrainAt(date, a, b) {
-  const m = lvGet(tvTimeKey(date, a, b)).match(/^(\d{1,2}):(\d{2})$/);
+  // Typed here, else the group's booking for the day.
+  const m = (lvGet(tvTimeKey(date, a, b)) || dyBookedAt('train', date)).match(
+    /^(\d{1,2}):(\d{2})$/,
+  );
   return m ? +m[1] * 60 + +m[2] : null;
 }
 

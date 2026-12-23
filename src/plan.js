@@ -246,6 +246,7 @@ async function plPull(trip) {
     before = t.plan || null;
     t.plan = plClean(j);
   });
+  plAdopt(trip);
   plCameBack(trip, before);
   dyCameBack(trip, before);
   splAway(trip);
@@ -304,6 +305,26 @@ function plCameBack(trip, before) {
   const who = plan.travellers.find((x) => x.id === r.by)?.name || 'Someone';
   if (before) toast(`${who} changed the route.`);
   if (location.hash.startsWith('#/trip') && !$('.modal-backdrop')) rerenderTrip();
+}
+// A phone with no plan of its own takes the plan of the trip its owner joined, so Today, tickets
+// and when to leave work there without being set up. A phone with a plan is asked (plHereHtml).
+function plAdopt(trip) {
+  const p = plStored(trip),
+    cities = (p?.route?.cities || []).filter((c) => validCity(c.city)),
+    { ends } = p?.trip || {};
+  if (S.with || S.trip.length || !cities.length || (ends && ends < tlToday())) return;
+  S.trip = cities.map((c) => c.city);
+  for (const c of cities) S.days[c.city] = c.days;
+  S.startDate = p.route.starts || p.trip.starts || S.startDate;
+  S.with = trip;
+  tsEdit((d) => {
+    d.trips[trip].routeSig = plRouteSig(plRouteOfPhone());
+  });
+  persist();
+  if (location.hash === `#/plan/${trip}`) {
+    tripTab = 'together';
+    location.replace('#/trip');
+  }
 }
 // "Plan the route here": the group's route becomes the plan on this phone, for this trip.
 function plTakeRoute(trip) {
@@ -523,10 +544,12 @@ const plName = (plan, id) =>
 // “Your idea”, “Sam’s idea”.
 const plWhose = (plan, id) => (id === plMe() ? 'Your' : `${plName(plan, id)}’s`);
 const plActive = (plan) => plan.travellers.filter((t) => t.status === 'active');
-const plFaces = (plan, ids) =>
+const plFaces = (plan, list, ids = plMeFirst(list)) =>
   ids.length
     ? `<span class="pl-faces">${ids.map((id) => tgFace(plan, id)).join('')}<small>${esc(listNames(ids.map((id) => plName(plan, id))))}</small></span>`
     : '';
+// You first, then the others.
+const plMeFirst = (ids) => [...ids].sort((a, b) => (b === plMe()) - (a === plMe()));
 function plAgo(iso) {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return '';
@@ -590,7 +613,7 @@ function plRouteHtml(plan, trip) {
     here = S.with === trip,
     cities = (r?.cities || []).filter((c) => validCity(c.city));
   const line = cities.length
-    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, 0)} days</span><small>changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</small></p>`
+    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, cities.length - 1)} days</span><small>changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</small></p>`
     : `<p class="pl-meta">No route yet.</p>`;
   return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
 }
@@ -640,7 +663,7 @@ function plIdeaHtml(plan, it) {
   const who = plan.votes.filter((v) => v.item === it.id).map((v) => v.who),
     mine = who.includes(plMe()),
     p = validPlace(it.place) ? P[it.place] : null;
-  return `<article class="pl-item pl-idea" data-id="${it.id}">${p ? `<button class="pl-ph" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}</button>` : ''}<div><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${p ? `${esc(p.name)} · ${esc(p.cityName)} · ` : it.city && validCity(it.city) ? `${esc(C[it.city].name)} · ` : ''}${esc(plWhose(plan, it.by))} idea</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}<div class="pl-acts"><button class="pl-go${mine ? ' on' : ''}" data-action="pl-go" data-id="${it.id}" aria-pressed="${mine}">${icon('heart')} I’d go</button>${plFaces(plan, who)}</div>${plReplies(plan, it)}</div></article>`;
+  return `<article class="pl-item pl-idea" data-id="${it.id}">${p ? `<button class="pl-ph" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}</button>` : ''}<div><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${p ? `${p.name === it.title ? '' : `${esc(p.name)} · `}${esc(p.cityName)} · ` : it.city && validCity(it.city) ? `${esc(C[it.city].name)} · ` : ''}${esc(plWhose(plan, it.by))} idea</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}<div class="pl-acts"><button class="pl-go${mine ? ' on' : ''}" data-action="pl-go" data-id="${it.id}" aria-pressed="${mine}">${icon('heart')} I’d go</button>${plFaces(plan, who)}${dyIdeaHtml(it)}</div>${plReplies(plan, it)}</div></article>`;
 }
 function plBookingHtml(plan, it) {
   const n = plActive(plan).length || 1,
@@ -1144,6 +1167,11 @@ function plDailyHtml(plan, trip) {
       : '';
   return `<section class="pl-sec pl-daily" aria-label="Today in the plan">${parts.join('')}</section>`;
 }
+// This phone plans another trip: one tap brings this one's days, Next up and tickets here.
+const plHereHtml = (plan, trip) =>
+  S.with !== trip && S.trip.length && plan.route?.cities.length
+    ? `<section class="pl-here">${icon('phone')}<span><b>Use this plan on your phone</b><small>Its days, tickets and when to leave. Your ${esc(tpCities(S.trip))} plan steps aside.</small></span><button type="button" class="btn small" data-action="pl-take" data-id="${trip}">Use it</button></section>`
+    : '';
 // The plan's sections, for #/plan/<trip> and the plan page's "Together" tab.
 function plBodyHtml(trip) {
   const plan = plView(trip);
@@ -1162,7 +1190,7 @@ function plBodyHtml(trip) {
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p>${plSyncHtml(trip)}</div>${plDailyHtml(plan, trip)}${
+  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p><button type="button" class="btn light small pl-invite" data-action="tg-people">${icon('plus')} ${t.length === 1 ? 'Invite friends' : 'Invite'}</button>${plSyncHtml(trip)}</div><div id="pl-asks">${tgAsksHtml(trip)}</div>${plHereHtml(plan, trip)}${plDailyHtml(plan, trip)}${
     // Even up waits below the route until someone has paid for something (or set a meeting
     // point): a friend opening the plan for the first time sees where the trip goes first.
     plan.spends.length || geMeetNow(plan) ? geTogetherHtml(plan) : ''
@@ -1259,6 +1287,7 @@ function plWatch(trip) {
   tsPush()
     .then(() => plPull(trip))
     .then(() => plChanged(trip))
+    .then(() => navigator.onLine && tsPullNeeds())
     .catch(() => {});
   plTick = setInterval(() => {
     if (!PL || PL.trip !== trip) return clearInterval(plTick);
@@ -1293,8 +1322,14 @@ function plTabHtml() {
   setTimeout(() => PL?.trip === S.with && plWatch(S.with), 0);
   return `<div id="pl-body">${plBodyHtml(S.with)}</div>`;
 }
+function plWithHtml() {
+  return `<button class="pl-card" data-action="tg-start">${icon('friends')}<span><strong>Going with friends?</strong><small>Plan it together: ideas, polls, bookings</small></span>${icon('arrow')}</button>`;
+}
 // A short line on the plan page: who is planning it with you, and a way to the group's plan.
 function plTripCardHtml() {
+  // Planned alone so far: the way to plan it with friends (accounts switched on only).
+  if (!plTabOn() && BK.on && !S.with && !(tgPlanDates().ends && tgPlanDates().ends < tlToday()))
+    return plWithHtml();
   if (!plTabOn() || tripTab === 'together') return '';
   const plan = plView(S.with),
     others = plan ? plActive(plan).filter((t) => t.id !== plMe()) : [],

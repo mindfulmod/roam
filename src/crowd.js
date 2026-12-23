@@ -67,9 +67,10 @@ function crTodayOrder(items, date) {
   return lead ? [lead, ...open.filter((p) => p !== lead), ...shut] : [...open, ...shut];
 }
 // One line each, only when it matters: a stop that is shut today, and when to beat the crowds.
-function crTodayHtml(items, date) {
+// `timed` places have a time of their own, so nobody is told to come at another.
+function crTodayHtml(items, date, timed = {}) {
   const shut = items.filter((p) => crShutOn(p, date)),
-    lead = items.find((p) => crEarly(p) && !crShutOn(p, date));
+    lead = items.find((p) => crEarly(p) && !crShutOn(p, date) && !timed[p.id]);
   return (
     (shut.length
       ? `<p class="rd-line cr-line cr-shut">${icon('calendar')}Shut today: ${esc(listNames(shut.map((p) => p.name)))}</p>`

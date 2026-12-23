@@ -51,10 +51,7 @@ function cycleTheme() {
 const themeInk = new Map();
 function themeColor(name, fallback) {
   if (!themeInk.has(name))
-    themeInk.set(
-      name,
-      getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
-    );
+    themeInk.set(name, getComputedStyle(document.documentElement).getPropertyValue(name).trim());
   return themeInk.get(name) || fallback;
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());

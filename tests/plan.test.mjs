@@ -121,8 +121,11 @@ test('the route goes from one phone to the group, and a friend’s change comes 
   );
   await has(a, '.pl-routebox', /Tokyo[\s\S]*4 days[\s\S]*Kyoto[\s\S]*3 days[\s\S]*changed by You/);
 
-  // Sam's phone has no plan of its own: the trip's plan stage is the group's plan.
-  const b = await phone(fake, sam, { hash: `#/plan/${trip}` });
+  // Sam's phone plans something else: the trip's plan stage is the group's plan.
+  const b = await phone(fake, sam, {
+    hash: `#/plan/${trip}`,
+    state: { trip: ['lisbon'], days: { lisbon: 3 } },
+  });
   await has(b, '.pl-routebox', /Tokyo[\s\S]*Kyoto[\s\S]*changed by Alex/);
   assert.equal(await b.getAttribute('.tp-bar a[aria-current]', 'href'), `#/plan/${trip}`);
   await fits(b);
