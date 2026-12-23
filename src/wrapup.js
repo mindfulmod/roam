@@ -5,7 +5,7 @@
 //         whole camera roll, keeps the choice small (photo overload is what stalls albums).
 //   Story: a title and line drafted from the log and your words ("Calm in Kyoto, tasty in
 //          Osaka"), yours to change.
-//   Share: a postcard of the trip (cover, route, dates) to send to friends who were not there,
+//   Share: a postcard of the trip (src/keepsake.js draws it) to send to friends who were not there,
 //          and, on a trip logged together, the friends you choose to let see the whole story.
 // A trip logged together has no favourites or title here: those belong to the whole group.
 // Kept on this phone under WU_KEY, by story id. The log itself is never changed.
@@ -38,8 +38,18 @@ function wuGet(id) {
     done: Array.isArray(v?.done) ? v.done.filter((x) => typeof x === 'string') : [],
     shut: v?.shut === true,
     nudge: { n: Number(v?.nudge?.n) || 0, until: String(v?.nudge?.until || '') },
+    // Choices for the picture and the book (src/keepsake.js): photos taken out of the book or put
+    // in, the picture's own few (null: chosen for you), and whether friends' photos come too.
+    keep: {
+      off: wuIds(v?.keep?.off) || [],
+      on: wuIds(v?.keep?.on) || [],
+      pic: wuIds(v?.keep?.pic),
+      all: v?.keep?.all === true,
+    },
   };
 }
+const wuIds = (l) =>
+  Array.isArray(l) ? l.filter((x) => typeof x === 'string').slice(0, 400) : null;
 // { "2027-07-12": "…" } with only string values.
 const wuMap = (o) =>
   o && typeof o === 'object' && !Array.isArray(o)
@@ -198,113 +208,50 @@ function wuImg(src) {
     img.src = src;
   });
 }
-// 1080 x 1350: the cover photo, the route as a two-lane road with a stop per city, the title,
-// the dates and the trip in numbers. Drawn on this phone; nothing is sent anywhere.
+// The keepsake's code (src/keepsake.js) is a file of its own in the hosted build: only a finished
+// trip needs it.
+const keepsakeLoad = () =>
+  typeof ksPicture === 'function' ? Promise.resolve() : scriptLoad(KEEP_FILE);
+// Opens the picture or the book of the story on screen, or of a trip put on by hand (`past`).
+async function keepsakeOpen(tab, past = '') {
+  try {
+    await keepsakeLoad();
+  } catch {
+    return toast('That did not load. Check your connection and try again.');
+  }
+  if (past) {
+    const p = () => S.past.find((x) => x.id === past);
+    if (!p()) return;
+    await tlpShow(p().photos);
+    return ksOpenSheet(() => ksFromPast(p()), tab);
+  }
+  const id = storyNow?.id;
+  if (id) ksOpenSheet(() => ksFromStory(storyModel(id)), tab);
+}
+// The way in, at the end of your own story: the picture and the book, as two small paper things.
+function keepsakeDoor(id, m) {
+  if (!stFromLog(m.st) || !stMine(m.st) || m.st.sample || tpOfStory(id)?.now !== 'story') return '';
+  const pic = PHOTO[m.st.cover]?.own
+      ? `<img src="${esc(PHOTO[m.st.cover].data)}" alt="" loading="lazy" decoding="async">`
+      : icon('route'),
+    way = (tab, name) =>
+      `<button type="button" class="ks-way ${tab}" data-action="keepsake" data-id="${tab}"><span class="ks-thing" aria-hidden="true">${pic}<i></i></span><strong>${name}</strong></button>`;
+  return `<div class="ks-door"><h4>Keep it</h4><div>${way('picture', 'A picture')}${way('book', 'A little book')}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action="keepsake"]');
+  if (b) keepsakeOpen(b.dataset.id, b.dataset.past);
+});
+// The postcard is the keepsake picture at a size to send (1080 x 1350).
 async function wuPostcard(m) {
-  const W = 1080,
-    H = 1350,
-    cv = document.createElement('canvas');
-  cv.width = W;
-  cv.height = H;
-  const g = cv.getContext('2d'),
-    font = getComputedStyle(document.body).fontFamily || 'sans-serif',
-    ink = '#2a2724',
-    orange = '#c8501f';
-  g.fillStyle = '#f6f1e7';
-  g.fillRect(0, 0, W, H);
-  const box = [56, 56, W - 112, 820];
-  g.save();
-  g.beginPath();
-  g.roundRect(...box, 32);
-  g.clip();
-  const img = await wuImg(PHOTO[m.st.cover]?.data);
-  if (img) {
-    const k = Math.max(box[2] / img.width, box[3] / img.height),
-      w = img.width * k,
-      h = img.height * k;
-    g.drawImage(img, box[0] + (box[2] - w) / 2, box[1] + (box[3] - h) / 2, w, h);
-  } else {
-    const gr = g.createLinearGradient(0, box[1], 0, box[1] + box[3]);
-    gr.addColorStop(0, '#e9a073');
-    gr.addColorStop(1, orange);
-    g.fillStyle = gr;
-    g.fillRect(...box);
-  }
-  g.restore();
-  // The road, with a stamp per city (four at most, then "+ n").
-  const cities = m.cityIds.map((c) => C[c].name),
-    shown = cities.length > 4 ? [...cities.slice(0, 3), `+ ${cities.length - 3}`] : cities,
-    y = 960,
-    x0 = 120,
-    x1 = W - 120;
-  g.strokeStyle = orange;
-  g.lineWidth = 5;
-  for (const dy of [-9, 9]) {
-    g.beginPath();
-    g.moveTo(x0, y + dy);
-    g.lineTo(x1, y + dy);
-    g.stroke();
-  }
-  g.textAlign = 'center';
-  g.font = `600 34px ${font}`;
-  shown.forEach((name, i) => {
-    const x = shown.length === 1 ? W / 2 : x0 + ((x1 - x0) * i) / (shown.length - 1);
-    g.fillStyle = '#f6f1e7';
-    g.beginPath();
-    g.arc(x, y, 26, 0, Math.PI * 2);
-    g.fill();
-    g.lineWidth = 6;
-    g.strokeStyle = orange;
-    g.stroke();
-    g.fillStyle = orange;
-    g.beginPath();
-    g.arc(x, y, 11, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = ink;
-    let label = name;
-    while (label.length > 3 && g.measureText(label).width > (x1 - x0) / shown.length + 40)
-      label = label.slice(0, -2) + '…';
-    g.fillText(label, x, y + 72);
-  });
-  g.textAlign = 'left';
-  g.fillStyle = ink;
-  g.font = `700 64px ${font}`;
-  let title = m.st.title;
-  while (title.length > 3 && g.measureText(title).width > W - 120) title = title.slice(0, -2) + '…';
-  g.fillText(title, 60, 1155);
-  g.fillStyle = '#6f675e';
-  g.font = `500 36px ${font}`;
-  g.fillText(
-    [
-      stRange(m),
-      `${stSpan(m)} ${stSpan(m) === 1 ? 'day' : 'days'}`,
-      `${m.stops.length} ${m.stops.length === 1 ? 'place' : 'places'}`,
-    ].join('  ·  '),
-    60,
-    1215,
-  );
-  g.fillStyle = orange;
-  g.font = `700 30px ${font}`;
-  g.textAlign = 'right';
-  g.fillText('Tandem Roads', W - 60, H - 48);
-  return new Promise((ok) => {
-    try {
-      cv.toBlob((b) => ok(b), 'image/png');
-    } catch {
-      // A photo from elsewhere that did not allow drawing: the card goes without it.
-      ok(null);
-    }
-  });
+  await keepsakeLoad();
+  const cv = await ksPicture(ksFromStory(m));
+  ksShotsDrop();
+  return new Promise((ok) => cv.toBlob(ok, 'image/png'));
 }
 async function wuMakeCard(id) {
   if (wuCard?.id === id) return wuCard;
-  let blob = await wuPostcard(storyNow);
-  if (!blob) {
-    const was = storyNow.st.cover;
-    storyNow.st.cover = '';
-    blob = await wuPostcard(storyNow);
-    storyNow.st.cover = was;
-  }
+  const blob = await wuPostcard(storyNow).catch(() => null);
   if (!blob) return null;
   if (wuCard) URL.revokeObjectURL(wuCard.url);
   wuCard = { id, blob, url: URL.createObjectURL(blob) };
