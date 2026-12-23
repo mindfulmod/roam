@@ -172,6 +172,9 @@ function mergeMore(m) {
   forgiveWords.clear();
   // A map already being searched looks through the new words too.
   if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
+  // Adding a city, typed by its own name ("Roma"): look again.
+  const adding = $('#choose-city-search, #cl-q');
+  if (adding?.value) adding.dispatchEvent(new Event('input', { bubbles: true }));
   const q = $('#browse-search')?.value;
   if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
 }
