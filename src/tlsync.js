@@ -453,7 +453,9 @@ async function tsSync() {
 async function tsPush() {
   if (tsPushing) return tsPushing;
   const me = bkMyId();
-  if (!me || !navigator.onLine || Date.now() < tsRetryAt) return;
+  if (!me || !navigator.onLine) return;
+  // Too soon after a failed try. The caller's kick replaced the retry's own timer, so set it again.
+  if (Date.now() < tsRetryAt) return tsKick(tsRetryAt - Date.now() + 50);
   const run = async () => {
     for (let n = 0; n < 500; n++) {
       const op = tsLoad(me)?.outbox[0];
@@ -1214,7 +1216,11 @@ function tsWatch(on) {
     if (document.visibilityState === 'visible' && navigator.onLine) tsSync().catch(() => {});
   }, TS_EVERY);
 }
-addEventListener('online', () => bkSignedIn() && tsKick(300));
+addEventListener('online', () => {
+  // The tries that failed did so without signal: start afresh.
+  tsRetryAt = tsRetryWait = 0;
+  if (bkSignedIn()) tsKick(300);
+});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && bkSignedIn() && TL?.shared) tsKick(200);
 });

@@ -3,12 +3,12 @@
     "b": "metro",
     "l": [["dunes", 0.12, 40, 400]],
     "m": [
-      ["etihad", 0.76, 1],
-      ["zayed", 0.42, 1.15],
+      ["etihad", 0.76, 1.13],
+      ["zayed", 0.42, 1.3],
       ["palm", 0.9, 0.8]
     ],
     "w": [[0.62, 0.7]],
-    "sun": 0.62,
+    "sun": 0.63,
     "bh": 0.75
   },
   "accra": {
@@ -40,8 +40,8 @@
     "b": "city",
     "l": [["hills", 0.5, 45, 1200]],
     "m": [
-      ["stpeters", 0.3, 1.1],
-      ["adeloval", 0.58, 1.1],
+      ["stpeters", 0.3, 1.23],
+      ["adeloval", 0.58, 1.23],
       ["palm", 0.84, 0.9]
     ],
     "w": [[0.74, 1]],
@@ -51,12 +51,12 @@
   "agra": {
     "b": "town",
     "m": [
-      ["taj", 0.5, 1.15],
-      ["tajside", 0.23, 0.9],
-      ["tajside", 0.77, 0.9]
+      ["taj", 0.5, 1.49],
+      ["tajside", 0.17, 0.9],
+      ["tajside", 0.83, 0.9]
     ],
     "w": [[0.3, 0.7]],
-    "sun": 0.5,
+    "sun": 0.68,
     "bh": 0.7
   },
   "airlie-beach": {
@@ -66,8 +66,8 @@
       ["hills", 0.86, 80, 420, 1]
     ],
     "m": [
-      ["turtle", 0.4, 1.2],
-      ["yacht", 0.64, 1.3],
+      ["turtle", 0.4, 1.62],
+      ["yacht", 0.64, 1.76],
       ["sailboat", 0.82, 0.7],
       ["palm", 0.16, 1.3],
       ["palm", 0.21, 1]
@@ -82,8 +82,8 @@
       ["hills", 0.8, 110, 500]
     ],
     "m": [
-      ["ajmerdargah", 0.34, 1.3],
-      ["adhaidin", 0.7, 1.2]
+      ["ajmerdargah", 0.34, 1.54],
+      ["adhaidin", 0.7, 1.42]
     ],
     "w": [[0.46, 0.56]],
     "sun": 0.53
@@ -91,8 +91,8 @@
   "alexandria": {
     "b": "city",
     "m": [
-      ["qaitbay", 0.34, 1.2],
-      ["biblalex", 0.66, 1.2],
+      ["qaitbay", 0.34, 1.58],
+      ["biblalex", 0.66, 1.58],
       ["boat", 0.5, 0.9]
     ],
     "w": [[0.44, 0.58]],
@@ -105,7 +105,7 @@
       ["zenkov", 0.36, 1.15],
       ["koktobe", 0.72, 1]
     ],
-    "sun": 0.55,
+    "sun": 0.65,
     "bh": 0.7
   },
   "alula": {
@@ -115,8 +115,8 @@
       ["dunes", 0.6, 26, 500]
     ],
     "m": [
-      ["hegra", 0.34, 1.1],
-      ["elephantrock", 0.66, 1.25],
+      ["hegra", 0.34, 1.45],
+      ["elephantrock", 0.66, 1.64],
       ["palm", 0.5, 0.8]
     ],
     "sun": 0.49
@@ -128,9 +128,9 @@
       ["hills", 0.26, 130, 620, 2]
     ],
     "m": [
-      ["amalfiduomo", 0.4, 1.05],
-      ["positano", 0.22, 1, { "y": 18 }],
-      ["yacht", 0.74, 1],
+      ["amalfiduomo", 0.4, 1.42],
+      ["positano", 0.22, 1.35, { "y": 18 }],
+      ["yacht", 0.74, 1.35],
       ["sailboat", 0.86, 0.7]
     ],
     "w": [[0.55, 1]],
@@ -143,18 +143,18 @@
       ["hills", 0.8, 60, 460, 2]
     ],
     "m": [
-      ["amcitadel", 0.3, 1.05],
-      ["romantheatre", 0.55, 1.1],
-      ["abdullah", 0.8, 1]
+      ["amcitadel", 0.3, 1.42],
+      ["romantheatre", 0.55, 1.49],
+      ["abdullah", 0.8, 1.35]
     ],
     "sun": 0.55
   },
   "amritsar": {
     "b": "med",
     "m": [
-      ["goldentemple", 0.5, 1.25],
-      ["akaltakht", 0.2, 0.9],
-      ["clockamrit", 0.8, 0.9]
+      ["goldentemple", 0.5, 1.57],
+      ["akaltakht", 0.2, 1.13],
+      ["clockamrit", 0.8, 1.13]
     ],
     "w": [[0.26, 0.74]],
     "sun": 0.32
@@ -174,13 +174,13 @@
     "b": "city",
     "l": [["alps", 0.5, 190, 1400]],
     "m": [
-      ["conoco", 0.42, 1],
-      ["totem", 0.22, 1.1],
-      ["moose", 0.68, 1.2],
+      ["conoco", 0.42, 1.35],
+      ["totem", 0.22, 1.49],
+      ["moose", 0.68, 1.62],
       ["forest", 0.84, 0.8]
     ],
     "w": [[0.5, 0.58]],
-    "sun": 0.56,
+    "sun": 0.34,
     "bh": 0.7
   },
   "annecy": {
@@ -202,14 +202,14 @@
     "b": "med",
     "l": [["alps", 0.6, 160, 1300]],
     "m": [
-      ["hadriangate", 0.36, 1.2],
-      ["yivli", 0.55, 1.15],
+      ["hadriangate", 0.36, 1.36],
+      ["yivli", 0.55, 1.3],
       ["sailboat", 0.76, 1.1],
       ["palm", 0.2, 1],
       ["sailboat", 0.85, 0.7]
     ],
     "w": [[0.66, 1]],
-    "sun": 0.67
+    "sun": 0.77
   },
   "antananarivo": {
     "b": "town",
@@ -218,9 +218,9 @@
       ["hills", 0.85, 70, 400]
     ],
     "m": [
-      ["rova", 0.42, 1.1],
-      ["baobaba", 0.72, 1.25],
-      ["baobabb", 0.84, 1.05]
+      ["rova", 0.42, 1.21],
+      ["baobaba", 0.72, 1.38],
+      ["baobabb", 0.84, 1.16]
     ],
     "sun": 0.6
   },
@@ -234,13 +234,13 @@
       ["arcocatalina", 0.45, 1.35],
       ["lamerced", 0.74, 1]
     ],
-    "sun": 0.62
+    "sun": 0.66
   },
   "apia": {
     "l": [["hills", 0.5, 110, 1200]],
     "m": [
-      ["apiacathedral", 0.42, 1.2],
-      ["fale", 0.68, 1.1],
+      ["apiacathedral", 0.42, 1.62],
+      ["fale", 0.68, 1.49],
       ["palm", 0.2, 1.2],
       ["palm", 0.82, 1],
       ["palm", 0.87, 0.8]
@@ -249,7 +249,7 @@
       [0.5, 0.6],
       [0.75, 1]
     ],
-    "sun": 0.56
+    "sun": 0.64
   },
   "apollo-bay": {
     "l": [["cliff", 0.24, 86, 560, 1]],
@@ -282,15 +282,15 @@
       ["cone", 0.15, 140, 500]
     ],
     "m": [
-      ["arequipacath", 0.48, 1.2],
-      ["stacatalina", 0.8, 0.9]
+      ["arequipacath", 0.48, 1.49],
+      ["stacatalina", 0.8, 1.12]
     ],
     "sun": 0.7
   },
   "arusha": {
     "l": [["cone", 0.55, 200, 700]],
     "m": [
-      ["arushaclock", 0.4, 1.1],
+      ["arushaclock", 0.4, 1.49],
       ["acacia", 0.22, 1.1],
       ["giraffe", 0.66, 1.2],
       ["acacia", 0.8, 1]
@@ -301,16 +301,16 @@
     "b": "old",
     "l": [["hills", 0.4, 60, 1300, 2]],
     "m": [
-      ["stfrancis", 0.38, 1.35],
-      ["roccamaggiore", 0.74, 1.1]
+      ["stfrancis", 0.38, 1.68],
+      ["roccamaggiore", 0.74, 1.37]
     ],
-    "sun": 0.58
+    "sun": 0.6
   },
   "asuncion": {
     "b": "city",
     "m": [
-      ["palaciolopez", 0.4, 1.2],
-      ["panteon", 0.7, 1.05],
+      ["palaciolopez", 0.4, 1.62],
+      ["panteon", 0.7, 1.42],
       ["palm", 0.85, 1],
       ["palm", 0.18, 0.9]
     ],
@@ -324,8 +324,8 @@
       ["dunes", 0.84, 60, 460]
     ],
     "m": [
-      ["abusimbel", 0.3, 1.15],
-      ["philae", 0.62, 1.1],
+      ["abusimbel", 0.3, 1.55],
+      ["philae", 0.62, 1.49],
       ["boat", 0.82, 1],
       ["palm", 0.47, 0.9]
     ],
@@ -361,35 +361,35 @@
   "austin": {
     "b": "metro",
     "m": [
-      ["texascapitol", 0.32, 1.15],
-      ["frosttower", 0.6, 1],
-      ["congressbridge", 0.82, 1]
+      ["texascapitol", 0.32, 1.31],
+      ["frosttower", 0.6, 1.14],
+      ["congressbridge", 0.82, 1.14]
     ],
     "w": [[0.7, 1]],
-    "sun": 0.47,
+    "sun": 0.66,
     "bh": 0.85
   },
   "avignon": {
     "b": "old",
     "m": [
-      ["palaispapes", 0.36, 1.25],
-      ["pontavignon", 0.74, 1.25]
+      ["palaispapes", 0.36, 1.69],
+      ["pontavignon", 0.74, 1.69]
     ],
     "w": [[0.58, 1]],
     "sun": 0.57
   },
   "ayutthaya": {
     "m": [
-      ["chaiwat", 0.32, 1.2],
-      ["sisanphet", 0.72, 1.1],
-      ["buddhahead", 0.515, 1.2]
+      ["chaiwat", 0.32, 1.32],
+      ["sisanphet", 0.72, 1.21],
+      ["buddhahead", 0.515, 1.32]
     ],
     "sun": 0.515
   },
   "bacalar": {
     "m": [
-      ["bacalarfort", 0.3, 1.1],
-      ["muelle", 0.6, 1.1],
+      ["bacalarfort", 0.3, 1.49],
+      ["muelle", 0.6, 1.49],
       ["sailboat", 0.8, 0.9],
       ["palm", 0.18, 1],
       ["palm", 0.44, 0.9]
@@ -411,27 +411,27 @@
   "bali": {
     "l": [["cone", 0.66, 190, 640]],
     "m": [
-      ["uluwatu", 0.24, 1.05],
-      ["gwk", 0.5, 1],
-      ["penjor", 0.38, 1],
-      ["balimeru", 0.78, 1.1],
+      ["uluwatu", 0.24, 1.17],
+      ["gwk", 0.5, 1.11],
+      ["penjor", 0.38, 1.11],
+      ["balimeru", 0.78, 1.22],
       ["palm", 0.9, 0.9],
       ["palm", 0.66, 0.8]
     ],
     "w": [[0.02, 0.3]],
-    "sun": 0.62
+    "sun": 0.41
   },
   "banff": {
     "l": [["alps", 0.5, 210, 1500]],
     "m": [
-      ["banffsprings", 0.36, 1.25],
+      ["banffsprings", 0.36, 1.69],
       ["pine", 0.18, 1.4],
       ["pine", 0.23, 1],
       ["forest", 0.74, 1],
-      ["canoe", 0.56, 1.1]
+      ["canoe", 0.56, 1.49]
     ],
     "w": [[0.48, 0.66]],
-    "sun": 0.6,
+    "sun": 0.71,
     "bh": 0.7
   },
   "bangkok": {
@@ -450,11 +450,11 @@
     "b": "town",
     "l": [["cone", 0.6, 200, 800]],
     "m": [
-      ["banosbasilica", 0.32, 1.3],
-      ["casaarbol", 0.74, 1.3],
-      ["falls", 0.53, 0.7, { "w": 60, "h": 60, "fw": 20 }]
+      ["banosbasilica", 0.33, 1.65],
+      ["pailon", 0.53, 1.65],
+      ["casaarbol", 0.73, 1.65]
     ],
-    "sun": 0.84
+    "sun": 0.85
   },
   "bar-harbor": {
     "l": [
@@ -462,8 +462,8 @@
       ["hills", 0.78, 70, 500]
     ],
     "m": [
-      ["bassharbor", 0.66, 1.25],
-      ["schooner", 0.42, 1.1],
+      ["bassharbor", 0.66, 1.69],
+      ["schooner", 0.42, 1.49],
       ["forest", 0.84, 0.7],
       ["forest", 0.16, 0.8]
     ],
@@ -485,8 +485,8 @@
   "bariloche": {
     "l": [["alps", 0.5, 190, 1500]],
     "m": [
-      ["centrocivico", 0.36, 1.25],
-      ["llaollao", 0.74, 0.9],
+      ["centrocivico", 0.36, 1.69],
+      ["llaollao", 0.74, 1.22],
       ["forest", 0.56, 0.8],
       ["sailboat", 0.88, 0.6]
     ],
@@ -494,15 +494,15 @@
       [0.82, 1],
       [0.46, 0.56]
     ],
-    "sun": 0.62
+    "sun": 0.27
   },
   "bath": {
     "b": "old",
     "l": [["hills", 0.5, 90, 1400]],
     "m": [
-      ["bathabbey", 0.28, 1.15],
-      ["romanbath", 0.53, 1.1],
-      ["pulteney", 0.78, 1.1]
+      ["bathabbey", 0.28, 1.55],
+      ["romanbath", 0.53, 1.49],
+      ["pulteney", 0.78, 1.49]
     ],
     "w": [[0.66, 0.9]],
     "sun": 0.42
@@ -513,9 +513,9 @@
       ["hills", 0.85, 90, 520]
     ],
     "m": [
-      ["holerock", 0.64, 1.2],
-      ["dolphins", 0.42, 1.1],
-      ["waka", 0.24, 1],
+      ["holerock", 0.64, 1.62],
+      ["dolphins", 0.42, 1.49],
+      ["waka", 0.24, 1.35],
       ["sailboat", 0.86, 0.7]
     ],
     "w": [[0.32, 1]],
@@ -535,21 +535,21 @@
     "b": "city",
     "l": [["hills", 0.5, 120, 1400, 0]],
     "m": [
-      ["greatwall", 0.18, 1.05],
-      ["templeheaven", 0.42, 1.2],
-      ["tiananmen", 0.68, 1.25],
-      ["cctv", 0.88, 0.9]
+      ["greatwall", 0.18, 1.33],
+      ["templeheaven", 0.42, 1.52],
+      ["tiananmen", 0.68, 1.58],
+      ["cctv", 0.88, 1.14]
     ],
-    "sun": 0.55,
+    "sun": 0.31,
     "bh": 0.6
   },
   "belfast": {
     "b": "city",
     "l": [["hills", 0.36, 110, 900]],
     "m": [
-      ["cityhallbel", 0.34, 1.2],
-      ["titanicbel", 0.62, 1.15],
-      ["crane", 0.84, 1.1]
+      ["cityhallbel", 0.34, 1.48],
+      ["titanicbel", 0.62, 1.42],
+      ["crane", 0.84, 1.36]
     ],
     "w": [[0.72, 1]],
     "sun": 0.5,
@@ -558,9 +558,9 @@
   "belgrade": {
     "b": "city",
     "m": [
-      ["saintsava", 0.44, 1.2],
-      ["kalemegdan", 0.76, 1.1],
-      ["belgradetower", 0.24, 0.9]
+      ["saintsava", 0.44, 1.32],
+      ["kalemegdan", 0.76, 1.21],
+      ["belgradetower", 0.24, 0.99]
     ],
     "w": [[0.66, 0.72]],
     "sun": 0.6,
@@ -569,8 +569,8 @@
   "bengaluru": {
     "b": "metro",
     "m": [
-      ["vidhana", 0.4, 1.2],
-      ["bangalorepalace", 0.74, 1.1],
+      ["vidhana", 0.4, 1.46],
+      ["bangalorepalace", 0.74, 1.34],
       ["palm", 0.57, 0.9]
     ],
     "sun": 0.6,
@@ -596,8 +596,8 @@
       ["hills", 0.16, 120, 460, 2]
     ],
     "m": [
-      ["bryggen", 0.52, 1.35],
-      ["bergenship", 0.8, 1.2]
+      ["bryggen", 0.52, 1.82],
+      ["bergenship", 0.8, 1.62]
     ],
     "w": [[0.7, 1]],
     "sun": 0.34
@@ -615,8 +615,8 @@
   "bocas-del-toro": {
     "l": [["hills", 0.5, 60, 1200]],
     "m": [
-      ["overwater", 0.36, 1.3],
-      ["starfish", 0.62, 1.2],
+      ["overwater", 0.36, 1.76],
+      ["starfish", 0.62, 1.62],
       ["palm", 0.78, 1.2],
       ["palm", 0.84, 1],
       ["sailboat", 0.56, 0.6]
@@ -637,9 +637,9 @@
     "b": "med",
     "l": [["hills", 0.78, 90, 560, 2]],
     "m": [
-      ["bodrumcastle", 0.36, 1.25],
+      ["bodrumcastle", 0.36, 1.62],
       ["windmill", 0.8, 0.9],
-      ["gulet", 0.58, 1.2]
+      ["gulet", 0.58, 1.56]
     ],
     "w": [[0.47, 0.68]],
     "sun": 0.7
@@ -672,14 +672,13 @@
   "bonito": {
     "l": [["hills", 0.5, 80, 1400]],
     "m": [
-      ["falls", 0.3, 1.1, { "w": 140, "h": 60, "fw": 70 }],
-      ["macaw", 0.55, 1.3],
-      ["bigtree", 0.16, 1.1],
-      ["bigtree", 0.78, 1.1],
-      ["toucan", 0.7, 1.1]
+      ["grutaazul", 0.36, 2.16],
+      ["macaw", 0.56, 2.03],
+      ["toucan", 0.7, 1.76],
+      ["bonitofish", 0.84, 1.89]
     ],
-    "w": [[0.22, 0.44]],
-    "sun": 0.62
+    "w": [[0.68, 1]],
+    "sun": 0.5
   },
   "bora-bora": {
     "l": [
@@ -687,8 +686,8 @@
       ["hills", 0.5, 80, 800, 1]
     ],
     "m": [
-      ["overwaterb", 0.3, 1.3],
-      ["outrigger", 0.68, 1.2],
+      ["overwaterb", 0.3, 1.76],
+      ["outrigger", 0.68, 1.62],
       ["palm", 0.82, 1.2],
       ["palm", 0.87, 0.9]
     ],
@@ -701,9 +700,9 @@
       ["hills", 0.8, 50, 500]
     ],
     "m": [
-      ["paraw", 0.4, 1.3],
-      ["paraw", 0.6, 0.9],
-      ["willysrock", 0.76, 1.2],
+      ["paraw", 0.4, 1.76],
+      ["paraw", 0.6, 1.22],
+      ["willysrock", 0.76, 1.62],
       ["palm", 0.16, 1.3],
       ["palm", 0.22, 1],
       ["palm", 0.88, 1.1]
@@ -714,13 +713,13 @@
   "bordeaux": {
     "b": "mansard",
     "m": [
-      ["bourse", 0.28, 1.15],
-      ["peyberland", 0.5, 1.1],
-      ["citeduvin", 0.64, 0.9],
-      ["pontpierre", 0.83, 1]
+      ["bourse", 0.28, 1.53],
+      ["peyberland", 0.5, 1.46],
+      ["citeduvin", 0.64, 1.2],
+      ["pontpierre", 0.83, 1.33]
     ],
     "w": [[0.7, 0.98]],
-    "sun": 0.42
+    "sun": 0.41
   },
   "boston": {
     "b": "metro",
@@ -737,9 +736,9 @@
   "brasilia": {
     "b": "city",
     "m": [
-      ["congress", 0.34, 1.25],
-      ["brasiliacath", 0.64, 1.3],
-      ["jkbridge", 0.84, 0.9]
+      ["congress", 0.34, 1.45],
+      ["brasiliacath", 0.64, 1.5],
+      ["jkbridge", 0.84, 1.04]
     ],
     "w": [[0.76, 0.98]],
     "sun": 0.52,
@@ -752,19 +751,19 @@
       ["hills", 0.5, 130, 760, 1]
     ],
     "m": [
-      ["brancastle", 0.74, 1.1],
-      ["blackchurch", 0.28, 1.15],
-      ["councilhouse", 0.5, 1.15]
+      ["brancastle", 0.74, 1.38],
+      ["blackchurch", 0.28, 1.45],
+      ["councilhouse", 0.5, 1.45]
     ],
-    "sun": 0.62
+    "sun": 0.67
   },
   "bratislava": {
     "b": "old",
     "l": [["hills", 0.34, 90, 620, 2]],
     "m": [
-      ["bratislavacastle", 0.34, 1.15],
-      ["ufobridge", 0.74, 1.15],
-      ["bluechurch", 0.5, 1.2]
+      ["bratislavacastle", 0.34, 1.55],
+      ["ufobridge", 0.74, 1.55],
+      ["bluechurch", 0.5, 1.62]
     ],
     "w": [[0.56, 0.94]],
     "sun": 0.55
@@ -773,12 +772,12 @@
     "b": "metro",
     "l": [["hills", 0.12, 60, 400]],
     "m": [
-      ["storybridge", 0.66, 1.2],
-      ["brisbanehall", 0.32, 1.15],
+      ["storybridge", 0.66, 1.37],
+      ["brisbanehall", 0.32, 1.31],
       ["wheel", 0.47, 0.9]
     ],
     "w": [[0.5, 0.86]],
-    "sun": 0.84,
+    "sun": 0.8,
     "bh": 0.75
   },
   "broome": {
@@ -787,8 +786,8 @@
       ["camel", 0.28, 1.8],
       ["camel", 0.4, 1.6],
       ["camel", 0.51, 1.4],
-      ["gantheaume", 0.78, 1.2],
-      ["pearllugger", 0.64, 0.8]
+      ["gantheaume", 0.78, 1.62],
+      ["pearllugger", 0.64, 1.08]
     ],
     "w": [[0.58, 1]],
     "sun": 0.4
@@ -810,27 +809,27 @@
   "brussels": {
     "b": "gable",
     "m": [
-      ["atomium", 0.22, 1.4],
-      ["townhallbru", 0.5, 1.1],
-      ["grandplace", 0.74, 1.3]
+      ["atomiumbx", 0.22, 1.4],
+      ["townhallbru", 0.5, 1.25],
+      ["grandplace", 0.74, 1.45]
     ],
     "sun": 0.36
   },
   "bryce": {
     "l": [["mesa", 0.5, 70, 1500]],
     "m": [
-      ["thorshammer", 0.3, 1.3],
-      ["brycewall", 0.62, 1.35],
+      ["thorshammer", 0.3, 1.68],
+      ["brycewall", 0.62, 1.75],
       ["pine", 0.86, 1]
     ],
-    "sun": 0.46
+    "sun": 0.43
   },
   "bucharest": {
     "b": "city",
     "m": [
-      ["parlament", 0.3, 1.25],
-      ["ateneu", 0.58, 1.2],
-      ["arcultriumf", 0.8, 1.15]
+      ["parlament", 0.3, 1.55],
+      ["ateneu", 0.58, 1.49],
+      ["arcultriumf", 0.8, 1.43]
     ],
     "sun": 0.45,
     "bh": 0.7
@@ -839,10 +838,10 @@
     "b": "old",
     "l": [["hills", 0.17, 100, 380, 2]],
     "m": [
-      ["budacastle", 0.17, 0.95],
-      ["chainbridge", 0.42, 0.8],
-      ["orszaghaz", 0.665, 1.25],
-      ["fishermans", 0.9, 0.8]
+      ["budacastle", 0.17, 1.1],
+      ["chainbridge", 0.42, 0.93],
+      ["orszaghaz", 0.665, 1.45],
+      ["fishermans", 0.9, 0.93]
     ],
     "w": [[0.33, 0.52]],
     "sun": 0.43
@@ -861,10 +860,10 @@
   "bukhara": {
     "b": "med",
     "m": [
-      ["kalyan", 0.28, 1],
-      ["mirarab", 0.48, 1.25],
-      ["chorminor", 0.72, 1.2],
-      ["bukharaark", 0.88, 1]
+      ["kalyan", 0.28, 1.16],
+      ["mirarab", 0.48, 1.45],
+      ["chorminor", 0.72, 1.4],
+      ["bukharaark", 0.88, 1.16]
     ],
     "sun": 0.6
   },
@@ -875,10 +874,10 @@
       ["alps", 0.8, 110, 700]
     ],
     "m": [
-      ["gamcheon", 0.2, 1.6],
-      ["gwangan", 0.62, 1.05],
-      ["busantower", 0.39, 1],
-      ["yonggungsa", 0.86, 1]
+      ["gamcheon", 0.2, 1.8],
+      ["gwangan", 0.62, 1.18],
+      ["busantower", 0.39, 1.13],
+      ["yonggungsa", 0.86, 1.13]
     ],
     "w": [[0.46, 0.9]],
     "sun": 0.72,
@@ -890,19 +889,19 @@
       ["hills", 0.72, 120, 800, 1]
     ],
     "m": [
-      ["rainforest", 0.2, 1.2],
-      ["gorilla", 0.5, 1.6],
-      ["rainforest", 0.8, 1.3],
-      ["rainforest", 0.67, 0.8]
+      ["rainforest", 0.2, 1.38],
+      ["gorilla", 0.5, 1.84],
+      ["rainforest", 0.8, 1.49],
+      ["rainforest", 0.67, 0.92]
     ],
     "sun": -1
   },
   "byron-bay": {
     "l": [["hills", 0.24, 90, 640, 2]],
     "m": [
-      ["capebyron", 0.24, 1.2],
-      ["surfer", 0.62, 1.3],
-      ["whaletail", 0.82, 1],
+      ["capebyron", 0.24, 1.62],
+      ["surfer", 0.62, 1.76],
+      ["whaletail", 0.82, 1.35],
       ["palm", 0.46, 1.1]
     ],
     "w": [[0.5, 1]],
@@ -918,7 +917,7 @@
       ["palm", 0.88, 1.1]
     ],
     "w": [[0.44, 0.94]],
-    "sun": 0.52
+    "sun": 0.49
   },
   "cairo": {
     "b": "med",
@@ -948,17 +947,17 @@
   "cambridge": {
     "b": "old",
     "m": [
-      ["kingschapel", 0.36, 1.35],
-      ["bridgesighs", 0.74, 1.3],
-      ["punt", 0.6, 1.1]
+      ["kingschapel", 0.36, 1.62],
+      ["bridgesighs", 0.74, 1.56],
+      ["punt", 0.6, 1.32]
     ],
     "w": [[0.54, 0.88]],
     "sun": 0.58
   },
   "cancun": {
     "m": [
-      ["chichen", 0.3, 1.4],
-      ["cancunhotels", 0.6, 1],
+      ["chichen", 0.3, 1.89],
+      ["cancunhotels", 0.6, 1.35],
       ["palm", 0.8, 1.4],
       ["palm", 0.86, 1.1],
       ["sailboat", 0.72, 0.7]
@@ -969,8 +968,8 @@
   "cape-coast": {
     "b": "town",
     "m": [
-      ["capecoastcastle", 0.42, 1.3],
-      ["pirogue", 0.76, 1.3],
+      ["capecoastcastle", 0.42, 1.57],
+      ["pirogue", 0.76, 1.57],
       ["palm", 0.2, 1.2],
       ["palm", 0.25, 0.9]
     ],
@@ -996,22 +995,22 @@
   "cardiff": {
     "b": "city",
     "m": [
-      ["cardiffkeep", 0.28, 1.25],
-      ["principality", 0.56, 1.15],
-      ["pierhead", 0.8, 1.15]
+      ["cardiffkeep", 0.28, 1.65],
+      ["principality", 0.56, 1.52],
+      ["pierhead", 0.8, 1.52]
     ],
     "w": [
       [0.7, 0.74],
       [0.87, 1]
     ],
-    "sun": 0.42
+    "sun": 0.39
   },
   "cartagena": {
     "b": "med",
     "m": [
-      ["sanpedroclaver", 0.42, 1.25],
-      ["clocktorre", 0.24, 1.2],
-      ["sanfelipe", 0.72, 1.2],
+      ["sanpedroclaver", 0.42, 1.66],
+      ["clocktorre", 0.24, 1.59],
+      ["sanfelipe", 0.72, 1.59],
       ["palm", 0.9, 1]
     ],
     "w": [[0.54, 0.6]],
@@ -1031,8 +1030,8 @@
     "b": "old",
     "l": [["cone", 0.62, 200, 900]],
     "m": [
-      ["cataniaduomo", 0.36, 1.25],
-      ["elefante", 0.54, 1.2]
+      ["cataniaduomo", 0.36, 1.69],
+      ["elefante", 0.54, 1.62]
     ],
     "sun": 0.82
   },
@@ -1040,9 +1039,9 @@
     "b": "city",
     "l": [["hills", 0.5, 90, 1400]],
     "m": [
-      ["santonino", 0.36, 1.25],
-      ["magellan", 0.62, 1.4],
-      ["leahtemple", 0.82, 1]
+      ["santonino", 0.36, 1.67],
+      ["magellan", 0.62, 1.87],
+      ["leahtemple", 0.82, 1.33]
     ],
     "sun": 0.5,
     "bh": 0.8
@@ -1051,9 +1050,9 @@
     "b": "old",
     "l": [["hills", 0.36, 80, 620, 2]],
     "m": [
-      ["krumlovtower", 0.3, 1.2, { "y": 4 }],
-      ["krumlovcastle", 0.43, 1.1, { "y": 0 }],
-      ["stvitus", 0.68, 1.2]
+      ["krumlovtower", 0.3, 1.52, { "y": 4 }],
+      ["krumlovcastle", 0.43, 1.39, { "y": 0 }],
+      ["stvitus", 0.68, 1.52]
     ],
     "w": [[0.54, 0.62]],
     "sun": 0.82
@@ -1067,16 +1066,16 @@
       ["pine", 0.18, 1.3],
       ["pine", 0.23, 1]
     ],
-    "sun": 0.46,
+    "sun": 0.24,
     "bh": 0.8
   },
   "chania": {
     "b": "med",
     "l": [["alps", 0.5, 150, 1300]],
     "m": [
-      ["chanialight", 0.7, 1.3],
-      ["yalitzamii", 0.36, 1.3],
-      ["arsenali", 0.52, 1.2],
+      ["chanialight", 0.7, 1.76],
+      ["yalitzamii", 0.36, 1.76],
+      ["arsenali", 0.52, 1.62],
       ["sailboat", 0.84, 0.9]
     ],
     "w": [[0.44, 1]],
@@ -1085,9 +1084,9 @@
   "charleston": {
     "b": "gable",
     "m": [
-      ["rainbowrow", 0.3, 1.4],
-      ["stmichaels", 0.54, 1.15],
-      ["ravenel", 0.8, 1.05],
+      ["rainbowrow", 0.3, 1.68],
+      ["stmichaels", 0.54, 1.38],
+      ["ravenel", 0.8, 1.26],
       ["palm", 0.15, 1.2]
     ],
     "w": [[0.66, 1]],
@@ -1100,9 +1099,9 @@
       ["hills", 0.46, 110, 900, 2]
     ],
     "m": [
-      ["grandmosquech", 0.32, 1.1],
-      ["chefkasbah", 0.52, 1.1],
-      ["bluestairs", 0.74, 1.3, { "g": 1 }]
+      ["grandmosquech", 0.32, 1.49],
+      ["chefkasbah", 0.52, 1.49],
+      ["bluestairs", 0.74, 1.76, { "g": 1 }]
     ],
     "sun": 0.84
   },
@@ -1110,13 +1109,13 @@
     "b": "city",
     "l": [["alps", 0.5, 120, 1500]],
     "m": [
-      ["pandasit", 0.62, 1.5],
-      ["anshun", 0.34, 1.2],
-      ["tower", 0.82, 1, { "h": 170 }],
-      ["chengbamboo", 0.72, 1.2]
+      ["anshun", 0.32, 1.5],
+      ["pandasit", 0.56, 1.5],
+      ["chengbamboo", 0.68, 1.3],
+      ["tower339", 0.84, 1.1]
     ],
     "w": [[0.2, 0.48]],
-    "sun": 0.48,
+    "sun": 0.44,
     "bh": 0.7
   },
   "chennai": {
@@ -1134,9 +1133,9 @@
     "b": "town",
     "l": [["hills", 0.24, 120, 640, 2]],
     "m": [
-      ["doisuthep", 0.24, 1.2],
-      ["chediluang", 0.5, 1.25],
-      ["phrasingh", 0.74, 1.25]
+      ["doisuthep", 0.24, 1.57],
+      ["chediluang", 0.5, 1.63],
+      ["phrasingh", 0.74, 1.63]
     ],
     "sun": 0.62
   },
@@ -1148,41 +1147,41 @@
       ["goldclock", 0.72, 1.2]
     ],
     "w": [[0.28, 0.56]],
-    "sun": 0.6
+    "sun": 0.68
   },
   "chicago": {
     "b": "metro",
     "m": [
-      ["willis", 0.34, 1.1],
-      ["hancock", 0.62, 1.05],
-      ["marinacity", 0.48, 1.1],
-      ["bean", 0.78, 1.4],
-      ["wheel", 0.9, 0.7]
+      ["willistower", 0.34, 1.15],
+      ["hancock", 0.62, 1.1],
+      ["marinacity", 0.48, 1.2],
+      ["bean", 0.78, 1.5],
+      ["navywheel", 0.92, 0.8]
     ],
     "w": [[0.84, 1]],
-    "sun": 0.72
+    "sun": 0.73
   },
   "chiloe": {
     "l": [["hills", 0.5, 100, 1300]],
     "m": [
-      ["castrochurch", 0.3, 1.3],
-      ["palafitos", 0.6, 1.3],
+      ["castrochurch", 0.3, 1.67],
+      ["palafitos", 0.6, 1.67],
       ["boat", 0.84, 1]
     ],
     "w": [[0.42, 1]],
-    "sun": 0.46
+    "sun": 0.4
   },
   "christchurch": {
     "b": "city",
     "l": [["alps", 0.5, 150, 1400]],
     "m": [
-      ["cardboardcath", 0.4, 1.4],
-      ["chalice", 0.58, 1],
-      ["puntavon", 0.76, 1.2],
-      ["christtram", 0.22, 1.2]
+      ["cardboardcath", 0.4, 1.89],
+      ["chalice", 0.58, 1.35],
+      ["puntavon", 0.76, 1.62],
+      ["christtram", 0.22, 1.62]
     ],
     "w": [[0.66, 0.9]],
-    "sun": 0.62,
+    "sun": 0.63,
     "bh": 0.6
   },
   "cinque-terre": {
@@ -1203,9 +1202,9 @@
     "b": "gable",
     "l": [["hills", 0.5, 90, 1400]],
     "m": [
-      ["timberhouses", 0.3, 1.35],
-      ["koifhus", 0.54, 1.25],
-      ["colmarstmartin", 0.76, 1.2]
+      ["timberhouses", 0.3, 1.68],
+      ["koifhus", 0.54, 1.55],
+      ["colmarstmartin", 0.76, 1.49]
     ],
     "w": [[0.4, 0.46]],
     "sun": 0.64
@@ -1228,15 +1227,15 @@
       ["palm", 0.9, 1]
     ],
     "w": [[0.62, 0.86]],
-    "sun": 0.62,
+    "sun": 0.65,
     "bh": 0.8
   },
   "colonia": {
     "b": "old",
     "m": [
-      ["coloniafaro", 0.32, 1.3],
-      ["coloniahouse", 0.54, 1.3],
-      ["coloniagate", 0.72, 1.2],
+      ["coloniafaro", 0.32, 1.56],
+      ["coloniahouse", 0.54, 1.56],
+      ["coloniagate", 0.72, 1.44],
       ["sailboat", 0.9, 0.9]
     ],
     "w": [[0.82, 1]],
@@ -1256,9 +1255,9 @@
   "cordoba": {
     "b": "med",
     "m": [
-      ["mezquita", 0.32, 1.2],
-      ["romanbridge", 0.68, 1.25],
-      ["calahorra", 0.86, 1.2]
+      ["mezquita", 0.32, 1.43],
+      ["romanbridge", 0.68, 1.49],
+      ["calahorra", 0.86, 1.43]
     ],
     "w": [[0.5, 0.82]],
     "sun": 0.54
@@ -1266,10 +1265,10 @@
   "corfu": {
     "b": "med",
     "m": [
-      ["corfufort", 0.3, 1.2],
-      ["vlacherna", 0.66, 1.3],
-      ["liston", 0.48, 1.2],
-      ["mouseisland", 0.84, 1.2]
+      ["corfufort", 0.3, 1.55],
+      ["vlacherna", 0.66, 1.68],
+      ["liston", 0.48, 1.55],
+      ["mouseisland", 0.84, 1.55]
     ],
     "w": [[0.56, 1]],
     "sun": 0.58
@@ -1278,9 +1277,9 @@
     "b": "old",
     "l": [["hills", 0.5, 90, 1400]],
     "m": [
-      ["stfinbarre", 0.36, 1.25],
-      ["shandon", 0.6, 1.2],
-      ["blarney", 0.8, 1.2]
+      ["stfinbarre", 0.36, 1.36],
+      ["shandon", 0.6, 1.31],
+      ["blarney", 0.8, 1.31]
     ],
     "w": [[0.46, 0.54]],
     "sun": 0.5
@@ -1288,10 +1287,10 @@
   "cotswolds": {
     "l": [["hills", 0.5, 90, 1400]],
     "m": [
-      ["arlingtonrow", 0.34, 1.4],
-      ["cotsbridge", 0.6, 1.2],
-      ["cotschurch", 0.8, 1.2],
-      ["broadwaytower", 0.16, 0.9]
+      ["arlingtonrow", 0.34, 1.89],
+      ["cotsbridge", 0.6, 1.62],
+      ["cotschurch", 0.8, 1.62],
+      ["broadwaytower", 0.16, 1.22]
     ],
     "w": [[0.52, 0.68]],
     "sun": 0.46
@@ -1300,19 +1299,19 @@
     "b": "med",
     "l": [["alps", 0.5, 140, 1400]],
     "m": [
-      ["cuencacath", 0.42, 1.4],
-      ["cuencaold", 0.72, 1.4]
+      ["cuencacath", 0.42, 1.55],
+      ["cuencaold", 0.72, 1.55]
     ],
     "sun": 0.6
   },
   "cusco": {
     "l": [["alps", 0.5, 190, 1500]],
     "m": [
-      ["cuscocath", 0.42, 1.35],
-      ["machupicchu", 0.74, 1.2],
-      ["llama", 0.22, 1.4]
+      ["cuscocath", 0.42, 1.51],
+      ["machupicchu", 0.74, 1.34],
+      ["llama", 0.22, 1.56]
     ],
-    "sun": 0.56
+    "sun": 0.64
   },
   "da-lat": {
     "b": "town",
@@ -1321,9 +1320,9 @@
       ["hills", 0.8, 110, 800]
     ],
     "m": [
-      ["dalatstation", 0.32, 1.3],
-      ["crazyhouse", 0.56, 1.25],
-      ["linhphuoc", 0.8, 1.2],
+      ["dalatstation", 0.32, 1.5],
+      ["crazyhouse", 0.56, 1.45],
+      ["linhphuoc", 0.8, 1.39],
       ["pine", 0.18, 1.2]
     ],
     "w": [[0.4, 0.48]],
@@ -1333,9 +1332,9 @@
     "b": "metro",
     "l": [["hills", 0.14, 130, 420, 1]],
     "m": [
-      ["dragonbridge", 0.6, 1.2],
-      ["goldenbridge", 0.3, 1.3],
-      ["ladybuddha", 0.86, 1.2]
+      ["dragonbridge", 0.6, 1.45],
+      ["goldenbridge", 0.3, 1.57],
+      ["ladybuddha", 0.86, 1.45]
     ],
     "w": [[0.42, 0.8]],
     "sun": 0.72,
@@ -1344,8 +1343,8 @@
   "dahab": {
     "l": [["alps", 0.5, 160, 1400]],
     "m": [
-      ["dahabdiver", 0.46, 1.4],
-      ["stcatherine", 0.74, 1.2],
+      ["dahabdiver", 0.46, 1.89],
+      ["stcatherine", 0.74, 1.62],
       ["palm", 0.24, 1.3],
       ["palm", 0.3, 1],
       ["camel", 0.88, 1]
@@ -1367,9 +1366,9 @@
   "dar-es-salaam": {
     "b": "city",
     "m": [
-      ["azania", 0.36, 1.25],
-      ["askari", 0.54, 1.3],
-      ["stjosephdar", 0.72, 1.2],
+      ["azania", 0.36, 1.69],
+      ["askari", 0.54, 1.76],
+      ["stjosephdar", 0.72, 1.62],
       ["boat", 0.9, 1.1]
     ],
     "w": [[0.82, 1]],
@@ -1382,18 +1381,18 @@
       ["hills", 0.3, 120, 900, 2]
     ],
     "m": [
-      ["toytrain", 0.62, 1.3, { "g": 1 }],
-      ["peacepagoda", 0.3, 1.1],
-      ["ghoom", 0.84, 1.1],
+      ["toytrain", 0.62, 1.76, { "g": 1 }],
+      ["peacepagoda", 0.3, 1.49],
+      ["ghoom", 0.84, 1.49],
       ["pine", 0.16, 1.2]
     ],
-    "sun": 0.74
+    "sun": 0.83
   },
   "darwin": {
     "m": [
-      ["nitmiluk", 0.3, 1.2],
-      ["darwincroc", 0.54, 1.4],
-      ["termite", 0.8, 1.3],
+      ["nitmiluk", 0.3, 1.52],
+      ["darwincroc", 0.54, 1.78],
+      ["termite", 0.8, 1.65],
       ["palm", 0.16, 1.3],
       ["palm", 0.9, 1.1]
     ],
@@ -1406,20 +1405,20 @@
       ["alps", 0.8, 100, 700]
     ],
     "m": [
-      ["zabriskie", 0.3, 1.2],
-      ["dvdunes", 0.66, 1.2],
-      ["badwater", 0.86, 1.2]
+      ["zabriskie", 0.3, 1.47],
+      ["dvdunes", 0.66, 1.47],
+      ["badwater", 0.86, 1.47]
     ],
     "sun": 0.54
   },
   "delhi": {
     "b": "city",
     "m": [
-      ["redfort", 0.2, 1.1],
-      ["indiagate", 0.4, 1.35],
-      ["lotustemple", 0.6, 1.3],
-      ["humayun", 0.82, 1.2],
-      ["qutub", 0.72, 1]
+      ["redfort", 0.2, 1.36],
+      ["indiagatedl", 0.4, 1.7],
+      ["lotustemple", 0.6, 1.53],
+      ["qutubminar", 0.72, 1.53],
+      ["humayun", 0.85, 1.42]
     ],
     "sun": 0.5,
     "bh": 0.7
@@ -1427,13 +1426,13 @@
   "delphi": {
     "l": [["alps", 0.5, 190, 1400]],
     "m": [
-      ["tholos", 0.34, 1.4],
-      ["apollotemple", 0.62, 1.2],
-      ["cypress", 0.8, 1.2],
-      ["cypress", 0.86, 0.9],
-      ["cypress", 0.2, 1]
+      ["tholos", 0.34, 1.89],
+      ["apollotemple", 0.62, 1.62],
+      ["cypress", 0.8, 1.62],
+      ["cypress", 0.86, 1.22],
+      ["cypress", 0.2, 1.35]
     ],
-    "sun": 0.48
+    "sun": 0.7
   },
   "denali": {
     "l": [["alps", 0.5, 230, 1600]],
@@ -1445,25 +1444,25 @@
       ["caribou", 0.4, 1.2]
     ],
     "w": [[0.44, 0.54]],
-    "sun": 0.72
+    "sun": 0.8
   },
   "denver": {
     "b": "metro",
     "l": [["alps", 0.5, 190, 1500]],
     "m": [
-      ["dencapitol", 0.28, 1.2],
-      ["unionstation", 0.54, 1.2],
-      ["redrocks", 0.8, 1.2]
+      ["dencapitol", 0.28, 1.54],
+      ["unionstation", 0.54, 1.54],
+      ["redrocks", 0.8, 1.54]
     ],
-    "sun": 0.66,
+    "sun": 0.8,
     "bh": 0.75
   },
   "djerba": {
     "b": "med",
     "m": [
-      ["ghriba", 0.3, 1.2],
-      ["djerbamosque", 0.58, 1.4],
-      ["flamingo", 0.84, 1.4],
+      ["ghriba", 0.3, 1.62],
+      ["djerbamosque", 0.58, 1.89],
+      ["flamingo", 0.84, 1.89],
       ["palm", 0.18, 1.2],
       ["palm", 0.44, 1]
     ],
@@ -1494,15 +1493,15 @@
       ["pine", 0.8, 1.2],
       ["pine", 0.85, 0.9]
     ],
-    "sun": 0.74,
+    "sun": 0.69,
     "bh": 0.6
   },
   "dresden": {
     "b": "old",
     "m": [
-      ["frauenkirche", 0.36, 1.2],
-      ["hofkirche", 0.6, 1.15],
-      ["zwinger", 0.8, 1.25]
+      ["frauenkirche", 0.36, 1.32],
+      ["hofkirche", 0.6, 1.27],
+      ["zwinger", 0.8, 1.38]
     ],
     "w": [[0.9, 1]],
     "sun": 0.49
@@ -1510,13 +1509,13 @@
   "dubai": {
     "b": "metro",
     "m": [
-      ["burjkhalifa", 0.42, 1.02],
-      ["burjalarab", 0.8, 1.2],
-      ["dubaiframe", 0.24, 1.05],
-      ["museumfuture", 0.6, 1.3]
+      ["khalifa", 0.42, 1.1],
+      ["alarab", 0.82, 1.5],
+      ["dubaiframe", 0.22, 0.92],
+      ["museumfuture", 0.62, 1.5]
     ],
     "w": [[0.7, 1]],
-    "sun": 0.52,
+    "sun": 0.7,
     "bh": 0.8
   },
   "dublin": {
@@ -1537,8 +1536,8 @@
     "b": "med",
     "l": [["horn", 0.4, 150, 1200, 1]],
     "m": [
-      ["dubrovnikwalls", 0.44, 1.25],
-      ["lovrijenac", 0.82, 1.2],
+      ["dubrovnikwalls", 0.44, 1.59],
+      ["lovrijenac", 0.82, 1.53],
       ["sailboat", 0.7, 0.8]
     ],
     "w": [[0.64, 1]],
@@ -1547,20 +1546,20 @@
   "durban": {
     "b": "metro",
     "m": [
-      ["mabhida", 0.34, 1.35],
-      ["durbancity", 0.72, 1.2],
-      ["suncoastw", 0.56, 1],
+      ["mabhida", 0.34, 1.7],
+      ["durbancity", 0.72, 1.51],
+      ["suncoastw", 0.56, 1.26],
       ["palm", 0.9, 1.2]
     ],
     "w": [[0.82, 1]],
-    "sun": 0.48
+    "sun": 0.55
   },
   "easter-island": {
     "l": [
       ["hills", 0.24, 80, 600],
       ["cone", 0.8, 110, 620]
     ],
-    "m": [["tongariki", 0.5, 1.4]],
+    "m": [["tongariki", 0.5, 1.89]],
     "w": [[0.9, 1]],
     "sun": 0.72
   },
@@ -1571,21 +1570,21 @@
       ["hills", 0.92, 120, 360, 1]
     ],
     "m": [
-      ["edincastle", 0.24, 1.15],
-      ["scottmon", 0.5, 1],
-      ["balmoral", 0.64, 1.15],
-      ["nationalmon", 0.84, 1.1]
+      ["edincastle", 0.26, 1.34],
+      ["scottmonument", 0.48, 1.45],
+      ["balmoral", 0.64, 1.34],
+      ["nationalmon", 0.84, 1.29]
     ],
-    "sun": 0.4
+    "sun": 0.56
   },
   "el-calafate": {
     "l": [["alps", 0.5, 210, 1500]],
     "m": [
-      ["peritomoreno", 0.44, 1.3],
-      ["guanaco", 0.8, 1.3]
+      ["peritomoreno", 0.44, 1.76],
+      ["guanaco", 0.8, 1.76]
     ],
     "w": [[0.6, 1]],
-    "sun": 0.72
+    "sun": 0.78
   },
   "el-chalten": {
     "l": [["alps", 0.5, 150, 1500]],
@@ -1615,11 +1614,11 @@
     ],
     "m": [
       ["ninearch", 0.5, 1.4],
-      ["ellatrain", 0.5, 1.4, { "y": -91 }],
+      ["ellatrain", 0.5, 1.4, { "y": -90 }],
       ["palm", 0.84, 1.1],
       ["teabush", 0.16, 1.2]
     ],
-    "sun": 0.8
+    "sun": 0.66
   },
   "essaouira": {
     "b": "med",
@@ -1635,13 +1634,13 @@
   "estes-park": {
     "l": [["alps", 0.5, 210, 1500]],
     "m": [
-      ["stanleyhotel", 0.4, 1.35],
-      ["elk", 0.74, 1.5],
+      ["stanleyhotel", 0.4, 1.81],
+      ["elk", 0.74, 2.02],
       ["pine", 0.16, 1.4],
       ["pine", 0.22, 1],
       ["forest", 0.88, 0.9]
     ],
-    "sun": 0.6,
+    "sun": 0.64,
     "bh": 0.7
   },
   "everglades": {
@@ -1658,9 +1657,9 @@
   "faroe-islands": {
     "l": [["cliff", 0.3, 150, 760, 0]],
     "m": [
-      ["faroehouses", 0.46, 1.35],
-      ["gjogv", 0.76, 1.2],
-      ["puffin", 0.22, 1.5],
+      ["faroehouses", 0.46, 1.82],
+      ["gjogv", 0.76, 1.62],
+      ["puffin", 0.22, 2.03],
       ["sailboat", 0.88, 0.7]
     ],
     "w": [[0.66, 1]],
@@ -1701,27 +1700,29 @@
     "b": "med",
     "l": [["hills", 0.5, 80, 1300]],
     "m": [
-      ["boujloud", 0.36, 1.4],
-      ["bouinania", 0.56, 1.1],
-      ["tannery", 0.78, 1.3]
+      ["boujloud", 0.36, 1.89],
+      ["bouinania", 0.56, 1.49],
+      ["tannery", 0.78, 1.76]
     ],
     "sun": 0.24
   },
   "fiji": {
-    "l": [["hills", 0.5, 110, 1300]],
+    "l": [["hills", 0.6, 120, 1100, 0]],
     "m": [
-      ["huts", 0.4, 0.9, { "n": 3 }],
-      ["palm", 0.6, 1.3],
-      ["palm", 0.66],
-      ["sailboat", 0.82, 0.8]
+      ["bureiji", 0.34, 2.16],
+      ["srisiva", 0.58, 2.16],
+      ["mamanuca", 0.82, 2.03],
+      ["palm", 0.2, 1.7],
+      ["palm", 0.46, 1.4]
     ],
-    "w": [[0.72, 1]]
+    "w": [[0.66, 1]],
+    "sun": 0.75
   },
   "flagstaff": {
     "l": [["cone", 0.6, 190, 860]],
     "m": [
-      ["grandcanyon", 0.3, 1.3],
-      ["lowellobs", 0.62, 1.2],
+      ["grandcanyon", 0.3, 1.76],
+      ["lowellobs", 0.62, 1.62],
       ["pine", 0.8, 1.4],
       ["pine", 0.85, 1],
       ["forest", 0.9, 0.7]
@@ -1743,12 +1744,12 @@
     "b": "city",
     "l": [["hills", 0.5, 120, 1300]],
     "m": [
-      ["hercilio", 0.46, 1.1],
-      ["surfer", 0.8, 1.2],
+      ["hercilio", 0.46, 1.47],
+      ["surfer", 0.8, 1.6],
       ["palm", 0.9, 1.1]
     ],
     "w": [[0.26, 1]],
-    "sun": 0.66
+    "sun": 0.68
   },
   "frankfurt": {
     "b": "metro",
@@ -1766,11 +1767,11 @@
   "franschhoek": {
     "l": [["alps", 0.5, 190, 1400]],
     "m": [
-      ["huguenot", 0.32, 1.3],
-      ["capedutch", 0.62, 1.35],
-      ["vines", 0.86, 1.2]
+      ["huguenot", 0.32, 1.71],
+      ["capedutch", 0.62, 1.78],
+      ["vines", 0.86, 1.58]
     ],
-    "sun": 0.48
+    "sun": 0.69
   },
   "franz-josef": {
     "l": [["alps", 0.5, 230, 1500]],
@@ -1781,7 +1782,7 @@
       ["forest", 0.3, 1],
       ["helicopter", 0.72, 1, { "y": -130 }]
     ],
-    "sun": 0.84
+    "sun": 0.85
   },
   "fuji-five-lakes": {
     "l": [["cone", 0.5, 215, 980]],
@@ -1832,15 +1833,15 @@
       ["forest", 0.66, 0.8]
     ],
     "w": [[0.84, 1]],
-    "sun": 0.66
+    "sun": 0.72
   },
   "galapagos": {
     "l": [["cone", 0.36, 120, 1000]],
     "m": [
-      ["gtortoise", 0.4, 1.6],
-      ["booby", 0.62, 1.6],
-      ["kickerrock", 0.82, 1.2],
-      ["cactustree", 0.2, 1.2]
+      ["gtortoise", 0.4, 2.16],
+      ["booby", 0.62, 2.16],
+      ["kickerrock", 0.82, 1.62],
+      ["cactustree", 0.2, 1.62]
     ],
     "w": [[0.66, 1]],
     "sun": 0.56
@@ -1861,9 +1862,9 @@
   "galway": {
     "b": "old",
     "m": [
-      ["galwaycath", 0.32, 1.25],
-      ["spanisharch", 0.56, 1.3],
-      ["hooker", 0.8, 1.3]
+      ["galwaycath", 0.32, 1.47],
+      ["spanisharch", 0.56, 1.53],
+      ["hooker", 0.8, 1.53]
     ],
     "w": [[0.66, 1]],
     "sun": 0.46
@@ -1881,7 +1882,7 @@
       ["cabin", 0.54, 1.3],
       ["forest", 0.18, 1]
     ],
-    "sun": 0.72
+    "sun": 0.62
   },
   "gdansk": {
     "b": "gable",
@@ -1920,22 +1921,22 @@
   "glacier": {
     "l": [["alps", 0.44, 230, 1600]],
     "m": [
-      ["redjammer", 0.36, 1.5],
-      ["mtngoat", 0.64, 1.5],
+      ["redjammer", 0.36, 2.03],
+      ["mtngoat", 0.64, 2.03],
       ["forest", 0.16, 1.2],
       ["pine", 0.8, 1.5],
       ["pine", 0.86, 1.1]
     ],
     "w": [[0.46, 0.58]],
-    "sun": 0.72
+    "sun": 0.75
   },
   "glasgow": {
     "b": "city",
     "m": [
-      ["kelvingrove", 0.34, 1.25],
-      ["glasgowuni", 0.54, 1.1],
-      ["armadillo", 0.74, 1.25],
-      ["clydecrane", 0.9, 1]
+      ["kelvingrove", 0.34, 1.4],
+      ["glasgowuni", 0.54, 1.23],
+      ["armadillo", 0.74, 1.4],
+      ["clydecrane", 0.9, 1.12]
     ],
     "w": [[0.62, 1]],
     "sun": 0.64
@@ -1943,9 +1944,9 @@
   "goa": {
     "b": "med",
     "m": [
-      ["bomjesus", 0.3, 1.3],
-      ["goaimmaculate", 0.56, 1.3],
-      ["goase", 0.8, 1],
+      ["bomjesus", 0.3, 1.62],
+      ["goaimmaculate", 0.56, 1.62],
+      ["goase", 0.8, 1.25],
       ["palm", 0.7, 1.3],
       ["palm", 0.16, 1.1]
     ],
@@ -1970,8 +1971,8 @@
       ["mesa", 0.86, 90, 260, 1]
     ],
     "m": [
-      ["fairychim", 0.36, 1.4],
-      ["uchisar", 0.62, 1.3],
+      ["fairychim", 0.36, 1.58],
+      ["uchisar", 0.62, 1.47],
       ["balloon", 0.2, 1, { "alt": 170 }],
       ["balloon", 0.5, 1.1, { "alt": 165, "a": 1 }],
       ["balloon", 0.74, 0.9, { "alt": 185 }],
@@ -1985,21 +1986,21 @@
       ["hills", 0.44, 60, 900, 2]
     ],
     "m": [
-      ["alhambra", 0.44, 1.35],
-      ["granadacath", 0.8, 1.15],
-      ["cypress", 0.2, 1],
-      ["cypress", 0.24, 0.8],
-      ["cypress", 0.69, 0.9]
+      ["alhambra", 0.44, 1.82],
+      ["granadacath", 0.8, 1.55],
+      ["cypress", 0.2, 1.35],
+      ["cypress", 0.24, 1.08],
+      ["cypress", 0.69, 1.22]
     ],
-    "sun": 0.7
+    "sun": 0.67
   },
   "granada-nicaragua": {
     "b": "med",
     "l": [["cone", 0.72, 170, 640]],
     "m": [
-      ["granadanic", 0.38, 1.4],
-      ["lamercedgr", 0.64, 1.2],
-      ["isletaboat", 0.86, 1.1]
+      ["granadanic", 0.38, 1.58],
+      ["lamercedgr", 0.64, 1.36],
+      ["isletaboat", 0.86, 1.24]
     ],
     "w": [[0.78, 1]],
     "sun": 0.56
@@ -2023,7 +2024,7 @@
       ["fiverams", 0.86, 1.2]
     ],
     "w": [[0.4, 0.6]],
-    "sun": 0.62,
+    "sun": 0.65,
     "bh": 0.85
   },
   "guatape": {
@@ -2045,10 +2046,10 @@
     "b": "city",
     "l": [["hills", 0.24, 60, 460, 2]],
     "m": [
-      ["santaana", 0.24, 1.6],
-      ["torremorisca", 0.46, 1.3],
-      ["laperla", 0.7, 1.2],
-      ["iguana", 0.88, 1.3]
+      ["santaana", 0.24, 1.91],
+      ["torremorisca", 0.46, 1.55],
+      ["laperla", 0.7, 1.44],
+      ["iguana", 0.88, 1.55]
     ],
     "w": [[0.56, 0.82]],
     "sun": 0.34,
@@ -2057,24 +2058,24 @@
   "guilin": {
     "l": [["karst", 0.6, 160, 1500, 0]],
     "m": [
-      ["elephanttrunk", 0.34, 1.4],
-      ["sunmoon", 0.62, 1.2],
-      ["cormorant", 0.84, 1.3]
+      ["elephanttrunk", 0.34, 1.64],
+      ["sunmoon", 0.62, 1.4],
+      ["cormorant", 0.84, 1.52]
     ],
     "w": [
       [0.14, 0.52],
       [0.7, 1]
     ],
-    "sun": 0.5
+    "sun": 0.72
   },
   "gyeongju": {
     "b": "asia",
     "l": [["hills", 0.5, 100, 1400]],
     "m": [
-      ["dabotap", 0.3, 1.3],
-      ["bulguksa", 0.52, 1.3],
-      ["cheomseongdae", 0.72, 1.35],
-      ["tumuli", 0.87, 1.2]
+      ["dabotap", 0.3, 1.59],
+      ["bulguksa", 0.52, 1.59],
+      ["cheomseongdae", 0.72, 1.65],
+      ["tumuli", 0.87, 1.47]
     ],
     "sun": 0.62
   },
@@ -2106,9 +2107,9 @@
     "b": "city",
     "l": [["hills", 0.42, 60, 900, 2]],
     "m": [
-      ["citadelclock", 0.42, 1.4],
-      ["peggyscove", 0.8, 1.4],
-      ["bluenose", 0.64, 1.1]
+      ["citadelclock", 0.42, 1.52],
+      ["peggyscove", 0.8, 1.52],
+      ["bluenose", 0.64, 1.2]
     ],
     "w": [[0.54, 1]],
     "sun": 0.24
@@ -2122,7 +2123,7 @@
       ["swan", 0.74, 1.4]
     ],
     "w": [[0.1, 1]],
-    "sun": 0.84
+    "sun": 0.68
   },
   "halong-bay": {
     "l": [
@@ -2130,10 +2131,10 @@
       ["karst", 0.86, 200, 560, 0]
     ],
     "m": [
-      ["halongjunk", 0.5, 1.5],
-      ["karstarch", 0.74, 1.35],
-      ["karststack", 0.24, 1.3],
-      ["sampan", 0.88, 1]
+      ["halongjunk", 0.5, 1.89],
+      ["karstarch", 0.74, 1.7],
+      ["karststack", 0.24, 1.64],
+      ["sampan", 0.88, 1.26]
     ],
     "w": [[0, 1]],
     "sun": 0.6
@@ -2141,10 +2142,10 @@
   "hamburg": {
     "b": "gable",
     "m": [
-      ["elbphil", 0.42, 1.35],
-      ["michel", 0.22, 1.15],
-      ["speicher", 0.64, 1.25],
-      ["hamburgcrane", 0.84, 1.2]
+      ["elbphil", 0.42, 1.49],
+      ["michel", 0.22, 1.27],
+      ["speicher", 0.64, 1.38],
+      ["hamburgcrane", 0.84, 1.32]
     ],
     "w": [[0.54, 1]],
     "sun": 0.72
@@ -2176,10 +2177,10 @@
   "hanoi": {
     "b": "old",
     "m": [
-      ["turtletower", 0.42, 1.45],
-      ["onepillar", 0.66, 1.4],
-      ["tranquoc", 0.84, 1.25],
-      ["hanoiflag", 0.2, 1.1]
+      ["turtletower", 0.42, 1.85],
+      ["onepillar", 0.66, 1.79],
+      ["tranquoc", 0.84, 1.59],
+      ["hanoiflag", 0.2, 1.4]
     ],
     "w": [[0.32, 0.54]],
     "sun": 0.6
@@ -2199,9 +2200,9 @@
     "b": "gable",
     "l": [["hills", 0.4, 150, 1200]],
     "m": [
-      ["heidcastle", 0.36, 1.35],
-      ["altebrucke", 0.68, 1.3],
-      ["heilig", 0.18, 1.05]
+      ["heidcastle", 0.36, 1.82],
+      ["altebrucke", 0.68, 1.76],
+      ["heilig", 0.18, 1.42]
     ],
     "w": [[0.54, 1]],
     "sun": 0.7
@@ -2220,19 +2221,19 @@
     "b": "med",
     "l": [["hills", 0.6, 110, 1400]],
     "m": [
-      ["koules", 0.34, 1.4],
-      ["knossos", 0.64, 1.4],
-      ["minoanbull", 0.86, 1.4]
+      ["koules", 0.34, 1.89],
+      ["knossos", 0.64, 1.89],
+      ["minoanbull", 0.86, 1.89]
     ],
     "w": [[0.06, 0.5]],
-    "sun": 0.5
+    "sun": 0.44
   },
   "hermanus": {
     "l": [["alps", 0.42, 150, 1500, 0]],
     "m": [
-      ["whaletail", 0.42, 1.5],
-      ["breachwhale", 0.7, 1.4],
-      ["agulhas", 0.2, 1.25]
+      ["whaletail", 0.42, 2.03],
+      ["breachwhale", 0.7, 1.89],
+      ["agulhas", 0.2, 1.69]
     ],
     "w": [[0.3, 1]],
     "sun": 0.56
@@ -2240,9 +2241,9 @@
   "hilo": {
     "l": [["cone", 0.5, 150, 1400]],
     "m": [
-      ["rainbowfalls", 0.5, 1.5],
-      ["keck", 0.28, 1.2],
-      ["hawlava", 0.8, 1.4],
+      ["rainbowfalls", 0.5, 1.81],
+      ["keck", 0.28, 1.45],
+      ["hawlava", 0.8, 1.69],
       ["palm", 0.16, 1.3],
       ["palm", 0.67, 1.2]
     ],
@@ -2252,9 +2253,9 @@
     "b": "city",
     "l": [["hills", 0.6, 80, 1300]],
     "m": [
-      ["abombdome", 0.3, 1.45],
-      ["itsukushima", 0.58, 1.5],
-      ["hirocastle", 0.82, 1.2]
+      ["abombdome", 0.3, 1.93],
+      ["itsukushima", 0.58, 1.99],
+      ["hirocastle", 0.82, 1.59]
     ],
     "w": [[0.44, 0.7]],
     "sun": 0.72
@@ -2268,36 +2269,36 @@
       ["saigonpost", 0.84, 1.2]
     ],
     "w": [[0.55, 0.72]],
-    "sun": 0.2,
+    "sun": 0.4,
     "bh": 0.8
   },
   "hobart": {
     "b": "city",
     "l": [["alps", 0.4, 190, 1500, 0]],
     "m": [
-      ["tasmanbridge", 0.74, 1],
-      ["portarthur", 0.24, 1.3],
-      ["tassiedevil", 0.45, 1.5]
+      ["tasmanbridge", 0.74, 1.35],
+      ["portarthur", 0.24, 1.76],
+      ["tassiedevil", 0.45, 2.03]
     ],
     "w": [[0.56, 1]],
-    "sun": 0.84
+    "sun": 0.78
   },
   "hoi-an": {
     "b": "med",
     "m": [
-      ["japanbridge", 0.4, 1.5],
-      ["lanterns", 0.66, 1.3],
-      ["hoianboat", 0.84, 1.3],
-      ["myson", 0.18, 1.25]
+      ["japanbridge", 0.4, 2.03],
+      ["lanterns", 0.66, 1.76],
+      ["hoianboat", 0.84, 1.76],
+      ["myson", 0.18, 1.69]
     ],
     "w": [[0.28, 1]],
-    "sun": 0.58
+    "sun": 0.55
   },
   "holbox": {
     "m": [
-      ["palapaholbox", 0.3, 1.4],
-      ["whaleshark", 0.56, 1.5],
-      ["flamingo", 0.8, 1.5],
+      ["palapaholbox", 0.3, 1.89],
+      ["whaleshark", 0.56, 2.03],
+      ["flamingo", 0.8, 2.03],
       ["palm", 0.16, 1.3]
     ],
     "w": [[0.4, 1]],
@@ -2333,9 +2334,9 @@
   "hua-hin": {
     "b": "med",
     "m": [
-      ["huahinstn", 0.4, 1.5],
-      ["maruek", 0.7, 1.3],
-      ["phraya", 0.18, 1.3],
+      ["huahinstn", 0.4, 1.98],
+      ["maruek", 0.7, 1.71],
+      ["phraya", 0.18, 1.71],
       ["palm", 0.56, 1.2]
     ],
     "w": [[0.82, 1]],
@@ -2354,18 +2355,18 @@
   "huaraz": {
     "l": [["alps", 0.5, 250, 1500]],
     "m": [
-      ["chavin", 0.3, 1.4],
-      ["laguna69", 0.62, 1.4],
-      ["llama", 0.84, 1.4]
+      ["chavin", 0.3, 1.89],
+      ["laguna69", 0.62, 1.89],
+      ["llama", 0.84, 1.89]
     ],
-    "sun": 0.16
+    "sun": 0.36
   },
   "hue": {
     "b": "asia",
     "m": [
-      ["ngomon", 0.4, 1.4],
-      ["thienmu", 0.7, 1.35],
-      ["dragonboat", 0.86, 1.15]
+      ["ngomon", 0.4, 1.68],
+      ["thienmu", 0.7, 1.62],
+      ["dragonboat", 0.86, 1.38]
     ],
     "w": [[0.78, 1]],
     "sun": 0.55
@@ -2374,10 +2375,10 @@
     "b": "med",
     "l": [["alps", 0.5, 90, 1500, 0]],
     "m": [
-      ["mosquehur", 0.34, 1.35],
-      ["divereef", 0.66, 1.5],
+      ["mosquehur", 0.34, 1.71],
+      ["divereef", 0.66, 1.9],
       ["camel", 0.84, 1.1],
-      ["yacht", 0.5, 1]
+      ["yacht", 0.5, 1.27]
     ],
     "w": [[0.44, 1]],
     "sun": 0.22
@@ -2410,12 +2411,12 @@
     "b": "alpine",
     "l": [["alps", 0.5, 245, 1300]],
     "m": [
-      ["goldenroof", 0.4, 1.5],
-      ["bergisel", 0.74, 1.35],
-      ["innstadtturm", 0.22, 1.1]
+      ["goldenroof", 0.4, 1.75],
+      ["bergisel", 0.74, 1.57],
+      ["innstadtturm", 0.22, 1.28]
     ],
     "w": [[0.56, 0.66]],
-    "sun": 0.86
+    "sun": 0.8
   },
   "interlaken": {
     "b": "alpine",
@@ -2427,15 +2428,15 @@
       ["staubbach", 0.86, 1.2]
     ],
     "w": [[0.08, 0.2]],
-    "sun": 0.16
+    "sun": 0.26
   },
   "inverness": {
     "b": "city",
     "l": [["hills", 0.7, 100, 1200]],
     "m": [
-      ["urquhart", 0.3, 1.4],
-      ["invcastle", 0.56, 1.3],
-      ["nessie", 0.82, 1.6]
+      ["urquhart", 0.3, 1.89],
+      ["invcastle", 0.56, 1.76],
+      ["nessie", 0.82, 2.16]
     ],
     "w": [
       [0.12, 0.2],
@@ -2447,19 +2448,19 @@
     "b": "med",
     "l": [["karst", 0.7, 180, 1200, 0]],
     "m": [
-      ["ipohstation", 0.4, 1.4],
-      ["keklok", 0.74, 1.35],
-      ["kellie", 0.18, 1.2]
+      ["ipohstation", 0.4, 1.89],
+      ["keklok", 0.74, 1.82],
+      ["kellie", 0.18, 1.62]
     ],
-    "sun": 0.58
+    "sun": 0.5
   },
   "iquitos": {
     "m": [
-      ["ironhouse", 0.32, 1.4],
-      ["belenfloat", 0.6, 1.4],
-      ["dolphins", 0.84, 1],
-      ["rainforest", 0.16, 1.2],
-      ["macaw", 0.47, 1.2]
+      ["ironhouse", 0.32, 1.54],
+      ["belenfloat", 0.6, 1.54],
+      ["dolphins", 0.84, 1.1],
+      ["rainforest", 0.16, 1.32],
+      ["macaw", 0.47, 1.32]
     ],
     "w": [[0.42, 1]],
     "sun": 0.74
@@ -2467,13 +2468,13 @@
   "ise": {
     "l": [["hills", 0.5, 110, 1400]],
     "m": [
-      ["iseshrine", 0.34, 1.5],
-      ["meotoiwa", 0.7, 1.5],
+      ["iseshrine", 0.34, 2.03],
+      ["meotoiwa", 0.7, 2.03],
       ["pine", 0.18, 1.4],
       ["pine", 0.54, 1.1]
     ],
     "w": [[0.58, 1]],
-    "sun": 0.5
+    "sun": 0.72
   },
   "isle-of-skye": {
     "l": [["alps", 0.3, 190, 1100, 0]],
@@ -2484,16 +2485,16 @@
       ["highlandcow", 0.2, 1.5]
     ],
     "w": [[0.82, 1]],
-    "sun": 0.6
+    "sun": 0.53
   },
   "istanbul": {
     "b": "old",
     "l": [["hills", 0.5, 60, 1400, 1]],
     "m": [
-      ["bluemosque", 0.34, 1.25],
-      ["hagiasophia", 0.57, 1.25],
-      ["galatatower", 0.76, 1.2],
-      ["bosphorus", 0.89, 1]
+      ["bluemosque", 0.34, 1.38],
+      ["hagiasophia", 0.57, 1.38],
+      ["galatatower", 0.76, 1.32],
+      ["bosphorus", 0.89, 1.1]
     ],
     "w": [[0.8, 1]],
     "sun": 0.46
@@ -2502,9 +2503,9 @@
     "b": "med",
     "l": [["hills", 0.7, 90, 1300]],
     "m": [
-      ["izmirclock", 0.38, 1.5],
-      ["asansor", 0.66, 1.3],
-      ["pergamon", 0.86, 1.3],
+      ["izmirclock", 0.38, 1.87],
+      ["asansor", 0.66, 1.62],
+      ["pergamon", 0.86, 1.62],
       ["palm", 0.24, 1.2],
       ["palm", 0.5, 1]
     ],
@@ -2513,12 +2514,12 @@
   "jackson": {
     "l": [["alps", 0.5, 250, 1600]],
     "m": [
-      ["antlerarch", 0.28, 1.4],
-      ["moultonbarn", 0.62, 1.4],
-      ["oldfaithful", 0.84, 1.25],
-      ["elk", 0.46, 1.2]
+      ["antlerarch", 0.26, 1.73],
+      ["moultonbarn", 0.64, 1.73],
+      ["jacksongeyser", 0.85, 1.52],
+      ["elk", 0.44, 1.52]
     ],
-    "sun": 0.68
+    "sun": 0.33
   },
   "jaipur": {
     "b": "old",
@@ -2537,7 +2538,7 @@
       ["istiqlal", 0.66, 1.25],
       ["kotatua", 0.2, 1.25]
     ],
-    "sun": 0.56,
+    "sun": 0.54,
     "bh": 0.75
   },
   "jasper": {
@@ -2549,7 +2550,7 @@
       ["elk", 0.2, 1.4]
     ],
     "w": [[0.28, 0.56]],
-    "sun": 0.62
+    "sun": 0.73
   },
   "jeddah": {
     "m": [
@@ -2563,9 +2564,9 @@
   "jeju": {
     "l": [["cone", 0.36, 170, 900]],
     "m": [
-      ["ilchulbong", 0.7, 1.45],
-      ["harubang", 0.32, 1.6],
-      ["haenyeo", 0.5, 1.35],
+      ["ilchulbong", 0.7, 1.64],
+      ["harubang", 0.32, 1.81],
+      ["haenyeo", 0.5, 1.53],
       ["palm", 0.16, 1]
     ],
     "w": [[0.42, 1]],
@@ -2574,10 +2575,10 @@
   "jericoacoara": {
     "l": [["dunes", 0.16, 110, 600, 1]],
     "m": [
-      ["pedrafurada", 0.42, 1.45],
-      ["lazytree", 0.74, 1.4],
-      ["jangada", 0.88, 1.2],
-      ["hammocklagoon", 0.59, 1.1]
+      ["pedrafurada", 0.42, 1.71],
+      ["lazytree", 0.74, 1.65],
+      ["jangada", 0.88, 1.42],
+      ["hammocklagoon", 0.59, 1.3]
     ],
     "w": [[0.54, 1]],
     "sun": 0.64
@@ -2586,13 +2587,13 @@
     "b": "med",
     "l": [["hills", 0.5, 60, 1500, 2]],
     "m": [
-      ["domerock", 0.42, 1.55],
-      ["jeruwall", 0.7, 1.35],
-      ["davidtower", 0.2, 1.2],
-      ["cypress", 0.56, 0.8],
-      ["cypress", 0.86, 0.9]
+      ["domerock", 0.42, 1.71],
+      ["jeruwall", 0.7, 1.49],
+      ["davidtower", 0.2, 1.33],
+      ["cypress", 0.56, 0.88],
+      ["cypress", 0.86, 0.99]
     ],
-    "sun": 0.78
+    "sun": 0.59
   },
   "jiufen": {
     "b": "asia",
@@ -2609,9 +2610,9 @@
     "b": "med",
     "l": [["hills", 0.42, 70, 700, 1]],
     "m": [
-      ["mehrangarh", 0.42, 1.4],
-      ["umaid", 0.78, 1.3],
-      ["jaswant", 0.17, 1.2]
+      ["mehrangarh", 0.42, 1.71],
+      ["umaid", 0.78, 1.59],
+      ["jaswant", 0.17, 1.47]
     ],
     "sun": 0.64
   },
@@ -2623,26 +2624,26 @@
       ["orlando", 0.22, 1.35],
       ["nelsonbridge", 0.8, 1.2]
     ],
-    "sun": 0.72,
+    "sun": 0.76,
     "bh": 0.75
   },
   "johor-bahru": {
     "b": "metro",
     "m": [
-      ["abubakar", 0.38, 1.45],
-      ["legoland", 0.72, 1.4]
+      ["abubakar", 0.38, 1.93],
+      ["legoland", 0.72, 1.86]
     ],
     "w": [[0.82, 1]],
-    "sun": 0.56,
+    "sun": 0.44,
     "bh": 0.5
   },
   "joshua-tree": {
     "l": [["hills", 0.6, 70, 1400]],
     "m": [
-      ["joshuatree", 0.36, 1.6],
-      ["joshuatree2", 0.18, 1.2],
-      ["skullrock", 0.62, 1.45],
-      ["archrock", 0.84, 1.35]
+      ["joshuatree", 0.36, 1.93],
+      ["joshuatree2", 0.18, 1.45],
+      ["skullrock", 0.62, 1.75],
+      ["archrock", 0.84, 1.63]
     ],
     "sun": 0.5
   },
@@ -2655,7 +2656,7 @@
       ["albatross", 0.56, 1.4, { "y": -110 }]
     ],
     "w": [[0.2, 1]],
-    "sun": 0.64
+    "sun": 0.63
   },
   "kampala": {
     "b": "city",
@@ -2664,9 +2665,9 @@
       ["hills", 0.76, 80, 700]
     ],
     "m": [
-      ["kasubi", 0.4, 1.5],
-      ["gaddafi", 0.7, 1.25],
-      ["crowncrane", 0.2, 1.5]
+      ["kasubi", 0.4, 1.8],
+      ["gaddafi", 0.7, 1.5],
+      ["crowncrane", 0.2, 1.8]
     ],
     "sun": 0.56
   },
@@ -2674,20 +2675,20 @@
     "b": "med",
     "l": [["hills", 0.5, 130, 1400, 0]],
     "m": [
-      ["durian", 0.4, 1.5],
-      ["kampotbridge", 0.7, 1.2],
-      ["peppervine", 0.2, 1.4]
+      ["durian", 0.4, 1.93],
+      ["kampotbridge", 0.7, 1.54],
+      ["peppervine", 0.2, 1.8]
     ],
     "w": [[0.5, 1]],
-    "sun": 0.56
+    "sun": 0.72
   },
   "kanazawa": {
     "b": "asia",
     "l": [["alps", 0.6, 130, 1400, 0]],
     "m": [
-      ["kotoji", 0.4, 1.6],
-      ["kanazawacastle", 0.7, 1.35],
-      ["yukitsuri", 0.2, 1.35]
+      ["kotoji", 0.4, 2.16],
+      ["kanazawacastle", 0.7, 1.82],
+      ["yukitsuri", 0.2, 1.82]
     ],
     "w": [[0.3, 0.54]],
     "sun": 0.54
@@ -2705,8 +2706,8 @@
   "kandy": {
     "l": [["hills", 0.4, 90, 1100]],
     "m": [
-      ["toothtemple", 0.36, 1.45],
-      ["sigiriya", 0.72, 1.4],
+      ["toothtemple", 0.36, 1.83],
+      ["sigiriya", 0.72, 1.77],
       ["elephant", 0.52, 1],
       ["palm", 0.18, 1.2]
     ],
@@ -2715,10 +2716,10 @@
   },
   "kangaroo-island": {
     "m": [
-      ["remarkable", 0.32, 1.5],
-      ["kangaroo", 0.54, 1.5],
-      ["seal", 0.72, 1.4],
-      ["admirals", 0.87, 1.2]
+      ["remarkable", 0.32, 2],
+      ["kangaroo", 0.54, 2],
+      ["seal", 0.72, 1.87],
+      ["admirals", 0.87, 1.6]
     ],
     "w": [[0.64, 1]],
     "sun": 0.2
@@ -2732,14 +2733,14 @@
       ["foguang", 0.82, 1.35]
     ],
     "w": [[0.16, 0.52]],
-    "sun": 0.74,
+    "sun": 0.51,
     "bh": 0.7
   },
   "karbala": {
     "b": "med",
     "m": [
-      ["husaynshrine", 0.36, 1.45],
-      ["abbasshrine", 0.68, 1.25],
+      ["husaynshrine", 0.36, 1.59],
+      ["abbasshrine", 0.68, 1.37],
       ["palm", 0.52, 1.1],
       ["palm", 0.86, 1.2]
     ],
@@ -2749,10 +2750,10 @@
     "b": "med",
     "l": [["alps", 0.4, 170, 1300]],
     "m": [
-      ["lyciantomb", 0.32, 1.5],
-      ["kastheatre", 0.56, 1.35],
-      ["gulet", 0.8, 1.1],
-      ["bougain", 0.17, 1.2]
+      ["lyciantomb", 0.32, 2.03],
+      ["kastheatre", 0.56, 1.82],
+      ["gulet", 0.8, 1.49],
+      ["bougain", 0.17, 1.62]
     ],
     "w": [[0.66, 1]],
     "sun": 0.68
@@ -2765,16 +2766,16 @@
       ["pashupati", 0.68, 1.35],
       ["prayerflag", 0.84, 1.2]
     ],
-    "sun": 0.56
+    "sun": 0.59
   },
   "key-west": {
     "b": "med",
     "m": [
-      ["buoykw", 0.38, 1.6],
-      ["kwlight", 0.62, 1.35],
-      ["kwhouse", 0.8, 1.35],
+      ["buoykw", 0.38, 1.96],
+      ["kwlight", 0.62, 1.66],
+      ["kwhouse", 0.8, 1.66],
       ["palm", 0.24, 1.3],
-      ["pelican", 0.52, 1.4]
+      ["pelican", 0.52, 1.72]
     ],
     "w": [[0.02, 0.34]],
     "sun": 0.5
@@ -2796,9 +2797,9 @@
       ["hills", 0.76, 100, 800]
     ],
     "m": [
-      ["kigalidome", 0.42, 1.45],
-      ["gorilla", 0.7, 1.6],
-      ["kigalitower", 0.22, 1.1]
+      ["kigalidome", 0.42, 1.96],
+      ["gorilla", 0.7, 2.16],
+      ["kigalitower", 0.22, 1.49]
     ],
     "sun": 0.56,
     "bh": 0.7
@@ -2806,10 +2807,10 @@
   "killarney": {
     "l": [["alps", 0.4, 120, 1400, 0]],
     "m": [
-      ["rosscastle", 0.38, 1.45],
-      ["skellig", 0.72, 1.4],
-      ["jaunting", 0.56, 1.2],
-      ["irishcottage", 0.18, 1.3]
+      ["rosscastle", 0.38, 1.58],
+      ["skellig", 0.72, 1.53],
+      ["jaunting", 0.56, 1.31],
+      ["irishcottage", 0.18, 1.42]
     ],
     "w": [
       [0.3, 0.46],
@@ -2850,9 +2851,9 @@
   "kochi": {
     "b": "med",
     "m": [
-      ["fishingnet", 0.42, 1.7],
-      ["kathakali", 0.7, 1.6],
-      ["houseboat", 0.87, 1.2],
+      ["fishingnet", 0.42, 1.97],
+      ["kathakali", 0.7, 1.85],
+      ["houseboat", 0.87, 1.39],
       ["palm", 0.18, 1.4],
       ["palm", 0.57, 1.1]
     ],
@@ -2865,36 +2866,36 @@
   "koh-lanta": {
     "l": [["karst", 0.8, 150, 700, 0]],
     "m": [
-      ["lantalight", 0.36, 1.4],
-      ["longtail", 0.62, 1.35],
-      ["stiltlanta", 0.82, 1.3],
+      ["lantalight", 0.36, 1.67],
+      ["longtail", 0.62, 1.61],
+      ["stiltlanta", 0.82, 1.55],
       ["palm", 0.18, 1.4],
       ["palm", 0.24, 1]
     ],
     "w": [[0.44, 1]],
-    "sun": 0.54
+    "sun": 0.55
   },
   "koh-phangan": {
     "l": [["hills", 0.24, 130, 900, 0]],
     "m": [
-      ["moonparty", 0.42, 1.4],
-      ["phaengfall", 0.74, 1.3],
-      ["longtail", 0.6, 1.1],
+      ["moonparty", 0.42, 1.62],
+      ["phaengfall", 0.74, 1.51],
+      ["longtail", 0.6, 1.28],
       ["palm", 0.18, 1.4],
       ["palm", 0.88, 1.3]
     ],
     "w": [[0.3, 1]],
-    "sun": 0.3
+    "sun": 0.48
   },
   "koh-phi-phi": {
     "m": [
-      ["mayabay", 0.46, 1.55],
-      ["longtail", 0.74, 1.35],
+      ["mayabay", 0.46, 1.78],
+      ["longtail", 0.74, 1.55],
       ["palm", 0.18, 1.4],
-      ["snorkel", 0.87, 0.8]
+      ["snorkel", 0.87, 0.92]
     ],
     "w": [[0.2, 1]],
-    "sun": 0.62
+    "sun": 0.64
   },
   "koh-samui": {
     "l": [["hills", 0.8, 100, 900]],
@@ -2910,9 +2911,9 @@
   "koh-tao": {
     "l": [["hills", 0.26, 90, 700, 0]],
     "m": [
-      ["nangyuan", 0.44, 1.5],
-      ["diver", 0.72, 1.4],
-      ["turtle", 0.87, 1.1],
+      ["nangyuan", 0.44, 1.75],
+      ["diver", 0.72, 1.63],
+      ["turtle", 0.87, 1.28],
       ["palm", 0.16, 1.3]
     ],
     "w": [[0.3, 1]],
@@ -2921,9 +2922,9 @@
   "kolkata": {
     "b": "city",
     "m": [
-      ["victoriamem", 0.38, 1.45],
-      ["howrah", 0.72, 1.25],
-      ["dakshin", 0.18, 1.25]
+      ["victoriamem", 0.38, 1.78],
+      ["howrah", 0.72, 1.53],
+      ["dakshin", 0.18, 1.53]
     ],
     "w": [[0.56, 1]],
     "sun": 0.54
@@ -2942,35 +2943,35 @@
     "b": "city",
     "l": [["alps", 0.5, 235, 900, 0]],
     "m": [
-      ["kkmosque", 0.36, 1.5],
-      ["probosci", 0.62, 1.6],
-      ["atkinson", 0.82, 1.3],
+      ["kkmosque", 0.36, 1.73],
+      ["probosci", 0.62, 1.84],
+      ["atkinson", 0.82, 1.5],
       ["palm", 0.18, 1.2]
     ],
     "w": [
       [0.26, 0.5],
       [0.88, 1]
     ],
-    "sun": 0.8,
+    "sun": 0.89,
     "bh": 0.7
   },
   "kotor": {
     "b": "med",
     "l": [["alps", 0.5, 265, 1100]],
     "m": [
-      ["kotorcath", 0.42, 1.5],
-      ["ladyrocks", 0.72, 1.45],
-      ["kotorwall", 0.2, 1.35],
-      ["yacht", 0.56, 0.8]
+      ["kotorcath", 0.42, 1.96],
+      ["ladyrocks", 0.72, 1.89],
+      ["kotorwall", 0.2, 1.76],
+      ["yacht", 0.56, 1.04]
     ],
     "w": [[0.54, 1]],
-    "sun": 0.84
+    "sun": 0.16
   },
   "koyasan": {
     "l": [["hills", 0.5, 130, 1400]],
     "m": [
-      ["konpon", 0.42, 1.4],
-      ["koyatoro", 0.66, 1.4],
+      ["konpon", 0.42, 1.52],
+      ["koyatoro", 0.66, 1.52],
       ["pine", 0.16, 1.8],
       ["pine", 0.22, 1.4],
       ["pine", 0.82, 1.9],
@@ -3003,8 +3004,8 @@
   "kruger": {
     "l": [["hills", 0.5, 50, 1400]],
     "m": [
-      ["kelephant", 0.42, 1.75],
-      ["klion", 0.68, 1.6],
+      ["kelephant", 0.42, 1.95],
+      ["klion", 0.68, 1.78],
       ["giraffe", 0.2, 1.3],
       ["acacia", 0.84, 1.4],
       ["acacia", 0.3, 0.9]
@@ -3026,20 +3027,20 @@
     "b": "asia",
     "l": [["hills", 0.5, 110, 1500]],
     "m": [
-      ["kinkakuji", 0.26, 1.45],
-      ["fushimi", 0.5, 1.5],
-      ["kiyomizu", 0.76, 1.45]
+      ["kinkakuji", 0.26, 1.96],
+      ["fushimi", 0.5, 2.03],
+      ["kiyomizu", 0.76, 1.96]
     ],
     "w": [[0.14, 0.36]],
-    "sun": 0.6
+    "sun": 0.33
   },
   "la-fortuna": {
     "l": [["cone", 0.44, 235, 620, 1]],
     "m": [
-      ["lafortunafall", 0.7, 1.45],
-      ["toucan", 0.24, 1.4],
-      ["hangbridge", 0.5, 0.8],
-      ["rainforest", 0.86, 1.3]
+      ["lafortunafall", 0.7, 1.66],
+      ["toucan", 0.24, 1.61],
+      ["hangbridge", 0.5, 0.92],
+      ["rainforest", 0.86, 1.49]
     ],
     "sun": 0.56
   },
@@ -3055,7 +3056,7 @@
       ["tiwanaku", 0.68, 1.45, { "g": 1 }],
       ["llama", 0.86, 1.3, { "g": 1 }]
     ],
-    "sun": 0.16,
+    "sun": 0.22,
     "bh": 0.5
   },
   "labuan-bajo": {
@@ -3074,10 +3075,10 @@
   "lagos": {
     "b": "med",
     "m": [
-      ["ponta", 0.4, 1.55],
-      ["lagoscastle", 0.16, 1.2],
-      ["benagil", 0.72, 1.4],
-      ["lagosboat", 0.87, 1.1]
+      ["ponta", 0.4, 2],
+      ["lagoscastle", 0.16, 1.54],
+      ["benagil", 0.72, 1.8],
+      ["lagosboat", 0.87, 1.42]
     ],
     "w": [[0.28, 1]],
     "sun": 0.56
@@ -3089,10 +3090,10 @@
       ["cone", 0.62, 220, 640]
     ],
     "m": [
-      ["mayanwoman", 0.4, 1.5],
-      ["atitlanchurch", 0.72, 1.35],
-      ["launch", 0.56, 1.1],
-      ["kayak", 0.86, 1.2]
+      ["mayanwoman", 0.4, 2.03],
+      ["atitlanchurch", 0.72, 1.82],
+      ["launch", 0.56, 1.49],
+      ["kayak", 0.86, 1.62]
     ],
     "w": [
       [0.46, 0.64],
@@ -3104,14 +3105,14 @@
     "b": "med",
     "l": [["alps", 0.5, 235, 1200]],
     "m": [
-      ["balbianello", 0.36, 1.45],
-      ["varenna", 0.64, 1.35],
-      ["motoscafo", 0.86, 1.35],
-      ["cypress", 0.2, 1.1],
-      ["cypress", 0.245, 0.8]
+      ["balbianello", 0.36, 1.85],
+      ["varenna", 0.64, 1.72],
+      ["motoscafo", 0.86, 1.72],
+      ["cypress", 0.2, 1.4],
+      ["cypress", 0.245, 1.02]
     ],
     "w": [[0.1, 1]],
-    "sun": 0.54
+    "sun": 0.25
   },
   "lake-district": {
     "l": [
@@ -3119,10 +3120,10 @@
       ["hills", 0.7, 160, 1000, 0]
     ],
     "m": [
-      ["castlerigg", 0.42, 1.5],
-      ["windermeresteam", 0.68, 1.25],
-      ["herdwick", 0.19, 1.5],
-      ["slatecottage", 0.87, 1.3]
+      ["castlerigg", 0.42, 2.03],
+      ["windermeresteam", 0.68, 1.69],
+      ["herdwick", 0.19, 2.03],
+      ["slatecottage", 0.87, 1.76]
     ],
     "w": [[0.54, 0.8]],
     "sun": 0.48
@@ -3131,32 +3132,32 @@
     "b": "med",
     "l": [["alps", 0.76, 240, 900, 0]],
     "m": [
-      ["scaliger", 0.4, 1.5],
-      ["malcesine", 0.7, 1.3],
-      ["windsurf", 0.87, 1.4],
-      ["cypress", 0.2, 1.1]
+      ["scaliger", 0.4, 1.89],
+      ["malcesine", 0.7, 1.64],
+      ["windsurf", 0.87, 1.76],
+      ["cypress", 0.2, 1.38]
     ],
     "w": [[0.1, 1]],
-    "sun": 0.54
+    "sun": 0.32
   },
   "lake-tahoe": {
     "l": [["alps", 0.5, 190, 1500]],
     "m": [
-      ["emeraldbay", 0.44, 1.55],
-      ["vikingsholm", 0.72, 1.35],
-      ["bigcone", 0.2, 1.7],
-      ["bigcone", 0.26, 1.2],
-      ["bigcone", 0.87, 1.6]
+      ["emeraldbay", 0.44, 2.01],
+      ["vikingsholm", 0.72, 1.75],
+      ["bigcone", 0.2, 2.2],
+      ["bigcone", 0.26, 1.55],
+      ["bigcone", 0.87, 2.07]
     ],
     "w": [[0.28, 1]],
-    "sun": 0.6
+    "sun": 0.63
   },
   "lalibela": {
     "l": [["dunes", 0.5, 70, 1500]],
     "m": [
-      ["bietgiyorgis", 0.4, 1.6],
-      ["medhane", 0.72, 1.45],
-      ["lalibelapriest", 0.19, 1.5]
+      ["bietgiyorgis", 0.4, 2.16],
+      ["medhane", 0.72, 1.96],
+      ["lalibelapriest", 0.19, 2.03]
     ],
     "sun": 0.56
   },
@@ -3184,7 +3185,7 @@
       ["langkawicable", 0.58, 1, { "y": -110 }]
     ],
     "w": [[0.6, 1]],
-    "sun": 0.54
+    "sun": 0.55
   },
   "las-vegas": {
     "l": [["alps", 0.5, 80, 1500]],
@@ -3214,32 +3215,32 @@
       ["hills", 0.42, 70, 700, 2]
     ],
     "m": [
-      ["lehpalace", 0.42, 1.5],
-      ["shantistupa", 0.74, 1.45, { "g": 1 }],
-      ["prayerflag", 0.18, 1.2, { "g": 1 }],
-      ["yak", 0.88, 1.5, { "g": 1 }]
+      ["lehpalace", 0.42, 1.91],
+      ["shantistupa", 0.74, 1.85, { "g": 1 }],
+      ["prayerflag", 0.18, 1.53, { "g": 1 }],
+      ["yak", 0.88, 1.91, { "g": 1 }]
     ],
-    "sun": 0.85
+    "sun": 0.67
   },
   "lhasa": {
     "l": [["alps", 0.5, 235, 1500]],
     "m": [
-      ["potala", 0.44, 1.65],
-      ["jokhang", 0.76, 1.35],
-      ["stupalhasa", 0.18, 1.3]
+      ["potala", 0.44, 1.89],
+      ["jokhang", 0.76, 1.54],
+      ["stupalhasa", 0.18, 1.49]
     ],
-    "sun": 0.62
+    "sun": 0.78
   },
   "lijiang": {
     "b": "asia",
     "l": [["alps", 0.5, 265, 800, 0]],
     "m": [
-      ["blackdragon", 0.42, 1.55],
-      ["lijiangwheel", 0.72, 1.35],
-      ["naxihouse", 0.2, 1.4]
+      ["blackdragon", 0.42, 1.83],
+      ["lijiangwheel", 0.72, 1.6],
+      ["naxihouse", 0.2, 1.65]
     ],
     "w": [[0.3, 0.56]],
-    "sun": 0.84
+    "sun": 0.86
   },
   "lima": {
     "b": "city",
@@ -3288,12 +3289,12 @@
       ["hills", 0.28, 90, 520, 2]
     ],
     "m": [
-      ["ljubcastle", 0.28, 1.35],
-      ["ljubdragon", 0.54, 1.55],
-      ["bledisland", 0.8, 1.45]
+      ["ljubcastle", 0.28, 1.75],
+      ["ljubdragon", 0.54, 2.01],
+      ["bledisland", 0.8, 1.88]
     ],
     "w": [[0.66, 1]],
-    "sun": 0.66
+    "sun": 0.68
   },
   "lofoten": {
     "l": [["alps", 0.42, 240, 1500, 0]],
@@ -3308,9 +3309,9 @@
   },
   "loire-valley": {
     "m": [
-      ["chambord", 0.4, 1.65],
-      ["chenonceau", 0.76, 1.35],
-      ["villandry", 0.16, 1.1]
+      ["chambord", 0.4, 1.95],
+      ["chenonceau", 0.76, 1.59],
+      ["villandry", 0.16, 1.3]
     ],
     "w": [[0.56, 1]],
     "sun": 0.6
@@ -3319,9 +3320,9 @@
     "b": "med",
     "l": [["cone", 0.42, 235, 620, 0]],
     "m": [
-      ["lumbung", 0.4, 1.6],
-      ["gilijuk", 0.64, 1.5],
-      ["surfer", 0.8, 1.3],
+      ["lumbung", 0.4, 2.01],
+      ["gilijuk", 0.64, 1.89],
+      ["surfer", 0.8, 1.63],
       ["palm", 0.2, 1.4],
       ["palm", 0.52, 1]
     ],
@@ -3354,17 +3355,17 @@
       ["palm", 0.28, 1.2]
     ],
     "w": [[0.74, 1]],
-    "sun": 0.72,
+    "sun": 0.62,
     "bh": 0.55
   },
   "los-cabos": {
     "l": [["dunes", 0.2, 60, 700]],
     "m": [
-      ["elarco", 0.46, 1.7],
-      ["breachwhale", 0.74, 1.2],
+      ["elarco", 0.46, 2.06],
+      ["breachwhale", 0.74, 1.45],
       ["saguaro", 0.16, 1.4],
       ["saguaro", 0.22, 1],
-      ["pangaboat", 0.88, 1.1]
+      ["pangaboat", 0.88, 1.33]
     ],
     "w": [[0.28, 1]],
     "sun": 0.62
@@ -3378,7 +3379,7 @@
       ["lourdesfort", 0.18, 1.3]
     ],
     "w": [[0.8, 1]],
-    "sun": 0.62
+    "sun": 0.22
   },
   "luang-namtha": {
     "l": [
@@ -3386,10 +3387,10 @@
       ["hills", 0.74, 150, 900, 0]
     ],
     "m": [
-      ["namthastupa", 0.42, 1.5],
-      ["ricehouse", 0.7, 1.4],
-      ["ricefield", 0.18, 1.3],
-      ["ricefield", 0.86, 1.1]
+      ["namthastupa", 0.42, 1.75],
+      ["ricehouse", 0.7, 1.63],
+      ["ricefield", 0.18, 1.51],
+      ["ricefield", 0.86, 1.28]
     ],
     "sun": 0.56
   },
@@ -3401,35 +3402,35 @@
       ["monks", 0.86, 1.4],
       ["haukham", 0.19, 1.2]
     ],
-    "sun": 0.56
+    "sun": 0.32
   },
   "lucerne": {
     "b": "gable",
     "l": [["alps", 0.7, 250, 900, 0]],
     "m": [
-      ["wassertour", 0.44, 1.6],
-      ["lionmonument", 0.74, 1.45],
-      ["hofkirchel", 0.2, 1.25]
+      ["wassertour", 0.44, 1.8],
+      ["lionmonument", 0.74, 1.63],
+      ["hofkirchel", 0.2, 1.4]
     ],
     "w": [[0.28, 0.6]],
-    "sun": 0.5
+    "sun": 0.34
   },
   "lumbini": {
     "m": [
-      ["mayadevi", 0.4, 1.5],
-      ["ashoka", 0.6, 1.3],
-      ["worldpeace", 0.8, 1.35],
-      ["bodhitree", 0.19, 1.4]
+      ["mayadevi", 0.4, 2.03],
+      ["ashoka", 0.6, 1.76],
+      ["worldpeace", 0.8, 1.82],
+      ["bodhitree", 0.19, 1.89]
     ],
     "w": [[0.28, 0.52]],
     "sun": 0.69
   },
   "lunenburg": {
     "m": [
-      ["bluenose2", 0.42, 1.6],
-      ["fisheries", 0.7, 1.4],
-      ["stjohnlun", 0.2, 1.35],
-      ["lobster", 0.88, 1.4]
+      ["bluenose2", 0.42, 1.76],
+      ["fisheries", 0.7, 1.54],
+      ["stjohnlun", 0.2, 1.49],
+      ["lobster", 0.88, 1.54]
     ],
     "w": [[0.28, 1]],
     "sun": 0.58
@@ -3440,22 +3441,22 @@
       ["mesa", 0.8, 130, 700, 0]
     ],
     "m": [
-      ["luxortemple", 0.32, 1.55],
-      ["hatshepsut", 0.74, 1.5],
-      ["memnon", 0.52, 1.35],
-      ["felucca", 0.14, 1.1]
+      ["luxortemple", 0.32, 1.85],
+      ["hatshepsut", 0.74, 1.79],
+      ["memnon", 0.52, 1.61],
+      ["felucca", 0.14, 1.31]
     ],
     "w": [[0.06, 0.2]],
-    "sun": 0.57
+    "sun": 0.52
   },
   "lyon": {
     "b": "mansard",
     "l": [["hills", 0.4, 60, 1000, 2]],
     "m": [
-      ["fourviere", 0.4, 1.5],
-      ["metaltower", 0.54, 1],
-      ["confluences", 0.76, 1.4, { "g": 1 }],
-      ["lyoncath", 0.2, 1.25, { "g": 1 }]
+      ["fourviere", 0.4, 1.75],
+      ["metaltower", 0.54, 1.16],
+      ["confluences", 0.76, 1.63, { "g": 1 }],
+      ["lyoncath", 0.2, 1.45, { "g": 1 }]
     ],
     "w": [[0.64, 1]],
     "sun": 0.64
@@ -3481,7 +3482,7 @@
       ["amatemple", 0.19, 1.35]
     ],
     "w": [[0.56, 1]],
-    "sun": 0.56,
+    "sun": 0.57,
     "bh": 0.55
   },
   "madrid": {
@@ -3498,10 +3499,10 @@
   "malacca": {
     "b": "med",
     "m": [
-      ["christmalacca", 0.34, 1.55],
-      ["famosa", 0.6, 1.45],
-      ["malaccamosque", 0.82, 1.35],
-      ["trishaw", 0.16, 1.35]
+      ["christmalacca", 0.34, 2.08],
+      ["famosa", 0.6, 1.94],
+      ["malaccamosque", 0.82, 1.81],
+      ["trishaw", 0.16, 1.81]
     ],
     "w": [[0.72, 1]],
     "sun": 0.48
@@ -3556,10 +3557,10 @@
   "mancora": {
     "l": [["dunes", 0.3, 70, 1200]],
     "m": [
-      ["caballito", 0.4, 1.6],
-      ["turtle", 0.6, 1.4],
-      ["breachwhale", 0.82, 1.2],
-      ["surfer", 0.24, 1.2],
+      ["caballito", 0.4, 1.93],
+      ["turtle", 0.6, 1.69],
+      ["breachwhale", 0.82, 1.45],
+      ["surfer", 0.24, 1.45],
       ["palm", 0.14, 1.4]
     ],
     "w": [[0.3, 1]],
@@ -3573,7 +3574,7 @@
       ["jeepney", 0.82, 1.65],
       ["rizal", 0.18, 1.35]
     ],
-    "sun": 0.5,
+    "sun": 0.49,
     "bh": 0.7
   },
   "manuel-antonio": {
@@ -3637,9 +3638,9 @@
     "b": "med",
     "l": [["hills", 0.44, 66, 1200, 2]],
     "m": [
-      ["materacath", 0.42, 1.45],
-      ["idris", 0.68, 1.35, { "g": 1 }],
-      ["sassi", 0.2, 1.4, { "g": 1 }]
+      ["materacath", 0.42, 1.67],
+      ["idris", 0.68, 1.55, { "g": 1 }],
+      ["sassi", 0.2, 1.61, { "g": 1 }]
     ],
     "sun": 0.56
   },
@@ -3647,20 +3648,20 @@
     "b": "asia",
     "l": [["alps", 0.5, 215, 1400]],
     "m": [
-      ["matsumotojo", 0.42, 1.75],
-      ["kaichi", 0.72, 1.4],
-      ["ropebridgekappa", 0.19, 1.3]
+      ["matsumotojo", 0.42, 1.91],
+      ["kaichi", 0.72, 1.53],
+      ["ropebridgekappa", 0.19, 1.42]
     ],
     "w": [[0.3, 0.58]],
-    "sun": 0.6
+    "sun": 0.67
   },
   "maui": {
     "l": [["cone", 0.36, 170, 1400]],
     "m": [
-      ["whaletail", 0.5, 1.6],
-      ["silversword", 0.24, 1.5],
-      ["outrigger", 0.7, 1.3],
-      ["surfer", 0.84, 1.3],
+      ["whaletail", 0.5, 1.93],
+      ["silversword", 0.24, 1.81],
+      ["outrigger", 0.7, 1.57],
+      ["surfer", 0.84, 1.57],
       ["palm", 0.15, 1.4]
     ],
     "w": [[0.4, 1]],
@@ -3703,7 +3704,7 @@
       ["bibliotecaesp", 0.7, 1.4],
       ["silletero", 0.87, 1.4]
     ],
-    "sun": 0.52,
+    "sun": 0.47,
     "bh": 0.6
   },
   "medina": {
@@ -3729,25 +3730,25 @@
       ["apostles", 0.89, 1.15]
     ],
     "w": [[0.84, 1]],
-    "sun": 0.66,
+    "sun": 0.71,
     "bh": 0.8
   },
   "mendoza": {
     "l": [["alps", 0.5, 265, 1300]],
     "m": [
-      ["mendozavines", 0.36, 1.6],
-      ["winery", 0.66, 1.4],
-      ["wineglass", 0.86, 1.4]
+      ["mendozavines", 0.36, 2.16],
+      ["winery", 0.66, 1.89],
+      ["wineglass", 0.86, 1.89]
     ],
-    "sun": 0.14
+    "sun": 0.9
   },
   "merida": {
     "b": "old",
     "m": [
-      ["chichenitza", 0.42, 1.6],
-      ["meridacath", 0.7, 1.4],
-      ["montejo", 0.19, 1.3],
-      ["flamingo", 0.88, 1.2]
+      ["chichenitza", 0.42, 1.82],
+      ["meridacath", 0.7, 1.59],
+      ["montejo", 0.19, 1.48],
+      ["flamingo", 0.88, 1.37]
     ],
     "w": [[0.82, 1]],
     "sun": 0.57
@@ -3758,8 +3759,8 @@
       ["dunes", 0.2, 110, 900, 1]
     ],
     "m": [
-      ["camelcaravan", 0.44, 1.5],
-      ["berbertent", 0.74, 1.5],
+      ["camelcaravan", 0.44, 2.03],
+      ["berbertent", 0.74, 2.03],
       ["palm", 0.17, 1.3],
       ["palm", 0.21, 1]
     ],
@@ -3790,15 +3791,15 @@
   "miami": {
     "b": "metro",
     "m": [
-      ["oceandrive", 0.34, 1.6],
-      ["freedomtower", 0.58, 1.15],
-      ["lifeguard", 0.76, 1.6],
+      ["oceandrive", 0.34, 1.77],
+      ["freedomtower", 0.58, 1.27],
+      ["lifeguard", 0.76, 1.77],
       ["palm", 0.5, 1.4],
       ["palm", 0.18, 1.5],
-      ["gator", 0.89, 1]
+      ["gator", 0.89, 1.11]
     ],
     "w": [[0.82, 1]],
-    "sun": 0.67,
+    "sun": 0.8,
     "bh": 0.7
   },
   "milan": {
@@ -3833,7 +3834,7 @@
       ["juniper", 0.2, 1.4],
       ["hoodoos", 0.89, 1]
     ],
-    "sun": 0.6
+    "sun": 0.32
   },
   "mombasa": {
     "b": "med",
@@ -3845,7 +3846,7 @@
       ["palm", 0.56, 1.4]
     ],
     "w": [[0.8, 1]],
-    "sun": 0.57
+    "sun": 0.52
   },
   "mont-saint-michel": {
     "m": [
@@ -3863,25 +3864,25 @@
   "montego-bay": {
     "l": [["hills", 0.5, 120, 1400]],
     "m": [
-      ["rosehall", 0.36, 1.5],
-      ["dunnsriver", 0.64, 1.45],
-      ["bamboraft", 0.84, 1.4],
+      ["rosehall", 0.36, 2.03],
+      ["dunnsriver", 0.64, 1.96],
+      ["bamboraft", 0.84, 1.89],
       ["palm", 0.18, 1.5],
       ["palm", 0.52, 1.2]
     ],
     "w": [[0.74, 1]],
-    "sun": 0.56
+    "sun": 0.75
   },
   "monterey": {
     "l": [["hills", 0.3, 130, 1100, 0]],
     "m": [
-      ["bixby", 0.42, 1.6],
-      ["seaotter", 0.7, 1.6],
-      ["lonecypress", 0.87, 1.4],
+      ["bixby", 0.42, 1.86],
+      ["seaotter", 0.7, 1.86],
+      ["lonecypress", 0.87, 1.63],
       ["pine", 0.17, 1.3]
     ],
     "w": [[0.3, 1]],
-    "sun": 0.62
+    "sun": 0.64
   },
   "monteverde": {
     "l": [["hills", 0.5, 190, 1400]],
@@ -3891,7 +3892,7 @@
       ["rainforest", 0.2, 1.6],
       ["treefrog", 0.86, 1.7]
     ],
-    "sun": 0.58
+    "sun": 0.8
   },
   "montevideo": {
     "b": "city",
@@ -3918,34 +3919,34 @@
   },
   "monument-valley": {
     "m": [
-      ["leftmitten", 0.3, 1.7],
-      ["mittenmerrick", 0.8, 1.55],
-      ["mittenright", 0.54, 1.6],
-      ["jeepvalley", 0.42, 1.1]
+      ["leftmitten", 0.3, 1.85],
+      ["mittenmerrick", 0.8, 1.69],
+      ["mittenright", 0.54, 1.74],
+      ["jeepvalley", 0.42, 1.2]
     ],
     "sun": 0.67
   },
   "moshi": {
     "l": [["cone", 0.46, 228, 1000, 0]],
     "m": [
-      ["kelephant", 0.4, 1.4],
-      ["materuni", 0.72, 1.5],
-      ["bananatree", 0.19, 1.5],
-      ["coffeeplant", 0.87, 1.5],
+      ["kelephant", 0.4, 1.73],
+      ["materuni", 0.72, 1.85],
+      ["bananatree", 0.19, 1.85],
+      ["coffeeplant", 0.87, 1.85],
       ["acacia", 0.56, 1.1]
     ],
-    "sun": 0.8
+    "sun": 0.28
   },
   "mostar": {
     "b": "old",
     "l": [["alps", 0.5, 150, 1400]],
     "m": [
-      ["starimost", 0.46, 1.8],
-      ["mostarmosque", 0.76, 1.4],
-      ["blagaj", 0.19, 1.35]
+      ["starimost", 0.46, 2.15],
+      ["mostarmosque", 0.76, 1.67],
+      ["blagaj", 0.19, 1.61]
     ],
     "w": [[0.34, 0.6]],
-    "sun": 0.64
+    "sun": 0.67
   },
   "mumbai": {
     "b": "metro",
@@ -3976,10 +3977,10 @@
       ["hills", 0.5, 90, 1300, 1]
     ],
     "m": [
-      ["teapicker", 0.4, 1.8],
-      ["teaterraces", 0.64, 1.4],
-      ["tahr", 0.84, 1.6],
-      ["teaterraces", 0.19, 1.2]
+      ["teapicker", 0.4, 2.43],
+      ["teaterraces", 0.64, 1.89],
+      ["tahr", 0.84, 2.16],
+      ["teaterraces", 0.19, 1.62]
     ],
     "sun": 0.54
   },
@@ -3997,10 +3998,10 @@
   },
   "mykonos": {
     "m": [
-      ["mykonosmills", 0.34, 1.6],
-      ["paraportiani", 0.64, 1.6],
-      ["littlevenice", 0.85, 1.4],
-      ["pelican", 0.52, 1.1]
+      ["mykonosmills", 0.34, 1.97],
+      ["paraportiani", 0.64, 1.97],
+      ["littlevenice", 0.85, 1.72],
+      ["pelican", 0.52, 1.35]
     ],
     "w": [[0.74, 1]],
     "sun": 0.52
@@ -4009,9 +4010,9 @@
     "b": "med",
     "l": [["hills", 0.7, 90, 700, 2]],
     "m": [
-      ["bourtzi", 0.3, 1.6],
-      ["palamidi", 0.7, 1.5],
-      ["liongate", 0.5, 1.5]
+      ["bourtzi", 0.3, 2.05],
+      ["palamidi", 0.7, 1.92],
+      ["liongate", 0.5, 1.92]
     ],
     "w": [[0.1, 0.42]],
     "sun": 0.42
@@ -4032,7 +4033,7 @@
       [0.42, 0.66],
       [0.82, 1]
     ],
-    "sun": 0.43
+    "sun": 0.44
   },
   "nagoya": {
     "b": "metro",
@@ -4042,7 +4043,7 @@
       ["spiraltower", 0.8, 1],
       ["shinkansen", 0.2, 1.1]
     ],
-    "sun": 0.7,
+    "sun": 0.68,
     "bh": 0.7
   },
   "nairobi": {
@@ -4070,10 +4071,10 @@
   "naoshima": {
     "l": [["hills", 0.24, 110, 800, 0]],
     "m": [
-      ["yellowpumpkin", 0.42, 1.9],
-      ["redpumpkin", 0.68, 1.5],
-      ["benesse", 0.2, 1.4],
-      ["naoshimaferry", 0.87, 1.2]
+      ["yellowpumpkin", 0.42, 2.5],
+      ["redpumpkin", 0.68, 1.97],
+      ["benesse", 0.2, 1.84],
+      ["naoshimaferry", 0.87, 1.58]
     ],
     "w": [[0.28, 1]],
     "sun": 0.56
@@ -4084,11 +4085,11 @@
       ["hills", 0.8, 130, 900]
     ],
     "m": [
-      ["castelloam", 0.34, 1.4],
-      ["mendozavines", 0.62, 1.3],
+      ["castelloam", 0.34, 1.89],
+      ["mendozavines", 0.62, 1.76],
       ["balloon", 0.5, 1.5, { "alt": 150, "a": 1 }],
       ["balloon", 0.72, 1, { "alt": 175 }],
-      ["winetrain", 0.84, 1.1]
+      ["winetrain", 0.84, 1.49]
     ],
     "sun": 0.16
   },
@@ -4096,9 +4097,9 @@
     "b": "med",
     "l": [["cone", 0.7, 210, 900]],
     "m": [
-      ["casteldellovo", 0.3, 1.5],
-      ["maschioangioino", 0.58, 1.45],
-      ["pizza", 0.82, 1.6]
+      ["casteldellovo", 0.3, 2.03],
+      ["maschioangioino", 0.58, 1.96],
+      ["pizza", 0.82, 2.16]
     ],
     "w": [[0.06, 0.42]],
     "sun": 0.46
@@ -4111,7 +4112,7 @@
       ["kofukuji", 0.82, 1.25],
       ["naradeer", 0.2, 1.3]
     ],
-    "sun": 0.57
+    "sun": 0.73
   },
   "nashville": {
     "b": "metro",
@@ -4126,12 +4127,12 @@
   },
   "nassau": {
     "m": [
-      ["atlantisresort", 0.36, 1.55],
-      ["nassaupig", 0.64, 1.7],
-      ["nassaulight", 0.82, 1.2],
+      ["atlantisresort", 0.36, 1.68],
+      ["nassaupig", 0.64, 1.84],
+      ["nassaulight", 0.82, 1.3],
       ["palm", 0.18, 1.5],
       ["palm", 0.5, 1.2],
-      ["flamingo", 0.9, 1]
+      ["flamingo", 0.9, 1.09]
     ],
     "w": [[0.5, 1]],
     "sun": 0.56
@@ -4179,9 +4180,9 @@
     "b": "metro",
     "l": [["hills", 0.24, 90, 700]],
     "m": [
-      ["ponagar", 0.3, 1.6],
-      ["longsonbuddha", 0.54, 1.5],
-      ["hontrecable", 0.8, 1.1],
+      ["ponagar", 0.3, 1.85],
+      ["longsonbuddha", 0.54, 1.74],
+      ["hontrecable", 0.8, 1.27],
       ["palm", 0.18, 1.2]
     ],
     "w": [[0.62, 1]],
@@ -4214,15 +4215,15 @@
   "nikko": {
     "l": [["hills", 0.5, 150, 1500]],
     "m": [
-      ["yomeimon", 0.36, 1.7],
-      ["kegonfall", 0.84, 1.5],
-      ["shinkyo", 0.62, 1.5],
+      ["yomeimon", 0.36, 1.87],
+      ["kegonfall", 0.84, 1.65],
+      ["shinkyo", 0.62, 1.65],
       ["pine", 0.18, 1.8],
       ["pine", 0.5, 1.5],
       ["pine", 0.74, 1.4]
     ],
     "w": [[0.5, 0.74]],
-    "sun": 0.7
+    "sun": 0.23
   },
   "ninh-binh": {
     "l": [["karst", 0.5, 220, 1500, 0]],
@@ -4233,7 +4234,7 @@
       ["baidinh", 0.2, 1.3]
     ],
     "w": [[0.3, 1]],
-    "sun": 0.6
+    "sun": 0.51
   },
   "nuremberg": {
     "b": "gable",
@@ -4249,12 +4250,12 @@
     "b": "old",
     "l": [["alps", 0.5, 130, 1400]],
     "m": [
-      ["santodomingo", 0.34, 1.6],
-      ["montealban", 0.66, 1.45],
-      ["alebrije", 0.86, 1.6],
+      ["santodomingo", 0.34, 1.76],
+      ["montealban", 0.66, 1.6],
+      ["alebrije", 0.86, 1.76],
       ["saguaro", 0.19, 1.2]
     ],
-    "sun": 0.52
+    "sun": 0.54
   },
   "ohrid": {
     "b": "med",
@@ -4266,7 +4267,7 @@
       ["peacock", 0.85, 1.4]
     ],
     "w": [[0.5, 1]],
-    "sun": 0.56
+    "sun": 0.53
   },
   "okavango": {
     "m": [
@@ -4284,9 +4285,9 @@
   },
   "okinawa": {
     "m": [
-      ["shurijo", 0.4, 1.75],
-      ["shisa", 0.66, 1.75],
-      ["whaleshark", 0.85, 1],
+      ["shurijo", 0.4, 1.97],
+      ["shisa", 0.66, 1.97],
+      ["whaleshark", 0.85, 1.12],
       ["palm", 0.19, 1.4]
     ],
     "w": [[0.74, 1]],
@@ -4302,7 +4303,7 @@
       ["palm", 0.54, 1.3]
     ],
     "w": [[0.06, 0.32]],
-    "sun": 0.55,
+    "sun": 0.36,
     "bh": 0.55
   },
   "osaka": {
@@ -4313,7 +4314,7 @@
       ["takoyaki", 0.8, 1.7],
       ["hepfive", 0.19, 1.1]
     ],
-    "sun": 0.7,
+    "sun": 0.53,
     "bh": 0.7
   },
   "oslo": {
@@ -4360,8 +4361,8 @@
   "ouarzazate": {
     "l": [["alps", 0.5, 130, 1500]],
     "m": [
-      ["aitbenhaddou", 0.42, 1.8],
-      ["taourirt", 0.74, 1.35],
+      ["aitbenhaddou", 0.42, 1.95],
+      ["taourirt", 0.74, 1.46],
       ["palm", 0.2, 1.5],
       ["palm", 0.24, 1.1]
     ],
@@ -4371,12 +4372,12 @@
     "b": "old",
     "l": [["hills", 0.44, 130, 1100, 2]],
     "m": [
-      ["saofrancisco", 0.36, 1.7, { "g": 1 }],
-      ["inconfidentes", 0.64, 1.4, { "g": 1 }],
-      ["ouropretochurch", 0.5, 1.1],
-      ["pilar", 0.84, 1.3, { "g": 1 }]
+      ["saofrancisco", 0.36, 2.2, { "g": 1 }],
+      ["inconfidentes", 0.64, 1.81, { "g": 1 }],
+      ["ouropretochurch", 0.5, 1.43],
+      ["pilar", 0.84, 1.68, { "g": 1 }]
     ],
-    "sun": 0.86
+    "sun": 0.76
   },
   "oxford": {
     "l": [["hills", 0.5, 60, 1400]],
@@ -4391,8 +4392,8 @@
   "page": {
     "l": [["mesa", 0.3, 90, 900, 0]],
     "m": [
-      ["horseshoebend", 0.4, 1.8],
-      ["antelopec", 0.74, 1.6]
+      ["horseshoebend", 0.4, 1.96],
+      ["antelopec", 0.74, 1.75]
     ],
     "sun": 0.6
   },
@@ -4402,10 +4403,10 @@
       ["hills", 0.76, 150, 900, 0]
     ],
     "m": [
-      ["paibuddha", 0.7, 1.6],
-      ["paicanyon", 0.42, 1.6],
-      ["bamboobridge", 0.2, 1.3],
-      ["paihut", 0.86, 1.3]
+      ["paibuddha", 0.7, 2.01],
+      ["paicanyon", 0.42, 2.01],
+      ["bamboobridge", 0.2, 1.63],
+      ["paihut", 0.86, 1.63]
     ],
     "sun": 0.56
   },
@@ -4413,9 +4414,9 @@
     "b": "med",
     "l": [["hills", 0.24, 130, 900, 0]],
     "m": [
-      ["palermocath", 0.38, 1.6],
-      ["massimo", 0.64, 1.45],
-      ["mondello", 0.86, 1.2],
+      ["palermocath", 0.38, 1.89],
+      ["massimo", 0.64, 1.71],
+      ["mondello", 0.86, 1.42],
       ["palm", 0.19, 1.4]
     ],
     "w": [[0.78, 1]],
@@ -4450,11 +4451,11 @@
   "pamukkale": {
     "l": [["hills", 0.8, 90, 800, 0]],
     "m": [
-      ["travertines", 0.42, 1.8],
-      ["hierapolis", 0.74, 1.4],
-      ["balloon", 0.6, 1, { "alt": 170, "a": 1 }],
-      ["balloon", 0.24, 0.9, { "alt": 180 }],
-      ["cypress", 0.88, 1.1]
+      ["travertines", 0.42, 2.43],
+      ["hierapolis", 0.74, 1.89],
+      ["balloon", 0.12, 1, { "alt": 170, "a": 1 }],
+      ["balloon", 0.66, 0.9, { "alt": 205 }],
+      ["cypress", 0.88, 1.49]
     ],
     "sun": 0.6
   },
@@ -4473,10 +4474,10 @@
   },
   "paphos": {
     "m": [
-      ["aphroditerock", 0.42, 1.7],
-      ["paphoscastle", 0.7, 1.5],
-      ["paphosmosaic", 0.19, 1.3],
-      ["pelican", 0.87, 1.3]
+      ["aphroditerock", 0.42, 2.29],
+      ["paphoscastle", 0.7, 2.03],
+      ["paphosmosaic", 0.19, 1.76],
+      ["pelican", 0.87, 1.76]
     ],
     "w": [[0.26, 0.92]],
     "sun": 0.57
@@ -4491,15 +4492,15 @@
       ["condor", 0.22, 1, { "y": -130 }]
     ],
     "w": [[0.1, 0.6]],
-    "sun": 0.56
+    "sun": 0.79
   },
   "paraty": {
     "b": "med",
     "l": [["hills", 0.3, 170, 1200, 0]],
     "m": [
-      ["santarita", 0.4, 1.7],
-      ["paratyboat", 0.7, 1.5],
-      ["paratyhouses", 0.19, 1.4],
+      ["santarita", 0.4, 2.28],
+      ["paratyboat", 0.7, 2.02],
+      ["paratyhouses", 0.19, 1.88],
       ["palm", 0.54, 1.5]
     ],
     "w": [[0.56, 1]],
@@ -4520,10 +4521,10 @@
   "paros": {
     "l": [["hills", 0.7, 90, 1000]],
     "m": [
-      ["hundreddoors", 0.4, 1.6],
-      ["naoussaharbour", 0.7, 1.4],
-      ["mykonosmills", 0.19, 1.1],
-      ["fishingboat", 0.88, 1.1]
+      ["hundreddoors", 0.4, 2.09],
+      ["naoussaharbour", 0.7, 1.83],
+      ["mykonosmills", 0.19, 1.44],
+      ["fishingboat", 0.88, 1.44]
     ],
     "w": [[0.56, 1]],
     "sun": 0.56
@@ -4575,7 +4576,7 @@
       ["camel", 0.53, 1.2],
       ["petratombs", 0.85, 1.4]
     ],
-    "sun": 0.54
+    "sun": -1
   },
   "philadelphia": {
     "b": "metro",
@@ -4587,7 +4588,7 @@
       ["benfranklin", 0.88, 0.75]
     ],
     "w": [[0.78, 1]],
-    "sun": 0.64,
+    "sun": 0.78,
     "bh": 0.75
   },
   "phnom-penh": {
@@ -4645,13 +4646,13 @@
       ["palm", 0.54, 1.2]
     ],
     "w": [[0.8, 1]],
-    "sun": 0.55
+    "sun": 0.58
   },
   "plitvice": {
     "l": [["hills", 0.5, 130, 1500]],
     "m": [
-      ["plitvicefalls", 0.42, 1.85],
-      ["plitvicewalk", 0.74, 1.6],
+      ["plitvicefalls", 0.42, 2.1],
+      ["plitvicewalk", 0.74, 1.82],
       ["pine", 0.16, 1.6],
       ["pine", 0.21, 1.2],
       ["pine", 0.9, 1.4]
@@ -4666,10 +4667,10 @@
       ["hills", 0.78, 50, 500, 1]
     ],
     "m": [
-      ["plovdivtheatre", 0.44, 1.6],
-      ["balabanov", 0.68, 1.6],
-      ["plovdivmosque", 0.87, 1.25],
-      ["nebettepe", 0.22, 1.3]
+      ["plovdivtheatre", 0.44, 2.16],
+      ["balabanov", 0.68, 2.16],
+      ["plovdivmosque", 0.87, 1.69],
+      ["nebettepe", 0.22, 1.76]
     ],
     "sun": 0.56
   },
@@ -4686,7 +4687,7 @@
       ["phewaboat", 0.54, 1.1]
     ],
     "w": [[0.46, 1]],
-    "sun": 0.16
+    "sun": 0.88
   },
   "ponta-delgada": {
     "l": [
@@ -4694,10 +4695,10 @@
       ["cone", 0.8, 140, 700, 0]
     ],
     "m": [
-      ["portascidade", 0.36, 1.7],
-      ["setecidades", 0.64, 1.5],
-      ["hydrangea", 0.19, 1.5],
-      ["breachwhale", 0.87, 1.2]
+      ["portascidade", 0.36, 2.29],
+      ["setecidades", 0.64, 2.03],
+      ["hydrangea", 0.19, 2.03],
+      ["breachwhale", 0.87, 1.62]
     ],
     "w": [[0.5, 1]],
     "sun": 0.54
@@ -4715,14 +4716,14 @@
       [0.24, 0.5],
       [0.76, 1]
     ],
-    "sun": 0.56
+    "sun": 0.8
   },
   "port-vila": {
     "l": [["cone", 0.76, 150, 700, 0]],
     "m": [
-      ["vanuatunakamal", 0.36, 1.7],
-      ["tamtam", 0.58, 1.6],
-      ["melecascade", 0.8, 1.5],
+      ["vanuatunakamal", 0.36, 1.93],
+      ["tamtam", 0.58, 1.81],
+      ["melecascade", 0.8, 1.7],
       ["palm", 0.18, 1.6]
     ],
     "sun": 0.5
@@ -4751,7 +4752,7 @@
       ["portohouses", 0.86, 1.5]
     ],
     "w": [[0.28, 0.78]],
-    "sun": 0.64
+    "sun": 0.66
   },
   "prague": {
     "b": "gable",
@@ -4819,15 +4820,15 @@
       ["seahorse", 0.54, 1.5]
     ],
     "w": [[0.56, 1]],
-    "sun": 0.56
+    "sun": 0.59
   },
   "puglia": {
     "l": [["dunes", 0.5, 40, 1500]],
     "m": [
-      ["trulli", 0.4, 1.8],
-      ["polignano", 0.74, 1.5],
-      ["casteldelmonte", 0.19, 1.4],
-      ["oliveancient", 0.58, 1.4]
+      ["trulli", 0.4, 1.99],
+      ["polignano", 0.74, 1.66],
+      ["casteldelmonte", 0.19, 1.55],
+      ["oliveancient", 0.58, 1.55]
     ],
     "w": [[0.66, 1]],
     "sun": 0.54
@@ -4836,25 +4837,25 @@
     "b": "old",
     "l": [["hills", 0.6, 120, 1400, 0]],
     "m": [
-      ["reedboat", 0.42, 1.8],
-      ["sillustani", 0.7, 1.5],
-      ["punocath", 0.19, 1.4],
-      ["llama", 0.86, 1.3]
+      ["reedboat", 0.42, 2.21],
+      ["sillustani", 0.7, 1.84],
+      ["punocath", 0.19, 1.72],
+      ["llama", 0.86, 1.6]
     ],
     "w": [[0.28, 0.6]],
-    "sun": 0.57
+    "sun": 0.41
   },
   "punta-cana": {
     "m": [
-      ["palapapc", 0.4, 1.7],
-      ["altoschavon", 0.68, 1.45],
-      ["catamaran", 0.86, 1.3],
+      ["palapapc", 0.4, 2.13],
+      ["altoschavon", 0.68, 1.81],
+      ["catamaran", 0.86, 1.63],
       ["palm", 0.18, 1.7],
       ["palm", 0.24, 1.2],
       ["palm", 0.54, 1.5]
     ],
     "w": [[0.48, 1]],
-    "sun": 0.57
+    "sun": 0.5
   },
   "punta-del-este": {
     "b": "metro",
@@ -4891,7 +4892,7 @@
       ["pine", 0.54, 1]
     ],
     "w": [[0.42, 0.84]],
-    "sun": 0.8
+    "sun": 0.59
   },
   "quito": {
     "b": "old",
@@ -4905,7 +4906,7 @@
       ["panecillo", 0.24, 1.4],
       ["compania", 0.87, 1.4]
     ],
-    "sun": 0.56
+    "sun": 0.62
   },
   "rarotonga": {
     "l": [["hills", 0.4, 170, 900, 0]],
@@ -4917,7 +4918,7 @@
       ["turtle", 0.52, 1.1]
     ],
     "w": [[0.2, 1]],
-    "sun": 0.56
+    "sun": 0.59
   },
   "reykjavik": {
     "b": "gable",
@@ -4937,9 +4938,9 @@
     "b": "old",
     "l": [["hills", 0.4, 40, 900, 2]],
     "m": [
-      ["grandmaster", 0.36, 1.7],
-      ["rhodesmills", 0.7, 1.4, { "g": 1 }],
-      ["mandraki", 0.87, 1.3, { "g": 1 }]
+      ["grandmaster", 0.36, 2.09],
+      ["rhodesmills", 0.7, 1.72, { "g": 1 }],
+      ["mandraki", 0.87, 1.6, { "g": 1 }]
     ],
     "w": [[0.6, 1]],
     "sun": 0.56
@@ -4964,7 +4965,7 @@
       ["palm", 0.16, 1.4]
     ],
     "w": [[0.56, 1]],
-    "sun": 0.48,
+    "sun": 0.46,
     "bh": 0.5
   },
   "rishikesh": {
@@ -4973,9 +4974,9 @@
       ["hills", 0.8, 170, 900, 0]
     ],
     "m": [
-      ["ramjhula", 0.5, 1.5],
-      ["trayambakeshwar", 0.24, 1.6],
-      ["shivastatue", 0.77, 1.6]
+      ["ramjhula", 0.5, 1.62],
+      ["trayambakeshwar", 0.24, 1.73],
+      ["shivastatue", 0.77, 1.73]
     ],
     "w": [[0.26, 0.72]],
     "sun": 0.5
@@ -4988,7 +4989,7 @@
       ["faisaliah", 0.2, 1.05],
       ["edgeworld", 0.82, 1.4]
     ],
-    "sun": 0.5,
+    "sun": 0.48,
     "bh": 0.75
   },
   "roatan": {
@@ -5021,7 +5022,7 @@
       ["rondabull", 0.74, 1.5],
       ["almocabar", 0.19, 1.3]
     ],
-    "sun": 0.6
+    "sun": 0.64
   },
   "rothenburg": {
     "b": "gable",
@@ -5091,16 +5092,16 @@
       ["saltasanfrancisco", 0.18, 1.3],
       ["trennubes", 0.87, 1.4]
     ],
-    "sun": 0.53
+    "sun": 0.76
   },
   "salvador": {
     "b": "old",
     "l": [["hills", 0.3, 64, 900, 2]],
     "m": [
-      ["elevadorlacerda", 0.46, 1.5, { "g": 1 }],
-      ["pelourinho", 0.22, 1.4],
-      ["bonfim", 0.7, 1.5],
-      ["farolbarra", 0.87, 1.3]
+      ["elevadorlacerda", 0.46, 1.64, { "g": 1 }],
+      ["pelourinho", 0.22, 1.53],
+      ["bonfim", 0.7, 1.64],
+      ["farolbarra", 0.87, 1.42]
     ],
     "w": [[0.5, 1]],
     "sun": 0.56
@@ -5112,27 +5113,27 @@
       ["hills", 0.42, 90, 620, 2]
     ],
     "m": [
-      ["hohensalzburg", 0.42, 1.5],
-      ["salzburgdom", 0.74, 1.45],
-      ["mozart", 0.18, 1.7, { "g": 1 }]
+      ["hohensalzburg", 0.42, 1.77],
+      ["salzburgdom", 0.74, 1.71],
+      ["mozart", 0.18, 2.01, { "g": 1 }]
     ],
     "w": [[0.54, 0.64]],
-    "sun": 0.62
+    "sun": 0.29
   },
   "samarkand": {
     "l": [["hills", 0.5, 60, 1400]],
     "m": [
-      ["registan", 0.46, 1.75],
-      ["gureamir", 0.76, 1.4],
-      ["shahizinda", 0.19, 1.3]
+      ["registan", 0.46, 2.31],
+      ["gureamir", 0.76, 1.85],
+      ["shahizinda", 0.19, 1.72]
     ],
-    "sun": 0.64
+    "sun": 0.67
   },
   "san-andres": {
     "m": [
-      ["johnnycay", 0.4, 1.8],
-      ["baptistsa", 0.72, 1.5],
-      ["diver", 0.86, 1.1],
+      ["johnnycay", 0.4, 2.1],
+      ["baptistsa", 0.72, 1.75],
+      ["diver", 0.86, 1.28],
       ["sailboat", 0.58, 0.9],
       ["palm", 0.18, 1.6]
     ],
@@ -5143,12 +5144,12 @@
     "b": "old",
     "l": [["hills", 0.4, 150, 1300, 0]],
     "m": [
-      ["sancristobalcath", 0.4, 1.6],
-      ["santodomingosc", 0.66, 1.45],
-      ["palenque", 0.86, 1.35],
-      ["guadalupesc", 0.18, 1.1]
+      ["sancristobalcath", 0.4, 2.15],
+      ["santodomingosc", 0.66, 1.95],
+      ["palenque", 0.86, 1.82],
+      ["guadalupesc", 0.18, 1.48]
     ],
-    "sun": 0.53
+    "sun": 0.74
   },
   "san-diego": {
     "b": "metro",
@@ -5160,7 +5161,7 @@
       ["seal", 0.5, 1.1]
     ],
     "w": [[0.7, 1]],
-    "sun": 0.16,
+    "sun": 0.3,
     "bh": 0.6
   },
   "san-francisco": {
@@ -5182,10 +5183,10 @@
       ["cone", 0.74, 170, 700, 0]
     ],
     "m": [
-      ["teatronacionalcr", 0.4, 1.7],
-      ["goldmuseumfrog", 0.2, 1.6],
-      ["oxcart", 0.68, 1.7],
-      ["toucan", 0.86, 1.4]
+      ["teatronacionalcr", 0.4, 2.02],
+      ["goldmuseumfrog", 0.2, 1.9],
+      ["oxcart", 0.68, 2.02],
+      ["toucan", 0.86, 1.66]
     ],
     "sun": 0.56,
     "bh": 0.6
@@ -5229,7 +5230,7 @@
       [0.02, 0.12],
       [0.3, 1]
     ],
-    "sun": 0.55
+    "sun": 0.5
   },
   "san-pedro-de-atacama": {
     "l": [
@@ -5247,896 +5248,1247 @@
     "sun": 0.84
   },
   "san-sebastian": {
-    "b": "old",
-    "l": [["hills", 0.2, 110, 400, 2]],
-    "m": [
-      ["statue", 0.2, 0.7, { "h": 60 }],
-      ["cathedral", 0.5, 1, { "h": 80, "spires": 40 }],
-      ["sailboat", 0.78]
+    "b": "mansard",
+    "l": [
+      ["hills", 0.14, 140, 380, 0],
+      ["hills", 0.88, 120, 360, 0]
     ],
-    "w": [[0.62, 1]]
+    "m": [
+      ["buenpastorss", 0.42, 1.5],
+      ["mariacristina", 0.6, 1.45],
+      ["peineviento", 0.84, 1.6],
+      ["pintxos", 0.24, 1.6]
+    ],
+    "w": [[0.72, 1]],
+    "sun": 0.73
   },
   "santa-fe": {
     "b": "med",
-    "l": [["alps", 0.5, 160, 1600]],
+    "l": [["alps", 0.5, 160, 1600, 0]],
     "m": [
-      ["colonial", 0.4],
-      ["saguaro", 0.7, 0.8]
-    ]
+      ["lorettochapel", 0.22, 1.89],
+      ["stfrancisbasilica", 0.42, 2.03],
+      ["adobehouse", 0.66, 2.29],
+      ["cholla", 0.85, 1.89]
+    ],
+    "sun": 0.56
   },
   "santa-marta": {
     "b": "town",
-    "l": [["alps", 0.5, 210, 1500]],
+    "l": [["alps", 0.6, 210, 1300, 0]],
     "m": [
-      ["cathedral", 0.4, 0.9, { "h": 60 }],
-      ["palm", 0.62, 1.3],
-      ["sailboat", 0.82]
+      ["ciudadperdida", 0.3, 1.92],
+      ["santamartacath", 0.54, 1.69],
+      ["tayronahuts", 0.74, 1.58],
+      ["fishingboat", 0.88, 1.24],
+      ["palm", 0.46, 1.3]
     ],
-    "w": [[0.7, 1]]
+    "w": [[0.66, 1]],
+    "sun": 0.2
   },
   "santiago": {
     "b": "metro",
-    "l": [["alps", 0.5, 220, 1600]],
+    "l": [["alps", 0.5, 240, 1600, 0]],
     "m": [
-      ["spire", 0.45, 1, { "h": 200, "w": 28 }],
-      ["statue", 0.7, 0.8, { "h": 60, "y": -80 }]
-    ]
+      ["costanera", 0.46, 1.05],
+      ["santiagocath", 0.24, 1.45],
+      ["sancristobalvirgin", 0.72, 1.5]
+    ],
+    "sun": 0.8
   },
   "santiago-de-compostela": {
     "b": "old",
-    "m": [["cathedral", 0.45, 1.5, { "h": 90, "spires": 30 }]]
+    "m": [
+      ["obradoiro", 0.46, 1.55],
+      ["botafumeiro", 0.74, 1.5],
+      ["pilgrimshell", 0.22, 1.5],
+      ["hiker", 0.88, 1.2]
+    ],
+    "sun": 0.64
   },
   "santorini": {
-    "b": "med",
-    "l": [["cliff", 0.5, 150, 800, 2]],
-    "m": [
-      ["chapel", 0.4, 1.2, { "a": 1 }],
-      ["chapel", 0.55, 1, { "domeOnly": 1, "a": 1 }],
-      ["windmill", 0.7, 0.8]
+    "l": [
+      ["cliff", 0.36, 110, 760, 2],
+      ["cone", 0.94, 40, 420, 0]
     ],
-    "w": [[0.02, 0.25]]
+    "m": [
+      ["oiadomes", 0.36, 2.16],
+      ["oiawindmill", 0.16, 1.89],
+      ["santorinihouses", 0.58, 1.82, { "y": 10 }],
+      ["sailboat", 0.84, 1.1]
+    ],
+    "w": [[0.62, 1]],
+    "sun": 0.74
   },
   "sao-paulo": {
     "b": "metro",
     "m": [
-      ["tower", 0.3, 1, { "h": 160 }],
-      ["tvtower", 0.5, 0.9, { "h": 170 }],
-      ["spire", 0.7, 1, { "h": 150 }]
-    ]
+      ["masp", 0.4, 1.9],
+      ["altino", 0.2, 1.14],
+      ["ponteestaiada", 0.72, 1.36],
+      ["copan", 0.56, 1.36]
+    ],
+    "sun": 0.8,
+    "bh": 0.8
   },
   "sapa": {
     "l": [
-      ["alps", 0.5, 220, 1500],
-      ["hills", 0.5, 130, 1400, 2]
+      ["alps", 0.6, 240, 1500, 0],
+      ["hills", 0.5, 90, 1500, 0]
     ],
     "m": [
-      ["huts", 0.4, 0.8, { "n": 3 }],
-      ["churchspire", 0.7, 0.7]
-    ]
+      ["sapaterraces", 0.38, 1.7],
+      ["sapachurch", 0.6, 1.35],
+      ["hmonggirl", 0.78, 1.5],
+      ["cablecab", 0.84, 1.1, { "y": -120 }]
+    ],
+    "sun": 0.22
   },
   "sapporo": {
     "b": "city",
-    "l": [["alps", 0.5, 140, 1500]],
+    "l": [["alps", 0.5, 140, 1500, 0]],
     "m": [
-      ["tvtower", 0.3, 1, { "h": 150 }],
-      ["clocktower", 0.55, 0.8, { "h": 70 }],
-      ["jtemple", 0.78, 0.6]
-    ]
+      ["sapporotv", 0.4, 1.25],
+      ["sapporoclock", 0.6, 1.6],
+      ["snowmansap", 0.24, 1.5],
+      ["beermuseum", 0.82, 1.4]
+    ],
+    "sun": 0.5
   },
   "sarajevo": {
     "b": "med",
     "l": [
-      ["hills", 0.3, 140, 800],
-      ["hills", 0.75, 130, 800]
+      ["hills", 0.2, 150, 700, 1],
+      ["hills", 0.82, 140, 700, 1]
     ],
     "m": [
-      ["sqminaret", 0.35, 0.8, { "h": 90, "hall": false }],
-      ["churchspire", 0.55, 0.8],
-      ["tower", 0.78, 1, { "h": 110 }]
-    ]
+      ["sebilj", 0.22, 2.16],
+      ["vijecnica", 0.44, 2.03],
+      ["gazihusrev", 0.64, 1.82],
+      ["latinbridge", 0.84, 1.89]
+    ],
+    "w": [[0.74, 1]],
+    "sun": 0.56
   },
   "sardinia": {
     "b": "med",
-    "l": [["cliff", 0.3, 120, 500]],
+    "l": [["cliff", 0.24, 90, 420, 2]],
     "m": [
-      ["lighthouse", 0.3, 0.9, { "y": -110 }],
-      ["sailboat", 0.55],
-      ["sailboat", 0.7, 0.8]
+      ["nuraghe", 0.46, 2.18],
+      ["algherotowers", 0.2, 1.66],
+      ["flamingo", 0.84, 1.79],
+      ["costasmeraldaarch", 0.68, 1.79]
     ],
-    "w": [[0.4, 1]]
+    "w": [[0.56, 1]],
+    "sun": 0.57
   },
   "savannah": {
-    "b": "old",
+    "b": "mansard",
     "m": [
-      ["clocktower", 0.35, 0.8, { "h": 70 }],
-      ["cathedral", 0.55, 1, { "h": 70, "spires": 40 }],
-      ["bigtree", 0.8, 1.3]
-    ]
+      ["liveoak", 0.32, 2.02],
+      ["forsythfountain", 0.52, 1.85],
+      ["savannahcath", 0.74, 1.5],
+      ["tybeelight", 0.9, 1.27]
+    ],
+    "w": [[0.86, 1]],
+    "sun": 0.62
   },
   "seattle": {
     "b": "metro",
-    "l": [["cone", 0.78, 180, 600]],
+    "l": [["cone", 0.76, 210, 700, 0]],
     "m": [
-      ["spaceneedle", 0.35, 1.2],
-      ["tower", 0.52, 1, { "h": 150 }],
-      ["tower", 0.6, 1, { "h": 130 }]
-    ]
+      ["needleseattle", 0.34, 1.25],
+      ["pikeplace", 0.56, 1.6],
+      ["seattlewheel", 0.72, 1.05],
+      ["whaletailsea", 0.88, 1.2]
+    ],
+    "w": [[0.64, 1]],
+    "sun": 0.5,
+    "bh": 0.8
   },
   "sedona": {
-    "l": [
-      ["mesa", 0.3, 130, 400, 2],
-      ["horn", 0.7, 150, 260, 2]
+    "l": [["mesa", 0.2, 90, 700, 0]],
+    "m": [
+      ["cathedralrock", 0.42, 1.7],
+      ["holycross", 0.7, 1.6],
+      ["devilsbridge", 0.2, 1.3],
+      ["pine", 0.57, 1],
+      ["agave", 0.87, 1.4]
     ],
-    "m": [["saguaro", 0.5]]
+    "sun": 0.56
   },
   "selcuk": {
     "b": "town",
-    "l": [["hills", 0.5, 100, 1400]],
+    "l": [["hills", 0.6, 110, 1400, 0]],
     "m": [
-      ["greek", 0.35, 1.1, { "ruin": 1, "cols": 6 }],
-      ["castle", 0.7, 0.7, { "y": 0 }]
-    ]
+      ["celsus", 0.4, 2.43],
+      ["ephesustheatre", 0.7, 2.03],
+      ["ayasuluk", 0.18, 1.76],
+      ["artemiscolumn", 0.88, 1.89]
+    ],
+    "sun": 0.76
   },
   "seoul": {
     "b": "metro",
-    "l": [["hills", 0.4, 110, 600, 2]],
+    "l": [["hills", 0.52, 120, 560, 0]],
     "m": [
-      ["tvtower", 0.4, 1, { "h": 110 }],
-      ["cgate", 0.62, 1, { "tiers": 2 }],
-      ["tower", 0.8, 1, { "h": 170 }]
-    ]
+      ["namsan", 0.52, 1.05, { "y": -70 }],
+      ["gyeongbok", 0.3, 1.65],
+      ["lotteworld", 0.72, 1],
+      ["bukchon", 0.88, 1.3]
+    ],
+    "sun": 0.6,
+    "bh": 0.8
   },
   "sequoia": {
-    "l": [["alps", 0.5, 200, 1600]],
+    "l": [["alps", 0.5, 200, 1600, 0]],
     "m": [
-      ["bigtree", 0.3, 1.8, { "h": 110 }],
-      ["bigtree", 0.5, 1.6, { "h": 120 }],
-      ["bigtree", 0.72, 1.7, { "h": 110 }]
-    ]
+      ["shermantree", 0.38, 1.8],
+      ["sequoiatunnel", 0.64, 1.7],
+      ["mororock", 0.2, 1.3],
+      ["blackbear", 0.84, 1.3],
+      ["pine", 0.5, 1.1]
+    ],
+    "sun": 0.77
   },
   "serengeti": {
-    "l": [["hills", 0.5, 50, 1500]],
+    "l": [["hills", 0.5, 50, 1500, 0]],
     "m": [
-      ["acacia", 0.3, 1.2],
-      ["giraffe", 0.5, 1.2],
-      ["elephant", 0.62, 1.1],
-      ["acacia", 0.82]
-    ]
+      ["acacia", 0.22, 1.6],
+      ["giraffe", 0.36, 1.5],
+      ["wildebeest", 0.52, 1.89],
+      ["klion", 0.72, 2.03],
+      ["acacia", 0.87, 1.2],
+      ["balloon", 0.6, 1, { "alt": 150 }]
+    ],
+    "sun": 0.46
   },
   "seville": {
     "b": "med",
     "m": [
-      ["sqminaret", 0.38, 1.4, { "h": 130, "hall": false }],
-      ["cathedral", 0.52, 1, { "h": 60, "nave": 80 }],
-      ["castle", 0.82, 0.5]
-    ]
+      ["giralda", 0.24, 1.55],
+      ["plazaespana", 0.52, 1.6],
+      ["metropol", 0.82, 1.35]
+    ],
+    "w": [[0.36, 0.7]],
+    "sun": 0.72
   },
   "seychelles": {
     "l": [
-      ["horn", 0.3, 140, 400],
-      ["loaf", 0.6, 70, 140]
+      ["horn", 0.3, 150, 420, 0],
+      ["hills", 0.62, 80, 460, 0]
     ],
     "m": [
-      ["palm", 0.5, 1.3],
-      ["sailboat", 0.8]
+      ["ansesource", 0.42, 1.8],
+      ["cocodemer", 0.72, 1.5],
+      ["victoriaclock", 0.2, 1.4],
+      ["turtle", 0.87, 1.2],
+      ["palm", 0.28, 1.6],
+      ["palm", 0.57, 1.4]
     ],
-    "w": [[0.4, 1]]
+    "w": [[0.5, 1]],
+    "sun": 0.8
   },
   "shanghai": {
     "b": "metro",
     "m": [
-      ["pearltower", 0.35],
-      ["shanghaitower", 0.5],
-      ["tower", 0.58, 1, { "h": 170 }],
-      ["boat", 0.82, 0.9, { "junk": 1 }]
+      ["orientalpearl", 0.3, 1.15],
+      ["shanghaitwr", 0.5, 1],
+      ["financecentre", 0.59, 1],
+      ["jinmao", 0.42, 1],
+      ["bundsh", 0.8, 1.4],
+      ["yugarden", 0.14, 1.35]
     ],
-    "w": [[0.7, 1]]
+    "sun": 0.74,
+    "bh": 0.7
   },
   "sharm-el-sheikh": {
     "b": "med",
-    "l": [["alps", 0.5, 150, 1500]],
+    "l": [["alps", 0.3, 170, 1100, 0]],
     "m": [
-      ["sqminaret", 0.35, 0.9, { "h": 90, "hall": false }],
-      ["palm", 0.55, 1.2],
-      ["sailboat", 0.8]
+      ["sahabamosque", 0.4, 1.82],
+      ["catherine", 0.68, 1.7],
+      ["diver", 0.86, 1.48],
+      ["palm", 0.2, 1.6],
+      ["palm", 0.54, 1.3]
     ],
-    "w": [[0.65, 1]]
+    "w": [[0.74, 1]],
+    "sun": 0.64
   },
   "shenzhen": {
     "b": "metro",
     "m": [
-      ["spire", 0.4, 1.1, { "h": 220 }],
-      ["tower", 0.5, 1, { "h": 170 }],
-      ["tower", 0.65, 1, { "h": 140 }]
-    ]
+      ["pingan", 0.42, 1.05],
+      ["windowworld", 0.22, 1.4],
+      ["springcocoon", 0.56, 0.95],
+      ["dapeng", 0.78, 1.5]
+    ],
+    "sun": 0.7,
+    "bh": 0.8
   },
   "siem-reap": {
     "m": [
-      ["prang", 0.45, 1.3, { "n": 5, "h": 90 }],
-      ["bigtree", 0.82]
+      ["angkorwat", 0.42, 1.75],
+      ["bayonface", 0.72, 1.6],
+      ["taprohm", 0.9, 1.2],
+      ["forest", 0.13, 0.7]
     ],
-    "w": [[0.2, 0.36]]
+    "w": [[0.14, 0.64]],
+    "sun": 0.6
   },
   "siena": {
     "b": "old",
-    "l": [["hills", 0.5, 110, 1400, 2]],
+    "l": [["hills", 0.5, 60, 1500, 0]],
     "m": [
-      ["campanile", 0.4, 1.2, { "h": 160, "w": 12 }],
-      ["cathedral", 0.62, 0.9, { "h": 60 }]
-    ]
+      ["mangia", 0.36, 1.75],
+      ["sienaduomo", 0.62, 1.5],
+      ["sangimignano", 0.16, 1.3],
+      ["cypress", 0.83, 1.4],
+      ["cypress", 0.87, 1.7]
+    ],
+    "sun": 0.52
   },
   "singapore": {
     "b": "metro",
     "m": [
-      ["mbs", 0.38, 1.1],
-      ["supertrees", 0.6],
-      ["wheel", 0.8, 0.8]
+      ["marinabay", 0.36, 1.92],
+      ["merlion", 0.6, 1.86],
+      ["artscience", 0.78, 1.86],
+      ["supertreesg", 0.18, 1.73]
     ],
-    "w": [[0.5, 0.56]]
+    "w": [[0.22, 1]],
+    "sun": 0.9,
+    "bh": 0.7
   },
   "siwa": {
-    "l": [["dunes", 0.3, 70, 600]],
+    "l": [["dunes", 0.3, 70, 700, 0]],
     "m": [
-      ["fortwall", 0.5, 1, { "w": 200, "h": 36, "round": 1 }],
-      ["palm", 0.2, 1.2],
-      ["palm", 0.8, 1.2]
-    ]
+      ["shali", 0.44, 1.94],
+      ["oraclesiwa", 0.72, 1.62],
+      ["camel", 0.87, 1.4],
+      ["palm", 0.16, 1.6],
+      ["palm", 0.22, 1.2],
+      ["palm", 0.6, 1.4]
+    ],
+    "w": [[0.54, 0.84]],
+    "sun": 0.56
   },
   "sofia": {
     "b": "old",
-    "l": [["alps", 0.5, 180, 1500]],
+    "l": [["alps", 0.5, 190, 1500, 0]],
     "m": [
-      ["onion", 0.45, 1.2, { "n": 3 }],
-      ["tower", 0.75, 1, { "h": 80 }]
-    ]
+      ["nevsky", 0.42, 1.95],
+      ["ivanrilski", 0.7, 1.72],
+      ["sofiarotunda", 0.2, 1.49],
+      ["banyabashi", 0.88, 1.32]
+    ],
+    "sun": 0.75
   },
   "sorrento": {
     "b": "med",
     "l": [
-      ["cone", 0.78, 170, 700],
-      ["cliff", 0.3, 100, 500, 2]
+      ["cone", 0.24, 200, 760, 0],
+      ["cliff", 0.5, 64, 700, 2]
     ],
     "m": [
-      ["campanile", 0.3, 0.8, { "h": 80 }],
-      ["sailboat", 0.6]
+      ["marinagrande", 0.76, 1.84, { "g": 1 }],
+      ["sorrentochurch", 0.44, 1.72],
+      ["pompeiiforum", 0.2, 1.72, { "g": 1 }],
+      ["lemontree", 0.6, 1.72],
+      ["faraglioni", 0.9, 1.59, { "g": 1 }]
     ],
-    "w": [[0.45, 1]]
+    "w": [[0.66, 1]],
+    "sun": 0.82
   },
   "sossusvlei": {
-    "l": [
-      ["dunes", 0.3, 160, 600],
-      ["dunes", 0.7, 140, 700]
-    ],
+    "l": [["dunes", 0.76, 110, 700, 0]],
     "m": [
-      ["deadtree", 0.45, 1.4],
-      ["deadtree", 0.58, 1.1]
+      ["bigdune", 0.42, 2.04],
+      ["deadtree", 0.2, 1.5],
+      ["deadtree", 0.66, 1.1],
+      ["oryx", 0.82, 1.72],
+      ["balloon", 0.7, 1, { "alt": 150 }]
     ],
     "sun": -1
   },
   "split": {
     "b": "med",
-    "l": [["hills", 0.3, 130, 800]],
+    "l": [["alps", 0.5, 140, 1400, 0]],
     "m": [
-      ["campanile", 0.4, 1.1, { "h": 130 }],
-      ["palm", 0.6, 1.2],
-      ["palm", 0.66],
-      ["sailboat", 0.82]
+      ["domnius", 0.3, 1.65],
+      ["diocletian", 0.5, 1.7],
+      ["klisfort", 0.84, 1.35],
+      ["splitboat", 0.7, 1.2],
+      ["palm", 0.62, 1.4],
+      ["palm", 0.15, 1.3]
     ],
-    "w": [[0.72, 1]]
+    "w": [[0.64, 0.78]],
+    "sun": 0.72
   },
   "springdale": {
-    "l": [["mesa", 0.5, 180, 1300]],
+    "l": [["mesa", 0.5, 150, 1500, 0]],
     "m": [
-      ["pine", 0.3],
-      ["pine", 0.7, 0.8]
-    ]
+      ["angelslanding", 0.36, 1.8],
+      ["brycehoodoos", 0.66, 1.6],
+      ["bighorn", 0.86, 1.5],
+      ["pine", 0.5, 1.3],
+      ["pine", 0.2, 1.2]
+    ],
+    "w": [[0.48, 0.54]],
+    "sun": -1
   },
   "stellenbosch": {
-    "b": "old",
-    "l": [["alps", 0.5, 190, 1500]],
+    "l": [["alps", 0.5, 210, 1500, 0]],
     "m": [
-      ["churchspire", 0.35, 1, { "h": 90 }],
-      ["forest", 0.65, 0.5],
-      ["forest", 0.8, 0.5]
-    ]
+      ["stellmanor", 0.42, 1.75],
+      ["stellchurch", 0.2, 1.35],
+      ["vineyardrows", 0.7, 1.6],
+      ["wineglassst", 0.87, 1.5],
+      ["oaktree", 0.55, 1.3]
+    ],
+    "sun": 0.74
   },
   "stockholm": {
-    "b": "old",
     "m": [
-      ["clocktower", 0.35, 1.1, { "h": 130 }],
-      ["churchspire", 0.55, 1.1, { "h": 110 }],
-      ["sailboat", 0.78]
+      ["sthlmhall", 0.24, 1.5],
+      ["riddarholm", 0.45, 1.45],
+      ["gamlastan", 0.66, 1.55],
+      ["vasaship", 0.88, 1.4]
     ],
-    "w": [[0.65, 1]]
+    "w": [
+      [0.02, 0.36],
+      [0.76, 1]
+    ],
+    "sun": 0.56
   },
   "strasbourg": {
     "b": "gable",
-    "m": [["cathedral", 0.45, 1.6, { "h": 90, "spires": 50 }]],
-    "w": [[0.65, 0.78]]
+    "m": [
+      ["strascath", 0.4, 1.5],
+      ["kammerzell", 0.2, 1.5],
+      ["petitefrance", 0.68, 1.6],
+      ["stork", 0.88, 1.4]
+    ],
+    "w": [[0.52, 1]],
+    "sun": 0.53
   },
   "sucre": {
     "b": "med",
-    "l": [["hills", 0.5, 120, 1500]],
+    "l": [["hills", 0.6, 130, 1400, 0]],
     "m": [
-      ["cathedral", 0.4, 1, { "h": 60 }],
-      ["colonial", 0.62, 0.8]
-    ]
+      ["sucrecath", 0.4, 1.73],
+      ["sucrehouses", 0.64, 1.62],
+      ["dinofootprint", 0.2, 1.51],
+      ["tarabuco", 0.84, 1.62]
+    ],
+    "sun": 0.38
   },
   "sukhothai": {
     "m": [
-      ["chedi", 0.35, 1.2, { "h": 110 }],
-      ["statue", 0.55, 1.5, { "h": 60 }],
-      ["chedi", 0.72, 0.9, { "h": 90 }]
+      ["sichum", 0.74, 1.73],
+      ["sukmahathat", 0.4, 1.89],
+      ["satsawai", 0.2, 1.46],
+      ["palm", 0.56, 1.4]
     ],
-    "w": [[0.1, 0.25]]
+    "w": [[0.06, 0.62]],
+    "sun": 0.62
   },
   "suzhou": {
     "b": "asia",
     "m": [
-      ["pagoda", 0.35, 1.2, { "tiers": 7, "h": 110 }],
-      ["archbridge", 0.55, 0.7, { "w": 80, "n": 1 }],
-      ["boat", 0.78, 0.9]
+      ["tigerhill", 0.22, 1.89],
+      ["gardenpavilion", 0.46, 2.08],
+      ["moongate", 0.7, 1.82],
+      ["suzhoubridge", 0.88, 1.56]
     ],
-    "w": [[0.45, 0.95]]
+    "w": [
+      [0.32, 0.6],
+      [0.76, 1]
+    ],
+    "sun": 0.62
   },
   "swakopmund": {
     "b": "old",
-    "l": [["dunes", 0.3, 90, 700]],
+    "l": [["dunes", 0.24, 110, 800, 0]],
     "m": [
-      ["lighthouse", 0.5, 1.2],
-      ["churchspire", 0.7, 0.8]
+      ["swaklighthouse", 0.44, 1.5],
+      ["woermann", 0.64, 1.55],
+      ["swakpier", 0.86, 1.3],
+      ["seal", 0.72, 1.2],
+      ["flamingo", 0.2, 1.4]
     ],
-    "w": [[0.82, 1]]
+    "w": [[0.74, 1]],
+    "sun": 0.55
   },
   "sydney": {
     "b": "metro",
     "m": [
-      ["harbourbridge", 0.3, 0.9],
-      ["opera", 0.62],
-      ["tower", 0.82, 1, { "h": 170 }]
+      ["operahouse", 0.64, 1.6],
+      ["coathanger", 0.3, 1.35],
+      ["centrepoint", 0.87, 0.95],
+      ["ferrysyd", 0.47, 1.3]
     ],
-    "w": [[0.02, 0.95]]
+    "w": [[0.04, 0.84]],
+    "sun": 0.5,
+    "bh": 0.7
   },
   "tahiti": {
-    "l": [["horn", 0.45, 170, 700]],
-    "m": [
-      ["stilts", 0.3, 0.9, { "n": 2 }],
-      ["palm", 0.62, 1.2],
-      ["sailboat", 0.82]
+    "l": [
+      ["horn", 0.62, 190, 560, 0],
+      ["horn", 0.8, 150, 460, 0]
     ],
-    "w": [[0.05, 1]]
+    "m": [
+      ["teahupoo", 0.36, 1.8],
+      ["overwater", 0.64, 1.3],
+      ["blackpearl", 0.18, 1.5],
+      ["tikitahiti", 0.86, 1.6],
+      ["palm", 0.5, 1.6]
+    ],
+    "w": [[0.1, 1]],
+    "sun": 0.24
   },
   "tainan": {
     "b": "asia",
     "m": [
-      ["jtemple", 0.35, 1, { "w": 80, "two": 1 }],
-      ["pagoda", 0.62, 0.8, { "tiers": 3, "h": 70 }],
-      ["tower", 0.82, 1, { "h": 100 }]
-    ]
+      ["chihkan", 0.4, 2.28],
+      ["anpingfort", 0.68, 2.01],
+      ["tainanconfucius", 0.2, 1.74],
+      ["treehousean", 0.86, 1.74]
+    ],
+    "sun": 0.55
   },
   "taipei": {
     "b": "metro",
-    "l": [["hills", 0.5, 130, 1500]],
+    "l": [["hills", 0.3, 110, 900, 0]],
     "m": [
-      ["taipei101", 0.45],
-      ["cgate", 0.7, 0.7, { "tiers": 2 }]
-    ]
+      ["taipei101b", 0.46, 1.1],
+      ["cksmemorial", 0.72, 1.5],
+      ["maokong", 0.24, 1.4, { "y": -60 }],
+      ["longshan", 0.88, 1.05]
+    ],
+    "sun": 0.58,
+    "bh": 0.7
   },
   "takayama": {
-    "b": "asia",
-    "l": [["alps", 0.5, 210, 1500]],
+    "l": [["alps", 0.5, 230, 1500, 0]],
     "m": [
-      ["jtemple", 0.4, 1, { "w": 80 }],
-      ["archbridge", 0.65, 0.6, { "w": 60, "n": 1, "a": 1 }]
+      ["gassho", 0.3, 2.13],
+      ["gassho2", 0.47, 1.56],
+      ["yataifloat", 0.66, 2],
+      ["nakabashi", 0.86, 1.75]
     ],
-    "w": [[0.55, 0.75]]
+    "w": [[0.76, 1]],
+    "sun": 0.42
   },
   "tallinn": {
-    "b": "old",
+    "b": "gable",
+    "l": [["hills", 0.24, 60, 560, 2]],
     "m": [
-      ["churchspire", 0.32, 1.4, { "h": 130 }],
-      ["castle", 0.55, 0.9, { "cone": 1, "w": 80 }],
-      ["onion", 0.78, 0.7]
-    ]
+      ["nevskytallinn", 0.22, 1.4],
+      ["olafs", 0.46, 1.4, { "g": 1 }],
+      ["virugate", 0.66, 1.5, { "g": 1 }],
+      ["fatmargaret", 0.86, 1.4, { "g": 1 }]
+    ],
+    "w": [[0.74, 1]],
+    "sun": 0.56
   },
   "tangier": {
     "b": "med",
+    "l": [["hills", 0.3, 56, 700, 2]],
     "m": [
-      ["sqminaret", 0.38, 1, { "h": 90, "hall": false }],
-      ["fortwall", 0.55, 0.6, { "w": 120 }],
-      ["boat", 0.82]
+      ["tangiermosque", 0.36, 1.79],
+      ["spartel", 0.72, 1.91, { "g": 1 }],
+      ["herculescave", 0.9, 1.55, { "g": 1 }]
     ],
-    "w": [[0.7, 1]]
+    "w": [[0.62, 1]],
+    "sun": 0.55
   },
   "taormina": {
-    "b": "old",
-    "l": [
-      ["cone", 0.78, 190, 700],
-      ["cliff", 0.3, 130, 500, 2]
-    ],
+    "b": "med",
+    "l": [["cone", 0.7, 220, 800, 0]],
     "m": [
-      ["greek", 0.3, 0.8, { "ruin": 1, "cols": 8, "w": 60 }],
-      ["campanile", 0.5, 0.7]
+      ["greektheatre", 0.4, 2.25],
+      ["isolabella", 0.72, 1.87],
+      ["taorminaclock", 0.19, 1.62],
+      ["bougainvillea", 0.9, 1.62]
     ],
-    "w": [[0.5, 0.65]]
+    "w": [[0.56, 0.86]],
+    "sun": 0.48
   },
   "tbilisi": {
     "b": "old",
-    "l": [["hills", 0.5, 140, 1500, 2]],
+    "l": [
+      ["alps", 0.8, 170, 800, 0],
+      ["hills", 0.32, 90, 640, 2]
+    ],
     "m": [
-      ["onion", 0.35, 0.8, { "n": 1 }],
-      ["statue", 0.55, 1, { "h": 60 }]
-    ]
+      ["narikala", 0.32, 1.6],
+      ["tbilisibaths", 0.62, 1.55, { "g": 1 }],
+      ["peacebridge", 0.86, 1.2, { "g": 1 }],
+      ["cablecab2", 0.56, 1.1, { "y": -130 }]
+    ],
+    "w": [[0.74, 1]],
+    "sun": 0.66
   },
   "tel-aviv": {
     "b": "metro",
     "m": [
-      ["clocktower", 0.3, 0.7, { "h": 70 }],
-      ["tower", 0.5, 1, { "h": 170 }],
-      ["palm", 0.7, 1.2]
+      ["oldjaffa", 0.22, 1.5],
+      ["bauhaus", 0.5, 1.7],
+      ["telavivazrieli", 0.68, 1],
+      ["surfer", 0.87, 1.3],
+      ["palm", 0.37, 1.6],
+      ["palm", 0.6, 1.3]
     ],
-    "w": [[0.8, 1]]
+    "w": [[0.76, 1]],
+    "sun": 0.52,
+    "bh": 0.7
   },
   "tenerife": {
     "b": "town",
-    "l": [["cone", 0.5, 220, 1000]],
+    "l": [["cone", 0.44, 240, 1050, 0]],
     "m": [
-      ["palm", 0.3, 1.2],
-      ["lighthouse", 0.72, 0.9],
-      ["sailboat", 0.85, 0.7]
+      ["roquecinchado", 0.4, 1.93],
+      ["loroparrot", 0.2, 1.61],
+      ["tenauditorio", 0.68, 1.71],
+      ["dolphins", 0.88, 1.39],
+      ["banana", 0.54, 1.39]
     ],
-    "w": [[0.78, 1]]
+    "w": [[0.56, 1]],
+    "sun": 0.8
   },
   "the-hague": {
     "b": "gable",
     "m": [
-      ["parliamenthu", 0.35, 0.8],
-      ["tower", 0.6, 1, { "h": 140 }],
-      ["lighthouse", 0.82, 0.8]
+      ["binnenhof", 0.36, 1.7],
+      ["peacepalace", 0.64, 1.6],
+      ["scheveningen", 0.87, 1.3]
     ],
-    "w": [[0.88, 1]]
+    "w": [
+      [0.2, 0.52],
+      [0.78, 1]
+    ],
+    "sun": 0.54
   },
   "thessaloniki": {
     "b": "med",
     "m": [
-      ["fortwall", 0.2, 0.6, { "w": 60 }],
-      ["tower", 0.35, 1.1, { "h": 80, "w": 40 }],
-      ["sailboat", 0.7]
+      ["whitetower", 0.4, 1.89],
+      ["rotundath", 0.64, 1.67],
+      ["umbrellas", 0.84, 1.67],
+      ["galeriusarch", 0.2, 1.55]
     ],
-    "w": [[0.55, 1]]
+    "w": [[0.74, 1]],
+    "sun": 0.54
   },
   "thimphu": {
-    "l": [["alps", 0.5, 210, 1500]],
+    "l": [["alps", 0.5, 210, 1500, 0]],
     "m": [
-      ["fortwall", 0.4, 1.1, { "w": 160, "round": 1 }],
-      ["statue", 0.75, 1, { "h": 70, "y": -60 }]
-    ]
+      ["tigersnest", 0.36, 1.8],
+      ["buddhadordenma", 0.62, 1.5],
+      ["tashichho", 0.85, 1.4]
+    ],
+    "sun": 0.66
   },
   "tirana": {
     "b": "city",
-    "l": [["alps", 0.5, 170, 1500]],
+    "l": [["alps", 0.5, 190, 1500, 0]],
     "m": [
-      ["sqminaret", 0.35, 0.8, { "h": 80 }],
-      ["clocktower", 0.5, 0.9, { "h": 90 }],
-      ["tower", 0.72, 1, { "h": 120 }]
-    ]
+      ["tiranapyramid", 0.4, 1.97],
+      ["ethembey", 0.66, 1.79],
+      ["skanderbeg", 0.22, 1.85],
+      ["bunkertirana", 0.86, 1.73]
+    ],
+    "sun": 0.33,
+    "bh": 0.7
   },
   "tofino": {
-    "l": [["alps", 0.5, 150, 1500]],
+    "l": [["alps", 0.7, 150, 1100, 0]],
     "m": [
-      ["forest", 0.3, 1.1, { "n": 8, "w": 200 }],
-      ["boat", 0.7],
-      ["huts", 0.85, 0.5, { "n": 1 }]
+      ["tofinolighthouse", 0.22, 1.4],
+      ["totempole", 0.42, 1.7],
+      ["breachwhale", 0.64, 1.6],
+      ["tofinocedar", 0.85, 1.6],
+      ["pine", 0.32, 1.3]
     ],
-    "w": [[0.55, 1]]
+    "w": [[0.48, 0.78]],
+    "sun": 0.52
   },
   "tokyo": {
     "b": "metro",
-    "l": [
-      ["cone", 0.8, 165, 560],
-      ["hills", 0.12, 36, 420]
-    ],
+    "l": [["cone", 0.78, 190, 620, 0]],
     "m": [
-      ["skytree", 0.36],
-      ["tokyotower", 0.6, 1, { "a": 1 }],
-      ["pagoda", 0.22, 0.9]
+      ["tokyotowr", 0.42, 1.35],
+      ["skytreetk", 0.26, 0.95],
+      ["sensoji", 0.6, 1.5],
+      ["rainbowbridgetk", 0.85, 1],
+      ["sakuratk", 0.15, 1.3]
     ],
-    "sun": 0.49
+    "w": [[0.74, 1]],
+    "sun": 0.5,
+    "bh": 0.75
   },
   "toronto": {
     "b": "metro",
     "m": [
-      ["cntower", 0.4, 1.1],
-      ["tower", 0.55, 1, { "h": 150 }],
-      ["tower", 0.62, 1, { "h": 130 }],
-      ["sailboat", 0.82]
+      ["cntowr", 0.42, 1.2],
+      ["romcrystal", 0.68, 1.6],
+      ["rogersctr", 0.53, 1.25],
+      ["ogsign", 0.2, 1.7],
+      ["torferry", 0.88, 1.2]
     ],
-    "w": [[0.75, 1]]
+    "w": [[0.78, 1]],
+    "sun": 0.7,
+    "bh": 0.85
   },
   "trabzon": {
     "b": "town",
-    "l": [["alps", 0.5, 180, 1500]],
+    "l": [["alps", 0.3, 240, 1100, 0]],
     "m": [
-      ["fortwall", 0.4, 0.8, { "w": 120, "y": -60 }],
-      ["sailboat", 0.82]
+      ["sumelamon", 0.34, 1.8],
+      ["hagiasophiatz", 0.66, 1.5],
+      ["teaplant", 0.52, 1.3],
+      ["fishingboat", 0.88, 1.2]
     ],
-    "w": [[0.75, 1]]
+    "w": [[0.78, 1]],
+    "sun": 0.79
   },
   "trinidad-cuba": {
     "b": "med",
-    "l": [["hills", 0.5, 120, 1500]],
+    "l": [["hills", 0.7, 120, 1100, 0]],
     "m": [
-      ["campanile", 0.45, 1.2, { "h": 110 }],
-      ["colonial", 0.65, 0.7]
-    ]
+      ["trinidadtower", 0.38, 1.75],
+      ["trinidadhouses", 0.62, 1.6],
+      ["iznaga", 0.82, 1.4],
+      ["oldcar", 0.2, 1.5],
+      ["palm", 0.12, 1.4],
+      ["palm", 0.9, 1.3]
+    ],
+    "sun": 0.54
   },
   "tromso": {
-    "b": "town",
-    "l": [["alps", 0.5, 190, 1500]],
+    "l": [["alps", 0.5, 210, 1500, 0]],
     "m": [
-      ["aurora", 0.5, 0.8, { "a": 1 }],
-      ["cathedral", 0.45, 0.9, { "h": 60, "spires": 60 }],
-      ["suspension", 0.78, 0.5, { "w": 160, "h": 40 }]
+      ["arcticcath", 0.4, 1.75],
+      ["tromsobridge", 0.7, 1.35],
+      ["northernlights", 0.3, 1.7, { "y": -120 }],
+      ["tromsocable", 0.84, 1.1, { "y": -90 }],
+      ["reindeertr", 0.18, 1.4]
     ],
-    "w": [[0.62, 1]]
+    "w": [[0.54, 0.9]],
+    "sun": -1
   },
   "tulum": {
     "m": [
-      ["mayan", 0.4, 1, { "w": 100, "h": 40, "steps": 2 }],
-      ["palm", 0.62, 1.3],
-      ["palm", 0.68],
-      ["sailboat", 0.85]
+      ["tulumcastillo", 0.42, 1.8],
+      ["cenote", 0.7, 1.6],
+      ["turtle", 0.86, 1.2],
+      ["palm", 0.2, 1.8],
+      ["palm", 0.26, 1.3],
+      ["palm", 0.56, 1.4]
     ],
-    "w": [[0.75, 1]]
+    "w": [[0.56, 1]],
+    "sun": 0.62
   },
   "tunis": {
     "b": "med",
+    "l": [["hills", 0.72, 70, 520, 2]],
     "m": [
-      ["sqminaret", 0.38, 1, { "h": 100 }],
-      ["colonial", 0.62, 0.7]
-    ]
+      ["zitouna", 0.36, 1.6],
+      ["sidibousaid", 0.72, 1.6, { "y": 0 }],
+      ["carthagecol", 0.16, 1.5],
+      ["babelbhar", 0.54, 1.4]
+    ],
+    "w": [[0.88, 1]],
+    "sun": 0.56
   },
   "turin": {
-    "b": "old",
-    "l": [["alps", 0.5, 200, 1600]],
+    "b": "mansard",
+    "l": [["alps", 0.5, 220, 1600, 0]],
     "m": [
-      ["spire", 0.4, 1.3, { "h": 170 }],
-      ["bigdome", 0.62, 0.8, { "r": 20 }]
+      ["molea", 0.42, 1.55],
+      ["superga", 0.72, 1.45, { "y": 0 }],
+      ["palazzomadama", 0.22, 1.5]
     ],
-    "w": [[0.75, 0.95]]
+    "w": [[0.8, 1]],
+    "sun": 0.35
   },
   "ubud": {
-    "l": [["hills", 0.5, 110, 1400]],
+    "l": [["hills", 0.62, 130, 1000, 0]],
     "m": [
-      ["cgate", 0.4, 0.9, { "tiers": 4 }],
-      ["huts", 0.62, 0.6, { "n": 2 }],
-      ["palm", 0.78, 1.2],
-      ["bigtree", 0.2]
-    ]
+      ["ubudterraces", 0.26, 1.5],
+      ["candibentar", 0.5, 1.75],
+      ["ubudpenjor", 0.66, 1.6],
+      ["ubudmonkey", 0.84, 1.6],
+      ["palm", 0.4, 1.5],
+      ["palm", 0.14, 1.2]
+    ],
+    "sun": 0.78
   },
   "udaipur": {
     "b": "med",
     "l": [
-      ["hills", 0.3, 130, 700],
-      ["hills", 0.75, 120, 600]
+      ["hills", 0.3, 150, 700, 0],
+      ["hills", 0.75, 140, 600, 0]
     ],
     "m": [
-      ["mughal", 0.45, 1, { "min": false }],
-      ["fortwall", 0.7, 0.7, { "w": 140 }]
+      ["lakepalace", 0.4, 2.16],
+      ["citypalaceud", 0.7, 2.16],
+      ["udaipurboat", 0.56, 1.52],
+      ["kelephant", 0.18, 1.65]
     ],
-    "w": [[0.1, 0.36]]
+    "w": [[0.24, 0.58]],
+    "sun": 0.54
   },
-  "uluru": { "l": [["loaf", 0.5, 110, 700, 2]], "sun": 0.78 },
-  "ushuaia": {
-    "b": "town",
-    "l": [["alps", 0.5, 210, 1600]],
+  "uluru": {
+    "l": [["dunes", 0.5, 20, 1200, 0]],
     "m": [
-      ["lighthouse", 0.62, 1.1],
-      ["boat", 0.78, 0.9]
+      ["ulururock", 0.44, 2.06],
+      ["katatjuta", 0.8, 1.63],
+      ["camel", 0.2, 1.2],
+      ["deserttree", 0.12, 1.52]
     ],
-    "w": [[0.55, 1]]
+    "sun": 0.66
+  },
+  "ushuaia": {
+    "l": [["alps", 0.5, 240, 1500, 0]],
+    "m": [
+      ["leseclaireurs", 0.4, 1.95],
+      ["penguin", 0.6, 1.56],
+      ["penguin", 0.65, 1.22],
+      ["martialtown", 0.2, 1.67],
+      ["ushuaiaship", 0.85, 1.67]
+    ],
+    "w": [[0.3, 1]],
+    "sun": 0.73
   },
   "utrecht": {
     "b": "gable",
     "m": [
-      ["belfry", 0.45, 1.4, { "h": 150 }],
-      ["archbridge", 0.7, 0.5, { "w": 60, "n": 1 }]
+      ["domtower", 0.4, 1.75],
+      ["oudegracht", 0.66, 1.5],
+      ["schroder", 0.2, 1.6],
+      ["bicycleut", 0.86, 1.5]
     ],
-    "w": [[0.62, 0.78]]
+    "w": [[0.54, 0.8]],
+    "sun": 0.55
   },
-  "uyuni": { "l": [["alps", 0.5, 70, 1400]], "w": [[0.05, 0.95]] },
+  "uyuni": {
+    "l": [["cone", 0.76, 190, 640, 0]],
+    "m": [
+      ["incahuasi", 0.3, 2.05],
+      ["traincemetery", 0.54, 2.05],
+      ["saltpiles", 0.74, 2.05],
+      ["flamingo", 0.87, 1.92]
+    ],
+    "w": [[0.02, 1]],
+    "sun": 0.64
+  },
   "valencia": {
     "b": "med",
     "m": [
-      ["sphere", 0.35, 0.8],
-      ["campanile", 0.55, 1, { "h": 110, "top": "dome" }],
-      ["palm", 0.75, 1.2]
-    ]
+      ["hemisferic", 0.42, 2.07],
+      ["palauarts", 0.68, 1.84],
+      ["miguelete", 0.2, 1.73],
+      ["paella", 0.87, 1.73]
+    ],
+    "w": [[0.3, 0.78]],
+    "sun": 0.56
   },
   "valletta": {
-    "b": "old",
+    "b": "med",
     "m": [
-      ["bigdome", 0.45, 1.1, { "r": 24 }],
-      ["churchspire", 0.52, 0.9, { "h": 100 }],
-      ["fortwall", 0.3, 0.8, { "w": 160 }],
-      ["sailboat", 0.82]
+      ["valdome", 0.4, 1.6],
+      ["valspire", 0.58, 1.4],
+      ["mdinagate", 0.2, 1.4],
+      ["luzzu", 0.8, 1.7]
     ],
-    "w": [[0.65, 1]]
+    "w": [[0.62, 1]],
+    "sun": 0.52,
+    "bh": 1.4
   },
   "valparaiso": {
-    "b": "med",
-    "l": [["hills", 0.5, 140, 1500, 2]],
+    "l": [["hills", 0.4, 120, 900, 1]],
     "m": [
-      ["lighthouse", 0.35, 0.8],
-      ["churchspire", 0.55, 0.8],
-      ["boat", 0.82]
+      ["valpohouses", 0.36, 2.23],
+      ["ascensor", 0.62, 1.88],
+      ["lasebastiana", 0.19, 1.76],
+      ["fishingboat", 0.84, 1.65]
     ],
-    "w": [[0.75, 1]]
+    "w": [[0.72, 1]],
+    "sun": 0.73
   },
   "vancouver": {
     "b": "metro",
-    "l": [["alps", 0.5, 200, 1600]],
+    "l": [["alps", 0.5, 210, 1600, 0]],
     "m": [
-      ["tower", 0.4, 1, { "h": 150 }],
-      ["tower", 0.5, 1, { "h": 130 }],
-      ["sailboat", 0.78, 0.9]
+      ["canadaplace", 0.38, 1.77],
+      ["gastownclock", 0.22, 1.77],
+      ["lionsgate", 0.72, 1.27],
+      ["orcavan", 0.9, 1.44],
+      ["totemvan", 0.54, 1.55]
     ],
-    "w": [[0.7, 1]]
+    "w": [
+      [0.28, 0.48],
+      [0.58, 1]
+    ],
+    "sun": 0.69,
+    "bh": 0.8
   },
   "vang-vieng": {
-    "l": [["karst", 0.5, 170, 1100]],
+    "l": [["karst", 0.5, 200, 1500, 0]],
     "m": [
-      ["balloon", 0.35, 1, { "alt": 150 }],
-      ["balloon", 0.62, 0.8, { "alt": 170, "a": 1 }],
-      ["huts", 0.78, 0.6, { "n": 2 }]
+      ["vangkarst", 0.34, 1.8],
+      ["tubing", 0.62, 1.5],
+      ["balloon", 0.76, 1.2, { "alt": 150 }],
+      ["longtail", 0.86, 1.2],
+      ["palm", 0.16, 1.4],
+      ["balloon", 0.56, 1.2, { "alt": 120 }]
     ],
-    "w": [[0.2, 0.6]]
+    "w": [[0.44, 1]],
+    "sun": 0.74
   },
   "varanasi": {
-    "b": "town",
     "m": [
-      ["shikhara", 0.3, 1, { "h": 100 }],
-      ["shikhara", 0.5, 0.8, { "h": 80 }],
-      ["boat", 0.7, 1.1],
-      ["boat", 0.82, 0.8]
+      ["varghats", 0.42, 1.9],
+      ["kashivish", 0.7, 1.6],
+      ["varboat", 0.86, 1.5],
+      ["diyas", 0.18, 1.5]
     ],
-    "w": [[0.62, 1]]
+    "w": [[0.14, 1]],
+    "sun": 0.82
   },
   "venice": {
-    "b": "old",
+    "b": "mansard",
     "m": [
-      ["campanile", 0.38, 1.2, { "h": 150, "w": 16 }],
-      ["bigdome", 0.55, 0.8, { "r": 24 }],
-      ["gondola", 0.78, 1.1]
+      ["campanilesm", 0.3, 1.25],
+      ["stmarksb", 0.44, 1.7],
+      ["rialto", 0.68, 1.6],
+      ["gondolavn", 0.88, 1.4],
+      ["saltegm", 0.14, 1.3]
     ],
-    "w": [[0.65, 1]]
+    "w": [[0.52, 1]],
+    "sun": 0.56
   },
   "verona": {
     "b": "old",
+    "l": [["hills", 0.8, 90, 520, 0]],
     "m": [
-      ["colosseum", 0.35, 0.9, { "w": 140 }],
-      ["campanile", 0.6, 1.1, { "h": 130 }],
-      ["archbridge", 0.82, 0.7, { "w": 120, "n": 3 }]
+      ["veronaarena", 0.42, 1.97],
+      ["castelvecchio", 0.74, 1.75],
+      ["lamberti", 0.22, 1.58],
+      ["julietbalcony", 0.9, 1.53]
     ],
-    "w": [[0.72, 0.95]]
+    "w": [[0.6, 0.84]],
+    "sun": 0.58
   },
   "victoria": {
     "b": "old",
-    "l": [["alps", 0.5, 150, 1500]],
     "m": [
-      ["parliamenthu", 0.4],
-      ["sailboat", 0.78, 0.9]
+      ["bcparliament", 0.38, 1.75],
+      ["empresshotel", 0.64, 1.5],
+      ["breachwhale", 0.84, 1.3],
+      ["totemvic", 0.2, 1.4]
     ],
-    "w": [[0.65, 1]]
+    "w": [[0.74, 1]],
+    "sun": 0.52
   },
   "victoria-falls": {
-    "l": [["hills", 0.5, 60, 1400]],
     "m": [
-      ["falls", 0.45, 1.1, { "w": 300, "h": 60, "fw": 260 }],
-      ["acacia", 0.85, 0.8],
-      ["elephant", 0.15, 0.8]
-    ]
+      ["victoriafallsw", 0.3, 2.1],
+      ["vicfallsbridge", 0.6, 1.99],
+      ["elephant", 0.8, 1.2],
+      ["baobab", 0.88, 1.05]
+    ],
+    "w": [[0.1, 0.42]],
+    "sun": 0.78
   },
   "vienna": {
-    "b": "old",
+    "b": "mansard",
     "m": [
-      ["cathedral", 0.3, 1.3, { "h": 110, "spires": 0 }],
-      ["churchspire", 0.3, 1.5, { "h": 150 }],
-      ["bigdome", 0.55, 1, { "r": 24 }],
-      ["wheel", 0.8, 0.8]
-    ]
+      ["stephansdom", 0.36, 1.55],
+      ["schonbrunn", 0.64, 1.65],
+      ["riesenrad", 0.86, 1.45],
+      ["karlskirche", 0.16, 1.35]
+    ],
+    "sun": 0.5
   },
   "vientiane": {
-    "b": "town",
     "m": [
-      ["chedi", 0.4, 1.2, { "h": 100, "a": 1 }],
-      ["arc", 0.65, 0.9]
-    ]
+      ["thatluang", 0.42, 1.75],
+      ["patuxai", 0.7, 1.6],
+      ["buddhapark", 0.18, 1.5],
+      ["palm", 0.28, 1.6],
+      ["palm", 0.86, 1.5],
+      ["palm", 0.56, 1.2]
+    ],
+    "sun": 0.54
   },
-  "villa-de-leyva": { "b": "med", "l": [["alps", 0.5, 150, 1500]], "m": [["colonial", 0.45]] },
+  "villa-de-leyva": {
+    "b": "med",
+    "l": [["hills", 0.4, 140, 1300, 0]],
+    "m": [
+      ["leyvachurch", 0.4, 1.97],
+      ["casaterracota", 0.68, 1.85],
+      ["fosilleyva", 0.2, 1.74],
+      ["leyvafountain", 0.54, 1.51],
+      ["elinfiernito", 0.87, 1.62]
+    ],
+    "sun": 0.62
+  },
   "vilnius": {
     "b": "old",
-    "l": [["hills", 0.3, 80, 400, 2]],
+    "l": [["hills", 0.24, 110, 460, 1]],
     "m": [
-      ["castle", 0.3, 0.7],
-      ["cathedral", 0.55, 1, { "h": 80 }],
-      ["campanile", 0.7, 0.9, { "h": 100 }]
-    ]
+      ["gediminas", 0.24, 1.35],
+      ["vilniuscath", 0.46, 1.6],
+      ["stanne", 0.68, 1.7],
+      ["trakai", 0.88, 1.4]
+    ],
+    "w": [[0.8, 1]],
+    "sun": 0.56
   },
   "wanaka": {
-    "l": [["alps", 0.5, 210, 1600]],
+    "l": [["alps", 0.5, 240, 1500, 0]],
     "m": [
-      ["bigtree", 0.4, 0.9, { "h": 50 }],
-      ["sailboat", 0.65, 0.8]
+      ["wanakatree", 0.42, 2.29],
+      ["puzzlingworld", 0.7, 2.16],
+      ["hiker", 0.2, 2.03],
+      ["merinosheep", 0.87, 2.03],
+      ["pine", 0.58, 1.1]
     ],
-    "w": [[0.3, 1]]
+    "w": [[0.24, 0.58]],
+    "sun": 0.25
   },
   "warsaw": {
-    "b": "old",
+    "b": "mansard",
     "m": [
-      ["spire", 0.35, 1.2, { "h": 200, "w": 32 }],
-      ["campanile", 0.58, 0.9, { "h": 90 }],
-      ["tower", 0.78, 1, { "h": 150 }]
-    ]
+      ["palaceculture", 0.24, 1.25],
+      ["royalcastle", 0.46, 1.65],
+      ["sirenka", 0.68, 1.6],
+      ["oldtownwaw", 0.86, 1.5]
+    ],
+    "sun": 0.57
   },
   "washington-dc": {
-    "b": "city",
     "m": [
-      ["capitol", 0.3],
-      ["obelisk", 0.6, 1.5, { "h": 150 }],
-      ["bigdome", 0.82, 0.6, { "r": 22, "cols": 1 }]
+      ["uscapitol", 0.44, 1.65],
+      ["washmonument", 0.24, 1.05],
+      ["lincolnmem", 0.72, 1.6],
+      ["cherrytree", 0.88, 1.4],
+      ["cherrytree", 0.32, 1]
     ],
+    "w": [[0.12, 0.3]],
+    "sun": 0.58,
     "bh": 0.5
   },
   "wellington": {
-    "b": "city",
-    "l": [["hills", 0.5, 140, 1500]],
-    "m": [
-      ["clocktower", 0.35, 0.7, { "h": 70 }],
-      ["sailboat", 0.62],
-      ["sailboat", 0.72, 0.8]
+    "b": "mansard",
+    "l": [
+      ["hills", 0.2, 130, 560, 1],
+      ["hills", 0.8, 90, 500, 0]
     ],
-    "w": [[0.55, 1]]
+    "m": [
+      ["beehive", 0.44, 2.07],
+      ["cablecarwn", 0.22, 1.82, { "g": 0 }],
+      ["tepapa", 0.68, 1.82],
+      ["kiwi", 0.87, 1.7]
+    ],
+    "w": [[0.6, 1]],
+    "sun": 0.56
   },
   "west-yellowstone": {
-    "l": [["hills", 0.5, 120, 1500]],
+    "l": [["alps", 0.7, 150, 1200, 0]],
     "m": [
-      ["geyser", 0.4, 1.6, { "h": 140 }],
-      ["forest", 0.7, 1, { "n": 7, "w": 150 }]
-    ]
+      ["oldfaithfulwy", 0.3, 1.75],
+      ["grandprismatic", 0.58, 1.9],
+      ["bison", 0.85, 1.6],
+      ["pine", 0.14, 1.5],
+      ["pine", 0.19, 1.1],
+      ["pine", 0.74, 1.2]
+    ],
+    "sun": 0.44
   },
   "whistler": {
-    "b": "alpine",
-    "l": [["alps", 0.5, 230, 1600]],
+    "l": [["alps", 0.5, 260, 1500, 0]],
     "m": [
-      ["pine", 0.3, 1.3],
-      ["pine", 0.36],
-      ["forest", 0.75]
+      ["peaktopeak", 0.5, 1.7, { "y": -60 }],
+      ["whistlervillage", 0.28, 1.6],
+      ["inukshuk", 0.74, 1.7],
+      ["blackbear", 0.88, 1.3],
+      ["pine", 0.14, 1.5],
+      ["pine", 0.42, 1.3],
+      ["pine", 0.62, 1.2]
     ],
+    "sun": -1,
     "bh": 0.7
   },
   "windhoek": {
-    "b": "town",
-    "l": [["hills", 0.5, 100, 1500]],
+    "l": [["alps", 0.5, 110, 1500, 0]],
     "m": [
-      ["churchspire", 0.4, 1.2, { "h": 100 }],
-      ["acacia", 0.7]
-    ]
+      ["christuskirche", 0.42, 1.8],
+      ["tintenpalast", 0.68, 1.6],
+      ["indepmuseum", 0.2, 1.4],
+      ["giraffe", 0.87, 1.3],
+      ["quivertree", 0.56, 1.4]
+    ],
+    "sun": 0.76
   },
   "wroclaw": {
     "b": "gable",
     "m": [
-      ["cathedral", 0.35, 1.2, { "h": 100, "spires": 40 }],
-      ["clocktower", 0.62, 0.9, { "h": 110 }]
+      ["wroclawtownhall", 0.4, 1.75],
+      ["ostrow", 0.7, 1.45],
+      ["wroclawdwarf", 0.22, 1.6],
+      ["wroclawhouses", 0.88, 1.4]
     ],
-    "w": [[0.75, 0.85]]
+    "w": [[0.62, 0.8]],
+    "sun": 0.56
   },
   "xian": {
     "b": "asia",
     "m": [
-      ["fortwall", 0.35, 1, { "w": 240 }],
-      ["pagoda", 0.65, 1.2, { "tiers": 7, "h": 110 }]
-    ]
+      ["belltower", 0.42, 1.89],
+      ["terracotta", 0.2, 1.89],
+      ["terracotta2", 0.27, 1.55],
+      ["wildgoose", 0.62, 1.55],
+      ["citywallxian", 0.84, 1.78]
+    ],
+    "sun": 0.52
   },
   "yerevan": {
     "b": "city",
     "l": [
-      ["cone", 0.65, 200, 600],
-      ["cone", 0.82, 140, 300]
+      ["cone", 0.36, 250, 900, 0],
+      ["cone", 0.62, 170, 520, 0]
     ],
     "m": [
-      ["onion", 0.3, 0.7, { "n": 1 }],
-      ["tower", 0.5, 1, { "h": 80 }]
-    ]
+      ["cascade", 0.5, 1.78],
+      ["khorvirap", 0.28, 1.67],
+      ["yerevangenocide", 0.74, 1.56],
+      ["garni", 0.88, 1.56]
+    ],
+    "sun": 0.78,
+    "bh": 0.6
   },
   "yogyakarta": {
-    "b": "town",
-    "l": [["cone", 0.7, 180, 700]],
+    "l": [["cone", 0.62, 240, 900, 0]],
     "m": [
-      ["stupa", 0.35, 1.2, { "r": 30 }],
-      ["prang", 0.55, 0.8, { "h": 100 }]
-    ]
+      ["borobudur", 0.4, 1.85],
+      ["prambanan", 0.74, 1.7],
+      ["wayang", 0.16, 1.5],
+      ["palm", 0.9, 1.4],
+      ["palm", 0.57, 1.2]
+    ],
+    "sun": 0.87
   },
   "yokohama": {
     "b": "metro",
     "m": [
-      ["tower", 0.35, 1.1, { "h": 180, "w": 28 }],
-      ["wheel", 0.55, 1, { "a": 1 }],
-      ["suspension", 0.78, 0.7, { "w": 240, "h": 60 }]
+      ["landmarktower", 0.3, 1.26],
+      ["cosmoclock", 0.56, 1.98],
+      ["sailhotel", 0.42, 1.68],
+      ["redbrick", 0.78, 1.92],
+      ["hikawamaru", 0.92, 1.2]
     ],
-    "w": [[0.65, 1]]
+    "w": [
+      [0.5, 0.62],
+      [0.86, 1]
+    ],
+    "sun": 0.36,
+    "bh": 0.8
   },
   "york": {
-    "b": "old",
+    "b": "gable",
     "m": [
-      ["cathedral", 0.45, 1.5, { "h": 80, "nave": 80 }],
-      ["fortwall", 0.78, 0.5, { "w": 100 }]
-    ]
+      ["yorkminster", 0.42, 2.05],
+      ["cliffordstower", 0.74, 1.93],
+      ["shambles", 0.2, 1.93],
+      ["yorkbar", 0.9, 1.45]
+    ],
+    "sun": 0.57
   },
   "zagreb": {
     "b": "old",
-    "l": [["hills", 0.5, 80, 1500]],
+    "l": [["hills", 0.7, 80, 600, 2]],
     "m": [
-      ["cathedral", 0.4, 1.3, { "h": 110, "spires": 60 }],
-      ["tower", 0.72, 0.8, { "h": 90 }]
-    ]
+      ["zagrebcath", 0.3, 1.5],
+      ["stmarkszg", 0.7, 1.7, { "g": 0 }],
+      ["lotrscak", 0.87, 1.2, { "g": 1 }],
+      ["zagrebjelacic", 0.5, 1.4],
+      ["zagtram", 0.12, 1.2]
+    ],
+    "sun": 0.56
   },
   "zakopane": {
-    "b": "alpine",
-    "l": [["alps", 0.5, 200, 1500]],
+    "l": [["alps", 0.5, 270, 1500, 0]],
     "m": [
-      ["churchspire", 0.4, 0.9, { "h": 80 }],
-      ["pine", 0.6, 1.2],
-      ["pine", 0.66, 0.9],
-      ["forest", 0.85, 0.7]
-    ]
+      ["zakopanevilla", 0.42, 1.8],
+      ["kasprowy", 0.72, 1.3, { "y": -90 }],
+      ["oscypek", 0.7, 1.5],
+      ["gorals", 0.86, 1.6],
+      ["pine", 0.2, 1.8],
+      ["pine", 0.26, 1.3],
+      ["pine", 0.58, 1.4]
+    ],
+    "sun": 0.23
   },
   "zakynthos": {
-    "l": [["cliff", 0.5, 160, 700]],
     "m": [
-      ["sailboat", 0.35],
-      ["boat", 0.6]
+      ["navagio", 0.4, 1.9],
+      ["bluecaves", 0.72, 1.6],
+      ["turtle", 0.56, 1.2],
+      ["zantetower", 0.87, 1.5],
+      ["sailboat", 0.16, 1]
     ],
-    "w": [[0.1, 0.45]]
+    "w": [[0.02, 0.94]],
+    "sun": 0.6
   },
   "zanzibar": {
     "b": "med",
     "m": [
-      ["boat", 0.35, 1.2],
-      ["boat", 0.5, 0.9],
-      ["palm", 0.7, 1.2],
-      ["persian", 0.85, 0.5]
+      ["housewonders", 0.4, 1.75],
+      ["zanzidoor", 0.18, 1.5],
+      ["dhowzan", 0.8, 1.7],
+      ["oldfortzan", 0.62, 1.35],
+      ["palm", 0.28, 1.5],
+      ["palm", 0.72, 1.3]
     ],
-    "w": [[0.2, 0.6]]
+    "w": [[0.7, 1]],
+    "sun": 0.55
   },
   "zermatt": {
     "b": "alpine",
-    "l": [["horn", 0.45, 230, 500, 1]],
     "m": [
-      ["churchspire", 0.35, 0.8, { "h": 70 }],
-      ["pine", 0.62],
-      ["pine", 0.68, 0.8]
+      ["matterhorn", 0.5, 1.75],
+      ["gornergrat", 0.24, 1.5],
+      ["zermattchalets", 0.78, 1.6],
+      ["pine", 0.14, 1.4],
+      ["pine", 0.9, 1.3]
     ],
+    "sun": 0.72,
     "bh": 0.8
   },
   "zhangjiajie": {
-    "l": [
-      ["karst", 0.5, 160, 1300, 2],
-      ["karst", 0.3, 200, 600, 0]
-    ],
+    "l": [["karst", 0.5, 170, 1500, 0]],
     "m": [
-      ["pine", 0.3, 0.8],
-      ["pine", 0.62, 0.7]
-    ]
+      ["avatarpillars", 0.42, 1.9],
+      ["tianmengate", 0.76, 1.6],
+      ["cablecarzj", 0.62, 1.1, { "y": -110 }]
+    ],
+    "sun": 0.29
   },
   "zurich": {
-    "b": "old",
-    "l": [["alps", 0.5, 150, 1600]],
+    "b": "mansard",
+    "l": [["alps", 0.7, 140, 900, 0]],
     "m": [
-      ["churchspire", 0.3, 1.1, { "h": 110 }],
-      ["campanile", 0.45, 0.9, { "h": 100, "w": 14 }],
-      ["sailboat", 0.78, 0.8]
+      ["grossmunster", 0.36, 1.6],
+      ["fraumunster", 0.58, 1.45],
+      ["stpeterzh", 0.72, 1.3],
+      ["rhinefallszh", 0.18, 1.4],
+      ["swan", 0.88, 1.3]
     ],
-    "w": [[0.62, 1]]
+    "w": [[0.5, 1]],
+    "sun": 0.48
   }
 }
