@@ -78,6 +78,7 @@ const guide = await readJson('data/guide.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
+  reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -258,6 +259,9 @@ for (const c of cities) {
 // says them before the trip pages load.
 for (const c of cities)
   for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
+// Published travel times to places out of town (data/reach.json, src/around.js).
+for (const c of cities)
+  for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -606,6 +610,7 @@ const MORE_ITEM = [
   'legs',
   'step',
   'reach',
+  'road',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {

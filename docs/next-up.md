@@ -32,6 +32,12 @@ working with no signal.
     how you really get there where no estimate fits, such as Machu Picchu or Zion's shuttle.
     `before` and `sleep` say "Sleep in Aguas Calientes" for a slot too early to reach that morning,
     until a stay ticket for the night before is added. That ticket is then where the day starts;
+  - _`data/reach.json`_ (43 places): the published time from town to a place out of town, with the
+    page it comes from. It shows without "about" ("45 min by JR rapid train from Kyoto Station"),
+    and on the place's own page with a link. The leave-by takes the longest published time, plus a
+    rough ride to that station and `on`, our own minutes for the last walk. It counts only when the
+    other end is in that town; every other leg keeps "About". To add one: minutes the page says,
+    never a guess, then `node scripts/check-data.mjs`;
   - _a flight in the middle of the trip_ gets a leave-by like the one home.
     When the day goes wrong:
   - _late_: "go now, there about 9:10 am" once the leave-by can no longer be kept;
