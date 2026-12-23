@@ -726,6 +726,7 @@ const CSS_FILES = [
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/desk.css', false],
+  ['src/cover.css', false],
   ['src/bigtext.css', false],
   ['src/theme.css', false],
 ];
@@ -738,9 +739,38 @@ for (const [t, late] of cssParts) {
   else cssRuns.push({ late: late && !single, text: t });
 }
 const lateCss = cssRuns.filter((r) => r.late).map((r) => r.text);
-const cssHtml = cssRuns
-  .map((r) => (r.late ? '<style data-late></style>' : `<style>${r.text}</style>`))
-  .join('');
+// The heading font (fonts/, Familjen Grotesk, SIL Open Font License), cut by alphabet so a page
+// only fetches what its names need: plain Latin is 12 kB, the accents come when a name has them.
+const FONT_CUTS = [
+  [
+    'vietnamese',
+    'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB',
+  ],
+  [
+    'latin-ext',
+    'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+  ],
+  [
+    'latin',
+    'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+  ],
+];
+const fontFiles = FONT_CUTS.map(([cut]) => `fonts/familjen-${cut}.woff2`);
+const fontCss = (
+  await Promise.all(
+    FONT_CUTS.map(async ([, range], i) => {
+      const src = single
+        ? `data:font/woff2;base64,${(await readFile(path.join(root, fontFiles[i]))).toString('base64')}`
+        : fontFiles[i];
+      // One weight is drawn, and it answers for all of them, so a browser never fakes a bolder one.
+      // Its line is set as tall as the serif's before it, which every heading's spacing was tuned to.
+      return `@font-face{font-family:'Familjen Grotesk';font-weight:100 900;font-display:swap;ascent-override:92%;descent-override:22%;line-gap-override:0%;src:url(${src}) format('woff2');unicode-range:${range}}`;
+    }),
+  )
+).join('');
+const cssHtml =
+  `<style>${fontCss}</style>` +
+  cssRuns.map((r) => (r.late ? '<style data-late></style>' : `<style>${r.text}</style>`)).join('');
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
@@ -867,13 +897,14 @@ if (single) {
     '<!-- build:preload -->',
     () =>
       `<link rel="preload" as="image" href="${photos.kyoto.data}" />` +
+      `<link rel="preload" as="font" type="font/woff2" crossorigin href="${fontFiles.at(-1)}" />` +
       files.map(([name]) => `<link rel="preload" as="script" href="${name}" />`).join(''),
   );
   // What a first-time visitor sees while the data arrives: the real home headline and photo.
   html = html.replace(
     '<!-- build:boot -->',
     () =>
-      `<div class="wrap home" id="boot"><section class="home-hero"><img class="photo" src="${photos.kyoto.data}" alt="" /><div class="home-hero-copy"><h1>Where to next?</h1></div></section><section class="doors"><div class="door skeleton"></div><div class="door skeleton"></div></section></div><script>if (!/^#?\\/?$/.test(location.hash)) document.getElementById('boot').remove();</script>`,
+      `<div class="wrap home" id="boot"><div class="home-cover"><section class="home-hero"><img class="photo" src="${photos.kyoto.data}" alt="" /><div class="home-hero-copy"><h1>Where to next?</h1></div></section><section class="doors"><div class="door skeleton"></div></section></div></div><script>if (!/^#?\\/?$/.test(location.hash)) document.getElementById('boot').remove();</script>`,
   );
 }
 
@@ -929,6 +960,7 @@ if (single) {
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
+  await cp(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
   if (smallFiles.length) {
     await mkdir(path.join(dist, 'images/photos/s'));
     for (const f of new Set(smallFiles))
@@ -952,6 +984,7 @@ if (single) {
     skyFile,
     'manifest.webmanifest',
     photos.kyoto.data,
+    ...fontFiles,
     ...['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'].map(
       (f) => 'images/brand/' + f,
     ),

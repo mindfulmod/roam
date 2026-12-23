@@ -1510,7 +1510,8 @@ test('the world map list folds a country away, and switching city tabs keeps you
   await page.$eval('.citytabs [data-tab="food"]', (b) => b.click());
   await page.waitForTimeout(500);
   assert.ok((await page.evaluate(() => scrollY)) > 200, 'switching tabs jumped to the top');
-  assert.equal(await tabsTop(), stuck, 'the tabs moved after switching');
+  // (Within a pixel: the cover's photo keeps its own shape, so heights above are not whole numbers.)
+  assert.ok(Math.abs((await tabsTop()) - stuck) <= 1, 'the tabs moved after switching');
   // Near the top, the page stays exactly where it was.
   await page.evaluate(() => window.scrollTo(0, 120));
   await page.waitForTimeout(100);
@@ -1554,9 +1555,10 @@ test('the map is kept between visits: same dots, your filter, and saves made els
 test('home stays light and keeps your place: capped rows, tabs and Back return where you were', async () => {
   const page = await openApp(browser, origin);
   await page.waitForTimeout(300);
-  // Rows stop at a dozen cards and end on a See all card, so the home page stays small.
+  // One row of cities and a picture per continent, so the home page stays small.
   assert.ok((await page.locator('.home .citycard').count()) < 120, 'home draws too many cards');
-  assert.ok((await page.locator('.seeall-card').count()) > 0);
+  assert.equal(await page.locator('.cont').count(), 6);
+  assert.equal(await page.locator('#region-chips').isVisible(), false);
   await page.evaluate(() => {
     document.querySelectorAll('.hrow')[1].scrollLeft = 300;
     scrollTo(0, 1500);
@@ -1571,8 +1573,10 @@ test('home stays light and keeps your place: capped rows, tabs and Back return w
   // Tapping the tab you are on goes to the top.
   await page.locator('.nav a[data-nav="explore"]').click();
   await page.waitForFunction(() => scrollY === 0);
-  // See all opens the region's grid, which draws more cards as you scroll.
-  await page.locator('.seeall-card').first().click();
+  // A continent opens its grid, which draws more cards as you scroll, and the chips to switch.
+  await page.locator('.cont[data-id="Asia"]').click();
+  assert.equal(await page.locator('#region-chips').isVisible(), true);
+  assert.equal(await page.locator('.continents').isVisible(), false);
   const first = await page.locator('.citygrid .citycard').count();
   assert.ok(first <= 48, `grid drew ${first} cards at once`);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
