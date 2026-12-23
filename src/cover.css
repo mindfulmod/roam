@@ -629,27 +629,6 @@
   background: var(--teal2);
 }
 
-/* Feed: a line about a place comes with the place. */
-.soc-linepic {
-  display: block;
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  cursor: pointer;
-}
-.soc-linepic > * {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
 /* Short phones, on the log: a long place name keeps to one line, so "I'm here" and its two
    alternatives stay above the tab bar. */
 @media (max-width: 760px) and (max-height: 720px) {

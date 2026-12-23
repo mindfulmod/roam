@@ -431,6 +431,7 @@ function socItemHtml(f) {
     p = f.place ? P[f.place] : null,
     c = f.city ? C[f.city] : null;
   let line = '',
+    say = '',
     body = '',
     acts = '',
     href = '',
@@ -440,46 +441,85 @@ function socItemHtml(f) {
     href = `#/story/${f.story}`;
     line = `${names} published a trip`;
     spec = { points: stops, line: true, numbered: false };
-    body = `<a class="soc-cover" href="${href}">${photoTag(st.cover)}<span class="soc-cover-text"><strong>${esc(st.title)}</strong><span>${st.days.length} days · ${stops.length} places · ${esc(st.blurb)}</span></span></a>`;
+    body = socStoryFrame(st, href, stops, f.id);
     acts = `<a class="st-act" href="${href}">${icon('route')}<span>Open the story</span></a>`;
   } else if (f.kind === 'ripple' && p) {
     const g = galleryFor(p.id)[1] || galleryFor(p.id)[0];
     href = `#/story/${f.story}`;
     line = `${names} went to <strong>${esc(p.name)}</strong>, ${esc(f.after)}`;
     spec = { points: [p] };
-    body = `<div class="soc-pair"><figure>${photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.mine.by, 'tiny')} ${esc(socName(f.mine.by))} · ${esc(f.mine.date)}</figcaption></figure><figure>${g ? galleryImg(g, true, '(max-width: 700px) 40vw, 240px') : photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.theirs.by, 'tiny')} ${esc(socName(f.theirs.by))} · ${esc(f.theirs.date)}</figcaption></figure></div>${f.theirs.note ? `<p class="soc-quote">“${esc(f.theirs.note)}”</p>` : ''}<details class="soc-photo-credit"><summary aria-label="Photo credits">©</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
+    if (f.theirs.note) say = `<p class="soc-quote">“${esc(f.theirs.note)}”</p>`;
+    const side = (x, pic) =>
+      `<figure>${pic}<figcaption>${socAvatar(x.by, 'tiny')}<span><strong>${esc(socName(x.by))}</strong><small>${esc(x.date)}</small></span></figcaption></figure>`;
+    body = `<div class="soc-frame soc-pair">${side(f.mine, photoTag(p.id, '', true, true))}${side(f.theirs, g ? galleryImg(g, true, '(max-width: 700px) 40vw, 280px') : photoTag(p.id, '', true, true))}</div><details class="soc-photo-credit"><summary aria-label="Photo credits">©</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
     acts = `<a class="st-act" href="${href}">${icon('route')}<span>Your story</span></a>`;
   } else if (f.kind === 'wants' && c) {
     const list = f.places.filter(validPlace).map((id) => P[id]);
     href = `#/city/${c.id}`;
     line = `${names} wants to go to <strong>${list.length} places in ${esc(c.name)}</strong>`;
     spec = { points: list, numbered: true };
-    body = `<ol class="soc-placelist">${list.map((x) => `<li><button class="inline-link" data-action="place" data-id="${x.id}">${esc(x.name)}</button></li>`).join('')}</ol>${f.from && STORIES[f.from] ? `<p class="soc-fine">Saved from “${esc(STORIES[f.from].title)}”.</p>` : ''}`;
+    body = `<div class="soc-frame">${socMapLink(f.id, href, c.name)}<ol class="soc-tiles">${list.map((x) => `<li><button data-action="place" data-id="${x.id}">${photoTag(x.id, '', true, true)}<span>${esc(x.name)}</span></button></li>`).join('')}</ol></div>${f.from && STORIES[f.from] ? `<p class="soc-fine">Saved from “${esc(STORIES[f.from].title)}”.</p>` : ''}`;
     acts = `<a class="st-act" href="${href}">${icon('compass')}<span>${esc(c.name)} guide</span></a>`;
   } else if (f.kind === 'plan' && c) {
     href = `#/city/${c.id}`;
     line = `${names} leaves for <strong>${esc(c.country)}</strong> in ${esc(f.month)}`;
     spec = { points: [c] };
-    body = `<a class="soc-cover short" href="${href}">${photoTag(c.id)}<span class="soc-cover-text"><strong>${esc(c.name)}, ${esc(c.country)}</strong><span>${esc(c.tagline)}</span></span></a>`;
+    body = `<a class="soc-frame soc-ticket" href="${href}"><span class="soc-shot">${photoTag(c.id)}</span><span class="soc-foot"><span><strong>${esc(c.name)}, ${esc(c.country)}</strong><small>${esc(c.tagline)}</small></span><span class="soc-stub"><small>Leaves</small><strong>${esc(f.month)}</strong></span></span></a>`;
     acts = `<a class="st-act" href="${href}">${icon('compass')}<span>${esc(c.name)} guide</span></a>`;
   } else if (f.kind === 'pick' && p) {
     href = `#/story/${f.story}`;
     line = `${names} and you chose the group’s pick`;
     spec = { points: [p] };
-    body = `<button class="soc-placecard" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span><em>${esc(f.question)}</em><strong>${esc(p.name)}</strong><small>${esc(p.area)} · ${esc(C[p.cityId].name)}</small></span></button>`;
+    body = `<button class="soc-frame soc-placecard" data-action="place" data-id="${p.id}"><span class="soc-shot">${photoTag(p.id)}</span><span class="soc-foot"><span><em>${icon('star')} ${esc(f.question)}</em><strong>${esc(p.name)}</strong><small>${esc(p.area)} · ${esc(C[p.cityId].name)}</small></span></span></button>`;
     acts = socWantBtn(p.id);
   } else if (f.kind === 'line' && p) {
     href = `#/story/${f.story}`;
     line = `${names} added a line to <strong>${esc(p.name)}</strong>`;
     spec = { points: [p] };
-    body = `<button class="soc-linepic" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${photoTag(p.id, '', true, true)}</button><p class="soc-quote">“${esc(f.text)}”</p>${st ? `<p class="soc-fine">In “${esc(st.title)}”.</p>` : ''}`;
+    say = `<p class="soc-quote">“${esc(f.text)}”</p>`;
+    body = `<button class="soc-frame soc-linecard" data-action="place" data-id="${p.id}"><span class="soc-shot">${photoTag(p.id, '', true, true)}</span><span class="soc-foot"><span><strong>${esc(p.name)}</strong>${st ? `<small>In “${esc(st.title)}”</small>` : ''}</span></span></button>`;
     acts = socWantBtn(p.id);
   } else return '';
   // A map earns its place when there is a route or a spread of pins to see. One lone dot says less
-  // than the photo of the place, so those cards open on the person and the picture.
-  const mapped = spec.points.length > 1;
-  if (mapped) socSpecs[f.id] = spec;
-  return `<article class="soc-item" id="soc-${f.id}" data-item="${f.id}">${mapped ? `<a class="soc-map" data-map="${f.id}" href="${href}" aria-label="Map: ${esc(c?.name || st?.title || '')}"></a>` : ''}<header class="soc-item-head">${socFaceRow(f.who)}<p>${line}<span class="soc-when">${esc(f.when)}</span></p><button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button></header><div class="soc-item-body">${body}</div><footer class="soc-item-acts">${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act soc-send" data-action="soc-send" data-id="${f.id}" aria-label="Send to a friend" title="Send to a friend">${icon('share')}</button></footer></article>`;
+  // than the photo of the place, so those posts show the picture alone.
+  if (spec.points.length > 1) socSpecs[f.id] = spec;
+  return socPost({
+    attrs: `id="soc-${f.id}" data-item="${f.id}"`,
+    faces: f.who.map((id) => socAvatar(id)).join(''),
+    line: `${line}<span class="soc-dot">&nbsp;· </span><span class="soc-when">${esc(f.when)}</span>`,
+    more: `<button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button>`,
+    body: say + body,
+    acts: `${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act soc-send" data-action="soc-send" data-id="${f.id}" aria-label="Send to a friend" title="Send to a friend">${icon('share')}</button>`,
+  });
+}
+// Every post has the same bones: faces in a gutter on the left with a stretch of road below them,
+// and everything else lined up beside it. Lines between posts do the separating (feed.css).
+function socPost({ attrs = '', cls = '', faces, line, more = '', body, acts = '' }) {
+  return `<article class="soc-item ${cls}" ${attrs}><div class="soc-gutter" aria-hidden="true">${faces}</div><header class="soc-item-head"><p>${line}</p>${more}</header><div class="soc-item-body">${body}</div>${acts ? `<footer class="soc-item-acts">${acts}</footer>` : ''}</article>`;
+}
+const socMapLink = (id, href, name) =>
+  `<a class="soc-map" data-map="${id}" href="${href}" aria-label="Map: ${esc(name)}"></a>`;
+// A published trip: its cover beside two more stops, then its name next to the route.
+function socStoryFrame(st, href, stops, id) {
+  const pics = [
+    st.cover,
+    ...new Set(stops.map((x) => x.id).filter((x) => x && x !== st.cover && PHOTO[x])),
+  ].slice(0, 3);
+  return `<div class="soc-frame soc-storyframe"><a class="soc-cover" href="${href}"><span class="soc-mosaic n${pics.length}">${pics.map((x, k) => photoTag(x, '', true, k > 0)).join('')}</span><span class="soc-foot"><span><strong>${esc(st.title)}</strong><small>${st.days.length} days · ${stops.length} places</small><small>${esc(st.blurb)}</small></span></span></a>${stops.length > 1 ? socMapLink(id, href, st.title) : ''}</div>`;
+}
+// What a friend's trip will look like, for someone signed in whose friends have shared none yet.
+function socExamplePost() {
+  const f = SOCIAL.feed.find((x) => x.kind === 'story' && STORIES[x.story]);
+  if (!f) return '';
+  const st = STORIES[f.story],
+    stops = socStoryStops(f.story);
+  socSpecs.example = { points: stops, line: true };
+  return socPost({
+    cls: 'example',
+    faces: f.who.map((id) => socAvatar(id)).join(''),
+    line: `A friend’s trip will look like this ${socSample()}`,
+    body: socStoryFrame(st, `#/story/${f.story}`, stops, 'example'),
+  });
 }
 function socFeedItems() {
   return SOCIAL.feed.filter(
@@ -496,13 +536,20 @@ function socStripHtml(fresh) {
   const ids = socFriends().filter((id) => !SOCS.muted.includes(id));
   if (!ids.length) return '';
   const order = [...ids.filter(isNew), ...ids.filter((id) => !isNew(id))];
-  return `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${order
-    .map(
-      (id) =>
-        `<a class="soc-friend${isNew(id) ? ' new' : ''}" href="#/people/${id}" aria-label="${esc(socName(id))}${isNew(id) ? ', something new' : ''}">${socAvatar(id, 'mid')}<span>${esc(socName(id))}</span></a>`,
-    )
-    .join('')}</div>`;
+  return socFriendRow(
+    order
+      .map(
+        (id) =>
+          `<a class="soc-friend${isNew(id) ? ' new' : ''}" href="#/people/${id}" aria-label="${esc(socName(id))}${isNew(id) ? ', something new' : ''}">${socAvatar(id, 'mid')}<span>${esc(socName(id))}</span></a>`,
+      )
+      .join(''),
+  );
 }
+const socFriendRow = (faces) =>
+  `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${faces}</div>`;
+// The friends column: beside the posts on a big screen, a row of faces above them on a phone.
+const socFriendsBox = (row, invite) =>
+  `<div class="soc-friends"><h2>Friends</h2>${row}${socCalLink()}<button class="soc-side" data-action="${invite}">${icon('plus')}<span>Invite a friend</span></button></div>`;
 // A first look at the feed says plainly what it is: made-up friends showing how it works,
 // with one way forward. Gone for good once dismissed.
 function socPeekHtml() {
@@ -534,17 +581,31 @@ function renderFeed() {
   $('#app').innerHTML =
     `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div><button class="soc-about" data-action="soc-about">${socSample()}${icon('info')}</button></header>` +
     socPeekHtml() +
-    // On a big screen these stand in a column beside the stream (desk.css); on phones, above it.
+    socFriendsBox(socStripHtml(fresh), 'soc-invite') +
+    // On a big screen these stand in a column beside the posts (feed.css); on phones, above them.
     `<div class="soc-rail">${socNeedsHtml() + socLookHtml() + socMyPollsHtml()}</div>` +
-    `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socCalLink()}${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
+    `<section class="soc-stream" aria-label="From your friends"><button class="soc-ask" data-action="soc-dream">${socAvatar(socMe())}<span>Where next?</span><span class="soc-ask-go">Ask friends</span></button>${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
     `<section class="soc-end${items.length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="soc-invite">Invite a friend</button></div></section>` +
     footer() +
     '</div>';
+  socFeedReady();
+}
+// Small maps, and the side column: it follows the page, stopping at its own last line, so a long
+// run of posts never has an empty side. feed.css needs its height for that.
+let socRailRO = null;
+function socFeedReady() {
   socWatchMaps();
+  const rail = $('.soc-rail');
+  socRailRO?.disconnect();
+  if (!rail || !('ResizeObserver' in window)) return;
+  socRailRO = new ResizeObserver(() =>
+    rail.style.setProperty('--rail-h', Math.round(rail.offsetHeight) + 'px'),
+  );
+  socRailRO.observe(rail);
 }
 // Friends' trips on the calendar (calendar.js).
 const socCalLink = () =>
-  `<a class="soc-cal" href="#/calendar?who=friends">${icon('calendar')}<span>Friends’ trips on the calendar</span>${icon('arrow')}</a>`;
+  `<a class="soc-cal" href="#/calendar?who=friends">${icon('calendar')}<span>Friends’ trips on the calendar</span></a>`;
 function socAbout() {
   showModal(
     `<div class="modalcontent"><h2 id="modal-heading">${BK.on ? 'A sample, until you sign in' : 'A sample, until accounts arrive'}</h2><p class="lead">${BK.on ? 'You are not signed in, so these pages show how they work using made-up people from the sample trips.' : 'Sign-in is not switched on yet, so these pages show how they will work using made-up people from the sample trips.'} You are seeing them as Alex.</p><ul class="st-rules"><li>What you tap here is saved on this device only.</li><li>Nobody is ranked. Hearts show as faces, and there are no follower or heart totals anywhere.</li><li>The feed is in time order and it ends.</li><li>Profiles are for friends only, and there are no public links.</li></ul><div class="actions">${BK.on ? '<a class="btn" href="#/signin">Sign in</a>' : '<button class="btn" data-action="close-modal">Got it</button>'}<button class="btn ghost" data-action="soc-reset">Reset the sample</button></div></div>`,

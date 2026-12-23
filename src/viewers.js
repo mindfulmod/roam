@@ -56,19 +56,30 @@ function vwFeedHtml() {
   const list = vwSeen();
   if (!list.length) return '';
   return `<div class="vw-feed" aria-label="Stories shared with you">${list
-    .map(
-      (t) =>
-        `<a class="soc-trip vw-trip" href="#/story/t-${t.id}"><span class="photo vw-cover">${t.cover ? `<img class="tl-photo" data-tlp="${t.cover}" data-trip="${t.id}" alt="Photo from the trip" decoding="async">` : icon('route')}</span><span><strong>${esc(t.title)}</strong><small>${esc(listNames(t.travellers))}${vwWhen(t) ? ' · ' + esc(vwWhen(t)) : ''}</small></span></a>`,
-    )
+    .map((t) => {
+      const href = `#/story/t-${t.id}`,
+        when = vwWhen(t);
+      return socPost({
+        faces: t.travellers
+          .slice(0, 3)
+          .map((name) => acctAvatar({ id: vwFriendId(name), name }))
+          .join(''),
+        line: `<strong>${esc(listNames(t.travellers))}</strong> shared a trip${when ? `<span class="soc-dot">&nbsp;· </span><span class="soc-when">${esc(when)}</span>` : ''}`,
+        body: `<a class="soc-frame soc-cover vw-trip" href="${href}"><span class="soc-shot photo vw-cover">${t.cover ? `<img class="tl-photo" data-tlp="${t.cover}" data-trip="${t.id}" alt="Photo from the trip" decoding="async">` : icon('route')}</span><span class="soc-foot"><span><strong>${esc(t.title)}</strong><small>${esc(listNames(t.travellers))}</small></span></span></a>`,
+        acts: `<span class="soc-grow"></span><a class="st-act" href="${href}">${icon('route')}<span>Open the story</span></a>`,
+      });
+    })
     .join('')}</div>`;
 }
+// Only names come with a shared trip: a friend's own colour is used when the name is a friend's.
+const vwFriendId = (name) => ACCT?.people?.find((p) => p.name === name)?.id || name;
 // The Feed's "From your friends", once the list of shared stories is in.
 function vwFeedPaint() {
   const box = $('#vw-feed');
   if (!box) return;
   box.innerHTML = vwFeedHtml();
-  const calm = box.closest('.soc-stream')?.querySelector('.soc-calm');
-  if (calm) calm.hidden = Boolean(vwSeen().length);
+  const none = box.closest('.soc-stream')?.querySelector('.soc-none');
+  if (none) none.hidden = Boolean(vwSeen().length);
   box.closest('.soc-page')?.querySelector('.soc-end')?.classList.toggle('bare', !vwSeen().length);
   tlpFill(box);
 }
