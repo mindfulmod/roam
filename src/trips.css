@@ -39,8 +39,9 @@
   color: var(--ink);
 }
 .tp-stage.on {
-  background: var(--teal2);
-  color: var(--teal);
+  --icon-acc: #fff;
+  background: var(--teal-fill);
+  color: #fff;
 }
 /* The stage the trip is at now: a small orange dot with a soft ring, like a light that is on. */
 .tp-now {
@@ -52,7 +53,8 @@
   box-shadow: 0 0 0 3px var(--teal2);
 }
 .tp-stage.on .tp-now {
-  box-shadow: 0 0 0 3px var(--white);
+  background: #fff;
+  box-shadow: none;
 }
 .tp-stage:focus-visible {
   outline: 2px solid var(--teal);
@@ -375,5 +377,14 @@
   }
   .tl-page .tp-leaf small {
     line-height: 18px;
+  }
+}
+/* No trip yet: the leaf sits beside the title, as it sits beside the bar, never alone under it. */
+@media (max-width: 760px) {
+  .pagehead:has(> .tp-leaf) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }

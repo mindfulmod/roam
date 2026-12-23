@@ -2,7 +2,7 @@
 // scope, so a name used in one file and defined in another is fine, and a typo or a leftover
 // is caught. Problems are reported against the original file and line.
 //   node scripts/lint.mjs        (also run by npm test and on every pull request)
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
@@ -84,6 +84,17 @@ const [sw] = await lint('script', { ...globals.serviceworker, __CORE__: 'readonl
   path.join(root, 'src/sw.js'),
 ]);
 for (const m of sw.messages) out.push(`src/sw.js:${m.line}  ${m.message} (${m.ruleId})`);
+
+// Two animations with one name: the later file wins everywhere, so the first thing plays the wrong
+// one (the story's route dots faded away with the heart's pop).
+const moves = new Map();
+for (const f of (await readdir(path.join(root, 'src'))).filter((x) => x.endsWith('.css'))) {
+  const css = await readFile(path.join(root, 'src', f), 'utf8');
+  for (const [, name] of css.matchAll(/@keyframes\s+([\w-]+)/g)) {
+    if (moves.has(name)) out.push(`src/${f}  @keyframes ${name} is also in src/${moves.get(name)}`);
+    moves.set(name, f);
+  }
+}
 
 for (const line of out) console.log(line);
 console.log(`${SCRIPT_FILES.length + 1} files linted, ${out.length} problems`);

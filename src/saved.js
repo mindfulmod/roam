@@ -219,7 +219,7 @@ function renderSaved() {
   const groups = svGroupTrips(),
     chips = svChips(all, groups);
   $('#app').innerHTML =
-    `<div class="wrap savedpage sv"><div class="pagehead"><div><h1>Saved</h1><p class="sv-count">${icon('heart')}${all.length} · ${icon('pin')}${cities.size} ${cities.size === 1 ? 'city' : 'cities'}</p></div></div><div class="sv-bar"${chips ? '' : ' hidden'}>${
+    `<div class="wrap savedpage sv"><div class="pagehead"><div><h1>Saved</h1><p class="sv-count">${icon('heart')}${all.length} ${icon('pin')}${cities.size} ${cities.size === 1 ? 'city' : 'cities'}</p></div></div><div class="sv-bar"${chips ? '' : ' hidden'}>${
       all.length >= 8
         ? `<div class="searchbox sv-search">${icon('search')}<input id="sv-search" type="search" placeholder="Find a saved place" aria-label="Find a saved place" value="${esc(svQuery)}" autocomplete="off"></div>`
         : ''

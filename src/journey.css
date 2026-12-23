@@ -12,16 +12,17 @@
   gap: 4px;
   margin-bottom: 12px;
   padding: 4px;
-  border-radius: 14px;
-  background: var(--teal2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
 }
 .jn-seg a {
   display: grid;
   flex: 1;
   place-items: center;
   min-height: 44px;
-  border-radius: 11px;
-  color: var(--ink);
+  border-radius: 12px;
+  color: var(--muted);
   font-weight: 650;
   text-decoration: none;
 }
@@ -54,7 +55,7 @@
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--paper);
+  background: var(--white);
 }
 .jn-note.bad {
   border: 1.5px solid var(--teal-fill);
@@ -67,7 +68,7 @@
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--paper);
+  background: var(--white);
 }
 .jn-fold > summary {
   display: flex;
@@ -187,7 +188,7 @@ a.nu-main {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--paper);
+  background: var(--white);
   list-style: none;
 }
 .jn-day li + li {
@@ -332,7 +333,7 @@ a.nu-main {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--paper);
+  background: var(--white);
 }
 .jn-dua figcaption {
   color: var(--muted);
@@ -485,7 +486,7 @@ a.nu-main {
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   text-decoration: none;
 }

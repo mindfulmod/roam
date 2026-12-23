@@ -295,14 +295,16 @@
   background: var(--teal-fill);
   color: #fff;
 }
+/* Picked days are one solid stretch, like every other pick. */
 .cl-day.sel {
-  background: var(--teal2);
+  background: var(--teal-fill);
 }
-.cl-day.sel .cl-num {
-  color: var(--teal);
+.cl-day.sel:not(.pic) .cl-num {
+  color: #fff;
 }
 .cl-day.sel.today .cl-num {
-  color: #fff;
+  background: #fff;
+  color: var(--k-c8501f-t, #c8501f);
 }
 /* The day's picture, a small print pinned to it, with the number on a paper tab at its corner. */
 .cl-snap {

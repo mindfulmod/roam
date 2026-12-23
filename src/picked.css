@@ -65,6 +65,8 @@
 
 /* Picks that were only a pale tint wear the same solid orange as every chip and tab. */
 .cl-mode button.on,
+.cl-chip[data-action='cl-me'].on,
+.cl-chip[data-action='cl-friends'].on,
 .pl-go.on,
 .pl-opt.on,
 .ge-level.on,
@@ -82,11 +84,6 @@
 .ps-mo.on .icon:first-child,
 .ps-mo.on small i {
   color: #fff;
-}
-
-/* Calendar: the picked day is framed, so it never reads as just another tinted day. */
-.cl-day.sel {
-  box-shadow: inset 0 0 0 2px var(--teal);
 }
 
 /* Map: the pin whose card is open wears a dark ring and sits on top; the others step back. */

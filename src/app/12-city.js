@@ -227,9 +227,10 @@ function cityJumpWatch() {
     hero = $('.cityhero'),
     tabs = $('.citytabs');
   if (!bar || !hero || !tabs) return;
+  // Gone as soon as the real tabs reach it (46px tall), so the two never overlap.
   const top = parseFloat(getComputedStyle(tabs).top) || 0;
   const show =
-    hero.getBoundingClientRect().bottom < top && tabs.getBoundingClientRect().top > top + 4;
+    hero.getBoundingClientRect().bottom < top && tabs.getBoundingClientRect().top > top + 46;
   if (bar.hidden === show) bar.hidden = !show;
 }
 addEventListener('scroll', cityJumpWatch, { passive: true });

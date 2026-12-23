@@ -129,7 +129,7 @@ function browseOrder(list) {
 function cityTopFive(c) {
   const top = topFive(c.id);
   if (!top.length) return '';
-  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')} Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id, '', true, true)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong></article>`).join('')}</div></section>`;
+  return `<section class="topfive"><div class="rowhead"><h2>Top 5 in ${esc(c.name)}</h2>${top.some((p) => !saved(p.id)) ? `<button class="inline-link" data-action="save-top5" data-id="${c.id}">${icon('heart')}Save all five</button>` : ''}</div><div class="t5row">${top.map((p, i) => `<article class="t5card" data-action="place" data-id="${p.id}">${visualTag(p.id, '', true, true)}${saveButton(p.id)}<span class="t5n">${i + 1}</span><strong><button type="button" class="cardlink">${esc(p.name)}</button></strong></article>`).join('')}</div></section>`;
 }
 // Days needed, flight time and daily spend as tiles, then the twelve-month strip.
 function cityGlance(c) {
