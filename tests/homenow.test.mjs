@@ -47,7 +47,7 @@ test('home: planning counts down in the hero and on one ticket, in place of the 
 test('home: on the trip the hero names the day and city; a dateless plan asks for dates', async () => {
   const page = await at(TRIP, '2027-07-14T10:00:00');
   assert.equal(await hero(page), 'Day 5 in Kyoto');
-  assert.match(await page.innerText('.hn-ticket'), /Today/);
+  assert.match(await page.innerText('.hn-ticket'), /Next up/);
   assert.match(await page.innerText('.hn-stub'), /5\s*of 9/);
   await page.context().close();
 

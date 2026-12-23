@@ -77,6 +77,9 @@ const stPerson = (id) =>
 const stSolo = (st) => stPeople(st).length < 2;
 const stShowBy = (st, t) => !st || !stSolo(st) || Boolean(t?.ghost);
 
+// Which day of the trip a day is, counting the ones nobody logged: Day 7 is the seventh day away.
+const stDayNo = (days, i) => tpDays(days[0].date, days[i].date) + 1;
+const stSpan = (m) => m.days.at(-1).no;
 function storyModel(id) {
   const st = (typeof ST_DRAFT !== 'undefined' && ST_DRAFT[id]) || STORIES[id];
   if (!st) return null;
@@ -85,7 +88,8 @@ function storyModel(id) {
   const stops = [],
     days = [];
   st.days.forEach((d, di) => {
-    const day = { ...d, i: di, rows: [], mins: 0, places: 0 };
+    const no = stDayNo(st.days, di),
+      day = { ...d, i: di, no, rows: [], mins: 0, places: 0 };
     d.stops.forEach((s) => {
       const mins = stMins(s.out) - stMins(s.in);
       if (s.leg) {
@@ -98,6 +102,7 @@ function storyModel(id) {
         uid: s.uid,
         i: stops.length,
         day: di,
+        dayNo: no,
         n: day.places + 1,
         id: p?.id || '',
         name: p?.name || s.name,
@@ -226,8 +231,8 @@ function stRipStrip(m) {
         then = s.photos[0] ? photoTag(s.photos[0].id) : photoTag(s.id),
         faces = `<span class="st-faces">${s.ripples.map((r) => stRipFace(r)).join('')}</span>`;
       const line = went.length
-        ? `<strong>${esc(stNames(went.map((r) => r.who)))} went to ${esc(s.name)}</strong><small>${went.length > 1 ? 'One after the other' : esc(went[0].after)} · Day ${s.day + 1}, stop ${s.n}</small>`
-        : `<strong>${esc(stNames(s.ripples.map((r) => r.who)))} saved ${esc(s.name)}</strong><small>${esc(s.ripples[0].after)} · Day ${s.day + 1}, stop ${s.n}</small>`;
+        ? `<strong>${esc(stNames(went.map((r) => r.who)))} went to ${esc(s.name)}</strong><small>${went.length > 1 ? 'One after the other' : esc(went[0].after)} · Day ${s.dayNo}, stop ${s.n}</small>`
+        : `<strong>${esc(stNames(s.ripples.map((r) => r.who)))} saved ${esc(s.name)}</strong><small>${esc(s.ripples[0].after)} · Day ${s.dayNo}, stop ${s.n}</small>`;
       return `<button class="st-rip-card${went.length ? ' went' : ''}" data-action="story-ripple" data-i="${s.i}" style="--day:${stColor(s.day)}">${
         went.length
           ? `<span class="st-rip-collage n${later.length + 1}"><span>${then}<em>Then</em></span>${later.map((x, j) => `<span>${x}${j ? '' : `<em>Later</em>`}</span>`).join('')}</span>`
@@ -260,7 +265,7 @@ const stActsHtml = (s) =>
   `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`;
 
 function stDayHtml(day, max) {
-  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.i + 1} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>`;
+  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
     if (prev && !r.leg && !prev.leg) {
@@ -273,7 +278,7 @@ function stDayHtml(day, max) {
       : stStopHtml(r, max);
   });
   if (stEditing)
-    html += `<button class="ed-add" data-action="ed-add" data-day="${day.i}">${icon('plus')} Add a place to Day ${day.i + 1}</button>`;
+    html += `<button class="ed-add" data-action="ed-add" data-day="${day.i}">${icon('plus')} Add a place to Day ${day.no}</button>`;
   return html;
 }
 
@@ -324,8 +329,9 @@ function stStamp(c, date, i) {
 // through more than five cities keeps its first two and its last, and folds the rest into one.
 function stRibbon(m) {
   let legs = m.cityIds.map((cid) => {
-    const ds = m.stops.filter((s) => s.cityId === cid).map((s) => s.day + 1);
-    return { name: C[cid].name, a: Math.min(...ds), b: Math.max(...ds) };
+    const ds = m.stops.filter((s) => s.cityId === cid).map((s) => s.dayNo);
+    const c = m.stops.find((s) => s.cityId === cid).day;
+    return { name: C[cid].name, a: Math.min(...ds), b: Math.max(...ds), c };
   });
   // One city is no journey: the title already names it.
   if (legs.length < 2) return '';
@@ -338,11 +344,12 @@ function stRibbon(m) {
         name: `${mid.length} more`,
         a: Math.min(...mid.map((l) => l.a)),
         b: Math.max(...mid.map((l) => l.b)),
+        c: mid[0].c,
       },
       legs.at(-1),
     ];
   }
-  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.a - 1)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}\u2060–\u2060${l.b}`}</span></li>`).join('')}</ol>`;
+  return `<ol class="st-ribbon" aria-label="Route: ${route}">${legs.map((l, i) => `<li style="--day:${stColor(l.c)};--i:${i}"><i></i><strong>${esc(l.name)}</strong><span>${l.a === l.b ? `Day ${l.a}` : `Days ${l.a}\u2060–\u2060${l.b}`}</span></li>`).join('')}</ol>`;
 }
 const stRange = (m) => {
   const a = m.days[0].date,
@@ -362,7 +369,7 @@ function stHeroHtml(m) {
   return `<section class="shared-hero story-hero">${photoTag(st.cover, '', false)}<div class="shared-hero-copy">${st.sample ? '<span class="st-sample">Sample story</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div><span class="hero-credit">${photoCredit(st.cover)}</span>${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
 }
 function stFactsHtml(m) {
-  const { st, days, stops } = m,
+  const { st, stops } = m,
     id = m.id,
     seen = stPeople(st).length + st.viewers.length,
     lock = st.local
@@ -371,13 +378,13 @@ function stFactsHtml(m) {
         ? vwLockText(st)
         : `Only ${seen} people can see this`;
   const km = Math.round(m.km / 10) * 10;
-  return `<div class="st-facts">${stCount(days.length, 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ghost ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix<span class="ed-long"> it in the log</span></a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ghost ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit<span class="ed-long"> the story</span></a>` : ''}</div>`;
+  return `<div class="st-facts">${stCount(stSpan(m), 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ghost ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix<span class="ed-long"> it in the log</span></a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ghost ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit<span class="ed-long"> the story</span></a>` : ''}</div>`;
 }
 
 // The trip in numbers, for its end. A number never wraps away from its word.
 const stSum = (m) =>
   [
-    `${m.days.length}\u00a0${m.days.length === 1 ? 'day' : 'days'}`,
+    `${stSpan(m)}\u00a0${stSpan(m) === 1 ? 'day' : 'days'}`,
     `${m.cityIds.length}\u00a0${m.cityIds.length === 1 ? 'city' : 'cities'}`,
     `${m.stops.length}\u00a0${m.stops.length === 1 ? 'place' : 'places'}`,
   ].join(' · ');
@@ -474,7 +481,7 @@ function renderStory(id) {
     (stEditing ? '' : wuCardHtml(id, m) || '') +
     stFactsHtml(m) +
     (stEditing ? edBanner(m) : stRipStrip(m)) +
-    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.i + 1}</button>`).join('')}` : ''}</div></div>` +
+    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.no}</button>`).join('')}` : ''}</div></div>` +
     `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d, max)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
     `<section class="st-after${time ? '' : ' one'}">${time}` +
     `<div class="st-panel"><h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)}, filled in on your map.` : `${esc(st.country)}, filled in on ${stPeople(st).length} maps.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div></div></section>` +
@@ -544,7 +551,7 @@ function storyLayers(m) {
   );
   m.markers = m.stops.map((s) =>
     L.marker([s.lat, s.lon], {
-      title: `Day ${s.day + 1}, stop ${s.n}: ${s.name}${s.ripples.length ? ` · led ${s.ripples.map((r) => stPerson(r.who).name).join(' and ')} here` : ''}`,
+      title: `Day ${s.dayNo}, stop ${s.n}: ${s.name}${s.ripples.length ? ` · led ${s.ripples.map((r) => stPerson(r.who).name).join(' and ')} here` : ''}`,
       keyboard: false,
       icon: L.divIcon({
         className: '',
@@ -581,7 +588,7 @@ function storyCityLabels(m) {
   });
   m.tips = [];
   groups.forEach((g) => {
-    const ds = g.mine.map((s) => s.day + 1),
+    const ds = g.mine.map((s) => s.dayNo),
       a = Math.min(...ds),
       b = Math.max(...ds),
       lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
@@ -673,7 +680,7 @@ function storyActive(i, zoom = true) {
   m.markers.forEach((mk, k) => mk.setZIndexOffset(k === i ? 1000 : 0));
   storyDayLines(s.day);
   const now = $('#story-now');
-  if (now) now.textContent = `Day ${s.day + 1}, stop ${s.n} · ${s.name}`;
+  if (now) now.textContent = `Day ${s.dayNo}, stop ${s.n} · ${s.name}`;
   $$('#story-days .chip').forEach((c) =>
     c.classList.toggle('active', c.dataset.id === String(s.day)),
   );
@@ -870,7 +877,7 @@ function storyTap(k) {
   } else {
     // A long day lists its first six stops; they all follow one by one anyway.
     const list = dayStops.length > 7 ? dayStops.slice(0, 6) : dayStops;
-    copy = `<p class="st-tap-when">Day ${day.i + 1} of ${m.days.length} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p><h2>${esc(day.title)}</h2><p class="st-tap-area">${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p><ol class="st-tap-list">${list.map((s) => `<li><b class="st-num">${s.n}</b>${esc(s.name)}</li>`).join('')}${dayStops.length > list.length ? `<li class="st-tap-more">and ${dayStops.length - list.length} more</li>` : ''}</ol>`;
+    copy = `<p class="st-tap-when">Day ${day.no} of ${stSpan(m)} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p><h2>${esc(day.title)}</h2><p class="st-tap-area">${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p><ol class="st-tap-list">${list.map((s) => `<li><b class="st-num">${s.n}</b>${esc(s.name)}</li>`).join('')}${dayStops.length > list.length ? `<li class="st-tap-more">and ${dayStops.length - list.length} more</li>` : ''}</ol>`;
   }
   el.style.setProperty('--day', whole ? 'var(--teal)' : stColor(day.i));
   el.querySelector('.st-tap-bars').innerHTML = mine
@@ -880,7 +887,7 @@ function storyTap(k) {
     ? 'The whole trip'
     : end
       ? 'The end'
-      : `Day ${day.i + 1} · ${day.title}`;
+      : `Day ${day.no} · ${day.title}`;
   // A day opens on a few of its own pictures, so its first stop's photo is not shown twice running.
   const dayShots = !whole && !stop ? dayStops.flatMap((s) => s.photos.slice(0, 1)) : [],
     mosaic = dayShots.length > 2 ? dayShots.slice(1, 4) : [],
@@ -1018,7 +1025,7 @@ function storyRipple(i) {
   const photos = (list) =>
     `<div class="st-rip-photos">${list.map((x) => `<figure>${x}</figure>`).join('')}</div>`;
   const posts = [
-    `<li class="st-rip-post origin"><header><span class="st-faces">${m.st.travellers.map((t) => stAvatar(t, 'tiny')).join('')}</span><span><strong>${esc(stNames(m.st.travellers.map((t) => t.id)))}</strong><small>${esc(when)} · Day ${s.day + 1}, stop ${s.n} of this trip</small></span></header>${photos(s.photos.length ? s.photos.map((x) => photoTag(x.id, '', false)) : [photoTag(s.id)])}${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`,
+    `<li class="st-rip-post origin"><header><span class="st-faces">${m.st.travellers.map((t) => stAvatar(t, 'tiny')).join('')}</span><span><strong>${esc(stNames(m.st.travellers.map((t) => t.id)))}</strong><small>${esc(when)} · Day ${s.dayNo}, stop ${s.n} of this trip</small></span></header>${photos(s.photos.length ? s.photos.map((x) => photoTag(x.id, '', false)) : [photoTag(s.id)])}${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`,
     ...s.ripples.map((r) => {
       const who = stPerson(r.who).name,
         via = r.from ? `through ${esc(stPerson(r.from).name)}’s photos` : 'from this story';
@@ -1046,7 +1053,7 @@ function storyStop(i, k = 0, to = '') {
   el.setAttribute('aria-label', s.name);
   el.style.setProperty('--day', stColor(s.day));
   const n = s.photos.length;
-  el.innerHTML = `<div class="st-sheet-panel"><header class="st-sheet-bar"><button class="iconbtn" data-action="story-stop-close" aria-label="Back to the trip">${icon('left')}</button><span><b class="st-num">${s.n}</b>Day ${s.day + 1} · stop ${s.n} of ${dayStops.length}</span><span class="st-sheet-nav"><button class="iconbtn" data-action="story-stop" data-i="${i - 1}" aria-label="Previous stop" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="iconbtn" data-action="story-stop" data-i="${i + 1}" aria-label="Next stop" ${i < m.stops.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></header><div class="st-sheet-scroll">${
+  el.innerHTML = `<div class="st-sheet-panel"><header class="st-sheet-bar"><button class="iconbtn" data-action="story-stop-close" aria-label="Back to the trip">${icon('left')}</button><span><b class="st-num">${s.n}</b>Day ${s.dayNo} · stop ${s.n} of ${dayStops.length}</span><span class="st-sheet-nav"><button class="iconbtn" data-action="story-stop" data-i="${i - 1}" aria-label="Previous stop" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="iconbtn" data-action="story-stop" data-i="${i + 1}" aria-label="Next stop" ${i < m.stops.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></header><div class="st-sheet-scroll">${
     n
       ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${photoTag(x.id, '', false)}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : ''

@@ -68,7 +68,13 @@ test('a day by hand: times, order, moving a place between days, kept after a rel
   assert.equal(over, false, 'rows fit 320px');
   // Setting this day leaves the others as they were.
   await setTime(page, 0, '13:00');
-  assert.deepEqual(await days(page), was);
+  const set = await days(page);
+  assert.deepEqual(
+    set.map((d) => [...d].sort()),
+    was.map((d) => [...d].sort()),
+  );
+  // 1 pm on the first stop leaves the morning's stops before it.
+  assert.equal(set[2].at(-1), was[2][0]);
   // A place from another day moves here.
   const from = was.findIndex((d, i) => i !== 2 && d.length),
     moved = was[from][0];

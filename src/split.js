@@ -90,16 +90,21 @@ function splNow(plan) {
   }
   return null;
 }
+// Apart today: a split set the evening before for tomorrow doesn't start until the morning.
+function splToday(plan) {
+  const s = splNow(plan);
+  return s && geToday(s.m) ? s : null;
+}
 const splPick = (s, who = plMe()) => s?.picks.find((k) => k.who === who) || null;
 // The people in your half, you included; null when you haven't said or are on your own.
 function splWith(plan) {
-  const s = splNow(plan),
+  const s = splToday(plan),
     mine = splPick(s);
   if (mine?.state !== 'side') return null;
   const ids = s.picks.filter((k) => k.side === mine.side).map((k) => k.who);
   return ids.length > 1 ? ids : null;
 }
-const splAlone = () => splPick(splNow(gePlan()))?.state === 'own';
+const splAlone = () => splPick(splToday(gePlan()))?.state === 'own';
 
 // ---------------------------------------------------------------- Today
 function splHtml(plan) {
@@ -183,7 +188,7 @@ const splReset = () => (splForm = { sides: new Set(), more: '', otherwise: '' })
 // Your half, then the meeting. Null when nobody has split up or you haven't said.
 function splNext(mins, been, from, here) {
   const plan = gePlan(),
-    s = splNow(plan),
+    s = splToday(plan),
     mine = splPick(s);
   if (!mine) return null;
   const spot = validPlace(s.m.place)
@@ -264,14 +269,12 @@ document.addEventListener('click', (e) => {
     geRedrawSheet();
   } else if (action === 'spl-end') {
     if (geQueue([{ k: 'p:gregroup', split: id }])) toast('Back together.');
-    nuRefresh();
   } else if (action === 'spl-pick') {
     const s = splNow(gePlan()),
       mine = splPick(s);
     if (!s) return;
     const same = mine?.state === key && (mine.side || '') === id;
     geQueue([{ k: 'p:gpick', split: s.id, state: same ? '' : key, side: same ? '' : id }]);
-    nuRefresh();
   }
 });
 document.addEventListener('input', (e) => {

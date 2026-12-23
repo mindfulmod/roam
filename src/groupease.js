@@ -279,9 +279,13 @@ function geMeetNow(plan) {
   return (
     plan.meets
       .filter((m) => geWhen(m) > Date.now() - 60 * 60e3 && geWhen(m) < Date.now() + 36 * 3600e3)
+      // "We're back together" is the end of its meeting point too.
+      .filter((m) => !plan.splits.some((s) => s.meet === m.id && s.ended))
       .sort((a, b) => geWhen(a) - geWhen(b))[0] || null
   );
 }
+// A meeting of today's, or one in the small hours of the same night out.
+const geToday = (m) => m.day <= tlToday() || geWhen(m) < Date.now() + 6 * 3600e3;
 function geMeetHtml(plan, m) {
   const me = plMe(),
     mine = plan.marks.find((k) => k.meet === m.id && k.who === me),
@@ -403,6 +407,8 @@ function geEnergyHtml(plan, day) {
     result = `<p class="ge-result big">${icon('sun')}<span><b>Everyone’s up for a big day</b></span></p>`;
   else if (mine && waiting.length)
     result = `<p class="ge-wait">${waiting.map((t) => geFace(plan, t.id)).join('')}<small>Waiting on ${esc(listNames(waiting.map((t) => geFirst(plan, t.id))))}</small></p>`;
+  // A question for the morning: by the evening the day has been what it was.
+  if (new Date().getHours() >= 18) return '';
   return `<div class="ge-energy"><p class="ge-q">Energy today?<small>${icon('eyeoff')}Only you see yours</small></p><div class="ge-levels" role="group" aria-label="Your energy today">${btns}</div>${result}</div>`;
 }
 
@@ -450,6 +456,8 @@ function geRefresh() {
   const plan = gePlan(),
     box = $('#ge-box');
   if (box && plan) box.innerHTML = geBoxInner(plan);
+  // A meeting set, moved or done is what comes next too.
+  nuRefresh();
   geRedrawSheet();
 }
 function geRedrawSheet() {
@@ -467,15 +475,27 @@ function geWatch() {
   const trip = plTabOn() ? S.with : '';
   if (!trip || geTick) return;
   const pull = () =>
-    plPull(trip).then(
-      () => !$('.modal-backdrop') && geRefresh(),
+    // The log too: a stop a friend logs is behind you as well, so Next up moves on.
+    Promise.all([plPull(trip), tsPullLog(trip)]).then(
+      () => {
+        if ($('.modal-backdrop')) return;
+        geRefresh();
+      },
       () => {},
     );
   tsPush().then(pull, pull);
+  // Signal back, or the phone out of a pocket: what friends did meanwhile, without the wait.
+  const now = () => {
+    if (document.visibilityState === 'visible' && navigator.onLine) tsPush().then(pull, pull);
+  };
+  addEventListener('online', now);
+  document.addEventListener('visibilitychange', now);
   geTick = setInterval(() => {
     if (!$('#ge-box') || S.with !== trip) {
       clearInterval(geTick);
       geTick = 0;
+      removeEventListener('online', now);
+      document.removeEventListener('visibilitychange', now);
       return;
     }
     if (document.visibilityState === 'visible' && navigator.onLine) pull();

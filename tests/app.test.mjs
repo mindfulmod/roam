@@ -1957,12 +1957,13 @@ test('your trip: the Trip tab opens it at its stage, and the bar moves between p
   assert.deepEqual(page.errors, []);
   await page.context().close();
 
-  // On the road the tab opens the log. Afterwards, with nothing logged, the plan: the next trip
-  // starts there.
+  // On the road the tab opens Today, even after a look at the log. Afterwards, with nothing
+  // logged, the plan: the next trip starts there.
   page = await on('2027-07-12T10:00:00');
-  assert.equal(await tab(page), '#/log');
+  assert.equal(await tab(page), '#/trip');
   await go(page, '#/log');
-  assert.equal(await stages(page), 'Plan Log*+ Story');
+  assert.equal(await stages(page), 'Today Log*+ Story');
+  assert.equal(await tab(page), '#/trip');
   await page.context().close();
   page = await on('2027-08-01T10:00:00');
   assert.equal(await tab(page), '#/trip');

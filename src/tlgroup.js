@@ -97,29 +97,33 @@ function tgPeopleHtml() {
   const log = v.log,
     on = log.travellers.filter((t) => t.status === 'active'),
     asked = log.travellers.filter((t) => t.status === 'invited'),
-    asks = (tsNeeds()?.approvals || []).filter((a) => a.trip === TL.shared),
     who = on.length < 2 ? 'Only you so far' : tgNames(on.map((t) => tgName(log, t.id))),
     waiting = asked.length
       ? ` · ${listNames(asked.map((t) => t.name))} ${asked.length === 1 ? 'is' : 'are'} invited`
       : '';
   return (
     `<div class="tg-people"><span class="tg-faces">${on.map((t) => stAvatar({ ...t, color: tgColor(log, t.id) }, 'tiny')).join('')}</span><span>${esc(who + waiting)}</span><button class="inline-link" data-action="tg-people">${on.length < 2 && !asked.length ? 'Invite friends' : 'Who’s on it'}</button></div>` +
-    asks
-      .map(
-        (a) =>
-          `<p class="tg-ask">${icon('friends')} <span><strong>${esc(a.name)}</strong> would like to join (${esc(a.by)} asked). Everyone on the trip says yes first.</span><button class="btn small" data-action="tg-yes" data-id="${a.id}">Say yes</button></p>`,
-      )
-      .join('')
+    tgAsksHtml(TL.shared)
   );
 }
+// Friends waiting for your yes to join a trip: over its log, and over its plan.
+const tgAsksHtml = (trip) =>
+  (tsNeeds()?.approvals || [])
+    .filter((a) => a.trip === trip)
+    .map(
+      (a) =>
+        `<p class="tg-ask">${icon('friends')} <span><strong>${esc(a.name)}</strong> would like to join (${esc(a.by)} asked). Everyone on the trip says yes first.</span><button class="btn small" data-action="tg-yes" data-id="${a.id}" data-trip="${trip}">Say yes</button></p>`,
+    )
+    .join('');
 // Saved on the phone, and whether it has reached everyone yet.
 function tgSavedHtml() {
   const trip = TL?.shared;
   if (!trip) return '';
   const n = tsWaiting(trip);
   if (!n) return `${icon('check')} Sent<span class="tl-saved-where"> to everyone</span>`;
-  if (!navigator.onLine)
-    return `${icon('clock')} Saved here<span class="tl-saved-where"> · sends when there’s signal</span>`;
+  // Bars showing but nothing gets through (trains, thick walls) counts as no signal too.
+  if (!navigator.onLine || tsRetryWait)
+    return `${icon('clock')} Saved here<span class="tl-saved-where"> · sends later</span>`;
   return `${icon('upload')} Sending ${n}<span class="tl-saved-where"> ${n === 1 ? 'change' : 'changes'}</span>`;
 }
 function tgSyncLine() {
@@ -315,15 +319,20 @@ function tgPhoto(id) {
 }
 
 // ---------------------------------------------------------------- people
-async function tgPeople() {
-  const trip = TL.shared,
-    log = TL.view.log;
+let tgOn = ''; // the trip the sheet is about, opened from the log or from the plan
+async function tgPeople(trip = TL?.shared || PL?.trip) {
+  if (!tsId(trip)) return;
+  tgOn = trip;
   showModal(
     `<div class="modalcontent"><h2 id="modal-heading">Who’s on this trip</h2><p class="lead">Loading…</p></div>`,
     'Who is on this trip',
   );
-  const a = await acctLoad().catch(() => null);
-  if (!TL || TL.shared !== trip || !$('.modal-backdrop')) return;
+  const [a] = await Promise.all([
+      acctLoad().catch(() => null),
+      TL?.shared === trip ? null : tsPullLog(trip).catch(() => null),
+    ]),
+    log = tsLog(trip);
+  if (!log || tgOn !== trip || !$('.modal-backdrop')) return;
   const on = new Set(log.travellers.map((t) => t.id)),
     friends = (a?.people || []).filter((p) => p.relation === 'friend' && !on.has(p.id)),
     asks = (tsNeeds()?.approvals || []).filter((x) => x.trip === trip);
@@ -353,21 +362,21 @@ function tgPlanDates() {
   return { starts: S.startDate, ends: tlToday(d) };
 }
 async function tgStart() {
-  if (!bkSignedIn()) return void (location.hash = '#/signin?next=log');
+  if (!bkSignedIn()) return void (location.hash = `#/signin?next=${TL ? 'log' : 'trip'}`);
   if (!navigator.onLine)
     return toast('Starting a shared trip needs signal. Your log keeps working here meanwhile.');
   showModal(
-    `<div class="modalcontent"><h2 id="modal-heading">Log a trip with friends</h2><p class="lead">Loading…</p></div>`,
-    'Log a trip with friends',
+    `<div class="modalcontent"><h2 id="modal-heading">Travel with friends</h2><p class="lead">Loading…</p></div>`,
+    'Travel with friends',
   );
   const a = await acctLoad().catch(() => null);
-  if (!$('.modal-backdrop') || !TL) return;
+  if (!$('.modal-backdrop')) return;
   const friends = (a?.people || []).filter((p) => p.relation === 'friend'),
     { starts, ends } = tgPlanDates(),
     title = S.trip.length ? listNames(S.trip.map((id) => C[id].name)).slice(0, 80) : 'Our trip',
     here = tpBringable(starts, ends).length;
   $('.modal-backdrop .modalcontent').innerHTML =
-    `<h2 id="modal-heading">Log a trip with friends</h2><p class="lead">Everyone logs from their own phone. Only you travellers see it.</p>` +
+    `<h2 id="modal-heading">Travel with friends</h2><p class="lead">Plan it and log it together, each from your own phone. Only you travellers see it.</p>` +
     `<form class="tg-start acct-form"><div class="field"><label for="tg-title">Trip name</label><input id="tg-title" name="title" maxlength="80" required value="${esc(title)}" autocomplete="off"></div><div class="tg-dates"><div class="field"><label for="tg-from">From</label><input id="tg-from" type="date" name="starts" value="${starts}"></div><div class="field"><label for="tg-to">To</label><input id="tg-to" type="date" name="ends" value="${ends}"></div></div>` +
     `<fieldset class="field tg-friends"><legend>Who’s coming</legend>${
       friends.length
@@ -377,8 +386,8 @@ async function tgStart() {
                 `<label class="tg-friend"><input type="checkbox" name="who" value="${p.id}">${acctAvatar(p)}<span>${esc(p.name)}</span></label>`,
             )
             .join('')
-        : '<p class="muted">No friends here yet. Start the trip now and invite them once they have joined Tandem Roads.</p>'
-    }<small>They get an invite. Everyone on a trip says yes to each new traveller.</small></fieldset>` +
+        : '<p class="muted">Next, you get a link to send each friend.</p>'
+    }${friends.length ? '<small>They get an invite. Everyone on a trip says yes to each new traveller.</small>' : ''}</fieldset>` +
     (S.trip.length
       ? `<label class="tg-bring"><input type="checkbox" name="plan" checked><span>It’s the trip planned on this phone (${esc(tpCities(S.trip))}), so the plan joins it</span></label>`
       : '') +
@@ -430,7 +439,17 @@ async function tgStartSend(f) {
     : 0;
   await tsPullLog(trip);
   closeModal('user');
-  renderTripLog('', new URLSearchParams({ trip }));
+  // A trip still to come is planned first: its plan opens, not its log.
+  if (starts && starts > tlToday()) {
+    await plPull(trip);
+    tripTab = 'together';
+    const to = S.with === trip ? '#/trip' : `#/plan/${trip}`;
+    if (location.hash === to) renderTrip();
+    else location.hash = to;
+  } else if (location.hash.startsWith('#/log')) renderTripLog('', new URLSearchParams({ trip }));
+  else location.hash = `#/log?trip=${trip}`;
+  // Nobody picked: the next thing is to ask them along.
+  if (!who.length) setTimeout(() => tgPeople(trip), 400);
   toast(
     [
       `“${title}” is ready.`,
@@ -608,8 +627,10 @@ function tgNeedsHtml() {
 }
 function tgNeedsChanged() {
   tgHeaderCount();
-  const box = $('#tg-needs');
+  const box = $('#tg-needs'),
+    asks = $('#pl-asks');
   if (box) box.innerHTML = tgNeedsHtml();
+  if (asks) asks.innerHTML = tgAsksHtml(PL?.trip);
   if (TL && $('#tg-bar')) $('#tg-bar').innerHTML = tgBarHtml() + (TL.shared ? tgPeopleHtml() : '');
   const sec = box?.closest('.soc-needs');
   if (sec) sec.hidden = !sec.querySelector('.soc-need');
@@ -676,7 +697,9 @@ document.addEventListener('click', async (ev) => {
       d.pick = id;
       d.trips[id] ||= { sent: [], fresh: true };
     });
+    // Its plan too: on a phone with no plan of its own, it becomes the plan here (plAdopt).
     await Promise.all([tsPullTrips(), tsPullNeeds(), tsPullLog(id)]);
+    await plPull(id);
     // A trip still to come opens on its plan, where there is something to do; the log waits for
     // the trip itself.
     const starts = tsTrips().find((t) => t.id === id)?.starts || '';
@@ -698,7 +721,7 @@ document.addEventListener('click', async (ev) => {
     return toast('Invite turned down.');
   }
   if (a === 'tg-yes' && tsId(id)) {
-    const trip = tsId(b.dataset.trip) || TL?.shared;
+    const trip = tsId(b.dataset.trip) || TL?.shared || PL?.trip;
     if (!trip) return;
     b.disabled = true;
     const r = await bkAdd('trip_traveller_approvals', {
@@ -712,42 +735,40 @@ document.addEventListener('click', async (ev) => {
     }
     await tsPullNeeds();
     tgNeedsChanged();
-    if ($('.modal-backdrop') && TL?.shared) tgPeople();
+    if ($('.modal-backdrop') && tgOn === trip) tgPeople(trip);
     return toast('Done. They can join once everyone on the trip has said yes.');
   }
-  if (!TL) return;
-  if (a === 'tg-log') {
-    if (id !== 'phone' && !tsId(id)) return;
-    tsPick(id);
-    renderTripLog('', id === 'phone' ? null : new URLSearchParams({ trip: id }));
-    history.replaceState(history.state, '', id === 'phone' ? '#/log' : `#/log?trip=${id}`);
-  } else if (a === 'tg-start') tgStart();
-  else if (!TL.shared) return;
-  else if (a === 'tg-people') tgPeople();
-  else if (a === 'tg-invite' && tsId(id)) {
+  // Starting a trip, and who is on it, open from the plan too.
+  if (a === 'tg-start') return void tgStart();
+  if (a === 'tg-people') return void tgPeople();
+  if (a === 'tg-invite' && tsId(id) && tgOn) {
     b.disabled = true;
-    const r = await bkAdd('trip_travellers', {
-      trip_id: TL.shared,
-      account_id: id,
-      status: 'invited',
-      invited_by: me,
-    });
+    const trip = tgOn,
+      r = await bkAdd('trip_travellers', {
+        trip_id: trip,
+        account_id: id,
+        status: 'invited',
+        invited_by: me,
+      });
     if (!r.ok) {
       b.disabled = false;
       return toast(bkProblem(r));
     }
-    await tsPullLog(TL.shared);
+    await tsPullLog(trip);
     tgRedraw();
-    tgPeople();
-    toast('Invited. Everyone on the trip says yes, then they can join.');
-  } else if (a === 'tg-leave') {
-    const t = TL.view.log.trip;
-    showModal(
+    tgPeople(trip);
+    return toast('Invited. Everyone on the trip says yes, then they can join.');
+  }
+  if (a === 'tg-leave' && tgOn) {
+    const t = tsLog(tgOn)?.trip;
+    if (!t) return;
+    return showModal(
       `<div class="modalcontent"><h2 id="modal-heading">Leave “${esc(t.title)}”?</h2><p class="lead">Your photos and notes on it are deleted for everyone. The stops you logged stay, without your name. This cannot be undone.</p><div class="actions"><button class="btn" data-action="close-modal">Stay on the trip</button><button class="btn ghost" data-action="tg-leave-go">Leave the trip</button></div></div>`,
       'Leave the trip',
     );
-  } else if (a === 'tg-leave-go') {
-    const trip = TL.shared;
+  }
+  if (a === 'tg-leave-go' && tgOn) {
+    const trip = tgOn;
     if (!navigator.onLine) return toast('Leaving a trip needs signal.');
     const r = await bkRemove('trip_travellers', `trip_id=eq.${trip}&account_id=eq.${me}`);
     if (!r.ok) return toast(bkProblem(r));
@@ -760,9 +781,18 @@ document.addEventListener('click', async (ev) => {
       d.stuck = d.stuck.filter((s) => s.op.trip !== trip);
       d.pick = 'phone';
     });
-    renderTripLog('');
-    toast('You left the trip.');
-  } else if (a === 'tg-retry') {
+    if (location.hash.startsWith('#/log')) renderTripLog('');
+    else location.hash = '#/log?trip=phone';
+    return toast('You left the trip.');
+  }
+  if (!TL) return;
+  if (a === 'tg-log') {
+    if (id !== 'phone' && !tsId(id)) return;
+    tsPick(id);
+    renderTripLog('', id === 'phone' ? null : new URLSearchParams({ trip: id }));
+    history.replaceState(history.state, '', id === 'phone' ? '#/log' : `#/log?trip=${id}`);
+  } else if (!TL.shared) return;
+  else if (a === 'tg-retry') {
     tsRetry(Number(id));
     tgRedraw();
   } else if (a === 'tg-drop') {

@@ -288,8 +288,11 @@ const tpHref = (t, stage) => t[stage] || t.log || t.story;
 // fetched the trip's log, so one is never taken for empty.
 const tpBare = (t) => !t.logged && !t.key.startsWith('t:');
 // Where a trip opens: at the stage it has reached, but a trip that is over with nothing logged
-// opens at its plan, where the next one starts.
-const tpOpen = (t) => tpHref(t, t.now === 'story' && tpBare(t) && t.plan ? 'plan' : t.now);
+// opens at its plan, where the next one starts. A trip under way that is planned on this phone
+// opens on Today, which says what is next; "I'm here" there leads to the log.
+const tpToday = (t) => t.now === 'log' && t.plan === '#/trip' && Boolean(S.startDate);
+const tpOpen = (t) =>
+  tpHref(t, tpToday(t) || (t.now === 'story' && tpBare(t) && t.plan) ? 'plan' : t.now);
 // Which of your trips a story belongs to, or null for a friend's.
 function tpOfStory(id) {
   const st = STORIES[id],
@@ -331,8 +334,10 @@ function tpRemember(t, stage) {
   tpPull();
 }
 function tpTabHref() {
-  if (tpLast?.day === tlToday()) return tpLast.hash;
   const t = tpTrips()[0];
+  // On the road the tab is always Today.
+  if (t && tpToday(t)) return '#/trip';
+  if (tpLast?.day === tlToday()) return tpLast.hash;
   return t ? tpOpen(t) : '#/trip';
 }
 function tpNavHref() {
@@ -394,7 +399,7 @@ function tpBarHtml(t, at, { row = true } = {}) {
     `<div class="tp-line"><nav class="tp-bar" aria-label="This trip’s plan, log and story" style="--n:${stages.length}">${stages
       .map(
         ([k, label, ic]) =>
-          `<a class="tp-stage${k === at ? ' on' : ''}" href="${esc(t[k])}"${k === at ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span>${k === t.now ? `<i class="tp-now" aria-hidden="true"></i><span class="sr-only">, ${TP_NOW[k]}</span>` : ''}</a>`,
+          `<a class="tp-stage${k === at ? ' on' : ''}" href="${esc(t[k])}"${k === at ? ' aria-current="page"' : ''}>${icon(ic)}<span>${k === 'plan' && tpToday(t) ? 'Today' : label}</span>${k === t.now ? `<i class="tp-now" aria-hidden="true"></i><span class="sr-only">, ${TP_NOW[k]}</span>` : ''}</a>`,
       )
       .join('')}</nav>` +
     `${tpLeafHtml()}</div>`

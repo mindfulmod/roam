@@ -50,6 +50,18 @@ function dySort(stops) {
   const timed = stops.filter((s) => s[1]).sort((a, b) => a[1].localeCompare(b[1]));
   return stops.map((s) => (s[1] ? timed.shift() : s));
 }
+// A stop just given a time goes after the ones that belong earlier in the day (a breakfast, a
+// morning temple), so 1 pm set on the first stop doesn't leave breakfast for after it.
+const DY_ABOUT = { '-1': 480, 0: 540, 1: 600, 2: 750, 3: 870, 4: 1020, 5: 1140 };
+function dyPlace(stops, id) {
+  const me = stops.find((s) => s[0] === id);
+  if (!me?.[1]) return stops;
+  const rest = stops.filter((s) => s !== me),
+    at = nuMins(me[1]),
+    i = rest.findIndex((s) => (s[1] ? nuMins(s[1]) : DY_ABOUT[timeRank(P[s[0]])]) > at);
+  rest.splice(i < 0 ? rest.length : i, 0, me);
+  return rest;
+}
 function dySet(city, n, stops) {
   const before = JSON.stringify(S.agreed[city] || {}),
     changed = new Set(dyFreeze(city)),
@@ -324,11 +336,64 @@ function dyBookings(day) {
     : [];
 }
 
+// When the group's train or flight goes on a day: "11:00", or '' with none that you are on.
+const dyBookedAt = (type, day) => dyBookings(day).find((b) => b.type === type)?.time || '';
+// The guide's place a booking is for, by its name: "teamLab Planets" is one of the trip's.
+function dyBookingPlace(b) {
+  const name = b.title.trim().toLowerCase();
+  for (const city of b.city ? [b.city] : S.trip) {
+    const p = C[city]?.items.find((x) => P[x.id] && x.name.toLowerCase() === name);
+    if (p) return P[p.id];
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- an idea onto a day
+// Everyone would go: which day? The day it is on already is marked; another tap moves it.
+const dyIdeaDay = (id) =>
+  citySchedule(C[P[id].cityId]).bins.findIndex((b) => b.items.some((p) => p.id === id)) + 1;
+function dyIdeaHtml(it) {
+  if (!validPlace(it.place) || S.with !== PL?.trip || !S.trip.includes(P[it.place].cityId))
+    return '';
+  const n = dyIdeaDay(it.place);
+  return `<button type="button" class="btn light small" data-action="dy-idea" data-id="${it.place}">${icon('calendar')} ${n ? esc(dyWords(P[it.place].cityId, n)) : 'Pick a day'}</button>`;
+}
+function dyIdeaSheet(id) {
+  const p = P[id],
+    c = C[p.cityId],
+    on = dyIdeaDay(id);
+  showModal(
+    `<div class="dy-sheet"><h2 tabindex="-1">${esc(p.name)}</h2><p class="dy-sub">${dyShared() ? `${icon('friends')} Everyone sees this` : 'Which day?'}</p><div class="dy-days">${citySchedule(
+      c,
+    )
+      .bins.map(
+        (b, i) =>
+          `<button type="button" class="dy-dayb${on === i + 1 ? ' on' : ''}" data-action="dy-put" data-id="${id}" data-n="${i + 1}" aria-pressed="${on === i + 1}"><b>${esc(dyWords(c.id, i + 1))}</b><small>${esc(b.items.length ? listNames(b.items.map((x) => x.name)) : 'Free')}</small></button>`,
+      )
+      .join('')}</div></div>`,
+    'Pick a day',
+  );
+}
+function dyPut(id, n) {
+  const c = C[P[id].cityId];
+  if (!saved(id)) {
+    S.saved.push(id);
+    persist();
+  }
+  const stops = dyStops(citySchedule(c).bins[n - 1]);
+  if (!stops.some((s) => s[0] === id)) dySet(c.id, n, [...stops, [id, '']]);
+  closeModal();
+  toast(`${P[id].name} is on ${dyWords(c.id, n)}.`);
+  plChanged(S.with);
+}
+
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-action^="dy-"]');
   if (!b) return;
   const { action, id, n, key } = b.dataset;
   if (action === 'dy-open') dyOpen(id, Number(n));
+  else if (action === 'dy-idea') dyIdeaSheet(id);
+  else if (action === 'dy-put') dyPut(id, Number(n));
   else if (action === 'dy-up')
     dyChange((s) => {
       const i = s.findIndex((x) => x[0] === id);
@@ -375,7 +440,11 @@ document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches?.('.dy-time'))
     dyChange(
-      (s) => s.map((x) => (x[0] === t.dataset.id ? [x[0], tlTime(t.value)] : x)),
+      (s) =>
+        dyPlace(
+          s.map((x) => (x[0] === t.dataset.id ? [x[0], tlTime(t.value)] : x)),
+          t.dataset.id,
+        ),
       `.dy-time[data-id="${t.dataset.id}"]`,
     );
   else if (t.id === 'dy-add' && validPlace(t.value)) {

@@ -202,3 +202,33 @@
     display: none;
   }
 }
+/* An idea onto a day: one tap per day of its city. */
+.dy-days {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.dy-dayb {
+  display: grid;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dy-dayb small {
+  color: var(--muted);
+}
+.dy-dayb.on {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.dy-dayb.on small {
+  color: inherit;
+}

@@ -460,7 +460,7 @@ button.nu-main {
   flex: 1;
   min-width: 0;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .br-row.have > span:not(.br-ask),
 .br-row.without > span:not(.br-ask) {
@@ -646,9 +646,9 @@ html.br-on .topinner {
   gap: 8px;
   margin-top: 10px;
 }
-@media (max-width: 345px) {
+@media (max-width: 379px) {
   .br-ask button {
-    padding: 0 6px;
+    padding: 0 8px;
   }
   .br-ask .icon {
     display: none;

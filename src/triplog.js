@@ -154,8 +154,19 @@ function tlSuggest() {
     const p = list[0];
     return p ? { p, km: stKm(TL.pos, p), near: stKm(TL.pos, p) <= TL_NEAR_KM } : null;
   }
+  // What Next up says first, then today's other stops, then the city's saved places.
   const city = tlCityToday(),
-    p = list.find((x) => x.cityId === city && S.saved.includes(x.id));
+    dates = rdDates(),
+    e = dates && dates.today >= dates.first && dates.today <= dates.last ? nuPick(dates) : null,
+    p =
+      (e && !(e.far || e.at >= 1440) && P[nuPlace(e)]) ||
+      nuOrder(geStopsToday()).find((x) => !done.has(x.id) && x.id !== open?.place) ||
+      list.find(
+        (x) =>
+          x.cityId === city &&
+          S.saved.includes(x.id) &&
+          !TL.log.stops.some((s) => s.place === x.id && !s.away),
+      );
   return p ? { p, plan: true } : null;
 }
 const tlKm = (km) =>
@@ -295,8 +306,12 @@ function tlShow() {
 // Before the trip: the log is months early, so it says when it opens and what it will do, with
 // the plan one tap away. Logging still works (a trip that is not planned here), folded under.
 function tlSoon() {
-  if (TL.shared || tlOpen() || tlDay(tlToday()).length) return null;
-  const d = typeof rdDates === 'function' && rdDates();
+  if (tlOpen() || tlDay(tlToday()).length) return null;
+  // A trip with friends opens on its own first day, whatever this phone plans.
+  const starts = TL.shared && tsTrip(TL.shared)?.starts,
+    d = TL.shared
+      ? starts && { first: starts, today: tlToday() }
+      : typeof rdDates === 'function' && rdDates();
   if (!d || d.today >= d.first) return null;
   const days = Math.round(
     (new Date(d.first + 'T12:00:00Z') - new Date(d.today + 'T12:00:00Z')) / 864e5,
@@ -311,7 +326,7 @@ function tlSoonHtml(s, card) {
           ? `${s.days} days to go`
           : `${Math.round(s.days / 30.44)} months to go`,
     step = (ico, t) => `<li>${icon(ico)}<span>${t}</span></li>`;
-  return `<section class="lg-card tl-soon"><p class="lg-kicker">${icon('calendar')} Opens ${esc(stDate(s.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</p><h2>${left}</h2><ol class="tl-soon-steps">${step('pin', 'Tap I’m here at each place')}${step('camera', 'Add a photo or two')}${step('ripple', 'It becomes your story')}</ol><a class="btn light" href="#/trip">${icon('calendar')} Back to the plan</a></section><details class="tl-early"><summary>Travelling now? Log a place anyway</summary>${card}</details>`;
+  return `<section class="lg-card tl-soon"><p class="lg-kicker">${icon('calendar')} Opens ${esc(stDate(s.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</p><h2>${left}</h2><ol class="tl-soon-steps">${step('pin', 'Tap I’m here at each place')}${step('camera', 'Add a photo or two')}${step('ripple', 'It becomes your story')}</ol><a class="btn light" href="${TL.shared && S.with !== TL.shared ? `#/plan/${TL.shared}` : '#/trip'}">${icon('calendar')} Back to the plan</a></section><details class="tl-early"><summary>Travelling now? Log a place anyway</summary>${card}</details>`;
 }
 function tlNowHtml() {
   const soon = tlSoon(),

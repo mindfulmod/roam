@@ -154,7 +154,19 @@ function hnFocus(ph) {
   if (ph.k === 'on') {
     const n = tpDays(t.from, tlToday()) + 1,
       len = t.to ? tpDays(t.from, t.to) + 1 : 0,
-      city = hnCityOn(n);
+      city = hnCityOn(n),
+      // What is next, where the plan on this phone is the trip under way (src/nextup.js).
+      dates = t.plan === '#/trip' ? rdDates() : null,
+      e = dates && dates.today >= dates.first && dates.today <= dates.last ? nuPick(dates) : null;
+    if (e)
+      return `<div class="hn-focus">${hnTicket(
+        '#/trip',
+        validPlace(nuPlace(e)) ? nuPlace(e) : city || t.cover,
+        e.title,
+        `Next up${nuWords(e) ? ` · ${esc(nuWords(e))}` : ''}`,
+        `<b>${n}</b><em>${len ? `of ${len}` : 'day'}</em>`,
+        len ? `Day ${n} of ${len}` : `Day ${n}`,
+      )}</div>`;
     return `<div class="hn-focus">${hnTicket(
       tpOpen(t),
       city || t.cover,

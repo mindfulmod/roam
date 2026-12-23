@@ -167,9 +167,9 @@
     min-height: 44px;
   }
 }
-/* Short screens (under 600px tall): the trip header leaves no room for a floating dock, so it
+/* Short screens (under 680px tall): the trip header leaves no room for a floating dock, so it
    would only peek out from under the tab bar. It stays in its place in the card instead. */
-@media (max-width: 760px) and (max-height: 600px) {
+@media (max-width: 760px) and (max-height: 680px) {
   .rd-dock {
     position: static;
     box-shadow: none;

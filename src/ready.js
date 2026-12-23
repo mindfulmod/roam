@@ -369,7 +369,7 @@ function rdCalls(text) {
 // read, with "I'm here" and Help beside it, then settles into its place in the card (position:
 // sticky, src/reach.css). Desktop shows the plain row.
 function rdDockHtml(here, stops) {
-  return `<div class="rd-dock">${nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
+  return `<div class="rd-dock">${nnTodayHtml(here, stops)}<div class="rd-dock-more" aria-label="Quick"><a class="rd-dock-btn" href="${esc(snShared() ? `#/log?trip=${snShared()}` : tpPhoneLog())}">${icon('pin')}<span>I'm here</span></a><button type="button" class="rd-dock-btn rd-dock-help" data-action="help" data-id="${here.id}" aria-label="Something wrong?">${icon('shield')}<span>Help</span></button></div></div>`;
 }
 function rdTodayHtml(dates) {
   const list = rdDayList(),
@@ -451,6 +451,7 @@ function rdMoment(here, d, i, date, arriving) {
       early = crTodayHtml(
         (d.items || []).filter((p) => !crShutOn(p, date)),
         date,
+        d.day?.at,
       );
     put(true, 'calendar', 'Shut today', shut);
     // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
