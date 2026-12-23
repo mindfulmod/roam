@@ -510,7 +510,7 @@ window.addEventListener('offline', () => {
 applyTheme();
 iconFill();
 if (moreDone) leafletSetup();
-else loadMore().catch(() => {});
+else if (!lightPage()) loadMore().catch(() => {});
 route();
 motionStart();
 if (!storageOK)
@@ -523,7 +523,7 @@ if ('serviceWorker' in navigator && DATA.detail && window.isSecureContext) {
   const loaded = new Promise((r) =>
     document.readyState === 'complete' ? r() : window.addEventListener('load', r),
   );
-  Promise.all([loaded, loadMore().catch(() => {})]).then(() =>
+  Promise.all([loaded, wordsHere]).then(() =>
     navigator.serviceWorker.register('sw.js').catch(() => {}),
   );
 }

@@ -119,11 +119,7 @@ function offSoon() {
   clearTimeout(offTimer);
   // The day plans that pick which photos to keep arrive with the rest of the words (loadMore).
   offTimer = setTimeout(
-    () =>
-      loadMore().then(
-        () => (window.requestIdleCallback || setTimeout)(() => offPrepare()),
-        () => {},
-      ),
+    () => wordsHere.then(() => (window.requestIdleCallback || setTimeout)(() => offPrepare())),
     1500,
   );
 }
