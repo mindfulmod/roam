@@ -105,6 +105,8 @@ test('two tabs: what each one adds and takes out stays, notes of both too', asyn
     S.notes.osaka = 'From A';
     persist();
   });
+  // Tabs can run in separate processes, where a write reaches the other one a moment later.
+  await b.waitForFunction((k) => /From A/.test(localStorage.getItem(k)), KEY);
   await b.evaluate(() => {
     S.trip = ['kyoto'];
     S.saved.push('kyoto-kinkakuji');

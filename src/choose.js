@@ -53,19 +53,24 @@ function moodScores() {
   for (const c of CITIES) {
     const see = c.items.filter((p) => p.kind === 'see'),
       eat = c.items.filter((p) => p.kind === 'eat'),
-      share = (types) =>
-        see.length
-          ? see.filter((p) => typesFor(p).some((t) => types.includes(t))).length / see.length
-          : 0,
+      count = (types) => see.filter((p) => typesFor(p).some((t) => types.includes(t))).length,
       rank = c.popularity?.tourism?.rank,
       big = (rank ? 1 - rank / 100 : 0) + (c.popularity?.arrivals ? 0.5 : 0);
+    // Counted ahead too (c.mc), since the places may arrive after home draws.
+    const [food, sights, wild, old, green] = c.mc || [
+      eat.length + 2 * eat.filter((p) => p.michelin).length,
+      see.length,
+      count(['Nature', 'Adventure']),
+      count(['History', 'Architecture', 'Spiritual', 'Art']),
+      count(['Nature']),
+    ];
     raw[c.id] = {
-      food: eat.length + 2 * eat.filter((p) => p.michelin).length,
-      nature: share(['Nature', 'Adventure']),
-      history: share(['History', 'Architecture', 'Spiritual', 'Art']),
+      food,
+      nature: sights ? wild / sights : 0,
+      history: sights ? old / sights : 0,
       beach: words(c, 'beach'),
       bigcity: big,
-      quiet: (big ? 0 : 1) + share(['Nature']) * 0.5 + (words(c, 'quiet') ? 0.3 : 0),
+      quiet: (big ? 0 : 1) + (sights ? green / sights : 0) * 0.5 + (words(c, 'quiet') ? 0.3 : 0),
     };
   }
   // Editor-set moods (c.mood, 0-3, data/moods.json) lead; the counted signals above only break
@@ -109,12 +114,12 @@ function moodCover(k) {
         .sort((a, b) => ms[b.id][m] - ms[a.id][m])
         .find((x) => !used.has(x.id) && PHOTO[x.id]);
       used.add(c.id);
+      // The dish is named up front (c.dish) for when the city's places are still on their way.
       const dish =
         m === 'food' &&
-        c.items
-          .map((x) => P[x.id])
-          .find((p) => p.kind === 'eat' && PHOTO[p.id] && !PHOTO[p.id].context);
-      moodCovers[m] = dish ? dish.id : c.id;
+        (c.dish ||
+          c.items.find((p) => p.kind === 'eat' && PHOTO[p.id] && !PHOTO[p.id].context)?.id);
+      moodCovers[m] = dish || c.id;
     }
   }
   return moodCovers[k];
@@ -560,7 +565,12 @@ let chooseLanding = false,
   chooseQuick = false;
 function homeFresh() {
   return (
-    !S.saved.length && !S.trip.length && !S.moods.length && !S.visited.length && !tpTrips().length
+    !S.saved.length &&
+    !S.trip.length &&
+    !S.moods.length &&
+    !S.visited.length &&
+    !S.past.length &&
+    !tpTrips().length
   );
 }
 // `tile`: the sample trip story, beside the game, on a first visit.

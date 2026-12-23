@@ -69,17 +69,26 @@ function kpFacts(keys) {
     saved: s.saved.length + s.shops.length,
     stays: Object.keys(s.stays).length,
     notes: Object.values(s.notes).filter(Boolean).length,
-    photos: stops.reduce((n, x) => n + x.photos.length, 0),
+    photos: [...stops, ...s.past].reduce((n, x) => n + x.photos.length, 0),
   };
 }
 const kpAny = (f) =>
-  Boolean(f.trip || f.saved || f.stays || f.notes || f.tickets.length || f.stops.length);
+  Boolean(
+    f.trip ||
+      f.saved ||
+      f.s.past.length ||
+      f.stays ||
+      f.notes ||
+      f.tickets.length ||
+      f.stops.length,
+  );
 // How much work is here, roughly: enough to tell "just looking" from "would hurt to lose".
 const kpWorth = () =>
   S.trip.length +
   Object.keys(S.stays).length * 2 +
   Object.values(S.notes).filter(Boolean).length +
   tkList().length * 2 +
+  S.past.length +
   kpList(kpRead(lvGet(TL_KEY) || '{}')?.stops).length +
   Math.floor((S.saved.length + S.shops.length) / 4);
 const kpFactsHtml = (f) =>
@@ -91,12 +100,13 @@ const kpFactsHtml = (f) =>
         ? stDate(f.s.startDate, { day: 'numeric', month: 'long', year: 'numeric' })
         : '',
     ],
+    ['globe', f.s.past.length && `${kpN(f.s.past.length, 'trip')} you took`],
     ['ticket', f.tickets.length && kpN(f.tickets.length, 'ticket')],
     ['heart', f.saved && kpN(f.saved, 'saved place')],
     ['key', f.stays && kpN(f.stays, 'place to sleep', 'places to sleep')],
     ['pencil', f.notes && kpN(f.notes, 'note')],
     ['pin', f.stops.length && `${kpN(f.stops.length, 'stop')} logged`],
-    ['camera', f.photos && kpN(f.photos, 'log photo')],
+    ['camera', f.photos && kpN(f.photos, 'trip photo')],
   ]
     .filter(([, t]) => t)
     .map(([i, t]) => `<li>${icon(i)}<span>${esc(t)}</span></li>`)
@@ -151,9 +161,12 @@ async function kpPack(photos = true) {
   await section('pics', [...new Set(f.tickets.flatMap((t) => t.imgs))], async (id) =>
     kpData(await tkTx('readonly', (s) => s.get(id))),
   );
-  const own = [...new Set(f.stops.flatMap((s) => s.photos.map((x) => x.id)))].filter((id) =>
-    TLP_ID.test(id),
-  );
+  const own = [
+    ...new Set([
+      ...f.stops.flatMap((s) => s.photos.map((x) => x.id)),
+      ...f.s.past.flatMap((p) => p.photos),
+    ]),
+  ].filter((id) => TLP_ID.test(id));
   await section('photos', photos ? own : [], async (id) => {
     const { blob, ...when } = await tlpGet(id);
     return { ...when, blob: await kpData(blob) };
@@ -189,7 +202,7 @@ function kpSheetHtml() {
     at = kpNote().at;
   return `<div class="ca-sheet kp-sheet"><h2 tabindex="-1">${icon('shield')} Keep your trip safe</h2>${
     kpAny(f)
-      ? `<p>It’s only in this ${hsApp() ? 'app' : 'browser'}, on this ${kpHere()}. A copy brings it back if either is lost.</p>${kpFactsHtml(f)}${f.photos ? `<label class="kp-pick"><input type="checkbox" data-kp-photos ${o.photos ? 'checked' : ''} ${o.done ? 'disabled' : ''}><span>With my log photos</span></label>` : ''}${o.lost ? `<p class="ca-note">${icon('info')}<span>${kpN(o.lost, 'picture')} can’t be read here, so ${o.lost === 1 ? 'it isn’t' : 'they aren’t'} in the copy.</span></p>` : ''}${
+      ? `<p>It’s only in this ${hsApp() ? 'app' : 'browser'}, on this ${kpHere()}. A copy brings it back if either is lost.</p>${kpFactsHtml(f)}${f.photos ? `<label class="kp-pick"><input type="checkbox" data-kp-photos ${o.photos ? 'checked' : ''} ${o.done ? 'disabled' : ''}><span>With my trip photos</span></label>` : ''}${o.lost ? `<p class="ca-note">${icon('info')}<span>${kpN(o.lost, 'picture')} can’t be read here, so ${o.lost === 1 ? 'it isn’t' : 'they aren’t'} in the copy.</span></p>` : ''}${
           o.done
             ? `<p class="hs-ok" role="status">${icon('check')} ${o.done}</p><p>Keep it off this ${kpHere()} too: a cloud drive, or an email to yourself.</p>`
             : `<button type="button" class="btn" data-action="kp-save" ${o.blob ? '' : 'disabled'}>${icon('download')} Save a copy${o.blob ? ` · ${kpSize(o.blob.size)}` : ''}</button>`
@@ -485,7 +498,7 @@ async function kpCopy(why) {
 async function kpHeld() {
   const ids = new Set();
   for (const { keys } of await kpCopies())
-    for (const k of [TK_KEY, TL_KEY])
+    for (const k of [TK_KEY, TL_KEY, STATE_KEY])
       for (const [id] of (keys[k] || '').matchAll(/\b[tu][a-z0-9]{6,30}\b/g)) ids.add(id);
   return ids;
 }

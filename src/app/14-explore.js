@@ -10,6 +10,8 @@ function worldOrder(a, b) {
   );
 }
 function surprise() {
+  if (!placesDone)
+    return loadPlaces().then(surprise, () => toast('Check your connection and try again.'));
   // A top-3 sight from a random city, so the surprise is always worth it.
   const picks = PLACES.filter(
     (p) => p.kind === 'see' && popularityRank(p) !== null && popularityRank(p) <= 3,
@@ -21,6 +23,27 @@ function travelLabel(m) {
   return m < 60
     ? m + ' min'
     : Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '');
+}
+// A nearby city's two best sights. On a first visit its places may still be on their way: the list
+// is filled in when they come (loadPlaces in 01-core.js).
+function nearTop(o) {
+  return o.items
+    .map((p) => P[p.id])
+    .filter((p) => p.kind === 'see')
+    .sort(worldOrder)
+    .slice(0, 2)
+    .map(
+      (p) =>
+        `<li><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button></li>`,
+    )
+    .join('');
+}
+function nearTopFill() {
+  for (const ul of $$('ul[data-near]')) {
+    ul.innerHTML = nearTop(C[ul.dataset.near]);
+    ul.hidden = !ul.innerHTML;
+    ul.removeAttribute('data-near');
+  }
 }
 function alsoFromHere(c) {
   const linked = new Map(
@@ -42,12 +65,8 @@ function alsoFromHere(c) {
   const cityHtml = cities
     .map((o) => {
       const l = linked.get(o.id),
-        top = o.items
-          .map((p) => P[p.id])
-          .filter((p) => p.kind === 'see')
-          .sort(worldOrder)
-          .slice(0, 2);
-      return `<article class="alsocard"><a class="alsoimage" href="#/city/${o.id}">${photoTag(o.id)}</a><div class="alsobody"><span class="eyebrow">${l ? `${esc(l.mode)} · about ${travelLabel(l.minutes)}` : `${esc(o.country)} · ${distanceText(hav(c, o))} away`}</span><h3><a href="#/city/${o.id}">${esc(o.name)}</a></h3><p>${esc(o.tagline || o.summary)}</p>${top.length ? `<ul>${top.map((p) => `<li><button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button></li>`).join('')}</ul>` : ''}</div></article>`;
+        top = nearTop(o);
+      return `<article class="alsocard"><a class="alsoimage" href="#/city/${o.id}">${photoTag(o.id)}</a><div class="alsobody"><span class="eyebrow">${l ? `${esc(l.mode)} · about ${travelLabel(l.minutes)}` : `${esc(o.country)} · ${distanceText(hav(c, o))} away`}</span><h3><a href="#/city/${o.id}">${esc(o.name)}</a></h3><p>${esc(o.tagline || o.summary)}</p>${top ? `<ul>${top}</ul>` : placesDone ? '' : `<ul data-near="${o.id}" hidden></ul>`}</div></article>`;
     })
     .join('');
   return `<section class="alsofrom"><div class="rowhead"><h2>Make more of ${esc(c.name)}</h2></div>${trips.length ? `<h3 class="alsoh">Day trips and excursions from ${esc(c.name)}</h3><div class="alsotrips">${trips.map((p) => `<button class="alsotrip" data-action="place" data-id="${p.id}"><strong>${esc(p.name)}</strong><small>${p.duration > 16 ? 'Multi-day' : p.duration + ' h'} · ${esc(rankReason(p))}</small></button>`).join('')}</div>` : ''}${cities.length ? `<h3 class="alsoh">Easy to add nearby</h3><div class="alsogrid">${cityHtml}</div>` : ''}</section>`;

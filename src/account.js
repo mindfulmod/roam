@@ -60,17 +60,18 @@ function acctPage(nav, title, draw) {
   const at = location.hash,
     paint = () => {
       if (location.hash !== at || !ACCT) return;
+      // The answer asked for as the app opened serves one page; the next one asks again.
+      ACCT.opening = false;
+      socLeave(); // a map drawn by the first paint
       $('#app').innerHTML = ACCT.member ? draw(ACCT) : acctNotMember();
       socHeader();
       tlpFill($('#app'));
       accountDrawn();
+      if ($('.pt-map')) ptMapReady(ptMine());
       if (nav === 'feed') socFeedReady();
     };
   // Asked for as the app opened, moments ago: the first page to draw needs no second copy.
-  if (ACCT?.opening && Date.now() - ACCT.at < 10000) {
-    ACCT.opening = false;
-    return paint();
-  }
+  if (ACCT?.opening && Date.now() - ACCT.at < 10000) return paint();
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
   acctLoad(Boolean(ACCT)).then(paint, (r) => {
@@ -492,6 +493,7 @@ function acctProfileHtml(p, rel, a) {
   return (
     `<div class="wrap soc-page soc-profile acct-profile">${rel === 'self' ? acctLeavingNote(a) : ''}<header class="soc-phead">${acctAvatar(p, 'big')}<div><h1>${esc(p.name)}</h1>${p.home ? `<p class="soc-home">${icon('pin')} ${esc(p.home)}</p>` : ''}${p.line ? `<p class="soc-line">${esc(p.line)}</p>` : ''}<p class="muted acct-how">${esc(how)}${p.joined ? ` · on the road since ${esc(acctMonth(p.joined))}` : ''}</p></div></header>` +
     `<div class="soc-need-acts acct-acts">${acts || ''}</div>` +
+    (rel === 'self' ? ptProfileHtml() : '') +
     `<section class="soc-set acct-soon"><h2>Trips</h2><p class="soc-set-note">${rel === 'self' ? 'Trips you share with friends will show here.' : 'Trips you share, and trips their travellers let you see, will show here.'}</p></section>` +
     footer() +
     '</div>'

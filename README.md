@@ -20,7 +20,7 @@ no framework and no backend. Your saved places and trips stay in the browser (`l
 | `data/photo-tones.json`                                                 | One soft colour per local photo, shown while the photo loads; add tones for new photos with `node scripts/photo-tones.mjs`                                                                                                                                                                                                                                       |
 | `data/popularity.json`                                                  | Sources behind the popularity ranking                                                                                                                                                                                                                                                                                                                            |
 | `data/stories.json`, `src/story.js`, `src/story.css`                    | Trip stories (`#/story/<id>`): a logged trip as a route map and timeline, one stop at a time on a phone, ending with the whole route drawn again and a way on: your next trip, or a plan like a friend's. Two made-up samples show the format                                                                                                                    |
-| `data/social.json`, `src/social.js`, `src/social.css`, `src/feed.css`                   | Feed (`#/feed`), profiles (`#/me`, `#/people/<id>`) and account settings (`#/account`). While accounts are off they run on made-up people and keep changes in `localStorage` key `tandem-social-v1`                                                                                                                                                              |
+| `data/social.json`, `src/social.js`, `src/social.css`, `src/feed.css`   | Feed (`#/feed`), profiles (`#/me`, `#/people/<id>`) and account settings (`#/account`). While accounts are off they run on made-up people and keep changes in `localStorage` key `tandem-social-v1`                                                                                                                                                              |
 | `data/backend.json`, `src/backend.js`, `src/account.js`                 | Real accounts on Supabase: sign in with an emailed code (`#/signin`), join with an invite link (`#/join/<code>`), friends, blocking, reports, leaving and your data. `data/backend.json` stays `{}` until the owner's setup in `docs/accounts-setup.md` is done. The database and its rules are in `supabase/` (see `docs/data-model.md`)                        |
 | `src/log.js`, `src/log.css`                                             | Logging a trip (`#/story/<id>/log`): a click-through mock of "I'm here", catching up a day from photos, and editing and finishing the story. Nothing is saved                                                                                                                                                                                                    |
 | `src/triplog.js`, `src/tlphotos.js`, `src/tlcatch.js`, `src/tlstory.js` | Logging your own trip for real (`#/log`): "I'm here", "Search the whole map" (OpenStreetMap's Nominatim, one search per tap, matched back to guide places by Wikidata id or name), highlight photos shrunk on the phone (IndexedDB), catching up from photos, and each trip as a story that only you can see (`#/story/my-trip-<date>`), kept in `roam-trip-log` |
@@ -28,6 +28,8 @@ no framework and no backend. Your saved places and trips stay in the browser (`l
 | `src/viewers.js`                                                        | Friends who did not travel: the share sheet (each traveller's choice, friends suggested and whose yes they wait for), "Let Maya see the trip?" in Needs you, stories shared with you in the Feed, and loves, comments and "want to go" on a shared story. Design in `docs/viewers.md`                                                                            |
 | `src/plan.js`, `src/plan.css`                                           | Planning a trip together (`#/plan/<id>`, and the "Together" tab of the plan page): the group's route, polls (open or secret), ideas with who would go, bookings with costs, to-dos, packing and notes. Travellers only, through the same send queue as the log. Design in `docs/trip-plan.md`                                                                    |
 | `src/calendar.js`, `src/calendar.css`                                   | The calendar (`#/calendar`): your trips, coming and past, as roads across the days, by month or by year. Two taps on free days start a trip, or put on one you took before (`S.past`). Friends’ trips show only when switched on, and only those shared with you                                                                                                 |
+| `src/pasttrips.js`, `src/pasttrips.css`                                 | Trips you took before the app. A line of plain words ("Rome and Florence, summer 2019") or a pasted list puts them on; `#/calendar/all` is every trip on a map that fills in year by year; each opens to photos picked by hand, places you loved and a word. Kept in `S.past`, with `rough` when only the year, season or month is known                         |
+| `src/keepsake.js`, `src/keepsake.css`                                   | A finished trip to keep or give: one picture (photos, stamps, and a road through each city's skyline) and a small book as a PDF, to read or to print and fold. Drawn on the phone, never sent anywhere. The hosted build serves it as its own file, fetched when first used                                                                                      |
 | `src/trips.js`, `src/trips.css`                                         | Your trips, in the Trip tab, each from plan to log to story. The phone's log splits into trips (a week with nothing logged ends one) and the plan joins the trip it is for, a trip with friends too. A bar on each trip's plan, log and story moves between them, under a row of your trips                                                                      |
 | `src/sw.js`                                                             | Offline helper (service worker, hosted build only): keeps the app shell, city details and photos so the app opens with no signal                                                                                                                                                                                                                                 |
 | `data/world.geojson`                                                    | Country outlines (Natural Earth 1:110m)                                                                                                                                                                                                                                                                                                                          |
@@ -61,7 +63,11 @@ or change a city, edit its JSON file in `data/cities/` (add new cities to `cityO
 
 In the hosted build, each city's long text (practical notes, why-go reasons, visit steps, source
 links and the extra Commons photos) is split into its own `city/<id>.<hash>.json`. `data.*.js` keeps
-everything that lists, search, the map, rankings and budgets need (about 1 MB gzipped instead of 2 MB).
+the cities, `places.*.js` every city's places and their photos: together, everything that lists, search,
+the map, rankings and budgets need. A phone with anything kept on it, and most pages, get both before
+the app starts. On a first visit to home, a city or a shared trip the app starts without the places
+(`placesFirst` in `src/first-look.js`): each city's file carries its own, and all of them follow
+(`loadPlaces`). Code on those pages must not read another city's `items` while `placesDone` is false.
 The app fetches a city's file the first time that city, one of its places or a trip with it opens
 (`withCities` in `src/app/01-core.js`). The field lists are `CITY_DETAIL` and `ITEM_DETAIL` in
 `scripts/build.mjs`: a new field that only the city page or place sheet reads can go there; anything
@@ -120,25 +126,25 @@ layout without changing behaviour; both builds render the same as the original.
 
 `src/app/` holds the app in numbered parts. The build joins them in name order into one script, so they share one scope and can call each other freely. The numbers only fix the order.
 
-| File                    | What is in it                                                                          |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| `01-core.js`            | Guide data lookups, small helpers, saved state, money and photo tags                   |
-| `02-photos.js`          | Photo galleries, the mosaic and carousel, the full-screen photo viewer                 |
-| `03-saving.js`          | Save and add-to-trip buttons, outside map links, the message bar, mini cart and counts |
-| `04-starter-trips.js`   | Ready-made starter trips                                                               |
-| `05-sheets.js`          | Sheets and pop-ups: open, close, back button, swipe down                               |
-| `06-trip.js`            | Saving, the trip, route and day planning, the Trip page                                |
-| `07-saved-and-about.js` | The Saved page and the About and sources page                                          |
-| `08-map.js`             | The Map page                                                                           |
+| File                    | What is in it                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `01-core.js`            | Guide data lookups, small helpers, saved state, money and photo tags                      |
+| `02-photos.js`          | Photo galleries, the mosaic and carousel, the full-screen photo viewer                    |
+| `03-saving.js`          | Save and add-to-trip buttons, outside map links, the message bar, mini cart and counts    |
+| `04-starter-trips.js`   | Ready-made starter trips                                                                  |
+| `05-sheets.js`          | Sheets and pop-ups: open, close, back button, swipe down                                  |
+| `06-trip.js`            | Saving, the trip, route and day planning, the Trip page                                   |
+| `07-saved-and-about.js` | The Saved page and the About and sources page                                             |
+| `08-map.js`             | The Map page                                                                              |
 | `00-keep.js`            | Two tabs at once, saves that fail, places a version does not know (docs/keeping-trips.md) |
-| `09-backup.js`          | Downloads: pins for Google My Maps, and the file picker for a copy                     |
-| `10-router.js`          | Which screen a link opens                                                              |
-| `11-ranking.js`         | Why a place ranks where it does: sources, popularity, dietary notes, stays             |
-| `12-city.js`            | City cards and the City page, with filters and shopping                                |
-| `13-place.js`           | The Place page and "Why it ranks here"                                                 |
-| `14-explore.js`         | The home page: vibes, surprise me, browsing and months                                 |
-| `15-stay.js`            | Adding where you are staying                                                           |
-| `16-events.js`          | Taps, typing and keys, and starting the app                                            |
+| `09-backup.js`          | Downloads: pins for Google My Maps, and the file picker for a copy                        |
+| `10-router.js`          | Which screen a link opens                                                                 |
+| `11-ranking.js`         | Why a place ranks where it does: sources, popularity, dietary notes, stays                |
+| `12-city.js`            | City cards and the City page, with filters and shopping                                   |
+| `13-place.js`           | The Place page and "Why it ranks here"                                                    |
+| `14-explore.js`         | The home page: vibes, surprise me, browsing and months                                    |
+| `15-stay.js`            | Adding where you are staying                                                              |
+| `16-events.js`          | Taps, typing and keys, and starting the app                                               |
 
 A new screen gets its own file. Put it before `16-events.js`, add its link to `10-router.js`, and add it to the `SCREENS` list in `tests/app.test.mjs`.
 

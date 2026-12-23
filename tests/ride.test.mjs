@@ -22,7 +22,9 @@ test('place sheet: whale watching can be rough, Lake Ashi is calm', async () => 
   const t = await page.textContent('.rs-place');
   assert.match(t, /Often rough · 2\.5 h/);
   assert.match(t, /Sit low, in the middle/);
-  await page.click('.rs-place');
+  // Pressed in the page: photos are blocked in tests, and the sheet moving as they give up can
+  // carry the button out from under a mouse press on a slow machine.
+  await page.$eval('.rs-place', (b) => b.click());
   await page.waitForSelector('.rs-sheet');
   assert.match(await page.textContent('.rs-sheet .rs-rows'), /Whale watching/);
   assert.match(await page.textContent('.rs-sheet'), /Pills: 30–60 min before/);

@@ -75,3 +75,11 @@ Look again each year:
 
 Look again each year: the list of entry points for India's e-Visa, Nepal's visa fees, Lumbini's ticket
 (it rose in May 2026), the phone rule at Bodh Gaya, and the date of Buddha Purnima (`fest`).
+
+## When the official advice is not to go
+
+`src/advice.js` shows Canada's advice (level 3 or 4) at the top of the city page and of the Hajj and
+Umrah plans, and as the first row of Ready to go. The words come from `alert` beside `advisory` in
+`data/guide.json`: `updated` (the date on Canada's page), `why`, `avoid`, `know`, `also` (a second
+government). Read the official page again before changing them (`official-advice.yml` prints it), and
+remove `alert` once the level drops below 3. Ticking the row holds until `updated` changes.

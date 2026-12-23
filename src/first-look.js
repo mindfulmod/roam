@@ -3,6 +3,26 @@
 // Runs in the page's head (hosted build only, scripts/build.mjs) and asks for a small file per
 // city, look/<city>.json. The app draws the real page over it (route() in app/10-router.js).
 // On its own: nothing from the app exists yet. Words go in as text, never as HTML.
+//
+// It also decides whether every city's places come before the app (placesFirst). They must when
+// anything is kept on this device, which may name any of them, and for a page that shows places
+// from all over. On a first visit to the pages below the app starts without them (loadPlaces in
+// app/01-core.js; keep the list in step with PLACELESS_PAGES in app/10-router.js).
+window.placesFirst = (() => {
+  if (!/^#?\/?(|(city|t|join|welcome|signin)([/?].*)?|\?.*)$/.test(location.hash)) return true;
+  try {
+    for (let i = 0; i < localStorage.length; i++)
+      if (localStorage.key(i) !== 'roam-atlas-theme') return true;
+  } catch (e) {}
+  return false;
+})();
+if (window.placesFirst) {
+  const l = document.createElement('link');
+  l.rel = 'preload';
+  l.as = 'script';
+  l.href = '__PLACES__';
+  document.head.append(l);
+}
 window.firstLook = (() => {
   const [page, id] = location.hash.replace(/^#\/?/, '').split(/[/?]/);
   // Kept on this phone already (the offline helper runs): the app itself is just as quick.

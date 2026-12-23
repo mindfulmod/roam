@@ -6,13 +6,9 @@
 const TL_STORY = 'my-trip',
   TL_STORY_ID = /^my-trip(?:-(\d{4}-\d{2}-\d{2}|next))?$/;
 
-// Builds the story of trip `r` (a run of the log, trips.js) and makes its photos (kept in
-// IndexedDB) drawable by photoTag.
-async function tlStoryBuild(r) {
-  const stops = r?.stops || [];
-  if (!stops.length) return null;
-  const ids = stops.flatMap((s) => s.photos.map((x) => x.id));
-  await Promise.all(
+// Makes photos kept on this phone (IndexedDB) drawable by photoTag.
+const tlpShow = (ids) =>
+  Promise.all(
     ids.map(async (id) => {
       try {
         if (!tlpUrls[id]) {
@@ -25,6 +21,13 @@ async function tlStoryBuild(r) {
       }
     }),
   );
+// Builds the story of trip `r` (a run of the log, trips.js) and makes its photos (kept in
+// IndexedDB) drawable by photoTag.
+async function tlStoryBuild(r) {
+  const stops = r?.stops || [];
+  if (!stops.length) return null;
+  const ids = stops.flatMap((s) => s.photos.map((x) => x.id));
+  await tlpShow(ids);
   const me = { id: stMe(), name: 'You', color: '#c8501f' },
     now = tlNow(),
     near = (s) => CITIES.filter((c) => c.lat).sort((a, b) => stKm(s, a) - stKm(s, b))[0]?.id || '',
