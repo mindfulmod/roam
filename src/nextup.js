@@ -1,0 +1,192 @@
+// Next up: the one line at the top of Today that answers "what's next, where, and when do we
+// leave?" so nobody has to hold the day in their head, with your tickets beside it and
+// what to bring under it (src/bring.js).
+//
+// The next thing with a time leads once it is near: a ticket (src/tickets.js), the travel day's
+// train (src/moveday.js), the flight home (src/leave.js) or a meeting point (src/groupease.js).
+// Until then it is the next stop you haven't been to. In the evening, tomorrow's first timed thing.
+// It moves on by itself: by the clock, by "I'm here" in the log, by a place ticked as visited, or
+// by its own tick. Drawn again each minute while on the screen; never a sound or a nudge.
+
+const NU_NEAR = 180; // minutes ahead from which a timed thing leads over the next stop
+const NU_GRACE = 10; // still "now" for this long after its time
+const NU_SPARE = 10; // slack on top of the walk or ride
+const NU_STOPS_UNTIL = 19 * 60; // no more "next stop" after this
+let nuTick = null;
+
+const nuMins = (at) => {
+  const [h, m] = at.split(':').map(Number);
+  return h * 60 + m;
+};
+const nuDoneKey = (day) => `tr-nextup:${day}`;
+const nuDone = (day) => lvGet(nuDoneKey(day)).split(',').filter(Boolean);
+
+// Today's stops already behind you: ticked here, ticked as visited, or in today's log.
+function nuBeen(day) {
+  const trip = snShared(),
+    stops = (trip ? tsVisits(trip)?.visits : tlRead().stops) || [];
+  return new Set([
+    ...nuDone(day),
+    ...S.visited,
+    ...stops.filter((s) => s.date === day && !s.away).map((s) => s.place),
+  ]);
+}
+const nuPoint = (p) => (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? p : null);
+
+// Everything with a time on one day of the plan, in minutes after midnight today (offset: 1440
+// for tomorrow). `from` is where you probably set off from, for the leave-by.
+function nuTimed(dates, list, day, offset, from) {
+  const d = list[tpDays(dates.first, day)],
+    out = [];
+  if (!d) return out;
+  const here = d.to || d.city,
+    station = d.to ? TV_TO_STATION + (tvLeg(d.city, d.to)?.gate || TV_SPARE) : 0,
+    home = nuHome(day, dates, d);
+  let train = d.to ? tvTrainAt(day, d.city, d.to) : null,
+    fly = home?.flyAt ?? null;
+  for (const t of tkList().filter((x) => x.day === day && x.at)) {
+    const at = nuMins(t.at),
+      p = nuPoint(validPlace(t.place) ? P[t.place] : null),
+      ev = { at, title: t.title, ico: tkIcon(t), ticket: t };
+    if (t.kind === 'train' && d.to) {
+      // The day's own train: one line, not two. Its time is the ticket's.
+      if (train !== null && Math.abs(at - train) <= 5) train = null;
+      ev.by = at - station;
+    } else if (t.kind === 'flight' && home && Math.abs(at - (home.flyAt % 1440)) <= 5) {
+      fly = null;
+      ev.at = home.flyAt;
+      if (home.ride) ev.by = home.by;
+    } else if (p) {
+      ev.go = p;
+      if (from && from.id !== p.id) ev.by = at - mvLeg(from, p, here).min - NU_SPARE;
+    }
+    out.push(ev);
+  }
+  if (train !== null)
+    out.push({
+      at: train,
+      title: `${tvLeg(d.city, d.to)?.by ? tvNoun(tvLeg(d.city, d.to)) : 'Train'} to ${d.to.name}`,
+      ico: TV_ICON[tvLeg(d.city, d.to)?.by] || 'train',
+      by: train - station,
+    });
+  if (fly !== null)
+    out.push({ at: fly, title: 'Your flight home', ico: 'plane', by: home.ride ? home.by : null });
+  for (const e of out) {
+    e.at += offset;
+    if (e.by != null) e.by = Math.floor(e.by / 5) * 5 + offset;
+  }
+  return out;
+}
+// The flight home, on the trip's last day.
+const nuHome = (day, dates, d) => (day === dates.last && !d.to ? lvPlan(d.city, day) : null);
+
+// The one thing to show: { title, ico, at?, by?, go?, ticket?, place?, when? } or null.
+function nuPick(dates, now = new Date()) {
+  const list = rdDayList(),
+    today = dates.today,
+    d = list[tpDays(dates.first, today)];
+  if (!d) return null;
+  const mins = now.getHours() * 60 + now.getMinutes(),
+    here = d.to || d.city,
+    been = nuBeen(today),
+    items = d.items ? crTodayOrder(d.items, today) : [],
+    stay = nuPoint(S.stays[d.city.id]),
+    last = nuPoint(items.findLast((p) => been.has(p.id))),
+    from = last || stay,
+    events = nuTimed(dates, list, today, 0, from);
+  const trip = geTrip(),
+    meet = trip && geMeetNow(plView(trip));
+  if (meet) {
+    const p = validPlace(meet.place) ? P[meet.place] : null;
+    const go = nuPoint(p || (meet.lat !== null ? { lat: meet.lat, lon: meet.lng } : null));
+    events.push({
+      at: tpDays(today, meet.day) * 1440 + nuMins(meet.at),
+      title: `Meet at ${meet.label}`,
+      ico: 'friends',
+      go,
+    });
+  }
+  events.sort((a, b) => a.at - b.at);
+  const next = events.find((e) => e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)));
+  if (next && Math.min(next.by ?? next.at, next.at) - mins <= NU_NEAR) return next;
+  const stop = mins < NU_STOPS_UNTIL && items.find((p) => !been.has(p.id) && !crShutOn(p, today));
+  if (stop)
+    return {
+      title: stop.name,
+      ico: 'pin',
+      place: stop.id,
+      go: nuPoint(stop),
+      way: from && nuPoint(stop) ? mvLegWords(mvLeg(from, stop, here)) : '',
+      later: next && next.at < 1440 ? next : null,
+    };
+  if (next) return next;
+  if (mins < 17 * 60) return null;
+  const day = new Date(today + 'T12:00:00Z');
+  day.setUTCDate(day.getUTCDate() + 1);
+  const iso = day.toISOString().slice(0, 10),
+    then = list[tpDays(dates.first, iso)];
+  if (!then) return null;
+  const base = nuPoint(S.stays[then.city.id]);
+  return nuTimed(dates, list, iso, 1440, base).sort((a, b) => a.at - b.at)[0] || null;
+}
+const nuId = (e) => (e.ticket ? e.ticket.id : `${e.ico}${e.at}`);
+
+function nuHtml() {
+  const dates = rdDates();
+  if (!dates || dates.today < dates.first || dates.today > dates.last) return '';
+  const e = nuPick(dates),
+    now = new Date(),
+    mins = now.getHours() * 60 + now.getMinutes(),
+    n = tkList().filter((t) => !t.day || t.day >= dates.today).length,
+    pouch = (wide) =>
+      `<button type="button" class="nu-pouch${wide ? ' wide' : ''}" data-action="tk-pouch">${icon('ticket')}<span>Tickets</span>${n && wide ? `<small>${n}</small>` : ''}</button>`;
+  clearTimeout(nuTick);
+  nuTick = setTimeout(nuRefresh, 60e3 - (Date.now() % 60e3) + 50);
+  if (!e) return `<div class="nu" id="nu">${pouch(true)}</div>`;
+  const far = e.at >= 1440,
+    leave = e.by != null && e.by > mins - NU_GRACE,
+    words = e.place
+      ? [e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
+      : [
+          `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
+          leave && (e.by <= mins ? 'time to go' : `leave by ${lvClock(e.by)}`),
+        ],
+    line = words.filter(Boolean).join(' · '),
+    body = `<span class="nu-ico">${icon(e.ico)}</span><span class="nu-t"><small>Next up</small><b>${esc(e.title)}</b>${line ? `<span class="nu-when${e.by != null && leave && e.by - mins <= 15 ? ' soon' : ''}">${esc(line)}</span>` : ''}</span>`;
+  return `<div class="nu" id="nu" role="group" aria-label="Next up">${
+    e.ticket
+      ? `<button type="button" class="nu-main" data-action="tk-show" data-id="${e.ticket.id}">${body}</button>`
+      : e.place
+        ? `<button type="button" class="nu-main" data-action="place" data-id="${esc(e.place)}">${body}</button>`
+        : `<div class="nu-main">${body}</div>`
+  }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([e.place || nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="Done, show what's next">${icon('check')}<span>Done</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+}
+// Only this line, so nothing else on the page moves or folds.
+function nuRefresh() {
+  const box = $('#nu');
+  if (!box) return;
+  // Someone is typing what to bring: leave the line alone until they are done.
+  if (box.querySelector('.br-form input')?.value) return;
+  const inside = box.contains(document.activeElement) && document.activeElement.dataset.action;
+  box.outerHTML = nuHtml();
+  if (inside) $(`#nu [data-action="${inside}"]`)?.focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action="nu-done"]');
+  if (!b) return;
+  const day = tlToday(),
+    was = lvGet(nuDoneKey(day));
+  lvSet(nuDoneKey(day), [...nuDone(day), b.dataset.id].join(','));
+  brDraw();
+  toast('Done. On to the next.', {
+    label: 'Undo',
+    run() {
+      lvSet(nuDoneKey(day), was);
+      brDraw();
+    },
+  });
+});
+// Back from another app or a locked phone: the minute may have moved on a lot.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) nuRefresh();
+});

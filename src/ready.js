@@ -40,6 +40,7 @@ const RD_DUE = {
   pollen: 7,
   away: 14,
   planb: 7,
+  tickets: 10,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -204,6 +205,8 @@ function rdItems() {
   // Find My, a second card, a paper copy: if the phone is lost (src/planb.js).
   const planb = typeof pbReadyRow === 'function' ? pbReadyRow() : null;
   if (planb) rows.push(planb);
+  // QR codes and bookings, gathered on this phone (src/tickets.js).
+  rows.push(tkReadyRow());
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -410,7 +413,7 @@ function rdTodayHtml(dates) {
   // What matters at this hour leads; the rest waits, folded, in "More for today".
   const { now, more } = rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${stops}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
   )}${geTodayHtml()}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${i === 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;

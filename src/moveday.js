@@ -222,6 +222,8 @@ function tvTilesHtml(a, b, date) {
           o?.more || (l.seat === 'both' ? 'Free cars too' : ''),
           o?.now,
         ),
+    // Smart EX: every seat has its own code, read at the exit too, so one phone can't carry them all.
+    l.opens === 'ex' && tile('ticket', 'QR tickets', 'One each', 'You need it to get out too'),
     l.big && k.big && tile('bag', 'Big suitcase', 'Book bag space', 'Over 160 cm in all'),
     l.gate &&
       tile(
