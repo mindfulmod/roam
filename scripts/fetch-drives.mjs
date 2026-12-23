@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const UA = 'TandemRoads/2.0 (https://github.com/mindfulmod/roam)';
+const UA = 'weekend-drive-times/1.0';
 const HOST = 'https://routing.openstreetmap.de/routed-car';
 const NEAR_KM = 650, // as the crow flies: further than this is no weekend drive
   MAX_MIN = 420;

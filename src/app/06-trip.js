@@ -687,6 +687,7 @@ function tripShareTab() {
 }
 function renderTrip() {
   headerActive('trip');
+  if (asOpen()) return;
   const wait = () =>
     location.hash.startsWith('#/trip') && !$('.trippage') && ($('#app').innerHTML = loadingPage());
   if (!withCities(S.trip, renderTrip, wait)) return;

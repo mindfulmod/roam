@@ -1149,41 +1149,39 @@ window.addEventListener('popstate', () => {
 });
 let stOpener = null;
 // "Plan something like this": the story's cities become your plan, in the order the trip went
-// and with as many days in each. A plan you already have is replaced or added to, as you choose,
-// and either way it can be undone.
+// and with as many days in each. A plan you already have waits (aside.js) or gets these cities at its
+// end, as you choose, and either way it can be undone.
 function storyPlanLike(mode) {
   const m = storyNow,
     cities = m.cityIds.filter(validCity);
   if (!cities.length) return;
   if (!mode && S.trip.length)
     return showModal(
-      `<div class="modalcontent"><h2 id="modal-heading">You already have a trip planned</h2><p class="muted">Your trip has ${S.trip.length} ${S.trip.length === 1 ? 'city' : 'cities'}. Replace it with the ${cities.length === 1 ? 'city' : `${cities.length} cities`} of this one, or add ${cities.length === 1 ? 'it' : 'them'} to the end of yours?</p><div class="actions"><button class="btn" data-action="story-plan" data-mode="replace">Replace my trip</button><button class="btn light" data-action="story-plan" data-mode="add">Add to my trip</button></div><p class="filter-note">Either way, your saved places and notes stay.</p></div>`,
+      `<div class="modalcontent"><h2 id="modal-heading">You already have a trip planned</h2><p class="muted">Your trip has ${S.trip.length} ${S.trip.length === 1 ? 'city' : 'cities'}. Keep both, or add the ${cities.length === 1 ? 'city' : `${cities.length} cities`} of this one to the end of yours?</p><div class="actions"><button class="btn" data-action="story-plan" data-mode="replace">Keep both</button><button class="btn light" data-action="story-plan" data-mode="add">Add to my trip</button></div><p class="filter-note">Either way, your saved places and notes stay.</p></div>`,
       'Plan something like this',
     );
   const days = (c) =>
       Math.min(21, new Set(m.stops.filter((s) => s.cityId === c).map((s) => s.day)).size),
-    was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with },
+    was = { trip: S.trip, days: { ...S.days } },
     fresh = mode === 'add' ? cities.filter((c) => !S.trip.includes(c)) : cities;
   closeModal();
   location.hash = '#/trip';
   if (!fresh.length) return toast('Its cities are in your trip already.');
-  if (mode === 'add') S.trip = [...S.trip, ...fresh];
-  else Object.assign(S, { trip: [...cities], startDate: '', with: '' });
+  if (mode !== 'add') {
+    const plan = { trip: [...cities], days: Object.fromEntries(cities.map((c) => [c, days(c)])) };
+    return asStart(plan, 'Your trip follows this one now. Make it your own.');
+  }
+  S.trip = [...S.trip, ...fresh];
   for (const c of fresh) S.days[c] = days(c);
   persist();
-  toast(
-    mode === 'add'
-      ? 'Its cities are now at the end of your trip.'
-      : 'Your trip follows this one now. Make it your own.',
-    {
-      label: 'Undo',
-      run() {
-        Object.assign(S, was);
-        persist();
-        route();
-      },
+  toast('Its cities are now at the end of your trip.', {
+    label: 'Undo',
+    run() {
+      Object.assign(S, was);
+      persist();
+      route();
     },
-  );
+  });
 }
 function storyAudience() {
   const { st } = storyNow;
