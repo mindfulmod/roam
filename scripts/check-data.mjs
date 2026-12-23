@@ -2191,6 +2191,28 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// The Buddhist circuit (data/buddha.json, src/circuit.js): real cities and places, known sources.
+{
+  const c = await readJson('data/buddha.json'),
+    src = (w, x) => {
+      if (!x?.length) err(`buddha ${w}: no source`);
+      for (const k of x || []) if (!c.src[k]) err(`buddha ${w}: unknown source ${k}`);
+    };
+  for (const [id, s] of Object.entries(c.stages)) {
+    const { items } = await readJson(`data/cities/${id}.json`);
+    if (!items.some((p) => p.id === s.at)) err(`buddha ${id}: unknown place ${s.at}`);
+    src(id, s.src);
+  }
+  for (const [k, w] of Object.entries(c.ways))
+    for (const [id, n] of w.stops) if (!c.stages[id] || !(n > 0)) err(`buddha ${k}: ${id}`);
+  for (const b of [...c.day, ...c.pack, ...c.packNepal]) if (!c.kit[b]) err(`buddha: unknown ${b}`);
+  for (const x of c.before) {
+    if (!(x.by > 0)) err(`buddha ${x.id}: by when?`);
+    if (x.src) src(x.id, x.src);
+  }
+  src('rules', c.rulesSrc);
+}
+
 // The pilgrim walks (src/walks.js): stages that join up, end where they should and are long enough
 // to count, each with a source.
 for (const walk of ['camino', 'kumano', 'shikoku']) {

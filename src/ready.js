@@ -110,7 +110,7 @@ function rdItems() {
   const rite = jnReadyRow();
   if (rite) rows.push(rite);
   // A pilgrim walk on the trip: beds, trains, what to practise (src/walks.js).
-  rows.push(...cmnReadyRows());
+  rows.push(...cmnReadyRows(), ...crcReadyRows());
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
