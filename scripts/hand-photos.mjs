@@ -346,9 +346,9 @@ const want =
 want.unshift(...(request.extraCandidates || []));
 const cands = {};
 const extra = request.queries || {};
-// A slow day at Commons must not eat the whole run: after an hour of searching, draw what was found
+// A slow day at Commons must not eat the whole run: after 140 minutes of searching, draw what was found
 // (the log names the places left for the next run).
-const searchEnd = Date.now() + 60 * 60 * 1000;
+const searchEnd = Date.now() + 140 * 60 * 1000;
 for (const id of want) {
   if (Date.now() > searchEnd) {
     log.push(`${id}: not searched, out of time`);
