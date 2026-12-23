@@ -30,7 +30,8 @@ function wkDays(cid) {
       d.setDate(d.getDate() + n);
       return wkIso(d);
     },
-    before = S.trip.slice(0, at).reduce((n, id) => n + (S.days[id] || C[id].days), 0),
+    // Each move between two cities is a day of its own.
+    before = S.trip.slice(0, at).reduce((n, id) => n + (S.days[id] || C[id].days) + 1, 0),
     last = day(before + (S.days[cid] || C[cid].days) - 1);
   return last < today ? [today, today] : [day(before), last];
 }

@@ -52,6 +52,11 @@ working with no signal.
   Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the
   day's train or flight. One for a place the guide does not know can be given an address ("Where is
   it?", Photon, one search a tap), kept as `spot`, so it gets a "Go" and a leave-by too.
+- **What a ticket settles** (`tkTrip`, `tkFlights`, `tkBed`, `tkRides`, `tkToBook` in `src/tickets.js`): a
+  booking kept here ticks off its row in the Book step and Ready to go, takes its sight out of "must
+  book", and shows its time on the day plan. Only this trip's tickets count, so an older trip's do not.
+  A trip with no dates, or moved away from its bookings, is offered the first night booked (else the
+  first flight) as its first day; it is never set without a tap.
 - **Paste a booking** (`src/booking.js`): copy a flight, train, hotel, table or entry confirmation,
   paste it, check it, keep it. `cfRead` works it out on the phone by rules: no server, no AI, and
   the text is never stored. "Find on the map" is its own tap and sends only the address or name.

@@ -315,13 +315,26 @@ function ptDraw() {
           : g.when
             ? `${ptLabel(g.when)}: which city?`
             : '';
-  $('#pt-go').innerHTML = ready
-    ? `<button class="btn cl-save" data-action="pt-save">${icon('check')}<span>${esc(names)} · ${esc(ptLabel(g.when))}</span></button>`
-    : ask
-      ? `<p class="pt-ask" role="status">${esc(ask)}</p>`
-      : ptNow.done.length
-        ? `<button class="btn cl-save" data-action="pt-end">See them on your map</button>`
-        : '';
+  // Already logged in the app: the same trip twice would count twice on the map.
+  const logged =
+    ready &&
+    !ptNow.edit &&
+    clMine().find(
+      (t) =>
+        t.src?.run &&
+        t.from <= g.when.to &&
+        t.to >= g.when.from &&
+        g.ids.every((id) => [...t.days.values()].some((x) => x.city === id)),
+    );
+  $('#pt-go').innerHTML = logged
+    ? `<p class="pt-ask" role="status">${icon('check')} You logged this trip, it’s on your map</p>`
+    : ready
+      ? `<button class="btn cl-save" data-action="pt-save">${icon('check')}<span>${esc(names)} · ${esc(ptLabel(g.when))}</span></button>`
+      : ask
+        ? `<p class="pt-ask" role="status">${esc(ask)}</p>`
+        : ptNow.done.length
+          ? `<button class="btn cl-save" data-action="pt-end">See them on your map</button>`
+          : '';
   $('#pt-found').innerHTML = list.length
     ? list
         .map((c) => {
