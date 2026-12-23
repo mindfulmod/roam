@@ -234,3 +234,33 @@ test('signed in, your profile carries your map; a friend’s never does', async 
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('a trip logged in the app is not put on a second time by hand', async () => {
+  const page = await open({}, '#/calendar/all');
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'roam-trip-log',
+      JSON.stringify({
+        v: 1,
+        stops: [
+          {
+            uid: 'a1',
+            date: '2026-05-02',
+            in: '09:00',
+            out: '11:00',
+            place: 'rome-vatican-museums',
+          },
+        ],
+      }),
+    ),
+  );
+  await page.reload();
+  await go(page, '#/calendar/all');
+  await tap(page, '[data-action="pt-add"]');
+  await page.fill('#pt-q', 'Rome May 2026');
+  await page.waitForSelector('.pt-ask');
+  assert.match(await page.innerText('.pt-ask'), /You logged this trip/);
+  await page.fill('#pt-q', 'Rome May 2025');
+  await page.waitForSelector('[data-action="pt-save"]');
+  await page.context().close();
+});

@@ -210,3 +210,109 @@ test('bring: your own thing, going without, and nothing left over the next day',
   await page.waitForSelector('#br-flag', { state: 'detached' });
   await page.close();
 });
+
+test('what is kept is booked: the Book step, Ready to go and the days all say so', async () => {
+  const page = await today('2027-07-11T10:00:00', {
+    tickets: [
+      ticket({
+        id: 'tflight1',
+        kind: 'flight',
+        title: 'Flight AC 1',
+        day: '2027-07-09',
+        at: '13:00',
+      }),
+      ticket({ id: 'tsleep01', kind: 'stay', title: 'Gion inn', day: '2027-07-13', at: '' }),
+      ticket({
+        id: 'ttrain01',
+        kind: 'train',
+        title: 'Nozomi 225',
+        day: '2027-07-13',
+        at: '10:33',
+      }),
+      ticket({
+        id: 'tplace01',
+        title: 'Fushimi Inari',
+        place: 'kyoto-fushimi',
+        day: '2027-07-14',
+        at: '09:00',
+      }),
+      // From a trip before this one: settles nothing here.
+      ticket({ id: 'tolder01', title: 'Kiyomizu', place: 'kyoto-kiyomizu', day: '2025-05-01' }),
+    ],
+  });
+  const got = await page.evaluate(() => {
+    const step = () =>
+        psSteps()
+          .at(-1)
+          .book.map((b) => [b.id, b.done, b.kept || '']),
+      one = step(),
+      list = tkList();
+    tkWrite([
+      ...list,
+      { id: 'tflight2', kind: 'flight', title: 'Flight AC 2', day: '2027-07-15', at: '17:00' },
+    ]);
+    const box = document.createElement('div');
+    box.innerHTML = buildDaysHtml();
+    const at = (n) => box.querySelectorAll('.daycard')[n - 1];
+    return {
+      one,
+      both: step()[0],
+      beds: [tkBed('tokyo'), tkBed('kyoto')],
+      ready: rdItems()
+        .filter((r) => ['flights', 'stays', 'seats'].includes(r.id))
+        .map((r) => [r.id, r.done, r.short]),
+      held: Boolean(tkFor('kyoto-fushimi')),
+      old: Boolean(tkFor('kyoto-kiyomizu')),
+      move: at(4).querySelector('.tk-pill').textContent,
+      peek: at(5).querySelector('.tk-peek').textContent,
+      stop: at(5).querySelector('.day-stop .tk-pill').textContent,
+    };
+  });
+  assert.deepEqual(got.one[0], ['rd-flights', false, 'Flight home still to book']);
+  assert.deepEqual(got.one[1], ['rd-stays', true, 'Every city set']);
+  assert.deepEqual(got.one.at(-1), ['pl-trains', true, 'Tickets kept']);
+  assert.deepEqual(got.both, ['rd-flights', true, 'Both flights kept']);
+  assert.deepEqual(got.beds, ['Hotel Gracery', 'Gion inn']);
+  assert.deepEqual(got.ready, [
+    ['flights', true, 'Both flights kept'],
+    ['stays', true, 'Every city set'],
+    ['seats', true, 'Tickets kept'],
+  ]);
+  assert.ok(got.held);
+  assert.ok(!got.old, 'an earlier trip’s ticket is not this one’s');
+  assert.equal(got.move, 'Nozomi 225 · 10:33 am');
+  assert.equal(got.peek, '9:00 am Fushimi Inari');
+  assert.equal(got.stop, '9:00 am');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('tickets with days offer the first day to a trip that has none', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...STATE, startDate: '' },
+    hash: '#/trip',
+  });
+  await page.clock.install({ time: new Date('2027-02-01T10:00:00') });
+  await page.evaluate(
+    (l) => localStorage.setItem('tr-tickets', JSON.stringify(l)),
+    [
+      ticket({ id: 'tolder01', kind: 'stay', title: 'Last year', day: '2026-05-01', at: '' }),
+      ticket({ id: 'tflight1', kind: 'flight', title: 'Flight', day: '2027-07-09', at: '13:00' }),
+      ticket({ id: 'tsleep01', kind: 'stay', title: 'Shinjuku inn', day: '2027-07-10', at: '' }),
+      ticket({ id: 'ttrain01', kind: 'train', title: 'Nozomi', day: '2027-07-13', at: '10:33' }),
+    ],
+  );
+  await page.reload();
+  await page.click('.ps-card [data-action="tk-start"]');
+  await page.waitForFunction(() => S.startDate === '2027-07-10');
+  const got = await page.evaluate(() => ({
+    offer: tkStart(),
+    train: lvGet(tvTimeKey('2027-07-13', C.tokyo, C.kyoto)),
+    kept: JSON.parse(localStorage.getItem('roam-atlas-v1')).startDate,
+    // Moved to where the hotel is outside it, it is offered again.
+    moved: ((S.startDate = '2027-08-01'), tkStart()?.day),
+  }));
+  assert.deepEqual(got, { offer: null, train: '10:33', kept: '2027-07-10', moved: '2027-07-10' });
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

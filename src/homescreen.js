@@ -99,9 +99,11 @@ async function hsFileTap() {
 }
 
 // ---------------------------------------------------------------- in the app: bring it in
-// On an iPhone's icon with no trip yet.
+// On an iPhone's icon with no trip yet. After a first trip here, it was planned here.
+const hsUsed = () =>
+  S.trip.length || S.past.length || tkList().length || /"uid"/.test(lvGet(TL_KEY) || '');
 function hsBringHtml() {
-  if (!hsApp() || !hsIos() || S.trip.length || lvGet(HS_KEY)) return '';
+  if (!hsApp() || !hsIos() || lvGet(HS_KEY) || hsUsed()) return '';
   return `<section class="hs-offer hs-bring" aria-label="Bring your trip"><span class="hs-ico">${icon('route')}</span><p><b>Planned a trip in Safari?</b><small>Copy it there, then paste it here.</small></p><div class="hs-acts"><button type="button" class="btn small" data-action="hs-paste">Paste my trip</button><button type="button" class="btn light small" data-action="import">Open the file</button><button type="button" class="btn text small" data-action="hs-none">No</button></div></section>`;
 }
 async function hsPaste() {

@@ -105,7 +105,8 @@ const rdCash = (cur) => priceFmt(0, cur).replace(/[\d.,\s]/g, '');
 function rdItems() {
   const k = rdCountries(),
     rows = [];
-  const add = (id, ico, title, short, more = '') => rows.push({ id, ico, title, short, more });
+  const add = (id, ico, title, short, more = '', auto = false) =>
+    rows.push({ id, ico, title, short, more, auto });
   // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
   const border = enReadyRows();
   // Hajj or Umrah on the trip: booking, visa, vaccine, each by its date (src/journey.js).
@@ -117,7 +118,16 @@ function rdItems() {
   rows.push(...cmnReadyRows(), ...crcReadyRows());
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
-  add('flights', 'plane', 'Flights', '2–3 months before');
+  // Tickets kept here are booked already (src/tickets.js).
+  const flights = tkFlights();
+  add(
+    'flights',
+    'plane',
+    'Flights',
+    TK_FLIGHTS[flights] || '2–3 months before',
+    '',
+    flights === 'both',
+  );
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
   if (kids) rows.push(kids);
@@ -126,7 +136,7 @@ function rdItems() {
   if (assist) rows.push(assist);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
-    booked = beds.filter((id) => S.stays[id]);
+    booked = beds.filter((id) => tkBed(id));
   if (beds.length)
     add(
       'stays',
@@ -138,14 +148,18 @@ function rdItems() {
       `<ul class="rd-beds">${beds
         .map(
           (id) =>
-            `<li>${S.stays[id] ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${S.stays[id] ? `<span>${esc(S.stays[id].label)}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
+            `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
         )
         .join('')}</ul>`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
-    must = places.filter(rdMust),
-    worth = places.filter((p) => p.reservation === 'Recommended');
-  if (must.length || worth.length) {
+    all = places.filter((p) => rdMust(p) || p.reservation === 'Recommended'),
+    left = tkToBook(all),
+    must = left.filter(rdMust),
+    worth = left.filter((p) => !rdMust(p));
+  if (!left.length && all.some((p) => tkFor(p.id)))
+    add('book', 'calendar', 'Book ahead', 'Tickets kept', '', true);
+  else if (left.length) {
     const link = (p) =>
       `<button class="inline-link" data-action="place" data-id="${p.id}">${esc(p.name)}</button>`;
     add(
