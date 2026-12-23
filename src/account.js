@@ -123,6 +123,7 @@ function acctPage(nav, title, draw) {
       $('#app').innerHTML = ACCT.member ? draw(ACCT) : acctNotMember();
       socHeader();
       tlpFill($('#app'));
+      accountDrawn();
       if (nav === 'feed') socFeedReady();
     };
   if (ACCT) paint();
@@ -418,7 +419,7 @@ function renderWelcome() {
         .map(([i, h]) => `<li>${icon(i)}<strong>${h}</strong></li>`)
         .join('') +
       `</ol>` +
-      `<details class="soc-set acct-about"><summary><span><strong>Add a little about you</strong><small>Optional. Friends see it.</small></span>${icon('down')}</summary><div class="soc-fields"><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(a.me?.home || '')}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(a.me?.line || '')}" autocomplete="off" placeholder="Slow mornings, long walks"></div></div></details>` +
+      `<details class="soc-set acct-about"><summary><span><strong>Add a little about you</strong><small>Optional. Friends see it.</small></span>${icon('down')}</summary><div class="soc-fields"><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(a.me?.home || '')}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><textarea id="acct-f-line" data-acct-field="line" maxlength="160" class="grow1" rows="1" autocomplete="off" placeholder="Slow mornings, long walks">${esc(a.me?.line || '')}</textarea></div></div></details>` +
       `<div class="soc-need-acts acct-welcome-go"><a class="btn" href="#/">Start exploring</a><a class="btn ghost" href="#/feed">Go to the feed</a></div></div>`
     );
   });
@@ -575,7 +576,7 @@ function acctAccount() {
       `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div></header>` +
       acctLeavingNote(a) +
       `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Saved places stay</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div><div class="soc-row"><span><strong>Lost a phone?</strong><small>Signs out every device within an hour</small></span><button class="btn small ghost" data-action="acct-signout" data-all="1">Sign out everywhere</button></div></section>` +
-      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
+      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><textarea id="acct-f-line" data-acct-field="line" maxlength="160" class="grow1" rows="1" autocomplete="off">${esc(me.line)}</textarea></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><textarea id="acct-f-style" data-acct-field="style" maxlength="120" class="grow1" rows="1" autocomplete="off">${esc(me.style.join(', '))}</textarea><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
       `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">${icon('link')} Invite links only</p>${
         acctNeeds().length
           ? `<div class="soc-needlist">${acctNeeds().map(acctNeedHtml).join('')}</div>`
@@ -722,6 +723,7 @@ async function acctDownload() {
   toast('Downloaded.');
 }
 async function acctSaveField(key, value) {
+  value = wuOneLine(value);
   const id = bkMyId();
   let r;
   if (key === 'style') {

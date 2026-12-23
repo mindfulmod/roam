@@ -76,7 +76,10 @@ test('ideas: a long path folds and Show more adds the rest', async () => {
   await go(page, '#/feel/northern-lights?m=7');
   await page.waitForSelector('.feelpage .feelcard');
   assert.equal(await page.locator('.fp-grid-later').count(), 0);
-  assert.doesNotMatch(await page.locator('.fp-head p').innerText(), /July/);
+  assert.match(
+    await page.locator('.fp-head p').innerText(),
+    /Not the season in July, best Sep–Mar/,
+  );
   assert.match(await page.locator('.feelcard .city-rankpill').first().innerText(), /Sep–Mar/);
   await go(page, '#/feel/no-such-feel');
   await page.waitForFunction(() => location.hash === '#/');
