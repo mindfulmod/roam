@@ -213,6 +213,7 @@ for (const id of meta.cityOrder) {
     );
   const C_KEYS = [
     'advisory',
+    'alert',
     'english',
     'water',
     'pay',
@@ -238,6 +239,13 @@ for (const id of meta.cityOrder) {
       ['advisory', 4],
     ])
       if (g[x]) scale(`${k}.${x}`, g[x], m);
+    if (g.alert) {
+      const a = g.alert,
+        day = /^20\d\d-\d\d-\d\d$/;
+      if (!(g.advisory?.[0] >= 3)) err(`guide ${k}: alert is only for advice level 3 or 4`);
+      if (!day.test(a.updated) || !a.why) err(`guide ${k}: alert needs updated and why`);
+      if (a.also && !/^https:/.test(a.also[1])) err(`guide ${k}: alert.also needs a link`);
+    }
     if (g.drive && !['L', 'R'].includes(g.drive)) err(`guide ${k}: drive is L or R`);
     srcs(k, g.sources);
   }

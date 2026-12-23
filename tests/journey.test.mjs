@@ -370,3 +370,40 @@ test('the Buddhist circuit joins a trip to India, and its places lead their firs
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('advice not to go comes before anything to book: planner, city page, Ready to go', async () => {
+  const page = await openApp(browser, origin, { hash: '#/journey/hajj' });
+  for (const hash of ['#/journey/hajj', '#/journey/umrah']) {
+    await go(page, hash);
+    const strip = await page.innerText('.jn-page .ad-strip[open]');
+    assert.match(strip, /avoid non-essential travel to Saudi Arabia/);
+    assert.match(strip, /Riyadh and Dammam airports/);
+    assert.match(strip, /Insurance: many policies don’t pay/);
+    assert.match(strip, /updated 6 December 2026/);
+    const above = await page.evaluate(
+      () =>
+        document.querySelector('.ad-strip').getBoundingClientRect().top <
+        document.querySelector('.jn-before').getBoundingClientRect().top,
+    );
+    assert.ok(above, 'read before the booking steps');
+  }
+  for (const id of ['mecca', 'medina', 'riyadh', 'jeddah', 'alula']) {
+    await go(page, `#/city/${id}`);
+    assert.match(await page.innerText('.citypage > .ad-strip'), /Canada’s advice/);
+  }
+  // Where the advice is ordinary care, there is no strip.
+  await go(page, '#/city/kyoto');
+  assert.equal(await page.locator('.ad-strip').count(), 0);
+  // On a trip it leads Ready to go and stays marked until it is ticked as read.
+  const rows = await page.evaluate(() => {
+    S.trip = ['mecca'];
+    S.startDate = '2027-02-01';
+    const [first] = rdItems(),
+      before = first.warn;
+    S.checklist.push('rd-' + first.id);
+    return [first.title, before, rdItems()[0].warn];
+  });
+  assert.deepEqual(rows, ['Read the advice for Saudi Arabia', true, false]);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
