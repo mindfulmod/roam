@@ -1924,7 +1924,7 @@ for (const id of meta.cityOrder) {
     for (const k of ['from', 'to']) if (v[k] != null && !isDay(v[k])) err(`${w}: ${k} ${v[k]}`);
     if (v.from && v.to && v.from > v.to) err(`${w}: from is after to`);
     if (v.to && v.to < today) warn(`${w}: over since ${v.to}, take it out`);
-    if (v.until && !v.to) err(`${w}: until needs a to date, so it can end`);
+    if (v.until && !v.to && !v.good) err(`${w}: until needs a to date, so it can end`);
     if (v.until && v.until.length > 24) err(`${w}: until, 24 at most`);
     if (typeof v.what !== 'string' || !v.what || v.what.length > 120)
       err(`${w}: what, 120 at most`);

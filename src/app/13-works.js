@@ -7,7 +7,7 @@
 //   from/to  first and last closed day (YYYY-MM-DD); no `to` = no date to reopen yet
 //   until    how the reopening is said when only a season is known ("spring 2028")
 //   part     the place stays open, one part of it is shut or covered
-//   good     it closes for good at `from`
+//   good     it closes for good at `from` (`until` says it in words: "end of 2027")
 //
 // Shown on the place sheet, as a pill on the place's card and in the day plan; the starting plan
 // leaves out a place that will be shut, and Today counts it as shut (crShutOn in src/crowd.js).
@@ -50,7 +50,10 @@ function wkWords(w, date) {
     end = w.until || (w.to ? wkDate(w.to) : '');
   if (w.part)
     return now ? `Works${end ? ' until ' + end : ' under way'}` : `Works from ${wkDate(w.from)}`;
-  if (w.good) return now ? 'Closed for good' : `Closes for good ${wkDate(w.from)}`;
+  if (w.good)
+    return now
+      ? 'Closed for good'
+      : `Closes for good ${w.until ? 'at the ' + w.until : wkDate(w.from)}`;
   if (now) return end ? `Closed until ${end}` : 'Closed for now';
   return `Closes ${wkDate(w.from)}`;
 }

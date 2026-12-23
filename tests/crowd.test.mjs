@@ -71,12 +71,9 @@ test('crowds: Today order, shut stop, place sheet tiles and a calmer place', asy
   assert.ok(!(await page.$('.modal .g-crowd .meter i.on:nth-child(2)')), 'Yanaka is calm');
   // Shut most of the week: the open days, Monday first.
   const words = await page.evaluate(() =>
-    [
-      [1, 2, 3, 4],
-      [1, 2, 3, 5],
-    ].map((shut) => crShutWords({ crowd: { shut } })),
+    [[1, 2, 3, 4], [1, 2, 3, 5], [2]].map((shut) => crShutWords({ crowd: { shut } })),
   );
-  assert.deepEqual(words, ['Fri–Sun', 'Thu, Sat & Sun']);
+  assert.deepEqual(words, ['Fri–Sun', 'Thu, Sat & Sun', 'Tuesdays']);
   assert.deepEqual(errors, []);
   await page.close();
 });
