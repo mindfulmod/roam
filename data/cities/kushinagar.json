@@ -74,8 +74,8 @@
       "id": "kushinagar-mahaparinirvana",
       "name": "Mahaparinirvana Temple",
       "kind": "see",
-      "lat": 26.7395,
-      "lon": 83.8889,
+      "lat": 26.741,
+      "lon": 83.888,
       "wiki": "Parinirvana Stupa",
       "summary": "A calm white temple around a 6-metre reclining Buddha, carved from a single block about 1,500 years ago, in a park of old monastery ruins.",
       "expect": "Open sunrise to sunset. Shoes off, and quiet inside.",
@@ -116,14 +116,22 @@
         "Open sunrise to sunset. Shoes off, and quiet inside.",
         "Walk around the image slowly, clockwise, with the pilgrims. The face seems to change from each end."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 10527,
+          "period": "202512-202611",
+          "title": "Parinirvana Stupa",
+          "url": "https://en.wikipedia.org/wiki/Parinirvana_Stupa",
+          "checked": "2026-12-23"
+        }
+      }
     },
     {
       "id": "kushinagar-ramabhar",
       "name": "Ramabhar Stupa",
       "kind": "see",
-      "lat": 26.7322,
-      "lon": 83.904,
+      "lat": 26.73598,
+      "lon": 83.90494,
       "wiki": "Ramabhar Stupa",
       "summary": "A great mound of ancient brick, about 15 metres high, on the spot where the Buddha is believed to have been cremated.",
       "expect": "Little shade; about 1.5 km from the main temple.",
@@ -162,15 +170,14 @@
       "tradeoffs": [
         "Little shade; about 1.5 km from the main temple.",
         "Come towards sunset, when groups chant here."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "kushinagar-matha-kuar",
       "name": "Matha Kuar Shrine",
       "kind": "see",
-      "lat": 26.7386,
-      "lon": 83.8856,
+      "lat": 26.73756,
+      "lon": 83.88804,
       "wiki": "Kushinagar",
       "summary": "A small shrine with a tall Buddha of blue-black stone, near the spot linked to his last sermon.",
       "expect": "Tiny; a few minutes is enough.",
@@ -209,8 +216,7 @@
       "tradeoffs": [
         "Tiny; a few minutes is enough.",
         "It is a short walk from the main temple."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "kushinagar-world-temples",
@@ -477,5 +483,11 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-23",
+  "wikidata": "Q825673",
+  "local": {
+    "name": "कुशीनगर",
+    "lang": "hi"
+  }
 }
