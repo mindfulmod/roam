@@ -106,6 +106,7 @@ export const FEATURE_FILES = [
   'src/compare.js',
   'src/duel.js',
   'src/ideas.js',
+  'src/practical-fit.js',
   'src/practical.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they go in a second
@@ -202,6 +203,7 @@ export const LATE_FILES = [
   'src/saved.js',
   'src/compare.js',
   'src/duel.js',
+  'src/practical-fit.js',
   'src/practical.js',
 ];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

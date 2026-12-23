@@ -224,6 +224,224 @@
   justify-content: center;
   margin-top: 4px;
 }
+/* Know first: a slim line for each kind of serious thing, emergency numbers under them. */
+.kf {
+  margin: 0 0 20px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+}
+.kf .pr-ph {
+  margin: 0 0 4px;
+}
+.kf-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kf-rows > li {
+  border-bottom: 1px solid var(--line);
+}
+.kf-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+.kf-line::-webkit-details-marker {
+  display: none;
+}
+.kf-line:focus-visible {
+  outline: 3px solid var(--teal-fill);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.kf-line > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.kf-line > .icon:last-child {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+}
+.kf-row[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.kf-words {
+  flex: 1;
+  min-width: 0;
+}
+.kf-words small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.kf-words b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.kf-words b > span {
+  display: inline-block;
+}
+.kf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 0 12px 34px;
+}
+.kf-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--teal-fill) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--teal-fill) 8%, var(--k-fff-s));
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.kf-chip:hover {
+  border-color: var(--teal-fill);
+}
+.kf-calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.kf-calls .rd-call {
+  padding: 0 12px 0 9px;
+}
+.tight .kf-chips {
+  padding-left: 0;
+}
+/* Everything else: one bar, and slim rows behind it. */
+.pr-main {
+  margin: 0 0 14px;
+}
+.pr-more {
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+}
+.pr-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.pr-more > summary::-webkit-details-marker {
+  display: none;
+}
+.pr-more > summary:focus-visible {
+  outline: 3px solid var(--teal-fill);
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+.pr-more > summary > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.pr-more[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.pr-more > summary > span {
+  flex: 1;
+  min-width: 0;
+}
+.pr-more > summary b,
+.pr-more > summary small {
+  display: block;
+}
+.pr-more > summary b {
+  font-size: 16px;
+}
+.pr-more > summary small {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pr-more > .pr-phase {
+  margin: 0;
+  padding: 6px 14px 12px;
+}
+.pr-more .pr-ph {
+  margin: 6px 0 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.pr-more .pr-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+@media (min-width: 700px) {
+  .pr-more .pr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+.pr-more .pr-tile {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.pr-more .pr-tile > summary {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  height: auto;
+  min-height: 56px;
+  padding: 6px 2px;
+}
+.pr-more .pr-pic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background: none;
+}
+.pr-more .pr-pic > .icon {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+}
+.pr-more .pr-pic.photo {
+  border-radius: 10px;
+}
+.pr-more .pr-words {
+  flex: 1;
+  padding: 0;
+}
+.pr-more .pr-tile > summary > .icon {
+  position: static;
+  flex: none;
+  opacity: 0.55;
+}
 @media (max-width: 360px) {
   .pr-grid {
     gap: 8px;
