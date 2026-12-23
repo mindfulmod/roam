@@ -295,14 +295,16 @@
   background: var(--teal-fill);
   color: #fff;
 }
+/* Picked days are one solid stretch, like every other pick. */
 .cl-day.sel {
-  background: var(--teal2);
+  background: var(--teal-fill);
 }
-.cl-day.sel .cl-num {
-  color: var(--teal);
+.cl-day.sel:not(.pic) .cl-num {
+  color: #fff;
 }
 .cl-day.sel.today .cl-num {
-  color: #fff;
+  background: #fff;
+  color: var(--k-c8501f-t, #c8501f);
 }
 /* The day's picture, a small print pinned to it, with the number on a paper tab at its corner. */
 .cl-snap {
@@ -643,7 +645,11 @@
 .cl-dots i {
   grid-column: var(--c, auto);
   height: 7px;
-  background: radial-gradient(circle, var(--line) 0 2.4px, transparent 3px);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--muted) 45%, var(--white)) 0 2.4px,
+    transparent 3px
+  );
 }
 .cl-dots i.mine {
   background: linear-gradient(var(--tar-line) 0 0) 50% 50% / 50% 1px no-repeat var(--tar);
@@ -961,5 +967,17 @@
   }
   .cl-dots i {
     height: 9px;
+  }
+}
+/* Wider than a phone, the whole drawing shows: at a set height its towers lost their tops. */
+@media (min-width: 761px) {
+  .cl-sky .skyline,
+  .cl-sky .skyline-strip[data-sky] {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 1;
+  }
+  .cl-dots {
+    grid-template-columns: repeat(7, minmax(0, 18px));
   }
 }

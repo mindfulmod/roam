@@ -146,6 +146,11 @@ test('the run-up: friends are asked from the plan, and the one who joins has it 
   await tap(s, '[data-action="tg-join"]');
   // The plan is on Sam's phone too, so the days of the trip will work there.
   await s.waitForFunction(() => S.trip.length === 3 && S.startDate === '2027-07-10' && S.with);
+  // Joining ends by opening the plan. Let it, or it opens while the plan is cleared below, and the
+  // same address set again further down draws nothing until the next look, 30 s on.
+  await s.waitForFunction(
+    () => location.hash.startsWith('#/trip') && document.querySelector('#pl-body'),
+  );
   // Cleared on purpose, it stays cleared until they ask for it.
   await s.evaluate(async () => {
     const [trip, was] = [S.with, { ...S }];
@@ -164,6 +169,36 @@ test('the run-up: friends are asked from the plan, and the one who joins has it 
   await tap(s, '[data-action="dy-idea"]');
   await tap(s, '[data-action="dy-put"][data-n="2"]');
   await s.waitForFunction(() => S.agreed.kyoto?.[2]?.some(([id]) => id === 'kyoto-fushimi'));
+  await done(a, s);
+});
+
+test('a slow answer never takes back what a friend just added', async () => {
+  const { fake, alex, sam, state } = four('2027-02-01T10:00');
+  const a = await phone(fake, alex, '2027-02-01T10:00', { state, hash: '#/trip' }),
+    s = await phone(fake, sam, '2027-02-01T10:00', { state, hash: '#/trip' });
+  await pull(s);
+  await a.evaluate(() => plSuggest(S.with, 'kyoto-kiyomizu'));
+  await a.evaluate(() => tsPush());
+  // Sam's phone asks for the plan and the log, and both answers get stuck on the way.
+  await s.evaluate(() => {
+    const real = window.fetch,
+      gate = new Promise((ok) => (window.free = ok));
+    let held = 0;
+    window.fetch = async (...q) => {
+      const answer = await real(...q);
+      if (/rpc\/trip_(plan|log)/.test(q[0].url || q[0]) && ++held <= 2) await gate;
+      return answer;
+    };
+    window.slow = Promise.all([plPull(S.with), tsPullLog(S.with)]);
+  });
+  await s.waitForTimeout(400);
+  await a.evaluate(() => plSuggest(S.with, 'kyoto-fushimi'));
+  await a.evaluate(() => tsPush());
+  await pull(s);
+  const idea = () => s.evaluate(() => Boolean(plIdeaOf(S.with, 'kyoto-fushimi')));
+  assert.ok(await idea(), 'the idea arrives');
+  await s.evaluate(() => (window.free(), window.slow));
+  assert.ok(await idea(), 'and stays when the older answer lands');
   await done(a, s);
 });
 
@@ -195,7 +230,7 @@ test('the trip days: what is next, when to leave and what to bring, for the grou
   await has(a, '#nu', /Tsukiji.*then 1 pm teamLab/);
   await has(a, '#nu .br', /Ticket, teamLab Planets/);
   await later(a, '2027-07-12T12:30');
-  await has(a, '#nu', /teamLab Planets 1 pm · (leave by|time to go)/);
+  await has(a, '#nu', /teamLab Planets 1 pm · go now, there about 1:15 pm/);
   // Its time long past, and breakfast with it.
   await later(a, '2027-07-12T15:30');
   assert.doesNotMatch(await a.innerText('#nu'), /Tsukiji|teamLab/);

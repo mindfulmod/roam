@@ -10,6 +10,9 @@
 //      file into data/photos.json with full credits. `local: true` saves a whole copy (longer
 //      side at most 960 px, real shape) to images/photos/<id>.webp, like the guide's own photos.
 //      Picked places come off the fill-photos skip list.
+//   3. "look": [placeId, ...] draws the photos those places have now, 36 to a sheet
+//      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
+//      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
 //
 //   node scripts/hand-photos.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -56,12 +59,18 @@ async function get(url, tries = 6) {
     await sleep(ra > 0 ? ra * 1000 : 1500 * 2 ** i);
   }
 }
-const api = async (params) =>
-  (
-    await get(
-      COMMONS + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params }),
-    )
-  )?.json();
+// Commons answers 200 with an "error" when its search is busy: wait and ask again, or a busy
+// search reads as "no photos".
+async function api(params) {
+  const url =
+    COMMONS + '?' + new URLSearchParams({ format: 'json', formatversion: '2', ...params });
+  for (let i = 1; ; i++) {
+    const j = await (await get(url))?.json();
+    if (!j?.error) return j;
+    if (i >= 3) throw new Error(`${j.error.code} ${url}`);
+    await sleep(1500 * 2 ** i);
+  }
+}
 
 const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const BAD =
@@ -112,13 +121,31 @@ const usable = (r) =>
   r.width / r.height >= 0.45 &&
   r.width / r.height <= 2.6;
 async function search(q, n = 12) {
+  // "wiki:<article>": the photos an English Wikipedia article uses, without Commons' search.
+  if (q.startsWith('wiki:')) {
+    const url =
+      'https://en.wikipedia.org/w/api.php?' +
+      new URLSearchParams({
+        format: 'json',
+        formatversion: '2',
+        action: 'query',
+        redirects: '1',
+        prop: 'images',
+        titles: q.slice(5),
+        imlimit: '100',
+      });
+    const j = await (await get(url))?.json();
+    return (j?.query?.pages?.[0]?.images || [])
+      .map((x) => x.title.replace(/^File:/, ''))
+      .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !BAD.test(f));
+  }
   const j = await api({
     action: 'query',
     list: 'search',
     srsearch: q + ' filetype:bitmap',
     srnamespace: '6',
     srlimit: String(n),
-  }).catch(() => null);
+  }).catch((e) => (log.push(`search "${q}" failed: ${e.message.slice(0, 120)}`), null));
   return (j?.query?.search || []).map((x) => x.title.replace(/^File:/, ''));
 }
 async function near(p, radius) {
@@ -327,12 +354,12 @@ for (const id of want) {
     p.wiki && p.wiki !== p.name ? p.wiki : null,
     p.name,
     ...(p.mustOrder || []).slice(0, 2).map((d) => String(d).replace(/\s*\(.*\)$/, '')),
-  ].filter(Boolean);
+  ].filter((q) => q && (!request.wikiOnly || q.startsWith('wiki:')));
   const seen = new Set();
   const found = [];
   for (const q of [...new Set(qs)])
     for (const f of await search(q, 10)) if (!seen.has(f)) (seen.add(f), found.push(f));
-  if (p.lat && !p.cover)
+  if (p.lat && !p.cover && !request.wikiOnly)
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);
@@ -423,6 +450,54 @@ if (want.length) {
       .composite(tiles)
       .jpeg({ quality: 72 })
       .toFile(path.join(root, `seeds/photos/hand/sheets/s${String(s + 1).padStart(3, '0')}.jpg`));
+  }
+}
+// 3. The photos places have now, for checking by eye.
+if (request.look?.length) {
+  sharp ||= (await import('sharp')).default;
+  await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
+  const W = 250,
+    H = 167,
+    FOOT = 32,
+    COLS = 6,
+    ROWS = 6;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  for (let s = 0; s * COLS * ROWS < request.look.length; s++) {
+    const tiles = [];
+    for (const [i, id] of request.look.slice(s * COLS * ROWS, (s + 1) * COLS * ROWS).entries()) {
+      const p = places.get(id);
+      const ph = photos[id];
+      const left = (i % COLS) * (W + 4);
+      const top = Math.floor(i / COLS) * (H + FOOT);
+      const words = `<svg width="${W}" height="${FOOT}"><text x="2" y="12" font-size="12" font-weight="bold" font-family="sans-serif">${i + 1}. ${esc((p?.name || id).slice(0, 34))}</text><text x="2" y="26" font-size="10" font-family="sans-serif">${esc(id.slice(0, 40))}${ph?.context ? ' [stand-in]' : ''}</text></svg>`;
+      tiles.push({ input: Buffer.from(words), left, top: top + H });
+      try {
+        const d = ph.data;
+        const buf = d.startsWith('http')
+          ? Buffer.from(await (await get(d.replace(/\/\d+px-(?=[^/]*$)/, '/330px-'))).arrayBuffer())
+          : await readFile(path.join(root, d));
+        tiles.push({
+          input: await sharp(buf).rotate().resize(W, H, { fit: 'cover' }).toBuffer(),
+          left,
+          top,
+        });
+      } catch (e) {
+        log.push(`look ${id}: ${e.message}`);
+      }
+    }
+    await sharp({
+      create: {
+        width: COLS * (W + 4),
+        height: ROWS * (H + FOOT),
+        channels: 3,
+        background: '#fff',
+      },
+    })
+      .composite(tiles)
+      .jpeg({ quality: 80 })
+      .toFile(
+        path.join(root, `seeds/photos/hand/sheets/look${String(s + 1).padStart(2, '0')}.jpg`),
+      );
   }
 }
 await writeFile(path.join(root, 'seeds/photos/hand/log.txt'), log.join('\n') + '\n');

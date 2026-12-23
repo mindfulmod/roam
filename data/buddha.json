@@ -1,0 +1,305 @@
+{
+  "checked": "2026-12-23",
+  "city": "bodh-gaya",
+  "id": "buddha",
+  "name": "In the Buddha’s footsteps",
+  "short": "The Buddhist circuit",
+  "the": "the Buddhist circuit",
+  "lede": "The four holy places, in India and Nepal",
+  "ways": {
+    "four": {
+      "name": "All four places",
+      "note": "India first, then over the border to Lumbini. The simplest order for visas.",
+      "stops": [
+        ["bodh-gaya", 2],
+        ["varanasi", 2],
+        ["kushinagar", 1],
+        ["lumbini", 2]
+      ]
+    },
+    "india": {
+      "name": "The three in India",
+      "note": "No border to cross. Start in Bodh Gaya, end in Kushinagar.",
+      "stops": [
+        ["bodh-gaya", 2],
+        ["varanasi", 2],
+        ["kushinagar", 1]
+      ]
+    },
+    "life": {
+      "name": "In the order of his life",
+      "note": "Birth, awakening, first teaching, passing. It starts in Nepal, so plan the visa with care.",
+      "stops": [
+        ["lumbini", 2],
+        ["bodh-gaya", 2],
+        ["varanasi", 2],
+        ["kushinagar", 1]
+      ],
+      "warn": [
+        "sign",
+        "India’s e-Visa doesn’t work at the Sunauli border.",
+        "Coming from Nepal, fly into India, or get a regular visa from an Indian embassy or consulate first."
+      ]
+    }
+  },
+  "stages": {
+    "bodh-gaya": {
+      "id": "awakening",
+      "ico": "dome",
+      "t": "Bodh Gaya: the awakening",
+      "s": "The Mahabodhi Temple and the Bodhi Tree",
+      "at": "bodh-gaya-bodh-gaya-mahabodhi",
+      "p": [
+        "Here, Buddhists believe, Siddhartha sat beneath a tree, resolved not to rise until he understood suffering, and became the Buddha.",
+        "The tree today is held to be a descendant of that one. People from all over the world sit beside it in silence."
+      ],
+      "do": [
+        "Phones, cameras and other gadgets are not allowed inside. Leave them at your hotel or in the lockers.",
+        "Open 5 am to 9 pm. Dawn is the quietest."
+      ],
+      "see": [
+        "The temples many Buddhist countries have built in town",
+        "Dungeshwari caves, linked to his years of fasting"
+      ],
+      "src": ["maha", "mahaT"]
+    },
+    "varanasi": {
+      "id": "teaching",
+      "ico": "book",
+      "t": "Sarnath: the first teaching",
+      "s": "The deer park, about 10 km from Varanasi",
+      "at": "varanasi-varanasi-sarnath",
+      "p": [
+        "He walked here to find five old companions, and taught them the middle way, the four noble truths and the eightfold path.",
+        "The great Dhamek Stupa stands near the spot, 43 metres high."
+      ],
+      "do": [
+        "The park is open sunrise to sunset. The museum, with Ashoka’s famous lion capital, is open 10 am to 5 pm and closed on Fridays."
+      ],
+      "see": [
+        "The museum’s lion capital, now the emblem of India",
+        "Temples of several Buddhist countries around the park"
+      ],
+      "src": ["dhamek", "museum", "sarnath"]
+    },
+    "kushinagar": {
+      "id": "passing",
+      "ico": "moon",
+      "t": "Kushinagar: the passing",
+      "s": "The Mahaparinirvana Temple",
+      "at": "kushinagar-mahaparinirvana",
+      "p": [
+        "The Buddha is believed to have died here, lying on his side between two trees, at about eighty.",
+        "The long reclining image is about 1,500 years old. Pilgrims walk around it slowly and in silence."
+      ],
+      "do": [
+        "Open sunrise to sunset. Then go on to Ramabhar Stupa, where he is believed to have been cremated."
+      ],
+      "see": ["Ramabhar Stupa, towards sunset", "Matha Kuar shrine, linked to his last sermon"],
+      "src": ["kushi", "kushiO"]
+    },
+    "lumbini": {
+      "id": "birth",
+      "ico": "leaf",
+      "t": "Lumbini: the birth",
+      "s": "The Maya Devi Temple and its garden",
+      "at": "lumbini-lumbini-maya-devi",
+      "p": [
+        "Queen Maya is believed to have given birth here in a garden, on her way to her parents’ home.",
+        "Ashoka came as a pilgrim more than 2,200 years ago and set up the pillar that still stands and names the place."
+      ],
+      "do": [
+        "Buy your ticket first: Rs 700 for most foreign visitors. No food or drink inside.",
+        "The garden is large. Rent a bicycle or take an e-rickshaw."
+      ],
+      "see": [
+        "The monasteries of many countries along the canal",
+        "The World Peace Pagoda at the far end"
+      ],
+      "src": ["lumb", "lumbL"]
+    }
+  },
+  "kit": {
+    "cover": ["shirt", "Modest clothes", "clothes shop"],
+    "socks": ["shoe", "Slip-off shoes, and socks", "shoe store"],
+    "water": ["cup", "Water", "supermarket"],
+    "notes": ["coin", "Small notes, for rickshaws and offerings", "ATM"],
+    "sun": ["sun", "Sunscreen and a hat", "pharmacy"],
+    "mask": ["mask", "A mask for dust and smoke", "pharmacy"],
+    "warm": ["cloud", "A warm layer for winter mornings", "clothes shop"],
+    "photo": ["camera", "Passport photos, for Nepal’s visa", "photo shop"],
+    "usd": ["coin", "US dollars in clean notes, for Nepal’s visa", "currency exchange"],
+    "rep": ["drop", "Insect repellent", "pharmacy"]
+  },
+  "day": ["cover", "socks", "water", "notes"],
+  "pack": ["cover", "socks", "sun", "rep", "mask", "warm", "notes"],
+  "packNepal": ["photo", "usd"],
+  "rules": [
+    "Take off your shoes, and cover your shoulders and knees.",
+    "Walk around a temple or stupa clockwise, as pilgrims do.",
+    "Speak softly. Many people are meditating.",
+    "Never touch or climb on a Buddha image. When you sit, tuck your feet away from it.",
+    "Ask before you photograph a monk, a nun or anyone at prayer."
+  ],
+  "rulesSrc": ["atlas"],
+  "before": [
+    {
+      "id": "visaI",
+      "ico": "sign",
+      "t": "India: get your visa",
+      "s": "Apply before you book trains",
+      "by": 45,
+      "p": [
+        "The e-Visa is made for arriving by air. You may leave India by land at Sunauli with it, but you can’t come in there.",
+        "Use only the government’s own site. Many lookalikes charge extra."
+      ],
+      "url": "https://indianvisaonline.gov.in/",
+      "go": "India’s official visa site",
+      "src": ["evisa"]
+    },
+    {
+      "id": "visaN",
+      "ico": "passport",
+      "t": "Nepal: visa on arrival",
+      "s": "US$30 for 15 days",
+      "by": 14,
+      "ways": ["four", "life"],
+      "p": [
+        "Bring a passport photo and clean US dollar notes. It is US$50 for 30 days. You can fill in the form online first.",
+        "Indian notes above ₹100 are not allowed into Nepal. Change the big ones before you cross."
+      ],
+      "url": "https://nepaliport.immigration.gov.np",
+      "go": "Nepal’s arrival form",
+      "src": ["ntb", "canN"]
+    },
+    {
+      "id": "train",
+      "ico": "train",
+      "t": "Trains between the places",
+      "s": "Seats sell out early",
+      "by": 45,
+      "p": [
+        "Gaya to Varanasi takes about 4 hours. Varanasi to Gorakhpur is the way to Kushinagar, with the last 55 km by road.",
+        "In December and January fog can delay trains for hours. Keep a loose day."
+      ],
+      "src": ["kushi"]
+    },
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "Beds, and nights in a monastery",
+      "s": "Bodh Gaya fills up in winter",
+      "by": 60,
+      "p": [
+        "Many monasteries take guests in simple rooms, for a fixed price or a donation. They keep quiet hours and meal times."
+      ]
+    },
+    {
+      "id": "health",
+      "ico": "health",
+      "t": "See a travel clinic",
+      "s": "About six weeks before",
+      "by": 42,
+      "p": [
+        "Ask about food and water illness, mosquitoes and rabies. The app’s country notes list what is advised."
+      ]
+    },
+    {
+      "id": "cross",
+      "ico": "walk",
+      "t": "The day you cross into Nepal",
+      "s": "Sunauli to Belahiya, on foot",
+      "by": 1,
+      "at": "lumbini",
+      "ways": ["four"],
+      "p": [
+        "Get India’s exit stamp first; it is easy to walk past the office. Then cross, and get Nepal’s visa and stamp at Belahiya.",
+        "Go in the morning. Lumbini is about 45 minutes to an hour by taxi from there."
+      ],
+      "src": ["cross", "getl"]
+    }
+  ],
+  "warn": [
+    {
+      "m": [4, 5, 6],
+      "ico": "sun",
+      "b": "These months are very hot, often 35 to 40°C.",
+      "t": "Go at dawn, rest at midday, or come between October and March.",
+      "bad": true
+    },
+    {
+      "m": [7, 8, 9],
+      "ico": "umbrella",
+      "b": "Monsoon season.",
+      "t": "Heavy rain can flood roads and stop trains. October to March is kinder.",
+      "bad": true
+    },
+    {
+      "m": [12, 1],
+      "ico": "cloud",
+      "b": "Fog can delay trains for hours.",
+      "t": "Keep a loose day. It is also when most pilgrims come, so book beds early."
+    }
+  ],
+  "fest": [
+    {
+      "on": "2027-05-20",
+      "t": "Buddha Purnima, the festival of his birth, awakening and passing, falls on 20 May 2027. Expect crowds and lamps, and great heat."
+    }
+  ],
+  "calm": "Buddhists of every tradition meet at these places, and visitors of any faith are welcome. Dates and details differ between traditions; this page tells the story most of them share.",
+  "src": {
+    "maha": [
+      "Bihar Tourism: Mahabodhi Temple",
+      "https://tourism.bihar.gov.in/en/destinations/gaya/mahabodhi-temple"
+    ],
+    "mahaT": [
+      "Incredible India: opening hours",
+      "https://www.incredibleindia.gov.in/en/bihar/gaya/mahabodhi-temple"
+    ],
+    "dhamek": [
+      "Incredible India: Dhamek Stupa",
+      "https://incredibleindia.gov.in/en/uttar-pradesh/varanasi/dhamek-stupa"
+    ],
+    "museum": [
+      "Incredible India: Sarnath Museum",
+      "https://incredibleindia.gov.in/en/uttar-pradesh/varanasi/sarnath-museum"
+    ],
+    "sarnath": ["Nan Tien Temple: the four places", "https://www.nantien.org.au/en/node/129"],
+    "kushi": ["Wikivoyage: Kushinagar", "https://en.wikivoyage.org/wiki/Kushinagar"],
+    "kushiO": [
+      "Outlook: from Sarnath to Kushinagar",
+      "https://www.outlookindia.com/brand-studio/uttar-pradesh-buddhist-circuit-walking-the-path-of-the-buddha-from-sarnath-to-kushinagar"
+    ],
+    "lumb": [
+      "Lumbini Development Trust: tickets and rules",
+      "https://lumbinidevtrust.gov.np/post/2_669b9d24e845b"
+    ],
+    "lumbL": [
+      "Lonely Planet: Lumbini",
+      "https://www.lonelyplanet.com/articles/walking-in-buddhas-footsteps-at-lumbini"
+    ],
+    "atlas": [
+      "Cultural Atlas: at a Buddhist temple",
+      "https://theculturalatlas.org/religions/buddhism-theravada/resources/buddhism-theravada-material"
+    ],
+    "evisa": [
+      "Where India’s e-Visa works, August 2026",
+      "https://visasnews.com/en/india-85-entry-points-currently-open-to-e-visa-holders-heres-the-full-list/"
+    ],
+    "ntb": [
+      "Nepal Tourism Board: tourist visa",
+      "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa"
+    ],
+    "canN": ["Government of Canada: Nepal", "https://travel.gc.ca/destinations/nepal"],
+    "cross": [
+      "Crossing at Sunauli, step by step",
+      "https://greenkunja.com/sunauli-border-crossing/"
+    ],
+    "getl": [
+      "In Your Pocket: getting to Lumbini",
+      "https://www.inyourpocket.com/lumbini/getting-to-lumbini_81151f"
+    ],
+    "fest": ["Buddha Purnima 2027", "https://www.officeholidays.com/amp/holidays/buddha-purnima"]
+  }
+}

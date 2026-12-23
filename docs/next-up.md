@@ -12,13 +12,62 @@ working with no signal.
   flight bookings give the travel day and the last day their times.
   "Leave by" is the walk or ride plus ten minutes, or the travel day's own sum for a train. "Done"
   moves on (`tr-nextup:<day>`), as do "I'm here" in the log and a place ticked as visited.
+  Through the day, from waking up to bed, it also says:
+  - _the first stop_: about when to be there (before the crowds, else its best hour), when to leave
+    the stay, and the evening before, when to be up. It is a guess, so it always says "about";
+  - _a first stop hours past its time with nothing ticked_: "Been here yet?", so a morning place
+    does not stand there all day unnoticed;
+  - _between two cities_: "On the way to Kyoto", when it gets in, then the stay;
+  - _no time for the train or the flight home_: it asks for it, first thing that day. "Skip" ends it;
+  - _after the evening's last timed thing_: "Back to" the stay with the last ride, for four hours.
+    Within 15 minutes of a leave-by, every screen but Today carries it in the header bar
+    (`nuGoing`, drawn by `brFlag`); a missing thing keeps the bar and takes the leave-by into its
+    second line.
+    Trips that move differently:
+  - _by car_: `tvBy` reads what a move goes by; a drive has no train to ask for, says when to
+    leave and any clock change, and starts its road when "Done" is tapped. In a town where a car
+    is the way, or on a road trip, legs are by car and "Go" opens driving directions;
+  - _far out of town_ (over 75 minutes each way): "A day trip · leave by 8 am", then the way back;
+  - _`reach` on a place_ (`by`, `min`, `way`, and for a base beside it `far`, `near`, `nearWay`):
+    how you really get there where no estimate fits, such as Machu Picchu or Zion's shuttle.
+    `before` and `sleep` say "Sleep in Aguas Calientes" for a slot too early to reach that morning,
+    until a stay ticket for the night before is added. That ticket is then where the day starts;
+  - _`data/reach.json`_ (43 places): the published time from town to a place out of town, with the
+    page it comes from. It shows without "about" ("45 min by JR rapid train from Kyoto Station"),
+    and on the place's own page with a link. The leave-by takes the longest published time, plus a
+    rough ride to that station and `on`, our own minutes for the last walk. It counts only when the
+    other end is in that town; every other leg keeps "About". To add one: minutes the page says,
+    never a guess, then `node scripts/check-data.mjs`;
+  - _a flight in the middle of the trip_ gets a leave-by like the one home.
+    When the day goes wrong:
+  - _late_: "go now, there about 9:10 am" once the leave-by can no longer be kept;
+  - _a ticket already begun_: "Now", for up to four hours, unless the next timed thing is near;
+  - _a stop left behind_: "Been here yet?" with "Skip it", counted from the last tick;
+  - _a missed train or flight_: "Missed it?" gives the steps and takes the next one's time
+    (`nuRebook`), and the day follows it;
+  - _the last morning_: a stop that leaves no time for the flight is not offered.
+    A place with a ticket goes on the ticket's day (`tkDays`).
 - **Tickets** (`src/tickets.js`): pictures and booking numbers, big on a lit screen in one tap.
   The list is `tr-tickets` in localStorage, the pictures are in IndexedDB `tandem-tickets`.
-  Nothing is uploaded; "Send" uses the phone's share sheet.
+  Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the
+  day's train or flight. One for a place the guide does not know can be given an address ("Where is
+  it?", Photon, one search a tap), kept as `spot`, so it gets a "Go" and a leave-by too.
+- **Paste a booking** (`src/booking.js`): copy a flight, train, hotel, table or entry confirmation,
+  paste it, check it, keep it. `cfRead` works it out on the phone by rules: no server, no AI, and
+  the text is never stored. "Find on the map" is its own tap and sends only the address or name.
+  What it can't settle it asks, with the choices as buttons, and keeps nothing until answered: 05/06
+  with no other clue, a "7:30" with no am or pm, a weekday that doesn't match, several times with no
+  labels. A blank name or time stays blank. There-and-back is two tickets; the same booking pasted
+  again updates its ticket. A hotel found on the map becomes the stay if its city has none.
+  The shapes it reads are in `tests/booking.test.mjs`, all invented: add one there first when a real
+  one is misread, with its names and codes changed.
 - **Bring** (`src/bring.js`): at most five things the next outing asks for, plus your own, each
   "Have" or "Don't". A "Don't" puts a bar in the header of every screen until it is "Got it",
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
   stay. Marks are per day in `tr-bring`, and past days are dropped.
 
+The icon on the home screen opens on Today during a trip: docs/home-screen.md.
+
 What an outing asks for comes from data the app already has: booking rules, manners, swimwear and
-trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification.
+trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification; the
+times can go into the phone's own calendar instead (`src/calalert.js`, docs/locked-phone-alerts.md).

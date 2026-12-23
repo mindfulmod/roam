@@ -78,6 +78,7 @@ const guide = await readJson('data/guide.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
+  reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
@@ -258,6 +259,9 @@ for (const c of cities) {
 // says them before the trip pages load.
 for (const c of cities)
   for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
+// Published travel times to places out of town (data/reach.json, src/around.js).
+for (const c of cities)
+  for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -291,7 +295,10 @@ for (const c of cities) if (zones.cities[c.id]) c.tz = zones.cities[c.id];
 // keeps them for no signal like the rest of the city.
 const journeys = await readJson('data/journeys.json');
 for (const c of cities) if (c.id === journeys.city) c.journeys = journeys;
-// The pilgrim walks (src/walks.js), each in its own city's file the same way.
+// The pilgrim walks (src/walks.js) and the Buddhist circuit (src/circuit.js), each in its own
+// city's file the same way.
+const circuit = await readJson('data/buddha.json');
+for (const c of cities) if (c.id === circuit.city) c.circuit = circuit;
 for (const id of ['camino', 'kumano', 'shikoku']) {
   const walk = await readJson(`data/${id}.json`);
   for (const c of cities) if (c.id === walk.city) c.walk = walk;
@@ -436,6 +443,7 @@ const CITY_DETAIL = [
   'tz',
   'journeys',
   'walk',
+  'circuit',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -601,6 +609,8 @@ const MORE_ITEM = [
   'crowd',
   'legs',
   'step',
+  'reach',
+  'road',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {

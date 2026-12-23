@@ -49,7 +49,7 @@
   .map-top .btn {
     flex-direction: column;
     gap: 1px;
-    width: 56px;
+    width: 64px;
     height: 52px;
     min-height: 52px;
   }
@@ -126,5 +126,193 @@
   }
   .tf-rows .tf-what {
     grid-column: 2 / -1;
+  }
+}
+
+/* The answer to a question asked further up the page (answerPeek in choose.js): the same dark bar
+   as the trip's, in the trip's place while the answer is out of sight. */
+.answer-peek {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(520px, calc(100vw - 20px));
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--k-2e2924-s);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 28px #2b262140;
+  transform: translateX(-50%);
+}
+.answer-peek[hidden],
+body:has(.modal-backdrop) .answer-peek,
+body:has(.toast) .answer-peek {
+  display: none;
+}
+.answer-peek .cmp-thumbs {
+  flex: none;
+}
+.answer-peek .ap-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.answer-peek small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.answer-peek .mc-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #ffffff26;
+  font-size: 13px;
+  font-weight: 700;
+}
+.has-peek :is(.minicart, .cmpbar) {
+  display: none !important;
+}
+#choose-results,
+#budget-results {
+  scroll-margin-top: calc(var(--topbar-h, 64px) + 14px);
+}
+@media (max-width: 760px) {
+  .answer-peek {
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--tabbar-h) + 8px);
+    max-width: none;
+    transform: none;
+  }
+}
+
+/* An empty page's card stands clear of the top bar, like every page's heading. */
+#app > .wrap > .empty:first-child {
+  margin-top: 24px;
+}
+.trip-start {
+  margin-top: 20px;
+}
+/* A row's last choice clears the fade at its edge, so a pick at the end is not washed out. */
+@media (max-width: 760px) {
+  .cq .rowchips {
+    padding-right: 38px;
+  }
+}
+/* The last row of choices in a question ends the card. */
+.cq > .chips:last-child {
+  margin-bottom: 0;
+}
+/* Two by two rather than a stack of four; the main one keeps its own line. */
+@media (max-width: 900px) {
+  .chooseactions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .chooseactions > .btn:is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+}
+/* A city's price and Compare, one above the other where two cards share a phone. */
+@media (max-width: 760px) {
+  .citygrid .cardfoot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .citygrid .cardprice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+  }
+}
+/* The best months in words, under their bars. */
+.cp-when-words {
+  display: block;
+}
+/* Which box you type in shows all of what you typed. */
+.field textarea.grow1 {
+  min-height: 0;
+  overflow: hidden;
+  resize: none;
+}
+.sourcefilters select {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+#source-more small {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+/* Nothing fits: the closest places follow straight on. */
+.budget-empty {
+  padding: 26px 16px 8px;
+}
+.budget-over summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 345px) {
+  .citygrid .bestmark .icon {
+    display: none;
+  }
+}
+/* Budget cards have no price-and-Compare foot, so they keep no room for one. */
+@media (min-width: 761px) {
+  :is(.citygrid, .hrow) .budgetcard .citybody {
+    padding-bottom: 4px;
+  }
+}
+/* Tablets: three answers side by side, not three thin strips of photo one under the other. */
+@media (min-width: 700px) {
+  .pickgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* The three starters share one row, with no hole after the third. */
+  .savedpage .pagehead ~ .placegrid.pics:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) {
+  .budget-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* The country lines up under its city. */
+.pk-body .citycountry {
+  margin-left: 0;
+}
+/* Beside the map: a long city name takes the next line whole, not "Ky..." */
+.mcb-city span {
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .map-citybar {
+    flex-wrap: wrap;
+  }
+  .mcb-city {
+    flex: 1 1 max-content;
+    max-width: 100%;
   }
 }

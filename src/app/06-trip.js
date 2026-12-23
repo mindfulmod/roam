@@ -161,8 +161,7 @@ function leg(a, b) {
   if (known)
     return { mode: known.mode, minutes: known.minutes, note: known.note, known: true, distance: d };
   return {
-    mode:
-      d > 850 || a.region !== b.region ? 'Check flights / connections' : 'Check trains and buses',
+    mode: d > 850 || a.region !== b.region ? 'Flight or connection' : 'Train or bus',
     minutes: null,
     note: 'We have no ride stored between these two yet.',
     known: false,
@@ -199,13 +198,19 @@ function timeRank(p) {
   // Busy sights go when they are calmest (data/crowd.json, src/crowd.js).
   const cr = crRank(p);
   if (cr != null) return cr;
-  const t = (p.bestTime || '').toLowerCase();
+  const t = (p.bestTime || '').toLowerCase().split(';')[0];
   if (/before departure|buy.*before|prepare|supplies/.test(t)) return -1;
-  if (/breakfast|sunrise|dawn|early morning|opening|early start/.test(t)) return 0;
-  if (/morning/.test(t)) return 1;
+  if (
+    /breakfast|sunrise|dawn|early morning|opening|early start|first (entry|ferry)|early (in the|departure|organised|arrival)/.test(
+      t,
+    )
+  )
+    return 0;
+  // A whole day out, or a slot you book: the day starts with it.
+  if (/morning|full day|entry window|reserved slot/.test(t)) return 1;
   if (/lunch|midday/.test(t)) return 2;
   if (/sunset|late afternoon/.test(t)) return 4;
-  if (/evening|night|dusk/.test(t)) return 5;
+  if (/evening|night|dusk|dinner|after dark/.test(t)) return 5;
   if (/afternoon/.test(t)) return 3;
   return 2;
 }
@@ -233,7 +238,7 @@ const KD_PACE = {
 // were set, the rest filled in from what is saved and not on a set day yet.
 // The days in one city. The days of Hajj or an Umrah show the rites instead (src/journey.js).
 function citySchedule(c) {
-  const sch = cityPlan(c);
+  const sch = tkDays(c, cityPlan(c));
   return (typeof jnSchedule === 'function' && jnSchedule(c, sch)) || sch;
 }
 function cityPlan(c) {
@@ -535,9 +540,9 @@ function buildDaysHtml() {
         more = `<p class="muted">${esc(l.note)} A whole day is kept free for the move.</p>`,
         // Check-out to check-in, seats and bags (src/moveday.js); a flight keeps the short note.
         fold = tvShow(c, next)
-          ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, train, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
+          ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, ${tvWord(c, next)}, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
           : `<details class="soft-fold"><summary>More</summary>${more}</details>`;
-      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon('train')} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${fold}</article>`;
+      html += `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${fold}</article>`;
       n++;
     }
   }
@@ -597,7 +602,8 @@ function listNames(names) {
 }
 function starterCard(t) {
   const o = budgetOrigin(),
-    days = t.days.reduce((a, b) => a + b, 0),
+    // A day to move between cities, as the trip itself counts them.
+    days = t.days.reduce((a, b) => a + b, t.days.length - 1),
     est = o ? pick(templateCost(t).total) : 0;
   return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h2>${esc(t.title)}</h2><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
 }
@@ -643,7 +649,7 @@ function tripPlanTab() {
     )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div></div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details><div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${S.gentle && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}<section id="day-plans">${dyCardHtml()}${buildDaysHtml()}</section>`;
 }
 function tripShareTab() {
-  return `${BK.on && !S.with ? plWithHtml() : ''}<div class="sharepanel"><h2>${BK.on ? 'Show the plan' : 'Share with friends'}</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div><details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a backup file</button><button data-action="import">${icon('upload')} Open a backup file</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;
+  return `${BK.on && !S.with ? plWithHtml() : ''}<div class="sharepanel"><h2>${BK.on ? 'Show the plan' : 'Share with friends'}</h2><p>One link shows your route, places and costs.</p><button class="btn" data-action="share">${icon('share')} Share with friends</button></div><details class="trip-more" data-keep="more"><summary>More</summary><div class="more-list"><button data-action="export">${icon('download')} Save a backup file</button><button data-action="import">${icon('upload')}Open a backup file</button><button data-action="csv">${icon('pin')} Export pins for Google My Maps</button><button data-action="print">${icon('print')} Print the plan</button></div></details>`;
 }
 function renderTrip() {
   headerActive('trip');
@@ -664,7 +670,7 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')} Open a backup file</button>${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button></div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<h2 class="trip-or">Or start from a ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 3).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(3).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a backup file</button>${footer()}</div>`;
     return;
   }
   // The plan of a trip with friends has their plan beside it: ideas, polls, bookings and more.
@@ -701,7 +707,7 @@ function renderTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + mnTodayHtml() + planning : planning + rdCardHtml() + mnTodayHtml()) + tripPlanTab()}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + hsOfferHtml(dates) + mnTodayHtml() + planning : hsOfferHtml(dates) + planning + rdCardHtml() + mnTodayHtml()) + tripPlanTab()}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') {
@@ -771,7 +777,26 @@ function initTripMap() {
   );
   if (pts.length > 1) tripMap.fitBounds(pts, { padding: [46, 46], maxZoom: 7 });
   else tripMap.setView(pts[0], 6);
-  setTimeout(() => tripMap?.invalidateSize(), 100);
+  // A name that would run off the map's right edge goes on the other side of its pin, or above it
+  // when neither side has the room.
+  const flip = () => {
+    const box = tripMap?.getContainer();
+    if (!box) return;
+    const edge = box.getBoundingClientRect();
+    for (const el of box.querySelectorAll('.trip-pin')) {
+      const [pin, name] = el.children;
+      const at = pin.getBoundingClientRect(),
+        room = 10 + name.offsetWidth,
+        over = at.right + room > edge.right;
+      el.classList.toggle('flip', over && at.left - room >= edge.left);
+      el.classList.toggle('above', over && at.left - room < edge.left);
+    }
+  };
+  tripMap.on('moveend resize', flip);
+  setTimeout(() => {
+    tripMap?.invalidateSize();
+    flip();
+  }, 100);
 }
 // The picker opens on what you already like (cities you looked at or saved places in), then a
 // part of the world at a time, so the first look is a few known faces, not 549 rows from Spain.

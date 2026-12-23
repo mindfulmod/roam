@@ -53,7 +53,9 @@ function mapsDirections(points, mode) {
     );
   return 'https://www.google.com/maps/dir/?' + q;
 }
+// The arrow holds on to the last word: alone, it dropped to a line of its own.
 function external(url, text, cls = '') {
+  text = text.replace(/ ↗/, '\u00a0↗');
   return `<a ${cls ? `class="${cls}"` : ''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 }
 function rating(p) {

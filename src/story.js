@@ -366,7 +366,7 @@ function stHeroHtml(m) {
     range = stRange(m),
     people = stPeople(st),
     names = people.map((t) => esc(t.name)).join(', ');
-  return `<section class="shared-hero story-hero">${photoTag(st.cover, '', false)}<div class="shared-hero-copy">${st.sample ? '<span class="st-sample">Sample story</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div><span class="hero-credit">${photoCredit(st.cover)}</span>${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
+  return `<section class="shared-hero story-hero">${photoTag(st.cover, '', false)}<div class="shared-hero-copy">${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div><span class="hero-credit">${photoCredit(st.cover)}</span>${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
 }
 function stFactsHtml(m) {
   const { st, stops } = m,

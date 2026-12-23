@@ -445,6 +445,7 @@ hr {
   color: var(--teal);
 }
 .qg-stamp.qg-more {
+  padding: 4px 11px;
   border-style: dashed;
   color: var(--muted);
 }
@@ -464,7 +465,9 @@ hr {
   }
   .qg-stamp.qg-more {
     grid-column: 1 / -1;
-    min-height: 40px;
+    min-height: 44px;
+    /* A full-width stamp tilts less, or its ends run into the row above. */
+    rotate: -0.6deg;
   }
 }
 /* Small phones (360px): "Pickpockets: low" fits on one line, so the stamps stay even. */

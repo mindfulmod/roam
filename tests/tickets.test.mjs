@@ -88,7 +88,7 @@ test('add a ticket with a picture: kept after a reload, shown big, changed, remo
   assert.deepEqual(size.slice(0, 2), [300, 600]);
   assert.ok(size[2] > 300, 'fills the phone');
   assert.match(await page.innerText('.tk-ref'), /QX-7781/);
-  await page.click('[data-action="tk-edit"]');
+  await page.click('.tk-big [data-action="tk-edit"]');
   assert.equal(await page.inputValue('#tk-ref'), 'QX-7781');
   await page.click('[data-action="tk-remove"]');
   await page.waitForSelector('.tk-empty');

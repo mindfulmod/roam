@@ -30,6 +30,7 @@ const RD_DUE = {
   sleep: 7,
   room: 5,
   wash: 3,
+  homescreen: 30,
   bugs: 7,
   air: 7,
   lgbtq: 14,
@@ -41,6 +42,7 @@ const RD_DUE = {
   away: 14,
   planb: 7,
   tickets: 10,
+  calendar: 3,
   quake: 3,
   cash: 7,
   plug: 7,
@@ -110,7 +112,7 @@ function rdItems() {
   const rite = jnReadyRow();
   if (rite) rows.push(rite);
   // A pilgrim walk on the trip: beds, trains, what to practise (src/walks.js).
-  rows.push(...cmnReadyRows());
+  rows.push(...cmnReadyRows(), ...crcReadyRows());
   if (border.length) rows.push(...border);
   else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
   add('flights', 'plane', 'Flights', '2–3 months before');
@@ -212,6 +214,12 @@ function rdItems() {
   if (planb) rows.push(planb);
   // QR codes and bookings, gathered on this phone (src/tickets.js).
   rows.push(tkReadyRow());
+  // Those times in the phone's own calendar, for when it is locked (src/calalert.js).
+  const cal = caReadyRow();
+  if (cal) rows.push(cal);
+  // The app's icon on the home screen, so the phone opens on what is next (src/homescreen.js).
+  const icn = hsReadyRow();
+  if (icn) rows.push(icn);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -397,7 +405,7 @@ function rdTodayHtml(dates) {
   const stops = d.to
     ? tvShow(c, d.to)
       ? tvTodayHtml(c, d.to, dates.today)
-      : `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
+      : `<p class="rd-line">${icon(tvIcon(c, d.to))}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
         `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
@@ -408,7 +416,7 @@ function rdTodayHtml(dates) {
   const last = i === list.length - 1 && !d.to,
     tomorrow =
       next?.to && !d.to
-        ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
+        ? `<p class="rd-line rd-next">${icon(tvIcon(c, next.to))}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
         : i === list.length - 2 && !d.to
           ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';
@@ -459,7 +467,9 @@ function rdMoment(here, d, i, date, arriving) {
     // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
     const hol = hdTodayHtml(here, date) || '';
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
-    put(am, 'clock', 'Crowds', early);
+    // A morning ticket sets the start: nobody is told to be somewhere else at eight.
+    const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
@@ -473,8 +483,12 @@ function rdMoment(here, d, i, date, arriving) {
     const oh = ohToday(here);
     put(oh.lead, 'food', 'Meal times', oh.html);
     // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).
-    put(h < 12, 'shirt', 'Wear today', etTodayHtml(here, d));
+    // Bring, under Next up, already asks for the same things when they are for today.
+    put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
+  if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
+  // A timed entry too early to reach from the stay that morning (src/nextup.js).
+  put(true, 'moon', 'Sleep nearer', nuNearHtml(date));
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   // A trick to know at one of today's stops, before setting off (src/traps.js).
@@ -515,9 +529,13 @@ function rdMoment(here, d, i, date, arriving) {
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
-  put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  // A travel day's own road has it at its last step.
+  if (!(travel && tvShow(d.city, d.to)))
+    put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
+  // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).
+  put(caMoved(), 'calendar', 'Calendar', caTodayHtml());
   // Shops shut tomorrow: buy water and snacks today (src/holidays.js).
   put(eve, 'bag', 'Tomorrow', hdTomorrowHtml(here, date));
   // Tonight's light and sounds, and a calm word on a first night somewhere new (src/sleep.js).

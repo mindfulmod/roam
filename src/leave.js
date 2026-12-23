@@ -203,8 +203,8 @@ function lvSet(k, v) {
 function lvClock(m) {
   return jlHour((((m % 1440) + 1440) % 1440) / 60);
 }
-// The flight home: typed here, else the group's booking for the day.
-const lvFlyAt = (d) => lvGet(lvFlyKey(d)) || dyBookedAt('flight', d);
+// The flight home: typed here, else your own ticket, else the group's booking for the day.
+const lvFlyAt = (d) => lvGet(lvFlyKey(d)) || tkAt('flight', d) || dyBookedAt('flight', d);
 // When to leave the stay: the flight, less the time at the airport, the tax stop, the ride and a
 // quarter hour spare, rounded down to five minutes. A flight so early that this lands before
 // midnight is read as tonight's, just after midnight (a red-eye after the last day), not the

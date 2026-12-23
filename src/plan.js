@@ -228,8 +228,10 @@ async function plPull(trip) {
   if (!bkSignedIn() || !navigator.onLine) return false;
   const have = plStored(trip),
     t0 = Date.now(),
+    ask = ++tsAsks,
     r = await bkRpc('trip_plan', { p_trip: trip, p_version: have ? have.version : null });
   if (!r.ok) return false;
+  if (!tsInOrder('plan:' + trip, ask)) return true;
   const j = r.data,
     was = tsStore()?.trips[trip];
   let before = null;

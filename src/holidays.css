@@ -141,6 +141,9 @@
   font: inherit;
   padding: 0;
 }
+.hd-today + .cr-line {
+  margin-top: 12px;
+}
 button.hd-today {
   cursor: pointer;
 }

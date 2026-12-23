@@ -72,6 +72,14 @@ button.nu-main {
   flex: 1 1 auto;
   gap: 6px;
 }
+/* Longer words on the smallest phones take a second row. */
+.nu-acts:has([data-action='nu-set'], [data-key='where']) {
+  flex-wrap: wrap;
+}
+/* Next up already has the way back. */
+.rd-today:has(#nu [data-id^='night-']) .sf-home {
+  display: none;
+}
 .nu-act,
 .nu-pouch {
   display: inline-flex;
@@ -105,6 +113,12 @@ button.nu-main {
 
 .tk-sheet {
   padding: 4px 18px 26px;
+}
+/* Clear of the grab handle. */
+@media (max-width: 760px) {
+  .tk-sheet {
+    padding-top: 26px;
+  }
 }
 .tk-sheet h2 {
   display: flex;
@@ -319,9 +333,14 @@ button.nu-main {
   color: var(--teal);
 }
 .tk-kind.on {
+  --icon-acc: #fff;
   border-color: var(--teal-fill);
-  background: var(--teal2);
+  background: var(--teal-fill);
+  color: #fff;
   font-weight: 650;
+}
+.tk-kind.on .icon {
+  color: #fff;
 }
 .tk-pics {
   display: flex;
@@ -538,6 +557,55 @@ button.nu-main {
   font-size: 16px;
 }
 
+.tk-find {
+  display: flex;
+  gap: 8px;
+}
+.tk-find input {
+  flex: 1;
+  min-width: 0;
+}
+.tk-find .btn {
+  flex: none;
+}
+.tk-found:not(:empty) {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tk-found p {
+  margin: 0;
+}
+.tk-found button,
+.tk-spot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-found button {
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tk-found button span {
+  display: grid;
+  min-width: 0;
+}
+.tk-found .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+
 /* The bar is part of the header, so pages measured from it (the map, sticky rows) make room. */
 html.br-on {
   --topbar-h: 114px;
@@ -653,4 +721,319 @@ html.br-on .topinner {
   .br-ask .icon {
     display: none;
   }
+}
+
+/* Leave times for the phone's calendar (src/calalert.js). */
+.ca-sheet {
+  display: grid;
+  gap: 12px;
+  padding: 4px 18px 26px;
+}
+@media (max-width: 760px) {
+  .ca-sheet {
+    padding-top: 26px;
+  }
+}
+.ca-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 48px 0 0;
+}
+.ca-sheet h2:focus {
+  outline: none;
+}
+.ca-sheet h2 .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.ca-sheet p {
+  margin: 0;
+}
+.ca-list,
+.ca-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-day + .ca-day {
+  margin-top: 12px;
+}
+.ca-day li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+.ca-day li .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.ca-day time {
+  flex: none;
+  min-width: 72px;
+  font-weight: 650;
+}
+.ca-day li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ca-note {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+}
+.ca-note .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.ca-fine {
+  color: var(--muted);
+  font-size: 14px;
+}
+button.ca-today {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ca-today span {
+  display: grid;
+}
+.ca-today small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Missed a train or flight: the steps, then the next one's time. */
+.nu-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+.nu-next .lv-fly {
+  margin: 0;
+}
+
+/* Paste a booking (src/booking.js): the text, then a card for each thing found in it. */
+#cf-text {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+}
+.cf-form,
+.cf-check {
+  display: grid;
+  gap: 14px;
+}
+.cf-form .field,
+.cf-card .field {
+  min-width: 0;
+  margin: 0;
+}
+.cf-say:empty {
+  display: none;
+}
+.cf-say {
+  margin: 0;
+}
+.cf-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.cf-card legend {
+  display: flex;
+  float: left;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font-weight: 650;
+}
+.cf-card legend > .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.cf-card legend .iconbtn {
+  margin-left: auto;
+}
+.cf-card .field input {
+  width: 100%;
+  min-width: 0;
+}
+.cf-ask {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.cf-ask b,
+.cf-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.cf-ask b .icon,
+.cf-note .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--teal);
+}
+.cf-ask > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cf-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--teal);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cf-where small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.tk-adds {
+  display: grid;
+  gap: 10px;
+}
+.cf-card .tk-two > [hidden] {
+  display: none;
+}
+
+/* The app's icon on the home screen (src/homescreen.js). */
+.hs-offer {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 12px 14px;
+  margin: 18px 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--k-fff-s);
+}
+.hs-offer img,
+.hs-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.hs-ico {
+  display: grid;
+  place-items: center;
+  background: var(--teal-fill);
+  color: #fff;
+}
+.hs-ico .icon {
+  width: 26px;
+  height: 26px;
+}
+.hs-offer p {
+  margin: 0;
+}
+.hs-offer p b,
+.hs-offer p small {
+  display: block;
+}
+.hs-offer p small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.hs-acts {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.hs-steps {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hs;
+}
+.hs-steps li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 4px 12px;
+  justify-items: start;
+  counter-increment: hs;
+}
+.hs-steps li::before {
+  display: grid;
+  grid-row: 1 / span 4;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+  font-weight: 700;
+  content: counter(hs);
+}
+.hs-steps li > * {
+  grid-column: 2;
+}
+.hs-steps li > b {
+  line-height: 28px;
+}
+.hs-steps li > span {
+  color: var(--muted);
+}
+.hs-steps .btn {
+  margin-top: 6px;
+}
+.hs-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.hs-ok .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.hs-box {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: inherit;
+  font-size: 16px;
 }

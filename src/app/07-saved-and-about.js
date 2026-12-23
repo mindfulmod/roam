@@ -95,10 +95,11 @@ function renderGuide() {
         ['map', 'Maps by Leaflet and OpenStreetMap.'],
       ],
       `<p>Trip starters and selected signature places have original AI illustrations. They are labelled and interpretive: a trip cover may combine locations and seasons, and a place illustration is not documentary evidence of its current layout. Where an illustration is used, the place page also offers a photographic view. Restaurant imagery never verifies the food’s ingredients or dietary suitability.</p><p>Every city and place has its own image asset. Photos include photographer, source and licence links. Sources include Pexels and Wikimedia Commons; each Commons photograph retains its stated licence, including share-alike terms on the adapted image where applicable. Images are resized, cropped and converted to WebP. Where an exact venue could not be verified, the image is marked as representative dish, craft or destination context. Historical photographs do not verify current vendors or conditions. The downloadable edition embeds every image; the hosted edition bundles the same images as local assets. Many cities and places also have a swipeable gallery of up to five extra photos taken from the photos used in their Wikipedia article and hosted by Wikimedia Commons. Each one is credited with its title, author, licence and a link to the original file, and only freely licensed photographs are used. The full list for a city is under Photo credits in its Sources tab. Gallery photos load from Commons when you open a place, so they need a connection. Photos are displayed with a small colour and contrast boost, and each credit says so (“colours adjusted”); the source files are unchanged. Where a photo carries a share-alike licence, our resized and cropped copy keeps that same licence.</p><p>Interactive mapping uses bundled ${external('https://leafletjs.com/', 'Leaflet')} (BSD 2-Clause). Offline country outlines are ${external('https://www.naturalearthdata.com/about/terms-of-use/', 'Natural Earth public-domain data')}. Optional street tiles are © ${external('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')}. Optional address lookup uses ${external('https://github.com/komoot/photon', 'Photon')} with OpenStreetMap data. Logging searches use ${external('https://operations.osmfoundation.org/policies/nominatim/', 'Nominatim')}, run by the OpenStreetMap Foundation. Neither has an uptime guarantee; map pinning and coordinate entry remain available if it fails. No map API key or external script is needed.</p>`,
-    )}<details class="about-sec sourcebook" id="sourcebook"><summary><h2>All sources</h2></summary><ul class="about-gist"><li>${icon('link')}<span><span id="source-count">${CITIES.every((c) => cityReady(c.id)) ? sourceRecords().length : 'All the'}</span> linked sources, checked ${CHECKED}.</span></li></ul><div class="sourcefilters"><select id="source-city" aria-label="Filter sourcebook by destination"><option value="">All destinations</option>${CITIES.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="source-type" aria-label="Filter sourcebook by source type"><option value="">All source types</option><option value="official">Official</option><option value="reviews">Visitor reviews</option><option value="reference">Other reference</option></select></div><div id="source-results"></div></details></div></div>${footer()}</div>`;
+    )}<details class="about-sec sourcebook" id="sourcebook"><summary><h2>All sources</h2></summary><ul class="about-gist"><li>${icon('link')}<span><span id="source-count">${CITIES.every((c) => cityReady(c.id)) ? num(sourceRecords().length) : 'All the'}</span> linked sources, checked ${CHECKED}.</span></li></ul><div class="sourcefilters"><select id="source-city" aria-label="Filter sourcebook by destination"><option value="">All destinations</option>${CITIES.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="source-type" aria-label="Filter sourcebook by source type"><option value="">All source types</option><option value="official">Official</option><option value="reviews">Visitor reviews</option><option value="reference">Other reference</option></select></div><div id="source-results"></div></details></div></div>${footer()}</div>`;
   $('#sourcebook').addEventListener('toggle', () => $('#sourcebook').open && renderSources());
   renderSources();
 }
+const SOURCE_STEP = 24;
 function renderSources() {
   // The sourcebook covers every city, so it fetches every city's detail the first time it opens.
   if (!$('#sourcebook')?.open && !CITIES.every((c) => cityReady(c.id))) return;
@@ -114,16 +115,35 @@ function renderSources() {
     );
     return;
   }
-  if ($('#source-count')) $('#source-count').textContent = sourceRecords().length;
+  if ($('#source-count')) $('#source-count').textContent = num(sourceRecords().length);
   const cid = $('#source-city')?.value || '',
     type = $('#source-type')?.value || '';
   const records = sourceRecords().filter(
     (s) => (!cid || s.cities.includes(C[cid].name)) && (!type || s.type === type),
   );
-  $('#source-results').innerHTML = records
+  // Eleven thousand rows made a page half a mile long: two dozen at a time, more on request.
+  sourceList = records;
+  $('#source-results').innerHTML = '';
+  moreSources();
+}
+let sourceList = [];
+function moreSources() {
+  const el = $('#source-results'),
+    from = el.querySelectorAll('.source-row').length,
+    left = sourceList.length - from - SOURCE_STEP;
+  $('#source-more')?.remove();
+  const rows = sourceList
+    .slice(from, from + SOURCE_STEP)
     .map(
       (s) =>
-        `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(s.cities.join(', '))} · ${esc(new URL(s.url).hostname)}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`,
+        `<div class="source-row"><div>${external(s.url, esc(s.title) + ' ↗')}<br><small>${esc(s.cities.join(', '))} · ${esc(new URL(s.url).hostname.replace(/^www\./, ''))}</small></div><span class="pill ${s.type === 'reviews' ? 'warm' : 'gray'}">${s.type}</span></div>`,
     )
     .join('');
+  el.insertAdjacentHTML(
+    'beforeend',
+    (rows || '<p class="muted">No sources of that kind here.</p>') +
+      (left > 0
+        ? `<button class="btn light grid-more" id="source-more" data-action="source-more">Show more<small>${num(left)} left</small></button>`
+        : ''),
+  );
 }

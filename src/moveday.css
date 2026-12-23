@@ -25,6 +25,67 @@
 .tv-road b {
   overflow-wrap: anywhere;
 }
+/* Each step is a line; a tap opens what it needs, the others close. */
+.tv-road > li {
+  align-items: start;
+}
+.tv-road > li > .icon {
+  grid-row: 1;
+  margin-top: 5px;
+}
+.tv-line,
+.tv-step summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.tv-line {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.tv-step summary {
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.tv-step summary::-webkit-details-marker {
+  display: none;
+}
+.tv-step summary > span {
+  display: grid;
+  min-width: 0;
+}
+.tv-step summary > .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.tv-step details[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.tv-more {
+  padding: 4px 0 8px;
+}
+.tv-more .en-tiles {
+  margin-top: 0;
+}
+.tv-more .rd-line {
+  margin: 0;
+}
+.tv-step.now > .icon {
+  background: var(--teal-fill);
+  color: #fff;
+}
+.tv-step.now b {
+  color: var(--teal);
+}
+.tv-road > li:last-child:not(.now) > .icon {
+  background: var(--paper);
+  color: var(--teal);
+}
 .tv-today .en-tiles,
 .tv-fold .en-tiles {
   grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));

@@ -4597,8 +4597,12 @@ small.rankwhy {
     border-radius: 18px;
     padding: 6px 12px;
   }
+  .map-sheet.open .sheet-hint > span {
+    text-transform: lowercase;
+  }
   .map-sheet.open .sheet-hint > span::before {
     content: 'Hide ';
+    text-transform: none;
   }
   .mapaside .maplist,
   .mapaside .maplist.visible,
@@ -5202,6 +5206,9 @@ small.rankwhy {
   width: 15px;
   height: 15px;
 }
+.rowhead .inline-link .icon:first-child {
+  margin-right: 5px;
+}
 .cityrow .rowhead {
   margin-top: 24px;
 }
@@ -5587,7 +5594,7 @@ button.fact b {
     scroll-padding: 0 16px;
   }
   .citygrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
   }
   .citygrid .citycard .citybody p {
@@ -6886,8 +6893,7 @@ a.fact b {
 }
 /* Frames that lay their photo over the whole card take the drawing the same way. */
 .hero-photo .nophoto,
-.shared-hero > .nophoto,
-.t5card .nophoto {
+.shared-hero > .nophoto {
   position: absolute;
   inset: 0;
 }
@@ -7033,6 +7039,8 @@ a.fact b {
 }
 .trip-import {
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 18px;
 }
 
@@ -7169,6 +7177,16 @@ a.fact b {
   padding: 2px 7px;
   box-shadow: 0 1px 4px #0002;
 }
+.trip-pin.flip span {
+  position: absolute;
+  right: 32px;
+}
+.trip-pin.above span {
+  position: absolute;
+  bottom: 32px;
+  left: 13px;
+  transform: translateX(-50%);
+}
 .routecardtop p {
   font-size: 13px;
 }
@@ -7281,6 +7299,22 @@ a.fact b {
   font-weight: 600;
   color: var(--teal);
   padding: 6px 0;
+}
+.trip-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.trip-more summary::-webkit-details-marker {
+  display: none;
+}
+.trip-more summary .icon {
+  width: 16px;
+  height: 16px;
+}
+.trip-more[open] summary .icon {
+  transform: rotate(180deg);
 }
 .rc-more[open] summary {
   margin-bottom: 10px;
@@ -7481,13 +7515,14 @@ a.fact b {
 }
 @media (max-width: 760px) {
   .toast {
-    width: auto;
+    width: max-content;
     max-width: calc(100vw - 24px);
     font-size: 14px;
   }
   .toast.has-action {
     left: 12px;
     right: 12px;
+    width: auto;
     transform: none;
     justify-content: space-between;
     animation: none;
@@ -8253,11 +8288,13 @@ a.srcchip:hover {
 .viewtoggle {
   display: inline-flex;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
   background: var(--k-fff-s);
 }
 .viewtoggle button {
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -8412,10 +8449,10 @@ a.srcchip:hover {
 .sp-row figcaption {
   padding: 6px 8px 0;
   font-size: 13px;
+  line-height: 1.3;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .sharelink {
   width: 100%;
@@ -8519,6 +8556,9 @@ a.srcchip:hover {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+.cp-days {
+  white-space: nowrap;
+}
 .cardprice b {
   display: block;
   font-size: 15px;
@@ -8599,36 +8639,26 @@ a.srcchip:hover {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
+/* The name sits under its photo, like every other small tile. */
 .t5card {
   position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
+  min-width: 0;
   cursor: pointer;
-  background: var(--teal-fill);
 }
-.t5card img {
-  position: absolute;
-  inset: 0;
+.t5card > img,
+.t5card > .nophoto {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
   object-fit: cover;
 }
-.t5card:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#18161300 45%, var(--k-181613e0-s));
-}
 .t5card strong {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 11px;
-  z-index: 1;
-  color: #fff;
+  display: block;
+  padding: 9px 2px 0;
   font-size: 15px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .t5card .iconbtn {
   position: absolute;
@@ -9110,10 +9140,9 @@ html[data-slide='back']::view-transition-new(root) {
     background-position: -200% 0;
   }
 }
-/* Text rule: at most two lines before the next picture, chart or button. */
-.placebody > p:not(.must-order),
-.pagehead p,
-.modalcontent > .lead {
+/* Text rule: at most two lines on a card before the next picture, chart or button. A page or a
+   sheet shows its words whole: there is nowhere further to go to read the rest. */
+.placebody > p:not(.must-order) {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -9161,6 +9190,9 @@ html[data-slide='back']::view-transition-new(root) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.backline .actions .tripadd .icon {
+  margin-right: 6px;
 }
 .field .money-input input {
   flex: 1;
@@ -9292,6 +9324,7 @@ html[data-slide='back']::view-transition-new(root) {
   left: 12px;
 }
 .cityphotos .gthumbs {
+  justify-content: flex-start;
   padding: 8px 0 0;
 }
 @media (max-width: 700px) {
@@ -9313,7 +9346,7 @@ html[data-slide='back']::view-transition-new(root) {
   .modalphoto.gallery:not(.tall) {
     height: min(52vh, 460px);
   }
-  [data-gscope] > .gthumbs {
+  [data-gscope]:not(.cityphotos) > .gthumbs {
     padding: 10px 34px 0;
   }
 }
@@ -9567,6 +9600,9 @@ img.photo {
   /* Close to a real phone row, so coming back to the page lands where you left it. */
   .home .cityrow {
     contain-intrinsic-size: auto 318px;
+    /* content-visibility clips at its own box: let the row reach the screen edge like the others. */
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
 }
 @media (max-width: 760px) {
@@ -10724,4 +10760,54 @@ img.tl-photo,
 .map-cityname .icon {
   width: 15px;
   height: 15px;
+}
+
+/* Three or four tabs always fit, so nothing fades at the edge as if there were more. */
+@media (max-width: 760px) {
+  .citytabs:not(:has(> :nth-child(5))) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+/* Two cards across a phone: the days stay on one line beside Compare. */
+@media (max-width: 760px) {
+  .citygrid .cardfoot {
+    gap: 4px;
+  }
+  .citygrid .cardfoot :is(.cp-days, .cmpbtn) {
+    gap: 4px;
+  }
+  .citygrid .cmpbtn {
+    padding-inline: 8px;
+  }
+}
+/* Side by side on a wide screen: the days and Compare line up along the row, however long each
+   city's line of words is. */
+@media (min-width: 761px) {
+  .citygrid .citycard,
+  .hrow .citycard {
+    display: flex;
+    flex-direction: column;
+  }
+  :is(.citygrid, .hrow) .citycard .citybody {
+    position: relative;
+    flex: 1;
+    padding-bottom: 58px;
+  }
+  :is(.citygrid, .hrow) .citycard .cardfoot {
+    position: absolute;
+    inset: auto 2px 0;
+  }
+}
+/* Every pick list wears the app's own shape and arrow. Left to itself Safari drew grey square
+   buttons over the rounded ones. The arrow has to outlive each list's own `background` and
+   `padding`, hence the !important; its grey reads on paper and in the dark. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px !important;
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%3E%3Cpath%20d=%27m5.5%208.5%206.5%206.5%206.5-6.5%27%20fill=%27none%27%20stroke=%27%23857d72%27%20stroke-width=%273.2%27/%3E%3C/svg%3E') !important;
+  background-repeat: no-repeat !important;
+  background-position: right 11px center !important;
+  background-size: 14px !important;
 }

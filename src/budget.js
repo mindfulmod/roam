@@ -283,10 +283,10 @@ function budgetCosts() {
 const BUD_STEP = 12;
 let budList = [],
   budShown = 0;
-function budGrid(list) {
+function budGrid(list, fits = false) {
   budList = list;
   budShown = Math.min(BUD_STEP, list.length);
-  return `<div class="citygrid" id="bud-grid">${list.slice(0, budShown).map(budgetCard).join('')}</div>${budMoreBtn()}`;
+  return `<div class="citygrid${fits ? ' fits' : ''}" id="bud-grid">${list.slice(0, budShown).map(budgetCard).join('')}</div>${budMoreBtn()}`;
 }
 const budMoreBtn = () =>
   budList.length > budShown
@@ -299,6 +299,21 @@ function budMore() {
   const btn = $('#bud-more');
   if (btn && budShown >= budList.length) btn.remove();
   else if (btn) btn.textContent = `Show ${budList.length - budShown} more`;
+}
+// What the answer below the form now says, for the bar at the foot of the screen (choose.js).
+function budgetPeek() {
+  if (!$('#budget-results') || !budgetOrigin()) return;
+  const top = budList.slice(0, 3),
+    fits = budgetUSD() && $('#bud-grid.fits') ? budList.length : 0;
+  answerPeek(
+    '#budget-results',
+    top.map((x) => x.c.id),
+    fits
+      ? `${fits} place${fits > 1 ? 's' : ''} fit${fits > 1 ? '' : 's'}`
+      : budgetUSD()
+        ? 'Nothing fits yet'
+        : `From ${cash(pick(top[0].total))}`,
+  );
 }
 function renderBudgetResults() {
   const el = $('#budget-results');
@@ -328,8 +343,8 @@ function renderBudgetResults() {
   el.innerHTML =
     `<p class="muted result-count"><strong>${fits.length ? `${fits.length} of ${all.length} places fit` : 'Nothing fits yet'}</strong> ${cash(budget)} from ${esc(o.name)} · ${who} · ${how}</p>` +
     (fits.length
-      ? budGrid(fits)
-      : `<div class="no-results budget-empty"><h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>`) +
+      ? budGrid(fits, true)
+      : `<div class="no-results budget-empty"><h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>${stretch.length ? '' : `<div class="rowhead"><h2>Closest to it</h2></div>`}${budGrid(stretch.length ? [] : all.slice(0, 4))}`) +
     (trips.length
       ? `<div class="rowhead"><h2>Ready-made trips that fit</h2></div><div class="hrow">${trips.map(templateTeaser).join('')}</div>`
       : '') +
@@ -360,7 +375,7 @@ function shorterHint(budget) {
     .find((d) => count(d, b.style));
   if (d)
     return `With ${d} days, ${count(d, b.style)} place${count(d, b.style) > 1 ? 's fit' : ' fits'}. <button class="inline-link" data-action="bud-try" data-days="${d}">Show me</button>`;
-  return 'Flights take most of this budget from here. The closest options are below.';
+  return 'Flights take most of this budget from here. These come closest.';
 }
 // The row on the home page once a budget is set.
 function budgetHomeRow() {
@@ -640,7 +655,7 @@ function showBudgetMath(id) {
         ? 'Round trip by train or bus'
         : `Round trip, economy · about ${num(niceRound(x.f.km))} km each way${x.k.via ? ' · ' + esc(x.k.via) : ''}`,
       x.parts.travel,
-    )}${row('Hotel', `${x.days} nights · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${range(c.dailyBudget, c.currency)} a person a day`, x.parts.daily)}${x.k.car ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages. Peak season costs more.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
+    )}${row('Hotel', `${x.days} nights · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${cash(toUSD(c.dailyBudget[0], c.currency))}–${cash(toUSD(c.dailyBudget[1], c.currency))} a person a day`, x.parts.daily)}${x.k.car ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages. Peak season costs more.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
     `${c.name} costs`,
   );
 }
@@ -661,6 +676,7 @@ function setMonth(m) {
 function budgetChanged() {
   persist();
   renderBudgetResults();
+  budgetPeek();
   if (location.hash.startsWith('#/trip')) renderTrip();
   else if (location.hash.startsWith('#/t/') && sharedTrip && $('.shared-page aside'))
     $('.shared-page aside').innerHTML = sharedCost(sharedTrip);

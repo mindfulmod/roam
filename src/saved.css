@@ -1,6 +1,6 @@
 /* Saved (src/saved.js): places grouped by city under the city's photo, quick filters on one row,
    and "+ Trip" on each city. The place tiles are the city page's picture tiles (pics.css). */
-.sv-count {
+.pagehead .sv-count {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -11,7 +11,7 @@
   height: 16px;
 }
 .sv-count .icon:nth-of-type(2) {
-  margin-left: 6px;
+  margin-left: 10px;
 }
 .sv-bar {
   margin: 0 0 18px;
@@ -83,71 +83,66 @@
   margin-bottom: 28px;
 }
 
-/* The city's photo leads its group: a wide strip with the name on it. */
+/* The city leads its group on a ticket, like the trip's on home: photo, a torn edge, then its
+   name on paper. Words never sit on the photo. */
 .sv-head {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
+  padding-right: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
 }
 .sv-cover {
-  position: relative;
   display: flex;
-  align-items: flex-end;
-  height: 96px;
-  border-radius: 16px;
-  overflow: hidden;
-  color: #fff;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  color: var(--ink);
   text-decoration: none;
-  background: var(--k-2e2924-s);
 }
 .sv-cover > img,
-.sv-cover > .visual {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.sv-cover > .nophoto {
+  flex: none;
+  width: 116px;
+  height: 78px;
   object-fit: cover;
 }
-.sv-cover::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #1d1b19d9 0%, #1d1b1966 55%, #1d1b1900 100%);
-}
 .sv-name {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  max-width: 62%;
+  gap: 3px;
+  min-width: 0;
+  min-height: 78px;
+  justify-content: center;
+  padding: 8px 0 8px 14px;
+  border-left: 2px dotted var(--line);
 }
 .sv-name strong {
   font-family: var(--display);
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 20px;
+  font-weight: 700;
   line-height: 1.1;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .sv-name small {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  opacity: 0.92;
 }
 .sv-name small .icon {
   width: 14px;
   height: 14px;
-  --icon-acc: #fff;
 }
 .sv-trip {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 2;
   display: flex;
+  flex: none;
   align-items: center;
   gap: 6px;
 }
@@ -157,7 +152,6 @@
   gap: 4px;
   min-height: 40px;
   padding: 6px 14px 6px 10px;
-  box-shadow: 0 2px 8px #0004;
 }
 .sv-add .icon {
   width: 18px;
@@ -170,18 +164,17 @@
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border: 2px solid #fff;
+  border: 2px solid var(--teal);
   border-radius: 8px;
-  color: #fff;
+  color: var(--teal);
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   transform: rotate(-4deg);
-  background: #c8501fcc;
 }
 .sv-stop .icon {
   width: 15px;
   height: 15px;
-  --icon-acc: #fff;
 }
 .sv-trip .sv-send {
   position: static;
@@ -333,9 +326,6 @@
 @media (min-width: 761px) {
   .sv-chips {
     flex-wrap: wrap;
-  }
-  .sv-cover {
-    height: 120px;
   }
 }
 /* "+ Trip" sheet: the city's name alone as the title (names like "Rome · Vatican City" carry a

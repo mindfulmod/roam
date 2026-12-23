@@ -193,7 +193,7 @@ function chooseRank() {
 }
 function pickCard(x) {
   const c = x.c;
-  return `<article class="pickcard" data-action="city" data-id="${c.id}"><div class="pk-photo">${photoTag(c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">About ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
+  return `<article class="pickcard" data-action="city" data-id="${c.id}"><div class="pk-photo">${photoTag(c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">≈ ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
     .slice(0, 3)
     .map((w) => `<li>${icon('check')}${esc(w)}</li>`)
     .join(
@@ -257,7 +257,7 @@ function initChooseMap(list) {
     L.marker([x.c.lat, x.c.lon], {
       icon: L.divIcon({
         className: 'price-pin-wrap',
-        html: `<span class="price-pin ${i < 3 ? 'top' : ''} ${x.st}" title="${esc(x.c.name)}">${i < 3 || x.est === null ? esc(x.c.name) : ''}${i < 3 && x.est !== null ? ' · ' : ''}${x.est !== null ? cash(x.est / S.people) : ''}</span>`,
+        html: `<span class="price-pin ${i < 3 ? 'top' : ''} ${x.st}" title="${esc(x.c.name)}">${i < 3 || x.est === null ? esc(shortName(x.c)) : ''}${i < 3 && x.est !== null ? ' · ' : ''}${x.est !== null ? cash(x.est / S.people) : ''}</span>`,
         iconSize: [0, 0],
       }),
       zIndexOffset: i < 3 ? 500 : 0,
@@ -270,7 +270,39 @@ function initChooseMap(list) {
     list.map((x) => [x.c.lat, x.c.lon]),
     { padding: [40, 40], maxZoom: 5 },
   );
+  chooseMap.on('moveend resize', choosePins);
+  choosePins();
   setTimeout(() => chooseMap?.invalidateSize(), 100);
+}
+// The price tags are wide and the world is small on a phone. Each keeps inside the map and off
+// the ones before it, best picks first; a lesser one with no room waits until you zoom in.
+function choosePins() {
+  const box = $('#choose-map')?.getBoundingClientRect();
+  if (!box) return;
+  const kept = [],
+    clash = (a, b) =>
+      a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  for (const pin of $$('#choose-map .price-pin')) {
+    pin.style.margin = '';
+    pin.style.visibility = '';
+    const r = pin.getBoundingClientRect(),
+      mid = r.left + r.width / 2;
+    if (mid < box.left || mid > box.right || r.top < box.top || r.bottom > box.bottom) continue;
+    const x = Math.max(0, box.left + 6 - r.left) - Math.max(0, r.right - box.right + 6),
+      at = (y) => ({
+        left: r.left + x,
+        right: r.right + x,
+        top: r.top + y,
+        bottom: r.bottom + y,
+      }),
+      y = [0, -32, 32, -64, 64].find((d) => !kept.some((k) => clash(at(d), k)));
+    if (y === undefined && !pin.classList.contains('top')) {
+      pin.style.visibility = 'hidden';
+      continue;
+    }
+    pin.style.margin = `${y || 0}px 0 0 ${x}px`;
+    kept.push(at(y || 0));
+  }
 }
 function originSelect(id) {
   const byCountry = ORIGINS.reduce((m, o) => ((m[o.country] ??= []).push(o), m), {});
@@ -310,6 +342,7 @@ function renderChoose(params) {
         '',
       )}${b.amount && !band ? chip(true, 'bud-edit', '', cash(budgetUSD() / S.people) + ' each') : ''}</div><div class="cq-from"><label>From ${originSelect('ch-origin')}</label><div class="stepper"><button data-action="ch-people" data-dir="-1" aria-label="Fewer travellers">−</button><strong>${S.people} traveller${S.people > 1 ? 's' : ''}</strong><button data-action="ch-people" data-dir="1" aria-label="More travellers">+</button></div></div></section><section class="cq"><h2>In the mood for?</h2><p class="cq-note">Pick up to two.</p><div class="moodgrid">${MOODS.map(([k, l]) => `<button class="moodtile ${S.moods.includes(k) ? 'active' : ''}" data-action="ch-mood" data-id="${k}" aria-pressed="${S.moods.includes(k)}">${photoTag(moodCover(k))}<span>${l}</span>${icon('check')}</button>`).join('')}</div></section><div id="choose-results"></div>${footer()}</div>`;
   renderChooseResults();
+  $$('.cq .rowchips').forEach((r) => rowPickIntoView(r.querySelector('.active')));
   // Arriving from a mood on home: the picks are the answer, so they come into view first.
   if (chooseLanding) {
     chooseLanding = false;
@@ -320,12 +353,62 @@ function renderChoose(params) {
 }
 function rerenderChoose() {
   const y = window.scrollY,
-    x = $('#ch-months')?.scrollLeft || 0;
+    rows = $$('.cq .rowchips').map((r) => r.scrollLeft);
   persist();
   renderChoose(new URLSearchParams(location.hash.split('?')[1] || ''));
-  if ($('#ch-months')) $('#ch-months').scrollLeft = x;
-  window.scrollTo(0, y);
+  // The rows stay where the thumb left them, so the answer just tapped is still in view.
+  // It moves on only as far as it takes to clear the fade at the row's edge.
+  $$('.cq .rowchips').forEach((r, i) => {
+    r.scrollLeft = rows[i] || 0;
+    const pick = r.querySelector('.active')?.getBoundingClientRect(),
+      over =
+        pick && pick.left < r.getBoundingClientRect().right
+          ? pick.right + 36 - r.getBoundingClientRect().right
+          : 0;
+    if (over > 0) r.scrollLeft += over;
+  });
+  window.scrollTo({ top: y, behavior: 'instant' });
+  const said = chooseSummary();
+  answerPeek(
+    '#choose-results',
+    choosePicks,
+    listNames(choosePicks.map((id) => shortName(C[id]))),
+    said[0].toUpperCase() + said.slice(1),
+  );
 }
+// The answer sits a screen or two below the questions, so a tap up here looked like it did
+// nothing. A small bar over the tab bar shows the new answer; tapping it goes there. It steps
+// aside once the answer itself is on screen. Used by Help me choose and the budget finder.
+let peekFor = '';
+function answerPeek(target, ids, text, sub = '') {
+  let el = $('#answer-peek');
+  if (!el) {
+    el = document.createElement('button');
+    el.type = 'button';
+    el.id = 'answer-peek';
+    el.className = 'answer-peek no-print';
+    document.body.appendChild(el);
+  }
+  peekFor = target;
+  el.innerHTML = `<span class="cmp-thumbs">${ids.map((id) => photoTag(id, '', false, true)).join('')}</span><span class="ap-text" role="status">${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="mc-go">See ${icon('down')}</span>`;
+  answerPeekWatch();
+}
+function answerPeekWatch() {
+  const el = $('#answer-peek');
+  if (!el) return;
+  const to = peekFor && $(peekFor),
+    show = Boolean(to) && to.getBoundingClientRect().top > innerHeight - 150;
+  // Gone from the page (another screen opened): forget it, so it can't come back there.
+  if (!to) peekFor = '';
+  el.hidden = !show;
+  document.body.classList.toggle('has-peek', show);
+}
+addEventListener('scroll', answerPeekWatch, { passive: true });
+addEventListener('resize', answerPeekWatch);
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#answer-peek')) return;
+  $(peekFor)?.scrollIntoView({ block: 'start', behavior: smoothly() });
+});
 // A city within the answers, shown with its best photos only.
 function chooseSurprise() {
   const list = chooseRank(),

@@ -46,6 +46,7 @@ const SCREENS = [
   '#/journey/camino',
   '#/journey/kumano',
   '#/journey/shikoku',
+  '#/journey/buddha',
   '#/journey/nonsense',
   '#/calendar/2026-09?who=friends',
   '#/calendar/2026',
