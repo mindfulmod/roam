@@ -59,12 +59,16 @@ function crAltHtml(p) {
   return `<button class="cr-alt" data-action="place" data-id="${alt.id}">${photoTag(alt.id)}<span><small>${icon('friends')}Calmer nearby</small><b>${esc(alt.name)}</b></span>${icon('arrow')}</button>`;
 }
 
-// Today: stops that are open come first, the busiest early one leads; shut ones wait at the end.
+// Today: stops that are open come first, the busiest early one leads and the evening ones close;
+// shut ones wait at the end.
 function crTodayOrder(items, date) {
   const open = items.filter((p) => !crShutOn(p, date)),
     shut = items.filter((p) => crShutOn(p, date)),
-    lead = open.filter(crEarly).sort((a, b) => b.crowd.busy - a.crowd.busy)[0];
-  return lead ? [lead, ...open.filter((p) => p !== lead), ...shut] : [...open, ...shut];
+    lead = open.filter(crEarly).sort((a, b) => b.crowd.busy - a.crowd.busy)[0],
+    // An evening walk waits for the evening, whatever order the guide lists the day in.
+    late = open.filter((p) => p !== lead && crLate(p)),
+    rest = open.filter((p) => p !== lead && !late.includes(p));
+  return [...(lead ? [lead] : []), ...rest, ...late, ...shut];
 }
 // One line each, only when it matters: a stop that is shut today, and when to beat the crowds.
 // `timed` places have a time of their own, so nobody is told to come at another.

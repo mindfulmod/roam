@@ -110,7 +110,7 @@ test('place sheet: a sight’s own rules first, with what to wear, then the step
   assert.deepEqual(page.errors, []);
 });
 
-test('Today: one “Wear today” line in the morning on a temple day', async () => {
+test('Today: Bring asks for a temple day’s things; “Wear today” waits in More, once', async () => {
   const state = {
     trip: ['kyoto'],
     days: { kyoto: 3 },
@@ -121,8 +121,10 @@ test('Today: one “Wear today” line in the morning on a temple day', async ()
   await page.clock.install({ time: new Date('2027-07-10T08:00:00') });
   await page.reload();
   await page.waitForSelector('.rd-today');
-  const line = await page.$('.rd-now .et-today');
-  assert.ok(Boolean(line), 'morning: leads the card');
+  assert.match(await page.innerText('#nu .br-list'), /clean socks/, 'under Next up');
+  assert.equal(await page.locator('.rd-now .et-today').count(), 0, 'not said twice');
+  const line = await page.$('.rd-more .et-today');
+  assert.ok(Boolean(line), 'the how and why are still there');
   assert.match(await line.textContent(), /Wear today.*socks/s);
   assert.match(await line.textContent(), /For /);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

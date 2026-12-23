@@ -40,6 +40,8 @@ function tkClean(t) {
     at: tlTime(t.at),
     ref: tlStr(t.ref, 200),
     place: validPlace(t.place) ? t.place : '',
+    // Somewhere that is not in the guide, found by its address: { label, address, lat, lon }.
+    spot: validPlace(t.place) ? null : normalStay(t.spot),
     imgs: (Array.isArray(t.imgs) ? t.imgs : [])
       .filter((x) => typeof x === 'string' && /^t[a-z0-9]{6,30}$/.test(x))
       .slice(0, TK_IMGS),
@@ -65,6 +67,9 @@ function tkWrite(list) {
     return false;
   }
 }
+// When your train or flight goes on a day, by its ticket: "11:00", or ''.
+const tkAt = (kind, day) =>
+  tkList().find((t) => t.kind === kind && t.day === day && t.at)?.at || '';
 const tkUid = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function tkDb() {
@@ -197,7 +202,7 @@ function tkPouch() {
 function tkShow(id) {
   const t = tkList().find((x) => x.id === id);
   if (!t) return tkPouch();
-  const p = validPlace(t.place) ? P[t.place] : null;
+  const p = validPlace(t.place) ? P[t.place] : t.spot;
   tkPut(
     `<div class="tk-sheet tk-big" data-id="${t.id}"><h2>${esc(t.title)}</h2>${tkWhen(t) ? `<p class="tk-when">${esc(tkWhen(t))}</p>` : ''}${t.imgs.length ? `<div class="tk-imgs">${t.imgs.map((x, i) => tkImg(x, `${t.title}, picture ${i + 1}`)).join('')}</div>` : ''}${t.ref ? `<p class="tk-ref"><small>Booking number or note</small><b>${esc(t.ref)}</b></p>` : ''}<div class="tk-acts"><button type="button" class="btn light small" data-action="tk-pouch">${icon('left')} All</button>${p ? external(mapsDirections([p], 'transit'), `${icon('route')} Go`, 'btn light small') : ''}${typeof navigator.share === 'function' ? `<button type="button" class="btn light small" data-action="tk-send" data-id="${t.id}">${icon('share')} Send</button>` : ''}<button type="button" class="btn light small" data-action="tk-edit" data-id="${t.id}">${icon('pencil')} Change</button></div></div>`,
     t.title,
@@ -245,7 +250,13 @@ function tkPlaces() {
 function tkForm(id = '', from = null) {
   const t = tkList().find((x) => x.id === id),
     dates = rdDates();
-  tkDraft = { id: t?.id || '', kind: t?.kind || from?.kind || 'train', imgs: [...(t?.imgs || [])] };
+  tkDraft = {
+    id: t?.id || '',
+    kind: t?.kind || from?.kind || 'train',
+    imgs: [...(t?.imgs || [])],
+    spot: t?.spot || null,
+    found: [],
+  };
   const day =
     t?.day ||
     from?.day ||
@@ -259,7 +270,7 @@ function tkForm(id = '', from = null) {
       .map((p) => `<option value="${esc(p.name)}"></option>`)
       .join(
         '',
-      )}</datalist></div><div class="tk-two"><div class="field"><label for="tk-day">Day</label><input id="tk-day" type="date" name="day" value="${esc(day)}"></div><div class="field"><label for="tk-at">Time</label><input id="tk-at" type="time" name="at" value="${esc(t?.at || from?.at || '')}"></div></div><div class="field"><label for="tk-ref">Booking number or note</label><input id="tk-ref" name="ref" maxlength="200" value="${esc(t?.ref || '')}"></div><div class="tk-acts"><button type="submit" class="btn">${t ? 'Save' : 'Keep it'}</button><button type="button" class="btn light" data-action="${t ? 'tk-show' : 'tk-pouch'}" data-id="${esc(id)}">Cancel</button>${t ? `<button type="button" class="btn text" data-action="tk-remove" data-id="${t.id}">${icon('trash')} Remove</button>` : ''}</div></form></div>`,
+      )}</datalist></div>${tkWhereHtml(t)}<div class="tk-two"><div class="field"><label for="tk-day">Day</label><input id="tk-day" type="date" name="day" value="${esc(day)}"></div><div class="field"><label for="tk-at">Time</label><input id="tk-at" type="time" name="at" value="${esc(t?.at || from?.at || '')}"></div></div><div class="field"><label for="tk-ref">Booking number or note</label><input id="tk-ref" name="ref" maxlength="200" value="${esc(t?.ref || '')}"></div><div class="tk-acts"><button type="submit" class="btn">${t ? 'Save' : 'Keep it'}</button><button type="button" class="btn light" data-action="${t ? 'tk-show' : 'tk-pouch'}" data-id="${esc(id)}">Cancel</button>${t ? `<button type="button" class="btn text" data-action="tk-remove" data-id="${t.id}">${icon('trash')} Remove</button>` : ''}</div></form></div>`,
     t ? 'Change ticket' : 'Add a ticket',
   );
 }
@@ -313,6 +324,7 @@ function tkSave(form) {
   if (!tkDraft) return;
   if (!title) return toast('What is it for?');
   const place = tkPlaces().find((p) => p.name === title)?.id || '',
+    was = tkList().find((x) => x.id === tkDraft.id),
     t = tkClean({
       id: tkDraft.id || tkUid(),
       title,
@@ -321,20 +333,67 @@ function tkSave(form) {
       at: String(v.get('at') || ''),
       ref: v.get('ref'),
       place,
+      spot: ['train', 'flight'].includes(tkDraft.kind) ? null : tkDraft.spot,
       imgs: tkDraft.imgs,
     });
   if (!tkWrite([...tkList().filter((x) => x.id !== t.id), t])) return;
   tkDraft = null;
-  tkTrain(t);
+  tkTrain(t, was);
   tkPouch();
   tkChanged();
 }
-// A train ticket on a travel day also sets that day's "My train", when it has no time yet.
-function tkTrain(t) {
+// A train ticket on a travel day also sets that day's "My train", when it has no time yet or still
+// has this ticket's old one.
+function tkTrain(t, was) {
   const dates = rdDates();
   if (t.kind !== 'train' || !t.day || !t.at || !dates) return;
   const d = rdDayList()[tpDays(dates.first, t.day)];
-  if (d?.to && !lvGet(tvTimeKey(t.day, d.city, d.to))) lvSet(tvTimeKey(t.day, d.city, d.to), t.at);
+  if (!d?.to) return;
+  const key = tvTimeKey(t.day, d.city, d.to),
+    now = lvGet(key);
+  if (!now || (was?.day === t.day && now === was.at)) lvSet(key, t.at);
+}
+
+// ---------------------------------------------------------------- where it is
+// A table or a show the guide does not know has no road to it, so no "leave by". Its address, found
+// once on the map search the stay uses (one search a tap), gives it both.
+const tkMoves = () => ['train', 'flight'].includes(tkDraft?.kind);
+function tkWhereHtml(t) {
+  const known = validPlace(t?.place);
+  return `<div class="field tk-where"${tkMoves() || known ? ' hidden' : ''}><label for="tk-where">Where is it?</label><div class="tk-find"><input id="tk-where" maxlength="160" placeholder="Name or address" value="${esc(tkDraft.spot?.label || '')}"><button type="button" class="btn light" data-action="tk-find">${icon('search')} Find</button></div><div class="tk-found" role="status">${tkSpotHtml()}</div></div>`;
+}
+const tkSpotHtml = () =>
+  tkDraft.spot
+    ? `<p class="tk-spot">${icon('check')}<span>${esc(tkDraft.spot.address || tkDraft.spot.label)}</span></p>`
+    : '';
+async function tkFind() {
+  const q = $('#tk-where')?.value.trim(),
+    box = $('.tk-found'),
+    draft = tkDraft;
+  if (!q || !box || !draft) return;
+  if (!navigator.onLine) return void (box.textContent = 'The map search needs signal.');
+  const dates = rdDates(),
+    day = $('#tk-day').value,
+    d = dates && day ? rdDayList()[tpDays(dates.first, day)] : null,
+    city = (d?.to || d?.city)?.id || S.trip[0];
+  box.textContent = 'Looking…';
+  let rows = null;
+  try {
+    rows = city ? await photonFind(q, city) : [];
+  } catch {
+    // Said below.
+  }
+  if (draft !== tkDraft || !box.isConnected) return;
+  draft.found = rows || [];
+  box.innerHTML = rows?.length
+    ? rows
+        .slice(0, 4)
+        .map(
+          (p, i) =>
+            `<button type="button" data-action="tk-spot" data-key="${i}">${icon('pin')}<span><b>${esc(p.label)}</b><small>${esc(p.address)}</small></span></button>`,
+        )
+        .join('')
+    : `<p>${rows ? 'Nothing found. Try the street address.' : 'The map search did not answer. Try again in a moment.'}</p>`;
 }
 function tkRemove(id) {
   const was = tkList();
@@ -375,11 +434,19 @@ document.addEventListener('click', (e) => {
   if (action === 'tk-pouch') tkPouch();
   else if (action === 'tk-new') tkForm();
   else if (action === 'tk-show') tkShow(id);
-  else if (action === 'tk-edit') tkForm(id);
-  else if (action === 'tk-send') tkSend(id);
+  else if (action === 'tk-edit') {
+    tkForm(id);
+    if (key === 'where') $('#tk-where')?.focus();
+  } else if (action === 'tk-find') tkFind();
+  else if (action === 'tk-spot' && tkDraft?.found[key]) {
+    tkDraft.spot = tkDraft.found[key];
+    $('#tk-where').value = tkDraft.spot.label;
+    $('.tk-found').innerHTML = tkSpotHtml();
+  } else if (action === 'tk-send') tkSend(id);
   else if (action === 'tk-remove') tkRemove(id);
   else if (action === 'tk-kind' && tkDraft) {
     tkDraft.kind = key;
+    $('.tk-where').hidden = tkMoves();
     $('.tk-kinds').innerHTML = tkKindsHtml();
     $(`.tk-kind[data-key="${key}"]`)?.focus();
   } else if (action === 'tk-unpic' && tkDraft) {
@@ -389,6 +456,17 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => {
   if (e.target.matches?.('.tk-file')) tkPicked(e.target);
+});
+// Typing another place lets go of the one found before; Enter searches instead of saving.
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'tk-where' || !tkDraft) return;
+  tkDraft.spot = null;
+  $('.tk-found').innerHTML = '';
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.id !== 'tk-where' || e.key !== 'Enter') return;
+  e.preventDefault();
+  tkFind();
 });
 document.addEventListener('submit', (e) => {
   if (!e.target.matches?.('.tk-form')) return;

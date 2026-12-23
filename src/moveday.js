@@ -134,10 +134,12 @@ function tvShift(a, b, date) {
 }
 // The train time kept for this move, as minutes after midnight, or null.
 function tvTrainAt(date, a, b) {
-  // Typed here, else the group's booking for the day.
-  const m = (lvGet(tvTimeKey(date, a, b)) || dyBookedAt('train', date)).match(
-    /^(\d{1,2}):(\d{2})$/,
-  );
+  // Typed here, else your own ticket, else the group's booking for the day.
+  const m = (
+    lvGet(tvTimeKey(date, a, b)) ||
+    tkAt('train', date) ||
+    dyBookedAt('train', date)
+  ).match(/^(\d{1,2}):(\d{2})$/);
   return m ? +m[1] * 60 + +m[2] : null;
 }
 
@@ -301,7 +303,11 @@ function tvStationsHtml(a, b) {
 function tvDayHtml(a, b, date, today = false) {
   const l = tvLeg(a, b),
     k = tvKit(a),
-    t = lvGet(tvTimeKey(date, a, b));
+    at = tvTrainAt(date, a, b),
+    t =
+      at == null
+        ? ''
+        : `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
   return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}"><label class="lv-fly tv-time">${icon(TV_ICON[l?.by] || 'train')}My ${tvNoun(l)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvNoun(l)} from ${esc(a.name)}"></label><div class="tv-roadbox">${tvRoadHtml(a, b, date)}</div>${tvTilesHtml(a, b, date)}${tvStationsHtml(a, b)}<details class="lv-fold" data-keep="tv-bags"${today && new Date().getHours() < 12 ? ' open' : ''}><summary>${icon('bag')}Your bags${icon('down')}</summary>${tvBagsHtml(a, b)}</details>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(l.url, 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
 

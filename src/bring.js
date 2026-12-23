@@ -113,9 +113,12 @@ function brNeeds(o) {
   if (rsBumpy([rsPlace(p)].filter(Boolean)).length)
     add('ride', 'tummy', 'Travel sickness pills or ginger');
   later();
+  // Nobody needs a sunhat for the evening.
+  const dusk =
+    timeRank(p) >= 5 || (o.day === tlToday() && Math.max(nuMins(tlNow()), o.at ?? 0) >= 16.5 * 60);
   const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))]));
   if (w?.wet >= 12 && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
-  if (w?.hi >= 28 && p.roof !== 'in') {
+  if (w?.hi >= 28 && p.roof !== 'in' && !dusk) {
     add('bottle', 'cup', 'Water');
     add('sunhat', 'sun', 'Hat and sunscreen');
   }
@@ -136,10 +139,22 @@ function brList(o) {
   });
 }
 
+// Whether the list under Next up already asks for all of today's temple and pool things.
+function brWears(here, d) {
+  const dates = rdDates(),
+    e = dates && nuPick(dates);
+  if (!e || e.quiet) return false;
+  const o = brOuting(e, dates.today),
+    asks = new Set(o.day === dates.today ? brNeeds(o).map((x) => x.id) : []);
+  return (d.items || []).every((p) => etWear(p, here).every((w) => asks.has(w)));
+}
+
 // ---------------------------------------------------------------- under Next up
 let brNow = null,
   brAdding = false;
 function brHtml(e, today) {
+  // On the train, or on the way back to bed: nothing to gather.
+  if (e.quiet) return '';
   brNow = brOuting(e, today);
   const list = brList(brNow),
     left = list.filter((x) => x.s === undefined).length,
@@ -199,22 +214,28 @@ function brMissing() {
   }
   return out;
 }
+// The same bar says when it is time to leave for something, away from Today, which says it itself.
 function brFlag() {
   const list = brMissing(),
+    go = location.hash.startsWith('#/trip') ? null : nuGoing(),
     top = $('.topbar');
   let bar = $('#br-flag');
-  document.documentElement.classList.toggle('br-on', list.length > 0);
-  if (!list.length || !top) return bar?.remove();
+  document.documentElement.classList.toggle('br-on', Boolean(list.length || go));
+  if ((!list.length && !go) || !top) return bar?.remove();
   if (!bar) {
     bar = document.createElement('button');
     bar.type = 'button';
     bar.id = 'br-flag';
     bar.className = 'br-flag no-print';
-    bar.dataset.action = 'br-sort';
     top.append(bar);
   }
+  bar.dataset.action = list.length ? 'br-sort' : 'br-go';
+  if (!list.length) {
+    bar.innerHTML = `${icon(go.ico)}<span><b>${esc(go.words)}</b><small>${esc(go.title)}</small></span><i>Open</i>`;
+    return;
+  }
   const names = listNames(list.map((x) => x.t));
-  bar.innerHTML = `${icon('info')}<span><b>Missing: ${esc(names)}</b><small>${esc(`For ${list[0].for}`)}</small></span><i>Sort it</i>`;
+  bar.innerHTML = `${icon('info')}<span><b>Missing: ${esc(names)}</b><small>${esc(`${go ? `${go.words} · f` : 'F'}or ${list[0].for}`)}</small></span><i>Sort it</i>`;
 }
 // The words a shop near you is found by.
 const BR_SHOP = {
@@ -278,7 +299,10 @@ document.addEventListener('click', (e) => {
     nuRefresh();
     $('.br-form input')?.focus({ preventScroll: true });
   } else if (action === 'br-sort') showModal(brSortHtml(), 'Still missing');
-  else if (action === 'br-ticket') {
+  else if (action === 'br-go') {
+    location.hash = '#/trip';
+    scrollTo(0, 0);
+  } else if (action === 'br-ticket') {
     closeModal();
     tkForm();
   } else if (action === 'br-fix') {
@@ -308,5 +332,6 @@ document.addEventListener('visibilitychange', () => {
 });
 // Another tab, or the day moving on while the app stays open.
 window.addEventListener('storage', (e) => e.key === BR_KEY && brDraw());
-setInterval(() => $('#br-flag') && brFlag(), 60e3);
+window.addEventListener('hashchange', brFlag);
+setInterval(() => document.hidden || brFlag(), 60e3);
 setTimeout(brFlag, 0);

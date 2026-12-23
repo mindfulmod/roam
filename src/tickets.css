@@ -72,6 +72,14 @@ button.nu-main {
   flex: 1 1 auto;
   gap: 6px;
 }
+/* Longer words on the smallest phones take a second row. */
+.nu-acts:has([data-action='nu-set'], [data-key='where']) {
+  flex-wrap: wrap;
+}
+/* Next up already has the way back. */
+.rd-today:has(#nu [data-id^='night-']) .sf-home {
+  display: none;
+}
 .nu-act,
 .nu-pouch {
   display: inline-flex;
@@ -549,6 +557,55 @@ button.nu-main {
   font-size: 16px;
 }
 
+.tk-find {
+  display: flex;
+  gap: 8px;
+}
+.tk-find input {
+  flex: 1;
+  min-width: 0;
+}
+.tk-find .btn {
+  flex: none;
+}
+.tk-found:not(:empty) {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tk-found p {
+  margin: 0;
+}
+.tk-found button,
+.tk-spot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-found button {
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tk-found button span {
+  display: grid;
+  min-width: 0;
+}
+.tk-found .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+
 /* The bar is part of the header, so pages measured from it (the map, sticky rows) make room. */
 html.br-on {
   --topbar-h: 114px;
@@ -664,4 +721,98 @@ html.br-on .topinner {
   .br-ask .icon {
     display: none;
   }
+}
+
+/* Leave times for the phone's calendar (src/calalert.js). */
+.ca-sheet {
+  display: grid;
+  gap: 12px;
+  padding: 4px 18px 26px;
+}
+@media (max-width: 760px) {
+  .ca-sheet {
+    padding-top: 26px;
+  }
+}
+.ca-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 48px 0 0;
+}
+.ca-sheet h2:focus {
+  outline: none;
+}
+.ca-sheet h2 .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.ca-sheet p {
+  margin: 0;
+}
+.ca-list,
+.ca-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-day + .ca-day {
+  margin-top: 12px;
+}
+.ca-day li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+.ca-day li .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.ca-day time {
+  flex: none;
+  min-width: 72px;
+  font-weight: 650;
+}
+.ca-day li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ca-note {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+}
+.ca-note .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.ca-fine {
+  color: var(--muted);
+  font-size: 14px;
+}
+button.ca-today {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ca-today span {
+  display: grid;
+}
+.ca-today small {
+  color: var(--muted);
+  font-size: 13px;
 }

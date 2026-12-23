@@ -62,6 +62,53 @@ function selectStayPoint(point, move = true) {
   if ($('#stay-search-status'))
     $('#stay-search-status').textContent = 'Location selected. Check the pin and save.';
 }
+// Places and addresses by name near a city, from OpenStreetMap's data: [{ label, address, lat, lon }].
+async function photonFind(q, city, controller = new AbortController()) {
+  const key = city + '|' + q.toLowerCase();
+  let rows = geocodeCache.get(key);
+  if (rows) return rows;
+  const timer = setTimeout(() => controller.abort(), 12000);
+  let response;
+  try {
+    response = await fetch(
+      'https://photon.komoot.io/api/?' +
+        new URLSearchParams({
+          q: q + ', ' + C[city].name,
+          lat: C[city].lat,
+          lon: C[city].lon,
+          limit: 6,
+          lang: 'en',
+        }),
+      { signal: controller.signal, referrerPolicy: 'no-referrer' },
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!response.ok) throw Error('Search is temporarily unavailable');
+  const data = await response.json();
+  rows = (data.features || [])
+    .filter(
+      (f) =>
+        f.geometry?.type === 'Point' &&
+        validCoords(f.geometry.coordinates[1], f.geometry.coordinates[0]),
+    )
+    .map((f) => ({
+      lat: f.geometry.coordinates[1],
+      lon: f.geometry.coordinates[0],
+      label: f.properties?.name || q,
+      address: [
+        f.properties?.housenumber,
+        f.properties?.street,
+        f.properties?.district,
+        f.properties?.city,
+        f.properties?.country,
+      ]
+        .filter(Boolean)
+        .join(', '),
+    }));
+  geocodeCache.set(key, rows);
+  return rows;
+}
 async function searchStay() {
   const q = $('#stay-query')?.value.trim();
   if (!q) return;
@@ -89,58 +136,14 @@ async function searchStay() {
     return;
   }
   staySearchTime = Date.now();
-  const city = stayCity,
-    query = q + ', ' + C[city].name,
-    key = city + '|' + q.toLowerCase();
+  const city = stayCity;
   $('#stay-search-status').textContent = 'Looking for matching locations…';
   $('#stay-search-results').innerHTML = '';
   staySearchResults = [];
   try {
-    let rows = geocodeCache.get(key);
-    if (!rows) {
-      const controller = new AbortController();
-      staySearchAbort = controller;
-      const timer = setTimeout(() => controller.abort(), 12000);
-      let response;
-      try {
-        response = await fetch(
-          'https://photon.komoot.io/api/?' +
-            new URLSearchParams({
-              q: query,
-              lat: C[city].lat,
-              lon: C[city].lon,
-              limit: 6,
-              lang: 'en',
-            }),
-          { signal: controller.signal, referrerPolicy: 'no-referrer' },
-        );
-      } finally {
-        clearTimeout(timer);
-      }
-      if (!response.ok) throw Error('Search is temporarily unavailable');
-      const data = await response.json();
-      rows = (data.features || [])
-        .filter(
-          (f) =>
-            f.geometry?.type === 'Point' &&
-            validCoords(f.geometry.coordinates[1], f.geometry.coordinates[0]),
-        )
-        .map((f) => ({
-          lat: f.geometry.coordinates[1],
-          lon: f.geometry.coordinates[0],
-          label: f.properties?.name || q,
-          address: [
-            f.properties?.housenumber,
-            f.properties?.street,
-            f.properties?.district,
-            f.properties?.city,
-            f.properties?.country,
-          ]
-            .filter(Boolean)
-            .join(', '),
-        }));
-      geocodeCache.set(key, rows);
-    }
+    const controller = new AbortController();
+    staySearchAbort = controller;
+    const rows = await photonFind(q, city, controller);
     if (!stayMap || stayCity !== city || sequence !== staySearchSequence) return;
     staySearchResults = rows;
     $('#stay-search-status').textContent = rows.length
