@@ -123,6 +123,7 @@ function acctPage(nav, title, draw) {
       $('#app').innerHTML = ACCT.member ? draw(ACCT) : acctNotMember();
       socHeader();
       tlpFill($('#app'));
+      if (nav === 'feed') socFeedReady();
     };
   if (ACCT) paint();
   else $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
@@ -426,13 +427,22 @@ function acctFeed() {
     return (
       `<div class="wrap soc-page soc-feed"><header class="soc-top"><div><h1>Feed</h1></div></header>` +
       acctLeavingNote(a) +
-      // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
-      `<div class="soc-rail"><section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
-      `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2></div>${socCalLink()}<div id="vw-feed">${vwFeedHtml()}</div>${
+      socFriendsBox(
         friends.length
-          ? `<div class="soc-friendrow soc-strip" role="group" aria-label="Your friends">${friends.map((p) => `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`).join('')}</div>`
-          : ''
-      }<p class="soc-calm" ${vwSeen().length ? 'hidden' : ''}>${friends.length ? 'Nothing from friends yet. Shared trips show up here.' : 'No friends here yet. Send an invite link.'}</p></section>` +
+          ? socFriendRow(
+              friends
+                .map(
+                  (p) =>
+                    `<a class="soc-friend" href="#/people/${p.id}" aria-label="${esc(p.name)}">${acctAvatar(p, 'mid')}<span>${esc(p.name)}</span></a>`,
+                )
+                .join(''),
+            )
+          : '',
+        'acct-invite',
+      ) +
+      // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
+      `<div class="soc-rail"><section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section></div>` +
+      `<section class="soc-stream" aria-label="From your friends"><div id="vw-feed">${vwFeedHtml()}</div><div class="soc-none" ${vwSeen().length ? 'hidden' : ''}><p class="soc-calm">${friends.length ? 'Nothing from friends yet. Shared trips show up here.' : 'No friends here yet. Send an invite link.'}</p>${socExamplePost()}</div></section>` +
       // With nothing from friends yet, the line above already says so: the end keeps only its buttons.
       `<section class="soc-end${vwSeen().length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
       footer() +

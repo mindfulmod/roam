@@ -92,8 +92,11 @@ test('desktop: the feed shows Needs you beside the stream', async () => {
   await page.waitForSelector('.soc-rail .soc-needs');
   const rail = await box(page, '.soc-rail'),
     stream = await box(page, '.soc-stream');
-  assert.ok(rail.l > stream.l + stream.w, 'Needs you is not beside the stream');
-  assert.ok(Math.abs(rail.t - stream.t) < 30);
+  assert.ok(rail.l >= stream.l + stream.w - 1, 'Needs you is not beside the stream');
+  const sheet = await box(page, '.soc-feed');
+  assert.ok(Math.abs(rail.t - sheet.t) < 30, 'Needs you does not start at the top');
+  const friends = await box(page, '.soc-friends');
+  assert.ok(friends.l + friends.w <= stream.l + 1, 'friends are not beside the posts');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(200);
   const r2 = await box(page, '.soc-needs'),

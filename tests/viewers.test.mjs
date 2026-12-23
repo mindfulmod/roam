@@ -169,6 +169,9 @@ test('a story shared with a friend: suggest, say yes, open; loves, comments, wan
   await m.waitForSelector(`.vw-trip[href="#/story/t-${trip}"]`);
   assert.match(await m.innerText('.vw-trip'), /Kyoto in July[\s\S]*Alex and Sam/);
   await m.waitForSelector('.vw-trip .vw-cover img[src]');
+  // The posts stand on their own, never inside the "Needs you" column.
+  assert.equal(await m.locator('.soc-rail .soc-stream').count(), 0);
+  assert.equal(await m.locator('.soc-none:visible').count(), 0);
   await shot(m, 'feed');
   await tap(m, '.vw-trip');
   await m.waitForSelector('#story-timeline .st-stop');

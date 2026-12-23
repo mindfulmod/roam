@@ -1,0 +1,838 @@
+/* The Feed (#/feed), sample (social.js) and signed in (account.js, viewers.js).
+   One sheet, ruled with lines, instead of cards lying on the page: the posts are one continuous
+   column with a line between each, faces sit in a gutter on the left, and everything in a post
+   lines up beside them. What a post shows (photos, a route, a list) shares one frame.
+   Phones: the sheet fills the screen, with a band of page colour between its parts.
+   From 760px the sheet is a column with a line down each side; from 1000px what needs you stands
+   on its right, and from 1240px your friends on its left. */
+.soc-page.soc-feed {
+  --fx: 16px;
+  --face: 40px;
+  --gut: 12px;
+  --rule: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  --well: color-mix(in srgb, var(--paper) 55%, var(--white));
+  position: relative;
+  max-width: none;
+  padding: 0;
+  background: var(--white);
+}
+.soc-feed > .soc-top {
+  align-items: center;
+  margin: 0;
+  padding: 10px var(--fx);
+  border-bottom: var(--rule);
+}
+.soc-feed > .soc-top h1 {
+  margin: 0;
+  font-size: 26px;
+}
+.soc-feed h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.soc-feed .soc-sechead h2::after {
+  display: none;
+}
+.soc-feed > .soc-leaving,
+.soc-feed > .acct-leaving {
+  margin: 0;
+  padding: 14px var(--fx);
+  border-bottom: var(--rule);
+}
+.soc-feed > .soc-peek {
+  margin: 0;
+  padding: 10px 8px 10px var(--fx);
+  border: 0;
+  border-bottom: var(--rule);
+  border-radius: 0;
+  background: var(--well);
+}
+.soc-peek .soc-peek-faces .st-avatar {
+  box-shadow: 0 0 0 2px var(--well);
+}
+
+/* ---------- Friends ---------- */
+.soc-friends {
+  border-bottom: var(--rule);
+}
+.soc-friends > h2 {
+  display: none;
+}
+.soc-friends > .soc-strip {
+  gap: 10px;
+  margin: 0;
+  padding: 14px var(--fx) 10px;
+}
+.soc-friend.new .soc-av {
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 4.5px var(--teal-fill);
+}
+.soc-friend.new span {
+  font-weight: 700;
+}
+.soc-cal,
+.soc-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 var(--fx);
+  border: 0;
+  border-top: var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.soc-cal .icon,
+.soc-side .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--teal);
+}
+.soc-friends > .soc-side {
+  display: none;
+}
+
+/* ---------- Needs you, look back, your polls ---------- */
+.soc-feed .soc-rail {
+  display: contents;
+}
+.soc-feed .soc-rail > * {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: var(--rule);
+  background: var(--white);
+  /* The band between the parts of the page. */
+  box-shadow: 0 -8px 0 var(--paper);
+  margin-top: 8px;
+}
+.soc-feed .soc-rail > * + * {
+  border-top: var(--rule);
+}
+.soc-feed .soc-sechead {
+  margin: 0;
+  padding: 14px var(--fx) 0;
+}
+.soc-feed .soc-needlist {
+  gap: 0;
+}
+.soc-feed .soc-need,
+.soc-feed .soc-need.mine {
+  margin: 0;
+  padding: 14px var(--fx) 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.soc-feed .soc-need + .soc-need,
+.soc-feed #tg-needs:not(:empty):not(:first-child) {
+  border-top: var(--rule);
+}
+.soc-feed .soc-needs > .soc-calm {
+  margin: 0;
+  padding: 10px var(--fx) 16px;
+}
+/* The answers are one ruled list, not a stack of boxes. */
+.soc-feed .soc-options:not(.two) {
+  gap: 0;
+  border: var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.soc-feed .soc-options:not(.two) .soc-option {
+  border: 0;
+  border-radius: 0;
+}
+.soc-feed .soc-options:not(.two) .soc-option + .soc-option {
+  border-top: var(--rule);
+}
+.soc-feed .soc-needs-more {
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  border: 0;
+  border-top: var(--rule);
+  border-radius: 0;
+  background: none;
+  color: var(--teal);
+  box-shadow: none;
+}
+.soc-feed .soc-look-body {
+  padding: 14px var(--fx) 16px;
+}
+.soc-feed .soc-look h3 {
+  font-size: 18px;
+}
+.soc-feed .soc-mtile .photo,
+.soc-feed .soc-mtile .nophoto {
+  border-radius: 12px;
+}
+
+.soc-feed .soc-mrow:not(:has(> :nth-child(2))) {
+  grid-auto-columns: 1fr;
+}
+.soc-peek .soc-peek-acts .iconbtn {
+  background: none;
+}
+/* Up to the width where it has a side of its own, the look back waits below the posts, so friends'
+   news comes first. */
+@media (max-width: 999px) {
+  .soc-page.soc-feed {
+    display: flex;
+    flex-direction: column;
+  }
+  .soc-feed > .soc-stream {
+    order: 1;
+  }
+  .soc-feed .soc-look {
+    order: 2;
+  }
+  .soc-feed > .soc-end {
+    order: 3;
+  }
+  .soc-feed > .footer {
+    order: 4;
+  }
+}
+
+/* ---------- The posts ---------- */
+.soc-stream {
+  box-shadow: 0 -8px 0 var(--paper);
+  margin-top: 8px;
+  border-top: var(--rule);
+}
+.soc-ask {
+  display: grid;
+  grid-template-columns: var(--face) 1fr auto;
+  align-items: center;
+  gap: var(--gut);
+  width: 100%;
+  padding: 12px var(--fx);
+  border: 0;
+  border-bottom: var(--rule);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+.soc-ask .st-avatar {
+  width: var(--face);
+  height: var(--face);
+  margin: 0;
+  font-size: 16px;
+}
+.soc-ask-go {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* "New" and "Earlier" are bands across the sheet. */
+.soc-divider {
+  margin: 0;
+  padding: 7px var(--fx);
+  border-bottom: var(--rule);
+  background: var(--well);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.soc-item {
+  display: grid;
+  grid-template-columns: var(--face) minmax(0, 1fr);
+  column-gap: var(--gut);
+  padding: 14px var(--fx) 6px;
+  border-bottom: var(--rule);
+}
+.soc-gutter {
+  grid-row: 1 / span 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.soc-gutter .st-avatar {
+  width: var(--face);
+  height: var(--face);
+  margin: 0;
+  border-color: var(--white);
+  font-size: 16px;
+}
+.soc-gutter .st-avatar + .st-avatar {
+  margin-top: -9px;
+}
+/* The road the friends are on: the centre line runs on to the end of the post. */
+.soc-gutter::after {
+  content: '';
+  flex: 1;
+  width: 2px;
+  margin: 8px 0 10px;
+  background: repeating-linear-gradient(
+    color-mix(in srgb, var(--ink) 20%, transparent) 0 9px,
+    transparent 9px 17px
+  );
+}
+.soc-item-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 34px;
+}
+.soc-item-head p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 1px 0 9px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.soc-when {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.soc-more {
+  flex: none;
+  margin: -10px -10px -10px 0;
+  border: 0;
+  background: none;
+}
+.soc-quote {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.soc-item .soc-fine {
+  margin-top: 8px;
+}
+
+/* One frame round what the post shows; lines inside it, never a box in a box. */
+.soc-frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: var(--rule);
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+button.soc-frame {
+  cursor: pointer;
+}
+.soc-frame .photo,
+.soc-frame .nophoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.soc-shot {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.soc-foot {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px 13px;
+  border-top: var(--rule);
+}
+.soc-foot > span {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.soc-foot strong {
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.25;
+}
+.soc-foot small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.soc-foot em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+.soc-foot em .icon {
+  width: 15px;
+  height: 15px;
+}
+/* A trip: three photos, then its name beside the route. */
+.soc-cover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.soc-mosaic {
+  display: grid;
+  gap: 2px;
+  aspect-ratio: 16 / 10;
+}
+.soc-mosaic.n2 {
+  grid-template-columns: 1fr 1fr;
+}
+.soc-mosaic.n3 {
+  grid-template: 1fr 1fr / 1.9fr 1fr;
+}
+.soc-mosaic.n3 > :first-child {
+  grid-row: 1 / 3;
+}
+.soc-storyframe {
+  position: relative;
+}
+.soc-storyframe .soc-cover {
+  display: block;
+}
+.soc-frame .soc-map {
+  height: 150px;
+  border-top: var(--rule);
+}
+.soc-frame .soc-map:first-child {
+  border-top: 0;
+}
+/* The same place, twice. */
+.soc-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.soc-pair figure {
+  margin: 0;
+  min-width: 0;
+}
+.soc-pair figure + figure figcaption {
+  box-shadow: -2px 0 0 -1px var(--line);
+}
+.soc-pair figure > .photo,
+.soc-pair figure > .nophoto {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--teal2);
+}
+.soc-pair figcaption {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border-top: var(--rule);
+  font-size: 14px;
+}
+.soc-pair figcaption .st-avatar.tiny {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.soc-pair figcaption span:last-child {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.soc-pair small {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* Places someone saved: numbered like their pins on the map above. */
+.soc-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule);
+  list-style: none;
+  counter-reset: spot;
+}
+.soc-tiles li {
+  counter-increment: spot;
+}
+.soc-tiles li:not(:nth-child(3n + 1)) {
+  border-left: var(--rule);
+}
+.soc-tiles li:nth-child(n + 4) {
+  border-top: var(--rule);
+}
+.soc-tiles button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.soc-tiles .photo,
+.soc-tiles .nophoto {
+  flex: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.soc-tiles span {
+  padding: 7px 10px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.soc-tiles button::before {
+  content: counter(spot);
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--teal-fill);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+/* Leaving soon: a ticket, its stub torn off along the dots. */
+.soc-foot .soc-stub {
+  flex: none;
+  align-content: center;
+  justify-items: center;
+  margin: -11px 0 -13px;
+  padding: 0 4px 0 18px;
+  border-left: 2px dotted var(--perf, var(--line));
+}
+.soc-stub strong {
+  color: var(--teal);
+}
+/* The group's pick: photo and words side by side. */
+.soc-placecard {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+}
+.soc-placecard .soc-shot {
+  aspect-ratio: auto;
+  min-height: 130px;
+  position: relative;
+}
+.soc-placecard .soc-shot > * {
+  position: absolute;
+  inset: 0;
+}
+.soc-placecard .soc-foot {
+  align-items: center;
+  border-top: 0;
+  border-left: var(--rule);
+}
+.soc-linecard .soc-shot {
+  aspect-ratio: 3 / 2;
+}
+.soc-frame .vw-cover {
+  display: grid;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--teal2);
+}
+/* No photo in the trip yet: a slim painted strip, not a big empty one. */
+.soc-frame .vw-cover:has(> .icon) {
+  aspect-ratio: auto;
+  height: 84px;
+}
+.vw-trip .vw-cover > .icon {
+  width: 34px;
+  height: 34px;
+}
+
+/* What you can do is written on the sheet, without boxes of its own. */
+.soc-item-acts {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: 4px -10px 0;
+}
+.soc-item-acts .st-act {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.soc-item-acts .st-act .icon {
+  width: 20px;
+  height: 20px;
+}
+.soc-item-acts .st-act.on,
+.soc-item-acts .st-act:not(.soc-heart, .soc-send) {
+  color: var(--teal);
+}
+.soc-item-acts .soc-hearts {
+  min-width: 0;
+}
+.soc-item-acts .soc-hearts > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc-item.example {
+  padding-bottom: 20px;
+}
+.soc-stream .soc-calm {
+  margin: 0;
+  padding: 22px var(--fx);
+  border-bottom: var(--rule);
+}
+.soc-feed > .soc-end {
+  padding: 30px var(--fx) 34px;
+}
+.soc-feed > .soc-end h2 {
+  margin: 12px 0 16px;
+  font-size: 22px;
+}
+.soc-feed > .soc-end.bare,
+.soc-feed > .soc-end.bare .soc-need-acts {
+  justify-content: center;
+}
+.soc-feed > .footer {
+  margin: 0;
+  padding: 18px var(--fx) 24px;
+}
+/* Narrow: the time takes its own line, and faces speak for the hearts (names are still read out). */
+@media (max-width: 480px) {
+  .soc-dot {
+    display: none;
+  }
+  .soc-item .soc-when {
+    display: block;
+  }
+  .soc-item-acts .soc-hearts > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 350px) {
+  .soc-tiles span {
+    padding-inline: 7px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .soc-cal:hover,
+  .soc-side:hover,
+  .soc-ask:hover,
+  .soc-feed .soc-option:hover,
+  .soc-feed .soc-needs-more:hover,
+  a.soc-frame:hover .soc-foot,
+  button.soc-frame:hover .soc-foot,
+  .soc-storyframe .soc-cover:hover .soc-foot,
+  .soc-tiles button:hover {
+    background: var(--well);
+  }
+  .soc-item-acts .st-act:hover {
+    background: var(--teal2);
+    color: var(--teal);
+  }
+}
+
+/* ---------- Wider than a phone: the sheet is a column with a line down each side ---------- */
+@media (min-width: 761px) {
+  .soc-page.soc-feed {
+    --fx: 20px;
+    --face: 44px;
+    max-width: 640px;
+    border-inline: var(--rule);
+  }
+  .soc-frame.soc-storyframe:has(.soc-map) .soc-foot {
+    min-height: 124px;
+    margin-right: 46%;
+  }
+  .soc-storyframe .soc-map {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    height: 124px;
+    border-left: var(--rule);
+  }
+}
+@media (min-width: 1000px) {
+  .soc-page.soc-feed {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) minmax(0, 340px);
+    grid-template-rows: repeat(5, auto) 1fr auto;
+    justify-content: center;
+    max-width: none;
+    min-height: calc(100vh - var(--topbar-h));
+    border: 0;
+    background: none;
+  }
+  /* The sheet itself, from the top bar to the end of the page. */
+  .soc-feed::before {
+    content: '';
+    grid-area: 1 / 1 / 8 / 2;
+    border-inline: var(--rule);
+    background: var(--white);
+  }
+  .soc-feed > * {
+    grid-column: 1;
+    min-width: 0;
+    position: relative;
+  }
+  .soc-feed > .soc-top {
+    grid-row: 1;
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 5;
+    margin-inline: 1px;
+    background: var(--white);
+  }
+  .soc-feed > .soc-peek,
+  .soc-feed > .acct-leaving {
+    grid-row: 2;
+    margin-inline: 1px;
+  }
+  .soc-feed > .soc-friends {
+    grid-row: 3;
+  }
+  .soc-feed > .soc-stream {
+    grid-row: 4;
+    margin: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
+  .soc-stream .soc-divider {
+    margin-inline: 1px;
+  }
+  .soc-feed > .soc-end {
+    grid-row: 5;
+  }
+  .soc-feed > .footer {
+    grid-row: 7;
+  }
+  .soc-feed > .soc-rail {
+    display: grid;
+    gap: 16px;
+    grid-column: 2;
+    grid-row: 1 / 8;
+    align-self: start;
+    position: sticky;
+    /* Taller than the screen: it scrolls until its last line shows, then stays. */
+    top: min(var(--topbar-h), calc(100vh - var(--rail-h, 0px)));
+    padding: 16px 0 16px 20px;
+  }
+  .soc-feed .soc-rail > * {
+    margin: 0;
+    overflow: hidden;
+    border: var(--rule);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+  .soc-feed:not(:has(> .soc-rail > :not([hidden]))) {
+    grid-template-columns: minmax(0, 620px);
+  }
+  .soc-feed:not(:has(> .soc-rail > :not([hidden]))) > .soc-rail {
+    display: none;
+  }
+}
+@media (min-width: 1240px) {
+  .soc-page.soc-feed,
+  .soc-feed:not(:has(> .soc-rail > :not([hidden]))) {
+    grid-template-columns: 230px minmax(0, 620px) minmax(0, 340px);
+  }
+  .soc-feed::before {
+    grid-column: 2;
+  }
+  .soc-feed > * {
+    grid-column: 2;
+  }
+  .soc-feed > .soc-rail {
+    grid-column: 3;
+  }
+  .soc-feed > .soc-friends {
+    grid-column: 1;
+    grid-row: 1 / 8;
+    align-self: start;
+    position: sticky;
+    top: var(--topbar-h);
+    padding: 16px 16px 16px 0;
+    border: 0;
+  }
+  .soc-friends > h2 {
+    display: block;
+    padding: 0 10px 8px;
+  }
+  .soc-friends > .soc-strip {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 0 10px;
+    overflow: visible;
+  }
+  .soc-friends .soc-friend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: auto;
+    padding: 7px 10px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .soc-friends .soc-friend .soc-av {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+  .soc-friends .soc-friend.new .soc-av {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 4.5px var(--teal-fill);
+  }
+  .soc-friends .soc-friend span:last-child {
+    max-width: none;
+  }
+  .soc-friends .soc-friend:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .soc-friends > :is(.soc-cal, .soc-side) {
+    display: flex;
+    padding: 10px;
+    line-height: 1.3;
+  }
+}

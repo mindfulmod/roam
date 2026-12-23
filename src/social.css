@@ -248,29 +248,6 @@
 }
 
 /* ---------- Feed items ---------- */
-.soc-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 18px 0 12px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-.soc-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.soc-item {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--white);
-  overflow: hidden;
-  margin-bottom: 16px;
-}
 .soc-map {
   display: block;
   height: 190px;
@@ -332,55 +309,6 @@
   font-weight: 800;
   font-style: normal;
 }
-.soc-item-head {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 14px 10px 0 16px;
-}
-.soc-item-head .st-avatar {
-  width: 34px;
-  height: 34px;
-}
-.soc-item-head p {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.35;
-}
-.soc-when {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-}
-.soc-more {
-  border: 0;
-  background: none;
-  flex: none;
-}
-.soc-item-body {
-  padding: 12px 16px 0;
-}
-.soc-item-body:empty {
-  display: none;
-}
-.soc-cover {
-  position: relative;
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  color: #fff;
-  text-decoration: none;
-  background: var(--teal-fill);
-}
-.soc-cover.short {
-  aspect-ratio: 5 / 2;
-}
-.soc-cover .photo,
-.soc-pair .photo,
-.soc-placecard .photo,
 .soc-fav .photo,
 .soc-next .photo,
 .soc-want .photo,
@@ -390,45 +318,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-.soc-cover-text {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 36px 14px 12px;
-  background: linear-gradient(transparent, #181613d9);
-  display: grid;
-  gap: 2px;
-}
-.soc-cover-text strong {
-  font-size: 19px;
-}
-.soc-cover-text span {
-  font-size: 13px;
-}
-.soc-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-.soc-pair figure {
-  margin: 0;
-  min-width: 0;
-}
-.soc-pair .photo {
-  aspect-ratio: 4 / 5;
-  height: auto;
-  border-radius: 12px;
-  background: var(--teal2);
-}
-.soc-pair figcaption {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.soc-quote {
-  font-size: 17px;
-  line-height: 1.45;
-  margin: 12px 0 0;
 }
 .soc-photo-credit {
   font-size: 13px;
@@ -454,62 +343,8 @@
   display: block;
   margin-top: 6px;
 }
-.soc-placelist {
-  margin: 0;
-  padding-left: 22px;
-  columns: 2;
-  column-gap: 26px;
-  font-size: 14px;
-}
-.soc-placelist li {
-  padding: 3px 0;
-  break-inside: avoid;
-}
-.soc-placecard {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 14px;
-  align-items: center;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  text-align: left;
-}
-.soc-placecard .photo,
-.soc-placecard .nophoto {
-  width: 96px;
-  height: 96px;
-  border-radius: 12px;
-}
-.soc-placecard span {
-  display: grid;
-  gap: 2px;
-}
-.soc-placecard em {
-  font-style: normal;
-  font-size: 13px;
-  color: var(--muted);
-}
-.soc-placecard strong {
-  font-size: 17px;
-}
-.soc-placecard small {
-  color: var(--muted);
-}
-.soc-item-acts {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 16px 16px;
-}
 .soc-grow {
   flex: 1;
-}
-.soc-item-acts .st-act {
-  text-decoration: none;
 }
 .soc-heart {
   padding: 6px 11px;
@@ -960,14 +795,6 @@
   flex: none;
 }
 /* Something new: an orange ring with a gap, like a story ring, and the name in bold. */
-.soc-friend.new .soc-av {
-  box-shadow:
-    0 0 0 2px var(--paper),
-    0 0 0 4.5px var(--teal-fill);
-}
-.soc-friend.new span {
-  font-weight: 650;
-}
 .soc-friend span {
   max-width: 64px;
   overflow: hidden;
@@ -1150,9 +977,6 @@
   }
   .soc-map {
     height: 168px;
-  }
-  .soc-placelist {
-    columns: 1;
   }
   .soc-phead {
     grid-template-columns: auto 1fr;
@@ -1528,11 +1352,6 @@
 }
 
 /* Friends who did not travel (viewers.js): stories shared with you, the share sheet, comments. */
-.vw-feed {
-  display: grid;
-  gap: 8px;
-  margin: 4px 0 12px;
-}
 .vw-cover {
   display: grid;
   place-items: center;
@@ -1993,25 +1812,6 @@
   letter-spacing: 0.01em;
 }
 /* Send to: an icon beside the main action, so each card has one clear button. */
-.soc-item-acts .soc-send {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0;
-  justify-content: center;
-  color: var(--muted);
-}
-.soc-item-acts {
-  flex-wrap: nowrap;
-}
-.soc-item-acts .soc-hearts > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.soc-item-acts .soc-hearts {
-  min-width: 0;
-}
 .soc-promises {
   list-style: none;
   display: flex;
@@ -2049,10 +1849,6 @@
   min-width: 0;
   padding: 0;
   border-radius: 50%;
-}
-.soc-item-acts .st-act {
-  flex: none;
-  white-space: nowrap;
 }
 .soc-private .soc-fine a {
   display: inline-flex;
@@ -2158,27 +1954,4 @@
   border-color: transparent;
   width: 44px;
   height: 44px;
-}
-.soc-cal {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  margin: 0 0 14px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--white);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
-}
-.soc-cal span {
-  flex: 1;
-}
-.soc-cal .icon {
-  width: 18px;
-  height: 18px;
-  color: var(--teal);
 }
