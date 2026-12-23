@@ -344,7 +344,7 @@ function renderMyTrips() {
 // Which main tab a page sits under: your own trip's log and story under Trip, a friend's story
 // under Feed. Used to slide the page the right way between tabs.
 function tpTabOf(parts) {
-  if (parts[0] === 'log' || parts[0] === 'my-trips' || parts[0] === 'plan') return 'trip';
+  if (['log', 'my-trips', 'plan', 'calendar'].includes(parts[0])) return 'trip';
   if (parts[0] !== 'story') return parts[0];
   const id = parts[1] || '',
     st = STORIES[id];
@@ -386,17 +386,23 @@ function tpBarHtml(t, at, { row = true } = {}) {
     stages = TP_STAGES.filter(([k]) => t[k]);
   return (
     (list.length > 1 ? tpRowHtml(list, t) : '') +
-    `<nav class="tp-bar" aria-label="This trip’s plan, log and story" style="--n:${stages.length}">${stages
+    `<div class="tp-line"><nav class="tp-bar" aria-label="This trip’s plan, log and story" style="--n:${stages.length}">${stages
       .map(
         ([k, label, ic]) =>
           `<a class="tp-stage${k === at ? ' on' : ''}" href="${esc(t[k])}"${k === at ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span>${k === t.now ? `<i class="tp-now" aria-hidden="true"></i><span class="sr-only">, ${TP_NOW[k]}</span>` : ''}</a>`,
       )
-      .join('')}</nav>`
+      .join('')}</nav>` +
+    `${tpLeafHtml()}</div>`
   );
+}
+// The way to the calendar (calendar.js), beside the bar: a small calendar leaf showing today.
+function tpLeafHtml() {
+  const t = tlToday();
+  return `<a class="tp-leaf" href="#/calendar" aria-label="Calendar of your trips"><small>${stDate(t, { month: 'short' })}</small><b>${Number(t.slice(8))}</b></a>`;
 }
 // Draws the bar (and the row above it) again in place, for trip `t`.
 function tpSwap(t, at, opts) {
-  const bar = $('#app .tp-bar');
+  const bar = $('#app .tp-line');
   if (!bar || !t) return;
   $('#app .tp-trips')?.remove();
   bar.outerHTML = tpBarHtml(t, at, opts);
@@ -412,7 +418,7 @@ function tpRedraw() {
       next = t?.now === 'story' ? tpNextHtml(t) : '';
     tpSwap(t, 'plan');
     if (card) card.outerHTML = next;
-    else if (next) $('#app .tp-bar')?.insertAdjacentHTML('afterend', next);
+    else if (next) $('#app .tp-line')?.insertAdjacentHTML('afterend', next);
     return;
   }
   const key = tpOn?.key || '',

@@ -2165,3 +2165,26 @@
   width: 44px;
   height: 44px;
 }
+.soc-cal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 0 14px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.soc-cal span {
+  flex: 1;
+}
+.soc-cal .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}

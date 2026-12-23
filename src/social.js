@@ -541,12 +541,15 @@ function renderFeed() {
     socPeekHtml() +
     // On a big screen these stand in a column beside the stream (desk.css); on phones, above it.
     `<div class="soc-rail">${socNeedsHtml() + socLookHtml() + socMyPollsHtml()}</div>` +
-    `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
+    `<section class="soc-stream" aria-label="From your friends"><div class="soc-sechead"><h2>From your friends</h2><button class="btn small ghost soc-ask-btn" data-action="soc-dream">${icon('plus')} Ask “where next?”</button></div>${socCalLink()}${socStripHtml(fresh)}${fresh.length ? `<p class="soc-divider"><span>New</span></p>${fresh.map(socItemHtml).join('')}` : ''}${old.length ? `${fresh.length ? '<p class="soc-divider"><span>Earlier</span></p>' : ''}${old.map(socItemHtml).join('')}` : ''}${items.length ? '' : '<p class="soc-calm">Nothing new from your friends.</p>'}</section>` +
     `<section class="soc-end${items.length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="soc-invite">Invite a friend</button></div></section>` +
     footer() +
     '</div>';
   socWatchMaps();
 }
+// Friends' trips on the calendar (calendar.js).
+const socCalLink = () =>
+  `<a class="soc-cal" href="#/calendar?who=friends">${icon('calendar')}<span>Friends’ trips on the calendar</span>${icon('arrow')}</a>`;
 function socAbout() {
   showModal(
     `<div class="modalcontent"><h2 id="modal-heading">${BK.on ? 'A sample, until you sign in' : 'A sample, until accounts arrive'}</h2><p class="lead">${BK.on ? 'You are not signed in, so these pages show how they work using made-up people from the sample trips.' : 'Sign-in is not switched on yet, so these pages show how they will work using made-up people from the sample trips.'} You are seeing them as Alex.</p><ul class="st-rules"><li>What you tap here is saved on this device only.</li><li>Nobody is ranked. Hearts show as faces, and there are no follower or heart totals anywhere.</li><li>The feed is in time order and it ends.</li><li>Profiles are for friends only, and there are no public links.</li></ul><div class="actions">${BK.on ? '<a class="btn" href="#/signin">Sign in</a>' : '<button class="btn" data-action="close-modal">Got it</button>'}<button class="btn ghost" data-action="soc-reset">Reset the sample</button></div></div>`,

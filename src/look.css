@@ -265,6 +265,7 @@ hr {
   --sk-shade: #6f5a4e;
   --sk-gold: #d99a2b;
   --sk-green: #4d6b4a;
+  --sk-blue: #3f6d8c;
   --sk-acc: #c8501f;
   --sk-road: #2a2724;
   --sk-line: #e7764b;
@@ -326,6 +327,15 @@ hr {
 .sk-tl {
   color: var(--paper);
 }
+.sk-to {
+  color: var(--sk-front);
+}
+.sk-own .sk-to:not(.sk-ln) {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
 .sk-tw {
   color: var(--sk-mid);
 }
@@ -337,6 +347,9 @@ hr {
 }
 .sk-te {
   color: var(--sk-green);
+}
+.sk-tb {
+  color: var(--sk-blue);
 }
 .sk-tk {
   color: #171513;
@@ -368,6 +381,7 @@ hr {
   --sk-shade: #b3a093;
   --sk-gold: #e8b04a;
   --sk-green: #7fa078;
+  --sk-blue: #7fb0cc;
   --sk-acc: #ff9466;
   --sk-road: #3d3935;
 }
@@ -382,6 +396,7 @@ hr {
     --sk-shade: #b3a093;
     --sk-gold: #e8b04a;
     --sk-green: #7fa078;
+    --sk-blue: #7fb0cc;
     --sk-acc: #ff9466;
     --sk-road: #3d3935;
   }

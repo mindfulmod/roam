@@ -1,0 +1,656 @@
+/* Your tickets (src/tickets.js) and the Next up line at the top of Today (src/nextup.js). */
+.nu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 14px;
+  padding: 10px;
+  border: 1.5px solid var(--teal-fill);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.nu:has(.nu-pouch.wide) {
+  padding: 0;
+  border: 0;
+}
+.nu-main {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+button.nu-main {
+  cursor: pointer;
+}
+.nu-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--teal2);
+  color: var(--teal);
+}
+.nu-ico .icon {
+  width: 24px;
+  height: 24px;
+}
+.nu-t {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.nu-t small {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+}
+.nu-t b {
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+.nu-when {
+  color: var(--muted);
+  font-size: 14px;
+}
+.nu-when.soon {
+  color: var(--ink);
+  font-weight: 650;
+}
+.nu-acts {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+}
+.nu-act,
+.nu-pouch {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nu-act .icon,
+.nu-pouch .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.nu-pouch.wide small {
+  color: var(--muted);
+}
+
+.tk-sheet {
+  padding: 4px 18px 26px;
+}
+.tk-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 48px 12px 0;
+  overflow-wrap: anywhere;
+}
+.tk-sheet h2:focus {
+  outline: none;
+}
+.tk-sheet h2 .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--teal);
+}
+.tk-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+/* A ticket: the stub with its kind, a torn edge, then what and when. */
+.tk-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 68px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tk-row.today {
+  border-color: var(--teal-fill);
+}
+.tk-stub {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  border-right: 2px dashed var(--line);
+  color: var(--teal);
+}
+.tk-stub .icon {
+  width: 24px;
+  height: 24px;
+}
+.tk-t {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.tk-t b {
+  overflow-wrap: anywhere;
+}
+.tk-t small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.tk-thumb {
+  flex: none;
+  width: 56px;
+}
+.tk-thumb .tk-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tk-img.missing {
+  padding: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tk-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.tk-empty > .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--teal);
+}
+.tk-empty span {
+  display: grid;
+}
+.tk-empty small,
+.tk-fine {
+  color: var(--muted);
+  font-size: 14px;
+}
+.tk-addbtn {
+  width: 100%;
+}
+.tk-fine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+.tk-fine .icon {
+  width: 16px;
+  height: 16px;
+}
+.tk-past summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tk-past summary .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* One ticket held out at a gate: the picture as large as it goes, on white in every theme so a
+   scanner reads it. */
+.tk-big h2 {
+  margin-bottom: 2px;
+}
+.tk-when {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.tk-imgs {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tk-imgs .tk-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 80px;
+  border-radius: 12px;
+  background: #fff;
+}
+.tk-ref {
+  display: grid;
+  margin: 0 0 14px;
+}
+.tk-ref small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.tk-ref b {
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  user-select: all;
+}
+.tk-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tk-form {
+  display: grid;
+  gap: 14px;
+}
+.tk-form .field {
+  min-width: 0;
+  margin: 0;
+}
+.tk-form .field input {
+  width: 100%;
+  min-width: 0;
+}
+.tk-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tk-kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tk-kind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tk-kind .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.tk-kind.on {
+  border-color: var(--teal-fill);
+  background: var(--teal2);
+  font-weight: 650;
+}
+.tk-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tk-pic {
+  position: relative;
+  width: 92px;
+  height: 116px;
+}
+.tk-pic .tk-img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  object-fit: cover;
+}
+.tk-pic .iconbtn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+.tk-pick {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 10px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.tk-pick.small {
+  flex: none;
+  width: 92px;
+  height: 116px;
+  font-size: 14px;
+}
+.tk-pick .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--teal);
+}
+.tk-pick .tk-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.tk-pick:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+@media (min-width: 761px) {
+  .nu-acts {
+    flex: none;
+  }
+}
+@media (max-width: 345px) {
+  .nu-act,
+  .nu-pouch {
+    padding: 0 6px;
+  }
+}
+
+/* What to bring (src/bring.js): under Next up, and the bar on every screen while one is missing. */
+.br {
+  flex: 1 1 100%;
+  border-top: 2px dashed var(--line);
+}
+.br summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.br summary::-webkit-details-marker {
+  display: none;
+}
+.br summary small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.br summary .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.br summary .icon:last-child {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.br[open] summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.br.bad summary small {
+  color: var(--teal);
+  font-weight: 700;
+}
+.br-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.br-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 2px 2px 2px 8px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+}
+.br-row > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.br-row > span:not(.br-ask) {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.br-row.have > span:not(.br-ask),
+.br-row.without > span:not(.br-ask) {
+  color: var(--muted);
+}
+.br-row.without > span:not(.br-ask) {
+  text-decoration: line-through;
+}
+.br-row.missing {
+  border-color: var(--teal-fill);
+  background: var(--teal2);
+  font-weight: 650;
+}
+.br-ask {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.br-ask button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.br-ask .icon {
+  width: 15px;
+  height: 15px;
+}
+.br-ask button[aria-pressed='true'] {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.br-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.br-more .icon {
+  width: 16px;
+  height: 16px;
+}
+.br-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.br-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+/* The bar is part of the header, so pages measured from it (the map, sticky rows) make room. */
+html.br-on {
+  --topbar-h: 114px;
+}
+html.br-on .topinner {
+  height: calc(100% - 52px);
+}
+.br-flag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  background: #b8431a;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.br-flag .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.br-flag > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.br-flag b,
+.br-flag small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.br-flag small {
+  font-size: 13px;
+}
+.br-flag i {
+  flex: none;
+  padding: 6px 12px;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.br-flag:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+@media (max-width: 760px) {
+  html.br-on {
+    --topbar-h: 106px;
+  }
+}
+@media print {
+  html.br-on {
+    --topbar-h: 62px;
+  }
+}
+.br-sheet {
+  padding: 4px 18px 26px;
+}
+.br-sheet h2 {
+  margin: 0 48px 6px 0;
+}
+.br-sheet h2:focus {
+  outline: none;
+}
+.br-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.br-sheet li {
+  display: grid;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.br-sheet li:last-child {
+  border-bottom: 0;
+}
+.br-sheet li > b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.br-sheet li > b .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}
+.br-sheet li > small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.br-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 345px) {
+  .br-ask button {
+    padding: 0 6px;
+  }
+  .br-ask .icon {
+    display: none;
+  }
+}

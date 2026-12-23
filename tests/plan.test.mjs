@@ -278,6 +278,21 @@ test('ideas, bookings with costs, to-dos, packing and replies, with and without 
   await done(a, b);
 });
 
+test('signal that comes back right after a failed try sends what waited at once', async () => {
+  const { fake, sam, trip } = group();
+  const b = await phone(fake, sam, { hash: `#/plan/${trip}` });
+  // The network drops first, so one try fails while the phone still thinks it has signal.
+  fake.offline.on = true;
+  await add(b, 'todo', { title: 'Look into the JR pass', due: '2027-04-01' });
+  await b.waitForFunction(() => tsRetryAt > Date.now());
+  await b.context().setOffline(true);
+  fake.offline.on = false;
+  await b.context().setOffline(false);
+  await until(() => [...fake.items.values()].some((i) => i.kind === 'todo'));
+  await has(b, '#pl-sync', /Up to date/);
+  await b.context().close();
+});
+
 test('saving a place on a trip with friends offers it to the group’s plan as an idea', async () => {
   const { fake, sam, trip } = group();
   // Sam joined the trip and plans nothing on this phone: saving offers the group, not a trip

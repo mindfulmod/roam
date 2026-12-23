@@ -301,6 +301,8 @@ const defaultState = () => ({
   visited: [],
   notes: {},
   startDate: '',
+  // Older trips put on the calendar by hand (calendar.js): { id, cities, from, to }.
+  past: [],
   // The trip with friends this plan is for, once one is started from it (trips.js).
   with: '',
   pace: 'balanced',
@@ -360,6 +362,16 @@ function cleanState(s) {
     typeof s.with === 'string' && /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s.with)
       ? s.with
       : '';
+  d.past = (Array.isArray(s.past) ? s.past : [])
+    .filter((p) => validDate(p?.from) && validDate(p.to) && p.from <= p.to)
+    .map((p) => ({
+      id: /^[a-z0-9]{1,20}$/.test(p.id) ? p.id : p.from.replace(/-/g, ''),
+      cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 12),
+      from: p.from,
+      to: p.to,
+    }))
+    .filter((p, i, l) => p.cities.length && l.findIndex((x) => x.id === p.id) === i)
+    .slice(-200);
   d.pace = ['relaxed', 'balanced', 'full'].includes(s.pace) ? s.pace : 'balanced';
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
