@@ -119,7 +119,7 @@ function feelCard(c, tag, m) {
     // A feel with its own season (whales, festivals) always shows it: the window is the point.
     s = seasonShort(feelSeason(c, tag)),
     best = s ? `Best ${s}` : good ? '' : bestLabel(c, 0),
-    when = best.replace(/^Best (in )?/, '').replace(' to ', '–');
+    when = best.replace(/^Best (in )?/, '');
   return `<article class="feelcard${good ? ' good' : ''}"><a class="fc-photo" href="#/city/${c.id}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(pic, '', true)}${when ? `<span class="city-rankpill bestmark" title="${best}">${icon('sun')} ${when}</span>` : ''}</a>${cityAdd(c.id, true)}<div class="fc-body"><a class="fc-city" href="#/city/${c.id}">${esc(c.name)}</a><span class="fc-country">${esc(c.country)}</span>${P[pic] && pic !== c.id ? `<button class="fc-place" data-action="place" data-id="${pic}">${icon('pin')}${esc(P[pic]?.name || '')}</button>` : ''}</div></article>`;
 }
 // Tags that often go with this one, for "Close to this".
@@ -160,7 +160,7 @@ function renderFeel(tag, params, keep = false) {
     return feelTile({ tag: t, pic: feelPic(c, t) }, m);
   });
   $('#app').innerHTML =
-    `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><button class="btn light small fp-surprise" data-action="feel-surprise">${icon('shuffle')} Surprise me</button><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ''}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
+    `<div class="wrap feelpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="fp-head"><h1>${esc(feelLabel(tag))}</h1><button class="btn light small fp-surprise" data-action="feel-surprise">${icon('shuffle')} Surprise me</button><p>${list.length} cities${good.length ? ` · ${icon('sun')} ${good.length} at their best in ${MONTHS_LONG[m - 1]}` : ` · Not the season in ${MONTHS_LONG[m - 1]}${seasonShort(DATA.feel[tag].months) ? `, best ${seasonShort(DATA.feel[tag].months)}` : ''}`}</p></header><div class="chips rowchips fp-months" aria-label="Month">${MONTHS.map((t, i) => `<button class="chip ${i + 1 === m ? 'active' : ''}" data-action="feel-month" data-id="${i + 1}" aria-pressed="${i + 1 === m}">${t}</button>`).join('')}</div>` +
     ((tag === 'pilgrimage' && typeof jnDoors === 'function' && jnDoors()) || '') +
     (good.length
       ? `<div class="fp-grid">${feelCardsHtml(good, tag, m)}</div>${later.length ? `<h2 class="fp-later">Better another time</h2><div class="fp-grid fp-grid-later">${feelCardsHtml(later, tag, m)}</div>` : ''}`

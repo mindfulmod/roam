@@ -87,7 +87,7 @@ function cpWx(w) {
 }
 
 function cpMonths(c, m) {
-  return `<span class="cp-months" role="img" aria-label="Best in ${esc(listNames(c.bestMonths.map((x) => MONTHS_LONG[x - 1])))}">${MONTHS.map((n, i) => `<i class="${c.bestMonths.includes(i + 1) ? 'on' : ''}${i === m ? ' now' : ''}" title="${n}"></i>`).join('')}</span>`;
+  return `<span class="cp-months" role="img" aria-label="Best in ${esc(listNames(c.bestMonths.map((x) => MONTHS_LONG[x - 1])))}">${MONTHS.map((n, i) => `<i class="${c.bestMonths.includes(i + 1) ? 'on' : ''}${i === m ? ' now' : ''}" title="${n}"></i>`).join('')}</span><small class="cp-when-words" aria-hidden="true">${seasonShort(c.bestMonths) || 'All year'}</small>`;
 }
 
 // One row: an icon and a short title over the cells, one per city.

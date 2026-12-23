@@ -1,4 +1,4 @@
-// "Best Mar to May": the first run of best months, or the chosen month when it is one of them.
+// "Best Mar–May": the first run of best months, or the chosen month when it is one of them.
 function bestLabel(c, m = budgetMonth()) {
   const b = c.bestMonths;
   if (m) return bestIn(c, m) ? `Best in ${MONTHS[m - 1]}` : '';
@@ -10,7 +10,7 @@ function bestLabel(c, m = budgetMonth()) {
   }
   return end === b[0]
     ? `Best in ${MONTHS[b[0] - 1]}`
-    : `Best ${MONTHS[b[0] - 1]} to ${MONTHS[end - 1]}`;
+    : `Best ${MONTHS[b[0] - 1]}–${MONTHS[end - 1]}`;
 }
 function cityPrice(c) {
   return budgetOrigin() ? pick(cityCost(c).total) / S.people : null;
@@ -19,7 +19,7 @@ function cityCard(c) {
   const best = bestLabel(c),
     price = cityPrice(c),
     cmp = compareIds.includes(c.id);
-  return `<article class="citycard" data-action="city" data-id="${c.id}"><div class="cityimage">${photoTag(c.id, '', true, true)}${cityAdd(c.id, true)}${best ? `<span class="city-rankpill bestmark">${icon('sun')} ${best}</span>` : ''}</div><div class="citybody"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><p>${esc(c.tagline)}</p><div class="cardfoot"><span class="cardprice">${price !== null ? `<b>About ${cash(price)}</b><small>${B().days} days${S.people > 1 ? ', each' : ''}</small>` : `<span class="cp-days" title="Days to see it well">${icon('calendar')}<b>${c.days} days</b></span>`}</span><button class="cmpbtn ${cmp ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${cmp}">${icon(cmp ? 'check' : 'plus')} Compare</button></div></div></article>`;
+  return `<article class="citycard" data-action="city" data-id="${c.id}"><div class="cityimage">${photoTag(c.id, '', true, true)}${cityAdd(c.id, true)}${best ? `<span class="city-rankpill bestmark">${icon('sun')} ${best}</span>` : ''}</div><div class="citybody"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><p>${esc(c.tagline)}</p><div class="cardfoot"><span class="cardprice">${price !== null ? `<b>≈ ${cash(price)}</b><small>${B().days} days${S.people > 1 ? ', each' : ''}</small>` : `<span class="cp-days" title="Days to see it well">${icon('calendar')}<b>${c.days} days</b></span>`}</span><button class="cmpbtn ${cmp ? 'on' : ''}" data-action="cmp" data-id="${c.id}" aria-pressed="${cmp}">${icon(cmp ? 'check' : 'plus')} Compare</button></div></div></article>`;
 }
 // The tier label, with a short form for narrow photo tiles where the long one meets the heart.
 function tierPill(p) {
@@ -227,10 +227,12 @@ function cityJumpWatch() {
     hero = $('.cityhero'),
     tabs = $('.citytabs');
   if (!bar || !hero || !tabs) return;
-  // Gone as soon as the real tabs reach it (46px tall), so the two never overlap.
+  // Gone as soon as the real tabs are on screen (clear of the bar at the foot), so there are
+  // never two rows of the same tabs.
   const top = parseFloat(getComputedStyle(tabs).top) || 0;
   const show =
-    hero.getBoundingClientRect().bottom < top && tabs.getBoundingClientRect().top > top + 46;
+    hero.getBoundingClientRect().bottom < top &&
+    tabs.getBoundingClientRect().top > Math.max(top + 46, innerHeight - 130);
   if (bar.hidden === show) bar.hidden = !show;
 }
 addEventListener('scroll', cityJumpWatch, { passive: true });
@@ -311,7 +313,7 @@ function shoppingGuide(c) {
     .map(([k, [sym, t]]) => chip('shop-tier', k, `${sym} ${t}`, shopTier === k))
     .join(
       '',
-    )}</div><div class="chips shopstyles" role="group" aria-label="Style">${chip('shop-style', 'all', 'Any style', shopStyle === 'all')}${styles.map((k) => chip('shop-style', k, esc(SHOP_STYLES[k] || k), shopStyle === k)).join('')}</div></div><div id="shop-spots">${shopSpots(c)}</div><small class="muted shopguide-note">Editorial picks, checked ${esc(g.checked || DATA.retrieved)}. Opening days and prices change, so confirm before you go. Tap a stop below for photos, rankings and visit details.</small></section>`;
+    )}</div><div class="chips shopstyles" role="group" aria-label="Style">${chip('shop-style', 'all', 'Any style', shopStyle === 'all')}${styles.map((k) => chip('shop-style', k, esc(SHOP_STYLES[k] || k), shopStyle === k)).join('')}</div></div><div id="shop-spots">${shopSpots(c)}</div><small class="muted shopguide-note">Editorial picks, checked ${esc(shortDate(new Date((g.checked || DATA.retrieved) + 'T12:00')))}. Opening days and prices change, so confirm before you go. Tap a stop below for photos, rankings and visit details.</small></section>`;
 }
 function shopSpots(c) {
   const list = (c.shopping?.spots || []).filter(
@@ -334,7 +336,10 @@ function setShopFilter(kind, id) {
   const c = C[activeCityId];
   const el = $('.shopguide');
   if (!c || !el) return;
+  const rows = $$('.shopfilters .chips').map((r) => r.scrollLeft);
   el.outerHTML = shoppingGuide(c);
+  // Each row stays where it was scrolled, so the choice just tapped is still in view.
+  $$('.shopfilters .chips').forEach((r, i) => (r.scrollLeft = rows[i] || 0));
 }
 // The strip along the foot of a city's cover. The drawing code (src/skyline.js) is a file of
 // its own in the hosted build, fetched the first time a city page opens: the strip keeps its space
