@@ -262,6 +262,9 @@ hr {
   --sk-water: #d99a78;
   --sk-mid: #c99273;
   --sk-front: #2a2724;
+  --sk-shade: #6f5a4e;
+  --sk-gold: #d99a2b;
+  --sk-green: #4d6b4a;
   --sk-acc: #c8501f;
   --sk-road: #2a2724;
   --sk-line: #e7764b;
@@ -305,6 +308,39 @@ hr {
 .sk-acc {
   fill: var(--sk-acc);
 }
+/* A landmark drawn for one city paints its own steps in these tones. */
+.sk-own path {
+  fill: currentColor;
+}
+.sk-own .sk-ln {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+.sk-tf {
+  color: var(--sk-front);
+}
+.sk-ts {
+  color: var(--sk-shade);
+}
+.sk-tl {
+  color: var(--paper);
+}
+.sk-tw {
+  color: var(--sk-mid);
+}
+.sk-ta {
+  color: var(--sk-acc);
+}
+.sk-ty {
+  color: var(--sk-gold);
+}
+.sk-te {
+  color: var(--sk-green);
+}
+.sk-tk {
+  color: #171513;
+}
 .sk-road {
   fill: var(--sk-road);
 }
@@ -329,6 +365,9 @@ hr {
   --sk-water: #6b4a38;
   --sk-mid: #5a3f31;
   --sk-front: #efebe5;
+  --sk-shade: #b3a093;
+  --sk-gold: #e8b04a;
+  --sk-green: #7fa078;
   --sk-acc: #ff9466;
   --sk-road: #3d3935;
 }
@@ -340,6 +379,9 @@ hr {
     --sk-water: #6b4a38;
     --sk-mid: #5a3f31;
     --sk-front: #efebe5;
+    --sk-shade: #b3a093;
+    --sk-gold: #e8b04a;
+    --sk-green: #7fa078;
     --sk-acc: #ff9466;
     --sk-road: #3d3935;
   }
