@@ -650,6 +650,7 @@ const CSS_FILES = [
   ['src/trips.css', false],
   ['src/plan.css', true],
   ['src/groupease.css', true],
+  ['src/split.css', true],
   ['src/motion.css', false],
   ['src/look.css', false],
   ['src/pics.css', false],

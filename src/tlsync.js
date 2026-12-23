@@ -301,6 +301,7 @@ async function tsPullLog(trip) {
     if (row) Object.assign(row, { title: t.log.trip.title, version: t.log.version });
   });
   if (before) tsNews(before, tsStore()?.trips[trip]?.log);
+  splAway(trip);
   return true;
 }
 // A word when a suggestion of yours was answered, or a new one waits for you.
@@ -363,13 +364,17 @@ function tsFold(box, op) {
     drop((o) => o.k === 'p:genergy' && o.trip === op.trip && o.day === op.day);
   else if (op.k === 'p:gmark')
     drop((o) => o.k === 'p:gmark' && o.trip === op.trip && o.meet === op.meet);
+  else if (op.k === 'p:gpick')
+    drop((o) => o.k === 'p:gpick' && o.trip === op.trip && o.split === op.split);
   else if (op.k === 'p:gunmeet' || op.k === 'p:gunspend') {
     const add = op.k === 'p:gunmeet' ? 'p:gmeet' : 'p:gspend',
       id = op.meet || op.spend,
       i = find(add, (o) => o.row.id === id);
     if (i >= 0) {
       box.splice(i, 1);
-      drop((o) => o.meet === id);
+      const split = box.find((o) => o.k === 'p:gsplit' && o.row.meet_id === id)?.row.id;
+      drop((o) => o.meet === id || o.row?.meet_id === id);
+      if (split) drop((o) => o.split === split || o.row?.split_id === split);
       return;
     }
   } else if (op.k === 'p:del') {

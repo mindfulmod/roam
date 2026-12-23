@@ -113,9 +113,20 @@ function nuPick(dates, now = new Date()) {
     stay = nuPoint(S.stays[d.city.id]),
     last = nuPoint(items.findLast((p) => been.has(p.id))),
     from = last || stay,
-    events = nuTimed(dates, list, today, 0, from);
+    events = nuTimed(dates, list, today, 0, from).sort((a, b) => a.at - b.at);
   const trip = geTrip(),
     meet = trip && geMeetNow(plView(trip));
+  // Apart for a while (src/split.js): your half, then the meeting. A ticket or a train of your own
+  // still comes first when it is sooner.
+  const apart = splNext(mins, been, from, here);
+  if (apart) {
+    const own = events.find(
+      (e) => !e.place && e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)),
+    );
+    return own && (own.by ?? own.at) - mins <= SPL_LEAVE && own.at < (apart.later?.at ?? apart.at)
+      ? own
+      : apart;
+  }
   if (meet) {
     const p = validPlace(meet.place) ? P[meet.place] : null;
     const go = nuPoint(p || (meet.lat !== null ? { lat: meet.lat, lon: meet.lng } : null));

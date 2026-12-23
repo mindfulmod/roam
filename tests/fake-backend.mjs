@@ -62,6 +62,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     // One shared day (supabase/migrations/20261223000100_shared_days.sql).
     days = new Map(), // 'trip:city:n' -> { trip_id, city_id, n, stops, updated_by, updated_at }
     stays = new Map(), // 'trip:city' -> { trip_id, city_id, label, address, lat, lng, updated_by }
+    // Splitting up (supabase/migrations/20261223000200_split_and_regroup.sql).
+    splits = new Map(), // id -> { id, trip_id, meet_id, day, starts_at, otherwise, ended_at }
+    sides = new Map(), // id -> { id, trip_id, split_id, label, place_id, position }
+    picks = [], // { trip_id, split_id, account_id, state, side_id }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -230,7 +234,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       for (const f of ['added_by', 'owner_id', 'done_by']) if (it[f] === id) it[f] = null;
     }
     if (routes.get(trip)?.updated_by === id) routes.get(trip).updated_by = null;
-    for (const list of [energy, marks])
+    for (const list of [energy, marks, picks])
       for (let i = list.length - 1; i >= 0; i--)
         if (list[i].trip_id === trip && list[i].account_id === id) list.splice(i, 1);
     for (const m of [...meets.values(), ...spends.values()])
@@ -373,6 +377,24 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         lng: s.lng,
         by: s.updated_by,
       })),
+      splits: mine([...splits.values()])
+        .filter((s) => meets.has(s.meet_id))
+        .map((s) => ({
+          id: s.id,
+          meet: s.meet_id,
+          by: s.added_by,
+          day: s.day,
+          from: hm(s.starts_at),
+          otherwise: s.otherwise,
+          ended: Boolean(s.ended_at),
+          sides: [...sides.values()]
+            .filter((x) => x.split_id === s.id)
+            .sort((a, b) => a.position - b.position)
+            .map((x) => ({ id: x.id, label: x.label, place: x.place_id || null })),
+          picks: picks
+            .filter((k) => k.split_id === s.id)
+            .map((k) => ({ who: k.account_id, state: k.state, side: k.side_id || null })),
+        })),
       booked: mine([...items.values()])
         .filter((i) => i.starts_at || i.who)
         .map((i) => ({ item: i.id, time: hm(i.starts_at), who: i.who || null })),
@@ -586,6 +608,49 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       for (let i = marks.length - 1; i >= 0; i--) if (marks[i].meet_id === m.id) marks.splice(i, 1);
       planBump(m.trip_id);
       return [200, [m]];
+    }
+    if (table === 'trip_splits' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id) || !meets.has(body.meet_id))
+        return refused(table);
+      if (splits.has(body.id)) return dup();
+      splits.set(body.id, { ...body, ended_at: null });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_splits' && method === 'PATCH') {
+      const s = splits.get(eq(q, 'id'));
+      if (!s || !traveller(me, s.trip_id)) return [200, []];
+      if (Object.keys(body).some((k) => k !== 'ended_at')) return refused(table);
+      s.ended_at ||= now();
+      planBump(s.trip_id);
+      return [200, [s]];
+    }
+    if (table === 'trip_split_sides' && method === 'POST') {
+      if (body.added_by !== me || !traveller(me, body.trip_id) || !splits.has(body.split_id))
+        return refused(table);
+      if (sides.has(body.id)) return dup();
+      if (!plain(body.label) || !/\S/.test(body.label || ''))
+        return unplain(table, 'trip_split_sides_label');
+      sides.set(body.id, { ...body });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_split_picks' && method === 'POST') {
+      if (body.account_id !== me || !traveller(me, body.trip_id) || !splits.has(body.split_id))
+        return refused(table);
+      if (picks.some((k) => k.split_id === body.split_id && k.account_id === me)) return dup();
+      if ((body.state === 'side') !== Boolean(body.side_id)) return no('A half is an option');
+      picks.push({ ...body });
+      planBump(body.trip_id);
+      return [201, null];
+    }
+    if (table === 'trip_split_picks' && (method === 'PATCH' || method === 'DELETE')) {
+      const k = picks.find((x) => x.split_id === eq(q, 'split_id') && x.account_id === me);
+      if (!k || eq(q, 'account_id') !== me) return [200, []];
+      if (method === 'DELETE') picks.splice(picks.indexOf(k), 1);
+      else Object.assign(k, body);
+      planBump(k.trip_id);
+      return [200, [k]];
     }
     if (table === 'trip_meet_marks' && method === 'POST') {
       if (body.account_id !== me || !traveller(me, body.trip_id) || !meets.has(body.meet_id))
@@ -1875,6 +1940,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     replies,
     energy,
     meets,
+    splits,
+    sides,
+    picks,
     marks,
     spends,
     offline,

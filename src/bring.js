@@ -58,6 +58,11 @@ function brOuting(e, today) {
 function brNeeds(o) {
   const out = [],
     add = (id, ico, t) => out.some((x) => x.id === id) || out.push({ id, ico, t });
+  // Parting for a while: what you can't borrow from the others.
+  if (splPick(splNow(gePlan()))) {
+    add('staykey', 'key', 'A way into the stay');
+    add('battery', 'phone', 'Phone charged');
+  }
   if (o.ico === 'plane') {
     add('passport', 'passport', 'Passport');
     add('charger', 'plug', 'Chargers and cables');
@@ -202,7 +207,7 @@ const BR_SHOP = {
   sunhat: 'pharmacy',
   charger: 'electronics store',
 };
-const BR_NO_SHOP = /^(roomkey|bags|passport)$/;
+const BR_NO_SHOP = /^(roomkey|staykey|battery|bags|passport)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),

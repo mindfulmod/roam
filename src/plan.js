@@ -197,6 +197,7 @@ function plClean(j) {
         late: Number(k.late) || 0,
         at: tsText(k.at, 40),
       })),
+    splits: splClean(j.splits),
     spends: arr(j.spends)
       .filter(
         (x) =>
@@ -247,6 +248,7 @@ async function plPull(trip) {
   });
   plCameBack(trip, before);
   dyCameBack(trip, before);
+  splAway(trip);
   // A trip with no route yet gets the plan this phone has for it.
   if (j && S.with === trip && !plStored(trip)?.route) plPhoneChanged(true);
   // Everyone on the trip counts as a traveller in the plan (cover, costs): redraw once they do.
@@ -435,7 +437,7 @@ function plView(trip) {
       ...(tsStore().outbox || []).filter((o) => o.trip === trip && o.k.startsWith('p:')),
     ];
   // A copy kept by an older version of the app has none of these yet.
-  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends', 'days', 'stays'])
+  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends', 'days', 'stays', 'splits'])
     plan[k] ||= [];
   for (const op of ops) plApply(plan, op, me);
   return plan;
@@ -506,6 +508,10 @@ const PL_WHAT = {
   'p:gmeet': 'a place to meet',
   'p:gunmeet': 'removing a place to meet',
   'p:gmark': 'saying you are there or late',
+  'p:gsplit': 'splitting up for a while',
+  'p:gside': 'a way to go',
+  'p:gpick': 'where you are off to',
+  'p:gregroup': 'being back together',
   'p:gspend': 'something someone paid',
   'p:gunspend': 'removing something paid',
 };

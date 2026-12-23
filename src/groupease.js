@@ -93,6 +93,7 @@ function geApply(plan, op, me) {
       at: now,
     });
   else if (op.k === 'p:gunspend') plan.spends = plan.spends.filter((x) => x.id !== op.spend);
+  else splApply(plan, op, me);
 }
 // One change to the database, for plSend. A change to a row of your own (energy, a mark) is
 // tried first, and the row is added when there was none.
@@ -127,6 +128,7 @@ async function geSend(op, me) {
   }
   if (op.k === 'p:gspend') return tsIns('trip_spends', { ...op.row, trip_id: t, added_by: me });
   if (op.k === 'p:gunspend') return bkRemove('trip_spends', `id=eq.${op.spend}`);
+  if (['p:gsplit', 'p:gside', 'p:gpick', 'p:gregroup'].includes(op.k)) return splSend(op, me);
   return { ok: false, status: 400, data: { message: 'This change is from a newer version.' } };
 }
 function geQueue(ops) {
@@ -321,20 +323,21 @@ function geMeetSheet() {
   const spots = geSpots(),
     f = geMeet;
   if (!spots.some((s) => s.key === f.where)) f.where = spots[0]?.key || '';
+  const spl = splFields();
   const whens = [60, 120, 180]
     .map(
       (n) =>
         `<button type="button" class="ge-chip${f.when === n && !f.time ? ' on' : ''}" data-action="ge-when" data-key="${n}" aria-pressed="${f.when === n && !f.time}">${icon('clock')}<span>${esc(geClock(geAfter(n)))}</span></button>`,
     )
     .join('');
-  return `<div class="ge-sheet ge-meetsheet"><h2>${icon('friends')} Meet again</h2><p class="ge-q">${icon('pin')} Where</p><div class="ge-spots" role="group" aria-label="Where to meet">${spots
+  return `<div class="ge-sheet ge-meetsheet"><h2>${icon('friends')} Split up, meet again</h2>${spl.who}<p class="ge-q">${icon('pin')} Meet where</p><div class="ge-spots" role="group" aria-label="Where to meet">${spots
     .map(
       (s) =>
         `<button type="button" class="ge-spot${f.where === s.key ? ' on' : ''}" data-action="ge-where" data-key="${esc(s.key)}" aria-pressed="${f.where === s.key}">${s.place ? `<span class="ge-spot-pic">${visualTag(s.place, '', true, true)}</span>` : `<span class="ge-spot-pic ic">${icon(s.ic)}</span>`}<span>${esc(s.label)}</span></button>`,
     )
     .join(
       '',
-    )}${f.here ? '' : `<button type="button" class="ge-spot" data-action="ge-locate"><span class="ge-spot-pic ic">${icon('locate')}</span><span>Where I am</span></button>`}</div><p class="ge-q">${icon('clock')} When</p><div class="ge-chips" role="group" aria-label="When to meet">${whens}<label class="ge-time"><span class="sr-only">Another time</span><input type="time" id="ge-time" value="${esc(f.time)}"></label></div><button type="button" class="btn" data-action="ge-setmeet">${icon('check')} Set it</button></div>`;
+    )}${f.here ? '' : `<button type="button" class="ge-spot" data-action="ge-locate"><span class="ge-spot-pic ic">${icon('locate')}</span><span>Where I am</span></button>`}</div><p class="ge-q">${icon('clock')} Meet when</p><div class="ge-chips" role="group" aria-label="When to meet">${whens}<label class="ge-time"><span class="sr-only">Another time</span><input type="time" id="ge-time" value="${esc(f.time)}"></label></div>${spl.otherwise}<button type="button" class="btn" data-action="ge-setmeet">${icon('check')} Set it</button></div>`;
 }
 // Now plus n minutes, on the next quarter hour, as "HH:MM".
 function geAfter(n) {
@@ -354,7 +357,8 @@ function geSetMeet() {
   if (s.place) row.place_id = s.place;
   else if (Number.isFinite(s.lat))
     Object.assign(row, { lat: +s.lat.toFixed(6), lng: +s.lon.toFixed(6) });
-  if (geQueue([{ k: 'p:gmeet', row }])) {
+  if (geQueue([{ k: 'p:gmeet', row }, ...splOps(row)])) {
+    splReset();
     closeModal();
     toast(`Meet at ${geClock(at)}.`);
   }
@@ -422,17 +426,20 @@ function geBoxInner(plan) {
         Date.parse(i.closes) - Date.now() < 3 * 3600e3 &&
         !i.secret,
     );
+  const split = splHtml(plan);
   return `${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
-    m
-      ? geMeetHtml(plan, m)
-      : `<button type="button" class="ge-row" data-action="ge-meet">${icon('friends')}<span><b>Split up for a bit?</b><small>Set where and when to meet</small></span>${icon('arrow')}</button>`
+    split
+      ? split
+      : m
+        ? geMeetHtml(plan, m)
+        : `<button type="button" class="ge-row" data-action="ge-meet">${icon('friends')}<span><b>Split up for a bit?</b><small>Who goes where, and when you meet</small></span>${icon('arrow')}</button>`
   }<button type="button" class="ge-row" data-action="ge-money">${icon('wallet')}<span><b>Even up</b><small>${esc(geEvenLine(plan))}</small></span>${icon('arrow')}</button>`;
 }
 // At the top of the group's plan: even up, and a meeting point if there is one.
 function geTogetherHtml(plan) {
   if (plActive(plan).length < 2) return '';
   const m = geMeetNow(plan);
-  return `${m ? geMeetHtml(plan, m) : ''}<button type="button" class="ge-row" data-action="ge-money">${icon('wallet')}<span><b>Even up</b><small>${esc(geEvenLine(plan))}</small></span>${icon('arrow')}</button>`;
+  return `${splNow(plan) ? splHtml(plan) : m ? geMeetHtml(plan, m) : ''}<button type="button" class="ge-row" data-action="ge-money">${icon('wallet')}<span><b>Even up</b><small>${esc(geEvenLine(plan))}</small></span>${icon('arrow')}</button>`;
 }
 const gePlan = () => {
   const t = geTrip();
@@ -584,6 +591,8 @@ function gePick(btn) {
 // ---------------------------------------------------------------- taps
 function geShow(which) {
   geOpen = which;
+  // A cost starts with the people you are with; one tap brings the others in.
+  if (which === 'money') geMoney.for = splWith(gePlan()) ? new Set(splWith(gePlan())) : null;
   showModal(
     which === 'money' ? geMoneySheet() : geMeetSheet(),
     which === 'money' ? 'Even up' : 'Meet again',

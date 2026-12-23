@@ -1,6 +1,6 @@
 # Easing a trip with friends
 
-On the trip itself, the travellers of a shared trip get four small helps inside the Today card
+On the trip itself, the travellers of a shared trip get five small helps inside the Today card
 (and at the top of the group's plan). The rules are in the database
 (`supabase/migrations/20261206000100_group_ease.sql`, tested in `supabase/tests/99_group_ease.sql`);
 the screens are in `src/groupease.js`.
@@ -16,12 +16,32 @@ each other again.
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Energy today**  | Each of you taps Gentle, Usual or Big day. Once everyone has, the group sees the lowest: "Gentle day for the group", with Rest spots                            | Like a secret poll: your answer is yours alone, the group sees who answered and only the lowest, never whose. Today, yesterday or tomorrow only |
 | **Meet again**    | Split up for a few hours: pick the stay, one of today's stops or where you are, and a time. Everyone sees a ticket with the time, Go, "I'm here" and "Late +15" | Travellers only. Whoever set it removes it. No live location, ever                                                                              |
+| **Split up**      | Name the ways to go beside the meeting point. Each of you taps one, On my own or Resting. Next up follows your half, then says when to leave to meet            | Travellers only. Only you say where you go; saying nothing is "Not said yet". No positions, no "seen"                                           |
 | **Even up**       | Add what you paid and for whom. Each of you sees only your own lines ("You send Sam ¥3,200"). "Sent it" adds a paid-back row, so it evens itself                | Travellers only. Never who paid most, no totals per person. Rows are never rewritten, only removed (by who added or paid)                       |
 | **Ask the group** | In What now?, a 30-minute poll of the top three places, shown in everyone's Today. Or Pick for us, at random                                                    | An ordinary poll of the plan                                                                                                                    |
 
 Plus a small **New** on what friends added to the plan since you last looked (kept on the phone).
 
-Leaving the trip takes your energy answers and marks; meeting points and money rows stay with
+## Split up and regroup
+
+`src/split.js`, `supabase/migrations/20261223000200_split_and_regroup.sql`, tested in
+`supabase/tests/99_split.sql` and `tests/split.test.mjs`. A split hangs on its meeting point, so
+there is always a where and a when. While it lasts, on your own phone:
+
+- **Next up** shows your half's place, then the meeting once it is 45 minutes from time to leave,
+  counted from your half's place. A ticket or train of your own still comes first when sooner.
+- **Bring** adds a way into the stay and a charged phone.
+- **Even up** starts a cost with the people in your half; one tap brings the others in.
+- **The log**: a stop someone in another half logs is marked "I wasn't there" for you. "I was
+  there" puts you back, and the phone does not ask again.
+- **Back by** (`src/solo.js`) is offered from 5 pm to someone on their own.
+- If someone is not there 30 minutes later, the card already says what to do: back to the stay, or
+  stay put and call.
+
+"We're back together", from anyone, ends it. So does an hour past the meeting time, or removing the
+meeting point.
+
+Leaving the trip takes your energy answers, marks and where you said you were going; meeting points and money rows stay with
 the group without your name, so the sums still hold.
 
 AM decided in November to leave expense splitting out. On 6 December, with research pointing at
