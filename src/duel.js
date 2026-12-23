@@ -118,7 +118,7 @@ function duelSide(id, i) {
       .map((t) => FEEL[t]?.label)
       .filter(Boolean)
       .slice(0, 2);
-  return `<button type="button" class="du-pick" data-action="du-pick" data-id="${id}" data-side="${i}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(id, '', false)}<span class="du-name"><strong>${esc(cpName(c))}</strong>${c.country !== cpName(c) ? `<small>${esc(c.country)}</small>` : ''}</span>${tags.length ? `<span class="du-tags">${tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span>` : ''}</button>`;
+  return `<button type="button" class="du-pick" data-action="du-pick" data-id="${id}" data-side="${i}" aria-label="${esc(c.name)}, ${esc(c.country)}">${photoTag(id, '', false)}<span class="du-name"><strong>${esc(cpName(c))}</strong>${c.country !== cpName(c) ? `<small>${esc(c.country)}</small>` : ''}</span>${tags.length ? `<span class="du-tags">${esc(tags.join(' · '))}</span>` : ''}</button>`;
 }
 
 function duelPlay() {
@@ -186,7 +186,7 @@ document.addEventListener('click', (e) => {
     const go = () => {
       if (location.hash !== '#/duel') return;
       renderDuel();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (!duel.winner) $('.du-pick')?.focus({ preventScroll: true });
     };
     duelCalm() ? go() : setTimeout(go, 280);
