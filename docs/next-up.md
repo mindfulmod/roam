@@ -23,6 +23,24 @@ working with no signal.
     Within 15 minutes of a leave-by, every screen but Today carries it in the header bar
     (`nuGoing`, drawn by `brFlag`); a missing thing keeps the bar and takes the leave-by into its
     second line.
+    Trips that move differently:
+  - _by car_: `tvBy` reads what a move goes by; a drive has no train to ask for, says when to
+    leave and any clock change, and starts its road when "Done" is tapped. In a town where a car
+    is the way, or on a road trip, legs are by car and "Go" opens driving directions;
+  - _far out of town_ (over 75 minutes each way): "A day trip · leave by 8 am", then the way back;
+  - _`reach` on a place_ (`by`, `min`, `way`, and for a base beside it `far`, `near`, `nearWay`):
+    how you really get there where no estimate fits, such as Machu Picchu or Zion's shuttle.
+    `before` and `sleep` say "Sleep in Aguas Calientes" for a slot too early to reach that morning,
+    until a stay ticket for the night before is added. That ticket is then where the day starts;
+  - _a flight in the middle of the trip_ gets a leave-by like the one home.
+    When the day goes wrong:
+  - _late_: "go now, there about 9:10 am" once the leave-by can no longer be kept;
+  - _a ticket already begun_: "Now", for up to four hours, unless the next timed thing is near;
+  - _a stop left behind_: "Been here yet?" with "Skip it", counted from the last tick;
+  - _a missed train or flight_: "Missed it?" gives the steps and takes the next one's time
+    (`nuRebook`), and the day follows it;
+  - _the last morning_: a stop that leaves no time for the flight is not offered.
+    A place with a ticket goes on the ticket's day (`tkDays`).
 - **Tickets** (`src/tickets.js`): pictures and booking numbers, big on a lit screen in one tap.
   The list is `tr-tickets` in localStorage, the pictures are in IndexedDB `tandem-tickets`.
   Nothing is uploaded; "Send" uses the phone's share sheet. A train or flight ticket sets the

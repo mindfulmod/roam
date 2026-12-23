@@ -263,7 +263,13 @@ function hiDayHere(i) {
 }
 // The easy start on the first two days in a high city, and today's high sights.
 function hiTodayHtml(here, d, i) {
-  if (d.to) return '';
+  // The day you come up from lower down: tonight is the one to take slowly.
+  if (d.to) {
+    const top = hiCity(here);
+    return top != null && top >= HI_HIGH && (hiCity(d.city) ?? 0) < HI_HIGH
+      ? `<a class="rd-line hi-today" href="#/city/${here.id}?tab=arrival&card=high">${icon('peak')}<span><b>Up to ${hiM(top)} today</b><small>Slow walks, water, no alcohol tonight</small></span></a>`
+      : '';
+  }
   const m = hiCity(here),
     n = hiDayHere(i),
     ups = (d.items || []).map((p) => P[p.id] || p).filter((p) => hiUp(p, m));

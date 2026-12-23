@@ -34,8 +34,8 @@ function crShutWords(p) {
 // A place the plan saves for the evening only (Shibuya's lights, a sunset deck) keeps its evening:
 // the crowd tip never pulls it to the morning. "Early morning or evening" still gets the tip.
 const crLate = (p) =>
-  /evening|night|sunset|dusk|after dark/i.test(p?.bestTime || '') &&
-  !/morning|sunrise|opening|first/i.test(p.bestTime);
+  /evening|night|sunset|dusk|after dark|dinner/i.test(p?.bestTime || '') &&
+  !/morning|sunrise|opening|first|lunch|breakfast/i.test(p.bestTime);
 const crEarly = (p) =>
   (p?.crowd?.busy || 0) >= 2 && ['early', 'open'].includes(p.crowd.calm) && !crLate(p);
 // Order key inside a day: busy early places first, places calmest late in the day last.

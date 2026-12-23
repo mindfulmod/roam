@@ -70,6 +70,48 @@ function tkWrite(list) {
 // When your train or flight goes on a day, by its ticket: "11:00", or ''.
 const tkAt = (kind, day) =>
   tkList().find((t) => t.kind === kind && t.day === day && t.at)?.at || '';
+// A place you hold a ticket for goes on the ticket's day: the two guide days change places, so each
+// keeps its stops together. A day the group set, or a trip of several days, stays as it is.
+function tkDays(c, sch) {
+  const from = S.startDate && tkFirstDay(c.id);
+  if (!from) return sch;
+  const set = tkList().filter(
+      (t) => t.day && validPlace(t.place) && P[t.place].cityId === c.id && t.kind !== 'stay',
+    ),
+    bins = [...sch.bins],
+    open = (b) => b && !b.agreed && !b.blockDays && !b.continuation && !b.rite,
+    held = new Set();
+  for (const t of set) {
+    const to = tpDays(from, t.day),
+      at = bins.findIndex((b) => b.items.some((p) => p.id === t.place));
+    if (to === at || !open(bins[to]) || (at >= 0 && !open(bins[at]))) {
+      if (to === at) held.add(to);
+      continue;
+    }
+    if (at >= 0 && !held.has(at) && !held.has(to)) {
+      [bins[at], bins[to]] = [bins[to], bins[at]];
+    } else {
+      // Its new day already holds another ticket: only this place moves.
+      const p = P[t.place];
+      if (at >= 0) bins[at] = { ...bins[at], items: bins[at].items.filter((x) => x.id !== p.id) };
+      bins[to] = { ...bins[to], items: [...bins[to].items, p] };
+    }
+    held.add(to);
+  }
+  return held.size ? { ...sch, bins } : sch;
+}
+// The first full day in a city, as YYYY-MM-DD.
+function tkFirstDay(id) {
+  let n = 0;
+  for (const x of S.trip) {
+    if (x === id) break;
+    n += (S.days[x] || C[x].days) + 1;
+  }
+  const d = new Date(S.startDate + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+const TK_RIDES = ['train', 'flight'];
 const tkUid = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function tkDb() {

@@ -401,7 +401,7 @@ function rdTodayHtml(dates) {
   const stops = d.to
     ? tvShow(c, d.to)
       ? tvTodayHtml(c, d.to, dates.today)
-      : `<p class="rd-line">${icon('train')}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
+      : `<p class="rd-line">${icon(tvIcon(c, d.to))}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
     : d.items.length
       ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
         `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
@@ -412,7 +412,7 @@ function rdTodayHtml(dates) {
   const last = i === list.length - 1 && !d.to,
     tomorrow =
       next?.to && !d.to
-        ? `<p class="rd-line rd-next">${icon('train')}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
+        ? `<p class="rd-line rd-next">${icon(tvIcon(c, next.to))}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
         : i === list.length - 2 && !d.to
           ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';
@@ -463,7 +463,9 @@ function rdMoment(here, d, i, date, arriving) {
     // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).
     const hol = hdTodayHtml(here, date) || '';
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
-    put(am, 'clock', 'Crowds', early);
+    // A morning ticket sets the start: nobody is told to be somewhere else at eight.
+    const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
@@ -480,6 +482,9 @@ function rdMoment(here, d, i, date, arriving) {
     // Bring, under Next up, already asks for the same things when they are for today.
     put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
+  if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
+  // A timed entry too early to reach from the stay that morning (src/nextup.js).
+  put(true, 'moon', 'Sleep nearer', nuNearHtml(date));
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   // A trick to know at one of today's stops, before setting off (src/traps.js).

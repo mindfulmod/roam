@@ -13,6 +13,7 @@ const NU_GRACE = 10; // still "now" for this long after its time
 const NU_SPARE = 10; // slack on top of the walk or ride
 const NU_OVER = 90; // a stop this long past its time is behind you, logged or not
 const NU_STOPS_UNTIL = 19 * 60; // no more "next stop" after this
+const NU_DINNER_UNTIL = 21 * 60; // but dinner and the lights keep going
 const NU_NIGHT = 240; // after the evening's last thing, how long "back to your stay" leads
 const NU_FIRST = { early: 465, open: 540 }; // the calm hour at a busy sight: before 8, or at opening
 let nuTick = null;
@@ -32,12 +33,22 @@ function nuToday(day) {
 }
 // Today's stops already behind you: ticked here, ticked as visited, or in today's log.
 const nuBeen = (day) => new Set([...nuDone(day), ...S.visited, ...nuToday(day)]);
+// When the last thing was ticked today, in minutes, or null: the next stop can't have been before it.
+const nuTickKey = (day) => `tr-nextup-at:${day}`;
+const nuTicked = (day) => Number(lvGet(nuTickKey(day))) || null;
 const nuPoint = (p) => (p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? p : null);
 // When to leave `from` to be at `to` by `at`, or null when there is no road to add up.
 const nuBy = (at, from, to, here) =>
   from && to && from !== to && !(from.id && from.id === to.id)
     ? at - mvLeg(from, to, here).min - NU_SPARE
     : null;
+// By air: the ride to the airport, then the hours to be there first. Without a known ride, when to
+// be at the airport.
+function nuAir(at, from, to) {
+  const there = at - (from.country === to.country ? 120 : 180),
+    ride = lvRide(from)?.min[1];
+  return ride == null ? { gate: there } : { by: there - ride - 15 };
+}
 const nuFive = (m) => Math.floor(m / 5) * 5;
 
 // About when a day's first stop is worth reaching: before the crowds, else by its best hour. Only
@@ -52,9 +63,40 @@ function nuAbout(p) {
 // `until` is the next thing with a time, which the stop must not run into.
 function nuFirst(p, from, here, until = Infinity) {
   if (!cityReady(p.cityId)) return {}; // its best hour is not here yet
+  // Far out of town the road is the morning: when to set off, not a guess at when you get there.
+  if (from && nuPoint(p) && nuFar(from, p, here) && timeRank(p) <= 2) {
+    const set = timeRank(p) === 0 ? 420 : 480;
+    return until < set + 2 * mvLeg(from, p, here).min + 60 ? {} : { leave: set, trip: true };
+  }
   const about = nuAbout(p),
     by = nuBy(about, from, nuPoint(p), here);
   return by == null || until < about + 60 ? {} : { about, leave: nuFive(by) };
+}
+
+const NU_FAR = 75; // minutes each way from which a stop is a day trip
+const nuFar = (from, p, here) => Boolean(from && p && mvLeg(from, p, here).min > NU_FAR);
+// Where you wake up: a bed ticket for the night before (a night out by Machu Picchu), else the stay.
+function nuBed(day, c) {
+  const x = new Date(day + 'T12:00:00Z');
+  x.setUTCDate(x.getUTCDate() - 1);
+  const eve = x.toISOString().slice(0, 10),
+    t = tkList().find((t) => t.kind === 'stay' && t.day === eve && nuPoint(t.spot));
+  return t ? nuPoint(t.spot) : nuPoint(S.stays[c.id]);
+}
+
+// A timed entry the morning's trains can't make from the stay, with no bed near it yet: say so on
+// every day before it, while there is still time to book one.
+function nuNearHtml(today) {
+  const t = tkList().find((t) => {
+    const r = validPlace(t.place) && P[t.place].reach;
+    if (!r?.sleep || !t.at || !(t.day > today) || nuMins(t.at) >= nuMins(r.before)) return false;
+    const bed = nuBed(t.day, C[P[t.place].cityId]);
+    return !bed || hav(bed, P[t.place]) > r.far;
+  });
+  if (!t) return '';
+  const eve = new Date(t.day + 'T12:00:00Z');
+  eve.setUTCDate(eve.getUTCDate() - 1);
+  return `<div class="hi-todaybox"><button type="button" class="rd-line hi-today" data-action="tk-new">${icon('moon')}<span><b>Sleep in ${esc(P[t.place].reach.sleep)} on ${esc(tvDay(eve.toISOString().slice(0, 10)))}</b><small>${esc(`${P[t.place].name} at ${lvClock(nuMins(t.at))} is too early from here. Got a bed? Add it as a ticket`)}</small></span></button></div>`;
 }
 
 // Everything with a time on one day of the plan, in minutes after midnight today (offset: 1440
@@ -64,9 +106,10 @@ function nuTimed(dates, list, day, offset, from) {
     out = [];
   if (!d) return out;
   const here = d.to || d.city,
-    station = d.to ? TV_TO_STATION + (tvLeg(d.city, d.to)?.gate || TV_SPARE) : 0,
+    station =
+      d.to && !tvDrive(d.city, d.to) ? TV_TO_STATION + (tvLeg(d.city, d.to)?.gate || TV_SPARE) : 0,
     home = nuHome(day, dates, d);
-  let train = d.to ? tvTrainAt(day, d.city, d.to) : null,
+  let train = d.to && !tvDrive(d.city, d.to) ? tvTrainAt(day, d.city, d.to) : null,
     fly = home?.flyAt ?? null;
   for (const t of tkList().filter((x) => x.day === day && x.at)) {
     const at = nuMins(t.at),
@@ -82,9 +125,16 @@ function nuTimed(dates, list, day, offset, from) {
       fly = null;
       ev.at = home.flyAt;
       if (home.ride) ev.by = home.by;
+      else ev.gate = home.by;
+    } else if (t.kind === 'flight') {
+      Object.assign(ev, nuAir(at, d.city, d.to || d.city));
     } else if (p) {
       ev.go = p;
       ev.by = nuBy(at, from, p, here);
+      // Trains and buses that start too late for this slot (the entry's own `reach`).
+      ev.early = Boolean(
+        p.reach?.before && at < nuMins(p.reach.before) && hav(from || p, p) > p.reach.far,
+      );
     } else if (!['train', 'flight'].includes(t.kind)) ev.lost = true; // no address: no leave-by
     out.push(ev);
   }
@@ -110,6 +160,11 @@ function nuTimed(dates, list, day, offset, from) {
     if (b.type === 'train' && at === train) continue;
     if (b.type === 'flight' && fly !== null && at === fly % 1440) continue;
     const p = dyBookingPlace(b);
+    if (b.type === 'flight' && d.to) {
+      const air = nuAir(at, d.city, d.to);
+      out.push({ at, title: b.title, ico: 'plane', id: b.id, ...air });
+      continue;
+    }
     out.push({
       at,
       title: b.title,
@@ -125,17 +180,21 @@ function nuTimed(dates, list, day, offset, from) {
       at: train,
       title:
         dyBookings(day).find((b) => b.type === 'train' && nuMins(b.time) === train)?.title ||
-        `${tvLeg(d.city, d.to)?.by ? tvNoun(tvLeg(d.city, d.to)) : 'Train'} to ${d.to.name}`.replace(
-          /^./,
-          (c) => c.toUpperCase(),
-        ),
-      ico: TV_ICON[tvLeg(d.city, d.to)?.by] || 'train',
+        `${tvWord(d.city, d.to)} to ${d.to.name}`.replace(/^./, (c) => c.toUpperCase()),
+      ico: tvIcon(d.city, d.to),
       by: train - station,
     });
   if (fly !== null)
-    out.push({ at: fly, title: 'Your flight home', ico: 'plane', by: home.ride ? home.by : null });
+    out.push({
+      at: fly,
+      title: 'Your flight home',
+      ico: 'plane',
+      ...(home.ride ? { by: home.by } : { gate: home.by }),
+    });
   for (const e of out) {
     e.at += offset;
+    // The ride itself, so someone running late can be told when they would get there.
+    if (e.go && e.by != null) e.ride = e.at - offset - e.by - NU_SPARE;
     if (e.by != null) e.by = nuFive(e.by) + offset;
   }
   return out;
@@ -153,7 +212,7 @@ function nuPick(dates, now = new Date()) {
     here = d.to || d.city,
     been = nuBeen(today),
     items = d.items ? dyOrder(d, today) : [],
-    stay = nuPoint(S.stays[d.city.id]),
+    stay = nuBed(today, d.city),
     last = nuPoint(items.findLast((p) => been.has(p.id))),
     from = last || stay,
     events = nuTimed(dates, list, today, 0, from).sort((a, b) => a.at - b.at);
@@ -193,8 +252,30 @@ function nuPick(dates, now = new Date()) {
     next = events.find(
       (e) => e.at > mins - NU_GRACE && !done.includes(nuId(e)) && !been.has(e.place),
     );
-  // On the train between two cities: when it gets in, and what comes then.
-  const ride = d.to && events.find(nuRide),
+  // Home time: the flight has gone, and the day's stops with it.
+  const flown =
+    today === dates.last &&
+    !d.to &&
+    events.find((e) => e.ico === 'plane' && e.at + NU_GRACE <= mins);
+  if (flown)
+    return {
+      id: `home-${today}`,
+      title: 'Safe travels home',
+      ico: 'plane',
+      missed: !done.includes(nuId(flown)) && mins < flown.at + 180 ? flown : null,
+      quiet: true,
+      end: true,
+    };
+  // On the train between two cities: when it gets in, and what comes then. Driving, you set off when
+  // you like, so the road starts at the tick.
+  const car = d.to && tvDrive(d.city, d.to),
+    drive = `drive-${today}`,
+    out = nuTicked(today),
+    ride = car
+      ? done.includes(drive) && out != null
+        ? { id: drive, at: out, ico: 'car' }
+        : null
+      : d.to && events.find(nuRide),
     road = `road-${today}`,
     there = ride && ride.at + nuRideMins(d);
   if (
@@ -209,8 +290,25 @@ function nuPick(dates, now = new Date()) {
       ico: ride.ico,
       way: `There about ${lvClock(there + tvShift(d.city, d.to, today))}`,
       then: S.stays[d.to.id] ? 'drop your bags' : '',
+      missed: car || done.includes(nuId(ride)) ? null : ride,
+      go: car ? nuPoint(S.stays[d.to.id]) || d.to : null,
+      car,
       quiet: true,
     };
+  // A place you hold a time for has begun: it stays up while you are likely there, or late for it,
+  // until the next timed thing is near.
+  const on = events.findLast((e) => {
+    const p = P[nuPlace(e)];
+    return (
+      p &&
+      e.at <= mins - NU_GRACE &&
+      mins < e.at + Math.min((p.duration || 1.5) * 60, 240) &&
+      !done.includes(nuId(e)) &&
+      !been.has(p.id)
+    );
+  });
+  if (on && !(next && Math.min(next.by ?? next.at, next.at) - mins <= 20))
+    return { ...on, now: true, later: next && next.at < 1440 ? next : null };
   // An untimed stop the group put before it goes first while there is time for it.
   const soon = next ? Math.min(next.by ?? next.at, next.at) - mins : Infinity,
     before =
@@ -231,15 +329,31 @@ function nuPick(dates, now = new Date()) {
   // The day hangs on a train or a flight whose time the app does not know: ask for it, first.
   const ask = `time-${today}`;
   if (!done.includes(ask) && !d.day?.rite) {
-    if (d.to && !ride && mins < 14 * 60)
+    if (car && !ride && mins < Math.max(14 * 60, tvKit(d.city).out * 60 + nuRideMins(d))) {
+      const shift = tvShift(d.city, d.to, today);
+      return {
+        id: drive,
+        title: `Drive to ${d.to.name}`,
+        ico: 'car',
+        way: [
+          `${durationLabel(nuRideMins(d))}`,
+          mins < tvKit(d.city).out * 60 && nuLeave(tvKit(d.city).out * 60, 0),
+          shift && `clock ${tvClockWords(shift)} there`,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        go: nuPoint(S.stays[d.to.id]) || d.to,
+        car: true,
+      };
+    }
+    if (d.to && !car && !ride && mins < 14 * 60)
       return {
         id: ask,
-        title: `${tvNoun(tvLeg(d.city, d.to))} to ${d.to.name}`.replace(/^./, (c) =>
-          c.toUpperCase(),
-        ),
-        ico: TV_ICON[tvLeg(d.city, d.to)?.by] || 'train',
+        title: `${tvWord(d.city, d.to)} to ${d.to.name}`.replace(/^./, (c) => c.toUpperCase()),
+        ico: tvIcon(d.city, d.to),
         way: 'What time? Then you’ll see when to leave',
-        set: '[data-tv-time]',
+        // A flight's time lives on its ticket.
+        set: tvShow(d.city, d.to) ? '[data-tv-time]' : 'flight',
       };
     if (today === dates.last && !d.to && !events.some((e) => e.ico === 'plane'))
       return {
@@ -282,9 +396,13 @@ function nuPick(dates, now = new Date()) {
       : -1,
     over = (p) =>
       items.indexOf(p) < lastBeen && !d.day.at?.[p.id] && DY_ABOUT[timeRank(p)] + 180 < mins,
-    stop =
-      mins < NU_STOPS_UNTIL &&
-      nuOrder(items, events, mins).find((p) => !been.has(p.id) && !over(p));
+    stop = nuOrder(items, events, mins).find(
+      (p) =>
+        !been.has(p.id) &&
+        !over(p) &&
+        mins < (timeRank(p) >= 5 ? NU_DINNER_UNTIL : NU_STOPS_UNTIL) &&
+        (d.day?.agreed || nuFits(p, from, here, mins, next)),
+    );
   // A stop with a time still to come says so, however far off it is.
   const own = stop && events.find((e) => nuPlace(e) === stop.id && e.at > mins - NU_GRACE);
   if (own) return own;
@@ -292,7 +410,8 @@ function nuPick(dates, now = new Date()) {
     // The day's first stop, before anything has been ticked: when to set off, and hours later,
     // whether you have already been.
     const fresh = !items.some((p) => been.has(p.id)),
-      first = fresh ? nuFirst(stop, from, here, next?.by ?? next?.at) : {};
+      first = fresh ? nuFirst(stop, from, here, next?.by ?? next?.at) : {},
+      since = Math.max(nuAbout(stop), out ?? 0);
     return {
       title: stop.name,
       ico: 'pin',
@@ -301,13 +420,31 @@ function nuPick(dates, now = new Date()) {
       way: from && nuPoint(stop) ? mvLegWords(mvLeg(from, stop, here)) : '',
       later: next && next.at < 1440 ? next : null,
       ...(first.leave > mins - NU_SPARE ? first : {}),
-      asks: fresh && mins > nuAbout(stop) + (stop.duration || 1.5) * 60 + 60,
+      asks: mins > since + Math.min((stop.duration || 1.5) * 60, 480) + 60,
     };
   }
   if (next && next.at < 1440) return next;
-  // The evening's last thing has begun: after it, the way back, while rides still run.
+  // The evening's last thing has begun: after it, the way back, while rides still run. From a day
+  // trip, as soon as it is done.
   const night = `night-${today}`,
-    tail = events.findLast((e) => e.at >= 17 * 60 && e.at < 1440 && !nuRide(e));
+    tail = events.findLast((e) => e.at >= 17 * 60 && e.at < 1440 && !nuRide(e)),
+    away =
+      bed &&
+      !d.to &&
+      items.findLast(
+        (p) =>
+          nuFar(bed, p, here) &&
+          (been.has(p.id) || events.some((e) => nuPlace(e) === p.id && e.at < mins)),
+      );
+  if (away && mins < 21 * 60 && !done.includes(night))
+    return {
+      id: night,
+      title: `Back to ${S.stays[here.id].label}`,
+      ico: 'moon',
+      go: bed,
+      way: [mvLegWords(mvLeg(away, bed, here)), away.reach?.last].filter(Boolean).join(' · '),
+      quiet: true,
+    };
   if (bed && tail && mins >= tail.at && mins < tail.at + NU_NIGHT && !done.includes(night))
     return {
       id: night,
@@ -324,12 +461,21 @@ function nuPick(dates, now = new Date()) {
   const iso = day.toISOString().slice(0, 10),
     then = list[tpDays(dates.first, iso)];
   if (!then) return rite;
-  const base = nuPoint(S.stays[then.city.id]),
+  const base = nuBed(iso, then.city),
     timed = [...nuTimed(dates, list, iso, 1440, base), ...(rite ? [rite] : [])].sort(
       (a, b) => a.at - b.at,
     )[0],
     first = nuOrder(then.items ? dyOrder(then, iso) : [], timed ? [timed] : [], 1440).find(
-      (p) => !crShutOn(p, iso),
+      (p) =>
+        !crShutOn(p, iso) &&
+        (then.day?.agreed ||
+          nuFits(
+            p,
+            base,
+            then.city,
+            0,
+            timed && { ...timed, by: timed.by && timed.by - 1440, at: timed.at - 1440 },
+          )),
     );
   // With nothing at a set time before it, tomorrow's first stop.
   return first && (!timed || (nuPlace(timed) !== first.id && timed.at > 1440 + 11 * 60))
@@ -344,6 +490,14 @@ function nuPick(dates, now = new Date()) {
         far: true,
       }
     : timed || null;
+}
+// Whether an untimed stop leaves room for the next thing with a time: there by its likely hour,
+// long enough to be worth it, and away again.
+function nuFits(p, from, here, mins, next) {
+  if (!next || nuPlace(next) === p.id || next.at >= 1440 || !cityReady(p.cityId)) return true;
+  const ride = from && nuPoint(p) ? mvLeg(from, p, here).min : 15;
+  // An hour there, and the way back to where the next thing starts from.
+  return Math.max(nuAbout(p), mins + ride) + 60 + ride <= (next.by ?? next.gate ?? next.at);
 }
 // The guide place an event is at: its own, or its ticket's.
 const nuPlace = (e) => e.place || e.ticket?.place || '';
@@ -370,27 +524,47 @@ const nuId = (e) => e.ticket?.id || e.place || e.id || `${e.ico}${e.at}`;
 function nuWords(e, mins = nuMins(tlNow())) {
   const far = e.far || e.at >= 1440;
   return (
-    e.at == null
+    e.now
       ? [
-          e.leave == null
-            ? far && 'Tomorrow'
-            : `${far ? 'Tomorrow about' : 'About'} ${lvClock(e.about)}`,
-          e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
-          e.leave != null && far && nuUp(e.leave),
-          e.then && `then ${e.then}`,
+          `Since ${lvClock(e.at)}`,
+          e.ticket && mins < e.at + 60 && 'late? Ask at the door',
           e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
         ]
-      : [
-          `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
-          e.by != null && e.at > mins && nuLeave(e.by, mins),
-          e.by != null && far && nuUp(e.by - 1440),
-        ]
+      : e.at == null
+        ? [
+            e.leave == null
+              ? far && 'Tomorrow'
+              : e.trip
+                ? far
+                  ? 'Tomorrow, a day trip'
+                  : 'A day trip'
+                : `${far ? 'Tomorrow about' : 'About'} ${lvClock(e.about)}`,
+            e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
+            e.leave != null && far && nuUp(e.leave),
+            e.then && `then ${e.then}`,
+            e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
+          ]
+        : [
+            `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
+            far && e.early && 'too early from here · go tonight, or ask for a later slot',
+            !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
+            e.gate != null &&
+              e.at > mins &&
+              `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),
+            e.by != null && far && !e.early && nuUp(e.by - 1440),
+          ]
   )
     .filter(Boolean)
     .join(' · ');
 }
-const nuLeave = (by, mins) =>
-  by <= mins ? 'time to go' : `leave by ${lvClock(by)}`.replace(/ /g, '\u00a0');
+// Too late to be there on time: when you would be.
+const nuLate = (e, mins) => (e?.ride != null && mins + e.ride > e.at + 4 ? mins + e.ride : null);
+const nuLeave = (by, mins, e = null) =>
+  by <= mins
+    ? nuLate(e, mins)
+      ? `go now, there about ${lvClock(nuLate(e, mins))}`.replace(/ (am|pm)/, '\u00a0$1')
+      : 'time to go'
+    : `leave by ${lvClock(by)}`.replace(/ /g, '\u00a0');
 // An hour from bed to the door; not worth saying once the start is a slow one.
 const nuUp = (by) => by > 60 && by <= 9 * 60 && `up by ${lvClock(by - 60)}`.replace(/ /g, '\u00a0');
 function nuHtml() {
@@ -405,10 +579,15 @@ function nuHtml() {
   clearTimeout(nuTick);
   nuTick = setTimeout(nuRefresh, 60e3 - (Date.now() % 60e3) + 50);
   if (!e) return `<div class="nu" id="nu">${pouch(true)}</div>`;
-  const far = e.far || e.at >= 1440,
+  const d = rdDayList()[tpDays(dates.first, dates.today)],
+    here = d.to || d.city,
+    missed = e.missed || (nuRide(e) && nuTight(e, mins) ? e : null),
+    how =
+      e.car || (mvWheels(here) && !/walk|shuttle|train/.test(e.way || '')) ? 'driving' : 'transit',
+    far = e.far || e.at >= 1440,
     leave = e.by != null && e.at > mins,
     line = nuWords(e, mins),
-    body = `<span class="nu-ico">${icon(e.ico)}</span><span class="nu-t"><small>${e.asks ? 'Been here yet?' : 'Next up'}</small><b>${esc(e.title)}</b>${line ? `<span class="nu-when${e.by != null && leave && e.by - mins <= 15 ? ' soon' : ''}">${esc(line)}</span>` : ''}</span>`;
+    body = `<span class="nu-ico">${icon(e.ico)}</span><span class="nu-t"><small>${e.asks ? 'Been here yet?' : e.now ? 'Now' : e.end ? 'The last leg' : 'Next up'}</small><b>${esc(e.title)}</b>${line ? `<span class="nu-when${e.by != null && leave && e.by - mins <= 15 ? ' soon' : ''}">${esc(line)}</span>` : ''}</span>`;
   return `<div class="nu" id="nu" role="group" aria-label="Next up">${
     e.ticket
       ? `<button type="button" class="nu-main" data-action="tk-show" data-id="${e.ticket.id}">${body}</button>`
@@ -419,7 +598,7 @@ function nuHtml() {
           : e.set
             ? `<button type="button" class="nu-main" data-action="nu-set" data-key="${esc(e.set)}">${body}</button>`
             : `<div class="nu-main">${body}</div>`
-  }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], 'transit'), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${far ? '' : `<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+  }<div class="nu-acts">${e.go ? external(mapsDirections([e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
 function nuRefresh() {
@@ -451,14 +630,20 @@ function nuGoing() {
   return {
     title: e.title,
     ico: e.ico,
-    words: nuLeave(e.by, mins)
+    words: nuLeave(e.by, mins, e)
       .replace(/\u00a0/g, ' ')
       .replace(/^./, (c) => c.toUpperCase()),
   };
 }
 document.addEventListener('click', (e) => {
-  const s = e.target.closest?.('[data-action="nu-set"]'),
-    input = s && $(s.dataset.key);
+  if (e.target.closest?.('[data-action="nu-missed"]')) return nuMissedOpen();
+  const s = e.target.closest?.('[data-action="nu-set"]');
+  if (s?.dataset.key === 'flight') {
+    tkForm();
+    $(`.tk-kind[data-key="flight"]`)?.click();
+    return;
+  }
+  const input = s && $(s.dataset.key);
   if (input) {
     input.scrollIntoView({ block: 'center' });
     input.focus({ preventScroll: true });
@@ -471,16 +656,70 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-action="nu-done"]');
   if (!b) return;
   const day = tlToday(),
-    was = lvGet(nuDoneKey(day));
+    was = lvGet(nuDoneKey(day)),
+    wasAt = lvGet(nuTickKey(day));
+  lvSet(nuTickKey(day), String(nuMins(tlNow())));
   lvSet(nuDoneKey(day), [...nuDone(day), b.dataset.id].join(','));
   brDraw();
-  toast('Done. On to the next.', {
+  toast(b.dataset.key === 'skip' ? 'Skipped for today.' : 'Done. On to the next.', {
     label: 'Undo',
     run() {
       lvSet(nuDoneKey(day), was);
+      lvSet(nuTickKey(day), wasAt);
       brDraw();
     },
   });
+});
+// ------------------------------------------------------------------------ the one you missed
+// A train or flight you can't make any more, or one already gone.
+const nuTight = (e, mins) =>
+  e.at < 1440 && e.ico !== 'car' && mins >= e.at - (e.ico === 'plane' ? 45 : 5);
+let nuLost = null;
+function nuMissedOpen() {
+  const dates = rdDates(),
+    e = dates && nuPick(dates);
+  nuLost = e?.missed || (e && nuRide(e) ? e : null);
+  if (!nuLost) return;
+  const d = rdDayList()[tpDays(dates.first, dates.today)],
+    air = nuLost.ico === 'plane',
+    what = air ? 'flight' : d.to ? tvWord(d.city, d.to) : 'ride';
+  showModal(
+    `<div class="tk-sheet nu-missed"><h2 tabindex="-1">Missed the ${esc(what)}?</h2><p>It happens. One step at a time.</p>${hpMissed(d.city)}<form class="nu-next"><label class="lv-fly">${icon(nuLost.ico)}The next one <input type="time" name="at" required aria-label="When the next ${esc(what)} leaves"></label><button type="submit" class="btn">Use this time</button></form></div>`,
+    `Missed the ${what}`,
+  );
+}
+// The new time goes wherever the old one lives, and the rest of the day follows it.
+function nuRebook(at) {
+  const dates = rdDates(),
+    e = nuLost,
+    d = dates && rdDayList()[tpDays(dates.first, dates.today)];
+  if (!e || !d) return;
+  const day = dates.today,
+    old = `${String(Math.floor((e.at % 1440) / 60)).padStart(2, '0')}:${String(e.at % 60).padStart(2, '0')}`,
+    t =
+      e.ticket || tkList().find((x) => x.day === day && x.at === old && TK_RIDES.includes(x.kind));
+  if (t) tkWrite([...tkList().filter((x) => x.id !== t.id), { ...t, at }]);
+  if (d.to && (e.ico !== 'plane' || tvShow(d.city, d.to))) lvSet(tvTimeKey(day, d.city, d.to), at);
+  if (day === dates.last && !d.to && (!t || lvGet(lvFlyKey(day)))) lvSet(lvFlyKey(day), at);
+  // It is still to come, so nothing about it is done.
+  const gone = [nuId(e), t?.id, `road-${day}`, `home-${day}`];
+  lvSet(
+    nuDoneKey(day),
+    nuDone(day)
+      .filter((x) => !gone.includes(x))
+      .join(','),
+  );
+  nuLost = null;
+  closeModal('user');
+  route();
+  brFlag();
+  toast('Your day now follows the new time.');
+}
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches?.('.nu-next')) return;
+  e.preventDefault();
+  const at = String(new FormData(e.target).get('at') || '');
+  if (/^\d{2}:\d{2}$/.test(at)) nuRebook(at);
 });
 // Back from another app or a locked phone: the minute may have moved on a lot.
 document.addEventListener('visibilitychange', () => {
