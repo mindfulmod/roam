@@ -830,6 +830,7 @@ const CSS_FILES = [
   ['src/planb.css', true],
   ['src/tickets.css', true],
   ['src/keep.css', true],
+  ['src/advice.css', true],
   ['src/journey.css', true],
   ['src/dayplan.css', true],
   ['src/sun.css', true],

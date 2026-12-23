@@ -1,0 +1,78 @@
+.ad-strip {
+  margin: 14px 0 0;
+  padding: 0 14px;
+  border: 1.5px solid var(--teal-fill);
+  border-radius: 16px;
+  background: var(--white);
+}
+.ad-strip > summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.ad-strip > summary::-webkit-details-marker {
+  display: none;
+}
+.ad-strip > summary > span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.ad-strip > summary small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ad-strip .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.ad-strip > summary > .icon:last-child {
+  width: 18px;
+  height: 18px;
+}
+.ad-strip[open] > summary > .icon:last-child {
+  transform: rotate(180deg);
+}
+.ad-list {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.ad-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+.ad-list .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+.ad-list a,
+.ad-fine a {
+  text-decoration: underline;
+}
+.ad-fine {
+  margin: 10px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.citypage > .ad-strip {
+  margin: 0 0 14px;
+}
+.rd-row .ad-fine {
+  margin-top: 12px;
+}

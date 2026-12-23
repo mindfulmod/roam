@@ -111,6 +111,8 @@ function rdItems() {
   // Hajj or Umrah on the trip: booking, visa, vaccine, each by its date (src/journey.js).
   const rite = jnReadyRow();
   if (rite) rows.push(rite);
+  // Where the official advice is not to go: read it before anything is booked (src/advice.js).
+  rows.unshift(...adReadyRows());
   // A pilgrim walk on the trip: beds, trains, what to practise (src/walks.js).
   rows.push(...cmnReadyRows(), ...crcReadyRows());
   if (border.length) rows.push(...border);

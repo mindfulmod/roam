@@ -175,7 +175,8 @@ function cityGuide(c) {
       qgRow(
         'watch',
         'shield',
-        'Safety',
+        // A low crime rate must not read as "safe" where the advice is not to go.
+        kk.advisory?.[0] >= 3 ? 'Street crime' : 'Safety',
         QG.watch[watch[0]],
         // A bare "Low." adds nothing to the verdict above it.
         /^(very )?low\.?$/i.test(watch[1]) ? '' : esc(watch[1]),
