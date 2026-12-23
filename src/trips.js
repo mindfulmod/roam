@@ -325,7 +325,7 @@ function tpPull() {
   );
 }
 
-// The first home page of a visit waits a moment for that list, asked for as the app opened
+// The first home or Trip page of a visit waits a moment for that list, asked for as the app opened
 // (acctOpen in backend.js), so it opens on the trip you share instead of changing to it.
 function tpFirst() {
   tpPull();

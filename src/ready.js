@@ -591,9 +591,12 @@ function rdTicked(input) {
     all = card.querySelectorAll('.rd-tick input'),
     done = [...all].filter((x) => x.checked).length,
     ring = card.querySelector('.rd-ring');
-  ring.style.setProperty('--p', Math.round((done / all.length) * 100));
-  ring.setAttribute('aria-label', `${done} of ${all.length} ready`);
-  ring.querySelector('b').textContent = done;
+  // Before there are dates the ring counts nothing.
+  if (!ring.classList.contains('rd-idle')) {
+    ring.style.setProperty('--p', Math.round((done / all.length) * 100));
+    ring.setAttribute('aria-label', `${done} of ${all.length} ready`);
+    ring.querySelector('b').textContent = done;
+  }
   card.querySelector('.rd-title h2').textContent = done === all.length ? 'All set' : 'Ready to go';
   if (input.checked) row.querySelector('.rd-soon')?.remove();
   if (done === all.length) toast('All set. Enjoy the trip!');
