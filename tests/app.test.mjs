@@ -2262,6 +2262,9 @@ test("the traveller's quick guide: stamps under the glance tiles open their row 
 test('A place with no photo, or whose photo fails to load, shows a drawing, never a "No photo yet" box', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/jeddah' });
   await page.waitForSelector('.t5card');
+  // The rest of the places bring their photos a moment later, which would put back the one taken
+  // away below.
+  await page.waitForFunction(() => placesDone && moreDone && codeDone);
   const r = await page.evaluate(async () => {
     // Every place has a photo now, so take one away to see the drawing.
     const x = P['jeddah-hayy-jameel'];

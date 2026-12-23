@@ -108,3 +108,13 @@ test('works: the place sheet says so, and stops when it is over', async () => {
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('works: in a later city, the travel days before it count', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...TRIP, trip: ['tokyo', 'kyoto'], days: { tokyo: 3, kyoto: 2 } },
+    hash: '#/city/tokyo',
+  });
+  // Tokyo 11 to 13 July, the move on the 14th, Kyoto on the 15th and 16th.
+  assert.deepEqual(await page.evaluate(() => wkDays('kyoto')), ['2027-07-15', '2027-07-16']);
+  await page.close();
+});
