@@ -37,6 +37,12 @@
   border-color: var(--teal-fill);
   background: var(--teal2);
 }
+.spl-row.on .btn {
+  border-color: var(--teal-fill);
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+}
 .spl-pic {
   flex: none;
   width: 44px;

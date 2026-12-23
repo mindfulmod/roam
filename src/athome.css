@@ -242,14 +242,11 @@
   stroke: none;
 }
 .hm-face.on .hm-m {
-  stroke: var(--teal);
+  stroke: #fff;
 }
 .hm-face.on {
-  background: color-mix(in srgb, var(--teal-fill) 14%, transparent);
-  color: var(--teal);
-}
-.hm-face.on .hm-f {
-  fill: color-mix(in srgb, var(--teal-fill) 18%, transparent);
+  background: var(--teal-fill);
+  color: #fff;
 }
 /* Go easy today */
 .hm-sheet {
