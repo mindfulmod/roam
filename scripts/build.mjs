@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
+import { transform } from 'esbuild';
 import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
 import { dishSlug } from './dish-slug.mjs';
@@ -13,6 +14,14 @@ import { dishSlug } from './dish-slug.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
 const read = (p) => readFile(path.join(root, p), 'utf8');
+// The hosted files travel without their comments, spacing and long inner names: a quarter less to
+// download. Top-level names stay as written, because the scripts (and the tests) share them.
+const squeezeJs = async (code) =>
+  single ? code : (await transform(code, { minify: true, charset: 'utf8', target: 'es2022' })).code;
+const squeezeCss = async (code) =>
+  single
+    ? code
+    : (await transform(code, { loader: 'css', minifyWhitespace: true, charset: 'utf8' })).code;
 const readJson = async (p) => JSON.parse(await read(p));
 
 const meta = await readJson('data/meta.json');
@@ -756,6 +765,7 @@ for (const [t, late] of cssParts) {
   if (run && run.late === (late && !single)) run.text += '\n' + t;
   else cssRuns.push({ late: late && !single, text: t });
 }
+for (const run of cssRuns) run.text = await squeezeCss(run.text);
 const lateCss = cssRuns.filter((r) => r.late).map((r) => r.text);
 // The heading font (fonts/, Familjen Grotesk, SIL Open Font License), cut by alphabet so a page
 // only fetches what its names need: plain Latin is 12 kB, the accents come when a name has them.
@@ -788,12 +798,21 @@ const fontCss = (
 ).join('');
 const cssHtml =
   `<style>${fontCss}</style>` +
-  cssRuns.map((r) => (r.late ? '<style data-late></style>' : `<style>${r.text}</style>`)).join('');
+  cssRuns
+    .map((r, i) => {
+      if (r.late) return '<style data-late></style>';
+      // The photo, the font and the scripts are asked for partway through the styles. Asked for
+      // first, they shared the line with the page itself and held back the first picture; asked
+      // for last, the line stood idle while the requests travelled.
+      const first = i === cssRuns.findIndex((x) => !x.late);
+      return `<style>${r.text}</style>${first ? '<!-- build:preload -->' : ''}`;
+    })
+    .join('');
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
 const SKY_SRC = 'src/skyline.js';
-const skyJs = await read(SKY_SRC);
+const skyJs = await squeezeJs(await read(SKY_SRC));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // Leaflet, the map library, is only for map pages: the hosted build serves it as its own file
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
@@ -854,12 +873,14 @@ const lateConsts = [
 const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
 const lateJs = single
   ? ''
-  : 'void 0;\n' +
-    // The late styles first, so nothing this file draws is ever seen without them.
-    `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
-    lateConsts.join('\n') +
-    '\n' +
-    lateSrc.join('\n;\n');
+  : await squeezeJs(
+      'void 0;\n' +
+        // The late styles first, so nothing this file draws is ever seen without them.
+        `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
+        lateConsts.join('\n') +
+        '\n' +
+        lateSrc.join('\n;\n'),
+    );
 const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
 const lateNames = [
   ...new Set(
@@ -906,7 +927,7 @@ if (single) {
   html = html.replace('<!-- build:js -->', () => js.map((s) => `<script>${s}</script>`).join(''));
   html = html.replace('<!-- build:boot -->', '').replace('<!-- build:preload -->', '');
 } else {
-  files[1][1] = js.slice(2).join('\n;\n');
+  files[1][1] = await squeezeJs(js.slice(2).join('\n;\n'));
   files[1][0] = `app.${hash(files[1][1])}.js`;
   html = html.replace('<!-- build:js -->', () =>
     files.map(([name]) => `<script defer src="${name}"></script>`).join(''),

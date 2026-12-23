@@ -121,7 +121,7 @@ document.addEventListener('change', (e) => {
     refreshCityResults();
   } else if (t.id === 'map-diet') {
     mapDiet = t.value;
-    renderMapPins(true);
+    mapPinsSoon(true);
   }
 });
 document.addEventListener('keydown', (e) => {
@@ -216,9 +216,17 @@ document.addEventListener('click', (e) => {
   else if (a === 'template') applyTemplate(id);
   else if (a === 'trip-tab') {
     tripTab = id;
-    rerenderTrip();
-    if ($('.triptabs').getBoundingClientRect().top < 0 || b.classList.contains('tc-total'))
-      $('.triptabs').scrollIntoView({ block: 'start' });
+    // The tab lights up under the finger; what it holds is drawn in the next moment.
+    $$('.triptabs [data-action="trip-tab"]').forEach((x) => {
+      x.classList.toggle('active', x.dataset.id === id);
+      x.setAttribute('aria-selected', x.dataset.id === id);
+    });
+    afterPaint(() => {
+      if (tripTab !== id || !$('.trippage')) return;
+      rerenderTrip();
+      if ($('.triptabs').getBoundingClientRect().top < 0 || b.classList.contains('tc-total'))
+        $('.triptabs').scrollIntoView({ block: 'start' });
+    });
   } else if (a === 'save-top5') saveTopFive(id);
   else if (a === 'choose-cities') chooseCities();
   else if (a === 'pick-region') {
@@ -259,7 +267,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'import-merge') doImport(true);
   else if (a === 'import-replace') doImport(false);
   else if (a === 'print') {
-    $$('details.daycard, details.soft-fold, details.pr-tile, details.pr-more').forEach((d) => (d.open = true));
+    $$('details.daycard, details.soft-fold, details.pr-tile, details.pr-more').forEach(
+      (d) => (d.open = true),
+    );
     window.print();
   } else if (a === 'budget-detail') budgetDetail();
   else if (a === 'saved-to-trip') {
@@ -276,10 +286,11 @@ document.addEventListener('click', (e) => {
     mapKind = id;
     // Diet choices belong to Eat; a leftover one would empty See, Shop or Saved.
     if (id !== 'eat') mapDiet = $('#map-diet').value = 'all';
+    $('#map-diet').hidden = id !== 'eat';
     $$('[data-action="map-kind"]').forEach((x) =>
       x.classList.toggle('active', x.dataset.id === id),
     );
-    renderMapPins(true);
+    mapPinsSoon(true);
   } else if (a === 'map-city-open') setMapCity(id);
   else if (a === 'map-focus') {
     const p = P[id] || C[id];

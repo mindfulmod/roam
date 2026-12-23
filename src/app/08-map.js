@@ -155,7 +155,7 @@ function unparkMap(id) {
   map.setView(p.view[0], p.view[1], { animate: false });
   if (S.street && navigator.onLine) enableStreet();
   // Something saved or unsaved meanwhile: redraw so the dots and list show it.
-  if (p.saved !== S.saved.join()) renderMapPins(false);
+  if (pinsDue || p.saved !== S.saved.join()) renderMapPins(pinsDue);
   drawAtlasLabels();
   return true;
 }
@@ -232,6 +232,7 @@ function renderMap(id = '') {
     } else map.setView(pts[0], 7);
   }
   setTimeout(() => map?.invalidateSize(), 100);
+  setTimeout(mapFameWarm, 600);
 }
 function enableStreet() {
   if (!map) return;
@@ -264,13 +265,25 @@ function mapUsesPlaces() {
 }
 const mapNames = (p) => [p.name, p.local?.name, p.cityName, p.area, C[p.cityId].country],
   mapMore = (p) => [p.summary, ...typesFor(p)];
+// Every place, best known first, kept in that order: sorting thousands of them again for each filter
+// tapped was half the wait. Worked out a little at a time once the map is up (mapFameWarm).
+let fameOrder = null;
+function placesByFame() {
+  return (fameOrder ||= [...PLACES].sort((a, b) => comparePlaces(a, b, 'popularity')));
+}
+function mapFameWarm(from = 0) {
+  if (fameOrder || !map) return;
+  PLACES.slice(from, from + 250).forEach(poolStats);
+  if (from < PLACES.length) setTimeout(mapFameWarm, 30, from + 250);
+  else placesByFame();
+}
 function mapItems() {
   let items = mapCity
     ? C[mapCity].items.map((p) => P[p.id])
     : mapUsesPlaces()
       ? mapKind === 'saved'
         ? S.saved.map((id) => P[id])
-        : PLACES
+        : placesByFame()
       : citiesByVisits();
   if (!mapUsesPlaces()) return items;
   const found = forgive(
@@ -573,13 +586,22 @@ function mapFoldAll() {
     open = groups.every((g) => !g.open);
   for (const g of groups) g.open = open;
 }
+// A filter tapped lights up at once; the pins follow in the next moment.
+// Left the map before they did: they are drawn when the kept map comes back (unparkMap).
+let pinsDue = false;
+function mapPinsSoon(fit) {
+  pinsDue = true;
+  afterPaint(() => pinsDue && renderMapPins(fit));
+}
 function renderMapPins(fit = false) {
   if (!map) return;
+  pinsDue = false;
   markerLayer.clearLayers();
   mapMarkers = {};
   dotInk = null;
   const { cities, items, near } = mapFind(),
-    isCity = !mapUsesPlaces();
+    isCity = !mapUsesPlaces(),
+    phone = isMobile();
   // Numbered pins only while there are few enough to read; the world view and big searches get dots.
   const dots = isCity || items.length > (mapCity ? DOT_OVER : DOT_WIDE);
   mapOrder = [...cities, ...items].map((p) => p.id);
@@ -592,7 +614,7 @@ function renderMapPins(fit = false) {
   const order = dots ? items : [...items].sort((a, b) => numbered(a) - numbered(b));
   // The pop-up is written when it opens: hundreds of them, unread, slowed every letter typed.
   const tapCard = (m, p, isCity) =>
-    isMobile()
+    phone
       ? m.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
           showMapCard(p.id);
@@ -618,7 +640,7 @@ function renderMapPins(fit = false) {
         });
     tapCard(m, p, isCity);
     m.addTo(markerLayer);
-    if (dots && !isMobile()) m.bindTooltip(p.name, { direction: 'top', offset: [0, -5] });
+    if (dots && !phone) m.bindTooltip(p.name, { direction: 'top', offset: [0, -5] });
     mapMarkers[p.id] = m;
   });
   // Cities a search found, by name on the map (the first few; the rest are dots). The one you
