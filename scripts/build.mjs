@@ -796,6 +796,7 @@ const CSS_FILES = [
   ['src/snap.css', true],
   ['src/planstart.css', true],
   ['src/country.css', true],
+  ['src/weekend.css', true],
   ['src/bookwhen.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
@@ -941,7 +942,40 @@ const leafletJs = await read('vendor/leaflet/leaflet.js');
 const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 // Tables only the late feature files read. The hosted build puts them at the top of LATE_FILE,
 // so the first visit does not download them; the single file keeps them in the one script.
+// Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and
+// by train or ferry (data/weekend-rides.json and the travel days in data/moves.json), and the long
+// weekends there.
+const weekend = await readJson('data/weekend.json'),
+  { rides } = await readJson('data/weekend-rides.json');
+function weekendOf(o) {
+  // Lagos is a city in Portugal here; the home city is the one in Nigeria.
+  const near = {},
+    named = cities.find((c) => c.id === o.id),
+    other = named && named.country !== o.country,
+    at = (id) => (near[id] ??= [0, 0, 0, 0]);
+  // No private cars across Hong Kong's borders.
+  for (const [id, [min, , sea]] of Object.entries(weekend.drives?.[o.id] || {}))
+    if (o.id !== 'hong-kong') at(id).splice(0, 2, min, sea || 0);
+  const legs = Object.entries(moves.legs).map(([k, m]) => [k, Math.max(...m.min), 0]),
+    more = Object.entries(rides).map(([k, r]) => [k, r.min, r.by === 'ferry' ? 1 : 0]);
+  for (const [k, min, sea] of [...legs, ...more]) {
+    const ids = k.split('|'),
+      far = !other && ids.includes(o.id) && ids.find((x) => x !== o.id),
+      to = far === 'washington' ? 'washington-dc' : far;
+    if (to && cities.some((c) => c.id === to)) at(to).splice(2, 2, min, sea);
+  }
+  return {
+    near,
+    long: weekend.long[o.id].map(([a, b, name, moon]) => [
+      a,
+      Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1,
+      name,
+      ...(moon ? [1] : []),
+    ]),
+  };
+}
 const lateConsts = [
+  `const WEEKEND = ${JSON.stringify(Object.fromEntries(DATA.costs.origins.map((o) => [o.id, weekendOf(o)])))};`,
   // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
   // (src/choose.js): a city's full climate arrives only with the city.
   `const WARM_HI = ${JSON.stringify(

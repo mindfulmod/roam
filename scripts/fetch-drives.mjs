@@ -6,7 +6,7 @@
 //   node scripts/fetch-drives.mjs toronto     # only these
 //
 // Source: OSRM on OpenStreetMap roads (ODbL), the FOSSGIS server at routing.openstreetmap.de.
-// These are free-flow times with no stops and no queues, so the app rounds them up and says "about".
+// Its speeds are careful ones: long drives come out up to a fifth over what a phone's map says.
 // Each is [minutes, km] and, where the way goes by ferry, [minutes, km, 1].
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -62,11 +62,11 @@ const only = process.argv.slice(2),
 out.drives ||= {};
 for (const o of origins) {
   if (only.length && !only.includes(o.id)) continue;
-  const own = cities.find((c) => c.id === o.id),
+  const own = cities.find((c) => c.id === o.id && c.country === o.country),
     at = own || (CENTRE[o.id] && { lat: CENTRE[o.id][0], lon: CENTRE[o.id][1] });
   if (!at) throw new Error(`No middle of town for ${o.id}: add it to CENTRE`);
   const near = cities
-      .filter((c) => c.id !== o.id && hav(at, c) > 25 && hav(at, c) < NEAR_KM)
+      .filter((c) => c !== own && hav(at, c) > 25 && hav(at, c) < NEAR_KM)
       .sort((a, b) => hav(at, a) - hav(at, b)),
     row = {};
   for (const c of near) {
