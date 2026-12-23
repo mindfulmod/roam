@@ -16,7 +16,7 @@ in `src/viewers.js`.
 | **Any traveller can close it again at once.** | Take back your yes for one viewer, remove a viewer, or set your own choice back to *Just us*. Each works the moment it is made |
 | **A new traveller pauses viewers.** | They join on *Just us* and have said yes to nobody, so the trip closes until they have had their say |
 | **Any traveller can hide a photo.** | Viewers never get a hidden photo or its file. Only the one who hid it can show it again |
-| **The travellers see every choice.** | The share sheet says who still has the trip on *Just us* and whose yes each viewer is waiting for, so nobody wonders why it stays closed. Viewers see none of this |
+| **The travellers see every choice.** | The share sheet says who still has the trip on *Just us* and whose yes each viewer is waiting for, so nobody wonders why it stays closed. Viewers see none of this, nor who else has been suggested |
 
 A viewer only learns a story is shared with them once they can open it. Until then a no, a wait
 or a closed setting all look the same to them: nothing.

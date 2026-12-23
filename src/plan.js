@@ -230,7 +230,8 @@ async function plPull(trip) {
     t0 = Date.now(),
     r = await bkRpc('trip_plan', { p_trip: trip, p_version: have ? have.version : null });
   if (!r.ok) return false;
-  const j = r.data;
+  const j = r.data,
+    was = tsStore()?.trips[trip];
   let before = null;
   tsEdit((d) => {
     if (j === null) {
@@ -246,6 +247,7 @@ async function plPull(trip) {
     before = t.plan || null;
     t.plan = plClean(j);
   });
+  if (j === null) tsOffTrip(trip, was);
   plCameBack(trip, before);
   dyCameBack(trip, before);
   splAway(trip);

@@ -116,7 +116,7 @@ select t.changes($$update public.trip_traveller_settings set audience_choice = '
 select t.as('maya');
 select t.sees($$select 1 from public.trips$$, 0, 'live needs every traveller, one is not enough');
 select t.as('sam');
-select t.refused($$update public.trips set ends_on = current_date - 1$$, 'one traveller cannot end the trip early by back-dating it');
+select t.refused($$update public.trips set ends_on = current_date - 2$$, 'one traveller cannot end the trip early by back-dating it');
 select t.changes($$update public.trips set ends_on = current_date + 1$$, 1, 'travellers can still change the end date to today or later');
 select t.changes($$update public.trip_traveller_settings set audience_choice = 'viewers_live' where account_id = t.id('sam')$$, 1, 'Sam agrees to live');
 select t.as('maya');

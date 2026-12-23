@@ -179,10 +179,14 @@ Common moves as table calls:
   viewers, so a "no" from one traveller is never visible to them.
 - **Trip end dates.** A trip that has not ended cannot be given an end date in the past,
   because that would open it to viewers on one person's say. A traveller can still shorten a
-  trip to end today; the others can answer by narrowing their own choice.
-- **Dates are UTC.** A trip is "over" from 00:00 UTC on the day after `ends_on`. Stop days and
-  times are the exception: they are the date and clock at the place, as the phone there read
-  them.
+  trip to end today, but while anyone is logging stops it is not over (`private.trip_over`).
+- **A trip is over once its last day is over everywhere:** the day after `ends_on`, or after the
+  last day with a stop, twelve hours behind UTC. A trip has no time zone of its own, and going by
+  UTC opened trips in the Americas on their last evening. A stop dated beyond tomorrow is a typing
+  mistake and does not count. Stop days and times are the date and clock at the place, as the
+  phone there read them.
+- **An invited friend sees only the invite:** the trip's name and who sent it. The other
+  travellers' profiles open once they are on the trip.
 - **Ask for the log with your version.** `trip_log(trip, version)` costs a few bytes when
   nothing changed, so a phone can ask often. The counter covers everything the answer holds,
   including a member's place being renamed and a traveller joining or leaving.
