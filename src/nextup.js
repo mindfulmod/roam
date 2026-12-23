@@ -280,7 +280,11 @@ function nuWords(e, mins = nuMins(tlNow())) {
   const far = e.far || e.at >= 1440;
   return (
     e.at == null
-      ? [far && 'Tomorrow', e.way, e.later && `then ${lvClock(e.later.at)} ${e.later.title}`]
+      ? [
+          far && 'Tomorrow',
+          e.way,
+          e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
+        ]
       : [
           `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
           e.by != null &&

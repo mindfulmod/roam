@@ -63,6 +63,7 @@
 /* A city's three feels, under its picture. */
 .cityfeels {
   display: flex;
+  flex: none; /* Safari squeezed the row and cut off the pills' lower edge. */
   gap: 8px;
   margin: 14px 0 4px;
   overflow-x: auto;

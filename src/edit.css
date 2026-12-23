@@ -58,6 +58,7 @@
   scrollbar-width: none;
   margin: 0 -18px;
   padding: 2px 18px 4px;
+  scroll-padding: 0 18px;
 }
 .st-rip-row::-webkit-scrollbar {
   display: none;
@@ -630,6 +631,7 @@ body.st-editing .story-page {
   .st-rip-row {
     margin: 0 -15px;
     padding: 2px 15px 4px;
+    scroll-padding: 0 15px;
   }
   .st-rip-card {
     flex-basis: 240px;

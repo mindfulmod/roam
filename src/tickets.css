@@ -106,6 +106,12 @@ button.nu-main {
 .tk-sheet {
   padding: 4px 18px 26px;
 }
+/* Clear of the grab handle. */
+@media (max-width: 760px) {
+  .tk-sheet {
+    padding-top: 26px;
+  }
+}
 .tk-sheet h2 {
   display: flex;
   align-items: center;
@@ -319,9 +325,14 @@ button.nu-main {
   color: var(--teal);
 }
 .tk-kind.on {
+  --icon-acc: #fff;
   border-color: var(--teal-fill);
-  background: var(--teal2);
+  background: var(--teal-fill);
+  color: #fff;
   font-weight: 650;
+}
+.tk-kind.on .icon {
+  color: #fff;
 }
 .tk-pics {
   display: flex;
