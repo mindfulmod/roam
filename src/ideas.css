@@ -1,7 +1,7 @@
 /* Ideas by feel (src/ideas.js): picture tiles for a feel, the path of cities behind it, a city's
    own feels as small picture links, and "More like this". */
 
-/* Feel tiles: tall pictures with the feel written on the photo behind a short two-lane dash. */
+/* Feel tiles: tall pictures, the feel under each one behind a short two-lane dash. */
 .feelrow {
   margin: 8px 0 40px;
 }
@@ -10,36 +10,25 @@
   gap: 14px;
 }
 .feeltile {
-  position: relative;
   display: block;
-  aspect-ratio: 3 / 4;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--teal-fill);
-  color: #fff;
+  min-width: 0;
+  color: var(--ink);
   text-decoration: none;
   scroll-snap-align: start;
 }
-.feeltile img {
-  position: absolute;
-  inset: 0;
+.feeltile > img,
+.feeltile > .nophoto {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
   object-fit: cover;
 }
-.feeltile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#18161300 45%, var(--k-181613d9-s));
-  pointer-events: none;
-}
 .feeltile > span {
-  position: absolute;
-  left: 11px;
-  right: 10px;
-  bottom: 10px;
-  z-index: 1;
+  display: block;
+  padding: 9px 2px 0;
   font-weight: 750;
   font-size: 15px;
   line-height: 1.2;
@@ -50,16 +39,14 @@
   width: 18px;
   height: 7px;
   margin-bottom: 6px;
-  background:
-    linear-gradient(#fff, #fff) 0 0 / 100% 2px no-repeat,
-    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 4px / 100% 2px no-repeat;
+  background: var(--lanes);
 }
 .feeltile small {
   display: block;
   margin-top: 3px;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  opacity: 0.88;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -302,11 +289,12 @@
   position: relative;
 }
 .feelsurprise .sp-row {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .feelsurprise .sp-row a {
   display: block;
   color: inherit;
+  text-decoration: none;
 }
 .fs-tag {
   position: absolute;
@@ -345,7 +333,8 @@
   .surprise .sp-main {
     height: min(260px, 32dvh);
   }
-  .surprise .sp-row figure {
-    height: 84px;
+  .surprise .sp-row figure > img,
+  .surprise .sp-row figure > .nophoto {
+    height: 70px;
   }
 }

@@ -54,15 +54,15 @@
 }
 .du-pick {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  aspect-ratio: 4 / 3;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--line);
-  color: #fff;
+  background: var(--white);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -71,54 +71,42 @@
     opacity 0.28s,
     filter 0.28s;
 }
-.du-pick .photo,
-.du-pick img {
-  position: absolute;
-  inset: 0;
+.du-pick > .photo,
+.du-pick > .nophoto {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.du-pick::after {
-  content: '';
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, #0009);
-  pointer-events: none;
-}
-.du-name,
-.du-tags {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  z-index: 1;
-}
+/* The words sit on paper under the picture: the name and country, then what it is like. */
 .du-name {
-  bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  text-shadow: 0 1px 8px #0008;
-}
-.du-name strong {
-  font-size: clamp(20px, 5vw, 26px);
-  line-height: 1.1;
-}
-.du-name small {
-  font-size: 14px;
-  opacity: 0.9;
-}
-.du-tags {
-  top: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 10px 16px 0;
 }
-.du-tags em {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #22201dcc;
-  font-style: normal;
-  font-size: 13px;
+.du-pick > span:last-child {
+  padding-bottom: 12px;
+}
+.du-name strong {
+  font-family: var(--display);
+  font-size: clamp(20px, 5vw, 26px);
+  line-height: 1.15;
+}
+.du-name small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.du-tags {
+  overflow: hidden;
+  padding: 1px 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .du-pick:hover {
   transform: translateY(-2px);
@@ -299,26 +287,22 @@
   margin-bottom: 12px;
 }
 .du-mood {
-  position: relative;
   width: 112px;
+}
+.du-mood > .photo,
+.du-mood > .nophoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
   aspect-ratio: 1;
   border-radius: 14px;
-  overflow: hidden;
-  background: var(--line);
-}
-.du-mood .photo,
-.du-mood img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
 }
 .du-mood b {
-  position: absolute;
-  left: 8px;
-  bottom: 6px;
-  color: #fff;
+  display: block;
+  padding: 6px 2px 0;
   font-size: 14px;
-  text-shadow: 0 1px 6px #000a;
 }
 .du-again {
   margin: 26px 0 8px;
@@ -336,14 +320,26 @@
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .du-pick {
+  .du-pick > .photo,
+  .du-pick > .nophoto {
+    flex: 1;
+    min-height: 0;
     aspect-ratio: auto;
+  }
+  .du-name,
+  .du-tags {
+    padding-inline: 14px 70px;
+  }
+  .du-pick > span:last-child {
+    padding-bottom: 10px;
+  }
+  .du-pick {
     height: clamp(170px, calc((100dvh - var(--topbar-h) - 290px) / 2), 320px);
   }
   .du-top {
     margin-bottom: 10px;
   }
-  /* The "or" sits on the right edge, clear of the lower picture's feel labels. */
+  /* The "or" sits on the right edge, clear of the words. */
   .du-or {
     left: auto;
     right: 18px;

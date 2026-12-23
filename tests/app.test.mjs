@@ -1592,6 +1592,50 @@ test('home stays light and keeps your place: capped rows, tabs and Back return w
   await page.context().close();
 });
 
+test('a city opened from a card or link starts at its top, and Back still keeps your place', async () => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1170, height: 660 },
+  ]) {
+    const page = await openApp(browser, origin, {
+      viewport,
+      state: { trip: ['tokyo'], days: { tokyo: 3 }, saved: ['tokyo-sensoji'] },
+    });
+    const y = () => page.evaluate(() => Math.round(scrollY));
+    const open = async (hash) => {
+      await page.evaluate((h) => {
+        const a = document.createElement('a');
+        a.href = h;
+        document.querySelector('#app').append(a);
+        a.click();
+      }, hash);
+      await page.waitForTimeout(500);
+    };
+    await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+    await open('#/city/tokyo');
+    await page.waitForSelector('.citypage .cityhero');
+    assert.equal(await y(), 0, 'the city did not open at its top');
+    for (const via of ['saved', 'map', 'trip', 'feed', 'city/kyoto']) {
+      await page.evaluate(() => scrollTo({ top: 330, behavior: 'instant' }));
+      await page.waitForTimeout(100);
+      await open(`#/${via}`);
+      await open('#/city/tokyo');
+      assert.equal(await y(), 0, `opened again from ${via}, the city was at its old place`);
+      await page.evaluate(() => scrollTo({ top: 330, behavior: 'instant' }));
+      await page.waitForTimeout(100);
+      await open(`#/${via}`);
+      await page.goBack();
+      await page.waitForFunction(() => Math.abs(scrollY - 330) < 30);
+    }
+    // The page's own back link keeps your place too.
+    await open('#/city/kyoto');
+    await page.locator('.backline a').first().click();
+    await page.waitForFunction(() => Math.abs(scrollY - 330) < 30);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+});
+
 test('trip days fold to one line each, day 1 open, and a tick keeps your open days', async () => {
   const page = await openApp(browser, origin, {
     hash: '#/trip',

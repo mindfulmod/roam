@@ -640,24 +640,31 @@
   gap: 10px;
 }
 .soc-fav {
-  position: relative;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 0;
   padding: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--teal-fill);
-  color: #fff;
+  background: none;
+  color: var(--ink);
   text-align: left;
 }
-.soc-fav span {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 26px 10px 9px;
-  background: linear-gradient(transparent, #181613d9);
+.soc-fav > .photo,
+.soc-fav > .nophoto {
+  aspect-ratio: 1;
+  height: auto;
+  min-height: 0;
+  border-radius: 14px;
+}
+.soc-fav > span {
+  padding: 8px 2px 4px;
   display: grid;
+  gap: 1px;
   font-size: 13px;
   line-height: 1.25;
+}
+.soc-fav small {
+  color: var(--muted);
 }
 .soc-next,
 .soc-trip {
