@@ -123,7 +123,7 @@ function tgSavedHtml() {
   if (!n) return `${icon('check')} Sent<span class="tl-saved-where"> to everyone</span>`;
   // Bars showing but nothing gets through (trains, thick walls) counts as no signal too.
   if (!navigator.onLine || tsRetryWait)
-    return `${icon('clock')} Saved here<span class="tl-saved-where"> · sends when there’s signal</span>`;
+    return `${icon('clock')} Saved here<span class="tl-saved-where"> · sends later</span>`;
   return `${icon('upload')} Sending ${n}<span class="tl-saved-where"> ${n === 1 ? 'change' : 'changes'}</span>`;
 }
 function tgSyncLine() {
