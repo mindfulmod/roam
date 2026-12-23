@@ -31,7 +31,11 @@ self.addEventListener('activate', (e) => {
       // Older versions of the app code are never asked for again.
       const keep = await caches.open(KEEP);
       for (const r of await keep.keys())
-        if (/\/((app|data|sky|leaflet|late)\.[0-9a-f]+\.js|(world|more)\.[0-9a-f]+\.json)$/.test(r.url))
+        if (
+          /\/((app|data|sky|leaflet|late)\.[0-9a-f]+\.js|(world|more)\.[0-9a-f]+\.json)$/.test(
+            r.url,
+          )
+        )
           await keep.delete(r);
       await self.clients.claim();
     })(),
@@ -68,7 +72,9 @@ self.addEventListener('fetch', (e) => {
       });
       if (
         res.ok &&
-        /\/(city|images)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest)$/.test(url.pathname)
+        /\/(city|images|fonts)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest|woff2)$/.test(
+          url.pathname,
+        )
       )
         (await caches.open(KEEP)).put(r, res.clone()).catch(() => {});
       return res;

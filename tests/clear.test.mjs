@@ -27,7 +27,7 @@ const TRIP = {
 const KNOWN =
   /^(save|gal-step|gal-thumb|close-modal|map-card-close|modal-down|place-step|map-card-step|days|move|trip-toggle|trip-out|tf-want|ch-people|bud-people|theme|cp-drop|soc-heart|soc-send|soc-more|soc-person-more|story-love|bud-month-pick|say-show|hp-feel|so-by|ws-pin|soc-peek-ok)$/;
 const KNOWN_CLASS =
-  /cardlink|leaflet-|addcity|me-link|st-brand|soc-map|fc-photo|cp-photo|alsoimage|gexpand|vw-/;
+  /cardlink|leaflet-|addcity|me-link|st-brand|soc-map|soc-linepic|fc-photo|cp-photo|alsoimage|gexpand|vw-/;
 
 async function iconOnly(page) {
   return page.evaluate(

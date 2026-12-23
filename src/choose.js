@@ -384,8 +384,9 @@ function homeFresh() {
     !S.saved.length && !S.trip.length && !S.moods.length && !S.visited.length && !tpTrips().length
   );
 }
-function homeStart() {
-  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div>${duelLink()}</section>`;
+// `tile`: the sample trip story, beside the game, on a first visit.
+function homeStart(tile = '') {
+  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div><div class="home-more${tile ? '' : ' one'}">${duelLink()}${tile ? `<div class="home-quick one">${tile}</div>` : ''}</div></section>`;
 }
 // Too many places to pick from: a game of two pictures at a time (src/duel.js).
 function duelLink() {

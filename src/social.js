@@ -451,7 +451,7 @@ function socItemHtml(f) {
     const g = galleryFor(p.id)[1] || galleryFor(p.id)[0];
     href = `#/story/${f.story}`;
     line = `${names} went to <strong>${esc(p.name)}</strong>, ${esc(f.after)}`;
-    spec = { points: [p], zoom: 13 };
+    spec = { points: [p] };
     body = `<div class="soc-pair"><figure>${photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.mine.by, 'tiny')} ${esc(socName(f.mine.by))} · ${esc(f.mine.date)}</figcaption></figure><figure>${g ? galleryImg(g, true, '(max-width: 700px) 40vw, 240px') : photoTag(p.id, '', true, true)}<figcaption>${socAvatar(f.theirs.by, 'tiny')} ${esc(socName(f.theirs.by))} · ${esc(f.theirs.date)}</figcaption></figure></div>${f.theirs.note ? `<p class="soc-quote">“${esc(f.theirs.note)}”</p>` : ''}<details class="soc-photo-credit"><summary aria-label="Photo credits">©</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
     acts = `<a class="st-act" href="${href}">${icon('route')}<span>Your story</span></a>`;
   } else if (f.kind === 'wants' && c) {
@@ -464,25 +464,27 @@ function socItemHtml(f) {
   } else if (f.kind === 'plan' && c) {
     href = `#/city/${c.id}`;
     line = `${names} leaves for <strong>${esc(c.country)}</strong> in ${esc(f.month)}`;
-    spec = { points: [c], zoom: 4.5 };
+    spec = { points: [c] };
     body = `<a class="soc-cover short" href="${href}">${photoTag(c.id)}<span class="soc-cover-text"><strong>${esc(c.name)}, ${esc(c.country)}</strong><span>${esc(c.tagline)}</span></span></a>`;
     acts = `<a class="st-act" href="${href}">${icon('compass')}<span>${esc(c.name)} guide</span></a>`;
   } else if (f.kind === 'pick' && p) {
     href = `#/story/${f.story}`;
     line = `${names} and you chose the group’s pick`;
-    spec = { points: [p], zoom: 14 };
+    spec = { points: [p] };
     body = `<button class="soc-placecard" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span><em>${esc(f.question)}</em><strong>${esc(p.name)}</strong><small>${esc(p.area)} · ${esc(C[p.cityId].name)}</small></span></button>`;
     acts = socWantBtn(p.id);
   } else if (f.kind === 'line' && p) {
     href = `#/story/${f.story}`;
     line = `${names} added a line to <strong>${esc(p.name)}</strong>`;
-    spec = { points: [p], zoom: 13 };
-    body = `<p class="soc-quote">“${esc(f.text)}”</p>${st ? `<p class="soc-fine">In “${esc(st.title)}”.</p>` : ''}`;
+    spec = { points: [p] };
+    body = `<button class="soc-linepic" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${photoTag(p.id, '', true, true)}</button><p class="soc-quote">“${esc(f.text)}”</p>${st ? `<p class="soc-fine">In “${esc(st.title)}”.</p>` : ''}`;
     acts = socWantBtn(p.id);
   } else return '';
-  socSpecs[f.id] = spec;
-  const where = spec.points.length > 1 ? c?.name || st?.title || '' : p?.name || c?.name || '';
-  return `<article class="soc-item" id="soc-${f.id}" data-item="${f.id}"><a class="soc-map" data-map="${f.id}" href="${href}" aria-label="Map: ${esc(where)}"></a><header class="soc-item-head">${socFaceRow(f.who)}<p>${line}<span class="soc-when">${esc(f.when)}</span></p><button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button></header><div class="soc-item-body">${body}</div><footer class="soc-item-acts">${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act soc-send" data-action="soc-send" data-id="${f.id}" aria-label="Send to a friend" title="Send to a friend">${icon('share')}</button></footer></article>`;
+  // A map earns its place when there is a route or a spread of pins to see. One lone dot says less
+  // than the photo of the place, so those cards open on the person and the picture.
+  const mapped = spec.points.length > 1;
+  if (mapped) socSpecs[f.id] = spec;
+  return `<article class="soc-item" id="soc-${f.id}" data-item="${f.id}">${mapped ? `<a class="soc-map" data-map="${f.id}" href="${href}" aria-label="Map: ${esc(c?.name || st?.title || '')}"></a>` : ''}<header class="soc-item-head">${socFaceRow(f.who)}<p>${line}<span class="soc-when">${esc(f.when)}</span></p><button class="iconbtn soc-more" data-action="soc-more" data-id="${f.id}" aria-label="More options">${icon('more')}</button></header><div class="soc-item-body">${body}</div><footer class="soc-item-acts">${socHeartLine(f)}<span class="soc-grow"></span>${acts}<button class="st-act soc-send" data-action="soc-send" data-id="${f.id}" aria-label="Send to a friend" title="Send to a friend">${icon('share')}</button></footer></article>`;
 }
 function socFeedItems() {
   return SOCIAL.feed.filter(

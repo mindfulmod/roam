@@ -335,7 +335,7 @@ function setShopFilter(kind, id) {
   if (!c || !el) return;
   el.outerHTML = shoppingGuide(c);
 }
-// The strip on a city page, under the cover photo. The drawing code (src/skyline.js) is a file of
+// The strip along the foot of a city's cover. The drawing code (src/skyline.js) is a file of
 // its own in the hosted build, fetched the first time a city page opens: the strip keeps its space
 // and is drawn as soon as the code lands. The single-file build has it inline (SKY_FILE is '').
 let skyScript = null;
@@ -384,7 +384,7 @@ function cityBackLink(id) {
     [p, x] = (from ?? '').split('/'),
     label = p === 'city' ? C[x] && x !== id && shortName(C[x]) : CITY_BACK[p],
     href = label ? '#/' + from : '#/';
-  return `<a href="${href}">${icon('left')} ${esc(label || 'Explore')}</a>`;
+  return `<a href="${href}">${icon('left')} <span class="back-word">${esc(label || 'Explore')}</span></a>`;
 }
 function renderCity(id, tab = 'places') {
   if (!validCity(id)) {
@@ -426,7 +426,7 @@ function renderCity(id, tab = 'places') {
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}</div></section>${cityJumpHtml(id, tab)}${cityFeels(c)}${citySkyline(c)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div><section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div><div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
