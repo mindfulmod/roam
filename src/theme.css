@@ -40,15 +40,6 @@
     --map-border: #43403d;
   }
 }
-/* Street tiles have no dark style, so they are inverted and turned back to true hues. */
-:root[data-theme='dark'] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
-  }
-}
 /* The logo's charcoal lane turns paper-white on dark, as in images/brand/logo-dark.svg. */
 :root[data-theme='dark'] .brandmark {
   color: #f7f4ee;
