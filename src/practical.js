@@ -482,6 +482,18 @@ function prOpenFor(el) {
   if (more) more.open = true;
   return t;
 }
+// Draw the board again in place (another month picked), with what was open still open.
+function prRedraw(c) {
+  const open = new Set($$('.pr-board .pr-tile[open]').map((d) => d.id)),
+    more = Boolean($('.pr-more')?.open);
+  $('.pr-board').outerHTML = practicalHtml(c);
+  if ($('.pr-more')) $('.pr-more').open = more;
+  for (const d of $$('.pr-board .pr-tile')) {
+    d.open = open.has(d.id);
+    if (d.open) prOpenFor(d);
+  }
+  wsAfterRender();
+}
 // After the tab draws: open and show the tile a link asked for.
 function prAfterRender() {
   const want = new URLSearchParams(location.hash.split('?')[1] || '').get('card');

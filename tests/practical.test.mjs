@@ -177,6 +177,17 @@ test('Practical tab: who is going and when brings topics up', async () => {
   assert.deepEqual(page.errors, []);
 });
 
+test('Practical tab: picking a month brings its festivals up, and keeps an open card open', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/tokyo?tab=arrival' });
+  await page.waitForSelector('.pr-board');
+  assert.ok(!(await shown(page)).includes('events'));
+  await page.click('#pr-money > summary');
+  await page.evaluate(() => setMonth(5));
+  assert.ok((await shown(page)).includes('events'));
+  assert.ok(Boolean(await page.$('#pr-money[open]')));
+  assert.deepEqual(page.errors, []);
+});
+
 test('Practical tab: each fact said once across the cards', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/tokyo?tab=arrival&card=all' });
   await page.waitForSelector('#city-help', { state: 'visible' });
