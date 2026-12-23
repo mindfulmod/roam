@@ -231,6 +231,13 @@
 }
 
 /* Sheets. */
+/* Clear of the grab handle. */
+@media (max-width: 760px) {
+  .ge-meetsheet,
+  .ge-money {
+    margin-top: 14px;
+  }
+}
 .ge-sheet {
   padding: 4px 16px 26px;
 }

@@ -101,8 +101,8 @@
 
 /* City: what it is known for, then its drawn skyline along the foot of the ticket. */
 .cityherotext .cityfeels {
-  margin: 14px -18px 0;
-  padding: 0 18px;
+  margin: 12px -18px -2px;
+  padding: 2px 18px;
 }
 .cityherotext .skyline-strip {
   margin: 4px -18px -28px;
@@ -111,12 +111,6 @@
 /* Story: the travellers and the road between the cities, now on paper. */
 .story-hero .shared-hero-copy {
   text-shadow: none;
-}
-.st-sample {
-  background: var(--teal2);
-  color: var(--teal);
-  letter-spacing: 0;
-  text-transform: none;
 }
 .st-people {
   gap: 0 4px;
@@ -375,6 +369,13 @@
     padding: 0;
     border: 0;
   }
+  /* The days share the country's baseline, whatever the height of the calendar icon. */
+  .hrow .citycard .cp-days {
+    align-items: baseline;
+  }
+  .hrow .citycard .cp-days .icon {
+    align-self: center;
+  }
 }
 
 @media (min-width: 700px) {
@@ -431,6 +432,10 @@
     margin: 8px 0;
     font-size: clamp(48px, 5.4vw, 84px);
   }
+  /* A journey's ticket is half as wide, so its name is too: "Santiago" ran over the photo. */
+  .jn-hero .cityherotext h1 {
+    font-size: 36px;
+  }
   .shared-hero-copy h1 {
     font-size: clamp(38px, 3.8vw, 58px);
   }
@@ -438,8 +443,8 @@
     padding-bottom: 0;
   }
   .cityherotext .cityfeels {
-    margin: 16px 0 0;
-    padding: 0;
+    margin: 14px 0 -2px;
+    padding: 2px 0;
   }
   .citypage .backline {
     margin: 14px 0 0;

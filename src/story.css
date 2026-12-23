@@ -50,17 +50,6 @@
 .story-hero .photo {
   filter: var(--photo-filter);
 }
-.st-sample {
-  display: inline-block;
-  background: #fff;
-  color: #22201d;
-  font-size: 13px;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  padding: 3px 10px;
-}
 .st-people {
   display: flex;
   align-items: center;
@@ -884,7 +873,7 @@
   border-radius: 50%;
   background: var(--day);
   border: 2.5px solid #fff;
-  animation: st-pop 0.3s ease-out both;
+  animation: st-dot 0.3s ease-out both;
   animation-delay: calc(var(--i) * 0.4s + 0.3s);
 }
 .st-ribbon strong {
@@ -900,7 +889,7 @@
     transform: scaleX(0);
   }
 }
-@keyframes st-pop {
+@keyframes st-dot {
   from {
     transform: scale(0);
   }
@@ -1965,9 +1954,9 @@ a.st-act {
   inset: 6px;
   border-radius: 50%;
   border: 2px solid var(--teal);
-  animation: st-ring 0.7s ease-out both;
+  animation: st-ring-out 0.7s ease-out both;
 }
-@keyframes st-ring {
+@keyframes st-ring-out {
   to {
     transform: scale(2.2);
     opacity: 0;

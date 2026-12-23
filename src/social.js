@@ -451,7 +451,7 @@ function socItemHtml(f) {
     if (f.theirs.note) say = `<p class="soc-quote">“${esc(f.theirs.note)}”</p>`;
     const side = (x, pic) =>
       `<figure>${pic}<figcaption>${socAvatar(x.by, 'tiny')}<span><strong>${esc(socName(x.by))}</strong><small>${esc(x.date)}</small></span></figcaption></figure>`;
-    body = `<div class="soc-frame soc-pair">${side(f.mine, photoTag(p.id, '', true, true))}${side(f.theirs, g ? galleryImg(g, true, '(max-width: 700px) 40vw, 280px') : photoTag(p.id, '', true, true))}</div><details class="soc-photo-credit"><summary aria-label="Photo credits">©</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details>`;
+    body = `<div class="soc-frame soc-pair">${side(f.mine, photoTag(p.id, '', true, true))}${side(f.theirs, g ? galleryImg(g, true, '(max-width: 700px) 40vw, 280px') : photoTag(p.id, '', true, true))}<details class="soc-photo-credit"><summary aria-label="Photo credits">©</summary><span>${photoCredit(p.id)}${g ? ' · ' + galleryCredit(g) : ''}</span></details></div>`;
     acts = `<a class="st-act" href="${href}">${icon('route')}<span>Your story</span></a>`;
   } else if (f.kind === 'wants' && c) {
     const list = f.places.filter(validPlace).map((id) => P[id]);
@@ -1001,7 +1001,7 @@ function renderProfile(id) {
   }<p class="soc-fine">${icon('eye')} ${own ? 'Seen once its travellers say yes' : 'Trips opened to you'}</p></section>`;
   const askPart =
     !own && p.knows.length
-      ? `<section class="soc-sec"><h2>Ask ${esc(p.name)} about</h2><div class="chips soc-ask">${p.knows
+      ? `<section class="soc-sec"><h2>Ask ${esc(p.name)} about</h2><div class="chips soc-askabout">${p.knows
           .filter((c) => C[c])
           .map(
             (c) =>

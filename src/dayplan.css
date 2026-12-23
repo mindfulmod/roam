@@ -14,6 +14,9 @@
 .dy-open {
   margin: 4px 0 10px;
 }
+.dy-open + .btn {
+  margin-left: 8px;
+}
 .dy-today {
   display: inline-flex;
   align-items: center;

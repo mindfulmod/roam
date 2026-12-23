@@ -1022,6 +1022,13 @@
 .pl-invite {
   margin-left: auto;
 }
+/* Names wrap inside their half, so Invite stays beside them. */
+.pl-top > .pl-who {
+  flex: 1 1 200px;
+}
+.pl-body-wrap > .ge-row {
+  background: var(--white);
+}
 .pl-here {
   display: flex;
   flex-wrap: wrap;

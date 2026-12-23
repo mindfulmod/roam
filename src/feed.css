@@ -420,7 +420,27 @@ button.soc-frame {
   border-top: 0;
 }
 /* The same place, twice. */
+/* The credit mark sits on the photo's corner, as on every other picture, far enough in that the
+   frame's round corner leaves its touch area whole. */
+.soc-pair > .soc-photo-credit {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  max-width: calc(100% - 30px);
+  margin: 0;
+}
+.soc-pair > .soc-photo-credit summary {
+  float: right;
+  border: 0;
+  background: var(--white);
+}
+.soc-pair > .soc-photo-credit[open] {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--white);
+}
 .soc-pair {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
