@@ -25,14 +25,22 @@
   "flagstaff": "Grand Canyon (Arizona, USA), South Rim nahe Tusayan -- 2012 -- 6066.jpg",
   "moab": "USA Arches NP Delicate Arch(1).jpg",
   "las-vegas": "Las Vegas (Nevada, USA), The Strip -- 2012 -- 6232.jpg",
-  "medellin": "Línea K (Medellín Metrocable) 02.jpg",
+  "medellin": {
+    "title": "Comuna 13, Medellín 04.jpg",
+    "alt": "The hillside homes of Comuna 13, Medellín",
+    "caption": "The hillside homes of Comuna 13, Medellín"
+  },
   "mexico-city": "Front view of Palacio de Bellas Artes at night.jpg",
   "busan": "Gamcheon Culture Village 1.jpg",
   "rio-de-janeiro": "Redentor Over Clouds 1.jpg",
   "beijing": "Great Wall of China July 2006.JPG",
   "hanoi": "Thap Rua (Tottoise) Tower, Hoan Kiem Lake, Hanoi (2) (38465802112).jpg",
   "cape-town": "Table mountain and the ocean cape town.JPG",
-  "barcelona": "Barcelona - Plaça de Gaudí - View SW on La Sagrada Família - Nativity façade I.jpg",
+  "barcelona": {
+    "title": "Park Güell - 50030738571.jpg",
+    "alt": "Gaudí's mosaic bench at Park Güell, looking over Barcelona",
+    "caption": "Gaudí's mosaic bench at Park Güell, looking over Barcelona"
+  },
   "hue": "Meridian Gate, Hue (I).jpg",
   "sapa": "Rice terraces in Sa Pa 02.jpg",
   "phu-quoc": "Bai-sao-phu-quoc-tuonglamphotos.jpg",
@@ -45,7 +53,11 @@
   "thessaloniki": "Thessaloniki beach promenade.jpg",
   "takayama": "Hida Takayama old town streets (48519369602).jpg",
   "nagoya": "Main Tower Keep in Meijo Park, Hommaru Naka Ward Nagoya 2021.jpg",
-  "kobe": "Kōbe Port Tower, Meriken Park (15871783216).jpg",
+  "kobe": {
+    "title": "Kobe Port Tower and Hotel Okura Kobe.jpg",
+    "alt": "Kobe Port Tower and the harbour, with the Rokko mountains behind",
+    "caption": "Kobe Port Tower and the harbour, with the Rokko mountains behind"
+  },
   "essaouira": "Essaouira Citadel.jpg",
   "casablanca": "Hassan II Mosque and Its Minaret in Casablanca, Morocco 2.jpg",
   "alexandria": "Citadel of Qaitbay, Alexandria, Egypt.jpg",
@@ -57,7 +69,11 @@
   "langkawi": "Langkawi Sky Bridge, Malaysia.jpg",
   "yogyakarta": "Borobudur-Temple-Park Indonesia Stupas-of-Borobudur-06.jpg",
   "maldives": "Maldives - aerial view4.jpg",
-  "puerto-vallarta": "Erizados, Malecón, Puerto Vallarta, 2014.jpg",
+  "puerto-vallarta": {
+    "title": "Puerto Vallarta, MX (2023) - 052.jpg",
+    "alt": "Los Muertos Beach and its pier, Puerto Vallarta",
+    "caption": "Los Muertos Beach and its pier, Puerto Vallarta"
+  },
   "havana": "National-Capitol-and-classic-cars-in-Havana-Cuba-225-031-061A.jpg",
   "manuel-antonio": "Manuel-antonio-quepos-costa-rica-second-beach.JPG",
   "panama-city": "Panama City Skyline 2017.jpg",
@@ -65,13 +81,21 @@
   "maasai-mara": "Wildebeest and Thomson gazelle in Maasai Mara, Kenya.jpg",
   "seychelles": "Anse Source d'Argent 2-La Digue.jpg",
   "moshi": "Mount Kilimanjaro,Moshi.jpg",
-  "serengeti": "Serengeti-Landscape-2012.JPG",
+  "serengeti": {
+    "title": "Western white-bearded wildebeest (Connochaetes taurinus mearnsi) Mara River crossing 2d.jpg",
+    "alt": "Wildebeest crossing the Mara River in the great migration",
+    "caption": "Wildebeest crossing the Mara River in the great migration"
+  },
   "charleston": "Rainbow Row Charleston July 2024 2.jpg",
   "santa-fe": "Walking at Santa Fe Plaza.jpg",
   "helsinki": "Helsinki's Cathedral.jpg",
   "riga": "House of Blackheads and St. Peter's Church Tower, Riga, Latvia - Diliff.jpg",
   "tbilisi": "2014 Tbilisi, Widoki z Twierdzy Narikala (40).jpg",
-  "mendoza": "Los Pioneros Vineyard 2.jpg",
+  "mendoza": {
+    "title": "Salentein Winery.JPG",
+    "alt": "A winery and vineyards below the Andes, Mendoza",
+    "caption": "A winery and vineyards below the Andes, Mendoza"
+  },
   "el-calafate": "Perito Moreno Glacier Patagonia Argentina Luca Galuzzi 2005.JPG",
   "puerto-natales": "Cuernos del Paine in Torres del Paine National Park.jpg",
   "uyuni": "Salar de Uyuni, Bolivia, 2016-02-04, DD 10-12 HDR.JPG",
@@ -83,7 +107,11 @@
   "johannesburg": "Johannesburg skyline 2017.jpg",
   "stellenbosch": "Oak trees, Dorp Street, Stellenbosch.jpg",
   "durban": "Addington Beach, Durban, KwaZulu-Natal, South Africa (19892672743).jpg",
-  "okavango": "Vista aérea del delta del Okavango, Botsuana, 2018-08-01, DD 42.jpg",
+  "okavango": {
+    "title": "Cebras de Burchell (Equus quagga burchellii), vista aérea del delta del Okavango, Botsuana, 2018-08-01, DD 30.jpg",
+    "alt": "Zebras crossing the water of the Okavango Delta",
+    "caption": "Zebras crossing the water of the Okavango Delta"
+  },
   "addis-ababa": "AddisView.jpg",
   "portland": "Portland from Pittock Mansion October 2019 panorama 2.jpg",
   "denver": "Silicon Mountain.jpg",
@@ -93,16 +121,28 @@
   "gdansk": "Puerta Verde, Gdansk, Polonia, 2013-05-20, DD 01.jpg",
   "yerevan": "Mount Ararat and the Yerevan skyline in spring.jpg",
   "bucharest": "Ateneo Rumano, Bucarest, Rumanía, 2016-05-29, DD 73.jpg",
-  "belgrade": "Belgrade – Kalemegdan (2021) 02.jpg",
+  "belgrade": {
+    "title": "Church of Saint Sava 4.jpg",
+    "alt": "The Church of Saint Sava, Belgrade",
+    "caption": "The Church of Saint Sava, Belgrade"
+  },
   "boracay": "Boracay White Beach.png",
-  "lombok": "People on the beach, Sunbathing, Gili Trawangan (island), Indonesia.jpg",
+  "lombok": {
+    "title": "Gunung rinjani.jpg",
+    "alt": "The crater lake of Mount Rinjani, Lombok",
+    "caption": "The crater lake of Mount Rinjani, Lombok"
+  },
   "nha-trang": "Nha Trang from under canopy.jpg",
   "kaohsiung": "Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg",
   "valparaiso": "Colorful Valparaiso houses.jpg",
   "sorrento": "Marina Grande, Sorrento.jpg",
   "siena": "PiazzadelCampoSiena.jpg",
   "adelaide": "Adelaide skyline, December 2022.jpg",
-  "hobart": "Hobart Grand Chancellor view 2008.jpg",
+  "hobart": {
+    "title": "Hobart waterfront Nov 2011 - 5.jpg",
+    "alt": "Boats on the Hobart waterfront below Mount Wellington",
+    "caption": "Boats on the Hobart waterfront below Mount Wellington"
+  },
   "rarotonga": "Cook Islands IMG 4559 - Version 2 (8451962221).jpg",
   "mombasa": "Diani beach.JPG",
   "accra": "Independence Arch - Accra, Ghana1.jpg",
@@ -123,12 +163,20 @@
   "denali": "Wonder Lake, Denali2.jpg",
   "wanaka": "Lake Wanaka Tree.jpg",
   "frankfurt": "Frankfurt Skyline with river Main 2014.jpg",
-  "darwin": "Kakadu (AU), Kakadu National Park, Ubirr Rock Art -- 2019 -- 4171.jpg",
+  "darwin": {
+    "title": "Litchfield National Park (AU), Florence Falls -- 2019 -- 3738.jpg",
+    "alt": "Florence Falls in Litchfield National Park, near Darwin",
+    "caption": "Florence Falls in Litchfield National Park, near Darwin"
+  },
   "san-andres": "Johny Cay.jpg",
   "brasilia": "Brazilian National Congress.jpg",
   "annecy": "Palais de l'Isle in Annecy 10.jpg",
   "colmar": "Little Venice in Colmar 01.jpg",
-  "mostar": "Mostar Stari Most BW 2024-10-01 12-58-38.jpg",
+  "mostar": {
+    "title": "Mostar Stari Most BW 2024-10-01 13-03-32.jpg",
+    "alt": "The Old Bridge over the Neretva river, Mostar",
+    "caption": "The Old Bridge over the Neretva river, Mostar"
+  },
   "lecce": "Piazza Del Duomo Lecce Italy Travel Photography (171395721).jpeg",
   "sardinia": "Cala Goloritze o.jpg",
   "utrecht": "Utrecht, de Domtoren (RM36075) vanaf de Oudegracht 230 ongeveer foto5 2015-11-01 08.56.jpg",
@@ -144,7 +192,11 @@
   "djerba": "Synagogue de la Hara-Srira vue 2.jpg",
   "jericoacoara": "Pedra Furada de Jericoacoara 2026.jpg",
   "mancora": "Mancora playa.JPG",
-  "otavalo": "Otavalo Ecuador 866.jpg",
+  "otavalo": {
+    "title": "Laguna de Cuicocha 02.jpg",
+    "alt": "The crater lake of Cuicocha, near Otavalo",
+    "caption": "The crater lake of Cuicocha, near Otavalo"
+  },
   "bonito": "Rio da Prata.jpg",
   "guatape": "Piedra y Embalse del Peñol desde dron 05.jpg",
   "mindo": "Mindo-Cloud-Forest-05.jpg",
@@ -171,9 +223,17 @@
   "galle": "Lighthouse Galle, Sri Lanka.jpg",
   "gatlinburg": "Autumn views at Clingmans Dome, October 2013--Warren Bielenberg (25249696877).jpg",
   "glacier": "Lake McDonald, Glacier National Park, Montana (crop).jpg",
-  "guayaquil": "Malecón 2000 Ecuador326.JPG",
+  "guayaquil": {
+    "title": "Malecón 2000 en septiembre de 2025.jpg",
+    "alt": "The Malecón 2000 riverfront in Guayaquil",
+    "caption": "The Malecón 2000 riverfront in Guayaquil"
+  },
   "hakone": "Mount Fuji from Lake Ashi 20211202-2.jpg",
-  "halifax": "2022-08-15 01 Wide angle view of Halifax skyline, Nova Scotia, Canada.jpg",
+  "halifax": {
+    "title": "Peggys Cove - NS - Leuchtturm.jpg",
+    "alt": "Peggys Cove lighthouse on its granite rocks, near Halifax",
+    "caption": "Peggys Cove lighthouse on its granite rocks, near Halifax"
+  },
   "holbox": "A beach of Holbox Island, Mexico.jpg",
   "hurghada": "Hurghada Marina for yachts.jpg",
   "ipoh": "Ipoh railway station 2024, Perak Malaysia 07.jpg",
@@ -186,7 +246,11 @@
   "kota-kinabalu": "Morning view of Mount Kinabalu in Malaysia, with its peak clearly visible.jpg",
   "montego-bay": "Rose Hall (Jamaica).jpg",
   "new-orleans": "Cast-Iron Balconies, New Orleans French Quarter, April 2023.jpg",
-  "ninh-binh": "Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1447 5310.jpg",
+  "ninh-binh": {
+    "title": "Ninh Binh - NinhBinh1648.jpg",
+    "alt": "The stone steps of Hang Mua above the rice fields of Ninh Binh",
+    "caption": "The stone steps of Hang Mua above the rice fields of Ninh Binh"
+  },
   "palm-springs": "Palm Springs pool 2015.jpg",
   "sharm-el-sheikh": "Pez ángel real (Pygoplites diacanthus), parque nacional Ras Muhammad, Egipto, 2022-03-26, DD 155.jpg",
   "santa-marta": "El Cabo at Tayrona National Park.JPG",
@@ -210,5 +274,230 @@
   "fuji-five-lakes": {
     "title": "Chureito Pagoda and Mount Fuji.jpg",
     "alt": "Chureito Pagoda with Mount Fuji behind it"
+  },
+  "amsterdam": {
+    "title": "Amsterdam Canal Houses (52556779860).jpg",
+    "alt": "Canal houses and a bridge reflected in an Amsterdam canal",
+    "caption": "Canal houses and a bridge reflected in an Amsterdam canal"
+  },
+  "aswan": {
+    "title": "Philae Temple SFEC-ASWAN-2009-080.jpg",
+    "alt": "Philae Temple rising from the Nile at Aswan",
+    "caption": "Philae Temple rising from the Nile at Aswan"
+  },
+  "bali": {
+    "title": "Pura Ulun Danu Bratan, 2022.jpg",
+    "alt": "The tiered shrines of Pura Ulun Danu Bratan on its lake, Bali",
+    "caption": "The tiered shrines of Pura Ulun Danu Bratan on its lake, Bali"
+  },
+  "banos": {
+    "title": "Pailon.jpg",
+    "alt": "Pailón del Diablo waterfall near Baños, Ecuador",
+    "caption": "Pailón del Diablo waterfall near Baños, Ecuador"
+  },
+  "bar-harbor": {
+    "title": "Jordan Pond, Acadia National Park, ME - panoramio.jpg",
+    "alt": "Jordan Pond in Acadia National Park, near Bar Harbor",
+    "caption": "Jordan Pond in Acadia National Park, near Bar Harbor"
+  },
+  "bodrum": {
+    "title": "Bodrum Castle (2017).jpg",
+    "alt": "Bodrum Castle beside the harbour",
+    "caption": "Bodrum Castle beside the harbour"
+  },
+  "bologna": {
+    "title": "Bologna - Piazza Maggiore from Palazzo Comunale.jpg",
+    "alt": "Piazza Maggiore in Bologna, seen from above",
+    "caption": "Piazza Maggiore in Bologna, seen from above"
+  },
+  "bwindi": {
+    "title": "Gorila de montaña (Gorilla beringei beringei), parque nacional de la Selva Impenetrable de Bwindi, Uganda, 2024-02-02, DD 80.jpg",
+    "alt": "A mountain gorilla in Bwindi Impenetrable National Park, Uganda",
+    "caption": "A mountain gorilla in Bwindi Impenetrable National Park, Uganda"
+  },
+  "chania": {
+    "title": "Harbor and lighthouse of Chania. Crete, Greece.jpg",
+    "alt": "The old harbour and lighthouse of Chania, Crete",
+    "caption": "The old harbour and lighthouse of Chania, Crete"
+  },
+  "cologne": {
+    "title": "Köln, Deutzer Brücke -- 2014 -- 1850.jpg",
+    "alt": "Cologne Cathedral behind the Deutzer Bridge on the Rhine",
+    "caption": "Cologne Cathedral behind the Deutzer Bridge on the Rhine"
+  },
+  "cusco": {
+    "title": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73.JPG",
+    "alt": "Cusco Cathedral on the Plaza de Armas",
+    "caption": "Cusco Cathedral on the Plaza de Armas"
+  },
+  "dubai": {
+    "title": "Dubai Skyline mit Burj Khalifa (18241030269).jpg",
+    "alt": "The Burj Khalifa above the Dubai skyline",
+    "caption": "The Burj Khalifa above the Dubai skyline"
+  },
+  "edinburgh": {
+    "title": "Edinburgh Castle Rock.jpg",
+    "alt": "Edinburgh Castle on its rock above the city",
+    "caption": "Edinburgh Castle on its rock above the city"
+  },
+  "goreme": {
+    "title": "Uçhisar, Cappadocia 07.jpg",
+    "alt": "Hot air balloons over the rock castle of Uçhisar, Cappadocia",
+    "caption": "Hot air balloons over the rock castle of Uçhisar, Cappadocia"
+  },
+  "haifa": {
+    "title": "Israel - Haifa - Bahai Gardens 004.jpg",
+    "alt": "The Bahá'í Gardens terraces in Haifa",
+    "caption": "The Bahá'í Gardens terraces in Haifa"
+  },
+  "heraklion": {
+    "title": "Knossos R01.jpg",
+    "alt": "The red columns of the palace of Knossos, near Heraklion",
+    "caption": "The red columns of the palace of Knossos, near Heraklion"
+  },
+  "hoi-an": {
+    "title": "Hội An, Chùa Cầu, 2020-01 CN-01.jpg",
+    "alt": "The Japanese Covered Bridge in Hoi An",
+    "caption": "The Japanese Covered Bridge in Hoi An"
+  },
+  "hong-kong": {
+    "title": "Vista del Puerto de Victoria desde Sky100, Hong Kong, 2013-08-09, DD 11.JPG",
+    "alt": "Hong Kong's skyline lit up over Victoria Harbour at night",
+    "caption": "Hong Kong's skyline lit up over Victoria Harbour at night"
+  },
+  "inverness": {
+    "title": "Urquhart Castle 2 20211024.jpg",
+    "alt": "Urquhart Castle on Loch Ness, near Inverness",
+    "caption": "Urquhart Castle on Loch Ness, near Inverness"
+  },
+  "isle-of-skye": {
+    "title": "North over the Quiraing, Isle of Skye.jpg",
+    "alt": "The green cliffs of the Quiraing, Isle of Skye",
+    "caption": "The green cliffs of the Quiraing, Isle of Skye"
+  },
+  "jackson": {
+    "title": "Schwabacher Landing Sunrise - Grand Teton National Park - Flickr - aparlette.jpg",
+    "alt": "The Teton Range reflected at Schwabacher Landing at sunrise",
+    "caption": "The Teton Range reflected at Schwabacher Landing at sunrise"
+  },
+  "killarney": {
+    "title": "Ross Castle, Killarney - geograph.org.uk - 5944054.jpg",
+    "alt": "Ross Castle on the lake shore, Killarney",
+    "caption": "Ross Castle on the lake shore, Killarney"
+  },
+  "krabi": {
+    "title": "Railay Beach 5.jpg",
+    "alt": "Limestone cliffs above a white beach at Railay, Krabi",
+    "caption": "Limestone cliffs above a white beach at Railay, Krabi"
+  },
+  "kuala-lumpur": {
+    "title": "The Twins SE Asia 2019 (49171985716).jpg",
+    "alt": "The Petronas Towers in Kuala Lumpur at dusk",
+    "caption": "The Petronas Towers in Kuala Lumpur at dusk"
+  },
+  "lake-garda": {
+    "title": "SirmioneCastle.jpg",
+    "alt": "Sirmione Castle in the water of Lake Garda",
+    "caption": "Sirmione Castle in the water of Lake Garda"
+  },
+  "lalibela": {
+    "title": "Saint George, Lalibela (5343321137).jpg",
+    "alt": "The rock-cut Church of Saint George, Lalibela",
+    "caption": "The rock-cut Church of Saint George, Lalibela"
+  },
+  "malacca": {
+    "title": "2016 Malakka, Kościół Chrystusowy (04).jpg",
+    "alt": "The red Christ Church in Malacca",
+    "caption": "The red Christ Church in Malacca"
+  },
+  "marseille": {
+    "title": "View of Basilique Notre-Dame de la Garde from Place Villeneuve-Bargemon, Marseille, 2012.jpg",
+    "alt": "Notre-Dame de la Garde above the Old Port of Marseille",
+    "caption": "Notre-Dame de la Garde above the Old Port of Marseille"
+  },
+  "mecca": {
+    "title": "The Kaaba during Hajj - edited.jpg",
+    "alt": "The Kaaba surrounded by pilgrims in the Great Mosque of Mecca",
+    "caption": "The Kaaba surrounded by pilgrims in the Great Mosque of Mecca"
+  },
+  "mont-saint-michel": {
+    "title": "Mont St Michel after sunrise.jpg",
+    "alt": "Mont-Saint-Michel reflected in the water after sunrise",
+    "caption": "Mont-Saint-Michel reflected in the water after sunrise"
+  },
+  "nuremberg": {
+    "title": "Nürnberg Sinwellturm Aussicht Ost 01.jpg",
+    "alt": "Nuremberg Castle's towers above the old town",
+    "caption": "Nuremberg Castle's towers above the old town"
+  },
+  "paracas": {
+    "title": "Coastline of the Ballestas Islands (7136616213).jpg",
+    "alt": "The Ballestas Islands off Paracas",
+    "caption": "The Ballestas Islands off Paracas"
+  },
+  "petra": {
+    "title": "Ad Deir, Monastery, Petra (35565835611).jpg",
+    "alt": "The Monastery carved into the cliffs of Petra",
+    "caption": "The Monastery carved into the cliffs of Petra"
+  },
+  "phuket": {
+    "title": "Laem Phromthep in Phuket (5733622568).jpg",
+    "alt": "Promthep Cape and its palms above the sea, Phuket",
+    "caption": "Promthep Cape and its palms above the sea, Phuket"
+  },
+  "ponta-delgada": {
+    "title": "Portas de Cidade, Ponta Delgada, isla de San Miguel, Azores, Portugal, 2020-07-30, DD 81.jpg",
+    "alt": "The city gates and clock tower of Ponta Delgada, Azores",
+    "caption": "The city gates and clock tower of Ponta Delgada, Azores"
+  },
+  "queenstown": {
+    "title": "Queenstown, New Zealand -gondola-16Jan2008.jpg",
+    "alt": "The gondola above Queenstown and Lake Wakatipu",
+    "caption": "The gondola above Queenstown and Lake Wakatipu"
+  },
+  "quito": {
+    "title": "Quito calle García Moreno.jpg",
+    "alt": "A steep street in old Quito, looking up to the Virgin of El Panecillo",
+    "caption": "A steep street in old Quito, looking up to the Virgin of El Panecillo"
+  },
+  "san-diego": {
+    "title": "Moonrise at sunset, San Diego Harbor (52560139271).jpg",
+    "alt": "San Diego harbour and skyline at sunset",
+    "caption": "San Diego harbour and skyline at sunset"
+  },
+  "santiago-de-compostela": {
+    "title": "Santiago Compostela Cathedral 2023 - View from Alameda Park.jpg",
+    "alt": "The cathedral of Santiago de Compostela at golden hour",
+    "caption": "The cathedral of Santiago de Compostela at golden hour"
+  },
+  "sarajevo": {
+    "title": "Baščaršija - Sebilj - panoramio (2).jpg",
+    "alt": "The Sebilj fountain in Baščaršija, Sarajevo",
+    "caption": "The Sebilj fountain in Baščaršija, Sarajevo"
+  },
+  "seattle": {
+    "title": "Seattle 4.jpg",
+    "alt": "The Space Needle and Seattle skyline with Mount Rainier",
+    "caption": "The Space Needle and Seattle skyline with Mount Rainier"
+  },
+  "siem-reap": {
+    "title": "Angkor Wat with its reflection (cropped).jpg",
+    "alt": "Angkor Wat reflected in its pond",
+    "caption": "Angkor Wat reflected in its pond"
+  },
+  "valencia": {
+    "title": "Valencia - Ciutat de les Arts i les Ciències 001.jpg",
+    "alt": "The City of Arts and Sciences in Valencia",
+    "caption": "The City of Arts and Sciences in Valencia"
+  },
+  "vilnius": {
+    "title": "Vilnius Landmarks 170.jpg",
+    "alt": "Gediminas Tower on its hill above the river, Vilnius",
+    "caption": "Gediminas Tower on its hill above the river, Vilnius"
+  },
+  "washington-dc": {
+    "title": "Washington Monument at sunrise (97797).jpg",
+    "alt": "The Washington Monument and Reflecting Pool at sunrise",
+    "caption": "The Washington Monument and Reflecting Pool at sunrise"
   }
 }
