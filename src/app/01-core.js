@@ -235,6 +235,9 @@ function fitText() {
   h.classList.toggle('tight', room < 340);
   h.classList.toggle('tighter', room < 240);
 }
+// Runs once the screen has shown what just changed. A tap answers at once (a lit button, an open
+// sheet) and its heavier drawing follows, so nothing feels stuck on a slower phone.
+const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn));
 if (document.body) fitText();
 else document.addEventListener('DOMContentLoaded', fitText);
 addEventListener('resize', fitText);
