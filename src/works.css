@@ -1,0 +1,56 @@
+/* Closed for works (src/app/13-works.js): a ruled ticket note on the place sheet, a pill on cards
+   and in the day plan. */
+.wk-place {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--perf);
+  border-radius: 14px;
+  font-size: 15px;
+}
+.wk-ico .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.wk-place > div {
+  min-width: 0;
+}
+.wk-place b {
+  display: block;
+}
+.wk-place small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wk-place p {
+  margin: 4px 0 0;
+}
+.wk-do {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.wk-do .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--teal);
+}
+.wk-src {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -10px;
+  font-size: 14px;
+}
+.wk-pill .icon {
+  width: 14px;
+  height: 14px;
+}
+.placecard .wk-pill {
+  margin: 4px 0;
+}

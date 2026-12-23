@@ -12,17 +12,26 @@ const CR_CALM = {
 };
 const CR_BUSY = ['', 'Some crowds', 'Busy', 'Very busy'];
 const CR_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const CR_DAYS = [
+  'Sundays',
+  'Mondays',
+  'Tuesdays',
+  'Wednesdays',
+  'Thursdays',
+  'Fridays',
+  'Saturdays',
+];
 // Weekday (0 Sunday) of a YYYY-MM-DD date.
 const crWeekday = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
 function crShutOn(p, date) {
-  return !!(date && p?.crowd?.shut?.includes(crWeekday(date)));
+  return !!(date && (p?.crowd?.shut?.includes(crWeekday(date)) || wkShutOn(p, date)));
 }
 // "Mondays", "Mon & Fri", or, when it is shut more than it is open, the open days in week order
 // from Monday ("Fri–Sun" when they run together).
 function crShutWords(p) {
   const s = p?.crowd?.shut || [];
   if (!s.length) return '';
-  if (s.length === 1) return CR_DAY[s[0]] + 'days';
+  if (s.length === 1) return CR_DAYS[s[0]];
   if (s.length < 4) return listNames(s.map((d) => CR_DAY[d])).replace(/ and /g, ' & ');
   const open = [1, 2, 3, 4, 5, 6, 0].filter((d) => !s.includes(d)),
     run = open.every((d, i) => !i || d === (open[i - 1] + 1) % 7);
