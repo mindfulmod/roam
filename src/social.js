@@ -465,7 +465,7 @@ function socItemHtml(f) {
     href = `#/city/${c.id}`;
     line = `${names} leaves for <strong>${esc(c.country)}</strong> in ${esc(f.month)}`;
     spec = { points: [c] };
-    body = `<a class="soc-cover short" href="${href}">${photoTag(c.id)}<span class="soc-cover-text"><strong>${esc(c.name)}, ${esc(c.country)}</strong><span>${esc(c.tagline)}</span></span></a>`;
+    body = `<a class="soc-cover" href="${href}">${photoTag(c.id)}<span class="soc-cover-text"><strong>${esc(c.name)}, ${esc(c.country)}</strong><span>${esc(c.tagline)}</span></span></a>`;
     acts = `<a class="st-act" href="${href}">${icon('compass')}<span>${esc(c.name)} guide</span></a>`;
   } else if (f.kind === 'pick' && p) {
     href = `#/story/${f.story}`;

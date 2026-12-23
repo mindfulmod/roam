@@ -414,34 +414,34 @@
 }
 .st-photo {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--line);
+  background: none;
+  color: var(--ink);
 }
-.st-photos.n2 .st-photo {
+.st-photos.n2 .st-photo > :is(img, .nophoto) {
   aspect-ratio: 1;
 }
 .st-photos.n2 .st-photo:last-child img {
   object-position: 80% 30%;
 }
-.st-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.st-photo > :is(img, .nophoto) {
   display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  object-fit: cover;
   filter: var(--photo-filter);
 }
+/* What the traveller wrote, under the picture. */
 .st-cap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 22px 10px 8px;
-  background: linear-gradient(180deg, #0000, #000a);
-  color: #fff;
+  padding: 6px 2px 0;
+  color: var(--muted);
   font-size: 13px;
   text-align: left;
 }
@@ -1721,7 +1721,7 @@ a.st-act {
   .st-stop .st-body > .ed-tools {
     grid-column: 1 / -1;
   }
-  .st-photos:not(.n2) .st-photo {
+  .st-photos:not(.n2) .st-photo > :is(img, .nophoto) {
     aspect-ratio: 4 / 3;
   }
 }
