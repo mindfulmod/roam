@@ -230,7 +230,7 @@ test('the trip days: what is next, when to leave and what to bring, for the grou
   await has(a, '#nu', /Tsukiji.*then 1 pm teamLab/);
   await has(a, '#nu .br', /Ticket, teamLab Planets/);
   await later(a, '2027-07-12T12:30');
-  await has(a, '#nu', /teamLab Planets 1 pm · (leave by|time to go)/);
+  await has(a, '#nu', /teamLab Planets 1 pm · go now, there about 1:15 pm/);
   // Its time long past, and breakfast with it.
   await later(a, '2027-07-12T15:30');
   assert.doesNotMatch(await a.innerText('#nu'), /Tsukiji|teamLab/);

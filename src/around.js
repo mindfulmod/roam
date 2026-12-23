@@ -20,18 +20,46 @@ const MV_PAY_ICON = {
 const MV_CHECKED = 'Dec 2026';
 // Up to this many minutes on foot, a leg between stops is a walk; past it, a ride.
 const MV_WALK_MAX = 20;
+// Road km at town speed; the rest of a longer ride goes quicker.
+const MV_TOWN = 12;
+const MV_BY = { train: 'train or bus', taxi: 'taxi', car: 'car', bus: 'bus' };
 
-// One leg: walk minutes, or a rough ride time by transit (or taxi where transit is thin).
+// Your own wheels here: a town where a car is the way, or a stop on a road trip.
+function mvWheels(c) {
+  if (dvCar(c) === 2) return true;
+  const i = S.trip.indexOf(c.id),
+    prev = C[S.trip[i - 1]],
+    next = C[S.trip[i + 1]];
+  return Boolean(i >= 0 && ((prev && tvDrive(prev, c)) || (next && tvDrive(c, next))));
+}
+// The few places no road estimate fits say it themselves (`reach` in the city's file): Machu Picchu
+// by road, train and bus; Zion's canyon by the park shuttle. `near` is from beside it.
+function mvReach(p, km) {
+  const r = p.reach;
+  if (!r) return null;
+  return r.near && km < r.far
+    ? { by: 'bus', min: r.near, mode: 'transit', way: r.nearWay }
+    : { by: r.by, min: r.min, mode: 'transit', way: r.way };
+}
+// One leg: walk minutes, or a rough ride time by transit, your own car, or a taxi where transit is
+// thin. Out of town the road opens up.
 function mvLeg(a, b, c) {
   const km = hav(a, b),
+    set = mvReach(b, km) || mvReach(a, km),
     walk = Math.max(1, Math.round((km * 1.25 * 60) / 4.5));
   // Going easy on the legs (src/legs.js): a ride sooner.
   const max = typeof ezEasy === 'function' && ezEasy() ? EZ_WALK_MAX : MV_WALK_MAX;
+  if (set && (set.min >= 60 || walk > max)) return set;
   if (walk <= max) return { by: 'walk', min: walk, mode: 'walking' };
-  const transit = (c.guide?.transit?.[0] ?? 3) >= 3,
-    min = transit ? 8 + (km * 1.3 * 60) / 20 : 4 + (km * 1.3 * 60) / 25;
+  const wheels = mvWheels(c),
+    transit = !wheels && (c.guide?.transit?.[0] ?? 3) >= 3,
+    road = km * 1.3,
+    town = Math.min(road, MV_TOWN),
+    min = wheels
+      ? 5 + (town * 60) / 30 + ((road - town) * 60) / 60
+      : (transit ? 8 + (town * 60) / 20 : 4 + (town * 60) / 25) + ((road - town) * 60) / 40;
   return {
-    by: transit ? 'train' : 'taxi',
+    by: wheels ? 'car' : transit ? 'train' : 'taxi',
     min: Math.max(10, Math.round(min / 5) * 5),
     mode: transit ? 'transit' : 'driving',
   };
@@ -39,7 +67,7 @@ function mvLeg(a, b, c) {
 function mvLegWords(l) {
   return l.by === 'walk'
     ? `${l.min} min walk`
-    : `About ${l.min} min by ${l.by === 'train' ? 'train or bus' : 'taxi'}`;
+    : `About ${l.min >= 90 ? durationLabel(l.min) : `${l.min} min`} by ${l.way || MV_BY[l.by]}`;
 }
 
 // A small road sign between two stops in Today's row: an icon and minutes; tap for directions.

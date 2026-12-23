@@ -605,6 +605,7 @@ const MORE_ITEM = [
   'crowd',
   'legs',
   'step',
+  'reach',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
