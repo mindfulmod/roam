@@ -188,8 +188,8 @@ if (request.facts) {
   // "facts": "safe" looks up only the safe picks that are not everyday dishes too.
   // "facts": "ask" looks up only the "words" list below.
   const pick = ['words', 'ask'].includes(request.facts)
-    ? []
-    : [...dishes].filter(([s]) => request.facts !== 'safe' || safeOnly.has(s));
+      ? []
+      : [...dishes].filter(([s]) => request.facts !== 'safe' || safeOnly.has(s));
   for (const [slug, { country, d }] of pick) {
     const t = request.candidates?.[slug]?.wiki || request.wiki?.[slug] || d[1] || d[0];
     facts.dishes[slug] = { country, dish: d, wiki: await wiki(t) };
