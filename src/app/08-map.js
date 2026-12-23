@@ -384,14 +384,17 @@ function mapFollow(cities, items) {
     return;
   }
   if (!mapWide() || plain(mapQuery).length < 2) return;
-  const show = mapNamed ? C[mapNamed].items.map((x) => P[x.id]) : cities.length ? cities : items,
-    at = mapNamed || show.map((x) => x.id).join();
+  // One city left ("medi") is as good as its whole name: the map goes right in.
+  const one = mapNamed || (cities.length === 1 ? cities[0].id : ''),
+    show = one ? C[one].items.map((x) => P[x.id]) : cities.length ? cities : items,
+    at = one ? 'in ' + one : show.map((x) => x.id).join();
   if (!show.length || at === mapSearchAt) return;
   mapSearchFrom ||= [map.getCenter(), map.getZoom()];
   mapSearchAt = at;
-  map.fitBounds(cities.length && !mapNamed ? show.map((c) => [c.lat, c.lon]) : corePoints(show), {
+  const far = !one && cities.length;
+  map.fitBounds(far ? show.map((c) => [c.lat, c.lon]) : corePoints(show), {
     ...mapRoom(),
-    maxZoom: cities.length && !mapNamed ? 8 : 13,
+    maxZoom: far ? 8 : 13,
     animate: false,
   });
 }
@@ -578,7 +581,7 @@ function renderMapPins(fit = false) {
   const { cities, items, near } = mapFind(),
     isCity = !mapUsesPlaces();
   // Numbered pins only while there are few enough to read; the world view and big searches get dots.
-  const dots = isCity || items.length > DOT_OVER;
+  const dots = isCity || items.length > (mapCity ? DOT_OVER : DOT_WIDE);
   mapOrder = [...cities, ...items].map((p) => p.id);
   mapShown = items;
   mapFollow(cities, items);
@@ -740,7 +743,8 @@ function corePoints(items) {
 }
 const PIN_NUMBERED = 10;
 // City dots and big result sets are canvas circles: their look lives here, not in CSS.
-const DOT_OVER = 250;
+const DOT_OVER = 250,
+  DOT_WIDE = 80;
 let dotRenderer = null;
 // Map dots are drawn like the app's icons: an orange ring around a punched centre, edged in white
 // so they stand off the map. Saved and focused places are solid.
