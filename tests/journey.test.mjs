@@ -236,3 +236,80 @@ test('two stamps a day are ticked, taken back and kept', async () => {
   assert.match(await text(page, '#cmn-stamps'), /1 of 2/);
   await page.context().close();
 });
+
+const JAPAN = {
+  trip: ['tokyo', 'kyoto', 'osaka'],
+  days: { tokyo: 4, kyoto: 3, osaka: 2 },
+  startDate: '2027-07-10',
+};
+async function walk(id, step, clock, { mine, state } = {}) {
+  const page = await openApp(browser, origin, { state: state || {}, hash: `#/journey/${id}` });
+  await page.clock.install({ time: new Date(clock) });
+  await page.evaluate(
+    ([k, j]) => j && localStorage.setItem(k, JSON.stringify(j)),
+    ['tr-' + id, mine],
+  );
+  if (step) await page.evaluate((s) => (location.hash += '?step=' + s), step);
+  await page.reload();
+  await page.waitForSelector('.jn-page');
+  return page;
+}
+
+test('Kumano joins a Japan trip as a side trip, says summer is hot, and Undo takes it off', async () => {
+  const page = await walk('kumano', '', '2026-12-23T10:00:00', { state: JAPAN });
+  assert.match(await text(page, '.jn-note.bad'), /hot, humid and wet/);
+  assert.equal(await page.$('#cmn-from'), null, 'the trip’s own dates count');
+  assert.match(await text(page, '.jn-plan'), /After Osaka/);
+  await page.click('[data-action="cmn-plan"]');
+  await page.waitForSelector('.jn-plan a[href="#/trip"]');
+  const s = await trip(page);
+  assert.deepEqual(s.trip, ['tokyo', 'kyoto', 'osaka', 'kumano']);
+  assert.equal(s.days.kumano, 2);
+  assert.equal(s.startDate, '2027-07-10');
+  assert.match(await text(page, '.cityhero'), /Hosshinmon-oji to Hongu/);
+  await page.click('.toast button');
+  await page.waitForSelector('[data-action="cmn-plan"]');
+  assert.deepEqual((await trip(page)).trip, JAPAN.trip);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('Kumano on the trip: the walk leads the day, and its sights share the next', async () => {
+  const page = await walk('kumano', '', '2027-10-05T07:00:00', {
+    mine: { on: true, way: 'short' },
+    state: { trip: ['kumano'], days: { kumano: 2 }, startDate: '2027-10-05' },
+  });
+  assert.match(await text(page, '#nu'), /Hosshinmon-oji to Hongu 7.5 km · 2 to 3 h/);
+  const days = await page.evaluate(() =>
+    rdDayList().map((d) => [d.day.rite || '', d.items.map((p) => p.id)]),
+  );
+  assert.match(days[0][0], /Kumano Kodo/);
+  assert.ok(days[1][1].length > 0);
+  assert.ok(!days[1][1].includes('kumano-hosshinmon'), 'the walk isn’t planned twice');
+  await page.context().close();
+});
+
+test('Shikoku: a stamp for each temple, and how to pray one tap away', async () => {
+  const page = await walk('shikoku', 't1-t5', '2027-04-05T09:00:00', {
+    mine: { on: true, way: 'five' },
+    state: { trip: ['tokushima'], days: { tokushima: 2 }, startDate: '2027-04-05' },
+  });
+  await page.waitForSelector('#cmn-stamps');
+  assert.equal((await page.$$('.cmn-stamp')).length, 5);
+  await page.click('.cmn-stamp[data-n="2"]');
+  assert.match(await text(page, '#cmn-stamps'), /2 of 5 stamps Next: Temple 3 Konsen-ji/);
+  await page.click('.jn-sheet .soft-fold > summary');
+  assert.match(await text(page, '.jn-sheet'), /Bow once at the gate/);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('the walks are offered from the cities near them and in the search', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  await page.waitForSelector('.jn-doors a[href="#/journey/kumano"]');
+  const found = (q) => page.evaluate((x) => jnSearchHtml(x), q);
+  assert.match(await found('kumano kodo'), /journey\/kumano/);
+  assert.match(await found('88 temples'), /journey\/shikoku/);
+  assert.equal((await found('pilgrimage')).match(/href/g).length, 5);
+  await page.context().close();
+});

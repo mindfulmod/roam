@@ -1,19 +1,28 @@
 {
-  "picks": {
-    "reykjavik~northern-lights": {
-      "file": "Iceland Aurora 6.jpg",
-      "caption": "Northern lights in Iceland",
-      "alt": "Bright green northern lights over dark hills in Iceland"
-    },
-    "tromso~northern-lights": {
-      "file": "Northern Lights - Aurora Borealis Ringvassøya Tromsø Norway.jpg",
-      "caption": "Northern lights over Ringvassøya, Tromsø",
-      "alt": "Green northern lights over Ringvassøya near Tromsø"
-    },
-    "las-vegas-neon-museum": {
-      "file": "Neon Boneyard — Las Vegas - Flickr - iamkory.jpg",
-      "caption": "The Neon Boneyard",
-      "alt": "Old casino signs in the Neon Museum's boneyard, Las Vegas"
-    }
+  "candidates": [
+    "kumano-hongu-taisha",
+    "kumano-oyunohara",
+    "kumano-hosshinmon",
+    "kumano-yuzutsu",
+    "kumano-katsuura-tuna",
+    "kumano-mehari-zushi",
+    "tokushima-kirihataji",
+    "tokushima-bizan",
+    "tokushima-inotani",
+    "tokushima-naruto-tai",
+    "tokushima-akitamachi"
+  ],
+  "queries": {
+    "kumano-hongu-taisha": ["Kumano Hongu Taisha shrine"],
+    "kumano-oyunohara": ["Oyunohara torii", "大斎原 鳥居"],
+    "kumano-hosshinmon": ["Hosshinmon-oji", "Kumano Kodo Nakahechi path", "発心門王子"],
+    "kumano-yuzutsu": ["Yunomine Onsen yuzutsu", "湯の峰温泉 湯筒"],
+    "kumano-katsuura-tuna": ["Maguro don tuna bowl Katsuura", "Katsuura tuna market"],
+    "kumano-mehari-zushi": ["Meharizushi", "めはりずし"],
+    "tokushima-kirihataji": ["Kirihataji pagoda", "切幡寺"],
+    "tokushima-bizan": ["Bizan ropeway Tokushima", "Awa Odori Kaikan"],
+    "tokushima-inotani": ["Tokushima ramen", "徳島ラーメン"],
+    "tokushima-naruto-tai": ["Taimeshi sea bream rice", "鯛めし"],
+    "tokushima-akitamachi": ["Tokushima Akitamachi night", "Tokushima izakaya", "秋田町 徳島"]
   }
 }

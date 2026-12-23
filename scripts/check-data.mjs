@@ -2191,37 +2191,39 @@ for (const id of meta.cityOrder) {
     }
   }
 }
-// The Camino (data/camino.json, src/camino.js): stages that join up, end in Santiago and are long
-// enough for the Compostela, each with a source.
-{
-  const c = await readJson('data/camino.json'),
+// The pilgrim walks (src/walks.js): stages that join up, end where they should and are long enough
+// to count, each with a source.
+for (const walk of ['camino', 'kumano', 'shikoku']) {
+  const c = await readJson(`data/${walk}.json`),
     here = new Set((await readJson(`data/cities/${c.city}.json`)).items.map((p) => p.id)),
     ids = new Set(),
     src = (w, x) => {
-      for (const k of x.src || []) if (!c.src[k]) err(`camino ${w}: unknown source ${k}`);
+      for (const k of x.src || []) if (!c.src[k]) err(`${walk} ${w}: unknown source ${k}`);
     };
   for (const [k, w] of Object.entries(c.ways)) {
     const km = w.stages.reduce((a, s) => a + s.km, 0);
-    if (km < 100) err(`camino ${k}: ${km} km is too short for the Compostela`);
-    if (Math.abs(km - w.km) > 1) err(`camino ${k}: the stages add up to ${km}, not ${w.km}`);
-    if (w.stages[0].a !== w.start || w.stages.at(-1).b !== 'Santiago')
-      err(`camino ${k}: starts or ends in the wrong place`);
+    if (km < c.minKm) err(`${walk} ${k}: ${km} km is too short`);
+    if (Math.abs(km - w.km) > 1) err(`${walk} ${k}: the stages add up to ${km}, not ${w.km}`);
+    if (w.stages[0].a !== w.start || w.stages.at(-1).b !== (w.end || c.goal))
+      err(`${walk} ${k}: starts or ends in the wrong place`);
     w.stages.forEach((s, i) => {
-      if (i && w.stages[i - 1].b !== s.a) err(`camino ${k}: a gap before ${s.id}`);
-      if (!s.src?.length || !s.see?.length || !s.q) err(`camino ${s.id}: missing a part`);
-      for (const b of s.bring || []) if (!c.kit[b]) err(`camino ${s.id}: unknown ${b}`);
+      if (i && w.stages[i - 1].b !== s.a) err(`${walk} ${k}: a gap before ${s.id}`);
+      if (!s.src?.length || !s.see?.length || !s.q) err(`${walk} ${s.id}: missing a part`);
+      for (const b of s.bring || []) if (!c.kit[b]) err(`${walk} ${s.id}: unknown ${b}`);
       src(s.id, s);
       ids.add(s.id);
     });
   }
-  for (const b of [...c.day, ...c.pack]) if (!c.kit[b]) err(`camino: unknown ${b}`);
+  src('rules', { src: c.rulesSrc });
+  for (const p of c.skip || []) if (!here.has(p)) err(`${walk}: unknown place ${p}`);
+  for (const b of [...c.day, ...c.pack]) if (!c.kit[b]) err(`${walk}: unknown ${b}`);
   for (const x of c.before) {
-    if (!(x.by > 0)) err(`camino ${x.id}: by when?`);
+    if (!(x.by > 0)) err(`${walk} ${x.id}: by when?`);
     src(x.id, x);
   }
   for (const x of c.arrive) {
-    if (ids.has(x.id)) err(`camino ${x.id}: twice`);
-    if (x.at ? !here.has(x.at) : !x.q) err(`camino ${x.id}: where?`);
+    if (ids.has(x.id)) err(`${walk} ${x.id}: twice`);
+    if (x.at ? !here.has(x.at) : !x.q) err(`${walk} ${x.id}: where?`);
     src(x.id, x);
   }
 }

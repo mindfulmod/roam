@@ -1,0 +1,359 @@
+{
+  "checked": "2026-12-23",
+  "city": "tokushima",
+  "id": "shikoku",
+  "tag": "Pilgrimage",
+  "skip": ["tokushima-ryozenji", "tokushima-jizoji", "tokushima-kirihataji"],
+  "name": "Shikoku pilgrimage",
+  "short": "The Shikoku pilgrimage",
+  "the": "the Shikoku pilgrimage",
+  "lede": "88 temples, one step at a time",
+  "goal": "Temple 10",
+  "arriveT": "Before you go home",
+  "rest": 1,
+  "minKm": 11,
+  "after": ["osaka", "kobe", "naoshima", "kyoto", "koyasan"],
+  "rulesT": "At each temple",
+  "rulesSrc": ["pray", "etiq"],
+  "rulesIn": true,
+  "follow": "Follow the small red pilgrim signs. Ambulance 119, police 110.",
+  "warn": [
+    {
+      "m": [6, 7, 8, 9],
+      "ico": "sun",
+      "b": "Summer is hot and humid,",
+      "t": "and the path has little shade. Walk early, rest at midday and carry plenty of water.",
+      "bad": true
+    },
+    {
+      "m": [8],
+      "ico": "friends",
+      "b": "The Awa Odori dance festival fills Tokushima",
+      "t": "from 11 to 15 August. Book a bed months ahead, or come another week."
+    },
+    {
+      "m": [12, 1, 2],
+      "ico": "cloud",
+      "b": "Snow and ice are possible",
+      "t": "on the mountain paths near Temple 12."
+    }
+  ],
+  "calm": "The way is open to everyone, whatever they believe. There is no order to keep, no time limit, and no need to finish.",
+  "src": {
+    "dist": [
+      "Tokushima Prefecture: temple distances",
+      "https://www.pref.tokushima.lg.jp/FAQ/docs/00028967/"
+    ],
+    "twelve": [
+      "Shikoku Nature Trail: over the mountain to Temple 12",
+      "https://www.pref.tokushima.lg.jp/en/shikoku-nature-trail/course/course09"
+    ],
+    "fee": ["The 88 temples: stamp fees and hours", "https://88shikokuhenro.jp/notice-of-change/"],
+    "faq": ["The 88 temples: questions", "https://88shikokuhenro.jp/en/faq/"],
+    "pray": [
+      "Japan Tourism Agency: praying at a temple",
+      "https://www.mlit.go.jp/tagengo-db/en/R2-01913.html"
+    ],
+    "who": [
+      "Japan Tourism Agency: taking part",
+      "https://www.mlit.go.jp/tagengo-db/en/R2-01919.html"
+    ],
+    "etiq": ["henro.org: customs", "https://henro.org/shikoku-pilgrimage/customs-etiquette"],
+    "first": [
+      "Good Luck Trip: walks for beginners",
+      "https://www.gltjp.com/en/article/item/21643/"
+    ],
+    "there": [
+      "henro.org: getting to Temple 1",
+      "https://henro.org/shikoku-pilgrimage/transportation"
+    ],
+    "loop": [
+      "How far the whole circle is (Japanese)",
+      "http://ohenro-88.com/arukihenro/howfar.html"
+    ]
+  },
+  "ways": {
+    "five": {
+      "name": "The first five",
+      "start": "Temple 1",
+      "end": "Temple 5",
+      "note": "One level day through farm villages. Easy to cut short by bus or taxi.",
+      "stages": [
+        {
+          "id": "t1-t5",
+          "a": "Temple 1",
+          "b": "Temple 5",
+          "km": 11.5,
+          "h": 3,
+          "see": [
+            "Temple 1, where pilgrims buy their coat, staff and stamp book",
+            "The huge ginkgo at Temple 5"
+          ],
+          "q": "Jizo-ji Temple 5, Itano, Tokushima, Japan",
+          "src": ["dist", "first"],
+          "do": [
+            "Allow about half an hour at each temple, and be at the last one well before 5 pm."
+          ],
+          "tem": ["1 Ryozen-ji", "2 Gokuraku-ji", "3 Konsen-ji", "4 Dainichi-ji", "5 Jizo-ji"]
+        }
+      ],
+      "km": 11.5
+    },
+    "ten": {
+      "name": "The first ten",
+      "start": "Temple 1",
+      "note": "Two gentle days up the valley, with a night near Temple 6.",
+      "stages": [
+        {
+          "id": "t1-t6",
+          "a": "Temple 1",
+          "b": "Temple 6",
+          "km": 16.8,
+          "h": 4,
+          "see": [
+            "Temple 1, where pilgrims buy their coat, staff and stamp book",
+            "The huge ginkgo at Temple 5"
+          ],
+          "q": "Anraku-ji Temple 6, Kamiita, Tokushima, Japan",
+          "src": ["dist"],
+          "do": [
+            "Allow about half an hour at each temple, and be at the last one well before 5 pm."
+          ],
+          "tem": [
+            "1 Ryozen-ji",
+            "2 Gokuraku-ji",
+            "3 Konsen-ji",
+            "4 Dainichi-ji",
+            "5 Jizo-ji",
+            "6 Anraku-ji"
+          ]
+        },
+        {
+          "id": "t6-t10",
+          "a": "Temple 6",
+          "b": "Temple 10",
+          "km": 11.9,
+          "h": 3,
+          "see": [
+            "Temple 8’s old gate, standing alone in the fields",
+            "333 stone steps up to Temple 10"
+          ],
+          "q": "Kirihata-ji Temple 10, Awa, Tokushima, Japan",
+          "src": ["dist"],
+          "tem": ["7 Juraku-ji", "8 Kumadani-ji", "9 Horin-ji", "10 Kirihata-ji"]
+        }
+      ],
+      "km": 28.7
+    },
+    "seventeen": {
+      "name": "Over the mountain",
+      "start": "Temple 1",
+      "end": "Temple 17",
+      "note": "Six days, with one very hard climb. A true taste of the long road.",
+      "stages": [
+        {
+          "id": "t1-t6",
+          "a": "Temple 1",
+          "b": "Temple 6",
+          "km": 16.8,
+          "h": 4,
+          "see": [
+            "Temple 1, where pilgrims buy their coat, staff and stamp book",
+            "The huge ginkgo at Temple 5"
+          ],
+          "q": "Anraku-ji Temple 6, Kamiita, Tokushima, Japan",
+          "src": ["dist"],
+          "do": [
+            "Allow about half an hour at each temple, and be at the last one well before 5 pm."
+          ],
+          "tem": [
+            "1 Ryozen-ji",
+            "2 Gokuraku-ji",
+            "3 Konsen-ji",
+            "4 Dainichi-ji",
+            "5 Jizo-ji",
+            "6 Anraku-ji"
+          ]
+        },
+        {
+          "id": "t6-t10",
+          "a": "Temple 6",
+          "b": "Temple 10",
+          "km": 11.9,
+          "h": 3,
+          "see": [
+            "Temple 8’s old gate, standing alone in the fields",
+            "333 stone steps up to Temple 10"
+          ],
+          "q": "Kirihata-ji Temple 10, Awa, Tokushima, Japan",
+          "src": ["dist"],
+          "tem": ["7 Juraku-ji", "8 Kumadani-ji", "9 Horin-ji", "10 Kirihata-ji"]
+        },
+        {
+          "id": "t10-t11",
+          "a": "Temple 10",
+          "b": "Temple 11",
+          "km": 9.6,
+          "h": 2.5,
+          "see": ["The wide Yoshino River and its low bridges"],
+          "q": "Fujii-dera Temple 11, Yoshinogawa, Tokushima, Japan",
+          "src": ["dist"],
+          "do": ["A short day on purpose. Rest well for tomorrow."],
+          "tem": ["11 Fujii-dera"]
+        },
+        {
+          "id": "t11-nabeiwa",
+          "a": "Temple 11",
+          "b": "Nabeiwa",
+          "km": 15.6,
+          "h": 7.5,
+          "see": ["Temple 12, high in the cedars"],
+          "q": "Nabeiwa, Kamiyama, Tokushima, Japan",
+          "src": ["twelve"],
+          "do": [
+            "The hardest day: steep, stony and slippery when wet. Start by 7 am with food and water.",
+            "Beds near Nabeiwa are few. Book this night before any other."
+          ],
+          "bring": ["food"],
+          "tem": ["12 Shosan-ji"]
+        },
+        {
+          "id": "nabeiwa-t13",
+          "a": "Nabeiwa",
+          "b": "Temple 13",
+          "km": 18,
+          "h": 4.5,
+          "see": ["The Akui River valley, down to the city"],
+          "q": "Dainichi-ji Temple 13, Tokushima City, Tokushima, Japan",
+          "src": ["dist"],
+          "tem": ["13 Dainichi-ji"]
+        },
+        {
+          "id": "t13-t17",
+          "a": "Temple 13",
+          "b": "Temple 17",
+          "km": 8.4,
+          "h": 2,
+          "see": ["Five temples close together, on level town roads"],
+          "q": "Ido-ji Temple 17, Tokushima City, Tokushima, Japan",
+          "src": ["dist", "first"],
+          "do": [
+            "Allow about half an hour at each temple, and be at the last one well before 5 pm."
+          ],
+          "tem": ["14 Joraku-ji", "15 Kokubun-ji", "16 Kannon-ji", "17 Ido-ji"]
+        }
+      ],
+      "km": 80.3
+    }
+  },
+  "kit": {
+    "book": ["book", "Stamp book, sold at Temple 1", ""],
+    "slips": ["pencil", "Name slips, to leave at each hall", ""],
+    "coins": ["coin", "Coins and small notes", "ATM"],
+    "water": ["cup", "Plenty of water", "supermarket"],
+    "rain": ["cloud", "Rain jacket", "outdoor store"],
+    "sun": ["sun", "Sunscreen and a hat", "pharmacy"],
+    "feet": ["rash", "Blister plasters and spare socks", "pharmacy"],
+    "food": ["food", "Food for the day", "supermarket"],
+    "shoes": ["shoe", "Walking shoes, already worn in", "outdoor store"],
+    "coat": ["shirt", "White pilgrim’s jacket, if you like", ""],
+    "power": ["plug", "Power bank", "electronics store"]
+  },
+  "day": ["book", "slips", "coins", "water", "sun"],
+  "pack": ["shoes", "book", "slips", "coat", "coins", "water", "sun", "rain", "feet", "power"],
+  "before": [
+    {
+      "id": "beds",
+      "ico": "home",
+      "t": "A bed for each night",
+      "s": "Inns or temple lodgings",
+      "by": 60,
+      "p": [
+        "Some temples take guests, with simple meals and a service you may join. Call or book ahead: they are not hotels."
+      ],
+      "src": ["faq", "who"]
+    },
+    {
+      "id": "walk",
+      "ico": "shoe",
+      "t": "Practise walking",
+      "s": "In the shoes you will wear",
+      "by": 45,
+      "p": ["Build up to two days in a row on hard road. Much of this way is paved."]
+    },
+    {
+      "id": "bus",
+      "ico": "bus",
+      "t": "The ride to Tokushima",
+      "s": "Highway bus from Osaka, Kobe or Kyoto",
+      "by": 14,
+      "p": [
+        "Then a local train to Bando Station, and 10 to 15 minutes on foot to Temple 1. Trains are not frequent, so check the time."
+      ],
+      "src": ["there"]
+    },
+    {
+      "id": "cash",
+      "ico": "coin",
+      "t": "Coins and small notes",
+      "s": "¥500 for each stamp",
+      "by": 2,
+      "p": ["Stamp offices are open 8 am to 5 pm. The fee has been ¥500 since April 2024."],
+      "src": ["fee"]
+    },
+    {
+      "id": "gear",
+      "ico": "book",
+      "t": "Your stamp book and name slips",
+      "s": "Buy them at Temple 1",
+      "by": 1,
+      "p": [
+        "Temple 1 sells everything, and staff help beginners. Only the stamp book is really needed. No special clothes are asked for."
+      ],
+      "src": ["faq"]
+    }
+  ],
+  "arrive": [
+    {
+      "id": "gift",
+      "ico": "heart",
+      "t": "If someone gives you something",
+      "s": "It is called osettai",
+      "q": "Ryozenji Temple 1, Naruto, Tokushima, Japan",
+      "p": [
+        "People here give walkers fruit, tea, sometimes a lift. It is a kindness to the pilgrim, so never ask for it.",
+        "Take it with thanks, and offer one of your name slips in return. If you can’t accept, say so gently."
+      ],
+      "src": ["first", "etiq"]
+    },
+    {
+      "id": "rest",
+      "ico": "route",
+      "t": "The rest of the circle",
+      "s": "About 1,200 km, for another year",
+      "q": "Tokushima Station, Japan",
+      "p": [
+        "Going all the way round on foot takes six to eight weeks. Most people do it in parts, over years, and pick up where they stopped.",
+        "Many finish by giving thanks at Okunoin on Koyasan, where Kobo Daishi rests."
+      ],
+      "src": ["loop"]
+    },
+    {
+      "id": "naruto",
+      "ico": "wave",
+      "t": "The Naruto whirlpools",
+      "s": "On your free day",
+      "at": "tokushima-naruto-whirlpools",
+      "p": ["Check the tide table first: they show best around high and low tide."]
+    }
+  ],
+  "rules": [
+    "Bow once at the gate.",
+    "Rinse your hands and mouth at the water basin.",
+    "Ring the bell once on the way in, if it is allowed. Never on the way out.",
+    "Main hall: a candle, incense and a name slip. Then pray, or stand quietly.",
+    "The same at the Daishi hall.",
+    "Then the stamp office, open 8 am to 5 pm. It is ¥500.",
+    "At the gate, turn back and bow once."
+  ]
+}

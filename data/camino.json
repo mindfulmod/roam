@@ -1,6 +1,29 @@
 {
   "checked": "2026-12-23",
   "city": "santiago-de-compostela",
+  "id": "camino",
+  "tag": "Camino",
+  "name": "Camino de Santiago",
+  "short": "The Camino",
+  "the": "the Camino",
+  "lede": "The last 100 km, on foot",
+  "goal": "Santiago",
+  "arriveT": "In Santiago",
+  "rest": 2,
+  "minKm": 100,
+  "rulesT": "What the Compostela asks",
+  "rulesSrc": ["office", "faq"],
+  "stamps": 2,
+  "follow": "Follow the yellow arrows. Emergency: 112.",
+  "warn": [
+    {
+      "m": [11, 12, 1, 2, 3],
+      "ico": "home",
+      "b": "",
+      "t": "Many hostels close for the winter. Check each night before you set off."
+    }
+  ],
+  "calm": "Pilgrims have walked here for more than a thousand years, for faith and for many other reasons. All are welcome on the road.",
   "src": {
     "office": ["The Pilgrim’s Office: the Compostela", "https://oficinadelperegrino.com/en/?p=292"],
     "faq": ["The Pilgrim’s Office: questions", "https://oficinadelperegrino.com/en/faqs/"],
