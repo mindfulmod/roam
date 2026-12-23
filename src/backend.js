@@ -292,13 +292,20 @@ function acctLoad(fresh = false) {
   }));
   return job;
 }
-// The stories shared with you, asked for as the app opens on the feed, so it never says "Nothing
-// from friends yet" first. Used once, by the feed's first look (vwPullShared in viewers.js).
-let bkSharedEarly = null;
+// Your trips with friends, and on the feed the stories shared with you, are asked for as the app
+// opens, before the code that reads them is here (tlsync.js, viewers.js), so neither page starts
+// by saying there is nothing. Each answer is used once; after that they are asked for as usual.
+const bkEarly = {};
+const bkAskEarly = (fn) => (bkEarly[fn] = { id: bkMyId(), at: Date.now(), job: bkRpc(fn) });
+function bkRpcOnce(fn) {
+  const e = bkEarly[fn];
+  delete bkEarly[fn];
+  return e?.id === bkMyId() && Date.now() - e.at < 20000 ? e.job : bkRpc(fn);
+}
 function acctOpen() {
   if (!bkSignedIn()) return;
-  if (/^#\/feed\b/.test(location.hash))
-    bkSharedEarly = { id: bkMyId(), at: Date.now(), job: bkRpc('shared_with_me') };
+  bkAskEarly('my_trips');
+  if (/^#\/feed\b/.test(location.hash)) bkAskEarly('shared_with_me');
   acctLoad().then(
     (a) => a && (a.opening = true),
     () => {},
