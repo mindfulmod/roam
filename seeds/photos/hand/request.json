@@ -1,29 +1,72 @@
 {
-  "candidates": [
-    "kumano-hongu-taisha",
-    "kumano-oyunohara",
-    "kumano-hosshinmon",
-    "kumano-yuzutsu",
-    "kumano-katsuura-tuna",
-    "kumano-mehari-zushi",
-    "tokushima-kirihataji",
-    "tokushima-bizan",
-    "tokushima-inotani",
-    "tokushima-naruto-tai",
-    "tokushima-akitamachi"
-  ],
-  "queries": {
-    "kumano-hongu-taisha": ["Kumano Hongu Taisha shrine"],
-    "kumano-oyunohara": ["Oyunohara torii", "大斎原 鳥居"],
-    "kumano-hosshinmon": ["Hosshinmon-oji", "Kumano Kodo Nakahechi path", "発心門王子"],
-    "kumano-yuzutsu": ["Yunomine Onsen yuzutsu", "湯の峰温泉 湯筒"],
-    "kumano-katsuura-tuna": ["Maguro don tuna bowl Katsuura", "Katsuura tuna market"],
-    "kumano-mehari-zushi": ["Meharizushi", "めはりずし"],
-    "tokushima-kirihataji": ["Kirihataji pagoda", "切幡寺"],
-    "tokushima-bizan": ["Bizan ropeway Tokushima", "Awa Odori Kaikan"],
-    "tokushima-inotani": ["Tokushima ramen", "徳島ラーメン"],
-    "tokushima-naruto-tai": ["Taimeshi sea bream rice", "鯛めし"],
-    "tokushima-akitamachi": ["Tokushima Akitamachi night", "Tokushima izakaya", "秋田町 徳島"]
+  "picks": {
+    "kumano-hongu-taisha": {
+      "file": "Tanabe Kumano Hongu-Taisha Honden Hongu 2.jpg",
+      "caption": "Kumano Hongu Taisha",
+      "alt": "Cypress-bark roofs of Kumano Hongu Taisha against the forest"
+    },
+    "kumano-hosshinmon": {
+      "file": "Kumano Kodo pilgrimage route Nakahechi From Hosshinmon-Oji To KumanoHongu-Taisha World heritage 熊野古道 中辺路 発心門王子～熊野本宮大社53.JPG",
+      "caption": "The path from Hosshinmon-oji to Hongu",
+      "alt": "A forest path between tall cedars on the Kumano Kodo"
+    },
+    "kumano-yuzutsu": {
+      "file": "Kumano Kodo pilgrimage route Yunomine Onsen World heritage 熊野古道 湯の峰温泉20.JPG",
+      "context": true,
+      "caption": "Yunomine Onsen, where the cooking spring is",
+      "alt": "Houses of Yunomine Onsen village below a green hill"
+    },
+    "kumano-katsuura-tuna": {
+      "file": "Nachikatsuura Katsuura Bay 34.jpg",
+      "context": true,
+      "caption": "Katsuura harbour",
+      "alt": "Katsuura harbour with houses and boats along the water"
+    },
+    "kumano-mehari-zushi": {
+      "file": "Meharizushi-Kumano-Mie.JPG",
+      "caption": "Mehari-zushi from Kumano",
+      "alt": "A box of rice balls wrapped in dark green mustard leaves"
+    },
+    "tokushima-kirihataji": {
+      "file": "Kirihataji 07.JPG",
+      "caption": "The two-storey pagoda of Kirihata-ji",
+      "alt": "The wooden two-storey pagoda of Kirihata-ji temple"
+    },
+    "tokushima-bizan": {
+      "file": "Awa Odori Museum.jpg",
+      "caption": "A show at the Awa Odori Kaikan",
+      "alt": "Dancers in folded straw hats on stage at the Awa Odori hall"
+    },
+    "tokushima-akitamachi": {
+      "file": "Shimmachigawa River from Tomidabashi Bridge (east).JPG",
+      "context": true,
+      "caption": "The Shinmachi River, by the izakaya streets",
+      "alt": "The Shinmachi River in central Tokushima"
+    }
   },
-  "run": 2
+  "candidates": ["kumano-oyunohara", "tokushima-inotani", "tokushima-naruto-tai"],
+  "queries": {
+    "kumano-oyunohara": [
+      "Oyunohara",
+      "大斎原",
+      "Otorii Hongu Tanabe Wakayama",
+      "Kumano Hongu Taisha torii",
+      "旧社地大斎原"
+    ],
+    "tokushima-inotani": [
+      "Tokushima ramen",
+      "Tokushima-ramen",
+      "徳島ラーメン",
+      "中華そば 徳島",
+      "いのたに"
+    ],
+    "tokushima-naruto-tai": [
+      "Taimeshi",
+      "Tai-meshi",
+      "鯛飯",
+      "Naruto Tokushima Onaruto bridge restaurant",
+      "Senjojiki Naruto",
+      "sea bream sashimi Japan"
+    ]
+  }
 }
