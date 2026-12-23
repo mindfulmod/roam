@@ -94,12 +94,13 @@ const PA_SCENES = {
     '<path class="pa-mid" d="M-20 150 H170 Q186 152 190 170 L196 240 H-20Z"/>' +
     '<path class="pa-front" d="M112 150h60v3h-60zm2 0v-14h3v14zm20 0v-14h3v14zm20 0v-14h3v14zm-42-14h62v3h-62z"/>' +
     '<circle class="pa-acc" cx="148" cy="118" r="5"/><path class="pa-acc" d="M143 125h10l2 25h-4l-3-14-3 14h-4z"/>',
-  // A cliff with a cave church cut into it and steps zigzagging up.
+  // A cliff with a cave cut into it, a light above its door, and steps zigzagging up. No symbol of
+  // any one faith: it stands for the Cave of Hira, Buddhist and Hindu caves and monasteries alike.
   cave: (r) =>
     paSun(r, 46) +
     paRidge(r, 118, 24, 'pa-l1') +
     '<path class="pa-mid" d="M40 200 V100 Q60 70 110 66 Q170 60 210 70 Q264 82 280 120 V200Z"/>' +
-    '<path class="pa-front" d="M144 132 V112 Q160 92 176 112 V132Z"/><rect class="pa-acc" x="158" y="80" width="4" height="18"/><rect class="pa-acc" x="153" y="85" width="14" height="4"/>' +
+    '<path class="pa-front" d="M144 132 V112 Q160 92 176 112 V132Z"/><circle class="pa-acc" cx="160" cy="88" r="5"/>' +
     '<path class="pa-l0" d="M150 132h20v4h-20zm-12 10h24v4h-24zm20 10h28v4h-28zm-26 10h26v4h-26zm22 10h34v4h-34z"/>' +
     paTree(76, 98, 0.9) +
     paRoad(),

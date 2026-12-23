@@ -278,6 +278,10 @@ for (const c of cities) {
 // (src/jetlag.js); home cities get theirs in costs below.
 const zones = await readJson('data/tz.json');
 for (const c of cities) if (zones.cities[c.id]) c.tz = zones.cities[c.id];
+// Hajj and Umrah (data/journeys.json, src/journey.js) travel in Mecca's own file, so a planned trip
+// keeps them for no signal like the rest of the city.
+const journeys = await readJson('data/journeys.json');
+for (const c of cities) if (c.id === journeys.city) c.journeys = journeys;
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -409,6 +413,7 @@ const CITY_DETAIL = [
   'climate',
   'wx',
   'tz',
+  'journeys',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -692,6 +697,7 @@ const CSS_FILES = [
   ['src/away.css', true],
   ['src/planb.css', true],
   ['src/tickets.css', true],
+  ['src/journey.css', true],
   ['src/dayplan.css', true],
   ['src/sun.css', true],
   ['src/pollen.css', true],

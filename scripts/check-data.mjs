@@ -2130,6 +2130,67 @@ for (const id of meta.cityOrder) {
     days(`holidays ${id}`, v);
   }
 }
+// Hajj and Umrah (data/journeys.json, src/journey.js): every rite points at a real place, a source,
+// and words, things and differences that exist, and the years are real dates that still reach ahead.
+{
+  const j = await readJson('data/journeys.json'),
+    here = new Set(),
+    iso = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T12:00:00Z')),
+    SCHOOLS = ['hanafi', 'maliki', 'shafii', 'hanbali', 'jafari'],
+    PARTS = ['dawn', 'sunrise', 'noon', 'sunset'];
+  for (const id of ['mecca', 'medina'])
+    for (const p of (await readJson(`data/cities/${id}.json`)).items || []) here.add(p.id);
+  const known = (w, list, map) => {
+    for (const k of list || []) if (!map[k]) err(`${w}: unknown ${k}`);
+  };
+  for (const [k, [title, url]] of Object.entries(j.src))
+    if (!title || !/^https:\/\//.test(url)) err(`journeys src ${k}: needs a title and a link`);
+  for (const [k, d] of Object.entries(j.diffs)) {
+    const w = `journeys diff ${k}`;
+    if (!d.src?.length) err(`${w}: no source`);
+    known(w, d.src, j.src);
+    for (const s of Object.keys(d.s)) if (!SCHOOLS.includes(s)) err(`${w}: unknown school ${s}`);
+    if (!d.sunni && !d.all)
+      for (const s of SCHOOLS.slice(0, 4)) if (!d.s[s]) err(`${w}: no ${s} view`);
+  }
+  for (const [y, v] of Object.entries(j.years)) {
+    const dates = [v.d8, ...v.ram, v.last10, v.enter, v.leave, ...v.shut, v.reg, v.wallet, v.book];
+    for (const d of dates) if (d && !iso(d)) err(`journeys ${y}: bad date ${d}`);
+    if (!v.d8.startsWith(y)) err(`journeys ${y}: Hajj is in another year`);
+    if (!(v.shut[0] < v.d8 && v.shut[1] > v.d8)) err(`journeys ${y}: Mecca's closed weeks`);
+  }
+  if (Number(Object.keys(j.years).at(-1)) < new Date().getUTCFullYear() + 1)
+    warn('journeys: add the next Hajj years');
+  for (const id of ['hajj', 'umrah']) {
+    const x = j[id],
+      steps = new Set();
+    for (const p of x.places) if (!here.has(p)) err(`journeys ${id}: no such place ${p}`);
+    for (const b of x.before) {
+      known(`journeys ${id} ${b.id}`, b.src, j.src);
+      if (!b.date && !(b.by > 0)) err(`journeys ${id} ${b.id}: by when?`);
+    }
+    for (const s of x.steps) {
+      const w = `journeys ${id} ${s.id}`;
+      if (steps.has(s.id)) err(`${w}: twice`);
+      steps.add(s.id);
+      if (!x.groups[s.g]) err(`${w}: unknown group ${s.g}`);
+      if (s.at && !here.has(s.at)) err(`${w}: no such place ${s.at}`);
+      if (!s.src?.length) err(`${w}: no source`);
+      if (!s.do?.length) err(`${w}: nothing to do`);
+      known(w, s.src, j.src);
+      known(w, s.bring, j.kit);
+      known(w, s.diff, j.diffs);
+      known(w, s.dua, j.duas);
+      if (s.g !== 'medina')
+        for (const t of [s.from, s.to])
+          if (
+            !(Number.isInteger(t?.[0]) || ['a', 'z'].includes(t?.[0])) ||
+            !(typeof t[1] === 'number' || PARTS.includes(t[1]))
+          )
+            err(`${w}: when? ${JSON.stringify(t)}`);
+    }
+  }
+}
 for (const w of warnings) console.log('warning:', w);
 for (const e of errors) console.log('ERROR:', e);
 console.log(
