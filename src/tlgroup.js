@@ -514,6 +514,11 @@ async function tgStoryBuild(trip) {
       out: tlTime(out) || '23:59',
       by: who(s.by),
       note: s.notes.map((n) => n.text).join(' · '),
+      // Your own words apart from the others', for a keepsake of only what is yours.
+      myNote: s.notes
+        .filter((n) => n.by === me)
+        .map((n) => n.text)
+        .join(' · '),
       photos: s.photos
         .filter((x) => PHOTO[x.id])
         .map((x) => ({ id: x.id, by: who(x.by), caption: x.caption, hidden: x.hidden })),

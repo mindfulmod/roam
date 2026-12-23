@@ -558,7 +558,7 @@ function ptSheet(id) {
       room > 0
         ? `<label class="btn small light pt-photo">${icon('camera')} Add a photo<input class="sr-only" type="file" accept="image/*" multiple data-pt-photos="${esc(id)}"></label>`
         : ''
-    }${p.photos.length ? `<button class="btn small ghost" data-action="pt-photo-off" data-id="${esc(id)}">Remove last photo</button>` : ''}</div><h3>In a word</h3><div class="pt-words" role="group" aria-label="In a word">${WU_FEELS.map((w) => `<button class="chip${p.word === w ? ' active' : ''}" data-action="pt-word" data-id="${w}" aria-pressed="${p.word === w}">${w}</button>`).join('')}</div><h3>What did you love?</h3><div class="cl-found pt-places">${ptPlacesOf(
+    }${p.photos.length ? `<button class="btn small ghost" data-action="pt-photo-off" data-id="${esc(id)}">Remove last photo</button>` : ''}<button class="btn small ghost" data-action="keepsake" data-id="picture" data-past="${esc(id)}">${icon('download')} Make a picture</button></div><h3>In a word</h3><div class="pt-words" role="group" aria-label="In a word">${WU_FEELS.map((w) => `<button class="chip${p.word === w ? ' active' : ''}" data-action="pt-word" data-id="${w}" aria-pressed="${p.word === w}">${w}</button>`).join('')}</div><h3>What did you love?</h3><div class="cl-found pt-places">${ptPlacesOf(
       p,
     )
       .map((x) => {
