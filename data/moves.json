@@ -1667,6 +1667,30 @@
       "opens": "month",
       "tip": "Buses run often. Around the August dance festival, book weeks ahead.",
       "url": "https://www.kosokubus.com/_en/bus_list/00027/00036/"
+    },
+    "kushinagar|varanasi": {
+      "by": "train",
+      "line": "Train to Gorakhpur, then road",
+      "at": {
+        "varanasi": "Varanasi Junction",
+        "kushinagar": "Buddha Marg"
+      },
+      "min": [420, 510],
+      "seat": "free",
+      "tip": "A hired car takes about 6 hours. In winter fog, expect either to run late.",
+      "url": "https://www.makemytrip.com/routeplanner/varanasi-kushinagar.html"
+    },
+    "kushinagar|lumbini": {
+      "by": "bus",
+      "line": "Bus or taxi, on foot over the border",
+      "at": {
+        "kushinagar": "Buddha Marg",
+        "lumbini": "Lumbini Garden"
+      },
+      "min": [270, 390],
+      "seat": "free",
+      "tip": "Get the Indian exit stamp first, then Nepal’s visa. Cross in the morning.",
+      "url": "https://www.inyourpocket.com/lumbini/getting-to-lumbini_81151f"
     }
   }
 }

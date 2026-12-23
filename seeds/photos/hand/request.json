@@ -1,21 +1,29 @@
 {
-  "picks": {
-    "kumano-oyunohara": {
-      "file": "熊野本宮大社 大斎原4 - panoramio.jpg",
-      "caption": "The great torii at Oyunohara",
-      "alt": "A giant dark torii gate in the rice fields at Oyunohara"
-    },
-    "tokushima-inotani": {
-      "file": "Tokushima Ramen Men-Oh ac.jpg",
-      "context": true,
-      "caption": "Tokushima ramen, at another shop",
-      "alt": "A bowl of brown Tokushima ramen with pork and spring onion"
-    },
-    "tokushima-naruto-tai": {
-      "file": "気比の鯛めし photo by Pcs34560 20160116 1300.jpg",
-      "context": true,
-      "caption": "Tai-meshi, sea bream over rice",
-      "alt": "A round lunch box of sea bream over rice"
-    }
+  "candidates": [
+    "kushinagar-mahaparinirvana",
+    "kushinagar-ramabhar",
+    "kushinagar-matha-kuar",
+    "kushinagar-world-temples",
+    "kushinagar-museum",
+    "kushinagar-yama-cafe",
+    "kushinagar-dhabas",
+    "kushinagar-litti-chokha"
+  ],
+  "queries": {
+    "kushinagar-mahaparinirvana": [
+      "Parinirvana Temple Kushinagar",
+      "Mahaparinirvana Temple Kushinagar"
+    ],
+    "kushinagar-ramabhar": ["Ramabhar Stupa"],
+    "kushinagar-matha-kuar": ["Matha Kuar"],
+    "kushinagar-world-temples": [
+      "Wat Thai Kushinara",
+      "Kushinagar Thai temple",
+      "Kushinagar monastery"
+    ],
+    "kushinagar-museum": ["Kushinagar Museum", "Kushinagar ruins"],
+    "kushinagar-yama-cafe": ["Thukpa", "Kushinagar cafe"],
+    "kushinagar-dhabas": ["vegetarian thali Uttar Pradesh", "dhaba thali India"],
+    "kushinagar-litti-chokha": ["Litti chokha"]
   }
 }
