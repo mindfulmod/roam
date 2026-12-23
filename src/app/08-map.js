@@ -461,14 +461,15 @@ function dotStyle(p, isCity, focused = false) {
       see: themeColor('--teal-fill', '#c8501f'),
       edge: themeColor('--k-fff-b', '#ffffff'),
       hole: themeColor('--paper', '#f7f4ee'),
+      ring: themeColor('--ink', '#22201d'),
       phone: isMobile(),
     }),
     on = focused || saved(p.id),
     fill = on ? k.on : !isCity && (p.kind === 'eat' || p.kind === 'shop') ? k[p.kind] : k.see;
   return {
-    radius: (focused ? 9 : k.phone ? 7 : 6) + (on && !focused ? 1 : 0),
-    color: k.edge,
-    weight: 2,
+    radius: (focused ? 13 : k.phone ? 7 : 6) + (on && !focused ? 1 : 0),
+    color: focused ? k.ring : k.edge,
+    weight: focused ? 4 : 2,
     fillColor: fill,
     fillOpacity: 1,
     hole: on ? '' : k.hole,

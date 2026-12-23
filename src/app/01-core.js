@@ -262,6 +262,25 @@ new MutationObserver(() => {
 }).observe(document.documentElement, { childList: true, subtree: true });
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
+// A sideways row of chips rests with the picked one in view and the one before it whole beside it,
+// so the pick reads as one of a row and nothing is left half hidden. `first` is the row's first
+// choice, when something else (the story's Play) stays put at the start.
+function rowPickIntoView(chip, first = chip?.parentElement.firstElementChild) {
+  if (!chip || !first) return;
+  const row = chip.parentElement,
+    lead = chip === first ? chip : chip.previousElementSibling,
+    most = row.scrollWidth - row.clientWidth;
+  let left = lead.offsetLeft - first.offsetLeft;
+  // A short row cannot scroll that far: rest on the last choice it can start with, unless that
+  // would put the pick past the end.
+  if (left > most) {
+    const starts = [...row.children].map((c) => c.offsetLeft - first.offsetLeft),
+      fits = Math.max(0, ...starts.filter((x) => x <= most)),
+      end = chip.offsetLeft + chip.offsetWidth - row.offsetLeft;
+    left = end - fits <= row.clientWidth ? fits : most;
+  }
+  row.scrollLeft = left;
+}
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,

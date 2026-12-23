@@ -168,8 +168,7 @@ function renderFeel(tag, params, keep = false) {
       ? `<section class="feelrow fp-near"><div class="rowhead"><h2>Close to this</h2></div><div class="hrow feeltiles">${nearTiles.join('')}</div></section>`
       : '') +
     `${footer()}</div>`;
-  const on = $('.fp-months .active');
-  if (on) on.parentElement.scrollLeft = on.offsetLeft - 16;
+  rowPickIntoView($('.fp-months .active'));
 }
 
 // City page: its three feels as small picture links into their paths.
