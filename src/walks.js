@@ -98,7 +98,7 @@ const cmnShop = (id) =>
     cmnLive()
       .map((st) => st.d.kit[id.slice(3)]?.[2])
       .find(Boolean)) ||
-  '';
+  crcShop(id);
 // Today's walk for Next up; once it is done, or in the evening, tomorrow's.
 function cmnNext(today, mins) {
   for (const st of cmnLive()) {
@@ -275,8 +275,9 @@ function cmnNotes(st) {
     note('umbrella', `Rain on about ${wet} days in ${MONTHS_LONG[m - 1]}. Pack for wet feet.`);
   return out.join('');
 }
-function cmnRow({ id, ico, t, s, right, done, now }) {
-  return `<li class="${done ? 'done' : ''}${now ? ' now' : ''}"><button type="button" data-action="cmn-open" data-id="${id}"><i>${icon(done ? 'check' : ico)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span><time>${esc(now ? 'Today' : right)}</time>${done ? '<span class="sr-only">Done</span>' : ''}</button></li>`;
+// `act` is whose sheet the row opens (src/circuit.js draws with it too).
+function cmnRow({ id, act = 'cmn-open', ico, t, s, right, done, now }) {
+  return `<li class="${done ? 'done' : ''}${now ? ' now' : ''}"><button type="button" data-action="${act}" data-id="${id}"><i>${icon(done ? 'check' : ico)}</i><span><b>${esc(t)}</b><small>${esc(s)}</small></span><time>${esc(now ? 'Today' : right)}</time>${done ? '<span class="sr-only">Done</span>' : ''}</button></li>`;
 }
 function cmnPackHtml(st) {
   const { pack, kit } = st.d;

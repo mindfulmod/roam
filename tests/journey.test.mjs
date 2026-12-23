@@ -310,6 +310,63 @@ test('the walks are offered from the cities near them and in the search', async 
   const found = (q) => page.evaluate((x) => jnSearchHtml(x), q);
   assert.match(await found('kumano kodo'), /journey\/kumano/);
   assert.match(await found('88 temples'), /journey\/shikoku/);
-  assert.equal((await found('pilgrimage')).match(/href/g).length, 5);
+  assert.equal((await found('pilgrimage')).match(/href/g).length, 6);
+  await page.context().close();
+});
+
+test('the Buddhist circuit: India first, and the border said plainly for the other order', async () => {
+  const page = await walk('buddha', '', '2026-12-23T10:00:00');
+  assert.equal(await page.$('.jn-note.bad'), null);
+  await page.click('[data-action="crc-way"][data-id="life"]');
+  assert.match(await text(page, '.jn-note.bad'), /e-Visa doesn’t work at the Sunauli border/);
+  await page.click('[data-action="crc-way"][data-id="four"]');
+  await page.fill('#crc-from', '2027-11-01');
+  await page.click('[data-action="crc-plan"]');
+  await page.waitForSelector('.jn-plan a[href="#/trip"]');
+  const s = await trip(page);
+  assert.deepEqual(s.trip, ['bodh-gaya', 'varanasi', 'kushinagar', 'lumbini']);
+  assert.equal(s.startDate, '2027-11-01');
+  const before = await text(page, '.jn-before');
+  assert.match(before, /Nepal: visa on arrival/);
+  await page.click('.toast button');
+  await page.waitForSelector('[data-action="crc-plan"]');
+  assert.deepEqual((await trip(page)).trip, []);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('the Buddhist circuit joins a trip to India, and its places lead their first days', async () => {
+  const page = await walk('buddha', '', '2027-11-04T07:00:00', {
+    mine: { way: 'india' },
+    state: { trip: ['delhi', 'tokyo'], days: { delhi: 2, tokyo: 2 }, startDate: '2027-11-01' },
+  });
+  await page.click('[data-action="crc-plan"]');
+  await page.waitForSelector('.jn-plan a[href="#/trip"]');
+  assert.deepEqual((await trip(page)).trip, [
+    'delhi',
+    'bodh-gaya',
+    'varanasi',
+    'kushinagar',
+    'tokyo',
+  ]);
+  assert.match(await text(page, '#nu'), /Bodh Gaya: the awakening/);
+  const firsts = await page.evaluate(() =>
+    rdDayList()
+      .filter((d) => d.day?.rite)
+      .map((d) => d.items[0].id),
+  );
+  assert.deepEqual(firsts, [
+    'bodh-gaya-bodh-gaya-mahabodhi',
+    'varanasi-varanasi-sarnath',
+    'kushinagar-mahaparinirvana',
+  ]);
+  const twice = await page.evaluate(() => {
+    const all = rdDayList().flatMap((d) => (d.items || []).map((p) => p.id));
+    return all.length - new Set(all).size;
+  });
+  assert.equal(twice, 0, 'no place is planned twice');
+  await page.click('[data-action="nu-done"]');
+  await page.waitForFunction(() => !/the awakening/.test(document.querySelector('#nu')?.innerText));
+  assert.deepEqual(page.errors, []);
   await page.context().close();
 });
