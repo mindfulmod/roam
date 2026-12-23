@@ -356,3 +356,61 @@ test('home still opens when one of the trip’s cities will not load', async () 
   await page.waitForSelector('.home .hn-ticket');
   await context.close();
 });
+
+test('the Trip page opens with its own cities, and a city typed by its own name is found once the words come', async () => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await context.addInitScript(() =>
+    localStorage.setItem(
+      'roam-atlas-v1',
+      '{"trip":["tokyo","kyoto"],"days":{"tokyo":3,"kyoto":2}}',
+    ),
+  );
+  const page = await context.newPage(),
+    errors = [];
+  page.on('pageerror', (e) => errors.push(String(e.stack || e)));
+  let letWords;
+  const words = new Promise((r) => (letWords = r));
+  await page.route(/\/more\.[0-9a-f]+\.json/, (r) => words.then(() => r.continue()));
+  await page.goto(origin + '/#/trip');
+  await page.waitForSelector('.trippage .tripcities');
+  assert.equal(await page.evaluate(() => moreDone), false, 'it waited for every city');
+  for (const tab of ['cost', 'share', 'plan']) {
+    await page.click(`.triptabs [data-id="${tab}"]`);
+    await page.waitForTimeout(100);
+    assert.doesNotMatch(await page.innerText('.triptab'), /undefined|NaN/, tab);
+  }
+  // Seoul in its own letters: the picker looks again when the words of every city arrive.
+  await page.click('.tripcities [data-action="choose-cities"]');
+  const own = await page.evaluate(() =>
+    fetch('look/seoul.json')
+      .then((r) => r.json())
+      .then((x) => x.local.name),
+  );
+  await page.fill('#choose-city-search', own);
+  letWords();
+  await page.waitForFunction(() =>
+    /Seoul/.test(document.querySelector('#choose-city-list').innerText),
+  );
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('the calendar and planning pages open before the words of every city', async () => {
+  for (const [hash, ready] of [
+    ['#/calendar', '#app h1'],
+    ['#/choose', '#app h1'],
+    ['#/budget', '#app h1'],
+    ['#/guide', '#app h1'],
+  ]) {
+    const { page } = await signedIn(hash);
+    await page.waitForFunction(() => typeof codeDone !== 'undefined' && codeDone);
+    await page.waitForFunction(
+      (sel) => !document.querySelector('.skel-page') && document.querySelector(sel),
+      ready,
+    );
+    assert.equal(await page.evaluate(() => moreDone), false, hash + ' waited for every city');
+    assert.doesNotMatch(await page.innerText('#app'), /undefined|NaN/, hash);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+});
