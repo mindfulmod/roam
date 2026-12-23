@@ -45,22 +45,25 @@ GB a month ([pricing](https://supabase.com/pricing)). A hundred typical trips is
 | 1 | Someone without an account opens a photo address | The bucket is private and the signed-out role has no rights | Built, tested (also on a real Supabase) |
 | 2 | A member who is not on the trip guesses a trip or photo id | Row level security on the row and on the file; ids are random | Built, tested (also on a real Supabase) |
 | 3 | A viewer keeps a photo's address after it is hidden, or after they are removed | The file is checked against the same rule on every fetch | Built, tested (also on a real Supabase) |
-| 4 | A photo address is forwarded to someone else | Only short-lived signed addresses are issued (see "To build") | To build |
+| 4 | A photo address is forwarded to someone else | No forwardable address is ever made: the app fetches each photo with your own sign-in | Built, tested |
 | 5 | One traveller widens the audience alone | Each person can change only their own choice; the most private wins | Built, tested |
-| 6 | One traveller ends the trip early by editing its date, opening it to viewers | A trip that has not ended cannot be back-dated | Built, tested |
+| 6 | One traveller ends the trip early by editing its date, opening it to viewers | A trip that has not ended cannot be back-dated, and a day with a stop logged on it still counts as a day of the trip | Built, tested |
 | 7 | A new traveller joins and inherits an audience they never agreed to | They join on the most private setting and have approved no viewer | Built, tested |
 | 8 | A traveller leaves and a photo they hid reappears | A hide outlives the person who made it | Built, tested |
-| 9 | The photo carries its GPS position or the phone's details | No location column exists; the upload code must strip the file's hidden data | Table tested, upload to build |
+| 9 | The photo carries its GPS position or the phone's details | No location column exists; the photo is redrawn on the phone before it is sent, which drops the file's hidden data | Built, tested |
 | 10 | The person who runs the app browses private trips | Admins have no read access to trips, photos or files | Built, tested |
 | 11 | A future table or view is added without rules | The structure tests fail the pull request | Built, tested |
 | 12 | The all-powerful server key ends up in the app or the repo | It is never used in the browser; secret scanning on the repo | Practice, to set up |
 | 13 | A viewer screenshots or saves a photo | Nothing technical can stop this. It is why every traveller approves each viewer | Accepted |
-| 14 | A viewer's or traveller's account is taken over | Emailed sign-in codes; a "sign out everywhere" button; short sessions | To build |
+| 14 | A viewer's or traveller's account is taken over | Emailed sign-in codes, limited tries, and "Sign out everywhere" on the Account page. A signed-out phone is turned away within the hour | Built, tested |
 | 15 | Backups keep photos after they are deleted | Say so in the privacy page; backups roll off within the provider's window | To write |
 | 16 | A deleted photo's file is left behind | The app deletes file and row together; a daily sweep (`.github/workflows/sweep-photos.yml`) removes files more than a day old with no row, which covers leaving a trip, leaving Tandem Roads and deleted trips | Built, tested on a real Supabase |
 | 17 | Photos are cached by a shared computer or a CDN | Serve with `Cache-Control: private` and short-lived addresses | To build |
 | 18 | Someone uploads a huge or non-image file | The bucket accepts only JPEG and WebP up to 1.5 MB | Built (bucket settings) |
 | 19 | An illegal image is uploaded | Report button and the procedure in the privacy plan; no automatic scanning of private files yet | Open |
+| 20 | A traveller puts a different picture under someone else's photo | A file goes in only under your own photo, or one not added yet | Built, tested |
+| 21 | A web page sends a signed-in member to a stranger's invite link, making them friends | The app asks first, and says the name in the link is only what the link says | Built, tested |
+| 22 | Someone types an email at sign-in to learn whether that person is a member | Nothing yet: the sign-in service answers a member and a stranger differently. It gives away only that the email is a member's | Accepted |
 
 ## To build with the photo feature
 

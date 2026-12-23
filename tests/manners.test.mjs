@@ -37,9 +37,10 @@ test('Kyoto: Gion lanes first, shoes off, no calls on trains, the shrine steps',
 
 test('Manners tile opens the card, which holds the dress line the quick guide used to', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/bangkok?tab=arrival' });
-  await page.waitForSelector('#pr-manners');
+  await page.waitForSelector('#pr-manners', { state: 'attached' });
   assert.equal(await page.$('#qg-dress'), null);
   assert.equal(await page.isVisible('#qg-manners'), false);
+  await page.click('.pr-more > summary');
   await page.click('#pr-manners > summary');
   await page.waitForSelector('#qg-manners', { state: 'visible' });
   assert.match(await page.textContent('#qg-manners'), /Touching heads/);

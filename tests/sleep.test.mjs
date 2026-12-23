@@ -59,8 +59,9 @@ test('Practical tile: Tokyo on the trip has early light, warm nights and quieter
     state: JAPAN,
     hash: '#/city/tokyo?tab=arrival',
   });
-  await page.waitForSelector('#pr-sleep');
+  await page.waitForSelector('#pr-sleep', { state: 'attached' });
   assert.match(await page.textContent('#pr-sleep summary'), /Light 4:3\d am to 7 pm/);
+  await page.click('.pr-more > summary');
   await page.click('#pr-sleep summary');
   await page.waitForSelector('#qg-sleep', { state: 'visible' });
   const t = await page.textContent('#qg-sleep');

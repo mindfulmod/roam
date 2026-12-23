@@ -684,6 +684,8 @@ function cityMonthChanged() {
   if (note) note.innerHTML = monthEventsNote(c);
   const ev = $('#city-events');
   if (ev) ev.outerHTML = cityEvents(c);
+  // The Practical board picks its tiles by month too: a festival, beach weather, hazy air.
+  if ($('.pr-board')) prRedraw(c);
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action]');

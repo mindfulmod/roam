@@ -40,7 +40,8 @@ async function vwPullShared() {
         travellers: vwArr(t.travellers).slice(0, 12).map(vwWho),
         cover: tsId(t.cover),
       }));
-    const keep = new Set([...d.list.map((t) => t.id), ...d.seen.map((t) => t.id)]);
+    // The trip the plan on this phone is for stays: home asks for this before the list of trips.
+    const keep = new Set([...d.list.map((t) => t.id), ...d.seen.map((t) => t.id), S.with]);
     for (const id of Object.keys(d.trips))
       if (!keep.has(id) && !d.trips[id].fresh) delete d.trips[id];
   });

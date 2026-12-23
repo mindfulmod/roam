@@ -328,6 +328,29 @@ async function acctCheckCode(form) {
 }
 
 // ---------------------------------------------------------------- joining with an invite link
+// The invite is used only when you say so.
+function acctUseInvite(code) {
+  $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
+  acctFlowKeep(null);
+  bkRpc('finish_sign_in', { p_invite: code }).then((r) => {
+    acctForget();
+    const out = r.data || {},
+      name = out.friend?.name;
+    if (!r.ok) toast(bkProblem(r));
+    else if (out.invite === 'ok')
+      toast(`You and ${name || 'your friend'} are now friends.`, null, 6000);
+    else if (out.invite === 'already_friends')
+      toast(`You and ${name || 'your friend'} are already friends.`);
+    else if (out.invite === 'own')
+      toast('That is your own invite link. Send it to a friend.', null, 6000);
+    else toast('That invite link no longer works. Ask your friend for a new one.', null, 6000);
+    location.replace(
+      out.invite === 'ok' && BK_UUID.test(out.friend?.id || '')
+        ? '#/people/' + out.friend.id
+        : '#/feed',
+    );
+  });
+}
 function renderJoin(code, params) {
   headerActive('me');
   document.title = 'Join · Tandem Roads';
@@ -337,28 +360,12 @@ function renderJoin(code, params) {
       `<div class="wrap"><div class="empty">${icon('link')}<h2>This invite link is not complete.</h2><p>Part of it may have been cut off. Ask your friend to send it again.</p><a class="btn" href="#/">Explore places</a></div></div>`;
     return;
   }
-  // Already signed in: use the invite at once.
+  // Already signed in: ask first. Any page could send you here, and using a link makes whoever made
+  // it your friend. The name in the link is only what the link says.
   if (bkSignedIn()) {
-    $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
-    acctFlowKeep(null);
-    bkRpc('finish_sign_in', { p_invite: code }).then((r) => {
-      acctForget();
-      const out = r.data || {},
-        name = out.friend?.name;
-      if (!r.ok) toast(bkProblem(r));
-      else if (out.invite === 'ok')
-        toast(`You and ${name || 'your friend'} are now friends.`, null, 6000);
-      else if (out.invite === 'already_friends')
-        toast(`You and ${name || 'your friend'} are already friends.`);
-      else if (out.invite === 'own')
-        toast('That is your own invite link. Send it to a friend.', null, 6000);
-      else toast('That invite link no longer works. Ask your friend for a new one.', null, 6000);
-      location.replace(
-        out.invite === 'ok' && BK_UUID.test(out.friend?.id || '')
-          ? '#/people/' + out.friend.id
-          : '#/feed',
-      );
-    });
+    const who = acctFromName(params?.get('from'));
+    $('#app').innerHTML =
+      `<div class="wrap"><div class="empty">${icon('friends')}<h2>Be friends on Tandem Roads?</h2><p>${who ? `This link says it is from <strong>${esc(who)}</strong>.` : 'A friend’s invite link.'} Only say yes if someone you know sent it to you.</p><div class="actions"><button class="btn" data-action="acct-use-invite" data-code="${esc(code)}">Yes, be friends</button><a class="btn light" href="#/feed">Not now</a></div></div></div>`;
     return;
   }
   const f = acctFlow(),
@@ -567,7 +574,7 @@ function acctAccount() {
     return (
       `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div></header>` +
       acctLeavingNote(a) +
-      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Saved places stay</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div></section>` +
+      `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Saved places stay</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div><div class="soc-row"><span><strong>Lost a phone?</strong><small>Signs out every device within an hour</small></span><button class="btn small ghost" data-action="acct-signout" data-all="1">Sign out everywhere</button></div></section>` +
       `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><input id="acct-f-line" data-acct-field="line" maxlength="160" value="${esc(me.line)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><input id="acct-f-style" data-acct-field="style" maxlength="120" value="${esc(me.style.join(', '))}" autocomplete="off"><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
       `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">${icon('link')} Invite links only</p>${
         acctNeeds().length
@@ -777,7 +784,9 @@ document.addEventListener('click', async (e) => {
   } else if (a === 'acct-invite') {
     if (bkSignedIn()) acctInviteSheet(BK_UUID.test(b.dataset.trip || '') ? b.dataset.trip : '');
     else location.hash = '#/signin';
-  } else if (a === 'acct-make-invite') acctMakeInvite();
+  } else if (a === 'acct-use-invite' && acctInviteCode(b.dataset.code))
+    acctUseInvite(b.dataset.code);
+  else if (a === 'acct-make-invite') acctMakeInvite();
   else if (a === 'acct-share-invite') {
     const url = $('#acct-link')?.value;
     if (url)
@@ -796,10 +805,20 @@ document.addEventListener('click', async (e) => {
     }
   } else if (a === 'acct-signout') {
     // Changes to a shared trip that have not gone yet: say so first (tlgroup.js).
-    if (tsWaiting() && !b.dataset.sure) return tgSignOutAsk();
+    const all = Boolean(b.dataset.all);
+    if (tsWaiting() && !b.dataset.sure) return tgSignOutAsk(all);
     closeModal();
-    await bkSignOut();
-    toast('Signed out. Your saved places and trip are still here.');
+    if (all) {
+      const r = await bkSignOutAll();
+      if (!r.ok) return toast(`Not signed out anywhere yet. ${bkProblem(r)}`, null, 6000);
+    } else await bkSignOut();
+    toast(
+      all
+        ? 'Signed out here. Your other devices follow within the hour.'
+        : 'Signed out. Your saved places and trip are still here.',
+      null,
+      all ? 6000 : 3500,
+    );
     location.hash = '#/';
     route();
   } else if (a === 'acct-person-more' && id) acctPersonMore(id);

@@ -129,8 +129,16 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
   const openOf = (trip) =>
     ORDER[Math.min(...actives(trip).map((x) => ORDER.indexOf(choice(trip, x.account_id))), 2)];
   const over = (trip) => {
-    const e = trips.get(trip)?.ends_on;
-    return Boolean(e) && e < now().slice(0, 10);
+    // As private.trip_over has it: the end date and the last day with a stop have both passed,
+    // where the day ends last.
+    const e = trips.get(trip)?.ends_on,
+      day = (h) => new Date(at() + h * 36e5).toISOString().slice(0, 10),
+      last = day(-12);
+    return (
+      Boolean(e) &&
+      e < last &&
+      ![...stops.values()].some((s) => s.trip_id === trip && s.day >= last && s.day <= day(24))
+    );
   };
   const lettingIn = (trip) =>
     openOf(trip) === 'viewers_live' || (openOf(trip) === 'viewers_after' && over(trip));
@@ -258,7 +266,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
           item: i.id,
           answered: vs.map((v) => v.account_id).sort(),
           lowest:
-            vs.length >= 2 && (all || !isOpenPoll(i))
+            (vs.length >= 2 && all) || (vs.length >= 3 && !isOpenPoll(i))
               ? opts.find((o) => vs.some((v) => v.option_id === o.id))?.id || null
               : null,
         };
@@ -492,6 +500,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       if (!own && said && !(it.kind === 'question' && Object.keys(body).every((k) => k === 'done')))
         return [403, { code: '42501', message: 'Only whoever added this can change it' }];
       if (it.secret && body.secret === false) return no('A secret poll stays secret');
+      if (it.secret && 'closes_at' in body && !isOpenPoll(it))
+        return no('A secret poll that has closed stays closed. Ask a new one instead');
       if (body.owner_id && !traveller(body.owner_id, it.trip_id))
         return no('Only someone on the trip can take this on');
       if (body.decided && isOpenPoll({ ...it, ...body }))
@@ -1094,7 +1104,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         200,
         {
           invites: travellers
-            .filter((x) => x.account_id === me && x.status === 'invited')
+            .filter(
+              (x) => x.account_id === me && x.status === 'invited' && !hasBlocked(me, x.invited_by),
+            )
             .map((x) => ({
               trip: x.trip_id,
               title: trips.get(x.trip_id).title,
@@ -1192,7 +1204,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       const x = travellers.find(
         (t) => t.trip_id === a.p_trip && t.account_id === me && t.status === 'invited',
       );
-      if (!x) return [403, { code: '42501', message: 'No invite to accept' }];
+      if (!x || hasBlocked(me, x.invited_by))
+        return [403, { code: '42501', message: 'No invite to accept' }];
       if (!rpc.trip_needs(me)[1].invites.find((i) => i.trip === a.p_trip).ready)
         return [
           403,
@@ -1430,6 +1443,14 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       for (const v of [...viewers])
         if (v.viewer_id === body.blocked_id && traveller(me, v.trip_id))
           unview(v.trip_id, v.viewer_id);
+      for (let i = approvals.length - 1; i >= 0; i--)
+        if (approvals[i].traveller_id === me && approvals[i].invitee_id === body.blocked_id)
+          approvals.splice(i, 1);
+      for (let i = travellers.length - 1; i >= 0; i--) {
+        const x = travellers[i];
+        if (x.status === 'invited' && x.invited_by === me && x.account_id === body.blocked_id)
+          travellers.splice(i, 1);
+      }
       return [201, null];
     }
     if (table === 'blocks' && method === 'DELETE') {
@@ -1876,6 +1897,9 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       me = access.get(token);
     if (p === '/auth/v1/logout') {
       access.delete(token);
+      if (url.searchParams.get('scope') === 'global')
+        for (const list of [access, refresh])
+          for (const [k, id] of list) if (id === me) list.delete(k);
       return send(204, null);
     }
     if (!me || !byId(me)) return send(401, { code: 'PGRST301', message: 'JWT expired' });
@@ -1945,6 +1969,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     picks,
     marks,
     spends,
+    days,
+    stays,
     offline,
     lose,
     // A trip made directly, with these members already travelling on it. Returns its id.

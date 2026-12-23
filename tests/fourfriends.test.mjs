@@ -146,6 +146,14 @@ test('the run-up: friends are asked from the plan, and the one who joins has it 
   await tap(s, '[data-action="tg-join"]');
   // The plan is on Sam's phone too, so the days of the trip will work there.
   await s.waitForFunction(() => S.trip.length === 3 && S.startDate === '2027-07-10' && S.with);
+  // Cleared on purpose, it stays cleared until they ask for it.
+  await s.evaluate(async () => {
+    const [trip, was] = [S.with, { ...S }];
+    Object.assign(S, { trip: [], with: '' });
+    await plPull(trip);
+    if (S.trip.length) throw new Error('the plan came back by itself');
+    Object.assign(S, was);
+  });
   // An idea of Alex's goes onto a day from the Together tab.
   await a.evaluate(() => plSuggest(S.with, 'kyoto-fushimi'));
   await a.evaluate(() => tsPush());

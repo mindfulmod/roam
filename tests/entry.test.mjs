@@ -44,8 +44,8 @@ test('city page: Singapore card with the arrival form and gum left at home', asy
     await page.getAttribute('.en-form a', 'href'),
     'https://eservices.ica.gov.sg/sgarrivalcard/',
   );
-  // Its tile is in Before you go, ahead of Arriving with Getting in.
-  assert.ok(Boolean(await page.$('.pr-phase:has(#pr-entry) ~ .pr-phase #pr-arrive')));
+  // Its tile is one of the shown ones; Getting in waits in the list until Singapore is on a trip.
+  assert.ok(Boolean(await page.$('.pr-main:has(#pr-entry) ~ .pr-more #pr-arrive')));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.deepEqual(page.errors, []);
 });

@@ -670,10 +670,10 @@ function tgWake(trip) {
 }
 
 // ---------------------------------------------------------------- signing out with changes waiting
-function tgSignOutAsk() {
+function tgSignOutAsk(all = false) {
   const n = tsWaiting();
   showModal(
-    `<div class="modalcontent"><h2 id="modal-heading">${n} ${n === 1 ? 'change has' : 'changes have'} not been sent yet</h2><p class="lead">They stay on this phone and go as soon as you sign in again with signal. Everyone else’s photos and words are removed from this phone when you sign out.</p><div class="actions"><button class="btn" data-action="close-modal">Stay signed in</button><button class="btn ghost" data-action="acct-signout" data-sure="1">Sign out anyway</button></div></div>`,
+    `<div class="modalcontent"><h2 id="modal-heading">${n} ${n === 1 ? 'change has' : 'changes have'} not been sent yet</h2><p class="lead">They stay on this phone and go as soon as you sign in again with signal. Everyone else’s photos and words are removed from this phone when you sign out.</p><div class="actions"><button class="btn" data-action="close-modal">Stay signed in</button><button class="btn ghost" data-action="acct-signout" data-sure="1"${all ? ' data-all="1"' : ''}>${all ? 'Sign out everywhere' : 'Sign out anyway'}</button></div></div>`,
     'Changes not sent yet',
   );
 }
@@ -773,6 +773,7 @@ document.addEventListener('click', async (ev) => {
     const r = await bkRemove('trip_travellers', `trip_id=eq.${trip}&account_id=eq.${me}`);
     if (!r.ok) return toast(bkProblem(r));
     closeModal('user');
+    tsOffTrip(trip, tsStore()?.trips[trip]);
     tsEdit((d) => {
       delete d.trips[trip];
       d.list = d.list.filter((x) => x.id !== trip);

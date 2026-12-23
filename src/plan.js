@@ -230,7 +230,8 @@ async function plPull(trip) {
     t0 = Date.now(),
     r = await bkRpc('trip_plan', { p_trip: trip, p_version: have ? have.version : null });
   if (!r.ok) return false;
-  const j = r.data;
+  const j = r.data,
+    was = tsStore()?.trips[trip];
   let before = null;
   tsEdit((d) => {
     if (j === null) {
@@ -246,7 +247,8 @@ async function plPull(trip) {
     before = t.plan || null;
     t.plan = plClean(j);
   });
-  plAdopt(trip);
+  if (j === null) tsOffTrip(trip, was);
+  else plAdopt(trip);
   plCameBack(trip, before);
   dyCameBack(trip, before);
   splAway(trip);
@@ -312,6 +314,8 @@ function plAdopt(trip) {
   const p = plStored(trip),
     cities = (p?.route?.cities || []).filter((c) => validCity(c.city)),
     { ends } = p?.trip || {};
+  // Once only: a plan somebody cleared from their phone does not come back by itself.
+  if (tsStore().trips[trip]?.adopted) return;
   if (S.with || S.trip.length || !cities.length || (ends && ends < tlToday())) return;
   S.trip = cities.map((c) => c.city);
   for (const c of cities) S.days[c.city] = c.days;
@@ -319,6 +323,7 @@ function plAdopt(trip) {
   S.with = trip;
   tsEdit((d) => {
     d.trips[trip].routeSig = plRouteSig(plRouteOfPhone());
+    d.trips[trip].adopted = true;
   });
   persist();
   if (location.hash === `#/plan/${trip}`) {

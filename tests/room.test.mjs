@@ -24,9 +24,10 @@ const JAPAN = {
 
 test('Practical card: Kyoto has its tax, passport, the key box and Japanese rooms', async () => {
   const page = await openApp(browser, origin, { state: JAPAN, hash: '#/city/kyoto?tab=arrival' });
-  await page.waitForSelector('#pr-room');
+  await page.waitForSelector('#pr-room', { state: 'attached' });
   assert.match(await page.textContent('#pr-room summary'), /In 3 pm · out 10 am/);
   assert.match(await page.textContent('#pr-room summary'), /City tax ¥200–¥10,000/);
+  await page.click('.pr-more > summary');
   await page.click('#pr-room summary');
   await page.waitForSelector('#qg-room', { state: 'visible' });
   const t = await page.textContent('#qg-room');
