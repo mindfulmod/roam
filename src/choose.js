@@ -782,8 +782,7 @@ function renderSuggest(query) {
   const list = searchSuggest(query);
   el.hidden = plain(query).length < 2;
   // Looking for the pilgrimage itself: its plan leads (src/journey.js).
-  const doors =
-    /\b(hajj?|umrah?|pilgrim)/i.test(query) && typeof jnDoors === 'function' ? jnDoors() : '';
+  const doors = typeof jnSearchHtml === 'function' ? jnSearchHtml(query) : '';
   el.innerHTML =
     list.length || doors
       ? doors +

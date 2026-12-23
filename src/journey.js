@@ -189,11 +189,11 @@ function jnNeeds(st, s) {
     .filter((k) => !(no && k === 'umbrella'))
     .map((k) => ({ id: 'rk-' + k, ico: jnData().kit[k][0], t: jnSpell(jnData().kit[k][1]) }));
 }
-const jnShop = (id) => (id.startsWith('rk-') ? jnData()?.kit[id.slice(3)]?.[2] || '' : '');
+const jnShop = (id) => (id.startsWith('rk-') ? jnData()?.kit[id.slice(3)]?.[2] || '' : cmnShop(id));
 // The rite as a Next up line: { id, title, ico, way | at, go, needs, rite } or null.
 function jnNext(today, mins) {
   const st = jnLive();
-  if (!st) return null;
+  if (!st) return cmnNext(today, mins);
   const f = jnFind(st, today, mins);
   if (!f) return null;
   const line = (x) => ({
@@ -224,7 +224,7 @@ function jnNext(today, mins) {
 // The day plan on the days of the rites: the rite's place and name, not sightseeing. A day someone
 // set by hand keeps their stops. Called by citySchedule (src/app/06-trip.js).
 function jnSchedule(c, sch) {
-  if (c.id !== 'mecca') return null;
+  if (c.id !== 'mecca') return cmnSchedule(c, sch);
   const st = jnLive();
   if (!st?.at) return null;
   const j = jnData()[st.id],
@@ -278,7 +278,7 @@ function jnEntry(c) {
 // Ready to go: one row, with what is next on the list.
 function jnReadyRow() {
   const st = jnLive();
-  if (!st) return null;
+  if (!st) return cmnReadyRow();
   const list = jnBefore(st),
     left = list.filter((x) => !st.tick[x.id]),
     late = left.find((x) => x.late),
@@ -302,35 +302,40 @@ function jnReadyRow() {
 
 // ---------------------------------------------------------------- before you go
 function jnBefore(st) {
+  const land = st.at && st.med === 'first' ? tpShift(st.at, -JN_MED) : st.at;
+  const list = jnData()
+    [st.id].before.filter((x) => (!x.w || st.who !== 'man') && (!x.m || st.med !== 'no'))
+    .map((x) => [x, x.date ? st.y?.[x.date] : land && tpShift(land, -x.by)]);
+  return jnDated(list, land);
+}
+// Each thing to do beforehand with its date in words: `date` in the data opens then, `by` is due.
+function jnDated(list, start) {
   const today = tlToday(),
     opt = { day: 'numeric', month: 'short' };
-  return jnData()
-    [st.id].before.filter((x) => (!x.w || st.who !== 'man') && (!x.m || st.med !== 'no'))
-    .map((x) => {
-      const land = st.at && st.med === 'first' ? tpShift(st.at, -JN_MED) : st.at,
-        date = x.date ? st.y?.[x.date] : land && tpShift(land, -x.by),
-        over = land && today >= land;
-      if (!date) return { ...x, when: x.date ? 'date not announced yet' : '' };
-      const n = tpDays(today, date),
-        long = date.slice(0, 4) !== today.slice(0, 4) ? { ...opt, year: 'numeric' } : opt;
-      if (x.date)
-        return {
-          ...x,
-          when: n > 1 ? `opens ${stDate(date, long)}` : n === 1 ? 'opens tomorrow' : 'open now',
-        };
-      return { ...x, when: `by ${stDate(date, long)}`, late: n < 0 && !over };
-    });
+  return list.map(([x, date]) => {
+    if (!date) return { ...x, when: x.date ? 'date not announced yet' : '' };
+    const n = tpDays(today, date),
+      long = date.slice(0, 4) !== today.slice(0, 4) ? { ...opt, year: 'numeric' } : opt;
+    if (x.date)
+      return {
+        ...x,
+        when: n > 1 ? `opens ${stDate(date, long)}` : n === 1 ? 'opens tomorrow' : 'open now',
+      };
+    return { ...x, when: `by ${stDate(date, long)}`, late: n < 0 && today < start };
+  });
 }
-const jnLinks = (keys) =>
+const jnLinks = (keys, src = jnData().src) =>
   `<p class="jn-src">${(keys || [])
-    .map((k) => jnData().src[k])
+    .map((k) => src[k])
     .map(([t, u]) => external(u, `${esc(t)} ↗`))
     .join('')}</p>`;
-function jnBeforeHtml(st) {
-  return jnBefore(st)
+const jnBeforeHtml = (st) => jnRowsHtml(jnBefore(st), st.tick, 'jn', jnData().src);
+// `pre` names whose ticks they are (the Camino draws its own, src/camino.js).
+function jnRowsHtml(list, ticked, pre, src) {
+  return list
     .map(
       (x) =>
-        `<details class="rd-row jn-row${st.tick[x.id] ? ' done' : ''}${x.late && !st.tick[x.id] ? ' warn' : ''}" data-keep="jn-${x.id}"><summary><label class="tick rd-tick"><input type="checkbox" data-jn-tick="${x.id}" aria-label="${esc(x.t)} done" ${st.tick[x.id] ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(x.ico)}</span><span class="qg-main"><span class="qg-top"><h3>${esc(x.t)}</h3>${x.late && !st.tick[x.id] ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(x.s)}${x.when ? ` · <b class="nowrap">${esc(x.when)}</b>` : ''}</span></span>${icon('down')}</summary><div class="qg-more">${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}${x.url ? external(x.url, `${esc(x.go)} ↗`, 'btn light small') : ''}${x.src ? jnLinks(x.src) : ''}</div></details>`,
+        `<details class="rd-row jn-row${ticked[x.id] ? ' done' : ''}${x.late && !ticked[x.id] ? ' warn' : ''}" data-keep="${pre}-${x.id}"><summary><label class="tick rd-tick"><input type="checkbox" data-${pre}-tick="${x.id}" aria-label="${esc(x.t)} done" ${ticked[x.id] ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(x.ico)}</span><span class="qg-main"><span class="qg-top"><h3>${esc(x.t)}</h3>${x.late && !ticked[x.id] ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(x.s)}${x.when ? ` · <b class="nowrap">${esc(x.when)}</b>` : ''}</span></span>${icon('down')}</summary><div class="qg-more">${x.p.map((p) => `<p>${esc(p)}</p>`).join('')}${x.url ? external(x.url, `${esc(x.go)} ↗`, 'btn light small') : ''}${x.src ? jnLinks(x.src, src) : ''}</div></details>`,
     )
     .join('');
 }
@@ -649,6 +654,7 @@ function jnPlanHtml(st) {
   return `<button type="button" class="btn" data-action="jn-plan">${icon('calendar')} ${st.on ? 'Update my trip' : 'Put it on my trip'}</button><small>${esc(tpRange(t.startDate, tpShift(t.startDate, Object.values(t.days).reduce((a, b) => a + b, 0) + t.trip.length - 2)))} · Today then guides you rite by rite</small>`;
 }
 function renderJourney(id, params, keep = null) {
+  if (id === 'camino') return renderCamino(params, keep);
   if (!JN_IDS.includes(id)) return void (location.hash = '#/journey/hajj');
   headerActive('trip');
   if (
@@ -698,20 +704,34 @@ function jnRedraw(focus) {
   window.scrollTo({ top: y, behavior: 'instant' });
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
-// The doors to it: Mecca's and Medina's pages, the pilgrimage feel, and a search for either word.
-function jnDoors() {
-  return `<nav class="jn-doors" aria-label="Plan a pilgrimage">${[
-    ['hajj', 'Plan Hajj', 'Booking, days, rites'],
-    ['umrah', 'Plan Umrah', 'Permit, rites, packing'],
-  ]
-    .map(
-      ([id, t, s]) =>
-        `<a href="#/journey/${id}">${icon('dome')}<span><b>${t}</b><small>${s}</small></span>${icon('arrow')}</a>`,
-    )
+// The doors to them: on their cities' pages, on the pilgrimage feel, and in the search on Explore.
+const JN_DOORS = {
+  hajj: ['dome', 'Plan Hajj', 'Booking, days, rites'],
+  umrah: ['dome', 'Plan Umrah', 'Permit, rites, packing'],
+  camino: ['walk', 'Walk the Camino', 'Stages, stamps, beds'],
+};
+const jnDoors = (ids = Object.keys(JN_DOORS)) =>
+  `<nav class="jn-doors" aria-label="Plan a pilgrimage">${ids
+    .map((id) => {
+      const [ico, t, s] = JN_DOORS[id];
+      return `<a href="#/journey/${id}">${icon(ico)}<span><b>${t}</b><small>${s}</small></span>${icon('arrow')}</a>`;
+    })
     .join('')}</nav>`;
+const jnCityHtml = (c) =>
+  ['mecca', 'medina'].includes(c.id)
+    ? jnDoors(['hajj', 'umrah'])
+    : c.id === CMN_CITY
+      ? jnDoors(['camino'])
+      : '';
+// What a search is asking for: "hajj", "camino", or any pilgrimage.
+function jnSearchHtml(q) {
+  if (/\b(hajj?|umrah?)\b/i.test(q)) return jnDoors(['hajj', 'umrah']);
+  if (/\b(camino|compostela|santiago de|way of st)/i.test(q)) return jnDoors(['camino']);
+  return /\bpilgrim/i.test(q) ? jnDoors() : '';
 }
-const jnCityHtml = (c) => (['mecca', 'medina'].includes(c.id) ? jnDoors() : '');
 
+const jnReplaceHtml = (action, name) =>
+  `<div class="modalcontent"><h2 id="modal-heading">Take the place of ${esc(listNames(S.trip.map((x) => C[x].name)))}?</h2><p>One plan is kept at a time. You can undo it right after.</p><div class="actions"><button class="btn" data-action="${action}">Yes, plan ${esc(name)}</button><button class="btn light" data-action="close-modal">Keep it</button></div></div>`;
 function jnPlan(id) {
   const st = jnState(id),
     t = jnTrip(st);
@@ -760,10 +780,7 @@ document.addEventListener('click', (e) => {
   if (action === 'jn-plan') {
     // One plan lives on the phone at a time: say whose place it takes.
     if (!S.trip.length || jnAll().on === page) return jnPlan(page);
-    return showModal(
-      `<div class="modalcontent"><h2 id="modal-heading">Take the place of ${esc(listNames(S.trip.map((x) => C[x].name)))}?</h2><p>One plan is kept at a time. You can undo it right after.</p><div class="actions"><button class="btn" data-action="jn-plan-yes">Yes, plan ${jnData()[page].name}</button><button class="btn light" data-action="close-modal">Keep it</button></div></div>`,
-      'Your trip',
-    );
+    return showModal(jnReplaceHtml('jn-plan-yes', jnData()[page].name), 'Your trip');
   }
   if (action === 'jn-plan-yes') return jnPlan(page);
   if (!jnOpen) return;

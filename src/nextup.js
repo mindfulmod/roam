@@ -186,7 +186,7 @@ function nuHtml() {
   clearTimeout(nuTick);
   nuTick = setTimeout(nuRefresh, 60e3 - (Date.now() % 60e3) + 50);
   if (!e) return `<div class="nu" id="nu">${pouch(true)}</div>`;
-  const far = e.at >= 1440,
+  const far = e.far || e.at >= 1440,
     leave = e.by != null && e.at > mins,
     words =
       e.at == null
