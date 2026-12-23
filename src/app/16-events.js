@@ -511,7 +511,9 @@ iconFill();
 hsLaunch();
 acctOpen();
 if (moreDone) leafletSetup();
-else if (!lightPage()) loadMore().catch(() => {});
+// Home on a device never used before draws without either, so both can start at once.
+else if (!lightPage() || (!location.hash.replace(/^#\/?/, '') && deviceBare()))
+  loadMore().catch(() => {});
 route();
 motionStart();
 if (!storageOK)

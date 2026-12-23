@@ -217,10 +217,10 @@ test('a shared trip from the plan: the phone’s log moves in, a friend is invit
   await done(a, b);
 });
 
-// A slow phone gets the late file (the shared trips' code) after the first fetch of your trips is
-// due, 600 ms in: that fetch waits for it instead of failing, and the Trip tab still finds your
+// A slow phone gets the late file (the shared trips' code) after your trips were first asked for, as
+// the app opens: the answer waits for it instead of failing, and the Trip tab still finds your
 // trips (the old run had a ReferenceError and skipped fetching for two minutes; seen in CI).
-test('a slow phone: the first fetch of shared trips waits for the code that reads them', async () => {
+test('a slow phone: shared trips are asked for at once, and kept for the code that reads them', async () => {
   const { fake, alex } = friends();
   fake.trip('Japan', DAY, '2027-07-20', [alex]);
   const page = await openApp(browser, origin, {
@@ -240,11 +240,11 @@ test('a slow phone: the first fetch of shared trips waits for the code that read
   fake.calls.length = 0;
   // The page's load event waits for the held file, so only wait for the new page to start.
   await page.reload({ waitUntil: 'commit' });
+  await until(fetched, 'the shared trips were not asked for as the app opened');
   await page.waitForTimeout(1200);
-  assert.ok(!fetched(), 'trips were fetched before the code that reads them');
+  assert.equal(await page.evaluate(() => codeDone), false);
   release();
   await page.waitForFunction(() => moreDone);
-  await until(fetched, 'the shared trips were never fetched');
   await page.waitForFunction(
     () => document.querySelector('.nav a[data-nav="trip"]')?.getAttribute('href') !== '#/trip',
   );
