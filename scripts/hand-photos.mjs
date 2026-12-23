@@ -10,7 +10,7 @@
 //      file into data/photos.json with full credits. `local: true` saves a whole copy (longer
 //      side at most 960 px, real shape) to images/photos/<id>.webp, like the guide's own photos.
 //      Picked places come off the fill-photos skip list.
-//   3. "look": [placeId, ...] draws the photos those places have now, 36 to a sheet
+//   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
 //
@@ -456,11 +456,11 @@ if (want.length) {
 if (request.look?.length) {
   sharp ||= (await import('sharp')).default;
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
-  const W = 250,
-    H = 167,
-    FOOT = 32,
-    COLS = 6,
-    ROWS = 6;
+  const W = 240,
+    H = 160,
+    FOOT = 30,
+    COLS = 8,
+    ROWS = 9;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   for (let s = 0; s * COLS * ROWS < request.look.length; s++) {
     const tiles = [];
@@ -469,7 +469,7 @@ if (request.look?.length) {
       const ph = photos[id];
       const left = (i % COLS) * (W + 4);
       const top = Math.floor(i / COLS) * (H + FOOT);
-      const words = `<svg width="${W}" height="${FOOT}"><text x="2" y="12" font-size="12" font-weight="bold" font-family="sans-serif">${i + 1}. ${esc((p?.name || id).slice(0, 34))}</text><text x="2" y="26" font-size="10" font-family="sans-serif">${esc(id.slice(0, 40))}${ph?.context ? ' [stand-in]' : ''}</text></svg>`;
+      const words = `<svg width="${W}" height="${FOOT}"><text x="2" y="12" font-size="12" font-weight="bold" font-family="sans-serif">${i + 1}. ${esc((p?.name || id).slice(0, 34))}</text><text x="2" y="26" font-size="10" font-family="sans-serif">${ph?.context ? '[stand-in] ' : ''}${esc(`${p?.city || ''} · ${ph?.title || ''}`.slice(0, 44))}</text></svg>`;
       tiles.push({ input: Buffer.from(words), left, top: top + H });
       try {
         const d = ph.data;
