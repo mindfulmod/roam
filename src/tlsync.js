@@ -63,7 +63,8 @@ function tsEdit(fn) {
   const id = bkMyId(),
     d = tsLoad(id);
   if (!d) return false;
-  const out = fn(d);
+  const was = Object.entries(d.trips).filter(([, t]) => !t.planGone),
+    out = fn(d);
   try {
     localStorage.setItem(TS_KEY + id, JSON.stringify(d));
   } catch {
@@ -71,7 +72,23 @@ function tsEdit(fn) {
     toast('This phone would not save the change. Free some space and try again.');
     return false;
   }
+  for (const [trip, t] of was) if (!d.trips[trip] || d.trips[trip].planGone) tsOffTrip(trip, t);
   return out === undefined ? true : out;
+}
+// Off a trip, or signed out: where your friends sleep goes from this phone's plan (dayplan.js put
+// it there and noted what it took). A stay you set or changed yourself is yours, and stays.
+function tsOffTrip(trip, t, left = true) {
+  let changed = false;
+  for (const [city, sig] of Object.entries(t.stayTook || {}))
+    if (S.stays[city] && JSON.stringify(S.stays[city]) === sig) {
+      delete S.stays[city];
+      changed = true;
+    }
+  if (left && S.with === trip) {
+    S.with = '';
+    changed = true;
+  }
+  if (changed) persist();
 }
 addEventListener('storage', (e) => {
   if (e.key && e.key === TS_KEY + bkMyId()) {
@@ -1172,6 +1189,7 @@ async function tsBringLocal(trip, stops) {
 function tsSignedOut(id) {
   try {
     const d = tsLoad(id);
+    for (const [trip, t] of Object.entries(d?.trips || {})) tsOffTrip(trip, t, false);
     if (d && (d.outbox.length || d.stuck.length))
       localStorage.setItem(
         TS_KEY + id,

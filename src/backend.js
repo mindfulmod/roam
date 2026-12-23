@@ -188,6 +188,14 @@ async function bkVerify(email, code) {
   if (s) bkKeep(s);
   return s ? { ok: true } : { ok: false, problem: bkProblem(r.ok ? { status: 500 } : r) };
 }
+// Everywhere: every phone and browser you are signed in on, for one that is lost. Only this one is
+// forgotten here, and only once the service has said yes; the others are turned away when their
+// hour-long pass runs out.
+async function bkSignOutAll() {
+  const r = await bkAuthed('/auth/v1/logout?scope=global', { method: 'POST' });
+  if (r.ok) bkSignedOut('user');
+  return r;
+}
 async function bkSignOut() {
   const token = bkSession?.access_token;
   bkSignedOut('user');

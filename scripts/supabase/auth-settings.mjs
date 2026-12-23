@@ -24,6 +24,8 @@ export const AUTH = {
   mailer_otp_length: 6,
   smtp_max_frequency: 60,
   rate_limit_email_sent: 30,
+  // Codes tried, per address on the internet every five minutes, so nobody guesses six digits.
+  rate_limit_verify: 30,
   jwt_exp: 3600,
   refresh_token_rotation_enabled: true,
   security_refresh_token_reuse_interval: 10,
