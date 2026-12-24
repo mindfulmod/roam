@@ -1,0 +1,1365 @@
+/* ==========================================================================
+   A trip story as a road (Dec 2026). Each day is a two-lane road running down the page from its
+   own milestone; stops are the stones along it, photos are whole prints with a cut edge, a new
+   city opens on its drawn skyline. Played, it is an album: the live map on top, a page below, and
+   the road between them. The map keeps its size and nothing stands on it but the route.
+   Colours come from the theme tokens and the day's own colour (--day).
+   ========================================================================== */
+.story-page,
+.st-tap,
+.st-sheet {
+  /* The road's centre line, painted across or down. */
+  --dash-x: linear-gradient(90deg, #f7f4ee 0 58%, transparent 0);
+  --tarmac: #2a2724;
+}
+:root[data-theme='dark'] :is(.story-page, .st-tap, .st-sheet) {
+  --tarmac: #59534b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.story-page, .st-tap, .st-sheet) {
+    --tarmac: #59534b;
+  }
+}
+
+/* ---------------------------------------------------------------- Milestones */
+.st-num,
+.st-daystone,
+.st-pin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: var(--r-stone);
+  /* White numbers need a deeper shade than the lighter day colours have. */
+  background: color-mix(in srgb, var(--day) 76%, #1d1a17);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.st-num {
+  width: 24px;
+  height: 25px;
+  padding-top: 2px;
+}
+.st-pin {
+  width: 22px;
+  height: 23px;
+  margin: 3px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px #0006;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.st-pin.dim {
+  opacity: 0.45;
+}
+.st-pin.active {
+  transform: scale(1.5);
+  box-shadow: 0 2px 8px #0007;
+}
+/* Zoomed out, stops shrink to small stones and the city labels take over. */
+.story-mapbox.far .st-pin {
+  width: 10px;
+  height: 11px;
+  margin: 9px;
+  border-width: 1.5px;
+  font-size: 0;
+}
+.story-mapbox.far .st-pin.active {
+  transform: scale(1.3);
+}
+.st-citydot {
+  box-sizing: border-box;
+  width: 18px;
+  height: 20px;
+  border-radius: var(--r-stone);
+  background: var(--day);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px #0007;
+  cursor: pointer;
+}
+.st-lane-in {
+  animation: st-lane-in 0.3s ease-out both;
+  animation-delay: calc(var(--k, 0) * 0.14s + 0.85s);
+}
+@keyframes st-lane-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Prints */
+.st-print {
+  position: relative;
+  display: block;
+  box-sizing: content-box;
+  width: calc(100% - 14px);
+  aspect-ratio: var(--r, 1.333);
+  border: 7px solid var(--mat);
+  border-image: var(--edge-print);
+}
+.st-print > :is(img, .nophoto) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 1px;
+  object-fit: cover;
+  background-color: var(--sand, var(--line));
+  filter: var(--photo-filter);
+}
+
+/* ---------------------------------------------------------------- The cover's route */
+.st-ribbon li {
+  padding-top: 27px;
+}
+.st-ribbon li::before {
+  top: 13px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 0;
+  background:
+    var(--dash-x) 4px 50% / 12px 1.2px repeat-x,
+    var(--tarmac);
+}
+.st-ribbon li:last-child::before {
+  display: block;
+  right: auto;
+  width: 22px;
+}
+.st-ribbon i {
+  top: 0;
+  left: 3px;
+  width: 14px;
+  height: 17px;
+  border: 0;
+  border-radius: 7px 7px 1px 1px;
+  background: color-mix(in srgb, var(--day) 84%, #1d1a17);
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+/* ---------------------------------------------------------------- The trip's sums */
+.st-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 26px;
+  margin-bottom: 24px;
+}
+.st-miles {
+  display: flex;
+  gap: 10px;
+  padding: 0 10px 7px;
+  /* The road they stand on. */
+  background:
+    var(--dash-x) 4px calc(100% - 2.5px) / 14px 1.5px repeat-x,
+    linear-gradient(var(--tarmac), var(--tarmac)) 0 100% / 100% 6px no-repeat;
+}
+.st-miles > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 84px;
+  min-height: 78px;
+  padding: 8px 4px 4px;
+  border-radius: 42px 42px 3px 3px;
+  background: var(--white);
+  box-shadow:
+    inset 0 0 0 1.2px color-mix(in srgb, var(--ink) 40%, transparent),
+    inset 0 0 0 3.6px var(--white),
+    inset 0 0 0 4.6px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.st-miles strong {
+  font-family: var(--display);
+  font-size: 25px;
+  line-height: 1.1;
+}
+html.big .st-miles strong {
+  font-size: 18px;
+}
+.st-miles span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-who {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+.st-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.st-lock .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------------------------------------------------------------- Over the map: the days */
+.story-now {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.story-now:empty {
+  display: none;
+}
+/* Each day is a stone on one road under the map; the day being read stands in full colour. */
+.story-days {
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0 6px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background:
+    var(--dash-x) 4px calc(100% - 2.5px) / 14px 1.5px repeat-x,
+    linear-gradient(var(--tarmac), var(--tarmac)) 0 100% / 100% 6px no-repeat;
+}
+.story-days::-webkit-scrollbar {
+  display: none;
+}
+.story-days .chip:not(.st-playchip) {
+  --c: var(--day, var(--tarmac));
+  flex: none;
+  min-height: 44px;
+  padding: 7px 13px 3px;
+  border: 0;
+  border-image: none;
+  border-radius: 20px 20px 2px 2px;
+  background: color-mix(in srgb, var(--c) 13%, var(--white));
+  box-shadow:
+    inset 0 0 0 1.4px color-mix(in srgb, var(--c) 62%, transparent),
+    inset 0 0 0 3.4px color-mix(in srgb, var(--c) 6%, var(--white));
+  color: var(--ink);
+}
+.story-days .chip.active:not(.st-playchip) {
+  background: color-mix(in srgb, var(--c) 76%, #1d1a17);
+  box-shadow: inset 0 0 0 1px #ffffff59;
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- A day */
+.st-dayroad {
+  position: relative;
+  z-index: 0;
+  padding: 26px 0 8px;
+}
+.st-dayroad:first-child {
+  padding-top: 0;
+}
+/* Two edges and a centre line, all the way down. */
+.st-dayroad::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 20px;
+  background:
+    linear-gradient(var(--day), var(--day)) 0 0 / 2px 100% no-repeat,
+    linear-gradient(var(--day), var(--day)) 100% 0 / 2px 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--day) 60%, transparent) 0 9px, transparent 0) 50% 0 /
+      2px 18px repeat-y,
+    color-mix(in srgb, var(--day) 9%, transparent);
+}
+.st-dayroad:first-child:not(.from-sky)::before {
+  top: 20px;
+}
+.st-day {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 0 0 18px;
+  scroll-margin-top: 104px;
+}
+.st-day > * {
+  grid-column: 2;
+}
+.st-daystone {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 46px;
+  margin-left: -2px;
+  padding-top: 5px;
+  border-radius: 20px 20px 4px 4px;
+  box-shadow:
+    inset 0 0 0 1.5px #ffffff80,
+    0 0 0 4px var(--paper);
+  font: 700 23px/1 var(--display);
+}
+.st-day .eyebrow {
+  /* The day colour, pulled towards the text colour so the small label reads in both themes. */
+  color: color-mix(in srgb, var(--day) 62%, var(--ink));
+}
+.st-day .eyebrow::before {
+  content: none;
+}
+.st-day h3 {
+  margin: 3px 0 2px;
+  font-family: var(--display);
+  font-size: 27px;
+  line-height: 1.1;
+}
+.st-day p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-dayroad > .sp-story {
+  margin-left: 50px;
+}
+
+/* A city's skyline. Its road is the one the day turns off. */
+.st-sky {
+  position: relative;
+  height: 104px;
+  overflow: hidden;
+}
+/* Until it is drawn, or with no signal, the road alone. */
+.st-sky:empty {
+  background: linear-gradient(var(--tarmac), var(--tarmac)) 0 100% / 100% 9px no-repeat;
+}
+.st-sky .skyline-strip {
+  margin: 0;
+}
+.st-sky .skyline,
+.st-sky .skyline-strip[data-sky] {
+  height: 104px;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.st-dayroad.from-sky::before {
+  top: 120px;
+}
+.st-dayroad.from-sky:first-child::before {
+  top: 94px;
+}
+.from-sky .st-day {
+  padding-top: 16px;
+}
+
+/* ---------------------------------------------------------------- A stop */
+.st-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 4px 0;
+}
+.st-stop > .st-num {
+  width: 30px;
+  height: 32px;
+  margin-left: 3px;
+  font-size: 15px;
+  box-shadow: 0 0 0 3px var(--paper);
+  transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.st-stop.active > .st-num {
+  scale: 1.16;
+}
+/* It led somewhere: the same ring as on the map. */
+.st-stop.has-rip > .st-num {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--orange),
+    0 0 0 8px var(--paper);
+}
+.st-walk {
+  position: absolute;
+  left: 5px;
+  top: 46px;
+  pointer-events: none;
+}
+.st-area .st-by {
+  transition: opacity 0.2s;
+}
+.st-stop.active .st-area .st-by {
+  opacity: 0;
+}
+.st-body {
+  min-width: 0;
+}
+.st-body h4 {
+  margin: 0;
+  padding-top: 5px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.st-body h4 .inline-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: inherit;
+  text-align: left;
+}
+.st-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.st-time span {
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* Time spent there, a dash for each half hour. */
+.st-bar {
+  width: calc(var(--n) * 10px - 3px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--day) 0 7px, transparent 0 10px);
+}
+.st-area {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-note {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.st-photos {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.st-prow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.st-photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+/* On its own a photo is as wide as the page, or as a tall one can be without filling the screen. */
+.st-photo:only-child {
+  width: min(100%, var(--r, 1.333) * 420px + 14px);
+}
+/* Side by side, two photos share the row so that both come out the same height. */
+.st-prow > .st-photo:not(:only-child) {
+  flex: var(--r, 1.333) 1 14px;
+}
+/* What the traveller wrote, under the picture. */
+.st-cap {
+  display: block;
+  padding: 6px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+/* Love, want to go and what people said are written on the page, not three more buttons. */
+.story-timeline .st-stop > .st-body > .st-acts {
+  gap: 2px 18px;
+  margin-top: 4px;
+}
+.story-timeline .st-acts .st-act {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 0;
+  border: 0;
+  border-image: none;
+  border-radius: var(--r-plate);
+  background: none;
+}
+.story-timeline .st-acts .st-act.on {
+  color: var(--teal);
+}
+.story-timeline .st-brand {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+/* The way to the next stop, and how long it took. */
+.st-gap {
+  margin: 0;
+  padding: 10px 0 16px 50px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.st-gap > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin: 0 7px 4px 0;
+  background: color-mix(in srgb, var(--day) 60%, var(--line));
+}
+/* Between cities the road becomes a railway. */
+.st-leg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  margin: 10px 0;
+  padding: 20px 0;
+}
+.st-leg::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 6px;
+  width: 24px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 5px 0 / 2px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) calc(100% - 5px) 0 / 2px 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--ink) 45%, var(--paper)) 0 3px, transparent 0) 0 3px /
+      100% 9px repeat-y,
+    var(--paper);
+}
+.st-legmark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-stone);
+  background: var(--paper);
+  color: var(--orange);
+}
+.st-leg strong,
+.st-leg span {
+  display: block;
+}
+.st-leg span,
+.st-leg p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-dayroad > .ed-add {
+  width: calc(100% - 50px);
+  margin-left: 50px;
+}
+
+/* ---------------------------------------------------------------- The end */
+.st-end {
+  padding: 20px 0 8px;
+  scroll-margin-top: 104px;
+}
+.st-arrive {
+  position: relative;
+  margin-bottom: 18px;
+}
+/* The last day's road runs on to where they stand. */
+.st-dayroad:nth-last-child(2)::before {
+  bottom: -112px;
+}
+/* Everyone who went, on the road in front of the city where it ended. */
+.st-together {
+  position: absolute;
+  left: 12px;
+  bottom: 3px;
+  display: flex;
+}
+.st-end h3 {
+  margin: 4px 0 4px;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.st-end > p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.st-end .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.st-end .st-picks-row {
+  margin: 0 -18px;
+  padding: 0 18px 4px;
+  scroll-padding: 0 18px;
+}
+
+/* Where the time went: a stretch of road for each city, a dash of it for each long stop. */
+.st-citybar {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.st-citybar i {
+  display: block;
+  width: var(--w);
+  height: 13px;
+  border-radius: 2px;
+  background:
+    var(--dash-x) 5px 50% / 15px 2px repeat-x,
+    var(--tarmac);
+}
+.st-citybar em {
+  min-width: 86px;
+  color: var(--muted);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.st-longest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.st-longest button {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.st-long-pic {
+  grid-row: 1 / 3;
+}
+.st-long-pic > .st-print {
+  width: 44px;
+  aspect-ratio: 1.15;
+}
+.st-long-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-longest em {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.st-long-bar {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: block;
+  width: var(--w);
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--day) 0 9px, transparent 0 13px);
+}
+.st-longest button:is(:hover, :focus-visible) .st-long-name {
+  text-decoration: underline;
+}
+/* They are laid from left to right as they come into view (motion.js). */
+.mv-bars .st-long-bar,
+.mv-bars.st-citybars i {
+  clip-path: inset(0 100% 0 0);
+}
+.mv-grow .st-long-bar,
+.mv-grow.st-citybars i {
+  animation: st-lay 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--n, 0) * 0.08s);
+}
+@keyframes st-lay {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* The stamps are pressed on a passport page, over the countries' own fine lines. */
+.st-passport {
+  position: relative;
+  z-index: 0;
+}
+.st-passport .land {
+  border-radius: inherit;
+}
+
+/* ---------------------------------------------------------------- Played: map, road, page */
+.st-tap {
+  position: fixed;
+  z-index: 850;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+.st-tap-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(5px, env(safe-area-inset-top)) 12px 5px 16px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.st-tap-head span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-tap-x {
+  flex: none;
+}
+.st-tap .st-tap-map {
+  flex: 0 0 46%;
+  height: auto;
+  min-height: 0;
+  border-right: 0;
+  border-left: 0;
+}
+/* The walk: the day's stops as stones, and whoever tells this part going from one to the next. */
+.st-tap-road {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  height: 36px;
+  background:
+    var(--dash-x) 4px calc(100% - 2.5px) / 14px 1.5px repeat-x,
+    linear-gradient(var(--tarmac), var(--tarmac)) 0 100% / 100% 6px no-repeat;
+}
+.st-tap-road i {
+  position: absolute;
+  left: var(--x);
+  bottom: 6px;
+  width: 10px;
+  height: 13px;
+  margin-left: -5px;
+  border-radius: 5px 5px 1px 1px;
+  box-shadow: inset 0 0 0 1.6px var(--day);
+}
+.st-tap-road i.on {
+  background: var(--day);
+}
+.st-tap-walk {
+  position: absolute;
+  bottom: 5px;
+  margin-left: -13px;
+  line-height: 0;
+  transition: left 0.5s cubic-bezier(0.4, 0.1, 0.3, 1);
+}
+.st-tap-card {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.st-tap-pic {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 12px 16px 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-tap-pic.gone {
+  display: none;
+}
+/* On a very short phone the print lies beside the words instead of over them. */
+.st-tap-card.side {
+  flex-direction: row;
+}
+.st-tap-card.side .st-tap-pic {
+  flex: 0 0 34%;
+  margin: 12px 0 12px 14px;
+  align-items: flex-start;
+}
+.st-tap-card.side .st-tap-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 14px 8px 12px;
+}
+.st-tap-card.side .st-tap-copy h2 {
+  font-size: 17px;
+}
+.st-tap-card.side .st-tap-note {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.st-tap-card.side .st-tap-by {
+  display: none;
+}
+/* As big as the page allows, and always whole. */
+.st-lay {
+  flex: none;
+  width: min(100cqw, (100cqh - 14px) * var(--r, 1.333) + 14px);
+}
+/* A day's photos lie across each other a little, as if just put down. */
+.st-tap-pic.n2 .st-lay,
+.st-tap-pic.n3 .st-lay {
+  width: min(42cqw, (94cqh - 14px) * var(--r, 1.333) + 14px);
+}
+.st-tap-pic.n3 .st-lay {
+  margin: 0 -3cqw;
+}
+.st-tap-pic.n3 .st-lay:nth-child(1) {
+  rotate: -3deg;
+}
+.st-tap-pic.n3 .st-lay:nth-child(2) {
+  z-index: 1;
+  rotate: 1.2deg;
+}
+.st-tap-pic.n3 .st-lay:nth-child(3) {
+  rotate: 3.4deg;
+}
+.st-tap-zone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.st-tap-zone.prev {
+  left: 0;
+  width: 30%;
+}
+.st-tap-zone.next {
+  left: 30%;
+  right: 0;
+}
+/* Never taller than the page: a short phone tightens it (.tight), and the end, which has no next
+   tap, scrolls when even that is not enough. */
+.st-tap-copy {
+  position: relative;
+  z-index: 2;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  max-height: 100%;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+.st-tap-copy::-webkit-scrollbar {
+  display: none;
+}
+.st-tap-copy.end,
+.st-tap-copy :is(a, button) {
+  pointer-events: auto;
+}
+.st-tap-copy h2 {
+  margin: 4px 0 2px;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.st-tap-when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: color-mix(in srgb, var(--day) 62%, var(--ink));
+  font-size: 13px;
+  font-weight: 650;
+}
+.st-tap-area {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* A long note shows its first lines here; the whole of it is a tap away. */
+.st-tap-note {
+  display: -webkit-box;
+  margin: 6px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.st-tap-by {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-tap-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.st-tap .st-act {
+  background: var(--white);
+}
+.st-tap .st-act.on {
+  background: var(--teal2);
+}
+.st-tap-more {
+  padding-inline: 11px;
+}
+.st-tap-list {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  margin: 9px 0 0;
+  padding: 0;
+  font-size: 14px;
+}
+.st-tap-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.st-tap-list .st-tap-more {
+  padding-left: 33px;
+  color: var(--muted);
+}
+.st-tap-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.st-tap-hint .icon {
+  width: 16px;
+  height: 16px;
+}
+.st-tap-copy.tight h2 {
+  font-size: 21px;
+}
+.st-tap-copy.tight .st-tap-note {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 15px;
+}
+.st-tap-copy.tight .st-tap-list {
+  gap: 1px;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.st-tap-copy.tight .st-tap-list .st-num {
+  transform: scale(0.85);
+}
+.st-tap-copy.tight .st-pick-pic {
+  aspect-ratio: 4 / 3;
+}
+.st-tap-copy.tight .st-tap-acts {
+  margin-top: 7px;
+}
+.st-tap .st-picks {
+  margin: 10px 0 0;
+}
+.st-tap .st-picks-row {
+  grid-auto-columns: minmax(96px, 27%);
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+  scroll-padding: 0 16px;
+}
+.st-tap .st-pick-pic {
+  aspect-ratio: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The next page is laid down from the side you are heading for. */
+  .st-tap-pic {
+    animation: st-lay-down 0.36s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .st-tap-copy {
+    animation: st-copy-in 0.3s ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-tap-walk,
+  .st-pin,
+  .st-stop > .st-num {
+    transition: none;
+  }
+  .st-lane-in {
+    animation: none;
+  }
+}
+@keyframes st-lay-down {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--turn, 1) * 46px)) rotate(calc(var(--turn, 1) * 1.6deg));
+  }
+}
+@keyframes st-copy-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--turn, 1) * 14px));
+  }
+}
+
+/* ---------------------------------------------------------------- A stop's own page */
+.st-sheet-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 12px;
+  background:
+    linear-gradient(var(--day), var(--day)) 0 calc(100% - 5px) / 100% 2px no-repeat,
+    linear-gradient(var(--day), var(--day)) 0 100% / 100% 2px no-repeat;
+  font-size: 13px;
+  font-weight: 650;
+}
+.st-sheet-photos {
+  --h: min(54svh, 500px);
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.st-sheet-photos::-webkit-scrollbar {
+  display: none;
+}
+/* The print is whole: as tall as the page gives it, or as wide, whichever comes first. */
+.st-sheet-photos figure {
+  flex: none;
+  box-sizing: border-box;
+  width: min(100%, var(--h) * var(--r, 1.333) + 14px);
+  margin: 0;
+  scroll-snap-align: center;
+}
+.st-sheet-photos figure:first-child {
+  margin-left: auto;
+}
+.st-sheet-photos figure:last-child {
+  margin-right: auto;
+}
+.st-sheet-photos figure > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.st-sheet-photos figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 2px 0;
+  font-size: 15px;
+}
+.st-sheet-photos figcaption small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+/* Which photo: the centre line, with the one in view in the day's colour. */
+.st-sheet-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 0 0;
+}
+.st-sheet-dots i {
+  width: 16px;
+  height: 3px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.st-sheet-dots i.on {
+  background: var(--day);
+}
+/* What people said, as on the back of a postcard: a ruled line under each. */
+.st-sheet-talk {
+  margin-top: 22px;
+  scroll-margin-top: 8px;
+}
+.st-sheet-talk h3 {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: 20px;
+}
+.st-sheet-talk ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.st-sheet-talk li {
+  display: flex;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
+  font-size: 13px;
+}
+.st-sheet-talk li p {
+  margin: 1px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.st-sheet-talk .filter-note:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Where this trip led */
+.st-ripples {
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: none;
+}
+.st-rip-card {
+  flex-basis: 262px;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: none;
+}
+.st-rip-card:not(.went) {
+  flex-basis: 200px;
+}
+.st-rip-collage {
+  gap: 6px;
+  height: 138px;
+}
+.st-rip-one {
+  height: 138px;
+  aspect-ratio: auto;
+}
+.st-rip-one,
+.st-rip-collage > span {
+  box-sizing: border-box;
+  border: 7px solid var(--mat);
+  border-image: var(--edge-print);
+  border-radius: 0;
+  overflow: visible;
+}
+/* The friends it reached stand on the road that runs on from the photos. */
+.st-rip-copy {
+  display: block;
+  margin-top: 8px;
+}
+.st-rip-copy > .st-faces {
+  display: flex;
+  margin-bottom: 8px;
+  padding: 0 0 4px 8px;
+  background:
+    var(--dash-x) 4px calc(100% - 1.5px) / 12px 1px repeat-x,
+    linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 4px no-repeat;
+}
+.st-rip-card:not(.went) .st-faces {
+  /* Saved, not travelled yet: the road is only planned. */
+  background: linear-gradient(90deg, var(--orange) 0 6px, transparent 0) 0 100% / 11px 2px repeat-x;
+}
+.st-spread-core {
+  width: 88px;
+  height: 96px;
+  border-radius: 44px 44px 6px 6px;
+}
+.st-spread-ring {
+  border: 1.5px dotted color-mix(in srgb, var(--orange) 60%, transparent);
+}
+.st-spread-lines line.went {
+  stroke: var(--tarmac);
+  stroke-width: 7;
+  opacity: 1;
+}
+.st-spread-lines line.lane {
+  stroke: #f7f4ee;
+  stroke-width: 1.2;
+  stroke-dasharray: 6 5;
+  opacity: 1;
+  animation: st-fade 0.3s ease-out both;
+  animation-delay: calc(var(--d) + 0.15s);
+}
+.st-spread-lines line.plan {
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  opacity: 0.8;
+  animation: none;
+}
+.st-rip-tl {
+  padding-left: 26px;
+  border: 0;
+  background:
+    linear-gradient(var(--orange), var(--orange)) 1px 0 / 2px 100% no-repeat,
+    linear-gradient(var(--orange), var(--orange)) 13px 0 / 2px 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--orange) 55%, transparent) 0 8px, transparent 0) 7px 0 /
+      2px 16px repeat-y;
+}
+.st-rip-post::before {
+  left: -26px;
+  top: 5px;
+  width: 16px;
+  height: 18px;
+  border-radius: var(--r-stone);
+}
+.st-rip-photos {
+  gap: 8px;
+}
+.st-rip-photos figure,
+.st-rip-photos figure:only-child {
+  flex: none;
+  width: min(86%, 230px * var(--r, 1.333) + 14px);
+  aspect-ratio: auto;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+
+/* ---------------------------------------------------------------- Phones */
+@media (max-width: 900px) {
+  .story-days {
+    margin: 9px 0 0;
+  }
+  .story-mapcol {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  /* The days' road runs off both sides of the screen. */
+  .story-mapcol .story-days {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+  .story-days .st-playchip {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    margin-bottom: 4px;
+    border-color: var(--teal-fill);
+    background: var(--teal-fill);
+    color: #fff;
+    font-weight: 700;
+    /* Days that have scrolled by pass behind it, not beside it. */
+    box-shadow:
+      -20px 0 0 var(--paper),
+      6px 0 0 var(--paper);
+  }
+  .st-day {
+    scroll-margin-top: calc(30svh + 170px);
+  }
+}
+@media (max-width: 760px) {
+  .st-facts {
+    gap: 14px;
+  }
+  .st-miles,
+  .st-who {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .st-miles > div {
+    flex: 1 1 0;
+    max-width: 96px;
+    height: 72px;
+  }
+  /* Who can see it and Fix sit side by side, so the map comes up sooner. */
+  .st-lock {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 12px;
+  }
+  .st-prow.step {
+    display: grid;
+    gap: 8px;
+  }
+  .st-prow.step > .st-photo {
+    width: 86%;
+  }
+  .st-prow.step > .st-photo:last-child {
+    margin-left: auto;
+  }
+  .st-sheet.peek .st-sheet-photos {
+    --h: 22svh;
+  }
+  .st-day {
+    scroll-margin-top: calc(30svh + 140px);
+  }
+  .st-end {
+    scroll-margin-top: calc(30svh + 170px);
+  }
+  .st-day h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 360px) {
+  .st-miles {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .st-miles strong {
+    font-size: 21px;
+  }
+}
+@media (min-width: 761px) {
+  .st-sky,
+  .st-sky .skyline,
+  .st-sky .skyline-strip[data-sky] {
+    height: 132px;
+  }
+  .st-dayroad.from-sky::before {
+    top: 144px;
+  }
+  .st-dayroad.from-sky:first-child::before {
+    top: 118px;
+  }
+  .st-end .st-picks-row {
+    margin: 0;
+    padding: 0 0 4px;
+  }
+}

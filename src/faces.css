@@ -385,3 +385,18 @@
     flex: 1;
   }
 }
+
+/* ---------- In a story: at the end of the road, everyone who went; along it, whoever is telling ---------- */
+.st-together .st-avatar {
+  --av: 46px;
+  --g: 2px;
+  --av-gap: var(--paper);
+}
+.st-walk .st-avatar.tiny,
+.st-tap-walk .st-avatar.tiny {
+  --av: 26px;
+  --g: 1.5px;
+  --av-gap: var(--paper);
+  margin: 0;
+  vertical-align: 0;
+}
