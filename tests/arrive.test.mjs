@@ -90,3 +90,29 @@ test('a way with no confirmed fare shows its time, and the card says why', async
   assert.ok(!/undefined|NaN/.test(await page.textContent('.arrivecard')));
   assert.deepEqual(page.errors, []);
 });
+
+test('a card nobody checked says so, and the way’s icon sits inside its circle', async () => {
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/boracay?tab=arrival&card=all',
+  });
+  await page.waitForSelector('.arrivecard .ar-by', { state: 'attached' });
+  const got = await page.evaluate(() => {
+    const by = document.querySelector('.ar-by'),
+      o = by.getBoundingClientRect(),
+      i = by.querySelector('.icon').getBoundingClientRect();
+    return {
+      fine: [...document.querySelectorAll('.arrivecard .ar-fine, #qg-around .mv-fine')].map(
+        (x) => x.textContent,
+      ),
+      inside: i.left >= o.left && i.right <= o.right,
+    };
+  });
+  assert.equal(got.fine.length, 2);
+  for (const f of got.fine) {
+    assert.match(f, /not checked yet/);
+    assert.doesNotMatch(f, /Dec 2026/);
+  }
+  assert.ok(got.inside);
+  await page.close();
+});

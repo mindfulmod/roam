@@ -6,7 +6,9 @@
 // the trip's Today card. It sits in the city's detail file, so the trip's offline copy keeps it.
 //
 // Data: data/arrival.json cities{id:{hubs:[{code?, name, kind, ways:[{by, to, line?, min:[a,b],
-// cost?:[a,b], easy?, note?, then?}] (then: the next leg of the way above it), url}], card?, watch?}}, attached as c.arrive by build.mjs.
+// cost?:[a,b], easy?, note?, then?}] (then: the next leg of the way above it), url, rough?}],
+// card?, watch?}}, attached as c.arrive by build.mjs. rough: true marks a hub written without reading a
+// source page; its card says so instead of claiming a check.
 // Costs are in the city's own currency, rounded; times in minutes. Rough, not quotes. A way whose
 // fare could not be confirmed, or goes stale within weeks, has no cost, and the card says so.
 
@@ -86,7 +88,10 @@ function arriveHtml(c, today = false) {
       paid &&
         a.hubs.some((h) => h.ways.some((w) => !w.cost)) &&
         'no fare where we could not confirm one',
-      `checked ${esc(AR_CHECKED)}`,
+      // Hubs written without a source page read (rough) never claim a check.
+      a.hubs.every((h) => h.rough)
+        ? 'a rough guide, not checked yet'
+        : `${a.hubs.some((h) => h.rough) ? 'partly ' : ''}checked ${esc(AR_CHECKED)}`,
     ].filter(Boolean);
   if (!key[0].startsWith('<')) key[0] = key[0][0].toUpperCase() + key[0].slice(1);
   const fine = `<p class="ar-fine">${key.join(' · ')}<br>${links}</p>`;

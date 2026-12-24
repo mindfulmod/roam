@@ -3670,6 +3670,447 @@
       ],
       "tip": "WEGO buses link the Falls, Clifton Hill and the parkway. The riverside is an easy walk. Parking is dear in summer.",
       "url": "https://en.wikivoyage.org/wiki/Niagara_Falls_(Ontario)#Get_around"
+    },
+    "santiago-de-compostela": {
+      "pay": [["cash", "Coins on city buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The old town is all on foot. Its stone lanes are slippery in the rain.",
+      "url": "https://en.wikivoyage.org/wiki/Santiago_de_Compostela#Get_around",
+      "rough": true
+    },
+    "almaty": {
+      "pay": [
+        ["ic", "Onay card for buses and metro"],
+        ["app", "Yandex Go for rides"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Yandex Go", "taxi"]
+      ],
+      "tip": "The metro is short but skips the traffic. For the mountains, go by app car or bus.",
+      "url": "https://en.wikivoyage.org/wiki/Almaty#Get_around",
+      "rough": true
+    },
+    "langkawi": {
+      "pay": [
+        ["app", "Grab: pay by card or cash"],
+        ["cash", "Ringgit at the taxi counter"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "Sights are far apart. Use Grab for short trips and hire a car for a day around the island.",
+      "url": "https://en.wikivoyage.org/wiki/Langkawi#Get_around",
+      "rough": true
+    },
+    "kota-kinabalu": {
+      "pay": [
+        ["app", "Grab: pay by card or cash"],
+        ["cash", "Ringgit on minibuses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The waterfront is a walk. Island boats leave from Jesselton Point, at the north end of town.",
+      "url": "https://en.wikivoyage.org/wiki/Kota_Kinabalu#Get_around",
+      "rough": true
+    },
+    "malacca": {
+      "pay": [
+        ["app", "Grab: pay by card or cash"],
+        ["cash", "Cash for trishaws and buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The old town is small and flat. Agree the trishaw price before you sit down.",
+      "url": "https://en.wikivoyage.org/wiki/Malacca#Get_around",
+      "rough": true
+    },
+    "punta-cana": {
+      "pay": [["cash", "Pesos or US dollars in taxis"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Resorts are spread along the coast. For trips out, take a tour or agree a taxi fare first.",
+      "url": "https://en.wikivoyage.org/wiki/Punta_Cana#Get_around",
+      "rough": true
+    },
+    "montego-bay": {
+      "pay": [["cash", "Small US or Jamaican notes"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Licensed taxis have red plates. Agree the fare first. Coaches to Negril and Kingston leave from beside the airport.",
+      "url": "https://en.wikivoyage.org/wiki/Montego_Bay#Get_around",
+      "rough": true
+    },
+    "nassau": {
+      "pay": [["cash", "US or Bahamian dollars, small notes"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Jitney buses link downtown and Cable Beach by day only. After dark, take a taxi.",
+      "url": "https://en.wikivoyage.org/wiki/Nassau#Get_around",
+      "src": "https://nassaulpia.com/to-from/taxis"
+    },
+    "playa-del-carmen": {
+      "pay": [["cash", "Pesos for colectivos and taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Fifth Avenue has no cars. Colectivo vans run along the highway to Tulum and the cenotes. Agree taxi fares first.",
+      "url": "https://en.wikivoyage.org/wiki/Playa_del_Carmen#Get_around",
+      "rough": true
+    },
+    "los-cabos": {
+      "pay": [
+        ["cash", "Pesos on buses and in taxis"],
+        ["app", "Uber: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Buses run along the highway between the two towns. Hire a car for Todos Santos and the quiet beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Cabo_San_Lucas#Get_around",
+      "rough": true
+    },
+    "puerto-vallarta": {
+      "pay": [
+        ["cash", "Peso coins on buses"],
+        ["app", "Uber: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The Malecón and old town are a walk. Water taxis go to the southern beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Puerto_Vallarta#Get_around",
+      "rough": true
+    },
+    "gold-coast": {
+      "pay": [["tap", "Bank card tap on buses and trams"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [0.5, 0.5],
+      "last": "Trams run all night",
+      "tip": "Trams run all along the beach strip. Tap on and off, even at 50 cents a ride.",
+      "url": "https://en.wikivoyage.org/wiki/Gold_Coast#Get_around",
+      "src": "https://experiencegoldcoast.com/blog/travel-the-gold-coast-by-public-transport"
+    },
+    "rotterdam": {
+      "pay": [["tap", "Bank card tap on everything"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The metro and trams cover the city. The water taxi is a fun way to cross the river.",
+      "url": "https://en.wikivoyage.org/wiki/Rotterdam#Get_around",
+      "rough": true
+    },
+    "the-hague": {
+      "pay": [["tap", "Bank card tap on trams and trains"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The centre is a walk from Centraal. Trams go to the beach at Scheveningen and on to Delft.",
+      "url": "https://en.wikivoyage.org/wiki/The_Hague#Get_around",
+      "rough": true
+    },
+    "ghent": {
+      "pay": [["tap", "Bank card tap on trams and buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The old town is closed to most cars and easy on foot. Watch for bikes and tram tracks.",
+      "url": "https://en.wikivoyage.org/wiki/Ghent#Get_around",
+      "rough": true
+    },
+    "tunis": {
+      "pay": [
+        ["cash", "Dinars for taxis, buses and the TGM"],
+        ["app", "Yassir or inDrive for rides"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Yassir", "taxi"],
+        ["inDrive", "taxi"]
+      ],
+      "tip": "The TGM train goes from the centre to Carthage and Sidi Bou Said. The medina is on foot.",
+      "url": "https://en.wikivoyage.org/wiki/Tunis#Get_around",
+      "rough": true
+    },
+    "cork": {
+      "pay": [
+        ["ic", "Leap card, cheaper than cash"],
+        ["cash", "Coins on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FREENOW", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The centre is a walk. Trains go to Cobh, and buses to Blarney and Kinsale.",
+      "url": "https://en.wikivoyage.org/wiki/Cork#Get_around",
+      "rough": true
+    },
+    "sardinia": {
+      "pay": [["cash", "Coins for buses and beach parking"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Hire a car: beaches are far apart and buses are few. Some beaches need a booking in summer.",
+      "url": "https://en.wikivoyage.org/wiki/Sardinia#Get_around",
+      "rough": true
+    },
+    "zakynthos": {
+      "pay": [["cash", "Euros on buses and in taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Buses link the town and the main beaches in summer. Hire a car for the west coast.",
+      "url": "https://en.wikivoyage.org/wiki/Zakynthos#Get_around",
+      "rough": true
+    },
+    "hue": {
+      "pay": [
+        ["app", "Grab: pay by card or cash"],
+        ["cash", "Small notes on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The centre is flat and good for cycling. Take a car or a boat trip to the tombs.",
+      "url": "https://en.wikivoyage.org/wiki/Hue#Get_around",
+      "rough": true
+    },
+    "da-lat": {
+      "pay": [
+        ["app", "Grab: pay by card or cash"],
+        ["cash", "Small notes on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The centre is hilly but walkable. Use Grab for the waterfalls and farms.",
+      "url": "https://en.wikivoyage.org/wiki/Da_Lat#Get_around",
+      "rough": true
+    },
+    "lombok": {
+      "pay": [
+        ["cash", "Rupiah for taxis and boats"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"]
+      ],
+      "tip": "Hire a driver for the day to see waterfalls and beaches. The Gili islands have no cars.",
+      "url": "https://en.wikivoyage.org/wiki/Lombok#Get_around",
+      "rough": true
+    },
+    "sorrento": {
+      "pay": [["cash", "Buy bus tickets before you board"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The town is a walk. SITA buses go to Positano and Amalfi, and boats to Capri. Go early in summer.",
+      "url": "https://en.wikivoyage.org/wiki/Sorrento#Get_around",
+      "rough": true
+    },
+    "lecce": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The old town is flat and nearly free of cars. Hire a car for the beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Lecce#Get_around",
+      "rough": true
+    },
+    "chamonix": {
+      "pay": [["pass", "Free buses and trains with a guest card"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Your hotel gives you the guest card. The valley train and buses link every village and lift.",
+      "url": "https://en.wikivoyage.org/wiki/Chamonix#Get_around",
+      "rough": true
+    },
+    "whistler": {
+      "pay": [["cash", "Exact coins on BC Transit buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The village has no cars and is easy on foot. Buses go to Creekside and the lakes.",
+      "url": "https://en.wikivoyage.org/wiki/Whistler#Get_around",
+      "src": "https://yvrskylynx.com/"
+    },
+    "cinque-terre": {
+      "pay": [["pass", "Cinque Terre Train Card: trains + trails"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Trains link the five villages in minutes. Boats run in calm weather, but skip Corniglia.",
+      "url": "https://en.wikivoyage.org/wiki/Cinque_Terre#Get_around",
+      "rough": true
+    },
+    "interlaken": {
+      "pay": [
+        ["pass", "Guest card: free local buses"],
+        ["app", "SBB app for every train and boat"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Hotels give you the guest card. Pick a mountain by the morning webcams, not the forecast.",
+      "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_around",
+      "rough": true
+    },
+    "zermatt": {
+      "pay": [["tap", "Bank card for lifts and trains"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "No petrol cars here. Walk, or take the small electric buses to the lifts.",
+      "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_around",
+      "rough": true
+    },
+    "luxor": {
+      "pay": [["cash", "Small notes for taxis, ferry and tips"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "A small public ferry crosses to the west bank. Hire a driver there for the tombs and temples.",
+      "url": "https://en.wikivoyage.org/wiki/Luxor#Get_around",
+      "rough": true
+    },
+    "hurghada": {
+      "pay": [["cash", "Small notes for taxis and minibuses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Careem", "taxi"]
+      ],
+      "tip": "The town is long and thin. Dive and boat trips usually fetch you from your hotel.",
+      "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_around",
+      "rough": true
+    },
+    "sharm-el-sheikh": {
+      "pay": [["cash", "Small notes for taxis and tips"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Resorts are spread along the coast. Dive centres fetch you from your hotel.",
+      "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_around",
+      "rough": true
+    },
+    "bodrum": {
+      "pay": [["cash", "Lira on dolmuş minibuses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Dolmuş minibuses go from the main bus station to every bay. The old town is a walk.",
+      "url": "https://en.wikivoyage.org/wiki/Bodrum#Get_around",
+      "rough": true
+    },
+    "goreme": {
+      "pay": [["cash", "Lira on village buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The village is a walk, and the valleys start at its edge. Buses go to Uçhisar, Avanos and Ürgüp.",
+      "url": "https://en.wikivoyage.org/wiki/Göreme#Get_around",
+      "rough": true
+    },
+    "heidelberg": {
+      "pay": [
+        ["app", "VRN or DB app for tickets"],
+        ["cash", "Coins at the ticket machines"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The old town is one long walking street. The funicular goes up to the castle.",
+      "url": "https://en.wikivoyage.org/wiki/Heidelberg#Get_around",
+      "rough": true
+    },
+    "jiufen": {
+      "pay": [
+        ["ic", "EasyCard on buses and trains"],
+        ["cash", "Cash for taxis"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The village is all steps. Bags are hard work: leave them in Taipei if you can.",
+      "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_around",
+      "rough": true
+    },
+    "killarney": {
+      "pay": [
+        ["ic", "Leap card on local buses"],
+        ["cash", "Cash for jaunting cars"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The national park starts at the edge of town: walk or hire a bike. Agree the jaunting car price first.",
+      "url": "https://en.wikivoyage.org/wiki/Killarney#Get_around",
+      "rough": true
+    },
+    "boracay": {
+      "pay": [["cash", "Pesos for e-trikes, boats and fees"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "White Beach is a long flat walk. E-trikes run along the main road behind it.",
+      "url": "https://en.wikivoyage.org/wiki/Boracay#Get_around",
+      "rough": true
+    },
+    "paros": {
+      "pay": [["cash", "Cash on buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Buses link Parikia, Naoussa and the beaches in summer. Hire a car for the small villages.",
+      "url": "https://en.wikivoyage.org/wiki/Paros#Get_around",
+      "rough": true
+    },
+    "naxos": {
+      "pay": [["cash", "Buy bus tickets before you board"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Buses link Chora and the west beaches. Hire a car for the mountain villages.",
+      "url": "https://en.wikivoyage.org/wiki/Naxos#Get_around",
+      "rough": true
+    },
+    "tangier": {
+      "pay": [["cash", "Small dirham notes for petit taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The medina is on foot, and steep. Petit taxis are for the city; grand taxis go further.",
+      "url": "https://en.wikivoyage.org/wiki/Tangier#Get_around",
+      "rough": true
+    },
+    "charleston": {
+      "pay": [["app", "Uber or Lyft: pay by card"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "tip": "The old streets are flat and best on foot. A free DASH bus loops the centre. Hire a car for beaches and plantations.",
+      "url": "https://en.wikivoyage.org/wiki/Charleston_(South_Carolina)#Get_around",
+      "rough": true
+    },
+    "savannah": {
+      "pay": [["pass", "DOT shuttle and river ferry are free"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "tip": "Walk the squares, and ride the free DOT shuttle when it is hot. Tybee Island needs a car.",
+      "url": "https://en.wikivoyage.org/wiki/Savannah#Get_around",
+      "src": "https://www.catchacat.org/"
+    },
+    "maui": {
+      "pay": [["cash", "$2 a ride on the Maui Bus"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2, 2],
+      "tip": "You will want a car here. Buses link the main towns, but not Haleakalā or the road to Hāna.",
+      "url": "https://en.wikivoyage.org/wiki/Maui#Get_around",
+      "src": "https://www.mauicounty.gov/605/Bus-Service-Information"
+    },
+    "gyeongju": {
+      "pay": [
+        ["ic", "T-money card on buses"],
+        ["tap", "Bank card in taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Kakao T", "taxi"]
+      ],
+      "tip": "The tombs and palace pond are flat: hire a bike. Buses 10 and 11 go to Bulguksa.",
+      "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_around",
+      "rough": true
     }
   }
 }
