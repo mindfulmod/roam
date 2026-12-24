@@ -13,6 +13,7 @@ export const FEATURE_FILES = [
   'src/faces.js',
   'src/story.js',
   'src/social.js',
+  'src/passport.js',
   'src/backend.js',
   'src/account.js',
   'src/log.js',
@@ -273,6 +274,7 @@ export const TOWN_FILES = [
 export const OWN_FILES = [
   'src/story.js',
   'src/social.js',
+  'src/passport.js',
   'src/log.js',
   'src/edit.js',
   'src/whereto.js',

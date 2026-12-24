@@ -89,6 +89,7 @@ test('the road never bends behind a photo, an avatar or a filled corner', async 
     '#/story/japan-sample',
     '#/feed',
     '#/me',
+    '#/passport',
     '#/city/kyoto',
   ]) {
     const page = await openApp(browser, origin, {

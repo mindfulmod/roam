@@ -778,8 +778,8 @@ function socProfileMap(p) {
         icon: L.divIcon({
           className: '',
           html: '<div class="soc-pin dot"></div>',
-          iconSize: [14, 14],
-          iconAnchor: [7, 7],
+          iconSize: isMobile() ? [9, 9] : [14, 14],
+          iconAnchor: isMobile() ? [4.5, 4.5] : [7, 7],
         }),
       })
         .on('click', () => (location.hash = '#/city/' + cid))
@@ -925,8 +925,6 @@ function renderProfile(id) {
           )
           .join('')}</div></section>`
       : '';
-  const stampList = p.history.flatMap((h) => h.cities.map((cid) => ({ cid, h }))).slice(-8);
-  const stampsPart = `<section class="soc-sec"><h2>Stamps</h2><div class="st-stamps soc-stamps">${stampList.map((x, i) => stStamp(C[x.cid], socStampDate(x.h), i)).join('')}</div></section>`;
   let ownPart = '';
   if (own) {
     const ripples = SOCIAL.ripples.filter(
@@ -957,7 +955,7 @@ function renderProfile(id) {
         )}<button class="soc-friend add" data-action="soc-invite"><span class="st-avatar soc-av mid fc-free" aria-hidden="true">${icon('plus')}</span><span>Invite</span></button></div></section>`;
   }
   $('#app').innerHTML =
-    `<div class="wrap soc-page soc-profile">${head}${own && ptMine().length ? `<a class="btn small pt-own" href="#/calendar/all">${icon('calendar')} Your own trips</a>` : ''}${mapPart}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${stampsPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A made-up sample${own ? ', saved on this device' : ''}.</p>` +
+    `<div class="wrap soc-page soc-profile">${head}${own && ptMine().length ? `<div class="pt-own">${pspTile()}</div>` : ''}${mapPart}${pspTile(id)}<div class="soc-cols">${overlap}${favPart}${nextPart}${tripsPart}${askPart}${ownPart}</div><p class="st-samplenote">${icon('info')} A made-up sample${own ? ', saved on this device' : ''}.</p>` +
     footer() +
     '</div>';
   const draw = socProfileMap(p);

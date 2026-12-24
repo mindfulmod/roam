@@ -517,18 +517,9 @@ const ptAddBtn = (label = 'Add trips you took', cls = '') =>
 function ptAllHtml() {
   const trips = ptMine().sort((a, b) => b.from.localeCompare(a.from) || b.to.localeCompare(a.to));
   if (!trips.length)
-    return `<div class="pt-none"><div class="st-stamps" aria-hidden="true">${[
-      'lisbon',
-      'tokyo',
-      'rome',
-    ]
-      .filter(validCity)
-      .map((id, i) => stStamp(C[id], ['Summer 2019', 'Apr 2023', '2016'][i], i))
-      .join(
-        '',
-      )}</div><h2>Trips you took, all in one place</h2><p>“Rome, summer 2019” is enough.</p>${ptAddBtn()}</div>`;
+    return `<div class="pt-none">${pspTile()}<h2>Trips you took, all in one place</h2><p>“Rome, summer 2019” is enough.</p>${ptAddBtn()}</div>`;
   const years = [...new Set(trips.map((t) => t.from.slice(0, 4)))];
-  return `${ptMapHtml(trips)}<div class="pt-more">${ptAddBtn('Add trips', 'small')}</div><div class="pt-list">${years
+  return `${ptMapHtml(trips)}${pspTile()}<div class="pt-more">${ptAddBtn('Add trips', 'small')}</div><div class="pt-list">${years
     .map(
       (y) =>
         `<section class="pt-yr" aria-label="${y}"><h2>${y}</h2><div class="pt-tickets">${trips
@@ -656,8 +647,8 @@ function ptAgo(today = tlToday()) {
 function ptProfileHtml() {
   const trips = ptMine();
   return trips.length
-    ? `${ptMapHtml(trips)}<p class="pt-more"><a class="btn small" href="#/calendar/all">${icon('calendar')} All your trips</a></p>`
-    : `<section class="soc-set pt-start"><h2>Trips you took</h2><p class="soc-set-note">${icon('eyeoff')} Only you</p>${ptAddBtn('Add them', 'small')}</section>`;
+    ? `${ptMapHtml(trips)}${pspTile()}<p class="pt-more"><a class="btn small" href="#/calendar/all">${icon('calendar')} All your trips</a></p>`
+    : `${pspTile()}<section class="soc-set pt-start"><h2>Trips you took</h2><p class="soc-set-note">${icon('eyeoff')} Only you</p>${ptAddBtn('Add them', 'small')}</section>`;
 }
 
 // ---------------------------------------------------------------- taps and typing
@@ -716,7 +707,7 @@ document.addEventListener('click', (e) => {
   } else if (a === 'pt-save') ptSave();
   else if (a === 'pt-end') {
     closeModal();
-    if (location.hash.startsWith('#/calendar/all')) clAgain();
+    if (/^#\/(calendar\/all|passport)/.test(location.hash)) clAgain();
     else location.hash = '#/calendar/all';
   } else if (a === 'pt-redo') {
     const p = S.past.find((x) => x.id === id);

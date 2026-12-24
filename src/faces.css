@@ -90,6 +90,13 @@
   }
 }
 
+/* On the first page of a passport (src/passport.js), sized by the page. */
+.psp-face {
+  --av: clamp(92px, 32cqw, 132px);
+  --av-gap: var(--psp-paper);
+  --g: 4px;
+}
+
 /* ---------- Friends together: side by side on one road ---------- */
 :is(.soc-faces, .st-faces, .tg-faces, .hn-faces, .pl-faces, .dy-faces, .st-by, .soc-peek-faces)
   > .st-avatar {
