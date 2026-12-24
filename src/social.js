@@ -5,8 +5,6 @@
 // The standing rule for all of it: numbers describe your travels, never your popularity, and
 // people are never sorted by a number. So hearts show as faces, there are no follower or heart
 // totals, the feed is in time order and ends, and travel counts appear on your own profile only.
-const SOCIAL = DATA.social || { me: '', people: {}, needs: [], feed: [], ripples: [] };
-const SOC_KEY = 'tandem-social-v1';
 // Country names in the guide that are spelled differently in the world outline file.
 const SOC_WORLD = {
   Türkiye: 'Turkey',
@@ -32,80 +30,18 @@ let socMaps = [],
   socSpecs = {},
   socOnFeed = false;
 
-function socDefaults() {
-  return {
-    done: {},
-    hearts: [],
-    hidden: [],
-    muted: [],
-    blocked: [],
-    // The two oldest items start as already seen, so the "Earlier" divider has something under it.
-    seen: ['f-pick-afuri', 'f-jo-line'],
-    lookOff: false,
-    lookSkip: [],
-    profile: {},
-    styleHidden: false,
-    next: {},
-    // Polls you started, by id: { options: [city ids], to: [friend ids] }.
-    polls: {},
-    weekly: true,
-    replies: true,
-  };
-}
-function socLoad() {
-  const d = socDefaults();
-  try {
-    const s = JSON.parse(localStorage.getItem(SOC_KEY) || 'null');
-    if (s && typeof s === 'object' && !Array.isArray(s))
-      for (const k of Object.keys(d)) {
-        if (Array.isArray(d[k])) {
-          if (Array.isArray(s[k])) d[k] = s[k].filter((x) => typeof x === 'string').slice(0, 200);
-        } else if (typeof d[k] === 'boolean') {
-          if (typeof s[k] === 'boolean') d[k] = s[k];
-        } else if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) d[k] = s[k];
-      }
-  } catch {}
-  return d;
-}
-let SOCS = socLoad();
 function socSave() {
   try {
     localStorage.setItem(SOC_KEY, JSON.stringify(SOCS));
   } catch {}
 }
 
-const socMe = () => SOCIAL.me;
-// A person, with this device's own profile edits laid over the sample for "you".
-function socPerson(id) {
-  const p = SOCIAL.people[id];
-  if (!p) return null;
-  if (id !== socMe()) return { id, ...p };
-  const e = SOCS.profile || {};
-  const text = (k, max) =>
-    typeof e[k] === 'string' && e[k].trim() ? e[k].trim().slice(0, max) : p[k];
-  return {
-    id,
-    ...p,
-    name: text('name', 30),
-    home: text('home', 40),
-    line: typeof e.line === 'string' ? e.line.trim().slice(0, 90) : p.line,
-    face: typeof e.face === 'string' ? e.face : p.face,
-    style: Array.isArray(e.style)
-      ? e.style.filter((x) => typeof x === 'string' && x.trim()).slice(0, 4)
-      : p.style,
-  };
-}
 const socFriends = () =>
   Object.keys(SOCIAL.people).filter((id) => id !== socMe() && !SOCS.blocked.includes(id));
 const socName = (id) => (id === socMe() ? 'You' : socPerson(id)?.name || '');
 function socList(names) {
   if (names.length < 2) return names[0] || '';
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
-}
-function socAvatar(id, cls = '') {
-  const p = socPerson(id);
-  if (!p) return '';
-  return fcAvatar(p, 'soc-av ' + cls);
 }
 const socFaceRow = (ids) =>
   `<span class="soc-faces">${ids.map((id) => socAvatar(id)).join('')}</span>`;
@@ -143,39 +79,6 @@ function socStoryStops(storyId) {
       })
       .filter((s) => Number.isFinite(s.lat)),
   );
-}
-// Needs-you items still waiting on this person. Shown as the small number on the Feed tab: it
-// counts things to do, not attention received.
-function socNeeds() {
-  return SOCIAL.needs.filter(
-    (n) => !Object.hasOwn(SOCS.done, n.id) && !SOCS.blocked.includes(n.by),
-  );
-}
-function socHeader() {
-  if (bkSignedIn()) return acctHeader();
-  // Someone arriving with an invite, or signing in, is not shown the sample's avatar and count.
-  // A first-time visitor is not handed made-up things to do either: the sample's count waits
-  // until they have opened the feed and seen it is a sample.
-  const real = BK.on && /^#\/(join|signin)\b/.test(location.hash),
-    seen = (() => {
-      try {
-        return !!localStorage.getItem('tandem-feed-seen');
-      } catch {
-        return false;
-      }
-    })(),
-    n = real || !seen ? 0 : socNeeds().length;
-  $$('.feed-count').forEach((e) => {
-    e.textContent = n;
-    e.toggleAttribute('data-zero', !n);
-  });
-  // The sample's "you" (Alex) only shows up top once the feed has said it is a sample, so a
-  // first visit does not look signed in as somebody else.
-  const me = real || !seen ? null : socPerson(socMe());
-  $$('.me-link').forEach((a) => {
-    if (me) a.innerHTML = socAvatar(me.id);
-    a.hidden = !me;
-  });
 }
 
 // ---------------------------------------------------------------- maps
