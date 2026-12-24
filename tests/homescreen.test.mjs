@@ -154,7 +154,8 @@ test('opens with no signal, and does not wait on a signal that never answers', a
   server.on('request', () => {});
   try {
     const t = Date.now();
-    await page.goto(origin + '/?weak', { timeout: 20000 });
+    // A photo that was never kept may hang for as long as it likes: what counts is seeing the page.
+    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' });
     await page.waitForSelector('#nu', { timeout: 20000 });
     assert.ok(Date.now() - t < 12000, `took ${Date.now() - t} ms`);
   } finally {

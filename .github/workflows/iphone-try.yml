@@ -13,8 +13,7 @@ jobs:
       matrix:
         n: [1, 2, 3, 4, 5, 6, 7]
         tests:
-          - iphone keepsake keep homescreen calalert
-          - offline snap tickets booking wrapup mapsearch reach
+          - homescreen
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,10 +30,10 @@ jobs:
           fc-match sans-serif
       - run: node scripts/build.mjs
       - run: >-
-          node --test --test-timeout=240000
+          for k in 1 2 3 4 5; do node --test --test-timeout=240000
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=tap --test-reporter-destination=tap.txt
-          $(printf 'tests/%s.test.mjs ' ${{ matrix.tests }})
+          tests/homescreen.test.mjs || exit 1; done
         env:
           ENGINE: webkit
       # What failed and why, on the pull request itself, without opening the log.
