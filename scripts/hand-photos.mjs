@@ -77,8 +77,9 @@ async function api(params) {
   for (let i = 1; ; i++) {
     const j = await (await get(url))?.json();
     if (!j?.error) return j;
-    if (i >= 3) throw new Error(`${j.error.code} ${url}`);
-    await sleep(1500 * 2 ** i);
+    // Busy comes and goes by the second, so many short waits find more than a few long ones.
+    if (i >= 10) throw new Error(`${j.error.code} ${url}`);
+    await sleep(2000);
   }
 }
 
@@ -96,7 +97,8 @@ async function imageInfo(files) {
       colimit: 'max',
       iiprop: 'url|size|mime|extmetadata',
       iiurlwidth: '960',
-      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|Categories',
+      iiextmetadatafilter:
+        'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|Categories',
       titles: batch.map((f) => 'File:' + f).join('|'),
     });
     const norm = new Map((j?.query?.normalized || []).map((n) => [n.to, n.from]));
