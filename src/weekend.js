@@ -92,7 +92,8 @@ function gwPlaces(o, n) {
 // it is close enough for the ground or needs a second flight.
 function gwAir(o, c) {
   const km = hav(o, c);
-  return km < COSTS.groundKm || (km > 1500 && COSTS.cities[c.id]?.hop)
+  return km < COSTS.groundKm ||
+    (COSTS.cities[c.id]?.hop && lastStretch(c, km) === COSTS.cities[c.id].hop)
     ? 0
     : Math.round((km / 800) * 2 + 1) * 30;
 }

@@ -60,6 +60,7 @@ const [app] = await lint('script', {
   WARM_HI: 'readonly',
   ADVISED: 'readonly',
   WEEKEND: 'readonly',
+  WAY_WORDS: 'readonly',
   EASY_ENTRY: 'readonly',
   HEIGHT_LOWER: 'readonly',
   HEIGHT_SRC: 'readonly',
