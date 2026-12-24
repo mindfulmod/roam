@@ -143,7 +143,7 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   assert.ok(await page.$('.ps-road li.done'), 'cities step done');
   assert.match(await page.textContent('.ps-panel'), /Tokyo/);
   await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="1"]');
-  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Most stay 5/);
+  assert.match(await page.textContent('.ps-days li:first-child'), /5Most stay 5/);
   // Off what most stay, "Most stay 5" is one tap back to it.
   await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="-1"]');
   assert.match(await page.textContent('.ps-days li:first-child .ps-most'), /Most stay 5/);
