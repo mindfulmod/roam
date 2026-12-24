@@ -201,3 +201,21 @@ Help me choose, or asking for it in plain words ("my elderly parents"), turns it
   once a year.
 - **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
   repeats what the traveller typed. It gives no advice on doses or times.
+
+## A trip with a wheelchair
+
+For a traveller who uses a wheelchair (`src/chair.js`, `S.chair`). Asking in plain words ("Paris with a
+wheelchair"), Trip settings or the Easy on the legs card turns it on. It is separate from Gentle days: it
+changes which ways in and rides are used, not how full a day is.
+
+- **Ways in** (`whLevel`): 2 no steps, 1 partly, 0 steps only, `null` not known. The sight's own page
+  (`data/chair.json`) wins over mappers (`data/access.json`). Days leave out level 0 and name what was left
+  out; a place you saved stays, marked. `null` is always said as "Way in not known", never guessed.
+- **Help asked in time**: airline and airport 48 hours, trains a day ahead. Ready to go has it early, Today
+  repeats it the day before a train and in the last three days.
+- **Rides**: buses with ramps where the metro has stairs (`by` in the city's entry).
+- **Adding facts**: only from the operator's or sight's own page, with its address. Leave out what you could
+  not read. Check them once a year; `recheck` on an entry makes `node scripts/check-data.mjs` warn after its date.
+- **Wrong mapper records**: a name can match the station next door. `scripts/fetch-access.mjs` drops those
+  (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
+  Anything left goes in `fix` as `null`.

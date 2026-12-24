@@ -15,6 +15,9 @@ const RD_DUE = {
   flights: 75,
   kids: 90,
   assist: 30,
+  chairfly: 90,
+  chairtrain: 90,
+  chairways: 21,
   permit: 60,
   back: 90,
   yfcard: 42,
@@ -67,7 +70,17 @@ const RD_TIPS = new Set(
   ),
 );
 // Booked long ago by most people. In the last week they share one fold, "Already done?".
-const RD_EARLY = new Set(['flights', 'stays', 'book', 'seats', 'pass', 'health', 'assist']);
+const RD_EARLY = new Set([
+  'flights',
+  'stays',
+  'book',
+  'seats',
+  'pass',
+  'health',
+  'assist',
+  'chairfly',
+  'chairtrain',
+]);
 const RD_LAST = 7;
 const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
 // Must-book, also when the editors wrote it their own way ("Timed tickets", "A month ahead",
@@ -207,6 +220,8 @@ function rdItems() {
   const assist = typeof gnReadyRow === 'function' ? gnReadyRow() : null;
   if (assist) rows.push(assist);
   // Over-65 prices at this trip's sights and on its trains (src/senior.js).
+  // Flying with a wheelchair, its space on the trains, the ways in (src/chair.js).
+  rows.push(...whReadyRows());
   const senior = snReadyRow();
   if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
@@ -225,7 +240,9 @@ function rdItems() {
           (id) =>
             `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
         )
-        .join('')}</ul>${booked.length < beds.length ? gnRoomHtml() : ''}`,
+        .join(
+          '',
+        )}</ul>${booked.length < beds.length ? (S.chair ? whRoomHtml() : gnRoomHtml()) : ''}`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
     all = places.filter((p) => rdMust(p) || p.reservation === 'Recommended'),
@@ -657,6 +674,7 @@ function rdMoment(here, d, i, date, arriving) {
     // Bring, under Next up, already asks for the same things when they are for today.
     put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
+  put(true, 'wheel', 'Wheelchair', whTodayHtml(here, i));
   if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
   // A timed entry too early to reach from the stay that morning (src/nextup.js).
   put(true, 'moon', 'Sleep nearer', nuNearHtml(date));

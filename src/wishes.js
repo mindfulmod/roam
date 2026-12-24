@@ -94,6 +94,24 @@ const IDEAS = {
     words: ['parents', 'grandparents', 'mom', 'mum', 'dad', 'seniors', 'elderly', 'older parents'],
     ids: 'vienna kyoto florence victoria salzburg copenhagen bath quebec-city lucerne singapore amsterdam bruges funchal honolulu seville',
   },
+  chair: {
+    label: 'With a wheelchair',
+    why: 'Lifts at most stations, few hills',
+    plan: true,
+    words: [
+      'wheelchair',
+      'wheelchairs',
+      'wheelchair user',
+      'wheelchair friendly',
+      'wheelchair accessible',
+      'accessible',
+      'step free',
+      'disabled',
+      'disability',
+    ],
+    // Every one of them has lifts at most stations or better in data/legs.json, and no steep hills.
+    ids: 'barcelona singapore vienna copenhagen vancouver london washington-dc berlin tokyo munich amsterdam osaka taipei helsinki toronto',
+  },
   train: {
     label: 'By train',
     why: 'Great by train',
@@ -476,11 +494,27 @@ function askPic(ask) {
 const askBand = (ask) =>
   bandsUSD().reduce((a, b) => (Math.abs(b - ask.cap) < Math.abs(a - ask.cap) ? b : a));
 let wishSlow = false; // "with older parents": the plan made next has gentle days (src/gentle.js)
+// "With a wheelchair" said in the search: plans look for step-free ways in from here on (src/chair.js).
+const wishChairSaid = (q) => IDEAS.chair.words.some((w) => ` ${q} `.includes(` ${w} `));
+function wishChairOn() {
+  if (S.chair) return;
+  S.chair = true;
+  persist();
+  toast('Planning around step-free ways in', {
+    label: 'Undo',
+    run: () => {
+      S.chair = false;
+      persist();
+      route();
+    },
+  });
+}
 // The ask becomes the answers on Help me choose; what was not said goes back to open.
 function askGo(ask) {
   if (ask.surprise) return chooseSurprise();
   const b = B();
   wishSlow = ask.ideas.includes('parents');
+  if (ask.ideas.includes('chair')) wishChairOn();
   b.month = ask.month;
   if (ask.days || !ask.country) b.days = ask.days || 7;
   if (ask.country) return persist();

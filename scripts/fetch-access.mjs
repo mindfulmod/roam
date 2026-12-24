@@ -15,6 +15,10 @@
 //   2. else by name within 150 m of the pin (OSM name, name:en or int_name matching the place's
 //      name word for word after folding accents and dropping "the", "museum" style words is not
 //      done: the whole folded name must be equal, or one must contain the other with 2+ words).
+// A match that is some other thing is dropped (wrongThing): the station or bus stop a place is named
+// after, or a restaurant that carries a street's or a quarter's name.
+// { "recheck": true } in seeds/access/request.json only reads again the objects already on record, by
+// id, from the OpenStreetMap API: minutes, not hours, and it drops the wrong things among them.
 // When several objects match and disagree, the one with tourism/amenity/historic/leisure wins;
 // a remaining tie is "partly".
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -103,6 +107,21 @@ function note(t) {
     return '';
   return d.replace(/\s+/g, ' ').trim();
 }
+// Something else that shares the name. A place to eat must be one on the map too, and a sight or a
+// shopping street is not the restaurant called after it.
+const EATS = /^(restaurant|cafe|bar|pub|fast_food|food_court|ice_cream|biergarten)$/;
+const OF_FOOD =
+  /^(bakery|pastry|confectionery|deli|cheese|chocolate|tea|coffee|wine|butcher|seafood)$/;
+function wrongThing(t, { kind, name }) {
+  // Grand Central is a sight in itself.
+  if (/station|terminal|gare|bahnhof|estaci|stazione/i.test(name)) return false;
+  if (/^(station|halt|subway_entrance|tram_stop|platform|stop)$/.test(t.railway || '')) return true;
+  if (t.public_transport || t.highway === 'bus_stop' || t.amenity === 'bus_station') return true;
+  const eats = EATS.test(t.amenity || ''),
+    food = eats || OF_FOOD.test(t.shop || '') || t.amenity === 'marketplace' || t.craft;
+  if (kind === 'eat') return !food;
+  return eats && !t.tourism && !t.historic;
+}
 // One verdict from several OSM objects for the same place.
 function pick(els) {
   const tagged = els.filter((e) => e.tags?.wheelchair in LEVEL);
@@ -154,7 +173,66 @@ async function wikidata(ids) {
   return out;
 }
 
+const osm = 'https://api.openstreetmap.org/api/0.6/';
+async function recheck(file) {
+  const kinds = new Map();
+  for (const f of await readdir(path.join(root, 'data/cities')))
+    for (const it of JSON.parse(await readFile(path.join(root, 'data/cities', f), 'utf8')).items)
+      kinds.set(it.id, it);
+  const TYPES = { n: 'nodes', w: 'ways', r: 'relations' },
+    tags = new Map();
+  for (const [k, type] of Object.entries(TYPES)) {
+    const ids = [
+      ...new Set(
+        Object.values(file.places)
+          .map((v) => v[3])
+          .filter((s) => s[0] === k && /^\d+$/.test(s.slice(1)))
+          .map((s) => s.slice(1)),
+      ),
+    ];
+    for (let i = 0; i < ids.length; i += 40) {
+      const j = await getJson(`${osm}${type}.json?${type}=${ids.slice(i, i + 40).join(',')}`);
+      for (const e of j.elements) tags.set(k + e.id, e.visible === false ? {} : e.tags || {});
+      await sleep(1000);
+    }
+  }
+  for (const [id, v] of Object.entries(file.places)) {
+    if (!kinds.has(id)) {
+      delete file.places[id];
+      continue;
+    }
+    const t = tags.get(v[3]);
+    if (!t) continue; // from Wikidata
+    const name = t['name:en'] || t.name || '(no name)',
+      what = ['railway', 'amenity', 'shop', 'tourism', 'historic', 'leisure', 'place']
+        .filter((k) => t[k])
+        .map((k) => `${k}=${t[k]}`)
+        .join(' ');
+    if (!(t.wheelchair in LEVEL) || wrongThing(t, kinds.get(id))) {
+      console.log(
+        `drop ${id} (${kinds.get(id)?.kind}): ${v[3]} ${name} ${what} wheelchair=${t.wheelchair}`,
+      );
+      delete file.places[id];
+      continue;
+    }
+    // Several objects can stand behind one record ("partly"); only a plain change is taken over.
+    const level = LEVEL[t.wheelchair];
+    if (level !== v[0]) {
+      console.log(`${id}: ${v[0]} on record, ${level} now (${v[3]} ${name})`);
+      if (v[0] !== 1) v[0] = level;
+    }
+    if (t['toilets:wheelchair'] === 'yes') v[1] = 1;
+    v[2] = note(t);
+  }
+  file.checked = new Date().toISOString().slice(0, 10);
+  await writeFile(OUT, JSON.stringify(file, null, 1) + '\n');
+}
+
 const old = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+if (request.recheck && !args.length) {
+  await recheck(old);
+  process.exit();
+}
 const places = [];
 for (const f of (await readdir(path.join(root, 'data/cities'))).sort()) {
   const c = JSON.parse(await readFile(path.join(root, 'data/cities', f), 'utf8'));
@@ -163,6 +241,7 @@ for (const f of (await readdir(path.join(root, 'data/cities'))).sort()) {
     if (Number.isFinite(it.lat) && Number.isFinite(it.lon))
       places.push({
         id: it.id,
+        kind: it.kind,
         city: c.id,
         name: it.name,
         local: it.local?.name || it.local || '',
@@ -224,7 +303,7 @@ for (const [n, city] of cities.entries()) {
   }
   const els = j.elements || [];
   for (const p of ps) {
-    const byQ = p.q ? els.filter((e) => e.tags?.wikidata === p.q) : [];
+    const byQ = p.q ? els.filter((e) => e.tags?.wikidata === p.q && !wrongThing(e.tags, p)) : [];
     let v = byQ.length && pick(byQ);
     if (v) {
       ((found[p.id] = v), how.wikidata++);
@@ -239,6 +318,7 @@ for (const [n, city] of cities.entries()) {
         Math.hypot(at.lat - p.lat, (at.lon - p.lon) * Math.cos((p.lat * Math.PI) / 180)) * 111;
       if (km > 0.6) return false;
       const t = e.tags || {};
+      if (wrongThing(t, p)) return false;
       if (t.wikidata && p.q && t.wikidata !== p.q) return false;
       return [t.name, t['name:en'], t.int_name, t.alt_name].some(
         (x) => x && (sameName(x, p.name) || (p.local && sameName(x, p.local))),

@@ -1,0 +1,326 @@
+{
+  "checked": "Dec 2026",
+  "note": "For a traveller who uses a wheelchair (src/chair.js). Only what the sight's, operator's or city's own page says, read in Dec 2026; it wins over data/access.json. level 2 step-free way in, 1 partly, 0 no way in without steps. `no` is what stays out of reach. `recheck`: a day by which a passing state has to be looked up again. Looked for and not confirmed, so not said: Buckingham Palace, the Montmartre funicular, the Luxembourg Gardens, La Boqueria.",
+  "places": {
+    "london-tower-of-london": {
+      "level": 1,
+      "way": "Level access to the Crown Jewels. Lifts at the chapel and the White Tower shop",
+      "no": "The walls and other towers are stairs. Cobbles in places",
+      "free": "One companion goes free",
+      "url": "https://hrp.org.uk/tower-of-london/visit/accessibility/"
+    },
+    "london-british-museum": {
+      "level": 2,
+      "way": "Lifts either side of the front steps, or the level door on Montague Place",
+      "loo": 1,
+      "url": "https://www.britishmuseum.org/visit/accessibility-museum"
+    },
+    "london-national-gallery": {
+      "level": 2,
+      "way": "The main Sainsbury Wing door has no steps. Lifts throughout",
+      "loo": 1,
+      "url": "https://www.nationalgallery.org.uk/visiting/access"
+    },
+    "london-westminster-abbey": {
+      "level": 2,
+      "way": "No steps at the North Door, facing Parliament Square",
+      "loo": 1,
+      "free": "Free for disabled visitors and one companion",
+      "url": "https://www.westminster-abbey.org/access-information/"
+    },
+    "london-natural-history-museum": {
+      "level": 2,
+      "way": "Ramps at Queen’s Gate and, steeper, Cromwell Road. Lifts to most areas",
+      "loo": 1,
+      "url": "https://www.nhm.ac.uk/visit/access-at-south-kensington.html"
+    },
+    "london-tate-modern": {
+      "level": 2,
+      "way": "Lifts in both buildings, kept first for people who can’t use stairs",
+      "loo": 1,
+      "url": "https://www.tate.org.uk/visit/tate-modern"
+    },
+    "london-victoria-and-albert-museum": {
+      "level": 2,
+      "way": "No steps at the Cromwell Road and Exhibition Road doors",
+      "loo": 1,
+      "url": "https://www.vam.ac.uk/south-kensington/visit"
+    },
+    "london-st-pauls-cathedral": {
+      "level": 2,
+      "way": "Ramp at the North Transept door, then a lift to the crypt",
+      "no": "The dome galleries are stairs only",
+      "loo": 1,
+      "free": "Free for disabled visitors and one carer",
+      "url": "https://www.stpauls.co.uk/accessibility-cathedral"
+    },
+    "london-south-bank-and-tower-bridge": {
+      "level": 2,
+      "way": "Tower Bridge has a lift up each tower",
+      "no": "Lifts can be out at short notice: ask before you go",
+      "loo": 1,
+      "url": "https://towerbridge.org.uk/your-visit/access"
+    },
+    "london-borough-market-lunch": {
+      "level": 2,
+      "way": "All on one level, with some cobbles",
+      "no": "Saturday afternoons are packed",
+      "loo": 1,
+      "url": "https://boroughmarket.org.uk/map"
+    },
+    "london-covent-garden-shops": {
+      "level": 1,
+      "way": "The Piazza and most of the market building have no steps",
+      "no": "The lower courtyards have steps. Some paths are cobbled or narrow",
+      "url": "https://www.accessable.co.uk/covent-garden/access-guides/covent-garden-streets-central-piazza-and-market-hall-london-covent-garden"
+    },
+    "paris-eiffel-tower": {
+      "level": 1,
+      "way": "Lifts to the 2nd floor",
+      "no": "The top is closed to wheelchairs, for safety",
+      "free": "Lower price with a disability card",
+      "url": "https://www.toureiffel.paris/en/faq/spot/why-top-not-accessible-people-reduced-mobility"
+    },
+    "paris-louvre-museum": {
+      "level": 2,
+      "way": "The round lift under the Pyramid, with no queue",
+      "loo": 1,
+      "free": "Free for you and one companion",
+      "url": "https://musee.louvre.fr/en/visit/accessibility/visitors-with-physical-disabilities"
+    },
+    "paris-musee-dorsay": {
+      "level": 2,
+      "way": "Go straight to entrance 2. Lifts or ramps to every room",
+      "loo": 1,
+      "free": "Free for you and one companion",
+      "url": "https://www.musee-orsay.fr/en/articles/accessibility-services-296252"
+    },
+    "paris-sainte-chapelle": {
+      "level": 2,
+      "way": "A ramp in, then a lift to the upper chapel",
+      "free": "Free for you and a companion",
+      "url": "https://www.sainte-chapelle.fr/en/visit/visitors-with-disabilities/offer-adapted-to-visitors-with-reduced-mobility"
+    },
+    "paris-palace-of-versailles": {
+      "level": 2,
+      "way": "Entrance A. Lifts to every floor open to visitors",
+      "free": "Free for you and one companion",
+      "url": "https://en.chateauversailles.fr/visitors-reduced-mobility"
+    },
+    "paris-musee-de-lorangerie": {
+      "level": 2,
+      "way": "Ramp on the right side of the building, then a lift",
+      "free": "Free for you and one companion",
+      "url": "https://parisjetaime.com/eng/culture/musee-de-l-orangerie-p3513"
+    },
+    "paris-seine-and-notre-dame-exterior": {
+      "level": 2,
+      "way": "Notre-Dame’s middle door is wheelchair accessible, with no queue",
+      "no": "The river path was not checked",
+      "url": "https://notredamedeparis.fr/en/visit/accessibility/physical-disabilities"
+    },
+    "paris-montmartre-and-sacre-coeur": {
+      "level": 1,
+      "way": "Ramp and lift behind the basilica, 35 rue du Chevalier de la Barre",
+      "no": "Steep streets. We could not confirm the funicular",
+      "url": "https://parisjetaime.com/eng/culture/basilique-du-sacre-coeur-de-montmartre-p3526"
+    },
+    "paris-arc-de-triomphe-and-the-champs-elysees": {
+      "level": 0,
+      "way": "The lift is out for repair: 284 steps for now",
+      "no": "Due back in 2027, no date yet",
+      "recheck": "2027-03-01",
+      "free": "Free for you and a companion",
+      "url": "https://www.paris-arc-de-triomphe.fr/en/visit/visitors-with-disabilities/offer-adapted-to-visitors-with-reduced-mobility"
+    },
+    "paris-catacombs-of-paris": {
+      "level": 0,
+      "way": "131 steps down, 112 up, and no other way",
+      "url": "https://www.catacombes.paris.fr/en/visit/please-read-your-visit"
+    },
+    "barcelona-sagrada-familia": {
+      "level": 2,
+      "way": "Entrance B, on Carrer de la Marina",
+      "no": "The towers are closed to wheelchairs",
+      "url": "https://sagradafamilia.org/en/faqs"
+    },
+    "barcelona-park-guell": {
+      "level": 1,
+      "way": "Come in from Carretera del Carmel, the park’s own advice",
+      "no": "A steep hillside. The park’s app shows the easier paths",
+      "url": "https://parkguell.barcelona/en/accessibility"
+    },
+    "barcelona-casa-batllo": {
+      "level": 2,
+      "way": "A lift goes up to the roof terrace. Quieter from 2 pm",
+      "free": "€6 off, and a companion goes free",
+      "url": "https://www.casabatllo.es/en/visit/faqs/"
+    },
+    "barcelona-la-pedrera-casa-mila": {
+      "level": 1,
+      "way": "Lifts and ramps, for chairs up to 63 cm wide",
+      "no": "On the roof, only the platform by the lift",
+      "loo": 1,
+      "free": "Lower price for you and a companion",
+      "url": "https://www.lapedrera.com/en/accessibility/"
+    },
+    "barcelona-picasso-museum-barcelona": {
+      "level": 2,
+      "way": "A lift: ask at the entrance",
+      "loo": 1,
+      "url": "https://museupicassobcn.cat/en/plan-your-visit/accessibility"
+    },
+    "barcelona-montjuic-castle": {
+      "level": 1,
+      "way": "Everything but the terrace, on uneven ground",
+      "no": "The terrace is stairs only",
+      "loo": 1,
+      "url": "https://ajuntament.barcelona.cat/castelldemontjuic/en/visit/accessibility"
+    },
+    "barcelona-palau-de-la-musica-catalana": {
+      "level": 2,
+      "way": "Lifts to every floor, from the Petit Palau lobby",
+      "loo": 1,
+      "url": "https://www.palaumusica.cat/en/accessibility_1252969"
+    },
+    "barcelona-barceloneta-beach": {
+      "level": 1,
+      "way": "Wooden walkways towards the water. In season, help to swim and floating chairs: +34 607 569 374",
+      "url": "https://www.barcelona.cat/en/what-to-do-in-bcn/bathing-and-beaches/accessibility"
+    },
+    "helsinki-hel-oodi": {
+      "level": 2,
+      "way": "Smooth, wide ways to every entrance. Three lifts",
+      "loo": true,
+      "url": "https://oodihelsinki.fi/en/accessibility/"
+    },
+    "tokyo-teamlab": {
+      "level": 1,
+      "way": "Wheelchairs go in. Bring tyre covers. For the water rooms you move to one of theirs",
+      "no": "No way onto the water slope. Seven play rooms are to look at only",
+      "loo": true,
+      "url": "https://teamlabplanets.dmm.com/en/help"
+    },
+    "munich-munich-residenz": {
+      "level": 1,
+      "way": "Most of the palace rooms. Staff take you up by lift",
+      "no": "Steps at the ticket office and Treasury. Accessible toilet shut",
+      "url": "https://residenz-muenchen.de/englisch/tourist/mobility.htm"
+    },
+    "amsterdam-anne-frank-house": {
+      "level": 1,
+      "way": "The modern part only: models of the Annex, café and shop, by staff lift",
+      "no": "The Annex and front house are stairs, with no other way",
+      "url": "https://www.annefrank.org/en/museum/accessibility-museum/physical-accessibility/"
+    },
+    "salzburg-salzburg-fortress": {
+      "level": 1,
+      "way": "The funicular, panorama terrace and bastion. A lift to the courtyard and tavern",
+      "no": "The rooms inside have many steps, and the path up is too steep",
+      "loo": true,
+      "url": "https://www.festung-hohensalzburg.at/en/your-visit/accessibility"
+    }
+  },
+  "cities": {
+    "london": {
+      "air": [
+        "train",
+        "Elizabeth line from Heathrow: doors level with the platform",
+        "https://www.heathrow.com/airport-guide/assistance-at-heathrow/parking-and-transport"
+      ],
+      "ride": [
+        ["bus", "Every bus has a ramp, and you ride free"],
+        [
+          "lift",
+          "About 90 Tube stations have no steps. The Elizabeth line and DLR have none at any station"
+        ]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "Black cabs",
+        "how": "All take a wheelchair. No booking, wave one down"
+      },
+      "src": [
+        "https://www.visitlondon.com/traveller-information/getting-around-london/accessible-public-transport"
+      ]
+    },
+    "paris": {
+      "air": [
+        "train",
+        "RER B from Charles de Gaulle: ask station staff for the ramp. Metro 14 from Orly has no steps",
+        "https://www.ratp.fr/en/accessibility/traveling-wheelchair-user"
+      ],
+      "ride": [
+        ["bus", "Every Paris bus line takes a wheelchair"],
+        [
+          "lift",
+          "Only metro line 14 has no steps from end to end. RER A and B: lifts, and staff bring a ramp"
+        ]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "G7 Access",
+        "tel": "+33 1 47 39 00 91",
+        "how": "Ask for a van with a ramp"
+      },
+      "src": [
+        "https://www.ratp.fr/en/accessibility/traveling-wheelchair-user",
+        "https://www.g7.fr/en/discover-our-services/g7-access-taxi"
+      ]
+    },
+    "barcelona": {
+      "air": [
+        "bus",
+        "Aerobús A1 and A2: a ramp and a wheelchair space",
+        "https://thisisbarcelona.com/accessible-barcelona/getting-there-accessibly"
+      ],
+      "fly": {
+        "how": "Help at Barcelona airport: ask 48 h before, and be there 2 h early",
+        "tel": "+34 913 211 000",
+        "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/airport-services/prm-person-with-reduced-mobility.html"
+      },
+      "ride": [
+        ["bus", "Every bus has a ramp and two wheelchair spaces"],
+        ["lift", "Lifts at 156 of 165 metro stations"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Taxi Amic",
+        "tel": "+34 934 208 088",
+        "how": "Book a day or two ahead"
+      },
+      "src": [
+        "https://static-web.tmb.cat/en/get-to-know-tmb/universal-accessibility/accessible-public-transport",
+        "https://thisisbarcelona.com/accessible-barcelona/how-to-move-around-in-an-accessible-way"
+      ]
+    }
+  },
+  "trains": {
+    "london>paris": {
+      "name": "Eurostar",
+      "gate": 75,
+      "rows": [
+        ["ticket", "Pick “Wheelchair user” when you book", "A set price. One companion pays less"],
+        ["clock", "Be there 75 min before", "Ask for help at least 24 h ahead"],
+        ["wheel", "Up to 70 × 120 cm", "300 kg with you in it"]
+      ],
+      "tel": "+44 3432 186 186",
+      "url": "https://www.eurostar.com/uk-en/book-wheelchair"
+    },
+    "paris>barcelona": {
+      "name": "TGV INOUI",
+      "gate": 30,
+      "rows": [
+        ["ticket", "Ask for the wheelchair space", "First class, at the second-class price"],
+        ["clock", "Be there 30 min before", "Ask Assist’enGare at least 24 h ahead"],
+        ["wheel", "Up to 70 × 120 cm", "200 kg with you in it, 300 kg for a power chair"]
+      ],
+      "tel": "+33 9 72 72 00 92",
+      "url": "https://www.sncf-voyageurs.com/en/travel-with-us/plan-your-trip/accessibility/wheelchair-users/"
+    }
+  },
+  "air": {
+    "url": "https://otc-cta.gc.ca/eng/publication/carriage-mobility-aids-planes-trains-ferries",
+    "ask": "https://otc-cta.gc.ca/eng/travelling-with-a-mobility-aid"
+  }
+}

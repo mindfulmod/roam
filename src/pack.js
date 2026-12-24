@@ -314,6 +314,8 @@ function pkList() {
   if (typeof kdPackRows === 'function') always.push(...kdPackRows());
   // Older parents or slower walkers (src/gentle.js): worn-in shoes, a cushion for long rides.
   if (typeof gnPackRows === 'function') always.push(...gnPackRows());
+  // A wheelchair (src/chair.js): proof for tickets, tools, its charger.
+  always.push(...whPackRows());
   return {
     stops,
     dated: dated.length > 0,
