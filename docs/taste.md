@@ -24,3 +24,5 @@ changes. Without a Wikipedia page of its own, link the publisher or a review, an
 `twNow` spreads the list over the last 25 weeks before the first day, closer together near the trip.
 It uses only the dates, so friends with the same trip see the same one. Nothing is late: the whole
 list is open from the start, and there are no reminders, streaks or counts.
+
+The last two weeks belong to a few words of the language: docs/words.md.
