@@ -455,6 +455,7 @@ const defaultState = () => ({
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   budget: defaultBudget(),
+  saveup: defaultSaveup(),
   // What this version of the app does not know: kept as it came (00-keep.js).
   old: {},
 });
@@ -538,6 +539,7 @@ function cleanState(s) {
   d.gentle = s.gentle === true;
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
+  d.saveup = cleanSaveup(s.saveup);
   d.checklist = Array.isArray(s.checklist)
     ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 120)
     : [];

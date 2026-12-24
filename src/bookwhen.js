@@ -129,16 +129,22 @@ function bwJapanTrain() {
   return '';
 }
 
+// The day to have flights or stays booked by, or ''.
+function bwBy(id) {
+  if (!S.startDate) return '';
+  const busy = bwBusy(S.startDate),
+    lead = { 'rd-flights': busy ? 100 : 75, 'rd-stays': busy ? 75 : 45 }[id];
+  return lead ? bwDay(S.startDate, -lead) : '';
+}
+
 // A short dated line for a booking row of the Book step, or '' to keep the plain one.
 function bwWhen(id) {
   if (!S.startDate) return '';
   const today = tlToday(),
-    busy = bwBusy(S.startDate);
-  const lead = { 'rd-flights': busy ? 100 : 75, 'rd-stays': busy ? 75 : 45 }[id];
-  if (lead) {
-    const by = bwDay(S.startDate, -lead);
+    busy = bwBusy(S.startDate),
+    by = bwBy(id);
+  if (by)
     return today >= by ? 'Now is a good time' : `By ${bwFmt(by)}${busy ? ' · busy season' : ''}`;
-  }
   if (id === 'pl-trains') {
     // Each line's own sale day (Smart EX a year ahead, Eurostar ~10 months, Japan's JR a month).
     const row = typeof tvReadyRow === 'function' && tvReadyRow();
