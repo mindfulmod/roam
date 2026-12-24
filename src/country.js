@@ -168,6 +168,8 @@ function cnRedraw() {
 function cnUse() {
   const fresh = !S.trip.length,
     split = cnEach,
+    // Cities already in the trip keep their days; saying "added" when nothing was is no help.
+    news = cnIds.filter((id) => !inTrip(id)),
     was = { trip: [...S.trip], days: { ...S.days }, checklist: [...S.checklist], at: S.startDate };
   for (const id of cnIds)
     if (!inTrip(id)) {
@@ -181,7 +183,10 @@ function cnUse() {
   persist();
   tripTab = 'plan';
   location.hash = '#/trip';
-  toast(fresh ? 'Your trip is planned.' : 'Added to your trip.', {
+  if (!news.length)
+    return toast(`${clNames(cnIds)} ${cnIds.length > 1 ? 'are' : 'is'} already in your trip.`);
+  const some = news.length < cnIds.length && `${clNames(news)} added to your trip.`;
+  toast(fresh ? 'Your trip is planned.' : some || 'Added to your trip.', {
     label: 'Undo',
     run: () => {
       Object.assign(S, {

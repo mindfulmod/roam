@@ -44,6 +44,8 @@ async function tlStoryBuild(r) {
       city,
       in: s.in,
       out: tlTime(out) || '23:59',
+      // Nobody said when they left: the hour after arriving is a guess, never told as a fact.
+      est: s.est,
       by: me.id,
       note: s.note,
       photos: s.photos
@@ -63,7 +65,7 @@ async function tlStoryBuild(r) {
   return (STORIES[id] = wuApply(
     {
       local: true,
-      title: cityIds.length ? names(cityIds.map((id) => C[id].name)) : 'Your trip',
+      title: cityIds.length ? names(cityIds.map((id) => shortName(C[id]))) : 'Your trip',
       blurb: 'Logged as it happened',
       cover: firstPhoto || firstPlace || '',
       country: [...new Set(cityIds.map((id) => C[id].country))].join(' and '),

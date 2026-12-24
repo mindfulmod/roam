@@ -93,7 +93,9 @@ const HD_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 function hdOn(c, date) {
   const x = c?.hol?.d?.find((h) => h[0] === date);
   if (!x) return null;
-  return { date, name: x[1], big: /b/.test(x[2] || ''), moon: /e/.test(x[2] || '') };
+  // "Labor Day" is how the United States writes it; everywhere else reads as the rest of the app does.
+  const name = c.country === 'United States' ? x[1] : x[1].replace(/\bLabor\b/g, 'Labour');
+  return { date, name, big: /b/.test(x[2] || ''), moon: /e/.test(x[2] || '') };
 }
 // The big weeks that hold a date: [{from, to, key}].
 const hdSeasons = (c, date) =>

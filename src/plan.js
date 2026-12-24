@@ -323,6 +323,8 @@ function plAdopt(trip) {
   for (const c of cities) S.days[c.city] = c.days;
   S.startDate = p.route.starts || p.trip.starts || S.startDate;
   S.with = trip;
+  // The group settled how long already: the one who joins is not asked again.
+  if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
   tsEdit((d) => {
     d.trips[trip].routeSig = plRouteSig(plRouteOfPhone());
     d.trips[trip].adopted = true;
