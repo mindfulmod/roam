@@ -90,8 +90,10 @@ test('map search forgives accents and slips', async () => {
   });
   await page.waitForSelector('#map-search');
   await page.fill('#map-search', 'sagrada famlia');
-  await page.waitForTimeout(200);
-  const list = await page.locator('#map-list').innerText();
+  await page.waitForSelector('#map-list .close-note');
+  // Not innerText: it leaves out rows the browser has not painted yet (content-visibility), so on
+  // a busy machine the list read as empty under its note.
+  const list = await page.locator('#map-list').textContent();
   assert.match(list, /Closest to/);
   assert.match(list, /Sagrada Fam[ií]lia/);
   await page.fill('#map-search', 'cafe paris');

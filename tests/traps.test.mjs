@@ -70,10 +70,15 @@ test('Book step: the trip places with fake ticket sellers get their real site', 
   await page.waitForSelector('.ps-book');
   await page.waitForSelector('.tp-reals', { state: 'attached' });
   const rows = await page.$$eval('.tp-reals li', (l) => l.map((x) => x.textContent));
-  const anne = rows.find((r) => /Anne Frank House/.test(r));
-  assert.ok(anne, rows.join(' | '));
-  assert.match(anne, /Real tickets: annefrank\.org/);
-  assert.ok(rows.some((r) => /Colosseum.*colosseo\.it/.test(r)));
+  assert.ok(
+    rows.some((r) => /Louvre Museum.*Real tickets: louvre\.fr/.test(r)),
+    rows.join(' | '),
+  );
+  // One with a set opening day has its real link up there, and is not named twice.
+  const links = await page.$$eval('.bw-open a', (l) => l.map((a) => a.href).join(' '));
+  assert.match(links, /annefrank\.org/);
+  assert.match(links, /colosseo\.it/);
+  assert.ok(!rows.some((r) => /Colosseum|Anne Frank/.test(r)), rows.join(' | '));
   assert.deepEqual(page.errors, []);
 });
 

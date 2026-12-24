@@ -26,6 +26,29 @@ const crWeekday = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
 function crShutOn(p, date) {
   return !!(date && (p?.crowd?.shut?.includes(crWeekday(date)) || wkShutOn(p, date)));
 }
+// A day the app filled by itself moves off the weekday its places are shut (the Vatican Museums on a
+// Sunday): it swaps with the nearest other day where fewer doors are closed. Days set by hand, days
+// that run on from the one before, and the gentle first day after a long flight stay put.
+function crOpenDays(c, sch) {
+  const from = S.startDate && tkFirstDay(c.id);
+  if (!from) return sch;
+  const bins = [...sch.bins],
+    open = (b) => b.items.length && !b.agreed && !b.blockDays && !b.easy,
+    shut = (b, i) => b.items.filter((p) => crShutOn(p, tpShift(from, i))).length;
+  bins.forEach((_, i) => {
+    if (!open(bins[i]) || !shut(bins[i], i)) return;
+    let best = null;
+    bins.forEach((b, j) => {
+      if (j === i || !open(b)) return;
+      const less = shut(bins[i], i) + shut(b, j) - shut(bins[i], j) - shut(b, i),
+        off = Math.abs(j - i);
+      if (less > 0 && (!best || less > best.less || (less === best.less && off < best.off)))
+        best = { j, less, off };
+    });
+    if (best) [bins[i], bins[best.j]] = [bins[best.j], bins[i]];
+  });
+  return { ...sch, bins };
+}
 // "Mondays", "Mon & Fri", or, when it is shut more than it is open, the open days in week order
 // from Monday ("Fri–Sun" when they run together).
 function crShutWords(p) {

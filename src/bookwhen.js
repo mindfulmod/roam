@@ -241,7 +241,10 @@ function bwExtraHtml() {
     ['taxi', 'Rides in town'],
     ['bag', 'Shopping'],
   ];
-  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${tpRealHtml(tkToBook(places))}${
+  return `${tickets.length ? `<p class="bw-h">${icon('calendar')}Tickets open on a set day</p>${bwTicketList(tickets)}` : ''}${tpRealHtml(
+    // A place just named above has its own way to the real tickets there.
+    tkToBook(places).filter((p) => !tickets.some((t) => t.id === p.id)),
+  )}${
     places.length
       ? `<p class="bw-free">${icon('check')}<span><b>${free} of ${places.length}</b> places: just turn up</span></p>`
       : ''

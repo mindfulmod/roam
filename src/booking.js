@@ -42,7 +42,7 @@ const CF_DAY = new Map(CF_DAYS.flatMap((x, i) => x.split('|').map((w) => [w, i])
 const CF_D = [...CF_DAY.keys()].sort((a, b) => b.length - a.length).join('|');
 // Not the day you go: when it was booked, what it must be cancelled by, a birthday, a card.
 const CF_NOT_DAY =
-  /(booked|issued|ordered|order|purchased?|paid|payment|charged|sent|created|invoice|receipt|birth|born|dob|expir\w*|valid until|cancel\w*|refund\w*|change\w*|before|deadline|passport|received|updated)( (on|date|by|until|till|before|free|made))*\W{0,4}(until|by|before|on)?\W{0,4}$/i;
+  /(booked|issued|ordered|order|purchased?|paid|payment|charged|sent|created|invoice|receipt|birth|born|dob|expir\w*|valid until|cancel\w*|refund\w*|change\w*|before|deadline|passport|received|updated|acquisto|acquistato|emesso|emissione|compra|emisión|achat|émis|kaufdatum|gebucht)( (on|date|by|until|till|before|free|made))*\W{0,4}(until|by|before|on)?\W{0,4}$/i;
 // Not the time to be there: these are asked of nobody.
 const CF_NOT_TIME =
   /(duration|journey time|travel time|flight time|boarding|gate (opens|closes)|gates? close\w*|check-?in (opens|closes)|bag ?drop|layover|connection|stopover|gmt|utc|booked|issued|paid|cancel\w*|until|by|open(ing)?( hours)?|breakfast|last entry|arrive by|be there( by)?|check-?out)\W{0,4}([ap]m)?\W{0,3}$/i;
