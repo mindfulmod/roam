@@ -84,6 +84,7 @@
   margin-top: 8px;
   padding-top: 10px;
   border-top: 1px dashed var(--line);
+  border-image: var(--row-t);
 }
 .sn-add.sn-logadd {
   flex-direction: row;
@@ -130,7 +131,8 @@
   min-height: 44px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;

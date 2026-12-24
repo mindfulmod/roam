@@ -3,7 +3,8 @@
 .kidscard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -71,7 +72,8 @@
   margin: 14px 0 0;
   padding: 10px 12px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .kd-along > span {
   display: inline-flex;
@@ -90,7 +92,8 @@
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -99,6 +102,7 @@
 }
 .kd-set[aria-pressed='true'] {
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   background: var(--teal-fill);
   color: #fff;
 }
@@ -106,6 +110,7 @@
 .kd-apart {
   margin: 14px 0 0;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .kd-apart > summary {
   display: flex;

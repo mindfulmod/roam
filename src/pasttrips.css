@@ -29,7 +29,8 @@
   margin: 4px 0 12px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -94,6 +95,7 @@
   display: flex;
   align-items: center;
   border-bottom: 2px dotted var(--line);
+  border-image: var(--tear-b);
 }
 .pt-left li > button:first-child {
   display: flex;
@@ -306,7 +308,8 @@
   margin: 14px 0 0;
   padding: 6px 16px 6px 8px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   text-decoration: none;

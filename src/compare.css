@@ -122,7 +122,8 @@
   aspect-ratio: 2 / 5;
   max-height: 100%;
   border: 2px dashed var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-slot);
+  border-radius: var(--r-plate);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
@@ -146,6 +147,7 @@
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s;
@@ -205,6 +207,7 @@
   margin: 0 0 8px;
   padding-bottom: 7px;
   border-bottom: 1.5px dashed var(--line);
+  border-image: var(--row-b);
   font-size: 14px;
   font-weight: 700;
   color: var(--muted);

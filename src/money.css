@@ -4,7 +4,8 @@
   position: relative;
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 14px;
 }
@@ -158,7 +159,8 @@
   gap: 2px;
   padding: 10px 8px;
   border: 1.5px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   text-align: center;
 }
 .mn-check b {
@@ -200,6 +202,7 @@
 .mn-tips .mn-local {
   padding-bottom: 8px;
   border-bottom: 1px dashed var(--line);
+  border-image: var(--row-b);
 }
 .mn-fine {
   margin: 6px 0 0;
@@ -220,7 +223,8 @@
   margin: 8px 0 6px;
   padding: 10px 12px 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
 }
 .mn-today .mn-coin {
@@ -258,7 +262,8 @@
   margin-bottom: 16px;
   padding: 18px 20px 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
 }
 .mn-trip-top {
@@ -318,6 +323,7 @@
   gap: 10px;
   padding: 4px 0;
   border-top: 1px dashed var(--line);
+  border-image: var(--row-t);
   font-size: 14.5px;
 }
 .mn-list li > .icon {
@@ -359,7 +365,8 @@
   height: 60px;
   padding: 0 16px;
   border: 1.5px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -406,7 +413,8 @@
   min-height: 44px;
   padding: 0 14px;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   font-size: 15px;
   font-weight: 650;

@@ -3,7 +3,8 @@
 .aroundcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -19,7 +20,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: var(--teal2);
   color: var(--teal);
   box-shadow:
@@ -95,7 +96,8 @@
   align-items: center;
   padding: 9px 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .mv-tile .icon,
 .mv-app .icon {

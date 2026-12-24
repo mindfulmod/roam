@@ -27,7 +27,8 @@
   display: flex;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
 }
 .cl-mode button {
@@ -71,7 +72,8 @@
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -82,6 +84,7 @@
 .cl-chip.on {
   background: var(--white);
   border-color: currentColor;
+  border-image: none;
   color: var(--ink);
 }
 .cl-chip:not(.on) .st-avatar,
@@ -225,6 +228,7 @@
   overflow: hidden;
   min-height: 26px;
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
 }
 /* The drawing ends at its road: the ground under it is cut off. */
 .cl-sky .skyline-strip {
@@ -251,6 +255,7 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-template-rows: 58px repeat(var(--lanes), 25px) 5px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .cl-week.free {
   grid-template-rows: 58px;
@@ -457,7 +462,8 @@
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--teal);
   font: inherit;
@@ -533,7 +539,8 @@
   width: 100%;
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -682,7 +689,8 @@
   margin: 16px auto 0;
   padding: 8px 8px 8px 16px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   box-shadow: 0 10px 34px #22201d30;
 }
@@ -719,6 +727,7 @@
   margin-top: 22px;
   padding-top: 18px;
   border-top: 2px dotted var(--line);
+  border-image: var(--tear-t);
 }
 .cl-dpart header {
   display: flex;
@@ -810,7 +819,8 @@
   margin: 4px 0 12px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -892,7 +902,8 @@
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;

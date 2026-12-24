@@ -3,7 +3,8 @@
 .wxcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -192,7 +193,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
 }
 .wx-ico .icon {

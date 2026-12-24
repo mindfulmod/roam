@@ -3,7 +3,8 @@
 .legscard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -25,7 +26,8 @@
   margin: 12px 0 0;
   padding: 8px 12px;
   border: 1.5px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -73,6 +75,7 @@
 }
 .ez-easy[aria-pressed='true'] {
   border-color: var(--teal-fill);
+  border-image: var(--edge-hot);
 }
 .ez-easy[aria-pressed='true'] .ez-knob {
   background: var(--teal-fill);
@@ -102,7 +105,8 @@
   width: 100%;
   padding: 6px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -160,7 +164,8 @@
   margin: 14px 0 0;
   padding: 10px 12px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   font-size: 15px;
 }
 .ez-place > span:last-child {
@@ -180,6 +185,7 @@
 .ez-place.ez-c0 {
   border-style: solid;
   border-color: transparent;
+  border-image: none;
   background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
 }
 
@@ -222,7 +228,8 @@
   margin: 10px 0 0;
   padding: 6px 12px 6px 6px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: color-mix(in srgb, var(--teal-fill) 7%, transparent);
   color: var(--ink);
   font: inherit;

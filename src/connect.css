@@ -3,7 +3,8 @@
 .connectcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -108,7 +109,8 @@
   gap: 8px;
   padding: 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   font-size: 14px;
 }
 .cn-way > .icon {
@@ -142,6 +144,7 @@
 .cn-way.best {
   border-style: solid;
   border-color: transparent;
+  border-image: none;
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
 }
 /* Free wifi: three bars, like the phone's own. */
@@ -195,7 +198,8 @@
   align-items: center;
   padding: 9px 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .cn-apps .icon {
   width: 18px;

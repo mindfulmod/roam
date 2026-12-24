@@ -13,7 +13,8 @@
   min-height: 44px;
   padding: 6px 10px;
   border: 1.5px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   cursor: pointer;
 }
 .aw-item.soon label {
@@ -33,12 +34,14 @@
   width: 24px;
   height: 24px;
   border: 2px solid var(--line);
-  border-radius: 7px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   color: transparent;
 }
 .aw-item input:checked + .aw-box {
   background: var(--teal-fill);
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   color: #fff;
 }
 .aw-item input:focus-visible + .aw-box {

@@ -22,7 +22,8 @@
   margin: 10px 0 0;
   padding: 6px 12px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: none;
   color: inherit;
   font: inherit;
@@ -32,6 +33,7 @@
 .po-today.on {
   border-style: solid;
   border-color: color-mix(in srgb, var(--teal-fill) 60%, transparent);
+  border-image: var(--edge-hot);
 }
 .po-today > span {
   display: grid;
@@ -64,7 +66,8 @@
   display: grid;
   padding: 8px 12px;
   border: 1.5px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .po-when small {
   font-size: 13px;

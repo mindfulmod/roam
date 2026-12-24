@@ -103,14 +103,13 @@
 
 /* Chips: a firm inked edge; the chosen one is filled, with a lane line just inside its edge. */
 .chip {
-  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border: 1px solid var(--line);
+  border-image: var(--edge-plate);
   color: var(--ink);
   font-weight: 600;
 }
 .chip.active {
-  box-shadow:
-    inset 0 0 0 1.5px var(--teal-fill),
-    inset 0 0 0 2.5px #fff7;
+  border-image: var(--edge-sign);
 }
 
 /* Main buttons carry a lane line just inside their edge. */
@@ -486,7 +485,8 @@ hr {
   position: relative;
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   overflow: hidden;
 }
@@ -495,6 +495,7 @@ hr {
   align-items: stretch;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
 }
 .qg-head > div {
   padding: 18px 20px 14px;
@@ -518,6 +519,7 @@ hr {
   align-items: center;
   padding: 0 22px;
   border-left: 2px dotted var(--perf);
+  border-image: var(--tear-l);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -608,6 +610,7 @@ hr {
 }
 .qg-row {
   border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+  border-image: var(--row-t);
   border-radius: 8px;
   scroll-margin-top: 90px;
 }
@@ -654,7 +657,7 @@ div.qg-row {
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: color-mix(in srgb, var(--teal-fill) 13%, transparent);
 }
 .qg-ico .icon {
@@ -743,7 +746,8 @@ div.qg-row {
   min-height: 44px;
   padding: 4px 12px 4px 8px;
   border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -932,7 +936,7 @@ div.qg-row {
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: color-mix(in srgb, var(--teal-fill) 13%, transparent);
   color: var(--teal);
 }
@@ -1026,6 +1030,7 @@ ul.about-gist {
 .credits-fold {
   margin-top: 24px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .credits-fold > summary h3 {
   margin: 0;

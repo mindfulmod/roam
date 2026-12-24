@@ -145,8 +145,9 @@
 }
 .soc-need {
   border: 1px solid var(--line);
+  border-image: var(--edge-card);
   border-left: 4px solid var(--orange);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background: var(--white);
   padding: 16px 18px;
 }
@@ -194,7 +195,8 @@
   min-height: 46px;
   padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: none;
   color: var(--ink);
   font-size: 14px;
@@ -204,6 +206,7 @@
 .soc-option:active {
   background: var(--teal2);
   border-color: var(--teal);
+  border-image: var(--edge-hot);
 }
 .soc-option .st-avatar {
   width: 24px;
@@ -220,7 +223,8 @@
   display: grid;
   grid-template-columns: 150px 1fr;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   background: var(--teal2);
   overflow: hidden;
   margin-bottom: 30px;
@@ -375,7 +379,7 @@
   height: 30px;
   padding: 10px;
   box-sizing: content-box;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: var(--teal2);
   color: var(--teal);
 }
@@ -405,7 +409,8 @@
   min-height: 54px;
   padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: none;
   color: var(--ink);
   text-align: left;
@@ -436,7 +441,8 @@
   gap: 12px;
   padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   cursor: pointer;
 }
 .soc-pick input {
@@ -595,7 +601,8 @@
 }
 .soc-sec {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   padding: 20px;
   min-width: 0;
@@ -626,6 +633,7 @@
   gap: 14px;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
   font-size: 14px;
 }
 .soc-overlap li span {
@@ -759,6 +767,7 @@
 }
 .soc-ripples li + li {
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .soc-ripples .st-avatar {
   margin: 0;
@@ -820,7 +829,8 @@
 }
 .soc-set {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   padding: 20px;
   margin-bottom: 16px;
@@ -858,6 +868,7 @@
   min-height: 56px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
   color: var(--ink);
   text-decoration: none;
   font-size: 15px;
@@ -960,6 +971,7 @@
   .soc-option:hover,
   .soc-personrow:hover {
     border-color: var(--teal);
+    border-image: var(--edge-hot);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1155,7 +1167,8 @@
   gap: 8px;
   padding: 5px 12px 5px 5px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   cursor: pointer;
   font-size: 14px;
 }
@@ -1172,6 +1185,7 @@
 }
 .soc-whochip:has(input:checked) {
   border-color: var(--teal);
+  border-image: var(--edge-hot);
   background: var(--teal2);
 }
 .soc-whochip:has(input:focus-visible) {
@@ -1292,8 +1306,9 @@
 }
 .acct-leaving {
   border: 1px solid var(--line);
+  border-image: var(--edge-plate);
   border-left: 4px solid var(--orange);
-  border-radius: 12px;
+  border-radius: var(--r-plate);
   background: var(--white);
   padding: 12px 14px;
   color: var(--ink);
@@ -1397,11 +1412,13 @@
   align-items: flex-start;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   cursor: pointer;
 }
 .vw-choice:has(input:checked) {
   border-color: var(--teal);
+  border-image: var(--edge-hot);
   background: color-mix(in srgb, var(--teal) 8%, transparent);
 }
 .vw-choice input {
@@ -1432,7 +1449,8 @@
   font: inherit;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--card, transparent);
   color: var(--ink);
 }
@@ -1719,7 +1737,8 @@
   gap: 8px;
   padding: 14px 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   font-size: 14px;
 }
@@ -1924,9 +1943,10 @@
   gap: 12px;
   margin: 0 0 18px;
   padding: 12px 12px 12px 14px;
-  border-radius: 16px;
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   border: 1.5px dashed var(--perf, var(--line));
+  border-image: var(--edge-slot);
 }
 .soc-peek-faces {
   display: flex;

@@ -185,7 +185,8 @@
   margin: 14px 0 16px;
   padding: 8px 16px 8px 8px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   color: var(--ink);
   background: var(--white);
   text-align: left;
@@ -290,6 +291,7 @@
 }
 .tw-list li + li {
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .tw-list button {
   display: flex;

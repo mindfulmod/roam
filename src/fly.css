@@ -21,7 +21,8 @@
   min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -91,7 +92,8 @@
   margin: 4px 0 12px;
   padding: 12px 14px;
   border: 1px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .fl-ask h3 {
   display: flex;

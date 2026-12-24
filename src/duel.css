@@ -59,7 +59,8 @@
   width: 100%;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   overflow: hidden;
   background: var(--white);
   color: var(--ink);

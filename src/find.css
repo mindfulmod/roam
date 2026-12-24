@@ -38,8 +38,9 @@
   width: 100%;
   min-height: 60px;
   border: 1px solid var(--line);
+  border-image: var(--edge-plate);
   background: var(--white);
-  border-radius: 14px;
+  border-radius: var(--r-plate);
   padding: 8px;
   color: var(--ink);
   cursor: pointer;

@@ -34,7 +34,8 @@
   gap: 2px;
   padding: 8px 4px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
 }
 .jl-nights .icon {
@@ -88,7 +89,8 @@
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;

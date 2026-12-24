@@ -31,7 +31,8 @@
   gap: 4px 12px;
   padding: 8px 10px;
   border: 1.5px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .pb-when,
 .pb-stay {
@@ -67,6 +68,7 @@
   flex: 1;
   min-width: 40px;
   border-bottom: 1.5px solid var(--perf);
+  border-image: var(--tear-b);
   height: 1.2em;
 }
 .pb-steps {
@@ -110,6 +112,7 @@
   .pb-city,
   .pb-calls li {
     border-color: #999;
+    border-image: none;
     break-inside: avoid;
   }
   .pb-when small,

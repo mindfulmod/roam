@@ -3,7 +3,8 @@
 .etcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -39,7 +40,8 @@
   row-gap: 4px;
   padding: 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .et-t b,
 .et-t small {
@@ -62,7 +64,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: var(--teal2);
   color: var(--ink);
 }
@@ -142,7 +144,8 @@
 .et-place {
   margin: 12px 0;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   padding: 0 12px;
 }
 .et-place > summary {
@@ -200,7 +203,8 @@
   margin: 12px 0 0;
   padding: 12px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .et-here + .et-place {
   margin-top: 8px;

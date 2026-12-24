@@ -8,7 +8,8 @@
   margin: 0 0 18px;
   padding: 10px 16px 10px 10px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   text-decoration: none;
@@ -89,6 +90,7 @@
   gap: 8px 26px;
   padding: 6px 4px 18px;
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
   margin-bottom: 22px;
 }
 .st-facts > div {
@@ -111,8 +113,9 @@
   gap: 7px;
   min-height: 40px;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--r-plate);
   border: 1px solid var(--line);
+  border-image: var(--edge-plate);
   background: var(--white);
   color: var(--ink);
 }
@@ -340,7 +343,8 @@
   gap: 14px;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   background: var(--white);
   transition:
     border-color 0.2s,
@@ -348,6 +352,7 @@
 }
 .st-stop.active {
   border-color: var(--day);
+  border-image: none;
   box-shadow: 0 0 0 1px var(--day);
 }
 .st-time {
@@ -446,8 +451,9 @@
   gap: 6px;
   min-height: 40px;
   padding: 6px 13px;
-  border-radius: 999px;
+  border-radius: var(--r-plate);
   border: 1px solid var(--line);
+  border-image: var(--edge-plate);
   background: none;
   color: var(--ink);
   font-size: 13px;
@@ -459,6 +465,7 @@
 }
 .st-act.on {
   border-color: var(--teal);
+  border-image: var(--edge-hot);
   background: var(--teal2);
 }
 .st-act[data-action='story-love'].on .icon {
@@ -470,6 +477,7 @@
   margin: 11px 0 0;
   padding: 9px 0 0;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
   font-size: 13px;
 }
 .st-comments li + li {
@@ -528,7 +536,8 @@
 }
 .st-panel {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   padding: 24px;
 }
@@ -730,10 +739,12 @@
 @media (hover: hover) and (pointer: fine) {
   .story-teaser:hover {
     border-color: var(--teal);
+    border-image: var(--edge-hot-card);
   }
   .st-act:hover,
   .st-lock:hover {
     border-color: var(--teal);
+    border-image: var(--edge-hot);
   }
 }
 @media (max-width: 900px) {
@@ -749,6 +760,7 @@
     margin: 0 -18px;
     padding: 8px 18px 10px;
     border-bottom: 1px solid var(--line);
+    border-image: var(--row-b);
   }
   .story-mapbox {
     height: 40vh;
@@ -1174,6 +1186,7 @@ body.st-noscroll {
 .st-tap .st-act {
   min-height: 36px;
   border-color: #ffffff66;
+  border-image: none;
   background: #ffffff24;
   color: #fff;
 }
@@ -1459,6 +1472,7 @@ body.st-noscroll {
   margin: 0;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
   background: var(--paper);
 }
 .st-sheet-foot .st-act {
@@ -1478,6 +1492,7 @@ body.st-noscroll {
   margin-top: 22px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
   scroll-margin-top: 8px;
 }
 .st-sheet-talk h3 {
@@ -1635,7 +1650,8 @@ a.st-act {
   margin: 30px 0 8px;
   padding: 26px 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   text-align: center;
   scroll-margin-top: 104px;
@@ -1834,6 +1850,7 @@ a.st-act {
 }
 .st-tap .st-act.on {
   border-color: #fff;
+  border-image: none;
   background: #ffffffe0;
   color: #1d1a17;
 }

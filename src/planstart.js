@@ -87,7 +87,7 @@ function psPanel(st) {
       .map((id) => {
         const c = C[id],
           n = S.days[id] || c.days;
-        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">−</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">+</button></span>${psOut(id)}${
+        return `<li><b>${esc(c.name)}</b><span class="ps-step"><button class="iconbtn" data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">${icon('minus')}</button><span>${n}</span><button class="iconbtn" data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">${icon('plus')}</button></span>${psOut(id)}${
           // What most stay, said plainly; when yours differs it is one tap to take it.
           n !== c.days
             ? `<button type="button" class="ps-most" data-action="days" data-id="${id}" data-dir="${c.days - n}" aria-label="Set ${esc(c.name)} to ${c.days} days, what most stay">Most stay ${c.days}</button>`

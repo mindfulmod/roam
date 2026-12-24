@@ -5,7 +5,8 @@
   margin: 14px 0 0;
   padding: 10px 12px 12px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .tp-h {
   display: flex;
@@ -139,7 +140,8 @@ button.rd-line.tp-today {
   min-height: 56px;
   padding: 6px 10px 6px 6px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: none;
   color: inherit;
   font: inherit;

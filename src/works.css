@@ -6,7 +6,8 @@
   margin: 12px 0;
   padding: 12px 14px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   font-size: 15px;
 }
 .wk-ico .icon {

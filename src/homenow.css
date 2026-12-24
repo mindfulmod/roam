@@ -20,7 +20,8 @@
   gap: 14px;
   padding: 10px 0 10px 10px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   text-decoration: none;
@@ -72,6 +73,7 @@
   justify-content: center;
   margin: -10px 0;
   border-left: 2px dotted var(--perf);
+  border-image: var(--tear-l);
   color: var(--teal);
   text-align: center;
 }
@@ -135,7 +137,8 @@
   min-height: 44px;
   padding: 4px 14px 4px 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font-size: 14px;

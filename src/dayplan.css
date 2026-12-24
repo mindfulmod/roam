@@ -69,7 +69,8 @@
   align-items: center;
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
 }
 .dy-list li > :first-child {
@@ -96,7 +97,8 @@
   margin-right: auto;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -150,6 +152,7 @@
   margin: 0;
   padding: 10px 0 0;
   border-top: 2px dashed var(--line);
+  border-image: var(--row-t);
   list-style: none;
 }
 .dy-stays li {
@@ -217,7 +220,8 @@
   min-height: 52px;
   padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -229,6 +233,7 @@
 }
 .dy-dayb.on {
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   background: var(--teal-fill);
   color: #fff;
 }

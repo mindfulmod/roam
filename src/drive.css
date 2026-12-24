@@ -4,7 +4,8 @@
 .drivecard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -100,7 +101,8 @@
   gap: 4px;
   padding: 12px 6px 10px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   text-align: center;
 }
 .dv-tile b {
@@ -167,7 +169,8 @@
   margin: 10px 0 0;
   padding: 6px 12px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: none;
   color: inherit;
   font: inherit;

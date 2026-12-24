@@ -13,6 +13,7 @@ button.ez-place.rs-place {
 button.ez-place.rs-r1 {
   border-style: solid;
   border-color: transparent;
+  border-image: none;
   background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
 }
 

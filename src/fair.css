@@ -3,7 +3,8 @@
 .faircard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -88,7 +89,8 @@
   align-content: start;
   padding: 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   font-size: 14px;
   line-height: 1.35;
 }
@@ -127,7 +129,7 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: var(--teal2);
   color: var(--teal);
   font-weight: 700;

@@ -4,7 +4,8 @@
   position: relative;
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 14px;
 }
@@ -68,7 +69,8 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   overflow: hidden;
   transition: box-shadow 0.2s;
@@ -179,7 +181,8 @@
   gap: 5px;
   padding: 3px 9px 3px 7px;
   border: 1.5px solid color-mix(in srgb, var(--ink) 26%, transparent);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   font-size: 13px;
   font-weight: 700;
 }

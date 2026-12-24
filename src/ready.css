@@ -2,7 +2,8 @@
 .rd-card {
   margin: 18px 0 6px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 0 16px;
 }
@@ -89,6 +90,7 @@
 }
 .rd-row {
   border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+  border-image: var(--row-t);
 }
 .rd-row > summary,
 div.rd-row {
@@ -167,7 +169,7 @@ div.rd-row {
   width: 26px;
   height: 26px;
   border: 2px solid var(--line);
-  border-radius: 50%;
+  border-radius: 6px;
   color: transparent;
   transition:
     background-color 0.18s ease,
@@ -217,7 +219,8 @@ div.rd-row {
   min-height: 48px;
   padding: 4px 12px 4px 4px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -271,6 +274,7 @@ div.rd-row {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+  border-image: var(--row-t);
 }
 .rd-calls {
   display: flex;
@@ -374,7 +378,8 @@ div.rd-row {
 .say-card {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
 }
 .say-help {
@@ -552,6 +557,7 @@ div.rd-row {
 .rd-more {
   margin-top: 10px;
   border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent);
+  border-image: var(--row-t);
 }
 .rd-more > summary {
   display: flex;

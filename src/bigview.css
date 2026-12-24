@@ -157,7 +157,8 @@
   width: 100%;
   padding: 12px;
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: #fff;
   color: #000;
   font: inherit;
@@ -189,7 +190,8 @@
   min-height: 64px;
   padding: 10px 14px;
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -199,6 +201,7 @@
 .hu-miss {
   --icon-acc: var(--hot-ink);
   border-color: var(--hot);
+  border-image: var(--edge-hot-card);
   background: var(--hot);
   color: var(--hot-ink);
 }
@@ -227,7 +230,8 @@
   gap: 8px;
   padding: 12px 14px;
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
 }
 .hu-bring b,
 .hu-bring li {
@@ -255,6 +259,7 @@
   align-items: center;
   padding-top: 12px;
   border-top: 2px solid var(--line);
+  border-image: var(--row-t);
 }
 .hu-arrow {
   display: grid;
@@ -266,6 +271,7 @@
 }
 .hu-arrow.idle {
   border-color: var(--line);
+  border-image: var(--edge-plate);
 }
 .hu-point {
   width: 64px;
