@@ -70,20 +70,8 @@ function wtTrip(c, days, month) {
   return [[c.id, c.days + 1]];
 }
 // What a trip costs each, way there included when home is known.
-function wtCost(stops, month) {
-  const o = budgetOrigin(),
-    n = wt.n,
-    all = stops.reduce((sum, [id, d], i) => {
-      const nights = d + (i ? 1 : 0);
-      if (!o) return sum + cityCostThere(C[id], nights, n, month);
-      const { parts } = cityCost(C[id], nights, n, o, month);
-      return (
-        sum +
-        ['stay', 'daily', 'car', ...(i ? [] : ['travel'])].reduce((s, p) => s + pick(parts[p]), 0)
-      );
-    }, 0);
-  return all / n + pick(COSTS.leg) * (stops.length - 1);
-}
+const wtCost = (stops, month) =>
+  pick(routeCost(stops, { people: wt.n, month: () => month }).total) / wt.n;
 const wtFly = (c) => {
   const f = flightHours(c);
   return f && !f.ground ? f.h : 0;

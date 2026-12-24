@@ -45,6 +45,16 @@ if (fx.asOf) {
     if (!fx.from?.[k]) err(`fx.json: ${k} has no source`);
   }
 }
+// A currency the weekly refresh leaves out (no source, or held for a big jump) keeps its fixed rate:
+// the boliviano stayed 70% too dear for weeks that way. Someone has to look and date it.
+for (const k of Object.keys(costs.fx)) {
+  if (k === 'USD' || fx.rates?.[k]) continue;
+  const hand = costs.fxHand?.[k];
+  if (!hand?.asOf || !/^https:/.test(hand.url || ''))
+    err(`${k}: no fresh rate; look it up, then set costs.json fx and fxHand (asOf, why, url)`);
+  else if (Date.now() - Date.parse(hand.asOf) > 90 * 864e5)
+    warn(`${k}: rate set by hand on ${hand.asOf}; look it up again`);
+}
 
 const onDisk = (await readdir(path.join(root, 'data/cities'))).map((f) => f.replace('.json', ''));
 for (const id of onDisk)
@@ -1291,6 +1301,57 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// What places, fares and rides cost, in US dollars: far outside these is another country's money, a
+// price for a car or a group, or a slipped zero. Real exceptions are named with what they are.
+{
+  const DEAR = {
+      'moshi-mos-kili': 'a week up Kilimanjaro',
+      'kigali-kgl-gorillas': 'gorilla permit',
+      'kampala-kla-bwindi': 'gorilla permit',
+      'bwindi-bwi-gorilla': 'gorilla permit',
+      'kruger-kru-private': 'a night in a private reserve',
+      'dubai-tresind-studio': 'three-star tasting menu',
+    },
+    TOP = { see: 760, shop: 300, eat: 850 },
+    FARE = { train: 60, bus: 80, metro: 20, tram: 25, cable: 10, ferry: 200, taxi: 250, car: 300 },
+    usd = (n, cur) => n * (fx.rates?.[cur] ?? costs.fx[cur] ?? 0),
+    rising = (r) => Array.isArray(r) && r.length === 2 && r[0] >= 0 && r[1] >= r[0],
+    [arrive, around, moves] = await Promise.all(
+      ['arrival', 'around', 'moves'].map((f) => readJson(`data/${f}.json`)),
+    );
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`),
+      cur = c.currency;
+    for (const p of c.items) {
+      if (!rising(p.price)) {
+        err(`${p.id}: price must be [low, high]`);
+        continue;
+      }
+      const top = usd(p.price[1], cur);
+      if (top > TOP[p.kind] && !DEAR[p.id])
+        err(`${p.id}: US$${Math.round(top)} each; is that ${cur}, for one person?`);
+      if (p.kind === 'eat' && top && top < 0.3)
+        err(`${p.id}: ${p.price[1]} ${cur} is under 30 US cents; is that ${cur}?`);
+    }
+    for (const h of arrive.cities[id]?.hubs || [])
+      for (const w of h.ways)
+        if (w.cost && (!rising(w.cost) || usd(w.cost[1], cur) > (FARE[w.by] ?? 0)))
+          err(`arrival ${id}: ${w.by} to ${w.to} [${w.cost}] ${cur} looks wrong for one ride`);
+    const a = around.cities[id];
+    if (a?.ride && (!rising(a.ride) || usd(a.ride[1], cur) > 12))
+      err(`around ${id}: ride [${a.ride}] ${cur} looks wrong for one ride`);
+    if (a?.taxi && (!rising(a.taxi) || usd(a.taxi[1], cur) > 70 || usd(a.taxi[1], cur) < 1))
+      err(`around ${id}: taxi [${a.taxi}] ${cur} looks wrong for 15 minutes`);
+    if (a?.pass && a.ride && !(a.pass[1] >= a.ride[0] && a.pass[1] <= 20 * a.ride[1]))
+      err(`around ${id}: pass ${a.pass[1]} ${cur} does not fit a ride of [${a.ride}]`);
+  }
+  for (const [key, l] of Object.entries(moves.legs)) {
+    if (!l.cost) continue;
+    const cur = l.cur || (await readJson(`data/cities/${key.split('|')[0]}.json`)).currency;
+    if (!rising(l.cost) || usd(l.cost[1], cur) > 250 || usd(l.cost[1], cur) < 1)
+      err(`moves ${key}: [${l.cost}] ${cur} looks wrong for one seat`);
+  }
+}
 // Day costs (data/day-costs.json, scripts/day-costs.mjs): each city's dailyBudget must sit near
 // what its country's price level predicts, so one city can't read cheaper than it is (Kyoto under
 // Bangkok) or carry a hotel or safari inside "a day, each". Fix outliers with the model, or a city
@@ -1323,6 +1384,10 @@ for (const id of meta.cityOrder) {
       nights = night / (d[0] * rate);
     if (nights < 0.4 || nights > 6 || best > 3000)
       err(`${id}: hotel [${night}, ${best}] must be US dollars a night, not ${c.currency}`);
+    // [good guesthouse, comfortable mid-range], not the grandest place in town: those put a
+    // "comfortable" week in Goa at four times its price. Resorts and safari lodges reach furthest.
+    if (!(best / night >= 1.3 && best / night <= 4))
+      err(`${id}: hotel [${night}, ${best}] should be a guesthouse and a mid-range hotel, 1.3-4x`);
     if (ratio < lo || ratio > hi)
       err(
         `${id}: dailyBudget US$${d.map((n) => Math.round(n * rate)).join('-')} a day looks ${ratio < lo ? 'too low' : 'too high'}; expected about US$${e.map(Math.round).join('-')} (node scripts/day-costs.mjs)`,

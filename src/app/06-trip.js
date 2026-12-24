@@ -192,20 +192,6 @@ function transferDays() {
 function totalDays() {
   return S.trip.reduce((s, id) => s + (S.days[id] || C[id].days), 0);
 }
-function tripBudgets() {
-  const out = {};
-  for (const id of S.trip) {
-    const c = C[id],
-      d = S.days[id] || c.days,
-      extra = Number(S.extra[id]) || 0,
-      hotel = (Number(S.lodging[id]) || 0) * d,
-      k = c.currency;
-    out[k] ??= [0, 0];
-    out[k][0] += (c.dailyBudget[0] * d + extra + hotel) * S.people;
-    out[k][1] += (c.dailyBudget[1] * d + extra + hotel) * S.people;
-  }
-  return out;
-}
 function timeRank(p) {
   // Busy sights go when they are calmest (data/crowd.json, src/crowd.js).
   const cr = crRank(p);
@@ -647,8 +633,8 @@ function starterCard(t) {
   const o = budgetOrigin(),
     // A day to move between cities, as the trip itself counts them.
     days = t.days.reduce((a, b) => a + b, t.days.length - 1),
-    est = o ? pick(templateCost(t).total) : 0;
-  return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h2>${esc(t.title)}</h2><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
+    est = o ? pick(templateCost(t).total) / S.people : 0;
+  return `<article class="startercard"><div class="sc-photo">${photoTag(t.cities[0])}</div><div class="sc-body"><h2>${esc(t.title)}</h2><p>${esc(listNames(t.cities.filter((id) => C[id]).map((id) => C[id].name)))}</p><small>${days} days${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}</small><button class="btn light small" data-action="template" data-id="${t.id}">Start with this trip</button></div></article>`;
 }
 // A stop's saved places, sights first, then food, then shopping, each kind by rank.
 function rcSorted(list) {
@@ -1012,25 +998,6 @@ function applyTemplate(id) {
       route();
     },
   });
-}
-function budgetDetail() {
-  showModal(
-    `<div class="modalcontent"><h2>Your spending assumptions.</h2><p class="muted">Local currency amounts for ${S.people} traveller${S.people > 1 ? 's' : ''}. Cash guidance is a subset of spending, not another expense.</p><div style="overflow:auto"><table class="budgettable"><thead><tr><th>Destination</th><th>Days</th><th>Daily / person</th><th>Cash / person / day</th></tr></thead><tbody>${S.trip
-      .map((id) => {
-        const c = C[id];
-        return `<tr><td>${esc(c.name)}</td><td>${S.days[id] || c.days}</td><td>${range(c.dailyBudget, c.currency)}</td><td>${range(c.cashPerDay, c.currency)}</td></tr>`;
-      })
-      .join(
-        '',
-      )}</tbody></table></div><div class="info-note">Do not carry the entire trip budget in cash. These are editable planning allowances. Premium excursions—especially safaris, Machu Picchu rail packages and theme-park upgrades—can materially exceed the baseline. Your exact itinerary needs a booking-by-booking budget.</div><h3>Currency totals with your entered extras</h3>${Object.entries(
-      tripBudgets(),
-    )
-      .map(([c, r]) => `<p><strong>${range(r, c)}</strong></p>`)
-      .join(
-        '',
-      )}<p class="muted">The app deliberately does not add different currencies together. A zero hotel or extra allowance means those costs have not been supplied.</p></div>`,
-    'Budget breakdown',
-  );
 }
 // Three real-photo places to start from when nothing is saved yet.
 // One top place from each of the first few countries, so the picks show the world's spread.

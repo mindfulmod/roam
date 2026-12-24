@@ -682,6 +682,9 @@ function money(n, c) {
 function priceLabel(p) {
   // Most notes are the editors' stock line ("Planning estimate ... what is included"); only a note
   // of its own says the place comes with a park or site ticket.
+  // Dinner at a safari camp is not free: it comes with the bed.
+  if (p.price[1] === 0 && p.kind === 'eat')
+    return /^Included with/.test(p.priceNote || '') ? 'Part of your stay or tour' : 'Free';
   if (p.price[1] === 0)
     return !/^(Planning|Per-person)/.test(p.priceNote || '') &&
       /pass|admission|included|ticket/i.test(p.priceNote || '')
@@ -714,7 +717,7 @@ function priceFmt(n, cur) {
   return f ? f.format(n) : money(n, cur);
 }
 function range(r, cur) {
-  // Eight-digit amounts (Iranian rials) read as "IRR 19M–41M", like the Money card.
+  // Eight-digit amounts (Iranian rials) read as "IRR 61M–130M", like the Money card.
   const f =
     priceFmt(r[1], cur).length > 12 && typeof mnShort === 'function'
       ? (n) => mnShort(n, cur)

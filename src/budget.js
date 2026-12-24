@@ -89,8 +89,11 @@ function fromUSD(usd, cur = budgetCurrency()) {
 // (COSTS.fxAsOf, from data/fx.json); a currency no source covers keeps its fixed rate from
 // costs.json (COSTS.retrieved), and then the older month is the honest date.
 function fxAsOf(...curs) {
-  const fresh = COSTS.fxAsOf && curs.every((c) => c === 'USD' || COSTS.fxFrom?.[c]);
-  const d = new Date(String(fresh ? COSTS.fxAsOf : COSTS.retrieved) + 'T12:00:00Z');
+  const old = curs.filter((c) => c !== 'USD' && !COSTS.fxFrom?.[c]),
+    fresh = COSTS.fxAsOf && !old.length,
+    // A rate set by hand (COSTS.fxHand) has a date of its own.
+    set = old.map((c) => COSTS.fxHand?.[c]?.asOf || COSTS.retrieved).sort()[0];
+  const d = new Date(String(fresh ? COSTS.fxAsOf : set || COSTS.retrieved) + 'T12:00:00Z');
   if (isNaN(d)) return 'Rates are rough';
   return fresh
     ? `Rates as of ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
@@ -168,23 +171,41 @@ function nearHome(o, c) {
   const rail = way?.[2] && (!way[0] || way[2] <= way[0] + 45);
   return { km, by: !way ? '' : rail ? (way[3] ? 'ferry' : 'train') : 'car' };
 }
+// The round-trip fare a distance usually comes to, before seasons.
+function curveUSD(km) {
+  const curve = COSTS.fareCurve;
+  for (let i = 0; i < curve.length; i++) {
+    const [x1, y1] = curve[i];
+    if (km > x1) continue;
+    const [x0, y0] = curve[i - 1] || [0, curve[0][1]];
+    return y0 + ((y1 - y0) * (km - x0)) / (x1 - x0 || 1);
+  }
+  return curve.at(-1)[1];
+}
+// One way by train or bus for one person, [low, high]: a few dollars to get on, then by distance.
+const groundUSD = (km) => COSTS.ground.start.map((n, i) => n + COSTS.ground.km[i] * km);
+// One way between two cities of a trip, for one person. The real fare where the travel day card
+// shows one (COSTS.rides, from data/moves.json), so both say the same; else by distance.
+function hopUSD(a, b) {
+  const ride = COSTS.rides?.[[a.id, b.id].sort().join('|')];
+  if (ride) return ride.cost.map((n) => toUSD(n, ride.cur));
+  const km = hav(a, b);
+  if (km < COSTS.groundKm) return groundUSD(km);
+  const lo = Math.max(COSTS.leg[0], COSTS.legShare * curveUSD(km));
+  return [lo, Math.max(COSTS.leg[1], lo * COSTS.fareHigh)];
+}
+// You go home on the last day, so the last city takes a night fewer than its days. In the others
+// you leave the morning after. `last` is false for a city with another one after it.
+const stayNights = (days, last = true) => (last ? Math.max(1, days - 1) : days);
 function fareUSD(o, c, m = budgetMonth()) {
   const km = hav(o, c),
     k = COSTS.cities[c.id] || {};
-  if (nearHome(o, c)) {
-    const far = Math.max(1, km / COSTS.groundKm);
-    return { lo: COSTS.ground[0] * far, hi: COSTS.ground[1] * far, km, ground: true };
+  const near = nearHome(o, c);
+  if (near) {
+    const [lo, hi] = groundUSD(km);
+    return { lo: lo * 2, hi: hi * 2, km, ground: true, by: near.by };
   }
-  const curve = COSTS.fareCurve;
-  let lo = curve.at(-1)[1];
-  for (let i = 0; i < curve.length; i++) {
-    const [x1, y1] = curve[i];
-    if (km <= x1) {
-      const [x0, y0] = curve[i - 1] || [0, curve[0][1]];
-      lo = y0 + ((y1 - y0) * (km - x0)) / (x1 - x0 || 1);
-      break;
-    }
-  }
+  let lo = curveUSD(km);
   lo *= (k.fare || 1) * fareFactor(o, c, m);
   if (o.region === c.region && km < 4000) lo *= COSTS.sameRegionShortHaul;
   let hi = lo * COSTS.fareHigh;
@@ -198,32 +219,55 @@ function fareUSD(o, c, m = budgetMonth()) {
 function dailyUSD(c) {
   return c.dailyBudget.map((n) => toUSD(n, c.currency));
 }
-// Cost of one city for the whole party, as [low, high] in USD per part.
-function cityCost(c, days = B().days, people = S.people, o = budgetOrigin(), m = budgetMonth()) {
+// Cost of one city for the whole party, as [low, high] in USD per part. No home city, no fare.
+function cityCost(
+  c,
+  days = B().days,
+  people = S.people,
+  o = budgetOrigin(),
+  m = budgetMonth(),
+  last = true,
+) {
   const base = COSTS.cities[c.id] || { hotel: [80, 160] },
     hf = hotelFactor(c, m),
     k = { ...base, hotel: base.hotel.map((n) => n * hf) },
-    f = fareUSD(o, c, m),
+    f = o ? fareUSD(o, c, m) : { lo: 0, hi: 0, km: 0 },
+    nights = stayNights(days, last),
+    // Whoever drives there from home has a car already.
+    rent = k.car && f.by !== 'car',
     rooms = Math.ceil(people / 2),
     cars = Math.ceil(people / 5),
     d = dailyUSD(c);
   const parts = {
     travel: [f.lo * people, f.hi * people],
-    stay: [k.hotel[0] * rooms * days, k.hotel[1] * rooms * days],
+    stay: [k.hotel[0] * rooms * nights, k.hotel[1] * rooms * nights],
     daily: [d[0] * people * days, d[1] * people * days],
-    car: k.car ? [COSTS.car[0] * cars * days, COSTS.car[1] * cars * days] : [0, 0],
+    car: rent ? [COSTS.car[0] * cars * days, COSTS.car[1] * cars * days] : [0, 0],
   };
-  return { c, f, k, m, season: seasonOf(c, m), days, people, rooms, parts, total: sumParts(parts) };
+  return {
+    c,
+    f,
+    k,
+    m,
+    season: seasonOf(c, m),
+    days,
+    nights,
+    people,
+    rooms,
+    parts,
+    total: sumParts(parts),
+  };
 }
-// A stay without the fare: hotel, food and days out for the party, in USD.
-function cityCostThere(c, days = B().days, people = S.people, m = budgetMonth()) {
-  const k = COSTS.cities[c.id] || { hotel: [80, 160] },
-    hf = hotelFactor(c, m);
-  return (
-    pick(k.hotel) * hf * Math.ceil(people / 2) * days +
-    pick(dailyUSD(c)) * people * days +
-    (k.car ? pick(COSTS.car) * Math.ceil(people / 5) * days : 0)
-  );
+// A stay without the way there: hotel, food and days out for the party, in USD.
+function cityCostThere(
+  c,
+  days = B().days,
+  people = S.people,
+  m = budgetMonth(),
+  o = budgetOrigin(),
+) {
+  const { parts } = cityCost(c, days, people, o, m);
+  return pick(parts.stay) + pick(parts.daily) + pick(parts.car);
 }
 function sumParts(parts) {
   return Object.values(parts).reduce((t, [a, b]) => [t[0] + a, t[1] + b], [0, 0]);
@@ -236,25 +280,39 @@ function cityYear(c, days = S.days[c.id] || c.days) {
     est: pick(cityCost(c, days, S.people, budgetOrigin(), i + 1).total),
   }));
 }
-// A ready-made trip: fly into the first city and home from it, with a hop between cities.
-function templateCost(t, people = S.people, o = budgetOrigin()) {
-  const legs = t.cities.length - 1,
-    parts = { travel: [0, 0], stay: [0, 0], daily: [0, 0], car: [0, 0] };
-  t.cities.forEach((id, i) => {
-    const days = t.days[i] + (i ? 1 : 0),
-      x = cityCost(C[id], days, people, o);
-    for (const p of ['stay', 'daily', 'car']) {
-      parts[p][0] += x.parts[p][0];
-      parts[p][1] += x.parts[p][1];
+// A whole route, [[city id, days], ...]: into the first city, a ride between each two, home from
+// the last. Every page that prices more than one city asks here, so they all say the same.
+// `month` gives the month to price each stop for.
+function routeCost(
+  stops,
+  { people = S.people, o = budgetOrigin(), month = () => budgetMonth() } = {},
+) {
+  const parts = { travel: [0, 0], hops: [0, 0], stay: [0, 0], daily: [0, 0], car: [0, 0] },
+    plus = (p, r, n = 1) => (parts[p] = [parts[p][0] + r[0] * n, parts[p][1] + r[1] * n]),
+    // The day between two cities belongs to the one you arrive in.
+    cities = stops.map(([id, days], i) =>
+      cityCost(C[id], days + (i ? 1 : 0), people, o, month(i), i === stops.length - 1),
+    );
+  if (o)
+    for (const [id] of [stops[0], stops.at(-1)]) {
+      const f = fareUSD(o, C[id], month(0));
+      plus('travel', [f.lo, f.hi], people / 2);
     }
-    if (!i) parts.travel = x.parts.travel;
-  });
-  parts.travel = [
-    parts.travel[0] + COSTS.leg[0] * legs * people,
-    parts.travel[1] + COSTS.leg[1] * legs * people,
-  ];
-  const days = t.days.reduce((a, b) => a + b, 0) + legs;
-  return { t, days, parts, total: sumParts(parts) };
+  stops.slice(1).forEach(([id], i) => plus('hops', hopUSD(C[stops[i][0]], C[id]), people));
+  for (const x of cities) for (const p of ['stay', 'daily', 'car']) plus(p, x.parts[p]);
+  return { cities, parts, total: sumParts(parts) };
+}
+// A ready-made trip.
+function templateCost(t, people = S.people, o = budgetOrigin()) {
+  const days = t.days.reduce((a, b) => a + b, t.cities.length - 1);
+  return {
+    t,
+    days,
+    ...routeCost(
+      t.cities.map((id, i) => [id, t.days[i]]),
+      { people, o },
+    ),
+  };
 }
 function budgetUSD() {
   return toUSD(B().amount, budgetCurrency());
@@ -552,10 +610,25 @@ function homesUrl(c, inD, outD, people = S.people) {
 }
 const priceBtn = (url, label) =>
   `<a class="pricebtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}</a>`;
+// The nights in one stop of the open trip, [check in, check out], from its first day. You arrive on
+// the travel day, the evening before the city's own first day (cityArrivalDate).
+function stopNights(i, start) {
+  const days = S.trip.map((id) => S.days[id] || C[id].days),
+    before = days.slice(0, i).reduce((t, d) => t + d + 1, 0) - (i ? 1 : 0),
+    inD = addDays(start, before);
+  return [inD, addDays(inD, stayNights(days[i] + (i ? 1 : 0), i === days.length - 1))];
+}
 function cityPriceLinks(c, days) {
   const o = budgetOrigin(),
-    d = searchStart(c.id),
-    back = d && addDays(d, days);
+    at = S.startDate ? S.trip.indexOf(c.id) : -1,
+    from = searchStart(c.id),
+    // Home on the last day of the trip, which is the day the room is given back.
+    [d, back] =
+      at >= 0
+        ? stopNights(at, searchStart(S.trip[0]))
+        : from
+          ? [from, addDays(from, stayNights(days))]
+          : [];
   return `<div class="pricelinks"><span>Check real prices${d ? ` for ${dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
 }
 function tripPriceLinks() {
@@ -565,7 +638,7 @@ function tripPriceLinks() {
   const first = C[ids[0]],
     last = C[ids.at(-1)],
     start = searchStart(ids[0]),
-    end = start && addDays(start, totalDays() + transferDays()),
+    end = start && addDays(start, stayNights(totalDays() + transferDays())),
     flights =
       !o || (nearHome(o, first) && nearHome(o, last))
         ? ''
@@ -576,16 +649,7 @@ function tripPriceLinks() {
   const stays = ids
     .map((id, i) => {
       const c = C[id],
-        nights = (S.days[id] || c.days) + (i ? 1 : 0),
-        inD =
-          start &&
-          (S.startDate
-            ? cityArrivalDate(id)
-            : addDays(
-                start,
-                ids.slice(0, i).reduce((t, x) => t + (S.days[x] || C[x].days) + 1, 0),
-              )),
-        outD = inD && addDays(inD, nights);
+        [inD, outD] = start ? stopNights(i, start) : [];
       return priceBtn(hotelsUrl(c, inD, outD), `Hotels in ${esc(c.name)}`);
     })
     .join('');
@@ -606,50 +670,42 @@ function tripCost() {
     };
   let total = [0, 0];
   const plus = (r) => (total = [total[0] + r[0], total[1] + r[1]]);
-  if (o) {
-    const a = fareUSD(o, C[ids[0]], tripMonth(ids[0])),
-      z = fareUSD(o, C[ids.at(-1)], tripMonth(ids[0])),
-      r = [((a.lo + z.lo) / 2) * n, ((a.hi + z.hi) / 2) * n];
+  const route = routeCost(
+    ids.map((id) => [id, S.days[id] || C[id].days]),
+    { people: n, o, month: (i) => tripMonth(ids[i]) },
+  );
+  if (o)
     plus(
       add(
         'travel',
-        a.ground && z.ground ? 'Getting there' : 'Flights',
+        nearHome(o, C[ids[0]]) && nearHome(o, C[ids.at(-1)]) ? 'Getting there' : 'Flights',
         ids.length > 1 && ids[0] !== ids.at(-1)
           ? `${esc(o.name)} → ${esc(C[ids[0]].name)}, home from ${esc(C[ids.at(-1)].name)}`
           : `${esc(o.name)} ⇄ ${esc(C[ids[0]].name)}, round trip`,
-        r,
+        route.parts.travel,
         'big',
       ),
     );
-  }
-  if (ids.length > 1) {
-    const hops = ids
-      .slice(1)
-      .map((id, i) => (hav(C[ids[i]], C[id]) < COSTS.groundKm ? COSTS.ground : COSTS.leg));
+  if (ids.length > 1)
     plus(
       add(
         'hops',
         'Between cities',
-        `${hops.length} hop${hops.length > 1 ? 's' : ''} by train, bus or short flight`,
-        hops.reduce((t, h) => [t[0] + h[0] * n, t[1] + h[1] * n], [0, 0]),
+        `${ids.length - 1} hop${ids.length > 2 ? 's' : ''} by train, bus or flight`,
+        route.parts.hops,
         'big',
       ),
     );
-  }
   ids.forEach((id, i) => {
     const c = C[id],
-      span = (S.days[id] || c.days) + (i ? 1 : 0),
-      // A weekend: home on the last day, so a night fewer than days.
-      nights = ids.length === 1 && span > 1 && span <= 4 ? span - 1 : span,
-      x = cityCost(c, span, n, o || c, tripMonth(id)),
+      x = route.cities[i],
+      { nights } = x,
       own = Number(S.lodging[id]) || 0,
       extra = Number(S.extra[id]) || 0;
     lines.push({
       head: `${esc(c.name)} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
     });
-    const stay = own
-      ? Array(2).fill(toUSD(own, c.currency) * n * nights)
-      : x.parts.stay.map((v) => (v * nights) / span);
+    const stay = own ? Array(2).fill(toUSD(own, c.currency) * n * nights) : x.parts.stay;
     plus(
       add(
         'stay',
@@ -668,7 +724,7 @@ function tripCost() {
         x.parts.daily,
       ),
     );
-    if (x.k.car) plus(add('car', 'Rental car', 'with fuel', x.parts.car));
+    if (x.parts.car[1]) plus(add('car', 'Rental car', 'with fuel', x.parts.car));
     if (extra)
       plus(
         add(
@@ -728,13 +784,13 @@ function showBudgetMath(id) {
         ? 'Round trip by train or bus'
         : `Round trip, economy · about ${num(niceRound(x.f.km))} km each way${x.k.via ? ' · ' + esc(x.k.via) : ''}`,
       x.parts.travel,
-    )}${row('Hotel', `${x.days} nights · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${cash(toUSD(c.dailyBudget[0], c.currency))}–${cash(toUSD(c.dailyBudget[1], c.currency))} a person a day`, x.parts.daily)}${x.k.car ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages. Peak season costs more.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
+    )}${row('Hotel', `${x.nights} night${x.nights > 1 ? 's' : ''} · ${x.rooms} room${x.rooms > 1 ? 's' : ''} · ${cash(x.k.hotel[0])}–${cash(x.k.hotel[1])} a night`, x.parts.stay)}${row('Food, local transport and sights', `${cash(toUSD(c.dailyBudget[0], c.currency))}–${cash(toUSD(c.dailyBudget[1], c.currency))} a person a day`, x.parts.daily)}${x.parts.car[1] ? row('Rental car', `${cash(COSTS.car[0])}–${cash(COSTS.car[1])} a day with fuel`, x.parts.car) : ''}</tbody><tfoot><tr><th>Estimated total</th><td>${cash(x.total[0])}–${cash(x.total[1])}</td></tr></tfoot></table>${x.k.note ? `<p class="info-note">${esc(x.k.note)}</p>` : ''}<p class="muted small-print">Rough averages. Peak season costs more.</p><div class="actions"><a class="btn" href="#/city/${c.id}">Explore ${esc(c.name)} ${icon('arrow')}</a>${cityAdd(c.id)}</div></div>`,
     `${c.name} costs`,
   );
 }
 function showBudgetMethod() {
   showModal(
-    `<div class="modalcontent budget-math"><span class="eyebrow">How we estimate</span><h2>Good enough to dream with.</h2><p>These are rough planning numbers, not prices you can book. They’re here to tell you what’s realistic, like whether flights alone will eat a $1,000 budget.</p><ul class="method-list"><li><strong>Flights</strong> come from the distance between your city and the destination, matched to typical round-trip economy fares. Places with small airports add a connecting flight. Trips under about ${COSTS.groundKm} km assume a train or bus.</li><li><strong>Hotels</strong> are typical nightly prices for a double room, from a good guesthouse (thrifty) to a comfortable mid-range hotel. Two travellers share a room.</li><li><strong>Daily spending</strong> covers food, local transport and ordinary sightseeing, from each city guide.</li><li><strong>National park towns</strong> add a rental car.</li><li><strong>Ready-made trips</strong> fly into the first city and home from it, with a short hop between cities.</li><li><strong>Seasons</strong> change the price when you pick a month or set trip dates. Each city has its own calendar of low, shoulder, high and peak months, from tourism-board calendars, school holidays and festivals. Hotels in peak season cost about ${Math.round((COSTS.seasonHotel.P / COSTS.seasonHotel.L - 1) * 100)}% more than in low season. Fares follow the summer and December holidays where you live. With no month picked, you see the year-round average.</li><li><strong>Exchange rates</strong> refresh each week from the Bank of Canada and the European Central Bank (a few currencies from fixed pegs or an open community feed). ${esc(fxAsOf(budgetCurrency()))}.</li></ul><p class="muted">Rounded editorial estimates informed by typical prices published on these sites. Check live prices before you book.</p><ul class="method-sources">${COSTS.sources.map((s) => `<li>${external(s.url, s.name + ' ↗')}</li>`).join('')}</ul></div>`,
+    `<div class="modalcontent budget-math"><span class="eyebrow">How we estimate</span><h2>Good enough to dream with.</h2><p>These are rough planning numbers, not prices you can book. They’re here to tell you what’s realistic, like whether flights alone will eat a $1,000 budget.</p><ul class="method-list"><li><strong>Flights</strong> come from the distance between your city and the destination, matched to typical round-trip economy fares. Places with small airports add a connecting flight. Trips under about ${COSTS.groundKm} km assume a train or bus.</li><li><strong>Hotels</strong> are typical nightly prices for a double room, from a good guesthouse (thrifty) to a comfortable mid-range hotel. Two travellers share a room, and you go home on the last day, so a week is six nights.</li><li><strong>Daily spending</strong> covers food, local transport and ordinary sightseeing, from each city guide.</li><li><strong>National park towns</strong> add a rental car.</li><li><strong>Ready-made trips</strong> fly into the first city and home from it, with a train, bus or flight between cities, by distance or at the usual fare where we know it.</li><li><strong>Seasons</strong> change the price when you pick a month or set trip dates. Each city has its own calendar of low, shoulder, high and peak months, from tourism-board calendars, school holidays and festivals. Hotels in peak season cost about ${Math.round((COSTS.seasonHotel.P / COSTS.seasonHotel.L - 1) * 100)}% more than in low season. Fares follow the summer and December holidays where you live. With no month picked, you see the year-round average.</li><li><strong>Exchange rates</strong> refresh each week from the Bank of Canada and the European Central Bank (a few currencies from fixed pegs or an open community feed). ${esc(fxAsOf(budgetCurrency()))}.</li></ul><p class="muted">Rounded editorial estimates informed by typical prices published on these sites. Check live prices before you book.</p><ul class="method-sources">${COSTS.sources.map((s) => `<li>${external(s.url, s.name + ' ↗')}</li>`).join('')}</ul></div>`,
     'How we estimate',
   );
 }
