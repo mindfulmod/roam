@@ -1,0 +1,188 @@
+/* Save up for it (src/saveup.js): the trip's first city in grey, coming into colour from the left as
+   the pot grows, one amount, and what is paid when. */
+.su-card {
+  max-width: 560px;
+  scroll-margin-top: 120px;
+  margin: 0 0 16px;
+  padding: 16px 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+}
+.su-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.su-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.su-own,
+.su-fine {
+  font-size: 13px;
+  color: var(--muted);
+}
+.su-own {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.su-own .icon,
+.su-fine .icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+.su-fine {
+  margin: 12px 0 0;
+}
+.su-sky {
+  position: relative;
+  margin: 12px -20px 0;
+  overflow: hidden;
+}
+.su-sky .skyline-strip {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.su-grey {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.su-lit {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.9s ease;
+}
+.su-of {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.su-of b {
+  color: var(--ink);
+}
+.su-big {
+  margin: 12px 0;
+}
+.su-big b {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.su-big small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.su-every,
+.su-acts,
+.su-who,
+.su-old {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.su-acts {
+  margin-top: 12px;
+}
+.su-old p {
+  flex-basis: 100%;
+  margin: 12px 0 4px;
+}
+.su-h {
+  margin: 20px 0 4px;
+  font-size: 16px;
+}
+.su-when,
+.su-ideas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.su-when li,
+.su-ideas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+}
+.su-when li:first-child,
+.su-ideas li:first-child {
+  border-top: 0;
+}
+.su-when li > .icon,
+.su-ideas li > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.su-when li > span,
+.su-ideas li > span {
+  flex: 1;
+  min-width: 0;
+}
+.su-when small,
+.su-ideas small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.su-when strong {
+  font-variant-numeric: tabular-nums;
+}
+.su-when .done b,
+.su-when .done strong {
+  color: var(--muted);
+}
+.su-ideas {
+  margin-top: 8px;
+}
+.su-ask-l {
+  display: block;
+  margin-top: 14px;
+  font-weight: 650;
+}
+#su-range {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 4px;
+  accent-color: var(--teal-fill);
+}
+.su-form {
+  display: grid;
+  gap: 16px;
+}
+.su-form h2,
+.su-form .su-fine {
+  margin: 0;
+}
+.su-city {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.su-city .icon,
+.su-link .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.su-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}

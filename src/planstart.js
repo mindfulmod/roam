@@ -123,7 +123,7 @@ function psPanel(st) {
                 : ''
         }</li>`,
     )
-    .join('')}</ol>${bwExtraHtml()}`;
+    .join('')}</ol>${suLinkHtml()}${bwExtraHtml()}`;
 }
 
 // ---------- Dates: pick a month by how it will feel, then the day ----------
