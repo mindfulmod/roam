@@ -6912,6 +6912,1223 @@
           "url": "https://en.wikivoyage.org/wiki/Kaohsiung#Get_in"
         }
       ]
+    },
+    "istanbul": {
+      "hubs": [
+        {
+          "code": "IST",
+          "name": "Istanbul Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Gayrettepe, then M2 to Taksim",
+              "min": [60, 80],
+              "line": "M11, then M2",
+              "easy": true,
+              "note": "Cheapest way in; runs 6 am to about midnight"
+            },
+            {
+              "by": "bus",
+              "to": "Taksim or Aksaray",
+              "min": [60, 100],
+              "line": "Havaist",
+              "note": "Day and night, every 25–40 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Taksim or Sultanahmet",
+              "min": [45, 80],
+              "note": "About 30 times the metro fare"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/istanbul-ist/transport"
+        },
+        {
+          "code": "SAW",
+          "name": "Sabiha Gökçen Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Kadıköy, then a ferry or Marmaray",
+              "min": [75, 100],
+              "line": "M4",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Taksim or Kadıköy",
+              "min": [60, 90],
+              "line": "Havabus"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Istanbul#Get_in"
+        }
+      ],
+      "card": "The metro needs an Istanbulkart: buy one from the yellow machines at the airport.",
+      "watch": "Fares rise often here, so we show none: check them on the day. Ask for the taxi meter."
+    },
+    "cairo": {
+      "hubs": [
+        {
+          "code": "CAI",
+          "name": "Cairo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Downtown or Giza",
+              "min": [40, 90],
+              "line": "Uber or Careem",
+              "easy": true,
+              "note": "Pick-up is about 100 m from the doors"
+            },
+            {
+              "by": "bus",
+              "to": "Tahrir Square",
+              "min": [60, 70],
+              "line": "Bus 356",
+              "note": "Air-conditioned; 6:30 am to 11 pm, cash"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [40, 90],
+              "note": "No meter: agree the fare first"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/cairo-cai/transport"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. An app shows the price before you say yes."
+    },
+    "antalya": {
+      "hubs": [
+        {
+          "code": "AYT",
+          "name": "Antalya Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Old town (İsmetpaşa)",
+              "min": [40, 40],
+              "line": "T1A",
+              "easy": true,
+              "note": "From Terminal 1; free shuttle from Terminal 2"
+            },
+            {
+              "by": "bus",
+              "to": "Lara beach or the centre",
+              "min": [30, 60],
+              "line": "Bus 800",
+              "note": "From both terminals"
+            },
+            {
+              "by": "taxi",
+              "to": "Kaleiçi old town",
+              "min": [25, 35]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/antalya-ayt/transport"
+        }
+      ],
+      "card": "Tap a bank card on trams and buses, or buy an AntalyaKart at Terminal 1.",
+      "watch": "Fares rise often here, so we show none: check them on the day. Ask for the taxi meter."
+    },
+    "izmir": {
+      "hubs": [
+        {
+          "code": "ADB",
+          "name": "Adnan Menderes Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Alsancak",
+              "min": [28, 30],
+              "line": "İZBAN",
+              "easy": true,
+              "note": "Every 12–15 min"
+            },
+            {
+              "by": "bus",
+              "to": "Alsancak",
+              "min": [35, 50],
+              "line": "Havaş",
+              "note": "Only a few a day; pay the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [25, 45]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/izmir-adb/transport"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day."
+    },
+    "bali": {
+      "hubs": [
+        {
+          "code": "DPS",
+          "name": "Ngurah Rai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Kuta",
+              "min": [15, 40],
+              "cost": [100000, 150000],
+              "line": "Grab, Gojek or taxi",
+              "easy": true,
+              "note": "Grab has its own lounge by arrivals"
+            },
+            {
+              "by": "car",
+              "to": "Seminyak",
+              "min": [30, 60],
+              "cost": [150000, 200000],
+              "line": "Grab, Gojek or taxi"
+            },
+            {
+              "by": "car",
+              "to": "Canggu or Sanur",
+              "min": [40, 90],
+              "cost": [200000, 350000],
+              "line": "Grab, Gojek or taxi"
+            },
+            {
+              "by": "car",
+              "to": "Ubud",
+              "min": [70, 120],
+              "cost": [400000, 600000],
+              "line": "Grab, Gojek or taxi"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/bali-dps/transport"
+        }
+      ],
+      "watch": "Fixed prices are on a board at the taxi counter. Prices are per car, and can be higher late at night."
+    },
+    "jakarta": {
+      "hubs": [
+        {
+          "code": "CGK",
+          "name": "Soekarno-Hatta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "BNI City (Sudirman) or Manggarai",
+              "min": [40, 55],
+              "cost": [85000, 85000],
+              "line": "Airport train",
+              "easy": true,
+              "note": "About every 30 min, 6 am to 11 pm"
+            },
+            {
+              "by": "bus",
+              "to": "Blok M",
+              "min": [60, 120],
+              "cost": [15000, 15000],
+              "line": "Transbandara",
+              "note": "Every 15–20 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Central Jakarta",
+              "min": [45, 90],
+              "line": "Blue Bird or Grab",
+              "note": "Tolls are extra"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jakarta#Get_in"
+        }
+      ],
+      "watch": "Traffic is heavy: the train is the one way in with a sure time."
+    },
+    "guangzhou": {
+      "hubs": [
+        {
+          "code": "CAN",
+          "name": "Baiyun Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "City centre",
+              "min": [30, 50],
+              "cost": [2, 10],
+              "line": "Line 3",
+              "easy": true,
+              "note": "Until about 11 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [60, 90],
+              "cost": [100, 210]
+            }
+          ],
+          "url": "https://www.travelchinaguide.com/cityguides/guangdong/guangzhou/airport-to-city.htm"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "shenzhen": {
+      "hubs": [
+        {
+          "code": "SZX",
+          "name": "Bao'an Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Futian",
+              "min": [30, 35],
+              "cost": [7, 7],
+              "line": "Line 11",
+              "easy": true,
+              "note": "Business car, with seats: ¥21"
+            },
+            {
+              "by": "taxi",
+              "to": "Futian",
+              "min": [40, 70]
+            }
+          ],
+          "url": "https://www.travelchinaguide.com/cityguides/guangdong/shenzhen/subway/line11.htm"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "hangzhou": {
+      "hubs": [
+        {
+          "code": "HGH",
+          "name": "Xiaoshan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Hangzhou East and the centre",
+              "min": [35, 45],
+              "cost": [6, 9],
+              "line": "Line 19",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Wulin Square",
+              "min": [50, 70],
+              "cost": [20, 20],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "West Lake",
+              "min": [40, 90],
+              "cost": [120, 180]
+            }
+          ],
+          "url": "https://my.trip.com/guide/transport/hangzhou-airport-to-city.html"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "xian": {
+      "hubs": [
+        {
+          "code": "XIY",
+          "name": "Xianyang Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "North station, then line 2",
+              "min": [40, 45],
+              "cost": [2, 9],
+              "line": "Line 14",
+              "easy": true,
+              "note": "Line 2 goes on to the Bell Tower"
+            },
+            {
+              "by": "bus",
+              "to": "Bell Tower",
+              "min": [60, 90],
+              "cost": [25, 25],
+              "line": "Airport bus"
+            },
+            {
+              "by": "taxi",
+              "to": "Inside the walls",
+              "min": [40, 75],
+              "cost": [100, 200]
+            }
+          ],
+          "url": "https://www.travelchinaguide.com/cityguides/xian-airport-to-city-center.htm"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Use the official taxi rank; turn down people offering rides inside the hall."
+    },
+    "riyadh": {
+      "hubs": [
+        {
+          "code": "RUH",
+          "name": "King Khalid Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "KAFD, then the blue line",
+              "min": [30, 40],
+              "cost": [4, 4],
+              "line": "Yellow line",
+              "easy": true,
+              "note": "Good for 2 hours; Fridays from 10 am"
+            },
+            {
+              "by": "taxi",
+              "to": "Olaya",
+              "min": [30, 45],
+              "cost": [80, 120],
+              "line": "Airport taxi",
+              "note": "Fixed fares, card only"
+            }
+          ],
+          "url": "https://houseofsaud.com/travel/riyadh-airport-to-city/"
+        }
+      ],
+      "watch": "Uber and Careem work here too, and show the price first."
+    },
+    "geneva": {
+      "hubs": [
+        {
+          "code": "GVA",
+          "name": "Geneva Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Cornavin station",
+              "min": [7, 7],
+              "cost": [3, 3],
+              "line": "Any train",
+              "easy": true,
+              "note": "Up to seven an hour"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [21, 25],
+              "cost": [3, 3],
+              "line": "Bus 5 or 10"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 25]
+            }
+          ],
+          "url": "https://www.gva.ch/en/desktopdefault.aspx/tabid-68"
+        }
+      ],
+      "card": "Staying in a hotel or hostel? It gives you a free transport card. Ask for it before you arrive."
+    },
+    "pisa": {
+      "hubs": [
+        {
+          "code": "PSA",
+          "name": "Pisa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Pisa Centrale",
+              "min": [5, 5],
+              "cost": [6.5, 6.5],
+              "line": "PisaMover",
+              "easy": true,
+              "note": "6 am to midnight, later in summer"
+            },
+            {
+              "by": "taxi",
+              "to": "Leaning Tower",
+              "min": [10, 20]
+            }
+          ],
+          "url": "https://m.pisa-mover.com/en/shuttle-service/"
+        },
+        {
+          "name": "Pisa Centrale",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Leaning Tower",
+              "min": [25, 30],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Flat, over the river and through the old town"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pisa#Get_in"
+        }
+      ]
+    },
+    "johannesburg": {
+      "hubs": [
+        {
+          "code": "JNB",
+          "name": "O.R. Tambo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Sandton",
+              "min": [14, 15],
+              "cost": [228, 228],
+              "line": "Gautrain",
+              "easy": true,
+              "note": "Last train 8:30 pm"
+            },
+            {
+              "by": "car",
+              "to": "Sandton or Rosebank",
+              "min": [25, 50],
+              "line": "Uber or Bolt",
+              "note": "Pick-up at Parkade 2, second floor"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/johannesburg-jnb/transport"
+        }
+      ],
+      "card": "Tap one contactless bank card in and out at the Gautrain gates.",
+      "watch": "Landing after dark? Take an app car or a hotel pick-up straight to your door."
+    },
+    "chennai": {
+      "hubs": [
+        {
+          "code": "MAA",
+          "name": "Chennai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Chennai Central",
+              "min": [29, 35],
+              "cost": [40, 40],
+              "line": "Blue line",
+              "easy": true,
+              "note": "5 am to 11 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [40, 75],
+              "line": "Uber or Ola"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Chennai#Get_in"
+        }
+      ]
+    },
+    "kolkata": {
+      "hubs": [
+        {
+          "code": "CCU",
+          "name": "Kolkata Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Esplanade",
+              "min": [45, 60],
+              "cost": [40, 40],
+              "line": "Yellow line, change at Noapara",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Park Street",
+              "min": [45, 90],
+              "line": "Prepaid taxi or Uber"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kolkata#Get_in"
+        }
+      ]
+    },
+    "heraklion": {
+      "hubs": [
+        {
+          "code": "HER",
+          "name": "Heraklion Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [15, 20],
+              "cost": [1.2, 2],
+              "line": "City bus",
+              "easy": true,
+              "note": "Cheaper from the machine; every 6–10 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [10, 15],
+              "cost": [19, 19],
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/heraklion-her/transport"
+        }
+      ]
+    },
+    "rhodes": {
+      "hubs": [
+        {
+          "code": "RHO",
+          "name": "Rhodes Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Rhodes Town",
+              "min": [30, 30],
+              "cost": [3.5, 3.5],
+              "line": "Blue RODA bus",
+              "easy": true,
+              "note": "Two or three an hour, until about 12:40 am"
+            },
+            {
+              "by": "taxi",
+              "to": "Rhodes Town",
+              "min": [20, 30],
+              "cost": [29, 29]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/rhodes-rho/transport"
+        }
+      ],
+      "watch": "Buses go both ways from the same stop: ask the driver for Rhodes Town."
+    },
+    "ibiza": {
+      "hubs": [
+        {
+          "code": "IBZ",
+          "name": "Ibiza Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ibiza Town",
+              "min": [20, 20],
+              "cost": [3.6, 3.6],
+              "line": "Line 10",
+              "easy": true,
+              "note": "Every 30 min; cash to the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Ibiza Town",
+              "min": [15, 20],
+              "note": "Long queues on summer nights"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/ibiza-ibz/transport"
+        }
+      ]
+    },
+    "catania": {
+      "hubs": [
+        {
+          "code": "CTA",
+          "name": "Catania Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre and Centrale station",
+              "min": [28, 30],
+              "cost": [4, 4],
+              "line": "Alibus",
+              "easy": true,
+              "note": "Every 25 min, 5 am to 12:30 am"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 25],
+              "cost": [25, 30]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/catania-cta/transport"
+        }
+      ]
+    },
+    "casablanca": {
+      "hubs": [
+        {
+          "code": "CMN",
+          "name": "Mohammed V Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Casa Voyageurs",
+              "min": [43, 45],
+              "cost": [60, 60],
+              "line": "ONCF train",
+              "easy": true,
+              "note": "Hourly, 6 am to 11 pm"
+            },
+            {
+              "by": "bus",
+              "to": "Casa Port",
+              "min": [60, 75],
+              "cost": [50, 50],
+              "line": "Aérobus",
+              "note": "Day and night"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [40, 60],
+              "cost": [250, 300],
+              "line": "White taxi",
+              "note": "About 350 at night"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/casablanca-cmn/transport"
+        }
+      ]
+    },
+    "mykonos": {
+      "hubs": [
+        {
+          "code": "JMK",
+          "name": "Mykonos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Fabrika, Mykonos Town",
+              "min": [10, 10],
+              "cost": [3.5, 3.5],
+              "line": "KTEL bus",
+              "easy": true,
+              "note": "June to September only"
+            },
+            {
+              "by": "taxi",
+              "to": "Mykonos Town",
+              "min": [10, 30],
+              "cost": [25, 25],
+              "note": "Per car, cash only"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/mykonos-jmk/transport"
+        }
+      ],
+      "watch": "Many hotels fetch you for free: ask before you land. Uber and Bolt do not work here."
+    },
+    "tromso": {
+      "hubs": [
+        {
+          "code": "TOS",
+          "name": "Tromsø Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre hotels",
+              "min": [15, 15],
+              "cost": [125, 125],
+              "line": "Flybussen",
+              "easy": true,
+              "note": "Every 20–30 min"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [15, 20],
+              "cost": [50, 50],
+              "line": "City bus 40 or 42",
+              "note": "20 more if you pay the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [10, 15]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/tromso-tos/transport"
+        }
+      ]
+    },
+    "ponta-delgada": {
+      "hubs": [
+        {
+          "code": "PDL",
+          "name": "Ponta Delgada Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [10, 10],
+              "cost": [7, 10],
+              "line": "Taxi, Uber or Bolt",
+              "easy": true
+            }
+          ],
+          "url": "https://www.cestee.com/airport/ponta-delgada-pdl/transport"
+        }
+      ]
+    },
+    "plovdiv": {
+      "hubs": [
+        {
+          "code": "PDV",
+          "name": "Plovdiv Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "South bus station",
+              "min": [20, 20],
+              "cost": [6, 6],
+              "line": "Airport shuttle",
+              "easy": true,
+              "note": "Meets the flights; pay in cash"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 25],
+              "cost": [20, 20],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/plovdiv-pdv/transport"
+        }
+      ],
+      "watch": "Uber and Bolt do not work here. Pick a yellow taxi outside, not a driver inside the hall."
+    },
+    "funchal": {
+      "hubs": [
+        {
+          "code": "FNC",
+          "name": "Madeira Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Funchal centre",
+              "min": [30, 60],
+              "cost": [6.5, 6.5],
+              "line": "Aerobus",
+              "easy": true,
+              "note": "Cash to the driver; stops late evening"
+            },
+            {
+              "by": "taxi",
+              "to": "Funchal centre",
+              "min": [20, 30],
+              "line": "Taxi or Uber"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/funchal-fnc/transport"
+        }
+      ]
+    },
+    "inverness": {
+      "hubs": [
+        {
+          "code": "INV",
+          "name": "Inverness Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [35, 50],
+              "cost": [2, 2],
+              "line": "Stagecoach 1",
+              "easy": true,
+              "note": "Every hour from outside the doors"
+            },
+            {
+              "by": "train",
+              "to": "Inverness station",
+              "min": [11, 12],
+              "line": "ScotRail",
+              "note": "The station is a 20-minute walk from the terminal"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [20, 25]
+            }
+          ],
+          "url": "https://www.stagecoachbus.com/promos-and-offers/north-scotland/getting-to-inverness-airport-by-bus"
+        }
+      ]
+    },
+    "wroclaw": {
+      "hubs": [
+        {
+          "code": "WRO",
+          "name": "Wrocław Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Main station and the centre",
+              "min": [30, 45],
+              "cost": [4, 5.2],
+              "line": "Bus 106",
+              "easy": true,
+              "note": "30- or 60-minute ticket"
+            },
+            {
+              "by": "taxi",
+              "to": "Market square",
+              "min": [20, 35],
+              "line": "Taxi, Uber or Bolt"
+            }
+          ],
+          "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+        }
+      ]
+    },
+    "san-juan": {
+      "hubs": [
+        {
+          "code": "SJU",
+          "name": "Luis Muñoz Marín Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Condado or Ocean Park",
+              "min": [15, 25],
+              "cost": [20, 23],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Fixed fare per car, plus $1 a suitcase"
+            },
+            {
+              "by": "taxi",
+              "to": "Old San Juan",
+              "min": [20, 35],
+              "cost": [24, 27],
+              "line": "Airport taxi",
+              "note": "Fixed fare per car, plus $1 a suitcase"
+            }
+          ],
+          "url": "https://www.puertoricodaytrips.com/getting-around-by-taxi"
+        }
+      ],
+      "watch": "Ask for the zone fare slip at the taxi stand. The $3 airport fee is in the fares above."
+    },
+    "nha-trang": {
+      "hubs": [
+        {
+          "code": "CXR",
+          "name": "Cam Ranh Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Beachfront hotels",
+              "min": [45, 75],
+              "cost": [65000, 75000],
+              "line": "Airport bus",
+              "easy": true,
+              "note": "Not all night"
+            },
+            {
+              "by": "taxi",
+              "to": "Beachfront",
+              "min": [40, 55],
+              "cost": [350000, 500000],
+              "line": "Taxi or Grab",
+              "note": "Per car"
+            }
+          ],
+          "url": "https://www.vietnamtourism.com/en/airports/cam-ranh/transfer"
+        }
+      ]
+    },
+    "mauritius": {
+      "hubs": [
+        {
+          "code": "MRU",
+          "name": "Mauritius Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [45, 90],
+              "line": "Taxi or hotel pick-up",
+              "easy": true,
+              "note": "Agree the fare first, or book with your hotel"
+            },
+            {
+              "by": "bus",
+              "to": "Port Louis",
+              "min": [60, 90],
+              "cost": [35, 60],
+              "line": "Bus 198",
+              "note": "Cash, small notes; day only"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mauritius#Get_in"
+        }
+      ]
+    },
+    "belgrade": {
+      "hubs": [
+        {
+          "code": "BEG",
+          "name": "Nikola Tesla Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Zeleni Venac, centre",
+              "min": [40, 45],
+              "cost": [0, 0],
+              "line": "Bus 72",
+              "easy": true,
+              "note": "City buses are free here"
+            },
+            {
+              "by": "bus",
+              "to": "Slavija",
+              "min": [30, 35],
+              "line": "Minibus A1",
+              "note": "Cash to the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [25, 40],
+              "line": "Airport taxi",
+              "note": "Get the fixed-price voucher from a kiosk in arrivals"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/belgrade-beg/transport"
+        }
+      ],
+      "watch": "Take a taxi only with the voucher; turn down drivers who come up to you."
+    },
+    "yogyakarta": {
+      "hubs": [
+        {
+          "code": "YIA",
+          "name": "Yogyakarta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Tugu station",
+              "min": [39, 44],
+              "line": "Airport train",
+              "easy": true,
+              "note": "The Xpress is the non-stop one"
+            },
+            {
+              "by": "car",
+              "to": "Malioboro",
+              "min": [60, 90],
+              "line": "Grab or Gojek"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Yogyakarta#Get_in"
+        }
+      ],
+      "watch": "The airport is 40 km out: book the train ahead on busy days."
+    },
+    "cordoba": {
+      "hubs": [
+        {
+          "name": "Córdoba station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "the Mezquita",
+              "min": [25, 30],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Flat, through the gardens"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Córdoba_(city,_Spain)#Get_in"
+        }
+      ]
+    },
+    "utrecht": {
+      "hubs": [
+        {
+          "name": "Utrecht Centraal",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "the Dom Tower",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Through Hoog Catharijne to the canals"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Utrecht#Get_in"
+        }
+      ]
+    },
+    "cardiff": {
+      "hubs": [
+        {
+          "name": "Cardiff Central",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Cardiff Castle",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Straight up St Mary Street"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cardiff#Get_in"
+        }
+      ]
+    },
+    "galway": {
+      "hubs": [
+        {
+          "name": "Galway station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Eyre Square",
+              "min": [2, 5],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Just outside; coaches stop beside it"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Galway#Get_in"
+        }
+      ]
+    },
+    "lucerne": {
+      "hubs": [
+        {
+          "name": "Lucerne station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Chapel Bridge",
+              "min": [5, 5],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Out of the front doors, by the lake"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lucerne#Get_in"
+        },
+        {
+          "code": "ZRH",
+          "name": "Zurich Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Lucerne station",
+              "min": [62, 72],
+              "line": "Direct train",
+              "easy": true,
+              "note": "About 17 direct trains a day"
+            }
+          ],
+          "url": "https://www.thetrainline.com/train-times/zurich-airport-to-lucerne"
+        }
+      ]
+    },
+    "colmar": {
+      "hubs": [
+        {
+          "name": "Colmar station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "the old town",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Flat; Little Venice is a bit further"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Colmar#Get_in"
+        }
+      ]
+    },
+    "annecy": {
+      "hubs": [
+        {
+          "name": "Annecy station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "the old town",
+              "min": [10, 10],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Flat, towards the lake"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Annecy#Get_in"
+        }
+      ]
+    },
+    "siena": {
+      "hubs": [
+        {
+          "name": "Piazza Gramsci bus stops",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Piazza del Campo",
+              "min": [10, 10],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "The train station is below town: take a bus up"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Siena#Get_in"
+        }
+      ]
     }
   }
 }

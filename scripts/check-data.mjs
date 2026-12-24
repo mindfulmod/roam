@@ -1588,7 +1588,7 @@ for (const id of meta.cityOrder) {
       for (const w of h.ways || []) {
         if (!BY.includes(w.by) || !w.to) err(`arrival ${id} ${h.name}: way needs by + to`);
         if (!pair(w.min) || w.min[1] > 600) err(`arrival ${id} ${h.name} ${w.to}: min [a,b]`);
-        if (!pair(w.cost)) err(`arrival ${id} ${h.name} ${w.to}: cost [a,b]`);
+        if (w.cost && !pair(w.cost)) err(`arrival ${id} ${h.name} ${w.to}: cost [a,b]`);
         for (const x of Object.keys(w))
           if (!['by', 'to', 'line', 'min', 'cost', 'easy', 'note', 'then'].includes(x))
             err(`arrival ${id}: way key ${x}`);
