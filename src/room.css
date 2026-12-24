@@ -181,6 +181,7 @@
 .rm-field input {
   grid-column: 1 / -1;
   min-height: 44px;
+  --field: 17px;
   font-size: 17px;
 }
 .rm-today {

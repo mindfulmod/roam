@@ -1294,160 +1294,183 @@ const scenes = {
 const { server, origin } = await serveDist();
 const browser = await chromium.launch();
 const report = [];
+// --shard=2/4: the second quarter of the scenes, to share a long run between machines.
+const [part, parts] = (args.find((a) => a.startsWith('--shard=')) || '--shard=1/1')
+  .slice(8)
+  .split('/')
+  .map(Number);
+const picture = (tag) =>
+  args.includes('--jpg')
+    ? { path: path.join(out, tag + '.jpg'), type: 'jpeg', quality: 60 }
+    : { path: path.join(out, tag + '.png') };
 for (const sz of sizeArg)
   for (const dark of themes)
-    for (const [name, sc] of Object.entries(scenes)) {
-      if (only.length && !only.includes(name)) continue;
+    for (const [i, [name, sc]] of Object.entries(scenes).entries()) {
+      if (only.length ? !only.includes(name) : i % parts !== part - 1) continue;
       const opts = typeof sc === 'function' ? sc() : sc;
       const vp = {
         width: Math.round(SIZES[sz].width / zoom),
         height: Math.round(SIZES[sz].height / zoom),
       };
-      const page = await openApp(browser, origin, { ...opts, viewport: vp, textScale });
-      const consoleErr = [];
-      page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
-      if (dark) await page.emulateMedia({ colorScheme: 'dark' });
-      // Near me: a phone in Kyoto that shares its place; without geo the site is refused.
-      if (opts.geo) {
-        await page.context().grantPermissions(['geolocation']);
-        await page.context().setGeolocation({ latitude: 35.0116, longitude: 135.7681 });
-      }
-      if (opts.clock) await page.clock.install({ time: new Date(opts.clock) });
-      if (opts.clock || opts.js) await page.reload();
-      if (opts.js) {
-        await page.waitForTimeout(600);
-        await page.evaluate(opts.js);
-        await page.reload();
-      }
-      await page.waitForTimeout(1400);
-      if (opts.open)
-        await page.evaluate((l) => {
-          for (const s of l) for (const d of document.querySelectorAll(s)) d.open = true;
-        }, opts.open);
-      for (const sel of [].concat(opts.click || [])) {
-        await page.evaluate((s) => document.querySelector(s)?.click(), sel);
-        await page.waitForTimeout(800);
-      }
-      // `run`: script after the clicks (e.g. open a sheet for a given route).
-      if (opts.run) {
-        await page.evaluate(opts.run);
-        await page.waitForTimeout(800);
-      }
-      if (opts.files) {
-        await page.setInputFiles(
-          opts.files[0],
-          opts.files[1].map((n) => `tests/fixtures/${n}`),
-        );
-        await page.waitForTimeout(1500);
-      }
-      if (opts.type) {
-        await page.fill(opts.type[0], opts.type[1]);
-        await page.waitForTimeout(500);
-      }
-      const m = await page.evaluate(() => {
-        const W = innerWidth;
-        const past = [];
-        for (const el of document.querySelectorAll('body *')) {
-          const r = el.getBoundingClientRect();
-          if (!r.width || !r.height) continue;
-          const cs = getComputedStyle(el);
-          if (cs.visibility === 'hidden' || cs.position === 'fixed') continue;
-          if (r.right > W + 1 || r.left < -1) {
-            // ignore if an ancestor clips it
-            let p = el.parentElement,
-              clipped = false;
-            while (p && p !== document.body) {
-              const o = getComputedStyle(p);
-              if (/(hidden|auto|scroll|clip)/.test(o.overflowX)) {
-                const pr = p.getBoundingClientRect();
-                if (pr.right <= W + 1 && pr.left >= -1) {
-                  clipped = true;
-                  break;
+      let page;
+      try {
+        page = await openApp(browser, origin, { ...opts, viewport: vp, textScale });
+        const consoleErr = [];
+        page.on('console', (m) => m.type() === 'error' && consoleErr.push(m.text().slice(0, 160)));
+        if (dark) await page.emulateMedia({ colorScheme: 'dark' });
+        // Near me: a phone in Kyoto that shares its place; without geo the site is refused.
+        if (opts.geo) {
+          await page.context().grantPermissions(['geolocation']);
+          await page.context().setGeolocation({ latitude: 35.0116, longitude: 135.7681 });
+        }
+        if (opts.clock) await page.clock.install({ time: new Date(opts.clock) });
+        if (opts.clock || opts.js) await page.reload();
+        if (opts.js) {
+          await page.waitForTimeout(600);
+          await page.evaluate(opts.js);
+          await page.reload();
+        }
+        await page.waitForTimeout(1400);
+        if (opts.open)
+          await page.evaluate((l) => {
+            for (const s of l) for (const d of document.querySelectorAll(s)) d.open = true;
+          }, opts.open);
+        for (const sel of [].concat(opts.click || [])) {
+          await page.evaluate((s) => document.querySelector(s)?.click(), sel);
+          await page.waitForTimeout(800);
+        }
+        // `run`: script after the clicks (e.g. open a sheet for a given route).
+        if (opts.run) {
+          await page.evaluate(opts.run);
+          await page.waitForTimeout(800);
+        }
+        if (opts.files) {
+          await page.setInputFiles(
+            opts.files[0],
+            opts.files[1].map((n) => `tests/fixtures/${n}`),
+          );
+          await page.waitForTimeout(1500);
+        }
+        if (opts.type) {
+          await page.fill(opts.type[0], opts.type[1]);
+          await page.waitForTimeout(500);
+        }
+        const m = await page.evaluate(() => {
+          const W = innerWidth;
+          const past = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            const cs = getComputedStyle(el);
+            if (cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+            if (r.right > W + 1 || r.left < -1) {
+              // ignore if an ancestor clips it
+              let p = el.parentElement,
+                clipped = false;
+              while (p && p !== document.body) {
+                const o = getComputedStyle(p);
+                if (/(hidden|auto|scroll|clip)/.test(o.overflowX)) {
+                  const pr = p.getBoundingClientRect();
+                  if (pr.right <= W + 1 && pr.left >= -1) {
+                    clipped = true;
+                    break;
+                  }
                 }
+                p = p.parentElement;
               }
-              p = p.parentElement;
+              if (!clipped)
+                past.push(
+                  (el.className && typeof el.className === 'string'
+                    ? el.tagName.toLowerCase() + '.' + el.className.split(' ')[0]
+                    : el.tagName.toLowerCase()) + ` ${Math.round(r.left)}..${Math.round(r.right)}`,
+                );
             }
-            if (!clipped)
-              past.push(
-                (el.className && typeof el.className === 'string'
-                  ? el.tagName.toLowerCase() + '.' + el.className.split(' ')[0]
-                  : el.tagName.toLowerCase()) + ` ${Math.round(r.left)}..${Math.round(r.right)}`,
+          }
+          // Words cut off: a box that hides overflow while its own text is bigger than it.
+          const cut = [];
+          const own = (el) =>
+            [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+          for (const el of document.querySelectorAll('#app *, .sheet *, body > nav *')) {
+            const cs = getComputedStyle(el);
+            if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+            const hides = /hidden|clip/.test(cs.overflowX + cs.overflowY);
+            // A short peek that ends in … on purpose is fine; words simply chopped off are not.
+            if (
+              !hides ||
+              !own(el) ||
+              cs.webkitLineClamp !== 'none' ||
+              cs.textOverflow === 'ellipsis'
+            )
+              continue;
+            if (
+              el.closest('.sr-only, .visually-hidden, [aria-hidden="true"]') ||
+              el.clientWidth <= 2
+            )
+              continue;
+            if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)
+              cut.push(
+                el.tagName.toLowerCase() +
+                  (typeof el.className === 'string' && el.className
+                    ? '.' + el.className.trim().split(/\s+/)[0]
+                    : '') +
+                  `“${el.textContent.trim().slice(0, 18)}”`,
               );
           }
-        }
-        // Words cut off: a box that hides overflow while its own text is bigger than it.
-        const cut = [];
-        const own = (el) =>
-          [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
-        for (const el of document.querySelectorAll('#app *, .sheet *, body > nav *')) {
-          const cs = getComputedStyle(el);
-          if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-          const hides = /hidden|clip/.test(cs.overflowX + cs.overflowY);
-          // A short peek that ends in … on purpose is fine; words simply chopped off are not.
-          if (!hides || !own(el) || cs.webkitLineClamp !== 'none' || cs.textOverflow === 'ellipsis')
-            continue;
-          if (el.closest('.sr-only, .visually-hidden, [aria-hidden="true"]') || el.clientWidth <= 2)
-            continue;
-          if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)
-            cut.push(
-              el.tagName.toLowerCase() +
-                (typeof el.className === 'string' && el.className
-                  ? '.' + el.className.trim().split(/\s+/)[0]
-                  : '') +
-                `“${el.textContent.trim().slice(0, 18)}”`,
+          // Bars that stay on screen and eat it.
+          const bars = [...document.querySelectorAll('body *')]
+            .filter((el) => getComputedStyle(el).position === 'fixed')
+            .map((el) => [el, el.getBoundingClientRect()])
+            .filter(([, r]) => r.width > innerWidth * 0.6 && r.height > innerHeight * 0.22)
+            .filter(([el]) => !el.closest('.sheet, dialog, [role="dialog"], .modal-backdrop'))
+            .map(
+              ([el, r]) =>
+                `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 40) +
+                ` ${Math.round(r.height)}px`,
             );
-        }
-        // Bars that stay on screen and eat it.
-        const bars = [...document.querySelectorAll('body *')]
-          .filter((el) => getComputedStyle(el).position === 'fixed')
-          .map((el) => [el, el.getBoundingClientRect()])
-          .filter(([, r]) => r.width > innerWidth * 0.6 && r.height > innerHeight * 0.22)
-          .filter(([el]) => !el.closest('.sheet, dialog, [role="dialog"], .modal-backdrop'))
-          .map(
-            ([el, r]) =>
-              `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 40) +
-              ` ${Math.round(r.height)}px`,
-          );
-        return {
-          cut: [...new Set(cut)].slice(0, 10),
-          bars,
-          w: document.documentElement.scrollWidth,
-          h: document.documentElement.scrollHeight,
-          past: [...new Set(past)].slice(0, 8),
-          n: document.querySelectorAll('#app *').length,
-        };
-      });
-      const tag = `${name}-${sz}${dark ? '-dark' : ''}`;
-      const bad =
-        m.w > vp.width + 1 ||
-        m.cut.length ||
-        m.bars.length ||
-        m.past.length ||
-        page.errors.length ||
-        consoleErr.length;
-      report.push(
-        `${bad ? '!!' : 'ok'} ${tag}: ${m.w}x${m.h} ${m.n} els` +
-          (m.past.length ? ` PAST: ${m.past.join(', ')}` : '') +
-          (m.cut.length ? ` CUT: ${m.cut.join(', ')}` : '') +
-          (m.bars.length ? ` BARS: ${m.bars.join(', ')}` : '') +
-          (page.errors.length ? ` ERR: ${page.errors.join(' | ').slice(0, 300)}` : '') +
-          (consoleErr.length ? ` CONSOLE: ${consoleErr.join(' | ').slice(0, 300)}` : ''),
-      );
-      // `shot` pictures one element (e.g. the Practical board) instead of the page.
-      const one = opts.shot && (await page.$(opts.shot));
-      if (one) {
-        // Bars that stay on screen would sit over the element as it scrolls into the picture.
-        await page.evaluate(() => {
-          for (const el of document.querySelectorAll('body *'))
-            if (/fixed|sticky/.test(getComputedStyle(el).position)) el.style.visibility = 'hidden';
+          return {
+            cut: [...new Set(cut)].slice(0, 10),
+            bars,
+            w: document.documentElement.scrollWidth,
+            h: document.documentElement.scrollHeight,
+            past: [...new Set(past)].slice(0, 8),
+            n: document.querySelectorAll('#app *').length,
+          };
         });
-        await one.screenshot({ path: path.join(out, tag + '.png') });
-      } else
-        await page.screenshot({
-          path: path.join(out, tag + '.png'),
-          fullPage: !args.includes('--top'),
-        });
-      await page.context().close();
+        const tag = `${name}-${sz}${dark ? '-dark' : ''}`;
+        const bad =
+          m.w > vp.width + 1 ||
+          m.cut.length ||
+          m.bars.length ||
+          m.past.length ||
+          page.errors.length ||
+          consoleErr.length;
+        report.push(
+          `${bad ? '!!' : 'ok'} ${tag}: ${m.w}x${m.h} ${m.n} els` +
+            (m.past.length ? ` PAST: ${m.past.join(', ')}` : '') +
+            (m.cut.length ? ` CUT: ${m.cut.join(', ')}` : '') +
+            (m.bars.length ? ` BARS: ${m.bars.join(', ')}` : '') +
+            (page.errors.length ? ` ERR: ${page.errors.join(' | ').slice(0, 300)}` : '') +
+            (consoleErr.length ? ` CONSOLE: ${consoleErr.join(' | ').slice(0, 300)}` : ''),
+        );
+        // `shot` pictures one element (e.g. the Practical board) instead of the page.
+        const one = opts.shot && (await page.$(opts.shot));
+        if (one) {
+          // Bars that stay on screen would sit over the element as it scrolls into the picture.
+          await page.evaluate(() => {
+            for (const el of document.querySelectorAll('body *'))
+              if (/fixed|sticky/.test(getComputedStyle(el).position))
+                el.style.visibility = 'hidden';
+          });
+          await one.screenshot(picture(tag));
+        } else
+          await page.screenshot({
+            ...picture(tag),
+            fullPage: !args.includes('--top'),
+          });
+      } catch (e) {
+        report.push(`!! ${name}-${sz}${dark ? '-dark' : ''}: STOPPED ${String(e).slice(0, 300)}`);
+      }
+      await page?.context().close();
     }
 console.log(report.join('\n'));
 writeFileSync(path.join(out, 'report.txt'), report.join('\n'));

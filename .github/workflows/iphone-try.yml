@@ -3,11 +3,18 @@ on:
   push:
     branches: [claude/project-thread-7il43f]
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: iphone-try
+  cancel-in-progress: true
 jobs:
-  suite:
+  run:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [t1, t2, t3, t4, t5, t6, s1, s2, s3, s4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,33 +24,22 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps webkit
       - run: node scripts/build.mjs
-      - run: |
-          mkdir -p out
-          ENGINE=webkit timeout 3000 node --test --test-timeout=240000 --test-reporter=tap "tests/*.test.mjs" > out/tap.txt 2>&1 || true
-          tail -12 out/tap.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tap
-          path: out
-  shots:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps webkit
-      - run: node scripts/build.mjs
-      - run: |
-          mkdir -p out
-          ENGINE=webkit timeout 2700 node tests/shots-qa.mjs out --sizes=p --light > out/log.txt 2>&1 || true
-          tail -40 out/log.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: out
+      - env:
+          ENGINE: webkit
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p iphone-out
+          n=${PART#?}
+          case $PART in
+            t*) timeout 2400 node --test --test-timeout=300000 --test-reporter=tap --test-shard=$n/6 "tests/*.test.mjs" > iphone-out/$PART.txt 2>&1 || true ;;
+            s*) timeout 2400 node tests/shots-qa.mjs iphone-out/$PART --sizes=p --light --jpg --shard=$n/4 > iphone-out/$PART.txt 2>&1 || true ;;
+          esac
+          tail -15 iphone-out/$PART.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f iphone-out
+          git diff --cached --quiet && exit 0
+          git commit -qm "Safari engine results (temporary)"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:${{ github.ref_name }} && break; sleep $((RANDOM % 8 + 2)); done

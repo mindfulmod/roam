@@ -238,9 +238,9 @@ function cfTimes(s, dates) {
     put(m, [`${two(m[1])}:${two(m[2] || 0)}`]);
   // Airline short form: DEP 0725.
   for (const m of s.matchAll(
-    /(?<=\b(?:dep|arr|depart(?:s|ure)?|arriv(?:es?|al)|boarding) ?:? ?)([01]\d|2[0-3])([0-5]\d)\b/gi,
+    /\b((?:dep|arr|depart(?:s|ure)?|arriv(?:es?|al)|boarding) ?:? ?)([01]\d|2[0-3])([0-5]\d)\b/gi,
   ))
-    put(m, [`${m[1]}:${m[2]}`]);
+    put({ index: m.index + m[1].length, 0: m[2] + m[3] }, [`${m[2]}:${m[3]}`]);
   return out.sort((a, b) => a.i - b.i);
 }
 // The booking's own code, by its label; never a loose number, which might be a card or a phone.
