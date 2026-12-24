@@ -30,10 +30,10 @@ jobs:
           fc-match sans-serif
       - run: node scripts/build.mjs
       - run: >-
-          for k in $(seq 1 12); do node --test --test-timeout=240000
+          for k in $(seq 1 6); do node --test --test-timeout=240000
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=tap --test-reporter-destination=tap.txt
-          tests/homescreen.test.mjs || exit 1; done
+          tests/homescreen.test.mjs tests/keepsake.test.mjs tests/calalert.test.mjs tests/iphone.test.mjs || exit 1; done
         env:
           ENGINE: webkit
       # What failed and why, on the pull request itself, without opening the log.
