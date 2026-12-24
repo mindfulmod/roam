@@ -1,23 +1,20 @@
 {
-  "candidates": [
-    "zanzibar-nungwi-beach",
-    "zanzibar-paje-beach",
-    "zanzibar-spice-farm-walk",
-    "zanzibar-the-rock-restaurant"
-  ],
-  "queries": {
-    "zanzibar-nungwi-beach": ["Nungwi beach Zanzibar", "Nungwi dhow", "Kendwa beach Zanzibar"],
-    "zanzibar-paje-beach": ["Paje beach Zanzibar", "Paje kitesurfing", "Paje low tide seaweed"],
-    "zanzibar-spice-farm-walk": [
-      "Zanzibar spice farm",
-      "Zanzibar spice tour cloves",
-      "Kizimbani spice"
-    ],
-    "zanzibar-the-rock-restaurant": [
-      "The Rock restaurant Zanzibar",
-      "Rock restaurant Pingwe",
-      "Michamvi Pingwe restaurant"
-    ]
-  },
-  "quick": true
+  "picks": {
+    "zanzibar-nungwi-beach": {
+      "file": "Nungwi (2010-011-1318-T).jpg",
+      "caption": "A dhow pulled up on Nungwi Beach"
+    },
+    "zanzibar-paje-beach": {
+      "file": "Paje beach at low tide.jpg",
+      "caption": "Paje Beach at low tide"
+    },
+    "zanzibar-spice-farm-walk": {
+      "file": "Nutmeg in kizimbani zanzibar.jpg",
+      "caption": "Nutmeg cut open at a farm in Kizimbani"
+    },
+    "zanzibar-the-rock-restaurant": {
+      "file": "The Rock Restaurant (7968685534).jpg",
+      "caption": "The Rock restaurant at low tide"
+    }
+  }
 }
