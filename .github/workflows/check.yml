@@ -39,7 +39,7 @@ jobs:
         tests:
           - iphone keepsake keep calalert
           - homescreen offline snap booking
-          - tickets wrapup mapsearch reach
+          - tickets wrapup mapsearch reach whereto
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
