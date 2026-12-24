@@ -80,7 +80,9 @@ export function earlyUses(files) {
         .join(''),
     },
   ];
-  const atOnce = [];
+  const atOnce = [],
+    taps = [],
+    works = new Set(); // functions: these have a stand-in until they come
   for (const { f, text } of texts) {
     const ast = espree.parse(text, { ecmaVersion: 2024, range: true, loc: true }),
       scopes = analyze(ast, { ecmaVersion: 2024 }),
@@ -92,6 +94,7 @@ export function earlyUses(files) {
             ? n.declarations.flatMap((d) => (d.id.name ? [[d.range, d.id.name]] : []))
             : [],
       );
+    for (const n of ast.body) if (n.type === 'FunctionDeclaration') works.add(n.id.name);
     for (const [, name] of parts) {
       home[name] = f;
       uses[name] = new Set();
@@ -102,6 +105,7 @@ export function earlyUses(files) {
         const { name, range, loc } = r.identifier,
           by = parts.find(([[a, b]]) => a <= range[0] && range[1] <= b)?.[1];
         if (by) uses[by].add(name);
+        else if (scope !== top) taps.push([f, loc.start.line, name]);
         if (scope === top) atOnce.push([f, loc.start.line, name]);
       }
   }
@@ -115,6 +119,10 @@ export function earlyUses(files) {
       groupOf(home[name]) !== groupOf(f)
     )
       out.push(`${f}:${line}  uses ${name} (${home[name]}) as it loads, from another script`);
+  // What listens for taps is there on every page, also before your own pages' code.
+  for (const [f, line, name] of taps)
+    if (!OWN_FILES.includes(f) && OWN_FILES.includes(home[name]) && !works.has(name))
+      out.push(`${f}:${line}  a tap uses ${name} (${home[name]}), which may not be here yet`);
   for (const { what, draw, stop, not } of PAGES) {
     const roots = [...draw, ...SHARED];
     for (const x of [...roots, ...stop, ...OTHERS])

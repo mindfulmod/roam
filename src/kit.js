@@ -29,6 +29,8 @@ function stDate(d, opts) {
 const stMe = () => DATA.social?.me || 'alex';
 const stMine = (st) => st.travellers.some((t) => t.id === (st.me || stMe()));
 const stAvatar = (t, cls = '') => fcAvatar(t, cls, ` title="${esc(t.name)}"`);
+// The story on screen (storyModel in story.js), for anything that must know if there is one.
+let storyNow = null;
 // A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: a
 // round one with the country round the top, a framed postal one, an octagon, or a round one with
 // a perforated rim, in one of three inks. Pressed with uneven ink (#st-ink in index.html).

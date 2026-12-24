@@ -18,7 +18,6 @@ const ST_COLORS = [
 ];
 const stColor = (day) => ST_COLORS[day % ST_COLORS.length];
 let storyMap = null,
-  storyNow = null,
   stEditing = false;
 
 // The same on a stop card's narrow time column: "1 h 40", "2 h", "50 min"; never wraps.
