@@ -70,20 +70,8 @@ function wtTrip(c, days, month) {
   return [[c.id, c.days + 1]];
 }
 // What a trip costs each, way there included when home is known.
-function wtCost(stops, month) {
-  const o = budgetOrigin(),
-    n = wt.n,
-    all = stops.reduce((sum, [id, d], i) => {
-      const nights = d + (i ? 1 : 0);
-      if (!o) return sum + cityCostThere(C[id], nights, n, month);
-      const { parts } = cityCost(C[id], nights, n, o, month);
-      return (
-        sum +
-        ['stay', 'daily', 'car', ...(i ? [] : ['travel'])].reduce((s, p) => s + pick(parts[p]), 0)
-      );
-    }, 0);
-  return all / n + pick(COSTS.leg) * (stops.length - 1);
-}
+const wtCost = (stops, month) =>
+  pick(routeCost(stops, { people: wt.n, month: () => month }).total) / wt.n;
 const wtFly = (c) => {
   const f = flightHours(c);
   return f && !f.ground ? f.h : 0;
@@ -190,7 +178,9 @@ function wtRank(all, days, month, deck) {
         0.65 * Math.min(...fits) +
         (0.35 * fits.reduce((a, b) => a + b, 0)) / fits.length +
         wtBase(c, days, month) -
-        0.5 * skips.filter((k) => is[k]).length;
+        // The place everyone tapped leads, whatever they said in general about heat or crowds. Only
+        // a budget it breaks can move it.
+        (loved ? -0.5 : 0.5 * skips.filter((k) => is[k]).length);
       // Three days' worth of place is thin for ten days away.
       if (trip.reduce((n, [, d]) => n + d, trip.length - 1) < 0.7 * days) s -= 0.12;
       if (over) s -= 0.5 * Math.min(2, over);

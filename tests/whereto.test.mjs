@@ -121,10 +121,27 @@ test('pick together: limits hold for everyone, and nobody is named', async () =>
       near: run(7, 7, [p(['beach'], 0, ['far', 'hot']), p([])]),
       dear: run(14, 8, [p(['food'], 100), p([])]).slice(0, 3),
       three: run(3, 0, [p(['food']), p(['nature'])]),
+      // Every place in the pictures, picked by all, leads: busy, hot or far as it may be.
+      loved: [1, 5, 7, 9].flatMap((m) => {
+        wt = { ...wtNew(), n: 2, days: 10, month: m };
+        const deck = wtDeck();
+        return deck
+          .map((id) => [
+            id,
+            wtRank(
+              [p(['food'], 0, ['far', 'hot', 'cold', 'crowd'], [id, deck[0]]), p([], 0, [], [id])],
+              10,
+              m,
+              deck,
+            )[0].id,
+          ])
+          .filter(([a, b]) => a !== b);
+      }),
       advised: Object.keys(ADVISED).filter((k) => ADVISED[k] >= 3),
       land: Object.fromEntries(CITIES.map((c) => [c.id, c.country])),
     };
   });
+  assert.deepEqual(r.loved, []);
   for (const x of r.cap.slice(0, 6)) assert.ok(x.cost <= 1500 && !x.over, `${x.id} ${x.cost}`);
   for (const x of r.near.slice(0, 6)) assert.ok(x.fly <= 8 && x.hi < 31, x.id);
   assert.ok(

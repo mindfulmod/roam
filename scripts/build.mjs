@@ -578,6 +578,17 @@ function withFx(costs, fx) {
   if (!fx?.asOf || !fx.rates) return costs;
   return { ...costs, fx: { ...costs.fx, ...fx.rates }, fxAsOf: fx.asOf, fxFrom: fx.from || {} };
 }
+// The real fares between two cities (data/moves.json) for the trip total (hopUSD, src/budget.js).
+function withRides(costs) {
+  const rides = {};
+  for (const [key, l] of Object.entries(moves.legs))
+    if (l.cost)
+      rides[key.split('|').sort().join('|')] = {
+        cost: l.cost,
+        cur: l.cur || cities.find((c) => c.id === key.split('|')[0]).currency,
+      };
+  return { ...costs, rides };
+}
 
 const parts = {
   cities,
@@ -587,7 +598,9 @@ const parts = {
   popularity: await readJson('data/popularity.json'),
   countryArrivals: await readJson('data/country-arrivals.json'),
   feel: moodData.tags,
-  costs: withZones(withFx(await readJson('data/costs.json'), await readJson('data/fx.json'))),
+  costs: withRides(
+    withZones(withFx(await readJson('data/costs.json'), await readJson('data/fx.json'))),
+  ),
   world: await readJson('data/world.geojson'),
   stories: await readJson('data/stories.json'),
   social: await readJson('data/social.json'),

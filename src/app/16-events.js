@@ -271,8 +271,7 @@ document.addEventListener('click', (e) => {
       'details.daycard, details.soft-fold, details.pr-tile, details.pr-more, details.days-gone',
     ).forEach((d) => (d.open = true));
     window.print();
-  } else if (a === 'budget-detail') budgetDetail();
-  else if (a === 'saved-to-trip') {
+  } else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;
       if (!inTrip(cid)) {

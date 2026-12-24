@@ -18,8 +18,8 @@
     "KRW": 0.00072,
     "TWD": 0.031,
     "THB": 0.03,
-    "VND": 0.000039,
-    "IDR": 0.000061,
+    "VND": 3.9e-5,
+    "IDR": 6.1e-5,
     "MYR": 0.23,
     "CNY": 0.139,
     "NPR": 0.0072,
@@ -31,7 +31,7 @@
     "TZS": 0.0004,
     "NGN": 0.00065,
     "PEN": 0.28,
-    "BOB": 0.145,
+    "BOB": 0.0856,
     "BRL": 0.18,
     "ARS": 0.0008,
     "CLP": 0.00105,
@@ -53,12 +53,12 @@
     "OMR": 2.6,
     "SAR": 0.267,
     "IQD": 0.00076,
-    "IRR": 0.0000011,
+    "IRR": 3.45e-7,
     "LKR": 0.0033,
     "PHP": 0.0172,
     "KHR": 0.00025,
-    "LAK": 0.000046,
-    "UZS": 0.000082,
+    "LAK": 4.6e-5,
+    "UZS": 8.2e-5,
     "CRC": 0.002,
     "GTQ": 0.13,
     "DOP": 0.016,
@@ -71,6 +71,20 @@
     "ETB": 0.0065,
     "TND": 0.34,
     "RWF": 0.0007
+  },
+  "fxHand": {
+    "about": "Rates set by a person, for a currency whose rate really jumped or whose feeds give a rate visitors never get. The weekly refresh leaves out any with keep: true. Shown with their own date.",
+    "BOB": {
+      "asOf": "2026-12-24",
+      "why": "Bolivia let the boliviano float: 11.68 to the dollar at its central bank, not 6.96 as before.",
+      "url": "https://www.reduno.com.bo/economia/el-dolar-oficial-sube-y-asi-cotizara-este-jueves-24-de-diciembre-20261223233441"
+    },
+    "IRR": {
+      "asOf": "2026-12-24",
+      "keep": true,
+      "why": "The open-market rate, about 2.9 million to the dollar, which is what visitors get. Feeds give an official rate.",
+      "url": "https://alanchand.com/en/currencies-price/usd"
+    }
   },
   "fareCurve": [
     [350, 60],
@@ -86,10 +100,15 @@
   ],
   "fareHigh": 1.6,
   "sameRegionShortHaul": 0.85,
-  "ground": [20, 80],
+  "ground": {
+    "about": "One way by train or bus for one person, [low, high]: start + km x distance.",
+    "start": [4, 8],
+    "km": [0.07, 0.2]
+  },
   "groundKm": 350,
   "car": [55, 95],
   "leg": [40, 150],
+  "legShare": 0.55,
   "origins": [
     {
       "id": "toronto",
@@ -858,7 +877,7 @@
       "hotel": [60, 180],
       "hop": [60, 160],
       "via": "Fly into Amman or Aqaba, then 2 to 3 hours by road",
-      "note": "Petra entry is 50 to 60 JOD for one to three days unless covered by a Jordan Pass."
+      "note": "The two-day Petra ticket is in the daily amount. A Jordan Pass can cover it."
     },
     "luang-prabang": {
       "hotel": [35, 110],
@@ -890,7 +909,7 @@
       "note": "Park pass, shuttles and gondolas are extra."
     },
     "victoria-falls": {
-      "hotel": [120, 350],
+      "hotel": [120, 240],
       "hop": [150, 350],
       "via": "Usually via Johannesburg, Addis Ababa or Nairobi",
       "fare": 1.15,
@@ -900,101 +919,101 @@
       "hotel": [50, 130]
     },
     "galapagos": {
-      "hotel": [90, 250],
+      "hotel": [90, 180],
       "hop": [350, 550],
       "via": "Via Quito or Guayaquil",
-      "note": "National park entry (USD 200 for most foreign adults) and day boats (USD 150 to 300 each) are extra."
+      "note": "The park entry fee (USD 200 for most foreign adults) is in the daily amount. Day boats (USD 150 to 300 each) are extra."
     },
     "krabi": {
-      "hotel": [40, 130],
+      "hotel": [40, 80],
       "hop": [60, 160],
       "via": "Usually via Bangkok"
     },
     "koh-samui": {
-      "hotel": [60, 200],
+      "hotel": [60, 120],
       "hop": [90, 220],
       "via": "Via Bangkok, or Surat Thani plus ferry"
     },
     "ayutthaya": {
-      "hotel": [25, 80],
+      "hotel": [25, 50],
       "via": "Via Bangkok, about 80 km by train or road"
     },
     "chiang-rai": {
-      "hotel": [25, 80],
+      "hotel": [25, 50],
       "hop": [50, 140],
       "via": "Via Bangkok or Chiang Mai"
     },
     "koh-phi-phi": {
-      "hotel": [50, 200],
+      "hotel": [50, 100],
       "via": "Ferry from Phuket or Krabi"
     },
     "goreme": {
-      "hotel": [60, 220],
+      "hotel": [60, 120],
       "hop": [50, 140],
       "via": "Usually via Istanbul"
     },
     "antalya": {
-      "hotel": [50, 180],
+      "hotel": [50, 100],
       "hop": [40, 120],
       "via": "Direct from many European cities; otherwise via Istanbul"
     },
     "selcuk": {
-      "hotel": [40, 120],
+      "hotel": [40, 80],
       "hop": [40, 120],
       "via": "Usually via Istanbul to Izmir"
     },
     "pamukkale": {
-      "hotel": [35, 110],
+      "hotel": [35, 70],
       "hop": [50, 130],
       "via": "Usually via Istanbul to Denizli"
     },
     "bodrum": {
-      "hotel": [70, 300],
+      "hotel": [70, 145],
       "hop": [50, 140],
       "via": "Direct from Europe in summer; otherwise via Istanbul"
     },
     "koh-phangan": {
-      "hotel": [30, 140],
+      "hotel": [30, 65],
       "hop": [60, 170],
       "via": "Via Bangkok to Koh Samui or Surat Thani"
     },
     "koh-tao": {
-      "hotel": [30, 130],
+      "hotel": [30, 60],
       "hop": [70, 180],
       "via": "Via Bangkok to Chumphon or Koh Samui"
     },
     "pai": {
-      "hotel": [20, 90],
+      "hotel": [20, 40],
       "hop": [60, 160],
       "via": "Via Chiang Mai"
     },
     "sukhothai": {
-      "hotel": [25, 100],
+      "hotel": [25, 50],
       "hop": [60, 170],
       "via": "Via Bangkok"
     },
     "kanchanaburi": {
-      "hotel": [25, 110],
+      "hotel": [25, 50],
       "hop": [60, 160],
       "via": "Via Bangkok"
     },
     "fethiye": {
-      "hotel": [50, 200],
+      "hotel": [50, 100],
       "hop": [50, 140],
       "via": "Direct from Europe to Dalaman in summer; otherwise via Istanbul"
     },
     "kas": {
-      "hotel": [60, 220],
+      "hotel": [60, 120],
       "hop": [60, 150],
       "via": "Via Istanbul to Dalaman or Antalya, then by road"
     },
     "izmir": {
-      "hotel": [45, 150],
+      "hotel": [45, 90],
       "hop": [40, 110],
       "via": "Direct from some European cities; otherwise via Istanbul"
     },
     "konya": {
-      "hotel": [35, 110],
+      "hotel": [35, 70],
       "hop": [40, 110],
       "via": "Via Istanbul"
     },
@@ -1026,274 +1045,274 @@
       "hotel": [130, 320]
     },
     "palma": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "cancun": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "tulum": {
-      "hotel": [90, 400]
+      "hotel": [90, 190]
     },
     "merida": {
-      "hotel": [50, 180]
+      "hotel": [50, 100]
     },
     "oaxaca": {
-      "hotel": [50, 200]
+      "hotel": [50, 100]
     },
     "san-miguel-de-allende": {
-      "hotel": [80, 280]
+      "hotel": [80, 160]
     },
     "mecca": {
-      "hotel": [80, 400]
+      "hotel": [80, 180]
     },
     "medina": {
-      "hotel": [70, 350]
+      "hotel": [70, 155]
     },
     "riyadh": {
-      "hotel": [100, 350]
+      "hotel": [100, 200]
     },
     "jeddah": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "alula": {
-      "hotel": [150, 600]
+      "hotel": [150, 300]
     },
     "jerusalem": {
-      "hotel": [120, 350]
+      "hotel": [120, 240]
     },
     "tel-aviv": {
-      "hotel": [150, 400]
+      "hotel": [150, 300]
     },
     "haifa": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "karbala": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "najaf": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "mashhad": {
-      "hotel": [25, 120]
+      "hotel": [25, 55]
     },
     "varanasi": {
-      "hotel": [20, 200]
+      "hotel": [20, 65]
     },
     "amritsar": {
-      "hotel": [20, 180]
+      "hotel": [20, 60]
     },
     "rishikesh": {
-      "hotel": [15, 150]
+      "hotel": [15, 45]
     },
     "mumbai": {
-      "hotel": [40, 400]
+      "hotel": [40, 125]
     },
     "goa": {
-      "hotel": [25, 300]
+      "hotel": [25, 85]
     },
     "bodh-gaya": {
-      "hotel": [15, 150]
+      "hotel": [15, 45]
     },
     "udaipur": {
-      "hotel": [25, 500]
+      "hotel": [30, 110]
     },
     "jodhpur": {
-      "hotel": [20, 400]
+      "hotel": [25, 90]
     },
     "kochi": {
-      "hotel": [25, 300]
+      "hotel": [25, 85]
     },
     "los-angeles": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "miami": {
-      "hotel": [150, 500]
+      "hotel": [150, 300]
     },
     "orlando": {
-      "hotel": [120, 450]
+      "hotel": [120, 240]
     },
     "washington-dc": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "chicago": {
-      "hotel": [140, 400]
+      "hotel": [140, 280]
     },
     "honolulu": {
-      "hotel": [200, 600]
+      "hotel": [200, 400]
     },
     "new-orleans": {
-      "hotel": [130, 400]
+      "hotel": [130, 260]
     },
     "boston": {
-      "hotel": [180, 500]
+      "hotel": [180, 360]
     },
     "seattle": {
-      "hotel": [160, 450]
+      "hotel": [160, 320]
     },
     "san-diego": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "lourdes": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "fatima": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "santiago-de-compostela": {
-      "hotel": [60, 220]
+      "hotel": [60, 120]
     },
     "assisi": {
-      "hotel": [70, 220]
+      "hotel": [70, 140]
     },
     "lumbini": {
-      "hotel": [15, 100]
+      "hotel": [15, 40]
     },
     "kandy": {
-      "hotel": [25, 200]
+      "hotel": [25, 70]
     },
     "koyasan": {
-      "hotel": [100, 300]
+      "hotel": [100, 200]
     },
     "ise": {
-      "hotel": [70, 250]
+      "hotel": [70, 140]
     },
     "ajmer": {
-      "hotel": [15, 150]
+      "hotel": [15, 45]
     },
     "lhasa": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "lalibela": {
-      "hotel": [30, 200]
+      "hotel": [30, 75]
     },
     "munich": {
-      "hotel": [100, 300]
+      "hotel": [100, 200]
     },
     "zurich": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "stockholm": {
-      "hotel": [100, 300]
+      "hotel": [100, 200]
     },
     "brussels": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "warsaw": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "heraklion": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "rhodes": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "macau": {
-      "hotel": [80, 350]
+      "hotel": [80, 165]
     },
     "bali": {
-      "hotel": [30, 300]
+      "hotel": [30, 95]
     },
     "doha": {
-      "hotel": [80, 350]
+      "hotel": [80, 165]
     },
     "abu-dhabi": {
-      "hotel": [80, 400]
+      "hotel": [80, 180]
     },
     "penang": {
-      "hotel": [30, 180]
+      "hotel": [30, 75]
     },
     "jeju": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "okinawa": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "toronto": {
-      "hotel": [120, 350]
+      "hotel": [120, 240]
     },
     "montreal": {
-      "hotel": [110, 320]
+      "hotel": [110, 220]
     },
     "melbourne": {
-      "hotel": [110, 300]
+      "hotel": [110, 220]
     },
     "auckland": {
-      "hotel": [110, 300]
+      "hotel": [110, 220]
     },
     "punta-cana": {
-      "hotel": [100, 500]
+      "hotel": [100, 225]
     },
     "sharm-el-sheikh": {
-      "hotel": [50, 300]
+      "hotel": [50, 120]
     },
     "bath": {
-      "hotel": [100, 300]
+      "hotel": [100, 200]
     },
     "oxford": {
-      "hotel": [110, 300]
+      "hotel": [110, 220]
     },
     "york": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "liverpool": {
-      "hotel": [80, 220]
+      "hotel": [80, 160]
     },
     "glasgow": {
-      "hotel": [80, 220]
+      "hotel": [80, 160]
     },
     "isle-of-skye": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "belfast": {
-      "hotel": [80, 220]
+      "hotel": [80, 160]
     },
     "cinque-terre": {
-      "hotel": [100, 300]
+      "hotel": [100, 200]
     },
     "lake-como": {
-      "hotel": [120, 400]
+      "hotel": [120, 240]
     },
     "palermo": {
-      "hotel": [70, 200]
+      "hotel": [70, 140]
     },
     "bologna": {
-      "hotel": [80, 220]
+      "hotel": [80, 160]
     },
     "verona": {
-      "hotel": [90, 260]
+      "hotel": [90, 180]
     },
     "dolomites": {
-      "hotel": [120, 400]
+      "hotel": [120, 240]
     },
     "puglia": {
-      "hotel": [70, 250]
+      "hotel": [70, 140]
     },
     "oslo": {
-      "hotel": [130, 350]
+      "hotel": [130, 260]
     },
     "bergen": {
-      "hotel": [120, 320]
+      "hotel": [120, 240]
     },
     "tromso": {
-      "hotel": [130, 350]
+      "hotel": [130, 260]
     },
     "lofoten": {
-      "hotel": [120, 350]
+      "hotel": [120, 240]
     },
     "manila": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "el-nido": {
-      "hotel": [40, 300]
+      "hotel": [40, 110]
     },
     "cebu": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "hamburg": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "cologne": {
-      "hotel": [90, 240]
+      "hotel": [90, 180]
     },
     "dresden": {
       "hotel": [80, 200]
@@ -1302,271 +1321,271 @@
       "hotel": [90, 220]
     },
     "salzburg": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "innsbruck": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "hallstatt": {
-      "hotel": [120, 350]
+      "hotel": [120, 240]
     },
     "halong-bay": {
-      "hotel": [30, 250]
+      "hotel": [30, 85]
     },
     "hue": {
-      "hotel": [20, 120]
+      "hotel": [20, 50]
     },
     "ninh-binh": {
-      "hotel": [20, 120]
+      "hotel": [20, 50]
     },
     "sapa": {
-      "hotel": [20, 150]
+      "hotel": [20, 55]
     },
     "phu-quoc": {
-      "hotel": [30, 300]
+      "hotel": [30, 95]
     },
     "da-lat": {
-      "hotel": [20, 150]
+      "hotel": [20, 55]
     },
     "xian": {
-      "hotel": [40, 180]
+      "hotel": [40, 85]
     },
     "guilin": {
-      "hotel": [30, 180]
+      "hotel": [30, 75]
     },
     "chengdu": {
-      "hotel": [30, 180]
+      "hotel": [30, 75]
     },
     "hangzhou": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "zhangjiajie": {
-      "hotel": [25, 150]
+      "hotel": [25, 60]
     },
     "guangzhou": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "shenzhen": {
-      "hotel": [50, 250]
+      "hotel": [50, 110]
     },
     "suzhou": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "mykonos": {
-      "hotel": [120, 600]
+      "hotel": [120, 270]
     },
     "corfu": {
-      "hotel": [70, 250]
+      "hotel": [70, 140]
     },
     "thessaloniki": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "meteora": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "delphi": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "nafplio": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "paros": {
-      "hotel": [70, 300]
+      "hotel": [70, 145]
     },
     "hakone": {
-      "hotel": [100, 500]
+      "hotel": [100, 225]
     },
     "nikko": {
-      "hotel": [60, 300]
+      "hotel": [60, 135]
     },
     "takayama": {
-      "hotel": [70, 300]
+      "hotel": [70, 145]
     },
     "yokohama": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "nagoya": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "kobe": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "nagasaki": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "chefchaouen": {
-      "hotel": [30, 120]
+      "hotel": [30, 60]
     },
     "essaouira": {
-      "hotel": [35, 150]
+      "hotel": [35, 70]
     },
     "merzouga": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "casablanca": {
-      "hotel": [50, 200]
+      "hotel": [50, 100]
     },
     "aswan": {
-      "hotel": [30, 250]
+      "hotel": [30, 85]
     },
     "hurghada": {
-      "hotel": [40, 300]
+      "hotel": [40, 110]
     },
     "alexandria": {
-      "hotel": [40, 180]
+      "hotel": [40, 85]
     },
     "lagos": {
-      "hotel": [70, 300]
+      "hotel": [70, 145]
     },
     "funchal": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "ponta-delgada": {
-      "hotel": [60, 220]
+      "hotel": [60, 120]
     },
     "split": {
-      "hotel": [70, 250]
+      "hotel": [70, 140]
     },
     "zagreb": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "plitvice": {
-      "hotel": [50, 180]
+      "hotel": [50, 100]
     },
     "hvar": {
-      "hotel": [90, 400]
+      "hotel": [90, 190]
     },
     "lucerne": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "interlaken": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "zermatt": {
-      "hotel": [200, 700]
+      "hotel": [200, 400]
     },
     "geneva": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "galway": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "killarney": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "ghent": {
-      "hotel": [80, 220]
+      "hotel": [80, 160]
     },
     "ibiza": {
-      "hotel": [120, 450]
+      "hotel": [120, 240]
     },
     "tenerife": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "marseille": {
-      "hotel": [90, 260]
+      "hotel": [90, 180]
     },
     "bruges": {
-      "hotel": [110, 300]
+      "hotel": [110, 220]
     },
     "valletta": {
-      "hotel": [90, 280]
+      "hotel": [90, 180]
     },
     "kotor": {
-      "hotel": [70, 250]
+      "hotel": [70, 140]
     },
     "pisa": {
       "hotel": [80, 200]
     },
     "pattaya": {
-      "hotel": [30, 175]
+      "hotel": [30, 70]
     },
     "langkawi": {
-      "hotel": [35, 285]
+      "hotel": [35, 100]
     },
     "malacca": {
-      "hotel": [30, 120]
+      "hotel": [30, 60]
     },
     "yogyakarta": {
-      "hotel": [15, 110]
+      "hotel": [15, 40]
     },
     "colombo": {
-      "hotel": [45, 180]
+      "hotel": [45, 90]
     },
     "galle": {
-      "hotel": [45, 210]
+      "hotel": [45, 95]
     },
     "maldives": {
-      "hotel": [100, 1500]
+      "hotel": [100, 385]
     },
     "playa-del-carmen": {
-      "hotel": [75, 350]
+      "hotel": [75, 160]
     },
     "puerto-vallarta": {
-      "hotel": [75, 300]
+      "hotel": [75, 150]
     },
     "los-cabos": {
-      "hotel": [125, 500]
+      "hotel": [125, 250]
     },
     "guadalajara": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "havana": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "san-juan": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "montego-bay": {
-      "hotel": [150, 500]
+      "hotel": [150, 300]
     },
     "la-fortuna": {
-      "hotel": [115, 560]
+      "hotel": [115, 255]
     },
     "manuel-antonio": {
-      "hotel": [135, 680]
+      "hotel": [135, 305]
     },
     "antigua-guatemala": {
-      "hotel": [50, 195]
+      "hotel": [50, 100]
     },
     "panama-city": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "quebec-city": {
       "hotel": [125, 310]
     },
     "niagara-falls": {
-      "hotel": [85, 280]
+      "hotel": [85, 170]
     },
     "whistler": {
-      "hotel": [140, 490]
+      "hotel": [140, 280]
     },
     "kruger": {
-      "hotel": [85, 850]
+      "hotel": [85, 270]
     },
     "serengeti": {
-      "hotel": [110, 1100]
+      "hotel": [110, 350]
     },
     "maasai-mara": {
-      "hotel": [190, 1900]
+      "hotel": [190, 600]
     },
     "moshi": {
-      "hotel": [30, 180]
+      "hotel": [30, 75]
     },
     "mauritius": {
-      "hotel": [85, 630]
+      "hotel": [85, 230]
     },
     "seychelles": {
-      "hotel": [160, 860]
+      "hotel": [160, 370]
     },
     "knysna": {
-      "hotel": [70, 285]
+      "hotel": [70, 140]
     },
     "nashville": {
       "hotel": [180, 450]
     },
     "austin": {
-      "hotel": [170, 450]
+      "hotel": [170, 340]
     },
     "philadelphia": {
       "hotel": [170, 400]
@@ -1578,52 +1597,52 @@
       "hotel": [180, 450]
     },
     "maui": {
-      "hotel": [300, 900]
+      "hotel": [300, 600]
     },
     "santa-fe": {
-      "hotel": [170, 450]
+      "hotel": [170, 340]
     },
     "helsinki": {
       "hotel": [130, 320]
     },
     "tallinn": {
-      "hotel": [95, 270]
+      "hotel": [95, 190]
     },
     "riga": {
-      "hotel": [75, 215]
+      "hotel": [75, 150]
     },
     "ljubljana": {
       "hotel": [110, 270]
     },
     "sarajevo": {
-      "hotel": [55, 160]
+      "hotel": [55, 110]
     },
     "tbilisi": {
-      "hotel": [40, 135]
+      "hotel": [40, 80]
     },
     "sofia": {
-      "hotel": [65, 195]
+      "hotel": [65, 130]
     },
     "bariloche": {
-      "hotel": [50, 185]
+      "hotel": [50, 100]
     },
     "mendoza": {
-      "hotel": [35, 155]
+      "hotel": [35, 75]
     },
     "ushuaia": {
-      "hotel": [60, 215]
+      "hotel": [60, 120]
     },
     "el-calafate": {
-      "hotel": [55, 215]
+      "hotel": [55, 110]
     },
     "puerto-natales": {
-      "hotel": [80, 400]
+      "hotel": [80, 180]
     },
     "salvador": {
-      "hotel": [35, 105]
+      "hotel": [35, 70]
     },
     "uyuni": {
-      "hotel": [30, 175]
+      "hotel": [30, 70]
     },
     "brisbane": {
       "hotel": [95, 225]
@@ -1641,31 +1660,33 @@
       "hotel": [80, 160]
     },
     "fiji": {
-      "hotel": [85, 340]
+      "hotel": [85, 170]
     },
     "bora-bora": {
-      "hotel": [540, 2150]
+      "hotel": [540, 1080],
+      "hop": [300, 400],
+      "via": "Via Tahiti"
     },
     "johannesburg": {
-      "hotel": [70, 225]
+      "hotel": [70, 140]
     },
     "stellenbosch": {
-      "hotel": [85, 285]
+      "hotel": [85, 170]
     },
     "durban": {
-      "hotel": [55, 200]
+      "hotel": [55, 110]
     },
     "sossusvlei": {
-      "hotel": [140, 680]
+      "hotel": [140, 310]
     },
     "okavango": {
-      "hotel": [105, 1050]
+      "hotel": [105, 330]
     },
     "kigali": {
-      "hotel": [55, 205]
+      "hotel": [55, 110]
     },
     "addis-ababa": {
-      "hotel": [20, 75]
+      "hotel": [20, 40]
     },
     "portland": {
       "hotel": [160, 350]
@@ -1701,55 +1722,57 @@
       "hotel": [65, 160]
     },
     "bucharest": {
-      "hotel": [50, 140]
+      "hotel": [50, 100]
     },
     "yerevan": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "baku": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "gyeongju": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "kaohsiung": {
       "hotel": [60, 150]
     },
     "boracay": {
-      "hotel": [45, 235]
+      "hotel": [45, 105]
     },
     "lombok": {
-      "hotel": [20, 110]
+      "hotel": [20, 45]
     },
     "nha-trang": {
-      "hotel": [20, 95]
+      "hotel": [20, 45]
     },
     "phnom-penh": {
-      "hotel": [25, 100]
+      "hotel": [25, 50]
     },
     "pokhara": {
-      "hotel": [15, 80]
+      "hotel": [15, 35]
     },
     "sao-paulo": {
-      "hotel": [50, 155]
+      "hotel": [50, 100]
     },
     "florianopolis": {
-      "hotel": [45, 140]
+      "hotel": [45, 90]
     },
     "valparaiso": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "san-pedro-de-atacama": {
-      "hotel": [60, 300]
+      "hotel": [60, 135]
     },
     "easter-island": {
-      "hotel": [100, 400]
+      "hotel": [100, 200],
+      "hop": [400, 760],
+      "via": "Via Santiago"
     },
     "montevideo": {
-      "hotel": [70, 190]
+      "hotel": [70, 140]
     },
     "santa-marta": {
-      "hotel": [35, 130]
+      "hotel": [35, 70]
     },
     "turin": {
       "hotel": [95, 235]
@@ -1761,7 +1784,7 @@
       "hotel": [75, 195]
     },
     "sorrento": {
-      "hotel": [120, 320]
+      "hotel": [120, 240]
     },
     "cambridge": {
       "hotel": [140, 320]
@@ -1782,64 +1805,64 @@
       "hotel": [95, 225]
     },
     "uluru": {
-      "hotel": [195, 580]
+      "hotel": [195, 390]
     },
     "christchurch": {
       "hotel": [80, 160]
     },
     "tahiti": {
-      "hotel": [215, 650]
+      "hotel": [215, 430]
     },
     "rarotonga": {
       "hotel": [105, 270]
     },
     "tangier": {
-      "hotel": [40, 115]
+      "hotel": [40, 80]
     },
     "tunis": {
-      "hotel": [50, 145]
+      "hotel": [50, 100]
     },
     "mombasa": {
-      "hotel": [60, 230]
+      "hotel": [60, 120]
     },
     "accra": {
-      "hotel": [80, 250]
+      "hotel": [80, 160]
     },
     "dakar": {
-      "hotel": [85, 270]
+      "hotel": [85, 170]
     },
     "windhoek": {
-      "hotel": [70, 200]
+      "hotel": [70, 140]
     },
     "muscat": {
-      "hotel": [105, 390]
+      "hotel": [105, 210]
     },
     "amman": {
-      "hotel": [70, 210]
+      "hotel": [70, 140]
     },
     "samarkand": {
-      "hotel": [35, 100]
+      "hotel": [35, 70]
     },
     "bukhara": {
       "hotel": [35, 85]
     },
     "kota-kinabalu": {
-      "hotel": [35, 110]
+      "hotel": [35, 70]
     },
     "almaty": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "tainan": {
       "hotel": [60, 150]
     },
     "nassau": {
-      "hotel": [220, 700]
+      "hotel": [220, 440]
     },
     "san-jose-cr": {
-      "hotel": [100, 270]
+      "hotel": [100, 200]
     },
     "san-pedro-belize": {
-      "hotel": [150, 500]
+      "hotel": [150, 300]
     },
     "west-yellowstone": {
       "hotel": [180, 450]
@@ -1848,7 +1871,7 @@
       "hotel": [180, 450]
     },
     "gatlinburg": {
-      "hotel": [120, 350]
+      "hotel": [120, 240]
     },
     "bar-harbor": {
       "hotel": [200, 500]
@@ -1857,40 +1880,40 @@
       "hotel": [35, 90]
     },
     "punta-del-este": {
-      "hotel": [120, 360]
+      "hotel": [120, 240]
     },
     "colonia": {
       "hotel": [85, 215]
     },
     "sucre": {
-      "hotel": [30, 85]
+      "hotel": [30, 60]
     },
     "puno": {
-      "hotel": [45, 130]
+      "hotel": [45, 90]
     },
     "cuenca": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "salento": {
       "hotel": [45, 115]
     },
     "kolkata": {
-      "hotel": [35, 100]
+      "hotel": [35, 70]
     },
     "chennai": {
-      "hotel": [35, 100]
+      "hotel": [35, 70]
     },
     "bengaluru": {
-      "hotel": [40, 110]
+      "hotel": [40, 80]
     },
     "thimphu": {
-      "hotel": [100, 400]
+      "hotel": [100, 200]
     },
     "vientiane": {
-      "hotel": [20, 65]
+      "hotel": [20, 40]
     },
     "jakarta": {
-      "hotel": [30, 110]
+      "hotel": [30, 60]
     },
     "estes-park": {
       "hotel": [160, 400]
@@ -1914,25 +1937,25 @@
       "hotel": [120, 280]
     },
     "dar-es-salaam": {
-      "hotel": [55, 180]
+      "hotel": [55, 110]
     },
     "kampala": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "antananarivo": {
-      "hotel": [45, 160]
+      "hotel": [45, 90]
     },
     "manaus": {
-      "hotel": [45, 120]
+      "hotel": [45, 90]
     },
     "huaraz": {
-      "hotel": [30, 100]
+      "hotel": [30, 60]
     },
     "banos": {
-      "hotel": [30, 120]
+      "hotel": [30, 60]
     },
     "cali": {
-      "hotel": [45, 130]
+      "hotel": [45, 90]
     },
     "denali": {
       "hotel": [220, 500]
@@ -1962,25 +1985,25 @@
       "hotel": [45, 105]
     },
     "asuncion": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "iquitos": {
-      "hotel": [30, 85]
+      "hotel": [30, 60]
     },
     "guayaquil": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "san-andres": {
-      "hotel": [60, 205]
+      "hotel": [60, 120]
     },
     "cordoba": {
       "hotel": [70, 180]
     },
     "mont-saint-michel": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "chamonix": {
-      "hotel": [130, 350]
+      "hotel": [130, 260]
     },
     "annecy": {
       "hotel": [110, 280]
@@ -1992,10 +2015,10 @@
       "hotel": [110, 250]
     },
     "cesky-krumlov": {
-      "hotel": [60, 160]
+      "hotel": [60, 120]
     },
     "ronda": {
-      "hotel": [70, 200]
+      "hotel": [70, 140]
     },
     "the-hague": {
       "hotel": [110, 250]
@@ -2007,49 +2030,49 @@
       "hotel": [90, 200]
     },
     "mostar": {
-      "hotel": [40, 110]
+      "hotel": [40, 80]
     },
     "ohrid": {
-      "hotel": [35, 100]
+      "hotel": [35, 70]
     },
     "plovdiv": {
-      "hotel": [40, 110]
+      "hotel": [40, 80]
     },
     "brasov": {
-      "hotel": [50, 140]
+      "hotel": [50, 100]
     },
     "zakopane": {
-      "hotel": [60, 160]
+      "hotel": [60, 120]
     },
     "wroclaw": {
       "hotel": [60, 150]
     },
     "rovaniemi": {
-      "hotel": [110, 350]
+      "hotel": [110, 220]
     },
     "faroe-islands": {
       "hotel": [160, 350]
     },
     "naxos": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "zakynthos": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "matera": {
-      "hotel": [80, 250]
+      "hotel": [80, 160]
     },
     "lecce": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "taormina": {
-      "hotel": [100, 350]
+      "hotel": [100, 200]
     },
     "lake-garda": {
-      "hotel": [100, 280]
+      "hotel": [100, 200]
     },
     "sardinia": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "lake-district": {
       "hotel": [120, 300]
@@ -2064,7 +2087,7 @@
       "hotel": [100, 220]
     },
     "loire-valley": {
-      "hotel": [90, 250]
+      "hotel": [90, 180]
     },
     "fussen": {
       "hotel": [90, 220]
@@ -2073,244 +2096,244 @@
       "hotel": [80, 200]
     },
     "tirana": {
-      "hotel": [40, 120]
+      "hotel": [40, 80]
     },
     "berat": {
-      "hotel": [30, 90]
+      "hotel": [30, 60]
     },
     "trabzon": {
-      "hotel": [40, 120]
+      "hotel": [40, 80]
     },
     "paphos": {
-      "hotel": [70, 220]
+      "hotel": [70, 140]
     },
     "naoshima": {
-      "hotel": [100, 500]
+      "hotel": [100, 225]
     },
     "matsumoto": {
       "hotel": [70, 180]
     },
     "hualien": {
-      "hotel": [50, 150]
+      "hotel": [50, 100]
     },
     "lijiang": {
-      "hotel": [40, 150]
+      "hotel": [40, 80]
     },
     "vang-vieng": {
-      "hotel": [25, 120]
+      "hotel": [25, 55]
     },
     "kampot": {
-      "hotel": [20, 80]
+      "hotel": [20, 40]
     },
     "ipoh": {
-      "hotel": [25, 90]
+      "hotel": [25, 50]
     },
     "labuan-bajo": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "darjeeling": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "leh": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "hampi": {
-      "hotel": [20, 150]
+      "hotel": [20, 55]
     },
     "munnar": {
-      "hotel": [30, 200]
+      "hotel": [30, 75]
     },
     "ella": {
-      "hotel": [25, 150]
+      "hotel": [25, 60]
     },
     "aqaba": {
-      "hotel": [50, 200]
+      "hotel": [50, 100]
     },
     "khiva": {
-      "hotel": [30, 120]
+      "hotel": [30, 60]
     },
     "luang-namtha": {
-      "hotel": [15, 60]
+      "hotel": [15, 30]
     },
     "koh-lanta": {
-      "hotel": [30, 250]
+      "hotel": [30, 85]
     },
     "hua-hin": {
-      "hotel": [30, 250]
+      "hotel": [30, 85]
     },
     "johor-bahru": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "lamu": {
-      "hotel": [50, 300]
+      "hotel": [50, 120]
     },
     "swakopmund": {
-      "hotel": [60, 200]
+      "hotel": [60, 120]
     },
     "franschhoek": {
-      "hotel": [100, 400]
+      "hotel": [100, 200]
     },
     "hermanus": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "siwa": {
-      "hotel": [30, 300]
+      "hotel": [30, 95]
     },
     "dahab": {
-      "hotel": [20, 120]
+      "hotel": [20, 50]
     },
     "ouarzazate": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "djerba": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "cape-coast": {
-      "hotel": [30, 120]
+      "hotel": [30, 60]
     },
     "bwindi": {
-      "hotel": [100, 1000]
+      "hotel": [100, 315]
     },
     "paraty": {
-      "hotel": [50, 250]
+      "hotel": [50, 110]
     },
     "ouro-preto": {
-      "hotel": [50, 180]
+      "hotel": [50, 100]
     },
     "jericoacoara": {
-      "hotel": [60, 300]
+      "hotel": [60, 135]
     },
     "fernando-de-noronha": {
-      "hotel": [150, 700]
+      "hotel": [150, 325]
     },
     "bonito": {
-      "hotel": [60, 300]
+      "hotel": [60, 135]
     },
     "el-chalten": {
-      "hotel": [60, 250]
+      "hotel": [60, 120]
     },
     "pucon": {
-      "hotel": [50, 200]
+      "hotel": [50, 100]
     },
     "chiloe": {
-      "hotel": [50, 180]
+      "hotel": [50, 100]
     },
     "mancora": {
-      "hotel": [30, 200]
+      "hotel": [30, 75]
     },
     "paracas": {
-      "hotel": [30, 250]
+      "hotel": [30, 85]
     },
     "otavalo": {
-      "hotel": [25, 120]
+      "hotel": [25, 55]
     },
     "guatape": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "villa-de-leyva": {
-      "hotel": [40, 180]
+      "hotel": [40, 85]
     },
     "mindo": {
-      "hotel": [25, 150]
+      "hotel": [25, 60]
     },
     "monteverde": {
-      "hotel": [50, 250]
+      "hotel": [50, 110]
     },
     "trinidad-cuba": {
-      "hotel": [25, 120]
+      "hotel": [25, 55]
     },
     "san-cristobal": {
-      "hotel": [30, 150]
+      "hotel": [30, 65]
     },
     "lake-atitlan": {
-      "hotel": [25, 200]
+      "hotel": [25, 70]
     },
     "puebla": {
-      "hotel": [40, 150]
+      "hotel": [40, 80]
     },
     "bacalar": {
-      "hotel": [40, 200]
+      "hotel": [40, 90]
     },
     "holbox": {
-      "hotel": [50, 250]
+      "hotel": [50, 110]
     },
     "roatan": {
-      "hotel": [40, 250]
+      "hotel": [40, 100]
     },
     "bocas-del-toro": {
-      "hotel": [30, 200]
+      "hotel": [30, 75]
     },
     "granada-nicaragua": {
-      "hotel": [25, 150]
+      "hotel": [25, 60]
     },
     "tofino": {
-      "hotel": [180, 500]
+      "hotel": [180, 360]
     },
     "sedona": {
-      "hotel": [150, 500]
+      "hotel": [150, 300]
     },
     "lake-tahoe": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "key-west": {
-      "hotel": [200, 600]
+      "hotel": [200, 400]
     },
     "napa": {
-      "hotel": [250, 800]
+      "hotel": [250, 500]
     },
     "monterey": {
-      "hotel": [180, 500]
+      "hotel": [180, 360]
     },
     "palm-springs": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "lunenburg": {
       "hotel": [120, 300]
     },
     "byron-bay": {
-      "hotel": [150, 500]
+      "hotel": [150, 300]
     },
     "airlie-beach": {
-      "hotel": [120, 400]
+      "hotel": [120, 240]
     },
     "apollo-bay": {
       "hotel": [120, 300]
     },
     "kangaroo-island": {
-      "hotel": [150, 400]
+      "hotel": [150, 300]
     },
     "broome": {
-      "hotel": [150, 450]
+      "hotel": [150, 300]
     },
     "bay-of-islands": {
-      "hotel": [120, 400]
+      "hotel": [120, 240]
     },
     "franz-josef": {
-      "hotel": [150, 400]
+      "hotel": [150, 300]
     },
     "kaikoura": {
       "hotel": [120, 300]
     },
     "port-vila": {
-      "hotel": [80, 300]
+      "hotel": [80, 160]
     },
     "apia": {
-      "hotel": [60, 300]
+      "hotel": [60, 135]
     },
     "jiufen": {
-      "hotel": [60, 180]
+      "hotel": [60, 120]
     },
     "fuji-five-lakes": {
-      "hotel": [90, 400]
+      "hotel": [90, 190]
     },
     "kumano": {
-      "hotel": [70, 220]
+      "hotel": [70, 140]
     },
     "tokushima": {
-      "hotel": [50, 140]
+      "hotel": [50, 100]
     },
     "kushinagar": {
-      "hotel": [20, 90]
+      "hotel": [20, 40]
     },
     "niagara-on-the-lake": {
       "hotel": [190, 450]
@@ -2328,10 +2351,10 @@
       "hotel": [150, 330]
     },
     "huntsville-algonquin": {
-      "hotel": [140, 380]
+      "hotel": [140, 280]
     },
     "mont-tremblant": {
-      "hotel": [170, 450]
+      "hotel": [170, 340]
     },
     "charlottetown": {
       "hotel": [140, 350]
