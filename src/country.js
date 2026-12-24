@@ -124,6 +124,11 @@ function renderCountry(slug, params) {
   const ids = plan ? cnIds : [],
     each = plan ? cnEach : {},
     lands = new Set(ids.map((id) => C[id].country)),
+    landOf = cnIsRegion(country)
+      ? lands.size
+        ? [...lands]
+        : all.map((c) => c.country)
+      : [country],
     when = plan ? cnWhen(ids, each) : '',
     total = plan ? Object.values(each).reduce((a, b) => a + b, ids.length - 1) : 0,
     est =
@@ -137,7 +142,7 @@ function renderCountry(slug, params) {
       return `${l ? `<li class="cn-ride">${icon(tvIcon(C[ids[i - 1]], c))}<span>${esc(l.mode)}${l.minutes ? ` · about ${durationLabel(l.minutes)}` : ''}</span></li>` : ''}<li class="cn-stop">${photoTag(id, '', true, true)}<a href="#/city/${id}"><b>${esc(shortName(c))}</b><small>${cnDaysWord(each[id])}${lands.size > 1 && c.country !== country ? ` · ${esc(c.country)}` : ''}</small></a>${ids.length > 1 ? `<button class="iconbtn" data-action="cn-out" data-id="${id}" aria-label="Leave out ${esc(c.name)}" title="Leave out">${icon('close')}</button>` : ''}</li>`;
     };
   $('#app').innerHTML =
-    `<div class="wrap cnpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><h1>${esc(country)}</h1>${
+    `<div class="wrap cnpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="cn-head">${landHtml(landOf)}<h1>${esc(country)}</h1>${LAND_FROM[country] ? `<p>${esc(LAND_FROM[country])}</p>` : ''}</header>${
       plan
         ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${ids.length > 1 ? ` · ${ids.length - 1} on the move` : ''}${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p><button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
         : `<p class="cn-advice">${icon('info')}<span>Canada’s advice: ${esc(QG.advisory[level].toLowerCase())}</span></p>`

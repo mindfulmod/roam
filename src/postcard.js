@@ -92,6 +92,19 @@ async function pcBase(img, c, date) {
     scale = tall ? 0.78 : 1,
     size = 260,
     skyTop = road - 200 * scale;
+  // The country's own pattern, pale on the paper (landHtml in src/app/12-city.js), three times its
+  // size on a page, since the card is seen at about a third of its width.
+  const land = await wuImg(landUrl(c.country));
+  if (land) {
+    const tile = ksCanvas(land.width, land.height, 3, 'transparent').cv,
+      g = tile.getContext('2d');
+    g.drawImage(land, 0, 0, land.width, land.height);
+    p.g.save();
+    p.g.globalAlpha = 0.2;
+    p.g.fillStyle = p.g.createPattern(tile, 'repeat');
+    p.g.fillRect(0, 0, W, H);
+    p.g.restore();
+  }
   await ksSkyline(p, c, x, road, W - x, scale, tall ? 0.05 : 0);
   ksRoad(
     p,

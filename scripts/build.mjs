@@ -10,6 +10,7 @@ import { transform } from 'esbuild';
 import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
 import { dishSlug } from './dish-slug.mjs';
+import { drawAll } from './patterns/index.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
@@ -317,6 +318,19 @@ for (const id of ['camino', 'kumano', 'shikoku']) {
   const walk = await readJson(`data/${id}.json`);
   for (const c of cities) if (c.id === walk.city) c.walk = walk;
 }
+// Each country's own fine-line pattern (scripts/patterns), printed on its covers (landHtml in
+// src/app/12-city.js). Small files of their own, fetched only by a page that shows one; the folder
+// is named by what is in it, so a redrawn set is never mixed up with a kept one.
+const lands = drawAll(),
+  landDir = `patterns/${createHash('sha256').update(JSON.stringify(lands)).digest('hex').slice(0, 8)}/`,
+  LAND = single
+    ? Object.fromEntries(
+        Object.values(lands).map((p) => [
+          p.slug,
+          'data:image/svg+xml,' + encodeURIComponent(p.svg).replaceAll("'", '%27'),
+        ]),
+      )
+    : landDir;
 const photos = await readJson('data/photos.json');
 // Each photo's own soft colour, shown while it loads (scripts/photo-tones.mjs).
 for (const [id, tone] of Object.entries(await readJson('data/photo-tones.json')))
@@ -989,6 +1003,7 @@ const CSS_FILES = [
   ['src/desk.css', false],
   ['src/cover.css', false],
   ['src/craft.css', false],
+  ['src/land.css', false],
   ['src/bigtext.css', false],
   ['src/theme.css', false],
 ];
@@ -1083,6 +1098,8 @@ const lateConsts = [
         .map(([n, k]) => [n, k.advisory[0]]),
     ),
   )};`,
+  // What each country's pattern is drawn from, for the foot of its own page (src/country.js).
+  `const LAND_FROM = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.from])))};`,
   // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
   `const EASY_ENTRY = ${JSON.stringify(
     Object.entries(entry.countries)
@@ -1166,6 +1183,7 @@ const js = [
   `const KEEP_FILE = ${JSON.stringify(keepFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
+  `const LAND = ${JSON.stringify(LAND)};`,
   // Single file: the late files' tables live with the rest (hosted: at the top of LATE_FILE).
   ...(single ? lateConsts : []),
   lateStubs,
@@ -1293,6 +1311,9 @@ if (single) {
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await mkdir(path.join(dist, 'look'));
   for (const [id, text] of lookFiles) await writeFile(path.join(dist, `look/${id}.json`), text);
+  await mkdir(path.join(dist, landDir), { recursive: true });
+  for (const p of Object.values(lands))
+    await writeFile(path.join(dist, landDir, p.slug + '.svg'), p.svg);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
   await cp(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
   if (smallFiles.length) {
