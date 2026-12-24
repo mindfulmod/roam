@@ -11,9 +11,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        n: [1, 2, 3, 4, 5, 6]
         tests:
-          - homescreen
+          - iphone keepsake keep calalert
+          - homescreen offline snap booking
+          - tickets wrapup mapsearch reach
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,11 +31,13 @@ jobs:
           printf '%s' '<fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-match sans-serif
       - run: node scripts/build.mjs
+      # One file at a time: on a crowded runner this browser drops its network process now and then,
+      # and the kept copy of the app with it.
       - run: >-
-          for k in $(seq 1 6); do node --test --test-timeout=240000
+          for k in 1 2 3; do node --test --test-concurrency=1 --test-timeout=240000
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=tap --test-reporter-destination=tap.txt
-          tests/homescreen.test.mjs tests/keepsake.test.mjs tests/calalert.test.mjs tests/iphone.test.mjs || exit 1; done
+          $(printf 'tests/%s.test.mjs ' ${{ matrix.tests }}) || exit 1; done
         env:
           ENGINE: webkit
       # What failed and why, on the pull request itself, without opening the log.

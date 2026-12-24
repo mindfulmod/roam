@@ -37,8 +37,9 @@ jobs:
       fail-fast: false
       matrix:
         tests:
-          - iphone keepsake keep homescreen calalert
-          - offline snap tickets booking wrapup mapsearch reach
+          - iphone keepsake keep calalert
+          - homescreen offline snap booking
+          - tickets wrapup mapsearch reach
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,8 +55,10 @@ jobs:
           printf '%s' '<fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-match sans-serif
       - run: node scripts/build.mjs
+      # One file at a time: on a crowded runner this browser drops its network process now and then,
+      # and the kept copy of the app with it.
       - run: >-
-          node --test --test-timeout=240000
+          node --test --test-concurrency=1 --test-timeout=240000
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=tap --test-reporter-destination=tap.txt
           $(printf 'tests/%s.test.mjs ' ${{ matrix.tests }})
