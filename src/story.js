@@ -115,6 +115,7 @@ function storyModel(id) {
         in: s.in,
         out: s.out,
         mins,
+        est: s.est === true,
         by: who[s.by],
         note: s.note || '',
         myNote: s.myNote || '',
@@ -256,7 +257,7 @@ function stCap(x) {
 }
 // A stop's card in the timeline. The whole card opens the stop's own page (storyStop).
 function stStopHtml(s, max) {
-  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><div class="st-time"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><strong>${s.in}</strong><span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span><i class="st-bar" style="--w:${Math.max(12, Math.round((Math.min(s.mins, max) / max) * 100))}%"></i></div><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-area">${storyNow?.st.local ? (s.id || s.osm ? esc(s.area) : 'Added by you') : `${esc(s.area)}${s.id || storyNow?.st.shared ? '' : ' · added by the group'}${stShowBy(storyNow?.st, s.by) ? ` ${stByFace(s.by)}` : ''}`}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${
+  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><div class="st-time"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><strong>${s.in}</strong>${s.est ? '' : `<span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span><i class="st-bar" style="--w:${Math.max(12, Math.round((Math.min(s.mins, max) / max) * 100))}%"></i>`}</div><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-area">${storyNow?.st.local ? (s.id || s.osm ? esc(s.area) : 'Added by you') : `${esc(s.area)}${s.id || storyNow?.st.shared ? '' : ' · added by the group'}${stShowBy(storyNow?.st, s.by) ? ` ${stByFace(s.by)}` : ''}`}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${
     s.photos.length
       ? `<div class="st-photos n${s.photos.length}">${s.photos.map((x, k) => (stEditing ? edPhotoHtml(s, x, k) : `<button class="st-photo${x.hidden ? ' hid' : ''}" data-action="story-stop" data-i="${s.i}" data-k="${k}" aria-label="${esc(x.caption ? `Open photo: ${x.caption}` : 'Open photo')}">${photoTag(x.id)}${stCap(x)}</button>`)).join('')}</div>`
       : ''
@@ -473,16 +474,18 @@ function renderStory(id) {
   document.body.classList.toggle('st-editing', stEditing);
   document.title = `${st.title} · Tandem Roads`;
   const max = 180;
+  // Only stops with a leaving time somebody gave, or the next place gave, say how long.
+  const timed = stops.filter((s) => !s.est);
   const cityMins = m.cityIds.map((cid) => ({
     c: C[cid],
-    mins: stops.filter((s) => s.cityId === cid).reduce((a, s) => a + s.mins, 0),
+    mins: timed.filter((s) => s.cityId === cid).reduce((a, s) => a + s.mins, 0),
     date: days[stops.find((s) => s.cityId === cid).day].date,
   }));
   const topMins = Math.max(...cityMins.map((x) => x.mins));
-  const longest = [...stops].sort((a, b) => b.mins - a.mins).slice(0, 5);
+  const longest = [...timed].sort((a, b) => b.mins - a.mins).slice(0, 5);
   // Where the time went, once there is something to compare: two cities, or three stops.
-  const bars = cityMins.length > 1,
-    top = stops.length > 2,
+  const bars = cityMins.length > 1 && cityMins.every((x) => x.mins > 0),
+    top = timed.length > 2,
     time =
       bars || top
         ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${s.photos[0] ? photoTag(s.photos[0].id) : photoTag(s.id)}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
@@ -887,7 +890,7 @@ function storyTap(k) {
     const who = shot ? shot.by : stop.by,
       by = stShowBy(m.st, who),
       line = [shot ? shot.caption || '' : '', stop.area].filter(Boolean);
-    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${stop.in} · ${stDur(stop.mins)} here</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts">${stLoveBtn(stop)}${stWantBtn(stop)}<button class="st-act st-tap-more" data-action="story-stop" data-i="${stop.i}"${stop.comments.length ? ` data-to="comments" aria-label="${stCommentWord(stop.comments.length)}">${icon('chat')}<span>${stop.comments.length}</span>` : ` aria-label="More about ${esc(stop.name)}">${icon('list')}`}</button></div>`;
+    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${stop.in}${stop.est ? '' : ` · ${stDur(stop.mins)} here`}</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts">${stLoveBtn(stop)}${stWantBtn(stop)}<button class="st-act st-tap-more" data-action="story-stop" data-i="${stop.i}"${stop.comments.length ? ` data-to="comments" aria-label="${stCommentWord(stop.comments.length)}">${icon('chat')}<span>${stop.comments.length}</span>` : ` aria-label="More about ${esc(stop.name)}">${icon('list')}`}</button></div>`;
   } else {
     // A long day lists its first six stops; they all follow one by one anyway.
     const list = dayStops.length > 7 ? dayStops.slice(0, 6) : dayStops;
@@ -1071,7 +1074,7 @@ function storyStop(i, k = 0, to = '') {
     n
       ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${photoTag(x.id, '', false)}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : ''
-  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time"><strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here${stShowBy(m.st, s.by) ? ` ${stByFace(s.by)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
+  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time">${s.est ? `<strong>${s.in}</strong>` : `<strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here`}${stShowBy(m.st, s.by) ? ` ${stByFace(s.by)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
     talk
       ? `<section class="st-sheet-talk" id="st-sheet-talk"><h3>${s.comments.length ? stCommentWord(s.comments.length) : 'No comments yet'}</h3>${
           s.comments.length

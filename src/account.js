@@ -264,14 +264,20 @@ async function acctCheckCode(form) {
     return location.replace('#/welcome');
   }
   // The invite code leaves the address bar and the history.
-  location.replace(
-    '#/' +
-      (out.created && !f.invite
-        ? 'account'
-        : out.invite === 'ok' && out.friend?.id && BK_UUID.test(out.friend.id)
-          ? 'people/' + out.friend.id
-          : acctNext(f.next)),
-  );
+  const at =
+    out.created && !f.invite
+      ? 'account'
+      : out.invite === 'ok' && out.friend?.id && BK_UUID.test(out.friend.id)
+        ? await acctFriendAt(out.friend.id)
+        : acctNext(f.next);
+  location.replace('#/' + at);
+}
+
+// A link sent from a trip brings the trip's invite with it, waiting in the feed with its Join
+// button. The new friend's page says nothing of it, so it is only for a link without a trip.
+async function acctFriendAt(id) {
+  await tsPullNeeds().catch(() => {});
+  return tsNeeds()?.invites.length ? 'feed' : 'people/' + id;
 }
 
 // ---------------------------------------------------------------- joining with an invite link
@@ -279,7 +285,7 @@ async function acctCheckCode(form) {
 function acctUseInvite(code) {
   $('#app').innerHTML = loadingPage(skel('skel-line skel-title w40'));
   acctFlowKeep(null);
-  bkRpc('finish_sign_in', { p_invite: code }).then((r) => {
+  bkRpc('finish_sign_in', { p_invite: code }).then(async (r) => {
     acctForget();
     const out = r.data || {},
       name = out.friend?.name;
@@ -293,7 +299,7 @@ function acctUseInvite(code) {
     else toast('That invite link no longer works. Ask your friend for a new one.', null, 6000);
     location.replace(
       out.invite === 'ok' && BK_UUID.test(out.friend?.id || '')
-        ? '#/people/' + out.friend.id
+        ? '#/' + (await acctFriendAt(out.friend.id))
         : '#/feed',
     );
   });

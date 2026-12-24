@@ -230,7 +230,8 @@ function suLinkHtml() {
 }
 // On a city page, under the estimate for one person.
 function suCityHtml(usd) {
-  return usd / 12 < 20
+  // Not while you are away: the trip is paid for, and nobody saves up from the piazza.
+  return usd / 12 < 20 || tpOfPlan()?.now === 'log'
     ? ''
     : `<p class="su-city">${icon('wallet')}<span>About <b>${cash(usd / 12)} a month</b> for a year${S.people > 1 ? ', each' : ''}</span></p>`;
 }

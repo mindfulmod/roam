@@ -227,6 +227,81 @@ function tkStartSet(day) {
   tkChanged();
   toast(`Your trip starts ${psDay(day)}.`);
 }
+// ---------------------------------------------------------------- the day and time, for the others
+// A ticket stays on its own phone, so whoever travels with you would not know when the train goes.
+// One tap puts the day and time in the group's plan. Never the picture or the booking number.
+const TK_GROUP = {
+  train: 'train',
+  flight: 'flight',
+  sight: 'ticket',
+  food: 'food',
+  other: 'other',
+};
+function tkUntold() {
+  const plan = geTrip() && plView(S.with);
+  if (!plan) return [];
+  const told = plan.items.filter((i) => i.kind === 'booking' && i.from && i.time);
+  return tkTrip().filter(
+    (t) =>
+      TK_GROUP[t.kind] &&
+      t.day >= tlToday() &&
+      t.at &&
+      !told.some((i) => i.from === t.day && Math.abs(nuMins(i.time) - nuMins(t.at)) <= 5),
+  );
+}
+function tkTellHtml() {
+  const n = tkUntold().length;
+  if (!n) return '';
+  const plan = plView(S.with),
+    others = plActive(plan).filter((t) => t.id !== plMe());
+  return `<div class="tk-start tk-tell">${icon('friends')}<span><b>Tell ${esc(others.length > 1 ? 'the group' : others[0].name)} ${n > 1 ? 'these times' : 'this time'}?</b><small>Day and time only, not the ticket or its number</small></span><button type="button" class="btn light small" data-action="tk-tell">Share</button></div>`;
+}
+function tkTell() {
+  const list = tkUntold();
+  if (!list.length) return;
+  plQueue(
+    S.with,
+    list.flatMap((t) => {
+      const id = tsUuid(),
+        row = {
+          id,
+          kind: 'booking',
+          title: t.title,
+          booking_type: TK_GROUP[t.kind],
+          city_id: validPlace(t.place) ? P[t.place].cityId : null,
+          starts_on: t.day,
+          starts_at: t.at,
+        };
+      // A ticket in hand is booked.
+      return [
+        { k: 'p:add', row },
+        { k: 'p:edit', item: id, patch: { done: true } },
+      ];
+    }),
+  );
+  tkPouch();
+  toast('Shared. It is under Together.');
+}
+// A ticket for a place that sits on another day. A day set by hand or shared does not move by
+// itself (tkDays): one tap puts the place on its ticket's day, at its time, for everyone.
+function tkMoveBtn(t, iso) {
+  const city = validPlace(t.place) && P[t.place].cityId,
+    n = city && S.trip.includes(city) && t.day ? tpDays(tkFirstDay(city), t.day) + 1 : 0;
+  return iso && t.day !== iso && n >= 1 && n <= (S.days[city] || C[city].days)
+    ? `<button type="button" class="btn light small tk-move" data-action="tk-move" data-id="${t.id}">${icon('calendar')} Move it to that day</button>`
+    : '';
+}
+function tkMove(id) {
+  const t = tkList().find((x) => x.id === id);
+  if (!t || !validPlace(t.place)) return;
+  const c = C[P[t.place].cityId],
+    n = tpDays(tkFirstDay(c.id), t.day) + 1,
+    bin = citySchedule(c).bins[n - 1];
+  if (!bin) return;
+  const stops = dyStops(bin).filter((s) => s[0] !== t.place);
+  dySet(c.id, n, dyPlace([...stops, [t.place, t.at || '']], t.place));
+  toast(`${P[t.place].name} is on ${dyWords(c.id, n)}.`);
+}
 const tkUid = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function tkDb() {
@@ -334,7 +409,7 @@ function tkPouchHtml() {
     now.length
       ? `<ul class="tk-list">${now.map(row).join('')}</ul>`
       : `<p class="tk-empty">${icon('kept')}<span><b>All in one place, even with no signal</b><small>Paste the email, or add a screenshot of the QR code</small></span></p>`
-  }<div class="tk-adds">${cfButton('btn tk-addbtn')}<button type="button" class="btn light tk-addbtn" data-action="tk-new">${icon('plus')} Add a ticket</button></div><p class="tk-fine">${icon('eyeoff')}Only on this phone</p>${
+  }${tkTellHtml()}<div class="tk-adds">${cfButton('btn tk-addbtn')}<button type="button" class="btn light tk-addbtn" data-action="tk-new">${icon('plus')} Add a ticket</button></div><p class="tk-fine">${icon('eyeoff')}Only on this phone</p>${
     past.length
       ? `<details class="tk-past"><summary>Used <small>${past.length}</small>${icon('down')}</summary><ul class="tk-list">${past.reverse().map(row).join('')}</ul></details>`
       : ''
@@ -600,6 +675,8 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     tkShow(id);
   } else if (action === 'tk-start') tkStartSet(id);
+  else if (action === 'tk-tell') tkTell();
+  else if (action === 'tk-move') tkMove(id);
   else if (action === 'tk-edit') {
     tkForm(id);
     if (key === 'where') $('#tk-where')?.focus();

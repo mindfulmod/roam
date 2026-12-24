@@ -113,6 +113,9 @@ function pkPlaceRows(places) {
         (p.experienceTypes || []).includes('Adventure') ||
         /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`),
     ),
+    stairs = (p) =>
+      !(p.experienceTypes || []).includes('Adventure') &&
+      /\b(dome|tower|cathedral|basilica|church|belfry|minaret)\b/i.test(p.name),
     beach = places.filter((p) =>
       /\b(beach|snorkel|lagoon|swim)/i.test(`${p.name} ${p.summary || ''}`),
     );
@@ -131,7 +134,13 @@ function pkPlaceRows(places) {
       why: names(scarf),
     });
   if (trail.length)
-    rows.push({ id: 'trail', ico: 'walk', title: 'Shoes for trails', why: names(trail) });
+    rows.push({
+      id: 'trail',
+      ico: 'walk',
+      // Up a dome or a tower is stairs, not a trail.
+      title: trail.every(stairs) ? 'Comfy shoes for the stairs' : 'Shoes for trails',
+      why: names(trail),
+    });
   if (beach.length) rows.push({ id: 'swim', ico: 'drop', title: 'Swimwear', why: names(beach) });
   return rows;
 }

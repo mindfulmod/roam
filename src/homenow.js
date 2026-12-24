@@ -92,7 +92,7 @@ function hnDaysTo(t) {
 // A short name for the trip in a headline: its first city, or the trip's own name.
 function hnTripName(t) {
   const c = hnPlanCities(t);
-  if (c.length) return C[c[0]].name;
+  if (c.length) return shortName(C[c[0]]);
   return t.title || 'Your trip';
 }
 
@@ -109,6 +109,14 @@ function hnDreamPic() {
   const day = Math.floor(Date.parse(tlToday() + 'T12:00:00Z') / 864e5);
   return pool[day % pool.length] || 'kyoto';
 }
+// "Back from Italy" when the trip took in more than one of its cities, else the city's own name.
+function hnWhere(t, city) {
+  const land = C[city].country,
+    seen = t.plan === '#/trip' ? S.trip.filter(validCity) : [];
+  return seen.length > 1 && seen.every((id) => C[id].country === land)
+    ? (/^United |^Netherlands|^Philippines|^Maldives|^Bahamas/.test(land) ? 'the ' : '') + land
+    : shortName(C[city]);
+}
 function hnHero(ph) {
   const t = ph.t;
   if (ph.k === 'on') {
@@ -116,7 +124,7 @@ function hnHero(ph) {
       city = hnCityOn(n) || hnPlanCities(t)[0] || '';
     return {
       pic: city || t.cover || hnDreamPic(),
-      h1: city ? `Day ${n} in ${C[city].name}` : `Day ${n} of your trip`,
+      h1: city ? `Day ${n} in ${shortName(C[city])}` : `Day ${n} of your trip`,
     };
   }
   if (ph.k === 'plan') {
@@ -141,7 +149,7 @@ function hnHero(ph) {
     const city = t?.cover ? (validCity(t.cover) ? t.cover : P[t.cover]?.cityId) : '';
     return {
       pic: cover || hnDreamPic(),
-      h1: validCity(city) ? `Back from ${C[city].name}` : 'Back home',
+      h1: validCity(city) ? `Back from ${hnWhere(t, city)}` : 'Back home',
     };
   }
   return { pic: hnDreamPic(), h1: 'Where to next?' };

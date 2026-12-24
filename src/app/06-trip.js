@@ -236,7 +236,7 @@ const KD_PACE = {
 // were set, the rest filled in from what is saved and not on a set day yet.
 // The days in one city. The days of Hajj or an Umrah show the rites instead (src/journey.js).
 function citySchedule(c) {
-  const sch = tkDays(c, cityPlan(c));
+  const sch = tkDays(c, crOpenDays(c, cityPlan(c)));
   return (typeof jnSchedule === 'function' && jnSchedule(c, sch)) || sch;
 }
 function cityPlan(c) {
@@ -286,7 +286,8 @@ function cityAuto(c, days, skip = new Set()) {
   if (!manual)
     chosen = c.items
       .map((p) => P[p.id])
-      .filter((p) => !wkShutStay(p))
+      // A starred dinner is yours to choose: it costs a day's money and has to be booked.
+      .filter((p) => !wkShutStay(p) && p.michelin?.distinction !== 'stars')
       .sort((a, b) => a.priority - b.priority);
   chosen = chosen.filter((p) => !skip.has(p.id));
   const wanted = new Set(chosen.map((p) => p.id));
@@ -310,13 +311,21 @@ function cityAuto(c, days, skip = new Set()) {
       });
   } else {
     const local = chosen.filter((p) => !p.excursion && p.duration < 6 && hav(c, p) < 40);
+    // A day starts from the best sight left, in the editors' order, and takes in what is close by;
+    // a sight people come for is worth a longer walk than a snack next door. So a short stay in
+    // Florence has the Uffizi and the Duomo in it before a market.
+    const nth = new Map(c.items.map((p, i) => [p.id, i])),
+      sight = (p) => (p.kind === 'see' ? 0 : 1);
     let left = [...local];
     while (left.length) {
-      left.sort((a, b) => a.priority - b.priority || (a.kind === 'see' ? -1 : 1));
+      left.sort(
+        (a, b) => sight(a) - sight(b) || a.priority - b.priority || nth.get(a.id) - nth.get(b.id),
+      );
       let items = [left.shift()];
       while (items.length < maxStops && left.length) {
-        const prev = items.at(-1);
-        left.sort((a, b) => hav(prev, a) - hav(prev, b));
+        const prev = items.at(-1),
+          far = (p) => hav(prev, p) + (p.priority - 1) * 1.2 + sight(p) * 0.6;
+        left.sort((a, b) => far(a) - far(b));
         const j = left.findIndex(
           (p) => hav(prev, p) < 5 && plannedHours(byTime([...items, p])) <= cap,
         );
@@ -329,6 +338,13 @@ function cityAuto(c, days, skip = new Set()) {
         days: 1,
         note: 'Check opening hours and any reserved entry slot before following this sequence.',
       });
+    }
+    // Landing after a big time jump: the lightest of these days goes first, not the Colosseum.
+    if (c.id === S.trip[0] && jlEase()) {
+      const load = (g) =>
+          plannedHours(g.items) + (g.items.some((p) => RD_MUST.has(p.reservation)) ? 9 : 0),
+        light = groups.slice(0, days).sort((a, b) => load(a) - load(b))[0];
+      if (light) groups = [light, ...groups.filter((g) => g !== light)];
     }
     for (const p of chosen.filter((p) => !local.includes(p)))
       groups.push({
@@ -547,7 +563,10 @@ function buildDaysHtml() {
         ticket = (p) => {
           const t = tkFor(p.id);
           return t
-            ? tkPill(t, t.day && t.day !== iso ? dayFmt.format(new Date(t.day + 'T12:00:00')) : '')
+            ? tkPill(
+                t,
+                t.day && t.day !== iso ? dayFmt.format(new Date(t.day + 'T12:00:00')) : '',
+              ) + tkMoveBtn(t, iso)
             : '';
         };
       const stopHtml = (p) =>
@@ -758,7 +777,7 @@ function renderTrip() {
       .map((id) => photoTag(id, '', false))
       .join(
         '',
-      )}</div><div class="tc-foot"><div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => C[id].name)))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 ? '<small class="tc-each">each</small>' : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
+      )}</div><div class="tc-foot"><div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => shortName(C[id]))))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 || !cost.o ? `<small class="tc-each">${[S.people > 1 && 'each', !cost.o && '+ flights'].filter(Boolean).join(' ')}</small>` : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
       ...(plTabOn() ? [['together', 'Together']] : []),
       ['cost', 'Cost'],

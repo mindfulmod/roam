@@ -318,7 +318,7 @@ test('when to book: real dates, ticket opening days, what can wait', async () =>
   // Anne Frank House: the Tuesday that sells its week, 10 am there (9 am on a UTC phone).
   const open = await page.textContent('.bw-open');
   assert.match(open, /Anne Frank House.*Opens 23 Mar at 9 am \(10 am in Amsterdam\)/);
-  assert.match(open, /Colosseum and Roman Forum.*Opens 14 Apr/);
+  assert.match(open, /Colosseum and Roman Forum.*Opens 12 Apr/);
   assert.match(await page.textContent('.bw-free'), /\d+ of \d+ places: just turn up/);
   assert.equal(await page.locator('.bw-fold').count(), 2);
   assert.deepEqual(page.errors, []);
@@ -359,7 +359,7 @@ test('when to book: release hours in the phone time, far dates keep their year',
   const ams = {
     trip: ['amsterdam'],
     days: { amsterdam: 3 },
-    startDate: '2027-05-02', // its second day, Monday 3 May
+    startDate: '2027-05-03', // its first day, a Monday
     checklist: ['pl-days'],
   };
   page = await at('2027-03-01T10:00:00Z', ams);

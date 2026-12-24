@@ -373,7 +373,9 @@ async function tgStart() {
   if (!$('.modal-backdrop')) return;
   const friends = (a?.people || []).filter((p) => p.relation === 'friend'),
     { starts, ends } = tgPlanDates(),
-    title = S.trip.length ? listNames(S.trip.map((id) => C[id].name)).slice(0, 80) : 'Our trip',
+    title = S.trip.length
+      ? listNames(S.trip.map((id) => shortName(C[id]))).slice(0, 80)
+      : 'Our trip',
     here = tpBringable(starts, ends).length;
   $('.modal-backdrop .modalcontent').innerHTML =
     `<h2 id="modal-heading">Travel with friends</h2><p class="lead">Plan it and log it together, each from your own phone. Only you travellers see it.</p>` +
@@ -512,6 +514,8 @@ async function tgStoryBuild(trip) {
       city: s.city || near(s),
       in: s.in,
       out: tlTime(out) || '23:59',
+      // Nobody said when they left: the hour after arriving is a guess, never told as a fact.
+      est: s.est,
       by: who(s.by),
       note: s.notes.map((n) => n.text).join(' · '),
       // Your own words apart from the others', for a keepsake of only what is yours.
