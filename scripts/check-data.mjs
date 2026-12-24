@@ -2178,6 +2178,35 @@ for (const id of meta.cityOrder) {
   for (const s of tp.sources || [])
     if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('traps sources: {title, https url}');
 }
+// Over-65 prices and station help (data/senior.json, src/senior.js): a place of ours, both prices or
+// who alone gets the lower one, and the operator's own page.
+{
+  const sn = await readJson('data/senior.json'),
+    items = new Set(),
+    countries = new Set();
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`);
+    countries.add(c.country);
+    for (const p of c.items) items.add(p.id);
+  }
+  const page = (x, w) => /^https:\/\/\S+$/.test(x.url) || err(`${w}: url is an https page`);
+  for (const [id, x] of Object.entries(sn.places)) {
+    const w = `senior ${id}`;
+    if (!items.has(id)) err(`${w}: no place of ours`);
+    if (!x.age || !x.note || (x.who ? x.now || x.was : !x.now || !x.was))
+      err(`${w}: age, note, and either who or now + was`);
+    page(x, w);
+  }
+  for (const part of ['parks', 'fares', 'help'])
+    for (const [k, x] of Object.entries(sn[part])) {
+      const w = `senior ${part} ${k}`;
+      if (!countries.has(k)) err(`${w}: no country of ours`);
+      page(x, w);
+      if (part === 'fares' && !(x.title && x.note)) err(`${w}: title and note`);
+      if (part === 'help' && !(x.name && x.when && (x.tel || x.form)))
+        err(`${w}: name, when, and a phone or form`);
+    }
+}
 // Small things to spot (data/spots.json, src/spots.js): each belongs to a city of ours (and maybe
 // a place in it), has short words, a drawing in the palette's colours and the page it came from.
 {

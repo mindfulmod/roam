@@ -238,33 +238,6 @@ function gnPlaceHtml(p) {
     : '';
 }
 
-// Help on and off the train, where a country runs it for free. Checked Dec 2026 on renfe.com.
-const GN_RAIL = {
-  Spain: {
-    name: 'Adif Acerca',
-    tel: '+34917744040',
-    show: '+34 917 744 040',
-    url: 'https://www.renfe.com/es/en/travel/informacion-util/servicio-de-asistencia',
-  },
-};
-function gnRailHtml() {
-  const on = new Set(
-    S.trip.slice(1).flatMap((id, i) => {
-      const [a, b] = [C[S.trip[i]], C[id]];
-      return a.country === b.country && !tvDrive(a, b) && tvWord(a, b) === 'train'
-        ? [a.country]
-        : [];
-    }),
-  );
-  return [...on]
-    .filter((k) => GN_RAIL[k])
-    .map((k) => {
-      const r = GN_RAIL[k];
-      return `<p>${icon('train')} <b>Trains in ${esc(k)}</b>: ${esc(r.name)} helps you to your seat, free. Ask when you book, or call <a href="tel:${r.tel}">${r.show}</a> at least 12 hours before. ${external(r.url, 'renfe.com ↗')}</p>`;
-    })
-    .join('');
-}
-
 // Before you book a room (src/room.js card, and Places to sleep in Ready to go).
 function gnRoomRows() {
   return [
@@ -284,9 +257,9 @@ function gnReadyRow() {
   return {
     id: 'assist',
     ico: 'plane',
-    title: 'Help at the airport',
+    title: snHelpHtml() ? 'Help at the airport and stations' : 'Help at the airport',
     short: 'Free · ask 48 h before you fly',
-    more: `${gnRailHtml()}<p>A wheelchair or a ride to the gate, help through security, boarding first. It’s free.</p><p>Ask the airline when you book, at the latest 48 hours before. Bringing a walker or chair? Tell them too.</p><p>${external('https://otc-cta.gc.ca/eng/publication/accessible-travel-all-everywhere', 'Planning ahead, otc-cta.gc.ca ↗')}</p>`,
+    more: `<p>A wheelchair or a ride to the gate, help through security, boarding first. It’s free.</p><p>Ask the airline when you book, at the latest 48 hours before. Bringing a walker or chair? Tell them too.</p><p>${external('https://otc-cta.gc.ca/eng/publication/accessible-travel-all-everywhere', 'Planning ahead, otc-cta.gc.ca ↗')}</p>${snHelpHtml()}`,
   };
 }
 

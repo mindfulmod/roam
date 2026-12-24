@@ -135,6 +135,9 @@ function rdItems() {
   // Help at the airport, when older parents or slower walkers are along (src/gentle.js).
   const assist = typeof gnReadyRow === 'function' ? gnReadyRow() : null;
   if (assist) rows.push(assist);
+  // Over-65 prices at this trip's sights and on its trains (src/senior.js).
+  const senior = snReadyRow();
+  if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
     booked = beds.filter((id) => tkBed(id));

@@ -127,3 +127,42 @@
 .gn-part .ge-q {
   margin-top: 14px;
 }
+/* Lower prices for older travellers (src/senior.js): on the place sheet and in Ready to go. */
+.sn-place,
+.sn-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.sn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-place .icon,
+.sn-list .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--teal);
+}
+.sn-place > span,
+.sn-list li > span {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sn-list button {
+  justify-self: start;
+  text-align: left;
+}
+.sn-place small,
+.sn-list small {
+  color: var(--muted);
+  font-size: 13px;
+}

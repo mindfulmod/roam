@@ -118,7 +118,7 @@ function roReadyRow() {
           open
             ? ''
             : `<ul class="en-tiles">${tile('calendar', p.by === 'day' ? 'By the day, in all' : 'At each gate, in all', roMoney(daily, p.cur), best(!year))}${tile('ticket', `A year, ${p.yearName}`, roMoney(yearly, p.cur), best(year))}</ul>`
-        }<p>${esc([p.by === 'day' && !open && x.group ? `One pass for the car, up to ${p.seats} people` : '', away ? `${roMoney(p.abroad, p.cur)} an adult from abroad at each park is in the gate price` : '', p.kids, p.extra].filter(Boolean).join('. '))}.</p><p>${external(open ? p.free.src : p.src, `${esc(new URL(p.src).hostname.replace(/^www\./, ''))} ↗`)} · ${esc(open ? 'Checked Dec 2026' : p.asOf)}</p>`;
+        }<p>${esc([p.by === 'day' && !open && x.group ? `One pass for the car, up to ${p.seats} people` : '', away ? `${roMoney(p.abroad, p.cur)} an adult from abroad at each park is in the gate price` : '', p.kids, p.extra].filter(Boolean).join('. '))}.</p><p>${external(open ? p.free.src : p.src, `${esc(new URL(p.src).hostname.replace(/^www\./, ''))} ↗`)} · ${esc(open ? 'Checked Dec 2026' : p.asOf)}</p>${snParkHtml(x.country)}`;
       })
       .join(''),
   };
