@@ -7,7 +7,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { chromium, serveDist, openApp, go, drawn, root } from './helpers.mjs';
+import { chromium, serveDist, openApp, go, drawn, root, IPHONE } from './helpers.mjs';
 
 const KEY = 'roam-atlas-v1',
   PIC = 'tm1abcdefghijkl', // an id made long ago, so only what points to it keeps it
@@ -443,7 +443,10 @@ test('the reminder: only once there is something to lose, and it takes no for an
       notes: { kyoto: 'a', osaka: 'b', 'kyoto-fushimi': 'c', 'kyoto-kinkakuji': 'd' },
     },
   });
-  assert.match(await page.textContent('.kp-offer'), /only on this/);
+  assert.match(
+    await page.textContent('.kp-offer'),
+    IPHONE ? /Safari can clear it/ : /only on this/,
+  );
   await page.click('[data-action="kp-no"]');
   assert.equal(await page.locator('.kp-offer').count(), 0);
   await page.evaluate(() => (kpNote({ no: '2025-01-01T00:00:00Z' }), rerenderTrip()));

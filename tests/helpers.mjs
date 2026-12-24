@@ -54,8 +54,13 @@ export async function setOffline(page, off) {
   if (IPHONE) cut = off;
   else await page.context().setOffline(off);
 }
-// Safari's engine calls a request the page left behind (a reload mid-fetch) an error of the page.
-export const isNoise = (e) => IPHONE && /due to access control checks/.test(String(e));
+// Safari's engine calls a request the page left behind (a reload mid-fetch), and every photo that
+// can't be fetched with no signal, an error of the page.
+export const isNoise = (e) =>
+  IPHONE &&
+  /due to access control checks|respondWith received an error|^(Error: )?Cannot load http/.test(
+    String(e),
+  );
 
 export const PHONE = { width: 390, height: 844 };
 
@@ -77,6 +82,7 @@ export async function openApp(
     textScale,
   } = {},
 ) {
+  cut = false;
   // Reduced motion turns off the page's smooth scrolling, which otherwise races Playwright's own
   // scroll-into-view and leaves clicks below the fold retrying forever.
   const context = await browser.newContext({

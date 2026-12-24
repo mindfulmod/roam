@@ -69,7 +69,10 @@ const streetTilesLook = {
       const wait = TILE_AGAIN[tries++];
       if (wait)
         setTimeout(() => {
-          if (this._map && this._tiles[this._tileCoordsToKey(coords)]?.el === tile) img.src = url;
+          if (!this._map || this._tiles[this._tileCoordsToKey(coords)]?.el !== tile) return;
+          // Safari answers the same address with the same failure unless it is taken off first.
+          img.removeAttribute('src');
+          img.src = url;
         }, wait);
     };
     img.src = url;

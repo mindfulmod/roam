@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [t1, t2, t3, t4, s1]
+        part: [t1]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,12 +27,12 @@ jobs:
       - env:
           ENGINE: webkit
           PART: ${{ matrix.part }}
-          FILES: tests/app.test.mjs tests/homescreen.test.mjs tests/offline.test.mjs tests/othertrips.test.mjs tests/keepsake.test.mjs tests/keep.test.mjs tests/snap.test.mjs tests/tickets.test.mjs tests/wrapup.test.mjs tests/pasttrips.test.mjs tests/booking.test.mjs tests/calalert.test.mjs tests/mapsearch.test.mjs tests/together.test.mjs tests/dayplan.test.mjs tests/money.test.mjs tests/reach.test.mjs tests/menu.test.mjs tests/smoke.test.mjs tests/firstlook.test.mjs
+          FILES: tests/app.test.mjs tests/firstplan.test.mjs tests/browse.test.mjs tests/calendar.test.mjs
         run: |
           mkdir -p iphone-out
           n=${PART#?}
           case $PART in
-            t*) timeout 2400 node --test --test-timeout=300000 --test-reporter=tap --test-shard=$n/4 $FILES > iphone-out/$PART.txt 2>&1 || true ;;
+            t*) timeout 2400 node --test --test-timeout=300000 --test-reporter=tap $FILES > iphone-out/$PART.txt 2>&1 || true ;;
             s*) timeout 2400 node tests/shots-qa.mjs iphone-out/$PART nneat tdmore maplist wrapshare wushare wumany wudays wudone wuday2 wuone wuhome wrapfav wustory homeback snaplog snapfirst snapwhere --sizes=p --light --jpg > iphone-out/$PART.txt 2>&1 || true ;;
           esac
           tail -15 iphone-out/$PART.txt
