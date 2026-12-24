@@ -217,11 +217,6 @@ hr {
   box-shadow: inset 0 0 0 1px #fff8;
 }
 
-/* People's initials sit inside a second ring of their own colour: two lanes round a face. */
-.st-avatar {
-  box-shadow: 0 0 0 1.5px var(--who);
-}
-
 /* Empty pages show a road that hasn't been travelled yet, ending at a pin. */
 .empty::before {
   content: '';
@@ -1042,9 +1037,6 @@ ul.about-gist {
   margin-left: 2px;
   display: inline-flex;
   vertical-align: middle;
-}
-.st-by .st-avatar + .st-avatar {
-  margin-left: -6px;
 }
 
 /* First visit: six moods as pictures, one tap each (choose.js homeStart). */

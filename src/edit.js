@@ -142,7 +142,7 @@ function edChanges() {
     `<div class="modalcontent ed-changes"><h2 id="modal-heading">Changes to the story</h2><p class="lead">Every change, with who made it. Anyone can undo.</p><ul class="lg-changes">${list
       .map((c) => {
         const k = st.changes.indexOf(c);
-        return `<li class="${c.undone ? 'undone' : ''}">${stAvatar({ name: stPerson(c.who).name, color: stPerson(c.who).color }, 'tiny')}<span><strong>${esc(edWho(c.who))}</strong> ${esc(c.text)}<small>${esc(c.when)}${c.undone ? ' · undone' : ''}</small></span>${c.undone ? `<button class="st-act" data-action="ed-redo" data-k="${k}">Redo</button>` : `<button class="st-act" data-action="ed-undo-one" data-k="${k}">Undo</button>`}</li>`;
+        return `<li class="${c.undone ? 'undone' : ''}">${stAvatar({ ...stPerson(c.who), id: c.who }, 'tiny')}<span><strong>${esc(edWho(c.who))}</strong> ${esc(c.text)}<small>${esc(c.when)}${c.undone ? ' · undone' : ''}</small></span>${c.undone ? `<button class="st-act" data-action="ed-redo" data-k="${k}">Redo</button>` : `<button class="st-act" data-action="ed-undo-one" data-k="${k}">Undo</button>`}</li>`;
       })
       .join('')}</ul></div>`,
     'Changes',

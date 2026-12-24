@@ -52,7 +52,7 @@ function tgColor(log, id) {
 const tgFace = (log, id) => {
   const t = id && log.travellers.find((x) => x.id === id);
   return stAvatar(
-    t ? { name: t.name, color: tgColor(log, id) } : { ...TG_GROUP, name: 'Someone who left' },
+    t ? { id, name: t.name, color: tgColor(log, id) } : { ...TG_GROUP, name: 'Someone who left' },
     'tiny',
   );
 };

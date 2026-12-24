@@ -424,8 +424,7 @@ function clStep(n) {
 }
 
 // ---------------------------------------------------------------- who is on it
-const clFace = (w, cls = '') =>
-  `<span class="st-avatar soc-av ${cls}" style="--who:${esc(w.color)}" aria-hidden="true">${esc([...w.name][0]?.toUpperCase() || '?')}</span>`;
+const clFace = (w, cls = '') => fcAvatar(w, 'soc-av ' + cls);
 function clWhoHtml(g) {
   const chip = (action, id, on, html) =>
     `<button class="cl-chip${on ? ' on' : ''}" data-action="${action}" data-id="${esc(id)}" aria-pressed="${on}">${html}</button>`;

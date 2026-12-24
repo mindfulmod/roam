@@ -98,6 +98,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       display_name: name,
       home_city: null,
       bio: null,
+      face: null,
       created_at: now(),
     });
     priv.set(id, { travel_style: [], delete_after: null, age_band: band });
@@ -1369,6 +1370,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     if (table === 'profiles' && method === 'GET') {
       const id = eq(q, 'id'),
         p = profiles.get(id);
+      // Everyone's avatars at once: the profiles you may see that have one.
+      if (!id) return [200, [...profiles.values()].filter((x) => x.face && sees(me, x.id))];
       return [200, p && sees(me, id) ? [p] : []];
     }
     if (table === 'profiles' && method === 'PATCH') {
@@ -1376,7 +1379,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         p = profiles.get(id);
       if (!p || id !== me) return [200, []];
       for (const [k, v] of Object.entries(body)) {
-        if (!['display_name', 'home_city', 'bio'].includes(k))
+        if (!['display_name', 'home_city', 'bio', 'face'].includes(k))
           return [401, { code: '42501', message: 'permission denied for table profiles' }];
         if (typeof v === 'string' && /[\x00-\x1f‪-‮]/.test(v))
           return [

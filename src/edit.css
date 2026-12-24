@@ -184,19 +184,10 @@
   flex-direction: row;
   flex: none;
 }
-.st-faces .st-avatar + .st-avatar {
-  margin-left: -7px;
-}
-.st-faces .st-avatar {
-  box-shadow: 0 0 0 2px var(--white);
-}
 .st-rip-copy {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-}
-.st-rip-copy .st-avatar {
-  margin-top: 2px;
 }
 .st-rip-copy > span {
   display: flex;
@@ -763,12 +754,6 @@ body.st-editing .story-page {
   z-index: 3;
   animation: st-face 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
   animation-delay: var(--d);
-}
-.st-spread-face .st-avatar {
-  width: 38px;
-  height: 38px;
-  font-size: 16px;
-  box-shadow: 0 0 0 3px var(--paper);
 }
 .st-spread-face:not(.went) .st-avatar {
   opacity: 0.7;

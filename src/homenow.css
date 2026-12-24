@@ -171,18 +171,6 @@
   width: auto;
   overflow: visible;
 }
-.hn-chip .hn-faces .st-avatar {
-  width: 36px;
-  height: 36px;
-  margin: 0;
-  border: 0;
-  font-size: 15px;
-  vertical-align: 0;
-  box-shadow: 0 0 0 2px var(--white);
-}
-.hn-chip .hn-faces .st-avatar + .st-avatar {
-  margin-left: -12px;
-}
 .hn-chip > span:not(.hn-faces) {
   min-width: 0;
   white-space: nowrap;
