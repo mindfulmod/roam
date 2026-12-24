@@ -272,6 +272,7 @@ function route() {
   else if (parts[0] === 'story') renderStory(parts[1] || '');
   else if (parts[0] === 'feed') renderFeed();
   else if (parts[0] === 'me') renderProfile(socMe());
+  else if (parts[0] === 'passport') renderPassport(parts[1] || '', params);
   else if (parts[0] === 'people') renderProfile(parts[1] || '');
   else if (parts[0] === 'account') renderAccount();
   else if (parts[0] === 'signin') renderSignIn(params);
