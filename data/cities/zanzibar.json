@@ -968,7 +968,10 @@
       "excursion": true,
       "venueType": "restaurant",
       "cuisine": "Seafood",
-      "mustOrder": "Grilled fish or octopus",
+      "mustOrder": [
+        "Grilled fish",
+        "Octopus"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",

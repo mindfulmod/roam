@@ -176,6 +176,7 @@ for (const id of meta.cityOrder) {
   else if (!/^https?:/.test(photos[id].data) && !existsSync(path.join(root, photos[id].data)))
     err(`${id}: cover file ${photos[id].data} is missing`);
   for (const p of c.items || []) {
+    if (p.mustOrder && !Array.isArray(p.mustOrder)) err(`${p.id}: mustOrder must be a list`);
     places++;
     if (seen.has(p.id)) err(`${p.id}: duplicate place id`);
     seen.add(p.id);
