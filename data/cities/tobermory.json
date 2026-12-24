@@ -141,14 +141,23 @@
         "From May to October you need a booked four-hour parking slot: about $39 for a car and one adult in 2026.",
         "Bookings for the whole season open in early February, and summer days go fast. Check again later for cancelled slots."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 10985,
+          "period": "202512-202611",
+          "title": "Bruce Peninsula National Park",
+          "url": "https://en.wikipedia.org/wiki/Bruce_Peninsula_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-flowerpot-island",
       "name": "Flowerpot Island",
       "kind": "see",
-      "lat": 45.3,
-      "lon": -81.6167,
+      "lat": 45.30622,
+      "lon": -81.63511,
       "wiki": "Flowerpot Island",
       "summary": "An island named for two tall rock stacks shaped like flowerpots, with caves, orchids and an old light station.",
       "expect": "Boats run mid-May to mid-October; about $60 to $70 for an adult in 2026.",
@@ -189,14 +198,23 @@
         "Boats run mid-May to mid-October; about $60 to $70 for an adult in 2026.",
         "Give it at least three hours, and carry water: there is no shop you can count on."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 10533,
+          "period": "202512-202611",
+          "title": "Flowerpot Island",
+          "url": "https://en.wikipedia.org/wiki/Flowerpot_Island",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q649323"
     },
     {
       "id": "tobermory-shipwrecks",
       "name": "Big Tub Harbour shipwrecks",
       "kind": "see",
-      "lat": 45.256,
-      "lon": -81.679,
+      "lat": 45.32139,
+      "lon": -81.62611,
       "wiki": "Fathom Five National Marine Park",
       "summary": "Two wooden ships from the 1800s lying in water so clear and shallow that you see the whole hull from a boat.",
       "expect": "Glass-bottom boats go only in calm weather.",
@@ -236,14 +254,22 @@
         "Glass-bottom boats go only in calm weather.",
         "Many Flowerpot Island boats pass over the wrecks first, so you may not need two trips."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 5535,
+          "period": "202512-202611",
+          "title": "Fathom Five National Marine Park",
+          "url": "https://en.wikipedia.org/wiki/Fathom_Five_National_Marine_Park",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-big-tub-lighthouse",
       "name": "Big Tub Lighthouse",
       "kind": "see",
-      "lat": 45.2578,
-      "lon": -81.6742,
+      "lat": 45.25768,
+      "lon": -81.67278,
       "wiki": "Big Tub Lighthouse",
       "summary": "A white six-sided wooden lighthouse on flat rocks at the harbour mouth, first lit in 1885.",
       "expect": "A few parking places only.",
@@ -283,7 +309,15 @@
         "A few parking places only.",
         "Bring something to sit on, and stay for sunset."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 887,
+          "period": "202512-202611",
+          "title": "Big Tub Lighthouse",
+          "url": "https://en.wikipedia.org/wiki/Big_Tub_Lighthouse",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-little-tub",
@@ -330,7 +364,16 @@
         "Crowded at midday when the boats come back.",
         "The stone cairn here marks the northern end of the 900 km Bruce Trail."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 15588,
+          "period": "202512-202611",
+          "title": "MS Chi-Cheemaun",
+          "url": "https://en.wikipedia.org/wiki/MS_Chi-Cheemaun",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-lookout-tower",
@@ -377,7 +420,16 @@
         "The centre opens about May to October.",
         "Come here first: staff know which trails and boats still have room."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 15879,
+          "period": "202512-202611",
+          "title": "Bruce Trail",
+          "url": "https://en.wikipedia.org/wiki/Bruce_Trail",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-singing-sands",
@@ -423,14 +475,23 @@
         "No booking, so it fills by late morning in July and August.",
         "The orchids are best from late May to June."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 10985,
+          "period": "202512-202611",
+          "title": "Bruce Peninsula National Park",
+          "url": "https://en.wikipedia.org/wiki/Bruce_Peninsula_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "tobermory-fish-chip-place",
       "name": "The Fish & Chip Place",
       "kind": "eat",
-      "lat": 45.2532,
-      "lon": -81.6655,
+      "lat": 45.2546,
+      "lon": -81.66332,
       "wiki": "Fish and chips",
       "summary": "Local whitefish, fried crisp, on a deck by the harbour.",
       "expect": "Seasonal, with a line at lunch.",
@@ -470,7 +531,6 @@
         "Seasonal, with a line at lunch.",
         "Eat at 11:30 or after two."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Fish and chips",
       "mustOrder": [
@@ -546,8 +606,8 @@
       "id": "tobermory-little-cove-bakery",
       "name": "Little Cove Bakery",
       "kind": "eat",
-      "lat": 45.244,
-      "lon": -81.642,
+      "lat": 45.23097,
+      "lon": -81.6308,
       "wiki": "Butter tart",
       "summary": "A small bakery just outside the village, with butter tarts and bread for the trail.",
       "expect": "Sells out.",
@@ -587,7 +647,6 @@
         "Sells out.",
         "Go before the Grotto, not after."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Bakery",
       "mustOrder": [
@@ -601,5 +660,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q7811572"
 }

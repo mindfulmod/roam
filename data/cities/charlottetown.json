@@ -93,8 +93,8 @@
       "id": "charlottetown-province-house",
       "name": "Province House",
       "kind": "see",
-      "lat": 46.2347,
-      "lon": -63.1257,
+      "lat": 46.23493,
+      "lon": -63.12608,
       "wiki": "Province House (Prince Edward Island)",
       "summary": "The stone building where the talks that made Canada began in 1864. It reopened on 24 October 2026 after a twelve-year restoration.",
       "expect": "Hours are still settling after the reopening, so check first.",
@@ -135,7 +135,16 @@
         "Hours are still settling after the reopening, so check first.",
         "Stand in the Confederation Chamber upstairs."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 6347,
+          "period": "202512-202611",
+          "title": "Province House (Prince Edward Island)",
+          "url": "https://en.wikipedia.org/wiki/Province_House_(Prince_Edward_Island)",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q2113954"
     },
     {
       "id": "charlottetown-green-gables",
@@ -190,8 +199,8 @@
       "id": "charlottetown-cavendish-beach",
       "name": "Cavendish cliffs and beaches",
       "kind": "see",
-      "lat": 46.5,
-      "lon": -63.405,
+      "lat": 46.41667,
+      "lon": -63.075,
       "wiki": "Prince Edward Island National Park",
       "summary": "Red sandstone cliffs, dunes and long pale beaches on warm summer sea, all in a thin national park along the coast road.",
       "expect": "A park pass is needed in summer. The sea is warm from July to early September.",
@@ -231,8 +240,16 @@
         "A park pass is needed in summer. The sea is warm from July to early September.",
         "Drive the Gulf Shore Parkway slowly, and stop at every pull-in."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 6813,
+          "period": "202512-202611",
+          "title": "Prince Edward Island National Park",
+          "url": "https://en.wikipedia.org/wiki/Prince_Edward_Island_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "charlottetown-anne-musical",
@@ -279,14 +296,23 @@
         "Summer only, and not on every year: check the programme.",
         "Matinees are good for families."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 9396,
+          "period": "202512-202611",
+          "title": "Anne of Green Gables: The Musical",
+          "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables%3A_The_Musical",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "charlottetown-victoria-row",
       "name": "Victoria Row and the old streets",
       "kind": "see",
-      "lat": 46.2338,
-      "lon": -63.1262,
+      "lat": 46.2341,
+      "lon": -63.1265,
       "wiki": "Victoria Row",
       "summary": "A car-free brick street of cafés and small shops, with live music on summer evenings. The lanes around it are lined with painted wooden houses.",
       "expect": "Quiet outside summer.",
@@ -326,14 +352,23 @@
         "Quiet outside summer.",
         "Look for Great George Street, the prettiest of all."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1496,
+          "period": "202512-202611",
+          "title": "Victoria Row",
+          "url": "https://en.wikipedia.org/wiki/Victoria_Row",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q28232699"
     },
     {
       "id": "charlottetown-basilica",
       "name": "St. Dunstan's Basilica",
       "kind": "see",
-      "lat": 46.2328,
-      "lon": -63.1236,
+      "lat": 46.2336,
+      "lon": -63.1254,
       "wiki": "St. Dunstan's Basilica",
       "summary": "Tall twin spires of pale stone that you can see from all over the harbour, with a bright fan-vaulted ceiling inside.",
       "expect": "Open between services.",
@@ -373,14 +408,23 @@
         "Open between services.",
         "Look up: the ceiling is the surprise."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 4611,
+          "period": "202512-202611",
+          "title": "St. Dunstan's Basilica",
+          "url": "https://en.wikipedia.org/wiki/St._Dunstan's_Basilica",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q7587773"
     },
     {
       "id": "charlottetown-victoria-park",
       "name": "Victoria Park boardwalk",
       "kind": "see",
-      "lat": 46.227,
-      "lon": -63.137,
+      "lat": 46.2293,
+      "lon": -63.13647,
       "wiki": "Victoria Park (Charlottetown)",
       "summary": "A wooden walk along the harbour, past old cannon, a white mansion and people flying kites.",
       "expect": "Windy in spring and autumn.",
@@ -419,15 +463,14 @@
       "tradeoffs": [
         "Windy in spring and autumn.",
         "Come at sunset with an ice cream."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "charlottetown-water-prince",
       "name": "Water Prince Corner Shop",
       "kind": "eat",
-      "lat": 46.2322,
-      "lon": -63.1221,
+      "lat": 46.23393,
+      "lon": -63.12219,
       "wiki": "Lobster roll",
       "summary": "A little blue corner shop that turned into the town's favourite place for lobster and chowder.",
       "expect": "Warm months only, with a line at dinner.",
@@ -467,7 +510,6 @@
         "Warm months only, with a line at dinner.",
         "Come at three in the afternoon."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Seafood",
       "mustOrder": [
@@ -485,8 +527,8 @@
       "id": "charlottetown-claddagh",
       "name": "Claddagh Oyster House",
       "kind": "eat",
-      "lat": 46.2333,
-      "lon": -63.124,
+      "lat": 46.23378,
+      "lon": -63.12592,
       "wiki": "Oyster",
       "summary": "A smart room for island oysters, opened while you watch, with fish and steak to follow.",
       "expect": "The priciest seafood in town.",
@@ -525,7 +567,6 @@
         "The priciest seafood in town.",
         "Sit at the bar and ask which bay each oyster is from."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Oysters and fish",
       "mustOrder": [
@@ -543,8 +584,8 @@
       "id": "charlottetown-gahan",
       "name": "The Gahan House",
       "kind": "eat",
-      "lat": 46.2334,
-      "lon": -63.1243,
+      "lat": 46.23344,
+      "lon": -63.12585,
       "wiki": "Craft beer",
       "summary": "A brewpub in a brick house that was once a convent school, warm and busy all year.",
       "expect": "Loud at weekends.",
@@ -583,7 +624,6 @@
         "Loud at weekends.",
         "One of the best choices in winter, when much else is closed."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Brewpub",
       "mustOrder": [
@@ -656,5 +696,7 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q2127"
 }

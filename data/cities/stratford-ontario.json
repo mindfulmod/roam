@@ -107,8 +107,8 @@
       "id": "stratford-ontario-festival-theatre",
       "name": "Stratford Festival",
       "kind": "see",
-      "lat": 43.3754,
-      "lon": -80.9676,
+      "lat": 43.37434,
+      "lon": -80.96847,
       "wiki": "Stratford Festival",
       "summary": "Shakespeare, musicals and new plays on four stages, led by the tent-shaped Festival Theatre with its famous stage pushed out into the audience.",
       "expect": "The 2027 season, its 75th, runs 28 April to 28 November.",
@@ -149,7 +149,16 @@
         "The 2027 season, its 75th, runs 28 April to 28 November.",
         "No seat is far from the stage, so the cheaper ones are fine."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 29851,
+          "period": "202512-202611",
+          "title": "Stratford Festival",
+          "url": "https://en.wikipedia.org/wiki/Stratford_Festival",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q367149"
     },
     {
       "id": "stratford-ontario-avon-river",
@@ -195,14 +204,23 @@
         "The swans spend winter indoors and are paraded back to the river in early spring.",
         "Cross the little bridge to Tom Patterson Island for the best picnic spot."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3223,
+          "period": "202512-202611",
+          "title": "Avon River (Ontario)",
+          "url": "https://en.wikipedia.org/wiki/Avon_River_(Ontario)",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "stratford-ontario-tom-patterson",
       "name": "Tom Patterson Theatre",
       "kind": "see",
-      "lat": 43.3737,
-      "lon": -80.9747,
+      "lat": 43.3735,
+      "lon": -80.9778,
       "wiki": "Tom Patterson Theatre",
       "summary": "A low, curving theatre of bronze and glass that follows the bend of the river. It opened in 2022, and the building is a sight of its own.",
       "expect": "Inside areas open around show times.",
@@ -242,14 +260,23 @@
         "Inside areas open around show times.",
         "Walk past after dark, when the glass glows on the water."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3266,
+          "period": "202512-202611",
+          "title": "Tom Patterson Theatre",
+          "url": "https://en.wikipedia.org/wiki/Tom_Patterson_Theatre",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q125314835"
     },
     {
       "id": "stratford-ontario-shakespearean-gardens",
       "name": "Shakespearean Gardens",
       "kind": "see",
-      "lat": 43.3712,
-      "lon": -80.9857,
+      "lat": 43.37195,
+      "lon": -80.98515,
       "wiki": "Shakespearean Gardens",
       "summary": "A small walled garden beside the river, planted with the herbs and flowers named in the plays, around an old mill chimney.",
       "expect": "Best from late May to September.",
@@ -288,15 +315,14 @@
       "tradeoffs": [
         "Best from late May to September.",
         "Look for the little signs that match each plant to its line."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "stratford-ontario-perth-museum",
       "name": "Stratford Perth Museum",
       "kind": "see",
-      "lat": 43.379,
-      "lon": -81.019,
+      "lat": 43.38408,
+      "lon": -81.01307,
       "wiki": "Stratford Perth Museum",
       "summary": "A friendly local museum on the edge of town, with railway and theatre history and a whole room on Justin Bieber, who grew up here.",
       "expect": "Open daily 10 to 4. Adults $15.",
@@ -336,15 +362,14 @@
       "tradeoffs": [
         "Open daily 10 to 4. Adults $15.",
         "It is about 3 km from the centre: go by bike or car."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "stratford-ontario-st-marys",
       "name": "St. Marys, the stone town",
       "kind": "see",
-      "lat": 43.259,
-      "lon": -81.141,
+      "lat": 43.25833,
+      "lon": -81.13333,
       "wiki": "St. Marys, Ontario",
       "summary": "A small town of pale limestone buildings, waterfalls and old railway bridges, with a flooded quarry that is one of the biggest outdoor swimming pools in Canada.",
       "expect": "The quarry opens for swimming only in summer.",
@@ -384,8 +409,17 @@
         "The quarry opens for swimming only in summer.",
         "Walk the old railway bridge over the Thames for the view."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 20102,
+          "period": "202512-202611",
+          "title": "St. Marys, Ontario",
+          "url": "https://en.wikipedia.org/wiki/St._Marys%2C_Ontario",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q2542731"
     },
     {
       "id": "stratford-ontario-chocolate-trail",
@@ -433,7 +467,16 @@
         "About $40 for six vouchers. They work on different days.",
         "Two people can share one trail and still be full."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 518337,
+          "period": "202512-202611",
+          "title": "Chocolate",
+          "url": "https://en.wikipedia.org/wiki/Chocolate",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "stratford-ontario-bijou",
@@ -669,5 +712,7 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q740756"
 }

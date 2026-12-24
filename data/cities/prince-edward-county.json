@@ -111,8 +111,8 @@
       "id": "prince-edward-county-sandbanks",
       "name": "Sandbanks Provincial Park",
       "kind": "see",
-      "lat": 43.9089,
-      "lon": -77.2406,
+      "lat": 43.9,
+      "lon": -77.26667,
       "wiki": "Sandbanks Provincial Park",
       "summary": "Some of the largest freshwater dunes in the world, with three long sandy beaches and warm, shallow water.",
       "expect": "Day passes sell out on summer weekends; about $21 a car. Day use runs from late April to late October.",
@@ -152,14 +152,23 @@
         "Day passes sell out on summer weekends; about $21 a car. Day use runs from late April to late October.",
         "Book the permit online before you drive. Dunes Beach is for climbing sand, Outlet Beach for small children."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 11339,
+          "period": "202512-202611",
+          "title": "Sandbanks Provincial Park",
+          "url": "https://en.wikipedia.org/wiki/Sandbanks_Provincial_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q2220474"
     },
     {
       "id": "prince-edward-county-lake-on-the-mountain",
       "name": "Lake on the Mountain",
       "kind": "see",
-      "lat": 44.0397,
-      "lon": -77.0561,
+      "lat": 44.034,
+      "lon": -77.059,
       "wiki": "Lake on the Mountain Provincial Park",
       "summary": "A round green lake on top of a cliff, 60 metres above Lake Ontario, with no stream that anyone can see feeding it. Across the road is a wide view over the bay.",
       "expect": "Small and free; parking may be charged.",
@@ -199,7 +208,16 @@
         "Small and free; parking may be charged.",
         "Have a drink on the terrace of the inn across the road."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2637,
+          "period": "202512-202611",
+          "title": "Lake on the Mountain Provincial Park",
+          "url": "https://en.wikipedia.org/wiki/Lake_on_the_Mountain_Provincial_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q6478677"
     },
     {
       "id": "prince-edward-county-wineries",
@@ -246,7 +264,16 @@
         "Tastings about $10 to $25. Many close midweek in winter.",
         "Pick two or three in Hillier, where they sit close together."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 676,
+          "period": "202512-202611",
+          "title": "Prince Edward County wine",
+          "url": "https://en.wikipedia.org/wiki/Prince_Edward_County_wine",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "prince-edward-county-oeno-garden",
@@ -293,14 +320,23 @@
         "Open air, so dress for the wind.",
         "Pair it with a pizza at the winery next door."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 6607,
+          "period": "202512-202611",
+          "title": "Sculpture garden",
+          "url": "https://en.wikipedia.org/wiki/Sculpture_garden",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "prince-edward-county-base31",
       "name": "Base31",
       "kind": "see",
-      "lat": 43.989,
-      "lon": -77.139,
+      "lat": 43.98917,
+      "lon": -77.13917,
       "wiki": "Picton Airport",
       "summary": "A Second World War air training base with its rows of wooden huts still standing, now filled with galleries, concerts and food in summer.",
       "expect": "The big programme runs from late spring to early autumn.",
@@ -340,14 +376,22 @@
         "The big programme runs from late spring to early autumn.",
         "The old hangars are worth a look even with nothing on."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1106,
+          "period": "202512-202611",
+          "title": "Picton Airport",
+          "url": "https://en.wikipedia.org/wiki/Picton_Airport",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "prince-edward-county-wellington",
       "name": "Wellington and its beach",
       "kind": "see",
-      "lat": 43.9525,
-      "lon": -77.35,
+      "lat": 43.95222,
+      "lon": -77.35056,
       "wiki": "Wellington, Ontario",
       "summary": "A lakeside village with a boardwalk, a pebbly beach, a Saturday market and shops in old stone houses.",
       "expect": "The water is colder and rougher here than at Sandbanks.",
@@ -387,14 +431,23 @@
         "The water is colder and rougher here than at Sandbanks.",
         "Walk the boardwalk at sunset."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 8762,
+          "period": "202512-202611",
+          "title": "Wellington, Ontario",
+          "url": "https://en.wikipedia.org/wiki/Wellington%2C_Ontario",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q7981305"
     },
     {
       "id": "prince-edward-county-bocado",
       "name": "Bocado",
       "kind": "eat",
-      "lat": 44.008,
-      "lon": -77.1405,
+      "lat": 44.0079,
+      "lon": -77.14017,
       "wiki": "Tapas",
       "summary": "A warm, noisy Spanish room on Picton's main street, good for sharing everything.",
       "expect": "Busy every weekend night.",
@@ -434,7 +487,6 @@
         "Busy every weekend night.",
         "Sit at the bar if there are no tables."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Spanish small plates",
       "mustOrder": [
@@ -452,8 +504,8 @@
       "id": "prince-edward-county-flame-smith",
       "name": "Flame + Smith",
       "kind": "eat",
-      "lat": 43.9862,
-      "lon": -77.229,
+      "lat": 43.99054,
+      "lon": -77.21885,
       "wiki": "Wood-fired oven",
       "summary": "Almost everything here is cooked over burning wood, from fish to carrots, with County wine to match.",
       "expect": "Closed some days outside summer.",
@@ -493,7 +545,6 @@
         "Closed some days outside summer.",
         "Watch the fire from the counter seats."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Cooked over fire",
       "mustOrder": [
@@ -625,5 +676,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q385085"
 }

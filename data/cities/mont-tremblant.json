@@ -179,8 +179,8 @@
       "id": "mont-tremblant-gondola",
       "name": "Gondola to the summit",
       "kind": "see",
-      "lat": 46.223,
-      "lon": -74.56,
+      "lat": 46.24889,
+      "lon": -74.55944,
       "wiki": "Mont Tremblant",
       "summary": "A gondola ride to the 875-metre top, with lakes and hills to the horizon. It is at its finest when the maples turn.",
       "expect": "From about $33 return in summer and $48 in winter, before tax. Closed between seasons.",
@@ -221,7 +221,15 @@
         "From about $33 return in summer and $48 in winter, before tax. Closed between seasons.",
         "In summer you can walk up and ride down for much less."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 8376,
+          "period": "202512-202611",
+          "title": "Mont Tremblant",
+          "url": "https://en.wikipedia.org/wiki/Mont_Tremblant",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "mont-tremblant-skiing",
@@ -316,7 +324,16 @@
         "Day entry about $10 for an adult. A via ferrata, a cable climb on the cliffs, runs late May to mid-October.",
         "Start with La Roche lookout for the view along Lac Monroe."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4369,
+          "period": "202512-202611",
+          "title": "Mont-Tremblant National Park",
+          "url": "https://en.wikipedia.org/wiki/Mont-Tremblant_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "mont-tremblant-petit-train",
@@ -369,8 +386,8 @@
       "id": "mont-tremblant-lake-cruise",
       "name": "Lac Tremblant cruise",
       "kind": "see",
-      "lat": 46.212,
-      "lon": -74.596,
+      "lat": 46.24667,
+      "lon": -74.635,
       "wiki": "Lac Tremblant",
       "summary": "An hour on a long, dark, narrow lake, past grand cottages and under the ski hill.",
       "expect": "Warm months only; adults about $35 before tax.",
@@ -410,7 +427,16 @@
         "Warm months only; adults about $35 before tax.",
         "Take the late boat, when the wind drops."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1931,
+          "period": "202512-202611",
+          "title": "Lake Tremblant",
+          "url": "https://en.wikipedia.org/wiki/Lake_Tremblant",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q18549860"
     },
     {
       "id": "mont-tremblant-scandinave",
@@ -458,14 +484,23 @@
         "From about $105 plus tax, more at weekends and holidays.",
         "Go on a weekday evening in snow."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 62557,
+          "period": "202512-202611",
+          "title": "Finnish sauna",
+          "url": "https://en.wikipedia.org/wiki/Finnish_sauna",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "mont-tremblant-la-diable",
       "name": "Microbrasserie La Diable",
       "kind": "eat",
-      "lat": 46.211,
-      "lon": -74.5847,
+      "lat": 46.21158,
+      "lon": -74.58584,
       "wiki": "Craft beer",
       "summary": "A wooden house in the village that brews its own beer and serves burgers and sausages by the fire.",
       "expect": "No bookings at busy times.",
@@ -505,7 +540,6 @@
         "No bookings at busy times.",
         "Go before six."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Brewpub",
       "mustOrder": [
@@ -523,8 +557,8 @@
       "id": "mont-tremblant-maison-crepe",
       "name": "La Maison de la Crêpe",
       "kind": "eat",
-      "lat": 46.2106,
-      "lon": -74.5852,
+      "lat": 46.21195,
+      "lon": -74.58609,
       "wiki": "Crêpe",
       "summary": "Sweet and savoury crêpes from breakfast on, good with children and easy on the budget for a ski town.",
       "expect": "Lines at breakfast.",
@@ -564,7 +598,6 @@
         "Lines at breakfast.",
         "Go late morning."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Crêpes",
       "mustOrder": [
@@ -582,8 +615,8 @@
       "id": "mont-tremblant-beavertails",
       "name": "BeaverTails",
       "kind": "eat",
-      "lat": 46.2103,
-      "lon": -74.5849,
+      "lat": 46.21317,
+      "lon": -74.5855,
       "wiki": "BeaverTails",
       "summary": "Hot, flat, stretched dough with sugar and cinnamon, eaten outside with cold hands.",
       "expect": "Very sweet.",
@@ -623,7 +656,6 @@
         "Very sweet.",
         "One is enough for two."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Fried dough",
       "mustOrder": [
@@ -695,5 +727,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q142082"
 }

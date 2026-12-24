@@ -153,8 +153,8 @@
       "id": "niagara-on-the-lake-fort-george",
       "name": "Fort George",
       "kind": "see",
-      "lat": 43.2506,
-      "lon": -79.0613,
+      "lat": 43.25083,
+      "lon": -79.06111,
       "wiki": "Fort George, Ontario",
       "summary": "A rebuilt wooden fort from the War of 1812, with guides in uniform, musket firing and a view across the river to the American fort.",
       "expect": "Adults $14.75 and parking $9.50 in 2026. Days are short outside summer, so check first.",
@@ -194,14 +194,23 @@
         "Adults $14.75 and parking $9.50 in 2026. Days are short outside summer, so check first.",
         "Walk here from town to skip the parking fee."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 10189,
+          "period": "202512-202611",
+          "title": "Fort George, Ontario",
+          "url": "https://en.wikipedia.org/wiki/Fort_George%2C_Ontario",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q912646"
     },
     {
       "id": "niagara-on-the-lake-shaw-festival",
       "name": "Shaw Festival",
       "kind": "see",
-      "lat": 43.2523,
-      "lon": -79.0677,
+      "lat": 43.25214,
+      "lon": -79.06753,
       "wiki": "Shaw Festival",
       "summary": "One of Canada's big theatre companies, with musicals, comedies and classics on several stages from spring to Christmas.",
       "expect": "The 2027 season runs 31 March to 23 December. The old Royal George Theatre is being rebuilt until 2028.",
@@ -242,7 +251,15 @@
         "The 2027 season runs 31 March to 23 December. The old Royal George Theatre is being rebuilt until 2028.",
         "Book weekday matinees for the easiest seats, and eat before 6 pm."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 7863,
+          "period": "202512-202611",
+          "title": "Shaw Festival",
+          "url": "https://en.wikipedia.org/wiki/Shaw_Festival",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "niagara-on-the-lake-river-path",
@@ -289,14 +306,23 @@
         "About 12 km each way to Queenston; the last part climbs.",
         "Rent a bike in town and turn back at McFarland House if the day is hot."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3535,
+          "period": "202512-202611",
+          "title": "Niagara Parkway",
+          "url": "https://en.wikipedia.org/wiki/Niagara_Parkway",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "niagara-on-the-lake-queenston-heights",
       "name": "Brock's Monument, Queenston Heights",
       "kind": "see",
-      "lat": 43.16,
-      "lon": -79.0531,
+      "lat": 43.16014,
+      "lon": -79.05306,
       "wiki": "Brock's Monument",
       "summary": "A tall stone column on a wooded hill above the river, where a battle in 1812 was won and its general was lost.",
       "expect": "The stairs inside open only in the warm months; the park is always open.",
@@ -336,14 +362,23 @@
         "The stairs inside open only in the warm months; the park is always open.",
         "The lawn behind the column has the long view down the river to the lake."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 10010,
+          "period": "202512-202611",
+          "title": "Brock's Monument",
+          "url": "https://en.wikipedia.org/wiki/Brock's_Monument",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q4972688"
     },
     {
       "id": "niagara-on-the-lake-fort-mississauga",
       "name": "Fort Mississauga and the lakeshore",
       "kind": "see",
-      "lat": 43.2614,
-      "lon": -79.0766,
+      "lat": 43.26167,
+      "lon": -79.07667,
       "wiki": "Fort Mississauga",
       "summary": "A small star-shaped fort of earth and brick, alone on a point where the river opens into the lake. The path crosses one of the oldest golf courses in North America.",
       "expect": "Free, and usually empty. Watch for golf balls on the path.",
@@ -383,7 +418,16 @@
         "Free, and usually empty. Watch for golf balls on the path.",
         "Go for sunset: on a clear evening you can see the Toronto skyline across the water."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3253,
+          "period": "202512-202611",
+          "title": "Fort Mississauga",
+          "url": "https://en.wikipedia.org/wiki/Fort_Mississauga",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q5471687"
     },
     {
       "id": "niagara-on-the-lake-wineries",
@@ -430,14 +474,23 @@
         "Tastings usually cost $15 to $40. Driving after tasting is a serious offence.",
         "Two or three wineries make a good afternoon. More is a blur."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 13716,
+          "period": "202512-202611",
+          "title": "Niagara Peninsula",
+          "url": "https://en.wikipedia.org/wiki/Niagara_Peninsula",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "niagara-on-the-lake-treadwell",
       "name": "Treadwell",
       "kind": "eat",
-      "lat": 43.2551,
-      "lon": -79.073,
+      "lat": 43.25625,
+      "lon": -79.0745,
       "wiki": "Farm-to-table",
       "summary": "A calm dining room on Queen Street that cooks what the farms nearby bring in, with one of the deepest lists of Ontario wine anywhere.",
       "expect": "Expensive, and full on theatre nights.",
@@ -477,7 +530,6 @@
         "Expensive, and full on theatre nights.",
         "Lunch on the patio costs less than dinner."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Farm-to-table Canadian",
       "mustOrder": [
@@ -667,5 +719,7 @@
         "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q448372"
 }

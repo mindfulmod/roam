@@ -112,7 +112,7 @@
       "id": "huntsville-algonquin-algonquin-lookout",
       "name": "Algonquin Lookout Trail",
       "kind": "see",
-      "lat": 45.564,
+      "lat": 45.8,
       "lon": -78.4,
       "wiki": "Algonquin Provincial Park",
       "summary": "A short, steep loop to an open cliff above endless forest. In autumn it is all red and gold.",
@@ -154,15 +154,24 @@
         "A car permit is $21 a day, sold online up to 5 days ahead. Autumn weekends sell out.",
         "Come Monday to Thursday in leaf season, and before 10 am."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 40090,
+          "period": "202512-202611",
+          "title": "Algonquin Provincial Park",
+          "url": "https://en.wikipedia.org/wiki/Algonquin_Provincial_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q1543478"
     },
     {
       "id": "huntsville-algonquin-canoe-lake",
       "name": "Canoe Lake",
       "kind": "see",
-      "lat": 45.539,
-      "lon": -78.712,
+      "lat": 45.54889,
+      "lon": -78.71778,
       "wiki": "Canoe Lake (Nipissing District)",
       "summary": "Rent a red canoe and paddle out to the monument to the painter Tom Thomson, who died here in 1917 and never quite left.",
       "expect": "Rentals run about May to October. Windy afternoons are hard work.",
@@ -202,15 +211,24 @@
         "Rentals run about May to October. Windy afternoons are hard work.",
         "Start early, when the lake is flat and the loons call."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3280,
+          "period": "202512-202611",
+          "title": "Canoe Lake (Nipissing District)",
+          "url": "https://en.wikipedia.org/wiki/Canoe_Lake_(Nipissing_District)",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q5032907"
     },
     {
       "id": "huntsville-algonquin-arrowhead",
       "name": "Arrowhead Provincial Park",
       "kind": "see",
-      "lat": 45.391,
-      "lon": -79.214,
+      "lat": 45.39167,
+      "lon": -79.19861,
       "wiki": "Arrowhead Provincial Park",
       "summary": "A river bend shaped like a horseshoe, a small waterfall and a sandy lake in summer. In winter, a 1.3 km ice trail winds through the pines, lit by torches on some nights.",
       "expect": "$21 a car. The ice trail usually opens in January, and weekends sell out.",
@@ -251,7 +269,16 @@
         "$21 a car. The ice trail usually opens in January, and weekends sell out.",
         "The Big Bend lookout is five minutes from the car park."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1472,
+          "period": "202512-202611",
+          "title": "Arrowhead Provincial Park",
+          "url": "https://en.wikipedia.org/wiki/Arrowhead_Provincial_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q4796180"
     },
     {
       "id": "huntsville-algonquin-lions-lookout",
@@ -344,7 +371,16 @@
         "Free, and an easy hour.",
         "Pick up a mural map at the visitor centre."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 78663,
+          "period": "202512-202611",
+          "title": "Group of Seven (artists)",
+          "url": "https://en.wikipedia.org/wiki/Group_of_Seven_(artists)",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "huntsville-algonquin-heritage-place",
@@ -397,8 +433,8 @@
       "id": "huntsville-algonquin-dorset-tower",
       "name": "Dorset Lookout Tower",
       "kind": "see",
-      "lat": 45.248,
-      "lon": -78.902,
+      "lat": 45.24472,
+      "lon": -78.89389,
       "wiki": "Dorset, Ontario",
       "summary": "A 30-metre fire tower with open metal stairs and a view over lakes and hills in every direction.",
       "expect": "Warm months only, with a small fee per car. Not for people who dislike heights.",
@@ -437,8 +473,17 @@
         "Warm months only, with a small fee per car. Not for people who dislike heights.",
         "Get there at opening time in leaf season."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4757,
+          "period": "202512-202611",
+          "title": "Dorset, Ontario",
+          "url": "https://en.wikipedia.org/wiki/Dorset%2C_Ontario",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q5298824"
     },
     {
       "id": "huntsville-algonquin-little-place",
@@ -617,5 +662,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q1024091"
 }

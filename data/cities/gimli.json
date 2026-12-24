@@ -112,8 +112,8 @@
       "id": "gimli-viking-statue",
       "name": "Viking statue",
       "kind": "see",
-      "lat": 50.6345,
-      "lon": -96.9862,
+      "lat": 50.62976,
+      "lon": -96.9868,
       "wiki": "Gimli Viking Statue",
       "summary": "A 4.5-metre Viking who has looked out over the lake since 1967, now in a small park with a garden of stones and stories.",
       "expect": "Two minutes, or twenty with the signs.",
@@ -152,8 +152,7 @@
       "tradeoffs": [
         "Two minutes, or twenty with the signs.",
         "Early light falls on his face."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "gimli-harbour-wall",
@@ -200,14 +199,23 @@
         "Windy, and icy in winter.",
         "Walk to the very end at sunset, when the boats are in."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 76659,
+          "period": "202512-202611",
+          "title": "Lake Winnipeg",
+          "url": "https://en.wikipedia.org/wiki/Lake_Winnipeg",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "gimli-beach",
       "name": "Gimli Beach",
       "kind": "see",
-      "lat": 50.635,
-      "lon": -96.9845,
+      "lat": 50.63557,
+      "lon": -96.98402,
       "wiki": "Lake Winnipeg",
       "summary": "Soft sand and shallow, warm water beside the town, on a lake so big you cannot see across.",
       "expect": "Very busy on hot weekends and during the August festival. Check for algae notices in late summer.",
@@ -245,15 +253,14 @@
       "tradeoffs": [
         "Very busy on hot weekends and during the August festival. Check for algae notices in late summer.",
         "Walk north for space."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "gimli-new-iceland-museum",
       "name": "New Iceland Heritage Museum",
       "kind": "see",
-      "lat": 50.6313,
-      "lon": -96.9876,
+      "lat": 50.63083,
+      "lon": -96.985,
       "wiki": "New Iceland Heritage Museum",
       "summary": "The story of the Icelanders who landed here in the autumn of 1875, just before a terrible winter, and built a small republic of their own.",
       "expect": "Small; about $7. Open all year.",
@@ -293,14 +300,23 @@
         "Small; about $7. Open all year.",
         "Ask about the Icelandic festival costumes."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 515,
+          "period": "202512-202611",
+          "title": "New Iceland Heritage Museum",
+          "url": "https://en.wikipedia.org/wiki/New_Iceland_Heritage_Museum",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q7008926"
     },
     {
       "id": "gimli-gimli-glider",
       "name": "Gimli Glider exhibit",
       "kind": "see",
-      "lat": 50.6316,
-      "lon": -96.9874,
+      "lat": 50.62889,
+      "lon": -97.04389,
       "wiki": "Gimli Glider",
       "summary": "In 1983 a passenger jet ran out of fuel in mid-air and glided down onto a disused runway here. Everyone lived. This small museum lets you try the landing.",
       "expect": "Summer days mostly; about $7.",
@@ -341,14 +357,23 @@
         "Summer days mostly; about $7.",
         "Try the cockpit simulator."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 327011,
+          "period": "202512-202611",
+          "title": "Gimli Glider",
+          "url": "https://en.wikipedia.org/wiki/Gimli_Glider",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q370555"
     },
     {
       "id": "gimli-narcisse",
       "name": "Narcisse Snake Dens",
       "kind": "see",
-      "lat": 50.7354,
-      "lon": -97.5322,
+      "lat": 50.7339,
+      "lon": -97.52933,
       "wiki": "Narcisse Snake Dens",
       "summary": "Tens of thousands of harmless garter snakes pour out of holes in the ground each spring, the largest gathering of snakes in the world.",
       "expect": "Late April to the third week of May, and again in September. A flat 3 km path.",
@@ -388,15 +413,24 @@
         "Late April to the third week of May, and again in September. A flat 3 km path.",
         "Pick a warm, sunny day around Mother's Day, the peak."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 13650,
+          "period": "202512-202611",
+          "title": "Narcisse Snake Dens",
+          "url": "https://en.wikipedia.org/wiki/Narcisse_Snake_Dens",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q6965639"
     },
     {
       "id": "gimli-hecla",
       "name": "Hecla Island",
       "kind": "see",
-      "lat": 51.165,
-      "lon": -96.67,
+      "lat": 51.09361,
+      "lon": -96.72111,
       "wiki": "Hecla-Grindstone Provincial Park",
       "summary": "A long, quiet island with a restored Icelandic fishing village, two small lighthouses at the end of an easy path, and moose in the marshes.",
       "expect": "A park permit is $9.50 a day per car. Flies are bad in June.",
@@ -437,8 +471,17 @@
         "A park permit is $9.50 a day per car. Flies are bad in June.",
         "Walk the 5 km lighthouse trail, then eat at the harbour."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 3352,
+          "period": "202512-202611",
+          "title": "Hecla-Grindstone Provincial Park",
+          "url": "https://en.wikipedia.org/wiki/Hecla-Grindstone_Provincial_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q1571016"
     },
     {
       "id": "gimli-tergesen",
@@ -550,8 +593,8 @@
       "id": "gimli-ship-plough",
       "name": "Ship & Plough",
       "kind": "eat",
-      "lat": 50.6325,
-      "lon": -96.9885,
+      "lat": 50.63216,
+      "lon": -96.98937,
       "wiki": "Pub food",
       "summary": "A warm little pub near the harbour, with live music on many nights.",
       "expect": "Small, so come early for a table.",
@@ -591,7 +634,6 @@
         "Small, so come early for a table.",
         "Check who is playing."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Pub",
       "mustOrder": [
@@ -722,5 +764,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q1659757"
 }

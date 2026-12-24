@@ -111,8 +111,8 @@
       "id": "wolfville-grand-pre",
       "name": "Grand-Pré",
       "kind": "see",
-      "lat": 45.1094,
-      "lon": -64.3115,
+      "lat": 45.10944,
+      "lon": -64.31028,
       "wiki": "Grand-Pré National Historic Site",
       "summary": "A calm park with a stone memorial church, in the middle of farmland the Acadians won from the sea. In 1755 they were driven out from here. It is a UNESCO World Heritage Site.",
       "expect": "Centre and church open mid-May to mid-October; adults $10. The gardens are open all year.",
@@ -152,14 +152,23 @@
         "Centre and church open mid-May to mid-October; adults $10. The gardens are open all year.",
         "Then drive up to the View Park to see the whole landscape of dykes."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 5554,
+          "period": "202512-202611",
+          "title": "Grand-Pré National Historic Site",
+          "url": "https://en.wikipedia.org/wiki/Grand-Pr%C3%A9_National_Historic_Site",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q2750074"
     },
     {
       "id": "wolfville-cape-split",
       "name": "Cape Split",
       "kind": "see",
-      "lat": 45.296,
-      "lon": -64.473,
+      "lat": 45.33472,
+      "lon": -64.49083,
       "wiki": "Cape Split",
       "summary": "A walk through forest that ends suddenly on a grassy cliff, high above the strongest tides in the world.",
       "expect": "About 13.5 km there and back: 4 to 5 hours. The cliff edges are crumbling, so stay well back.",
@@ -200,7 +209,16 @@
         "About 13.5 km there and back: 4 to 5 hours. The cliff edges are crumbling, so stay well back.",
         "Start before nine, and check tide times: the roaring current at half tide is the show."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 4317,
+          "period": "202512-202611",
+          "title": "Cape Split",
+          "url": "https://en.wikipedia.org/wiki/Cape_Split",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q2937114"
     },
     {
       "id": "wolfville-luckett",
@@ -247,7 +265,16 @@
         "Patio season is about May to October.",
         "Order a glass of Tidal Bay, the local white made for seafood."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 1621,
+          "period": "202512-202611",
+          "title": "Nova Scotia wine",
+          "url": "https://en.wikipedia.org/wiki/Nova_Scotia_wine",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "wolfville-look-off",
@@ -293,7 +320,16 @@
         "Two minutes or twenty; there is no trail.",
         "Stop here on the way to Cape Split."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4352,
+          "period": "202512-202611",
+          "title": "North Mountain (Nova Scotia)",
+          "url": "https://en.wikipedia.org/wiki/North_Mountain_(Nova_Scotia)",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "wolfville-dykes",
@@ -346,8 +382,8 @@
       "id": "wolfville-irving-gardens",
       "name": "Harriet Irving Botanical Gardens",
       "kind": "see",
-      "lat": 45.088,
-      "lon": -64.369,
+      "lat": 45.0866,
+      "lon": -64.3681,
       "wiki": "Harriet Irving Botanical Gardens",
       "summary": "Gardens planted only with the wild plants of this region, with a walled garden, a glasshouse and forest paths.",
       "expect": "Free.",
@@ -386,14 +422,23 @@
         "Free.",
         "The sunroom with its fireplace is a fine place for rain."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 716,
+          "period": "202512-202611",
+          "title": "Harriet Irving Botanical Gardens",
+          "url": "https://en.wikipedia.org/wiki/Harriet_Irving_Botanical_Gardens",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q29467638"
     },
     {
       "id": "wolfville-halls-harbour",
       "name": "Hall's Harbour",
       "kind": "see",
-      "lat": 45.201,
-      "lon": -64.62,
+      "lat": 45.20083,
+      "lon": -64.61889,
       "wiki": "Hall's Harbour, Nova Scotia",
       "summary": "A fishing cove where boats float beside the wharf at high tide and sit on the sea floor at low tide. The lobster pound cooks what you pick.",
       "expect": "The lobster pound runs in the warm months.",
@@ -433,14 +478,23 @@
         "The lobster pound runs in the warm months.",
         "Time it for low tide, eat, and watch the water come back."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2458,
+          "period": "202512-202611",
+          "title": "Halls Harbour",
+          "url": "https://en.wikipedia.org/wiki/Halls_Harbour",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q5642531"
     },
     {
       "id": "wolfville-troy",
       "name": "Troy",
       "kind": "eat",
-      "lat": 45.0915,
-      "lon": -64.3665,
+      "lat": 45.09192,
+      "lon": -64.36419,
       "wiki": "Turkish cuisine",
       "summary": "Grilled meats and fresh small plates on a sunny patio, a favourite in town for years.",
       "expect": "Busy on market days.",
@@ -480,7 +534,6 @@
         "Busy on market days.",
         "Share the starters."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Turkish and Mediterranean",
       "mustOrder": [
@@ -498,8 +551,8 @@
       "id": "wolfville-church-brewing",
       "name": "The Church Brewing Co.",
       "kind": "eat",
-      "lat": 45.0905,
-      "lon": -64.356,
+      "lat": 45.09162,
+      "lon": -64.35815,
       "wiki": "Craft beer",
       "summary": "A tall stone church turned brewery, with beer tanks where the altar was and bands at weekends.",
       "expect": "Loud on music nights.",
@@ -539,7 +592,6 @@
         "Loud on music nights.",
         "Sit upstairs in the gallery."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Brewpub",
       "mustOrder": [
@@ -671,5 +723,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q475953"
 }

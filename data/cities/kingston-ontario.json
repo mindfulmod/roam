@@ -122,8 +122,8 @@
       "id": "kingston-ontario-fort-henry",
       "name": "Fort Henry",
       "kind": "see",
-      "lat": 44.2303,
-      "lon": -76.4597,
+      "lat": 44.23026,
+      "lon": -76.45968,
       "wiki": "Fort Henry National Historic Site",
       "summary": "A great stone fort above the harbour from the 1830s, with drills, cannon and guards in red and blue.",
       "expect": "Open daily mid-May to early September; adults $20 plus tax in 2026. Autumn has evening events.",
@@ -164,14 +164,23 @@
         "Open daily mid-May to early September; adults $20 plus tax in 2026. Autumn has evening events.",
         "Sunset ceremonies, with music and cannon, are on some Wednesdays in August. Buy those tickets early."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 13268,
+          "period": "202512-202611",
+          "title": "Fort Henry National Historic Site",
+          "url": "https://en.wikipedia.org/wiki/Fort_Henry_National_Historic_Site",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q1185336"
     },
     {
       "id": "kingston-ontario-kingston-pen",
       "name": "Kingston Penitentiary tour",
       "kind": "see",
-      "lat": 44.2205,
-      "lon": -76.5135,
+      "lat": 44.21944,
+      "lon": -76.51361,
       "wiki": "Kingston Penitentiary",
       "summary": "Canada's oldest and best-known prison, closed in 2013. Former guards join the tour and tell you what it was really like.",
       "expect": "Runs from spring to 31 October. In 2026 the standard 1.5-hour tour cost about $42.",
@@ -212,7 +221,16 @@
         "Runs from spring to 31 October. In 2026 the standard 1.5-hour tour cost about $42.",
         "The 2.5-hour tour adds the hospital and tunnels. Book days ahead in summer."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 65604,
+          "period": "202512-202611",
+          "title": "Kingston Penitentiary",
+          "url": "https://en.wikipedia.org/wiki/Kingston_Penitentiary",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q6413577"
     },
     {
       "id": "kingston-ontario-islands-cruise",
@@ -259,13 +277,22 @@
         "May to early November. In 2026: about $40 for one hour, $60 for three.",
         "The three-hour trip is the one that truly gets in among the islands."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 117112,
+          "period": "202512-202611",
+          "title": "Thousand Islands",
+          "url": "https://en.wikipedia.org/wiki/Thousand_Islands",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "kingston-ontario-city-hall",
       "name": "City Hall and Market Square",
       "kind": "see",
-      "lat": 44.23,
+      "lat": 44.2299,
       "lon": -76.4806,
       "wiki": "Kingston City Hall (Ontario)",
       "summary": "A domed limestone city hall built when Kingston hoped to stay the capital, facing the harbour. Behind it is the oldest public market in Ontario, which turns into a skating rink in winter.",
@@ -306,14 +333,23 @@
         "Market on Tuesday, Thursday and Saturday, about April to November.",
         "In summer, ask about the free tours inside."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2968,
+          "period": "202512-202611",
+          "title": "Kingston City Hall (Ontario)",
+          "url": "https://en.wikipedia.org/wiki/Kingston_City_Hall_(Ontario)",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q6413495"
     },
     {
       "id": "kingston-ontario-wolfe-island",
       "name": "Wolfe Island ferry",
       "kind": "see",
-      "lat": 44.233,
-      "lon": -76.476,
+      "lat": 44.23268,
+      "lon": -76.47839,
       "wiki": "Wolfe Island (Ontario)",
       "summary": "A free 20-minute ferry to a flat, quiet island of farms, windmills and bike roads. The ride itself is the best cheap view of the city.",
       "expect": "It can fill up on summer weekends; people on foot board faster than cars.",
@@ -352,15 +388,14 @@
       "tradeoffs": [
         "It can fill up on summer weekends; people on foot board faster than cars.",
         "Take a bike, or just ride over for lunch and back."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "kingston-ontario-bellevue-house",
       "name": "Bellevue House",
       "kind": "see",
-      "lat": 44.2247,
-      "lon": -76.5046,
+      "lat": 44.22278,
+      "lon": -76.50333,
       "wiki": "Bellevue House",
       "summary": "A cheerful villa in the Italian style where John A. Macdonald, Canada's first prime minister, once lived. The rooms now also tell of the people his laws harmed.",
       "expect": "Adults $10. Open mid-May to mid-October, Thursday to Monday.",
@@ -400,14 +435,23 @@
         "Adults $10. Open mid-May to mid-October, Thursday to Monday.",
         "The garden is free and lovely."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2729,
+          "period": "202512-202611",
+          "title": "Bellevue House",
+          "url": "https://en.wikipedia.org/wiki/Bellevue_House",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q616460"
     },
     {
       "id": "kingston-ontario-queens-lakeshore",
       "name": "Queen's University and the lakeshore",
       "kind": "see",
-      "lat": 44.224,
-      "lon": -76.494,
+      "lat": 44.225,
+      "lon": -76.495,
       "wiki": "Queen's University at Kingston",
       "summary": "Limestone college buildings, big old trees and a waterside path with swimming piers, past the round Murney Tower.",
       "expect": "Students fill it from September to April.",
@@ -447,14 +491,23 @@
         "Students fill it from September to April.",
         "Bring a swimsuit in July: the pier at Breakwater Park is where locals swim."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 120248,
+          "period": "202512-202611",
+          "title": "Queen's University at Kingston",
+          "url": "https://en.wikipedia.org/wiki/Queen's_University_at_Kingston",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q1420038"
     },
     {
       "id": "kingston-ontario-chez-piggy",
       "name": "Chez Piggy",
       "kind": "eat",
-      "lat": 44.2315,
-      "lon": -76.4806,
+      "lat": 44.2311,
+      "lon": -76.48153,
       "wiki": "Bistro",
       "summary": "A 19th-century stone stable with a hidden courtyard, feeding Kingston well since 1979.",
       "expect": "Popular, so book at weekends.",
@@ -494,7 +547,6 @@
         "Popular, so book at weekends.",
         "Ask for the courtyard in summer."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Bistro",
       "mustOrder": [
@@ -512,8 +564,8 @@
       "id": "kingston-ontario-pan-chancho",
       "name": "Pan Chancho Bakery",
       "kind": "eat",
-      "lat": 44.231,
-      "lon": -76.4797,
+      "lat": 44.23115,
+      "lon": -76.4805,
       "wiki": "Bakery",
       "summary": "Good bread, pastries and picnic food, with a café at the back.",
       "expect": "Busy at lunchtime.",
@@ -553,7 +605,6 @@
         "Busy at lunchtime.",
         "Buy lunch here for the ferry or the boat."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Bakery and café",
       "mustOrder": [
@@ -571,8 +622,8 @@
       "id": "kingston-ontario-wooden-heads",
       "name": "Wooden Heads",
       "kind": "eat",
-      "lat": 44.2296,
-      "lon": -76.4796,
+      "lat": 44.22897,
+      "lon": -76.48112,
       "wiki": "Pizza",
       "summary": "Thin pizzas from a wood oven across from the waterfront, in a room that is always full and always cheerful.",
       "expect": "No quiet corners.",
@@ -612,7 +663,6 @@
         "No quiet corners.",
         "Go early with children."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Wood-fired pizza",
       "mustOrder": [
@@ -625,5 +675,7 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q202973"
 }
