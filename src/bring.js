@@ -121,16 +121,24 @@ function brNeeds(o) {
   // The over-65 price is asked for with a photo ID (src/senior.js).
   if (snNeedsId(p)) add('seniorid', 'passport', 'Photo ID, for the over-65 price');
   if (c.manners) for (const w of etWear(p, c)) add(w, ...ET_WEAR[w]);
-  for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c }]))
-    if (r.id === 'swim' || r.id === 'trail' || !c.manners) add(r.id, r.ico, r.title);
+  const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))])),
+    ice = w?.lo <= -2 && p.roof !== 'in';
+  // On ice, the shoes with grip below are the ones to wear.
+  for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c, cold: w?.hi <= 8 }]))
+    if (r.id === 'trail' ? !ice : r.id === 'swim' || !c.manners) add(r.id, r.ico, r.title);
   if (rsBumpy([rsPlace(p)].filter(Boolean)).length)
     add('ride', 'tummy', 'Travel sickness pills or ginger');
   later();
   // Nobody needs a sunhat for the evening.
   const dusk =
     timeRank(p) >= 5 || (o.day === tlToday() && Math.max(nuMins(tlNow()), o.at ?? 0) >= 16.5 * 60);
-  const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))]));
-  if (w?.wet >= 12 && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
+  // Out in the snow an umbrella is no help.
+  const snow = w && w.lo <= 0 && w.hi <= 4;
+  if (snow && p.roof !== 'in') {
+    add('warm', 'shirt', p.night ? 'Your warmest layers' : 'Hat, gloves and a warm layer');
+    if (w.lo <= -2) add('grips', 'walk', 'Shoes with grip for ice');
+  }
+  if (w?.wet >= 12 && !snow && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
   if (w?.hi >= 28 && p.roof !== 'in' && !dusk) {
     add('bottle', 'cup', 'Water');
     add('sunhat', 'sun', 'Hat and sunscreen');

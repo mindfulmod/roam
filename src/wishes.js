@@ -242,7 +242,7 @@ const ASK_COUNTRY = {
   bosnia: 'Bosnia and Herzegovina',
 };
 const ASK_FILL =
-  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friends|from|gentle|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|travel|traveling|travelling|trip|trips|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friend|friends|from|gentle|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|two|travel|traveling|travelling|trip|trips|us|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
 let askCountries = null;
 // Countries with at least two cities here or a route of their own, and the regions there is a
 // route for (src/routes.js), by the plain spelling of the name.
