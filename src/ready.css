@@ -7,6 +7,10 @@
   background: var(--k-fff-s);
   padding: 0 16px;
 }
+/* What comes next, inside, is the card with the lanes at its corner. */
+.rd-today {
+  border-image: var(--edge-ticket);
+}
 .rd-ready > summary,
 .rd-head {
   display: grid;

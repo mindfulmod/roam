@@ -459,6 +459,7 @@ document.addEventListener('keydown', (e) => {
 // Opening a city from a card: the card's photo grows into the page's cover (where the
 // browser supports it and the person has not asked for reduced motion).
 let growFrom = null,
+  tabCross = null,
   lastHash = location.hash;
 // Moving between the main tabs, a road crosses the screen the way the tab moved (left or right)
 // with the new page behind it, while the top bar and tab bar stay put. Other moves keep a short cross-fade.
@@ -485,16 +486,14 @@ window.addEventListener('hashchange', () => {
     const root = document.documentElement;
     root.dataset.slide = to > from ? 'fwd' : 'back';
     // The road between the two pages: an empty strip, painted only while it crosses (motion.css).
-    $('.mv-road')?.remove();
-    const road = document.createElement('i');
-    road.className = 'mv-road';
-    document.body.appendChild(road);
-    const cross = document.startViewTransition(route);
+    // It stays in the page after its first trip: putting it in and out made a slow phone work out
+    // the look of everything on the page again, twice for each tab.
+    if (!$('.mv-road')) document.body.insertAdjacentHTML('beforeend', '<i class="mv-road"></i>');
+    const cross = (tabCross = document.startViewTransition(route));
     // Another tab tapped before this one arrived: its road is called off, which is no error.
     cross.ready.catch(() => {});
     cross.finished.finally(() => {
-      road.remove();
-      if (!$('.mv-road')) delete root.dataset.slide;
+      if (tabCross === cross) delete root.dataset.slide;
     });
     return;
   }

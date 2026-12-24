@@ -11,10 +11,10 @@
   display: flex;
   gap: 4px;
   margin-bottom: 12px;
-  padding: 4px;
+  padding: 5px;
   border: 1px solid var(--line);
-  border-image: var(--edge-card);
-  border-radius: var(--r-card);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
 }
 .jn-seg a {
@@ -22,7 +22,7 @@
   flex: 1;
   place-items: center;
   min-height: 44px;
-  border-radius: 12px;
+  border-radius: 7px;
   color: var(--muted);
   font-weight: 650;
   text-decoration: none;

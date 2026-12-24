@@ -93,7 +93,7 @@
   padding-right: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-image: var(--edge-card);
+  border-image: var(--edge-ticket);
   border-radius: var(--r-card);
   background: var(--white);
 }
@@ -345,4 +345,18 @@
 .sv-move-n .icon {
   width: 16px;
   height: 16px;
+}
+
+/* On the narrowest phones the photo gives way, so a city's name is never cut mid-word. */
+@media (max-width: 359px) {
+  .sv-cover > img,
+  .sv-cover > .nophoto {
+    width: 72px;
+  }
+  .sv-name {
+    padding-left: 10px;
+  }
+  .sv-name strong {
+    font-size: 17px;
+  }
 }
