@@ -42,11 +42,7 @@ test('from Toronto: the long weekend coming up, places by train and car, and the
   assert.match(await page.innerText('.gw-leaf.on'), /Feb[\s\S]*13–15[\s\S]*Family Day/);
   assert.match(await page.innerText('.gw-note'), /No days off/);
   const near = await names(page);
-  assert.deepEqual(near.slice(0, 3), [
-    'niagara-falls',
-    'niagara-on-the-lake',
-    'stratford-ontario',
-  ]);
+  assert.deepEqual(near.slice(0, 3), ['niagara-falls', 'niagara-on-the-lake', 'stratford-ontario']);
   // Every place in reach shows without another tap while there are only a few.
   for (const id of ['kingston-ontario', 'tobermory', 'ottawa', 'montreal'])
     assert.ok(near.includes(id), near.join());
