@@ -1,0 +1,51 @@
+name: Was this asked for
+
+# The first step of every job that works on a branch: did this push itself change the job's files,
+# or did they only come along with a merge of main? (scripts/own-changes.mjs) Without this, taking
+# main into a branch redid main's old photo, cover and weather requests, and their results landed
+# on a pull request that had nothing to do with them, whose checks then had to run again.
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: The same paths as in the calling workflow, separated by spaces
+        type: string
+        required: true
+    outputs:
+      yes:
+        description: "'true' when the job has something to do; always so when started by hand or on a schedule"
+        value: ${{ jobs.asked.outputs.yes }}
+      files:
+        description: The files this push itself changed, separated by spaces
+        value: ${{ jobs.asked.outputs.files }}
+
+permissions:
+  contents: read
+
+jobs:
+  asked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      yes: ${{ steps.look.outputs.yes }}
+      files: ${{ steps.look.outputs.files }}
+    steps:
+      # Every commit's list of files, but not the files themselves: seconds, not minutes.
+      - if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: scripts/own-changes.mjs
+          sparse-checkout-cone-mode: false
+      - id: look
+        env:
+          BEFORE: ${{ github.event.before }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != push ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          set -f
+          files=$(node scripts/own-changes.mjs "$BEFORE" "$GITHUB_SHA" $PATHS | tr '\n' ' ')
+          echo "Changed by this push itself: ${files:-nothing, so there is nothing to do}"
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          if [ -n "$files" ]; then echo "yes=true"; else echo "yes=false"; fi >> "$GITHUB_OUTPUT"

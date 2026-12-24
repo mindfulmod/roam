@@ -20,7 +20,14 @@ concurrency:
   group: identity-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: scripts/refresh-identity.mjs
+
   identity:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

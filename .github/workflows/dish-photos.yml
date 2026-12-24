@@ -16,7 +16,14 @@ concurrency:
   group: dish-photos-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: seeds/dishes/request.json
+
   run:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
