@@ -544,6 +544,7 @@ test('each page opens on its own share of the code', async () => {
       ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/journey/hajj'],
     ],
     ['town', ['#/feed', '#/me', '#/story/japan-sample', '#/account']],
+    ['leaflet', ['#/city/kyoto?tab=arrival', '#/trip', '#/feed']],
   ])
     for (const hash of hashes) {
       const { page, letGo } = await heldPage(hash, script);
@@ -555,14 +556,17 @@ test('each page opens on its own share of the code', async () => {
           !document.querySelector('#app :is(.skel-page, .first-look, #boot)'),
       );
       assert.equal(
-        await page.evaluate((s) => (s === 'own' ? ownDone : codeDone), script),
+        await page.evaluate(
+          (s) => ({ own: ownDone, town: codeDone, leaflet: mapHere() })[s],
+          script,
+        ),
         false,
         `${hash} waited for ${script}.js`,
       );
       assert.doesNotMatch(await page.innerText('#app'), /undefined/);
       // The rest arrives and changes nothing that went wrong before.
       letGo();
-      await page.waitForFunction(() => codeDone && ownDone);
+      await page.waitForFunction(() => codeDone && ownDone && mapHere());
       assert.deepEqual(page.errors, [], hash);
       await page.close();
     }

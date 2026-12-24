@@ -117,13 +117,11 @@ const loadCore = () =>
     : codeJob(
         'core',
         () => {
-          leafletSetup();
           coreDone = true;
           // The header's counts, sign-in face and Trip link use code that has just arrived.
           updateCounts();
         },
         () => scriptLoad(LATE_FILE, true),
-        leafletLoad,
       );
 const loadCode = () =>
   codeDone
@@ -154,12 +152,29 @@ const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those that use both.
 const BOTH_PAGES = ['duel', 'whereto', 'calendar'];
+// Pages whose maps are small, or further down: they draw before the map library is here, and the
+// maps follow (withMap).
+const LATE_MAP_PAGES = [
+  '',
+  'city',
+  'trip',
+  't',
+  'feed',
+  'join',
+  'welcome',
+  'signin',
+  'budget',
+  'guide',
+];
 const pageCodeDone = () =>
-  ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage()));
+  (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
+  (ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage())));
 const loadPageCode = () =>
-  ownPage()
-    ? loadOwn()
-    : Promise.all([loadCode(), BOTH_PAGES.includes(onPage()) ? loadOwn() : null]);
+  Promise.all([
+    ownPage() ? loadOwn() : loadCode(),
+    BOTH_PAGES.includes(onPage()) ? loadOwn() : null,
+    LATE_MAP_PAGES.includes(onPage()) ? null : leafletLoad(),
+  ]);
 // On a page of your own a tap may open a place or a trip, so one made in the moment before that code
 // is here waits for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
 // boxes and folds, which the browser works by itself.
@@ -236,7 +251,8 @@ function loadMore() {
     // Any page that needs the code sooner asks for it itself (loadCode).
     const places = loadPlaces(),
       drawn = lightPage(),
-      code = (drawn ? places.catch(() => {}).then(loadCode) : loadCode()).then(loadOwn);
+      code = (drawn ? places.catch(() => {}).then(loadCode) : loadCode()).then(loadOwn),
+      maps = drawn ? code.then(leafletLoad) : leafletLoad();
     job.p = Promise.all([
       // High priority: every page but home waits on these, so they go ahead of the home photos.
       (drawn ? code : Promise.resolve())
@@ -244,6 +260,7 @@ function loadMore() {
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))),
       places,
       code,
+      maps,
     ]).then(
       ([m]) => {
         mergeMore(m);
@@ -279,7 +296,11 @@ function scriptLoad(src, inTurn = false) {
 }
 // The map library (LEAFLET_FILE) and the feature code the home page does not use (LATE_FILE,
 // see scripts/app-files.mjs) are files of their own in the hosted build.
-const leafletLoad = () => (typeof L !== 'undefined' ? Promise.resolve() : scriptLoad(LEAFLET_FILE));
+const mapHere = () => typeof L !== 'undefined' && LaneDots !== null;
+const leafletLoad = () =>
+  mapHere() ? Promise.resolve() : scriptLoad(LEAFLET_FILE).then(leafletSetup);
+// Draws a map now, or as soon as the library is here; without it the page simply has no map.
+const withMap = (draw) => (mapHere() ? draw() : void leafletLoad().then(draw, () => {}));
 function mergeWords(m, cities) {
   const own = {};
   for (const c of cities) for (const x of c.items) own[x.id] = x;

@@ -114,7 +114,8 @@ function socBaseMap(el, opts) {
 }
 function socCardMap(el) {
   const spec = socSpecs[el.dataset.map];
-  if (!spec || !el.isConnected || el._leaflet_id || typeof L === 'undefined') return;
+  if (!spec || !el.isConnected || el._leaflet_id) return;
+  if (!mapHere()) return withMap(() => socCardMap(el));
   const map = socBaseMap(el, {
     zoomControl: false,
     dragging: false,
