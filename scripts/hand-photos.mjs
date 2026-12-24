@@ -12,6 +12,11 @@
 //      Picked places come off the fill-photos skip list.
 //      Each row starts with the photo the place has now. "quick": true asks only the hand queries,
 //      the place's Wikipedia article and one search, for long lists.
+//      "handOnly": true (with quick) asks only the hand queries of the places that have some; a
+//      query can be "wiki:<English article>" or "cat:<Commons category>".
+//      "named": [placeId, ...] is for long lists of small venues: one search each, and only photos
+//      whose own title, description, categories or tags name the venue and its city are drawn.
+//      Places with no such photo are left off the sheets.
 //   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
@@ -87,10 +92,11 @@ async function imageInfo(files) {
     const batch = todo.slice(i, i + 40);
     const j = await api({
       action: 'query',
-      prop: 'imageinfo',
+      prop: 'imageinfo|coordinates',
+      colimit: 'max',
       iiprop: 'url|size|mime|extmetadata',
       iiurlwidth: '960',
-      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName',
+      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|Categories',
       titles: batch.map((f) => 'File:' + f).join('|'),
     });
     const norm = new Map((j?.query?.normalized || []).map((n) => [n.to, n.from]));
@@ -110,6 +116,10 @@ async function imageInfo(files) {
         license: strip(m.LicenseShortName?.value),
         licenseUrl: m.LicenseUrl?.value || ii.descriptionurl,
         desc: strip(m.ImageDescription?.value || m.ObjectName?.value),
+        text: [p.title, m.ImageDescription?.value, m.ObjectName?.value, m.Categories?.value]
+          .join(' ')
+          .replace(/<[^>]*>/g, ' '),
+        at: p.coordinates?.[0],
       };
       info.set((norm.get(p.title) || p.title).replace(/^File:/, ''), row);
       info.set(row.file, row);
@@ -126,6 +136,17 @@ const usable = (r) =>
   r.width / r.height >= 0.45 &&
   r.width / r.height <= 2.6;
 async function search(q, n = 12) {
+  // "cat:<Commons category>": the photos filed under it.
+  if (q.startsWith('cat:')) {
+    const j = await api({
+      action: 'query',
+      list: 'categorymembers',
+      cmtitle: 'Category:' + q.slice(4),
+      cmtype: 'file',
+      cmlimit: '40',
+    }).catch(() => null);
+    return (j?.query?.categorymembers || []).map((x) => x.title.replace(/^File:/, '')).slice(0, 12);
+  }
   // "wiki:<article>": the photos an English Wikipedia article uses, without Commons' search.
   if (q.startsWith('wiki:')) {
     const url =
@@ -184,6 +205,7 @@ const ovRow = (x) =>
         license: `${OV_LIC[x.license]}${x.license_version && !/^(cc0|pdm)$/.test(x.license) ? ' ' + x.license_version : ''}`,
         licenseUrl: x.license_url || x.foreign_landing_url,
         desc: strip(x.title),
+        text: [x.title, ...(x.tags || []).map((t) => t.name)].join(' '),
         provider: x.provider === 'flickr' ? 'Flickr' : strip(x.source || x.provider || 'Openverse'),
       }
     : null;
@@ -348,6 +370,67 @@ const want =
     : request.candidates || [];
 want.unshift(...(request.extraCandidates || []));
 const cands = {};
+
+// Does a photo's own text name this venue, in this city?
+const words = (t) =>
+  String(t || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f’'`]/g, '')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+const PLAIN = new Set(
+  words(
+    'the a an of and at by in on for with to de del della di da do du des la le les el los las il lo i y e et und der die das restaurant restaurants restaurante ristorante cafe caffe coffee bar house food foods kitchen branch main original shop shops stall stalls near',
+  ),
+);
+const core = (n) =>
+  n
+    .replace(/\s*\(.*?\)/g, '')
+    .split(/ · |, | \/ /)[0]
+    .trim();
+const kmApart = (a, b) =>
+  Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111;
+function names(r, p) {
+  if (!r?.text) return false;
+  const city = words(p.city);
+  const has = new Set(words(r.text));
+  const all = words(core(p.name));
+  const own = all.filter((w) => !PLAIN.has(w) && !city.includes(w));
+  const phrase = ` ${words(r.text).join(' ')} `.includes(` ${all.join(' ')} `);
+  const named =
+    (p.local?.name && r.text.includes(p.local.name)) ||
+    (own.join('').length >= 5 ? own.every((w) => has.has(w)) : all.length > 1 && phrase);
+  const here = r.at ? kmApart(p, r.at) < 25 : city.some((w) => w.length > 2 && has.has(w));
+  return Boolean(named && here);
+}
+if (request.named) {
+  const found = {};
+  const end = Date.now() + 120 * 60 * 1000;
+  for (const id of request.named) {
+    const p = places.get(id);
+    if (!p) continue;
+    if (Date.now() > end) {
+      log.push(`${id}: not searched, out of time`);
+      continue;
+    }
+    found[id] = [];
+    if (request.openverse) {
+      found[id].push(...(await ovSearch(`${core(p.name)} ${p.city}`, 20)));
+      await sleep(3000);
+    } else
+      for (const q of [`${core(p.name)} ${p.city}`, p.local?.name].filter(Boolean))
+        found[id].push(...(await search(q, 20)));
+  }
+  await imageInfo(Object.values(found).flat());
+  for (const [id, fs] of Object.entries(found)) {
+    const ok = [...new Set(fs)].filter(
+      (f) => usable(info.get(f)) && names(info.get(f), places.get(id)),
+    );
+    if (ok.length) cands[id] = ok.slice(0, 10);
+  }
+  log.push(`named: ${Object.keys(cands).length} of ${request.named.length} have a named photo`);
+}
 const extra = request.queries || {};
 // A slow day at Commons must not eat the whole run: after 140 minutes of searching, draw what was found
 // (the log names the places left for the next run).
@@ -359,7 +442,10 @@ for (const id of want) {
   }
   const p = places.get(id);
   if (!p) continue;
-  const quick = [...(extra[id] || []), p.wiki && `wiki:${p.wiki}`, `${p.name} ${p.city}`];
+  const quick =
+    request.handOnly && extra[id]
+      ? extra[id]
+      : [...(extra[id] || []), p.wiki && `wiki:${p.wiki}`, `${p.name} ${p.city}`];
   const qs = [
     ...(request.quick ? quick : extra[id] || []),
     `${p.name} ${p.city}`,
@@ -399,7 +485,7 @@ for (const id of want) {
   log.push(`${id}: ${commons.length} Commons, ${ov.length} Openverse`);
   cands[id] = [...commons, ...ov].slice(0, 10);
 }
-if (want.length) {
+if (Object.keys(cands).length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
   const out = {};
   for (const [id, fs] of Object.entries(cands))
@@ -543,4 +629,4 @@ if (request.look?.length) {
 }
 await writeFile(path.join(root, 'seeds/photos/hand/log.txt'), log.join('\n') + '\n');
 console.log(log.join('\n'));
-console.log('candidates for', want.length);
+console.log('candidates for', Object.keys(cands).length);
