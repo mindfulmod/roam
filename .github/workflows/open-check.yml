@@ -15,7 +15,14 @@ concurrency:
   group: open-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: seeds/open/request.json
+
   check:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

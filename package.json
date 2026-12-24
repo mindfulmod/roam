@@ -9,8 +9,8 @@
     "build:single": "node scripts/build.mjs --single",
     "dev": "node scripts/build.mjs && npx --yes serve@14 dist",
     "lint": "node scripts/lint.mjs",
-    "test": "node scripts/lint.mjs && node scripts/build.mjs && node --test \"tests/*.test.mjs\"",
-    "test:slow": "node scripts/build.mjs && TEST_SLOW=3 node --test \"tests/*.test.mjs\"",
+    "test": "node scripts/lint.mjs && node scripts/build.mjs && node scripts/test.mjs",
+    "test:slow": "node scripts/build.mjs && TEST_SLOW=3 node scripts/test.mjs",
     "test:db": "./scripts/db-test.sh",
     "format": "prettier --write src scripts data/cities data/*.json"
   },

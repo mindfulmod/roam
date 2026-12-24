@@ -12,7 +12,14 @@ permissions:
   contents: read
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: data/drive.json scripts/drive-check.mjs .github/workflows/drive-check.yml
+
   drive:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

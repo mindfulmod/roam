@@ -160,6 +160,10 @@ A new screen gets its own file. Put it before `16-events.js`, add its link to `1
 
 `npm test` lints the app, builds it and runs the checks in `tests/`. The same checks run on every pull request (`.github/workflows/check.yml`). `npm run test:slow` runs them with the browser at a third of its speed, the way a busy CI runner or an old phone sees the app: a test that passes on a fast laptop but sometimes fails in CI usually fails there every time.
 
+In GitHub Actions the tests are shared out over four machines, on a pull request and again before a deploy, and the check called `test` is green only when all four are. `scripts/test.mjs` does the sharing; `node scripts/test.mjs --list=4` shows who runs what. A new `tests/*.test.mjs` file needs nothing: it is always in one share, and `tests/times.json` (seconds per file) only makes the shares even. A file that grows past about a minute goes in `SPLIT` in that script, so its tests run in parts. A failed test is written on the pull request itself.
+
+Jobs that fetch photos, weather and the like start when a push to a `claude/` branch changes their request file. They first look whether the push itself changed it (`.github/workflows/asked.yml`), so merging main into a branch starts nothing.
+
 - `scripts/lint.mjs` (`npm run lint`): ESLint over the app's files joined in build order (the list is `scripts/app-files.mjs`, which the build uses too), so a misspelt or undefined name, or code nothing uses any more, fails the check. Problems are reported against the original file and line.
 - The hosted page carries a Content Security Policy (added in `scripts/build.mjs`): scripts only from the site itself and the page's two inline scripts by hash, so no inline `onerror="…"`-style handlers. Images say how to fail with `data-drop` instead. Anything the policy refuses counts as an error in the tests.
 - `tests/data.test.mjs`: the guide data is sound (ids unique and link-safe, coordinates near their city, links are http(s) only).

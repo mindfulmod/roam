@@ -3,9 +3,10 @@
 // 2. The main journey works: open a city, save a place, find it in Saved, add the city to the trip.
 // 3. Text that a person typed, or that arrives in a link or a backup file, is always shown as
 //    text and never runs as code. This matters more once friends' comments and names arrive.
-import test, { before, after } from 'node:test';
+import { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import test from './part.mjs';
 import { chromium, serveDist, openApp, go, PHONE, root, setOffline } from './helpers.mjs';
 
 let browser, server, origin;
