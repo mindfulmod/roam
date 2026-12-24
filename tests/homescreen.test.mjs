@@ -187,7 +187,7 @@ test('the offer: near the trip, on a phone, once', async () => {
   await page.reload();
   await drawn(page);
   assert.equal(await page.locator('.hs-offer').count(), 0, 'asked again after Not now');
-  assert.equal(await page.locator('[data-checklist="rd-homescreen"]').count(), 1);
+  assert.equal(await page.locator('[data-keep="rd-homescreen"]').count(), 1);
   await close(page);
 });
 
@@ -210,7 +210,7 @@ test('Android: one tap asks the browser itself, else its menu is explained', asy
   await page.click('.hs-offer [data-action="hs-add"]');
   await page.waitForFunction(() => !document.querySelector('.hs-offer'));
   assert.equal(await page.evaluate(() => window.asked), true);
-  assert.ok(await page.locator('[data-checklist="rd-homescreen"]').isChecked());
+  assert.equal(await page.locator('[data-keep="rd-homescreen"]').count(), 0, 'added: no row');
   await close(page);
 });
 
