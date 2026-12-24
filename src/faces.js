@@ -774,11 +774,50 @@ function fcAnimal([kind, hat, specs, wear, coat, behind]) {
   );
 }
 // The stone itself, for someone who has not picked a face: a cap in their colour, their initial.
-const fcStone = (name) =>
-  `<svg viewBox="0 0 100 100">${fcFill('M-2-2H102V38Q50 30-2 38Z', 'var(--who)')}${fcFill('M-2 38Q50 30 102 38V102H-2Z', '#f7f1e6')}${fcLine('M-2 43.5Q50 35.5 102 43.5', 2.2, 'var(--who)')}<text x="50" y="85" text-anchor="middle">${esc(([...String(name || '').trim()][0] || '?').toUpperCase())}</text></svg>`;
+const fcStoneShape = (color) =>
+  fcFill('M-2-2H102V38Q50 30-2 38Z', color) +
+  fcFill('M-2 38Q50 30 102 38V102H-2Z', '#f7f1e6') +
+  fcLine('M-2 43.5Q50 35.5 102 43.5', 2.2, color);
+const fcInitial = (name) => esc(([...String(name || '').trim()][0] || '?').toUpperCase());
 function fcPic(code) {
   const r = fcRead(code);
   return r ? `<svg viewBox="0 0 100 100">${(r.kind === 'p' ? fcPerson : fcAnimal)(r.n)}</svg>` : '';
+}
+
+// ---------------------------------------------------------------- one picture each
+// A drawn face is some thirty shapes, and the feed shows fifty faces. So each face, and each colour
+// of stone, is turned into a picture once and reused: one element on the page instead of thirty,
+// still a drawing, so sharp at any size. Until its picture is ready a face is drawn in place, so
+// nobody is ever blank.
+const fcPics = new Map(); // what it shows, and whether small: { url, img, ready }
+function fcPicture(code, color, tiny) {
+  const face = !!fcRead(code);
+  if (!face && !/^#[\da-f]{3,8}$/i.test(color)) return '';
+  const small = face && tiny,
+    key = (face ? code : color) + (small ? ' tiny' : ''),
+    had = fcPics.get(key);
+  if (had) return had.ready ? had.url : '';
+  const svg = (face ? fcPic(code) : `<svg viewBox="0 0 100 100">${fcStoneShape(color)}</svg>`)
+      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" ')
+      // Styles outside do not reach inside a picture (see .tiny in faces.css).
+      .replace('>', small ? '><style>.fc-fine{display:none}</style>' : '>'),
+    img = new Image(),
+    pic = { url: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img };
+  // The image is held on to, so it stays ready to show.
+  fcPics.set(key, pic);
+  img.src = pic.url;
+  img.decode().then(
+    () => (pic.ready = true),
+    () => {}, // drawn in place from then on
+  );
+  return '';
+}
+// What goes in the arch: [its picture, if ready, and what stands inside the element].
+function fcLook(code, name, color, tiny) {
+  const url = fcPicture(code, color, tiny);
+  if (fcRead(code)) return [url, url ? '' : fcPic(code)];
+  const stone = url ? '' : `<svg viewBox="0 0 100 100">${fcStoneShape('var(--who)')}</svg>`;
+  return [url, `${stone}<i>${fcInitial(name)}</i>`];
 }
 
 // ---------------------------------------------------------------- whose is it
@@ -790,14 +829,33 @@ function fcAvatar(who, cls = '', more = '') {
   const fixed = typeof who.face === 'string',
     id = !fixed && who.id ? String(who.id) : '',
     code = fixed ? who.face : fcOf(id);
-  return `<span class="st-avatar ${cls}"${id ? ` data-av="${esc(id)}" data-name="${esc(who.name)}"` : ''} style="--who:${esc(who.color)}"${more} aria-hidden="true">${fcPic(code) || fcStone(who.name)}</span>`;
+  const [url, inside] = fcLook(code, who.name, who.color, /\btiny\b/.test(cls));
+  return `<span class="st-avatar ${cls}"${id ? ` data-av="${esc(id)}" data-name="${esc(who.name)}"` : ''} style="--who:${esc(who.color)}${url ? `;background-image:url(${url})` : ''}"${more} aria-hidden="true">${inside}</span>`;
 }
 // Faces that arrive, or change, after a page was drawn.
 function fcRepaint() {
   $$('.st-avatar[data-av]').forEach((e) => {
-    e.innerHTML = fcPic(fcOf(e.dataset.av)) || fcStone(e.dataset.name);
+    const [url, inside] = fcLook(
+      fcOf(e.dataset.av),
+      e.dataset.name,
+      e.style.getPropertyValue('--who').trim(),
+      e.classList.contains('tiny'),
+    );
+    e.style.backgroundImage = url ? `url(${url})` : '';
+    e.innerHTML = inside;
   });
 }
+// The people you are likely to see next, made ready in a quiet moment after the app opens.
+(window.requestIdleCallback || setTimeout)(() => {
+  const people = bkSignedIn()
+    ? [
+        ...Object.values(FACES).map((face) => ({ face })),
+        ...ACCT_COLORS.map((color) => ({ color })),
+      ]
+    : Object.keys(SOCIAL.people).map(socPerson);
+  for (const p of people.slice(-30))
+    for (const tiny of [false, true]) fcPicture(p.face, p.color || '', tiny);
+});
 
 // ---------------------------------------------------------------- picking yours
 const fcMe = () => {
