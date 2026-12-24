@@ -166,14 +166,53 @@ function optimizeRoute() {
   renderTrip();
   toast('Suggested order updated. First city kept fixed; check actual transport links.');
 }
+const nightKey = (a, b) => `${a.id}>${b.id}`;
+// The move between two cities by night: leave in the evening of the travel day, arrive the next
+// morning, one night in no hotel. Picked by the traveller where there is a choice (S.nights), or
+// the only way there is, where the cities' own words start with it ("Overnight ferries").
+function nightRide(a, b) {
+  const key = nightKey(a, b),
+    pick = S.nights.includes(key) && COSTS.nights?.[key];
+  if (pick) return { line: pick.line, minutes: pick.min, pick };
+  const l = legKnown(a, b);
+  return l &&
+    l.minutes >= 420 &&
+    /^overnight\b/i.test(l.note || '') &&
+    !/flight|plane/i.test(l.mode)
+    ? { line: `Night ${l.mode.toLowerCase()}`, minutes: l.minutes }
+    : null;
+}
+const legKnown = (a, b) =>
+  a.connections?.find((x) => x.to === b.id) || b.connections?.find((x) => x.to === a.id);
+// An island is not a train ride away: by boat, by air or either (COSTS.cities isle).
+function legIsle(a, b) {
+  const by = [a, b].map((c) => COSTS.cities[c.id]?.isle);
+  return by.includes('air')
+    ? 'Flight'
+    : by.includes('both')
+      ? 'Ferry or flight'
+      : by.includes('boat')
+        ? 'Boat, with a bus or train'
+        : '';
+}
 function leg(a, b) {
-  const known =
-    a.connections?.find((x) => x.to === b.id) || b.connections?.find((x) => x.to === a.id);
+  const known = legKnown(a, b),
+    night = nightRide(a, b);
   const d = hav(a, b);
+  if (night?.pick)
+    return { mode: night.line, minutes: night.minutes, note: '', known: true, distance: d, night };
   if (known)
-    return { mode: known.mode, minutes: known.minutes, note: known.note, known: true, distance: d };
+    return {
+      mode: night?.line || known.mode,
+      minutes: known.minutes,
+      note: known.note,
+      known: true,
+      distance: d,
+      night,
+    };
   return {
-    mode: d > 850 || a.region !== b.region ? 'Flight or connection' : 'Train or bus',
+    mode:
+      d > 850 || a.region !== b.region ? 'Flight or connection' : legIsle(a, b) || 'Train or bus',
     minutes: null,
     note: 'We have no ride stored between these two yet.',
     known: false,
@@ -628,14 +667,14 @@ function buildDaysHtml() {
     if (ci < S.trip.length - 1) {
       const next = C[S.trip[ci + 1]],
         l = leg(c, next),
-        more = `<p class="muted">${esc(l.note)} A whole day is kept free for the move.</p>`,
+        more = `<p class="muted">${esc(tvFlyNote(c, next) || l.note)} ${l.night ? `The day is yours in ${esc(shortName(c))}, the night is the ride.` : 'A whole day is kept free for the move.'}</p>`,
         // Check-out to check-in, seats and bags (src/moveday.js); a flight keeps the short note.
         fold = tvShow(c, next)
           ? `<details class="soft-fold tv-fold" data-keep="tv-${n}"><summary>Check out, ${tvWord(c, next)}, bags</summary>${tvDayHtml(c, next, start ? isoDay(n) : null)}${tvLeg(c, next) ? '' : more}</details>`
           : `<details class="soft-fold"><summary>More</summary>${more}</details>`;
       put(
         n,
-        `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(l.mode)}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${start ? tkDayHtml(isoDay(n)) : ''}${fold}</article>`,
+        `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(tvMode(c, next))}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${tvPickHtml(c, next, 'day')}${start ? tkDayHtml(isoDay(n)) : ''}${l.night ? tvLeftHtml(sch) : ''}${fold}</article>`,
       );
       n++;
     }
@@ -662,7 +701,7 @@ function intercityLink(a, b, l) {
         encodeURIComponent('flights ' + a.name + ' to ' + b.name),
       'Check flights / connections ↗',
     );
-  if (l.known && /ferry|boat/i.test(l.mode))
+  if (/ferry|boat/i.test(l.mode))
     return external(
       'https://www.google.com/search?q=' +
         encodeURIComponent(a.name + ' ' + b.name + ' official ferry schedule'),
@@ -734,7 +773,7 @@ function tripCityCard(id, i) {
     arrivalDate = cityArrivalDate(id),
     m = arrivalDate ? arrivalDate.getMonth() + 1 : 0,
     days = S.days[id] || c.days;
-  return `${l ? `<div class="leg"><strong>${icon('route')} ${esc(l.mode)} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p><span>${days} day${days > 1 ? 's' : ''}</span>${mine.length ? `<button class="inline-link rc-saved" data-action="trip-pick" data-id="${id}" data-key="saved">${icon('heart')}${mine.length} saved</button>` : ''}</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${rcSorted(
+  return `${l ? `<div class="leg"><strong>${icon(l.night ? 'moon' : 'route')} ${esc(tvMode(C[S.trip[i - 1]], c))} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}${tvPickHtml(C[S.trip[i - 1]], c, 'route')}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p><span>${days} day${days > 1 ? 's' : ''}</span>${mine.length ? `<button class="inline-link rc-saved" data-action="trip-pick" data-id="${id}" data-key="saved">${icon('heart')}${mine.length} saved</button>` : ''}</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${rcSorted(
     mine,
   )
     .map(

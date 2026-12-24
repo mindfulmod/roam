@@ -86,6 +86,16 @@
       "keep": "Most stays keep bags before check-in and after check-out",
       "lockerNote": "Lockers at KTX stations take cards or T-money",
       "rule": "Big suitcases go on the racks at the car ends: board early on busy trains."
+    },
+    "Thailand": {
+      "out": 12,
+      "in": 14,
+      "keep": "Most stays keep bags free, before and after"
+    },
+    "Vietnam": {
+      "out": 12,
+      "in": 14,
+      "keep": "Most stays keep bags free, before and after"
     }
   },
   "cities": {
@@ -1691,6 +1701,200 @@
       "seat": "free",
       "tip": "Get the Indian exit stamp first, then Nepal’s visa. Cross in the morning.",
       "url": "https://www.inyourpocket.com/lumbini/getting-to-lumbini_81151f"
+    },
+    "hoi-an|hue": {
+      "by": "bus",
+      "line": "Van or tourist bus",
+      "at": {
+        "hue": "Your stay, or the office nearby",
+        "hoi-an": "By the Old Town"
+      },
+      "min": [180, 210],
+      "cost": [220000, 470000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "text": "A day or two before"
+      },
+      "tip": "Buses take the tunnel. A driver over the Hai Van Pass costs about ₫1,080,000 a car.",
+      "url": "https://www.vietnamtourism.com/en/transport/hue-hoi-an"
+    },
+    "hue|ninh-binh": {
+      "by": "train",
+      "line": "Day train down the coast",
+      "at": {
+        "hue": "Hue Station",
+        "ninh-binh": "Ninh Binh Station"
+      },
+      "min": [622, 682],
+      "cost": [460000, 1220000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "Two leave in the morning and take all day. The night train saves the day.",
+      "url": "https://www.vietnamtourism.com/en/transport/ninh-binh-hue-train"
+    }
+  },
+  "nights": {
+    "bangkok|chiang-mai": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "bangkok": "Krung Thep Aphiwat",
+        "chiang-mai": "Chiang Mai Station"
+      },
+      "go": {
+        "bangkok": ["18:40", 755]
+      },
+      "cost": [938, 1646],
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "tip": "Beds go early from December to March. The lower bunk is wider and costs a little more.",
+      "url": "https://www.train36.com/train-9-bangkok-to-chiang-mai-timetable.html"
+    },
+    "bangkok|koh-tao": {
+      "by": "bus",
+      "line": "Night bus, then ferry",
+      "at": {
+        "bangkok": "Lomprayah, Khao San Road",
+        "koh-tao": "Mae Haad pier"
+      },
+      "go": {
+        "bangkok": ["20:30", 735]
+      },
+      "gate": 30,
+      "cost": [1225, 1525],
+      "seat": "book",
+      "opens": {
+        "text": "A few days before"
+      },
+      "tip": "One ticket covers the bus and the boat. Rough seas can stop it: keep a spare day before a flight.",
+      "url": "https://ferryadvice.com/en/reviews/traveling-from-bangkok-to-koh-tao-with-lomprayah-bus-+-ferry"
+    },
+    "bangkok|koh-phangan": {
+      "by": "train",
+      "line": "Night train, then ferry",
+      "at": {
+        "bangkok": "Krung Thep Aphiwat",
+        "koh-phangan": "Thong Sala pier"
+      },
+      "go": {
+        "bangkok": ["19:50", 900]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "tip": "Buy the bus and boat ticket at Surat Thani station. Leave room between the train and the boat.",
+      "url": "https://thebackpackingfamily.com/from-bangkok-to-koh-phangan/"
+    },
+    "hanoi|hue": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "hanoi": "Hanoi Station",
+        "hue": "Hue Station"
+      },
+      "go": {
+        "hanoi": ["19:20", 750],
+        "hue": ["20:48", 862]
+      },
+      "cost": [740000, 1370000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "Four beds share a cabin that locks from inside. Bags go under the bottom bunk.",
+      "url": "https://www.vietnamtourism.com/en/transport/hanoi-hue"
+    },
+    "da-nang|hanoi": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "hanoi": "Hanoi Station",
+        "da-nang": "Da Nang Station"
+      },
+      "go": {
+        "hanoi": ["19:20", 908]
+      },
+      "cost": [830000, 1420000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "Four beds share a cabin that locks from inside. Bags go under the bottom bunk.",
+      "url": "https://www.vietnamtourism.com/en/transport/hanoi-da-nang"
+    },
+    "hue|ninh-binh": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "hue": "Hue Station",
+        "ninh-binh": "Ninh Binh Station"
+      },
+      "go": {
+        "ninh-binh": ["21:36", 614]
+      },
+      "cost": [620000, 1220000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "Four beds share a cabin that locks from inside. Bags go under the bottom bunk.",
+      "url": "https://www.vietnamtourism.com/en/transport/ninh-binh-hue-train"
+    },
+    "hanoi|sapa": {
+      "by": "train",
+      "line": "Night train, then a van",
+      "at": {
+        "hanoi": "Hanoi Station",
+        "sapa": "Sapa town"
+      },
+      "go": {
+        "hanoi": ["22:00", 550]
+      },
+      "cost": [580000, 840000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "The train stops at Lao Cai. Shared vans wait outside for the last hour up.",
+      "url": "https://www.vietnamtourism.com/en/hanoi-to-sapa-in-2026-trains-buses-costs-compared"
+    },
+    "ho-chi-minh-city|nha-trang": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "ho-chi-minh-city": "Saigon Station",
+        "nha-trang": "Nha Trang Station"
+      },
+      "go": {
+        "ho-chi-minh-city": ["21:45", 475]
+      },
+      "cost": [390000, 970000],
+      "cur": "VND",
+      "seat": "book",
+      "opens": {
+        "months": 2,
+        "about": true
+      },
+      "tip": "Four beds share a cabin that locks from inside. Bags go under the bottom bunk.",
+      "url": "https://www.vietnamtourism.com/en/transport/ho-chi-minh-city-nha-trang"
     }
   }
 }

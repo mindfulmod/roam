@@ -49,7 +49,7 @@ function prNow(c) {
     const later = list.slice(i + 1).some((x) => (x.to || x.city).id === c.id);
     return later ? 'arrive' : '';
   }
-  if (d.to || i === 0) return 'arrive';
+  if (d.to || i === 0 || list[i - 1].night) return 'arrive';
   if (i === list.length - 1) return 'leave';
   return 'days';
 }

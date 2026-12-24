@@ -81,3 +81,11 @@ Where the train is about as quick, the estimate is for the train, and the math s
 
 **Look again every year**: the free dates, the pass prices, and the day the Lake Louise and Moraine Lake
 shuttle seats open (`BW_SHUTTLE` in `src/bookwhen.js`).
+
+## A bed instead of a room
+
+One traveller can price a **hostel bed** (`style: 'hostel'`, one person only). It is `dorm.share` in
+`data/costs.json`, about a third of a thrifty double: the middle of 59 cities compared with Hostelz medians,
+December 2026. It is one share for the whole world, so correct it by city when real prices are found.
+
+A night train or bus takes one hotel night off and puts its own fare on that hop.

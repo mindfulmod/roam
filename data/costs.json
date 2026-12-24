@@ -664,7 +664,8 @@
       "hotel": [130, 300],
       "hop": [60, 160],
       "via": "Usually via Athens, or by ferry",
-      "note": "Summer prices run well above these, especially for caldera views."
+      "note": "Summer prices run well above these, especially for caldera views.",
+      "isle": "both"
     },
     "chania": {
       "hotel": [70, 150],
@@ -825,7 +826,8 @@
       "hop": [80, 200],
       "via": "Usually via Nairobi, Dar es Salaam or the Gulf",
       "fare": 1.15,
-      "note": "Diving and boat trips are extra."
+      "note": "Diving and boat trips are extra.",
+      "isle": "both"
     },
     "lisbon": {
       "hotel": [110, 220]
@@ -967,7 +969,8 @@
       "hop": [350, 550],
       "via": "Via Quito or Guayaquil",
       "note": "The park entry fee (USD 200 for most foreign adults) is in the daily amount. Day boats (USD 150 to 300 each) are extra.",
-      "air": true
+      "air": true,
+      "isle": "air"
     },
     "krabi": {
       "hotel": [40, 80],
@@ -977,7 +980,8 @@
     "koh-samui": {
       "hotel": [60, 120],
       "hop": [90, 220],
-      "via": "Via Bangkok, or Surat Thani plus ferry"
+      "via": "Via Bangkok, or Surat Thani plus ferry",
+      "isle": "both"
     },
     "ayutthaya": {
       "hotel": [25, 50],
@@ -991,7 +995,8 @@
     "koh-phi-phi": {
       "hotel": [50, 100],
       "hop": [80, 210],
-      "via": "Ferry from Phuket or Krabi"
+      "via": "Ferry from Phuket or Krabi",
+      "isle": "boat"
     },
     "goreme": {
       "hotel": [60, 120],
@@ -1021,12 +1026,14 @@
     "koh-phangan": {
       "hotel": [30, 65],
       "hop": [60, 170],
-      "via": "Via Bangkok to Koh Samui or Surat Thani"
+      "via": "Via Bangkok to Koh Samui or Surat Thani",
+      "isle": "boat"
     },
     "koh-tao": {
       "hotel": [30, 60],
       "hop": [70, 180],
-      "via": "Via Bangkok to Chumphon or Koh Samui"
+      "via": "Via Bangkok to Chumphon or Koh Samui",
+      "isle": "boat"
     },
     "pai": {
       "hotel": [20, 40],
@@ -1095,7 +1102,8 @@
       "hotel": [130, 320]
     },
     "palma": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "isle": "both"
     },
     "cancun": {
       "hotel": [80, 160]
@@ -1214,7 +1222,8 @@
       "hotel": [140, 280]
     },
     "honolulu": {
-      "hotel": [200, 400]
+      "hotel": [200, 400],
+      "isle": "air"
     },
     "new-orleans": {
       "hotel": [130, 260]
@@ -1300,7 +1309,8 @@
     "rhodes": {
       "hotel": [60, 120],
       "hop": [50, 150],
-      "via": "Direct from Europe in summer; otherwise via Athens"
+      "via": "Direct from Europe in summer; otherwise via Athens",
+      "isle": "both"
     },
     "macau": {
       "hotel": [80, 165]
@@ -1322,12 +1332,14 @@
     "jeju": {
       "hotel": [60, 120],
       "hop": [50, 150],
-      "via": "Usually via Seoul"
+      "via": "Usually via Seoul",
+      "isle": "both"
     },
     "okinawa": {
       "hotel": [60, 120],
       "hop": [100, 250],
-      "via": "Usually via Tokyo or Osaka"
+      "via": "Usually via Tokyo or Osaka",
+      "isle": "air"
     },
     "toronto": {
       "hotel": [120, 240]
@@ -1478,7 +1490,8 @@
     "phu-quoc": {
       "hotel": [30, 95],
       "hop": [50, 140],
-      "via": "Usually via Ho Chi Minh City"
+      "via": "Usually via Ho Chi Minh City",
+      "isle": "both"
     },
     "da-lat": {
       "hotel": [20, 55],
@@ -1516,12 +1529,14 @@
     "mykonos": {
       "hotel": [120, 270],
       "hop": [60, 160],
-      "via": "Often via Athens, or by ferry"
+      "via": "Often via Athens, or by ferry",
+      "isle": "both"
     },
     "corfu": {
       "hotel": [70, 140],
       "hop": [50, 150],
-      "via": "Direct from Europe in summer; otherwise via Athens"
+      "via": "Direct from Europe in summer; otherwise via Athens",
+      "isle": "both"
     },
     "thessaloniki": {
       "hotel": [60, 120]
@@ -1542,7 +1557,8 @@
     "paros": {
       "hotel": [70, 145],
       "hop": [70, 150],
-      "via": "Via Athens, by ferry or small plane"
+      "via": "Via Athens, by ferry or small plane",
+      "isle": "both"
     },
     "hakone": {
       "hotel": [100, 225]
@@ -1628,7 +1644,8 @@
     "hvar": {
       "hotel": [90, 190],
       "land": [35, 90],
-      "via": "Ferry from Split"
+      "via": "Ferry from Split",
+      "isle": "boat"
     },
     "lucerne": {
       "hotel": [150, 300]
@@ -1656,7 +1673,8 @@
       "hotel": [80, 160]
     },
     "ibiza": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "isle": "both"
     },
     "tenerife": {
       "hotel": [80, 160]
@@ -1668,7 +1686,8 @@
       "hotel": [110, 220]
     },
     "valletta": {
-      "hotel": [90, 180]
+      "hotel": [90, 180],
+      "isle": "both"
     },
     "kotor": {
       "hotel": [70, 140]
@@ -1682,7 +1701,8 @@
     "langkawi": {
       "hotel": [35, 100],
       "hop": [40, 120],
-      "via": "Usually via Kuala Lumpur"
+      "via": "Usually via Kuala Lumpur",
+      "isle": "both"
     },
     "malacca": {
       "hotel": [30, 60]
@@ -1809,7 +1829,8 @@
     },
     "maui": {
       "hotel": [300, 600],
-      "car": true
+      "car": true,
+      "isle": "air"
     },
     "santa-fe": {
       "hotel": [170, 340]
@@ -1897,7 +1918,8 @@
     "bora-bora": {
       "hotel": [540, 1080],
       "hop": [300, 400],
-      "via": "Via Tahiti"
+      "via": "Via Tahiti",
+      "isle": "air"
     },
     "johannesburg": {
       "hotel": [70, 140]
@@ -1944,7 +1966,8 @@
     "victoria": {
       "hotel": [125, 280],
       "hop": [50, 150],
-      "via": "Via Vancouver, by ferry or air"
+      "via": "Via Vancouver, by ferry or air",
+      "isle": "both"
     },
     "jasper": {
       "hotel": [140, 350],
@@ -1989,7 +2012,8 @@
       "hotel": [45, 105],
       "hop": [80, 220],
       "via": "Via Manila to Caticlan, then a short boat",
-      "air": true
+      "air": true,
+      "isle": "boat"
     },
     "lombok": {
       "hotel": [20, 45],
@@ -2153,7 +2177,8 @@
     "san-pedro-belize": {
       "hotel": [150, 300],
       "land": [60, 200],
-      "via": "Water taxi or small plane from Belize City"
+      "via": "Water taxi or small plane from Belize City",
+      "isle": "boat"
     },
     "west-yellowstone": {
       "hotel": [180, 450],
@@ -2304,7 +2329,8 @@
       "hotel": [180, 400],
       "hop": [60, 160],
       "via": "Usually via Honolulu",
-      "car": true
+      "car": true,
+      "isle": "air"
     },
     "page": {
       "hotel": [150, 350],
@@ -2353,7 +2379,8 @@
       "hotel": [60, 120],
       "hop": [110, 280],
       "via": "Usually via Bogotá",
-      "air": true
+      "air": true,
+      "isle": "air"
     },
     "cordoba": {
       "hotel": [70, 180]
@@ -2434,12 +2461,14 @@
     "naxos": {
       "hotel": [60, 120],
       "hop": [70, 150],
-      "via": "Via Athens, by ferry or small plane"
+      "via": "Via Athens, by ferry or small plane",
+      "isle": "both"
     },
     "zakynthos": {
       "hotel": [60, 120],
       "hop": [50, 150],
-      "via": "Direct from Europe in summer; otherwise via Athens"
+      "via": "Direct from Europe in summer; otherwise via Athens",
+      "isle": "both"
     },
     "matera": {
       "hotel": [80, 160],
@@ -2460,7 +2489,8 @@
     "sardinia": {
       "hotel": [80, 160],
       "hop": [40, 130],
-      "via": "Usually via Rome or Milan"
+      "via": "Usually via Rome or Milan",
+      "isle": "both"
     },
     "lake-district": {
       "hotel": [120, 300],
@@ -2508,7 +2538,8 @@
     "naoshima": {
       "hotel": [100, 225],
       "hop": [90, 170],
-      "via": "By train from Osaka to Okayama, then a ferry"
+      "via": "By train from Osaka to Okayama, then a ferry",
+      "isle": "boat"
     },
     "matsumoto": {
       "hotel": [70, 180]
@@ -2539,7 +2570,8 @@
     "labuan-bajo": {
       "hotel": [40, 100],
       "hop": [110, 180],
-      "via": "Via Bali or Jakarta"
+      "via": "Via Bali or Jakarta",
+      "isle": "air"
     },
     "darjeeling": {
       "hotel": [30, 65],
@@ -2585,7 +2617,8 @@
     "koh-lanta": {
       "hotel": [30, 85],
       "hop": [80, 200],
-      "via": "Via Bangkok to Krabi, then a van and ferry"
+      "via": "Via Bangkok to Krabi, then a van and ferry",
+      "isle": "boat"
     },
     "hua-hin": {
       "hotel": [30, 85],
@@ -2599,7 +2632,8 @@
       "hotel": [50, 120],
       "hop": [110, 200],
       "via": "Via Nairobi or Mombasa",
-      "air": true
+      "air": true,
+      "isle": "both"
     },
     "swakopmund": {
       "hotel": [60, 120],
@@ -2667,7 +2701,8 @@
       "hop": [160, 280],
       "via": "Via Recife or Natal",
       "air": true,
-      "note": "The island’s daily environmental tax and the park fee are extra."
+      "note": "The island’s daily environmental tax and the park fee are extra.",
+      "isle": "air"
     },
     "bonito": {
       "hotel": [60, 135],
@@ -2747,18 +2782,21 @@
       "hotel": [50, 110],
       "land": [50, 180],
       "via": "Bus or shuttle from Cancún, then a ferry",
-      "rough": true
+      "rough": true,
+      "isle": "boat"
     },
     "roatan": {
       "hotel": [40, 100],
       "hop": [100, 250],
       "via": "Often via Houston, Miami or San Pedro Sula",
-      "air": true
+      "air": true,
+      "isle": "both"
     },
     "bocas-del-toro": {
       "hotel": [30, 75],
       "hop": [80, 260],
-      "via": "Via Panama City by small plane, or bus and boat"
+      "via": "Via Panama City by small plane, or bus and boat",
+      "isle": "boat"
     },
     "granada-nicaragua": {
       "hotel": [25, 60],
@@ -2818,7 +2856,8 @@
       "hotel": [150, 300],
       "hop": [60, 180],
       "via": "Via Adelaide, then a ferry",
-      "car": true
+      "car": true,
+      "isle": "boat"
     },
     "broome": {
       "hotel": [150, 300],
@@ -3542,5 +3581,9 @@
     "wolfville": "LLLLSHHHPHLL",
     "drumheller": "LLLLSHPPSLLL",
     "gimli": "LLLLSHPPSLLL"
+  },
+  "dorm": {
+    "about": "A bed in a shared room, as a share of the thrifty double. Median of 59 cities, Hostelz.com median dorm prices for the year to November 2026.",
+    "share": 0.36
   }
 }
