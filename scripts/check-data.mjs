@@ -1317,6 +1317,12 @@ for (const id of meta.cityOrder) {
       ratio = ((d[0] + d[1]) * rate) / (e[0] + e[1]);
     if (!(spread >= 1.2 && spread <= 4))
       err(`${id}: dailyBudget comfortable should be 1.2-4x thrifty (${d.join('-')})`);
+    // A night for two is a few times one person's day. Far off means the hotel was typed in local
+    // money (Jakarta once read US$600,000 a night): data/costs.json is in US dollars.
+    const [night, best] = costs.cities[id]?.hotel || [],
+      nights = night / (d[0] * rate);
+    if (nights < 0.4 || nights > 6 || best > 3000)
+      err(`${id}: hotel [${night}, ${best}] must be US dollars a night, not ${c.currency}`);
     if (ratio < lo || ratio > hi)
       err(
         `${id}: dailyBudget US$${d.map((n) => Math.round(n * rate)).join('-')} a day looks ${ratio < lo ? 'too low' : 'too high'}; expected about US$${e.map(Math.round).join('-')} (node scripts/day-costs.mjs)`,
