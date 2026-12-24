@@ -312,7 +312,9 @@ const KD_PACE = {
 function citySchedule(c) {
   const days = tkDays(c, crOpenDays(c, cityPlan(c))),
     // The first and the last day hold what fits around the flights (src/edges.js).
-    sch = feDays(c, days) || days;
+    fit = feDays(c, days) || days,
+    // On short days the stops follow the light (src/winter.js).
+    sch = typeof wnDays === 'function' ? wnDays(c, fit) || fit : fit;
   return (typeof jnSchedule === 'function' && jnSchedule(c, sch)) || sch;
 }
 function cityPlan(c) {
@@ -402,6 +404,11 @@ function cityAutoNow(c, days, skip) {
   // on that day, not from town and back.
   const passed = drivenPast(c);
   chosen = chosen.filter((p) => !skip.has(p.id) && !passed.has(p.id));
+  // Northern lights are an evening beside a day's stops, never a day of their own, and only looked
+  // for from September to March (data/winter.json).
+  const month = S.startDate ? tripMonth(c.id) : 0,
+    nights = chosen.filter((p) => p.night && (manual || !month || month >= 9 || month <= 3));
+  chosen = chosen.filter((p) => !p.night);
   const wanted = new Set(chosen.map((p) => p.id));
   const byTime = (items) => [...items].sort((a, b) => timeRank(a) - timeRank(b));
   let groups = [];
@@ -612,6 +619,14 @@ function cityAutoNow(c, days, skip) {
   }
   while (bins.length < days)
     bins.push({ items: [], hours: 0, excursion: false, label: 'Room to explore', note: '' });
+  // The first full evening, so a cloudy or called-off one leaves the rest to try again; after a day
+  // in town rather than a long one out, where the first two allow it.
+  for (const p of nights) {
+    const from = c.id === S.trip[0] && days > 1 ? 1 : 0,
+      open = bins.slice(from, from + 2),
+      on = open.find((b) => !b.excursion && !b.continuation) || open[0];
+    if (on) on.items = [...on.items, p];
+  }
   return { bins, manual, unplaced: chosen.filter((p) => !used.has(p.id)) };
 }
 
@@ -686,7 +701,7 @@ function buildDaysHtml() {
       sch = citySchedule(c);
     // A city with days on both sides of today is named in both.
     const head = (last) =>
-      `<div class="sectionhead"><div>${c.country === last ? '' : `<div class="eyebrow">${esc(c.country)}</div>`}<h2>${esc(c.name)}</h2></div><p>${sch.manual ? 'Using your saved places in this destination.' : 'A starting plan from the curated highlights. Save specific places to choose your own.'}</p></div>`;
+      `<div class="sectionhead"><div>${c.country === last ? '' : `<div class="eyebrow">${esc(c.country)}</div>`}<h2>${esc(c.name)}</h2>${start && typeof wnLightHtml === 'function' ? wnLightHtml(c, tkFirstDay(c.id)) || '' : ''}</div><p>${sch.manual ? 'Using your saved places in this destination.' : 'A starting plan from the curated highlights. Save specific places to choose your own.'}</p></div>`;
     if (n <= past) {
       gone += head(goneLand);
       goneLand = c.country;

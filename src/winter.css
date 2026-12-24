@@ -1,0 +1,92 @@
+/* Dark and cold trips (src/winter.js): quiet lines, in the family of Today's others. */
+.wn-light {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.wn-light .icon {
+  width: 18px;
+  height: 18px;
+}
+.wn-road {
+  align-items: flex-start;
+}
+.wn-road > span,
+.ln-today > span {
+  display: grid;
+}
+.wn-road small,
+.ln-today small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.wn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.wn-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.ln-nights {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.ln-nights li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
+}
+.ln-nights b {
+  min-width: 96px;
+}
+.ln-nights span,
+.ln-nights small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ln-nights small {
+  margin-left: auto;
+  font-size: 14px;
+}
+.ln-nights .icon {
+  width: 18px;
+  height: 18px;
+}
+/* How much of the dark is clear: a filled road. */
+.ln-bar {
+  width: 56px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 25%, transparent);
+}
+.ln-bar i {
+  display: block;
+  height: 100%;
+  background: var(--teal-fill);
+}
+.wn-car {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.wn-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
