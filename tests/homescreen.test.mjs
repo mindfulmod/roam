@@ -152,11 +152,11 @@ test('opens with no signal, and does not wait on a signal that never answers', a
   const quiet = server.listeners('request')[0];
   server.removeAllListeners('request');
   const log = [], t00 = Date.now();
-  server.on('request', (q) => log.push(`${Date.now() - t00}:${q.url.slice(0, 60)}:${q.headers['sec-fetch-mode'] || '-'}`));
+  server.on('request', (q) => log.push(`${Date.now() - t00}:${q.url.slice(0, 60)}:${q.headers['sec-fetch-dest'] || '-'}`));
   try {
     const t = Date.now();
     // A photo that was never kept may hang for as long as it likes: what counts is seeing the page.
-    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' }).catch(async () => { const a = log.join(' ; '); const again = await page.goto(origin + '/?weak2', { timeout: 9000, waitUntil: 'commit' }).then(() => 'opened', () => 'no'); throw new Error('LOG ' + a + ' AGAIN ' + again + ' ' + log.slice(-3).join(' ; ')); });
+    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' }).catch(async () => { const a = log.join(' ; '); const again = await page.goto(origin + '/?weak2', { timeout: 9000, waitUntil: 'commit' }).then(() => 'opened', () => 'no'); throw new Error('LOG ' + a + ' AGAIN ' + again + ' ' + log.slice(-6).join(' ; ')); });
     await page.waitForSelector('#nu', { timeout: 20000 });
     assert.ok(Date.now() - t < 12000, `took ${Date.now() - t} ms`);
   } finally {

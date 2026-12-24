@@ -82,12 +82,18 @@ self.addEventListener('fetch', (e) => {
 // The page: the newest one when the network answers, else the kept one. One bar of signal in a
 // station can leave a request hanging for a minute, so after a few seconds the kept one opens.
 const PATIENCE = 3000;
+const say = (x) => void fetch('/__sw?' + x).catch(() => {});
 async function page(r) {
+  say('got');
+  setTimeout(() => say('t1'), 1000);
   const net = fetch(r).catch(() => null),
     first = await Promise.race([net, new Promise((ok) => setTimeout(ok, PATIENCE))]);
+  say('raced' + Boolean(first));
+  const m = await caches.match('index.html', { cacheName: SHELL });
+  say('matched' + Boolean(m));
   return (
     first ||
-    (await caches.match('index.html', { cacheName: SHELL })) ||
+    m ||
     (await net) ||
     Response.error()
   );
