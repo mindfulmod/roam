@@ -1,0 +1,46 @@
+name: Keep test browsers
+
+# Keeps a copy of the test browsers where every pull request can use it (.github/actions/browser).
+# A pull request can only use copies made on main, and GitHub's machines change about once a week.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package-lock.json'
+      - '.github/actions/browser/**'
+      - '.github/workflows/browsers.yml'
+  schedule:
+    - cron: '40 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep:
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The same machine, engine and packages as in check.yml.
+        include:
+          - machine: ubuntu-latest
+            engine: chromium
+            packages: ''
+          - machine: ubuntu-24.04
+            engine: webkit
+            packages: fonts-inter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/browser
+        with:
+          engine: ${{ matrix.engine }}
+          packages: ${{ matrix.packages }}

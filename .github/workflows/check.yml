@@ -14,10 +14,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  # About 700 tests, shared out over four machines (scripts/test.mjs says which runs what).
+  share:
+    name: tests ${{ matrix.share }}
     runs-on: ubuntu-latest
-    # The tests take about 10 minutes; fetching the browser has taken 5 more on a slow day.
-    timeout-minutes: 25
+    # Each share takes 3 to 4 minutes.
+    timeout-minutes: 15
+    strategy:
+      # One share failing doesn't stop the others: everything that broke shows in one go.
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,9 +32,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/check-data.mjs
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - if: matrix.share == 1
+        run: node scripts/check-data.mjs
+      - if: matrix.share == 1
+        run: npm run lint
+      - uses: ./.github/actions/browser
+      - run: npm run build
+      - run: node scripts/test.mjs --shard=${{ matrix.share }}/${{ strategy.job-total }}
+
+  # One answer for all four: green only when every share passed.
+  test:
+    needs: share
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.share.result }}" = success
 
   # The flows an iPhone does its own way, in Safari's engine at iPhone size (docs/iphone.md).
   iphone:
@@ -47,10 +67,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
+      - uses: ./.github/actions/browser
+        with:
+          engine: webkit
+          packages: fonts-inter
       # Letters about as wide as an iPhone's; the runner's own font is much wider.
       - run: |
-          sudo apt-get install -y fonts-inter
           mkdir -p ~/.config/fontconfig
           printf '%s' '<fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-match sans-serif

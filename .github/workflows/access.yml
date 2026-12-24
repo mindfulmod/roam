@@ -16,7 +16,14 @@ concurrency:
   group: access-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: seeds/access/request.json
+
   fetch:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

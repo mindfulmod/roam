@@ -19,7 +19,14 @@ concurrency:
   group: climate-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: seeds/climate/request.json
+
   fetch:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

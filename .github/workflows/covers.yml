@@ -20,7 +20,14 @@ concurrency:
   group: covers-${{ github.ref }}
 
 jobs:
+  asked:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: scripts/covers/requests.json scripts/covers/picks.json
+
   covers:
+    needs: asked
+    if: needs.asked.outputs.yes == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +42,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -q 'scripts/covers/picks.json'; then
+          elif echo "${{ needs.asked.outputs.files }}" | grep -q 'scripts/covers/picks.json'; then
             echo "mode=apply" >> "$GITHUB_OUTPUT"
           else
             echo "mode=candidates" >> "$GITHUB_OUTPUT"

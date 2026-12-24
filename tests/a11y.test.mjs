@@ -2,10 +2,11 @@
 // axe-core runs on the main screens of a phone, light and dark, signed out and signed in:
 // readable contrast, names on every button, link and field, one control never inside another,
 // and a sensible heading outline. tests/a11y-scan.mjs prints the same findings for a pass by hand.
-import test, { before, after } from 'node:test';
+import { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import test from './part.mjs';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 import { fakeBackend } from './fake-backend.mjs';
 import { smallTargets } from './a11y-tap.mjs';

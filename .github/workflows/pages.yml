@@ -16,36 +16,79 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Latest commit on the branch, so a deploy called right after a data refresh includes it. Picked
+  # once, so every job below works on the same one.
+  commit:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          echo "Deploying $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  # Nothing reaches the live site without passing the checks. Pull requests are checked
+  # before they merge, but the weekly data refresh commits straight to main. Shared out over
+  # four machines as on a pull request, while the site is built beside them.
+  share:
+    name: tests ${{ matrix.share }}
+    needs: commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        share: [1, 2, 3, 4]
+    steps:
+      - &checkout
+        uses: actions/checkout@v4
         with:
-          # Latest commit on the branch, so a deploy called right after a data refresh includes it.
-          ref: ${{ github.ref }}
-      - uses: actions/setup-node@v4
+          ref: ${{ needs.commit.outputs.sha }}
+      - &node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      # Nothing reaches the live site without passing the checks. Pull requests are checked
-      # before they merge, but the weekly data refresh commits straight to main.
-      - run: npm ci
+      - &install
+        run: npm ci
       # 480 px copies of the app's own photos for cards on phones (scripts/small-photos.mjs).
       # Kept between deploys, so only new or changed photos are made again.
-      - uses: actions/cache@v4
+      - &kept
+        uses: actions/cache@v4
         with:
           path: .cache/photos-480
           key: photos-480-${{ hashFiles('images/photos/**') }}
           restore-keys: photos-480-
-      - run: npm i --no-save sharp@0.34.3 && node scripts/small-photos.mjs
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - &photos
+        run: npm i --no-save sharp@0.34.3 && node scripts/small-photos.mjs
+      - if: matrix.share == 1
+        run: npm run lint
+      - uses: ./.github/actions/browser
+      - &build
+        run: npm run build
+      - run: node scripts/test.mjs --shard=${{ matrix.share }}/${{ strategy.job-total }}
+
+  build:
+    needs: commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *kept
+      - *photos
+      - *build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    needs: build
+    needs: [share, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
