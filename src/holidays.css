@@ -132,6 +132,44 @@
   width: 14px;
   height: 14px;
 }
+/* A festival on this day: a lantern beside its name, on the day's card and on Today. */
+.hd-fest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--teal);
+  border-image: var(--edge-hot);
+  background: color-mix(in srgb, var(--teal-fill) 7%, transparent);
+}
+.hd-fest > .icon:first-child {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.hd-fest > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.hd-fest b {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hd-fest small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.rd-now .hd-fest {
+  margin: 0;
+}
+.transferday .hd-fest {
+  margin: 12px 0 0;
+}
 .hd-today {
   display: flex;
   align-items: center;

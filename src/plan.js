@@ -473,17 +473,33 @@ function plView(trip) {
   for (const op of ops) plApply(plan, op, me);
   return plan;
 }
+// The trip carries its own dates (its log, its story, "trips on these days"). They follow the plan
+// when it moves, until the trip begins; after that they stay as they are.
+async function plMoveTrip(op) {
+  const was = tsTrip(op.trip),
+    today = tlToday();
+  if (!was || !op.starts || op.starts < today || (was.starts && was.starts <= today)) return;
+  const ends = tpShift(op.starts, op.cities.reduce((n, c) => n + c.days, 0) + op.cities.length - 2);
+  if (was.starts === op.starts && was.ends === ends) return;
+  const r = await bkChange('trips', `id=eq.${op.trip}`, { starts_on: op.starts, ends_on: ends });
+  if (!r.ok) return;
+  tsEdit((d) => {
+    for (const x of d.list || [])
+      if (x.id === op.trip) Object.assign(x, { starts: op.starts, ends });
+  });
+}
 // One change to the database, for tsSend.
 async function plSend(op, me) {
   const t = op.trip;
   let r;
-  if (op.k === 'p:route')
+  if (op.k === 'p:route') {
     r = await bkRpc('set_trip_route', {
       p_trip: t,
       p_cities: op.cities,
       p_starts_on: op.starts || null,
     });
-  else if (op.k === 'p:add')
+    if (r.ok) await plMoveTrip(op).catch(() => {});
+  } else if (op.k === 'p:add')
     r = await tsIns('trip_plan_items', { ...op.row, trip_id: t, added_by: me });
   else if (op.k === 'p:edit') r = await bkChange('trip_plan_items', `id=eq.${op.item}`, op.patch);
   else if (op.k === 'p:del') r = await bkRemove('trip_plan_items', `id=eq.${op.item}`);
@@ -622,7 +638,9 @@ function plRouteHtml(plan, trip) {
   const r = plan.route,
     here = S.with === trip,
     cities = (r?.cities || []).filter((c) => validCity(c.city)),
-    by = r ? `changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}` : '';
+    by = r
+      ? `changed by ${r.by === plMe() ? 'you' : esc(plName(plan, r.by))} ${esc(plAgo(r.at))}`
+      : '';
   // On your own trip the cover and the Route tab already show the cities: one line leads there.
   if (here && cities.length)
     return `<button type="button" class="ge-row pl-routebox" data-action="trip-tab" data-id="plan">${icon('route')}<span><b>Change the route</b><small>${cities.map((c) => `${esc(C[c.city].name)} ${c.days} day${c.days > 1 ? 's' : ''}`).join(' · ')}</small><small>${by}</small></span>${icon('arrow')}</button>`;
@@ -1371,8 +1389,10 @@ function plTripCardHtml() {
             !plan.votes.some((v) => v.item === i.id && v.who === me),
         ).length
       : 0,
-    fresh = plan ? geNewCount(plan, S.with) : 0;
-  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${fresh ? `<span class="ge-new">${fresh} new</span> · ` : ''}${waiting ? `${waiting} ${waiting === 1 ? 'poll' : 'polls'} for you · ` : ''}Ideas, polls, bookings, packing</small></span>${icon('arrow')}</button>`;
+    fresh = plan ? geNewCount(plan, S.with) : 0,
+    // A friend stuck at the door until you say yes: named here, not only on the Feed.
+    asking = (tsNeeds()?.approvals || []).filter((a) => a.trip === S.with).map((a) => a.name);
+  return `<button class="pl-card" data-action="trip-tab" data-id="together">${icon('friends')}<span><strong>${others.length ? `Planning with ${esc(listNames(others.map((t) => t.name)))}` : 'Planning together'}</strong><small>${asking.length ? `<span class="ge-new">${esc(listNames(asking))} would like to join</span> · ` : ''}${fresh ? `<span class="ge-new">${fresh} new</span> · ` : ''}${waiting ? `${waiting} ${waiting === 1 ? 'poll' : 'polls'} for you · ` : ''}Ideas, polls, bookings, packing</small></span>${icon('arrow')}</button>`;
 }
 
 // ---------------------------------------------------------------- taps

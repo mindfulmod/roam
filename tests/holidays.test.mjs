@@ -82,8 +82,10 @@ test('Ready to go and the day plan: Mountain Day and Obon on the Japan trip, ins
     document.querySelectorAll('.rd-ready details, .rd-ready').forEach((d) => (d.open = true)),
   );
   const row = page.locator('details[data-keep="rd-hol"]');
-  assert.match(await row.locator('.rd-short').textContent(), /Mountain Day and Obon/);
-  assert.equal(await row.locator('.hd-list li').count(), 2);
+  assert.match(await row.locator('.rd-short').textContent(), /Mountain Day, Obon \+1/);
+  // The third is Kyoto's own evening: the fires on the hills.
+  assert.equal(await row.locator('.hd-list li').count(), 3);
+  assert.match(await row.textContent(), /Gozan|Daimonji|fires/i);
   const pills = await page.$$eval('.daytitle .hd-pill', (els) => els.map((e) => e.textContent));
   assert.ok(pills.includes('Mountain Day'), pills.join());
   assert.ok(pills.includes('Obon'), pills.join());

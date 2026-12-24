@@ -156,6 +156,20 @@ for (const id of meta.cityOrder) {
       (e.url !== undefined && !/^https:\/\//.test(e.url))
     )
       err(`${id}: event needs name, when, note, months 1-12 and an https url if any`);
+    else
+      // The same dates every year, for the day plan and Today (src/holidays.js).
+      for (const o of e.on || [])
+        if (
+          !/^\d\d-\d\d$/.test(o.from) ||
+          !/^\d\d-\d\d$/.test(o.to) ||
+          o.from > o.to ||
+          !e.months.includes(Number(o.from.slice(0, 2))) ||
+          !o.what ||
+          o.what.length > 30 ||
+          !o.sub ||
+          o.sub.length > 50
+        )
+          err(`${id}: ${e.name}: "on" needs from and to (MM-DD), what (30 letters), sub (50)`);
   if (!REGIONS.includes(c.region)) err(`${id}: unknown region ${c.region}`);
   if (!costs.fx[c.currency]) err(`${id}: no exchange rate for ${c.currency}`);
   if (!costs.cities[id]?.hotel) err(`${id}: no hotel estimate in costs.json`);

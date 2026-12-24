@@ -628,9 +628,11 @@ async function acctMakeInvite() {
   if (!r.ok || !acctInviteCode(r.data)) return toast(bkProblem(r));
   const first = acctFromName(String(ACCT?.me?.name || '').split(/\s+/)[0]),
     link = linkTo('join', `#/join/${r.data}${first ? '?from=' + encodeURIComponent(first) : ''}`);
-  acctForget();
+  // Asked for again next time, so the new link is on the Account page. Not forgotten: that emptied
+  // your own avatar at the top and turned every friend's drawn face back into a plain stone.
+  if (ACCT) ACCT.at = 0;
   showModal(
-    `<div class="modalcontent acct-invite"><h2 id="modal-heading">Your invite link</h2><p class="lead">${note ? `For ${esc(note)}. ` : ''}It works once, until ${esc(acctDate(Date.now() + 14 * 864e5, false))}. This is the only time it is shown, so send it now.</p><div class="field"><label for="acct-link">Invite link</label><input id="acct-link" readonly value="${esc(link)}"></div><div class="actions">${navigator.share ? `<button class="btn" data-action="acct-share-invite">${icon('share')} Send it</button>` : ''}<button class="btn ${navigator.share ? 'ghost' : ''}" data-action="acct-copy-invite">${icon('link')} Copy</button></div><p class="soc-fine">If it is lost, stop it under Account, Friends, and make a new one.</p></div>`,
+    `<div class="modalcontent acct-invite"><h2 id="modal-heading">Your invite link</h2><p class="lead">${note ? `For ${esc(note)}. ` : ''}It works once, until ${esc(acctDate(Date.now() + 14 * 864e5, false))}. This is the only time it is shown, so send it now.</p><div class="field"><label for="acct-link">Invite link</label><input id="acct-link" readonly value="${esc(link)}"></div><div class="actions">${navigator.share ? `<button class="btn" data-action="acct-share-invite">${icon('share')} Send it</button>` : ''}<button class="btn ${navigator.share ? 'ghost' : ''}" data-action="acct-copy-invite">${icon('link')} Copy</button></div><p class="soc-fine">If it is lost, stop it under Account, Friends, and make a new one.</p><div class="actions"><button class="btn ghost" data-action="acct-invite" data-trip="${trip}">${icon('plus')} Invite another friend</button><button class="btn text" data-action="close-modal">Done</button></div></div>`,
     'Invite a friend',
   );
 }

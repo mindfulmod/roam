@@ -97,6 +97,14 @@ function hdOn(c, date) {
   const name = c.country === 'United States' ? x[1] : x[1].replace(/\bLabor\b/g, 'Labour');
   return { date, name, big: /b/.test(x[2] || ''), moon: /e/.test(x[2] || '') };
 }
+// The festival on a date here, for those held on the same days every year (`on` in a city's
+// `events`): {what, sub, name}, or null. A parade past the door is worth knowing before the day.
+function hdFest(c, date) {
+  const day = String(date || '').slice(5);
+  for (const e of c?.events || [])
+    for (const o of e.on || []) if (o.from <= day && day <= o.to) return { ...o, name: e.name };
+  return null;
+}
 // The big weeks that hold a date: [{from, to, key}].
 const hdSeasons = (c, date) =>
   (c?.hol?.s || [])
@@ -158,6 +166,8 @@ function hdFind(c, dates) {
 // --------------------------------------------------------------------------------- the card
 const hdStamp = (d) =>
   `<span class="hd-stamp" aria-hidden="true"><small>${HD_WD[hdWeekday(d)]}</small><b>${Number(d.slice(8, 10))}</b><small>${MONTHS[Number(d.slice(5, 7)) - 1]}</small></span>`;
+const hdFestRow = (f, date, where = '') =>
+  `<li class="hd-day hd-festday">${hdStamp(date)}<span><b>${esc(f.what)}</b><small>${esc([where, f.sub].filter(Boolean).join(' · '))}</small></span></li>`;
 function hdDayRow(c, h, where = '') {
   const [t, s] = hdMeans(c, h),
     long = !h.big && hdLong(c, h);
@@ -222,6 +232,11 @@ function hdReadyRow() {
   const hits = [],
     seen = new Set();
   for (const { date, city } of days) {
+    const f = hdFest(city, date);
+    if (f && !seen.has(city.id + f.what)) {
+      seen.add(city.id + f.what);
+      hits.push({ date, city, f });
+    }
     if (!city?.hol) continue;
     for (const s of hdSeasons(city, date)) {
       const id = `${city.country}|${s.key}|${s.from}`;
@@ -234,7 +249,9 @@ function hdReadyRow() {
     if (h) hits.push({ date, city, h });
   }
   hits.sort((a, b) => a.date.localeCompare(b.date) || (a.s ? -1 : 1));
-  const names = [...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : x.h.name)))];
+  const names = [
+    ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : x.f ? x.f.name : x.h.name))),
+  ];
   const short = !hits.length
     ? 'No holidays on your dates'
     : names.length > 2
@@ -245,7 +262,7 @@ function hdReadyRow() {
   for (const { city } of days)
     if (city?.hol?.w && !week.has(city.country)) week.set(city.country, city.hol.w);
   const many = new Set(days.map((d) => d.city?.id)).size > 1;
-  const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
+  const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : x.f ? hdFestRow(x.f, x.date, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
     ...week,
   ]
     .map(
@@ -253,11 +270,36 @@ function hdReadyRow() {
         `<p class="hd-wk">${icon(HD_WEEK[ks[0]][0])}<span><b>${esc(ks.map((k) => HD_WEEK[k][1]).join(' · '))}</b>${week.size > 1 ? `<small>${esc(n)}</small>` : ''}</span></p>`,
     )
     .join('')}`;
-  return { id: 'hol', ico: 'calendar', title: 'Holidays on your dates', short, more };
+  return {
+    id: 'hol',
+    ico: 'calendar',
+    title: hits.some((x) => x.f) ? 'Festivals and holidays' : 'Holidays on your dates',
+    short,
+    more,
+  };
 }
 
 // ------------------------------------------------------------------------------- day plan
 // A short mark beside a day's date: the holiday, or the big week it falls in.
+// The day's festival, under its title and again inside the open card.
+function hdFestPeek(c, date) {
+  const f = hdFest(c, date);
+  return f ? `<small class="day-peek hd-fest-peek">${icon('lantern')}${esc(f.what)}</small>` : '';
+}
+function hdFestHtml(c, date) {
+  const f = hdFest(c, date);
+  return f
+    ? `<a class="hd-fest" href="#/city/${c.id}?tab=arrival&card=events">${icon('lantern')}<span><b>${esc(f.what)}</b><small>${esc(f.sub)}</small></span>${icon('arrow')}</a>`
+    : '';
+}
+// On Today in the evening: tomorrow's, where you wake up.
+function hdFestTomorrow(next, date) {
+  const f = hdFest(next, hdAdd(date, 1)),
+    now = hdFest(next, date);
+  return f && f.what !== now?.what
+    ? `<p class="hd-fest">${icon('lantern')}<span><b>Tomorrow: ${esc(f.what)}</b><small>${esc(f.sub)}</small></span></p>`
+    : '';
+}
 function hdDayPill(c, date) {
   if (!c?.hol || !date) return '';
   const h = hdOn(c, date),
