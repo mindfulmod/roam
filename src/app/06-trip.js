@@ -1152,7 +1152,7 @@ function qpRefresh(list = true) {
 }
 function qpOpenPlace(id) {
   placeList = qpPlaces(C[qpCity]).map((p) => p.id);
-  qpScroll = $('.modal')?.scrollTop || 0;
+  qpScroll = $('.modal-backdrop .modal')?.scrollTop || 0;
   openPlace(id);
 }
 // Called by openPlace: a place opened from the quick list gets a way back to it.

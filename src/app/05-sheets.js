@@ -12,9 +12,11 @@ function showModal(content, label = 'Details') {
   closePlaceMap();
   const reopening = Boolean($('.modal-backdrop'));
   if (!reopening) modalFocus = document.activeElement;
+  $('.modal-gone')?.remove();
   $('.modal-backdrop')?.remove();
   const x = document.createElement('div');
-  x.className = 'modal-backdrop';
+  // A sheet that takes over from another (the next place) turns up in its place, without rising.
+  x.className = 'modal-backdrop' + (reopening ? ' turned' : '');
   // The header bar is sticky, so Close stays in reach however far the sheet is scrolled. On phones
   // a second, round Close waits at the bottom corner once the sheet is scrolled (src/reach.css),
   // where a thumb reaches it on a tall phone; keyboards and screen readers use the top one.
@@ -45,7 +47,10 @@ function closeModal(how = '') {
   // The pages of a trip book are big: they go with their sheet (src/keepsake.js).
   if (typeof ksClose === 'function') ksClose();
   if (typeof pcClose === 'function') pcClose();
-  $('.modal-backdrop')?.remove();
+  // Closed by the person, the sheet folds away on its own while the page is already in use.
+  const x = $('.modal-backdrop');
+  if (x && how) sheetGone(x);
+  else x?.remove();
   qpCity = null;
   document.body.style.overflow = '';
   if (modalFocus?.isConnected) modalFocus.focus({ preventScroll: true });
@@ -54,6 +59,17 @@ function closeModal(how = '') {
   if (how === 'history' || !history.state?.roamModal) return;
   if (how === 'user') history.back();
   else history.replaceState(null, '');
+}
+// What is left of a closed sheet: out of reach of taps, keys and screen readers, and no longer
+// a sheet to the rest of the app, which looks for .modal-backdrop.
+function sheetGone(x) {
+  if (mvCalm()) return x.remove();
+  $('.modal-gone')?.remove();
+  x.className = 'modal-gone';
+  x.inert = true;
+  x.setAttribute('aria-hidden', 'true');
+  x.querySelector('.modal').removeAttribute('role');
+  setTimeout(() => x.remove(), 240);
 }
 // Drag a sheet down from its top edge to dismiss it, as in Apple Maps and Google Maps.
 function sheetSwipe(m) {

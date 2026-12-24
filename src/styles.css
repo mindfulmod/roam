@@ -243,8 +243,8 @@ small {
   opacity: 0;
   pointer-events: none;
   transition:
-    transform 0.36s cubic-bezier(0.3, 1.25, 0.5, 1),
-    width 0.36s cubic-bezier(0.3, 1.25, 0.5, 1),
+    transform 0.36s cubic-bezier(0.45, 0, 0.15, 1),
+    width 0.36s cubic-bezier(0.45, 0, 0.15, 1),
     height 0.2s ease,
     opacity 0.2s ease;
 }
@@ -272,14 +272,6 @@ small {
 }
 .nav a.active {
   color: var(--teal);
-}
-.nav a.active .icon {
-  animation: tab-pop 0.36s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-@keyframes tab-pop {
-  from {
-    scale: 0.82;
-  }
 }
 .nav .count {
   background: var(--teal-fill);
@@ -1883,7 +1875,6 @@ small {
   box-shadow: 0 8px 35px #2b262140;
   max-width: 92vw;
   text-align: center;
-  animation: toast-in 0.2s;
 }
 .methodology {
   max-width: 900px;
@@ -2037,16 +2028,6 @@ small {
 .template-mini p {
   font-size: 13px;
   color: var(--muted);
-}
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    margin-bottom: -5px;
-  }
-  to {
-    opacity: 1;
-    margin-bottom: 0;
-  }
 }
 @media (min-width: 1550px) {
   .hero {
@@ -4936,13 +4917,6 @@ small.rankwhy {
     overscroll-behavior: contain;
     padding-bottom: env(safe-area-inset-bottom);
     transition: transform 0.25s ease;
-    animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @keyframes sheet-up {
-    from {
-      transform: translateY(40%);
-      opacity: 0.4;
-    }
   }
   .modal-bar {
     height: 56px;
@@ -7086,20 +7060,6 @@ a.fact b {
   color: var(--k-d9534f-t);
   border-color: var(--line);
 }
-.pop .icon {
-  animation: heart-pop 0.28s ease-out;
-}
-@keyframes heart-pop {
-  0% {
-    transform: scale(0.6);
-  }
-  60% {
-    transform: scale(1.35);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 .btn.tripadd.saved {
   background: var(--teal2);
   color: var(--teal);
@@ -7610,7 +7570,6 @@ a.fact b {
     width: auto;
     transform: none;
     justify-content: space-between;
-    animation: none;
   }
   .minicart:not([hidden]) {
     position: fixed;
@@ -9105,7 +9064,7 @@ a.srcchip:hover {
 .chip:active,
 .iconbtn:active,
 .cmpbtn:active {
-  transform: scale(0.95);
+  transform: translateY(2px) scale(0.98);
 }
 .door:active,
 .moodtile:active,
@@ -9117,7 +9076,7 @@ a.srcchip:hover {
 .rc-place:active,
 .loopstrip a:active,
 .minicart:active {
-  transform: scale(0.98);
+  transform: rotate(-0.4deg) scale(0.985);
 }
 @media (hover: hover) {
   .citycard:hover,
@@ -9135,8 +9094,8 @@ a.srcchip:hover {
   animation-duration: 0.28s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* Switching tabs: the page slides toward the tab you picked, the bars stay put and the
-   highlight glides to the new tab. The names exist only while a slide runs. */
+/* Switching tabs: a road crosses toward the tab you left with the new page behind it (motion.css),
+   the bars stay put and the highlight drives to the new tab. The names exist only while it runs. */
 html[data-slide] .topbar {
   view-transition-name: topbar;
 }
@@ -9162,90 +9121,13 @@ html[data-slide] .nav a[data-nav='saved'] {
 html[data-slide] .nav a[data-nav='trip'] {
   view-transition-name: tab-trip;
 }
-/* Fade through: the old page leaves quickly, then the new one arrives, so the two never
-   blur together. */
-html[data-slide]::view-transition-old(root) {
-  animation: page-out 0.14s cubic-bezier(0.4, 0, 1, 1) both;
-}
-html[data-slide]::view-transition-new(root) {
-  animation: page-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
-}
-html[data-slide='back']::view-transition-old(root) {
-  animation-name: page-out-back;
-}
-html[data-slide='back']::view-transition-new(root) {
-  animation-name: page-in-back;
-}
 ::view-transition-group(navpill) {
   animation-duration: 0.36s;
-  animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+  animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
 }
 ::view-transition-group(topbar),
 ::view-transition-group(tabbar) {
   animation-duration: 0.2s;
-}
-@keyframes page-out {
-  to {
-    opacity: 0;
-    translate: -28px 0;
-  }
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-    translate: 28px 0;
-  }
-}
-@keyframes page-out-back {
-  to {
-    opacity: 0;
-    translate: 28px 0;
-  }
-}
-@keyframes page-in-back {
-  from {
-    opacity: 0;
-    translate: -28px 0;
-  }
-}
-.minicart:not([hidden]),
-.cmpbar:not([hidden]) {
-  animation: bar-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes bar-up {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-  }
-}
-.pickcard,
-.t5card {
-  animation: card-in 0.26s ease both;
-}
-.pickcard:nth-child(2),
-.t5card:nth-child(2) {
-  animation-delay: 0.05s;
-}
-.pickcard:nth-child(3),
-.t5card:nth-child(3) {
-  animation-delay: 0.1s;
-}
-@keyframes card-in {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
-}
-.door.skeleton {
-  height: 96px;
-  background: linear-gradient(100deg, var(--k-fff-s) 40%, var(--teal2) 50%, var(--k-fff-s) 60%);
-  background-size: 200% 100%;
-  animation: shimmer 1.2s linear infinite;
-}
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
 }
 /* Text rule: at most two lines on a card before the next picture, chart or button. A page or a
    sheet shows its words whole: there is nowhere further to go to read the rest. */
@@ -9271,9 +9153,6 @@ html[data-slide='back']::view-transition-new(root) {
   .nav-pill,
   .nav a {
     transition: none;
-  }
-  .nav a.active .icon {
-    animation: none;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -9465,7 +9344,7 @@ html[data-slide='back']::view-transition-new(root) {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-/* Loading placeholders: the shape of the page in soft grey with a slow sheen, shown while a
+/* Loading placeholders: the shape of the page in soft grey with a road rolling by, shown while a
    city's details download. Photos also sit on the same grey until they paint. */
 img.photo {
   background-color: var(--line);
@@ -9491,14 +9370,7 @@ img.photo {
 }
 .skel {
   border-radius: 12px;
-  background: linear-gradient(100deg, var(--line) 40%, var(--paper) 50%, var(--line) 60%) 0 0 / 300%
-    100%;
-  animation: skel-sheen 1.4s linear infinite;
-}
-@keyframes skel-sheen {
-  to {
-    background-position: -150% 0;
-  }
+  background: color-mix(in srgb, var(--line) 70%, var(--paper));
 }
 .skel-hero {
   height: 300px;
@@ -10823,16 +10695,7 @@ img.tl-photo,
 
 /* The city just moved up or down the trip (16-events.js). */
 .routecard.just-moved {
-  animation: just-moved 1.6s ease-out;
-}
-@keyframes just-moved {
-  0%,
-  40% {
-    box-shadow: 0 0 0 3px var(--teal-fill);
-  }
-  100% {
-    box-shadow: 0 0 0 3px transparent;
-  }
+  animation: mv-lane 1.6s ease-out;
 }
 
 /* Map search: the cities it found first, then places, and city names on the map itself. */

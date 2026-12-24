@@ -76,7 +76,7 @@ function setPlaceList(el, id) {
     : [];
 }
 function placeStep(dir) {
-  const id = $('.modal [data-place]')?.dataset.place,
+  const id = $('.modal-backdrop [data-place]')?.dataset.place,
     next = placeList[placeList.indexOf(id) + dir];
   if (placeList.includes(id) && next) openPlace(next);
 }
@@ -96,7 +96,7 @@ function openPlace(id) {
     c = C[p.cityId],
     stay = S.stays[c.id],
     at = placeList.indexOf(id),
-    wasFull = $('.modal [data-place]') && !$('.modal.peek'),
+    wasFull = $('.modal-backdrop [data-place]') && !$('.modal-backdrop .modal.peek'),
     art = leadsWithArt(id);
   const bullets = (x) => (Array.isArray(x) ? x : x ? [x] : []);
   // Lines already shown above (summary, tip) are not repeated further down the sheet.

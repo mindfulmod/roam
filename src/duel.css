@@ -177,7 +177,7 @@
   margin: 0 auto;
 }
 .du-win {
-  animation: du-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: mv-deal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .du-winphoto {
   position: relative;
@@ -307,12 +307,6 @@
 }
 .du-again {
   margin: 26px 0 8px;
-}
-@keyframes du-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
 }
 
 /* Phones: one picture above the other, both in view together with the road above. */

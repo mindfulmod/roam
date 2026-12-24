@@ -771,16 +771,7 @@ div.qg-row {
   color: var(--muted);
 }
 .qg-flash {
-  animation: qg-flash 1.6s ease-out;
-}
-@keyframes qg-flash {
-  0%,
-  30% {
-    background: color-mix(in srgb, var(--teal-fill) 16%, transparent);
-  }
-  100% {
-    background: transparent;
-  }
+  animation: mv-lane 1.6s ease-out;
 }
 @media (max-width: 640px) {
   .qg-head > div,
