@@ -8,7 +8,7 @@ from end to end in December 2026.
 - `ENGINE=webkit node --test tests/<name>.test.mjs` runs any test in Safari's engine, on a page that
   says it is an iPhone. It needs `npx playwright install webkit`.
 - Every pull request runs the flows an iPhone does its own way like that (the `iphone` job in
-  `.github/workflows/check.yml`): keepsake, copies, home screen, calendar, no signal, photos,
+  `.github/workflows/check.yml`): keepsake, postcard, copies, home screen, calendar, no signal, photos,
   tickets, pasted bookings, the big view, the trip's end, the map. One file at a time, or the runner's browser falls
   over.
 - `tests/iphone.test.mjs` holds the rules below, and runs in both engines.

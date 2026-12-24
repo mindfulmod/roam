@@ -54,18 +54,48 @@ function snMoments(shots) {
   return out;
 }
 
-// Today's photo row on the Today card: a camera tile, then today's photos, newest first.
-function snTodayHtml(cityId, ids) {
+// Today's photos, newest first, each with its stop's name and city.
+function snShots(trip, cityId) {
   const today = tlToday(),
-    trip = snShared(),
-    stops = trip ? tsVisits(trip)?.visits || [] : tlRead().stops,
+    stops = trip ? tsVisits(trip)?.visits || [] : tlRead().stops;
+  return stops
+    .filter((s) => s.date === today)
+    .flatMap((s) =>
+      s.photos
+        .filter((x) => !x.hidden)
+        .map((x) => ({
+          ...x,
+          name: s.name,
+          date: s.date,
+          cityId: P[s.place]?.cityId || cityId,
+        })),
+    )
+    .reverse();
+}
+// The ones a postcard may use: on a trip with friends only those you took.
+const snOwn = (shots, trip) => shots.filter((x) => !trip || x.mine);
+// The postcard sheet (src/postcard.js, in the keepsake's file).
+async function snPostcard(row) {
+  const { trip, city } = row.dataset;
+  try {
+    await keepsakeLoad();
+  } catch {
+    return toast('That did not load. Check your connection and try again.');
+  }
+  pcOpen(snOwn(snShots(trip, city), trip), trip);
+}
+
+// Today's photo row on the Today card: a camera tile, a postcard once there is a photo to send,
+// then today's photos, newest first.
+function snTodayHtml(cityId, ids) {
+  const trip = snShared(),
     href = trip ? `#/log?trip=${trip}` : tpPhoneLog(),
-    shots = stops
-      .filter((s) => s.date === today)
-      .flatMap((s) => s.photos.filter((x) => !x.hidden).map((x) => ({ ...x, name: s.name })))
-      .reverse();
+    shots = snShots(trip, cityId),
+    card = snOwn(shots, trip).length
+      ? `<button type="button" class="sn-add sn-card" data-action="sn-card">${icon('postcard')}<span>Postcard</span></button>`
+      : '';
   const add = `<label class="sn-add${shots.length ? '' : ' sn-first'}">${icon('camera')}<span>${shots.length ? 'Add' : 'Add a photo'}</span><input type="file" accept="image/*" multiple class="sn-pick" aria-label="Add a photo from today"></label>`;
-  return `<div class="sn-row" data-city="${esc(cityId)}" data-places="${esc(ids.join(','))}" data-trip="${esc(trip)}">${add}${shots
+  return `<div class="sn-row" data-city="${esc(cityId)}" data-places="${esc(ids.join(','))}" data-trip="${esc(trip)}">${add}${card}${shots
     .slice(0, 12)
     .map(
       (x) =>
@@ -310,7 +340,8 @@ document.addEventListener('change', (ev) => {
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-action^="sn-"]');
   if (!b) return;
-  if (b.dataset.action === 'sn-at') snAt(b.dataset.id);
+  if (b.dataset.action === 'sn-card') snPostcard(b.closest('.sn-row'));
+  else if (b.dataset.action === 'sn-at') snAt(b.dataset.id);
   else if (b.dataset.action === 'sn-else' && snWait) {
     const w = snWait;
     snWait = null;
