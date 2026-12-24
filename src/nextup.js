@@ -108,7 +108,9 @@ function nuTimed(dates, list, day, offset, from) {
   const here = d.to || d.city,
     station =
       d.to && !tvDrive(d.city, d.to) ? TV_TO_STATION + (tvLeg(d.city, d.to)?.gate || TV_SPARE) : 0,
-    home = nuHome(day, dates, d);
+    home = nuHome(day, dates, d),
+    // In the city you travel to today, nothing is a ride from this morning's bed.
+    start = (p) => (d.to && from && p && hav(from, p) > 60 && hav(d.to, p) < 60 ? null : from);
   let train = d.to && !tvDrive(d.city, d.to) ? tvTrainAt(day, d.city, d.to) : null,
     fly = home?.flyAt ?? null;
   for (const t of tkList().filter((x) => x.day === day && x.at)) {
@@ -130,9 +132,9 @@ function nuTimed(dates, list, day, offset, from) {
       Object.assign(ev, nuAir(at, d.city, d.to || d.city));
     } else if (p) {
       ev.go = p;
-      ev.by = nuBy(at, from, p, here);
+      ev.by = nuBy(at, start(p), p, here);
       // Out of town with a published time (data/reach.json): say which train.
-      ev.way = (from && mvRoad(from, p, here)?.words) || '';
+      ev.way = (start(p) && mvRoad(from, p, here)?.words) || '';
       // Trains and buses that start too late for this slot (the entry's own `reach`).
       ev.early = Boolean(
         p.reach?.before && at < nuMins(p.reach.before) && hav(from || p, p) > p.reach.far,
@@ -151,7 +153,7 @@ function nuTimed(dates, list, day, offset, from) {
       ico: 'pin',
       place: p.id,
       go: nuPoint(p),
-      by: nuBy(at, from, nuPoint(p), here),
+      by: nuBy(at, start(nuPoint(p)), nuPoint(p), here),
     });
   }
   // The group's bookings you are coming to. The day's own train and the flight home are already
@@ -174,7 +176,7 @@ function nuTimed(dates, list, day, offset, from) {
       id: b.id,
       place: p?.id,
       go: nuPoint(p),
-      by: nuBy(at, from, nuPoint(p), here),
+      by: nuBy(at, start(nuPoint(p)), nuPoint(p), here),
     });
   }
   if (train !== null)
@@ -605,7 +607,7 @@ function nuHtml() {
           : e.set
             ? `<button type="button" class="nu-main" data-action="nu-set" data-key="${esc(e.set)}">${body}</button>`
             : `<div class="nu-main">${body}</div>`
-  }<a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a><div class="nu-acts">${e.go ? external(mapsDirections([e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+  }<div class="nu-side"><a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a>${hrBtn('nu-big')}</div><div class="nu-acts">${e.go ? external(mapsDirections([e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
 function nuRefresh() {

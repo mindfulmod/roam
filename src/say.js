@@ -20,20 +20,30 @@ const SAY_HELP = [
 const SAY_ONE = [['one', 'Just me, one person', 'solo']];
 let sayAt = null;
 
-// Whether this phone can read a language aloud.
-function sayVoice(lang) {
+// One spelling for a voice's language. Phones write "ja-JP", "ja_JP", "jpn-JPN-f000", "iw-IL".
+function sayLang(lang) {
+  const [a, b] = String(lang).replace(/_/g, '-').split('-');
+  for (const x of [b && `${a}-${b}`, a])
+    try {
+      if (x) return Intl.getCanonicalLocales(x)[0].replace(/^yue(-HK)?$/, 'zh-HK');
+    } catch {}
+  return '';
+}
+// This phone's voice for a language, or undefined. `own`: only one the browser says works on the
+// phone itself, not one that sends the words away to be read.
+function sayVoice(lang, own = false) {
   try {
-    const want = lang.toLowerCase(),
-      base = want.split('-')[0];
-    return speechSynthesis
-      .getVoices()
-      .find(
-        (v) =>
-          v.lang.toLowerCase().replace('_', '-') === want ||
-          v.lang.toLowerCase().startsWith(base + '-'),
-      );
+    const want = sayLang(lang),
+      base = want.split('-')[0],
+      list = speechSynthesis.getVoices().filter((v) => !own || v.localService !== false),
+      exact = list.find((v) => sayLang(v.lang) === want);
+    if (exact || !base || want === 'zh-HK') return exact; // Cantonese is not read in Mandarin
+    return list.find((v) => {
+      const l = sayLang(v.lang);
+      return l.split('-')[0] === base && l !== 'zh-HK';
+    });
   } catch {
-    return null;
+    return undefined;
   }
 }
 

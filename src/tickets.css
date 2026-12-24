@@ -1118,7 +1118,6 @@ details.daycard > summary .tk-peek {
 .nu-big {
   display: grid;
   flex: none;
-  align-self: flex-start;
   gap: 2px;
   place-items: center;
   min-width: 48px;
@@ -1128,8 +1127,28 @@ details.daycard > summary .tk-peek {
   font-weight: 600;
   text-decoration: none;
 }
+button.nu-big {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nu-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-self: flex-start;
+}
 .nu-big .icon {
   width: 20px;
   height: 20px;
   color: var(--teal);
+}
+/* On the narrowest screens the two sit side by side under the name. */
+@media (max-width: 359px) {
+  .nu-side {
+    flex-direction: row;
+    gap: 20px;
+  }
 }
