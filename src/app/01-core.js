@@ -455,6 +455,7 @@ const defaultState = () => ({
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   budget: defaultBudget(),
+  saveup: defaultSaveup(),
   // Other plans, waiting while this one is open (src/aside.js): { id, ...a plan's fields }.
   aside: [],
   // What this version of the app does not know: kept as it came (00-keep.js).
@@ -488,6 +489,7 @@ const PLAN_FIELDS = {
     pace: 'balanced',
     kids: '',
     gentle: false,
+    saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
   ASIDE_MAX = 12;
@@ -559,6 +561,7 @@ function cleanState(s) {
   d.gentle = s.gentle === true;
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
+  d.saveup = cleanSaveup(s.saveup);
   d.aside = cleanAside(s.aside);
   d.checklist = Array.isArray(s.checklist)
     ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 120)
@@ -578,7 +581,13 @@ function planOf(s) {
 // An empty plan in the place of `s`: who travels and how carries over, since it is mostly the same
 // people; what was kept for its cities leaves with it.
 function planEmpty(s) {
-  const out = { trip: [], startDate: '', with: '', checklist: [] };
+  const out = {
+    trip: [],
+    startDate: '',
+    with: '',
+    checklist: [],
+    saveup: defaultSaveup(),
+  };
   for (const k of BY_CITY)
     out[k] = Object.fromEntries(Object.entries(s[k]).filter(([id]) => !s.trip.includes(id)));
   return out;
