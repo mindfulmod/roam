@@ -3,7 +3,8 @@
 // plan, under Ready to go; tapped, a sheet with the pick of the moment and the rest of the list.
 //
 // Nothing is due, counted or missed. The list is spread over the last 25 weeks by the calendar
-// alone: close together near the trip, far apart before, a book early and "hello" in the last week.
+// alone: close together near the trip, far apart before, a book early and a few words of the language in the last two weeks
+// (src/words.js), which is all a trip gets where we have no list yet.
 // So nothing is stored but what you enjoyed (S.checklist, ids start "tw-"), and friends with the
 // same trip and dates see the same pick, which makes an evening of it.
 //
@@ -16,9 +17,9 @@ const TW_KIND = {
   listen: ['music', 'Something to hear', 'Heard it'],
   cook: ['food', 'Something to cook', 'Made it'],
   learn: ['hand', 'Something to learn', 'Did it'],
-  say: ['chat', 'A word to know', 'Got it'],
+  say: ['chat', 'A few words', ''],
 };
-const TW_MOST = 9; // a few well-chosen things, and "hello"
+const TW_MOST = 9; // a few well-chosen things, and then the words
 let twOpen = ''; // the one the sheet shows
 
 // The trip's list, early to late. Several countries take turns; home's own is left out.
@@ -40,29 +41,18 @@ function twList() {
     const order = [...m.values()].sort((a, b) => a.n - b.n);
     return order.map((x, i) => ({ ...x, city: x.city || cities[i % cities.length] }));
   });
-  if (!lists.length) return [];
   let out = [];
   for (let i = 0; out.length < lists.flat().length; i++)
     for (const l of lists) if (l[i]) out.push(l[i]);
   out = out.slice(0, TW_MOST);
-  const c = S.trip.map((id) => C[id]).find((x) => x.country !== home && x.say?.length),
-    l = c?.say[0],
-    [local, sound] = l?.p.hello || [];
-  if (local)
-    out.push({
-      id: 'hello-' + l.code,
-      k: 'say',
-      t: local,
-      lang: l.voice,
-      line: `Hello in ${l.name}${sound ? `: ${sound}` : ''}.`,
-      city: c.id,
-    });
+  const ws = waList(home);
+  if (ws.length) out.push({ id: 'words', k: 'say', t: waTitle(ws), ws, city: ws[0].cid });
   return out;
 }
 // Which one today, `left` days before the trip, and the day the next one comes. Slot k, counted from
 // the trip, begins `from(k)` days before it.
 function twNow(n, left, first) {
-  const from = (k) => (k >= n ? Infinity : Math.round(7 + 168 * ((k - 1) / (n - 2 || 1)) ** 1.5));
+  const from = (k) => (k >= n ? Infinity : Math.round(14 + 161 * ((k - 1) / (n - 2 || 1)) ** 1.5));
   let k = 1;
   while (k < n && left > from(k)) k++;
   return { i: n - k, next: k > 1 ? tpShift(first, -from(k - 1)) : '' };
@@ -73,9 +63,16 @@ const twBy = (x) => (x.by ? `${x.by}, ${x.y}` : '');
 function twPick(dates = rdDates()) {
   if (!dates || dates.today >= dates.first) return null;
   const list = twList();
-  if (list.length < 3) return null;
-  const now = twNow(list.length, tpDays(dates.today, dates.first), dates.first);
-  return { list, now: list[now.i], next: now.next };
+  const left = tpDays(dates.today, dates.first),
+    only = list[0]?.k === 'say'; // nothing but words: they wait for the last four weeks
+  if (!list.length || (only && left > 28)) return null;
+  const now = twNow(list.length, left, dates.first);
+  return {
+    list,
+    now: list[now.i],
+    next: now.next,
+    word: waToday(list.at(-1), left, only ? 28 : 14),
+  };
 }
 
 // ---------------------------------------------------------------- the picture
@@ -99,10 +96,11 @@ function twArt(x) {
 function twRowHtml(dates) {
   const p = twPick(dates);
   if (!p) return '';
-  const x = p.now,
-    done = twDone(x),
+  const x = p.now;
+  if (x.k === 'say') return waRow(p.word);
+  const done = twDone(x),
     [, kind] = TW_KIND[x.k];
-  return `<button type="button" class="tw-row" data-action="tw-open">${twArt(x)}<span class="tw-main"><small>While you wait</small><b${x.lang ? ` lang="${esc(x.lang)}" dir="auto"` : ''}>${done ? icon('check') : ''}${esc(x.t)}</b><span>${done && p.next ? `Next one ${esc(bwFmt(p.next))}` : esc(x.k === 'say' ? x.line : kind)}</span></span>${icon('arrow')}</button>`;
+  return `<button type="button" class="tw-row" data-action="tw-open">${twArt(x)}<span class="tw-main"><small>While you wait</small><b>${done ? icon('check') : ''}${esc(x.t)}</b><span>${done && p.next ? `Next one ${esc(bwFmt(p.next))}` : esc(kind)}</span></span>${icon('arrow')}</button>`;
 }
 
 // ---------------------------------------------------------------- the sheet
@@ -112,17 +110,18 @@ function twSheetHtml(p) {
     c = C[x.city],
     on = twDone(x),
     rest = p.list.filter((y) => y !== x);
-  return `<div class="tw-sheet">${twArt(x)}<p class="tw-kind">${icon(ico)}${kind} · ${esc(x.at ? shortName(c) : c.country)}</p><h2${x.lang ? ` lang="${esc(x.lang)}" dir="auto"` : ''}>${esc(x.t)}</h2>${x.by ? `<p class="tw-by">${esc(twBy(x))}</p>` : ''}<p class="tw-line">${esc(x.line)}</p><div class="tw-acts"><button type="button" class="btn small${on ? '' : ' light'}" data-action="tw-done" data-id="${esc(x.id)}" aria-pressed="${on}">${icon('check')} ${did}</button>${
-    x.k === 'say'
-      ? `<button type="button" class="btn light small" data-action="say" data-id="${c.id}">${icon('chat')} More words</button>`
-      : `<button type="button" class="btn light small" data-action="tw-send" data-id="${esc(x.id)}">${icon('share')} Ask someone along</button>${external(x.src, 'About it ↗', 'inline-link')}`
-  }</div>${x === p.now && p.next ? `<p class="tw-next">Another one ${esc(bwFmt(p.next))}. No hurry.</p>` : ''}<h3>The rest, any time</h3><ul class="tw-list">${rest
-    .map(
-      (y) =>
-        `<li><button type="button" data-action="tw-show" data-id="${esc(y.id)}">${icon(TW_KIND[y.k][0])}<span><b${y.lang ? ` lang="${esc(y.lang)}" dir="auto"` : ''}>${esc(y.t)}</b><small>${esc(twBy(y) || TW_KIND[y.k][1])}</small></span>${twDone(y) ? `<i class="tw-tick">${icon('check')}<span class="sr-only">Done</span></i>` : ''}</button></li>`,
-    )
-    .join('')}</ul></div>`;
+  if (x.k === 'say') return `<div class="tw-sheet">${waHtml(x, p.word)}${twRest(rest)}</div>`;
+  return `<div class="tw-sheet">${twArt(x)}<p class="tw-kind">${icon(ico)}${kind} · ${esc(x.at ? shortName(c) : c.country)}</p><h2>${esc(x.t)}</h2>${x.by ? `<p class="tw-by">${esc(twBy(x))}</p>` : ''}<p class="tw-line">${esc(x.line)}</p><div class="tw-acts"><button type="button" class="btn small${on ? '' : ' light'}" data-action="tw-done" data-id="${esc(x.id)}" aria-pressed="${on}">${icon('check')} ${did}</button><button type="button" class="btn light small" data-action="tw-send" data-id="${esc(x.id)}">${icon('share')} Ask someone along</button>${external(x.src, 'About it ↗', 'inline-link')}</div>${x === p.now && p.next ? `<p class="tw-next">Another one ${esc(bwFmt(p.next))}. No hurry.</p>` : ''}${twRest(rest)}</div>`;
 }
+const twRest = (rest) =>
+  rest.length
+    ? `<h3>The rest, any time</h3><ul class="tw-list">${rest
+        .map(
+          (y) =>
+            `<li><button type="button" data-action="tw-show" data-id="${esc(y.id)}">${icon(TW_KIND[y.k][0])}<span><b>${esc(y.t)}</b><small>${esc(y.k === 'say' ? 'One at a time' : twBy(y) || TW_KIND[y.k][1])}</small></span>${twDone(y) ? `<i class="tw-tick">${icon('check')}<span class="sr-only">Done</span></i>` : ''}</button></li>`,
+        )
+        .join('')}</ul>`
+    : '';
 function twSheet(focus) {
   const p = twPick();
   if (!p) return;
@@ -158,14 +157,15 @@ document.addEventListener('click', async (e) => {
   const { action: a, id } = b.dataset;
   if (a === 'tw-open') {
     e.preventDefault();
-    twOpen = '';
+    twOpen = waAt = '';
     twSheet();
   } else if (a === 'tw-show') {
     twOpen = id;
+    waAt = '';
     twSheet();
     const m = $('.modal');
     if (m) m.scrollTop = 0;
-    $('.tw-sheet [data-action="tw-done"]')?.focus({ preventScroll: true });
+    $('.tw-sheet [data-action="tw-done"], .tw-sheet .chip.active')?.focus({ preventScroll: true });
   } else if (a === 'tw-done') {
     const k = 'tw-' + id;
     // Stay on this one, even if the day turns while the sheet is open.

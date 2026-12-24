@@ -153,13 +153,19 @@ const ksFace = () => getComputedStyle(document.body).fontFamily || 'sans-serif',
   ksShow = () => getComputedStyle(document.body).getPropertyValue('--display') || ksFace();
 // Everything the drawings need, once: the skylines' code, each city's own drawing, the heading
 // font in the letters used, and the outline of the world for the map.
-async function ksReady(k) {
-  const words = [k.title, ...k.cities.map((x) => x.c.name), 'Day 1'].join(' ');
+const ksReady = (k) =>
+  Promise.all([
+    ksTools(
+      k.cities.map((x) => x.c.id),
+      [k.title, ...k.cities.map((x) => x.c.name), 'Day 1'].join(' '),
+    ),
+    worldReady(),
+  ]);
+async function ksTools(cityIds, words) {
   await Promise.all([
     typeof skylineSvg === 'function' ? null : scriptLoad(SKY_FILE).catch(() => {}),
-    loadCities(k.cities.map((x) => x.c.id)).catch(() => {}),
+    loadCities(cityIds).catch(() => {}),
     document.fonts?.load(`700 60px "Familjen Grotesk"`, words).catch(() => {}),
-    worldReady(),
   ]);
 }
 function ksCanvas(w, h, scale, paper) {
@@ -1162,22 +1168,25 @@ const ksName = (tail) =>
   (ksNow.k.title || 'trip').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') + tail;
 // Hands the file over: the share sheet for Send, and always on an iPhone, where it is the only way
 // into Photos (a download lands in Files) and to a printer; a download otherwise.
-async function ksHand(blob, name, send) {
-  const file = new File([blob], name, { type: blob.type }),
-    { id, past } = ksNow.k,
-    title = ksNow.k.title;
+// False when the share sheet was closed without choosing.
+async function ksGive(blob, name, title, send) {
+  const file = new File([blob], name, { type: blob.type });
   if ((send || hsIos()) && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title });
     } catch (e) {
-      if (e?.name === 'AbortError') return;
+      if (e?.name === 'AbortError') return false;
       download(name, blob, blob.type);
     }
   } else {
     download(name, blob, blob.type);
     toast('Saved.');
   }
-  if (!past) wuTick(id, 'share');
+  return true;
+}
+async function ksHand(blob, name, send) {
+  const { id, past, title } = ksNow.k;
+  if ((await ksGive(blob, name, title, send)) && !past) wuTick(id, 'share');
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest?.('.ks-sheet [data-action^="ks-"]');

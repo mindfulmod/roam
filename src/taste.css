@@ -211,6 +211,7 @@
   color: var(--muted);
 }
 .tw-main b {
+  text-wrap: balance;
   font-size: 16px;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -330,6 +331,49 @@
 .tw-tick .icon {
   width: 20px;
   height: 20px;
+}
+/* A few words (src/words.js): the word as large as a page of a picture book. */
+.wa-word {
+  font-size: clamp(30px, 9.5vw, 46px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.wa-sound {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.wa-langs,
+.wa-words {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.wa-langs {
+  margin-top: 16px;
+}
+.wa-words {
+  margin-bottom: 0;
+}
+.wa-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--teal);
+  background: none;
+  cursor: pointer;
+}
+.wa-more .icon {
+  width: 18px;
+  height: 18px;
 }
 @media (max-width: 359px) {
   .tw-row {

@@ -124,17 +124,26 @@ function sayFit(el = $('.say-huge')) {
     el.style.cssText += '; hyphens: auto; overflow-wrap: anywhere';
 }
 
-function sayPlay(cid, key) {
+// "Obrigado / Obrigada", "ขอบคุณครับ/ค่ะ": what a man says, then what a woman says.
+function sayTakes(local) {
+  const [man, woman] = local.split('/').map((x) => x.trim());
+  if (!woman) return [man];
+  return [man, man.endsWith('ครับ') ? man.slice(0, -4) + woman : woman];
+}
+// `both`: the man's word, then the woman's. `slow`: for learning it.
+function sayPlay(cid, key, { slow = false, both = false } = {}) {
   const w = sayWord(cid, key);
   if (!w) return;
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(w.local.replace(/\/.*$/, ''));
-    u.lang = w.l.voice;
     const v = sayVoice(w.l.voice);
-    if (v) u.voice = v;
-    u.rate = 0.85;
-    speechSynthesis.speak(u);
+    for (const text of sayTakes(w.local).slice(0, both ? 2 : 1)) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = w.l.voice;
+      if (v) u.voice = v;
+      u.rate = slow ? 0.55 : 0.85;
+      speechSynthesis.speak(u);
+    }
   } catch {}
 }
 

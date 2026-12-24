@@ -31,7 +31,7 @@ async function plan(state, clock = '2026-12-24T10:00:00', hash = '#/trip') {
 }
 const row = async (page) => (await page.textContent('.tw-row b')).trim();
 
-test('one thing at a time, under Ready to go, a book first and hello last', async () => {
+test('one thing at a time, under Ready to go, a book first and the words last', async () => {
   const page = await plan(JAPAN);
   assert.equal(await row(page), 'Convenience Store Woman');
   assert.ok(
