@@ -311,6 +311,31 @@ const scenes = {
     state: { budget: { origin: 'toronto', month: 7 } },
     click: Array(7).fill('.du-pick[data-side="0"]'),
   }),
+  // Pick together (#/whereto): the start, a turn's three steps, the hand-over and what came out.
+  wtstart: plain('#/whereto'),
+  wtmoods: plain('#/whereto', { click: ['[data-action="wt-go"]', '[data-id="food"]'] }),
+  wtdeck: plain('#/whereto', {
+    click: ['[data-action="wt-go"]', '[data-action="wt-next"]', '.wt-deck .moodtile'],
+  }),
+  wtlimits: plain('#/whereto', {
+    state: { budget: { origin: 'toronto', month: 5 } },
+    click: ['[data-action="wt-go"]', ...Array(2).fill('[data-action="wt-next"]')],
+  }),
+  wtpass: plain('#/whereto', {
+    click: ['[data-action="wt-go"]', ...Array(3).fill('[data-action="wt-next"]')],
+  }),
+  wtdone: plain('#/whereto', {
+    state: { budget: { origin: 'toronto', month: 5, days: 10 } },
+    click: [
+      '[data-action="wt-go"]',
+      '[data-id="food"]',
+      ...Array(3).fill('[data-action="wt-next"]'),
+      '[data-action="wt-on"]',
+      '[data-id="nature"]',
+      ...Array(3).fill('[data-action="wt-next"]'),
+      '[data-action="wt-on"]',
+    ],
+  }),
   comparebar: plain('#/', { click: ['.citycard [data-action="cmp"]'] }),
   cmplong: plain('#/compare/sequoia,gatlinburg,san-miguel-de-allende', {
     state: { budget: { origin: 'toronto' } },

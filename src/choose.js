@@ -434,7 +434,7 @@ function renderChoose(params) {
     return renderChooseResults();
   }
   $('#app').innerHTML =
-    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p><div class="home-more">${duelLink()}${weekendLink()}</div></div>${
+    `<div class="wrap choosepage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><div class="choose-head"><h1>Help me choose</h1><p>Tap what you know. Skip the rest.</p><div class="home-more">${duelLink()}${weekendLink()}${whereToLink()}</div></div>${
       shared.length
         ? `<section class="sharedpicks"><div class="rowhead"><h2>A friend sent you these</h2></div><div class="pickgrid">${chooseRank()
             .filter((x) => shared.includes(x.c.id))
@@ -575,7 +575,7 @@ function homeFresh() {
 }
 // `tile`: the sample trip story, beside the game, on a first visit.
 function homeStart(tile = '') {
-  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div><div class="home-more${tile ? '' : ' one'}">${duelLink()}${weekendLink()}${tile ? `<div class="home-quick one">${tile}</div>` : ''}</div></section>`;
+  return `<section class="home-start" aria-labelledby="home-start-h"><div class="rowhead"><h2 id="home-start-h">What sounds good?</h2><a class="inline-link" href="#/choose">More ways ${icon('arrow')}</a></div><div class="moodgrid mood-row">${MOODS.map(([k, l]) => `<button class="moodtile" data-action="home-mood" data-id="${k}">${photoTag(moodCover(k), '', true, true)}<span>${l}</span></button>`).join('')}</div><div class="home-more${tile ? '' : ' one'}">${duelLink()}${weekendLink()}${whereToLink()}${tile ? `<div class="home-quick one">${tile}</div>` : ''}</div></section>`;
 }
 // Too many places to pick from: a game of two pictures at a time (src/duel.js).
 function duelLink() {
@@ -584,6 +584,10 @@ function duelLink() {
 // Two to four days close to home (src/weekend.js).
 function weekendLink() {
   return `<a class="duel-link" href="#/weekend">${icon('car')}<span>Close to home?</span><b>A weekend away</b></a>`;
+}
+// Two to six friends and one phone (src/whereto.js).
+function whereToLink() {
+  return `<a class="duel-link" href="#/whereto">${icon('friends')}<span>With friends?</span><b>Pick together</b></a>`;
 }
 function choosePill() {
   return chooseAnswered()
@@ -867,7 +871,7 @@ function searchSuggest(query) {
   if (q.length < 2) return [];
   searchIndex ??= buildSearchIndex();
   // "Weekend", "weekend from London": places close to home (src/weekend.js).
-  const near = gwAsk(q);
+  const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
   const out = [];
   for (const e of searchIndex) {
@@ -1103,6 +1107,7 @@ document.addEventListener('click', (e) => {
       askGo(ask);
       if (ask.country) location.hash = '#/country/' + id;
     } else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
+    else if (t.dataset.kind === 'whereto') location.hash = '#/whereto';
     else if (t.dataset.kind === 'city')
       location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');
     else {

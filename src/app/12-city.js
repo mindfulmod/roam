@@ -381,6 +381,7 @@ const CITY_BACK = {
   weekend: 'Weekend away',
   compare: 'Side by side',
   duel: 'This or that',
+  whereto: 'Your picks',
   budget: 'Budget',
   feel: 'Ideas',
   plan: 'Trip plan',

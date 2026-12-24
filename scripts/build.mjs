@@ -809,6 +809,7 @@ const CSS_FILES = [
   ['src/planstart.css', true],
   ['src/country.css', true],
   ['src/weekend.css', true],
+  ['src/whereto.css', true],
   ['src/bookwhen.css', true],
   ['src/tripfit.css', true],
   ['src/wrapup.css', true],
