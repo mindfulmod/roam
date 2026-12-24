@@ -1020,6 +1020,8 @@ function renderSuggest(query) {
   el.hidden = plain(query).length < 2;
   // Looking for the pilgrimage itself: its plan leads (src/journey.js).
   const doors = typeof jnSearchHtml === 'function' ? jnSearchHtml(query) : '';
+  const same = (b) => [b.dataset.kind, b.dataset.id, b.textContent].join('|'),
+    was = new Map([...el.querySelectorAll('button')].map((b) => [same(b), b]));
   el.innerHTML =
     list.length || doors
       ? doors +
@@ -1030,6 +1032,12 @@ function renderSuggest(query) {
           )
           .join('')
       : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;
+  // The list is drawn again when more places arrive (typedAgain). A line that stays is the same
+  // button as before, so a tap already on its way to it still lands.
+  for (const b of el.querySelectorAll('button')) {
+    const old = was.get(same(b));
+    if (old) b.replaceWith(old);
+  }
 }
 
 document.addEventListener('click', (e) => {
