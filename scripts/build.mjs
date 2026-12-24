@@ -981,6 +981,7 @@ const CSS_FILES = [
   ['src/pasttrips.css', true],
   ['src/keepsake.css', true],
   ['src/faces.css', true],
+  ['src/postcard.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],
@@ -1046,9 +1047,10 @@ const cssHtml =
 const SKY_SRC = 'src/skyline.js';
 const skyJs = await squeezeJs(await read(SKY_SRC));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
-// The picture and the book of a finished trip, fetched when one is made (src/wrapup.js).
-const KEEP_SRC = 'src/keepsake.js';
-const keepJs = await squeezeJs(await read(KEEP_SRC));
+// The picture and the book of a finished trip, and the postcard from today, in one file fetched
+// when one is made (keepsakeLoad in src/wrapup.js).
+const KEEP_SRC = ['src/keepsake.js', 'src/postcard.js'];
+const keepJs = await squeezeJs((await Promise.all(KEEP_SRC.map(read))).join('\n'));
 const keepFile = single ? '' : `keepsake.${hash(keepJs)}.js`;
 // Leaflet, the map library, is only for map pages: the hosted build serves it as its own file
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
@@ -1165,7 +1167,7 @@ const js = [
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter(
-      (f) => single || (f !== SKY_SRC && f !== KEEP_SRC && !LATE_FILES.includes(f)),
+      (f) => single || (f !== SKY_SRC && !KEEP_SRC.includes(f) && !LATE_FILES.includes(f)),
     ).map(read),
   )),
   // The numbered parts are joined end to end, so they read exactly as one file.
