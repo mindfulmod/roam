@@ -72,11 +72,6 @@ function loadCity(id) {
       ([d]) => {
         if (d && !job.done) mergeCity(id, d);
         job.done = true;
-        // Something typed at home before this city was here looks again, now with its places.
-        if (searchIndex && !placesDone) {
-          searchIndex = null;
-          typedAgain();
-        }
       },
       (e) => {
         job.failed = true;
@@ -350,6 +345,17 @@ function typedAgain() {
   if (adding?.value) adding.dispatchEvent(new Event('input', { bubbles: true }));
   const q = $('#browse-search')?.value;
   if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
+}
+// Typed at home while a city is still on its way: look again once its own places are here, not only
+// when everyone's are.
+function typedEarly() {
+  const due = Object.values(cityLoads).filter((j) => !j.done);
+  if (placesDone || !due.length) return;
+  Promise.allSettled(due.map((j) => j.p)).then(() => {
+    if (placesDone || !codeDone) return;
+    searchIndex = null;
+    typedAgain();
+  });
 }
 const loadCities = (ids) => Promise.all([...new Set(ids)].filter(validCity).map(loadCity));
 // Runs `then` at once when the cities are here (returns true). Otherwise fetches them, shows
