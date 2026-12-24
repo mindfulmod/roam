@@ -133,8 +133,12 @@ function bwJapanTrain() {
 function bwWhen(id) {
   if (!S.startDate) return '';
   const today = tlToday(),
-    busy = bwBusy(S.startDate);
-  const lead = { 'rd-flights': busy ? 100 : 75, 'rd-stays': busy ? 75 : 45 }[id];
+    busy = bwBusy(S.startDate),
+    land = gwLand() !== null;
+  const lead = {
+    'rd-flights': land ? (busy ? 45 : 28) : busy ? 100 : 75,
+    'rd-stays': busy ? 75 : 45,
+  }[id];
   if (lead) {
     const by = bwDay(S.startDate, -lead);
     return today >= by ? 'Now is a good time' : `By ${bwFmt(by)}${busy ? ' · busy season' : ''}`;
@@ -206,10 +210,10 @@ function bwExtraHtml() {
     ),
     places = rdDayList().flatMap((d) => d.items || []),
     free = places.filter((p) => !rdMust(p) && p.reservation !== 'Recommended').length,
-    us = S.trip.some((id) => C[id]?.country === 'United States');
+    us = gwLand() === null && S.trip.some((id) => C[id]?.country === 'United States');
   const calm = [
     ['moon', 'Stays', 'Pick free cancellation. Book early, change later.'],
-    [
+    gwLand() === null && [
       'plane',
       'Flights',
       'The cheapest fares rarely allow changes. If dates may move, pay a little for one that does.',

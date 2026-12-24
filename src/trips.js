@@ -1,7 +1,7 @@
 // Your trips. A trip is one thing from the first idea to the finished story, so the Trip tab
 // follows each of yours through three stages on one page: the plan before you go, the log while
 // you are there, and the story afterwards. Friends' stories reach you in the Feed instead.
-//   - the plan on this phone (S.trip): one at a time, and "Plan the next trip" starts another
+//   - the plan on this phone (S.trip), and others that wait while it is open (src/aside.js)
 //   - what this phone logged (roam-trip-log), split into trips over time, each with its own days
 //     and its own story (#/story/my-trip-<first day>)
 //   - each trip you log together with friends, once you are signed in (tlsync.js)
@@ -272,9 +272,12 @@ function tpTrips() {
       ...runs.map((r) => tpRunTrip(r, r === home?.run, r === now)),
       ...(home?.alone ? [tpPlanTrip()] : []),
       ...(bkSignedIn() ? tsTrips().map((row) => tpShared(row, home?.shared === row.id)) : []),
+      ...asTrips(),
     ];
   const rank = (t) =>
-    ({ log: 0, plan: 1, story: 3 })[t.now] + (t.now === 'plan' && !t.plan ? 1 : 0);
+    ({ log: 0, plan: 1, story: 3 })[t.now] +
+    // The plan that is open leads; those that wait follow it.
+    (t.now === 'plan' ? (t.aside ? 0.5 : t.plan ? 0 : 1) : 0);
   return list.sort(
     (a, b) =>
       rank(a) - rank(b) ||
@@ -283,7 +286,7 @@ function tpTrips() {
         : (a.from || '9999').localeCompare(b.from || '9999')),
   );
 }
-const tpHref = (t, stage) => t[stage] || t.log || t.story;
+const tpHref = (t, stage) => t[stage] || t.log || t.story || t.plan;
 // Nothing was logged on trip `t`. For a trip with friends this phone cannot tell until it has
 // fetched the trip's log, so one is never taken for empty.
 const tpBare = (t) => !t.logged && !t.key.startsWith('t:');
@@ -447,8 +450,9 @@ function tpRedraw() {
 }
 // A trip that is over keeps its plan until you plan the next one.
 function tpNextHtml(t) {
-  const bare = tpBare(t);
-  return `<section class="tp-next"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} Planning the next trip clears this plan. Your saved places stay.</small>${bare || !t.story ? '' : `<a class="tp-storylink" href="${esc(t.story)}">${icon('route')}<b>The story</b></a>`}</span><button class="btn" data-action="tp-next">Plan the next trip</button></section>`;
+  const bare = tpBare(t),
+    wait = asNext();
+  return `<section class="tp-next"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} ${wait ? '' : 'Planning the next trip clears this plan. '}Your saved places stay.</small>${bare || !t.story ? '' : `<a class="tp-storylink" href="${esc(t.story)}">${icon('route')}<b>The story</b></a>`}</span>${wait ? `<a class="btn" href="${esc(wait.plan)}">${esc(clNames(wait.aside.trip))} is next ${icon('arrow')}</a>` : ''}<button class="btn${wait ? ' light' : ''}" data-action="tp-next">Plan ${wait ? 'another' : 'the next'} trip</button></section>`;
 }
 function tpNextTrip() {
   const was = { trip: S.trip, startDate: S.startDate, with: S.with };

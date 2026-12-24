@@ -378,6 +378,7 @@ const CITY_BACK = {
   feed: 'Feed',
   choose: 'Choose',
   country: 'Plan',
+  weekend: 'Weekend away',
   compare: 'Side by side',
   duel: 'This or that',
   budget: 'Budget',
