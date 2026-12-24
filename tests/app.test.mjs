@@ -1023,6 +1023,30 @@ test('a place’s own-language name shows under its English one and can be searc
   await page.close();
 });
 
+test('a search result tapped just as the other places arrive still opens', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  let arrive;
+  const held = new Promise((r) => (arrive = r));
+  await page.context().route('**/places.*.js', async (r) => {
+    await held;
+    await r.continue();
+  });
+  // A first visit again, now with the places on their way for as long as the test likes.
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForSelector('.cityherotext .local-name');
+  await go(page, '#/');
+  await page.fill('#browse-search', '伏見稲荷');
+  const hit = await page.locator('#search-suggest button').first().elementHandle();
+  assert.equal(await page.evaluate(() => placesDone), false);
+  arrive();
+  await page.waitForFunction(() => placesDone);
+  await hit.evaluate((b) => b.click());
+  await page.waitForSelector('.placesheet .local-name');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('logging: the whole map finds any place, and a guide place found there stays the guide place', async () => {
   const page = await openApp(browser, origin, { state: { trip: ['kyoto'] }, hash: '#/log' });
   const asked = [];
