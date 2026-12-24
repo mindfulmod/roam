@@ -1916,6 +1916,37 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Something to enjoy at home before the trip (data/taste.json, src/taste.js): countries we have, each
+// id once, a known kind, words that fit a phone, a maker and year for every book, film and named
+// tune, real cities of that country in `at`.
+{
+  const tw = await readJson('data/taste.json'),
+    where = new Map(),
+    ids = new Set();
+  for (const id of meta.cityOrder)
+    where.set(id, (await readJson(`data/cities/${id}.json`)).country);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tw.checked)) err('taste: checked is a date');
+  for (const [country, list] of Object.entries(tw.countries)) {
+    if (![...where.values()].includes(country)) err(`taste: no country ${country}`);
+    for (const x of list) {
+      const w = `taste ${country} ${x.id}`;
+      if (!/^[a-z0-9-]+$/.test(x.id) || ids.has(x.id)) err(`${w}: id, once`);
+      ids.add(x.id);
+      if (!['read', 'watch', 'listen', 'cook', 'learn'].includes(x.k)) err(`${w}: kind ${x.k}`);
+      if (!x.t || x.t.length > 44) err(`${w}: title, 44 at most`);
+      if (!x.line || x.line.length > 90) err(`${w}: line, 90 at most`);
+      if (Boolean(x.by) !== Boolean(x.y)) err(`${w}: by and y go together`);
+      if (['read', 'watch'].includes(x.k) && !x.by) err(`${w}: who made it, and when`);
+      if (x.y != null && !(Number.isInteger(x.y) && x.y > 1000 && x.y < 2100)) err(`${w}: y`);
+      if (!/^https:\/\/\S+$/.test(x.src || '')) err(`${w}: src is https`);
+      for (const c of x.at || []) if (where.get(c) !== country) err(`${w}: at ${c}`);
+      const extra = Object.keys(x).filter(
+        (k) => !['id', 'k', 't', 'by', 'y', 'line', 'src', 'at', 'grown'].includes(k),
+      );
+      if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+    }
+  }
+}
 // Closed for works (data/works.json, src/app/13-works.js): one of our places, real dates in order,
 // words that fit a phone and an https source. One that is over is a warning: take it out.
 {

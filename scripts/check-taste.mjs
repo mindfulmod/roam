@@ -34,15 +34,21 @@ const has = (text, name) => {
 let bad = 0;
 for (const [country, list] of Object.entries(data.countries))
   for (const x of list) {
+    // A publisher or a review, where there is no page of its own: read by hand when it was added.
+    if (!x.src.includes('/wiki/')) {
+      console.log(`hand ${country} · ${x.t} · ${x.by}, ${x.y}\n       ${x.src}`);
+      continue;
+    }
     const title = decodeURIComponent(x.src.split('/wiki/')[1]),
       page = Object.values(
         (
           await get(
-            `https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=extracts|pageprops&exintro=1&explaintext=1&titles=${encodeURIComponent(title)}`,
+            `https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=extracts|pageprops&explaintext=1&titles=${encodeURIComponent(title)}`,
           )
         ).query.pages,
       )[0],
-      intro = (page.extract || '').replace(/\s+/g, ' '),
+      text = (page.extract || '').replace(/\s+/g, ' '),
+      intro = (page.extract || '').split('\n==')[0].replace(/\s+/g, ' '),
       problems = [];
     if ('missing' in page) problems.push('no such page');
     if (page.pageprops && 'disambiguation' in page.pageprops) problems.push('a list of meanings');
@@ -65,7 +71,7 @@ for (const [country, list] of Object.entries(data.countries))
         ).map((e) => (e.labels?.en || e.labels?.mul)?.value || '');
       said = `${names.slice(0, 6).join(', ')} · ${years.join(', ')}`;
       for (const who of x.by.split(' and '))
-        if (!names.some((n) => has(n, who)) && !has(intro, who)) problems.push(`maker: ${who}?`);
+        if (!names.some((n) => has(n, who)) && !has(text, who)) problems.push(`maker: ${who}?`);
       if (!years.includes(String(x.y)) && !intro.includes(String(x.y)))
         problems.push(`year: ${x.y}?`);
     }
