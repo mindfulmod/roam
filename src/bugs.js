@@ -120,19 +120,22 @@ function bbTrip() {
     });
 }
 
-function bbReadyRow() {
+// With a Travel clinic row beside it (`clinic`), malaria is said there: this row is the repellent.
+function bbReadyRow(clinic = false) {
   const all = bbTrip();
   if (!all.length) return null;
   const mal = all.filter((c) => bbInfo(c).malaria),
     names = (cs) =>
       `${listNames(cs.slice(0, 2).map((c) => c.name))}${cs.length > 2 ? ` +${cs.length - 2}` : ''}`;
-  const short = mal.length
-    ? `Malaria in parts of ${names([...new Map(mal.map((c) => [c.country, c])).values()].map((c) => ({ name: c.country })))}: ask a clinic`
-    : all.some((c) => bbInfo(c).mos >= 2)
-      ? `Repellent for ${names(all.filter((c) => bbInfo(c).mos >= 2))}`
-      : all.some((c) => bbInfo(c).tick)
-        ? 'Tick check after hikes'
-        : 'Hands off dogs and monkeys';
+  const bites = all.some((c) => bbInfo(c).mos >= 2 || bbInfo(c).tick || bbInfo(c).rabies);
+  const short =
+    mal.length && !(clinic && bites)
+      ? `Malaria in parts of ${names([...new Map(mal.map((c) => [c.country, c])).values()].map((c) => ({ name: c.country })))}: ask a clinic`
+      : all.some((c) => bbInfo(c).mos >= 2)
+        ? `Repellent for ${names(all.filter((c) => bbInfo(c).mos >= 2))}`
+        : all.some((c) => bbInfo(c).tick)
+          ? 'Tick check after hikes'
+          : 'Hands off dogs and monkeys';
   // Cities with the same advice share one line.
   const same = new Map();
   for (const c of all) {
@@ -159,7 +162,7 @@ function bbReadyRow() {
     title: 'Bites and bugs',
     short,
     more,
-    due: mal.length ? 42 : 7,
+    due: mal.length && !clinic ? 42 : 7,
   };
 }
 

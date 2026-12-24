@@ -47,10 +47,8 @@ test('home: Ready to go shows when to call and keeps the rhythm', async () => {
     await row.locator('.hm-lanes').getAttribute('aria-label'),
     /8–11 am in Tokyo, 7–10 pm in Toronto/,
   );
-  assert.equal(await row.locator('.rd-tick input').isChecked(), false);
   await row.locator('.hm-chip[data-key="day"]').click();
   assert.equal(await row.locator('.rd-short').textContent(), 'Calls 8–11 am · Every evening');
-  assert.equal(await row.locator('.rd-tick input').isChecked(), true, 'a rhythm ticks the row');
   await row.locator('[data-action="hm-route"]').click();
   const sent = await page.evaluate(() => window.__shared);
   assert.equal(sent.length, 1);

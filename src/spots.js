@@ -6,6 +6,7 @@
 // - Place sheet: the ones at that place (spPlaceHtml).
 // - Today: one of them, folded under "More for today" (spTodayHtml).
 // - Your own story: what you found shows as stickers on its day (spStoryHtml, spStoryFill).
+// - The trip picture and little book: the same stickers (src/keepsake.js), unless you untick them.
 //
 // What was found is S.spots { id: 'YYYY-MM-DD' }, kept on this phone and in its backups. Friends
 // who read a story do not see it.
