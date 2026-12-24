@@ -91,6 +91,7 @@ const guide = await readJson('data/guide.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
   senior = await readJson('data/senior.json'),
+  chair = await readJson('data/chair.json'),
   spots = await readJson('data/spots.json'),
   reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
@@ -309,6 +310,11 @@ for (const c of cities)
     const v = it.id in (access.fix || {}) ? access.fix[it.id] : access.places[it.id];
     if (v) it.step = v;
   }
+// The way in from the sight's own page, and the city's rides (data/chair.json, src/chair.js).
+for (const c of cities) {
+  if (chair.cities[c.id]) c.chair = chair.cities[c.id];
+  for (const it of c.items) if (chair.places[it.id]) it.chair = chair.places[it.id];
+}
 // How high a city and its high sights are (data/height.json, src/high.js): a hand fix wins over
 // the terrain lookup. Kept in the main data, since Ready to go draws the whole trip by height.
 for (const c of cities) {
@@ -517,6 +523,7 @@ const CITY_DETAIL = [
   'money',
   'arrive',
   'around',
+  'chair',
   'food',
   'menu',
   'safe',
@@ -801,6 +808,7 @@ const MORE_ITEM = [
   'hoursIn',
   'legs',
   'step',
+  'chair',
   'reach',
   'road',
 ];
@@ -1009,6 +1017,7 @@ const CSS_FILES = [
   ['src/manners.css', 'town'],
   ['src/legs.css', 'town'],
   ['src/stepfree.css', 'town'],
+  ['src/chair.css', 'town'],
   ['src/high.css', 'town'],
   ['src/ride.css', 'town'],
   ['src/meds.css', 'town'],
@@ -1167,6 +1176,8 @@ const lateConsts = {
     `const WAY_WORDS = ${JSON.stringify(wayWords)};`,
     // Rail cards and station help for older travellers (src/senior.js).
     `const SENIOR = ${JSON.stringify({ checked: senior.checked, fares: senior.fares, help: senior.help, parks: senior.parks })};`,
+    // Trains and flying with a wheelchair (src/chair.js).
+    `const CHAIR = ${JSON.stringify({ checked: chair.checked, trains: chair.trains, air: chair.air })};`,
     // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
     // (src/choose.js): a city's full climate arrives only with the city.
     `const WARM_HI = ${JSON.stringify(

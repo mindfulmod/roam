@@ -11,6 +11,8 @@ const SAY_WORDS = [
   ['price', 'How much?', 'coin'],
   ['no', 'No, thanks', 'close'],
 ];
+// The way in with a wheelchair (S.chair, src/chair.js), first in Say it where we have the words.
+const SAY_CHAIR = [['step', 'A way in with no steps?', 'wheel']];
 // Words for when something goes wrong (src/help.js), shown there rather than in Say it.
 const SAY_HELP = [
   ['pharmacy', 'Pharmacy', 'health'],
@@ -48,7 +50,8 @@ function sayVoice(lang, own = false) {
 }
 
 function sayCards(c, l) {
-  return SAY_WORDS.filter(([k]) => l.p[k])
+  return [...(S.chair ? SAY_CHAIR : []), ...SAY_WORDS]
+    .filter(([k]) => l.p[k])
     .map(([k, en, ico]) => {
       const [local, sound] = l.p[k],
         voice = sayVoice(l.voice);
@@ -94,7 +97,7 @@ function sayWord(cid, key) {
 function sayShow(cid, key) {
   const w = sayWord(cid, key);
   if (!w) return;
-  const en = [...SAY_WORDS, ...SAY_HELP, ...SAY_ONE].find(([k]) => k === w.k)[1],
+  const en = [...SAY_WORDS, ...SAY_HELP, ...SAY_ONE, ...SAY_CHAIR].find(([k]) => k === w.k)[1],
     fromHelp = SAY_HELP.some(([k]) => k === w.k),
     inSheet = Boolean($('.say-sheet') || $('.help-sheet')),
     back = !inSheet

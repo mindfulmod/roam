@@ -575,6 +575,8 @@ const defaultState = () => ({
   kids: '',
   // Older parents or slower walkers along (src/gentle.js): two things a day and a rest.
   gentle: false,
+  // Someone uses a wheelchair (src/chair.js): days keep to step-free ways in.
+  chair: false,
   lodging: {},
   extra: {},
   street: true,
@@ -625,6 +627,7 @@ const PLAN_FIELDS = {
     pace: 'balanced',
     kids: '',
     gentle: false,
+    chair: false,
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -701,6 +704,7 @@ function cleanState(s) {
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
+  d.chair = s.chair === true;
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);

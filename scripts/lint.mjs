@@ -67,6 +67,7 @@ const [app] = await lint('script', {
   WEEKEND: 'readonly',
   WAY_WORDS: 'readonly',
   SENIOR: 'readonly',
+  CHAIR: 'readonly',
   EASY_ENTRY: 'readonly',
   HEIGHT_LOWER: 'readonly',
   HEIGHT_SRC: 'readonly',

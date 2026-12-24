@@ -10,7 +10,8 @@
     "pharmacy",
     "doctor",
     "one",
-    "here"
+    "here",
+    "step"
   ],
   "langs": {
     "ja": {
@@ -27,7 +28,8 @@
         "pharmacy": ["薬局", "yak-kyoku"],
         "doctor": ["医者が必要です", "ee-sha ga hi-tsu-yoh des"],
         "one": ["ひとりです", "hee-toh-ree des"],
-        "here": ["ここまでお願いします", "koh-koh mah-deh oh-neh-gai shee-mas"]
+        "here": ["ここまでお願いします", "koh-koh mah-deh oh-neh-gai shee-mas"],
+        "step": ["段差のない入口はありますか？", "dahn-sah no nai ee-ree-goo-chee wa ah-ree-mas ka"]
       },
       "f": {
         "dont": "食べられないもの：",
@@ -849,7 +851,8 @@
         "pharmacy": ["Farmacia", "far-ma-chee-a"],
         "doctor": ["Ho bisogno di un medico", "oh bee-zon-yo dee oon meh-dee-ko"],
         "one": ["Uno, per favore", "OO-no, pehr fa-VO-reh"],
-        "here": ["Mi porti qui, per favore", "mee POR-tee kwee, pehr fa-VO-reh"]
+        "here": ["Mi porti qui, per favore", "mee POR-tee kwee, pehr fa-VO-reh"],
+        "step": ["C'è un ingresso senza gradini?", "cheh oon een-GRES-soh SEN-tsah grah-DEE-nee"]
       },
       "f": {
         "dont": "Non mangio:",
@@ -895,7 +898,8 @@
         "pharmacy": ["Farmacia", "far-ma-see-a"],
         "doctor": ["Necesito un médico", "neh-seh-see-to oon meh-dee-ko"],
         "one": ["Una persona, por favor", "OO-na pehr-SO-na, por fa-VOR"],
-        "here": ["Lléveme aquí, por favor", "YEH-veh-meh ah-KEE, por fa-VOR"]
+        "here": ["Lléveme aquí, por favor", "YEH-veh-meh ah-KEE, por fa-VOR"],
+        "step": ["¿Hay una entrada sin escalones?", "eye OO-nah en-TRAH-dah seen es-kah-LOH-nes"]
       },
       "f": {
         "dont": "No como:",
@@ -941,7 +945,11 @@
         "pharmacy": ["Farmácia", "far-ma-see-a"],
         "doctor": ["Preciso de um médico", "pre-see-zo de oom meh-dee-ko"],
         "one": ["Uma pessoa, por favor", "OO-ma peh-SO-a, poor fa-VOR"],
-        "here": ["Leve-me a este local, por favor", "LEH-veh-meh ah EHSH-teh loo-KAHL, poor fa-VOR"]
+        "here": [
+          "Leve-me a este local, por favor",
+          "LEH-veh-meh ah EHSH-teh loo-KAHL, poor fa-VOR"
+        ],
+        "step": ["Há uma entrada sem degraus?", "ah OO-mah en-TRAH-dah saym deh-GROWSH"]
       },
       "f": {
         "dont": "Não como:",
@@ -1044,7 +1052,8 @@
         "here": [
           "Emmenez-moi à cet endroit, s’il vous plaît",
           "ahm-neh-MWAH ah set ahn-DRWAH, seel voo PLEH"
-        ]
+        ],
+        "step": ["Y a-t-il une entrée sans marches ?", "ee-ah-TEEL oon ahn-TRAY sahn MARSH"]
       },
       "f": {
         "dont": "Je ne mange pas :",
@@ -1093,7 +1102,8 @@
         "pharmacy": ["Apotheke", "ah-po-tay-ke"],
         "doctor": ["Ich brauche einen Arzt", "ikh brow-khe eye-nen artst"],
         "one": ["Für eine Person, bitte", "fewr EYE-neh per-ZOHN, BIT-teh"],
-        "here": ["Bitte bringen Sie mich hierhin", "BIT-teh BRING-en zee mikh HEER-hin"]
+        "here": ["Bitte bringen Sie mich hierhin", "BIT-teh BRING-en zee mikh HEER-hin"],
+        "step": ["Gibt es einen Eingang ohne Stufen?", "gipt es EYE-nen EYN-gahng OH-neh SHTOO-fen"]
       },
       "f": {
         "dont": "Ich esse nicht:",
@@ -1142,7 +1152,8 @@
         "pharmacy": ["Apotheek", "ah-po-tayk"],
         "doctor": ["Ik heb een dokter nodig", "ik hep un dok-ter no-dikh"],
         "one": ["Voor één persoon, graag", "vor ayn pehr-SOHN, khrahkh"],
-        "here": ["Wilt u mij hierheen brengen?", "vilt ew may HEER-hayn BRENG-en"]
+        "here": ["Wilt u mij hierheen brengen?", "vilt ew may HEER-hayn BRENG-en"],
+        "step": ["Is er een ingang zonder trappen?", "iss air un IN-khang ZON-der TRAH-pen"]
       },
       "f": {
         "dont": "Ik eet geen:",

@@ -104,16 +104,27 @@ function mvLeg(a, b, c) {
   const known = mvRoad(a, b, c);
   if (known) return known;
   if (walk <= max) return { by: 'walk', min: walk, mode: 'walking' };
-  const wheels = mvWheels(c),
+  // A wheelchair rides the bus where the metro has stairs, at a bus's pace (src/chair.js).
+  const rampBus = S.chair && c.chair?.by === 'bus',
+    wheels = mvWheels(c),
     transit = !wheels && (c.guide?.transit?.[0] ?? 3) >= 3,
     road = km * 1.3,
     town = Math.min(road, MV_TOWN),
     min = wheels
       ? 5 + (town * 60) / 30 + ((road - town) * 60) / 60
-      : (transit ? 8 + (town * 60) / 20 : 4 + (town * 60) / 25) + ((road - town) * 60) / 40;
+      : (transit ? 8 + (town * 60) / (rampBus ? 12 : 20) : 4 + (town * 60) / 25) +
+        ((road - town) * 60) / 40;
   return {
     // Nobody takes a taxi for two hours: that far out it is a tour, or a rental car.
-    by: wheels ? 'car' : transit ? (mvNoRail(c) ? 'bus' : 'train') : min > 60 ? 'tour' : 'taxi',
+    by: wheels
+      ? 'car'
+      : transit
+        ? rampBus || mvNoRail(c)
+          ? 'bus'
+          : 'train'
+        : min > 60
+          ? 'tour'
+          : 'taxi',
     min: Math.max(10, Math.round(min / 5) * 5),
     mode: transit ? 'transit' : 'driving',
   };
@@ -121,7 +132,7 @@ function mvLeg(a, b, c) {
 function mvLegWords(l) {
   if (l.words) return l.words;
   return l.by === 'walk'
-    ? `${l.min} min walk`
+    ? `${l.min} min ${S.chair ? 'along the street' : 'walk'}`
     : `About ${l.min >= 90 ? durationLabel(l.min) : `${l.min} min`} by ${l.way || MV_BY[l.by]}`;
 }
 
@@ -129,7 +140,7 @@ function mvLegWords(l) {
 function mvLegHtml(a, b, c) {
   if (!Number.isFinite(a?.lat) || !Number.isFinite(b?.lat)) return '';
   const l = mvLeg(a, b, c);
-  return `<a class="mv-leg mv-${l.by}" href="${esc(mapsDirections([a, b], l.mode))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${mvLegWords(l)} to ${b.name || 'the next stop'}: directions`)}">${icon(l.by === 'tour' ? 'car' : l.by)}<b>${l.by === 'walk' ? '' : '~'}${l.min}</b><small>min</small></a>`;
+  return `<a class="mv-leg mv-${l.by}" href="${esc(mapsDirections([a, b], l.mode))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${mvLegWords(l)} to ${b.name || 'the next stop'}: directions`)}">${icon(l.by === 'tour' ? 'car' : l.by === 'walk' && S.chair ? 'wheel' : l.by)}<b>${l.by === 'walk' ? '' : '~'}${l.min}</b><small>min</small></a>`;
 }
 
 // Today's stops with the legs between them, starting from the stay when it is on the map.
