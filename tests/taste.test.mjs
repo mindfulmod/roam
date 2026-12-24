@@ -93,7 +93,7 @@ test('only for the wait, for away, and for who is going', async () => {
   assert.equal(await row(kids), 'My Neighbor Totoro');
   assert.ok(!(await kids.evaluate(() => twList().some((x) => x.grown))));
   const two = await plan({ ...JAPAN, trip: ['paris', 'rome'], days: { paris: 3, rome: 3 } });
-  const list = await two.evaluate(() => twList().map((x) => [x.id, C[x.city].name]));
+  const list = await two.evaluate(() => twList().map((x) => [x.id, shortName(C[x.city])]));
   assert.ok(list.length <= 10);
   assert.deepEqual(list.slice(0, 2), [
     ['little-prince', 'Paris'],
