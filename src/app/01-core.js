@@ -455,6 +455,8 @@ const defaultState = () => ({
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   budget: defaultBudget(),
+  // Other plans, waiting while this one is open (src/aside.js): { id, ...a plan's fields }.
+  aside: [],
   // What this version of the app does not know: kept as it came (00-keep.js).
   old: {},
 });
@@ -470,6 +472,25 @@ try {
   storageOK = false;
 }
 const stateOpen = stateRaw; // as it was when the app opened, for the earlier copies (src/keep.js)
+// What belongs to one plan and goes with it when another takes its place, with what a new plan starts
+// from. Fields kept by city go along for its own cities only.
+const PLAN_FIELDS = {
+    trip: [],
+    days: {},
+    startDate: '',
+    with: '',
+    checklist: [],
+    stays: {},
+    agreed: {},
+    lodging: {},
+    extra: {},
+    people: 1,
+    pace: 'balanced',
+    kids: '',
+    gentle: false,
+  },
+  BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
+  ASIDE_MAX = 12;
 try {
   if (stateRaw) S = cleanState(JSON.parse(stateRaw));
 } catch (e) {
@@ -538,10 +559,46 @@ function cleanState(s) {
   d.gentle = s.gentle === true;
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
+  d.aside = cleanAside(s.aside);
   d.checklist = Array.isArray(s.checklist)
     ? s.checklist.filter((x) => typeof x === 'string' && x.length < 80).slice(0, 120)
     : [];
   return d;
+}
+function planOf(s) {
+  const out = {};
+  for (const k of Object.keys(PLAN_FIELDS))
+    out[k] = BY_CITY.includes(k)
+      ? Object.fromEntries(s.trip.filter((id) => s[k][id]).map((id) => [id, s[k][id]]))
+      : Array.isArray(s[k])
+        ? [...s[k]]
+        : s[k];
+  return out;
+}
+// An empty plan in the place of `s`: who travels and how carries over, since it is mostly the same
+// people; what was kept for its cities leaves with it.
+function planEmpty(s) {
+  const out = { trip: [], startDate: '', with: '', checklist: [] };
+  for (const k of BY_CITY)
+    out[k] = Object.fromEntries(Object.entries(s[k]).filter(([id]) => !s.trip.includes(id)));
+  return out;
+}
+// A waiting plan is cleaned as the open one is. Cities this version does not know are kept by name.
+function cleanAside(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((p) => /^p[a-z0-9]{4,20}$/.test(p?.id) && Array.isArray(p.trip))
+    .map((p) => {
+      const ids = [...new Set([...p.trip, ...(Array.isArray(p.lost) ? p.lost : [])])],
+        lost = ids.filter((id) => !validCity(id) && /^[a-z0-9][a-z0-9-]{1,99}$/.test(id)),
+        mine = Object.fromEntries(Object.keys(PLAN_FIELDS).map((k) => [k, p[k]]));
+      return {
+        id: p.id,
+        ...planOf(cleanState({ ...mine, trip: ids })),
+        ...(lost.length ? { lost } : {}),
+      };
+    })
+    .filter((p, i, l) => (p.trip.length || p.lost) && l.findIndex((x) => x.id === p.id) === i)
+    .slice(-ASIDE_MAX);
 }
 // Only this trip's cities, real places and real times; a place is on one day of its city.
 function cleanAgreed(a, trip) {

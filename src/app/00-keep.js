@@ -46,7 +46,8 @@ function merge3State(base, mine, theirs) {
   const out = {};
   for (const k of Object.keys(mine)) {
     const [b, m, t] = [base[k], mine[k], theirs[k]];
-    if (Array.isArray(m)) out[k] = merge3List(b, m, t, k === 'past' ? (p) => p.id : String);
+    if (Array.isArray(m))
+      out[k] = merge3List(b, m, t, k === 'past' || k === 'aside' ? (p) => p.id : String);
     else if (m && typeof m === 'object')
       out[k] = merge3Map(b, m, t, k === 'notes' ? noteBoth : undefined);
     else out[k] = m === b ? t : m;
