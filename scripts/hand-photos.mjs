@@ -58,6 +58,9 @@ async function get(url, tries = 6) {
     if (res.status === 404) return null;
     if (i >= tries) throw new Error(`${res.status} ${url}`);
     const ra = Number(res.headers.get('retry-after'));
+    // Openverse can ask for hours once the runner's shared address is over its daily limit: give up
+    // instead of holding the run.
+    if (ra > 120) throw new Error(`${res.status}, asks to wait ${ra} s ${url}`);
     await sleep(ra > 0 ? ra * 1000 : 1500 * 2 ** i);
   }
 }
@@ -194,7 +197,7 @@ async function ovSearch(q, n = 10) {
         page_size: String(n),
         mature: 'false',
       }),
-  ).catch(() => null);
+  ).catch((e) => (log.push(`Openverse "${q}" failed: ${e.message.slice(0, 160)}`), null));
   const j = await res?.json().catch(() => null);
   const out = [];
   for (const x of j?.results || []) {
