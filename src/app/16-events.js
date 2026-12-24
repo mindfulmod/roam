@@ -266,12 +266,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'print') {
-    $$(
-      'details.daycard, details.soft-fold, details.pr-tile, details.pr-more, details.days-gone',
-    ).forEach((d) => (d.open = true));
-    window.print();
-  } else if (a === 'saved-to-trip') {
+  else if (a === 'print') ppPrintTrip();
+  else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;
       if (!inTrip(cid)) {

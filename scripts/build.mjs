@@ -11,6 +11,9 @@ import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
 import { dishSlug } from './dish-slug.mjs';
 import { drawAll } from './patterns/index.mjs';
+import { HOME, LINKS, linkPage, previewTags } from './pictures/links.mjs';
+import { openTags } from './pictures/open.mjs';
+import { lostPage } from './pictures/lost.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const single = process.argv.includes('--single');
@@ -992,6 +995,7 @@ const CSS_FILES = [
   ['src/lgbtq.css', true],
   ['src/away.css', true],
   ['src/planb.css', true],
+  ['src/paper.css', true],
   ['src/tickets.css', true],
   ['src/bigview.css', true],
   ['src/keep.css', true],
@@ -1246,7 +1250,9 @@ const firstLook = (await squeezeJs(await read('src/first-look.js')))
 html = html.replace('<!-- build:css -->', () => cssHtml);
 // The tab bar's icons are drawn into the page, so they show before the script does (it draws them
 // again, with everything else's, in iconFill).
-const { ICONS } = new Function((await read('src/app/00-icons.js')) + ';return { ICONS };')();
+const { ICONS, scene } = new Function(
+  (await read('src/app/00-icons.js')) + ';return { ICONS, scene };',
+)();
 html = html.replace(/(<svg class="icon" data-icon="(\w+)"[^>]*>)\s*<\/svg/g, (_, open, k) => {
   const v = ICONS[k],
     lane = (cls, d) => (d ? `<path class="${cls}" pathLength="1" d="${d}"/>` : ''),
@@ -1258,7 +1264,9 @@ html = html.replace(
   '<!-- build:icons -->',
   single
     ? ''
-    : '<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png" /><link rel="manifest" href="manifest.webmanifest" />',
+    : '<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png" /><link rel="manifest" href="manifest.webmanifest" />' +
+        previewTags(HOME) +
+        openTags(),
 );
 // Hosted build: a small HTML shell that paints at once, with the data and the app code in
 // their own cacheable files. The single-file build keeps everything inline.
@@ -1358,6 +1366,13 @@ if (single) {
     await writeFile(path.join(dist, landDir, p.slug + '.svg'), p.svg);
   await cp(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
   await cp(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
+  // The small pages links go by, so each shows its own picture in a chat, and the page for an
+  // address that is not there.
+  for (const l of LINKS) {
+    await mkdir(path.join(dist, l.at), { recursive: true });
+    await writeFile(path.join(dist, l.at, 'index.html'), linkPage(l));
+  }
+  await writeFile(path.join(dist, '404.html'), await lostPage(scene, fontFiles.at(-1)));
   if (smallFiles.length) {
     await mkdir(path.join(dist, 'images/photos/s'));
     for (const f of new Set(smallFiles))

@@ -262,8 +262,10 @@ const skelCards = (n = 3) =>
   `<div class="skel-cards">${Array.from({ length: n }, () => `<div class="skel-card">${skel('skel-photo')}${skel('skel-line w70')}${skel('skel-line w40')}</div>`).join('')}</div>`;
 const loadingPage = (head = '') =>
   `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`;
-const loadFailed = () =>
-  `<div class="wrap"><div class="empty">${icon('globe')}<h2>This page didn’t load.</h2><p>Check your connection, then try again.</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+const loadFailed = () => {
+  const off = navigator.onLine === false;
+  return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>${off ? 'No signal here.' : 'This page didn’t load.'}</h2><p>${off ? 'This page was not kept on your phone. It opens when you are back online.' : 'Check your connection, then try again.'}</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+};
 // The world outline under every map (countries, from Natural Earth) is its own file in the hosted
 // build. It is fetched once the rest of the app has arrived (loadMore), or by the first map,
 // so it never competes with the first screen or the files every other page waits on. A map

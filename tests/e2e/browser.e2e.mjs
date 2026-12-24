@@ -98,7 +98,7 @@ test('the owner makes an invite link', async () => {
   await owner.click('[data-action="acct-make-invite"]');
   await owner.waitForSelector('#acct-link');
   link = await owner.inputValue('#acct-link');
-  assert.ok(link.startsWith(origin + '/#/join/'), link);
+  assert.ok(link.startsWith(origin + '/join/#/join/'), link);
   assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}\?from=Am$/);
   assert.equal(
     sql(
@@ -123,7 +123,7 @@ test('a friend opens the link, joins with a code from their email, and is friend
     /You and Am are friends/,
   );
   assert.ok(
-    !friend.url().includes(link.split('/join/')[1].split('?')[0]),
+    !friend.url().includes(link.split('#/join/')[1].split('?')[0]),
     'the invite code stayed in view',
   );
   friendId = sql(`select id from auth.users where email = '${FRIEND}'`);
