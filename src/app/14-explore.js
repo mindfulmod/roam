@@ -91,12 +91,15 @@ function renderExplore() {
       back?.top != null && back.ph.k !== 'dream'
         ? top
         : `${top}<div class="home-quick${tile ? '' : ' one'}"><a class="hq hq-choose" href="#/choose"><i>${icon('compass')}</i><span><strong>Help me choose</strong><small>Match my trip</small></span></a>${tile}</div>`;
+  // Other ways to choose: under the month's ideas, and at the foot while you are on a trip.
+  const on = back?.ph.k === 'on',
+    ways = fresh ? '' : `<div class="home-more">${weekendLink()}${whereToLink()}</div>`;
   homeTicket = back?.ph.k === 'plan' || back?.ph.k === 'on';
   headerActive('explore');
   $('#app').innerHTML =
     `<div class="wrap home${back ? ' hn-' + back.ph.k : ''}"><div class="home-cover"><section class="home-hero">${photoTag(hero.pic, '', false)}<div class="home-hero-copy"><h1>${esc(hero.h1)}</h1></div><span class="hero-credit">${photoCredit(hero.pic)}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${fresh ? '' : `<div class="home-cover-more">${coverMore}</div>`}</div>${
       fresh ? (hsBringHtml() || '') + again + homeStart(tile) : again
-    }${choosePill()}${fresh ? '' : `<div class="home-more">${weekendLink()}${whereToLink()}</div>`}${feelSection(back ? hnTurn() : 0)}<div id="continents">${continents()}</div><div class="chips region-chips" id="region-chips">${['All', ...REGIONS].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
+    }${choosePill()}${feelSection(back ? hnTurn() : 0)}${on ? '' : ways}<div id="continents">${continents()}</div><div class="chips region-chips" id="region-chips">${['All', ...REGIONS].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
       ['tourism', 'Most loved'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],
@@ -112,7 +115,7 @@ function renderExplore() {
         (t) =>
           `<article class="tripteaser" data-action="template" data-id="${t.id}"><div class="starter-art">${photoTag(t.cities[0], '', true, true)}</div><div class="teaser-body"><div class="tag">${t.tag}</div><h3><button type="button" class="cardlink" aria-label="Plan ${esc(t.title)}">${t.title}</button></h3><p>${t.highlights}</p></div></article>`,
       )
-      .join('')}</div>${footer()}</div>`;
+      .join('')}</div>${on ? ways : ''}${footer()}</div>`;
   renderBrowse();
 }
 // The six continents as pictures: one tap opens all of a continent's cities. They stand in for a

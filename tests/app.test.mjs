@@ -1651,7 +1651,7 @@ test('a city opened from a card or link starts at its top, and Back still keeps 
 test('trip days fold to one line each, day 1 open, and a tick keeps your open days', async () => {
   const page = await openApp(browser, origin, {
     hash: '#/trip',
-    state: { trip: ['tokyo', 'kyoto'], startDate: '2031-07-10' },
+    state: { trip: ['tokyo', 'kyoto'] },
   });
   await page.waitForSelector('details.daycard');
   assert.equal(await page.locator('details.daycard[open]').count(), 1);

@@ -36,7 +36,10 @@ test('a rushed trip: pace says so, one tap shares days out, undo works', async (
     days: { tokyo: 1, hakone: 1, kyoto: 1, nara: 1, osaka: 1 },
   });
   assert.match(await page.textContent('.tf-tile[data-id="pace"]'), /Rushed/);
-  assert.ok(await page.$('.tf-tile[data-id="pace"].on'), 'first worry opens');
+  // The four steps still ask, so the worry shows on its tile and waits for a tap.
+  assert.equal(await page.locator('.ps-card').count(), 1);
+  assert.equal(await page.locator('.tf-panel').count(), 0, 'two cards ask at once');
+  await openTile(page, 'pace');
   await shot(page, 'rushed');
   for (let i = 0; i < 6; i++) await page.click('[data-action="tf-want"][data-dir="1"]');
   assert.equal(await page.textContent('.tf-fit .ps-step b'), '15');

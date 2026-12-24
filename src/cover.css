@@ -676,3 +676,115 @@
   position: absolute;
   inset: -15px -8px;
 }
+
+/* The page for this moment: small things kept small, so what matters now is what you see. */
+@media (max-width: 760px) {
+  /* Around the world in two short rows. */
+  .contgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cont > span {
+    padding: 7px 8px 9px;
+  }
+  .cont strong {
+    font-size: 15px;
+  }
+  /* The other ways to choose sit side by side as small tiles, not one bar under another. */
+  .home-more {
+    align-items: stretch;
+  }
+  .home-more .duel-link:not(:only-child) {
+    flex: 1 1 80px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    padding: 10px 6px 11px;
+    border-radius: 16px;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .home-more .duel-link span {
+    font-size: 13px;
+  }
+  .home-more .home-quick.one {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .hrow .tripteaser .teaser-body {
+    padding: 16px 16px 18px;
+  }
+  .hrow .tripteaser h3 {
+    margin: 6px 0;
+    font-size: 21px;
+  }
+  .hrow .tripteaser .starter-art {
+    height: 150px;
+  }
+  /* Nearby cities as a list of tickets: picture, how to get there, two sights. */
+  .alsogrid .alsocard {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .alsogrid .alsoimage {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 104px;
+  }
+  .alsogrid .alsobody {
+    background-image: none;
+    border-left: 2px dotted var(--perf);
+  }
+  .alsogrid .alsobody::before,
+  .alsogrid .alsobody::after {
+    display: none;
+  }
+  .alsogrid .alsobody h3 {
+    margin: 2px 0;
+  }
+  .alsogrid .alsobody p {
+    display: none;
+  }
+  .alsogrid .alsobody ul {
+    padding: 0;
+    list-style: none;
+  }
+  /* The two folds under a stop fit one line. */
+  .routecard > .season-warning:not([open]) {
+    margin-right: 8px;
+  }
+  .routecard > .season-warning + .rc-more:not([open]) {
+    margin-right: 0;
+  }
+}
+/* On a trip day the days behind you are one quiet line. */
+.days-gone > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.days-gone > summary::-webkit-details-marker {
+  display: none;
+}
+.days-gone > summary .icon {
+  width: 18px;
+  height: 18px;
+}
+.days-gone > summary .icon:last-child {
+  margin-left: auto;
+}
+.days-gone[open] > summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.trippage.on .plan-toolbar {
+  margin-top: 26px;
+}
+.trippage.on .tripplan {
+  margin-top: 30px;
+}

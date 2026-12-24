@@ -88,10 +88,11 @@
   }
 }
 
-/* City page: the at-a-glance facts on the left, "Torn between?" as tall pictures beside them.
+/* City page: when to go and what a day costs on the left, the stamps and prompts beside them.
    On phones the holders vanish and everything stacks as before. */
 .city-mid,
-.city-mid-main {
+.city-mid-main,
+.city-mid-side {
   display: contents;
 }
 @media (min-width: 1100px) {
@@ -102,26 +103,13 @@
     align-items: start;
     margin: 18px 0 8px;
   }
-  .city-mid-main {
+  .city-mid-main,
+  .city-mid-side {
     display: block;
   }
-  .city-mid-main > :first-child {
+  .city-mid-main > :first-child,
+  .city-mid-side > :first-child {
     margin-top: 0;
-  }
-  .city-mid .cp-torn {
-    margin: 0;
-  }
-  .city-mid .cp-torn-row {
-    max-width: none;
-    gap: 14px;
-  }
-  .city-mid .cp-torn-row img,
-  .city-mid .cp-torn-row .photo {
-    aspect-ratio: 3 / 4;
-    border-radius: 16px;
-  }
-  .city-mid .cp-torn-row span {
-    font-size: 15px;
   }
 }
 

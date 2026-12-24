@@ -436,8 +436,17 @@ function renderCity(id, tab = 'places') {
     experienceFilter = 'all';
   } else if (cityFilter === 'shop') cityFilter = 'see';
   headerActive('explore');
+  // What helps now comes first. Reading about a city: its five sights, when to go and what a day
+  // costs, then the list; what makes you smile there, and other cities, wait under the list.
+  // Standing in it on your trip: the small things to spot come up, and when to go steps down.
+  const here = typeof prHere === 'function' && prHere(c),
+    spots = (typeof spCityHtml === 'function' && spCityHtml(c)) || '',
+    doors = (typeof jnCityHtml === 'function' && jnCityHtml(c)) || '',
+    // A walk a train ride away belongs with the day trips; one that starts here is why you came.
+    walkHere = typeof jnStartsHere === 'function' && jnStartsHere(c),
+    glance = `<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}</div><div class="city-mid-side">${here ? '' : guideStamps(c)}${cityPrompts(c)}</div></div>`;
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${(typeof jnCityHtml === 'function' && jnCityHtml(c)) || ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}${guideStamps(c)}${cityPrompts(c)}</div>${cpSuggest(c)}</div>${(typeof spCityHtml === 'function' && spCityHtml(c)) || ''}<div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
@@ -450,7 +459,7 @@ function renderCity(id, tab = 'places') {
       )
       .join(
         '',
-      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${moreLikeThis(c)}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
+      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${here ? glance : spots}${here ? '' : cpSuggest(c)}${moreLikeThis(c)}${here ? cpSuggest(c) : ''}${walkHere ? '' : doors}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
   qgAfterRender();
   wsAfterRender();
   cityJumpWatch();

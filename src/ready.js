@@ -632,6 +632,9 @@ function rdShowStay(cid) {
 function rdOpenDay(n) {
   const d = $(`.trippage details[data-keep="day-${n}"]`);
   if (!d) return;
+  // A day behind you sits in the fold above today's.
+  const gone = d.closest('.days-gone');
+  if (gone) gone.open = true;
   d.open = true;
   d.scrollIntoView({
     block: 'start',

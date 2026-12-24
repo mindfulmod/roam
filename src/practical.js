@@ -27,6 +27,12 @@ const PR_NOW = {
   leave: 'Your last day',
 };
 
+// You are in this city today, on the trip planned on this phone.
+function prHere(c) {
+  const dates = S.trip.includes(c.id) && typeof rdDates === 'function' ? rdDates() : null,
+    d = dates && dates.today >= dates.first ? rdDayList()[tpDays(dates.first, dates.today)] : null;
+  return (d?.to || d?.city)?.id === c.id;
+}
 // Where this city sits in your trip today: the part of the board to lead with, or ''.
 function prNow(c) {
   if (!S.trip.includes(c.id) || typeof rdDates !== 'function') return '';
