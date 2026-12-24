@@ -501,60 +501,64 @@
       }
     },
     {
-      "id": "glacier-gla-brew",
-      "name": "Great Northern Brewing",
+      "id": "glacier-gla-belton",
+      "name": "Belton Tap Room & Dining Room",
       "kind": "eat",
-      "lat": 48.411,
-      "lon": -114.338,
-      "wiki": "Craft beer",
-      "summary": "Local brewery taproom.",
-      "expect": "Evenings.",
-      "tip": "Huckleberry lager.",
-      "area": "Whitefish",
-      "duration": 1,
+      "lat": 48.49667,
+      "lon": -113.97556,
+      "wiki": "Belton Chalets",
+      "summary": "A cosy tap room and a 1910 dining room in the Swiss-style chalets the Great Northern Railway built by the park's west entrance.",
+      "expect": "Open only in the warm months: daily from 4 pm, 7 May to 10 October in 2027. The menu changes.",
+      "tip": "Book the dining room ahead in summer, and ask for the deck on a clear evening.",
+      "area": "West Glacier",
+      "duration": 1.5,
       "price": [
-        6,
-        10
+        40,
+        80
       ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
-      "bestTime": "Evening",
-      "reservation": "Usually not needed",
+      "bestTime": "Dinner",
+      "reservation": "Recommended in summer",
       "priority": 2,
       "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Great%20Northern%20Brewing%2C%20Glacier%20National%20Park%20(Whitefish)",
-        "https://www.google.com/maps/search/?api=1&query=Great%20Northern%20Brewing%2C%20Glacier%20National%20Park%20(Whitefish)"
+        "https://www.pursuit.com/dining/belton-tap-room-and-dining-room/",
+        "https://www.tripadvisor.com/Search?q=Belton%20Tap%20Room%20%26%20Dining%20Room%2C%20Glacier%20National%20Park%20(Whitefish)",
+        "https://www.google.com/maps/search/?api=1&query=Belton%20Tap%20Room%20%26%20Dining%20Room%2C%20Glacier%20National%20Park%20(Whitefish)"
       ],
       "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Great%20Northern%20Brewing%2C%20Glacier%20National%20Park%20(Whitefish)"
+        "url": "https://www.tripadvisor.com/Search?q=Belton%20Tap%20Room%20%26%20Dining%20Room%2C%20Glacier%20National%20Park%20(Whitefish)"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
       "experienceTypes": [
-        "Food"
+        "Food",
+        "History"
       ],
       "whyVisit": [
-        "Local brewery taproom.",
-        "Local brew."
+        "A cosy tap room and a 1910 dining room in the Swiss-style chalets the Great Northern Railway built by the park's west entrance.",
+        "Dinner in the first of the railway's Glacier chalets, minutes from the west entrance."
       ],
       "visitFlow": [
-        "Find a busy local place.",
-        "Order the classic."
+        "Drive out of the park by West Glacier after the day's walk.",
+        "Start in the tap room.",
+        "Move to the dining room or deck for dinner."
       ],
-      "bestFor": "Visitors interested in regional food",
+      "bestFor": "A proper dinner after a day in the park",
       "tradeoffs": [
-        "Evenings.",
-        "Huckleberry lager."
+        "Open only in the warm months: daily from 4 pm, 7 May to 10 October in 2027. The menu changes.",
+        "Book the dining room ahead in summer, and ask for the deck on a clear evening."
       ],
-      "pinApproximate": true,
-      "venueType": "food-area",
-      "cuisine": "Drinks",
+      "venueType": "restaurant",
+      "cuisine": "Montana lodge cooking",
       "mustOrder": [
-        "Huckleberry lager"
+        "Trout",
+        "Elk sausage pasta",
+        "Huckleberry cheesecake"
       ],
       "dietary": {
-        "halal": "no",
-        "vegetarian": "yes",
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
-        "note": "This card describes a neighbourhood, market or flexible meal experience with independent operators. No area-wide dietary standard is implied. Confirm with the stall or venue you choose."
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
   ],
