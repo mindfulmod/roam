@@ -97,13 +97,13 @@ function wsAfterRender() {
     });
   }
   const el = $('.ws-map[data-city]');
-  if (!el || typeof L === 'undefined') return;
-  if (!('IntersectionObserver' in window)) return wsDraw(el);
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) return withMap(() => wsDraw(el));
   wsIO = new IntersectionObserver(
     (es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       wsIO.disconnect();
-      wsDraw(el);
+      withMap(() => wsDraw(el));
     },
     { rootMargin: '300px 0px' },
   );
@@ -111,7 +111,7 @@ function wsAfterRender() {
 }
 function wsDraw(el) {
   const c = C[el.dataset.city];
-  if (!c?.stayAreas || !el.isConnected) return;
+  if (!c?.stayAreas || !el.isConnected || el._leaflet_id) return;
   wsMap = L.map(el, {
     zoomControl: false,
     attributionControl: true,

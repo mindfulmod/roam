@@ -1,5 +1,7 @@
 function openStay(id) {
   if (!validCity(id)) return;
+  // The map is what this sheet is for.
+  if (!mapHere()) return withMap(() => openStay(id));
   const c = C[id],
     s = S.stays[id];
   stayCity = id;

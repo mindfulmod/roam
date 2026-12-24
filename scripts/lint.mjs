@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
 import globals from 'globals';
 import { SCRIPT_FILES } from './app-files.mjs';
+import { earlyUses } from './code-groups.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rules = {
@@ -56,6 +57,8 @@ const [app] = await lint('script', {
   KEEP_FILE: 'readonly',
   LEAFLET_FILE: 'readonly',
   LATE_FILE: 'readonly',
+  TOWN_FILE: 'readonly',
+  OWN_FILE: 'readonly',
   LAND: 'readonly',
   LAND_FROM: 'readonly',
   STAY_CITIES: 'readonly',
@@ -88,6 +91,8 @@ const [app] = await lint('script', {
   BEACH: 'readonly',
 }).lintText(joined);
 for (const m of app.messages) out.push(`${where(m.line)}  ${m.message} (${m.ruleId})`);
+// A page drawn before the script that holds something it uses (scripts/app-files.mjs).
+out.push(...earlyUses(files));
 // The offline helper runs on its own, as a service worker.
 const [sw] = await lint('script', { ...globals.serviceworker, __CORE__: 'readonly' }).lintFiles([
   path.join(root, 'src/sw.js'),
