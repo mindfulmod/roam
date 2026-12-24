@@ -194,23 +194,12 @@
   background: none;
 }
 .fc-pen {
-  position: absolute;
-  right: -5px;
-  bottom: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--paper);
-  border-radius: 50% 50% 14% 14%;
-  background: var(--teal-fill);
-  color: #fff;
-  --icon-acc: #fff;
-}
-.fc-pen .icon {
-  width: 17px;
-  height: 17px;
+  display: block;
+  margin-top: 7px;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }
 .fc-row {
   display: flex;

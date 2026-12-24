@@ -809,7 +809,7 @@ const fcMe = () => {
   return { id: p.id, name: p.name, color: acctColor(p.id) };
 };
 const fcMineButton = () =>
-  `<button class="fc-mine" data-action="fc-open" aria-label="Change your avatar">${fcAvatar(fcMe(), 'soc-av big')}<i class="fc-pen" aria-hidden="true">${icon('pencil')}</i></button>`;
+  `<button class="fc-mine" data-action="fc-open" aria-label="Change your avatar">${fcAvatar(fcMe(), 'soc-av big')}<span class="fc-pen">Change</span></button>`;
 const fcMineRow = () =>
   `<button class="fc-row" data-action="fc-open">${fcAvatar(fcMe(), 'soc-av mid')}<span><strong>Your avatar</strong><small>A person, an animal or your initial</small></span>${icon('pencil')}</button>`;
 
