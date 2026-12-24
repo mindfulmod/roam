@@ -387,6 +387,9 @@ document.addEventListener('change', (e) => {
     if (typeof gnSet === 'function') gnSet(t.value === '1');
     else S.gentle = t.value === '1';
     tripChange = true;
+  } else if (t.id === 'trip-chair') {
+    whSet(t.value === '1');
+    tripChange = true;
   } else if (t.id === 'trip-people') {
     S.people = Math.max(1, Math.min(20, Math.round(Number(t.value) || 1)));
     tripChange = true;

@@ -253,7 +253,8 @@ const gnRoomHtml = () =>
 
 // Ready to go (src/ready.js): help at the airport, when slower walkers are along.
 function gnReadyRow() {
-  if (!S.gentle) return null;
+  // Flying with a wheelchair has its own row (src/chair.js).
+  if (!S.gentle || S.chair) return null;
   return {
     id: 'assist',
     ico: 'plane',

@@ -168,7 +168,11 @@ function roomHtml(c) {
   const norms = x.norms.slice(0, 5).map((k) => RM_NORM[k]);
   const book = [
     ...RM_BOOK,
-    ...(S.gentle ? gnRoomRows() : [x.stairs && ['stairs', 'A lift, if bags are heavy']]),
+    ...(S.chair
+      ? whRoomRows()
+      : S.gentle
+        ? gnRoomRows()
+        : [x.stairs && ['stairs', 'A lift, if bags are heavy']]),
     x.norms.includes('air') && ['sun', 'Air con, for summer'],
     x.hold && ['card', 'How big the card hold is'],
   ].filter(Boolean);

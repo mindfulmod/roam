@@ -93,7 +93,7 @@ function nnFroms(c) {
   return out;
 }
 function nnFits(p, mood, rain) {
-  if (p.excursion || p.duration > 5) return false;
+  if (p.excursion || p.duration > 5 || (S.chair && whLevel(p) === 0)) return false;
   const roof = nnIndoor(p);
   if (rain && roof < 0) return false;
   if (mood === 'eat') return p.kind === 'eat';
