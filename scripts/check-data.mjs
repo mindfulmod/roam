@@ -1524,7 +1524,7 @@ for (const id of meta.cityOrder) {
 {
   const wx = await readJson('data/wx.json'),
     gc = await readJson('data/guide.json'),
-    KINDS = ['typhoon', 'hurricane', 'cyclone', 'flash'],
+    KINDS = ['typhoon', 'hurricane', 'cyclone', 'flash', 'winter'],
     months = (m) =>
       Array.isArray(m) && m.length > 0 && m.every((v) => Number.isInteger(v) && v >= 1 && v <= 12);
   const one = (where, x) => {
@@ -1537,7 +1537,7 @@ for (const id of meta.cityOrder) {
           err(`wx ${where}: peak months must sit inside the season`);
       } else if (k === 'wet') {
         if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
-      } else if (k === 'warn' || k === 'heat' || k === 'chill') {
+      } else if (['warn', 'heat', 'chill', 'roads', 'sky'].includes(k)) {
         if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
           err(`wx ${where}: ${k} needs [title, https url]`);
       } else if (k === 'trains' || k === 'hot' || k === 'cold') {
@@ -1552,6 +1552,26 @@ for (const id of meta.cityOrder) {
   for (const [id, x] of Object.entries(wx.cities)) {
     if (!meta.cityOrder.includes(id)) err(`wx: "${id}" is no city of ours`);
     one(id, x);
+  }
+}
+// Evenings and winter hours (data/winter.json, src/winter.js): real places, real hours.
+{
+  const w = await readJson('data/winter.json'),
+    known = new Set(
+      (await Promise.all(meta.cityOrder.map((id) => readJson(`data/cities/${id}.json`)))).flatMap(
+        (c) => c.items.map((i) => i.id),
+      ),
+    );
+  for (const [id, k] of Object.entries(w.night)) {
+    if (!known.has(id)) err(`winter: "${id}" is no place of ours`);
+    if (k !== 'lights') err(`winter ${id}: unknown kind "${k}"`);
+  }
+  for (const [id, h] of Object.entries(w.hours)) {
+    if (!known.has(id)) err(`winter: "${id}" is no place of ours`);
+    if (!/^\d\d:\d\d$/.test(h.open) || !/^\d\d:\d\d$/.test(h.shut) || !(h.open < h.shut))
+      err(`winter ${id}: hours`);
+    if (!h.m?.every((m) => m >= 1 && m <= 12) || !/^https:/.test(h.src || ''))
+      err(`winter ${id}: months and a source`);
   }
 }
 // Time zones (data/tz.json, scripts/city-tz.mjs, src/jetlag.js): every city and home city has

@@ -135,6 +135,25 @@ and minutes from each end (`go`), the fare where one is published, and the page 
   estimates.
 - **Alone**: "Let someone know" says the ride and when it gets in, on the evening and until you are there.
 
+## Dark, cold trips
+
+`src/winter.js`, loaded late. Guard: `tests/winter.test.mjs`.
+
+- **Short days**: under nine hours of light (`WN_SHORT`), an outdoor stop starts once it is light, a
+  sunset stop follows the real sunset, and a day trip leaves at most 90 minutes before sunrise. The plan
+  says the hours of light under the city's name.
+- **After dark**: `night` in `data/winter.json` marks places that only happen in the dark (the northern
+  lights). They sit in the evening beside a day's stops, on the first full evening, so a called-off night
+  has others after it. `hours` holds winter opening hours, with their source.
+- **Tonight's sky** is cloud over the city's dark hours, from Open-Meteo. It says how clear, never that the
+  lights will show: nobody can promise them, and the app must not.
+- **Roads**: `wx.roads`, `wx.warn` and `wx.sky` in `data/wx.json` are the official road map, alerts and
+  aurora forecast. On a winter day out of town they come first, with one tap to swap with another day. The
+  app never says a road is safe or open.
+- **Your own car**: `S.wheels` lists cities where you rent one for the days out. It changes the times, the
+  cost and the way to the airport.
+- **A tour that moved**: "Called off, or moved?" on a ticket for a guide place puts it on another day.
+
 ## Gentle days, and a day the group splits
 
 For trips with older parents, or anyone who tires early (`src/gentle.js`, `S.gentle`). Picking "parents" in

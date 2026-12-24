@@ -112,8 +112,16 @@ function jlLight(j, k) {
   if (left < 2) return null;
   const low = JL_WAKE - 2 + Math.sign(j.shift) * left; // the body's low point, in local hours
   return j.east
-    ? { sun: jlClip([low, low + 6]), dim: jlClip([low - 6, low]) }
-    : { sun: jlClip([low - 6, low]), dim: jlClip([low, low + 6]) };
+    ? { sun: jlSunUp(j, k, jlClip([low, low + 6])), dim: jlClip([low - 6, low]) }
+    : { sun: jlSunUp(j, k, jlClip([low - 6, low])), dim: jlClip([low, low + 6]) };
+}
+// Only while the sun is up: in Reykjavík in February it rises after nine.
+function jlSunUp(j, k, sun) {
+  const s = sun && S.startDate && wnShort(j.c, tpShift(S.startDate, k));
+  if (!s) return sun;
+  const a = Math.max(sun[0], Math.ceil(s.rise / 60)),
+    b = Math.min(sun[1], Math.floor(s.set / 60));
+  return b - a >= 1 ? [a, b] : null;
 }
 
 // "Tokyo +14 h": the clock difference people see.
