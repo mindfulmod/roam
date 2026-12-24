@@ -1051,6 +1051,7 @@ const CSS_FILES = [
   ['src/craft.css', false],
   ['src/land.css', false],
   ['src/bigtext.css', false],
+  ['src/tripcalm.css', true],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));

@@ -949,7 +949,7 @@ function tripCostBar() {
   // Without a home city the total has no flights in it; say so where the total is, so it is
   // not read as the whole trip.
   if (!budget)
-    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p>${o ? '' : 'Flights not in yet. '}${n > 1 ? `About ${cash(est / n)} a person. ` : ''}Set a budget to see how this trip fits.</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div>`;
+    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><div class="tcb-foot"><p>${o ? '' : 'Flights not in yet. '}${n > 1 ? `About ${cash(est / n)} a person` : ''}</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div></div>`;
   const max = Math.max(est, budget) * 1.08,
     w = Math.round((est / max) * 100),
     mark = Math.round((budget / max) * 100);

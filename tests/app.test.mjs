@@ -1703,7 +1703,7 @@ test('places that did not fit a short stay fold to one line', async () => {
   });
   const unfit = trip.locator('details.unfit');
   await unfit.waitFor();
-  assert.match(await unfit.locator('summary').textContent(), /more places? did not fit/);
+  assert.match(await unfit.locator('summary').textContent(), /more places? if you stay longer/);
   assert.equal(await unfit.getAttribute('open'), null);
   await unfit.locator('summary').click();
   assert.equal(await unfit.getAttribute('open'), '');

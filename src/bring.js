@@ -173,6 +173,11 @@ function brHtml(e, today) {
   const add = brAdding
     ? `<form class="br-form"><input name="t" maxlength="60" aria-label="Something else to bring" placeholder="Something else" autocomplete="off"><button type="submit" class="btn small">Add</button></form>`
     : `<button type="button" class="br-more" data-action="br-add">${icon('plus')}${list.length ? 'Add your own' : 'Anything to bring?'}</button>`;
+  // A bag already packed is one tap, not one a line.
+  const all =
+    left > 1 && !brAdding
+      ? `<button type="button" class="br-more br-all" data-action="br-all">${icon('check')}Have it all</button>`
+      : '';
   if (!list.length) return `<div class="br">${add}</div>`;
   const rows = list
     .map(
@@ -187,7 +192,9 @@ function brHtml(e, today) {
         ? `${left} thing${left > 1 ? 's' : ''}`
         : `${left} to check`
       : 'All set';
-  return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${left || missing || brAdding ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${add}</details>`;
+  // Asked "Been here yet?", the first thing is the answer: the list waits folded.
+  const open = missing || brAdding || (left && !e.asks);
+  return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${open ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${all ? `<div class="br-foot">${add}${all}</div>` : add}</details>`;
 }
 function brMark(day, id, s, more = {}) {
   const d = brDay(day),
@@ -323,6 +330,22 @@ document.addEventListener('click', (e) => {
     $(`#nu [data-action="br-mark"][data-id="${CSS.escape(id)}"][data-key="${key}"]`)?.focus({
       preventScroll: true,
     });
+  } else if (action === 'br-all' && brNow) {
+    const d = brDay(brNow.day);
+    for (const x of brList(brNow))
+      if (x.s === undefined)
+        d.items[x.id] = {
+          ...d.items[x.id],
+          t: x.t,
+          ico: x.ico,
+          of: x.of || brNow.of,
+          for: x.for || brNow.name,
+          at: x.of ? x.at : brNow.at,
+          s: BR_HAVE,
+        };
+    brWrite(brNow.day, d);
+    brDraw();
+    $('#nu .br summary')?.focus({ preventScroll: true });
   } else if (action === 'br-add') {
     brAdding = true;
     nuRefresh();

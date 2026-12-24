@@ -70,6 +70,7 @@ working with no signal.
   "Have" or "Don't". A "Don't" puts a bar in the header of every screen until it is "Got it",
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
   stay. Marks are per day in `tr-bring`, and past days are dropped.
+  "Have it all" ticks the rest in one tap, and under "Been here yet?" the list waits folded.
 
 - **Big view** (`src/bigview.js`): Next up on the whole screen, to read at arm's length: docs/big-view.md.
 - **Hear it** (`src/hear.js`): the same, said out loud on one tap: docs/hear.md.
