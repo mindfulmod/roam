@@ -467,19 +467,3 @@ document.addEventListener('change', (e) => {
   renderWhereTo();
   $('#' + id).focus({ preventScroll: true });
 });
-
-// The search box: "where should we go", "group trip". The row that opens the page, or null.
-const WT_SAID =
-  /^(?:where (?:should|shall|can|do|could) (?:we|us)(?: all)? go|(?:pick|choose|decide) together|(?:a )?(?:group|friends) (?:trip|holiday|vacation)|(?:a )?(?:trip|holiday|vacation) with (?:my )?friends)$/;
-// A function, not a const: the search box is there before this file is.
-function wtSaid(q) {
-  return WT_SAID.test(q)
-    ? {
-        kind: 'whereto',
-        id: '',
-        pic: moodCover('bigcity'),
-        label: 'Pick together',
-        sub: 'One phone, two to six of you',
-      }
-    : null;
-}

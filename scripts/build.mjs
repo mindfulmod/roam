@@ -7,7 +7,14 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { transform } from 'esbuild';
-import { FEATURE_FILES, APP_FILES, LATE_FILES } from './app-files.mjs';
+import {
+  FEATURE_FILES,
+  APP_FILES,
+  CORE_FILES,
+  TOWN_FILES,
+  OWN_FILES,
+  LATE_FILES,
+} from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
 import { dishSlug } from './dish-slug.mjs';
 import { drawAll } from './patterns/index.mjs';
@@ -946,117 +953,119 @@ function asScript(o) {
 }
 const dataJs = 'const DATA=' + asScript(DATA) + ';';
 
-// The styles, in cascade order. The hosted build sends the ones marked true (the map library and the
-// feature files in LATE_FILES) inside late.<hash>.js instead of the page, into empty <style> tags
-// kept at the same spots, so the order and so every rule's weight stay the same.
+// The styles, in cascade order. The hosted build sends the ones with a script's name (the map library
+// and the feature files, grouped as in scripts/app-files.mjs) inside that script instead of the page,
+// into empty <style> tags kept at the same spots, so the order and so every rule's weight stay the
+// same. A core feature's styles go with 'town' when only a city, a trip or home shows them.
 const CSS_FILES = [
-  ['vendor/leaflet/leaflet.css', true],
+  ['vendor/leaflet/leaflet.css', 'late'],
   ['src/edges.css', false],
   ['src/styles.css', false],
   ['src/find.css', false],
-  ['src/story.css', true],
-  ['src/social.css', true],
-  ['src/feed.css', true],
-  ['src/log.css', true],
-  ['src/edit.css', true],
+  ['src/kit.css', 'late'],
+  ['src/story.css', 'own'],
+  ['src/social.css', 'late'],
+  ['src/feed.css', 'own'],
+  ['src/log.css', 'late'],
+  ['src/edit.css', 'own'],
   ['src/trips.css', false],
-  ['src/plan.css', true],
-  ['src/groupease.css', true],
-  ['src/split.css', true],
+  ['src/plan.css', 'late'],
+  ['src/groupease.css', 'late'],
+  ['src/split.css', 'town'],
   ['src/motion.css', false],
   ['src/look.css', false],
   ['src/pics.css', false],
   ['src/ideas.css', false],
-  ['src/ready.css', true],
-  ['src/snap.css', true],
-  ['src/planstart.css', true],
-  ['src/country.css', true],
-  ['src/weekend.css', true],
-  ['src/whereto.css', true],
-  ['src/bookwhen.css', true],
-  ['src/tripfit.css', true],
-  ['src/wrapup.css', true],
-  ['src/homenow.css', true],
-  ['src/again.css', true],
-  ['src/money.css', true],
-  ['src/saveup.css', true],
-  ['src/taste.css', true],
-  ['src/arrive.css', true],
-  ['src/around.css', true],
-  ['src/help.css', true],
-  ['src/insure.css', true],
-  ['src/athome.css', true],
-  ['src/food.css', true],
-  ['src/menu.css', true],
-  ['src/safe.css', true],
-  ['src/fair.css', true],
-  ['src/manners.css', true],
-  ['src/legs.css', true],
-  ['src/stepfree.css', true],
-  ['src/high.css', true],
-  ['src/ride.css', true],
-  ['src/meds.css', true],
-  ['src/sleep.css', true],
-  ['src/room.css', true],
-  ['src/traps.css', true],
-  ['src/spots.css', true],
-  ['src/solo.css', true],
-  ['src/loo.css', true],
-  ['src/wash.css', true],
-  ['src/bugs.css', true],
-  ['src/air.css', true],
-  ['src/lgbtq.css', true],
-  ['src/away.css', true],
-  ['src/planb.css', true],
-  ['src/paper.css', true],
-  ['src/tickets.css', true],
-  ['src/bigview.css', true],
-  ['src/keep.css', true],
-  ['src/advice.css', true],
-  ['src/journey.css', true],
-  ['src/dayplan.css', true],
-  ['src/sun.css', true],
-  ['src/pollen.css', true],
-  ['src/tummy.css', true],
-  ['src/drink.css', true],
-  ['src/smoke.css', true],
-  ['src/drone.css', true],
-  ['src/bag.css', true],
-  ['src/wild.css', true],
-  ['src/dusk.css', true],
-  ['src/winter.css', true],
-  ['src/strike.css', true],
-  ['src/hours.css', true],
-  ['src/care.css', true],
-  ['src/quake.css', true],
-  ['src/beach.css', true],
-  ['src/drive.css', true],
-  ['src/holidays.css', true],
-  ['src/kids.css', true],
-  ['src/gentle.css', true],
-  ['src/entry.css', true],
-  ['src/connect.css', true],
-  ['src/wherestay.css', true],
-  ['src/nownear.css', true],
-  ['src/pack.css', true],
-  ['src/wx.css', true],
-  ['src/jetlag.css', true],
-  ['src/crowd.css', true],
+  ['src/ready.css', 'town'],
+  ['src/snap.css', 'late'],
+  ['src/planstart.css', 'late'],
+  ['src/country.css', 'town'],
+  ['src/weekend.css', 'town'],
+  ['src/whereto.css', 'own'],
+  ['src/bookwhen.css', 'town'],
+  ['src/tripfit.css', 'town'],
+  ['src/wrapup.css', 'late'],
+  ['src/homenow.css', 'town'],
+  ['src/again.css', 'town'],
+  ['src/money.css', 'town'],
+  ['src/saveup.css', 'town'],
+  ['src/taste.css', 'town'],
+  ['src/arrive.css', 'town'],
+  ['src/around.css', 'town'],
+  ['src/help.css', 'town'],
+  ['src/insure.css', 'town'],
+  ['src/athome.css', 'town'],
+  ['src/food.css', 'town'],
+  ['src/menu.css', 'town'],
+  ['src/safe.css', 'town'],
+  ['src/fair.css', 'town'],
+  ['src/manners.css', 'town'],
+  ['src/legs.css', 'town'],
+  ['src/stepfree.css', 'town'],
+  ['src/high.css', 'town'],
+  ['src/ride.css', 'town'],
+  ['src/meds.css', 'town'],
+  ['src/sleep.css', 'town'],
+  ['src/room.css', 'town'],
+  ['src/traps.css', 'town'],
+  ['src/spots.css', 'late'],
+  ['src/solo.css', 'town'],
+  ['src/loo.css', 'town'],
+  ['src/wash.css', 'town'],
+  ['src/bugs.css', 'town'],
+  ['src/air.css', 'town'],
+  ['src/lgbtq.css', 'town'],
+  ['src/away.css', 'town'],
+  ['src/planb.css', 'town'],
+  ['src/paper.css', 'late'],
+  ['src/tickets.css', 'town'],
+  ['src/bigview.css', 'town'],
+  ['src/keep.css', 'town'],
+  ['src/advice.css', 'town'],
+  ['src/journey.css', 'town'],
+  ['src/dayplan.css', 'town'],
+  ['src/sun.css', 'town'],
+  ['src/pollen.css', 'town'],
+  ['src/tummy.css', 'town'],
+  ['src/drink.css', 'town'],
+  ['src/smoke.css', 'town'],
+  ['src/drone.css', 'town'],
+  ['src/bag.css', 'town'],
+  ['src/wild.css', 'town'],
+  ['src/dusk.css', 'town'],
+  ['src/winter.css', 'town'],
+  ['src/strike.css', 'town'],
+  ['src/hours.css', 'town'],
+  ['src/care.css', 'town'],
+  ['src/quake.css', 'town'],
+  ['src/beach.css', 'town'],
+  ['src/drive.css', 'town'],
+  ['src/holidays.css', 'town'],
+  ['src/kids.css', 'town'],
+  ['src/gentle.css', 'town'],
+  ['src/entry.css', 'town'],
+  ['src/connect.css', 'town'],
+  ['src/wherestay.css', 'town'],
+  ['src/nownear.css', 'town'],
+  ['src/pack.css', 'town'],
+  ['src/wx.css', 'town'],
+  ['src/jetlag.css', 'town'],
+  ['src/crowd.css', 'town'],
   ['src/works.css', false],
-  ['src/leave.css', true],
-  ['src/moveday.css', true],
-  ['src/fly.css', true],
-  ['src/delay.css', true],
-  ['src/saved.css', true],
-  ['src/compare.css', true],
-  ['src/duel.css', true],
-  ['src/practical.css', true],
-  ['src/calendar.css', true],
-  ['src/pasttrips.css', true],
-  ['src/keepsake.css', true],
-  ['src/faces.css', true],
-  ['src/moves.css', true],
-  ['src/postcard.css', true],
+  ['src/leave.css', 'town'],
+  ['src/moveday.css', 'town'],
+  ['src/fly.css', 'town'],
+  ['src/delay.css', 'town'],
+  ['src/saved.css', 'own'],
+  ['src/compare.css', 'town'],
+  ['src/duel.css', 'own'],
+  ['src/practical.css', 'town'],
+  ['src/calendar.css', 'late'],
+  ['src/pasttrips.css', 'late'],
+  ['src/keepsake.css', 'own'],
+  ['src/faces.css', 'late'],
+  ['src/moves.css', 'late'],
+  ['src/postcard.css', 'own'],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],
@@ -1065,7 +1074,7 @@ const CSS_FILES = [
   ['src/craft.css', false],
   ['src/land.css', false],
   ['src/bigtext.css', false],
-  ['src/tripcalm.css', true],
+  ['src/tripcalm.css', 'town'],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));
@@ -1073,11 +1082,10 @@ const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await rea
 const cssRuns = [];
 for (const [t, late] of cssParts) {
   const run = cssRuns.at(-1);
-  if (run && run.late === (late && !single)) run.text += '\n' + t;
-  else cssRuns.push({ late: late && !single, text: t });
+  if (run && run.late === (!single && late)) run.text += '\n' + t;
+  else cssRuns.push({ late: !single && late, text: t });
 }
 for (const run of cssRuns) run.text = await squeezeCss(run.text);
-const lateCss = cssRuns.filter((r) => r.late).map((r) => r.text);
 // The heading font (fonts/, Familjen Grotesk, SIL Open Font License), cut by alphabet so a page
 // only fetches what its names need: plain Latin is 12 kB, the accents come when a name has them.
 const FONT_CUTS = [
@@ -1113,7 +1121,7 @@ const cssHtml =
   `<style>${fontCss}${marksCss}</style>` +
   cssRuns
     .map((r, i) => {
-      if (r.late) return '<style data-late></style>';
+      if (r.late) return `<style data-late="${r.late}"></style>`;
       // The photo, the font and the scripts are asked for partway through the styles. Asked for
       // first, they shared the line with the page itself and held back the first picture; asked
       // for last, the line stood idle while the requests travelled.
@@ -1136,103 +1144,118 @@ const keepFile = single ? '' : `keepsake.${hash(keepJs)}.js`;
 // (LEAFLET_FILE) that the app fetches just after the home page draws.
 const leafletJs = await read('vendor/leaflet/leaflet.js');
 const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
-// Tables only the late feature files read. The hosted build puts them at the top of LATE_FILE,
+// Tables only the late feature files read. The hosted build puts them at the top of their script,
 // so the first visit does not download them; the single file keeps them in the one script.
-const lateConsts = [
-  `const WEEKEND = ${JSON.stringify(Object.fromEntries(DATA.costs.origins.map((o) => [o.id, weekendOf(o)])))};`,
-  `const WAY_WORDS = ${JSON.stringify(wayWords)};`,
-  // Rail cards and station help for older travellers (src/senior.js).
-  `const SENIOR = ${JSON.stringify({ checked: senior.checked, fares: senior.fares, help: senior.help, parks: senior.parks })};`,
-  // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
-  // (src/choose.js): a city's full climate arrives only with the city.
-  `const WARM_HI = ${JSON.stringify(
-    Object.fromEntries(
-      Object.entries(climate).map(([id, w]) => [
-        id,
-        String.fromCharCode(...w.hi.map((t) => 65 + Math.max(-20, Math.round(t)))),
-      ]),
-    ),
-  )};`,
-  // Countries Canada advises against (level 3 or 4), so no plan is offered (src/country.js).
-  `const ADVISED = ${JSON.stringify(
-    Object.fromEntries(
-      Object.entries(guide.countries)
-        .filter(([, k]) => k.advisory?.[0] >= 3)
-        .map(([n, k]) => [n, k.advisory[0]]),
-    ),
-  )};`,
-  // What each country's pattern is drawn from, for the foot of its own page (src/country.js).
-  `const LAND_FROM = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.from])))};`,
-  // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
-  `const EASY_ENTRY = ${JSON.stringify(
-    Object.entries(entry.countries)
-      .filter(([, k]) => k.need === 'free')
-      .map(([n]) => n),
-  )};`,
-  // Which cities have a Where to stay card, known before their details load (the trip's list).
-  `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
-  // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
-  `const HEIGHT_LOWER = ${JSON.stringify(height.lower || {})};`,
-  `const HEIGHT_SRC = ${JSON.stringify(height.sources || [])};`,
-  // Ride easy (src/ride.js): the advice pages behind the sheet.
-  `const RIDE_SRC = ${JSON.stringify(ride.sources || [])};`,
-  // Medicines across borders (src/meds.js): each level per kind, the strict countries, sources.
-  `const MEDS = ${JSON.stringify(meds)};`,
-  // Sleep well (src/sleep.js): air con, the dawn call, late streets, city sounds, sources.
-  `const SLEEP = ${JSON.stringify({ ...sleep, about: undefined })};`,
-  // Checking in (src/room.js): usual hours, city taxes, what is normal in rooms, finding the door.
-  `const ROOM = ${JSON.stringify({ ...room, about: undefined })};`,
-  // Clean clothes (src/wash.js): how washing works per country, for the card and the wash days.
-  `const WASH = ${JSON.stringify({ ...wash, about: undefined })};`,
-  // Bites and bugs (src/bugs.js): mosquitoes, malaria, ticks, rabies per country.
-  `const BUGS = ${JSON.stringify({ ...bugs, about: undefined })};`,
-  // Hazy air (src/air.js): smoke, smog and dust seasons by city.
-  `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
-  // LGBTQ+ travellers (src/lgbtq.js): how open each country is, city scenes, sources.
-  `const LGBTQ = ${JSON.stringify({ ...lgbtq, about: undefined })};`,
-  // A drink here (src/drink.js): alcohol age, where, the street, buying it, per country.
-  `const DRINK = ${JSON.stringify({ ...drink, about: undefined })};`,
-  // Smoking and vapes (src/smoke.js): vape bans and smoking spots, where there is something to know.
-  `const SMOKE = ${JSON.stringify({ ...smoke, about: undefined })};`,
-  // Flying a drone (src/drone.js): customs, permits and sign-ups, per country.
-  `const DRONE = ${JSON.stringify({ ...drone, about: undefined })};`,
-  // Food in your bag (src/bag.js): meat, cheese, fruit and declaring at strict borders.
-  `const BAG = ${JSON.stringify({ ...bag, about: undefined })};`,
-  // Animals around (src/wild.js): animals you'll meet per city, the distance to keep.
-  `const WILD = ${JSON.stringify({ ...wild, about: undefined })};`,
-  // If there's a strike (src/strike.js): how often, what still runs, where it's listed.
-  `const STRIKE = ${JSON.stringify({ ...strike, about: undefined })};`,
-  // When things open (src/hours.js): meal and shop hours per country.
-  `const HOURS = ${JSON.stringify({ ...hours, about: undefined })};`,
-  // Pharmacy and doctor (src/care.js): the sign, the pharmacist, late, a doctor, per country.
-  `const CARE = ${JSON.stringify({ ...care, about: undefined })};`,
-  // Hay fever (src/pollen.js): pollen seasons by country and city.
-  `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
-  // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
-  `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
-  // At the beach (src/beach.js): flags, lifeguards, notes and sunscreen rules.
-  `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
-];
-// Hosted build: the feature files the home page does not use (LATE_FILES) are a script of their
-// own (LATE_FILE), loaded with the rest of the data. Until it runs, each of its functions is a
-// stand-in that does nothing, and once it has run, the stand-in passes calls on to the real one
-// (a function kept from earlier, such as an event handler, still reaches it). Every page but
-// home waits for the file, so the stand-ins only ever meet calls like "leave this page".
-const lateSrc = single ? [] : await Promise.all(LATE_FILES.map(read));
-const lateJs = single
-  ? ''
-  : await squeezeJs(
+const lateConsts = {
+  late: [
+    `const WEEKEND = ${JSON.stringify(Object.fromEntries(DATA.costs.origins.map((o) => [o.id, weekendOf(o)])))};`,
+    // Sleep well (src/sleep.js): air con, the dawn call, late streets, city sounds, sources.
+    `const SLEEP = ${JSON.stringify({ ...sleep, about: undefined })};`,
+    // Checking in (src/room.js): usual hours, city taxes, what is normal in rooms, finding the door.
+    `const ROOM = ${JSON.stringify({ ...room, about: undefined })};`,
+  ],
+  town: [
+    `const WAY_WORDS = ${JSON.stringify(wayWords)};`,
+    // Rail cards and station help for older travellers (src/senior.js).
+    `const SENIOR = ${JSON.stringify({ checked: senior.checked, fares: senior.fares, help: senior.help, parks: senior.parks })};`,
+    // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
+    // (src/choose.js): a city's full climate arrives only with the city.
+    `const WARM_HI = ${JSON.stringify(
+      Object.fromEntries(
+        Object.entries(climate).map(([id, w]) => [
+          id,
+          String.fromCharCode(...w.hi.map((t) => 65 + Math.max(-20, Math.round(t)))),
+        ]),
+      ),
+    )};`,
+    // Countries Canada advises against (level 3 or 4), so no plan is offered (src/country.js).
+    `const ADVISED = ${JSON.stringify(
+      Object.fromEntries(
+        Object.entries(guide.countries)
+          .filter(([, k]) => k.advisory?.[0] >= 3)
+          .map(([n, k]) => [n, k.advisory[0]]),
+      ),
+    )};`,
+    // What each country's pattern is drawn from, for the foot of its own page (src/country.js).
+    `const LAND_FROM = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.from])))};`,
+    // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
+    `const EASY_ENTRY = ${JSON.stringify(
+      Object.entries(entry.countries)
+        .filter(([, k]) => k.need === 'free')
+        .map(([n]) => n),
+    )};`,
+    // Which cities have a Where to stay card, known before their details load (the trip's list).
+    `const STAY_CITIES = new Set(${JSON.stringify(Object.keys(stayAreas.cities))});`,
+    // Up high (src/high.js): a lower place to sleep first, and the advice pages behind the card.
+    `const HEIGHT_LOWER = ${JSON.stringify(height.lower || {})};`,
+    `const HEIGHT_SRC = ${JSON.stringify(height.sources || [])};`,
+    // Ride easy (src/ride.js): the advice pages behind the sheet.
+    `const RIDE_SRC = ${JSON.stringify(ride.sources || [])};`,
+    // Medicines across borders (src/meds.js): each level per kind, the strict countries, sources.
+    `const MEDS = ${JSON.stringify(meds)};`,
+    // Clean clothes (src/wash.js): how washing works per country, for the card and the wash days.
+    `const WASH = ${JSON.stringify({ ...wash, about: undefined })};`,
+    // Bites and bugs (src/bugs.js): mosquitoes, malaria, ticks, rabies per country.
+    `const BUGS = ${JSON.stringify({ ...bugs, about: undefined })};`,
+    // Hazy air (src/air.js): smoke, smog and dust seasons by city.
+    `const AIR = ${JSON.stringify({ ...air, about: undefined })};`,
+    // LGBTQ+ travellers (src/lgbtq.js): how open each country is, city scenes, sources.
+    `const LGBTQ = ${JSON.stringify({ ...lgbtq, about: undefined })};`,
+    // A drink here (src/drink.js): alcohol age, where, the street, buying it, per country.
+    `const DRINK = ${JSON.stringify({ ...drink, about: undefined })};`,
+    // Smoking and vapes (src/smoke.js): vape bans and smoking spots, where there is something to know.
+    `const SMOKE = ${JSON.stringify({ ...smoke, about: undefined })};`,
+    // Flying a drone (src/drone.js): customs, permits and sign-ups, per country.
+    `const DRONE = ${JSON.stringify({ ...drone, about: undefined })};`,
+    // Food in your bag (src/bag.js): meat, cheese, fruit and declaring at strict borders.
+    `const BAG = ${JSON.stringify({ ...bag, about: undefined })};`,
+    // Animals around (src/wild.js): animals you'll meet per city, the distance to keep.
+    `const WILD = ${JSON.stringify({ ...wild, about: undefined })};`,
+    // If there's a strike (src/strike.js): how often, what still runs, where it's listed.
+    `const STRIKE = ${JSON.stringify({ ...strike, about: undefined })};`,
+    // When things open (src/hours.js): meal and shop hours per country.
+    `const HOURS = ${JSON.stringify({ ...hours, about: undefined })};`,
+    // Pharmacy and doctor (src/care.js): the sign, the pharmacist, late, a doctor, per country.
+    `const CARE = ${JSON.stringify({ ...care, about: undefined })};`,
+    // Hay fever (src/pollen.js): pollen seasons by country and city.
+    `const POLLEN = ${JSON.stringify({ ...pollen, about: undefined })};`,
+    // If the ground shakes (src/quake.js): quake countries, coast, volcanoes, phone alerts.
+    `const QUAKE = ${JSON.stringify({ ...quake, about: undefined })};`,
+    // At the beach (src/beach.js): flags, lifeguards, notes and sunscreen rules.
+    `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
+  ],
+  own: [],
+};
+// Hosted build: the feature files the home page does not use are scripts of their own, loaded with
+// the rest of the data (three of them: scripts/app-files.mjs says which holds what). Until one runs,
+// each of its functions is a stand-in that does nothing, and once it has run, the stand-in passes
+// calls on to the real one (a function kept from earlier, such as an event handler, still reaches
+// it). Each page waits for the scripts it draws with, so the stand-ins only ever meet calls like
+// "leave this page".
+const lateScript = async (group, list) => {
+  if (single) return ['', ''];
+  const css = cssRuns.filter((r) => r.late === group).map((r) => r.text),
+    js = await squeezeJs(
       'void 0;\n' +
-        // The late styles first, so nothing this file draws is ever seen without them.
-        `document.querySelectorAll('style[data-late]').forEach((s, i) => (s.textContent = ${JSON.stringify(lateCss)}[i]));\n` +
-        lateConsts.join('\n') +
+        // Its styles first, so nothing this file draws is ever seen without them.
+        `document.querySelectorAll('style[data-late="${group}"]').forEach((s, i) => (s.textContent = ${JSON.stringify(css)}[i]));\n` +
+        lateConsts[group].join('\n') +
         '\n' +
-        lateSrc.join('\n;\n'),
+        (await Promise.all(list.map(read))).join('\n;\n'),
     );
-const lateFile = single ? '' : `late.${hash(lateJs)}.js`;
+  return [`${group}.${hash(js)}.js`, js];
+};
+const lateScripts = await Promise.all([
+  lateScript('late', CORE_FILES),
+  lateScript('town', TOWN_FILES),
+  lateScript('own', OWN_FILES),
+]);
+const [lateFile, townFile, ownFile] = lateScripts.map(([name]) => name);
 const lateNames = [
   ...new Set(
-    lateSrc.flatMap((t) => [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1])),
+    (await Promise.all(LATE_FILES.map(read))).flatMap((t) =>
+      [...t.matchAll(/^(?:async )?function\*? ?(\w+)/gm)].map((m) => m[1]),
+    ),
   ),
 ];
 const lateStubs = single
@@ -1246,9 +1269,11 @@ const js = [
   `const KEEP_FILE = ${JSON.stringify(keepFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
+  `const TOWN_FILE = ${JSON.stringify(townFile)};`,
+  `const OWN_FILE = ${JSON.stringify(ownFile)};`,
   `const LAND = ${JSON.stringify(LAND)};`,
-  // Single file: the late files' tables live with the rest (hosted: at the top of LATE_FILE).
-  ...(single ? lateConsts : []),
+  // Single file: the late files' tables live with the rest (hosted: at the top of their script).
+  ...(single ? Object.values(lateConsts).flat() : []),
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter(
@@ -1373,7 +1398,7 @@ if (single) {
   await writeFile(path.join(dist, moreFile[0]), moreFile[1]);
   await writeFile(path.join(dist, placesFile[0]), placesFile[1]);
   await writeFile(path.join(dist, leafletFile), leafletJs);
-  await writeFile(path.join(dist, lateFile), lateJs);
+  for (const [name, text] of lateScripts) await writeFile(path.join(dist, name), text);
   await mkdir(path.join(dist, 'city'));
   for (const [name, text] of detailFiles) await writeFile(path.join(dist, name), text);
   await mkdir(path.join(dist, 'look'));
@@ -1411,6 +1436,8 @@ if (single) {
     placesFile[0],
     leafletFile,
     lateFile,
+    townFile,
+    ownFile,
     skyFile,
     keepFile,
     'manifest.webmanifest',

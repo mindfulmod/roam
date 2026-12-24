@@ -264,7 +264,7 @@ function tpSample(id) {
 // phone ahead of the rest), then finished ones, newest first.
 function tpTrips() {
   // Before the trip log's code arrives (hosted build, a first visit), there are no trips yet.
-  if (!codeDone) return [];
+  if (!coreDone) return [];
   const runs = tpRuns(),
     home = tpPlanHome(runs),
     now = tpTodayRun(runs),
@@ -314,7 +314,7 @@ function tpPull() {
   if (!bkSignedIn() || !navigator.onLine || Date.now() - tpPullAt < 120e3) return;
   // The shared trips' code (tlsync.js) is in the late file: on a slow phone the first pull, due
   // 600 ms after opening, can come before it, so it waits for that file rather than failing.
-  if (!codeDone) return void loadCode().then(tpPull, () => {});
+  if (!coreDone) return void loadCore().then(tpPull, () => {});
   tpPullAt = Date.now();
   const seen = () => JSON.stringify(tsTrips().map((t) => [t.id, t.title, t.starts, t.ends])),
     was = seen();
@@ -352,7 +352,7 @@ function tpTabHref() {
   return t ? tpOpen(t) : '#/trip';
 }
 function tpNavHref() {
-  if (!codeDone) return; // redone once the trip log's code arrives (loadCode)
+  if (!coreDone) return; // redone once the trip log's code arrives (loadCore)
   const href = tpTabHref();
   $$('.nav a[data-nav="trip"]').forEach(
     (a) => a.getAttribute('href') !== href && a.setAttribute('href', href),

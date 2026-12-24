@@ -17,39 +17,14 @@ const ST_COLORS = [
   '#7a5a43',
 ];
 const stColor = (day) => ST_COLORS[day % ST_COLORS.length];
-const stStacked = () => matchMedia('(max-width: 900px)').matches;
 let storyMap = null,
-  storyNow = null,
   stEditing = false;
 
-const stMins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-function stDur(m) {
-  const h = Math.floor(m / 60),
-    r = m % 60;
-  return h && r ? `${h} h ${r} min` : h ? `${h} h` : `${r} min`;
-}
 // The same on a stop card's narrow time column: "1 h 40", "2 h", "50 min"; never wraps.
 function stDurShort(m) {
   const h = Math.floor(m / 60),
     r = m % 60;
   return h && r ? `${h} h ${String(r).padStart(2, '0')}` : h ? `${h} h` : `${r} min`;
-}
-function stKm(a, b) {
-  const rad = Math.PI / 180,
-    dLat = (b.lat - a.lat) * rad,
-    dLon = (b.lon - a.lon) * rad;
-  const x =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(x));
-}
-// One date formatter per set of options: building an Intl formatter costs far more than using one.
-const stDateFmt = new Map();
-function stDate(d, opts) {
-  const k = JSON.stringify(opts || {});
-  let f = stDateFmt.get(k);
-  if (!f) stDateFmt.set(k, (f = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...opts })));
-  return f.format(new Date(d + 'T12:00:00Z'));
 }
 function stLoves() {
   try {
@@ -59,10 +34,6 @@ function stLoves() {
   }
 }
 
-// Flattens the story into ordered stops with everything the page needs worked out once.
-// The person using the app (the sample plays Alex) and whether they travelled on this trip.
-const stMe = () => DATA.social?.me || 'alex';
-const stMine = (st) => st.travellers.some((t) => t.id === (st.me || stMe()));
 // A story built from a log (yours on this phone, or a trip logged with friends) is changed by
 // fixing the log, never in the story editor.
 const stFromLog = (st) => Boolean(st.local || st.shared);
@@ -80,6 +51,7 @@ const stShowBy = (st, t) => !st || !stSolo(st) || Boolean(t?.ghost);
 // Which day of the trip a day is, counting the ones nobody logged: Day 7 is the seventh day away.
 const stDayNo = (days, i) => tpDays(days[0].date, days[i].date) + 1;
 const stSpan = (m) => m.days.at(-1).no;
+// Flattens the story into ordered stops with everything the page needs worked out once.
 function storyModel(id) {
   const st = (typeof ST_DRAFT !== 'undefined' && ST_DRAFT[id]) || STORIES[id];
   if (!st) return null;
@@ -152,7 +124,6 @@ function storyModel(id) {
   return { id, st, stops, days, km, cityIds, slides };
 }
 
-const stAvatar = (t, cls = '') => fcAvatar(t, cls, ` title="${esc(t.name)}"`);
 // Who logged a stop, as their face alone. The name is there for screen readers and on hover.
 const stByFace = (t) =>
   `<span class="st-by" title="Logged by ${esc(t.name)}">${stAvatar(t, 'tiny')}<span class="sr-only">Logged by ${esc(t.name)}</span></span>`;
@@ -280,49 +251,6 @@ function stDayHtml(day, max) {
   if (stEditing)
     html += `<button class="ed-add" data-action="ed-add" data-day="${day.i}">${icon('plus')} Add a place to Day ${day.no}</button>`;
   return html;
-}
-
-// A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: a
-// round one with the country round the top, a framed postal one, an octagon, or a round one with
-// a perforated rim, in one of three inks. Pressed with uneven ink (#st-ink in index.html).
-// Long names are squeezed to fit: the city's to the inner width, the country's round the arc.
-const stHash = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 14);
-function stStamp(c, date, i) {
-  const h = stHash(c.country),
-    shape = h % 4,
-    // Charcoal ink is the rarer one.
-    ink = ['', 'alt', '', 'alt', 'dark'][(h >> 3) % 5],
-    tilt = [-7, 5, -3, 8][i % 4],
-    country = c.country.toUpperCase(),
-    city = c.name.toUpperCase(),
-    long = city.length > 11 ? ' long' : '',
-    squeeze = (w) => (city.length > 7 ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''),
-    fit = (t, w, max) => Math.min(max, Math.floor((w / (t.length * 0.74)) * 10) / 10),
-    cityText = (y, w) =>
-      `<text x="60" y="${y}" text-anchor="middle" class="city${long}"${squeeze(w)}>${esc(city)}</text>`,
-    dateText = (y) =>
-      `<text x="60" y="${y}" text-anchor="middle" class="date">${esc(date.toUpperCase())}</text>`;
-  let body;
-  if (shape === 1) {
-    // Framed, like a postmark on a card: straight country line, city, date, a dashed inner frame.
-    const size = fit(country, 84, 10);
-    body = `<rect x="5" y="22" width="110" height="76" rx="6" /><rect x="12" y="29" width="96" height="62" rx="2" class="thin dash" /><text x="60" y="47" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M30 53h60" class="thin" />${cityText(72, 84)}${dateText(85)}`;
-  } else if (shape === 2) {
-    // An octagon, country across the top over a rule.
-    const oct = (r) =>
-      Array.from({ length: 8 }, (_, k) => {
-        const a = ((k * 45 + 22.5) * Math.PI) / 180;
-        return `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
-      }).join(' ');
-    const size = fit(country, 66, 11);
-    body = `<polygon points="${oct(56)}" /><polygon points="${oct(48)}" class="thin" /><text x="60" y="44" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M34 51h52" class="thin" />${cityText(68, 80)}${dateText(84)}`;
-  } else {
-    // Round, the country round the top arc; shape 3 has a perforated outer rim.
-    const rim = shape === 3 ? country : `★ ${country} ★`,
-      size = fit(rim, 106, 12);
-    body = `<circle cx="60" cy="60" r="54"${shape === 3 ? ' class="perf"' : ''} /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M26 60a34 34 0 0 1 68 0" fill="none" stroke="none" /><text class="rim"${size < 13 ? ` style="font-size:${size}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${cityText(68, 84)}${dateText(86)}`;
-  }
-  return `<svg class="st-stamp ${ink}" viewBox="0 0 120 120" style="--tilt:${tilt}deg" role="img" aria-label="${esc(c.name)} stamp, ${esc(date)}"><g class="ink">${body}</g></svg>`;
 }
 
 // The journey in one line: each city in order with its days. Sits on the cover photo. A trip

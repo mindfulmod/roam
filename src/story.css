@@ -635,64 +635,6 @@
     transform: scaleX(1);
   }
 }
-.st-stamps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 18px 0 6px;
-}
-.st-stamp {
-  width: 112px;
-  height: 112px;
-  transform: rotate(var(--tilt));
-  color: var(--teal);
-  opacity: 0.88;
-}
-.st-stamp.alt {
-  color: var(--orange);
-}
-.st-stamp.dark {
-  color: var(--ink);
-  opacity: 0.72;
-}
-.st-stamp .ink {
-  filter: url(#st-ink);
-}
-.st-stamp circle,
-.st-stamp rect,
-.st-stamp polygon,
-.st-stamp path:not([stroke='none']) {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-}
-.st-stamp .thin {
-  stroke-width: 1;
-}
-.st-stamp .dash {
-  stroke-dasharray: 3 2.5;
-}
-.st-stamp .perf {
-  stroke-width: 5;
-  stroke-dasharray: 1.6 3.2;
-}
-
-.st-stamp text {
-  fill: currentColor;
-  font-weight: 800;
-}
-.st-stamp .rim {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-}
-.st-stamp .city {
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
-.st-stamp .date {
-  font-size: 7.5px;
-  letter-spacing: 0.1em;
-}
 .st-rules {
   padding-left: 20px;
   line-height: 1.6;
@@ -1607,9 +1549,6 @@ a.st-act {
 }
 .st-panel h2 + h3 {
   margin-top: 0;
-}
-.st-stamp .city.long {
-  font-size: 13px;
 }
 .st-tap-list .st-tap-more {
   padding-left: 37px;

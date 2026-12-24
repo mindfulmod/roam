@@ -994,7 +994,8 @@ function rerenderTrip() {
   window.scrollTo(0, y);
 }
 function initTripMap() {
-  if (!$('#trip-map') || typeof L === 'undefined') return;
+  if (!$('#trip-map') || tripMap) return;
+  if (!mapHere()) return withMap(initTripMap);
   tripMap = L.map('trip-map', {
     zoomControl: !isMobile(),
     minZoom: 1,
