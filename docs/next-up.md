@@ -121,6 +121,12 @@ and minutes from each end (`go`), the fare where one is published, and the page 
 - The travel day is then a full day where you are, without the bags (`night` in `rdDayList()`, not `to`).
   The next day starts on board: "On the way", then "Drop your bags". The list of days keeps its length;
   one hotel night goes.
+- **Not every night**: `days` lists the evenings it goes from each end (0 is Sunday) and `off` the
+  stretches with no train (track work). On such a date the choice is greyed out and says why, and the
+  move counts as one by day (`nightOff()`), unless you hold an evening ticket for it.
+- `rough: true` marks times we pieced together or took from an older page; the app says so.
+- **Look again every December and June**, when Europe's timetables change. Left out in December 2026:
+  Vienna to Rome (sources disagree on its 2027 dates), and India's Rajdhani trains that leave before 5 pm.
 - Before a time is typed in, the usual one is shown as usual, never as yours.
 - **Islands**: `isle` in `data/costs.json` says a city is reached by `boat`, by `air`, or by `both`, so no
   train or drive is offered. A place on an islet of its own has `reach.by: "ship"` in its city file and is

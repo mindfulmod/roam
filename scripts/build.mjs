@@ -111,11 +111,14 @@ for (const [key, m] of Object.entries(moves.nights)) {
   const [a, b] = key.split('|');
   for (const [from, [dep, min]] of Object.entries(m.go)) {
     const to = from === a ? b : a,
-      { go, ...rest } = m;
+      { go, days, off, ...rest } = m;
     (cities.find((c) => c.id === from).nights ??= {})[to] = { ...rest, dep, min: [min, min] };
     nights[`${from}>${to}`] = {
       line: m.line,
       min,
+      // The evenings it goes (0 = Sunday), and stretches with no train at all.
+      ...(days?.[from] && { days: days[from] }),
+      ...(off && { off }),
       ...(m.cost && { cost: m.cost, cur: m.cur || cities.find((c) => c.id === a).currency }),
     };
   }
