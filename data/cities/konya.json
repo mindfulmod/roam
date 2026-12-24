@@ -537,65 +537,6 @@
       }
     },
     {
-      "id": "konya-somatci-fihi-ma-fih",
-      "name": "Somatçı Fihi Ma Fih",
-      "kind": "eat",
-      "lat": 37.87,
-      "lon": 32.5035,
-      "wiki": "Konya",
-      "summary": "A restaurant in an old house reviving Seljuk and Mevlevi recipes from Rumi's time.",
-      "expect": "Sweet and savoury combinations with fruit and nuts.",
-      "tip": "Ask the staff to explain the menu.",
-      "area": "Near the Mevlâna Museum",
-      "duration": 1.5,
-      "price": [
-        500,
-        1100
-      ],
-      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
-      "bestTime": "Dinner",
-      "reservation": "Usually not needed",
-      "priority": 2,
-      "sourceUrls": [
-        "https://www.tripadvisor.com/Search?q=Somat%C3%A7%C4%B1%20Fihi%20Ma%20Fih%2C%20Konya",
-        "https://www.google.com/maps/search/?api=1&query=Somat%C3%A7%C4%B1%20Fihi%20Ma%20Fih%2C%20Konya"
-      ],
-      "review": {
-        "url": "https://www.tripadvisor.com/Search?q=Somat%C3%A7%C4%B1%20Fihi%20Ma%20Fih%2C%20Konya"
-      },
-      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": [
-        "Food"
-      ],
-      "whyVisit": [
-        "A restaurant in an old house reviving Seljuk and Mevlevi recipes from Rumi's time.",
-        "A menu you will not find anywhere else."
-      ],
-      "visitFlow": [
-        "Two minutes from the museum.",
-        "Share several small historic dishes."
-      ],
-      "bestFor": "Visitors interested in regional food",
-      "tradeoffs": [
-        "Sweet and savoury combinations with fruit and nuts.",
-        "Ask the staff to explain the menu."
-      ],
-      "pinApproximate": true,
-      "venueType": "restaurant",
-      "cuisine": "Seljuk and Mevlevi",
-      "mustOrder": [
-        "Lamb with plums",
-        "Almond halva",
-        "Sherbet"
-      ],
-      "dietary": {
-        "halal": "yes",
-        "vegetarian": "options",
-        "evidence": [],
-        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
-      }
-    },
-    {
       "id": "konya-havzan-etli-ekmek",
       "name": "Havzan Etli Ekmek",
       "kind": "eat",
@@ -650,6 +591,67 @@
       "dietary": {
         "halal": "yes",
         "vegetarian": "limited",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "konya-lokmahane",
+      "name": "Lokmahane",
+      "kind": "eat",
+      "lat": 37.87,
+      "lon": 32.5035,
+      "wiki": "Konya",
+      "summary": "Konya home cooking with roots in the Mevlevi and Seljuk kitchens, a short walk from Rumi's tomb.",
+      "expect": "Sweet and savoury together, such as lamb with apricots. There is a second branch in Meram, across town.",
+      "tip": "Ask for the Mengüç Caddesi branch if you are coming from the museum.",
+      "area": "Mengüç Caddesi, near the Mevlâna Museum",
+      "duration": 1.25,
+      "price": [
+        500,
+        1100
+      ],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Dinner",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.lokmahane.com.tr/",
+        "https://www.tripadvisor.com/Search?q=Lokmahane%2C%20Konya",
+        "https://www.google.com/maps/search/?api=1&query=Lokmahane%2C%20Konya"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Lokmahane%2C%20Konya"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": [
+        "Food"
+      ],
+      "whyVisit": [
+        "Konya home cooking with roots in the Mevlevi and Seljuk kitchens, a short walk from Rumi's tomb.",
+        "Old Konya dishes that are hard to find elsewhere."
+      ],
+      "visitFlow": [
+        "Walk over from the museum.",
+        "Start with okra or tarragon soup.",
+        "Share the apricot lamb and the tirit."
+      ],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": [
+        "Sweet and savoury together, such as lamb with apricots. There is a second branch in Meram, across town.",
+        "Ask for the Mengüç Caddesi branch if you are coming from the museum."
+      ],
+      "pinApproximate": true,
+      "venueType": "restaurant",
+      "cuisine": "Konya, Mevlevi and Seljuk",
+      "mustOrder": [
+        "Lamb stew with apricots",
+        "Tirit",
+        "Okra soup"
+      ],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
         "evidence": [],
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
