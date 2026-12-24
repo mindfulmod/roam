@@ -1,0 +1,266 @@
+TAP version 13
+# Subtest: confirmations are read right, and what is unclear is asked
+ok 1 - confirmations are read right, and what is unclear is asked
+  ---
+  duration_ms: 5716.12178
+  type: 'test'
+  ...
+# Subtest: paste, answer what is asked, keep: Next up follows, and the text goes nowhere
+ok 2 - paste, answer what is asked, keep: Next up follows, and the text goes nowhere
+  ---
+  duration_ms: 6823.839201
+  type: 'test'
+  ...
+# Subtest: a hotel: only its address is searched, on a tap, and it becomes the stay
+ok 3 - a hotel: only its address is searched, on a tap, and it becomes the stay
+  ---
+  duration_ms: 3488.203901
+  type: 'test'
+  ...
+# Subtest: nothing to read: say so, with the form by hand one tap away; a small phone fits it
+ok 4 - nothing to read: say so, with the form by hand one tap away; a small phone fits it
+  ---
+  duration_ms: 2696.540337
+  type: 'test'
+  ...
+# Subtest: from the icon: Today on a trip day, home on any other
+ok 5 - from the icon: Today on a trip day, home on any other
+  ---
+  duration_ms: 15491.475584
+  type: 'test'
+  ...
+# Subtest: picked up again after hours: back on Today, but not over something half written
+ok 6 - picked up again after hours: back on Today, but not over something half written
+  ---
+  duration_ms: 1856.324121
+  type: 'test'
+  ...
+# Subtest: opens with no signal, and does not wait on a signal that never answers
+ok 7 - opens with no signal, and does not wait on a signal that never answers
+  ---
+  duration_ms: 6631.324898
+  type: 'test'
+  ...
+# Subtest: the offer: near the trip, on a phone, once
+ok 8 - the offer: near the trip, on a phone, once
+  ---
+  duration_ms: 7331.017769
+  type: 'test'
+  ...
+# Subtest: Android: one tap asks the browser itself, else its menu is explained
+ok 9 - Android: one tap asks the browser itself, else its menu is explained
+  ---
+  duration_ms: 1551.26917
+  type: 'test'
+  ...
+# Subtest: iPhone: the whole trip is copied in Safari and pasted in the app
+ok 10 - iPhone: the whole trip is copied in Safari and pasted in the app
+  ---
+  duration_ms: 3357.424783
+  type: 'test'
+  ...
+# Subtest: iPhone: something else pasted changes nothing; the file way works too
+ok 11 - iPhone: something else pasted changes nothing; the file way works too
+  ---
+  duration_ms: 2308.527846
+  type: 'test'
+  ...
+# Subtest: the leave times put in the calendar and the Calendar page keep separate notes
+ok 12 - the leave times put in the calendar and the Calendar page keep separate notes
+  ---
+  duration_ms: 841.644481
+  type: 'test'
+  ...
+# Subtest: Japan: marks, dishes and the ticket machine from How eating works
+not ok 13 - Japan: marks, dishes and the ticket machine from How eating works
+  ---
+  duration_ms: 7951.51798
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/menu.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'images/dishes/japan-ramen.webp',
+    +   'Rāmen'
+    -   ''
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'images/dishes/japan-ramen.webp'
+    1: ''
+  actual:
+    0: 'images/dishes/japan-ramen.webp'
+    1: 'Rāmen'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/menu.test.mjs:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: vegetarian picks ring the meat marks and sink meat dishes to the end
+ok 14 - vegetarian picks ring the meat marks and sink meat dishes to the end
+  ---
+  duration_ms: 4993.828739
+  type: 'test'
+  ...
+# Subtest: two languages get tabs; a Latin-script country has marks only; English has no button
+not ok 15 - two languages get tabs; a Latin-script country has marks only; English has no button
+  ---
+  duration_ms: 33657.967455
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/menu.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.mn-sheet') to be visible
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/menu.test.mjs:104:14)
+  ...
+# Subtest: safe picks: words to ask with and dishes to point at, per diet
+ok 16 - safe picks: words to ask with and dishes to point at, per diet
+  ---
+  duration_ms: 3116.180232
+  type: 'test'
+  ...
+# Subtest: safe picks: halal is a calm note where it is easy, dishes where it is not
+ok 17 - safe picks: halal is a calm note where it is easy, dishes where it is not
+  ---
+  duration_ms: 3040.53843
+  type: 'test'
+  ...
+# Subtest: a line of plain words is read as cities and a time
+ok 18 - a line of plain words is read as cities and a time
+  ---
+  duration_ms: 974.43374
+  type: 'test'
+  ...
+# Subtest: trips go on one after another by typing, then show on the map and keep
+ok 19 - trips go on one after another by typing, then show on the map and keep
+  ---
+  duration_ms: 1671.871613
+  type: 'test'
+  ...
+# Subtest: by taps: cities, a year, a season; a typed city is confirmed by its tile, not dropped
+ok 20 - by taps: cities, a year, a season; a typed city is confirmed by its tile, not dropped
+  ---
+  duration_ms: 1487.371433
+  type: 'test'
+  ...
+# Subtest: a pasted list goes on a trip a line, and what it could not read waits
+ok 21 - a pasted list goes on a trip a line, and what it could not read waits
+  ---
+  duration_ms: 1642.089401
+  type: 'test'
+  ...
+# Subtest: a rough trip has no road; it stands under its year or month
+ok 22 - a rough trip has no road; it stands under its year or month
+  ---
+  duration_ms: 2223.105639
+  type: 'test'
+  ...
+# Subtest: a trip keeps the places loved, a word and a photo; the photo survives the tidy
+ok 23 - a trip keeps the places loved, a word and a photo; the photo survives the tidy
+  ---
+  duration_ms: 2127.397825
+  type: 'test'
+  ...
+# Subtest: a city you have been to says so, and home remembers a trip from this time of year
+ok 24 - a city you have been to says so, and home remembers a trip from this time of year
+  ---
+  duration_ms: 2613.28013
+  type: 'test'
+  ...
+# Subtest: signed in, your profile carries your map; a friend’s never does
+ok 25 - signed in, your profile carries your map; a friend’s never does
+  ---
+  duration_ms: 1422.811312
+  type: 'test'
+  ...
+# Subtest: a trip logged in the app is not put on a second time by hand
+ok 26 - a trip logged in the app is not put on a second time by hand
+  ---
+  duration_ms: 1932.978021
+  type: 'test'
+  ...
+# Subtest: add a ticket with a picture: kept after a reload, shown big, changed, removed, undone
+ok 27 - add a ticket with a picture: kept after a reload, shown big, changed, removed, undone
+  ---
+  duration_ms: 4099.188738
+  type: 'test'
+  ...
+# Subtest: the next stop leads until something timed is near; Done moves on, Undo comes back
+ok 28 - the next stop leads until something timed is near; Done moves on, Undo comes back
+  ---
+  duration_ms: 1500.959169
+  type: 'test'
+  ...
+# Subtest: travel day: the train ticket and the train are one line, with when to leave
+ok 29 - travel day: the train ticket and the train are one line, with when to leave
+  ---
+  duration_ms: 1261.336504
+  type: 'test'
+  ...
+# Subtest: evening looks at tomorrow; broken storage is harmless; no sideways scroll at 320
+ok 30 - evening looks at tomorrow; broken storage is harmless; no sideways scroll at 320
+  ---
+  duration_ms: 1158.271519
+  type: 'test'
+  ...
+# Subtest: bring: what the next stop asks for; a missing one is flagged on every screen until sorted
+ok 31 - bring: what the next stop asks for; a missing one is flagged on every screen until sorted
+  ---
+  duration_ms: 2590.855791
+  type: 'test'
+  ...
+# Subtest: bring: your own thing, going without, and nothing left over the next day
+not ok 32 - bring: your own thing, going without, and nothing left over the next day
+  ---
+  duration_ms: 1777.070742
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/tickets.test.mjs:194:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/tickets.test.mjs:202:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: what is kept is booked: the Book step, Ready to go and the days all say so
+ok 33 - what is kept is booked: the Book step, Ready to go and the days all say so
+  ---
+  duration_ms: 1618.916543
+  type: 'test'
+  ...
+# Subtest: tickets with days offer the first day to a trip that has none
+ok 34 - tickets with days offer the first day to a trip that has none
+  ---
+  duration_ms: 1985.949464
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 31
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53284.921838
