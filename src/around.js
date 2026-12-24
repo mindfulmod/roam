@@ -6,7 +6,7 @@
 //
 // Data: data/around.json cities{id:{pay:[[kind, words]], apps:[[name, map|taxi]], ride?:[a,b]
 // (one ride, local money), taxi?:[a,b] (a 15-minute taxi), last?, pass?:[name, cost], tip?, url,
-// src?}}, attached as c.around by build.mjs (CITY_DETAIL, so the trip's offline copy keeps it).
+// src?, rough? (true: written without reading a source page, so the card claims no check)}}, attached as c.around by build.mjs (CITY_DETAIL, so the trip's offline copy keeps it).
 
 const MV_PAY_ICON = {
   ic: 'card',
@@ -198,5 +198,5 @@ function aroundHtml(c) {
   const links = [external(a.url, 'Wikivoyage ↗'), a.src && external(a.src, 'Official ↗')]
     .filter(Boolean)
     .join(' · ');
-  return `<section class="aroundcard" id="qg-around" aria-labelledby="mv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('route')}</span><div><h3 id="mv-h-${c.id}">Getting around</h3><p>Day to day in ${esc(c.name)}</p></div></header>${qgTransit(c)}<h4 class="mv-sub">Pay for rides</h4><ul class="mv-pays">${pay}</ul>${tiles.length ? `<ul class="mv-tiles">${tiles.join('')}</ul>` : ''}${roles ? `<ul class="mv-apps">${roles}</ul>` : ''}${a.tip ? `<p class="mv-tip">${icon('star')}<span>${esc(a.tip)}</span></p>` : ''}${mvBigHtml(c)}<p class="mv-fine">${a.ride || a.taxi || a.pass ? 'Rough fares, each · checked' : 'Checked'} ${esc(MV_CHECKED)} · ${links}</p></section>`;
+  return `<section class="aroundcard" id="qg-around" aria-labelledby="mv-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('route')}</span><div><h3 id="mv-h-${c.id}">Getting around</h3><p>Day to day in ${esc(c.name)}</p></div></header>${qgTransit(c)}<h4 class="mv-sub">Pay for rides</h4><ul class="mv-pays">${pay}</ul>${tiles.length ? `<ul class="mv-tiles">${tiles.join('')}</ul>` : ''}${roles ? `<ul class="mv-apps">${roles}</ul>` : ''}${a.tip ? `<p class="mv-tip">${icon('star')}<span>${esc(a.tip)}</span></p>` : ''}${mvBigHtml(c)}<p class="mv-fine">${a.rough ? 'A rough guide, not checked yet' : `${a.ride || a.taxi || a.pass ? 'Rough fares, each · checked' : 'Checked'} ${esc(MV_CHECKED)}`} · ${links}</p></section>`;
 }

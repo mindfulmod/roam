@@ -1596,6 +1596,8 @@ for (const id of meta.cityOrder) {
     for (const h of a.hubs || []) {
       if (!h.name || !KIND.includes(h.kind)) err(`arrival ${id}: hub needs name + kind`);
       if (h.code && !/^[A-Z]{3}$/.test(h.code)) err(`arrival ${id}: bad code ${h.code}`);
+      if ('rough' in h && h.rough !== true)
+        err(`arrival ${id} ${h.name}: rough is true or left out`);
       if (!/^https:\/\//.test(h.url || '')) err(`arrival ${id} ${h.name}: needs a source url`);
       if (!h.ways?.length) err(`arrival ${id} ${h.name}: no ways`);
       if ((h.ways || []).filter((w) => w.easy).length > 1)
@@ -1696,7 +1698,7 @@ for (const id of meta.cityOrder) {
   const mv = await readJson('data/around.json'),
     PAY = ['ic', 'phone', 'tap', 'cash', 'app', 'pass', 'no'],
     ROLE = ['map', 'taxi'],
-    KEYS = ['pay', 'apps', 'ride', 'taxi', 'last', 'pass', 'tip', 'url', 'src'],
+    KEYS = ['pay', 'apps', 'ride', 'taxi', 'last', 'pass', 'tip', 'url', 'src', 'rough'],
     pair = (x) =>
       Array.isArray(x) &&
       x.length === 2 &&
