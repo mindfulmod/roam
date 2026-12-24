@@ -83,6 +83,7 @@ const guide = await readJson('data/guide.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
+  senior = await readJson('data/senior.json'),
   spots = await readJson('data/spots.json'),
   reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
@@ -313,6 +314,9 @@ for (const c of cities) {
 // says them before the trip pages load.
 for (const c of cities)
   for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
+// Over-65 prices (data/senior.json, src/senior.js): said on the place sheet too.
+for (const c of cities)
+  for (const it of c.items) if (senior.places[it.id]) it.senior = senior.places[it.id];
 // Small things to spot (data/spots.json, src/spots.js): with the city's details.
 for (const c of cities) if (spots.cities[c.id]) c.spots = spots.cities[c.id];
 // Published travel times to places out of town (data/reach.json, src/around.js).
@@ -1126,6 +1130,8 @@ const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 const lateConsts = [
   `const WEEKEND = ${JSON.stringify(Object.fromEntries(DATA.costs.origins.map((o) => [o.id, weekendOf(o)])))};`,
   `const WAY_WORDS = ${JSON.stringify(wayWords)};`,
+  // Rail cards and station help for older travellers (src/senior.js).
+  `const SENIOR = ${JSON.stringify({ checked: senior.checked, fares: senior.fares, help: senior.help, parks: senior.parks })};`,
   // Usual daytime highs, a letter a month (code minus 65 is °C), for "Somewhere warm"
   // (src/choose.js): a city's full climate arrives only with the city.
   `const WARM_HI = ${JSON.stringify(

@@ -146,6 +146,8 @@ Help me choose, or asking for it in plain words ("my elderly parents"), turns it
 - **Some go on** (`gnPartSheet`): while some rest, the others pick a short stop near the stay that no other
   day has, and a time to meet. It is kept for that day in `tr-apart:<day>`; the plan itself does not change.
   "Tell them" only opens the phone's share menu.
-- **Help at stations** (`GN_RAIL`): Spain only so far. Check the number and notice time once a year.
+- **Help at stations and over-65 prices** (`src/senior.js`, `data/senior.json`): only what the operator's own
+  page says, with who does not qualify. The trip's cost never changes. Check prices, phones and notice times
+  once a year.
 - **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
   repeats what the traveller typed. It gives no advice on doses or times.

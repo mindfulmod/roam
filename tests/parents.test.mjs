@@ -182,3 +182,70 @@ test('the new pieces hold together in large text on a small phone', async () => 
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
   await done(p);
 });
+
+test('over-65 prices, who gets them, and help at the station', async () => {
+  const p = await phone('2027-04-01T10:00:00-04:00', { tz: 'America/Toronto' });
+  const text = (row, on = true) =>
+    p.evaluate(
+      ([id, gentle]) => {
+        S.gentle = gentle;
+        const r = rdItems().find((x) => x.id === id);
+        S.gentle = true;
+        const d = document.createElement('div');
+        d.innerHTML = r ? [r.title, r.short, r.more].join(' ') : '';
+        return d.textContent;
+      },
+      [row, on],
+    );
+  const low = await text('senior');
+  assert.match(low, /Prado Museum\s*Over 65: €7\.50, not €15/);
+  assert.match(low, /Trains in Spain\s*25% off/);
+  assert.equal(await text('senior', false), '');
+  assert.match(await text('assist'), /and stations.*Adif Acerca.*at least 12 hours before/s);
+
+  // On the sheet: the price, or that most visitors do not get it. Only with older travellers along.
+  const sheet = (id, on = true) =>
+    p.evaluate(
+      ([id, gentle]) => {
+        S.gentle = gentle;
+        const html = snPlaceHtml(P[id]);
+        const need = snNeedsId(P[id]);
+        S.gentle = true;
+        return [html, need];
+      },
+      [id, on],
+    );
+  assert.match((await sheet('madrid-prado-museum'))[0], /€7\.50, not €15/);
+  assert.equal((await sheet('madrid-prado-museum'))[1], true);
+  assert.deepEqual(await sheet('madrid-prado-museum', false), ['', false]);
+  // Half price at the Acropolis is for EU citizens, and the park pass for US ones: say so.
+  await p.evaluate(() => Promise.all([loadCity('athens'), loadCity('flagstaff')]));
+  const [html, need] = await sheet('athens-acropolis-and-parthenon');
+  assert.match(html, /lower price for EU citizens only/);
+  assert.equal(need, false);
+  assert.match(await p.evaluate(() => snParkHtml('United States')), /only for US citizens/);
+  await done(p);
+});
+
+test('the prices row keeps inside a small phone in large text', async () => {
+  const p = await phone('2027-02-28T10:00:00-05:00', {
+    tz: 'America/Toronto',
+    viewport: { width: 320, height: 640 },
+    textScale: 200,
+  });
+  await p.waitForSelector('.sn-list', { state: 'attached' });
+  const cut = await p.evaluate(() => {
+    for (let e = document.querySelector('.sn-list'); e; e = e.parentElement)
+      if (e.tagName === 'DETAILS') e.open = true;
+    return [...document.querySelectorAll('.sn-list, .sn-list *')]
+      .filter((e) => e.getBoundingClientRect().right > 321)
+      .map((e) => e.className || e.tagName);
+  });
+  assert.ok(await p.locator('.sn-list').first().isVisible());
+  assert.deepEqual(cut, []);
+  if (process.env.SHOT2) {
+    await p.locator('.sn-list').first().scrollIntoViewIfNeeded();
+    await p.screenshot({ path: process.env.SHOT2 });
+  }
+  await done(p);
+});

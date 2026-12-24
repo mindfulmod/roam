@@ -118,6 +118,8 @@ function brNeeds(o) {
     c = C[p.cityId];
   if (!c) return out;
   if (rdMust(p) && !o.ticket) add(`ticket-${p.id}`, 'ticket', 'Your ticket');
+  // The over-65 price is asked for with a photo ID (src/senior.js).
+  if (snNeedsId(p)) add('seniorid', 'passport', 'Photo ID, for the over-65 price');
   if (c.manners) for (const w of etWear(p, c)) add(w, ...ET_WEAR[w]);
   for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c }]))
     if (r.id === 'swim' || r.id === 'trail' || !c.manners) add(r.id, r.ico, r.title);

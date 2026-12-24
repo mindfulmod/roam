@@ -1,0 +1,120 @@
+{
+  "checked": "Dec 2026",
+  "note": "Over-65 (or over-60) prices and free help at stations, only where the operator's own page says so. `who` is there when visitors from elsewhere do not qualify. Shown when older travellers are along (src/senior.js). Looked for and not confirmed, so left out: Alhambra, Seoul's palaces, Stonehenge, Amtrak.",
+  "places": {
+    "madrid-prado-museum": {
+      "now": "€7.50",
+      "was": "€15",
+      "age": "Over 65",
+      "note": "Show a passport at the ticket office on the day",
+      "url": "https://www.museodelprado.es/en/visit/opening-times-and-prices"
+    },
+    "lisbon-jeronimos-monastery": {
+      "now": "€9",
+      "was": "€18",
+      "age": "65 and over",
+      "note": "Half price",
+      "url": "https://www.museusemonumentos.pt/en/pagina/tickets"
+    },
+    "lisbon-belem-tower": {
+      "now": "€7.50",
+      "was": "€15",
+      "age": "65 and over",
+      "note": "Half price",
+      "url": "https://www.museusemonumentos.pt/en/pagina/tickets"
+    },
+    "barcelona-sagrada-familia": {
+      "now": "€21",
+      "was": "€26",
+      "age": "Seniors",
+      "note": "Their page doesn’t say from what age",
+      "url": "https://sagradafamilia.org/en/prices"
+    },
+    "london-tower-of-london": {
+      "now": "£30.30",
+      "was": "£38",
+      "age": "65 and over",
+      "note": "Called “concession”",
+      "url": "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/"
+    },
+    "new-york-metropolitan-museum-of-art": {
+      "now": "$22",
+      "was": "$30",
+      "age": "65 and over",
+      "note": "Called “senior”",
+      "url": "https://www.metmuseum.org/plan-your-visit/met-fifth-avenue"
+    },
+    "athens-acropolis-and-parthenon": {
+      "who": "EU citizens",
+      "age": "Over 65",
+      "note": "Half price for them, October to May",
+      "url": "https://www.culture.gov.gr/en/service/SitePages/view.aspx?iID=2695"
+    }
+  },
+  "parks": {
+    "United States": {
+      "text": "The cheaper Senior Pass is only for US citizens and permanent residents, 62 and over",
+      "url": "https://www.nps.gov/planyourvisit/senior-pass-changes.htm"
+    }
+  },
+  "fares": {
+    "Spain": {
+      "title": "25% off fast trains, from 60",
+      "note": "Tarjeta Dorada card, €6 a year. Buy it at a station ticket office",
+      "url": "https://www.renfe.com/es/en/travel/prepare-your-trip/descuentos/mayores-de-60"
+    },
+    "Portugal": {
+      "title": "Up to half off fast trains, from 65",
+      "note": "Whatever your nationality. Carry the passport itself: a photo of it isn’t accepted",
+      "url": "https://www.cp.pt/info/en/w/senior-half-price"
+    },
+    "United Kingdom": {
+      "title": "A third off trains, from 60",
+      "note": "Senior Railcard, £35 a year, with a passport. Not in the weekday morning rush around London",
+      "url": "https://www.railcard.co.uk/senior-railcard/"
+    }
+  },
+  "help": {
+    "Spain": {
+      "name": "Adif Acerca",
+      "tel": "+34 917 744 040",
+      "when": "at least 12 hours before",
+      "free": true,
+      "url": "https://www.renfe.com/es/en/travel/informacion-util/servicio-de-asistencia"
+    },
+    "Portugal": {
+      "name": "CP’s SIM service",
+      "when": "at least 6 hours before, or by 8 pm the evening before for a morning train",
+      "form": true,
+      "url": "https://www.cp.pt/info/en/w/snp"
+    },
+    "Italy": {
+      "name": "Sala Blu",
+      "tel": "+39 02 32 32 32",
+      "when": "the day before",
+      "free": true,
+      "url": "https://www.rfi.it/en/for-persons-with-disability/information-about-the-assistance-of-the-sala-blu-in-one-click.html"
+    },
+    "France": {
+      "name": "Assist’enGare",
+      "tel": "+33 9 72 72 00 92",
+      "when": "at least 24 hours before",
+      "free": true,
+      "note": "For people who find walking or stairs hard",
+      "url": "https://www.sncf-voyageurs.com/en/travel-with-us/prepare-your-trip/accessibility/assistance-services-and-assistengare/"
+    },
+    "United Kingdom": {
+      "name": "Passenger Assist",
+      "tel": "0800 022 3720",
+      "when": "at least 2 hours before, from a UK phone",
+      "url": "https://www.nationalrail.co.uk/help-and-assistance/passenger-assist/"
+    },
+    "Germany": {
+      "name": "DB’s Mobility Service",
+      "tel": "+49 30 65212888",
+      "when": "by 8 pm the day before",
+      "note": "For people who find walking or stairs hard",
+      "url": "https://int.bahn.de/en/booking-information/accessible-travel"
+    }
+  }
+}

@@ -440,6 +440,7 @@ function parkPasses(stops, { people = S.people, o = budgetOrigin(), from = S.sta
     const year = yearly < daily;
     out.push({
       p,
+      country,
       parks,
       daily,
       yearly,
