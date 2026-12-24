@@ -1,0 +1,777 @@
+TAP version 13
+# Subtest: home: where you left off shows the last looks, newest first, and a city keeps its tab
+ok 1 - home: where you left off shows the last looks, newest first, and a city keeps its tab
+  ---
+  duration_ms: 9665.446004
+  type: 'test'
+  ...
+# Subtest: search: the empty box offers what you looked at lately; Clear forgets it
+ok 2 - search: the empty box offers what you looked at lately; Clear forgets it
+  ---
+  duration_ms: 4948.779801
+  type: 'test'
+  ...
+# Subtest: on the trip, Today leads: no row
+ok 3 - on the trip, Today leads: no row
+  ---
+  duration_ms: 3200.324436
+  type: 'test'
+  ...
+# Subtest: plan: words typed into a form stay after closing the app, until sent
+ok 4 - plan: words typed into a form stay after closing the app, until sent
+  ---
+  duration_ms: 2627.927849
+  type: 'test'
+  ...
+# Subtest: home: a question in the group plan waits for you on every visit until answered
+ok 5 - home: a question in the group plan waits for you on every visit until answered
+  ---
+  duration_ms: 2442.800902
+  type: 'test'
+  ...
+# Subtest: Away row: ticks count, row ticks itself; Montreal in January warns about pipes
+ok 6 - Away row: ticks count, row ticks itself; Montreal in January warns about pipes
+  ---
+  duration_ms: 9276.594011
+  type: 'test'
+  ...
+# Subtest: Away row in summer from Sydney: heating turned down, post office
+ok 7 - Away row in summer from Sydney: heating turned down, post office
+  ---
+  duration_ms: 1994.784308
+  type: 'test'
+  ...
+# Subtest: Bangkok: dengue, no petting, the bed; mosquitoes at their worst in the rainy months
+ok 8 - Bangkok: dengue, no petting, the bed; mosquitoes at their worst in the rainy months
+  ---
+  duration_ms: 7083.765286
+  type: 'test'
+  ...
+# Subtest: Stockholm: ticks and a quiet winter; Reykjavik: hardly any; Cairns: sea stingers
+ok 9 - Stockholm: ticks and a quiet winter; Reykjavik: hardly any; Cairns: sea stingers
+  ---
+  duration_ms: 3413.236693
+  type: 'test'
+  ...
+# Subtest: A Kenya and Bangkok trip: malaria row due six weeks ahead, pack rows, Today line
+ok 10 - A Kenya and Bangkok trip: malaria row due six weeks ahead, pack rows, Today line
+  ---
+  duration_ms: 6697.4471
+  type: 'test'
+  ...
+# Subtest: Reykjavik in winter: no row, no Today line
+ok 11 - Reykjavik in winter: no row, no Today line
+  ---
+  duration_ms: 2102.748344
+  type: 'test'
+  ...
+# Subtest: compare: pick on Choose, open side by side, month, take one out
+ok 12 - compare: pick on Choose, open side by side, month, take one out
+  ---
+  duration_ms: 2132.422055
+  type: 'test'
+  ...
+# Subtest: compare: three cities, a winner per row, bad links go home
+ok 13 - compare: three cities, a winner per row, bad links go home
+  ---
+  duration_ms: 1610.076294
+  type: 'test'
+  ...
+# Subtest: compare: Torn between? on a city page opens side by side
+ok 14 - compare: Torn between? on a city page opens side by side
+  ---
+  duration_ms: 2304.077629
+  type: 'test'
+  ...
+# Subtest: compare: long names fit three narrow columns whole
+ok 15 - compare: long names fit three narrow columns whole
+  ---
+  duration_ms: 1329.664191
+  type: 'test'
+  ...
+# Subtest: compare: a feel tag pictures a place that fits it from the start of a word
+ok 16 - compare: a feel tag pictures a place that fits it from the start of a word
+  ---
+  duration_ms: 1304.347027
+  type: 'test'
+  ...
+# Subtest: Airport sheet: Toronto to Tokyo is under Canada rules, and Back returns
+ok 17 - Airport sheet: Toronto to Tokyo is under Canada rules, and Back returns
+  ---
+  duration_ms: 2865.796198
+  type: 'test'
+  ...
+# Subtest: Landing: bag not there points to the bag rules with deadlines and the limit
+ok 18 - Landing: bag not there points to the bag rules with deadlines and the limit
+  ---
+  duration_ms: 2544.51308
+  type: 'test'
+  ...
+# Subtest: help card: Paris home to Toronto shows EU (long flight, €600) and Canada, one claim
+ok 19 - help card: Paris home to Toronto shows EU (long flight, €600) and Canada, one claim
+  ---
+  duration_ms: 3228.619083
+  type: 'test'
+  ...
+# Subtest: rules by route: UK short hop, US refunds, a flight inside Japan
+ok 20 - rules by route: UK short hop, US refunds, a flight inside Japan
+  ---
+  duration_ms: 1947.159894
+  type: 'test'
+  ...
+# Subtest: rules by route: inside the EU, US at home and abroad, who pays only once
+ok 21 - rules by route: inside the EU, US at home and abroad, who pays only once
+  ---
+  duration_ms: 1693.331854
+  type: 'test'
+  ...
+# Subtest: pack list: hand bag and bag photo rows for a trip abroad
+ok 22 - pack list: hand bag and bag photo rows for a trip abroad
+  ---
+  duration_ms: 1816.822977
+  type: 'test'
+  ...
+# Subtest: this or that: from Choose, swap, seven picks, the end
+ok 23 - this or that: from Choose, swap, seven picks, the end
+  ---
+  duration_ms: 3074.770316
+  type: 'test'
+  ...
+# Subtest: this or that: first home links here, again starts over with new cities
+ok 24 - this or that: first home links here, again starts over with new cities
+  ---
+  duration_ms: 2490.855611
+  type: 'test'
+  ...
+# Subtest: typing a country and Enter gives a ready week; one tap makes it the trip
+ok 25 - typing a country and Enter gives a ready week; one tap makes it the trip
+  ---
+  duration_ms: 3889.414397
+  type: 'test'
+  ...
+# Subtest: every country and region has a plan that fits the days asked for, in every season
+ok 26 - every country and region has a plan that fits the days asked for, in every season
+  ---
+  duration_ms: 2081.602238
+  type: 'test'
+  ...
+# Subtest: "somewhere warm in february, not expensive" is answered, and kept into the trip
+ok 27 - "somewhere warm in february, not expensive" is answered, and kept into the trip
+  ---
+  duration_ms: 2969.026188
+  type: 'test'
+  ...
+# Subtest: plain asks are read, and names are still names
+ok 28 - plain asks are read, and names are still names
+  ---
+  duration_ms: 2299.338846
+  type: 'test'
+  ...
+# Subtest: a region, a season and two countries each get a route
+ok 29 - a region, a season and two countries each get a route
+  ---
+  duration_ms: 4205.882446
+  type: 'test'
+  ...
+# Subtest: plain wishes find three places that suit, and a tap on the wish drops it
+ok 30 - plain wishes find three places that suit, and a tap on the wish drops it
+  ---
+  duration_ms: 3301.713107
+  type: 'test'
+  ...
+# Subtest: the empty city picker waits for a pick before offering the trip
+ok 31 - the empty city picker waits for a pick before offering the trip
+  ---
+  duration_ms: 2274.39646
+  type: 'test'
+  ...
+# Subtest: legs card: Plan gentle days lightens the plan and turns on going easy
+ok 32 - legs card: Plan gentle days lightens the plan and turns on going easy
+  ---
+  duration_ms: 5227.770865
+  type: 'test'
+  ...
+# Subtest: trip settings: slower walkers select, and off again
+ok 33 - trip settings: slower walkers select, and off again
+  ---
+  duration_ms: 2060.964229
+  type: 'test'
+  ...
+# Subtest: little ones: a nap in the plan, Kids like it on kid sights
+ok 34 - little ones: a nap in the plan, Kids like it on kid sights
+  ---
+  duration_ms: 2012.665318
+  type: 'test'
+  ...
+# Subtest: on the trip at midday: Today leads with the rest and the way back to the stay
+ok 35 - on the trip at midday: Today leads with the rest and the way back to the stay
+  ---
+  duration_ms: 1960.494943
+  type: 'test'
+  ...
+# Subtest: no kids, no slower walkers: no rest, no marks, no airport row
+ok 36 - no kids, no slower walkers: no rest, no marks, no airport row
+  ---
+  duration_ms: 1757.303425
+  type: 'test'
+  ...
+# Subtest: from the icon: Today on a trip day, home on any other
+not ok 37 - from the icon: Today on a trip day, home on any other
+  ---
+  duration_ms: 293.79786
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:85:18)
+  ...
+# Subtest: picked up again after hours: back on Today, but not over something half written
+not ok 38 - picked up again after hours: back on Today, but not over something half written
+  ---
+  duration_ms: 27.749387
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:102:16)
+  ...
+# Subtest: opens with no signal, and does not wait on a signal that never answers
+not ok 39 - opens with no signal, and does not wait on a signal that never answers
+  ---
+  duration_ms: 37.509875
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:132:16)
+  ...
+# Subtest: the offer: near the trip, on a phone, once
+not ok 40 - the offer: near the trip, on a phone, once
+  ---
+  duration_ms: 98.202995
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async shown (/home/runner/work/roam/roam/tests/homescreen.test.mjs:158:18)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:163:16)
+  ...
+# Subtest: Android: one tap asks the browser itself, else its menu is explained
+not ok 41 - Android: one tap asks the browser itself, else its menu is explained
+  ---
+  duration_ms: 74.943794
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:182:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:183:16)
+  ...
+# Subtest: iPhone: the whole trip is copied in Safari and pasted in the app
+not ok 42 - iPhone: the whole trip is copied in Safari and pasted in the app
+  ---
+  duration_ms: 73.8832
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:205:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:207:18)
+  ...
+# Subtest: iPhone: something else pasted changes nothing; the file way works too
+not ok 43 - iPhone: something else pasted changes nothing; the file way works too
+  ---
+  duration_ms: 83.026423
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:273:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:274:15)
+  ...
+# Subtest: the leave times put in the calendar and the Calendar page keep separate notes
+not ok 44 - the leave times put in the calendar and the Calendar page keep separate notes
+  ---
+  duration_ms: 64.768191
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/homescreen.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: 'browserContext.newPage: Unknown permission: clipboard-write'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    phone (/home/runner/work/roam/roam/tests/homescreen.test.mjs:62:30)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/homescreen.test.mjs:307:16)
+  ...
+# Subtest: two tabs: what each one adds and takes out stays, notes of both too
+ok 45 - two tabs: what each one adds and takes out stays, notes of both too
+  ---
+  duration_ms: 3935.738764
+  type: 'test'
+  ...
+# Subtest: two tabs: a note box left open does not write old words over new ones
+ok 46 - two tabs: a note box left open does not write old words over new ones
+  ---
+  duration_ms: 3204.051721
+  type: 'test'
+  ...
+# Subtest: two tabs: a log open in both keeps the stops of both
+ok 47 - two tabs: a log open in both keeps the stops of both
+  ---
+  duration_ms: 2366.288742
+  type: 'test'
+  ...
+# Subtest: full storage: forecasts make room, then the bar says so until it is saved
+ok 48 - full storage: forecasts make room, then the bar says so until it is saved
+  ---
+  duration_ms: 3049.923647
+  type: 'test'
+  ...
+# Subtest: what this version does not know is kept, and comes back
+ok 49 - what this version does not know is kept, and comes back
+  ---
+  duration_ms: 1477.094462
+  type: 'test'
+  ...
+# Subtest: a plan that can not be read is set aside, and an earlier copy brings it back
+not ok 50 - a plan that can not be read is set aside, and an earlier copy brings it back
+  ---
+  duration_ms: 1813.729993
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:237:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:238:16)
+  ...
+# Subtest: a copy holds everything but the sign-in, and brings it to a new phone
+not ok 51 - a copy holds everything but the sign-in, and brings it to a new phone
+  ---
+  duration_ms: 1472.653953
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:254:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:255:15)
+  ...
+# Subtest: pictures that can not be read are said, not passed over
+not ok 52 - pictures that can not be read are said, not passed over
+  ---
+  duration_ms: 1662.325883
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:296:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:297:16)
+  ...
+# Subtest: adding a copy changes nothing newer here; Undo takes it out again
+not ok 53 - adding a copy changes nothing newer here; Undo takes it out again
+  ---
+  duration_ms: 1589.859535
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:305:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:306:16)
+  ...
+# Subtest: swapping keeps what was here, pictures too, and no room changes nothing
+not ok 54 - swapping keeps what was here, pictures too, and no room changes nothing
+  ---
+  duration_ms: 1524.707095
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:350:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:351:16)
+  ...
+# Subtest: an older plan-only backup swaps the plan and leaves tickets and log alone
+not ok 55 - an older plan-only backup swaps the plan and leaves tickets and log alone
+  ---
+  duration_ms: 1553.291018
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:389:1'
+  failureType: 'testCodeFailure'
+  error: 'page.evaluate: null'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    full (/home/runner/work/roam/roam/tests/keep.test.mjs:64:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/keep.test.mjs:390:16)
+  ...
+# Subtest: earlier copies: made on opening, thinned out, offered on an empty Trip page, deletable
+ok 56 - earlier copies: made on opening, thinned out, offered on an empty Trip page, deletable
+  ---
+  duration_ms: 2509.949754
+  type: 'test'
+  ...
+# Subtest: the reminder: only once there is something to lose, and it takes no for an answer
+not ok 57 - the reminder: only once there is something to lose, and it takes no for an answer
+  ---
+  duration_ms: 2682.077911
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:435:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /only on this/. Input:
+    
+    'Save a copy of your tripSafari can clear it if you don’t open it for a week.Save a copyNot now'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Save a copy of your tripSafari can clear it if you don’t open it for a week.Save a copyNot now'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/keep.test.mjs:446:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: taking a friend's trip over your own can be undone
+ok 58 - taking a friend's trip over your own can be undone
+  ---
+  duration_ms: 1969.192719
+  type: 'test'
+  ...
+# Subtest: Tokyo: free, paper flushed, the seat buttons, Toilet? big
+ok 59 - Tokyo: free, paper flushed, the seat buttons, Toilet? big
+  ---
+  duration_ms: 3443.131021
+  type: 'test'
+  ...
+# Subtest: Athens: coins, paper in the bin; Bangkok: spray hose
+ok 60 - Athens: coins, paper in the bin; Bangkok: spray hose
+  ---
+  duration_ms: 2844.846939
+  type: 'test'
+  ...
+# Subtest: Today: the toilets chip waits in More and opens the card
+ok 61 - Today: the toilets chip waits in More and opens the card
+  ---
+  duration_ms: 3201.279972
+  type: 'test'
+  ...
+# Subtest: Today on the travel day: road, aim time, seats, big bags, fare, Fuji, bags
+ok 62 - Today on the travel day: road, aim time, seats, big bags, fare, Fuji, bags
+  ---
+  duration_ms: 3609.383426
+  type: 'test'
+  ...
+# Subtest: the day before a move: send big bags today
+ok 63 - the day before a move: send big bags today
+  ---
+  duration_ms: 2420.41204
+  type: 'test'
+  ...
+# Subtest: the day plan folds the travel day; a free-seat move says just get on
+ok 64 - the day plan folds the travel day; a free-seat move says just get on
+  ---
+  duration_ms: 2962.698731
+  type: 'test'
+  ...
+# Subtest: Ready to go: train seats with the day each opens and the July fare rise
+ok 65 - Ready to go: train seats with the day each opens and the July fare rise
+  ---
+  duration_ms: 3095.677037
+  type: 'test'
+  ...
+# Subtest: a move with no stored facts still gets a calm road
+ok 66 - a move with no stored facts still gets a calm road
+  ---
+  duration_ms: 2196.390678
+  type: 'test'
+  ...
+# Subtest: Eurostar: be there 75 min early, leave-by counts it, its own bag rules
+ok 67 - Eurostar: be there 75 min early, leave-by counts it, its own bag rules
+  ---
+  duration_ms: 2114.44659
+  type: 'test'
+  ...
+# Subtest: Ready to go: KTX opens two months ahead at 7 am; Swiss trains just get on
+ok 68 - Ready to go: KTX opens two months ahead at 7 am; Swiss trains just get on
+  ---
+  duration_ms: 5116.690609
+  type: 'test'
+  ...
+# Subtest: the day before a Swiss move has no next-day bag nudge (SBB takes two days)
+ok 69 - the day before a Swiss move has no next-day bag nudge (SBB takes two days)
+  ---
+  duration_ms: 2113.659821
+  type: 'test'
+  ...
+# Subtest: a flight between cities keeps its one line (Airport steps covers it)
+ok 70 - a flight between cities keeps its one line (Airport steps covers it)
+  ---
+  duration_ms: 2175.849358
+  type: 'test'
+  ...
+# Subtest: Kawaguchiko to Kyoto: bus to Mishima then the Hikari, a ride, never a ferry
+ok 71 - Kawaguchiko to Kyoto: bus to Mishima then the Hikari, a ride, never a ferry
+  ---
+  duration_ms: 2112.464497
+  type: 'test'
+  ...
+# Subtest: a move with no stored ride says so plainly and never offers ferry dates
+ok 72 - a move with no stored ride says so plainly and never offers ferry dates
+  ---
+  duration_ms: 2371.818368
+  type: 'test'
+  ...
+# Subtest: pack: a list for this trip, from its weather and places
+ok 73 - pack: a list for this trip, from its weather and places
+  ---
+  duration_ms: 4157.526079
+  type: 'test'
+  ...
+# Subtest: pack: summer trip and no dates yet
+ok 74 - pack: summer trip and no dates yet
+  ---
+  duration_ms: 2629.739642
+  type: 'test'
+  ...
+# Subtest: pack: Today shows the usual weather
+ok 75 - pack: Today shows the usual weather
+  ---
+  duration_ms: 2415.867552
+  type: 'test'
+  ...
+# Subtest: Practical tab: a few tiles, the rest in trip order behind one bar
+not ok 76 - Practical tab: a few tiles, the rest in trip order behind one bar
+  ---
+  duration_ms: 2443.012998
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/practical.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/practical.test.mjs:55:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Practical tab: serious things stay in view, and lead to their cards
+ok 77 - Practical tab: serious things stay in view, and lead to their cards
+  ---
+  duration_ms: 3334.373077
+  type: 'test'
+  ...
+# Subtest: Practical tab: who is going and when brings topics up
+ok 78 - Practical tab: who is going and when brings topics up
+  ---
+  duration_ms: 2167.511357
+  type: 'test'
+  ...
+# Subtest: Practical tab: picking a month brings its festivals up, and keeps an open card open
+ok 79 - Practical tab: picking a month brings its festivals up, and keeps an open card open
+  ---
+  duration_ms: 3089.245214
+  type: 'test'
+  ...
+# Subtest: Practical tab: each fact said once across the cards
+ok 80 - Practical tab: each fact said once across the cards
+  ---
+  duration_ms: 2879.324051
+  type: 'test'
+  ...
+# Subtest: Practical tab: a link opens one tile; a quick guide stamp opens the tile holding its row
+ok 81 - Practical tab: a link opens one tile; a quick guide stamp opens the tile holding its row
+  ---
+  duration_ms: 3904.51146
+  type: 'test'
+  ...
+# Subtest: Practical tab: the part of the trip you are in comes first
+ok 82 - Practical tab: the part of the trip you are in comes first
+  ---
+  duration_ms: 11404.677181
+  type: 'test'
+  ...
+# Subtest: Practical tab: facts once each across the cards
+ok 83 - Practical tab: facts once each across the cards
+  ---
+  duration_ms: 2688.666282
+  type: 'test'
+  ...
+# Subtest: Practical tab: tile facts answer, with no bracket left open or sign lowered
+not ok 84 - Practical tab: tile facts answer, with no bracket left open or sign lowered
+  ---
+  duration_ms: 3115.401929
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/practical.test.mjs:269:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'Fetch API cannot load http://127.0.0.1:41615/more.fdede64bf1.json due to access control checks.\n' +
+    +     '    at unknown (http://127.0.0.1:41615/app.94da9b372b.js:2:5963)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      Fetch API cannot load http://127.0.0.1:41615/more.fdede64bf1.json due to access control checks.
+          at unknown (http://127.0.0.1:41615/app.94da9b372b.js:2:5963)
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/practical.test.mjs:292:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Practical tab: a city with no quick guide keeps its notes as tiles
+ok 85 - Practical tab: a city with no quick guide keeps its notes as tiles
+  ---
+  duration_ms: 831.788625
+  type: 'test'
+  ...
+# Subtest: a published time stands without about, there and back; the rest keep about
+ok 86 - a published time stands without about, there and back; the rest keep about
+  ---
+  duration_ms: 1893.963838
+  type: 'test'
+  ...
+# Subtest: the place's page says how to get there and where the time comes from
+ok 87 - the place's page says how to get there and where the time comes from
+  ---
+  duration_ms: 1928.232385
+  type: 'test'
+  ...
+# Subtest: Next up for a timed stop out of town: when to leave and which train
+ok 88 - Next up for a timed stop out of town: when to leave and which train
+  ---
+  duration_ms: 2338.20839
+  type: 'test'
+  ...
+# Subtest: city page: On your own for Tokyo
+ok 89 - city page: On your own for Tokyo
+  ---
+  duration_ms: 3590.272364
+  type: 'test'
+  ...
+# Subtest: Just me fills the screen
+ok 90 - Just me fills the screen
+  ---
+  duration_ms: 3082.148118
+  type: 'test'
+  ...
+# Subtest: a resort country reads harder, a place without easy spots has no tiles
+ok 91 - a resort country reads harder, a place without easy spots has no tiles
+  ---
+  duration_ms: 2150.903119
+  type: 'test'
+  ...
+# Subtest: What now? marks places easy alone only where it sets them apart
+ok 92 - What now? marks places easy alone only where it sets them apart
+  ---
+  duration_ms: 2364.161224
+  type: 'test'
+  ...
+# Subtest: Out alone: back by goes home, Today keeps the time, I am back clears it
+ok 93 - Out alone: back by goes home, Today keeps the time, I am back clears it
+  ---
+  duration_ms: 13292.994202
+  type: 'test'
+  ...
+# Subtest: Out alone: city time on a phone still on home time, and past midnight
+ok 94 - Out alone: city time on a phone still on home time, and past midnight
+  ---
+  duration_ms: 3936.80979
+  type: 'test'
+  ...
+# Subtest: Tokyo in July, UV 10.6 rounds to 11: an extreme sun chip in the morning that opens the steps
+ok 95 - Tokyo in July, UV 10.6 rounds to 11: an extreme sun chip in the morning that opens the steps
+  ---
+  duration_ms: 2636.575177
+  type: 'test'
+  ...
+# Subtest: A mild UV day adds no chip
+ok 96 - A mild UV day adds no chip
+  ---
+  duration_ms: 1802.367482
+  type: 'test'
+  ...
+# Subtest: Delhi: six tiles, skip the ice, if it happens; fits 320 px
+ok 97 - Delhi: six tiles, skip the ice, if it happens; fits 320 px
+  ---
+  duration_ms: 3940.374565
+  type: 'test'
+  ...
+# Subtest: A Tokyo and Bangkok trip packs rehydration salts and gel for Bangkok
+ok 98 - A Tokyo and Bangkok trip packs rehydration salts and gel for Bangkok
+  ---
+  duration_ms: 1719.661463
+  type: 'test'
+  ...
+# Subtest: works: words, dates and shut days
+ok 99 - works: words, dates and shut days
+  ---
+  duration_ms: 1519.059273
+  type: 'test'
+  ...
+# Subtest: works: left out of the starting plan, marked when saved
+ok 100 - works: left out of the starting plan, marked when saved
+  ---
+  duration_ms: 1745.767202
+  type: 'test'
+  ...
+# Subtest: works: the place sheet says so, and stops when it is over
+ok 101 - works: the place sheet says so, and stops when it is over
+  ---
+  duration_ms: 1787.397092
+  type: 'test'
+  ...
+# Subtest: works: in a later city, the travel days before it count
+ok 102 - works: in a later city, the travel days before it count
+  ---
+  duration_ms: 1218.989941
+  type: 'test'
+  ...
+1..102
+# tests 102
+# suites 0
+# pass 85
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103419.048807
