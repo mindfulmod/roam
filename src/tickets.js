@@ -111,6 +111,122 @@ function tkFirstDay(id) {
   return d.toISOString().slice(0, 10);
 }
 const TK_RIDES = ['train', 'flight'];
+
+// ---------------------------------------------------------------- what they already settle
+// A booking kept here is booked: the Book step, Ready to go and the day plan all ask these before
+// saying "book it" (src/planstart.js, src/ready.js, src/bookwhen.js, src/app/06-trip.js).
+// This trip's tickets: around its days when it has dates, else the ones still to come. An older
+// trip's stay in the list, so its Colosseum ticket must not settle this one's.
+function tkTrip() {
+  const d = rdDates();
+  return tkList().filter(
+    (t) =>
+      !t.day ||
+      (d ? t.day >= tpShift(d.first, -1) && t.day <= tpShift(d.last, 1) : t.day >= tlToday()),
+  );
+}
+const tkFor = (place) => tkTrip().find((t) => t.place === place && t.kind !== 'stay');
+// Places that still need a booking: not held, and not shut for the whole stay (13-works.js).
+const tkToBook = (places) => {
+  const held = new Set(tkTrip().map((t) => t.place));
+  return places.filter((p) => !held.has(p.id) && !wkShutStay(p));
+};
+// Flights: 'both', 'there', 'home' or ''.
+function tkFlights() {
+  const d = rdDates(),
+    list = d
+      ? tkTrip().filter(
+          (t) => t.day && (t.kind === 'flight' || (t.kind === 'train' && gwLand() !== null)),
+        )
+      : [],
+    there = list.find((t) => t.day <= tpShift(d.first, 1)),
+    home = list.find((t) => t !== there && t.day >= tpShift(d.last, -1));
+  return there ? (home ? 'both' : 'there') : home ? 'home' : '';
+}
+const TK_FLIGHTS = {
+  both: 'Both flights kept',
+  there: 'Flight home still to book',
+  home: 'Flight there still to book',
+};
+// The same for a trip by road or rail (src/weekend.js), where a train ticket is the way there.
+const tkWay = () =>
+  gwLand() === null
+    ? TK_FLIGHTS
+    : {
+        both: 'Both tickets kept',
+        there: 'Ticket home still to book',
+        home: 'Ticket there still to book',
+      };
+// Where you sleep in a city: the stay set for it, else a stay ticket for one of its nights.
+function tkBed(id) {
+  if (S.stays[id]) return S.stays[id].label;
+  if (!S.startDate || !S.trip.includes(id)) return '';
+  const day = tkFirstDay(id),
+    from = S.trip.indexOf(id) ? tpShift(day, -1) : day,
+    to = tpShift(day, (S.days[id] || C[id].days) - 1);
+  return tkList().find((t) => t.kind === 'stay' && t.day >= from && t.day <= to)?.title || '';
+}
+// The train ticket for a day between two cities.
+const tkRide = (day) => Boolean(day && tkList().some((t) => t.kind === 'train' && t.day === day));
+// How many of the trip's train rides are held, for the ones that need a ticket: { all, held }.
+function tkRides() {
+  const list = rdDayList()
+    .map((d, i) => ({ ...d, day: S.startDate && tpShift(S.startDate, i) }))
+    .filter(
+      (d) =>
+        d.to &&
+        /train|rail|shinkansen/i.test(d.leg?.mode || '') &&
+        tvLeg(d.city, d.to)?.seat !== 'free',
+    );
+  return { all: list.length, held: list.filter((d) => tkRide(d.day)).length };
+}
+// On the day plan: this day's tickets, each one tap from the ticket itself. `on` = the places the
+// day already shows, whose ticket sits with them.
+const tkPill = (t, name = '') =>
+  `<button type="button" class="pill tk-pill" data-action="tk-show" data-id="${t.id}">${icon(tkIcon(t))}${esc([name, t.at ? tpClock(t.at) : name ? '' : 'Ticket'].filter(Boolean).join(' · '))}</button>`;
+const tkOfDay = (day) => tkList().filter((t) => t.day === day && t.kind !== 'stay');
+function tkDayHtml(day, on = []) {
+  const list = tkOfDay(day).filter((t) => !on.some((p) => p.id === t.place));
+  return list.length ? `<p class="tk-day">${list.map((t) => tkPill(t, t.title)).join('')}</p>` : '';
+}
+// The folded day says what is booked: "9:00 am Colosseum and Roman Forum".
+const tkPeek = (day) =>
+  tkOfDay(day)
+    .filter((t) => t.at)
+    .slice(0, 2)
+    .map(
+      (t) =>
+        `<small class="day-peek tk-peek">${icon(tkIcon(t))}${esc(`${tpClock(t.at)} ${t.title}`)}</small>`,
+    )
+    .join('');
+// Tickets have days before the trip does, or the trip was moved: the first night booked, else the
+// first flight, is offered as the first day. Never set without a tap.
+function tkStart() {
+  if (!S.trip.length) return null;
+  const today = tlToday(),
+    d = rdDates(),
+    next = tkList().filter((t) => t.day && t.day >= today),
+    t = next.find((t) => t.kind === 'stay') || next.find((t) => t.kind === 'flight');
+  if (!t || (d && (d.last < today || d.first <= today))) return null;
+  return d && t.day >= tpShift(d.first, -1) && t.day <= tpShift(d.last, 1) ? null : t;
+}
+function tkStartHtml() {
+  const t = tkStart();
+  return t
+    ? `<div class="tk-start">${icon(tkIcon(t))}<span><b>Start your trip ${esc(psDay(t.day))}?</b><small>From ${esc(t.title)}</small></span><button type="button" class="btn small" data-action="tk-start" data-id="${t.day}">Use this day</button></div>`
+    : '';
+}
+function tkStartSet(day) {
+  if (!validDate(day)) return;
+  S.startDate = day;
+  persist();
+  // The tickets now have days to sit on: train times on their travel day, a hotel as its city's stay.
+  for (const t of tkList()) tkTrain(t);
+  cfBed(tkList());
+  if ($('.tk-sheet')) tkPouch();
+  tkChanged();
+  toast(`Your trip starts ${psDay(day)}.`);
+}
 const tkUid = () => 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 function tkDb() {
@@ -212,7 +328,7 @@ function tkPouchHtml() {
     now = list.filter((t) => !past.includes(t));
   const row = (t) =>
     `<li><button type="button" class="tk-row${t.day === today ? ' today' : ''}" data-action="tk-show" data-id="${t.id}"><span class="tk-stub">${icon(tkIcon(t))}</span><span class="tk-t"><b>${esc(t.title)}</b><small>${esc(tkWhen(t) || TK_KINDS[t.kind][0])}</small></span>${t.imgs.length ? `<span class="tk-thumb">${tkImg(t.imgs[0], '')}</span>` : ''}</button></li>`;
-  return `<div class="tk-sheet"><h2>${icon('ticket')} Tickets</h2>${
+  return `<div class="tk-sheet"><h2>${icon('ticket')} Tickets</h2>${tkStartHtml()}${
     now.length
       ? `<ul class="tk-list">${now.map(row).join('')}</ul>`
       : `<p class="tk-empty">${icon('kept')}<span><b>All in one place, even with no signal</b><small>Paste the email, or add a screenshot of the QR code</small></span></p>`
@@ -477,7 +593,10 @@ document.addEventListener('click', (e) => {
   const { action, id, key } = b.dataset;
   if (action === 'tk-pouch') tkPouch();
   else if (action === 'tk-new') tkForm();
-  else if (action === 'tk-show') tkShow(id);
+  else if (action === 'tk-show') {
+    e.preventDefault();
+    tkShow(id);
+  } else if (action === 'tk-start') tkStartSet(id);
   else if (action === 'tk-edit') {
     tkForm(id);
     if (key === 'where') $('#tk-where')?.focus();

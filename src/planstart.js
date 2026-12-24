@@ -9,26 +9,57 @@ let psOpen = null;
 const psDone = (id) => S.checklist.includes(id);
 
 function psSteps() {
-  const stays = S.trip.filter((id) => C[id]).every((id) => S.stays[id]) || psDone('rd-stays'),
-    must = rdDayList()
+  // What is held as a ticket is booked (src/tickets.js): only the rest is asked for.
+  const beds = [...new Set(S.trip)].filter((id) => C[id]),
+    slept = beds.filter((id) => tkBed(id)).length,
+    stays = slept === beds.length,
+    flights = tkFlights(),
+    rides = tkRides(),
+    asks = rdDayList()
       .flatMap((d) => d.items || [])
-      .filter(rdMust),
+      .filter((p) => rdMust(p) && !wkShutStay(p)),
+    must = tkToBook(asks),
     trains = S.trip
       .slice(1)
       .some((id, i) => /train|rail|shinkansen|bus|ferry/i.test(leg(C[S.trip[i]], C[id]).mode)),
+    way = gwRow(),
     book = [
-      ['rd-flights', 'plane', 'Flights', '2–3 months before'],
-      ['rd-stays', 'moon', 'Stays', 'Right after flights', stays],
-      must.length && [
+      ['rd-flights', ...way, flights === 'both', tkWay()[flights]],
+      [
+        'rd-stays',
+        'moon',
+        'Stays',
+        `Right after ${way[0] === 'plane' ? 'flights' : 'that'}`,
+        stays,
+        slept && (stays ? 'Every city set' : `${slept} of ${beds.length} cities set`),
+      ],
+      asks.length && [
         'rd-book',
         'calendar',
-        must.length === 1 ? must[0].name : `${must.length} must-book`,
+        must.length === 1 ? must[0].name : `${must.length || asks.length} must-book`,
         'When tickets open',
+        !must.length,
+        !must.length && 'Tickets kept',
       ],
-      trains && ['pl-trains', 'train', 'Trains', 'A few weeks before'],
+      trains && [
+        'pl-trains',
+        'train',
+        'Trains',
+        'A few weeks before',
+        rides.all > 0 && rides.held === rides.all,
+        rides.held &&
+          (rides.held === rides.all ? 'Tickets kept' : `${rides.held} of ${rides.all} kept`),
+      ],
     ]
       .filter(Boolean)
-      .map(([id, ico, label, when, auto]) => ({ id, ico, label, when, done: auto || psDone(id) }));
+      .map(([id, ico, label, when, auto, kept]) => ({
+        id,
+        ico,
+        label,
+        when,
+        kept,
+        done: auto || psDone(id),
+      }));
   return [
     { key: 'cities', ico: 'map', label: 'Cities', done: S.trip.length > 0 },
     { key: 'days', ico: 'clock', label: 'Days', done: psDone('pl-days') },
@@ -70,19 +101,23 @@ function psPanel(st) {
   if (st.key === 'dates') return psDatesHtml();
   const from = budgetOrigin()?.name,
     to = C[S.trip[0]]?.name,
-    flights = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
+    land = gwLand(),
+    flights =
+      land !== null
+        ? gwWayUrl(land)
+        : `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
   return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, when you like.</p><ol class="ps-book">${st.book
     .map(
       (b) =>
-        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(bwWhen(b.id) || b.when)}</small></span>${
+        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.kept || bwWhen(b.id) || b.when)}</small></span>${
           b.id === 'rd-flights'
             ? external(
                 flights,
-                `${icon('search')}<span class="sr-only">Search flights</span>`,
+                `${icon('search')}<span class="sr-only">${land !== null ? 'See the way there' : 'Search flights'}</span>`,
                 'iconbtn',
               )
             : b.id === 'rd-stays' && STAY_CITIES.has(S.trip[0])
-              ? `<button class="iconbtn" data-action="ws-jump" data-id="${S.trip.find((id) => !S.stays[id]) || S.trip[0]}" aria-label="Which area to stay in">${icon('pin')}</button>`
+              ? `<button class="iconbtn" data-action="ws-jump" data-id="${S.trip.find((id) => !tkBed(id)) || S.trip[0]}" aria-label="Which area to stay in">${icon('pin')}</button>`
               : b.id === 'rd-book' && st.must[0]
                 ? `<button class="iconbtn" data-action="place" data-id="${st.must[0].id}" aria-label="Open ${esc(st.must[0].name)}">${icon('arrow')}</button>`
                 : ''
@@ -150,7 +185,7 @@ function psMonthDay(y, m) {
   return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 }
 const psDay = (iso) =>
-  new Date(iso + 'T12:00:00Z').toLocaleDateString('en', {
+  dateGB(new Date(iso + 'T12:00:00Z'), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -228,5 +263,5 @@ function psCardHtml() {
       (s, i) =>
         `<li class="${s.done ? 'done' : ''}${s === open ? ' on' : ''}"><button data-action="ps-step" data-id="${s.key}" aria-pressed="${s === open}" aria-label="${i + 1}. ${s.label}${s.done ? ', done' : ''}"><span class="ps-dot">${s.done ? icon('check') : i + 1}</span><small>${s.label}</small></button></li>`,
     )
-    .join('')}</ol><div class="ps-panel">${psPanel(open)}</div></section>`;
+    .join('')}</ol><div class="ps-panel">${tkStartHtml()}${psPanel(open)}</div></section>`;
 }

@@ -167,9 +167,9 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   await page.click('.ps-mo[data-id="2027-04"]');
   assert.equal(await page.inputValue('#plan-date'), '2027-04-03', 'first Saturday in April');
   assert.ok(await page.$('.ps-mo[data-id="2027-04"].on'));
-  assert.match(await page.textContent('.ps-span'), /Sat, Apr 3 → Sun, Apr 11\s*9 days/);
+  assert.match(await page.textContent('.ps-span'), /Sat,? 3 Apr → Sun,? 11 Apr\s*9 days/);
   await page.fill('#plan-date', '2027-07-10');
-  assert.match(await page.textContent('.ps-span'), /Sat, Jul 10/);
+  assert.match(await page.textContent('.ps-span'), /Sat,? 10 Jul/);
   await page.click('.ps-panel [data-action="ps-step"][data-id="book"]');
   await page.waitForSelector('.ps-book');
   const book = await page.$$eval('.ps-book b', (b) => b.map((x) => x.textContent));
