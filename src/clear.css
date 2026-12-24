@@ -15,7 +15,8 @@
   margin: 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
 }
 .browse-tools .pill-pick > .icon {
@@ -331,11 +332,13 @@ body:has(.toast) .answer-peek {
   align-items: center;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
 }
 .ch-pill.on {
   border-color: var(--teal);
+  border-image: var(--edge-hot);
 }
 .ch-pill > .icon {
   position: absolute;

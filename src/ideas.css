@@ -79,8 +79,9 @@
   gap: 7px;
   min-height: 44px;
   padding: 4px 12px 4px 4px;
-  border-radius: 30px;
+  border-radius: var(--r-plate);
   border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-image: var(--edge-plate);
   color: var(--ink);
   font-weight: 650;
   font-size: 14px;

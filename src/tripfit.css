@@ -3,7 +3,8 @@
 .tf-card {
   margin: 14px 0 6px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 12px 14px 14px;
 }
@@ -30,7 +31,7 @@
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   border: 2px solid var(--teal);
   background: var(--teal2);
   color: var(--teal);
@@ -63,7 +64,8 @@
   min-height: 84px;
   padding: 8px 4px;
   border: 1.5px dashed var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -99,11 +101,13 @@
 .tf-tile.on {
   border-style: solid;
   border-color: var(--teal-fill);
+  border-image: var(--edge-hot);
   box-shadow: 0 0 0 1px var(--teal-fill);
 }
 .tf-panel {
   margin-top: 12px;
   border-top: 1.5px dashed var(--perf, var(--line));
+  border-image: var(--tear-t);
   padding-top: 12px;
 }
 .tf-line {

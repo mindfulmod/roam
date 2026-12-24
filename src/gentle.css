@@ -8,7 +8,8 @@
   margin: 10px 0;
   padding: 8px 12px 8px 8px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: color-mix(in srgb, var(--teal-fill) 6%, transparent);
 }
 .gn-badge {
@@ -17,7 +18,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
   color: var(--teal);
 }
@@ -67,7 +68,8 @@
   margin: 12px 0 0;
   padding: 8px 12px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .gn-kidline > .icon {
   flex: none;

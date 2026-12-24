@@ -103,7 +103,8 @@
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -114,6 +115,7 @@
 }
 .hm-chip.on {
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   background: var(--teal-fill);
   color: #fff;
 }
@@ -263,6 +265,7 @@
 .hm-part {
   padding: 12px 0;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .hm-part h3 {
   display: flex;

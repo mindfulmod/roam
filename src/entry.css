@@ -3,7 +3,8 @@
 .entrycard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -25,7 +26,8 @@
   align-items: center;
   padding: 9px 10px;
   border: 1px dashed var(--perf);
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .en-tag .icon {
   width: 18px;
@@ -87,7 +89,7 @@
 }
 .en-warn {
   background: color-mix(in srgb, var(--teal-fill) 13%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .en-note .icon,
 .en-warn .icon {
@@ -133,7 +135,8 @@
   gap: 6px;
   padding: 5px 10px 5px 8px;
   border: 1px dashed var(--perf);
-  border-radius: 999px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   font-size: 14px;
 }
 .en-bring .icon {
@@ -195,7 +198,8 @@
   font: inherit;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
 }

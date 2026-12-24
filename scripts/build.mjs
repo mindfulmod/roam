@@ -880,6 +880,7 @@ const dataJs = 'const DATA=' + asScript(DATA) + ';';
 // kept at the same spots, so the order and so every rule's weight stay the same.
 const CSS_FILES = [
   ['vendor/leaflet/leaflet.css', true],
+  ['src/edges.css', false],
   ['src/styles.css', false],
   ['src/find.css', false],
   ['src/story.css', true],
@@ -987,6 +988,7 @@ const CSS_FILES = [
   ['src/picked.css', false],
   ['src/desk.css', false],
   ['src/cover.css', false],
+  ['src/craft.css', false],
   ['src/bigtext.css', false],
   ['src/theme.css', false],
 ];
@@ -1029,8 +1031,10 @@ const fontCss = (
     }),
   )
 ).join('');
+// The arrows and star set among words (scripts/marks-font.py): a kilobyte, so it rides in the page.
+const marksCss = `@font-face{font-family:'Tandem Marks';src:url(data:font/woff2;base64,${(await readFile(path.join(root, 'fonts/tandem-marks.woff2'))).toString('base64')}) format('woff2');unicode-range:U+2190-2193,U+2197,U+21C4,U+2605}`;
 const cssHtml =
-  `<style>${fontCss}</style>` +
+  `<style>${fontCss}${marksCss}</style>` +
   cssRuns
     .map((r, i) => {
       if (r.late) return '<style data-late></style>';

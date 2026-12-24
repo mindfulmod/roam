@@ -24,7 +24,8 @@
   margin: 10px 0 0;
   padding: 6px 14px 6px 6px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;

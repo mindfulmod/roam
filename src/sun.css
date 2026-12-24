@@ -78,7 +78,8 @@
   align-items: center;
   padding: 8px 10px;
   border: 1.5px dashed var(--perf);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .uv-steps li > span {
   display: grid;

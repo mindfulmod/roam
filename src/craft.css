@@ -1,0 +1,695 @@
+/* ------------------------------------------------------------------
+   Hand-made controls. Everything a browser or a kit would draw for us (tick boxes, switches,
+   sliders, text boxes, round buttons, the focus ring, the colour of selected words) is drawn
+   here instead, from the same few pieces as the logo: a road of two lanes, its dashed centre
+   line, road signs and the dot that marks a place on a map. The outlines themselves are in
+   edges.css.
+   ------------------------------------------------------------------ */
+
+/* Words picked out with a finger or a mouse are gone over with an orange marker. */
+::selection {
+  background: color-mix(in srgb, var(--teal-fill) 28%, transparent);
+}
+html {
+  scrollbar-color: color-mix(in srgb, var(--ink) 34%, transparent) transparent;
+}
+input,
+textarea {
+  caret-color: var(--teal-fill);
+}
+
+/* The keyboard's ring is a road too: two lanes and the gap between them. */
+:focus-visible {
+  outline: 6px double var(--teal);
+  outline-offset: 2px;
+}
+
+/* Text boxes are lines on a landing card (--edge-field). While someone writes, the foot turns
+   into a two-lane road. */
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), textarea):focus {
+  border-image: var(--edge-write);
+}
+:is(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  textarea
+):focus-visible {
+  outline-width: 0;
+  outline-color: transparent;
+}
+
+/* Tick boxes are the little boxes on a form, ticked with a two-lane tick. */
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  margin: 0;
+  border: 1.6px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  border-radius: 6px;
+  background: var(--white) center / 78% no-repeat;
+  cursor: pointer;
+}
+:where(input[type='checkbox'], input[type='radio']) {
+  width: 22px;
+  height: 22px;
+}
+input[type='checkbox']:checked {
+  border-color: var(--teal-fill);
+  background-color: var(--teal-fill);
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.3%27%3E%3Cpath%20d=%27m2.6%2011%206%206L20.4%205.2M4.9%2015.6l3.7%203.7L22.6%208.6%27/%3E%3C/svg%3E');
+}
+/* One of several: the dot of a place on the map, with its ring. */
+input[type='radio'] {
+  border-radius: 50%;
+}
+input[type='radio']:checked {
+  border-color: var(--teal-fill);
+  background: radial-gradient(circle, var(--teal-fill) 0 38%, transparent 42%) var(--white);
+}
+
+/* A switch is a stretch of road. Off, only its outline is drawn; on, it is laid, and the place
+   dot has driven to the far end. */
+.soc-switch i {
+  box-sizing: border-box;
+  width: 52px;
+  height: 28px;
+  border: 1.6px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--ink) 42%, transparent) 0 5px,
+        transparent 5px 9px
+      )
+      11px 50% / 27px 2px no-repeat,
+    transparent;
+}
+.soc-switch i::after {
+  top: 1.4px;
+  left: 1.4px;
+  width: 22px;
+  height: 22px;
+  border: 1.6px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  box-sizing: border-box;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ink) 58%, transparent) 0 3px,
+      transparent 3.6px
+    )
+    var(--white);
+  box-shadow: none;
+}
+.soc-switch input:checked + i {
+  border-color: var(--teal-fill);
+  background:
+    repeating-linear-gradient(90deg, #fff 0 5px, transparent 5px 9px) 11px 50% / 27px 2px no-repeat,
+    var(--teal-fill);
+}
+.soc-switch input:checked + i::after {
+  border-color: #fff;
+  background: radial-gradient(circle, #c8501f 0 4px, transparent 4.6px) #fff;
+  transform: translateX(24px);
+}
+
+/* A slider is a road with a place dot on it. */
+input[type='range'] {
+  --road: linear-gradient(90deg, var(--teal-fill) 0 9px, transparent 9px) 0 50% / 15px 2px repeat-x;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--road), var(--road-bed);
+}
+input[type='range']::-moz-range-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--road), var(--road-bed);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -8px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--teal-fill) 0 6px, transparent 6.6px) var(--white);
+}
+input[type='range']::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--teal-fill) 0 6px, transparent 6.6px) var(--white);
+}
+/* --road-side: the two lanes down the left of a note. */
+:root {
+  --road-side: inset 2px 0 0 var(--ink), inset 4px 0 0 var(--white), inset 6px 0 0 var(--teal-fill);
+  --road-bed: #2a2724;
+}
+:root[data-theme='dark'] {
+  --road-bed: #46413c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --road-bed: #46413c;
+  }
+}
+
+/* Round buttons are round road signs: a ring just inside the edge. */
+.iconbtn:not(.soc-more, .soc-banner *, .ed-pen, .addcity),
+.theme-btn,
+.modal-down,
+.hrow-go,
+.cl-arrow {
+  border: 1.2px solid color-mix(in srgb, var(--ink) 42%, transparent);
+  box-shadow:
+    inset 0 0 0 2.4px var(--white),
+    inset 0 0 0 3.4px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+.iconbtn.saved:not([data-action='save']) {
+  border-color: var(--teal-fill);
+  box-shadow:
+    inset 0 0 0 2.4px var(--teal-fill),
+    inset 0 0 0 3.4px #ffffff99;
+}
+
+/* Things to tick off wear the same box as every tick box. */
+.rd-tick span,
+.pk-box,
+.day-stop .tick span,
+.md-tick {
+  border: 1.6px solid color-mix(in srgb, var(--ink) 48%, transparent);
+}
+
+/* The top bar rests on a thin two-lane road, all the way across. */
+.topbar {
+  border-bottom: 0;
+  border-image: none;
+}
+.topbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1.2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 2.8px / 100% 1.2px no-repeat;
+  opacity: 0.75;
+}
+
+/* The bottom bar is a sign plate, and the tab you are on is a milestone standing on the road. */
+@media (max-width: 760px) {
+  .nav {
+    border-image: var(--edge-ticket);
+    border-radius: var(--r-card);
+  }
+}
+.nav-pill {
+  border-radius: 14px 14px 2px 2px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 3.4px) / 100% 1.7px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 100% / 100% 1.7px no-repeat,
+    var(--teal2);
+}
+
+/* The open tab stands on two lanes. */
+.citytabs button.active {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 4px) / 100% 2px no-repeat,
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 0 100% / 100% 2px no-repeat;
+  background-origin: border-box;
+  background-clip: border-box;
+}
+
+/* Progress is a round road of two lanes, painted as you go. */
+.rd-ring,
+.rd-day,
+.jn-ring {
+  --done: var(--teal-fill);
+  background:
+    radial-gradient(
+      closest-side,
+      var(--white) 74%,
+      transparent 75.5% 84.5%,
+      var(--white) 86% 90%,
+      transparent 91.5%
+    ),
+    conic-gradient(
+      var(--done) calc(var(--p) * 1%),
+      color-mix(in srgb, var(--ink) 20%, var(--white)) 0
+    );
+}
+.rd-day {
+  --done: var(--ink);
+}
+.jn-ring {
+  background:
+    radial-gradient(
+      closest-side,
+      var(--white) 86%,
+      transparent 86.8% 91.6%,
+      var(--white) 92.4% 95%,
+      transparent 95.8%
+    ),
+    conic-gradient(
+      var(--done) calc(var(--p) * 1%),
+      color-mix(in srgb, var(--ink) 20%, var(--white)) 0
+    );
+}
+
+/* The date is a leaf of a tear-off calendar, its corner already lifting. */
+.tp-leaf {
+  position: relative;
+  border-image: var(--edge-ticket-small);
+  border-radius: var(--r-plate);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.tp-leaf::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 13px;
+  height: 13px;
+  border-top-left-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--teal-fill) 26%, var(--white)) 0 46%,
+    var(--ink) 46% 53%,
+    transparent 53%
+  );
+}
+
+/* Small words that tell you something, and are not buttons, are luggage tags: a cut end and a
+   punched hole. */
+.pill.warm,
+a.pill,
+.pill.gray,
+.ar-by,
+.ar-easy,
+.hm-good,
+.ge-tag,
+.hd-pill,
+.fs-tag,
+.et-chip,
+.pl-chip,
+.rd-soon,
+.soc-you,
+.soc-style span,
+.soc-grouppick,
+.acct-chips li,
+.soc-promises li,
+.day-stop .been,
+.cmp-moods em,
+.cn-tags li,
+.bw-later li,
+.rm-chips li,
+.sl-ask li,
+.st-feel,
+.wt-this {
+  border: 0;
+  border-radius: 0 7px 7px 0;
+  padding-left: 19px;
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 calc(100% - 7px), 0 7px);
+  -webkit-mask: radial-gradient(circle at 10px 50%, transparent 2.2px, #000 2.8px);
+  mask: radial-gradient(circle at 10px 50%, transparent 2.2px, #000 2.8px);
+}
+.acct-chips li,
+.soc-promises li,
+.cn-tags li,
+.bw-later li,
+.rm-chips li,
+.sl-ask li {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* Facts printed on a photo are small dark plates with a fine line inside. */
+.pics .pc-time,
+.pics .mc-at,
+.gcount,
+.photo-count,
+.sv-far,
+.photo-caption,
+.sheet-hint {
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #ffffff47;
+}
+
+/* A fold the browser would mark with its own grey triangle starts with our arrow. */
+summary {
+  list-style-type: '→  ';
+}
+details[open] > summary {
+  list-style-type: '↓  ';
+}
+summary::marker {
+  color: var(--teal);
+}
+
+/* The three ways in on the first page are admission stubs, with a bite out of each side. */
+.home-more > a,
+.duel-link {
+  border-radius: 9px;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 6px, #000 6.6px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.6px) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 6px, #000 6.6px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.6px) 100% 0 / 51% 100% no-repeat;
+}
+
+/* Maps sit in the measured frame of a printed map. */
+#trip-map,
+#choose-map,
+.ws-map,
+.minimap,
+.story-mapbox,
+.soc-pmap {
+  border: 5px solid var(--line);
+  border-image: var(--edge-map);
+  border-radius: 3px;
+}
+
+/* Places where something can be added are photo corners. */
+.stay-prompt,
+.selectcities,
+.rc-place i,
+.sn-add,
+.lg-try,
+.du-second {
+  border: 1px solid transparent;
+  border-image: var(--edge-slot);
+  border-radius: var(--r-plate);
+}
+
+/* Between two cities, and beside a note, runs the road itself. */
+.leg,
+.info-note,
+.event-list li,
+.ranking-explainer {
+  border-left: 0;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--teal-fill), var(--teal-fill));
+  background-position:
+    0 0,
+    4.5px 0;
+  background-size: 2.5px 100%;
+  background-repeat: no-repeat;
+}
+.leg {
+  padding-left: 22px;
+}
+.info-note {
+  padding-left: 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* The bar of quick helps over the tab bar, and its buttons. */
+.rd-dock {
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+}
+.rd-dock-btn {
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+}
+.nu,
+.cp-row,
+.fd-card,
+.sidepanel,
+.ad-strip,
+.soc-frame,
+.st-ripples,
+.ed-banner {
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+}
+.nu {
+  border-image: var(--edge-hot-card);
+}
+.stay-panel,
+.soc-options,
+.dietary-detail,
+.money-input,
+.kf-chip {
+  border: 1px solid var(--line);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+}
+.tripteaser:nth-child(n) {
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+}
+.field select,
+.lg-modal select {
+  border-image: var(--edge-plate);
+}
+
+.story-teaser {
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+}
+
+/* The big search on the first page. */
+#browse-search {
+  border: 1px solid var(--line);
+  border-image: var(--edge-write);
+  border-radius: var(--r-plate);
+}
+
+/* Buttons that float on a photo or a map. */
+.cityimage .iconbtn.addcity,
+.iconbtn.addcity,
+.map-top .btn,
+.mapaside .chip,
+.mapaside .chips > #map-stay-control .btn,
+.mapaside .chips > select,
+.mcb-back,
+.mcb-city,
+.soc-ask-go,
+.lg-big {
+  border-radius: var(--r-plate);
+}
+.iconbtn.addcity,
+.map-top .btn:not(.on),
+.mapaside .chip:not(.active),
+.mapaside .chips > #map-stay-control .btn,
+.mapaside .chips > select,
+.mcb-back,
+.mcb-city {
+  border: 1px solid transparent;
+  border-image: var(--edge-plate);
+}
+.soc-ask-go {
+  box-shadow:
+    inset 0 0 0 2px var(--teal-fill),
+    inset 0 0 0 3px #ffffff80;
+}
+
+/* Emergency numbers: a red plate, as on the phone box. */
+.rd-call {
+  border-radius: var(--r-plate);
+  box-shadow:
+    inset 0 0 0 1.4px #c2352b,
+    inset 0 0 0 3px var(--white),
+    inset 0 0 0 3.8px #c2352b66;
+}
+
+/* The go-easy switch is the same road as every other switch. */
+.ez-knob {
+  box-sizing: border-box;
+  width: 52px;
+  height: 28px;
+  border: 1.6px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  border-radius: 9px;
+  background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 42%, transparent) 0 5px,
+      transparent 5px 9px
+    )
+    11px 50% / 27px 2px no-repeat;
+}
+.ez-knob::after {
+  box-sizing: border-box;
+  top: 1.4px;
+  left: 1.4px;
+  width: 22px;
+  height: 22px;
+  border: 1.6px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ink) 58%, transparent) 0 3px,
+      transparent 3.6px
+    )
+    var(--white);
+  box-shadow: none;
+}
+.ez-easy[aria-pressed='true'] .ez-knob {
+  border-color: var(--teal-fill);
+  background:
+    repeating-linear-gradient(90deg, #fff 0 5px, transparent 5px 9px) 11px 50% / 27px 2px no-repeat,
+    var(--teal-fill);
+}
+.ez-easy[aria-pressed='true'] .ez-knob::after {
+  border-color: #fff;
+  background: radial-gradient(circle, #c8501f 0 4px, transparent 4.6px) #fff;
+  transform: translateX(24px);
+}
+
+/* The steps of a plan are milestones along a road. */
+.acct-steps li > .icon,
+.ps-dot,
+.tf-ico,
+.pl-tile-ic,
+.wt-road li {
+  border-radius: var(--r-stone);
+}
+
+.event-list li,
+.ranking-explainer {
+  padding-left: 20px;
+}
+
+/* The last plain rules: thin ones between rows, and dots where two parts of a ticket meet. */
+.citymeta,
+.placemeta,
+.day-stop {
+  border-image: var(--row-t);
+}
+.siderow,
+.compactcity,
+.city-rank {
+  border-image: var(--row-b);
+}
+.stat,
+.summarycell,
+.tk-stub,
+.ge-meet-time {
+  border-image: var(--tear-r);
+}
+.cityglance .g-tile + .g-tile,
+.st-gap,
+.st-leg,
+.cn-ride {
+  border-image: var(--tear-l);
+}
+.dl-law {
+  border-image: var(--tear-t);
+}
+.wc-place.wc-l0,
+.wc-pill.wc-l0 {
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
+}
+.rc-kind {
+  border-radius: 7px;
+}
+
+/* The map page's own controls. */
+.mapaside .searchbox input,
+.mapaside > #map-city {
+  border: 1px solid transparent;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+}
+.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--muted);
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--ink);
+}
+.leaflet-attribution-flag {
+  display: none !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--white);
+  color: var(--ink);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--r-plate);
+}
+
+.leaflet-touch .leaflet-control-zoom,
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid var(--line) !important;
+  border-image: var(--edge-plate) !important;
+  border-radius: var(--r-plate);
+  background: var(--white);
+}
+.leaflet-control-zoom a,
+.leaflet-control-zoom a:hover {
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  background: transparent;
+  color: var(--ink);
+}
+
+.hm-ok.sent,
+.dy-card.on,
+.price-pin {
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+}
+.citycard {
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+}
+.door .hero-search,
+.door-search .hero-search {
+  border-image: var(--edge-field);
+}
+
+/* Money spent is a road laid as far as you have got, its centre line showing. */
+.mn-bar,
+.signal-bar {
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.mn-bar i {
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, #fff 0 8px, transparent 8px) 5px 50% / 14px 2px repeat-x,
+    var(--teal-fill);
+}
+.mn-bar.over i {
+  background:
+    linear-gradient(90deg, #fff 0 8px, transparent 8px) 5px 50% / 14px 2px repeat-x,
+    var(--k-d9534f-s);
+}
+.signal-bar i {
+  border-radius: 5px;
+}
+
+/* The trip's receipt is paper like every other card. */
+.sidepanel {
+  background: var(--white);
+}
+
+/* What to pack hangs on arched tiles, drawn double like a sign. */
+.pk-tile {
+  border-color: color-mix(in srgb, var(--ink) 38%, transparent);
+  box-shadow:
+    inset 0 0 0 2.4px var(--white),
+    inset 0 0 0 3.4px color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.pk-tile::before {
+  z-index: 1;
+}
+
+/* Bars that show a stretch of a day end square, like a painted lane. */
+.jl-bar,
+.jl-seg,
+.hm-lane,
+.hm-seg {
+  border-radius: 5px;
+}

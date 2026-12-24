@@ -80,6 +80,7 @@
   gap: 2px;
   padding: 12px 0 4px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
   scroll-margin-top: 80px;
 }
 .pl-more > h2 + .pl-row {
@@ -122,7 +123,8 @@
   flex: none;
   padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font-size: 13px;
@@ -135,7 +137,8 @@
   gap: 10px;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   scroll-margin-top: 80px;
 }
@@ -226,6 +229,7 @@
   gap: 6px;
   padding: 12px 0 0;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .pl-item header {
   display: flex;
@@ -329,7 +333,8 @@
   max-width: 160px;
   padding: 4px 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -343,7 +348,8 @@
   min-height: 38px;
   padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -358,6 +364,7 @@
 .pl-go.on,
 .pl-opt.on {
   border-color: var(--teal-fill);
+  border-image: var(--edge-hot);
   background: var(--teal2);
   color: var(--teal);
 }
@@ -498,7 +505,8 @@
   min-height: 38px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -514,7 +522,8 @@
   margin: 0 0 14px;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -576,7 +585,8 @@
   min-height: 84px;
   padding: 12px 6px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--paper);
   color: var(--ink);
   font-size: 14px;
@@ -641,6 +651,7 @@
 .pl-day-part + .pl-day-part {
   padding-top: 14px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .pl-day-part h3 {
   display: flex;
@@ -903,6 +914,7 @@
 }
 .pl-donefold {
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .pl-donefold summary .icon {
   width: 16px;

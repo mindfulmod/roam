@@ -58,6 +58,7 @@
   align-items: flex-start;
   padding: 7px 0;
   border-top: 1px dashed var(--perf, var(--line));
+  border-image: var(--tear-t);
   line-height: 1.35;
 }
 .is-must li:first-child,
@@ -104,7 +105,8 @@
 .is-card {
   margin: 12px 0 4px;
   border: 1px dashed var(--perf, var(--line));
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   padding: 0 12px;
 }
 .is-card > summary {

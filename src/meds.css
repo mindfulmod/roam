@@ -15,7 +15,8 @@ button.md-pick {
   min-height: 64px;
   padding: 10px 30px 10px 10px;
   border: 1.5px dashed var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: var(--card);
   color: inherit;
   font: inherit;
@@ -49,7 +50,7 @@ button.md-pick {
   width: 20px;
   height: 20px;
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: 6px;
 }
 .md-tick .icon {
   width: 13px;
@@ -59,6 +60,7 @@ button.md-pick {
 button.md-pick[aria-pressed='true'] {
   border-style: solid;
   border-color: var(--teal);
+  border-image: var(--edge-hot);
   background: color-mix(in srgb, var(--teal-fill) 9%, var(--card));
 }
 .md-pick[aria-pressed='true'] .md-tick {
@@ -86,11 +88,13 @@ button.md-pick[aria-pressed='true'] {
 .md-kind {
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--card);
 }
 .md-kind.md-l4 {
   border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  border-image: var(--edge-hot);
 }
 .md-kind-h {
   display: flex;
@@ -218,7 +222,8 @@ button.md-pick[aria-pressed='true'] {
   min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--card);
   color: inherit;
   font: inherit;
@@ -246,7 +251,8 @@ button.md-pick[aria-pressed='true'] {
   min-width: 84px;
   padding: 6px 10px;
   border: 1px dashed var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .md-clock small {
   font-size: 13px;

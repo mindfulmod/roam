@@ -3,7 +3,8 @@
 .arrivecard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -19,7 +20,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: var(--teal2);
   color: var(--teal);
   box-shadow:
@@ -42,6 +43,7 @@
 /* One airport or station: a stamp with its code, its name, and its ways in when open. */
 .ar-hub {
   border-top: 1px dashed var(--perf);
+  border-image: var(--tear-t);
 }
 .ar-hub:first-of-type {
   border-top: 0;
@@ -114,7 +116,7 @@
 }
 .ar-way.easy {
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .ar-by {
   grid-area: by;

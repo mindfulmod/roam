@@ -3,7 +3,8 @@
 .eatcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -25,7 +26,7 @@
 }
 .fd-how li:first-child {
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .fd-how .icon {
   flex: none;
@@ -133,6 +134,7 @@
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1.5px dashed var(--perf, var(--line));
+  border-image: var(--tear-t);
 }
 .fd-lead,
 .fd-serious {

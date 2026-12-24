@@ -21,6 +21,7 @@
   margin: 0;
   padding: 10px var(--fx);
   border-bottom: var(--rule);
+  border-image: var(--row-b);
 }
 .soc-feed > .soc-top h1 {
   margin: 0;
@@ -38,12 +39,14 @@
   margin: 0;
   padding: 14px var(--fx);
   border-bottom: var(--rule);
+  border-image: var(--row-b);
 }
 .soc-feed > .soc-peek {
   margin: 0;
   padding: 10px 8px 10px var(--fx);
   border: 0;
   border-bottom: var(--rule);
+  border-image: var(--row-b);
   border-radius: 0;
   background: var(--well);
 }
@@ -51,6 +54,7 @@
 /* ---------- Friends ---------- */
 .soc-friends {
   border-bottom: var(--rule);
+  border-image: var(--row-b);
 }
 .soc-friends > h2 {
   display: none;
@@ -73,6 +77,7 @@
   padding: 0 var(--fx);
   border: 0;
   border-top: var(--rule);
+  border-image: var(--row-t);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -102,6 +107,7 @@
   border: 0;
   border-radius: 0;
   border-bottom: var(--rule);
+  border-image: var(--row-b);
   background: var(--white);
   /* The band between the parts of the page. */
   box-shadow: 0 -8px 0 var(--paper);
@@ -109,6 +115,7 @@
 }
 .soc-feed .soc-rail > * + * {
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-feed .soc-sechead {
   margin: 0;
@@ -128,6 +135,7 @@
 .soc-feed .soc-need + .soc-need,
 .soc-feed #tg-needs:not(:empty):not(:first-child) {
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-feed .soc-needs > .soc-calm {
   margin: 0;
@@ -137,7 +145,8 @@
 .soc-feed .soc-options:not(.two) {
   gap: 0;
   border: var(--rule);
-  border-radius: 14px;
+  border-image: var(--edge-ticket-small);
+  border-radius: var(--r-plate);
   overflow: hidden;
 }
 .soc-feed .soc-options:not(.two) .soc-option {
@@ -146,6 +155,7 @@
 }
 .soc-feed .soc-options:not(.two) .soc-option + .soc-option {
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-feed .soc-needs-more {
   justify-content: center;
@@ -154,6 +164,7 @@
   margin: 0;
   border: 0;
   border-top: var(--rule);
+  border-image: var(--row-t);
   border-radius: 0;
   background: none;
   color: var(--teal);
@@ -202,6 +213,7 @@
   box-shadow: 0 -8px 0 var(--paper);
   margin-top: 8px;
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-ask {
   display: grid;
@@ -212,6 +224,7 @@
   padding: 12px var(--fx);
   border: 0;
   border-bottom: var(--rule);
+  border-image: var(--row-b);
   background: none;
   color: var(--muted);
   font: inherit;
@@ -232,6 +245,7 @@
   margin: 0;
   padding: 7px var(--fx);
   border-bottom: var(--rule);
+  border-image: var(--row-b);
   background: var(--well);
   color: var(--muted);
   font-size: 13px;
@@ -243,6 +257,7 @@
   column-gap: var(--gut);
   padding: 14px var(--fx) 6px;
   border-bottom: var(--rule);
+  border-image: var(--row-b);
 }
 .soc-gutter {
   grid-row: 1 / span 3;
@@ -302,6 +317,7 @@
   padding: 0;
   overflow: hidden;
   border: var(--rule);
+  border-image: var(--edge-ticket);
   border-radius: 16px;
   background: none;
   color: var(--ink);
@@ -333,6 +349,7 @@ button.soc-frame {
   gap: 14px;
   padding: 11px 14px 13px;
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-foot > span {
   display: grid;
@@ -391,6 +408,7 @@ button.soc-frame {
 .soc-frame .soc-map {
   height: 150px;
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-frame .soc-map:first-child {
   border-top: 0;
@@ -440,6 +458,7 @@ button.soc-frame {
   gap: 9px;
   padding: 9px 12px;
   border-top: var(--rule);
+  border-image: var(--row-t);
   font-size: 14px;
 }
 .soc-pair figcaption span:last-child {
@@ -458,6 +477,7 @@ button.soc-frame {
   margin: 0;
   padding: 0;
   border-top: var(--rule);
+  border-image: var(--row-t);
   list-style: none;
   counter-reset: spot;
 }
@@ -469,6 +489,7 @@ button.soc-frame {
 }
 .soc-tiles li:nth-child(n + 4) {
   border-top: var(--rule);
+  border-image: var(--row-t);
 }
 .soc-tiles button {
   position: relative;
@@ -521,6 +542,7 @@ button.soc-frame {
   margin: -11px 0 -13px;
   padding: 0 4px 0 18px;
   border-left: 2px dotted var(--perf, var(--line));
+  border-image: var(--tear-l);
 }
 .soc-stub strong {
   color: var(--teal);
@@ -607,6 +629,7 @@ button.soc-frame {
   margin: 0;
   padding: 22px var(--fx);
   border-bottom: var(--rule);
+  border-image: var(--row-b);
 }
 .soc-feed > .soc-end {
   padding: 30px var(--fx) 34px;
@@ -775,6 +798,7 @@ button.soc-frame {
     margin: 0;
     overflow: hidden;
     border: var(--rule);
+    border-image: var(--edge-ticket);
     border-radius: 16px;
     box-shadow: none;
   }

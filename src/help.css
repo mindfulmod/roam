@@ -4,7 +4,8 @@
   position: relative;
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 10px;
 }
@@ -25,6 +26,7 @@
 }
 .help-fold {
   border-top: 1.5px dashed var(--perf, var(--line));
+  border-image: var(--tear-t);
 }
 .help-fold:first-of-type {
   margin-top: 10px;
@@ -77,7 +79,8 @@
   min-height: 64px;
   padding: 10px 12px;
   border: 1.5px dashed var(--perf, var(--line));
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
   background: none;
   color: inherit;
   font: inherit;
@@ -159,7 +162,8 @@
   min-height: 52px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: none;
   color: inherit;
   font: inherit;
@@ -198,7 +202,8 @@
   margin: 0 0 10px;
   padding: 8px 8px 8px 12px;
   border: 1.5px dashed var(--perf, var(--line));
-  border-radius: 12px;
+  border-image: var(--edge-stub);
+  border-radius: var(--r-plate);
 }
 .hp-ins > .icon {
   flex: none;
@@ -237,7 +242,8 @@
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: inherit;
   font: inherit;

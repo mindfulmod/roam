@@ -12,7 +12,8 @@
   min-height: 0;
   margin: 12px 0 18px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
 }
@@ -53,6 +54,7 @@
 .shared-hero-copy,
 .tc-foot {
   border-top: 2px dotted var(--perf);
+  border-image: var(--tear-t);
 }
 :is(.cityherotext, .shared-hero-copy, .tc-foot)::before,
 :is(.cityherotext, .shared-hero-copy, .tc-foot)::after {
@@ -171,6 +173,7 @@
   padding: 10px 14px;
   border: 0;
   border-left: 2px dotted var(--perf);
+  border-image: var(--tear-l);
   border-radius: 0;
   background: none;
   text-align: center;
@@ -196,6 +199,7 @@
     padding: 12px 18px;
     border-left: 0;
     border-top: 2px dotted var(--perf);
+    border-image: var(--tear-t);
   }
 }
 
@@ -298,7 +302,8 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   text-align: left;
@@ -319,6 +324,7 @@
   gap: 1px;
   padding: 9px 12px 11px;
   border-top: 2px dotted var(--perf);
+  border-image: var(--tear-t);
 }
 .cont > span::before,
 .cont > span::after {
@@ -413,6 +419,7 @@
     padding: 36px 40px;
     border-top: 0;
     border-right: 2px dotted var(--perf);
+    border-image: var(--tear-r);
   }
   :is(.cityherotext, .shared-hero-copy)::before,
   :is(.cityherotext, .shared-hero-copy)::after {
@@ -527,6 +534,7 @@
     grid-template-rows: 1fr auto;
     border-top: 0;
     border-right: 2px dotted var(--perf);
+    border-image: var(--tear-r);
   }
   .tc-foot::before,
   .tc-foot::after {
@@ -556,6 +564,7 @@
     padding: 14px 36px;
     border-left: 0;
     border-top: 2px dotted var(--perf);
+    border-image: var(--tear-t);
   }
 }
 
@@ -735,6 +744,7 @@
   .alsogrid .alsobody {
     background-image: none;
     border-left: 2px dotted var(--perf);
+    border-image: var(--tear-l);
   }
   .alsogrid .alsobody::before,
   .alsogrid .alsobody::after {

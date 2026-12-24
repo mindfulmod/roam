@@ -39,6 +39,7 @@
 }
 .spl-row.on .btn {
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   background: var(--teal-fill);
   color: #fff;
   --icon-acc: #fff;
@@ -97,6 +98,7 @@
 .spl .ge-meet {
   background: var(--k-fff-s);
   border-color: var(--line);
+  border-image: var(--edge-plate);
 }
 .spl-else {
   display: flex;

@@ -48,7 +48,8 @@
   min-width: 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -77,6 +78,7 @@
   gap: 1px;
   padding: 7px 9px 8px;
   border-top: 2px dotted var(--perf, var(--line));
+  border-image: var(--tear-t);
 }
 .ag-tile strong {
   font-size: 14px;

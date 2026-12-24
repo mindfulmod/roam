@@ -5,6 +5,7 @@
   margin: 4px 0 22px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
+  border-image: var(--row-t);
 }
 .ks-door h4 {
   margin: 0 0 14px;
@@ -161,7 +162,8 @@
   margin: 18px 0 0;
   padding: 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   cursor: pointer;
 }
 .ks-all input {

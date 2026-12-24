@@ -71,7 +71,8 @@
   gap: 10px;
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
   text-align: left;
@@ -218,6 +219,7 @@
 /* On a stop card */
 .st-stop.has-rip {
   border-color: color-mix(in srgb, var(--orange) 40%, var(--line));
+  border-image: var(--edge-hot-card);
 }
 .st-rips {
   display: flex;
@@ -527,7 +529,8 @@
   min-height: 48px;
   margin: 10px 0 0;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-slot);
+  border-radius: var(--r-plate);
   background: none;
   color: var(--ink);
   font-weight: 600;
@@ -544,7 +547,8 @@
   min-height: 44px;
   padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -573,7 +577,8 @@
   padding: 8px;
   transform: translateX(-50%);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   box-shadow: 0 8px 28px #1d1a1730;
 }

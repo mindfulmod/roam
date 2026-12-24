@@ -88,7 +88,8 @@ button.nu-main {
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -149,7 +150,8 @@ button.nu-main {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -158,6 +160,7 @@ button.nu-main {
 }
 .tk-row.today {
   border-color: var(--teal-fill);
+  border-image: var(--edge-hot);
 }
 .tk-stub {
   display: grid;
@@ -318,7 +321,8 @@ button.nu-main {
   min-height: 46px;
   padding: 0 6px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -333,6 +337,7 @@ button.nu-main {
 .tk-kind.on {
   --icon-acc: #fff;
   border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
   background: var(--teal-fill);
   color: #fff;
   font-weight: 650;
@@ -354,7 +359,8 @@ button.nu-main {
   width: 100%;
   height: 100%;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   object-fit: cover;
 }
 .tk-pic .iconbtn {
@@ -373,7 +379,8 @@ button.nu-main {
   min-height: 96px;
   padding: 10px;
   border: 2px dashed var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-slot);
+  border-radius: var(--r-plate);
   font-weight: 600;
   text-align: center;
   cursor: pointer;
@@ -417,6 +424,7 @@ button.nu-main {
 .br {
   flex: 1 1 100%;
   border-top: 2px dashed var(--line);
+  border-image: var(--row-t);
 }
 .br summary {
   display: flex;
@@ -503,7 +511,8 @@ button.nu-main {
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -548,7 +557,8 @@ button.nu-main {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -586,7 +596,8 @@ button.nu-main {
   min-height: 48px;
   padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
   color: var(--ink);
   font: inherit;
@@ -686,6 +697,7 @@ html.br-on .topinner {
   display: grid;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
+  border-image: var(--row-b);
 }
 .br-sheet li:last-child {
   border-bottom: 0;
@@ -785,7 +797,8 @@ html.br-on .topinner {
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--k-fff-s);
 }
 .ca-note .icon {
@@ -856,7 +869,8 @@ button.ca-today {
   margin: 0;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
 }
 .cf-card legend {
@@ -939,7 +953,8 @@ button.ca-today {
   margin: 18px 0 6px;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
 }
 .hs-offer img,
@@ -1030,7 +1045,8 @@ button.ca-today {
   min-height: 96px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: inherit;
   font-size: 16px;
@@ -1084,7 +1100,8 @@ details.daycard > summary .tk-peek {
   margin: 0 0 14px;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--white);
 }
 .tk-start > .icon {

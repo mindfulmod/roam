@@ -3,7 +3,8 @@
 .wxcard {
   margin: 0 0 22px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
   background: var(--k-fff-s);
   padding: 16px 20px 12px;
 }
@@ -192,7 +193,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--r-stone);
   background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
 }
 .wx-ico .icon {
@@ -225,7 +226,7 @@
   padding: 10px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--teal-fill) 9%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .wx-local .icon,
 .wx-link .icon,
@@ -354,7 +355,7 @@
   padding: 8px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .wx-fc.on.cold {
   background: color-mix(in srgb, var(--ink) 7%, transparent);
