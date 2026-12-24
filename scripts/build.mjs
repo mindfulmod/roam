@@ -78,6 +78,7 @@ const guide = await readJson('data/guide.json'),
   quake = await readJson('data/quake.json'),
   beach = await readJson('data/beach.json'),
   traps = await readJson('data/traps.json'),
+  spots = await readJson('data/spots.json'),
   reach = await readJson('data/reach.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
@@ -263,6 +264,8 @@ for (const c of cities) {
 // says them before the trip pages load.
 for (const c of cities)
   for (const it of c.items) if (traps.places[it.id]) it.trap = traps.places[it.id];
+// Small things to spot (data/spots.json, src/spots.js): with the city's details.
+for (const c of cities) if (spots.cities[c.id]) c.spots = spots.cities[c.id];
 // Published travel times to places out of town (data/reach.json, src/around.js).
 for (const c of cities)
   for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
@@ -418,6 +421,7 @@ const CITY_DETAIL = [
   'reviewSource',
   'budgetNote',
   'skyline',
+  'spots',
   'guide',
   'countryGuide',
   'say',
@@ -822,6 +826,7 @@ const CSS_FILES = [
   ['src/sleep.css', true],
   ['src/room.css', true],
   ['src/traps.css', true],
+  ['src/spots.css', true],
   ['src/solo.css', true],
   ['src/loo.css', true],
   ['src/wash.css', true],

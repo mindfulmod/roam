@@ -1982,6 +1982,38 @@ for (const id of meta.cityOrder) {
   for (const s of tp.sources || [])
     if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('traps sources: {title, https url}');
 }
+// Small things to spot (data/spots.json, src/spots.js): each belongs to a city of ours (and maybe
+// a place in it), has short words, a drawing in the palette's colours and the page it came from.
+{
+  const sp = await readJson('data/spots.json'),
+    seen = new Set();
+  for (const [cid, list] of Object.entries(sp.cities)) {
+    if (!meta.cityOrder.includes(cid)) {
+      err(`spots ${cid}: no city of ours`);
+      continue;
+    }
+    const places = new Set((await readJson(`data/cities/${cid}.json`)).items.map((p) => p.id));
+    if (list.length < 3 || list.length > 8) err(`spots ${cid}: 3 to 8 of them`);
+    for (const s of list) {
+      const w = `spots ${s.id}`;
+      if (!s.id?.startsWith(cid + '-') || !/^[a-z][a-z0-9-]{2,59}$/.test(s.id))
+        err(`${w}: id starts with the city's id`);
+      if (seen.has(s.id)) err(`${w}: twice`);
+      seen.add(s.id);
+      if (!['look', 'taste', 'sound', 'view', 'try'].includes(s.kind)) err(`${w}: kind ${s.kind}`);
+      if (!s.name || s.name.length > 30) err(`${w}: name, 30 at most`);
+      if (!s.hint || s.hint.length > 104) err(`${w}: hint, 104 at most`);
+      if (s.place != null && !places.has(s.place)) err(`${w}: no place ${s.place} in the city`);
+      if (!/^https:\/\/\S+$/.test(s.url || '')) err(`${w}: url is https`);
+      if (!(s.art || '').split('|').every((x) => /^[KOTSCYGBR]M[-0-9a-zA-Z. ]+$/i.test(x)))
+        err(`${w}: art is colour letter + path, split by |`);
+      const extra = Object.keys(s).filter(
+        (k) => !['id', 'kind', 'name', 'hint', 'place', 'art', 'url'].includes(k),
+      );
+      if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+    }
+  }
+}
 // Ride easy (data/ride.json, src/ride.js): boats and bendy roads name our own places and towns,
 // with a kind, a 1-3 roughness and short words that fit one line on a phone.
 {

@@ -90,6 +90,14 @@ const [sw] = await lint('script', { ...globals.serviceworker, __CORE__: 'readonl
 ]);
 for (const m of sw.messages) out.push(`src/sw.js:${m.line}  ${m.message} (${m.ruleId})`);
 
+// iPhones on iOS 16.0 to 16.3 can't read a search pattern that looks behind itself, and one of them
+// stops the whole file it is in, so nothing on the page works.
+for (const f of SCRIPT_FILES) {
+  const text = await readFile(path.join(root, f), 'utf8');
+  if (/\(\?<[=!]/.test(text))
+    out.push(`${f}  (?<= or (?<! in a pattern: older iPhones can't run it`);
+}
+
 // Two animations with one name: the later file wins everywhere, so the first thing plays the wrong
 // one (the story's route dots faded away with the heart's pop).
 const moves = new Map();

@@ -3,7 +3,7 @@
 // first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, setOffline } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -195,7 +195,7 @@ test('no signal: Today still guides from the phone', async () => {
   await page.reload();
   await page.waitForSelector('.rd-today .nu');
   await page.waitForSelector('.rd-today .off-ok', { timeout: 30000 });
-  await page.context().setOffline(true);
+  await setOffline(page, true);
   await page.reload();
   await page.waitForSelector('.rd-today .nu');
   assert.match(await says(page), /Frecciarossa 9518 10 am · leave by 9:15 am/);

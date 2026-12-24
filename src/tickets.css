@@ -70,11 +70,9 @@ button.nu-main {
 .nu-acts {
   display: flex;
   flex: 1 1 auto;
-  gap: 6px;
-}
-/* Longer words on the smallest phones take a second row. */
-.nu-acts:has([data-action='nu-set'], [data-key='where']) {
+  /* Words that don't fit side by side take a second row, never off the edge of the screen. */
   flex-wrap: wrap;
+  gap: 6px;
 }
 /* Next up already has the way back. */
 .rd-today:has(#nu [data-id^='night-']) .sf-home {

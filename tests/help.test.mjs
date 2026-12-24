@@ -3,7 +3,7 @@
 // Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp } from './helpers.mjs';
+import { chromium, serveDist, openApp, setOffline } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -81,13 +81,13 @@ test('a US traveller gets the US line; with no signal the map links become a hin
   });
   await page.waitForSelector('.helpcard');
   assert.match(await page.textContent('.helpcard #help-passport'), /\+1 202 501 4444/);
-  await page.context().setOffline(true);
+  await setOffline(page, true);
   await page.evaluate(() => {
     document.querySelector('#city-help').outerHTML = helpCard(C.rome);
   });
   assert.ok(Boolean(await page.$('.helpcard .hp-nosignal')));
   assert.equal(Boolean(await page.$('.helpcard a[href*="maps/search/pharmacy"]')), false);
-  await page.context().setOffline(false);
+  await setOffline(page, false);
   assert.deepEqual(page.errors, []);
 });
 

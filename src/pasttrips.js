@@ -171,14 +171,14 @@ function ptWhenIn(text, today = tlToday()) {
     [`${M} (\\d\\d)`, (m) => ptSpan(year(m[2]), String(mon(m[1])), today)],
   ];
   for (const [re, f] of rules) {
-    const m = new RegExp(`(?<= )${re}(?= )`).exec(text);
+    const m = new RegExp(` ${re}(?= )`).exec(text);
     if (!m) continue;
     const when = f(m),
       ok = when && when.to <= today && when.from >= PT_FIRST + '-01-01';
     return {
       when: ok ? { rough: '', ...when } : null,
       late: !ok,
-      rest: text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length),
+      rest: text.slice(0, m.index + 1) + ' ' + text.slice(m.index + m[0].length),
     };
   }
   return { when: null, late: false, rest: text };

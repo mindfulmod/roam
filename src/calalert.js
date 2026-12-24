@@ -171,7 +171,7 @@ async function caHand(events, name) {
 const caHow = () =>
   navigator.standalone
     ? 'Save it to Files, then open it there and tap Add All.'
-    : /iPhone|iPad/.test(navigator.userAgent)
+    : hsIos()
       ? 'Open the file from Safari’s downloads arrow, then tap Add All.'
       : 'Open the file when it has downloaded, then add the events.';
 function caSheetHtml(after = '') {

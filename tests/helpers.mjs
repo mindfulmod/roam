@@ -9,7 +9,11 @@ import { fileURLToPath } from 'node:url';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const require = createRequire(import.meta.url);
-export const { chromium } = require('playwright');
+const playwright = require('playwright');
+// ENGINE=webkit runs the same tests in Safari's engine, on pages that say they are an iPhone.
+// The name stays `chromium` so every test file works in both without a change.
+export const IPHONE = process.env.ENGINE === 'webkit';
+export const chromium = IPHONE ? playwright.webkit : playwright.chromium;
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -23,8 +27,10 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 
+let cut = false; // no signal, in Safari's engine
 export async function serveDist() {
   const server = http.createServer(async (req, res) => {
+    if (cut) return req.socket.destroy();
     const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const file = path.join(dist, url.endsWith('/') ? url + 'index.html' : url);
     if (!file.startsWith(dist)) return res.writeHead(403).end();
@@ -41,6 +47,20 @@ export async function serveDist() {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   return { server, origin: `http://127.0.0.1:${server.address().port}` };
 }
+
+// No signal, or signal again. Playwright's own offline switch also stops Safari's engine from asking
+// the app's offline helper (sw.js), which a real iPhone does ask, so there the server goes silent.
+export async function setOffline(page, off) {
+  if (IPHONE) cut = off;
+  else await page.context().setOffline(off);
+}
+// Safari's engine calls a request the page left behind (a reload mid-fetch), and every photo that
+// can't be fetched with no signal, an error of the page.
+export const isNoise = (e) =>
+  IPHONE &&
+  /due to access control checks|respondWith received an error|^(Error: )?Cannot load http/.test(
+    String(e),
+  );
 
 export const PHONE = { width: 390, height: 844 };
 
@@ -62,6 +82,7 @@ export async function openApp(
     textScale,
   } = {},
 ) {
+  cut = false;
   // Reduced motion turns off the page's smooth scrolling, which otherwise races Playwright's own
   // scroll-into-view and leaves clicks below the fold retrying forever.
   const context = await browser.newContext({
@@ -70,6 +91,9 @@ export async function openApp(
     reducedMotion: 'reduce',
     // Large text: a phone's text-size setting (Android Chrome scales every font this way).
     ...(textScale ? { isMobile: true } : {}),
+    ...(IPHONE && viewport.width < 800
+      ? { isMobile: true, userAgent: playwright.devices['iPhone 15'].userAgent }
+      : {}),
     ...(tz ? { timezoneId: tz } : {}),
     // The offline helper is off unless a test is about it: it would answer requests that
     // tests slow down or block on purpose.
@@ -114,12 +138,12 @@ export async function openApp(
   const page = await context.newPage();
   // TEST_SLOW=4 runs every page at a quarter of this machine's speed, to bring out timing races
   // a slow CI runner meets but a fast laptop never does.
-  if (process.env.TEST_SLOW) {
+  if (process.env.TEST_SLOW && !IPHONE) {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.TEST_SLOW) });
   }
   page.errors = [];
-  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  page.on('pageerror', (e) => isNoise(e) || page.errors.push(String(e.stack || e)));
   // Anything the page's security policy refuses counts as an error too.
   page.on('console', (m) => {
     if (/Content Security Policy/i.test(m.text())) page.errors.push(m.text());
