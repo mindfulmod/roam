@@ -214,3 +214,18 @@
 .lv-tomorrow .rd-next {
   flex: 1 1 180px;
 }
+
+/* The flight times on the trip's first and last day (src/edges.js). */
+.fe-ask {
+  margin: 0 0 10px;
+}
+.fe-ask .lv-inputs {
+  margin-top: 0;
+}
+.fe-ask .lv-fly {
+  white-space: nowrap;
+}
+.fe-said {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
