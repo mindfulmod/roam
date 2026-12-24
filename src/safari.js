@@ -81,11 +81,11 @@ function srPic(mins) {
     sun = Math.round(46 - Math.sin(at * Math.PI) * 32),
     sky = night
       ? `<g class="sr-stars">${SR_STARS.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.4"/>`).join('')}</g>`
-      : `<circle class="sr-sun" cx="${x}" cy="${sun}" r="8"/>`,
+      : `<circle class="sr-sun" cx="${x + 26}" cy="${sun}" r="8"/>`,
     front = night
       ? '<path class="sr-tent" d="M140 60l17-22 17 22zM182 60l14-18 14 18z"/><path class="sr-lamp" d="M153 60l4-9 4 9zM193 60l3-8 3 8z"/>'
       : srCar(x);
-  return `<svg class="sr-pic${night ? ' night' : ''}" viewBox="0 0 330 70" aria-hidden="true" focusable="false">${sky}<path class="sr-hill" d="M0 52c40-14 70-10 110-4s70-14 120-8 70 6 100 4v26H0z"/>${srTree(66, 57, 0.9)}${srTree(254, 57, 1.1)}<path class="sr-road" d="M0 62h330"/><path class="sr-line" d="M4 62h322"/>${front}</svg>`;
+  return `<svg class="sr-pic${night ? ' night' : ''}" viewBox="0 0 330 70" aria-hidden="true" focusable="false">${sky}<path class="sr-hill" d="M0 52c40-14 70-10 110-4s70-14 120-8 70 6 100 4v26H0z"/>${srTree(104, 57, 0.9)}${srTree(298, 57, 1)}<path class="sr-road" d="M0 62h330"/><path class="sr-line" d="M4 62h322"/>${front}</svg>`;
 }
 
 function srTodayHtml(c) {

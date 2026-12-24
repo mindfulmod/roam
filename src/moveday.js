@@ -144,7 +144,12 @@ function tvOpens(l, date) {
   const today = tlToday();
   if (!l.opens || l.seat === 'free') return null;
   // On the day itself (or after), only the ways to get a seat are left.
-  if (date && date <= today) return { now: false, short: 'At the station or app', more: '' };
+  if (date && date <= today)
+    return {
+      now: false,
+      short: l.mode === 'flight' ? 'Your camp or the airline' : 'At the station or app',
+      more: '',
+    };
   // Other operators: "about 4 months ahead", "2 months ahead at 7 am", or a few words.
   if (typeof l.opens === 'object') {
     const o = l.opens;
