@@ -8129,6 +8129,1081 @@
           "url": "https://en.wikivoyage.org/wiki/Siena#Get_in"
         }
       ]
+    },
+    "sao-paulo": {
+      "hubs": [
+        {
+          "code": "GRU",
+          "name": "Guarulhos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Luz station, centre",
+              "min": [35, 45],
+              "cost": [5.4, 5.4],
+              "line": "Expresso Aeroporto",
+              "easy": true,
+              "note": "A free shuttle links the terminals and the train; about hourly, 5 am to midnight"
+            },
+            {
+              "by": "bus",
+              "to": "Tatuapé metro",
+              "min": [45, 60],
+              "cost": [8.35, 8.35],
+              "line": "Bus 257",
+              "note": "About hourly, 5:10 am to 11:10 pm"
+            },
+            {
+              "by": "car",
+              "to": "Avenida Paulista",
+              "min": [45, 100],
+              "line": "Uber, 99 or taxi",
+              "note": "Slow at rush hour"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/São_Paulo#Get_in"
+        }
+      ],
+      "watch": "The train can be packed at rush hour. With big bags or late at night, take an app car or an official taxi."
+    },
+    "panama-city": {
+      "hubs": [
+        {
+          "code": "PTY",
+          "name": "Tocumen Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "5 de Mayo, near Casco Viejo",
+              "min": [60, 75],
+              "line": "Line 2, then line 1",
+              "easy": true,
+              "note": "Change at ITSE, then at San Miguelito"
+            },
+            {
+              "by": "car",
+              "to": "Casco Viejo",
+              "min": [30, 50],
+              "cost": [18, 28],
+              "line": "Uber",
+              "note": "Pick-up is on level 1"
+            },
+            {
+              "by": "taxi",
+              "to": "Casco Viejo",
+              "min": [30, 60],
+              "cost": [30, 40],
+              "line": "Airport taxi",
+              "note": "Fixed by zone at the desk past customs"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Panama_City#Get_in"
+        }
+      ],
+      "card": "Tap a Visa or Mastercard at the metro gates. Tap the same card when you leave.",
+      "watch": "City taxis have no meter: agree the fare before you get in."
+    },
+    "phnom-penh": {
+      "hubs": [
+        {
+          "code": "KTI",
+          "name": "Techo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Riverside",
+              "min": [45, 75],
+              "cost": [63000, 85000],
+              "line": "Grab",
+              "easy": true,
+              "note": "An app shows the price first"
+            },
+            {
+              "by": "car",
+              "to": "Riverside",
+              "min": [60, 75],
+              "cost": [30000, 30000],
+              "line": "App tuk-tuk"
+            },
+            {
+              "by": "taxi",
+              "to": "Riverside",
+              "min": [45, 60],
+              "cost": [105000, 142000],
+              "line": "Airport taxi",
+              "note": "Set fare, about US$25–35 in cash"
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "min": [60, 120],
+              "cost": [1500, 1500],
+              "line": "Airport Express",
+              "note": "5:30 am to 11:30 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Phnom_Penh#Get_in"
+        }
+      ],
+      "watch": "This is a new airport, about 20 km south of town. Older guides describe the old one, which was much closer."
+    },
+    "bengaluru": {
+      "hubs": [
+        {
+          "code": "BLR",
+          "name": "Kempegowda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Majestic, for the metro",
+              "min": [60, 90],
+              "cost": [335, 335],
+              "line": "KIA-9",
+              "easy": true,
+              "note": "Day and night, every 10–20 min; cash or UPI"
+            },
+            {
+              "by": "car",
+              "to": "MG Road or Indiranagar",
+              "min": [60, 120],
+              "line": "Uber, Ola or taxi",
+              "note": "Pick-up is at marked bays outside"
+            }
+          ],
+          "url": "https://airportbus.in/blog/majestic-to-airport-bus-kia-9-timings-fare/"
+        }
+      ],
+      "watch": "Traffic is heavy: allow two hours back to the airport at rush hour. The metro does not reach it yet."
+    },
+    "tenerife": {
+      "hubs": [
+        {
+          "code": "TFS",
+          "name": "Tenerife South Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Los Cristianos",
+              "min": [25, 30],
+              "cost": [3.2, 3.2],
+              "line": "Line 40",
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Costa Adeje",
+              "min": [40, 45],
+              "cost": [3.7, 3.7],
+              "line": "Line 40"
+            },
+            {
+              "by": "bus",
+              "to": "Santa Cruz",
+              "min": [55, 60],
+              "cost": [9.35, 9.35],
+              "line": "Line 10"
+            },
+            {
+              "by": "bus",
+              "to": "Puerto de la Cruz",
+              "min": [90, 95],
+              "cost": [13.55, 13.55],
+              "line": "Line 343"
+            },
+            {
+              "by": "taxi",
+              "to": "Los Cristianos",
+              "min": [15, 20]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tenerife#Get_in"
+        }
+      ],
+      "card": "Tap a bank card on the bus; the price is the same. A ten+ card is cheaper for a longer stay.",
+      "watch": "Check which airport you fly to: South is for the beaches, North is by La Laguna."
+    },
+    "tirana": {
+      "hubs": [
+        {
+          "code": "TIA",
+          "name": "Tirana Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Behind the Opera, Skanderbeg Square",
+              "min": [30, 40],
+              "cost": [4, 4],
+              "line": "Airport bus",
+              "easy": true,
+              "note": "Every hour, day and night; 400 lek in cash"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [20, 30],
+              "cost": [22, 23],
+              "line": "Airport taxi",
+              "note": "About 2,200 lek"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/tirana-tia/transport"
+        }
+      ]
+    },
+    "colombo": {
+      "hubs": [
+        {
+          "code": "CMB",
+          "name": "Bandaranaike Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Fort or Galle Face",
+              "min": [30, 60],
+              "cost": [4000, 4000],
+              "line": "Uber or PickMe",
+              "easy": true,
+              "note": "Often a little more; the app shows the price"
+            },
+            {
+              "by": "bus",
+              "to": "Fort",
+              "min": [50, 60],
+              "cost": [350, 350],
+              "line": "Bus 187",
+              "note": "The same again for a big suitcase"
+            },
+            {
+              "by": "car",
+              "to": "Negombo beach",
+              "min": [15, 30],
+              "cost": [1600, 1600],
+              "line": "Uber or PickMe",
+              "note": "Close by: good for a late landing"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Colombo#Get_in"
+        }
+      ],
+      "watch": "Turn down drivers who come up to you in the hall: book in an app or at the taxi counter."
+    },
+    "cebu": {
+      "hubs": [
+        {
+          "code": "CEB",
+          "name": "Mactan–Cebu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "SM City Cebu",
+              "min": [60, 75],
+              "cost": [50, 50],
+              "line": "MyBus",
+              "easy": true,
+              "note": "Every 20–30 min, 7:30 am to 9:40 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [30, 60],
+              "cost": [250, 350],
+              "line": "White taxi",
+              "note": "On the meter"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [30, 60],
+              "cost": [400, 550],
+              "line": "Yellow airport taxi"
+            },
+            {
+              "by": "car",
+              "to": "City centre",
+              "min": [30, 60],
+              "cost": [500, 500],
+              "line": "Grab",
+              "note": "From this price"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cebu_City#Get_in"
+        }
+      ],
+      "watch": "The airport is on Mactan island, by the beach resorts. The bridges to the city jam at rush hour."
+    },
+    "manila": {
+      "hubs": [
+        {
+          "code": "MNL",
+          "name": "Ninoy Aquino Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Makati",
+              "min": [30, 90],
+              "cost": [280, 380],
+              "line": "Grab",
+              "easy": true,
+              "note": "Follow the signs to the Grab bays"
+            },
+            {
+              "by": "taxi",
+              "to": "Manila",
+              "min": [30, 90],
+              "cost": [440, 670],
+              "line": "Coupon taxi",
+              "note": "Fixed fare, paid at the counter"
+            },
+            {
+              "by": "bus",
+              "to": "Pasay or PITX",
+              "min": [30, 45],
+              "cost": [150, 150],
+              "line": "UBE Express"
+            }
+          ],
+          "url": "https://www.geckoroutes.com/philippines/manila-airport/"
+        }
+      ],
+      "watch": "Check your terminal: they are far apart, and a change between them can take an hour."
+    },
+    "pattaya": {
+      "hubs": [
+        {
+          "code": "BKK",
+          "name": "Suvarnabhumi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "South or central Pattaya",
+              "min": [120, 150],
+              "line": "Bus 389",
+              "easy": true,
+              "note": "From level 1; daytime and evening"
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [90, 120],
+              "line": "Taxi or Grab",
+              "note": "Tolls may be extra"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pattaya#Get_in"
+        }
+      ]
+    },
+    "jeju": {
+      "hubs": [
+        {
+          "code": "CJU",
+          "name": "Jeju Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Jungmun and Seogwipo",
+              "min": [55, 75],
+              "cost": [4500, 4500],
+              "line": "Bus 600",
+              "easy": true,
+              "note": "Air-conditioned, with space for bags"
+            },
+            {
+              "by": "taxi",
+              "to": "Seogwipo",
+              "min": [40, 60],
+              "cost": [35000, 45000]
+            },
+            {
+              "by": "taxi",
+              "to": "Jeju City",
+              "min": [10, 20]
+            }
+          ],
+          "url": "https://mileasia.com/korea/jeju-airport-to-seogwipo/"
+        }
+      ]
+    },
+    "chengdu": {
+      "hubs": [
+        {
+          "code": "TFU",
+          "name": "Tianfu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "South Railway Station",
+              "min": [33, 50],
+              "cost": [10, 10],
+              "line": "Line 18",
+              "easy": true,
+              "note": "The express is the quick one; about 6 am to 11:30 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [60, 90],
+              "cost": [150, 200],
+              "note": "Tolls are extra"
+            }
+          ],
+          "url": "https://us.trip.com/blog/chengdu-airports/"
+        },
+        {
+          "code": "CTU",
+          "name": "Shuangliu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Taipingyuan, to change lines",
+              "min": [20, 30],
+              "cost": [4, 4],
+              "line": "Line 10",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Tianfu Square",
+              "min": [35, 45],
+              "cost": [55, 65]
+            }
+          ],
+          "url": "https://us.trip.com/blog/chengdu-airports/"
+        }
+      ],
+      "card": "Pay with Alipay or WeChat Pay (both take foreign cards); their transit QR works on metros and buses.",
+      "watch": "Two airports, about 50 km apart: check which one is on your ticket."
+    },
+    "tainan": {
+      "hubs": [
+        {
+          "name": "High-speed station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Tainan station, centre",
+              "min": [18, 23],
+              "cost": [37, 37],
+              "line": "Shalun line",
+              "easy": true,
+              "note": "Two or three an hour; walk across to Shalun station"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [25, 40]
+            }
+          ],
+          "url": "https://timetables.tw/routes/4272/4220"
+        },
+        {
+          "name": "Tainan station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Chihkan Tower",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Regular trains stop right in town"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tainan#Get_in"
+        }
+      ]
+    },
+    "nashville": {
+      "hubs": [
+        {
+          "code": "BNA",
+          "name": "Nashville Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "WeGo Central, downtown",
+              "min": [20, 45],
+              "cost": [2, 2],
+              "line": "Route 18",
+              "easy": true,
+              "note": "Express trips take about 20 min"
+            },
+            {
+              "by": "car",
+              "to": "Downtown",
+              "min": [15, 30],
+              "line": "Uber, Lyft or taxi"
+            }
+          ],
+          "url": "https://www.wegotransit.com/ride/transit-services/airport/"
+        }
+      ],
+      "card": "Tap a Visa or Mastercard on the bus (not Amex). Cash needs the exact fare."
+    },
+    "phu-quoc": {
+      "hubs": [
+        {
+          "code": "PQC",
+          "name": "Phu Quoc Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Long Beach",
+              "min": [10, 20],
+              "line": "Taxi or Grab",
+              "easy": true,
+              "note": "Per car, on the meter"
+            },
+            {
+              "by": "bus",
+              "to": "Duong Dong town",
+              "min": [30, 40],
+              "cost": [20000, 20000],
+              "line": "Bus 11",
+              "note": "Pay the driver"
+            }
+          ],
+          "url": "https://www.geckoroutes.com/vietnam/phu-quoc-airport/"
+        }
+      ]
+    },
+    "vientiane": {
+      "hubs": [
+        {
+          "code": "VTE",
+          "name": "Wattay Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centre",
+              "min": [15, 35],
+              "cost": [70000, 70000],
+              "line": "LOCA app",
+              "easy": true,
+              "note": "Order it on the airport wifi"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [35, 40],
+              "cost": [40000, 40000],
+              "line": "Airport shuttle"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 35],
+              "cost": [140000, 140000],
+              "line": "Airport taxi",
+              "note": "Flat fare from the counter"
+            }
+          ],
+          "url": "https://www.geckoroutes.com/laos/vientiane-airport/"
+        }
+      ]
+    },
+    "jeddah": {
+      "hubs": [
+        {
+          "code": "JED",
+          "name": "King Abdulaziz Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Al-Balad or the Corniche",
+              "min": [25, 50],
+              "line": "Uber or Careem",
+              "easy": true,
+              "note": "The app shows the price first"
+            },
+            {
+              "by": "bus",
+              "to": "Al-Balad",
+              "min": [35, 50],
+              "line": "Airport Express"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jeddah#Get_in"
+        }
+      ]
+    },
+    "mecca": {
+      "hubs": [
+        {
+          "code": "JED",
+          "name": "Jeddah Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Mecca station, then a taxi",
+              "min": [35, 50],
+              "line": "Haramain train",
+              "easy": true,
+              "note": "From Terminal 1; book ahead"
+            },
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [60, 90],
+              "line": "Taxi, Uber or Careem"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mecca#Get_in"
+        },
+        {
+          "name": "Mecca Haramain station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Near the Haram",
+              "min": [15, 30],
+              "line": "Taxi or app car",
+              "easy": true,
+              "note": "Much slower around prayer times"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mecca#Get_in"
+        }
+      ],
+      "watch": "Only Muslims may enter Mecca. Roads by the Haram close at prayer times, so expect to walk the last stretch."
+    },
+    "medina": {
+      "hubs": [
+        {
+          "code": "MED",
+          "name": "Medina Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Near the Prophet's Mosque",
+              "min": [20, 30],
+              "cost": [75, 90],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Fixed fare"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Medina#Get_in"
+        },
+        {
+          "name": "Medina Haramain station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Near the Prophet's Mosque",
+              "min": [15, 30],
+              "line": "Taxi or app car",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Medina#Get_in"
+        }
+      ],
+      "watch": "The area around the Prophet's Mosque is for Muslims only."
+    },
+    "kotor": {
+      "hubs": [
+        {
+          "code": "TIV",
+          "name": "Tivat Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town gate",
+              "min": [15, 30],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Cash; agree the fare first"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/tivat-tiv/transport"
+        },
+        {
+          "code": "TGD",
+          "name": "Podgorica Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town gate",
+              "min": [90, 120],
+              "cost": [55, 55],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Fixed fare, cash"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/podgorica-tgd/transport"
+        }
+      ],
+      "watch": "Summer traffic around the bay is slow. No Uber or Bolt here."
+    },
+    "sarajevo": {
+      "hubs": [
+        {
+          "code": "SJJ",
+          "name": "Sarajevo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Baščaršija, old town",
+              "min": [20, 35],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Fixed fare in cash; ask first"
+            },
+            {
+              "by": "bus",
+              "to": "Baščaršija, old town",
+              "min": [35, 40],
+              "line": "Centrotrans",
+              "note": "Only 8 or 9 a day; pay the driver"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/sarajevo-sjj/transport"
+        }
+      ]
+    },
+    "salvador": {
+      "hubs": [
+        {
+          "code": "SSA",
+          "name": "Salvador Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Pelourinho or Barra",
+              "min": [35, 70],
+              "line": "Uber, 99 or taxi",
+              "easy": true,
+              "note": "Best with bags or after dark"
+            },
+            {
+              "by": "metro",
+              "to": "Lapa, near the centre",
+              "min": [50, 70],
+              "line": "Line 2, then line 1",
+              "note": "Change at Acesso Norte"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Salvador#Get_in"
+        }
+      ]
+    },
+    "kochi": {
+      "hubs": [
+        {
+          "code": "COK",
+          "name": "Cochin Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Fort Kochi",
+              "min": [75, 105],
+              "line": "Prepaid taxi or Uber",
+              "easy": true,
+              "note": "Pay at the desk in arrivals"
+            },
+            {
+              "by": "bus",
+              "to": "Aluva metro station",
+              "min": [25, 30],
+              "line": "Feeder bus",
+              "note": "Then about 35 min by metro to the centre"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kochi#Get_in"
+        }
+      ]
+    },
+    "maldives": {
+      "hubs": [
+        {
+          "code": "MLE",
+          "name": "Velana Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Your resort",
+              "min": [15, 90],
+              "line": "Resort speedboat",
+              "easy": true,
+              "note": "Book the transfer with your resort before you fly"
+            },
+            {
+              "by": "ferry",
+              "to": "Malé",
+              "min": [10, 15],
+              "line": "Airport ferry",
+              "note": "Runs day and night"
+            },
+            {
+              "by": "bus",
+              "to": "Hulhumalé",
+              "min": [15, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Malé#Get_in"
+        }
+      ],
+      "watch": "Seaplanes fly only in daylight. If you land after about 3:30 pm, you may need a night in Hulhumalé or Malé."
+    },
+    "buenos-aires": {
+      "hubs": [
+        {
+          "code": "EZE",
+          "name": "Ezeiza Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Palermo or Recoleta",
+              "min": [45, 90],
+              "line": "Uber, Cabify or taxi",
+              "easy": true,
+              "note": "Order an official taxi at the desk inside"
+            },
+            {
+              "by": "bus",
+              "to": "Terminal Madero",
+              "min": [50, 90],
+              "line": "Tienda León",
+              "note": "Coach with space for bags"
+            },
+            {
+              "by": "bus",
+              "to": "Plaza de Mayo",
+              "min": [90, 120],
+              "line": "Bus 8",
+              "note": "Cheapest and slowest"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Buenos_Aires#Get_in"
+        },
+        {
+          "code": "AEP",
+          "name": "Aeroparque",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Palermo or Recoleta",
+              "min": [10, 30],
+              "line": "Uber, Cabify or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Buenos_Aires#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day."
+    },
+    "selcuk": {
+      "hubs": [
+        {
+          "code": "ADB",
+          "name": "Izmir Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Selçuk station, in town",
+              "min": [60, 80],
+              "line": "İZBAN or regional train",
+              "easy": true,
+              "note": "On İZBAN, change at Tepeköy"
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "min": [45, 60],
+              "line": "Taxi or transfer",
+              "note": "Book a transfer for a late landing"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Selçuk#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day."
+    },
+    "taormina": {
+      "hubs": [
+        {
+          "code": "CTA",
+          "name": "Catania Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Taormina bus station",
+              "min": [75, 100],
+              "cost": [7, 7],
+              "line": "Interbus",
+              "easy": true,
+              "note": "Then a 10 min walk to the main gate"
+            },
+            {
+              "by": "taxi",
+              "to": "Taormina",
+              "min": [50, 70]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Taormina#Get_in"
+        },
+        {
+          "name": "Taormina-Giardini station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Taormina bus station",
+              "min": [15, 25],
+              "line": "Interbus",
+              "easy": true,
+              "note": "The town is high above the station"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Taormina#Get_in"
+        }
+      ]
+    },
+    "corfu": {
+      "hubs": [
+        {
+          "code": "CFU",
+          "name": "Corfu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "San Rocco Square, old town",
+              "min": [15, 20],
+              "line": "Line 15",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [10, 15]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Corfu#Get_in"
+        }
+      ]
+    },
+    "paphos": {
+      "hubs": [
+        {
+          "code": "PFO",
+          "name": "Paphos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Harbour, Kato Paphos",
+              "min": [25, 35],
+              "line": "Bus 612",
+              "easy": true,
+              "note": "Pay the driver"
+            },
+            {
+              "by": "taxi",
+              "to": "Kato Paphos",
+              "min": [20, 30]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paphos#Get_in"
+        }
+      ]
+    },
+    "san-jose-cr": {
+      "hubs": [
+        {
+          "code": "SJO",
+          "name": "Juan Santamaría Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [30, 60],
+              "line": "Orange airport taxi",
+              "easy": true,
+              "note": "Fixed zone fare, about US$25–30"
+            },
+            {
+              "by": "car",
+              "to": "Centre",
+              "min": [30, 60],
+              "line": "Uber",
+              "note": "Often cheaper than a taxi"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [40, 70],
+              "line": "Tuasa bus",
+              "note": "Red bus from outside the airport; pay in colones"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_José_(Costa_Rica)#Get_in"
+        }
+      ],
+      "watch": "Only orange taxis are official at the airport."
+    },
+    "niagara-falls": {
+      "hubs": [
+        {
+          "name": "Niagara Falls station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Table Rock, by the Falls",
+              "min": [15, 25],
+              "line": "WEGO",
+              "easy": true,
+              "note": "Board one going south"
+            },
+            {
+              "by": "walk",
+              "to": "The Falls",
+              "min": [45, 55],
+              "cost": [0, 0],
+              "note": "Along the river, mostly flat"
+            }
+          ],
+          "url": "https://www.niagaraparks.com/parking-and-transportation/traveling-from-toronto/"
+        }
+      ],
+      "card": "From Toronto, a GO day package covers the train both ways and the WEGO bus."
     }
   }
 }
