@@ -88,7 +88,7 @@ test('on the trip: kept ahead of time, then Today, Say it, stay and photos work 
   // The other trip city, never opened before, opens with its quick guide and money card.
   await go(page, '#/city/osaka');
   await page.waitForSelector('h1');
-  assert.doesNotMatch(await page.innerText('#app'), /didn’t load/);
+  assert.doesNotMatch(await page.innerText('#app'), /didn’t load|No signal here/);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

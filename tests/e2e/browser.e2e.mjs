@@ -98,7 +98,7 @@ test('the owner makes an invite link', async () => {
   await owner.click('[data-action="acct-make-invite"]');
   await owner.waitForSelector('#acct-link');
   link = await owner.inputValue('#acct-link');
-  assert.ok(link.startsWith(origin + '/#/join/'), link);
+  assert.ok(link.startsWith(origin + '/join/#/join/'), link);
   assert.match(link, /#\/join\/[A-Za-z0-9_-]{22}\?from=Am$/);
   assert.equal(
     sql(

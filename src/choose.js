@@ -537,7 +537,7 @@ function chooseSurprise() {
 }
 async function chooseSend() {
   const names = choosePicks.map((id) => C[id].name),
-    url = location.href.split('#')[0] + '#/choose?pick=' + choosePicks.join(','),
+    url = linkTo('choose', '#/choose?pick=' + choosePicks.join(',')),
     text = `Where should we go? ${listNames(names).replace(' and ', ' or ')}?`;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
     try {
