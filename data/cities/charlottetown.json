@@ -9,14 +9,25 @@
   "tagline": "Red sand, lobster and Anne of Green Gables",
   "summary": "A small brick-and-shingle capital by the sea, where Canada was first planned in 1864. Eat oysters and lobster, see a show, then drive half an hour to red cliffs, pale beaches and the farmhouse that inspired Anne of Green Gables.",
   "days": 3,
-  "bestMonths": [6, 7, 8, 9],
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "seasonNote": "Late June to September: warm sea, shows and every kitchen open. September is quieter and still mild. From November to April much of the island rests.",
   "arrival": "About 3 h 30 by car from Halifax over the 13 km Confederation Bridge; the toll, $20 a car, is paid only when you leave. Direct flights from Toronto, Montreal, Ottawa and Halifax.",
   "gettingAround": "The old town is flat and walkable. You need a car for the beaches and Green Gables.",
   "cashTip": "Cards work almost everywhere. Tip 15 to 20 percent when you sit down to eat.",
-  "dailyBudget": [90, 195],
+  "dailyBudget": [
+    90,
+    195
+  ],
   "currency": "CAD",
-  "cashPerDay": [10, 40],
+  "cashPerDay": [
+    10,
+    40
+  ],
   "foodTip": "Oysters, lobster rolls, mussels, new potatoes and ice cream.",
   "buyTip": "Anne books, pottery and potato fudge.",
   "baseArea": "Old Charlottetown, near the harbour",
@@ -90,7 +101,10 @@
       "tip": "Stand in the Confederation Chamber upstairs.",
       "area": "Downtown",
       "duration": 1,
-      "price": [0, 10],
+      "price": [
+        0,
+        10
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Late morning",
       "reservation": "Usually not needed",
@@ -104,12 +118,18 @@
         "url": "https://www.tripadvisor.com/Search?q=Province%20House%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["History", "Architecture"],
+      "experienceTypes": [
+        "History",
+        "Architecture"
+      ],
       "whyVisit": [
         "The stone building where the talks that made Canada began in 1864. It reopened on 24 October 2026 after a twelve-year restoration.",
         "The country started in this room."
       ],
-      "visitFlow": ["See the chamber.", "Walk down Great George Street to the harbour."],
+      "visitFlow": [
+        "See the chamber.",
+        "Walk down Great George Street to the harbour."
+      ],
       "bestFor": "Visitors interested in history and context and architecture and design",
       "tradeoffs": [
         "Hours are still settling after the reopening, so check first.",
@@ -130,14 +150,17 @@
       "id": "charlottetown-green-gables",
       "name": "Green Gables Heritage Place",
       "kind": "see",
-      "lat": 46.488,
-      "lon": -63.382,
+      "lat": 46.48778,
+      "lon": -63.38206,
       "summary": "The white farmhouse with green gables that inspired Anne of Green Gables, with rooms from the book and the woodland paths called Lovers' Lane and the Haunted Wood.",
       "expect": "Open daily 9 to 5, May to October; about $10 for an adult.",
       "tip": "Arrive at nine, before the tour buses.",
       "area": "Cavendish, 40 minutes away",
       "duration": 2,
-      "price": [0, 10],
+      "price": [
+        0,
+        10
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Morning",
       "reservation": "Usually not needed",
@@ -151,34 +174,52 @@
         "url": "https://www.tripadvisor.com/Search?q=Green%20Gables%20Heritage%20Place%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["History", "Nature"],
+      "experienceTypes": [
+        "History",
+        "Nature"
+      ],
       "whyVisit": [
         "The white farmhouse with green gables that inspired Anne of Green Gables, with rooms from the book and the woodland paths called Lovers' Lane and the Haunted Wood.",
         "A lovely walk even if you never read the book."
       ],
-      "visitFlow": ["Tour the house.", "Walk the Haunted Wood."],
+      "visitFlow": [
+        "Tour the house.",
+        "Walk the Haunted Wood."
+      ],
       "bestFor": "Visitors interested in history and context and landscapes and wildlife",
       "tradeoffs": [
         "Open daily 9 to 5, May to October; about $10 for an adult.",
         "Arrive at nine, before the tour buses."
       ],
-      "pinApproximate": true,
       "excursion": true,
-      "wiki": "Green Gables (Prince Edward Island)"
+      "wiki": "Green Gables (Prince Edward Island)",
+      "signals": {
+        "wikipedia": {
+          "views": 35909,
+          "period": "202512-202611",
+          "title": "Green Gables (Prince Edward Island)",
+          "url": "https://en.wikipedia.org/wiki/Green_Gables_(Prince_Edward_Island)",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q1109932"
     },
     {
       "id": "charlottetown-cavendish-beach",
       "name": "Cavendish cliffs and beaches",
       "kind": "see",
-      "lat": 46.5,
-      "lon": -63.405,
+      "lat": 46.41667,
+      "lon": -63.075,
       "wiki": "Prince Edward Island National Park",
       "summary": "Red sandstone cliffs, dunes and long pale beaches on warm summer sea, all in a thin national park along the coast road.",
       "expect": "A park pass is needed in summer. The sea is warm from July to early September.",
       "tip": "Drive the Gulf Shore Parkway slowly, and stop at every pull-in.",
       "area": "North shore",
       "duration": 3,
-      "price": [0, 10],
+      "price": [
+        0,
+        10
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Afternoon to sunset",
       "reservation": "Usually not needed",
@@ -191,12 +232,18 @@
         "url": "https://www.tripadvisor.com/Search?q=Cavendish%20cliffs%20and%20beaches%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Nature", "Viewpoint"],
+      "experienceTypes": [
+        "Nature",
+        "Viewpoint"
+      ],
       "whyVisit": [
         "Red sandstone cliffs, dunes and long pale beaches on warm summer sea, all in a thin national park along the coast road.",
         "The colours you came for."
       ],
-      "visitFlow": ["Walk the red cliffs.", "Swim where there are lifeguards."],
+      "visitFlow": [
+        "Walk the red cliffs.",
+        "Swim where there are lifeguards."
+      ],
       "bestFor": "Visitors interested in landscapes and wildlife and big views",
       "tradeoffs": [
         "A park pass is needed in summer. The sea is warm from July to early September.",
@@ -211,8 +258,7 @@
           "url": "https://en.wikipedia.org/wiki/Prince_Edward_Island_National_Park",
           "checked": "2026-12-24"
         }
-      },
-      "pinApproximate": true
+      }
     },
     {
       "id": "charlottetown-anne-musical",
@@ -226,7 +272,10 @@
       "tip": "Matinees are good for families.",
       "area": "Confederation Centre",
       "duration": 2.5,
-      "price": [35, 110],
+      "price": [
+        35,
+        110
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Evening",
       "reservation": "Book ahead in summer",
@@ -239,12 +288,18 @@
         "url": "https://www.tripadvisor.com/Search?q=Anne%20of%20Green%20Gables%3A%20The%20Musical%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Entertainment", "Art"],
+      "experienceTypes": [
+        "Entertainment",
+        "Art"
+      ],
       "whyVisit": [
         "A bright, old-fashioned musical that has filled the Confederation Centre in summer since 1965.",
         "An island tradition."
       ],
-      "visitFlow": ["Check the summer dates.", "Have an ice cream after."],
+      "visitFlow": [
+        "Check the summer dates.",
+        "Have an ice cream after."
+      ],
       "bestFor": "Visitors interested in shows and nightlife and art and craft",
       "tradeoffs": [
         "Summer only, and not on every year: check the programme.",
@@ -273,7 +328,10 @@
       "tip": "Look for Great George Street, the prettiest of all.",
       "area": "Downtown",
       "duration": 1,
-      "price": [0, 0],
+      "price": [
+        0,
+        0
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Early evening",
       "reservation": "Usually not needed",
@@ -286,14 +344,23 @@
         "url": "https://www.tripadvisor.com/Search?q=Victoria%20Row%20and%20the%20old%20streets%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Architecture", "Shopping"],
+      "experienceTypes": [
+        "Architecture",
+        "Shopping"
+      ],
       "whyVisit": [
         "A car-free brick street of cafés and small shops, with live music on summer evenings. The lanes around it are lined with painted wooden houses.",
         "The easy evening in town."
       ],
-      "visitFlow": ["Have a drink outside.", "Wander to the harbour."],
+      "visitFlow": [
+        "Have a drink outside.",
+        "Wander to the harbour."
+      ],
       "bestFor": "Visitors interested in architecture and design and local shopping",
-      "tradeoffs": ["Quiet outside summer.", "Look for Great George Street, the prettiest of all."],
+      "tradeoffs": [
+        "Quiet outside summer.",
+        "Look for Great George Street, the prettiest of all."
+      ],
       "signals": {
         "wikipedia": {
           "views": 1496,
@@ -317,7 +384,10 @@
       "tip": "Look up: the ceiling is the surprise.",
       "area": "Great George Street",
       "duration": 0.5,
-      "price": [0, 0],
+      "price": [
+        0,
+        0
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Morning",
       "reservation": "Usually not needed",
@@ -330,14 +400,23 @@
         "url": "https://www.tripadvisor.com/Search?q=St.%20Dunstan's%20Basilica%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Spiritual", "Architecture"],
+      "experienceTypes": [
+        "Spiritual",
+        "Architecture"
+      ],
       "whyVisit": [
         "Tall twin spires of pale stone that you can see from all over the harbour, with a bright fan-vaulted ceiling inside.",
         "The finest building in the city after Province House."
       ],
-      "visitFlow": ["Step in quietly.", "Look for the rose window."],
+      "visitFlow": [
+        "Step in quietly.",
+        "Look for the rose window."
+      ],
       "bestFor": "Visitors interested in sacred places and architecture and design",
-      "tradeoffs": ["Open between services.", "Look up: the ceiling is the surprise."],
+      "tradeoffs": [
+        "Open between services.",
+        "Look up: the ceiling is the surprise."
+      ],
       "signals": {
         "wikipedia": {
           "views": 4611,
@@ -360,7 +439,10 @@
       "tip": "Come at sunset with an ice cream.",
       "area": "Waterfront",
       "duration": 1,
-      "price": [0, 0],
+      "price": [
+        0,
+        0
+      ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
       "bestTime": "Sunset",
       "reservation": "Usually not needed",
@@ -373,15 +455,34 @@
         "url": "https://www.tripadvisor.com/Search?q=Victoria%20Park%20boardwalk%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Nature", "History"],
+      "experienceTypes": [
+        "Nature",
+        "History"
+      ],
       "whyVisit": [
         "A wooden walk along the harbour, past old cannon, a white mansion and people flying kites.",
         "Where locals go in the evening."
       ],
-      "visitFlow": ["Walk the boardwalk.", "Sit by the old battery."],
+      "visitFlow": [
+        "Walk the boardwalk.",
+        "Sit by the old battery."
+      ],
       "bestFor": "Visitors interested in landscapes and wildlife and history and context",
-      "tradeoffs": ["Windy in spring and autumn.", "Come at sunset with an ice cream."],
-      "wiki": "Victoria Park, Charlottetown"
+      "tradeoffs": [
+        "Windy in spring and autumn.",
+        "Come at sunset with an ice cream."
+      ],
+      "wiki": "Victoria Park, Charlottetown",
+      "signals": {
+        "wikipedia": {
+          "views": 1203,
+          "period": "202512-202611",
+          "title": "Victoria Park, Charlottetown",
+          "url": "https://en.wikipedia.org/wiki/Victoria_Park%2C_Charlottetown",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q7926907"
     },
     {
       "id": "charlottetown-water-prince",
@@ -395,7 +496,10 @@
       "tip": "Come at three in the afternoon.",
       "area": "Water Street",
       "duration": 1.25,
-      "price": [20, 55],
+      "price": [
+        20,
+        55
+      ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
       "bestTime": "Late lunch",
       "reservation": "Usually not needed",
@@ -409,17 +513,28 @@
         "url": "https://www.tripadvisor.com/Search?q=Water%20Prince%20Corner%20Shop%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Food"],
+      "experienceTypes": [
+        "Food"
+      ],
       "whyVisit": [
         "A little blue corner shop that turned into the town's favourite place for lobster and chowder.",
         "Simple, fresh and sure."
       ],
-      "visitFlow": ["Order the chowder first.", "Then the lobster."],
+      "visitFlow": [
+        "Order the chowder first.",
+        "Then the lobster."
+      ],
       "bestFor": "Visitors interested in regional food",
-      "tradeoffs": ["Warm months only, with a line at dinner.", "Come at three in the afternoon."],
+      "tradeoffs": [
+        "Warm months only, with a line at dinner.",
+        "Come at three in the afternoon."
+      ],
       "venueType": "restaurant",
       "cuisine": "Seafood",
-      "mustOrder": ["A lobster roll", "Seafood chowder"],
+      "mustOrder": [
+        "A lobster roll",
+        "Seafood chowder"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
@@ -439,7 +554,10 @@
       "tip": "Sit at the bar and ask which bay each oyster is from.",
       "area": "Sydney Street",
       "duration": 1.75,
-      "price": [35, 80],
+      "price": [
+        35,
+        80
+      ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
       "bestTime": "Dinner",
       "reservation": "Book ahead in summer",
@@ -452,12 +570,17 @@
         "url": "https://www.tripadvisor.com/Search?q=Claddagh%20Oyster%20House%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Food"],
+      "experienceTypes": [
+        "Food"
+      ],
       "whyVisit": [
         "A smart room for island oysters, opened while you watch, with fish and steak to follow.",
         "Oysters from a few kilometres away."
       ],
-      "visitFlow": ["Try three kinds.", "Add mussels."],
+      "visitFlow": [
+        "Try three kinds.",
+        "Add mussels."
+      ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
         "The priciest seafood in town.",
@@ -465,7 +588,10 @@
       ],
       "venueType": "restaurant",
       "cuisine": "Oysters and fish",
-      "mustOrder": ["Island oysters on ice", "Mussels"],
+      "mustOrder": [
+        "Island oysters on ice",
+        "Mussels"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
@@ -485,7 +611,10 @@
       "tip": "One of the best choices in winter, when much else is closed.",
       "area": "Sydney Street",
       "duration": 1.5,
-      "price": [20, 42],
+      "price": [
+        20,
+        42
+      ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
       "bestTime": "Dinner",
       "reservation": "Usually not needed",
@@ -498,12 +627,17 @@
         "url": "https://www.tripadvisor.com/Search?q=The%20Gahan%20House%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Food"],
+      "experienceTypes": [
+        "Food"
+      ],
       "whyVisit": [
         "A brewpub in a brick house that was once a convent school, warm and busy all year.",
         "Good food in any season."
       ],
-      "visitFlow": ["Try the tasting tray.", "Order fish and chips."],
+      "visitFlow": [
+        "Try the tasting tray.",
+        "Order fish and chips."
+      ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
         "Loud at weekends.",
@@ -511,7 +645,10 @@
       ],
       "venueType": "restaurant",
       "cuisine": "Brewpub",
-      "mustOrder": ["Fish and chips", "A house ale"],
+      "mustOrder": [
+        "Fish and chips",
+        "A house ale"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
@@ -531,7 +668,10 @@
       "tip": "Good when everyone wants something different.",
       "area": "Harbour",
       "duration": 1,
-      "price": [10, 28],
+      "price": [
+        10,
+        28
+      ],
       "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
       "bestTime": "Lunch",
       "reservation": "Usually not needed",
@@ -545,12 +685,17 @@
         "url": "https://www.tripadvisor.com/Search?q=Founders'%20Food%20Hall%2C%20Charlottetown"
       },
       "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
-      "experienceTypes": ["Food"],
+      "experienceTypes": [
+        "Food"
+      ],
       "whyVisit": [
         "Small local kitchens under one roof by the cruise dock, with tables looking out to the water.",
         "Lunch without a debate."
       ],
-      "visitFlow": ["Walk around once.", "Eat by the window."],
+      "visitFlow": [
+        "Walk around once.",
+        "Eat by the window."
+      ],
       "bestFor": "Visitors interested in regional food",
       "tradeoffs": [
         "Stalls change from year to year.",
@@ -559,7 +704,10 @@
       "pinApproximate": true,
       "venueType": "food-area",
       "cuisine": "Food hall",
-      "mustOrder": ["Potato fudge", "Dumplings or a lobster roll"],
+      "mustOrder": [
+        "Potato fudge",
+        "Dumplings or a lobster roll"
+      ],
       "dietary": {
         "halal": "unverified",
         "vegetarian": "unverified",
