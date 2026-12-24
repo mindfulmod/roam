@@ -104,6 +104,13 @@ test('on a small phone the picker fits, and every button is big enough', async (
     viewport: { width: 320, height: 568 },
   });
   await page.click('.fc-mine');
+  const cut = await page.evaluate(
+    () =>
+      document.querySelector('.modal').getBoundingClientRect().top +
+      8 -
+      document.querySelector('.fc-pick h2').getBoundingClientRect().top,
+  );
+  assert.ok(cut <= 0, 'the title is cut off at the top of the sheet');
   for (const t of ['Ready made', 'Hair', 'Behind']) {
     await page.click(`.fc-tabs button:text-is("${t}")`);
     const r = await page.evaluate(() => ({
