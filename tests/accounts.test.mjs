@@ -132,7 +132,7 @@ test('an invite link: made by a member, opened by a friend who joins, and then u
   assert.match(await sam.locator('.acct-welcome .soc-top').innerText(), /You and Am are friends/);
   assert.equal(await sam.locator('.acct-steps li').count(), 3);
   assert.ok(
-    !sam.url().includes(link.split('/join/')[1].split('?')[0]),
+    !sam.url().includes(link.split('#/join/')[1].split('?')[0]),
     'the invite code stayed in the address bar',
   );
   // The optional profile bits save as they are typed in.

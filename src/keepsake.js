@@ -360,6 +360,104 @@ function ksCover(g, img, x, y, w, h, r = 18) {
   g.restore();
 }
 
+// Photo corners, as in an album: a photo sits in four of them, each with the orange line.
+function ksMount(g, x, y, w, h, s = 30) {
+  const out = s / 6;
+  g.save();
+  g.lineWidth = s / 11;
+  for (const [cx, cy, a, b] of [
+    [x - out, y - out, 1, 1],
+    [x + w + out, y - out, -1, 1],
+    [x + w + out, y + h + out, -1, -1],
+    [x - out, y + h + out, 1, -1],
+  ]) {
+    const line = (k) => {
+      g.beginPath();
+      g.moveTo(cx + a * s * k, cy);
+      g.lineTo(cx, cy + b * s * k);
+    };
+    line(1.25);
+    g.lineTo(cx, cy);
+    g.closePath();
+    g.fillStyle = KS_INK;
+    g.fill();
+    line(0.92);
+    g.strokeStyle = KS_ORANGE;
+    g.stroke();
+  }
+  g.restore();
+}
+const ksPhoto = (g, img, x, y, w, h, s) => {
+  ksCover(g, img, x, y, w, h, 0);
+  ksMount(g, x, y, w, h, s);
+};
+// A torn-out block of postage stamps on asphalt: `paper` punched with half-round holes all round.
+function ksPunched(g, X, Y, w0, h0, paper) {
+  const r = 6,
+    [x, y, w, h] = [X + 12, Y + 12, w0 - 24, h0 - 24],
+    walk = (len) => len / Math.round(len / 21);
+  g.save();
+  g.fillStyle = KS_INK;
+  g.fillRect(X, Y, w0, h0);
+  g.beginPath();
+  g.rect(x, y, w, h);
+  for (let i = 0, d = walk(w); i <= Math.round(w / d); i++)
+    for (const cy of [y, y + h]) {
+      g.moveTo(x + d * i + r, cy);
+      g.arc(x + d * i, cy, r, 0, Math.PI * 2, true);
+    }
+  for (let i = 1, d = walk(h); i < Math.round(h / d); i++)
+    for (const cx of [x, x + w]) {
+      g.moveTo(cx + r, y + d * i);
+      g.arc(cx, y + d * i, r, 0, Math.PI * 2, true);
+    }
+  g.clip('evenodd');
+  g.fillStyle = paper;
+  g.fillRect(x, y, w, h);
+  g.restore();
+}
+// The countries' own patterns side by side, pale on the paper (landHtml in src/app/12-city.js does
+// it on a page). `size` is how much bigger than there.
+async function ksLand(p, countries, x, y, w, h, size = 3, much = 0.2) {
+  const list = [...new Set(countries)].slice(0, 4),
+    each = w / list.length;
+  for (const [i, land] of list.entries()) {
+    const img = await wuImg(landUrl(land));
+    if (!img) continue;
+    const tile = ksCanvas(img.width, img.height, size, 'transparent').cv,
+      { g } = p;
+    tile.getContext('2d').drawImage(img, 0, 0, img.width, img.height);
+    g.save();
+    g.globalAlpha = much;
+    g.fillStyle = g.createPattern(tile, 'repeat');
+    g.fillRect(x + each * i, y, each, h);
+    g.restore();
+  }
+}
+// The logo and the name, as in the app's top bar, ending at x (or centred on it).
+function ksLogo(p, x, y, size = 26, align = 'right') {
+  const { g } = p,
+    [a, b] = ['tandem', 'roads'],
+    paths = [...($('.brandmark')?.querySelectorAll('path') || [])].map((e) => e.getAttribute('d')),
+    m = size * 1.5;
+  ksFont(g, size, 700);
+  const wa = g.measureText(a).width;
+  ksFont(g, size, 400);
+  const all = m + size * 0.2 + wa + g.measureText(b).width,
+    left = align === 'right' ? x - all : x - all / 2;
+  g.save();
+  g.translate(left, y + size * 0.12 - m * 0.8);
+  g.scale(m / 512, m / 512);
+  paths.forEach((d, i) => {
+    g.fillStyle = i ? '#e7764b' : KS_INK;
+    g.fill(new Path2D(d));
+  });
+  g.restore();
+  const tx = left + m + size * 0.2;
+  ksText(g, a, tx, y, size, { weight: 700 });
+  ksText(g, b, tx + wa, y, size, { weight: 400 });
+}
+
 // The winding road with every city on it, from y down. Returns how tall it is; with `p` null it
 // only measures. Cities that do not fit are counted at the end.
 const KS_LABEL = 46;
@@ -455,6 +553,14 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
     p = ksCanvas(W, H, scale, KS_CREAM),
     { g } = p,
     w = W - 2 * M;
+  await ksLand(
+    p,
+    k.cities.map((x) => x.c.country),
+    0,
+    0,
+    W,
+    H,
+  );
   // The name of the trip, and when.
   const head = ksFit(g, k.title, w, 2, 88, 52);
   let y = 44;
@@ -475,7 +581,7 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
     windY = H - foot - windH,
     boxH = windY - y - 6;
   // Photos beside a page of stamps: the photo nearest a tile's shape takes that tile.
-  const gap = 14,
+  const gap = 24,
     tiles = [],
     half = (boxH - gap) / 2;
   let stamps;
@@ -505,20 +611,14 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
     // The first photo is the cover: it keeps the big tile.
     const img = t === tiles[0] ? left[0] : left.reduce((a, b) => (off(b) < off(a) ? b : a));
     left.splice(left.indexOf(img), 1);
-    ksCover(g, img, ...t);
+    ksPhoto(g, img, ...t);
   }
-  g.beginPath();
-  g.roundRect(...stamps, 18);
-  g.fillStyle = '#fffdf8';
-  g.fill();
-  g.strokeStyle = '#e4dccd';
-  g.lineWidth = 2;
-  g.stroke();
-  await ksStamps(p, k.cities, stamps[0] + 12, stamps[1] + 12, stamps[2] - 24, stamps[3] - 24);
+  ksPunched(g, ...stamps, '#fffdf8');
+  await ksStamps(p, k.cities, stamps[0] + 20, stamps[1] + 20, stamps[2] - 40, stamps[3] - 40);
   await ksWind(p, k, M, windY, w, plan);
   if (k.cities.length > n)
     ksText(g, `and ${k.cities.length - n} more`, M, H - 24, 24, { color: KS_SOFT });
-  ksText(g, 'Tandem Roads', W - M, H - 22, 22, { weight: 700, color: KS_ORANGE, align: 'right' });
+  ksLogo(p, W - M, H - 20, 25);
   return p.cv;
 }
 
@@ -540,7 +640,7 @@ const ksPageH = () => {
 };
 const ksPage = () => ksCanvas(KS_BOOK_W, ksPageH(), 1, '#ffffff');
 // Rows of whole photos, as big as fit in w x h. Nothing is cut off. Returns a box for each.
-function ksRows(shots, w, h, gap = 16) {
+function ksRows(shots, w, h, gap = 30) {
   const n = shots.length,
     asp = shots.map((i) => i.width / i.height);
   let best = null;
@@ -674,7 +774,7 @@ function ksPages(k) {
       for (const [i, id] of ids.entries()) {
         const img = await ksShot(id),
           [bx, by, bw, bh] = lay.boxes[i];
-        if (img) ksCover(p.g, img, M + bx, y + by, bw, bh, 12);
+        if (img) ksPhoto(p.g, img, M + bx, y + by, bw, bh, 34);
       }
     });
     return lay.h;
@@ -714,8 +814,9 @@ function ksLine(p, l, y) {
     x = KS_M + 150;
   if (l.at) {
     ksText(g, l.at, KS_M, y + 34, 28, { color: KS_SOFT });
+    // A milestone beside each place.
     g.beginPath();
-    g.arc(KS_M + 116, y + 24, 8, 0, Math.PI * 2);
+    g.roundRect(KS_M + 107, y + 12, 18, 22, [9, 9, 2, 2]);
     g.fillStyle = KS_ORANGE;
     g.fill();
   }
@@ -749,16 +850,19 @@ async function ksPageCover(k, keep) {
     all = ksAllPhotos(k),
     id = [k.cover, ...ksPicturePics(k), ...all].find((x) => keep.has(x)),
     img = id && (await ksShot(id)),
-    main = k.cities.slice().sort((a, b) => b.n - a.n)[0];
+    main = k.cities.slice().sort((a, b) => b.n - a.n)[0],
+    lands = k.cities.map((x) => x.c.country);
   let y;
   if (img) {
     y = Math.round(H * 0.56);
+    await ksLand(p, lands, 0, y, W, H - y, 3, 0.18);
     ksCover(g, img, 0, 0, W, y, 0);
   } else {
     // No photo: the stamps stand in for it.
     y = Math.round(H * 0.5);
     g.fillStyle = KS_CREAM;
     g.fillRect(0, 0, W, y);
+    await ksLand(p, lands, 0, 0, W, y);
     await ksStamps({ ...p, paper: KS_CREAM }, k.cities, M, M, w, y - 2 * M);
   }
   if (main) await ksFoot(p, main.c);
@@ -814,7 +918,7 @@ function ksMap(p, k, x, y, w, h) {
     been = new Set(raw.map((c) => SOC_WORLD[c.country] || c.country));
   g.save();
   g.beginPath();
-  g.roundRect(x, y, w, h, 18);
+  g.rect(x, y, w, h);
   g.clip();
   g.fillStyle = '#dde8ea';
   g.fillRect(x, y, w, h);
@@ -892,6 +996,23 @@ function ksMap(p, k, x, y, w, h) {
     g.fillText(C[id].name, spot[0], spot[1] + 28);
   }
   g.restore();
+  // The measured frame of a printed map, light and dark by turns.
+  const f = 11,
+    turns = (len) => 2 * Math.round(len / 52) + 1;
+  g.save();
+  g.fillStyle = '#fff';
+  g.strokeStyle = KS_INK;
+  g.lineWidth = 2;
+  for (const at of [y, y + h - f]) g.fillRect(x, at, w, f);
+  for (const at of [x, x + w - f]) g.fillRect(at, y, f, h);
+  g.fillStyle = KS_INK;
+  for (let i = 0, n = turns(w); i < n; i += 2)
+    for (const at of [y, y + h - f]) g.fillRect(x + (w / n) * i, at, w / n, f);
+  for (let i = 0, n = turns(h); i < n; i += 2)
+    for (const at of [x, x + w - f]) g.fillRect(at, y + (h / n) * i, f, h / n);
+  g.strokeRect(x + 1, y + 1, w - 2, h - 2);
+  g.strokeRect(x + f, y + f, w - 2 * f, h - 2 * f);
+  g.restore();
 }
 async function ksPageEnd(k, we) {
   const p = ksPage(),
@@ -900,7 +1021,23 @@ async function ksPageEnd(k, we) {
     w = W - 2 * M,
     main = k.cities.at(-1);
   ksText(g, we === 'we' ? 'Our stamps' : 'My stamps', M, M + 72, 84, { weight: 700, show: true });
-  await ksStamps(p, k.cities, M, M + 130, w, H - M - 130 - 640, 16);
+  // A block of stamps on the country's own paper.
+  const sheet = [M, M + 130, w, H - M - 130 - 620];
+  await ksLand(
+    p,
+    k.cities.map((x) => x.c.country),
+    0,
+    0,
+    W,
+    H,
+    3,
+    0.14,
+  );
+  ksPunched(g, ...sheet, '#fffdf8');
+  g.strokeStyle = KS_INK;
+  g.lineWidth = 3;
+  g.strokeRect(sheet[0] + 40, sheet[1] + 40, sheet[2] - 80, sheet[3] - 80);
+  await ksStamps(p, k.cities, M + 56, M + 186, w - 112, sheet[3] - 112, 16);
   const y = H - 480;
   k.sums.forEach(([n, word], i) => {
     const x = M + (w / 3) * i;
@@ -908,7 +1045,7 @@ async function ksPageEnd(k, we) {
     ksText(g, word, x, y + 48, 34, { color: KS_SOFT });
   });
   if (main) await ksFoot(p, main.c);
-  ksText(g, 'Made with Tandem Roads', W / 2, H - 24, 22, { color: KS_SOFT, align: 'center' });
+  ksLogo(p, W / 2, H - 16, 26, 'center');
   return p.cv;
 }
 // Pages to write on, for a folded booklet: its pages come in fours.

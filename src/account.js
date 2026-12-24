@@ -309,7 +309,7 @@ function renderJoin(code, params) {
   if (!BK.on) return acctOff();
   if (!acctInviteCode(code)) {
     $('#app').innerHTML =
-      `<div class="wrap"><div class="empty">${icon('link')}<h2>This invite link is not complete.</h2><p>Part of it may have been cut off. Ask your friend to send it again.</p><a class="btn" href="#/">Explore places</a></div></div>`;
+      `<div class="wrap"><div class="empty drawn">${scene('lost')}<h2>This invite link is not complete.</h2><p>Part of it may have been cut off. Ask your friend to send it again.</p><a class="btn" href="#/">Explore places</a></div></div>`;
     return;
   }
   // Already signed in: ask first. Any page could send you here, and using a link makes whoever made
@@ -627,7 +627,7 @@ async function acctMakeInvite() {
   if (btn) btn.disabled = false;
   if (!r.ok || !acctInviteCode(r.data)) return toast(bkProblem(r));
   const first = acctFromName(String(ACCT?.me?.name || '').split(/\s+/)[0]),
-    link = `${location.origin}${location.pathname}#/join/${r.data}${first ? '?from=' + encodeURIComponent(first) : ''}`;
+    link = linkTo('join', `#/join/${r.data}${first ? '?from=' + encodeURIComponent(first) : ''}`);
   acctForget();
   showModal(
     `<div class="modalcontent acct-invite"><h2 id="modal-heading">Your invite link</h2><p class="lead">${note ? `For ${esc(note)}. ` : ''}It works once, until ${esc(acctDate(Date.now() + 14 * 864e5, false))}. This is the only time it is shown, so send it now.</p><div class="field"><label for="acct-link">Invite link</label><input id="acct-link" readonly value="${esc(link)}"></div><div class="actions">${navigator.share ? `<button class="btn" data-action="acct-share-invite">${icon('share')} Send it</button>` : ''}<button class="btn ${navigator.share ? 'ghost' : ''}" data-action="acct-copy-invite">${icon('link')} Copy</button></div><p class="soc-fine">If it is lost, stop it under Account, Friends, and make a new one.</p></div>`,

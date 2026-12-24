@@ -636,7 +636,7 @@ test('with no signal the app still opens, and the log and the trip’s cities st
   await page.waitForSelector('.citypage, .city-page, h1');
   assert.doesNotMatch(
     await page.innerText('#app'),
-    /didn’t load/,
+    /didn’t load|No signal here/,
     'the trip city did not open offline',
   );
   assert.deepEqual(page.errors, []);

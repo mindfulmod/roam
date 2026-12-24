@@ -85,6 +85,11 @@ const PATIENCE = 3000;
 async function page(r) {
   const net = fetch(r).catch(() => null),
     first = await Promise.race([net, new Promise((ok) => setTimeout(ok, PATIENCE))]);
+  // The small pages links go by (/trip/japan/, /join/): with no signal, straight on to the app. The
+  // part after the # comes along by itself.
+  const home = self.registration.scope;
+  if (!first && !['', 'index.html'].includes(r.url.split(/[?#]/)[0].slice(home.length)))
+    return Response.redirect(home);
   return (
     first ||
     (await caches.match('index.html', { cacheName: SHELL })) ||
