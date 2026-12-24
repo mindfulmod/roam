@@ -72,6 +72,11 @@ function loadCity(id) {
       ([d]) => {
         if (d && !job.done) mergeCity(id, d);
         job.done = true;
+        // Something typed at home before this city was here looks again, now with its places.
+        if (searchIndex && !placesDone) {
+          searchIndex = null;
+          typedAgain();
+        }
       },
       (e) => {
         job.failed = true;
