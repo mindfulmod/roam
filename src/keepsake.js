@@ -1,8 +1,9 @@
 // A finished trip to keep or give: one picture of it, and a small book to print.
 //   The picture (8 x 10): the trip's name, up to four of your photos, its stamps, and one road that
 //     winds down the page through every city, each city's drawn skyline standing on it.
-//   The book: a cover, the way you went on a map, the days with their photos, places and notes, and
-//     the stamps. As a PDF whose pages are half a sheet of the paper sold where you live, or laid
+//     The small things you spotted on the way are stuck between the two.
+//   The book: a cover, the way you went on a map, the days with their photos, places, notes and what
+//     you spotted, and the stamps. As a PDF whose pages are half a sheet of the paper sold where you live, or laid
 //     out two to a side so a home printer's sheets fold into a booklet.
 // Everything is drawn on this phone and saved as a file; nothing is sent anywhere. Only your own
 // photos are used, never the guide's: those need a credit beside them. Photos hidden on a shared trip
@@ -41,7 +42,8 @@ function ksFromStory(m) {
     mineOnly = Boolean(st.shared) && !keep.all,
     ours = (x) => !mineOnly || (x.by?.id || x.by) === me,
     hidden = new Set(m.stops.flatMap((s) => s.photos.filter((x) => x.hidden).map((x) => x.id))),
-    inStory = new Set(m.stops.flatMap((s) => s.photos.filter(ours).map((x) => x.id)));
+    inStory = new Set(m.stops.flatMap((s) => s.photos.filter(ours).map((x) => x.id))),
+    spotted = spStoryDays(m);
   const days = m.days.map((d) => {
     const stops = d.rows.filter((r) => !r.leg),
       all = st.dayPhotos?.[d.date] || stops.flatMap((s) => s.photos.filter(ours).map((x) => x.id));
@@ -58,6 +60,7 @@ function ksFromStory(m) {
         note: mineOnly ? s.myNote : s.note,
       })),
       photos: all.filter((x) => PHOTO[x]?.own && !hidden.has(x)),
+      spots: keep.spots ? spotted[d.i] || [] : [],
     };
   });
   const cities = m.cityIds.filter(validCity).map((cid) => {
@@ -88,6 +91,8 @@ function ksFromStory(m) {
     people,
     shared: Boolean(st.shared),
     all: keep.all,
+    // Whether there is anything to ask about, shown or not.
+    spotted: Object.keys(spotted).length > 0,
     cover: st.cover,
     chosen: inStory,
     sums: [
@@ -146,6 +151,16 @@ function ksPicturePics(k) {
     }
   for (let i = 0; i < 9; i++) for (const { l } of from) take(l[i]);
   return out.slice(0, KS_PICS);
+}
+
+// What you spotted, as drawings: they come with the cities' details, so only after ksReady.
+const ksSpots = (d) => (d.spots || []).map(spById).filter(Boolean);
+// The picture's few: one from each day, then the rest in turn.
+function ksPictureSpots(k, most = 7) {
+  const days = k.days.map(ksSpots),
+    out = [];
+  for (let i = 0; days.some((l) => l[i]); i++) for (const l of days) if (l[i]) out.push(l[i]);
+  return out.slice(0, most);
 }
 
 // ------------------------------------------------------------------------------ drawing helpers
@@ -360,6 +375,33 @@ function ksCover(g, img, x, y, w, h, r = 18) {
   g.restore();
 }
 
+// A drawing on its cream tile, cut out with a white edge like a sticker. (x, y) is its middle.
+async function ksSticker(p, s, x, y, size, tilt = 0) {
+  const px = Math.round(size * 0.88 * p.k),
+    img = await ksSvg(
+      spArt(s).replace(
+        '<svg ',
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" `,
+      ),
+    );
+  if (!img) return;
+  const { g } = p,
+    half = size / 2,
+    tile = (grow, color) => {
+      g.beginPath();
+      g.roundRect(-half - grow, -half - grow, size + 2 * grow, size + 2 * grow, size * 0.16 + grow);
+      g.fillStyle = color;
+      g.fill();
+    };
+  g.save();
+  g.translate(x, y);
+  g.rotate((tilt * Math.PI) / 180);
+  tile(size * 0.06 + 1.5, '#cfc3b0');
+  tile(size * 0.06, '#ffffff');
+  tile(0, '#f1e6d3');
+  g.drawImage(img, -half * 0.88, -half * 0.88, size * 0.88, size * 0.88);
+  g.restore();
+}
 // Photo corners, as in an album: a photo sits in four of them, each with the orange line.
 function ksMount(g, x, y, w, h, s = 30) {
   const out = s / 6;
@@ -571,15 +613,17 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
   y += 50;
   ksText(g, [k.when, ...ksSums(k)].join('  ·  '), M, y, 30, { color: KS_SOFT });
   y += 34;
-  const foot = 50,
+  const found = ksPictureSpots(k),
+    strip = found.length ? 124 : 0,
+    foot = 50,
     shots = (await Promise.all(ids.map(ksShot))).filter(Boolean),
     n = Math.min(k.cities.length, 15),
     // The more photos, the more of the page they get.
-    room = (H - y - foot) * (shots.length ? 0.6 : 0.72),
+    room = (H - y - foot - strip) * (shots.length ? 0.6 : 0.72),
     plan = ksWindPlan(n, w, room),
     windH = plan.pitch * plan.rows,
     windY = H - foot - windH,
-    boxH = windY - y - 6;
+    boxH = windY - y - 6 - strip;
   // Photos beside a page of stamps: the photo nearest a tile's shape takes that tile.
   const gap = 24,
     tiles = [],
@@ -616,6 +660,17 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
   ksPunched(g, ...stamps, '#fffdf8');
   await ksStamps(p, k.cities, stamps[0] + 20, stamps[1] + 20, stamps[2] - 40, stamps[3] - 40);
   await ksWind(p, k, M, windY, w, plan);
+  // Stickers side by side under the photos, no two at the same angle.
+  const every = Math.min(w / Math.max(found.length, 1), 150);
+  for (const [i, s] of found.entries())
+    await ksSticker(
+      p,
+      s,
+      W / 2 + (i - (found.length - 1) / 2) * every,
+      y + boxH + 74,
+      92,
+      [-5, 3, -2, 6, -4, 2, 5][i],
+    );
   if (k.cities.length > n)
     ksText(g, `and ${k.cities.length - n} more`, M, H - 24, 24, { color: KS_SOFT });
   ksLogo(p, W - M, H - 20, 25);
@@ -715,6 +770,15 @@ function ksPages(k) {
       note.forEach((t) => lines.push({ t, h: 43 }));
       if (lines.length) lines.at(-1).h += 18;
     }
+    // What you spotted that day: stickers with their names, five to a row, after the places.
+    const found = ksSpots(d),
+      each = w / 5;
+    ksFont(g, 25, 600);
+    for (let i = 0; i < found.length; i += 5) {
+      const row = found.slice(i, i + 5).map((s) => ({ s, name: ksWrap(g, s.name, each - 22, 3) })),
+        deep = Math.max(...row.map((x) => x.name.length));
+      lines.push({ row, each, h: 190 + deep * 31 });
+    }
     const textH = lines.reduce((a, l) => a + l.h, 0),
       headH = 176;
     // A day joins the page before it if it fits there whole: a quiet one after anything, one with
@@ -809,9 +873,17 @@ function ksDayHead(p, d, y, w) {
     ksText(g, word, x, y + 70, 34, { weight: 700, color: KS_ORANGE });
   }
 }
-function ksLine(p, l, y) {
+async function ksLine(p, l, y) {
   const { g } = p,
     x = KS_M + 150;
+  if (l.row) {
+    for (const [i, { s, name }] of l.row.entries()) {
+      const cx = KS_M + l.each * i + 78;
+      await ksSticker(p, s, cx, y + 88, 136, [-3, 2, -2, 3, -1][i]);
+      name.forEach((t, j) => ksText(g, t, cx - 72, y + 202 + j * 31, 25, { weight: 600 }));
+    }
+    return;
+  }
   if (l.at) {
     ksText(g, l.at, KS_M, y + 34, 28, { color: KS_SOFT });
     // A milestone beside each place.
@@ -1225,6 +1297,10 @@ function ksSheetHtml() {
       ? `<label class="ks-all"><input type="checkbox" data-ks-all${k.all ? ' checked' : ''}><span>Everyone’s photos and notes<small>${k.all ? 'Ask them before you give it away.' : 'Only yours for now.'}</small></span></label>`
       : ''
   }${
+    k.spotted
+      ? `<label class="ks-all"><input type="checkbox" data-ks-spots${wuGet(k.id).keep.spots ? ' checked' : ''}><span>Small things you spotted</span></label>`
+      : ''
+  }${
     all.length
       ? `<div class="ks-pick"><h3>Photos<small>${book ? '' : `up to ${KS_PICS}`}</small></h3><div class="ks-strip" role="group" aria-label="Photos to use">${all
           .map(
@@ -1286,10 +1362,14 @@ function ksAgain() {
     y = modal.scrollTop,
     x = $('.ks-strip')?.scrollLeft || 0,
     tall = $('.ks-stage').offsetHeight,
-    at = document.activeElement?.closest?.('.ks-sheet [data-action], [data-ks-all]'),
+    at = document.activeElement?.closest?.(
+      '.ks-sheet [data-action], [data-ks-all], [data-ks-spots]',
+    ),
     find = at?.dataset.action
       ? `[data-action="${at.dataset.action}"]${at.dataset.id ? `[data-id="${CSS.escape(at.dataset.id)}"]` : ''}`
-      : '[data-ks-all]';
+      : at?.matches('[data-ks-spots]')
+        ? '[data-ks-spots]'
+        : '[data-ks-all]';
   ksNow.urls.splice(0).forEach((u) => URL.revokeObjectURL(u));
   ksNow.pages = [];
   ksNow.pic = null;
@@ -1356,8 +1436,12 @@ document.addEventListener('click', async (e) => {
   } else if (a === 'ks-fold') ksHand(await ksBookFile(true), ksName('-to-fold.pdf'), false);
 });
 document.addEventListener('change', (e) => {
-  if (!e.target.matches?.('[data-ks-all]') || !ksNow) return;
+  if (!e.target.matches?.('[data-ks-all], [data-ks-spots]') || !ksNow) return;
   const on = e.target.checked;
+  if (e.target.matches('[data-ks-spots]')) {
+    wuSet(ksNow.k.id, (v) => (v.keep.spots = on));
+    return ksAgain();
+  }
   // Photos chosen for the picture were chosen from the others: start that choice afresh.
   wuSet(ksNow.k.id, (v) => Object.assign(v.keep, { all: on, pic: null }));
   ksAgain();
