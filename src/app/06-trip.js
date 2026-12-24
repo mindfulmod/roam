@@ -696,6 +696,7 @@ function tripShareTab() {
 }
 function renderTrip() {
   headerActive('trip');
+  if (asOpen()) return;
   const wait = () =>
     location.hash.startsWith('#/trip') && !$('.trippage') && ($('#app').innerHTML = loadingPage());
   if (!withCities(S.trip, renderTrip, wait)) return;
@@ -713,7 +714,7 @@ function renderTrip() {
   else tpPull();
   if (!S.trip.length) {
     $('#app').innerHTML =
-      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button>${S.past.length ? `<a class="btn ghost" href="#/calendar/all">${icon('calendar')} Trips you took</a>` : ptAddBtn('Add trips you took', 'ghost')}</div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}${weekTiles()}<h2 class="trip-or">Or a longer, ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 2).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(2).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
+      `<div class="wrap trippage">${bar}<div class="pagehead"><div><h1>${bar ? 'Plan a trip' : 'Your trip'}</h1></div>${tpLeafHtml()}</div><div class="actions trip-start"><button class="btn" data-action="choose-cities">${icon('plus')} Choose my own cities</button>${S.past.length ? `<a class="btn ghost" href="#/calendar/all">${icon('calendar')} Trips you took</a>` : ptAddBtn('Add trips you took', 'ghost')}</div>${hsBringHtml()}${tpTrips().some((t) => t.logged) ? '' : tpExampleHtml()}<div class="home-more">${weekendLink()}</div>${weekTiles()}<h2 class="trip-or">Or a longer, ready-made trip</h2><div class="starter-grid">${TEMPLATES.slice(0, 2).map(starterCard).join('')}</div><details class="trip-more"><summary>More ready-made trips ${icon('down')}</summary><div class="starter-grid">${TEMPLATES.slice(2).map(starterCard).join('')}</div></details><button class="inline-link trip-import" data-action="import">${icon('upload')}Open a copy of a trip</button>${kpLastSlot()}${footer()}</div>`;
     kpLastFill();
     return;
   }

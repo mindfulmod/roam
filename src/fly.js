@@ -248,7 +248,7 @@ function flRedraw() {
 // Ready to go: one row, opened before the first flight abroad.
 function flReadyRow() {
   const c = C[S.trip[0]];
-  if (!c || c.country === enHome()) return null;
+  if (!c || c.country === enHome() || gwLand() !== null) return null;
   return {
     id: 'airport',
     ico: 'plane',
@@ -263,7 +263,7 @@ function flTodayButton(d, i) {
   const fly = d.to && /flight|plane/i.test(d.leg?.mode || '');
   if (!(i === 0 && !d.to) && !fly) return '';
   const c = d.to || d.city;
-  if (i === 0 && !d.to && c.country === enHome()) return '';
+  if (i === 0 && !d.to && (c.country === enHome() || gwLand() !== null)) return '';
   const side = fly ? 'out' : 'in',
     from = fly ? d.city.id : '';
   return `<button class="btn light small rd-staybtn" data-action="fl-open" data-side="${side}" data-id="${c.id}" data-from="${from}">${icon('plane')} Airport steps</button>`;
