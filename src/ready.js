@@ -24,6 +24,7 @@ const RD_DUE = {
   ride: 14,
   book: 30,
   seats: 30,
+  pass: 14,
   insurance: 21,
   drive: 21,
   medicine: 14,
@@ -123,7 +124,7 @@ function rdItems() {
   // the car (src/weekend.js).
   const flights = tkFlights(),
     [wayIco, wayName, wayWhen] = gwRow();
-  add('flights', wayIco, wayName, tkWay()[flights] || wayWhen, '', flights === 'both');
+  add('flights', wayIco, wayName, tkWay()[flights] || wayWhen, roFlyHomeHtml(), flights === 'both');
   if (gwLand() !== null) rows.at(-1).due = 28;
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
@@ -169,6 +170,9 @@ function rdItems() {
       `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}${typeof bwTickets === 'function' && bwTickets().length ? bwTicketList(bwTickets()) : ''}`,
     );
   }
+  // What the parks on the trip charge, or that they are free on its dates (src/roads.js).
+  const pass = roReadyRow();
+  if (pass) rows.push(pass);
   // Travel insurance for this trip: what home pays, care costs, what to cover (src/insure.js).
   rows.push(isReadyRow());
   const clinic = [...k].filter(([, g]) =>
@@ -505,6 +509,8 @@ function rdMoment(here, d, i, date, arriving) {
   if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
   // A timed entry too early to reach from the stay that morning (src/nextup.js).
   put(true, 'moon', 'Sleep nearer', nuNearHtml(date));
+  // Park shuttle seats that go on sale two days before (src/bookwhen.js).
+  put(true, 'ticket', 'Seats open', bwTodayHtml(date));
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   // A trick to know at one of today's stops, before setting off (src/traps.js).

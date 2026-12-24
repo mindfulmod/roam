@@ -85,7 +85,9 @@ const lvBeThere = (c) => (lvAbroad(c) ? 180 : 120);
 
 // The ride to each airport: Getting in (src/arrive.js), the other way. The easy way, else the first.
 function lvRides(c) {
-  return (c.arrive?.hubs || [])
+  // A town with no airport of its own: the drive to one (src/roads.js).
+  if (!c.arrive) return roReturn(roRides(c));
+  return (c.arrive.hubs || [])
     .filter((h) => h.kind === 'air')
     .map((hub) => {
       const ways = hub.ways.filter((w, i, xs) => !w.then && (xs.length === 1 || w.by !== 'walk')),

@@ -89,7 +89,9 @@ function brNeeds(o) {
     add('battery', 'phone', 'Phone charged');
   }
   if (o.ico === 'plane') {
-    add('passport', 'passport', 'Passport');
+    // No border on this trip: a photo card will do.
+    if (S.trip.every((id) => C[id]?.country === enHome())) add('photoid', 'passport', 'Photo ID');
+    else add('passport', 'passport', 'Passport');
     add('charger', 'plug', 'Chargers and cables');
     add('roomkey', 'key', 'Room key, to hand back');
     return out;

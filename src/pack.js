@@ -110,8 +110,10 @@ function pkPlaceRows(places) {
     scarf = places.filter((p) => wear(p)?.includes('scarf')),
     trail = places.filter(
       (p) =>
-        (p.experienceTypes || []).includes('Adventure') ||
-        /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`),
+        // A bakery "before hikes" is no hike.
+        p.kind !== 'eat' &&
+        ((p.experienceTypes || []).includes('Adventure') ||
+          /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`)),
     ),
     stairs = (p) =>
       !(p.experienceTypes || []).includes('Adventure') &&
