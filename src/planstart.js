@@ -22,20 +22,14 @@ function psSteps() {
     trains = S.trip
       .slice(1)
       .some((id, i) => /train|rail|shinkansen|bus|ferry/i.test(leg(C[S.trip[i]], C[id]).mode)),
+    way = gwRow(),
     book = [
-      [
-        'rd-flights',
-        'plane',
-        'Flights',
-        '2–3 months before',
-        flights === 'both',
-        TK_FLIGHTS[flights],
-      ],
+      ['rd-flights', ...way, flights === 'both', tkWay()[flights]],
       [
         'rd-stays',
         'moon',
         'Stays',
-        'Right after flights',
+        `Right after ${way[0] === 'plane' ? 'flights' : 'that'}`,
         stays,
         slept && (stays ? 'Every city set' : `${slept} of ${beds.length} cities set`),
       ],
@@ -107,7 +101,11 @@ function psPanel(st) {
   if (st.key === 'dates') return psDatesHtml();
   const from = budgetOrigin()?.name,
     to = C[S.trip[0]]?.name,
-    flights = `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
+    land = gwLand(),
+    flights =
+      land !== null
+        ? gwWayUrl(land)
+        : `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
   return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, when you like.</p><ol class="ps-book">${st.book
     .map(
       (b) =>
@@ -115,7 +113,7 @@ function psPanel(st) {
           b.id === 'rd-flights'
             ? external(
                 flights,
-                `${icon('search')}<span class="sr-only">Search flights</span>`,
+                `${icon('search')}<span class="sr-only">${land !== null ? 'See the way there' : 'Search flights'}</span>`,
                 'iconbtn',
               )
             : b.id === 'rd-stays' && STAY_CITIES.has(S.trip[0])

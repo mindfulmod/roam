@@ -336,7 +336,12 @@ function plAdopt(trip) {
 // "Plan the route here": the group's route becomes the plan on this phone, for this trip.
 function plTakeRoute(trip) {
   const r = plView(trip)?.route,
-    was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with };
+    was = asSnap(),
+    had = S.with !== trip && S.trip.length > 0,
+    waits = S.aside.find((x) => x.with === trip);
+  // This phone's own plan steps aside; this trip's, if it waited, comes back with its stays and ticks.
+  if (waits) asTake(waits.id);
+  else if (had) asPut();
   if (r?.cities.some((c) => validCity(c.city))) {
     S.trip = r.cities.filter((c) => validCity(c.city)).map((c) => c.city);
     for (const c of r.cities) if (validCity(c.city)) S.days[c.city] = c.days;
@@ -351,14 +356,10 @@ function plTakeRoute(trip) {
   });
   persist();
   location.hash = '#/trip';
-  if (was.trip.length && was.with !== trip)
-    toast('The plan on this phone is now this trip’s.', {
+  if (had)
+    toast(`The plan on this phone is now this trip’s. ${clNames(was.trip)} waits in Your trips.`, {
       label: 'Undo',
-      run() {
-        Object.assign(S, was);
-        persist();
-        route();
-      },
+      run: () => asUndo(was),
     });
 }
 

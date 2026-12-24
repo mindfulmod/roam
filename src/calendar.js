@@ -128,6 +128,7 @@ function clMine() {
       }
     }
     if (t.plan === '#/trip') clPlanDays(days);
+    if (t.aside) for (const [d, city] of asDays(t.aside)) clPut(days, d, city);
     const cover = validCity(t.cover) ? t.cover : P[t.cover]?.cityId || '';
     out.push(
       clTrip({
@@ -782,13 +783,13 @@ function clStart() {
     a = !past && clSel.a < tlToday() ? tlToday() : clSel.a,
     plan = tpOfPlan();
   clPick = { a, b: clSel.b, past, ids: [] };
-  // One plan at a time lives on the phone: offer to move it before starting another.
+  // With a plan open, these days may be for that one: offer to move it before starting another.
   if (!past && plan && plan.now !== 'story') return clMoveSheet(plan);
   clPickSheet();
 }
 function clMoveSheet(plan) {
   showModal(
-    `<div class="modalcontent cl-sheet"><h2 id="modal-heading">From ${esc(clDay(clPick.a, { weekday: 'long', day: 'numeric', month: 'long' }))}</h2><button class="cl-choice" data-action="cl-move">${photoTag(S.trip[0], '', true, true)}<span><strong>${plan.from ? 'Move' : 'Start'} ${esc(clNames(S.trip))}</strong><small>${totalDays() + transferDays()} days${plan.id ? ' · for everyone on the trip' : ''}</small></span>${icon('arrow')}</button><button class="cl-choice" data-action="cl-fresh"><i>${icon('plus')}</i><span><strong>Somewhere new</strong><small>Takes the place of this plan</small></span>${icon('arrow')}</button></div>`,
+    `<div class="modalcontent cl-sheet"><h2 id="modal-heading">From ${esc(clDay(clPick.a, { weekday: 'long', day: 'numeric', month: 'long' }))}</h2><button class="cl-choice" data-action="cl-move">${photoTag(S.trip[0], '', true, true)}<span><strong>${plan.from ? 'Move' : 'Start'} ${esc(clNames(S.trip))}</strong><small>${totalDays() + transferDays()} days${plan.id ? ' · for everyone on the trip' : ''}</small></span>${icon('arrow')}</button><button class="cl-choice" data-action="cl-fresh"><i>${icon('plus')}</i><span><strong>Somewhere new</strong><small>${esc(clNames(S.trip))} waits in Your trips</small></span>${icon('arrow')}</button></div>`,
     'Start here',
   );
 }
@@ -840,29 +841,15 @@ function clSave() {
     mvBigStamp(C[ids[0]], clDay(a, { month: 'short', year: 'numeric' }), clNames(ids));
     return;
   }
-  const was = { trip: S.trip, days: { ...S.days }, startDate: S.startDate, with: S.with },
-    // A day is kept free for each move between cities; the rest are shared out.
+  const // A day is kept free for each move between cities; the rest are shared out.
     free = Math.max(ids.length, span - (ids.length - 1)),
-    days = { ...S.days };
+    days = {};
   ids.forEach((id, i) => {
     const n = Math.floor(((i + 1) * free) / ids.length) - Math.floor((i * free) / ids.length);
     days[id] = Math.min(21, Math.max(1, n));
   });
-  Object.assign(S, { trip: [...ids], days, startDate: a, with: '' });
-  persist();
   closeModal();
-  tripTab = 'plan';
-  location.hash = '#/trip';
-  if (was.trip.length)
-    toast(`${clNames(ids)}, from ${clDay(a)}.`, {
-      label: 'Undo',
-      run() {
-        Object.assign(S, was);
-        persist();
-        route();
-      },
-    });
-  else toast(`${clNames(ids)}, from ${clDay(a)}.`);
+  asStart({ trip: [...ids], days, startDate: a }, `${clNames(ids)}, from ${clDay(a)}.`);
 }
 function clMove() {
   const was = S.startDate,

@@ -201,13 +201,15 @@ function takeSharedTrip(mode) {
   if (!st) return;
   if (!mode && S.trip.length) {
     showModal(
-      `<div class="modalcontent"><h2>You already have a trip planned.</h2><p class="muted">Your trip has ${S.trip.length} destination${S.trip.length > 1 ? 's' : ''}. Replace it with this one, or add these cities to the end of yours?</p><div class="actions"><button class="btn" data-action="shared-take" data-mode="replace">Replace my trip</button><button class="btn light" data-action="shared-take" data-mode="add">Add to my trip</button></div><p class="filter-note">Either way, your saved places and notes stay.</p></div>`,
+      `<div class="modalcontent"><h2>You already have a trip planned.</h2><p class="muted">Your trip has ${S.trip.length} destination${S.trip.length > 1 ? 's' : ''}. Keep both, or add these cities to the end of yours?</p><div class="actions"><button class="btn" data-action="shared-take" data-mode="replace">Keep both</button><button class="btn light" data-action="shared-take" data-mode="add">Add to my trip</button></div><p class="filter-note">Either way, your saved places and notes stay.</p></div>`,
       'Use this trip',
     );
     return;
   }
   const add = mode === 'add',
-    was = JSON.stringify(S);
+    was = JSON.stringify(S),
+    waits = !add && S.trip.length ? clNames(S.trip) : '',
+    kept = !add && asPut();
   S.trip = add ? [...new Set([...S.trip, ...st.trip])] : [...st.trip];
   Object.assign(S.days, st.days);
   S.saved = [...new Set([...S.saved, ...st.saved])];
@@ -222,14 +224,19 @@ function takeSharedTrip(mode) {
   persist();
   closeModal();
   location.hash = '#/trip';
-  toast(add ? 'Added to your trip.' : 'This is now your trip. Make it your own.', {
-    label: 'Undo',
-    run() {
-      Object.assign(S, cleanState(JSON.parse(was)));
-      persist();
-      route();
+  toast(
+    add
+      ? 'Added to your trip.'
+      : `This is now your trip. ${kept ? `${waits} waits in Your trips.` : 'Make it your own.'}`,
+    {
+      label: 'Undo',
+      run() {
+        Object.assign(S, cleanState(JSON.parse(was)));
+        persist();
+        route();
+      },
     },
-  });
+  );
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action]');

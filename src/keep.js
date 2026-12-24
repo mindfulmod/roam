@@ -77,6 +77,7 @@ const kpAny = (f) =>
     f.trip ||
       f.saved ||
       f.s.past.length ||
+      f.s.aside.length ||
       f.stays ||
       f.notes ||
       f.tickets.length ||
@@ -89,6 +90,7 @@ const kpWorth = () =>
   Object.values(S.notes).filter(Boolean).length +
   tkList().length * 2 +
   S.past.length +
+  S.aside.reduce((n, p) => n + p.trip.length + Object.keys(p.stays).length * 2, 0) +
   kpList(kpRead(lvGet(TL_KEY) || '{}')?.stops).length +
   Math.floor((S.saved.length + S.shops.length) / 4);
 const kpFactsHtml = (f) =>
@@ -100,6 +102,7 @@ const kpFactsHtml = (f) =>
         ? stDate(f.s.startDate, { day: 'numeric', month: 'long', year: 'numeric' })
         : '',
     ],
+    ['calendar', f.s.aside.length && `${kpN(f.s.aside.length, 'other plan')} waiting`],
     ['globe', f.s.past.length && `${kpN(f.s.past.length, 'trip')} you took`],
     ['ticket', f.tickets.length && kpN(f.tickets.length, 'ticket')],
     ['heart', f.saved && kpN(f.saved, 'saved place')],
@@ -346,6 +349,7 @@ function kpFillState(here, there) {
       notes: here.notes,
       stays: here.stays,
       checklist: here.checklist,
+      aside: here.aside,
     };
   }
   const out = kpFill(here, there);

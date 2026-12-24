@@ -134,7 +134,11 @@ const tkToBook = (places) => {
 // Flights: 'both', 'there', 'home' or ''.
 function tkFlights() {
   const d = rdDates(),
-    list = d ? tkTrip().filter((t) => t.kind === 'flight' && t.day) : [],
+    list = d
+      ? tkTrip().filter(
+          (t) => t.day && (t.kind === 'flight' || (t.kind === 'train' && gwLand() !== null)),
+        )
+      : [],
     there = list.find((t) => t.day <= tpShift(d.first, 1)),
     home = list.find((t) => t !== there && t.day >= tpShift(d.last, -1));
   return there ? (home ? 'both' : 'there') : home ? 'home' : '';
@@ -144,6 +148,15 @@ const TK_FLIGHTS = {
   there: 'Flight home still to book',
   home: 'Flight there still to book',
 };
+// The same for a trip by road or rail (src/weekend.js), where a train ticket is the way there.
+const tkWay = () =>
+  gwLand() === null
+    ? TK_FLIGHTS
+    : {
+        both: 'Both tickets kept',
+        there: 'Ticket home still to book',
+        home: 'Ticket there still to book',
+      };
 // Where you sleep in a city: the stay set for it, else a stay ticket for one of its nights.
 function tkBed(id) {
   if (S.stays[id]) return S.stays[id].label;
