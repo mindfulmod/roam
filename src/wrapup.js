@@ -277,11 +277,10 @@ async function wuSend(id) {
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: storyNow.st.title });
-      wuTick(id, 'share');
-    } catch {
-      // Closed without sending: nothing to do.
+      return wuTick(id, 'share');
+    } catch (e) {
+      if (e?.name === 'AbortError') return; // closed without sending
     }
-    return;
   }
   wuSave(id);
 }

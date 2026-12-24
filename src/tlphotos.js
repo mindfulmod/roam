@@ -34,9 +34,25 @@ async function tlpTx(mode, fn) {
     tx.onerror = tx.onabort = () => no(tx.error);
   });
 }
-const tlpGet = (id) => tlpTx('readonly', (s) => s.get(id));
+// Safari will not keep a picture file in a private tab (WebKit answers with an empty error), but it
+// keeps plain bytes. So a file it turns down is put in as its bytes, and made a file again when read.
+// Used by the tickets (tickets.js) and shared trips (tlsync.js) too; `v` is a Blob or { blob, … }.
+async function picPut(put, v) {
+  try {
+    return await put(v);
+  } catch {
+    const bytes = async (b) => ({ bytes: await b.arrayBuffer(), type: b.type });
+    return put(v instanceof Blob ? await bytes(v) : { ...v, blob: await bytes(v.blob) });
+  }
+}
+function picOut(v) {
+  if (!v || v instanceof Blob) return v;
+  if (v.blob) return { ...v, blob: picOut(v.blob) };
+  return v.bytes ? new Blob([v.bytes], { type: v.type }) : v;
+}
+const tlpGet = async (id) => picOut(await tlpTx('readonly', (s) => s.get(id)));
 const tlpKeys = () => tlpTx('readonly', (s) => s.getAllKeys());
-const tlpPut = (id, rec) => tlpTx('readwrite', (s) => s.put(rec, id));
+const tlpPut = (id, rec) => picPut((v) => tlpTx('readwrite', (s) => s.put(v, id)), rec);
 const tlpDel = (ids) => tlpTx('readwrite', (s) => ids.forEach((id) => s.delete(id)));
 
 // The time a photo was taken, from the EXIF DateTimeOriginal tag of a JPEG, read on the phone.

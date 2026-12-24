@@ -7,7 +7,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { chromium, serveDist, openApp, go, drawn, root } from './helpers.mjs';
+import { chromium, serveDist, openApp, go, drawn, root, IPHONE } from './helpers.mjs';
 
 const KEY = 'roam-atlas-v1',
   PIC = 'tm1abcdefghijkl', // an id made long ago, so only what points to it keeps it
@@ -66,7 +66,7 @@ async function full() {
       const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], {
         type: 'image/jpeg',
       });
-      await tkTx('readwrite', (x) => x.put(blob, pic));
+      await tkKeep(pic, blob);
       await tlpPut(shot, { blob, date: '2031-07-10', t: '12:10' });
       localStorage.setItem('tr-tickets', JSON.stringify([t]));
       localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops: [s] }));
@@ -160,10 +160,13 @@ test('two tabs: a log open in both keeps the stops of both', async () => {
     );
   await add(a, 'sa', '09:00');
   await add(b, 'sb', '10:00');
-  const uids = await a.evaluate(() =>
-    JSON.parse(localStorage.getItem('roam-trip-log')).stops.map((s) => s.uid),
+  // A browser shows one tab what another wrote a moment later.
+  await a.waitForFunction(
+    () =>
+      JSON.parse(localStorage.getItem('roam-trip-log'))
+        .stops.map((s) => s.uid)
+        .join() === 'sa,sb',
   );
-  assert.deepEqual(uids, ['sa', 'sb']);
   await close(a);
 });
 
@@ -267,7 +270,7 @@ test('a copy holds everything but the sign-in, and brings it to a new phone', as
       async ([pic, shot]) => ({
         trip: S.trip,
         ticket: tkList()[0].title,
-        pic: (await tkTx('readonly', (s) => s.get(pic))).size,
+        pic: (await tkGet(pic)).size,
         shot: (await tlpGet(shot)).blob.size,
         stops: tlRead().stops.length,
       }),
@@ -382,7 +385,7 @@ test('swapping keeps what was here, pictures too, and no room changes nothing', 
   const row = page.locator('.kp-list li', { hasText: 'Kyoto' }).first();
   await reload(page, () => row.locator('button').click());
   assert.deepEqual(await page.evaluate(() => [S.trip, tkList().length]), [STATE.trip, 1]);
-  assert.ok(await page.evaluate((id) => tkTx('readonly', (s) => s.get(id)).then(Boolean), PIC));
+  assert.ok(await page.evaluate((id) => tkGet(id).then(Boolean), PIC));
   await close(page);
 });
 
@@ -443,7 +446,10 @@ test('the reminder: only once there is something to lose, and it takes no for an
       notes: { kyoto: 'a', osaka: 'b', 'kyoto-fushimi': 'c', 'kyoto-kinkakuji': 'd' },
     },
   });
-  assert.match(await page.textContent('.kp-offer'), /only on this/);
+  assert.match(
+    await page.textContent('.kp-offer'),
+    IPHONE ? /Safari can clear it/ : /only on this/,
+  );
   await page.click('[data-action="kp-no"]');
   assert.equal(await page.locator('.kp-offer').count(), 0);
   await page.evaluate(() => (kpNote({ no: '2025-01-01T00:00:00Z' }), rerenderTrip()));

@@ -7,7 +7,9 @@ function download(name, content, type) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 1500);
+  // Safari on an iPhone asks first ("Do you want to download…?"), and reads the file only after the
+  // answer: let go of too soon, it saves nothing. A minute is long enough to answer.
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 function exportCSV() {
   let items;

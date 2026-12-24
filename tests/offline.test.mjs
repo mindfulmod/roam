@@ -6,7 +6,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { chromium, serveDist, openApp, go, root } from './helpers.mjs';
+import { chromium, serveDist, openApp, go, root, setOffline } from './helpers.mjs';
 
 let browser, server, origin, jpg;
 before(async () => {
@@ -63,7 +63,7 @@ test('on the trip: kept ahead of time, then Today, Say it, stay and photos work 
   await page.click('.off-ok');
   await page.waitForSelector('.toast:has-text("no signal")');
 
-  await page.context().setOffline(true);
+  await setOffline(page, true);
   await page.reload();
   await page.waitForSelector('.rd-today');
   assert.match(await page.textContent('.rd-today'), /Today · Kyoto/);

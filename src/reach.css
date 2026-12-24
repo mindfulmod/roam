@@ -72,7 +72,7 @@
     bottom: calc(var(--tabbar-h) + 8px);
     z-index: 30;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
     align-items: end;
     gap: 6px;
     margin: 14px -10px 0;
