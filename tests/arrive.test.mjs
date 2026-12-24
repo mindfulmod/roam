@@ -3,6 +3,7 @@
 // arrive in Today. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium, serveDist, openApp } from './helpers.mjs';
 
 let browser, server, origin;
@@ -91,7 +92,7 @@ test('a way with no confirmed fare shows its time, and the card says why', async
   assert.deepEqual(page.errors, []);
 });
 
-test('a card nobody checked says so, and the way’s icon sits inside its circle', async () => {
+test('a card claims a check only for what was checked, and the way’s icon sits inside its circle', async () => {
   const page = await openApp(browser, origin, {
     state: CAD,
     hash: '#/city/boracay?tab=arrival&card=all',
@@ -102,17 +103,21 @@ test('a card nobody checked says so, and the way’s icon sits inside its circle
       o = by.getBoundingClientRect(),
       i = by.querySelector('.icon').getBoundingClientRect();
     return {
-      fine: [...document.querySelectorAll('.arrivecard .ar-fine, #qg-around .mv-fine')].map(
-        (x) => x.textContent,
+      fine: ['.arrivecard .ar-fine', '#qg-around .mv-fine'].map(
+        (q) => document.querySelector(q)?.textContent,
       ),
       inside: i.left >= o.left && i.right <= o.right,
     };
   });
-  assert.equal(got.fine.length, 2);
-  for (const f of got.fine) {
-    assert.match(f, /not checked yet/);
-    assert.doesNotMatch(f, /Dec 2026/);
-  }
+  // What each card may say follows the data, so checking Boracay later does not break this.
+  const read = async (f) =>
+      JSON.parse(await readFile(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).cities
+        .boracay,
+    rough = (await read('arrival')).hubs.map((h) => !!h.rough),
+    says = (all, some) =>
+      all ? /not checked yet/i : some ? /partly checked Dec 2026/i : /(^|· |\b)checked Dec 2026/i;
+  assert.match(got.fine[0], says(rough.every(Boolean), rough.some(Boolean)));
+  assert.match(got.fine[1], says((await read('around')).rough));
   assert.ok(got.inside);
   await page.close();
 });
