@@ -43,6 +43,13 @@
   padding: 0 20px 0 16px;
   font-size: 15px;
 }
+/* Today's photo as a postcard: the camera's tile, with a solid edge like a card's. */
+.sn-add.sn-card {
+  width: 76px;
+  padding: 0;
+  border: 1px solid var(--line);
+  font-family: inherit;
+}
 .sn-add input {
   position: absolute;
   inset: 0;

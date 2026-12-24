@@ -140,21 +140,25 @@ function tlpModified(f) {
 }
 const tlpImg = (id, cls = '') =>
   `<img class="tl-photo ${cls}${snNew.has(id) ? ' sn-new' : ''}" data-tlp="${esc(id)}" alt="${BK_UUID.test(id) ? 'Photo from the trip' : 'Your photo'}" decoding="async">`;
-// Fills in every photo on screen once its file is read from the phone's storage. A photo on a
+// A photo's address on this phone, once its file is read from the phone's storage. A photo on a
 // shared trip that is not on this phone yet is fetched with your own sign-in.
+async function tlpUrl(id, trip) {
+  if (!tlpUrls[id]) {
+    const rec = trip
+      ? (await tsFileGet(id).catch(() => null)) || (await tsFetchPhoto(trip, id))
+      : await tlpGet(id);
+    if (!rec?.blob) throw new Error('gone');
+    tlpUrls[id] ||= URL.createObjectURL(rec.blob);
+  }
+  return tlpUrls[id];
+}
+// Fills in every photo on screen.
 function tlpFill(root = document) {
   root.querySelectorAll('img[data-tlp]:not([src])').forEach(async (img) => {
     const id = img.dataset.tlp,
       trip = BK_UUID.test(id) ? img.dataset.trip || TL?.shared : '';
     try {
-      if (!tlpUrls[id]) {
-        const rec = trip
-          ? (await tsFileGet(id).catch(() => null)) || (await tsFetchPhoto(trip, id))
-          : await tlpGet(id);
-        if (!rec?.blob) throw new Error('gone');
-        tlpUrls[id] ||= URL.createObjectURL(rec.blob);
-      }
-      img.src = tlpUrls[id];
+      img.src = await tlpUrl(id, trip);
     } catch {
       img.classList.add('missing');
       img.alt = trip
