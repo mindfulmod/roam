@@ -574,6 +574,7 @@ function tkRemove(id) {
 // What shows tickets elsewhere: the Next up line, the travel day's train and the Ready row.
 function tkChanged() {
   if (location.hash.startsWith('#/trip')) rerenderTrip();
+  huRefresh();
   brFlag();
 }
 

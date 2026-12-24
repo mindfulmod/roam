@@ -193,6 +193,7 @@ function brMark(day, id, s, more = {}) {
 }
 function brDraw() {
   nuRefresh();
+  huRefresh();
   brFlag();
 }
 

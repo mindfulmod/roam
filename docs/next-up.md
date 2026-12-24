@@ -71,6 +71,8 @@ working with no signal.
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
   stay. Marks are per day in `tr-bring`, and past days are dropped.
 
+- **Big view** (`src/bigview.js`): Next up on the whole screen, to read at arm's length: docs/big-view.md.
+
 The icon on the home screen opens on Today during a trip: docs/home-screen.md.
 
 What an outing asks for comes from data the app already has: booking rules, manners, swimwear and

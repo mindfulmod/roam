@@ -859,6 +859,7 @@ const CSS_FILES = [
   ['src/away.css', true],
   ['src/planb.css', true],
   ['src/tickets.css', true],
+  ['src/bigview.css', true],
   ['src/keep.css', true],
   ['src/advice.css', true],
   ['src/journey.css', true],

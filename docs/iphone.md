@@ -9,7 +9,7 @@ from end to end in December 2026.
   says it is an iPhone. It needs `npx playwright install webkit`.
 - Every pull request runs the flows an iPhone does its own way like that (the `iphone` job in
   `.github/workflows/check.yml`): keepsake, copies, home screen, calendar, no signal, photos,
-  tickets, pasted bookings, the trip's end, the map. One file at a time, or the runner's browser falls
+  tickets, pasted bookings, the big view, the trip's end, the map. One file at a time, or the runner's browser falls
   over.
 - `tests/iphone.test.mjs` holds the rules below, and runs in both engines.
 - Pictures of every screen: `ENGINE=webkit node tests/shots-qa.mjs <folder> --sizes=p --jpg`.
@@ -42,3 +42,4 @@ offline switch also stops the offline helper (use `setOffline` in `tests/helpers
 4. Save a copy to Files, then Open a copy.
 5. Photos straight from the camera roll, a few at a time, on an older phone.
 6. Typing: the keyboard never covers the field or its button.
+7. Big view: Show me which way, then allow the compass; the arrow should follow you as you turn.
