@@ -709,7 +709,10 @@ function weekendOf(o) {
   // No private cars across Hong Kong's borders.
   for (const [id, [min, , sea]] of Object.entries(weekend.drives?.[o.id] || {}))
     if (o.id !== 'hong-kong') at(id).splice(0, 2, min, sea || 0);
-  const legs = Object.entries(moves.legs).map(([k, m]) => [k, Math.max(...m.min), 0]),
+  // A weekend goes by car, train, bus or boat; a small plane is no ride of that kind.
+  const legs = Object.entries(moves.legs)
+      .filter(([, m]) => m.by !== 'flight')
+      .map(([k, m]) => [k, Math.max(...m.min), 0]),
     more = Object.entries(rides).map(([k, r]) => [k, r.min, r.by === 'ferry' ? 1 : 0]);
   for (const [k, min, sea] of [...legs, ...more]) {
     const ids = k.split('|'),
