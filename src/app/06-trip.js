@@ -319,7 +319,7 @@ function cityAuto(c, days, skip = new Set()) {
     let left = [...local];
     while (left.length) {
       left.sort(
-        (a, b) => a.priority - b.priority || sight(a) - sight(b) || nth.get(a.id) - nth.get(b.id),
+        (a, b) => sight(a) - sight(b) || a.priority - b.priority || nth.get(a.id) - nth.get(b.id),
       );
       let items = [left.shift()];
       while (items.length < maxStops && left.length) {
