@@ -120,7 +120,7 @@ test('last day: no flight time is asked for first; Skip gives the day back', asy
 
 test('dinner with no address: found once, then a leave-by; after it, back to the stay', async () => {
   const page = await today('2027-07-12T17:00:00', [ticket()]);
-  assert.match(await line(page), /Sushi counter 7:30 pm Where\?/);
+  assert.match(await line(page), /Sushi counter 7:30 pm Big view Where\?/);
   let asked = '';
   await page.route('https://photon.komoot.io/**', (r) => {
     asked = r.request().url();
@@ -145,7 +145,7 @@ test('dinner with no address: found once, then a leave-by; after it, back to the
   assert.equal(await page.inputValue('#tk-where'), 'Sushi <b>One</b>');
   await page.click('.tk-form [type="submit"]');
   await page.evaluate(() => closeModal());
-  assert.match(await line(page), /Sushi counter 7:30 pm · leave by 6:\d\d pm Go/);
+  assert.match(await line(page), /Sushi counter 7:30 pm · leave by 6:\d\d pm Big view Go/);
   // Nearly time: every other screen says so.
   await page.clock.setFixedTime(new Date('2027-07-12T18:40:00'));
   assert.equal(await page.locator('#br-flag').count(), 0, 'Today says it itself');
@@ -156,7 +156,7 @@ test('dinner with no address: found once, then a leave-by; after it, back to the
   assert.equal(await page.locator('#br-flag').count(), 0);
   assert.match(
     await at(page, '2027-07-12T21:00:00'),
-    /Back to Hotel Gracery Last ride about 12:30 am Go Done/,
+    /Back to Hotel Gracery Last ride about 12:30 am Big view Go Done/,
   );
   await page.click('[data-action="nu-done"]');
   assert.match(await line(page), /Tomorrow about .*leave by .*up by/, 'then tomorrow');

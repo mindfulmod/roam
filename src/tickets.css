@@ -1114,3 +1114,22 @@ details.daycard > summary .tk-peek {
   display: block;
   margin-top: 4px;
 }
+/* The way into the big view (src/bigview.js), beside what it shows big. */
+.nu-big {
+  display: grid;
+  flex: none;
+  align-self: flex-start;
+  gap: 2px;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nu-big .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--teal);
+}

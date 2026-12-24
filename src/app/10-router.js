@@ -92,6 +92,7 @@ const LIGHT_PAGES = [
   'map',
   '', // home
   'trip',
+  'now',
   'my-trips',
   'calendar',
   'choose',
@@ -138,6 +139,7 @@ function route() {
   logLeave();
   tripLogLeave();
   plLeave();
+  huLeave();
   if (tripMap) {
     tripMap.remove();
     tripMap = null;
@@ -248,6 +250,7 @@ function route() {
     }
   } else if (parts[0] === 'map') renderMap(parts[1] || '');
   else if (parts[0] === 'trip') renderTrip();
+  else if (parts[0] === 'now') renderBigView();
   else if (parts[0] === 'plan') renderGroupPlan(parts[1] || '');
   else if (parts[0] === 'calendar') renderCalendar(parts[1] || '', params);
   else if (parts[0] === 'journey') renderJourney(parts[1] || 'hajj', params);
