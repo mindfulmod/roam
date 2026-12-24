@@ -3,6 +3,7 @@
 //
 //   node scripts/day-costs.mjs            # list cities outside the tolerance, cheapest first
 //   node scripts/day-costs.mjs --write    # set every city's dailyBudget (and cashPerDay) from the model
+//   node scripts/day-costs.mjs --write la-paz sucre   # only these
 //
 // check-data.mjs imports expectedDay() to flag a city whose day cost looks implausible.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -13,10 +14,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async (p) => JSON.parse(await readFile(path.join(root, p), 'utf8'));
 
 export async function costModel() {
-  const [model, levels, costs] = await Promise.all([
+  const [model, levels, costs, fresh] = await Promise.all([
     readJson('data/day-costs.json'),
     readJson('data/price-levels.json'),
     readJson('data/costs.json'),
+    readJson('data/fx.json'),
   ]);
   const factor = {};
   for (const [f, ids] of Object.entries(model.factors))
@@ -30,7 +32,8 @@ export async function costModel() {
       fee = model.fees[c.id]?.usd || 0;
     return model.base.map((b) => b * k + fee);
   };
-  return { model, levels, fx: costs.fx, factor, level, expectedDay };
+  // The same rates the app shows (withFx in build.mjs), so a slide in a currency is noticed here.
+  return { model, levels, fx: { ...costs.fx, ...fresh.rates }, factor, level, expectedDay };
 }
 
 // Two significant figures: 8,640 -> 8,600; 1,234,567 -> 1,200,000; 57.4 -> 57.
@@ -40,7 +43,8 @@ const nice = (n) => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const write = process.argv.includes('--write');
+  const write = process.argv.includes('--write'),
+    only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const { model, fx, expectedDay } = await costModel();
   const dir = path.join(root, 'data/cities');
   const rows = [];
@@ -57,7 +61,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const now = c.dailyBudget.map((n) => n * rate),
       ratio = (now[0] + now[1]) / (exp[0] + exp[1]);
     rows.push({ c, now, exp, ratio });
-    if (!write) continue;
+    if (!write || (only.length && !only.includes(c.id))) continue;
     const next = exp.map((u) => nice(u / rate));
     if (c.cashPerDay) {
       const scale = (next[0] + next[1]) / (c.dailyBudget[0] + c.dailyBudget[1]);

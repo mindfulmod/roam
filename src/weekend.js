@@ -120,13 +120,7 @@ function gwWayUrl(by) {
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(budgetOrigin().name)}&destination=${encodeURIComponent(`${C[S.trip[0]].name}, ${C[S.trip[0]].country}`)}&travelmode=${by === 'car' ? 'driving' : 'transit'}`;
 }
 // What `n` days there cost each, way there aside: its nights and its daily spending.
-function gwCost(c, n, m) {
-  const k = COSTS.cities[c.id] || { hotel: [80, 160] },
-    p = S.people;
-  return (
-    (pick(k.hotel) * hotelFactor(c, m) * Math.ceil(p / 2) * (n - 1) + pick(dailyUSD(c)) * p * n) / p
-  );
-}
+const gwCost = (c, n, m) => cityCostThere(c, n, S.people, m, gwOrigin()) / S.people;
 // "13 to 15 Feb", "30 Apr to 3 May".
 function gwRange(a, b) {
   const d = { day: 'numeric' },

@@ -234,6 +234,11 @@ function buildCity(s, costs) {
       where,
       `hotel ${s.hotel.join('-')} looks like ${s.currency}: it must be US dollars a night`,
     );
+  if (s.hotel[1] > 4 * s.hotel[0])
+    fail(
+      where,
+      `hotel ${s.hotel.join('-')}: a good guesthouse and a mid-range hotel, not a palace`,
+    );
   const sees = s.items.filter((i) => i.kind === 'see').length,
     eats = s.items.filter((i) => i.kind === 'eat').length;
   if (sees < 5 || eats < 3)
