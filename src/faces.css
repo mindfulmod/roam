@@ -15,7 +15,7 @@
   margin: 0 var(--g);
   border: var(--g) solid var(--av-gap, var(--white));
   border-radius: 50% 50% 4% 4%;
-  background: var(--who);
+  background: var(--who) 50% / 100% 100% no-repeat;
   box-shadow: 0 0 0 var(--g) var(--who);
   color: #2a2724;
   line-height: 0;
@@ -28,9 +28,13 @@
   height: 100%;
   border-radius: 50% 50% 3% 3%;
 }
-.st-avatar text {
-  fill: #2a2724;
-  font: 700 50px var(--display);
+/* The initial cut in a stone, sized and placed as parts of the stone's own width. */
+.st-avatar > i {
+  --in: calc(var(--av) - 2 * var(--g));
+  position: absolute;
+  inset: 0;
+  font: 700 calc(var(--in) * 0.5) / calc(var(--in) * 1.35) var(--display);
+  text-align: center;
 }
 /* The road. */
 .st-avatar::after {
@@ -67,8 +71,8 @@
 .st-avatar.tiny::after {
   background: var(--road);
 }
-.st-avatar.tiny text {
-  font-size: 58px;
+.st-avatar.tiny > i {
+  font-size: calc(var(--in) * 0.58);
 }
 .soc-av.mid {
   --av: 48px;

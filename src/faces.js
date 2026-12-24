@@ -774,11 +774,60 @@ function fcAnimal([kind, hat, specs, wear, coat, behind]) {
   );
 }
 // The stone itself, for someone who has not picked a face: a cap in their colour, their initial.
-const fcStone = (name) =>
-  `<svg viewBox="0 0 100 100">${fcFill('M-2-2H102V38Q50 30-2 38Z', 'var(--who)')}${fcFill('M-2 38Q50 30 102 38V102H-2Z', '#f7f1e6')}${fcLine('M-2 43.5Q50 35.5 102 43.5', 2.2, 'var(--who)')}<text x="50" y="85" text-anchor="middle">${esc(([...String(name || '').trim()][0] || '?').toUpperCase())}</text></svg>`;
+const fcStoneShape = (color) =>
+  fcFill('M-2-2H102V38Q50 30-2 38Z', color) +
+  fcFill('M-2 38Q50 30 102 38V102H-2Z', '#f7f1e6') +
+  fcLine('M-2 43.5Q50 35.5 102 43.5', 2.2, color);
+const fcInitial = (name) => esc(([...String(name || '').trim()][0] || '?').toUpperCase());
 function fcPic(code) {
   const r = fcRead(code);
   return r ? `<svg viewBox="0 0 100 100">${(r.kind === 'p' ? fcPerson : fcAnimal)(r.n)}</svg>` : '';
+}
+
+// ---------------------------------------------------------------- one picture each
+// A drawn face is some thirty shapes, and the feed shows fifty faces. So each face, and each colour
+// of stone, is turned into a picture once and reused: one element on the page instead of thirty.
+// The picture is dots, not shapes, because the browser lays a drawing out again for every size it
+// is shown at. It has enough of them for the biggest avatar on a page (92px) on this screen.
+// Until its picture is ready a face is drawn in place, so nobody is ever blank.
+const fcPics = new Map(); // what it shows, and whether small: { url, img } once ready, or null
+function fcPicture(code, color, tiny) {
+  const face = !!fcRead(code);
+  if (!face && !/^#[\da-f]{3,8}$/i.test(color)) return '';
+  const small = face && tiny,
+    key = (face ? code : color) + (small ? ' tiny' : '');
+  if (fcPics.has(key)) return fcPics.get(key)?.url || '';
+  fcPics.set(key, null);
+  const svg = (face ? fcPic(code) : `<svg viewBox="0 0 100 100">${fcStoneShape(color)}</svg>`)
+    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" ')
+    // Styles outside do not reach inside a picture (see .tiny in faces.css).
+    .replace('>', small ? '><style>.fc-fine{display:none}</style>' : '>');
+  fcDots(svg).then(
+    (pic) => fcPics.set(key, pic),
+    () => {}, // drawn in place from then on
+  );
+  return '';
+}
+async function fcDots(svg) {
+  const drawn = new Image(),
+    img = new Image(),
+    cv = document.createElement('canvas');
+  drawn.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  await drawn.decode();
+  cv.width = cv.height = Math.round(100 * Math.min(3, Math.max(1, window.devicePixelRatio || 1)));
+  cv.getContext('2d').drawImage(drawn, 0, 0, cv.width, cv.height);
+  img.src = URL.createObjectURL(await new Promise((ok) => cv.toBlob(ok)));
+  await img.decode();
+  // The image is held on to, so it stays ready to show.
+  return { url: img.src, img };
+}
+// What goes in the arch: [its picture, if ready, and what stands inside the element].
+function fcLook(code, name, color, cls) {
+  // The one in the picker is bigger than its picture would be, and changes with every tap.
+  const url = /\bfc-huge\b/.test(cls) ? '' : fcPicture(code, color, /\btiny\b/.test(cls));
+  if (fcRead(code)) return [url, url ? '' : fcPic(code)];
+  const stone = url ? '' : `<svg viewBox="0 0 100 100">${fcStoneShape('var(--who)')}</svg>`;
+  return [url, `${stone}<i>${fcInitial(name)}</i>`];
 }
 
 // ---------------------------------------------------------------- whose is it
@@ -790,14 +839,33 @@ function fcAvatar(who, cls = '', more = '') {
   const fixed = typeof who.face === 'string',
     id = !fixed && who.id ? String(who.id) : '',
     code = fixed ? who.face : fcOf(id);
-  return `<span class="st-avatar ${cls}"${id ? ` data-av="${esc(id)}" data-name="${esc(who.name)}"` : ''} style="--who:${esc(who.color)}"${more} aria-hidden="true">${fcPic(code) || fcStone(who.name)}</span>`;
+  const [url, inside] = fcLook(code, who.name, who.color, cls);
+  return `<span class="st-avatar ${cls}"${id ? ` data-av="${esc(id)}" data-name="${esc(who.name)}"` : ''} style="--who:${esc(who.color)}${url ? `;background-image:url(${url})` : ''}"${more} aria-hidden="true">${inside}</span>`;
 }
 // Faces that arrive, or change, after a page was drawn.
 function fcRepaint() {
   $$('.st-avatar[data-av]').forEach((e) => {
-    e.innerHTML = fcPic(fcOf(e.dataset.av)) || fcStone(e.dataset.name);
+    const [url, inside] = fcLook(
+      fcOf(e.dataset.av),
+      e.dataset.name,
+      e.style.getPropertyValue('--who').trim(),
+      e.className,
+    );
+    e.style.backgroundImage = url ? `url(${url})` : '';
+    e.innerHTML = inside;
   });
 }
+// The people you are likely to see next, made ready in a quiet moment after the app opens.
+(window.requestIdleCallback || setTimeout)(() => {
+  const people = bkSignedIn()
+    ? [
+        ...Object.values(FACES).map((face) => ({ face })),
+        ...ACCT_COLORS.map((color) => ({ color })),
+      ]
+    : Object.keys(SOCIAL.people).map(socPerson);
+  for (const p of people.slice(-30))
+    for (const tiny of [false, true]) fcPicture(p.face, p.color || '', tiny);
+});
 
 // ---------------------------------------------------------------- picking yours
 const fcMe = () => {
