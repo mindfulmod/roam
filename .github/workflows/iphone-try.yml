@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4, 5, 6, 7]
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         tests:
           - homescreen
     steps:
@@ -30,7 +30,7 @@ jobs:
           fc-match sans-serif
       - run: node scripts/build.mjs
       - run: >-
-          for k in 1 2 3 4 5; do node --test --test-timeout=240000
+          for k in $(seq 1 20); do node --test --test-name-pattern='opens with no signal' --test-timeout=240000
           --test-reporter=spec --test-reporter-destination=stdout
           --test-reporter=tap --test-reporter-destination=tap.txt
           tests/homescreen.test.mjs || exit 1; done

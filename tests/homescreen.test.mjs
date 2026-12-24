@@ -151,11 +151,12 @@ test('opens with no signal, and does not wait on a signal that never answers', a
   // One bar in a station: the server takes the request and says nothing.
   const quiet = server.listeners('request')[0];
   server.removeAllListeners('request');
-  server.on('request', () => {});
+  const log = [], t00 = Date.now();
+  server.on('request', (q) => log.push(`${Date.now() - t00}:${q.url.slice(0, 60)}:${q.headers['sec-fetch-mode'] || '-'}`));
   try {
     const t = Date.now();
     // A photo that was never kept may hang for as long as it likes: what counts is seeing the page.
-    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' });
+    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' }).catch((e) => { throw new Error('LOG ' + log.join(' ; ')); });
     await page.waitForSelector('#nu', { timeout: 20000 });
     assert.ok(Date.now() - t < 12000, `took ${Date.now() - t} ms`);
   } finally {
