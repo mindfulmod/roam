@@ -61,51 +61,6 @@
   margin-left: 10px;
 }
 
-.st-facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 26px;
-  padding: 6px 4px 18px;
-  border-bottom: 1px solid var(--line);
-  border-image: var(--row-b);
-  margin-bottom: 22px;
-}
-.st-facts > div {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.st-facts strong {
-  font-size: 24px;
-  line-height: 1.1;
-}
-.st-facts span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.st-lock {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 6px 14px;
-  border-radius: var(--r-plate);
-  border: 1px solid var(--line);
-  border-image: var(--edge-plate);
-  background: var(--white);
-  color: var(--ink);
-}
-.st-lock span {
-  color: var(--ink);
-  font-weight: 600;
-}
-.st-lock .icon {
-  width: 16px;
-  height: 16px;
-}
-
 .story-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -148,82 +103,6 @@
   flex: none;
   box-shadow: var(--shadow);
 }
-.story-now {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  background: var(--white);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: var(--shadow);
-}
-.story-now:empty {
-  display: none;
-}
-.story-days {
-  margin: 12px 0 0;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-}
-.story-days::-webkit-scrollbar {
-  display: none;
-}
-.story-days .chip {
-  flex: none;
-}
-.st-pin {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin: 3px;
-  border-radius: 50%;
-  background: var(--day);
-  border: 2px solid #fff;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 1px 4px #0006;
-  transition:
-    transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 0.2s;
-}
-.st-pin.dim {
-  opacity: 0.45;
-}
-.st-pin.active {
-  transform: scale(1.45);
-  box-shadow:
-    0 0 0 3px var(--day),
-    0 2px 8px #0007;
-}
-/* Zoomed out, stops shrink to dots and the city labels take over. */
-.story-mapbox.far .st-pin {
-  width: 10px;
-  height: 10px;
-  margin: 9px;
-  border-width: 1.5px;
-  font-size: 0;
-}
-.story-mapbox.far .st-pin.active {
-  transform: scale(1.3);
-}
-.st-citydot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--day);
-  border: 3px solid #fff;
-  box-shadow: 0 1px 5px #0007;
-  cursor: pointer;
-}
 .story-mapbox:not(.far) .st-citydot,
 .story-mapbox:not(.far) .st-citytip {
   visibility: hidden;
@@ -248,29 +127,6 @@
   display: block;
   font-size: 13px;
 }
-.st-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--day);
-  margin-right: 6px;
-}
-.chip.active .st-dot {
-  box-shadow: 0 0 0 1.5px #fff;
-}
-.st-num {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--day);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
 .st-link {
   text-decoration: none;
   color: var(--ink);
@@ -279,17 +135,6 @@
 .story-timeline {
   order: 1;
   min-width: 0;
-}
-.st-day {
-  scroll-margin-top: 104px;
-  padding: 26px 0 12px;
-}
-.st-day:first-child {
-  padding-top: 0;
-}
-.st-day .eyebrow {
-  /* The day colour, pulled towards the text colour so the small label reads in both themes. */
-  color: color-mix(in srgb, var(--day) 62%, var(--ink));
 }
 .st-feel {
   display: inline-flex;
@@ -305,118 +150,6 @@
   width: 14px;
   height: 14px;
   fill: currentColor;
-}
-.st-day h3 {
-  font-size: 26px;
-  line-height: 1.15;
-  margin: 4px 0 2px;
-}
-.st-day p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-.st-stop {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-image: var(--edge-ticket);
-  border-radius: var(--r-card);
-  background: var(--white);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-.st-stop.active {
-  border-color: var(--day);
-  border-image: none;
-  box-shadow: 0 0 0 1px var(--day);
-}
-.st-time {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.st-time strong {
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-}
-.st-time span {
-  font-size: 13px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.st-bar {
-  display: block;
-  height: 5px;
-  width: var(--w);
-  margin-top: 5px;
-  border-radius: 3px;
-  background: var(--day);
-}
-.st-body h4 {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.3;
-}
-.st-body h4 .inline-link {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: inherit;
-  text-align: left;
-}
-.st-area {
-  margin: 3px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.st-note {
-  margin: 9px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.st-photos {
-  display: grid;
-  gap: 8px;
-  margin-top: 11px;
-}
-.st-photos.n2 {
-  grid-template-columns: 1fr 1fr;
-}
-.st-photo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-}
-.st-photos.n2 .st-photo > :is(img, .nophoto) {
-  aspect-ratio: 1;
-}
-.st-photos.n2 .st-photo:last-child img {
-  object-position: 80% 30%;
-}
-.st-photo > :is(img, .nophoto) {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
-  object-fit: cover;
-  filter: var(--photo-filter);
-}
-/* What the traveller wrote, under the picture. */
-.st-cap {
-  padding: 6px 2px 0;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: left;
 }
 .st-acts {
   display: flex;
@@ -451,61 +184,6 @@
   fill: var(--orange);
   stroke: var(--orange);
 }
-.st-comments {
-  list-style: none;
-  margin: 11px 0 0;
-  padding: 9px 0 0;
-  border-top: 1px solid var(--line);
-  border-image: var(--row-t);
-  font-size: 13px;
-}
-.st-comments li + li {
-  margin-top: 4px;
-}
-.st-gap,
-.st-leg {
-  margin: 0 0 0 39px;
-  border-left: 2px dashed var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
-.st-gap {
-  padding: 9px 0 9px 20px;
-  font-variant-numeric: tabular-nums;
-}
-/* Time between stops: a small road marker on the dashed line, then just the minutes. */
-.st-gap > span:first-child::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin: 0 8px 1px -25px;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  background: var(--paper, var(--bg));
-  vertical-align: middle;
-}
-.st-leg {
-  display: flex;
-  gap: 10px;
-  padding: 16px 0 16px 20px;
-  color: var(--ink);
-}
-.st-leg .icon {
-  color: var(--orange);
-  flex: none;
-  margin-top: 2px;
-}
-.st-leg strong,
-.st-leg span {
-  display: block;
-}
-.st-leg span,
-.st-leg p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0;
-}
 
 .st-after {
   display: grid;
@@ -527,105 +205,6 @@
 .st-panel h3 {
   font-size: 14px;
   margin: 22px 0 6px;
-}
-.st-citybar {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 10px;
-  align-items: center;
-  font-size: 13px;
-  padding: 5px 0;
-}
-.st-citybar i {
-  display: block;
-  height: 12px;
-  width: var(--w);
-  border-radius: 6px;
-  background: var(--teal-fill);
-}
-.st-citybar em {
-  min-width: 86px;
-  text-align: right;
-  font-style: normal;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.st-longest {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-/* Each long stop is a row with its photo and a bar for its time, in its day's colour. */
-.st-longest button {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  column-gap: 12px;
-  row-gap: 5px;
-  align-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.st-long-pic {
-  grid-row: 1 / 3;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--sand, var(--line));
-}
-.st-long-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.st-long-name {
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.st-longest em {
-  grid-column: 3;
-  grid-row: 1;
-  font-style: normal;
-  color: var(--muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.st-long-bar {
-  grid-column: 2 / 4;
-  grid-row: 2;
-  display: block;
-  height: 6px;
-  width: var(--w);
-  border-radius: 3px;
-  background: var(--day);
-  opacity: 0.75;
-  transform-origin: left;
-}
-.st-longest button:hover .st-long-name,
-.st-longest button:focus-visible .st-long-name {
-  text-decoration: underline;
-}
-.mv-bars .st-long-bar,
-.mv-bars.st-citybars i {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.mv-grow .st-long-bar,
-.mv-grow.st-citybars i {
-  animation: st-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--n, 0) * 0.08s);
 }
 @keyframes st-grow {
   from {
@@ -720,8 +299,7 @@
     border-color: var(--teal);
     border-image: var(--edge-hot-card);
   }
-  .st-act:hover,
-  .st-lock:hover {
+  .st-act:hover {
     border-color: var(--teal);
     border-image: var(--edge-hot);
   }
@@ -747,14 +325,8 @@
     min-height: 220px;
     border-radius: 16px;
   }
-  .story-days {
-    margin: 8px 0 0;
-  }
   .story-timeline {
     padding-top: 18px;
-  }
-  .st-day {
-    scroll-margin-top: calc(30svh + 170px);
   }
   .st-after {
     grid-template-columns: minmax(0, 1fr);
@@ -763,9 +335,6 @@
 @media (max-width: 760px) {
   .story-mapcol {
     top: 54px;
-  }
-  .st-day {
-    scroll-margin-top: calc(30svh + 140px);
   }
   .story-hero {
     min-height: 300px;
@@ -778,38 +347,9 @@
     width: 76px;
     height: 64px;
   }
-  .st-facts {
-    gap: 6px 18px;
-  }
   /* Who can see it and Fix sit side by side, so the map comes up sooner. */
-  .st-lock {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin-left: 0;
-    justify-content: center;
-    padding: 6px 12px;
-    font-size: 13px;
-  }
-  .st-stop {
-    grid-template-columns: 62px minmax(0, 1fr);
-    gap: 11px;
-    padding: 12px;
-  }
-  .st-gap,
-  .st-leg {
-    margin-left: 30px;
-  }
-  .st-day h3 {
-    font-size: 22px;
-  }
   .st-panel {
     padding: 18px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .st-pin,
-  .st-stop {
-    transition: none;
   }
 }
 @media print {
@@ -909,19 +449,6 @@ body.st-noscroll {
   .story-maptools {
     display: none;
   }
-  .story-days .st-playchip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--teal-fill);
-    border-color: var(--teal-fill);
-    color: #fff;
-    font-weight: 700;
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    box-shadow: 6px 0 8px var(--paper);
-  }
   .st-playchip .icon {
     width: 15px;
     height: 15px;
@@ -957,244 +484,6 @@ body.st-noscroll {
 /* ------------------------------------------------------------------
    Tap-through: live map on top, one day or stop at a time below
    ------------------------------------------------------------------ */
-.st-tap {
-  position: fixed;
-  inset: 0;
-  z-index: 850;
-  display: flex;
-  flex-direction: column;
-  background: #11100f;
-  color: #fff;
-}
-.st-tap-top {
-  flex: none;
-  padding: max(8px, env(safe-area-inset-top)) 12px 6px;
-}
-.st-tap-bars {
-  display: flex;
-  gap: 4px;
-}
-.st-tap-bars i {
-  flex: 1;
-  height: 3px;
-  border-radius: 2px;
-  background: #ffffff59;
-}
-.st-tap-bars i.on {
-  background: #fff;
-}
-.st-tap-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
-  font-size: 13px;
-  font-weight: 650;
-}
-.st-tap-head span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.st-tap-x {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: #ffffff24;
-  color: #fff;
-}
-.st-tap .st-tap-map {
-  flex: 0 0 46%;
-  height: auto;
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-}
-.st-tap-card {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  border-top: 3px solid var(--day);
-}
-.st-tap-bg {
-  position: absolute;
-  inset: 0;
-}
-.st-tap-bg img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: var(--photo-filter);
-}
-.st-tap-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #0002 0, #000c 62%, #000e 100%);
-}
-.st-tap-bg.plain {
-  background: linear-gradient(160deg, var(--day), #11100f 85%);
-}
-.st-tap-zone {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.st-tap-zone.prev {
-  left: 0;
-  width: 30%;
-}
-.st-tap-zone.next {
-  left: 30%;
-  right: 0;
-}
-.st-tap-copy {
-  position: relative;
-  z-index: 2;
-  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
-  pointer-events: none;
-}
-/* Never taller than the card: a short phone tightens it (.tight), and the end, which has no
-   next tap, scrolls when even that is not enough. */
-.st-tap-copy {
-  box-sizing: border-box;
-  max-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-.st-tap-copy::-webkit-scrollbar {
-  display: none;
-}
-.st-tap-copy.end {
-  pointer-events: auto;
-}
-.st-tap-copy.tight {
-  padding-top: 8px;
-}
-.st-tap-copy.tight h2 {
-  margin-top: 4px;
-  font-size: 20px;
-}
-.st-tap-copy.tight .st-tap-note {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 15px;
-}
-.st-tap-copy.tight .st-tap-list {
-  gap: 2px;
-  margin-top: 6px;
-  font-size: 13px;
-}
-.st-tap-copy.tight .st-tap-list .st-num {
-  transform: scale(0.85);
-}
-.st-tap-copy.tight .st-picks {
-  margin-top: 8px;
-}
-.st-tap-copy.tight .st-pick-pic {
-  aspect-ratio: 4 / 3;
-}
-.st-tap-copy.tight .st-tap-acts {
-  margin-top: 8px;
-}
-.st-tap-copy a,
-.st-tap-copy button {
-  pointer-events: auto;
-}
-.st-tap-copy h2 {
-  margin: 6px 0 3px;
-  color: #fff;
-  font-size: 24px;
-  line-height: 1.12;
-}
-.st-tap-when {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 650;
-}
-.st-tap .st-num {
-  box-sizing: content-box;
-  margin: 0;
-  border: 2px solid #fff;
-}
-.st-tap-area {
-  margin: 0;
-  color: #ffffffcc;
-  font-size: 13px;
-}
-.st-tap-note {
-  margin: 6px 0 0;
-  font-size: 16px;
-  line-height: 1.4;
-}
-.st-tap-by {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 0 0;
-  color: #ffffffd9;
-  font-size: 13px;
-}
-.st-tap-acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-.st-tap .st-act {
-  min-height: 36px;
-  border-color: #ffffff66;
-  border-image: none;
-  background: #ffffff24;
-  color: #fff;
-}
-.st-tap-list {
-  list-style: none;
-  display: grid;
-  gap: 5px;
-  margin: 10px 0 0;
-  padding: 0;
-  font-size: 14px;
-}
-.st-tap-list li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.st-tap-hint {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  margin: 12px 0 0;
-  font-size: 13px;
-  font-weight: 650;
-}
-.st-tap-hint .icon {
-  width: 16px;
-  height: 16px;
-}
 
 .st-after {
   scroll-margin-top: 100px;
@@ -1203,9 +492,6 @@ body.st-noscroll {
 /* ------------------------------------------------------------------
    Stop cards: name with small outside-link marks, whole card opens the stop
    ------------------------------------------------------------------ */
-.st-stop[data-action] {
-  cursor: pointer;
-}
 .st-head {
   display: flex;
   align-items: flex-start;
@@ -1241,17 +527,6 @@ body.st-noscroll {
 .st-talk {
   color: var(--muted);
 }
-.st-tap .st-brand {
-  width: 36px;
-  height: 36px;
-  border-color: #ffffff66;
-  background: #ffffff24;
-  box-shadow: inset 0 0 0 2.8px #ffffff24;
-  color: #fff;
-}
-.st-tap .st-brands {
-  gap: 8px;
-}
 
 /* ------------------------------------------------------------------
    A stop's own page
@@ -1282,9 +557,6 @@ body.st-noscroll {
     border-radius: 16px 16px 0 0;
     overflow: hidden;
   }
-  .st-sheet-bar {
-    padding-top: 8px;
-  }
   .st-sheet {
     transition: padding-top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -1293,13 +565,6 @@ body.st-noscroll {
     padding-top: 42dvh;
   }
   /* While peeking the photo is shorter, so the stop's name and note show too. */
-  .st-sheet-photos img {
-    transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .st-sheet.peek .st-sheet-photos img {
-    height: 24vh;
-    height: 24svh;
-  }
   /* A grab handle on the peeking sheet hints that it pulls up. */
   .st-sheet.peek .st-sheet-bar {
     position: relative;
@@ -1318,20 +583,9 @@ body.st-noscroll {
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .st-sheet,
-  .st-sheet-photos img {
+  .st-sheet {
     transition: none;
   }
-}
-.st-sheet-bar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
-  border-bottom: 3px solid var(--day);
-  font-size: 13px;
-  font-weight: 650;
 }
 .st-sheet-bar > span:first-of-type {
   flex: 1;
@@ -1355,72 +609,6 @@ body.st-noscroll {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-.st-sheet-photos {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  background: #11100f;
-}
-.st-sheet-photos::-webkit-scrollbar {
-  display: none;
-}
-.st-sheet-photos figure {
-  position: relative;
-  flex: 0 0 100%;
-  margin: 0;
-  scroll-snap-align: center;
-}
-.st-sheet-photos figure > button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-}
-.st-sheet-photos img {
-  display: block;
-  width: 100%;
-  height: min(58vh, 520px);
-  height: min(58svh, 520px);
-  object-fit: cover;
-  filter: var(--photo-filter);
-}
-.st-sheet-photos figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 34px 14px 12px;
-  background: linear-gradient(180deg, #0000, #000c);
-  color: #fff;
-  font-size: 15px;
-  pointer-events: none;
-}
-.st-sheet-photos figcaption small {
-  margin-left: auto;
-  color: #ffffffc4;
-  font-size: 13px;
-}
-.st-sheet-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 0 0;
-}
-.st-sheet-dots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--line);
-}
-.st-sheet-dots i.on {
-  background: var(--day);
 }
 .st-sheet-body {
   padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
@@ -1471,36 +659,6 @@ body.st-noscroll {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.st-sheet-talk {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  border-image: var(--row-t);
-  scroll-margin-top: 8px;
-}
-.st-sheet-talk h3 {
-  margin: 0 0 10px;
-  font-size: 15px;
-}
-.st-sheet-talk ul {
-  list-style: none;
-  display: grid;
-  gap: 12px;
-  margin: 0 0 12px;
-  padding: 0;
-}
-.st-sheet-talk li {
-  display: flex;
-  gap: 10px;
-  font-size: 15px;
-}
-.st-sheet-talk li p {
-  margin: 1px 0 0;
-  line-height: 1.4;
-}
-.st-sheet-talk .filter-note:empty {
-  display: none;
-}
 @media (min-width: 761px) {
   .st-sheet {
     padding: 28px;
@@ -1514,9 +672,6 @@ body.st-noscroll {
 }
 
 /* Double-tap a stop photo: a heart pops in the middle and fades. */
-.st-sheet-photos figure > button {
-  position: relative;
-}
 .st-pop {
   position: absolute;
   left: 50%;
@@ -1597,11 +752,6 @@ a.st-act {
   text-decoration: none;
 }
 /* One day has nothing to switch between, so on a wide screen the row of days goes. */
-@media (min-width: 901px) {
-  .story-days.one {
-    display: none;
-  }
-}
 .st-after.one {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1611,54 +761,7 @@ a.st-act {
 .st-stamp .city.long {
   font-size: 13px;
 }
-.st-tap-list .st-tap-more {
-  padding-left: 37px;
-  color: #ffffffb3;
-}
-/* A long note shows its first lines here; the whole of it is a tap away, under Details. */
-.st-tap-note {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
-  overflow: hidden;
-}
 
-/* The end of the story, after its last day. */
-.st-end {
-  margin: 30px 0 8px;
-  padding: 26px 24px;
-  border: 1px solid var(--line);
-  border-image: var(--edge-card);
-  border-radius: var(--r-card);
-  background: var(--white);
-  text-align: center;
-  scroll-margin-top: 104px;
-}
-.st-end .eyebrow {
-  color: var(--teal);
-}
-.st-end h3 {
-  margin: 6px 0 4px;
-  font-size: 26px;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-.st-end p {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.st-end .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-@media (max-width: 760px) {
-  .st-end {
-    scroll-margin-top: calc(30svh + 170px);
-  }
-}
 /* Reaching the end draws the route in again, a day at a time. */
 .st-trace {
   stroke-dasharray: 100;
@@ -1682,33 +785,6 @@ a.st-act {
 /* ------------------------------------------------------------------
    Viewing a story on a phone: pictures lead, loves feel good, the end asks "want to go?"
    ------------------------------------------------------------------ */
-/* On a phone a stop's photos and buttons run the card's full width, under the time column.
-   The card's body opens up into the card's grid: words sit beside the time column, and photos
-   and buttons take whole rows below it, so a short note never lets a photo cover the time. */
-@media (max-width: 760px) {
-  .st-stop {
-    row-gap: 0;
-    align-items: start;
-  }
-  .st-stop .st-body {
-    display: contents;
-  }
-  .st-stop .st-body > * {
-    grid-column: 2;
-  }
-  .st-stop .st-time {
-    grid-row: 1 / span 3;
-  }
-  .st-stop .st-body > .st-photos,
-  .st-stop .st-body > .st-acts,
-  .st-stop .st-body > .st-rips,
-  .st-stop .st-body > .ed-tools {
-    grid-column: 1 / -1;
-  }
-  .st-photos:not(.n2) .st-photo > :is(img, .nophoto) {
-    aspect-ratio: 4 / 3;
-  }
-}
 
 /* Small hearts float up from a love. */
 .st-burst {
@@ -1766,9 +842,6 @@ a.st-act {
 .st-sheet.opening .st-sheet-panel {
   animation: st-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.st-tap.opening {
-  animation: st-fade 0.3s ease-out both;
-}
 @keyframes st-fade {
   from {
     opacity: 0;
@@ -1781,68 +854,11 @@ a.st-act {
   }
 }
 
-/* Tap-through: one picture fades into the next and drifts slowly while you read. */
-.st-tap-bg img {
-  animation: st-drift 9s ease-out both;
-  transform-origin: 60% 40%;
-}
-@keyframes st-drift {
-  from {
-    transform: scale(1.001);
-  }
-  to {
-    transform: scale(1.07);
-  }
-}
-.st-tap-bg.leaving {
-  animation: st-fade-out 0.45s ease-in both;
-}
-.st-tap-bg.leaving img {
-  animation: none;
-}
-@keyframes st-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-.st-tap-copy {
-  animation: st-copy-in 0.35s ease-out both;
-}
-@keyframes st-copy-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-/* A day opens on three of its pictures side by side. */
-.st-tap-bg.mosaic {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 2px;
-}
-.st-tap-bg.mosaic img:first-child {
-  grid-row: span 2;
-}
-.st-tap-bg.mosaic img {
-  min-height: 0;
-}
-.st-tap .st-act.on {
-  border-color: #fff;
-  border-image: none;
-  background: #ffffffe0;
-  color: #1d1a17;
-}
-.st-tap-more {
-  padding-inline: 11px;
-}
-
 /* "Want to go?": a friend's places as pictures, each one tap from your list. */
 .st-picks {
   margin: 4px 0 18px;
   text-align: left;
 }
-.st-end p.st-picks-head,
 .st-picks-head {
   display: flex;
   align-items: baseline;
@@ -1958,38 +974,12 @@ a.st-act {
     opacity: 0;
   }
 }
-/* In the tap-through the picks sit on the dark picture. */
-.st-tap .st-picks {
-  margin: 12px -16px 0;
-  padding: 0 16px;
-}
-.st-tap .st-picks-head {
-  color: #fff;
-}
-.st-tap .st-picks-n {
-  color: #ffffffb3;
-}
-.st-tap .st-picks-row {
-  margin: 0 -16px;
-  padding: 0 16px 2px;
-  grid-auto-columns: minmax(96px, 27%);
-  scroll-padding: 0 16px;
-}
-.st-tap .st-pick-pic {
-  aspect-ratio: 1;
-}
-.st-tap .st-pick-name {
-  color: #fff;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .st-burst,
   .st-act.beat .icon,
   .st-sheet.opening,
   .st-sheet.opening .st-sheet-panel,
-  .st-tap.opening,
-  .st-tap-bg img,
-  .st-tap-copy,
   .st-pick-btn.rippling::before,
   .st-pick-btn.rippling::after {
     animation: none;

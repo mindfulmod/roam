@@ -494,7 +494,12 @@ async function tgStoryBuild(trip) {
           if (rec?.blob) tlpUrls[x.id] = URL.createObjectURL(rec.blob);
         }
         if (tlpUrls[x.id])
-          PHOTO[x.id] = { data: tlpUrls[x.id], alt: 'Photo from the trip', own: true };
+          PHOTO[x.id] = {
+            data: tlpUrls[x.id],
+            alt: 'Photo from the trip',
+            own: true,
+            r: x.w > 0 && x.h > 0 ? x.w / x.h : 0,
+          };
       } catch {
         // A photo that cannot be fetched now is left out of the story.
       }

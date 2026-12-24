@@ -8,7 +8,9 @@ import path from 'node:path';
 import { chromium, openApp, root, serveDist } from './helpers.mjs';
 
 const src = path.join(root, 'src');
-const files = readdirSync(src).filter((f) => f.endsWith('.css') && f !== 'edges.css');
+const files = readdirSync(src).filter(
+  (f) => f.endsWith('.css') && !/^(edges|print-edge)\.css$/.test(f),
+);
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = (f) =>
   [...strip(readFileSync(path.join(src, f), 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [
@@ -65,13 +67,11 @@ test('no rule makes the whole page restyle for one small change', () => {
 });
 
 test('the drawn edges match their script', () => {
-  const was = readFileSync(path.join(src, 'edges.css'), 'utf8');
+  const read = () =>
+      ['edges.css', 'print-edge.css'].map((f) => readFileSync(path.join(src, f), 'utf8')),
+    was = read();
   execFileSync(process.execPath, [path.join(root, 'scripts/edges.mjs')]);
-  assert.equal(
-    readFileSync(path.join(src, 'edges.css'), 'utf8'),
-    was,
-    'run node scripts/edges.mjs',
-  );
+  assert.deepEqual(read(), was, 'run node scripts/edges.mjs');
 });
 
 const TRIP = {

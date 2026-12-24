@@ -243,29 +243,88 @@ function stRipStrip(m) {
       '',
     )}</div><p class="st-rip-key"><span class="st-pin rip demo" style="--day:var(--teal)" aria-hidden="true"></span> A ring marks each place that led somewhere.</p></section>`;
 }
+// Photos in a story are prints: each keeps its own shape, whole, on a mat with a cut edge. The shape
+// (width over height, --r) comes with the photo; one that is not known yet is read off the photo as
+// it arrives. Very long or very tall ones stop at a shape a page can hold.
+const stFit = (r) => Math.min(2.4, Math.max(0.56, r));
+const stShape = (id, r = PHOTO[id]?.r) =>
+  ` data-shape="${esc(id)}"${r > 0 ? ` style="--r:${stFit(r).toFixed(3)}"` : ''}`;
+const stPrint = (html) => `<span class="st-print">${html}</span>`;
+document.addEventListener(
+  'load',
+  (e) => {
+    const box = e.target.closest?.('[data-shape]'),
+      { naturalWidth: w, naturalHeight: h } = e.target;
+    if (!box || box.style.getPropertyValue('--r') || !(w > 2 && h > 2)) return;
+    const p = PHOTO[box.dataset.shape];
+    if (p) p.r = w / h;
+    box.style.setProperty('--r', stFit(w / h).toFixed(3));
+  },
+  true,
+);
+// A gallery photo's tag says its size, so its print has the right shape from the start.
+const stTagShape = (html) => {
+  const m = / width="(\d+)" height="(\d+)"/.exec(html);
+  return stShape('', m ? m[1] / m[2] : 0);
+};
+// A stop's photos, laid out as on an album page: two that fit side by side share a row at one
+// height; two wide ones step across the page on a phone, so neither shrinks to a strip.
+function stPhotosHtml(s) {
+  if (!s.photos.length) return '';
+  const one = (x) => {
+      const inner = `${stPrint(photoTag(x.id))}${stCap(x, s.by)}`;
+      return stEditing
+        ? edPhotoHtml(s, x, s.photos.indexOf(x))
+        : `<button class="st-photo${x.hidden ? ' hid' : ''}"${stShape(x.id)} data-action="story-stop" data-i="${s.i}" data-k="${s.photos.indexOf(x)}" aria-label="${esc(x.caption ? `Open photo: ${x.caption}` : 'Open photo')}">${inner}</button>`;
+    },
+    rows = s.photos.length % 2 ? [s.photos.slice(0, 1)] : [];
+  for (let k = s.photos.length % 2; k < s.photos.length; k += 2)
+    rows.push(s.photos.slice(k, k + 2));
+  const wide = (row) =>
+    row.length > 1 && row.reduce((t, x) => t + stFit(PHOTO[x.id]?.r || 1.33), 0);
+  return `<div class="st-photos">${rows
+    .map(
+      (row) =>
+        `<div class="st-prow${wide(row) > 2.6 ? ' step' : ''}">${row.map(one).join('')}</div>`,
+    )
+    .join('')}</div>`;
+}
 const stCommentWord = (n) => `${n} comment${n === 1 ? '' : 's'}`;
-// A photo's caption on its card: who took it (unless they were the only traveller), its words,
-// and whether viewers see it. A solo trip's photo with no words has none.
-function stCap(x) {
-  const by = stShowBy(storyNow?.st, x.by),
+// A photo's caption on its card: who took it (unless they were the only traveller, or it is the
+// one already named on the stop), its words, and whether viewers see it.
+function stCap(x, logged) {
+  const by = stShowBy(storyNow?.st, x.by) && x.by?.id !== logged?.id,
     text = [x.caption, x.hidden ? 'hidden from viewers' : ''].filter(Boolean).join(' · ');
   return by || text
     ? `<span class="st-cap">${by ? stAvatar(x.by, 'tiny') : ''} ${esc(text)}</span>`
     : '';
 }
-// A stop's card in the timeline. The whole card opens the stop's own page (storyStop).
-function stStopHtml(s, max) {
-  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><div class="st-time"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><strong>${s.in}</strong>${s.est ? '' : `<span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span><i class="st-bar" style="--w:${Math.max(12, Math.round((Math.min(s.mins, max) / max) * 100))}%"></i>`}</div><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-area">${storyNow?.st.local ? (s.id || s.osm ? esc(s.area) : 'Added by you') : `${esc(s.area)}${s.id || storyNow?.st.shared ? '' : ' · added by the group'}${stShowBy(storyNow?.st, s.by) ? ` ${stByFace(s.by)}` : ''}`}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${
-    s.photos.length
-      ? `<div class="st-photos n${s.photos.length}">${s.photos.map((x, k) => (stEditing ? edPhotoHtml(s, x, k) : `<button class="st-photo${x.hidden ? ' hid' : ''}" data-action="story-stop" data-i="${s.i}" data-k="${k}" aria-label="${esc(x.caption ? `Open photo: ${x.caption}` : 'Open photo')}">${photoTag(x.id)}${stCap(x)}</button>`)).join('')}</div>`
-      : ''
-  }${stRipLines(s)}${stEditing ? edStopTools(s) : stActsHtml(s)}</div></article>`;
+// A stop in the timeline: its milestone on the day's road, and its words and photos beside it. The
+// whole of it opens the stop's own page (storyStop). Time there is a stretch of road, one dash for
+// each half hour.
+function stStopHtml(s) {
+  const st = storyNow?.st,
+    by = stShowBy(st, s.by) ? ` ${stByFace(s.by)}` : '',
+    area = st?.local
+      ? s.id || s.osm
+        ? esc(s.area)
+        : 'Added by you'
+      : `${esc(s.area)}${s.id || st?.shared ? '' : ' · added by the group'}`;
+  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-time"><strong>${s.in}</strong>${s.est ? '' : `<i class="st-bar" style="--n:${stDashes(s.mins)}"></i><span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span>`}</p>${area || by ? `<p class="st-area">${area}${by}</p>` : ''}${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${stPhotosHtml(s)}${stRipLines(s)}${stEditing ? edStopTools(s) : stActsHtml(s)}</div></article>`;
 }
+// Half hours as dashes of a centre line: always one, never more than fit on the line.
+const stDashes = (mins) => Math.min(8, Math.max(1, Math.round(mins / 30)));
 const stActsHtml = (s) =>
-  `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`;
+  `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${icon('chat')}<span>${stCommentWord(s.comments.length)}</span></button>` : ''}</div>`;
 
-function stDayHtml(day, max) {
-  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>${stEditing ? '' : spStoryHtml(day)}`;
+// One day: its road runs down the page from its own milestone, past each stop. A day that starts in
+// a new city opens on that city's drawn skyline, whose road turns down into the day's.
+function stDayHtml(day) {
+  const cities = (d) => d.rows.filter((r) => !r.leg).map((r) => r.cityId),
+    before = storyNow?.days[day.i - 1],
+    here = cities(day)[0],
+    sky = !stEditing && here && (!before || cities(before).at(-1) !== here) ? stSkyHtml(here) : '';
+  let html = `${sky}<header class="st-day" id="st-day-${day.i}" data-day="${day.i}"><b class="st-daystone" aria-hidden="true">${day.no}</b><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>${stEditing ? '' : spStoryHtml(day)}`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
     if (prev && !r.leg && !prev.leg) {
@@ -274,12 +333,37 @@ function stDayHtml(day, max) {
         html += `<p class="st-gap"><span>${stDur(gap)}</span><span class="sr-only"> to the next stop</span></p>`;
     }
     html += r.leg
-      ? `<div class="st-leg">${icon('train')}<div><strong>${esc(r.name)}</strong><span>${r.in} to ${r.out} · ${stDur(r.mins)}</span>${r.note ? `<p>${esc(r.note)}</p>` : ''}</div></div>`
-      : stStopHtml(r, max);
+      ? `<div class="st-leg"><i class="st-legmark">${icon('train')}</i><div><strong>${esc(r.name)}</strong><span>${r.in} to ${r.out} · ${stDur(r.mins)}</span>${r.note ? `<p>${esc(r.note)}</p>` : ''}</div></div>`
+      : stStopHtml(r);
   });
   if (stEditing)
     html += `<button class="ed-add" data-action="ed-add" data-day="${day.i}">${icon('plus')} Add a place to Day ${day.no}</button>`;
-  return html;
+  return `<section class="st-dayroad${sky ? ' from-sky' : ''}" style="--day:${stColor(day.i)}">${html}</section>`;
+}
+// A city's skyline (src/skyline.js) in a story. It keeps its space and is drawn when it comes near
+// the screen, so a trip of nine cities opens as fast as a trip of one.
+const stSkyHtml = (cid) =>
+  `<div class="st-sky" data-sky-city="${esc(cid)}" aria-hidden="true"></div>`;
+function stSkyWatch() {
+  const io = (storyNow.skyIO = new IntersectionObserver(
+    (list) =>
+      list
+        .filter((e) => e.isIntersecting)
+        .forEach(({ target }) => {
+          io.unobserve(target);
+          const id = target.dataset.skyCity;
+          loadCity(id).then(
+            () => {
+              if (!target.isConnected || !C[id]) return;
+              target.innerHTML = citySkyline(C[id]);
+              skylineLoad();
+            },
+            () => {},
+          );
+        }),
+    { rootMargin: '500px 0px' },
+  ));
+  $$('.st-sky').forEach((el) => io.observe(el));
 }
 
 // A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: a
@@ -357,7 +441,8 @@ const stRange = (m) => {
     last = stDate(b, { day: 'numeric', month: 'short', year: 'numeric' });
   return a === b ? last : `${stDate(a, { day: 'numeric', month: 'short' })} to ${last}`;
 };
-const stCount = (n, one, many) =>
+// The trip's sums are milestones, side by side on one road.
+const stCount = (n, one, many = one) =>
   `<div><strong>${n}</strong><span>${n === 1 ? one : many}</span></div>`;
 
 // The cover and the facts row, on their own so an edit can redraw them in place.
@@ -378,7 +463,7 @@ function stFactsHtml(m) {
         ? vwLockText(st)
         : `Only ${seen} people can see this`;
   const km = Math.round(m.km / 10) * 10;
-  return `<div class="st-facts">${stCount(stSpan(m), 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km between stops', 'km between stops') : ''}<button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ghost ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix<span class="ed-long"> it in the log</span></a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ghost ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit<span class="ed-long"> the story</span></a>` : ''}</div>`;
+  return `<div class="st-facts"><div class="st-miles">${stCount(stSpan(m), 'day', 'days')}${stCount(m.cityIds.length, 'city', 'cities')}${stCount(stops.length, 'place', 'places')}${km ? stCount(num(km), 'km<span class="sr-only"> between stops</span>') : ''}</div><div class="st-who"><button class="st-lock" data-action="story-audience">${icon('info')}<span>${lock}</span></button>${stFromLog(st) && stMine(st) ? `<a class="btn small ghost ed-open" href="${st.shared ? `#/log?trip=${esc(st.trip)}` : '#/log'}">${icon('pencil')} Fix<span class="ed-long"> it in the log</span></a>` : ''}${stMine(st) && !stEditing && !stFromLog(st) ? `<a class="btn small ghost ed-open" href="#/story/${esc(id)}/edit">${icon('pencil')} Edit<span class="ed-long"> the story</span></a>` : ''}</div></div>`;
 }
 
 // The trip in numbers, for its end. A number never wraps away from its word.
@@ -430,9 +515,17 @@ function stPicksHtml(m) {
     )
     .join('')}</ul></div>`;
 }
-// The end of the timeline. Reading down to it draws the whole route again on the map.
+// The end of the timeline: everyone who went, standing together where the trip ended. Reading down to it draws the whole route again on the map.
 function stEndHtml(m) {
-  return `<section class="st-end" id="st-end"><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stPicksHtml(m)}${keepsakeDoor(m.id, m)}${stNextHtml(m, 'btn')}</section>`;
+  const last = m.stops.at(-1).cityId;
+  return `<section class="st-end" id="st-end"><div class="st-arrive" aria-hidden="true">${stSkyHtml(last)}<span class="st-together">${stPeople(
+    m.st,
+  )
+    .slice(0, 6)
+    .map((t) => stAvatar(t))
+    .join(
+      '',
+    )}</span></div><span class="eyebrow">The end</span><h3>${esc(m.st.title)}</h3><p>${esc(stRange(m))} · ${stSum(m)}</p>${stPicksHtml(m)}${keepsakeDoor(m.id, m)}${stNextHtml(m, 'btn')}</section>`;
 }
 
 function renderStory(id) {
@@ -471,7 +564,6 @@ function renderStory(id) {
   if (trip) tpRemember(trip, 'story');
   document.body.classList.toggle('st-editing', stEditing);
   document.title = `${st.title} · Tandem Roads`;
-  const max = 180;
   // Only stops with a leaving time somebody gave, or the next place gave, say how long.
   const timed = stops.filter((s) => !s.est);
   const cityMins = m.cityIds.map((cid) => ({
@@ -486,7 +578,7 @@ function renderStory(id) {
     top = timed.length > 2,
     time =
       bars || top
-        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${s.photos[0] ? photoTag(s.photos[0].id) : photoTag(s.id)}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
+        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${stPrint(photoTag(s.photos[0]?.id || s.id))}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
         : '';
   $('#app').innerHTML =
     `<div class="wrap story-page">` +
@@ -495,10 +587,10 @@ function renderStory(id) {
     (stEditing ? '' : wuCardHtml(id, m) || '') +
     stFactsHtml(m) +
     (stEditing ? edBanner(m) : stRipStrip(m)) +
-    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}"><i class="st-dot" style="--day:${stColor(d.i)}"></i>Day ${d.no}</button>`).join('')}` : ''}</div></div>` +
-    `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d, max)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
+    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}" style="--day:${stColor(d.i)}">Day ${d.no}</button>`).join('')}` : ''}</div></div>` +
+    `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
     `<section class="st-after${time ? '' : ' one'}">${time}` +
-    `<div class="st-panel"><h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)}, filled in on your map.` : `${esc(st.country)}, filled in on ${stPeople(st).length} maps.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div></div></section>` +
+    `<div class="st-panel st-passport">${landHtml(m.cityIds.map((id) => C[id].country))}<h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)}, filled in on your map.` : `${esc(st.country)}, filled in on ${stPeople(st).length} maps.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div></div></section>` +
     (st.sample
       ? `<p class="st-samplenote">${icon('info')} This is a sample. The travellers and their notes are made up, and Tandem Roads' own photos stand in for theirs. Loves and your want-to-go list are saved on this device only.</p>`
       : '') +
@@ -506,6 +598,7 @@ function renderStory(id) {
     '</div>';
   storyMapInit(m);
   storyWatch();
+  stSkyWatch();
   wuFillCard();
   if (stEditing) edBar();
   else spStoryFill();
@@ -561,8 +654,19 @@ function storyLayers(m) {
   m.lines = m.days.map((d) =>
     L.polyline(
       m.stops.filter((s) => s.day === d.i).map((s) => [s.lat, s.lon]),
-      { color: stColor(d.i), weight: 3, opacity: 0.95, lineJoin: 'round' },
+      { color: stColor(d.i), weight: 6, opacity: 0.95, lineJoin: 'round' },
     ).addTo(m.layer),
+  );
+  // Each day's road has its centre line painted on.
+  m.lanes = m.lines.map((l) =>
+    L.polyline(l.getLatLngs(), {
+      color: '#fff',
+      weight: 1.4,
+      opacity: 0.95,
+      dashArray: '5 6',
+      lineCap: 'butt',
+      interactive: false,
+    }).addTo(m.layer),
   );
   m.markers = m.stops.map((s) =>
     L.marker([s.lat, s.lon], {
@@ -690,6 +794,7 @@ function storyActive(i, zoom = true) {
   const s = m.stops[i];
   $$('.st-stop.active').forEach((el) => el.classList.remove('active'));
   $('#st-stop-' + i)?.classList.add('active');
+  stWalk(s);
   $$('.st-pin.active').forEach((el) => el.classList.remove('active'));
   $(`.st-pin[data-pin="${i}"]`)?.classList.add('active');
   m.markers.forEach((mk, k) => mk.setZIndexOffset(k === i ? 1000 : 0));
@@ -711,14 +816,37 @@ function storyActive(i, zoom = true) {
     else storyMap.flyTo([s.lat, s.lon], 13, { duration: 0.9 });
   }, 140);
 }
+// Whoever logged the stop you are reading stands on the road beside it, and walks on as you do.
+function stWalk(s) {
+  const at = $(`#st-stop-${s.i}`);
+  if (!at || stEditing) return;
+  const was = $('.st-walk'),
+    who = s.by || stPeople(storyNow.st)[0],
+    el = was || document.createElement('span'),
+    from = was?.getBoundingClientRect().top;
+  if (el.dataset.who !== who.id) {
+    el.className = 'st-walk';
+    el.setAttribute('aria-hidden', 'true');
+    el.dataset.who = who.id;
+    el.innerHTML = stAvatar(who, 'tiny');
+  }
+  at.append(el);
+  if (storyNow.calm || from == null || !el.animate) return;
+  const by = Math.max(-innerHeight, Math.min(innerHeight, from - el.getBoundingClientRect().top));
+  el.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], {
+    duration: 480,
+    easing: 'cubic-bezier(0.3, 0.8, 0.3, 1)',
+  });
+}
 function storyDayLines(day) {
   storyNow.lines.forEach((l, k) =>
     l.setStyle(
       day < 0 || k === day
-        ? { weight: day < 0 ? 3 : 4, opacity: 0.95 }
-        : { weight: 2, opacity: 0.3 },
+        ? { weight: day < 0 ? 6 : 7, opacity: 0.95 }
+        : { weight: 3, opacity: 0.3 },
     ),
   );
+  storyNow.lanes.forEach((l, k) => l.setStyle({ opacity: day < 0 || k === day ? 0.95 : 0 }));
   $$('.st-pin[data-pin]').forEach((el) =>
     el.classList.toggle('dim', day >= 0 && storyNow.stops[Number(el.dataset.pin)].day !== day),
   );
@@ -769,6 +897,7 @@ function storyEnd() {
   $$('#story-days .chip').forEach((c) => c.classList.toggle('active', c.dataset.id === 'all'));
   const now = $('#story-now');
   if (now) now.textContent = '';
+  storyChipIntoView();
   storyDayLines(-1);
   storyFitAll(!m.calm);
   storyDraw();
@@ -785,6 +914,11 @@ function storyDraw() {
     el.classList.toggle('st-trace', false);
     el.getBoundingClientRect();
     el.classList.toggle('st-trace', true);
+    const lane = m.lanes[k].getElement();
+    lane?.classList.remove('st-lane-in');
+    lane?.style.setProperty('--k', Math.min(k, 12));
+    lane?.getBoundingClientRect();
+    lane?.classList.add('st-lane-in');
   });
 }
 function storyDay(id) {
@@ -848,6 +982,7 @@ function storyTap(k) {
     return;
   }
   k = Math.max(0, k);
+  const was = m.tap ?? -1;
   m.tap = k;
   let el = $('.st-tap');
   if (!el) {
@@ -856,7 +991,7 @@ function storyTap(k) {
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'The trip, one stop at a time');
-    el.innerHTML = `<div class="st-tap-top"><div class="st-tap-bars"></div><div class="st-tap-head"><span></span><button class="st-tap-x" data-action="story-tap-close" aria-label="Close">${icon('close')}</button></div></div><div class="story-mapbox st-tap-map"></div><div class="st-tap-card"></div>`;
+    el.innerHTML = `<div class="st-tap-head"><span></span><button class="iconbtn st-tap-x" data-action="story-tap-close" aria-label="Close">${icon('close')}</button></div><div class="story-mapbox st-tap-map"></div><div class="st-tap-road" aria-hidden="true"></div><div class="st-tap-card"></div>`;
     m.tapFocus = document.activeElement;
     // On a phone a stop first peeks up to about half height, so the map and the day stay in
     // view; scrolling the stop, or tapping its top bar, brings it up to full height.
@@ -874,8 +1009,6 @@ function storyTap(k) {
   }
   const { cover, day, stop, end } = m.slides[k],
     whole = cover || end;
-  const mine = whole ? [m.slides[k]] : m.slides.filter((x) => x.day === day),
-    at = mine.indexOf(m.slides[k]);
   const dayStops = whole ? [] : m.stops.filter((s) => s.day === day.i);
   const shot = whole ? null : stop ? stop.photos[0] : dayStops.flatMap((s) => s.photos)[0];
   let copy;
@@ -895,39 +1028,38 @@ function storyTap(k) {
     copy = `<p class="st-tap-when">Day ${day.no} of ${stSpan(m)} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p><h2>${esc(day.title)}</h2><p class="st-tap-area">${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p><ol class="st-tap-list">${list.map((s) => `<li><b class="st-num">${s.n}</b>${esc(s.name)}</li>`).join('')}${dayStops.length > list.length ? `<li class="st-tap-more">and ${dayStops.length - list.length} more</li>` : ''}</ol>`;
   }
   el.style.setProperty('--day', whole ? 'var(--teal)' : stColor(day.i));
-  el.querySelector('.st-tap-bars').innerHTML = mine
-    .map((_, i) => `<i class="${i <= at ? 'on' : ''}"></i>`)
-    .join('');
+  stTapRoad(el.querySelector('.st-tap-road'), m, m.slides[k], dayStops);
   el.querySelector('.st-tap-head span').textContent = cover
     ? 'The whole trip'
     : end
       ? 'The end'
       : `Day ${day.no} · ${day.title}`;
-  // A day opens on a few of its own pictures, so its first stop's photo is not shown twice running.
+  // Its photos, whole, laid on the page: a day opens on a few of its own (skipping its first
+  // stop's, which comes next), a stop on its first.
   const dayShots = !whole && !stop ? dayStops.flatMap((s) => s.photos.slice(0, 1)) : [],
-    mosaic = dayShots.length > 2 ? dayShots.slice(1, 4) : [],
-    bg = mosaic.length
-      ? mosaic.map((x) => photoTag(x.id, '', false)).join('')
-      : whole
-        ? photoTag(m.st.cover, '', false)
-        : shot
-          ? photoTag(shot.id, '', false)
-          : '';
-  const card = el.querySelector('.st-tap-card'),
-    was = card.querySelector('.st-tap-bg');
+    shots = dayShots.length > 2 ? dayShots.slice(1, 4) : shot ? [shot] : [],
+    pics = whole ? [m.st.cover] : shots.map((x) => x.id);
+  const card = el.querySelector('.st-tap-card');
+  card.classList.remove('side');
   card.innerHTML =
-    `<div class="st-tap-bg ${bg ? '' : 'plain'}${mosaic.length ? ' mosaic' : ''}">${bg}</div>` +
+    landHtml((whole ? m.cityIds : [dayStops[0].cityId]).map((id) => C[id].country)) +
+    `<div class="st-tap-pic n${pics.length}">${pics.map((id) => `<span class="st-lay"${stShape(id)}>${stPrint(photoTag(id, '', false))}</span>`).join('')}</div>` +
     `<button class="st-tap-zone prev" data-action="story-tap-prev" aria-label="Back"></button><button class="st-tap-zone next" data-action="story-tap-next" aria-label="Next"></button>` +
     `<div class="st-tap-copy${end ? ' end' : ''}">${copy}</div>`;
-  // On a short phone a long day or the end's picks would run up under the map: tighten the
-  // words and pictures first, so the map keeps its size.
-  const tapCopy = card.querySelector('.st-tap-copy');
-  if (tapCopy.scrollHeight > card.clientHeight) tapCopy.classList.add('tight');
-  // The last picture fades out over the new one rather than cutting.
-  if (was && !m.calm) {
-    was.classList.add('leaving');
-    card.querySelector('.st-tap-bg').after(was);
-    setTimeout(() => was.remove(), 500);
+  // The page turns the way you are going.
+  card.style.setProperty('--turn', k < was ? -1 : 1);
+  // On a short phone the words of a long day leave no room for its photos: tighten them first, and
+  // only then go without the photos, so the map keeps its size.
+  const tapCopy = card.querySelector('.st-tap-copy'),
+    pic = card.querySelector('.st-tap-pic');
+  if (pic.clientHeight < 120) tapCopy.classList.add('tight');
+  if (!pics.length || pic.clientHeight < 90) {
+    const beside = pics.length === 1 && !end;
+    card.classList.toggle('side', beside);
+    if (!beside || tapCopy.scrollHeight > tapCopy.clientHeight + 1) {
+      card.classList.remove('side');
+      pic.classList.add('gone');
+    }
   }
   // The map follows: whole route on the cover, the day's stops on a day, then each stop in turn.
   clearTimeout(m.fly);
@@ -949,6 +1081,28 @@ function storyTap(k) {
       maxZoom: 14,
       animate: !m.calm,
     });
+}
+// The road between the map and the page: the day's stops as milestones, and whoever is telling this
+// part walking from one to the next. On the first and last pages it is the whole trip, day by day.
+function stTapRoad(box, m, slide, dayStops) {
+  const { cover, end, day, stop } = slide,
+    whole = cover || end,
+    marks = whole ? m.days.map((d) => stColor(d.i)) : dayStops.map(() => stColor(day.i)),
+    done = cover ? 0 : end ? marks.length : stop ? stop.n : 0,
+    x = (n) => 5 + (90 * n) / (marks.length + (whole ? 1 : 0)),
+    key = whole ? 'whole' : String(day.i),
+    who = stop?.by || stPeople(m.st)[0];
+  if (box.dataset.key !== key) {
+    box.dataset.key = key;
+    box.innerHTML = `${marks.map((c, j) => `<i style="--x:${x(j + 1)}%;--day:${c}"></i>`).join('')}<span class="st-tap-walk"></span>`;
+  }
+  box.querySelectorAll('i').forEach((i, j) => i.classList.toggle('on', j < done));
+  const walk = box.querySelector('.st-tap-walk');
+  if (walk.dataset.who !== who.id) {
+    walk.dataset.who = who.id;
+    walk.innerHTML = stAvatar(who, 'tiny');
+  }
+  walk.style.left = (end ? 95 : x(done)) + '%';
 }
 // Closing hands the map back to the page and leaves the page at the stop you had reached.
 function storyTapClose(follow = true) {
@@ -1034,13 +1188,17 @@ function storyRipple(i) {
     .map((r, j) => {
       const [x, y] = at.get(r.who),
         [x0, y0] = (r.from && at.get(r.from)) || [0, 0];
-      return `<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" pathLength="1" style="--d:${0.3 + 0.45 * gen(r) + 0.1 * j}s" class="${r.went ? 'went' : ''}"/>`;
+      const at4 = `x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" style="--d:${0.3 + 0.45 * gen(r) + 0.1 * j}s"`;
+      // A road to everyone who went; only its dotted plan to those who are still to go.
+      return r.went
+        ? `<line ${at4} pathLength="1" class="went"/><line ${at4} class="lane"/>`
+        : `<line ${at4} class="plan"/>`;
     })
     .join('');
   const photos = (list) =>
-    `<div class="st-rip-photos">${list.map((x) => `<figure>${x}</figure>`).join('')}</div>`;
+    `<div class="st-rip-photos">${list.map((x) => `<figure${stTagShape(x)}>${stPrint(x)}</figure>`).join('')}</div>`;
   const posts = [
-    `<li class="st-rip-post origin"><header><span class="st-faces">${m.st.travellers.map((t) => stAvatar(t, 'tiny')).join('')}</span><span><strong>${esc(stNames(m.st.travellers.map((t) => t.id)))}</strong><small>${esc(when)} · Day ${s.dayNo}, stop ${s.n} of this trip</small></span></header>${photos(s.photos.length ? s.photos.map((x) => photoTag(x.id, '', false)) : [photoTag(s.id)])}${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`,
+    `<li class="st-rip-post origin"><header><span class="st-faces">${m.st.travellers.map((t) => stAvatar(t, 'tiny')).join('')}</span><span><strong>${esc(stNames(m.st.travellers.map((t) => t.id)))}</strong><small>${esc(when)} · Day ${s.dayNo}, stop ${s.n} of this trip</small></span></header>${s.photos.length ? `<div class="st-rip-photos">${s.photos.map((x) => `<figure${stShape(x.id)}>${stPrint(photoTag(x.id, '', false))}</figure>`).join('')}</div>` : photos([photoTag(s.id)])}${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`,
     ...s.ripples.map((r) => {
       const who = stPerson(r.who).name,
         via = r.from ? `through ${esc(stPerson(r.from).name)}’s photos` : 'from this story';
@@ -1070,7 +1228,7 @@ function storyStop(i, k = 0, to = '') {
   const n = s.photos.length;
   el.innerHTML = `<div class="st-sheet-panel"><header class="st-sheet-bar"><button class="iconbtn" data-action="story-stop-close" aria-label="Back to the trip">${icon('left')}</button><span><b class="st-num">${s.n}</b>Day ${s.dayNo} · stop ${s.n} of ${dayStops.length}</span><span class="st-sheet-nav"><button class="iconbtn" data-action="story-stop" data-i="${i - 1}" aria-label="Previous stop" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="iconbtn" data-action="story-stop" data-i="${i + 1}" aria-label="Next stop" ${i < m.stops.length - 1 ? '' : 'disabled'}>${icon('down')}</button></span></header><div class="st-sheet-scroll">${
     n
-      ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${photoTag(x.id, '', false)}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
+      ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure${stShape(x.id)}><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${stPrint(photoTag(x.id, '', false))}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : ''
   }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time">${s.est ? `<strong>${s.in}</strong>` : `<strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here`}${stShowBy(m.st, s.by) ? ` ${stByFace(s.by)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
     talk
@@ -1083,11 +1241,15 @@ function storyStop(i, k = 0, to = '') {
   }</div></div><footer class="st-sheet-foot st-acts">${stLoveBtn(s)}${stWantBtn(s)}${talk ? `<button class="st-act st-talk" data-action="story-stop" data-i="${i}" data-k="${k}" data-to="comments" aria-label="${s.comments.length ? stCommentWord(s.comments.length) : 'Comment'}">${icon('chat')}<span>${s.comments.length || 'Comment'}</span></button>` : ''}</footer></div>`;
   const row = $('#st-sheet-photos');
   if (row) {
-    row.scrollLeft = k * row.clientWidth;
+    const mid = (f) => f.offsetLeft - row.offsetLeft + f.offsetWidth / 2,
+      prints = [...row.children];
+    if (k) row.scrollLeft = mid(prints[k]) - row.clientWidth / 2;
     row.addEventListener(
       'scroll',
       () => {
-        const at = Math.round(row.scrollLeft / row.clientWidth);
+        const to = row.scrollLeft + row.clientWidth / 2,
+          off = prints.map((f) => Math.abs(mid(f) - to)),
+          at = off.indexOf(Math.min(...off));
         $$('.st-sheet-dots i').forEach((d, j) => d.classList.toggle('on', j === at));
       },
       { passive: true },
@@ -1254,6 +1416,7 @@ function storyLeave() {
     clearInterval(storyNow.timer);
     clearTimeout(storyNow.fly);
     storyNow.io?.disconnect();
+    storyNow.skyIO?.disconnect();
   }
   $('.st-tap')?.remove();
   $('.st-sheet')?.remove();
