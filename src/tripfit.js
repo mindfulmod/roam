@@ -5,6 +5,7 @@
 // skip a sight), and when all three are fine the card is one calm line: you've got the
 // essentials. Shown before the trip starts only. Skips live in S.checklist as tf-skip-<place>.
 let tfOpen = null,
+  tfGood = false, // all was fine at the last draw
   tfWant = null,
   tfWantFor = '';
 
@@ -190,14 +191,18 @@ function tfCardHtml() {
   if (dates && dates.today >= dates.first) return '';
   const tiles = tfTiles(),
     good = tiles.every((t) => t.ok);
+  // The last worry just went: back to the one calm line.
+  if (good && !tfGood) tfOpen = null;
+  tfGood = good;
   if (good && !tfOpen)
     return `<section class="tf-card tf-good" aria-label="How the trip feels"><button class="tf-okline" data-action="tf-open" data-id="${tiles[0].key}"><span class="tf-stamp">${icon('check')}</span><b>You've got the essentials</b><span class="tf-mini">${tiles.map((t) => icon(t.ico)).join('')}</span></button></section>`;
   const open =
     tfOpen === 'shut'
       ? null
       : tiles.find((t) => t.key === tfOpen) ||
-        // Dates first: before there are any, the tiles say how it is and wait to be tapped.
-        (dates ? tiles.find((t) => !t.ok) : null);
+        // One thing asks at a time: while the four steps above still do, or before there are any
+        // dates, the tiles say how it is and wait to be tapped.
+        (dates && !psOpenStep() ? tiles.find((t) => !t.ok) : null);
   return `<section class="tf-card${good ? ' tf-good' : ''}" aria-label="How the trip feels"><div class="tf-tiles">${tiles
     .map(
       (t) =>

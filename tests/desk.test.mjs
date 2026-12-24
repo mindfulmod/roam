@@ -58,16 +58,16 @@ test('desktop: sideways rows move with back / next buttons, shown only when ther
   await page.context().close();
 });
 
-test('desktop: the city page puts Torn between beside the facts, place tiles four a row', async () => {
+test('desktop: the city page puts the stamps beside the facts, place tiles four a row', async () => {
   const page = await openApp(browser, origin, {
     viewport: { width: 1440, height: 900 },
     hash: '#/city/kyoto',
   });
-  await page.waitForSelector('.city-mid .cp-torn a');
+  await page.waitForSelector('.city-mid .qg-stamps');
   const glance = await box(page, '.cityglance'),
-    torn = await box(page, '.cp-torn');
-  assert.ok(torn.l > glance.l + glance.w, 'Torn between is not beside the facts');
-  assert.ok(Math.abs(torn.t - glance.t) < 30, 'Torn between does not start level with the facts');
+    side = await box(page, '.qg-stamps');
+  assert.ok(side.l > glance.l + glance.w, 'the stamps are not beside the facts');
+  assert.ok(Math.abs(side.t - glance.t) < 30, 'the stamps do not start level with the facts');
   const cols = await page.$eval(
     '.placegrid',
     (g) => getComputedStyle(g).gridTemplateColumns.split(' ').length,
@@ -77,8 +77,8 @@ test('desktop: the city page puts Torn between beside the facts, place tiles fou
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(200);
   const g2 = await box(page, '.cityglance'),
-    t2 = await box(page, '.cp-torn');
-  assert.ok(t2.t > g2.t, 'on a phone Torn between comes under the facts');
+    s2 = await box(page, '.qg-stamps');
+  assert.ok(s2.t > g2.t, 'on a phone the stamps come under the facts');
   assert.equal(await page.locator('.hrow-go:visible').count(), 0);
   assert.deepEqual(page.errors, []);
   await page.context().close();

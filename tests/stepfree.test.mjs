@@ -50,11 +50,11 @@ test('legs card lists Istanbul sights by their way in; day plan marks only when 
   assert.ok(folds.some((t) => /Steps at the way in \(\d+\)/.test(t)));
   assert.match(await page.textContent('#qg-legs .wc-fine'), /OpenStreetMap/);
   await page.goto(origin + '/#/trip');
-  await page.waitForSelector('.day-stop');
+  await page.waitForSelector('.day-stop', { state: 'attached' });
   assert.equal(await page.locator('.wc-pill').count(), 0);
   await page.evaluate(() => localStorage.setItem('tr-legs-easy', '1'));
   await page.reload();
-  await page.waitForSelector('.day-stop');
+  await page.waitForSelector('.day-stop', { state: 'attached' });
   await page.evaluate(() => {
     for (const d of document.querySelectorAll('details')) d.open = true;
   });

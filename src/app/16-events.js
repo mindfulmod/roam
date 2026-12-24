@@ -267,9 +267,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
   else if (a === 'print') {
-    $$('details.daycard, details.soft-fold, details.pr-tile, details.pr-more').forEach(
-      (d) => (d.open = true),
-    );
+    $$(
+      'details.daycard, details.soft-fold, details.pr-tile, details.pr-more, details.days-gone',
+    ).forEach((d) => (d.open = true));
     window.print();
   } else if (a === 'budget-detail') budgetDetail();
   else if (a === 'saved-to-trip') {

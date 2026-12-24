@@ -3,7 +3,7 @@
 // no new card on top of the old ones (the Help me choose / Trip stories pair steps aside for them):
 //   - the hero follows where you are in a trip: dreaming ("Where to next?" over a picture that
 //     changes each day), planning ("Tokyo in 36 days"), on the trip ("Day 3 in Kyoto"), back home;
-//   - one focus card for that phase, a ticket with the countdown or the day on its stub;
+//   - one focus card for that phase, a ticket with the date or the day on its stub;
 //   - "Since yesterday": a short strip of pictures for what really changed while you were away
 //     (friends' stories shared with you, news in a shared plan, a saved city whose best months
 //     have come, the new month's ideas). Nothing changed, nothing shown. Never a red dot.
@@ -184,15 +184,20 @@ function hnFocus(ph) {
     const d = hnDaysTo(t),
       cities = hnPlanCities(t),
       pic = cities[0] || t.cover,
-      // Two weeks out, the plan's Ready to go list is what helps most.
+      len = t.to && t.from ? tpDays(t.from, t.to) + 1 : 0,
+      // The headline counts the days, so the ticket says what it does not: how long, and the date
+      // on its stub. Two weeks out, the plan's Ready to go list is what helps most.
       sub =
         d === null
           ? 'Pick dates for a countdown'
           : d <= 14
             ? 'Ready to go: a few things to check'
-            : cities.length
-              ? `${cities.length} ${cities.length === 1 ? 'city' : 'cities'} · ${t.from ? esc(stDate(t.from, { day: 'numeric', month: 'short' })) : ''}`
-              : esc(stDate(t.from, { day: 'numeric', month: 'short', year: 'numeric' }));
+            : [
+                cities.length ? `${cities.length} ${cities.length === 1 ? 'city' : 'cities'}` : '',
+                len ? `${len} day${len > 1 ? 's' : ''}` : '',
+              ]
+                .filter(Boolean)
+                .join(' · ') || esc(stDate(t.from, { year: 'numeric' }));
     return `<div class="hn-focus">${hnTicket(
       tpOpen(t),
       pic,
@@ -202,12 +207,12 @@ function hnFocus(ph) {
         ? `${icon('calendar')}<em>dates</em>`
         : d <= 0
           ? `<b>${icon('check')}</b><em>today</em>`
-          : `<b>${d}</b><em>${d === 1 ? 'day' : 'days'}</em>`,
+          : `<b>${esc(stDate(t.from, { day: 'numeric' }))}</b><em>${esc(stDate(t.from, { month: 'short' }))}</em>`,
       d === null
         ? 'No dates yet'
         : d <= 0
           ? 'Starts today'
-          : `${d} ${d === 1 ? 'day' : 'days'} to go`,
+          : `Starts ${esc(stDate(t.from, { day: 'numeric', month: 'long' }))}`,
     )}</div>`;
   }
   return '';

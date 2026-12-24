@@ -730,6 +730,9 @@ const JN_NEAR = {
   kumano: ['osaka', 'kyoto', 'koyasan'],
   shikoku: ['naoshima', 'kobe'],
 };
+// The city is where the journey itself is, not just a train ride from it.
+const jnStartsHere = (c) =>
+  ['mecca', 'medina', ...JN_NEAR.buddha, ...Object.values(CMN_CITIES)].includes(c.id);
 const jnCityHtml = (c) =>
   ['mecca', 'medina'].includes(c.id)
     ? jnDoors(['hajj', 'umrah'])

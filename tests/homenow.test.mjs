@@ -37,7 +37,8 @@ test('home: planning counts down in the hero and on one ticket, in place of the 
   const page = await at(TRIP, '2027-06-01T10:00:00');
   assert.equal(await hero(page), 'Tokyo in 39 days');
   assert.equal(await page.locator('.hn-ticket').count(), 1);
-  assert.match(await page.innerText('.hn-stub'), /39\s*days/);
+  assert.match(await page.innerText('.hn-stub'), /10\s*Jul/);
+  assert.doesNotMatch(await page.innerText('.hn-ticket'), /39/, 'the countdown is said twice');
   assert.equal(await page.locator('.hn-ticket').getAttribute('href'), '#/trip');
   assert.equal(await page.locator('.hq-choose').count(), 0, 'cards stacked, not replaced');
   assert.deepEqual(page.errors, []);
