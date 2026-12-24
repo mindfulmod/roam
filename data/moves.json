@@ -149,6 +149,205 @@
     }
   },
   "legs": {
+    "maasai-mara|nairobi": {
+      "by": "flight",
+      "line": "Small plane from Wilson Airport",
+      "at": {
+        "nairobi": "Wilson Airport, not the big one (NBO)",
+        "maasai-mara": "Your camp’s airstrip"
+      },
+      "min": [45, 60],
+      "cost": [170, 225],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "Ask your camp to book it with your room"
+      },
+      "gate": {
+        "nairobi": 60,
+        "maasai-mara": 30
+      },
+      "ride": {
+        "nairobi": 60,
+        "maasai-mara": 45
+      },
+      "kg": 15,
+      "tip": "It may land at a few airstrips on the way. Leave what you don’t need at Wilson: Safarilink keeps bags free.",
+      "rule": "15 kg each, hand bag and camera in it. Soft bags: hard cases may be left behind.",
+      "url": "https://flysafarilink.com/travel-information/baggageallowance"
+    },
+    "arusha|serengeti": {
+      "by": "flight",
+      "line": "Small plane",
+      "at": {
+        "arusha": "Arusha Airport (ARK), not Kilimanjaro",
+        "serengeti": "Seronera, or your camp’s airstrip"
+      },
+      "min": [50, 75],
+      "cost": [125, 180],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "Ask your camp to book it with your room"
+      },
+      "gate": {
+        "arusha": 60,
+        "serengeti": 30
+      },
+      "ride": {
+        "arusha": 30,
+        "serengeti": 60
+      },
+      "kg": 15,
+      "tip": "By road it is 7 to 8 hours, past Ngorongoro Crater.",
+      "rule": "15 kg each, hand bag and camera in it. Soft bags fit best; some airlines allow 20 kg.",
+      "url": "https://coastal.co.tz/luggage-policy/"
+    },
+    "serengeti|zanzibar": {
+      "by": "flight",
+      "line": "Small plane, some via Arusha",
+      "at": {
+        "serengeti": "Seronera, or your camp’s airstrip",
+        "zanzibar": "Zanzibar Airport"
+      },
+      "min": [95, 180],
+      "cost": [390, 470],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "Ask your camp to book it with your room"
+      },
+      "gate": {
+        "serengeti": 30,
+        "zanzibar": 60
+      },
+      "ride": {
+        "serengeti": 60,
+        "zanzibar": 30
+      },
+      "kg": 15,
+      "tip": "Only a couple a day go straight there. The rest stop in Arusha.",
+      "rule": "15 kg each, hand bag and camera in it. Soft bags fit best; some airlines allow 20 kg.",
+      "url": "https://coastal.co.tz/luggage-policy/"
+    },
+    "arusha|zanzibar": {
+      "by": "flight",
+      "line": "Flight",
+      "at": {
+        "arusha": "Arusha Airport (ARK) or Kilimanjaro (JRO)",
+        "zanzibar": "Zanzibar Airport"
+      },
+      "min": [60, 80],
+      "cost": [150, 205],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "gate": 60,
+      "ride": {
+        "arusha": 30,
+        "zanzibar": 30
+      },
+      "kg": 15,
+      "tip": "Check which airport your ticket says: they are an hour apart.",
+      "rule": "Small planes: 15 kg each, hand bag in it, soft bags. Bigger ones allow more.",
+      "url": "https://coastal.co.tz/luggage-policy/"
+    },
+    "nairobi|zanzibar": {
+      "by": "flight",
+      "line": "Flight",
+      "at": {
+        "nairobi": "Jomo Kenyatta Airport (NBO)",
+        "zanzibar": "Zanzibar Airport"
+      },
+      "min": [80, 100],
+      "cost": [150, 300],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "months": 3,
+        "about": true
+      },
+      "gate": 120,
+      "ride": {
+        "nairobi": 60,
+        "zanzibar": 30
+      },
+      "tip": "A border on the way: keep your visa and health form handy.",
+      "url": "https://www.kayak.com/flight-routes/Nairobi-Jomo-Kenyatta-Intl-NBO/Zanzibar-Kisauni-ZNZ"
+    },
+    "arusha|nairobi": {
+      "by": "bus",
+      "line": "Shuttle bus over the border",
+      "at": {
+        "nairobi": "Pick-up point or your hotel",
+        "arusha": "Shuttle office or your hotel"
+      },
+      "min": [330, 420],
+      "cost": [35, 40],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "A few days before is fine"
+      },
+      "tip": "Leaves about 8 am and 2 pm. Everyone gets off at Namanga to show passports.",
+      "url": "https://www.riverside-shuttle.com/nairobi-to-arusha-travel-guide"
+    },
+    "maasai-mara|serengeti": {
+      "by": "flight",
+      "line": "Two small planes and a border bus",
+      "at": {
+        "maasai-mara": "Your camp’s airstrip",
+        "serengeti": "Your camp’s airstrip"
+      },
+      "min": [265, 330],
+      "cost": [350, 650],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "Ask your camp to book it with your room"
+      },
+      "gate": 30,
+      "ride": {
+        "maasai-mara": 45,
+        "serengeti": 60
+      },
+      "kg": 15,
+      "rough": true,
+      "tip": "The border at Isebania is part of it. Outside the busy months, the way goes back through Nairobi.",
+      "rule": "15 kg each, hand bag and camera in it. Soft bags: hard cases may be left behind.",
+      "url": "https://atcnews.org/two-iconic-landscapes-one-continuous-safari/"
+    },
+    "arusha|maasai-mara": {
+      "by": "flight",
+      "line": "Two flights via Wilson",
+      "at": {
+        "maasai-mara": "Your camp’s airstrip",
+        "arusha": "Kilimanjaro Airport (JRO)"
+      },
+      "min": [210, 360],
+      "cost": [380, 480],
+      "cur": "USD",
+      "seat": "book",
+      "opens": {
+        "text": "Ask your camp to book it with your room"
+      },
+      "gate": {
+        "arusha": 90,
+        "maasai-mara": 30
+      },
+      "ride": {
+        "arusha": 60,
+        "maasai-mara": 45
+      },
+      "kg": 15,
+      "rough": true,
+      "tip": "Both flights on one ticket: then the airline looks after you if the first is late.",
+      "rule": "15 kg each, hand bag and camera in it. Soft bags: hard cases may be left behind.",
+      "url": "https://flysafarilink.com/travel-information/baggageallowance"
+    },
     "kyoto|tokyo": {
       "by": "shinkansen",
       "line": "Nozomi",

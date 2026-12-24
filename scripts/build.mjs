@@ -101,6 +101,7 @@ const guide = await readJson('data/guide.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
   roads = await readJson('data/roads.json'),
+  safari = await readJson('data/safari.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
   holidays = await readJson('data/holidays.json');
@@ -354,6 +355,15 @@ for (const c of cities) {
   // A feel's own season in this city (whales off Maui Dec-Apr, off Hermanus Jun-Nov): months per
   // tag, beside the tag's own months and the city's best months (src/ideas.js feelSeason).
   if (m?.season) c.sn = m.season;
+}
+// Safari parks (data/safari.json, src/safari.js): a guide drives; some sights have a season, and a
+// balloon is never put in a plan by itself.
+for (const c of cities) {
+  if (safari.cities[c.id]) c.safari = 1;
+  for (const it of c.items) {
+    if (safari.months[it.id]) it.months = safari.months[it.id];
+    if (safari.treats.includes(it.id)) it.treat = 1;
+  }
 }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
@@ -678,7 +688,11 @@ function withRides(costs) {
         cost: l.cost,
         cur: l.cur || cities.find((c) => c.id === key.split('|')[0]).currency,
       };
-  return { ...costs, rides, nights, passes: roads.passes };
+  // A safari park's vehicle a day, and how far each month's fee is from the average in the day cost.
+  const parks = {};
+  for (const [id, s] of Object.entries(safari.cities))
+    parks[id] = { jeep: s.jeep, ...(s.fee && { fee: s.fee.map((n) => n - dayFees[id].usd) }) };
+  return { ...costs, rides, nights, passes: roads.passes, safari: parks };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and
@@ -1092,6 +1106,7 @@ const CSS_FILES = [
   ['src/land.css', false],
   ['src/bigtext.css', false],
   ['src/tripcalm.css', 'town'],
+  ['src/safari.css', 'town'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
   ['src/theme.css', false],

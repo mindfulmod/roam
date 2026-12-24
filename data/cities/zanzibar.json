@@ -33,7 +33,7 @@
   "cashTip": "Carry a modest amount of local cash for small purchases; use cards where accepted and check menu or ticket prices before paying.",
   "foodTip": "Try pilau, coconut-based dishes and fresh juice. Book rooftop dinners ahead and explain vegetarian or halal requirements directly.",
   "buyTip": "Buy spices in sealed labelled packs, kanga textiles and locally made craft; check your destination’s import rules for food and natural materials.",
-  "baseArea": "Stone Town for heritage and food; add a separate coast base if swimming and beaches are a major goal.",
+  "baseArea": "Stone Town for the old streets and food, then Nungwi or Kendwa for the beach.",
   "connections": [
     {
       "to": "arusha",
@@ -313,7 +313,7 @@
       "summary": "A waterfront garden opens views of boats and the Indian Ocean at the edge of the old town.",
       "expect": "The evening food stalls add social energy after a quieter daytime heritage walk.",
       "tip": "Entry is free and food is extra; the evening market can be crowded and is not a single restaurant with one dietary standard.",
-      "bestTime": "Morning",
+      "bestTime": "Evening",
       "reservation": "Usually not needed",
       "priority": 2,
       "priceNote": "Planning allowance per adult; tickets and inclusions change. Transport is extra unless explicitly included.",
@@ -1015,5 +1015,70 @@
   "local": {
     "name": "Wilaya ya Unguja Mjini",
     "lang": "sw"
-  }
+  },
+  "dayClusters": [
+    {
+      "label": "Stone Town",
+      "items": [
+        "zanzibar-stone-town-historic-lanes",
+        "zanzibar-old-slave-market-and-anglican-cathedral",
+        "zanzibar-forodhani-gardens"
+      ],
+      "days": 1,
+      "note": "Lanes in the cool morning, a rest at midday, the food stalls by the sea after sunset."
+    },
+    {
+      "label": "North coast",
+      "items": [
+        "zanzibar-nungwi-beach"
+      ],
+      "days": 1,
+      "note": "Swim at almost any tide. About 1 h 15 each way by booked car, or sleep up here."
+    },
+    {
+      "label": "Spices and the market",
+      "items": [
+        "zanzibar-spice-farm-walk",
+        "zanzibar-darajani-market",
+        "zanzibar-lukmaan-restaurant"
+      ],
+      "days": 1,
+      "note": "A farm walk first, then lunch and the market in town."
+    },
+    {
+      "label": "East coast",
+      "items": [
+        "zanzibar-paje-beach",
+        "zanzibar-the-rock-restaurant"
+      ],
+      "days": 1,
+      "note": "Swim around high tide; at low tide walk out on the sand. About an hour each way by booked car."
+    },
+    {
+      "label": "Prison Island",
+      "items": [
+        "zanzibar-prison-island-excursion"
+      ],
+      "days": 1,
+      "note": "By boat in the morning, before the wind."
+    },
+    {
+      "label": "Jozani forest",
+      "items": [
+        "zanzibar-jozani-chwaka-bay-national-park"
+      ],
+      "days": 1,
+      "note": "Red colobus monkeys, on the way to the east coast."
+    },
+    {
+      "label": "More of Stone Town",
+      "items": [
+        "zanzibar-old-fort",
+        "zanzibar-freddie-mercury-museum",
+        "zanzibar-zanzibar-coffee-house-cafe"
+      ],
+      "days": 1,
+      "note": ""
+    }
+  ]
 }
