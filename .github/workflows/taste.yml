@@ -1,0 +1,26 @@
+name: Before you go
+
+# Are the books, films and songs in data/taste.json what we say they are: title, maker and year,
+# against Wikipedia and Wikidata. Runs when the list changes.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'data/taste.json'
+      - 'scripts/check-taste.mjs'
+      - '.github/workflows/taste.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-taste.mjs

@@ -1,0 +1,898 @@
+{
+  "about": "Things to read, watch, cook, hear or learn at home before a trip (src/taste.js, rules in docs/taste.md). at: only for a trip with one of these cities. grown: not for kids. Titles, makers and years checked with scripts/check-taste.mjs.",
+  "checked": "2026-12-24",
+  "countries": {
+    "Japan": [
+      {
+        "id": "store-woman",
+        "k": "read",
+        "t": "Convenience Store Woman",
+        "by": "Sayaka Murata",
+        "y": 2016,
+        "line": "A short, funny novel set in a Tokyo corner shop. You will visit many.",
+        "src": "https://en.wikipedia.org/wiki/Convenience_Store_Woman",
+        "at": ["tokyo"],
+        "grown": 1
+      },
+      {
+        "id": "totoro",
+        "k": "watch",
+        "t": "My Neighbor Totoro",
+        "by": "Hayao Miyazaki",
+        "y": 1988,
+        "line": "Two sisters, a forest and a very large friend.",
+        "src": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+      },
+      {
+        "id": "old-capital",
+        "k": "read",
+        "t": "The Old Capital",
+        "by": "Yasunari Kawabata",
+        "y": 1962,
+        "line": "A quiet Kyoto novel that moves with the seasons and festivals.",
+        "src": "https://en.wikipedia.org/wiki/The_Old_Capital",
+        "at": ["kyoto"]
+      },
+      {
+        "id": "plastic-love",
+        "k": "listen",
+        "t": "Plastic Love",
+        "by": "Mariya Takeuchi",
+        "y": 1984,
+        "line": "City pop: the sound of Tokyo at night.",
+        "src": "https://en.wikipedia.org/wiki/Plastic_Love",
+        "at": ["tokyo"]
+      },
+      {
+        "id": "perfect-days",
+        "k": "watch",
+        "t": "Perfect Days",
+        "by": "Wim Wenders",
+        "y": 2023,
+        "line": "A man who cleans Tokyo’s public toilets, and loves his days. The toilets are real.",
+        "src": "https://en.wikipedia.org/wiki/Perfect_Days",
+        "at": ["tokyo"]
+      },
+      {
+        "id": "okonomiyaki",
+        "k": "cook",
+        "t": "Okonomiyaki",
+        "line": "Osaka’s cabbage pancake: batter, egg, cabbage and whatever you like.",
+        "src": "https://en.wikipedia.org/wiki/Okonomiyaki",
+        "at": ["osaka"]
+      },
+      {
+        "id": "crane",
+        "k": "learn",
+        "t": "Fold a paper crane",
+        "line": "One square of paper, about ten minutes.",
+        "src": "https://en.wikipedia.org/wiki/Orizuru"
+      },
+      {
+        "id": "tampopo",
+        "k": "watch",
+        "t": "Tampopo",
+        "by": "Juzo Itami",
+        "y": 1985,
+        "line": "A comedy about finding the perfect bowl of ramen.",
+        "src": "https://en.wikipedia.org/wiki/Tampopo",
+        "grown": 1
+      },
+      {
+        "id": "onigiri",
+        "k": "cook",
+        "t": "Onigiri",
+        "line": "Rice, salt, a filling and a strip of nori. Every corner shop has them.",
+        "src": "https://en.wikipedia.org/wiki/Onigiri"
+      },
+      {
+        "id": "merry-christmas",
+        "k": "listen",
+        "t": "Merry Christmas, Mr. Lawrence",
+        "by": "Ryuichi Sakamoto",
+        "y": 1983,
+        "line": "One piano tune, for a quiet evening.",
+        "src": "https://en.wikipedia.org/wiki/Merry_Christmas,_Mr._Lawrence_(instrumental)"
+      }
+    ],
+    "France": [
+      {
+        "id": "little-prince",
+        "k": "read",
+        "t": "The Little Prince",
+        "by": "Antoine de Saint-Exupéry",
+        "y": 1943,
+        "line": "Short, gentle, and good in easy French too.",
+        "src": "https://en.wikipedia.org/wiki/The_Little_Prince"
+      },
+      {
+        "id": "ratatouille",
+        "k": "watch",
+        "t": "Ratatouille",
+        "by": "Brad Bird",
+        "y": 2007,
+        "line": "A rat who cooks, and Paris at its most golden.",
+        "src": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+        "at": ["paris"]
+      },
+      {
+        "id": "amelie",
+        "k": "watch",
+        "t": "Amélie",
+        "by": "Jean-Pierre Jeunet",
+        "y": 2001,
+        "line": "Small kindnesses around Montmartre.",
+        "src": "https://en.wikipedia.org/wiki/Am%C3%A9lie",
+        "at": ["paris"],
+        "grown": 1
+      },
+      {
+        "id": "crepes",
+        "k": "cook",
+        "t": "Crêpes",
+        "line": "Flour, eggs, milk. The first one never works.",
+        "src": "https://en.wikipedia.org/wiki/Cr%C3%AApe"
+      },
+      {
+        "id": "vie-en-rose",
+        "k": "listen",
+        "t": "La Vie en rose",
+        "by": "Édith Piaf",
+        "y": 1947,
+        "line": "You know the tune already. Now the words.",
+        "src": "https://en.wikipedia.org/wiki/La_Vie_en_rose"
+      }
+    ],
+    "Italy": [
+      {
+        "id": "brilliant-friend",
+        "k": "read",
+        "t": "My Brilliant Friend",
+        "by": "Elena Ferrante",
+        "y": 2011,
+        "line": "Two girls growing up in Naples.",
+        "src": "https://en.wikipedia.org/wiki/My_Brilliant_Friend",
+        "at": ["naples"],
+        "grown": 1
+      },
+      {
+        "id": "invisible-cities",
+        "k": "read",
+        "t": "Invisible Cities",
+        "by": "Italo Calvino",
+        "y": 1972,
+        "line": "Marco Polo describes city after city. They may all be Venice.",
+        "src": "https://en.wikipedia.org/wiki/Invisible_Cities"
+      },
+      {
+        "id": "roman-holiday",
+        "k": "watch",
+        "t": "Roman Holiday",
+        "by": "William Wyler",
+        "y": 1953,
+        "line": "A princess, a scooter and one free day in Rome.",
+        "src": "https://en.wikipedia.org/wiki/Roman_Holiday",
+        "at": ["rome"]
+      },
+      {
+        "id": "cinema-paradiso",
+        "k": "watch",
+        "t": "Cinema Paradiso",
+        "by": "Giuseppe Tornatore",
+        "y": 1988,
+        "line": "A boy and the village cinema in Sicily.",
+        "src": "https://en.wikipedia.org/wiki/Cinema_Paradiso"
+      },
+      {
+        "id": "cacio",
+        "k": "cook",
+        "t": "Cacio e pepe",
+        "line": "Pasta, pecorino and black pepper. Nothing else.",
+        "src": "https://en.wikipedia.org/wiki/Cacio_e_pepe"
+      },
+      {
+        "id": "four-seasons",
+        "k": "listen",
+        "t": "The Four Seasons",
+        "by": "Antonio Vivaldi",
+        "y": 1725,
+        "line": "Written by a Venetian. Start with the season you travel in.",
+        "src": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+      }
+    ],
+    "Spain": [
+      {
+        "id": "shadow-wind",
+        "k": "read",
+        "t": "The Shadow of the Wind",
+        "by": "Carlos Ruiz Zafón",
+        "y": 2001,
+        "line": "A mystery that begins in a hidden library in Barcelona.",
+        "src": "https://en.wikipedia.org/wiki/The_Shadow_of_the_Wind",
+        "at": ["barcelona"],
+        "grown": 1
+      },
+      {
+        "id": "platero",
+        "k": "read",
+        "t": "Platero and I",
+        "by": "Juan Ramón Jiménez",
+        "y": 1914,
+        "line": "A poet and his donkey in an Andalusian town, a page at a time.",
+        "src": "https://en.wikipedia.org/wiki/Platero_and_I"
+      },
+      {
+        "id": "volver",
+        "k": "watch",
+        "t": "Volver",
+        "by": "Pedro Almodóvar",
+        "y": 2006,
+        "line": "Mothers, daughters and secrets, between Madrid and La Mancha.",
+        "src": "https://en.wikipedia.org/wiki/Volver",
+        "grown": 1
+      },
+      {
+        "id": "tortilla",
+        "k": "cook",
+        "t": "Spanish omelette",
+        "line": "Eggs, potatoes and patience.",
+        "src": "https://en.wikipedia.org/wiki/Spanish_omelette"
+      },
+      {
+        "id": "aranjuez",
+        "k": "listen",
+        "t": "Concierto de Aranjuez",
+        "by": "Joaquín Rodrigo",
+        "y": 1939,
+        "line": "A guitar in a palace garden. Start with the slow part.",
+        "src": "https://en.wikipedia.org/wiki/Concierto_de_Aranjuez"
+      }
+    ],
+    "United Kingdom": [
+      {
+        "id": "charing-cross",
+        "k": "read",
+        "t": "84, Charing Cross Road",
+        "by": "Helene Hanff",
+        "y": 1970,
+        "line": "Letters between a New York reader and a London bookshop.",
+        "src": "https://en.wikipedia.org/wiki/84,_Charing_Cross_Road"
+      },
+      {
+        "id": "paddington",
+        "k": "watch",
+        "t": "Paddington",
+        "by": "Paul King",
+        "y": 2014,
+        "line": "A polite bear finds a home in London.",
+        "src": "https://en.wikipedia.org/wiki/Paddington_(film)"
+      },
+      {
+        "id": "scones",
+        "k": "cook",
+        "t": "Scones",
+        "line": "Out of the oven in half an hour. Jam or cream first is up to you.",
+        "src": "https://en.wikipedia.org/wiki/Scone"
+      },
+      {
+        "id": "waterloo-sunset",
+        "k": "listen",
+        "t": "Waterloo Sunset",
+        "by": "The Kinks",
+        "y": 1967,
+        "line": "A London evening in three minutes.",
+        "src": "https://en.wikipedia.org/wiki/Waterloo_Sunset",
+        "at": ["london"]
+      },
+      {
+        "id": "lark",
+        "k": "listen",
+        "t": "The Lark Ascending",
+        "by": "Ralph Vaughan Williams",
+        "y": 1914,
+        "line": "A violin over green hills.",
+        "src": "https://en.wikipedia.org/wiki/The_Lark_Ascending_(Vaughan_Williams)"
+      }
+    ],
+    "United States": [
+      {
+        "id": "charley",
+        "k": "read",
+        "t": "Travels with Charley",
+        "by": "John Steinbeck",
+        "y": 1962,
+        "line": "A writer, his poodle and the whole country by road.",
+        "src": "https://en.wikipedia.org/wiki/Travels_with_Charley"
+      },
+      {
+        "id": "north-northwest",
+        "k": "watch",
+        "t": "North by Northwest",
+        "by": "Alfred Hitchcock",
+        "y": 1959,
+        "line": "A chase from New York to Mount Rushmore.",
+        "src": "https://en.wikipedia.org/wiki/North_by_Northwest"
+      },
+      {
+        "id": "cornbread",
+        "k": "cook",
+        "t": "Cornbread",
+        "line": "Cornmeal, one bowl and a hot pan.",
+        "src": "https://en.wikipedia.org/wiki/Cornbread"
+      },
+      {
+        "id": "rhapsody",
+        "k": "listen",
+        "t": "Rhapsody in Blue",
+        "by": "George Gershwin",
+        "y": 1924,
+        "line": "New York in one clarinet slide.",
+        "src": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+        "at": ["new-york"]
+      },
+      {
+        "id": "kind-of-blue",
+        "k": "listen",
+        "t": "Kind of Blue",
+        "by": "Miles Davis",
+        "y": 1959,
+        "line": "Jazz for the late drive.",
+        "src": "https://en.wikipedia.org/wiki/Kind_of_Blue"
+      }
+    ],
+    "Mexico": [
+      {
+        "id": "like-water",
+        "k": "read",
+        "t": "Like Water for Chocolate",
+        "by": "Laura Esquivel",
+        "y": 1989,
+        "line": "A love story with a recipe in every chapter.",
+        "src": "https://en.wikipedia.org/wiki/Like_Water_for_Chocolate_(novel)",
+        "grown": 1
+      },
+      {
+        "id": "coco",
+        "k": "watch",
+        "t": "Coco",
+        "by": "Lee Unkrich",
+        "y": 2017,
+        "line": "A boy, a guitar and the Day of the Dead.",
+        "src": "https://en.wikipedia.org/wiki/Coco_(2017_film)"
+      },
+      {
+        "id": "guacamole",
+        "k": "cook",
+        "t": "Guacamole",
+        "line": "Avocado, lime, salt, a fork.",
+        "src": "https://en.wikipedia.org/wiki/Guacamole"
+      },
+      {
+        "id": "cielito",
+        "k": "listen",
+        "t": "Cielito lindo",
+        "by": "Quirino Mendoza y Cortés",
+        "y": 1882,
+        "line": "The one everyone sings along to.",
+        "src": "https://en.wikipedia.org/wiki/Cielito_Lindo"
+      }
+    ],
+    "Thailand": [
+      {
+        "id": "bangkok-rain",
+        "k": "read",
+        "t": "Bangkok Wakes to Rain",
+        "by": "Pitchaya Sudbanthad",
+        "y": 2019,
+        "line": "One house in Bangkok, through many lives.",
+        "src": "https://en.wikipedia.org/wiki/Pitchaya_Sudbanthad",
+        "at": ["bangkok"],
+        "grown": 1
+      },
+      {
+        "id": "grandma",
+        "k": "watch",
+        "t": "How to Make Millions Before Grandma Dies",
+        "by": "Pat Boonnitipat",
+        "y": 2024,
+        "line": "Funny, then tender. A Bangkok family you will miss.",
+        "src": "https://en.wikipedia.org/wiki/How_to_Make_Millions_Before_Grandma_Dies"
+      },
+      {
+        "id": "mango-rice",
+        "k": "cook",
+        "t": "Mango sticky rice",
+        "line": "Sticky rice, coconut milk and a ripe mango.",
+        "src": "https://en.wikipedia.org/wiki/Mango_sticky_rice"
+      },
+      {
+        "id": "luk-thung",
+        "k": "listen",
+        "t": "Luk thung",
+        "line": "Thai country songs, the sound of many a long bus ride.",
+        "src": "https://en.wikipedia.org/wiki/Luk_thung"
+      }
+    ],
+    "Türkiye": [
+      {
+        "id": "istanbul-pamuk",
+        "k": "read",
+        "t": "Istanbul: Memories and the City",
+        "by": "Orhan Pamuk",
+        "y": 2003,
+        "line": "A writer walks the city he never left.",
+        "src": "https://en.wikipedia.org/wiki/Istanbul:_Memories_and_the_City",
+        "at": ["istanbul"]
+      },
+      {
+        "id": "kedi",
+        "k": "watch",
+        "t": "Kedi",
+        "by": "Ceyda Torun",
+        "y": 2016,
+        "line": "Seven street cats of Istanbul and the people who love them.",
+        "src": "https://en.wikipedia.org/wiki/Kedi_(2016_film)"
+      },
+      {
+        "id": "menemen",
+        "k": "cook",
+        "t": "Menemen",
+        "line": "Eggs, tomatoes, peppers. Eat it from the pan.",
+        "src": "https://en.wikipedia.org/wiki/Menemen_(food)"
+      },
+      {
+        "id": "katibim",
+        "k": "listen",
+        "t": "Kâtibim",
+        "line": "An old Istanbul song that many countries call their own.",
+        "src": "https://en.wikipedia.org/wiki/K%C3%A2tibim"
+      }
+    ],
+    "Greece": [
+      {
+        "id": "family-animals",
+        "k": "read",
+        "t": "My Family and Other Animals",
+        "by": "Gerald Durrell",
+        "y": 1956,
+        "line": "A boy, his odd family and every creature on Corfu.",
+        "src": "https://en.wikipedia.org/wiki/My_Family_and_Other_Animals"
+      },
+      {
+        "id": "circe",
+        "k": "read",
+        "t": "Circe",
+        "by": "Madeline Miller",
+        "y": 2018,
+        "line": "The old myths, told by the witch.",
+        "src": "https://en.wikipedia.org/wiki/Circe_(novel)",
+        "grown": 1
+      },
+      {
+        "id": "mamma-mia",
+        "k": "watch",
+        "t": "Mamma Mia!",
+        "by": "Phyllida Lloyd",
+        "y": 2008,
+        "line": "Blue sea, white chapel, everyone singing.",
+        "src": "https://en.wikipedia.org/wiki/Mamma_Mia!_(film)"
+      },
+      {
+        "id": "tzatziki",
+        "k": "cook",
+        "t": "Tzatziki",
+        "line": "Yoghurt, cucumber, garlic. Better the next day.",
+        "src": "https://en.wikipedia.org/wiki/Tzatziki"
+      },
+      {
+        "id": "rebetiko",
+        "k": "listen",
+        "t": "Rebetiko",
+        "line": "City songs with a bouzouki, made for late tables.",
+        "src": "https://en.wikipedia.org/wiki/Rebetiko"
+      }
+    ],
+    "Peru": [
+      {
+        "id": "turn-right",
+        "k": "read",
+        "t": "Turn Right at Machu Picchu",
+        "by": "Mark Adams",
+        "y": 2011,
+        "line": "A desk editor walks the explorer’s old route.",
+        "src": "https://en.wikipedia.org/wiki/Mark_Adams_(author)"
+      },
+      {
+        "id": "paddington-peru",
+        "k": "watch",
+        "t": "Paddington in Peru",
+        "by": "Dougal Wilson",
+        "y": 2024,
+        "line": "The bear goes home, by river and mountain.",
+        "src": "https://en.wikipedia.org/wiki/Paddington_in_Peru"
+      },
+      {
+        "id": "causa",
+        "k": "cook",
+        "t": "Causa",
+        "line": "Cold mashed potato with lime and chilli, in layers.",
+        "src": "https://en.wikipedia.org/wiki/Causa_lime%C3%B1a"
+      },
+      {
+        "id": "condor",
+        "k": "listen",
+        "t": "El Cóndor Pasa",
+        "by": "Daniel Alomía Robles",
+        "y": 1913,
+        "line": "The Andes tune the world knows.",
+        "src": "https://en.wikipedia.org/wiki/El_C%C3%B3ndor_Pasa_(song)"
+      }
+    ],
+    "Germany": [
+      {
+        "id": "emil",
+        "k": "read",
+        "t": "Emil and the Detectives",
+        "by": "Erich Kästner",
+        "y": 1929,
+        "line": "A boy, a thief and a gang of Berlin children.",
+        "src": "https://en.wikipedia.org/wiki/Emil_and_the_Detectives"
+      },
+      {
+        "id": "lenin",
+        "k": "watch",
+        "t": "Good Bye, Lenin!",
+        "by": "Wolfgang Becker",
+        "y": 2003,
+        "line": "A son hides the fall of the Wall from his mother.",
+        "src": "https://en.wikipedia.org/wiki/Good_Bye,_Lenin!",
+        "grown": 1
+      },
+      {
+        "id": "potato-pancakes",
+        "k": "cook",
+        "t": "Potato pancakes",
+        "line": "Grated potato, a hot pan, apple sauce.",
+        "src": "https://en.wikipedia.org/wiki/Potato_pancake"
+      },
+      {
+        "id": "brandenburg",
+        "k": "listen",
+        "t": "Brandenburg Concertos",
+        "by": "Johann Sebastian Bach",
+        "y": 1721,
+        "line": "Six bright pieces. Number three is a good start.",
+        "src": "https://en.wikipedia.org/wiki/Brandenburg_Concertos"
+      }
+    ],
+    "Portugal": [
+      {
+        "id": "night-train",
+        "k": "read",
+        "t": "Night Train to Lisbon",
+        "by": "Pascal Mercier",
+        "y": 2004,
+        "line": "A teacher leaves mid-lesson and takes the train.",
+        "src": "https://en.wikipedia.org/wiki/Night_Train_to_Lisbon",
+        "grown": 1
+      },
+      {
+        "id": "lisbon-story",
+        "k": "watch",
+        "t": "Lisbon Story",
+        "by": "Wim Wenders",
+        "y": 1994,
+        "line": "A sound man wanders the old lanes, listening.",
+        "src": "https://en.wikipedia.org/wiki/Lisbon_Story_(1994_film)"
+      },
+      {
+        "id": "caldo-verde",
+        "k": "cook",
+        "t": "Caldo verde",
+        "line": "Potato and very thin greens. A bowl for rainy days.",
+        "src": "https://en.wikipedia.org/wiki/Caldo_verde"
+      },
+      {
+        "id": "casa-portuguesa",
+        "k": "listen",
+        "t": "Uma Casa Portuguesa",
+        "by": "Amália Rodrigues",
+        "y": 1953,
+        "line": "Bread on the table, and fado’s great voice.",
+        "src": "https://en.wikipedia.org/wiki/Uma_Casa_Portuguesa"
+      }
+    ],
+    "South Korea": [
+      {
+        "id": "look-after-mom",
+        "k": "read",
+        "t": "Please Look After Mom",
+        "by": "Kyung-sook Shin",
+        "y": 2008,
+        "line": "A mother goes missing at Seoul Station.",
+        "src": "https://en.wikipedia.org/wiki/Please_Look_After_Mom",
+        "grown": 1
+      },
+      {
+        "id": "little-forest",
+        "k": "watch",
+        "t": "Little Forest",
+        "by": "Yim Soon-rye",
+        "y": 2018,
+        "line": "Home to the village, one season and one meal at a time.",
+        "src": "https://en.wikipedia.org/wiki/Little_Forest_(2018_film)"
+      },
+      {
+        "id": "hangul",
+        "k": "learn",
+        "t": "Read the Korean alphabet",
+        "line": "Twenty-four letters, made to be easy. Signs start to speak.",
+        "src": "https://en.wikipedia.org/wiki/Hangul"
+      },
+      {
+        "id": "gimbap",
+        "k": "cook",
+        "t": "Gimbap",
+        "line": "Rice and vegetables rolled in seaweed, for the train.",
+        "src": "https://en.wikipedia.org/wiki/Gimbap"
+      },
+      {
+        "id": "arirang",
+        "k": "listen",
+        "t": "Arirang",
+        "line": "The folk song everyone knows, in many versions.",
+        "src": "https://en.wikipedia.org/wiki/Arirang"
+      }
+    ],
+    "China": [
+      {
+        "id": "monkey",
+        "k": "read",
+        "t": "Monkey",
+        "by": "Wu Cheng’en",
+        "y": 1942,
+        "line": "The Monkey King’s journey, in Arthur Waley’s short English version.",
+        "src": "https://en.wikipedia.org/wiki/Monkey:_Folk_Novel_of_China"
+      },
+      {
+        "id": "crouching-tiger",
+        "k": "watch",
+        "t": "Crouching Tiger, Hidden Dragon",
+        "by": "Ang Lee",
+        "y": 2000,
+        "line": "Swords, rooftops and a fight in the bamboo.",
+        "src": "https://en.wikipedia.org/wiki/Crouching_Tiger,_Hidden_Dragon"
+      },
+      {
+        "id": "tomato-egg",
+        "k": "cook",
+        "t": "Tomato and egg stir-fry",
+        "line": "The dish many in China learn first.",
+        "src": "https://en.wikipedia.org/wiki/Stir-fried_tomato_and_scrambled_eggs"
+      },
+      {
+        "id": "butterfly",
+        "k": "listen",
+        "t": "Butterfly Lovers’ Violin Concerto",
+        "by": "He Zhanhao and Chen Gang",
+        "y": 1959,
+        "line": "An old love story, told by a violin.",
+        "src": "https://en.wikipedia.org/wiki/Butterfly_Lovers'_Violin_Concerto"
+      }
+    ],
+    "India": [
+      {
+        "id": "malgudi",
+        "k": "read",
+        "t": "Malgudi Days",
+        "by": "R. K. Narayan",
+        "y": 1943,
+        "line": "Small stories from a small town. One before bed.",
+        "src": "https://en.wikipedia.org/wiki/Malgudi_Days_(short_story_collection)"
+      },
+      {
+        "id": "lunchbox",
+        "k": "watch",
+        "t": "The Lunchbox",
+        "by": "Ritesh Batra",
+        "y": 2013,
+        "line": "A lunch goes to the wrong desk in Mumbai.",
+        "src": "https://en.wikipedia.org/wiki/The_Lunchbox"
+      },
+      {
+        "id": "chai",
+        "k": "cook",
+        "t": "Masala chai",
+        "line": "Tea, milk, ginger, cardamom.",
+        "src": "https://en.wikipedia.org/wiki/Masala_chai"
+      },
+      {
+        "id": "three-ragas",
+        "k": "listen",
+        "t": "Three Ragas",
+        "by": "Ravi Shankar",
+        "y": 1956,
+        "line": "A sitar, slowly waking up.",
+        "src": "https://en.wikipedia.org/wiki/Three_Ragas"
+      }
+    ],
+    "Vietnam": [
+      {
+        "id": "mountains-sing",
+        "k": "read",
+        "t": "The Mountains Sing",
+        "by": "Nguyễn Phan Quế Mai",
+        "y": 2020,
+        "line": "A grandmother in Hanoi tells her family’s story.",
+        "src": "https://en.wikipedia.org/wiki/The_Mountains_Sing",
+        "grown": 1
+      },
+      {
+        "id": "green-papaya",
+        "k": "watch",
+        "t": "The Scent of Green Papaya",
+        "by": "Tran Anh Hung",
+        "y": 1993,
+        "line": "A quiet house in old Saigon, full of small sounds.",
+        "src": "https://en.wikipedia.org/wiki/The_Scent_of_Green_Papaya"
+      },
+      {
+        "id": "summer-rolls",
+        "k": "cook",
+        "t": "Summer rolls",
+        "line": "Rice paper, herbs, noodles. Everyone rolls their own.",
+        "src": "https://en.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n"
+      },
+      {
+        "id": "dan-bau",
+        "k": "listen",
+        "t": "Đàn bầu",
+        "line": "One string that sounds like a voice.",
+        "src": "https://en.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u"
+      }
+    ],
+    "Egypt": [
+      {
+        "id": "death-nile",
+        "k": "read",
+        "t": "Death on the Nile",
+        "by": "Agatha Christie",
+        "y": 1937,
+        "line": "A river cruise, a murder, a small Belgian.",
+        "src": "https://en.wikipedia.org/wiki/Death_on_the_Nile"
+      },
+      {
+        "id": "counting-years",
+        "k": "watch",
+        "t": "The Night of Counting the Years",
+        "by": "Shadi Abdel Salam",
+        "y": 1969,
+        "line": "A family in Thebes guards a secret in the hills.",
+        "src": "https://en.wikipedia.org/wiki/The_Night_of_Counting_the_Years"
+      },
+      {
+        "id": "koshary",
+        "k": "cook",
+        "t": "Koshary",
+        "line": "Rice, lentils, pasta, crisp onions, tomato.",
+        "src": "https://en.wikipedia.org/wiki/Koshary"
+      },
+      {
+        "id": "enta-omri",
+        "k": "listen",
+        "t": "Enta Omri",
+        "by": "Umm Kulthum",
+        "y": 1964,
+        "line": "One song, a whole evening. Let it take its time.",
+        "src": "https://en.wikipedia.org/wiki/Enta_Omri"
+      }
+    ],
+    "Morocco": [
+      {
+        "id": "caliph",
+        "k": "read",
+        "t": "The Caliph’s House",
+        "by": "Tahir Shah",
+        "y": 2006,
+        "line": "A family moves into an old house in Casablanca. The house has views.",
+        "src": "https://en.wikipedia.org/wiki/The_Caliph's_House"
+      },
+      {
+        "id": "casablanca",
+        "k": "watch",
+        "t": "Casablanca",
+        "by": "Michael Curtiz",
+        "y": 1942,
+        "line": "Filmed in California, and still the one to see.",
+        "src": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+        "at": ["casablanca"]
+      },
+      {
+        "id": "mint-tea",
+        "k": "cook",
+        "t": "Mint tea",
+        "line": "Green tea, fresh mint, sugar, poured from high up.",
+        "src": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
+      },
+      {
+        "id": "gnawa",
+        "k": "listen",
+        "t": "Gnawa music",
+        "line": "Deep strings, iron castanets, and a long night.",
+        "src": "https://en.wikipedia.org/wiki/Gnawa_music"
+      }
+    ],
+    "Canada": [
+      {
+        "id": "anne",
+        "k": "read",
+        "t": "Anne of Green Gables",
+        "by": "L. M. Montgomery",
+        "y": 1908,
+        "line": "The girl who made an island famous.",
+        "src": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables"
+      },
+      {
+        "id": "one-week",
+        "k": "watch",
+        "t": "One Week",
+        "by": "Michael McGowan",
+        "y": 2008,
+        "line": "Toronto to Tofino, by motorbike.",
+        "src": "https://en.wikipedia.org/wiki/One_Week_(2008_film)"
+      },
+      {
+        "id": "nanaimo",
+        "k": "cook",
+        "t": "Nanaimo bars",
+        "line": "Three layers, no oven.",
+        "src": "https://en.wikipedia.org/wiki/Nanaimo_bar"
+      },
+      {
+        "id": "suzanne",
+        "k": "listen",
+        "t": "Suzanne",
+        "by": "Leonard Cohen",
+        "y": 1967,
+        "line": "A river, tea and oranges, in old Montreal.",
+        "src": "https://en.wikipedia.org/wiki/Suzanne_(Leonard_Cohen_song)"
+      }
+    ],
+    "Australia": [
+      {
+        "id": "bryson",
+        "k": "read",
+        "t": "Down Under",
+        "by": "Bill Bryson",
+        "y": 2000,
+        "line": "Big distances, odd animals, good jokes.",
+        "src": "https://en.wikipedia.org/wiki/Down_Under_(book)"
+      },
+      {
+        "id": "dish",
+        "k": "watch",
+        "t": "The Dish",
+        "by": "Rob Sitch",
+        "y": 2000,
+        "line": "The sheep paddock that helped show the Moon landing.",
+        "src": "https://en.wikipedia.org/wiki/The_Dish"
+      },
+      {
+        "id": "anzac",
+        "k": "cook",
+        "t": "Anzac biscuits",
+        "line": "Oats, coconut, golden syrup.",
+        "src": "https://en.wikipedia.org/wiki/Anzac_biscuit"
+      },
+      {
+        "id": "waltzing",
+        "k": "listen",
+        "t": "Waltzing Matilda",
+        "by": "Banjo Paterson",
+        "y": 1895,
+        "line": "The bush song, and what a billabong is.",
+        "src": "https://en.wikipedia.org/wiki/Waltzing_Matilda"
+      }
+    ]
+  }
+}
