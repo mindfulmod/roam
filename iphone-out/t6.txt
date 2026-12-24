@@ -1,0 +1,945 @@
+TAP version 13
+# Subtest: every screen opens on a phone without errors or sideways scrolling
+ok 1 - every screen opens on a phone without errors or sideways scrolling
+  ---
+  duration_ms: 26584.126709
+  type: 'test'
+  ...
+# Subtest: every screen opens on a desktop without errors
+ok 2 - every screen opens on a desktop without errors
+  ---
+  duration_ms: 24512.620172
+  type: 'test'
+  ...
+# Subtest: a first visit opens on six mood pictures; one tap shows cities that fit, and no made-up count waits
+ok 3 - a first visit opens on six mood pictures; one tap shows cities that fit, and no made-up count waits
+  ---
+  duration_ms: 3744.404449
+  type: 'test'
+  ...
+# Subtest: save a place, see it in Saved, add its city to the trip, and it survives a reload
+not ok 4 - save a place, see it in Saved, add its city to the trip, and it survives a reload
+  ---
+  duration_ms: 2713.765329
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the first heart did not save a place
+    
+    undefined !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/app.test.mjs:124:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: "Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop
+ok 5 - "Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop
+  ---
+  duration_ms: 5057.919792
+  type: 'test'
+  ...
+# Subtest: hostile text in saved notes, stays and lists is shown as text on every screen
+ok 6 - hostile text in saved notes, stays and lists is shown as text on every screen
+  ---
+  duration_ms: 22196.237516
+  type: 'test'
+  ...
+# Subtest: unreadable saved data falls back to a fresh start
+ok 7 - unreadable saved data falls back to a fresh start
+  ---
+  duration_ms: 14961.299803
+  type: 'test'
+  ...
+# Subtest: hostile text in the address bar is shown as text
+ok 8 - hostile text in the address bar is shown as text
+  ---
+  duration_ms: 7478.948828
+  type: 'test'
+  ...
+# Subtest: hostile text inside a shared trip link is shown as text
+ok 9 - hostile text inside a shared trip link is shown as text
+  ---
+  duration_ms: 4190.685502
+  type: 'test'
+  ...
+# Subtest: hostile text typed into search boxes is shown as text
+ok 10 - hostile text typed into search boxes is shown as text
+  ---
+  duration_ms: 4368.609409
+  type: 'test'
+  ...
+# Subtest: hostile text in a trip backup file is shown as text after import
+ok 11 - hostile text in a trip backup file is shown as text after import
+  ---
+  duration_ms: 4470.205057
+  type: 'test'
+  ...
+# Subtest: logging a trip: the three flows work and typed text is shown as text
+ok 12 - logging a trip: the three flows work and typed text is shown as text
+  ---
+  duration_ms: 3462.887186
+  type: 'test'
+  ...
+# Subtest: logging your own trip: I am here, location, a place of your own, fix, undo, reload
+ok 13 - logging your own trip: I am here, location, a place of your own, fix, undo, reload
+  ---
+  duration_ms: 5914.031007
+  type: 'test'
+  ...
+# Subtest: logging photos: picked photos are shrunk on the phone, location dropped, five per stop
+not ok 14 - logging photos: picked photos are shrunk on the phone, location dropped, five per stop
+  ---
+  duration_ms: 31813.630575
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:450:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 30000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:460:14)
+  ...
+# Subtest: catching up from photos: groups by time, joins a logged stop, asks where for the rest
+not ok 15 - catching up from photos: groups by time, joins a logged stop, asks where for the rest
+  ---
+  duration_ms: 31899.012901
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:497:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.lg-group') to be visible
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:525:14)
+  ...
+# Subtest: your log becomes a story only you can see, with your photos and typed text as text
+not ok 16 - your log becomes a story only you can see, with your photos and typed text as text
+  ---
+  duration_ms: 32572.812956
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:552:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 30000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:586:14)
+  ...
+# Subtest: with no signal the app still opens, and the log and the trip’s cities still work
+not ok 17 - with no signal the app still opens, and the log and the trip’s cities still work
+  ---
+  duration_ms: 1159.21132
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:615:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.reload: WebKit encountered an internal error
+    Call log:
+      - waiting for navigation until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:627:14)
+  ...
+# Subtest: the feed clears what needs you, and profile text a person typed is shown as text
+ok 18 - the feed clears what needs you, and profile text a person typed is shown as text
+  ---
+  duration_ms: 3006.68474
+  type: 'test'
+  ...
+# Subtest: the ripple shows where a story led, and saving from a friend says so
+ok 19 - the ripple shows where a story led, and saving from a friend says so
+  ---
+  duration_ms: 3148.001494
+  type: 'test'
+  ...
+# Subtest: closing a place from the ripple strip keeps the scroll place
+ok 20 - closing a place from the ripple strip keeps the scroll place
+  ---
+  duration_ms: 10625.095504
+  type: 'test'
+  ...
+# Subtest: double-tapping a stop photo loves the stop; one tap still opens the photo
+ok 21 - double-tapping a stop photo loves the stop; one tap still opens the photo
+  ---
+  duration_ms: 3179.623876
+  type: 'test'
+  ...
+# Subtest: editing a story in place: reorder, hide, remove, add, undo, and typed text stays text
+ok 22 - editing a story in place: reorder, hide, remove, add, undo, and typed text stays text
+  ---
+  duration_ms: 9241.778262
+  type: 'test'
+  ...
+# Subtest: an after-trip poll marks the group’s pick on the story, and a where-next poll can be sent
+ok 23 - an after-trip poll marks the group’s pick on the story, and a where-next poll can be sent
+  ---
+  duration_ms: 2723.52217
+  type: 'test'
+  ...
+# Subtest: city details load on demand: none on the home page, then the place sheet has its full text
+ok 24 - city details load on demand: none on the home page, then the place sheet has its full text
+  ---
+  duration_ms: 2688.917819
+  type: 'test'
+  ...
+# Subtest: a slow city shows its real header and grey placeholders, then the full page
+ok 25 - a slow city shows its real header and grey placeholders, then the full page
+  ---
+  duration_ms: 1554.40648
+  type: 'test'
+  ...
+# Subtest: a stop keeps love, want to go and comment in reach while its page scrolls
+ok 26 - a stop keeps love, want to go and comment in reach while its page scrolls
+  ---
+  duration_ms: 1686.790795
+  type: 'test'
+  ...
+# Subtest: friends with something new wear a ring in the feed, and opening their profile clears it
+ok 27 - friends with something new wear a ring in the feed, and opening their profile clears it
+  ---
+  duration_ms: 2053.158447
+  type: 'test'
+  ...
+# Subtest: on a phone a story stop peeks at half height, then grows when scrolled
+ok 28 - on a phone a story stop peeks at half height, then grows when scrolled
+  ---
+  duration_ms: 1684.89574
+  type: 'test'
+  ...
+# Subtest: photo credits name the title, author, source, licence and our changes; MICHELIN is plain words
+ok 29 - photo credits name the title, author, source, licence and our changes; MICHELIN is plain words
+  ---
+  duration_ms: 2539.262325
+  type: 'test'
+  ...
+# Subtest: a place’s own-language name shows under its English one and can be searched
+ok 30 - a place’s own-language name shows under its English one and can be searched
+  ---
+  duration_ms: 1733.169497
+  type: 'test'
+  ...
+# Subtest: logging: the whole map finds any place, and a guide place found there stays the guide place
+ok 31 - logging: the whole map finds any place, and a guide place found there stays the guide place
+  ---
+  duration_ms: 4708.914364
+  type: 'test'
+  ...
+# Subtest: the page refuses code it did not ship, and photos that fail still leave the gallery
+ok 32 - the page refuses code it did not ship, and photos that fail still leave the gallery
+  ---
+  duration_ms: 2536.86854
+  type: 'test'
+  ...
+# Subtest: a one-day log reads as one day: no range, no plural, no day switcher, own orange
+ok 33 - a one-day log reads as one day: no range, no plural, no day switcher, own orange
+  ---
+  duration_ms: 2072.19538
+  type: 'test'
+  ...
+# Subtest: a long trip reads well: short title, folded route, labels apart, long days listed short
+ok 34 - a long trip reads well: short title, folded route, labels apart, long days listed short
+  ---
+  duration_ms: 3181.309628
+  type: 'test'
+  ...
+# Subtest: on a wide screen, Play walks every stop and ends at the end, with the whole route
+ok 35 - on a wide screen, Play walks every stop and ends at the end, with the whole route
+  ---
+  duration_ms: 3438.339953
+  type: 'test'
+  ...
+# Subtest: a shared plan link added to your plan keeps its trip with friends, and one that replaces it does not
+ok 36 - a shared plan link added to your plan keeps its trip with friends, and one that replaces it does not
+  ---
+  duration_ms: 2142.216221
+  type: 'test'
+  ...
+# Subtest: a friend’s story ends with its places as pictures, each one tap from your list; two taps on a photo love it
+ok 37 - a friend’s story ends with its places as pictures, each one tap from your list; two taps on a photo love it
+  ---
+  duration_ms: 3277.102789
+  type: 'test'
+  ...
+# Subtest: on a short phone the tap-through never runs its words up under the map
+ok 38 - on a short phone the tap-through never runs its words up under the map
+  ---
+  duration_ms: 1399.756995
+  type: 'test'
+  ...
+# Subtest: plan something like this: a friend’s story becomes your plan, replaced or added, with undo
+ok 39 - plan something like this: a friend’s story becomes your plan, replaced or added, with undo
+  ---
+  duration_ms: 3016.145139
+  type: 'test'
+  ...
+# Subtest: tests/app.test.mjs
+not ok 1 - tests/app.test.mjs
+  ---
+  duration_ms: 300001.959389
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 300000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Gold Coast: swim between the flags, the rip, beaches as photos
+ok 41 - Gold Coast: swim between the flags, the rip, beaches as photos
+  ---
+  duration_ms: 5354.81617
+  type: 'test'
+  ...
+# Subtest: Phuket: coloured flags and the marine park sunscreen rule; Ohrid: a lake, no flags; Bayeux: none
+ok 42 - Phuket: coloured flags and the marine park sunscreen rule; Ohrid: a lake, no flags; Bayeux: none
+  ---
+  duration_ms: 6546.035644
+  type: 'test'
+  ...
+# Subtest: A Honolulu trip: mineral sunscreen in the pack list; a beach day gets its line
+ok 43 - A Honolulu trip: mineral sunscreen in the pack list; a beach day gets its line
+  ---
+  duration_ms: 7313.191325
+  type: 'test'
+  ...
+# Subtest: the calendar opens from the trip at the next trip, with its cities on the road and the days to go
+ok 44 - the calendar opens from the trip at the next trip, with its cities on the road and the days to go
+  ---
+  duration_ms: 5271.098444
+  type: 'test'
+  ...
+# Subtest: on the road, the car is on today
+ok 45 - on the road, the car is on today
+  ---
+  duration_ms: 2624.984077
+  type: 'test'
+  ...
+# Subtest: two taps on free days ahead start a trip with those days
+ok 46 - two taps on free days ahead start a trip with those days
+  ---
+  duration_ms: 2982.875874
+  type: 'test'
+  ...
+# Subtest: with a plan already, free days offer to move it, and Undo puts it back
+ok 47 - with a plan already, free days offer to move it, and Undo puts it back
+  ---
+  duration_ms: 2569.494553
+  type: 'test'
+  ...
+# Subtest: an older trip is put on by hand, keeps through a reload, moves and comes off
+ok 48 - an older trip is put on by hand, keeps through a reload, moves and comes off
+  ---
+  duration_ms: 4339.276138
+  type: 'test'
+  ...
+# Subtest: broken or hostile older trips in a backup are dropped
+ok 49 - broken or hostile older trips in a backup are dropped
+  ---
+  duration_ms: 2000.845839
+  type: 'test'
+  ...
+# Subtest: arrows and keys turn the leaf, and Back from a page returns to the month you left
+ok 50 - arrows and keys turn the leaf, and Back from a page returns to the month you left
+  ---
+  duration_ms: 2015.313305
+  type: 'test'
+  ...
+# Subtest: friends stay off until asked for; then the sample’s trips show, one friend at a time
+ok 51 - friends stay off until asked for; then the sample’s trips show, one friend at a time
+  ---
+  duration_ms: 2689.293393
+  type: 'test'
+  ...
+# Subtest: signed in, a friend’s trip shows only once it is shared with you
+ok 52 - signed in, a friend’s trip shows only once it is shared with you
+  ---
+  duration_ms: 2657.344543
+  type: 'test'
+  ...
+# Subtest: Driving card: Hanoi crossing line; none in Paris
+ok 53 - Driving card: Hanoi crossing line; none in Paris
+  ---
+  duration_ms: 3828.034488
+  type: 'test'
+  ...
+# Subtest: Today, first day in hanoi: /Crossing the street\\s*Scooters flow around you/
+ok 54 - Today, first day in hanoi: /Crossing the street\\s*Scooters flow around you/
+  ---
+  duration_ms: 2234.125618
+  type: 'test'
+  ...
+# Subtest: Today, first day in delhi: /Look right first\\s*Traffic rarely stops/
+ok 55 - Today, first day in delhi: /Look right first\\s*Traffic rarely stops/
+  ---
+  duration_ms: 3087.403842
+  type: 'test'
+  ...
+# Subtest: Tokyo 20, Barcelona street fines, Bangkok cheap spirits, Riyadh none; fits 320 px
+ok 56 - Tokyo 20, Barcelona street fines, Bangkok cheap spirits, Riyadh none; fits 320 px
+  ---
+  duration_ms: 5002.843085
+  type: 'test'
+  ...
+# Subtest: A Maldives trip gets No alcohol in your bag; a Tokyo trip does not
+ok 57 - A Maldives trip gets No alcohol in your bag; a Tokyo trip does not
+  ---
+  duration_ms: 4370.103123
+  type: 'test'
+  ...
+# Subtest: city page: Singapore card with the arrival form and gum left at home
+ok 58 - city page: Singapore card with the arrival form and gum left at home
+  ---
+  duration_ms: 3629.684702
+  type: 'test'
+  ...
+# Subtest: city page: a permit links its official site; Paris says ETIAS is not open yet
+ok 59 - city page: a permit links its official site; Paris says ETIAS is not open yet
+  ---
+  duration_ms: 4684.145847
+  type: 'test'
+  ...
+# Subtest: Ready to go: passport date, visa for Vietnam, two arrival forms
+ok 60 - Ready to go: passport date, visa for Vietnam, two arrival forms
+  ---
+  duration_ms: 4413.98136
+  type: 'test'
+  ...
+# Subtest: Ready to go: a stay longer than allowed is flagged
+ok 61 - Ready to go: a stay longer than allowed is flagged
+  ---
+  duration_ms: 2965.338476
+  type: 'test'
+  ...
+# Subtest: home outside Canada: visa rules point to your own government
+ok 62 - home outside Canada: visa rules point to your own government
+  ---
+  duration_ms: 4115.768411
+  type: 'test'
+  ...
+# Subtest: Ready to go: Schengen days add up across countries; one line for countries alike
+ok 63 - Ready to go: Schengen days add up across countries; one line for countries alike
+  ---
+  duration_ms: 4279.550496
+  type: 'test'
+  ...
+# Subtest: home outside Canada: a trip into Canada still gets a card
+ok 64 - home outside Canada: a trip into Canada still gets a card
+  ---
+  duration_ms: 5536.413373
+  type: 'test'
+  ...
+# Subtest: Ready to go: a yellow fever card only where the route asks for one
+ok 65 - Ready to go: a yellow fever card only where the route asks for one
+  ---
+  duration_ms: 5627.018927
+  type: 'test'
+  ...
+# Subtest: Uganda: the quarantine back in Canada shows until the rule ends
+ok 66 - Uganda: the quarantine back in Canada shows until the rule ends
+  ---
+  duration_ms: 6105.041213
+  type: 'test'
+  ...
+# Subtest: city page: How eating works card for Japan
+ok 67 - city page: How eating works card for Japan
+  ---
+  duration_ms: 3574.499107
+  type: 'test'
+  ...
+# Subtest: food card: pick vegetarian and peanuts, see it in Japanese
+ok 68 - food card: pick vegetarian and peanuts, see it in Japanese
+  ---
+  duration_ms: 6503.480739
+  type: 'test'
+  ...
+# Subtest: food card: a language without food words gets English and a translate link
+ok 69 - food card: a language without food words gets English and a translate link
+  ---
+  duration_ms: 4397.123708
+  type: 'test'
+  ...
+# Subtest: food card: Arabic reads right to left, English lines stay left to right
+ok 70 - food card: Arabic reads right to left, English lines stay left to right
+  ---
+  duration_ms: 5238.737264
+  type: 'test'
+  ...
+# Subtest: Today and Say it open the food card
+ok 71 - Today and Say it open the food card
+  ---
+  duration_ms: 4465.95778
+  type: 'test'
+  ...
+# Subtest: feeling unwell: eight cards in local words, English small
+ok 72 - feeling unwell: eight cards in local words, English small
+  ---
+  duration_ms: 4967.452356
+  type: 'test'
+  ...
+# Subtest: a language without the words shows English big and a translate link
+ok 73 - a language without the words shows English big and a translate link
+  ---
+  duration_ms: 4257.003961
+  type: 'test'
+  ...
+# Subtest: the insurer: kept on this phone, called from the top row, ticks Ready to go
+ok 74 - the insurer: kept on this phone, called from the top row, ticks Ready to go
+  ---
+  duration_ms: 4550.627579
+  type: 'test'
+  ...
+# Subtest: a US traveller gets the US line; with no signal the map links become a hint
+ok 75 - a US traveller gets the US line; with no signal the map links become a hint
+  ---
+  duration_ms: 2731.846763
+  type: 'test'
+  ...
+# Subtest: phone check: every number a button, long words whole, right-to-left words, plain watch line
+ok 76 - phone check: every number a button, long words whole, right-to-left words, plain watch line
+  ---
+  duration_ms: 6615.565066
+  type: 'test'
+  ...
+# Subtest: ideas: home shows feel pictures for the chosen month, each opens its path
+ok 77 - ideas: home shows feel pictures for the chosen month, each opens its path
+  ---
+  duration_ms: 2362.224928
+  type: 'test'
+  ...
+# Subtest: ideas: a path puts cities at their best that month first, and the month row reorders it
+ok 78 - ideas: a path puts cities at their best that month first, and the month row reorders it
+  ---
+  duration_ms: 2563.350766
+  type: 'test'
+  ...
+# Subtest: ideas: a long path folds and Show more adds the rest
+ok 79 - ideas: a long path folds and Show more adds the rest
+  ---
+  duration_ms: 2634.020774
+  type: 'test'
+  ...
+# Subtest: ideas: a city page links its three feels and shows cities like it
+ok 80 - ideas: a city page links its three feels and shows cities like it
+  ---
+  duration_ms: 1695.504799
+  type: 'test'
+  ...
+# Subtest: ideas: a feel with its own season per city (whales) leads with cities in season that month
+ok 81 - ideas: a feel with its own season per city (whales) leads with cities in season that month
+  ---
+  duration_ms: 1785.997692
+  type: 'test'
+  ...
+# Subtest: ideas: Surprise me picks a city for the feel, and Another picks a different one
+ok 82 - ideas: Surprise me picks a city for the feel, and Another picks a different one
+  ---
+  duration_ms: 3772.693047
+  type: 'test'
+  ...
+# Subtest: ideas: Help me choose offers feel paths that fit the picks
+ok 83 - ideas: Help me choose offers feel paths that fit the picks
+  ---
+  duration_ms: 1806.540211
+  type: 'test'
+  ...
+# Subtest: ideas: each feel picture shows the thing, never a food stop, shop or checked-wrong photo
+ok 84 - ideas: each feel picture shows the thing, never a food stop, shop or checked-wrong photo
+  ---
+  duration_ms: 633.277484
+  type: 'test'
+  ...
+# Subtest: ideas: a feel with its own season leads the home row while it is on
+ok 85 - ideas: a feel with its own season leads the home row while it is on
+  ---
+  duration_ms: 2261.141181
+  type: 'test'
+  ...
+# Subtest: ideas: back from a city, then back again, keeps your place on each page
+ok 86 - ideas: back from a city, then back again, keeps your place on each page
+  ---
+  duration_ms: 4485.132962
+  type: 'test'
+  ...
+# Subtest: city page: With kids for Tokyo
+ok 87 - city page: With kids for Tokyo
+  ---
+  duration_ms: 4117.23744
+  type: 'test'
+  ...
+# Subtest: a country without fare facts shows two facts; a city with one kid sight shows it
+ok 88 - a country without fare facts shows two facts; a city with one kid sight shows it
+  ---
+  duration_ms: 3325.505971
+  type: 'test'
+  ...
+# Subtest: Kids along: lighter days, papers in Ready to go, kid things to pack
+ok 89 - Kids along: lighter days, papers in Ready to go, kid things to pack
+  ---
+  duration_ms: 6622.720073
+  type: 'test'
+  ...
+# Subtest: no kids: the plan keeps its pace and no kid rows
+ok 90 - no kids: the plan keeps its pace and no kid rows
+  ---
+  duration_ms: 2937.01373
+  type: 'test'
+  ...
+# Subtest: searching a city shows the city first, its places next, and takes the map there
+ok 91 - searching a city shows the city first, its places next, and takes the map there
+  ---
+  duration_ms: 12148.684151
+  type: 'test'
+  ...
+# Subtest: typing stays light: long answers draw a screenful, the rest as you scroll
+ok 92 - typing stays light: long answers draw a screenful, the rest as you scroll
+  ---
+  duration_ms: 2870.180701
+  type: 'test'
+  ...
+# Subtest: phone: answers open in the list, a city tap goes there, no pin starts under the search
+ok 93 - phone: answers open in the list, a city tap goes there, no pin starts under the search
+  ---
+  duration_ms: 2068.750373
+  type: 'test'
+  ...
+# Subtest: street tiles: dark theme recolours them, and a failed tile is asked for again
+not ok 94 - street tiles: dark theme recolours them, and a failed tile is asked for again
+  ---
+  duration_ms: 11801.171626
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/mapsearch.test.mjs:123:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 8000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/mapsearch.test.mjs:141:14)
+  ...
+# Subtest: on the trip: kept ahead of time, then Today, Say it, stay and photos work offline
+not ok 95 - on the trip: kept ahead of time, then Today, Say it, stay and photos work offline
+  ---
+  duration_ms: 4499.170876
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/offline.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.reload: WebKit encountered an internal error
+    Call log:
+      - waiting for navigation until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/offline.test.mjs:67:14)
+  ...
+# Subtest: before the trip: the Ready to go list ticks its offline row by itself
+ok 96 - before the trip: the Ready to go list ticks its offline row by itself
+  ---
+  duration_ms: 6198.2594
+  type: 'test'
+  ...
+# Subtest: a trip that is over is not kept
+ok 97 - a trip that is over is not kept
+  ---
+  duration_ms: 7124.806809
+  type: 'test'
+  ...
+# Subtest: When to go marks the month you tap, names it, and lets go of it
+ok 98 - When to go marks the month you tap, names it, and lets go of it
+  ---
+  duration_ms: 2744.881983
+  type: 'test'
+  ...
+# Subtest: a tapped choice stands out from its neighbours, light
+ok 99 - a tapped choice stands out from its neighbours, light
+  ---
+  duration_ms: 7940.936779
+  type: 'test'
+  ...
+# Subtest: a tapped choice stands out from its neighbours, dark
+ok 100 - a tapped choice stands out from its neighbours, dark
+  ---
+  duration_ms: 7544.533829
+  type: 'test'
+  ...
+# Subtest: the open place is the ringed pin on the map
+ok 101 - the open place is the ringed pin on the map
+  ---
+  duration_ms: 1244.361639
+  type: 'test'
+  ...
+# Subtest: the story day row never leaves the pick half under Play
+ok 102 - the story day row never leaves the pick half under Play
+  ---
+  duration_ms: 3436.199647
+  type: 'test'
+  ...
+# Subtest: a station counts days with 1 mm or more and drops flagged readings
+ok 103 - a station counts days with 1 mm or more and drops flagged readings
+  ---
+  duration_ms: 14.894081
+  type: 'test'
+  ...
+# Subtest: a station with too few whole months is refused
+ok 104 - a station with too few whole months is refused
+  ---
+  duration_ms: 9.656631
+  type: 'test'
+  ...
+# Subtest: only stations that measured rain through the period are kept
+ok 105 - only stations that measured rain through the period are kept
+  ---
+  duration_ms: 0.611372
+  type: 'test'
+  ...
+# Subtest: the grid line that best matches the gauges wins per band
+ok 106 - the grid line that best matches the gauges wins per band
+  ---
+  duration_ms: 0.937176
+  type: 'test'
+  ...
+# Subtest: the grid counts rain days at the line it is given
+ok 107 - the grid counts rain days at the line it is given
+  ---
+  duration_ms: 21.334929
+  type: 'test'
+  ...
+# Subtest: a report station that leaves dry days blank is read with fill
+ok 108 - a report station that leaves dry days blank is read with fill
+  ---
+  duration_ms: 17.508839
+  type: 'test'
+  ...
+# Subtest: city page: After dark card for Bangkok
+ok 109 - city page: After dark card for Bangkok
+  ---
+  duration_ms: 2947.076923
+  type: 'test'
+  ...
+# Subtest: city page: a calm city has no common tricks, Naples names the areas to skip
+ok 110 - city page: a calm city has no common tricks, Naples names the areas to skip
+  ---
+  duration_ms: 3040.311134
+  type: 'test'
+  ...
+# Subtest: Today: night chip, Back to stay in the evening, Let someone know
+ok 111 - Today: night chip, Back to stay in the evening, Let someone know
+  ---
+  duration_ms: 3216.300059
+  type: 'test'
+  ...
+# Subtest: Today in the morning: no Back to stay yet
+ok 112 - Today in the morning: no Back to stay yet
+  ---
+  duration_ms: 1638.438816
+  type: 'test'
+  ...
+# Subtest: each says where they are off to; the others see it, and Next up follows your half
+not ok 113 - each says where they are off to; the others see it, and Next up follows your half
+  ---
+  duration_ms: 8479.793757
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/split.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'Fetch API cannot load https://backend.test/rest/v1/rpc/set_trip_route due to access control checks.\n' +
+    +     '    at bkCall (http://127.0.0.1:39195/app.94da9b372b.js:1:89528)\n' +
+    +     '    at bkAuthed (http://127.0.0.1:39195/app.94da9b372b.js:1:90749)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: |-
+      Fetch API cannot load https://backend.test/rest/v1/rpc/set_trip_route due to access control checks.
+          at bkCall (http://127.0.0.1:39195/app.94da9b372b.js:1:89528)
+          at bkAuthed (http://127.0.0.1:39195/app.94da9b372b.js:1:90749)
+  operator: 'deepStrictEqual'
+  stack: |-
+    done (file:///home/runner/work/roam/roam/tests/split.test.mjs:77:12)
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/split.test.mjs:140:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the meeting leads once it is time to go, and a phone with no signal still says where it went
+ok 114 - the meeting leads once it is time to go, and a phone with no signal still says where it went
+  ---
+  duration_ms: 6573.838064
+  type: 'test'
+  ...
+# Subtest: a stop the other half logs is not put down as yours, until you say so
+ok 115 - a stop the other half logs is not put down as yours, until you say so
+  ---
+  duration_ms: 4236.84674
+  type: 'test'
+  ...
+# Subtest: add a ticket with a picture: kept after a reload, shown big, changed, removed, undone
+not ok 116 - add a ticket with a picture: kept after a reload, shown big, changed, removed, undone
+  ---
+  duration_ms: 32812.052274
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/tickets.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.tk-pic img[src^="blob:"]') to be visible
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/tickets.test.mjs:70:14)
+  ...
+# Subtest: the next stop leads until something timed is near; Done moves on, Undo comes back
+ok 117 - the next stop leads until something timed is near; Done moves on, Undo comes back
+  ---
+  duration_ms: 2561.454973
+  type: 'test'
+  ...
+# Subtest: travel day: the train ticket and the train are one line, with when to leave
+ok 118 - travel day: the train ticket and the train are one line, with when to leave
+  ---
+  duration_ms: 2446.967993
+  type: 'test'
+  ...
+# Subtest: evening looks at tomorrow; broken storage is harmless; no sideways scroll at 320
+ok 119 - evening looks at tomorrow; broken storage is harmless; no sideways scroll at 320
+  ---
+  duration_ms: 2327.322338
+  type: 'test'
+  ...
+# Subtest: bring: what the next stop asks for; a missing one is flagged on every screen until sorted
+ok 120 - bring: what the next stop asks for; a missing one is flagged on every screen until sorted
+  ---
+  duration_ms: 5109.335105
+  type: 'test'
+  ...
+# Subtest: bring: your own thing, going without, and nothing left over the next day
+not ok 121 - bring: your own thing, going without, and nothing left over the next day
+  ---
+  duration_ms: 3230.784304
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/tickets.test.mjs:194:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/tickets.test.mjs:202:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: what is kept is booked: the Book step, Ready to go and the days all say so
+ok 122 - what is kept is booked: the Book step, Ready to go and the days all say so
+  ---
+  duration_ms: 2555.106652
+  type: 'test'
+  ...
+# Subtest: tickets with days offer the first day to a trip that has none
+ok 123 - tickets with days offer the first day to a trip that has none
+  ---
+  duration_ms: 2959.261214
+  type: 'test'
+  ...
+# Subtest: Tokyo: laundrette in yen, dryers, sink wash, a search near the middle of town
+ok 124 - Tokyo: laundrette in yen, dryers, sink wash, a search near the middle of town
+  ---
+  duration_ms: 2096.12129
+  type: 'test'
+  ...
+# Subtest: Marrakech: the riad washes a bag, hang to dry; Bangkok: by the kilo
+ok 125 - Marrakech: the riad washes a bag, hang to dry; Bangkok: by the kilo
+  ---
+  duration_ms: 2549.332399
+  type: 'test'
+  ...
+# Subtest: A 10-day trip: wash day 7 in Kyoto in Ready to go, the pack list and the card
+ok 126 - A 10-day trip: wash day 7 in Kyoto in Ready to go, the pack list and the card
+  ---
+  duration_ms: 2324.227361
+  type: 'test'
+  ...
+# Subtest: Today on wash day: the line leads and opens the card; a short trip has no wash day
+ok 127 - Today on wash day: the line leads and opens the card; a short trip has no wash day
+  ---
+  duration_ms: 2727.005588
+  type: 'test'
+  ...
+# Subtest: wx: the city year shows heat, tsuyu and typhoon months
+ok 128 - wx: the city year shows heat, tsuyu and typhoon months
+  ---
+  duration_ms: 2362.64982
+  type: 'test'
+  ...
+# Subtest: wx: a late-August Japan trip gets a row, the sheet and a Today chip
+ok 129 - wx: a late-August Japan trip gets a row, the sheet and a Today chip
+  ---
+  duration_ms: 4572.025689
+  type: 'test'
+  ...
+# Subtest: wx: a calm trip has no weather row
+ok 130 - wx: a calm trip has no weather row
+  ---
+  duration_ms: 1462.714567
+  type: 'test'
+  ...
+# Subtest: wx: a freezing city shows frost caps, short light and a cold fold
+ok 131 - wx: a freezing city shows frost caps, short light and a cold fold
+  ---
+  duration_ms: 4585.228271
+  type: 'test'
+  ...
+# Subtest: wx: a December Sapporo trip gets a freezing row and a Today chip
+ok 132 - wx: a December Sapporo trip gets a freezing row and a Today chip
+  ---
+  duration_ms: 4489.124407
+  type: 'test'
+  ...
+# Subtest: wx: a forecast heatwave in a mild month shows in Today and opens the heat steps
+ok 133 - wx: a forecast heatwave in a mild month shows in Today and opens the heat steps
+  ---
+  duration_ms: 2740.104491
+  type: 'test'
+  ...
+# Subtest: wx: an ordinary forecast adds nothing; a deep cold snap does
+ok 134 - wx: an ordinary forecast adds nothing; a deep cold snap does
+  ---
+  duration_ms: 9627.572442
+  type: 'test'
+  ...
+# Subtest: wx: a forecast that fails or a phone offline shows nothing and breaks nothing
+ok 135 - wx: a forecast that fails or a phone offline shows nothing and breaks nothing
+  ---
+  duration_ms: 2802.731324
+  type: 'test'
+  ...
+1..135
+# tests 135
+# suites 0
+# pass 124
+# fail 10
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 300015.598752
