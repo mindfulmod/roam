@@ -7270,12 +7270,14 @@ a.fact b {
   cursor: pointer;
 }
 .rc-place img,
+.rc-place .nophoto,
 .rc-place i {
   width: 96px;
   height: 72px;
   border-radius: 12px;
   object-fit: cover;
   display: block;
+  min-height: 0;
 }
 .rc-place i {
   display: flex;
