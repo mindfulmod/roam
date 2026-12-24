@@ -460,8 +460,8 @@ document.addEventListener('keydown', (e) => {
 // browser supports it and the person has not asked for reduced motion).
 let growFrom = null,
   lastHash = location.hash;
-// Moving between the main tabs slides the page the way the tab moved (left or right), while
-// the top bar and tab bar stay put. Other moves keep a short cross-fade.
+// Moving between the main tabs, a road crosses the screen the way the tab moved (left or right)
+// with the new page behind it, while the top bar and tab bar stay put. Other moves keep a short cross-fade.
 const TAB_ORDER = ['', 'map', 'feed', 'saved', 'trip'];
 const tabOf = (h) => TAB_ORDER.indexOf(tpTabOf(h.replace(/^#\/?/, '').split('?')[0].split('/')));
 // The map going in and out of a city is one page: Back from a city returns to the world view
@@ -484,7 +484,18 @@ window.addEventListener('hashchange', () => {
   if (!still && !img?.isConnected && from >= 0 && to >= 0 && from !== to) {
     const root = document.documentElement;
     root.dataset.slide = to > from ? 'fwd' : 'back';
-    document.startViewTransition(route).finished.finally(() => delete root.dataset.slide);
+    // The road between the two pages: an empty strip, painted only while it crosses (motion.css).
+    $('.mv-road')?.remove();
+    const road = document.createElement('i');
+    road.className = 'mv-road';
+    document.body.appendChild(road);
+    const cross = document.startViewTransition(route);
+    // Another tab tapped before this one arrived: its road is called off, which is no error.
+    cross.ready.catch(() => {});
+    cross.finished.finally(() => {
+      road.remove();
+      if (!$('.mv-road')) delete root.dataset.slide;
+    });
     return;
   }
   if (still || !img?.isConnected) return route();

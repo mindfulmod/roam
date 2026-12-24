@@ -41,9 +41,368 @@
     animation: mv-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
-  /* A heart sends one ring out from the button. */
+  /* Saved: the heart is punched into the ticket, and the bits fly out round it. */
   .pop {
-    animation: mv-ring 0.5s ease-out;
+    animation: mv-punch 0.42s ease-out;
+  }
+  .pop .icon {
+    animation: mv-strike 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  /* A sheet stands up off the table like an opened map, hinged at its foot. */
+  .modal {
+    transform-origin: 50% 100%;
+    animation: mv-unfold 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .modal-backdrop.turned .modal {
+    animation: mv-turn 0.24s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .modal-gone .modal {
+    animation: mv-fold 0.22s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+  .modal-backdrop:not(.turned) {
+    animation: mv-shade 0.2s ease;
+  }
+  .modal-gone {
+    animation: mv-light 0.22s ease both;
+  }
+  .modal .tierpill {
+    animation: mv-strike 0.32s 0.16s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  @media (min-width: 761px) {
+    .modal-backdrop:not(.turned) .modal {
+      animation-name: mv-unfold-flat;
+    }
+    .modal-gone .modal {
+      animation-name: mv-fold-flat;
+    }
+  }
+
+  /* A message is printed out of a slot, in two feeds, and goes back in. */
+  .toast {
+    animation: mv-print 0.38s ease-out;
+  }
+  .toast.high {
+    animation-name: mv-print-high;
+  }
+  .toast.gone {
+    animation: mv-slot 0.22s ease-in both;
+  }
+  .toast.gone.high {
+    animation-name: mv-slot-high;
+  }
+  .toast.torn {
+    animation: mv-gone 0.24s 0.02s ease-in both;
+  }
+  .toast.torn button {
+    animation: mv-torn 0.24s ease-in both;
+  }
+
+  /* Cards you are offered are dealt; the bar above the tabs drives in. */
+  .pickcard,
+  .t5card {
+    animation: mv-deal 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .pickcard:nth-child(2),
+  .t5card:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .pickcard:nth-child(3),
+  .t5card:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .minicart:not([hidden]),
+  .cmpbar:not([hidden]) {
+    animation: mv-drive 0.32s cubic-bezier(0.15, 0.8, 0.3, 1);
+  }
+
+  /* Waiting: a road's centre line rolls through the grey shapes. Moved, not repainted, so it
+     keeps rolling while the page is busy. */
+  .skel::after,
+  .sn-wait::after {
+    animation: mv-roll 0.9s linear infinite;
+  }
+
+  /* Changing tabs: a road crosses the screen and the new page is behind it. The page itself
+     stays still, and taps already reach it. */
+  html[data-slide]::view-transition {
+    pointer-events: none;
+  }
+  html[data-slide]::view-transition-old(root) {
+    animation: mv-stay 0.34s both;
+    mix-blend-mode: normal;
+  }
+  html[data-slide]::view-transition-new(root) {
+    animation: mv-wipe 0.34s cubic-bezier(0.45, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+  html[data-slide='back']::view-transition-new(root) {
+    animation-name: mv-wipe-back;
+  }
+  ::view-transition-group(road) {
+    z-index: 1;
+    background:
+      repeating-linear-gradient(#0000 0 14px, var(--teal-fill) 14px 40px) 50% 0 / 3px 100% no-repeat,
+      linear-gradient(90deg, #fff9 0 0) 2px 0 / 1px 100% no-repeat,
+      linear-gradient(90deg, #fff9 0 0) 15px 0 / 1px 100% no-repeat,
+      #2a2724;
+    animation: mv-cross 0.34s cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+  html[data-slide='back']::view-transition-group(road) {
+    animation-name: mv-cross-back;
+  }
+  ::view-transition-group(topbar),
+  ::view-transition-group(tabbar) {
+    z-index: 2;
+  }
+  ::view-transition-group(navpill) {
+    z-index: 3;
+  }
+  ::view-transition-group(tab-explore),
+  ::view-transition-group(tab-map),
+  ::view-transition-group(tab-feed),
+  ::view-transition-group(tab-saved),
+  ::view-transition-group(tab-trip) {
+    z-index: 4;
+  }
+}
+.mv-road {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 100vh;
+  pointer-events: none;
+  view-transition-name: road;
+}
+.skel,
+.sn-wait {
+  position: relative;
+  overflow: hidden;
+}
+.skel::after,
+.sn-wait::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  right: -36px;
+  height: 2px;
+  opacity: 0.4;
+  background: repeating-linear-gradient(90deg, var(--teal-fill) 0 20px, #0000 20px 36px);
+}
+/* The action on a message is its stub, past a line of holes. */
+.toast.has-action button {
+  position: relative;
+}
+.toast.has-action button::before {
+  content: '';
+  position: absolute;
+  inset: -4px auto -4px -9px;
+  width: 3px;
+  background: radial-gradient(circle, #fff8 1.2px, #0000 1.6px) 0 0 / 3px 7px;
+}
+/* A closed sheet folding away: laid out as it was, out of the way of taps. */
+.modal-gone {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: #1d1a1770;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .modal-gone {
+    align-items: flex-end;
+    padding: env(safe-area-inset-top) 0 0;
+  }
+}
+@keyframes mv-punch {
+  from {
+    outline: 3px dotted currentColor;
+    outline-offset: -4px;
+  }
+  to {
+    outline: 3px dotted transparent;
+    outline-offset: 11px;
+  }
+}
+@keyframes mv-strike {
+  0% {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -12deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.9;
+    rotate: 0deg;
+  }
+}
+@keyframes mv-unfold {
+  from {
+    transform: perspective(1200px) translateY(34%) rotateX(26deg);
+  }
+}
+@keyframes mv-fold {
+  to {
+    transform: perspective(1200px) translateY(100%) rotateX(26deg);
+  }
+}
+/* Wider screens: the sheet stands in the middle, so it opens and folds where it is. */
+@keyframes mv-unfold-flat {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(10%) rotateX(34deg);
+  }
+}
+@keyframes mv-fold-flat {
+  to {
+    opacity: 0;
+    transform: perspective(1200px) translateY(10%) rotateX(34deg);
+  }
+}
+@keyframes mv-shade {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes mv-light {
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes mv-turn {
+  from {
+    opacity: 0.3;
+    transform: translateX(22px) rotate(0.8deg);
+  }
+}
+@keyframes mv-gone {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mv-print {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-2px -2px 100%);
+  }
+  45%,
+  56% {
+    translate: 0 40%;
+    clip-path: inset(-2px -2px 40%);
+  }
+  to {
+    clip-path: inset(-2px);
+  }
+}
+@keyframes mv-print-high {
+  from {
+    translate: 0 -100%;
+    clip-path: inset(100% -2px -2px);
+  }
+  45%,
+  56% {
+    translate: 0 -40%;
+    clip-path: inset(40% -2px -2px);
+  }
+  to {
+    clip-path: inset(-2px);
+  }
+}
+@keyframes mv-slot {
+  from {
+    clip-path: inset(-2px);
+  }
+  to {
+    translate: 0 100%;
+    clip-path: inset(-2px -2px 100%);
+  }
+}
+@keyframes mv-slot-high {
+  from {
+    clip-path: inset(-2px);
+  }
+  to {
+    translate: 0 -100%;
+    clip-path: inset(100% -2px -2px);
+  }
+}
+@keyframes mv-torn {
+  to {
+    transform: translate(10px, 26px) rotate(16deg);
+  }
+}
+@keyframes mv-deal {
+  from {
+    opacity: 0;
+    translate: -18px 14px;
+    rotate: -3deg;
+  }
+}
+@keyframes mv-drive {
+  from {
+    opacity: 0;
+    translate: -36px 0;
+  }
+}
+@keyframes mv-roll {
+  to {
+    transform: translateX(-36px);
+  }
+}
+/* "Here it is": lane markings round the thing that moved or was asked for, then gone. */
+@keyframes mv-lane {
+  0%,
+  55% {
+    outline: 3px dashed var(--teal-fill);
+    outline-offset: 2px;
+  }
+  100% {
+    outline: 3px dashed transparent;
+    outline-offset: 2px;
+  }
+}
+@keyframes mv-stay {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mv-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes mv-wipe-back {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes mv-cross {
+  from {
+    translate: calc(100vw - 9px) 0;
+  }
+  to {
+    translate: -18px 0;
+  }
+}
+@keyframes mv-cross-back {
+  from {
+    translate: -9px 0;
+  }
+  to {
+    translate: 100vw 0;
   }
 }
 @keyframes mv-stamp {
@@ -68,14 +427,6 @@
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes mv-ring {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
-  }
-  to {
-    box-shadow: 0 0 0 14px transparent;
   }
 }
 

@@ -78,15 +78,26 @@ function toast(t, action, ms = 3500) {
     b.textContent = action.label;
     b.addEventListener('click', (e) => {
       e.stopPropagation();
-      x.remove();
+      toastOff(x, true);
       action.run();
     });
     x.appendChild(b);
     x.classList.add('has-action');
   }
   document.body.appendChild(x);
+  // It is printed out of the edge nearest to it: up from the tab bar, or, over a sheet, down from
+  // the top. (Asked of the page, not measured: that would lay it all out during the tap.)
+  if ($('.modal-backdrop')) x.classList.add('high');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => x.remove(), action ? Math.max(ms, 5000) : ms);
+  toastTimer = setTimeout(() => toastOff(x), action ? Math.max(ms, 5000) : ms);
+}
+// A message leaves the way a ticket does: its stub torn off when that was tapped, or the whole
+// of it back into the slot.
+function toastOff(x, torn = false) {
+  if (mvCalm() || !x.isConnected) return x.remove();
+  x.inert = true;
+  x.classList.add(torn ? 'torn' : 'gone');
+  setTimeout(() => x.remove(), 260);
 }
 // The five most popular sights of a city, for "Save the top 5".
 function topFive(cid) {
