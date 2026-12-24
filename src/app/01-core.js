@@ -341,6 +341,8 @@ function mergeMore(m) {
 }
 // Places or words have arrived: whatever is already typed looks again.
 function typedAgain() {
+  // The names people use for a city ("المدينة المنورة") come with the words: read them again.
+  cityCalls = null;
   // A map already being searched looks through the new words too.
   if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
   // Adding a city, typed by its own name ("Roma"): look again.
