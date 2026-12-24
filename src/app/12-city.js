@@ -368,9 +368,56 @@ const landUrl = (country) => {
   const slug = countrySlug(country);
   return typeof LAND === 'string' ? `${LAND}${slug}.svg` : LAND[slug];
 };
+// Drawing all those lines takes a slow phone a while, so the page draws first without them. Then each
+// pattern is made into a small picture, once, and every later drawing of a page has it from the start.
+const landPics = {}; // slug: { style, img }, or the promise of it
+let landTimer = 0;
 function landHtml(countries) {
   const list = [...new Set(countries)].filter(Boolean).slice(0, 4);
-  return `<span class="land" aria-hidden="true">${list.map((n) => `<i style="background-image:url(&quot;${landUrl(n)}&quot;)"></i>`).join('')}</span>`;
+  if (list.some((n) => !landPics[countrySlug(n)]?.style) && !landTimer)
+    landTimer = setTimeout(landFill, 150);
+  return `<span class="land" aria-hidden="true">${list
+    .map((n) => {
+      const slug = countrySlug(n),
+        style = landPics[slug]?.style;
+      return `<i data-land="${esc(slug)}"${style ? ` style="${esc(style)}"` : ''}></i>`;
+    })
+    .join('')}</span>`;
+}
+function landFill() {
+  landTimer = 0;
+  for (const i of $$('.land i:not([style])')) {
+    const slug = i.dataset.land;
+    Promise.resolve((landPics[slug] ??= landPic(slug))).then((p) => {
+      if (!p) return delete landPics[slug];
+      i.style.cssText = p.style;
+      i.classList.add('land-in');
+    });
+  }
+}
+async function landPic(slug) {
+  try {
+    const svg = new Image();
+    svg.src = landUrl(slug);
+    await svg.decode();
+    const k = Math.min(3, Math.max(1, window.devicePixelRatio || 1)),
+      cv = document.createElement('canvas');
+    cv.width = Math.round(svg.width * k);
+    cv.height = Math.round(svg.height * k);
+    cv.getContext('2d').drawImage(svg, 0, 0, cv.width, cv.height);
+    const url = URL.createObjectURL(await new Promise((ok) => cv.toBlob(ok))),
+      img = new Image();
+    img.src = url;
+    await img.decode();
+    // The picture is held on to, so it stays ready to show.
+    return (landPics[slug] = {
+      style: `background-image:url(${url});background-size:${svg.width}px ${svg.height}px`,
+      img,
+    });
+  } catch {
+    // No signal: plain paper this time.
+    return null;
+  }
 }
 function citySkyline(c) {
   if (!c.skyline) return '';

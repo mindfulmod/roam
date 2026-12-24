@@ -23,6 +23,16 @@
     opacity: 0.26;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .land-in {
+    animation: land-in 0.5s ease-out;
+  }
+}
+@keyframes land-in {
+  from {
+    opacity: 0;
+  }
+}
 .tc-foot {
   z-index: 0;
 }

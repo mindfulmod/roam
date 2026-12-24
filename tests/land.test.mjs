@@ -71,15 +71,17 @@ test('covers carry their countries, and words keep their contrast over any line'
       ['#/country/portugal', ['portugal']],
     ]) {
       await go(page, hash);
-      await page.waitForSelector('.land i');
+      await page.waitForFunction(() => {
+        const l = [...document.querySelectorAll('.land i')];
+        return l.length && l.every((i) => i.style.backgroundImage.includes('blob:'));
+      });
       const got = await page.evaluate(async () => {
         const land = document.querySelector('.land'),
           box = land.parentElement,
-          urls = [...land.children].map((i) => /url\("(.+)"\)/.exec(i.style.backgroundImage)[1]),
+          lands = [...land.children].map((i) => i.dataset.land),
           lit = [...box.querySelectorAll('p, .eyebrow, small')].filter((e) => e.innerText);
         return {
-          urls,
-          ok: await Promise.all(urls.map((u) => fetch(u).then((r) => r.ok))),
+          lands,
           opacity: Number(getComputedStyle(land).opacity),
           paper: getComputedStyle(document.documentElement).getPropertyValue('--white').trim(),
           words: lit.map((e) => getComputedStyle(e).color),
@@ -91,11 +93,7 @@ test('covers carry their countries, and words keep their contrast over any line'
           ),
         };
       });
-      assert.deepEqual(
-        got.urls.map((u) => /([^/]+)\.svg$/.exec(u)[1]),
-        want,
-      );
-      assert.ok(got.ok.every(Boolean), hash);
+      assert.deepEqual(got.lands, want);
       assert.equal(got.hit, false, 'the pattern takes no taps');
       const white = rgb(got.paper.length === 4 ? got.paper.replace(/[^#]/g, '$&$&') : got.paper);
       for (const ink of Object.values(INKS)) {
