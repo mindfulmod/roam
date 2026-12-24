@@ -303,6 +303,10 @@ for (const id of meta.cityOrder) {
     for (const [k, v] of Object.entries(l.p || {}))
       if (!ph.phrases.includes(k) || !Array.isArray(v) || !v[0])
         err(`phrases ${code}.${k}: unknown word or empty`);
+    // A line worth knowing about a word we teach (src/words.js).
+    for (const [k, v] of Object.entries(l.n || {}))
+      if (!['hello', 'thanks', 'sorry', 'no'].includes(k) || !l.p[k] || !v || v.length > 60)
+        err(`phrases ${code}.n.${k}: a short line about a word we teach`);
   }
   for (const [where, codes] of [...Object.entries(ph.countries), ...Object.entries(ph.cities)]) {
     if (!used.has(where) && !countryOf[where]) err(`phrases: "${where}" is no country or city`);
