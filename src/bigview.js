@@ -232,7 +232,7 @@ function huHtml() {
       ? ''
       : `<p class="hu-off">${icon('kept')}No signal. This screen and your tickets still work</p>`;
   if (!e)
-    return `<div class="hu" id="hu">${top}<div class="hu-main"><h1 class="hu-title">Nothing next</h1><p class="hu-sub">The rest of today is yours</p></div>${off}</div>`;
+    return `<div class="hu" id="hu">${top}<div class="hu-main"><h1 class="hu-title">Nothing next</h1><p class="hu-sub">The rest of today is yours</p>${hrBtn('hu-hear')}</div>${off}</div>`;
   const say = huSay(e, mins, here),
     far = e.far || e.at >= 1440,
     t = huTicket(e, dates.today),
@@ -262,7 +262,7 @@ function huHtml() {
     .map((s) => `<p class="hu-sub">${esc(s)}</p>`)
     .join(
       '',
-    )}</div>${ticket}${huBringHtml(e, say, mins, dates.today)}<div id="hu-way">${huWayHtml(e)}</div>${then ? `<p class="hu-then">Then ${esc(then)}</p>` : ''}${off}${acts ? `<div class="hu-acts">${acts}</div>` : ''}</div>`;
+    )}${hrBtn('hu-hear')}</div>${ticket}${huBringHtml(e, say, mins, dates.today)}<div id="hu-way">${huWayHtml(e)}</div>${then ? `<p class="hu-then">Then ${esc(then)}</p>` : ''}${off}${acts ? `<div class="hu-acts">${acts}</div>` : ''}</div>`;
 }
 function renderBigView() {
   headerActive('trip');

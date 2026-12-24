@@ -72,6 +72,7 @@ working with no signal.
   stay. Marks are per day in `tr-bring`, and past days are dropped.
 
 - **Big view** (`src/bigview.js`): Next up on the whole screen, to read at arm's length: docs/big-view.md.
+- **Hear it** (`src/hear.js`): the same, said out loud on one tap: docs/hear.md.
 
 The icon on the home screen opens on Today during a trip: docs/home-screen.md.
 

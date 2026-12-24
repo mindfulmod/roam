@@ -215,7 +215,17 @@ function brMissing() {
         id === `ticket-${x.of}` &&
         tkList().some((t) => t.place === x.of && (!t.day || t.day === day));
       if (!kept)
-        out.push({ day, id, t: tlStr(x.t, 60), ico: x.ico, for: tlStr(x.for, 120), of: x.of });
+        out.push({
+          day,
+          id,
+          t: tlStr(x.t, 60),
+          ico: x.ico,
+          for: tlStr(x.for, 120),
+          of: x.of,
+          own: Object.values(d.own || {})
+            .flat()
+            .includes(id),
+        });
     }
   }
   return out;

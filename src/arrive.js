@@ -6,8 +6,9 @@
 // the trip's Today card. It sits in the city's detail file, so the trip's offline copy keeps it.
 //
 // Data: data/arrival.json cities{id:{hubs:[{code?, name, kind, ways:[{by, to, line?, min:[a,b],
-// cost:[a,b], easy?, note?, then?}] (then: the next leg of the way above it), url}], card?, watch?}}, attached as c.arrive by build.mjs.
-// Costs are in the city's own currency, rounded; times in minutes. Rough, not quotes.
+// cost?:[a,b], easy?, note?, then?}] (then: the next leg of the way above it), url}], card?, watch?}}, attached as c.arrive by build.mjs.
+// Costs are in the city's own currency, rounded; times in minutes. Rough, not quotes. A way whose
+// fare could not be confirmed, or goes stale within weeks, has no cost, and the card says so.
 
 const AR_ICON = {
   train: 'train',
@@ -44,6 +45,7 @@ function arTime([a, b]) {
 }
 // "¥330", "¥970–1,490", "free", plus your own money underneath when it differs.
 function arCost(r, cur) {
+  if (!r) return { local: '', home: '' };
   if (!r[1]) return { local: 'Free', home: '' };
   return { local: mnRange(r, cur), home: mnHomeRange(r, cur) };
 }
@@ -52,8 +54,8 @@ function arWay(w, cur, solo) {
   if (solo && w.easy) w = { ...w, easy: false };
   const k = arCost(w.cost, cur),
     word = AR_WORD[w.by] || w.by;
-  const label = `${word}${w.line ? ': ' + w.line : ''} to ${w.to}, ${arTime(w.min)}, ${k.local}${w.easy ? ', the easy way' : ''}`;
-  return `<li class="ar-way${w.easy ? ' easy' : ''}${w.then ? ' then' : ''}" aria-label="${esc((w.then ? 'Then ' : '') + label)}"><span class="ar-by" title="${esc(word)}">${icon(AR_ICON[w.by] || 'route')}</span><span class="ar-what"><b>${esc(w.line || word)}${w.easy ? `<span class="ar-easy" title="The easy way">${icon('star')}</span>` : ''}</b><span>${icon('arrow')}${esc(w.to)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ''}</span><span class="ar-tc"><span class="ar-time">${icon('clock')}${esc(arTime(w.min))}</span><span class="ar-cost"><b>${esc(k.local)}</b>${k.home ? `<small>${esc(k.home)}</small>` : ''}</span></span></li>`;
+  const label = `${word}${w.line ? ': ' + w.line : ''} to ${w.to}, ${arTime(w.min)}${k.local ? `, ${k.local}` : ''}${w.easy ? ', the easy way' : ''}`;
+  return `<li class="ar-way${w.easy ? ' easy' : ''}${w.then ? ' then' : ''}" aria-label="${esc((w.then ? 'Then ' : '') + label)}"><span class="ar-by" title="${esc(word)}">${icon(AR_ICON[w.by] || 'route')}</span><span class="ar-what"><b>${esc(w.line || word)}${w.easy ? `<span class="ar-easy" title="The easy way">${icon('star')}</span>` : ''}</b><span>${icon('arrow')}${esc(w.to)}</span>${w.note ? `<small>${esc(w.note)}</small>` : ''}</span><span class="ar-tc"><span class="ar-time">${icon('clock')}${esc(arTime(w.min))}</span>${k.local ? `<span class="ar-cost"><b>${esc(k.local)}</b>${k.home ? `<small>${esc(k.home)}</small>` : ''}</span>` : ''}</span></li>`;
 }
 
 function arHub(h, cur, open) {
@@ -81,6 +83,9 @@ function arriveHtml(c, today = false) {
     key = [
       ways.some((w) => w.easy) && `${icon('star')} the easy way`,
       paid && 'rough fares, each',
+      paid &&
+        a.hubs.some((h) => h.ways.some((w) => !w.cost)) &&
+        'no fare where we could not confirm one',
       `checked ${esc(AR_CHECKED)}`,
     ].filter(Boolean);
   if (!key[0].startsWith('<')) key[0] = key[0][0].toUpperCase() + key[0].slice(1);

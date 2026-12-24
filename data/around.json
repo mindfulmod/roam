@@ -2866,6 +2866,457 @@
       "taxi": [150, 300],
       "tip": "Light rail circles the harbour; YouBike stands are everywhere.",
       "url": "https://en.wikivoyage.org/wiki/Kaohsiung#Get_around"
+    },
+    "cairo": {
+      "pay": [
+        ["cash", "Cash for metro tickets and taxis"],
+        ["app", "Uber or Careem: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "tip": "The metro skips the traffic. Its middle cars are for women. For the pyramids, go by app car.",
+      "url": "https://en.wikivoyage.org/wiki/Cairo#Get_around"
+    },
+    "antalya": {
+      "pay": [
+        ["tap", "Bank card tap on trams and buses"],
+        ["ic", "AntalyaKart, a little cheaper"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber (calls taxis)", "taxi"]
+      ],
+      "last": "Airport tram ~00:05",
+      "tip": "The old town is for walking. Trams run along the top of it; buses go to the beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Antalya#Get_around"
+    },
+    "izmir": {
+      "pay": [["ic", "İzmirim Kart"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber (calls taxis)", "taxi"]
+      ],
+      "last": "Airport train ~00:51",
+      "tip": "Ferries cross the bay for the price of a bus. The seafront Kordon is a flat walk.",
+      "url": "https://en.wikivoyage.org/wiki/İzmir#Get_around"
+    },
+    "bali": {
+      "pay": [
+        ["cash", "Cash for drivers and small shops"],
+        ["app", "Grab or Gojek: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"]
+      ],
+      "tip": "No trains and few buses: go by app car, or hire a driver for the day. Allow extra time for traffic.",
+      "url": "https://en.wikivoyage.org/wiki/Bali#Get_around"
+    },
+    "jakarta": {
+      "pay": [
+        ["ic", "E-money card from a bank or shop"],
+        ["app", "Grab or Gojek: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"],
+        ["Blue Bird", "taxi"]
+      ],
+      "tip": "The MRT runs down the main avenue. Buses in their own lanes beat the traffic; a car often does not.",
+      "url": "https://en.wikivoyage.org/wiki/Jakarta#Get_around",
+      "src": "https://www.beritajakarta.id/en/read/154429/transjakarta-sets-rp15000-fare-for-blok-msoekarno-hatta-airport-route-starting-sept-1"
+    },
+    "guangzhou": {
+      "pay": [
+        ["app", "Alipay or WeChat ride code"],
+        ["cash", "Tokens from machines"]
+      ],
+      "apps": [
+        ["Amap", "map"],
+        ["Apple Maps", "map"],
+        ["DiDi (in Alipay)", "taxi"]
+      ],
+      "ride": [2, 10],
+      "tip": "Line 3 is packed at rush hour. Google Maps is blocked, so use Amap.",
+      "url": "https://en.wikivoyage.org/wiki/Guangzhou#Get_around"
+    },
+    "shenzhen": {
+      "pay": [
+        ["app", "Alipay or WeChat ride code"],
+        ["cash", "Tokens from machines"]
+      ],
+      "apps": [
+        ["Amap", "map"],
+        ["Apple Maps", "map"],
+        ["DiDi (in Alipay)", "taxi"]
+      ],
+      "tip": "The metro meets the Hong Kong border at Futian and Luohu. Google Maps is blocked, so use Amap.",
+      "url": "https://en.wikivoyage.org/wiki/Shenzhen#Get_around"
+    },
+    "hangzhou": {
+      "pay": [
+        ["app", "Alipay or WeChat ride code"],
+        ["cash", "Tokens from machines"]
+      ],
+      "apps": [
+        ["Amap", "map"],
+        ["Apple Maps", "map"],
+        ["DiDi (in Alipay)", "taxi"]
+      ],
+      "tip": "Walk or cycle by West Lake; boats cross it. Google Maps is blocked, so use Amap.",
+      "url": "https://en.wikivoyage.org/wiki/Hangzhou#Get_around"
+    },
+    "xian": {
+      "pay": [
+        ["app", "Alipay or WeChat ride code"],
+        ["cash", "Tokens from machines"]
+      ],
+      "apps": [
+        ["Amap", "map"],
+        ["Apple Maps", "map"],
+        ["DiDi (in Alipay)", "taxi"]
+      ],
+      "tip": "Line 2 runs under the walls to the Bell Tower. Google Maps is blocked, so use Amap.",
+      "url": "https://en.wikivoyage.org/wiki/Xi'an#Get_around"
+    },
+    "riyadh": {
+      "pay": [
+        ["tap", "Bank card tap at metro gates"],
+        ["app", "Darb app tickets"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "ride": [4, 4],
+      "last": "Metro ~00:00",
+      "tip": "The metro is new, cool and cheap. It starts late on Fridays; use an app car for the rest.",
+      "url": "https://en.wikivoyage.org/wiki/Riyadh#Get_around"
+    },
+    "geneva": {
+      "pay": [
+        ["pass", "Free with your hotel transport card"],
+        ["cash", "Machines take cards and coins"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["TPG", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [3, 3],
+      "tip": "The yellow lake boats (mouettes) are part of the same ticket.",
+      "url": "https://en.wikivoyage.org/wiki/Geneva#Get_around"
+    },
+    "pisa": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "San Rossore station is much closer to the tower than Centrale, about 5 minutes on foot.",
+      "url": "https://en.wikivoyage.org/wiki/Pisa#Get_around"
+    },
+    "johannesburg": {
+      "pay": [
+        ["tap", "Bank card tap on the Gautrain"],
+        ["app", "Uber or Bolt: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "last": "Airport train 20:30",
+      "tip": "Use an app car door to door after dark, even for short hops. The Gautrain is quick by day.",
+      "url": "https://en.wikivoyage.org/wiki/Johannesburg#Get_around",
+      "src": "https://www.gautrain.co.za/commuter/generalinformation?tab=4"
+    },
+    "chennai": {
+      "pay": [
+        ["app", "Metro QR tickets"],
+        ["ic", "Metro smart card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"],
+        ["Rapido", "taxi"]
+      ],
+      "last": "Metro ~23:00",
+      "tip": "The metro has air conditioning. Book auto rickshaws in an app and skip the haggling.",
+      "url": "https://en.wikivoyage.org/wiki/Chennai#Get_around"
+    },
+    "kolkata": {
+      "pay": [
+        ["cash", "Tokens at metro stations"],
+        ["ic", "Metro smart card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"]
+      ],
+      "tip": "The metro is the quick way north to south. Ferries cross to Howrah for a few rupees.",
+      "url": "https://en.wikivoyage.org/wiki/Kolkata#Get_around"
+    },
+    "heraklion": {
+      "pay": [["cash", "Tickets from machines, dearer on board"]],
+      "apps": [["Google Maps", "map"]],
+      "ride": [1.2, 2],
+      "last": "City bus ~00:30",
+      "tip": "The centre is a walk. Buses to Knossos leave from the centre; long-distance ones from by the port.",
+      "url": "https://en.wikivoyage.org/wiki/Heraklion#Get_around"
+    },
+    "rhodes": {
+      "pay": [
+        ["tap", "Bank card tap on buses"],
+        ["cash", "Cash on RODA buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber (calls taxis)", "taxi"]
+      ],
+      "ride": [2.5, 3.5],
+      "tip": "The old town is for walking. West coast buses are RODA; Faliraki and Lindos are KTEL.",
+      "url": "https://en.wikivoyage.org/wiki/Rhodes#Get_around"
+    },
+    "ibiza": {
+      "pay": [["cash", "Cash to the bus driver"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Buses link the towns and big beaches. For quiet coves you need a car or scooter.",
+      "url": "https://en.wikivoyage.org/wiki/Ibiza#Get_around"
+    },
+    "catania": {
+      "pay": [["cash", "Tickets at tobacconists and machines"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [1, 1],
+      "tip": "The centre is a walk. For Etna, a morning bus leaves from by Centrale station.",
+      "url": "https://en.wikivoyage.org/wiki/Catania#Get_around"
+    },
+    "casablanca": {
+      "pay": [["cash", "Cash dirhams for red petit taxis"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "tip": "Red petit taxis have a meter: ask for it. Trams run from Casa Voyageurs to the centre and the beach.",
+      "url": "https://en.wikivoyage.org/wiki/Casablanca#Get_around"
+    },
+    "mykonos": {
+      "pay": [["cash", "Cash on KTEL buses and in taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Two bus stations: Fabrika for the south beaches, Old Port for the north. Taxis are few in summer.",
+      "url": "https://en.wikivoyage.org/wiki/Mykonos#Get_around"
+    },
+    "tromso": {
+      "pay": [
+        ["app", "Svipper app tickets"],
+        ["cash", "From the driver, 20 kr more"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "ride": [50, 70],
+      "pass": ["24 hours", 140],
+      "tip": "The centre is a walk. Bus 26 crosses the bridge towards the cable car.",
+      "url": "https://en.wikivoyage.org/wiki/Tromsø#Get_around"
+    },
+    "ponta-delgada": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "tip": "The town is a walk. For the lakes and Furnas you need a car or a day tour.",
+      "url": "https://en.wikivoyage.org/wiki/Ponta_Delgada#Get_around"
+    },
+    "plovdiv": {
+      "pay": [["cash", "Mostly walking; cash on buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The main street and old town are car-free. The old town is steep and cobbled: wear flat shoes.",
+      "url": "https://en.wikivoyage.org/wiki/Plovdiv#Get_around"
+    },
+    "funchal": {
+      "pay": [
+        ["ic", "Giro card, cheaper than cash"],
+        ["cash", "Cash to the driver"],
+        ["no", "No bank card tap on buses"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [1.45, 2],
+      "tip": "Hills are steep: ride the cable car or bus up to Monte and walk down.",
+      "url": "https://en.wikivoyage.org/wiki/Funchal#Get_around"
+    },
+    "inverness": {
+      "pay": [["tap", "Bank card tap on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The centre is a walk. Buses run along Loch Ness to Urquhart Castle.",
+      "url": "https://en.wikivoyage.org/wiki/Inverness#Get_around"
+    },
+    "wroclaw": {
+      "pay": [
+        ["tap", "Bank card tap at machines on board"],
+        ["no", "No cash on board"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Jakdojade", "map"],
+        ["Uber", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [3.2, 5.2],
+      "tip": "Your bank card is your ticket: show the same card to the inspector.",
+      "url": "https://en.wikivoyage.org/wiki/Wrocław#Get_around",
+      "src": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+    },
+    "san-juan": {
+      "pay": [
+        ["cash", "Cash for taxis"],
+        ["app", "Uber: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Old San Juan is a walk, on hilly cobbles. Fixed taxi fares cover the visitor areas.",
+      "url": "https://en.wikivoyage.org/wiki/San_Juan_(Puerto_Rico)#Get_around"
+    },
+    "nha-trang": {
+      "pay": [
+        ["cash", "Cash dong for buses"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The beach and centre are a walk along the front. Grab is easy for the Cham towers and mud baths.",
+      "url": "https://en.wikivoyage.org/wiki/Nha_Trang#Get_around"
+    },
+    "mauritius": {
+      "pay": [["cash", "Cash, small notes, on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Yugo", "taxi"]
+      ],
+      "tip": "Buses stop early in the evening. A car, or a driver for the day, makes the island easy.",
+      "url": "https://en.wikivoyage.org/wiki/Mauritius#Get_around"
+    },
+    "belgrade": {
+      "pay": [["pass", "City buses and trams are free"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Yandex Go", "taxi"],
+        ["CarGo", "taxi"]
+      ],
+      "tip": "Just step on: no ticket needed. The fortress and Knez Mihailova are a walk.",
+      "url": "https://en.wikivoyage.org/wiki/Belgrade#Get_around"
+    },
+    "yogyakarta": {
+      "pay": [
+        ["cash", "Cash for becak and small shops"],
+        ["app", "Grab or Gojek: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Gojek", "taxi"]
+      ],
+      "tip": "Tugu station is at the top of Malioboro. Agree a becak fare before you sit down.",
+      "url": "https://en.wikivoyage.org/wiki/Yogyakarta#Get_around"
+    },
+    "cordoba": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The old lanes are too narrow for most cars. A bus runs out to Medina Azahara.",
+      "url": "https://en.wikivoyage.org/wiki/Córdoba_(city,_Spain)#Get_around"
+    },
+    "utrecht": {
+      "pay": [["tap", "Bank card tap on trains, trams, buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["9292", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The old town is a walk. Tap in and out with the same card.",
+      "url": "https://en.wikivoyage.org/wiki/Utrecht#Get_around"
+    },
+    "cardiff": {
+      "pay": [["tap", "Bank card tap on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The castle, arcades and stadium are a walk. Trains and buses run to the Bay.",
+      "url": "https://en.wikivoyage.org/wiki/Cardiff#Get_around"
+    },
+    "galway": {
+      "pay": [["cash", "Mostly walking; coins on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["FreeNow", "taxi"]
+      ],
+      "tip": "The centre is small and car-free. Day tours to the Cliffs and Connemara leave from by the station.",
+      "url": "https://en.wikivoyage.org/wiki/Galway#Get_around"
+    },
+    "lucerne": {
+      "pay": [
+        ["pass", "Swiss Travel Pass: buses and boats"],
+        ["cash", "Machines take bank cards"]
+      ],
+      "apps": [
+        ["SBB Mobile", "map"],
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Boats leave from right outside the station. Hotel guests get a card for free local buses.",
+      "url": "https://en.wikivoyage.org/wiki/Lucerne#Get_around"
+    },
+    "colmar": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The old town is a walk. Buses to the wine villages are few on Sundays.",
+      "url": "https://en.wikivoyage.org/wiki/Colmar#Get_around"
+    },
+    "annecy": {
+      "pay": [["cash", "Mostly walking"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Old town and lake are a walk. Hire a bike for the flat lakeside path.",
+      "url": "https://en.wikivoyage.org/wiki/Annecy#Get_around"
+    },
+    "siena": {
+      "pay": [
+        ["cash", "Mostly walking"],
+        ["tap", "Bank card tap on buses"]
+      ],
+      "apps": [["Google Maps", "map"]],
+      "tip": "No cars in the old town, and it is steep. The bus from Florence stops nearer than the train.",
+      "url": "https://en.wikivoyage.org/wiki/Siena#Get_around"
     }
   }
 }

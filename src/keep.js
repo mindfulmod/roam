@@ -16,7 +16,7 @@
 const KP_CARRY = /^(tr-|roam-|rm-door:)[\w:.-]{0,80}$/;
 // Only this browser's own business: marks of what it has fetched, asked or saved.
 const KP_STAYS =
-  /^tr-(homescreen|bigview-loc|offline-v1|home-visit|air-fc|wx-fc|kept|changed|bad:.*)$/;
+  /^tr-(homescreen|bigview-loc|hear-tip|offline-v1|home-visit|air-fc|wx-fc|kept|changed|bad:.*)$/;
 const KP_NOTE = 'tr-kept'; // { at, worth, no, n }: the last copy saved, and "Not now"
 const KP_DB = 'tandem-copies';
 const KP_ID = /^t[a-z0-9]{6,30}$/;
