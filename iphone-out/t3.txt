@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: one file with every leave time, right in any time zone, and no booking numbers
+ok 1 - one file with every leave time, right in any time zone, and no booking numbers
+  ---
+  duration_ms: 12901.938888
+  type: 'test'
+  ...
+# Subtest: a moved time: Today says so, the next file has only that, the old one is named
+ok 2 - a moved time: Today says so, the next file has only that, the old one is named
+  ---
+  duration_ms: 7473.078358
+  type: 'test'
+  ...
+# Subtest: try one: a test 15 minutes ahead; nothing timed says what to do
+ok 3 - try one: a test 15 minutes ahead; nothing timed says what to do
+  ---
+  duration_ms: 4392.596688
+  type: 'test'
+  ...
+# Subtest: two tabs: what each one adds and takes out stays, notes of both too
+ok 4 - two tabs: what each one adds and takes out stays, notes of both too
+  ---
+  duration_ms: 10076.526089
+  type: 'test'
+  ...
+# Subtest: two tabs: a note box left open does not write old words over new ones
+ok 5 - two tabs: a note box left open does not write old words over new ones
+  ---
+  duration_ms: 7398.842407
+  type: 'test'
+  ...
+# Subtest: two tabs: a log open in both keeps the stops of both
+ok 6 - two tabs: a log open in both keeps the stops of both
+  ---
+  duration_ms: 3738.052151
+  type: 'test'
+  ...
+# Subtest: full storage: forecasts make room, then the bar says so until it is saved
+ok 7 - full storage: forecasts make room, then the bar says so until it is saved
+  ---
+  duration_ms: 4396.59415
+  type: 'test'
+  ...
+# Subtest: what this version does not know is kept, and comes back
+ok 8 - what this version does not know is kept, and comes back
+  ---
+  duration_ms: 2016.299914
+  type: 'test'
+  ...
+# Subtest: a plan that can not be read is set aside, and an earlier copy brings it back
+ok 9 - a plan that can not be read is set aside, and an earlier copy brings it back
+  ---
+  duration_ms: 4443.210241
+  type: 'test'
+  ...
+# Subtest: a copy holds everything but the sign-in, and brings it to a new phone
+ok 10 - a copy holds everything but the sign-in, and brings it to a new phone
+  ---
+  duration_ms: 11145.694424
+  type: 'test'
+  ...
+# Subtest: pictures that can not be read are said, not passed over
+ok 11 - pictures that can not be read are said, not passed over
+  ---
+  duration_ms: 2033.03057
+  type: 'test'
+  ...
+# Subtest: adding a copy changes nothing newer here; Undo takes it out again
+ok 12 - adding a copy changes nothing newer here; Undo takes it out again
+  ---
+  duration_ms: 3475.618476
+  type: 'test'
+  ...
+# Subtest: swapping keeps what was here, pictures too, and no room changes nothing
+ok 13 - swapping keeps what was here, pictures too, and no room changes nothing
+  ---
+  duration_ms: 3975.349341
+  type: 'test'
+  ...
+# Subtest: an older plan-only backup swaps the plan and leaves tickets and log alone
+ok 14 - an older plan-only backup swaps the plan and leaves tickets and log alone
+  ---
+  duration_ms: 2830.899373
+  type: 'test'
+  ...
+# Subtest: earlier copies: made on opening, thinned out, offered on an empty Trip page, deletable
+ok 15 - earlier copies: made on opening, thinned out, offered on an empty Trip page, deletable
+  ---
+  duration_ms: 2581.460383
+  type: 'test'
+  ...
+# Subtest: the reminder: only once there is something to lose, and it takes no for an answer
+not ok 16 - the reminder: only once there is something to lose, and it takes no for an answer
+  ---
+  duration_ms: 2737.865648
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/keep.test.mjs:435:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /only on this/. Input:
+    
+    'Save a copy of your tripSafari can clear it if you don’t open it for a week.Save a copyNot now'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Save a copy of your tripSafari can clear it if you don’t open it for a week.Save a copyNot now'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/keep.test.mjs:446:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: taking a friend's trip over your own can be undone
+ok 17 - taking a friend's trip over your own can be undone
+  ---
+  duration_ms: 2084.377169
+  type: 'test'
+  ...
+# Subtest: city Money card: a day in yen and in dollars, tipping, price check
+ok 18 - city Money card: a day in yen and in dollars, tipping, price check
+  ---
+  duration_ms: 5950.203617
+  type: 'test'
+  ...
+# Subtest: no conversion when the money is your own
+ok 19 - no conversion when the money is your own
+  ---
+  duration_ms: 5101.233885
+  type: 'test'
+  ...
+# Subtest: price check says long amounts short and fits a small phone
+not ok 20 - price check says long amounts short and fits a small phone
+  ---
+  duration_ms: 4483.818899
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/money.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'no sideways scroll at 360px'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/money.test.mjs:82:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: day costs: rials short, CFP francs by code, a counted park fee named
+ok 21 - day costs: rials short, CFP francs by code, a counted park fee named
+  ---
+  duration_ms: 5547.712221
+  type: 'test'
+  ...
+# Subtest: before the trip: no spending line
+ok 22 - before the trip: no spending line
+  ---
+  duration_ms: 3759.390447
+  type: 'test'
+  ...
+# Subtest: on the trip: note a spend, see it against the plan, undo a removal
+ok 23 - on the trip: note a spend, see it against the plan, undo a removal
+  ---
+  duration_ms: 6894.821474
+  type: 'test'
+  ...
+# Subtest: a hostile stored entry is dropped, not drawn
+ok 24 - a hostile stored entry is dropped, not drawn
+  ---
+  duration_ms: 3993.457602
+  type: 'test'
+  ...
+# Subtest: today: what now, I am here and help sit in thumb reach above the tab bar
+ok 25 - today: what now, I am here and help sit in thumb reach above the tab bar
+  ---
+  duration_ms: 4557.56342
+  type: 'test'
+  ...
+# Subtest: sheets: a round Close waits at the bottom once scrolled, and closes the sheet
+ok 26 - sheets: a round Close waits at the bottom once scrolled, and closes the sheet
+  ---
+  duration_ms: 4539.531023
+  type: 'test'
+  ...
+# Subtest: map: overview, street detail and near me sit low on the right
+ok 27 - map: overview, street detail and near me sit low on the right
+  ---
+  duration_ms: 1936.000043
+  type: 'test'
+  ...
+# Subtest: today dock: labels fit at 320/360px, a toast clears it, short screens keep it in the card
+not ok 28 - today dock: labels fit at 320/360px, a toast clears it, short screens keep it in the card
+  ---
+  duration_ms: 6725.178373
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/reach.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    labels fit at 360px
+    + actual - expected
+    
+    + [
+    +   "I'm here"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "I'm here"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/reach.test.mjs:94:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a shared trip from the plan: the phone’s log moves in, a friend is invited and joins
+ok 29 - a shared trip from the plan: the phone’s log moves in, a friend is invited and joins
+  ---
+  duration_ms: 9305.539515
+  type: 'test'
+  ...
+# Subtest: a slow phone: shared trips are asked for at once, and kept for the code that reads them
+ok 30 - a slow phone: shared trips are asked for at once, and kept for the code that reads them
+  ---
+  duration_ms: 3329.611518
+  type: 'test'
+  ...
+# Subtest: two phones: taps at one place are one visit, no signal waits, a lost answer never doubles
+ok 31 - two phones: taps at one place are one visit, no signal waits, a lost answer never doubles
+  ---
+  duration_ms: 5628.952508
+  type: 'test'
+  ...
+# Subtest: suggestions, “I wasn’t there”, photos hidden from viewers, and others’ words as text
+ok 32 - suggestions, “I wasn’t there”, photos hidden from viewers, and others’ words as text
+  ---
+  duration_ms: 6726.100318
+  type: 'test'
+  ...
+# Subtest: catching up from photos on a shared trip: photos join a friend’s stop, the rest become yours
+ok 33 - catching up from photos on a shared trip: photos join a friend’s stop, the rest become yours
+  ---
+  duration_ms: 5810.234353
+  type: 'test'
+  ...
+# Subtest: a refused change stays in sight, signing out warns about unsent changes, leaving a trip
+ok 34 - a refused change stays in sight, signing out warns about unsent changes, leaving a trip
+  ---
+  duration_ms: 5165.133653
+  type: 'test'
+  ...
+# Subtest: an invite link made from a trip: the new friend joins Tandem Roads and finds the trip waiting
+ok 35 - an invite link made from a trip: the new friend joins Tandem Roads and finds the trip waiting
+  ---
+  duration_ms: 3112.338861
+  type: 'test'
+  ...
+# Subtest: photos on a group trip: one tap from Today joins a friend’s visit by time, a new place works with no signal
+not ok 36 - photos on a group trip: one tap from Today joins a friend’s visit by time, a new place works with no signal
+  ---
+  duration_ms: 31859.131627
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/together.test.mjs:618:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('.modal .sn-where') to be visible
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/together.test.mjs:651:11)
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 32
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108681.566154

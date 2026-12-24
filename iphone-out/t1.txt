@@ -1,0 +1,1150 @@
+TAP version 13
+# Subtest: every screen opens on a phone without errors or sideways scrolling
+ok 1 - every screen opens on a phone without errors or sideways scrolling
+  ---
+  duration_ms: 25098.05831
+  type: 'test'
+  ...
+# Subtest: every screen opens on a desktop without errors
+ok 2 - every screen opens on a desktop without errors
+  ---
+  duration_ms: 19865.553017
+  type: 'test'
+  ...
+# Subtest: a first visit opens on six mood pictures; one tap shows cities that fit, and no made-up count waits
+ok 3 - a first visit opens on six mood pictures; one tap shows cities that fit, and no made-up count waits
+  ---
+  duration_ms: 1892.659746
+  type: 'test'
+  ...
+# Subtest: save a place, see it in Saved, add its city to the trip, and it survives a reload
+ok 4 - save a place, see it in Saved, add its city to the trip, and it survives a reload
+  ---
+  duration_ms: 2551.113509
+  type: 'test'
+  ...
+# Subtest: "Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop
+ok 5 - "Add places" on a trip stop opens a quick list of the city in place, and saving there fills the stop
+  ---
+  duration_ms: 1811.115673
+  type: 'test'
+  ...
+# Subtest: hostile text in saved notes, stays and lists is shown as text on every screen
+ok 6 - hostile text in saved notes, stays and lists is shown as text on every screen
+  ---
+  duration_ms: 18708.728829
+  type: 'test'
+  ...
+# Subtest: unreadable saved data falls back to a fresh start
+ok 7 - unreadable saved data falls back to a fresh start
+  ---
+  duration_ms: 9125.026483
+  type: 'test'
+  ...
+# Subtest: hostile text in the address bar is shown as text
+ok 8 - hostile text in the address bar is shown as text
+  ---
+  duration_ms: 5364.912343
+  type: 'test'
+  ...
+# Subtest: hostile text inside a shared trip link is shown as text
+ok 9 - hostile text inside a shared trip link is shown as text
+  ---
+  duration_ms: 3241.233852
+  type: 'test'
+  ...
+# Subtest: hostile text typed into search boxes is shown as text
+ok 10 - hostile text typed into search boxes is shown as text
+  ---
+  duration_ms: 2860.970196
+  type: 'test'
+  ...
+# Subtest: hostile text in a trip backup file is shown as text after import
+ok 11 - hostile text in a trip backup file is shown as text after import
+  ---
+  duration_ms: 2893.290242
+  type: 'test'
+  ...
+# Subtest: logging a trip: the three flows work and typed text is shown as text
+ok 12 - logging a trip: the three flows work and typed text is shown as text
+  ---
+  duration_ms: 3288.41752
+  type: 'test'
+  ...
+# Subtest: logging your own trip: I am here, location, a place of your own, fix, undo, reload
+ok 13 - logging your own trip: I am here, location, a place of your own, fix, undo, reload
+  ---
+  duration_ms: 4548.882839
+  type: 'test'
+  ...
+# Subtest: logging photos: picked photos are shrunk on the phone, location dropped, five per stop
+ok 14 - logging photos: picked photos are shrunk on the phone, location dropped, five per stop
+  ---
+  duration_ms: 1863.640098
+  type: 'test'
+  ...
+# Subtest: catching up from photos: groups by time, joins a logged stop, asks where for the rest
+ok 15 - catching up from photos: groups by time, joins a logged stop, asks where for the rest
+  ---
+  duration_ms: 2203.564204
+  type: 'test'
+  ...
+# Subtest: your log becomes a story only you can see, with your photos and typed text as text
+ok 16 - your log becomes a story only you can see, with your photos and typed text as text
+  ---
+  duration_ms: 2214.020361
+  type: 'test'
+  ...
+# Subtest: with no signal the app still opens, and the log and the trip’s cities still work
+not ok 17 - with no signal the app still opens, and the log and the trip’s cities still work
+  ---
+  duration_ms: 2127.573346
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:615:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-philosophers-path.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-nanzen-ji.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-kyoto-railway-museum.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-torisoba-kyoto-ayam-ya-karasuma.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-ain-soph-journey-kyoto.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-yudofu-sagano.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-nishiki-warai-nishiki-honten.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-gion-tokuya.webp.',
+    +   'FetchEvent.respondWith received an error: TypeError: Load failed',
+    +   'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-hyotei.webp.'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    1: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-philosophers-path.webp.'
+    2: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    3: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-nanzen-ji.webp.'
+    4: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    5: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-kyoto-railway-museum.webp.'
+    6: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    7: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-torisoba-kyoto-ayam-ya-karasuma.webp.'
+    8: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    9: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-ain-soph-journey-kyoto.webp.'
+    10: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    11: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-yudofu-sagano.webp.'
+    12: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    13: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-nishiki-warai-nishiki-honten.webp.'
+    14: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    15: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-gion-tokuya.webp.'
+    16: 'FetchEvent.respondWith received an error: TypeError: Load failed'
+    17: 'Cannot load http: /127.0.0.1:36951/images/photos/kyoto-hyotei.webp.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/app.test.mjs:641:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the feed clears what needs you, and profile text a person typed is shown as text
+not ok 18 - the feed clears what needs you, and profile text a person typed is shown as text
+  ---
+  duration_ms: 201.703035
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:645:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/feed", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:646:16)
+  ...
+# Subtest: the ripple shows where a story led, and saving from a friend says so
+not ok 19 - the ripple shows where a story led, and saving from a friend says so
+  ---
+  duration_ms: 194.910041
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:689:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:690:16)
+  ...
+# Subtest: closing a place from the ripple strip keeps the scroll place
+not ok 20 - closing a place from the ripple strip keeps the scroll place
+  ---
+  duration_ms: 185.042813
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:723:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:724:16)
+  ...
+# Subtest: double-tapping a stop photo loves the stop; one tap still opens the photo
+not ok 21 - double-tapping a stop photo loves the stop; one tap still opens the photo
+  ---
+  duration_ms: 188.303579
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:773:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:774:16)
+  ...
+# Subtest: editing a story in place: reorder, hide, remove, add, undo, and typed text stays text
+not ok 22 - editing a story in place: reorder, hide, remove, add, undo, and typed text stays text
+  ---
+  duration_ms: 204.042939
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:793:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample/edit", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:794:16)
+  ...
+# Subtest: an after-trip poll marks the group’s pick on the story, and a where-next poll can be sent
+not ok 23 - an after-trip poll marks the group’s pick on the story, and a where-next poll can be sent
+  ---
+  duration_ms: 180.507489
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:856:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/feed", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:857:16)
+  ...
+# Subtest: city details load on demand: none on the home page, then the place sheet has its full text
+not ok 24 - city details load on demand: none on the home page, then the place sheet has its full text
+  ---
+  duration_ms: 189.071532
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:881:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:882:16)
+  ...
+# Subtest: a slow city shows its real header and grey placeholders, then the full page
+not ok 25 - a slow city shows its real header and grey placeholders, then the full page
+  ---
+  duration_ms: 174.73247
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:904:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:905:16)
+  ...
+# Subtest: a stop keeps love, want to go and comment in reach while its page scrolls
+not ok 26 - a stop keeps love, want to go and comment in reach while its page scrolls
+  ---
+  duration_ms: 184.742193
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:923:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:924:16)
+  ...
+# Subtest: friends with something new wear a ring in the feed, and opening their profile clears it
+not ok 27 - friends with something new wear a ring in the feed, and opening their profile clears it
+  ---
+  duration_ms: 189.878725
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:948:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/feed", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:949:16)
+  ...
+# Subtest: on a phone a story stop peeks at half height, then grows when scrolled
+not ok 28 - on a phone a story stop peeks at half height, then grows when scrolled
+  ---
+  duration_ms: 175.88205
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:970:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:971:16)
+  ...
+# Subtest: photo credits name the title, author, source, licence and our changes; MICHELIN is plain words
+not ok 29 - photo credits name the title, author, source, licence and our changes; MICHELIN is plain words
+  ---
+  duration_ms: 192.538469
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:990:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:991:16)
+  ...
+# Subtest: a place’s own-language name shows under its English one and can be searched
+not ok 30 - a place’s own-language name shows under its English one and can be searched
+  ---
+  duration_ms: 172.294349
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1011:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/kyoto", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1012:16)
+  ...
+# Subtest: logging: the whole map finds any place, and a guide place found there stays the guide place
+not ok 31 - logging: the whole map finds any place, and a guide place found there stays the guide place
+  ---
+  duration_ms: 210.582021
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1025:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/log", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1026:16)
+  ...
+# Subtest: the page refuses code it did not ship, and photos that fail still leave the gallery
+not ok 32 - the page refuses code it did not ship, and photos that fail still leave the gallery
+  ---
+  duration_ms: 177.284259
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1105:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/kyoto", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1106:16)
+  ...
+# Subtest: a one-day log reads as one day: no range, no plural, no day switcher, own orange
+not ok 33 - a one-day log reads as one day: no range, no plural, no day switcher, own orange
+  ---
+  duration_ms: 192.868823
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/trip", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1129:16)
+  ...
+# Subtest: a long trip reads well: short title, folded route, labels apart, long days listed short
+not ok 34 - a long trip reads well: short title, folded route, labels apart, long days listed short
+  ---
+  duration_ms: 175.370657
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1220:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1221:16)
+  ...
+# Subtest: on a wide screen, Play walks every stop and ends at the end, with the whole route
+not ok 35 - on a wide screen, Play walks every stop and ends at the end, with the whole route
+  ---
+  duration_ms: 178.413098
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1279:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1280:16)
+  ...
+# Subtest: a shared plan link added to your plan keeps its trip with friends, and one that replaces it does not
+not ok 36 - a shared plan link added to your plan keeps its trip with friends, and one that replaces it does not
+  ---
+  duration_ms: 197.150538
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1312:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1314:16)
+  ...
+# Subtest: a friend’s story ends with its places as pictures, each one tap from your list; two taps on a photo love it
+not ok 37 - a friend’s story ends with its places as pictures, each one tap from your list; two taps on a photo love it
+  ---
+  duration_ms: 175.831745
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1338:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1339:16)
+  ...
+# Subtest: on a short phone the tap-through never runs its words up under the map
+not ok 38 - on a short phone the tap-through never runs its words up under the map
+  ---
+  duration_ms: 181.117864
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1380:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample/tap", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1381:16)
+  ...
+# Subtest: plan something like this: a friend’s story becomes your plan, replaced or added, with undo
+not ok 39 - plan something like this: a friend’s story becomes your plan, replaced or added, with undo
+  ---
+  duration_ms: 180.297057
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1410:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1412:16)
+  ...
+# Subtest: the trip bar shows only where you pick places, and a failed photo shows no file name
+not ok 40 - the trip bar shows only where you pick places, and a failed photo shows no file name
+  ---
+  duration_ms: 213.233777
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1448:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/kyoto", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1449:16)
+  ...
+# Subtest: on a short phone, "I'm here" and both alternatives sit above the tab bar
+not ok 41 - on a short phone, "I'm here" and both alternatives sit above the tab bar
+  ---
+  duration_ms: 190.356373
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1475:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/log", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1476:16)
+  ...
+# Subtest: the world map list folds a country away, and switching city tabs keeps your place
+not ok 42 - the world map list folds a country away, and switching city tabs keeps your place
+  ---
+  duration_ms: 196.55142
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1498:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/map", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1499:16)
+  ...
+# Subtest: the map is kept between visits: same dots, your filter, and saves made elsewhere show
+not ok 43 - the map is kept between visits: same dots, your filter, and saves made elsewhere show
+  ---
+  duration_ms: 201.066685
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1541:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/map", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1542:16)
+  ...
+# Subtest: home stays light and keeps your place: capped rows, tabs and Back return where you were
+not ok 44 - home stays light and keeps your place: capped rows, tabs and Back return where you were
+  ---
+  duration_ms: 171.670946
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1571:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1572:16)
+  ...
+# Subtest: a city opened from a card or link starts at its top, and Back still keeps your place
+not ok 45 - a city opened from a card or link starts at its top, and Back still keeps your place
+  ---
+  duration_ms: 177.414151
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1607:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1612:18)
+  ...
+# Subtest: trip days fold to one line each, day 1 open, and a tick keeps your open days
+not ok 46 - trip days fold to one line each, day 1 open, and a tick keeps your open days
+  ---
+  duration_ms: 178.500733
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1651:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/trip", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1652:16)
+  ...
+# Subtest: places that did not fit a short stay fold to one line
+not ok 47 - places that did not fit a short stay fold to one line
+  ---
+  duration_ms: 202.853695
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1670:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/tokyo", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1671:16)
+  ...
+# Subtest: the phone map card steps to the next place by arrow or swipe
+not ok 48 - the phone map card steps to the next place by arrow or swipe
+  ---
+  duration_ms: 187.353115
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1689:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/map/tokyo", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1690:16)
+  ...
+# Subtest: phone place tiles: two-line names, short tier label, stand-in label on the map card
+not ok 49 - phone place tiles: two-line names, short tier label, stand-in label on the map card
+  ---
+  duration_ms: 179.782138
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1717:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/washington-dc", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1718:16)
+  ...
+# Subtest: the city map is calm: ten numbers per kind, diet only with Eat, a save heart on the card
+not ok 50 - the city map is calm: ten numbers per kind, diet only with Eat, a save heart on the card
+  ---
+  duration_ms: 191.746805
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1756:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/map/tokyo", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1757:16)
+  ...
+# Subtest: saved places: photo groups by city, quick filters, fold and add to trip
+not ok 51 - saved places: photo groups by city, quick filters, fold and add to trip
+  ---
+  duration_ms: 185.582814
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1795:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/saved", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1806:16)
+  ...
+# Subtest: saved: near me sorts by distance and shows it on each photo
+not ok 52 - saved: near me sorts by distance and shows it on each photo
+  ---
+  duration_ms: 174.601701
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1850:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/saved", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1851:16)
+  ...
+# Subtest: saved: one place needs no filters; Near me says so when location is off
+not ok 53 - saved: one place needs no filters; Near me says so when location is off
+  ---
+  duration_ms: 181.120126
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1873:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/saved", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1874:16)
+  ...
+# Subtest: trip stop: saved count opens its saved places; kind icons on each
+not ok 54 - trip stop: saved count opens its saved places; kind icons on each
+  ---
+  duration_ms: 180.626331
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1895:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/trip", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1896:16)
+  ...
+# Subtest: your trip: the Trip tab opens it at its stage, and the bar moves between plan, log and story
+not ok 55 - your trip: the Trip tab opens it at its stage, and the bar moves between plan, log and story
+  ---
+  duration_ms: 175.842085
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:1916:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async on (/home/runner/work/roam/roam/tests/app.test.mjs:1919:18)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:1940:14)
+  ...
+# Subtest: trips over time on one phone: each has its own days and story, and the next plan starts clean
+not ok 56 - trips over time on one phone: each has its own days and story, and the next plan starts clean
+  ---
+  duration_ms: 170.726174
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2003:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/trip", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async on (/home/runner/work/roam/roam/tests/app.test.mjs:2015:18)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2033:14)
+  ...
+# Subtest: a big budget draws a dozen places, then more on request
+not ok 57 - a big budget draws a dozen places, then more on request
+  ---
+  duration_ms: 187.489653
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2069:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/budget", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2070:16)
+  ...
+# Subtest: festivals and summer tips: listed on Practical, named on Sights for the trip month, tips on the place
+not ok 58 - festivals and summer tips: listed on Practical, named on Sights for the trip month, tips on the place
+  ---
+  duration_ms: 192.098787
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2083:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/kyoto?tab=arrival&card=all", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2084:16)
+  ...
+# Subtest: photos are sharp and fill their frames: no blurred fill, gallery slides shaped like their photos, crisp thumbnails
+not ok 59 - photos are sharp and fill their frames: no blurred fill, gallery slides shaped like their photos, crisp thumbnails
+  ---
+  duration_ms: 198.800925
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2110:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/barcelona", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2112:18)
+  ...
+# Subtest: a photo whose small copy is missing shows the full photo, not its drawing
+not ok 60 - a photo whose small copy is missing shows the full photo, not its drawing
+  ---
+  duration_ms: 177.225342
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2190:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2191:16)
+  ...
+# Subtest: the traveller's quick guide: stamps under the glance tiles open their row in Practical
+not ok 61 - the traveller's quick guide: stamps under the glance tiles open their row in Practical
+  ---
+  duration_ms: 186.505156
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2218:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/tokyo", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2219:16)
+  ...
+# Subtest: A place with no photo, or whose photo fails to load, shows a drawing, never a "No photo yet" box
+not ok 62 - A place with no photo, or whose photo fails to load, shows a drawing, never a "No photo yet" box
+  ---
+  duration_ms: 234.645828
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2262:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/jeddah", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2263:16)
+  ...
+# Subtest: lazy photos tell browsers without sizes="auto" their measured width
+not ok 63 - lazy photos tell browsers without sizes="auto" their measured width
+  ---
+  duration_ms: 192.347291
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2299:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/kyoto", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2300:16)
+  ...
+# Subtest: a story reads with fewer words: bare minutes between stops, photo rows for the longest stops, no zero hearts, photos clear of the time
+not ok 64 - a story reads with fewer words: bare minutes between stops, photo rows for the longest stops, no zero hearts, photos clear of the time
+  ---
+  duration_ms: 186.238005
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2335:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2336:16)
+  ...
+# Subtest: your own story has no "Want to go" on places you have been; a friend's does
+not ok 65 - your own story has no "Want to go" on places you have been; a friend's does
+  ---
+  duration_ms: 193.553573
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2383:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/japan-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2384:16)
+  ...
+# Subtest: swiping down closes Play and a stop page; sideways in Play steps through the slides
+not ok 66 - swiping down closes Play and a stop page; sideways in Play steps through the slides
+  ---
+  duration_ms: 202.953816
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2395:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/story/istanbul-sample", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2396:16)
+  ...
+# Subtest: city intro: whole on a computer, More shows the rest on a phone
+not ok 67 - city intro: whole on a computer, More shows the rest on a phone
+  ---
+  duration_ms: 200.249219
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/app.test.mjs:2423:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.goto: Connection terminated unexpectedly
+    Call log:
+      - navigating to "http://127.0.0.1:36951/#/city/mashhad", waiting until "load"
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    openApp (/home/runner/work/roam/roam/tests/helpers.mjs:145:14)
+    async TestContext.<anonymous> (/home/runner/work/roam/roam/tests/app.test.mjs:2436:18)
+  ...
+# Subtest: city card trip buttons say Trip, and switch to a tick in place
+not ok 68 - city card trip buttons say Trip, and switch to a tick in place
+  ---
+  duration_ms: 6079.672546
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/firstlook.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== 'Trip'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Trip'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/roam/roam/tests/firstlook.test.mjs:20:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the sample feed says its friends are made up, and the sample avatar waits for it
+ok 69 - the sample feed says its friends are made up, and the sample avatar waits for it
+  ---
+  duration_ms: 3910.594652
+  type: 'test'
+  ...
+# Subtest: on a phone the city sections ride under the top bar and a tap lands on that list
+ok 70 - on a phone the city sections ride under the top bar and a tap lands on that list
+  ---
+  duration_ms: 4060.893638
+  type: 'test'
+  ...
+# Subtest: searching a city shows the city first, its places next, and takes the map there
+ok 71 - searching a city shows the city first, its places next, and takes the map there
+  ---
+  duration_ms: 14920.205179
+  type: 'test'
+  ...
+# Subtest: typing stays light: long answers draw a screenful, the rest as you scroll
+ok 72 - typing stays light: long answers draw a screenful, the rest as you scroll
+  ---
+  duration_ms: 2290.865929
+  type: 'test'
+  ...
+# Subtest: phone: answers open in the list, a city tap goes there, no pin starts under the search
+ok 73 - phone: answers open in the list, a city tap goes there, no pin starts under the search
+  ---
+  duration_ms: 1992.136154
+  type: 'test'
+  ...
+# Subtest: street tiles: dark theme recolours them, and a failed tile is asked for again
+not ok 74 - street tiles: dark theme recolours them, and a failed tile is asked for again
+  ---
+  duration_ms: 9878.992316
+  type: 'test'
+  location: '/home/runner/work/roam/roam/tests/mapsearch.test.mjs:123:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 8000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/roam/roam/tests/mapsearch.test.mjs:141:14)
+  ...
+# Subtest: a road trip drives: no trains, no train time to ask for, Maps opens by car
+ok 75 - a road trip drives: no trains, no train time to ask for, Maps opens by car
+  ---
+  duration_ms: 3169.239903
+  type: 'test'
+  ...
+# Subtest: Machu Picchu: sleep nearer, never a taxi, and the way back
+ok 76 - Machu Picchu: sleep nearer, never a taxi, and the way back
+  ---
+  duration_ms: 2588.254959
+  type: 'test'
+  ...
+# Subtest: a ticket moves its place to its day; the last morning leaves room for the flight
+ok 77 - a ticket moves its place to its day; the last morning leaves room for the flight
+  ---
+  duration_ms: 2075.493798
+  type: 'test'
+  ...
+# Subtest: a missed train: say so, give the next time, and the day follows it
+ok 78 - a missed train: say so, give the next time, and the day follows it
+  ---
+  duration_ms: 2048.868793
+  type: 'test'
+  ...
+# Subtest: a skipped stop: any stop left long behind asks, and Skip it moves on
+ok 79 - a skipped stop: any stop left long behind asks, and Skip it moves on
+  ---
+  duration_ms: 1797.581518
+  type: 'test'
+  ...
+# Subtest: no signal: Today still guides from the phone
+ok 80 - no signal: Today still guides from the phone
+  ---
+  duration_ms: 4168.422968
+  type: 'test'
+  ...
+# Subtest: today: a photo finds the stop it was taken at, with no more taps, and Undo takes it back
+ok 81 - today: a photo finds the stop it was taken at, with no more taps, and Undo takes it back
+  ---
+  duration_ms: 2255.580405
+  type: 'test'
+  ...
+# Subtest: today: a photo that fits no stop asks where, with places as pictures, in one tap
+ok 82 - today: a photo that fits no stop asks where, with places as pictures, in one tap
+  ---
+  duration_ms: 2031.913742
+  type: 'test'
+  ...
+# Subtest: today: photos from two moments go to the catch up on the log
+ok 83 - today: photos from two moments go to the catch up on the log
+  ---
+  duration_ms: 1654.440531
+  type: 'test'
+  ...
+# Subtest: log: with no stop open, the "I'm here" card has a camera that places the photo
+ok 84 - log: with no stop open, the "I'm here" card has a camera that places the photo
+  ---
+  duration_ms: 1546.511659
+  type: 'test'
+  ...
+# Subtest: today: at a place that holds five, the rest are left out (not asked where) and Swap one keeps the sheet open
+ok 85 - today: at a place that holds five, the rest are left out (not asked where) and Swap one keeps the sheet open
+  ---
+  duration_ms: 1762.865531
+  type: 'test'
+  ...
+1..85
+# tests 85
+# suites 0
+# pass 32
+# fail 53
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120005.838011
