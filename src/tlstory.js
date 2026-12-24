@@ -28,7 +28,7 @@ async function tlStoryBuild(r) {
   if (!stops.length) return null;
   const ids = stops.flatMap((s) => s.photos.map((x) => x.id));
   await tlpShow(ids);
-  const me = { id: stMe(), name: 'You', color: '#c8501f' },
+  const me = { id: stMe(), name: 'You', color: '#c8501f', face: fcOwn() },
     now = tlNow(),
     near = (s) => CITIES.filter((c) => c.lat).sort((a, b) => stKm(s, a) - stKm(s, b))[0]?.id || '',
     byDate = {};

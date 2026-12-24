@@ -59,28 +59,6 @@
 .st-people > span:last-child {
   margin-left: 10px;
 }
-.st-avatar {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--who);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  border: 2px solid #fff;
-  margin-right: -7px;
-  flex: none;
-}
-.st-avatar.tiny {
-  width: 18px;
-  height: 18px;
-  font-size: 13px;
-  border-width: 0;
-  margin: 0 2px 0 0;
-  vertical-align: -3px;
-}
 
 .st-facts {
   display: flex;
@@ -1495,10 +1473,6 @@ body.st-noscroll {
   display: flex;
   gap: 10px;
   font-size: 15px;
-}
-.st-sheet-talk li .st-avatar {
-  flex: none;
-  margin: 2px 0 0;
 }
 .st-sheet-talk li p {
   margin: 1px 0 0;

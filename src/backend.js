@@ -232,9 +232,37 @@ addEventListener('storage', (e) => {
 // ---------------------------------------------------------------- your account
 let ACCT = null,
   acctJob = null;
+// The avatars your people made, by account id: short codes drawn by src/faces.js. The last ones
+// seen stay on this phone until you sign out, so faces do not fall back to stones with no signal.
+const FACES_KEY = 'tandem-faces-v1';
+let FACES = {};
+try {
+  const f = JSON.parse(localStorage.getItem(FACES_KEY) || '{}');
+  if (bkSignedIn() && f && typeof f === 'object' && !Array.isArray(f)) FACES = f;
+} catch {}
+function bkFacesKeep() {
+  try {
+    if (Object.keys(FACES).length) localStorage.setItem(FACES_KEY, JSON.stringify(FACES));
+    else localStorage.removeItem(FACES_KEY);
+  } catch {}
+}
+// Asked for on their own: an answer that does not come leaves everyone their stone, never an error.
+async function bkFacesLoad(id) {
+  const r = await bkRows('profiles', 'select=id,face&face=not.is.null&limit=1000');
+  if (!r.ok || !Array.isArray(r.data) || bkMyId() !== id) return;
+  FACES = Object.fromEntries(
+    r.data
+      .filter((x) => BK_UUID.test(x.id || '') && typeof x.face === 'string')
+      .map((x) => [x.id, x.face]),
+  );
+  bkFacesKeep();
+  if (typeof fcRepaint === 'function') fcRepaint();
+}
 function acctForget() {
   ACCT = null;
   acctJob = null;
+  FACES = {};
+  bkFacesKeep();
 }
 // Who you are and who your people are, fetched after sign-in and kept for a short while. Here
 // rather than in account.js, whose code comes late: the app asks as it opens (16-events.js), so
@@ -260,6 +288,7 @@ function acctLoad(fresh = false) {
       reports: null,
     };
     if (out.member) {
+      bkFacesLoad(id).catch(() => {});
       const [me, priv, people, invites, reports] = await Promise.all([
         bkRows('profiles', `select=id,display_name,home_city,bio,created_at&id=eq.${id}`),
         bkRows('account_private', `select=travel_style,delete_after&id=eq.${id}`),

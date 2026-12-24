@@ -980,6 +980,7 @@ const CSS_FILES = [
   ['src/calendar.css', true],
   ['src/pasttrips.css', true],
   ['src/keepsake.css', true],
+  ['src/faces.css', true],
   ['src/reach.css', false],
   ['src/clear.css', false],
   ['src/picked.css', false],

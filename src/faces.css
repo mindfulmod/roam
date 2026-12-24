@@ -1,0 +1,388 @@
+/* Our own avatars (src/faces.js): a milestone, arched at the top, standing on a two-lane road.
+   Every size and place an avatar appears is set here, by two numbers:
+   --av   how wide it is          --g   one lane of its frame (their colour outside, a gap inside)
+   The road runs a little past the stone on both sides, so neighbours stand on one road. */
+.st-avatar {
+  --av: 30px;
+  --g: 1.5px;
+  --road: #2a2724;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--av);
+  height: var(--av);
+  margin: 0 var(--g);
+  border: var(--g) solid var(--av-gap, var(--white));
+  border-radius: 50% 50% 4% 4%;
+  background: var(--who);
+  box-shadow: 0 0 0 var(--g) var(--who);
+  color: #2a2724;
+  line-height: 0;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.st-avatar > svg:not(.icon) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 3% 3%;
+}
+.st-avatar text {
+  fill: #2a2724;
+  font: 700 50px var(--display);
+}
+/* The road. */
+.st-avatar::after {
+  content: '';
+  position: absolute;
+  left: calc(-3 * var(--g));
+  right: calc(-3 * var(--g));
+  bottom: calc(-2.4 * var(--g));
+  height: max(3px, 10%);
+  border-radius: 1px;
+  background:
+    linear-gradient(90deg, #f7f4ee 60%, transparent 0) 0 50% / 12% 18% repeat-x,
+    var(--road);
+}
+/* On a dark page the asphalt is lighter than the ground around it. */
+:root[data-theme='dark'] .st-avatar {
+  --road: #6b645c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .st-avatar {
+    --road: #6b645c;
+  }
+}
+/* At the smallest sizes one plain shape and one colour are what the eye can hold. */
+.st-avatar.tiny {
+  --av: 22px;
+  --g: 1px;
+  margin: 0 3px 0 1px;
+  vertical-align: -6px;
+}
+.st-avatar.tiny .fc-fine {
+  display: none;
+}
+.st-avatar.tiny::after {
+  background: var(--road);
+}
+.st-avatar.tiny text {
+  font-size: 58px;
+}
+.soc-av.mid {
+  --av: 48px;
+  --g: 2px;
+}
+.soc-av.big {
+  --av: 92px;
+  --g: 3px;
+}
+
+@media (max-width: 340px) {
+  .soc-av.big {
+    --av: 64px;
+    --g: 2px;
+  }
+}
+
+/* ---------- Friends together: side by side on one road ---------- */
+:is(.soc-faces, .st-faces, .tg-faces, .hn-faces, .pl-faces, .dy-faces, .st-by, .soc-peek-faces)
+  > .st-avatar {
+  margin: 0 var(--g);
+}
+:is(.soc-faces, .st-faces, .tg-faces, .pl-faces, .dy-faces) > .st-avatar:last-of-type {
+  margin-right: 6px;
+}
+.soc-faces {
+  padding-right: 4px;
+}
+.hn-chip .hn-faces .st-avatar {
+  --av: 36px;
+}
+.hn-chip .hn-faces .st-avatar + .st-avatar {
+  margin-left: -10px;
+}
+.soc-peek-faces .st-avatar + .st-avatar {
+  margin-left: -4px;
+}
+
+/* ---------- Where each one stands ---------- */
+.me-link .st-avatar {
+  --av: 30px;
+  --av-gap: var(--paper);
+}
+.me-link.active .st-avatar {
+  box-shadow: 0 0 0 calc(var(--g) + 1px) var(--teal);
+}
+.soc-need-head .st-avatar,
+.soc-personrow .st-avatar,
+.soc-ripples .st-avatar,
+.soc-rowwho .st-avatar,
+.tg-who .st-avatar {
+  --av: 36px;
+}
+.soc-option .st-avatar:not(.tiny),
+.soc-result .st-avatar:not(.tiny) {
+  --av: 26px;
+}
+.soc-hearts .st-avatar {
+  --av: 24px;
+}
+.soc-ask .st-avatar,
+.soc-gutter .st-avatar {
+  --av: calc(var(--face) - 4px);
+  margin: 2px 2px 0;
+}
+.soc-gutter .st-avatar + .st-avatar {
+  margin-top: 7px;
+}
+.soc-pair figcaption .st-avatar.tiny {
+  --av: 26px;
+}
+.acct-need .soc-rowwho > .st-avatar {
+  margin-top: 3px;
+}
+.st-sheet-talk li .st-avatar {
+  margin-top: 2px;
+}
+.cl-leg .st-avatar.tiny {
+  --av: 19px;
+  margin: 0 2px 0 -4px;
+}
+.pl-pic > .st-avatar {
+  position: absolute;
+  left: 7px;
+  bottom: 8px;
+  --av: 26px;
+  margin: 0;
+}
+.st-spread-face .st-avatar {
+  --av: 38px;
+  --g: 2px;
+}
+/* Something new from a friend: an orange arch around theirs. */
+.soc-friend.new .soc-av {
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 5px var(--teal-fill);
+}
+@media (min-width: 900px) {
+  .soc-friends .soc-friend .soc-av {
+    --av: 38px;
+  }
+}
+/* A stone nobody has taken yet: invite someone, or your own while it loads. */
+.st-avatar.fc-free {
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px dashed var(--muted);
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+}
+.st-avatar.acct-av-wait {
+  --who: var(--line);
+}
+
+/* ---------- Your own, to change ---------- */
+.fc-mine {
+  position: relative;
+  flex: none;
+  padding: 3px 3px 6px;
+  border: 0;
+  background: none;
+}
+.fc-pen {
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--paper);
+  border-radius: 50% 50% 14% 14%;
+  background: var(--teal-fill);
+  color: #fff;
+  --icon-acc: #fff;
+}
+.fc-pen .icon {
+  width: 17px;
+  height: 17px;
+}
+.fc-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 10px 2px 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.fc-row > span:not(.st-avatar) {
+  flex: 1;
+  display: grid;
+}
+.fc-row small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.fc-row > .icon {
+  flex: none;
+  color: var(--teal);
+}
+
+/* ---------- The picker ---------- */
+.modalcontent.fc-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 24px 20px 0;
+}
+.fc-top {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.modalcontent.fc-pick h2 {
+  justify-self: start;
+  margin: -34px 0 0;
+  font-size: 28px;
+}
+.fc-huge {
+  --av: 132px;
+  --g: 4px;
+}
+.fc-kinds {
+  display: flex;
+  width: 100%;
+  max-width: 340px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.fc-kinds button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-weight: 650;
+}
+.fc-kinds button[aria-pressed='true'] {
+  background: var(--teal-fill);
+  color: #fff;
+}
+.fc-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fc-tabs::-webkit-scrollbar {
+  display: none;
+}
+.fc-tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 650;
+}
+/* The tab you are on has a stretch of road under it. */
+.fc-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  background:
+    linear-gradient(var(--teal-fill), var(--teal-fill)) 50% calc(100% - 4px) / calc(100% - 22px) 2px
+      no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 50% 100% / calc(100% - 22px) 2px no-repeat;
+}
+.fc-sws {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fc-sw {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* Small stones of paint. */
+.fc-sw::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 14% 14%;
+  background: var(--sw);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.fc-sw[aria-pressed='true']::before {
+  box-shadow:
+    0 0 0 2.5px var(--white),
+    0 0 0 5px var(--teal-fill);
+}
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 6px;
+  align-content: start;
+  min-height: 250px;
+}
+.fc-opt {
+  display: grid;
+  place-items: center;
+  min-height: 82px;
+  padding: 8px 4px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+}
+.fc-opt .soc-av {
+  --av: 58px;
+}
+.fc-opt:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.fc-opt[aria-pressed='true'] {
+  background: var(--teal2);
+  box-shadow: inset 0 0 0 2.5px var(--teal-fill);
+}
+/* As tall as the other two, so the buttons stay under the thumb when you switch. */
+.fc-note {
+  min-height: 300px;
+  margin: 6px 0 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.fc-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 -20px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  background: var(--modal-bg, var(--paper));
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .fc-foot .btn {
+    flex: 1;
+  }
+}
