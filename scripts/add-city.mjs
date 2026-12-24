@@ -229,6 +229,11 @@ function buildCity(s, costs) {
   pair(s.dailyBudget, where, 'dailyBudget');
   pair(s.cashPerDay, where, 'cashPerDay');
   pair(s.hotel, where, 'hotel');
+  if (s.hotel[1] > 3000 || s.hotel[0] > 6 * s.dailyBudget[0] * costs.fx[s.currency])
+    fail(
+      where,
+      `hotel ${s.hotel.join('-')} looks like ${s.currency}: it must be US dollars a night`,
+    );
   const sees = s.items.filter((i) => i.kind === 'see').length,
     eats = s.items.filter((i) => i.kind === 'eat').length;
   if (sees < 5 || eats < 3)

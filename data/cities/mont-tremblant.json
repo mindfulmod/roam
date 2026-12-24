@@ -1,0 +1,615 @@
+{
+  "id": "mont-tremblant",
+  "name": "Mont-Tremblant",
+  "country": "Canada",
+  "region": "North America",
+  "lat": 46.2095,
+  "lon": -74.5855,
+  "wiki": "Mont-Tremblant",
+  "tagline": "A bright mountain village, all year round",
+  "summary": "A colourful car-free village at the foot of the highest peak in the Laurentians, with a lake on its doorstep. Ski in winter, ride the gondola to red maples in autumn, and swim, cycle or paddle in summer.",
+  "days": 3,
+  "bestMonths": [1, 2, 3, 7, 8, 9, 10],
+  "seasonNote": "Skiing runs from late November to mid-April. Late September to early October is for leaves. July and August are for the lake. November and late April are very quiet, with much closed.",
+  "arrival": "About 1 h 30 by car from Montreal and 2 hours from Ottawa. In ski season a shuttle runs from Montreal airport, Thursday to Sunday, in about 2 h 10.",
+  "gettingAround": "The village is car-free, and a free open lift carries you between its lower and upper ends. A town bus links the resort with the old village and downtown.",
+  "cashTip": "Cards work almost everywhere. Tip 15 to 20 percent when you sit down to eat.",
+  "dailyBudget": [95, 190],
+  "currency": "CAD",
+  "cashPerDay": [10, 40],
+  "foodTip": "Poutine, crêpes and craft beer in the village; quieter, better dinners in the old towns nearby.",
+  "buyTip": "Maple treats and outdoor clothes.",
+  "baseArea": "The pedestrian village, or the old village by Lac Mercier for less",
+  "connections": [
+    {
+      "to": "montreal",
+      "mode": "Car",
+      "minutes": 95
+    },
+    {
+      "to": "ottawa",
+      "mode": "Car",
+      "minutes": 120
+    }
+  ],
+  "sources": [
+    {
+      "title": "Official visitor information",
+      "url": "https://www.mont-tremblant.ca/",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Mont-Tremblant on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mont-Tremblant",
+      "type": "reference",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Tripadvisor visitor reviews",
+      "url": "https://www.tripadvisor.com/Search?q=Mont-Tremblant%20things%20to%20do",
+      "type": "reviews",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "The pedestrian village — visitor or menu information",
+      "url": "https://www.tremblant.ca/mountain-village/cabriolet-lift",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Gondola to the summit — visitor or menu information",
+      "url": "https://www.tremblant.ca/things-to-do/activities-products/panoramic-gondola",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Mont-Tremblant National Park — visitor or menu information",
+      "url": "https://www.sepaq.com/en/destinations/national-parks/mont-tremblant/activities/via-ferrata",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Lac Tremblant cruise — visitor or menu information",
+      "url": "https://www.tremblantactivities.com/activities/mont-tremblant-cruise/",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Scandinave Spa — visitor or menu information",
+      "url": "https://www.montrealtourism.org/nordic-spa-montreal/",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Microbrasserie La Diable — visitor or menu information",
+      "url": "https://www.tremblant.ca/things-to-do/dining",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "La Maison de la Crêpe — visitor or menu information",
+      "url": "https://coast2coastwithkids.com/where-to-eat-in-mont-tremblant-quebec/",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "BeaverTails — visitor or menu information",
+      "url": "https://www.tremblant.ca/things-to-do/dining",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Resto-Bar Le Shack — visitor or menu information",
+      "url": "https://coast2coastwithkids.com/where-to-eat-in-mont-tremblant-quebec/",
+      "type": "official",
+      "checked": "2026-12-24"
+    }
+  ],
+  "reviewSource": "https://www.tripadvisor.com/Search?q=Mont-Tremblant%20things%20to%20do",
+  "popularity": {},
+  "dayClusters": null,
+  "budgetNote": null,
+  "coverWiki": "Mont-Tremblant Resort",
+  "added": "2026-12-24",
+  "items": [
+    {
+      "id": "mont-tremblant-village",
+      "name": "The pedestrian village",
+      "kind": "see",
+      "lat": 46.21,
+      "lon": -74.585,
+      "summary": "Steep little streets of painted buildings running up to the ski lifts, with music on the square and lights in every window in winter.",
+      "expect": "Resort prices, and crowds at weekends.",
+      "tip": "The open Cabriolet lift over the rooftops is free: ride it at dusk.",
+      "area": "Resort",
+      "duration": 1.5,
+      "price": [0, 0],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Dusk",
+      "reservation": "Usually not needed",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.tremblant.ca/mountain-village/cabriolet-lift",
+        "https://www.tripadvisor.com/Search?q=The%20pedestrian%20village%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=The%20pedestrian%20village%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=The%20pedestrian%20village%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Architecture", "Shopping"],
+      "whyVisit": [
+        "Steep little streets of painted buildings running up to the ski lifts, with music on the square and lights in every window in winter.",
+        "Cheerful in any weather."
+      ],
+      "visitFlow": ["Ride the free Cabriolet.", "Walk back down through the village."],
+      "bestFor": "Visitors interested in architecture and design and local shopping",
+      "tradeoffs": [
+        "Resort prices, and crowds at weekends.",
+        "The open Cabriolet lift over the rooftops is free: ride it at dusk."
+      ],
+      "pinApproximate": true,
+      "wiki": "Mont Tremblant Resort",
+      "signals": {
+        "wikipedia": {
+          "views": 45590,
+          "period": "202512-202611",
+          "title": "Mont Tremblant Resort",
+          "url": "https://en.wikipedia.org/wiki/Mont_Tremblant_Resort",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "mont-tremblant-gondola",
+      "name": "Gondola to the summit",
+      "kind": "see",
+      "lat": 46.2135,
+      "lon": -74.584,
+      "wiki": "Mont Tremblant",
+      "summary": "A gondola ride to the 875-metre top, with lakes and hills to the horizon. It is at its finest when the maples turn.",
+      "expect": "From about $33 return in summer and $48 in winter, before tax. Closed between seasons.",
+      "tip": "In summer you can walk up and ride down for much less.",
+      "area": "Resort",
+      "duration": 2,
+      "price": [13, 55],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.tremblant.ca/things-to-do/activities-products/panoramic-gondola",
+        "https://www.tripadvisor.com/Search?q=Gondola%20to%20the%20summit%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Gondola%20to%20the%20summit%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Gondola%20to%20the%20summit%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Viewpoint", "Nature"],
+      "whyVisit": [
+        "A gondola ride to the 875-metre top, with lakes and hills to the horizon. It is at its finest when the maples turn.",
+        "The big view of the Laurentians."
+      ],
+      "visitFlow": ["Ride up early.", "Walk a short summit trail."],
+      "bestFor": "Visitors interested in big views and landscapes and wildlife",
+      "tradeoffs": [
+        "From about $33 return in summer and $48 in winter, before tax. Closed between seasons.",
+        "In summer you can walk up and ride down for much less."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 8376,
+          "period": "202512-202611",
+          "title": "Mont Tremblant",
+          "url": "https://en.wikipedia.org/wiki/Mont_Tremblant",
+          "checked": "2026-12-24"
+        }
+      },
+      "pinApproximate": true
+    },
+    {
+      "id": "mont-tremblant-skiing",
+      "name": "Skiing at Tremblant",
+      "kind": "see",
+      "lat": 46.214,
+      "lon": -74.58,
+      "summary": "One of the biggest ski hills in eastern Canada, with runs down four sides of the mountain and a gentle nursery area by the village.",
+      "expect": "The 2026–27 season is 26 November to 18 April. It can be very cold in January.",
+      "tip": "Buy tickets online early: the window price is the highest.",
+      "area": "Resort",
+      "duration": 6,
+      "price": [90, 190],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning, January to March",
+      "reservation": "Book online ahead",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Skiing%20at%20Tremblant%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Skiing%20at%20Tremblant%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Skiing%20at%20Tremblant%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Adventure", "Nature"],
+      "whyVisit": [
+        "One of the biggest ski hills in eastern Canada, with runs down four sides of the mountain and a gentle nursery area by the village.",
+        "Proper skiing, two hours from two big cities."
+      ],
+      "visitFlow": ["Book lifts and gear online.", "Start on the sunny south side."],
+      "bestFor": "Visitors interested in active exploration and landscapes and wildlife",
+      "tradeoffs": [
+        "The 2026–27 season is 26 November to 18 April. It can be very cold in January.",
+        "Buy tickets online early: the window price is the highest."
+      ],
+      "pinApproximate": true,
+      "wiki": "Mont Tremblant Resort",
+      "signals": {
+        "wikipedia": {
+          "views": 45590,
+          "period": "202512-202611",
+          "title": "Mont Tremblant Resort",
+          "url": "https://en.wikipedia.org/wiki/Mont_Tremblant_Resort",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "mont-tremblant-national-park",
+      "name": "Mont-Tremblant National Park",
+      "kind": "see",
+      "lat": 46.35,
+      "lon": -74.49,
+      "wiki": "Mont-Tremblant National Park",
+      "summary": "Hundreds of lakes, a winding river to canoe, and waterfalls called the Devil's. It is the oldest and largest of Quebec's national parks.",
+      "expect": "Day entry about $10 for an adult. A via ferrata, a cable climb on the cliffs, runs late May to mid-October.",
+      "tip": "Start with La Roche lookout for the view along Lac Monroe.",
+      "area": "La Diable, 30 minutes north",
+      "duration": 5,
+      "price": [10, 90],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.sepaq.com/en/destinations/national-parks/mont-tremblant/activities/via-ferrata",
+        "https://www.tripadvisor.com/Search?q=Mont-Tremblant%20National%20Park%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Mont-Tremblant%20National%20Park%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Mont-Tremblant%20National%20Park%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature", "Adventure"],
+      "whyVisit": [
+        "Hundreds of lakes, a winding river to canoe, and waterfalls called the Devil's. It is the oldest and largest of Quebec's national parks.",
+        "Real wilderness, close to the shops."
+      ],
+      "visitFlow": ["Pay the day entry online.", "Paddle, or walk to the falls."],
+      "bestFor": "Visitors interested in landscapes and wildlife and active exploration",
+      "tradeoffs": [
+        "Day entry about $10 for an adult. A via ferrata, a cable climb on the cliffs, runs late May to mid-October.",
+        "Start with La Roche lookout for the view along Lac Monroe."
+      ],
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 4369,
+          "period": "202512-202611",
+          "title": "Mont-Tremblant National Park",
+          "url": "https://en.wikipedia.org/wiki/Mont-Tremblant_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "mont-tremblant-petit-train",
+      "name": "P'tit Train du Nord trail and the old village",
+      "kind": "see",
+      "lat": 46.195,
+      "lon": -74.62,
+      "summary": "An old railway line turned into a flat 200 km path for bikes in summer and skis in winter. It passes the old village, its little red station and a beach on Lac Mercier.",
+      "expect": "The old village is about 5 km from the resort.",
+      "tip": "Rent a bike and ride one gentle hour each way.",
+      "area": "Lac Mercier",
+      "duration": 2,
+      "price": [0, 50],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=P'tit%20Train%20du%20Nord%20trail%20and%20the%20old%20village%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=P'tit%20Train%20du%20Nord%20trail%20and%20the%20old%20village%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=P'tit%20Train%20du%20Nord%20trail%20and%20the%20old%20village%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature", "Adventure"],
+      "whyVisit": [
+        "An old railway line turned into a flat 200 km path for bikes in summer and skis in winter. It passes the old village, its little red station and a beach on Lac Mercier.",
+        "The quiet side of Tremblant."
+      ],
+      "visitFlow": ["Start at the old station.", "Swim at Lac Mercier."],
+      "bestFor": "Visitors interested in landscapes and wildlife and active exploration",
+      "tradeoffs": [
+        "The old village is about 5 km from the resort.",
+        "Rent a bike and ride one gentle hour each way."
+      ],
+      "pinApproximate": true,
+      "wiki": "Rail trail",
+      "noReadership": true
+    },
+    {
+      "id": "mont-tremblant-lake-cruise",
+      "name": "Lac Tremblant cruise",
+      "kind": "see",
+      "lat": 46.212,
+      "lon": -74.596,
+      "wiki": "Lac Tremblant",
+      "summary": "An hour on a long, dark, narrow lake, past grand cottages and under the ski hill.",
+      "expect": "Warm months only; adults about $35 before tax.",
+      "tip": "Take the late boat, when the wind drops.",
+      "area": "Lac Tremblant",
+      "duration": 1,
+      "price": [18, 42],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Late afternoon",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tremblantactivities.com/activities/mont-tremblant-cruise/",
+        "https://www.tripadvisor.com/Search?q=Lac%20Tremblant%20cruise%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Lac%20Tremblant%20cruise%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Lac%20Tremblant%20cruise%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature"],
+      "whyVisit": [
+        "An hour on a long, dark, narrow lake, past grand cottages and under the ski hill.",
+        "An easy hour for all ages."
+      ],
+      "visitFlow": ["Walk to the dock.", "Sit on the mountain side."],
+      "bestFor": "Visitors interested in landscapes and wildlife",
+      "tradeoffs": [
+        "Warm months only; adults about $35 before tax.",
+        "Take the late boat, when the wind drops."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 1931,
+          "period": "202512-202611",
+          "title": "Lake Tremblant",
+          "url": "https://en.wikipedia.org/wiki/Lake_Tremblant",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q18549860",
+      "pinApproximate": true
+    },
+    {
+      "id": "mont-tremblant-scandinave",
+      "name": "Scandinave Spa",
+      "kind": "see",
+      "lat": 46.183,
+      "lon": -74.564,
+      "wiki": "Finnish sauna",
+      "summary": "Hot baths, steam and a cold river plunge among the trees, in near silence.",
+      "expect": "From about $105 plus tax, more at weekends and holidays.",
+      "tip": "Go on a weekday evening in snow.",
+      "area": "Montée Ryan",
+      "duration": 3,
+      "price": [105, 180],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Evening",
+      "reservation": "Check for a place before you go",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.montrealtourism.org/nordic-spa-montreal/",
+        "https://www.tripadvisor.com/Search?q=Scandinave%20Spa%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Scandinave%20Spa%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Scandinave%20Spa%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature", "Entertainment"],
+      "whyVisit": [
+        "Hot baths, steam and a cold river plunge among the trees, in near silence.",
+        "The best cure for ski legs."
+      ],
+      "visitFlow": ["Hot, then cold, then rest.", "Repeat three times."],
+      "bestFor": "Visitors interested in landscapes and wildlife and shows and nightlife",
+      "tradeoffs": [
+        "From about $105 plus tax, more at weekends and holidays.",
+        "Go on a weekday evening in snow."
+      ],
+      "pinApproximate": true,
+      "noReadership": true
+    },
+    {
+      "id": "mont-tremblant-la-diable",
+      "name": "Microbrasserie La Diable",
+      "kind": "eat",
+      "lat": 46.21158,
+      "lon": -74.58584,
+      "wiki": "Craft beer",
+      "summary": "A wooden house in the village that brews its own beer and serves burgers and sausages by the fire.",
+      "expect": "No bookings at busy times.",
+      "tip": "Go before six.",
+      "area": "Resort",
+      "duration": 1.5,
+      "price": [20, 42],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Early evening",
+      "reservation": "Usually not needed",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.tremblant.ca/things-to-do/dining",
+        "https://www.tripadvisor.com/Search?q=Microbrasserie%20La%20Diable%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Microbrasserie%20La%20Diable%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Microbrasserie%20La%20Diable%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "A wooden house in the village that brews its own beer and serves burgers and sausages by the fire.",
+        "The most local place in the resort."
+      ],
+      "visitFlow": ["Take a tasting tray.", "Sit by the window."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["No bookings at busy times.", "Go before six."],
+      "venueType": "restaurant",
+      "cuisine": "Brewpub",
+      "mustOrder": ["A house beer", "Sausages"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "mont-tremblant-maison-crepe",
+      "name": "La Maison de la Crêpe",
+      "kind": "eat",
+      "lat": 46.21195,
+      "lon": -74.58609,
+      "wiki": "Crêpe",
+      "summary": "Sweet and savoury crêpes from breakfast on, good with children and easy on the budget for a ski town.",
+      "expect": "Lines at breakfast.",
+      "tip": "Go late morning.",
+      "area": "Resort",
+      "duration": 1,
+      "price": [14, 28],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Breakfast or lunch",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://coast2coastwithkids.com/where-to-eat-in-mont-tremblant-quebec/",
+        "https://www.tripadvisor.com/Search?q=La%20Maison%20de%20la%20Cr%C3%AApe%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=La%20Maison%20de%20la%20Cr%C3%AApe%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=La%20Maison%20de%20la%20Cr%C3%AApe%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "Sweet and savoury crêpes from breakfast on, good with children and easy on the budget for a ski town.",
+        "A warm start to a cold day."
+      ],
+      "visitFlow": ["One savoury, one sweet.", "Share."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Lines at breakfast.", "Go late morning."],
+      "venueType": "restaurant",
+      "cuisine": "Crêpes",
+      "mustOrder": ["A ham and cheese crêpe", "A maple crêpe"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "yes",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "mont-tremblant-beavertails",
+      "name": "BeaverTails",
+      "kind": "eat",
+      "lat": 46.21317,
+      "lon": -74.5855,
+      "wiki": "BeaverTails",
+      "summary": "Hot, flat, stretched dough with sugar and cinnamon, eaten outside with cold hands.",
+      "expect": "Very sweet.",
+      "tip": "One is enough for two.",
+      "area": "Resort",
+      "duration": 0.25,
+      "price": [7, 12],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "After skiing",
+      "reservation": "Usually not needed",
+      "priority": 3,
+      "sourceUrls": [
+        "https://www.tremblant.ca/things-to-do/dining",
+        "https://www.tripadvisor.com/Search?q=BeaverTails%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=BeaverTails%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=BeaverTails%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "Hot, flat, stretched dough with sugar and cinnamon, eaten outside with cold hands.",
+        "The smell of a Canadian winter."
+      ],
+      "visitFlow": ["Order the plain cinnamon one.", "Eat it at once."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Very sweet.", "One is enough for two."],
+      "venueType": "restaurant",
+      "cuisine": "Fried dough",
+      "mustOrder": ["Cinnamon and sugar"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "yes",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "mont-tremblant-le-shack",
+      "name": "Resto-Bar Le Shack",
+      "kind": "eat",
+      "lat": 46.2114,
+      "lon": -74.5836,
+      "wiki": "Poutine",
+      "summary": "The big, loud place on the main square at the foot of the slopes, for nachos, poutine and beer in ski boots.",
+      "expect": "Noisy after four o'clock.",
+      "tip": "Sit outside on a sunny March day.",
+      "area": "Place Saint-Bernard",
+      "duration": 1.25,
+      "price": [18, 38],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "After skiing",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://coast2coastwithkids.com/where-to-eat-in-mont-tremblant-quebec/",
+        "https://www.tripadvisor.com/Search?q=Resto-Bar%20Le%20Shack%2C%20Mont-Tremblant",
+        "https://www.google.com/maps/search/?api=1&query=Resto-Bar%20Le%20Shack%2C%20Mont-Tremblant"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Resto-Bar%20Le%20Shack%2C%20Mont-Tremblant"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "The big, loud place on the main square at the foot of the slopes, for nachos, poutine and beer in ski boots.",
+        "Après-ski as it should be."
+      ],
+      "visitFlow": ["Keep your boots on.", "Share a poutine."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Noisy after four o'clock.", "Sit outside on a sunny March day."],
+      "pinApproximate": true,
+      "venueType": "restaurant",
+      "cuisine": "Pub",
+      "mustOrder": ["Poutine", "A burger"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    }
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q142082"
+}

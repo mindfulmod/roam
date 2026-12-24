@@ -999,6 +999,24 @@
     "zurich": { "mood": [1, 0, 0, 0, 2, 0], "feel": ["lakes", "art", "shopping"] },
     "kumano": { "mood": [0, 2, 3, 0, 0, 1], "feel": ["pilgrimage", "mountains", "temples"] },
     "tokushima": { "mood": [0, 1, 2, 0, 0, 2], "feel": ["pilgrimage", "temples", "festivals"] },
-    "kushinagar": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["pilgrimage", "temples", "villages"] }
+    "kushinagar": { "mood": [0, 0, 3, 0, 0, 3], "feel": ["pilgrimage", "temples", "villages"] },
+    "niagara-on-the-lake": { "mood": [3, 0, 2, 0, 0, 2], "feel": ["wine", "theatre", "villages"] },
+    "stratford-ontario": { "mood": [2, 1, 1, 0, 0, 2], "feel": ["theatre", "chocolate", "rivers"] },
+    "prince-edward-county": { "mood": [3, 2, 0, 3, 0, 2], "feel": ["dunes", "wine", "beaches"] },
+    "kingston-ontario": { "mood": [1, 1, 3, 0, 0, 1], "feel": ["castles", "boats", "colleges"] },
+    "tobermory": { "mood": [0, 3, 0, 2, 0, 3], "feel": ["cliffs", "diving", "islands"] },
+    "huntsville-algonquin": {
+      "mood": [0, 3, 0, 0, 0, 3],
+      "feel": ["forests", "lakes", "wildlife"]
+    },
+    "mont-tremblant": {
+      "mood": [0, 3, 0, 0, 0, 1],
+      "feel": ["snow", "villages", "lakes"],
+      "season": { "snow": [12, 1, 2, 3] }
+    },
+    "charlottetown": { "mood": [3, 1, 2, 2, 0, 1], "feel": ["seafood", "beaches", "shows"] },
+    "wolfville": { "mood": [3, 2, 1, 0, 0, 2], "feel": ["wine", "tides", "hiking"] },
+    "drumheller": { "mood": [0, 3, 2, 0, 0, 2], "feel": ["museums", "canyons", "desert"] },
+    "gimli": { "mood": [0, 2, 2, 2, 0, 3], "feel": ["beaches", "villages", "wildlife"] }
   }
 }

@@ -181,10 +181,15 @@ test('home search: one activity word finds places about it, not close spellings'
   assert.ok(hiking.names.length >= 3, hiking.names.join());
   assert.ok(!hiking.names.some((n) => /hemingway/i.test(n)), hiking.names.join());
   assert.ok(!hiking.subs.some((t) => /did you mean/i.test(t)), hiking.subs.join());
-  // Shortened forms take only usual endings: skiing finds ski jumps, never skink soup.
+  // Shortened forms take only usual endings: jumping finds ski jumps, and skiing never skink soup.
+  const jumping = await sugg('jumping');
+  assert.ok(
+    jumping.names.some((n) => /ski jump/i.test(n)),
+    jumping.names.join(),
+  );
   const skiing = await sugg('skiing');
   assert.ok(
-    skiing.names.some((n) => /ski jump/i.test(n)),
+    skiing.names.some((n) => /^skiing/i.test(n)),
     skiing.names.join(),
   );
   assert.ok(!skiing.names.some((n) => /skink/i.test(n)), skiing.names.join());

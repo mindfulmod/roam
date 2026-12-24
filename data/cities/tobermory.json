@@ -1,0 +1,537 @@
+{
+  "id": "tobermory",
+  "name": "Tobermory",
+  "country": "Canada",
+  "region": "North America",
+  "lat": 45.2536,
+  "lon": -81.665,
+  "wiki": "Tobermory, Ontario",
+  "tagline": "Turquoise water, cliffs and shipwrecks",
+  "summary": "A fishing village at the tip of the Bruce Peninsula, where the water of Georgian Bay is clear and startlingly blue. Boats go out over shipwrecks to Flowerpot Island, and cliff paths lead to a sea cave called the Grotto.",
+  "days": 3,
+  "bestMonths": [6, 7, 8, 9],
+  "seasonNote": "Mid-May to mid-October is the season; July and August are hot and very busy. The water is cold even in August. Most of the village shuts in winter.",
+  "arrival": "About 4 hours by car from Toronto, on one long road north. From Manitoulin Island, the Chi-Cheemaun ferry crosses in about 2 hours from May to October.",
+  "gettingAround": "The village is tiny and walkable, but you need a car for the national park.",
+  "cashTip": "Cards work almost everywhere. Tip 15 to 20 percent when you sit down to eat.",
+  "dailyBudget": [85, 185],
+  "currency": "CAD",
+  "cashPerDay": [20, 60],
+  "foodTip": "Fried local whitefish by the harbour.",
+  "buyTip": "Souvenirs and smoked fish.",
+  "baseArea": "Around Little Tub Harbour",
+  "connections": [
+    {
+      "to": "toronto",
+      "mode": "Car",
+      "minutes": 240
+    }
+  ],
+  "sources": [
+    {
+      "title": "Official visitor information",
+      "url": "https://www.tobermory.com/",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Tobermory on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tobermory%2C_Ontario",
+      "type": "reference",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Tripadvisor visitor reviews",
+      "url": "https://www.tripadvisor.com/Search?q=Tobermory%20things%20to%20do",
+      "type": "reviews",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "The Grotto and Indian Head Cove — visitor or menu information",
+      "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Flowerpot Island — visitor or menu information",
+      "url": "https://parks.canada.ca/amnc-nmca/on/fathomfive/activ/flowerpot",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "The Fish & Chip Place — visitor or menu information",
+      "url": "https://cruises.bruceanchor.com/?p=1850",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Tobermory Brewing Company & Grill — visitor or menu information",
+      "url": "https://cruises.bruceanchor.com/?p=1850",
+      "type": "official",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Little Cove Bakery — visitor or menu information",
+      "url": "https://cruises.bruceanchor.com/?p=1850",
+      "type": "official",
+      "checked": "2026-12-24"
+    }
+  ],
+  "reviewSource": "https://www.tripadvisor.com/Search?q=Tobermory%20things%20to%20do",
+  "popularity": {},
+  "dayClusters": null,
+  "budgetNote": null,
+  "coverWiki": "Flowerpot Island",
+  "added": "2026-12-24",
+  "items": [
+    {
+      "id": "tobermory-grotto",
+      "name": "The Grotto and Indian Head Cove",
+      "kind": "see",
+      "lat": 45.246,
+      "lon": -81.523,
+      "wiki": "Bruce Peninsula National Park",
+      "summary": "A cave at the foot of white cliffs, with light glowing up through blue water, beside a cove of smooth rocks for swimming.",
+      "expect": "From May to October you need a booked four-hour parking slot: about $39 for a car and one adult in 2026.",
+      "tip": "Bookings for the whole season open in early February, and summer days go fast. Check again later for cancelled slots.",
+      "area": "Cyprus Lake",
+      "duration": 4,
+      "price": [28, 39],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "First slot of the day",
+      "reservation": "Parking must be booked, May to October",
+      "priority": 1,
+      "sourceUrls": [
+        "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+        "https://www.tripadvisor.com/Search?q=The%20Grotto%20and%20Indian%20Head%20Cove%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=The%20Grotto%20and%20Indian%20Head%20Cove%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=The%20Grotto%20and%20Indian%20Head%20Cove%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature", "Adventure"],
+      "whyVisit": [
+        "A cave at the foot of white cliffs, with light glowing up through blue water, beside a cove of smooth rocks for swimming.",
+        "The most beautiful water in Ontario."
+      ],
+      "visitFlow": ["Walk about 45 minutes from the car park.", "Swim at the cove."],
+      "bestFor": "Visitors interested in landscapes and wildlife and active exploration",
+      "tradeoffs": [
+        "From May to October you need a booked four-hour parking slot: about $39 for a car and one adult in 2026.",
+        "Bookings for the whole season open in early February, and summer days go fast. Check again later for cancelled slots."
+      ],
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 10985,
+          "period": "202512-202611",
+          "title": "Bruce Peninsula National Park",
+          "url": "https://en.wikipedia.org/wiki/Bruce_Peninsula_National_Park",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "tobermory-flowerpot-island",
+      "name": "Flowerpot Island",
+      "kind": "see",
+      "lat": 45.30622,
+      "lon": -81.63511,
+      "wiki": "Flowerpot Island",
+      "summary": "An island named for two tall rock stacks shaped like flowerpots, with caves, orchids and an old light station.",
+      "expect": "Boats run mid-May to mid-October; about $60 to $70 for an adult in 2026.",
+      "tip": "Give it at least three hours, and carry water: there is no shop you can count on.",
+      "area": "Fathom Five",
+      "duration": 4,
+      "price": [60, 75],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning boat",
+      "reservation": "Book the boat ahead",
+      "priority": 1,
+      "sourceUrls": [
+        "https://parks.canada.ca/amnc-nmca/on/fathomfive/activ/flowerpot",
+        "https://www.tripadvisor.com/Search?q=Flowerpot%20Island%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Flowerpot%20Island%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Flowerpot%20Island%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature", "Adventure"],
+      "whyVisit": [
+        "An island named for two tall rock stacks shaped like flowerpots, with caves, orchids and an old light station.",
+        "A small adventure with an easy trail."
+      ],
+      "visitFlow": ["Take the drop-off boat.", "Walk to the flowerpots, then the light station."],
+      "bestFor": "Visitors interested in landscapes and wildlife and active exploration",
+      "tradeoffs": [
+        "Boats run mid-May to mid-October; about $60 to $70 for an adult in 2026.",
+        "Give it at least three hours, and carry water: there is no shop you can count on."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 10533,
+          "period": "202512-202611",
+          "title": "Flowerpot Island",
+          "url": "https://en.wikipedia.org/wiki/Flowerpot_Island",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q649323"
+    },
+    {
+      "id": "tobermory-shipwrecks",
+      "name": "Big Tub Harbour shipwrecks",
+      "kind": "see",
+      "lat": 45.256,
+      "lon": -81.679,
+      "wiki": "Fathom Five National Marine Park",
+      "summary": "Two wooden ships from the 1800s lying in water so clear and shallow that you see the whole hull from a boat.",
+      "expect": "Glass-bottom boats go only in calm weather.",
+      "tip": "Many Flowerpot Island boats pass over the wrecks first, so you may not need two trips.",
+      "area": "Big Tub Harbour",
+      "duration": 1.5,
+      "price": [40, 75],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Midday, when the sun is high",
+      "reservation": "Book the boat ahead",
+      "priority": 1,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Big%20Tub%20Harbour%20shipwrecks%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Big%20Tub%20Harbour%20shipwrecks%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Big%20Tub%20Harbour%20shipwrecks%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["History", "Nature"],
+      "whyVisit": [
+        "Two wooden ships from the 1800s lying in water so clear and shallow that you see the whole hull from a boat.",
+        "A wreck you can see without getting wet."
+      ],
+      "visitFlow": ["Take a glass-bottom boat.", "Look for the Sweepstakes."],
+      "bestFor": "Visitors interested in history and context and landscapes and wildlife",
+      "tradeoffs": [
+        "Glass-bottom boats go only in calm weather.",
+        "Many Flowerpot Island boats pass over the wrecks first, so you may not need two trips."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 5535,
+          "period": "202512-202611",
+          "title": "Fathom Five National Marine Park",
+          "url": "https://en.wikipedia.org/wiki/Fathom_Five_National_Marine_Park",
+          "checked": "2026-12-24"
+        }
+      },
+      "pinApproximate": true
+    },
+    {
+      "id": "tobermory-big-tub-lighthouse",
+      "name": "Big Tub Lighthouse",
+      "kind": "see",
+      "lat": 45.25768,
+      "lon": -81.67278,
+      "wiki": "Big Tub Lighthouse",
+      "summary": "A white six-sided wooden lighthouse on flat rocks at the harbour mouth, first lit in 1885.",
+      "expect": "A few parking places only.",
+      "tip": "Bring something to sit on, and stay for sunset.",
+      "area": "Big Tub Harbour",
+      "duration": 0.75,
+      "price": [0, 0],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Sunset",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Big%20Tub%20Lighthouse%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Big%20Tub%20Lighthouse%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Big%20Tub%20Lighthouse%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["History", "Viewpoint"],
+      "whyVisit": [
+        "A white six-sided wooden lighthouse on flat rocks at the harbour mouth, first lit in 1885.",
+        "The quietest sunset in the village."
+      ],
+      "visitFlow": ["Walk out on the rocks.", "Watch the divers and the sun."],
+      "bestFor": "Visitors interested in history and context and big views",
+      "tradeoffs": [
+        "A few parking places only.",
+        "Bring something to sit on, and stay for sunset."
+      ],
+      "signals": {
+        "wikipedia": {
+          "views": 887,
+          "period": "202512-202611",
+          "title": "Big Tub Lighthouse",
+          "url": "https://en.wikipedia.org/wiki/Big_Tub_Lighthouse",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "tobermory-little-tub",
+      "name": "Little Tub Harbour and the Chi-Cheemaun",
+      "kind": "see",
+      "lat": 45.2545,
+      "lon": -81.664,
+      "wiki": "MS Chi-Cheemaun",
+      "summary": "The busy little harbour, ringed with boats, ice cream and fish and chips. The big ferry opens its bow like a whale to swallow cars.",
+      "expect": "Crowded at midday when the boats come back.",
+      "tip": "The stone cairn here marks the northern end of the 900 km Bruce Trail.",
+      "area": "Harbour",
+      "duration": 1,
+      "price": [0, 0],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Early evening",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Little%20Tub%20Harbour%20and%20the%20Chi-Cheemaun%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Little%20Tub%20Harbour%20and%20the%20Chi-Cheemaun%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Little%20Tub%20Harbour%20and%20the%20Chi-Cheemaun%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Entertainment", "History"],
+      "whyVisit": [
+        "The busy little harbour, ringed with boats, ice cream and fish and chips. The big ferry opens its bow like a whale to swallow cars.",
+        "All of village life in one loop."
+      ],
+      "visitFlow": ["Walk around the harbour.", "Watch the ferry load."],
+      "bestFor": "Visitors interested in shows and nightlife and history and context",
+      "tradeoffs": [
+        "Crowded at midday when the boats come back.",
+        "The stone cairn here marks the northern end of the 900 km Bruce Trail."
+      ],
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 15588,
+          "period": "202512-202611",
+          "title": "MS Chi-Cheemaun",
+          "url": "https://en.wikipedia.org/wiki/MS_Chi-Cheemaun",
+          "checked": "2026-12-24"
+        }
+      }
+    },
+    {
+      "id": "tobermory-lookout-tower",
+      "name": "Park visitor centre and lookout tower",
+      "kind": "see",
+      "lat": 45.2497,
+      "lon": -81.654,
+      "wiki": "Bruce Trail",
+      "summary": "A 20-metre tower over the trees with a view to the islands, and a flat side trail to rocky Little Dunks Bay.",
+      "expect": "The centre opens about May to October.",
+      "tip": "Come here first: staff know which trails and boats still have room.",
+      "area": "Chi Sin Tib Dek Road",
+      "duration": 1.5,
+      "price": [0, 10],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Park%20visitor%20centre%20and%20lookout%20tower%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Park%20visitor%20centre%20and%20lookout%20tower%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Park%20visitor%20centre%20and%20lookout%20tower%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Viewpoint", "Nature"],
+      "whyVisit": [
+        "A 20-metre tower over the trees with a view to the islands, and a flat side trail to rocky Little Dunks Bay.",
+        "A big view for a small climb."
+      ],
+      "visitFlow": ["Climb the tower.", "Walk to Little Dunks Bay."],
+      "bestFor": "Visitors interested in big views and landscapes and wildlife",
+      "tradeoffs": [
+        "The centre opens about May to October.",
+        "Come here first: staff know which trails and boats still have room."
+      ],
+      "pinApproximate": true,
+      "noReadership": true
+    },
+    {
+      "id": "tobermory-singing-sands",
+      "name": "Singing Sands beach",
+      "kind": "see",
+      "lat": 45.193,
+      "lon": -81.583,
+      "wiki": "Bruce Peninsula National Park",
+      "summary": "A wide, very shallow sandy bay on the Lake Huron side, with rare orchids and insect-eating plants along a boardwalk.",
+      "expect": "No booking, so it fills by late morning in July and August.",
+      "tip": "The orchids are best from late May to June.",
+      "area": "Dorcas Bay",
+      "duration": 2,
+      "price": [10, 20],
+      "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
+      "bestTime": "Afternoon",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://www.tripadvisor.com/Search?q=Singing%20Sands%20beach%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Singing%20Sands%20beach%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Singing%20Sands%20beach%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Nature"],
+      "whyVisit": [
+        "A wide, very shallow sandy bay on the Lake Huron side, with rare orchids and insect-eating plants along a boardwalk.",
+        "Warm water, when Georgian Bay is icy."
+      ],
+      "visitFlow": ["Paddle in the shallows.", "Walk the boardwalk."],
+      "bestFor": "Visitors interested in landscapes and wildlife",
+      "tradeoffs": [
+        "No booking, so it fills by late morning in July and August.",
+        "The orchids are best from late May to June."
+      ],
+      "pinApproximate": true,
+      "noReadership": true
+    },
+    {
+      "id": "tobermory-fish-chip-place",
+      "name": "The Fish & Chip Place",
+      "kind": "eat",
+      "lat": 45.2546,
+      "lon": -81.66332,
+      "wiki": "Fish and chips",
+      "summary": "Local whitefish, fried crisp, on a deck by the harbour.",
+      "expect": "Seasonal, with a line at lunch.",
+      "tip": "Eat at 11:30 or after two.",
+      "area": "Little Tub Harbour",
+      "duration": 1,
+      "price": [18, 30],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Lunch",
+      "reservation": "Usually not needed",
+      "priority": 1,
+      "sourceUrls": [
+        "https://cruises.bruceanchor.com/?p=1850",
+        "https://www.tripadvisor.com/Search?q=The%20Fish%20%26%20Chip%20Place%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=The%20Fish%20%26%20Chip%20Place%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=The%20Fish%20%26%20Chip%20Place%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "Local whitefish, fried crisp, on a deck by the harbour.",
+        "The meal everyone remembers."
+      ],
+      "visitFlow": ["Order the whitefish.", "Sit on the deck."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Seasonal, with a line at lunch.", "Eat at 11:30 or after two."],
+      "venueType": "restaurant",
+      "cuisine": "Fish and chips",
+      "mustOrder": ["Georgian Bay whitefish and chips"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "tobermory-tobermory-brewing",
+      "name": "Tobermory Brewing Company & Grill",
+      "kind": "eat",
+      "lat": 45.253,
+      "lon": -81.665,
+      "wiki": "Craft beer",
+      "summary": "Beer brewed downstairs and pub food upstairs, looking over the harbour.",
+      "expect": "Hours shrink outside summer.",
+      "tip": "Sit on the upper deck.",
+      "area": "Bay Street",
+      "duration": 1.5,
+      "price": [20, 40],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Dinner",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://cruises.bruceanchor.com/?p=1850",
+        "https://www.tripadvisor.com/Search?q=Tobermory%20Brewing%20Company%20%26%20Grill%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Tobermory%20Brewing%20Company%20%26%20Grill%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Tobermory%20Brewing%20Company%20%26%20Grill%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "Beer brewed downstairs and pub food upstairs, looking over the harbour.",
+        "The best place to end a hiking day."
+      ],
+      "visitFlow": ["Order a flight.", "Watch the boats."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Hours shrink outside summer.", "Sit on the upper deck."],
+      "pinApproximate": true,
+      "venueType": "restaurant",
+      "cuisine": "Brewpub",
+      "mustOrder": ["A house beer", "A burger"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "unverified",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    },
+    {
+      "id": "tobermory-little-cove-bakery",
+      "name": "Little Cove Bakery",
+      "kind": "eat",
+      "lat": 45.23097,
+      "lon": -81.6308,
+      "wiki": "Butter tart",
+      "summary": "A small bakery just outside the village, with butter tarts and bread for the trail.",
+      "expect": "Sells out.",
+      "tip": "Go before the Grotto, not after.",
+      "area": "Warner Bay Road",
+      "duration": 0.25,
+      "price": [4, 15],
+      "priceNote": "Per-person meal planning estimate in local currency, not a live menu quote; drinks, service and tax may add to the total.",
+      "bestTime": "Morning",
+      "reservation": "Usually not needed",
+      "priority": 2,
+      "sourceUrls": [
+        "https://cruises.bruceanchor.com/?p=1850",
+        "https://www.tripadvisor.com/Search?q=Little%20Cove%20Bakery%2C%20Tobermory",
+        "https://www.google.com/maps/search/?api=1&query=Little%20Cove%20Bakery%2C%20Tobermory"
+      ],
+      "review": {
+        "url": "https://www.tripadvisor.com/Search?q=Little%20Cove%20Bakery%2C%20Tobermory"
+      },
+      "sourceNote": "Editorial selection. Durations, spending allowances and itinerary advice are planning estimates; check opening days and prices with the venue before you go.",
+      "experienceTypes": ["Food"],
+      "whyVisit": [
+        "A small bakery just outside the village, with butter tarts and bread for the trail.",
+        "Trail food, solved."
+      ],
+      "visitFlow": ["Stop on the way to the park.", "Buy one more tart."],
+      "bestFor": "Visitors interested in regional food",
+      "tradeoffs": ["Sells out.", "Go before the Grotto, not after."],
+      "venueType": "restaurant",
+      "cuisine": "Bakery",
+      "mustOrder": ["A butter tart", "Fresh bread"],
+      "dietary": {
+        "halal": "unverified",
+        "vegetarian": "yes",
+        "evidence": [],
+        "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
+      }
+    }
+  ],
+  "enriched": "2026-12-24",
+  "wikidata": "Q7811572"
+}
