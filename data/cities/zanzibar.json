@@ -171,7 +171,7 @@
           "period": "202512-202611",
           "title": "Stone Town",
           "url": "https://en.wikipedia.org/wiki/Stone_Town",
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         }
       },
       "review": {
@@ -226,7 +226,7 @@
           "period": "202512-202611",
           "title": "Christ Church Cathedral, Zanzibar",
           "url": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral%2C_Zanzibar",
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         }
       },
       "review": {
@@ -285,7 +285,7 @@
           "period": "202512-202611",
           "title": "Old Fort of Zanzibar",
           "url": "https://en.wikipedia.org/wiki/Old_Fort_of_Zanzibar",
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         }
       },
       "review": {
@@ -345,7 +345,7 @@
           "period": "202512-202611",
           "title": "Forodhani Gardens",
           "url": "https://en.wikipedia.org/wiki/Forodhani_Gardens",
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         }
       },
       "review": {
@@ -453,7 +453,7 @@
           "period": "202512-202611",
           "title": "Changuu",
           "url": "https://en.wikipedia.org/wiki/Changuu",
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         }
       },
       "review": {
@@ -510,8 +510,8 @@
       "id": "zanzibar-nungwi-beach",
       "name": "Nungwi Beach",
       "kind": "see",
-      "lat": -5.7265,
-      "lon": 39.2935,
+      "lat": -5.726,
+      "lon": 39.296,
       "wiki": "Nungwi",
       "summary": "White sand and clear water at the island's northern tip, with dhows built by hand on the shore.",
       "expect": "The liveliest beach, with bars and sellers.",
@@ -550,15 +550,24 @@
         "The liveliest beach, with bars and sellers.",
         "The tide hardly moves the water here, so you can swim most of the day."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 6482,
+          "period": "202512-202611",
+          "title": "Nungwi",
+          "url": "https://en.wikipedia.org/wiki/Nungwi",
+          "checked": "2026-12-24"
+        }
+      },
+      "wikidata": "Q3376139"
     },
     {
       "id": "zanzibar-paje-beach",
       "name": "Paje Beach",
       "kind": "see",
-      "lat": -6.2655,
-      "lon": 39.5358,
+      "lat": -6.27706,
+      "lon": 39.53663,
       "wiki": "Paje, Tanzania",
       "summary": "A long pale beach behind a shallow lagoon, full of kites when the wind blows.",
       "expect": "At low tide the sea draws far out and swimming stops.",
@@ -598,7 +607,6 @@
         "At low tide the sea draws far out and swimming stops.",
         "Look up the day's tide first: swim at high water, walk the flats at low."
       ],
-      "pinApproximate": true,
       "excursion": true
     },
     {
@@ -647,7 +655,16 @@
         "Touristy, and it ends with a spice table to buy from.",
         "Book through your stay and agree what is included, such as lunch and the ride."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 727,
+          "period": "202512-202611",
+          "title": "Kizimbani",
+          "url": "https://en.wikipedia.org/wiki/Kizimbani",
+          "checked": "2026-12-24"
+        }
+      }
     },
     {
       "id": "zanzibar-lukmaan-restaurant",
@@ -1011,6 +1028,7 @@
     }
   ],
   "popularity": {},
+  "enriched": "2026-12-24",
   "wikidata": "Q844417",
   "local": {
     "name": "Wilaya ya Unguja Mjini",
