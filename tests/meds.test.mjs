@@ -142,6 +142,6 @@ test('Pill times: 8:00 at home in Toronto is 21:00 in Tokyo; Today leads before 
   await there.reload();
   await there.waitForSelector('.rd-today');
   await there.waitForFunction(() => typeof mdTodayHtml === 'function' && moreDone);
-  assert.match(await there.textContent('.rd-today .rd-now'), /Medicine at 21:00 here/);
+  assert.match(await there.textContent('.rd-today .rd-now'), /Medicine at 9 pm here 8 am at home/);
   assert.deepEqual(there.errors, []);
 });
