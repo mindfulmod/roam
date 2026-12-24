@@ -32,9 +32,38 @@ const near = (page, id) =>
     return hav({ lat: at.lat, lon: at.lng }, C[id]) < 25 && map.getZoom() >= 10;
   }, id);
 
+test('a map searched before the local names are here finds them once they come', async () => {
+  const context = await browser.newContext({
+    viewport: DESK,
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce',
+  });
+  await context.route(
+    (u) => u.origin !== origin,
+    (r) => r.abort(),
+  );
+  const page = await context.newPage();
+  let release;
+  const held = new Promise((r) => (release = r));
+  await context.route(/\/more\.[0-9a-f]+\.json/, (r) => held.then(() => r.continue()));
+  await page.goto(origin + '/#/map');
+  await page.waitForFunction(() => mapMarkers.kyoto && placesDone);
+  await search(page, 'medina');
+  assert.equal((await rows(page))[0], 'Medina');
+  await search(page, 'المدينة المنورة');
+  assert.equal(await page.evaluate(() => moreDone), false);
+  release();
+  // The words still in the box are looked for again by themselves, and the map goes there.
+  await page.waitForFunction(
+    () => document.querySelector('#map-list .maplistitem h4')?.textContent === 'Medina',
+  );
+  assert.ok(await near(page, 'medina'));
+  await context.close();
+});
+
 test('searching a city shows the city first, its places next, and takes the map there', async () => {
   const page = await openApp(browser, origin, { hash: '#/map', viewport: DESK });
-  await page.waitForFunction(() => mapMarkers.kyoto);
+  await page.waitForFunction(() => mapMarkers.kyoto && moreDone);
   for (const q of ['medina', 'Madinah', 'المدينة المنورة']) {
     await search(page, '');
     await search(page, q);
