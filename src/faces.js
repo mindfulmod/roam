@@ -786,35 +786,45 @@ function fcPic(code) {
 
 // ---------------------------------------------------------------- one picture each
 // A drawn face is some thirty shapes, and the feed shows fifty faces. So each face, and each colour
-// of stone, is turned into a picture once and reused: one element on the page instead of thirty,
-// still a drawing, so sharp at any size. Until its picture is ready a face is drawn in place, so
-// nobody is ever blank.
-const fcPics = new Map(); // what it shows, and whether small: { url, img, ready }
+// of stone, is turned into a picture once and reused: one element on the page instead of thirty.
+// The picture is dots, not shapes, because the browser lays a drawing out again for every size it
+// is shown at. It has enough of them for the biggest avatar on a page (92px) on this screen.
+// Until its picture is ready a face is drawn in place, so nobody is ever blank.
+const fcPics = new Map(); // what it shows, and whether small: { url, img } once ready, or null
 function fcPicture(code, color, tiny) {
   const face = !!fcRead(code);
   if (!face && !/^#[\da-f]{3,8}$/i.test(color)) return '';
   const small = face && tiny,
-    key = (face ? code : color) + (small ? ' tiny' : ''),
-    had = fcPics.get(key);
-  if (had) return had.ready ? had.url : '';
+    key = (face ? code : color) + (small ? ' tiny' : '');
+  if (fcPics.has(key)) return fcPics.get(key)?.url || '';
+  fcPics.set(key, null);
   const svg = (face ? fcPic(code) : `<svg viewBox="0 0 100 100">${fcStoneShape(color)}</svg>`)
-      .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" ')
-      // Styles outside do not reach inside a picture (see .tiny in faces.css).
-      .replace('>', small ? '><style>.fc-fine{display:none}</style>' : '>'),
-    img = new Image(),
-    pic = { url: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img };
-  // The image is held on to, so it stays ready to show.
-  fcPics.set(key, pic);
-  img.src = pic.url;
-  img.decode().then(
-    () => (pic.ready = true),
+    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" ')
+    // Styles outside do not reach inside a picture (see .tiny in faces.css).
+    .replace('>', small ? '><style>.fc-fine{display:none}</style>' : '>');
+  fcDots(svg).then(
+    (pic) => fcPics.set(key, pic),
     () => {}, // drawn in place from then on
   );
   return '';
 }
+async function fcDots(svg) {
+  const drawn = new Image(),
+    img = new Image(),
+    cv = document.createElement('canvas');
+  drawn.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  await drawn.decode();
+  cv.width = cv.height = Math.round(100 * Math.min(3, Math.max(1, window.devicePixelRatio || 1)));
+  cv.getContext('2d').drawImage(drawn, 0, 0, cv.width, cv.height);
+  img.src = URL.createObjectURL(await new Promise((ok) => cv.toBlob(ok)));
+  await img.decode();
+  // The image is held on to, so it stays ready to show.
+  return { url: img.src, img };
+}
 // What goes in the arch: [its picture, if ready, and what stands inside the element].
-function fcLook(code, name, color, tiny) {
-  const url = fcPicture(code, color, tiny);
+function fcLook(code, name, color, cls) {
+  // The one in the picker is bigger than its picture would be, and changes with every tap.
+  const url = /\bfc-huge\b/.test(cls) ? '' : fcPicture(code, color, /\btiny\b/.test(cls));
   if (fcRead(code)) return [url, url ? '' : fcPic(code)];
   const stone = url ? '' : `<svg viewBox="0 0 100 100">${fcStoneShape('var(--who)')}</svg>`;
   return [url, `${stone}<i>${fcInitial(name)}</i>`];
@@ -829,7 +839,7 @@ function fcAvatar(who, cls = '', more = '') {
   const fixed = typeof who.face === 'string',
     id = !fixed && who.id ? String(who.id) : '',
     code = fixed ? who.face : fcOf(id);
-  const [url, inside] = fcLook(code, who.name, who.color, /\btiny\b/.test(cls));
+  const [url, inside] = fcLook(code, who.name, who.color, cls);
   return `<span class="st-avatar ${cls}"${id ? ` data-av="${esc(id)}" data-name="${esc(who.name)}"` : ''} style="--who:${esc(who.color)}${url ? `;background-image:url(${url})` : ''}"${more} aria-hidden="true">${inside}</span>`;
 }
 // Faces that arrive, or change, after a page was drawn.
@@ -839,7 +849,7 @@ function fcRepaint() {
       fcOf(e.dataset.av),
       e.dataset.name,
       e.style.getPropertyValue('--who').trim(),
-      e.classList.contains('tiny'),
+      e.className,
     );
     e.style.backgroundImage = url ? `url(${url})` : '';
     e.innerHTML = inside;

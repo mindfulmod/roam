@@ -171,8 +171,7 @@ test('signed in: yours is saved to your account, friends see it, and signing out
 test('the feed shows each face as one ready picture, small ones without the fine marks', async () => {
   const page = await openApp(browser, origin, { hash: '#/' });
   await page.waitForFunction(
-    () =>
-      typeof fcPics !== 'undefined' && fcPics.size && [...fcPics.values()].every((p) => p.ready),
+    () => typeof fcPics !== 'undefined' && fcPics.size && [...fcPics.values()].every(Boolean),
   );
   await go(page, '#/feed');
   await page.waitForSelector('.soc-item .st-avatar');
