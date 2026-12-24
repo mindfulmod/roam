@@ -156,7 +156,7 @@ test('opens with no signal, and does not wait on a signal that never answers', a
   try {
     const t = Date.now();
     // A photo that was never kept may hang for as long as it likes: what counts is seeing the page.
-    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' }).catch((e) => { const a = log.join(' ; '); const again = await page.goto(origin + '/?weak2', { timeout: 9000, waitUntil: 'commit' }).then(() => 'opened', () => 'no'); throw new Error('LOG ' + a + ' AGAIN ' + again + ' ' + log.slice(-3).join(' ; ')); });
+    await page.goto(origin + '/?weak', { timeout: 20000, waitUntil: 'commit' }).catch(async () => { const a = log.join(' ; '); const again = await page.goto(origin + '/?weak2', { timeout: 9000, waitUntil: 'commit' }).then(() => 'opened', () => 'no'); throw new Error('LOG ' + a + ' AGAIN ' + again + ' ' + log.slice(-3).join(' ; ')); });
     await page.waitForSelector('#nu', { timeout: 20000 });
     assert.ok(Date.now() - t < 12000, `took ${Date.now() - t} ms`);
   } finally {

@@ -160,10 +160,13 @@ test('two tabs: a log open in both keeps the stops of both', async () => {
     );
   await add(a, 'sa', '09:00');
   await add(b, 'sb', '10:00');
-  const uids = await a.evaluate(() =>
-    JSON.parse(localStorage.getItem('roam-trip-log')).stops.map((s) => s.uid),
+  // A browser shows one tab what another wrote a moment later.
+  await a.waitForFunction(
+    () =>
+      JSON.parse(localStorage.getItem('roam-trip-log'))
+        .stops.map((s) => s.uid)
+        .join() === 'sa,sb',
   );
-  assert.deepEqual(uids, ['sa', 'sb']);
   await close(a);
 });
 
