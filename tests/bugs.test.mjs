@@ -69,7 +69,7 @@ test('A Kenya and Bangkok trip: malaria said once, in the clinic row due six wee
   await page.waitForSelector('.rd-ready');
   const row = page.locator('details[data-keep="rd-bugs"]');
   assert.match(await row.locator('.rd-short').textContent(), /Repellent for Bangkok and Nairobi/);
-  const clinic = page.locator('#rd-rows > [data-keep="rd-health"]');
+  const clinic = page.locator('[data-keep="rd-health"]');
   assert.match(await clinic.locator('.rd-short').textContent(), /malaria/);
   assert.match(await clinic.textContent(), /Kenya.*Malaria: take tablets/);
   await page.evaluate(() =>

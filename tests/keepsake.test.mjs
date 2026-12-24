@@ -203,3 +203,38 @@ test('a trip from before the app makes a picture, with no days made up', async (
   );
   assert.deepEqual(page.errors, []);
 });
+
+test('what you spotted: on its day, in the picture and the book until you take it out', async () => {
+  const page = await finished();
+  await page.evaluate(() => {
+    S.spots = {
+      'tokyo-sandals': '2027-07-10',
+      'tokyo-cats': '2027-07-10',
+      'kyoto-fox-key': '2027-07-13',
+      'paris-metro-frog': '2027-07-12',
+    };
+    persist();
+  });
+  await page.goto(origin + '/#/story/my-trip');
+  await page.waitForSelector('.story-page');
+  await page.click('.ks-way.picture');
+  await ready(page, 'ks-save');
+  const read = () =>
+    page.evaluate(() => ({
+      days: ksNow.k.days.map((d) => d.spots),
+      picture: ksPictureSpots(ksNow.k).map((s) => s.id),
+    }));
+  assert.deepEqual(await read(), {
+    days: [['tokyo-sandals', 'tokyo-cats'], [], [], ['kyoto-fox-key']],
+    // One from each day first.
+    picture: ['tokyo-sandals', 'kyoto-fox-key', 'tokyo-cats'],
+  });
+  await page.click('[data-action="ks-tab"][data-id="book"]');
+  await ready(page, 'ks-fold');
+  await page.uncheck('[data-ks-spots]');
+  await ready(page, 'ks-fold');
+  assert.deepEqual((await read()).picture, []);
+  assert.equal(await page.evaluate(() => wuGet(ksNow.k.id).keep.spots), false);
+  assert.equal(await page.locator('[data-ks-spots]').count(), 1, 'it can be put back');
+  assert.deepEqual(page.errors, []);
+});
