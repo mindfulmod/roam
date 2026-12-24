@@ -245,7 +245,8 @@ function hmOkText(cid, i) {
   const d = rdDayList()[i],
     n = rdDayList().length,
     mood = hmGet(hmMoodKey(tlToday()));
-  const where = d?.to ? `On my way to ${d.to.name}` : `All good in ${C[cid].name}`;
+  const late = d?.night && nuTicked(tlToday()) != null,
+    where = d?.to || late ? `On my way to ${(d.to || d.night).name}` : `All good in ${C[cid].name}`;
   return `${where}${mood === 'good' ? ' 🙂' : ''}. Day ${i + 1} of ${n}.`;
 }
 

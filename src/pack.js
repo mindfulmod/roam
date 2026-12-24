@@ -349,7 +349,7 @@ function pkTile(s) {
       .sort((a, b) => a - b)
       .map((m) => PK_MONTH[m - 1])
       .join('–');
-  return `<li class="pk-tile sky-${ico}"><span class="pk-city">${esc(s.c.name)}</span><span class="pk-sky" role="img" aria-label="${say}">${icon(ico)}</span><span class="pk-temp" aria-label="Highs about ${s.w.hi}°C, lows about ${s.w.lo}°C"><b>${s.w.hi}°</b><small>${s.w.lo}°</small></span><span class="pk-rain" aria-label="Rain on about ${s.w.wet} days a month">${icon('drop')}${s.w.wet} days</span><small class="pk-when">${when}</small></li>`;
+  return `<li class="pk-tile sky-${ico}"><span class="pk-city">${esc(s.c.name)}</span><span class="pk-sky" role="img" aria-label="${say}">${icon(ico)}</span><span class="pk-temp" aria-label="Highs about ${s.w.hi}°C, lows about ${s.w.lo}°C"><b>${s.w.hi}°</b><small>${s.w.lo}°</small></span><span class="pk-rain" aria-label="Rain on about ${s.w.wet} days a month">${icon('drop')}${s.w.wet} day${s.w.wet === 1 ? '' : 's'}</span><small class="pk-when">${when}</small></li>`;
 }
 
 function pkRow(r) {

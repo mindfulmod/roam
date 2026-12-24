@@ -22,7 +22,7 @@ const MV_CHECKED = 'Dec 2026';
 const MV_WALK_MAX = 20;
 // Road km at town speed; the rest of a longer ride goes quicker.
 const MV_TOWN = 12;
-const MV_BY = { train: 'train or bus', taxi: 'taxi', car: 'car', bus: 'bus' };
+const MV_BY = { train: 'train or bus', taxi: 'taxi', car: 'car', bus: 'bus', ship: 'boat' };
 
 // Your own wheels here: a town where a car is the way, or a stop on a road trip.
 function mvWheels(c) {
@@ -88,7 +88,8 @@ function mvLeg(a, b, c) {
   // Eight minutes on the map is a hard eight minutes when it is all uphill: a ride up to a real climb.
   const easy = typeof ezEasy === 'function' && ezEasy(),
     max = !easy ? MV_WALK_MAX : P[b.id]?.legs?.[0] === 2 ? EZ_UP_MAX : EZ_WALK_MAX;
-  if (set && (set.min >= 60 || walk > max)) return set;
+  // An island is never a walk, however near it is.
+  if (set && (set.by === 'ship' || set.min >= 60 || walk > max)) return set;
   const known = mvRoad(a, b, c);
   if (known) return known;
   if (walk <= max) return { by: 'walk', min: walk, mode: 'walking' };

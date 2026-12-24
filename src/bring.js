@@ -105,7 +105,8 @@ function brNeeds(o) {
       add('snacks', 'cup', 'Water and snacks');
       add('offmap', 'map', 'Map saved for no signal');
     }
-    if (!o.ticket && o.ico === 'train') add(`ticket-${o.of}`, 'ticket', 'Your ticket');
+    if (!o.ticket && ['train', 'bus', 'ship'].includes(o.ico))
+      add(`ticket-${o.of}`, 'ticket', 'Your ticket');
     if (['train', 'bus', 'ship', 'car'].includes(o.ico)) {
       add('bags', 'bag', 'All your bags');
       if (o.ico !== 'car') add('charger', 'plug', 'Chargers and cables');

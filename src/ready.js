@@ -85,7 +85,10 @@ function rdDayList() {
     const c = C[S.trip[ci]];
     for (const day of citySchedule(c).bins) out.push({ city: c, items: day.items, day });
     const next = C[S.trip[ci + 1]];
-    if (next) out.push({ city: c, to: next, leg: leg(c, next) });
+    if (!next) continue;
+    // By night you are still here all day: `night`, not `to`, is where you wake up tomorrow.
+    const l = leg(c, next);
+    out.push(l.night ? { city: c, items: [], night: next, leg: l } : { city: c, to: next, leg: l });
   }
   return out;
 }
@@ -416,27 +419,32 @@ function rdTodayHtml(dates) {
     areas = (d.items || []).map((p) => p.area).filter((x, j, a) => x && a.indexOf(x) === j);
   const title = d.to
     ? `${c.name} to ${d.to.name}`
-    : d.day?.rite
-      ? d.day.rite
-      : d.items.length
-        ? areas.slice(0, 2).join(' & ') || c.name
-        : feTitle(d.day?.edge) || 'A free day';
+    : d.night
+      ? `${d.leg.mode.split(',')[0]} to ${d.night.name}`
+      : d.day?.rite
+        ? d.day.rite
+        : d.items.length
+          ? areas.slice(0, 2).join(' & ') || c.name
+          : feTitle(d.day?.edge) || 'A free day';
   // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
     ? tvShow(c, d.to)
       ? tvTodayHtml(c, d.to, dates.today)
-      : `<p class="rd-line">${icon(tvIcon(c, d.to))}${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}</p>`
-    : d.items.length
-      ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
-        `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
-      : d.day?.rite
-        ? '' // a day of walking the Camino: Next up has it
-        : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || 'Rest, wander, or add a place'}</p>`;
+      : `<p class="rd-line">${icon(tvIcon(c, d.to))}<span>${esc(d.leg.mode)}${d.leg.minutes ? ' · ' + esc(durationLabel(d.leg.minutes)) : ''}${tvFlyNote(c, d.to) ? `<br><small>${esc(tvFlyNote(c, d.to))}</small>` : ''}</span></p>`
+    : d.night
+      ? tvTodayHtml(c, d.night, dates.today)
+      : d.items.length
+        ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
+          `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
+        : d.day?.rite
+          ? '' // a day of walking the Camino: Next up has it
+          : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || 'Rest, wander, or add a place'}</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
+    go = next?.to || next?.night,
     tomorrow =
-      next?.to && !d.to
-        ? `<p class="rd-line rd-next">${icon(tvIcon(c, next.to))}Tomorrow: ${esc(next.leg.mode)} to ${esc(next.to.name)}</p>${tvTomorrowHtml(c, next.to)}`
+      go && !d.to
+        ? `<p class="rd-line rd-next">${icon(tvIcon(c, go))}<span>Tomorrow: ${esc(tvMode(c, go))} to ${esc(go.name)}${next.to && tvFlyNote(c, go) ? `<br><small>${esc(tvFlyNote(c, go))}</small>` : ''}</span></p>${tvTomorrowHtml(c, go)}`
         : i === list.length - 2 && !d.to
           ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
           : '';
@@ -554,8 +562,13 @@ function rdMoment(here, d, i, date, arriving) {
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).
   // A travel day's own road has it at its last step.
-  if (!(travel && tvShow(d.city, d.to)))
-    put(i === 0 || travel, 'key', 'Checking in', rmTodayHtml(here));
+  if (!d.night && !(travel && tvShow(d.city, d.to)))
+    put(
+      i === 0 || travel || Boolean(rdDayList()[i - 1]?.night),
+      'key',
+      'Checking in',
+      rmTodayHtml(here),
+    );
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).

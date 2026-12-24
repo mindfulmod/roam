@@ -109,3 +109,37 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
   way of that car park, and Go drives there.
 
 To add a drive: two city ids, minutes, the stops in order with minutes from the start, and a source.
+
+## Nights on the way, and islands
+
+Night trains and buses are in `data/moves.json` under `nights`: for each pair, the usual evening departure
+and minutes from each end (`go`), the fare where one is published, and the page it comes from.
+
+- **By day or by night** is a choice under that hop on the Trip tab, kept in `S.nights` as `"from>to"`. An
+  evening ticket for that date turns the night on by itself. A connection of ours that already goes
+  overnight counts as one too.
+- The travel day is then a full day where you are, without the bags (`night` in `rdDayList()`, not `to`).
+  The next day starts on board: "On the way", then "Drop your bags". The list of days keeps its length;
+  one hotel night goes.
+- Before a time is typed in, the usual one is shown as usual, never as yours.
+- **Islands**: `isle` in `data/costs.json` says a city is reached by `boat`, by `air`, or by `both`, so no
+  train or drive is offered. A place on an islet of its own has `reach.by: "ship"` in its city file and is
+  never a walk. Those minutes, and the ferry to the airport for Koh Tao and Koh Phangan, are our own
+  estimates.
+- **Alone**: "Let someone know" says the ride and when it gets in, on the evening and until you are there.
+
+## Gentle days, and a day the group splits
+
+For trips with older parents, or anyone who tires early (`src/gentle.js`, `S.gentle`). Picking "parents" in
+Help me choose, or asking for it in plain words ("my elderly parents"), turns it on, with one Undo.
+
+- **Fewer hills**: a day has at most one real climb (`legs[0] === 2` in the city file). With easy ways up on,
+  anything over four minutes on foot to a real climb is a ride (`EZ_UP_MAX`).
+- **Rest**: `gnRestAt` puts it after lunch, or at the end when going back to the stay would cost too much
+  riding. Next up shows it (`gnRestNext`). The first stop is not before 9 and a day trip leaves at 8.
+- **Some go on** (`gnPartSheet`): while some rest, the others pick a short stop near the stay that no other
+  day has, and a time to meet. It is kept for that day in `tr-apart:<day>`; the plan itself does not change.
+  "Tell them" only opens the phone's share menu.
+- **Help at stations** (`GN_RAIL`): Spain only so far. Check the number and notice time once a year.
+- **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
+  repeats what the traveller typed. It gives no advice on doses or times.

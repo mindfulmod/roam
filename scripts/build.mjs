@@ -104,6 +104,22 @@ for (const [key, m] of Object.entries(moves.legs)) {
     if (c) (c.moves ??= {})[y] = m;
   }
 }
+// The same by night, from the city it leaves in the evening. Trip costs and the name of the ride
+// are main data (COSTS.nights); the rest comes with the city.
+const nights = {};
+for (const [key, m] of Object.entries(moves.nights)) {
+  const [a, b] = key.split('|');
+  for (const [from, [dep, min]] of Object.entries(m.go)) {
+    const to = from === a ? b : a,
+      { go, ...rest } = m;
+    (cities.find((c) => c.id === from).nights ??= {})[to] = { ...rest, dep, min: [min, min] };
+    nights[`${from}>${to}`] = {
+      line: m.line,
+      min,
+      ...(m.cost && { cost: m.cost, cur: m.cur || cities.find((c) => c.id === a).currency }),
+    };
+  }
+}
 // Roads and parks (data/roads.json, src/roads.js): the airport a town without a Getting in card is
 // driven to, and the moves by car that are a sight in themselves. `onWay` (the places such a drive
 // takes in) is main data: the day plan leaves them out of the days in town.
@@ -483,6 +499,7 @@ const CITY_DETAIL = [
   'entry',
   'leave',
   'moves',
+  'nights',
   'moveKit',
   'moveDrop',
   'airports',
@@ -622,7 +639,7 @@ function withRides(costs) {
         cost: l.cost,
         cur: l.cur || cities.find((c) => c.id === key.split('|')[0]).currency,
       };
-  return { ...costs, rides, passes: roads.passes };
+  return { ...costs, rides, nights, passes: roads.passes };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and

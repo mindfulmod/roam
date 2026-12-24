@@ -109,12 +109,13 @@ function nuTimed(dates, list, day, offset, from) {
     out = [];
   if (!d) return out;
   const here = d.to || d.city,
-    station =
-      d.to && !tvDrive(d.city, d.to) ? TV_TO_STATION + (tvLeg(d.city, d.to)?.gate || TV_SPARE) : 0,
+    // The ride out of this city today; by night, you are here until it goes.
+    to = d.to || d.night,
+    station = to && !tvDrive(d.city, to) ? TV_TO_STATION + tvGate(d.city, to) : 0,
     home = nuHome(day, dates, d),
     // In the city you travel to today, nothing is a ride from this morning's bed.
     start = (p) => (d.to && from && p && hav(from, p) > 60 && hav(d.to, p) < 60 ? null : from);
-  let train = d.to && !tvDrive(d.city, d.to) ? tvTrainAt(day, d.city, d.to) : null,
+  let train = to && !tvDrive(d.city, to) ? tvTrainAt(day, d.city, to) : null,
     fly = home?.flyAt ?? null;
   for (const t of tkList().filter((x) => x.day === day && x.at)) {
     const at = nuMins(t.at),
@@ -122,7 +123,7 @@ function nuTimed(dates, list, day, offset, from) {
         validPlace(t.place) ? P[t.place] : t.spot || (t.kind === 'stay' && S.stays[here.id]),
       ),
       ev = { at, title: t.title, ico: tkIcon(t), ticket: t };
-    if (t.kind === 'train' && d.to) {
+    if (t.kind === 'train' && to) {
       // The day's own train: one line, not two. Its time is the ticket's.
       if (train !== null && Math.abs(at - train) <= 5) train = null;
       ev.by = at - station;
@@ -193,8 +194,8 @@ function nuTimed(dates, list, day, offset, from) {
       at: train,
       title:
         dyBookings(day).find((b) => b.type === 'train' && nuMins(b.time) === train)?.title ||
-        `${tvWord(d.city, d.to)} to ${d.to.name}`.replace(/^./, (c) => c.toUpperCase()),
-      ico: tvIcon(d.city, d.to),
+        `${tvWord(d.city, to)} to ${to.name}`.replace(/^./, (c) => c.toUpperCase()),
+      ico: tvIcon(d.city, to),
       by: train - station,
     });
   if (fly !== null)
@@ -213,7 +214,8 @@ function nuTimed(dates, list, day, offset, from) {
   return out;
 }
 // The flight home, on the trip's last day.
-const nuHome = (day, dates, d) => (day === dates.last && !d.to ? lvPlan(d.city, day) : null);
+const nuHome = (day, dates, d) =>
+  day === dates.last && !d.to && !d.night ? lvPlan(d.city, day) : null;
 
 // The one thing to show: { title, ico, at?, by?, go?, ticket?, place?, when? } or null.
 function nuPick(dates, now = new Date()) {
@@ -281,7 +283,8 @@ function nuPick(dates, now = new Date()) {
     };
   // On the train between two cities: when it gets in, and what comes then. Driving, you set off when
   // you like, so the road starts at the tick.
-  const car = d.to && tvDrive(d.city, d.to),
+  const to = d.to || d.night,
+    car = d.to && tvDrive(d.city, d.to),
     scenic = car && roDrive(d.city, d.to),
     drive = `drive-${today}`,
     out = nuTicked(today),
@@ -289,7 +292,7 @@ function nuPick(dates, now = new Date()) {
       ? done.includes(drive) && out != null
         ? { id: drive, at: out, ico: 'car' }
         : null
-      : d.to && events.find(nuRide),
+      : to && events.find(nuRide),
     road = `road-${today}`,
     there = ride && ride.at + nuRideMins(d);
   if (
@@ -302,22 +305,33 @@ function nuPick(dates, now = new Date()) {
     const stop = scenic && roNext(scenic, ride.at, mins);
     return {
       id: road,
-      title: `On the way to ${d.to.name}`,
+      title: `On the way to ${to.name}`,
       ico: ride.ico,
       way: [
         stop && `${stop[0]} about ${lvClock(Math.round(stop[1] / 5) * 5)}`,
-        `${scenic ? 'there with all stops' : 'There'} about ${lvClock(there + tvShift(d.city, d.to, today))}`,
+        `${scenic ? 'there with all stops' : 'There'} about ${lvClock(there + tvShift(d.city, to, today))}${there >= 1440 ? ' tomorrow' : ''}`,
       ]
         .filter(Boolean)
         .join(' · ')
         .replace(/^./, (x) => x.toUpperCase()),
-      then: S.stays[d.to.id] ? 'drop your bags' : '',
+      then: S.stays[to.id] ? 'drop your bags' : '',
       missed: car || done.includes(nuId(ride)) ? null : ride,
       go: car ? nuPoint(S.stays[d.to.id]) || d.to : null,
       car,
       quiet: true,
     };
   }
+  // The morning after a night ride: still on board, by last night's time or the usual one.
+  const eve = tvLastNight(list, tpDays(dates.first, today), today);
+  if (eve?.there != null && mins < eve.there && !done.includes(road))
+    return {
+      id: road,
+      title: `On the way to ${d.city.name}`,
+      ico: tvIcon(eve.from, d.city),
+      way: `There about ${lvClock(eve.there)}`,
+      then: S.stays[d.city.id] ? 'drop your bags' : '',
+      quiet: true,
+    };
   // A place you hold a time for has begun: it stays up while you are likely there, or late for it,
   // until the next timed thing is near.
   const on = events.findLast((e) => {
@@ -372,14 +386,16 @@ function nuPick(dates, now = new Date()) {
         car: true,
       };
     }
-    if (d.to && !car && !ride && mins < 14 * 60)
+    if (to && !car && !ride && mins < (d.night ? 20 : 14) * 60)
       return {
         id: ask,
-        title: `${tvWord(d.city, d.to)} to ${d.to.name}`.replace(/^./, (c) => c.toUpperCase()),
-        ico: tvIcon(d.city, d.to),
-        way: 'What time? Then you’ll see when to leave',
+        title: `${tvWord(d.city, to)} to ${to.name}`.replace(/^./, (c) => c.toUpperCase()),
+        ico: tvIcon(d.city, to),
+        way: tvLeg(d.city, to)?.dep
+          ? `Usually ${lvClock(nuMins(tvLeg(d.city, to).dep))}. What time is yours?`
+          : 'What time? Then you’ll see when to leave',
         // A flight's time lives on its ticket.
-        set: tvShow(d.city, d.to) ? '[data-tv-time]' : 'flight',
+        set: tvShow(d.city, to) ? '[data-tv-time]' : 'flight',
       };
     if (today === dates.last && !d.to && !events.some((e) => e.ico === 'plane'))
       return {
@@ -399,7 +415,9 @@ function nuPick(dates, now = new Date()) {
     lands = Math.max(17 * 60, ...events.filter(nuRide).map((e) => e.at)) + 180,
     arrived =
       (today === dates.first && mins < lands) ||
-      (d.to && nuArrived(ride, there, mins, done.includes(road)));
+      (d.to && nuArrived(ride, there, mins, done.includes(road))) ||
+      // Off the night train: the bags first, all morning.
+      (eve && mins < Math.max(12 * 60, (eve.there ?? 480) + 240));
   if (
     arrived &&
     bed &&
@@ -476,7 +494,14 @@ function nuPick(dates, now = new Date()) {
       way: [mvLegWords(mvLeg(away, bed, here)), away.reach?.last].filter(Boolean).join(' · '),
       quiet: true,
     };
-  if (bed && tail && mins >= tail.at && mins < tail.at + NU_NIGHT && !done.includes(night))
+  if (
+    bed &&
+    tail &&
+    !d.night &&
+    mins >= tail.at &&
+    mins < tail.at + NU_NIGHT &&
+    !done.includes(night)
+  )
     return {
       id: night,
       title: `Back to ${S.stays[here.id].label}`,
@@ -535,11 +560,11 @@ const nuPlace = (e) => e.place || e.ticket?.place || '';
 // The day's train (or bus, or boat) between two cities, how long it takes, and whether it is in.
 const nuRide = (e) => ['train', 'plane', 'bus', 'ship', 'car'].includes(e.ico);
 const nuRideMins = (d) =>
-  (roDrive(d.city, d.to)
+  (d.to && roDrive(d.city, d.to)
     ? roDay(roDrive(d.city, d.to))
-    : tvLeg(d.city, d.to)
-      ? tvLeg(d.city, d.to).min[1]
-      : leg(d.city, d.to).minutes) || 60;
+    : tvLeg(d.city, d.to || d.night)
+      ? tvLeg(d.city, d.to || d.night).min[1]
+      : leg(d.city, d.to || d.night).minutes) || 60;
 const nuArrived = (ride, there, mins, off) =>
   mins < 21 * 60 && (off || (ride ? mins >= there : mins >= 14 * 60));
 // The day's open stops as they are likely to happen: a stop with a time hours away lets the ones
@@ -725,7 +750,8 @@ function nuMissedOpen() {
   if (!nuLost) return;
   const d = rdDayList()[tpDays(dates.first, dates.today)],
     air = nuLost.ico === 'plane',
-    what = air ? 'flight' : d.to ? tvWord(d.city, d.to) : 'ride';
+    to = d.to || d.night,
+    what = air ? 'flight' : to ? tvWord(d.city, to) : 'ride';
   showModal(
     `<div class="tk-sheet nu-missed"><h2 tabindex="-1">Missed the ${esc(what)}?</h2><p>It happens. One step at a time.</p>${hpMissed(d.city)}<form class="nu-next"><label class="lv-fly">${icon(nuLost.ico)}The next one <input type="time" name="at" required aria-label="When the next ${esc(what)} leaves"></label><button type="submit" class="btn">Use this time</button></form></div>`,
     `Missed the ${what}`,
@@ -742,8 +768,9 @@ function nuRebook(at) {
     t =
       e.ticket || tkList().find((x) => x.day === day && x.at === old && TK_RIDES.includes(x.kind));
   if (t) tkWrite([...tkList().filter((x) => x.id !== t.id), { ...t, at }]);
-  if (d.to && (e.ico !== 'plane' || tvShow(d.city, d.to))) lvSet(tvTimeKey(day, d.city, d.to), at);
-  if (day === dates.last && !d.to && (!t || lvGet(lvFlyKey(day)))) lvSet(lvFlyKey(day), at);
+  const to = d.to || d.night;
+  if (to && (e.ico !== 'plane' || tvShow(d.city, to))) lvSet(tvTimeKey(day, d.city, to), at);
+  if (day === dates.last && !to && (!t || lvGet(lvFlyKey(day)))) lvSet(lvFlyKey(day), at);
   // It is still to come, so nothing about it is done.
   const gone = [nuId(e), t?.id, `road-${day}`, `home-${day}`];
   lvSet(
