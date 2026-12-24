@@ -9,6 +9,7 @@ export const FEATURE_FILES = [
   'src/budget.js',
   'src/theme.js',
   'src/share.js',
+  'src/faces.js',
   'src/story.js',
   'src/social.js',
   'src/backend.js',
@@ -136,6 +137,7 @@ export const FEATURE_FILES = [
 // script (late.<hash>.js) that loads with the rest of the data (loadMore in src/app/01-core.js).
 // Pages that use them wait for it. The single file keeps them all inline, in the order above.
 export const LATE_FILES = [
+  'src/faces.js',
   'src/story.js',
   'src/social.js',
   'src/account.js',

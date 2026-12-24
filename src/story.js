@@ -152,8 +152,7 @@ function storyModel(id) {
   return { id, st, stops, days, km, cityIds, slides };
 }
 
-const stAvatar = (t, cls = '') =>
-  `<span class="st-avatar ${cls}" style="--who:${esc(t.color)}" title="${esc(t.name)}" aria-hidden="true">${esc(t.name[0])}</span>`;
+const stAvatar = (t, cls = '') => fcAvatar(t, cls, ` title="${esc(t.name)}"`);
 // Who logged a stop, as their face alone. The name is there for screen readers and on hover.
 const stByFace = (t) =>
   `<span class="st-by" title="Logged by ${esc(t.name)}">${stAvatar(t, 'tiny')}<span class="sr-only">Logged by ${esc(t.name)}</span></span>`;
@@ -195,8 +194,7 @@ const stRipText = (r) =>
   r.went
     ? `<strong>${esc(stPerson(r.who).name)} went</strong>, ${esc(r.after)}`
     : `<strong>${esc(stPerson(r.who).name)} saved it</strong> · ${esc(r.after)}`;
-const stRipFace = (r) =>
-  stAvatar({ name: stPerson(r.who).name, color: stPerson(r.who).color }, 'tiny');
+const stRipFace = (r) => stAvatar({ ...stPerson(r.who), id: r.who }, 'tiny');
 // Their photo of the same spot: a guide photo stands in, since the sample has no real one.
 function stRipLater(r) {
   const g = galleryFor(r.place)[1] || galleryFor(r.place)[0];
@@ -1078,7 +1076,7 @@ function storyStop(i, k = 0, to = '') {
     talk
       ? `<section class="st-sheet-talk" id="st-sheet-talk"><h3>${s.comments.length ? stCommentWord(s.comments.length) : 'No comments yet'}</h3>${
           s.comments.length
-            ? `<ul>${s.comments.map((c) => `<li>${c.who ? acctAvatar({ id: c.who, name: c.real || c.by }, 'tiny') : `<span class="st-avatar tiny" style="--who:var(--muted)" aria-hidden="true">${esc(c.by[0])}</span>`}<div><strong>${esc(c.by)}</strong><p>${esc(c.text)}</p></div>${c.del ? `<button class="btn text small vw-unsay" data-action="vw-unsay" data-id="${esc(c.id)}" data-trip="${esc(m.st.trip)}" aria-label="Remove this comment">Remove</button>` : ''}</li>`).join('')}</ul>`
+            ? `<ul>${s.comments.map((c) => `<li>${c.who ? acctAvatar({ id: c.who, name: c.real || c.by }, 'tiny') : fcAvatar({ name: c.by, color: 'var(--muted)' }, 'tiny')}<div><strong>${esc(c.by)}</strong><p>${esc(c.text)}</p></div>${c.del ? `<button class="btn text small vw-unsay" data-action="vw-unsay" data-id="${esc(c.id)}" data-trip="${esc(m.st.trip)}" aria-label="Remove this comment">Remove</button>` : ''}</li>`).join('')}</ul>`
             : ''
         }${m.st.shared ? vwSayHtml(s) : `<p class="filter-note">${m.st.sample ? 'This is a sample, so you cannot add a comment yet. Commenting opens with accounts.' : ''}</p>`}</section>`
       : ''

@@ -749,16 +749,6 @@
   height: 30px;
 }
 /* Who did it: their face on the picture's corner. */
-.pl-pic > .st-avatar {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  border: 2px solid var(--white);
-  font-size: 13px;
-}
 .pl-pic-did {
   position: absolute;
   right: 6px;

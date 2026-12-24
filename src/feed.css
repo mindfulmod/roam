@@ -47,9 +47,6 @@
   border-radius: 0;
   background: var(--well);
 }
-.soc-peek .soc-peek-faces .st-avatar {
-  box-shadow: 0 0 0 2px var(--well);
-}
 
 /* ---------- Friends ---------- */
 .soc-friends {
@@ -62,11 +59,6 @@
   gap: 10px;
   margin: 0;
   padding: 14px var(--fx) 10px;
-}
-.soc-friend.new .soc-av {
-  box-shadow:
-    0 0 0 2px var(--white),
-    0 0 0 4.5px var(--teal-fill);
 }
 .soc-friend.new span {
   font-weight: 700;
@@ -227,12 +219,6 @@
   text-align: left;
   cursor: pointer;
 }
-.soc-ask .st-avatar {
-  width: var(--face);
-  height: var(--face);
-  margin: 0;
-  font-size: 16px;
-}
 .soc-ask-go {
   padding: 8px 15px;
   border-radius: 999px;
@@ -263,16 +249,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.soc-gutter .st-avatar {
-  width: var(--face);
-  height: var(--face);
-  margin: 0;
-  border-color: var(--white);
-  font-size: 16px;
-}
-.soc-gutter .st-avatar + .st-avatar {
-  margin-top: -9px;
 }
 /* The road the friends are on: the centre line runs on to the end of the post. */
 .soc-gutter::after {
@@ -465,11 +441,6 @@ button.soc-frame {
   padding: 9px 12px;
   border-top: var(--rule);
   font-size: 14px;
-}
-.soc-pair figcaption .st-avatar.tiny {
-  width: 24px;
-  height: 24px;
-  margin: 0;
 }
 .soc-pair figcaption span:last-child {
   display: grid;
@@ -855,16 +826,6 @@ button.soc-frame {
     padding: 7px 10px;
     border-radius: 12px;
     font-size: 15px;
-  }
-  .soc-friends .soc-friend .soc-av {
-    width: 38px;
-    height: 38px;
-    font-size: 15px;
-  }
-  .soc-friends .soc-friend.new .soc-av {
-    box-shadow:
-      0 0 0 2px var(--paper),
-      0 0 0 4.5px var(--teal-fill);
   }
   .soc-friends .soc-friend span:last-child {
     max-width: none;

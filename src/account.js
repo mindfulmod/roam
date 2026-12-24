@@ -89,8 +89,7 @@ function acctColor(id) {
   return ACCT_COLORS[h % ACCT_COLORS.length];
 }
 function acctAvatar(p, cls = '') {
-  const first = [...String(p?.name || '').trim()][0] || '?';
-  return `<span class="st-avatar soc-av ${cls}" style="--who:${acctColor(p?.id)}" aria-hidden="true">${esc(first.toUpperCase())}</span>`;
+  return fcAvatar({ id: p?.id, name: p?.name, color: acctColor(p?.id) }, 'soc-av ' + cls);
 }
 const acctDate = (t, year = true) =>
   t
@@ -361,7 +360,7 @@ function renderWelcome() {
       who = BK_UUID.test(friend.id || '') && acctPerson(friend.id);
     return (
       `<div class="wrap soc-page acct-page acct-welcome"><header class="soc-top"><div><h1>Welcome${first ? ', ' + first : ''}</h1><p class="muted">${who ? `You and <a href="#/people/${who.id}">${esc(who.name)}</a> are friends now.` : 'You’re in.'}</p></div></header>` +
-      `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section></div>` +
+      `<section class="soc-needs" aria-label="Waiting for you" ${tsNeedCount() ? '' : 'hidden'}><div class="soc-needlist"><div id="tg-needs">${tgNeedsHtml()}</div></div></section>` +
       `<ol class="acct-steps" aria-label="How it works">` +
       [
         ['heart', 'Save places'],
@@ -371,6 +370,7 @@ function renderWelcome() {
         .map(([i, h]) => `<li>${icon(i)}<strong>${h}</strong></li>`)
         .join('') +
       `</ol>` +
+      `<div class="fc-hello">${fcMineRow()}</div>` +
       `<details class="soc-set acct-about"><summary><span><strong>Add a little about you</strong><small>Optional. Friends see it.</small></span>${icon('down')}</summary><div class="soc-fields"><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(a.me?.home || '')}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><textarea id="acct-f-line" data-acct-field="line" maxlength="160" class="grow1" rows="1" autocomplete="off" placeholder="Slow mornings, long walks">${esc(a.me?.line || '')}</textarea></div></div></details>` +
       `<div class="soc-need-acts acct-welcome-go"><a class="btn" href="#/">Start exploring</a><a class="btn ghost" href="#/feed">Go to the feed</a></div></div>`
     );
@@ -497,7 +497,7 @@ function acctProfileHtml(p, rel, a) {
     trip: 'You share a trip',
   }[rel];
   return (
-    `<div class="wrap soc-page soc-profile acct-profile">${rel === 'self' ? acctLeavingNote(a) : ''}<header class="soc-phead">${acctAvatar(p, 'big')}<div><h1>${esc(p.name)}</h1>${p.home ? `<p class="soc-home">${icon('pin')} ${esc(p.home)}</p>` : ''}${p.line ? `<p class="soc-line">${esc(p.line)}</p>` : ''}<p class="muted acct-how">${esc(how)}${p.joined ? ` · on the road since ${esc(acctMonth(p.joined))}` : ''}</p></div></header>` +
+    `<div class="wrap soc-page soc-profile acct-profile">${rel === 'self' ? acctLeavingNote(a) : ''}<header class="soc-phead">${rel === 'self' ? fcMineButton() : acctAvatar(p, 'big')}<div><h1>${esc(p.name)}</h1>${p.home ? `<p class="soc-home">${icon('pin')} ${esc(p.home)}</p>` : ''}${p.line ? `<p class="soc-line">${esc(p.line)}</p>` : ''}<p class="muted acct-how">${esc(how)}${p.joined ? ` · on the road since ${esc(acctMonth(p.joined))}` : ''}</p></div></header>` +
     `<div class="soc-need-acts acct-acts">${acts || ''}</div>` +
     (rel === 'self' ? ptProfileHtml() : '') +
     `<section class="soc-set acct-soon"><h2>Trips</h2><p class="soc-set-note">${rel === 'self' ? 'Trips you share with friends will show here.' : 'Trips you share, and trips their travellers let you see, will show here.'}</p></section>` +
@@ -529,7 +529,7 @@ function acctAccount() {
       `<div class="wrap soc-page soc-account acct-account"><div class="backline"><a href="#/me">${icon('left')} Your profile</a></div><header class="soc-top"><div><h1>Account</h1></div></header>` +
       acctLeavingNote(a) +
       `<section class="soc-set"><h2>Sign in</h2><div class="soc-row"><span><strong>Email</strong><small>${icon('eyeoff')} Never shown</small></span><em class="acct-email">${esc(bkSession?.user.email || '')}</em></div><div class="soc-row"><span><strong>Sign out</strong><small>Saved places stay</small></span><button class="btn small ghost" data-action="acct-signout">Sign out</button></div><div class="soc-row"><span><strong>Lost a phone?</strong><small>Signs out every device within an hour</small></span><button class="btn small ghost" data-action="acct-signout" data-all="1">Sign out everywhere</button></div></section>` +
-      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p><div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><textarea id="acct-f-line" data-acct-field="line" maxlength="160" class="grow1" rows="1" autocomplete="off">${esc(me.line)}</textarea></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><textarea id="acct-f-style" data-acct-field="style" maxlength="120" class="grow1" rows="1" autocomplete="off">${esc(me.style.join(', '))}</textarea><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
+      `<section class="soc-set"><h2>Profile</h2><p class="soc-set-note">${icon('eye')} Friends and trip mates</p>${fcMineRow()}<div class="soc-fields"><div class="field"><label for="acct-f-name">Name</label><input id="acct-f-name" data-acct-field="name" maxlength="40" value="${esc(me.name)}" autocomplete="name"></div><div class="field"><label for="acct-f-home">Home city</label><input id="acct-f-home" data-acct-field="home" maxlength="80" value="${esc(me.home)}" autocomplete="off"></div><div class="field wide"><label for="acct-f-line">One line about how you travel</label><textarea id="acct-f-line" data-acct-field="line" maxlength="160" class="grow1" rows="1" autocomplete="off">${esc(me.line)}</textarea></div><div class="field wide"><label for="acct-f-style">Travel style (up to 4)</label><textarea id="acct-f-style" data-acct-field="style" maxlength="120" class="grow1" rows="1" autocomplete="off">${esc(me.style.join(', '))}</textarea><small>${icon('eyeoff')} Only you</small></div></div><div class="soc-row"><span><strong>On the road since</strong></span><em>${esc(acctMonth(me.joined))}</em></div></section>` +
       `<section class="soc-set"><h2>Friends</h2><p class="soc-set-note">${icon('link')} Invite links only</p>${
         acctNeeds().length
           ? `<div class="soc-needlist">${acctNeeds().map(acctNeedHtml).join('')}</div>`

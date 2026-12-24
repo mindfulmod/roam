@@ -7,37 +7,12 @@
   border-radius: 50%;
   text-decoration: none;
 }
-.me-link .st-avatar {
-  width: 32px;
-  height: 32px;
-  margin: 0;
-  border-color: var(--paper);
-}
-.me-link.active .st-avatar {
-  box-shadow: 0 0 0 2px var(--teal);
-}
 .soc-page {
   max-width: 760px;
   padding-top: 26px;
 }
 .soc-page.soc-profile {
   max-width: 1100px;
-}
-.soc-av {
-  text-decoration: none;
-}
-.soc-av.mid {
-  width: 48px;
-  height: 48px;
-  font-size: 19px;
-  margin: 0;
-}
-.soc-av.big {
-  width: 84px;
-  height: 84px;
-  font-size: 34px;
-  border-width: 3px;
-  margin: 0;
 }
 .soc-faces {
   display: inline-flex;
@@ -156,9 +131,6 @@
   gap: 10px;
   margin-bottom: 10px;
 }
-.soc-need-head .st-avatar {
-  margin: 0;
-}
 .soc-need-head .eyebrow {
   display: block;
   letter-spacing: 0.08em;
@@ -204,10 +176,6 @@
 .soc-option:active {
   background: var(--teal2);
   border-color: var(--teal);
-}
-.soc-option .st-avatar {
-  width: 24px;
-  height: 24px;
 }
 .soc-need-acts {
   display: flex;
@@ -360,12 +328,6 @@
   color: var(--muted);
   min-width: 0;
 }
-.soc-hearts .st-avatar {
-  width: 22px;
-  height: 22px;
-  font-size: 13px;
-  border-color: var(--white);
-}
 .soc-end {
   text-align: center;
   padding: 34px 16px 44px;
@@ -410,9 +372,6 @@
   color: var(--ink);
   text-align: left;
   font-size: 15px;
-}
-.soc-personrow .st-avatar {
-  margin: 0;
 }
 .soc-personrow small {
   grid-column: 2;
@@ -760,9 +719,6 @@
 .soc-ripples li + li {
   border-top: 1px solid var(--line);
 }
-.soc-ripples .st-avatar {
-  margin: 0;
-}
 .soc-ripples span {
   display: grid;
   gap: 1px;
@@ -807,11 +763,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.soc-friend.add .st-avatar {
-  background: none;
-  border: 1px dashed var(--muted);
-  color: var(--muted);
 }
 
 /* ---------- Account ---------- */
@@ -941,9 +892,6 @@
   color: var(--ink);
   text-decoration: none;
 }
-.soc-rowwho .st-avatar {
-  margin: 0;
-}
 .soc-rowacts {
   display: flex;
   gap: 6px;
@@ -989,11 +937,6 @@
     grid-template-columns: auto 1fr;
     gap: 14px;
     align-items: start;
-  }
-  .soc-av.big {
-    width: 64px;
-    height: 64px;
-    font-size: 26px;
   }
   .soc-phead h1 {
     font-size: 28px;
@@ -1082,10 +1025,6 @@
 .soc-result.win .soc-result-name {
   font-weight: 700;
 }
-.soc-result .st-avatar {
-  width: 24px;
-  height: 24px;
-}
 .soc-look.month {
   grid-template-columns: 1fr;
 }
@@ -1164,11 +1103,6 @@
   opacity: 0;
   width: 1px;
   height: 1px;
-}
-.soc-whochip .st-avatar {
-  margin: 0;
-  width: 28px;
-  height: 28px;
 }
 .soc-whochip:has(input:checked) {
   border-color: var(--teal);
@@ -1346,9 +1280,6 @@
 .acct-invite input[readonly] {
   font-size: 14px;
 }
-.acct-av-wait {
-  --who: var(--line);
-}
 .acct-reports .soc-row small {
   overflow-wrap: anywhere;
 }
@@ -1456,10 +1387,6 @@
 /* A face beside a two-line question sits with its first line, not between the lines. */
 .acct-need .soc-rowwho {
   align-items: flex-start;
-}
-.acct-need .soc-rowwho > .st-avatar {
-  flex: none;
-  margin-top: 1px;
 }
 /* An empty stream already says there is nothing yet: no second "all caught up", just the ways on. */
 .soc-end.bare {
@@ -1931,16 +1858,6 @@
 .soc-peek-faces {
   display: flex;
   flex-shrink: 0;
-}
-.soc-peek-faces .st-avatar {
-  width: 30px;
-  height: 30px;
-  font-size: 13px;
-  margin-left: -9px;
-  box-shadow: 0 0 0 2px var(--k-fff-s);
-}
-.soc-peek-faces .st-avatar:first-child {
-  margin-left: 0;
 }
 .soc-peek > div:not(.soc-peek-acts) {
   flex: 1;
