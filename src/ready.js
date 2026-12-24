@@ -151,7 +151,7 @@ function rdItems() {
           (id) =>
             `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
         )
-        .join('')}</ul>`,
+        .join('')}</ul>${booked.length < beds.length ? gnRoomHtml() : ''}`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
     all = places.filter((p) => rdMust(p) || p.reservation === 'Recommended'),
@@ -504,7 +504,7 @@ function rdMoment(here, d, i, date, arriving) {
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
     // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
-    put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d));
+    put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d, date));
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
     // Lunch before kitchens close, dinner late or early, at the hour there (src/hours.js).

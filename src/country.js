@@ -144,7 +144,7 @@ function renderCountry(slug, params) {
   $('#app').innerHTML =
     `<div class="wrap cnpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="cn-head">${landHtml(landOf)}<h1>${esc(country)}</h1>${LAND_FROM[country] ? `<p>${esc(LAND_FROM[country])}</p>` : ''}</header>${
       plan
-        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${ids.length > 1 ? ` · ${ids.length - 1} on the move` : ''}${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p><button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
+        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${ids.length > 1 ? ` · ${ids.length - 1} on the move` : ''}${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p>${wishSlow && !S.trip.length ? `<p class="cn-slow">${icon('bench')}<span>Gentle days: two things, and a rest after lunch</span></p>` : ''}<button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
         : `<p class="cn-advice">${icon('info')}<span>Canada’s advice: ${esc(QG.advisory[level].toLowerCase())}</span></p>`
     }${
       rest.length
@@ -175,7 +175,13 @@ function cnUse() {
     split = cnEach,
     // Cities already in the trip keep their days; saying "added" when nothing was is no help.
     news = cnIds.filter((id) => !inTrip(id)),
-    was = { trip: [...S.trip], days: { ...S.days }, checklist: [...S.checklist], at: S.startDate };
+    was = {
+      trip: [...S.trip],
+      days: { ...S.days },
+      checklist: [...S.checklist],
+      at: S.startDate,
+      gentle: S.gentle,
+    };
   for (const id of cnIds)
     if (!inTrip(id)) {
       S.trip.push(id);
@@ -184,6 +190,7 @@ function cnUse() {
   if (fresh) {
     if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
     psCarryMonth();
+    if (wishSlow) gnSet(true);
   }
   persist();
   tripTab = 'plan';
@@ -191,19 +198,25 @@ function cnUse() {
   if (!news.length)
     return toast(`${clNames(cnIds)} ${cnIds.length > 1 ? 'are' : 'is'} already in your trip.`);
   const some = news.length < cnIds.length && `${clNames(news)} added to your trip.`;
-  toast(fresh ? 'Your trip is planned.' : some || 'Added to your trip.', {
-    label: 'Undo',
-    run: () => {
-      Object.assign(S, {
-        trip: was.trip,
-        days: was.days,
-        checklist: was.checklist,
-        startDate: was.at,
-      });
-      persist();
-      route();
+  toast(
+    fresh
+      ? `Your trip is planned${wishSlow ? ', with gentle days' : ''}.`
+      : some || 'Added to your trip.',
+    {
+      label: 'Undo',
+      run: () => {
+        Object.assign(S, {
+          trip: was.trip,
+          days: was.days,
+          checklist: was.checklist,
+          startDate: was.at,
+          gentle: was.gentle,
+        });
+        persist();
+        route();
+      },
     },
-  });
+  );
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action^="cn-"]');

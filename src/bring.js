@@ -84,7 +84,7 @@ function brNeeds(o) {
     add = (id, ico, t, more) => out.some((x) => x.id === id) || out.push({ id, ico, t, ...more }),
     later = () => brLater(o).forEach(({ id, ico, t, ...more }) => add(id, ico, t, more));
   // Parting for a while: what you can't borrow from the others.
-  if (splPick(splToday(gePlan()))) {
+  if (splPick(splToday(gePlan())) || gnApart()) {
     add('staykey', 'key', 'A way into the stay');
     add('battery', 'phone', 'Phone charged');
   }
@@ -96,6 +96,9 @@ function brNeeds(o) {
     add('roomkey', 'key', 'Room key, to hand back');
     return out;
   }
+  // A medicine that falls due while you are out goes in the day bag, not only in the suitcase.
+  const pill = mdDue(o);
+  if (pill) add('meds', 'pill', `Medicine, for ${lvClock(pill)}`);
   if (!o.place) {
     if (o.ico === 'car') {
       add('fuel', 'car', 'A full tank');
@@ -281,7 +284,7 @@ const BR_SHOP = {
   charger: 'electronics store',
 };
 const BR_NO_SHOP =
-  /^(roomkey|staykey|battery|bags|passport|offmap|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
+  /^(roomkey|staykey|battery|meds|bags|passport|offmap|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),

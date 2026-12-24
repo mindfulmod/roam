@@ -23,6 +23,7 @@ const EZ_CLIMB = ['Easy on the legs', 'Some steps or slope', 'A real climb'];
 const EZ_MORE = { bench: 'Where to sit', friends: 'Asking for help', bag: 'Bags' };
 // On foot past this many minutes, a leg between stops becomes a ride when going easy.
 const EZ_WALK_MAX = 10;
+const EZ_UP_MAX = 4; // the same when the stop is a real climb
 
 function ezEasy() {
   try {
@@ -110,6 +111,9 @@ function ezPlaceHtml(p) {
   const [climb, what, easier] = p.legs;
   return `<div class="ez-place ez-c${climb}"><span class="ez-ico" aria-hidden="true">${icon(climb ? 'stairs' : 'walk')}</span><span><small>${EZ_CLIMB[climb]}</small><b>${esc(what)}</b>${easier ? `<span class="ez-way">${icon('arrow')}${esc(easier)}</span>` : ''}</span></div>`;
 }
+
+// The easier way up to a climb, for Next up when going easy ("Bus 737 stops at the castle gate").
+const ezUp = (p) => (ezEasy() && P[p?.id]?.legs?.[0] === 2 && P[p.id].legs[2]) || '';
 
 // Today: about how far on foot between the stops (from the stay when it is on the map), and the
 // stop that is a climb. '' when there is little to say.

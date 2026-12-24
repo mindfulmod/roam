@@ -91,7 +91,7 @@ const IDEAS = {
     label: 'With parents',
     why: 'Gentle days, good transport',
     plan: true,
-    words: ['parents', 'grandparents', 'mom', 'mum', 'dad', 'seniors', 'older parents'],
+    words: ['parents', 'grandparents', 'mom', 'mum', 'dad', 'seniors', 'elderly', 'older parents'],
     ids: 'vienna kyoto florence victoria salzburg copenhagen bath quebec-city lucerne singapore amsterdam bruges funchal honolulu seville',
   },
   train: {
@@ -242,7 +242,7 @@ const ASK_COUNTRY = {
   bosnia: 'Bosnia and Herzegovina',
 };
 const ASK_FILL =
-  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friends|from|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|travel|traveling|travelling|trip|trips|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friends|from|gentle|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|travel|traveling|travelling|trip|trips|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
 let askCountries = null;
 // Countries with at least two cities here or a route of their own, and the regions there is a
 // route for (src/routes.js), by the plain spelling of the name.
@@ -475,10 +475,12 @@ function askPic(ask) {
 // The money step nearest to the amount typed.
 const askBand = (ask) =>
   bandsUSD().reduce((a, b) => (Math.abs(b - ask.cap) < Math.abs(a - ask.cap) ? b : a));
+let wishSlow = false; // "with older parents": the plan made next has gentle days (src/gentle.js)
 // The ask becomes the answers on Help me choose; what was not said goes back to open.
 function askGo(ask) {
   if (ask.surprise) return chooseSurprise();
   const b = B();
+  wishSlow = ask.ideas.includes('parents');
   b.month = ask.month;
   if (ask.days || !ask.country) b.days = ask.days || 7;
   if (ask.country) return persist();

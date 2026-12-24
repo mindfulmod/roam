@@ -149,7 +149,7 @@
     pointer-events: none;
   }
   /* A short message on Today lifts above the dock instead of covering Eat, Rest and See. */
-  body:has(.rd-dock) .toast {
+  body:has(.rd-dock):not(:has(.modal-backdrop)) .toast {
     bottom: calc(var(--tabbar-h) + 116px);
   }
 }

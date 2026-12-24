@@ -291,24 +291,32 @@ function mdPackRow() {
   return { id: 'mednote', ico: 'receipt', title: 'Doctor’s note and prescription copies', why: [] };
 }
 
+// The medicine time in a city, in minutes after midnight there; null when no time was given.
+function mdLocal(here, date) {
+  const t = mdPill(),
+    home = jlHome();
+  if (!t) return null;
+  return nuMins(home && here?.tz ? mdShift(t, home.zone, here.tz, date) : t);
+}
+// Due while you are out on this one (src/bring.js): in the six hours after setting off, or after 9.
+function mdDue(o) {
+  const c = o.place ? C[o.place.cityId] : C[geCityToday()],
+    at = mdLocal(c, o.day),
+    from = Math.max(9 * 60, o.day === tlToday() ? nuMins(tlNow()) : 0);
+  return at !== null && at > from && at <= from + 360 ? at : 0;
+}
+
 // Today: the medicine time here, when the clock here is not the clock at home.
 function mdTodayHtml(here, date) {
   const t = mdPill(),
-    home = typeof jlHome === 'function' ? jlHome() : null;
-  if (!t || !home || !here?.tz || here.tz === home.zone) return '';
-  const local = mdShift(t, home.zone, here.tz, date);
-  return `<button type="button" class="rd-line md-today" data-action="md-open">${icon('pill')}<span><b>Medicine at ${esc(local)} here</b><small>${esc(t)} at home</small></span></button>`;
+    local = mdLocal(here, date);
+  if (local === null || lvClock(local) === lvClock(nuMins(t))) return '';
+  return `<button type="button" class="rd-line md-today" data-action="md-open">${icon('pill')}<span><b>Medicine at ${esc(lvClock(local))} here</b> <small>${esc(lvClock(nuMins(t)))} at home</small></span></button>`;
 }
 // Leads in the two hours before the time here.
 function mdTodayNow(here, date) {
-  const html = mdTodayHtml(here, date);
-  if (!html) return false;
-  const [h, m] = html
-      .match(/at (\d\d:\d\d) here/)[1]
-      .split(':')
-      .map(Number),
-    now = new Date(),
-    mins = h * 60 + m - (now.getHours() * 60 + now.getMinutes());
+  if (!mdTodayHtml(here, date)) return false;
+  const mins = mdLocal(here, date) - nuMins(tlNow());
   return mins >= -15 && mins <= 120;
 }
 

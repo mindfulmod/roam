@@ -127,3 +127,19 @@ and minutes from each end (`go`), the fare where one is published, and the page 
   never a walk. Those minutes, and the ferry to the airport for Koh Tao and Koh Phangan, are our own
   estimates.
 - **Alone**: "Let someone know" says the ride and when it gets in, on the evening and until you are there.
+
+## Gentle days, and a day the group splits
+
+For trips with older parents, or anyone who tires early (`src/gentle.js`, `S.gentle`). Picking "parents" in
+Help me choose, or asking for it in plain words ("my elderly parents"), turns it on, with one Undo.
+
+- **Fewer hills**: a day has at most one real climb (`legs[0] === 2` in the city file). With easy ways up on,
+  anything over four minutes on foot to a real climb is a ride (`EZ_UP_MAX`).
+- **Rest**: `gnRestAt` puts it after lunch, or at the end when going back to the stay would cost too much
+  riding. Next up shows it (`gnRestNext`). The first stop is not before 9 and a day trip leaves at 8.
+- **Some go on** (`gnPartSheet`): while some rest, the others pick a short stop near the stay that no other
+  day has, and a time to meet. It is kept for that day in `tr-apart:<day>`; the plan itself does not change.
+  "Tell them" only opens the phone's share menu.
+- **Help at stations** (`GN_RAIL`): Spain only so far. Check the number and notice time once a year.
+- **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
+  repeats what the traveller typed. It gives no advice on doses or times.

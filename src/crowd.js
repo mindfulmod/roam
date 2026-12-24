@@ -106,7 +106,11 @@ function crTodayOrder(items, date) {
 // `timed` places have a time of their own, so nobody is told to come at another.
 function crTodayHtml(items, date, timed = {}) {
   const shut = items.filter((p) => crShutOn(p, date)),
-    lead = items.find((p) => crEarly(p) && !crShutOn(p, date) && !timed[p.id]);
+    // Nobody asks older parents to be out before 8 (src/gentle.js); at opening is soon enough.
+    lead = items.find(
+      (p) =>
+        crEarly(p) && !crShutOn(p, date) && !timed[p.id] && !(S.gentle && p.crowd.calm === 'early'),
+    );
   return (
     (shut.length
       ? `<p class="rd-line cr-line cr-shut">${icon('calendar')}Shut today: ${esc(listNames(shut.map((p) => p.name)))}</p>`
