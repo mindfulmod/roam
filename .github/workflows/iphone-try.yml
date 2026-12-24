@@ -1,0 +1,49 @@
+name: iPhone try
+on:
+  push:
+    branches: [claude/project-thread-7il43f]
+permissions:
+  contents: read
+jobs:
+  suite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: node scripts/build.mjs
+      - run: |
+          mkdir -p out
+          ENGINE=webkit timeout 3000 node --test --test-timeout=240000 --test-reporter=tap "tests/*.test.mjs" > out/tap.txt 2>&1 || true
+          tail -12 out/tap.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tap
+          path: out
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: node scripts/build.mjs
+      - run: |
+          mkdir -p out
+          ENGINE=webkit timeout 2700 node tests/shots-qa.mjs out --sizes=p --light > out/log.txt 2>&1 || true
+          tail -40 out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: out
