@@ -146,7 +146,9 @@ input[type='range']::-moz-range-thumb {
   border-radius: 50%;
   background: radial-gradient(circle, var(--teal-fill) 0 6px, transparent 6.6px) var(--white);
 }
+/* --road-side: the two lanes down the left of a note. */
 :root {
+  --road-side: inset 2px 0 0 var(--ink), inset 4px 0 0 var(--white), inset 6px 0 0 var(--teal-fill);
   --road-bed: #2a2724;
 }
 :root[data-theme='dark'] {
@@ -288,6 +290,7 @@ input[type='range']::-moz-range-thumb {
 /* Small words that tell you something, and are not buttons, are luggage tags: a cut end and a
    punched hole. */
 .pill.warm,
+a.pill,
 .pill.gray,
 .ar-by,
 .ar-easy,
@@ -541,7 +544,8 @@ summary::marker {
   transform: translateX(24px);
 }
 
-/* The four steps of a plan are milestones along a road. */
+/* The steps of a plan are milestones along a road. */
+.acct-steps li > .icon,
 .ps-dot,
 .tf-ico,
 .pl-tile-ic,
@@ -643,4 +647,30 @@ summary::marker {
 .door .hero-search,
 .door-search .hero-search {
   border-image: var(--edge-field);
+}
+
+/* Money spent is a road laid as far as you have got, its centre line showing. */
+.mn-bar,
+.signal-bar {
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.mn-bar i {
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, #fff 0 8px, transparent 8px) 5px 50% / 14px 2px repeat-x,
+    var(--teal-fill);
+}
+.mn-bar.over i {
+  background:
+    linear-gradient(90deg, #fff 0 8px, transparent 8px) 5px 50% / 14px 2px repeat-x,
+    var(--k-d9534f-s);
+}
+.signal-bar i {
+  border-radius: 5px;
+}
+
+/* The trip's receipt is paper like every other card. */
+.sidepanel {
+  background: var(--white);
 }

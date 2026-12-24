@@ -116,7 +116,7 @@
 }
 .ar-way.easy {
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .ar-by {
   grid-area: by;

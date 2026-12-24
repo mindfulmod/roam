@@ -32,7 +32,7 @@
   padding: 10px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
   font-size: 16px;
 }
 .sf-dark {

@@ -26,7 +26,7 @@
 }
 .fd-how li:first-child {
   background: color-mix(in srgb, var(--teal-fill) 11%, transparent);
-  box-shadow: inset 3px 0 0 var(--teal-fill);
+  box-shadow: var(--road-side);
 }
 .fd-how .icon {
   flex: none;

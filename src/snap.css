@@ -48,6 +48,7 @@
   width: 76px;
   padding: 0;
   border: 1px solid var(--line);
+  border-image: var(--edge-slot);
   font-family: inherit;
 }
 .sn-add input {
