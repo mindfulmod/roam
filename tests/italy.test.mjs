@@ -62,9 +62,16 @@ const has = (page, sel, re) =>
 const days = (page, city) =>
   page.evaluate((id) => citySchedule(C[id]).bins.map((b) => b.items.map((p) => p.id)), city);
 const BOOKED = [
-  { id: 't1', title: 'Train to Florence', kind: 'train', day: '2027-05-05', at: '11:35', imgs: [] },
   {
-    id: 't2',
+    id: 'ttrain0001',
+    title: 'Train to Florence',
+    kind: 'train',
+    day: '2027-05-05',
+    at: '11:35',
+    imgs: [],
+  },
+  {
+    id: 'tuffizi001',
     title: 'Uffizi Gallery',
     kind: 'sight',
     place: 'florence-uffizi-gallery',
@@ -132,8 +139,8 @@ test('booked by one, known by both: times shared, the place on its ticket’s da
   await has(t, '.tc-total', /each \+ flights/);
   await m.evaluate(() => dyShare());
   await m.evaluate((list) => {
-    tkWrite(list.map(tkClean));
-    route();
+    tkWrite(list.map((t) => tkClean(t)));
+    rerenderTrip();
   }, BOOKED);
   // The Uffizi was planned for the 6th, the ticket is for the 7th: one tap for everyone.
   await tap(m, '[data-action="tk-move"]');

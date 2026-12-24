@@ -45,7 +45,7 @@ async function tlStoryBuild(r) {
       in: s.in,
       out: tlTime(out) || '23:59',
       // Nobody said when they left: the hour after arriving is a guess, never told as a fact.
-      est: s.est,
+      est: s.est || (!s.out && s.date < tlToday()),
       by: me.id,
       note: s.note,
       photos: s.photos
