@@ -133,17 +133,25 @@ function bbReadyRow() {
       : all.some((c) => bbInfo(c).tick)
         ? 'Tick check after hikes'
         : 'Hands off dogs and monkeys';
-  const more = `<ul class="ez-rows bb-ready">${all
-    .map((c) => {
-      const x = bbInfo(c);
-      const bits = [
+  // Cities with the same advice share one line.
+  const same = new Map();
+  for (const c of all) {
+    const x = bbInfo(c),
+      say = [
         BB_MOS[x.mos][0],
         x.malaria && `malaria: ${x.malaria.replace(/^./, (s) => s.toLowerCase())}`,
         x.tick && 'ticks',
         x.rabies && 'no petting',
-      ].filter(Boolean);
-      return `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc(bits.join(' · '))}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="bugs">Bites and bugs</button></li>`;
-    })
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    same.set(say, [...(same.get(say) || []), c]);
+  }
+  const more = `<ul class="ez-rows bb-ready">${[...same]
+    .map(
+      ([say, cs]) =>
+        `<li><span class="sl-rc"><b>${esc(listNames(cs.map((c) => c.name)))}</b><small>${esc(say)}</small></span><button class="inline-link" data-action="qg-jump" data-id="${cs[0].id}" data-key="bugs">Bites and bugs</button></li>`,
+    )
     .join('')}</ul>`;
   return {
     id: 'bugs',

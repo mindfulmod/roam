@@ -147,7 +147,7 @@ function ezTodayHtml(c, items) {
     km >= 1 || easy
       ? `<p class="rd-line ez-walk">${icon('walk')}<span>${k} on foot between stops${easy ? ' · going easy' : ''}</span></p>`
       : '';
-  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${ezSwitch(' small')}</div>`;
+  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${S.gentle && easy ? '' : ezSwitch(' small')}</div>`;
 }
 // Should Today lead with it: a climb or a long walk in the morning, or every morning when going easy.
 function ezTodayNow(c, items, am) {

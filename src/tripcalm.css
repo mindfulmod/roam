@@ -1,0 +1,123 @@
+/* The Trip page kept calm: lines that share a row, quiet leftovers, and small phones. Comes with the
+   rest of the trip's code, so the first visit does not wait for it. */
+/* Places left over wait in one quiet line under the city's days, not in a warning. */
+details.unfit {
+  margin: -8px 0 12px;
+  padding: 0 4px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+details.unfit > summary,
+.tv-rest > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 400;
+  list-style: none;
+  cursor: pointer;
+}
+details.unfit > summary::-webkit-details-marker,
+.tv-rest > summary::-webkit-details-marker {
+  display: none;
+}
+details.unfit > summary .icon,
+.tv-rest > summary .icon {
+  width: 14px;
+  height: 14px;
+}
+details.unfit[open] > summary .icon,
+.tv-rest[open] > summary .icon {
+  transform: rotate(180deg);
+}
+/* The total with no budget set: the price each and the way to set one share a line. */
+.tcb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tripcost .tcb-foot p {
+  margin: 0;
+}
+/* Trip page on phones: how long and where you sleep share one line under a stop. The fold keeps its
+   place when opened, and what it holds still takes the whole width. */
+@media (min-width: 371px) and (max-width: 760px) {
+  html:not(.tight) .routecard > .actions + .rc-more,
+  html:not(.tight) .routecard > .actions + .rc-more:not([open]) {
+    display: block;
+    margin: -44px 0 0;
+  }
+  html:not(.tight) .routecard > .actions + .rc-more > summary {
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+  }
+}
+/* What the trip is set to sits under its name, not squeezed beside it. */
+@media (max-width: 760px) {
+  .trip-settings summary {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .trip-settings summary small {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 28px;
+  }
+}
+/* A travel day's card ends where its fold does. */
+.transferday > .soft-fold:last-child {
+  margin-bottom: -10px;
+}
+.triptab .bw-fold + .bw-fold {
+  margin-top: 0;
+}
+/* Two money fields side by side stand on one line, whichever label is longer. */
+.rc-more .budget-custom {
+  align-items: end;
+}
+/* Small phones and large text (html.tight, src/bigtext.css). */
+/* A small phone with normal text has room for both on the line. */
+html.tight:not(.big) .br-row {
+  flex-wrap: nowrap;
+}
+html.tight:not(.big) .br-row > span:not(.br-ask) {
+  flex-basis: 0;
+}
+html.tight:not(.big) .br-ask {
+  flex-wrap: nowrap;
+  margin-inline-start: 0;
+}
+html.tight:not(.big) .br-row > .icon {
+  display: none;
+}
+/* A stop in the route: its whole name counts for more than the small photo beside it. */
+html.tight .routecardtop > :is(img, .nophoto) {
+  display: none;
+}
+html.tight .routecardtop .routeinfo {
+  overflow-wrap: break-word;
+}
+/* A stop in the day: a smaller photo, and Maps under the words, so the name has the line. */
+html.tight .day-stop {
+  grid-template-columns: auto 40px minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+html.tight .day-stop > :is(img, .nophoto) {
+  width: 40px;
+  height: 40px;
+}
+html.tight .day-stop .stoptext > h4 {
+  grid-column: 3 / -1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+html.tight .day-stop > a {
+  grid-column: 2 / -1;
+  grid-row: auto;
+  justify-self: start;
+}

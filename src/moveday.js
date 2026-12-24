@@ -345,9 +345,11 @@ function tvNightSet(key, on) {
 }
 // Places with no day of their own, for the free day before a night ride.
 function tvLeftHtml(sch) {
-  const list = (sch.unplaced || []).filter((p) => p.kind !== 'shop').slice(0, 3);
+  const all = sch.unplaced || [],
+    list = all.filter((p) => p.kind !== 'shop').slice(0, 3),
+    rest = all.filter((p) => !list.includes(p));
   return list.length
-    ? `<div class="tv-left"><small>Not on a day yet</small>${list.map((p) => `<button type="button" class="rc-place" data-action="place" data-id="${p.id}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}</div>`
+    ? `<div class="tv-left"><small>Time for one of these first</small>${list.map((p) => `<button type="button" class="rc-place" data-action="place" data-id="${p.id}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}${rest.length ? `<details class="tv-rest" data-keep="left-${list[0].cityId}"><summary>${rest.length} more${icon('down')}</summary><p>${rest.map((p) => esc(p.name)).join(', ')}.</p></details>` : ''}</div>`
     : '';
 }
 // A night on board, calmer: what to keep close and what the cabin is like.

@@ -17,6 +17,9 @@ const SU_EVERY = {
   two: [14, 'every 2 weeks', '2 weeks'],
   month: [30.44, 'a month', 'Month'],
 };
+// Less than a month to go, "a month" is the whole price at once again, so it is counted by the week.
+const suSoon = () => Boolean(S.startDate) && tpDays(tlToday(), S.startDate) < 31;
+const suBy = () => (S.saveup.by === 'month' && suSoon() ? 'week' : S.saveup.by);
 let suEasy = null; // the amount on the slider when there are no dates yet, in USD
 
 const suHave = () => toUSD(S.saveup.have, S.saveup.cur || budgetCurrency());
@@ -41,7 +44,7 @@ const suFlown = () => psSteps().find((s) => s.key === 'book').book[0].done;
 function suPlan(flown = suFlown()) {
   const cost = suCost(),
     today = tlToday(),
-    [every] = SU_EVERY[S.saveup.by],
+    [every] = SU_EVERY[suBy()],
     flights = Math.min(cost.part.travel || 0, cost.goal),
     // Booked flights are money already found, whatever the pot says.
     have = Math.max(suHave(), flown ? flights : 0),
@@ -171,9 +174,10 @@ const suSky = (share) => {
 };
 const suEveryHtml = () =>
   `<div class="su-every" role="group" aria-label="How often">${Object.entries(SU_EVERY)
+    .filter(([k]) => k !== 'month' || !suSoon())
     .map(
       ([k, [, , label]]) =>
-        `<button type="button" class="chip${S.saveup.by === k ? ' active' : ''}" data-action="su-by" data-id="${k}" aria-pressed="${S.saveup.by === k}">${label}</button>`,
+        `<button type="button" class="chip${suBy() === k ? ' active' : ''}" data-action="su-by" data-id="${k}" aria-pressed="${suBy() === k}">${label}</button>`,
     )
     .join('')}</div>`;
 
@@ -186,7 +190,7 @@ function suCardHtml() {
     p = dates ? suPlan() : { ...suCost(), have: suHave() },
     left = Math.max(0, p.goal - p.have),
     amount = dates ? suRound(p.now) : 0,
-    word = SU_EVERY[pot.by][1];
+    word = SU_EVERY[suBy()][1];
   let body;
   if (old)
     body = `<div class="su-old"><p><b>${cash(suHave())}</b> is here from your last trip.</p><button type="button" class="btn small" data-action="su-keep">Use it for this one</button><button type="button" class="btn light small" data-action="su-zero">Start again</button></div>`;
