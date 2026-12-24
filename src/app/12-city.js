@@ -395,6 +395,13 @@ function landFill() {
     });
   }
 }
+// For paper: every pattern in `box` drawn, or given up on.
+const landReady = (box) => {
+  landFill();
+  return Promise.all(
+    [...box.querySelectorAll('.land i')].map((i) => landPics[i.dataset.land]),
+  ).catch(() => {});
+};
 async function landPic(slug) {
   try {
     const svg = new Image();

@@ -68,8 +68,18 @@ function cleanShared(x) {
   if (!st.trip.length) throw Error('This trip link has no destinations');
   return st;
 }
-function shareBase() {
-  return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SHARE_HOME;
+// A link made to be sent goes by a page of its own (scripts/pictures/links.mjs), so the chat it lands in
+// shows a picture drawn for it: `at` is join, choose, trip or trip/<country>.
+function linkTo(at, hash) {
+  const home = /^https?:$/.test(location.protocol)
+    ? location.origin + location.pathname.replace(/[^/]*$/, '')
+    : SHARE_HOME;
+  return `${home}${at}/${hash}`;
+}
+// A trip in one country shows that country; one across borders, a road past several.
+function tripLinkAt(ids) {
+  const lands = [...new Set(ids.map((id) => C[id].country))];
+  return lands.length === 1 ? 'trip/' + countrySlug(lands[0]) : 'trip';
 }
 function tripTitle(ids) {
   const names = ids.map((id) => C[id].name);
@@ -90,7 +100,7 @@ async function shareTrip() {
     toast('Add a destination first, then share the trip.');
     return;
   }
-  const url = shareBase() + '#/t/' + (await packShare(tripPayload())),
+  const url = linkTo(tripLinkAt(S.trip), '#/t/' + (await packShare(tripPayload()))),
     title = `${tripTitle(S.trip)} · ${tripLength(S)} days`,
     text = `Here’s my trip plan: ${title}`;
   // Phones get the system share sheet (Messages, WhatsApp, email…); everyone else a copy box.
@@ -134,7 +144,7 @@ async function renderShared(code) {
   } catch (e) {
     sharedTrip = null;
     $('#app').innerHTML =
-      `<div class="wrap"><div class="empty">${icon('route')}<h2>This trip link doesn’t open.</h2><p>It may have been cut off when it was copied. Ask for the link again, or start your own trip.</p><a href="#/" class="btn">Start exploring ${icon('arrow')}</a></div>${footer()}</div>`;
+      `<div class="wrap"><div class="empty drawn">${scene('lost')}<h2>This trip link doesn’t open.</h2><p>It may have been cut off when it was copied. Ask for the link again, or start your own trip.</p><a href="#/" class="btn">Start exploring ${icon('arrow')}</a></div>${footer()}</div>`;
     return;
   }
   // The places in the link are named by its own cities.
