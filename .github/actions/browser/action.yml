@@ -36,10 +36,13 @@ runs:
       # Anything wrong with the kept packages: install the long way below.
       continue-on-error: true
       shell: bash
-      run: sudo dpkg --install ~/.cache/browser-packages/*.deb
+      # apt, not dpkg: it puts packages that lean on each other in the right order. Nothing is
+      # downloaded, since every package it needs is in the folder.
+      run: sudo apt-get install -y ~/.cache/browser-packages/*.deb
     - if: steps.unpack.outcome != 'success'
       shell: bash
       env:
+        KEPT: ${{ steps.kept.outputs.cache-hit }}
         ENGINE: ${{ inputs.engine }}
         PACKAGES: ${{ inputs.packages }}
       run: |
@@ -47,6 +50,7 @@ runs:
         printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "5";\n' |
           sudo tee /etc/apt/apt.conf.d/99-no-stall > /dev/null
         sudo apt-get clean
+        if [ "$KEPT" = true ]; then sudo apt-get update && sudo apt-get install -y --fix-broken; fi
         npx playwright install --with-deps "$ENGINE"
         if [ -n "$PACKAGES" ]; then sudo apt-get install -y $PACKAGES; fi
         mkdir -p ~/.cache/browser-packages
