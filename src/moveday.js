@@ -194,11 +194,14 @@ function tvRoadHtml(a, b, date, today = false) {
     m = new Date().getHours() * 60 + new Date().getMinutes(),
     now =
       !today || there == null || shift ? -1 : m < leave - 60 ? 0 : m < at ? 1 : m < there ? 2 : 4;
+  const scenic = roDrive(a, b);
   const stops = [
     [
       'key',
       'Check out',
-      `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`,
+      scenic
+        ? `Set off by ${lvClock(roLeave(scenic))} for the stops`
+        : `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`,
       car ? tvCarBags() : tvBagsHtml(a, b),
     ],
     at != null && [
@@ -209,16 +212,20 @@ function tvRoadHtml(a, b, date, today = false) {
     ],
     [
       TV_ICON[by] || 'train',
-      what,
+      scenic ? scenic.name : what,
       [
         at != null ? lvClock(at) : '',
         minutes ? arTime(minutes) : '',
         at == null && from ? from : '',
+        scenic
+          ? `${scenic.stops.length} stops, about ${durationLabel(Math.round(roDay(scenic) / 30) * 30)} in all`
+          : '',
       ]
         .filter(Boolean)
         .join(' · '),
       (at == null ? tvStationHtml(a, b, a) : '') +
         tvTilesHtml(a, b, date) +
+        (car ? roDriveHtml(a, b) : '') +
         (at == null ? tvStationHtml(a, b, b) : ''),
     ],
     there != null && [
@@ -254,14 +261,14 @@ function tvRoadHtml(a, b, date, today = false) {
     );
     hint = `<p class="tv-aim">${icon('sun')}<span>A ${tvWord(a, b)} around <b>${esc(lvClock(aim))}</b> lands you close to check-in</span></p>`;
   }
-  return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, more], i) => tvStepHtml(ico, x, y, more, `tv-${a.id}-${ico}`, i === now)).join('')}</ol>`;
+  return `${hint}<ol class="lv-road tv-road">${stops.map(([ico, x, y, more], i) => tvStepHtml(ico, x, y, more, `tv-${a.id}-${ico}`, i === now, scenic && ico === 'car')).join('')}</ol>`;
 }
 
-function tvStepHtml(ico, x, y, more, keep, now) {
+function tvStepHtml(ico, x, y, more, keep, now, open = false) {
   const line = `<b>${esc(x)}</b>${y ? `<small>${esc(y)}</small>` : ''}`;
   return `<li class="tv-step${now ? ' now' : ''}"${now ? ' aria-current="step"' : ''}>${icon(ico)}${
     more
-      ? `<details data-keep="${keep}" name="tv-steps"><summary><span>${line}</span>${icon('down')}</summary><div class="tv-more">${more}</div></details>`
+      ? `<details data-keep="${keep}" name="tv-steps"${open ? ' open' : ''}><summary><span>${line}</span>${icon('down')}</summary><div class="tv-more">${more}</div></details>`
       : `<div class="tv-line">${line}</div>`
   }</li>`;
 }

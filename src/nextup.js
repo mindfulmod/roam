@@ -135,6 +135,12 @@ function nuTimed(dates, list, day, offset, from) {
       ev.by = nuBy(at, start(p), p, here);
       // Out of town with a published time (data/reach.json): say which train.
       ev.way = (start(p) && mvRoad(from, p, here)?.words) || '';
+      // A park shuttle's time is when it leaves its car park: the drive ends there.
+      const lot = p.reach?.park;
+      if (lot && start(p) && hav(from, p) > p.reach.far) {
+        ev.by = at - lot.min - NU_SPARE;
+        ev.way = `park at ${lot.label}`;
+      }
       // Trains and buses that start too late for this slot (the entry's own `reach`).
       ev.early = Boolean(
         p.reach?.before && at < nuMins(p.reach.before) && hav(from || p, p) > p.reach.far,
@@ -273,6 +279,7 @@ function nuPick(dates, now = new Date()) {
   // On the train between two cities: when it gets in, and what comes then. Driving, you set off when
   // you like, so the road starts at the tick.
   const car = d.to && tvDrive(d.city, d.to),
+    scenic = car && roDrive(d.city, d.to),
     drive = `drive-${today}`,
     out = nuTicked(today),
     ride = car
@@ -287,18 +294,27 @@ function nuPick(dates, now = new Date()) {
     (done.includes(nuId(ride)) || mins >= ride.at + NU_GRACE) &&
     mins < there &&
     !done.includes(road)
-  )
+  ) {
+    // A drive with stops: the next one, by the clock.
+    const stop = scenic && roNext(scenic, ride.at, mins);
     return {
       id: road,
       title: `On the way to ${d.to.name}`,
       ico: ride.ico,
-      way: `There about ${lvClock(there + tvShift(d.city, d.to, today))}`,
+      way: [
+        stop && `${stop[0]} about ${lvClock(Math.round(stop[1] / 5) * 5)}`,
+        `${scenic ? 'there with all stops' : 'There'} about ${lvClock(there + tvShift(d.city, d.to, today))}`,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+        .replace(/^./, (x) => x.toUpperCase()),
       then: S.stays[d.to.id] ? 'drop your bags' : '',
       missed: car || done.includes(nuId(ride)) ? null : ride,
       go: car ? nuPoint(S.stays[d.to.id]) || d.to : null,
       car,
       quiet: true,
     };
+  }
   // A place you hold a time for has begun: it stays up while you are likely there, or late for it,
   // until the next timed thing is near.
   const on = events.findLast((e) => {
@@ -334,14 +350,17 @@ function nuPick(dates, now = new Date()) {
   const ask = `time-${today}`;
   if (!done.includes(ask) && !d.day?.rite) {
     if (car && !ride && mins < Math.max(14 * 60, tvKit(d.city).out * 60 + nuRideMins(d))) {
-      const shift = tvShift(d.city, d.to, today);
+      const shift = tvShift(d.city, d.to, today),
+        set = scenic ? roLeave(scenic) : tvKit(d.city).out * 60;
       return {
         id: drive,
         title: `Drive to ${d.to.name}`,
         ico: 'car',
         way: [
-          `${durationLabel(nuRideMins(d))}`,
-          mins < tvKit(d.city).out * 60 && nuLeave(tvKit(d.city).out * 60, 0),
+          scenic
+            ? `${durationLabel(scenic.min[1])} and ${scenic.stops.length} stops`
+            : `${durationLabel(nuRideMins(d))}`,
+          mins < set && nuLeave(set, 0),
           shift && `clock ${tvClockWords(shift)} there`,
         ]
           .filter(Boolean)
@@ -508,7 +527,11 @@ const nuPlace = (e) => e.place || e.ticket?.place || '';
 // The day's train (or bus, or boat) between two cities, how long it takes, and whether it is in.
 const nuRide = (e) => ['train', 'plane', 'bus', 'ship', 'car'].includes(e.ico);
 const nuRideMins = (d) =>
-  (tvLeg(d.city, d.to) ? tvLeg(d.city, d.to).min[1] : leg(d.city, d.to).minutes) || 60;
+  (roDrive(d.city, d.to)
+    ? roDay(roDrive(d.city, d.to))
+    : tvLeg(d.city, d.to)
+      ? tvLeg(d.city, d.to).min[1]
+      : leg(d.city, d.to).minutes) || 60;
 const nuArrived = (ride, there, mins, off) =>
   mins < 21 * 60 && (off || (ride ? mins >= there : mins >= 14 * 60));
 // The day's open stops as they are likely to happen: a stop with a time hours away lets the ones
@@ -574,7 +597,10 @@ const nuLeave = (by, mins, e = null) =>
 const nuUp = (by) => by > 60 && by <= 9 * 60 && `up by ${lvClock(by - 60)}`.replace(/ /g, '\u00a0');
 // How "Go" asks the map to get there.
 const nuHow = (e, here) =>
-  e.car || /by car/.test(e.way || '') || (mvWheels(here) && !/walk|shuttle|train/.test(e.way || ''))
+  e.car ||
+  (e.go?.reach?.park && mvWheels(here)) ||
+  /by car/.test(e.way || '') ||
+  (mvWheels(here) && !/walk|shuttle|train/.test(e.way || ''))
     ? 'driving'
     : 'transit';
 function nuHtml() {
@@ -607,7 +633,7 @@ function nuHtml() {
           : e.set
             ? `<button type="button" class="nu-main" data-action="nu-set" data-key="${esc(e.set)}">${body}</button>`
             : `<div class="nu-main">${body}</div>`
-  }<div class="nu-side"><a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a>${hrBtn('nu-big')}</div><div class="nu-acts">${e.go ? external(mapsDirections([e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+  }<div class="nu-side"><a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a>${hrBtn('nu-big')}</div><div class="nu-acts">${e.go ? external(mapsDirections([e.go.reach?.park || e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
 function nuRefresh() {

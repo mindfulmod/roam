@@ -626,6 +626,15 @@ function toggleCompare(id) {
 // ---------- Search: cities, places and dishes, forgiving of typos ----------
 let searchIndex = null;
 // Other names people type for a city, besides its own-language name (`local`).
+const CITY_NEAR = {
+  banff: [
+    ['Calgary', 'About 1 h 30 by road from Calgary'],
+    ['Canmore', 'Next to Canmore'],
+    ['Yoho', 'Next to Yoho National Park'],
+  ],
+  drumheller: [['Calgary', 'About 1 h 40 by road from Calgary']],
+  jasper: [['Edmonton', 'About 4 h by road from Edmonton']],
+};
 const CITY_ALSO = {
   mecca: ['Makkah', 'Makka'],
   medina: ['Madinah', 'Al Madinah', 'Madina'],
@@ -700,6 +709,18 @@ function buildSearchIndex() {
         id: c.id,
         label: c.name,
         sub: `${n} · City in ${c.country}`,
+        t: plain(n),
+        w: 3,
+        alt: true,
+        r,
+      });
+    // The airport or town next door people type instead: "Calgary" is how you get to Banff.
+    for (const [n, why] of CITY_NEAR[c.id] || [])
+      out.push({
+        kind: 'city',
+        id: c.id,
+        label: c.name,
+        sub: why,
         t: plain(n),
         w: 3,
         alt: true,

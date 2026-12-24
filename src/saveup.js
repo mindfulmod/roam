@@ -138,7 +138,7 @@ function suWhenHtml(p) {
     `<li${done ? ' class="done"' : ''}>${icon(done ? 'check' : ico)}<span><b>${name}</b><small>${esc(when)}</small></span><strong>${usd ? cash(usd) : ''}</strong></li>`;
   const { part } = p,
     way = psSteps().find((s) => s.key === 'book').book[0],
-    there = (part.daily || 0) + (part.car || 0) + (part.extra || 0);
+    there = (part.daily || 0) + (part.car || 0) + (part.pass || 0) + (part.extra || 0);
   return `<h3 class="su-h">What is paid when</h3><ul class="su-when">${
     p.o
       ? row(
