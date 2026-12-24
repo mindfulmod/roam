@@ -84,7 +84,7 @@ jobs:
           export DB_URL
           node --test tests/e2e/plan.e2e.mjs
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - uses: ./.github/actions/browser
       - name: The site in a browser, on the same Supabase
         run: |
           eval "$(supabase status -o env)"

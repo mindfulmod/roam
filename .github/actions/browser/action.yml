@@ -1,0 +1,53 @@
+name: Test browser
+description: >-
+  Installs Playwright's browser with its fonts and libraries, kept between runs. Ubuntu's package
+  server stalled for one to four minutes in about one job in eleven, and with several machines per
+  pull request one of them would often be the unlucky one. Run it after `npm ci`.
+
+inputs:
+  engine:
+    description: chromium or webkit
+    default: chromium
+  packages:
+    description: Extra Ubuntu packages to install beside it, separated by spaces
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    # The packages fit one version of GitHub's machine, so a new version of it starts afresh.
+    - id: key
+      shell: bash
+      env:
+        ENGINE: ${{ inputs.engine }}
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        version=$(node -p "require('playwright/package.json').version")
+        echo "key=browser-$ENGINE-$version-$ImageOS-$ImageVersion-${PACKAGES// /_}" >> "$GITHUB_OUTPUT"
+    - id: kept
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/ms-playwright
+          ~/.cache/browser-packages
+        key: ${{ steps.key.outputs.key }}
+    - id: unpack
+      if: steps.kept.outputs.cache-hit == 'true'
+      # Anything wrong with the kept packages: install the long way below.
+      continue-on-error: true
+      shell: bash
+      run: sudo dpkg --install ~/.cache/browser-packages/*.deb
+    - if: steps.unpack.outcome != 'success'
+      shell: bash
+      env:
+        ENGINE: ${{ inputs.engine }}
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        # Give up on a server that sends nothing for 15 seconds, and ask again or ask another.
+        printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "5";\n' |
+          sudo tee /etc/apt/apt.conf.d/99-no-stall > /dev/null
+        sudo apt-get clean
+        npx playwright install --with-deps "$ENGINE"
+        if [ -n "$PACKAGES" ]; then sudo apt-get install -y $PACKAGES; fi
+        mkdir -p ~/.cache/browser-packages
+        cp /var/cache/apt/archives/*.deb ~/.cache/browser-packages/

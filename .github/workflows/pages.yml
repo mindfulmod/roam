@@ -67,7 +67,7 @@ jobs:
         run: npm i --no-save sharp@0.34.3 && node scripts/small-photos.mjs
       - if: matrix.share == 1
         run: npm run lint
-      - run: npx playwright install --with-deps chromium
+      - uses: ./.github/actions/browser
       - &build
         run: npm run build
       - run: node scripts/test.mjs --shard=${{ matrix.share }}/${{ strategy.job-total }}

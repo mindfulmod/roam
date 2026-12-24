@@ -63,7 +63,7 @@ jobs:
         run: npm i --no-save sharp@0.34.3 && node scripts/small-photos.mjs
       - if: matrix.share == 1
         run: npm run lint
-      - run: npx playwright install --with-deps chromium
+      - uses: ./.github/actions/browser
       - &build
         run: npm run build
       - run: node scripts/test.mjs --shard=${{ matrix.share }}/${{ strategy.job-total }}
@@ -83,3 +83,18 @@ jobs:
         with:
           path: dist
 
+
+  # Both answers of asked.yml, for real: one file this push changed, one kind it did not.
+  asked-yes:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: .github/workflows/browsers.yml
+  asked-no:
+    uses: ./.github/workflows/asked.yml
+    with:
+      paths: seeds/*.json data/taste.json
+  answers:
+    needs: [asked-yes, asked-no]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.asked-yes.outputs.yes }}-${{ needs.asked-no.outputs.yes }}" = true-false
