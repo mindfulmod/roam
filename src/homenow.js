@@ -302,6 +302,13 @@ function hnNews(v, ph) {
         });
     }
   }
+  // Something new to enjoy before the trip (src/taste.js): after all real news, and never beside
+  // something that waits on you.
+  const taste =
+    ph.k === 'plan' && ph.t.plan === '#/trip' && !ph.t.aside && !hnWaiting()
+      ? twHomeChip(v.since)
+      : null;
+  if (taste) out.push(taste);
   return out.slice(0, 3);
 }
 // What the group plan still waits on you for (an open poll, a question, a booking due), shown
@@ -325,7 +332,7 @@ function hnNewsHtml(v, ph) {
     list = (wait ? [wait, ...news] : news).slice(0, 3);
   if (!list.length) return '';
   const head = news.length ? hnSinceLabel(v.since) : 'Waiting on you';
-  return `<section class="hn-news" aria-label="${esc(head)}"><p class="hn-since">${esc(head)}</p><div class="hn-chips">${list.map((x) => `<a class="hn-chip" href="${x.href}" aria-label="${x.label}">${x.pic}<span>${x.text}</span></a>`).join('')}</div></section>`;
+  return `<section class="hn-news" aria-label="${esc(head)}"><p class="hn-since">${esc(head)}</p><div class="hn-chips">${list.map((x) => `<a class="hn-chip" href="${x.href}"${x.act ? ` data-action="${x.act}"` : ''} aria-label="${x.label}">${x.pic}<span>${x.text}</span></a>`).join('')}</div></section>`;
 }
 
 // Everything home shows on a return visit, for renderExplore: the hero's words and picture, and
@@ -338,7 +345,20 @@ function hnHome() {
     focus = hnFocus(ph);
   // The trip list and the friends' plan may be newer on the server: fetch, and draw again if so.
   if (bkSignedIn()) setTimeout(hnPull, 0);
+  // The trip's cities, for what they add to the strip.
+  if (ph.k === 'plan' && S.startDate && v.since && !S.trip.every(cityReady))
+    loadCities(S.trip).then(hnNewsDraw, () => {});
   return { ph, hero, top: focus || news ? focus + news : null };
+}
+// The strip again, with what has arrived since home was drawn.
+function hnNewsDraw() {
+  const box = $('#app .home .hn-news'),
+    ph = hnPhase(),
+    html = hnNewsHtml(hnNow, ph);
+  if (!/^#?\/?$/.test(location.hash)) return;
+  if (box) box.outerHTML = html;
+  else if (html) $('#app .home .hn-top')?.insertAdjacentHTML('beforeend', html);
+  tlpFill($('#app .hn-news') || document.createElement('div'));
 }
 let hnPulled = 0;
 function hnPull() {
@@ -349,13 +369,7 @@ function hnPull() {
   if (trip && typeof plPull === 'function') jobs.push(plPull(trip));
   Promise.allSettled(jobs).then(() => {
     if (hnNow) hnWrite();
-    const box = $('#app .home .hn-news'),
-      ph = hnPhase(),
-      html = hnNewsHtml(hnNow, ph);
-    if (!/^#?\/?$/.test(location.hash)) return;
-    if (box) box.outerHTML = html;
-    else if (html) $('#app .home .hn-top')?.insertAdjacentHTML('beforeend', html);
-    tlpFill($('#app .hn-news') || document.createElement('div'));
+    hnNewsDraw();
   });
 }
 // How far along the Ideas row starts today: one tile further each day.
