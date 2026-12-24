@@ -38,7 +38,7 @@ function fitExtras(c, now) {
     warm = ms.some((m) => c.climate?.hi?.[m - 1] >= 24);
   return Object.entries({
     kids: S.kids,
-    legs: S.gentle || S.kids === 'small',
+    legs: S.chair || S.gentle || S.kids === 'small',
     events: ms.some((m) => eventsIn(c, m).length),
     hol: off && off.days.length + off.seasons.length,
     high: hiLevel(hiCity(c) ?? 0) >= 1,

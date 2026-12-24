@@ -92,7 +92,12 @@ const tvMode = (a, b) => {
 // Where the ride leaves from, and how early to be there when nothing better is known: boats board
 // before they go.
 const tvPlace = (a, b) => (tvBy(a, b) === 'ferry' ? 'the pier' : 'the station');
-const tvGate = (a, b) => tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE);
+const tvGate = (a, b) =>
+  Math.max(
+    tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE),
+    // Help onto the train with a wheelchair starts earlier than the gate shuts (src/chair.js).
+    (S.chair && CHAIR.trains[`${a.id}>${b.id}`]?.gate) || 0,
+  );
 const tvIcon = (a, b) => TV_ICON[tvBy(a, b)] || 'train';
 const tvWord = (a, b) =>
   nightRide(a, b)
@@ -247,7 +252,7 @@ function tvRoadHtml(a, b, date, today = false) {
     at != null && [
       'clock',
       `Leave by ${lvClock(leave)}`,
-      `To ${from || tvPlace(a, b)}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
+      `To ${from || tvPlace(a, b)}${l?.gate || S.chair ? ` · there ${tvGate(a, b)} min early` : ''}`,
       tvStationHtml(a, b, a),
     ],
     [
@@ -408,12 +413,12 @@ function tvTilesHtml(a, b, date) {
     // Smart EX: every seat has its own code, read at the exit too, so one phone can't carry them all.
     l.opens === 'ex' && tile('ticket', 'QR tickets', 'One each', 'You need it to get out too'),
     l.big && k.big && tile('bag', 'Big suitcase', 'Book bag space', 'Over 160 cm in all'),
-    l.gate &&
+    (l.gate || S.chair) &&
       tile(
-        'clock',
+        S.chair ? 'wheel' : 'clock',
         'At the station',
-        `${l.gate} min before`,
-        l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
+        `${tvGate(a, b)} min before`,
+        S.chair ? 'For the ramp and help' : l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
       ),
     l.cost &&
       tile(

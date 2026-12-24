@@ -2227,6 +2227,46 @@ for (const id of meta.cityOrder) {
         err(`${w}: name, when, and a phone or form`);
     }
 }
+// Ways in with a wheelchair (data/chair.json, src/chair.js): a place of ours, words that fit a phone,
+// the page they came from. A wrong one strands someone, so a passing state has a day to look again.
+{
+  const wh = await readJson('data/chair.json'),
+    items = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) items.add(p.id);
+  const page = (u, w) => /^https:\/\/\S+$/.test(u || '') || err(`${w}: url is an https page`),
+    phone = (t, w) => t == null || /^\+[\d ]{8,20}$/.test(t) || err(`${w}: tel starts with +`),
+    KEYS = ['level', 'way', 'no', 'loo', 'free', 'recheck', 'url'];
+  for (const [id, x] of Object.entries(wh.places)) {
+    const w = `chair ${id}`;
+    if (!items.has(id)) err(`${w}: no place of ours`);
+    if (![0, 1, 2].includes(x.level)) err(`${w}: level 0, 1 or 2`);
+    if (!x.way || x.way.length > 100) err(`${w}: way, 100 at most`);
+    for (const k of ['no', 'free']) if (x[k] && x[k].length > 70) err(`${w}: ${k}, 70 at most`);
+    if (x.recheck && x.recheck < new Date().toISOString().slice(0, 10))
+      warn(`${w}: look it up again, it was due ${x.recheck}`);
+    page(x.url, w);
+    const extra = Object.keys(x).filter((k) => !KEYS.includes(k));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+  for (const [id, x] of Object.entries(wh.cities)) {
+    const w = `chair city ${id}`;
+    if (!meta.cityOrder.includes(id)) err(`${w}: no city of ours`);
+    if (!['bus', 'train'].includes(x.by) || x.air?.length !== 3 || !x.ride?.length || !x.taxi?.how)
+      err(`${w}: by, air [icon, words, url], ride and taxi`);
+    for (const u of [x.air[2], ...x.src]) page(u, w);
+    phone(x.taxi.tel, w);
+    if (x.fly) (page(x.fly.url, w), phone(x.fly.tel, w));
+  }
+  for (const [k, x] of Object.entries(wh.trains)) {
+    const w = `chair train ${k}`;
+    if (!k.split('>').every((id) => meta.cityOrder.includes(id))) err(`${w}: from>to, our cities`);
+    if (!x.name || !(x.gate >= 15) || !x.rows?.length) err(`${w}: name, gate and rows`);
+    page(x.url, w);
+    phone(x.tel, w);
+  }
+  for (const u of [wh.air.url, wh.air.ask]) page(u, 'chair air');
+}
 // Small things to spot (data/spots.json, src/spots.js): each belongs to a city of ours (and maybe
 // a place in it), has short words, a drawing in the palette's colours and the page it came from.
 {
