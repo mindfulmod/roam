@@ -114,6 +114,10 @@
   flex-basis: 100%;
   margin: 8px 0 4px;
 }
+.tv-pick input:disabled + span {
+  opacity: 0.55;
+  cursor: default;
+}
 .tv-pick small {
   display: inline-flex;
   align-items: center;

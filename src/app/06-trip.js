@@ -173,16 +173,49 @@ const nightKey = (a, b) => `${a.id}>${b.id}`;
 // morning, one night in no hotel. Picked by the traveller where there is a choice (S.nights), or
 // the only way there is, where the cities' own words start with it ("Overnight ferries").
 function nightRide(a, b) {
-  const key = nightKey(a, b),
-    pick = S.nights.includes(key) && COSTS.nights?.[key];
+  const pick = nightOn(a, b) && !nightOff(a, b) && COSTS.nights[nightKey(a, b)];
   if (pick) return { line: pick.line, minutes: pick.min, pick };
   const l = legKnown(a, b);
-  return l &&
-    l.minutes >= 420 &&
-    /^overnight\b/i.test(l.note || '') &&
-    !/flight|plane/i.test(l.mode)
-    ? { line: `Night ${l.mode.toLowerCase()}`, minutes: l.minutes }
-    : null;
+  return nightOnly(l) ? { line: `Night ${l.mode.toLowerCase()}`, minutes: l.minutes } : null;
+}
+// The cities' own words start with the night: there is no going by day to choose.
+const nightOnly = (l) =>
+  Boolean(
+    l && l.minutes >= 420 && /^overnight\b/i.test(l.note || '') && !/flight|plane/i.test(l.mode),
+  );
+// Wanted by night, whether or not the train goes on that date.
+const nightOn = (a, b) => {
+  const key = nightKey(a, b);
+  return Boolean(COSTS.nights?.[key] && (S.nights.includes(key) || nightOnly(legKnown(a, b))));
+};
+// Why the night train doesn't go on the evening of this move, or '' when it does or there is no
+// date yet. Some go three nights a week, some stop for months of track work. An evening ticket of
+// your own for that day knows better.
+function nightOff(a, b) {
+  const n = COSTS.nights?.[nightKey(a, b)],
+    i = S.trip.indexOf(b.id);
+  if (!n || !(n.days || n.off) || i < 1 || S.trip[i - 1] !== a.id) return '';
+  const d = cityArrivalDate(b.id);
+  if (!d) return '';
+  d.setDate(d.getDate() - 1);
+  const iso = isoDate(d),
+    gap = n.off?.find(([from, to]) => iso >= from && iso <= to);
+  if (!gap && (!n.days || n.days.includes(d.getDay()))) return '';
+  if (typeof tkAt === 'function' && tkAt('train', iso) >= '17:00') return '';
+  return gap ? `Not running until ${nightDay(gap[1])}` : `Not that night: ${nightDays(n.days)}`;
+}
+const nightDay = (iso) => {
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() + 1);
+  return `${d.getDate()} ${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`;
+};
+const NIGHT_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// "every night but Sat", "Mon, Wed and Fri only".
+function nightDays(days) {
+  const out = NIGHT_WD.filter((_, i) => !days.includes(i));
+  if (out.length === 1) return `every night but ${out[0]}`;
+  const on = [1, 2, 3, 4, 5, 6, 0].filter((i) => days.includes(i)).map((i) => NIGHT_WD[i]);
+  return `${on.slice(0, -1).join(', ')} and ${on.at(-1)} only`;
 }
 const legKnown = (a, b) =>
   a.connections?.find((x) => x.to === b.id) || b.connections?.find((x) => x.to === a.id);

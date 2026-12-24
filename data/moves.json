@@ -1895,6 +1895,689 @@
       },
       "tip": "Four beds share a cabin that locks from inside. Bags go under the bottom bunk.",
       "url": "https://www.vietnamtourism.com/en/transport/ho-chi-minh-city-nha-trang"
+    },
+    "vienna|zurich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "vienna": "Wien Hbf",
+        "zurich": "Zürich HB"
+      },
+      "go": {
+        "vienna": ["21:39", 641]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm"
+    },
+    "venice|vienna": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "venice": "Venezia Santa Lucia",
+        "vienna": "Wien Hbf"
+      },
+      "go": {
+        "vienna": ["21:39", 655]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [50, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "off": [["2027-05-24", "2027-07-11"]],
+      "url": "https://www.seat61.com/international-trains/trains-from-Budapest.htm"
+    },
+    "budapest|zurich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "budapest": "Budapest Keleti",
+        "zurich": "Zürich HB"
+      },
+      "go": {
+        "budapest": ["20:30", 710]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [50, 130],
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "tip": "It leaves an hour earlier, at 7:30 pm, from 7 Feb to 8 Jul 2027.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Budapest.htm"
+    },
+    "amsterdam|vienna": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "vienna": "Wien Hbf"
+      },
+      "go": {
+        "vienna": ["20:04", 835]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm"
+    },
+    "brussels|vienna": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "brussels": "Brussels Midi",
+        "vienna": "Wien Hbf"
+      },
+      "go": {
+        "vienna": ["19:36", 863]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [50, 160],
+      "opens": {
+        "text": "Often 3 to 4 months ahead"
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "days": {
+        "vienna": [0, 2, 4]
+      },
+      "url": "https://www.seat61.com/international-trains/trains-from-Vienna.htm"
+    },
+    "hamburg|zurich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "hamburg": "Hamburg Hbf",
+        "zurich": "Zürich HB"
+      },
+      "go": {
+        "hamburg": ["22:11", 654]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm"
+    },
+    "hamburg|munich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "hamburg": "Hamburg Hbf",
+        "munich": "München Hbf"
+      },
+      "go": {
+        "hamburg": ["20:28", 647],
+        "munich": ["23:09", 569]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Hamburg.htm"
+    },
+    "munich|rome": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "munich": "München Hbf",
+        "rome": "Roma Tiburtina"
+      },
+      "go": {
+        "rome": ["18:10", 919]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "off": [["2027-02-07", "2027-08-29"]],
+      "url": "https://www.seat61.com/international-trains/trains-from-Rome.htm"
+    },
+    "amsterdam|munich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "munich": "München Hbf"
+      },
+      "go": {
+        "munich": ["23:09", 650]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "The price is per bed: from a bunk for four or a mini cabin to a room of your own.",
+      "url": "https://www.seat61.com/international-trains/trains-from-Munich.htm"
+    },
+    "amsterdam|zurich": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "zurich": "Zürich HB"
+      },
+      "go": {
+        "zurich": ["21:59", 660]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [60, 160],
+      "opens": {
+        "months": 12,
+        "about": true
+      },
+      "tip": "On most Sundays in 2027 it leaves earlier, about 7:30 pm.",
+      "url": "https://seat61.com/international-trains/trains-from-Switzerland.htm"
+    },
+    "edinburgh|london": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "edinburgh": "Edinburgh Waverley",
+        "london": "London Euston"
+      },
+      "go": {
+        "london": ["23:45", 465],
+        "edinburgh": ["23:40", 455]
+      },
+      "seat": "book",
+      "cur": "GBP",
+      "opens": {
+        "months": 12
+      },
+      "url": "https://www.seat61.com/CaledonianSleepers.htm",
+      "cost": [98, 175],
+      "days": {
+        "london": [0, 1, 2, 3, 4, 5],
+        "edinburgh": [0, 1, 2, 3, 4, 5]
+      },
+      "tip": "Priced by the room: a twin for two costs less each. A little earlier on Sundays."
+    },
+    "glasgow|london": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "glasgow": "Glasgow Central",
+        "london": "London Euston"
+      },
+      "go": {
+        "london": ["23:45", 465],
+        "glasgow": ["23:40", 455]
+      },
+      "seat": "book",
+      "cur": "GBP",
+      "opens": {
+        "months": 12
+      },
+      "url": "https://www.seat61.com/CaledonianSleepers.htm",
+      "cost": [98, 175],
+      "days": {
+        "london": [0, 1, 2, 3, 4, 5],
+        "glasgow": [0, 1, 2, 3, 4, 5]
+      },
+      "tip": "Priced by the room: a twin for two costs less each. A little earlier on Sundays."
+    },
+    "inverness|london": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "inverness": "Inverness Station",
+        "london": "London Euston"
+      },
+      "go": {
+        "london": ["21:15", 690],
+        "inverness": ["20:45", 675]
+      },
+      "seat": "book",
+      "cur": "GBP",
+      "opens": {
+        "months": 12
+      },
+      "url": "https://www.seat61.com/CaledonianSleepers.htm",
+      "cost": [128, 215],
+      "days": {
+        "london": [0, 1, 2, 3, 4, 5],
+        "inverness": [0, 1, 2, 3, 4, 5]
+      },
+      "tip": "Priced by the room: a twin for two costs less each. A little earlier on Sundays."
+    },
+    "palermo|rome": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "palermo": "Palermo Centrale",
+        "rome": "Roma Termini"
+      },
+      "go": {
+        "rome": ["20:16", 769],
+        "palermo": ["18:48", 756]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [40, 85],
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "The whole train rides a ferry to Sicily. It can run an hour or two late.",
+      "url": "https://seat61.com/trains-and-routes/trains-to-sicily.htm"
+    },
+    "catania|rome": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "catania": "Catania Centrale",
+        "rome": "Roma Termini"
+      },
+      "go": {
+        "rome": ["20:16", 683]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [40, 85],
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "The whole train rides a ferry to Sicily. It can run an hour or two late.",
+      "url": "https://seat61.com/trains-and-routes/trains-to-sicily.htm"
+    },
+    "bergen|oslo": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "bergen": "Bergen Station",
+        "oslo": "Oslo S"
+      },
+      "go": {
+        "oslo": ["23:03", 440]
+      },
+      "seat": "book",
+      "days": {
+        "oslo": [0, 1, 2, 3, 4, 5]
+      },
+      "opens": {
+        "text": "Beds sell out, book early"
+      },
+      "tip": "It crosses the mountains in the dark. Take the day train at least one way for the view.",
+      "url": "https://nachtzug.net/en/night-train/oslo-bergen/"
+    },
+    "helsinki|rovaniemi": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "helsinki": "Helsinki Central",
+        "rovaniemi": "Rovaniemi Station"
+      },
+      "go": {
+        "helsinki": ["23:13", 710],
+        "rovaniemi": ["17:52", 755]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [30, 74],
+      "rough": true,
+      "opens": {
+        "text": "Winter cabins go early"
+      },
+      "tip": "Cabins from €59 for two. On busy winter nights up to three trains go.",
+      "url": "https://vr.fi/en/night-trains"
+    },
+    "berlin|paris": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "paris": "Gare du Nord"
+      },
+      "go": {
+        "paris": ["17:42", 978],
+        "berlin": ["19:33", 876]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "paris": [0, 2, 4],
+        "berlin": [1, 3, 5]
+      }
+    },
+    "amsterdam|berlin": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "berlin": "Berlin Hbf"
+      },
+      "go": {
+        "amsterdam": ["21:34", 517],
+        "berlin": ["23:00", 512]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "amsterdam": [1, 3, 5],
+        "berlin": [0, 2, 4]
+      }
+    },
+    "amsterdam|dresden": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "dresden": "Dresden Hbf"
+      },
+      "go": {
+        "amsterdam": ["21:34", 658],
+        "dresden": ["20:57", 635]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "amsterdam": [1, 3, 5],
+        "dresden": [0, 2, 4]
+      }
+    },
+    "amsterdam|prague": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "amsterdam": "Amsterdam Centraal",
+        "prague": "Praha hl.n."
+      },
+      "go": {
+        "amsterdam": ["21:34", 873],
+        "prague": ["18:25", 787]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "amsterdam": [1, 3, 5],
+        "prague": [0, 2, 4]
+      }
+    },
+    "berlin|brussels": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "berlin": "Berlin Hbf",
+        "brussels": "Brussels Midi"
+      },
+      "go": {
+        "brussels": ["18:06", 725],
+        "berlin": ["23:00", 687]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "brussels": [1, 3, 5],
+        "berlin": [0, 2, 4]
+      }
+    },
+    "brussels|prague": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "brussels": "Brussels Midi",
+        "prague": "Praha hl.n."
+      },
+      "go": {
+        "brussels": ["18:06", 1081],
+        "prague": ["18:25", 962]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "brussels": [1, 3, 5],
+        "prague": [0, 2, 4]
+      }
+    },
+    "brussels|milan": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "brussels": "Brussels Midi",
+        "milan": "Milano Certosa"
+      },
+      "go": {
+        "brussels": ["17:22", 1103]
+      },
+      "seat": "book",
+      "opens": {
+        "text": "Months ahead, book early"
+      },
+      "url": "https://www.europeansleeper.eu/en/timetable",
+      "days": {
+        "brussels": [0, 2, 4]
+      },
+      "tip": "You wake up in the Swiss Alps. It ends at Milano Certosa, not Centrale."
+    },
+    "nice|paris": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "nice": "Nice Ville",
+        "paris": "Gare d’Austerlitz"
+      },
+      "go": {
+        "paris": ["21:25", 703],
+        "nice": ["19:11", 705]
+      },
+      "seat": "book",
+      "cur": "EUR",
+      "cost": [78, 175],
+      "rough": true,
+      "opens": {
+        "months": 4,
+        "about": true
+      },
+      "tip": "Sit on the right after Saint-Raphaël: the sea is at the window by breakfast.",
+      "url": "https://www.sncf-connect.com/article/le-train-de-nuit-paris-nice-vous-permet-de-vous-reveiller-sur-la-cote-d-azur"
+    },
+    "delhi|udaipur": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "delhi": "Hazrat Nizamuddin",
+        "udaipur": "Udaipur City"
+      },
+      "go": {
+        "delhi": ["18:25", 770]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://www.seat61.com/India.htm",
+      "cost": [1130, 1595]
+    },
+    "delhi|varanasi": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "delhi": "New Delhi",
+        "varanasi": "Varanasi Junction"
+      },
+      "go": {
+        "delhi": ["21:15", 650]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://www.seat61.com/India.htm",
+      "cost": [1140, 1605]
+    },
+    "delhi|jodhpur": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "delhi": "Old Delhi",
+        "jodhpur": "Jodhpur Junction"
+      },
+      "go": {
+        "delhi": ["21:20", 610]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://www.confirmtkt.com/train-schedule/22995-MANDORE-EXPRESS"
+    },
+    "goa|mumbai": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "goa": "Madgaon",
+        "mumbai": "Mumbai CSMT"
+      },
+      "go": {
+        "mumbai": ["23:02", 643]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://etrain.info/train/Konkan-Kanya-Exp-20111/schedule",
+      "cost": [1150, 1620]
+    },
+    "bengaluru|hampi": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "bengaluru": "KSR Bengaluru",
+        "hampi": "Hosapete, then 30 min by road"
+      },
+      "go": {
+        "bengaluru": ["21:50", 550]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://etrain.info/train/Hampi-Exp-16592/schedule",
+      "cost": [1020, 1455]
+    },
+    "kolkata|varanasi": {
+      "by": "train",
+      "line": "Night train",
+      "at": {
+        "kolkata": "Howrah",
+        "varanasi": "Varanasi Junction"
+      },
+      "go": {
+        "kolkata": ["19:55", 825]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "AC 2 Tier has curtains and two bunks, not three. Sheets and a blanket come with the bed.",
+      "url": "https://www.confirmtkt.com/train-schedule/12333"
+    },
+    "darjeeling|kolkata": {
+      "by": "train",
+      "line": "Night train, then a jeep",
+      "at": {
+        "darjeeling": "Darjeeling town",
+        "kolkata": "Sealdah"
+      },
+      "go": {
+        "kolkata": ["22:05", 810]
+      },
+      "seat": "book",
+      "opens": {
+        "months": 2
+      },
+      "tip": "The train stops at New Jalpaiguri about 8 am. Shared jeeps go up, about three hours.",
+      "url": "https://etrain.info/train/Darjeeling-Mail-12343/schedule",
+      "rough": true,
+      "cost": [1005, 1415]
+    },
+    "naoshima|tokyo": {
+      "by": "train",
+      "line": "Night train, then ferry",
+      "at": {
+        "naoshima": "Miyanoura pier",
+        "tokyo": "Tokyo Station"
+      },
+      "go": {
+        "tokyo": ["21:50", 680]
+      },
+      "seat": "book",
+      "opens": "month",
+      "url": "https://ekitan.com/en/article/sunrise-seto",
+      "rough": true,
+      "cost": [15590, 22760],
+      "tip": "The Sunrise Seto reaches Takamatsu about 7:30 am. The pier is a short walk, the boat is extra."
+    },
+    "hiroshima|tokyo": {
+      "by": "train",
+      "line": "Night train, then Shinkansen",
+      "at": {
+        "hiroshima": "Hiroshima Station",
+        "tokyo": "Tokyo Station"
+      },
+      "go": {
+        "tokyo": ["21:50", 600]
+      },
+      "seat": "book",
+      "opens": "month",
+      "url": "https://ekitan.com/en/article/sunrise-seto",
+      "rough": true,
+      "tip": "Change at Okayama about 6:30 am. Private rooms sell out in minutes on the first day."
     }
   }
 }
