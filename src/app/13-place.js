@@ -167,7 +167,7 @@ function openPlace(id) {
   );
   // The sheet shows first; its little map is built once it is on screen.
   const spot = $('#place-minimap');
-  if (spot && typeof L !== 'undefined') afterPaint(() => spot.isConnected && placeMapDraw(p));
+  if (spot) afterPaint(() => withMap(() => spot.isConnected && placeMapDraw(p)));
 }
 function placeMapDraw(p) {
   closePlaceMap();

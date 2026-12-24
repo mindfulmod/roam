@@ -17,7 +17,6 @@ const clIso = (y, m, d) => `${y}-${clPad(m)}-${clPad(d)}`;
 const clWeekday = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay();
 const clLen = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 const clDay = (iso, opts = { day: 'numeric', month: 'short' }) => stDate(iso, opts);
-const clNames = (ids) => tpTitle(ids.map((id) => shortName(C[id])));
 const clCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Sunday or Monday first, as the phone's region has it.
 const clFirst = (() => {
