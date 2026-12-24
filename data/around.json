@@ -3317,6 +3317,359 @@
       "apps": [["Google Maps", "map"]],
       "tip": "No cars in the old town, and it is steep. The bus from Florence stops nearer than the train.",
       "url": "https://en.wikivoyage.org/wiki/Siena#Get_around"
+    },
+    "sao-paulo": {
+      "pay": [
+        ["cash", "QR ticket from station machines"],
+        ["app", "Uber or 99: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["99", "taxi"]
+      ],
+      "tip": "The metro is quick and clean. Keep your phone out of sight on the street; use app cars at night.",
+      "url": "https://en.wikivoyage.org/wiki/São_Paulo#Get_around"
+    },
+    "panama-city": {
+      "pay": [
+        ["tap", "Visa or Mastercard tap on the metro"],
+        ["ic", "Metro card for buses too"],
+        ["cash", "US dollars, small notes, for taxis"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Casco Viejo is a walk by day. Uber is easy for the canal locks and after dark.",
+      "url": "https://en.wikivoyage.org/wiki/Panama_City#Get_around"
+    },
+    "phnom-penh": {
+      "pay": [
+        ["cash", "US dollars or riel, small notes"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["PassApp", "taxi"]
+      ],
+      "tip": "Tuk-tuks booked in an app cost less than on the street. The riverside and Royal Palace are a walk.",
+      "url": "https://en.wikivoyage.org/wiki/Phnom_Penh#Get_around"
+    },
+    "bengaluru": {
+      "pay": [
+        ["cash", "Cash on buses; tokens at metro stations"],
+        ["app", "Uber or Ola"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"],
+        ["Namma Yatri", "taxi"]
+      ],
+      "tip": "Use the metro where it goes, and an app auto for the last stretch. Roads crawl from 5 to 9 pm.",
+      "url": "https://en.wikivoyage.org/wiki/Bangalore#Get_around"
+    },
+    "tenerife": {
+      "pay": [
+        ["tap", "Bank card tap on TITSA buses"],
+        ["ic", "ten+ card, cheaper"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["TITSA", "map"]
+      ],
+      "tip": "Green TITSA buses reach most towns. Hire a car for Teide and the north-west villages.",
+      "url": "https://en.wikivoyage.org/wiki/Tenerife#Get_around"
+    },
+    "tirana": {
+      "pay": [["cash", "Lek in cash on buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Speed Taxi", "taxi"]
+      ],
+      "tip": "The centre is flat and easy to walk. The city bus towards Dajti gets you to the cable car.",
+      "url": "https://en.wikivoyage.org/wiki/Tirana#Get_around"
+    },
+    "colombo": {
+      "pay": [
+        ["cash", "Cash on buses, trains and tuk-tuks"],
+        ["app", "PickMe or Uber: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["PickMe", "taxi"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "Book tuk-tuks in PickMe for a fair price. The coast train south is slow, cheap and lovely.",
+      "url": "https://en.wikivoyage.org/wiki/Colombo#Get_around"
+    },
+    "cebu": {
+      "pay": [
+        ["cash", "Coins and small notes on jeepneys"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "Taxis and Grab are easy in the city. Buses south to Moalboal and Oslob leave from the South Bus Terminal.",
+      "url": "https://en.wikivoyage.org/wiki/Cebu_City#Get_around"
+    },
+    "manila": {
+      "pay": [
+        ["ic", "Beep card for trains"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "Stay near what you came to see: traffic is slow all day. The trains skip it but fill up at rush hour.",
+      "url": "https://en.wikivoyage.org/wiki/Manila#Get_around"
+    },
+    "pattaya": {
+      "pay": [["cash", "Coins for baht buses"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"],
+        ["Bolt", "taxi"]
+      ],
+      "ride": [10, 20],
+      "tip": "Wave down a baht bus, ring the bell to stop, and pay as you get off. No need to ask the price.",
+      "url": "https://en.wikivoyage.org/wiki/Pattaya#Get_around"
+    },
+    "jeju": {
+      "pay": [
+        ["ic", "T-money card on buses"],
+        ["cash", "Top up in cash at convenience stores"]
+      ],
+      "apps": [
+        ["Naver Map", "map"],
+        ["Kakao T", "taxi"]
+      ],
+      "tip": "A car makes the island easy. Buses reach the main sights but can be slow. Google Maps is weak here: use Naver.",
+      "url": "https://en.wikivoyage.org/wiki/Jeju#Get_around"
+    },
+    "chengdu": {
+      "pay": [
+        ["app", "Alipay or WeChat ride code"],
+        ["cash", "Tokens from machines"]
+      ],
+      "apps": [
+        ["Amap", "map"],
+        ["Apple Maps", "map"],
+        ["DiDi (in Alipay)", "taxi"]
+      ],
+      "ride": [2, 10],
+      "tip": "Go to the pandas early: they are liveliest before 10 am. Google Maps is blocked, so use Amap.",
+      "url": "https://en.wikivoyage.org/wiki/Chengdu#Get_around"
+    },
+    "tainan": {
+      "pay": [["ic", "EasyCard on buses, trains and bikes"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["YouBike", "map"]
+      ],
+      "tip": "The old lanes are for walking, and YouBikes fill the gaps. Take a bus or taxi to Anping.",
+      "url": "https://en.wikivoyage.org/wiki/Tainan#Get_around"
+    },
+    "nashville": {
+      "pay": [
+        ["tap", "Visa or Mastercard tap on buses"],
+        ["cash", "Exact cash on board"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "ride": [2, 2],
+      "tip": "Broadway and the river are a walk. App cars cost a lot more when the bars close.",
+      "url": "https://en.wikivoyage.org/wiki/Nashville#Get_around",
+      "src": "https://www.wegotransit.com/ride/transit-services/airport/"
+    },
+    "phu-quoc": {
+      "pay": [
+        ["cash", "Cash dong for small shops"],
+        ["app", "Grab: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Grab", "taxi"]
+      ],
+      "tip": "The island is 50 km long, so choose a beach and stay near it. The cable car leaves from the south end.",
+      "url": "https://en.wikivoyage.org/wiki/Phu_Quoc#Get_around"
+    },
+    "vientiane": {
+      "pay": [
+        ["cash", "Cash kip"],
+        ["app", "LOCA: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["LOCA", "taxi"],
+        ["inDrive", "taxi"]
+      ],
+      "tip": "The centre and riverfront are flat and easy to walk. The train to Luang Prabang leaves from well out of town.",
+      "url": "https://en.wikivoyage.org/wiki/Vientiane#Get_around"
+    },
+    "jeddah": {
+      "pay": [
+        ["app", "Uber or Careem: pay by card"],
+        ["tap", "Bank card tap almost everywhere"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "tip": "Go by app car, then walk Al-Balad in the evening, when it cools down and the shops open.",
+      "url": "https://en.wikivoyage.org/wiki/Jeddah#Get_around"
+    },
+    "mecca": {
+      "pay": [
+        ["app", "Uber or Careem: pay by card"],
+        ["tap", "Bank card tap in most shops"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "tip": "Stay within a walk of the Haram if you can. Set a meeting point with your group before you go in.",
+      "url": "https://en.wikivoyage.org/wiki/Mecca#Get_around"
+    },
+    "medina": {
+      "pay": [
+        ["app", "Uber or Careem: pay by card"],
+        ["tap", "Bank card tap in most shops"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Careem", "taxi"]
+      ],
+      "tip": "The streets around the Prophet's Mosque are for walking. Take a car to Quba and Uhud.",
+      "url": "https://en.wikivoyage.org/wiki/Medina#Get_around"
+    },
+    "kotor": {
+      "pay": [["cash", "Cash on buses, boats and taxis"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "No cars inside the walls. Climb to the fortress early, before the heat and the cruise ships.",
+      "url": "https://en.wikivoyage.org/wiki/Kotor#Get_around"
+    },
+    "sarajevo": {
+      "pay": [["cash", "Marks in cash; kiosk tickets cost less"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Moj Taxi", "taxi"]
+      ],
+      "tip": "The old town is flat, the hills around it are steep. Trams run the length of the valley.",
+      "url": "https://en.wikivoyage.org/wiki/Sarajevo#Get_around"
+    },
+    "salvador": {
+      "pay": [
+        ["cash", "Tickets at metro stations"],
+        ["app", "Uber or 99: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["99", "taxi"]
+      ],
+      "tip": "The Lacerda lift joins the upper and lower towns. Take an app car after dark, even for a short hop.",
+      "url": "https://en.wikivoyage.org/wiki/Salvador#Get_around"
+    },
+    "kochi": {
+      "pay": [
+        ["cash", "Cash for ferries and autos"],
+        ["app", "Uber or Ola"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"]
+      ],
+      "tip": "Ferries are the best way between Ernakulam and Fort Kochi. Fort Kochi itself is a walk or a bike ride.",
+      "url": "https://en.wikivoyage.org/wiki/Kochi#Get_around"
+    },
+    "maldives": {
+      "pay": [
+        ["cash", "US dollars or rufiyaa"],
+        ["app", "Resorts put it on your bill"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Avas Ride", "taxi"]
+      ],
+      "tip": "You will mostly stay on one island. For local islands, check which days the ferry runs.",
+      "url": "https://en.wikivoyage.org/wiki/Maldives#Get_around"
+    },
+    "buenos-aires": {
+      "pay": [
+        ["ic", "SUBE card, one can pay for a group"],
+        ["app", "Uber or Cabify: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Cabify", "taxi"]
+      ],
+      "tip": "The Subte is quick in the day. Buses run all night. The barrios themselves are flat and made for walking.",
+      "url": "https://en.wikivoyage.org/wiki/Buenos_Aires#Get_around"
+    },
+    "selcuk": {
+      "pay": [["cash", "Cash on minibuses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Minibuses run to Ephesus from the bus station. Start at the upper gate and walk down.",
+      "url": "https://en.wikivoyage.org/wiki/Selçuk#Get_around"
+    },
+    "taormina": {
+      "pay": [["cash", "Cash for buses and the cable car"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The town is a walk, mostly on steps. The cable car goes down to the beach at Mazzarò.",
+      "url": "https://en.wikivoyage.org/wiki/Taormina#Get_around"
+    },
+    "corfu": {
+      "pay": [["cash", "Coins for bus tickets"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Blue buses serve the town, green ones the rest of the island. Hire a car for the small west coast beaches.",
+      "url": "https://en.wikivoyage.org/wiki/Corfu#Get_around"
+    },
+    "paphos": {
+      "pay": [["cash", "Cash on board"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Bolt", "taxi"]
+      ],
+      "tip": "A seafront path links the harbour, the mosaics and the hotels. Buses run up to the old town.",
+      "url": "https://en.wikivoyage.org/wiki/Paphos#Get_around"
+    },
+    "san-jose-cr": {
+      "pay": [
+        ["cash", "Colones on buses"],
+        ["app", "Uber: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Waze", "map"]
+      ],
+      "tip": "The centre is a walk by day; take a car after dark. Leave early for the volcanoes: clouds build by noon.",
+      "url": "https://en.wikivoyage.org/wiki/San_José_(Costa_Rica)#Get_around"
+    },
+    "niagara-falls": {
+      "pay": [["pass", "WEGO day pass: hop on and off"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "tip": "WEGO buses link the Falls, Clifton Hill and the parkway. The riverside is an easy walk. Parking is dear in summer.",
+      "url": "https://en.wikivoyage.org/wiki/Niagara_Falls_(Ontario)#Get_around"
     }
   }
 }

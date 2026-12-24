@@ -112,13 +112,14 @@ test('no voice, no button; what a man says and what a woman says', async () => {
   assert.deepEqual(takes, ['Obrigado', 'Obrigada']);
 });
 
+// Hungary has no books or films of its own yet: if data/taste.json gets some, pick another.
 test('for any country with a language to learn, in its last four weeks', async () => {
-  const early = await plan(trip(['dubrovnik']), '2027-06-01T10:00:00');
+  const early = await plan(trip(['budapest']), '2027-06-01T10:00:00');
   assert.ok(await early.evaluate(() => S.trip.every((id) => C[id].say && !C[id].taste)));
   assert.equal(await early.locator('.tw-row').count(), 0);
-  const page = await plan(trip(['dubrovnik']), '2027-06-14T10:00:00');
+  const page = await plan(trip(['budapest']), '2027-06-14T10:00:00');
   await page.click('.tw-row');
-  assert.equal(await text(page, '.wa-word'), 'Dobar dan');
+  assert.equal(await text(page, '.wa-word'), 'Jó napot');
   assert.equal(await page.locator('.tw-sheet h3').count(), 0, 'no empty list under it');
   const uk = await plan(trip(['london']), '2027-07-05T10:00:00');
   assert.ok(!(await uk.evaluate(() => twList().some((x) => x.k === 'say'))), 'English already');
