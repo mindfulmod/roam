@@ -107,7 +107,7 @@ test('day costs: rials short, CFP francs by code, a counted park fee named', asy
     hash: '#/city/mashhad?tab=arrival&card=all',
   });
   await page.waitForSelector('.moneycard');
-  assert.match(await page.textContent('.mn-day b'), /^IRR 19M–41M$/);
+  assert.match(await page.textContent('.mn-day b'), /^IRR 61M–130M$/);
   await page.evaluate(() => (location.hash = '#/city/tahiti?tab=arrival&card=all'));
   await page.waitForFunction(() =>
     /CFP franc/.test(document.querySelector('.moneycard')?.textContent),

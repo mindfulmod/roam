@@ -18,7 +18,8 @@
 // Safety: a rate that moved more than MAX_JUMP since last time is held at its fixed rate (and
 // listed), so one bad feed can never put silly prices on a city page. If Bank of Canada and the
 // ECB disagree, or neither answers, nothing is written. Currencies no source covers keep the
-// fixed November rate in costs.json, and the app says so.
+// fixed rate in costs.json, and the app says so. A real devaluation is held until a person puts the
+// new rate in costs.json fx and fxHand; the next run then goes on from there.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -168,7 +169,8 @@ async function main() {
   const costs = JSON.parse(await readFile(path.join(root, 'data/costs.json'), 'utf8'));
   const file = path.join(root, 'data/fx.json');
   const old = JSON.parse(await readFile(file, 'utf8').catch(() => '{}'));
-  const need = Object.keys(costs.fx);
+  // A rate kept by hand (costs.json fxHand) is not asked for: the feeds have the wrong kind.
+  const need = Object.keys(costs.fx).filter((k) => !costs.fxHand?.[k]?.keep);
   const boc = parseBoc(await get(URLS.boc));
   const ecb = parseEcb(await get(URLS.ecb, 'text'));
   let community = null;

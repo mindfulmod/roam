@@ -97,7 +97,7 @@ function mnHomeRange(r, cur) {
   return a === b ? `≈ ${a}` : `≈ ${a}–${b.replace(/^[^\d]+/, '')}`;
 }
 function mnRange(r, cur) {
-  // Eight-digit amounts (Iranian rials) read as "IRR 19M–41M".
+  // Eight-digit amounts (Iranian rials) read as "IRR 61M–130M".
   const f = mnFmt(r[1], cur).length > 12 ? mnShort : mnFmt;
   return r[0] === r[1] ? f(r[0], cur) : `${f(r[0], cur)}–${f(r[1], cur).replace(/^[^\d]+/, '')}`;
 }
