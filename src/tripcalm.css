@@ -121,3 +121,39 @@ html.tight .day-stop > a {
   grid-row: auto;
   justify-self: start;
 }
+
+/* Ready to go: advice has no tick, so its icon starts the row; "Later" is split by when. */
+.rd-row.tip > summary,
+div.rd-row.tip {
+  grid-template-columns: 38px 1fr auto;
+  padding-left: 6px;
+}
+.rd-row.tip .qg-more {
+  padding-left: 54px;
+}
+.rd-when {
+  margin: 12px 0 2px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rd-fold .rd-when + .rd-row {
+  border-top: 0;
+  border-image: none;
+}
+.rd-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 2px;
+  font-size: 15px;
+}
+.rd-part .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.rd-all {
+  justify-self: start;
+  margin: 6px 0 12px;
+}

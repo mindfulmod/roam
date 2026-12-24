@@ -44,8 +44,8 @@ test('Ready to go: Airport steps row opens the leaving road with clock times', a
   await openReady(page);
   const row = page.locator('[data-keep="rd-airport"]');
   assert.match(await row.textContent(), /Airport steps/);
-  // Due two days out, so it sits with the rows to do now, not in the Later fold.
-  assert.equal(await page.locator('.rd-fold [data-keep="rd-airport"]').count(), 0);
+  // Something to know, not to tick: it waits in Good to know.
+  assert.equal(await page.locator('[data-keep="rd-tips"] [data-keep="rd-airport"]').count(), 1);
   await row.locator('summary').click();
   await row.locator('[data-action="fl-open"]').click();
   await page.waitForSelector('.fl-sheet');
