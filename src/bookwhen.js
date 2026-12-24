@@ -16,6 +16,14 @@
 //
 // Opening rules from the official pages (Dec 2026). Machu Picchu has no fixed release; the
 // lead time is the usual advice for its busy months.
+const BW_SHUTTLE = {
+  on: { 2027: '2027-04-15' },
+  rest: 2,
+  tz: 'America/Edmonton',
+  h: 8,
+  where: 'Banff',
+  src: 'https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise',
+};
 const BW_OPEN = {
   'tokyo-ghibli-museum': {
     m10: 1,
@@ -40,6 +48,10 @@ const BW_OPEN = {
     where: 'Amsterdam',
     src: 'https://www.annefrank.org/en/museum/tickets/',
   },
+  // Parks Canada's shuttles, the only way up to Moraine Lake: four seats in ten go on sale on one
+  // spring morning, the rest two days before each day at the same hour.
+  'banff-lake-louise': BW_SHUTTLE,
+  'banff-moraine-lake': BW_SHUTTLE,
   'cusco-machu-picchu': {
     lead: 75,
     peak: [6, 7, 8],
@@ -102,6 +114,13 @@ function bwOpens(id, visit) {
     return { open: d.toISOString().slice(0, 10), tz: r.tz, h: r.h, where: r.where, src: r.src };
   }
   if (r.d) return { open: bwDay(visit, -r.d), src: r.src };
+  if (r.rest) {
+    const { tz, h, where, src } = r,
+      first = { open: r.on[visit.slice(0, 4)], tz, h, where, src };
+    return first.open && !bwIsOpen(first)
+      ? { ...first, more: `the rest ${bwFmt(bwDay(visit, -r.rest))}` }
+      : { open: bwDay(visit, -r.rest), tz, h, where, src, rest: true };
+  }
   if (r.tue) {
     // The Monday of the visit's week, less 41 days, is the Tuesday that sells it.
     const v = new Date(visit + 'T12:00:00Z');
@@ -175,6 +194,21 @@ function bwWhen(id) {
   return '';
 }
 
+// On the trip: seats still to get that go on sale today or tomorrow, at their hour.
+function bwTodayHtml(today) {
+  const list = bwTickets().filter(
+    (x) =>
+      x.rest &&
+      x.visit > today &&
+      x.open <= bwDay(today, 1) &&
+      !tkList().some((t) => t.place === x.id),
+  );
+  if (!list.length) return '';
+  const x = list[0],
+    on = x.open > today ? 'tomorrow' : bwIsOpen(x) ? 'now' : 'today';
+  return `<div class="hi-todaybox"><button type="button" class="rd-line hi-today" data-action="place" data-id="${x.id}">${icon('ticket')}<span><b>${esc(x.name)} seats open ${on === 'now' ? 'now' : `${on} at ${bwClock(new Date(bwAt(x)))}`}</b><small>For ${esc(bwFmt(x.visit))}. Be ready on the hour, they go fast</small></span></button></div>`;
+}
+
 // Must-book places of the plan with a known opening day, soonest first.
 function bwTickets() {
   const days = bwPlaceDays(),
@@ -197,7 +231,7 @@ function bwTicketLine(x, today = tlToday()) {
     day = tlToday(at),
     there = `${x.h % 12 || 12} ${x.h < 12 ? 'am' : 'pm'}`,
     here = bwClock(at);
-  return `Opens ${day === today ? 'today' : bwFmt(day, today)} at ${here}${here === there && day === x.open ? '' : ` (${there} in ${x.where})`}`;
+  return `${x.rest ? 'More seats' : 'Opens'} ${day === today ? 'today' : bwFmt(day, today)} at ${here}${here === there && day === x.open ? '' : ` (${there} in ${x.where})`}${x.more ? `, ${x.more}` : ''}`;
 }
 
 const bwTicketList = (list) =>

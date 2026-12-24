@@ -88,6 +88,7 @@ const guide = await readJson('data/guide.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
+  roads = await readJson('data/roads.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
   holidays = await readJson('data/holidays.json');
@@ -102,6 +103,24 @@ for (const [key, m] of Object.entries(moves.legs)) {
     const c = cities.find((k) => k.id === x);
     if (c) (c.moves ??= {})[y] = m;
   }
+}
+// Roads and parks (data/roads.json, src/roads.js): the airport a town without a Getting in card is
+// driven to, and the moves by car that are a sight in themselves. `onWay` (the places such a drive
+// takes in) is main data: the day plan leaves them out of the days in town.
+for (const c of cities) if (roads.airports[c.id]) c.airports = roads.airports[c.id];
+for (const [key, d] of Object.entries(roads.drives)) {
+  const [a, b] = key.split('|').map((id) => cities.find((c) => c.id === id));
+  (a.scenic ??= {})[b.id] = d;
+  // The other way round, the same stops count from the far end.
+  (b.scenic ??= {})[a.id] = {
+    ...d,
+    stops: d.stops.map(([m, ...x]) => [d.min[1] - m, ...x]).reverse(),
+  };
+  for (const [x, y] of [
+    [a, b],
+    [b, a],
+  ])
+    (x.onWay ??= {})[y.id] = d.covers;
 }
 for (const c of cities) {
   if (moves.kits[c.country]) c.moveKit = { ...moves.kits[c.country], checked: moves.checked };
@@ -466,6 +485,8 @@ const CITY_DETAIL = [
   'moves',
   'moveKit',
   'moveDrop',
+  'airports',
+  'scenic',
   'connect',
   'stayAreas',
   'climate',
@@ -601,7 +622,7 @@ function withRides(costs) {
         cost: l.cost,
         cur: l.cur || cities.find((c) => c.id === key.split('|')[0]).currency,
       };
-  return { ...costs, rides };
+  return { ...costs, rides, passes: roads.passes };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and

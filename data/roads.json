@@ -1,0 +1,152 @@
+{
+  "_note": "Roads and parks (src/roads.js). airports: the airport of a town that has no Getting in card, [code, name, shortest min, longest min, by?], the usual one first; times come from each city's own arrival line unless a source is named in src. drives: a move by car that is a sight in itself, stops in minutes at the wheel from the first city of the key. passes: what a park charges at the gate.",
+  "checked": "Dec 2026",
+  "airports": {
+    "jasper": [
+      ["YEG", "Edmonton Airport", 240, 270],
+      ["YYC", "Calgary Airport", 300, 330]
+    ],
+    "apollo-bay": [["MEL", "Melbourne Airport", 180, 210]],
+    "bryce": [["LAS", "Las Vegas Airport", 240, 270]],
+    "springdale": [["LAS", "Las Vegas Airport", 165, 180]],
+    "death-valley": [["LAS", "Las Vegas Airport", 120, 150]],
+    "page": [["LAS", "Las Vegas Airport", 270, 300]],
+    "monument-valley": [["LAS", "Las Vegas Airport", 360, 390]],
+    "drumheller": [
+      ["YYC", "Calgary Airport", 100, 110],
+      ["YEG", "Edmonton Airport", 180, 195]
+    ],
+    "everglades": [["MIA", "Miami Airport", 45, 60]],
+    "franz-josef": [
+      ["HKK", "Hokitika Airport", 120, 135],
+      ["ZQN", "Queenstown Airport", 300, 330]
+    ],
+    "gimli": [["YWG", "Winnipeg Airport", 60, 75]],
+    "glacier": [["FCA", "Glacier Park Airport", 20, 25]],
+    "hermanus": [["CPT", "Cape Town Airport", 90, 105]],
+    "huntsville-algonquin": [["YYZ", "Toronto Pearson", 150, 180]],
+    "isle-of-skye": [
+      ["INV", "Inverness Airport", 180, 200],
+      ["GLA", "Glasgow Airport", 300, 330]
+    ],
+    "joshua-tree": [["PSP", "Palm Springs Airport", 60, 70]],
+    "knysna": [["GRJ", "George Airport", 60, 75]],
+    "lake-tahoe": [
+      ["RNO", "Reno Airport", 60, 75],
+      ["SFO", "San Francisco Airport", 210, 240]
+    ],
+    "napa": [["SFO", "San Francisco Airport", 75, 105]],
+    "port-angeles": [["SEA", "Seattle Airport", 150, 180, "ferry"]],
+    "prince-edward-county": [
+      ["YYZ", "Toronto Pearson", 150, 180],
+      ["YOW", "Ottawa Airport", 180, 200]
+    ],
+    "sedona": [["PHX", "Phoenix Airport", 120, 135]],
+    "sequoia": [["FAT", "Fresno Airport", 90, 105]],
+    "sossusvlei": [["WDH", "Windhoek Airport", 300, 330]],
+    "swakopmund": [
+      ["WVB", "Walvis Bay Airport", 30, 40],
+      ["WDH", "Windhoek Airport", 240, 270]
+    ],
+    "tobermory": [["YYZ", "Toronto Pearson", 240, 270]],
+    "tofino": [["YVR", "Vancouver Airport", 270, 330, "ferry"]],
+    "wanaka": [["ZQN", "Queenstown Airport", 60, 75]],
+    "west-yellowstone": [["BZN", "Bozeman Airport", 90, 105]],
+    "wolfville": [["YHZ", "Halifax Airport", 60, 75]],
+    "bar-harbor": [
+      ["BGR", "Bangor Airport", 75, 90],
+      ["BOS", "Boston Airport", 300, 330]
+    ],
+    "bay-of-islands": [["AKL", "Auckland Airport", 210, 240]],
+    "denali": [["ANC", "Anchorage Airport", 240, 270]],
+    "kaikoura": [["CHC", "Christchurch Airport", 150, 165]],
+    "mont-tremblant": [
+      ["YUL", "Montreal Airport", 90, 110],
+      ["YOW", "Ottawa Airport", 120, 140]
+    ],
+    "monterey": [
+      ["SJC", "San Jose Airport", 120, 135],
+      ["SFO", "San Francisco Airport", 150, 165]
+    ],
+    "niagara-on-the-lake": [["YYZ", "Toronto Pearson", 90, 110]],
+    "stratford-ontario": [["YYZ", "Toronto Pearson", 120, 135]],
+    "whistler": [["YVR", "Vancouver Airport", 120, 150]],
+    "san-pedro-de-atacama": [["CJC", "Calama Airport", 90, 100]],
+    "darjeeling": [["IXB", "Bagdogra Airport", 180, 210]],
+    "munnar": [["COK", "Kochi Airport", 240, 260]],
+    "kandy": [["CMB", "Colombo Airport", 180, 200]],
+    "ella": [["CMB", "Colombo Airport", 300, 330]],
+    "la-fortuna": [
+      ["SJO", "San José Airport", 180, 200],
+      ["LIR", "Liberia Airport", 180, 200]
+    ],
+    "monteverde": [["SJO", "San José Airport", 210, 230]]
+  },
+  "drives": {
+    "banff|jasper": {
+      "name": "Icefields Parkway",
+      "min": [210, 210],
+      "covers": ["banff-icefields-parkway", "jasper-jas-icefields"],
+      "stops": [
+        [70, "Bow Lake", 51.6788, -116.4655, 20, "Toilets"],
+        [75, "Peyto Lake", 51.7172, -116.5083, 45, "Short uphill walk"],
+        [105, "Saskatchewan Crossing", 51.9706, -116.724, 40, "Lunch, toilets, the only fuel"],
+        [140, "Athabasca Glacier", 52.2203, -117.2247, 60, "Columbia Icefield. Food, toilets"],
+        [175, "Sunwapta Falls", 52.5325, -117.6453, 20, "Toilets"],
+        [190, "Athabasca Falls", 52.6643, -117.8838, 30, "Toilets"]
+      ],
+      "signal": "No phone signal from Lake Louise to Jasper",
+      "fuel": "Fill up before you go. One pump on the way, summer only",
+      "src": "https://parks.canada.ca/pn-np/ab/banff/visit/promenadedesglaciers-icefieldsparkway"
+    }
+  },
+  "passes": {
+    "Canada": {
+      "by": "day",
+      "cur": "CAD",
+      "adult": 12.25,
+      "car": 24.5,
+      "seats": 7,
+      "year": [83.5, 167.5],
+      "yearName": "Discovery Pass",
+      "kids": "Under 18s are free",
+      "free": {
+        "from": "2027-06-18",
+        "to": "2027-09-06",
+        "src": "https://parks.canada.ca/voyage-travel/conseils-tips/choisis-canada-choose/admission"
+      },
+      "extra": "Hot springs, shuttles and camping cost extra",
+      "asOf": "2026 prices",
+      "src": "https://parks.canada.ca/voyage-travel/admission",
+      "parks": {
+        "banff": ["Banff"],
+        "jasper": ["Jasper"]
+      }
+    },
+    "United States": {
+      "by": "park",
+      "cur": "USD",
+      "car": 35,
+      "year": [80, 250],
+      "yearName": "America the Beautiful pass",
+      "abroad": 100,
+      "kids": "Under 16s are free",
+      "extra": "Tours, shuttles from town and camping cost extra",
+      "asOf": "Dec 2026",
+      "src": "https://www.nps.gov/planyourvisit/passes.htm",
+      "parks": {
+        "springdale": ["Zion", 1],
+        "bryce": ["Bryce Canyon", 1],
+        "mariposa": ["Yosemite", 1],
+        "sequoia": ["Sequoia", 1],
+        "glacier": ["Glacier", 1],
+        "jackson": ["Grand Teton", 1],
+        "west-yellowstone": ["Yellowstone", 1],
+        "everglades": ["Everglades", 1],
+        "bar-harbor": ["Acadia", 1],
+        "flagstaff": ["Grand Canyon", 1],
+        "estes-park": ["Rocky Mountain", 1]
+      }
+    }
+  }
+}

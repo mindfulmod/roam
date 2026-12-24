@@ -270,6 +270,25 @@ function cityPlan(c) {
   };
 }
 const hasSaved = (c) => c.items.some((p) => saved(p.id));
+// Whether a sight out of town can take the place of a day in it: there and back in a day, a sight
+// people come for, and in its season (skiing in July is not). `any`: a lesser or farther one will do.
+function worthTrip(c, p, any = false) {
+  if (p.duration > 12 || (!any && (p.kind !== 'see' || p.priority > 1 || hav(c, p) > 160)))
+    return false;
+  const [a, b] = [
+      ...(p.bestTime || '').matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/g),
+    ].map((x) => MONTHS.indexOf(x[1]) + 1),
+    when = cityArrivalDate(c.id),
+    m = when ? when.getMonth() + 1 : c.bestMonths?.[0];
+  if (a && !b && m) return m === a; // "early May"
+  return !a || !b || !m || (a <= b ? m >= a && m <= b : m >= a || m <= b);
+}
+// The places a scenic drive to the next or the last city passes (data/roads.json).
+function drivenPast(c) {
+  const i = S.trip.indexOf(c.id),
+    beside = i < 0 ? [] : [S.trip[i - 1], S.trip[i + 1]];
+  return new Set(beside.flatMap((id) => c.onWay?.[id] || []));
+}
 function cityAuto(c, days, skip = new Set()) {
   const // Kids along: little ones get two big things and a rest (naps); older kids an hour less.
     // Older parents or slower walkers (src/gentle.js): two things and two hours less, like naps.
@@ -291,7 +310,10 @@ function cityAuto(c, days, skip = new Set()) {
       // A starred dinner is yours to choose: it costs a day's money and has to be booked.
       .filter((p) => !wkShutStay(p) && p.michelin?.distinction !== 'stars')
       .sort((a, b) => a.priority - b.priority);
-  chosen = chosen.filter((p) => !skip.has(p.id));
+  // What the drive to or from here takes in (the Icefields Parkway between Banff and Jasper) is seen
+  // on that day, not from town and back.
+  const passed = drivenPast(c);
+  chosen = chosen.filter((p) => !skip.has(p.id) && !passed.has(p.id));
   const wanted = new Set(chosen.map((p) => p.id));
   const byTime = (items) => [...items].sort((a, b) => timeRank(a) - timeRank(b));
   let groups = [];
@@ -358,6 +380,21 @@ function cityAuto(c, days, skip = new Set()) {
             ? 'Reserve consecutive days and an overnight stay.'
             : 'Dedicate this day to the excursion and confirm access/transport.',
       });
+    // A sight out of town that people come for (Lake Louise from Banff) goes before a lesser day in
+    // town, for up to half the days; the rest of those come after town's sights, and a day of only
+    // meals goes last. The day you arrive stays in town.
+    const [first, ...rest] = groups,
+      rank = (p) => p.priority * 500 + nth.get(p.id),
+      best = (g) => Math.min(...g.items.map((p) => (sight(p) ? 9e3 : rank(p)))),
+      away = (g) => !local.includes(g.items[0]),
+      trips = rest
+        // Two days in Brussels are for Brussels: the shorter the stay, the higher it has to stand.
+        .filter((g) => away(g) && nth.get(g.items[0].id) < days * 2 && worthTrip(c, g.items[0]))
+        .sort((a, b) => best(a) - best(b))
+        .slice(0, Math.floor(days / 2)),
+      at = (g) =>
+        best(g) + (!away(g) || trips.includes(g) ? 0 : worthTrip(c, g.items[0], true) ? 2e3 : 2e4);
+    if (first) groups = [first, ...rest.sort((a, b) => at(a) - at(b))];
   }
   const bins = [],
     used = new Set();

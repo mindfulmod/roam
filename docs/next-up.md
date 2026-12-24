@@ -93,3 +93,19 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
 - what does not fit moves to a full day where that loses least, else it is under "did not fit";
 - days set by hand or shared are never changed. They say "This day holds more than fits";
 - once the trip has begun, the other days are not reshuffled.
+
+## Long roads
+
+`src/roads.js`, from `data/roads.json`:
+
+- **The way to the airport** when a town has none (`airports`: 46 towns, minutes by road). The last
+  day counts it in, so a 5 pm flight from Calgary says when to leave Jasper. A rental car goes back to
+  the airport it came from; a town visited on its own uses its nearest.
+- **A drive with sights of its own** (`drives`: Banff to Jasper, both ways). The travel day opens with
+  the stops, where there are toilets and food, where fuel is, and where the signal ends. Next up asks
+  for an early start and then names the next stop by the clock, so it works with no signal. The sights
+  on the way are left out of both cities' days.
+- **Roads closed to cars**: a place with `reach.park` in its city file (Moraine Lake) is left for by
+  way of that car park, and Go drives there.
+
+To add a drive: two city ids, minutes, the stops in order with minutes from the start, and a source.

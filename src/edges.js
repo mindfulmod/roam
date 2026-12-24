@@ -269,6 +269,7 @@ function feAsk(c, n, day) {
     said = [
       win?.land?.guess && `${feLandWords(win.land)}, going by your ticket.`,
       win?.leave && `${feLeaveWords(win.leave)}.`,
+      last && !land && !win?.leave && roFarWords(c),
       day.over && 'This day holds more than fits around it.',
     ].filter(Boolean);
   return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}</div>`;

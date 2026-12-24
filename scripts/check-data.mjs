@@ -2002,6 +2002,49 @@ for (const id of meta.cityOrder) {
     if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
   }
 }
+// Roads and parks (data/roads.json, src/roads.js): airports only for towns with no Getting in card,
+// drives between two of our cities with their stops in order, and park charges with a source.
+{
+  const rd = await readJson('data/roads.json'),
+    ar = await readJson('data/arrival.json'),
+    places = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) places.add(p.id);
+  const https = (u) => /^https:\/\/\S+$/.test(u || ''),
+    day = (d) => /^\d{4}-\d\d-\d\d$/.test(d || '');
+  for (const [id, list] of Object.entries(rd.airports)) {
+    if (!meta.cityOrder.includes(id)) err(`roads airports ${id}: no city of ours`);
+    if (ar.cities[id]) err(`roads airports ${id}: has a Getting in card, which wins; drop it here`);
+    for (const [code, name, lo, hi, by] of list)
+      if (!/^[A-Z]{3}$/.test(code) || !name || !(lo >= 10 && lo <= hi && hi <= 600))
+        err(`roads airports ${id}: [code, name, shortest, longest] ${code}`);
+      else if (by && by !== 'ferry') err(`roads airports ${id}: by ferry or nothing`);
+  }
+  for (const [key, d] of Object.entries(rd.drives)) {
+    const ids = key.split('|'),
+      w = `roads drive ${key}`;
+    if (ids.length !== 2 || !ids.every((id) => meta.cityOrder.includes(id)))
+      err(`${w}: two cities`);
+    if (!d.name || !d.signal || !d.fuel || !https(d.src)) err(`${w}: name, signal, fuel, src`);
+    for (const p of d.covers || []) if (!places.has(p)) err(`${w}: covers ${p}, no place of ours`);
+    let last = 0;
+    for (const [m, name, lat, lon, stay, note] of d.stops) {
+      if (!(m > last && m < d.min[0])) err(`${w}: ${name} out of order`);
+      last = m;
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !(stay >= 5 && stay <= 180) || !note)
+        err(`${w}: ${name} needs a spot, minutes to stay and a note`);
+    }
+  }
+  for (const [country, p] of Object.entries(rd.passes)) {
+    const w = `roads passes ${country}`;
+    if (!['day', 'park'].includes(p.by) || !(p.car > 0) || p.year?.length !== 2 || !https(p.src))
+      err(`${w}: by, car, year, src`);
+    if (p.free && (!day(p.free.from) || !(p.free.from < p.free.to) || !https(p.free.src)))
+      err(`${w}: free from, to, src`);
+    for (const id of Object.keys(p.parks))
+      if (!meta.cityOrder.includes(id)) err(`${w}: ${id} is no city of ours`);
+  }
+}
 // Something to enjoy at home before the trip (data/taste.json, src/taste.js): countries we have, each
 // id once, a known kind, words that fit a phone, a maker and year for every book, film and named
 // tune, real cities of that country in `at`.

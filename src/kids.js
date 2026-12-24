@@ -87,6 +87,15 @@ function kidsHtml(c, legs) {
 // Ready to go (src/ready.js): each child's papers, when kids are along.
 function kdReadyRow() {
   if (!S.kids) return null;
+  // Inside your own country there is no border to show a passport at.
+  if (budgetOrigin() && S.trip.every((id) => C[id]?.country === enHome()))
+    return {
+      id: 'kids',
+      ico: 'kids',
+      title: 'Kids’ papers',
+      short: 'Their health cards',
+      more: `<p>No passports needed inside ${esc(enHome())}.</p><p>Flying with a child under 2 on your lap? Bring something with their birth date.</p>`,
+    };
   return {
     id: 'kids',
     ico: 'kids',
