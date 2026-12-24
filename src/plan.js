@@ -619,11 +619,15 @@ function plReplies(plan, it) {
 function plRouteHtml(plan, trip) {
   const r = plan.route,
     here = S.with === trip,
-    cities = (r?.cities || []).filter((c) => validCity(c.city));
+    cities = (r?.cities || []).filter((c) => validCity(c.city)),
+    by = r ? `changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}` : '';
+  // On your own trip the cover and the Route tab already show the cities: one line leads there.
+  if (here && cities.length)
+    return `<button type="button" class="ge-row pl-routebox" data-action="trip-tab" data-id="plan">${icon('route')}<span><b>Change the route</b><small>${cities.map((c) => `${esc(C[c.city].name)} ${c.days} day${c.days > 1 ? 's' : ''}`).join(' · ')}</small><small>${by}</small></span>${icon('arrow')}</button>`;
   const line = cities.length
-    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, cities.length - 1)} days</span><small>changed by ${esc(plName(plan, r.by))} ${esc(plAgo(r.at))}</small></p>`
+    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, cities.length - 1)} days</span><small>${by}</small></p>`
     : `<p class="pl-meta">No route yet.</p>`;
-  return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<a class="btn small" href="#/trip">${icon('pencil')} Change the route</a>` : `<button class="btn small" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
+  return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<button type="button" class="btn small" data-action="trip-tab" data-id="plan">${icon('pencil')} Start the route</button>` : `<button type="button" class="btn small${cities.length ? ' light' : ''}" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
 }
 function plPollHtml(plan, it) {
   const opts = plan.options.filter((o) => o.item === it.id).sort((a, b) => a.pos - b.pos),
@@ -676,7 +680,7 @@ function plIdeaHtml(plan, it) {
 function plBookingHtml(plan, it) {
   const n = plActive(plan).length || 1,
     each = it.amount === null ? null : it.per_person ? it.amount : it.amount / n;
-  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.time ? ` ${tpClock(it.time)}` : ''}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Book by') + plOwnerSelect(plan, it)}</div>${dyWhoHtml(plan, it)}${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
+  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.time ? ` ${tpClock(it.time)}` : ''}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : (it.from && it.from < tlToday() ? '' : plDue(it, 'Book by')) + plOwnerSelect(plan, it)}</div>${dyWhoHtml(plan, it)}${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
 }
 function plTodoHtml(plan, it) {
   return `<article class="pl-item pl-todo${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Done</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Done${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Due') + plOwnerSelect(plan, it)}</div>${plReplies(plan, it)}</article>`;
@@ -1032,7 +1036,9 @@ function plSnapDone(trip, plan) {
 function plNeeds(plan) {
   const me = plMe(),
     today = tlToday(),
-    due = (it, n) => it.due && !it.done && tpDays(today, it.due) <= n,
+    // Once its own day has passed, a booking nobody ticked off is history, not a worry.
+    due = (it, n) =>
+      it.due && !it.done && !(it.from && it.from < today) && tpDays(today, it.due) <= n,
     out = [];
   for (const it of plan.items) {
     if (
@@ -1125,6 +1131,12 @@ function plNews(plan, trip, skip) {
       .slice(0, 12),
   };
 }
+// The group is away right now.
+function plOnTrip(plan) {
+  const { starts, ends } = plan.trip || {},
+    today = tlToday();
+  return Boolean(starts && starts <= today && (ends || starts) >= today);
+}
 function plDailyHtml(plan, trip) {
   const needs = plNeeds(plan),
     news = plNews(plan, trip, new Set(needs.map((n) => n.it.id))),
@@ -1136,6 +1148,13 @@ function plDailyHtml(plan, trip) {
       .slice(0, 4);
   plSnapDone(trip, plan);
   const since = news?.since,
+    coming = () =>
+      `<div class="pl-day-part"><h3>${icon('calendar')} Coming up</h3><ul class="pl-strip pl-next">${next
+        .map(
+          (it) =>
+            `<li><button type="button" class="pl-tix${it.done ? ' did' : ''}" data-action="pl-to" data-id="${it.id}"><span class="pl-pic">${plPic(it, it.type === 'flight' || it.type === 'train' ? '' : route1)}<span class="pl-stamp"><b>${esc(stDate(it.from, { day: 'numeric' }))}</b>${esc(stDate(it.from, { month: 'short' }))}</span></span><b>${icon(plIcon(it))}<span>${esc(it.title)}</span></b><small>${it.done ? `${icon('check')} Booked` : 'Not booked yet'}</small></button></li>`,
+        )
+        .join('')}</ul></div>`,
     parts = [];
   if (news?.list.length)
     parts.push(
@@ -1146,6 +1165,8 @@ function plDailyHtml(plan, trip) {
         )
         .join('')}</ul></div>`,
     );
+  // On the road what comes next leads; before that, what is waiting for you does.
+  if (next.length && plOnTrip(plan)) parts.push(coming());
   if (needs.length) {
     const row = (n) =>
       `<button type="button" class="pl-need" data-action="pl-to" data-id="${n.it.id}"><span class="pl-pic">${plPic(n.it)}</span><span><b>${esc(n.it.title)}${geIsNew(n.it, since) ? ' <span class="ge-new">New</span>' : ''}</b><small>${n.chip}</small></span>${icon('arrow')}</button>`;
@@ -1160,15 +1181,7 @@ function plDailyHtml(plan, trip) {
       }</div>`,
     );
   }
-  if (next.length)
-    parts.push(
-      `<div class="pl-day-part"><h3>${icon('calendar')} Coming up</h3><ul class="pl-strip pl-next">${next
-        .map(
-          (it) =>
-            `<li><button type="button" class="pl-tix${it.done ? ' did' : ''}" data-action="pl-to" data-id="${it.id}"><span class="pl-pic">${plPic(it, it.type === 'flight' || it.type === 'train' ? '' : route1)}<span class="pl-stamp"><b>${esc(stDate(it.from, { day: 'numeric' }))}</b>${esc(stDate(it.from, { month: 'short' }))}</span></span><b>${icon(plIcon(it))}<span>${esc(it.title)}</span></b><small>${it.done ? `${icon('check')} Booked` : 'Not booked yet'}</small></button></li>`,
-        )
-        .join('')}</ul></div>`,
-    );
+  if (next.length && !plOnTrip(plan)) parts.push(coming());
   if (!parts.length)
     return since && plan.items.length
       ? `<p class="pl-calm">${icon('check')} Nothing new since you looked ${esc(plAgo(since))}.</p>`
@@ -1193,8 +1206,18 @@ function plBodyHtml(trip) {
       plan.items.some((i) =>
         k === 'note' ? i.kind === 'note' || i.kind === 'question' : i.kind === k,
       ),
-    full = kinds.filter(has),
-    bare = kinds.filter((k) => !has(k));
+    away = plOnTrip(plan),
+    here = S.with === trip,
+    // Bags are packed once you are away: that list goes last.
+    full = kinds.filter(has).sort((a, b) => (away ? (a === 'pack') - (b === 'pack') : 0)),
+    bare = kinds.filter((k) => !has(k)),
+    route = plRouteHtml(plan, trip),
+    even = plan.spends.length || geMeetNow(plan) ? '' : geTogetherHtml(plan),
+    lists =
+      full.map((k) => plSectionHtml(plan, k)).join('') +
+      (bare.length
+        ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
+        : '');
   return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
     plan,
     t.map((x) => x.id),
@@ -1212,11 +1235,7 @@ function plBodyHtml(trip) {
           )
           .join('')}</nav>`
       : ''
-  }<div class="pl-secs">${plRouteHtml(plan, trip)}${plan.spends.length || geMeetNow(plan) ? '' : geTogetherHtml(plan)}${full.map((k) => plSectionHtml(plan, k)).join('')}${
-    bare.length
-      ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
-      : ''
-  }</div></div>`;
+  }<div class="pl-secs">${here ? lists + even + route : route + even + lists}</div></div>`;
 }
 // #/plan/<trip>: the group's plan for a shared trip, for a phone whose own plan is another.
 function renderGroupPlan(trip) {
