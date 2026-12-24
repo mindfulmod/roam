@@ -79,3 +79,17 @@ The icon on the home screen opens on Today during a trip: docs/home-screen.md.
 What an outing asks for comes from data the app already has: booking rules, manners, swimwear and
 trail shoes, rough rides, and the usual weather that month. Nothing here sends a notification; the
 times can go into the phone's own calendar instead (`src/calalert.js`, docs/locked-phone-alerts.md).
+
+## The first and the last day of the plan
+
+`src/edges.js` fits both to the flights, before the trip and during it:
+
+- the last day ends at the leave-by (`lvPlan`), less half an hour for the bags; the first starts
+  after the border, the ride in and the bag drop;
+- the landing time is typed on the day's card or in Body clock. With one flight ticket around the
+  first day it is a guess from the take-off, the hours in the air and the clocks, and says "about".
+  Two flights mean a change on the way, so there is no guess;
+- a flight that lands the day after the trip's first day leaves that first day "in the air";
+- what does not fit moves to a full day where that loses least, else it is under "did not fit";
+- days set by hand or shared are never changed. They say "This day holds more than fits";
+- once the trip has begun, the other days are not reshuffled.
