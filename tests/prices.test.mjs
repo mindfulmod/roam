@@ -121,3 +121,97 @@ test('rides between cities grow with the distance; a flight across the world is 
   assert.ok(x.cars[1] > 0);
   assert.match(x.rial, /^Rate from \w+ 20\d\d$/);
 });
+
+test('a drive from home is paid once for the car, a train by everyone on it', async () => {
+  const page = await openApp(browser, origin, {
+      state: { ...JAPAN, budget: { origin: 'calgary', currency: 'USD' } },
+      hash: '#/trip',
+    }),
+    { drive } = await json('costs.json'),
+    { drives } = await json('weekend.json');
+  const x = await page.evaluate(() => {
+    const way = (from, people, ...ids) => {
+      const r = routeCost(
+        ids.map((id) => [id, 3]),
+        { people, o: ORIGIN[from], month: () => 0 },
+      );
+      return { travel: r.parts.travel[0], hops: r.parts.hops[0], car: r.parts.car[0], own: r.own };
+    };
+    return {
+      banff: [1, 2, 5, 6].map((n) => way('calgary', n, 'banff')),
+      niagara: [1, 4].map((n) => way('toronto', n, 'niagara-falls').travel),
+      loop: way('calgary', 4, 'banff', 'jasper'),
+      // Home by air from Vancouver: the car can't be your own, so one is rented in Banff.
+      away: way('calgary', 2, 'banff', 'vancouver'),
+      tunnel: way('london', 2, 'bruges').travel,
+      ways: ['banff', 'drumheller'].map((id) => pick(cityCost(C[id], 3, 4).parts.travel)),
+      home: ORIGINS.filter((o) => !COSTS.drive.fuel[o.country]).length,
+    };
+  });
+  const banff = drives.calgary.banff[1] * 2 * drive.litresPerKm[0] * drive.fuel.Canada;
+  for (const i of [0, 1, 2]) near(x.banff[i].travel, banff, 'one car');
+  near(x.banff[3].travel, banff * 2, 'six need two cars');
+  assert.ok(x.banff.every((r) => r.own && r.car === 0));
+  near(x.niagara[1], x.niagara[0] * 4, 'four train tickets');
+  assert.ok(x.loop.own && x.loop.hops < 80, JSON.stringify(x.loop));
+  assert.ok(!x.away.own && x.away.car > 0, JSON.stringify(x.away));
+  assert.ok(x.tunnel > drive.sea[0] * 2, 'the crossing is paid');
+  assert.equal(x.home, 0);
+  // The sheet says so in words.
+  await page.evaluate(() => {
+    S.people = 4;
+    showBudgetMath('banff');
+  });
+  assert.match(
+    await page.innerText('.mathtable'),
+    /Getting there\s+Round trip in one car · about 130 km each way · fuel and tolls/,
+  );
+  assert.deepEqual(page.errors, []);
+});
+
+test('far-off places cost what the last small plane, bus or boat costs', async () => {
+  const page = await openApp(browser, origin, {
+    state: { ...JAPAN, budget: { origin: 'toronto', currency: 'USD' } },
+    hash: '#/trip',
+  });
+  const x = await page.evaluate(() => {
+    const fare = (o, id) => fareUSD(ORIGIN[o], C[id], 0);
+    return {
+      // Typical round trips found on Kayak in December 2026 (docs/prices.md), low and high.
+      seen: [
+        ['delhi', 'leh', 141, 217],
+        ['nairobi', 'lamu', 143, 204],
+        ['sydney', 'uluru', 335, 501],
+        ['johannesburg', 'okavango', 457, 575],
+        ['lima', 'iquitos', 119, 175],
+      ].map(([o, id, lo, hi]) => ({ id, lo, hi, f: fare(o, id) })),
+      hops: [
+        ['arusha', 'serengeti', 162, 202],
+        ['manila', 'el-nido', 114, 188],
+        ['buenos-aires', 'el-calafate', 95, 190],
+        ['bali', 'labuan-bajo', 65, 84],
+      ].map(([a, b, lo, hi]) => ({ id: b, lo, hi, r: hopUSD(C[a], C[b]) })),
+      near: nearHome(ORIGIN.nairobi, C.serengeti),
+      mara: nearHome(ORIGIN.nairobi, C['maasai-mara']).by,
+      gain: ['serengeti', 'lhasa', 'zermatt'].map((id) => fare('toronto', id).more?.[0] || 0),
+      direct: fare('toronto', 'kyoto').more,
+    };
+  });
+  // An estimate's range has to reach the fares people are shown.
+  for (const { id, lo, hi, f } of x.seen)
+    assert.ok(f.lo <= hi && f.hi >= lo, `${id}: ${f.lo}-${f.hi} against ${lo}-${hi}`);
+  for (const { id, lo, hi, r } of x.hops)
+    assert.ok(r[0] <= hi && r[1] >= lo, `${id}: ${r} against ${lo}-${hi}`);
+  assert.equal(x.near, null, 'no bus to the Serengeti');
+  assert.equal(x.mara, 'car');
+  assert.ok(
+    x.gain.every((n) => n >= 100),
+    `${x.gain}`,
+  );
+  assert.equal(x.direct, null);
+  await page.evaluate(() => showBudgetMath('serengeti'));
+  const said = await page.innerText('.modalcontent');
+  assert.match(said, /Flights and the last stretch[\s\S]*Small plane from Arusha/);
+  assert.match(said, /Game drives and safari packages are extra/);
+  assert.deepEqual(page.errors, []);
+});

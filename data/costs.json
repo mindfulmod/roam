@@ -109,6 +109,42 @@
   "car": [55, 95],
   "leg": [40, 150],
   "legShare": 0.55,
+  "drive": {
+    "about": "Driving from home, for one car that seats five: fuel at the home country’s pump price (US$ a litre) for the road distance, [low, high]. The high end adds tolls and parking; a car ferry or tunnel is a fare for the car each way. No wear, no rental.",
+    "litresPerKm": [0.08, 0.1],
+    "tollsPerKm": [0, 0.05],
+    "sea": [60, 200],
+    "roadPerKm": 1.3,
+    "asOf": "2026-03",
+    "from": "https://tradingeconomics.com/country-list/gasoline-prices",
+    "fuel": {
+      "Canada": 1.28,
+      "United States": 0.96,
+      "Mexico": 1.35,
+      "Colombia": 1.07,
+      "Peru": 1.28,
+      "Brazil": 1.29,
+      "United Kingdom": 1.99,
+      "Ireland": 2.08,
+      "France": 2.33,
+      "Netherlands": 2.8,
+      "Germany": 2.47,
+      "Spain": 1.84,
+      "United Arab Emirates": 0.68,
+      "India": 1.01,
+      "Singapore": 3.38,
+      "Hong Kong SAR": 4.11,
+      "South Korea": 1.23,
+      "Japan": 1.11,
+      "Australia": 1.74,
+      "New Zealand": 1.83,
+      "South Africa": 1.2,
+      "Kenya": 1.37,
+      "Nigeria": 0.9
+    }
+  },
+  "hopAbout": "hop: the usual extra, round trip for one person, for a small airport past the big one (added past hopKm, where the fare curve only reaches a hub; always where air is true, as no road or rail goes there). land: the bus, train or boat from the nearest airport, round trip, whenever you fly; rough means it costs that much from close by too. How they were set: docs/prices.md.",
+  "hopKm": 1500,
   "origins": [
     {
       "id": "toronto",
@@ -757,17 +793,23 @@
       "hotel": [60, 130]
     },
     "hiroshima": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [100, 170],
+      "via": "By Shinkansen from Osaka or Tokyo"
     },
     "nara": {
       "hotel": [80, 160],
       "via": "Reach it by train from Osaka or Kyoto"
     },
     "busan": {
-      "hotel": [60, 130]
+      "hotel": [60, 130],
+      "hop": [40, 120],
+      "via": "Usually via Seoul"
     },
     "da-nang": {
-      "hotel": [30, 80]
+      "hotel": [30, 80],
+      "hop": [40, 130],
+      "via": "Direct from parts of Asia; otherwise via Hanoi or Ho Chi Minh City"
     },
     "dubai": {
       "hotel": [90, 200]
@@ -832,6 +874,7 @@
     },
     "amalfi": {
       "hotel": [180, 450],
+      "land": [20, 130],
       "via": "Fly into Naples, then about 90 minutes by road or ferry"
     },
     "krakow": {
@@ -859,6 +902,7 @@
     },
     "hoi-an": {
       "hotel": [30, 90],
+      "hop": [40, 130],
       "via": "Fly into Da Nang, then about 45 minutes by road"
     },
     "delhi": {
@@ -922,7 +966,8 @@
       "hotel": [90, 180],
       "hop": [350, 550],
       "via": "Via Quito or Guayaquil",
-      "note": "The park entry fee (USD 200 for most foreign adults) is in the daily amount. Day boats (USD 150 to 300 each) are extra."
+      "note": "The park entry fee (USD 200 for most foreign adults) is in the daily amount. Day boats (USD 150 to 300 each) are extra.",
+      "air": true
     },
     "krabi": {
       "hotel": [40, 80],
@@ -945,6 +990,7 @@
     },
     "koh-phi-phi": {
       "hotel": [50, 100],
+      "hop": [80, 210],
       "via": "Ferry from Phuket or Krabi"
     },
     "goreme": {
@@ -1027,10 +1073,14 @@
       "hotel": [100, 230]
     },
     "strasbourg": {
-      "hotel": [100, 240]
+      "hotel": [100, 240],
+      "land": [40, 110],
+      "via": "Fast train from Paris"
     },
     "avignon": {
-      "hotel": [90, 220]
+      "hotel": [90, 220],
+      "land": [60, 140],
+      "via": "Fast train from Paris or Marseille"
     },
     "granada": {
       "hotel": [80, 200]
@@ -1051,16 +1101,24 @@
       "hotel": [80, 160]
     },
     "tulum": {
-      "hotel": [90, 190]
+      "hotel": [90, 190],
+      "land": [20, 90],
+      "via": "Bus or shuttle from Cancún"
     },
     "merida": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [50, 150],
+      "via": "Usually via Mexico City"
     },
     "oaxaca": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [60, 170],
+      "via": "Usually via Mexico City"
     },
     "san-miguel-de-allende": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "land": [50, 110],
+      "via": "Shuttle from León or Querétaro"
     },
     "mecca": {
       "hotel": [80, 180]
@@ -1075,7 +1133,9 @@
       "hotel": [80, 160]
     },
     "alula": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "hop": [100, 250],
+      "via": "Via Riyadh or Jeddah"
     },
     "jerusalem": {
       "hotel": [120, 240]
@@ -1093,31 +1153,47 @@
       "hotel": [30, 65]
     },
     "mashhad": {
-      "hotel": [25, 55]
+      "hotel": [25, 55],
+      "hop": [60, 160],
+      "via": "Via Tehran, Istanbul or Dubai"
     },
     "varanasi": {
-      "hotel": [20, 65]
+      "hotel": [20, 65],
+      "hop": [60, 150],
+      "via": "Usually via Delhi"
     },
     "amritsar": {
-      "hotel": [20, 60]
+      "hotel": [20, 60],
+      "hop": [50, 130],
+      "via": "Usually via Delhi"
     },
     "rishikesh": {
-      "hotel": [15, 45]
+      "hotel": [15, 45],
+      "hop": [50, 140],
+      "via": "Via Delhi, by train or a flight to Dehradun"
     },
     "mumbai": {
       "hotel": [40, 125]
     },
     "goa": {
-      "hotel": [25, 85]
+      "hotel": [25, 85],
+      "hop": [50, 150],
+      "via": "Usually via Mumbai or Delhi"
     },
     "bodh-gaya": {
-      "hotel": [15, 45]
+      "hotel": [15, 45],
+      "hop": [70, 180],
+      "via": "Via Delhi or Kolkata to Gaya"
     },
     "udaipur": {
-      "hotel": [30, 110]
+      "hotel": [30, 110],
+      "hop": [60, 150],
+      "via": "Usually via Delhi or Mumbai"
     },
     "jodhpur": {
-      "hotel": [25, 90]
+      "hotel": [25, 90],
+      "hop": [60, 150],
+      "via": "Usually via Delhi or Mumbai"
     },
     "kochi": {
       "hotel": [25, 85]
@@ -1153,7 +1229,9 @@
       "hotel": [150, 300]
     },
     "lourdes": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "land": [60, 150],
+      "via": "Fast train from Paris, or via Toulouse"
     },
     "fatima": {
       "hotel": [50, 100]
@@ -1162,13 +1240,19 @@
       "hotel": [60, 120]
     },
     "assisi": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "land": [25, 80],
+      "via": "Train from Rome"
     },
     "lumbini": {
-      "hotel": [15, 40]
+      "hotel": [15, 40],
+      "hop": [30, 220],
+      "via": "Via Kathmandu, by bus or small plane"
     },
     "kandy": {
-      "hotel": [25, 70]
+      "hotel": [25, 70],
+      "land": [15, 100],
+      "via": "Train, bus or driver from Colombo"
     },
     "koyasan": {
       "hotel": [100, 200]
@@ -1177,13 +1261,21 @@
       "hotel": [70, 140]
     },
     "ajmer": {
-      "hotel": [15, 45]
+      "hotel": [15, 45],
+      "hop": [50, 140],
+      "via": "Via Delhi or Jaipur"
     },
     "lhasa": {
-      "hotel": [40, 100]
+      "hotel": [40, 100],
+      "hop": [300, 650],
+      "via": "Via Chengdu, Beijing or another Chinese city",
+      "note": "Foreign visitors must join a guided tour, about USD 110–145 a day with the hotel in small groups. It is not included.",
+      "air": true
     },
     "lalibela": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [120, 280],
+      "via": "Via Addis Ababa"
     },
     "munich": {
       "hotel": [100, 200]
@@ -1201,10 +1293,14 @@
       "hotel": [60, 120]
     },
     "heraklion": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [40, 130],
+      "via": "Direct from Europe in summer; otherwise via Athens"
     },
     "rhodes": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [50, 150],
+      "via": "Direct from Europe in summer; otherwise via Athens"
     },
     "macau": {
       "hotel": [80, 165]
@@ -1219,13 +1315,19 @@
       "hotel": [80, 180]
     },
     "penang": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [30, 100],
+      "via": "Usually via Kuala Lumpur or Singapore"
     },
     "jeju": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [50, 150],
+      "via": "Usually via Seoul"
     },
     "okinawa": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [100, 250],
+      "via": "Usually via Tokyo or Osaka"
     },
     "toronto": {
       "hotel": [120, 240]
@@ -1243,7 +1345,9 @@
       "hotel": [100, 225]
     },
     "sharm-el-sheikh": {
-      "hotel": [50, 120]
+      "hotel": [50, 120],
+      "hop": [60, 160],
+      "via": "Direct from parts of Europe; otherwise via Cairo"
     },
     "bath": {
       "hotel": [100, 200]
@@ -1252,7 +1356,9 @@
       "hotel": [110, 220]
     },
     "york": {
-      "hotel": [90, 180]
+      "hotel": [90, 180],
+      "land": [40, 130],
+      "via": "Train from London or Manchester"
     },
     "liverpool": {
       "hotel": [80, 160]
@@ -1261,19 +1367,25 @@
       "hotel": [80, 160]
     },
     "isle-of-skye": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "car": true,
+      "via": "Fly into Inverness or Glasgow, then drive"
     },
     "belfast": {
       "hotel": [80, 160]
     },
     "cinque-terre": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "land": [25, 80],
+      "via": "Train from Pisa, Florence or Milan"
     },
     "lake-como": {
       "hotel": [120, 240]
     },
     "palermo": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [40, 130],
+      "via": "Usually via Rome or Milan"
     },
     "bologna": {
       "hotel": [80, 160]
@@ -1282,7 +1394,9 @@
       "hotel": [90, 180]
     },
     "dolomites": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "land": [40, 130],
+      "via": "Bus or train from Venice, Verona or Innsbruck"
     },
     "puglia": {
       "hotel": [70, 140]
@@ -1294,19 +1408,29 @@
       "hotel": [120, 240]
     },
     "tromso": {
-      "hotel": [130, 260]
+      "hotel": [130, 260],
+      "hop": [120, 260],
+      "via": "Usually via Oslo"
     },
     "lofoten": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "hop": [180, 330],
+      "via": "Via Oslo or Bodø",
+      "car": true
     },
     "manila": {
       "hotel": [40, 90]
     },
     "el-nido": {
-      "hotel": [40, 110]
+      "hotel": [40, 110],
+      "hop": [140, 360],
+      "via": "Small plane from Manila, or via Puerto Princesa and a van",
+      "air": true
     },
     "cebu": {
-      "hotel": [40, 100]
+      "hotel": [40, 100],
+      "hop": [50, 140],
+      "via": "Usually via Manila"
     },
     "hamburg": {
       "hotel": [100, 200]
@@ -1324,34 +1448,50 @@
       "hotel": [100, 200]
     },
     "innsbruck": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "land": [40, 110],
+      "via": "Train from Munich, or a small airport"
     },
     "hallstatt": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "land": [50, 120],
+      "via": "Train from Salzburg or Vienna"
     },
     "halong-bay": {
-      "hotel": [30, 85]
+      "hotel": [30, 85],
+      "land": [25, 80],
+      "via": "Van from Hanoi"
     },
     "hue": {
-      "hotel": [20, 50]
+      "hotel": [20, 50],
+      "hop": [50, 140],
+      "via": "Via Ho Chi Minh City or Hanoi"
     },
     "ninh-binh": {
       "hotel": [20, 50]
     },
     "sapa": {
-      "hotel": [20, 55]
+      "hotel": [20, 55],
+      "land": [35, 80],
+      "via": "Bus or night train from Hanoi"
     },
     "phu-quoc": {
-      "hotel": [30, 95]
+      "hotel": [30, 95],
+      "hop": [50, 140],
+      "via": "Usually via Ho Chi Minh City"
     },
     "da-lat": {
-      "hotel": [20, 55]
+      "hotel": [20, 55],
+      "hop": [50, 140],
+      "via": "Via Ho Chi Minh City or Hanoi"
     },
     "xian": {
       "hotel": [40, 85]
     },
     "guilin": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [80, 220],
+      "via": "Via Guangzhou, Hong Kong or Shanghai"
     },
     "chengdu": {
       "hotel": [30, 75]
@@ -1360,7 +1500,9 @@
       "hotel": [40, 100]
     },
     "zhangjiajie": {
-      "hotel": [25, 60]
+      "hotel": [25, 60],
+      "hop": [90, 240],
+      "via": "Via Shanghai, Beijing or Changsha"
     },
     "guangzhou": {
       "hotel": [40, 90]
@@ -1372,25 +1514,35 @@
       "hotel": [40, 90]
     },
     "mykonos": {
-      "hotel": [120, 270]
+      "hotel": [120, 270],
+      "hop": [60, 160],
+      "via": "Often via Athens, or by ferry"
     },
     "corfu": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [50, 150],
+      "via": "Direct from Europe in summer; otherwise via Athens"
     },
     "thessaloniki": {
       "hotel": [60, 120]
     },
     "meteora": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [35, 90],
+      "via": "Train or bus from Athens"
     },
     "delphi": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [35, 80],
+      "via": "Bus from Athens"
     },
     "nafplio": {
       "hotel": [60, 120]
     },
     "paros": {
-      "hotel": [70, 145]
+      "hotel": [70, 145],
+      "hop": [70, 150],
+      "via": "Via Athens, by ferry or small plane"
     },
     "hakone": {
       "hotel": [100, 225]
@@ -1399,7 +1551,9 @@
       "hotel": [60, 135]
     },
     "takayama": {
-      "hotel": [70, 145]
+      "hotel": [70, 145],
+      "hop": [80, 160],
+      "via": "By train from Tokyo or Nagoya"
     },
     "yokohama": {
       "hotel": [80, 160]
@@ -1411,25 +1565,37 @@
       "hotel": [60, 120]
     },
     "nagasaki": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [100, 220],
+      "via": "Via Tokyo or Osaka, by air or train"
     },
     "chefchaouen": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "land": [25, 100],
+      "via": "Bus or driver from Tangier or Fez"
     },
     "essaouira": {
-      "hotel": [35, 70]
+      "hotel": [35, 70],
+      "land": [20, 90],
+      "via": "Bus or driver from Marrakech"
     },
     "merzouga": {
-      "hotel": [40, 100]
+      "hotel": [40, 100],
+      "land": [50, 220],
+      "via": "Overnight bus from Marrakech or Fez, or a driver"
     },
     "casablanca": {
       "hotel": [50, 100]
     },
     "aswan": {
-      "hotel": [30, 85]
+      "hotel": [30, 85],
+      "hop": [80, 180],
+      "via": "Usually via Cairo"
     },
     "hurghada": {
-      "hotel": [40, 110]
+      "hotel": [40, 110],
+      "hop": [60, 160],
+      "via": "Direct from parts of Europe; otherwise via Cairo"
     },
     "alexandria": {
       "hotel": [40, 85]
@@ -1438,10 +1604,15 @@
       "hotel": [70, 145]
     },
     "funchal": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [50, 160],
+      "via": "Often via Lisbon"
     },
     "ponta-delgada": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [60, 180],
+      "via": "Often via Lisbon",
+      "car": true
     },
     "split": {
       "hotel": [70, 140]
@@ -1450,19 +1621,27 @@
       "hotel": [60, 120]
     },
     "plitvice": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [35, 90],
+      "via": "Bus from Zagreb or Zadar"
     },
     "hvar": {
-      "hotel": [90, 190]
+      "hotel": [90, 190],
+      "land": [35, 90],
+      "via": "Ferry from Split"
     },
     "lucerne": {
       "hotel": [150, 300]
     },
     "interlaken": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "land": [60, 150],
+      "via": "Train from Zurich or Geneva"
     },
     "zermatt": {
-      "hotel": [200, 400]
+      "hotel": [200, 400],
+      "land": [100, 230],
+      "via": "Train from Geneva or Zurich"
     },
     "geneva": {
       "hotel": [150, 300]
@@ -1501,22 +1680,31 @@
       "hotel": [30, 70]
     },
     "langkawi": {
-      "hotel": [35, 100]
+      "hotel": [35, 100],
+      "hop": [40, 120],
+      "via": "Usually via Kuala Lumpur"
     },
     "malacca": {
       "hotel": [30, 60]
     },
     "yogyakarta": {
-      "hotel": [15, 40]
+      "hotel": [15, 40],
+      "hop": [60, 160],
+      "via": "Via Jakarta, Bali or Singapore"
     },
     "colombo": {
       "hotel": [45, 90]
     },
     "galle": {
-      "hotel": [45, 95]
+      "hotel": [45, 95],
+      "land": [15, 90],
+      "via": "Train, bus or driver from Colombo"
     },
     "maldives": {
-      "hotel": [100, 385]
+      "hotel": [100, 385],
+      "land": [60, 450],
+      "via": "The boat to your island; a seaplane to the far ones",
+      "rough": true
     },
     "playa-del-carmen": {
       "hotel": [75, 160]
@@ -1540,13 +1728,19 @@
       "hotel": [150, 300]
     },
     "la-fortuna": {
-      "hotel": [115, 255]
+      "hotel": [115, 255],
+      "land": [60, 150],
+      "via": "Shuttle from San José or Liberia"
     },
     "manuel-antonio": {
-      "hotel": [135, 305]
+      "hotel": [135, 305],
+      "land": [40, 170],
+      "via": "Bus or shuttle from San José, or a small plane"
     },
     "antigua-guatemala": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [25, 70],
+      "via": "Shuttle from Guatemala City"
     },
     "panama-city": {
       "hotel": [80, 160]
@@ -1558,19 +1752,33 @@
       "hotel": [85, 170]
     },
     "whistler": {
-      "hotel": [140, 280]
+      "hotel": [140, 280],
+      "land": [45, 110],
+      "via": "Bus from Vancouver"
     },
     "kruger": {
-      "hotel": [85, 270]
+      "hotel": [85, 270],
+      "car": true,
+      "via": "Via Johannesburg, then drive"
     },
     "serengeti": {
-      "hotel": [110, 350]
+      "hotel": [110, 350],
+      "hop": [320, 480],
+      "via": "Small plane from Arusha, or a day by road with a safari",
+      "air": true,
+      "note": "Game drives and safari packages are extra."
     },
     "maasai-mara": {
-      "hotel": [190, 600]
+      "hotel": [190, 600],
+      "land": [150, 430],
+      "via": "Five to six hours by van from Nairobi, or a small plane",
+      "rough": true,
+      "note": "Game drives and safari packages are extra."
     },
     "moshi": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [100, 250],
+      "via": "Kilimanjaro airport, usually via Nairobi, Addis Ababa or Doha"
     },
     "mauritius": {
       "hotel": [85, 230]
@@ -1579,7 +1787,10 @@
       "hotel": [160, 370]
     },
     "knysna": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [60, 170],
+      "via": "Via Cape Town or Johannesburg to George, then drive",
+      "car": true
     },
     "nashville": {
       "hotel": [180, 450]
@@ -1597,7 +1808,8 @@
       "hotel": [180, 450]
     },
     "maui": {
-      "hotel": [300, 600]
+      "hotel": [300, 600],
+      "car": true
     },
     "santa-fe": {
       "hotel": [170, 340]
@@ -1624,40 +1836,60 @@
       "hotel": [65, 130]
     },
     "bariloche": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [120, 280],
+      "via": "Via Buenos Aires"
     },
     "mendoza": {
-      "hotel": [35, 75]
+      "hotel": [35, 75],
+      "hop": [80, 220],
+      "via": "Via Buenos Aires or Santiago"
     },
     "ushuaia": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [180, 340],
+      "via": "Via Buenos Aires"
     },
     "el-calafate": {
-      "hotel": [55, 110]
+      "hotel": [55, 110],
+      "hop": [180, 350],
+      "via": "Via Buenos Aires"
     },
     "puerto-natales": {
-      "hotel": [80, 180]
+      "hotel": [80, 180],
+      "hop": [180, 370],
+      "via": "Via Santiago"
     },
     "salvador": {
-      "hotel": [35, 70]
+      "hotel": [35, 70],
+      "hop": [80, 220],
+      "via": "Usually via São Paulo"
     },
     "uyuni": {
-      "hotel": [30, 70]
+      "hotel": [30, 70],
+      "hop": [150, 330],
+      "via": "Via La Paz"
     },
     "brisbane": {
       "hotel": [95, 225]
     },
     "cairns": {
-      "hotel": [90, 225]
+      "hotel": [90, 225],
+      "hop": [60, 200],
+      "via": "Usually via Brisbane or Sydney"
     },
     "perth": {
       "hotel": [95, 225]
     },
     "rotorua": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "hop": [60, 160],
+      "via": "Via Auckland, by air or road"
     },
     "wellington": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "hop": [60, 160],
+      "via": "Usually via Auckland or Sydney"
     },
     "fiji": {
       "hotel": [85, 170]
@@ -1674,13 +1906,22 @@
       "hotel": [85, 170]
     },
     "durban": {
-      "hotel": [55, 110]
+      "hotel": [55, 110],
+      "hop": [60, 150],
+      "via": "Usually via Johannesburg"
     },
     "sossusvlei": {
-      "hotel": [140, 310]
+      "hotel": [140, 310],
+      "hop": [120, 280],
+      "via": "Usually via Johannesburg to Windhoek, then drive",
+      "car": true
     },
     "okavango": {
-      "hotel": [105, 330]
+      "hotel": [105, 330],
+      "hop": [350, 900],
+      "via": "Via Johannesburg to Maun; the higher price adds a small plane to a camp",
+      "note": "Fly-in camps cost far more than the stays priced here, which are in and around Maun.",
+      "air": true
     },
     "kigali": {
       "hotel": [55, 110]
@@ -1701,10 +1942,14 @@
       "hotel": [120, 245]
     },
     "victoria": {
-      "hotel": [125, 280]
+      "hotel": [125, 280],
+      "hop": [50, 150],
+      "via": "Via Vancouver, by ferry or air"
     },
     "jasper": {
-      "hotel": [140, 350]
+      "hotel": [140, 350],
+      "car": true,
+      "via": "Fly into Edmonton, then drive"
     },
     "halifax": {
       "hotel": [110, 220]
@@ -1731,37 +1976,54 @@
       "hotel": [60, 120]
     },
     "gyeongju": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [50, 90],
+      "via": "Fast train from Seoul"
     },
     "kaohsiung": {
-      "hotel": [60, 150]
+      "hotel": [60, 150],
+      "land": [50, 95],
+      "via": "High-speed train from Taipei"
     },
     "boracay": {
-      "hotel": [45, 105]
+      "hotel": [45, 105],
+      "hop": [80, 220],
+      "via": "Via Manila to Caticlan, then a short boat",
+      "air": true
     },
     "lombok": {
-      "hotel": [20, 45]
+      "hotel": [20, 45],
+      "hop": [50, 130],
+      "via": "Via Bali, Jakarta or Singapore"
     },
     "nha-trang": {
-      "hotel": [20, 45]
+      "hotel": [20, 45],
+      "hop": [50, 140],
+      "via": "Usually via Ho Chi Minh City or Hanoi"
     },
     "phnom-penh": {
       "hotel": [25, 50]
     },
     "pokhara": {
-      "hotel": [15, 35]
+      "hotel": [15, 35],
+      "hop": [30, 200],
+      "via": "Via Kathmandu, by bus or small plane"
     },
     "sao-paulo": {
       "hotel": [50, 100]
     },
     "florianopolis": {
-      "hotel": [45, 90]
+      "hotel": [45, 90],
+      "hop": [80, 200],
+      "via": "Usually via São Paulo"
     },
     "valparaiso": {
       "hotel": [50, 100]
     },
     "san-pedro-de-atacama": {
-      "hotel": [60, 135]
+      "hotel": [60, 135],
+      "hop": [110, 260],
+      "via": "Via Santiago to Calama, then a shuttle"
     },
     "easter-island": {
       "hotel": [100, 200],
@@ -1772,7 +2034,9 @@
       "hotel": [70, 140]
     },
     "santa-marta": {
-      "hotel": [35, 70]
+      "hotel": [35, 70],
+      "hop": [60, 160],
+      "via": "Via Bogotá"
     },
     "turin": {
       "hotel": [95, 235]
@@ -1781,10 +2045,14 @@
       "hotel": [95, 245]
     },
     "catania": {
-      "hotel": [75, 195]
+      "hotel": [75, 195],
+      "hop": [40, 130],
+      "via": "Usually via Rome or Milan"
     },
     "sorrento": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "land": [15, 100],
+      "via": "Bus, train or driver from Naples"
     },
     "cambridge": {
       "hotel": [140, 320]
@@ -1793,7 +2061,9 @@
       "hotel": [105, 255]
     },
     "inverness": {
-      "hotel": [115, 280]
+      "hotel": [115, 280],
+      "hop": [50, 150],
+      "via": "Usually via London or Amsterdam"
     },
     "gold-coast": {
       "hotel": [105, 260]
@@ -1802,13 +2072,19 @@
       "hotel": [90, 205]
     },
     "hobart": {
-      "hotel": [95, 225]
+      "hotel": [95, 225],
+      "hop": [80, 220],
+      "via": "Via Melbourne or Sydney"
     },
     "uluru": {
-      "hotel": [195, 390]
+      "hotel": [195, 390],
+      "hop": [180, 330],
+      "via": "Via Sydney or Melbourne"
     },
     "christchurch": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "hop": [60, 160],
+      "via": "Usually via Auckland or Sydney"
     },
     "tahiti": {
       "hotel": [215, 430]
@@ -1823,7 +2099,9 @@
       "hotel": [50, 100]
     },
     "mombasa": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [70, 170],
+      "via": "Usually via Nairobi"
     },
     "accra": {
       "hotel": [80, 160]
@@ -1832,7 +2110,9 @@
       "hotel": [85, 170]
     },
     "windhoek": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [120, 280],
+      "via": "Usually via Johannesburg"
     },
     "muscat": {
       "hotel": [105, 210]
@@ -1844,58 +2124,91 @@
       "hotel": [35, 70]
     },
     "bukhara": {
-      "hotel": [35, 85]
+      "hotel": [35, 85],
+      "hop": [40, 120],
+      "via": "Via Tashkent, by train or air"
     },
     "kota-kinabalu": {
-      "hotel": [35, 70]
+      "hotel": [35, 70],
+      "hop": [60, 160],
+      "via": "Usually via Kuala Lumpur"
     },
     "almaty": {
       "hotel": [60, 120]
     },
     "tainan": {
-      "hotel": [60, 150]
+      "hotel": [60, 150],
+      "land": [45, 90],
+      "via": "High-speed train from Taipei"
     },
     "nassau": {
-      "hotel": [220, 440]
+      "hotel": [220, 440],
+      "hop": [60, 160],
+      "via": "Usually via Miami or another US city",
+      "air": true
     },
     "san-jose-cr": {
       "hotel": [100, 200]
     },
     "san-pedro-belize": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "land": [60, 200],
+      "via": "Water taxi or small plane from Belize City"
     },
     "west-yellowstone": {
-      "hotel": [180, 450]
+      "hotel": [180, 450],
+      "hop": [60, 200],
+      "via": "Fly into Bozeman, usually one stop, then drive",
+      "car": true
     },
     "glacier": {
-      "hotel": [180, 450]
+      "hotel": [180, 450],
+      "hop": [60, 200],
+      "via": "Small airport with higher fares, usually one stop",
+      "car": true
     },
     "gatlinburg": {
       "hotel": [120, 240]
     },
     "bar-harbor": {
-      "hotel": [200, 500]
+      "hotel": [200, 500],
+      "hop": [60, 180],
+      "via": "Via Boston or Bangor, then by road"
     },
     "salta": {
-      "hotel": [35, 90]
+      "hotel": [35, 90],
+      "hop": [110, 260],
+      "via": "Via Buenos Aires"
     },
     "punta-del-este": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "land": [30, 80],
+      "via": "Bus or shuttle from Montevideo"
     },
     "colonia": {
-      "hotel": [85, 215]
+      "hotel": [85, 215],
+      "land": [60, 120],
+      "via": "Ferry from Buenos Aires, or a bus from Montevideo"
     },
     "sucre": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "hop": [80, 200],
+      "via": "Via La Paz or Santa Cruz"
     },
     "puno": {
-      "hotel": [45, 90]
+      "hotel": [45, 90],
+      "hop": [100, 230],
+      "via": "Via Lima to Juliaca"
     },
     "cuenca": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [80, 180],
+      "via": "Via Quito or Guayaquil"
     },
     "salento": {
-      "hotel": [45, 115]
+      "hotel": [45, 115],
+      "hop": [70, 180],
+      "via": "Via Bogotá to Armenia or Pereira"
     },
     "kolkata": {
       "hotel": [35, 70]
@@ -1907,34 +2220,53 @@
       "hotel": [40, 80]
     },
     "thimphu": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "hop": [350, 650],
+      "via": "Via Bangkok, Delhi, Kathmandu or Singapore to Paro",
+      "air": true
     },
     "vientiane": {
-      "hotel": [20, 40]
+      "hotel": [20, 40],
+      "hop": [70, 180],
+      "via": "Usually via Bangkok or Hanoi"
     },
     "jakarta": {
       "hotel": [30, 60]
     },
     "estes-park": {
-      "hotel": [160, 400]
+      "hotel": [160, 400],
+      "land": [90, 120],
+      "via": "Shuttle from Denver"
     },
     "port-angeles": {
-      "hotel": [150, 350]
+      "hotel": [150, 350],
+      "car": true,
+      "via": "Fly into Seattle, then drive"
     },
     "bryce": {
-      "hotel": [140, 320]
+      "hotel": [140, 320],
+      "car": true,
+      "via": "Fly into Las Vegas, then drive"
     },
     "sequoia": {
-      "hotel": [150, 350]
+      "hotel": [150, 350],
+      "car": true,
+      "via": "Fly into Fresno or Los Angeles, then drive"
     },
     "joshua-tree": {
-      "hotel": [130, 320]
+      "hotel": [130, 320],
+      "car": true,
+      "via": "Fly into Palm Springs or Los Angeles, then drive"
     },
     "death-valley": {
-      "hotel": [180, 450]
+      "hotel": [180, 450],
+      "car": true,
+      "via": "Fly into Las Vegas, then drive"
     },
     "everglades": {
-      "hotel": [120, 280]
+      "hotel": [120, 280],
+      "car": true,
+      "via": "Fly into Miami, then drive"
     },
     "dar-es-salaam": {
       "hotel": [55, 110]
@@ -1946,34 +2278,54 @@
       "hotel": [45, 90]
     },
     "manaus": {
-      "hotel": [45, 90]
+      "hotel": [45, 90],
+      "hop": [130, 320],
+      "via": "Usually via São Paulo"
     },
     "huaraz": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "land": [40, 160],
+      "via": "Overnight bus from Lima"
     },
     "banos": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "land": [30, 90],
+      "via": "Bus or shuttle from Quito"
     },
     "cali": {
       "hotel": [45, 90]
     },
     "denali": {
-      "hotel": [220, 500]
+      "hotel": [220, 500],
+      "land": [130, 350],
+      "via": "Bus or train from Anchorage"
     },
     "hilo": {
-      "hotel": [180, 400]
+      "hotel": [180, 400],
+      "hop": [60, 160],
+      "via": "Usually via Honolulu",
+      "car": true
     },
     "page": {
-      "hotel": [150, 350]
+      "hotel": [150, 350],
+      "car": true,
+      "via": "Fly into Phoenix or Las Vegas, then drive"
     },
     "monument-valley": {
-      "hotel": [200, 400]
+      "hotel": [200, 400],
+      "car": true,
+      "via": "Fly into Phoenix or Las Vegas, then drive"
     },
     "darwin": {
-      "hotel": [115, 260]
+      "hotel": [115, 260],
+      "hop": [120, 320],
+      "via": "Via Sydney, Brisbane or Singapore"
     },
     "wanaka": {
-      "hotel": [95, 240]
+      "hotel": [95, 240],
+      "hop": [80, 220],
+      "via": "Usually via Auckland or Sydney to Queenstown",
+      "car": true
     },
     "frankfurt": {
       "hotel": [130, 320]
@@ -1982,40 +2334,55 @@
       "hotel": [150, 320]
     },
     "brasilia": {
-      "hotel": [45, 105]
+      "hotel": [45, 105],
+      "hop": [70, 200],
+      "via": "Usually via São Paulo"
     },
     "asuncion": {
       "hotel": [50, 100]
     },
     "iquitos": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "hop": [120, 180],
+      "via": "Via Lima"
     },
     "guayaquil": {
       "hotel": [60, 120]
     },
     "san-andres": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [110, 280],
+      "via": "Usually via Bogotá",
+      "air": true
     },
     "cordoba": {
       "hotel": [70, 180]
     },
     "mont-saint-michel": {
-      "hotel": [90, 180]
+      "hotel": [90, 180],
+      "land": [60, 130],
+      "via": "Train and bus from Paris"
     },
     "chamonix": {
-      "hotel": [130, 260]
+      "hotel": [130, 260],
+      "land": [40, 100],
+      "via": "Shuttle from Geneva"
     },
     "annecy": {
       "hotel": [110, 280]
     },
     "colmar": {
-      "hotel": [90, 220]
+      "hotel": [90, 220],
+      "land": [40, 110],
+      "via": "Train from Paris, or a bus from Basel"
     },
     "rotterdam": {
       "hotel": [110, 250]
     },
     "cesky-krumlov": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "land": [35, 90],
+      "via": "Bus or shuttle from Prague"
     },
     "ronda": {
       "hotel": [70, 140]
@@ -2024,16 +2391,22 @@
       "hotel": [110, 250]
     },
     "rothenburg": {
-      "hotel": [80, 180]
+      "hotel": [80, 180],
+      "land": [50, 110],
+      "via": "Train from Frankfurt or Munich"
     },
     "nuremberg": {
       "hotel": [90, 200]
     },
     "mostar": {
-      "hotel": [40, 80]
+      "hotel": [40, 80],
+      "land": [40, 110],
+      "via": "Bus or train from Sarajevo or Dubrovnik"
     },
     "ohrid": {
-      "hotel": [35, 70]
+      "hotel": [35, 70],
+      "land": [40, 120],
+      "via": "Bus from Skopje or Tirana"
     },
     "plovdiv": {
       "hotel": [40, 80]
@@ -2048,34 +2421,51 @@
       "hotel": [60, 150]
     },
     "rovaniemi": {
-      "hotel": [110, 220]
+      "hotel": [110, 220],
+      "hop": [120, 250],
+      "via": "Usually via Helsinki"
     },
     "faroe-islands": {
-      "hotel": [160, 350]
+      "hotel": [160, 350],
+      "hop": [200, 400],
+      "via": "Usually via Copenhagen",
+      "air": true
     },
     "naxos": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [70, 150],
+      "via": "Via Athens, by ferry or small plane"
     },
     "zakynthos": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [50, 150],
+      "via": "Direct from Europe in summer; otherwise via Athens"
     },
     "matera": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "land": [20, 90],
+      "via": "Shuttle or train from Bari"
     },
     "lecce": {
       "hotel": [60, 120]
     },
     "taormina": {
-      "hotel": [100, 200]
+      "hotel": [100, 200],
+      "land": [15, 90],
+      "via": "Bus or taxi from Catania"
     },
     "lake-garda": {
       "hotel": [100, 200]
     },
     "sardinia": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "hop": [40, 130],
+      "via": "Usually via Rome or Milan"
     },
     "lake-district": {
-      "hotel": [120, 300]
+      "hotel": [120, 300],
+      "land": [40, 110],
+      "via": "Train from Manchester"
     },
     "cotswolds": {
       "hotel": [120, 300]
@@ -2087,13 +2477,19 @@
       "hotel": [100, 220]
     },
     "loire-valley": {
-      "hotel": [90, 180]
+      "hotel": [90, 180],
+      "land": [40, 100],
+      "via": "Train from Paris"
     },
     "fussen": {
-      "hotel": [90, 220]
+      "hotel": [90, 220],
+      "land": [35, 80],
+      "via": "Train from Munich"
     },
     "bayeux": {
-      "hotel": [80, 200]
+      "hotel": [80, 200],
+      "land": [40, 90],
+      "via": "Train from Paris"
     },
     "tirana": {
       "hotel": [40, 80]
@@ -2102,187 +2498,302 @@
       "hotel": [30, 60]
     },
     "trabzon": {
-      "hotel": [40, 80]
+      "hotel": [40, 80],
+      "hop": [50, 130],
+      "via": "Via Istanbul"
     },
     "paphos": {
       "hotel": [70, 140]
     },
     "naoshima": {
-      "hotel": [100, 225]
+      "hotel": [100, 225],
+      "hop": [90, 170],
+      "via": "By train from Osaka to Okayama, then a ferry"
     },
     "matsumoto": {
       "hotel": [70, 180]
     },
     "hualien": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "land": [30, 80],
+      "via": "Train from Taipei"
     },
     "lijiang": {
-      "hotel": [40, 80]
+      "hotel": [40, 80],
+      "hop": [100, 260],
+      "via": "Via Chengdu, Kunming or Shanghai"
     },
     "vang-vieng": {
-      "hotel": [25, 55]
+      "hotel": [25, 55],
+      "hop": [90, 210],
+      "via": "Via Vientiane, then the train"
     },
     "kampot": {
-      "hotel": [20, 40]
+      "hotel": [20, 40],
+      "land": [20, 90],
+      "via": "Van or train from Phnom Penh"
     },
     "ipoh": {
       "hotel": [25, 50]
     },
     "labuan-bajo": {
-      "hotel": [40, 100]
+      "hotel": [40, 100],
+      "hop": [110, 180],
+      "via": "Via Bali or Jakarta"
     },
     "darjeeling": {
-      "hotel": [30, 65]
+      "hotel": [30, 65],
+      "hop": [90, 220],
+      "via": "Via Delhi or Kolkata to Bagdogra, then by road"
     },
     "leh": {
-      "hotel": [40, 90]
+      "hotel": [40, 90],
+      "hop": [120, 220],
+      "via": "Usually via Delhi",
+      "air": true
     },
     "hampi": {
-      "hotel": [20, 55]
+      "hotel": [20, 55],
+      "hop": [60, 180],
+      "via": "Via Bengaluru or Goa, by overnight train or road"
     },
     "munnar": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "land": [30, 110],
+      "via": "Bus or driver from Kochi"
     },
     "ella": {
-      "hotel": [25, 60]
+      "hotel": [25, 60],
+      "land": [20, 140],
+      "via": "Train or driver from Colombo"
     },
     "aqaba": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [50, 140],
+      "via": "Via Amman, by bus or air"
     },
     "khiva": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "hop": [60, 160],
+      "via": "Via Tashkent to Urgench, by train or air"
     },
     "luang-namtha": {
-      "hotel": [15, 30]
+      "hotel": [15, 30],
+      "hop": [100, 230],
+      "via": "Via Vientiane or Luang Prabang, then the train"
     },
     "koh-lanta": {
-      "hotel": [30, 85]
+      "hotel": [30, 85],
+      "hop": [80, 200],
+      "via": "Via Bangkok to Krabi, then a van and ferry"
     },
     "hua-hin": {
-      "hotel": [30, 85]
+      "hotel": [30, 85],
+      "land": [20, 90],
+      "via": "Bus, train or taxi from Bangkok"
     },
     "johor-bahru": {
       "hotel": [30, 65]
     },
     "lamu": {
-      "hotel": [50, 120]
+      "hotel": [50, 120],
+      "hop": [110, 200],
+      "via": "Via Nairobi or Mombasa",
+      "air": true
     },
     "swakopmund": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [120, 280],
+      "via": "Usually via Johannesburg to Windhoek, then drive",
+      "car": true
     },
     "franschhoek": {
       "hotel": [100, 200]
     },
     "hermanus": {
-      "hotel": [80, 160]
+      "hotel": [80, 160],
+      "car": true,
+      "via": "Fly into Cape Town, then drive"
     },
     "siwa": {
-      "hotel": [30, 95]
+      "hotel": [30, 95],
+      "land": [40, 200],
+      "via": "Overnight bus or car from Cairo"
     },
     "dahab": {
-      "hotel": [20, 50]
+      "hotel": [20, 50],
+      "hop": [80, 200],
+      "via": "Via Cairo to Sharm El Sheikh, then by road"
     },
     "ouarzazate": {
-      "hotel": [30, 65]
+      "hotel": [30, 65],
+      "land": [25, 120],
+      "via": "Bus or driver from Marrakech"
     },
     "djerba": {
-      "hotel": [40, 90]
+      "hotel": [40, 90],
+      "hop": [60, 150],
+      "via": "Direct from parts of Europe; otherwise via Tunis"
     },
     "cape-coast": {
-      "hotel": [30, 60]
+      "hotel": [30, 60],
+      "land": [30, 120],
+      "via": "Bus or car from Accra"
     },
     "bwindi": {
-      "hotel": [100, 315]
+      "hotel": [100, 315],
+      "land": [120, 780],
+      "via": "Eight to ten hours by road from Kampala, or a small plane from Entebbe",
+      "rough": true,
+      "note": "The gorilla permit is extra, USD 800 or more a person."
     },
     "paraty": {
-      "hotel": [50, 110]
+      "hotel": [50, 110],
+      "land": [50, 130],
+      "via": "Bus from Rio de Janeiro or São Paulo"
     },
     "ouro-preto": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [100, 250],
+      "via": "Via São Paulo to Belo Horizonte, then a bus"
     },
     "jericoacoara": {
-      "hotel": [60, 135]
+      "hotel": [60, 135],
+      "hop": [150, 360],
+      "via": "Via São Paulo or Fortaleza"
     },
     "fernando-de-noronha": {
-      "hotel": [150, 325]
+      "hotel": [150, 325],
+      "hop": [160, 280],
+      "via": "Via Recife or Natal",
+      "air": true,
+      "note": "The island’s daily environmental tax and the park fee are extra."
     },
     "bonito": {
-      "hotel": [60, 135]
+      "hotel": [60, 135],
+      "hop": [160, 380],
+      "via": "Via São Paulo"
     },
     "el-chalten": {
-      "hotel": [60, 120]
+      "hotel": [60, 120],
+      "hop": [210, 400],
+      "via": "Via Buenos Aires to El Calafate, then a bus"
     },
     "pucon": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [80, 220],
+      "via": "Via Santiago to Temuco, then a bus"
     },
     "chiloe": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [100, 250],
+      "via": "Via Santiago"
     },
     "mancora": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [90, 220],
+      "via": "Via Lima to Talara or Tumbes"
     },
     "paracas": {
-      "hotel": [30, 85]
+      "hotel": [30, 85],
+      "land": [40, 90],
+      "via": "Bus from Lima"
     },
     "otavalo": {
       "hotel": [25, 55]
     },
     "guatape": {
-      "hotel": [30, 65]
+      "hotel": [30, 65],
+      "land": [25, 80],
+      "via": "Bus or transfer from Medellín"
     },
     "villa-de-leyva": {
-      "hotel": [40, 85]
+      "hotel": [40, 85],
+      "land": [30, 120],
+      "via": "Bus or transfer from Bogotá"
     },
     "mindo": {
       "hotel": [25, 60]
     },
     "monteverde": {
-      "hotel": [50, 110]
+      "hotel": [50, 110],
+      "land": [60, 150],
+      "via": "Shuttle from San José or Liberia"
     },
     "trinidad-cuba": {
-      "hotel": [25, 55]
+      "hotel": [25, 55],
+      "land": [60, 140],
+      "via": "Bus or shared taxi from Havana"
     },
     "san-cristobal": {
-      "hotel": [30, 65]
+      "hotel": [30, 65],
+      "hop": [80, 200],
+      "via": "Via Mexico City to Tuxtla Gutiérrez"
     },
     "lake-atitlan": {
-      "hotel": [25, 70]
+      "hotel": [25, 70],
+      "land": [50, 120],
+      "via": "Shuttle from Guatemala City or Antigua"
     },
     "puebla": {
       "hotel": [40, 80]
     },
     "bacalar": {
-      "hotel": [40, 90]
+      "hotel": [40, 90],
+      "land": [60, 180],
+      "via": "Bus or transfer from Cancún or Tulum"
     },
     "holbox": {
-      "hotel": [50, 110]
+      "hotel": [50, 110],
+      "land": [50, 180],
+      "via": "Bus or shuttle from Cancún, then a ferry",
+      "rough": true
     },
     "roatan": {
-      "hotel": [40, 100]
+      "hotel": [40, 100],
+      "hop": [100, 250],
+      "via": "Often via Houston, Miami or San Pedro Sula",
+      "air": true
     },
     "bocas-del-toro": {
-      "hotel": [30, 75]
+      "hotel": [30, 75],
+      "hop": [80, 260],
+      "via": "Via Panama City by small plane, or bus and boat"
     },
     "granada-nicaragua": {
-      "hotel": [25, 60]
+      "hotel": [25, 60],
+      "land": [30, 80],
+      "via": "Shuttle from Managua"
     },
     "tofino": {
-      "hotel": [180, 360]
+      "hotel": [180, 360],
+      "car": true,
+      "via": "Fly into Vancouver, then drive and take the ferry"
     },
     "sedona": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "car": true,
+      "via": "Fly into Phoenix, then drive"
     },
     "lake-tahoe": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "car": true,
+      "via": "Fly into Reno or San Francisco, then drive"
     },
     "key-west": {
-      "hotel": [200, 400]
+      "hotel": [200, 400],
+      "hop": [60, 200],
+      "via": "Usually via Miami, by air or road"
     },
     "napa": {
-      "hotel": [250, 500]
+      "hotel": [250, 500],
+      "car": true,
+      "via": "Fly into San Francisco, then drive"
     },
     "monterey": {
-      "hotel": [180, 360]
+      "hotel": [180, 360],
+      "land": [40, 100],
+      "via": "Shuttle or bus from San Francisco or San José"
     },
     "palm-springs": {
       "hotel": [150, 300]
@@ -2294,25 +2805,41 @@
       "hotel": [150, 300]
     },
     "airlie-beach": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "hop": [100, 280],
+      "via": "Via Brisbane or Sydney"
     },
     "apollo-bay": {
-      "hotel": [120, 300]
+      "hotel": [120, 300],
+      "car": true,
+      "via": "Fly into Melbourne, then drive"
     },
     "kangaroo-island": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "hop": [60, 180],
+      "via": "Via Adelaide, then a ferry",
+      "car": true
     },
     "broome": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "hop": [220, 400],
+      "via": "Usually via Perth"
     },
     "bay-of-islands": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "hop": [60, 200],
+      "via": "Via Auckland, by road or air"
     },
     "franz-josef": {
-      "hotel": [150, 300]
+      "hotel": [150, 300],
+      "hop": [80, 220],
+      "via": "Via Auckland to Queenstown or Christchurch, then drive",
+      "car": true
     },
     "kaikoura": {
-      "hotel": [120, 300]
+      "hotel": [120, 300],
+      "hop": [90, 220],
+      "via": "Via Christchurch, by road or train"
     },
     "port-vila": {
       "hotel": [80, 160]
@@ -2327,46 +2854,73 @@
       "hotel": [90, 190]
     },
     "kumano": {
-      "hotel": [70, 140]
+      "hotel": [70, 140],
+      "hop": [60, 110],
+      "via": "By train and bus from Osaka"
     },
     "tokushima": {
-      "hotel": [50, 100]
+      "hotel": [50, 100],
+      "hop": [50, 100],
+      "via": "By bus from Osaka"
     },
     "kushinagar": {
-      "hotel": [20, 40]
+      "hotel": [20, 40],
+      "hop": [70, 190],
+      "via": "Via Delhi to Gorakhpur, then by road"
     },
     "niagara-on-the-lake": {
       "hotel": [190, 450]
     },
     "stratford-ontario": {
-      "hotel": [140, 320]
+      "hotel": [140, 320],
+      "land": [35, 90],
+      "via": "Train or shuttle from Toronto"
     },
     "prince-edward-county": {
-      "hotel": [170, 420]
+      "hotel": [170, 420],
+      "car": true,
+      "via": "Fly into Toronto, then drive"
     },
     "kingston-ontario": {
-      "hotel": [130, 320]
+      "hotel": [130, 320],
+      "land": [60, 130],
+      "via": "Train from Toronto or Montreal"
     },
     "tobermory": {
-      "hotel": [150, 330]
+      "hotel": [150, 330],
+      "car": true,
+      "via": "Fly into Toronto, then drive"
     },
     "huntsville-algonquin": {
-      "hotel": [140, 280]
+      "hotel": [140, 280],
+      "car": true,
+      "via": "Fly into Toronto, then drive"
     },
     "mont-tremblant": {
-      "hotel": [170, 340]
+      "hotel": [170, 340],
+      "land": [60, 120],
+      "via": "Shuttle from Montreal"
     },
     "charlottetown": {
-      "hotel": [140, 350]
+      "hotel": [140, 350],
+      "hop": [60, 180],
+      "via": "Often via Toronto, Montreal or Halifax",
+      "car": true
     },
     "wolfville": {
-      "hotel": [130, 300]
+      "hotel": [130, 300],
+      "car": true,
+      "via": "Fly into Halifax, then drive"
     },
     "drumheller": {
-      "hotel": [110, 260]
+      "hotel": [110, 260],
+      "car": true,
+      "via": "Fly into Calgary, then drive"
     },
     "gimli": {
-      "hotel": [120, 240]
+      "hotel": [120, 240],
+      "car": true,
+      "via": "Fly into Winnipeg, then drive"
     }
   },
   "sources": [
@@ -2397,6 +2951,14 @@
     {
       "name": "Google Flights: cheapest times to book and fly",
       "url": "https://www.google.com/travel/flights/booking-guide"
+    },
+    {
+      "name": "Kayak typical round-trip fares, such as Arusha to the Serengeti",
+      "url": "https://www.kayak.com/flight-routes/Arusha-ARK/Seronera-SEU"
+    },
+    {
+      "name": "Trading Economics petrol prices by country",
+      "url": "https://tradingeconomics.com/country-list/gasoline-prices"
     }
   ],
   "seasonAbout": "Each city's months are rated L (low), S (shoulder), H (high) or P (peak) for hotel demand, from tourism-board calendars, school holidays, festivals and typical hotel price swings. A city's hotel numbers are its year-round average; the month factors are rescaled so they average 1 across the year.",

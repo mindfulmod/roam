@@ -47,6 +47,8 @@ if (fx.asOf) {
 }
 // A currency the weekly refresh leaves out (no source, or held for a big jump) keeps its fixed rate:
 // the boliviano stayed 70% too dear for weeks that way. Someone has to look and date it.
+for (const { country } of costs.origins)
+  if (!(costs.drive.fuel[country] > 0)) err(`costs.json drive.fuel: no pump price for ${country}`);
 for (const k of Object.keys(costs.fx)) {
   if (k === 'USD' || fx.rates?.[k]) continue;
   const hand = costs.fxHand?.[k];
@@ -157,6 +159,15 @@ for (const id of meta.cityOrder) {
   if (!REGIONS.includes(c.region)) err(`${id}: unknown region ${c.region}`);
   if (!costs.fx[c.currency]) err(`${id}: no exchange rate for ${c.currency}`);
   if (!costs.cities[id]?.hotel) err(`${id}: no hotel estimate in costs.json`);
+  // Getting there past the big airport (docs/prices.md): a round trip for one person, in US$.
+  const { hop, land, via, air, rough } = costs.cities[id] || {},
+    more = hop || land;
+  if (hop && land) err(`${id}: hop and land are the same stretch; keep one`);
+  if (more && !(more[0] >= 10 && more[1] > more[0] && more[1] <= 1000))
+    err(`${id}: ${hop ? 'hop' : 'land'} [${more}] must be US$ there and back, low then high`);
+  if (more && !via) err(`${id}: say how you get there (via) beside its hop or land`);
+  if (air && !hop) err(`${id}: air needs the hop it always costs`);
+  if (rough && !land) err(`${id}: rough needs the land price it always costs`);
   if (!/^[LSHP]{12}$/.test(costs.seasons[id] || '')) err(`${id}: no seasons in costs.json`);
   if (!(Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180)) err(`${id}: bad coordinates`);
   for (const x of c.connections || [])
