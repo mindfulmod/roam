@@ -61,6 +61,7 @@ const [app] = await lint('script', {
   OWN_FILE: 'readonly',
   LAND: 'readonly',
   LAND_FROM: 'readonly',
+  LAND_INK: 'readonly',
   STAY_CITIES: 'readonly',
   WARM_HI: 'readonly',
   ADVISED: 'readonly',

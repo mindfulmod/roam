@@ -147,7 +147,7 @@ const loadOwn = () =>
       );
 // Feed, profiles, stories and signing in draw without the code of cities and trips. Signed in, the
 // first four hold only what friends wrote and place names; signed out, the sample carries its own words.
-const OWN_PAGES = ['feed', 'me', 'people', 'account'];
+const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those that use both.
@@ -160,6 +160,7 @@ const LATE_MAP_PAGES = [
   'trip',
   't',
   'feed',
+  'passport',
   'join',
   'welcome',
   'signin',
@@ -189,6 +190,8 @@ for (const type of ['click', 'submit', 'change'])
       const t = e.target,
         action = t.closest('[data-action]')?.dataset.action;
       if (action && ownPage() && OWN_TAP.test(action)) return;
+      // Turning a page of the passport needs nothing more.
+      if (t.closest('[data-psp]')) return;
       if (
         type === 'click' &&
         !action &&
@@ -338,6 +341,8 @@ function mergeMore(m) {
 }
 // Places or words have arrived: whatever is already typed looks again.
 function typedAgain() {
+  // The names people use for a city ("المدينة المنورة") come with the words: read them again.
+  cityCalls = null;
   // A map already being searched looks through the new words too.
   if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
   // Adding a city, typed by its own name ("Roma"): look again.
@@ -345,6 +350,17 @@ function typedAgain() {
   if (adding?.value) adding.dispatchEvent(new Event('input', { bubbles: true }));
   const q = $('#browse-search')?.value;
   if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
+}
+// Typed at home while a city is still on its way: look again once its own places are here, not only
+// when everyone's are.
+function typedEarly() {
+  const due = Object.values(cityLoads).filter((j) => !j.done);
+  if (placesDone || !due.length) return;
+  Promise.allSettled(due.map((j) => j.p)).then(() => {
+    if (placesDone || !codeDone) return;
+    searchIndex = null;
+    typedAgain();
+  });
 }
 const loadCities = (ids) => Promise.all([...new Set(ids)].filter(validCity).map(loadCity));
 // Runs `then` at once when the cities are here (returns true). Otherwise fetches them, shows

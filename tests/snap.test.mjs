@@ -75,7 +75,8 @@ test('today: a photo that fits no stop asks where, with places as pictures, in o
     opts.every((id) => id.startsWith('kyoto-')),
     `options outside Kyoto: ${opts}`,
   );
-  assert.ok(await page.$('.sn-peek img.tl-photo[src]'), 'the photo is not shown');
+  // The photo is read back from the phone's store, so it shows a moment after the sheet does.
+  await page.waitForSelector('.sn-peek img.tl-photo[src]', { state: 'attached' });
   const pick = opts[0];
   await page.click(`.sn-opt[data-id="${pick}"]`);
   await page.waitForFunction(() => document.querySelectorAll('.sn-row .sn-shot').length === 1);

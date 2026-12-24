@@ -972,6 +972,7 @@ const CSS_FILES = [
   ['src/kit.css', 'late'],
   ['src/story.css', 'own'],
   ['src/social.css', 'late'],
+  ['src/passport.css', 'late'],
   ['src/feed.css', 'own'],
   ['src/log.css', 'late'],
   ['src/edit.css', 'own'],
@@ -1157,6 +1158,10 @@ const leafletFile = single ? '' : `leaflet.${hash(leafletJs)}.js`;
 // so the first visit does not download them; the single file keeps them in the one script.
 const lateConsts = {
   late: [
+    // What each country's pattern is drawn from, for its own page (src/country.js) and its page in
+    // the passport (src/passport.js), whose stamps take the pattern's inks.
+    `const LAND_FROM = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.from])))};`,
+    `const LAND_INK = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.inks])))};`,
     `const WEEKEND = ${JSON.stringify(Object.fromEntries(DATA.costs.origins.map((o) => [o.id, weekendOf(o)])))};`,
     // Sleep well (src/sleep.js): air con, the dawn call, late streets, city sounds, sources.
     `const SLEEP = ${JSON.stringify({ ...sleep, about: undefined })};`,
@@ -1185,8 +1190,6 @@ const lateConsts = {
           .map(([n, k]) => [n, k.advisory[0]]),
       ),
     )};`,
-    // What each country's pattern is drawn from, for the foot of its own page (src/country.js).
-    `const LAND_FROM = ${JSON.stringify(Object.fromEntries(Object.entries(lands).map(([n, p]) => [n, p.from])))};`,
     // Countries a Canadian passport enters without a visa, for "no visa" (src/wishes.js).
     `const EASY_ENTRY = ${JSON.stringify(
       Object.entries(entry.countries)

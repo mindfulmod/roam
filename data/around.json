@@ -3743,11 +3743,15 @@
       "url": "https://en.wikivoyage.org/wiki/Montego_Bay#Get_around"
     },
     "nassau": {
-      "pay": [["cash", "US or Bahamian dollars, small notes"]],
+      "pay": [
+        ["cash", "Exact change on jitney buses"],
+        ["cash", "Cash for taxis: not all take cards"]
+      ],
       "apps": [["Google Maps", "map"]],
-      "tip": "Jitney buses link downtown and Cable Beach by day only. After dark, take a taxi.",
+      "tip": "Jitneys link downtown and Cable Beach: you pay as you get off. A water taxi crosses to Paradise Island in about 10 min.",
       "url": "https://en.wikivoyage.org/wiki/Nassau#Get_around",
-      "src": "https://nassaulpia.com/to-from/taxis"
+      "src": "https://nassaulpia.com/to-from/taxis",
+      "ride": [1.5, 1.5]
     },
     "playa-del-carmen": {
       "pay": [["cash", "Pesos for colectivos and taxis"]],
@@ -4074,17 +4078,90 @@
       "src": "https://www.mauicounty.gov/605/Bus-Service-Information"
     },
     "gyeongju": {
+      "pay": [["ic", "T-money card on buses"]],
+      "apps": [
+        ["Naver Map", "map"],
+        ["KakaoMap", "map"]
+      ],
+      "tip": "Buses 10 and 11 run one loop past the main sights and Bulguksa, about every 20 min. Taxis use the meter.",
+      "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_around"
+    },
+    "guadalajara": {
       "pay": [
-        ["ic", "T-money card on buses"],
-        ["tap", "Bank card in taxis"]
+        ["ic", "Transport card for trains and buses"],
+        ["cash", "Coins: no change is given"]
       ],
       "apps": [
         ["Google Maps", "map"],
-        ["Kakao T", "taxi"]
+        ["Uber", "taxi"]
       ],
-      "tip": "The tombs and palace pond are flat: hire a bike. Buses 10 and 11 go to Bulguksa.",
-      "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_around",
-      "rough": true
+      "tip": "The light rail and buses take the same card. Trains stop around 11 pm. Buses to Tequila leave from the old bus station.",
+      "url": "https://en.wikivoyage.org/wiki/Guadalajara#Get_around"
+    },
+    "havana": {
+      "pay": [["cash", "Small notes for taxis and buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Walking is the best way to see Old Havana. Agree every taxi fare first. At night, keep to lit streets such as the Malecón.",
+      "url": "https://en.wikivoyage.org/wiki/Havana#Get_around"
+    },
+    "suzhou": {
+      "pay": [["cash", "Metro rides start at ¥2"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Metro line 4 runs down through the old town. Few taxi drivers speak English: show your hotel’s card or the name in Chinese.",
+      "url": "https://en.wikivoyage.org/wiki/Suzhou#Get_around"
+    },
+    "durban": {
+      "pay": [
+        ["cash", "Exact coins on the People Mover bus"],
+        ["app", "Uber: pay in the app"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"]
+      ],
+      "tip": "The People Mover bus runs along the beachfront and through the centre by day. After dark, take an Uber, even for a short hop.",
+      "url": "https://en.wikivoyage.org/wiki/Durban#Get_around"
+    },
+    "udaipur": {
+      "pay": [
+        ["cash", "Small notes for tuk-tuks"],
+        ["app", "Ola or Uber: no haggling"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Ola", "taxi"]
+      ],
+      "tip": "The old city is best on foot: its lanes are too tight for cars. Take a cab up to the Monsoon Palace.",
+      "url": "https://en.wikivoyage.org/wiki/Udaipur#Get_around"
+    },
+    "key-west": {
+      "pay": [["app", "Uber or Lyft: pay in the app"]],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Uber", "taxi"],
+        ["Lyft", "taxi"]
+      ],
+      "tip": "Walk or hire a bike. Parking is scarce and dear, so leave a big car behind.",
+      "url": "https://en.wikivoyage.org/wiki/Key_West#Get_around"
+    },
+    "rovaniemi": {
+      "pay": [["pass", "24-hour bus ticket: good for the Village"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Bus 8 runs from the railway station through the centre to Santa Claus Village. One ticket lasts an hour, with changes.",
+      "url": "https://en.wikivoyage.org/wiki/Rovaniemi#Get_around"
+    },
+    "fethiye": {
+      "pay": [["cash", "Lira on dolmuş minibuses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "Dolmuş minibuses run to Ölüdeniz until about 11 pm. For a taxi, check the price before you get in.",
+      "url": "https://en.wikivoyage.org/wiki/Fethiye#Get_around"
+    },
+    "hallstatt": {
+      "pay": [["cash", "Carry euros for the ferry and buses"]],
+      "apps": [["Google Maps", "map"]],
+      "tip": "The village is for walking: end to end takes about half an hour. Cars park at the edge, not in the centre.",
+      "url": "https://en.wikivoyage.org/wiki/Hallstatt#Get_around"
     }
   }
 }
