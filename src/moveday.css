@@ -104,3 +104,35 @@
 .tv-seats {
   margin-bottom: 4px;
 }
+
+/* By day or by night, and what a free day before a night ride can still hold. */
+.tv-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-basis: 100%;
+  margin: 8px 0 4px;
+}
+.tv-pick small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.tv-pick small .icon {
+  width: 16px;
+  height: 16px;
+}
+.tv-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.tv-left > small {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--muted);
+}

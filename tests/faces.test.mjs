@@ -16,7 +16,13 @@ after(async () => {
   server?.close();
 });
 const LATER = Math.floor(Date.parse('2031-01-01') / 1000);
-const paths = (page, sel) => page.locator(`${sel} svg path`).count();
+// A face is drawn in place until its picture is ready, then shown as that picture.
+const faceShows = (page, sel) =>
+  page.waitForFunction((s) => {
+    const e = document.querySelector(s + ' .st-avatar') || document.querySelector(s);
+    if (!e || e.querySelector('i')) return false;
+    return e.style.backgroundImage.includes('blob:') || e.querySelectorAll('svg path').length > 5;
+  }, sel);
 
 test('every part of every avatar draws, and a code that is not one never does', async () => {
   const page = await openApp(browser, origin, { hash: '#/me' });
@@ -86,14 +92,14 @@ test('making your own: person, animal or initial, kept on this phone and shown a
   await page.waitForSelector('.modal-backdrop', { state: 'detached' });
   const kept = () => page.evaluate(() => fcOwn());
   assert.match(await kept(), /^a\.4\./);
-  assert.ok((await paths(page, '.fc-mine')) > 5, 'the profile still shows the old avatar');
+  await faceShows(page, '.fc-mine');
   await page.reload();
   await page.waitForSelector('.fc-mine');
   assert.match(await kept(), /^a\.4\./);
   await page.click('.fc-mine');
   await page.click('[data-kind="s"]');
   await page.click('[data-action="fc-save"]');
-  await page.waitForFunction(() => document.querySelector('.fc-mine text')?.textContent === 'A');
+  await page.waitForFunction(() => document.querySelector('.fc-mine i')?.textContent === 'A');
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
@@ -142,15 +148,12 @@ test('signed in: yours is saved to your account, friends see it, and signing out
     session: { ...fake.sessionFor(alex), expires_at: LATER },
   });
   const friend = (id) => `.soc-friend [data-av="${id}"]`;
-  await page.waitForFunction(
-    (s) => document.querySelectorAll(s + ' svg path').length > 5,
-    friend(sam),
-  );
+  await faceShows(page, friend(sam));
   // What is not a code is never drawn: Jo keeps the stone.
-  assert.equal(await page.locator(`${friend(jo)} text`).textContent(), 'J');
+  assert.equal(await page.locator(`${friend(jo)} i`).textContent(), 'J');
   assert.equal(await page.evaluate(() => window.__hacked), undefined);
   await go(page, '#/me');
-  await page.waitForSelector('.fc-mine text');
+  await page.waitForSelector('.fc-mine i');
   await page.click('.fc-mine');
   await page.click('[data-kind="a"]');
   await page.click('.fc-opt[aria-label="Penguin"]');
@@ -158,9 +161,35 @@ test('signed in: yours is saved to your account, friends see it, and signing out
   await page.waitForSelector('.modal-backdrop', { state: 'detached' });
   assert.match(fake.profiles.get(alex).face, /^a\.9\./);
   // The one in the header changes with it.
-  assert.ok((await paths(page, '.me-link')) > 5);
+  await faceShows(page, '.me-link');
   await page.evaluate(() => bkSignOut());
   assert.equal(await page.evaluate(() => localStorage.getItem('tandem-faces-v1')), null);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('the feed shows each face as one ready picture, small ones without the fine marks', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.waitForFunction(
+    () => typeof fcPics !== 'undefined' && fcPics.size && [...fcPics.values()].every(Boolean),
+  );
+  await go(page, '#/feed');
+  await page.waitForSelector('.soc-item .st-avatar');
+  const r = await page.evaluate(() => {
+    const all = [...document.querySelectorAll('.soc-feed .st-avatar:not(.fc-free)')];
+    return {
+      faces: all.length,
+      parts: document.querySelectorAll('.soc-feed .st-avatar *').length,
+      shown: all.filter((e) => e.style.backgroundImage.includes('blob:')).length,
+    };
+  });
+  assert.ok(r.faces > 20);
+  assert.equal(r.shown, r.faces, 'a face was drawn in place though its picture was ready');
+  assert.equal(r.parts, 0, 'faces are built from shapes on the page again: this slows the feed');
+  const small = await page.evaluate(
+    () => [...fcPics.keys()].filter((k) => k.endsWith(' tiny')).length > 0,
+  );
+  assert.ok(small, 'no simpler drawing for the smallest size');
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

@@ -105,6 +105,13 @@ function suIdeas(p) {
       text: 'Simpler stays and meals',
       plan: suIf({ budget: { ...B(), style: 'thrifty' } }),
     });
+  if (S.people === 1 && B().style === 'thrifty')
+    add({
+      id: 'su-bed',
+      ico: 'moon',
+      text: 'Hostel beds, not your own room',
+      plan: suIf({ budget: { ...B(), style: 'hostel' } }),
+    });
   const long = [...S.trip].sort((a, b) => tfDays(b) - tfDays(a))[0];
   if (!fixed && tfDays(long) > 2)
     add({
@@ -320,6 +327,10 @@ document.addEventListener('click', (e) => {
   else if (a === 'su-style')
     suChange('Priced with simpler stays.', () => {
       B().style = 'thrifty';
+    });
+  else if (a === 'su-bed')
+    suChange('Priced with hostel beds.', () => {
+      B().style = 'hostel';
     });
   else if (a === 'su-day')
     suChange(`A day less in ${shortName(C[id])}.`, () => {

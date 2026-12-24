@@ -460,6 +460,8 @@ const defaultState = () => ({
   street: true,
   checklist: [],
   stays: {},
+  // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
+  nights: [],
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   // Small things spotted (src/spots.js): spot id -> the day it was found.
@@ -492,6 +494,7 @@ const PLAN_FIELDS = {
     with: '',
     checklist: [],
     stays: {},
+    nights: [],
     agreed: {},
     lodging: {},
     extra: {},
@@ -575,6 +578,9 @@ function cleanState(s) {
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
+  d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
+    .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
+    .slice(0, 60);
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
   d.saveup = cleanSaveup(s.saveup);
@@ -602,6 +608,7 @@ function planEmpty(s) {
     startDate: '',
     with: '',
     checklist: [],
+    nights: [],
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)

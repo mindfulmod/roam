@@ -109,3 +109,21 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
   way of that car park, and Go drives there.
 
 To add a drive: two city ids, minutes, the stops in order with minutes from the start, and a source.
+
+## Nights on the way, and islands
+
+Night trains and buses are in `data/moves.json` under `nights`: for each pair, the usual evening departure
+and minutes from each end (`go`), the fare where one is published, and the page it comes from.
+
+- **By day or by night** is a choice under that hop on the Trip tab, kept in `S.nights` as `"from>to"`. An
+  evening ticket for that date turns the night on by itself. A connection of ours that already goes
+  overnight counts as one too.
+- The travel day is then a full day where you are, without the bags (`night` in `rdDayList()`, not `to`).
+  The next day starts on board: "On the way", then "Drop your bags". The list of days keeps its length;
+  one hotel night goes.
+- Before a time is typed in, the usual one is shown as usual, never as yours.
+- **Islands**: `isle` in `data/costs.json` says a city is reached by `boat`, by `air`, or by `both`, so no
+  train or drive is offered. A place on an islet of its own has `reach.by: "ship"` in its city file and is
+  never a walk. Those minutes, and the ferry to the airport for Koh Tao and Koh Phangan, are our own
+  estimates.
+- **Alone**: "Let someone know" says the ride and when it gets in, on the evening and until you are there.

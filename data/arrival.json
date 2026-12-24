@@ -9361,15 +9361,20 @@
               "by": "car",
               "to": "Jonker Street, old town",
               "min": [10, 20],
-              "line": "Grab",
+              "line": "Grab or taxi",
               "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Near the old town",
+              "min": [20, 20],
+              "note": "Only about every 2 hours"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Malacca#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Sentral-Melaka-Terminal/Jonker-Walk"
         }
       ],
-      "watch": "Coaches from Kuala Lumpur stop here, not in the old town. Weekend traffic near Jonker Street is slow."
+      "watch": "Coaches from Kuala Lumpur stop here, about 4 km from the old town."
     },
     "punta-cana": {
       "hubs": [
@@ -9662,20 +9667,20 @@
               "by": "tram",
               "to": "Korenmarkt, old town",
               "min": [10, 15],
-              "easy": true
+              "easy": true,
+              "line": "Tram 1"
             },
             {
               "by": "walk",
               "to": "Old town",
-              "min": [25, 35],
+              "min": [25, 30],
               "cost": [0, 0]
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Ghent#Get_in",
-          "rough": true
+          "url": "https://www.thetraveler.org/getting-to-ghent-and-getting-around-transport-guide-2026/"
         }
       ],
-      "watch": "The main station is south of the old town. Dampoort station, on some routes, is a little nearer."
+      "watch": "The main station is about 2.5 km south of the old town. Dampoort station is smaller but nearer."
     },
     "tunis": {
       "hubs": [
@@ -9742,14 +9747,14 @@
           "ways": [
             {
               "by": "walk",
-              "to": "St Patrick’s Street",
-              "min": [15, 20],
+              "to": "City centre",
+              "min": [10, 15],
               "cost": [0, 0],
-              "easy": true
+              "easy": true,
+              "note": "About 500 m"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Cork#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Cork#Get_in"
         }
       ],
       "card": "A Leap card costs less than cash. Tap once, when you get on."
@@ -9783,15 +9788,21 @@
           "kind": "air",
           "ways": [
             {
-              "by": "car",
+              "by": "bus",
+              "to": "Olbia centre",
+              "min": [15, 15],
+              "line": "Bus 2 or 10",
+              "easy": true,
+              "note": "About every 30 min; buy at the Info Point"
+            },
+            {
+              "by": "taxi",
               "to": "Olbia centre",
               "min": [10, 15],
-              "line": "Hire car or taxi",
-              "easy": true
+              "note": "Official taxis only; more at night"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Olbia#Get_in",
-          "rough": true
+          "url": "https://www.cestee.com/airport/olbia-olb/transport"
         },
         {
           "code": "AHO",
@@ -9799,15 +9810,15 @@
           "kind": "air",
           "ways": [
             {
-              "by": "car",
-              "to": "Alghero old town",
-              "min": [15, 20],
-              "line": "Hire car or taxi",
-              "easy": true
+              "by": "bus",
+              "to": "Alghero, Via Catalogna",
+              "min": [20, 20],
+              "line": "ALFA bus",
+              "easy": true,
+              "note": "About every hour; buy at the machine in arrivals"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Alghero#Get_in",
-          "rough": true
+          "url": "https://www.cestee.com/airport/alghero-aho/transport"
         }
       ],
       "watch": "The island is big. Cagliari is for the south, Olbia for the north-east and Alghero for the north-west."
@@ -10009,7 +10020,7 @@
           "rough": true
         }
       ],
-      "watch": "The Circumvesuviana train from Naples is slow and packed, with no space for bags. Watch your pockets."
+      "watch": "The Circumvesuviana train from Naples gets very crowded in summer, until the stop at Pompeii."
     },
     "lecce": {
       "hubs": [
@@ -10132,22 +10143,16 @@
             {
               "by": "train",
               "to": "Riomaggiore, the first village",
-              "min": [8, 10],
+              "min": [9, 9],
               "line": "Cinque Terre Express",
-              "easy": true
-            },
-            {
-              "by": "train",
-              "to": "Monterosso, the last village",
-              "min": [20, 30],
-              "line": "Cinque Terre Express"
+              "easy": true,
+              "note": "About every 20 min, then on to the other four"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Cinque_Terre#Get_in",
-          "rough": true
+          "url": "https://www.cinqueterre.eu.com/en/train-timetable"
         }
       ],
-      "watch": "Check that your train stops at your village: fast ones do not. Bring small bags, as there are many steps."
+      "watch": "Corniglia sits 365 steps above its station. A small bus runs up from the platform: take it if you have bags."
     },
     "interlaken": {
       "hubs": [
@@ -10179,11 +10184,10 @@
               "easy": true
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_in"
         }
       ],
-      "watch": "Two stations: West for the town and Lake Thun boats, Ost for the mountain trains."
+      "watch": "West is in the town centre, with boats on Lake Thun. Ost has the mountain trains, and boats on Lake Brienz."
     },
     "zermatt": {
       "hubs": [
@@ -10197,11 +10201,10 @@
               "min": [12, 12],
               "line": "Zermatt Shuttle",
               "easy": true,
-              "note": "Cars stop here: park, then ride"
+              "note": "Every 20 min. Cars stop here: park, then ride"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_in",
-          "rough": true
+          "url": "https://zermatt.swiss/en/plan-book/arrival"
         },
         {
           "name": "Zermatt station",
@@ -10212,12 +10215,10 @@
               "to": "Bahnhofstrasse",
               "min": [2, 10],
               "cost": [0, 0],
-              "easy": true,
-              "note": "Many hotels send an electric cart: ask"
+              "easy": true
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_in",
-          "rough": true
+          "url": "https://zermatt.swiss/en/plan-book/arrival"
         }
       ]
     },
@@ -10243,8 +10244,7 @@
               "note": "No meter: agree the fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Luxor#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Luxor#Get_in"
         },
         {
           "name": "Luxor station",
@@ -10262,7 +10262,7 @@
           "rough": true
         }
       ],
-      "watch": "Fares rise often here, so we show none: check them on the day. West bank hotels: ask for a pick-up, as the road bridge is well south."
+      "watch": "Fares rise often here, so we show none: check them on the day."
     },
     "hurghada": {
       "hubs": [
@@ -10283,14 +10283,13 @@
               "by": "taxi",
               "to": "Sakkala or the marina",
               "min": [10, 20],
-              "note": "Agree the fare first"
+              "note": "No airport bus. Agree the full fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_in"
         }
       ],
-      "watch": "Fares rise often here, so we show none: check them on the day. El Gouna and Makadi Bay are longer drives than the town."
+      "watch": "Fares rise often here, so we show none: check them on the day. El Gouna and Makadi Bay are 20–30 km from town."
     },
     "sharm-el-sheikh": {
       "hubs": [
@@ -10305,17 +10304,16 @@
               "min": [10, 35],
               "line": "Hotel transfer",
               "easy": true,
-              "note": "Book it before you fly"
+              "note": "Ask your hotel to send a car"
             },
             {
               "by": "taxi",
               "to": "Naama Bay",
-              "min": [15, 20],
-              "note": "Agree the fare first"
+              "min": [10, 20],
+              "note": "Forget the meter: agree the fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_in"
         }
       ],
       "watch": "Fares rise often here, so we show none: check them on the day. Read your government’s advice for Sinai before you book trips inland."
@@ -10329,21 +10327,19 @@
           "ways": [
             {
               "by": "bus",
-              "to": "Bodrum bus station",
-              "min": [45, 60],
-              "line": "Airport bus",
+              "to": "Bodrum bus station, Torba",
+              "min": [45, 45],
+              "line": "Muttaş bus",
               "easy": true,
-              "note": "Timed to flights"
+              "note": "Follows the flights. Pay the driver, cash or card"
             },
             {
               "by": "taxi",
               "to": "Bodrum centre",
-              "min": [35, 50],
-              "note": "On the meter"
+              "min": [35, 50]
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Bodrum#Get_in",
-          "rough": true
+          "url": "https://www.cestee.com/airport/bodrum-bjv/transport"
         },
         {
           "name": "Bodrum ferry port",
@@ -10361,7 +10357,7 @@
           "rough": true
         }
       ],
-      "watch": "Fares rise often here, so we show none: check them on the day. Ask for the taxi meter."
+      "watch": "Fares rise often here, so we show none: check them on the day. The bus station is outside the old town: go on by dolmuş or taxi."
     },
     "goreme": {
       "hubs": [
@@ -10412,7 +10408,7 @@
               "by": "bus",
               "to": "Old town and the castle train",
               "min": [10, 20],
-              "line": "Bus 33",
+              "line": "Bus 32 or 33",
               "easy": true
             },
             {
@@ -10437,9 +10433,10 @@
             {
               "by": "bus",
               "to": "Jiufen Old Street",
-              "min": [15, 25],
-              "line": "Bus 788 or 827",
-              "easy": true
+              "min": [15, 20],
+              "line": "Bus 788 or 1062",
+              "easy": true,
+              "note": "The stop is about 200 m from the station"
             },
             {
               "by": "taxi",
@@ -10448,12 +10445,11 @@
               "note": "Ask the fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_in"
         }
       ],
       "card": "An EasyCard from Taipei works all the way here.",
-      "watch": "Buses back to Taipei fill up after sunset. Leave a little early or go down to the train."
+      "watch": "Buses also run straight from Taipei: 1062 from Songshan station, or 965 from the west side. Allow 65–90 min."
     },
     "killarney": {
       "hubs": [
@@ -10502,7 +10498,7 @@
               "min": [45, 90],
               "line": "Tricycle, boat, e-trike",
               "easy": true,
-              "note": "Pay the port and island fees at the jetty"
+              "note": "Or walk 10 min to the jetty. Pay the port and island fees there"
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/Boracay#Get_in",
@@ -10601,15 +10597,21 @@
           "kind": "air",
           "ways": [
             {
+              "by": "bus",
+              "to": "Chora",
+              "min": [10, 15],
+              "line": "KTEL bus",
+              "easy": true,
+              "note": "About every 30 min"
+            },
+            {
               "by": "taxi",
               "to": "Chora",
               "min": [5, 10],
-              "easy": true,
-              "note": "Few taxis: ask your hotel to fetch you"
+              "note": "About 3 km. Ask the fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Naxos#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Naxos#Get_in"
         }
       ],
       "watch": "Strong summer winds can stop ferries. Leave a day spare before your flight home."

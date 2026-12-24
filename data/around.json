@@ -3757,9 +3757,8 @@
     "playa-del-carmen": {
       "pay": [["cash", "Pesos for colectivos and taxis"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "Fifth Avenue has no cars. Colectivo vans run along the highway to Tulum and the cenotes. Agree taxi fares first.",
-      "url": "https://en.wikivoyage.org/wiki/Playa_del_Carmen#Get_around",
-      "rough": true
+      "tip": "Fifth Avenue has no cars. Colectivo vans to Tulum leave from Calle 2, about every 10 min.",
+      "url": "https://en.wikivoyage.org/wiki/Playa_del_Carmen#Get_around"
     },
     "los-cabos": {
       "pay": [
@@ -3820,14 +3819,13 @@
       "rough": true
     },
     "ghent": {
-      "pay": [["tap", "Bank card tap on trams and buses"]],
-      "apps": [
-        ["Google Maps", "map"],
-        ["Uber", "taxi"]
+      "pay": [
+        ["app", "De Lijn app for trams and buses"],
+        ["cash", "Or buy at machines and Lijnwinkel shops"]
       ],
-      "tip": "The old town is closed to most cars and easy on foot. Watch for bikes and tram tracks.",
-      "url": "https://en.wikivoyage.org/wiki/Ghent#Get_around",
-      "rough": true
+      "apps": [["Google Maps", "map"]],
+      "tip": "The old town is small and mostly car-free. Buy tram tickets before you board.",
+      "url": "https://en.wikivoyage.org/wiki/Ghent#Get_around"
     },
     "tunis": {
       "pay": [
@@ -3848,14 +3846,9 @@
         ["ic", "Leap card, cheaper than cash"],
         ["cash", "Coins on buses"]
       ],
-      "apps": [
-        ["Google Maps", "map"],
-        ["FREENOW", "taxi"],
-        ["Uber", "taxi"]
-      ],
-      "tip": "The centre is a walk. Trains go to Cobh, and buses to Blarney and Kinsale.",
-      "url": "https://en.wikivoyage.org/wiki/Cork#Get_around",
-      "rough": true
+      "apps": [["Google Maps", "map"]],
+      "tip": "The centre is a walk. Trains go to Cobh and bus 215 to Blarney. Bus 226 links the airport and Kinsale. Taxis use the meter.",
+      "url": "https://en.wikivoyage.org/wiki/Cork#Get_around"
     },
     "sardinia": {
       "pay": [["cash", "Coins for buses and beach parking"]],
@@ -3928,9 +3921,8 @@
     "chamonix": {
       "pay": [["pass", "Free buses and trains with a guest card"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "Your hotel gives you the guest card. The valley train and buses link every village and lift.",
-      "url": "https://en.wikivoyage.org/wiki/Chamonix#Get_around",
-      "rough": true
+      "tip": "Your hotel gives you the guest card. It covers trains and buses from Servoz to Vallorcine.",
+      "url": "https://en.wikivoyage.org/wiki/Chamonix#Get_around"
     },
     "whistler": {
       "pay": [["cash", "Exact coins on BC Transit buses"]],
@@ -3945,53 +3937,59 @@
     "cinque-terre": {
       "pay": [["pass", "Cinque Terre Train Card: trains + trails"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "Trains link the five villages in minutes. Boats run in calm weather, but skip Corniglia.",
-      "url": "https://en.wikivoyage.org/wiki/Cinque_Terre#Get_around",
-      "rough": true
+      "tip": "Trains link the five villages in minutes. Boats along the coast cost more but the view is worth it.",
+      "url": "https://en.wikivoyage.org/wiki/Cinque_Terre#Get_around"
     },
     "interlaken": {
       "pay": [
-        ["pass", "Guest card: free local buses"],
-        ["app", "SBB app for every train and boat"]
+        ["pass", "Guest card: free travel in town"],
+        ["app", "SBB app for trains"]
       ],
       "apps": [["Google Maps", "map"]],
-      "tip": "Hotels give you the guest card. Pick a mountain by the morning webcams, not the forecast.",
-      "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_around",
-      "rough": true
+      "tip": "Your hotel gives you the guest card. The town is small enough to walk or cycle.",
+      "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_around"
     },
     "zermatt": {
-      "pay": [["tap", "Bank card for lifts and trains"]],
+      "pay": [["pass", "The electric buses are free"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "No petrol cars here. Walk, or take the small electric buses to the lifts.",
+      "tip": "No cars in the village. Walk, take the free electric bus to the lifts, or call an electric taxi.",
       "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_around",
-      "rough": true
+      "src": "https://zermatt.swiss/en/plan-book/arrival"
     },
     "luxor": {
-      "pay": [["cash", "Small notes for taxis, ferry and tips"]],
-      "apps": [["Google Maps", "map"]],
-      "tip": "A small public ferry crosses to the west bank. Hire a driver there for the tombs and temples.",
-      "url": "https://en.wikivoyage.org/wiki/Luxor#Get_around",
-      "rough": true
+      "pay": [
+        ["cash", "Small notes for taxis, ferry and tips"],
+        ["app", "Careem: pay by card"]
+      ],
+      "apps": [
+        ["Google Maps", "map"],
+        ["Careem", "taxi"],
+        ["InDrive", "taxi"]
+      ],
+      "tip": "A small public ferry crosses to the west bank. Taxis have no meters: agree the fare first.",
+      "url": "https://en.wikivoyage.org/wiki/Luxor#Get_around"
     },
     "hurghada": {
       "pay": [["cash", "Small notes for taxis and minibuses"]],
       "apps": [
         ["Google Maps", "map"],
+        ["Uber", "taxi"],
         ["Careem", "taxi"]
       ],
-      "tip": "The town is long and thin. Dive and boat trips usually fetch you from your hotel.",
-      "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_around",
-      "rough": true
+      "tip": "Minibuses run along the coast road: ask where they go before you get in. Agree taxi fares first.",
+      "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_around"
     },
     "sharm-el-sheikh": {
       "pay": [["cash", "Small notes for taxis and tips"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "Resorts are spread along the coast. Dive centres fetch you from your hotel.",
-      "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_around",
-      "rough": true
+      "tip": "Small shared minibuses run up and down the main road: wave one down. They do not go to the airport.",
+      "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_around"
     },
     "bodrum": {
-      "pay": [["cash", "Lira on dolmuş minibuses"]],
+      "pay": [
+        ["cash", "Lira on dolmuş minibuses"],
+        ["tap", "Bank card tap on the airport bus"]
+      ],
       "apps": [["Google Maps", "map"]],
       "tip": "Dolmuş minibuses go from the main bus station to every bay. The old town is a walk.",
       "url": "https://en.wikivoyage.org/wiki/Bodrum#Get_around",
@@ -4000,22 +3998,17 @@
     "goreme": {
       "pay": [["cash", "Lira on village buses"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "The village is a walk, and the valleys start at its edge. Buses go to Uçhisar, Avanos and Ürgüp.",
-      "url": "https://en.wikivoyage.org/wiki/Göreme#Get_around",
-      "rough": true
+      "tip": "The village is a walk, and the valleys start at its edge. Shared minibuses go to Ürgüp in about 10 min, and to Avanos.",
+      "url": "https://en.wikivoyage.org/wiki/Göreme#Get_around"
     },
     "heidelberg": {
       "pay": [
-        ["app", "VRN or DB app for tickets"],
-        ["cash", "Coins at the ticket machines"]
+        ["cash", "Cash or card at the ticket machines"],
+        ["pass", "HeidelbergCARD: rides and funicular"]
       ],
-      "apps": [
-        ["Google Maps", "map"],
-        ["Uber", "taxi"]
-      ],
+      "apps": [["Google Maps", "map"]],
       "tip": "The old town is one long walking street. The funicular goes up to the castle.",
-      "url": "https://en.wikivoyage.org/wiki/Heidelberg#Get_around",
-      "rough": true
+      "url": "https://en.wikivoyage.org/wiki/Heidelberg#Get_around"
     },
     "jiufen": {
       "pay": [
@@ -4024,8 +4017,7 @@
       ],
       "apps": [["Google Maps", "map"]],
       "tip": "The village is all steps. Bags are hard work: leave them in Taipei if you can.",
-      "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_around",
-      "rough": true
+      "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_around"
     },
     "killarney": {
       "pay": [
@@ -4052,11 +4044,10 @@
       "rough": true
     },
     "naxos": {
-      "pay": [["cash", "Buy bus tickets before you board"]],
+      "pay": [["cash", "Buy tickets at the machine, not on board"]],
       "apps": [["Google Maps", "map"]],
-      "tip": "Buses link Chora and the west beaches. Hire a car for the mountain villages.",
-      "url": "https://en.wikivoyage.org/wiki/Naxos#Get_around",
-      "rough": true
+      "tip": "Buses link Chora with the beaches and villages, but some villages get only 3 a day. Hire a car for the mountains.",
+      "url": "https://en.wikivoyage.org/wiki/Naxos#Get_around"
     },
     "tangier": {
       "pay": [["cash", "Small dirham notes for petit taxis"]],

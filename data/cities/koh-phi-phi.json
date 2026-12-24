@@ -76,6 +76,7 @@
   "items": [
     {
       "id": "koh-phi-phi-maya-bay",
+      "reach": { "by": "ship", "min": 30, "way": "longtail boat" },
       "name": "Maya Bay",
       "kind": "see",
       "lat": 7.67889,
@@ -179,6 +180,7 @@
     },
     {
       "id": "koh-phi-phi-pileh-lagoon",
+      "reach": { "by": "ship", "min": 25, "way": "longtail boat" },
       "name": "Pileh Lagoon",
       "kind": "see",
       "lat": 7.67889,
@@ -226,6 +228,7 @@
     },
     {
       "id": "koh-phi-phi-bamboo-island",
+      "reach": { "by": "ship", "min": 45, "way": "longtail boat" },
       "name": "Bamboo Island",
       "kind": "see",
       "lat": 7.8167,
