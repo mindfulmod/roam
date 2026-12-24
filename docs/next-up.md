@@ -114,6 +114,7 @@ A festival in a city's `events` may carry (`hdFest*` in `src/holidays.js`):
   days is named once, on your first day in it.
 - `usual: [first, last]`, the month-days a moving festival can fall on. In a year with no dates in `on`,
   Ready to go and the city page say "2028 dates not out yet". No day is ever marked on a guess.
+  Festivals that follow Easter are filled in ahead, since Easter's date is known.
 - `indoors: true` on a day when nobody may go out (Nyepi in Bali).
 
 A festival with `start` and `end` clashes with a day whose stops are over 25 km away, or fill the day,

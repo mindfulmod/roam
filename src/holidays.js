@@ -294,8 +294,8 @@ function hdFact(c) {
 function hdReadyRow() {
   const days = hdTripDays();
   if (!days.length) return null;
-  const hits = [],
-    seen = new Set();
+  let hits = [];
+  const seen = new Set();
   for (const { date, city } of days) {
     for (const f of hdFests(city, date))
       if (!seen.has(city.id + f.what)) {
@@ -321,6 +321,9 @@ function hdReadyRow() {
     ))
       hits.push({ date: q.date, city: C[id], q });
   }
+  // A festival that is also a big week (Holy Week in Seville) is said once, as the week.
+  const weeks = new Set(hits.filter((x) => x.s).map((x) => x.city.country + HD_SEASON[x.s.key][1]));
+  hits = hits.filter((x) => !x.f || !weeks.has(x.city.country + x.f.name));
   hits.sort((a, b) => a.date.localeCompare(b.date) || (a.s ? -1 : 1));
   const names = [
     ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : (x.f || x.q || x.h).name))),

@@ -40,6 +40,12 @@ test('a moving festival shows on the days announced for its year, and never on a
   assert.match(list[2], /13 Apr.*April Fair/);
   assert.doesNotMatch(list[0], /April Fair/);
   await done(page);
+  // Easter 2028 is known, so Holy Week has its days, said once in Ready to go.
+  page = await trip(seville('2028-04-12'));
+  assert.match((await cards(page))[0], /12 Apr.*Holy Week/);
+  const easter = await page.evaluate(() => hdReadyRow().more);
+  assert.equal(easter.match(/Holy Week/g).length, 1);
+  await done(page);
   // 2028 is not out: no day says so, Ready to go does.
   page = await trip(seville('2028-04-24'));
   list = await cards(page);
