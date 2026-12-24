@@ -102,7 +102,9 @@ test('a card nobody checked says so, and the way’s icon sits inside its circle
       o = by.getBoundingClientRect(),
       i = by.querySelector('.icon').getBoundingClientRect();
     return {
-      fine: [...document.querySelectorAll('.ar-fine, .mv-fine')].map((x) => x.textContent),
+      fine: [...document.querySelectorAll('.arrivecard .ar-fine, #qg-around .mv-fine')].map(
+        (x) => x.textContent,
+      ),
       inside: i.left >= o.left && i.right <= o.right,
     };
   });
