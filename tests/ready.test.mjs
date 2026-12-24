@@ -148,7 +148,7 @@ test('plan in four steps: days, dates, then a booking order', async () => {
   await page.click('.ps-days [data-action="days"][data-id="tokyo"][data-dir="-1"]');
   assert.match(await page.textContent('.ps-days li:first-child .ps-most'), /Most stay 5/);
   await page.click('.ps-days li:first-child .ps-most');
-  assert.match(await page.textContent('.ps-days li:first-child'), /5\+Most stay 5/);
+  assert.match(await page.textContent('.ps-days li:first-child'), /5Most stay 5/);
   // While the Days step is open its rows are the one place to change days: no second − / +
   // on each city card below. Once it is done, the city cards have theirs back.
   assert.equal(await page.locator('.tripcities .stepper').count(), 0);

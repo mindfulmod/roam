@@ -674,3 +674,22 @@ summary::marker {
 .sidepanel {
   background: var(--white);
 }
+
+/* What to pack hangs on arched tiles, drawn double like a sign. */
+.pk-tile {
+  border-color: color-mix(in srgb, var(--ink) 38%, transparent);
+  box-shadow:
+    inset 0 0 0 2.4px var(--white),
+    inset 0 0 0 3.4px color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.pk-tile::before {
+  z-index: 1;
+}
+
+/* Bars that show a stretch of a day end square, like a painted lane. */
+.jl-bar,
+.jl-seg,
+.hm-lane,
+.hm-seg {
+  border-radius: 5px;
+}
