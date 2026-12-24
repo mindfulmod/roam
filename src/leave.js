@@ -87,12 +87,21 @@ const lvBeThere = (c) => (lvAbroad(c) ? 180 : 120);
 function lvRides(c) {
   // A town with no airport of its own: the drive to one (src/roads.js).
   if (!c.arrive) return roReturn(roRides(c));
+  // A rental car goes to the airport with you, and half an hour goes to handing it back.
+  const drop = wnRents(c) ? 30 : 0;
   return (c.arrive.hubs || [])
     .filter((h) => h.kind === 'air')
     .map((hub) => {
       const ways = hub.ways.filter((w, i, xs) => !w.then && (xs.length === 1 || w.by !== 'walk')),
         way = ways.find((w) => w.easy) || ways[0];
       if (!way) return null;
+      const taxi = drop && ways.find((w) => w.by === 'taxi');
+      if (taxi)
+        return {
+          hub,
+          way: { by: 'car', line: 'Your rental car' },
+          min: taxi.min.map((m) => m + drop),
+        };
       // A way with a next leg takes that leg's time too.
       const next = hub.ways[hub.ways.indexOf(way) + 1],
         then = next?.then ? next : null,

@@ -56,22 +56,30 @@ const nuFive = (m) => Math.floor(m / 5) * 5;
 
 // About when a day's first stop is worth reaching: before the crowds, else by its best hour. Only
 // "about": nothing here is booked.
-function nuAbout(p) {
-  if (crEarly(p)) return S.gentle ? NU_FIRST.open : NU_FIRST[p.crowd.calm];
-  const r = timeRank(p);
-  // Any hour will do: a first stop at ten.
-  return r === 2 && !/lunch|midday/i.test(p.bestTime || '') ? 600 : DY_ABOUT[r];
+function nuAbout(p, day = tlToday()) {
+  const r = timeRank(p),
+    about = crEarly(p)
+      ? S.gentle
+        ? NU_FIRST.open
+        : NU_FIRST[p.crowd.calm]
+      : // Any hour will do: a first stop at ten.
+        r === 2 && !/lunch|midday/i.test(p.bestTime || '')
+        ? 600
+        : DY_ABOUT[r];
+  // Short winter days and winter opening hours (src/winter.js).
+  return wnAbout(p, about, day);
 }
 // "About 9 am · leave by 8:30 am", for a first stop with no time of its own: { about, leave }.
 // `until` is the next thing with a time, which the stop must not run into.
-function nuFirst(p, from, here, until = Infinity) {
+function nuFirst(p, from, here, until = Infinity, day = tlToday()) {
   if (!cityReady(p.cityId)) return {}; // its best hour is not here yet
   // Far out of town the road is the morning: when to set off, not a guess at when you get there.
   if (from && nuPoint(p) && nuFar(from, p, here) && timeRank(p) <= 2) {
-    const set = timeRank(p) === 0 && !S.gentle ? 420 : 480;
+    const set = wnSetOff(here, day, timeRank(p) === 0 && !S.gentle ? 420 : 480);
     return until < set + 2 * mvLeg(from, p, here).min + 60 ? {} : { leave: set, trip: true };
   }
-  const about = nuAbout(p),
+  // The morning after a night out for the lights starts late.
+  const about = Math.max(nuAbout(p, day), wnLateNight(day) ? 600 : 0),
     by = nuBy(about, from, nuPoint(p), here);
   return by == null || until < about + 60 ? {} : { about, leave: nuFive(by) };
 }
@@ -133,7 +141,9 @@ function nuTimed(dates, list, day, offset, from) {
       if (home.ride) ev.by = home.by;
       else ev.gate = home.by;
     } else if (t.kind === 'flight') {
-      Object.assign(ev, nuAir(at, d.city, d.to || d.city));
+      // Changing planes on the way: you are at the airport already.
+      if (out.some((e) => e.ticket?.kind === 'flight')) ev.way = 'change planes';
+      else Object.assign(ev, nuAir(at, d.city, d.to || d.city));
     } else if (p) {
       ev.go = p;
       ev.by = nuBy(at, start(p), p, here);
@@ -281,6 +291,16 @@ function nuPick(dates, now = new Date()) {
       quiet: true,
       end: true,
     };
+  // Home from a night out for the lights: the way back, not tomorrow's plan.
+  if (mins < 4 * 60 && wnLateNight(today) && stay && !done.includes(`late-${today}`))
+    return {
+      id: `late-${today}`,
+      title: `Back to ${S.stays[d.city.id]?.label || 'your stay'}`,
+      ico: 'moon',
+      go: stay,
+      way: '',
+      quiet: true,
+    };
   // On the train between two cities: when it gets in, and what comes then. Driving, you set off when
   // you like, so the road starts at the tick.
   const to = d.to || d.night,
@@ -292,7 +312,8 @@ function nuPick(dates, now = new Date()) {
       ? done.includes(drive) && out != null
         ? { id: drive, at: out, ico: 'car' }
         : null
-      : to && events.find(nuRide),
+      : // With a change on the way, the last one is the one that gets you there.
+        to && (events.findLast((e) => e.ico === 'plane') || events.find(nuRide)),
     road = `road-${today}`,
     there = ride && ride.at + nuRideMins(d);
   if (
@@ -541,7 +562,7 @@ function nuPick(dates, now = new Date()) {
         place: first.id,
         go: nuPoint(first),
         way: base && nuPoint(first) ? mvLegWords(mvLeg(base, first, then.city)) : '',
-        ...nuFirst(first, base, then.city, timed ? (timed.by ?? timed.at) - 1440 : Infinity),
+        ...nuFirst(first, base, then.city, timed ? (timed.by ?? timed.at) - 1440 : Infinity, iso),
         later: timed ? { ...timed, at: timed.at - 1440 } : null,
         far: true,
       }
@@ -564,7 +585,10 @@ const nuRideMins = (d) =>
     ? roDay(roDrive(d.city, d.to))
     : tvLeg(d.city, d.to || d.night)
       ? tvLeg(d.city, d.to || d.night).min[1]
-      : leg(d.city, d.to || d.night).minutes) || 60;
+      : leg(d.city, d.to || d.night).minutes || nuAirMins(d.city, d.to || d.night)) || 60;
+// A flight with no stored time: 800 km an hour, and half an hour to go up and come down.
+const nuAirMins = (a, b) =>
+  tvBy(a, b) === 'flight' ? Math.round(((hav(a, b) / 800) * 60 + 30) / 10) * 10 : 0;
 const nuArrived = (ride, there, mins, off) =>
   mins < 21 * 60 && (off || (ride ? mins >= there : mins >= 14 * 60));
 // The day's open stops as they are likely to happen: a stop with a time hours away lets the ones
@@ -608,7 +632,7 @@ function nuWords(e, mins = nuMins(tlNow())) {
             `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
             far && e.early && 'too early from here · go tonight, or ask for a later slot',
             !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
-            !e.early && e.by != null && e.at > mins && e.way,
+            !e.early && (e.by != null || e.way === 'change planes') && e.at > mins && e.way,
             e.gate != null &&
               e.at > mins &&
               `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),

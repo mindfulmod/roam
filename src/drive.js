@@ -171,7 +171,9 @@ function dvTodayHtml(c) {
 function dvTripCars() {
   return [...new Set(S.trip)]
     .map((id) => C[id])
-    .filter((c) => c?.drive && c.country !== dvHome() && dvCar(c) === 2 && !c.drive.hire);
+    .filter(
+      (c) => c?.drive && c.country !== dvHome() && (dvCar(c) === 2 || wnRents(c)) && !c.drive.hire,
+    );
 }
 
 // Ready to go: "Driving" with the licence for each country where the trip has a car city.

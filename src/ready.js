@@ -27,6 +27,8 @@ const RD_DUE = {
   pass: 14,
   insurance: 21,
   drive: 21,
+  wheels: 45,
+  lights: 45,
   medicine: 14,
   sleep: 7,
   room: 5,
@@ -338,6 +340,8 @@ function rdItems() {
   // Driving: licence and IDP for the trip's cities where a car helps (src/drive.js).
   const drive = dvReadyRow();
   if (drive) rows.push(drive);
+  // Days out of town, by tour or in a rental car; dark evenings for the northern lights (src/winter.js).
+  rows.push(...[wnReadyRow(), lnReadyRow()].filter(Boolean));
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));
@@ -585,7 +589,11 @@ function rdTodayHtml(dates) {
         ? `<details class="rd-arrive"${here.arrive && new Date().getHours() < 17 ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
         : '';
   // What matters at this hour leads; the rest waits, folded, in "More for today".
-  const { now, more } = rdMoment(here, d, i, dates.today, Boolean(arrive));
+  // Once the flight home has gone, the city's evening is somebody else's.
+  const flown = nuPick(dates)?.end,
+    { now, more } = flown
+      ? { now: hmTodayHtml(here, i, dates.today), more: [] }
+      : rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
   return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
@@ -630,6 +638,8 @@ function rdMoment(here, d, i, date, arriving) {
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
+    // Winter roads before a day out of town, and the evening before (src/winter.js).
+    put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
     // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
@@ -706,6 +716,9 @@ function rdMoment(here, d, i, date, arriving) {
     );
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
+  // Winter roads tomorrow, and tonight's sky where the northern lights show (src/winter.js).
+  put(eve, 'car', 'Roads', eve ? wnRoadHtml(here, rdDayList()[i + 1], tpShift(date, 1), true) : '');
+  put(h >= 12, 'star', 'Northern lights', lnTodayHtml(here, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).
   put(caMoved(), 'calendar', 'Calendar', caTodayHtml());
   // Shops shut tomorrow: buy water and snacks today (src/holidays.js).

@@ -88,7 +88,7 @@ const PK_RULES = [
   ['umbrella', 'umbrella', 'Folding umbrella', (w) => w.wet >= 7],
   ['rainjacket', 'umbrella', 'Rain jacket', (w) => w.wet >= 12 || (w.wet >= 8 && w.coolHi <= 15)],
   ['dryshoes', 'walk', 'Shoes that dry fast', (w) => w.wet >= 14],
-  ['grip', 'walk', 'Shoes with grip for ice', (w) => w.lo <= -3],
+  ['grip', 'walk', 'Shoes with grip for ice', (w) => w.lo <= -2],
 ];
 // City notes already covered by a weather row above, so the list never says it twice.
 const PK_SAME =
@@ -112,14 +112,20 @@ function pkPlaceRows(places) {
       (p) =>
         // A bakery "before hikes" is no hike.
         p.kind !== 'eat' &&
+        !p.night &&
         ((p.experienceTypes || []).includes('Adventure') ||
           /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`)),
     ),
     stairs = (p) =>
       !(p.experienceTypes || []).includes('Adventure') &&
       /\b(dome|tower|cathedral|basilica|church|belfry|minaret)\b/i.test(p.name),
-    beach = places.filter((p) =>
-      /\b(beach|snorkel|lagoon|swim)/i.test(`${p.name} ${p.summary || ''}`),
+    beach = places.filter(
+      (p) =>
+        !BC.noswim?.includes(p.id) &&
+        // In the cold a beach is for looking at; a warm lagoon is still a swim.
+        (p.cold ? /\blagoon/i : /\b(beach|snorkel|lagoon|swim)/i).test(
+          `${p.name} ${p.summary || ''}`,
+        ),
     );
   if (holy.length)
     rows.push({
@@ -222,7 +228,12 @@ function pkList() {
       1,
     );
   const places = rdDayList().flatMap((d) =>
-    (d.items || []).map((p) => ({ ...p, where: d.city.name, _c: d.city })),
+    (d.items || []).map((p) => ({
+      ...p,
+      where: d.city.name,
+      _c: d.city,
+      cold: stops.find((s) => s.c === d.city)?.w?.hi <= 8,
+    })),
   );
   const theirs = pkPlaceRows(places).map((r) =>
     r.why.length >= stops.length ? { ...r, why: [] } : r,

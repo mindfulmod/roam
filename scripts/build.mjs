@@ -273,6 +273,14 @@ const roofs = (await readJson('data/roof.json')).places;
 for (const c of cities)
   for (const it of c.items)
     if (roofs[it.id]) [it.roof, it.when] = [roofs[it.id][0], roofs[it.id][1].split(' ')];
+// Evenings, not days, and shorter winter hours (data/winter.json, src/winter.js).
+const winter = await readJson('data/winter.json');
+for (const c of cities)
+  for (const it of c.items) {
+    if (winter.night[it.id]) it.night = winter.night[it.id];
+    const h = winter.hours[it.id];
+    if (h) it.hoursIn = { m: h.m, open: h.open, shut: h.shut };
+  }
 // Crowds and queues at busy sights (data/crowd.json, src/crowd.js): how busy, calmest time, days
 // shut, a calmer place nearby.
 const crowds = (await readJson('data/crowd.json')).places;
@@ -783,6 +791,7 @@ const MORE_ITEM = [
   'roof',
   'when',
   'crowd',
+  'hoursIn',
   'legs',
   'step',
   'reach',
@@ -1022,6 +1031,7 @@ const CSS_FILES = [
   ['src/bag.css', true],
   ['src/wild.css', true],
   ['src/dusk.css', true],
+  ['src/winter.css', true],
   ['src/strike.css', true],
   ['src/hours.css', true],
   ['src/care.css', true],

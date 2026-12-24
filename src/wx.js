@@ -18,6 +18,7 @@ const WX_STORM = {
   typhoon: ['Typhoon', 'Typhoon season', 'A typhoon day'],
   hurricane: ['Hurricane', 'Hurricane season', 'A hurricane day'],
   cyclone: ['Cyclone', 'Cyclone season', 'A cyclone day'],
+  winter: ['Winter storms', 'Winter storms', 'A stormy winter day'],
   flash: ['Flash floods', 'Flash flood season', 'A stormy afternoon'],
 };
 const WX_SWAPS = 6; // cool places shown in a fold
@@ -138,7 +139,10 @@ function wxSay(c, months) {
     heat === 2 ? 'Very hot' : heat ? 'Hot' : '',
     cold === 2 ? 'Very cold' : cold ? 'Freezing' : '',
     wet && wet.wet.replace(/ \(.*\)$/, '').toLowerCase(),
-    storm && `${WX_STORM[storm.storm][0].toLowerCase()} ${storm.peak ? 'peak' : 'season'}`,
+    storm &&
+      (storm.storm === 'winter'
+        ? 'winter storms'
+        : `${WX_STORM[storm.storm][0].toLowerCase()} ${storm.peak ? 'peak' : 'season'}`),
   ].filter(Boolean);
   return bits.join(' · ').replace(/^./, (x) => x.toUpperCase()) || 'Calm';
 }
@@ -341,19 +345,34 @@ function wxSheet(stops, focus, fc) {
             ['eye', 'Ask before slot canyons', 'Rain far away can flood them'],
             ['up', 'Water rising or muddy?', 'Climb up. Never cross running water.'],
           ]
-        : [
-            ['calendar', 'Leave a spare day', 'Not right before your flight home'],
-            ['eye', 'Check the night before', 'Storms are tracked days ahead'],
-            ['train', 'Trains, ferries, flights may stop', 'Free changes are usual'],
-            ['home', 'Stay in while it passes', 'Phone charged, water and snacks in'],
-            ['coin', 'Ask for refunds after', 'Keep tickets and receipts'],
-          ];
+        : kind === 'winter'
+          ? [
+              ['eye', 'Roads and weather, every morning', 'And again before you set off'],
+              ['ban', 'A closed road stays closed', 'Roads can shut with little warning'],
+              what.cold.length
+                ? null
+                : wxLightStep(
+                    c,
+                    stops.find((s) => s.c === c)?.trip
+                      ? [...stops.find((s) => s.c === c).months][0]
+                      : 1,
+                  ),
+              ['calendar', 'Keep days easy to swap', 'A long drive can wait for a calm one'],
+              ['home', 'Stay in while it passes', 'Tours often move or refund'],
+            ].filter(Boolean)
+          : [
+              ['calendar', 'Leave a spare day', 'Not right before your flight home'],
+              ['eye', 'Check the night before', 'Storms are tracked days ahead'],
+              ['train', 'Trains, ferries, flights may stop', 'Free changes are usual'],
+              ['home', 'Stay in while it passes', 'Phone charged, water and snacks in'],
+              ['coin', 'Ask for refunds after', 'Keep tickets and receipts'],
+            ];
     folds.push(
       wxFold(
         kind,
         'storm',
         WX_STORM[kind][2],
-        `<ol class="wx-steps">${steps.map(wxStep).join('')}</ol>${x.trains ? `<p class="wx-local">${icon('train')}<span>${esc(x.trains)}</span></p>` : ''}${wxLink(x.warn, 'Warnings:')}`,
+        `<ol class="wx-steps">${steps.map(wxStep).join('')}</ol>${x.trains ? `<p class="wx-local">${icon('train')}<span>${esc(x.trains)}</span></p>` : ''}${wxLink(x.warn, 'Warnings:')}${wxLink(x.roads, 'Roads:')}`,
         focus === kind,
       ),
     );
@@ -451,23 +470,34 @@ function wxReadyRow() {
 function wxTodayHtml(c, dateStr) {
   const d = wxMonth(c, Number(dateStr.slice(5, 7)));
   if (!wxAny(d)) return '';
-  const [ico, say, key] = d.storm
-    ? [
-        'storm',
-        d.heat
-          ? `${d.heat === 2 ? 'Very hot' : 'Hot'} · ${WX_STORM[d.storm][1].toLowerCase()}`
-          : `${WX_STORM[d.storm][1]} · check tonight`,
-        d.heat ? 'heat' : d.storm,
-      ]
-    : d.heat
-      ? ['thermo', d.heat === 2 ? 'Very hot · in by 11' : 'Hot · out early, in at midday', 'heat']
-      : d.cold
+  const [ico, say, key] =
+    d.storm === 'winter'
+      ? [
+          d.cold ? 'snow' : 'storm',
+          `${d.cold === 2 ? 'Very cold, cover up' : d.cold ? 'Freezing' : 'Icy'} · storms can blow in`,
+          'winter',
+        ]
+      : d.storm
         ? [
-            'snow',
-            d.cold === 2 ? 'Very cold · cover up, warm up often' : 'Freezing · icy paths',
-            'cold',
+            'storm',
+            d.heat
+              ? `${d.heat === 2 ? 'Very hot' : 'Hot'} · ${WX_STORM[d.storm][1].toLowerCase()}`
+              : `${WX_STORM[d.storm][1]} · check tonight`,
+            d.heat ? 'heat' : d.storm,
           ]
-        : ['umbrella', `${d.wet.replace(/ \(.*\)$/, '')} · keep a dry plan`, 'wet'];
+        : d.heat
+          ? [
+              'thermo',
+              d.heat === 2 ? 'Very hot · in by 11' : 'Hot · out early, in at midday',
+              'heat',
+            ]
+          : d.cold
+            ? [
+                'snow',
+                d.cold === 2 ? 'Very cold · cover up, warm up often' : 'Freezing · icy paths',
+                'cold',
+              ]
+            : ['umbrella', `${d.wet.replace(/ \(.*\)$/, '')} · keep a dry plan`, 'wet'];
   return `<button type="button" class="wx-today" data-action="wx-open" data-id="trip" data-key="${key}">${icon(ico)}<span>${esc(say)}</span>${icon('arrow')}</button>`;
 }
 
