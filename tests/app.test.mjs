@@ -1049,6 +1049,36 @@ test('a search result tapped just as the other places arrive still opens', async
   await page.context().close();
 });
 
+test('a city whose details land after the typing joins the search', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  const waits = [],
+    held = { places: 0, late: 0 };
+  for (const [k, url] of [
+    ['places', '**/places.*.js'],
+    ['late', '**/late.*.js'],
+  ])
+    await page.context().route(url, async (r) => {
+      held[k]++;
+      await new Promise((f) => waits.push([k, f]));
+      await r.continue();
+    });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'commit' });
+  // The page's first look is up; the app takes the city in only once the rest of its code is here.
+  await page.waitForSelector('.first-look .local-name');
+  await page.waitForFunction(() => typeof codeDone !== 'undefined');
+  await go(page, '#/');
+  await page.fill('#browse-search', '伏見稲荷');
+  assert.equal(await page.locator('#search-suggest button').count(), 0);
+  assert.ok(held.late > 0, 'the code is on its way');
+  for (const [k, f] of waits) if (k === 'late') f();
+  assert.match(await page.locator('#search-suggest button').first().innerText(), /Fushimi Inari/);
+  assert.equal(await page.evaluate(() => placesDone), false);
+  for (const [, f] of waits) f();
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('logging: the whole map finds any place, and a guide place found there stays the guide place', async () => {
   const page = await openApp(browser, origin, { state: { trip: ['kyoto'] }, hash: '#/log' });
   const asked = [];

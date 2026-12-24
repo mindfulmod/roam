@@ -76,7 +76,7 @@ function ppTripHtml() {
 
 async function ppPrintTrip() {
   // The skylines are a file of their own; with no signal the sheet goes without them.
-  if (typeof skylineSvg !== 'function') await scriptLoad(SKY_FILE).catch(() => {});
+  await skylineLoad();
   $('#pp')?.remove();
   const box = document.createElement('div');
   box.id = 'pp';

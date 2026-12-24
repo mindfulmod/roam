@@ -344,23 +344,33 @@ function setShopFilter(kind, id) {
 // The strip along the foot of a city's cover. The drawing code (src/skyline.js) is a file of
 // its own in the hosted build, fetched the first time a city page opens: the strip keeps its space
 // and is drawn as soon as the code lands. The single-file build has it inline (SKY_FILE is '').
-let skyScript = null;
+// Whoever needs it asks here, so it is fetched once. The promise it gives always resolves: when the
+// code is in, or when it is clear that it won't come.
+let skyScript = null,
+  skyReady = null;
 function skylineLoad() {
-  if (typeof skylineSvg === 'function' || skyScript || !SKY_FILE) return;
+  if (typeof skylineSvg === 'function' || !SKY_FILE) return Promise.resolve();
+  if (skyScript) return skyReady;
+  let done;
+  skyReady = new Promise((ok) => (done = ok));
   skyScript = document.createElement('script');
   skyScript.src = SKY_FILE;
-  skyScript.onload = () =>
+  skyScript.onload = () => {
     $$('.skyline-strip[data-sky]').forEach((f) => {
       const c = C[f.dataset.sky];
       if (c?.skyline) f.outerHTML = citySkyline(c);
     });
+    done();
+  };
   // With no signal the strip folds away; the next city page tries again.
   skyScript.onerror = () => {
     skyScript.remove();
     skyScript = null;
     $$('.skyline-strip[data-sky]').forEach((f) => f.remove());
+    done();
   };
   document.head.append(skyScript);
+  return skyReady;
 }
 // The country's own fine-line pattern (scripts/patterns), printed pale on the paper of a cover
 // behind its words. A trip through several countries gets a strip of each, in order.

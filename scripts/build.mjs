@@ -428,6 +428,13 @@ const photoLook = existsSync(path.join(root, 'data/photo-look.json'))
 const offAim = (v) => v && (Math.abs(v[1] - 50) > 8 || Math.abs(v[2] - 38) > 8);
 for (const [id, p] of Object.entries(photos))
   if (offAim(photoLook.photos[id])) p.f = photoLook.photos[id].slice(1, 3);
+// The sample stories show each photo whole, in its own shape (stShape in src/story.js).
+for (const st of Object.values(await readJson('data/stories.json')))
+  for (const id of [
+    st.cover,
+    ...st.days.flatMap((d) => d.stops.flatMap((s) => (s.photos || []).map((x) => x.id))),
+  ])
+    if (photos[id] && photoLook.photos[id]) photos[id].r = photoLook.photos[id][0];
 // Hosted build: the app's own photos that have a 480 px copy (scripts/small-photos.mjs, made by
 // the deploy) say so with their full width (s), so cards on phones can ask for the small one.
 const SMALL_DIR = path.join(root, '.cache/photos-480');
@@ -1076,6 +1083,8 @@ const CSS_FILES = [
   ['src/land.css', false],
   ['src/bigtext.css', false],
   ['src/tripcalm.css', 'town'],
+  ['src/print-edge.css', 'own'],
+  ['src/road.css', 'own'],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));
