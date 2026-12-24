@@ -1,16 +1,15 @@
 {
-  "quick": true,
-  "openverse": true,
-  "candidates": [
-    "naoshima-nao-pumpkin",
-    "hoi-an-lantern-boats",
-    "hoi-an-tra-que-vegetable-village",
-    "abu-dhabi-abu-dhabi-grand-mosque"
-  ],
-  "ovQueries": {
-    "naoshima-nao-pumpkin": ["Naoshima pumpkin"],
-    "hoi-an-lantern-boats": ["Hoi An lantern boat"],
-    "hoi-an-tra-que-vegetable-village": ["Tra Que vegetable village"],
-    "abu-dhabi-abu-dhabi-grand-mosque": ["Sheikh Zayed Grand Mosque"]
-  }
+  "picks": {
+    "hoi-an-lantern-boats": {
+      "file": "ov:09df34c3-1b1c-4367-a704-855dcfa72d92",
+      "local": true,
+      "caption": "Lantern boats on the river in Hoi An at night"
+    },
+    "hoi-an-tra-que-vegetable-village": {
+      "file": "Rice field near Tra Que Village (34443893601).jpg",
+      "local": true,
+      "caption": "Rice field near Tra Que"
+    }
+  },
+  "candidates": []
 }
