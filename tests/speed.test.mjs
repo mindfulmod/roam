@@ -119,16 +119,18 @@ test('the hosted files are squeezed, and the page is not held up by its own down
         'utf8',
       ),
     kB = (t) => Math.round(zlib.gzipSync(t).length / 1024);
-  const [html, app, late] = await Promise.all(['index.html', 'app.', 'late.'].map(file));
-  for (const [name, text] of [
-    ['app', app],
-    ['late', late],
-  ])
+  const [html, app, late, town, own] = await Promise.all(
+    ['index.html', 'app.', 'late.', 'town.', 'own.'].map(file),
+  );
+  for (const [name, text] of Object.entries({ app, late, town, own }))
     assert.ok(!/^\s*\/\/ /m.test(text), `${name}.js still has its comments`);
   // Everything a first visit needs before it shows. Growing past these is a choice to make on
   // purpose: first see whether the new code or styles can wait (LATE_FILES, CSS_FILES).
   assert.ok(kB(html) < 60, `index.html is ${kB(html)} kB`);
   assert.ok(kB(app) < 150, `app.js is ${kB(app)} kB`);
+  // The code a city or a trip waits for, and what Feed and stories wait for (scripts/app-files.mjs).
+  assert.ok(kB(late) + kB(town) < 500, `late.js + town.js are ${kB(late) + kB(town)} kB`);
+  assert.ok(kB(late) + kB(own) < 350, `late.js + own.js are ${kB(late) + kB(own)} kB`);
   const styles = html.indexOf('.topbar'),
     asks = html.indexOf('rel="preload"');
   assert.ok(
@@ -513,4 +515,71 @@ test('the calendar and planning pages open before the words of every city', asyn
     assert.deepEqual(page.errors, []);
     await page.context().close();
   }
+});
+
+// One of the app's scripts held back until told, as on a slow line (scripts/app-files.mjs).
+const heldPage = async (hash, script) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce',
+  });
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  let letGo;
+  const wait = new Promise((r) => (letGo = r));
+  await page.route(
+    (u) => u.origin !== origin,
+    (r) => r.abort(),
+  );
+  await page.route(new RegExp(`/${script}\\.[0-9a-f]+\\.js`), (r) => wait.then(() => r.continue()));
+  await page.goto(origin + '/' + hash, { waitUntil: 'commit' });
+  return { page, letGo };
+};
+
+test('each page opens on its own share of the code', async () => {
+  for (const [script, hashes] of [
+    [
+      'own',
+      ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/journey/hajj'],
+    ],
+    ['town', ['#/feed', '#/me', '#/story/japan-sample', '#/account']],
+  ])
+    for (const hash of hashes) {
+      const { page, letGo } = await heldPage(hash, script);
+      await page.waitForFunction(
+        () =>
+          typeof coreDone !== 'undefined' &&
+          coreDone &&
+          document.querySelector('#app h1') &&
+          !document.querySelector('#app :is(.skel-page, .first-look, #boot)'),
+      );
+      assert.equal(
+        await page.evaluate((s) => (s === 'own' ? ownDone : codeDone), script),
+        false,
+        `${hash} waited for ${script}.js`,
+      );
+      assert.doesNotMatch(await page.innerText('#app'), /undefined/);
+      // The rest arrives and changes nothing that went wrong before.
+      letGo();
+      await page.waitForFunction(() => codeDone && ownDone);
+      assert.deepEqual(page.errors, [], hash);
+      await page.close();
+    }
+});
+
+test('a tap made before all the code is here waits for it, and then happens once', async () => {
+  const { page, letGo } = await heldPage('#/feed', 'town');
+  await page.waitForSelector('.soc-feed button', { state: 'attached' });
+  await page.evaluate(() => {
+    window.opened = 0;
+    document.addEventListener('click', () => window.opened++);
+    document.querySelector('.soc-feed button').click();
+  });
+  assert.equal(await page.evaluate(() => window.opened), 0);
+  letGo();
+  await page.waitForFunction(() => window.opened === 1);
+  // A plain link does not wait: the page it opens does.
+  assert.deepEqual(page.errors, []);
+  await page.close();
 });

@@ -1010,7 +1010,7 @@ const CSS_FILES = [
   ['src/planb.css', 'town'],
   ['src/paper.css', 'late'],
   ['src/tickets.css', 'town'],
-  ['src/bigview.css', 'own'],
+  ['src/bigview.css', 'town'],
   ['src/keep.css', 'town'],
   ['src/advice.css', 'town'],
   ['src/journey.css', 'town'],

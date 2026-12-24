@@ -190,3 +190,8 @@ function wtSaid(q) {
       }
     : null;
 }
+const LG_HERE_DAY = 4; // Day 5, Kyoto: the day you log as it happens
+const LG_CATCH_DAY = 5; // Day 6, Kyoto: the day you build afterwards from photos
+// The mock is scripted around two Kyoto days, so it only opens on a story that has them.
+const logCan = (id) =>
+  [LG_HERE_DAY, LG_CATCH_DAY].every((d) => STORIES[id]?.days[d]?.city === 'Kyoto');

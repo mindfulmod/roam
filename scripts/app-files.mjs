@@ -145,11 +145,12 @@ export const FEATURE_FILES = [
 //   - CORE_FILES (late.<hash>.js): what pages of both kinds below use.
 //   - TOWN_FILES (town.<hash>.js): cities, trips and what helps on them. Every page but your own
 //     (OWN_PAGES in src/app/01-core.js: Feed, profiles, stories, signing in) waits for it.
-//   - OWN_FILES (own.<hash>.js): those pages of your own, and pages only a tap opens. A city or a
-//     trip draws without it.
-// So drawing a city, the trip or home must not use anything in OWN_FILES, and drawing one of
-// OWN_PAGES nothing in TOWN_FILES: put what both need in a core file (src/kit.js for small
-// things). scripts/lint.mjs refuses the rest. Taps need no care: they wait until all of it is here.
+//   - OWN_FILES (own.<hash>.js): those pages of your own, and a few that only a tap opens. A city or
+//     a trip draws, and answers taps, without it.
+// So a city, the trip or home must not use anything in OWN_FILES, and drawing one of OWN_PAGES
+// nothing in TOWN_FILES: put what both need in a core file (src/kit.js for small things).
+// scripts/lint.mjs refuses what is drawn too soon. Taps on your own pages need no care: they wait
+// for the town file (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
   'src/faces.js',
@@ -227,6 +228,9 @@ export const TOWN_FILES = [
   'src/air.js',
   'src/lgbtq.js',
   'src/planb.js',
+  'src/paper.js',
+  'src/booking.js',
+  'src/bigview.js',
   'src/hear.js',
   'src/calalert.js',
   'src/keep.js',
@@ -270,9 +274,6 @@ export const OWN_FILES = [
   'src/log.js',
   'src/edit.js',
   'src/whereto.js',
-  'src/paper.js',
-  'src/booking.js',
-  'src/bigview.js',
   'src/saved.js',
   'src/duel.js',
 ];

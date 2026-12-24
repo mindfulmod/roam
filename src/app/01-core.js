@@ -153,22 +153,22 @@ const OWN_PAGES = ['feed', 'me', 'people', 'account'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those that use both.
-const BOTH_PAGES = ['now', 'duel', 'whereto', 'calendar'];
+const BOTH_PAGES = ['duel', 'whereto', 'calendar'];
 const pageCodeDone = () =>
   ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage()));
 const loadPageCode = () =>
   ownPage()
     ? loadOwn()
     : Promise.all([loadCode(), BOTH_PAGES.includes(onPage()) ? loadOwn() : null]);
-// A tap may open anything, so one made in the moment before all the code is here waits for it, and
-// then happens. Plain links go at once (the page they open waits for what it needs), and so do
+// On a page of your own a tap may open a place or a trip, so one made in the moment before that code
+// is here waits for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
 // boxes and folds, which the browser works by itself.
 const heldTaps = new Map();
 for (const type of ['click', 'submit', 'change'])
   window.addEventListener(
     type,
     (e) => {
-      if (!coreDone || (codeDone && ownDone) || !(e.target instanceof Element)) return;
+      if (!coreDone || codeDone || !(e.target instanceof Element)) return;
       const t = e.target;
       if (
         type === 'click' &&
@@ -186,12 +186,14 @@ for (const type of ['click', 'submit', 'change'])
         else t.dispatchEvent(new Event('change', { bubbles: true }));
       });
       if (first)
-        Promise.allSettled([loadCode(), loadOwn()]).then(() => {
-          const taps = [...heldTaps.values()];
-          heldTaps.clear();
-          if (codeDone && ownDone) taps.forEach((tap) => tap());
-          else toast('That did not load. Check your connection and try again.');
-        });
+        loadCode()
+          .then(null, () => {})
+          .then(() => {
+            const taps = [...heldTaps.values()];
+            heldTaps.clear();
+            if (codeDone) taps.forEach((tap) => tap());
+            else toast('That did not load. Check your connection and try again.');
+          });
     },
     true,
   );

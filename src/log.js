@@ -5,8 +5,6 @@
 // Nothing is saved or sent: it all lives in LG and is gone on reload. You play Alex.
 // The map stays large with nothing on top of it, as on the story page.
 const LG_ME = 'alex';
-const LG_HERE_DAY = 4; // Day 5, Kyoto: the day you log as it happens
-const LG_CATCH_DAY = 5; // Day 6, Kyoto: the day you build afterwards from photos
 const LG_TABS = [
   ['here', 'On the trip'],
   ['catchup', 'Catch up'],
@@ -19,9 +17,6 @@ const lgT = (m) =>
   `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
 const lgControl = (html) => `<div class="lg-control"><span>Sample control</span>${html}</div>`;
 
-// The mock is scripted around two Kyoto days, so it only opens on a story that has them.
-const logCan = (id) =>
-  [LG_HERE_DAY, LG_CATCH_DAY].every((d) => STORIES[id]?.days[d]?.city === 'Kyoto');
 function renderLog(id, tab) {
   const m = logCan(id) && storyModel(id);
   if (!m) return renderStory(id);
