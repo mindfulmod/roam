@@ -178,16 +178,21 @@ const loadPageCode = () =>
 // On a page of your own a tap may open a place or a trip, so one made in the moment before that code
 // is here waits for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
 // boxes and folds, which the browser works by itself.
+// What your own pages do by themselves (loves, folds, editing a profile) goes at once too, save what
+// ends in the trip or in Saved.
+const OWN_TAP = /^(soc|story|acct|vw|fc|ed|close)-(?!.*(want|plan|vote|dream|look|ask))/;
 const heldTaps = new Map();
 for (const type of ['click', 'submit', 'change'])
   window.addEventListener(
     type,
     (e) => {
       if (!coreDone || codeDone || !(e.target instanceof Element)) return;
-      const t = e.target;
+      const t = e.target,
+        action = t.closest('[data-action]')?.dataset.action;
+      if (action && ownPage() && OWN_TAP.test(action)) return;
       if (
         type === 'click' &&
-        !t.closest('[data-action]') &&
+        !action &&
         t.closest('a[href], summary, label, input, select, textarea')
       )
         return;

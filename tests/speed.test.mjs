@@ -574,11 +574,11 @@ test('each page opens on its own share of the code', async () => {
 
 test('a tap made before all the code is here waits for it, and then happens once', async () => {
   const { page, letGo } = await heldPage('#/feed', 'town');
-  await page.waitForSelector('.soc-feed button', { state: 'attached' });
+  await page.waitForSelector('.soc-feed [data-action="soc-want"]', { state: 'attached' });
   await page.evaluate(() => {
     window.opened = 0;
     document.addEventListener('click', () => window.opened++);
-    document.querySelector('.soc-feed button').click();
+    document.querySelector('.soc-feed [data-action="soc-want"]').click();
   });
   assert.equal(await page.evaluate(() => window.opened), 0);
   letGo();
