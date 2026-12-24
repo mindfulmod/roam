@@ -213,7 +213,7 @@ function renderCompare(arg = '') {
             !x.fly
               ? '–'
               : x.fly.ground
-                ? `<span class="cp-fly">${icon('train')}<b>Train</b></span>`
+                ? `<span class="cp-fly">${icon(x.fly.by === 'car' ? 'car' : x.fly.by === 'ferry' ? 'ship' : 'train')}<b>${x.fly.by === 'car' ? 'Drive' : x.fly.by === 'ferry' ? 'Ferry' : 'Train'}</b></span>`
                 : `<span class="cp-fly"><b class="cp-big">${x.fly.h} h</b>${x.fly.hop ? '<small>1 stop</small>' : ''}</span>`,
           ),
           best.fly,
