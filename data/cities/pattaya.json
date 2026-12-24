@@ -124,7 +124,11 @@
     },
     {
       "id": "pattaya-pty-kohlarn",
-      "reach": { "by": "ship", "min": 45, "way": "ferry" },
+      "reach": {
+        "by": "ship",
+        "min": 45,
+        "way": "ferry"
+      },
       "name": "Koh Larn",
       "kind": "see",
       "lat": 12.91583,
