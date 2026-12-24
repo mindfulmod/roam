@@ -9204,6 +9204,1530 @@
         }
       ],
       "card": "From Toronto, a GO day package covers the train both ways and the WEGO bus."
+    },
+    "santiago-de-compostela": {
+      "hubs": [
+        {
+          "code": "SCQ",
+          "name": "Santiago Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Praza de Galicia, by the old town",
+              "min": [20, 25],
+              "line": "Bus 6A",
+              "easy": true,
+              "note": "Also stops at the train and bus stations"
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 20],
+              "note": "A flat fare to the city: ask before you get in"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/santiago-de-compostela-scq/transport"
+        },
+        {
+          "name": "Santiago station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Old town",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Uphill"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Santiago_de_Compostela#Get_in"
+        }
+      ],
+      "watch": "The airport bus stops soon after midnight and starts again about 6 am."
+    },
+    "almaty": {
+      "hubs": [
+        {
+          "code": "ALA",
+          "name": "Almaty Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centre",
+              "min": [30, 60],
+              "line": "Yandex Go",
+              "easy": true,
+              "note": "The app shows the price first"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [35, 75],
+              "line": "Bus 79 or 92",
+              "note": "Stop is about 400 m away, on the main road"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [30, 60],
+              "line": "Airport taxi"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/almaty-ala/transport"
+        }
+      ],
+      "card": "Buy an Onay card at the machine by the airport exit. It takes cash only.",
+      "watch": "Say no to drivers who come up to you in the hall: they charge far more."
+    },
+    "langkawi": {
+      "hubs": [
+        {
+          "code": "LGK",
+          "name": "Langkawi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Pantai Cenang",
+              "min": [15, 30],
+              "line": "Grab",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Pantai Cenang",
+              "min": [15, 30],
+              "line": "Airport taxi",
+              "note": "Pay at the counter in arrivals, then hand over the slip"
+            }
+          ],
+          "url": "https://unchartedlens.com/routes/malaysia/langkawi-airport-to-pantai-cenang/"
+        },
+        {
+          "name": "Kuah Jetty",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Pantai Cenang",
+              "min": [30, 40],
+              "line": "Grab or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Langkawi#Get_in"
+        }
+      ]
+    },
+    "kota-kinabalu": {
+      "hubs": [
+        {
+          "code": "BKI",
+          "name": "Kota Kinabalu Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "City centre",
+              "min": [15, 20],
+              "line": "Grab",
+              "easy": true,
+              "note": "Meet it outside arrivals"
+            },
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [15, 25],
+              "line": "Coupon taxi",
+              "note": "Pay at the counter near the arrivals exit"
+            }
+          ],
+          "url": "https://my.trip.com/guide/transport/kota-kinabalu-airport-to-city-center.html"
+        }
+      ]
+    },
+    "malacca": {
+      "hubs": [
+        {
+          "name": "Melaka Sentral bus station",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Jonker Street, old town",
+              "min": [10, 20],
+              "line": "Grab",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Malacca#Get_in"
+        }
+      ],
+      "watch": "Coaches from Kuala Lumpur stop here, not in the old town. Weekend traffic near Jonker Street is slow."
+    },
+    "punta-cana": {
+      "hubs": [
+        {
+          "code": "PUJ",
+          "name": "Punta Cana Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your resort",
+              "min": [15, 60],
+              "line": "Hotel transfer",
+              "easy": true,
+              "note": "Ask your resort, or book it before you fly"
+            },
+            {
+              "by": "taxi",
+              "to": "Bávaro",
+              "min": [25, 35],
+              "cost": [2100, 2450],
+              "line": "Airport taxi",
+              "note": "About US$35–40 per car"
+            }
+          ],
+          "url": "https://www.thetraveler.org/punta-cana-airport-taxi-guide-fares-routes-safety/"
+        }
+      ],
+      "watch": "Uber pick-up at the airport is not reliable. Agree the taxi fare before your bags go in."
+    },
+    "montego-bay": {
+      "hubs": [
+        {
+          "code": "MBJ",
+          "name": "Sangster Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Hip Strip",
+              "min": [10, 15],
+              "cost": [15, 30],
+              "line": "JUTA or JCAL taxi",
+              "easy": true,
+              "note": "Per car, agreed at the desk"
+            },
+            {
+              "by": "taxi",
+              "to": "Rose Hall resorts",
+              "min": [15, 25],
+              "cost": [35, 60],
+              "line": "JUTA or JCAL taxi",
+              "note": "Per car"
+            }
+          ],
+          "url": "https://www.thetraveler.org/montego-bay-airport-taxi-guide-desks-fares-routes/"
+        }
+      ],
+      "watch": "The licensed taxi desk is just past customs. Ignore offers outside."
+    },
+    "nassau": {
+      "hubs": [
+        {
+          "code": "NAS",
+          "name": "Lynden Pindling Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Cable Beach",
+              "min": [10, 15],
+              "cost": [29, 29],
+              "easy": true,
+              "note": "For two people; $5 for each one more"
+            },
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "min": [20, 30],
+              "cost": [36, 36],
+              "note": "For two people; $5 for each one more"
+            },
+            {
+              "by": "taxi",
+              "to": "Paradise Island",
+              "min": [25, 40],
+              "cost": [45, 47],
+              "note": "For two people, with the $2 bridge toll"
+            }
+          ],
+          "url": "https://nassaulpia.com/to-from/taxis"
+        },
+        {
+          "name": "Prince George Wharf cruise port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Bay Street, downtown",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Nassau#Get_in"
+        }
+      ]
+    },
+    "playa-del-carmen": {
+      "hubs": [
+        {
+          "code": "CUN",
+          "name": "Cancún Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Playa bus station, by Fifth Avenue",
+              "min": [60, 90],
+              "cost": [208, 230],
+              "line": "ADO bus",
+              "easy": true,
+              "note": "About every 40–60 min by day"
+            },
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [50, 70],
+              "cost": [1200, 1200],
+              "line": "Pre-booked transfer",
+              "note": "Per van, from this price"
+            }
+          ],
+          "url": "https://www.letstraveltomexico.com/how-to-get-from-cancun-to-playa-del-carmen/"
+        }
+      ],
+      "watch": "Walk past the transfer sellers inside the terminal. Buy your ticket at the ADO counter."
+    },
+    "los-cabos": {
+      "hubs": [
+        {
+          "code": "SJD",
+          "name": "Los Cabos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [20, 75],
+              "line": "Shared shuttle",
+              "easy": true,
+              "note": "Book it before you fly"
+            },
+            {
+              "by": "taxi",
+              "to": "Cabo San Lucas",
+              "min": [40, 50],
+              "cost": [1600, 2000],
+              "line": "Airport taxi",
+              "note": "About US$80–100 per car"
+            },
+            {
+              "by": "taxi",
+              "to": "San José del Cabo",
+              "min": [15, 20],
+              "line": "Airport taxi"
+            }
+          ],
+          "url": "https://www.nomadlawyer.org/los-cabos-airport-transportation-guide-for-2026-travelers"
+        }
+      ],
+      "watch": "Walk past the timeshare desks in the arrivals hall. Uber can not pick you up at the doors."
+    },
+    "puerto-vallarta": {
+      "hubs": [
+        {
+          "code": "PVR",
+          "name": "Puerto Vallarta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Zona Romántica",
+              "min": [25, 35],
+              "cost": [420, 560],
+              "line": "Airport taxi",
+              "easy": true,
+              "note": "Pay at the desk in arrivals"
+            },
+            {
+              "by": "car",
+              "to": "Zona Romántica",
+              "min": [25, 35],
+              "cost": [200, 300],
+              "line": "Uber",
+              "note": "Cross the footbridge first, then order"
+            },
+            {
+              "by": "bus",
+              "to": "Centro",
+              "min": [30, 40],
+              "cost": [10, 15],
+              "line": "City bus",
+              "note": "Under 15 pesos, across the footbridge; small bags only"
+            }
+          ],
+          "url": "https://www.thetraveler.org/puerto-vallarta-airport-to-zona-romantica-best-ways-in/"
+        }
+      ]
+    },
+    "gold-coast": {
+      "hubs": [
+        {
+          "code": "OOL",
+          "name": "Gold Coast Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Burleigh Heads",
+              "min": [20, 30],
+              "cost": [0.5, 0.5],
+              "line": "Bus 777",
+              "easy": true,
+              "note": "Every 15 min by day. Change to the tram for Surfers Paradise"
+            },
+            {
+              "by": "car",
+              "to": "Surfers Paradise",
+              "min": [30, 45],
+              "line": "Uber or taxi"
+            }
+          ],
+          "url": "https://experiencegoldcoast.com/blog/travel-the-gold-coast-by-public-transport"
+        }
+      ],
+      "card": "Any bank card works: tap on and tap off. Every ride is 50 cents, except the train into Brisbane Airport."
+    },
+    "rotterdam": {
+      "hubs": [
+        {
+          "code": "AMS",
+          "name": "Schiphol Airport, Amsterdam",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Rotterdam Centraal",
+              "min": [25, 30],
+              "line": "Fast direct train",
+              "easy": true,
+              "note": "The slower direct train takes about 50 min"
+            }
+          ],
+          "url": "https://www.kombo.co/nl/treintijden-Amsterdam-Airport-Schiphol-Rotterdam/index.md"
+        }
+      ],
+      "card": "Tap your bank card in and out at the gates. The fast train costs a little extra."
+    },
+    "the-hague": {
+      "hubs": [
+        {
+          "code": "AMS",
+          "name": "Schiphol Airport, Amsterdam",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Den Haag Centraal",
+              "min": [30, 40],
+              "line": "Direct train",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/The_Hague#Get_in"
+        }
+      ],
+      "card": "Tap your bank card in and out, on trains and trams.",
+      "watch": "There are two stations. Centraal is nearest the sights; Den Haag HS is a tram ride south."
+    },
+    "ghent": {
+      "hubs": [
+        {
+          "name": "Gent-Sint-Pieters station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "tram",
+              "to": "Korenmarkt, old town",
+              "min": [10, 15],
+              "easy": true
+            },
+            {
+              "by": "walk",
+              "to": "Old town",
+              "min": [25, 35],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ghent#Get_in"
+        }
+      ],
+      "watch": "The main station is south of the old town. Dampoort station, on some routes, is a little nearer."
+    },
+    "tunis": {
+      "hubs": [
+        {
+          "code": "TUN",
+          "name": "Tunis–Carthage Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centre",
+              "min": [15, 30],
+              "line": "Yassir or inDrive",
+              "easy": true,
+              "note": "The app agrees the price first"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 30],
+              "cost": [25, 50],
+              "line": "Yellow taxi",
+              "note": "Cash. Drivers may ask more: agree first"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [30, 40],
+              "cost": [1, 1],
+              "line": "Bus 635",
+              "note": "From the main road, 400 m away; 6:40 am to 8 pm"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/tunis-tun/transport"
+        }
+      ]
+    },
+    "cork": {
+      "hubs": [
+        {
+          "code": "ORK",
+          "name": "Cork Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Parnell Place and Kent station",
+              "min": [25, 30],
+              "line": "Bus 225 or 226",
+              "easy": true,
+              "note": "Together about every 30 min"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [15, 20]
+            }
+          ],
+          "url": "https://www.cestee.com/airport/cork-ork/transport"
+        },
+        {
+          "name": "Kent station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "St Patrick’s Street",
+              "min": [15, 20],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cork#Get_in"
+        }
+      ],
+      "card": "A Leap card costs less than cash. Tap once, when you get on."
+    },
+    "sardinia": {
+      "hubs": [
+        {
+          "code": "CAG",
+          "name": "Cagliari Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Cagliari centre",
+              "min": [10, 10],
+              "easy": true,
+              "note": "The station is a 5 min walk; until about 11 pm"
+            },
+            {
+              "by": "taxi",
+              "to": "Cagliari centre",
+              "min": [15, 20],
+              "note": "Ask for the flat fare"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/cagliari-cag/transport"
+        },
+        {
+          "code": "OLB",
+          "name": "Olbia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Olbia centre",
+              "min": [10, 15],
+              "line": "Hire car or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Olbia#Get_in"
+        },
+        {
+          "code": "AHO",
+          "name": "Alghero Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Alghero old town",
+              "min": [15, 20],
+              "line": "Hire car or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Alghero#Get_in"
+        }
+      ],
+      "watch": "The island is big. Cagliari is for the south, Olbia for the north-east and Alghero for the north-west."
+    },
+    "zakynthos": {
+      "hubs": [
+        {
+          "code": "ZTH",
+          "name": "Zakynthos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Zakynthos Town",
+              "min": [10, 15],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Zakynthos Town",
+              "min": [10, 10],
+              "line": "KTEL bus",
+              "note": "A few a day, none on Sundays"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/zakynthos-zth/transport"
+        },
+        {
+          "name": "Zakynthos port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Zakynthos Town",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Zakynthos#Get_in"
+        }
+      ]
+    },
+    "hue": {
+      "hubs": [
+        {
+          "code": "HUI",
+          "name": "Phu Bai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "min": [30, 50],
+              "cost": [250000, 270000],
+              "easy": true,
+              "note": "Per car, from this price"
+            },
+            {
+              "by": "bus",
+              "to": "City",
+              "min": [45, 45],
+              "cost": [5000, 7000],
+              "line": "Bus 2 or 11",
+              "note": "About every 30 min"
+            }
+          ],
+          "url": "https://geckoroutes.com/vietnam/hue-airport/"
+        },
+        {
+          "name": "Hue station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hotels by the river",
+              "min": [5, 10],
+              "line": "Grab or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Hue#Get_in"
+        }
+      ],
+      "watch": "Grab can not pick up at the airport doors. Walk out to the main road to meet it."
+    },
+    "da-lat": {
+      "hubs": [
+        {
+          "code": "DLI",
+          "name": "Lien Khuong Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [40, 60],
+              "cost": [250000, 310000],
+              "easy": true,
+              "note": "Per car: agree the price first"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "min": [45, 60],
+              "cost": [20000, 20000],
+              "line": "Public bus",
+              "note": "From the main road, about 1 km away; until 6 pm"
+            }
+          ],
+          "url": "https://geckoroutes.com/vietnam/dalat-airport/"
+        }
+      ]
+    },
+    "lombok": {
+      "hubs": [
+        {
+          "code": "LOP",
+          "name": "Lombok Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Kuta",
+              "min": [30, 30],
+              "cost": [120000, 230000],
+              "line": "Taxi or Grab",
+              "easy": true,
+              "note": "No bus on this road"
+            },
+            {
+              "by": "bus",
+              "to": "Senggigi",
+              "min": [60, 90],
+              "cost": [50000, 50000],
+              "line": "DAMRI bus",
+              "note": "Hourly, 9 am to 6 pm"
+            },
+            {
+              "by": "car",
+              "to": "Senggigi",
+              "min": [60, 60],
+              "cost": [250000, 250000],
+              "line": "Taxi or Grab"
+            },
+            {
+              "by": "car",
+              "to": "Bangsal, for boats to the Gilis",
+              "min": [90, 90],
+              "cost": [580000, 580000],
+              "line": "Grab"
+            }
+          ],
+          "url": "https://geckoroutes.com/indonesia/lombok-airport/"
+        }
+      ],
+      "card": "Buy DAMRI bus tickets at the counter in the arrivals hall."
+    },
+    "sorrento": {
+      "hubs": [
+        {
+          "code": "NAP",
+          "name": "Naples Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Sorrento",
+              "min": [75, 90],
+              "cost": [13, 13],
+              "line": "Curreri bus",
+              "easy": true,
+              "note": "8 a day; book ahead in summer"
+            },
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [60, 90],
+              "line": "Pre-booked car"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/naples-nap/transport"
+        },
+        {
+          "name": "Sorrento station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Piazza Tasso",
+              "min": [5, 5],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sorrento#Get_in"
+        }
+      ],
+      "watch": "The Circumvesuviana train from Naples is slow and packed, with no space for bags. Watch your pockets."
+    },
+    "lecce": {
+      "hubs": [
+        {
+          "code": "BDS",
+          "name": "Brindisi Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Lecce",
+              "min": [40, 45],
+              "line": "Pugliairbus",
+              "easy": true,
+              "note": "5–8 a day: buy online before you fly"
+            },
+            {
+              "by": "taxi",
+              "to": "Lecce",
+              "min": [35, 45],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/brindisi-bds/transport"
+        },
+        {
+          "name": "Lecce station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Old town",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lecce#Get_in"
+        }
+      ]
+    },
+    "chamonix": {
+      "hubs": [
+        {
+          "code": "GVA",
+          "name": "Geneva Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [75, 90],
+              "line": "Shared shuttle",
+              "easy": true,
+              "note": "Book it before you fly"
+            },
+            {
+              "by": "bus",
+              "to": "Chamonix",
+              "min": [90, 120],
+              "line": "FlixBus, BlaBlaBus or Swiss Tours",
+              "note": "Book ahead in ski season"
+            }
+          ],
+          "url": "https://www.cestee.com/airport/geneva-gva/transport"
+        },
+        {
+          "name": "Chamonix-Mont-Blanc station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Town centre",
+              "min": [5, 5],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Chamonix#Get_in"
+        }
+      ]
+    },
+    "whistler": {
+      "hubs": [
+        {
+          "code": "YVR",
+          "name": "Vancouver Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Whistler Village",
+              "min": [120, 180],
+              "cost": [32, 32],
+              "line": "YVR Skylynx",
+              "easy": true,
+              "note": "Some buses also stop in downtown Vancouver"
+            },
+            {
+              "by": "car",
+              "to": "Whistler Village",
+              "min": [120, 150],
+              "line": "Hire car",
+              "note": "Winter tyres needed October to March"
+            }
+          ],
+          "url": "https://yvrskylynx.com/"
+        }
+      ],
+      "card": "Skylynx is cheaper as a return: $42."
+    },
+    "cinque-terre": {
+      "hubs": [
+        {
+          "name": "La Spezia Centrale station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Riomaggiore, the first village",
+              "min": [8, 10],
+              "line": "Cinque Terre Express",
+              "easy": true
+            },
+            {
+              "by": "train",
+              "to": "Monterosso, the last village",
+              "min": [20, 30],
+              "line": "Cinque Terre Express"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cinque_Terre#Get_in"
+        }
+      ],
+      "watch": "Check that your train stops at your village: fast ones do not. Bring small bags, as there are many steps."
+    },
+    "interlaken": {
+      "hubs": [
+        {
+          "name": "Interlaken Ost station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Höheweg and the centre",
+              "min": [10, 20],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Change here for Grindelwald and Lauterbrunnen"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_in"
+        },
+        {
+          "name": "Interlaken West station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Old centre",
+              "min": [5, 5],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Interlaken#Get_in"
+        }
+      ],
+      "watch": "Two stations: West for the town and Lake Thun boats, Ost for the mountain trains."
+    },
+    "zermatt": {
+      "hubs": [
+        {
+          "name": "Täsch",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Zermatt",
+              "min": [12, 12],
+              "line": "Zermatt Shuttle",
+              "easy": true,
+              "note": "Cars stop here: park, then ride"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_in"
+        },
+        {
+          "name": "Zermatt station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Bahnhofstrasse",
+              "min": [2, 10],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Many hotels send an electric cart: ask"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Zermatt#Get_in"
+        }
+      ]
+    },
+    "luxor": {
+      "hubs": [
+        {
+          "code": "LXR",
+          "name": "Luxor Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "East bank hotels",
+              "min": [15, 25],
+              "line": "Hotel transfer",
+              "easy": true,
+              "note": "Ask your hotel to book it"
+            },
+            {
+              "by": "taxi",
+              "to": "East bank hotels",
+              "min": [15, 25],
+              "note": "No meter: agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luxor#Get_in"
+        },
+        {
+          "name": "Luxor station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Luxor Temple",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luxor#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. West bank hotels: ask for a pick-up, as the road bridge is well south."
+    },
+    "hurghada": {
+      "hubs": [
+        {
+          "code": "HRG",
+          "name": "Hurghada Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your resort",
+              "min": [10, 40],
+              "line": "Hotel transfer",
+              "easy": true,
+              "note": "Book it before you fly"
+            },
+            {
+              "by": "taxi",
+              "to": "Sakkala or the marina",
+              "min": [10, 20],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Hurghada#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. El Gouna and Makadi Bay are longer drives than the town."
+    },
+    "sharm-el-sheikh": {
+      "hubs": [
+        {
+          "code": "SSH",
+          "name": "Sharm El Sheikh Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your resort",
+              "min": [10, 35],
+              "line": "Hotel transfer",
+              "easy": true,
+              "note": "Book it before you fly"
+            },
+            {
+              "by": "taxi",
+              "to": "Naama Bay",
+              "min": [15, 20],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. Read your government’s advice for Sinai before you book trips inland."
+    },
+    "bodrum": {
+      "hubs": [
+        {
+          "code": "BJV",
+          "name": "Milas–Bodrum Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Bodrum bus station",
+              "min": [45, 60],
+              "line": "Airport bus",
+              "easy": true,
+              "note": "Timed to flights"
+            },
+            {
+              "by": "taxi",
+              "to": "Bodrum centre",
+              "min": [35, 50],
+              "note": "On the meter"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bodrum#Get_in"
+        },
+        {
+          "name": "Bodrum ferry port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Castle and old town",
+              "min": [5, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bodrum#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. Ask for the taxi meter."
+    },
+    "goreme": {
+      "hubs": [
+        {
+          "code": "NAV",
+          "name": "Nevşehir Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [35, 50],
+              "line": "Shared shuttle",
+              "easy": true,
+              "note": "Book it with your hotel before you fly"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Göreme#Get_in"
+        },
+        {
+          "code": "ASR",
+          "name": "Kayseri Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your hotel",
+              "min": [60, 80],
+              "line": "Shared shuttle",
+              "easy": true,
+              "note": "Book it with your hotel before you fly"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Göreme#Get_in"
+        }
+      ],
+      "watch": "Fares rise often here, so we show none: check them on the day. Two airports serve the valleys: Nevşehir is nearer, Kayseri has more flights."
+    },
+    "heidelberg": {
+      "hubs": [
+        {
+          "name": "Heidelberg Hbf",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old town and the castle train",
+              "min": [10, 20],
+              "line": "Bus 33",
+              "easy": true
+            },
+            {
+              "by": "walk",
+              "to": "Old town",
+              "min": [30, 40],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Heidelberg#Get_in"
+        }
+      ],
+      "watch": "The main station is well outside the old town. Altstadt station is nearer, but fast trains skip it."
+    },
+    "jiufen": {
+      "hubs": [
+        {
+          "name": "Ruifang station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Jiufen Old Street",
+              "min": [15, 25],
+              "line": "Bus 788 or 827",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Jiufen Old Street",
+              "min": [10, 15],
+              "note": "Ask the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jiufen#Get_in"
+        }
+      ],
+      "card": "An EasyCard from Taipei works all the way here.",
+      "watch": "Buses back to Taipei fill up after sunset. Leave a little early or go down to the train."
+    },
+    "killarney": {
+      "hubs": [
+        {
+          "code": "KIR",
+          "name": "Kerry Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Killarney",
+              "min": [15, 25],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Killarney#Get_in"
+        },
+        {
+          "name": "Killarney station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Town centre",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Killarney#Get_in"
+        }
+      ]
+    },
+    "boracay": {
+      "hubs": [
+        {
+          "code": "MPH",
+          "name": "Caticlan Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "White Beach",
+              "min": [45, 90],
+              "line": "Tricycle, boat, e-trike",
+              "easy": true,
+              "note": "Pay the port and island fees at the jetty"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Boracay#Get_in"
+        },
+        {
+          "code": "KLO",
+          "name": "Kalibo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "White Beach",
+              "min": [150, 210],
+              "line": "Van and boat",
+              "easy": true,
+              "note": "Buy one ticket for the van and the boat"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Boracay#Get_in"
+        }
+      ],
+      "watch": "Keep your hotel booking handy: you may be asked for it at the jetty. Caticlan is much nearer than Kalibo."
+    },
+    "paros": {
+      "hubs": [
+        {
+          "name": "Parikia port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Parikia old town",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Naoussa",
+              "min": [15, 25],
+              "line": "KTEL bus",
+              "note": "The stop is by the port"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paros#Get_in"
+        },
+        {
+          "code": "PAS",
+          "name": "Paros Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Parikia",
+              "min": [15, 20],
+              "easy": true,
+              "note": "Few taxis: ask your hotel to book one"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paros#Get_in"
+        }
+      ],
+      "watch": "Strong summer winds can stop ferries. Leave a day spare before your flight home."
+    },
+    "naxos": {
+      "hubs": [
+        {
+          "name": "Naxos port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Chora old town",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Agios Prokopios and Plaka beaches",
+              "min": [15, 30],
+              "line": "KTEL bus",
+              "note": "The stop is by the port"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Naxos#Get_in"
+        },
+        {
+          "code": "JNX",
+          "name": "Naxos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Chora",
+              "min": [5, 10],
+              "easy": true,
+              "note": "Few taxis: ask your hotel to fetch you"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Naxos#Get_in"
+        }
+      ],
+      "watch": "Strong summer winds can stop ferries. Leave a day spare before your flight home."
+    },
+    "tangier": {
+      "hubs": [
+        {
+          "code": "TNG",
+          "name": "Ibn Battuta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Medina",
+              "min": [20, 30],
+              "line": "Grand taxi",
+              "easy": true,
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tangier#Get_in"
+        },
+        {
+          "name": "Tanger Ville port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Medina",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Uphill"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tangier#Get_in"
+        },
+        {
+          "name": "Tanger Ville station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Medina",
+              "min": [10, 15],
+              "line": "Petit taxi",
+              "easy": true,
+              "note": "Ask for the meter"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tangier#Get_in"
+        }
+      ],
+      "watch": "Two ports: boats from Tarifa land in town, but boats from Algeciras land at Tanger Med, about an hour away."
+    },
+    "charleston": {
+      "hubs": [
+        {
+          "code": "CHS",
+          "name": "Charleston Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Historic district",
+              "min": [20, 30],
+              "line": "Uber, Lyft or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Charleston_(South_Carolina)#Get_in"
+        }
+      ]
+    },
+    "savannah": {
+      "hubs": [
+        {
+          "code": "SAV",
+          "name": "Savannah/Hilton Head Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Historic district",
+              "min": [15, 25],
+              "line": "Uber, Lyft or taxi",
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Savannah#Get_in"
+        }
+      ]
+    },
+    "maui": {
+      "hubs": [
+        {
+          "code": "OGG",
+          "name": "Kahului Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Kihei or Wailea",
+              "min": [20, 35],
+              "line": "Hire car",
+              "easy": true,
+              "note": "Book it before you fly"
+            },
+            {
+              "by": "car",
+              "to": "Kaanapali",
+              "min": [40, 60],
+              "line": "Hire car or Uber"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Maui#Get_in"
+        }
+      ]
+    },
+    "gyeongju": {
+      "hubs": [
+        {
+          "name": "Gyeongju KTX station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Old town",
+              "min": [25, 35],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "min": [15, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_in"
+        },
+        {
+          "name": "Gyeongju bus terminal",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Daereungwon tombs",
+              "min": [10, 15],
+              "cost": [0, 0],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_in"
+        }
+      ],
+      "watch": "The fast train stops out of town. It was once called Singyeongju, and some maps still say so."
     }
   }
 }
