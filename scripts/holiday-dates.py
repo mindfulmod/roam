@@ -60,7 +60,10 @@ SUBDIV = {
     # Canada
     'banff': 'AB', 'halifax': 'NS', 'jasper': 'AB', 'lunenburg': 'NS', 'montreal': 'QC',
     'niagara-falls': 'ON', 'ottawa': 'ON', 'quebec-city': 'QC', 'tofino': 'BC', 'toronto': 'ON',
-    'vancouver': 'BC', 'victoria': 'BC', 'whistler': 'BC',
+    'vancouver': 'BC', 'victoria': 'BC', 'whistler': 'BC', 'niagara-on-the-lake': 'ON',
+    'stratford-ontario': 'ON', 'prince-edward-county': 'ON', 'kingston-ontario': 'ON',
+    'tobermory': 'ON', 'huntsville-algonquin': 'ON', 'mont-tremblant': 'QC', 'charlottetown': 'PE',
+    'wolfville': 'NS', 'drumheller': 'AB', 'gimli': 'MB',
     # United Kingdom
     'belfast': 'NIR', 'edinburgh': 'SCT', 'glasgow': 'SCT', 'inverness': 'SCT',
     'isle-of-skye': 'SCT', 'cardiff': 'WLS', 'bath': 'ENG', 'cambridge': 'ENG',

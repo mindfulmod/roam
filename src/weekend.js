@@ -161,8 +161,9 @@ function gwCard(x, o, w) {
 }
 function gwGroup(key, title, list, o, w) {
   if (!list.length) return '';
-  const all = gwAll === key;
-  return `<h2 class="gw-h">${title}</h2><div class="gw-grid">${(all ? list : list.slice(0, GW_SHOWN)).map((x) => gwCard(x, o, w)).join('')}</div>${!all && list.length > GW_SHOWN ? `<button class="btn light small gw-all" data-action="gw-all" data-id="${key}">Show all ${list.length}</button>` : ''}`;
+  // A button that uncovers one or two more is more work than just seeing them.
+  const all = gwAll === key || list.length <= GW_SHOWN + 2;
+  return `<h2 class="gw-h">${title}</h2><div class="gw-grid">${(all ? list : list.slice(0, GW_SHOWN)).map((x) => gwCard(x, o, w)).join('')}</div>${!all ? `<button class="btn light small gw-all" data-action="gw-all" data-id="${key}">Show all ${list.length}</button>` : ''}`;
 }
 // A date as a torn calendar leaf: month, days, the holiday's name.
 function gwLeaf(w, on) {
