@@ -81,10 +81,17 @@ async function big(clock, { tickets = [ticket()], more = {}, at, sw, viewport } 
 const stand = (page, p, accuracy = 10) =>
   page.context().setGeolocation({ latitude: p.lat, longitude: p.lon, accuracy });
 const says = (page, sel = '#hu') => page.$eval(sel, (e) => e.innerText.replace(/\s+/g, ' ').trim());
-const face = (page, heading) =>
+// The way the phone's top points. `side`: how far its screen is turned (a test browser may call an
+// upright page 90, which no phone does).
+const face = (page, heading, side = 0) =>
   page.evaluate(
-    (h) => huTurn({ absolute: true, alpha: 360 - h, beta: 50, gamma: 0 }) || huPoint(true),
-    heading,
+    ([h, angle]) => {
+      Object.defineProperty(screen, 'orientation', { value: { angle }, configurable: true });
+      huHead = null;
+      huTurn({ absolute: true, alpha: 360 - h, beta: angle ? 0 : 50, gamma: 0 });
+      huPoint(true);
+    },
+    [heading, side],
   );
 const until = (page, re) =>
   page.waitForFunction(
@@ -145,7 +152,8 @@ test('which way: asked for by a tap, a straight line, an arrow only when standin
   await face(page, 188);
   assert.match(await says(page, '#hu-way'), /Straight ahead/);
   assert.ok(await page.isVisible('.hu-point'));
-  await page.evaluate(() => (huHead = null));
+  await face(page, 98, 90);
+  assert.match(await says(page, '#hu-way'), /Straight ahead/, 'held sideways');
   await face(page, 98);
   assert.match(await says(page, '#hu-way'), /To your right/);
   // Moving: the arrow goes, and comes back once you stand.
