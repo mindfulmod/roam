@@ -1160,13 +1160,13 @@ function ksAgain() {
 }
 const ksName = (tail) =>
   (ksNow.k.title || 'trip').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') + tail;
-// Hands the file over: the share sheet for Send, and wherever a download would vanish (an iPhone's
-// home screen app); a download otherwise.
+// Hands the file over: the share sheet for Send, and always on an iPhone, where it is the only way
+// into Photos (a download lands in Files) and to a printer; a download otherwise.
 async function ksHand(blob, name, send) {
   const file = new File([blob], name, { type: blob.type }),
     { id, past } = ksNow.k,
     title = ksNow.k.title;
-  if ((send || navigator.standalone) && navigator.canShare?.({ files: [file] })) {
+  if ((send || hsIos()) && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title });
     } catch (e) {

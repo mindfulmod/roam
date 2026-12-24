@@ -7,7 +7,16 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { chromium, serveDist, root, PHONE, drawn } from './helpers.mjs';
+import {
+  chromium,
+  serveDist,
+  root,
+  PHONE,
+  drawn,
+  setOffline,
+  isNoise,
+  IPHONE as SAFARI,
+} from './helpers.mjs';
 
 const IPHONE =
     'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
@@ -42,7 +51,9 @@ async function phone({ ua = IPHONE, app = false, now, state, hash = '', sw = fal
     reducedMotion: 'reduce',
     userAgent: ua,
     timezoneId: 'Asia/Tokyo',
-    permissions: ['clipboard-read', 'clipboard-write'],
+    // Safari has no permission for writing to ask for.
+    permissions: SAFARI ? ['clipboard-read'] : ['clipboard-read', 'clipboard-write'],
+    ...(SAFARI ? { isMobile: true } : {}),
     serviceWorkers: sw ? 'allow' : 'block',
   });
   await context.route(
@@ -61,7 +72,7 @@ async function phone({ ua = IPHONE, app = false, now, state, hash = '', sw = fal
   );
   const page = await context.newPage();
   page.errors = [];
-  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  page.on('pageerror', (e) => isNoise(e) || page.errors.push(String(e.stack || e)));
   if (now) await page.clock.install({ time: new Date(now) });
   await page.goto(origin + '/' + hash);
   await drawn(page);
@@ -132,11 +143,11 @@ test('opens with no signal, and does not wait on a signal that never answers', a
   const page = await phone({ app: true, now: '2027-07-10T09:00:00+09:00', state: STATE, sw: true });
   await page.waitForSelector('.off-ok', { timeout: 30000 });
   await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.context().setOffline(true);
+  await setOffline(page, true);
   await page.goto(origin + '/');
   await page.waitForSelector('#nu');
   assert.equal(await at(page), '#/trip');
-  await page.context().setOffline(false);
+  await setOffline(page, false);
   // One bar in a station: the server takes the request and says nothing.
   const quiet = server.listeners('request')[0];
   server.removeAllListeners('request');
@@ -220,7 +231,7 @@ test('iPhone: the whole trip is copied in Safari and pasted in the app', async (
       const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], {
         type: 'image/jpeg',
       });
-      await tkTx('readwrite', (s) => s.put(blob, id));
+      await tkKeep(id, blob);
     },
     [PIC, jpg],
   );
@@ -239,7 +250,7 @@ test('iPhone: the whole trip is copied in Safari and pasted in the app', async (
   await app.waitForSelector('.trippage .tripcover');
   assert.equal(await at(app), '#/trip');
   const got = await app.evaluate(async (id) => {
-    const blob = await tkTx('readonly', (s) => s.get(id));
+    const blob = await tkGet(id);
     return {
       trip: S.trip,
       note: S.notes.kyoto,
@@ -299,7 +310,7 @@ test('iPhone: something else pasted changes nothing; the file way works too', as
   await app.waitForSelector('.trippage .tripcover');
   const keys = await app.evaluate(() => Object.keys(localStorage));
   assert.ok(!keys.includes('evil') && !keys.includes('tandem-session-v1'));
-  assert.equal(await app.evaluate((id) => tkTx('readonly', (s) => s.get(id)), PIC), undefined);
+  assert.equal(await app.evaluate((id) => tkGet(id), PIC), undefined);
   await close(app);
 });
 

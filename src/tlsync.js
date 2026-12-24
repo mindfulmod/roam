@@ -1061,15 +1061,15 @@ async function tsTx(mode, fn) {
     tx.onerror = tx.onabort = () => no(tx.error);
   });
 }
-const tsFileGet = (id) => tsTx('readonly', (s) => s.get(id));
-const tsFilePut = (id, rec) => tsTx('readwrite', (s) => s.put(rec, id));
+const tsFileGet = async (id) => picOut(await tsTx('readonly', (s) => s.get(id)));
+const tsFilePut = (id, rec) => picPut((v) => tsTx('readwrite', (s) => s.put(v, id)), rec);
 const tsFileDel = (ids) => tsTx('readwrite', (s) => ids.forEach((id) => s.delete(id)));
 async function tsFileAll() {
   const [keys, vals] = await Promise.all([
     tsTx('readonly', (s) => s.getAllKeys()),
     tsTx('readonly', (s) => s.getAll()),
   ]);
-  return keys.map((k, i) => [k, vals[i]]);
+  return keys.map((k, i) => [k, picOut(vals[i])]);
 }
 // Someone else's photo: fetched with your own sign-in, three at a time, and kept for the trip.
 const tsGetting = new Map();

@@ -159,7 +159,7 @@ async function kpPack(photos = true) {
     parts.push('\n}');
   };
   await section('pics', [...new Set(f.tickets.flatMap((t) => t.imgs))], async (id) =>
-    kpData(await tkTx('readonly', (s) => s.get(id))),
+    kpData(await tkGet(id)),
   );
   const own = [
     ...new Set([
@@ -405,8 +405,8 @@ async function kpKeep(got, how) {
       const pic = kind === 'pics',
         blob = (pic ? KP_ID : TLP_ID).test(id) && kpBlob(String((pic ? v : v?.blob) || ''));
       if (!blob) return;
-      if (await (pic ? tkTx('readonly', (s) => s.get(id)) : tlpGet(id))) return;
-      if (pic) await tkTx('readwrite', (s) => s.put(blob, id));
+      if (await (pic ? tkGet(id) : tlpGet(id))) return;
+      if (pic) await tkKeep(id, blob);
       else await tlpPut(id, { blob, date: validDate(v.date) ? v.date : '', t: tlTime(v.t) });
       fresh[kind].push(id);
     });

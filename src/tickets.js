@@ -239,6 +239,8 @@ async function tkTx(mode, fn) {
     tx.onerror = tx.onabort = () => no(tx.error);
   });
 }
+const tkGet = async (id) => picOut(await tkTx('readonly', (s) => s.get(id)));
+const tkKeep = (id, blob) => picPut((v) => tkTx('readwrite', (s) => s.put(v, id)), blob);
 // Drawn again as a sharp picture: a ticket's codes need their edges, so it is larger than a trip
 // photo and barely compressed. What was hidden in the file (where it was taken) is dropped.
 async function tkShrink(file) {
@@ -279,7 +281,7 @@ function tkFill(root = document) {
     const id = img.dataset.tkimg;
     try {
       if (!tkUrls[id]) {
-        const blob = await tkTx('readonly', (s) => s.get(id));
+        const blob = await tkGet(id);
         if (!blob) throw new Error('gone');
         tkUrls[id] ||= URL.createObjectURL(blob);
       }
@@ -377,7 +379,7 @@ async function tkSend(id) {
   try {
     const files = [];
     for (const [i, x] of t.imgs.entries()) {
-      const blob = await tkTx('readonly', (s) => s.get(x));
+      const blob = await tkGet(x);
       if (blob) files.push(new File([blob], `ticket-${i + 1}.jpg`, { type: 'image/jpeg' }));
     }
     const withFiles = { text, files };
@@ -456,7 +458,7 @@ async function tkPicked(input) {
     try {
       const id = tkUid(),
         blob = await tkShrink(f);
-      await tkTx('readwrite', (s) => s.put(blob, id));
+      await tkKeep(id, blob);
       draft.imgs.push(id);
     } catch {
       missed++;

@@ -66,7 +66,7 @@ async function full() {
       const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], {
         type: 'image/jpeg',
       });
-      await tkTx('readwrite', (x) => x.put(blob, pic));
+      await tkKeep(pic, blob);
       await tlpPut(shot, { blob, date: '2031-07-10', t: '12:10' });
       localStorage.setItem('tr-tickets', JSON.stringify([t]));
       localStorage.setItem('roam-trip-log', JSON.stringify({ v: 1, stops: [s] }));
@@ -267,7 +267,7 @@ test('a copy holds everything but the sign-in, and brings it to a new phone', as
       async ([pic, shot]) => ({
         trip: S.trip,
         ticket: tkList()[0].title,
-        pic: (await tkTx('readonly', (s) => s.get(pic))).size,
+        pic: (await tkGet(pic)).size,
         shot: (await tlpGet(shot)).blob.size,
         stops: tlRead().stops.length,
       }),
@@ -382,7 +382,7 @@ test('swapping keeps what was here, pictures too, and no room changes nothing', 
   const row = page.locator('.kp-list li', { hasText: 'Kyoto' }).first();
   await reload(page, () => row.locator('button').click());
   assert.deepEqual(await page.evaluate(() => [S.trip, tkList().length]), [STATE.trip, 1]);
-  assert.ok(await page.evaluate((id) => tkTx('readonly', (s) => s.get(id)).then(Boolean), PIC));
+  assert.ok(await page.evaluate((id) => tkGet(id).then(Boolean), PIC));
   await close(page);
 });
 

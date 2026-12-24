@@ -6,7 +6,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chromium, serveDist, openApp, go, PHONE, root } from './helpers.mjs';
+import { chromium, serveDist, openApp, go, PHONE, root, setOffline } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -623,7 +623,7 @@ test('with no signal the app still opens, and the log and the trip’s cities st
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   await page.waitForSelector('.tl-ready', { timeout: 15000 });
-  await page.context().setOffline(true);
+  await setOffline(page, true);
   await page.reload();
   await page.waitForSelector('[data-action="tl-else"], [data-action="tl-here"]');
   await page.$eval('[data-action="tl-else"]', (el) => el.click());

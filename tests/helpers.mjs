@@ -27,8 +27,10 @@ const types = {
   '.svg': 'image/svg+xml',
 };
 
+let cut = false; // no signal, in Safari's engine
 export async function serveDist() {
   const server = http.createServer(async (req, res) => {
+    if (cut) return req.socket.destroy();
     const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const file = path.join(dist, url.endsWith('/') ? url + 'index.html' : url);
     if (!file.startsWith(dist)) return res.writeHead(403).end();
@@ -45,6 +47,15 @@ export async function serveDist() {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   return { server, origin: `http://127.0.0.1:${server.address().port}` };
 }
+
+// No signal, or signal again. Playwright's own offline switch also stops Safari's engine from asking
+// the app's offline helper (sw.js), which a real iPhone does ask, so there the server goes silent.
+export async function setOffline(page, off) {
+  if (IPHONE) cut = off;
+  else await page.context().setOffline(off);
+}
+// Safari's engine calls a request the page left behind (a reload mid-fetch) an error of the page.
+export const isNoise = (e) => IPHONE && /due to access control checks/.test(String(e));
 
 export const PHONE = { width: 390, height: 844 };
 
@@ -126,7 +137,7 @@ export async function openApp(
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.TEST_SLOW) });
   }
   page.errors = [];
-  page.on('pageerror', (e) => page.errors.push(String(e.stack || e)));
+  page.on('pageerror', (e) => isNoise(e) || page.errors.push(String(e.stack || e)));
   // Anything the page's security policy refuses counts as an error too.
   page.on('console', (m) => {
     if (/Content Security Policy/i.test(m.text())) page.errors.push(m.text());
