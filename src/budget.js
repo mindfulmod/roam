@@ -156,10 +156,25 @@ function monthOfDate(d) {
 
 // Typical round-trip economy fare per person, from a distance curve. Very short hops are
 // treated as a train or bus; smaller airports add a connecting leg.
+// Close enough to home to go by road or rail (src/weekend.js): then nobody books a flight. The
+// farther, the more fuel or the longer the ticket.
+function nearHome(o, c) {
+  if (!o || !c) return null;
+  const km = hav(o, c),
+    way = typeof WEEKEND === 'undefined' ? null : WEEKEND[o.id]?.near[c.id],
+    mins = way && [way[0], way[2]].filter(Boolean);
+  if (km >= COSTS.groundKm && !(mins && Math.min(...mins) <= 345)) return null;
+  // The train where it is about as quick, else the car.
+  const rail = way?.[2] && (!way[0] || way[2] <= way[0] + 45);
+  return { km, by: !way ? '' : rail ? (way[3] ? 'ferry' : 'train') : 'car' };
+}
 function fareUSD(o, c, m = budgetMonth()) {
   const km = hav(o, c),
     k = COSTS.cities[c.id] || {};
-  if (km < COSTS.groundKm) return { lo: COSTS.ground[0], hi: COSTS.ground[1], km, ground: true };
+  if (nearHome(o, c)) {
+    const far = Math.max(1, km / COSTS.groundKm);
+    return { lo: COSTS.ground[0] * far, hi: COSTS.ground[1] * far, km, ground: true };
+  }
   const curve = COSTS.fareCurve;
   let lo = curve.at(-1)[1];
   for (let i = 0; i < curve.length; i++) {
@@ -541,7 +556,7 @@ function cityPriceLinks(c, days) {
   const o = budgetOrigin(),
     d = searchStart(c.id),
     back = d && addDays(d, days);
-  return `<div class="pricelinks"><span>Check real prices${d ? ` for ${dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && hav(o, c) >= COSTS.groundKm ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
+  return `<div class="pricelinks"><span>Check real prices${d ? ` for ${dateGB(d, { day: 'numeric', month: 'short' })}–${dateGB(back, { day: 'numeric', month: 'short' })}` : ''}</span><div>${o && !nearHome(o, c) ? priceBtn(flightsUrl(o.name, c.name, d, back), 'Flights') : ''}${priceBtn(hotelsUrl(c, d, back), 'Hotels')}${priceBtn(homesUrl(c, d, back), 'Homes')}</div></div>`;
 }
 function tripPriceLinks() {
   const o = budgetOrigin(),
@@ -551,12 +566,13 @@ function tripPriceLinks() {
     last = C[ids.at(-1)],
     start = searchStart(ids[0]),
     end = start && addDays(start, totalDays() + transferDays()),
-    flights = !o
-      ? ''
-      : first.id === last.id
-        ? priceBtn(flightsUrl(o.name, first.name, start, end), 'Flights')
-        : priceBtn(flightsUrl(o.name, first.name, start), `Flight to ${esc(first.name)}`) +
-          priceBtn(flightsUrl(last.name, o.name, end), 'Flight home');
+    flights =
+      !o || (nearHome(o, first) && nearHome(o, last))
+        ? ''
+        : first.id === last.id
+          ? priceBtn(flightsUrl(o.name, first.name, start, end), 'Flights')
+          : priceBtn(flightsUrl(o.name, first.name, start), `Flight to ${esc(first.name)}`) +
+            priceBtn(flightsUrl(last.name, o.name, end), 'Flight home');
   const stays = ids
     .map((id, i) => {
       const c = C[id],
@@ -622,14 +638,18 @@ function tripCost() {
   }
   ids.forEach((id, i) => {
     const c = C[id],
-      nights = (S.days[id] || c.days) + (i ? 1 : 0),
-      x = cityCost(c, nights, n, o || c, tripMonth(id)),
+      span = (S.days[id] || c.days) + (i ? 1 : 0),
+      // A weekend: home on the last day, so a night fewer than days.
+      nights = ids.length === 1 && span > 1 && span <= 4 ? span - 1 : span,
+      x = cityCost(c, span, n, o || c, tripMonth(id)),
       own = Number(S.lodging[id]) || 0,
       extra = Number(S.extra[id]) || 0;
     lines.push({
       head: `${esc(c.name)} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
     });
-    const stay = own ? Array(2).fill(toUSD(own, c.currency) * n * nights) : x.parts.stay;
+    const stay = own
+      ? Array(2).fill(toUSD(own, c.currency) * n * nights)
+      : x.parts.stay.map((v) => (v * nights) / span);
     plus(
       add(
         'stay',

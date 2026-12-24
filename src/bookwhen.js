@@ -133,7 +133,11 @@ function bwJapanTrain() {
 function bwBy(id) {
   if (!S.startDate) return '';
   const busy = bwBusy(S.startDate),
-    lead = { 'rd-flights': busy ? 100 : 75, 'rd-stays': busy ? 75 : 45 }[id];
+    land = gwLand() !== null,
+    lead = {
+      'rd-flights': land ? (busy ? 45 : 28) : busy ? 100 : 75,
+      'rd-stays': busy ? 75 : 45,
+    }[id];
   return lead ? bwDay(S.startDate, -lead) : '';
 }
 
@@ -212,10 +216,10 @@ function bwExtraHtml() {
     ),
     places = rdDayList().flatMap((d) => d.items || []),
     free = places.filter((p) => !rdMust(p) && p.reservation !== 'Recommended').length,
-    us = S.trip.some((id) => C[id]?.country === 'United States');
+    us = gwLand() === null && S.trip.some((id) => C[id]?.country === 'United States');
   const calm = [
     ['moon', 'Stays', 'Pick free cancellation. Book early, change later.'],
-    [
+    gwLand() === null && [
       'plane',
       'Flights',
       'The cheapest fares rarely allow changes. If dates may move, pay a little for one that does.',

@@ -176,6 +176,20 @@ test('money left from a past trip is asked about, never dropped', async () => {
   assert.match(await page.textContent('.su-of'), /^CA\$900 of/);
 });
 
+test('each plan keeps its own savings while another is open', async () => {
+  const page = await cost({ ...TRIP, saveup: { have: 700, cur: 'CAD' } });
+  const pots = await page.evaluate(() => {
+    asStart({ trip: ['montreal'], days: { montreal: 3 }, startDate: '2027-02-13' }, 'Montreal.');
+    const weekend = S.saveup.have,
+      land = suCardHtml();
+    asTake(S.aside[0].id);
+    return { weekend, big: S.saveup.have, land };
+  });
+  assert.deepEqual([pots.weekend, pots.big], [0, 700]);
+  assert.doesNotMatch(pots.land, /undefined|NaN/);
+  assert.deepEqual(page.errors, []);
+});
+
 test('fits a small phone; the city page and the Book step say it too', async () => {
   const page = await cost(TRIP, undefined, { width: 320, height: 568 });
   await page.click('.su-ideas summary').catch(() => {});

@@ -117,17 +117,14 @@ function rdItems() {
   // A pilgrim walk on the trip: beds, trains, what to practise (src/walks.js).
   rows.push(...cmnReadyRows(), ...crcReadyRows());
   if (border.length) rows.push(...border);
-  else add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
-  // Tickets kept here are booked already (src/tickets.js).
-  const flights = tkFlights();
-  add(
-    'flights',
-    'plane',
-    'Flights',
-    TK_FLIGHTS[flights] || '2–3 months before',
-    '',
-    flights === 'both',
-  );
+  else if (!budgetOrigin() || S.trip.some((id) => C[id].country !== enHome()))
+    add('passport', 'passport', 'Passport', 'Valid 6+ months after you fly home');
+  // Tickets kept here are booked already (src/tickets.js). Up the road, the way there is a train or
+  // the car (src/weekend.js).
+  const flights = tkFlights(),
+    [wayIco, wayName, wayWhen] = gwRow();
+  add('flights', wayIco, wayName, tkWay()[flights] || wayWhen, '', flights === 'both');
+  if (gwLand() !== null) rows.at(-1).due = 28;
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
   if (kids) rows.push(kids);

@@ -34,14 +34,14 @@ function suCost() {
   const own = toUSD(S.saveup.goal, S.saveup.cur || budgetCurrency());
   return { o, part, est: est * k, goal: own || est * k, own: own > 0 };
 }
-const suFlown = () => tkFlights() === 'both' || psDone('rd-flights');
+// Flights, or the train or drive that takes their place on a trip close to home (gwRow).
+const suFlown = () => psSteps().find((s) => s.key === 'book').book[0].done;
 
 // How much at a time for the dates in S.startDate: { now, then, until, left, ... }.
-function suPlan() {
+function suPlan(flown = suFlown()) {
   const cost = suCost(),
     today = tlToday(),
     [every] = SU_EVERY[S.saveup.by],
-    flown = suFlown(),
     flights = Math.min(cost.part.travel || 0, cost.goal),
     // Booked flights are money already found, whatever the pot says.
     have = Math.max(suHave(), flown ? flights : 0),
@@ -60,11 +60,11 @@ function suPlan() {
   return plan;
 }
 // The plan if something about the trip were different; nothing is changed.
-function suIf(change) {
+function suIf(change, flown) {
   const was = { startDate: S.startDate, days: S.days, budget: S.budget };
   Object.assign(S, change);
   try {
-    return suPlan();
+    return suPlan(flown);
   } finally {
     Object.assign(S, was);
   }
@@ -92,7 +92,7 @@ function suIdeas(p) {
       })
       .map(({ y, m }) => {
         const day = psMonthDay(y, m);
-        return { id: 'su-month', arg: day, m, y, plan: suIf({ startDate: day }) };
+        return { id: 'su-month', arg: day, m, y, plan: suIf({ startDate: day }, p.flown) };
       })
       .sort((a, b) => a.plan.est - b.plan.est)[0];
     if (best)
@@ -137,10 +137,17 @@ function suWhenHtml(p) {
   const row = (ico, name, usd, when, done) =>
     `<li${done ? ' class="done"' : ''}>${icon(done ? 'check' : ico)}<span><b>${name}</b><small>${esc(when)}</small></span><strong>${usd ? cash(usd) : ''}</strong></li>`;
   const { part } = p,
+    way = psSteps().find((s) => s.key === 'book').book[0],
     there = (part.daily || 0) + (part.car || 0) + (part.extra || 0);
   return `<h3 class="su-h">What is paid when</h3><ul class="su-when">${
     p.o
-      ? row('plane', 'Flights', part.travel, p.flown ? 'Booked' : bwWhen('rd-flights'), p.flown)
+      ? row(
+          way.ico,
+          esc(way.label),
+          part.travel,
+          p.flown ? 'Booked' : way.kept || bwWhen('rd-flights') || way.when,
+          p.flown,
+        )
       : `<li>${icon('plane')}<span><b>Flights</b><small>Not in yet</small></span><button type="button" class="btn light small" data-action="bud-edit">Add your city</button></li>`
   }${row('moon', 'Stays', part.stay, 'Many let you pay when you arrive')}${
     part.hops ? row('train', 'Between cities', part.hops, 'A few weeks before') : ''
@@ -182,7 +189,7 @@ function suCardHtml() {
   else
     body = `<p class="su-big"><b>${cash(p.now)} ${word}</b><small>${
       p.until
-        ? `until ${esc(bwFmt(p.until))} for flights, then ${cash(p.then)}`
+        ? `until ${esc(bwFmt(p.until))} for ${gwLand() === null ? 'flights' : 'getting there'}, then ${cash(p.then)}`
         : `until you go, ${esc(bwFmt(S.startDate))}`
     }</small></p>${suEveryHtml()}<div class="su-acts"><button type="button" class="btn small" data-action="su-add" data-id="${Math.min(amount, Math.ceil(fromUSD(left)))}">${icon('plus')} I put ${cash(Math.min(p.now, left))} aside</button><button type="button" class="btn light small" data-action="su-edit">${icon('pencil')} Change</button></div>${suWhenHtml(p)}${suIdeasHtml(p)}`;
   return `<section class="su-card" id="saveup" aria-labelledby="su-h"><header><h2 id="su-h">Save up for it</h2><span class="su-own">${icon('eyeoff')}Only you see this</span></header>${old ? '' : `${suSky(p.goal ? p.have / p.goal : 0)}<p class="su-of"><b>${cash(p.have)}</b> of about ${cash(p.goal)}${S.people > 1 ? (suAll() ? ` for all ${S.people}` : ', your share') : ''}</p>`}${body}<p class="su-fine">${p.own ? 'From your own total.' : 'A rough estimate, from the trip cost below. Shopping and insurance are extra.'}</p></section>`;
@@ -191,13 +198,14 @@ function suCardHtml() {
 // ---------------------------------------------------------------- no dates yet
 // The first month, in the next three years, whose own estimate this amount covers in time.
 function suWhenAble(usd) {
-  const now = tlToday();
+  const now = tlToday(),
+    flown = suFlown();
   let y = +now.slice(0, 4),
     m = +now.slice(5, 7);
   for (let i = 0; i < 36; i++) {
     if (++m > 12) ((m = 1), y++);
     const day = psMonthDay(y, m);
-    if (suIf({ startDate: day }).now <= usd * 1.001) return { y, m, day };
+    if (suIf({ startDate: day }, flown).now <= usd * 1.001) return { y, m, day };
   }
   return null;
 }

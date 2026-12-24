@@ -71,11 +71,15 @@ function hnPhase() {
   if (on) return { k: 'on', t: on };
   const back = wuNudgeHtml();
   if (back) return { k: 'back', t: list.find((t) => t.now === 'story'), html: back };
-  const next = list.find((t) => t.now === 'plan' && (t.from || t.plan));
+  let next = list.find((t) => t.now === 'plan' && (t.from || t.plan));
+  // A weekend that waits beside the big trip leads while it comes first.
+  for (const t of list)
+    if (t.aside && t.now === 'plan' && t.from && (!next?.from || t.from < next.from)) next = t;
   if (next) return { k: 'plan', t: next };
   return { k: 'dream' };
 }
-const hnPlanCities = (t) => (t.plan === '#/trip' ? S.trip.filter(validCity) : []);
+const hnPlanCities = (t) =>
+  (t.aside?.trip || (t.plan === '#/trip' ? S.trip : [])).filter(validCity);
 // Which city day `n` (from 1) of the plan on this phone is in, or ''.
 function hnCityOn(n) {
   if (typeof rdDayList !== 'function' || !S.trip.length) return '';
