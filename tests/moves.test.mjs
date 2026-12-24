@@ -15,7 +15,7 @@ after(async () => {
   await browser?.close();
   server?.close();
 });
-const LEFT = '.mv-ghost, .modal-gone, .mv-road, .toast.gone, .toast.torn';
+const LEFT = '.mv-ghost, .modal-gone, html[data-slide], .toast.gone, .toast.torn';
 const open = async (hash, motion = true) => {
   const page = await openApp(browser, origin, { hash, state, motion });
   await page.waitForFunction(() => moreDone);

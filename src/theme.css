@@ -6,6 +6,7 @@
 :root {
   color-scheme: light;
   --map-land: #eef0df;
+  --map-water: #e6e4e3;
   --map-border: #bbccc1;
 }
 :root[data-theme='dark'] {
@@ -20,7 +21,8 @@
   --line: #302e2c;
   --shadow: 0 16px 45px #0007;
   --photo-filter: saturate(1.2) contrast(1.04) brightness(0.94);
-  --map-land: #201f1e;
+  --map-land: #282624;
+  --map-water: #161514;
   --map-border: #43403d;
 }
 @media (prefers-color-scheme: dark) {
@@ -36,7 +38,8 @@
     --line: #302e2c;
     --shadow: 0 16px 45px #0007;
     --photo-filter: saturate(1.2) contrast(1.04) brightness(0.94);
-    --map-land: #201f1e;
+    --map-land: #282624;
+    --map-water: #161514;
     --map-border: #43403d;
   }
 }
@@ -135,10 +138,8 @@
   --k-d99a2b-t: #d99a2b;
   --k-dce8e1-s: #dce8e1;
   --k-e4eaf0-s: #e4eaf0;
-  --k-e5e3e1-s: #e5e3e1;
   --k-e5eaf6-s: #e5eaf6;
   --k-e5eee6-s: #e5eee6;
-  --k-e6e4e3-s: #e6e4e3;
   --k-e7764b-s: #e7764b;
   --k-e7ece4-s: #e7ece4;
   --k-e8dcc8-b: #e8dcc8;
@@ -147,7 +148,6 @@
   --k-e8f0dc-s: #e8f0dc;
   --k-e9e8d8-s: #e9e8d8;
   --k-e9ede2-s: #e9ede2;
-  --k-eaf0e8-s: #eaf0e8;
   --k-eaf0e9-s: #eaf0e9;
   --k-eaf1de-s: #eaf1de;
   --k-eceee8-b: #eceee8;
@@ -242,10 +242,8 @@
   --k-d99a2b-t: #d99a2b;
   --k-dce8e1-s: #23211f;
   --k-e4eaf0-s: #23211f;
-  --k-e5e3e1-s: #23211f;
   --k-e5eaf6-s: #141312;
   --k-e5eee6-s: #23211f;
-  --k-e6e4e3-s: #23211f;
   --k-e7764b-s: #e7764b;
   --k-e7ece4-s: #23211f;
   --k-e8dcc8-b: #634e2a;
@@ -254,7 +252,6 @@
   --k-e8f0dc-s: #23211f;
   --k-e9e8d8-s: #23211f;
   --k-e9ede2-s: #23211f;
-  --k-eaf0e8-s: #23211f;
   --k-eaf0e9-s: #23211f;
   --k-eaf1de-s: #23211f;
   --k-eceee8-b: #404634;
@@ -350,10 +347,8 @@
     --k-d99a2b-t: #d99a2b;
     --k-dce8e1-s: #23211f;
     --k-e4eaf0-s: #23211f;
-    --k-e5e3e1-s: #23211f;
     --k-e5eaf6-s: #141312;
     --k-e5eee6-s: #23211f;
-    --k-e6e4e3-s: #23211f;
     --k-e7764b-s: #e7764b;
     --k-e7ece4-s: #23211f;
     --k-e8dcc8-b: #634e2a;
@@ -362,7 +357,6 @@
     --k-e8f0dc-s: #23211f;
     --k-e9e8d8-s: #23211f;
     --k-e9ede2-s: #23211f;
-    --k-eaf0e8-s: #23211f;
     --k-eaf0e9-s: #23211f;
     --k-eaf1de-s: #23211f;
     --k-eceee8-b: #404634;

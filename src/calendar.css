@@ -987,3 +987,50 @@
     grid-template-columns: repeat(7, minmax(0, 18px));
   }
 }
+
+/* The little calendar and clock at the end of a date or time box are ours, not the browser's. */
+input::-webkit-calendar-picker-indicator {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: var(--teal);
+  cursor: pointer;
+  filter: none;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Cpath%20d=%27M4%205.5h16V20H4ZM4%2010.5h16M8.5%203v4.5M15.5%203v4.5%27/%3E%3Ccircle%20cx=%2715.5%27%20cy=%2715.3%27%20r=%271.6%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Cpath%20d=%27M4%205.5h16V20H4ZM4%2010.5h16M8.5%203v4.5M15.5%203v4.5%27/%3E%3Ccircle%20cx=%2715.5%27%20cy=%2715.3%27%20r=%271.6%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+}
+input[type='time']::-webkit-calendar-picker-indicator {
+  -webkit-mask-image: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%207v5.2l3.4%202.2%27/%3E%3C/svg%3E');
+  mask-image: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Ccircle%20cx=%2712%27%20cy=%2712%27%20r=%279%27/%3E%3Cpath%20d=%27M12%207v5.2l3.4%202.2%27/%3E%3C/svg%3E');
+}
+/* So is the cross that empties a search box. */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--muted);
+  cursor: pointer;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Cpath%20d=%27M5%207l12%2012M7%205l12%2012M5%2017L17%205M7%2019L19%207%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23000%27%20stroke-width=%271.9%27%3E%3Cpath%20d=%27M5%207l12%2012M7%205l12%2012M5%2017L17%205M7%2019L19%207%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+}
+/* The words waiting in an empty box are as dark in Safari as anywhere else. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+/* And no tiny grey arrows in a box for a number. */
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

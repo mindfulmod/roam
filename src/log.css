@@ -597,7 +597,7 @@
   font-size: 14px;
 }
 .lg-danger {
-  color: #b3261e;
+  color: color-mix(in srgb, #d3302f 74%, var(--ink));
 }
 @media (max-width: 900px) {
   .lg-head {
@@ -626,7 +626,7 @@
 #tl-map {
   position: absolute;
   inset: 0;
-  background: var(--teal2);
+  background: var(--map-water);
 }
 .lg-samplenote {
   display: none;
