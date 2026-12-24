@@ -9236,14 +9236,13 @@
             {
               "by": "walk",
               "to": "Old town",
-              "min": [15, 20],
+              "min": [14, 20],
               "cost": [0, 0],
               "easy": true,
               "note": "Uphill"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Santiago_de_Compostela#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Santiago-de-Compostela-Station/Santiago-de-Compostela-Cathedral"
         }
       ],
       "watch": "The airport bus stops soon after midnight and starts again about 6 am."
@@ -9645,17 +9644,16 @@
             {
               "by": "train",
               "to": "Den Haag Centraal",
-              "min": [30, 40],
-              "line": "Direct train",
-              "easy": true
+              "min": [30, 45],
+              "line": "NS train",
+              "easy": true,
+              "note": "About every 20 min"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/The_Hague#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Amsterdam-Airport-Schiphol-AMS/Den-Haag-Centraal"
         }
       ],
-      "card": "Tap your bank card in and out, on trains and trams.",
-      "watch": "There are two stations. Centraal is nearest the sights; Den Haag HS is a tram ride south."
+      "card": "Tap your bank card in and out, on trains and trams."
     },
     "ghent": {
       "hubs": [
@@ -9858,10 +9856,10 @@
               "easy": true
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Zakynthos#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Zakynthos#Get_in"
         }
-      ]
+      ],
+      "watch": "Boats from Kyllini land in town. Boats from Kefalonia land at Agios Nikolaos, in the far north."
     },
     "hue": {
       "hubs": [
@@ -10058,8 +10056,7 @@
               "easy": true
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Lecce#Get_in",
-          "rough": true
+          "url": "https://en.wikivoyage.org/wiki/Lecce#Get_in"
         }
       ]
     },
@@ -10369,14 +10366,13 @@
             {
               "by": "car",
               "to": "Your hotel",
-              "min": [35, 50],
+              "min": [40, 50],
               "line": "Shared shuttle",
               "easy": true,
               "note": "Book it with your hotel before you fly"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Göreme#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Nevsehir-Airport-NAV/G%C3%B6reme"
         },
         {
           "code": "ASR",
@@ -10386,14 +10382,13 @@
             {
               "by": "car",
               "to": "Your hotel",
-              "min": [60, 80],
+              "min": [65, 80],
               "line": "Shared shuttle",
               "easy": true,
               "note": "Book it with your hotel before you fly"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Göreme#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Kayseri-Airport-ASR/G%C3%B6reme"
         }
       ],
       "watch": "Fares rise often here, so we show none: check them on the day. Two airports serve the valleys: Nevşehir is nearer, Kayseri has more flights."
@@ -10412,17 +10407,23 @@
               "easy": true
             },
             {
+              "by": "train",
+              "to": "Altstadt station",
+              "min": [5, 5],
+              "line": "S-Bahn",
+              "note": "About every 15 min, to the far end of the old town"
+            },
+            {
               "by": "walk",
               "to": "Old town",
-              "min": [30, 40],
+              "min": [40, 45],
               "cost": [0, 0]
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Heidelberg#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Heidelberg-Hauptbahnhof/Heidelberg-Altstadt"
         }
       ],
-      "watch": "The main station is well outside the old town. Altstadt station is nearer, but fast trains skip it."
+      "watch": "The main station is well outside the old town, about 3.5 km away."
     },
     "jiufen": {
       "hubs": [
@@ -10462,11 +10463,18 @@
               "by": "taxi",
               "to": "Killarney",
               "min": [15, 25],
-              "easy": true
+              "easy": true,
+              "note": "On the meter: say no to a flat cash price"
+            },
+            {
+              "by": "bus",
+              "to": "Killarney",
+              "min": [30, 30],
+              "line": "Bus 14",
+              "note": "5 a day. Pay the driver, cash or card"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Killarney#Get_in",
-          "rough": true
+          "url": "https://www.cestee.com/airport/kerry-kir/transport"
         },
         {
           "name": "Killarney station",
@@ -10495,14 +10503,13 @@
             {
               "by": "ferry",
               "to": "White Beach",
-              "min": [45, 90],
+              "min": [40, 65],
               "line": "Tricycle, boat, e-trike",
               "easy": true,
               "note": "Or walk 10 min to the jetty. Pay the port and island fees there"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Boracay#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Caticlan-Airport-MPH/Boracay"
         },
         {
           "code": "KLO",
@@ -10522,7 +10529,7 @@
           "rough": true
         }
       ],
-      "watch": "Keep your hotel booking handy: you may be asked for it at the jetty. Caticlan is much nearer than Kalibo."
+      "watch": "Caticlan is the near airport. Kalibo is about 90 min by road from the boat jetty."
     },
     "paros": {
       "hubs": [
@@ -10535,18 +10542,11 @@
               "to": "Parikia old town",
               "min": [5, 10],
               "cost": [0, 0],
-              "easy": true
-            },
-            {
-              "by": "bus",
-              "to": "Naoussa",
-              "min": [15, 25],
-              "line": "KTEL bus",
-              "note": "The stop is by the port"
+              "easy": true,
+              "note": "Buses to Naoussa leave from beside the port"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Paros#Get_in",
-          "rough": true
+          "url": "https://www.thetraveler.org/ultimate-guide-to-parikia-top-sights-things-to-do-and-essential-tips-before-you-go/"
         },
         {
           "code": "PAS",
@@ -10558,11 +10558,10 @@
               "to": "Parikia",
               "min": [15, 20],
               "easy": true,
-              "note": "Few taxis: ask your hotel to book one"
+              "note": "Or an island bus in season"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Paros#Get_in",
-          "rough": true
+          "url": "https://www.thetraveler.org/ultimate-guide-to-parikia-top-sights-things-to-do-and-essential-tips-before-you-go/"
         }
       ],
       "watch": "Strong summer winds can stop ferries. Leave a day spare before your flight home."
@@ -10626,14 +10625,13 @@
             {
               "by": "taxi",
               "to": "Medina",
-              "min": [20, 30],
-              "line": "Grand taxi",
+              "min": [15, 30],
+              "line": "Airport taxi",
               "easy": true,
               "note": "Agree the fare first"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Tangier#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Tangier-Airport-TNG/Tangier"
         },
         {
           "name": "Tanger Ville port",
@@ -10680,13 +10678,19 @@
             {
               "by": "car",
               "to": "Historic district",
-              "min": [20, 30],
+              "min": [15, 30],
               "line": "Uber, Lyft or taxi",
               "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Downtown Transit Mall",
+              "min": [50, 50],
+              "line": "CARTA bus 11",
+              "note": "About every hour"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Charleston_(South_Carolina)#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Charleston-Airport-CHS/Charleston"
         }
       ]
     },
@@ -10705,8 +10709,7 @@
               "easy": true
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Savannah#Get_in",
-          "rough": true
+          "url": "https://www.rome2rio.com/s/Savannah-Airport-SAV/Savannah"
         }
       ]
     },
@@ -10720,7 +10723,7 @@
             {
               "by": "car",
               "to": "Kihei or Wailea",
-              "min": [20, 35],
+              "min": [20, 40],
               "line": "Hire car",
               "easy": true,
               "note": "Book it before you fly"
@@ -10728,12 +10731,27 @@
             {
               "by": "car",
               "to": "Kaanapali",
-              "min": [40, 60],
-              "line": "Hire car or Uber"
+              "min": [45, 60],
+              "line": "Hire car"
+            },
+            {
+              "by": "taxi",
+              "to": "Kihei",
+              "min": [20, 25],
+              "cost": [33, 55],
+              "line": "Airport taxi",
+              "note": "Per car, before a tip"
+            },
+            {
+              "by": "taxi",
+              "to": "Kaanapali",
+              "min": [45, 60],
+              "cost": [87, 87],
+              "line": "Airport taxi",
+              "note": "About this per car, before a tip"
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Maui#Get_in",
-          "rough": true
+          "url": "https://www.thetraveler.org/kahului-airport-to-maui-resorts-best-transfers-when-to-rent/"
         }
       ]
     },
@@ -10746,17 +10764,19 @@
             {
               "by": "bus",
               "to": "Old town",
-              "min": [25, 35],
-              "easy": true
+              "min": [15, 30],
+              "easy": true,
+              "line": "Bus 60 or 61",
+              "note": "Not very often"
             },
             {
               "by": "taxi",
               "to": "Old town",
-              "min": [15, 25]
+              "min": [15, 20],
+              "cost": [10000, 12000]
             }
           ],
-          "url": "https://en.wikivoyage.org/wiki/Gyeongju#Get_in",
-          "rough": true
+          "url": "https://mileasia.com/korea/busan-to-gyeongju/"
         },
         {
           "name": "Gyeongju bus terminal",
@@ -10774,7 +10794,7 @@
           "rough": true
         }
       ],
-      "watch": "The fast train stops out of town. It was once called Singyeongju, and some maps still say so."
+      "watch": "The fast train stops about 8 km out of town. Many maps and guides still call it Singyeongju."
     }
   }
 }
