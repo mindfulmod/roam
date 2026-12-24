@@ -311,7 +311,7 @@ function dyWhoHtml(plan, it) {
   const who = dyComing(plan, it),
     me = plMe(),
     kind = { ticket: 'sight' }[it.type] || it.type;
-  return `<div class="dy-who"><span class="dy-faces">${who.length === all.length ? '<small>All of you are coming</small>' : who.length ? plFaces(plan, who) : '<small>Nobody is coming yet</small>'}</span><button type="button" class="btn light small" data-action="dy-in" data-id="${it.id}" aria-pressed="${who.includes(me)}">${who.includes(me) ? 'Not for me' : 'I’m in'}</button><button type="button" class="btn light small" data-action="dy-ticket" data-id="${it.id}" data-key="${esc(kind)}">${icon('ticket')} My ticket</button></div>`;
+  return `<div class="dy-who"><span class="dy-faces">${who.length === all.length ? '<small>All coming</small>' : who.length ? plFaces(plan, who) : '<small>Nobody is coming yet</small>'}</span><button type="button" class="btn light small" data-action="dy-in" data-id="${it.id}" aria-pressed="${who.includes(me)}">${who.includes(me) ? 'Not for me' : 'I’m in'}</button><button type="button" class="btn light small" data-action="dy-ticket" data-id="${it.id}" data-key="${esc(kind)}">${icon('ticket')} My ticket</button></div>`;
 }
 function dyWhoPick(plan) {
   const all = plActive(plan);
