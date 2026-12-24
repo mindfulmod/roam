@@ -6,8 +6,11 @@
    edges.css.
    ------------------------------------------------------------------ */
 
-/* Words picked out with a finger or a mouse are gone over with an orange marker. */
-::selection {
+/* Words picked out with a finger or a mouse are gone over with an orange marker.
+   Named elements, not a bare ::selection: that one makes Chrome work out the look of the whole page
+   again whenever anything on <html> changes, twice for each tab. */
+body::selection,
+:is(p, h1, h2, h3, li, small, strong)::selection {
   background: color-mix(in srgb, var(--teal-fill) 28%, transparent);
 }
 html {
@@ -575,7 +578,6 @@ summary::marker {
 .ge-meet-time {
   border-image: var(--tear-r);
 }
-.cityglance .g-tile + .g-tile,
 .st-gap,
 .st-leg,
 .cn-ride {
@@ -640,9 +642,18 @@ summary::marker {
   border-image: var(--edge-plate);
   border-radius: var(--r-plate);
 }
-.citycard {
+/* A city's card is a ticket too: the photo is its top, the words have paper round them. */
+.citycard:nth-child(n) {
+  overflow: hidden;
   border-image: var(--edge-ticket);
   border-radius: var(--r-card);
+  background: var(--white);
+}
+.citycard .cityimage {
+  border-radius: 0;
+}
+.citycard .citybody {
+  padding: 10px 12px 12px;
 }
 .door .hero-search,
 .door-search .hero-search {

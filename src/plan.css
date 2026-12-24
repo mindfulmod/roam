@@ -992,7 +992,7 @@
 .pl-item:has(> .pl-replies.none:not([open])) > .pl-acts,
 .pl-item > div:has(> .pl-replies.none:not([open])) > .pl-acts,
 .pl-item:has(> .pl-replies.none:not([open])) > .pl-opts,
-.pl-item:has(> .pl-replies.none:not([open])) > :nth-last-child(2) {
+.pl-item:has(> .pl-replies.none:not([open])) > :is(p, button):nth-last-child(2) {
   padding-right: 40px;
 }
 .pl-reply > span:not(.st-avatar) {
@@ -1048,6 +1048,7 @@
 }
 /* On the road, what is next has to be in sight without scrolling: the cover is one line. */
 @media (max-width: 899px) {
+  .trippage.on .land,
   .trippage.on .tc-pics,
   .trippage.on .tc-total,
   .trippage.on .tc-copy .eyebrow,

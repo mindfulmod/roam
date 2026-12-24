@@ -1071,8 +1071,10 @@ small {
 }
 .reviewstrip {
   padding: 18px 21px;
-  background: var(--k-eaf0e8-s);
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+  background: var(--white);
   display: flex;
   gap: 15px;
   margin-bottom: 22px;
@@ -1585,7 +1587,7 @@ small {
 #atlasmap {
   width: 100%;
   height: 100%;
-  background: var(--k-e5e3e1-s);
+  background: var(--map-water);
 }
 .map-top {
   position: absolute;
@@ -6047,6 +6049,8 @@ a.fact b {
   font-weight: 700;
 }
 .rc-total b {
+  margin-left: 10px;
+  white-space: nowrap;
   font-size: 22px;
 }
 .rc-sub,
@@ -6951,6 +6955,11 @@ a.fact b {
   inset: 0;
 }
 
+/* Your own photo has nobody to credit. */
+.hero-credit:empty {
+  display: none;
+}
+
 /* ------------------------------------------------------------------
    Photo credits sit behind a small "i" until tapped
    ------------------------------------------------------------------ */
@@ -6972,8 +6981,8 @@ a.fact b {
   font-size: 0;
   text-shadow: none;
 }
-.hero-credit:has(a):not(.open) > *,
-.photo-caption:has(a):not(:has(br)):not(.open) > * {
+.hero-credit:has(a):not(.open) > :is(a, span),
+.photo-caption:has(a):not(:has(br)):not(.open) > :is(a, span) {
   display: none;
 }
 .hero-credit:has(a):not(.open)::after,
@@ -7179,7 +7188,7 @@ a.fact b {
   height: min(560px, 68vh);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: var(--map-water, var(--k-e6e4e3-s));
+  background: var(--map-water);
   z-index: 0;
 }
 .tm-open {
@@ -7415,6 +7424,7 @@ a.fact b {
   font-size: 14px;
 }
 .tcb-top b {
+  white-space: nowrap;
   font-size: 26px;
 }
 .tcb-track {
@@ -7582,8 +7592,10 @@ a.fact b {
     justify-content: space-between;
     gap: 12px;
     padding: 9px 12px 9px 16px;
-    border-radius: 14px;
-    background: var(--k-2e2924-s);
+    border: 1px solid transparent;
+    border-image: var(--edge-sign);
+    border-radius: var(--r-plate);
+    background: var(--k-2e2924-s) border-box;
     color: #fff;
     text-decoration: none;
     box-shadow: 0 8px 28px #2b262140;
@@ -7613,7 +7625,7 @@ a.fact b {
     font-weight: 700;
     font-size: 13px;
     background: #ffffff26;
-    border-radius: 9px;
+    border-radius: 7px;
     padding: 8px 11px;
   }
   body.has-minicart {
@@ -8456,7 +8468,7 @@ a.srcchip:hover {
   height: min(560px, 62vh);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: var(--map-water, var(--k-e6e4e3-s));
+  background: var(--map-water);
   z-index: 0;
 }
 .price-pin-wrap {
@@ -9588,7 +9600,7 @@ img.photo {
   .nav {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--k-fbfcf8f5-s);
+    background: var(--white);
     box-shadow: 0 6px 18px #1d1a1724;
   }
   .modal-main-actions,
@@ -9633,7 +9645,7 @@ img.photo {
   min-width: 0;
   padding: 10px;
   border: 1px solid var(--line);
-  border-image: var(--edge-card);
+  border-image: var(--edge-ticket);
   border-radius: var(--r-card);
   background: var(--k-fff-s);
   color: var(--ink);
@@ -9851,7 +9863,8 @@ img.photo {
     padding: 10px 14px 6px;
   }
   .cityglance .g-tile + .g-tile {
-    border-left: 1px solid var(--line);
+    border-left: 1px solid;
+    border-image: var(--tear-l);
   }
   .cityglance .g-tile label {
     font-size: 13px;
@@ -10797,11 +10810,11 @@ img.tl-photo,
   :is(.citygrid, .hrow) .citycard .citybody {
     position: relative;
     flex: 1;
-    padding-bottom: 58px;
+    padding-bottom: 64px;
   }
   :is(.citygrid, .hrow) .citycard .cardfoot {
     position: absolute;
-    inset: auto 2px 0;
+    inset: auto 12px 8px;
   }
 }
 /* Every pick list wears the app's own shape and arrow. Left to itself Safari drew grey square

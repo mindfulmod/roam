@@ -855,13 +855,16 @@ function socProfileMap(p) {
           }
         : outlineStyle();
   };
+  let shown = Infinity;
   const land = worldOutline({
     pane: 'offline-outline',
-    style: style(Infinity),
+    style: style(shown),
+    restyle: () => style(shown),
     interactive: false,
   }).addTo(map);
   const dots = L.layerGroup().addTo(map);
   const draw = (upTo) => {
+    shown = upTo;
     land.setStyle(style(upTo));
     dots.clearLayers();
     socCities(p, upTo).forEach((cid) =>

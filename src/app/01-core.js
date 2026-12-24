@@ -283,8 +283,13 @@ const worldReady = () =>
         .catch(() => {
           worldJob = null;
         }));
+// Every outline on screen, with the function that says how it is painted, so a change of theme can
+// paint all of them again and not only the main map's.
+const outlinesLive = new Map();
 function worldOutline(opts) {
   const layer = L.geoJSON(WORLD, opts);
+  layer.on('add', () => outlinesLive.set(layer, opts.restyle || outlineStyle));
+  layer.on('remove', () => outlinesLive.delete(layer));
   if (!WORLD) {
     worldWait.push((w) => layer.addData(w));
     worldReady();
@@ -417,10 +422,11 @@ function outlineStyle() {
   };
 }
 function repaintMapTheme() {
-  for (const m of [map, stayMap])
-    m?.eachLayer((l) => {
-      if (l.feature || l instanceof L.GeoJSON) l.setStyle?.(outlineStyle());
-    });
+  for (const [layer, restyle] of outlinesLive) {
+    // Kept on the layer too: the countries may still be on their way.
+    layer.options.style = restyle();
+    layer.setStyle(layer.options.style);
+  }
   // Street tiles are recoloured as they load (08-map.js), so a new theme asks for them again.
   for (const l of streetLive) l.redraw();
   if (map) {

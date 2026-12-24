@@ -863,3 +863,9 @@ button.soc-frame {
     line-height: 1.3;
   }
 }
+@media (max-width: 359px) {
+  .soc-pair figcaption {
+    padding-inline: 5px;
+    gap: 5px;
+  }
+}

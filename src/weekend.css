@@ -29,7 +29,8 @@
   padding: 0 0 9px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
   background: var(--white);
   color: var(--ink);
   font: inherit;
@@ -56,8 +57,7 @@
   line-height: 1.25;
 }
 .gw-leaf.on {
-  border-color: var(--teal-fill);
-  box-shadow: 0 0 0 1px var(--teal-fill);
+  border-image: var(--edge-hot);
 }
 .gw-leaf.on small {
   background: var(--teal-fill);

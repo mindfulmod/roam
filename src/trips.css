@@ -92,7 +92,7 @@
   width: 228px;
   padding: 7px 12px 7px 7px;
   border: 1px solid var(--line);
-  border-image: var(--edge-card);
+  border-image: var(--edge-ticket);
   border-radius: var(--r-card);
   background: var(--white);
   color: var(--ink);
@@ -391,5 +391,12 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+/* The narrowest phones have room for the words or the pictures: the words stay. */
+@media (max-width: 359px) {
+  .tp-stage > .icon {
+    display: none;
   }
 }

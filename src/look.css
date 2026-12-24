@@ -17,8 +17,6 @@
 /* Section headings carry a short stretch of road under them. */
 .rowhead h2::after,
 .soc-sechead h2::after,
-.soc-sec > h2::after,
-.st-panel > h2::after,
 .pagehead h1::after {
   content: '';
   display: block;
