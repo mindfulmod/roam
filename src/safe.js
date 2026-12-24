@@ -58,14 +58,27 @@ function sfTodayHtml(c, now = new Date()) {
 function sfMessage(cid) {
   const c = C[cid],
     st = S.stays[cid];
-  let stops = [];
+  let stops = [],
+    ride = '';
   const dates = typeof rdDates === 'function' ? rdDates() : null;
   if (dates && dates.today >= dates.first && dates.today <= dates.last) {
-    const d = rdDayList()[tpDays(dates.first, dates.today)];
+    const list = rdDayList(),
+      i = tpDays(dates.first, dates.today),
+      d = list[i],
+      eve = tvLastNight(list, i, dates.today);
     if (d?.city?.id === cid && d.items) stops = d.items.map((p) => p.name);
+    // On the road: what you are on and when it gets in, instead of a city you are not in yet.
+    const to = d?.to || d?.night;
+    if (to) {
+      const at = tvTrainAt(dates.today, d.city, to),
+        min = tvLeg(d.city, to)?.min[1] || d.leg.minutes,
+        there = at != null && min ? at + min + tvShift(d.city, to, dates.today) : null;
+      ride = `${d.night ? 'Tonight' : 'Today'}: ${tvMode(d.city, to).replace(/^./, (x) => x.toLowerCase())} from ${d.city.name} to ${to.name}${at != null ? `, leaving ${lvClock(at)}` : ''}${there != null ? `, there about ${lvClock(there)}${there >= 1440 ? ' tomorrow' : ''}` : ''}.`;
+    } else if (eve?.there > nuMins(tlNow()))
+      ride = `On the way from ${eve.from.name} to ${d.city.name}, there about ${lvClock(eve.there)}.`;
   }
   const lines = [
-    `I’m in ${c.name}, ${c.country}.`,
+    ride || `I’m in ${c.name}, ${c.country}.`,
     stops.length && `Today: ${stops.slice(0, 6).join(', ')}.`,
     st && `Staying at ${st.label}${st.address ? `, ${st.address}` : ''}.`,
     st &&

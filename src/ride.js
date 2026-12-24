@@ -48,7 +48,8 @@ function rsTripRides() {
   if (!S.trip.length || typeof rdDayList !== 'function') return [];
   const out = new Map();
   for (const d of rdDayList()) {
-    const t = d.to ? rsTown(d.to) : !out.has(d.city.id) ? rsTown(d.city) : null;
+    const t =
+      d.to || d.night ? rsTown(d.to || d.night) : !out.has(d.city.id) ? rsTown(d.city) : null;
     if (t && !out.has(t.id)) out.set(t.id, t);
     for (const p of d.items || []) {
       const r = rsPlace(P[p.id] || p);
@@ -200,9 +201,10 @@ function rsPackRow() {
 
 // Today: today's rough ride (or the bendy road into town on a travel day).
 function rsTodayHtml(here, d) {
-  const list = d.to
-    ? [rsTown(d.to)].filter(Boolean)
-    : (d.items || []).map((p) => rsPlace(P[p.id] || p)).filter(Boolean);
+  const list =
+    d.to || d.night
+      ? [rsTown(d.to || d.night)].filter(Boolean)
+      : (d.items || []).map((p) => rsPlace(P[p.id] || p)).filter(Boolean);
   const bumpy = rsBumpy(list);
   if (!bumpy.length) return '';
   return bumpy

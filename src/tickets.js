@@ -174,9 +174,9 @@ function tkRides() {
     .map((d, i) => ({ ...d, day: S.startDate && tpShift(S.startDate, i) }))
     .filter(
       (d) =>
-        d.to &&
+        (d.to || d.night) &&
         /train|rail|shinkansen/i.test(d.leg?.mode || '') &&
-        tvLeg(d.city, d.to)?.seat !== 'free',
+        tvLeg(d.city, d.to || d.night)?.seat !== 'free',
     );
   return { all: list.length, held: list.filter((d) => tkRide(d.day)).length };
 }
@@ -585,8 +585,11 @@ function tkTrain(t, was) {
   const dates = rdDates();
   if (t.kind !== 'train' || !t.day || !t.at || !dates) return;
   const d = rdDayList()[tpDays(dates.first, t.day)];
-  if (!d?.to) return;
-  const key = tvTimeKey(t.day, d.city, d.to),
+  const to = d?.to || d?.night;
+  if (!to) return;
+  // An evening ticket where a night ride goes is that ride.
+  if (d.to && t.at >= '17:00') tvNightSet(nightKey(d.city, to), true);
+  const key = tvTimeKey(t.day, d.city, to),
     now = lvGet(key);
   if (!now || (was?.day === t.day && now === was.at)) lvSet(key, t.at);
 }

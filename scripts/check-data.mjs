@@ -1670,6 +1670,32 @@ for (const id of meta.cityOrder) {
       err(`moves ${key}: short rule`);
     if (!/^https:\/\//.test(l.url || '')) err(`moves ${key}: needs a source url`);
   }
+  // By night: the same, with `go` for each city it leaves from in the evening.
+  for (const [key, l] of Object.entries(mv.nights)) {
+    const ids = key.split('|');
+    if (ids.length !== 2 || ids[0] >= ids[1] || !ids.every((id) => meta.cityOrder.includes(id)))
+      err(`moves night "${key}": "a|b" in name order, both ours`);
+    for (const x of Object.keys(l))
+      if (x === 'min' || ![...KEYS, 'go'].includes(x)) err(`moves night ${key}: unknown key ${x}`);
+    if (!BY.includes(l.by) || !/^Night /.test(l.line) || l.line.length > 40)
+      err(`moves night ${key}: by + a line that starts "Night"`);
+    if (!ids.every((id) => l.at?.[id])) err(`moves night ${key}: a station at each end`);
+    if (!Object.keys(l.go || {}).length) err(`moves night ${key}: go {from: ["18:40", minutes]}`);
+    for (const [from, [dep, min] = []] of Object.entries(l.go || {}))
+      if (
+        !ids.includes(from) ||
+        !/^(1[7-9]|2[0-3]):[0-5]\d$/.test(dep) ||
+        !(min >= 360 && min <= 1080)
+      )
+        err(`moves night ${key}: ${from} leaves 5 pm to midnight, six to eighteen hours`);
+    if (l.cost && !pair(l.cost)) err(`moves night ${key}: cost [a,b]`);
+    if (l.seat !== 'book' || !l.opens)
+      err(`moves night ${key}: a bed is booked; when does it open?`);
+    if (l.tip && l.tip.length > 120) err(`moves night ${key}: short tip`);
+    if (!/^https:\/\//.test(l.url || '')) err(`moves night ${key}: needs a source url`);
+  }
+  for (const [id, k] of Object.entries((await readJson('data/costs.json')).cities))
+    if (k.isle && !['boat', 'both', 'air'].includes(k.isle)) err(`${id}: isle boat|both|air`);
   for (const [n, k] of Object.entries(mv.kits)) {
     if (!(k.out > 0 && k.out < 14 && k.in > 10 && k.in < 20)) err(`moves kit ${n}: out/in hours`);
     if (!k.keep) err(`moves kit ${n}: keep words`);

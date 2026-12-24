@@ -31,6 +31,7 @@ const TV_ICON = {
   ferry: 'ship',
   flight: 'plane',
   car: 'car',
+  van: 'bus',
 };
 // What the ride is called on the road: "My bus", "A boat around 11 am"; a line that is a bus or a
 // train (Tokyo to Kawaguchiko) is a ride.
@@ -53,30 +54,53 @@ const TV_RISE = ['2027-07-01', 'Nozomi fares go up for tickets bought from 1 Jul
 
 // A price range keeps its two ends together: "¥400–1,000" never breaks at the dash.
 const tvNb = (s) => String(s).replace(/(\S)–(\S)/g, '$1\u2060–\u2060$2');
-const tvKit = (c) => c?.moveKit || TV_KIT;
+// Check-in and check-out hours come with the country's room card (src/room.js) where no kit is kept.
+const tvKit = (c) => {
+  if (c?.moveKit) return c.moveKit;
+  const r = c && rmInfo(c);
+  return r ? { ...TV_KIT, out: r.out, in: r.in } : TV_KIT;
+};
 // Flights have their own help (Airport steps, Getting in), so a move by air with no stored facts
 // keeps its one line.
 const tvShow = (a, b) =>
   Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
-const tvLeg = (a, b) => a?.moves?.[b.id] || null;
+const tvLeg = (a, b) =>
+  (S.nights.includes(nightKey(a, b)) && a?.nights?.[b.id]) || a?.moves?.[b.id] || null;
 // Where no facts are stored for a move, what it goes by, from the cities' own connections.
 function tvBy(a, b) {
   const l = tvLeg(a, b);
   if (l) return l.by;
   const { mode, known } = leg(a, b);
   if (/flight|plane/i.test(mode)) return 'flight';
-  if (/^(car|drive|road)\b/i.test(mode)) return 'car';
+  // Where visitors don't drive themselves (Vietnam, India), the car comes with a driver.
+  if (/^(car|drive|road)\b/i.test(mode)) return tvHired(a, b) ? 'van' : 'car';
   if (/ferry|boat/i.test(mode)) return 'ferry';
   if (/bus|shuttle|overland/i.test(mode) && known) return 'bus';
   // Nothing stored, and both ends are places you need a car for: a road trip.
   return !known && a.country === b.country && dvCar(a) === 2 && dvCar(b) === 2 ? 'car' : 'train';
 }
+const tvHired = (a, b) => Boolean(a.drive?.hire || b.drive?.hire);
 const tvDrive = (a, b) => tvBy(a, b) === 'car';
+// The move in a few words: our own connection's ("Shinkansen" says more than "Nozomi"), or the
+// stored line where there is none, or where it only says "Car" and a van is how people go.
+const tvMode = (a, b) => {
+  const { mode, night } = leg(a, b),
+    line = tvLeg(a, b)?.line;
+  if (!night && line && (!legKnown(a, b) || /^(car|road)$/i.test(mode))) return line;
+  return tvBy(a, b) === 'van' ? 'Van or driver' : mode;
+};
+// Where the ride leaves from, and how early to be there when nothing better is known: boats board
+// before they go.
+const tvPlace = (a, b) => (tvBy(a, b) === 'ferry' ? 'the pier' : 'the station');
+const tvGate = (a, b) => tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE);
 const tvIcon = (a, b) => TV_ICON[tvBy(a, b)] || 'train';
 const tvWord = (a, b) =>
-  tvLeg(a, b)
-    ? tvNoun(tvLeg(a, b))
-    : { flight: 'flight', car: 'drive', ferry: 'boat', bus: 'bus' }[tvBy(a, b)] || 'train';
+  nightRide(a, b)
+    ? nightRide(a, b).line.split(',')[0].toLowerCase()
+    : tvLeg(a, b)
+      ? tvNoun(tvLeg(a, b))
+      : { flight: 'flight', car: 'drive', ferry: 'boat', bus: 'bus', van: 'ride' }[tvBy(a, b)] ||
+        'train';
 const tvTimeKey = (d, a, b) => `tr-train:${d || ''}:${a.id}>${b.id}`;
 
 // "12 Jun", from YYYY-MM-DD.
@@ -181,19 +205,34 @@ function tvRoadHtml(a, b, date, today = false) {
     car = tvDrive(a, b),
     at = car ? null : tvTrainAt(date, a, b),
     by = tvBy(a, b),
-    what = l ? l.line : leg(a, b).mode,
+    night = leg(a, b).night,
+    what = (!night && l?.line) || tvMode(a, b),
     from = l?.at?.[a.id],
     to = l?.at?.[b.id];
   // Crossing a time zone (Paris to London): the arrival in the new city's own clock.
   const shift = tvShift(a, b, date),
     there = at != null && minutes ? at + minutes[1] + shift : null,
-    gap = there != null ? kin.in * 60 - there - TV_TO_STATION : null;
-  const leave =
-      at == null ? null : Math.floor((at - TV_TO_STATION - (l?.gate || TV_SPARE)) / 5) * 5,
+    gap = there != null && !night ? kin.in * 60 - there - TV_TO_STATION : null,
+    left = night && today ? tvLeftHtml(citySchedule(a)) : '';
+  const leave = at == null ? null : Math.floor((at - TV_TO_STATION - tvGate(a, b)) / 5) * 5,
     // Where in the day you are, once the time is known.
     m = new Date().getHours() * 60 + new Date().getMinutes(),
     now =
-      !today || there == null || shift ? -1 : m < leave - 60 ? 0 : m < at ? 1 : m < there ? 2 : 4;
+      !today || there == null || shift
+        ? -1
+        : m < leave - 60
+          ? night && m >= k.out * 60
+            ? 1
+            : 0
+          : m < at
+            ? night
+              ? 2
+              : 1
+            : m < there
+              ? night
+                ? 3
+                : 2
+              : 4;
   const scenic = roDrive(a, b);
   const stops = [
     [
@@ -201,13 +240,14 @@ function tvRoadHtml(a, b, date, today = false) {
       'Check out',
       scenic
         ? `Set off by ${lvClock(roLeave(scenic))} for the stops`
-        : `By ${lvClock(k.out * 60)}${car ? '' : ' · the desk keeps your bags'}`,
+        : `By ${rmHour(k.out)}${car ? '' : ' · the desk keeps your bags'}`,
       car ? tvCarBags() : tvBagsHtml(a, b),
     ],
+    night && ['sun', 'The day is yours', `In ${shortName(a)}, without the bags`, left],
     at != null && [
       'clock',
       `Leave by ${lvClock(leave)}`,
-      `${from ? `To ${from}` : 'To the station'}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
+      `To ${from || tvPlace(a, b)}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
       tvStationHtml(a, b, a),
     ],
     [
@@ -216,6 +256,7 @@ function tvRoadHtml(a, b, date, today = false) {
       [
         at != null ? lvClock(at) : '',
         minutes ? arTime(minutes) : '',
+        at == null && l?.dep ? `usually ${lvClock(nuMins(l.dep))}` : '',
         at == null && from ? from : '',
         scenic
           ? `${scenic.stops.length} stops, about ${durationLabel(Math.round(roDay(scenic) / 30) * 30)} in all`
@@ -225,36 +266,44 @@ function tvRoadHtml(a, b, date, today = false) {
         .join(' · '),
       (at == null ? tvStationHtml(a, b, a) : '') +
         tvTilesHtml(a, b, date) +
+        (night ? tvAboardHtml(a, b) : '') +
         (car ? roDriveHtml(a, b) : '') +
         (at == null ? tvStationHtml(a, b, b) : ''),
     ],
     there != null && [
       'pin',
-      `There about ${lvClock(there)}`,
+      `There about ${lvClock(there)}${night ? ', next morning' : ''}`,
       `${to || b.name}${shift ? ` · ${b.name} time` : ''}`,
       tvStationHtml(a, b, b),
     ],
-    [
-      'home',
-      'Check in',
-      `From ${lvClock(kin.in * 60)}${
-        gap == null
-          ? ''
-          : gap >= 60
-            ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
-            : gap > 0
-              ? ' · drop bags, then a short walk'
-              : ' · straight in'
-      }`,
-      today ? rmTodayHtml(b) : '',
-    ],
+    night
+      ? [
+          'home',
+          'Drop your bags',
+          `Ask for a shower and breakfast · check in from ${rmHour(kin.in)}`,
+          '',
+        ]
+      : [
+          'home',
+          'Check in',
+          `From ${rmHour(kin.in)}${
+            gap == null
+              ? ''
+              : gap >= 60
+                ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
+                : gap > 0
+                  ? ' · drop bags, then a short walk'
+                  : ' · straight in'
+          }`,
+          today ? rmTodayHtml(b) : '',
+        ],
   ].filter(Boolean);
   // No train time yet: a train that lands an hour before check-in leaves room to drop bags and eat.
   let hint = '';
   if (car) {
     if (shift)
       hint = `<p class="tv-aim">${icon('clock')}<span>${esc(b.name)}’s clock is <b>${esc(tvClockWords(shift))}</b></span></p>`;
-  } else if (at == null && minutes) {
+  } else if (at == null && minutes && !night) {
     const aim = Math.max(
       k.out * 60 + 60,
       Math.round((kin.in * 60 - 60 - TV_TO_STATION - minutes[1]) / 30) * 30,
@@ -271,6 +320,65 @@ function tvStepHtml(ico, x, y, more, keep, now, open = false) {
       ? `<details data-keep="${keep}" name="tv-steps"${open ? ' open' : ''}><summary><span>${line}</span>${icon('down')}</summary><div class="tv-more">${more}</div></details>`
       : `<div class="tv-line">${line}</div>`
   }</li>`;
+}
+
+// By day or by night, where both go: one tap, and the plan, the hotel nights and the cost follow.
+// `where` keeps the route's and the day's copies apart: radios of one name share one tick.
+function tvPickHtml(a, b, where) {
+  const n = COSTS.nights?.[nightKey(a, b)];
+  if (!n) return '';
+  const on = S.nights.includes(nightKey(a, b)),
+    day = legKnown(a, b)?.mode,
+    name = `tvn-${where}-${a.id}-${b.id}`,
+    opt = (v, ico, t) =>
+      `<label class="chip-radio"><input type="radio" name="${name}" value="${v}" data-tv-night="${nightKey(a, b)}" ${Boolean(v) === on ? 'checked' : ''}><span>${icon(ico)}${t}</span></label>`;
+  return `<div class="tv-pick" role="radiogroup" aria-label="${esc(shortName(a))} to ${esc(shortName(b))}: by day or by night">${opt('', /flight/i.test(day || '') ? 'plane' : 'sun', /flight/i.test(day || '') ? 'Fly' : 'By day')}${opt('1', 'moon', esc(n.line.split(',')[0]))}${on ? `<small>${icon('check')}One hotel night less</small>` : ''}</div>`;
+}
+function tvNightSet(key, on) {
+  if (S.nights.includes(key) === on || !COSTS.nights?.[key]) return;
+  S.nights = on ? [...S.nights, key] : S.nights.filter((k) => k !== key);
+  persist();
+  rerenderTrip();
+}
+// Places with no day of their own, for the free day before a night ride.
+function tvLeftHtml(sch) {
+  const list = (sch.unplaced || []).filter((p) => p.kind !== 'shop').slice(0, 3);
+  return list.length
+    ? `<div class="tv-left"><small>Not on a day yet</small>${list.map((p) => `<button type="button" class="rc-place" data-action="place" data-id="${p.id}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}</div>`
+    : '';
+}
+// A night on board, calmer: what to keep close and what the cabin is like.
+function tvAboardHtml(a, b) {
+  const by = tvBy(a, b),
+    row = (ico, x, y) =>
+      `<li>${icon(ico)}<span><b>${esc(x)}</b><small>${esc(y)}</small></span></li>`;
+  return `<ul class="lv-list tv-aboard">${row('bag', 'A small bag for the night', 'Water, toothbrush, a warm layer: the air con runs cold')}${row('shield', 'Passport, phone and money on you', 'In the bed with you, not in the big bag')}${row('clock', by === 'ferry' ? 'Eat before you board' : 'An alarm before your stop', by === 'ferry' ? 'Steadier low down, in the middle' : 'Nobody has to wake you')}</ul>${S.people === 1 ? `<button type="button" class="btn light small" data-action="sf-share" data-id="${a.id}">${icon('share')} Tell someone at home</button>` : ''}`;
+}
+// A flight from a place with no airport of its own starts with hours by boat or road.
+function tvFlyNote(a, b) {
+  const r = tvBy(a, b) === 'flight' && lvRide(a);
+  if (!r || r.min[1] < 120) return '';
+  const at = Math.ceil((420 + r.min[1] + lvBeThere(a)) / 30) * 30;
+  return `${r.hub.name} is ${arTime(r.min)} away ${r.way.by === 'ferry' ? 'by boat and road' : 'by road'}. Fly after ${lvClock(at)}, or sleep near it the night before.`;
+}
+// The ride of the night before, on the first morning in the next city: { from, at, there, out } in
+// minutes of today. With no time kept, the usual one.
+function tvLastNight(list, i, today) {
+  const y = list[i - 1];
+  if (!y?.night) return null;
+  const a = y.city,
+    b = y.night,
+    eve = tpShift(today, -1),
+    l = tvLeg(a, b),
+    kept = tvTrainAt(eve, a, b),
+    at = kept ?? (l?.dep ? nuMins(l.dep) : null),
+    min = l ? l.min[1] : y.leg.minutes;
+  return {
+    from: a,
+    eve,
+    kept: kept != null,
+    there: at == null ? null : at + min - 1440 + tvShift(a, b, eve),
+  };
 }
 
 // Seats, big bags, the fare and the window, as tiles.
@@ -391,8 +499,9 @@ function tvReadyRow() {
     first = S.startDate,
     moves = [];
   list.forEach((d, i) => {
-    if (!d.to) return;
-    const l = tvLeg(d.city, d.to);
+    const to = d.to || d.night;
+    if (!to) return;
+    const l = tvLeg(d.city, to);
     if (!l || l.seat === 'free') return;
     let date = null;
     if (first) {
@@ -400,7 +509,7 @@ function tvReadyRow() {
       x.setUTCDate(x.getUTCDate() + i);
       date = x.toISOString().slice(0, 10);
     }
-    moves.push({ a: d.city, b: d.to, l, date, o: tvOpens(l, date), held: tkRide(date) });
+    moves.push({ a: d.city, b: to, l, date, o: tvOpens(l, date), held: tkRide(date) });
   });
   if (!moves.length) return null;
   const todo = moves.filter((m) => !m.held),
@@ -415,7 +524,9 @@ function tvReadyRow() {
   return {
     id: 'seats',
     ico: 'train',
-    title: 'Train seats',
+    title: moves.every((m) => (TV_ICON[m.l.by] || 'train') === 'train')
+      ? 'Train seats'
+      : 'Seats to book',
     auto: !todo.length,
     short: !todo.length
       ? 'Tickets kept'
@@ -442,6 +553,8 @@ function tvReadyRow() {
 
 // A new train time redraws the road in place.
 document.addEventListener('change', (e) => {
+  const pick = e.target.closest?.('[data-tv-night]');
+  if (pick) return tvNightSet(pick.dataset.tvNight, Boolean(pick.value));
   const x = e.target.closest?.('[data-tv-time]');
   if (!x) return;
   const box = x.closest('.tv-day'),
