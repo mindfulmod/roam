@@ -178,7 +178,7 @@ const ksReady = (k) =>
   ]);
 async function ksTools(cityIds, words) {
   await Promise.all([
-    typeof skylineSvg === 'function' ? null : scriptLoad(SKY_FILE).catch(() => {}),
+    skylineLoad(),
     loadCities(cityIds).catch(() => {}),
     document.fonts?.load(`700 60px "Familjen Grotesk"`, words).catch(() => {}),
   ]);

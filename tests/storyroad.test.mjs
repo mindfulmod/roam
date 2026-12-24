@@ -58,6 +58,16 @@ test('a skyline is drawn when the reader gets near it, without moving the page',
   await page.close();
 });
 
+test('the drawing code for skylines is fetched once, whoever asks', async () => {
+  const page = await openApp(browser, origin, { hash: '#/' });
+  await page.waitForFunction(() => typeof moreDone !== 'undefined' && moreDone);
+  await page.evaluate(() => keepsakeLoad());
+  await page.evaluate(() => Promise.all([skylineLoad(),ksTools([], ''), skylineLoad()]));
+  assert.equal(await page.evaluate(() => typeof skylineSvg), 'function');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
 for (const [name, viewport] of [
   ['phone', { width: 390, height: 844 }],
   ['short phone', { width: 320, height: 568 }],
