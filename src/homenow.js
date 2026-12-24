@@ -302,10 +302,13 @@ function hnNews(v, ph) {
         });
     }
   }
-  // Something new to enjoy before the trip (src/taste.js), after all real news.
-  const wait =
-    ph.k === 'plan' && ph.t.plan === '#/trip' && !ph.t.aside ? twHomeChip(v.since) : null;
-  if (wait) out.push(wait);
+  // Something new to enjoy before the trip (src/taste.js): after all real news, and never beside
+  // something that waits on you.
+  const taste =
+    ph.k === 'plan' && ph.t.plan === '#/trip' && !ph.t.aside && !hnWaiting()
+      ? twHomeChip(v.since)
+      : null;
+  if (taste) out.push(taste);
   return out.slice(0, 3);
 }
 // What the group plan still waits on you for (an open poll, a question, a booking due), shown
