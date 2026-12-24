@@ -190,7 +190,9 @@ function wtRank(all, days, month, deck) {
         0.65 * Math.min(...fits) +
         (0.35 * fits.reduce((a, b) => a + b, 0)) / fits.length +
         wtBase(c, days, month) -
-        0.5 * skips.filter((k) => is[k]).length;
+        // The place everyone tapped leads, whatever they said in general about heat or crowds. Only
+        // a budget it breaks can move it.
+        (loved ? -0.5 : 0.5 * skips.filter((k) => is[k]).length);
       // Three days' worth of place is thin for ten days away.
       if (trip.reduce((n, [, d]) => n + d, trip.length - 1) < 0.7 * days) s -= 0.12;
       if (over) s -= 0.5 * Math.min(2, over);
