@@ -1181,5 +1181,44 @@
     }
   },
   "enriched": "2026-11-28",
-  "wikidata": "Q90"
+  "wikidata": "Q90",
+  "events": [
+    {
+      "name": "Fête de la Musique",
+      "months": [
+        6
+      ],
+      "when": "21 June",
+      "note": "Free music on corners, in courtyards and in bars, until late.",
+      "url": "https://parisjetaime.com/eng/event/fete-de-la-musique-in-paris-and-the-surrounding-towns-e001",
+      "on": [
+        {
+          "from": "06-21",
+          "to": "06-21",
+          "what": "Fête de la Musique",
+          "sub": "Free music all over town, evening"
+        }
+      ]
+    },
+    {
+      "name": "Bastille Day",
+      "local": "14 juillet",
+      "months": [
+        7
+      ],
+      "when": "14 July",
+      "note": "A military parade on the Champs-Élysées in the morning and fireworks by the Eiffel Tower at night. In 2026 the fireworks were on the 13th, so check.",
+      "url": "https://parisjetaime.com/eng/event/bastille-day-14th-july-e010",
+      "on": [
+        {
+          "from": "07-14",
+          "to": "07-14",
+          "what": "Bastille Day",
+          "sub": "Parade at 10 am, some metro stops shut",
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    }
+  ]
 }

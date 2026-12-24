@@ -97,13 +97,66 @@ function hdOn(c, date) {
   const name = c.country === 'United States' ? x[1] : x[1].replace(/\bLabor\b/g, 'Labour');
   return { date, name, big: /b/.test(x[2] || ''), moon: /e/.test(x[2] || '') };
 }
-// The festival on a date here, for those held on the same days every year (`on` in a city's
-// `events`): {what, sub, name}, or null. A parade past the door is worth knowing before the day.
-function hdFest(c, date) {
-  const day = String(date || '').slice(5);
-  for (const e of c?.events || [])
-    for (const o of e.on || []) if (o.from <= day && day <= o.to) return { ...o, name: e.name };
-  return null;
+// Festivals (`events` in data/cities/*.json). A stretch in `on` runs from..to: "07-17" when it is the
+// same days every year, "2027-04-13" when that year's were announced. A festival that moves also has
+// `usual`, the days it can fall on, so a year without dates says so instead of guessing.
+const hdFestIn = (o, date) => {
+  const day = o.from.length === 5 ? date.slice(5) : date;
+  return o.from <= day && day <= o.to;
+};
+const hdFestLong = (o) =>
+  Date.parse(`2028-${o.to.slice(-5)}`) - Date.parse(`2028-${o.from.slice(-5)}`);
+// What is on here on a date, the shortest first: a parade before the month of shows around it.
+// `fresh` leaves out what has been on for days while you were already here: said once is enough.
+function hdFests(c, date, fresh) {
+  if (!date) return [];
+  const here = fresh && S.trip.includes(c?.id) ? tkFirstDay(c.id) : '';
+  return (c?.events || [])
+    .flatMap((e) =>
+      (e.on || []).filter((o) => hdFestIn(o, date)).map((o) => ({ ...o, name: e.name })),
+    )
+    .filter(
+      (o) => !(here && hdFestLong(o) > 4 * 864e5 && here < date && hdFestIn(o, hdAdd(date, -1))),
+    )
+    .sort((a, b) => hdFestLong(a) - hdFestLong(b));
+}
+const hdFest = (c, date) => hdFests(c, date)[0] || null;
+// Festivals that could fall on these dates, in a year whose dates are not out yet: [{name, date}].
+function hdFestSoon(c, dates) {
+  return (c?.events || []).flatMap((e) => {
+    if (!e.usual || (e.on || []).some((o) => o.from.length === 5)) return [];
+    const date = dates.find(
+      (d) =>
+        e.usual[0] <= d.slice(5) &&
+        d.slice(5) <= e.usual[1] &&
+        !(e.on || []).some((o) => o.from.slice(0, 4) === d.slice(0, 4)),
+    );
+    return date ? [{ name: e.name, when: e.when, date }] : [];
+  });
+}
+// Beside a moving festival's "A week in April": "12–18 Apr 2027", or "2028 dates not out yet". The
+// year is your trip's, else the next one coming.
+function hdFestNext(c, e) {
+  const dated = (e.on || []).filter((o) => o.from.length > 5);
+  if (!dated.length && !e.usual) return '';
+  const today = tlToday(),
+    ref = (S.startDate > today && S.trip.includes(c.id) && tkFirstDay(c.id)) || today,
+    next = dated.filter((o) => o.to >= ref).sort((a, b) => a.from.localeCompare(b.from))[0],
+    y = Number(ref.slice(0, 4)),
+    due = e.usual ? (e.usual[1] >= ref.slice(5) ? y : y + 1) : 0;
+  if (next && (!due || Number(next.from.slice(0, 4)) <= due)) {
+    const year = next.from.slice(0, 4),
+      all = dated.filter((o) => o.from.startsWith(year)),
+      from = all.map((o) => o.from).sort()[0],
+      to = all
+        .map((o) => o.to)
+        .sort()
+        .at(-1);
+    // "12–18 Apr 2027"
+    const near = from !== to && from.slice(0, 7) === to.slice(0, 7);
+    return `${near ? `${Number(from.slice(8))}–${hdDate(to)}` : hdSpan(from, to)} ${year}`;
+  }
+  return due ? `${due} dates not out yet` : '';
 }
 // The big weeks that hold a date: [{from, to, key}].
 const hdSeasons = (c, date) =>
@@ -168,6 +221,18 @@ const hdStamp = (d) =>
   `<span class="hd-stamp" aria-hidden="true"><small>${HD_WD[hdWeekday(d)]}</small><b>${Number(d.slice(8, 10))}</b><small>${MONTHS[Number(d.slice(5, 7)) - 1]}</small></span>`;
 const hdFestRow = (f, date, where = '') =>
   `<li class="hd-day hd-festday">${hdStamp(date)}<span><b>${esc(f.what)}</b><small>${esc([where, f.sub].filter(Boolean).join(' · '))}</small></span></li>`;
+// A holiday the festival line already names (Songkran, Holi): not said twice.
+const hdSaid = (c, h) => {
+  const words = (t) =>
+      (t.toLowerCase().match(/[\p{L}]{4,}/gu) || []).filter(
+        (w) => !/^(festival|national)$/.test(w),
+      ),
+    mine = hdFests(c, h.date).flatMap((f) => words(`${f.name} ${f.what}`));
+  return words(h.name).some((w) => mine.includes(w));
+};
+// The dates of that year are not out: a stamp with the month and no day.
+const hdSoonRow = (f, where = '') =>
+  `<li class="hd-day hd-soon"><span class="hd-stamp" aria-hidden="true"><small>${MONTHS[Number(f.date.slice(5, 7)) - 1]}</small><b>?</b></span><span><b>${esc(f.name)}</b><small>${esc([where, `${f.date.slice(0, 4)} dates not out yet`].filter(Boolean).join(' · '))}</small><small>${esc(f.when)}</small></span></li>`;
 function hdDayRow(c, h, where = '') {
   const [t, s] = hdMeans(c, h),
     long = !h.big && hdLong(c, h);
@@ -232,11 +297,11 @@ function hdReadyRow() {
   const hits = [],
     seen = new Set();
   for (const { date, city } of days) {
-    const f = hdFest(city, date);
-    if (f && !seen.has(city.id + f.what)) {
-      seen.add(city.id + f.what);
-      hits.push({ date, city, f });
-    }
+    for (const f of hdFests(city, date))
+      if (!seen.has(city.id + f.what)) {
+        seen.add(city.id + f.what);
+        hits.push({ date, city, f });
+      }
     if (!city?.hol) continue;
     for (const s of hdSeasons(city, date)) {
       const id = `${city.country}|${s.key}|${s.from}`;
@@ -246,11 +311,19 @@ function hdReadyRow() {
       }
     }
     const h = hdOn(city, date);
-    if (h) hits.push({ date, city, h });
+    if (h && !hdSaid(city, h)) hits.push({ date, city, h });
+  }
+  for (const id of new Set(days.map((d) => d.city?.id))) {
+    const mine = days.filter((d) => d.city?.id === id);
+    for (const q of hdFestSoon(
+      C[id],
+      mine.map((d) => d.date),
+    ))
+      hits.push({ date: q.date, city: C[id], q });
   }
   hits.sort((a, b) => a.date.localeCompare(b.date) || (a.s ? -1 : 1));
   const names = [
-    ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : x.f ? x.f.name : x.h.name))),
+    ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : (x.f || x.q || x.h).name))),
   ];
   const short = !hits.length
     ? 'No holidays on your dates'
@@ -262,7 +335,7 @@ function hdReadyRow() {
   for (const { city } of days)
     if (city?.hol?.w && !week.has(city.country)) week.set(city.country, city.hol.w);
   const many = new Set(days.map((d) => d.city?.id)).size > 1;
-  const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : x.f ? hdFestRow(x.f, x.date, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
+  const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : x.f ? hdFestRow(x.f, x.date, many ? x.city.name : '') : x.q ? hdSoonRow(x.q, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
     ...week,
   ]
     .map(
@@ -273,7 +346,7 @@ function hdReadyRow() {
   return {
     id: 'hol',
     ico: 'calendar',
-    title: hits.some((x) => x.f) ? 'Festivals and holidays' : 'Holidays on your dates',
+    title: hits.some((x) => x.f || x.q) ? 'Festivals and holidays' : 'Holidays on your dates',
     short,
     more,
   };
@@ -281,17 +354,105 @@ function hdReadyRow() {
 
 // ------------------------------------------------------------------------------- day plan
 // A short mark beside a day's date: the holiday, or the big week it falls in.
-// The day's festival, under its title and again inside the open card.
-function hdFestPeek(c, date) {
-  const f = hdFest(c, date);
-  return f ? `<small class="day-peek hd-fest-peek">${icon('lantern')}${esc(f.what)}</small>` : '';
+// The day's festivals, under its title and again inside the open card.
+function hdFestPeek(c, date, day) {
+  return (
+    hdFests(c, date, true)
+      .slice(0, 2)
+      .map((f) => `<small class="day-peek hd-fest-peek">${icon('lantern')}${esc(f.what)}</small>`)
+      .join('') +
+    (day && hdClash(c, date, day)
+      ? `<small class="day-peek hd-clash-peek">${icon('clock')}Clashes with this day’s stops</small>`
+      : '')
+  );
 }
-function hdFestHtml(c, date) {
-  const f = hdFest(c, date);
-  return f
-    ? `<a class="hd-fest" href="#/city/${c.id}?tab=arrival&card=events">${icon('lantern')}<span><b>${esc(f.what)}</b><small>${esc(f.sub)}</small></span>${icon('arrow')}</a>`
-    : '';
+const hdFestHtml = (c, date) =>
+  hdFests(c, date, true)
+    .slice(0, 2)
+    .map(
+      (f) =>
+        `<a class="hd-fest" href="#/city/${c.id}?tab=arrival&card=events">${icon('lantern')}<span><b>${esc(f.what)}</b><small>${esc(f.sub)}</small></span>${icon('arrow')}</a>`,
+    )
+    .join('');
+
+// A parade at nine and a day out at a castle two hours away: you get one of them. A festival with
+// hours (`start`, `end`) clashes with a day whose far-off stops hold those hours; on a day when
+// nobody may go out (`indoors`), any stop does.
+const HD_FAR = 25; // km from the city
+function hdClash(c, date, day) {
+  if (!day.items?.length || date < tlToday()) return null;
+  const fests = hdFests(c, date),
+    shut = fests.find((f) => f.indoors);
+  if (shut) return { f: shut };
+  const far = day.items.filter((p) => p.excursion || p.duration >= 6 || hav(c, p) > HD_FAR);
+  if (!far.length) return null;
+  // Gone from the first stop (nine, unless a time is set), less the way there, until back.
+  const ride = Math.max(...far.map((p) => hav(c, p))) / 60 + 0.5,
+    at = Object.values(day.at || {})
+      .filter(Boolean)
+      .sort()[0],
+    from = Math.max(at ? nuMins(at) / 60 : 9, day.edge?.from || 0),
+    to = from + plannedHours(day.items) + ride,
+    f = fests.find((x) => x.start && nuMins(x.start) / 60 < to && nuMins(x.end) / 60 > from - ride);
+  return f ? { f, far } : null;
 }
+// The nearest other day here that can trade places: nothing booked on either, no door shut, no
+// flight, and no new clash. The number of the day in this city, or 0.
+function hdSwapDay(c, n) {
+  const bins = citySchedule(c).bins,
+    first = tkFirstDay(c.id),
+    date = (i) => hdAdd(first, i),
+    held = (i) =>
+      tkList().some((t) => t.day === date(i) && t.kind !== 'stay') || dyBookings(date(i)).length,
+    stuck = (b, i) =>
+      b.blockDays || b.continuation || b.rite || b.edge || date(i) <= tlToday() || held(i),
+    i = n - 1;
+  if (!bins[i] || stuck(bins[i], i)) return 0;
+  const fits = (b, k) =>
+    !b.items.some((p) => crShutOn(p, date(k))) && !hdClash(c, date(k), { ...b, edge: null });
+  const list = bins
+    .map((b, k) => k)
+    .filter((k) => k !== i && !stuck(bins[k], k) && fits(bins[i], k) && fits(bins[k], i))
+    .sort((a, b) => Math.abs(a - i) - Math.abs(b - i));
+  return list.length ? list[0] + 1 : 0;
+}
+function hdClashHtml(c, date, day, n) {
+  const x = hdClash(c, date, day);
+  if (!x) return '';
+  const m = hdSwapDay(c, n),
+    name = x.far?.[0].name;
+  return `<div class="hd-clash"><p>${icon('clock')}<span><b>${esc(x.far ? 'You can’t do both' : 'Nobody goes out this day')}</b><small>${esc(x.far ? `${name} is far out, and this starts at ${tpClock(x.f.start)}` : 'Leave it empty and rest')}</small></span></p>${m ? `<button type="button" class="btn light small" data-action="hd-swap" data-id="${c.id}" data-n="${n}" data-m="${m}">${icon('shuffle')} Swap with ${esc(dyWords(c.id, m))}</button>` : ''}</div>`;
+}
+// Two days of a city trade places, for everyone when the days are shared.
+function hdSwap(city, n, m) {
+  if (!C[city] || !S.trip.includes(city)) return;
+  const was = asSnap(),
+    trip = dyShared(),
+    old = dyFreeze(city),
+    set = S.agreed[city],
+    tell = () => trip && dyQueue(trip, city, new Set([...old, n, m]));
+  if (!set[n] || !set[m]) return;
+  // Back to exactly these, on the friends' phones too.
+  const before = structuredClone(set);
+  [set[n], set[m]] = [set[m], set[n]];
+  persist();
+  tell();
+  dyRedraw();
+  toast(`Swapped with ${dyWords(city, m)}.`, {
+    label: 'Undo',
+    run: () => {
+      if (trip) {
+        S.agreed[city] = before;
+        tell();
+      }
+      asUndo(was);
+    },
+  });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action="hd-swap"]');
+  if (b) hdSwap(b.dataset.id, Number(b.dataset.n), Number(b.dataset.m));
+});
 // On Today in the evening: tomorrow's, where you wake up.
 function hdFestTomorrow(next, date) {
   const f = hdFest(next, hdAdd(date, 1)),
@@ -304,7 +465,7 @@ function hdDayPill(c, date) {
   if (!c?.hol || !date) return '';
   const h = hdOn(c, date),
     s = hdSeasons(c, date)[0],
-    t = h ? h.name : s ? HD_SEASON[s.key][1] : '';
+    t = h ? (hdSaid(c, h) ? '' : h.name) : s ? HD_SEASON[s.key][1] : '';
   return t
     ? `<small class="hd-pill${h?.big ? ' hd-big' : ''}">${icon('calendar')}${esc(t.length > 26 ? t.slice(0, 24) + '…' : t)}</small>`
     : '';

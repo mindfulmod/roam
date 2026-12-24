@@ -631,5 +631,70 @@
   "local": {
     "name": "दिल्ली",
     "lang": "hi"
-  }
+  },
+  "events": [
+    {
+      "name": "Republic Day",
+      "months": [
+        1
+      ],
+      "when": "26 January",
+      "note": "Tanks, camels and floats on Kartavya Path. Tickets go on sale in January.",
+      "on": [
+        {
+          "from": "01-26",
+          "to": "01-26",
+          "what": "Republic Day parade",
+          "sub": "In the morning; roads, metro gates shut",
+          "start": "09:00",
+          "end": "13:00"
+        }
+      ]
+    },
+    {
+      "name": "Holi",
+      "local": "होली",
+      "months": [
+        3
+      ],
+      "when": "A day in March",
+      "note": "Everyone throws coloured powder in the morning. Wear old clothes; most doors open again after lunch.",
+      "on": [
+        {
+          "from": "2027-03-23",
+          "to": "2027-03-23",
+          "what": "Holi",
+          "sub": "Colour in the streets until midday",
+          "start": "08:00",
+          "end": "13:00"
+        }
+      ],
+      "usual": [
+        "03-01",
+        "03-28"
+      ]
+    },
+    {
+      "name": "Diwali",
+      "local": "दीपावली",
+      "months": [
+        10,
+        11
+      ],
+      "when": "October or November",
+      "note": "Lamps in every window, sweets and fireworks. Many shops shut early.",
+      "on": [
+        {
+          "from": "2027-10-29",
+          "to": "2027-10-29",
+          "what": "Diwali",
+          "sub": "Lamps and fireworks after dark"
+        }
+      ],
+      "usual": [
+        "10-14",
+        "11-16"
+      ]
+    }
+  ]
 }

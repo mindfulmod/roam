@@ -681,5 +681,45 @@
   "local": {
     "name": "München",
     "lang": "de"
-  }
+  },
+  "events": [
+    {
+      "name": "Oktoberfest",
+      "months": [
+        9,
+        10
+      ],
+      "when": "Mid September to early October",
+      "note": "Beer tents, rides and brass bands at the Theresienwiese. Weekdays before evening are calmest.",
+      "url": "https://www.muenchen.de/veranstaltungen/oktoberfest.html",
+      "on": [
+        {
+          "from": "2027-09-18",
+          "to": "2027-09-18",
+          "what": "Oktoberfest opens",
+          "sub": "First barrel tapped at noon",
+          "start": "12:00",
+          "end": "14:00"
+        },
+        {
+          "from": "2027-09-19",
+          "to": "2027-09-19",
+          "what": "Oktoberfest costume parade",
+          "sub": "In the morning, through the old town",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "from": "2027-09-20",
+          "to": "2027-10-03",
+          "what": "Oktoberfest",
+          "sub": "Weekday mornings are calmest"
+        }
+      ],
+      "usual": [
+        "09-16",
+        "10-06"
+      ]
+    }
+  ]
 }

@@ -1162,5 +1162,80 @@
     }
   },
   "enriched": "2026-11-28",
-  "wikidata": "Q84"
+  "wikidata": "Q84",
+  "events": [
+    {
+      "name": "Pride in London",
+      "months": [
+        6,
+        7
+      ],
+      "when": "A Saturday around early July",
+      "note": "The parade fills the West End and there are free stages.",
+      "url": "https://www.visitlondon.com/things-to-do/event/25685785",
+      "on": [
+        {
+          "from": "2027-07-03",
+          "to": "2027-07-03",
+          "what": "Pride in London",
+          "sub": "Parade through the West End, midday",
+          "start": "12:00",
+          "end": "18:00"
+        }
+      ],
+      "usual": [
+        "06-26",
+        "07-08"
+      ]
+    },
+    {
+      "name": "Notting Hill Carnival",
+      "months": [
+        8
+      ],
+      "when": "Last weekend of August",
+      "note": "Steel bands, sound systems and costumes in west London. Monday has the main parade.",
+      "url": "https://www.visitlondon.com/things-to-do/event/9023471",
+      "on": [
+        {
+          "from": "2027-08-29",
+          "to": "2027-08-29",
+          "what": "Notting Hill Carnival",
+          "sub": "Family day; some Tube stops shut",
+          "start": "10:00",
+          "end": "19:00"
+        },
+        {
+          "from": "2027-08-30",
+          "to": "2027-08-30",
+          "what": "Notting Hill main parade",
+          "sub": "10:30 am to 7 pm, streets shut",
+          "start": "10:30",
+          "end": "19:00"
+        }
+      ],
+      "usual": [
+        "08-24",
+        "08-31"
+      ]
+    },
+    {
+      "name": "New Year’s Eve fireworks",
+      "months": [
+        12
+      ],
+      "when": "31 December",
+      "note": "Over the Thames at midnight. The riverside needs a ticket.",
+      "on": [
+        {
+          "from": "12-31",
+          "to": "12-31",
+          "what": "New Year’s Eve fireworks",
+          "sub": "By the Thames, ticket needed",
+          "start": "20:00",
+          "end": "24:00"
+        }
+      ]
+    }
+  ]
 }

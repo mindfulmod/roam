@@ -957,5 +957,37 @@
     }
   ],
   "enriched": "2026-11-28",
-  "wikidata": "Q8678"
+  "wikidata": "Q8678",
+  "events": [
+    {
+      "name": "Carnival",
+      "local": "Carnaval",
+      "months": [
+        2,
+        3
+      ],
+      "when": "The days before Lent",
+      "note": "Street parties all day and the samba schools through the night. Rooms are dear.",
+      "on": [
+        {
+          "from": "2027-02-05",
+          "to": "2027-02-06",
+          "what": "Carnival street parties",
+          "sub": "Many roads shut, few shops open"
+        },
+        {
+          "from": "2027-02-07",
+          "to": "2027-02-09",
+          "what": "Sambadrome parades",
+          "sub": "Top samba schools, all night",
+          "start": "20:00",
+          "end": "24:00"
+        }
+      ],
+      "usual": [
+        "02-01",
+        "03-09"
+      ]
+    }
+  ]
 }

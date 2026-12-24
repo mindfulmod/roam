@@ -631,5 +631,36 @@
   "local": {
     "name": "Κέρκυρα",
     "lang": "el"
-  }
+  },
+  "events": [
+    {
+      "name": "Corfu Easter",
+      "months": [
+        4,
+        5
+      ],
+      "when": "A weekend in April or May",
+      "note": "On Saturday at 11 am people throw big clay pots from their balconies.",
+      "on": [
+        {
+          "from": "2027-04-30",
+          "to": "2027-04-30",
+          "what": "Good Friday processions",
+          "sub": "Brass bands through the old town"
+        },
+        {
+          "from": "2027-05-01",
+          "to": "2027-05-01",
+          "what": "Pot throwing",
+          "sub": "At 11 am in the old town",
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ],
+      "usual": [
+        "04-08",
+        "05-10"
+      ]
+    }
+  ]
 }

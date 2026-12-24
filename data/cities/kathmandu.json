@@ -850,5 +850,74 @@
   "local": {
     "name": "काठमाडौँ",
     "lang": "ne"
-  }
+  },
+  "events": [
+    {
+      "name": "Holi",
+      "local": "Fagu Purnima",
+      "months": [
+        3
+      ],
+      "when": "A day in March",
+      "note": "Colour and water in the old squares, a day or two before most of India.",
+      "on": [
+        {
+          "from": "2027-03-21",
+          "to": "2027-03-21",
+          "what": "Holi",
+          "sub": "Colour in the old squares, until midday",
+          "start": "09:00",
+          "end": "14:00"
+        }
+      ],
+      "usual": [
+        "03-01",
+        "03-28"
+      ]
+    },
+    {
+      "name": "Dashain",
+      "local": "दशैं",
+      "months": [
+        9,
+        10
+      ],
+      "when": "Two weeks in September or October",
+      "note": "Families go home, kites go up and the city goes quiet. Many places to eat shut.",
+      "on": [
+        {
+          "from": "2027-10-06",
+          "to": "2027-10-11",
+          "what": "Dashain",
+          "sub": "Many shops and places to eat shut"
+        }
+      ],
+      "usual": [
+        "09-15",
+        "10-27"
+      ]
+    },
+    {
+      "name": "Tihar",
+      "local": "तिहार",
+      "months": [
+        10,
+        11
+      ],
+      "when": "Five days in October or November",
+      "note": "Lamps, flowers and coloured patterns at every door.",
+      "on": [
+        {
+          "from": "2027-10-29",
+          "to": "2027-10-31",
+          "what": "Tihar",
+          "sub": "Lamps at every door after dark"
+        }
+      ],
+      "usual": [
+        "10-14",
+        "11-16"
+      ]
+    }
+  ]
 }

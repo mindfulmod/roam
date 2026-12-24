@@ -672,5 +672,59 @@
   "local": {
     "name": "Sevilla",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Holy Week",
+      "local": "Semana Santa",
+      "months": [
+        3,
+        4
+      ],
+      "when": "Palm Sunday to Easter",
+      "note": "Brotherhoods carry their floats through the old town from afternoon until dawn. Streets close and hotels fill months ahead.",
+      "on": [
+        {
+          "from": "2027-03-21",
+          "to": "2027-03-28",
+          "what": "Holy Week processions",
+          "sub": "Old town packed, afternoon until late"
+        }
+      ],
+      "usual": [
+        "03-15",
+        "04-25"
+      ]
+    },
+    {
+      "name": "April Fair",
+      "local": "Feria de Abril",
+      "months": [
+        4,
+        5
+      ],
+      "when": "A week in April, after Easter",
+      "note": "A city of striped tents by the river: horses by day, flamenco dresses and dancing by night. Most tents are private; the public ones are marked.",
+      "on": [
+        {
+          "from": "2027-04-12",
+          "to": "2027-04-12",
+          "what": "April Fair lights go on",
+          "sub": "Midnight, at the fairground gate",
+          "start": "23:00",
+          "end": "24:00"
+        },
+        {
+          "from": "2027-04-13",
+          "to": "2027-04-18",
+          "what": "April Fair",
+          "sub": "In Los Remedios, noon until late"
+        }
+      ],
+      "usual": [
+        "04-10",
+        "05-10"
+      ]
+    }
+  ]
 }

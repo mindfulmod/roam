@@ -591,5 +591,36 @@
   "local": {
     "name": "Donostia",
     "lang": "eu"
-  }
+  },
+  "events": [
+    {
+      "name": "Tamborrada",
+      "months": [
+        1
+      ],
+      "when": "20 January",
+      "note": "Drummers dressed as cooks and soldiers march all day, from midnight.",
+      "on": [
+        {
+          "from": "01-20",
+          "to": "01-20",
+          "what": "Tamborrada",
+          "sub": "Drums in every street, all day"
+        }
+      ]
+    },
+    {
+      "name": "Big Week",
+      "local": "Aste Nagusia",
+      "months": [
+        8
+      ],
+      "when": "The week of 15 August",
+      "note": "Giants, concerts and an international fireworks contest over the bay each night.",
+      "usual": [
+        "08-10",
+        "08-21"
+      ]
+    }
+  ]
 }

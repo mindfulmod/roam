@@ -836,5 +836,29 @@
   "local": {
     "name": "ក្រុងសៀមរាប",
     "lang": "km"
-  }
+  },
+  "events": [
+    {
+      "name": "Water Festival",
+      "local": "Bon Om Touk",
+      "months": [
+        10,
+        11
+      ],
+      "when": "Three days round the November full moon",
+      "note": "Boat races on the town river and lights at night. Smaller than in the capital.",
+      "on": [
+        {
+          "from": "2027-11-12",
+          "to": "2027-11-14",
+          "what": "Water Festival",
+          "sub": "Boat races, riverside roads shut"
+        }
+      ],
+      "usual": [
+        "10-25",
+        "11-28"
+      ]
+    }
+  ]
 }

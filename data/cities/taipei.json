@@ -1007,5 +1007,35 @@
   "local": {
     "name": "臺北市",
     "lang": "zh-hant"
-  }
+  },
+  "events": [
+    {
+      "name": "Pingxi Sky Lanterns",
+      "local": "平溪天燈節",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Two evenings around the Lantern Festival",
+      "note": "Hundreds of paper lanterns go up together in the hills, an hour away.",
+      "on": [
+        {
+          "from": "2027-02-20",
+          "to": "2027-02-20",
+          "what": "Pingxi Sky Lanterns",
+          "sub": "6 to 9 pm in Shifen, go early"
+        },
+        {
+          "from": "2027-02-27",
+          "to": "2027-02-27",
+          "what": "Pingxi Sky Lanterns",
+          "sub": "6 to 9 pm in Pingxi, go early"
+        }
+      ],
+      "usual": [
+        "02-01",
+        "03-10"
+      ]
+    }
+  ]
 }

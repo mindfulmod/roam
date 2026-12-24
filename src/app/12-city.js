@@ -166,10 +166,12 @@ function cityEvents(c) {
   const list = [...c.events].sort(
     (a, b) => (m ? b.months.includes(m) - a.months.includes(m) : 0) || a.months[0] - b.months[0],
   );
+  // This year's days, or that they are not out yet (src/holidays.js).
+  const next = (e) => (typeof hdFestNext === 'function' && hdFestNext(c, e)) || '';
   return `<section class="infocard wide events-card" id="city-events"><h3>${icon('sun')}Festivals and seasons</h3><ul class="event-list">${list
     .map(
       (e) =>
-        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><details class="event-fold"><summary><span class="event-when">${esc(e.when)}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}${icon('down')}</summary><p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></details></li>`,
+        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><details class="event-fold"><summary><span class="event-when">${esc([e.when, next(e)].filter(Boolean).join(' · '))}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}${icon('down')}</summary><p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></details></li>`,
     )
     .join('')}</ul><small class="muted">Dates shift a little each year.</small></section>`;
 }

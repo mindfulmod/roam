@@ -940,5 +940,23 @@
   "local": {
     "name": "Santiago de Chile",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Fiestas Patrias",
+      "months": [
+        9
+      ],
+      "when": "18 and 19 September",
+      "note": "Fairs in the parks with grills and dancing. Almost everything else is shut.",
+      "on": [
+        {
+          "from": "09-18",
+          "to": "09-19",
+          "what": "Fiestas Patrias",
+          "sub": "Nearly all shut; fairs in the parks"
+        }
+      ]
+    }
+  ]
 }

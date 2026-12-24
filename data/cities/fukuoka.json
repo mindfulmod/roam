@@ -625,5 +625,43 @@
   "local": {
     "name": "福岡市",
     "lang": "ja"
-  }
+  },
+  "events": [
+    {
+      "name": "Hakata Gion Yamakasa",
+      "local": "博多祇園山笠",
+      "months": [
+        7
+      ],
+      "when": "1–15 July",
+      "note": "Teams race one-tonne floats through Hakata. The last race starts before dawn.",
+      "url": "https://www.crossroadfukuoka.jp/feature/yamakasa",
+      "on": [
+        {
+          "from": "07-12",
+          "to": "07-12",
+          "what": "Yamakasa rehearsal race",
+          "sub": "3:59 pm, from Kushida Shrine",
+          "start": "15:30",
+          "end": "17:30"
+        },
+        {
+          "from": "07-13",
+          "to": "07-13",
+          "what": "Yamakasa parade",
+          "sub": "3:30 pm, to Tenjin",
+          "start": "15:30",
+          "end": "17:30"
+        },
+        {
+          "from": "07-15",
+          "to": "07-15",
+          "what": "Yamakasa final race",
+          "sub": "4:59 am, from Kushida Shrine",
+          "start": "04:30",
+          "end": "06:30"
+        }
+      ]
+    }
+  ]
 }

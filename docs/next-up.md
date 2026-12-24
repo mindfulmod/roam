@@ -106,9 +106,23 @@ When the route moves before the trip begins, the shared trip's own dates follow 
 
 ## Festivals
 
-A city's events may carry `on: [{ from, to, what, sub }]` (month-day). They show on that day's card,
-on Today, and from 3 pm the day before (`hdFest*` in `src/holidays.js`). Check the dates each year:
-only fixed-date festivals belong here.
+A festival in a city's `events` may carry (`hdFest*` in `src/holidays.js`):
+
+- `on: [{ from, to, what, sub, start?, end? }]`, the days it is on: month-day when they are the same
+  every year (`07-17`), a full date when they were announced for one year (`2027-04-13`). They show on
+  that day's card, in Ready to go, on Today, and from 3 pm the day before. A stretch longer than five
+  days is named once, on your first day in it.
+- `usual: [first, last]`, the month-days a moving festival can fall on. In a year with no dates in `on`,
+  Ready to go and the city page say "2028 dates not out yet". No day is ever marked on a guess.
+- `indoors: true` on a day when nobody may go out (Nyepi in Bali).
+
+A festival with `start` and `end` clashes with a day whose stops are over 25 km away, or fill the day,
+in those hours. The card says so and offers to swap with the nearest day that fits: no booking or
+flight on either day, no door shut, no new clash. Undo puts both back, for the friends too.
+
+Each autumn: `node scripts/check-data.mjs` lists the festivals whose last known dates have passed. Look
+the new ones up on the organiser's or the tourist board's page, and add them; leave the year out until
+then.
 
 ## Long roads
 

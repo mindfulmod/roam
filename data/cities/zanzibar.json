@@ -815,5 +815,29 @@
   "local": {
     "name": "Wilaya ya Unguja Mjini",
     "lang": "sw"
-  }
+  },
+  "events": [
+    {
+      "name": "Sauti za Busara",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Three days in February or March",
+      "note": "African music in Stone Town. In 2027 it comes after Ramadan, in March.",
+      "url": "https://busaramusic.org/",
+      "on": [
+        {
+          "from": "2027-03-19",
+          "to": "2027-03-21",
+          "what": "Sauti za Busara",
+          "sub": "Live music in Stone Town, evenings"
+        }
+      ],
+      "usual": [
+        "02-05",
+        "03-22"
+      ]
+    }
+  ]
 }

@@ -987,5 +987,106 @@
     }
   ],
   "enriched": "2026-11-28",
-  "wikidata": "Q60"
+  "wikidata": "Q60",
+  "events": [
+    {
+      "name": "NYC Pride March",
+      "months": [
+        6
+      ],
+      "when": "Last Sunday of June",
+      "note": "Down Fifth Avenue and past the Stonewall Inn, for hours.",
+      "on": [
+        {
+          "from": "2027-06-27",
+          "to": "2027-06-27",
+          "what": "NYC Pride March",
+          "sub": "From noon, Fifth Avenue at 26th",
+          "start": "12:00",
+          "end": "18:00"
+        }
+      ],
+      "usual": [
+        "06-24",
+        "06-30"
+      ]
+    },
+    {
+      "name": "Independence Day",
+      "months": [
+        7
+      ],
+      "when": "4 July",
+      "note": "Macy’s fireworks after dark. The spot changes, so check in June.",
+      "on": [
+        {
+          "from": "07-04",
+          "to": "07-04",
+          "what": "Independence Day",
+          "sub": "Fireworks after dark",
+          "start": "20:00",
+          "end": "22:00"
+        }
+      ]
+    },
+    {
+      "name": "Village Halloween Parade",
+      "months": [
+        10
+      ],
+      "when": "31 October",
+      "note": "Anyone in costume can walk up Sixth Avenue.",
+      "on": [
+        {
+          "from": "10-31",
+          "to": "10-31",
+          "what": "Halloween Parade",
+          "sub": "Up Sixth Avenue, from 7 pm",
+          "start": "18:00",
+          "end": "23:00"
+        }
+      ]
+    },
+    {
+      "name": "Thanksgiving Parade",
+      "months": [
+        11
+      ],
+      "when": "Fourth Thursday of November",
+      "note": "Giant balloons from Central Park West to Herald Square. Most shops shut that day.",
+      "url": "https://www.macys.com/s/parade/",
+      "on": [
+        {
+          "from": "2027-11-25",
+          "to": "2027-11-25",
+          "what": "Thanksgiving Parade",
+          "sub": "In the morning, Central Park to 34th St",
+          "start": "08:30",
+          "end": "12:00"
+        }
+      ],
+      "usual": [
+        "11-22",
+        "11-28"
+      ]
+    },
+    {
+      "name": "New Year’s Eve",
+      "months": [
+        12
+      ],
+      "when": "31 December",
+      "note": "The ball drops at midnight. Times Square is fenced off from the afternoon.",
+      "on": [
+        {
+          "from": "12-31",
+          "to": "12-31",
+          "what": "New Year’s Eve",
+          "sub": "Times Square shuts in the afternoon",
+          "start": "15:00",
+          "end": "24:00"
+        }
+      ]
+    }
+  ]
 }
