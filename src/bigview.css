@@ -123,6 +123,23 @@
   font-size: 20px;
   line-height: 1.35;
 }
+.hu-hear {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-self: start;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 0 20px 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 26px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 650;
+  cursor: pointer;
+}
 /* At the door the ticket is the main thing; what it is for stays above it, smaller. */
 .hu.hu-door .hu-main {
   flex: none;
