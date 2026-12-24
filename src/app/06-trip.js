@@ -73,6 +73,8 @@ function toggleTrip(id, quiet = false) {
     S.days[id] = Math.min(21, B().days);
     if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
     if (!S.startDate) psCarryMonth();
+    // "With parents": the plan starts with gentle days (src/gentle.js).
+    if (B().ideas.includes('parents')) gnSet(true);
   }
   persist();
   $$(`[data-action="trip-toggle"][data-id="${id}"]`).forEach((b) => {
@@ -301,6 +303,9 @@ function cityAuto(c, days, skip = new Set()) {
       S.pace === 'relaxed' ? 2 : S.pace === 'full' ? 4 : 3,
       S.kids === 'small' || S.gentle ? 2 : 9,
     );
+  // One real climb a day is plenty for older legs (data/legs.json): the castle or the steep quarter.
+  const climb = (p) => p.legs?.[0] === 2,
+    steep = (items) => S.gentle && items.filter(climb).length > 1;
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
   const manual = chosen.length > 0;
   // A place shut for works while you are there (13-works.js) is never offered, only kept if saved.
@@ -351,7 +356,8 @@ function cityAuto(c, days, skip = new Set()) {
           far = (p) => hav(prev, p) + (p.priority - 1) * 1.2 + sight(p) * 0.6;
         left.sort((a, b) => far(a) - far(b));
         const j = left.findIndex(
-          (p) => hav(prev, p) < 5 && plannedHours(byTime([...items, p])) <= cap,
+          (p) =>
+            hav(prev, p) < 5 && plannedHours(byTime([...items, p])) <= cap && !steep([...items, p]),
         );
         if (j < 0) break;
         items = byTime([...items, left.splice(j, 1)[0]]);
@@ -413,8 +419,8 @@ function cityAuto(c, days, skip = new Set()) {
         (RD_MUST.has(p.reservation) ? 0 : { see: 1, eat: 2, shop: 3 }[p.kind] || 2) * 10 +
         (p.priority || 9);
       const worst = [...items].sort((a, b) => weight(b) - weight(a));
-      while (keep.length > 1 && (keep.length > most || plannedHours(keep) > hrs)) {
-        const drop = worst.shift();
+      while (keep.length > 1 && (keep.length > most || plannedHours(keep) > hrs || steep(keep))) {
+        const drop = worst.splice(steep(keep) ? worst.findIndex(climb) : 0, 1)[0];
         keep.splice(keep.indexOf(drop), 1);
         extras.push(drop);
       }
@@ -545,9 +551,10 @@ function dayDirections(points, stay = null) {
 function dayStopsHtml(c, day, stopHtml) {
   const items = day.items;
   if (day.excursion) return items.map(stopHtml).join('');
-  const rest = typeof gnRestHtml === 'function' ? gnRestHtml(c, items) : '';
+  const rest = typeof gnRestHtml === 'function' ? gnRestHtml(c, items, day.at) : '';
   if (rest) {
-    const half = Math.ceil(items.length / 2);
+    // Out in Belém both sights come first, then the way back: no riding home and out again.
+    const half = gnRestAt(c, items, day.at).after;
     return (
       items.slice(0, half).map(stopHtml).join('') + rest + items.slice(half).map(stopHtml).join('')
     );

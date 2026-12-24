@@ -65,5 +65,5 @@ function wcLegsHtml(c) {
 function wcStopPill(p) {
   const s = P[p.id]?.step || p.step;
   if (!s || !ezEasy()) return '';
-  return `<span class="pill wc-pill wc-l${s[0]}">${icon(s[0] ? 'wheel' : 'stairs')}${WC_SHORT[s[0]]}</span>`;
+  return `<span class="pill wc-pill wc-l${s[0]}">${icon(s[0] ? 'wheel' : 'stairs')}${WC_SHORT[s[0]]}${s[1] ? ' · toilet' : ''}</span>`;
 }

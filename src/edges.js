@@ -126,6 +126,8 @@ function fePick(pool, win, c, date, held = []) {
     if (items.length >= most) break;
     if (crShutOn(p, date) || items.some((x) => x === p || hav(x, p) > 5)) continue;
     const next = feOrder([...items, p]);
+    // One real climb a day on a gentle trip, as in cityAuto.
+    if (S.gentle && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
     if (plannedHours(next) <= cap && feFits(next, win)) items = next;
   }
   return items;

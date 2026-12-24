@@ -75,8 +75,10 @@ function sfMessage(cid) {
   return lines.join('\n');
 }
 async function sfShare(cid) {
-  if (!C[cid]) return;
-  const text = sfMessage(cid);
+  if (C[cid]) await sfSend(sfMessage(cid), 'Copied. Paste it to someone at home.');
+}
+// The phone's own share sheet, else the clipboard, else the words to copy by hand.
+async function sfSend(text, copied) {
   if (navigator.share) {
     try {
       await navigator.share({ text });
@@ -87,7 +89,7 @@ async function sfShare(cid) {
   }
   try {
     await navigator.clipboard.writeText(text);
-    toast('Copied. Paste it to someone at home.');
+    toast(copied);
   } catch {
     showModal(
       `<div class="help-sheet"><h2>Let someone know</h2><p class="sf-msg">${esc(text).replace(/\n/g, '<br>')}</p></div>`,

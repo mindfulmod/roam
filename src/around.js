@@ -85,7 +85,9 @@ function mvLeg(a, b, c) {
     set = mvReach(b, km) || mvReach(a, km),
     walk = Math.max(1, Math.round((km * 1.25 * 60) / 4.5));
   // Going easy on the legs (src/legs.js): a ride sooner.
-  const max = typeof ezEasy === 'function' && ezEasy() ? EZ_WALK_MAX : MV_WALK_MAX;
+  // Eight minutes on the map is a hard eight minutes when it is all uphill: a ride up to a real climb.
+  const easy = typeof ezEasy === 'function' && ezEasy(),
+    max = !easy ? MV_WALK_MAX : P[b.id]?.legs?.[0] === 2 ? EZ_UP_MAX : EZ_WALK_MAX;
   if (set && (set.min >= 60 || walk > max)) return set;
   const known = mvRoad(a, b, c);
   if (known) return known;
