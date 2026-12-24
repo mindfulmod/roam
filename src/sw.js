@@ -33,7 +33,7 @@ self.addEventListener('activate', (e) => {
       const keep = await caches.open(KEEP);
       for (const r of await keep.keys())
         if (
-          /\/((app|data|places|sky|keepsake|leaflet|late)\.[0-9a-f]+\.js|(world|more)\.[0-9a-f]+\.json)$/.test(
+          /\/((app|data|places|sky|keepsake|leaflet|late)\.[0-9a-f]+\.js|(world|more)\.[0-9a-f]+\.json|patterns\/[0-9a-f]+\/[^/]+\.svg)$/.test(
             r.url,
           )
         )
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (e) => {
       });
       if (
         res.ok &&
-        /\/(city|images|fonts)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest|woff2)$/.test(
+        /\/(city|images|fonts|patterns)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest|woff2)$/.test(
           url.pathname,
         )
       )
