@@ -56,9 +56,9 @@ test('no row in a city without any, and the row never pushes a small phone sidew
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'no sideways scroll',
   );
-  await page.goto(origin + '/#/city/nara');
+  await page.goto(origin + '/#/city/kanazawa');
   await page.waitForFunction(() =>
-    /Nara/.test(document.querySelector('.cityhero h1')?.textContent),
+    /Kanazawa/.test(document.querySelector('.cityhero h1')?.textContent),
   );
   assert.equal(await page.locator('.sp-city').count(), 0);
   assert.deepEqual(page.errors, []);
