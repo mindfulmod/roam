@@ -362,6 +362,63 @@ function skylineLoad() {
   };
   document.head.append(skyScript);
 }
+// The country's own fine-line pattern (scripts/patterns), printed pale on the paper of a cover
+// behind its words. A trip through several countries gets a strip of each, in order.
+const landUrl = (country) => {
+  const slug = countrySlug(country);
+  return typeof LAND === 'string' ? `${LAND}${slug}.svg` : LAND[slug];
+};
+// Drawing all those lines takes a slow phone a while, so the page draws first without them. Then each
+// pattern is made into a small picture, once, and every later drawing of a page has it from the start.
+const landPics = {}; // slug: { style, img }, or the promise of it
+let landTimer = 0;
+function landHtml(countries) {
+  const list = [...new Set(countries)].filter(Boolean).slice(0, 4);
+  if (list.some((n) => !landPics[countrySlug(n)]?.style) && !landTimer)
+    landTimer = setTimeout(landFill, 150);
+  return `<span class="land" aria-hidden="true">${list
+    .map((n) => {
+      const slug = countrySlug(n),
+        style = landPics[slug]?.style;
+      return `<i data-land="${esc(slug)}"${style ? ` style="${esc(style)}"` : ''}></i>`;
+    })
+    .join('')}</span>`;
+}
+function landFill() {
+  landTimer = 0;
+  for (const i of $$('.land i:not([style])')) {
+    const slug = i.dataset.land;
+    Promise.resolve((landPics[slug] ??= landPic(slug))).then((p) => {
+      if (!p) return delete landPics[slug];
+      i.style.cssText = p.style;
+      i.classList.add('land-in');
+    });
+  }
+}
+async function landPic(slug) {
+  try {
+    const svg = new Image();
+    svg.src = landUrl(slug);
+    await svg.decode();
+    const k = Math.min(3, Math.max(1, window.devicePixelRatio || 1)),
+      cv = document.createElement('canvas');
+    cv.width = Math.round(svg.width * k);
+    cv.height = Math.round(svg.height * k);
+    cv.getContext('2d').drawImage(svg, 0, 0, cv.width, cv.height);
+    const url = URL.createObjectURL(await new Promise((ok) => cv.toBlob(ok))),
+      img = new Image();
+    img.src = url;
+    await img.decode();
+    // The picture is held on to, so it stays ready to show.
+    return (landPics[slug] = {
+      style: `background-image:url(${url});background-size:${svg.width}px ${svg.height}px`,
+      img,
+    });
+  } catch {
+    // No signal: plain paper this time.
+    return null;
+  }
+}
 function citySkyline(c) {
   if (!c.skyline) return '';
   if (typeof skylineSvg !== 'function')
@@ -411,7 +468,7 @@ function renderCity(id, tab = 'places') {
       () =>
         $('#app > .first-look h1') ||
         ($('#app').innerHTML = loadingPage(
-          `<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(id, '', false)}<div class="cityherotext"><div class="eyebrow">${esc(C[id].country)} · ${esc(C[id].region)}</div><h1>${esc(C[id].name)}</h1>${localName(C[id])}${cityIntro(C[id])}</div></section>`,
+          `<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(id, '', false)}<div class="cityherotext">${landHtml([C[id].country])}<div class="eyebrow">${esc(C[id].country)} · ${esc(C[id].region)}</div><h1>${esc(C[id].name)}</h1>${localName(C[id])}${cityIntro(C[id])}</div></section>`,
         )),
     )
   )
@@ -446,7 +503,7 @@ function renderCity(id, tab = 'places') {
     walkHere = typeof jnStartsHere === 'function' && jnStartsHere(c),
     glance = `<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}</div><div class="city-mid-side">${here ? '' : guideStamps(c)}${cityPrompts(c)}</div></div>`;
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext"><div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext">${landHtml([c.country])}<div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],

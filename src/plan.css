@@ -961,17 +961,7 @@
   scroll-margin: 90px 0 120px;
 }
 .pl-glow {
-  animation: pl-glow 1.6s ease-out;
-}
-@keyframes pl-glow {
-  0%,
-  30% {
-    box-shadow: 0 0 0 3px var(--teal-fill);
-    background: var(--teal2);
-  }
-  100% {
-    box-shadow: 0 0 0 3px transparent;
-  }
+  animation: mv-lane 1.6s ease-out;
 }
 .pl-item.pl-glow {
   border-radius: 10px;

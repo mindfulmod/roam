@@ -1,0 +1,54 @@
+/* What src/moves.js sends across the page: a ticket stub, a milestone, a postmark. */
+.mv-ghost {
+  position: fixed;
+  z-index: 2100;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.mv-ghost > span,
+.mv-ghost > span > i {
+  display: block;
+  will-change: transform;
+}
+.mv-stub i,
+.mv-stone i {
+  display: grid !important;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  margin: -21px 0 0 -17px;
+  color: #fff;
+  background: var(--teal-fill);
+}
+/* The stub: holes along the edge it was torn from. */
+.mv-stub i {
+  border-radius: 5px;
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 2px, #000 2.5px) 0 0 / 6.8px 100%;
+  mask: radial-gradient(circle at 50% 0, #0000 2px, #000 2.5px) 0 0 / 6.8px 100%;
+}
+.mv-stub .icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.mv-stone i {
+  height: 38px;
+  border-radius: var(--r-stone);
+  box-shadow:
+    inset 0 0 0 2px var(--teal-fill),
+    inset 0 0 0 3px #ffffff99;
+}
+.mv-stone .icon {
+  width: 20px;
+  height: 20px;
+}
+.mv-mark {
+  color: var(--teal);
+}
+.mv-mark svg {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+}

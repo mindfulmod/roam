@@ -20,6 +20,7 @@ function offTripIds() {
 function offWanted(ids) {
   const files = ids.map((id) => DETAIL[id]).filter(Boolean),
     photos = new Set(),
+    lands = new Set(ids.map((id) => landUrl(C[id].country)).filter((u) => !u.startsWith('data:'))),
     add = (id) => {
       const p = PHOTO[id];
       if (!p) return;
@@ -38,7 +39,7 @@ function offWanted(ids) {
     for (const p of savedIn(id)) add(p.id);
     for (const p of (C[id].items || []).slice(0, OFF_PER_CITY)) add(p.id);
   }
-  return { files: [...new Set(files)], photos: [...photos] };
+  return { files: [...new Set([...files, ...lands])], photos: [...photos] };
 }
 // The trip's name for what was kept: its cities and the city files' versions.
 const offKeyOf = (ids) => ids.map((id) => DETAIL[id]).join('|');

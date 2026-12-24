@@ -80,6 +80,7 @@ export async function openApp(
     allow = [],
     tz,
     textScale,
+    motion = false,
   } = {},
 ) {
   cut = false;
@@ -88,7 +89,7 @@ export async function openApp(
   const context = await browser.newContext({
     viewport,
     hasTouch: viewport.width < 800,
-    reducedMotion: 'reduce',
+    reducedMotion: motion ? 'no-preference' : 'reduce',
     // Large text: a phone's text-size setting (Android Chrome scales every font this way).
     ...(textScale ? { isMobile: true } : {}),
     ...(IPHONE && viewport.width < 800

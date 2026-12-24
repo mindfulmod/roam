@@ -170,7 +170,7 @@ async function renderShared(code) {
     st.people > 1 ? `${st.people} travellers` : '',
   ].filter(Boolean);
   $('#app').innerHTML =
-    `<div class="wrap shared-page"><section class="shared-hero">${photoTag(st.trip[0], '', false)}<div class="shared-hero-copy"><span class="eyebrow">A trip shared with you</span><h1>${esc(tripTitle(st.trip))}</h1><p>${meta.join(' · ')}</p><div class="actions"><button class="btn" data-action="shared-take">${icon('plus')} Make this my trip</button><a class="btn light" href="#/map">${icon('map')} Browse the map</a></div></div></section><div class="trip-layout"><section class="shared-stops">${stops}</section><aside>${sharedCost(st)}</aside></div>${footer()}</div>`;
+    `<div class="wrap shared-page"><section class="shared-hero">${photoTag(st.trip[0], '', false)}<div class="shared-hero-copy">${landHtml(st.trip.map((id) => C[id].country))}<span class="eyebrow">A trip shared with you</span><h1>${esc(tripTitle(st.trip))}</h1><p>${meta.join(' · ')}</p><div class="actions"><button class="btn" data-action="shared-take">${icon('plus')} Make this my trip</button><a class="btn light" href="#/map">${icon('map')} Browse the map</a></div></div></section><div class="trip-layout"><section class="shared-stops">${stops}</section><aside>${sharedCost(st)}</aside></div>${footer()}</div>`;
 }
 // What the shared trip would cost the person viewing it, from their own home city.
 function sharedCost(st) {

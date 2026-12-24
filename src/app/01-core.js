@@ -255,7 +255,7 @@ function withCities(ids, then, wait) {
   );
   return false;
 }
-// While a city's details download, show the shape of the page (grey blocks that shimmer) rather
+// While a city's details download, show the shape of the page (grey blocks with a road rolling by) rather
 // than an empty screen, so it feels like it is arriving, not stuck. Screen readers hear "Loading".
 const skel = (cls) => `<div class="skel ${cls}"></div>`;
 const skelCards = (n = 3) =>

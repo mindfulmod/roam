@@ -1,0 +1,74 @@
+/* Each country's own fine-line pattern (scripts/patterns, landHtml in src/app/12-city.js), pale on
+   the paper of a cover like the printing behind a passport page. It lies under the words, takes no
+   taps, and its strength is set so the words keep their contrast even where a line runs through
+   them (tests/land.test.mjs works that out). */
+.land {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.2;
+}
+.land i {
+  flex: 1;
+  background-position: center;
+}
+:root[data-theme='dark'] .land {
+  opacity: 0.26;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .land {
+    opacity: 0.26;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .land-in {
+    animation: land-in 0.5s ease-out;
+  }
+}
+@keyframes land-in {
+  from {
+    opacity: 0;
+  }
+}
+.tc-foot {
+  z-index: 0;
+}
+/* A country's own page opens on a slip of its paper; what the pattern is drawn from is the small
+   print. */
+.cn-head {
+  position: relative;
+  z-index: 0;
+  max-width: 560px;
+  box-sizing: border-box;
+  margin: 4px 0 14px;
+  padding: 26px 20px 22px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+.cn-head .land {
+  border-radius: inherit;
+  opacity: 0.34;
+}
+.cn-head h1 {
+  margin: 0;
+}
+.cn-head p {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+/* Orange words have less contrast to spare: they sit on a clear patch. */
+.cityherotext .hero-more {
+  background: var(--white);
+}
+/* High-contrast settings leave the paper plain. */
+@media (prefers-contrast: more) {
+  .land {
+    display: none;
+  }
+}

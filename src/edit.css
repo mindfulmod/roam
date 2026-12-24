@@ -473,15 +473,7 @@
   color: #b3261e;
 }
 .st-stop.ed-moved {
-  animation: ed-moved 1.2s ease-out;
-}
-@keyframes ed-moved {
-  from {
-    box-shadow: 0 0 0 4px var(--day);
-  }
-  to {
-    box-shadow: 0 0 0 0 transparent;
-  }
+  animation: mv-lane 1.2s ease-out;
 }
 .ed-photo {
   position: relative;
