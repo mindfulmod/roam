@@ -344,8 +344,10 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.id === 'browse-search') renderSuggest(t.value);
-  else if (t.id === 'map-search') {
+  if (t.id === 'browse-search') {
+    renderSuggest(t.value);
+    typedEarly();
+  } else if (t.id === 'map-search') {
     mapSearchSoon(t.value);
   } else if (t.id === 'choose-city-search')
     $('#choose-city-list').innerHTML = chooseCityList(t.value);
