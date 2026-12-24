@@ -73,3 +73,20 @@ test('arrival day: Today shows the way in, open', async () => {
   assert.match(await page.textContent('.rd-arrive'), /KIX/);
   assert.deepEqual(page.errors, []);
 });
+
+test('a way with no confirmed fare shows its time, and the card says why', async () => {
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/johannesburg?tab=arrival&card=all',
+  });
+  await page.waitForSelector('.arrivecard');
+  const ways = await page.$$eval('.ar-way', (xs) =>
+    xs.map((x) => [x.getAttribute('aria-label'), Boolean(x.querySelector('.ar-cost'))]),
+  );
+  assert.match(ways[0][0], /^Train: Gautrain to Sandton, 14–15 min, R\s?228/);
+  assert.equal(ways[1][1], false);
+  assert.match(ways[1][0], /25–50 min$/);
+  assert.match(await page.textContent('.arrivecard .ar-fine'), /no fare where/);
+  assert.ok(!/undefined|NaN/.test(await page.textContent('.arrivecard')));
+  assert.deepEqual(page.errors, []);
+});
