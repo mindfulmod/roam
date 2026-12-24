@@ -1,0 +1,203 @@
+/* Small things to spot (src/spots.js): drawings on cream tiles like stickers in an album. A found
+   one gets a small tick; one not found looks just as good, so nothing feels missing. */
+.sp-city {
+  /* No margin below: the page works out where the tabs stick from this section's edge. */
+  margin: 22px 0 0;
+}
+.sp-row {
+  display: flex;
+  gap: 12px;
+  margin: 0 -4px;
+  padding: 4px 4px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 4px;
+  scrollbar-width: none;
+}
+.sp-row::-webkit-scrollbar {
+  display: none;
+}
+.sp-card,
+.sp-line {
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sp-card {
+  position: relative;
+  display: grid;
+  flex: 0 0 124px;
+  align-content: start;
+  gap: 8px;
+  padding: 0;
+  scroll-snap-align: start;
+}
+/* Cream in the dark theme too: the drawings' colours are made for it. */
+.sp-tile {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  background: #f1e6d3;
+  border-radius: 16px;
+}
+.sp-tile svg:first-child {
+  display: block;
+  width: 84%;
+  height: 84%;
+  margin: 8%;
+}
+:root[data-theme='dark'] .sp-tile {
+  background: #e6dccb;
+}
+.sp-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sp-tick {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: #fff;
+  background: var(--teal-fill);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+}
+.sp-tick .icon {
+  width: 14px;
+  height: 14px;
+}
+.found > .sp-tile > .sp-tick {
+  display: grid;
+}
+
+/* Place sheet and Today: the drawing beside its words. */
+.sp-place {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.sp-line {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 4px 0;
+}
+.sp-line .sp-tile {
+  width: 64px;
+  border-radius: 12px;
+}
+.sp-line > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.sp-line b {
+  font-size: 15px;
+}
+.sp-line small {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* One up close. */
+.sp-sheet {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.sp-big {
+  width: min(240px, 62vw);
+  margin: 12px 0 14px;
+  border-radius: 24px;
+}
+.sp-big .sp-tick {
+  width: 40px;
+  height: 40px;
+}
+.sp-big .sp-tick .icon {
+  width: 22px;
+  height: 22px;
+}
+.sp-kind {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sp-kind .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.sp-sheet h2 {
+  margin: 4px 0 6px;
+}
+.sp-hint {
+  max-width: 34ch;
+  margin: 0 0 16px;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.sp-do {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 48px;
+}
+.sp-was {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-weight: 600;
+}
+.sp-was .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+.sp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.sp-sheet .inline-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+.sp-sheet .inline-link .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Your story: what you spotted that day, as stickers under the day's heading. */
+.sp-story {
+  margin: 4px 0 14px;
+}
+.sp-story .sp-row {
+  margin-top: 4px;
+}
+.sp-story .sp-card {
+  flex-basis: 92px;
+}
+.sp-story .sp-name {
+  font-size: 13px;
+}

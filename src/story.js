@@ -266,7 +266,7 @@ const stActsHtml = (s) =>
   `<div class="st-acts">${stLoveBtn(s)}${stWantBtn(s)}${s.comments.length ? `<button class="st-act st-talk" data-action="story-stop" data-i="${s.i}" data-to="comments">${stCommentWord(s.comments.length)}</button>` : ''}</div>`;
 
 function stDayHtml(day, max) {
-  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>`;
+  let html = `<header class="st-day" id="st-day-${day.i}" data-day="${day.i}" style="--day:${stColor(day.i)}"><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>${stEditing ? '' : spStoryHtml(day)}`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
     if (prev && !r.leg && !prev.leg) {
@@ -507,6 +507,7 @@ function renderStory(id) {
   storyWatch();
   wuFillCard();
   if (stEditing) edBar();
+  else spStoryFill();
   if (stStacked() && location.hash.split('/')[3] === 'tap') storyTap(0);
 }
 

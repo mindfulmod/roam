@@ -454,6 +454,8 @@ const defaultState = () => ({
   stays: {},
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
+  // Small things spotted (src/spots.js): spot id -> the day it was found.
+  spots: {},
   budget: defaultBudget(),
   saveup: defaultSaveup(),
   // Other plans, waiting while this one is open (src/aside.js): { id, ...a plan's fields }.
@@ -532,6 +534,12 @@ function cleanState(s) {
     if (stay) d.stays[id] = stay;
   }
   d.agreed = cleanAgreed(s.agreed, d.trip);
+  // Ids are not checked against the list: it comes with each city's details.
+  d.spots = Object.fromEntries(
+    Object.entries(s.spots && typeof s.spots === 'object' ? s.spots : {})
+      .filter(([id, day]) => /^[a-z][a-z0-9-]{2,59}$/.test(id) && validDate(day))
+      .slice(0, 2000),
+  );
   d.startDate = validDate(s.startDate) ? s.startDate : '';
   d.with =
     typeof s.with === 'string' && /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s.with)
