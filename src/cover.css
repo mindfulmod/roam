@@ -788,3 +788,89 @@
 .trippage.on .tripplan {
   margin-top: 30px;
 }
+/* The group's plan: who is coming fits one line with its two buttons. */
+.pl-item .dy-who {
+  margin: 4px 0;
+}
+.pl-item .dy-faces {
+  flex: 1 1 72px;
+}
+.pl-item .dy-who,
+.pl-item .pl-acts {
+  gap: 8px 6px;
+}
+.pl-item .dy-who .btn,
+.pl-idea .pl-acts .btn {
+  padding-inline: 9px;
+}
+/* The reply mark sits beside the last line only: the one above it may run to the edge. */
+.pl-item.pl-booking:has(> .dy-who) > .pl-acts {
+  padding-right: 0;
+}
+.pl-secs > .ge-row {
+  background: var(--white);
+}
+/* A laptop has width to spare: short rows stand side by side, not one long line each. */
+@media (min-width: 1100px) {
+  /* What needs you and what comes next. */
+  .trippage .pl-daily {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 0 32px;
+  }
+  .trippage .pl-daily > .pl-day-part {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    min-width: 0;
+    align-content: start;
+  }
+  .trippage .pl-secs > .ge-row {
+    width: 100%;
+  }
+  /* The trip's days, two to a row. An open day stays in its own half. */
+  #day-plans,
+  .days-gone[open] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    align-items: start;
+  }
+  #day-plans > *,
+  .days-gone[open] > * {
+    grid-column: 1 / -1;
+  }
+  #day-plans > details.daycard,
+  .days-gone[open] > details.daycard {
+    grid-column: auto;
+  }
+  /* A travel day says where and how on one line. */
+  #day-plans .daycard.transferday {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  #day-plans .transferday > :not(.daytitle, .td-line) {
+    grid-column: 1 / -1;
+  }
+  #day-plans .transferday > .td-line {
+    margin: 0;
+  }
+  /* City page: four sights to a row, and the look-alikes as three short tickets. */
+  .placegrid.pics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cp-torn-row {
+    max-width: none;
+  }
+  .cp-torn-row a {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .cp-torn-row img,
+  .cp-torn-row .photo {
+    flex: none;
+    width: 76px;
+  }
+}

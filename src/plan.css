@@ -105,15 +105,15 @@
 }
 /* A desktop has room for two columns of the plan. */
 @media (min-width: 1100px) {
-  .plpage .pl-body-wrap {
+  .trippage .pl-body-wrap {
     max-width: none;
   }
-  .plpage .pl-secs {
+  .trippage .pl-secs {
     display: block;
     columns: 2;
     column-gap: 14px;
   }
-  .plpage .pl-secs > * {
+  .trippage .pl-secs > * {
     break-inside: avoid;
     margin-bottom: 14px;
   }
@@ -543,7 +543,7 @@
 }
 @media (min-width: 1100px) {
   /* Both columns are in sight at once: the jumps add nothing. */
-  .plpage .pl-jump {
+  .trippage .pl-jump {
     display: none;
   }
 }

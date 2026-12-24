@@ -203,7 +203,7 @@ test('bookings: a time, who is coming, and Next up only for them', async () => {
   await s.waitForSelector('.pl-booking');
   assert.match(await s.innerText('.pl-booking'), /12 Jul 10:30 am/);
   await tap(s, '[data-action="dy-in"]');
-  await s.waitForFunction(() => /All of you are coming/.test(document.body.innerText));
+  await s.waitForFunction(() => /All coming/.test(document.body.innerText));
   await tap(s, '[data-action="dy-ticket"]');
   assert.equal(await s.inputValue('#tk-title'), 'Tea ceremony');
   assert.equal(await s.inputValue('#tk-at'), '10:30');
