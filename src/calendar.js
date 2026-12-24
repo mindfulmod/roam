@@ -343,7 +343,11 @@ function renderCalendar(at, params) {
   }
 }
 const clHere = () => location.hash.startsWith('#/calendar') && Boolean($('.cl-page'));
-const clAgain = () => clHere() && clDraw();
+const clAgain = () => {
+  if (clHere()) clDraw();
+  // An open passport takes the new stamp (src/passport.js).
+  else document.dispatchEvent(new Event('trips-changed'));
+};
 // The address follows the leaf, so Back from a story returns to the month it was opened from.
 function clAddress() {
   const path = clAt.all

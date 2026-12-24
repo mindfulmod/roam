@@ -1,5 +1,5 @@
 // Every country's own fine-line pattern, drawn when the app is built (see README.md in this folder).
-import { Sheet, svgOf } from './kit.mjs';
+import { INKS, Sheet, svgOf } from './kit.mjs';
 import africa from './africa.mjs';
 import americas from './americas.mjs';
 import asia from './asia.mjs';
@@ -16,13 +16,21 @@ export const slugOf = (name) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
     .replace(/ /g, '-');
-// { country: { slug, from, svg } }
+// { country: { slug, from, inks, svg } }: always two inks, so the passport's stamps can take turns.
 export function drawAll() {
   return Object.fromEntries(
     Object.entries(PATTERNS).map(([name, [[w, h], inks, from, draw]]) => {
       const sheet = new Sheet(name, w, h);
       draw(sheet);
-      return [name, { slug: slugOf(name), from, svg: svgOf(sheet, inks) }];
+      return [
+        name,
+        {
+          slug: slugOf(name),
+          from,
+          inks: [...new Set([...inks, 'orange', 'blue'])].slice(0, 2).map((k) => INKS[k]),
+          svg: svgOf(sheet, inks),
+        },
+      ];
     }),
   );
 }

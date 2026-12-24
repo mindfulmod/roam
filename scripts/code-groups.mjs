@@ -33,6 +33,7 @@ const OWN_DRAW = [
   'renderTripStory',
   'renderFeed',
   'renderProfile',
+  'renderPassport',
   'renderAccount',
   'renderSignIn',
   'renderJoin',

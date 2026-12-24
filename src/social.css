@@ -959,6 +959,12 @@
     justify-content: space-between;
     align-items: center;
   }
+  /* Small enough that a country the size of Greece shows round its cities. */
+  .soc-pmap .soc-pin.dot {
+    width: 9px;
+    height: 9px;
+    border-width: 1.5px;
+  }
   .soc-pmap {
     height: 46svh;
     margin: 0 -4px;

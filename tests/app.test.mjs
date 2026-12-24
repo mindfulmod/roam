@@ -62,6 +62,8 @@ const SCREENS = [
   '#/story/istanbul-sample',
   '#/feed',
   '#/me',
+  '#/passport',
+  '#/passport/alex',
   '#/people/sam',
   '#/people/not-a-person',
   '#/account',

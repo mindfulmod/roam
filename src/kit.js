@@ -31,19 +31,48 @@ const stMine = (st) => st.travellers.some((t) => t.id === (st.me || stMe()));
 const stAvatar = (t, cls = '') => fcAvatar(t, cls, ` title="${esc(t.name)}"`);
 // The story on screen (storyModel in story.js), for anything that must know if there is one.
 let storyNow = null;
-// A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: a
-// round one with the country round the top, a framed postal one, an octagon, or a round one with
-// a perforated rim, in one of three inks. Pressed with uneven ink (#st-ink in index.html).
-// Long names are squeezed to fit: the city's to the inner width, the country's round the arc.
+// A passport stamp for a city. Each country keeps its own stamp, the way real ones differ: round
+// with the country round the top, a framed postal one, an octagon, a perforated rim, an oval, a
+// milestone, a six-sided one or a road shield, in one of three inks. Pressed with uneven ink
+// (#st-ink in index.html). Long names are squeezed to fit: the city's to the inner width, the
+// country's round the arc.
 const stHash = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 14);
+const ST_FRAMES = [
+  '<circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="46" class="thin" />',
+  '<rect x="5" y="22" width="110" height="76" rx="6" /><rect x="12" y="29" width="96" height="62" rx="2" class="thin dash" />',
+  ...[
+    (r) =>
+      Array.from({ length: 8 }, (_, k) => {
+        const a = ((k * 45 + 22.5) * Math.PI) / 180;
+        return `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
+      }).join(' '),
+  ].map((oct) => `<polygon points="${oct(56)}" /><polygon points="${oct(48)}" class="thin" />`),
+  '<circle cx="60" cy="60" r="54" class="perf" /><circle cx="60" cy="60" r="46" class="thin" />',
+  '<path d="M4 60a56 43 0 0 1 112 0a56 43 0 0 1-112 0Z" /><path d="M11 60a49 36 0 0 1 98 0a49 36 0 0 1-98 0Z" class="thin" />',
+  // A milestone on its two-lane road.
+  '<path d="M12 106V54a48 48 0 0 1 96 0v52Z" /><path d="M19 99V54a41 41 0 0 1 82 0v45Z" class="thin" /><path d="M4 113h112" class="thin" /><path d="M4 117h112" class="thin dash" />',
+  '<polygon points="4,60 31,13 89,13 116,60 89,107 31,107" /><polygon points="12,60 35,20 85,20 108,60 85,100 35,100" class="thin" />',
+  '<path d="M60 7Q38 19 15 11Q-4 74 60 115Q124 74 105 11Q82 19 60 7Z" /><path d="M60 15Q40 25 20 19Q6 72 60 106Q114 72 100 19Q80 25 60 15Z" class="thin" />',
+];
+// The bare outline of a country's stamp.
+const stFrame = (country) => ST_FRAMES[stHash(country) % 8];
+// Where a straight-lined stamp prints: the country (baseline, width, largest size), a rule under
+// it, the city (baseline, width) and the date.
+const ST_LINES = {
+  1: [47, 84, 10, 'M30 53h60', 72, 84, 85],
+  2: [44, 66, 11, 'M34 51h52', 68, 80, 84],
+  4: [47, 62, 10, 'M32 53h56', 70, 88, 83],
+  6: [40, 58, 11, 'M34 47h52', 66, 86, 83],
+  7: [42, 74, 11, 'M34 49h52', 67, 84, 82],
+};
 function stStamp(c, date, i) {
   const h = stHash(c.country),
-    shape = h % 4,
+    shape = h % 8,
     // Charcoal ink is the rarer one.
     ink = ['', 'alt', '', 'alt', 'dark'][(h >> 3) % 5],
     tilt = [-7, 5, -3, 8][i % 4],
     country = c.country.toUpperCase(),
-    city = c.name.toUpperCase(),
+    city = shortName(c).toUpperCase(),
     long = city.length > 11 ? ' long' : '',
     squeeze = (w) => (city.length > 7 ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''),
     fit = (t, w, max) => Math.min(max, Math.floor((w / (t.length * 0.74)) * 10) / 10),
@@ -51,25 +80,16 @@ function stStamp(c, date, i) {
       `<text x="60" y="${y}" text-anchor="middle" class="city${long}"${squeeze(w)}>${esc(city)}</text>`,
     dateText = (y) =>
       `<text x="60" y="${y}" text-anchor="middle" class="date">${esc(date.toUpperCase())}</text>`;
-  let body;
-  if (shape === 1) {
-    // Framed, like a postmark on a card: straight country line, city, date, a dashed inner frame.
-    const size = fit(country, 84, 10);
-    body = `<rect x="5" y="22" width="110" height="76" rx="6" /><rect x="12" y="29" width="96" height="62" rx="2" class="thin dash" /><text x="60" y="47" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M30 53h60" class="thin" />${cityText(72, 84)}${dateText(85)}`;
-  } else if (shape === 2) {
-    // An octagon, country across the top over a rule.
-    const oct = (r) =>
-      Array.from({ length: 8 }, (_, k) => {
-        const a = ((k * 45 + 22.5) * Math.PI) / 180;
-        return `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
-      }).join(' ');
-    const size = fit(country, 66, 11);
-    body = `<polygon points="${oct(56)}" /><polygon points="${oct(48)}" class="thin" /><text x="60" y="44" text-anchor="middle" class="rim" style="font-size:${size}px">${esc(country)}</text><path d="M34 51h52" class="thin" />${cityText(68, 80)}${dateText(84)}`;
+  let body = ST_FRAMES[shape];
+  if (ST_LINES[shape]) {
+    const [y, w, max, rule, cy, cw, dy] = ST_LINES[shape];
+    body += `<text x="60" y="${y}" text-anchor="middle" class="rim" style="font-size:${fit(country, w, max)}px">${esc(country)}</text><path d="${rule}" class="thin" />${cityText(cy, cw)}${dateText(dy)}`;
   } else {
-    // Round, the country round the top arc; shape 3 has a perforated outer rim.
-    const rim = shape === 3 ? country : `★ ${country} ★`,
-      size = fit(rim, 106, 12);
-    body = `<circle cx="60" cy="60" r="54"${shape === 3 ? ' class="perf"' : ''} /><circle cx="60" cy="60" r="46" class="thin" /><path id="st-arc-${c.id}" d="M26 60a34 34 0 0 1 68 0" fill="none" stroke="none" /><text class="rim"${size < 13 ? ` style="font-size:${size}px"` : ''}><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${cityText(68, 84)}${dateText(86)}`;
+    // The country round the top arc.
+    const rim = shape ? country : `★ ${country} ★`,
+      size = fit(rim, shape === 5 ? 92 : 106, 12),
+      arc = shape === 5 ? 'M30 58a30 30 0 0 1 60 0' : 'M26 60a34 34 0 0 1 68 0';
+    body += `<path id="st-arc-${c.id}" d="${arc}" fill="none" stroke="none" /><text class="rim" style="font-size:${size}px"><textPath href="#st-arc-${c.id}" startOffset="50%" text-anchor="middle">${esc(rim)}</textPath></text>${shape === 5 ? cityText(72, 72) + dateText(88) : cityText(68, 84) + dateText(86)}`;
   }
   return `<svg class="st-stamp ${ink}" viewBox="0 0 120 120" style="--tilt:${tilt}deg" role="img" aria-label="${esc(c.name)} stamp, ${esc(date)}"><g class="ink">${body}</g></svg>`;
 }

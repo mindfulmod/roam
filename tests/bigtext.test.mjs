@@ -31,6 +31,7 @@ const SCREENS = [
   '#/trip',
   '#/feed',
   '#/me',
+  '#/passport',
   '#/account',
   '#/feel/temples?m=4',
   '#/compare/kyoto,lisbon',
