@@ -146,7 +146,7 @@ async function renderShared(code) {
   } catch (e) {
     sharedTrip = null;
     $('#app').innerHTML =
-      `<div class="wrap"><div class="empty drawn">${scene('lost')}<h2>This trip link doesn’t open.</h2><p>It may have been cut off when it was copied. Ask for the link again, or start your own trip.</p><a href="#/" class="btn">Start exploring ${icon('arrow')}</a></div>${footer()}</div>`;
+      `<div class="wrap">${stillBox('lost', 'This trip link doesn’t open.', 'Part of it was cut off. Ask for it again.', `<a href="#/" class="btn">Start exploring ${icon('arrow')}</a>`)}${footer()}</div>`;
     return;
   }
   // The places in the link are named by its own cities.

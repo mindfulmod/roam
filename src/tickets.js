@@ -489,7 +489,7 @@ function tkPouchHtml() {
   return `<div class="tk-sheet"><h2>${icon('ticket')} Tickets</h2>${tkStartHtml()}${
     now.length
       ? `<ul class="tk-list">${now.map(row).join('')}</ul>`
-      : `<p class="tk-empty">${icon('kept')}<span><b>All in one place, even with no signal</b><small>Paste the email, or add a screenshot of the QR code</small></span></p>`
+      : `${scene('case')}<p class="tk-empty">${icon('kept')}<span><b>All in one place, even with no signal</b><small>Paste the email, or add a screenshot of the QR code</small></span></p>`
   }${tkTellHtml()}<div class="tk-adds">${cfButton('btn tk-addbtn')}<button type="button" class="btn light tk-addbtn" data-action="tk-new">${icon('plus')} Add a ticket</button></div><p class="tk-fine">${icon('eyeoff')}Only on this phone</p>${
     past.length
       ? `<details class="tk-past"><summary>Used <small>${past.length}</small>${icon('down')}</summary><ul class="tk-list">${past.reverse().map(row).join('')}</ul></details>`

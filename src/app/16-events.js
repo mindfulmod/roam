@@ -510,6 +510,8 @@ window.addEventListener('hashchange', () => {
 });
 window.addEventListener('online', () => {
   if (map && S.street) enableStreet();
+  // The page that could not be opened opens now.
+  $('#app .empty [data-action="retry"]')?.click();
 });
 window.addEventListener('offline', () => {
   toast('You are offline. Your guide, photos and pins still work.');

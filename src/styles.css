@@ -1484,10 +1484,39 @@ small {
   border-radius: var(--r-plate);
   background: color-mix(in srgb, var(--white) 43%, transparent);
 }
-.empty > .scene {
+.scene {
   display: block;
   width: min(100%, 420px);
   margin: 0 auto 24px;
+}
+/* The same drawing in a list that found nothing (stillNote): smaller, with one line under it. */
+.still-note {
+  grid-column: 1/-1;
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+:is(.still-note, .no-results) > .scene {
+  width: min(100%, 260px);
+  margin-bottom: 10px;
+}
+.still-note p {
+  margin: 0;
+  text-wrap: balance;
+}
+.still-note .btn {
+  margin-top: 12px;
+}
+.skel:has(.skel-slow) {
+  display: grid;
+  place-items: center;
+}
+.skel:has(.skel-slow)::after {
+  content: none;
+}
+.skel-slow {
+  position: relative;
+  z-index: 1;
 }
 .empty :is(h1, h2) {
   font-size: 36px;
@@ -1497,7 +1526,8 @@ small {
   color: var(--muted);
   max-width: 450px;
   margin: 0 auto 22px;
-  font-size: 13px;
+  font-size: 15px;
+  text-wrap: balance;
 }
 .compact-citylist {
   max-height: 440px;
@@ -6529,10 +6559,18 @@ a.fact b {
   cursor: grabbing;
 }
 .vw-miss {
+  text-align: center;
   display: none;
   position: absolute;
   color: #fffb;
   font-size: 14px;
+  --ink: #e9e4dc;
+  --paper: #131313;
+}
+.vw-miss .scene {
+  width: 300px;
+  max-width: 80vw;
+  margin-bottom: 12px;
 }
 .vw-slide.missing .vw-miss {
   display: block;

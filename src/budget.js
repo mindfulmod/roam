@@ -615,7 +615,7 @@ function renderBudgetResults() {
   const o = budgetOrigin(),
     b = B();
   if (!o) {
-    el.innerHTML = '<div class="no-results budget-empty">Pick where you leave from.</div>';
+    el.innerHTML = stillNote('start', 'Pick where you leave from.', '', 'budget-empty');
     return;
   }
   const all = budgetCosts(),
@@ -638,7 +638,7 @@ function renderBudgetResults() {
     `<p class="muted result-count"><strong>${fits.length ? `${fits.length} of ${all.length} places fit` : 'Nothing fits yet'}</strong> ${cash(budget)} from ${esc(o.name)} · ${who} · ${how}</p>` +
     (fits.length
       ? budGrid(fits, true)
-      : `<div class="no-results budget-empty"><h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>${stretch.length ? '' : `<div class="rowhead"><h2>Closest to it</h2></div>`}${budGrid(stretch.length ? [] : all.slice(0, 4))}`) +
+      : `<div class="no-results budget-empty">${scene('far')}<h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>${stretch.length ? '' : `<div class="rowhead"><h2>Closest to it</h2></div>`}${budGrid(stretch.length ? [] : all.slice(0, 4))}`) +
     (trips.length
       ? `<div class="rowhead"><h2>Ready-made trips that fit</h2></div><div class="hrow">${trips.map(templateTeaser).join('')}</div>`
       : '') +

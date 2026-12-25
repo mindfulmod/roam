@@ -825,8 +825,12 @@ function renderProfile(id) {
   }
   if (!p || SOCS.blocked.includes(id)) {
     headerActive('me');
-    $('#app').innerHTML =
-      `<div class="wrap"><section class="empty"><h1>This profile isn’t here.</h1><p class="muted">Profiles are visible to friends only${p ? ', and you have blocked this person' : ''}.</p><a class="btn" href="#/feed">Back to the feed</a></section></div>`;
+    $('#app').innerHTML = stillPage(
+      'gate',
+      'This profile isn’t here.',
+      p ? 'You have blocked this person.' : 'Only friends can see a profile.',
+      `<a class="btn" href="#/feed">Back to the feed</a>`,
+    );
     return;
   }
   headerActive(own ? 'me' : 'feed');
@@ -890,7 +894,7 @@ function renderProfile(id) {
               `<a class="soc-next" href="#/city/${n.city}">${photoTag(n.city)}<span><strong>${esc(C[n.city].name)}, ${esc(C[n.city].country)}</strong><small>${esc(socMonth(n.month))}${own ? (showing(n) ? ' · friends can see this' : ' · hidden from friends') : ''}</small></span>${icon('arrow')}</a>`,
           )
           .join('')
-      : `<p class="muted soc-none">${own ? 'No trip planned yet.' : esc(p.name) + ' has not shared a next trip.'}</p>`
+      : `<p class="muted soc-none">${own ? 'No trip planned yet. <a href="#/trip">Plan one</a>.' : esc(p.name) + ' has not shared a next trip.'}</p>`
   }${
     wants.length
       ? `<h3>Want to go</h3><div class="soc-wantrow">${wantCities

@@ -622,7 +622,9 @@ function rdTodayHtml(dates) {
           `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.at?.[p.id] ? `<time class="dy-at">${tpClock(d.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
         : d.day?.rite || d.back
           ? '' // a day of walking the Camino: Next up has it; flying home, the road below
-          : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || (c.safari ? SR_FREE : 'Rest, wander, or add a place')}</p>`;
+          : d.day?.edge || c.safari
+            ? `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || SR_FREE}</p>`
+            : stillNote('rest', 'Rest, wander, or add a place');
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
     go = next?.to || next?.night,

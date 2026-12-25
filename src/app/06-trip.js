@@ -1273,7 +1273,16 @@ function qpListHtml(c) {
   const all = qpPlaces(c),
     list = all.slice(0, qpShown);
   if (!all.length)
-    return `<p class="qp-empty">${qpQuery ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.` : qpFilter === 'saved' ? 'Nothing saved here yet. Tap a heart to add a place.' : 'No places of this kind here yet.'}</p>`;
+    return stillNote(
+      qpFilter === 'saved' && !qpQuery ? 'case' : 'look',
+      qpQuery
+        ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.`
+        : qpFilter === 'saved'
+          ? 'Nothing saved here yet. Tap a heart to add a place.'
+          : 'No places of this kind here yet.',
+      '',
+      'qp-empty',
+    );
   return `<ul class="qp-list">${list.map(qpRow).join('')}</ul>${all.length > list.length ? `<button class="btn light qp-more" data-action="qp-more">Show ${Math.min(30, all.length - list.length)} more of ${all.length - list.length}</button>` : ''}`;
 }
 function qpSub(c) {

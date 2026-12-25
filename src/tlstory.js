@@ -102,8 +102,8 @@ function renderMyStory(arg = '') {
     const d = typeof rdDates === 'function' && rdDates(),
       early = d && d.today < d.first && tpPlanHome(runs)?.alone;
     $('#app').innerHTML = early
-      ? `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Your story starts ${esc(stDate(d.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</h1><p class="muted">Each place you log on the trip lands here, on a map.</p><a class="btn" href="#/trip">${icon('calendar')} Back to the plan</a></section>${tpExampleHtml()}</div>`
-      : `<div class="wrap">${tpBarHtml(trip, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="${esc(trip.log)}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+      ? `<div class="wrap">${tpBarHtml(trip, 'story')}${stillBox('start', `Your story starts ${esc(stDate(d.first, { weekday: 'short', day: 'numeric', month: 'short' }))}`, 'Each place you log on the trip lands here, on a map.', `<a class="btn" href="#/trip">${icon('calendar')} Back to the plan</a>`)}${tpExampleHtml()}</div>`
+      : `<div class="wrap">${tpBarHtml(trip, 'story')}${tlNoneBox(trip.log)}${tpExampleHtml()}</div>`;
     return;
   }
   $('#app').innerHTML = loadingPage();

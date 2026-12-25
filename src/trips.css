@@ -241,7 +241,7 @@
 .tp-bar + .tripcover,
 .tp-bar + .story-hero,
 .tp-bar + .pagehead,
-.tp-bar + .empty {
+.tp-line + .empty {
   margin-top: 16px;
 }
 .tp-bar + .lg-head {
@@ -275,7 +275,7 @@
   .tp-bar + .tripcover,
   .tp-bar + .story-hero,
   .tp-bar + .pagehead,
-  .tp-bar + .empty {
+  .tp-line + .empty {
     margin-top: 12px;
   }
   .tp-bar + .pagehead {

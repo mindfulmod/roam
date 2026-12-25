@@ -798,7 +798,9 @@ function renderMapPins(fit = false) {
           (items.length > MAP_ROWS ? '<div class="maplist-end" aria-hidden="true"></div>' : '')
       : cities.length
         ? ''
-        : `<p class="muted">${mapShort() ? 'Keep typing…' : 'No matching places. Try another filter.'}</p>`;
+        : mapShort()
+          ? '<p class="muted">Keep typing…</p>'
+          : stillNote('look', 'No matching places. Try another filter.');
   if (!isMobile() || $('#map-sheet')?.classList.contains('open')) mapListDraw();
   else $('#map-list').innerHTML = '';
   if ($('#map-count'))

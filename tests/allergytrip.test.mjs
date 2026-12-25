@@ -169,7 +169,8 @@ test('Print tapped before the last script is here prints once it comes', async (
   let come;
   const wait = new Promise((r) => (come = r));
   await page.route(/\/own\.[0-9a-f]+\.js/, (r) => wait.then(() => r.continue()));
-  await page.reload();
+  // Not until "load": a slow machine asks for the held script before that, and it would never come.
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await drawn(page);
   await page.waitForFunction(() => codeDone);
   await page.evaluate(() => {
