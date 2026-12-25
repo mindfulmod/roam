@@ -624,5 +624,41 @@
     }
   ],
   "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "Car Week",
+      "months": [
+        8
+      ],
+      "when": "A week in mid August",
+      "note": "Rare cars everywhere, ending with the Concours at Pebble Beach. Rooms cost several times more.",
+      "url": "https://www.pebblebeachconcours.net/",
+      "on": [
+        {
+          "from": "2027-08-15",
+          "to": "2027-08-15",
+          "what": "Pebble Beach Concours",
+          "sub": "Roads slow, rooms very dear"
+        }
+      ],
+      "usual": [
+        "08-06",
+        "08-20"
+      ]
+    },
+    {
+      "name": "Monterey Jazz Festival",
+      "months": [
+        9
+      ],
+      "when": "Last full weekend of September",
+      "note": "One of the oldest jazz festivals, at the fairgrounds since 1958.",
+      "url": "https://montereyjazz.org/",
+      "usual": [
+        "09-18",
+        "09-30"
+      ]
+    }
+  ],
   "wikidata": "Q487315"
 }

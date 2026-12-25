@@ -610,5 +610,40 @@
     }
   ],
   "enriched": "2026-11-21",
+  "events": [
+    {
+      "name": "Banho 29",
+      "months": [
+        8
+      ],
+      "when": "29 August",
+      "note": "An old custom: a swim in the sea at midnight, with music on the beach.",
+      "on": [
+        {
+          "from": "08-29",
+          "to": "08-29",
+          "what": "Banho 29",
+          "sub": "Evening on the beach, a swim at midnight"
+        }
+      ]
+    },
+    {
+      "name": "Portuguese Grand Prix",
+      "months": [
+        6
+      ],
+      "when": "A weekend in June",
+      "note": "Formula 1 is at Portimão, half an hour away. Rooms and roads are full across the Algarve.",
+      "url": "https://www.formula1.com/en/racing/2027/portugal",
+      "on": [
+        {
+          "from": "2027-06-18",
+          "to": "2027-06-20",
+          "what": "Portuguese Grand Prix",
+          "sub": "At Portimão, half an hour away"
+        }
+      ]
+    }
+  ],
   "wikidata": "Q732548"
 }

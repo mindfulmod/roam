@@ -564,5 +564,54 @@
     }
   ],
   "enriched": "2026-11-21",
+  "events": [
+    {
+      "name": "National Western Stock Show",
+      "months": [
+        1
+      ],
+      "when": "Two weeks in January",
+      "note": "Rodeos, horses and cattle, since 1906.",
+      "url": "https://nationalwestern.com/",
+      "on": [
+        {
+          "from": "2027-01-09",
+          "to": "2027-01-24",
+          "what": "National Western Stock Show",
+          "sub": "Rodeo most days, ticket needed"
+        }
+      ],
+      "usual": [
+        "01-05",
+        "01-28"
+      ]
+    },
+    {
+      "name": "Cherry Creek Arts Festival",
+      "months": [
+        7
+      ],
+      "when": "Around 4 July",
+      "note": "Streets of artists’ stalls, free to walk.",
+      "url": "https://www.cherryarts.org/",
+      "usual": [
+        "07-01",
+        "07-08"
+      ]
+    },
+    {
+      "name": "Great American Beer Festival",
+      "months": [
+        10
+      ],
+      "when": "A weekend in October",
+      "note": "Hundreds of small breweries under one roof. Tickets go fast.",
+      "url": "https://www.greatamericanbeerfestival.com/",
+      "usual": [
+        "10-01",
+        "10-17"
+      ]
+    }
+  ],
   "wikidata": "Q16554"
 }
