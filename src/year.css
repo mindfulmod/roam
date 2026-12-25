@@ -1,0 +1,359 @@
+/* A city's whole year (src/year.js): the road over twelve months under the skyline on its cover. */
+.yr {
+  --yr-t1: #b9d3e2;
+  --yr-t2: #bcd4d0;
+  --yr-t3: #c9d8b4;
+  --yr-t4: #e6dca0;
+  --yr-t5: #f2cb86;
+  --yr-t6: #eda878;
+  --yr-t7: #e08466;
+  --yr-lit: #fbeecb;
+  --yr-sun: #c8501f;
+  --yr-rain: #5f8ba6;
+  --yr-road: #2a2724;
+  --yr-line: #f0a078;
+  --yr-body: #2a2724;
+  align-self: stretch;
+  margin-top: 10px;
+}
+.cityherotext:has(.yr) {
+  padding-bottom: 14px;
+}
+.yr-wait {
+  min-height: 347px;
+  margin-top: 10px;
+}
+:root[data-theme='dark'] .yr {
+  --yr-t1: #3f5a6c;
+  --yr-t2: #3e5a5a;
+  --yr-t3: #4a5a3c;
+  --yr-t4: #655c32;
+  --yr-t5: #76582b;
+  --yr-t6: #85492b;
+  --yr-t7: #8f3a2a;
+  --yr-lit: #40371f;
+  --yr-sun: #ff9466;
+  --yr-rain: #8fb9d0;
+  --yr-road: #171513;
+  --yr-line: #e7764b;
+  --yr-body: #f4f0ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .yr {
+    --yr-t1: #3f5a6c;
+    --yr-t2: #3e5a5a;
+    --yr-t3: #4a5a3c;
+    --yr-t4: #655c32;
+    --yr-t5: #76582b;
+    --yr-t6: #85492b;
+    --yr-t7: #8f3a2a;
+    --yr-lit: #40371f;
+    --yr-sun: #ff9466;
+    --yr-rain: #8fb9d0;
+    --yr-road: #171513;
+    --yr-line: #e7764b;
+    --yr-body: #f4f0ea;
+  }
+}
+/* The month, big; what it is known for on the line under it, which keeps its height when empty. */
+.yr-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 50px;
+}
+.yr-head strong {
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 30px;
+}
+.yr-head em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+.yr-head em .icon {
+  width: 15px;
+  height: 15px;
+}
+.yr-head button {
+  margin-left: auto;
+}
+.yr-line {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+/* The festival is a link: 44px to touch, on a line half that high. */
+.yr-fest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: -11px 0;
+  padding: 11px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.yr-fest svg {
+  flex: none;
+  width: 14px;
+  height: 16px;
+}
+.yr-fest b {
+  overflow: hidden;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+}
+.yr-fest small {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cityherotext .yr .skyline-strip,
+.yr .skyline-strip {
+  margin: -18px -18px 0;
+  padding-top: 0;
+}
+.yr-road {
+  position: relative;
+  margin: 0 -18px;
+  cursor: grab;
+  /* Up and down still scrolls the page; along the road is ours. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.yr-road.held {
+  cursor: grabbing;
+}
+.yr-draw {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.yr-light {
+  fill: var(--yr-lit);
+}
+.yr-sun {
+  fill: var(--yr-sun);
+}
+.yr-slit {
+  stroke: var(--yr-lit);
+  stroke-width: 1.2;
+}
+.yr-lane,
+.yr-dash,
+.yr-rain,
+.yr-pole {
+  fill: none;
+}
+.yr-lane {
+  stroke: var(--yr-road);
+  stroke-width: 5;
+}
+.yr-dash {
+  stroke: var(--yr-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.yr-rain {
+  stroke: var(--yr-rain);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.yr-snow {
+  fill: var(--yr-rain);
+}
+.yr-pole {
+  stroke: var(--yr-body);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.yr-flag {
+  fill: var(--yr-sun);
+}
+.yr-people {
+  fill: var(--yr-body);
+}
+.yr-people .off {
+  opacity: 0.22;
+}
+.yr-bike {
+  transform: translate(var(--yr-x), var(--yr-y));
+}
+.yr-lean {
+  transform: rotate(var(--yr-a));
+}
+.yr.back .yr-face {
+  transform: scaleX(-1);
+}
+.yr-wheels {
+  fill: none;
+  stroke: var(--yr-body);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.yr-riders {
+  fill: var(--yr-sun);
+}
+.yr-riders path {
+  fill: none;
+  stroke: var(--yr-sun);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yr-road:not(.held) :is(.yr-bike, .yr-lean) {
+    transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+}
+.yr-letters {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding: 5px 0 1px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+}
+/* January and December keep their tag off the edge. */
+.yr-letters .on:first-child {
+  margin-left: 0;
+}
+.yr-letters .on:last-child {
+  margin-right: 0;
+}
+.yr-letters .on {
+  justify-self: center;
+  margin: 0 -10px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: #fff;
+  font-weight: 700;
+}
+.yr-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.yr-road:has(.yr-range:focus-visible) {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.yr-facts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.yr-facts:has(li:nth-child(3)) {
+  grid-template-columns: 1.4fr 0.95fr 1.1fr;
+}
+/* Room for two lines of small print where a month needs them, so nothing moves while you slide. */
+.yr.two .yr-facts {
+  min-height: 72px;
+}
+.yr-facts li {
+  min-width: 0;
+}
+.yr-facts b,
+.yr-facts small {
+  display: block;
+}
+.yr-facts b {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+.yr-facts b {
+  white-space: nowrap;
+}
+@media (max-width: 340px) {
+  .yr-facts b {
+    font-size: 14px;
+  }
+}
+.yr-facts small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 17px;
+}
+.yr-lo {
+  color: var(--muted);
+  font-weight: 400;
+}
+.yr-ico {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  color: var(--teal);
+}
+.yr-ico svg {
+  width: 24px;
+  height: 14px;
+}
+.yr-ico .icon {
+  width: 17px;
+  height: 17px;
+}
+.yr-dot {
+  width: 24px;
+  height: 11px;
+  border-radius: 6px;
+}
+/* On a day you are in the city it waits lower down, on a card of its own. */
+.yr.low {
+  margin: 14px 0;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
+  background: var(--k-fff-s);
+}
+@media (min-width: 900px) {
+  .cityherotext .yr {
+    margin-top: 24px;
+    padding-bottom: 20px;
+  }
+  .cityherotext .yr .skyline-strip,
+  .cityherotext .yr-road {
+    margin-inline: -40px;
+  }
+  .yr.low {
+    max-width: 620px;
+  }
+}
+@media print {
+  .yr-head button {
+    display: none;
+  }
+}

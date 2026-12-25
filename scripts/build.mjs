@@ -1027,6 +1027,7 @@ const CSS_FILES = [
   ['src/look.css', false],
   ['src/seasons.css', 'late'],
   ['src/posters.css', 'late'],
+  ['src/year.css', 'town'],
   ['src/pics.css', false],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
@@ -1187,9 +1188,9 @@ const cssHtml =
     })
     .join('');
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
-// The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
+// The skyline, the year under it and the trip posters are drawn only on some pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
-const SKY_SRC = ['src/seasons.js', 'src/skyline.js', 'src/poster.js'];
+const SKY_SRC = ['src/seasons.js', 'src/skyline.js', 'src/year.js', 'src/poster.js'];
 const skyJs = await squeezeJs((await Promise.all(SKY_SRC.map(read))).join('\n'));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // The picture and the book of a finished trip, and the postcard from today, in one file fetched

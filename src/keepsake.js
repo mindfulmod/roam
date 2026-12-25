@@ -500,8 +500,8 @@ async function ksLand(p, countries, x, y, w, h, size = 3, much = 0.2) {
   }
 }
 const ksDrawn = async (k) =>
-  k.poster ? [await poCanvas(k.poster, 'land').catch(() => null)].filter(Boolean) : [];
-// A trip's poster to send: the drawing (`art`, from poCanvas) in a printed margin, its name under it.
+  k.poster ? [await poDraw(k.poster, 'land').catch(() => null)].filter(Boolean) : [];
+// A trip's poster to send: the drawing (`art`, from poDraw) in a printed margin, its name under it.
 async function ksPosterSheet(art, { title, when }) {
   await document.fonts?.ready;
   const W = 1200,
@@ -1506,3 +1506,40 @@ document.addEventListener('change', (e) => {
   wuSet(ksNow.k.id, (v) => Object.assign(v.keep, { all: on, pic: null }));
   ksAgain();
 });
+
+// ---------------------------------------------------------------- the Share tab's poster, sent
+let poSheet = null; // { key, blob, url }
+async function poSheetMake() {
+  const trip = tpOfPlan(),
+    spec = poOf(trip),
+    key = spec && [poKey(spec, 'tall'), trip.title, trip.from, trip.to].join(' ');
+  if (!spec) return null;
+  if (poSheet?.key === key) return poSheet;
+  const cv = await ksPosterSheet(await poDraw(spec, 'tall'), {
+      title: listNames(S.trip.filter(validCity).map((id) => shortName(C[id]))),
+      when: trip.starts ? tpRange(trip.starts, trip.ends) : '',
+    }),
+    blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.92));
+  if (!blob) return null;
+  if (poSheet) URL.revokeObjectURL(poSheet.url);
+  return (poSheet = { key, blob, url: URL.createObjectURL(blob) });
+}
+async function poHand(send) {
+  const p = await poSheetMake().catch(() => null);
+  if (!p) return toast('The poster did not load. Check your connection and try again.');
+  const file = new File([p.blob], 'trip-poster.jpg', { type: 'image/jpeg' });
+  if (send && navigator.canShare?.({ files: [file] })) {
+    try {
+      return await navigator.share({ files: [file] });
+    } catch (e) {
+      if (e?.name === 'AbortError') return; // closed without sending
+    }
+  }
+  const a = document.createElement('a');
+  a.href = p.url;
+  a.download = file.name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  toast('Poster saved.');
+}

@@ -456,3 +456,61 @@ function poAir(se, rnd, w, h, unit) {
   }
   return `<path d="${d}" fill="${leaf}"/>`;
 }
+
+// ---------------------------------------------------------------- onto a canvas
+// Draws a poster onto a canvas, `px` wide.
+async function poCanvas(spec, shape, px = PO_SHAPES[shape][2] || PO_SHAPES[shape][0]) {
+  const [w, h] = PO_SHAPES[shape],
+    small = shape === 'small',
+    list = small ? spec.cities.filter((x) => x.id === spec.main) : spec.cities,
+    lands = {};
+  let plain = false;
+  await Promise.all([
+    ...list.map((x) => loadCity(x.id)),
+    ...[...new Set(list.filter((x) => !PO_HOLY.includes(x.id)).map((x) => C[x.id].country))].map(
+      (land) =>
+        poLand(landUrl(land)).then(
+          (svg) => (lands[land] = svg),
+          () => (plain = true), // plain hills with no signal
+        ),
+    ),
+  ]);
+  if (list.some((x) => !C[x.id].skyline)) throw new Error('no skyline');
+  // The page's own work goes first.
+  await new Promise((ok) =>
+    window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 400 }) : setTimeout(ok, 30),
+  );
+  const svg = posterSvg(
+      {
+        seed: spec.seed,
+        ids: spec.ids,
+        cities: list.map((x) => ({ c: C[x.id], m: x.m, main: x.id === spec.main })),
+        who: spec.who.map((p) => ({ color: p.c, pic: poStone(p) })),
+      },
+      lands,
+      w,
+      h,
+    ),
+    img = new Image(),
+    cv = document.createElement('canvas');
+  await new Promise((ok, no) => {
+    img.onload = ok;
+    img.onerror = no;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+  cv.plain = plain;
+  cv.width = px;
+  cv.height = Math.round((px * h) / w);
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  return cv;
+}
+// The single-file build has the patterns inside it.
+const poLand = async (url) =>
+  url.startsWith('data:')
+    ? decodeURIComponent(url.slice(url.indexOf(',') + 1))
+    : fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+const poStone = (p) =>
+  (p.f ? fcPic(p.f) : fcStoneShape(p.c)).replace(/^<svg[^>]*>|<\/svg>$/g, '') +
+  (p.i
+    ? `<text x="50" y="86" text-anchor="middle" font-size="42" font-weight="700" fill="${fcInk}" font-family="system-ui,sans-serif">${esc(p.i)}</text>`
+    : '');

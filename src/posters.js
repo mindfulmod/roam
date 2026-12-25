@@ -32,7 +32,7 @@ function poSpec({ key, name, cities, from, who = [], more = 0 }) {
     if (d) d = tpShift(d, days + 1);
   }
   if (!stops.length) return null;
-  // Before the Kaaba and the Prophet's Mosque: no cartoon faces, and plain ground (poCanvas).
+  // Before the Kaaba and the Prophet's Mosque: no cartoon faces, and plain ground (src/poster.js).
   const holy = stops.some((x) => PO_HOLY.includes(x.id)),
     main = stops.reduce((a, b) => (b.n > a.n ? b : a)),
     // Six cities fit on a poster: the longest stays of a longer trip.
@@ -149,6 +149,48 @@ function poTag(spec, shape, or = '', named = true) {
   const src = url || poLast.get(slot);
   return `<img class="poster po-${shape}${src ? '' : ' po-wait'}" src="${src || PO_BLANK}"${url ? '' : ` data-poster="${key}"`} alt="${named ? esc(poWords(spec)) : ''}" width="${PO_SHAPES[shape][0]}" height="${PO_SHAPES[shape][1]}" decoding="async">`;
 }
+// A trip's small picture in a row: a photo its travellers took (the best day's, once they say which
+// that was), else its poster, else the place photo it had, else the road.
+const poShots = new Map(); // photo id -> { trip, or }, waiting to be read from the phone
+function poOwnShot(t) {
+  const all = (t.run ? t.run.stops : (t.id && tsVisits(t.id)?.visits) || [])
+      .flatMap((s) => s.photos)
+      .filter((p) => !p.hidden)
+      .map((p) => p.id),
+    v = all.length && t.story?.startsWith('#/story/') ? wuGet(t.story.slice(8)) : null;
+  return [v?.day[v.best], ...Object.values(v?.day || {}), ...(v?.fav || []), all[0]].find((x) =>
+    all.includes(x),
+  );
+}
+function poRow(t) {
+  const place = t.cover && (PHOTO[t.cover] || P[t.cover]),
+    or = poTag(
+      poOf(t),
+      'small',
+      place ? photoTag(t.cover, '', true, true) : `<i>${icon('route')}</i>`,
+      false,
+    ),
+    shot = poOwnShot(t);
+  if (!shot) return or;
+  poShots.set(shot, { trip: t.id, or });
+  setTimeout(poShow);
+  return `<img class="photo" data-own="${esc(shot)}" src="${PO_BLANK}" alt="" decoding="async">`;
+}
+function poShow() {
+  for (const img of $$('img[data-own]')) {
+    const id = img.dataset.own,
+      { trip, or } = poShots.get(id);
+    delete img.dataset.own;
+    tlpUrl(id, trip).then(
+      (url) => (img.src = url),
+      () => {
+        // Not on this phone, and no signal to fetch it: the poster.
+        img.outerHTML = or;
+        poFill();
+      },
+    );
+  }
+}
 let poBusy = false;
 async function poFill() {
   poTimer = 0;
@@ -179,12 +221,14 @@ async function poFill() {
 // The finished picture: from this visit, from an earlier one, or drawn now.
 async function poMade(key, spec, shape) {
   if (poUrls.has(key)) return poUrls.get(key);
-  const kept = await (window.caches ? caches.open(PO_KEEP).catch(() => null) : null),
-    at = new URL('poster/' + key, location.href.split('#')[0]).href,
+  let kept = await (window.caches ? caches.open(PO_KEEP).catch(() => null) : null);
+  const at = new URL('poster/' + key, location.href.split('#')[0]).href,
     hit = await kept?.match(at).catch(() => null);
   let blob = hit && (await hit.blob());
   if (!blob) {
-    const cv = await poCanvas(spec, shape);
+    const cv = await poDraw(spec, shape);
+    // Drawn without its countries' patterns, for want of signal: good for now, drawn again next time.
+    if (cv.plain) kept = null;
     blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.9));
     if (!blob) throw new Error('no picture');
     kept
@@ -197,109 +241,22 @@ async function poMade(key, spec, shape) {
   poUrls.set(key, url);
   return url;
 }
-// Draws a poster onto a canvas, `px` wide.
-async function poCanvas(spec, shape, px = PO_SHAPES[shape][2] || PO_SHAPES[shape][0]) {
-  const [w, h] = PO_SHAPES[shape],
-    small = shape === 'small',
-    list = small ? spec.cities.filter((x) => x.id === spec.main) : spec.cities,
-    lands = {};
-  await Promise.all([
-    skylineLoad(),
-    ...list.map((x) => loadCity(x.id)),
-    ...[...new Set(list.filter((x) => !PO_HOLY.includes(x.id)).map((x) => C[x.id].country))].map(
-      (land) =>
-        poLand(landUrl(land)).then(
-          (svg) => (lands[land] = svg),
-          () => {}, // plain hills with no signal
-        ),
-    ),
-  ]);
-  if (typeof posterSvg !== 'function' || list.some((x) => !C[x.id].skyline))
-    throw new Error('no skyline');
-  // The page's own work goes first.
-  await new Promise((ok) =>
-    window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 400 }) : setTimeout(ok, 30),
-  );
-  const svg = posterSvg(
-      {
-        seed: spec.seed,
-        ids: spec.ids,
-        cities: list.map((x) => ({ c: C[x.id], m: x.m, main: x.id === spec.main })),
-        who: spec.who.map((p) => ({ color: p.c, pic: poStone(p) })),
-      },
-      lands,
-      w,
-      h,
-    ),
-    img = new Image(),
-    cv = document.createElement('canvas');
-  await new Promise((ok, no) => {
-    img.onload = ok;
-    img.onerror = no;
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  });
-  cv.width = px;
-  cv.height = Math.round((px * h) / w);
-  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-  return cv;
-}
-// The single-file build has the patterns inside it.
-const poLand = async (url) =>
-  url.startsWith('data:')
-    ? decodeURIComponent(url.slice(url.indexOf(',') + 1))
-    : fetch(url).then((r) => (r.ok ? r.text() : ''));
-const poStone = (p) =>
-  (p.f ? fcPic(p.f) : fcStoneShape(p.c)).replace(/^<svg[^>]*>|<\/svg>$/g, '') +
-  (p.i
-    ? `<text x="50" y="86" text-anchor="middle" font-size="42" font-weight="700" fill="${fcInk}" font-family="system-ui,sans-serif">${esc(p.i)}</text>`
-    : '');
+// The drawing itself comes with the skylines (poCanvas in src/poster.js).
+const poDraw = (...ask) => skylineLoad().then(() => poCanvas(...ask));
 
 // ---------------------------------------------------------------- one to send
 // The Share tab's poster: the drawing in a printed margin with the trip's name under it
-// (ksPosterSheet in src/keepsake.js), sent as a picture through the phone's own share menu.
-let poSheet = null; // { key, blob, url }
+// (poSheetMake in src/keepsake.js), sent as a picture through the phone's own share menu.
 const poSheetHtml = (trip) => {
   const spec = poOf(trip);
   return spec
     ? `<div class="sharepanel po-share"><h2>Your poster</h2><button type="button" class="po-stage" data-action="po-send" aria-label="Send the poster">${poTag(spec, 'tall')}</button><div class="actions"><button class="btn" data-action="po-send">${icon('share')} Send it</button><button class="btn ghost" data-action="po-save">${icon('download')} Save</button></div></div>`
     : '';
 };
-async function poSheetMake() {
-  const trip = tpOfPlan(),
-    spec = poOf(trip),
-    key = spec && [poKey(spec, 'tall'), trip.title, trip.from, trip.to].join(' ');
-  if (!spec) return null;
-  if (poSheet?.key === key) return poSheet;
-  const [art] = await Promise.all([poCanvas(spec, 'tall'), keepsakeLoad()]),
-    cv = await ksPosterSheet(art, {
-      title: listNames(S.trip.filter(validCity).map((id) => shortName(C[id]))),
-      when: trip.starts ? tpRange(trip.starts, trip.ends) : '',
-    }),
-    blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.92));
-  if (!blob) return null;
-  if (poSheet) URL.revokeObjectURL(poSheet.url);
-  return (poSheet = { key, blob, url: URL.createObjectURL(blob) });
-}
-async function poHand(send) {
-  const p = await poSheetMake().catch(() => null);
-  if (!p) return toast('The poster did not load. Check your connection and try again.');
-  const file = new File([p.blob], 'trip-poster.jpg', { type: 'image/jpeg' });
-  if (send && navigator.canShare?.({ files: [file] })) {
-    try {
-      return await navigator.share({ files: [file] });
-    } catch (e) {
-      if (e?.name === 'AbortError') return; // closed without sending
-    }
-  }
-  const a = document.createElement('a');
-  a.href = p.url;
-  a.download = file.name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  toast('Poster saved.');
-}
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('[data-action="po-send"], [data-action="po-save"]')?.dataset.action;
-  if (a) poHand(a === 'po-send');
+  if (a)
+    keepsakeLoad()
+      .then(() => poHand(a === 'po-send'))
+      .catch(() => toast('The poster did not load. Check your connection and try again.'));
 });

@@ -161,7 +161,7 @@ function cityGlance(c) {
       { length: Math.min(10, Math.max(c.days, 7)) },
       (_, i) => `<i class="${i < c.days ? 'on' : ''}"></i>`,
     ).join('');
-  return `<section class="cityglance"><div class="glance"><div class="g-tile"><label>${icon('calendar')}Days</label><div class="daydots">${dots}</div><strong>${c.days} days</strong></div>${f ? `<div class="g-tile"><label>${icon('globe')}From ${esc(o.name)}</label><div class="g-bar"><i style="width:${f.ground ? 6 : Math.min(100, Math.round((f.h / 24) * 100))}%"></i></div><strong>${f.label}${f.ground ? '' : f.hop ? ' with a connection' : ' in the air'}</strong></div>` : ''}<div class="g-tile"><label>${icon('wallet')}A day, each</label><strong class="g-cost" title="Food, local travel and sights">${esc(mnRange(c.dailyBudget, c.currency))}</strong>${mnGlanceHome(c)}</div></div>${yearStrip(c)}</section>`;
+  return `<section class="cityglance"><div class="glance"><div class="g-tile"><label>${icon('calendar')}Days</label><div class="daydots">${dots}</div><strong>${c.days} days</strong></div>${f ? `<div class="g-tile"><label>${icon('globe')}From ${esc(o.name)}</label><div class="g-bar"><i style="width:${f.ground ? 6 : Math.min(100, Math.round((f.h / 24) * 100))}%"></i></div><strong>${f.label}${f.ground ? '' : f.hop ? ' with a connection' : ' in the air'}</strong></div>` : ''}<div class="g-tile"><label>${icon('wallet')}A day, each</label><strong class="g-cost" title="Food, local travel and sights">${esc(mnRange(c.dailyBudget, c.currency))}</strong>${mnGlanceHome(c)}</div></div></section>`;
 }
 // A row stops at 20 cards, so home stays small; the full list is a grid (below).
 const GRID_STEP = 24;

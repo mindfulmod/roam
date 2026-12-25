@@ -127,11 +127,6 @@ html.tighter .qg-stamp {
   max-width: 100%;
   white-space: normal;
 }
-/* When to go: twelve thin month bars share whatever room there is. */
-html.tighter .ybars {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2px;
-}
 /* Profile top: face, words and buttons one under the other. */
 html.tighter .soc-phead {
   grid-template-columns: minmax(0, 1fr);
