@@ -90,6 +90,9 @@ could sidestep the rules.
   place, day or times, or "remove it"), with a short reason, and whether it was accepted or
   turned down.
 - `trip_stop_absences`: "I wasn't there", one row per traveller per stop.
+- `trip_tells`: food needs, work hours and pace, each only if that traveller chose to tell the group.
+  Travellers only, gone when the trip is over. The rest of the plan's tables are in
+  [trip-plan.md](trip-plan.md).
 
 **Places**, in one table with a `kind`:
 

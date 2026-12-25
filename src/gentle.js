@@ -28,7 +28,7 @@ const GN_PACE = 'Gentle days: two things, a rest after lunch, rides past 10 min 
 
 // Does this trip want a rest after lunch: little ones or slower walkers along.
 function gnRestDay() {
-  return S.kids === 'small' || Boolean(S.gentle);
+  return S.kids === 'small' || gnAlong();
 }
 
 // Trip settings and the legs card both set it; on also turns on Go easy on my legs.
@@ -36,6 +36,7 @@ function gnSet(on) {
   S.gentle = Boolean(on);
   if (on && typeof ezSetEasy === 'function') ezSetEasy(true);
   persist();
+  gkKeep('pace', true);
 }
 
 // On the legs card, when the city is on the trip: one pill, pressed when slower walkers are along.

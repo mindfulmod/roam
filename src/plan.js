@@ -83,6 +83,7 @@ function plClean(j) {
           rev: Number(route.rev) || 0,
           by: tsId(route.by),
           at: tsText(route.at, 40),
+          ways: plWaysClean(j.ways),
         }
       : null,
     items: arr(j.items)
@@ -200,6 +201,7 @@ function plClean(j) {
       })),
     splits: splClean(j.splits),
     parties: cgClean(j.parties),
+    tells: gkClean(j.tells),
     spends: arr(j.spends)
       .filter(
         (x) =>
@@ -248,6 +250,7 @@ async function plPull(trip) {
     const t = (d.trips[trip] ||= { sent: [] });
     t.planAt = t0;
     delete t.planGone;
+    gkForget(t);
     if (j.same) return;
     before = t.plan || null;
     t.plan = plClean(j);
@@ -266,15 +269,60 @@ async function plPull(trip) {
 }
 
 // ---------------------------------------------------------------- the route, both ways
+// How the route is travelled, not only where to: a last night back in the first city, moves by
+// night, a car rented, and how far a long trip is fixed. Without these a friend's phone would have
+// other days and another date home. Null means nobody has said yet, so each phone keeps its own.
+function plWaysClean(w) {
+  if (!w || typeof w !== 'object') return null;
+  const list = (v, re) =>
+      (Array.isArray(v) ? v : []).filter((x) => typeof x === 'string' && re.test(x)).sort(),
+    nights = list(w.nights, /^[a-z0-9-]+>[a-z0-9-]+$/),
+    wheels = list(w.wheels, /^[a-z0-9-]+$/);
+  return {
+    ...(w.back === true && { back: true }),
+    ...(nights.length && { nights }),
+    ...(wheels.length && { wheels }),
+    ...(validCity(w.firm) && { firm: w.firm }),
+  };
+}
+const plLegs = () =>
+  [...S.trip, ...(backOf(S) ? [S.back] : [])].slice(1).map((id, i) => `${S.trip[i]}>${id}`);
+const plWaysOfPhone = () =>
+  plWaysClean({
+    back: Boolean(backOf(S)),
+    nights: S.nights.filter((k) => plLegs().includes(k)),
+    wheels: S.wheels.filter((id) => S.trip.includes(id)),
+    firm: S.trip.includes(S.firm) ? S.firm : '',
+  });
+// Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
+function plWaysTake(w) {
+  if (!w) return;
+  S.back = w.back ? S.trip[0] : '';
+  const legs = plLegs();
+  S.nights = [...S.nights.filter((k) => !legs.includes(k)), ...(w.nights || [])];
+  S.wheels = [...S.wheels.filter((id) => !S.trip.includes(id)), ...(w.wheels || [])];
+  S.firm = w.firm && S.trip.includes(w.firm) ? w.firm : '';
+}
+// The trip's days in all, with the days between cities and the way back to the first one.
+const plRouteDays = (r) =>
+  r.cities.reduce((n, c) => n + c.days, r.cities.length - 1) +
+  (r.ways?.back && r.cities.length > 1 ? 2 : 0);
 const plRouteOfPhone = () => ({
   cities: S.trip
     .filter(validCity)
     .slice(0, 40)
     .map((id) => ({ city: id, days: Math.min(60, Math.max(1, S.days[id] || C[id].days || 1)) })),
   starts: validDate(S.startDate) ? S.startDate : '',
+  ways: plWaysOfPhone(),
 });
 const plRouteSig = (r) =>
-  r ? JSON.stringify([r.cities.map((c) => [c.city, c.days]), r.starts || '']) : '';
+  r
+    ? JSON.stringify([
+        r.cities.map((c) => [c.city, c.days]),
+        r.starts || '',
+        ...(Object.keys(r.ways || {}).length ? [r.ways] : []),
+      ])
+    : '';
 // The plan on this phone changed. When it is the plan of a shared trip, the trip gets the route.
 function plPhoneChanged(first = false) {
   const trip = S.with;
@@ -287,7 +335,7 @@ function plPhoneChanged(first = false) {
     (d.trips[trip] ||= { sent: [] }).routeSig = sig;
   });
   if (plRouteSig(plView(trip)?.route) === sig) return;
-  tsQueue(trip, [{ k: 'p:route', cities: mine.cities, starts: mine.starts }]);
+  tsQueue(trip, [{ k: 'p:route', ...mine }]);
   dyFill(trip);
 }
 // A newer route from a friend comes into the plan on this phone, unless a change of yours is
@@ -298,16 +346,16 @@ function plCameBack(trip, before) {
   if (!r || S.with !== trip || r.by === tsMe()) return;
   if ((tsStore()?.outbox || []).some((o) => o.trip === trip && o.k === 'p:route')) return;
   if (before?.route && before.route.rev >= r.rev) return;
-  const cities = r.cities.filter((c) => validCity(c.city));
-  if (!cities.length || plRouteSig({ cities, starts: r.starts }) === plRouteSig(plRouteOfPhone()))
-    return;
-  const sig = plRouteSig({ cities, starts: r.starts });
+  const cities = r.cities.filter((c) => validCity(c.city)),
+    sig = plRouteSig({ cities, starts: r.starts, ways: r.ways || plWaysOfPhone() });
+  if (!cities.length || sig === plRouteSig(plRouteOfPhone())) return;
   tsEdit((d) => {
     d.trips[trip].routeSig = sig;
   });
   S.trip = cities.map((c) => c.city);
   for (const c of cities) S.days[c.city] = c.days;
   S.startDate = r.starts || S.startDate;
+  plWaysTake(r.ways);
   persist();
   const who = plan.travellers.find((x) => x.id === r.by)?.name || 'Someone';
   if (before) toast(`${who} changed the route.`);
@@ -325,6 +373,7 @@ function plAdopt(trip) {
   S.trip = cities.map((c) => c.city);
   for (const c of cities) S.days[c.city] = c.days;
   S.startDate = p.route.starts || p.trip.starts || S.startDate;
+  plWaysTake(p.route.ways);
   S.with = trip;
   // The group settled how long already: the one who joins is not asked again.
   if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
@@ -351,6 +400,7 @@ function plTakeRoute(trip) {
     S.trip = r.cities.filter((c) => validCity(c.city)).map((c) => c.city);
     for (const c of r.cities) if (validCity(c.city)) S.days[c.city] = c.days;
     S.startDate = r.starts || S.startDate;
+    plWaysTake(r.ways);
   } else if (S.with !== trip) {
     S.trip = [];
     S.startDate = plView(trip)?.trip.starts || '';
@@ -390,6 +440,7 @@ function plApply(plan, op, me) {
     plan.route = {
       cities: op.cities,
       starts: op.starts,
+      ways: op.ways || plan.route?.ways || null,
       rev: (plan.route?.rev || 0) + 1,
       by: me,
       at: plNow(),
@@ -481,6 +532,7 @@ function plView(trip) {
     'stays',
     'splits',
     'parties',
+    'tells',
   ])
     plan[k] ||= [];
   for (const op of ops) plApply(plan, op, me);
@@ -492,7 +544,7 @@ async function plMoveTrip(op) {
   const was = tsTrip(op.trip),
     today = tlToday();
   if (!was || !op.starts || op.starts < today || (was.starts && was.starts <= today)) return;
-  const ends = tpShift(op.starts, op.cities.reduce((n, c) => n + c.days, 0) + op.cities.length - 2);
+  const ends = tpShift(op.starts, plRouteDays(op) - 1);
   if (was.starts === op.starts && was.ends === ends) return;
   const r = await bkChange('trips', `id=eq.${op.trip}`, { starts_on: op.starts, ends_on: ends });
   if (!r.ok) return;
@@ -510,6 +562,8 @@ async function plSend(op, me) {
       p_trip: t,
       p_cities: op.cities,
       p_starts_on: op.starts || null,
+      // A change made in an older version of the app says nothing about them: they stay.
+      p_ways: op.ways || null,
     });
     if (r.ok) await plMoveTrip(op).catch(() => {});
   } else if (op.k === 'p:add')
@@ -575,6 +629,7 @@ const PL_WHAT = {
   'p:gspend': 'something someone paid',
   'p:gunspend': 'removing something paid',
   'p:gparty': 'when you come and go',
+  'p:gtell': 'what you tell the group',
 };
 
 // ---------------------------------------------------------------- small pieces
@@ -671,7 +726,7 @@ function plRouteHtml(plan, trip) {
   if (here && cities.length)
     return `<button type="button" class="ge-row pl-routebox" data-action="trip-tab" data-id="plan">${icon('route')}<span><b>Change the route</b><small>${cities.map((c) => `${esc(C[c.city].name)} ${c.days} day${c.days > 1 ? 's' : ''}`).join(' · ')}</small><small>${by}</small></span>${icon('arrow')}</button>`;
   const line = cities.length
-    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${cities.reduce((n, c) => n + c.days, cities.length - 1)} days</span><small>${by}</small></p>`
+    ? `<ol class="pl-route">${cities.map((c) => `<li><a href="#/city/${c.city}">${photoTag(c.city, '', true, true)}<strong>${esc(C[c.city].name)}</strong><small>${c.days} day${c.days > 1 ? 's' : ''}</small></a></li>`).join('')}</ol><p class="pl-meta pl-routemeta">${r.starts ? `<span>${icon('calendar')} ${esc(stDate(r.starts, { day: 'numeric', month: 'short' }))}</span>` : ''}<span>${icon('clock')} ${plRouteDays({ ...r, cities })} days</span><small>${by}</small></p>`
     : `<p class="pl-meta">No route yet.</p>`;
   return `<section class="pl-sec pl-routebox" aria-labelledby="pl-h-route"><h2 id="pl-h-route">${icon('route')} Route</h2>${line}<div class="actions">${here ? `<button type="button" class="btn small" data-action="trip-tab" data-id="plan">${icon('pencil')} Start the route</button>` : `<button type="button" class="btn small${cities.length ? ' light' : ''}" data-action="pl-take" data-id="${trip}">${icon('pencil')} ${cities.length ? 'Change the route' : 'Start the route'}</button>`}</div></section>`;
 }
@@ -1270,14 +1325,15 @@ function plBodyHtml(trip) {
     full = kinds.filter(has).sort((a, b) => (away ? (a === 'pack') - (b === 'pack') : 0)),
     bare = kinds.filter((k) => !has(k)),
     route = plRouteHtml(plan, trip),
-    asks = cgSaid(plan) ? '' : cgHtml(plan),
+    tells = gkHtml(plan, trip),
+    asks = (cgSaid(plan) ? '' : cgHtml(plan)) + (tells.startsWith('<section') ? '' : tells),
     even = plan.spends.length || geMeetNow(plan) ? '' : geTogetherHtml(plan),
     lists =
       full.map((k) => plSectionHtml(plan, k)).join('') +
       (bare.length
         ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
         : '');
-  return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plCrowd(plan, t)}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t.length - 2] || t.length}`}</small></p><button type="button" class="btn light small pl-invite" data-action="tg-people">${icon('plus')} ${t.length === 1 ? 'Invite friends' : 'Invite'}</button>${plSyncHtml(trip)}</div><div id="pl-asks">${tgAsksHtml(trip)}</div>${plHereHtml(plan, trip)}${plDailyHtml(plan, trip)}${cgSaid(plan) ? cgHtml(plan) : ''}${
+  return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plCrowd(plan, t)}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t.length - 2] || t.length}`}</small></p><button type="button" class="btn light small pl-invite" data-action="tg-people">${icon('plus')} ${t.length === 1 ? 'Invite friends' : 'Invite'}</button>${plSyncHtml(trip)}</div><div id="pl-asks">${tgAsksHtml(trip)}</div>${plHereHtml(plan, trip)}${plDailyHtml(plan, trip)}${cgSaid(plan) ? cgHtml(plan) : ''}${tells.startsWith('<section') ? tells : ''}${
     // Even up waits below the route until someone has paid for something (or set a meeting
     // point): a friend opening the plan for the first time sees where the trip goes first.
     plan.spends.length || geMeetNow(plan) ? geTogetherHtml(plan) : ''

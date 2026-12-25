@@ -2,7 +2,8 @@
 // day from nine as if all of it were free; on a work trip most of the week starts at half past five.
 //
 //   - S.work: { on, days: { 'YYYY-MM-DD': ['09:00', '17:00'] }, pays: ['travel', 'stay'] }, kept on
-//     this phone and in its copies, never in a shared link or a group's plan.
+//     this phone and in its copies, never in a shared link. The people on a trip with you get the
+//     hours only if you tell them (src/tells.js), and never through the days you share.
 //   - Until hours are set, a work trip is taken to be weekdays, nine to five: not the day you land,
 //     the day you fly home, or a public holiday there. The sheet that changes them is src/workdays.js.
 //   - The day plan (bzPlan, called by feDays in src/edges.js): evenings get what is good in the
@@ -26,16 +27,20 @@ const BZ_BEFORE = 0.5, // hours: ready and on the way before the first meeting
   ]);
 const bzHour = (t) => nuMins(t) / 60;
 
-// The days in each city, travel days left out: [{ date, c }].
+// The days in each city, travel days left out: [{ date, c }]. On a trip with friends, the ones you
+// are there for (src/comego.js).
 function bzTrip() {
+  const mine = cgMine();
   return S.startDate
-    ? S.trip.flatMap((id) => {
-        const from = tkFirstDay(id);
-        return Array.from({ length: S.days[id] || C[id].days }, (_, i) => ({
-          date: tpShift(from, i),
-          c: C[id],
-        }));
-      })
+    ? S.trip
+        .flatMap((id) => {
+          const from = tkFirstDay(id);
+          return Array.from({ length: S.days[id] || C[id].days }, (_, i) => ({
+            date: tpShift(from, i),
+            c: C[id],
+          }));
+        })
+        .filter((d) => cgThere(mine, d.date))
     : [];
 }
 // The hours as set, or the usual ones for a work trip that has none on its dates yet.
@@ -142,6 +147,19 @@ function bzPlan(c, sch, wins, from) {
 // ---------------------------------------------------------------- how it looks
 const bzClock = (h) => lvClock(Math.round(h * 60));
 const bzSpan = (b) => `${bzClock(b[0])} to ${bzClock(b[1])}`;
+// "Wed to Fri", "Mon, Thu".
+function bzDaysWords(dates) {
+  const name = (d) => stDate(d, { weekday: 'short', ...(dates.length > 7 && { day: 'numeric' }) }),
+    runs = [];
+  for (const d of dates) {
+    const last = runs.at(-1);
+    if (last && tpShift(last.at(-1), 1) === d) last.push(d);
+    else runs.push([d]);
+  }
+  return runs
+    .map((r) => (r.length > 1 ? `${name(r[0])} to ${name(r.at(-1))}` : name(r[0])))
+    .join(', ');
+}
 const bzPeek = (win) =>
   win.busy
     ? `<small class="day-peek">${icon('work')}${esc(`Work ${bzSpan(win.busy)}`)}</small>`

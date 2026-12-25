@@ -6,7 +6,7 @@
 //   mark is not a safe place, and nothing here says it is.
 // - A halal claim is always somebody's: the certifier's or the restaurant's own, never ours.
 //
-// Kept on this phone only, never synced: localStorage 'tr-food' {dont, allergic, pen, v, also:
+// Kept on this phone, and told to the people on your trip only if you say so (src/tells.js): localStorage 'tr-food' {dont, allergic, pen, v, also:
 // [{name, dont, allergic, pen}]}. `pen` is an adrenaline pen (EpiPen); `also` are friends at the
 // same table. `v` 2 has the halal item: before that, pork and alcohol together meant Halal.
 
@@ -24,6 +24,23 @@ const FD_DONT = [
   'alcohol',
 ];
 const FD_ALLERGY = ['peanut', 'nuts', 'shell', 'fish', 'egg', 'milk', 'wheat', 'sesame', 'soy'];
+const FD_EN = {
+  meat: 'Meat',
+  halal: 'Meat that isn’t halal',
+  pork: 'Pork',
+  beef: 'Beef',
+  fish: 'Fish',
+  shell: 'Shrimp, crab, shellfish',
+  stock: 'Meat or fish stock',
+  egg: 'Eggs',
+  milk: 'Milk, butter, cheese',
+  wheat: 'Wheat (gluten)',
+  peanut: 'Peanuts',
+  nuts: 'Tree nuts',
+  sesame: 'Sesame',
+  soy: 'Soy',
+  alcohol: 'Alcohol',
+};
 const FD_KEY = 'tr-food';
 const FD_ALSO_MAX = 3;
 
@@ -71,10 +88,13 @@ function fdMine(who = 0) {
   };
 }
 const fdAny = (m = fdTable()) => m.dont.length + m.allergic.length > 0;
-// Everyone at the table together: what menus, places and days look out for.
-function fdTable() {
+// Whether there is a card of your own to show.
+const fdOwn = () => fdAny(fdTable(false));
+// Everyone at the table together: what menus, places and days look out for. On a trip with friends
+// that takes in what they told the group; `group` false is only the cards kept here.
+function fdTable(group = true) {
   const s = fdStored(),
-    all = [s, ...s.also],
+    all = [s, ...s.also, ...(group ? gkOthers().flatMap((x) => x.food || []) : [])],
     join = (k) => [...new Set(all.flatMap((x) => x[k]))];
   return {
     dont: join('dont'),
@@ -111,9 +131,8 @@ const fdMeatless = (p) => ['vegan', 'fully-vegetarian'].includes(p?.dietary?.veg
 const fdHas = (words) => fdTable().allergic.some((k) => FD_WORDS[k]?.test(words));
 // What at this food stop is known to clash with the table's picks: { k, main }, `main` when it is
 // what the place is for, not one stall among many. Allergies first. Null is "not known", never "fine".
-function fdClash(p) {
+function fdClash(p, t = fdTable()) {
   if (p?.kind !== 'eat') return null;
-  const t = fdTable();
   if (!fdAny(t)) return null;
   const clean = (xs) => xs.filter(Boolean).join(' · ').replace(FD_FREE, ' '),
     main = clean([p.name, p.cuisine, ...(p.mustOrder || [])]),
