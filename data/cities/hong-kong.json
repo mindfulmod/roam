@@ -1100,5 +1100,75 @@
   "local": {
     "name": "香港",
     "lang": "zh-hant"
-  }
+  },
+  "events": [
+    {
+      "name": "Cheung Chau Bun Festival",
+      "local": "長洲太平清醮",
+      "months": [
+        4,
+        5
+      ],
+      "when": "Around Buddha’s birthday, in May",
+      "note": "Children seem to float above the parade, and climbers race up a tower of buns.",
+      "on": [
+        {
+          "from": "2027-05-13",
+          "to": "2027-05-13",
+          "what": "Cheung Chau Bun Festival",
+          "sub": "Afternoon parade, ferries very full"
+        }
+      ],
+      "usual": [
+        "04-28",
+        "05-27"
+      ]
+    },
+    {
+      "name": "Dragon Boat Festival",
+      "local": "端午節",
+      "months": [
+        5,
+        6
+      ],
+      "when": "A day in June",
+      "note": "Races in Stanley, Aberdeen and Sha Tin.",
+      "on": [
+        {
+          "from": "2027-06-09",
+          "to": "2027-06-09",
+          "what": "Dragon Boat Festival",
+          "sub": "Races in the morning, best in Stanley"
+        }
+      ],
+      "usual": [
+        "05-28",
+        "06-26"
+      ]
+    },
+    {
+      "name": "Mid-Autumn Festival",
+      "local": "中秋節",
+      "months": [
+        9,
+        10
+      ],
+      "when": "September or early October",
+      "note": "Lanterns in Victoria Park, mooncakes, and a fire dragon in Tai Hang.",
+      "on": [
+        {
+          "from": "2027-09-15",
+          "to": "2027-09-15",
+          "what": "Mid-Autumn Festival",
+          "sub": "Lanterns in Victoria Park, evening",
+          "start": "18:00",
+          "end": "23:00"
+        }
+      ],
+      "usual": [
+        "09-10",
+        "10-08"
+      ]
+    }
+  ]
 }

@@ -849,5 +849,31 @@
   "local": {
     "name": "Lisboa",
     "lang": "pt"
-  }
+  },
+  "events": [
+    {
+      "name": "Santo António",
+      "months": [
+        6
+      ],
+      "when": "Night of 12 June",
+      "note": "Grilled sardines, paper streamers and dancing in Alfama, Bica and Graça, and the big parade on Avenida da Liberdade.",
+      "on": [
+        {
+          "from": "06-12",
+          "to": "06-12",
+          "what": "Santo António night",
+          "sub": "Street parties and the big parade",
+          "start": "21:00",
+          "end": "24:00"
+        },
+        {
+          "from": "06-13",
+          "to": "06-13",
+          "what": "Santo António",
+          "sub": "City holiday, many shops shut"
+        }
+      ]
+    }
+  ]
 }

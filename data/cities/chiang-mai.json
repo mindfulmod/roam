@@ -1019,5 +1019,50 @@
   "local": {
     "name": "เทศบาลนครเชียงใหม่",
     "lang": "th"
-  }
+  },
+  "events": [
+    {
+      "name": "Flower Festival",
+      "months": [
+        2
+      ],
+      "when": "A weekend in early February",
+      "note": "Flower-covered floats go through town on the Saturday morning.",
+      "usual": [
+        "02-01",
+        "02-10"
+      ]
+    },
+    {
+      "name": "Songkran",
+      "local": "สงกรานต์",
+      "months": [
+        4
+      ],
+      "when": "13–15 April",
+      "note": "Thai New Year, at its wildest round the old city moat.",
+      "on": [
+        {
+          "from": "04-13",
+          "to": "04-15",
+          "what": "Songkran water festival",
+          "sub": "Phones in a bag; you will get wet"
+        }
+      ]
+    },
+    {
+      "name": "Yi Peng and Loy Krathong",
+      "local": "ยี่เป็ง",
+      "months": [
+        10,
+        11
+      ],
+      "when": "Full moon of November, about 13–14 November in 2027",
+      "note": "Lanterns in the sky and little boats of flowers on the river.",
+      "usual": [
+        "10-28",
+        "11-28"
+      ]
+    }
+  ]
 }

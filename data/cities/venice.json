@@ -946,5 +946,55 @@
   "local": {
     "name": "Venezia",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "Venice Carnival",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "when": "The weeks before Lent",
+      "note": "Masks and costumes in St Mark’s Square, busiest at weekends and in the last days.",
+      "url": "https://www.carnevale.venezia.it/en/",
+      "on": [
+        {
+          "from": "2027-01-23",
+          "to": "2027-02-09",
+          "what": "Venice Carnival",
+          "sub": "Masks all over; weekends very full"
+        }
+      ],
+      "usual": [
+        "01-20",
+        "03-07"
+      ]
+    },
+    {
+      "name": "Redentore",
+      "local": "Festa del Redentore",
+      "months": [
+        7
+      ],
+      "when": "Third weekend of July",
+      "note": "A bridge of boats, supper on the water and fireworks late on the Saturday.",
+      "usual": [
+        "07-14",
+        "07-21"
+      ]
+    },
+    {
+      "name": "Regata Storica",
+      "months": [
+        9
+      ],
+      "when": "First Sunday of September",
+      "note": "Old boats and crews in costume, then rowing races on the Grand Canal.",
+      "usual": [
+        "09-01",
+        "09-07"
+      ]
+    }
+  ]
 }

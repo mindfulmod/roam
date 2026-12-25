@@ -584,5 +584,50 @@
   "local": {
     "name": "ላሊበላ",
     "lang": "am"
-  }
+  },
+  "events": [
+    {
+      "name": "Ethiopian Christmas",
+      "local": "Genna",
+      "months": [
+        1
+      ],
+      "when": "7 January",
+      "note": "Pilgrims in white fill the rock churches all night. Rooms go months ahead.",
+      "on": [
+        {
+          "from": "01-07",
+          "to": "01-07",
+          "what": "Ethiopian Christmas",
+          "sub": "Pilgrims all night, churches very full"
+        }
+      ]
+    },
+    {
+      "name": "Timkat",
+      "months": [
+        1
+      ],
+      "when": "19 January, the 20th in leap years",
+      "note": "Priests carry the church tablets to water, and the crowd is sprayed at dawn.",
+      "on": [
+        {
+          "from": "2027-01-19",
+          "to": "2027-01-19",
+          "what": "Timkat",
+          "sub": "Blessing of the water, early morning",
+          "start": "07:00",
+          "end": "11:00"
+        },
+        {
+          "from": "2028-01-20",
+          "to": "2028-01-20",
+          "what": "Timkat",
+          "sub": "Blessing of the water, early morning",
+          "start": "07:00",
+          "end": "11:00"
+        }
+      ]
+    }
+  ]
 }

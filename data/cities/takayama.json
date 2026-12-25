@@ -634,5 +634,51 @@
   "local": {
     "name": "高山市",
     "lang": "ja"
-  }
+  },
+  "events": [
+    {
+      "name": "Takayama Festival",
+      "local": "高山祭",
+      "months": [
+        4,
+        10
+      ],
+      "when": "14–15 April and 9–10 October",
+      "note": "Carved floats with moving puppets, and lanterns at night. Rain keeps the floats indoors.",
+      "on": [
+        {
+          "from": "04-14",
+          "to": "04-14",
+          "what": "Spring festival",
+          "sub": "Puppet floats by day, lanterns at night",
+          "start": "10:00",
+          "end": "20:30"
+        },
+        {
+          "from": "04-15",
+          "to": "04-15",
+          "what": "Spring festival",
+          "sub": "Puppet floats by day",
+          "start": "10:00",
+          "end": "15:00"
+        },
+        {
+          "from": "10-09",
+          "to": "10-09",
+          "what": "Autumn festival",
+          "sub": "Puppet floats by day, lanterns at night",
+          "start": "11:00",
+          "end": "21:00"
+        },
+        {
+          "from": "10-10",
+          "to": "10-10",
+          "what": "Autumn festival",
+          "sub": "Puppet floats by day",
+          "start": "11:00",
+          "end": "15:00"
+        }
+      ]
+    }
+  ]
 }

@@ -984,5 +984,25 @@
   "local": {
     "name": "Napoli",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "San Gennaro",
+      "months": [
+        9
+      ],
+      "when": "19 September",
+      "note": "Crowds wait in the cathedral for the saint’s blood to turn liquid.",
+      "on": [
+        {
+          "from": "09-19",
+          "to": "09-19",
+          "what": "San Gennaro",
+          "sub": "At the cathedral, from early morning",
+          "start": "09:00",
+          "end": "12:00"
+        }
+      ]
+    }
+  ]
 }

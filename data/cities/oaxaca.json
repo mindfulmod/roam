@@ -587,5 +587,39 @@
   "local": {
     "name": "Oaxaca de Juárez",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Guelaguetza",
+      "local": "Lunes del Cerro",
+      "months": [
+        7,
+        8
+      ],
+      "when": "Last two Mondays of July, as a rule",
+      "note": "Dancers from the whole state on the hill above town. Rooms go early.",
+      "usual": [
+        "07-17",
+        "08-01"
+      ]
+    },
+    {
+      "name": "Day of the Dead",
+      "local": "Día de Muertos",
+      "months": [
+        10,
+        11
+      ],
+      "when": "31 October to 2 November",
+      "note": "Families sit with candles in the cemeteries all night, and bands walk the streets.",
+      "on": [
+        {
+          "from": "10-31",
+          "to": "11-02",
+          "what": "Day of the Dead",
+          "sub": "Candles in the cemeteries at night"
+        }
+      ]
+    }
+  ]
 }

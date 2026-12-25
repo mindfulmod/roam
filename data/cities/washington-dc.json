@@ -641,5 +641,55 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q61"
+  "wikidata": "Q61",
+  "events": [
+    {
+      "name": "Cherry Blossom Festival",
+      "months": [
+        3,
+        4
+      ],
+      "when": "Late March to mid April",
+      "note": "Blossom round the Tidal Basin, which peaks for about a week, and a parade near the end.",
+      "url": "https://nationalcherryblossomfestival.org/",
+      "on": [
+        {
+          "from": "2027-04-10",
+          "to": "2027-04-10",
+          "what": "Cherry Blossom Parade",
+          "sub": "Constitution Avenue, in the morning",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "from": "2027-03-20",
+          "to": "2027-04-11",
+          "what": "Cherry Blossom Festival",
+          "sub": "Tidal Basin: go early"
+        }
+      ],
+      "usual": [
+        "03-20",
+        "04-17"
+      ]
+    },
+    {
+      "name": "Independence Day",
+      "months": [
+        7
+      ],
+      "when": "4 July",
+      "note": "A parade by day and fireworks over the National Mall at night.",
+      "on": [
+        {
+          "from": "07-04",
+          "to": "07-04",
+          "what": "Independence Day",
+          "sub": "Fireworks on the Mall, about 9 pm",
+          "start": "19:00",
+          "end": "22:00"
+        }
+      ]
+    }
+  ]
 }

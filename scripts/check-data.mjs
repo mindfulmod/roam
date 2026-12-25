@@ -136,6 +136,7 @@ const months = (m) =>
   Array.isArray(m) &&
   m.length > 0 &&
   m.every((x, i) => Number.isInteger(x) && x >= 1 && x <= 12 && (!i || x > m[i - 1]));
+const festOld = []; // festivals whose last known dates have passed
 let places = 0,
   noCover = 0;
 for (const id of meta.cityOrder) {
@@ -156,20 +157,39 @@ for (const id of meta.cityOrder) {
       (e.url !== undefined && !/^https:\/\//.test(e.url))
     )
       err(`${id}: event needs name, when, note, months 1-12 and an https url if any`);
-    else
-      // The same dates every year, for the day plan and Today (src/holidays.js).
+    else {
+      // The days it is on, for the day plan and Today (src/holidays.js): the same every year
+      // (MM-DD), or announced for one year (YYYY-MM-DD).
+      const day = (d) => !Number.isNaN(Date.parse(d.length === 5 ? `2028-${d}` : d));
       for (const o of e.on || [])
         if (
-          !/^\d\d-\d\d$/.test(o.from) ||
-          !/^\d\d-\d\d$/.test(o.to) ||
+          !/^(\d{4}-)?\d\d-\d\d$/.test(o.from) ||
+          !/^(\d{4}-)?\d\d-\d\d$/.test(o.to) ||
+          o.from.length !== o.to.length ||
+          !day(o.from) ||
+          !day(o.to) ||
           o.from > o.to ||
-          !e.months.includes(Number(o.from.slice(0, 2))) ||
+          !e.months.includes(Number(o.from.slice(-5, -3))) ||
           !o.what ||
           o.what.length > 30 ||
           !o.sub ||
-          o.sub.length > 50
+          o.sub.length > 50 ||
+          !o.start !== !o.end ||
+          (o.start && !(/^\d\d:\d\d$/.test(o.start) && o.start < o.end && o.end <= '24:00'))
         )
-          err(`${id}: ${e.name}: "on" needs from and to (MM-DD), what (30 letters), sub (50)`);
+          err(
+            `${id}: ${e.name}: "on" needs from and to (MM-DD or YYYY-MM-DD), what (30 letters), sub (50), and both start and end if any`,
+          );
+      if (e.usual && !(e.usual.length === 2 && e.usual.every(day) && e.usual[0] < e.usual[1]))
+        err(`${id}: ${e.name}: "usual" needs the first and last day it can fall on (MM-DD)`);
+      // A festival that moves needs its new dates looked up (docs/next-up.md, Festivals).
+      const last = (e.on || [])
+        .map((o) => o.to)
+        .sort()
+        .at(-1);
+      if (last?.length > 5 && last < new Date().toISOString().slice(0, 10))
+        festOld.push(`${id}: ${e.name}`);
+    }
   if (!REGIONS.includes(c.region)) err(`${id}: unknown region ${c.region}`);
   if (!costs.fx[c.currency]) err(`${id}: no exchange rate for ${c.currency}`);
   if (!costs.cities[id]?.hotel) err(`${id}: no hotel estimate in costs.json`);
@@ -2474,6 +2494,9 @@ for (const id of meta.cityOrder) {
     if (v[2] !== undefined && (!v[2] || v[2].length > 80)) err(`${w}: easier, one short line`);
   }
 }
+if (festOld.length)
+  warn(`festivals to look up again, their last known dates have passed: ${festOld.join('; ')}`);
+
 // Holidays and days off (data/holidays.json, src/holidays.js): every guide country has days,
 // dates are real and in order, week and big-week keys are ones the app words, and the dates still
 // reach a year ahead (else run scripts/holiday-dates.py again).

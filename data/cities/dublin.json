@@ -647,5 +647,32 @@
     }
   ],
   "enriched": "2026-11-15",
-  "wikidata": "Q1761"
+  "wikidata": "Q1761",
+  "events": [
+    {
+      "name": "St Patrick’s Festival",
+      "months": [
+        3
+      ],
+      "when": "Days up to 17 March",
+      "note": "Music and shows all weekend, then the parade on the day itself.",
+      "url": "https://stpatricksfestival.ie/",
+      "on": [
+        {
+          "from": "2027-03-13",
+          "to": "2027-03-16",
+          "what": "St Patrick’s Festival",
+          "sub": "Shows and music around town"
+        },
+        {
+          "from": "03-17",
+          "to": "03-17",
+          "what": "St Patrick’s Day parade",
+          "sub": "At noon from Parnell Square",
+          "start": "12:00",
+          "end": "14:30"
+        }
+      ]
+    }
+  ]
 }

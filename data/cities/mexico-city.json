@@ -1003,5 +1003,51 @@
   "local": {
     "name": "Ciudad de México",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Independence",
+      "months": [
+        9
+      ],
+      "when": "Night of 15 September",
+      "note": "The president shouts “Viva México” from the palace at 11 pm, and there is a parade next morning.",
+      "on": [
+        {
+          "from": "09-15",
+          "to": "09-15",
+          "what": "El Grito",
+          "sub": "Zócalo, about 11 pm, very full",
+          "start": "20:00",
+          "end": "24:00"
+        },
+        {
+          "from": "09-16",
+          "to": "09-16",
+          "what": "Independence parade",
+          "sub": "In the morning, from the Zócalo",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
+    },
+    {
+      "name": "Day of the Dead",
+      "local": "Día de Muertos",
+      "months": [
+        10,
+        11
+      ],
+      "when": "Late October to 2 November",
+      "note": "Altars and marigolds all over, and a huge parade on a Saturday around then.",
+      "on": [
+        {
+          "from": "11-01",
+          "to": "11-02",
+          "what": "Day of the Dead",
+          "sub": "Altars and marigolds all over town"
+        }
+      ]
+    }
+  ]
 }

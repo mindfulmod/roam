@@ -1193,5 +1193,26 @@
   "local": {
     "name": "Roma",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "Republic Day",
+      "local": "Festa della Repubblica",
+      "months": [
+        6
+      ],
+      "when": "2 June",
+      "note": "A military parade by the Colosseum in the morning, with jets trailing green, white and red.",
+      "on": [
+        {
+          "from": "06-02",
+          "to": "06-02",
+          "what": "Republic Day parade",
+          "sub": "Morning; Fori Imperiali street shut",
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ]
+    }
+  ]
 }

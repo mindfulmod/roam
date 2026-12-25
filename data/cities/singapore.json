@@ -974,5 +974,46 @@
     }
   },
   "enriched": "2026-12-06",
-  "wikidata": "Q334"
+  "wikidata": "Q334",
+  "events": [
+    {
+      "name": "National Day",
+      "months": [
+        8
+      ],
+      "when": "9 August",
+      "note": "A show and fireworks at Marina Bay.",
+      "on": [
+        {
+          "from": "08-09",
+          "to": "08-09",
+          "what": "National Day",
+          "sub": "Fireworks at Marina Bay, evening",
+          "start": "17:00",
+          "end": "21:00"
+        }
+      ]
+    },
+    {
+      "name": "Grand Prix weekend",
+      "months": [
+        9,
+        10
+      ],
+      "when": "A weekend in September or October",
+      "note": "Racing at night round Marina Bay. Roads shut and rooms are dear.",
+      "on": [
+        {
+          "from": "2027-10-08",
+          "to": "2027-10-10",
+          "what": "Grand Prix weekend",
+          "sub": "Marina Bay roads shut, rooms dear"
+        }
+      ],
+      "usual": [
+        "09-15",
+        "10-12"
+      ]
+    }
+  ]
 }
