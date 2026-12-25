@@ -25,6 +25,18 @@ const KS_SKY_CSS =
   '.sk-tf,.sk-to{color:#2a2724}.sk-ts{color:#6f5a4e}.sk-tl{color:PAPER}.sk-tw{color:#c99273}' +
   '.sk-ta{color:#c8501f}.sk-ty{color:#d99a2b}.sk-te{color:#4d6b4a}.sk-tb{color:#3f6d8c}.sk-tk{color:#171513}' +
   '.sk-own .sk-to:not(.sk-ln){fill:PAPER;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}';
+// The month's own colours (src/seasons.css), light like the rest.
+const KS_SEASON_CSS =
+  '.sk-snow{fill:#cfdde5}.sk-deep .sk-l0{fill:#e2e8ea}.sk-deep .sk-l1{fill:#d3dcdf}.sk-cap{fill:#eaf1f5}' +
+  '.sk-iced path,.sk-iced .sk-to:not(.sk-ln){color:#cfdde5!important;fill:#cfdde5!important}.sk-iced .sk-ln{fill:none!important}' +
+  '.sk-wood,.sk-stem,.sk-rain,.sk-shimmer,.sk-glow{fill:none;stroke-linecap:round;stroke-linejoin:round}' +
+  '.sk-wood{stroke:#6f5a4e}.sk-stem{stroke:#4d6b4a}.sk-rain{stroke:#7d9fb3;stroke-width:1.7}.sk-cloud{fill:#c8d3d8}' +
+  '.sk-glow{stroke:#c8501f;opacity:.32}.sk-shimmer{stroke:#c8501f;opacity:.5}.sk-flakes{fill:#a9bfcb}' +
+  '.sk-fresh{fill:#a9b876}.sk-green,.sk-yellow-lit{fill:#7d9470}.sk-pink,.sk-fl-p{fill:#eda9b6}.sk-pink-lit{fill:#f8d0d6}.sk-white{fill:#7d9470}.sk-white-lit{fill:#fff}.sk-drift.sk-white{fill:#a9bfcb}' +
+  '.sk-violet,.sk-fl-v{fill:#9c7fc0}.sk-red,.sk-gold2{fill:#c9402a}' +
+  '.sk-yellow,.sk-gold1,.sk-fl-y,.sk-lamps,.sk-star{fill:#d99a2b}.sk-gold,.sk-fl-a{fill:#e7764b}.sk-fl-b{fill:#3f6d8c}' +
+  '.sk-fresh-lit,.sk-green-lit,.sk-violet-lit,.sk-red-lit,.sk-gold-lit{fill:#fff;opacity:.22}' +
+  '.sk-aur{opacity:.42}.sk-ae{fill:#5fa58a}.sk-ab{fill:#3f6d8c}';
 const KS_STAMP_CSS =
   'circle,rect,polygon,path:not([stroke="none"]){fill:none;stroke:currentColor;stroke-width:3}' +
   '.thin{stroke-width:1!important}.dash{stroke-dasharray:3 2.5}' +
@@ -72,6 +84,8 @@ function ksFromStory(m) {
       c: C[cid],
       when: m.days.length < 2 ? '' : a === b ? `Day ${a}` : `Days ${a}–${b}`,
       stamp: stDate(m.days[on[0].day].date, { day: 'numeric', month: 'short', year: 'numeric' }),
+      // The skyline is drawn as it was that month.
+      month: Number(m.days[on[0].day].date.slice(5, 7)),
       n: on.length,
     };
   });
@@ -108,6 +122,7 @@ function ksFromPast(p) {
     c: C[cid],
     when: '',
     stamp: ptShort(p),
+    month: p.rough && p.rough !== 'month' ? 0 : Number(p.from.slice(5, 7)),
     n: 1,
   }));
   return {
@@ -258,15 +273,16 @@ const ksSvg = (svg) => wuImg('data:image/svg+xml;charset=utf-8,' + encodeURIComp
 // centre of its 1200. Its ends fade out rather than stop.
 const KS_ROAD = 255.6,
   KS_TOP = 36;
-async function ksSkyline(p, c, x, y, w, scale, fade = 0.07) {
+async function ksSkyline(p, c, x, y, w, scale, fade = 0.07, month = 0) {
   if (!c.skyline || typeof skylineSvg !== 'function') return;
   const span = Math.min(1200, w / scale),
     h = (SKY_G - KS_TOP + 0.5) * scale,
     W = Math.round(span * scale * p.k),
     H = Math.round(h * p.k),
-    svg = skylineSvg(c.id, c.skyline).replace(
-      /^<svg[^>]*>/,
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${600 - span / 2} ${KS_TOP} ${span} ${SKY_G - KS_TOP + 0.5}" preserveAspectRatio="none"><style>${KS_SKY_CSS.replaceAll('PAPER', p.paper)}</style>`,
+    se = citySeason(c, month),
+    svg = skylineSvg(c.id, c.skyline, '', se).replace(
+      /^<svg class="([^"]*)"[^>]*>/,
+      `<svg class="$1" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${600 - span / 2} ${KS_TOP} ${span} ${SKY_G - KS_TOP + 0.5}" preserveAspectRatio="none"><style>${KS_SKY_CSS.replaceAll('PAPER', p.paper)}${se ? KS_SEASON_CSS : ''}</style>`,
     ),
     img = await ksSvg(svg);
   if (!img) return;
@@ -535,7 +551,16 @@ async function ksWind(p, k, x, y, w, plan) {
       width = (x1 - x0) / inRow,
       j = r % 2 ? inRow - 1 - (i % cols) : i % cols;
     // A row with fewer cities gives each more room, not a bigger drawing.
-    await ksSkyline(p, city.c, x0 + width * j, road(r), Math.min(width, 1200 * scale), scale);
+    await ksSkyline(
+      p,
+      city.c,
+      x0 + width * j,
+      road(r),
+      Math.min(width, 1200 * scale),
+      scale,
+      undefined,
+      city.month,
+    );
   }
   // In at one edge of the paper and out at the other: the journey goes on.
   ksRoad(
@@ -897,14 +922,14 @@ async function ksLine(p, l, y) {
 }
 async function ksPageDays(pg) {
   const p = ksPage();
-  if (pg.foot) await ksFoot(p, pg.foot.c);
+  if (pg.foot) await ksFoot(p, pg.foot);
   for (const s of pg.stamps) await ksStamp(p, s.city, s.i, p.w - KS_M - 90, s.y + 68, 196);
   for (const it of pg.items) await it.draw(p, it.y);
   return p.cv;
 }
 // A city along the foot of a page, its road running off both edges.
-async function ksFoot(p, c, y = p.h - 70, scale = 1) {
-  await ksSkyline(p, c, 0, y, p.w, Math.max(scale, p.w / 1200), 0);
+async function ksFoot(p, { c, month }, y = p.h - 70, scale = 1) {
+  await ksSkyline(p, c, 0, y, p.w, Math.max(scale, p.w / 1200), 0, month);
   ksRoad(
     p,
     (g) => {
@@ -937,7 +962,7 @@ async function ksPageCover(k, keep) {
     await ksLand(p, lands, 0, 0, W, y);
     await ksStamps({ ...p, paper: KS_CREAM }, k.cities, M, M, w, y - 2 * M);
   }
-  if (main) await ksFoot(p, main.c);
+  if (main) await ksFoot(p, main);
   const head = ksFit(g, k.title, w, 2, 124, 64);
   y += 34;
   for (const l of head.lines) {
@@ -1116,7 +1141,7 @@ async function ksPageEnd(k, we) {
     ksText(g, String(n), x, y, 96, { weight: 700, show: true, color: KS_ORANGE });
     ksText(g, word, x, y + 48, 34, { color: KS_SOFT });
   });
-  if (main) await ksFoot(p, main.c);
+  if (main) await ksFoot(p, main);
   ksLogo(p, W / 2, H - 16, 26, 'center');
   return p.cv;
 }

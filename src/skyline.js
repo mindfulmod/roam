@@ -863,8 +863,9 @@ const skMask = (id, cut) =>
 // spec: { b: building style, l: [[kind, x, h, w, layer?], ...] land, m: [[mark, x, scale, 'a'|{opts}], ...],
 //         d: { name: recipe } the city's own drawn landmarks (added by the build), named in m,
 //         w: [[x0, x1], ...] water, sun: x (0..1, or -1 for none), bh: building height scale }
+// se: what the month looks like there (citySeason in src/seasons.js); without it, the plain drawing.
 let skSeq = 0;
-function skylineSvg(id, spec, title = '') {
+function skylineSvg(id, spec, title = '', se = null) {
   const rnd = skRand(id);
   const uid = 'sk' + skSeq++;
   const water = spec.w || [];
@@ -876,15 +877,24 @@ function skylineSvg(id, spec, title = '') {
     skAddLand(fields[L], k, x, h, w, rnd);
     if (L < 2) snow += skSnow(k, x, h, w, rnd);
   }
+  // With a month, the mountain's snow comes down as far as it does that month.
+  if (se) snow = '';
   const ground = (x) => fields[2][Math.max(0, Math.min(SKY_NF - 1, Math.round(x / SKY_STEP)))];
-  const marks = (spec.m || []).map(([k, x, s = 1, o]) => ({
-    k,
-    x: x * SKY_W,
-    s,
-    o: o && typeof o === 'object' ? o : {},
-    acc: o === 'a' || !!(o && o.a),
-    own: spec.d?.[k] ? skDraw(spec.d[k]) : null,
-  }));
+  const marks = (spec.m || [])
+    .filter(([k]) => !se || skStands(k, se))
+    .map(([k, x, s = 1, o]) => ({
+      k,
+      x: x * SKY_W,
+      s,
+      o: o && typeof o === 'object' ? o : {},
+      acc: o === 'a' || !!(o && o.a),
+      own: spec.d?.[k] ? skDraw(spec.d[k]) : null,
+    }));
+  // Trees that are a city's own mark, drawn as they are that month.
+  if (se)
+    marks.living = (spec.m || [])
+      .filter(([k]) => skByMonth(k, se))
+      .map(([, x, s = 1]) => ({ x: x * SKY_W, s }));
   const keep = (x) => {
     if (inWater(x)) return 0;
     let v = 1;
@@ -951,52 +961,343 @@ function skylineSvg(id, spec, title = '') {
       if (x1 - x0 > 2 * inset + 8) wat += skRect(x0 + inset, y, x1 - x0 - 2 * inset, 1.5);
     }
   }
+  const night = se && (se.light === 'polar' || se.light === 'short');
   // The sun sits in open sky: away from tall landmarks, inside the part a phone shows.
+  const landAt = (x) => Math.max(farH(x - 28), farH(x), farH(x + 28));
   let sx = null;
-  if (spec.sun !== -1) {
-    if (spec.sun != null) sx = spec.sun * SKY_W;
+  const bright = se && (se.light === 'long' || se.light === 'midnight');
+  if (spec.sun !== -1 || bright) {
+    if (spec.sun != null && spec.sun !== -1) sx = spec.sun * SKY_W;
     else {
-      let best = -1;
+      let best = -Infinity;
       for (let i = 0; i < 12; i++) {
         const x = (0.2 + rnd() * 0.6) * SKY_W;
-        const gap = Math.min(...marks.map((m) => Math.abs(m.x - x) / Math.max(0.5, m.s)), 999);
+        let gap = Math.min(...marks.map((m) => Math.abs(m.x - x) / Math.max(0.5, m.s)), 999);
+        // A low sun looks for a dip between the mountains first.
+        if (bright) gap -= 3 * landAt(x);
         if (gap > best) ((best = gap), (sx = x));
       }
     }
   }
   let sunCut = '';
+  // High summer in the far north: the sun hangs low over the town and hardly sets.
+  const low = se && (se.light === 'long' || se.light === 'midnight' || se.light === 'short'),
+    // Low, but never behind the hills.
+    sy = low ? Math.max(96, Math.min(168, SKY_G - landAt(sx ?? 0) - 26)) : 124,
+    sr = se?.heat ? 38 : 30;
   for (const [y, h] of [
-    [132, 2.2],
-    [139, 2.8],
-    [147, 3.4],
+    [8, 2.2],
+    [15, 2.8],
+    [23, 3.4],
   ])
-    sunCut += skRect(sx - 32, y, 64, h);
+    sunCut += skRect(sx - 40, sy + y, 80, h);
   const sun =
-    sx === null
+    sx === null || se?.light === 'polar'
       ? ''
-      : `<mask id="${uid}s" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><path d="${sunCut}"/></mask><circle class="sk-sun" cx="${skN(sx)}" cy="124" r="30" mask="url(#${uid}s)"/>`;
+      : `<mask id="${uid}s" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><path d="${sunCut}"/></mask><circle class="sk-sun" cx="${skN(sx)}" cy="${sy}" r="${sr}" mask="url(#${uid}s)"/>`;
   let dash = '';
   for (let x = 8; x < SKY_W; x += 30) dash += skRect(x, SKY_G + 8.2, 15, 1.8);
   const frontCut = cut
     ? `<mask id="${uid}f" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><g fill="#000">${cut}</g></mask>`
     : '';
+  // Everything the month adds, each in its place between the layers.
+  const on = se
+      ? skSeason(id, se, { fields, marks, inWater, ground, sx: sx ?? SKY_W / 2, sy, sr })
+      : { sky: '', caps: '', trees: '', verge: '', falls: '' },
+    // Snow on the roofs: the same outline in white behind, the building set down a little.
+    white = (d, mask) =>
+      se?.snow && d ? `<path class="sk-snow" d="${d}"${mask ? ` mask="url(#${mask})"` : ''}/>` : '',
+    down = se?.snow ? ` transform="translate(0 ${se.snow === 2 ? 6 : 3})"` : '',
+    // Lamps lit in the windows while the days are short.
+    lamps = (d) => (night && d ? `<path class="sk-lamps" d="${d}"/>` : '');
+  const midD = skFieldPath(fields[2]) + mid[0];
   return (
-    `<svg class="skyline" viewBox="0 0 ${SKY_W} ${SKY_H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${title}">` +
+    `<svg class="skyline${se?.snow === 2 ? ' sk-deep' : ''}" viewBox="0 0 ${SKY_W} ${SKY_H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${title}">` +
+    on.sky +
     sun +
+    (on.clouds || '') +
     skMask(uid + 'n', snow) +
     `<path class="sk-l0" d="${skFieldPath(fields[0])}"${snow ? ` mask="url(#${uid}n)"` : ''}/>` +
     `<path class="sk-l1" d="${skFieldPath(fields[1])}"/>` +
+    on.caps +
     (wat ? `<path class="sk-water" d="${wat}"/>` : '') +
     skMask(uid + 'b', back[1]) +
-    (back[0] ? `<path class="sk-back" d="${back[0]}" mask="url(#${uid}b)"/>` : '') +
+    (back[0]
+      ? white(back[0]) +
+        `<g${down}>${lamps(back[1])}<path class="sk-back" d="${back[0]}" mask="url(#${uid}b)"/></g>`
+      : '') +
     skMask(uid + 'm', mid[1]) +
-    `<path class="sk-mid" d="${skFieldPath(fields[2])}${mid[0]}"${mid[1] ? ` mask="url(#${uid}m)"` : ''}/>` +
+    white(midD) +
+    `<g${down}>${lamps(mid[1])}<path class="sk-mid" d="${midD}"${mid[1] ? ` mask="url(#${uid}m)"` : ''}/></g>` +
+    on.trees +
     frontCut +
     `<g${cut ? ` mask="url(#${uid}f)"` : ''}><g class="sk-front">${front}</g>${acc ? `<g class="sk-acc">${acc}</g>` : ''}</g>` +
-    (own ? `<g class="sk-own">${own}</g>` : '') +
+    (own
+      ? (se?.snow ? `<g class="sk-own sk-iced">${own}</g>` : '') +
+        `<g class="sk-own"${se?.snow ? ` transform="translate(0 ${se.snow === 2 ? 3.4 : 2})"` : ''}>${own}</g>`
+      : '') +
+    on.verge +
     `<path class="sk-road" d="M0 ${SKY_G}h${SKY_W}v7.6H0ZM0 ${SKY_G + 11.6}h${SKY_W}v7.6H0Z"/><path class="sk-line" d="${dash}"/>` +
+    on.falls +
     `</svg>`
   );
+}
+
+// ---------- The month ----------
+// What a season adds to a city's drawing. The landmarks themselves never change: snow lies on the
+// town and the hills around them, trees stand between the houses, and rain or petals fall in open sky.
+
+// Some cities' own marks belong to a season themselves. A flowering tree is drawn as it is that month
+// (SKY_TREES); the others only stand while they are really there.
+const SKY_TREES = ['sakura', 'sakuratk', 'cherrytree', 'maple'];
+const SKY_LIVING = {
+  tulips: (se) => se.bloom === 'tulips',
+  lavender: (se) => se.bloom === 'lavender',
+  snowmansap: (se) => se.snow,
+  igloo: (se) => se.snow,
+  // Ropes that hold the pines of Kanazawa under snow, up from November to March.
+  yukitsuri: (se) => se.m >= 11 || se.m <= 3,
+  // Dark nights from autumn to spring; in the darkest months the lights fill the sky instead.
+  northernlights: (se) => se.hours <= 14.5 && !se.aurora,
+  // Puffins are ashore to nest from April to August; the lakes freeze and the bears sleep.
+  puffin: (se) => se.m >= 4 && se.m <= 8,
+  canoe: (se) => se.snow < 2,
+  blackbear: (se) => se.snow < 2,
+};
+// A maple in its autumn red is its own drawing; any other tree is drawn by the month.
+const skByMonth = (k, se) => SKY_TREES.includes(k) && !(k === 'maple' && se.tree === 'gold');
+const skStands = (k, se) => !skByMonth(k, se) && (!SKY_LIVING[k] || SKY_LIVING[k](se));
+
+// The white part of the hills: from just inside the ridge down to a ragged line `from` px above
+// the road, or, on a mountain, down to its snow line.
+function skCaps(f, from, rnd) {
+  let d = '',
+    run = [];
+  const end = () => {
+    if (run.length > 1)
+      d +=
+        'M' +
+        run.map(([x, v]) => `${x} ${skN(SKY_G - v + 2.4)}`).join('L') +
+        'L' +
+        run
+          .slice()
+          .reverse()
+          .map(([x, v], i) => {
+            const tooth = i % 3 === 1 ? 4 + rnd() * 12 : -rnd() * 4;
+            return `${x} ${skN(SKY_G - Math.min(v - 2.4, Math.max(0, from + tooth)))}`;
+          })
+          .join('L') +
+        'Z';
+    run = [];
+  };
+  for (let i = 0; i < SKY_NF; i++)
+    if (f[i] > from + 3) run.push([i * SKY_STEP, f[i]]);
+    else end();
+  end();
+  return d;
+}
+
+// One street tree, h tall, standing at x on y. Returns [trunk lines, crown, lighter crown].
+function skTree(x, y, h, kind, rnd) {
+  const at = (dx, dy) => `${skN(x + dx * h)} ${skN(y - dy * h)}`,
+    s = rnd() < 0.5 ? -1 : 1;
+  if (kind === 'bare')
+    return [
+      `M${at(0, 0)}L${at(0.01 * s, 0.5)}L${at(-0.1 * s, 0.97)}M${at(0, 0.32)}L${at(0.2 * s, 0.66)}L${at(0.22 * s, 0.9)}M${at(0.12 * s, 0.53)}L${at(0.34 * s, 0.7)}M${at(0, 0.42)}L${at(-0.22 * s, 0.7)}L${at(-0.27 * s, 0.86)}M${at(-0.12 * s, 0.57)}L${at(-0.35 * s, 0.68)}M${at(0, 0.6)}L${at(0.1 * s, 0.93)}`,
+      '',
+      '',
+    ];
+  const puff = (dx, dy, r) => skCirc(x + dx * h, y - dy * h, r * h);
+  return [
+    `M${at(0, 0)}L${at(0, 0.5)}M${at(0, 0.28)}L${at(0.16 * s, 0.48)}`,
+    puff(0, 0.7, 0.29) + puff(0.24 * s, 0.56, 0.2) + puff(-0.23 * s, 0.58, 0.22),
+    puff(-0.07 * s, 0.79, 0.13) + puff(0.24 * s, 0.61, 0.08) + puff(-0.26 * s, 0.63, 0.09),
+  ];
+}
+
+const SKY_FIELDS = {
+  tulips: ['a', 'y', 'a'],
+  lavender: ['v', 'v', 'v'],
+  lupins: ['v', 'p', 'v'],
+  bluebonnets: ['b', 'b', 'v'],
+};
+function skSeason(id, se, { fields, marks, inWater, ground, sx, sy, sr }) {
+  const rnd = skRand(id + 'season'),
+    out = { sky: '', caps: '', trees: '', verge: '', falls: '' },
+    path = (cls, d) => (d ? `<path class="${cls}" d="${d}"/>` : ''),
+    line = (cls, d, w) => (d ? `<path class="${cls}" stroke-width="${w}" d="${d}"/>` : ''),
+    // Open sky: away from the landmarks and their tops.
+    clear = (x, r) =>
+      marks.every((m) => Math.abs(m.x - x) > r + (m.own ? m.own.half * m.s : 24 * m.s)),
+    // A ring round the sun; round a low one, only the half above it.
+    ring = (r, w, half) =>
+      `<path class="sk-glow" stroke-width="${w}" d="M${skN(sx - r)} ${skN(sy)}a${r} ${r} 0 0 1 ${2 * r} 0${half ? '' : `a${r} ${r} 0 0 1 ${-2 * r} 0`}"/>`;
+
+  // Light. Long evenings and the midnight sun widen in rings; heat stands around the sun.
+  if (se.light === 'midnight')
+    out.sky += [46, 64, 84, 106].map((r, i) => ring(r, 5 - i, true)).join('');
+  else if (se.light === 'long') out.sky += ring(46, 5, true) + ring(64, 3.4, true);
+  else if (se.heat) out.sky += ring(sr + 11, 4) + ring(sr + 24, 2.6);
+  if (se.aurora) {
+    // The northern lights: three curtains, each a band with a soft foot.
+    [
+      [70, 26, 'e'],
+      [96, 20, 'b'],
+      [54, 13, 'e'],
+    ].forEach(([y, tall, tone], n) => {
+      const pts = [];
+      for (let x = -20; x <= SKY_W + 40; x += 60)
+        pts.push([x, y + 17 * Math.sin(x / (118 + n * 23) + n * 2.1) + (rnd() - 0.5) * 7]);
+      const back = pts
+        .map(([x, v]) => [x, v + tall * (0.75 + 0.35 * Math.sin(x / 71 + n))])
+        .reverse();
+      out.sky += `<path class="sk-aur sk-a${tone}" d="${skSmooth(pts)}L${skSmooth(back).slice(1)}Z"/>`;
+    });
+  }
+  if (se.light === 'polar' || se.light === 'short') {
+    let d = '';
+    for (let i = 0; i < 26; i++) {
+      const x = 20 + rnd() * (SKY_W - 40),
+        y = 48 + rnd() * 80,
+        r = 1.1 + rnd() * 1.5;
+      if (se.light === 'short' && Math.abs(x - sx) < 60) continue;
+      d += `M${skN(x)} ${skN(y - 2 * r)}L${skN(x + r * 0.5)} ${skN(y - r * 0.5)}L${skN(x + 2 * r)} ${skN(y)}L${skN(x + r * 0.5)} ${skN(y + r * 0.5)}L${skN(x)} ${skN(y + 2 * r)}L${skN(x - r * 0.5)} ${skN(y + r * 0.5)}L${skN(x - 2 * r)} ${skN(y)}L${skN(x - r * 0.5)} ${skN(y - r * 0.5)}Z`;
+    }
+    out.sky += path('sk-star', d);
+  }
+
+  // Snow on the land behind.
+  if (se.cap) {
+    // The highest of the land is the mountain the snow line was worked out for.
+    const top = Math.max(...fields[0], ...fields[1]);
+    for (const f of fields.slice(0, 2)) out.caps += skCaps(f, top * (1 - se.cap), rnd);
+    out.caps = path('sk-cap', out.caps);
+  }
+
+  // Trees along the street, in front of the houses and behind the landmarks.
+  const tone = { fresh: 'fresh', green: 'green', gold: 'gold' }[se.tree] || se.tree;
+  if (se.tree) {
+    const wood = [],
+      crowns = [[], [], []],
+      lights = [];
+    const plant = (x, h, y = SKY_G) => {
+      const [t, c, l] = skTree(x, y, h, se.tree, rnd);
+      wood.push(t);
+      // Autumn turns tree by tree: orange, gold and red.
+      crowns[se.tree === 'gold' ? Math.floor(rnd() * 3) : 0].push(c);
+      lights.push(l);
+    };
+    // In flower or in autumn colour they are what you came to see: taller, and closer in.
+    const show = !['bare', 'fresh', 'green'].includes(se.tree);
+    for (let x = 16 + rnd() * 24; x < SKY_W - 10; x += 34 + rnd() * (show ? 30 : 52)) {
+      const h = (show ? 46 : 34) + rnd() * (show ? 24 : 16);
+      if (inWater(x - 14) || inWater(x + 14) || rnd() < (show ? 0.05 : 0.14)) continue;
+      if (
+        marks.some(
+          (m) =>
+            Math.abs(m.x - x) < (m.own ? m.own.half * m.s * (show ? 0.74 : 0.92) : 26 * m.s) &&
+            m.k !== 'pine',
+        )
+      )
+        continue;
+      plant(x, h);
+      // A pair, now and then, the second one smaller.
+      if (rnd() < 0.4 && !inWater(x + 40)) plant(x + 19, h * 0.72);
+    }
+    for (const m of marks.living || []) plant(m.x, 66 * m.s, SKY_G - ground(m.x));
+    out.trees =
+      line('sk-wood', wood.join(''), se.tree === 'bare' ? 1.7 : 2.4) +
+      crowns.map((c, n) => path(`sk-tree sk-${tone}${n || ''}`, c.join(''))).join('') +
+      path(`sk-tree sk-${tone}-lit`, lights.join(''));
+  }
+  // Flower fields along the road.
+  if (SKY_FIELDS[se.bloom]) {
+    const [a, b, c] = SKY_FIELDS[se.bloom],
+      heads = { [a]: '', [b]: '', [c]: '' };
+    let stems = '';
+    for (let x = 4; x < SKY_W; x += 8.5) {
+      const X = x + rnd() * 4,
+        h = 9 + rnd() * 5,
+        t = [a, b, c][Math.floor(rnd() * 3)],
+        y = SKY_G - h;
+      if (inWater(X)) continue;
+      stems += `M${skN(X)} ${SKY_G}V${skN(y)}`;
+      heads[t] +=
+        se.bloom === 'tulips'
+          ? `M${skN(X - 2.7)} ${skN(y - 5)}L${skN(X - 1.2)} ${skN(y - 3)}L${skN(X)} ${skN(y - 6)}L${skN(X + 1.2)} ${skN(y - 3)}L${skN(X + 2.7)} ${skN(y - 5)}Q${skN(X + 3)} ${skN(y + 1.6)} ${skN(X)} ${skN(y + 1.6)}Q${skN(X - 3)} ${skN(y + 1.6)} ${skN(X - 2.7)} ${skN(y - 5)}Z`
+          : `M${skN(X - 2.3)} ${skN(y + 4)}Q${skN(X - 2)} ${skN(y - 3)} ${skN(X)} ${skN(y - 7)}Q${skN(X + 2)} ${skN(y - 3)} ${skN(X + 2.3)} ${skN(y + 4)}Z`;
+    }
+    out.verge +=
+      line('sk-stem', stems, 1.2) +
+      Object.entries(heads)
+        .map(([t, d]) => path(`sk-fl-${t}`, d))
+        .join('');
+  }
+  // Snow along the road, in soft heaps.
+  if (se.snow) {
+    const deep = se.snow === 2 ? 7 : 3.4;
+    let d = `M0 ${SKY_G}`;
+    for (let x = 0; x < SKY_W; x += 40) {
+      const h = inWater(x + 20) ? 0.4 : deep * (0.55 + rnd() * 0.75);
+      d += `Q${x + 20} ${skN(SKY_G - 2 * h)} ${x + 40} ${SKY_G - (h > 1 ? 1.4 : 0)}`;
+    }
+    out.verge += path('sk-snow', d + `V${SKY_G}Z`);
+  }
+
+  // What falls: three layers, so they can drift in at their own pace when the page opens.
+  const layers = ['', '', ''],
+    scatter = (n, y0, y1, draw) => {
+      for (let i = 0; i < n; i++) {
+        const x = ((i + rnd()) / n) * SKY_W,
+          y = y0 + rnd() * (y1 - y0);
+        layers[i % 3] += draw(x, y, i);
+      }
+    };
+  let cls = '';
+  if (se.falls === 'snow') {
+    cls = 'sk-flakes';
+    scatter(se.snow === 2 ? 84 : 48, 44, 236, (x, y) => skCirc(x, y, 1.5 + rnd() * 1.7));
+  } else if (se.falls === 'rain') {
+    cls = 'sk-rain';
+    scatter(90, 78, 226, (x, y) => {
+      const l = 8 + rnd() * 9;
+      return `M${skN(x)} ${skN(y)}l${skN(-l * 0.32)} ${skN(l)}`;
+    });
+    // Clouds, paper-cut, over the sun and wherever the sky is open.
+    let clouds = '';
+    const cloud = (x, y, s) => {
+      clouds += `M${skN(x - 44 * s)} ${skN(y)}a${skN(13 * s)} ${skN(13 * s)} 0 0 1 ${skN(9 * s)} ${skN(-24 * s)}a${skN(20 * s)} ${skN(20 * s)} 0 0 1 ${skN(37 * s)} ${skN(-9 * s)}a${skN(17 * s)} ${skN(17 * s)} 0 0 1 ${skN(30 * s)} ${skN(10 * s)}a${skN(12 * s)} ${skN(12 * s)} 0 0 1 ${skN(8 * s)} ${skN(23 * s)}Z`;
+    };
+    cloud(sx + 12, sy - 4, 0.95);
+    for (let i = 0; i < 9; i++) {
+      const x = 70 + i * 132 + rnd() * 50;
+      if (Math.abs(x - sx) > 110 && clear(x, 34)) cloud(x, 84 + rnd() * 22, 0.6 + rnd() * 0.35);
+    }
+    out.clouds = path('sk-cloud', clouds);
+  } else if (['pink', 'white', 'violet', 'yellow', 'red', 'gold'].includes(se.tree)) {
+    cls = `sk-drift sk-${tone}`;
+    scatter(30, 150, 240, (x, y, i) => {
+      if (inWater(x)) return '';
+      const a = 2 + rnd() * 1.4,
+        b = i % 2 ? 1 : -1;
+      return `M${skN(x - a * 1.3)} ${skN(y)}q${skN(a)} ${skN(-a * 1.3 * b)} ${skN(a * 2.6)} ${skN(b)}q${skN(-a)} ${skN(a * 1.5 * b)} ${skN(-a * 2.6)} ${skN(-b)}Z`;
+    });
+  }
+  if (cls)
+    out.falls = layers
+      .map((d, n) => `<path class="sk-fall sk-fall${n} ${cls}" d="${d}"/>`)
+      .join('');
+  // Heat shimmer over the road.
+  if (se.heat) {
+    let d = '';
+    for (let i = 0; i < 16; i++) {
+      const x = 30 + i * 74 + rnd() * 26,
+        y = 226 + (i % 3) * 6;
+      d += `M${skN(x)} ${y}q8 -4 16 0t16 0t16 0`;
+    }
+    out.falls += line('sk-shimmer', d, 1.6);
+  }
+  return out;
 }
 
 // ---------- More landmarks: shared kinds ----------

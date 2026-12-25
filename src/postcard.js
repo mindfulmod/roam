@@ -94,7 +94,7 @@ async function pcBase(img, c, date) {
     skyTop = road - 200 * scale;
   // Three times its size on a page, since the card is seen at about a third of its width.
   await ksLand(p, [c.country], 0, 0, W, H);
-  await ksSkyline(p, c, x, road, W - x, scale, tall ? 0.05 : 0);
+  await ksSkyline(p, c, x, road, W - x, scale, tall ? 0.05 : 0, Number(date?.slice(5, 7)));
   ksRoad(
     p,
     (g) => {

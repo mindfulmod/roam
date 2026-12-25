@@ -1076,6 +1076,7 @@ function cityMonthChanged() {
   const held = strip.contains(document.activeElement),
     i = $$('.yearstrip .ybar').indexOf(document.activeElement);
   strip.outerHTML = yearStrip(c);
+  skyMonthTapped(c);
   // Someone on a keyboard stays on the bar they pressed; after "Any time", on the first bar.
   if (held) $$('.yearstrip .ybar')[Math.max(0, i)]?.focus({ preventScroll: true });
   const note = $('#month-events');

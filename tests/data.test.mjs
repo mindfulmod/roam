@@ -77,11 +77,12 @@ test('every city has a drawn skyline that draws', async () => {
   const ctx = { esc: (s) => String(s) };
   vm.createContext(ctx);
   vm.runInContext(
-    (await readFile(path.join(root, 'src/skyline.js'), 'utf8')) +
-      ';globalThis.out={SKY_MARKS,SKY_STYLE,skylineSvg};',
+    (await readFile(path.join(root, 'src/seasons.js'), 'utf8')) +
+      (await readFile(path.join(root, 'src/skyline.js'), 'utf8')) +
+      ';globalThis.out={SKY_MARKS,SKY_STYLE,skylineSvg,citySeason,SE_BLOOM};',
     ctx,
   );
-  const { SKY_MARKS, SKY_STYLE, skylineSvg } = ctx.out;
+  const { SKY_MARKS, SKY_STYLE, skylineSvg, citySeason, SE_BLOOM } = ctx.out;
   const sky = await json('data/skylines.json'),
     landmarks = await json('data/landmarks.json'),
     used = new Set();
@@ -103,6 +104,67 @@ test('every city has a drawn skyline that draws', async () => {
     assert.ok(used.has(k), `landmark ${k} is not on any skyline`);
     assert.ok(!SKY_MARKS[k], `landmark ${k} has the same name as a shared mark`);
   }
+
+  // The months (src/seasons.js): every city draws in all twelve, and they are true to the place.
+  const seasons = await json('data/seasons.json'),
+    climate = (await json('data/climate.json')).cities,
+    height = await json('data/height.json'),
+    at = (id, m) => citySeason(town(id), m);
+  function town(id) {
+    const c = cities.find((x) => x.id === id);
+    const se = {
+      peak: seasons.peaks[id],
+      bloom: seasons.bloom[id],
+      autumn: seasons.autumn[id],
+      bare: seasons.noTrees.includes(id),
+      mild: seasons.noSnow.includes(id),
+      cool: seasons.noHeat.includes(id),
+    };
+    return {
+      ...c,
+      climate: climate[id],
+      height: height.fix.cities[id] ?? height.cities[id],
+      skyline: { ...sky[id], d: landmarks, se },
+    };
+  }
+  for (const k of ['peaks', 'bloom', 'autumn'])
+    for (const id of Object.keys(seasons[k])) assert.ok(sky[id], `seasons ${k}: no city ${id}`);
+  for (const id of [...seasons.noTrees, ...seasons.noSnow, ...seasons.noHeat])
+    assert.ok(sky[id], `seasons: no city ${id}`);
+  for (const [id, list] of Object.entries(seasons.bloom))
+    for (const [kind, months] of list) {
+      assert.ok(SE_BLOOM[kind], `${id}: bloom ${kind}`);
+      assert.ok(months.length && months.every((m) => m >= 1 && m <= 12), `${id}: bloom months`);
+    }
+  for (const id of Object.keys(sky)) {
+    const c = town(id);
+    for (let m = 1; m <= 12; m++) {
+      const se = citySeason(c, m);
+      assert.ok(se, `${id}: no season for month ${m}`);
+      assert.ok(
+        !/NaN|undefined/.test(skylineSvg(id, c.skyline, id, se)),
+        `${id} in month ${m} draws bad numbers`,
+      );
+      // No snow in the streets of the tropics or of anywhere mild.
+      if (se.snow) assert.ok(Math.abs(c.lat) > 30 && climate[id].lo[m - 1] <= 1, `${id} snow ${m}`);
+    }
+  }
+  const words = (id) => Array.from({ length: 12 }, (_, i) => at(id, i + 1).word);
+  assert.equal(at('kyoto', 4).tree, 'pink');
+  assert.equal(at('kyoto', 11).tree, 'gold');
+  assert.equal(at('montreal', 1).snow, 2);
+  assert.equal(at('montreal', 7).snow, 0);
+  assert.equal(at('queenstown', 4).tree, 'gold', 'autumn is in April south of the equator');
+  assert.equal(at('queenstown', 10).tree, 'fresh');
+  assert.equal(at('tromso', 6).word, 'Midnight sun');
+  assert.equal(at('tromso', 12).word, 'Polar night');
+  assert.equal(at('delhi', 5).word, 'Dry heat');
+  assert.equal(at('mumbai', 7).falls, 'rain');
+  assert.equal(at('mumbai', 1).falls, '');
+  assert.ok(!words('singapore').some((w) => /snow|leaves/i.test(w)));
+  // Fuji is white in January and bare in August.
+  assert.ok(at('fuji-five-lakes', 1).cap > 0.6);
+  assert.equal(at('fuji-five-lakes', 8).cap, 0);
 });
 
 // The traveller's quick guide (data/guide.json): every city has its own notes and its country's.
