@@ -265,10 +265,10 @@ function pspSpots(n) {
 function pspSky(id) {
   if (!C[id].skyline && !cityReady(id))
     loadCity(id).then(
-      () => $$(`.psp-sky[data-city="${id}"]`).forEach((e) => (e.innerHTML = citySkyline(C[id]))),
+      () => $$(`.psp-sky[data-city="${id}"]`).forEach((e) => (e.innerHTML = citySkyline(C[id], 0))),
       () => {},
     );
-  return `<div class="psp-sky" data-city="${esc(id)}" aria-hidden="true">${citySkyline(C[id])}</div>`;
+  return `<div class="psp-sky" data-city="${esc(id)}" aria-hidden="true">${citySkyline(C[id], 0)}</div>`;
 }
 function pspLand(w, p) {
   const spots = pspSpots(p.stamps.length),

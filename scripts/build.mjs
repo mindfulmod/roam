@@ -343,6 +343,22 @@ for (const c of cities) if (spots.cities[c.id]) c.spots = spots.cities[c.id];
 // Published travel times to places out of town (data/reach.json, src/around.js).
 for (const c of cities)
   for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
+// What the weather can't say about a city's seasons, for its skyline (data/seasons.json,
+// src/seasons.js): the mountain behind it, what blooms there and when.
+const seasons = await readJson('data/seasons.json');
+for (const c of cities) {
+  const se = {};
+  for (const [k, from] of [
+    ['peak', seasons.peaks],
+    ['bloom', seasons.bloom],
+    ['autumn', seasons.autumn],
+  ])
+    if (from[c.id]) se[k] = from[c.id];
+  if (seasons.noTrees.includes(c.id)) se.bare = 1;
+  if (seasons.noSnow.includes(c.id)) se.mild = 1;
+  if (seasons.noHeat.includes(c.id)) se.cool = 1;
+  if (c.skyline && Object.keys(se).length) c.skyline.se = se;
+}
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -990,6 +1006,7 @@ const CSS_FILES = [
   ['src/split.css', 'town'],
   ['src/motion.css', false],
   ['src/look.css', false],
+  ['src/seasons.css', 'late'],
   ['src/pics.css', false],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
@@ -1151,8 +1168,8 @@ const cssHtml =
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
-const SKY_SRC = 'src/skyline.js';
-const skyJs = await squeezeJs(await read(SKY_SRC));
+const SKY_SRC = ['src/seasons.js', 'src/skyline.js'];
+const skyJs = await squeezeJs((await Promise.all(SKY_SRC.map(read))).join('\n'));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // The picture and the book of a finished trip, and the postcard from today, in one file fetched
 // when one is made (keepsakeLoad in src/wrapup.js).
@@ -1300,7 +1317,7 @@ const js = [
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter(
-      (f) => single || (f !== SKY_SRC && !KEEP_SRC.includes(f) && !LATE_FILES.includes(f)),
+      (f) => single || (!SKY_SRC.includes(f) && !KEEP_SRC.includes(f) && !LATE_FILES.includes(f)),
     ).map(read),
   )),
   // The numbered parts are joined end to end, so they read exactly as one file.
