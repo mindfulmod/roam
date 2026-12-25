@@ -181,6 +181,7 @@ export const FEATURE_FILES = [
   'src/compare.js',
   'src/duel.js',
   'src/ideas.js',
+  'src/fresh.js',
   'src/feelpage.js',
   'src/practical-fit.js',
   'src/practical.js',

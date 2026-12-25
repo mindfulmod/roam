@@ -65,19 +65,47 @@ function agRowHtml(skip) {
   if (!list.length) return '';
   return `<section class="ag-row" aria-labelledby="ag-h"><div class="ag-head"><h2 id="ag-h">Where you left off</h2><button type="button" class="ag-clear" data-action="ag-clear" aria-label="Clear where you left off">${icon('close')}<span>Clear</span></button></div><div class="ag-tiles">${list.map(agTile).join('')}</div></section>`;
 }
-// The search box, empty and tapped: the last few looks, in the suggestion list's own shape.
+// What the search box understands besides names, three a day, each in or near its season. A month
+// left out means any time. They are asked of the search itself, so each opens what typing it would.
+const AG_ASKS = [
+  ['northern lights', [9, 10, 11, 12, 1, 2]],
+  ['somewhere warm', [11, 12, 1, 2, 3]],
+  ['cherry blossom', [1, 2, 3, 4]],
+  ['christmas markets', [9, 10, 11]],
+  ['hot springs'],
+  ['quiet beach', [4, 5, 6, 7, 8]],
+  ['safari', [5, 6, 7, 8, 9]],
+  ['wine', [7, 8, 9]],
+  ['waterfalls'],
+  ['honeymoon'],
+  ['whales', [1, 2, 3, 6, 7, 8]],
+];
+function agAsks(n) {
+  const m = new Date().getMonth() + 1,
+    list = AG_ASKS.filter(([, months]) => !months || months.includes(m)),
+    from = freshDay() % list.length;
+  return [...list.slice(from), ...list.slice(0, from)]
+    .slice(0, n)
+    .map(([q]) => ({ ...searchSuggest(q)[0], asked: q }))
+    .filter((e) => e.kind);
+}
+// The search box, empty and tapped: the last few looks, in the suggestion list's own shape, then a
+// few things to ask for, so a person with no name in mind has somewhere to start.
 function agSuggest() {
   const el = $('#search-suggest');
   if (!el) return;
-  const list = agList(5);
-  if (!list.length) return;
+  const list = agList(3),
+    asks = agAsks(list.length ? 2 : 3);
+  if (!list.length && !asks.length) return;
   el.hidden = false;
-  el.innerHTML = `<p class="ag-sg-h">Looked at lately</p>${list
+  el.innerHTML = `${list.length ? '<p class="ag-sg-h">Looked at lately</p>' : ''}${list
     .map(
       (x) =>
         `<button role="option" data-action="sg" data-kind="${x.k}" data-id="${esc(x.id)}"${x.tab ? ` data-tab="${x.tab}"` : ''}>${x.k === 'city' ? photoTag(x.id) : visualTag(x.id)}<span><strong>${esc(x.k === 'city' ? C[x.id].name : P[x.id].name)}</strong><small>${esc(x.k === 'city' ? AG_TAB[x.tab] || C[x.id].country : C[P[x.id].cityId].name)}</small></span></button>`,
     )
-    .join('')}`;
+    .join(
+      '',
+    )}${asks.length ? `<p class="ag-sg-h">${list.length ? 'Or ask for' : 'Ask for a place, or…'}</p>${asks.map(sgRow).join('')}` : ''}`;
 }
 document.addEventListener('focusin', (e) => {
   if (e.target.id === 'browse-search' && !e.target.value.trim()) agSuggest();
