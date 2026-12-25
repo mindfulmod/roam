@@ -17,6 +17,7 @@ export const FEATURE_FILES = [
   'src/faces.js',
   'src/facepick.js',
   'src/story.js',
+  'src/pick.js',
   'src/film.js',
   'src/social.js',
   'src/passport.js',
@@ -337,6 +338,7 @@ export const OWN_FILES = [
   'src/saved.js',
 ];
 export const TAP_FILES = [
+  'src/pick.js',
   'src/film.js',
   'src/facepick.js',
   'src/pastadd.js',

@@ -1,0 +1,480 @@
+/* Our own list, calendar and clock (src/pick.js), over whatever is open. On a phone a sheet at the
+   foot of the screen, under the thumb; with room, a card hanging from its box. */
+.pik {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: min(80dvh, 620px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+}
+.pik[open] {
+  display: flex;
+}
+.pik::backdrop {
+  background: #22201d66;
+}
+.pik.hangs {
+  inset: auto;
+  border-radius: var(--r-card);
+  box-shadow: 0 14px 36px #22201d2e;
+}
+.pik.hangs::backdrop {
+  background: transparent;
+}
+.pik.quiet :focus-visible {
+  outline: 0;
+}
+/* In a list that scrolls the ring stays inside its row. */
+.pik-stop:focus-visible {
+  outline-offset: -6px;
+}
+.pik-in {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.pik.hangs .pik-in {
+  padding: 14px;
+}
+.pik .pik-name {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.25;
+}
+.pik.hangs.pik-list .pik-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* A list: a road with a stop for each choice. */
+.pik-find {
+  position: relative;
+  display: block;
+  flex: none;
+  margin-bottom: 10px;
+}
+.pik-find .icon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+  transform: translateY(-50%);
+}
+.pik-find input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px 0 40px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+}
+.pik-stops {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 -8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.pik-stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 12px 6px 46px;
+  border: 0;
+  border-radius: var(--r-plate);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pik.hangs .pik-stop {
+  min-height: 40px;
+}
+.pik-stop[hidden] {
+  display: none;
+}
+.pik-stop.none {
+  color: var(--muted);
+}
+.pik-stop[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+/* The tarmac and its centre line, from one stop into the next. */
+.pik-stop::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 16px;
+  width: 12px;
+  background:
+    repeating-linear-gradient(180deg, #f7f4ee 0 7px, transparent 7px 14px) 50% 0 / 1.6px 100%
+      no-repeat,
+    var(--road-bed);
+}
+.pik-stop:first-child::before {
+  border-radius: 6px 6px 0 0;
+}
+.pik-stop:last-child::before {
+  border-radius: 0 0 6px 6px;
+}
+.pik-stop::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 17px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f7f4ee;
+  transform: translateY(-50%);
+}
+.pik-stop.on {
+  background: var(--teal2);
+  color: var(--ink);
+  font-weight: 700;
+}
+.pik-stop.on::after {
+  left: 9px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  background: radial-gradient(circle, var(--teal-fill) 0 6px, transparent 6.6px) var(--white);
+}
+.pik-group {
+  position: relative;
+  margin: 0;
+  padding: 14px 12px 6px 46px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.pik-group::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 16px;
+  width: 12px;
+  background: var(--road-bed);
+}
+.pik-group:first-child::before {
+  top: 14px;
+  border-radius: 6px 6px 0 0;
+}
+.pik-none {
+  margin: 8px 4px;
+  color: var(--muted);
+}
+
+/* Months, hours and minutes are small plates. */
+.pik-year,
+.pik-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.pik-month,
+.pik-key,
+.pik-half {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pik-month.wide {
+  grid-column: 1 / -1;
+}
+:is(.pik-month, .pik-key, .pik-half).on {
+  --icon-acc: #fff;
+  border-color: var(--teal-fill);
+  border-image: var(--edge-sign);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.pik-month:disabled {
+  opacity: 0.4;
+}
+
+/* A leaf of the wall calendar. */
+.pik-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.pik-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pik-title .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+}
+.pik .cl-arrow:disabled {
+  opacity: 0.35;
+}
+.pik-heads,
+.pik-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.pik-heads {
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  border-image: var(--row-b);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+.pik-days {
+  row-gap: 2px;
+  padding-top: 4px;
+}
+.pik-day {
+  position: relative;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-plate);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pik.hangs .pik-day {
+  height: 42px;
+}
+.pik-day span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -4px auto 0;
+  border-radius: var(--r-stone);
+}
+.pik-day.today span {
+  box-shadow: inset 0 0 0 1.6px var(--teal-fill);
+}
+.pik-day.on span {
+  background: var(--teal-fill);
+  box-shadow: none;
+  color: #fff;
+}
+.pik-day[aria-disabled='true'] {
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+/* The days of your trip have its road under them. */
+.pik-day.away::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 6px;
+  background:
+    linear-gradient(90deg, #f7f4ee 0 6px, transparent 0) 3px 50% / 12px 1.4px repeat-x,
+    var(--road-bed);
+}
+.pik-day.sets-off::after {
+  left: 5px;
+  border-radius: 3px 0 0 3px;
+}
+.pik-day.ends::after {
+  right: 5px;
+  border-radius: 0 3px 3px 0;
+}
+.pik-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* A station's departure board over the hours and the minutes. */
+.pik-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.pik-flaps {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #2a2724;
+}
+.pik-flaps i {
+  color: #e7a27f;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 700;
+}
+/* Two leaves, with the hinge between them. */
+.pik-flap {
+  position: relative;
+  min-width: 62px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: linear-gradient(#3d3935 50%, #35312d 50%);
+  color: #f7f4ee;
+  font-family: var(--display);
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  line-height: 54px;
+  text-align: center;
+}
+.pik-flap::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  height: 1px;
+  background: #2a2724;
+}
+.pik-halves {
+  display: grid;
+  gap: 6px;
+}
+.pik-half {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 78px;
+  min-height: 44px;
+}
+.pik.hangs .pik-half {
+  min-height: 36px;
+}
+.pik-half .icon {
+  width: 17px;
+  height: 17px;
+}
+.pik-keys {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.pik-hours.all {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.pik-key {
+  min-height: 46px;
+}
+.pik.hangs .pik-key {
+  min-height: 38px;
+}
+.pik-mins {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 2px solid transparent;
+  border-image: var(--row-t);
+}
+.pik-fine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  color: var(--muted);
+}
+.pik-fine .iconbtn {
+  width: 40px;
+  height: 40px;
+}
+
+@media (hover: hover) {
+  .pik-stop:not(.on, [aria-disabled='true']):hover,
+  .pik-day:not(.on, [aria-disabled='true']):hover {
+    background: var(--teal2);
+  }
+  :is(.pik-month, .pik-key, .pik-half):not(.on, :disabled):hover {
+    border-image: var(--edge-hot);
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .pik[open] {
+    animation: pik-rise 0.2s ease-out;
+  }
+}
+@keyframes pik-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+/* A short phone, or one on its side: smaller keys rather than keys out of reach. */
+@media (max-height: 620px) {
+  .pik .pik-in {
+    overflow-y: auto;
+  }
+  .pik-day {
+    height: 42px;
+  }
+  .pik-key,
+  .pik-half {
+    min-height: 40px;
+  }
+}
+/* The part of a date or time being typed is marked in our orange, not the system's blue. */
+input::-webkit-datetime-edit-day-field:focus,
+input::-webkit-datetime-edit-month-field:focus,
+input::-webkit-datetime-edit-year-field:focus,
+input::-webkit-datetime-edit-hour-field:focus,
+input::-webkit-datetime-edit-minute-field:focus,
+input::-webkit-datetime-edit-ampm-field:focus {
+  background: var(--teal-fill);
+  color: #fff;
+}

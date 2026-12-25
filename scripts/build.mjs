@@ -1162,7 +1162,9 @@ const CSS_FILES = [
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
+  ['src/finish.css', 'town'],
   ['src/film.css', 'tap'],
+  ['src/pick.css', 'tap'],
   ['src/theme.css', false],
 ];
 const cssParts = await Promise.all(CSS_FILES.map(async ([f, late]) => [await read(f), late]));
