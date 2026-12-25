@@ -624,5 +624,24 @@
     }
   ],
   "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "City birthday",
+      "local": "Fiestas Julianas",
+      "months": [
+        7
+      ],
+      "when": "25 July",
+      "note": "A city holiday, with parades and concerts by the river through July.",
+      "on": [
+        {
+          "from": "07-25",
+          "to": "07-25",
+          "what": "City birthday",
+          "sub": "City holiday, music by the river"
+        }
+      ]
+    }
+  ],
   "wikidata": "Q43509"
 }
