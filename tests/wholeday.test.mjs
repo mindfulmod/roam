@@ -80,7 +80,13 @@ test('travel day: asks for the train, then leave-by, on the way, and the stay', 
   const page = await today('2027-07-14T07:30:00');
   assert.match(await line(page), /to Kyoto What time\?.*Add time Skip/);
   await page.click('.nu-act[data-action="nu-set"]');
-  assert.ok(await page.evaluate(() => document.activeElement.matches('[data-tv-time]')));
+  // Our own clock opens at once, for that very box (src/pick.js).
+  assert.equal(
+    await page.getAttribute('.pik-time', 'aria-label'),
+    await page.getAttribute('[data-tv-time]', 'aria-label'),
+  );
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.pik').count(), 0);
   // Its ticket is enough: the travel day's own clock takes it too.
   await page.evaluate(
     (t) => {
