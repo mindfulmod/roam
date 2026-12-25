@@ -127,7 +127,7 @@
           "period": "202512-202611",
           "title": "Nyhavn",
           "url": "https://en.wikipedia.org/wiki/Nyhavn",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -183,7 +183,7 @@
           "period": "202512-202611",
           "title": "Tivoli Gardens",
           "url": "https://en.wikipedia.org/wiki/Tivoli_Gardens",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -239,7 +239,7 @@
           "period": "202512-202611",
           "title": "Rosenborg Castle",
           "url": "https://en.wikipedia.org/wiki/Rosenborg_Castle",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -300,7 +300,7 @@
           "period": "202512-202611",
           "title": "Christiansborg Palace",
           "url": "https://en.wikipedia.org/wiki/Christiansborg_Palace",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -355,7 +355,7 @@
           "period": "202512-202611",
           "title": "The Little Mermaid (statue)",
           "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -415,7 +415,7 @@
           "period": "202512-202611",
           "title": "Freetown Christiania",
           "url": "https://en.wikipedia.org/wiki/Freetown_Christiania",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -428,7 +428,7 @@
       "name": "Round Tower",
       "kind": "see",
       "lat": 55.68136,
-      "lon": 12.57573,
+      "lon": 12.57579,
       "wiki": "Rundetaarn",
       "summary": "A 17th-century tower you climb by a wide ramp that winds up inside, to a round view over the old town's roofs.",
       "expect": "No lift. After the ramp come wooden stairs, then a narrow stone stair to the platform.",
@@ -470,14 +470,22 @@
         "No lift. After the ramp come wooden stairs, then a narrow stone stair to the platform.",
         "Go on a Monday or Tuesday evening from October to March, when the observatory opens too."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 24079,
+          "period": "202512-202611",
+          "title": "Rundetaarn",
+          "url": "https://en.wikipedia.org/wiki/Rundetaarn",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "copenhagen-kings-garden",
       "name": "King's Garden",
       "kind": "see",
       "lat": 55.685,
-      "lon": 12.58,
+      "lon": 12.579,
       "wiki": "Rosenborg Castle Gardens",
       "summary": "The lawns, roses and lime avenues around Rosenborg Castle, laid out for Christian IV from 1606.",
       "expect": "The gates close at dusk, at 5 pm in the darkest months.",
@@ -518,14 +526,27 @@
         "The gates close at dusk, at 5 pm in the darkest months.",
         "Bring lunch from Torvehallerne, five minutes away, and sit on the grass."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 5242,
+          "period": "202512-202611",
+          "title": "Rosenborg Castle Gardens",
+          "url": "https://en.wikipedia.org/wiki/Rosenborg_Castle_Gardens",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q1898947",
+      "local": {
+        "name": "Kongens Have",
+        "lang": "da"
+      }
     },
     {
       "id": "copenhagen-national-museum",
       "name": "National Museum of Denmark",
       "kind": "see",
-      "lat": 55.67472,
-      "lon": 12.57472,
+      "lat": 55.6747,
+      "lon": 12.5747,
       "wiki": "National Museum of Denmark",
       "summary": "Denmark's story in one old palace, from the Bronze Age Sun Chariot to the Vikings and today.",
       "expect": "Closed on Mondays from November to March. Far too much for one visit.",
@@ -566,14 +587,27 @@
         "Closed on Mondays from November to March. Far too much for one visit.",
         "Buy online for 10% off, and pick one part: Danish Prehistory has the Sun Chariot."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 14633,
+          "period": "202512-202611",
+          "title": "National Museum of Denmark",
+          "url": "https://en.wikipedia.org/wiki/National_Museum_of_Denmark",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q648166",
+      "local": {
+        "name": "Nationalmuseet",
+        "lang": "da"
+      }
     },
     {
       "id": "copenhagen-den-bla-planet",
       "name": "Den Blå Planet aquarium",
       "kind": "see",
-      "lat": 55.63806,
-      "lon": 12.65611,
+      "lat": 55.638,
+      "lon": 12.656,
       "wiki": "National Aquarium Denmark",
       "summary": "A big aquarium in a silver whirlpool of a building by the sea, with sharks overhead and rescued sea otters.",
       "expect": "Busy on rainy weekends and in school holidays.",
@@ -614,14 +648,23 @@
         "Busy on rainy weekends and in school holidays.",
         "Book online, it costs less. It is 600 metres from Kastrup metro station."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 5243,
+          "period": "202512-202611",
+          "title": "National Aquarium Denmark",
+          "url": "https://en.wikipedia.org/wiki/National_Aquarium_Denmark",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q31828"
     },
     {
       "id": "copenhagen-botanical-garden",
       "name": "Botanical Garden",
       "kind": "see",
-      "lat": 55.6866,
-      "lon": 12.5736,
+      "lat": 55.68694,
+      "lon": 12.57389,
       "wiki": "University of Copenhagen Botanical Garden",
       "summary": "A free garden of old trees, a lake and rock plants, with a tall Victorian glass Palm House in the middle.",
       "expect": "Part of the Palm House is closed for repairs, and it shuts on most Mondays.",
@@ -662,7 +705,20 @@
         "Part of the Palm House is closed for repairs, and it shuts on most Mondays.",
         "The garden is free. Only the Palm House needs a ticket, best booked for a time."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3372,
+          "period": "202512-202611",
+          "title": "University of Copenhagen Botanical Garden",
+          "url": "https://en.wikipedia.org/wiki/University_of_Copenhagen_Botanical_Garden",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q892711",
+      "local": {
+        "name": "Botanisk Have",
+        "lang": "da"
+      }
     },
     {
       "id": "copenhagen-canal-tour",
@@ -717,7 +773,7 @@
       "name": "Louisiana Museum of Modern Art",
       "kind": "see",
       "lat": 55.96944,
-      "lon": 12.5431,
+      "lon": 12.54306,
       "wiki": "Louisiana Museum of Modern Art",
       "summary": "Modern art in low glass halls above the sea, with a lawn of sculptures by Moore and Calder looking to Sweden.",
       "expect": "Closed on Mondays. The train takes about 40 minutes, then a walk of 10 to 15.",
@@ -759,8 +815,17 @@
         "Closed on Mondays. The train takes about 40 minutes, then a walk of 10 to 15.",
         "Go on a weekday afternoon. It stays open until 10 pm from Tuesday to Friday."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 38485,
+          "period": "202512-202611",
+          "title": "Louisiana Museum of Modern Art",
+          "url": "https://en.wikipedia.org/wiki/Louisiana_Museum_of_Modern_Art",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q1410617"
     },
     {
       "id": "copenhagen-torvehallerne",
@@ -1003,8 +1068,8 @@
       "id": "copenhagen-la-glace",
       "name": "Conditori La Glace",
       "kind": "eat",
-      "lat": 55.67875,
-      "lon": 12.57305,
+      "lat": 55.67859,
+      "lon": 12.57364,
       "wiki": "La Glace",
       "summary": "Copenhagen's oldest confectioner, pouring hot chocolate and cutting layer cakes since 1870.",
       "expect": "A line at the door on weekend afternoons.",
@@ -1045,7 +1110,6 @@
         "A line at the door on weekend afternoons.",
         "Come before eleven for a quiet table, and share a slice: they are big."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Danish cakes",
       "mustOrder": [
@@ -1061,12 +1125,7 @@
       }
     }
   ],
-  "enriched": "2026-11-15",
-  "wikidata": "Q1748",
-  "local": {
-    "name": "København",
-    "lang": "da"
-  },
+  "enriched": "2026-12-25",
   "events": [
     {
       "name": "Sankt Hans",
@@ -1086,5 +1145,10 @@
         }
       ]
     }
-  ]
+  ],
+  "wikidata": "Q1748",
+  "local": {
+    "name": "København",
+    "lang": "da"
+  }
 }
