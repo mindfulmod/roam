@@ -100,6 +100,7 @@ test('city cards line up: no wide page on a phone, one foot line on a wide scree
     hash: '#/',
     viewport: { width: 1280, height: 860 },
   });
+  await wide.selectOption('#browse-sort', 'tourism');
   await wide.waitForSelector('.citycard .cardfoot');
   const rows = await wide.evaluate(() => {
     const by = {};

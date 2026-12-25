@@ -79,7 +79,7 @@ test('search: the empty box offers what you looked at lately; Clear forgets it',
   assert.equal(await page.evaluate(() => localStorage.getItem('tr-recent')), null);
   await page.click('#browse-search');
   await page.waitForTimeout(150);
-  assert.equal(await page.locator('#search-suggest .ag-sg-h').count(), 0);
+  assert.doesNotMatch(await page.innerText('#search-suggest'), /Looked at lately|Rome/);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

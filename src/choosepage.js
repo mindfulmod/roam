@@ -90,6 +90,17 @@ function chooseRank() {
       return { c, est, st, why, score };
     })
     .sort((a, b) => b.score - a.score);
+  // Nothing asked yet: today's fresh ideas, each with its reason, not the most famous every time.
+  if (!chooseAnswered()) {
+    const rank = new Map(list.map((x) => [x.c.id, x])),
+      first = freshDeck().map((x) => ({
+        ...rank.get(x.c.id),
+        pic: x.tag && feelPic(x.c, x.tag),
+        why: [x.text, ...rank.get(x.c.id).why].slice(0, 2),
+      })),
+      dealt = new Set(first.map((x) => x.c.id));
+    return [...first, ...list.filter((x) => !dealt.has(x.c.id))];
+  }
   // Three picks, three countries: the next best from somewhere else beats a second of the same.
   const top = [];
   for (const x of list.slice(0, 40))
@@ -98,7 +109,7 @@ function chooseRank() {
 }
 function pickCard(x) {
   const c = x.c;
-  return `<article class="pickcard" data-action="city" data-id="${c.id}"><div class="pk-photo">${photoTag(c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">≈ ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
+  return `<article class="pickcard" data-action="city" data-id="${c.id}"><div class="pk-photo">${photoTag(x.pic || c.id)}${x.est !== null ? `<span class="pk-price ${x.st}">≈ ${cash(x.est / S.people)}${S.people > 1 ? ' each' : ''}</span>` : ''}</div><div class="pk-body"><h3><button type="button" class="cardlink" aria-label="Explore ${esc(c.name)}">${esc(c.name)}</button></h3><span class="citycountry">${esc(c.country)}</span><ul class="pk-why">${x.why
     .slice(0, 3)
     .map((w) => `<li>${icon('check')}${esc(w)}</li>`)
     .join(

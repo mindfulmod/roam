@@ -107,7 +107,8 @@ let moodCovers = null;
 function moodCover(k) {
   if (!moodCovers) {
     const ms = moodScores(),
-      used = new Set();
+      // Kyoto is the picture at the top of a first visit: not twice on one page.
+      used = new Set(['kyoto']);
     moodCovers = {};
     for (const [m] of MOODS) {
       const c = [...CITIES]
@@ -746,6 +747,9 @@ function forgive(list, query, key, names, more, order = (l) => l) {
 function closeNote(query) {
   return `<p class="close-note">${icon('search')}<span>Closest to “${esc(query.trim())}”</span></p>`;
 }
+// One line of the suggestion list. `asked`: the words it stands for, when nothing was typed.
+const sgRow = (e) =>
+  `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : e.kind === 'region' ? 'region' : 'sg'}"${e.kind === 'region' ? ' data-jump' : ''} data-kind="${e.kind}" data-id="${e.id}"${e.asked ? ` data-asked="${e.asked}"` : ''}>${e.pic ? visualTag(e.pic) : e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`;
 function renderSuggest(query) {
   const el = $('#search-suggest');
   if (!el) return;
@@ -757,13 +761,7 @@ function renderSuggest(query) {
     was = new Map([...el.querySelectorAll('button')].map((b) => [same(b), b]));
   el.innerHTML =
     list.length || doors
-      ? doors +
-        list
-          .map(
-            (e) =>
-              `<button role="option" data-action="${e.kind === 'mood' ? 'home-mood' : e.kind === 'region' ? 'region' : 'sg'}"${e.kind === 'region' ? ' data-jump' : ''} data-kind="${e.kind}" data-id="${e.id}">${e.pic ? visualTag(e.pic) : e.kind === 'mood' ? visualTag(moodCover(e.id)) : e.kind === 'city' ? photoTag(e.id) : visualTag(e.id)}<span><strong>${esc(e.label)}</strong><small>${e.fuzzy ? 'Did you mean this? ' : ''}${esc(e.sub)}</small></span>${icon('arrow')}</button>`,
-          )
-          .join('')
+      ? doors + list.map(sgRow).join('')
       : `<p class="sg-none">Nothing matches that. <a href="#/choose">Let us help you choose</a>.</p>`;
   // The list is drawn again when more places arrive (typedAgain). A line that stays is the same
   // button as before, so a tap already on its way to it still lands.
@@ -842,7 +840,7 @@ document.addEventListener('click', (e) => {
     updateCompareBar();
   } else if (a === 'cmp-open') location.hash = '#/compare/' + compareIds.join(',');
   else if (a === 'sg') {
-    const q = plain($('#browse-search').value),
+    const q = plain(t.dataset.asked || $('#browse-search').value),
       ask = /^(ask|country)$/.test(t.dataset.kind) && searchAsk(q);
     // "Paris with a wheelchair" opens Paris, and is remembered for its plan.
     if (!ask && wishChairSaid(q)) wishChairOn();

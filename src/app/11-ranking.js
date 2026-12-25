@@ -14,7 +14,7 @@ const TYPES = [
   'Viewpoint',
   'Entertainment',
 ];
-let browseSort = 'tourism',
+let browseSort = 'fresh', // today's six (src/fresh.js), else the order of home's row and grids
   experienceFilter = 'all',
   placeQuery = '',
   foodHalal = 'all',

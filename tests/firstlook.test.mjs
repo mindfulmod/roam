@@ -16,7 +16,10 @@ after(async () => {
 
 test('city card trip buttons say Trip, and switch to a tick in place', async () => {
   const page = await openApp(browser, origin);
+  await page.selectOption('#browse-sort', 'tourism');
   const btn = page.locator('.citycard .addcity[data-id="paris"]').first();
+  // A card out of sight isn't drawn yet, so it has no words to read.
+  await btn.scrollIntoViewIfNeeded();
   assert.equal((await btn.innerText()).trim(), 'Trip');
   await btn.click();
   assert.equal((await btn.innerText()).trim(), 'Trip');

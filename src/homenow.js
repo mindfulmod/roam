@@ -105,8 +105,10 @@ function hnDreamPic() {
     .sort((a, b) => cityRanking(a, 'tourism').rank - cityRanking(b, 'tourism').rank)
     .slice(0, 24)
     .map((c) => c.id);
-  const pool = mine.length >= 3 ? mine : [...mine, ...hnPool.filter((id) => !mine.includes(id))];
-  const day = Math.floor(Date.parse(tlToday() + 'T12:00:00Z') / 864e5);
+  const day = hnTurn(),
+    // Every other day somewhere new, in season, that is not among today's six further down.
+    fresh = freshDeck().slice(FRESH_N * 2, FRESH_N * 4),
+    pool = day % 2 && fresh.length ? fresh.map((x) => x.c.id) : mine.length ? mine : hnPool;
   return pool[day % pool.length] || 'kyoto';
 }
 // "Back from Italy" when the trip took in more than one of its cities, else the city's own name.

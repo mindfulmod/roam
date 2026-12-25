@@ -85,6 +85,8 @@ test('home: when and order are two pills, and the order explains itself by its r
   await page.waitForSelector('#browse-results .rowhead');
   assert.equal(await page.locator('.browse-tools .iconbtn').count(), 0, 'no lone (i)');
   assert.equal(await page.locator('.browse-tools .pill-pick').count(), 2);
+  // Today's six give their own reasons; the lists that rank explain the ranking.
+  await page.selectOption('#browse-sort', 'tourism');
   const why = page.locator('#browse-results .rowhead [data-action="ranking-method"]');
   assert.equal((await why.textContent()).trim(), 'Why this order?');
   await why.click();
