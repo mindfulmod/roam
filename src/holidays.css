@@ -164,6 +164,58 @@
   line-height: 1.35;
   color: var(--muted);
 }
+/* It clashes with that day's far-off stops: what is wrong, and one tap that puts it right. Tied to
+   the festival above by a short dashed road. */
+.hd-clash {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 2px 0 2px 28px;
+}
+.hd-clash::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  top: -12px;
+  bottom: 0;
+  margin-left: -13px;
+  border-left: 2px dashed var(--teal);
+}
+.hd-clash p {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.hd-clash p .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--teal);
+}
+.hd-clash p span {
+  display: grid;
+  min-width: 0;
+}
+.hd-clash b {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hd-clash small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.hd-clash .btn {
+  min-height: 44px;
+}
+.hd-soon .hd-stamp b {
+  color: var(--muted);
+}
 .rd-now .hd-fest {
   margin: 0;
 }

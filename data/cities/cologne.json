@@ -657,5 +657,68 @@
   "local": {
     "name": "Köln",
     "lang": "de"
-  }
+  },
+  "events": [
+    {
+      "name": "Cologne Carnival",
+      "local": "Karneval",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Thursday to Tuesday before Ash Wednesday",
+      "note": "Six days in costume. On the Monday the big parade crosses the centre.",
+      "url": "https://www.koeln.de/karneval/wann-ist-karneval/",
+      "on": [
+        {
+          "from": "2027-02-04",
+          "to": "2027-02-04",
+          "what": "Street carnival starts",
+          "sub": "At 11:11 am, everyone in costume",
+          "start": "11:00",
+          "end": "20:00"
+        },
+        {
+          "from": "2028-02-24",
+          "to": "2028-02-24",
+          "what": "Street carnival starts",
+          "sub": "At 11:11 am, everyone in costume",
+          "start": "11:00",
+          "end": "20:00"
+        },
+        {
+          "from": "2027-02-05",
+          "to": "2027-02-07",
+          "what": "Carnival weekend",
+          "sub": "Costumes, parades, full trains"
+        },
+        {
+          "from": "2028-02-25",
+          "to": "2028-02-27",
+          "what": "Carnival weekend",
+          "sub": "Costumes, parades, full trains"
+        },
+        {
+          "from": "2027-02-08",
+          "to": "2027-02-08",
+          "what": "Rose Monday parade",
+          "sub": "Hours long, through the centre",
+          "start": "10:00",
+          "end": "16:00"
+        },
+        {
+          "from": "2028-02-28",
+          "to": "2028-02-28",
+          "what": "Rose Monday parade",
+          "sub": "Hours long, through the centre",
+          "start": "10:00",
+          "end": "16:00"
+        }
+      ],
+      "usual": [
+        "02-01",
+        "03-08"
+      ]
+    }
+  ]
 }

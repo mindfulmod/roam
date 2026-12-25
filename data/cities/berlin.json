@@ -848,5 +848,53 @@
     }
   ],
   "enriched": "2026-11-28",
-  "wikidata": "Q64"
+  "wikidata": "Q64",
+  "events": [
+    {
+      "name": "Carnival of Cultures",
+      "local": "Karneval der Kulturen",
+      "months": [
+        5,
+        6
+      ],
+      "when": "The long Whitsun weekend, May or June",
+      "note": "Four days of street food and music, and a parade.",
+      "url": "https://www.berlin.de/karneval-der-kulturen/",
+      "on": [
+        {
+          "from": "2027-05-14",
+          "to": "2027-05-17",
+          "what": "Carnival of Cultures",
+          "sub": "Street festival at Blücherplatz"
+        }
+      ],
+      "usual": [
+        "05-10",
+        "06-14"
+      ]
+    },
+    {
+      "name": "Berlin Pride",
+      "local": "Christopher Street Day",
+      "months": [
+        7
+      ],
+      "when": "A Saturday in late July",
+      "note": "Hundreds of thousands walk from the centre to the Brandenburg Gate.",
+      "on": [
+        {
+          "from": "2027-07-24",
+          "to": "2027-07-24",
+          "what": "Berlin Pride",
+          "sub": "Starts at noon, Leipziger Straße",
+          "start": "12:00",
+          "end": "18:00"
+        }
+      ],
+      "usual": [
+        "07-20",
+        "07-31"
+      ]
+    }
+  ]
 }

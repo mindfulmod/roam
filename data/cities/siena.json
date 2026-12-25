@@ -574,5 +574,47 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q2751"
+  "wikidata": "Q2751",
+  "events": [
+    {
+      "name": "The Palio",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "when": "2 July and 16 August",
+      "note": "Ten horses, three laps of the main square. Standing in the middle is free, but you are there for hours. Rain can move it a day.",
+      "on": [
+        {
+          "from": "06-29",
+          "to": "07-01",
+          "what": "Palio trial races",
+          "sub": "In the main square, twice a day"
+        },
+        {
+          "from": "07-02",
+          "to": "07-02",
+          "what": "The Palio",
+          "sub": "Square shuts about 4 pm, race 7:30 pm",
+          "start": "16:00",
+          "end": "20:00"
+        },
+        {
+          "from": "08-13",
+          "to": "08-15",
+          "what": "Palio trial races",
+          "sub": "In the main square, twice a day"
+        },
+        {
+          "from": "08-16",
+          "to": "08-16",
+          "what": "The Palio",
+          "sub": "Square shuts in the afternoon, race about 7 pm",
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ]
+    }
+  ]
 }

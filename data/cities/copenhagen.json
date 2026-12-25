@@ -666,5 +666,25 @@
   "local": {
     "name": "København",
     "lang": "da"
-  }
+  },
+  "events": [
+    {
+      "name": "Sankt Hans",
+      "months": [
+        6
+      ],
+      "when": "Evening of 23 June",
+      "note": "Bonfires and singing by the water on midsummer’s eve.",
+      "on": [
+        {
+          "from": "06-23",
+          "to": "06-23",
+          "what": "Sankt Hans",
+          "sub": "Bonfires by the water at dusk",
+          "start": "20:00",
+          "end": "23:00"
+        }
+      ]
+    }
+  ]
 }

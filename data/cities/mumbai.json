@@ -620,5 +620,37 @@
   "local": {
     "name": "मुंबई",
     "lang": "mr"
-  }
+  },
+  "events": [
+    {
+      "name": "Ganesh Chaturthi",
+      "local": "गणेश चतुर्थी",
+      "months": [
+        8,
+        9
+      ],
+      "when": "Ten or eleven days in August or September",
+      "note": "Clay Ganeshas in every street, and on the last day they go into the sea.",
+      "on": [
+        {
+          "from": "2027-09-04",
+          "to": "2027-09-13",
+          "what": "Ganesh Chaturthi",
+          "sub": "Shrines and drums in every street"
+        },
+        {
+          "from": "2027-09-14",
+          "to": "2027-09-14",
+          "what": "Ganesha goes to the sea",
+          "sub": "Huge crowds, roads shut from midday",
+          "start": "12:00",
+          "end": "24:00"
+        }
+      ],
+      "usual": [
+        "08-20",
+        "09-30"
+      ]
+    }
+  ]
 }

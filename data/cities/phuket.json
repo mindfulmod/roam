@@ -661,5 +661,46 @@
   "local": {
     "name": "จังหวัดภูเก็ต",
     "lang": "th"
-  }
+  },
+  "events": [
+    {
+      "name": "Songkran",
+      "local": "สงกรานต์",
+      "months": [
+        4
+      ],
+      "when": "13 April",
+      "note": "Thai New Year: water fights in Patong and Phuket Town.",
+      "on": [
+        {
+          "from": "04-13",
+          "to": "04-13",
+          "what": "Songkran water festival",
+          "sub": "Phones in a bag; you will get wet"
+        }
+      ]
+    },
+    {
+      "name": "Vegetarian Festival",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "when": "Nine days in late September or October",
+      "note": "Street processions with firecrackers and piercings, and yellow flags on meat-free stalls.",
+      "on": [
+        {
+          "from": "2027-09-30",
+          "to": "2027-10-08",
+          "what": "Vegetarian Festival",
+          "sub": "Loud morning processions, meat-free food"
+        }
+      ],
+      "usual": [
+        "09-18",
+        "11-01"
+      ]
+    }
+  ]
 }

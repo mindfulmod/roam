@@ -654,5 +654,50 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q1754"
+  "wikidata": "Q1754",
+  "events": [
+    {
+      "name": "Midsummer Eve",
+      "local": "Midsommarafton",
+      "months": [
+        6
+      ],
+      "when": "A Friday between 19 and 25 June",
+      "note": "Dancing round the maypole. The city empties and most doors shut; Skansen celebrates.",
+      "on": [
+        {
+          "from": "2027-06-25",
+          "to": "2027-06-25",
+          "what": "Midsummer Eve",
+          "sub": "Most shops and museums shut"
+        },
+        {
+          "from": "2028-06-23",
+          "to": "2028-06-23",
+          "what": "Midsummer Eve",
+          "sub": "Most shops and museums shut"
+        }
+      ],
+      "usual": [
+        "06-19",
+        "06-25"
+      ]
+    },
+    {
+      "name": "Lucia",
+      "months": [
+        12
+      ],
+      "when": "13 December",
+      "note": "Choirs in white with candles, in churches and cafés before dawn and at dusk.",
+      "on": [
+        {
+          "from": "12-13",
+          "to": "12-13",
+          "what": "Lucia",
+          "sub": "Candle-lit choirs around town"
+        }
+      ]
+    }
+  ]
 }

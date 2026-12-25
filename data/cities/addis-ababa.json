@@ -577,5 +577,63 @@
   "local": {
     "name": "አዲስ አበባ",
     "lang": "am"
-  }
+  },
+  "events": [
+    {
+      "name": "Timkat",
+      "months": [
+        1
+      ],
+      "when": "19 January, the 20th in leap years",
+      "note": "Priests carry the church tablets to water, and the crowd is sprayed at dawn.",
+      "on": [
+        {
+          "from": "2027-01-18",
+          "to": "2027-01-18",
+          "what": "Timkat eve",
+          "sub": "Processions in the afternoon",
+          "start": "14:00",
+          "end": "18:00"
+        },
+        {
+          "from": "2027-01-19",
+          "to": "2027-01-19",
+          "what": "Timkat",
+          "sub": "Blessing of the water, early morning",
+          "start": "07:00",
+          "end": "11:00"
+        },
+        {
+          "from": "2028-01-20",
+          "to": "2028-01-20",
+          "what": "Timkat",
+          "sub": "Blessing of the water, early morning",
+          "start": "07:00",
+          "end": "11:00"
+        }
+      ]
+    },
+    {
+      "name": "Meskel",
+      "months": [
+        9
+      ],
+      "when": "Late September",
+      "note": "A giant bonfire in Meskel Square on the eve, at sunset.",
+      "on": [
+        {
+          "from": "2027-09-27",
+          "to": "2027-09-27",
+          "what": "Meskel bonfire",
+          "sub": "Meskel Square, late afternoon",
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "usual": [
+        "09-25",
+        "09-29"
+      ]
+    }
+  ]
 }

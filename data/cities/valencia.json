@@ -648,5 +648,59 @@
     }
   ],
   "enriched": "2026-12-06",
-  "wikidata": "Q8818"
+  "wikidata": "Q8818",
+  "events": [
+    {
+      "name": "Las Fallas",
+      "months": [
+        3
+      ],
+      "when": "1–19 March",
+      "note": "Giant satirical figures fill the streets, firecrackers go off at 2 pm each day, and on the last night it all burns.",
+      "url": "https://www.visitvalencia.com/en/events-valencia/fallas-2027-programme",
+      "on": [
+        {
+          "from": "03-01",
+          "to": "03-14",
+          "what": "Fallas firecrackers",
+          "sub": "2 pm each day, Plaza del Ayuntamiento"
+        },
+        {
+          "from": "03-15",
+          "to": "03-18",
+          "what": "Las Fallas",
+          "sub": "Giant figures all over town, streets shut"
+        },
+        {
+          "from": "03-19",
+          "to": "03-19",
+          "what": "Fallas: the burning",
+          "sub": "Fires from 8 pm, the biggest at 11 pm",
+          "start": "20:00",
+          "end": "24:00"
+        }
+      ]
+    },
+    {
+      "name": "La Tomatina, Buñol",
+      "months": [
+        8
+      ],
+      "when": "Last Wednesday of August",
+      "note": "An hour of throwing ripe tomatoes in a small town 40 km away. You need a ticket.",
+      "url": "https://www.comunitatvalenciana.com/en/valencia/bunol/events/la-tomatina",
+      "on": [
+        {
+          "from": "2027-08-25",
+          "to": "2027-08-25",
+          "what": "La Tomatina",
+          "sub": "In Buñol, ticket needed"
+        }
+      ],
+      "usual": [
+        "08-25",
+        "08-31"
+      ]
+    }
+  ]
 }
