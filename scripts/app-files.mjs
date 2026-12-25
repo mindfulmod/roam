@@ -122,6 +122,7 @@ export const FEATURE_FILES = [
   'src/gentle.js',
   'src/senior.js',
   'src/entry.js',
+  'src/foodfit.js',
   'src/food.js',
   'src/menu.js',
   'src/money.js',
@@ -166,6 +167,7 @@ export const FEATURE_FILES = [
 // for the town file (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
+  'src/foodfit.js',
   'src/mapmade.js',
   'src/faces.js',
   'src/account.js',
@@ -205,10 +207,8 @@ export const CORE_FILES = [
   'src/circuit.js',
   'src/drive.js',
   'src/gentle.js',
-  'src/entry.js',
   'src/money.js',
   'src/around.js',
-  'src/wherestay.js',
   'src/jetlag.js',
   'src/crowd.js',
   'src/leave.js',
@@ -247,9 +247,8 @@ export const TOWN_FILES = [
   'src/air.js',
   'src/lgbtq.js',
   'src/planb.js',
-  'src/paper.js',
-  'src/booking.js',
   'src/bigview.js',
+  'src/booking.js',
   'src/hear.js',
   'src/calalert.js',
   'src/keep.js',
@@ -272,7 +271,6 @@ export const TOWN_FILES = [
   'src/kids.js',
   'src/senior.js',
   'src/food.js',
-  'src/menu.js',
   'src/saveup.js',
   'src/taste.js',
   'src/words.js',
@@ -283,6 +281,8 @@ export const TOWN_FILES = [
   'src/wx.js',
   'src/fly.js',
   'src/torn.js',
+  'src/entry.js',
+  'src/wherestay.js',
   'src/practical-fit.js',
   'src/practical.js',
 ];
@@ -298,6 +298,8 @@ export const OWN_FILES = [
   'src/delay.js',
   'src/compare.js',
   'src/bookread.js',
+  'src/menu.js',
+  'src/paper.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

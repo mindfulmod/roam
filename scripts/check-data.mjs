@@ -366,18 +366,22 @@ for (const id of meta.cityOrder) {
     'sesame',
     'soy',
     'alcohol',
+    'halal',
   ];
+  const KITCHEN = ['life', 'clean', 'unsure'];
   for (const [code, l] of Object.entries(ph.langs))
     if (l.f)
+      // The kitchen lines come together, only where their words were checked against a source.
       for (const k of [...new Set([...FOOD, ...Object.keys(l.f)])])
-        if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
+        if (KITCHEN.includes(k) && KITCHEN.every((x) => l.f[x])) continue;
+        else if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
           err(`phrases ${code}.f.${k}: unknown food word or empty`);
   // Words to show when unwell (src/help.js HP_FEEL): all eight, or none.
   const FEEL = ['hurt', 'fever', 'stomach', 'breath', 'allergy', 'ambulance', 'english', 'insured'];
   for (const [code, l] of Object.entries(ph.langs))
     if (l.h)
       for (const k of [...new Set([...FEEL, ...Object.keys(l.h)])])
-        if (!FEEL.includes(k) || typeof l.h[k] !== 'string' || !l.h[k])
+        if (!(FEEL.includes(k) || k === 'severe') || typeof l.h[k] !== 'string' || !l.h[k])
           err(`phrases ${code}.h.${k}: unknown feel word or empty`);
 }
 // How eating works (data/food.json, src/food.js): per country, ordering rows and diet levels.
@@ -413,6 +417,7 @@ for (const id of meta.cityOrder) {
     dishPhotos = await readJson('data/dish-photos.json'),
     ph = await readJson('data/phrases.json'),
     SPOT = ['chicken', 'pork', 'beef', 'fish', 'shell', 'veg', 'egg', 'spicy'],
+    TAGS = [...SPOT, 'peanut', 'nuts'],
     STEP_ICONS = ['coin', 'grid', 'receipt', 'card'],
     word = (w) =>
       Array.isArray(w) &&
@@ -441,7 +446,7 @@ for (const id of meta.cityOrder) {
         !d[2] ||
         d[2].length > 48 ||
         !Array.isArray(d[3]) ||
-        d[3].some((t) => !SPOT.includes(t))
+        d[3].some((t) => !TAGS.includes(t))
       )
         err(`menu ${k}: dish [local, latin, meaning <=48, tags] ${d[0]}`);
     // Each dish's own photo (scripts/dish-photos.mjs), saved locally with its credits.
@@ -480,7 +485,7 @@ for (const id of meta.cityOrder) {
           !d[2] ||
           d[2].length > 48 ||
           !Array.isArray(d[3]) ||
-          d[3].some((t) => !SPOT.includes(t)) ||
+          d[3].some((t) => !TAGS.includes(t)) ||
           !Array.isArray(d[4]) ||
           !d[4].length ||
           d[4].some((t) => !DIETS.includes(t))
@@ -503,6 +508,16 @@ for (const id of meta.cityOrder) {
         else if (!existsSync(path.join(root, ph.data)) || !ph.author || !ph.license || !ph.url)
           err(`menu ${k}: photo for ${d[1] || d[0]} needs a local file, author, licence and page`);
       }
+      // The same dish says the same nuts in both lists: a missing one could hurt someone.
+      for (const d of sf.dishes || []) {
+        const twin = (m.dishes || []).find((x) => x[0] === d[0]);
+        for (const n of ['peanut', 'nuts'])
+          if (twin && twin[3].includes(n) !== d[3].includes(n))
+            err(`menu ${k}: ${d[0]} ${n} in one list only`);
+      }
+      for (const d of [...(m.dishes || []), ...(sf.dishes || [])])
+        if (/peanut/i.test(d[2]) && !d[3].includes('peanut'))
+          err(`menu ${k}: ${d[0]} needs the peanut mark`);
       // Every diet has at least one dish, unless it is easy there.
       for (const dk of DIETS)
         if (
