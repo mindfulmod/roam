@@ -141,3 +141,33 @@ test('Nyepi: nobody goes out, so the day asks to be left empty', async () => {
   assert.equal(await page.locator('.hd-clash button').count(), 0);
   await done(page);
 });
+
+test('smaller cities: a monthly party on its own nights only, and both days of a two-day procession', async () => {
+  const phangan = (startDate) => ({ trip: ['koh-phangan'], days: { 'koh-phangan': 4 }, startDate });
+  let page = await trip(phangan('2027-02-20'));
+  let list = await cards(page);
+  assert.deepEqual(
+    list.map((t) => /(?<!the )Full Moon Party/.test(t)),
+    [false, false, true, false],
+  );
+  // Nights weeks apart read as nights, not as one festival of eleven months.
+  await page.evaluate(() => (location.hash = '#/city/koh-phangan?tab=arrival&card=events'));
+  await page.waitForSelector('#city-events');
+  assert.match(await page.locator('#city-events').innerText(), /next 22 Feb 2027/);
+  await done(page);
+  // Next year's nights are not out: said once in Ready to go, never on a day.
+  page = await trip(phangan('2028-02-08'));
+  list = await cards(page);
+  assert.ok(!list.some((t) => /(?<!the )Full Moon Party/.test(t)));
+  assert.match(
+    await page.evaluate(() => hdReadyRow().more),
+    /Full Moon Party.*2028 dates not out yet/s,
+  );
+  await done(page);
+  page = await trip({ trip: ['lima'], days: { lima: 3 }, startDate: '2027-10-17' });
+  assert.deepEqual(
+    (await cards(page)).map((t) => /Lord of Miracles/.test(t)),
+    [false, true, true],
+  );
+  await done(page);
+});

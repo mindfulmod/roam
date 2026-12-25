@@ -707,5 +707,72 @@
     }
   ],
   "enriched": "2026-11-27",
+  "events": [
+    {
+      "name": "Film Festival Rotterdam",
+      "local": "IFFR",
+      "months": [
+        1,
+        2
+      ],
+      "when": "Late January to early February",
+      "note": "New films from everywhere, in cinemas across the city.",
+      "url": "https://iffr.com/en",
+      "on": [
+        {
+          "from": "2027-01-28",
+          "to": "2027-02-07",
+          "what": "Film Festival Rotterdam",
+          "sub": "Screenings all day across the city"
+        }
+      ],
+      "usual": [
+        "01-22",
+        "02-10"
+      ]
+    },
+    {
+      "name": "North Sea Jazz",
+      "months": [
+        7
+      ],
+      "when": "Second weekend of July",
+      "note": "Three days and a dozen stages under one roof at Ahoy. Hotels fill early.",
+      "url": "https://www.northseajazz.com/en",
+      "on": [
+        {
+          "from": "2027-07-09",
+          "to": "2027-07-11",
+          "what": "North Sea Jazz",
+          "sub": "At Rotterdam Ahoy, ticket needed"
+        }
+      ],
+      "usual": [
+        "07-07",
+        "07-15"
+      ]
+    },
+    {
+      "name": "World Port Days",
+      "local": "Wereldhavendagen",
+      "months": [
+        9
+      ],
+      "when": "First weekend of September",
+      "note": "Climb aboard ships and tour Europe’s biggest port, mostly for free.",
+      "on": [
+        {
+          "from": "2027-09-03",
+          "to": "2027-09-05",
+          "what": "World Port Days",
+          "sub": "Ships and port tours, mostly free"
+        }
+      ],
+      "usual": [
+        "09-01",
+        "09-08"
+      ]
+    }
+  ],
   "wikidata": "Q34370"
 }

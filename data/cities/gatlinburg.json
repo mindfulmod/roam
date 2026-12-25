@@ -557,5 +557,30 @@
     }
   ],
   "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "Midnight parade",
+      "months": [
+        7
+      ],
+      "when": "Night of 3 July",
+      "note": "The first Independence Day parade in the country, just after midnight. Fireworks on the evening of the 4th.",
+      "url": "https://gatlinburg.com/events/annual-events/fourth-of-july/",
+      "on": [
+        {
+          "from": "07-03",
+          "to": "07-03",
+          "what": "Midnight parade",
+          "sub": "On the Parkway, just after midnight"
+        },
+        {
+          "from": "07-04",
+          "to": "07-04",
+          "what": "Fourth of July",
+          "sub": "Drones and fireworks in the evening"
+        }
+      ]
+    }
+  ],
   "wikidata": "Q464004"
 }
