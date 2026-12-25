@@ -73,7 +73,7 @@ test('every continent fits a small phone', async () => {
     state: HOME,
     viewport: { width: 320, height: 640 },
   });
-  await page.locator('[data-action="region"]').first().click();
+  await page.locator('.cont').first().click();
   const chips = page.locator('#region-chips .chip');
   for (let i = 1; i < (await chips.count()); i++) {
     await chips.nth(i).evaluate((el) => el.click());

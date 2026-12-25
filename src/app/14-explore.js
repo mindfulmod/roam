@@ -98,12 +98,18 @@ function renderExplore() {
   // Other ways to choose: under the month's ideas, and at the foot while you are on a trip.
   const on = back?.ph.k === 'on',
     ways = fresh ? '' : `<div class="home-more">${weekendLink()}${whereToLink()}</div>`;
+  // A picture of somewhere to dream about says where it is, and opens it.
+  const where =
+    hero.h1 === 'Where to next?' && validCity(hero.pic)
+      ? `<a class="hero-where" href="#/city/${hero.pic}">${icon('pin')}${esc(shortName(C[hero.pic]))}</a>`
+      : '';
   homeTicket = back?.ph.k === 'plan' || back?.ph.k === 'on';
   headerActive('explore');
   $('#app').innerHTML =
-    `<div class="wrap home${back ? ' hn-' + back.ph.k : ''}"><div class="home-cover"><section class="home-hero">${photoTag(hero.pic, '', false)}<div class="home-hero-copy"><h1>${esc(hero.h1)}</h1></div><span class="hero-credit">${photoCredit(hero.pic)}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${fresh ? '' : `<div class="home-cover-more">${coverMore}</div>`}</div>${
+    `<div class="wrap home${back ? ' hn-' + back.ph.k : ''}"><div class="home-cover"><section class="home-hero">${photoTag(hero.pic, '', false)}${where}<div class="home-hero-copy"><h1>${esc(hero.h1)}</h1></div><span class="hero-credit">${photoCredit(hero.pic)}</span></section><section class="doors"><div class="door door-search"><div class="searchbox hero-search">${icon('search')}<input type="search" id="browse-search" autocomplete="off" aria-label="Search cities, sights and dishes" placeholder="Search a city, sight or dish"></div><div class="suggest" id="search-suggest" role="listbox" hidden></div></div></section>${fresh ? '' : `<div class="home-cover-more">${coverMore}</div>`}</div>${
       fresh ? (hsBringHtml() || '') + again + homeStart(tile) : again
-    }${choosePill()}${feelSection(back ? hnTurn() : 0)}${on ? '' : ways}<div id="continents">${continents()}</div><div class="chips region-chips" id="region-chips">${['All', ...REGIONS].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
+    }${choosePill()}<div class="chips region-chips" id="region-chips">${['All', ...REGIONS].map((r) => `<button class="chip ${browseRegion === r ? 'active' : ''}" data-action="region" data-id="${r}">${r === 'All' ? 'Everywhere' : r}</button>`).join('')}</div><div class="browse-tools" id="browse">${monthPick()}<label class="sortpick pill-pick">${icon('sliders')}<select id="browse-sort" aria-label="Order of cities">${[
+      ['fresh', 'Fresh ideas'],
       ['tourism', 'Most loved'],
       ['arrivals', 'Most visited'],
       ['personal', 'Japan first'],
@@ -111,16 +117,24 @@ function renderExplore() {
       .map(([k, t]) => `<option value="${k}" ${browseSort === k ? 'selected' : ''}>${t}</option>`)
       .join(
         '',
-      )}</select></label></div><div id="browse-results"></div><div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${TEMPLATES.slice(
-      0,
-      6,
-    )
+      )}</select></label></div><div id="browse-results"></div>${feelSection(back ? hnTurn() : 0)}${on ? '' : ways}<div id="continents">${continents()}</div><div class="rowhead"><h2>Ready-made trips</h2><a href="#/trip" class="inline-link">See all ${icon('arrow')}</a></div><div class="hrow">${homeTrips()
+      .slice(0, 6)
       .map(
         (t) =>
           `<article class="tripteaser" data-action="template" data-id="${t.id}"><div class="starter-art">${photoTag(t.cities[0], '', true, true)}</div><div class="teaser-body"><div class="tag">${t.tag}</div><h3><button type="button" class="cardlink" aria-label="Plan ${esc(t.title)}">${t.title}</button></h3><p>${t.highlights}</p></div></article>`,
       )
       .join('')}</div>${on ? ways : ''}${footer()}</div>`;
   renderBrowse();
+}
+// Ready-made trips: those that suit the month ideas are for first, a different one each day.
+function homeTrips() {
+  const m = ideaMonth(),
+    n = TEMPLATES.length,
+    turn = freshDay() % n,
+    suits = (t) => t.cities.filter((id) => bestIn(C[id], m)).length / t.cities.length >= 0.5;
+  return [...TEMPLATES.slice(turn), ...TEMPLATES.slice(0, turn)].sort(
+    (a, b) => suits(b) - suits(a),
+  );
 }
 // The six continents as pictures: one tap opens all of a continent's cities. They stand in for a
 // row of cards each, which made home seven rows of the same thing. Once a continent is open (or a
@@ -149,6 +163,8 @@ function syncMonthChips() {
 const bestIn = (c, m) => c.bestMonths.includes(m);
 function browseOrder(list) {
   if (browseSort === 'personal') return list;
+  if (browseSort === 'fresh' && browseRegion !== 'All' && !browseQuery.trim())
+    return freshOrder(list);
   return [...list].sort((a, b) => (cityRanking(a)?.rank ?? 1e4) - (cityRanking(b)?.rank ?? 1e4));
 }
 // The city page opens on a saveable strip of its five most popular sights.
@@ -170,8 +186,11 @@ function cityGlance(c) {
 // A row stops at 20 cards, so home stays small; the full list is a grid (below).
 const GRID_STEP = 24;
 let gridShown = GRID_STEP;
-function cityRow(title, list, aside = '') {
-  return `<section class="cityrow"><div class="rowhead"><h2>${title}</h2>${aside}</div><div class="hrow">${list.slice(0, 20).map(cityCard).join('')}</div></section>`;
+function cityRow(title, list, aside = '', card = cityCard) {
+  return `<section class="cityrow"><div class="rowhead"><h2>${title}</h2>${aside}</div><div class="hrow">${list
+    .slice(0, 20)
+    .map((c) => card(c))
+    .join('')}</div></section>`;
 }
 // The full grid draws a page of cards at a time and adds the next page as you near the end.
 let gridWatch = null;
@@ -211,12 +230,21 @@ function renderBrowse() {
   const all = browseRegion === 'All' && !q;
   $('#continents').hidden = !all;
   $('#region-chips').hidden = all;
+  // The feels keep to the month picked above them, and step aside for a continent's own cities.
+  const feels = $('.home .feelrow');
+  if (feels) {
+    feels.hidden = !all;
+    if (all && Number(feels.dataset.m) !== ideaMonth()) feels.outerHTML = feelSection(feelTurn);
+  }
   if (all) {
     const top = list.filter((c) => cityRanking(c)).slice(0, 10);
     const m = budgetMonth(),
       best = m ? list.filter((c) => bestIn(c, m)) : [],
       quiet = best.filter((c) => 'LS'.includes(COSTS.seasons?.[c.id]?.[m - 1] || 'H'));
+    // Today's six first; the famous ones are one pick away, under Most loved.
+    const fresh = browseSort === 'fresh' ? freshRow() : '';
     el.innerHTML =
+      fresh +
       (m
         ? best.length
           ? cityRow(`At their best in ${MONTHS_LONG[m - 1]}`, best) +
@@ -224,13 +252,15 @@ function renderBrowse() {
           : `<p class="muted">No destination here lists ${MONTHS_LONG[m - 1]} among its best months.</p>`
         : '') +
       budgetHomeRow() +
-      (browseSort === 'personal'
-        ? cityRow('Japan first', list.slice(0, 10))
-        : cityRow(
-            browseSort === 'arrivals' ? 'Most visited in the world' : 'Most loved worldwide',
-            top,
-            `<button class="inline-link" data-action="ranking-method">Why this order?</button>`,
-          ));
+      (fresh
+        ? ''
+        : browseSort === 'personal'
+          ? cityRow('Japan first', list.slice(0, 10))
+          : cityRow(
+              browseSort === 'arrivals' ? 'Most visited in the world' : 'Most loved worldwide',
+              top,
+              `<button class="inline-link" data-action="ranking-method">Why this order?</button>`,
+            ));
     return;
   }
   const m = budgetMonth();

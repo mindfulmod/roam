@@ -162,6 +162,8 @@ for (const c of cities) {
 }
 for (const c of cities) {
   if (guide.cities[c.id]) c.guide = guide.cities[c.id];
+  // Canada advises against going (level 3 or 4): never offered as an idea (src/fresh.js).
+  if (guide.countries[c.country]?.advisory?.[0] >= 3) c.warned = 1;
   // Money at a glance (data/money.json, src/money.js): tipping, one money tip, sources.
   if (money.countries[c.country]) c.money = money.countries[c.country];
   // Getting in from the airport or station (data/arrival.json, src/arrive.js).
@@ -361,6 +363,8 @@ for (const c of cities) {
     ['autumn', seasons.autumn],
   ])
     if (from[c.id]) se[k] = from[c.id];
+  // Home says so up front (src/fresh.js), before a city's drawing is here.
+  if (seasons.bloom[c.id]) c.bl = seasons.bloom[c.id];
   if (seasons.noTrees.includes(c.id)) se.bare = 1;
   if (seasons.noSnow.includes(c.id)) se.mild = 1;
   if (seasons.noHeat.includes(c.id)) se.cool = 1;
