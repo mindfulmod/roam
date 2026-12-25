@@ -267,6 +267,9 @@ const TAP_OPENS = [
   'rs-open',
   'md-open',
   'pt-add',
+  'pt-word', // a word, a place or a photo on a trip you took
+  'pt-place',
+  'pt-photo-off',
   'fc-open',
   'fl-open', // the airport, step by step
   'bz-open', // work hours

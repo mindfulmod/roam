@@ -296,7 +296,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'pt-q') ptDraw();
 });
 document.addEventListener('change', (e) => {
-  if (e.target.matches?.('[data-pt-photos]')) ptPhotos(e.target);
+  if (e.target.matches?.('[data-pt-photos]')) withTap(() => ptPhotos(e.target));
 });
 document.addEventListener('paste', (e) => {
   if (e.target.id !== 'pt-q') return;
