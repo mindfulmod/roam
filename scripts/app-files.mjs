@@ -98,6 +98,7 @@ export const FEATURE_FILES = [
   'src/bigview.js',
   'src/hear.js',
   'src/calalert.js',
+  'src/calsheet.js',
   'src/keep.js',
   'src/homescreen.js',
   'src/advice.js',
@@ -289,6 +290,7 @@ export const TOWN_FILES = [
   'src/practical.js',
 ];
 export const OWN_FILES = [
+  'src/calsheet.js',
   'src/story.js',
   'src/social.js',
   'src/passport.js',

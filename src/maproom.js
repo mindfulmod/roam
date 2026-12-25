@@ -6,10 +6,16 @@
 // pick becomes a small stone; with no room for that either, the small stone stands beside its spot on
 // a stake. A pebble that others would cover, or a pick with no ground at all, waits until you zoom in.
 const MM_BESIDE = [24, 36, 48].flatMap((d) =>
-  [0, 180, -90, -45, -135, 45, 135, 90].map((a) => [
-    Math.round(d * Math.cos((a * Math.PI) / 180)),
-    Math.round(d * Math.sin((a * Math.PI) / 180)),
-  ]),
+  [
+    [1, 0],
+    [-1, 0],
+    [0, -1],
+    [0.7, -0.7],
+    [-0.7, -0.7],
+    [0.7, 0.7],
+    [-0.7, 0.7],
+    [0, 1],
+  ].map(([x, y]) => [x * d, y * d]),
 );
 function mmRoom() {
   if (!map || !mapMarkers) return;
@@ -57,7 +63,7 @@ function mmRoom() {
     el.classList.toggle('staked', Boolean(by));
     const [x, y] = by || [0, 0];
     el.style.cssText = by
-      ? `--x:${x}px;--y:${y}px;--far:${Math.round(Math.hypot(x, y))}px;--turn:${Math.round((Math.atan2(-y, -x) * 180) / Math.PI)}deg`
+      ? `--x:${x}px;--y:${y}px;--far:${Math.hypot(x, y)}px;--turn:${Math.atan2(-y, -x)}rad`
       : '';
     if (!lost) taken.push(own);
   }

@@ -181,11 +181,3 @@ function mmTrip(m, layer, ids, tap) {
   );
   return pts;
 }
-
-// What floats over the big map (its buttons, the search, the filters): names and landmarks keep clear.
-const mmBars = (m) =>
-  m === map
-    ? $$('.map-top .btn, .mapaside :is(.searchbox, #map-city, .chip), .map-citybar > *, #map-sheet')
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width)
-    : [];

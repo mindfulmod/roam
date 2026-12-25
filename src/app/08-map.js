@@ -448,6 +448,13 @@ function mapRoom() {
     paddingBottomRight: [96, (sheet?.height ? box.bottom - sheet.top : 140) + 30],
   };
 }
+// What floats over the big map (its buttons, the search, the filters): names and landmarks keep clear.
+const mmBars = (m) =>
+  m === map
+    ? $$('.map-top .btn, .mapaside :is(.searchbox, #map-city, .chip), .map-citybar > *, #map-sheet')
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width)
+    : [];
 // The view a city opens on. Its places often sit in one tight centre with a few far apart (Kyoto and
 // its hills): where one step closer still holds most of them and the best known, that is the view, and
 // the rest are a swipe away.
