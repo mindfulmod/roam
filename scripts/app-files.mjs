@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FEATURE_FILES = [
   'src/kit.js',
+  'src/mapmade.js',
   'src/budget.js',
   'src/theme.js',
   'src/share.js',
@@ -43,6 +44,7 @@ export const FEATURE_FILES = [
   'src/seasons.js',
   'src/skyline.js',
   'src/poster.js',
+  'src/sights.js',
   'src/posters.js',
   'src/year.js',
   'src/keepsake.js',
@@ -166,6 +168,7 @@ export const FEATURE_FILES = [
 export const CORE_FILES = [
   'src/kit.js',
   'src/foodfit.js',
+  'src/mapmade.js',
   'src/faces.js',
   'src/account.js',
   'src/triplog.js',
@@ -204,7 +207,6 @@ export const CORE_FILES = [
   'src/circuit.js',
   'src/drive.js',
   'src/gentle.js',
-  'src/entry.js',
   'src/money.js',
   'src/around.js',
   'src/jetlag.js',
@@ -269,7 +271,6 @@ export const TOWN_FILES = [
   'src/kids.js',
   'src/senior.js',
   'src/food.js',
-  'src/menu.js',
   'src/saveup.js',
   'src/taste.js',
   'src/words.js',
@@ -280,6 +281,7 @@ export const TOWN_FILES = [
   'src/wx.js',
   'src/fly.js',
   'src/torn.js',
+  'src/entry.js',
   'src/wherestay.js',
   'src/practical-fit.js',
   'src/practical.js',
@@ -296,6 +298,7 @@ export const OWN_FILES = [
   'src/delay.js',
   'src/compare.js',
   'src/bookread.js',
+  'src/menu.js',
   'src/paper.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];

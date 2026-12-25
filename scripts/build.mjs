@@ -1050,7 +1050,7 @@ const CSS_FILES = [
   ['src/insure.css', 'town'],
   ['src/athome.css', 'town'],
   ['src/food.css', 'town'],
-  ['src/menu.css', 'town'],
+  ['src/menu.css', 'own'],
   ['src/safe.css', 'town'],
   ['src/fair.css', 'town'],
   ['src/manners.css', 'town'],
@@ -1131,6 +1131,7 @@ const CSS_FILES = [
   ['src/bigtext.css', false],
   ['src/tripcalm.css', 'town'],
   ['src/safari.css', 'town'],
+  ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
   ['src/theme.css', false],
@@ -1190,8 +1191,23 @@ const cssHtml =
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline, the year under it and the trip posters are drawn only on some pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
-const SKY_SRC = ['src/seasons.js', 'src/skyline.js', 'src/year.js', 'src/poster.js'];
+const SKY_SRC = [
+  'src/seasons.js',
+  'src/skyline.js',
+  'src/year.js',
+  'src/poster.js',
+  'src/sights.js',
+];
 const skyJs = await squeezeJs((await Promise.all(SKY_SRC.map(read))).join('\n'));
+// The landmark each city is known by, for the map (src/mapmade.js): fetched the first time someone
+// zooms in on part of the world.
+const markOf = {};
+for (const [id, sky] of Object.entries(skylines)) {
+  const lead = (sky.m || []).find(([k]) => landmarks[k]);
+  if (lead) markOf[id] = landmarks[lead[0]];
+}
+const marksJson = JSON.stringify(markOf),
+  marksFile = single ? '' : `marks.${hash(marksJson)}.json`;
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // The picture and the book of a finished trip, and the postcard from today, in one file fetched
 // when one is made (keepsakeLoad in src/wrapup.js).
@@ -1328,6 +1344,7 @@ const js = [
   leafletJs,
   dataJs,
   `const SKY_FILE = ${JSON.stringify(skyFile)};`,
+  `const MARKS_FILE = ${single ? marksJson : JSON.stringify(marksFile)};`,
   `const KEEP_FILE = ${JSON.stringify(keepFile)};`,
   `const LEAFLET_FILE = ${JSON.stringify(leafletFile)};`,
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
@@ -1455,6 +1472,7 @@ if (single) {
   await writeFile(path.join(dist, 'index.html'), html);
   for (const [name, text] of files) await writeFile(path.join(dist, name), text);
   await writeFile(path.join(dist, skyFile), skyJs);
+  await writeFile(path.join(dist, marksFile), marksJson);
   await writeFile(path.join(dist, keepFile), keepJs);
   await writeFile(path.join(dist, worldFile[0]), worldFile[1]);
   await writeFile(path.join(dist, moreFile[0]), moreFile[1]);

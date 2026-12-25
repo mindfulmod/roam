@@ -133,6 +133,13 @@ function fdPeople(c) {
   return `<div class="chips fd-people" role="group" aria-label="Whose card">${also.length ? chip(0, 'Me') + also.map((_, i) => chip(i + 1, fdName(i + 1))).join('') : ''}${also.length < FD_ALSO_MAX ? `<button type="button" class="chip" data-action="fd-add" data-id="${id}">${icon('plus')} A friend’s card</button>` : ''}</div>`;
 }
 
+// Opens Read the menu (src/menu.js).
+function mnButton(c, cls = 'btn light small') {
+  return c.menu
+    ? `<button class="${cls}" data-action="menu" data-id="${c.id}">${icon('list')} Read the menu</button>`
+    : '';
+}
+
 // Pick once: diets set chips; chips can be changed one by one.
 function fdPickHtml(c) {
   const m = fdMine(fdWho),

@@ -38,12 +38,10 @@ function selectStayPoint(point, move = true) {
     address: point.address || '',
   };
   if (stayMarker) stayMap.removeLayer(stayMarker);
-  stayMarker = L.circleMarker([point.lat, point.lon], {
-    radius: 10,
-    color: '#fff',
-    weight: 3,
-    fillColor: '#e7764b',
-    fillOpacity: 1,
+  stayMarker = L.marker([point.lat, point.lon], {
+    title: 'Your stay',
+    keyboard: false,
+    icon: L.divIcon({ className: '', html: mmStay(), iconSize: [38, 38], iconAnchor: [19, 34] }),
   }).addTo(stayMap);
   if (move) stayMap.setView([point.lat, point.lon], Math.max(14, stayMap.getZoom()));
   $('#stay-lat').value = point.lat.toFixed(6);

@@ -142,6 +142,7 @@ test('every country has an ambulance number in the severe reaction steps', async
   );
   const of = Object.fromEntries(numbers);
   assert.deepEqual([of['South Korea'], of.Vietnam, of.Thailand], ['119', '115', '1669']);
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('hanoi'));
   await page.waitForSelector('.mn-sheet');
   const menu = await page.evaluate(() => document.querySelector('.mn-sheet').innerText);

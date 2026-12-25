@@ -91,6 +91,7 @@ test('two languages get tabs; a Latin-script country has marks only; English has
     hash: '#/city/marrakech?tab=arrival&card=all',
   });
   await page.waitForSelector('.eatcard');
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('marrakech'));
   await page.waitForSelector('.mn-sheet');
   assert.match(await page.textContent('.mn-spots'), /دجاج/);
@@ -100,6 +101,7 @@ test('two languages get tabs; a Latin-script country has marks only; English has
   assert.equal((await page.$$('.mn-dish')).length, 8);
   await page.goto(`${origin}/#/city/rome?tab=arrival&card=all`);
   await page.waitForSelector('.eatcard [data-action="menu"]');
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('rome'));
   await page.waitForSelector('.mn-sheet');
   assert.match(await page.textContent('.mn-spots'), /Maiale/);
@@ -123,6 +125,7 @@ test('safe picks: words to ask with and dishes to point at, per diet', async () 
   );
   await page.reload();
   await page.waitForSelector('.eatcard');
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('bangkok'));
   await page.waitForSelector('.mn-safe.on');
   // A vegetarian sees safe picks first, before the marks, with the words to ask.
@@ -175,12 +178,14 @@ test('safe picks: halal is a calm note where it is easy, dishes where it is not'
   );
   await page.reload();
   await page.waitForSelector('.eatcard');
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('istanbul'));
   await page.waitForSelector('.mn-safe.on');
   assert.match(await page.textContent('.mn-asks'), /Most food here is halal/);
   assert.equal((await page.$$('.mn-asks .mn-ask')).length, 0);
   await page.goto(`${origin}/#/city/tokyo?tab=arrival&card=all`);
   await page.waitForSelector('.eatcard');
+  await page.waitForFunction(() => ownDone);
   await page.evaluate(() => mnOpen('tokyo'));
   await page.waitForSelector('.mn-safe.on');
   assert.match(await page.textContent('.mn-ask'), /豚肉/);

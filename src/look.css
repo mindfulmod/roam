@@ -242,7 +242,8 @@ hr {
 /* City skylines (src/skyline.js): drawn, not photographed. "Paper cut" colours: the land and
    everyday buildings in layered warm orange tints, landmarks in charcoal, the orange sun and the
    painted road line. Every colour is a variable, so the whole set can be recoloured here. */
-.skyline-strip {
+.skyline-strip,
+.map-pin.sight {
   --sk-sun: #c8501f;
   --sk-l0: #f1dccd;
   --sk-l1: #e9c7ae;
@@ -359,7 +360,7 @@ hr {
     height: 124px;
   }
 }
-:root[data-theme='dark'] .skyline-strip {
+:root[data-theme='dark'] :is(.skyline-strip, .map-pin.sight) {
   --sk-l0: #2a211c;
   --sk-l1: #362820;
   --sk-back: #3d2d24;
@@ -374,7 +375,7 @@ hr {
   --sk-road: #3d3935;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .skyline-strip {
+  :root:not([data-theme='light']) :is(.skyline-strip, .map-pin.sight) {
     --sk-l0: #2a211c;
     --sk-l1: #362820;
     --sk-back: #3d2d24;

@@ -217,3 +217,6 @@ const LG_CATCH_DAY = 5; // Day 6, Kyoto: the day you build afterwards from photo
 // The mock is scripted around two Kyoto days, so it only opens on a story that has them.
 const logCan = (id) =>
   [LG_HERE_DAY, LG_CATCH_DAY].every((d) => STORIES[id]?.days[d]?.city === 'Kyoto');
+// The traveller's home country. With no home set the card speaks to Canadian passports and says so.
+const EN_FOR = 'Canada';
+const enHome = () => (typeof budgetOrigin === 'function' && budgetOrigin()?.country) || EN_FOR;

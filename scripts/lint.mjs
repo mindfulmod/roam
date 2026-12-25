@@ -35,7 +35,7 @@ const lint = (sourceType, extra) =>
   });
 
 // The app: one joined script. Leaflet (L), the data (DATA) and the names of the skyline and map
-// library files (SKY_FILE, KEEP_FILE, LEAFLET_FILE, LATE_FILE) come before it in the build.
+// library files (SKY_FILE, MARKS_FILE, KEEP_FILE, LEAFLET_FILE, LATE_FILE) come before it in the build.
 const files = await Promise.all(
   SCRIPT_FILES.map(async (f) => ({ f, text: await readFile(path.join(root, f), 'utf8') })),
 );
@@ -54,6 +54,7 @@ const [app] = await lint('script', {
   L: 'readonly',
   DATA: 'readonly',
   SKY_FILE: 'readonly',
+  MARKS_FILE: 'readonly',
   KEEP_FILE: 'readonly',
   LEAFLET_FILE: 'readonly',
   LATE_FILE: 'readonly',

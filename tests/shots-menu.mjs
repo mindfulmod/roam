@@ -21,6 +21,7 @@ for (const [w, h] of [
     });
     if (dark) await page.emulateMedia({ colorScheme: 'dark' });
     await page.waitForSelector('.eatcard');
+    await page.waitForFunction(() => ownDone);
     await page.evaluate(() => mnOpen('tokyo'));
     await page.waitForSelector('.mn-sheet');
     await page.screenshot({ path: `${out}/tokyo${sfx}.png` });
@@ -32,6 +33,7 @@ for (const [w, h] of [
       location.hash = '#/city/bangkok?tab=arrival&card=all';
     });
     await page.waitForSelector('#fd-h-bangkok', { state: 'attached' });
+    await page.waitForFunction(() => ownDone);
     await page.evaluate(() => mnOpen('bangkok'));
     await page.waitForSelector('.mn-sheet');
     await page.screenshot({ path: `${out}/bangkok-veg${sfx}.png` });

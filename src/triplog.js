@@ -245,7 +245,7 @@ function renderTripLog(day, params = null) {
     `<div class="story-timeline lg-panel" id="tl-panel"></div></div>${footer()}</div>`;
   const map = (TL.map = L.map('tl-map', {
     zoomControl: !isMobile(),
-    minZoom: 2,
+    minZoom: 1,
     maxZoom: 18,
     scrollWheelZoom: false,
   }));
@@ -446,8 +446,8 @@ function tlMap() {
     color = tlInk(),
     pts = list.map((s) => [s.lat, s.lon]);
   layer.clearLayers();
-  if (!TL.catch && TL.day === tlToday() && tlSoon()) return tlSoonMap(color);
-  if (pts.length > 1) L.polyline(pts, { color, weight: 3, opacity: 0.9 }).addTo(layer);
+  if (!TL.catch && TL.day === tlToday() && tlSoon()) return tlSoonMap();
+  if (pts.length > 1) mmRoad(pts, { color, bend: 0.06 }).addTo(layer);
   list.forEach((s, i) =>
     L.marker([s.lat, s.lon], {
       title: s.name,
@@ -481,36 +481,16 @@ function tlMap() {
     animate: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   });
 }
-// Before the trip the map shows the road ahead: the trip's cities in order, named, dashed between,
+// Before the trip the map shows the road ahead: the trip's cities in order, named, the road between them still on paper,
 // in place of a close-up of the first city with nothing on it.
-function tlSoonMap(color) {
+function tlSoonMap() {
   const { map, layer } = TL,
-    cities = S.trip.map((id) => C[id]).filter(Boolean),
-    pts = cities.map((c) => [c.lat, c.lon]);
-  if (!pts.length) return;
-  if (pts.length > 1)
-    L.polyline(pts, { color, weight: 3, opacity: 0.8, dashArray: '2 8' }).addTo(layer);
-  cities.forEach((c, i) =>
-    L.marker([c.lat, c.lon], {
-      title: c.name,
-      keyboard: false,
-      icon: L.divIcon({
-        className: '',
-        html: `<div class="st-pin tl-soon-pin" style="--day:${color}">${i + 1}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-      }),
-    }).addTo(layer),
-  );
-  // Names as layers of their own, so clearing the layer takes them too.
-  cities.forEach((c) =>
-    L.tooltip({ permanent: true, direction: 'right', offset: [14, 0], className: 'tl-soon-tip' })
-      .setLatLng([c.lat, c.lon])
-      .setContent(esc(c.name))
-      .addTo(layer),
-  );
-  if (pts.length === 1) return map.setView(pts[0], 10, { animate: false });
-  map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 10, animate: false });
+    ids = S.trip.filter((id) => C[id]);
+  if (!ids.length) return;
+  const pts = mmNear(ids.map((id) => [C[id].lat, C[id].lon]));
+  if (pts.length === 1) map.setView(pts[0], 10, { animate: false });
+  else map.fitBounds(pts, { padding: [50, 50], maxZoom: 10, animate: false });
+  mmTrip(map, layer, ids);
 }
 
 // Every change goes through here: snapshot, change, save, redraw, and offer to undo. On a shared

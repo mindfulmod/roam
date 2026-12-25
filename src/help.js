@@ -264,12 +264,14 @@ function helpOpen(cid) {
 // Signal comes and goes on a trip: swap the map links and the no-signal hint as it does.
 window.addEventListener('online', hpRedraw);
 window.addEventListener('offline', hpRedraw);
-// Flight late, bag lost (src/delay.js) and what goes on paper (src/paper.js) come with the last
+// Flight late, bag lost (src/delay.js) Read the menu (src/menu.js) and what goes on paper (src/paper.js) come with the last
 // script. A tap before that waits for it.
 document.addEventListener('click', (e) => {
   const b =
     !ownDone &&
-    e.target.closest?.('[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"]');
+    e.target.closest?.(
+      '[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"], [data-action="menu"]',
+    );
   if (b)
     loadOwn().then(
       () => b.click(),

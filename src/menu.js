@@ -124,12 +124,6 @@ function mnAllergyNote(allergic) {
   return `<p class="mn-note mn-care">${icon('shield')}<span><b>No mark doesn’t mean safe.</b> ${blind.length ? `We don’t mark ${esc(rdJoin(blind))}. ` : ''}Show your card for every dish.</span></p>`;
 }
 
-function mnButton(c, cls = 'btn light small') {
-  return c.menu
-    ? `<button class="${cls}" data-action="menu" data-id="${c.id}">${icon('list')} Read the menu</button>`
-    : '';
-}
-
 function mnHtml(c, code) {
   const m = c.menu,
     l = m.spot.find((x) => x.code === code) || m.spot[0],
