@@ -395,6 +395,19 @@ for (const c of cities) {
   for (const k of Object.keys(w)) if (w[k] == null) delete w[k];
   if (Object.keys(w).length) c.wx = w;
 }
+// Winter roads (data/winter-roads.json, src/winroads.js): the region's rules, the mountain parks'
+// over them, then the city's own words.
+const winterRoads = await readJson('data/winter-roads.json');
+for (const c of cities) {
+  const { park, ...own } = winterRoads.cities[c.id] || {};
+  if (own.in)
+    c.winter = {
+      checked: winterRoads.checked,
+      ...winterRoads.regions[own.in],
+      ...(park && winterRoads.parks),
+      ...own,
+    };
+}
 // Each city's time zone (data/tz.json, scripts/city-tz.mjs) for the body clock helper
 // (src/jetlag.js); home cities get theirs in costs below.
 const zones = await readJson('data/tz.json');
@@ -574,6 +587,7 @@ const CITY_DETAIL = [
   'stayAreas',
   'climate',
   'wx',
+  'winter',
   'tz',
   'journeys',
   'walk',
@@ -1105,6 +1119,7 @@ const CSS_FILES = [
   ['src/nownear.css', 'town'],
   ['src/pack.css', 'town'],
   ['src/wx.css', 'town'],
+  ['src/winroads.css', 'town'],
   ['src/jetlag.css', 'town'],
   ['src/crowd.css', 'town'],
   ['src/works.css', false],
@@ -1210,9 +1225,9 @@ for (const [id, sky] of Object.entries(skylines)) {
 const marksJson = JSON.stringify(markOf),
   marksFile = single ? '' : `marks.${hash(marksJson)}.json`;
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
-// The picture and the book of a finished trip, and the postcard from today, in one file fetched
-// when one is made (keepsakeLoad in src/wrapup.js).
-const KEEP_SRC = ['src/keepsake.js', 'src/postcard.js'];
+// The picture and the book of a finished trip, the postcard from today and the reader of a pasted
+// booking, in one file fetched when one is asked for (keepsakeLoad in src/wrapup.js).
+const KEEP_SRC = ['src/keepsake.js', 'src/postcard.js', 'src/bookread.js'];
 const keepJs = await squeezeJs((await Promise.all(KEEP_SRC.map(read))).join('\n'));
 const keepFile = single ? '' : `keepsake.${hash(keepJs)}.js`;
 // Leaflet, the map library, is only for map pages: the hosted build serves it as its own file

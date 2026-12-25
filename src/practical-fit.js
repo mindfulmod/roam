@@ -42,7 +42,7 @@ function fitExtras(c, now) {
     events: ms.some((m) => eventsIn(c, m).length),
     hol: off && off.days.length + off.seasons.length,
     high: hiLevel(hiCity(c) ?? 0) >= 1,
-    drive: dvCar(c) === 2,
+    drive: (dvCar(c) === 2 && c.country !== dvHome()) || wrMatters(c, ms),
     air: ms.some((m) => aqMonths(c)[m - 1]),
     beach: ms.length ? beaches && warm : beaches > 2,
     wild: wdList(c).length,

@@ -32,6 +32,7 @@ const RD_DUE = {
   insurance: 21,
   drive: 21,
   wheels: 45,
+  winroads: 45,
   lights: 45,
   medicine: 14,
   food: 45,
@@ -381,7 +382,8 @@ function rdItems() {
   const drive = dvReadyRow();
   if (drive) rows.push(drive);
   // Days out of town, by tour or in a rental car; dark evenings for the northern lights (src/winter.js).
-  rows.push(...[wnReadyRow(), lnReadyRow()].filter(Boolean));
+  // Winter tires, before the car is booked (src/winroads.js).
+  rows.push(...[wnReadyRow(), wrReadyRow(), lnReadyRow()].filter(Boolean));
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));
@@ -674,6 +676,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   // (src/holidays.js). A parade closes streets and starts early: worth more than the weather.
   put(true, 'lantern', 'Festival', hdFestHtml(here, date));
   put(h >= 15, 'lantern', 'Tomorrow', hdFestTomorrow(rdDayList()[i + 1]?.city, date));
+  // Winter roads before a drive, and the evening before (src/winroads.js).
+  put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
   if (!travel) {
     // A shut stop matters all day; beating the crowds only before they come.
     const shut = crTodayHtml(
@@ -696,8 +700,6 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
-    // Winter roads before a day out of town, and the evening before (src/winter.js).
-    put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     const foot = ezTodayHtml(here, d.items);
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', foot);
@@ -782,7 +784,7 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     );
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
-  // Winter roads tomorrow, and tonight's sky where the northern lights show (src/winter.js).
+  // Winter roads tomorrow (src/winroads.js), and tonight's northern lights sky (src/winter.js).
   put(eve, 'car', 'Roads', eve ? wnRoadHtml(here, rdDayList()[i + 1], tpShift(date, 1), true) : '');
   put(h >= 12, 'star', 'Northern lights', lnTodayHtml(here, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).
