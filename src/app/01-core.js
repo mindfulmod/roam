@@ -173,8 +173,9 @@ const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
 const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now'];
-// The calendar shows friends' trips and the passport's tiles as well, from your own pages' script.
-const ownDue = () => ownPage() || onPage() === 'calendar';
+// The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
+// where the saved places are too.
+const ownDue = () => ownPage() || ['calendar', 'saved'].includes(onPage());
 // Pages whose maps are small, or further down: they draw before the map library is here, and the
 // maps follow (withMap).
 const LATE_MAP_PAGES = [
@@ -189,6 +190,7 @@ const LATE_MAP_PAGES = [
   'signin',
   'budget',
   'guide',
+  'saved',
 ];
 const pageCodeDone = () =>
   (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
@@ -260,7 +262,6 @@ const TAP_OPENS = [
   'say-show',
   'say-here',
   'say-here-play',
-  'say-play',
   'food',
   'fd-edit',
   'rs-open',

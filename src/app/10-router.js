@@ -100,6 +100,7 @@ const LIGHT_PAGES = [
   'duel',
   'whereto',
   'guide',
+  'saved',
 ];
 // The light pages that need no places but those of their own cities either, so a first visit opens
 // them before loadPlaces is done (keep in step with placesFirst in src/first-look.js).
@@ -113,6 +114,7 @@ const placesDue = () =>
 const lightPage = () => {
   const [page, id] = location.hash.replace(/^#\/?/, '').split(/[/?]/);
   // A long trip's cities together are no lighter than everything.
+  if (page === 'saved' && savedCities().length > 10) return false;
   if (S.trip.length > 10 && !(OWN_PAGES.includes(page) && bkSignedIn())) return false;
   return (LIGHT_PAGES.includes(page) || OWN_PAGES.includes(page)) && (page !== 'compare' || !!id);
 };
@@ -121,7 +123,14 @@ const lightPage = () => {
 const tripDue = () => {
   const page = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   if (moreDone || (OWN_PAGES.includes(page) && bkSignedIn())) return [];
-  return S.trip.filter((id) => validCity(id) && !cityReady(id));
+  return [...S.trip, ...(page === 'saved' ? savedCities() : [])].filter(
+    (id) => validCity(id) && !cityReady(id),
+  );
+};
+// The cities the Saved page writes about: those of what you kept, or of the places it starts you with.
+const savedCities = () => {
+  const kept = [...S.saved.map((id) => P[id]), ...S.shops.map((id) => SHOPS[id])].filter(Boolean);
+  return [...new Set((kept.length ? kept : starterPlaces(4)).map((x) => x.cityId))];
 };
 function route() {
   const jump = tabJump;

@@ -93,6 +93,7 @@ async function open(clock, { voices = [EN, JA], tickets = [ticket()], more = {},
   );
   await page.reload();
   await page.waitForSelector('#nu .nu-big');
+  await page.waitForFunction(() => tapDone);
   return page;
 }
 const BTN = '[data-action="hr-say"]';

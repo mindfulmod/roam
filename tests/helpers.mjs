@@ -159,11 +159,15 @@ export async function openApp(
 // every page but home shows until the rest of the app's code and words arrive (route() in
 // 10-router.js). A fast machine has them before the first draw, a slow CI runner often does not,
 // so a test that only waited for "something in #app" raced the real page there.
-export async function drawn(page) {
+// What only a tap opens comes in a script after that (TAP_FILES in scripts/app-files.mjs), and a
+// tap waits for it. Tests tap and read in one breath, so it is asked for here; `taps: false` for one
+// that holds it back. What the app does before it is here: tests/speed.test.mjs.
+export async function drawn(page, { taps = true } = {}) {
   await page.waitForFunction(() => {
     const app = document.querySelector('#app');
     return app?.children.length > 0 && !app.querySelector('.skel-page');
   });
+  if (taps) await page.evaluate(() => typeof loadTap === 'function' && loadTap().catch(() => {}));
 }
 
 // Go to another screen of the single-page app and let it draw: at least 350 ms, as before, and

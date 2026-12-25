@@ -420,6 +420,38 @@ test('a sign-in that ran out while away still clears friends’ trips off the ph
   await page.context().close();
 });
 
+test('Saved opens with the cities it shows, before the words of all the others', async () => {
+  for (const [state, says] of [
+    [{}, /Start with one of these/],
+    [{ saved: ['tokyo-sensoji', 'paris-louvre'], trip: ['tokyo', 'rome'] }, /On your trip/],
+  ]) {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    await context.addInitScript(
+      (s) => localStorage.setItem('roam-atlas-v1', s),
+      JSON.stringify(state),
+    );
+    const page = await context.newPage(),
+      errors = [];
+    page.on('pageerror', (e) => errors.push(String(e.stack || e)));
+    let letWords;
+    const words = new Promise((r) => (letWords = r));
+    await page.route(/\/more\.[0-9a-f]+\.json/, (r) => words.then(() => r.continue()));
+    await page.goto(origin + '/#/saved');
+    await page.waitForSelector('.savedpage .placecard');
+    const text = () => page.textContent('.savedpage'),
+      early = await text();
+    assert.equal(await page.evaluate(() => moreDone), false, 'it waited for every city');
+    assert.match(early, says);
+    assert.doesNotMatch(early, /undefined|NaN/);
+    letWords();
+    await page.waitForFunction(() => moreDone);
+    await page.evaluate(() => renderSaved());
+    assert.equal(await text(), early);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});
+
 test('signed in, home opens on your trip before the words of every city', async () => {
   // The trip on this phone: its own cities come first, the others after.
   const own = await signedIn('#/');

@@ -144,7 +144,10 @@ function poTag(spec, shape, or = '', named = true) {
   if (url) poLast.set(slot, url);
   else {
     poAsks.set(key, { spec, shape, slot, or });
-    poTimer ||= setTimeout(poFill, 60);
+    // Turning a new poster into a picture takes a phone a moment: only once the page is at rest.
+    poTimer ||= window.requestIdleCallback
+      ? requestIdleCallback(poFill, { timeout: 1200 })
+      : setTimeout(poFill, 300);
   }
   const src = url || poLast.get(slot);
   return `<img class="poster po-${shape}${src ? '' : ' po-wait'}" src="${src || PO_BLANK}"${url ? '' : ` data-poster="${key}"`} alt="${named ? esc(poWords(spec)) : ''}" width="${PO_SHAPES[shape][0]}" height="${PO_SHAPES[shape][1]}" decoding="async">`;
