@@ -113,7 +113,7 @@
           "period": "202512-202611",
           "title": "Peak 2 Peak Gondola",
           "url": "https://en.wikipedia.org/wiki/Peak_2_Peak_Gondola",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q2065813"
@@ -168,7 +168,7 @@
           "period": "202512-202611",
           "title": "Whistler Blackcomb",
           "url": "https://en.wikipedia.org/wiki/Whistler_Blackcomb",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q1206060"
@@ -223,7 +223,7 @@
           "period": "202512-202611",
           "title": "Alta Lake (British Columbia)",
           "url": "https://en.wikipedia.org/wiki/Alta_Lake_(British_Columbia)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q280042"
@@ -279,7 +279,7 @@
           "period": "202512-202611",
           "title": "Garibaldi Lake",
           "url": "https://en.wikipedia.org/wiki/Garibaldi_Lake",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q316730"
@@ -335,7 +335,7 @@
           "period": "202512-202611",
           "title": "Sea to Sky Gondola",
           "url": "https://en.wikipedia.org/wiki/Sea_to_Sky_Gondola",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q120484727"
@@ -390,8 +390,8 @@
       "id": "whistler-audain",
       "name": "Audain Art Museum",
       "kind": "see",
-      "lat": 50.1172,
-      "lon": -122.9519,
+      "lat": 50.1179,
+      "lon": -122.9531,
       "wiki": "Audain Art Museum",
       "summary": "British Columbia's art in a long, dark house raised above the forest floor, from old Northwest Coast masks to Emily Carr.",
       "expect": "Closed on Tuesdays and Wednesdays. Open from 11 am.",
@@ -432,14 +432,23 @@
         "Closed on Tuesdays and Wednesdays. Open from 11 am.",
         "Take your time in the Northwest Coast rooms before the newer art."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 2120,
+          "period": "202512-202611",
+          "title": "Audain Art Museum",
+          "url": "https://en.wikipedia.org/wiki/Audain_Art_Museum",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q21993250"
     },
     {
       "id": "whistler-slcc",
       "name": "Squamish Lil'wat Cultural Centre",
       "kind": "see",
-      "lat": 50.1187,
-      "lon": -122.9489,
+      "lat": 50.11878,
+      "lon": -122.94743,
       "wiki": "Squamish Lil'wat Cultural Centre",
       "summary": "The Squamish and Lil'wat Nations tell their own stories here, among carved canoes, woven wool and house posts.",
       "expect": "Closed on Mondays. Hours and prices change with the season, so check first.",
@@ -479,15 +488,14 @@
       "tradeoffs": [
         "Closed on Mondays. Hours and prices change with the season, so check first.",
         "Join a guided tour: they are led by Nation members and leave through the day."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "whistler-scandinave",
       "name": "Scandinave Spa Whistler",
       "kind": "see",
-      "lat": 50.1406,
-      "lon": -122.9527,
+      "lat": 50.13604,
+      "lon": -122.94794,
       "wiki": "Sauna",
       "summary": "Hot pools, saunas and cold plunges among snowy trees, where nobody talks above a whisper.",
       "expect": "Dear, and silent by rule: phones stay in the locker. Book a time ahead.",
@@ -528,7 +536,6 @@
         "Dear, and silent by rule: phones stay in the locker. Book a time ahead.",
         "Monday to Thursday costs least. Go round three times: hot, cold, rest."
       ],
-      "pinApproximate": true,
       "noReadership": true
     },
     {
@@ -801,6 +808,6 @@
       }
     }
   ],
-  "enriched": "2026-11-21",
+  "enriched": "2026-12-25",
   "wikidata": "Q203122"
 }
