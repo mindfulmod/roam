@@ -126,7 +126,7 @@
           "period": "202512-202611",
           "title": "Gornergrat",
           "url": "https://en.wikipedia.org/wiki/Gornergrat",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q666796"
@@ -183,7 +183,7 @@
           "period": "202512-202611",
           "title": "Klein Matterhorn",
           "url": "https://en.wikipedia.org/wiki/Klein_Matterhorn",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q675446",
@@ -290,7 +290,7 @@
           "period": "202512-202611",
           "title": "Riffelsee",
           "url": "https://en.wikipedia.org/wiki/Riffelsee",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q672967"
@@ -345,7 +345,7 @@
           "period": "202512-202611",
           "title": "Matterhorn Museum",
           "url": "https://en.wikipedia.org/wiki/Matterhorn_Museum",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "wikidata": "Q15251785"
@@ -447,8 +447,8 @@
       "id": "zermatt-skiing",
       "name": "Skiing below the Matterhorn",
       "kind": "see",
-      "lat": 46.0243,
-      "lon": 7.7531,
+      "lat": 46.02194,
+      "lon": 7.7975,
       "wiki": "Unterrothorn",
       "summary": "Long, high runs with the Matterhorn beside you, and lunch in a wooden hut on the way down.",
       "expect": "Dear, and the last run can be crowded. Skiing over to Italy needs the bigger pass.",
@@ -489,7 +489,15 @@
         "Dear, and the last run can be crowded. Skiing over to Italy needs the bigger pass.",
         "Begin at Sunnegga for easy runs in the morning sun."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1014,
+          "period": "202512-202611",
+          "title": "Unterrothorn",
+          "url": "https://en.wikipedia.org/wiki/Unterrothorn",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "zermatt-zer-raclette",
@@ -664,6 +672,6 @@
       }
     }
   ],
-  "enriched": "2026-11-21",
+  "enriched": "2026-12-25",
   "wikidata": "Q27494"
 }

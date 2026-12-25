@@ -129,7 +129,7 @@
           "period": "202512-202611",
           "title": "Lake Louise (Alberta)",
           "url": "https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -199,7 +199,7 @@
           "period": "202512-202611",
           "title": "Moraine Lake",
           "url": "https://en.wikipedia.org/wiki/Moraine_Lake",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -255,7 +255,7 @@
           "period": "202512-202611",
           "title": "Sulphur Mountain (Alberta)",
           "url": "https://en.wikipedia.org/wiki/Sulphur_Mountain_(Alberta)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -311,7 +311,7 @@
           "period": "202512-202611",
           "title": "Johnston Creek (Alberta)",
           "url": "https://en.wikipedia.org/wiki/Johnston_Creek_(Alberta)",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -370,7 +370,7 @@
           "period": "202512-202611",
           "title": "Alberta Highway 93",
           "url": "https://en.wikipedia.org/wiki/Alberta_Highway_93",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -425,7 +425,7 @@
           "period": "202512-202611",
           "title": "Banff Upper Hot Springs",
           "url": "https://en.wikipedia.org/wiki/Banff_Upper_Hot_Springs",
-          "checked": "2026-12-21"
+          "checked": "2026-12-25"
         }
       },
       "review": {
@@ -437,8 +437,8 @@
       "id": "banff-skiing",
       "name": "Skiing Lake Louise and Sunshine",
       "kind": "see",
-      "lat": 51.4419,
-      "lon": -116.1622,
+      "lat": 51.44194,
+      "lon": -116.16056,
       "wiki": "Lake Louise Ski Resort",
       "summary": "Two big ski areas and a small one in the national park, with open slopes and some of the longest seasons in Canada.",
       "expect": "None is in town: Lake Louise is about 45 minutes by bus. It can be bitterly cold.",
@@ -479,7 +479,16 @@
         "None is in town: Lake Louise is about 45 minutes by bus. It can be bitterly cold.",
         "A SkiBig3 ticket covers all three areas and the bus from Banff."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 11829,
+          "period": "202512-202611",
+          "title": "Lake Louise Ski Resort",
+          "url": "https://en.wikipedia.org/wiki/Lake_Louise_Ski_Resort",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q13231225"
     },
     {
       "id": "banff-park-distillery",
@@ -654,6 +663,6 @@
       }
     }
   ],
-  "enriched": "2026-11-15",
+  "enriched": "2026-12-25",
   "wikidata": "Q58337"
 }
