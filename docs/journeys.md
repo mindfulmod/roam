@@ -64,7 +64,7 @@ Look again each year:
 
 ## The Buddhist circuit
 
-`#/journey/buddha` (`src/circuit.js`, `data/buddha.json`, kept in Bodh Gaya's city file; state
+`#/journey/buddha` (`src/circuit.js`, its page in `src/circuitpage.js`, `data/buddha.json`, kept in Bodh Gaya's city file; state
 `tr-buddha`). Each stage is a holy place in its own city, so the plan is a whole route.
 
 - India comes before Nepal, because India's e-Visa lets you leave by land at Sunauli but not come in.

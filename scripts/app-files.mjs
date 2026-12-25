@@ -130,6 +130,7 @@ export const FEATURE_FILES = [
   'src/journey.js',
   'src/walks.js',
   'src/circuit.js',
+  'src/circuitpage.js',
   'src/sun.js',
   'src/pollen.js',
   'src/tummy.js',
@@ -380,6 +381,7 @@ export const TAP_FILES = [
   'src/fly.js',
   'src/baby.js',
   'src/skisheet.js',
+  'src/circuitpage.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

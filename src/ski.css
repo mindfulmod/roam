@@ -147,8 +147,7 @@
   gap: 4px 18px;
   margin: 0;
 }
-.sw-links a,
-.sw-book a {
+.sw-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -162,92 +161,6 @@
 }
 .sw-say small {
   display: block;
-  color: var(--muted);
-  font-size: 13px;
-}
-/* The sheet. */
-.sw-who,
-.sw-book {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0 18px;
-  padding: 0;
-  list-style: none;
-}
-.sw-who li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-}
-.sw-who li > span:nth-of-type(1) {
-  flex: 1;
-}
-.sw-n {
-  width: 124px;
-  text-align: center;
-}
-.sw-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-.sw-day {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  min-height: 60px;
-  padding: 8px 2px;
-  border: 0;
-  border-bottom: 3px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  background: none;
-  color: var(--ink);
-  font-size: 14px;
-}
-.sw-day small {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.sw-day b {
-  font-weight: 500;
-}
-.sw-day[aria-pressed='true'] {
-  border-bottom-color: var(--teal-fill);
-}
-.sw-day[aria-pressed='true'] b {
-  font-weight: 700;
-}
-.sw-day[aria-pressed='false'] .sw-mark {
-  opacity: 0.55;
-}
-.sw-sheet h3 {
-  margin: 18px 0 4px;
-}
-.sw-book {
-  gap: 14px;
-}
-.sw-book li {
-  display: flex;
-  gap: 12px;
-}
-.sw-book li > .icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-}
-.sw-book em {
-  display: block;
-  font-size: 15px;
-  font-style: normal;
-}
-.sw-book small {
-  display: block;
-  color: var(--muted);
-  font-size: 14px;
-}
-.sw-fine {
   color: var(--muted);
   font-size: 13px;
 }

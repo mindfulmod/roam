@@ -184,7 +184,6 @@ const IS_ACTS = [
       'banff-skiing',
       'zermatt-skiing',
       'chamonix-skiing',
-      'wanaka-wan-cardrona',
     ],
   },
   {

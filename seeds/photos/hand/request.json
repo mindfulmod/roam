@@ -1,40 +1,55 @@
 {
-  "candidates": [
-    "whistler-audain",
-    "whistler-slcc",
-    "whistler-scandinave",
-    "whistler-tube-park",
-    "whistler-lost-lake-snow",
-    "banff-skiing",
-    "zermatt-skiing",
-    "chamonix-skiing",
-    "whistler-wh-skiing"
-  ],
+  "candidates": ["whistler-scandinave", "whistler-lost-lake-snow", "zermatt-skiing"],
   "queries": {
-    "whistler-audain": ["Audain Art Museum", "cat:Audain Art Museum"],
-    "whistler-slcc": ["Squamish Lil'wat Cultural Centre", "cat:Squamish Lil'wat Cultural Centre"],
     "whistler-scandinave": [
-      "Scandinave Spa Whistler",
-      "outdoor hot tub snow spa",
-      "thermal pool winter steam snow"
+      "cat:Outdoor hot tubs",
+      "cat:Scandinave Spa",
+      "hot spring pool snow steam winter forest"
     ],
-    "whistler-tube-park": ["Whistler tube park", "snow tubing hill", "tubing park snow lanes"],
     "whistler-lost-lake-snow": [
-      "Lost Lake Whistler winter",
-      "Lost Lake Whistler snow",
-      "snowshoeing forest British Columbia"
-    ],
-    "banff-skiing": [
-      "Lake Louise Ski Resort skiing",
-      "Sunshine Village ski Banff",
-      "skiers Lake Louise ski area"
+      "snowshoe trail forest Canada winter",
+      "cat:Snowshoeing in Canada",
+      "cat:Winter in Whistler, British Columbia"
     ],
     "zermatt-skiing": [
-      "skiing Zermatt Matterhorn piste",
-      "Sunnegga ski piste Matterhorn",
-      "skiers Zermatt"
-    ],
-    "chamonix-skiing": ["Grands Montets ski", "skiing Chamonix piste", "Brévent Flégère ski"],
-    "whistler-wh-skiing": ["skiing Whistler Blackcomb", "Whistler Blackcomb skiers"]
+      "cat:Skiing in Zermatt",
+      "cat:Ski areas in Zermatt",
+      "Zermatt Skigebiet Winter Piste"
+    ]
+  },
+  "quick": true,
+  "handOnly": true,
+  "picks": {
+    "whistler-slcc": {
+      "file": "Whistler, British Columbia, Canada (20806337716).jpg"
+    },
+    "whistler-tube-park": {
+      "file": "Whistler Blackcomb Tube Park (6871988772).jpg"
+    },
+    "banff-skiing": {
+      "file": "Skier at Lake Louise Ski Resort.jpg"
+    },
+    "chamonix-skiing": {
+      "file": "Chamonix skiing.jpg"
+    },
+    "zermatt-skiing": {
+      "file": "GGB Bhe 2-4 Gornergrat.jpg",
+      "caption": "The Matterhorn from the Gornergrat line"
+    },
+    "whistler-wh-skiing": {
+      "file": "Upper portion of Blackcomb from Whistler (16152555252).jpg"
+    },
+    "whistler-scandinave": {
+      "file": "Sauna of the spa at Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+      "context": true,
+      "caption": "A wood sauna",
+      "note": "A sauna elsewhere"
+    },
+    "whistler-lost-lake-snow": {
+      "file": "Lost Lake Esker on Ice Age Trail Medford Wisconsin.jpg",
+      "context": true,
+      "caption": "Snowy woods",
+      "note": "Snowy woods elsewhere"
+    }
   }
 }

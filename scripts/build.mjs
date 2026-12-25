@@ -1186,6 +1186,7 @@ const CSS_FILES = [
   ['src/changesheet.css', 'tap'],
   ['src/safari.css', 'town'],
   ['src/ski.css', 'town'],
+  ['src/skisheet.css', 'tap'],
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
