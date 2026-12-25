@@ -133,6 +133,22 @@ test('Japan: the wheelchair seat, and no waiting time made up where the railway 
   assert.deepEqual(move.errors, []);
 });
 
+test('Bangkok, Taipei, Istanbul: what no official page confirms is said, and the ride back is asked in time', async () => {
+  const trip = {
+    ...TRIP,
+    trip: ['taipei', 'bangkok', 'istanbul'],
+    days: { taipei: 3, bangkok: 3, istanbul: 3 },
+  };
+  const page = await open(trip, '#/trip', '2027-02-01T10:00:00-05:00');
+  const cards = await page.evaluate(() => S.trip.map((id) => whCityHtml(C[id])));
+  assert.match(cards[0], /a lift at every station[\s\S]*tel:\+88624128333/);
+  assert.match(cards[1], /couldn’t confirm a lift at every station[\s\S]*Don’t count on one/);
+  assert.match(cards[2], /1 hour before[\s\S]*couldn’t confirm a taxi/);
+  // The wheelchair bus back to the airport needs a call, so it comes up before the last day.
+  assert.match(await page.evaluate(() => whFlyRow().more), /ask at least 6 h before/);
+  assert.deepEqual(page.errors, []);
+});
+
 test('Say it: a way in with no steps leads, in the big view too', async () => {
   const page = await open(TRIP, '#/city/paris', '2027-02-01T10:00:00-05:00');
   const first = await page.evaluate(

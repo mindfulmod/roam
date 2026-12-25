@@ -48,7 +48,9 @@ test('legs card lists Istanbul sights by their way in; day plan marks only when 
   await page.waitForSelector('#qg-legs .wc-fold');
   const folds = await page.$$eval('#qg-legs .wc-fold summary', (l) => l.map((s) => s.textContent));
   assert.ok(folds.some((t) => /Steps at the way in \(\d+\)/.test(t)));
-  assert.match(await page.textContent('#qg-legs .wc-fine'), /OpenStreetMap/);
+  // The city's own rides have a source line too (src/chair.js); the sights' one names the mappers.
+  const fine = await page.locator('#qg-legs .wc-fine').allTextContents();
+  assert.ok(fine.some((t) => /OpenStreetMap/.test(t)));
   await page.goto(origin + '/#/trip');
   await page.waitForSelector('.day-stop', { state: 'attached' });
   assert.equal(await page.locator('.wc-pill').count(), 0);
