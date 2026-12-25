@@ -119,10 +119,10 @@ test('the hosted files are squeezed, and the page is not held up by its own down
         'utf8',
       ),
     kB = (t) => Math.round(zlib.gzipSync(t).length / 1024);
-  const [html, app, late, town, own] = await Promise.all(
-    ['index.html', 'app.', 'late.', 'town.', 'own.'].map(file),
+  const [html, app, late, town, own, tap] = await Promise.all(
+    ['index.html', 'app.', 'late.', 'town.', 'own.', 'tap.'].map(file),
   );
-  for (const [name, text] of Object.entries({ app, late, town, own }))
+  for (const [name, text] of Object.entries({ app, late, town, own, tap }))
     assert.ok(!/^\s*\/\/ /m.test(text), `${name}.js still has its comments`);
   // Everything a first visit needs before it shows. Growing past these is a choice to make on
   // purpose: first see whether the new code or styles can wait (LATE_FILES, CSS_FILES).
@@ -544,6 +544,10 @@ test('each page opens on its own share of the code', async () => {
       ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/journey/hajj'],
     ],
     ['town', ['#/feed', '#/me', '#/story/japan-sample', '#/account']],
+    [
+      'tap',
+      ['#/city/kyoto', '#/city/kyoto?tab=arrival', '#/trip', '#/map/kyoto', '#/feed', '#/me', '#/'],
+    ],
     ['leaflet', ['#/city/kyoto?tab=arrival', '#/trip', '#/feed']],
   ])
     for (const hash of hashes) {
@@ -557,7 +561,7 @@ test('each page opens on its own share of the code', async () => {
       );
       assert.equal(
         await page.evaluate(
-          (s) => ({ own: ownDone, town: codeDone, leaflet: mapHere() })[s],
+          (s) => ({ own: ownDone, tap: tapDone, town: codeDone, leaflet: mapHere() })[s],
           script,
         ),
         false,
@@ -566,10 +570,30 @@ test('each page opens on its own share of the code', async () => {
       assert.doesNotMatch(await page.innerText('#app'), /undefined/);
       // The rest arrives and changes nothing that went wrong before.
       letGo();
-      await page.waitForFunction(() => codeDone && ownDone && mapHere());
+      await page.waitForFunction(() => codeDone && ownDone && tapDone && mapHere());
       assert.deepEqual(page.errors, [], hash);
       await page.close();
     }
+});
+
+test('a sheet tapped before the last script is here opens once it is', async () => {
+  for (const [hash, action, sheet] of [
+    ['#/city/tokyo?tab=arrival&card=all', 'say', '.say-sheet'],
+    ['#/city/tokyo?tab=arrival&card=all', 'food', '.fd-card, .fd-pick'],
+    ['#/account', 'fc-open', '.fc-pick'],
+  ]) {
+    const { page, letGo } = await heldPage(hash, 'tap');
+    const button = `#app [data-action="${action}"]`;
+    await page.waitForSelector(button, { state: 'attached' });
+    await page.waitForFunction(() => codeDone);
+    await page.$eval(button, (b) => b.click());
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator('.modal').count(), 0, action);
+    letGo();
+    await page.waitForSelector(`.modal :is(${sheet})`);
+    assert.deepEqual(page.errors, [], action);
+    await page.close();
+  }
 });
 
 test('a tap made before all the code is here waits for it, and then happens once', async () => {

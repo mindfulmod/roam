@@ -95,10 +95,12 @@ let moreDone = !DATA.moreFile,
   wordsCame;
 const wordsHere = new Promise((r) => (wordsCame = r));
 if (moreDone) wordsCame();
-// The rest of the code is three scripts (scripts/app-files.mjs): what most pages share, what
-// cities and trips use (codeDone once both are here), and your own pages (ownDone).
+// The rest of the code is four scripts (scripts/app-files.mjs): what most pages share, what cities
+// and trips use (codeDone once both are here), your own pages (ownDone), and what only a tap or a
+// few rarer pages need (tapDone).
 let coreDone = moreDone,
-  ownDone = moreDone;
+  ownDone = moreDone,
+  tapDone = moreDone;
 const codeJobs = {};
 function codeJob(name, done, ...parts) {
   if (!codeJobs[name] || codeJobs[name].failed) {
@@ -111,7 +113,7 @@ function codeJob(name, done, ...parts) {
   return codeJobs[name].p;
 }
 // Asked for together, and run in the order they were asked for, whichever comes first: the other
-// two may use the shared one as they start.
+// ones may use the shared one as they start.
 const loadCore = () =>
   coreDone
     ? Promise.resolve()
@@ -146,13 +148,33 @@ const loadOwn = () =>
         loadCore,
         () => scriptLoad(OWN_FILE, true),
       );
+const loadTap = () =>
+  tapDone
+    ? Promise.resolve()
+    : codeJob(
+        'tap',
+        () => {
+          tapDone = true;
+        },
+        loadCore,
+        () => scriptLoad(TAP_FILE, true),
+      );
+// A tap on something in the last script: at once when it is here, else as soon as it is.
+const withTap = (run) =>
+  tapDone
+    ? run()
+    : void loadTap()
+        .then(run)
+        .catch(() => loadToast());
 // Feed, profiles, stories and signing in draw without the code of cities and trips. Signed in, the
 // first four hold only what friends wrote and place names; signed out, the sample carries its own words.
 const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
-// Of the light pages, those that use both.
-const BOTH_PAGES = ['duel', 'whereto', 'calendar', 'compare'];
+// Of the light pages, those whose own code is in the last script (they use the town's too).
+const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now'];
+// The calendar shows friends' trips and the passport's tiles as well, from your own pages' script.
+const ownDue = () => ownPage() || onPage() === 'calendar';
 // Pages whose maps are small, or further down: they draw before the map library is here, and the
 // maps follow (withMap).
 const LATE_MAP_PAGES = [
@@ -170,11 +192,13 @@ const LATE_MAP_PAGES = [
 ];
 const pageCodeDone = () =>
   (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
-  (ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage())));
+  (ownDone || !ownDue()) &&
+  (ownPage() || (codeDone && (tapDone || !TAP_PAGES.includes(onPage()))));
 const loadPageCode = () =>
   Promise.all([
-    ownPage() ? loadOwn() : loadCode(),
-    BOTH_PAGES.includes(onPage()) ? loadOwn() : null,
+    ownPage() ? null : loadCode(),
+    ownDue() ? loadOwn() : null,
+    TAP_PAGES.includes(onPage()) ? loadTap() : null,
     LATE_MAP_PAGES.includes(onPage()) ? null : leafletLoad(),
   ]);
 // On a page of your own a tap may open a place or a trip, so one made in the moment before that code
@@ -220,6 +244,42 @@ for (const type of ['click', 'submit', 'change'])
     },
     true,
   );
+// What opens something in the last script, by its action: a tap made before that script is here waits
+// for it, and then happens.
+const TAP_OPENS = [
+  'dl-open', // flight late, bag lost
+  'pb-paper',
+  'print',
+  'menu',
+  'ca-open',
+  'cl-hand',
+  'cf-open', // paste a booking
+  'wr-shut',
+  'wx-open',
+  'say',
+  'say-show',
+  'say-here',
+  'say-here-play',
+  'say-play',
+  'food',
+  'fd-edit',
+  'rs-open',
+  'md-open',
+  'pt-add',
+  'fc-open',
+]
+  .map((a) => `[data-action="${a}"]`)
+  .join();
+window.addEventListener(
+  'click',
+  (e) => {
+    const b = coreDone && !tapDone && e.target.closest?.(TAP_OPENS);
+    if (!b) return;
+    e.stopImmediatePropagation();
+    withTap(() => b.click());
+  },
+  true,
+);
 // The rest of the words, once the page someone came for is drawn and nothing more is due for it.
 function loadMoreSoon() {
   if (moreDone || moreJob) return;
@@ -259,7 +319,8 @@ function loadMore() {
     // Any page that needs the code sooner asks for it itself (loadCode).
     const places = loadPlaces(),
       drawn = lightPage(),
-      code = (drawn ? places.catch(() => {}).then(loadCode) : loadCode()).then(loadOwn),
+      rest = () => Promise.all([loadCode(), loadOwn(), loadTap()]),
+      code = drawn ? places.catch(() => {}).then(rest) : rest(),
       maps = drawn ? code.then(leafletLoad) : leafletLoad();
     job.p = Promise.all([
       // High priority: every page but home waits on these, so they go ahead of the home photos.

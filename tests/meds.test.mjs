@@ -124,6 +124,7 @@ test('Pill times: 8:00 at home in Toronto is 21:00 in Tokyo; Today leads before 
   await page.reload();
   await ready(page);
   await page.evaluate(() => localStorage.setItem('tr-home-tz', 'America/Toronto'));
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => mdOpen());
   await page.click('.md-fold summary');
   await page.fill('#md-pill', '08:00');

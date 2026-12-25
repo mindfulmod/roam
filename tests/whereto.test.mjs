@@ -110,6 +110,7 @@ test('pick together: limits hold for everyone, and nobody is named', async () =>
     state: { budget: { origin: 'toronto' } },
   });
   await page.waitForSelector('.wt-start');
+  await page.waitForFunction(() => tapDone);
   const r = await page.evaluate(() => {
     const p = (moods, cap = 0, skips = [], places = []) => ({ moods, cap, skips, places }),
       run = (days, month, all) => {

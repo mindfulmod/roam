@@ -74,6 +74,7 @@ test('"nut allergy" opens the food card, and Enter does not shut it again', asyn
 
 test('the cards name cashews, halal meat and a clean pan in the local words', async () => {
   const page = await phone(TWO);
+  await page.waitForFunction(() => tapDone);
   const say = (cid, who) =>
     page.evaluate(
       ([cid, who]) => {
@@ -142,7 +143,7 @@ test('every country has an ambulance number in the severe reaction steps', async
   );
   const of = Object.fromEntries(numbers);
   assert.deepEqual([of['South Korea'], of.Vietnam, of.Thailand], ['119', '115', '1669']);
-  await page.waitForFunction(() => ownDone);
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => mnOpen('hanoi'));
   await page.waitForSelector('.mn-sheet');
   const menu = await page.evaluate(() => document.querySelector('.mn-sheet').innerText);
@@ -168,7 +169,7 @@ test('Print tapped before the last script is here prints once it comes', async (
   const page = await phone(TWO, { hash: '#/trip' });
   let come;
   const wait = new Promise((r) => (come = r));
-  await page.route(/\/own\.[0-9a-f]+\.js/, (r) => wait.then(() => r.continue()));
+  await page.route(/\/tap\.[0-9a-f]+\.js/, (r) => wait.then(() => r.continue()));
   // Not until "load": a slow machine asks for the held script before that, and it would never come.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await drawn(page);
@@ -180,7 +181,7 @@ test('Print tapped before the last script is here prints once it comes', async (
     document.querySelector('.trippage').append(b);
     b.click();
   });
-  assert.ok(!(await page.evaluate(() => ownDone || window.printed)));
+  assert.ok(!(await page.evaluate(() => tapDone || window.printed)));
   come();
   await page.waitForFunction(() => window.printed);
   assert.deepEqual(page.errors, []);
@@ -191,6 +192,7 @@ test('every card in another language says its words are unchecked, and points to
   const page = await phone(TWO, { hash: '#/city/bangkok' });
   const { langs } = JSON.parse(readFileSync(new URL('../data/phrases.json', import.meta.url)));
   const codes = Object.keys(langs).filter((k) => langs[k].f);
+  await page.waitForFunction(() => tapDone);
   const cards = await page.evaluate(
     ([codes, langs]) =>
       codes.map((code) => {

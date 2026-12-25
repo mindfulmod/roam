@@ -1,11 +1,11 @@
-// The hosted build sends the feature code in three scripts, and a page is drawn once the ones it
+// The hosted build sends the feature code in four scripts, and a page is drawn once the ones it
 // waits for are here (scripts/app-files.mjs). This follows every name the pages use, from function
-// to function, and reports a city, a trip or home that reaches something in OWN_FILES, or one of
-// your own pages that reaches something in TOWN_FILES. Part of npm run lint.
+// to function, and reports a city, a trip or home that reaches something in OWN_FILES or TAP_FILES,
+// or one of your own pages that reaches something in TOWN_FILES or TAP_FILES. Part of npm run lint.
 // It follows what is written, not what happens: a use behind a check that can't pass yet is
 // reported too. Then move the small piece to src/kit.js, or the file to another list.
 import { createRequire } from 'node:module';
-import { APP_FILES, LATE_FILES, TOWN_FILES, OWN_FILES } from './app-files.mjs';
+import { APP_FILES, LATE_FILES, TOWN_FILES, OWN_FILES, TAP_FILES } from './app-files.mjs';
 
 // ESLint's own parser and name finder.
 const need = createRequire(createRequire(import.meta.url).resolve('eslint/package.json')),
@@ -22,8 +22,6 @@ const TOWN_DRAW = [
   'renderTrip',
   'renderJourney',
   'renderGuide',
-  'renderBudget',
-  'renderChoose',
   'renderShared',
 ];
 const OWN_DRAW = [
@@ -38,6 +36,15 @@ const OWN_DRAW = [
   'renderJoin',
   'renderWelcome',
 ];
+// These wait for the last script and the town's.
+const TAP_DRAW = [
+  'renderBudget',
+  'renderChoose',
+  'renderBigView',
+  'renderDuel',
+  'renderCompare',
+  'renderWhereTo',
+];
 // These wait for everything, and redrawing "this page" (tpRedraw) is the page that is open.
 const OTHERS = [
   'route',
@@ -46,12 +53,8 @@ const OTHERS = [
   'renderTripLog',
   'renderGroupPlan',
   'renderSaved',
-  'renderLog',
-  'renderBigView',
   'renderCalendar',
-  'renderDuel',
-  'renderCompare',
-  'renderWhereTo',
+  'renderLog',
   'renderCountry',
   'renderWeekend',
   'renderFeel',
@@ -60,10 +63,21 @@ const PAGES = [
   {
     what: 'a city, a trip or home',
     draw: [...TOWN_DRAW, 'drawTrip'],
-    stop: OWN_DRAW,
+    stop: [...OWN_DRAW, ...TAP_DRAW],
+    not: [...OWN_FILES, ...TAP_FILES],
+  },
+  {
+    what: 'a page of your own',
+    draw: OWN_DRAW,
+    stop: [...TOWN_DRAW, ...TAP_DRAW],
+    not: [...TOWN_FILES, ...TAP_FILES],
+  },
+  {
+    what: 'a page of the last script',
+    draw: TAP_DRAW,
+    stop: [...TOWN_DRAW, ...OWN_DRAW],
     not: OWN_FILES,
   },
-  { what: 'a page of your own', draw: OWN_DRAW, stop: TOWN_DRAW, not: TOWN_FILES },
 ];
 
 export function earlyUses(files) {
@@ -111,7 +125,14 @@ export function earlyUses(files) {
       }
   }
   // Read while its own script starts: only the shared one (late.js) is sure to have run by then.
-  const groupOf = (f) => (TOWN_FILES.includes(f) ? 'town' : OWN_FILES.includes(f) ? 'own' : 'late');
+  const groupOf = (f) =>
+    TOWN_FILES.includes(f)
+      ? 'town'
+      : OWN_FILES.includes(f)
+        ? 'own'
+        : TAP_FILES.includes(f)
+          ? 'tap'
+          : 'late';
   for (const [f, line, name] of atOnce)
     if (
       LATE_FILES.includes(f) &&
@@ -120,9 +141,21 @@ export function earlyUses(files) {
       groupOf(home[name]) !== groupOf(f)
     )
       out.push(`${f}:${line}  uses ${name} (${home[name]}) as it loads, from another script`);
+  // The last script's own tables: only a function has a stand-in, so a named value read by another
+  // file breaks whatever tap or drawing gets there first.
+  // (The booking reader, src/bookread.js, is fetched by that script itself.)
+  for (const [by, names] of Object.entries(uses))
+    if (!TAP_FILES.includes(home[by]) && home[by] !== 'src/bookread.js')
+      for (const name of names)
+        if (TAP_FILES.includes(home[name]) && !works.has(name))
+          out.push(`${home[by]}  ${by} uses ${name} (${home[name]}), a value of the last script`);
   // What listens for taps is there on every page, also before your own pages' code.
   for (const [f, line, name] of taps)
-    if (!OWN_FILES.includes(f) && OWN_FILES.includes(home[name]) && !works.has(name))
+    if (
+      ['own', 'tap'].includes(groupOf(home[name])) &&
+      groupOf(home[name]) !== groupOf(f) &&
+      !works.has(name)
+    )
       out.push(`${f}:${line}  a tap uses ${name} (${home[name]}), which may not be here yet`);
   for (const { what, draw, stop, not } of PAGES) {
     const roots = [...draw, ...SHARED];

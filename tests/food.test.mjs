@@ -78,6 +78,7 @@ test('food card: a language without food words gets English and a translate link
   );
   await page.reload();
   await page.waitForSelector('#city-help');
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => foodOpen('reykjavik'));
   await page.waitForSelector('.fd-card');
   assert.match(await page.textContent('.fd-card'), /I am allergic to:[\s\S]*Sesame/);
@@ -96,6 +97,7 @@ test('food card: Arabic reads right to left, English lines stay left to right', 
   );
   await page.reload();
   await page.waitForSelector('.eatcard');
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => foodOpen('cairo'));
   await page.waitForSelector('.fd-card');
   assert.equal(await page.$eval('.fd-card', (e) => e.dir), 'rtl');

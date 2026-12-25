@@ -93,7 +93,7 @@ document.addEventListener('click', (e) => {
     twSheet(`${at} .active`);
   } else if (a === 'wa-hear') {
     const [cid, word] = key.split('|');
-    sayPlay(cid, word, { slow: waSlow === key, both: true });
+    withTap(() => sayPlay(cid, word, { slow: waSlow === key, both: true }));
     waSlow = waSlow === key ? '' : key;
     b.querySelector('span').textContent = waSlow ? 'Slower' : 'Hear it';
   }

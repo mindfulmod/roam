@@ -227,7 +227,7 @@ function caReadyRow() {
 }
 document.addEventListener('click', (e) => {
   // The sheet comes with the last script (src/help.js waits for it).
-  const a = ownDone && e.target.closest?.('[data-action^="ca-"]')?.dataset.action;
+  const a = tapDone && e.target.closest?.('[data-action^="ca-"]')?.dataset.action;
   if (a === 'ca-open') caDraw();
   else if (a === 'ca-add') caAdd();
   else if (a === 'ca-try') caTry();

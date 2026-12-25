@@ -37,6 +37,7 @@ const TRIPS = [
 
 test('a line of plain words is read as cities and a time', async () => {
   const page = await open({}, '#/calendar/all');
+  await page.waitForFunction(() => tapDone);
   const read = await page.evaluate(
     (lines) =>
       lines.map((l) => {

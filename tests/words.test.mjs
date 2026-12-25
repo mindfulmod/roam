@@ -108,6 +108,7 @@ test('no voice, no button; what a man says and what a woman says', async () => {
     'ขอบคุณครับ',
     'ขอบคุณค่ะ',
   ]);
+  await thai.waitForFunction(() => tapDone);
   const takes = await thai.evaluate(() => sayTakes('Obrigado / Obrigada'));
   assert.deepEqual(takes, ['Obrigado', 'Obrigada']);
 });

@@ -11,9 +11,11 @@ export const FEATURE_FILES = [
   'src/mapmade.js',
   'src/maproom.js',
   'src/budget.js',
+  'src/budgetpage.js',
   'src/theme.js',
   'src/share.js',
   'src/faces.js',
+  'src/facepick.js',
   'src/story.js',
   'src/social.js',
   'src/passport.js',
@@ -37,11 +39,13 @@ export const FEATURE_FILES = [
   'src/cldays.js',
   'src/calendar.js',
   'src/pasttrips.js',
+  'src/pastadd.js',
   'src/edit.js',
   'src/wrapup.js',
   'src/homenow.js',
   'src/again.js',
   'src/choose.js',
+  'src/choosepage.js',
   'src/motion.js',
   'src/moves.js',
   'src/seasons.js',
@@ -64,6 +68,7 @@ export const FEATURE_FILES = [
   'src/bookwhen.js',
   'src/tripfit.js',
   'src/say.js',
+  'src/saysheet.js',
   'src/help.js',
   'src/insure.js',
   'src/athome.js',
@@ -75,7 +80,9 @@ export const FEATURE_FILES = [
   'src/chair.js',
   'src/high.js',
   'src/ride.js',
+  'src/ridesheet.js',
   'src/meds.js',
+  'src/medsheet.js',
   'src/sleep.js',
   'src/dusk.js',
   'src/winter.js',
@@ -131,6 +138,7 @@ export const FEATURE_FILES = [
   'src/entry.js',
   'src/foodfit.js',
   'src/food.js',
+  'src/foodcard.js',
   'src/menu.js',
   'src/money.js',
   'src/saveup.js',
@@ -144,6 +152,7 @@ export const FEATURE_FILES = [
   'src/nownear.js',
   'src/pack.js',
   'src/wx.js',
+  'src/wxsheet.js',
   'src/jetlag.js',
   'src/crowd.js',
   'src/leave.js',
@@ -158,21 +167,24 @@ export const FEATURE_FILES = [
   'src/compare.js',
   'src/duel.js',
   'src/ideas.js',
+  'src/feelpage.js',
   'src/practical-fit.js',
   'src/practical.js',
 ];
 // Hosted build: these feature files are not needed to draw the home page, so they come after it, in
-// three scripts (loadCore, loadCode and loadOwn in src/app/01-core.js). The single file keeps them
+// four scripts (loadCore, loadCode, loadOwn and loadTap in src/app/01-core.js). The single file keeps them
 // all inline, in the order above.
 //   - CORE_FILES (late.<hash>.js): what pages of both kinds below use.
 //   - TOWN_FILES (town.<hash>.js): cities, trips and what helps on them. Every page but your own
 //     (OWN_PAGES in src/app/01-core.js: Feed, profiles, stories, signing in) waits for it.
-//   - OWN_FILES (own.<hash>.js): those pages of your own, and a few that only a tap opens. A city or
-//     a trip draws, and answers taps, without it.
-// So a city, the trip or home must not use anything in OWN_FILES, and drawing one of OWN_PAGES
-// nothing in TOWN_FILES: put what both need in a core file (src/kit.js for small things).
-// scripts/lint.mjs refuses what is drawn too soon. Taps on your own pages need no care: they wait
-// for the town file (heldTaps in src/app/01-core.js).
+//   - OWN_FILES (own.<hash>.js): those pages of your own, saved places and the log.
+//   - TAP_FILES (tap.<hash>.js): sheets that only a tap opens, and pages few people start on
+//     (TAP_PAGES in src/app/01-core.js wait for it). It comes last, so it holds nobody up: a new
+//     sheet or page of this kind belongs here. A tap made before it is here is kept (src/help.js).
+// So a city, the trip or home must not use anything in OWN_FILES or TAP_FILES, and drawing one of
+// OWN_PAGES nothing in TOWN_FILES or TAP_FILES: put what both need in a core file (src/kit.js for
+// small things). scripts/lint.mjs refuses what is drawn too soon. Taps on your own pages need no
+// care: they wait for the town file (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
   'src/scenes.js',
@@ -260,7 +272,6 @@ export const TOWN_FILES = [
   'src/air.js',
   'src/lgbtq.js',
   'src/planb.js',
-  'src/bigview.js',
   'src/hear.js',
   'src/calalert.js',
   'src/keep.js',
@@ -299,15 +310,27 @@ export const TOWN_FILES = [
   'src/practical.js',
 ];
 export const OWN_FILES = [
-  'src/calendar.js',
-  'src/calsheet.js',
   'src/story.js',
   'src/social.js',
   'src/passport.js',
   'src/log.js',
   'src/edit.js',
-  'src/whereto.js',
   'src/saved.js',
+];
+export const TAP_FILES = [
+  'src/facepick.js',
+  'src/pastadd.js',
+  'src/foodcard.js',
+  'src/medsheet.js',
+  'src/ridesheet.js',
+  'src/saysheet.js',
+  'src/wxsheet.js',
+  'src/budgetpage.js',
+  'src/choosepage.js',
+  'src/feelpage.js',
+  'src/calendar.js',
+  'src/calsheet.js',
+  'src/whereto.js',
   'src/duel.js',
   'src/delay.js',
   'src/compare.js',
@@ -315,8 +338,9 @@ export const OWN_FILES = [
   'src/menu.js',
   'src/paper.js',
   'src/roadshut.js',
+  'src/bigview.js',
 ];
-export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
+export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
 export const APP_FILES = readdirSync(path.join(root, 'src/app'))
   .filter((f) => f.endsWith('.js'))

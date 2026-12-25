@@ -189,7 +189,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'help') helpOpen(id);
   else if (a === 'sf-share') sfShare(id);
   else if (a === 'food') foodOpen(id, b.dataset.key);
-  else if (a === 'menu') ownDone && mnOpen(id, b.dataset.key);
+  else if (a === 'menu') tapDone && mnOpen(id, b.dataset.key);
   else if (a === 'menu-diet') mnDietToggle(id, b.dataset.key);
   else if (a === 'fd-edit') fdEdit(id);
   else if (a === 'fd-pick') fdPick(id, b.dataset.key);
@@ -267,7 +267,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'print') ownDone && ppPrintTrip();
+  else if (a === 'print') tapDone && ppPrintTrip();
   else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;

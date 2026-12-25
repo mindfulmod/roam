@@ -168,6 +168,7 @@ test('when it cannot be drawn, the place photo is there instead', async () => {
 
 test('Mecca and Medina: no cartoon faces and no pattern', async () => {
   const page = await app({ hash: '#/' });
+  await page.waitForFunction(() => tapDone);
   const got = await page.evaluate(async () => {
     const FACE = fcCode(
         'p',
