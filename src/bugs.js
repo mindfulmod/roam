@@ -90,7 +90,7 @@ function bugsHtml(c) {
   if (x.rabies) tiles.push(bbTile('paw', 'No petting', 'Dogs, cats, monkeys'));
   tiles.push(bbTile('bed', 'Check the bed', 'Bag off the floor'));
   const malaria = x.malaria
-    ? `<p class="bb-line bb-warn">${icon('pill')}<span><b>Malaria:</b> ${esc(x.malaria)}. Ask a travel clinic about tablets, 6 weeks before.</span></p>`
+    ? `<p class="bb-line bb-warn">${icon('pill')}<span><b>Malaria:</b> ${esc(x.malaria)}. ${lmLeft() !== null && lmLeft() < 42 ? 'Ask a travel clinic about tablets now.' : 'Ask a travel clinic about tablets, 6 weeks before.'}</span></p>`
     : '';
   const bite = x.rabies
     ? `<p class="bb-line">${icon('health')}<span>Bitten or scratched? Wash with soap 15 minutes, then a clinic the same day.</span></p>`

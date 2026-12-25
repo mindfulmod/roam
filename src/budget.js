@@ -721,7 +721,12 @@ function searchStart(id) {
   if (!m) return null;
   const now = new Date(),
     d = new Date(now.getFullYear(), m - 1, 10);
-  if (d < addDays(now, 14)) d.setFullYear(d.getFullYear() + 1);
+  // This month's 10th has gone, but not the month: two weeks from now, not next year.
+  if (d < addDays(now, 14)) {
+    const soon = addDays(now, 14);
+    if (soon.getMonth() === m - 1) return soon;
+    d.setFullYear(d.getFullYear() + 1);
+  }
   return d;
 }
 function flightsUrl(from, to, out, back) {
@@ -806,7 +811,7 @@ function tripPriceLinks() {
       );
     })
     .join('');
-  return `<div class="pricelinks trip"><span>Check real prices${start ? '' : '<small>Set a start date to fill in your dates</small>'}</span><div>${flights}${stays}</div></div>`;
+  return `<div class="pricelinks trip"><span>Check real prices${start ? (lmClose() && gwLand() === null ? '<small>Flights this close can cost far more than our estimate</small>' : '') : '<small>Set a start date to fill in your dates</small>'}</span><div>${flights}${stays}</div></div>`;
 }
 const carWord = (people) => (carsFor(people) > 1 ? `${carsFor(people)} cars` : 'one car');
 // The Trip page as a checkout: every cost of the planned trip in one currency, with one total.

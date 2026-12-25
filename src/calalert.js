@@ -32,6 +32,29 @@ function caList(now = Date.now()) {
     out = [];
   if (!dates || dates.today > dates.last) return out;
   const list = rdDayList();
+  // A flight out the evening before the first day (src/soon.js).
+  const fly = lmOut(dates)[0],
+    zone = budgetOrigin()?.zone;
+  if (fly && zone && !nuDone(fly.day).includes(fly.id)) {
+    const utc = (m) => {
+        const local = Date.parse(fly.day + 'T00:00:00Z') + m * 60e3;
+        return local - jlOffset(zone, local) * 60e3;
+      },
+      at = nuMins(fly.at),
+      start = utc(lmGate(at));
+    if (start > now)
+      out.push({
+        uid: `${fly.id}-${start / 60e3}`,
+        day: fly.day,
+        title: `Airport: ${fly.title}`,
+        ico: 'plane',
+        start,
+        end: utc(at),
+        at,
+        by: null,
+        where: '',
+      });
+  }
   list.forEach((d, i) => {
     const noon = new Date(dates.first + 'T12:00:00Z');
     noon.setUTCDate(noon.getUTCDate() + i);
@@ -52,19 +75,19 @@ function caList(now = Date.now()) {
         e.by = by == null ? null : nuFive(by);
         last = e;
       }
-      const zone = at.tz,
+      const zone = e.home ? budgetOrigin()?.zone : at.tz,
         utc = (m) => {
           const local = Date.parse(day + 'T00:00:00Z') + m * 60e3;
           return zone
             ? local - jlOffset(zone, local) * 60e3
             : new Date(`${day}T00:00:00`).getTime() + m * 60e3;
         },
-        start = utc(e.by ?? e.at);
+        start = utc(e.by ?? (e.home ? e.gate : e.at));
       if (start <= now) continue;
       out.push({
         uid: `${nuId(e)}-${start / 60e3}`.replace(/[^\w-]/g, '_'),
         day,
-        title: e.by == null ? e.title : `Leave for ${e.title}`,
+        title: e.home ? `Airport: ${e.title}` : e.by == null ? e.title : `Leave for ${e.title}`,
         ico: e.ico,
         start,
         end: Math.max(utc(e.at), start + 15 * 60e3),

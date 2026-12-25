@@ -957,9 +957,11 @@ function drawTrip() {
     // On the road, Today comes first: a smaller cover, and planning waits under it.
     dates = rdDates(),
     on = Boolean(dates && dates.today >= dates.first && dates.today <= dates.last),
+    // Flying out this evening for a first day tomorrow (src/soon.js): the same, with planning under it.
+    fly = lmFlyHtml(dates),
     planning = plTripCardHtml() + psCardHtml() + tfCardHtml();
   $('#app').innerHTML =
-    `<div class="wrap trippage${on ? ' on' : ''}">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover"><div class="tc-pics">${poTag(poOf(trip), 'land', photoTag(S.trip[0], '', false))}</div><div class="tc-foot">${landHtml(S.trip.map((id) => C[id].country))}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => shortName(C[id]))))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 || !cost.o ? `<small class="tc-each">${[S.people > 1 && 'each', !cost.o && '+ flights'].filter(Boolean).join(' ')}</small>` : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
+    `<div class="wrap trippage${on || fly ? ' on' : ''}">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover"><div class="tc-pics">${poTag(poOf(trip), 'land', photoTag(S.trip[0], '', false))}</div><div class="tc-foot">${landHtml(S.trip.map((id) => C[id].country))}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => shortName(C[id]))))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 || !cost.o ? `<small class="tc-each">${[S.people > 1 && 'each', !cost.o && '+ flights'].filter(Boolean).join(' ')}</small>` : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
       ...(plTabOn() ? [['together', 'Together']] : []),
       ['cost', 'Cost'],
@@ -971,7 +973,7 @@ function drawTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + hsOfferHtml(dates) + mnTodayHtml() + planning : (hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}</div>${footer()}</div>`;
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + hsOfferHtml(dates) + mnTodayHtml() + planning : (fly || hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}</div>${footer()}</div>`;
   if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') {

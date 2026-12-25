@@ -249,3 +249,21 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 - While the Trip page draws, `rdDayList()` and `cityAuto()` are worked out once (`dayMemo`), and the
   sun on a day is kept per place and date (`wnSun`). Anything new that changes while it draws and
   moves the days must join their keys.
+
+## A trip decided days before
+
+`src/soon.js`. Advice counted from months ahead only says "you are late", so rows ask how near the trip is.
+
+- **Close** (`lmClose()`, first day within two weeks): the Book step gives the order, not dates. Permits say
+  "Apply today" and how long they can take (`wait` in `data/entry.json`, whole days; `waitIs: "min"` when a
+  permit must be asked for that long before). Saving up a little a week is gone.
+- **Late** (`lmLate()`, the dates were picked 10 days or less before the first day, and it is within a week):
+  flights, a bed and tickets lead Ready to go instead of sitting in "Already done?", and what a short trip
+  can do without folds away. Laws, papers and medicines are never in that fold. When the dates were picked is
+  kept on this phone only (`tr-dated`); a trip from before that was kept counts as planned long ago.
+- **Night flights**: "Night flight? You land Sat 17 Apr" moves the first day to the landing (`feMoveOn`). The
+  flight then leaves the evening before the trip begins, and that evening has its own card (`lmFly`), a line on
+  home and an alert in the phone's calendar.
+- **From home**: the first flight's alert and airport time go by the clock at home, not by the city it flies to.
+- **The search** reads "lisbon friday 5 days" (`lmAsk`): one city with a day, a length or both.
+- **Look again every year**: `wait`, Canada's urgent passport service, and how long a mail hold takes to start.

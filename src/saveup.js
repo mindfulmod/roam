@@ -189,7 +189,7 @@ const suEveryHtml = () =>
 function suCardHtml() {
   if (!S.trip.length) return '';
   const dates = rdDates();
-  if (dates && dates.today >= dates.first) return '';
+  if ((dates && dates.today >= dates.first) || suPast()) return '';
   const pot = S.saveup,
     old = pot.have > 0 && pot.end && pot.end < tlToday(),
     p = dates ? suPlan() : { ...suCost(), have: suHave() },
@@ -241,13 +241,16 @@ function suEasyHtml() {
 
 // ---------------------------------------------------------------- elsewhere
 // In the Book step of the plan: a way to the card.
+// Close to the day there is nothing left to spread out: only a pot already begun still shows.
+const suPast = () => lmClose() && !(suHave() > 0);
 function suLinkHtml() {
+  if (suPast()) return '';
   return `<button type="button" class="inline-link su-link" data-action="su-open">${icon('wallet')} Save up for it, a little at a time</button>`;
 }
 // On a city page, under the estimate for one person.
 function suCityHtml(usd) {
   // Not while you are away: the trip is paid for, and nobody saves up from the piazza.
-  return usd / 12 < 20 || tpOfPlan()?.now === 'log'
+  return usd / 12 < 20 || lmClose() || tpOfPlan()?.now === 'log'
     ? ''
     : `<p class="su-city">${icon('wallet')}<span>About <b>${cash(usd / 12)} a month</b> for a year${S.people > 1 ? ', each' : ''}</span></p>`;
 }

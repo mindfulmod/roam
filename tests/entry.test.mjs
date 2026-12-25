@@ -60,7 +60,7 @@ test('city page: a permit links its official site; Paris says ETIAS is not open 
   assert.equal(await page.getAttribute('.entrycard .en-go', 'href'), 'https://www.gov.uk/eta');
   await page.goto(origin + '/#/city/paris?tab=arrival&card=all');
   await page.waitForSelector('.entrycard .en-note');
-  assert.match(await page.textContent('.entrycard'), /ETIAS.*not before 2027/s);
+  assert.match(await page.textContent('.entrycard'), /ETIAS.*no date yet/s);
   assert.match(await page.textContent('.entrycard'), /3 months after you leave/);
   // Home country: no border card.
   await page.goto(origin + '/#/city/toronto?tab=arrival&card=all');

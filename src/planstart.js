@@ -109,16 +109,18 @@ function psPanel(st) {
       land !== null
         ? gwWayUrl(land)
         : `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + (fly || S.startDate) : ''}`)}`;
-  return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, when you like.</p><ol class="ps-book">${st.book
+  return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, ${lmClose() ? 'today if you can' : 'when you like'}.</p><ol class="ps-book">${st.book
     .map(
       (b) =>
-        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.kept || bwWhen(b.id) || b.when)}</small>${b.id === 'rd-flights' && !b.done && fly ? `<small>Fly ${feDay(fly)}, land ${feDay(S.startDate)}</small>` : ''}</span>${
+        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.kept || bwWhen(b.id) || lmBook(b.id) || b.when)}</small>${b.id === 'rd-flights' && !b.done && fly ? `<small>Fly ${feDay(fly)}, land ${feDay(S.startDate)}</small>` : ''}</span>${
           b.id === 'rd-flights'
-            ? external(
-                flights,
-                `${icon('search')}<span class="sr-only">${land !== null ? 'See the way there' : 'Search flights'}</span>`,
-                'iconbtn',
-              )
+            ? b.done
+              ? ''
+              : external(
+                  flights,
+                  `${icon('search')}<span class="sr-only">${land !== null ? 'See the way there' : 'Search flights'}</span>`,
+                  'iconbtn',
+                )
             : b.id === 'rd-stays' && STAY_CITIES.has(S.trip[0])
               ? `<button class="iconbtn" data-action="ws-jump" data-id="${S.trip.find((id) => !tkBed(id)) || S.trip[0]}" aria-label="Which area to stay in">${icon('pin')}</button>`
               : b.id === 'rd-book' && st.must[0]
@@ -126,7 +128,7 @@ function psPanel(st) {
                 : ''
         }</li>`,
     )
-    .join('')}</ol>${suLinkHtml()}${bwExtraHtml()}`;
+    .join('')}</ol>${psDone('rd-flights') ? '' : lmNightHtml()}${suLinkHtml()}${bwExtraHtml()}`;
 }
 
 // ---------- Dates: pick a month by how it will feel, then the day ----------
@@ -221,7 +223,7 @@ function psDatesHtml() {
       .join('');
   return `<p class="ps-mo-h">${icon('star')}<span>Best time for ${esc(names)}</span></p><ol class="ps-months" aria-label="Pick a month">${tiles}</ol>${key ? `<p class="ps-mo-key" aria-hidden="true">${key}</p>` : ''}<label class="ps-date">${icon('calendar')}<span>First day</span><input type="date" id="plan-date" value="${esc(S.startDate)}" min="${tlToday()}"></label>${
     span
-      ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p><button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
+      ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p>${lmNightHtml()}<button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
       : ''
   }`;
 }

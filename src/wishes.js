@@ -426,7 +426,10 @@ function searchAsk(q) {
     );
   });
   const now = new Date().getMonth();
-  take(/ (?:last minute|this month|next week|soon) /, () => (out.month = now + 1));
+  take(/ (?:last minute|this month|next week|soon) /, (w) => {
+    out.month = now + 1;
+    out.soon = !w.includes('month');
+  });
   take(/ next month /, () => (out.month = ((now + 1) % 12) + 1));
   MONTHS_LONG.forEach((name, i) =>
     take(
@@ -518,7 +521,7 @@ function askRow(ask) {
     ...ask.moods.map((m) => MOOD_WORD[m]),
     ask.area,
     ask.cap ? `up to ${cash(askBand(ask))}` : ask.cheap && 'low cost',
-    ask.month && MONTHS_LONG[ask.month - 1],
+    ask.soon ? 'leaving soon' : ask.month && MONTHS_LONG[ask.month - 1],
     len,
     ask.people > 2 && `${ask.people} people`,
   ].filter(Boolean);
