@@ -1,0 +1,280 @@
+{
+  "about": "Theme park days (src/parks.js). Read from the parks' own pages where they could be read; `via` names the page where a figure was read when the park's own page would not open. Minutes are after midnight, local time. `open`/`close` are usual hours, never a promise. `auto: false` keeps a park out of plans until someone asks for it. Recheck each spring: prices, line-skipping rules, last trains, closed rides.",
+  "checked": "2026-12-25",
+  "places": {
+    "tokyo-disneyland": {
+      "city": "tokyo",
+      "auto": false,
+      "look": "fair",
+      "open": 540,
+      "close": 1260,
+      "early": 45,
+      "cost": [8900, 12400],
+      "kids": "Ages 12 to 17 from ¥7,400, 4 to 11 from ¥5,300, under 4 free",
+      "tickets": "https://www.tokyodisneyresort.jp/en/ticket/index.html",
+      "how": "Up to ten on one order. No refunds, but the date can move.",
+      "app": "Tickets for all of you in one phone’s app",
+      "first": "Big Thunder Mountain, then Baymax",
+      "rest": "Indoor shows, and a parade from the shade",
+      "eve": "Beauty and the Beast has its shortest line now",
+      "skip": {
+        "name": "Premier Access",
+        "cost": [1000, 3500],
+        "say": "a ride, each. In the park’s app once you are in, one at a time",
+        "url": "https://www.tokyodisneyresort.jp/en/tdr/guide/app_service/disneypremieraccess"
+      },
+      "food": "Order on your phone and skip the counter. Your own lunch goes in the picnic area outside the gates.",
+      "back": "You can leave and come back in with the same ticket.",
+      "storm": "In a typhoon it can close early, with no refund. Move the date the day before, if the new day still has tickets.",
+      "move": "https://www.tokyodisneyresort.jp/en/ticket/change/howto.html",
+      "meet": "World Bazaar, under the glass roof",
+      "home": {
+        "by": "JR Keiyo Line from Maihama",
+        "to": "Tokyo Station",
+        "min": 15,
+        "last": "00:22",
+        "asof": "December 2026",
+        "url": "https://www.jreast.co.jp/multi/en/"
+      },
+      "shut": [["it’s a small world", "2027-05-26", "2027-06-27"]],
+      "via": "https://tdrexplorer.com/tokyo-disney-resort-ride-closures/",
+      "until": "2027-04-30"
+    },
+    "tokyo-disneysea": {
+      "city": "tokyo",
+      "auto": false,
+      "look": "sea",
+      "open": 540,
+      "close": 1260,
+      "early": 45,
+      "cost": [8900, 12400],
+      "kids": "Ages 12 to 17 from ¥7,400, 4 to 11 from ¥5,300, under 4 free",
+      "tickets": "https://www.tokyodisneyresort.jp/en/ticket/index.html",
+      "how": "Up to ten on one order. No refunds, but the date can move.",
+      "app": "Tickets for all of you in one phone’s app",
+      "first": "Journey to the Center of the Earth",
+      "rest": "Covered streets, a show, a long sit-down",
+      "eve": "Soaring and Frozen have shorter lines now",
+      "skip": {
+        "name": "Premier Access",
+        "cost": [1000, 3500],
+        "say": "a ride, each. In the park’s app once you are in, one at a time",
+        "url": "https://www.tokyodisneyresort.jp/en/tdr/guide/app_service/disneypremieraccess"
+      },
+      "food": "Order on your phone and skip the counter. Your own lunch goes in the picnic area outside the gates.",
+      "back": "You can leave and come back in with the same ticket.",
+      "storm": "In a typhoon it can close early, with no refund. Move the date the day before, if the new day still has tickets.",
+      "move": "https://www.tokyodisneyresort.jp/en/ticket/change/howto.html",
+      "meet": "The big water globe inside the gates",
+      "home": {
+        "by": "Monorail (¥300), then the JR Keiyo Line from Maihama",
+        "to": "Tokyo Station",
+        "min": 35,
+        "last": "00:22",
+        "asof": "December 2026",
+        "url": "https://www.jreast.co.jp/multi/en/"
+      },
+      "shut": [
+        ["Tower of Terror", "2027-05-10", "2027-06-30"],
+        ["20,000 Leagues Under the Sea", "2027-05-10", "2027-06-18"],
+        ["The steamer boats", "2027-05-10", "2027-07-08"]
+      ],
+      "via": "https://tdrexplorer.com/tokyo-disney-resort-ride-closures/",
+      "until": "2027-04-30"
+    },
+    "osaka-usj": {
+      "city": "osaka",
+      "auto": false,
+      "look": "coaster",
+      "open": 540,
+      "close": 1260,
+      "early": 75,
+      "cost": [8400, 11900],
+      "kids": "Ages 4 to 11 from ¥5,500, 65 and over from ¥7,600",
+      "tickets": "https://www.usj.co.jp/web/en/us/tickets",
+      "how": "No ticket booth at the gate. The price can go up once a date is on sale, so buy early.",
+      "app": "The park’s app on every phone, with your tickets in it",
+      "in": "In the app: ask for a Super Nintendo World time",
+      "first": "Super Nintendo World first, if you’re in early",
+      "rest": "Shows and indoor rides. Try single-rider lines",
+      "eve": "Harry Potter and the coasters have shorter lines now",
+      "skip": {
+        "name": "Express Pass",
+        "cost": [10800, 25900],
+        "say": "each, on top of the ticket, for 4 to 8 rides. Bought ahead for a set day; it can’t be moved",
+        "url": "https://www.usj.co.jp/web/en/us/tickets/express-pass"
+      },
+      "timed": {
+        "say": "Super Nintendo World fills up. Its free timed entry is in the app only after you’re in, one a day.",
+        "url": "https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket"
+      },
+      "food": "No outside food. A water bottle is fine.",
+      "back": "Once you leave, you can’t come back in.",
+      "storm": "Money back only if the whole park closes. One free date change, if you bought from the park itself.",
+      "move": "https://www.usj.co.jp/web/en/us/tickets/guide/reschedule",
+      "meet": "Just inside the gates, under the big roof",
+      "home": {
+        "by": "JR Yumesaki Line from Universal City",
+        "to": "Osaka Station",
+        "min": 15,
+        "last": "00:02",
+        "asof": "December 2026",
+        "url": "https://www.westjr.co.jp/global/en/"
+      },
+      "via": "https://japanecho.com/guides/usj-tickets",
+      "until": "2027-03-31"
+    },
+    "hong-kong-hong-kong-disneyland": {
+      "city": "hong-kong",
+      "look": "fair",
+      "open": 630,
+      "close": 1260,
+      "early": 30,
+      "cost": [669, 939],
+      "tickets": "https://www.hongkongdisneyland.com/",
+      "how": "Four price levels by date. The dearest are holidays and weekends.",
+      "app": "Tickets in the park’s app",
+      "first": "World of Frozen",
+      "rest": "Indoor rides and shows",
+      "eve": "The rides you skipped, then the castle lights",
+      "skip": {
+        "name": "Premier Access",
+        "cost": [89, 109],
+        "say": "a ride, each. Sets of rides go on sale 90 days ahead",
+        "url": "https://www.hongkongdisneyland.com/offers-discounts/disney-premier-access/"
+      },
+      "food": "You can bring your own lunch, nothing that needs heating.",
+      "back": "You can leave and come back in with the same ticket.",
+      "storm": "It closes for typhoon signal 8 or black rain, with no refund.",
+      "meet": "The town hall inside the gates",
+      "home": {
+        "by": "MTR Disneyland Resort Line, change at Sunny Bay"
+      },
+      "rules": "https://www.hongkongdisneyland.com/park-rules/"
+    },
+    "los-angeles-los-angeles-disneyland": {
+      "city": "los-angeles",
+      "look": "fair",
+      "open": 480,
+      "close": 1410,
+      "early": 45,
+      "cost": [104, 224],
+      "tickets": "https://disneyland.disney.go.com/admission/tickets/",
+      "how": "Two steps: buy the ticket, then reserve the park for your day.",
+      "book": {
+        "say": "Reserve your park day",
+        "url": "https://disneyland.disney.go.com/guest-services/park-reservations/"
+      },
+      "app": "Tickets in the park’s app",
+      "first": "One big ride while lines are short",
+      "rest": "Indoor rides and shows",
+      "eve": "The rides you skipped, with shorter lines",
+      "skip": {
+        "name": "Lightning Lane Multi Pass",
+        "cost": [35, 35],
+        "from": true,
+        "say": "each for the day. With the ticket, or later in the app",
+        "url": "https://disneyland.disney.go.com/lightning-lane-passes/"
+      },
+      "food": "You can bring your own food. No glass, nothing that needs heating.",
+      "meet": "The flagpole inside the gates"
+    },
+    "los-angeles-los-angeles-universal": {
+      "city": "los-angeles",
+      "look": "coaster",
+      "open": 540,
+      "close": 1260,
+      "early": 45,
+      "cost": [100, 200],
+      "tickets": "https://www.universalstudioshollywood.com/",
+      "how": "Cheaper on weekdays, and for a set date.",
+      "app": "Tickets in the park’s app",
+      "first": "Super Nintendo World, then the Studio Tour",
+      "rest": "The Studio Tour sits you down for an hour",
+      "eve": "Harry Potter, once families have gone",
+      "skip": {
+        "name": "Express",
+        "cost": [190, 190],
+        "from": true,
+        "say": "each, with entry in it. Once on each ride",
+        "url": "https://www.universalstudioshollywood.com/"
+      },
+      "meet": "The big globe outside the gates",
+      "home": {
+        "by": "Free shuttle down the hill, then Metro B Line"
+      }
+    },
+    "orlando-orlando-magic-kingdom": {
+      "city": "orlando",
+      "look": "fair",
+      "open": 540,
+      "close": 1320,
+      "early": 60,
+      "cost": [139, 229],
+      "tickets": "https://disneyworld.disney.go.com/admission/tickets/",
+      "how": "Priced by date, before tax. No extra park reservation.",
+      "app": "Tickets in the park’s app",
+      "first": "Big Thunder Mountain or Peter Pan",
+      "rest": "Indoor shows, or a swim at your hotel",
+      "eve": "The rides you skipped, then fireworks",
+      "skip": {
+        "name": "Lightning Lane",
+        "cost": null,
+        "say": "Pick up to three rides ahead: 7 days before at a Disney hotel, 3 days before if not, at 7 am in Florida",
+        "url": "https://disneyworld.disney.go.com/lightning-lane-passes/"
+      },
+      "food": "You can bring your own food. No glass, nothing that needs heating.",
+      "back": "You can leave and come back in with the same ticket.",
+      "storm": "Summer storms pass in an hour. Outdoor rides stop, then start again.",
+      "meet": "The train station inside the gates"
+    },
+    "orlando-orlando-epcot": {
+      "city": "orlando",
+      "look": "fair",
+      "open": 540,
+      "close": 1260,
+      "early": 45,
+      "cost": [129, 229],
+      "tickets": "https://disneyworld.disney.go.com/admission/tickets/",
+      "how": "Priced by date, before tax. No extra park reservation.",
+      "app": "Tickets in the park’s app",
+      "first": "One big ride while lines are short",
+      "rest": "Indoor rides, then lunch around the lake",
+      "eve": "Supper by the lake, then the lights on the water",
+      "skip": {
+        "name": "Lightning Lane",
+        "cost": null,
+        "say": "Pick up to three rides ahead: 7 days before at a Disney hotel, 3 days before if not, at 7 am in Florida",
+        "url": "https://disneyworld.disney.go.com/lightning-lane-passes/"
+      },
+      "food": "You can bring your own food. No glass, nothing that needs heating.",
+      "back": "You can leave and come back in with the same ticket.",
+      "storm": "Summer storms pass in an hour. Outdoor rides stop, then start again.",
+      "meet": "The fountain behind the big sphere"
+    },
+    "orlando-orlando-universal": {
+      "city": "orlando",
+      "look": "coaster",
+      "open": 540,
+      "close": 1260,
+      "early": 45,
+      "cost": [125, 199],
+      "tickets": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets",
+      "how": "Priced by date, before tax. Three parks: check which your ticket opens.",
+      "app": "Tickets in the park’s app",
+      "first": "One big ride while lines are short",
+      "rest": "Indoor rides and shows",
+      "eve": "The rides you skipped, with shorter lines",
+      "skip": {
+        "name": "Express",
+        "cost": [110, 110],
+        "from": true,
+        "say": "each, on top of the ticket",
+        "url": "https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets"
+      },
+      "food": "Water bottles up to 2 litres are fine. Other food stays outside.",
+      "storm": "Summer storms pass in an hour. Outdoor rides stop, then start again.",
+      "meet": "The big globe outside the gates"
+    }
+  }
+}

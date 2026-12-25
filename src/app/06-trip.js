@@ -448,7 +448,29 @@ function cityPlan(c) {
     }),
   };
 }
-const hasSaved = (c) => c.items.some((p) => saved(p.id));
+const hasSaved = (c) => c.items.some((p) => saved(p.id) && !fwIs(P[p.id]));
+// ---------- A day at a theme park (src/parks.js) ----------
+// Ticket prices are in every build (COSTS.parks, from data/parks.json): city -> park -> [low, high].
+const fwIs = (p) => Boolean(p && COSTS.parks?.[p.cityId]?.[p.id]);
+// The parks on the days of a stop of the trip.
+const fwOn = (c) =>
+  COSTS.parks?.[c.id] && S.trip.includes(c.id)
+    ? [...new Set(cityPlan(c).bins.flatMap((b) => b.items))].filter(fwIs)
+    : [];
+// A saved park with no day yet: the best day for it, by number. Not the day you land or leave, and
+// Tuesday to Thursday when there is one, when lines are shortest.
+function fwBest(c, days) {
+  const all = Array.from({ length: days }, (_, i) => i + 1),
+    mid = all.filter((n) => n > 1 && n < days),
+    from = mid.length ? mid : all.slice(-1),
+    calm = (n) => {
+      const w = S.startDate
+        ? new Date(tpShift(tkFirstDay(c.id), n - 1) + 'T12:00:00Z').getUTCDay()
+        : 0;
+      return w > 1 && w < 5 ? 0 : w === 0 || w === 6 ? 2 : 1;
+    };
+  return S.startDate ? from.sort((a, b) => calm(a) - calm(b) || a - b)[0] : from[0];
+}
 // Whether a sight out of town can take the place of a day in it: there and back in a day, a sight
 // people come for, and in its season (skiing in July is not). `any`: a lesser or farther one will do.
 function worthTrip(c, p, any = false) {
@@ -498,7 +520,9 @@ function cityAutoNow(c, days, skip) {
   const climb = (p) => p.legs?.[0] === 2,
     steep = (items) => gentle && items.filter(climb).length > 1;
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
-  const manual = chosen.length > 0;
+  // A saved park is one day's plan, not the start of a list of your own.
+  const manual = chosen.some((p) => !fwIs(p)),
+    fair = chosen.filter(fwIs);
   // A place shut for works while you are there (13-works.js) is never offered, only kept if saved.
   if (!manual)
     chosen = c.items
@@ -520,6 +544,7 @@ function cityAutoNow(c, days, skip) {
       // With a baby, no place that only lives after bedtime, nor a long lunch booked weeks ahead.
       .filter((p) => S.kids !== 'baby' || !(kdBedtime(p) || (p.kind === 'eat' && rdMust(p))))
       .sort((a, b) => a.priority - b.priority);
+  if (!manual) chosen.push(...fair.filter((p) => !chosen.includes(p)));
   // What the drive to or from here takes in (the Icefields Parkway between Banff and Jasper) is seen
   // on that day, not from town and back.
   const passed = drivenPast(c);
@@ -611,6 +636,15 @@ function cityAutoNow(c, days, skip) {
       at = (g) =>
         best(g) + (!away(g) || trips.includes(g) ? 0 : worthTrip(c, g.items[0], true) ? 2e3 : 2e4);
     if (first) groups = [first, ...rest.sort((a, b) => at(a) - at(b))];
+  }
+  for (const p of fair) {
+    const i = groups.findIndex((g) => g.items.includes(p));
+    if (i < 0) continue;
+    const g = groups[i],
+      rest = g.items.filter((x) => x !== p);
+    if (rest.length) groups[i] = { ...g, items: rest };
+    else groups.splice(i, 1);
+    groups.splice(fwBest(c, days) - 1, 0, { label: p.area, items: [p], days: 1, note: '' });
   }
   const bins = [],
     used = new Set();
@@ -866,7 +900,7 @@ function buildDaysHtml() {
       const labels = day.items.map((p) => p.area).filter((x, i, a) => a.indexOf(x) === i);
       put(
         n,
-        `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3><i class="dt">Day ${n}${datelabel(n) ? ` · ${datelabel(n)}` : ''}</i> ${start && typeof hdDayPill === 'function' ? hdDayPill(c, isoDay(n)) || '' : ''}</h3><span>${day.ski ? { in: 'Getting in', easy: 'An easy day' }[day.ski] || 'A ski day' : day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.rite ? day.sub || '' : day.excursion ? 'A day out' : day.off ? 'Your free day' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : feTitle(day.edge) || 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length === 1 ? esc(day.items[0].name) : day.items.length === 2 && swIs(day.items[0]) ? `Then ${esc(day.items[1].name)}` : `${day.items.length} stops · ${esc(labels.slice(0, 3).join(', '))}`}</small>` : ''}${fePeek(day.edge)}${iso ? tkPeek(iso) : ''}${iso && !day.edge?.air && typeof hdFestPeek === 'function' ? hdFestPeek(c, iso, day) : ''}${icon('down')}</summary>${iso ? tkDayHtml(iso, day.items) : ''}${iso && !day.edge?.air && typeof hdFestHtml === 'function' ? hdFestHtml(c, iso) + hdClashHtml(c, iso, day, cityDay + 1) : ''}${day.label && day.label !== labels.join(' / ') ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.continuation || day.blockDays ? '' : `<button type="button" class="btn light small dy-open" data-action="dy-open" data-id="${c.id}" data-n="${cityDay + 1}">${icon('clock')} Stops and times</button>`}${feAsk(c, cityDay, day)}${iso ? bzDayHtml(iso, day) : ''}${swDayHtml(c, cityDay + 1)}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted day-route">${esc(labels.join(' → '))}${(c.id === 'cusco' && cityDay === 0) || day.easy ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : day.href ? `<a class="btn light small" href="${day.href}">${icon('walk')} See the walk</a>` : `<p class="muted day-route">${feEmpty(day.edge) || (day.ski ? '' : c.safari ? SR_FREE : 'A free day: rest, wander or add a tour.')}</p>`}${dayStopsHtml(c, day, stopHtml)}${day.extras?.length ? `<details class="day-extras" data-keep="extras-${n}"><summary>${icon('plus')}${day.extras.length} more if you have energy${icon('down')}</summary>${day.extras.map(stopHtml).join('')}</details>` : ''}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`,
+        `<details class="daycard ${day.continuation ? 'continuation' : ''}" data-keep="day-${n}"${n === openDay ? ' open' : ''}><summary class="daytitle"><h3><i class="dt">Day ${n}${datelabel(n) ? ` · ${datelabel(n)}` : ''}</i> ${start && typeof hdDayPill === 'function' ? hdDayPill(c, isoDay(n)) || '' : ''}</h3><span>${day.ski ? { in: 'Getting in', easy: 'An easy day' }[day.ski] || 'A ski day' : day.blockDays ? `Excursion day ${day.blockDay} of ${day.blockDays}` : day.continuation ? 'Overnight trip continues' : day.rite ? day.sub || '' : day.excursion ? 'A day out' : day.off ? 'Your free day' : day.items.length ? `About ${Math.ceil(day.hours)} h planned` : feTitle(day.edge) || 'A flexible day'}</span>${day.items.length ? `<small class="day-peek">${day.items.length === 1 ? esc(day.items[0].name) : day.items.length === 2 && swIs(day.items[0]) ? `Then ${esc(day.items[1].name)}` : `${day.items.length} stops · ${esc(labels.slice(0, 3).join(', '))}`}</small>` : ''}${fePeek(day.edge)}${iso ? tkPeek(iso) : ''}${iso && !day.edge?.air && typeof hdFestPeek === 'function' ? hdFestPeek(c, iso, day) : ''}${icon('down')}</summary>${iso ? tkDayHtml(iso, day.items) : ''}${iso && !day.edge?.air && typeof hdFestHtml === 'function' ? hdFestHtml(c, iso) + hdClashHtml(c, iso, day, cityDay + 1) : ''}${day.label && day.label !== labels.join(' / ') ? `<h4 style="font-size:13px;margin:0 0 8px">${esc(day.label)}</h4>` : ''}${day.continuation || day.blockDays ? '' : `<button type="button" class="btn light small dy-open" data-action="dy-open" data-id="${c.id}" data-n="${cityDay + 1}">${icon('clock')} Stops and times</button>`}${feAsk(c, cityDay, day)}${iso ? bzDayHtml(iso, day) : ''}${swDayHtml(c, cityDay + 1)}${fwDayHtml(day)}${day.note ? `<div class="day-context">${foldText(day.note)}</div>` : ''}${day.items.length ? `<p class="muted day-route">${esc(labels.join(' → '))}${(c.id === 'cusco' && cityDay === 0) || day.easy ? ' · keep your first day gentle' : ''}</p>` : day.continuation ? '' : day.href ? `<a class="btn light small" href="${day.href}">${icon('walk')} See the walk</a>` : `<p class="muted day-route">${feEmpty(day.edge) || (day.ski ? '' : c.safari ? SR_FREE : 'A free day: rest, wander or add a tour.')}</p>`}${dayStopsHtml(c, day, stopHtml)}${day.extras?.length ? `<details class="day-extras" data-keep="extras-${n}"><summary>${icon('plus')}${day.extras.length} more if you have energy${icon('down')}</summary>${day.extras.map(stopHtml).join('')}</details>` : ''}${dayDirections(day.items, day.excursion ? null : S.stays[c.id])}</details>`,
       );
       n++;
     }

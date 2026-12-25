@@ -43,7 +43,7 @@ function brOuting(e, today) {
   const far = e.far || e.at >= 1440,
     next = new Date(today + 'T12:00:00Z');
   next.setUTCDate(next.getUTCDate() + 1);
-  const place = e.place || e.ticket?.place || '';
+  const place = e.fw || e.place || e.ticket?.place || '';
   return {
     of: place || nuId(e),
     day: far ? next.toISOString().slice(0, 10) : today,
@@ -152,6 +152,14 @@ function brNeeds(o) {
   // On the lifts: the pass, the helmet, gloves (src/ski.js).
   if (swIs(p)) {
     for (const [id, ico, t] of SW_BRING) add(id, ico, t);
+    later();
+    return out.slice(0, BR_MAX);
+  }
+  // A park: nothing there works without the phone (src/parks.js).
+  if (fwIs(p) && p.fw) {
+    for (const [id, ico, t] of FW_BRING) add(id, ico, t);
+    if (w?.hi >= 28) add('sunhat', 'sun', 'Hat and sunscreen');
+    if (w?.wet >= 10) add('poncho', 'umbrella', 'A rain poncho, easier than an umbrella');
     later();
     return out.slice(0, BR_MAX);
   }

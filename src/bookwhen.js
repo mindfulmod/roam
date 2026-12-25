@@ -24,6 +24,13 @@ const BW_SHUTTLE = {
   where: 'Banff',
   src: 'https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise',
 };
+const BW_TDR = {
+  mo: 2,
+  tz: 'Asia/Tokyo',
+  h: 14,
+  where: 'Japan',
+  src: 'https://www.tokyodisneyresort.jp/en/ticket/index.html',
+};
 const BW_OPEN = {
   'tokyo-ghibli-museum': {
     m10: 1,
@@ -32,6 +39,10 @@ const BW_OPEN = {
     where: 'Japan',
     src: 'https://ghibli-museum.jp/en/tickets/',
   },
+  // The same date two months before, at 2 pm in Japan (src/parks.js). Universal's day is not fixed.
+  'tokyo-disneyland': BW_TDR,
+  'tokyo-disneysea': BW_TDR,
+  'osaka-usj': { mo: 2, about: true, src: 'https://www.usj.co.jp/web/en/us/tickets' },
   'rome-colosseum-and-roman-forum': {
     d: 30,
     src: 'https://colosseo.it/en/visit/opening-times-and-tickets/',
@@ -112,6 +123,14 @@ function bwOpens(id, visit) {
     const d = new Date(visit.slice(0, 7) + '-10T12:00:00Z');
     d.setUTCMonth(d.getUTCMonth() - 1);
     return { open: d.toISOString().slice(0, 10), tz: r.tz, h: r.h, where: r.where, src: r.src };
+  }
+  if (r.mo) {
+    // No 31 April: then the first of May.
+    const d = new Date(visit + 'T12:00:00Z');
+    d.setUTCMonth(d.getUTCMonth() - r.mo);
+    if (d.getUTCDate() !== Number(visit.slice(8))) d.setUTCDate(1);
+    const { tz, h, where, about, src } = r;
+    return { open: d.toISOString().slice(0, 10), tz, h, where, about, src };
   }
   if (r.d) return { open: bwDay(visit, -r.d), src: r.src };
   if (r.rest) {
@@ -230,7 +249,7 @@ function bwTickets() {
 function bwTicketLine(x, today = tlToday()) {
   if (x.by) return today >= x.by ? 'Book now' : `Book by ${bwFmt(x.by, today)}`;
   if (bwIsOpen(x, today)) return 'Open now';
-  if (!x.tz) return `Opens ${bwFmt(x.open, today)}`;
+  if (!x.tz) return `${x.about ? 'Open about' : 'Opens'} ${bwFmt(x.open, today)}`;
   const at = new Date(bwAt(x)),
     day = tlToday(at),
     there = `${x.h % 12 || 12} ${x.h < 12 ? 'am' : 'pm'}`,
