@@ -460,9 +460,14 @@ for (const id of want) {
     .filter((q) => !request.quick || quick.includes(q));
   const seen = new Set();
   const found = [];
-  for (const q of [...new Set(qs)])
+  // Categories and articles first: Commons' own search is often busy, so it is asked only while
+  // there are still few photos to choose from.
+  const direct = (q) => /^(cat|wiki):/.test(q);
+  for (const q of [...new Set(qs)].sort((a, b) => direct(b) - direct(a))) {
+    if (request.quick && found.length >= 12) break;
     for (const f of await search(q, 10)) if (!seen.has(f)) (seen.add(f), found.push(f));
-  if (p.lat && !p.cover && !request.wikiOnly)
+  }
+  if (p.lat && !p.cover && !request.wikiOnly && !(request.quick && found.length >= 12))
     for (const f of await near(p, p.kind === 'see' ? 500 : 150))
       if (!seen.has(f)) (seen.add(f), found.push(f));
   await imageInfo(found);
