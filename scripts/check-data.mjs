@@ -1236,6 +1236,39 @@ for (const id of meta.cityOrder) {
     for (const pid of list) if (!sees.has(pid)) err(`kids ${id}: ${pid} is no sight there`);
   }
 }
+// With a baby (data/baby.json, src/baby.js): each line has the page it was read on, and the places are
+// the city's own.
+{
+  const by = await readJson('data/baby.json'),
+    gc = await readJson('data/guide.json'),
+    meta = await readJson('data/meta.json'),
+    ids = new Set(meta.cityOrder);
+  if (!by.checked) err('baby: no checked date');
+  const lines = (who, v) => {
+    for (const k of ['taxi', 'ride'])
+      if (v[k] && (v[k].length > 140 || !/^https:/.test(v[k + 'Url'] || '') || !v[k + 'From']))
+        err(`baby ${who}: ${k} is one short line with its page`);
+  };
+  for (const [k, v] of Object.entries(by.countries)) {
+    if (!gc.countries[k]) err(`baby: no country ${k}`);
+    lines(k, v);
+  }
+  for (const [id, v] of Object.entries(by.cities)) {
+    if (!ids.has(id)) {
+      err(`baby: no city ${id}`);
+      continue;
+    }
+    lines(id, v);
+    const own = new Set((await readJson(`data/cities/${id}.json`)).items.map((p) => p.id));
+    for (const s of v.stops || [])
+      if (!s.name || !s.what || !/^https:/.test(s.url || '') || (s.place && !own.has(s.place)))
+        err(`baby ${id}: a stop needs a name, what is there and its page`);
+    for (const p of [...Object.keys(v.places || {}), ...(v.carrier || [])])
+      if (!own.has(p)) err(`baby ${id}: ${p} is no place there`);
+    for (const [p, t] of Object.entries(v.places || {}))
+      if (t.length > 130) err(`baby ${id}: ${p}, one short line`);
+  }
+}
 // Fair prices (data/fair.json, src/fair.js): every guide country says whether to haggle and how
 // taxis charge; normal charges are short, with a known icon.
 {

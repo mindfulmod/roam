@@ -209,7 +209,7 @@ const feSum = (items) => items.reduce((n, p) => n + feWorth(p), 0);
 // The best of `pool` that fits: sights first, then what is close by. `held` have a ticket that day.
 function fePick(pool, win, c, date, held = []) {
   const cap = win.ease ? 4 : 24,
-    most = win.ease || S.kids === 'small' || gnAlong() ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
+    most = win.ease || kdNaps() || gnAlong() ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
   let items = [...held];
   for (const p of [...pool].sort((a, b) => feWorth(b) - feWorth(a))) {
     if (items.length >= most) break;

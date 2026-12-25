@@ -28,7 +28,7 @@ const GN_PACE = 'Gentle days: two things, a rest after lunch, rides past 10 min 
 
 // Does this trip want a rest after lunch: little ones or slower walkers along.
 function gnRestDay() {
-  return S.kids === 'small' || gnAlong();
+  return kdNaps() || gnAlong();
 }
 
 // Trip settings and the legs card both set it; on also turns on Go easy on my legs.
@@ -67,7 +67,7 @@ function gnRestHtml(c, items, at = null) {
     where = gnRestAt(c, items, at),
     last = items[where.after - 1],
     pick = typeof ezRestPick === 'function' ? ezRestPick(c, items) : null,
-    nap = S.kids === 'small' ? ' · a nap for little ones' : '';
+    nap = kdNaps() ? ` · a nap for ${S.kids === 'baby' ? 'the baby' : 'little ones'}` : '';
   const place =
     where.after === items.length
       ? ''
@@ -88,7 +88,7 @@ function gnTodayHtml(c, d, date) {
   if (up === `rest-${date}` || gnApart()) return '';
   const stay = S.stays[c.id],
     home = !d.items.some((p) => p.excursion) && gnRestAt(c, d.items, d.day?.at).home;
-  return `<div class="gn-today"><p class="rd-line gn-line">${icon('moon')}<span><b>Rest after lunch</b> · ${GN_REST}${home ? '' : ' · a seat near by'}${S.kids === 'small' ? ' · little ones nap' : ''}</span></p>${stay && home ? `<button type="button" class="btn light small" data-action="rd-stay" data-id="${c.id}">${icon('home')} Back to my stay</button>` : ''}</div>`;
+  return `<div class="gn-today"><p class="rd-line gn-line">${icon('moon')}<span><b>Rest after lunch</b> · ${GN_REST}${home ? '' : ' · a seat near by'}${kdNaps() ? ` · ${S.kids === 'baby' ? 'the baby naps' : 'little ones nap'}` : ''}</span></p>${stay && home ? `<button type="button" class="btn light small" data-action="rd-stay" data-id="${c.id}">${icon('home')} Back to my stay</button>` : ''}</div>`;
 }
 // The rest as a line of its own in Next up: from noon once the morning's stops are ticked, else from
 // 1 pm, until 3. Null when it is not time, or it was ticked off.
@@ -231,9 +231,14 @@ function gnKidPlace(p) {
   return Boolean(c?.kids?.places?.includes(p.id));
 }
 function gnKidPill(p) {
+  if (kdCarrier(p))
+    return `<span class="pill warm gn-kid">${icon('pram')}Carrier, not stroller</span>`;
   return gnKidPlace(p) ? `<span class="pill gn-kid">${icon('kids')}Kids like it</span>` : '';
 }
 function gnPlaceHtml(p) {
+  const baby = kdBabyNote(p);
+  if (baby)
+    return `<p class="gn-kidline">${icon('pram')}<span><b>With a baby</b><small>${esc(baby)}</small></span></p>`;
   return gnKidPlace(p)
     ? `<p class="gn-kidline">${icon('kids')}<span><b>Good with kids</b><small>One of our picks for little ones here</small></span></p>`
     : '';

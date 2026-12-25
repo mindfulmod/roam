@@ -14,6 +14,8 @@ const RD_DUE = {
   passport: 90,
   flights: 75,
   kids: 90,
+  babyjab: 60,
+  askbaby: 75,
   assist: 30,
   chairfly: 90,
   chairtrain: 90,
@@ -240,7 +242,7 @@ function rdItems() {
   if (gwLand() !== null) rows.at(-1).due = 28;
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
-  if (kids) rows.push(kids);
+  if (kids) rows.push(kids, ...kdBabyRows());
   // Help at the airport, when older parents or slower walkers are along (src/gentle.js).
   const assist = typeof gnReadyRow === 'function' ? gnReadyRow() : null;
   if (assist) rows.push(assist);

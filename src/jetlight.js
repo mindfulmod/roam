@@ -21,7 +21,7 @@ function jlLandTip(t = jlLand()) {
         : h >= 14 && h < 19
           ? ['sun', 'Check in, then a short walk in daylight.']
           : ['moon', 'Something light to eat, then bed.'];
-  return `<p class="jl-tip">${icon(tip[0])}${tip[1]}</p>${h >= 5 && h < 17 ? `<p class="jl-tip">${icon('clock')}Nap 20 min at most. Bed after 9 pm.</p>` : ''}`;
+  return `<p class="jl-tip">${icon(tip[0])}${tip[1]}</p>${h >= 5 && h < 17 ? `<p class="jl-tip">${icon('clock')}${kdNaps() ? 'Your own nap' : 'Nap'} 20 min at most. Bed after 9 pm.</p>` : ''}`;
 }
 
 // The Ready to go fold: nights before, on the plane, landing, first days.
@@ -71,5 +71,5 @@ function jlTodayHtml(k, date = '') {
   if (!l || !(l.sun || l.dim)) return '';
   // Indoors at work for most of it: what is left of the light, and the last coffee.
   const sun = date ? bzSun(l.sun, date) : '';
-  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${sun || (l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : '')}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('clock')}Nap 20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
+  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${sun || (l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : '')}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('clock')}${kdNaps() ? 'Your own nap: ' : 'Nap '}20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
 }

@@ -154,10 +154,12 @@ function nnList(c, mood, from, rain) {
 function nnTodayHtml(c, stops = []) {
   if (!c?.items?.length || c.safari) return '';
   const next = stops.find((p) => !S.visited.includes(p.id));
-  return `<div class="nn-row"><span class="nn-q">What now?</span><div class="nn-moods">${NN_MOODS.map(
+  return `<div class="nn-row"><span class="nn-q">What now?</span><div class="nn-moods${S.kids === 'baby' ? ' nn-four' : ''}">${NN_MOODS.map(
     ([k, ic, label]) =>
       `<button type="button" class="nn-mood" data-action="nn-open" data-id="${c.id}" data-key="${k}"${next ? ` data-stop="${next.id}"` : ''}>${icon(ic)}<span>${label}</span></button>`,
-  ).join('')}</div></div>`;
+  ).join(
+    '',
+  )}${S.kids === 'baby' ? `<button type="button" class="nn-mood kd-now" data-action="by-open" data-key="there" data-id="${c.id}">${icon('bottle')}<span>Baby</span></button>` : ''}</div></div>`;
 }
 
 function nnGo(from, p, ride) {
