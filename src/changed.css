@@ -150,8 +150,12 @@ button.chg-name {
 .chg-hold .actions {
   justify-content: center;
 }
+/* Large text on a small phone: the button goes under the heading. */
+.plan-toolbar:has(.chg-open) {
+  flex-wrap: wrap;
+}
 .plan-toolbar .chg-open {
-  flex: none;
+  max-width: 100%;
 }
 @media (max-width: 560px) {
   .chg-list > li {
