@@ -180,9 +180,12 @@ and minutes from each end (`go`), the fare where one is published, and the page 
   has others after it. `hours` holds winter opening hours, with their source.
 - **Tonight's sky** is cloud over the city's dark hours, from Open-Meteo. It says how clear, never that the
   lights will show: nobody can promise them, and the app must not.
-- **Roads**: `wx.roads`, `wx.warn` and `wx.sky` in `data/wx.json` are the official road map, alerts and
-  aurora forecast. On a winter day out of town they come first, with one tap to swap with another day. The
-  app never says a road is safe or open.
+- **Roads** (`src/winroads.js`, `data/winter-roads.json`, guard `tests/winroads.test.mjs`): Canada by
+  province, Finland, Sweden, Norway and Iceland. The official road map and alerts come first on a winter
+  day out of town and on a drive to the next city, with "If one closes" and one tap to swap days. Tire rules
+  sit in the Practical tab and, when the trip has a car, in Ready to go. Every rule names the official page
+  it came from; read them again each autumn. The app never says a road is safe or open.
+- **Aurora forecast**: `wx.sky` in `data/wx.json`.
 - **Your own car**: `S.wheels` lists cities where you rent one for the days out. It changes the times, the
   cost and the way to the airport.
 - **A tour that moved**: "Called off, or moved?" on a ticket for a guide place puts it on another day.
