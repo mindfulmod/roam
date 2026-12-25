@@ -22,7 +22,7 @@ function roRides(c) {
   }));
 }
 // On a road trip the car goes back where it came from: the airport of the first city, if this town
-// is driven to it too.
+// is driven to it too. Towns with a Getting in card come through here as well (lvRides).
 function roReturn(rides) {
   const first = C[S.trip[0]];
   if (rides.length < 2 || !first || !mvWheels(first)) return rides;

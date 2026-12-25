@@ -12108,6 +12108,21 @@
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/Skye#Get_in"
+        },
+        {
+          "code": "GLA",
+          "name": "Glasgow Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Portree",
+              "line": "Hire car",
+              "min": [300, 330]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Isle_of_Skye#Get_in",
+          "rough": true
         }
       ]
     },
@@ -13048,7 +13063,15 @@
               "by": "taxi",
               "to": "Big Buddha pier",
               "line": "Taxi",
-              "min": [10, 10]
+              "min": [10, 10],
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "Koh Phangan",
+              "min": [80, 170],
+              "line": "Boat, with the wait",
+              "then": true
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/Ko_Pha-ngan#Get_in"
@@ -13110,7 +13133,15 @@
               "by": "taxi",
               "to": "Big Buddha pier",
               "line": "Taxi",
-              "min": [10, 10]
+              "min": [10, 10],
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "Koh Tao",
+              "min": [140, 230],
+              "line": "Boat, with the wait",
+              "then": true
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/Ko_Tao#Get_in"
@@ -14251,6 +14282,21 @@
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/La_Fortuna#Get_in"
+        },
+        {
+          "code": "LIR",
+          "name": "Liberia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "La Fortuna",
+              "line": "Hire car",
+              "min": [180, 200]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/La_Fortuna#Get_in",
+          "rough": true
         }
       ]
     },
@@ -14896,6 +14942,4920 @@
             }
           ],
           "url": "https://en.wikivoyage.org/wiki/Moshi#Get_in"
+        }
+      ]
+    },
+    "la-paz": {
+      "hubs": [
+        {
+          "code": "LPB",
+          "name": "El Alto Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Central La Paz",
+              "line": "Official airport taxi",
+              "min": [30, 60],
+              "easy": true,
+              "note": "Use one with a sign on the roof"
+            },
+            {
+              "by": "bus",
+              "to": "Plaza Isabel la Católica",
+              "line": "Airport minibus",
+              "min": [45, 75],
+              "note": "Often full near San Francisco"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/La_Paz#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "The airport is at 4,050 m. Move slowly, drink water and plan nothing for the first day."
+    },
+    "uyuni": {
+      "hubs": [
+        {
+          "name": "La Paz",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Uyuni",
+              "line": "Night bus",
+              "min": [540, 600],
+              "note": "Some take 12 hours or more; take something warm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Uyuni#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Potosí",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Uyuni",
+              "line": "Bus",
+              "min": [180, 240],
+              "note": "Several a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Uyuni#Get_in"
+        },
+        {
+          "code": "UYU",
+          "name": "Uyuni Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Uyuni",
+              "line": "Taxi",
+              "min": [5, 10]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Uyuni#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "sucre": {
+      "hubs": [
+        {
+          "code": "SRE",
+          "name": "Alcantarí Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Sucre centre",
+              "line": "Taxi",
+              "min": [35, 50],
+              "easy": true,
+              "note": "Agree the fare first"
+            },
+            {
+              "by": "bus",
+              "to": "Sucre centre",
+              "line": "Shared van",
+              "min": [45, 60],
+              "note": "Leaves when full"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sucre#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Potosí",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Sucre",
+              "line": "Shared taxi",
+              "min": [150, 180],
+              "note": "Can be fast on bends"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sucre#Get_in"
+        }
+      ]
+    },
+    "puerto-iguazu": {
+      "hubs": [
+        {
+          "code": "IGR",
+          "name": "Iguazú Airport, Argentina",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Puerto Iguazú",
+              "line": "Airport taxi",
+              "min": [25, 35],
+              "easy": true,
+              "note": "Taxi desk in the terminal"
+            },
+            {
+              "by": "bus",
+              "to": "Puerto Iguazú bus station",
+              "line": "Airport bus",
+              "min": [30, 30]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Iguazú#Get_in"
+        },
+        {
+          "code": "IGU",
+          "name": "Foz do Iguaçu Airport, Brazil",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Puerto Iguazú",
+              "line": "Taxi",
+              "min": [30, 90],
+              "note": "The driver stops at both border posts"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Iguazú#Get_in"
+        }
+      ]
+    },
+    "bariloche": {
+      "hubs": [
+        {
+          "code": "BRC",
+          "name": "Bariloche Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi or remis",
+              "min": [20, 30],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "Bus 72",
+              "min": [35, 50],
+              "note": "Stops at the bus station too"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_Carlos_de_Bariloche#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "mendoza": {
+      "hubs": [
+        {
+          "code": "MDZ",
+          "name": "Mendoza Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Remis or taxi",
+              "min": [20, 30],
+              "easy": true,
+              "note": "Prices are posted"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "City bus",
+              "min": [60, 60],
+              "note": "Every 40 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mendoza#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Mendoza bus station",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi",
+              "min": [5, 10],
+              "note": "Better than walking at night"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mendoza#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "ushuaia": {
+      "hubs": [
+        {
+          "code": "USH",
+          "name": "Ushuaia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi",
+              "min": [10, 10],
+              "note": "On the meter"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ushuaia#Get_in"
+        }
+      ]
+    },
+    "el-calafate": {
+      "hubs": [
+        {
+          "code": "FTE",
+          "name": "El Calafate Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your hotel",
+              "line": "Shared shuttle",
+              "min": [20, 40],
+              "easy": true,
+              "note": "Timed with flights"
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi",
+              "min": [20, 25],
+              "note": "Cheaper for three or more"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/El_Calafate#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "el-chalten": {
+      "hubs": [
+        {
+          "name": "El Calafate",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "El Chaltén",
+              "line": "Coach",
+              "min": [180, 180],
+              "note": "Three a day, about 8 am, 1 pm and 6 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/El_Chalten#Get_in"
+        }
+      ]
+    },
+    "salta": {
+      "hubs": [
+        {
+          "code": "SLA",
+          "name": "Salta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi, Uber or Didi",
+              "min": [20, 30],
+              "easy": true,
+              "note": "Taxis use the meter"
+            },
+            {
+              "by": "bus",
+              "to": "Bus station",
+              "line": "Bus 8A",
+              "min": [35, 50],
+              "note": "The stop is 500 m from the terminal"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Salta#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "puerto-natales": {
+      "hubs": [
+        {
+          "code": "PNT",
+          "name": "Puerto Natales Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Puerto Natales",
+              "line": "Airport bus",
+              "min": [15, 20],
+              "easy": true,
+              "note": "Buy at the desk by the bags"
+            },
+            {
+              "by": "taxi",
+              "to": "Puerto Natales",
+              "line": "Taxi",
+              "min": [12, 15]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Natales#Get_in",
+          "rough": true
+        },
+        {
+          "name": "El Calafate",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Puerto Natales",
+              "line": "Coach",
+              "min": [300, 360],
+              "note": "Crosses the border; no fresh food"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Natales#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Punta Arenas",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Puerto Natales",
+              "line": "Coach",
+              "min": [180, 195]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puerto_Natales#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "valparaiso": {
+      "hubs": [
+        {
+          "code": "SCL",
+          "name": "Santiago Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Valparaíso",
+              "line": "Booked transfer",
+              "min": [90, 120]
+            },
+            {
+              "by": "bus",
+              "to": "Pajaritos, for the coach",
+              "line": "Centropuerto bus",
+              "min": [15, 25],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Valparaíso",
+              "min": [90, 100],
+              "line": "Turbus or Pullman",
+              "then": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Valparaíso#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Santiago",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Valparaíso",
+              "line": "Turbus or Pullman",
+              "min": [90, 100],
+              "note": "Many an hour"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Valparaíso#Get_in"
+        }
+      ]
+    },
+    "san-pedro-de-atacama": {
+      "hubs": [
+        {
+          "code": "CJC",
+          "name": "Calama Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your hotel in San Pedro",
+              "line": "Shared transfer",
+              "min": [90, 120],
+              "note": "Desks in arrivals; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_Pedro_de_Atacama#Get_in"
+        },
+        {
+          "name": "Calama",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "San Pedro",
+              "line": "Bus",
+              "min": [90, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_Pedro_de_Atacama#Get_in"
+        }
+      ]
+    },
+    "easter-island": {
+      "hubs": [
+        {
+          "code": "IPC",
+          "name": "Mataveri Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Hanga Roa centre",
+              "min": [15, 15],
+              "cost": [0, 0]
+            },
+            {
+              "by": "taxi",
+              "to": "Your hotel",
+              "line": "Taxi or hotel pick-up",
+              "min": [5, 10],
+              "easy": true,
+              "note": "Most stays meet you with flowers"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Easter_Island#Get_in"
+        }
+      ]
+    },
+    "pucon": {
+      "hubs": [
+        {
+          "code": "ZCO",
+          "name": "Temuco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Pucón",
+              "line": "Shared transfer",
+              "min": [90, 120],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pucon#Get_in",
+          "rough": true
+        }
+      ],
+      "card": "Night coaches run from Santiago too, in about 9 to 12 hours: Turbus and Jac."
+    },
+    "chiloe": {
+      "hubs": [
+        {
+          "code": "PMC",
+          "name": "Puerto Montt Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Castro",
+              "line": "Bus",
+              "min": [210, 240],
+              "easy": true,
+              "note": "From Puerto Montt bus station; the ferry is included"
+            },
+            {
+              "by": "car",
+              "to": "Castro",
+              "line": "Hire car",
+              "min": [165, 195],
+              "note": "Drive onto the ferry at Pargua"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Chiloé_Island#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Pargua",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Chacao, Chiloé",
+              "line": "Car ferry",
+              "min": [25, 30],
+              "note": "Boats come and go all day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Chiloé_Island#Get_in"
+        }
+      ]
+    },
+    "florianopolis": {
+      "hubs": [
+        {
+          "code": "FLN",
+          "name": "Florianópolis Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Centre",
+              "line": "Uber or 99",
+              "min": [20, 35],
+              "easy": true,
+              "note": "Beaches in the north take an hour or more"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "City bus",
+              "min": [35, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Florianopolis#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "manaus": {
+      "hubs": [
+        {
+          "code": "MAO",
+          "name": "Manaus Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Teatro Amazonas",
+              "line": "Uber or 99",
+              "min": [25, 45],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Teatro Amazonas",
+              "line": "Bus 306 or 813",
+              "min": [50, 75],
+              "note": "813 has air conditioning"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Manaus#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "brasilia": {
+      "hubs": [
+        {
+          "code": "BSB",
+          "name": "Brasília Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hotel zone",
+              "line": "Uber or taxi",
+              "min": [15, 25],
+              "easy": true,
+              "note": "About 20 minutes"
+            },
+            {
+              "by": "bus",
+              "to": "Hotel zone",
+              "line": "Executive bus",
+              "min": [30, 45]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Brasilia#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "paraty": {
+      "hubs": [
+        {
+          "name": "Rio de Janeiro",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Paraty",
+              "line": "Costa Verde coach",
+              "min": [240, 285]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paraty#Get_in",
+          "rough": true
+        },
+        {
+          "name": "São Paulo",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Paraty",
+              "line": "Reunidas coach",
+              "min": [330, 360]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paraty#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "ouro-preto": {
+      "hubs": [
+        {
+          "code": "CNF",
+          "name": "Belo Horizonte Confins Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Ouro Preto",
+              "line": "Hire car or booked transfer",
+              "min": [135, 165]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ouro_Preto#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Belo Horizonte",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Ouro Preto",
+              "line": "Pássaro Verde coach",
+              "min": [120, 135],
+              "note": "About hourly"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ouro_Preto#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "jericoacoara": {
+      "hubs": [
+        {
+          "code": "JJD",
+          "name": "Jericoacoara Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Jericoacoara",
+              "line": "Booked 4x4",
+              "min": [60, 90],
+              "note": "The last part is over sand"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jijoca_de_Jericoacoara#Get_in",
+          "rough": true
+        },
+        {
+          "code": "FOR",
+          "name": "Fortaleza Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Jericoacoara",
+              "line": "Booked 4x4",
+              "min": [300, 300],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Jericoacoara",
+              "line": "Fretcar bus and 4x4",
+              "min": [360, 450],
+              "note": "Change at Jijoca"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jijoca_de_Jericoacoara#Get_in"
+        }
+      ]
+    },
+    "fernando-de-noronha": {
+      "hubs": [
+        {
+          "code": "FEN",
+          "name": "Noronha Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Your pousada",
+              "line": "Buggy taxi",
+              "min": [10, 20],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Along the main road",
+              "line": "Island bus",
+              "min": [10, 25],
+              "note": "Runs end to end"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Fernando_de_Noronha#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "You pay an island tax per day of your stay, and a park ticket too. Pay online before you fly."
+    },
+    "bonito": {
+      "hubs": [
+        {
+          "code": "CGR",
+          "name": "Campo Grande Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Bonito",
+              "line": "Shared van",
+              "min": [270, 300],
+              "easy": true,
+              "note": "Book ahead"
+            },
+            {
+              "by": "car",
+              "to": "Bonito",
+              "line": "Hire car",
+              "min": [240, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bonito#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "santa-marta": {
+      "hubs": [
+        {
+          "code": "SMR",
+          "name": "Santa Marta Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Historic centre",
+              "line": "Taxi",
+              "min": [25, 40],
+              "easy": true,
+              "note": "No meter; agree the fare first"
+            },
+            {
+              "by": "bus",
+              "to": "Historic centre",
+              "line": "City bus",
+              "min": [45, 60],
+              "note": "Stops anywhere you ask"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Santa_Marta#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Cartagena",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Santa Marta",
+              "line": "Coach or shared van",
+              "min": [210, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Santa_Marta#Get_in"
+        }
+      ]
+    },
+    "salento": {
+      "hubs": [
+        {
+          "name": "Armenia",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Salento",
+              "line": "Bus",
+              "min": [45, 45],
+              "note": "Every 20 minutes, 5:30 am to 8 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Salento#Get_in"
+        },
+        {
+          "name": "Pereira",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Salento",
+              "line": "Bus",
+              "min": [60, 60],
+              "note": "About hourly"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Salento#Get_in"
+        },
+        {
+          "code": "AXM",
+          "name": "Armenia Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Salento",
+              "line": "Taxi",
+              "min": [45, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Salento#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "cali": {
+      "hubs": [
+        {
+          "code": "CLO",
+          "name": "Cali Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Cali",
+              "line": "Airport taxi",
+              "min": [30, 45],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Cali bus station",
+              "line": "Shared van",
+              "min": [35, 50]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cali#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "san-andres": {
+      "hubs": [
+        {
+          "code": "ADZ",
+          "name": "San Andrés Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "North End hotels",
+              "line": "Taxi",
+              "min": [5, 10],
+              "easy": true
+            },
+            {
+              "by": "walk",
+              "to": "North End beach",
+              "min": [10, 20],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/San_Andres_y_Providencia#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "You need a tourist card, sold at the gate before your flight. Keep it: they check it when you leave."
+    },
+    "guatape": {
+      "hubs": [
+        {
+          "name": "Medellín Terminal del Norte",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Guatapé",
+              "line": "Coach",
+              "min": [120, 180],
+              "cost": [25000, 25000],
+              "note": "About hourly from 6 am; cash only"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Guatape#Get_in"
+        }
+      ],
+      "watch": "Buy your return ticket when you arrive. The last bus back is about 6:30 pm, and weekends fill up."
+    },
+    "villa-de-leyva": {
+      "hubs": [
+        {
+          "name": "Bogotá",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Villa de Leyva",
+              "line": "Direct coach",
+              "min": [240, 240],
+              "note": "Two a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Villa_de_Leyva#Get_in"
+        },
+        {
+          "name": "Tunja",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Villa de Leyva",
+              "line": "Minibus",
+              "min": [60, 60],
+              "note": "Every 15 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Villa_de_Leyva#Get_in"
+        }
+      ]
+    },
+    "puno": {
+      "hubs": [
+        {
+          "code": "JUL",
+          "name": "Juliaca Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Puno",
+              "line": "Shared shuttle",
+              "min": [45, 60],
+              "note": "Meets flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puno#Get_in"
+        },
+        {
+          "name": "Cusco",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Puno",
+              "line": "Coach",
+              "min": [360, 480],
+              "note": "By day, for the views"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Puno#Get_in"
+        }
+      ],
+      "watch": "Puno is at 3,800 m. If you come straight from Lima, rest on the first day."
+    },
+    "huaraz": {
+      "hubs": [
+        {
+          "name": "Lima",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Huaraz",
+              "line": "Movil Bus or Cruz del Sur",
+              "min": [480, 480],
+              "note": "Night or day; book a good seat"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Huaraz#Get_in"
+        }
+      ],
+      "watch": "Huaraz is at 3,050 m, and the lakes are much higher. Climb slowly."
+    },
+    "iquitos": {
+      "hubs": [
+        {
+          "code": "IQT",
+          "name": "Iquitos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Mototaxi or taxi",
+              "min": [20, 30],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Iquitos#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Drivers crowd round at arrivals. If your lodge is sending someone, look for your name and walk past the rest."
+    },
+    "mancora": {
+      "hubs": [
+        {
+          "code": "TYL",
+          "name": "Talara Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Máncora",
+              "line": "Taxi or booked van",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Máncora#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Piura",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Máncora",
+              "line": "EPPO bus",
+              "min": [180, 210],
+              "note": "About 20 a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Máncora#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "paracas": {
+      "hubs": [
+        {
+          "name": "Lima",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Paracas",
+              "line": "Cruz del Sur or Peru Hop",
+              "min": [210, 240],
+              "note": "Ask for Paracas, not Pisco"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paracas#Get_in"
+        },
+        {
+          "name": "Pisco",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Paracas",
+              "line": "Taxi",
+              "min": [25, 30]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paracas#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "cuenca": {
+      "hubs": [
+        {
+          "code": "CUE",
+          "name": "Cuenca Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "line": "Yellow taxi",
+              "min": [10, 15],
+              "easy": true
+            },
+            {
+              "by": "tram",
+              "to": "Old town",
+              "line": "Tranvía",
+              "min": [15, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cuenca_(Ecuador)#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Guayaquil",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Cuenca",
+              "line": "Coach or shared van",
+              "min": [210, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Cuenca_(Ecuador)#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "banos": {
+      "hubs": [
+        {
+          "name": "Quito Quitumbe",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Baños",
+              "line": "Coach",
+              "min": [210, 210],
+              "note": "Frequent all day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Baños#Get_in"
+        },
+        {
+          "name": "Ambato",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Baños",
+              "line": "Bus",
+              "min": [60, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Baños#Get_in"
+        },
+        {
+          "name": "Guayaquil",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Baños",
+              "line": "Coach",
+              "min": [330, 330]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Baños#Get_in"
+        }
+      ]
+    },
+    "guayaquil": {
+      "hubs": [
+        {
+          "code": "GYE",
+          "name": "Guayaquil Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Malecón, downtown",
+              "line": "Uber or Cabify",
+              "min": [12, 25],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Malecón, downtown",
+              "line": "Airport taxi",
+              "min": [12, 25],
+              "note": "Use the official rank"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Guayaquil#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "otavalo": {
+      "hubs": [
+        {
+          "name": "Quito Carcelén",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Otavalo",
+              "line": "Coach",
+              "min": [120, 120],
+              "note": "Every 15 minutes or so"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Otavalo#Get_in"
+        },
+        {
+          "code": "UIO",
+          "name": "Quito Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Otavalo",
+              "line": "Taxi",
+              "min": [90, 110]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Otavalo#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "mindo": {
+      "hubs": [
+        {
+          "name": "Quito La Ofelia",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Mindo",
+              "line": "Flor del Valle bus",
+              "min": [120, 150],
+              "note": "Few a day; go early at weekends"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mindo#Get_in"
+        },
+        {
+          "code": "UIO",
+          "name": "Quito Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Mindo",
+              "line": "Booked driver",
+              "min": [120, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mindo#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "asuncion": {
+      "hubs": [
+        {
+          "code": "ASU",
+          "name": "Asunción Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Airport taxi",
+              "min": [30, 45],
+              "easy": true,
+              "note": "Fixed fare"
+            },
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "Bus 30-A",
+              "min": [60, 60],
+              "note": "Not at night; needs a card"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Asunción#Get_in"
+        }
+      ]
+    },
+    "punta-del-este": {
+      "hubs": [
+        {
+          "name": "Montevideo Tres Cruces",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Punta del Este",
+              "line": "COT or Copsa coach",
+              "min": [120, 120],
+              "note": "Many a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Punta_del_Este#Get_in"
+        },
+        {
+          "code": "MVD",
+          "name": "Montevideo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Punta del Este",
+              "line": "COT or Copsa coach",
+              "min": [105, 120],
+              "note": "Stops at the terminal"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Punta_del_Este#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "colonia": {
+      "hubs": [
+        {
+          "name": "Buenos Aires",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Colonia",
+              "line": "Buquebus or Colonia Express",
+              "min": [75, 75],
+              "note": "Passport checks before you board"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Colonia#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Colonia ferry port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "The old town",
+              "min": [10, 15],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Colonia#Get_in"
+        },
+        {
+          "name": "Montevideo",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Colonia",
+              "line": "Coach",
+              "min": [150, 210],
+              "note": "Many a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Colonia#Get_in"
+        }
+      ]
+    },
+    "pamukkale": {
+      "hubs": [
+        {
+          "name": "Denizli",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Pamukkale village",
+              "line": "Minibus",
+              "min": [20, 30],
+              "note": "Downstairs in the bus station, every 20 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pamukkale#Get_in"
+        },
+        {
+          "code": "DNZ",
+          "name": "Denizli Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Pamukkale",
+              "line": "Shuttle",
+              "min": [60, 75],
+              "note": "Timed with flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Pamukkale#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kas": {
+      "hubs": [
+        {
+          "code": "DLM",
+          "name": "Dalaman Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kaş",
+              "line": "Mavi Transfer shuttle",
+              "min": [150, 180],
+              "note": "Timed with flights; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaş#Get_in"
+        },
+        {
+          "name": "Antalya",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kaş",
+              "line": "Bus",
+              "min": [240, 240],
+              "note": "Every 45 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaş#Get_in"
+        },
+        {
+          "name": "Kaş bus station",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "The old town",
+              "line": "Dolmuş",
+              "min": [10, 15],
+              "note": "The station is 5 km out of town"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaş#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "konya": {
+      "hubs": [
+        {
+          "name": "Istanbul",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Konya",
+              "line": "YHT fast train",
+              "min": [285, 285],
+              "note": "Four a day; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Konya#Get_in"
+        },
+        {
+          "name": "Ankara",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Konya",
+              "line": "YHT fast train",
+              "min": [105, 105],
+              "note": "Five a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Konya#Get_in"
+        },
+        {
+          "code": "KYA",
+          "name": "Konya Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "Havaş shuttle",
+              "min": [40, 40],
+              "note": "Timed with flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Konya#Get_in"
+        }
+      ]
+    },
+    "trabzon": {
+      "hubs": [
+        {
+          "code": "TZX",
+          "name": "Trabzon Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "Havaş shuttle",
+              "min": [20, 30],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi",
+              "min": [12, 20]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Trabzon#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Trabzon bus station",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Centre",
+              "line": "Free shuttle",
+              "min": [10, 15],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Trabzon#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "alula": {
+      "hubs": [
+        {
+          "code": "ULH",
+          "name": "AlUla Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "AlUla town",
+              "line": "Hotel car or hire car",
+              "min": [30, 40],
+              "note": "Book it before you land"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Al-Ula#Get_in",
+          "rough": true
+        },
+        {
+          "code": "MED",
+          "name": "Medina Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "AlUla",
+              "line": "Hire car",
+              "min": [210, 240],
+              "note": "About 300 km"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Al-Ula#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Do not count on finding an app car at the airport."
+    },
+    "haifa": {
+      "hubs": [
+        {
+          "code": "TLV",
+          "name": "Ben Gurion Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Haifa",
+              "line": "Israel Railways",
+              "min": [80, 80],
+              "note": "No trains from Friday afternoon to Saturday night"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Haifa#Get_in"
+        },
+        {
+          "code": "HFA",
+          "name": "Haifa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Haifa centre",
+              "line": "Taxi",
+              "min": [10, 15],
+              "note": "Few flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Haifa#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "karbala": {
+      "hubs": [
+        {
+          "code": "NJF",
+          "name": "Najaf Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Karbala",
+              "line": "Taxi or shared taxi",
+              "min": [75, 105],
+              "note": "About 80 km"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Karbala#Get_in",
+          "rough": true
+        },
+        {
+          "code": "BGW",
+          "name": "Baghdad Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Karbala",
+              "line": "Booked driver",
+              "min": [90, 150],
+              "note": "Checkpoints add time"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Karbala#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Many governments advise against travel here. Read your own before you book, and check it again before you fly."
+    },
+    "najaf": {
+      "hubs": [
+        {
+          "code": "NJF",
+          "name": "Najaf Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Imam Ali Shrine",
+              "line": "Taxi",
+              "min": [20, 30],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Najaf#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Karbala",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Najaf",
+              "line": "Shared taxi",
+              "min": [75, 105]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Najaf#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Many governments advise against travel here. Read your own before you book, and check it again before you fly."
+    },
+    "mashhad": {
+      "hubs": [
+        {
+          "code": "MHD",
+          "name": "Mashhad Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Imam Reza Shrine",
+              "line": "Line 1",
+              "min": [25, 35],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Imam Reza Shrine",
+              "line": "Airport taxi",
+              "min": [20, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mashhad#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Mashhad station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Imam Reza Shrine",
+              "line": "Taxi or Snapp",
+              "min": [10, 15]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mashhad#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Many governments advise against travel here. Read your own before you book, and check it again before you fly."
+    },
+    "bukhara": {
+      "hubs": [
+        {
+          "name": "Bukhara station, Kogon",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "line": "Yandex Go or taxi",
+              "min": [25, 35],
+              "easy": true,
+              "note": "15 km out"
+            },
+            {
+              "by": "bus",
+              "to": "Old town",
+              "line": "City bus",
+              "min": [40, 60],
+              "note": "Stops at about 6 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bukhara#Get_in"
+        },
+        {
+          "code": "BHK",
+          "name": "Bukhara Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Old town",
+              "line": "Yandex Go or taxi",
+              "min": [10, 15],
+              "easy": true
+            },
+            {
+              "by": "walk",
+              "to": "Old town",
+              "min": [40, 40],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bukhara#Get_in"
+        }
+      ]
+    },
+    "khiva": {
+      "hubs": [
+        {
+          "code": "UGC",
+          "name": "Urgench Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Khiva",
+              "line": "Taxi",
+              "min": [40, 50],
+              "easy": true,
+              "note": "40 km; agree the fare first"
+            },
+            {
+              "by": "bus",
+              "to": "Khiva",
+              "line": "Bus from Urgench bazaar",
+              "min": [60, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Khiva#Get_in"
+        },
+        {
+          "name": "Khiva station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "The old city",
+              "line": "Straight ahead",
+              "min": [15, 20],
+              "cost": [0, 0]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Khiva#Get_in"
+        }
+      ]
+    },
+    "lalibela": {
+      "hubs": [
+        {
+          "code": "LLI",
+          "name": "Lalibela Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Lalibela",
+              "line": "Hotel or shared minibus",
+              "min": [30, 30],
+              "note": "19 km; hotels meet flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lalibela#Get_in"
+        }
+      ],
+      "watch": "Many governments, Canada included, advise against travel to this region. Flights and roads can stop with little warning."
+    },
+    "kruger": {
+      "hubs": [
+        {
+          "code": "MQP",
+          "name": "Kruger Mpumalanga Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Numbi Gate",
+              "line": "Hire car",
+              "min": [45, 60],
+              "easy": true,
+              "note": "Be at the gate well before it shuts"
+            },
+            {
+              "by": "car",
+              "to": "Skukuza",
+              "line": "Hire car",
+              "min": [90, 120]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kruger_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "SZK",
+          "name": "Skukuza Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your camp or lodge",
+              "line": "Lodge car or hire car",
+              "min": [10, 30],
+              "note": "Inside the park"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kruger_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "JNB",
+          "name": "Johannesburg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "The southern gates",
+              "line": "Hire car",
+              "min": [260, 300]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kruger_National_Park#Get_in"
+        }
+      ],
+      "watch": "Gates and camps shut at sunset, and late arrivals pay a fine. Land by midday if you can."
+    },
+    "serengeti": {
+      "hubs": [
+        {
+          "code": "SEU",
+          "name": "Seronera Airstrip",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your camp",
+              "line": "Camp vehicle",
+              "min": [15, 60],
+              "note": "You see animals on the way"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Serengeti_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "JRO",
+          "name": "Kilimanjaro Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Central Serengeti",
+              "line": "Safari 4x4",
+              "min": [480, 540],
+              "note": "Best split over two days"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Serengeti_National_Park#Get_in"
+        }
+      ]
+    },
+    "maasai-mara": {
+      "hubs": [
+        {
+          "code": "WIL",
+          "name": "Nairobi Wilson Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "The Mara",
+              "line": "Safari 4x4",
+              "min": [300, 360],
+              "note": "Or fly in 45 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Maasai_Mara_National_Reserve#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Mara airstrips",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Your camp",
+              "line": "Camp vehicle",
+              "min": [15, 60],
+              "note": "Tell your camp which airstrip"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Maasai_Mara_National_Reserve#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Small planes leave from Wilson, not the main Nairobi airport. Allow 2 hours to change between them."
+    },
+    "lamu": {
+      "hubs": [
+        {
+          "code": "LAU",
+          "name": "Manda Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Lamu town",
+              "line": "Boat",
+              "min": [10, 20],
+              "note": "Your stay can send one"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lamu#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Mokowe",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Lamu town",
+              "line": "Shared speedboat",
+              "min": [15, 15],
+              "note": "Leaves when full"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lamu#Get_in"
+        }
+      ]
+    },
+    "knysna": {
+      "hubs": [
+        {
+          "code": "GRJ",
+          "name": "George Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Knysna",
+              "line": "Hire car",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Knysna#Get_in",
+          "rough": true
+        },
+        {
+          "code": "CPT",
+          "name": "Cape Town Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Knysna",
+              "line": "Hire car",
+              "min": [330, 390],
+              "note": "About 500 km on the N2"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Knysna#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "stellenbosch": {
+      "hubs": [
+        {
+          "code": "CPT",
+          "name": "Cape Town Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Stellenbosch",
+              "line": "Hire car or booked transfer",
+              "min": [35, 45]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Stellenbosch#Get_in"
+        }
+      ]
+    },
+    "franschhoek": {
+      "hubs": [
+        {
+          "code": "CPT",
+          "name": "Cape Town Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Franschhoek",
+              "line": "Hire car or booked transfer",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Franschhoek#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "hermanus": {
+      "hubs": [
+        {
+          "code": "CPT",
+          "name": "Cape Town Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hermanus",
+              "line": "Hire car or booked transfer",
+              "min": [90, 105]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Hermanus#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "sossusvlei": {
+      "hubs": [
+        {
+          "code": "WDH",
+          "name": "Windhoek Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Sesriem, the park gate",
+              "line": "Hire car",
+              "min": [300, 330],
+              "note": "Gravel for the last part; drive by day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sossusvlei#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "windhoek": {
+      "hubs": [
+        {
+          "code": "WDH",
+          "name": "Hosea Kutako Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "line": "Airport taxi",
+              "min": [40, 45],
+              "note": "Booth in arrivals"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Windhoek#Get_in"
+        }
+      ]
+    },
+    "swakopmund": {
+      "hubs": [
+        {
+          "code": "WVB",
+          "name": "Walvis Bay Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Swakopmund",
+              "line": "Shuttle",
+              "min": [30, 45],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Swakopmund#Get_in",
+          "rough": true
+        },
+        {
+          "code": "WDH",
+          "name": "Windhoek Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Swakopmund",
+              "line": "Hire car",
+              "min": [240, 300]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Swakopmund#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Windhoek",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Swakopmund",
+              "line": "Minibus shuttle",
+              "min": [240, 360]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Swakopmund#Get_in"
+        }
+      ]
+    },
+    "okavango": {
+      "hubs": [
+        {
+          "code": "MUB",
+          "name": "Maun Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Maun centre",
+              "min": [5, 10],
+              "cost": [0, 0],
+              "note": "Two blocks"
+            },
+            {
+              "by": "taxi",
+              "to": "Camps north of town",
+              "line": "Taxi",
+              "min": [15, 25]
+            },
+            {
+              "by": "car",
+              "to": "Delta camps",
+              "line": "Small plane",
+              "min": [20, 60],
+              "easy": true,
+              "note": "Your camp books it; soft bags only"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Maun#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kampala": {
+      "hubs": [
+        {
+          "code": "EBB",
+          "name": "Entebbe Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Kampala",
+              "line": "Uber, Bolt or Faras",
+              "min": [45, 90],
+              "easy": true,
+              "note": "By the expressway; longer at rush hour"
+            },
+            {
+              "by": "taxi",
+              "to": "Kampala",
+              "line": "Airport taxi",
+              "min": [45, 90],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kampala#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "bwindi": {
+      "hubs": [
+        {
+          "code": "EBB",
+          "name": "Entebbe Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Bwindi",
+              "line": "Driver and 4x4",
+              "min": [540, 600],
+              "note": "Best with a night on the way"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bwindi_Impenetrable_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "KHX",
+          "name": "Kihihi Airstrip",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Buhoma",
+              "line": "Lodge car",
+              "min": [60, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bwindi_Impenetrable_National_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "antananarivo": {
+      "hubs": [
+        {
+          "code": "TNR",
+          "name": "Ivato Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "City centre",
+              "line": "Taxi",
+              "min": [40, 75],
+              "easy": true,
+              "note": "Agree the fare before you get in"
+            },
+            {
+              "by": "car",
+              "to": "City centre",
+              "line": "Misy app",
+              "min": [40, 75]
+            },
+            {
+              "by": "bus",
+              "to": "City centre",
+              "line": "Tsara shuttle",
+              "min": [45, 90],
+              "note": "Shared or private; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Antananarivo#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "djerba": {
+      "hubs": [
+        {
+          "code": "DJE",
+          "name": "Djerba Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Houmt Souk",
+              "line": "Yellow taxi",
+              "min": [15, 20],
+              "easy": true,
+              "note": "Ask for the meter"
+            },
+            {
+              "by": "taxi",
+              "to": "The beach hotels",
+              "line": "Yellow taxi",
+              "min": [25, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Djerba#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "siwa": {
+      "hubs": [
+        {
+          "name": "Marsa Matruh",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Siwa",
+              "line": "West & Mid Delta bus",
+              "min": [240, 270],
+              "note": "300 km of desert road"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Siwa#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Desert trips need a permit, which your hotel or guide arranges. Bring your passport.",
+      "card": "A night bus runs from Cairo too. It leaves about 8 pm and takes 12 hours."
+    },
+    "dahab": {
+      "hubs": [
+        {
+          "code": "SSH",
+          "name": "Sharm El Sheikh Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Dahab",
+              "line": "Driver booked by your hotel",
+              "min": [75, 90],
+              "note": "Airport taxis ask far more"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Dahab#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Cairo",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Dahab",
+              "line": "Go Bus",
+              "min": [540, 540],
+              "note": "Six a day; keep your passport handy"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Dahab#Get_in"
+        }
+      ]
+    },
+    "vang-vieng": {
+      "hubs": [
+        {
+          "name": "Vientiane",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Vang Vieng",
+              "line": "Laos-China Railway",
+              "min": [60, 60],
+              "note": "Book in the LCR app, days ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Vang_Vieng#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Luang Prabang",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Vang Vieng",
+              "line": "Laos-China Railway",
+              "min": [60, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Vang_Vieng#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Vientiane",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Vang Vieng",
+              "line": "Minivan on the expressway",
+              "min": [90, 120]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Vang_Vieng#Get_in"
+        }
+      ]
+    },
+    "luang-namtha": {
+      "hubs": [
+        {
+          "name": "Na Teuy",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Luang Namtha",
+              "line": "Shared van",
+              "min": [40, 60],
+              "note": "Meets the trains"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luang_Namtha#Get_in",
+          "rough": true
+        },
+        {
+          "code": "LXG",
+          "name": "Luang Namtha Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Town",
+              "line": "Shared tuk-tuk",
+              "min": [10, 20],
+              "note": "Waits for flights"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luang_Namtha#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Luang Namtha bus station",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Town",
+              "line": "Shared tuk-tuk",
+              "min": [15, 25],
+              "note": "10 km out"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Luang_Namtha#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kampot": {
+      "hubs": [
+        {
+          "name": "Phnom Penh",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kampot",
+              "line": "Giant Ibis bus or minivan",
+              "min": [150, 240],
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Kampot",
+              "line": "Private taxi",
+              "min": [120, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kampot#Get_in"
+        },
+        {
+          "name": "Phnom Penh station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kampot",
+              "line": "Royal Railway",
+              "min": [270, 300],
+              "note": "One a day, slow and scenic"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kampot#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kushinagar": {
+      "hubs": [
+        {
+          "code": "GOP",
+          "name": "Gorakhpur Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Kushinagar",
+              "line": "Taxi",
+              "min": [90, 120],
+              "note": "55 km"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kushinagar#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Gorakhpur",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Kushinagar",
+              "line": "State bus",
+              "min": [120, 120],
+              "note": "Frequent"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kushinagar#Get_in"
+        }
+      ]
+    },
+    "thimphu": {
+      "hubs": [
+        {
+          "code": "PBH",
+          "name": "Paro Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Thimphu",
+              "line": "Your guide and driver",
+              "min": [75, 90],
+              "note": "They wait for you outside"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paro#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kumano": {
+      "hubs": [
+        {
+          "name": "Shin-Osaka",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kii-Tanabe",
+              "line": "Kuroshio limited express",
+              "min": [130, 150],
+              "note": "All seats are reserved"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kumano_Kodo#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Kii-Tanabe",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Hongu",
+              "line": "Ryujin or Meiko bus",
+              "min": [110, 130],
+              "note": "Few a day; sit at the back, coins ready"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kumano_Kodo#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "tokushima": {
+      "hubs": [
+        {
+          "name": "Osaka",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tokushima station",
+              "line": "Highway bus",
+              "min": [150, 165],
+              "note": "About 23 a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tokushima#Get_in"
+        },
+        {
+          "name": "Kobe Shin-Kobe",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tokushima station",
+              "line": "Highway bus",
+              "min": [120, 120]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tokushima#Get_in"
+        },
+        {
+          "code": "TKS",
+          "name": "Tokushima Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tokushima station",
+              "line": "Airport bus",
+              "min": [25, 30]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tokushima#Get_in"
+        },
+        {
+          "code": "KIX",
+          "name": "Kansai Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tokushima station",
+              "line": "Airport bus",
+              "min": [165, 165]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tokushima#Get_in"
+        }
+      ]
+    },
+    "rarotonga": {
+      "hubs": [
+        {
+          "code": "RAR",
+          "name": "Rarotonga Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your hotel",
+              "line": "Shared shuttle",
+              "min": [10, 45],
+              "easy": true,
+              "note": "Book with your room"
+            },
+            {
+              "by": "taxi",
+              "to": "Muri",
+              "line": "Taxi",
+              "min": [20, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Rarotonga#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "wanaka": {
+      "hubs": [
+        {
+          "code": "ZQN",
+          "name": "Queenstown Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Wānaka",
+              "line": "Hire car",
+              "min": [70, 90],
+              "easy": true,
+              "note": "The Crown Range road is short but steep"
+            },
+            {
+              "by": "bus",
+              "to": "Wānaka",
+              "line": "Shuttle bus",
+              "min": [75, 105],
+              "note": "A few a day; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Wanaka#Get_in"
+        }
+      ]
+    },
+    "bay-of-islands": {
+      "hubs": [
+        {
+          "code": "AKL",
+          "name": "Auckland Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Paihia",
+              "line": "Hire car",
+              "min": [210, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paihia#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Auckland",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Paihia",
+              "line": "InterCity coach",
+              "min": [240, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paihia#Get_in"
+        },
+        {
+          "code": "KKE",
+          "name": "Kerikeri Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Paihia",
+              "line": "Shuttle van",
+              "min": [20, 30],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Paihia#Get_in"
+        }
+      ]
+    },
+    "franz-josef": {
+      "hubs": [
+        {
+          "code": "HKK",
+          "name": "Hokitika Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Franz Josef",
+              "line": "Hire car",
+              "min": [120, 135]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Franz_Josef#Get_in",
+          "rough": true
+        },
+        {
+          "code": "CHC",
+          "name": "Christchurch Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Franz Josef",
+              "line": "Hire car",
+              "min": [300, 330],
+              "note": "Over the mountains; check the road"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Franz_Josef#Get_in"
+        },
+        {
+          "code": "ZQN",
+          "name": "Queenstown Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Franz Josef",
+              "line": "Hire car",
+              "min": [300, 330]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Franz_Josef#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kaikoura": {
+      "hubs": [
+        {
+          "code": "CHC",
+          "name": "Christchurch Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Kaikōura",
+              "line": "Hire car",
+              "min": [150, 165]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaikoura#Get_in"
+        },
+        {
+          "name": "Christchurch",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kaikōura",
+              "line": "Coastal Pacific",
+              "min": [170, 190],
+              "note": "Only in the warmer months"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kaikoura#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "airlie-beach": {
+      "hubs": [
+        {
+          "code": "PPP",
+          "name": "Whitsunday Coast Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Airlie Beach",
+              "line": "Airport shuttle",
+              "min": [40, 45],
+              "easy": true,
+              "note": "Booth in arrivals; waits for all bags"
+            },
+            {
+              "by": "taxi",
+              "to": "Airlie Beach",
+              "line": "Taxi",
+              "min": [30, 35],
+              "note": "Few wait; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Airlie_Beach#Get_in"
+        },
+        {
+          "code": "HTI",
+          "name": "Hamilton Island Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Port of Airlie",
+              "line": "Cruise Whitsundays",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Airlie_Beach#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "apollo-bay": {
+      "hubs": [
+        {
+          "code": "MEL",
+          "name": "Melbourne Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Apollo Bay",
+              "line": "Hire car",
+              "min": [180, 210],
+              "note": "By the inland road; the coast road takes longer"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Apollo_Bay#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kangaroo-island": {
+      "hubs": [
+        {
+          "name": "Cape Jervis",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Penneshaw",
+              "line": "SeaLink ferry",
+              "min": [45, 45],
+              "note": "Takes cars; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kangaroo_Island#Get_in",
+          "rough": true
+        },
+        {
+          "code": "KGC",
+          "name": "Kingscote Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your stay",
+              "line": "KI Transfers shuttle",
+              "min": [15, 60],
+              "note": "Meets every flight"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kangaroo_Island#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "broome": {
+      "hubs": [
+        {
+          "code": "BME",
+          "name": "Broome Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Chinatown",
+              "min": [10, 15],
+              "cost": [0, 0]
+            },
+            {
+              "by": "taxi",
+              "to": "Cable Beach",
+              "line": "Taxi",
+              "min": [10, 15],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Cable Beach",
+              "line": "Broome Explorer Bus",
+              "min": [20, 25],
+              "note": "From the Courthouse stop"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Broome#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "port-vila": {
+      "hubs": [
+        {
+          "code": "VLI",
+          "name": "Bauerfield Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "line": "Taxi",
+              "min": [15, 20],
+              "easy": true,
+              "note": "Fixed fares on a list by the door"
+            },
+            {
+              "by": "bus",
+              "to": "Your hotel",
+              "line": "Shared shuttle",
+              "min": [20, 40]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Port_Vila#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "apia": {
+      "hubs": [
+        {
+          "code": "APW",
+          "name": "Faleolo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your hotel",
+              "line": "Shared shuttle",
+              "min": [45, 60],
+              "easy": true,
+              "note": "Book ahead"
+            },
+            {
+              "by": "taxi",
+              "to": "Apia",
+              "line": "Taxi",
+              "min": [40, 50],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Apia#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "springdale": {
+      "hubs": [
+        {
+          "code": "LAS",
+          "name": "Las Vegas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Springdale",
+              "line": "Hire car",
+              "min": [165, 180],
+              "note": "Utah is an hour ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Springdale_(Utah)#Get_in"
+        },
+        {
+          "code": "SGU",
+          "name": "St. George Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Springdale",
+              "line": "Hire car",
+              "min": [45, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Springdale_(Utah)#Get_in"
+        }
+      ]
+    },
+    "mariposa": {
+      "hubs": [
+        {
+          "code": "FAT",
+          "name": "Fresno Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Mariposa",
+              "line": "Hire car",
+              "min": [75, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mariposa#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Merced",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Mariposa",
+              "line": "YARTS bus",
+              "min": [45, 45],
+              "note": "Goes on into Yosemite Valley"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mariposa#Get_in"
+        },
+        {
+          "code": "SFO",
+          "name": "San Francisco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Mariposa",
+              "line": "Hire car",
+              "min": [180, 210]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mariposa#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "west-yellowstone": {
+      "hubs": [
+        {
+          "code": "BZN",
+          "name": "Bozeman Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "West Yellowstone",
+              "line": "Hire car",
+              "min": [90, 105]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/West_Yellowstone#Get_in",
+          "rough": true
+        },
+        {
+          "code": "WYS",
+          "name": "Yellowstone Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "West Yellowstone",
+              "line": "Hire car",
+              "min": [5, 10],
+              "note": "Summer flights only"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/West_Yellowstone#Get_in",
+          "rough": true
+        },
+        {
+          "code": "SLC",
+          "name": "Salt Lake City Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "West Yellowstone",
+              "line": "Salt Lake Express",
+              "min": [330, 360],
+              "note": "Not every day in winter"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/West_Yellowstone#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "glacier": {
+      "hubs": [
+        {
+          "code": "FCA",
+          "name": "Glacier Park Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "West Glacier",
+              "line": "Hire car",
+              "min": [25, 35]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Glacier_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Whitefish",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "car",
+              "to": "West Glacier",
+              "line": "Hire car",
+              "min": [35, 45],
+              "note": "Pick the car up in town"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Glacier_National_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "gatlinburg": {
+      "hubs": [
+        {
+          "code": "TYS",
+          "name": "Knoxville Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Gatlinburg",
+              "line": "Hire car",
+              "min": [60, 75],
+              "note": "Leaf season adds time"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Gatlinburg#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "bar-harbor": {
+      "hubs": [
+        {
+          "code": "BGR",
+          "name": "Bangor Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Bar Harbor",
+              "line": "Hire car",
+              "min": [60, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bar_Harbor#Get_in"
+        },
+        {
+          "code": "BHB",
+          "name": "Bar Harbor Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Bar Harbor",
+              "line": "Island Explorer",
+              "min": [45, 45],
+              "cost": [0, 0],
+              "easy": true,
+              "note": "Free, in summer only"
+            },
+            {
+              "by": "car",
+              "to": "Bar Harbor",
+              "line": "Hire car",
+              "min": [20, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bar_Harbor#Get_in"
+        },
+        {
+          "code": "BOS",
+          "name": "Boston Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Bar Harbor",
+              "line": "Hire car",
+              "min": [300, 330]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bar_Harbor#Get_in"
+        }
+      ]
+    },
+    "estes-park": {
+      "hubs": [
+        {
+          "code": "DEN",
+          "name": "Denver Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Estes Park",
+              "line": "Hire car",
+              "min": [95, 110],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Estes Park",
+              "line": "Estes Park Shuttle",
+              "min": [120, 150],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Estes_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "port-angeles": {
+      "hubs": [
+        {
+          "code": "SEA",
+          "name": "Seattle Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Port Angeles",
+              "line": "Hire car",
+              "min": [150, 180],
+              "easy": true,
+              "note": "By ferry, or round through Tacoma"
+            },
+            {
+              "by": "bus",
+              "to": "Port Angeles",
+              "line": "Rocket shuttle",
+              "min": [180, 240],
+              "note": "Door to door; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Port_Angeles#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Bainbridge Island",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Port Angeles",
+              "line": "Strait Shot bus 123",
+              "min": [110, 120],
+              "note": "Two or three a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Port_Angeles#Get_in"
+        },
+        {
+          "name": "Victoria, Canada",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Port Angeles",
+              "line": "Coho ferry",
+              "min": [90, 90],
+              "note": "Bring your passport"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Port_Angeles#Get_in"
+        }
+      ]
+    },
+    "bryce": {
+      "hubs": [
+        {
+          "code": "LAS",
+          "name": "Las Vegas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Bryce Canyon City",
+              "line": "Hire car",
+              "min": [240, 270],
+              "note": "Utah is an hour ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bryce_Canyon_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "SLC",
+          "name": "Salt Lake City Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Bryce Canyon City",
+              "line": "Hire car",
+              "min": [240, 270]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bryce_Canyon_National_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "sequoia": {
+      "hubs": [
+        {
+          "code": "FAT",
+          "name": "Fresno Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Giant Forest",
+              "line": "Hire car",
+              "min": [90, 120],
+              "note": "The last 12 miles are all bends"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sequoia_and_Kings_Canyon_National_Parks#Get_in"
+        },
+        {
+          "name": "Visalia",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Giant Forest",
+              "line": "Sequoia Shuttle",
+              "min": [150, 150],
+              "note": "Summer only; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sequoia_and_Kings_Canyon_National_Parks#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "joshua-tree": {
+      "hubs": [
+        {
+          "code": "PSP",
+          "name": "Palm Springs Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Joshua Tree village",
+              "line": "Hire car",
+              "min": [45, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Joshua_Tree_National_Park#Get_in"
+        },
+        {
+          "code": "LAX",
+          "name": "Los Angeles Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Joshua Tree village",
+              "line": "Hire car",
+              "min": [150, 210],
+              "note": "Avoid Friday afternoons"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Joshua_Tree_National_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "death-valley": {
+      "hubs": [
+        {
+          "code": "LAS",
+          "name": "Las Vegas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Furnace Creek",
+              "line": "Hire car",
+              "min": [120, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Death_Valley_National_Park#Get_in"
+        }
+      ]
+    },
+    "everglades": {
+      "hubs": [
+        {
+          "code": "MIA",
+          "name": "Miami Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Homestead",
+              "line": "Hire car",
+              "min": [45, 60]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Everglades_National_Park#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "denali": {
+      "hubs": [
+        {
+          "code": "ANC",
+          "name": "Anchorage Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Denali",
+              "line": "Hire car",
+              "min": [240, 270]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Denali_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Anchorage",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Denali",
+              "line": "Alaska Railroad",
+              "min": [450, 450],
+              "note": "Mid-May to mid-September"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Denali_National_Park#Get_in"
+        },
+        {
+          "name": "Fairbanks",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Denali",
+              "line": "Alaska Railroad",
+              "min": [225, 240],
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Denali",
+              "line": "Hire car",
+              "min": [120, 135]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Denali_National_Park#Get_in"
+        }
+      ]
+    },
+    "hilo": {
+      "hubs": [
+        {
+          "code": "ITO",
+          "name": "Hilo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hilo town",
+              "line": "Hire car",
+              "min": [8, 12],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Hilo town",
+              "line": "Taxi or Uber",
+              "min": [8, 12]
+            },
+            {
+              "by": "bus",
+              "to": "Mooheau bus station",
+              "line": "Hele-On bus 101",
+              "min": [15, 25],
+              "note": "Not on Sundays"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Hilo#Get_in",
+          "rough": true
+        },
+        {
+          "code": "KOA",
+          "name": "Kona Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Hilo",
+              "line": "Hire car",
+              "min": [105, 120],
+              "note": "By the Saddle Road"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Hilo#Get_in"
+        }
+      ]
+    },
+    "page": {
+      "hubs": [
+        {
+          "code": "LAS",
+          "name": "Las Vegas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Page",
+              "line": "Hire car",
+              "min": [270, 300]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Page#Get_in",
+          "rough": true
+        },
+        {
+          "code": "FLG",
+          "name": "Flagstaff Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Page",
+              "line": "Hire car",
+              "min": [130, 145]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Page#Get_in",
+          "rough": true
+        }
+      ],
+      "watch": "Arizona and the Navajo Nation can be an hour apart in summer. Ask your guide which time they mean."
+    },
+    "monument-valley": {
+      "hubs": [
+        {
+          "code": "LAS",
+          "name": "Las Vegas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Monument Valley",
+              "line": "Hire car",
+              "min": [390, 420]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Monument_Valley#Get_in"
+        },
+        {
+          "code": "PHX",
+          "name": "Phoenix Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Monument Valley",
+              "line": "Hire car",
+              "min": [300, 330]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Monument_Valley#Get_in"
+        }
+      ]
+    },
+    "sedona": {
+      "hubs": [
+        {
+          "code": "PHX",
+          "name": "Phoenix Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Sedona",
+              "line": "Hire car",
+              "min": [120, 135],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Sedona",
+              "line": "Groome shuttle",
+              "min": [165, 195],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Sedona#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "lake-tahoe": {
+      "hubs": [
+        {
+          "code": "RNO",
+          "name": "Reno Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "North or South Lake Tahoe",
+              "line": "Hire car",
+              "min": [60, 75],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "South Lake Tahoe",
+              "line": "South Tahoe Airporter",
+              "min": [75, 100],
+              "note": "Several a day; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lake_Tahoe#Get_in"
+        },
+        {
+          "code": "SMF",
+          "name": "Sacramento Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "South Lake Tahoe",
+              "line": "Hire car",
+              "min": [120, 130]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lake_Tahoe#Get_in"
+        },
+        {
+          "code": "SFO",
+          "name": "San Francisco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Lake Tahoe",
+              "line": "Hire car",
+              "min": [210, 240],
+              "note": "Snow adds hours"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lake_Tahoe#Get_in"
+        }
+      ]
+    },
+    "napa": {
+      "hubs": [
+        {
+          "code": "SFO",
+          "name": "San Francisco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Napa",
+              "line": "Hire car",
+              "min": [75, 105]
+            },
+            {
+              "by": "bus",
+              "to": "Napa",
+              "line": "Evans shuttle",
+              "min": [90, 150],
+              "easy": true,
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Napa#Get_in"
+        },
+        {
+          "name": "San Francisco Ferry Building",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Vallejo, for the Napa bus",
+              "line": "SF Bay Ferry",
+              "min": [60, 60],
+              "note": "Then VINE bus to Napa"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Napa#Get_in"
+        }
+      ]
+    },
+    "monterey": {
+      "hubs": [
+        {
+          "code": "SJC",
+          "name": "San Jose Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Monterey",
+              "line": "Hire car",
+              "min": [80, 120],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Marina, near Monterey",
+              "line": "Groome shuttle",
+              "min": [90, 120],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Monterey_(California)#Get_in",
+          "rough": true
+        },
+        {
+          "code": "SFO",
+          "name": "San Francisco Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Monterey",
+              "line": "Hire car",
+              "min": [120, 165]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Monterey_(California)#Get_in",
+          "rough": true
+        },
+        {
+          "code": "MRY",
+          "name": "Monterey Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "line": "Taxi or Uber",
+              "min": [10, 15]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Monterey_(California)#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "palm-springs": {
+      "hubs": [
+        {
+          "code": "PSP",
+          "name": "Palm Springs Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "line": "Taxi, Uber or Lyft",
+              "min": [6, 10],
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Downtown",
+              "line": "Hire car",
+              "min": [6, 10]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Palm_Springs#Get_in",
+          "rough": true
+        },
+        {
+          "code": "ONT",
+          "name": "Ontario Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Palm Springs",
+              "line": "Hire car",
+              "min": [70, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Palm_Springs#Get_in",
+          "rough": true
+        },
+        {
+          "code": "LAX",
+          "name": "Los Angeles Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Palm Springs",
+              "line": "Hire car",
+              "min": [120, 180]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Palm_Springs#Get_in"
+        }
+      ]
+    },
+    "jasper": {
+      "hubs": [
+        {
+          "code": "YEG",
+          "name": "Edmonton Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Jasper",
+              "line": "Hire car",
+              "min": [240, 270],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Jasper",
+              "line": "SunDog shuttle",
+              "min": [285, 285]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jasper#Get_in"
+        },
+        {
+          "code": "YYC",
+          "name": "Calgary Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Jasper",
+              "line": "Hire car",
+              "min": [300, 330],
+              "easy": true,
+              "note": "Or by the Icefields Parkway, a full day"
+            },
+            {
+              "by": "bus",
+              "to": "Jasper",
+              "line": "Shuttle",
+              "min": [450, 450],
+              "note": "Check it runs on your date"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jasper#Get_in"
+        },
+        {
+          "name": "Edmonton",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Jasper",
+              "line": "VIA Rail Canadian",
+              "min": [390, 390],
+              "note": "A few days a week; often late"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Jasper#Get_in"
+        }
+      ]
+    },
+    "tofino": {
+      "hubs": [
+        {
+          "code": "YVR",
+          "name": "Vancouver Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Tofino",
+              "line": "Hire car",
+              "min": [300, 360],
+              "note": "With the ferry to Nanaimo"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tofino#Get_in",
+          "rough": true
+        },
+        {
+          "code": "YAZ",
+          "name": "Tofino Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Tofino",
+              "line": "Taxi",
+              "min": [15, 20],
+              "note": "Flights from Vancouver take 45 minutes"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tofino#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "mont-tremblant": {
+      "hubs": [
+        {
+          "code": "YUL",
+          "name": "Montreal Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Mont-Tremblant",
+              "line": "Hire car",
+              "min": [90, 110],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "The resort",
+              "line": "Skyport shuttle",
+              "min": [130, 130],
+              "note": "Ski season; book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mont-Tremblant#Get_in"
+        },
+        {
+          "name": "Montreal",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Mont-Tremblant",
+              "line": "Galland bus",
+              "min": [165, 210]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mont-Tremblant#Get_in"
+        },
+        {
+          "code": "YOW",
+          "name": "Ottawa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Mont-Tremblant",
+              "line": "Hire car",
+              "min": [120, 140]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Mont-Tremblant#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "niagara-on-the-lake": {
+      "hubs": [
+        {
+          "code": "YYZ",
+          "name": "Toronto Pearson",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Niagara-on-the-Lake",
+              "line": "Hire car",
+              "min": [90, 110]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Niagara-on-the-Lake#Get_in"
+        },
+        {
+          "name": "Niagara Falls",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Niagara-on-the-Lake",
+              "line": "Taxi or Uber",
+              "min": [20, 30]
+            },
+            {
+              "by": "bus",
+              "to": "Fort George",
+              "line": "Niagara Parks shuttle",
+              "min": [30, 45],
+              "easy": true,
+              "note": "Warm months, from Floral Clock"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Niagara-on-the-Lake#Get_in",
+          "rough": true
+        },
+        {
+          "code": "BUF",
+          "name": "Buffalo Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Niagara-on-the-Lake",
+              "line": "Hire car",
+              "min": [45, 75],
+              "note": "Border lines can be long"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Niagara-on-the-Lake#Get_in"
+        }
+      ]
+    },
+    "stratford-ontario": {
+      "hubs": [
+        {
+          "code": "YYZ",
+          "name": "Toronto Pearson",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Stratford",
+              "line": "Hire car",
+              "min": [120, 135],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Your door in Stratford",
+              "line": "Stratford Airporter",
+              "min": [120, 150],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Stratford_(Ontario)#Get_in"
+        },
+        {
+          "name": "Toronto Union",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Stratford",
+              "line": "VIA or GO train",
+              "min": [160, 160],
+              "note": "Few a day"
+            },
+            {
+              "by": "bus",
+              "to": "The theatres",
+              "line": "Festival bus",
+              "min": [120, 150],
+              "easy": true,
+              "note": "Show days; book with your ticket"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Stratford_(Ontario)#Get_in"
+        }
+      ]
+    },
+    "prince-edward-county": {
+      "hubs": [
+        {
+          "code": "YYZ",
+          "name": "Toronto Pearson",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Picton",
+              "line": "Hire car",
+              "min": [150, 180]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Prince_Edward_County#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Belleville",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Picton",
+              "line": "Taxi",
+              "min": [30, 40],
+              "note": "Book before your train"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Prince_Edward_County#Get_in",
+          "rough": true
+        },
+        {
+          "code": "YOW",
+          "name": "Ottawa Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Picton",
+              "line": "Hire car",
+              "min": [180, 200]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Prince_Edward_County#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "kingston-ontario": {
+      "hubs": [
+        {
+          "name": "Kingston station",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "line": "Taxi or Uber",
+              "min": [12, 18],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Downtown",
+              "line": "Bus 18",
+              "min": [20, 30],
+              "note": "Meets most trains"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kingston_(Ontario)#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Toronto Union",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kingston",
+              "line": "VIA Rail",
+              "min": [135, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kingston_(Ontario)#Get_in"
+        },
+        {
+          "name": "Ottawa",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kingston",
+              "line": "VIA Rail",
+              "min": [120, 135]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kingston_(Ontario)#Get_in"
+        },
+        {
+          "name": "Montreal",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Kingston",
+              "line": "VIA Rail",
+              "min": [150, 165]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Kingston_(Ontario)#Get_in"
+        }
+      ]
+    },
+    "tobermory": {
+      "hubs": [
+        {
+          "code": "YYZ",
+          "name": "Toronto Pearson",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Tobermory",
+              "line": "Hire car",
+              "min": [240, 270]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tobermory_(Ontario)#Get_in",
+          "rough": true
+        },
+        {
+          "name": "South Baymouth, Manitoulin",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Tobermory",
+              "line": "Chi-Cheemaun",
+              "min": [120, 120],
+              "note": "May to October; takes cars"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Tobermory_(Ontario)#Get_in"
+        }
+      ]
+    },
+    "huntsville-algonquin": {
+      "hubs": [
+        {
+          "code": "YYZ",
+          "name": "Toronto Pearson",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Huntsville",
+              "line": "Hire car",
+              "min": [150, 180],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Huntsville",
+              "line": "Northern Airport Service",
+              "min": [180, 210],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Huntsville_(Ontario)#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Toronto",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Huntsville",
+              "line": "Ontario Northland",
+              "min": [180, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Huntsville_(Ontario)#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "lunenburg": {
+      "hubs": [
+        {
+          "code": "YHZ",
+          "name": "Halifax Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Lunenburg",
+              "line": "Hire car",
+              "min": [80, 100]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lunenburg#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Halifax",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Lunenburg",
+              "line": "Maritime Bus",
+              "min": [105, 105],
+              "note": "Not every day; check first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lunenburg#Get_in"
+        }
+      ]
+    },
+    "wolfville": {
+      "hubs": [
+        {
+          "code": "YHZ",
+          "name": "Halifax Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Wolfville",
+              "line": "Hire car",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Wolfville#Get_in"
+        },
+        {
+          "name": "Halifax",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Wolfville",
+              "line": "Maritime Bus",
+              "min": [75, 100],
+              "note": "One or two a day"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Wolfville#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "charlottetown": {
+      "hubs": [
+        {
+          "code": "YYG",
+          "name": "Charlottetown Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Downtown",
+              "line": "Taxi",
+              "min": [10, 15],
+              "note": "Flat price by zone"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Charlottetown#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Halifax",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Charlottetown",
+              "line": "Maritime Bus",
+              "min": [300, 300],
+              "easy": true,
+              "note": "Change at Amherst"
+            },
+            {
+              "by": "car",
+              "to": "Charlottetown",
+              "line": "Hire car",
+              "min": [210, 220],
+              "note": "You pay the bridge toll on the way back"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Charlottetown#Get_in"
+        }
+      ]
+    },
+    "drumheller": {
+      "hubs": [
+        {
+          "code": "YYC",
+          "name": "Calgary Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Drumheller",
+              "line": "Hire car",
+              "min": [100, 110]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Drumheller#Get_in"
+        },
+        {
+          "code": "YEG",
+          "name": "Edmonton Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Drumheller",
+              "line": "Hire car",
+              "min": [180, 195]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Drumheller#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "gimli": {
+      "hubs": [
+        {
+          "code": "YWG",
+          "name": "Winnipeg Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Gimli",
+              "line": "Hire car",
+              "min": [60, 75]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Gimli#Get_in"
+        }
+      ]
+    },
+    "lofoten": {
+      "hubs": [
+        {
+          "code": "LKN",
+          "name": "Leknes Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Reine",
+              "line": "Hire car",
+              "min": [60, 70]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lofoten#Get_in",
+          "rough": true
+        },
+        {
+          "code": "SVJ",
+          "name": "Svolvær Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Svolvær",
+              "line": "Hire car",
+              "min": [8, 12],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Svolvær",
+              "line": "Taxi",
+              "min": [8, 12]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lofoten#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Bodø",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Moskenes",
+              "line": "Car ferry",
+              "min": [195, 240],
+              "note": "Cars should book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lofoten#Get_in"
+        },
+        {
+          "code": "EVE",
+          "name": "Harstad/Narvik Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Svolvær",
+              "line": "Bus 300",
+              "min": [180, 180],
+              "easy": true
+            },
+            {
+              "by": "car",
+              "to": "Svolvær",
+              "line": "Hire car",
+              "min": [125, 150]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Lofoten#Get_in"
+        }
+      ]
+    },
+    "faroe-islands": {
+      "hubs": [
+        {
+          "code": "FAE",
+          "name": "Vágar Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Tórshavn",
+              "line": "Bus 300",
+              "min": [50, 60],
+              "easy": true,
+              "note": "Timed with most flights"
+            },
+            {
+              "by": "taxi",
+              "to": "Tórshavn",
+              "line": "Taxi",
+              "min": [45, 50],
+              "note": "Fixed fare each; book ahead"
+            },
+            {
+              "by": "car",
+              "to": "Tórshavn",
+              "line": "Hire car",
+              "min": [45, 50],
+              "note": "The sea tunnel has a toll"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Faroe_Islands#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "trinidad-cuba": {
+      "hubs": [
+        {
+          "name": "Havana",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Trinidad",
+              "line": "Shared taxi",
+              "min": [240, 300],
+              "easy": true,
+              "note": "Your host can book it"
+            },
+            {
+              "by": "bus",
+              "to": "Trinidad",
+              "line": "Víazul coach",
+              "min": [360, 420],
+              "note": "Book online well ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Trinidad_(Cuba)#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Cienfuegos",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Trinidad",
+              "line": "Taxi",
+              "min": [75, 90]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Trinidad_(Cuba)#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "roatan": {
+      "hubs": [
+        {
+          "code": "RTB",
+          "name": "Roatán Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "West End",
+              "line": "Taxi",
+              "min": [20, 25],
+              "easy": true,
+              "note": "Agree the fare before you get in"
+            },
+            {
+              "by": "taxi",
+              "to": "West Bay",
+              "line": "Taxi",
+              "min": [25, 30]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Roatán#Get_in",
+          "rough": true
+        },
+        {
+          "name": "La Ceiba",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Roatán",
+              "line": "Galaxy Wave",
+              "min": [75, 90],
+              "note": "Rough on windy days"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Roatán#Get_in",
+          "rough": true
+        }
+      ]
+    },
+    "bocas-del-toro": {
+      "hubs": [
+        {
+          "name": "Almirante",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Bocas town",
+              "line": "Water taxi",
+              "min": [25, 35],
+              "note": "Last boat is about 6 pm"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bocas_del_Toro#Get_in",
+          "rough": true
+        },
+        {
+          "code": "BOC",
+          "name": "Bocas Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Bocas town",
+              "min": [5, 10],
+              "cost": [0, 0]
+            },
+            {
+              "by": "taxi",
+              "to": "Bocas town",
+              "line": "Taxi",
+              "min": [3, 5],
+              "easy": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bocas_del_Toro#Get_in",
+          "rough": true
+        },
+        {
+          "name": "David",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Almirante, for the boat",
+              "line": "Bus to Changuinola",
+              "min": [240, 240]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Bocas_del_Toro#Get_in"
+        }
+      ]
+    },
+    "granada-nicaragua": {
+      "hubs": [
+        {
+          "code": "MGA",
+          "name": "Managua Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Your door in Granada",
+              "line": "Booked shuttle",
+              "min": [40, 60],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Granada",
+              "line": "Taxi",
+              "min": [40, 60],
+              "note": "Agree the fare first"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Granada_(Nicaragua)#Get_in"
+        },
+        {
+          "name": "Managua",
+          "kind": "bus",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Granada",
+              "line": "Minibus from UCA",
+              "min": [60, 120]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Granada_(Nicaragua)#Get_in"
+        }
+      ]
+    },
+    "san-pedro-belize": {
+      "hubs": [
+        {
+          "code": "BZE",
+          "name": "Belize City Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Water taxi dock, Belize City",
+              "line": "Airport taxi",
+              "min": [25, 35],
+              "easy": true
+            },
+            {
+              "by": "ferry",
+              "to": "San Pedro",
+              "min": [90, 150],
+              "line": "Boat, with the wait",
+              "then": true
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ambergris_Caye#Get_in",
+          "rough": true
+        },
+        {
+          "name": "Belize City",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "San Pedro",
+              "line": "San Pedro Belize Express",
+              "min": [90, 90],
+              "note": "Sit at the back if it is windy"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Ambergris_Caye#Get_in",
+          "rough": true
+        }
+      ],
+      "card": "Small planes from Belize City to San Pedro take about 20 minutes, from the same airport."
+    },
+    "manuel-antonio": {
+      "hubs": [
+        {
+          "code": "SJO",
+          "name": "San José Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "car",
+              "to": "Manuel Antonio",
+              "line": "Hire car",
+              "min": [180, 210],
+              "easy": true
+            },
+            {
+              "by": "bus",
+              "to": "Manuel Antonio",
+              "line": "Shared shuttle",
+              "min": [210, 240],
+              "note": "Book ahead"
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Manuel_Antonio_National_Park#Get_in",
+          "rough": true
+        },
+        {
+          "code": "XQP",
+          "name": "Quepos Airport",
+          "kind": "air",
+          "ways": [
+            {
+              "by": "taxi",
+              "to": "Manuel Antonio",
+              "line": "Taxi",
+              "min": [15, 25]
+            }
+          ],
+          "url": "https://en.wikivoyage.org/wiki/Manuel_Antonio_National_Park#Get_in",
+          "rough": true
         }
       ]
     }

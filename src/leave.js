@@ -88,8 +88,9 @@ function lvRides(c) {
   // A town with no airport of its own: the drive to one (src/roads.js).
   if (!c.arrive) return roReturn(roRides(c));
   // A rental car goes to the airport with you, and half an hour goes to handing it back.
-  const drop = wnRents(c) ? 30 : 0;
-  return (c.arrive.hubs || [])
+  const drop = wnRents(c) ? 30 : 0,
+    wheels = mvWheels(c);
+  const rides = (c.arrive.hubs || [])
     .filter((h) => h.kind === 'air')
     .map((hub) => {
       const ways = hub.ways.filter((w, i, xs) => !w.then && (xs.length === 1 || w.by !== 'walk')),
@@ -102,6 +103,9 @@ function lvRides(c) {
           way: { by: 'car', line: 'Your rental car' },
           min: taxi.min.map((m) => m + drop),
         };
+      // On a road trip the car you came in is the way to the plane, not the shuttle beside it.
+      const road = wheels && ways.find(lvHire);
+      if (road) return { hub, way: road, min: road.min.map((m) => m + drop) };
       // A way with a next leg takes that leg's time too.
       const next = hub.ways[hub.ways.indexOf(way) + 1],
         then = next?.then ? next : null,
@@ -109,10 +113,13 @@ function lvRides(c) {
       return { hub, way, min };
     })
     .filter(Boolean);
+  return roReturn(rides);
 }
 // The first airport is the main one (Getting in lists it first).
 const lvRide = (c) => lvRides(c)[0] || null;
-const lvWay = (r) => r.way.line || AR_WORD[r.way.by] || r.way.by;
+const lvHire = (w) => w.by === 'car' && /^hire car/i.test(w.line || '');
+// Leaving in a car is just the road; "Hire car" is what the card says on the way in.
+const lvWay = (r) => (lvHire(r.way) && 'By road') || r.way.line || AR_WORD[r.way.by] || r.way.by;
 
 // "Over €100 in one shop", "Any amount", "Over R250 in all".
 function lvMin(t) {
