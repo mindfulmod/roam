@@ -1413,3 +1413,39 @@ html.big .st-miles strong {
 .st-chap[open] > summary > .icon {
   transform: rotate(180deg);
 }
+
+/* ---------------------------------------------------------------- The way into the film */
+/* A stub on the fold between the cover's photo and its words. */
+.st-film {
+  position: absolute;
+  z-index: 2;
+  top: -30px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--orange);
+  border-image: var(--edge-sign);
+  border-radius: var(--r-plate);
+  background: var(--teal-fill);
+  color: #fff;
+  font: 700 15px var(--display);
+  box-shadow: 0 3px 10px #0004;
+  cursor: pointer;
+}
+.st-film .icon {
+  width: 24px;
+  height: 24px;
+}
+.st-film .icon * {
+  stroke: currentColor;
+}
+@media (min-width: 900px) {
+  .st-film {
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+}

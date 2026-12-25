@@ -1,0 +1,540 @@
+/* A finished trip as a short film (src/film.js): the live map on top, the page the photos are laid on,
+   the land the tandem rides through, and the road you can drag along at the foot. What moves is moved
+   by the film's own clock, so there are next to no animations here. */
+.fm {
+  --fm-ink: #2a2724;
+  --fm-hot: var(--orange);
+  --fm-pale: #fbf8f2;
+  --dash-x: linear-gradient(90deg, #f7f4ee 0 58%, transparent 0);
+  --tarmac: #2a2724;
+  position: fixed;
+  z-index: 860;
+  inset: 0;
+  display: grid;
+  grid-template:
+    'top' auto 'map' 43% 'page' minmax(0, 1fr) 'pano' clamp(84px, 15.5vh, 132px)
+    'foot' auto / minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+:root[data-theme='dark'] .fm {
+  --fm-ink: #efebe5;
+  --fm-pale: #1d1a17;
+  --tarmac: #59534b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .fm {
+    --fm-ink: #efebe5;
+    --fm-pale: #1d1a17;
+    --tarmac: #59534b;
+  }
+}
+.fm [hidden] {
+  display: none;
+}
+.fm-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(5px, env(safe-area-inset-top)) 12px 5px 16px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.fm-top span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm .iconbtn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.fm .iconbtn:disabled {
+  opacity: 0.35;
+}
+
+/* ---------------------------------------------------------------- The map */
+.fm-map {
+  grid-area: map;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  border: 0 solid;
+  border-width: 5px 0;
+  border-image: var(--edge-map);
+  background: var(--map-water);
+  font: 650 13px var(--display);
+}
+.fm-map > canvas,
+.fm-leaf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fm-leaf.leaflet-container {
+  z-index: 1;
+  background: none;
+}
+.fm-map > .fm-road {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- The riders */
+.fm-bike {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.fm-bike.big {
+  top: auto;
+  /* On the road's upper lane (6.4% and 2.7% of the skyline's height). */
+  bottom: 15%;
+}
+.fm-bike > svg {
+  position: absolute;
+  left: -15px;
+  bottom: -8px;
+  overflow: visible;
+}
+.fm-bike.small > svg {
+  filter: drop-shadow(0 0 1.5px var(--fm-pale)) drop-shadow(0 0 1.5px var(--fm-pale));
+}
+.fm-crew {
+  position: absolute;
+  left: -15px;
+  bottom: 25px;
+  height: 0;
+  white-space: nowrap;
+}
+.fm-rider {
+  position: absolute;
+  bottom: 0;
+  line-height: 0;
+}
+.fm-bike.west > svg {
+  scale: -1 1;
+}
+.fm-bike.west .fm-crew {
+  /* Everyone keeps their seat, and nobody's face is turned round. */
+  left: -11px;
+}
+
+/* ---------------------------------------------------------------- The page */
+.fm-page {
+  grid-area: page;
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.fm-page .land {
+  bottom: -132px;
+  opacity: 0.12;
+}
+.fm-head {
+  flex: none;
+  padding: 9px 16px 0;
+}
+.fm-words {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fm-words h2 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 23px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-words p {
+  flex: none;
+  max-width: 55%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-words.whole {
+  display: block;
+}
+.fm-words.whole p {
+  max-width: none;
+}
+.fm-pics {
+  flex: 1 1 0;
+  position: relative;
+  min-height: 0;
+  margin: 6px 16px 0;
+  container-type: size;
+}
+.fm-shot {
+  --fm-low: 30px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  will-change: transform, opacity;
+}
+.fm-shot figcaption {
+  order: 2;
+  opacity: var(--fm-name, 1);
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-shot .st-lay {
+  flex: none;
+  width: min(100cqw, (100cqh - 14px - var(--fm-low)) * var(--r, 1.333) + 14px);
+}
+.fm-cover {
+  --fm-low: 6px;
+}
+.fm-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.fm-stop {
+  --fm-low: 14px;
+}
+.fm-fan:not(.n1) .st-lay {
+  width: min(36cqw, (92cqh - 14px - var(--fm-low)) * var(--r, 1.333) + 14px);
+  margin: 0 -2cqw;
+}
+.fm-fan .st-lay:nth-child(1) {
+  rotate: -3deg;
+}
+.fm-fan .st-lay:nth-child(2) {
+  z-index: 1;
+  rotate: 1.2deg;
+}
+.fm-fan .st-lay:nth-child(3) {
+  rotate: 3.4deg;
+}
+.fm-end {
+  --fm-low: 54px;
+  gap: 8px;
+}
+.fm-acts {
+  display: flex;
+  gap: 8px;
+}
+.fm-glyph {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.fm-glyph .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.fm-acts .fm-glyph {
+  width: 18px;
+  height: 18px;
+}
+.fm-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 650;
+}
+.fm-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fm-list li::before {
+  content: '';
+  flex: none;
+  width: 11px;
+  height: 14px;
+  border-radius: 6px 6px 1px 1px;
+  background: var(--orange);
+}
+
+/* ---------------------------------------------------------------- The land they ride through */
+.fm-pano {
+  grid-area: pano;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.fm-world {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  will-change: transform;
+}
+.fm-world > .skyline-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  margin: 0;
+}
+.fm-world svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+/* A city comes up out of the country and goes back into it. */
+.fm-city {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+.fm-open {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+/* Nothing in a skyline moves on its own while the whole of it does. */
+.fm-world * {
+  animation: none;
+}
+.fm-trees {
+  fill: color-mix(in srgb, var(--sk-green) 72%, var(--sk-l1));
+}
+.fm-stone {
+  fill: var(--paper);
+  stroke: var(--sk-front);
+  stroke-width: 5;
+}
+.fm-open text {
+  fill: var(--sk-front);
+  font: 700 27px var(--display);
+}
+.fm-open .fm-km {
+  font-size: 19px;
+}
+/* The skylines' own road, unbroken from the first city to the last. */
+.fm-tar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: calc(54 * var(--u));
+  background:
+    linear-gradient(90deg, #e7764b 50%, transparent 0) calc(8 * var(--u)) calc(8.2 * var(--u)) /
+      calc(30 * var(--u)) calc(3 * var(--u)) repeat-x,
+    linear-gradient(var(--tarmac), var(--tarmac)) 0 0 / 100% calc(7.6 * var(--u)) no-repeat,
+    linear-gradient(var(--tarmac), var(--tarmac)) 0 calc(11.6 * var(--u)) / 100%
+      calc(7.6 * var(--u)) no-repeat;
+}
+
+/* ---------------------------------------------------------------- The foot */
+.fm-foot {
+  grid-area: foot;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(-22px, -2.4vh, -8px);
+  padding: 0 14px calc(10px + env(safe-area-inset-bottom));
+}
+.fm-line {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+.fm-line::before,
+.fm-done {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 23px;
+  height: 7px;
+  border-radius: 2px;
+}
+.fm-line::before {
+  background:
+    var(--dash-x) 4px 50% / 14px 1.5px repeat-x,
+    var(--tarmac);
+}
+.fm-done {
+  background: var(--orange);
+  transform-origin: 0 50%;
+}
+.fm-mile {
+  position: absolute;
+  top: 10px;
+  width: 11px;
+  height: 14px;
+  margin-left: -5.5px;
+  border-radius: 6px 6px 1px 1px;
+  background: var(--day);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.fm-now {
+  position: absolute;
+  top: 17px;
+  width: 15px;
+  height: 19px;
+  margin-left: -7.5px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--orange);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 2px 5px #0005;
+}
+.fm-line input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fm-line input:focus-visible {
+  opacity: 1;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+}
+.fm-line input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 44px;
+  opacity: 0;
+}
+.fm-line input::-webkit-slider-runnable-track {
+  background: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fm {
+    animation: fm-in 0.35s ease-out;
+  }
+  .fm.ready .fm-words {
+    animation: fm-word 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes fm-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fm-word {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+/* Beside each other on anything wide: the map keeps most of it. */
+@media (min-width: 900px), (min-aspect-ratio: 5/4) {
+  .fm {
+    grid-template:
+      'top top' auto
+      'map page' minmax(0, 1fr)
+      'pano pano' clamp(70px, 23vh, 190px)
+      'foot foot' auto / minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .fm-map {
+    border-width: 5px;
+    margin-left: 14px;
+  }
+  .fm-page .land {
+    display: none;
+  }
+  .fm-shot figcaption {
+    font-size: 17px;
+  }
+  .fm-foot {
+    width: min(100%, 760px);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .fm-head {
+    padding: 14px 22px 0;
+  }
+  .fm-words {
+    display: block;
+  }
+  .fm-words h2 {
+    font-size: 32px;
+  }
+  .fm-words p {
+    max-width: none;
+    font-size: 16px;
+  }
+}
+/* Short screens: the photo keeps its room, so the title's row goes and the way out stands beside the
+   city's name. */
+@media (max-height: 640px) {
+  .fm-top {
+    grid-area: page;
+    z-index: 4;
+    align-self: start;
+    justify-self: end;
+    padding: 4px 10px 0 0;
+  }
+  .fm-top span {
+    display: none;
+  }
+  .fm-head {
+    padding: 8px 66px 0 16px;
+  }
+  .fm-map {
+    margin-top: max(0px, env(safe-area-inset-top));
+  }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 5/4) {
+  .fm-map {
+    margin-top: 8px;
+  }
+  .fm-words {
+    display: block;
+  }
+}
+/* A page zoomed to twice its size: the name of the city and what can be pressed come first. */
+@media (max-width: 260px) {
+  .fm-words:not(.whole) p,
+  .fm-end .fm-fan {
+    display: none;
+  }
+  .fm-words h2 {
+    font-size: 18px;
+  }
+}

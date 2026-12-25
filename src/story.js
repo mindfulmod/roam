@@ -403,6 +403,18 @@ const stCount = (n, one, many = one) =>
 const stPoster = (m) =>
   m.st.sample || poOwn(m.st.cover) || !stFromLog(m.st) ? null : poOfStory(m.id);
 
+// The trip as a short film (src/film.js), once it is over: one tap, on the fold of the cover's ticket.
+const stFilmReady = (m) => {
+  if (stEditing || m.stops.length < 2) return false;
+  if (m.st.sample) return true;
+  if (stMine(m.st)) return tpOfStory(m.id)?.now === 'story';
+  return (vwSeenTrip(m.st.trip)?.ends || m.days.at(-1).date) < tlToday();
+};
+const stFilmDoor = (m) =>
+  stFilmReady(m)
+    ? `<button class="st-film" data-action="story-film" aria-label="Watch the trip as a film">${icon('film')}<span>Film</span></button>`
+    : '';
+
 // The cover and the facts row, on their own so an edit can redraw them in place.
 function stHeroHtml(m) {
   const { st } = m,
@@ -410,7 +422,7 @@ function stHeroHtml(m) {
     drawn = stPoster(m),
     people = stPeople(st),
     names = people.map((t) => esc(t.name)).join(', ');
-  return `<section class="shared-hero story-hero">${drawn ? poTag(drawn, 'land', photoTag(st.cover, '', false)) : photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div>${drawn ? '' : `<span class="hero-credit">${photoCredit(st.cover)}</span>`}${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
+  return `<section class="shared-hero story-hero">${drawn ? poTag(drawn, 'land', photoTag(st.cover, '', false)) : photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}${stFilmDoor(m)}</div>${drawn ? '' : `<span class="hero-credit">${photoCredit(st.cover)}</span>`}${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
 }
 function stFactsHtml(m) {
   const { st, stops } = m,
@@ -570,6 +582,8 @@ function renderStory(id) {
   if (stEditing) edBar();
   else spStoryFill();
   if (stStacked() && location.hash.split('/')[3] === 'tap') storyTap(0);
+  // A link straight to the film presses its button.
+  if (location.hash.split('/')[3] === 'film') $('.st-film')?.click();
 }
 
 function storyMapInit(m) {
@@ -1408,6 +1422,7 @@ function storyLeave() {
     storyNow.io?.disconnect();
     storyNow.skyIO?.disconnect();
   }
+  filmClose('leave');
   $('.st-tap')?.remove();
   $('.st-sheet')?.remove();
   $('.ed-bar')?.remove();
@@ -1476,7 +1491,8 @@ document.addEventListener('click', (e) => {
         ),
       );
     else storyPlay(!storyNow.timer);
-  } else if (a === 'story-tap-next') storyTap(storyNow.tap + 1);
+  } else if (a === 'story-film') withTap(() => filmOpen());
+  else if (a === 'story-tap-next') storyTap(storyNow.tap + 1);
   else if (a === 'story-tap-prev') storyTap(storyNow.tap - 1);
   else if (a === 'story-tap-close') storyTapClose();
   else if (a === 'story-tap-again') storyTap(0);
