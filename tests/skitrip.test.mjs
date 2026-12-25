@@ -112,6 +112,12 @@ test('the week: four ski days, an easy one after three, nothing from the summer'
   );
   assert.equal(rows.find((r) => r.id === 'ski').short, 'Buy passes by Sun 10 Jan');
   assert.match(rows.find((r) => r.id === 'insurance').more, /CA\$848.*CA\$4,394/);
+  // A ski day says what comes after the lifts, not twice the same two places.
+  const peeks = await page.evaluate(() =>
+    [...document.querySelectorAll('.day-peek')].slice(0, 3).map((x) => x.textContent),
+  );
+  assert.equal(new Set(peeks).size, 3);
+  for (const x of peeks) assert.match(x, /^Then /);
   await done(page);
 });
 
