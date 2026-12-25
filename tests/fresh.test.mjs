@@ -60,6 +60,7 @@ test('the deck keeps its rules on every month and many days', async () => {
         if (hand.length !== 6) say('not six');
         if (hand.filter((x) => x.known).length > 1) say('famous');
         if (new Set(hand.map((x) => x.c.country)).size < 6) say('country twice');
+        if (new Set(hand.map((x) => x.tag || x.text)).size < 6) say('same reason twice');
         if (hand.some((x) => x.c.warned)) say('advised against');
         if (
           hand.some(

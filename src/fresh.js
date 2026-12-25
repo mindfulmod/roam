@@ -151,7 +151,9 @@ function freshDeck(m = ideaMonth()) {
           ok =
             loose === 2 ||
             (x.known === (hand.length === 2) &&
-              !hand.some((y) => y.c.country === x.c.country || (x.tag && y.tag === x.tag)) &&
+              !hand.some(
+                (y) => y.c.country === x.c.country || (y.tag || y.text) === (x.tag || x.text),
+              ) &&
               hand.filter((y) => y.c.region === x.c.region).length < 2 + loose &&
               (!x.liked || hand.filter((y) => y.liked).length < 2));
         if (ok) {
