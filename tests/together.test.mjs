@@ -300,7 +300,7 @@ test('two phones: taps at one place are one visit, no signal waits, a lost answe
   assert.equal(fake.stops.size, 3);
   // Kiyomizu ended when Fushimi began, on both phones, with nobody tapping "We've left".
   await refresh(b);
-  await has(b, '.tl-list', /Kiyomizu[\s\S]*09:0\d to 10:0\d[\s\S]*Fushimi/);
+  await has(b, '.tl-list', /Kiyomizu[\s\S]*9:0\d am to 10:0\d am[\s\S]*Fushimi/);
   await done(a, b);
 });
 
@@ -360,13 +360,13 @@ test('suggestions, “I wasn’t there”, photos hidden from viewers, and other
   await waitToast(b, /Suggested to Alex/);
   await until(() => fake.fixes.size === 1, 'the suggestion was not sent');
   await refresh(a);
-  await has(a, '.tg-fix.ask', /Sam suggests from 09:45[\s\S]*We got there earlier/);
+  await has(a, '.tg-fix.ask', /Sam suggests from 9:45 am[\s\S]*We got there earlier/);
   await tap(a, '.tg-fix.ask [data-action="tg-take"]');
   await until(
     () => fake.stops.get(inari).arrived_at === '09:45',
     'taking it did not change the stop',
   );
-  await has(a, '.tl-list', /Fushimi[\s\S]*09:45/);
+  await has(a, '.tl-list', /Fushimi[\s\S]*9:45 am/);
   await refresh(b);
   await waitToast(b, /took your suggestion/);
   await has(b, '.tl-list', /Your suggestion was taken/);

@@ -57,7 +57,33 @@
   ],
   "reviewSource": "https://www.tripadvisor.com/Search?q=Maasai%20Mara%20things%20to%20do",
   "popularity": {},
-  "dayClusters": null,
+  "dayClusters": [
+    {
+      "label": "First game drives",
+      "items": [
+        "maasai-mara-mar-drive"
+      ],
+      "days": 1,
+      "note": "Out at dawn, back for a late breakfast, out again before dusk. Your camp plans it with you."
+    },
+    {
+      "label": "The river",
+      "items": [
+        "maasai-mara-mar-crossing"
+      ],
+      "days": 1,
+      "note": "Herds cross when they choose, so take breakfast along and wait. July to October only."
+    },
+    {
+      "label": "On foot, and the neighbours",
+      "items": [
+        "maasai-mara-mar-walk",
+        "maasai-mara-mar-village"
+      ],
+      "days": 1,
+      "note": "A slower day: walk with an armed guide at first light, visit the village after lunch."
+    }
+  ],
   "budgetNote": "Includes the reserve fee (US$200 a day July to December, US$100 January to June). Lodges, flights and game drives are extra.",
   "coverWiki": "Maasai Mara",
   "added": "2026-11-21",
@@ -79,8 +105,8 @@
         26000
       ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
-      "bestTime": "Morning",
-      "reservation": "Usually not needed",
+      "bestTime": "Early morning",
+      "reservation": "Recommended",
       "priority": 1,
       "sourceUrls": [
         "https://www.tripadvisor.com/Search?q=Game%20drives%2C%20Maasai%20Mara",
@@ -127,7 +153,7 @@
         0
       ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
-      "bestTime": "Morning",
+      "bestTime": "Early morning",
       "reservation": "Usually not needed",
       "priority": 1,
       "sourceUrls": [
@@ -182,8 +208,8 @@
         70000
       ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
-      "bestTime": "Morning",
-      "reservation": "Usually not needed",
+      "bestTime": "Early morning",
+      "reservation": "Recommended",
       "priority": 2,
       "sourceUrls": [
         "https://www.tripadvisor.com/Search?q=Balloon%20safari%2C%20Maasai%20Mara",
@@ -279,7 +305,7 @@
         6000
       ],
       "priceNote": "Planning estimate per adult in local currency, not a live ticket quote; check current prices and what is included.",
-      "bestTime": "Morning",
+      "bestTime": "Early morning",
       "reservation": "Usually not needed",
       "priority": 2,
       "sourceUrls": [

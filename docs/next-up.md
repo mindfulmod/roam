@@ -91,9 +91,39 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
   first day it is a guess from the take-off, the hours in the air and the clocks, and says "about".
   Two flights mean a change on the way, so there is no guess;
 - a flight that lands the day after the trip's first day leaves that first day "in the air";
+- a trip dated from the take-off whose flights all land the day after offers to start on the landing
+  day (`feMoveOn`): one city day fewer, the set days shifted, the group told, one Undo;
 - what does not fit moves to a full day where that loses least, else it is under "did not fit";
 - days set by hand or shared are never changed. They say "This day holds more than fits";
 - once the trip has begun, the other days are not reshuffled.
+
+## What friends booked
+
+A booking in the group's plan that is ticked as booked counts on every phone it is for (`tkGroup`,
+`tkGroupDay` in `src/tickets.js`): the Book step, Ready to go, the folded day and Today's stops all
+read it. A place booked for 1 pm shows its hour on Today and stands where 1 pm falls (`dyToday`).
+When the route moves before the trip begins, the shared trip's own dates follow (`plMoveTrip`).
+
+## Festivals
+
+A festival in a city's `events` may carry (`hdFest*` in `src/holidays.js`):
+
+- `on: [{ from, to, what, sub, start?, end? }]`, the days it is on: month-day when they are the same
+  every year (`07-17`), a full date when they were announced for one year (`2027-04-13`). They show on
+  that day's card, in Ready to go, on Today, and from 3 pm the day before. A stretch longer than five
+  days is named once, on your first day in it.
+- `usual: [first, last]`, the month-days a moving festival can fall on. In a year with no dates in `on`,
+  Ready to go and the city page say "2028 dates not out yet". No day is ever marked on a guess.
+  Festivals that follow Easter are filled in ahead, since Easter's date is known.
+- `indoors: true` on a day when nobody may go out (Nyepi in Bali).
+
+A festival with `start` and `end` clashes with a day whose stops are over 25 km away, or fill the day,
+in those hours. The card says so and offers to swap with the nearest day that fits: no booking or
+flight on either day, no door shut, no new clash. Undo puts both back, for the friends too.
+
+Each autumn: `node scripts/check-data.mjs` lists the festivals whose last known dates have passed. Look
+the new ones up on the organiser's or the tourist board's page, and add them; leave the year out until
+then.
 
 ## Long roads
 
@@ -189,3 +219,20 @@ changes which ways in and rides are used, not how full a day is.
 - **Wrong mapper records**: a name can match the station next door. `scripts/fetch-access.mjs` drops those
   (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
   Anything left goes in `fix` as `null`.
+
+## Safari parks and small planes
+
+Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` in the built city).
+
+- **The day**: out at dawn, back for lunch, out again before dusk. No walks between places, no car app, no
+  restaurants, no "What now?" stops nearby. After dark Today says to wait for a guide.
+- **In season only**: `months` lists what happens in some months (the river crossings, July to October). The
+  day plan leaves it out in the others, unless it was saved by hand. `treats` (balloons) are never put in a
+  plan unasked.
+- **Small planes** (a leg in `data/moves.json` with `mode: "flight"`): `ride` is minutes to where it leaves,
+  `gate` how early to be there (both can differ by end), `kg` the bag limit with the hand bag counted, `rough`
+  marks times that change by the day. A flight ticket for that day sets its hours. Bring then asks for a soft
+  bag, and a passport when the leg crosses a border.
+- **Insurance a country sells** (`cover` in `data/entry.json`): Tanzania sells it on two sites, by where you
+  land first. It is always a thing to do, never a tip.
+- **Look again every year**: park fees, bag limits, the insurance price and both sites.

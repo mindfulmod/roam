@@ -2288,7 +2288,17 @@
         5
       ],
       "when": "15 May",
-      "note": "A Heian-court procession in costume walks from the Imperial Palace to the Shimogamo and Kamigamo shrines."
+      "note": "A Heian-court procession in costume walks from the Imperial Palace to the Shimogamo and Kamigamo shrines.",
+      "on": [
+        {
+          "from": "05-15",
+          "to": "05-15",
+          "what": "Aoi Matsuri",
+          "sub": "Costume procession from the Imperial Palace",
+          "start": "10:30",
+          "end": "15:30"
+        }
+      ]
     },
     {
       "name": "Riverside summer terraces",
@@ -2311,7 +2321,45 @@
       ],
       "when": "All of July; parades on 17 and 24 July",
       "note": "Japan’s most famous festival. Giant floats stand in the streets west of Gion on the evenings of 14–16 and 21–23 July (yoiyama, with food stalls and yukata), then parade through downtown in the mornings of 17 and 24 July. Hotels fill early.",
-      "url": "https://www.gionmatsuri.or.jp/"
+      "url": "https://www.gionmatsuri.or.jp/",
+      "on": [
+        {
+          "from": "07-14",
+          "to": "07-14",
+          "what": "Gion Matsuri floats lit up",
+          "sub": "Evening, around Shijo and Karasuma streets"
+        },
+        {
+          "from": "07-15",
+          "to": "07-16",
+          "what": "Gion Matsuri street night",
+          "sub": "Shijo Street closes to cars, 6 to about 11 pm",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        {
+          "from": "07-17",
+          "to": "07-17",
+          "what": "Gion Matsuri float parade",
+          "sub": "From 9 am along Shijo, Kawaramachi and Oike",
+          "start": "09:00",
+          "end": "13:00"
+        },
+        {
+          "from": "07-21",
+          "to": "07-23",
+          "what": "Gion Matsuri floats lit up",
+          "sub": "Evening, the quieter second week"
+        },
+        {
+          "from": "07-24",
+          "to": "07-24",
+          "what": "Gion Matsuri second parade",
+          "sub": "From 9:30 am along Oike, Kawaramachi and Shijo",
+          "start": "09:30",
+          "end": "12:00"
+        }
+      ]
     },
     {
       "name": "Cormorant fishing in Arashiyama",
@@ -2340,7 +2388,17 @@
         8
       ],
       "when": "16 August, from 8 pm",
-      "note": "Five huge bonfire characters, including 大 on Daimonji, are lit on the mountains to send ancestors’ spirits back at the end of Obon. The Kamo River banks are the classic viewing spot."
+      "note": "Five huge bonfire characters, including 大 on Daimonji, are lit on the mountains to send ancestors’ spirits back at the end of Obon. The Kamo River banks are the classic viewing spot.",
+      "on": [
+        {
+          "from": "08-16",
+          "to": "08-16",
+          "what": "Gozan no Okuribi",
+          "sub": "Fires on the hills, from 8 pm",
+          "start": "20:00",
+          "end": "21:00"
+        }
+      ]
     },
     {
       "name": "Jidai Matsuri",
@@ -2349,7 +2407,17 @@
         10
       ],
       "when": "22 October",
-      "note": "A procession of costumes from every era of Kyoto’s history, from the Imperial Palace to Heian Shrine."
+      "note": "A procession of costumes from every era of Kyoto’s history, from the Imperial Palace to Heian Shrine.",
+      "on": [
+        {
+          "from": "10-22",
+          "to": "10-22",
+          "what": "Jidai Matsuri",
+          "sub": "Costume procession to Heian Shrine",
+          "start": "12:00",
+          "end": "14:30"
+        }
+      ]
     }
   ],
   "local": {

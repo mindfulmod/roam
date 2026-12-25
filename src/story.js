@@ -281,7 +281,7 @@ function stStopHtml(s) {
         ? esc(s.area)
         : 'Added by you'
       : `${esc(s.area)}${s.id || st?.shared ? '' : ' · added by the group'}`;
-  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-time"><strong>${s.in}</strong>${s.est ? '' : `<i class="st-bar" style="--n:${stDashes(s.mins)}"></i><span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span>`}</p>${area || by ? `<p class="st-area">${area}${by}</p>` : ''}${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${stPhotosHtml(s)}${stRipLines(s)}${stEditing ? edStopTools(s) : stActsHtml(s)}</div></article>`;
+  return `<article class="st-stop${s.ripples.length ? ' has-rip' : ''}" id="st-stop-${s.i}" data-i="${s.i}" ${stEditing ? '' : 'data-action="story-stop"'} style="--day:${stColor(s.day)}"><b class="st-num" aria-label="Stop ${s.n} of day ${s.day + 1}">${s.n}</b><div class="st-body"><div class="st-head"><h4><button class="inline-link" data-action="story-stop" data-i="${s.i}">${esc(s.name)}</button></h4>${stLinks(s)}</div><p class="st-time"><strong>${tpClock(s.in)}</strong>${s.est ? '' : `<i class="st-bar" style="--n:${stDashes(s.mins)}"></i><span aria-label="${stDur(s.mins)} there">${stDurShort(s.mins)}</span>`}</p>${area || by ? `<p class="st-area">${area}${by}</p>` : ''}${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-note">${esc(s.note)}</p>` : ''}${stPhotosHtml(s)}${stRipLines(s)}${stEditing ? edStopTools(s) : stActsHtml(s)}</div></article>`;
 }
 // Half hours as dashes of a centre line: always one, never more than fit on the line.
 const stDashes = (mins) => Math.min(8, Math.max(1, Math.round(mins / 30)));
@@ -294,7 +294,10 @@ function stDayHtml(day) {
   const cities = (d) => d.rows.filter((r) => !r.leg).map((r) => r.cityId),
     before = storyNow?.days[day.i - 1],
     here = cities(day)[0],
-    sky = !stEditing && here && (!before || cities(before).at(-1) !== here) ? stSkyHtml(here) : '';
+    sky =
+      !stEditing && here && (!before || cities(before).at(-1) !== here)
+        ? stSkyHtml(here, day.date)
+        : '';
   let html = `${sky}<header class="st-day" id="st-day-${day.i}" data-day="${day.i}"><b class="st-daystone" aria-hidden="true">${day.no}</b><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>${stEditing ? '' : spStoryHtml(day)}`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
@@ -304,7 +307,7 @@ function stDayHtml(day) {
         html += `<p class="st-gap"><span>${stDur(gap)}</span><span class="sr-only"> to the next stop</span></p>`;
     }
     html += r.leg
-      ? `<div class="st-leg"><i class="st-legmark">${icon('train')}</i><div><strong>${esc(r.name)}</strong><span>${r.in} to ${r.out} · ${stDur(r.mins)}</span>${r.note ? `<p>${esc(r.note)}</p>` : ''}</div></div>`
+      ? `<div class="st-leg"><i class="st-legmark">${icon('train')}</i><div><strong>${esc(r.name)}</strong><span>${tpClock(r.in)} to ${tpClock(r.out)} · ${stDur(r.mins)}</span>${r.note ? `<p>${esc(r.note)}</p>` : ''}</div></div>`
       : stStopHtml(r);
   });
   if (stEditing)
@@ -313,8 +316,8 @@ function stDayHtml(day) {
 }
 // A city's skyline (src/skyline.js) in a story. It keeps its space and is drawn when it comes near
 // the screen, so a trip of nine cities opens as fast as a trip of one.
-const stSkyHtml = (cid) =>
-  `<div class="st-sky" data-sky-city="${esc(cid)}" aria-hidden="true"></div>`;
+const stSkyHtml = (cid, date) =>
+  `<div class="st-sky" data-sky-city="${esc(cid)}" data-month="${Number(date?.slice(5, 7)) || 0}" aria-hidden="true"></div>`;
 function stSkyWatch() {
   const io = (storyNow.skyIO = new IntersectionObserver(
     (list) =>
@@ -326,7 +329,7 @@ function stSkyWatch() {
           loadCity(id).then(
             () => {
               if (!target.isConnected || !C[id]) return;
-              target.innerHTML = citySkyline(C[id]);
+              target.innerHTML = citySkyline(C[id], Number(target.dataset.month));
               skylineLoad();
             },
             () => {},
@@ -446,7 +449,7 @@ function stPicksHtml(m) {
 // The end of the timeline: everyone who went, standing together where the trip ended. Reading down to it draws the whole route again on the map.
 function stEndHtml(m) {
   const last = m.stops.at(-1).cityId;
-  return `<section class="st-end" id="st-end"><div class="st-arrive" aria-hidden="true">${stSkyHtml(last)}<span class="st-together">${stPeople(
+  return `<section class="st-end" id="st-end"><div class="st-arrive" aria-hidden="true">${stSkyHtml(last, m.days.at(-1).date)}<span class="st-together">${stPeople(
     m.st,
   )
     .slice(0, 6)
@@ -623,6 +626,18 @@ function storyTiles(map = storyMap) {
   streetTiles({ updateWhenIdle: true }).addTo(map);
 }
 // City labels for the zoomed-out view, where single stops are too close together to tell apart.
+// "Days 4–12"; or "Days 4–6, 11–12" for two parks side by side with somewhere else in between.
+function stGroupDays(g, groups) {
+  const away = groups.filter((x) => x !== g).flatMap((x) => x.mine.map((s) => s.dayNo)),
+    runs = [];
+  for (const d of [...new Set(g.mine.map((s) => s.dayNo))].sort((a, b) => a - b)) {
+    const last = runs.at(-1);
+    if (last && !away.some((x) => x > last[1] && x < d)) last[1] = d;
+    else runs.push([d, d]);
+  }
+  const words = runs.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ');
+  return `${/^\d+$/.test(words) ? 'Day' : 'Days'} ${words}`;
+}
 function storyCityLabels(m) {
   // Cities close enough to overlap at this zoom (Kyoto, Nara, Osaka) share one label.
   const groups = [];
@@ -635,10 +650,7 @@ function storyCityLabels(m) {
   });
   m.tips = [];
   groups.forEach((g) => {
-    const ds = g.mine.map((s) => s.dayNo),
-      a = Math.min(...ds),
-      b = Math.max(...ds),
-      lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
+    const lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
       lon = g.mine.reduce((t, s) => t + s.lon, 0) / g.mine.length;
     const mk = L.marker([lat, lon], {
       keyboard: false,
@@ -651,7 +663,7 @@ function storyCityLabels(m) {
       zIndexOffset: 2000,
     })
       .bindTooltip(
-        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
+        `<strong>${esc(g.names.join(' · '))}</strong> ${stGroupDays(g, groups)} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
         {
           permanent: true,
           direction: 'top',
@@ -949,7 +961,7 @@ function storyTap(k) {
     const who = shot ? shot.by : stop.by,
       by = stShowBy(m.st, who),
       line = [shot ? shot.caption || '' : '', stop.area].filter(Boolean);
-    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${stop.in}${stop.est ? '' : ` · ${stDur(stop.mins)} here`}</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts">${stLoveBtn(stop)}${stWantBtn(stop)}<button class="st-act st-tap-more" data-action="story-stop" data-i="${stop.i}"${stop.comments.length ? ` data-to="comments" aria-label="${stCommentWord(stop.comments.length)}">${icon('chat')}<span>${stop.comments.length}</span>` : ` aria-label="More about ${esc(stop.name)}">${icon('list')}`}</button></div>`;
+    copy = `<p class="st-tap-when"><b class="st-num">${stop.n}</b>${tpClock(stop.in)}${stop.est ? '' : ` · ${stDur(stop.mins)} here`}</p><h2>${esc(stop.name)}</h2>${stop.note ? `<p class="st-tap-note">${esc(stop.note)}</p>` : ''}${by || line.length ? `<p class="st-tap-by">${by ? (shot ? stAvatar(who, 'tiny') + `<span class="sr-only">Photo by ${esc(who.name)}</span>` : stByFace(who)) : ''} ${esc(line.join(' · '))}</p>` : ''}${stop.ripples.length ? `<p class="st-tap-rip">${icon('ripple')} ${stop.ripples.map(stRipText).join(' · ')}</p>` : ''}<div class="st-tap-acts">${stLoveBtn(stop)}${stWantBtn(stop)}<button class="st-act st-tap-more" data-action="story-stop" data-i="${stop.i}"${stop.comments.length ? ` data-to="comments" aria-label="${stCommentWord(stop.comments.length)}">${icon('chat')}<span>${stop.comments.length}</span>` : ` aria-label="More about ${esc(stop.name)}">${icon('list')}`}</button></div>`;
   } else {
     // A long day lists its first six stops; they all follow one by one anyway.
     const list = dayStops.length > 7 ? dayStops.slice(0, 6) : dayStops;
@@ -1158,7 +1170,7 @@ function storyStop(i, k = 0, to = '') {
     n
       ? `<div class="st-sheet-photos" id="st-sheet-photos">${s.photos.map((x) => `<figure${stShape(x.id)}><button data-action="story-photo" data-id="${x.id}" aria-label="${esc(x.caption ? `Zoom photo: ${x.caption}` : 'Zoom photo')}">${stPrint(photoTag(x.id, '', false))}</button>${stShowBy(m.st, x.by) ? `<figcaption>${stAvatar(x.by, 'tiny')}<span>${esc(x.caption)}</span><small>${esc(x.by.name)}</small></figcaption>` : x.caption ? `<figcaption><span>${esc(x.caption)}</span></figcaption>` : ''}</figure>`).join('')}</div>${n > 1 ? `<div class="st-sheet-dots" aria-hidden="true">${s.photos.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}`
       : ''
-  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time">${s.est ? `<strong>${s.in}</strong>` : `<strong>${s.in} to ${s.out}</strong> · ${stDur(s.mins)} here`}${stShowBy(m.st, s.by) ? ` ${stByFace(s.by)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
+  }<div class="st-sheet-body"><div class="st-head"><h2>${esc(s.name)}</h2>${stLinks(s)}</div>${localName(s)}<p class="st-area">${esc(s.area)} · ${esc(day.city)}${s.id || stFromLog(m.st) ? '' : ' · added by the group'}</p><p class="st-sheet-time">${s.est ? `<strong>${tpClock(s.in)}</strong>` : `<strong>${tpClock(s.in)} to ${tpClock(s.out)}</strong> · ${stDur(s.mins)} here`}${stShowBy(m.st, s.by) ? ` ${stByFace(s.by)}` : ''}</p>${typeof socPickBadge === 'function' ? socPickBadge(storyNow.id, s.id) : ''}${s.note ? `<p class="st-sheet-note">${esc(s.note)}</p>` : ''}${s.id || (m.sheetFrom !== i && !$('.st-tap')) ? `<div class="st-acts">${s.id ? `<button class="st-act" data-action="place" data-id="${s.id}">${icon('book')}<span>Guide entry</span></button>` : ''}${m.sheetFrom !== i && !$('.st-tap') ? `<button class="st-act" data-action="story-find" data-i="${i}">${icon('list')}<span>Show in trip log</span></button>` : ''}</div>` : ''}${stRipSheet(s)}${
     talk
       ? `<section class="st-sheet-talk" id="st-sheet-talk"><h3>${s.comments.length ? stCommentWord(s.comments.length) : 'No comments yet'}</h3>${
           s.comments.length

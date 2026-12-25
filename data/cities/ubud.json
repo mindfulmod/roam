@@ -815,5 +815,37 @@
       "photoCaption": "Representative cuisine image; not a photograph of this venue or evidence of ingredients."
     }
   ],
-  "popularity": {}
+  "popularity": {},
+  "events": [
+    {
+      "name": "Nyepi",
+      "months": [
+        3,
+        4
+      ],
+      "when": "A day in March",
+      "note": "The Balinese new year. For a whole day nobody goes out, no lights show, and the airport shuts. The night before, giant demons are carried through the streets.",
+      "on": [
+        {
+          "from": "2027-03-07",
+          "to": "2027-03-07",
+          "what": "Demon parades",
+          "sub": "Ogoh-ogoh at dusk, roads shut",
+          "start": "17:00",
+          "end": "22:00"
+        },
+        {
+          "from": "2027-03-08",
+          "to": "2027-03-08",
+          "what": "Nyepi, the day of silence",
+          "sub": "Stay in your hotel; the airport is shut",
+          "indoors": true
+        }
+      ],
+      "usual": [
+        "03-01",
+        "04-05"
+      ]
+    }
+  ]
 }

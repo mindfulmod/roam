@@ -631,5 +631,28 @@
   "local": {
     "name": "Gent",
     "lang": "nl"
-  }
+  },
+  "events": [
+    {
+      "name": "Ghent Festivities",
+      "local": "Gentse Feesten",
+      "months": [
+        7
+      ],
+      "when": "Ten days in mid July",
+      "note": "Free music and street theatre in every square, day and night.",
+      "on": [
+        {
+          "from": "2027-07-16",
+          "to": "2027-07-25",
+          "what": "Ghent Festivities",
+          "sub": "Free music in every square"
+        }
+      ],
+      "usual": [
+        "07-14",
+        "07-27"
+      ]
+    }
+  ]
 }

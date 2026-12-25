@@ -388,7 +388,7 @@ function clSky() {
   loadCity(c.id).then(
     () => {
       if (!box.isConnected || !c.skyline) return;
-      box.innerHTML = citySkyline(c);
+      box.innerHTML = citySkyline(c, Number(box.dataset.month));
       skylineLoad();
     },
     () => {},
@@ -481,7 +481,7 @@ function clMonthHtml(g) {
     sky = clSkyCity(trips, a, b) || C[loose[0]?.cities[0] || some[0]?.city] || idea;
   return (
     `<div class="cl-cols"><div class="cl-leafbox">${clHeadHtml(title)}<div class="cl-stack"><section class="cl-leaf" aria-label="${title}">` +
-    `<div class="cl-sky" aria-hidden="true"${sky ? ` data-city="${sky.id}"` : ''}>${sky ? citySkyline(sky) : ''}</div>` +
+    `<div class="cl-sky" aria-hidden="true"${sky ? ` data-city="${sky.id}" data-month="${m}"` : ''}>${sky ? citySkyline(sky, m) : ''}</div>` +
     `<div class="cl-names" aria-hidden="true">${names.map((n) => `<span>${n}</span>`).join('')}</div>` +
     `<div class="cl-weeks">${rows}</div></section></div></div>` +
     `<div class="cl-side">${[...trips, ...loose].map(clTicketHtml).join('')}${clSomeHtml(some)}${clJumpHtml(g, a, b)}${idea ? clIdeaHtml(idea, m, b < today) : ''}</div></div>`

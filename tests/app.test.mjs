@@ -406,7 +406,7 @@ test('logging your own trip: I am here, location, a place of your own, fix, undo
   assert.match(await page.innerText('.lg-here'), /Next on your plan[\s\S]*Kiyomizu/i);
   await tap('[data-action="tl-here"]');
   assert.equal(await count('.tl-list li'), 1, 'the tap did not log a place');
-  assert.match((await rows())[0], /09:0\d, here now/);
+  assert.match((await rows())[0], /9:0\d am, here now/);
   // Half an hour later, near Fushimi Inari: the location suggests it, and the first stop closes.
   await page.clock.fastForward('30:00');
   await page.context().setGeolocation({ latitude: 34.9672, longitude: 135.7726 });
@@ -416,7 +416,7 @@ test('logging your own trip: I am here, location, a place of your own, fix, undo
   assert.match(await page.innerText('.lg-here'), /You look close to[\s\S]*Fushimi/i);
   await tap('[data-action="tl-here"]');
   assert.equal(await count('.tl-list li'), 2);
-  assert.match((await rows())[0], /09:0\d to 09:3\d/);
+  assert.match((await rows())[0], /9:0\d am to 9:3\d am/);
   // Undo takes the last tap back.
   await tap('.toast button');
   assert.equal(await count('.tl-list li'), 1, 'undo did not remove the place');

@@ -149,7 +149,7 @@ function nnList(c, mood, from, rain) {
 
 // The three mood buttons inside the Today card. `stops` are today's planned places, if any.
 function nnTodayHtml(c, stops = []) {
-  if (!c?.items?.length) return '';
+  if (!c?.items?.length || c.safari) return '';
   const next = stops.find((p) => !S.visited.includes(p.id));
   return `<div class="nn-row"><span class="nn-q">What now?</span><div class="nn-moods">${NN_MOODS.map(
     ([k, ic, label]) =>

@@ -166,10 +166,12 @@ function cityEvents(c) {
   const list = [...c.events].sort(
     (a, b) => (m ? b.months.includes(m) - a.months.includes(m) : 0) || a.months[0] - b.months[0],
   );
+  // This year's days, or that they are not out yet (src/holidays.js).
+  const next = (e) => (typeof hdFestNext === 'function' && hdFestNext(c, e)) || '';
   return `<section class="infocard wide events-card" id="city-events"><h3>${icon('sun')}Festivals and seasons</h3><ul class="event-list">${list
     .map(
       (e) =>
-        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><details class="event-fold"><summary><span class="event-when">${esc(e.when)}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}${icon('down')}</summary><p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></details></li>`,
+        `<li class="${m && e.months.includes(m) ? 'in-month' : ''}"><details class="event-fold"><summary><span class="event-when">${esc([e.when, next(e)].filter(Boolean).join(' · '))}${m && e.months.includes(m) ? ` · <b>in your month</b>` : ''}</span><strong>${esc(e.name)}</strong>${e.local ? ` <span class="event-local"${lang ? ` lang="${esc(lang)}"` : ''}>${esc(e.local)}</span>` : ''}${icon('down')}</summary><p>${esc(e.note)}${e.url ? ' ' + external(e.url, 'Official site ↗') : ''}</p></details></li>`,
     )
     .join('')}</ul><small class="muted">Dates shift a little each year.</small></section>`;
 }
@@ -358,7 +360,7 @@ function skylineLoad() {
   skyScript.onload = () => {
     $$('.skyline-strip[data-sky]').forEach((f) => {
       const c = C[f.dataset.sky];
-      if (c?.skyline) f.outerHTML = citySkyline(c);
+      if (c?.skyline) f.outerHTML = citySkyline(c, Number(f.dataset.month), f.dataset.when === '1');
     });
     done();
   };
@@ -436,11 +438,32 @@ async function landPic(slug) {
     return null;
   }
 }
-function citySkyline(c) {
+// It shows the month (src/seasons.js): the one you tapped on this city's page, else when your trip gets
+// there, else the month you are looking at, else your trip's, else now. month 0 draws no season.
+let skyTap = null;
+function skyMonth(c) {
+  if (skyTap?.id === c.id) return skyTap.m;
+  if (S.startDate && S.trip.includes(c.id)) return monthOfDate(cityArrivalDate(c.id));
+  return (
+    budgetMonth() ||
+    (S.startDate ? monthOfDate(new Date(S.startDate + 'T12:00:00')) : new Date().getMonth() + 1)
+  );
+}
+// say: the month and what it brings, written in the sky ("April · Cherry blossom").
+function citySkyline(c, month = skyMonth(c), say = false) {
   if (!c.skyline) return '';
   if (typeof skylineSvg !== 'function')
-    return `<figure class="skyline-strip" data-sky="${esc(c.id)}"></figure>`;
-  return `<figure class="skyline-strip">${skylineSvg(c.id, c.skyline, `${esc(c.name)} skyline, drawn for Tandem Roads`)}</figure>`;
+    return `<figure class="skyline-strip" data-sky="${esc(c.id)}" data-month="${month}"${say ? ' data-when="1"' : ''}></figure>`;
+  const se = citySeason(c, month),
+    name = se && MONTHS_LONG[month - 1],
+    title = `${esc(c.name)} skyline${se ? ` in ${name}${se.word ? `, ${se.word.toLowerCase()}` : ''}` : ''}, drawn for Tandem Roads`;
+  return `<figure class="skyline-strip">${say && se ? `<figcaption class="sk-when" aria-hidden="true">${name}${se.word ? ` · ${se.word}` : ''}</figcaption>` : ''}${skylineSvg(c.id, c.skyline, title, se)}</figure>`;
+}
+// A tapped month (cityMonthChanged in src/budget.js) redraws the strip in place; "Any time" goes back.
+function skyMonthTapped(c) {
+  skyTap = budgetMonth() ? { id: c.id, m: budgetMonth() } : null;
+  const strip = $('.cityherotext .skyline-strip');
+  if (strip) strip.outerHTML = citySkyline(c, skyMonth(c), true);
 }
 // The city page's way back names the page you came from (your trip, Saved, the map, another
 // city...), not "Compare destinations" whatever the way in. Opened straight from a link: Explore.
@@ -520,7 +543,7 @@ function renderCity(id, tab = 'places') {
     walkHere = typeof jnStartsHere === 'function' && jnStartsHere(c),
     glance = `<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}</div><div class="city-mid-side">${here ? '' : guideStamps(c)}${cityPrompts(c)}</div></div>`;
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext">${landHtml([c.country])}<div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext">${landHtml([c.country])}<div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c, skyMonth(c), true)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],

@@ -183,7 +183,13 @@ const tgWhen = (c) =>
   [
     c.place ? `at ${esc(tgPlaceName(c.place))}` : '',
     c.day ? esc(stDate(c.day, { weekday: 'short', day: 'numeric', month: 'short' })) : '',
-    c.in && c.out ? `${c.in} to ${c.out}` : c.in ? `from ${c.in}` : c.out ? `until ${c.out}` : '',
+    c.in && c.out
+      ? `${tpClock(c.in)} to ${tpClock(c.out)}`
+      : c.in
+        ? `from ${tpClock(c.in)}`
+        : c.out
+          ? `until ${tpClock(c.out)}`
+          : '',
   ]
     .filter(Boolean)
     .join(', ');
@@ -232,7 +238,7 @@ function tgSuggest(uid) {
     logged = s.rows.some((r) => r.by === tsMe());
   TL.fixing = { uid, place: '' };
   showModal(
-    `<div class="modalcontent lg-modal tl-modal tg-fixsheet"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${s.in}${s.out ? ' to ' + s.out : ''} · logged by ${who}</p>` +
+    `<div class="modalcontent lg-modal tl-modal tg-fixsheet"><h2 id="modal-heading">${esc(s.name)}</h2><p class="lead">${esc(stDate(s.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${tpClock(s.in)}${s.out ? ' to ' + tpClock(s.out) : ''} · logged by ${who}</p>` +
       `<form class="tg-mynote"><label class="tl-note">Your note<textarea name="note" maxlength="600" rows="2" placeholder="What happened here?">${esc(s.note)}</textarea></label><button class="btn small">Save my note</button></form>` +
       `<div class="tl-fixphotos tg-more"><span>Photos <small>${s.photos.length} of ${TLP_MAX}</small></span>${tgStrip(s)}${tlAddPhoto(s)}</div>` +
       (logged
@@ -312,7 +318,7 @@ function tgPhoto(id) {
         : 'Someone on the trip hid it from viewers. Travellers still see it.'
       : 'Viewers will see it once everyone on the trip agrees to share the trip.';
   showModal(
-    `<div class="modalcontent tg-photosheet"><h2 id="modal-heading" class="sr-only">Photo</h2><figure>${tlpImg(p.id, 'big')}<figcaption>${tgFace(log, p.by)} <span>${p.caption ? esc(p.caption) + ' · ' : ''}${who}${p.t ? ' · ' + p.t : ''} · ${esc(s.name)}</span></figcaption></figure><p class="tg-hidnote">${icon(p.hidden ? 'eyeoff' : 'eye')} ${hid}</p><div class="actions">${p.hidden ? (p.hiddenByMe ? `<button class="btn ghost" data-action="tg-show" data-id="${p.id}">${icon('eye')} Show to viewers</button>` : '') : `<button class="btn ghost" data-action="tg-hide" data-id="${p.id}">${icon('eyeoff')} Hide from viewers</button>`}${p.mine ? `<button class="btn text tl-remove" data-action="tg-unphoto" data-id="${p.id}">Remove the photo</button>` : ''}<button class="btn" data-action="close-modal">Done</button></div></div>`,
+    `<div class="modalcontent tg-photosheet"><h2 id="modal-heading" class="sr-only">Photo</h2><figure>${tlpImg(p.id, 'big')}<figcaption>${tgFace(log, p.by)} <span>${p.caption ? esc(p.caption) + ' · ' : ''}${who}${p.t ? ' · ' + tpClock(p.t) : ''} · ${esc(s.name)}</span></figcaption></figure><p class="tg-hidnote">${icon(p.hidden ? 'eyeoff' : 'eye')} ${hid}</p><div class="actions">${p.hidden ? (p.hiddenByMe ? `<button class="btn ghost" data-action="tg-show" data-id="${p.id}">${icon('eye')} Show to viewers</button>` : '') : `<button class="btn ghost" data-action="tg-hide" data-id="${p.id}">${icon('eyeoff')} Hide from viewers</button>`}${p.mine ? `<button class="btn text tl-remove" data-action="tg-unphoto" data-id="${p.id}">Remove the photo</button>` : ''}<button class="btn" data-action="close-modal">Done</button></div></div>`,
     'Photo',
   );
   tlpFill($('.tg-photosheet'));
@@ -645,6 +651,8 @@ function tgNeedsChanged() {
     asks = $('#pl-asks');
   if (box) box.innerHTML = tgNeedsHtml();
   if (asks) asks.innerHTML = tgAsksHtml(PL?.trip);
+  const card = $('.pl-card[data-id="together"]');
+  if (card) card.outerHTML = plTripCardHtml();
   if (TL && $('#tg-bar')) $('#tg-bar').innerHTML = tgBarHtml() + (TL.shared ? tgPeopleHtml() : '');
   const sec = box?.closest('.soc-needs');
   if (sec) sec.hidden = !sec.querySelector('.soc-need');

@@ -1081,5 +1081,57 @@
   "local": {
     "name": "Firenze",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "Explosion of the Cart",
+      "local": "Scoppio del Carro",
+      "months": [
+        3,
+        4
+      ],
+      "when": "Easter Sunday",
+      "note": "A cart of fireworks is set off in front of the cathedral, late in the morning.",
+      "on": [
+        {
+          "from": "2027-03-28",
+          "to": "2027-03-28",
+          "what": "Explosion of the Cart",
+          "sub": "By the cathedral, late morning",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "from": "2028-04-16",
+          "to": "2028-04-16",
+          "what": "Explosion of the Cart",
+          "sub": "By the cathedral, late morning",
+          "start": "10:00",
+          "end": "12:00"
+        }
+      ],
+      "usual": [
+        "03-22",
+        "04-25"
+      ]
+    },
+    {
+      "name": "San Giovanni",
+      "months": [
+        6
+      ],
+      "when": "24 June",
+      "note": "The city’s saint: old-style football in Santa Croce and fireworks at night.",
+      "on": [
+        {
+          "from": "06-24",
+          "to": "06-24",
+          "what": "San Giovanni",
+          "sub": "City holiday, fireworks at night",
+          "start": "21:30",
+          "end": "23:00"
+        }
+      ]
+    }
+  ]
 }

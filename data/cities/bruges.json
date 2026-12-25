@@ -634,5 +634,40 @@
   "local": {
     "name": "Brugge",
     "lang": "nl"
-  }
+  },
+  "events": [
+    {
+      "name": "Procession of the Holy Blood",
+      "local": "Heilig Bloedprocessie",
+      "months": [
+        5,
+        6
+      ],
+      "when": "Ascension Day, in May or June",
+      "note": "Over a thousand people in costume walk with a relic from the Crusades.",
+      "url": "https://bloedprocessiebrugge.be/en/practical-information",
+      "on": [
+        {
+          "from": "2027-05-06",
+          "to": "2027-05-06",
+          "what": "Holy Blood procession",
+          "sub": "2:30 to 5:30 pm, old town",
+          "start": "14:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2028-05-25",
+          "to": "2028-05-25",
+          "what": "Holy Blood procession",
+          "sub": "2:30 to 5:30 pm, old town",
+          "start": "14:30",
+          "end": "17:30"
+        }
+      ],
+      "usual": [
+        "05-01",
+        "06-04"
+      ]
+    }
+  ]
 }

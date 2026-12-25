@@ -768,5 +768,26 @@
   "local": {
     "name": "広島市",
     "lang": "ja"
-  }
+  },
+  "events": [
+    {
+      "name": "Peace Memorial Ceremony",
+      "local": "平和記念式典",
+      "months": [
+        8
+      ],
+      "when": "6 August",
+      "note": "A silent minute at 8:15 am, and paper lanterns on the river after dark.",
+      "on": [
+        {
+          "from": "08-06",
+          "to": "08-06",
+          "what": "Peace Memorial Ceremony",
+          "sub": "8 am in the park; lanterns at dusk",
+          "start": "08:00",
+          "end": "09:00"
+        }
+      ]
+    }
+  ]
 }

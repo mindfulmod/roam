@@ -603,5 +603,52 @@
   "local": {
     "name": "जयपुर",
     "lang": "hi"
-  }
+  },
+  "events": [
+    {
+      "name": "Holi",
+      "local": "होली",
+      "months": [
+        3
+      ],
+      "when": "A day in March",
+      "note": "Everyone throws coloured powder in the morning. Wear old clothes; most doors open again after lunch.",
+      "on": [
+        {
+          "from": "2027-03-23",
+          "to": "2027-03-23",
+          "what": "Holi",
+          "sub": "Colour in the streets until midday",
+          "start": "08:00",
+          "end": "13:00"
+        }
+      ],
+      "usual": [
+        "03-01",
+        "03-28"
+      ]
+    },
+    {
+      "name": "Diwali",
+      "local": "दीपावली",
+      "months": [
+        10,
+        11
+      ],
+      "when": "October or November",
+      "note": "Lamps in every window, sweets and fireworks. Many shops shut early.",
+      "on": [
+        {
+          "from": "2027-10-29",
+          "to": "2027-10-29",
+          "what": "Diwali",
+          "sub": "Lamps and fireworks after dark"
+        }
+      ],
+      "usual": [
+        "10-14",
+        "11-16"
+      ]
+    }
+  ]
 }

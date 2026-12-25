@@ -154,8 +154,14 @@ function tlNearCities() {
     .slice(0, S.trip.length ? 99 : 1)
     .map((c) => c.id);
 }
-// The places a stop can be: everything in the trip's cities (or today's city), with your
-// saved places first when the phone's location is unknown.
+// What the plan has on a day, in its order.
+function tlPlanned(date = tlToday()) {
+  const dates = rdDates(),
+    d = dates && rdDayList()[tpDays(dates.first, date)];
+  return ((d && dyToday(d, date).items) || []).map((p) => p.id);
+}
+// The places a stop can be: everything in the trip's cities (or today's city). With the phone's
+// location unknown, that day's plan comes first, then your saved places.
 function tlCandidates(date = tlToday()) {
   const here = date === tlToday(),
     ids = [
@@ -165,7 +171,11 @@ function tlCandidates(date = tlToday()) {
     list = ids.flatMap((id) => C[id].items.map((x) => P[x.id]).filter((p) => p?.lat));
   if (here && tlFresh()) return list.sort((a, b) => stKm(TL.pos, a) - stKm(TL.pos, b));
   const city = tlCityToday(date);
-  const rank = (p) => (p.cityId === city ? 0 : 2) + (saved.has(p.id) ? 0 : 1);
+  const plan = tlPlanned(date),
+    rank = (p) =>
+      plan.includes(p.id)
+        ? plan.indexOf(p.id) - plan.length
+        : (p.cityId === city ? 0 : 2) + (saved.has(p.id) ? 0 : 1);
   return list.sort(
     (a, b) => rank(a) - rank(b) || (popularityRank(a) ?? 999) - (popularityRank(b) ?? 999),
   );
@@ -353,16 +363,24 @@ function tlSoonHtml(s, card) {
     step = (ico, t) => `<li>${icon(ico)}<span>${t}</span></li>`;
   return `<section class="lg-card tl-soon"><p class="lg-kicker">${icon('calendar')} Opens ${esc(stDate(s.first, { weekday: 'short', day: 'numeric', month: 'short' }))}</p><h2>${left}</h2><ol class="tl-soon-steps">${step('pin', 'Tap I’m here at each place')}${step('camera', 'Add a photo or two')}${step('ripple', 'It becomes your story')}</ol><a class="btn light" href="${TL.shared && S.with !== TL.shared ? `#/plan/${TL.shared}` : '#/trip'}">${icon('calendar')} Back to the plan</a></section><details class="tl-early"><summary>Travelling now? Log a place anyway</summary>${card}</details>`;
 }
+// Home again: nobody is asked where they are any more. What was missed goes in from photos.
+function tlOver() {
+  if (tlOpen() || tlDay(tlToday()).length) return false;
+  const ends = TL.shared ? tsTrip(TL.shared)?.ends : rdDates()?.last;
+  return Boolean(ends && tlToday() > ends && tlLogged());
+}
+const tlLogged = () => TL.log.stops.some((s) => !s.away);
 function tlNowHtml() {
   const soon = tlSoon(),
+    over = !soon && tlOver(),
     open = tlOpen(),
-    city = soon ? null : C[tlCityToday()],
+    city = soon || over ? null : C[tlCityToday()],
     when = stDate(tlToday(), { weekday: 'short', day: 'numeric', month: 'short' });
-  const clock = `<div class="lg-clock"><div><span class="eyebrow">${esc(when)}${city ? ' · ' + esc(city.name) : ''}</span><strong>${tlNow()}</strong></div><span class="tl-saved" id="tl-sync">${TL.shared ? tgSavedHtml() : `${icon('check')} Saved<span class="tl-saved-where"> on this phone</span>`}</span></div>`;
+  const clock = `<div class="lg-clock"><div><span class="eyebrow">${esc(when)}${city ? ' · ' + esc(city.name) : ''}</span><strong>${tpClock(tlNow())}</strong></div><span class="tl-saved" id="tl-sync">${TL.shared ? tgSavedHtml() : `${icon('check')} Saved<span class="tl-saved-where"> on this phone</span>`}</span></div>`;
   if (open) {
     // On a shared trip, a stop someone else logged shows who, and changes to it are suggestions.
     const theirs = TL.shared && !tgCanEdit(open),
-      since = `Since ${open.in}${open.area ? ' · ' + esc(open.area) : ''}`;
+      since = `Since ${tpClock(open.in)}${open.area ? ' · ' + esc(open.area) : ''}`;
     return (
       clock +
       `<section class="lg-card"><p class="lg-kicker">${icon('pin')} You are at</p><div class="lg-place">${lgThumb({ id: open.place })}<div><h2>${esc(open.name)}</h2><p class="muted">${since}</p>${TL.shared ? tgStopMeta(open) : ''}</div></div>${TL.shared ? tgStrip(open) : tlStrip(open)}<div class="lg-row">${tlAddPhoto(open, true)}<button class="st-act" data-action="tl-fix" data-id="${open.uid}">${icon('pencil')}<span>${theirs ? 'Note or change' : open.note ? 'Edit the note' : 'Add a note'}</span></button><button class="st-act" data-action="tl-left">${icon('route')}<span>We've left</span></button></div><button class="btn ghost tl-next" data-action="tl-else">${icon('pin')} Moved on? Log the next place</button><p class="filter-note">"We've left" is optional. Without it, the leaving time is the moment ${TL.shared ? 'one of you logs' : 'you log'} the next place.</p></section>`
@@ -378,6 +396,8 @@ function tlNowHtml() {
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div>${snap}</section>`;
   if (soon)
     return tlSoonHtml(soon, card + `<p class="filter-note">Location used once, never kept.</p>`);
+  if (over)
+    return `<section class="lg-card tl-soon"><p class="lg-kicker">${icon('home')} Home again</p><h2>Your log is done</h2><p class="muted">Missed a stop? Add its photo below and it finds its day.</p></section><details class="tl-early"><summary>Still out there? Log a place</summary>${card}</details>`;
   return (
     clock +
     card +
@@ -401,8 +421,8 @@ function tlListHtml(date) {
     `<ol class="lg-list tl-list">${list
       .map((s, i) => {
         const when = s.out
-          ? `${s.in} to ${s.est ? 'about ' : ''}${s.out} · ${lgSpan(s.in, s.out)}`
-          : `${s.in}, ${s.away ? 'still going' : 'here now'}`;
+          ? `${tpClock(s.in)} to ${s.est ? 'about ' : ''}${tpClock(s.out)} · ${lgSpan(s.in, s.out)}`
+          : `${tpClock(s.in)}, ${s.away ? 'still going' : 'here now'}`;
         return TL.shared
           ? `<li style="--day:${color}" id="tl-stop-${s.uid}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}</span>${tgStopMeta(s)}${tgStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">${tgCanEdit(s) ? 'Fix' : 'Suggest'}</button></li>`
           : `<li style="--day:${color}"><b class="st-num">${i + 1}</b><div><strong>${esc(s.name)}</strong><span>${when}${s.place ? '' : ' · added by you'}</span>${s.note ? `<p>${esc(s.note)}</p>` : ''}${tlStrip(s)}</div><button class="st-act" data-action="tl-fix" data-id="${s.uid}">Fix</button></li>`;
@@ -418,7 +438,8 @@ function tlListHtml(date) {
 function tlMap() {
   if (!TL?.map) return;
   const { map, layer } = TL,
-    list = TL.catch ? tlCatchPins() : tlDay(TL.day),
+    all = !TL.catch && TL.day === tlToday() && tlOver(), // home again: the whole trip
+    list = TL.catch ? tlCatchPins() : all ? TL.log.stops.filter((s) => !s.away) : tlDay(TL.day),
     color = tlInk(),
     pts = list.map((s) => [s.lat, s.lon]);
   layer.clearLayers();
@@ -537,7 +558,7 @@ function tlHere(stop) {
       TL.log.stops.push(tlClean({ ...stop, uid: tlUid(), date: today, in: now, out: '' }));
       TL.day = today;
     },
-    `${stop.name || P[stop.place]?.name} logged at ${now}.`,
+    `${stop.name || P[stop.place]?.name} logged at ${tpClock(now)}.`,
   );
   if (newCountry && TL.log.stops.some((s) => s.city === city.id))
     mvBigStamp(city, stDate(today, { day: 'numeric', month: 'short', year: 'numeric' }));
@@ -578,7 +599,7 @@ function tlElse(g = -1) {
   const now = g < 0 && tlFresh();
   TL.picking = g;
   showModal(
-    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${g < 0 ? 'Where are you?' : 'Where was this?'}</h2><p class="lead">${now ? 'Nearest first.' : 'Your saved places first, then the most visited.'}</p><input class="tl-search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" maxlength="60"><ul class="lg-pick" id="tl-pick">${tlPickHtml('')}</ul><div class="tl-world" id="tl-world" hidden><button class="btn light small" data-action="tl-world">${icon('search')} <span>Search the whole map</span></button><ul class="lg-pick" id="tl-world-list"></ul><p class="filter-note">Your search words and the city go to <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>’s search. Your location does not. Map data © OpenStreetMap contributors.</p></div><form class="lg-add tl-add"><label for="tl-newplace">Not listed? Add it yourself</label><div><input id="tl-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">${now ? 'It is pinned where you are standing.' : 'It is pinned in the middle of the city. You can move it later.'} ${TL.shared ? 'Everyone on the trip sees it.' : 'Only you see it.'}</p></form></div>`,
+    `<div class="modalcontent lg-modal tl-modal"><h2 id="modal-heading">${g < 0 ? 'Where are you?' : 'Where was this?'}</h2><p class="lead">${now ? 'Nearest first.' : g < 0 && tlPlanned().length ? 'Today’s plan first, then your saved places.' : 'Your saved places first, then the most visited.'}</p><input class="tl-search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" maxlength="60"><ul class="lg-pick" id="tl-pick">${tlPickHtml('')}</ul><div class="tl-world" id="tl-world" hidden><button class="btn light small" data-action="tl-world">${icon('search')} <span>Search the whole map</span></button><ul class="lg-pick" id="tl-world-list"></ul><p class="filter-note">Your search words and the city go to <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>’s search. Your location does not. Map data © OpenStreetMap contributors.</p></div><form class="lg-add tl-add"><label for="tl-newplace">Not listed? Add it yourself</label><div><input id="tl-newplace" maxlength="60" placeholder="Name of the place" autocomplete="off" required><button class="btn small">Add</button></div><p class="filter-note">${now ? 'It is pinned where you are standing.' : 'It is pinned in the middle of the city. You can move it later.'} ${TL.shared ? 'Everyone on the trip sees it.' : 'Only you see it.'}</p></form></div>`,
     g < 0 ? 'Where are you?' : 'Where was this?',
   );
 }
@@ -798,7 +819,7 @@ document.addEventListener('click', (ev) => {
     if (open.in === now) return toast('You only just arrived. Fix the times if you need to.');
     tlChange(
       () => Object.assign(open, { out: now, left: true, est: false }),
-      `Left ${open.name} at ${now}.`,
+      `Left ${open.name} at ${tpClock(now)}.`,
     );
   } else if (a === 'tl-fix') tlFix(b.dataset.id);
   else if (a === 'tl-unphoto') {

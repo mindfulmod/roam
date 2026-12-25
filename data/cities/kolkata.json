@@ -588,5 +588,29 @@
   "local": {
     "name": "কলকাতা",
     "lang": "bn"
-  }
+  },
+  "events": [
+    {
+      "name": "Durga Puja",
+      "local": "দুর্গাপূজা",
+      "months": [
+        9,
+        10
+      ],
+      "when": "Four or five days in September or October",
+      "note": "The city stays up all night to walk between the decorated shrines.",
+      "on": [
+        {
+          "from": "2027-10-06",
+          "to": "2027-10-09",
+          "what": "Durga Puja",
+          "sub": "Shrines lit all night, streets packed"
+        }
+      ],
+      "usual": [
+        "09-20",
+        "10-25"
+      ]
+    }
+  ]
 }

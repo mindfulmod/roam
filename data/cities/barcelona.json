@@ -1153,5 +1153,57 @@
     }
   },
   "enriched": "2026-11-28",
-  "wikidata": "Q1492"
+  "wikidata": "Q1492",
+  "events": [
+    {
+      "name": "Sant Jordi",
+      "months": [
+        4
+      ],
+      "when": "23 April",
+      "note": "Everyone gives a book and a rose. Stalls fill the Rambla and Passeig de Gràcia.",
+      "on": [
+        {
+          "from": "04-23",
+          "to": "04-23",
+          "what": "Sant Jordi",
+          "sub": "Books and roses on every corner"
+        }
+      ]
+    },
+    {
+      "name": "Sant Joan",
+      "months": [
+        6
+      ],
+      "when": "Night of 23 June",
+      "note": "The loudest night of the year: bonfires, firecrackers and the beach until sunrise. The 24th is a holiday.",
+      "on": [
+        {
+          "from": "06-23",
+          "to": "06-23",
+          "what": "Sant Joan night",
+          "sub": "Fires and firecrackers until dawn",
+          "start": "20:00",
+          "end": "24:00"
+        }
+      ]
+    },
+    {
+      "name": "La Mercè",
+      "months": [
+        9
+      ],
+      "when": "About five days around 24 September",
+      "note": "The city’s own festival: human towers, giants, fire runs and free concerts.",
+      "on": [
+        {
+          "from": "09-24",
+          "to": "09-24",
+          "what": "La Mercè",
+          "sub": "City holiday, free shows in the streets"
+        }
+      ]
+    }
+  ]
 }

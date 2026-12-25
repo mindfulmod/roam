@@ -654,5 +654,29 @@
   "local": {
     "name": "札幌市",
     "lang": "ja"
-  }
+  },
+  "events": [
+    {
+      "name": "Snow Festival",
+      "local": "さっぽろ雪まつり",
+      "months": [
+        2
+      ],
+      "when": "About a week in early February",
+      "note": "Snow sculptures as big as houses in Odori Park, lit until 10 pm.",
+      "url": "https://www.snowfes.com/",
+      "on": [
+        {
+          "from": "2027-02-04",
+          "to": "2027-02-11",
+          "what": "Snow Festival",
+          "sub": "Odori Park, lit until 10 pm"
+        }
+      ],
+      "usual": [
+        "02-01",
+        "02-14"
+      ]
+    }
+  ]
 }

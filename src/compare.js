@@ -161,7 +161,7 @@ function renderCompare(arg = '') {
   const heads = `<div class="cp-heads" style="--n:${n}">${cs
     .map(
       (c, i) =>
-        `<div class="cp-head"><a class="cp-photo" href="#/city/${c.id}" aria-label="Open ${esc(c.name)}">${photoTag(c.id, '', false, true)}</a>${c.skyline && typeof skylineSvg === 'function' ? `<div class="skyline-strip cp-sky" aria-hidden="true">${skylineSvg(c.id, c.skyline, '')}</div>` : ''}<strong title="${esc(c.name)}">${esc(cpName(c))}</strong><small>${esc(c.country)}</small>${wins[i].length ? `<span class="cp-wins">${wins[i].map(([, ico, w]) => `<em>${icon(ico)}${w}</em>`).join('')}</span>` : ''}<button class="cp-drop iconbtn" data-action="cp-drop" data-id="${c.id}" aria-label="Take ${esc(c.name)} out">${icon('close')}</button></div>`,
+        `<div class="cp-head"><a class="cp-photo" href="#/city/${c.id}" aria-label="Open ${esc(c.name)}">${photoTag(c.id, '', false, true)}</a>${c.skyline && typeof skylineSvg === 'function' ? `<div class="skyline-strip cp-sky" aria-hidden="true">${skylineSvg(c.id, c.skyline, '', citySeason(c, cpMonth() + 1))}</div>` : ''}<strong title="${esc(c.name)}">${esc(cpName(c))}</strong><small>${esc(c.country)}</small>${wins[i].length ? `<span class="cp-wins">${wins[i].map(([, ico, w]) => `<em>${icon(ico)}${w}</em>`).join('')}</span>` : ''}<button class="cp-drop iconbtn" data-action="cp-drop" data-id="${c.id}" aria-label="Take ${esc(c.name)} out">${icon('close')}</button></div>`,
     )
     .join(
       '',

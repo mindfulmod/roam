@@ -645,5 +645,46 @@
     }
   ],
   "enriched": "2026-11-15",
-  "wikidata": "Q23436"
+  "wikidata": "Q23436",
+  "events": [
+    {
+      "name": "August festivals",
+      "months": [
+        8
+      ],
+      "when": "Most of August",
+      "note": "The Fringe, the International Festival and the Military Tattoo at the castle, all at once. Book a room very early.",
+      "url": "https://www.edfringe.com/",
+      "on": [
+        {
+          "from": "2027-08-06",
+          "to": "2027-08-30",
+          "what": "Edinburgh Fringe",
+          "sub": "Shows all day; rooms are scarce"
+        }
+      ],
+      "usual": [
+        "08-01",
+        "08-31"
+      ]
+    },
+    {
+      "name": "Hogmanay",
+      "months": [
+        12
+      ],
+      "when": "New Year’s Eve",
+      "note": "A street party below the castle, and fireworks at midnight.",
+      "on": [
+        {
+          "from": "12-31",
+          "to": "12-31",
+          "what": "Hogmanay",
+          "sub": "Street party, ticket needed",
+          "start": "20:00",
+          "end": "24:00"
+        }
+      ]
+    }
+  ]
 }

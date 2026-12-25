@@ -89,3 +89,10 @@ One traveller can price a **hostel bed** (`style: 'hostel'`, one person only). I
 December 2026. It is one share for the whole world, so correct it by city when real prices are found.
 
 A night train or bus takes one hotel night off and puts its own fare on that hop.
+
+## Safari days
+
+`data/safari.json` holds what a day in a safari park adds: one vehicle with its driver-guide for up to six of
+you (`jeep`, US$ a day, not on the day you arrive or leave), and the park's own fee by month (`fee`) where it
+changes through the year. The daily money already holds the year's average fee, so only the difference is
+added. The vehicle's price is a typical one, not a quote: many camps sell the drives with the bed.

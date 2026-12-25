@@ -38,6 +38,8 @@ function tkClean(t) {
     kind: Object.hasOwn(TK_KINDS, t.kind) ? t.kind : 'other',
     day: validDate(t.day) ? t.day : '',
     at: tlTime(t.at),
+    // The next plane after one over the date line: its time is on a clock far from the trip.
+    ...(t.far === true ? { far: true } : {}),
     ref: tlStr(t.ref, 200),
     place: validPlace(t.place) ? t.place : '',
     // Somewhere that is not in the guide, found by its address: { label, address, lat, lon }.
@@ -60,7 +62,9 @@ function tkList() {
 }
 // By day, then time; the ones with no day last.
 const tkOrder = (a, b) =>
-  (a.day || '9').localeCompare(b.day || '9') || (a.at || '99').localeCompare(b.at || '99');
+  (a.day || '9').localeCompare(b.day || '9') ||
+  (a.far ? 1 : 0) - (b.far ? 1 : 0) ||
+  (a.at || '99').localeCompare(b.at || '99');
 function tkWrite(list) {
   if (keepWrite(TK_KEY, JSON.stringify(list))) return true;
   toast('This browser could not keep the ticket.');
@@ -68,7 +72,7 @@ function tkWrite(list) {
 }
 // When your train or flight goes on a day, by its ticket: "11:00", or ''.
 const tkAt = (kind, day) =>
-  tkList().find((t) => t.kind === kind && t.day === day && t.at)?.at || '';
+  tkList().find((t) => t.kind === kind && t.day === day && t.at && !t.far)?.at || '';
 // A place you hold a ticket for goes on the ticket's day: the two guide days change places, so each
 // keeps its stops together. A day the group set, or a trip of several days, stays as it is.
 function tkDays(c, sch) {
@@ -125,17 +129,29 @@ function tkTrip() {
       (d ? t.day >= tpShift(d.first, -1) && t.day <= tpShift(d.last, 1) : t.day >= tlToday()),
   );
 }
+// What a friend booked for all of you counts as booked too (src/plan.js, ticked as booked there).
+const tkGroup = () => {
+  const plan = geTrip() && plView(S.with);
+  return plan
+    ? plan.items.filter(
+        (i) => i.kind === 'booking' && i.done && i.from && dyComing(plan, i).includes(plMe()),
+      )
+    : [];
+};
 const tkFor = (place) => tkTrip().find((t) => t.place === place && t.kind !== 'stay');
 // Places that still need a booking: not held, and not shut for the whole stay (13-works.js).
 const tkToBook = (places) => {
-  const held = new Set(tkTrip().map((t) => t.place));
+  const held = new Set([
+    ...tkTrip().map((t) => t.place),
+    ...tkGroup().map((b) => dyBookingPlace(b)?.id),
+  ]);
   return places.filter((p) => !held.has(p.id) && !wkShutStay(p));
 };
 // Flights: 'both', 'there', 'home' or ''.
 function tkFlights() {
   const d = rdDates(),
     list = d
-      ? tkTrip().filter(
+      ? [...tkTrip(), ...tkGroup().map((b) => ({ day: b.from, kind: b.type }))].filter(
           (t) => t.day && (t.kind === 'flight' || (t.kind === 'train' && gwLand() !== null)),
         )
       : [],
@@ -167,7 +183,14 @@ function tkBed(id) {
   return tkList().find((t) => t.kind === 'stay' && t.day >= from && t.day <= to)?.title || '';
 }
 // The train ticket for a day between two cities.
-const tkRide = (day) => Boolean(day && tkList().some((t) => t.kind === 'train' && t.day === day));
+const tkRide = (day, leg = null) => {
+  const kind = leg?.by === 'flight' ? 'flight' : 'train';
+  return Boolean(
+    day &&
+      (tkList().some((t) => t.kind === kind && t.day === day) ||
+        tkGroup().some((b) => b.type === kind && b.from === day)),
+  );
+};
 // How many of the trip's train rides are held, for the ones that need a ticket: { all, held }.
 function tkRides() {
   const list = rdDayList()
@@ -175,10 +198,14 @@ function tkRides() {
     .filter(
       (d) =>
         (d.to || d.night) &&
-        /train|rail|shinkansen/i.test(d.leg?.mode || '') &&
+        (tvFlies(d.city, d.to || d.night) || /train|rail|shinkansen/i.test(d.leg?.mode || '')) &&
         tvLeg(d.city, d.to || d.night)?.seat !== 'free',
     );
-  return { all: list.length, held: list.filter((d) => tkRide(d.day)).length };
+  return {
+    all: list.length,
+    planes: list.filter((d) => tvFlies(d.city, d.to || d.night)).length,
+    held: list.filter((d) => tkRide(d.day, tvLeg(d.city, d.to || d.night))).length,
+  };
 }
 // On the day plan: this day's tickets, each one tap from the ticket itself. `on` = the places the
 // day already shows, whose ticket sits with them.
@@ -187,16 +214,50 @@ const tkPill = (t, name = '') =>
 const tkOfDay = (day) => tkList().filter((t) => t.day === day && t.kind !== 'stay');
 function tkDayHtml(day, on = []) {
   const list = tkOfDay(day).filter((t) => !on.some((p) => p.id === t.place));
-  return list.length ? `<p class="tk-day">${list.map((t) => tkPill(t, t.title)).join('')}</p>` : '';
+  const pills = [
+    ...list.map((t) => tkPill(t, t.title)),
+    ...tkGroupDay(day)
+      .filter((b) => !on.some((p) => p.id === b.place))
+      .map(
+        (b) =>
+          `<a class="pill tk-pill" href="#/plan/${esc(S.with)}">${icon(b.ico)}${esc(`${b.title} · ${tpClock(b.at)}`)}</a>`,
+      ),
+  ];
+  return pills.length ? `<p class="tk-day">${pills.join('')}</p>` : '';
 }
+// The group's bookings that day which this phone holds no ticket for: the same train or the same
+// place is said once.
+function tkGroupDay(day) {
+  const own = tkOfDay(day).filter((t) => t.at);
+  return dyBookings(day)
+    .map((b) => ({
+      title: b.title,
+      at: b.time,
+      ico: PL_TYPE_ICON[b.type] || 'receipt',
+      place: dyBookingPlace(b)?.id,
+    }))
+    .filter((b) => !own.some((t) => t.at === b.at || (b.place && t.place === b.place)));
+}
+// The hour each of a day's places is booked for: { place: "13:00" }, by a ticket here or by a friend.
+const tkTimes = (day) =>
+  Object.fromEntries(
+    [...tkGroupDay(day), ...tkOfDay(day)]
+      .filter((t) => t.at && !t.far && validPlace(t.place))
+      .map((t) => [t.place, t.at]),
+  );
 // The folded day says what is booked: "9:00 am Colosseum and Roman Forum".
 const tkPeek = (day) =>
-  tkOfDay(day)
-    .filter((t) => t.at)
+  [
+    ...tkOfDay(day)
+      .filter((t) => t.at)
+      .map((t) => ({ ...t, ico: tkIcon(t) })),
+    ...tkGroupDay(day),
+  ]
+    .sort((a, b) => a.at.localeCompare(b.at))
     .slice(0, 2)
     .map(
       (t) =>
-        `<small class="day-peek tk-peek">${icon(tkIcon(t))}${esc(`${tpClock(t.at)} ${t.title}`)}</small>`,
+        `<small class="day-peek tk-peek">${icon(t.ico)}${esc(`${tpClock(t.at)} ${t.title}`)}</small>`,
     )
     .join('');
 // Tickets have days before the trip does, or the trip was moved: the first night booked, else the
@@ -211,9 +272,10 @@ function tkStart() {
   return d && t.day >= tpShift(d.first, -1) && t.day <= tpShift(d.last, 1) ? null : t;
 }
 function tkStartHtml() {
-  const t = tkStart();
+  const t = tkStart(),
+    day = t && feTicketStart(t);
   return t
-    ? `<div class="tk-start">${icon(tkIcon(t))}<span><b>Start your trip ${esc(psDay(t.day))}?</b><small>From ${esc(t.title)}</small></span><button type="button" class="btn small" data-action="tk-start" data-id="${t.day}">Use this day</button></div>`
+    ? `<div class="tk-start">${icon(tkIcon(t))}<span><b>Start your trip ${esc(psDay(day))}?</b><small>${day === t.day ? 'From' : 'You land that day,'} ${esc(t.title)}</small></span><button type="button" class="btn small" data-action="tk-start" data-id="${day}">Use this day</button></div>`
     : '';
 }
 function tkStartSet(day) {
@@ -246,6 +308,7 @@ function tkUntold() {
       TK_GROUP[t.kind] &&
       t.day >= tlToday() &&
       t.at &&
+      !t.far &&
       !told.some((i) => i.from === t.day && Math.abs(nuMins(i.time) - nuMins(t.at)) <= 5),
   );
 }

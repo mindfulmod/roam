@@ -157,3 +157,22 @@ div.rd-row.tip {
   justify-self: start;
   margin: 6px 0 12px;
 }
+/* A trip that is over is there to look back on: the tools for planning it step aside. Its dates can
+   still be changed in Trip settings, which brings them back. */
+.tp-next.over
+  ~ .triptab
+  :is(
+    .season-warning,
+    .rc-place.add,
+    .stepper,
+    .actions:has(.stepper),
+    .reorder,
+    .route-days,
+    .selectcities,
+    .dy-stays,
+    .dy-open,
+    .tv-fold,
+    .fe-leave
+  ) {
+  display: none;
+}

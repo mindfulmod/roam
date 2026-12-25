@@ -586,5 +586,71 @@
     }
   ],
   "enriched": "2026-11-15",
-  "wikidata": "Q3130"
+  "wikidata": "Q3130",
+  "events": [
+    {
+      "name": "New Year’s Eve",
+      "months": [
+        12
+      ],
+      "when": "31 December",
+      "note": "Fireworks off the bridge at 9 pm and midnight. The best spots fill by the morning.",
+      "on": [
+        {
+          "from": "12-31",
+          "to": "12-31",
+          "what": "New Year’s Eve",
+          "sub": "Harbour spots fill by morning",
+          "start": "10:00",
+          "end": "24:00"
+        }
+      ]
+    },
+    {
+      "name": "Sydney Mardi Gras",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Mid February to early March",
+      "note": "Two weeks of shows, and a parade up Oxford Street to finish.",
+      "url": "https://www.mardigras.org.au/",
+      "on": [
+        {
+          "from": "2027-03-06",
+          "to": "2027-03-06",
+          "what": "Mardi Gras Parade",
+          "sub": "7:30 pm, Oxford Street",
+          "start": "18:00",
+          "end": "22:30"
+        }
+      ],
+      "usual": [
+        "02-26",
+        "03-08"
+      ]
+    },
+    {
+      "name": "Vivid Sydney",
+      "months": [
+        5,
+        6
+      ],
+      "when": "Late May to mid June",
+      "note": "Light shows on the Opera House and round the harbour.",
+      "url": "https://www.vividsydney.com/",
+      "on": [
+        {
+          "from": "2027-05-28",
+          "to": "2027-06-19",
+          "what": "Vivid Sydney",
+          "sub": "Harbour lights after dark"
+        }
+      ],
+      "usual": [
+        "05-22",
+        "06-20"
+      ]
+    }
+  ]
 }

@@ -158,7 +158,7 @@ function dvFact(c) {
 // Today, where cars keep the other side from home: which way to look when crossing.
 function dvTodayHtml(c) {
   const d = c?.drive;
-  if (!d || c.country === dvHome()) return '';
+  if (!d || c.safari || c.country === dvHome()) return '';
   const way = d.side === 'L' ? 'right' : 'left';
   // Where traffic doesn't stop (scooter cities), how to cross; on the other side, which way first.
   if (d.cross)

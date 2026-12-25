@@ -573,5 +573,58 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q1930"
+  "wikidata": "Q1930",
+  "events": [
+    {
+      "name": "Winterlude",
+      "months": [
+        1,
+        2
+      ],
+      "when": "Late January to mid February",
+      "note": "Ice sculptures, snow slides and, if it is cold enough, skating on the canal.",
+      "url": "https://www.canada.ca/winterlude",
+      "on": [
+        {
+          "from": "2027-01-29",
+          "to": "2027-02-15",
+          "what": "Winterlude",
+          "sub": "Ice sculptures and snow slides"
+        }
+      ],
+      "usual": [
+        "01-28",
+        "02-20"
+      ]
+    },
+    {
+      "name": "Tulip Festival",
+      "months": [
+        5
+      ],
+      "when": "Ten days in May",
+      "note": "Hundreds of thousands of tulips by Dows Lake.",
+      "url": "https://tulipfestival.ca/",
+      "usual": [
+        "05-07",
+        "05-25"
+      ]
+    },
+    {
+      "name": "Canada Day",
+      "months": [
+        7
+      ],
+      "when": "1 July",
+      "note": "Concerts and fireworks, with the centre closed to cars.",
+      "on": [
+        {
+          "from": "07-01",
+          "to": "07-01",
+          "what": "Canada Day",
+          "sub": "Concerts and fireworks downtown"
+        }
+      ]
+    }
+  ]
 }

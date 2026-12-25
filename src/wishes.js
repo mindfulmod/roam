@@ -164,7 +164,7 @@ const IDEAS = {
 const IDEA_FEEL = {
   snow: ['ski trip', 'skiing', 'ski', 'snowboarding', 'snow', 'snowy'],
   'northern-lights': ['northern lights', 'aurora'],
-  safari: ['safari', 'safaris', 'big five'],
+  safari: ['great migration', 'game drives', 'game drive', 'safari', 'safaris', 'big five'],
   wildlife: ['wildlife', 'animals'],
   whales: ['whale watching', 'whales'],
   'hot-springs': ['hot springs', 'hot spring', 'onsen', 'thermal baths', 'spa'],
@@ -261,6 +261,20 @@ const ASK_COUNTRY = {
 };
 const ASK_FILL =
   /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friend|friends|from|gentle|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|two|travel|traveling|travelling|trip|trips|us|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+// Kenya, Tanzania, their parks and Zanzibar said together are one trip, not a choice between them:
+// a safari, then the beach. "Safari and beach" with no place named means the same.
+const ASK_SAFARI =
+  / (kenya|tanzania|zanzibar|serengeti|ma?asai mara|nairobi|arusha|ngorongoro)(?= )/g;
+const ASK_BUSH_BEACH =
+  / (?:safari (?:(?:and|then|with|plus) )?(?:a |the )?beach(?:es)?|beach(?:es)? (?:(?:and|then|with|plus) )?(?:a |the )?safari) /;
+function askSafari(t) {
+  if (new Set(t.match(ASK_SAFARI)).size > 1)
+    return t.replace(ASK_SAFARI, ' ').replace(/ safari /, ' ') + 'east africa ';
+  const rest = t.replace(ASK_BUSH_BEACH, ' ');
+  return rest !== t && !askAlias().some(([n]) => rest.includes(` ${n} `))
+    ? `${rest}east africa `
+    : t;
+}
 let askCountries = null;
 // Countries with at least two cities here or a route of their own, and the regions there is a
 // route for (src/routes.js), by the plain spelling of the name.
@@ -304,7 +318,7 @@ function searchAsk(q) {
     moods: [],
     ideas: [],
   };
-  let t = ` ${q} `,
+  let t = askSafari(` ${q} `),
     season = '';
   const take = (re, f) => {
     t = t.replace(re, (...m) => (f(...m), ' '));

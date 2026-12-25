@@ -972,5 +972,50 @@
   "local": {
     "name": "Αθήνα",
     "lang": "el"
-  }
+  },
+  "events": [
+    {
+      "name": "Orthodox Easter",
+      "months": [
+        4,
+        5
+      ],
+      "when": "A Sunday in April or May",
+      "note": "On Saturday at midnight everyone carries a candle home from church.",
+      "on": [
+        {
+          "from": "2027-04-30",
+          "to": "2027-04-30",
+          "what": "Good Friday processions",
+          "sub": "After dark, every parish"
+        },
+        {
+          "from": "2027-05-01",
+          "to": "2027-05-01",
+          "what": "Easter midnight",
+          "sub": "Candles outside every church",
+          "start": "23:00",
+          "end": "24:00"
+        },
+        {
+          "from": "2028-04-14",
+          "to": "2028-04-14",
+          "what": "Good Friday processions",
+          "sub": "After dark, every parish"
+        },
+        {
+          "from": "2028-04-15",
+          "to": "2028-04-15",
+          "what": "Easter midnight",
+          "sub": "Candles outside every church",
+          "start": "23:00",
+          "end": "24:00"
+        }
+      ],
+      "usual": [
+        "04-08",
+        "05-10"
+      ]
+    }
+  ]
 }
