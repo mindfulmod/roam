@@ -91,9 +91,24 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
   first day it is a guess from the take-off, the hours in the air and the clocks, and says "about".
   Two flights mean a change on the way, so there is no guess;
 - a flight that lands the day after the trip's first day leaves that first day "in the air";
+- a trip dated from the take-off whose flights all land the day after offers to start on the landing
+  day (`feMoveOn`): one city day fewer, the set days shifted, the group told, one Undo;
 - what does not fit moves to a full day where that loses least, else it is under "did not fit";
 - days set by hand or shared are never changed. They say "This day holds more than fits";
 - once the trip has begun, the other days are not reshuffled.
+
+## What friends booked
+
+A booking in the group's plan that is ticked as booked counts on every phone it is for (`tkGroup`,
+`tkGroupDay` in `src/tickets.js`): the Book step, Ready to go, the folded day and Today's stops all
+read it. A place booked for 1 pm shows its hour on Today and stands where 1 pm falls (`dyToday`).
+When the route moves before the trip begins, the shared trip's own dates follow (`plMoveTrip`).
+
+## Festivals
+
+A city's events may carry `on: [{ from, to, what, sub }]` (month-day). They show on that day's card,
+on Today, and from 3 pm the day before (`hdFest*` in `src/holidays.js`). Check the dates each year:
+only fixed-date festivals belong here.
 
 ## Long roads
 

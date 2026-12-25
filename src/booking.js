@@ -307,7 +307,16 @@ function cfKind(s) {
 }
 
 // ---------------------------------------------------------------- rides
-const CF_FLIGHT = /\b([A-Z]{2}|[A-Z]\d|\d[A-Z]) ?(\d{2,4})\b(?!:|\/|-\d)/g;
+const CF_FLIGHT = /\b([A-Z]{2}|[A-Z]\d|\d[A-Z]) ?(\d{1,4})\b(?!:|\/|-\d)/g;
+// One digit is a real flight (AC 1, Toronto to Tokyo) but just as often a seat, a gate or a row: only
+// with the word before it, or on a line of its own.
+const cfLoneDigit = (s, m) =>
+  m[2].length > 1 ||
+  /\b(flight|flug|vuelo|volo|vol)\b\W{0,3}(n[o°.]*\W{0,2})?$/i.test(
+    s.slice(Math.max(0, m.index - 16), m.index),
+  ) ||
+  (/(^|\n)[ \t]*$/.test(s.slice(Math.max(0, m.index - 6), m.index)) &&
+    /^[ \t]*(\n|$)/.test(s.slice(m.index + m[0].length)));
 const CF_NOT_CODE =
   /^(AM|PM|NO|ID|ST|RD|OF|TO|AT|IN|ON|OR|MR|MS|DR|PO|CA|US|UK|EU|KG|KM|QR|TV|PC|HR)$/;
 // One booking can hold several rides: there and back, or a change on the way. Each keeps its own
@@ -324,6 +333,7 @@ function cfRides(s, kind, dates, times) {
       const code = `${m[1]} ${Number(m[2])}`;
       if (
         CF_NOT_CODE.test(m[1]) ||
+        !cfLoneDigit(s, m) ||
         dates.some((d) => m.index < d.end && m.index + m[0].length > d.i)
       )
         continue;
@@ -516,6 +526,8 @@ function cfRead(raw, ctx) {
         title: [r.code ? `${word} ${r.code}` : to || kind ? word : '', to && `to ${to.name}`]
           .filter(Boolean)
           .join(' '),
+        // The last time told, for a change of planes on the way.
+        lands: r.times.length > 1 && r.times.at(-1).at.length === 1 ? r.times.at(-1).at[0] : '',
       });
     });
     // A second date in one ride's text may be the way back, which should not go missing quietly.
@@ -533,7 +545,13 @@ function cfRead(raw, ctx) {
       else seen.push(x);
     }
     // A later ride that would leave first means a date was matched wrongly: ask, with every date told.
+    // Not over the date line, where Osaka 5:30 pm lands in Vancouver at 11 am the same day.
+    const early = (a, b) => a.day === b.day && a.lands && a.lands < a.at && b.at >= a.lands;
     seen.forEach((x, i) => {
+      if (i && early(seen[i - 1], x)) {
+        x.far = true;
+        return;
+      }
       if (i && x.day && seen[i - 1].day && x.day + x.at < seen[i - 1].day + seen[i - 1].at)
         for (const y of [seen[i - 1], x])
           Object.assign(y, { day: '', days: all.slice(0, 4), bad: false });
@@ -779,6 +797,7 @@ function cfKeep() {
         kind: x.kind,
         day: x.day,
         at: x.kind === 'stay' ? '' : x.at,
+        far: x.far,
         ref: x.ref,
         place: x.place,
         spot: x.spot || was?.spot || null,
