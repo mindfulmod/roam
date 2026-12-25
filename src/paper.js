@@ -99,3 +99,90 @@ async function ppPrintTrip() {
   window.addEventListener('afterprint', done);
   window.print();
 }
+
+// ---- If you lose your phone: the paper copy (its row is in src/planb.js)
+// Global Affairs Canada's Emergency Watch and Response Centre (travel.gc.ca/emergency).
+const PB_CANADA = {
+  tel: '+1 613 996 8885',
+  sms: '+1 613 686 3658',
+  mail: 'SOS@international.gc.ca',
+};
+// Each trip city once, in order, with its first and last date when the trip has a start date.
+function pbStops() {
+  const dates = typeof rdDates === 'function' ? rdDates() : null,
+    out = [];
+  if (!dates) {
+    for (const id of S.trip) if (C[id] && out.at(-1)?.c.id !== id) out.push({ c: C[id] });
+    return out;
+  }
+  rdDayList().forEach((d, i) => {
+    const day = new Date(dates.first + 'T12:00:00Z');
+    day.setUTCDate(day.getUTCDate() + i);
+    const iso = day.toISOString().slice(0, 10),
+      c = d.to || d.city,
+      last = out.at(-1);
+    if (last && last.c.id === c.id) last.to = iso;
+    else out.push({ c, from: iso, to: iso });
+  });
+  return out;
+}
+
+const pbDay = (iso) =>
+  dateGB(new Date(iso + 'T12:00:00Z'), {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+const pbBlank = (label) =>
+  `<p class="pb-blank"><span>${esc(label)}</span><i aria-hidden="true"></i></p>`;
+
+function pbPaperHtml() {
+  const stops = pbStops(),
+    home = typeof budgetOrigin === 'function' ? budgetOrigin() : null,
+    canada = !home || home.country === 'Canada',
+    ins = typeof hpIns === 'function' ? hpIns() : null,
+    seen = new Set();
+  const cities = stops
+    .map((s) => {
+      const stay = S.stays[s.c.id];
+      return `<li class="pb-city"><div class="pb-when"><b>${esc(s.c.name)}</b>${s.from ? `<small>${esc(s.from === s.to ? pbDay(s.from) : `${pbDay(s.from)} – ${pbDay(s.to)}`)}</small>` : ''}</div>${stay ? `<div class="pb-stay"><b>${esc(stay.label)}</b>${stay.address ? `<span>${esc(stay.address)}</span>` : ''}</div>` : pbBlank('Stay')}</li>`;
+    })
+    .join('');
+  const calls = stops
+    .filter((s) => s.c.country !== home?.country && !seen.has(s.c.country) && seen.add(s.c.country))
+    .map(
+      (s) =>
+        `<li><b>${esc(s.c.country)}</b><span>${esc(s.c.countryGuide?.emergency || '112')}</span></li>`,
+    )
+    .join('');
+  const insurer = ins?.phone
+    ? `<li><b>${esc(ins.name || 'Insurer')}</b><span>${esc(ins.phone)}${ins.policy ? ` · policy ${esc(ins.policy)}` : ''}</span></li>`
+    : '';
+  const gac = canada
+    ? `<li><b>Canadians abroad, 24/7</b><span><em class="pb-nw">${PB_CANADA.tel}</em> (collect calls OK) · text <em class="pb-nw">${PB_CANADA.sms}</em> · ${PB_CANADA.mail}</span></li>`
+    : '';
+  return `<div class="pb-paper"><header class="pb-top">${ppHead()}${ppRoad}<h2>If my phone is lost</h2><p class="pb-noprint">Print it, or save it as a PDF and email it to yourself. Keep the paper apart from your phone.</p></header><h3>Where I sleep</h3><ul class="pb-cities">${cities}</ul><h3>Help numbers</h3><ul class="pb-calls">${calls}${insurer}${gac}</ul>${ins?.phone ? '' : pbBlank('Insurer’s 24/7 number')}${pbBlank('Someone at home')}${pbBlank('My bank’s lost card line')}${pbBlank('Passport number')}<ol class="pb-steps"><li>Lock it: icloud.com/find or google.com/android/find, from any computer.</li><li>Call your bank, then your phone company to block the SIM.</li><li>A police report helps with insurance.</li></ol><div class="fd-actions pb-noprint"><button type="button" class="btn" data-action="pb-print">${icon('print')} Print or save as PDF</button></div>${ppRoad}</div>`;
+}
+
+function pbPaper() {
+  showModal(pbPaperHtml(), 'Paper copy');
+}
+
+// Print only the paper: the page behind it steps aside while the print dialog is open.
+function pbPrint() {
+  document.body.classList.add('pb-printing');
+  const done = () => {
+    document.body.classList.remove('pb-printing');
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action^="pb-"]');
+  if (!b) return;
+  if (b.dataset.action === 'pb-paper') pbPaper();
+  else if (b.dataset.action === 'pb-print') pbPrint();
+});

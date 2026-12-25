@@ -70,7 +70,7 @@ function hpShow(cid, k) {
       : `<button class="btn light" data-action="close-modal">${icon('left')} Back</button>`,
     html = `<div class="say-sheet say-big hp-big"><span class="hp-big-ico" aria-hidden="true">${icon(f[2])}</span>${
       local
-        ? `<b class="say-huge" lang="${esc(l.voice)}" dir="auto">${esc(local)}</b><span class="say-en">${esc(f[1])}</span>`
+        ? `<b class="say-huge" lang="${esc(l.voice)}" dir="auto">${esc(local)}</b><span class="say-en">${esc(f[1])}</span><small class="fd-fine">${FD_RAW}</small>`
         : `<b class="say-huge">${esc(f[1])}</b>`
     }${k === 'insured' ? hpInsBig() : ''}${tr}${back}</div>`;
   const at = $('.say-sheet') || $('.help-sheet');
