@@ -202,3 +202,69 @@ html.tight .nu-t {
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
 }
+/* A trip's Today, Log and Story: the words stay, their small pictures go. */
+html.tight .tp-stage {
+  padding-inline: 4px;
+}
+html.tight .tp-stage > .icon {
+  display: none;
+}
+html.tighter .tp-stage {
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
+html.tighter .tp-bar {
+  -webkit-text-size-adjust: 150%;
+  text-size-adjust: 150%;
+}
+/* The small calendar leaf and the ring round the day's number are drawings; both have a name of
+   their own. */
+html.big :is(.tp-leaf, .rd-ring) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* What now? on Today: three moods in a row, then I'm here and Help under them. */
+html.tight .rd-dock {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.tighter :is(.nn-mood, .rd-dock-btn) {
+  -webkit-text-size-adjust: 150%;
+  text-size-adjust: 150%;
+}
+/* Riding above the tab bar it would now cover most of the screen: it keeps its place in the card. */
+html.tighter .rd-dock {
+  position: static;
+}
+/* Calendar: Month, Year and All go under the title; seven days share the width. */
+html.tight .cl-top {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+html.tight .cl-names,
+html.big .cl-weeks {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* Big view: the way back and Night on one row, the time under them. */
+html.tight .hu-top {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+}
+html.tight .hu-top time {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+html.tight .hu-light {
+  justify-self: end;
+}
+/* Saved: the city's name on its own row, its stop in the trip under it. */
+html.tight .sv-head {
+  flex-wrap: wrap;
+  padding: 0 12px 10px 0;
+}
+html.tight .sv-cover {
+  flex: 1 1 100%;
+}
+html.tight .sv-trip {
+  margin-inline-start: 12px;
+}

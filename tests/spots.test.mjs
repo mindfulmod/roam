@@ -129,7 +129,15 @@ test('your story: finds are stickers on their day, other trips and cities stay o
   );
   assert.deepEqual(days, [['tokyo-sandals'], ['kyoto-three-streams'], ['kyoto-fox-key']]);
   await page.setViewportSize(PHONE);
-  await page.click('.sp-story [data-sp="kyoto-fox-key"]');
+  // Left to itself the click scrolls the sticker to the foot of the screen, where the tab bar slides
+  // back in: now and then it did so between press and release, and the tap was lost. So first bring
+  // the sticker to the open space between the map and the bar.
+  const fox = '.sp-story [data-sp="kyoto-fox-key"]';
+  await page.$eval(fox, (el) => {
+    const map = document.querySelector('.story-mapcol').getBoundingClientRect().height;
+    scrollBy(0, el.getBoundingClientRect().top - map - 120);
+  });
+  await page.click(fox);
   await page.waitForSelector('.sp-sheet.found');
   assert.deepEqual(page.errors, []);
 });

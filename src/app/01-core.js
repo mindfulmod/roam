@@ -64,6 +64,7 @@ function loadCity(id) {
     job = cityLoads[id] = { done: false };
     const detail = DETAIL[id]
       ? fetch(DETAIL[id]).then((r) => {
+          appGone(r);
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         })
@@ -214,7 +215,7 @@ for (const type of ['click', 'submit', 'change'])
             const taps = [...heldTaps.values()];
             heldTaps.clear();
             if (codeDone) taps.forEach((tap) => tap());
-            else toast('That did not load. Check your connection and try again.');
+            else loadToast();
           });
     },
     true,
@@ -264,7 +265,7 @@ function loadMore() {
       // High priority: every page but home waits on these, so they go ahead of the home photos.
       (drawn ? code : Promise.resolve())
         .then(() => fetch(DATA.moreFile, { priority: 'high' }))
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))),
+        .then((r) => (appGone(r).ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))),
       places,
       code,
       maps,
@@ -293,9 +294,11 @@ function scriptLoad(src, inTurn = false) {
     s.async = !inTurn;
     s.src = src;
     s.onload = done;
-    s.onerror = () => {
+    s.onerror = async () => {
       s.remove();
       delete scriptJobs[src];
+      // An error here does not say which kind it was, so ask.
+      if (navigator.onLine !== false) await fetch(src, { method: 'HEAD' }).then(appGone, () => {});
       fail(new Error(src + ' did not load'));
     };
     document.head.append(s);
@@ -375,7 +378,7 @@ function withCities(ids, then, wait) {
     () => {
       if (location.hash !== at) return;
       if (wait) $('#app').innerHTML = loadFailed();
-      else toast('That city’s details didn’t load. Check your connection and try again.');
+      else loadToast('That city’s details didn’t load. Check your connection and try again.');
     },
   );
   return false;
@@ -387,8 +390,34 @@ const skelCards = (n = 3) =>
   `<div class="skel-cards">${Array.from({ length: n }, () => `<div class="skel-card">${skel('skel-photo')}${skel('skel-line w70')}${skel('skel-line w40')}</div>`).join('')}</div>`;
 const loadingPage = (head = '') =>
   `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`;
+// The app was updated while this page stood open (a phone keeps it for days), and what it asks for
+// is no longer there. Opening the page again brings the new version. Once a minute at most, so a
+// site that is half way through an update can't go round in circles.
+let appOld = false;
+// A file's name carries its version, so "not there" can only mean that.
+const appGone = (r) => ((appOld ||= r.status === 404), r);
+function appRenew(asked = false) {
+  if (!appOld || unsaved.size || (!asked && navigator.onLine === false)) return false;
+  try {
+    const last = Number(sessionStorage.getItem('tr-renewed'));
+    if (!asked && Date.now() - last < 6e4) return false;
+    sessionStorage.setItem('tr-renewed', String(Date.now()));
+  } catch {
+    if (!asked) return false;
+  }
+  location.reload();
+  return true;
+}
+// The same, for something tapped on a page that stays: never by itself.
+const loadToast = (t = 'That did not load. Check your connection and try again.') =>
+  appOld
+    ? toast('There is a newer version of the app.', { label: 'Open it', run: () => appRenew(true) })
+    : toast(t);
 const loadFailed = () => {
+  if (appRenew()) return loadingPage();
   const off = navigator.onLine === false;
+  if (appOld && !off)
+    return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>There is a newer version.</h2><p>Open it to go on. Your trips stay as they are.</p><button class="btn" data-action="retry">Open it</button></div></div>`;
   return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>${off ? 'No signal here.' : 'This page didn’t load.'}</h2><p>${off ? 'This page was not kept on your phone. It opens when you are back online.' : 'Check your connection, then try again.'}</p><button class="btn" data-action="retry">Try again</button></div></div>`;
 };
 // The world outline under every map (countries, from Natural Earth) is its own file in the hosted
@@ -742,6 +771,7 @@ function planEmpty(s) {
     with: '',
     checklist: [],
     nights: [],
+    wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)

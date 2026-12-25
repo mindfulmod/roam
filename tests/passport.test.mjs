@@ -213,6 +213,24 @@ test('pages follow the finger: a long swipe turns, a short one falls back, a scr
   }
 });
 
+test('left while a page is still turning: nothing breaks, and the book opens again', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/passport?at=italy',
+    state: { past: PAST },
+    motion: true,
+  });
+  await page.click('.psp-next');
+  await page.waitForSelector('.psp-leaf', { state: 'attached' });
+  await go(page, '#/calendar/all');
+  await page.waitForTimeout(700);
+  await go(page, '#/passport?at=japan');
+  assert.equal(await now(page), 'Japan');
+  await page.click('.psp-prev');
+  await page.waitForFunction(() => document.querySelector('.psp-now')?.textContent === 'Italy');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('with motion off nothing swings, and the page changes at once', async () => {
   const page = await openApp(browser, origin, { hash: '#/passport', state: { past: PAST } });
   assert.equal(await now(page), 'You', 'open already, no cover to wait for');

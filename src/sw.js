@@ -59,25 +59,55 @@ self.addEventListener('fetch', (e) => {
     (async () => {
       const hit = await caches.match(r, { ignoreSearch: true });
       if (hit) return hit;
-      // A card's small copy of a photo (images/photos/s/): with no signal, the full photo kept
-      // for the trip does as well.
-      const full = url.pathname.replace('/images/photos/s/', '/images/photos/');
-      const res = await fetch(r).catch(async (e) => {
-        const kept = full !== url.pathname && (await caches.match(full));
+      let res;
+      try {
+        res = await fetch(r);
+      } catch (e) {
+        // Handed over as it is, never kept under the name that was asked for.
+        const kept = await standIn(url);
         if (kept) return kept;
         throw e;
-      });
+      }
       if (
         res.ok &&
         /\/(city|images|fonts|patterns)\/|\.(js|json|webp|jpe?g|png|svg|webmanifest|woff2)$/.test(
           url.pathname,
         )
       )
-        (await caches.open(KEEP)).put(r, res.clone()).catch(() => {});
+        keepFile(await caches.open(KEEP), r.url, res.clone()).catch(() => {});
       return res;
     })(),
   );
 });
+
+// A city's details and a country's pattern carry their version in the name, so an update of the app
+// asks for new ones. This is what two versions of the same file share.
+const sameFile = (u) =>
+  new URL(u).pathname
+    .replace(/(\/city\/[^/]+)\.[0-9a-f]+\.json$/, '$1')
+    .replace(/(\/patterns)\/[0-9a-f]+\//, '$1/');
+const versioned = (u) =>
+  /\/(city\/[^/]+\.[0-9a-f]+\.json|patterns\/[0-9a-f]+\/[^/]+)$/.test(new URL(u).pathname);
+// Kept, and only then its earlier version let go.
+async function keepFile(cache, url, res) {
+  await cache.put(url, res);
+  if (!versioned(url)) return;
+  for (const k of await cache.keys())
+    if (k.url !== url && versioned(k.url) && sameFile(k.url) === sameFile(url))
+      await cache.delete(k);
+}
+// With no signal, what does as well as the file asked for: for a card's small copy of a photo
+// (images/photos/s/) the full one kept for the trip, and for a trip's city the details kept before
+// the app was last updated.
+async function standIn(url) {
+  const full = url.pathname.replace('/images/photos/s/', '/images/photos/');
+  if (full !== url.pathname) return caches.match(full);
+  if (!versioned(url.href)) return null;
+  const keep = await caches.open(KEEP);
+  for (const k of await keep.keys())
+    if (versioned(k.url) && sameFile(k.url) === sameFile(url.href)) return keep.match(k);
+  return null;
+}
 
 // The page: the newest one when the network answers, else the kept one. One bar of signal in a
 // station can leave a request hanging for a minute, so after a few seconds the kept one opens.
@@ -138,7 +168,7 @@ async function keepTrip({ files = [], photos = [] }) {
     try {
       const res = await fetch(url, cors ? { mode: 'cors', credentials: 'omit' } : undefined);
       if (!res.ok) return false;
-      await cache.put(url, res);
+      await (cors ? cache.put(url, res) : keepFile(cache, url, res));
       return true;
     } catch {
       return false;
