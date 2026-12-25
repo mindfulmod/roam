@@ -1758,13 +1758,18 @@ for (const id of meta.cityOrder) {
 // Ski weeks (data/ski.json, src/ski.js): towns and places are ours, dates run on, prices are ranges.
 {
   const s = await readJson('data/ski.json'),
-    ids = new Set(cities.flatMap((c) => c.items.map((p) => p.id))),
+    towns = await Promise.all(
+      Object.keys(s.cities)
+        .filter((id) => meta.cityOrder.includes(id))
+        .map((id) => readJson(`data/cities/${id}.json`)),
+    ),
+    ids = new Set(towns.flatMap((c) => c.items.map((p) => p.id))),
     day = /^\d{4}-\d\d-\d\d$/,
     clock = /^([01]\d|2[0-3]):[0-5]\d$/;
   if (!day.test(s.checked || '')) err('ski: no checked date');
   for (const [id, x] of Object.entries(s.cities)) {
     const w = `ski ${id}`,
-      cur = cities.find((c) => c.id === id)?.currency;
+      cur = towns.find((c) => c.id === id)?.currency;
     if (!cur) err(`${w}: no city of ours`);
     for (const p of [x.place, ...(x.off || []), ...(x.easy || []), ...(x.eve || [])])
       if (!ids.has(p) || !p.startsWith(id)) err(`${w}: no place ${p} there`);

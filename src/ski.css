@@ -47,8 +47,8 @@
 }
 .sw-runs .sw-mark {
   margin-top: 8px;
-  background: var(--sw-ground, var(--card, #fff));
-  box-shadow: 0 0 0 3px var(--sw-ground, var(--card, #fff));
+  background: var(--k-fff-s);
+  box-shadow: 0 0 0 3px var(--k-fff-s);
 }
 .sw-runs span {
   display: grid;

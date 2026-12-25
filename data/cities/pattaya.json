@@ -124,11 +124,7 @@
     },
     {
       "id": "pattaya-pty-kohlarn",
-      "reach": {
-        "by": "ship",
-        "min": 45,
-        "way": "ferry"
-      },
+      "reach": { "by": "ship", "min": 45, "way": "ferry" },
       "name": "Koh Larn",
       "kind": "see",
       "lat": 12.91583,
@@ -632,6 +628,11 @@
     }
   ],
   "enriched": "2026-11-21",
+  "wikidata": "Q170919",
+  "local": {
+    "name": "เมืองพัทยา",
+    "lang": "th"
+  },
   "events": [
     {
       "name": "Songkran",
@@ -655,10 +656,5 @@
         }
       ]
     }
-  ],
-  "wikidata": "Q170919",
-  "local": {
-    "name": "เมืองพัทยา",
-    "lang": "th"
-  }
+  ]
 }

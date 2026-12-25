@@ -32,7 +32,7 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
 ## What lives where
 
 - `trip_routes`: one row a trip, the cities in order with days in each, the start date, and who
-  changed it last. Changed only through `set_trip_route()`, which checks its shape. `ways` is how the
+  changed it last. A ski week's numbers are in it too (`ways.ski`). Changed only through `set_trip_route()`, which checks its shape. `ways` is how the
   route is travelled: a last night back in the first city, moves by night, cars rented, and how far
   a long trip is fixed (`plWaysOfPhone` in `src/plan.js`). Null until a phone has said, and then
   each phone keeps its own.

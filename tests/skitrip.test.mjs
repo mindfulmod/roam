@@ -46,6 +46,7 @@ const text = (page, sel) =>
   );
 const names = (page, id = 'whistler') =>
   page.evaluate((x) => citySchedule(C[x]).bins.map((b) => b.items.map((p) => p.id)), id);
+// British Columbia keeps summer time all year since 2026, so February is seven hours behind London.
 const NOW = '2026-12-25T10:00:00-05:00';
 
 test('asked for in one line: a plan with ski days, and no town that has no lifts', async () => {
@@ -141,7 +142,7 @@ test('one sheet: who skis, which days, and what is not confirmed', async () => {
 });
 
 test('Today: at the lifts before they open, together again, boots off', async () => {
-  const am = await phone('2027-02-08T07:40:00-08:00');
+  const am = await phone('2027-02-08T07:40:00-07:00');
   const card = await text(am, '.sw-today');
   assert.match(card, /Lifts 9 am to 4 pm/);
   assert.match(card, /Lesson 10:15 am to 3:15 pm/);
@@ -150,11 +151,11 @@ test('Today: at the lifts before they open, together again, boots off', async ()
   assert.match(await text(am, '.nu'), /8:45 am/);
   assert.match(await text(am, '.br'), /lift pass.*Helmet/);
   await done(am);
-  const eve = await phone('2027-02-08T17:40:00-08:00');
+  const eve = await phone('2027-02-08T17:40:00-07:00');
   assert.match(await text(eve, '.sw-today'), /Boots off.*Lifts again 9 am tomorrow/);
   await done(eve);
   // The easy day has no lifts on it.
-  const easy = await phone('2027-02-10T08:00:00-08:00');
+  const easy = await phone('2027-02-10T08:00:00-07:00');
   assert.equal(await text(easy, '.sw-today'), '');
   await done(easy);
 });
