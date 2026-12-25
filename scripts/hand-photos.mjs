@@ -411,7 +411,7 @@ function names(r, p) {
 }
 if (request.named) {
   const found = {};
-  const end = started + 100 * 60 * 1000;
+  const end = started + (request.candidates ? 100 : 140) * 60 * 1000;
   for (const id of request.named) {
     const p = places.get(id);
     if (!p) continue;
