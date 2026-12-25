@@ -172,7 +172,7 @@ const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
-const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now'];
+const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now', 'weekend'];
 // The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
 // where the saved places are too.
 const ownDue = () => ownPage() || ['calendar', 'saved'].includes(onPage());

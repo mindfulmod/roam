@@ -1058,7 +1058,7 @@ const CSS_FILES = [
   ['src/snap.css', 'late'],
   ['src/planstart.css', 'late'],
   ['src/country.css', 'town'],
-  ['src/weekend.css', 'town'],
+  ['src/weekend.css', 'tap'],
   ['src/whereto.css', 'tap'],
   ['src/bookwhen.css', 'town'],
   ['src/tripfit.css', 'town'],
