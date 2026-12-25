@@ -1079,7 +1079,7 @@ const CSS_FILES = [
   ['src/scenes.css', 'late'],
   ['src/story.css', 'own'],
   ['src/social.css', 'late'],
-  ['src/passport.css', 'late'],
+  ['src/passport.css', 'own'],
   ['src/feed.css', 'own'],
   ['src/log.css', 'late'],
   ['src/edit.css', 'own'],
