@@ -144,10 +144,13 @@ function nuTimed(dates, list, day, offset, from) {
       else ev.gate = home.by;
     } else if (t.kind === 'flight') {
       // Changing planes on the way: you are at the airport already.
-      if (out.some((e) => e.ticket?.kind === 'flight') || (day === dates.first && lmOut().length))
+      if (
+        out.some((e) => e.ticket?.kind === 'flight') ||
+        (day === lmFirst(dates) && lmOut().length)
+      )
         ev.way = 'change planes';
       // The flight out leaves from home, not from the city it goes to.
-      else if (day === dates.first && gwLand() === null)
+      else if (day === lmFirst(dates) && gwLand() === null)
         Object.assign(ev, { gate: lmGate(at), home: true });
       else Object.assign(ev, nuAir(at, d.city, d.to || d.city));
     } else if (p) {
@@ -707,7 +710,7 @@ const nuHow = (e, here) =>
     : 'transit';
 function nuHtml() {
   const dates = rdDates(),
-    eve = dates && dates.today < dates.first ? lmFly(dates) : null;
+    eve = dates && dates.today < lmFirst(dates) ? lmFly(dates) : null;
   if (!dates || (dates.today < dates.first && !eve) || dates.today > dates.last) return '';
   const e = eve || nuPick(dates),
     now = new Date(),

@@ -65,16 +65,21 @@ const cgFull = (x, day) => !x || ((!x.from || x.from < day) && (!x.to || x.to > 
 const cgThere = (x, day) => !x || ((!x.from || x.from <= day) && (!x.to || x.to >= day));
 // The travellers who are there on a day.
 const cgHere = (plan, day) => plActive(plan).filter((t) => cgThere(cgOf(plan, t.id), day));
+// Your last change of a kind that is not in the fetched plan yet.
+const cgLast = (k) => {
+  const t = tsStore()?.trips[S.with];
+  return [
+    ...(t?.sent || []).filter((o) => o.k === k && o.sentAt >= (t.planAt || 0)),
+    ...(tsStore()?.outbox || []).filter((o) => o.trip === S.with && o.k === k),
+  ].at(-1);
+};
 // Your own days, read without laying out the whole plan: rdDates asks for them many times a drawing.
 function cgMine() {
   if (!plTabOn()) return null;
   const t = tsStore()?.trips[S.with];
   if (!t?.plan) return null;
   const me = plMe(),
-    op = [
-      ...(t.sent || []).filter((o) => o.k === 'p:gparty' && o.sentAt >= (t.planAt || 0)),
-      ...(tsStore().outbox || []).filter((o) => o.trip === S.with && o.k === 'p:gparty'),
-    ].at(-1);
+    op = cgLast('p:gparty');
   return op ? cgOfRow(op.row, me) : (t.plan.parties || []).find((x) => x.who === me) || null;
 }
 // Your last day, when you go home before the others: the day, or ''.
@@ -120,6 +125,25 @@ function cgStep(dates, mins, here) {
     };
   return null;
 }
+// "Only me": you land a day after the trip begins, and the trip stays as it is for the others.
+function cgLandLater() {
+  const x = cgMine(),
+    row = (y) => ({
+      arrives_on: y?.from || null,
+      arrives_at: y?.fromAt || null,
+      leaves_on: y?.to || null,
+      leaves_at: y?.toAt || null,
+      adults: y?.adults || 0,
+      kids: y?.kids || 0,
+    }),
+    say = (y) => plQueue(S.with, [{ k: 'p:gparty', row: row(y) }]) && (rerenderTrip(), true),
+    day = tpShift(S.startDate, 1);
+  if (say({ ...x, from: day, fromAt: '' }))
+    toast(`You join on ${plShort(day)}. The trip stays as it is for the others.`, {
+      label: 'Undo',
+      run: () => say(x),
+    });
+}
 // Before you join: the others are there, you are still getting ready.
 function cgWaitHtml(dates, x) {
   const d = rdDayList()[tpDays(dates.first, dates.today)],
@@ -141,7 +165,7 @@ function cgTodayHtml(plan) {
     { starts, ends } = plan.trip,
     line = (t, at, words) =>
       `<li>${geFace(plan, t.id)}<span><b>${esc(geFirst(plan, t.id))}</b> ${words}${at ? `, ${esc(geClock(at))}` : ''}</span></li>`,
-    rows = plActive(plan)
+    came = plActive(plan)
       .filter((t) => t.id !== plMe())
       .flatMap((t) => {
         const x = cgOf(plan, t.id);
@@ -150,7 +174,8 @@ function cgTodayHtml(plan) {
           x?.to === day && x.to < ends && line(t, x.toAt, 'goes home today'),
         ];
       })
-      .filter(Boolean);
+      .filter(Boolean),
+    rows = [...came, ...gkTodayRows(plan)];
   return rows.length ? `<ul class="cg-today">${rows.join('')}</ul>` : '';
 }
 
@@ -165,10 +190,11 @@ const cgWith = (x) =>
 // The trip's days, as this phone's route has them, else as the trip was made.
 function cgSpan(plan) {
   const cities = plan.route?.cities || [],
-    first = plan.route?.starts || plan.trip.starts,
-    days = cities.reduce((n, c) => n + c.days, 0) + cities.length - 1;
+    first = plan.route?.starts || plan.trip.starts;
   if (!first) return null;
-  const last = cities.length ? tpShift(first, days - 1) : plan.trip.ends || first;
+  const last = cities.length
+    ? tpShift(first, plRouteDays(plan.route) - 1)
+    : plan.trip.ends || first;
   return { first, last, n: tpDays(first, last) + 1 };
 }
 const cgSaid = (plan) =>

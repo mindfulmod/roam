@@ -72,11 +72,13 @@ function poOf(t) {
     plan = t.id ? plStored(t.id) : null,
     log = t.id ? tsVisits(t.id) : null;
   if (t.id) {
-    const on = (log?.log.travellers || plan?.travellers || [])
-      .filter((x) => x.status === 'active')
-      .map((x) => ({ id: x.id, name: x.name, color: acctColor(x.id) }))
-      // The same order on every friend's phone.
-      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    // The log knows only you until it has been fetched: whichever names more of you.
+    const active = (x) => (x?.travellers || []).filter((y) => y.status === 'active'),
+      from = active(plan).length > active(log?.log).length ? plan : log?.log,
+      on = active(from)
+        .map((x) => ({ id: x.id, name: x.name, color: tgColor(from, x.id) }))
+        // The same order on every friend's phone.
+        .sort((a, b) => (a.id < b.id ? -1 : 1));
     if (on.length) base.who = on;
   }
   if (t.plan === '#/trip' && S.trip.length)

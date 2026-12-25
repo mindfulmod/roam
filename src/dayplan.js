@@ -44,9 +44,14 @@ const dyStops = (bin) => bin.items.map((p) => [p.id, bin.at?.[p.id] || '']);
 
 // ---------------------------------------------------------------- changing a day
 // Every day of a city as it stands now, set. Returns the days that were not set before.
+// On a trip with friends, as the days are without your work hours: those are yours to tell
+// (src/tells.js), and a friend's days don't stop at your meetings.
 function dyFreeze(city) {
-  const bins = citySchedule(C[city]).bins,
-    set = (S.agreed[city] ??= {}),
+  const work = S.work;
+  if (dyTrip()) S.work = { ...work, on: false };
+  const bins = citySchedule(C[city]).bins;
+  S.work = work;
+  const set = (S.agreed[city] ??= {}),
     fresh = [];
   bins.forEach((b, i) => {
     if (set[i + 1]) return;

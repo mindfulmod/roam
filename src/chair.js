@@ -30,6 +30,7 @@ const whRow = (ico, title, text) =>
 function whSet(on) {
   S.chair = Boolean(on);
   persist();
+  gkKeep('pace', true);
 }
 
 // Place sheet: the way in from the sight's own page.
@@ -55,7 +56,7 @@ const whLink = (p) =>
   `<button class="inline-link" data-action="place" data-id="${esc(p.id)}">${esc(p.name)}</button>`;
 // Above the days: how they were planned, and what was left out because of steps.
 function whPaceHtml() {
-  if (!S.chair) return '';
+  if (!whAlong()) return '';
   const out = S.trip
     .filter((id) => !hasSaved(C[id]))
     .flatMap((id) => C[id].items.map((x) => P[x.id]).filter((p) => whLevel(p) === 0));

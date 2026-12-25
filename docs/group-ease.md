@@ -57,6 +57,11 @@ leave on different days, and some come without a phone. Each of you says, once, 
 - **Energy** is asked only of those there the whole day, so nobody waits for someone in the air.
 - **The log** marks a stop on a day you were away as "I wasn't there".
 
+- **One flight moves one person.** "Night flight?" on a shared trip asks "Only me" (your own first
+  day) or "All of us" (the trip's). A flight out in the evening has its card and its alert for
+  whoever joins later too (`lmFirst` in `src/soon.js`).
+- **Home early**, you still can't move or take out a city the others have reached (`ltStuck`).
+
 **Heads, not phones.** `cgHeads` is you plus who you bring. A shared booking and a new row in Even up
 are divided by heads, so a house for ten is a tenth each even with seven phones. "Split it another
 way" gives anyone more or fewer shares (`trip_spends.shares`); you see your own part before adding.
@@ -67,6 +72,28 @@ traveller still says yes first.
 
 Leaving the trip takes your energy answers, your days, marks and where you said you were going; meeting points and money rows stay with
 the group without your name, so the sums still hold.
+
+## Good to know
+
+`src/tells.js`, `src/tellsheet.js`, `supabase/migrations/20261225000200_shared_ways_and_tells.sql`,
+tested in `supabase/tests/99_tells.sql` and `tests/sharednew.test.mjs`. Three things about yourself
+that make a shared day go wrong when nobody knows: food you can't have, the hours you work, and
+step-free ways in or gentle days.
+
+- **Nothing is told by itself.** Each has its own switch, off until you turn it on: on your food card,
+  in Work hours, or under "Mine" on Together. Off again, it is gone from everyone's phone.
+- **Travellers only, until the trip is over.** Viewers never get it. Then the database hands it out
+  to nobody else, the daily tidy-up deletes it, and phones forget their copy (`gkForget`).
+- **While it is on it follows your phone** (`gkKeep`). Another phone of yours without the food card
+  never empties what you told.
+- **What friends' phones do with it**: day plans, places, menus and What now? leave out or mark what
+  clashes; Today says "Noor works until 1 pm"; the days look for step-free ways in or keep gentle.
+  Their own rows (pens, the airline meal, the wheelchair's train) stay yours alone.
+- **Sharing your days never tells your work hours**: a shared day is made as if there were none
+  (`dyFreeze`), because one place an evening says a lot by itself.
+
+A boat or train time picked on one phone stays there until "Tell the group" (`tvTellHtml`), which adds a
+booking with the day and the time.
 
 AM decided in November to leave expense splitting out. On 6 December, with research pointing at
 money as the top friction, the light even-up was proposed and built as recommended while AM was

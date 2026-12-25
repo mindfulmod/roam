@@ -554,8 +554,46 @@ function tvDayHtml(a, b, date, today = false) {
       at == null
         ? ''
         : `${String(Math.floor(at / 60)).padStart(2, '0')}:${String(at % 60).padStart(2, '0')}`;
-  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}">${tvDrive(a, b) ? '' : `<label class="lv-fly tv-time">${icon(tvIcon(a, b))}My ${tvWord(a, b)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvWord(a, b)} from ${esc(a.name)}"></label>`}<div class="tv-roadbox">${tvRoadHtml(a, b, date, today)}</div>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(tvUrl(a, b), 'Times and tickets ↗')}</p>` : ''}</div>`;
+  return `<div class="tv-day" data-from="${a.id}" data-to="${b.id}" data-date="${esc(date || '')}">${tvDrive(a, b) ? '' : `<label class="lv-fly tv-time">${icon(tvIcon(a, b))}My ${tvWord(a, b)} <input type="time" data-tv-time value="${esc(t)}" aria-label="My ${tvWord(a, b)} from ${esc(a.name)}"></label>`}<div class="tv-roadbox">${tvRoadHtml(a, b, date, today)}${tvTellHtml(a, b, date)}</div>${l ? `<p class="mv-fine">Checked ${esc(k.checked || 'Dec 2026')} · ${external(tvUrl(a, b), 'Times and tickets ↗')}</p>` : ''}</div>`;
 }
+// The boat or train picked here is on this phone only. On a trip with friends one tap puts it in the
+// group's plan, so everyone's day has the same time; nothing to tap once the plan has it.
+const tvKind = (a, b) => (tvFlies(a, b) ? 'flight' : 'train');
+function tvTellHtml(a, b, date) {
+  const at = lvGet(tvTimeKey(date, a, b));
+  if (!at || !date || date < tlToday() || !geTrip()) return '';
+  if (
+    plView(S.with).items.some(
+      (i) =>
+        i.kind === 'booking' &&
+        i.type === tvKind(a, b) &&
+        i.from === date &&
+        i.time &&
+        Math.abs(nuMins(i.time) - nuMins(at)) <= 5,
+    )
+  )
+    return '';
+  return `<button type="button" class="btn light small tv-tell" data-action="tv-tell">${icon('friends')} All on the ${esc(tpClock(at))}? Tell the group</button>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-action="tv-tell"]'),
+    box = b?.closest('.tv-day');
+  if (!box) return;
+  const [a, to] = [C[box.dataset.from], C[box.dataset.to]],
+    { date } = box.dataset,
+    row = {
+      id: tsUuid(),
+      kind: 'booking',
+      title: `${tvWord(a, to).replace(/^./, (x) => x.toUpperCase())} to ${shortName(to)}`,
+      booking_type: tvKind(a, to),
+      city_id: a.id,
+      starts_on: date,
+      starts_at: lvGet(tvTimeKey(date, a, to)),
+    };
+  if (!plQueue(S.with, [{ k: 'p:add', row }])) return;
+  for (const x of $$('.tv-tell')) if (x.closest('.tv-day').dataset.date === date) x.remove();
+  toast('In the group’s plan, under Bookings.');
+});
 
 // Today on a travel day.
 function tvTodayHtml(a, b, date) {
@@ -651,6 +689,6 @@ document.addEventListener('change', (e) => {
   lvSet(tvTimeKey(date, a, b), x.value);
   const road = box.querySelector('.tv-roadbox'),
     open = road.querySelector('details[open]')?.dataset.keep;
-  road.innerHTML = tvRoadHtml(a, b, date, !!box.closest('.tv-today'));
+  road.innerHTML = tvRoadHtml(a, b, date, !!box.closest('.tv-today')) + tvTellHtml(a, b, date);
   if (open) road.querySelector(`[data-keep="${open}"]`)?.setAttribute('open', '');
 });

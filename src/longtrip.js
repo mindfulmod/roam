@@ -49,10 +49,10 @@ function ltMonths(m) {
 // your way to. 0 before the trip and after it.
 function ltStuck() {
   const d = rdDates();
-  if (!d || S.trip.length < 2 || d.today < d.first || d.today > d.last) return 0;
-  const day = rdDayList()[tpDays(d.first, d.today)];
-  if (!day) return 0;
-  return day.back ? S.trip.length : S.trip.indexOf((day.to || day.night || day.city).id) + 1;
+  // By the group's own dates: home before the others, you still can't move where they are.
+  if (!d || S.trip.length < 2 || d.today < d.first || d.today > d.all) return 0;
+  // The day before a city's first is the way there.
+  return S.trip.filter((id, i) => tpShift(tkFirstDay(id), i ? -1 : 0) <= d.today).length;
 }
 // The fewest days a city can have now: all of them once you have left, what has passed while there.
 function ltLeast(id) {
@@ -167,7 +167,7 @@ document.addEventListener('change', (e) => {
 function ltNextHtml() {
   const n = ltStuck(),
     d = rdDates();
-  if (!n || !ltLoose() || n - 1 < ltFirm() || n >= S.trip.length) return '';
+  if (!n || d.today > d.last || !ltLoose() || n - 1 < ltFirm() || n >= S.trip.length) return '';
   const id = S.trip[n - 1],
     next = S.trip[n],
     // Days here after today; none while still on the way.
