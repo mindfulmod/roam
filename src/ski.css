@@ -77,6 +77,17 @@
 .sw-today {
   margin: 10px 0;
 }
+@media (min-width: 760px) {
+  .sw-today {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 0 28px;
+    align-items: start;
+  }
+  .sw-today .sw-pic {
+    grid-row: span 2;
+  }
+}
 .sw-pic {
   display: block;
   width: 100%;
