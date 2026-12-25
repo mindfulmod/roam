@@ -121,7 +121,7 @@ function mnSafeHtml(c, sel, credits) {
 function mnAllergyNote(allergic) {
   if (!allergic.length) return '';
   const blind = allergic.filter((k) => !MN_EN[k]).map((k) => FD_EN[k].toLowerCase());
-  return `<p class="mn-note mn-care">${icon('shield')}<span><b>No mark doesn’t mean safe.</b> ${blind.length ? `We don’t mark ${esc(rdJoin(blind))}. ` : ''}Show your card for every dish.</span></p>`;
+  return `<p class="mn-note mn-care">${icon('shield')}<span><b>No mark doesn’t mean safe.</b> ${blind.length ? `We don’t mark ${esc(rdJoin(blind))}. ` : ''}Show your card for every dish. ${FD_RAW}</span></p>`;
 }
 
 function mnHtml(c, code) {
