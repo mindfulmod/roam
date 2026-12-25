@@ -208,6 +208,8 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
   let mins = Math.max(0, h * 60 + m - 5);
   if (mins === h * 60 + m) mins += 1;
   const earlier = `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
+  // On the screen it reads "9:05 am".
+  const shown = `${Math.floor(mins / 60) % 12 || 12}:${pad(mins % 60)} ${mins < 720 ? 'am' : 'pm'}`;
   await tap(b, '.lg-card [data-action="tl-fix"]');
   await b.waitForSelector('.tg-fix');
   await b.fill('.tg-fix input[name="in"]', earlier);
@@ -220,11 +222,7 @@ test('Alex hides Sam’s photo from viewers, Sam suggests an earlier time and Al
     'the suggestion was not sent',
   );
   await refresh(a);
-  await has(
-    a,
-    '.tg-fix.ask',
-    new RegExp(`Sam suggests from ${earlier}[\\s\\S]*We met at the gate`),
-  );
+  await has(a, '.tg-fix.ask', new RegExp(`Sam suggests from ${shown}[\\s\\S]*We met at the gate`));
   await tap(a, '.tg-fix.ask [data-action="tg-take"]');
   await inDb(
     `select left(arrived_at::text, 5) from public.trip_stops where trip_id = '${trip}'`,
@@ -257,7 +255,11 @@ test('Sam logs the next place with no signal; it goes when the signal returns', 
   await has(b, '#tl-sync', /Sent/);
   // Kiyomizu ended when Fushimi began, on Alex's phone too, with nobody tapping "We've left".
   await refresh(a);
-  await has(a, '.tl-list', /Kiyomizu[\s\S]*\d\d:\d\d to (about )?\d\d:\d\d[\s\S]*Fushimi/);
+  await has(
+    a,
+    '.tl-list',
+    /Kiyomizu[\s\S]*\d+:\d\d [ap]m to (about )?\d+:\d\d [ap]m[\s\S]*Fushimi/,
+  );
   for (const p of [a, b]) {
     assert.deepEqual(p.errors, []);
     await p.context().close();

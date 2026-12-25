@@ -29,6 +29,34 @@ function feLanding() {
   if (typed) return { off: guess?.off === 1 ? 1 : 0, h: nuMins(typed) / 60, guess: false };
   return guess;
 }
+// A take-off at `at` on `day` as hours on the clocks where it lands, counted from that day's midnight:
+// 39.5 is half past three the next afternoon. Null when the clocks or the way are not known.
+function feLandsAt(c, o, day, at) {
+  const air = o?.zone && c.tz && flightHours(c, o)?.h,
+    noon = Date.parse(day + 'T12:00:00Z');
+  return air ? nuMins(at) / 60 + air + (jlOffset(c.tz, noon) - jlOffset(o.zone, noon)) / 60 : null;
+}
+// Before a flight is booked: from Toronto to Tokyo you land the day after you leave, whichever flight
+// you take. The day to fly, for a trip whose first day is the day you land; '' where it depends.
+function feFlyDay() {
+  const c = C[S.trip[0]],
+    o = budgetOrigin();
+  if (!c || !S.startDate || !o || gwLand() !== null || tkFlights() === 'there') return '';
+  if (tkFlights() === 'both' || feLanding()) return '';
+  const eve = tpShift(S.startDate, -1);
+  return ['09:00', '21:00'].every((at) => {
+    const h = feLandsAt(c, o, eve, at);
+    return h !== null && h >= 24 && h < 48;
+  })
+    ? eve
+    : '';
+}
+// The first day of a trip a flight ticket starts: the day it lands.
+function feTicketStart(t) {
+  const c = C[S.trip[0]],
+    h = t.kind === 'flight' && t.at && c ? feLandsAt(c, budgetOrigin(), t.day, t.at) : null;
+  return h !== null && h >= 24 && h < 48 ? tpShift(t.day, 1) : t.day;
+}
 // From the one flight kept around the first day: take-off, hours in the air, the clocks between.
 // Two flights there mean a change on the way, and no honest guess.
 function feLandGuess(c, dates) {
@@ -41,14 +69,9 @@ function feLandGuess(c, dates) {
   if (mine.length > 1) return null;
   const day = mine[0]?.day || [eve, dates.first].find((d) => dyBookedAt('flight', d)),
     at = mine[0]?.at || (day && dyBookedAt('flight', day)),
-    air = at && flightHours(c, o)?.h;
-  if (!air) return null;
-  const noon = Date.parse(day + 'T12:00:00Z'),
-    h =
-      nuMins(at) / 60 +
-      air +
-      (jlOffset(c.tz, noon) - jlOffset(o.zone, noon)) / 60 +
-      (day === eve ? -24 : 0),
+    on = at ? feLandsAt(c, o, day, at) : null;
+  if (on === null) return null;
+  const h = on - (day === eve ? 24 : 0),
     off = Math.floor(h / 24);
   // Landed before the trip's first day: that day is a whole one.
   return off < 0 || off > 1 ? null : { off, h: Math.round((h - off * 24) * 2) / 2, guess: true };
@@ -273,9 +296,59 @@ function feAsk(c, n, day) {
       win?.leave && `${feLeaveWords(win.leave)}.`,
       last && !land && !win?.leave && roFarWords(c),
       day.over && 'This day holds more than fits around it.',
-    ].filter(Boolean);
-  return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}</div>`;
+      first && feFlyDay() && `To land on ${feDay(S.startDate)}, fly on ${feDay(feFlyDay())}.`,
+    ].filter(Boolean),
+    // A first day spent on the plane is a night of hotel and a day of plans that never happen.
+    move =
+      win?.air && (S.days[c.id] || c.days) > 1 && tlToday() < S.startDate
+        ? `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} Start on ${feDay(tpShift(S.startDate, 1))}, when you land</button>`
+        : '';
+  return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}${move}</div>`;
 }
+const feDay = (iso) =>
+  dateGB(new Date(iso + 'T12:00:00Z'), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// The trip starts the day you land: a day later, with one day fewer in its first city, so every other
+// day keeps its date. Days already set move with their dates; what stood on the lost day joins the next.
+function feMoveOn() {
+  const id = S.trip[0],
+    n = S.days[id] || C[id].days,
+    land = jlLand();
+  if (n < 2) return;
+  const was = asSnap(),
+    set = S.agreed[id],
+    days = {};
+  if (set) {
+    const all = (k) => set[k] || [],
+      seen = new Set(all(2).map((s) => s[0]));
+    days[1] = [...all(2), ...all(1).filter((s) => !seen.has(s[0]))];
+    for (let k = 3; k <= n; k++) if (set[k]) days[k - 1] = set[k];
+    S.agreed[id] = days;
+  }
+  S.startDate = tpShift(S.startDate, 1);
+  S.days[id] = n - 1;
+  if (land) lvSet(jlLandKey(), land);
+  persist();
+  const trip = dyShared(),
+    tell = (list) =>
+      trip &&
+      list &&
+      plQueue(
+        trip,
+        Object.keys(list).map((k) => dyOp(id, Number(k))),
+      );
+  tell(set && days);
+  rerenderTrip();
+  toast(`Your trip starts ${feDay(S.startDate)}, the day you land.`, {
+    label: 'Undo',
+    run: () => {
+      asUndo(was);
+      tell(set);
+    },
+  });
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest?.('[data-action="fe-move"]')) feMoveOn();
+});
 const feHomeAt = () => {
   const d = rdDates()?.last;
   return lvFlyAt(d) || (gwLand() !== null ? tkAt('train', d) : '');

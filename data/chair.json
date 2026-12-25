@@ -293,6 +293,135 @@
         "https://static-web.tmb.cat/en/get-to-know-tmb/universal-accessibility/accessible-public-transport",
         "https://thisisbarcelona.com/accessible-barcelona/how-to-move-around-in-an-accessible-way"
       ]
+    },
+    "tokyo": {
+      "air": [
+        "train",
+        "Haneda Terminal 3: the Monorail, no steps to the train. Narita: the Skyliner, wheelchair spaces in car 5",
+        "https://www.ecomo-rakuraku.jp/en/station/%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%E7%AC%AC%EF%BC%93%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB/"
+      ],
+      "ride": [
+        [
+          "lift",
+          "Toei subway: lifts at every station, and staff have a ramp. Tokyo Metro: look up your stop first"
+        ]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "GO taxi app",
+        "how": "Pick “Wheelchair compatible vehicles”. You and one more. It can’t be booked ahead"
+      },
+      "src": [
+        "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/access/vmap/facility.php",
+        "https://www.kotsu.metro.tokyo.jp/eng/guides/wheelchair/",
+        "https://support.go.goinc.jp/hc/en-us/articles/25883312513177"
+      ]
+    },
+    "kyoto": {
+      "air": [
+        "train",
+        "Haruka from Kansai Airport has a wheelchair space. Book it, and staff help you on",
+        "https://www.jr-odekake.net/railroad/train/haruka/"
+      ],
+      "ride": [
+        [
+          "bus",
+          "About 8 in 10 city buses have a ramp. Most take one wheelchair, so one may be full"
+        ],
+        ["lift", "Lifts at every subway station, and staff have a ramp"]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "GO taxi app",
+        "how": "Pick “Wheelchair compatible vehicles”. You and one more. It can’t be booked ahead"
+      },
+      "src": [
+        "https://kyoto-universal.jp/en/traffics/template/index.html",
+        "https://kyoto-universal.jp/en/concierge/template/faq.html",
+        "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
+        "https://support.go.goinc.jp/hc/en-us/articles/25883312513177"
+      ]
+    },
+    "osaka": {
+      "air": [
+        "train",
+        "Nankai’s Rapi:t to Namba has a wheelchair space. Lifts at the airport station",
+        "https://www.nankai.co.jp/en_railway/traffic/station/kansaiairport.html"
+      ],
+      "ride": [
+        [
+          "lift",
+          "No steps from street to platform at all 133 Osaka Metro stations, and each has a ramp"
+        ]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "GO taxi app",
+        "how": "Pick “Wheelchair compatible vehicles”. You and one more. It can’t be booked ahead"
+      },
+      "src": [
+        "https://www.nankai.co.jp/en_railway/traffic/express/rapit.html",
+        "https://subway.osakametro.co.jp/en/barriafree/subway/barriar_free_subway/barriar_free_subway.php",
+        "https://support.go.goinc.jp/hc/en-us/articles/25883312513177"
+      ]
+    },
+    "new-york": {
+      "air": [
+        "train",
+        "AirTrain from JFK. Change at Howard Beach or Sutphin Blvd: both have lifts",
+        "https://nyctourism.com/articles/accessible-nyc-transportation"
+      ],
+      "ride": [
+        ["bus", "Every city bus takes a wheelchair"],
+        ["lift", "Most subway stations have steps, and lifts break. Look up your stop first"]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "Accessible Dispatch",
+        "tel": "+1 646 599 9999",
+        "how": "At the airport, go to the front of the taxi line and ask"
+      },
+      "src": [
+        "https://www.mta.info/accessibility/stations",
+        "https://www.nyc.gov/site/tlc/passengers/find-an-accessible-ride.page"
+      ]
+    },
+    "singapore": {
+      "air": [
+        "train",
+        "MRT from Changi Airport: every station has a way in with no steps",
+        "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/a_better_public_transport_experience/an_inclusive_public_transport_system.html"
+      ],
+      "ride": [
+        ["lift", "Every MRT station has a way in with no steps"],
+        [
+          "bus",
+          "Every bus takes a wheelchair. A few stops don’t: look for the wheelchair sign on the pole"
+        ]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Strides London Taxi",
+        "how": "Room for larger and powered wheelchairs"
+      },
+      "src": ["https://www.enablingguide.sg/im-looking-for-disability-support/transport"]
+    },
+    "hong-kong": {
+      "air": [
+        "train",
+        "Airport Express: level from Arrivals to the platform. Lifts at Kowloon and Hong Kong stations",
+        "https://www.td.gov.hk/filemanager/en/content_4963/Guidebook%202025_rev_2026.06_final.pdf"
+      ],
+      "ride": [
+        ["bus", "Nearly every bus has a ramp and a wheelchair space"],
+        ["lift", "MTR: every station has a ramp for boarding. Look up which exit has the lift"]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "Diamond Cab or SynCab",
+        "how": "You stay in the wheelchair. Diamond Cab takes two"
+      },
+      "src": ["https://www.discoverhongkong.com/eng/plan/traveller-info/accessibletravel.html"]
     }
   },
   "trains": {
@@ -317,6 +446,62 @@
       ],
       "tel": "+33 9 72 72 00 92",
       "url": "https://www.sncf-voyageurs.com/en/travel-with-us/plan-your-trip/accessibility/wheelchair-users/"
+    },
+    "tokyo>kyoto": {
+      "name": "Shinkansen",
+      "rows": [
+        [
+          "ticket",
+          "Pick the wheelchair seat type on SmartEX",
+          "Opens a month before, at 10 am. A companion sits next to you"
+        ],
+        ["clock", "Come to the station early", "Staff take you to the train. No set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "And 120 cm high at most"]
+      ],
+      "url": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
+      "book": "https://smart-ex.jp/en/reservation/reserve_smart/wheelchair/"
+    },
+    "kyoto>tokyo": {
+      "name": "Shinkansen",
+      "rows": [
+        [
+          "ticket",
+          "Pick the wheelchair seat type on SmartEX",
+          "Opens a month before, at 10 am. A companion sits next to you"
+        ],
+        ["clock", "Come to the station early", "Staff take you to the train. No set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "And 120 cm high at most"]
+      ],
+      "url": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
+      "book": "https://smart-ex.jp/en/reservation/reserve_smart/wheelchair/"
+    },
+    "tokyo>osaka": {
+      "name": "Shinkansen",
+      "rows": [
+        [
+          "ticket",
+          "Pick the wheelchair seat type on SmartEX",
+          "Opens a month before, at 10 am. A companion sits next to you"
+        ],
+        ["clock", "Come to the station early", "Staff take you to the train. No set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "And 120 cm high at most"]
+      ],
+      "url": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
+      "book": "https://smart-ex.jp/en/reservation/reserve_smart/wheelchair/"
+    },
+    "osaka>tokyo": {
+      "name": "Shinkansen",
+      "rows": [
+        [
+          "ticket",
+          "Pick the wheelchair seat type on SmartEX",
+          "Opens a month before, at 10 am. A companion sits next to you"
+        ],
+        ["clock", "Come to the station early", "Staff take you to the train. No set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "And 120 cm high at most"]
+      ],
+      "url": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
+      "book": "https://smart-ex.jp/en/reservation/reserve_smart/wheelchair/"
     }
   },
   "air": {

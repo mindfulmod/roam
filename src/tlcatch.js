@@ -72,16 +72,16 @@ function tlCatchHtml() {
 function tlcGroupHtml(g, i) {
   const when = esc(stDate(g.date, { weekday: 'short', day: 'numeric', month: 'short' }));
   if (g.drop)
-    return `<section class="lg-group dropped"><span>${when}, ${g.in}: left out</span><button class="inline-link" data-action="tl-c-drop" data-i="${i}">Put back</button></section>`;
+    return `<section class="lg-group dropped"><span>${when}, ${tpClock(g.in)}: left out</span><button class="inline-link" data-action="tl-c-drop" data-i="${i}">Put back</button></section>`;
   const hit = tlcJoined(g),
     room = tlcRoom(g),
     over = g.shots.length > room,
     head = hit
-      ? `<div><h3>${esc(hit.name)}</h3><p>Already logged, ${hit.in}${hit.out ? ' to ' + hit.out : ''}. The photos join it.</p></div><button class="st-act" data-action="tl-c-where" data-i="${i}">Not here?</button>`
+      ? `<div><h3>${esc(hit.name)}</h3><p>Already logged, ${tpClock(hit.in)}${hit.out ? ' to ' + tpClock(hit.out) : ''}. The photos join it.</p></div><button class="st-act" data-action="tl-c-where" data-i="${i}">Not here?</button>`
       : g.stop
         ? `<div><h3>${esc(g.stop.name || P[g.stop.place]?.name)}</h3><p>You chose this place</p></div><button class="st-act" data-action="tl-c-where" data-i="${i}">Change</button>`
         : `<div><h3>Where was this?</h3><p>${when}. Phones do not share a photo's location with web pages, so choose the place.</p></div><button class="btn small" data-action="tl-c-where" data-i="${i}">Choose the place</button>`;
-  return `<section class="lg-group ${tlcReady(g) ? '' : 'needs'}" style="--day:${tlInk()}"><header>${head}</header><div class="lg-strip">${g.shots.map((x) => `<button class="lg-shot on" data-action="tl-c-unpick" data-i="${i}" data-k="${esc(x.id)}" aria-label="Leave out the photo from ${x.t}"><span class="lg-thumb">${tlpImg(x.id)}</span><time>${x.t}</time>${over ? `<i>${icon('close')}</i>` : ''}</button>`).join('')}</div>${over ? `<p class="lg-warn">${g.shots.length} photos, and there is room for ${room}. Tap one to leave it out.</p>` : ''}<footer><span><strong>${when}, about ${g.in} to ${g.out}</strong> · ${g.shots.length === 1 ? 'a guess from one photo' : 'from the first and last photo'}${g.shots.some((x) => x.guess) ? ' (some had no time saved, so the file date was used)' : ''}</span><button class="st-act" data-action="tl-c-drop" data-i="${i}">Leave out</button></footer></section>`;
+  return `<section class="lg-group ${tlcReady(g) ? '' : 'needs'}" style="--day:${tlInk()}"><header>${head}</header><div class="lg-strip">${g.shots.map((x) => `<button class="lg-shot on" data-action="tl-c-unpick" data-i="${i}" data-k="${esc(x.id)}" aria-label="Leave out the photo from ${tpClock(x.t)}"><span class="lg-thumb">${tlpImg(x.id)}</span><time>${tpClock(x.t)}</time>${over ? `<i>${icon('close')}</i>` : ''}</button>`).join('')}</div>${over ? `<p class="lg-warn">${g.shots.length} photos, and there is room for ${room}. Tap one to leave it out.</p>` : ''}<footer><span><strong>${when}, about ${tpClock(g.in)} to ${tpClock(g.out)}</strong> · ${g.shots.length === 1 ? 'a guess from one photo' : 'from the first and last photo'}${g.shots.some((x) => x.guess) ? ' (some had no time saved, so the file date was used)' : ''}</span><button class="st-act" data-action="tl-c-drop" data-i="${i}">Leave out</button></footer></section>`;
 }
 function tlCatchPins() {
   return TL.catch.step === 2
