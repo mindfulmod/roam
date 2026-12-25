@@ -233,6 +233,8 @@ function yrHere() {
 // year gets it where it slows down, and the bike never waits for it.
 let yrSkyTimer = 0;
 function yrSky(c) {
+  clearTimeout(yrSkyTimer);
+  yrSkyTimer = 0;
   const m = Number($('.yr[data-id]')?.dataset.m);
   if (m)
     for (const strip of $$('.cityherotext .skyline-strip, .yr .skyline-strip'))
@@ -329,6 +331,7 @@ document.addEventListener('pointerup', (e) => {
   yrDrag = null;
   const y = yrHere();
   if (!y) return;
+  if (yrSkyTimer) yrSky(y.c);
   y.el.querySelector('.yr-range').focus({ preventScroll: true });
   setMonth(Number(y.el.dataset.m));
 });
