@@ -77,6 +77,18 @@ function brLater(o) {
   }
   return out;
 }
+// The travel day this outing sets off on: its facts, and whether it crosses a border.
+function brMove(o) {
+  const dates = rdDates(),
+    d = dates && rdDayList()[tpDays(dates.first, o.day)],
+    to = d?.to || d?.night;
+  return to ? [d.city, to] : null;
+}
+const brLeg = (o) => brMove(o) && tvLeg(...brMove(o));
+const brBorder = (o) => {
+  const m = brMove(o);
+  return Boolean(m && m[0].country !== m[1].country);
+};
 // The things one outing asks for, the ones you can't get in without first: [{ id, ico, t }].
 function brNeeds(o) {
   if (o.needs) return o.needs;
@@ -92,6 +104,9 @@ function brNeeds(o) {
     // No border on this trip: a photo card will do.
     if (S.trip.every((id) => C[id]?.country === enHome())) add('photoid', 'passport', 'Photo ID');
     else add('passport', 'passport', 'Passport');
+    // Small planes weigh every bag (data/moves.json).
+    const kg = brLeg(o)?.kg;
+    if (kg) add('kg', 'bag', `Bags under ${kg} kg, soft ones`);
     add('charger', 'plug', 'Chargers and cables');
     add('roomkey', 'key', 'Room key, to hand back');
     return out;
@@ -108,6 +123,7 @@ function brNeeds(o) {
     if (!o.ticket && ['train', 'bus', 'ship'].includes(o.ico))
       add(`ticket-${o.of}`, 'ticket', 'Your ticket');
     if (['train', 'bus', 'ship', 'car'].includes(o.ico)) {
+      if (brBorder(o)) add('passport', 'passport', 'Passport, for the border');
       add('bags', 'bag', 'All your bags');
       if (o.ico !== 'car') add('charger', 'plug', 'Chargers and cables');
       add('roomkey', 'key', 'Room key, to hand back');
@@ -123,6 +139,12 @@ function brNeeds(o) {
   if (c.manners) for (const w of etWear(p, c)) add(w, ...ET_WEAR[w]);
   const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))])),
     ice = w?.lo <= -2 && p.roof !== 'in';
+  // A game drive: cold before the sun is up, dust and light after (src/safari.js).
+  if (c.safari) {
+    for (const [id, ico, t] of srBring(p)) add(id, ico, t);
+    later();
+    return out.slice(0, BR_MAX);
+  }
   // On ice, the shoes with grip below are the ones to wear.
   for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c, cold: w?.hi <= 8 }]))
     if (r.id === 'trail' ? !ice : r.id === 'swim' || !c.manners) add(r.id, r.ico, r.title);

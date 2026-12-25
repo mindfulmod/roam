@@ -21,6 +21,7 @@ const RD_DUE = {
   permit: 60,
   back: 90,
   yfcard: 42,
+  cover: 30,
   stays: 45,
   health: 42,
   high: 42,
@@ -588,7 +589,7 @@ function rdTodayHtml(dates) {
           `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.at?.[p.id] ? `<time class="dy-at">${tpClock(d.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
         : d.day?.rite
           ? '' // a day of walking the Camino: Next up has it
-          : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || 'Rest, wander, or add a place'}</p>`;
+          : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || (c.safari ? SR_FREE : 'Rest, wander, or add a place')}</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
     go = next?.to || next?.night,
@@ -682,6 +683,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(true, 'ticket', 'Seats open', bwTodayHtml(date));
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
+  // On safari: the shape of the day, and the guard after dark (src/safari.js).
+  if (!travel) put(true, 'paw', 'Safari', srTodayHtml(here));
   // A trick to know at one of today's stops, before setting off (src/traps.js).
   put(h < 13, 'shield', 'Heads-up', tpTodayHtml(here, d));
   // Something small to look for, never more than a line in the fold (src/spots.js).

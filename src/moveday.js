@@ -40,11 +40,13 @@ const tvNoun = (l) =>
     ? 'train'
     : /bus/i.test(l.line) && /train|shinkansen|hikari|nozomi/i.test(l.line)
       ? 'ride'
-      : l.by === 'bus'
-        ? 'bus'
-        : l.by === 'ferry'
-          ? 'boat'
-          : 'train';
+      : l.by === 'flight'
+        ? 'flight'
+        : l.by === 'bus'
+          ? 'bus'
+          : l.by === 'ferry'
+            ? 'boat'
+            : 'train';
 // A ride from the stay to the station, and a little spare, before the train.
 const TV_TO_STATION = 30,
   TV_SPARE = 15;
@@ -91,10 +93,20 @@ const tvMode = (a, b) => {
 };
 // Where the ride leaves from, and how early to be there when nothing better is known: boats board
 // before they go.
-const tvPlace = (a, b) => (tvBy(a, b) === 'ferry' ? 'the pier' : 'the station');
+const tvPlace = (a, b) =>
+  ({
+    ferry: 'the pier',
+    flight: /airstrip/.test(tvLeg(a, b)?.at?.[a.id]) ? 'the airstrip' : 'the airport',
+  })[tvBy(a, b)] || 'the station';
+// One number for a move, or one for each end (an airstrip in a park asks less than an airport).
+const tvEnd = (x, a) => (typeof x === 'object' ? x?.[a.id] : x);
+// From the stay to where the ride leaves.
+const tvRide = (a, b) => tvEnd(tvLeg(a, b)?.ride, a) || TV_TO_STATION;
+// A flight kept with the travel days (small planes to a safari camp): its time is the day's own.
+const tvFlies = (a, b) => tvLeg(a, b)?.by === 'flight';
 const tvGate = (a, b) =>
   Math.max(
-    tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE),
+    tvEnd(tvLeg(a, b)?.gate, a) || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE),
     // Help onto the train with a wheelchair starts earlier than the gate shuts (src/chair.js).
     (S.chair && CHAIR.trains[`${a.id}>${b.id}`]?.gate) || 0,
   );
@@ -132,7 +144,12 @@ function tvOpens(l, date) {
   const today = tlToday();
   if (!l.opens || l.seat === 'free') return null;
   // On the day itself (or after), only the ways to get a seat are left.
-  if (date && date <= today) return { now: false, short: 'At the station or app', more: '' };
+  if (date && date <= today)
+    return {
+      now: false,
+      short: l.by === 'flight' ? 'Your camp or the airline' : 'At the station or app',
+      more: '',
+    };
   // Other operators: "about 4 months ahead", "2 months ahead at 7 am", or a few words.
   if (typeof l.opens === 'object') {
     const o = l.opens;
@@ -193,8 +210,8 @@ function tvTrainAt(date, a, b) {
   // Typed here, else your own ticket, else the group's booking for the day.
   const m = (
     lvGet(tvTimeKey(date, a, b)) ||
-    tkAt('train', date) ||
-    dyBookedAt('train', date)
+    tkAt(tvFlies(a, b) ? 'flight' : 'train', date) ||
+    dyBookedAt(tvFlies(a, b) ? 'flight' : 'train', date)
   ).match(/^(\d{1,2}):(\d{2})$/);
   return m ? +m[1] * 60 + +m[2] : null;
 }
@@ -219,7 +236,7 @@ function tvRoadHtml(a, b, date, today = false) {
     there = at != null && minutes ? at + minutes[1] + shift : null,
     gap = there != null && !night ? kin.in * 60 - there - TV_TO_STATION : null,
     left = night && today ? tvLeftHtml(citySchedule(a)) : '';
-  const leave = at == null ? null : Math.floor((at - TV_TO_STATION - tvGate(a, b)) / 5) * 5,
+  const leave = at == null ? null : Math.floor((at - tvRide(a, b) - tvGate(a, b)) / 5) * 5,
     // Where in the day you are, once the time is known.
     m = new Date().getHours() * 60 + new Date().getMinutes(),
     now =
@@ -291,8 +308,8 @@ function tvRoadHtml(a, b, date, today = false) {
       : [
           'home',
           'Check in',
-          `From ${rmHour(kin.in)}${
-            gap == null
+          `${b.safari ? 'Your camp meets the plane · from' : 'From'} ${rmHour(kin.in)}${
+            b.safari || gap == null
               ? ''
               : gap >= 60
                 ? ` · ${Math.floor(gap / 60)} h free: drop bags, then lunch`
@@ -416,10 +433,19 @@ function tvTilesHtml(a, b, date) {
     (l.gate || S.chair) &&
       tile(
         S.chair ? 'wheel' : 'clock',
-        'At the station',
+        `At ${tvPlace(a, b)}`,
         `${tvGate(a, b)} min before`,
-        S.chair ? 'For the ramp and help' : l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
+        S.chair
+          ? 'For the ramp and help'
+          : tvFlies(a, b)
+            ? l.kg
+              ? 'Bags are weighed'
+              : 'Passports and bags'
+            : l.gate > 45
+              ? 'Passports and bag check'
+              : 'Bag X-ray',
       ),
+    l.kg && tile('bag', 'Bags', `${l.kg} kg each`, 'Soft bag, hand bag counted'),
     l.cost &&
       tile(
         'coin',
@@ -525,7 +551,7 @@ function tvReadyRow() {
       x.setUTCDate(x.getUTCDate() + i);
       date = x.toISOString().slice(0, 10);
     }
-    moves.push({ a: d.city, b: to, l, date, o: tvOpens(l, date), held: tkRide(date) });
+    moves.push({ a: d.city, b: to, l, date, o: tvOpens(l, date), held: tkRide(date, l) });
   });
   if (!moves.length) return null;
   const todo = moves.filter((m) => !m.held),
@@ -539,10 +565,12 @@ function tvReadyRow() {
     .filter(Boolean)[0];
   return {
     id: 'seats',
-    ico: 'train',
+    ico: moves.every((m) => m.l.by === 'flight') ? 'plane' : 'train',
     title: moves.every((m) => (TV_ICON[m.l.by] || 'train') === 'train')
       ? 'Train seats'
-      : 'Seats to book',
+      : moves.every((m) => m.l.by === 'flight')
+        ? 'Flights on the way'
+        : 'Seats to book',
     auto: !todo.length,
     short: !todo.length
       ? 'Tickets kept'

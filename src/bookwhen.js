@@ -153,9 +153,11 @@ function bwBy(id) {
   if (!S.startDate) return '';
   const busy = bwBusy(S.startDate),
     land = gwLand() !== null,
+    // Camps in a safari park have a few tents each, and fill up long before a hotel does.
+    camp = S.trip.some((id) => C[id]?.safari),
     lead = {
       'rd-flights': land ? (busy ? 45 : 28) : busy ? 100 : 75,
-      'rd-stays': busy ? 75 : 45,
+      'rd-stays': camp ? (busy ? 270 : 180) : busy ? 75 : 45,
     }[id];
   return lead ? bwDay(S.startDate, -lead) : '';
 }

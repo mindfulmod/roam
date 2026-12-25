@@ -623,6 +623,18 @@ function storyTiles(map = storyMap) {
   streetTiles({ updateWhenIdle: true }).addTo(map);
 }
 // City labels for the zoomed-out view, where single stops are too close together to tell apart.
+// "Days 4–12"; or "Days 4–6, 11–12" for two parks side by side with somewhere else in between.
+function stGroupDays(g, groups) {
+  const away = groups.filter((x) => x !== g).flatMap((x) => x.mine.map((s) => s.dayNo)),
+    runs = [];
+  for (const d of [...new Set(g.mine.map((s) => s.dayNo))].sort((a, b) => a - b)) {
+    const last = runs.at(-1);
+    if (last && !away.some((x) => x > last[1] && x < d)) last[1] = d;
+    else runs.push([d, d]);
+  }
+  const words = runs.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ');
+  return `${/^\d+$/.test(words) ? 'Day' : 'Days'} ${words}`;
+}
 function storyCityLabels(m) {
   // Cities close enough to overlap at this zoom (Kyoto, Nara, Osaka) share one label.
   const groups = [];
@@ -635,10 +647,7 @@ function storyCityLabels(m) {
   });
   m.tips = [];
   groups.forEach((g) => {
-    const ds = g.mine.map((s) => s.dayNo),
-      a = Math.min(...ds),
-      b = Math.max(...ds),
-      lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
+    const lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
       lon = g.mine.reduce((t, s) => t + s.lon, 0) / g.mine.length;
     const mk = L.marker([lat, lon], {
       keyboard: false,
@@ -651,7 +660,7 @@ function storyCityLabels(m) {
       zIndexOffset: 2000,
     })
       .bindTooltip(
-        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
+        `<strong>${esc(g.names.join(' · '))}</strong> ${stGroupDays(g, groups)} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
         {
           permanent: true,
           direction: 'top',

@@ -114,7 +114,7 @@ function fairHtml(c) {
 // Today, on the trip: the taxi and which money to pick, a tap to the card.
 function frTodayHtml(c) {
   const f = c.fair;
-  if (!f) return '';
+  if (!f || c.safari) return '';
   const other = !mnSame(c.currency);
   if (!other && f.taxi === 'meter') return '';
   return `<button type="button" class="fr-today" data-action="qg-jump" data-id="${c.id}" data-key="fair" aria-label="Fair prices in ${esc(c.name)}"><span class="fr-tw"><span>${icon('taxi')}${esc(FR_TAXI[f.taxi][0])}</span>${other ? `<span>${icon('card')}Pay in ${esc(mnCurName(c.currency))}</span>` : ''}</span>${icon('arrow')}</button>`;

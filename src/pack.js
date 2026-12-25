@@ -113,6 +113,7 @@ function pkPlaceRows(places) {
         // A bakery "before hikes" is no hike.
         p.kind !== 'eat' &&
         !p.night &&
+        !(p._c?.safari && !srWalk(p)) &&
         ((p.experienceTypes || []).includes('Adventure') ||
           /\b(hike|hiking|trail|trek|summit|climb)/i.test(`${p.name} ${p.summary || ''}`)),
     ),
@@ -261,6 +262,8 @@ function pkList() {
     ...r,
     why: r.why.length < stops.length ? r.why : [],
   }));
+  // Safari camps on the trip: bag, colours, binoculars (src/safari.js).
+  theirs.push(...srPackRows(stops));
   const mine = [...theirs, ...local],
     keep = Math.max(theirs.length, PK_NOTES);
   const always = [
