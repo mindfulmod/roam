@@ -184,6 +184,23 @@ test('friends stay off until asked for; then the sample’s trips show, one frie
   await page.context().close();
 });
 
+test('turning to the next month never makes the page wider than the phone', async () => {
+  const page = await open(TRIP, '2027-06-01T10:00:00', '#/calendar/2027-07', { motion: true });
+  const [widest, screen] = await page.evaluate(async () => {
+    let widest = 0;
+    const until = performance.now() + 900;
+    clStep(1);
+    while (performance.now() < until) {
+      widest = Math.max(widest, document.documentElement.scrollWidth);
+      await new Promise(requestAnimationFrame);
+    }
+    return [widest, innerWidth];
+  });
+  assert.ok(widest <= screen, `${widest} px wide on a ${screen} px screen`);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('signed in, a friend’s trip shows only once it is shared with you', async () => {
   const fake = fakeBackend({ at: () => Date.parse('2027-08-01T10:00:00') }),
     alex = fake.member('Alex'),
