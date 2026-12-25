@@ -155,6 +155,7 @@ function tpPlanTrip() {
   const { starts, ends } = tgPlanDates();
   return tpMake({
     key: 'plan',
+    hold: S.hold,
     title: tpCities(S.trip),
     named: true,
     cover: S.trip[0],
@@ -219,15 +220,18 @@ function tpOfPlan() {
 function tpShared(row, planned = tpPlanHome()?.shared === row.id) {
   const log = tsStore()?.trips[row.id]?.log,
     stops = log?.stops || [],
-    dates = planned ? tgPlanDates() : { starts: '', ends: '' };
+    dates = planned ? tgPlanDates() : { starts: '', ends: '' },
+    // Waiting or called off: the dates it had count for nothing (src/changed.js).
+    held = planned ? S.hold : tsStore()?.trips[row.id]?.plan?.route?.ways?.hold || '';
   return tpMake({
     key: 't:' + row.id,
     id: row.id,
     title: row.title,
     named: true,
     cover: stops.find((s) => validPlace(s.place))?.place || (planned ? S.trip[0] : ''),
-    starts: row.starts || dates.starts,
-    ends: row.ends || dates.ends,
+    ...(held
+      ? { hold: held, starts: '', ends: '' }
+      : { starts: row.starts || dates.starts, ends: row.ends || dates.ends }),
     days: stops.map((s) => s.day),
     plan: planned ? '#/trip' : '#/plan/' + row.id,
     log: '#/log?trip=' + row.id,
@@ -277,7 +281,7 @@ function tpTrips() {
   const rank = (t) =>
     ({ log: 0, plan: 1, story: 3 })[t.now] +
     // The plan that is open leads; those that wait follow it.
-    (t.now === 'plan' ? (t.aside ? 0.5 : t.plan ? 0 : 1) : 0);
+    (t.now === 'plan' ? (t.hold ? 1.5 : t.aside ? 0.5 : t.plan ? 0 : 1) : 0);
   return list.sort(
     (a, b) =>
       rank(a) - rank(b) ||
@@ -378,6 +382,7 @@ function tpWhen(t) {
     const n = t.from ? tpDays(t.from, tlToday()) + 1 : 0;
     return n > 0 ? `On the road · day ${n}` : 'On the road';
   }
+  if (t.hold && t.now === 'plan') return chHoldWord(t.hold);
   if (t.now === 'plan')
     return t.from
       ? `Coming up · ${stDate(t.from, { day: 'numeric', month: 'short', year: 'numeric' })}`

@@ -41,6 +41,9 @@ export const FEATURE_FILES = [
   'src/tells.js',
   'src/trips.js',
   'src/aside.js',
+  'src/changed.js',
+  'src/changecard.js',
+  'src/changesheet.js',
   'src/cldays.js',
   'src/calendar.js',
   'src/pasttrips.js',
@@ -221,6 +224,7 @@ export const CORE_FILES = [
   'src/meetup.js',
   'src/tells.js',
   'src/aside.js',
+  'src/changed.js',
   'src/cldays.js',
   'src/pasttrips.js',
   'src/wrapup.js',
@@ -253,6 +257,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/changecard.js',
   'src/moves.js',
   'src/boats.js',
   'src/maproom.js',
@@ -365,6 +370,7 @@ export const TAP_FILES = [
   'src/workdays.js',
   'src/tellsheet.js',
   'src/meetupsheet.js',
+  'src/changesheet.js',
   'src/fly.js',
   'src/baby.js',
 ];

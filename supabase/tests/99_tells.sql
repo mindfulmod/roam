@@ -23,6 +23,12 @@ select t.is(public.trip_plan(:'trip') -> 'ways' ->> 'back', 'true', 'an older ap
 select t.is(public.trip_plan(:'trip') -> 'route' ->> 'rev', '3', 'one change is one version');
 select public.set_trip_route(:'trip', '[{"city":"athens","days":3},{"city":"naxos","days":3}]', current_date + 10, '{}');
 select t.is(public.trip_plan(:'trip') -> 'ways', '{}'::jsonb, 'and it can be taken back');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":3}]', null, '{"back":true,"hold":"hold:2027-07-10"}');
+select t.is(public.trip_plan(:'trip') -> 'ways' ->> 'hold', 'hold:2027-07-10', 'a trip can wait, for everyone on it');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":3}]', current_date + 40, '{}');
+select t.is(public.trip_plan(:'trip') -> 'ways', '{}'::jsonb, '...and be picked up again');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"hold":"because Sam is ill"}')$$, :'trip'), 'why it waits is not said in words');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"hold":true}')$$, :'trip'), 'a wait has its own shape');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"note":"hi"}')$$, :'trip'), 'only the ways the app knows');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"nights":["<b>"]}')$$, :'trip'), 'a night is two city ids');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wheels":"naxos"}')$$, :'trip'), 'cars are a list');

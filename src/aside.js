@@ -86,6 +86,7 @@ function asTrips() {
       tpMake({
         key: 'aside:' + p.id,
         aside: p,
+        hold: p.hold,
         title: tpCities(p.trip),
         named: true,
         cover: p.trip[0],

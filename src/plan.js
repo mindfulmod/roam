@@ -256,7 +256,10 @@ async function plPull(trip) {
     t.plan = plClean(j);
   });
   if (j === null) tsOffTrip(trip, was);
-  else plAdopt(trip);
+  else {
+    plAdopt(trip);
+    chLeft(trip, before, plStored(trip));
+  }
   plCameBack(trip, before);
   dyCameBack(trip, before);
   splAway(trip);
@@ -283,6 +286,8 @@ function plWaysClean(w) {
     ...(nights.length && { nights }),
     ...(wheels.length && { wheels }),
     ...(validCity(w.firm) && { firm: w.firm }),
+    // Waiting, or called off (src/changed.js).
+    ...(/^(hold|off):(\d{4}-\d\d-\d\d)?$/.test(w.hold || '') && { hold: w.hold }),
   };
 }
 const plLegs = () =>
@@ -293,6 +298,7 @@ const plWaysOfPhone = () =>
     nights: S.nights.filter((k) => plLegs().includes(k)),
     wheels: S.wheels.filter((id) => S.trip.includes(id)),
     firm: S.trip.includes(S.firm) ? S.firm : '',
+    hold: S.hold,
   });
 // Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
 function plWaysTake(w) {
@@ -302,7 +308,9 @@ function plWaysTake(w) {
   S.nights = [...S.nights.filter((k) => !legs.includes(k)), ...(w.nights || [])];
   S.wheels = [...S.wheels.filter((id) => !S.trip.includes(id)), ...(w.wheels || [])];
   S.firm = w.firm && S.trip.includes(w.firm) ? w.firm : '';
+  S.hold = S.startDate ? '' : w.hold || '';
 }
+const plStartOf = (r) => r.starts || (r.ways?.hold ? '' : S.startDate);
 // The trip's days in all, with the days between cities and the way back to the first one.
 const plRouteDays = (r) =>
   r.cities.reduce((n, c) => n + c.days, r.cities.length - 1) +
@@ -335,7 +343,9 @@ function plPhoneChanged(first = false) {
     (d.trips[trip] ||= { sent: [] }).routeSig = sig;
   });
   if (plRouteSig(plView(trip)?.route) === sig) return;
-  tsQueue(trip, [{ k: 'p:route', ...mine }]);
+  // A trip that waited may start on any day again, whatever its old dates were.
+  const again = Boolean(plView(trip)?.route?.ways?.hold && !mine.ways?.hold);
+  tsQueue(trip, [{ k: 'p:route', ...mine, ...(again && { again }) }]);
   dyFill(trip);
 }
 // A newer route from a friend comes into the plan on this phone, unless a change of yours is
@@ -352,13 +362,15 @@ function plCameBack(trip, before) {
   tsEdit((d) => {
     d.trips[trip].routeSig = sig;
   });
-  S.trip = cities.map((c) => c.city);
-  for (const c of cities) S.days[c.city] = c.days;
-  S.startDate = r.starts || S.startDate;
-  plWaysTake(r.ways);
-  persist();
-  const who = plan.travellers.find((x) => x.id === r.by)?.name || 'Someone';
-  if (before) toast(`${who} changed the route.`);
+  const who = plan.travellers.find((x) => x.id === r.by)?.name || 'Someone',
+    said = chTake(who, planOf(S), () => {
+      S.trip = cities.map((c) => c.city);
+      for (const c of cities) S.days[c.city] = c.days;
+      S.startDate = plStartOf(r);
+      plWaysTake(r.ways);
+      persist();
+    });
+  if (before) toast(said);
   if (location.hash.startsWith('#/trip') && !$('.modal-backdrop')) rerenderTrip();
 }
 // A phone with no plan of its own takes the plan of the trip its owner joined, so Today, tickets
@@ -372,7 +384,7 @@ function plAdopt(trip) {
   if (S.with || S.trip.length || !cities.length || (ends && ends < tlToday())) return;
   S.trip = cities.map((c) => c.city);
   for (const c of cities) S.days[c.city] = c.days;
-  S.startDate = p.route.starts || p.trip.starts || S.startDate;
+  S.startDate = p.route.ways?.hold ? '' : p.route.starts || p.trip.starts || S.startDate;
   plWaysTake(p.route.ways);
   S.with = trip;
   // The group settled how long already: the one who joins is not asked again.
@@ -399,7 +411,7 @@ function plTakeRoute(trip) {
   if (r?.cities.some((c) => validCity(c.city))) {
     S.trip = r.cities.filter((c) => validCity(c.city)).map((c) => c.city);
     for (const c of r.cities) if (validCity(c.city)) S.days[c.city] = c.days;
-    S.startDate = r.starts || S.startDate;
+    S.startDate = plStartOf(r);
     plWaysTake(r.ways);
   } else if (S.with !== trip) {
     S.trip = [];
@@ -543,7 +555,8 @@ function plView(trip) {
 async function plMoveTrip(op) {
   const was = tsTrip(op.trip),
     today = tlToday();
-  if (!was || !op.starts || op.starts < today || (was.starts && was.starts <= today)) return;
+  if (!was || !op.starts || op.starts < today) return;
+  if (was.starts && was.starts <= today && !op.again) return;
   const ends = tpShift(op.starts, plRouteDays(op) - 1);
   if (was.starts === op.starts && was.ends === ends) return;
   const r = await bkChange('trips', `id=eq.${op.trip}`, { starts_on: op.starts, ends_on: ends });

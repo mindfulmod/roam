@@ -138,11 +138,13 @@ const tkGroup = () => {
       )
     : [];
 };
-const tkFor = (place) => tkTrip().find((t) => t.place === place && t.kind !== 'stay');
+const tkFor = (place) =>
+  [...tkTrip(), ...chTickets()].find((t) => t.place === place && t.kind !== 'stay');
 // Places that still need a booking: not held, and not shut for the whole stay (13-works.js).
 const tkToBook = (places) => {
   const held = new Set([
-    ...tkTrip().map((t) => t.place),
+    // Held for the old day: to change, not to book again (src/changed.js).
+    ...[...tkTrip(), ...chTickets()].map((t) => t.place),
     ...tkGroup().map((b) => dyBookingPlace(b)?.id),
   ]);
   return places.filter((p) => !held.has(p.id) && !wkShutStay(p));
@@ -263,10 +265,11 @@ const tkPeek = (day) =>
 // Tickets have days before the trip does, or the trip was moved: the first night booked, else the
 // first flight, is offered as the first day. Never set without a tap.
 function tkStart() {
-  if (!S.trip.length) return null;
+  if (!S.trip.length || S.hold) return null;
   const today = tlToday(),
     d = rdDates(),
-    next = tkList().filter((t) => t.day && t.day >= today),
+    // The trip was moved away from these on purpose.
+    next = tkList().filter((t) => t.day && t.day >= today && !S.loose[t.id]),
     t = next.find((t) => t.kind === 'stay') || next.find((t) => t.kind === 'flight');
   if (!t || (d && (d.last < today || d.first <= today))) return null;
   return d && t.day >= tpShift(d.first, -1) && t.day <= tpShift(d.last, 1) ? null : t;

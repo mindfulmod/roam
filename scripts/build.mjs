@@ -1158,6 +1158,8 @@ const CSS_FILES = [
   ['src/land.css', false],
   ['src/bigtext.css', false],
   ['src/tripcalm.css', 'town'],
+  ['src/changed.css', 'town'],
+  ['src/changesheet.css', 'tap'],
   ['src/safari.css', 'town'],
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],

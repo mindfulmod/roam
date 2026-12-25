@@ -209,8 +209,11 @@ function rdItems() {
     rows = [],
     dates = rdDates(),
     togo = dates ? tpDays(dates.today, dates.first) : null;
-  const add = (id, ico, title, short, more = '', auto = false) =>
-    rows.push({ id, ico, title, short, more, auto });
+  const add = (id, ico, title, short, more = '', auto = false) => {
+    // Booked, but for the days the trip had before (src/changed.js).
+    const moved = chWord('rd-' + id);
+    rows.push({ id, ico, title, short: moved || short, more, auto, moved });
+  };
   // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
   const border = enReadyRows();
   // Hajj or Umrah on the trip: booking, visa, vaccine, each by its date (src/journey.js).
@@ -434,11 +437,12 @@ function rdItems() {
       // By the last week the pills are sorted: what is left is going slow on day 1.
       (r.id === 'high' && togo != null && togo <= RD_LAST),
     done:
-      (!r.warn && r.auto) ||
-      (!r.warn && S.checklist.includes('rd-' + r.id)) ||
-      (r.id === 'offline' && offReady()) ||
-      (r.id === 'pack' && pkDone()) ||
-      (r.id === 'stays' && /^Every/.test(r.short)),
+      !r.moved &&
+      ((!r.warn && r.auto) ||
+        (!r.warn && S.checklist.includes('rd-' + r.id)) ||
+        (r.id === 'offline' && offReady()) ||
+        (r.id === 'pack' && pkDone()) ||
+        (r.id === 'stays' && /^Every/.test(r.short))),
   }));
 }
 
