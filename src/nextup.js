@@ -789,13 +789,10 @@ document.addEventListener('click', (e) => {
   const input = s && $(s.dataset.key);
   if (input) {
     input.scrollIntoView({ block: 'center' });
-    if (tapDone) return pikOpen(input);
-    input.focus({ preventScroll: true });
-    try {
-      input.showPicker?.();
-    } catch {
-      // Some phones open the clock only on a tap of the box itself: it is in view and focused.
-    }
+    return withTap(() => {
+      const box = $(s.dataset.key);
+      if (box) pikOpen(box);
+    });
   }
   const b = e.target.closest?.('[data-action="nu-done"]');
   if (!b) return;
