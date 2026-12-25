@@ -710,5 +710,34 @@
   "local": {
     "name": "广州市",
     "lang": "zh-hans"
-  }
+  },
+  "events": [
+    {
+      "name": "New Year flower markets",
+      "months": [
+        1,
+        2
+      ],
+      "when": "Three nights before the lunar new year",
+      "note": "The whole city walks the flower streets, buying kumquat trees and peach blossom.",
+      "on": [
+        {
+          "from": "2027-02-03",
+          "to": "2027-02-05",
+          "what": "New Year flower markets",
+          "sub": "Evenings, very crowded"
+        },
+        {
+          "from": "2028-01-23",
+          "to": "2028-01-25",
+          "what": "New Year flower markets",
+          "sub": "Evenings, very crowded"
+        }
+      ],
+      "usual": [
+        "01-18",
+        "02-19"
+      ]
+    }
+  ]
 }

@@ -546,5 +546,23 @@
   "local": {
     "name": "เทศบาลนครพระนครศรีอยุธยา",
     "lang": "th"
-  }
+  },
+  "events": [
+    {
+      "name": "Songkran",
+      "months": [
+        4
+      ],
+      "when": "13–15 April",
+      "note": "New year water fights among the ruins, sometimes with elephants.",
+      "on": [
+        {
+          "from": "04-13",
+          "to": "04-15",
+          "what": "Songkran",
+          "sub": "Water fights, trains full"
+        }
+      ]
+    }
+  ]
 }

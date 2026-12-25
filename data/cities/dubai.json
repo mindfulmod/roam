@@ -1080,5 +1080,52 @@
   "local": {
     "name": "دبي",
     "lang": "ar"
-  }
+  },
+  "events": [
+    {
+      "name": "Dubai Shopping Festival",
+      "months": [
+        1,
+        12
+      ],
+      "when": "Early December to mid January",
+      "note": "Sales, prize draws and free drone shows by the water.",
+      "url": "https://whatson.ae/2026/10/dubai-shopping-festival-announces-2026-2027-dates/",
+      "on": [
+        {
+          "from": "2026-12-04",
+          "to": "2026-12-31",
+          "what": "Dubai Shopping Festival",
+          "sub": "Sales, free drone shows at night"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-17",
+          "what": "Dubai Shopping Festival",
+          "sub": "Sales, free drone shows at night"
+        }
+      ],
+      "usual": [
+        "12-01",
+        "12-31"
+      ]
+    },
+    {
+      "name": "UAE National Day",
+      "local": "Eid Al Etihad",
+      "months": [
+        12
+      ],
+      "when": "2–3 December",
+      "note": "Flags, car parades and fireworks.",
+      "on": [
+        {
+          "from": "12-02",
+          "to": "12-03",
+          "what": "UAE National Day",
+          "sub": "Public holiday, fireworks at night"
+        }
+      ]
+    }
+  ]
 }

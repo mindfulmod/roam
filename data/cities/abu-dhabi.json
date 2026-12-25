@@ -639,5 +639,24 @@
   "local": {
     "name": "أبو ظبي",
     "lang": "ar"
-  }
+  },
+  "events": [
+    {
+      "name": "UAE National Day",
+      "local": "Eid Al Etihad",
+      "months": [
+        12
+      ],
+      "when": "2–3 December",
+      "note": "Flags, car parades and fireworks along the Corniche.",
+      "on": [
+        {
+          "from": "12-02",
+          "to": "12-03",
+          "what": "UAE National Day",
+          "sub": "Public holiday, fireworks at night"
+        }
+      ]
+    }
+  ]
 }

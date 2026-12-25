@@ -587,5 +587,35 @@
   "local": {
     "name": "臺南市",
     "lang": "zh-hant"
-  }
+  },
+  "events": [
+    {
+      "name": "Yanshui Beehive Fireworks",
+      "local": "鹽水蜂炮",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Eve and night of the Lantern Festival",
+      "note": "Thousands of rockets fire straight into the crowd. Full helmet, thick clothes, or watch from afar.",
+      "on": [
+        {
+          "from": "2027-02-19",
+          "to": "2027-02-20",
+          "what": "Yanshui Beehive Fireworks",
+          "sub": "In Yanshui, helmet and thick clothes"
+        },
+        {
+          "from": "2028-02-08",
+          "to": "2028-02-09",
+          "what": "Yanshui Beehive Fireworks",
+          "sub": "In Yanshui, helmet and thick clothes"
+        }
+      ],
+      "usual": [
+        "02-03",
+        "03-06"
+      ]
+    }
+  ]
 }

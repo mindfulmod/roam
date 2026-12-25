@@ -647,5 +647,23 @@
   "local": {
     "name": "Θεσσαλονίκη",
     "lang": "el"
-  }
+  },
+  "events": [
+    {
+      "name": "St Demetrius",
+      "months": [
+        10
+      ],
+      "when": "26 October",
+      "note": "The patron saint’s day, with services and a city holiday.",
+      "on": [
+        {
+          "from": "10-26",
+          "to": "10-26",
+          "what": "St Demetrius",
+          "sub": "City holiday"
+        }
+      ]
+    }
+  ]
 }

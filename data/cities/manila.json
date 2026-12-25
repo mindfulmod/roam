@@ -726,5 +726,23 @@
   "local": {
     "name": "Maynila",
     "lang": "tl"
-  }
+  },
+  "events": [
+    {
+      "name": "Black Nazarene procession",
+      "months": [
+        1
+      ],
+      "when": "9 January",
+      "note": "Millions of barefoot worshippers pull a dark statue through Quiapo for most of a day. Central roads shut.",
+      "on": [
+        {
+          "from": "01-09",
+          "to": "01-09",
+          "what": "Black Nazarene procession",
+          "sub": "Quiapo, millions of people, roads shut"
+        }
+      ]
+    }
+  ]
 }

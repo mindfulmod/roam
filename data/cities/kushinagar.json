@@ -489,5 +489,28 @@
   "local": {
     "name": "कुशीनगर",
     "lang": "hi"
-  }
+  },
+  "events": [
+    {
+      "name": "Buddha Purnima",
+      "months": [
+        4,
+        5
+      ],
+      "when": "Full moon of May",
+      "note": "Processions and prayers where the Buddha died.",
+      "on": [
+        {
+          "from": "2027-05-20",
+          "to": "2027-05-20",
+          "what": "Buddha Purnima",
+          "sub": "Processions to the temples"
+        }
+      ],
+      "usual": [
+        "04-28",
+        "05-31"
+      ]
+    }
+  ]
 }

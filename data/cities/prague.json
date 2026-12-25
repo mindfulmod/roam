@@ -788,5 +788,45 @@
   "local": {
     "name": "Praha",
     "lang": "cs"
-  }
+  },
+  "events": [
+    {
+      "name": "St Nicholas Eve",
+      "local": "Mikuláš",
+      "months": [
+        12
+      ],
+      "when": "5 December",
+      "note": "Nicholas, an angel and a devil walk the Old Town in threes and quiz the children.",
+      "on": [
+        {
+          "from": "12-05",
+          "to": "12-05",
+          "what": "St Nicholas Eve",
+          "sub": "Old Town Square, late afternoon on"
+        }
+      ]
+    },
+    {
+      "name": "Signal Festival",
+      "months": [
+        10
+      ],
+      "when": "Four evenings in October",
+      "note": "Light shows and projections on buildings all over the centre, most of them free.",
+      "url": "https://www.signalfestival.com/en/",
+      "on": [
+        {
+          "from": "2027-10-14",
+          "to": "2027-10-17",
+          "what": "Signal light festival",
+          "sub": "After dark, all over the centre"
+        }
+      ],
+      "usual": [
+        "10-10",
+        "10-21"
+      ]
+    }
+  ]
 }

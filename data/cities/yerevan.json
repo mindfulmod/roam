@@ -590,5 +590,35 @@
   "local": {
     "name": "Երևան",
     "lang": "hy"
-  }
+  },
+  "events": [
+    {
+      "name": "Vardavar",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "when": "14 weeks after Easter, in summer",
+      "note": "Everyone throws water at everyone, all day. Wrap your phone.",
+      "on": [
+        {
+          "from": "2027-07-04",
+          "to": "2027-07-04",
+          "what": "Vardavar",
+          "sub": "Water fights everywhere, all day"
+        },
+        {
+          "from": "2028-07-23",
+          "to": "2028-07-23",
+          "what": "Vardavar",
+          "sub": "Water fights everywhere, all day"
+        }
+      ],
+      "usual": [
+        "06-28",
+        "08-01"
+      ]
+    }
+  ]
 }

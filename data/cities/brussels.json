@@ -653,5 +653,51 @@
   "local": {
     "name": "Région de Bruxelles-Capitale",
     "lang": "fr"
-  }
+  },
+  "events": [
+    {
+      "name": "Ommegang",
+      "months": [
+        6,
+        7
+      ],
+      "when": "Late June or early July",
+      "note": "A 16th-century pageant on the Grand-Place with horses, flags and stilt fighters. Seats need a ticket.",
+      "url": "https://www.ommegang.be/en/",
+      "on": [
+        {
+          "from": "2027-06-30",
+          "to": "2027-06-30",
+          "what": "Ommegang",
+          "sub": "Grand-Place, 9 pm, ticket needed"
+        },
+        {
+          "from": "2027-07-02",
+          "to": "2027-07-02",
+          "what": "Ommegang",
+          "sub": "Grand-Place, 9 pm, ticket needed"
+        }
+      ],
+      "usual": [
+        "06-25",
+        "07-05"
+      ]
+    },
+    {
+      "name": "Belgian National Day",
+      "months": [
+        7
+      ],
+      "when": "21 July",
+      "note": "Parade, open museums and fireworks.",
+      "on": [
+        {
+          "from": "07-21",
+          "to": "07-21",
+          "what": "Belgian National Day",
+          "sub": "Parade in the afternoon, fireworks at night"
+        }
+      ]
+    }
+  ]
 }

@@ -667,5 +667,23 @@
   "local": {
     "name": "Warszawa",
     "lang": "pl"
-  }
+  },
+  "events": [
+    {
+      "name": "Uprising minute",
+      "months": [
+        8
+      ],
+      "when": "1 August, 5 pm",
+      "note": "Sirens sound and the whole city stands still for a minute. Stop where you are.",
+      "on": [
+        {
+          "from": "08-01",
+          "to": "08-01",
+          "what": "Warsaw Uprising minute",
+          "sub": "5 pm: sirens, everyone stands still"
+        }
+      ]
+    }
+  ]
 }

@@ -578,5 +578,23 @@
   "local": {
     "name": "Heroica Puebla de Zaragoza",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Cinco de Mayo",
+      "months": [
+        5
+      ],
+      "when": "5 May",
+      "note": "A big parade for the battle won here in 1862.",
+      "on": [
+        {
+          "from": "05-05",
+          "to": "05-05",
+          "what": "Cinco de Mayo parade",
+          "sub": "Morning, main roads shut"
+        }
+      ]
+    }
+  ]
 }

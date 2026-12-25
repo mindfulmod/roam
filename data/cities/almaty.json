@@ -605,5 +605,23 @@
   "local": {
     "name": "Алматы",
     "lang": "kk"
-  }
+  },
+  "events": [
+    {
+      "name": "Nauryz",
+      "months": [
+        3
+      ],
+      "when": "21–23 March",
+      "note": "Spring new year: yurts, games and bowls of nauryz kozhe in the squares.",
+      "on": [
+        {
+          "from": "03-21",
+          "to": "03-23",
+          "what": "Nauryz",
+          "sub": "Days off, yurts and concerts"
+        }
+      ]
+    }
+  ]
 }
