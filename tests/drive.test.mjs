@@ -63,7 +63,7 @@ test('Hanoi: local licence only, hire a driver; Montreal: no card at home', asyn
   assert.match(t, /aren’t valid/);
   await page.goto(`${origin}/${card('montreal')}`);
   await page.waitForSelector('.pr-tile');
-  assert.ok(!(await page.$('.drivecard')));
+  assert.ok(!(await page.$('#qg-drive')));
   assert.deepEqual(page.errors, []);
 });
 

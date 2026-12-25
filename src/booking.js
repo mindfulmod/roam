@@ -61,8 +61,6 @@ function cfCtx() {
 
 // ---------------------------------------------------------------- on the screen
 let cfFound = null; // what was read, while it is being checked; never stored
-const cfButton = (cls = 'btn light') =>
-  `<button type="button" class="${cls} cf-open" data-action="cf-open">${icon('receipt')} Paste a booking</button>`;
 function cfOpen(text = '') {
   cfFound = null;
   tkPut(
@@ -76,7 +74,7 @@ async function cfGo() {
   // The trip's stations and airports come with its cities.
   const miss = [...new Set(S.trip)].filter((id) => C[id] && !cityReady(id));
   if (miss.length) await loadCities(miss).catch(() => {});
-  const here = await loadOwn().then(
+  const here = await keepsakeLoad().then(
     () => true,
     () => false,
   );
@@ -235,21 +233,6 @@ function cfKeep() {
         ? `${made.length} tickets kept.`
         : 'Ticket kept.',
   );
-}
-// A hotel found on the map, in a city with no stay yet, is where its days start from.
-function cfBed(list) {
-  let said = '';
-  const dates = rdDates();
-  for (const t of list) {
-    const d = t.kind === 'stay' && t.spot && dates ? rdDayList()[tpDays(dates.first, t.day)] : null,
-      c = d?.to || d?.city;
-    if (!c || S.stays[c.id] || hav(c, t.spot) > 80) continue;
-    S.stays[c.id] = normalStay({ ...t.spot, label: t.title });
-    persist();
-    if (typeof dyStayMoved === 'function') dyStayMoved(c.id);
-    said = t.title;
-  }
-  return said;
 }
 
 document.addEventListener('click', (e) => {

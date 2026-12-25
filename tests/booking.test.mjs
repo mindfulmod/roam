@@ -205,7 +205,8 @@ async function trip(state = STATE) {
   await page.waitForFunction(
     () => typeof ownDone !== 'undefined' && ownDone && document.querySelector('.rd-card'),
   );
-  await page.evaluate(() => loadCities(S.trip));
+  // The reader is fetched when something is pasted; these tests also call it directly.
+  await page.evaluate(() => Promise.all([loadCities(S.trip), keepsakeLoad()]));
   return page;
 }
 

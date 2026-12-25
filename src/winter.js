@@ -9,12 +9,12 @@
 //   the northern lights on the first full evening, so a called-off night can move to the next.
 // - Tonight's sky: Today says how cloudy the dark hours look tonight and which night looks clearer
 //   (Open-Meteo, the city's own point). Clouds only: nobody can promise the lights, and nor do we.
-// - Roads: on a winter day out of town, the official road map and weather alerts first, and one tap to
-//   swap with a day in town.
+// - Roads: on a winter day out of town, one tap to swap with a day in town (src/winroads.js has the
+//   official road map, the tire rules and what to do when a road closes).
 // - A ticket for a tour that moved: one tap puts it on another evening (tkShow in src/tickets.js).
 // - Your own car: S.wheels, the cities where you rent one though the app would not assume it.
 //
-// Country links (road map, alerts, lights forecast) are in data/wx.json: roads, warn, sky.
+// The lights forecast is in data/wx.json: sky.
 
 const WN_SHORT = 9; // hours of daylight under which the sun sets the day's times
 const LN_MONTHS = [9, 10, 11, 12, 1, 2, 3];
@@ -241,7 +241,7 @@ function lnOpen(id) {
       .map(step)
       .join(
         '',
-      )}</ol><p class="wx-link">${icon('eye')}<span>${[lnSkyLink(c), c.wx?.roads && external(c.wx.roads[1], `${esc(c.wx.roads[0])} ↗`)].filter(Boolean).join(' · ')}</span></p><p class="pk-foot">${known ? `Clouds by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CC BY 4.0) · ` : ''}Nobody can promise the lights</p></div>`,
+      )}</ol><p class="wx-link">${icon('eye')}<span>${[lnSkyLink(c), c.winter && external(c.winter.map[1], `${esc(c.winter.map[0])} ↗`)].filter(Boolean).join(' · ')}</span></p><p class="pk-foot">${known ? `Clouds by ${external('https://open-meteo.com/', 'Open-Meteo ↗')} (CC BY 4.0) · ` : ''}Nobody can promise the lights</p></div>`,
     `Northern lights, ${c.name}`,
   );
 }
@@ -265,10 +265,7 @@ function lnReadyRow() {
   };
 }
 
-// ---------------------------------------------------------------- roads
-const wnRoads = (c, date) =>
-  Boolean(c?.wx?.roads && c.wx.storm?.kind === 'winter') &&
-  c.wx.storm.m.includes(Number(date.slice(5, 7)));
+// ---------------------------------------------------------------- swapping a day on the roads
 const wnAway = (c, d) => (d?.items || []).find((p) => hav(S.stays[c.id] || c, p) > 40);
 // A later day in the same city with nothing booked on it, one in town first; else another day out,
 // as roads shut one at a time: [n today, n then, date].
@@ -309,14 +306,6 @@ function wnSwap(city, n, m) {
     },
   });
 }
-// Today (or, the evening before, tomorrow) goes out of town on winter roads.
-function wnRoadHtml(c, d, date, eve = false) {
-  const p = !d?.to && wnRoads(c, date) && wnAway(c, d);
-  if (!p) return '';
-  const swap = !eve && wnSwapDay(c, date);
-  return `<div class="rd-line wn-road">${icon('car')}<span><b>${eve ? 'Tomorrow: check the roads' : 'Check the roads first'}</b><small>They can close with little warning</small><span class="wn-links">${external(c.wx.roads[1], `${esc(c.wx.roads[0])} ↗`)}${c.wx.warn ? external(c.wx.warn[1], 'Alerts ↗') : ''}${swap ? `<button type="button" class="inline-link" data-action="wn-swap" data-id="${c.id}" data-n="${swap[0]}" data-key="${swap[1]}">Swap with ${esc(lnDay(swap[2]).replace(/^T(?=o)/, 't'))}</button>` : ''}</span></span></div>`;
-}
-
 // ---------------------------------------------------------------- a rental car of your own
 const wnRents = (c) => S.wheels.includes(c.id);
 // Ready to go: days out of town where a car is one way and a tour the other. Asked once.

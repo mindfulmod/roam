@@ -1,0 +1,282 @@
+{
+  "_note": "Winter roads (src/winroads.js, docs/next-up.md). regions: one set of road rules. m: months to check the roads. map: the official live map, [name, https url], and call: its phone line. warn: official weather alerts. tire: law (true, or false where nothing is required), say (the rule in one line), note (what else to know), src (the official page it comes from), none (the official page that says no law asks for them, where src does not). shut: what is different here when a road closes, from the page in src. parks: Banff and Jasper, over Alberta (where: their name in a sentence). cities: the region each city is in, with its own words over the region's. Never say a road is open or safe. Recheck every rule each autumn.",
+  "checked": "Dec 2026",
+  "regions": {
+    "Alberta": {
+      "m": [10, 11, 12, 1, 2, 3, 4],
+      "map": ["511 Alberta", "https://511.alberta.ca/"],
+      "call": "511 in Alberta",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": false,
+        "say": "Not required by law, but ask for them",
+        "note": "Alberta advises four winter or all-weather tires.",
+        "none": [
+          "Alberta’s winter tire page",
+          "https://www.alberta.ca/system/files/custom_downloaded_images/tr-swh-winter-tires.pdf"
+        ],
+        "src": ["Alberta government", "https://www.alberta.ca/safer-winter-highways"]
+      }
+    },
+    "British Columbia": {
+      "m": [10, 11, 12, 1, 2, 3, 4],
+      "map": ["DriveBC", "https://www.drivebc.ca/"],
+      "call": "1-800-550-4997",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": true,
+        "say": "By law on most highways, October to April",
+        "note": "This mark, or M+S, with 3.5 mm of tread. Road signs show where. Some routes stop at 31 March.",
+        "src": [
+          "BC government",
+          "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes"
+        ]
+      }
+    },
+    "Manitoba": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["Manitoba 511", "https://www.manitoba511.ca/"],
+      "call": "511 in Manitoba",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": false,
+        "say": "Not required across Manitoba, but ask for them",
+        "src": [
+          "Transport Canada",
+          "https://tc.canada.ca/en/corporate-services/transparency/briefing-documents-transport-canada/20191120/winter-tires"
+        ]
+      },
+      "shut": {
+        "say": "Driving on a closed road is a $298 fine in Manitoba.",
+        "src": [
+          "Manitoba government",
+          "https://gov.mb.ca/mti/roadinfo/driving_on_closed_roads.html"
+        ]
+      }
+    },
+    "Nova Scotia": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["511 Nova Scotia", "https://511.novascotia.ca/"],
+      "call": "511 in Nova Scotia",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": false,
+        "say": "Not required across the province, but ask for them",
+        "note": "Nova Scotia calls them essential to safe winter driving.",
+        "none": [
+          "Transport Canada",
+          "https://tc.canada.ca/en/corporate-services/transparency/briefing-documents-transport-canada/20191120/winter-tires"
+        ],
+        "src": ["Nova Scotia government", "https://novascotia.ca/tran/winter/faq.asp"]
+      }
+    },
+    "Ontario": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["Ontario 511", "https://511on.ca/"],
+      "call": "511 in Ontario",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": false,
+        "say": "Not required across Ontario, but ask for them",
+        "note": "They can cut braking distance by up to a quarter.",
+        "none": [
+          "Transport Canada",
+          "https://tc.canada.ca/en/corporate-services/transparency/briefing-documents-transport-canada/20191120/winter-tires"
+        ],
+        "src": ["Ontario government", "https://www.ontario.ca/page/winter-driving"]
+      }
+    },
+    "Prince Edward Island": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["511 PEI", "https://511.gov.pe.ca/"],
+      "call": "511 on the island",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": false,
+        "say": "Not required across the island, but ask for them",
+        "note": "The province advises four matching ones, November to April.",
+        "none": [
+          "Transport Canada",
+          "https://tc.canada.ca/en/corporate-services/transparency/briefing-documents-transport-canada/20191120/winter-tires"
+        ],
+        "src": [
+          "PEI government",
+          "https://www.princeedwardisland.ca/en/information/transportation-and-infrastructure/winter-driving"
+        ]
+      }
+    },
+    "Québec": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["Québec 511", "https://www.quebec511.info/en/"],
+      "call": "511 in Québec",
+      "warn": ["Environment Canada", "https://weather.gc.ca/"],
+      "tire": {
+        "law": true,
+        "say": "By law, 1 December to 15 March",
+        "note": "On every car registered in Québec, rentals too. Renting in another province? Ask for them.",
+        "src": [
+          "Québec government",
+          "https://www.quebec.ca/en/transports/traffic-road-safety/winter-road-safety/requirements-for-winter-tires"
+        ]
+      }
+    },
+    "Finland": {
+      "m": [11, 12, 1, 2, 3],
+      "map": ["Road map", "https://liikennetilanne.fintraffic.fi/pulssi?lang=en"],
+      "warn": ["Finnish Meteorological Institute", "https://en.ilmatieteenlaitos.fi/warnings"],
+      "tire": {
+        "law": true,
+        "say": "By law in snow or ice, 1 November to 31 March",
+        "note": "Cars driven in from abroad too. Confirm them when you book.",
+        "src": ["Finnish police", "https://poliisi.fi/en/information-for-travellers"]
+      }
+    },
+    "Sweden": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["Road map (in Swedish)", "https://www.trafikverket.se/trafikinformation/vag"],
+      "call": "+46 771 921 921",
+      "warn": [
+        "SMHI",
+        "https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories"
+      ],
+      "tire": {
+        "law": true,
+        "say": "By law on wintry roads, 1 December to 31 March",
+        "note": "Snow, ice, slush or frost on any part of the road counts. Foreign cars too.",
+        "src": [
+          "Transportstyrelsen",
+          "https://www.transportstyrelsen.se/en/road/vehicles/winter-tyres/"
+        ]
+      }
+    },
+    "Iceland": {
+      "m": [10, 11, 12, 1, 2, 3, 4],
+      "map": ["Road map", "https://umferdin.is/en"],
+      "warn": ["Icelandic Met Office", "https://en.vedur.is/"],
+      "tire": {
+        "law": false,
+        "say": "Essential in winter, so ask for them",
+        "src": ["SafeTravel", "https://safetravel.is/driving/winter-driving/"]
+      },
+      "shut": {
+        "say": "Iceland is strict about closed mountain roads, with heavy fines.",
+        "src": [
+          "Icelandic Road Administration",
+          "https://www.vegagerdin.is/en/home/exploring-iceland/driving-safely-in-iceland"
+        ]
+      }
+    },
+    "Norway": {
+      "m": [11, 12, 1, 2, 3, 4],
+      "map": ["Road map", "https://dit.vegvesen.no/"],
+      "warn": ["Weather warnings (Meteoalarm)", "https://www.meteoalarm.org/"],
+      "tire": {
+        "law": true,
+        "say": "By law whenever the road needs the grip",
+        "note": "Chains count too. Summer tires can’t be used on winter roads.",
+        "src": [
+          "Statens vegvesen",
+          "https://www.vegvesen.no/en/vehicles/own-and-maintain/tyre-requirements/"
+        ]
+      },
+      "shut": {
+        "say": "Led across behind a snowplough? Hazard lights on, keep the car ahead in sight, never turn back.",
+        "src": [
+          "Statens vegvesen",
+          "https://www.vegvesen.no/en/traffic-information/traffic-safety/how-to-drive-in-a-convoy/?lang=en"
+        ]
+      }
+    }
+  },
+  "parks": {
+    "where": "the mountain parks",
+    "tire": {
+      "law": true,
+      "say": "By law on the Icefields Parkway, 1 November to 31 March",
+      "note": "Or chains. Highway 93 South too, and either road whenever it has snow or ice.",
+      "src": [
+        "Parks Canada",
+        "https://parks.canada.ca/pn-np/ab/banff/securite-safety/conduite-driving"
+      ]
+    },
+    "tip": "Icefields Parkway: fill up first. No fuel and no phone signal on the way in winter.",
+    "shut": {
+      "say": "Parkway closed? Highway 2 is the way round with the most services. Check it first.",
+      "src": [
+        "Parks Canada",
+        "https://parks.canada.ca/pn-np/ab/jasper/activ/experience/hiver-winter/pcghiver-ipwinter/pcg-securite-safety-ip"
+      ]
+    }
+  },
+  "cities": {
+    "banff": { "in": "Alberta", "park": true },
+    "jasper": { "in": "Alberta", "park": true },
+    "drumheller": { "in": "Alberta" },
+    "tofino": { "in": "British Columbia" },
+    "vancouver": {
+      "in": "British Columbia",
+      "tire": {
+        "law": true,
+        "say": "Not in town, but by law on most highways beyond",
+        "note": "To Whistler from 1 October to 31 March: this mark, or M+S, with 3.5 mm of tread.",
+        "src": [
+          "RCMP",
+          "https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31"
+        ]
+      }
+    },
+    "victoria": {
+      "in": "British Columbia",
+      "tire": {
+        "law": true,
+        "say": "Not in town, but by law on the Malahat and most highways beyond",
+        "note": "From 1 October: this mark, or M+S, with 3.5 mm of tread. Road signs show where.",
+        "src": [
+          "BC government",
+          "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes"
+        ]
+      }
+    },
+    "whistler": {
+      "in": "British Columbia",
+      "tire": {
+        "law": true,
+        "say": "By law on the Sea to Sky, 1 October to 31 March",
+        "note": "Or chains. This mark, or M+S, with 3.5 mm of tread.",
+        "src": [
+          "RCMP",
+          "https://rcmp.ca/en/bc/squamish/news/2025/10/winter-tires-or-chains-are-required-sea-sky-highway-october-1st-march-31"
+        ]
+      }
+    },
+    "gimli": { "in": "Manitoba" },
+    "halifax": { "in": "Nova Scotia" },
+    "lunenburg": { "in": "Nova Scotia" },
+    "wolfville": { "in": "Nova Scotia" },
+    "huntsville-algonquin": { "in": "Ontario" },
+    "kingston-ontario": { "in": "Ontario" },
+    "niagara-falls": { "in": "Ontario" },
+    "niagara-on-the-lake": { "in": "Ontario" },
+    "ottawa": { "in": "Ontario" },
+    "prince-edward-county": { "in": "Ontario" },
+    "stratford-ontario": { "in": "Ontario" },
+    "tobermory": { "in": "Ontario" },
+    "toronto": { "in": "Ontario" },
+    "charlottetown": { "in": "Prince Edward Island" },
+    "mont-tremblant": { "in": "Québec" },
+    "montreal": { "in": "Québec" },
+    "quebec-city": { "in": "Québec" },
+    "helsinki": { "in": "Finland" },
+    "rovaniemi": {
+      "in": "Finland",
+      "m": [10, 11, 12, 1, 2, 3, 4],
+      "tip": "Reindeer on the road? Slow to a stop and let them pass."
+    },
+    "stockholm": { "in": "Sweden" },
+    "reykjavik": { "in": "Iceland" },
+    "bergen": { "in": "Norway" },
+    "oslo": { "in": "Norway" },
+    "lofoten": { "in": "Norway", "m": [10, 11, 12, 1, 2, 3, 4] },
+    "tromso": { "in": "Norway", "m": [10, 11, 12, 1, 2, 3, 4] }
+  }
+}

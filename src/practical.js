@@ -359,7 +359,16 @@ function prTiles(c) {
   // LGBTQ+ travellers (src/lgbtq.js): how open you can be, hands, one bed, apps, the law.
   add('lgbtq', 'eat', 'LGBTQ+ travellers', lgbtqHtml(c), lqFact(c), icon('heart'));
   // Driving here (src/drive.js): the side of the road, the licence, whether a car helps.
-  add('drive', 'days', 'Driving', driveHtml(c), dvFact(c), icon('car'));
+  // At home only the winter part is news (src/winroads.js).
+  const dv = driveHtml(c);
+  add(
+    'drive',
+    'days',
+    dv ? 'Driving' : 'Winter roads',
+    dv + winroadsHtml(c),
+    dv ? dvFact(c) : wrFact(c),
+    icon(dv ? 'car' : 'snow'),
+  );
   add(
     'loo',
     'days',

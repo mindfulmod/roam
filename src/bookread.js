@@ -1,6 +1,6 @@
 // Reads the text of a pasted booking (src/booking.js) into tickets, by rules and on this phone: see
-// there for what it must never do. Nothing here is needed until something is pasted, so it comes
-// with the scripts a city does not wait for (OWN_FILES in scripts/app-files.mjs).
+// there for what it must never do. Nothing here is needed until something is pasted, so it is
+// fetched then, with the keepsake's file (KEEP_SRC in scripts/build.mjs, keepsakeLoad in src/wrapup.js).
 
 // Weekdays, Sunday first.
 const CF_DAYS = [
