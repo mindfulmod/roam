@@ -22,12 +22,6 @@ const PB_ITEMS = [
 ];
 const PB_NONE = 'Find My, a second card, a paper copy';
 const PB_DONE = 'Your plan B is ready';
-// Global Affairs Canada's Emergency Watch and Response Centre (travel.gc.ca/emergency).
-const PB_CANADA = {
-  tel: '+1 613 996 8885',
-  sms: '+1 613 686 3658',
-  mail: 'SOS@international.gc.ca',
-};
 
 function pbList() {
   return PB_ITEMS.map(([id, ico, title, note, due]) => ({
@@ -62,30 +56,3 @@ function pbReadyRow() {
     auto: done === list.length,
   };
 }
-
-// Each trip city once, in order, with its first and last date when the trip has a start date.
-function pbStops() {
-  const dates = typeof rdDates === 'function' ? rdDates() : null,
-    out = [];
-  if (!dates) {
-    for (const id of S.trip) if (C[id] && out.at(-1)?.c.id !== id) out.push({ c: C[id] });
-    return out;
-  }
-  rdDayList().forEach((d, i) => {
-    const day = new Date(dates.first + 'T12:00:00Z');
-    day.setUTCDate(day.getUTCDate() + i);
-    const iso = day.toISOString().slice(0, 10),
-      c = d.to || d.city,
-      last = out.at(-1);
-    if (last && last.c.id === c.id) last.to = iso;
-    else out.push({ c, from: iso, to: iso });
-  });
-  return out;
-}
-
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-action^="pb-"]');
-  if (!b) return;
-  if (b.dataset.action === 'pb-paper') ownDone && pbPaper();
-  else if (b.dataset.action === 'pb-print') ownDone && pbPrint();
-});

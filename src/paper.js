@@ -100,8 +100,33 @@ async function ppPrintTrip() {
   window.print();
 }
 
-// ---------------------------------------------------------------- if my phone is lost
-// The paper copy that the Plan B row makes (src/planb.js).
+// ---- If you lose your phone: the paper copy (its row is in src/planb.js)
+// Global Affairs Canada's Emergency Watch and Response Centre (travel.gc.ca/emergency).
+const PB_CANADA = {
+  tel: '+1 613 996 8885',
+  sms: '+1 613 686 3658',
+  mail: 'SOS@international.gc.ca',
+};
+// Each trip city once, in order, with its first and last date when the trip has a start date.
+function pbStops() {
+  const dates = typeof rdDates === 'function' ? rdDates() : null,
+    out = [];
+  if (!dates) {
+    for (const id of S.trip) if (C[id] && out.at(-1)?.c.id !== id) out.push({ c: C[id] });
+    return out;
+  }
+  rdDayList().forEach((d, i) => {
+    const day = new Date(dates.first + 'T12:00:00Z');
+    day.setUTCDate(day.getUTCDate() + i);
+    const iso = day.toISOString().slice(0, 10),
+      c = d.to || d.city,
+      last = out.at(-1);
+    if (last && last.c.id === c.id) last.to = iso;
+    else out.push({ c, from: iso, to: iso });
+  });
+  return out;
+}
+
 const pbDay = (iso) =>
   dateGB(new Date(iso + 'T12:00:00Z'), {
     weekday: 'short',
@@ -154,3 +179,10 @@ function pbPrint() {
   window.addEventListener('afterprint', done);
   window.print();
 }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action^="pb-"]');
+  if (!b) return;
+  if (b.dataset.action === 'pb-paper') pbPaper();
+  else if (b.dataset.action === 'pb-print') pbPrint();
+});
