@@ -301,7 +301,7 @@ document.addEventListener('click', async (e) => {
       x.setAttribute('aria-pressed', on);
     });
     if (k === 'low')
-      loadOwn().then(
+      loadTap().then(
         () => showModal(hmComfortHtml(b.dataset.id), 'Go easy today'),
         () => toast('Go gently today.'),
       );

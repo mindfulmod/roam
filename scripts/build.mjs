@@ -13,6 +13,7 @@ import {
   CORE_FILES,
   TOWN_FILES,
   OWN_FILES,
+  TAP_FILES,
   LATE_FILES,
 } from './app-files.mjs';
 import { feelPics } from './feel-pics.mjs';
@@ -1050,7 +1051,7 @@ const CSS_FILES = [
   ['src/planstart.css', 'late'],
   ['src/country.css', 'town'],
   ['src/weekend.css', 'town'],
-  ['src/whereto.css', 'own'],
+  ['src/whereto.css', 'tap'],
   ['src/bookwhen.css', 'town'],
   ['src/tripfit.css', 'town'],
   ['src/wrapup.css', 'late'],
@@ -1065,7 +1066,7 @@ const CSS_FILES = [
   ['src/insure.css', 'town'],
   ['src/athome.css', 'town'],
   ['src/food.css', 'town'],
-  ['src/menu.css', 'own'],
+  ['src/menu.css', 'tap'],
   ['src/safe.css', 'town'],
   ['src/fair.css', 'town'],
   ['src/manners.css', 'town'],
@@ -1089,7 +1090,7 @@ const CSS_FILES = [
   ['src/planb.css', 'town'],
   ['src/paper.css', 'late'],
   ['src/tickets.css', 'town'],
-  ['src/bigview.css', 'town'],
+  ['src/bigview.css', 'tap'],
   ['src/keep.css', 'town'],
   ['src/advice.css', 'town'],
   ['src/journey.css', 'town'],
@@ -1131,7 +1132,7 @@ const CSS_FILES = [
   ['src/delay.css', 'town'],
   ['src/saved.css', 'own'],
   ['src/compare.css', 'town'],
-  ['src/duel.css', 'own'],
+  ['src/duel.css', 'tap'],
   ['src/practical.css', 'town'],
   ['src/calendar.css', 'late'],
   ['src/pasttrips.css', 'late'],
@@ -1321,9 +1322,10 @@ const lateConsts = {
     `const BEACH = ${JSON.stringify({ ...beach, about: undefined })};`,
   ],
   own: [],
+  tap: [],
 };
 // Hosted build: the feature files the home page does not use are scripts of their own, loaded with
-// the rest of the data (three of them: scripts/app-files.mjs says which holds what). Until one runs,
+// the rest of the data (four of them: scripts/app-files.mjs says which holds what). Until one runs,
 // each of its functions is a stand-in that does nothing, and once it has run, the stand-in passes
 // calls on to the real one (a function kept from earlier, such as an event handler, still reaches
 // it). Each page waits for the scripts it draws with, so the stand-ins only ever meet calls like
@@ -1345,8 +1347,9 @@ const lateScripts = await Promise.all([
   lateScript('late', CORE_FILES),
   lateScript('town', TOWN_FILES),
   lateScript('own', OWN_FILES),
+  lateScript('tap', TAP_FILES),
 ]);
-const [lateFile, townFile, ownFile] = lateScripts.map(([name]) => name);
+const [lateFile, townFile, ownFile, tapFile] = lateScripts.map(([name]) => name);
 const lateNames = [
   ...new Set(
     (await Promise.all(LATE_FILES.map(read))).flatMap((t) =>
@@ -1368,6 +1371,7 @@ const js = [
   `const LATE_FILE = ${JSON.stringify(lateFile)};`,
   `const TOWN_FILE = ${JSON.stringify(townFile)};`,
   `const OWN_FILE = ${JSON.stringify(ownFile)};`,
+  `const TAP_FILE = ${JSON.stringify(tapFile)};`,
   `const LAND = ${JSON.stringify(LAND)};`,
   // Single file: the late files' tables live with the rest (hosted: at the top of their script).
   ...(single ? Object.values(lateConsts).flat() : []),
@@ -1536,6 +1540,7 @@ if (single) {
     lateFile,
     townFile,
     ownFile,
+    tapFile,
     skyFile,
     keepFile,
     'manifest.webmanifest',

@@ -564,7 +564,7 @@ function wishChairOn() {
 }
 // The ask becomes the answers on Help me choose; what was not said goes back to open.
 function askGo(ask) {
-  if (ask.surprise) return chooseSurprise();
+  if (ask.surprise) return withTap(chooseSurprise);
   const b = B();
   wishSlow = ask.ideas.some((k) => k === 'parents' || k === 'reunion');
   if (ask.ideas.includes('chair')) wishChairOn();

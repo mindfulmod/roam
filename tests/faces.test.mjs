@@ -27,6 +27,7 @@ const faceShows = (page, sel) =>
 test('every part of every avatar draws, and a code that is not one never does', async () => {
   const page = await openApp(browser, origin, { hash: '#/me' });
   await page.waitForSelector('.fc-mine');
+  await page.waitForFunction(() => tapDone);
   const bad = await page.evaluate(() => {
     const out = [];
     for (const [kind, parts] of Object.entries(FC_PARTS))

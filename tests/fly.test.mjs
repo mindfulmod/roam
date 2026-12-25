@@ -119,7 +119,7 @@ test('after-midnight take-off: times before midnight say which night', async () 
     TRIP,
     "localStorage.setItem('tr-flyout:2027-07-10:tokyo', '00:40')",
   );
-  await page.waitForFunction(() => ownDone); // the sheet comes with the last script
+  await page.waitForFunction(() => tapDone); // the sheet comes with the last script
   await page.evaluate(() => flOpen('out', 'tokyo', '', '2027-07-10'));
   let text = await page.textContent('.fl-sheet');
   assert.match(text, /By 9:40\spm, the night before/);

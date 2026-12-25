@@ -60,6 +60,7 @@ const [app] = await lint('script', {
   LATE_FILE: 'readonly',
   TOWN_FILE: 'readonly',
   OWN_FILE: 'readonly',
+  TAP_FILE: 'readonly',
   LAND: 'readonly',
   LAND_FROM: 'readonly',
   LAND_INK: 'readonly',

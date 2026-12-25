@@ -30,7 +30,7 @@ async function phone(iso, { state = PLAN, hash = '#/trip', tz = 'America/Toronto
   await page.clock.install({ time: new Date(iso) });
   await page.reload();
   await drawn(page);
-  await page.waitForFunction(() => typeof ownDone !== 'undefined' && moreDone && ownDone);
+  await page.waitForFunction(() => typeof tapDone !== 'undefined' && moreDone && tapDone);
   return page;
 }
 const there = (iso, more = {}) => phone(iso, { tz: 'Asia/Singapore', ...more });

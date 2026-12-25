@@ -25,7 +25,7 @@ const TRIP = {
 async function ready(page) {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
-  await page.waitForFunction(() => ownDone);
+  await page.waitForFunction(() => tapDone);
   return page;
 }
 const sheet = (page) => page.textContent('.dl-sheet');
@@ -90,6 +90,7 @@ test('help card: Paris home to Toronto shows EU (long flight, €600) and Canada
 
 test('rules by route: UK short hop, US refunds, a flight inside Japan', async () => {
   const page = await ready(await openApp(browser, origin, { state: HOME, hash: '#/' }));
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => dlOpen('flight', 'london', 'paris'));
   let text = await sheet(page);
   assert.match(text, /UK rules/);

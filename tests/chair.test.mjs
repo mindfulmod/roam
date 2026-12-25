@@ -151,6 +151,7 @@ test('Bangkok, Taipei, Istanbul: what no official page confirms is said, and the
 
 test('Say it: a way in with no steps leads, in the big view too', async () => {
   const page = await open(TRIP, '#/city/paris', '2027-02-01T10:00:00-05:00');
+  await page.waitForFunction(() => tapDone);
   const first = await page.evaluate(
     () =>
       sayCards(
@@ -159,6 +160,7 @@ test('Say it: a way in with no steps leads, in the big view too', async () => {
       ).split('</b>')[0],
   );
   assert.match(first, /Y a-t-il une entrée sans marches/);
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => sayShow('paris', 'fr:step'));
   assert.match(await page.locator('.say-big').textContent(), /A way in with no steps\?/);
   assert.deepEqual(page.errors, []);

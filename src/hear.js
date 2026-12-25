@@ -261,7 +261,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-action="hr-say"], [data-action="nu-done"]');
   if (!b) return;
   if (hrLines) hrStop();
-  else if (b.dataset.action === 'hr-say') hrStart();
+  else if (b.dataset.action === 'hr-say') withTap(hrStart);
 });
 window.addEventListener('hashchange', hrStop);
 window.addEventListener('pagehide', hrStop);
