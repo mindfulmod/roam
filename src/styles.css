@@ -4602,10 +4602,6 @@ small.rankwhy {
     max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 120px);
     overflow: hidden;
   }
-  /* In a city, World and City guide have a row of their own: the open list starts under it. */
-  .map-citybar:not(:empty) ~ .map-sheet {
-    max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 172px);
-  }
   .mapaside.has-card .map-sheet {
     display: none;
   }
@@ -6146,78 +6142,6 @@ a.fact b {
   :root:not([data-theme='light']) .bestpill {
     color: var(--k-aba094-t);
   }
-}
-
-/* A year of trip prices on the city page. */
-.yearstrip {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  border-image: var(--row-t);
-}
-.yearstrip-head strong {
-  display: block;
-  font-size: 14px;
-}
-.yearstrip-head small,
-.yearstrip-key {
-  color: var(--muted);
-  font-size: 13px;
-}
-.ybars {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 4px;
-  height: 84px;
-  margin: 10px 0 4px;
-  align-items: end;
-}
-.ybar {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: stretch;
-  gap: 3px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: var(--muted);
-}
-.ybar i {
-  display: block;
-  border-radius: 5px 5px 2px 2px;
-  background: var(--line);
-  min-height: 8px;
-  transition: background 0.15s;
-}
-.ybar.best i {
-  background: color-mix(in srgb, var(--teal) 55%, var(--line));
-}
-.ybar.active i {
-  background: var(--orange);
-}
-.ybar span {
-  font-size: 13px;
-  text-align: center;
-  line-height: 1;
-  height: 13px;
-}
-.ybar.active span {
-  color: var(--ink);
-  font-weight: 700;
-}
-.ybar:hover i {
-  filter: brightness(1.08);
-}
-.yearstrip-key i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--teal) 55%, var(--line));
-  vertical-align: -1px;
 }
 
 /* Hand-off to live search. */
@@ -8783,77 +8707,6 @@ a.srcchip:hover {
 .daydots i.on {
   background: var(--teal-fill);
 }
-.cityglance .yearstrip {
-  border: 1px solid var(--line);
-  border-image: var(--edge-plate);
-  border-radius: var(--r-plate);
-  background: var(--k-fff-s);
-  padding: 14px;
-  margin-top: 10px;
-}
-.yearstrip-head strong {
-  font-size: 15px;
-}
-.yearstrip-head small,
-.yearstrip-key {
-  font-size: 13px;
-}
-.ybars {
-  height: 104px;
-}
-.ybar em {
-  height: 16px;
-  display: flex;
-  justify-content: center;
-  color: var(--k-d99a2b-t);
-}
-.ybar em .icon {
-  width: 14px;
-  height: 14px;
-}
-.ybar span {
-  font-size: 13px;
-  height: 15px;
-}
-.ybar.s-L i,
-.yearstrip-key i.s-L {
-  /* Quiet months: a soft ink tint, so the bars still show on the dark theme's charcoal. */
-  background: color-mix(in srgb, var(--ink) 22%, transparent);
-}
-.ybar.s-S i,
-.yearstrip-key i.s-S {
-  background: var(--k-a9a096-s);
-}
-.ybar.s-H i,
-.yearstrip-key i.s-H {
-  background: var(--k-eea77f-s);
-}
-.ybar.s-P i,
-.yearstrip-key i.s-P {
-  background: var(--k-d9634a-s);
-}
-.ybar.active i {
-  outline: 3px solid var(--ink);
-  outline-offset: 1px;
-}
-.yearstrip-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: center;
-  margin-top: 8px;
-  color: var(--muted);
-}
-.yearstrip-key span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.yearstrip-key .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--k-d99a2b-t);
-}
 .cmpbar:not([hidden]) {
   position: fixed;
   left: 50%;
@@ -9804,8 +9657,8 @@ img.photo {
 }
 
 /* ==========================================================================
-   Shorter city page on phones (2026-11-28): days, daily cost and When to go
-   share one card with shorter bars, and Trip cost + Your stay are two small
+   Shorter city page on phones (2026-11-28): days, flight and daily cost
+   share one card, and Trip cost + Your stay are two small
    buttons side by side, so the Sights tab arrives sooner.
    ========================================================================== */
 .city-prompts {
@@ -9858,7 +9711,7 @@ img.photo {
     border-image: var(--edge-card);
     border-radius: var(--r-card);
     background: var(--k-fff-s);
-    padding: 4px 0 12px;
+    padding: 4px 0;
     margin: 14px 0;
   }
   .cityglance .glance {
@@ -9880,6 +9733,10 @@ img.photo {
     font-size: 13px;
     margin-bottom: 4px;
   }
+  /* Without its small picture each label stays on one line. */
+  .cityglance .g-tile label .icon {
+    display: none;
+  }
   .cityglance .g-tile small {
     margin-top: 2px;
     font-size: 13px;
@@ -9890,36 +9747,6 @@ img.photo {
   .cityglance .daydots i {
     width: 9px;
     height: 9px;
-  }
-  .cityglance .yearstrip {
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-image: var(--row-t);
-    border-radius: 0;
-    background: transparent;
-    margin: 8px 0 0;
-    padding: 12px 14px 0;
-  }
-  .cityglance .yearstrip-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .cityglance .yearstrip-head small {
-    font-size: 13px;
-    text-align: right;
-  }
-  .cityglance .ybars {
-    height: 72px;
-  }
-  .cityglance .yearstrip-key {
-    font-size: 13px;
-    gap: 2px 9px;
-  }
-  .cityglance .yearstrip-key .icon {
-    width: 12px;
-    height: 12px;
   }
   .cityhero {
     min-height: 300px;
@@ -10230,12 +10057,6 @@ details.unfit > p.muted {
   color: var(--muted);
   font-weight: 400;
 }
-.season-events {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.season-events .icon,
 .season-tip .icon {
   flex: none;
 }
@@ -10557,17 +10378,6 @@ img.tl-photo,
   }
 }
 
-/* Map: one city on the map. A way back out to the world and the city's full guide. */
-.map-citybar:empty {
-  display: none;
-}
-.map-citybar {
-  display: flex;
-  gap: 8px;
-  margin: 10px 0 0;
-  order: 5;
-  flex-basis: 100%;
-}
 .mcb-back,
 .mcb-city {
   display: inline-flex;
@@ -10610,12 +10420,6 @@ img.tl-photo,
   opacity: 0.92;
 }
 @media (max-width: 760px) {
-  .mapaside > .map-citybar {
-    grid-row: 3;
-    grid-column: 1 / span 2;
-    align-self: start;
-    margin: 0;
-  }
   .mcb-back,
   .mcb-city {
     border-color: transparent;

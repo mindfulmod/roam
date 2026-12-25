@@ -41,6 +41,7 @@ export const FEATURE_FILES = [
   'src/moves.js',
   'src/seasons.js',
   'src/skyline.js',
+  'src/year.js',
   'src/keepsake.js',
   'src/postcard.js',
   'src/guide.js',

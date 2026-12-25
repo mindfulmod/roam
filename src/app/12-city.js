@@ -175,13 +175,6 @@ function cityEvents(c) {
     )
     .join('')}</ul><small class="muted">Dates shift a little each year.</small></section>`;
 }
-// On the Sights tab: one line naming what is on in the chosen month.
-function monthEventsNote(c) {
-  const m = budgetMonth(),
-    ev = m ? eventsIn(c, m) : [];
-  if (!ev.length) return '';
-  return `<div class="info-note season-events">${icon('sun')}<span><strong>On in ${MONTHS[m - 1]}:</strong> ${ev.map((e) => esc(e.name)).join(' · ')}. <a href="#/city/${c.id}?tab=arrival&card=events">Festivals and seasons</a></span></div>`;
-}
 function seasonTips(p) {
   const m = budgetMonth();
   return (p.seasonal || [])
@@ -200,7 +193,7 @@ const CITY_TABS = [
   ['sources', 'Sources'],
 ];
 // On a phone the section tabs sit a long scroll down, under the city's glance cards. A copy
-// rides under the top bar from the moment the cover scrolls away, so a first-time visitor sees
+// rides under the top bar from the moment the city's name scrolls away, so a first-time visitor sees
 // Food, Shopping and Practical exist; a tap goes straight to that list. It steps aside once the
 // real tabs reach the top (they stick there themselves).
 let cityJump = false;
@@ -226,14 +219,14 @@ function toggleCityIntro(b, id) {
 }
 function cityJumpWatch() {
   const bar = $('.city-jump'),
-    hero = $('.cityhero'),
+    name = $('.cityhero h1'),
     tabs = $('.citytabs');
-  if (!bar || !hero || !tabs) return;
+  if (!bar || !name || !tabs) return;
   // Gone as soon as the real tabs are on screen (clear of the bar at the foot), so there are
   // never two rows of the same tabs.
   const top = parseFloat(getComputedStyle(tabs).top) || 0;
   const show =
-    hero.getBoundingClientRect().bottom < top &&
+    name.getBoundingClientRect().bottom < top &&
     tabs.getBoundingClientRect().top > Math.max(top + 46, innerHeight - 130);
   if (bar.hidden === show) bar.hidden = !show;
 }
@@ -256,7 +249,7 @@ function cityTabHtml(c, tab) {
         ['all', 'Everything'],
         ['saved', 'Saved'],
       ];
-  return `${tab === 'places' ? `<div id="month-events">${monthEventsNote(c)}</div>` : ''}<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
+  return `<div class="placetools"><div class="searchrow"><div class="searchbox">${icon('search')}<input id="place-search" type="search" placeholder="Search ${esc(c.name)}" aria-label="Search places in this city" value="${esc(placeQuery)}"></div><span id="filter-btn">${filterButton()}</span></div><div class="chips">${chips
     .map(
       ([k, t]) =>
         `<button class="chip ${cityFilter === k ? 'active' : ''}" data-action="city-filter" data-id="${k}">${t}</button>`,
@@ -368,7 +361,7 @@ function skylineLoad() {
   skyScript.onerror = () => {
     skyScript.remove();
     skyScript = null;
-    $$('.skyline-strip[data-sky]').forEach((f) => f.remove());
+    $$('.skyline-strip[data-sky], .yr-wait').forEach((f) => f.remove());
     done();
   };
   document.head.append(skyScript);
@@ -459,11 +452,15 @@ function citySkyline(c, month = skyMonth(c), say = false) {
     title = `${esc(c.name)} skyline${se ? ` in ${name}${se.word ? `, ${se.word.toLowerCase()}` : ''}` : ''}, drawn for Tandem Roads`;
   return `<figure class="skyline-strip">${say && se ? `<figcaption class="sk-when" aria-hidden="true">${name}${se.word ? ` · ${se.word}` : ''}</figcaption>` : ''}${skylineSvg(c.id, c.skyline, title, se)}</figure>`;
 }
-// A tapped month (cityMonthChanged in src/budget.js) redraws the strip in place; "Any time" goes back.
+// The city's whole year with its skyline (src/year.js, in the same file as the drawing). Until that
+// file is in, its place is kept, so the page below doesn't move.
+const cityYearHtml = (c, low = false) =>
+  typeof yearHtml === 'function'
+    ? yearHtml(c, low)
+    : `<div class="yr-wait" data-id="${c.id}"${low ? ' data-low="1"' : ''}></div>`;
+// A month picked on the page (cityMonthChanged in src/budget.js) wins; "Any time" goes back.
 function skyMonthTapped(c) {
   skyTap = budgetMonth() ? { id: c.id, m: budgetMonth() } : null;
-  const strip = $('.cityherotext .skyline-strip');
-  if (strip) strip.outerHTML = citySkyline(c, skyMonth(c), true);
 }
 // The city page's way back names the page you came from (your trip, Saved, the map, another
 // city...), not "Compare destinations" whatever the way in. Opened straight from a link: Explore.
@@ -543,7 +540,7 @@ function renderCity(id, tab = 'places') {
     walkHere = typeof jnStartsHere === 'function' && jnStartsHere(c),
     glance = `<div class="city-mid"><div class="city-mid-main">${cityGlance(c)}</div><div class="city-mid-side">${here ? '' : guideStamps(c)}${cityPrompts(c)}</div></div>`;
   $('#app').innerHTML =
-    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext">${landHtml([c.country])}<div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${citySkyline(c, skyMonth(c), true)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
+    `<div class="wrap citypage"><div class="backline">${cityBackLink(id)}<div class="actions">${cityAdd(id, false, true)}<a class="btn ghost small" href="#/map/${id}">${icon('map')} City map</a></div></div>${(typeof adHtml === 'function' && adHtml(c)) || ''}<section class="cityhero${heroOpen === id ? ' open' : ''}">${photoTag(c.id, '', false)}<span class="hero-credit">${photoCredit(c.id)}</span><div class="cityherotext">${landHtml([c.country])}<div class="eyebrow">${CITIES.some((x) => x !== c && x.country === c.country) ? `<a class="ch-country" href="#/country/${countrySlug(c.country)}">${esc(c.country)}</a>` : esc(c.country)} · ${esc(c.region)}</div><h1>${esc(c.name)}</h1>${localName(c)}${cityIntro(c)}${cityFeels(c)}${here ? citySkyline(c, skyMonth(c), true) : cityYearHtml(c)}</div></section>${(typeof ptCityHtml === 'function' && ptCityHtml(id)) || ''}${walkHere ? doors : ''}${cityJumpHtml(id, tab)}${cityPhotos(c)}${cityTopFive(c)}${here ? guideStamps(c) + spots : glance}<div class="citytabs">${[
       ['places', 'Sights'],
       ['food', 'Food'],
       ['shop', 'Shopping'],
@@ -556,7 +553,7 @@ function renderCity(id, tab = 'places') {
       )
       .join(
         '',
-      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${here ? glance : spots}${here ? '' : cpSuggest(c)}${moreLikeThis(c)}${here ? cpSuggest(c) : ''}${walkHere ? '' : doors}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
+      )}</div>${parkNotice(c)}${cityTabHtml(c, tab)}${here ? glance + cityYearHtml(c, true) : spots}${here ? '' : cpSuggest(c)}${moreLikeThis(c)}${here ? cpSuggest(c) : ''}${walkHere ? '' : doors}${alsoFromHere(c)}<div class="resourcebox"><h3>${icon('book')}Your notes for ${esc(c.name)}</h3><div class="field"><textarea data-note="${id}" placeholder="Reservation times, a local tip, reminders…" aria-label="Notes for ${esc(c.name)}">${esc(S.notes[id] || '')}</textarea></div><small class="muted">Your stay and notes are saved in this browser and included in trip backups.</small></div>${footer()}</div>`;
   qgAfterRender();
   wsAfterRender();
   cityJumpWatch();
