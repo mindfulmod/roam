@@ -67,6 +67,7 @@ export const FEATURE_FILES = [
   'src/help.js',
   'src/insure.js',
   'src/athome.js',
+  'src/comfort.js',
   'src/safe.js',
   'src/fair.js',
   'src/manners.js',
@@ -201,7 +202,6 @@ export const CORE_FILES = [
   'src/cldays.js',
   'src/pasttrips.js',
   'src/wrapup.js',
-  'src/moves.js',
   'src/posters.js',
   'src/ready.js',
   'src/safari.js',
@@ -231,6 +231,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/moves.js',
   'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
@@ -307,6 +308,7 @@ export const TOWN_FILES = [
   'src/practical.js',
 ];
 export const OWN_FILES = [
+  'src/comfort.js',
   'src/calendar.js',
   'src/calsheet.js',
   'src/story.js',
