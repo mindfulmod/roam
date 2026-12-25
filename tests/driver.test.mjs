@@ -78,6 +78,7 @@ test('the card fills a small phone, the name as big as fits, words never cut', a
       viewport: { width: 320, height: 568 },
     });
     await page.waitForFunction((x) => typeof openPlace === 'function' && P[x], id);
+    await page.waitForFunction(() => tapDone);
     await page.evaluate((x) => sayHere(x), id);
     const r = await page.evaluate(() => {
       const m = $('.modal').getBoundingClientRect(),
@@ -102,6 +103,7 @@ test('the card fills a small phone, the name as big as fits, words never cut', a
 test('Play says the name in its own tongue, then the ask; no voice, no Play', async () => {
   const page = await openApp(browser, origin, { state: {}, hash: '#/city/jerusalem' });
   await page.waitForFunction(() => typeof openPlace === 'function' && P['jerusalem-western-wall']);
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => sayHere('jerusalem-western-wall'));
   await page.waitForSelector('.say-driver');
   assert.equal(await page.$('.say-driver [data-action="say-here-play"]'), null);
@@ -110,6 +112,7 @@ test('Play says the name in its own tongue, then the ask; no voice, no Play', as
     await page.evaluate(() => getComputedStyle($('.say-driver .say-huge')).direction),
     'rtl',
   );
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => {
     window.said = [];
     window.SpeechSynthesisUtterance = class {

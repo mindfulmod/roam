@@ -197,7 +197,7 @@ function rmFact(c) {
 const rmTripCities = () => [...new Set(S.trip)].map((id) => C[id]).filter((c) => c && rmInfo(c));
 
 function rmReadyRow() {
-  const all = rmTripCities();
+  const all = rmTripCities().filter((c) => !ltOpenStop(c.id));
   if (!all.length) return null;
   const set = all.filter((c) => rmDoor(c.id)),
     taxed = all.filter((c) => rmInfo(c).tax);
@@ -207,12 +207,15 @@ function rmReadyRow() {
       : taxed.length
         ? `City tax in ${listNames(taxed.slice(0, 2).map((c) => c.name))}${taxed.length > 2 ? ` +${taxed.length - 2}` : ''}`
         : 'Message each stay your arrival time';
-  const more = `<ul class="ez-rows rm-ready">${all
+  // The same hours everywhere are said once, above the cities.
+  const hours = (c) => `In ${rmHour(rmInfo(c).in)} · out ${rmHour(rmInfo(c).out)}`,
+    same = all.length > 1 && new Set(all.map(hours)).size === 1;
+  const more = `${same ? `<p class="rm-tip">${icon('clock')}<span>${esc(hours(all[0]))}, in every city</span></p>` : ''}<ul class="ez-rows rm-ready">${all
     .map((c) => {
       const x = rmInfo(c),
         tax = rmTax(x),
         has = rmDoor(c.id);
-      return `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc([`In ${rmHour(x.in)} · out ${rmHour(x.out)}`, tax && x.tax !== 1 ? tax[0] : ''].filter(Boolean).join(' · '))}</small></span><button class="inline-link" data-action="rm-door" data-id="${c.id}">${icon(has ? 'check' : 'plus')} Door notes</button></li>`;
+      return `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc([!same && hours(c), tax && x.tax !== 1 ? tax[0] : ''].filter(Boolean).join(' · '))}</small></span><button class="inline-link" data-action="rm-door" data-id="${c.id}">${icon(has ? 'check' : 'plus')} Door notes</button></li>`;
     })
     .join(
       '',

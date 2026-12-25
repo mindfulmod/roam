@@ -94,6 +94,7 @@ function geApply(plan, op, me) {
       at: now,
     });
   else if (op.k === 'p:gparty') cgApply(plan, op, me);
+  else if (op.k === 'p:gtell') gkApply(plan, op, me);
   else if (op.k === 'p:gunspend') plan.spends = plan.spends.filter((x) => x.id !== op.spend);
   else splApply(plan, op, me);
 }
@@ -130,6 +131,7 @@ async function geSend(op, me) {
   }
   if (op.k === 'p:gspend') return tsIns('trip_spends', { ...op.row, trip_id: t, added_by: me });
   if (op.k === 'p:gparty') return cgSend(op, me);
+  if (op.k === 'p:gtell') return gkSend(op, me);
   if (op.k === 'p:gunspend') return bkRemove('trip_spends', `id=eq.${op.spend}`);
   if (['p:gsplit', 'p:gside', 'p:gpick', 'p:gregroup'].includes(op.k)) return splSend(op, me);
   return { ok: false, status: 400, data: { message: 'This change is from a newer version.' } };
@@ -485,7 +487,7 @@ function geBoxInner(plan) {
         !i.secret,
     );
   const split = splHtml(plan);
-  return `${cgTodayHtml(plan)}${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
+  return `${cgTodayHtml(plan)}${muTodayHtml(plan)}${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
     split
       ? split
       : m
@@ -514,8 +516,8 @@ function geRefresh() {
 }
 function geRedrawSheet() {
   const s = $('.ge-sheet');
-  // Your days (src/comego.js) is a sheet of its own.
-  if (!s || s.matches('.cg-sheet')) return;
+  // Your days and what you tell the group are sheets of their own.
+  if (!s || s.matches('.cg-sheet, .gk-sheet, .mu-sheet')) return;
   const typed = $$('.ge-sheet input').map((e) => [e.id || e.name, e.value]);
   s.outerHTML = geOpen === 'money' ? geMoneySheet() : geMeetSheet();
   for (const [k, v] of typed) {

@@ -68,6 +68,7 @@ test('the same trip costs the same on every page', async () => {
     hash: '#/trip',
   });
   await page.waitForFunction(() => typeof wtCost === 'function' && typeof gwCost === 'function');
+  await page.waitForFunction(() => tapDone);
   const x = await page.evaluate(() => {
     const est = tripCost().est,
       days = S.trip.map((id) => S.days[id]),
@@ -158,6 +159,7 @@ test('a drive from home is paid once for the car, a train by everyone on it', as
   assert.ok(x.tunnel > drive.sea[0] * 2, 'the crossing is paid');
   assert.equal(x.home, 0);
   // The sheet says so in words.
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => {
     S.people = 4;
     showBudgetMath('banff');
@@ -209,6 +211,7 @@ test('far-off places cost what the last small plane, bus or boat costs', async (
     `${x.gain}`,
   );
   assert.equal(x.direct, null);
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => showBudgetMath('serengeti'));
   const said = await page.innerText('.modalcontent');
   assert.match(said, /Flights and the last stretch[\s\S]*Small plane from Arusha/);

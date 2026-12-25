@@ -76,7 +76,7 @@ test('every country and region has a plan that fits the days asked for, in every
     const lines = [...Object.values(ROUTES), ...Object.values(ROUTE_SEASONS).flat()].flat();
     for (const l of lines.filter((x) => typeof x === 'string')) {
       const n = l.match(/ \d+/g).map(Number);
-      if (![5, 7, 10, 14].includes(n.reduce((a, b) => a + b, n.length - 1))) out.push(l);
+      if (![5, 7, 10, 14, 30, 60, 90].includes(n.reduce((a, b) => a + b, n.length - 1))) out.push(l);
     }
     for (const k of [...Object.keys(REGION_ALIAS), ...Object.keys(ROUTE_SEASONS)])
       if (!ROUTES[k]) out.push([k, 'no route']);

@@ -156,7 +156,7 @@ test('a night flight: start the day you land, then the evening of the flight has
     [['Airport: TS 480 to Lisbon', '2027-04-16T23:45:00.000Z']],
   );
   assert.match(await page.evaluate(() => caFile(caList())), /DESCRIPTION:Take-off 10:45 pm/);
-  await page.evaluate(() => loadOwn().then(() => caDraw()));
+  await page.evaluate(() => loadTap().then(() => caDraw()));
   assert.match(await text(page, '.ca-list'), /7:45 pm ?Airport: TS 480/, 'when to be there');
   await go(page, '#/');
   assert.match(await text(page, '#app'), /TS 480 to Lisbon.*airport by 7:45 pm/);

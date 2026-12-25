@@ -83,3 +83,9 @@
     gap: 6px;
   }
 }
+/* Ready to go: the countries a rule is true for, each opening its card. */
+.sm-where {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}

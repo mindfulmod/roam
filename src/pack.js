@@ -319,6 +319,8 @@ function pkList() {
   if (typeof gnPackRows === 'function') always.push(...gnPackRows());
   // A wheelchair (src/chair.js): proof for tickets, tools, its charger.
   always.push(...whPackRows());
+  // Here for work (src/busy.js).
+  always.push(...bzPackRows());
   return {
     stops,
     dated: dated.length > 0,

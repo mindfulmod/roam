@@ -102,8 +102,12 @@ test('no voice, no button; what a man says and what a woman says', async () => {
   assert.equal(await mute.locator('[data-action="wa-hear"]').count(), 0);
   assert.ok(await text(mute, '.wa-sound'), 'still an easy way to say it');
   const thai = await plan(trip(['bangkok']), '2027-07-01T10:00:00', { voices: ['th-TH'] });
+  // Also while the last script is still on its way.
+  await thai.route('**/tap.*.js', () => {});
+  await thai.reload();
   await thai.click('.tw-row');
   await thai.click('[data-action="wa-hear"]');
+  assert.equal(await thai.evaluate(() => tapDone), false);
   assert.deepEqual(await thai.evaluate(() => window.said.map((x) => x[0])), [
     'ขอบคุณครับ',
     'ขอบคุณค่ะ',

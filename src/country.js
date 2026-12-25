@@ -80,11 +80,10 @@ function cnInsert(ids, id) {
   return ways.reduce((a, b) => (routeDist(b) < routeDist(a) ? b : a));
 }
 // Months when at least half of the route's days fall in a place at its best.
+// On a trip of months each place is asked about the month you would be there.
 function cnBest(ids, each) {
   const all = ids.reduce((s, id) => s + each[id], 0);
-  return MONTHS.map((_, i) => i + 1).filter(
-    (m) => ids.reduce((s, id) => s + (bestIn(C[id], m) ? each[id] : 0), 0) >= all / 2,
-  );
+  return MONTHS.map((_, i) => i + 1).filter((m) => ltBest(ids, each, m) >= all / 2);
 }
 function cnWhen(ids, each) {
   const m = B().month,
@@ -92,11 +91,26 @@ function cnWhen(ids, each) {
     short = seasonShort(best);
   if (!m) return short ? `Best ${short}` : '';
   const name = MONTHS_LONG[m - 1];
+  // Weeks on end: how much of it falls in good months counts, not the first one.
+  if (ids.reduce((s, id) => s + each[id], ids.length - 1) >= LT_DAYS) {
+    const share = ltBest(ids, each, m) / ids.reduce((s, id) => s + each[id], 0);
+    return share >= 0.5
+      ? `Good weather most of the way, leaving in ${name}`
+      : `Best leaving ${short}`;
+  }
   if (best.includes(m)) return `At its best in ${name}`;
   if (cnSeason) return `Chosen for ${name}`;
   return short ? `Quieter season in ${name}. Best ${short}` : '';
 }
-const cnLen = (d) => (CHOOSE_DAYS.some(([n]) => n === d) ? d : 7);
+// The lengths to choose from: weeks everywhere, months where a route is written for them.
+const CN_LONG = [
+    [30, '1 month'],
+    [60, '2 months'],
+    [90, '3 months'],
+  ],
+  cnLens = (name) =>
+    ROUTES[name]?.some((l) => routeLen(l) >= 30) ? [...CHOOSE_DAYS, ...CN_LONG] : CHOOSE_DAYS;
+const cnLen = (d, name) => (cnLens(name).some(([n]) => n === d) ? d : 7);
 const cnDaysWord = (n) => `${n} day${n === 1 ? '' : 's'}`;
 
 function renderCountry(slug, params) {
@@ -105,7 +119,7 @@ function renderCountry(slug, params) {
   if (!country) return (location.hash = '#/');
   const all = cnCities(country),
     level = cnLevel(country),
-    days = cnLen(Number(params?.get('d')) || B().days),
+    days = cnLen(Number(params?.get('d')) || B().days, country),
     month = B().month,
     key = [slug, days, month].join();
   if (cnFor !== key) {
@@ -144,7 +158,14 @@ function renderCountry(slug, params) {
   $('#app').innerHTML =
     `<div class="wrap cnpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><header class="cn-head">${landHtml(landOf)}<h1>${esc(country)}</h1>${LAND_FROM[country] ? `<p>${esc(LAND_FROM[country])}</p>` : ''}</header>${
       plan
-        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${CHOOSE_DAYS.map(([d, t]) => `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`).join('')}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${ids.length > 1 ? ` · ${ids.length - 1} on the move` : ''}${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p>${wishSlow && !S.trip.length ? `<p class="cn-slow">${icon('bench')}<span>Gentle days: two things, and a rest after lunch</span></p>` : ''}${S.chair && !S.trip.length ? `<p class="cn-slow">${icon('wheel')}<span>Planned around step-free ways in</span></p>` : ''}<button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
+        ? `<div class="chips rowchips cn-len" role="group" aria-label="How long?">${cnLens(country)
+            .map(
+              ([d, t]) =>
+                `<button class="chip ${d === days ? 'active' : ''}" data-action="cn-len" data-id="${d}" aria-pressed="${d === days}">${t}</button>`,
+            )
+            .join(
+              '',
+            )}</div>${choosePillHtml('cn-when', 'calendar', 'When?', chooseOpts([[0, 'Any time'], ...MONTHS_LONG.map((t, i) => [i + 1, t])], month), month)}<section class="cn-plan" aria-label="A plan for ${cnDaysWord(days)}"><ol>${ids.map(row).join('')}</ol><p class="cn-sum"><b>${cnDaysWord(total)}</b>${ids.length > 1 ? ` · ${ids.length - 1} on the move` : ''}${est ? ` · about ${cash(est)}${S.people > 1 ? ' each' : ''}` : ''}${total > days ? ` · ${total - days} more than you have` : ''}${total < days ? ' covers it' : ''}${when ? `<span>${icon('sun')} ${esc(when)}</span>` : ''}</p>${wishSlow && !S.trip.length ? `<p class="cn-slow">${icon('bench')}<span>Gentle days: two things, and a rest after lunch</span></p>` : ''}${S.chair && !S.trip.length ? `<p class="cn-slow">${icon('wheel')}<span>Planned around step-free ways in</span></p>` : ''}<button class="btn" data-action="cn-use">${S.trip.length ? 'Add to my trip' : 'Use this plan'} ${icon('arrow')}</button></section>`
         : `<p class="cn-advice">${icon('info')}<span>Canada’s advice: ${esc(QG.advisory[level].toLowerCase())}</span></p>`
     }${
       rest.length
@@ -228,10 +249,12 @@ document.addEventListener('click', (e) => {
     slug = location.hash.split(/[/?]/)[2],
     days = cnLen(
       Number(new URLSearchParams(location.hash.split('?')[1] || '').get('d')) || B().days,
+      countryOf(slug),
     );
   if (a === 'cn-len') {
     history.replaceState(history.state, '', `#/country/${slug}?d=${id}`);
-    B().days = Number(id);
+    // Help me choose picks one city, so it knows weeks only.
+    B().days = Math.min(14, Number(id));
     persist();
   } else if (a === 'cn-out' || a === 'cn-in') {
     // Taking one out shares its days among the rest; a new one stays within the days you have.

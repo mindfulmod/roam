@@ -95,10 +95,12 @@ let moreDone = !DATA.moreFile,
   wordsCame;
 const wordsHere = new Promise((r) => (wordsCame = r));
 if (moreDone) wordsCame();
-// The rest of the code is three scripts (scripts/app-files.mjs): what most pages share, what
-// cities and trips use (codeDone once both are here), and your own pages (ownDone).
+// The rest of the code is four scripts (scripts/app-files.mjs): what most pages share, what cities
+// and trips use (codeDone once both are here), your own pages (ownDone), and what only a tap or a
+// few rarer pages need (tapDone).
 let coreDone = moreDone,
-  ownDone = moreDone;
+  ownDone = moreDone,
+  tapDone = moreDone;
 const codeJobs = {};
 function codeJob(name, done, ...parts) {
   if (!codeJobs[name] || codeJobs[name].failed) {
@@ -111,7 +113,7 @@ function codeJob(name, done, ...parts) {
   return codeJobs[name].p;
 }
 // Asked for together, and run in the order they were asked for, whichever comes first: the other
-// two may use the shared one as they start.
+// ones may use the shared one as they start.
 const loadCore = () =>
   coreDone
     ? Promise.resolve()
@@ -146,13 +148,34 @@ const loadOwn = () =>
         loadCore,
         () => scriptLoad(OWN_FILE, true),
       );
+const loadTap = () =>
+  tapDone
+    ? Promise.resolve()
+    : codeJob(
+        'tap',
+        () => {
+          tapDone = true;
+        },
+        loadCore,
+        () => scriptLoad(TAP_FILE, true),
+      );
+// A tap on something in the last script: at once when it is here, else as soon as it is.
+const withTap = (run) =>
+  tapDone
+    ? run()
+    : void loadTap()
+        .then(run)
+        .catch(() => loadToast());
 // Feed, profiles, stories and signing in draw without the code of cities and trips. Signed in, the
 // first four hold only what friends wrote and place names; signed out, the sample carries its own words.
 const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
-// Of the light pages, those that use both.
-const BOTH_PAGES = ['duel', 'whereto', 'calendar', 'compare'];
+// Of the light pages, those whose own code is in the last script (they use the town's too).
+const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now'];
+// The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
+// where the saved places are too.
+const ownDue = () => ownPage() || ['calendar', 'saved'].includes(onPage());
 // Pages whose maps are small, or further down: they draw before the map library is here, and the
 // maps follow (withMap).
 const LATE_MAP_PAGES = [
@@ -167,14 +190,17 @@ const LATE_MAP_PAGES = [
   'signin',
   'budget',
   'guide',
+  'saved',
 ];
 const pageCodeDone = () =>
   (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
-  (ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage())));
+  (ownDone || !ownDue()) &&
+  (ownPage() || (codeDone && (tapDone || !TAP_PAGES.includes(onPage()))));
 const loadPageCode = () =>
   Promise.all([
-    ownPage() ? loadOwn() : loadCode(),
-    BOTH_PAGES.includes(onPage()) ? loadOwn() : null,
+    ownPage() ? null : loadCode(),
+    ownDue() ? loadOwn() : null,
+    TAP_PAGES.includes(onPage()) ? loadTap() : null,
     LATE_MAP_PAGES.includes(onPage()) ? null : leafletLoad(),
   ]);
 // On a page of your own a tap may open a place or a trip, so one made in the moment before that code
@@ -220,6 +246,49 @@ for (const type of ['click', 'submit', 'change'])
     },
     true,
   );
+// What opens something in the last script, by its action: a tap made before that script is here waits
+// for it, and then happens.
+const TAP_OPENS = [
+  'dl-open', // flight late, bag lost
+  'pb-paper',
+  'print',
+  'menu',
+  'ca-open',
+  'cl-hand',
+  'cf-open', // paste a booking
+  'wr-shut',
+  'wx-open',
+  'say',
+  'say-show',
+  'say-here',
+  'say-here-play',
+  'food',
+  'fd-edit',
+  'rs-open',
+  'md-open',
+  'pt-add',
+  'pt-word', // a word, a place or a photo on a trip you took
+  'pt-place',
+  'pt-photo-off',
+  'fc-open',
+  'fl-open', // the airport, step by step
+  'bz-open', // work hours
+  'gk-open', // what you tell the group
+  'cg-open', // the days you are there
+  'mu-open', // how you all meet on the first day, and part on the last
+]
+  .map((a) => `[data-action="${a}"]`)
+  .join();
+window.addEventListener(
+  'click',
+  (e) => {
+    const b = coreDone && !tapDone && e.target.closest?.(TAP_OPENS);
+    if (!b) return;
+    e.stopImmediatePropagation();
+    withTap(() => b.click());
+  },
+  true,
+);
 // The rest of the words, once the page someone came for is drawn and nothing more is due for it.
 function loadMoreSoon() {
   if (moreDone || moreJob) return;
@@ -259,7 +328,8 @@ function loadMore() {
     // Any page that needs the code sooner asks for it itself (loadCode).
     const places = loadPlaces(),
       drawn = lightPage(),
-      code = (drawn ? places.catch(() => {}).then(loadCode) : loadCode()).then(loadOwn),
+      rest = () => Promise.all([loadCode(), loadOwn(), loadTap()]),
+      code = drawn ? places.catch(() => {}).then(rest) : rest(),
       maps = drawn ? code.then(leafletLoad) : leafletLoad();
     job.p = Promise.all([
       // High priority: every page but home waits on these, so they go ahead of the home photos.
@@ -646,6 +716,8 @@ const defaultState = () => ({
   gentle: false,
   // Someone uses a wheelchair (src/chair.js): days keep to step-free ways in.
   chair: false,
+  // Here for work (src/busy.js): hours by date, none yet = weekdays 9 to 5, and what work pays for.
+  work: { on: false, days: {}, pays: [] },
   lodging: {},
   extra: {},
   street: true,
@@ -668,6 +740,8 @@ const defaultState = () => ({
   // What this version of the app does not know: kept as it came (00-keep.js).
   old: {},
 });
+// The longest stay in one city; the database takes the same (docs/data-model.md).
+const DAYS_MAX = 60;
 const PAST_ROUGH = ['year', 'month', 'spring', 'summer', 'autumn', 'winter'];
 const STATE_KEY = 'roam-atlas-v1';
 let S = defaultState(),
@@ -687,6 +761,8 @@ const PLAN_FIELDS = {
     days: {},
     startDate: '',
     with: '',
+    // The last stop that is fixed, on a trip of months left open after it (src/longtrip.js); '' for all.
+    firm: '',
     checklist: [],
     stays: {},
     nights: [],
@@ -700,6 +776,7 @@ const PLAN_FIELDS = {
     kids: '',
     gentle: false,
     chair: false,
+    work: { on: false, days: {}, pays: [] },
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -728,7 +805,7 @@ function cleanState(s) {
   d.visited = [...new Set(Array.isArray(s.visited) ? s.visited : [])].filter(keepPlace);
   for (const id of CITIES.map((c) => c.id)) {
     if (Number.isFinite(Number(s.days?.[id])))
-      d.days[id] = Math.min(21, Math.max(1, Math.round(Number(s.days[id]))));
+      d.days[id] = Math.min(DAYS_MAX, Math.max(1, Math.round(Number(s.days[id]))));
     if (Number.isFinite(Number(s.lodging?.[id])))
       d.lodging[id] = Math.min(1e8, Math.max(0, Number(s.lodging[id])));
     if (Number.isFinite(Number(s.extra?.[id])))
@@ -758,7 +835,7 @@ function cleanState(s) {
     .filter((p) => validDate(p?.from) && validDate(p.to) && p.from <= p.to)
     .map((p) => ({
       id: /^[a-z0-9]{1,20}$/.test(p.id) ? p.id : p.from.replace(/-/g, ''),
-      cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 12),
+      cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 40),
       from: p.from,
       to: p.to,
       // What was put on later (pasttrips.js): how much of the time is known, the places loved, a
@@ -777,7 +854,9 @@ function cleanState(s) {
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
   d.chair = s.chair === true;
+  d.work = cleanWork(s.work);
   d.back = d.trip.includes(s.back) ? s.back : '';
+  d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);
@@ -817,7 +896,9 @@ function planEmpty(s) {
     checklist: [],
     nights: [],
     back: '',
+    firm: '',
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
+    work: { on: false, days: {}, pays: [] },
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)
@@ -840,6 +921,18 @@ function cleanAside(list) {
     })
     .filter((p, i, l) => (p.trip.length || p.lost) && l.findIndex((x) => x.id === p.id) === i)
     .slice(-ASIDE_MAX);
+}
+// Work hours by date, "HH:MM" from and to; nothing past midnight.
+function cleanWork(w) {
+  const time = (t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t),
+    days = Object.entries(w?.days && typeof w.days === 'object' ? w.days : {}).filter(
+      ([d, h]) => validDate(d) && Array.isArray(h) && time(h[0]) && time(h[1]) && h[0] < h[1],
+    );
+  return {
+    on: w?.on === true,
+    days: Object.fromEntries(days.slice(0, 120).map(([d, h]) => [d, [h[0], h[1]]])),
+    pays: ['travel', 'stay'].filter((k) => Array.isArray(w?.pays) && w.pays.includes(k)),
+  };
 }
 // Only this trip's cities, real places and real times; a place is on one day of its city.
 function cleanAgreed(a, trip) {
@@ -873,6 +966,8 @@ function persist() {
   if (keepWrite(STATE_KEY, text)) stateRaw = text;
   updateCounts();
   plPhoneChanged();
+  // Work days follow the trip's dates, and so does what you told the group of them (src/tells.js).
+  if (S.work.on) gkKeep('work');
   offSoon();
 }
 let browseQuery = '',

@@ -19,6 +19,8 @@ const RD_DUE = {
   chairtrain: 90,
   chairways: 21,
   permit: 60,
+  onward: 14,
+  land: 75,
   back: 90,
   yfcard: 42,
   cover: 30,
@@ -248,7 +250,8 @@ function rdItems() {
   const senior = snReadyRow();
   if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
-  const beds = [...new Set(S.trip)].filter((id) => C[id]),
+  // On a trip left open, only as far as it is fixed (src/longtrip.js).
+  const beds = [...new Set(S.trip)].filter((id) => C[id] && !ltOpenStop(id)),
     booked = beds.filter((id) => tkBed(id));
   if (beds.length)
     add(
@@ -256,7 +259,9 @@ function rdItems() {
       'pin',
       'Places to sleep',
       booked.length === beds.length
-        ? 'Every city set'
+        ? ltLoose()
+          ? 'Every fixed stop set'
+          : 'Every city set'
         : `${booked.length} of ${beds.length} cities set`,
       `<ul class="rd-beds">${beds
         .map(
@@ -431,7 +436,7 @@ function rdItems() {
       (!r.warn && S.checklist.includes('rd-' + r.id)) ||
       (r.id === 'offline' && offReady()) ||
       (r.id === 'pack' && pkDone()) ||
-      (r.id === 'stays' && r.short === 'Every city set'),
+      (r.id === 'stays' && /^Every/.test(r.short)),
   }));
 }
 
@@ -655,7 +660,7 @@ function rdTodayHtml(dates) {
         ? { now: '', more: [] }
         : rdMoment(here, d, i, dates.today, Boolean(arrive), since);
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && d.items?.length ? cgTheirs(dates) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && (d.items?.length || d.day?.miss?.length) ? cgTheirs(dates, d.day) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${since <= 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
   )}${geTodayHtml()}${air ? '' : rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${since <= 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
@@ -700,7 +705,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     const hol = hdTodayHtml(here, date) || '';
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     // A morning ticket sets the start: nobody is told to be somewhere else at eight.
-    const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    const booked =
+      tkList().some((t) => t.day === date && t.at && t.at < '10:30') || bzOn(date)?.[0] < 10.5;
     // Once the quiet hour has gone, saying so helps nobody.
     put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
@@ -736,7 +742,7 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   // Something small to look for, never more than a line in the fold (src/spots.js).
   put(false, 'eye', 'To spot', spTodayHtml(here, d));
   // It leads for two days, then waits in More.
-  put(!eve && since < 2, 'sun', 'Body clock', jlTodayHtml(since));
+  put(!eve && since < 2, 'sun', 'Body clock', jlTodayHtml(since, date));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
   put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));
@@ -834,7 +840,8 @@ function rdCardHtml() {
   if (dates && dates.today > dates.last) return dates.today <= dates.all ? cgHomeHtml(dates) : '';
   // The others are there and you are still on your way: what is left to get ready.
   const wait = dates && dates.today >= dates.first && cgBefore(dates);
-  if (wait) return cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
+  if (wait)
+    return lmFlyHtml(dates) + cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
   if (dates && dates.today >= dates.first) return rdTodayHtml(dates);
   return rdReadyHtml(dates);
 }
@@ -876,10 +883,8 @@ function rdShowStay(cid) {
 function rdOpenDay(n) {
   const d = $(`.trippage details[data-keep="day-${n}"]`);
   if (!d) return;
-  // A day behind you sits in the fold above today's.
-  const gone = d.closest('.days-gone');
-  if (gone) gone.open = true;
-  d.open = true;
+  // A day behind you sits in the fold above today's, one of a long trip in its city's.
+  for (let x = d; x; x = x.parentElement.closest('details')) x.open = true;
   d.scrollIntoView({
     block: 'start',
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',

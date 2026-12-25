@@ -33,7 +33,7 @@ self.addEventListener('activate', (e) => {
       const keep = await caches.open(KEEP);
       for (const r of await keep.keys())
         if (
-          /\/((app|data|places|sky|keepsake|leaflet|late|town|own)\.[0-9a-f]+\.js|(world|more|marks)\.[0-9a-f]+\.json|patterns\/[0-9a-f]+\/[^/]+\.svg)$/.test(
+          /\/((app|data|places|sky|keepsake|leaflet|late|town|own|tap)\.[0-9a-f]+\.js|(world|more|marks)\.[0-9a-f]+\.json|patterns\/[0-9a-f]+\/[^/]+\.svg)$/.test(
             r.url,
           )
         )

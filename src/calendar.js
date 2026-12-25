@@ -704,7 +704,7 @@ function clSave() {
     days = {};
   ids.forEach((id, i) => {
     const n = Math.floor(((i + 1) * free) / ids.length) - Math.floor((i * free) / ids.length);
-    days[id] = Math.min(21, Math.max(1, n));
+    days[id] = Math.min(DAYS_MAX, Math.max(1, n));
   });
   closeModal();
   asStart({ trip: [...ids], days, startDate: a }, `${clNames(ids)}, from ${clDay(a)}.`);

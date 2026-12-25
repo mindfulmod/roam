@@ -113,6 +113,7 @@ function hnDreamPic() {
 function hnWhere(t, city) {
   const land = C[city].country,
     seen = t.plan === '#/trip' ? S.trip.filter(validCity) : [];
+  if (ltName(seen)) return ltName(seen);
   return seen.length > 1 && seen.every((id) => C[id].country === land)
     ? (/^United |^Netherlands|^Philippines|^Maldives|^Bahamas/.test(land) ? 'the ' : '') + land
     : shortName(C[city]);
@@ -177,13 +178,19 @@ function hnOff(t) {
 function hnFocus(ph) {
   const t = ph.t;
   if (ph.k === 'back') return ph.html;
-  const off = ph.k === 'on' && hnOff(t);
+  const off = ph.k === 'on' && hnOff(t),
+    // Your own flight out this evening, with the others there already (src/soon.js).
+    out = off?.days === 1 ? lmFly() : null;
   if (off)
     return `<div class="hn-focus">${hnTicket(
       '#/trip',
       hnPlanCities(t).at(off.home ? -1 : 0) || t.cover,
-      off.home ? 'The others are still there' : 'You join the others',
-      off.home ? 'See their days, or start your story' : 'Ready to go: a few things to check',
+      off.home ? 'The others are still there' : out ? out.title : 'You join the others',
+      off.home
+        ? 'See their days, or start your story'
+        : out
+          ? esc(nuWords(out) || 'Tonight')
+          : 'Ready to go: a few things to check',
       off.home
         ? `<b>${icon('home')}</b><em>home</em>`
         : `<b>${esc(stDate(off.from, { day: 'numeric' }))}</b><em>${esc(stDate(off.from, { month: 'short' }))}</em>`,

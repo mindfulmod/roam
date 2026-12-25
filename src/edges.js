@@ -8,6 +8,10 @@
 // No time known, nothing changes. Days set by hand or shared with the group are never changed: they
 // say when they hold more than fits. Late file: until it loads, the days are as the plan made them.
 //
+// On a trip with friends all of this is about you, on your phone. The day the group shares goes by what
+// the travellers told each other (src/meetup.js): your own flight only marks the stops that go on
+// without you (feMissed).
+//
 // Called last by citySchedule (src/app/06-trip.js), after the weekday and ticket swaps.
 
 const FE_MORNING = 9, // a day out starts
@@ -17,16 +21,33 @@ const FE_MORNING = 9, // a day out starts
 
 // Hours as "about 3:30 pm", rounded to the half hour for a guess.
 const feClock = (h) => lvClock(Math.round(h * 60));
-const feRideIn = (c) => (lvRide(c)?.min[1] ?? 60) / 60;
+// Hours from touching down at `h` to being in town without your bags: the border, the ride from that
+// airport ('land': you came by train, bus or car).
+const feInTown = (c, h, via = '') =>
+  h +
+  (via === 'land' || gwLand() !== null
+    ? 0
+    : (lvAbroad(c) ? 1 : 0.5) + (lvRideTo(c, via)?.min[1] ?? 60) / 60) +
+  FE_BAGS;
 
-// When you arrive: { off: days after the trip's first, h, guess } or null.
+// When you arrive: { off: days after the trip's first, h, guess, via? } or null. On a trip with friends
+// you may come later than they do (src/comego.js).
 function feLanding() {
   const dates = rdDates(),
     c = C[S.trip[0]];
   if (!dates || !c) return null;
   const typed = jlLand(),
-    guess = feLandGuess(c, dates);
-  if (typed) return { off: guess?.off === 1 ? 1 : 0, h: nuMins(typed) / 60, guess: false };
+    mine = cgMine(),
+    later = mine?.from > dates.first ? tpDays(dates.first, mine.from) : 0,
+    at = typed || mine?.fromAt,
+    guess = later ? null : feLandGuess(c, dates);
+  if (at)
+    return {
+      off: later || (guess?.off === 1 ? 1 : 0),
+      h: nuMins(at) / 60,
+      guess: false,
+      via: mine?.fromVia,
+    };
   return guess;
 }
 // A take-off at `at` on `day` as hours on the clocks where it lands, counted from that day's midnight:
@@ -78,12 +99,11 @@ function feLandGuess(c, dates) {
   // Landed before the trip's first day: that day is a whole one.
   return off < 0 || off > 1 ? null : { off, h: Math.round((h - off * 24) * 2) / 2, guess: true };
 }
-// When you have to set off for home on the last day, in hours, or null with no time known.
-function feLeaving() {
-  const dates = rdDates(),
-    c = tripEnd();
-  // Going home before the others: the group's last day is not yours to trim.
-  if (!dates || !c || dates.last !== dates.all) return null;
+// When you have to set off for home on your last day, from city `c`, in hours, or null with no time
+// known. Going home before the others, that is your own last day, on your own phone.
+function feLeaving(c = tripEnd()) {
+  const dates = rdDates();
+  if (!dates || !c) return null;
   if (gwLand() !== null) {
     const at = lvFlyAt(dates.last) || tkAt('train', dates.last);
     return at ? { h: nuMins(at) / 60 - 0.75, at } : null;
@@ -94,22 +114,37 @@ function feLeaving() {
   return { h: p.by / 60 - (p.ride ? 0 : 1), at: lvFlyAt(dates.last), late: p.late, guess: !p.ride };
 }
 
+// While the group's days are made (dyFreeze) or looked at, nobody's own flight counts: only what the
+// travellers told each other. { plan, some }: `some`, also while one of them has not said yet.
+let feGroup = null;
+function feAll(plan, run, some = false) {
+  const was = feGroup;
+  feGroup = plan ? { plan, some } : null;
+  try {
+    return run();
+  } finally {
+    feGroup = was;
+  }
+}
+
 // The hours free on day `n` (from 0) of a city: { from, to, air?, ease?, land?, leave? }, or null on a
-// day no flight touches.
-function feHours(c, n) {
-  const first = c.id === S.trip[0],
-    last = !tripBack() && c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
-  if (!S.startDate || (!last && !(first && n < 2))) return null;
-  const win = { from: FE_MORNING, to: FE_LATE },
-    land = first ? feLanding() : null,
-    leave = last ? feLeaving() : null;
-  if (land && n < land.off) return { ...win, to: 0, air: true, land };
-  if (land && n === land.off) {
+// day no flight touches. `land` is yours (feLanding), worked out once for all the days.
+function feHours(c, n, land = feLanding()) {
+  const date = S.startDate && tpShift(tkFirstDay(c.id), n);
+  if (!date) return null;
+  if (feGroup) return muHours(feGroup.plan, date, feGroup.some);
+  const busy = bzOn(date),
+    off = !busy && bzCity(c),
+    k = land ? tpDays(S.startDate, date) - land.off : NaN,
+    // Before you join the others, the days are theirs.
+    air = k < 0 && !lmLater(),
+    leave = date === rdDates()?.last ? feLeaving(c) : null;
+  if (!leave && !air && k !== 0 && !busy && !off) return null;
+  const win = { from: FE_MORNING, to: FE_LATE };
+  if (air) return { ...win, to: 0, air: true, land };
+  if (k === 0) {
     win.land = land;
-    win.from = Math.max(
-      FE_MORNING,
-      land.h + (gwLand() !== null ? 0 : (lvAbroad(c) ? 1 : 0.5) + feRideIn(c)) + FE_BAGS,
-    );
+    win.from = Math.max(FE_MORNING, feInTown(c, land.h, land.via));
     win.ease = jlEase();
     if (win.ease) win.to = 20;
   }
@@ -117,7 +152,13 @@ function feHours(c, n) {
     win.leave = leave;
     win.to = Math.min(win.to, leave.h - FE_BAGS);
   }
-  return win.land || win.leave ? win : null;
+  if (busy) {
+    win.busy = busy;
+    win.gap = [busy[0] - BZ_BEFORE, busy[1] + BZ_AFTER];
+    // Work again tomorrow: home by nine.
+    if (bzOn(tpShift(date, 1))) win.to = Math.min(win.to, 21);
+  }
+  return win.land || win.leave || busy ? win : off ? { ...win, off: true } : null;
 }
 
 // Whether these stops, in this order, fit those hours. A sight closes at the end of the afternoon, a
@@ -127,18 +168,40 @@ function feFits(items, win) {
     prev = null;
   for (const p of items) {
     const rank = timeRank(p),
-      eve = rank >= 4,
+      eve = rank >= 4 || Boolean(win.gap && p.when?.includes('eve')),
       noon =
         p.kind !== 'see' &&
         /breakfast|lunch|morning/i.test(p.bestTime || '') &&
         !/afternoon|evening|dinner|any/i.test(p.bestTime);
     if (prev) t += plannedHours([prev, p]) - prev.duration - p.duration;
-    t = Math.max(t, rank >= 5 ? 18 : eve ? 16 : 0) + p.duration;
+    t = Math.max(t, rank >= 5 ? 18 : rank >= 4 ? 16 : 0);
+    // Around the hours at work: before them if it fits, else after (src/busy.js).
+    if (win.gap && t < win.gap[1] && t + p.duration > win.gap[0]) t = win.gap[1];
+    t += p.duration;
     if (t > Math.min(win.to, noon ? 15.5 : eve || p.kind === 'eat' ? FE_LATE : FE_SHUT) + 0.01)
       return false;
     prev = p;
   }
   return true;
+}
+// The stops of a day the whole group has that go on without you: over before you are in town, or still
+// to come when you leave. `b` is the day, `win` your hours, `all` the group's (null: not known).
+function feMissed(b, win, all) {
+  let t = all && feFits(b.items, all) ? all.from : FE_MORNING,
+    prev = null;
+  return b.items
+    .filter((p) => {
+      const rank = timeRank(p),
+        at = b.at?.[p.id];
+      if (prev) t += plannedHours([prev, p]) - prev.duration - p.duration;
+      t = at ? nuMins(at) / 60 : Math.max(t, rank >= 5 ? 18 : rank >= 4 ? 16 : 0);
+      // Half of it left is still worth joining.
+      const half = t + Math.min(p.duration, 3) / 2;
+      t += p.duration;
+      prev = p;
+      return half < win.from || half > win.to;
+    })
+    .map((p) => p.id);
 }
 const feOrder = (items) => [...items].sort((a, b) => timeRank(a) - timeRank(b));
 const feWorth = (p) => (p.kind === 'see' ? { 1: 9, 2: 4 }[p.priority] || 2 : 1);
@@ -146,14 +209,14 @@ const feSum = (items) => items.reduce((n, p) => n + feWorth(p), 0);
 // The best of `pool` that fits: sights first, then what is close by. `held` have a ticket that day.
 function fePick(pool, win, c, date, held = []) {
   const cap = win.ease ? 4 : 24,
-    most = win.ease || S.kids === 'small' || S.gentle ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
+    most = win.ease || S.kids === 'small' || gnAlong() ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
   let items = [...held];
   for (const p of [...pool].sort((a, b) => feWorth(b) - feWorth(a))) {
     if (items.length >= most) break;
     if (crShutOn(p, date) || items.some((x) => x === p || hav(x, p) > 5)) continue;
     const next = feOrder([...items, p]);
     // One real climb a day on a gentle trip, as in cityAuto.
-    if (S.gentle && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
+    if (gnAlong() && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
     if (plannedHours(next) <= cap && feFits(next, win)) items = next;
   }
   return items;
@@ -162,8 +225,10 @@ function fePick(pool, win, c, date, held = []) {
 // The city's days with the trip's first and last fitted to the flights.
 function feDays(c, sch) {
   const from = S.startDate && tkFirstDay(c.id),
-    wins = from ? sch.bins.map((_, i) => feHours(c, i)) : [];
+    land = from && !feGroup ? feLanding() : null,
+    wins = from ? sch.bins.map((_, i) => feHours(c, i, land)) : [];
   if (!wins.some(Boolean)) return sch;
+  if (wins.some((w) => w?.busy)) return bzPlan(c, sch, wins, from);
   const bins = [...sch.bins],
     date = (i) => tpShift(from, i),
     tickets = new Map(tkTrip().map((t) => [t.place, t.day])),
@@ -171,6 +236,10 @@ function feDays(c, sch) {
     fixed = (b) => b.agreed || b.blockDays || b.continuation || b.rite,
     // A gentle first day kept some stops back: a full day can have them again.
     whole = (b) => (b.easy ? feOrder([...b.items, ...(b.extras || [])]) : b.items),
+    // Days you are not there for are no place for a sight you'd miss.
+    stays = feGroup ? null : cgMine(),
+    away = (i) =>
+      Boolean((stays?.from && date(i) < stays.from) || (stays?.to && date(i) > stays.to)),
     // Once the trip is on, its other days stay as you have read them.
     begun = tlToday() > S.startDate;
   let spare = [...sch.unplaced],
@@ -210,7 +279,14 @@ function feDays(c, sch) {
   for (const [win, i] of order) {
     const b = bins[i];
     if (fixed(b)) {
-      bins[i] = { ...b, edge: win, over: b.items.length > 0 && !feFits(b.items, win) };
+      const theirs = b.agreed && !win.busy && !feGroup && dyShared();
+      bins[i] = {
+        ...b,
+        edge: win,
+        // On a day everyone has, your own hours change nothing: they only say what goes on without you.
+        miss: theirs ? feMissed(b, win, muHours(muPlan(), date(i), true)) : [],
+        over: !theirs && b.items.length > 0 && !feFits(b.items, win),
+      };
       continue;
     }
     if (
@@ -234,7 +310,7 @@ function feDays(c, sch) {
     if (!mine.length && !begun) {
       let least = lost(b, date(i));
       bins.forEach((x, k) => {
-        if (k === i || wins[k] || fixed(x) || held(x, k).length) return;
+        if (k === i || wins[k] || away(k) || fixed(x) || held(x, k).length) return;
         const shut = whole(b).filter((p) => crShutOn(p, date(k))).length,
           l = lost(x, date(i)) + shut * 4;
         if (l < least) [least, j] = [l, k];
@@ -270,7 +346,7 @@ const fePeek = (win) =>
       ]
         .filter(Boolean)
         .map((t) => `<small class="day-peek">${icon(feIcon())}${esc(t)}</small>`)
-        .join('')
+        .join('') + bzPeek(win)
     : '';
 const feIcon = () => (gwLand() === null ? 'plane' : 'train');
 // What an empty first or last day is for, instead of "a free day".
@@ -279,17 +355,31 @@ const feEmpty = (win) =>
     ? ''
     : win.air
       ? 'Still in the air. Your days start when you land.'
-      : win.leave
-        ? 'Check out, then head home.'
-        : 'Drop your bags, eat something, sleep.';
+      : win.busy
+        ? 'Dinner close by, then an early night.'
+        : win.leave
+          ? 'Check out, then head home.'
+          : 'Drop your bags, eat something, sleep.';
 const feTitle = (win) =>
-  !win ? '' : win.air ? 'On the way' : win.leave ? 'Going home' : 'Arriving';
+  !win
+    ? ''
+    : win.air
+      ? 'On the way'
+      : win.busy
+        ? 'A work day'
+        : win.leave
+          ? 'Going home'
+          : 'Arriving';
 // The flight times, asked for where they change the plan: on the first and the last day.
 function feAsk(c, n, day) {
   if (!S.startDate) return '';
-  const first = c.id === S.trip[0] && n === 0,
-    last = !tripBack() && c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
-  if ((!first && !last) || day.rite) return '';
+  const date = tpShift(tkFirstDay(c.id), n),
+    // Your own first and last day, which may not be the others'.
+    first = date === lmFirst({ first: S.startDate }),
+    last = date === rdDates()?.last,
+    group = muLine(date, day);
+  if (day.rite) return '';
+  if (!first && !last) return group;
   const land = gwLand() !== null,
     win = day.edge,
     box = (k, label, v) =>
@@ -303,18 +393,23 @@ function feAsk(c, n, day) {
     ].filter(Boolean),
     // A first day spent on the plane is a night of hotel and a day of plans that never happen.
     move =
-      win?.air && (S.days[c.id] || c.days) > 1 && tlToday() < S.startDate
-        ? `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} Start on ${feDay(tpShift(S.startDate, 1))}, when you land</button>`
+      win?.air && (S.days[c.id] || c.days) > 1 && tlToday() < S.startDate && !lmLater()
+        ? feMoveHtml(`Start on ${feDay(tpShift(S.startDate, 1))}, when you land`)
         : '';
-  return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}${move}</div>`;
+  return `${group}<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand() || muTold('in')?.at || '') : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}${move}${first ? muTellHtml('in') : ''}${last ? muTellHtml('out') : ''}</div>`;
 }
 // The day card for flying home from where the trip began (tripBack): the flight, and when to leave.
 function feHomeHtml() {
   const l = feLeaving();
-  return `<div class="fe-ask"><div class="lv-inputs"><label class="lv-fly">${icon('plane')}My flight <input type="time" id="fe-home" data-edge="home" value="${esc(feHomeAt())}"></label></div>${l ? `<p class="fe-said">${esc(feLeaveWords(l))}.</p>` : ''}</div>`;
+  return `<div class="fe-ask"><div class="lv-inputs"><label class="lv-fly">${icon('plane')}My flight <input type="time" id="fe-home" data-edge="home" value="${esc(feHomeAt())}"></label></div>${l ? `<p class="fe-said">${esc(feLeaveWords(l))}.</p>` : ''}${muTellHtml('out')}</div>${muLine(rdDates()?.last)}`;
 }
 const feDay = (iso) =>
   dateGB(new Date(iso + 'T12:00:00Z'), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// On a trip with friends one flight doesn't move everyone's first day: only yours, unless you all fly.
+const feMoveHtml = (words) =>
+  geTrip()
+    ? `<span class="fe-moves">${words && `<small>${words}?</small>`}<button type="button" class="btn light small fe-move" data-action="fe-mine">${icon('solo')} Only me</button><button type="button" class="btn light small fe-move" data-action="fe-move">${icon('friends')} All of us</button></span>`
+    : `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} ${words}</button>`;
 // The trip starts the day you land: a day later, with one day fewer in its first city, so every other
 // day keeps its date. Days already set move with their dates; what stood on the lost day joins the next.
 function feMoveOn() {
@@ -357,6 +452,7 @@ function feMoveOn() {
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-action="fe-move"]')) feMoveOn();
+  else if (e.target.closest?.('[data-action="fe-mine"]')) cgLandLater();
 });
 const feHomeAt = () => {
   const d = rdDates()?.last;
@@ -379,6 +475,7 @@ document.addEventListener('change', (e) => {
   if (!x) return;
   if (x.dataset.edge === 'land') lvSet(jlLandKey(), x.value);
   if (x.dataset.edge === 'home') lvSet(lvFlyKey(rdDates()?.last), x.value);
+  muKeep(x);
   clearTimeout(feWait);
   if (x.dataset.edge) feWait = setTimeout(feRedraw, 1500);
   else feWait = -1;

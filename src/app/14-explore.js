@@ -47,12 +47,16 @@ function nearTopFill() {
 }
 function alsoFromHere(c) {
   const linked = new Map(
-    (c.connections || []).filter((x) => validCity(x.to)).map((x) => [x.to, x]),
+    (c.connections || []).filter((x) => validCity(x.to) && !inTrip(x.to)).map((x) => [x.to, x]),
   );
   // The cities that name this one (c.from, worked out by scripts/build.mjs).
-  for (const x of c.from || []) if (!linked.has(x.to)) linked.set(x.to, x);
+  for (const x of c.from || []) if (!linked.has(x.to) && !inTrip(x.to)) linked.set(x.to, x);
   const near = CITIES.filter(
-    (o) => o.id !== c.id && !linked.has(o.id) && (o.country === c.country || hav(c, o) < 600),
+    (o) =>
+      o.id !== c.id &&
+      !linked.has(o.id) &&
+      !inTrip(o.id) &&
+      (o.country === c.country || hav(c, o) < 600),
   )
     .sort((a, b) => hav(c, a) - hav(c, b))
     .slice(0, Math.max(0, 4 - linked.size));

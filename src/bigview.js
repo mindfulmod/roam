@@ -39,8 +39,9 @@ let huTick = null,
 const huOn = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'now';
 
 // ---------------------------------------------------------------- what to say
-const huSpan = (m) =>
-  m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`;
+function huSpan(m) {
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`;
+}
 const huDist = (km) =>
   km < 0.995
     ? `${Math.max(10, Math.round(km * 100) * 10)} m`
@@ -69,8 +70,8 @@ function huSooner(e, here) {
     ? { by: nuFive(by), ride: e.at - by - NU_SPARE }
     : null;
 }
-const huNear = (e) =>
-  Boolean(
+function huNear(e) {
+  return Boolean(
     huPos &&
       e?.go &&
       !e.far &&
@@ -78,6 +79,7 @@ const huNear = (e) =>
       huPos.acc <= 100 &&
       hav(huPos, e.go) * 1000 <= HU_HERE + Math.min(huPos.acc, 40),
   );
+}
 // { tag, big, sub: [], hot } for one Next up line: the few words above and under its name.
 function huSay(e, mins, here) {
   const far = e.far || e.at >= 1440,
@@ -103,6 +105,8 @@ function huSay(e, mins, here) {
       tag: 'You’re here',
       sub: [e.at == null ? '' : e.at > mins ? `${starts}, in ${huSpan(e.at - mins)}` : starts],
     };
+  if (e.now && e.until)
+    return { tag: 'Until', big: lvClock(e.until), sub: [e.after && `Then ${e.after}`] };
   if (e.now)
     return {
       tag: 'Now',
@@ -148,10 +152,13 @@ function huSay(e, mins, here) {
       };
 }
 // The ticket for this line: its own, or one kept for the place with no time on it.
-const huTicket = (e, today) =>
-  e.ticket ||
-  tkList().find((t) => t.place && t.place === nuPlace(e) && (!t.day || t.day === today)) ||
-  null;
+function huTicket(e, today) {
+  return (
+    e.ticket ||
+    tkList().find((t) => t.place && t.place === nuPlace(e) && (!t.day || t.day === today)) ||
+    null
+  );
+}
 
 // ---------------------------------------------------------------- the screen
 function huDark(c, date, mins) {

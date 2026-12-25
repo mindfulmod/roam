@@ -68,6 +68,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     picks = [], // { trip_id, split_id, account_id, state, side_id }
     // Coming and going (supabase/migrations/20261225000100_come_and_go.sql).
     parties = [], // { trip_id, account_id, arrives_on, arrives_at, leaves_on, leaves_at, adults, kids }
+    // What one of you told the group (supabase/migrations/20261225000200_shared_ways_and_tells.sql).
+    tells = [], // { trip_id, account_id, food, work, pace }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -297,6 +299,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
             at: r.updated_at,
           }
         : null,
+      ways: r?.ways ?? null,
+      tells: mine(tells)
+        .filter((x) => (x.food || x.work || x.pace) && (x.account_id === me || !over(t)))
+        .map((x) => ({ who: x.account_id, food: x.food, work: x.work, pace: x.pace })),
       items: mine([...items.values()]).map((i) => ({
         id: i.id,
         kind: i.kind,
@@ -413,8 +419,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         who: x.account_id,
         from: x.arrives_on,
         from_at: hm(x.arrives_at),
+        from_via: x.arrives_via || null,
         to: x.leaves_on,
         to_at: hm(x.leaves_at),
+        to_via: x.leaves_via || null,
         adults: x.adults,
         kids: x.kids,
       })),
@@ -619,6 +627,25 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       e.level = body.level;
       planBump(e.trip_id);
       return [200, [e]];
+    }
+    if (table === 'trip_tells') {
+      const x = { ...body },
+        trip = x.trip_id || eq(q, 'trip_id'),
+        have = tells.find((p) => p.trip_id === trip && p.account_id === me);
+      if ((x.account_id || eq(q, 'account_id')) !== me)
+        return method === 'POST' ? refused(table) : [200, []];
+      if (!traveller(me, trip)) return method === 'POST' ? refused(table) : [200, []];
+      if (x.pace && !['chair', 'gentle'].includes(x.pace)) return no('pace');
+      if (method === 'POST') {
+        if (have) return dup();
+        tells.push({ food: null, work: null, pace: null, ...x });
+        planBump(trip);
+        return [201, null];
+      }
+      if (!have) return [200, []];
+      Object.assign(have, x);
+      planBump(trip);
+      return [200, [have]];
     }
     if (table === 'trip_parties') {
       const x = { ...body },
@@ -1127,6 +1154,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       routes.set(a.p_trip, {
         cities,
         starts_on: a.p_starts_on || null,
+        ways: a.p_ways ?? was?.ways ?? null,
         rev: (was?.rev || 0) + 1,
         updated_by: me,
         updated_at: now(),
@@ -2026,6 +2054,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     sides,
     picks,
     parties,
+    tells,
     marks,
     spends,
     days,

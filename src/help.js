@@ -76,7 +76,7 @@ function hpShow(cid, k) {
   const at = $('.say-sheet') || $('.help-sheet');
   if (at) at.outerHTML = html;
   else showModal(html, f[1]);
-  sayFit();
+  withTap(sayFit);
 }
 
 // The traveller's insurer: name, 24/7 phone and policy number, kept on this phone only, so it is
@@ -264,17 +264,3 @@ function helpOpen(cid) {
 // Signal comes and goes on a trip: swap the map links and the no-signal hint as it does.
 window.addEventListener('online', hpRedraw);
 window.addEventListener('offline', hpRedraw);
-// Flight late, bag lost (src/delay.js), Read the menu (src/menu.js), what goes on paper (src/paper.js)
-// and the calendar sheet (src/calsheet.js) come with the last script. A tap before that waits for it.
-document.addEventListener('click', (e) => {
-  const b =
-    !ownDone &&
-    e.target.closest?.(
-      '[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"], [data-action="menu"], [data-action="ca-open"]',
-    );
-  if (b)
-    loadOwn().then(
-      () => b.click(),
-      () => toast('This needs a signal. Try again in a moment.'),
-    );
-});

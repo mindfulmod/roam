@@ -203,7 +203,7 @@ async function trip(state = STATE) {
   await page.clock.install({ time: new Date('2027-04-01T10:00:00+02:00') });
   await page.reload();
   await page.waitForFunction(
-    () => typeof ownDone !== 'undefined' && ownDone && document.querySelector('.rd-card'),
+    () => typeof tapDone !== 'undefined' && tapDone && document.querySelector('.rd-card'),
   );
   // The reader is fetched when something is pasted; these tests also call it directly.
   await page.evaluate(() => Promise.all([loadCities(S.trip), keepsakeLoad()]));
@@ -212,6 +212,7 @@ async function trip(state = STATE) {
 
 test('confirmations are read right, and what is unclear is asked', async () => {
   const page = await trip();
+  await page.waitForFunction(() => tapDone);
   const got = await page.evaluate(
     (all) =>
       Object.fromEntries(
@@ -309,6 +310,7 @@ test('a hotel: only its address is searched, on a tap, and it becomes the stay',
       },
     });
   });
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => cfOpen());
   await page.fill('#cf-text', TEXT.hotel);
   await page.click('.cf-form [type="submit"]');
@@ -327,6 +329,7 @@ test('a hotel: only its address is searched, on a tap, and it becomes the stay',
 test('nothing to read: say so, with the form by hand one tap away; a small phone fits it', async () => {
   const page = await trip();
   await page.setViewportSize({ width: 320, height: 640 });
+  await page.waitForFunction(() => tapDone);
   await page.evaluate(() => cfOpen());
   await page.fill('#cf-text', TEXT.junk);
   await page.click('.cf-form [type="submit"]');

@@ -35,9 +35,18 @@ function wkDays(cid) {
     last = day(before + (S.days[cid] || C[cid].days) - 1);
   return last < today ? [today, today] : [day(before), last];
 }
+// A Sunday market on a stay from Monday to Thursday: none of your days has it.
+function wkNoDay(p) {
+  const shut = p?.crowd?.shut;
+  if (!shut || shut.length < 4 || !S.startDate || !S.trip.includes(p.cityId)) return false;
+  const from = tkFirstDay(p.cityId);
+  for (let i = 0; i < (S.days[p.cityId] || C[p.cityId].days); i++)
+    if (!shut.includes(crWeekday(tpShift(from, i)))) return false;
+  return true;
+}
 // Shut for the whole of the stay, so a starting plan should not offer it.
 function wkShutStay(p) {
-  if (!p?.works) return false;
+  if (!p?.works) return wkNoDay(p);
   const [a, b] = wkDays(p.cityId);
   return wkShutOn(p, a) && wkShutOn(p, b);
 }

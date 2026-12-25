@@ -77,6 +77,18 @@
       "busy": 3,
       "calm": "open"
     },
+    "apia-api-umu": {
+      "busy": 1,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
+    },
+    "apia-api-church": {
+      "busy": 1,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
+    },
     "athens-acropolis-and-parthenon": {
       "busy": 3,
       "calm": "open",
@@ -195,6 +207,12 @@
       "busy": 3,
       "calm": "open"
     },
+    "bath-bath-pub-roast": {
+      "busy": 2,
+      "calm": "mid",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
+    },
     "beijing-badaling-great-wall": {
       "busy": 3,
       "calm": "open",
@@ -282,6 +300,12 @@
     "bogota-salt-cathedral-of-zipaquira": {
       "busy": 3,
       "calm": "open"
+    },
+    "bogota-usaquen-sunday-market": {
+      "busy": 2,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
     },
     "boston-boston-freedom-trail": {
       "busy": 2,
@@ -433,6 +457,12 @@
       "busy": 3,
       "calm": "early"
     },
+    "casablanca-casa-couscous": {
+      "busy": 2,
+      "calm": "mid",
+      "wd": false,
+      "shut": [0, 1, 2, 3, 4, 6]
+    },
     "chania-balos-lagoon-excursion": {
       "busy": 3,
       "calm": "open"
@@ -448,6 +478,12 @@
     "chania-samaria-gorge-day-hike": {
       "busy": 3,
       "calm": "open"
+    },
+    "chiang-mai-sunday-walking-street": {
+      "busy": 3,
+      "calm": "eve",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
     },
     "chiang-mai-wat-chedi-luang": {
       "busy": 2,
@@ -1084,6 +1120,18 @@
       "busy": 3,
       "calm": "open"
     },
+    "koh-samui-bophut-friday-market": {
+      "busy": 3,
+      "calm": "eve",
+      "wd": false,
+      "shut": [0, 1, 2, 3, 4, 6]
+    },
+    "kota-kinabalu-kk-gaya": {
+      "busy": 2,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
+    },
     "koyasan-koyasan-kongobu-ji": {
       "busy": 1,
       "calm": "open"
@@ -1208,11 +1256,6 @@
       "busy": 2,
       "calm": "early"
     },
-    "kyoto-sohonke-nishin-soba-matsuba": {
-      "busy": 2,
-      "calm": "pm",
-      "shut": [3]
-    },
     "kyoto-ryoan-ji": {
       "busy": 2,
       "calm": "open"
@@ -1221,6 +1264,11 @@
       "busy": 2,
       "calm": "open",
       "alt": "kyoto-to-ji"
+    },
+    "kyoto-sohonke-nishin-soba-matsuba": {
+      "busy": 2,
+      "calm": "pm",
+      "shut": [3]
     },
     "kyoto-tenryu-ji": {
       "busy": 2,
@@ -2037,6 +2085,12 @@
       "busy": 3,
       "calm": "open"
     },
+    "otavalo-ota-animals": {
+      "busy": 2,
+      "calm": "early",
+      "wd": false,
+      "shut": [0, 1, 2, 3, 4, 5]
+    },
     "palma-calo-des-moro": {
       "busy": 3,
       "calm": "early"
@@ -2128,6 +2182,12 @@
     "phuket-big-buddha": {
       "busy": 2,
       "calm": "open"
+    },
+    "phuket-lard-yai-sunday-market": {
+      "busy": 3,
+      "calm": "eve",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
     },
     "phuket-phang-nga-bay": {
       "busy": 3,
@@ -2251,6 +2311,12 @@
       "busy": 3,
       "calm": "open"
     },
+    "rio-de-janeiro-hippie-fair": {
+      "busy": 2,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
+    },
     "rio-de-janeiro-selaron": {
       "busy": 3,
       "calm": "early"
@@ -2360,6 +2426,12 @@
     "santorini-pyrgos-village": {
       "busy": 1,
       "calm": "eve"
+    },
+    "sapa-sapa-bacha": {
+      "busy": 2,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
     },
     "sapporo-shiroi-koibito-park": {
       "busy": 2,
@@ -2533,6 +2605,12 @@
     "stockholm-stockholm-vasa": {
       "busy": 3,
       "calm": "open"
+    },
+    "sucre-suc-tarabuco": {
+      "busy": 2,
+      "calm": "open",
+      "wd": false,
+      "shut": [1, 2, 3, 4, 5, 6]
     },
     "sydney-blue-mountains": {
       "busy": 3,

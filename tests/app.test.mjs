@@ -1067,7 +1067,7 @@ test('a city whose details land after the typing joins the search', async () => 
   // The page's first look is up; the app takes the city in only once the rest of its code is here.
   await page.waitForSelector('.first-look .local-name');
   await page.waitForFunction(() => typeof codeDone !== 'undefined');
-  await go(page, '#/');
+  await go(page, '#/', { taps: false });
   await page.fill('#browse-search', '伏見稲荷');
   assert.equal(await page.locator('#search-suggest button').count(), 0);
   assert.ok(held.late > 0, 'the code is on its way');
@@ -1281,8 +1281,8 @@ test('a long trip reads well: short title, folded route, labels apart, long days
   await go(page, '#/story/my-trip');
   await page.waitForSelector('.st-citytip');
   await page.waitForTimeout(300);
-  // The cover names two cities and counts the rest, and stays inside the screen.
-  assert.equal(await page.innerText('.story-hero h1'), 'Tokyo, Nikko and 7 more');
+  // Nine cities are named by their country (ltName in src/kit.js), and the cover stays inside the screen.
+  assert.equal(await page.innerText('.story-hero h1'), 'Japan');
   assert.ok(
     await page.$eval('.story-hero', (el) => el.scrollWidth <= el.clientWidth),
     'the cover is wider than the screen',

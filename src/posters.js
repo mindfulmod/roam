@@ -72,11 +72,13 @@ function poOf(t) {
     plan = t.id ? plStored(t.id) : null,
     log = t.id ? tsVisits(t.id) : null;
   if (t.id) {
-    const on = (log?.log.travellers || plan?.travellers || [])
-      .filter((x) => x.status === 'active')
-      .map((x) => ({ id: x.id, name: x.name, color: acctColor(x.id) }))
-      // The same order on every friend's phone.
-      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    // The log knows only you until it has been fetched: whichever names more of you.
+    const active = (x) => (x?.travellers || []).filter((y) => y.status === 'active'),
+      from = active(plan).length > active(log?.log).length ? plan : log?.log,
+      on = active(from)
+        .map((x) => ({ id: x.id, name: x.name, color: tgColor(from, x.id) }))
+        // The same order on every friend's phone.
+        .sort((a, b) => (a.id < b.id ? -1 : 1));
     if (on.length) base.who = on;
   }
   if (t.plan === '#/trip' && S.trip.length)
@@ -144,7 +146,10 @@ function poTag(spec, shape, or = '', named = true) {
   if (url) poLast.set(slot, url);
   else {
     poAsks.set(key, { spec, shape, slot, or });
-    poTimer ||= setTimeout(poFill, 60);
+    // Turning a new poster into a picture takes a phone a moment: only once the page is at rest.
+    poTimer ||= window.requestIdleCallback
+      ? requestIdleCallback(poFill, { timeout: 1200 })
+      : setTimeout(poFill, 300);
   }
   const src = url || poLast.get(slot);
   return `<img class="poster po-${shape}${src ? '' : ' po-wait'}" src="${src || PO_BLANK}"${url ? '' : ` data-poster="${key}"`} alt="${named ? esc(poWords(spec)) : ''}" width="${PO_SHAPES[shape][0]}" height="${PO_SHAPES[shape][1]}" decoding="async">`;

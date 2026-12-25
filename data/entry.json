@@ -26,7 +26,8 @@
     0
    ],
    "src": "https://travel.gc.ca/destinations/argentina",
-   "yfRisk": true
+   "yfRisk": true,
+   "onward": true
   },
   "Armenia": {
    "need": "evisa",
@@ -56,6 +57,9 @@
      "Seeds, soil, wood"
     ]
    ],
+   "work": {
+    "need": "visa"
+   },
    "src": "https://travel.gc.ca/destinations/australia",
    "yf": "from"
   },
@@ -147,7 +151,11 @@
    },
    "src": "https://travel.gc.ca/destinations/bolivia",
    "yf": "ask",
-   "yfRisk": true
+   "yfRisk": true,
+   "onward": true,
+   "stamp": true,
+   "yfFrom": "risk",
+   "ext": "Migration gives 30 more days for free, twice, up to 90 a year."
   },
   "Bosnia and Herzegovina": {
    "need": "free",
@@ -178,7 +186,9 @@
    ],
    "carry": "copy",
    "src": "https://travel.gc.ca/destinations/brazil",
-   "yfRisk": true
+   "yfRisk": true,
+   "onward": true,
+   "ext": "The Federal Police can give you more before the first 90 run out."
   },
   "Bulgaria": {
    "need": "free",
@@ -229,7 +239,8 @@
      "Food: declare it"
     ]
    ],
-   "src": "https://travel.gc.ca/destinations/chile"
+   "src": "https://travel.gc.ca/destinations/chile",
+   "ext": "You can ask online for up to 90 more, before the first 90 run out."
   },
   "China": {
    "need": "free",
@@ -240,6 +251,10 @@
    ],
    "note": "Your hotel registers you.",
    "carry": "orig",
+   "work": {
+    "need": "free",
+    "days": 30
+   },
    "src": "https://travel.gc.ca/destinations/china",
    "yf": "from"
   },
@@ -257,7 +272,13 @@
    "src": "https://travel.gc.ca/destinations/colombia",
    "yf": "ask",
    "yfRisk": true,
-   "note": "Canadians pay an entry fee, about CA$90: online first, or by credit card on arrival."
+   "note": "Canadians pay an entry fee, about CA$90: online first, or by credit card on arrival.",
+   "yfFrom": [
+    "Brazil",
+    "Uganda"
+   ],
+   "onward": true,
+   "ext": "You can ask Colombian migration for more, up to 180 days a year."
   },
   "Cook Islands": {
    "need": "free",
@@ -367,7 +388,17 @@
    "yf": [
     "Uganda"
    ],
-   "yfRisk": true
+   "yfRisk": true,
+   "per": "12 months",
+   "ext": "You can ask once for another 90 days.",
+   "land": {
+    "from": [
+     "Colombia",
+     "Peru"
+    ],
+    "title": "Police record check",
+    "text": "Coming by land from Colombia or Peru, Ecuador asks for a record check of the last five years, apostilled and in Spanish. Without one, its border office looks up your record."
+   }
   },
   "Egypt": {
    "need": "evisa",
@@ -490,6 +521,10 @@
    ],
    "soon": "ETIAS",
    "carry": "id",
+   "work": {
+    "need": "free",
+    "days": 90
+   },
    "src": "https://travel.gc.ca/destinations/germany"
   },
   "Ghana": {
@@ -558,6 +593,10 @@
     1,
     "out"
    ],
+   "work": {
+    "need": "free",
+    "days": 90
+   },
    "src": "https://travel.gc.ca/destinations/hong-kong"
   },
   "Hungary": {
@@ -608,6 +647,9 @@
     }
    ],
    "carry": "orig",
+   "work": {
+    "need": "visa"
+   },
    "src": "https://travel.gc.ca/destinations/india",
    "yf": "from",
    "bring": [
@@ -726,6 +768,10 @@
     ]
    ],
    "carry": "orig",
+   "work": {
+    "need": "visa",
+    "note": "It is for being paid there on top of your salary."
+   },
    "src": "https://travel.gc.ca/destinations/japan"
   },
   "Jordan": {
@@ -975,6 +1021,10 @@
    ],
    "soon": "ETIAS",
    "carry": "id",
+   "work": {
+    "need": "free",
+    "days": 90
+   },
    "src": "https://travel.gc.ca/destinations/netherlands"
   },
   "New Zealand": {
@@ -1095,7 +1145,10 @@
    ],
    "carry": "id",
    "src": "https://travel.gc.ca/destinations/peru",
-   "yfRisk": true
+   "yfRisk": true,
+   "onward": true,
+   "per": "12 months",
+   "stamp": true
   },
   "Philippines": {
    "need": "free",
@@ -1263,6 +1316,12 @@
      "Vapes"
     ]
    ],
+   "work": {
+    "need": "free",
+    "days": 90,
+    "note": "Speaking, exhibiting or training others? Tell the ministry first.",
+    "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exempt-activities/eligible-activities"
+   },
    "src": "https://travel.gc.ca/destinations/singapore",
    "yf": "from"
   },
@@ -1317,6 +1376,10 @@
     "url": "https://www.e-arrivalcard.go.kr/",
     "when": "Up to 3 days before, or paper",
     "optional": true
+   },
+   "work": {
+    "need": "free",
+    "days": 180
    },
    "src": "https://travel.gc.ca/destinations/south-korea"
   },
@@ -1492,6 +1555,9 @@
     "in"
    ],
    "note": "Some medicines, like codeine, need a permit first.",
+   "work": {
+    "need": "visa"
+   },
    "src": "https://travel.gc.ca/destinations/united-arab-emirates",
    "yf": "from"
   },
@@ -1504,6 +1570,10 @@
    "pp": [
     0
    ],
+   "work": {
+    "need": "visa",
+    "note": "The page says “business visa or work permit”."
+   },
    "src": "https://travel.gc.ca/destinations/united-kingdom"
   },
   "United States": {
@@ -1513,6 +1583,10 @@
     0
    ],
    "note": "Staying 30+ days? Register online.",
+   "work": {
+    "need": "free",
+    "note": "Bring proof of what you are there to do."
+   },
    "src": "https://travel.gc.ca/destinations/united-states"
   },
   "Uruguay": {

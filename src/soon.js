@@ -74,7 +74,7 @@ function lmNight() {
     o = budgetOrigin();
   if (!c || !o?.zone || !S.startDate || lmLeft() < 0 || gwLand() !== null) return '';
   if (lvGet(LM_LAND) === S.startDate || feFlyDay() || tkFlights() || jlLand()) return '';
-  if ((S.days[c.id] || c.days) < 2) return '';
+  if ((S.days[c.id] || c.days) < 2 || lmLater()) return '';
   const night = feLandsAt(c, o, S.startDate, '21:00'),
     day = feLandsAt(c, o, S.startDate, '09:00');
   return night >= 28 && night < 40 && day >= 17 && day < 26 ? tpShift(S.startDate, 1) : '';
@@ -82,21 +82,29 @@ function lmNight() {
 function lmNightHtml() {
   const day = lmNight();
   return day
-    ? `<p class="lm-night">${icon('moon')}<span><b>Night flight?</b> You land ${esc(psDay(day))}</span><button type="button" class="btn light small" data-action="fe-move">Start then</button></p>`
+    ? `<p class="lm-night">${icon('moon')}<span><b>Night flight?</b> You land ${esc(psDay(day))}</span>${geTrip() ? feMoveHtml('') : '<button type="button" class="btn light small" data-action="fe-move">Start then</button>'}</p>`
     : '';
 }
 
 // ---------------------------------------------------------------- the evening you fly out
+// Your own first day: on a trip with friends some come later, or a day early (src/comego.js).
+const lmFirst = (dates) => cgMine()?.from || dates.first;
+const lmLater = () => (cgMine()?.from || '') > S.startDate;
+// Where you land then.
+function lmTo(dates) {
+  const d = rdDayList()[tpDays(dates.first, lmFirst(dates))];
+  return d ? d.to || d.city : C[S.trip[0]];
+}
 // Flights kept here for the evening before the first day, first to last.
 const lmOut = (dates = rdDates()) =>
   dates && gwLand() === null
-    ? tkList().filter((t) => t.kind === 'flight' && t.at && t.day === tpShift(dates.first, -1))
+    ? tkList().filter((t) => t.kind === 'flight' && t.at && t.day === tpShift(lmFirst(dates), -1))
     : [];
 // When to be at the airport for a flight from home. Which door you leave from, nobody told us.
-const lmGate = (at) => at - (lvAbroad(C[S.trip[0]]) ? 180 : 120);
+const lmGate = (at, dates = rdDates()) => at - (lvAbroad(lmTo(dates)) ? 180 : 120);
 // Next up on that day, in the shape src/nextup.js draws; null on any other.
 function lmFly(dates = rdDates(), now = new Date()) {
-  const list = dates && dates.today === tpShift(dates.first, -1) ? lmOut(dates) : [];
+  const list = dates && dates.today === tpShift(lmFirst(dates), -1) ? lmOut(dates) : [];
   if (!list.length) return null;
   const mins = now.getHours() * 60 + now.getMinutes(),
     done = nuDone(dates.today),
@@ -109,12 +117,18 @@ function lmFly(dates = rdDates(), now = new Date()) {
       ticket: t,
       ...(t === list[0] ? { gate: lmGate(nuMins(t.at)) } : { way: 'change planes' }),
     };
-  const land = feLanding();
+  const joins = lmFirst(dates) !== dates.first,
+    at = joins && cgMine().fromAt,
+    land = !joins && feLanding();
   return {
     id: `out-${dates.today}`,
-    title: `On the way to ${shortName(C[S.trip[0]])}`,
+    title: `On the way to ${shortName(lmTo(dates))}`,
     ico: 'plane',
-    way: land ? `${feLandWords(land)}, tomorrow` : 'Sleep if you can',
+    way: land
+      ? `${feLandWords(land)}, tomorrow`
+      : at
+        ? `You get there ${geClock(at)}, tomorrow`
+        : 'Sleep if you can',
     quiet: true,
     end: true,
   };
@@ -122,7 +136,7 @@ function lmFly(dates = rdDates(), now = new Date()) {
 function lmFlyHtml(dates) {
   const e = lmFly(dates);
   if (!e) return '';
-  const c = C[S.trip[0]];
+  const c = lmTo(dates);
   return `<section class="rd-card rd-today lm-fly" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-idle" aria-hidden="true">${icon('plane')}</span><span class="rd-title"><span class="eyebrow">Today</span><h2>Fly to ${esc(shortName(c))}</h2></span>${offSlot()}</div>${nuHtml()}<div class="rd-tools">${flOutButton(c)}</div></section>`;
 }
 const flOutButton = (c) =>
@@ -149,16 +163,20 @@ function lmAtHome(c) {
 const LM_WEEK = 'sunday monday tuesday wednesday thursday friday saturday'.split(' ');
 const LM_FILL =
   / (?:a|an|the|to|in|on|for|of|from|and|with|at|me|my|us|we|i|go|going|fly|flying|flights?|leave|leaving|trips?|visit|visiting|travel|plan|holiday|vacation|last minute|this|starting) /;
+// "singapore for work", "business trip to london", "conference in berlin 3 days" (src/busy.js).
+const LM_WORK =
+  / (?:(?:for|on|a|an|my) )*(?:(?:work|business)(?: (?:trip|travel|meetings?|conference))?|conference|meetings)(?= )/;
 let lmNames = null;
 function lmAsk(q) {
-  if (!/\d|day|week|night|tomorrow|today|tonight/.test(q)) return null;
+  if (!/\d|day|week|night|tomorrow|today|tonight/.test(q) && !LM_WORK.test(` ${q} `)) return null;
   lmNames ??= CITIES.flatMap((c) =>
     [...new Set([plain(c.name), plain(shortName(c)), plain(c.id)])].map((n) => [n, c]),
   ).sort((a, b) => b[0].length - a[0].length);
   let t = ` ${q} `,
     on = '',
     days = 0,
-    people = 0;
+    people = 0,
+    work = false;
   const take = (re, f) => {
       const was = t;
       t = t.replace(re, (...m) => (f(...m), ' '));
@@ -181,6 +199,7 @@ function lmAsk(q) {
   if (to.length !== 1) return null;
   const c = to[0];
   t = t.replace(/ +/g, ' ');
+  take(LM_WORK, () => (work = true));
   const date = (d, m) => {
     const i = M.findIndex((x) => x.startsWith(m)),
       y = Number(today.slice(0, 4)),
@@ -202,7 +221,9 @@ function lmAsk(q) {
     on = tpShift(today, next === 'next ' && n < 5 ? n + 7 : n);
   });
   // "in two days" is when; "two days in Lisbon" is how long.
-  if (!on) take(new RegExp(` in ${N} days?(?= )`), (_, n) => (on = tpShift(today, num(n) || 1)));
+  // As it was typed: "in Berlin 3 days" is how long too.
+  const when = new RegExp(` in ${N} days?(?= )`);
+  if (!on && when.test(` ${q} `)) take(when, (_, n) => (on = tpShift(today, num(n) || 1)));
   take(new RegExp(` ${N} (day|night|week)s?(?= )`), (_, n, w) => {
     const k = num(n) || 1;
     days = w === 'week' ? k * 7 : w === 'night' ? k + 1 : k;
@@ -213,17 +234,25 @@ function lmAsk(q) {
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days) || days > 30 || people > 12) return null;
+  if (t.trim() || !(on || days || work) || days > 30 || people > 12) return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
-  if (!on && countryNames().has(plain(c.name))) return null;
-  const n = days || c.days,
-    id = new URLSearchParams({ c: c.id, d: n, ...(on && { on }), ...(people && { p: people }) });
+  if (!on && !work && countryNames().has(plain(c.name))) return null;
+  const n = days || (work ? 5 : c.days),
+    id = new URLSearchParams({
+      c: c.id,
+      d: n,
+      ...(on && { on }),
+      ...(people && { p: people }),
+      ...(work && { w: 1 }),
+    });
   return {
     kind: 'soon',
     id: String(id),
     pic: c.id,
     label: `Plan ${shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
-    sub: `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+    sub: work
+      ? 'Evenings and free days planned around work'
+      : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
@@ -238,6 +267,7 @@ function lmGo(id) {
       startDate: on,
       checklist: ['pl-days'],
       ...(x.get('p') && { people: Number(x.get('p')) }),
+      ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,
   );

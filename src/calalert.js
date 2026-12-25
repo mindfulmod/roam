@@ -60,10 +60,14 @@ function caList(now = Date.now()) {
     const noon = new Date(dates.first + 'T12:00:00Z');
     noon.setUTCDate(noon.getUTCDate() + i);
     const day = noon.toISOString().slice(0, 10);
-    if (day < dates.today) return;
+    // Nor what the others do before you join them.
+    if (day < dates.today || day < lmFirst(dates)) return;
     const here = d.to || d.city,
       done = nuDone(day),
-      events = nuTimed(dates, list, day, 0, null).sort((a, b) => a.at - b.at),
+      events = nuTimed(dates, list, day, 0, null)
+        // Your work hours are in your own calendar already.
+        .filter((e) => !e.until)
+        .sort((a, b) => a.at - b.at),
       ride = d.to && events.find(nuRide);
     let last = null; // the timed thing before, when you go on from there and not from the stay
     for (const e of events) {
@@ -227,7 +231,7 @@ function caReadyRow() {
 }
 document.addEventListener('click', (e) => {
   // The sheet comes with the last script (src/help.js waits for it).
-  const a = ownDone && e.target.closest?.('[data-action^="ca-"]')?.dataset.action;
+  const a = tapDone && e.target.closest?.('[data-action^="ca-"]')?.dataset.action;
   if (a === 'ca-open') caDraw();
   else if (a === 'ca-add') caAdd();
   else if (a === 'ca-try') caTry();

@@ -9,8 +9,8 @@ let tfOpen = null,
   tfWant = null,
   tfWantFor = '';
 
-// Most days one trip can hold: 21 a city (the day stepper's top) plus travel days.
-const tfMaxDays = () => tfIds().length * 21 + transferDays(),
+// Most days one trip can hold: DAYS_MAX a city (the day stepper's top) plus travel days.
+const tfMaxDays = () => tfIds().length * DAYS_MAX + transferDays(),
   tfDays = (id) => S.days[id] || C[id].days,
   tfIds = () => S.trip.filter((id) => C[id]),
   tfSkipped = (id) => S.checklist.includes('tf-skip-' + id);
@@ -36,7 +36,7 @@ function tfPace() {
 // A shorter way through the cities (first city kept), worth showing past 80 km and 12 %.
 function tfWay() {
   const ids = tfIds(),
-    best = bestOrder(ids),
+    best = bestOrder(ids, Math.max(1, ltStuck())),
     now = routeDist(ids),
     save = now - routeDist(best);
   return { best, save, better: ids.length > 2 && save > 80 && save > now * 0.12 };
@@ -76,7 +76,7 @@ function tfSplit(n, ids = tfIds(), moves = transferDays()) {
   const a = Object.fromEntries(ids.map((id) => [id, 1])),
     w = (id) => C[id].days,
     score = (id) =>
-      a[id] >= 21
+      a[id] >= DAYS_MAX
         ? -Infinity
         : a[id] < Math.min(2, w(id))
           ? 3

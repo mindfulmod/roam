@@ -51,7 +51,7 @@ const field = (text, k) =>
 
 test('one file with every leave time, right in any time zone, and no booking numbers', async () => {
   const page = await trip('2027-07-01T12:00:00Z', 'America/Toronto');
-  await page.evaluate(() => loadOwn().then(() => caDraw()));
+  await page.evaluate(() => loadTap().then(() => caDraw()));
   assert.match(await page.innerText('.ca-list'), /Leave for Nozomi 21/);
   const { name, text } = await save(page, '[data-action="ca-add"]');
   assert.equal(name, 'trip-leave-times.ics');
@@ -97,7 +97,7 @@ test('a moved time: Today says so, the next file has only that, the old one is n
 test('try one: a test 15 minutes ahead; nothing timed says what to do', async () => {
   const page = await trip('2027-07-12T09:00:00+09:00', 'Asia/Tokyo', []);
   assert.equal(await page.locator('.ca-today').count(), 0);
-  await page.evaluate(() => loadOwn().then(() => caDraw()));
+  await page.evaluate(() => loadTap().then(() => caDraw()));
   assert.match(await page.innerText('.ca-none'), /Nothing in your plan has a time yet/);
   const { text } = await save(page, '[data-action="ca-try"]');
   assert.match(field(text, 'DTSTART')[0], /^20270712T001[56]00Z$/);

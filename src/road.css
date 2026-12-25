@@ -1363,3 +1363,89 @@ html.big .st-miles strong {
     padding: 0 0 4px;
   }
 }
+/* A story of months: one chapter a city (src/story.js), its print, its days, and the road inside. */
+.st-chap {
+  border-bottom: 1px solid var(--line);
+}
+.st-chap > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 8px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.st-chap > summary::-webkit-details-marker {
+  display: none;
+}
+.st-chap > summary > .st-print {
+  flex: none;
+  width: 56px;
+  border-width: 5px;
+  aspect-ratio: 1.15;
+  transform: rotate(-1.5deg);
+}
+.st-chap:nth-child(even) > summary > .st-print {
+  transform: rotate(1.5deg);
+}
+.st-chap-w {
+  flex: 1;
+  min-width: 0;
+}
+.st-chap-w b,
+.st-chap-w small {
+  display: block;
+}
+.st-chap-w b {
+  font: 21px/1.2 var(--display);
+}
+.st-chap-w small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.st-chap > summary > .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.st-chap[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------------- The way into the film */
+/* A stub on the fold between the cover's photo and its words. */
+.st-film {
+  position: absolute;
+  z-index: 2;
+  top: -30px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--orange);
+  border-image: var(--edge-sign);
+  border-radius: var(--r-plate);
+  background: var(--teal-fill);
+  color: #fff;
+  font: 700 15px var(--display);
+  box-shadow: 0 3px 10px #0004;
+  cursor: pointer;
+}
+.st-film .icon {
+  width: 24px;
+  height: 24px;
+}
+.st-film .icon * {
+  stroke: currentColor;
+}
+@media (min-width: 900px) {
+  .st-film {
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+}

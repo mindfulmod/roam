@@ -16,7 +16,13 @@
 let dyAt = null; // the day open in the sheet: { city, n }
 
 // A set day keeps its own order; the others put the busiest early one first (src/crowd.js).
-const dyOrder = (d, date) => (d.day?.agreed ? d.items : crTodayOrder(d.items, date));
+// Stops of the group's day that go on before you land or after you leave are the others' (feMissed).
+const dyOrder = (d, date) =>
+  d.day?.miss?.length
+    ? d.items.filter((p) => !d.day.miss.includes(p.id))
+    : d.day?.agreed
+      ? d.items
+      : crTodayOrder(d.items, date);
 // Today, as it will go: a place booked for 1 pm by any of you shows its hour and stands where 1 pm
 // falls in the day, not first because it gets busy.
 function dyToday(d, date) {
@@ -44,9 +50,16 @@ const dyStops = (bin) => bin.items.map((p) => [p.id, bin.at?.[p.id] || '']);
 
 // ---------------------------------------------------------------- changing a day
 // Every day of a city as it stands now, set. Returns the days that were not set before.
+// On a trip with friends, as the days are without your work hours and your flights: those are yours
+// to tell (src/tells.js, src/meetup.js), and a friend's days don't stop at your meetings. The first
+// and last day go by the times all of you told.
 function dyFreeze(city) {
-  const bins = citySchedule(C[city]).bins,
-    set = (S.agreed[city] ??= {}),
+  const work = S.work;
+  const plan = dyTrip() && plView(S.with);
+  if (plan) S.work = { ...work, on: false };
+  const bins = feAll(plan, () => citySchedule(C[city]).bins);
+  S.work = work;
+  const set = (S.agreed[city] ??= {}),
     fresh = [];
   bins.forEach((b, i) => {
     if (set[i + 1]) return;

@@ -10,7 +10,7 @@ const psDone = (id) => S.checklist.includes(id);
 
 function psSteps() {
   // What is held as a ticket is booked (src/tickets.js): only the rest is asked for.
-  const beds = [...new Set(S.trip)].filter((id) => C[id]),
+  const beds = [...new Set(S.trip)].filter((id) => C[id] && !ltOpenStop(id)),
     slept = beds.filter((id) => tkBed(id)).length,
     stays = slept === beds.length,
     flights = tkFlights(),
@@ -157,6 +157,7 @@ function psMonthList() {
   return out;
 }
 function psMonthInfo(m) {
+  if (ltLong()) return ltMonthInfo(m);
   const cs = S.trip.map((id) => C[id]).filter(Boolean),
     w = cs.map((c) => (typeof wxMonth === 'function' ? wxMonth(c, m) : {})),
     crowd = Math.max(...cs.map((c) => PS_CROWD.indexOf(COSTS.seasons?.[c.id]?.[m - 1] || 'S'))),
@@ -227,9 +228,9 @@ function psDatesHtml() {
       .concat(marks.some((x) => x.peak) ? [['queue', 'Crowds']] : [])
       .map(([ico, t]) => `<span>${icon(ico)}${t}</span>`)
       .join('');
-  return `<p class="ps-mo-h">${icon('star')}<span>Best time for ${esc(names)}</span></p><ol class="ps-months" aria-label="Pick a month">${tiles}</ol>${key ? `<p class="ps-mo-key" aria-hidden="true">${key}</p>` : ''}<label class="ps-date">${icon('calendar')}<span>First day</span><input type="date" id="plan-date" value="${esc(S.startDate)}" min="${tlToday()}"></label>${
+  return `<p class="ps-mo-h">${icon('star')}<span>${ltLong() ? 'Best month to leave' : `Best time for ${esc(names)}`}</span></p><ol class="ps-months" aria-label="Pick a month">${tiles}</ol>${key ? `<p class="ps-mo-key" aria-hidden="true">${key}</p>` : ''}<label class="ps-date">${icon('calendar')}<span>First day</span><input type="date" id="plan-date" value="${esc(S.startDate)}" min="${tlToday()}"></label>${
     span
-      ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p>${lmNightHtml()}<button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
+      ? `<p class="ps-span">${icon('route')}<span>${esc(psDay(span.first))} → ${esc(psDay(span.last))}</span><small>${span.span} days</small></p>${ltFirmHtml('step')}${lmNightHtml()}<button class="btn small" data-action="ps-step" data-id="book">${icon('check')} Looks good</button>`
       : ''
   }`;
 }

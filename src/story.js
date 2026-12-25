@@ -290,6 +290,29 @@ const stActsHtml = (s) =>
 
 // One day: its road runs down the page from its own milestone, past each stop. A day that starts in
 // a new city opens on that city's drawn skyline, whose road turns down into the day's.
+// A trip of months is told a city at a time: each stay is a chapter that opens in place, with one chip
+// for it above. `m.chaps` is null for shorter trips and while editing, where every day is laid out.
+const ST_LONG = 21;
+function stChapters(m) {
+  if (m.days.length <= ST_LONG) return null;
+  const out = [];
+  for (const d of m.days) {
+    // A day in two cities belongs to the one it ends in; a day with only a ride, to the one before.
+    const id = d.rows.filter((r) => !r.leg).at(-1)?.cityId || out.at(-1)?.id;
+    if (!id) continue;
+    if (out.at(-1)?.id === id) out.at(-1).days.push(d);
+    else out.push({ id, k: out.length, days: [d] });
+  }
+  return out.length > 2 ? out : null;
+}
+const stChapOf = (m, day) => m.chaps?.find((c) => c.days.some((d) => d.i === day));
+function stChapHtml(c) {
+  const a = c.days[0],
+    b = c.days.at(-1),
+    stops = c.days.flatMap((d) => d.rows.filter((r) => !r.leg)),
+    pic = stops.find((s) => s.photos.length)?.photos[0].id || stops.find((s) => s.id)?.id;
+  return `<details class="st-chap" id="st-chap-${c.k}" style="--day:${stColor(a.i)}"${c.k ? '' : ' open'}><summary>${pic ? stPrint(photoTag(pic)) : ''}<span class="st-chap-w"><b>${esc(shortName(C[c.id]))}</b><small>${a === b ? `Day ${a.no}` : `Days ${a.no}\u2060–\u2060${b.no}`} · ${stops.length} ${stops.length === 1 ? 'place' : 'places'}</small></span>${icon('down')}</summary>${c.days.map((d) => stDayHtml(d)).join('')}</details>`;
+}
 function stDayHtml(day) {
   const cities = (d) => d.rows.filter((r) => !r.leg).map((r) => r.cityId),
     before = storyNow?.days[day.i - 1],
@@ -380,6 +403,18 @@ const stCount = (n, one, many = one) =>
 const stPoster = (m) =>
   m.st.sample || poOwn(m.st.cover) || !stFromLog(m.st) ? null : poOfStory(m.id);
 
+// The trip as a short film (src/film.js), once it is over: one tap, on the fold of the cover's ticket.
+const stFilmReady = (m) => {
+  if (stEditing || m.stops.length < 2) return false;
+  if (m.st.sample) return true;
+  if (stMine(m.st)) return tpOfStory(m.id)?.now === 'story';
+  return (vwSeenTrip(m.st.trip)?.ends || m.days.at(-1).date) < tlToday();
+};
+const stFilmDoor = (m) =>
+  stFilmReady(m)
+    ? `<button class="st-film" data-action="story-film" aria-label="Watch the trip as a film">${icon('film')}<span>Film</span></button>`
+    : '';
+
 // The cover and the facts row, on their own so an edit can redraw them in place.
 function stHeroHtml(m) {
   const { st } = m,
@@ -387,7 +422,7 @@ function stHeroHtml(m) {
     drawn = stPoster(m),
     people = stPeople(st),
     names = people.map((t) => esc(t.name)).join(', ');
-  return `<section class="shared-hero story-hero">${drawn ? poTag(drawn, 'land', photoTag(st.cover, '', false)) : photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div>${drawn ? '' : `<span class="hero-credit">${photoCredit(st.cover)}</span>`}${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
+  return `<section class="shared-hero story-hero">${drawn ? poTag(drawn, 'land', photoTag(st.cover, '', false)) : photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}${stFilmDoor(m)}</div>${drawn ? '' : `<span class="hero-credit">${photoCredit(st.cover)}</span>`}${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
 }
 function stFactsHtml(m) {
   const { st, stops } = m,
@@ -500,6 +535,7 @@ function renderStory(id) {
   // Your own story is the last stage of your trip, under Trip; a friend's comes to you in the Feed.
   headerActive(stMine(st) ? 'trip' : 'feed');
   stEditing = location.hash.split('/')[3] === 'edit' && stMine(st) && !stFromLog(st);
+  m.chaps = stEditing ? null : stChapters(m);
   const trip = stEditing ? null : tpOfStory(id);
   if (trip) tpRemember(trip, 'story');
   document.body.classList.toggle('st-editing', stEditing);
@@ -511,14 +547,17 @@ function renderStory(id) {
     mins: timed.filter((s) => s.cityId === cid).reduce((a, s) => a + s.mins, 0),
     date: days[stops.find((s) => s.cityId === cid).day].date,
   }));
-  const topMins = Math.max(...cityMins.map((x) => x.mins));
+  const topMins = Math.max(...cityMins.map((x) => x.mins)),
+    // Of many cities, the ones that had the most of it.
+    barred =
+      cityMins.length > 8 ? [...cityMins].sort((a, b) => b.mins - a.mins).slice(0, 6) : cityMins;
   const longest = [...timed].sort((a, b) => b.mins - a.mins).slice(0, 5);
   // Where the time went, once there is something to compare: two cities, or three stops.
   const bars = cityMins.length > 1 && cityMins.every((x) => x.mins > 0),
     top = timed.length > 2,
     time =
       bars || top
-        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${cityMins.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${stPrint(photoTag(s.photos[0]?.id || s.id))}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
+        ? `<div class="st-panel"><h2>Where the time went</h2>${bars ? `<div class="st-citybars">${barred.map((x) => `<div class="st-citybar"><span>${esc(x.c.name)}</span><i style="--w:${Math.round((x.mins / topMins) * 100)}%"></i><em>${stDur(x.mins)}</em></div>`).join('')}</div>` : ''}${top ? `<h3>Longest stops</h3><ol class="st-longest">${longest.map((s, k) => `<li style="--n:${k};--day:${stColor(s.day)};--w:${Math.max(8, Math.round((s.mins / longest[0].mins) * 100))}%"><button data-action="story-goto" data-i="${s.i}"><span class="st-long-pic" aria-hidden="true">${stPrint(photoTag(s.photos[0]?.id || s.id))}</span><span class="st-long-name">${esc(s.name)}</span><i class="st-long-bar" aria-hidden="true"></i><em>${stDur(s.mins)}</em></button></li>`).join('')}</ol>` : ''}</div>`
         : '';
   $('#app').innerHTML =
     `<div class="wrap story-page">` +
@@ -527,8 +566,8 @@ function renderStory(id) {
     (stEditing ? '' : wuCardHtml(id, m) || '') +
     stFactsHtml(m) +
     (stEditing ? edBanner(m) : stRipStrip(m)) +
-    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}" style="--day:${stColor(d.i)}">Day ${d.no}</button>`).join('')}` : ''}</div></div>` +
-    `<div class="story-timeline" id="story-timeline">${days.map((d) => stDayHtml(d)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
+    `<div class="story-layout"><div class="story-mapcol"><div class="story-mapbox"><div id="story-map" aria-label="Map of the trip route"></div><div class="story-maptools">${stops.length > 1 ? `<button class="btn small" data-action="story-play" id="story-play" aria-pressed="false">${icon('route')}<span>Play the trip</span></button>` : ''}<span class="story-now" id="story-now" aria-live="polite"></span></div></div><div class="chips story-days${days.length > 1 ? '' : ' one'}" id="story-days"><button class="chip st-playchip" data-action="story-play">${icon('route')}<span>Play</span></button>${days.length > 1 ? `<button class="chip active" data-action="story-day" data-id="all">Whole trip</button>${m.chaps ? m.chaps.map((c) => `<button class="chip" data-action="story-day" data-id="c${c.k}" style="--day:${stColor(c.days[0].i)}">${esc(shortName(C[c.id]))}</button>`).join('') : days.map((d) => `<button class="chip" data-action="story-day" data-id="${d.i}" style="--day:${stColor(d.i)}">Day ${d.no}</button>`).join('')}` : ''}</div></div>` +
+    `<div class="story-timeline" id="story-timeline">${m.chaps ? m.chaps.map(stChapHtml).join('') : days.map((d) => stDayHtml(d)).join('')}${stEditing ? '' : stEndHtml(m)}</div></div>` +
     `<section class="st-after${time ? '' : ' one'}">${time}` +
     `<div class="st-panel st-passport">${landHtml(m.cityIds.map((id) => C[id].country))}<h2>What this trip left behind</h2><p class="muted">${stSolo(st) ? `${esc(st.country)}, filled in on your map.` : `${esc(st.country)}, filled in on ${stPeople(st).length} maps.`}</p><div class="st-stamps">${cityMins.map((x, i) => stStamp(x.c, stDate(x.date, { day: 'numeric', month: 'short', year: 'numeric' }), i)).join('')}</div></div></section>` +
     (st.sample
@@ -543,6 +582,8 @@ function renderStory(id) {
   if (stEditing) edBar();
   else spStoryFill();
   if (stStacked() && location.hash.split('/')[3] === 'tap') storyTap(0);
+  // A link straight to the film presses its button.
+  if (location.hash.split('/')[3] === 'film') $('.st-film')?.click();
 }
 
 function storyMapInit(m) {
@@ -756,11 +797,11 @@ function storyActive(i, zoom = true) {
   $(`.st-pin[data-pin="${i}"]`)?.classList.add('active');
   m.markers.forEach((mk, k) => mk.setZIndexOffset(k === i ? 1000 : 0));
   storyDayLines(s.day);
-  const now = $('#story-now');
+  const chap = stChapOf(m, s.day),
+    chip = chap ? `c${chap.k}` : String(s.day),
+    now = $('#story-now');
   if (now) now.textContent = `Day ${s.dayNo}, stop ${s.n} · ${s.name}`;
-  $$('#story-days .chip').forEach((c) =>
-    c.classList.toggle('active', c.dataset.id === String(s.day)),
-  );
+  $$('#story-days .chip').forEach((c) => c.classList.toggle('active', c.dataset.id === chip));
   storyChipIntoView();
   if (!zoom || Date.now() < (m.hold || 0)) return;
   clearTimeout(m.fly);
@@ -815,6 +856,8 @@ function storyChipIntoView() {
 // Scrolls so the element sits just under the pinned map on small screens, or mid-screen beside it.
 function storyScroll(el) {
   if (!el) return;
+  const chap = el.closest('.st-chap');
+  if (chap) chap.open = true;
   const r = el.getBoundingClientRect(),
     stacked = stStacked();
   // Measured from where the map sits once pinned, which it may not be yet near the top of the page.
@@ -892,7 +935,10 @@ function storyDay(id) {
     storyChipIntoView();
     return;
   }
-  const dayStops = m.stops.filter((s) => s.day === Number(id));
+  const chap = id[0] === 'c' && m.chaps?.[Number(id.slice(1))],
+    dayStops = m.stops.filter((s) =>
+      chap ? chap.days.some((d) => d.i === s.day) : s.day === Number(id),
+    );
   m.hold = Date.now() + 1500;
   clearTimeout(m.fly);
   storyActive(dayStops[0].i, false);
@@ -902,7 +948,7 @@ function storyDay(id) {
     animate: !m.calm,
   });
   storyChipIntoView();
-  storyScroll($('#st-day-' + id));
+  storyScroll($(chap ? `#st-chap-${chap.k}` : '#st-day-' + id));
 }
 // Play walks through every stop in order, like someone telling the trip.
 function storyPlay(on) {
@@ -1376,6 +1422,7 @@ function storyLeave() {
     storyNow.io?.disconnect();
     storyNow.skyIO?.disconnect();
   }
+  filmClose('leave');
   $('.st-tap')?.remove();
   $('.st-sheet')?.remove();
   $('.ed-bar')?.remove();
@@ -1444,7 +1491,8 @@ document.addEventListener('click', (e) => {
         ),
       );
     else storyPlay(!storyNow.timer);
-  } else if (a === 'story-tap-next') storyTap(storyNow.tap + 1);
+  } else if (a === 'story-film') withTap(() => filmOpen());
+  else if (a === 'story-tap-next') storyTap(storyNow.tap + 1);
   else if (a === 'story-tap-prev') storyTap(storyNow.tap - 1);
   else if (a === 'story-tap-close') storyTapClose();
   else if (a === 'story-tap-again') storyTap(0);

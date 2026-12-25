@@ -189,7 +189,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'help') helpOpen(id);
   else if (a === 'sf-share') sfShare(id);
   else if (a === 'food') foodOpen(id, b.dataset.key);
-  else if (a === 'menu') ownDone && mnOpen(id, b.dataset.key);
+  else if (a === 'menu') tapDone && mnOpen(id, b.dataset.key);
   else if (a === 'menu-diet') mnDietToggle(id, b.dataset.key);
   else if (a === 'fd-edit') fdEdit(id);
   else if (a === 'fd-pick') fdPick(id, b.dataset.key);
@@ -244,7 +244,11 @@ document.addEventListener('click', (e) => {
     // Open the trip from the top, where the next step waits (the city list was tapped far down).
     window.scrollTo({ top: 0, behavior: 'instant' });
   } else if (a === 'days') {
-    S.days[id] = Math.max(1, Math.min(21, (S.days[id] || C[id].days) + Number(b.dataset.dir)));
+    const was = S.days[id] || C[id].days,
+      n = Math.max(ltLeast(id) || 1, Math.min(DAYS_MAX, was + Number(b.dataset.dir)));
+    if (n === was)
+      return void (b.dataset.dir < 0 && ltLeast(id) > 1 && toast('Those days are behind you.'));
+    S.days[id] = n;
     persist();
     const y = window.scrollY;
     renderTrip();
@@ -252,22 +256,23 @@ document.addEventListener('click', (e) => {
   } else if (a === 'move') {
     const i = S.trip.indexOf(id),
       j = i + Number(b.dataset.dir);
-    if (j >= 0 && j < S.trip.length) {
+    // On the trip, only the stops ahead change places (src/longtrip.js).
+    if (j >= 0 && j < S.trip.length && !ltHeld(id) && !ltHeld(S.trip[j])) {
       [S.trip[i], S.trip[j]] = [S.trip[j], S.trip[i]];
       persist();
       const y = window.scrollY;
       renderTrip();
       window.scrollTo(0, y);
       // Two cards swapped: a short glow says which one you moved.
-      $(`.routecard [data-action="move"][data-id="${id}"]`)
-        ?.closest('.routecard')
-        .classList.add('just-moved');
+      const card = $(`.routecard [data-action="move"][data-id="${id}"]`)?.closest('.routecard');
+      card?.classList.add('just-moved');
+      ltOpenUp(card);
     }
   } else if (a === 'optimize') optimizeRoute();
   else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'print') ownDone && ppPrintTrip();
+  else if (a === 'print') tapDone && ppPrintTrip();
   else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;

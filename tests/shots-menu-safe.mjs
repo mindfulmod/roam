@@ -30,7 +30,7 @@ for (const [w, h] of [
       await page.evaluate((p) => localStorage.setItem('tr-food', JSON.stringify(p)), food);
       await page.reload();
       await page.waitForSelector('.eatcard');
-      await page.waitForFunction(() => ownDone);
+      await page.waitForFunction(() => tapDone);
       await page.evaluate((id) => mnOpen(id), cid);
       await page.waitForSelector('.mn-safe');
       await page.waitForTimeout(400);
