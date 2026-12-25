@@ -60,14 +60,18 @@ function psSteps() {
       ],
     ]
       .filter(Boolean)
-      .map(([id, ico, label, when, auto, kept]) => ({
-        id,
-        ico,
-        label,
-        when,
-        kept,
-        done: auto || psDone(id),
-      }));
+      .map(([id, ico, label, when, auto, kept]) => {
+        // Booked, but for the days the trip had before (src/changed.js).
+        const moved = chWord(id);
+        return {
+          id,
+          ico,
+          label,
+          when,
+          kept: moved || kept,
+          done: !moved && (auto || psDone(id)),
+        };
+      });
   return [
     { key: 'cities', ico: 'map', label: 'Cities', done: S.trip.length > 0 },
     { key: 'days', ico: 'clock', label: 'Days', done: psDone('pl-days') },
@@ -243,13 +247,15 @@ function psCarryMonth() {
   psOpen = 'dates';
 }
 function psPickMonth(k) {
-  const [y, m] = k.split('-').map(Number);
+  const [y, m] = k.split('-').map(Number),
+    had = S.startDate;
   S.startDate = psMonthDay(y, m);
   psOpen = 'dates';
   persist();
   const sy = window.scrollY;
   renderTrip();
   window.scrollTo(0, sy);
+  if (had && had !== S.startDate) chToast();
 }
 
 // The card, or nothing once every stop is done or the trip has started.

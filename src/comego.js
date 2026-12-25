@@ -222,6 +222,10 @@ const cgSaid = (plan) =>
     const x = cgOf(plan, t.id);
     return x && (x.from || x.to || cgMore(x));
   });
+// Said for dates the trip has since moved away from: no answer until they move it too (src/changed.js).
+const cgOld = (x, span) =>
+  Boolean(x?.from && (x.from > span.last || x.from < tpShift(span.first, -7))) ||
+  Boolean(x?.to && (x.to < span.first || x.to > tpShift(span.last, 7)));
 // Nobody has said anything yet: one row that asks. Then a road for each of you.
 function cgHtml(plan) {
   const span = cgSpan(plan),
@@ -237,16 +241,21 @@ function cgHtml(plan) {
         late = x.from > span.first ? Math.min(span.n - 1, tpDays(span.first, x.from)) : 0,
         early = x.to && x.to < span.last ? Math.max(0, tpDays(x.to, span.last)) : 0,
         width = Math.max(1, span.n - late - early),
-        when = [
-          late &&
-            `from ${plShort(x.from)}${x.fromAt ? `, ${geClock(x.fromAt).replace(' ', '\u00a0')}` : ''}`,
-          early &&
-            `until ${plShort(x.to)}${x.toAt ? `, ${geClock(x.toAt).replace(' ', '\u00a0')}` : ''}`,
-        ]
+        old = cgOld(x, span),
+        when = (
+          old
+            ? [`was ${plShort(x.from || x.to)}, before the move`]
+            : [
+                late &&
+                  `from ${plShort(x.from)}${x.fromAt ? `, ${geClock(x.fromAt).replace(' ', '\u00a0')}` : ''}`,
+                early &&
+                  `until ${plShort(x.to)}${x.toAt ? `, ${geClock(x.toAt).replace(' ', '\u00a0')}` : ''}`,
+              ]
+        )
           .filter(Boolean)
           .join(' '),
         more = cgMore(x);
-      return `<li>${geFace(plan, id)}<div class="cg-t"><span><b>${esc(geFirst(plan, id))}</b>${more ? ` <i aria-label="with ${esc(cgWith(x))}">+${more}</i>` : ''}</span><small>${when ? esc(when) : `<span class="sr-only">The whole trip</span>`}</small></div><div class="cg-line" aria-hidden="true"><span class="cg-road${late ? ' in' : ''}${early ? ' out' : ''}" style="left:${pct(late)}%;width:${pct(width)}%"></span>${today >= 0 && today < span.n ? `<span class="cg-now" style="left:${pct(today + 0.5)}%"></span>` : ''}</div></li>`;
+      return `<li>${geFace(plan, id)}<div class="cg-t"><span><b>${esc(geFirst(plan, id))}</b>${more ? ` <i aria-label="with ${esc(cgWith(x))}">+${more}</i>` : ''}</span><small>${when ? esc(when) : `<span class="sr-only">The whole trip</span>`}</small></div><div class="cg-line" aria-hidden="true">${old ? '' : `<span class="cg-road${late ? ' in' : ''}${early ? ' out' : ''}" style="left:${pct(late)}%;width:${pct(width)}%"></span>`}${today >= 0 && today < span.n ? `<span class="cg-now" style="left:${pct(today + 0.5)}%"></span>` : ''}</div></li>`;
     },
     total = cgAll(plan);
   return `<section class="pl-sec cg-card" aria-labelledby="cg-h"><header><h2 id="cg-h">${icon('friends')} Who’s there when</h2><button type="button" class="btn light small" data-action="cg-open">${icon('pencil')} Mine</button></header><p class="cg-ends"><b>${total} of you</b><span>${esc(plShort(span.first))}</span><span>${esc(plShort(span.last))}</span></p><ul>${plMeFirst(

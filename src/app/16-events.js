@@ -379,9 +379,11 @@ document.addEventListener('change', (e) => {
       lastHash = location.hash;
     }
   } else if (t.id === 'trip-date' || t.id === 'plan-date') {
+    const had = S.startDate;
     S.startDate = t.value;
     if (t.id === 'plan-date') psOpen = 'dates';
     tripChange = true;
+    if (had && t.value && had !== t.value) setTimeout(chToast, 0);
   } else if (t.id === 'trip-pace') {
     S.pace = t.value;
     tripChange = true;
@@ -416,6 +418,7 @@ document.addEventListener('change', (e) => {
     S.checklist = t.checked
       ? [...new Set([...S.checklist, t.dataset.checklist])]
       : S.checklist.filter((x) => x !== t.dataset.checklist);
+    if (t.checked) chTicked(t.dataset.checklist);
     persist();
     rdTicked(t);
     if (t.closest('.ps-card')) tripChange = true;
