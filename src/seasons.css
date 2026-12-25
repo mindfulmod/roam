@@ -206,16 +206,16 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .citypage .sk-fall {
-    animation: sk-settle 5s cubic-bezier(0.2, 0.6, 0.35, 1) backwards;
+    animation: sk-settle 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) backwards;
   }
   .citypage .sk-fall1 {
-    animation-duration: 6.5s;
+    animation-duration: 3s;
   }
   .citypage .sk-fall2 {
-    animation-duration: 8s;
+    animation-duration: 3.6s;
   }
   .citypage .sk-rain {
-    animation-duration: 1.6s;
+    animation-duration: 1.2s;
   }
 }
 @keyframes sk-settle {
