@@ -892,5 +892,34 @@
   "local": {
     "name": "Σαντορίνη",
     "lang": "el"
-  }
+  },
+  "events": [
+    {
+      "name": "Good Friday lights",
+      "months": [
+        4,
+        5
+      ],
+      "when": "Orthodox Good Friday",
+      "note": "Pyrgos glows with thousands of small flames as the procession passes.",
+      "on": [
+        {
+          "from": "2027-04-30",
+          "to": "2027-04-30",
+          "what": "Good Friday lights",
+          "sub": "In Pyrgos, after dark"
+        },
+        {
+          "from": "2028-04-14",
+          "to": "2028-04-14",
+          "what": "Good Friday lights",
+          "sub": "In Pyrgos, after dark"
+        }
+      ],
+      "usual": [
+        "04-01",
+        "05-07"
+      ]
+    }
+  ]
 }

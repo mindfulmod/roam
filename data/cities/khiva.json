@@ -614,5 +614,23 @@
   "local": {
     "name": "Xiva",
     "lang": "uz"
-  }
+  },
+  "events": [
+    {
+      "name": "Navruz",
+      "months": [
+        3
+      ],
+      "when": "21 March",
+      "note": "Spring new year: music and tightrope walkers by the old walls.",
+      "on": [
+        {
+          "from": "03-21",
+          "to": "03-21",
+          "what": "Navruz",
+          "sub": "Public holiday, music by the old walls"
+        }
+      ]
+    }
+  ]
 }

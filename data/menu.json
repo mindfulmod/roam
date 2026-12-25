@@ -315,7 +315,12 @@
     },
     "China": {
       "dishes": [
-        ["宫保鸡丁", "Gōngbǎo jīdīng", "Chicken, peanuts and chili", ["chicken", "spicy"]],
+        [
+          "宫保鸡丁",
+          "Gōngbǎo jīdīng",
+          "Chicken, peanuts and chili",
+          ["chicken", "spicy", "peanut"]
+        ],
         [
           "麻婆豆腐",
           "Mápó dòufu",
@@ -399,7 +404,7 @@
         ["蚵仔煎", "Ô-á-tsian", "Oyster omelette", ["shell", "egg"]],
         ["雞排", "Jī pái", "Big fried chicken cutlet", ["chicken"]],
         ["臭豆腐", "Chòu dòufu", "Fermented tofu, fried", ["veg"]],
-        ["刈包", "Guà bāo", "Steamed bun with braised pork", ["pork"]],
+        ["刈包", "Guà bāo", "Steamed bun with braised pork", ["pork", "peanut"]],
         ["蔥油餅", "Cōngyóubǐng", "Scallion pancake", ["veg"]]
       ],
       "safe": {
@@ -437,7 +442,7 @@
             "豆花",
             "Dòuhuā",
             "Soft tofu pudding, sweet toppings",
-            ["veg"],
+            ["veg", "peanut"],
             ["veg", "vegan", "gf", "halal"]
           ],
           [
@@ -493,7 +498,7 @@
             "齋腸粉",
             "Jaai cheung fan",
             "Plain rice rolls, sweet and sesame sauce",
-            ["veg"],
+            ["veg", "peanut"],
             ["veg", "vegan", "halal"]
           ],
           [
@@ -537,11 +542,7 @@
             "gogi, saengseon, gyeran, uyu ppae juseyo",
             "No meat, fish, egg or milk, please"
           ],
-          "halal": [
-            "돼지고기랑 술 빼 주세요",
-            "dwaejigogirang sul ppae juseyo",
-            "No pork or alcohol, please"
-          ],
+          "halal": ["할랄 음식 있어요?", "hallal eumsik isseoyo?", "Do you have halal food?"],
           "gf": [
             "밀가루랑 간장 빼 주세요",
             "milgarurang ganjang ppae juseyo",
@@ -553,7 +554,7 @@
             "사찰음식",
             "Sachal eumsik",
             "Temple food: no meat, fish or garlic",
-            ["veg"],
+            ["veg", "nuts"],
             ["veg", "vegan", "halal"]
           ],
           [
@@ -577,16 +578,22 @@
             ["veg"],
             ["veg", "vegan", "gf", "halal"]
           ],
-          ["호떡", "Hotteok", "Sweet pancake filled with brown sugar", ["veg"], ["veg", "halal"]]
+          [
+            "호떡",
+            "Hotteok",
+            "Sweet pancake, brown sugar, often nuts",
+            ["veg", "peanut", "nuts"],
+            ["veg", "halal"]
+          ]
         ]
       }
     },
     "Thailand": {
       "dishes": [
-        ["ผัดไทย", "Phat Thai", "Fried noodles, shrimp, egg, peanuts", ["shell", "egg"]],
+        ["ผัดไทย", "Phat Thai", "Fried noodles, shrimp, egg, peanuts", ["shell", "egg", "peanut"]],
         ["ต้มยำกุ้ง", "Tom yam kung", "Hot and sour shrimp soup", ["shell", "spicy"]],
         ["แกงเขียวหวาน", "Kaeng khiao wan", "Green curry, often chicken", ["chicken", "spicy"]],
-        ["ส้มตำ", "Som tam", "Green papaya salad, fish sauce", ["fish", "spicy"]],
+        ["ส้มตำ", "Som tam", "Green papaya salad, fish sauce", ["fish", "spicy", "peanut"]],
         [
           "ข้าวผัด",
           "Khao phat",
@@ -600,7 +607,7 @@
           ["pork", "chicken", "spicy", "egg"]
         ],
         ["ข้าวมันไก่", "Khao man kai", "Poached chicken on rice", ["chicken"]],
-        ["มัสมั่น", "Matsaman", "Mild curry, potato, peanuts, often chicken", ["chicken"]]
+        ["มัสมั่น", "Matsaman", "Mild curry, potato, peanuts, often chicken", ["chicken", "peanut"]]
       ],
       "safe": {
         "ask": {
@@ -622,21 +629,21 @@
             "อาหารเจ",
             "Ahan jay",
             "Vegan shops under a yellow flag",
-            ["veg"],
+            ["veg", "peanut", "nuts"],
             ["veg", "vegan", "halal"]
           ],
           [
             "ผัดไทยเจ",
             "Phat Thai jay",
             "Pad thai with tofu, no fish sauce",
-            ["veg"],
+            ["veg", "peanut"],
             ["veg", "vegan", "halal"]
           ],
           [
             "ส้มตำเจ",
             "Som tam jay",
             "Papaya salad, no fish sauce",
-            ["veg", "spicy"],
+            ["veg", "spicy", "peanut"],
             ["veg", "vegan", "halal"]
           ],
           [
@@ -656,26 +663,26 @@
         ["Phở gà", "", "Chicken noodle soup", ["chicken"]],
         ["Bánh mì", "", "Baguette sandwich, often pork", ["pork"]],
         ["Bún chả", "", "Grilled pork, noodles, herbs", ["pork"]],
-        ["Gỏi cuốn", "", "Fresh rolls, shrimp and pork", ["shell", "pork"]],
+        ["Gỏi cuốn", "", "Fresh rolls, shrimp, pork, peanut dip", ["shell", "pork", "peanut"]],
         ["Cơm tấm", "", "Broken rice, grilled pork", ["pork", "egg"]],
         ["Bún bò Huế", "", "Spicy beef noodle soup, often pork too", ["beef", "pork", "spicy"]],
-        ["Cơm chay", "", "Vegetarian rice plate", ["veg"]]
+        ["Cơm chay", "", "Vegetarian rice plate", ["veg", "peanut"]]
       ],
       "safe": {
         "ask": {
           "veg": ["Tôi ăn chay, không nước mắm", "", "I eat vegetarian, no fish sauce"],
           "vegan": ["Tôi ăn chay, không trứng, không sữa", "", "Vegetarian, no egg, no milk"],
-          "halal": ["Tôi không ăn thịt heo", "", "I don’t eat pork"],
+          "halal": ["Ở đây có món halal không?", "", "Do you have halal food here?"],
           "gf": ["Không nước tương, không bột mì", "", "No soy sauce, no wheat flour"]
         },
         "dishes": [
-          ["Cơm chay", "", "Vegetarian rice plate", ["veg"], ["veg", "vegan", "halal"]],
+          ["Cơm chay", "", "Vegetarian rice plate", ["veg", "peanut"], ["veg", "vegan", "halal"]],
           ["Phở chay", "", "Rice noodle soup, vegetable broth", ["veg"], ["veg", "vegan", "halal"]],
           [
             "Gỏi cuốn chay",
             "",
             "Fresh rolls with tofu and herbs",
-            ["veg"],
+            ["veg", "peanut"],
             ["veg", "vegan", "halal"]
           ],
           ["Bánh mì chay", "", "Baguette with tofu or mock meat", ["veg"], ["veg", "halal"]]
@@ -856,10 +863,10 @@
     },
     "Morocco": {
       "dishes": [
-        ["طاجين", "Tajine", "Slow-cooked stew, chicken, lamb or veg", ["chicken"]],
+        ["طاجين", "Tajine", "Slow-cooked stew, chicken, lamb or veg", ["chicken", "nuts"]],
         ["كسكس", "Couscous", "Steamed semolina with veg and meat", []],
         ["حريرة", "Harira", "Tomato, lentil and chickpea soup, often lamb", []],
-        ["بسطيلة", "Pastilla", "Sweet and savoury chicken pie", ["chicken", "egg"]],
+        ["بسطيلة", "Pastilla", "Sweet and savoury chicken pie", ["chicken", "egg", "nuts"]],
         ["طنجية", "Tanjia", "Beef slow-cooked in a clay pot", ["beef"]],
         ["كفتة", "Kefta", "Grilled minced meat", ["beef"]],
         ["زعلوك", "Zaalouk", "Smoky eggplant and tomato dip", ["veg"]],
@@ -910,10 +917,15 @@
     "India": {
       "dishes": [
         ["दाल", "Dal", "Lentil stew", ["veg"]],
-        ["पनीर", "Paneer", "Fresh cheese in a curry", ["veg"]],
-        ["बिरयानी", "Biryani", "Spiced rice, often chicken or mutton", ["chicken", "spicy"]],
+        ["पनीर", "Paneer", "Fresh cheese in a curry", ["veg", "nuts"]],
+        [
+          "बिरयानी",
+          "Biryani",
+          "Spiced rice, often chicken or mutton",
+          ["chicken", "spicy", "nuts"]
+        ],
         ["छोले", "Chole", "Chickpea curry", ["veg", "spicy"]],
-        ["थाली", "Thali", "Set plate of small dishes, veg or non-veg", []],
+        ["थाली", "Thali", "Set plate of small dishes, veg or non-veg", ["nuts"]],
         ["दोसा", "Dosa", "Crisp rice and lentil pancake", ["veg"]],
         ["तंदूरी चिकन", "Tandoori chicken", "Chicken roasted in a clay oven", ["chicken", "spicy"]],
         ["आलू गोभी", "Aloo gobi", "Potato and cauliflower", ["veg"]]
@@ -968,9 +980,9 @@
           "Fried noodles, egg, often chicken or prawn",
           ["egg", "chicken", "shell"]
         ],
-        ["Sate ayam", "", "Chicken skewers, peanut sauce", ["chicken"]],
+        ["Sate ayam", "", "Chicken skewers, peanut sauce", ["chicken", "peanut"]],
         ["Rendang", "", "Slow-cooked spicy beef", ["beef", "spicy"]],
-        ["Gado-gado", "", "Veg salad, peanut sauce", ["veg", "egg"]],
+        ["Gado-gado", "", "Veg salad, peanut sauce", ["veg", "egg", "peanut"]],
         ["Bakso", "", "Beef meatball soup", ["beef"]],
         ["Babi guling", "", "Roast pig (Bali)", ["pork"]],
         ["Tempe goreng", "", "Fried soybean cake", ["veg"]]
@@ -997,14 +1009,14 @@
             "Gado-gado",
             "",
             "Veg salad, peanut sauce; ask: no terasi",
-            ["veg", "egg"],
+            ["veg", "egg", "peanut"],
             ["veg", "halal"]
           ],
           [
             "Pecel",
             "",
             "Greens in peanut sauce; ask: no terasi",
-            ["veg", "spicy"],
+            ["veg", "spicy", "peanut"],
             ["veg", "vegan", "halal"]
           ]
         ]
@@ -1012,19 +1024,24 @@
     },
     "Malaysia": {
       "dishes": [
-        ["Nasi lemak", "", "Coconut rice, anchovies, egg, chili", ["fish", "egg", "spicy"]],
+        [
+          "Nasi lemak",
+          "",
+          "Coconut rice, anchovies, egg, chili",
+          ["fish", "egg", "spicy", "peanut"]
+        ],
         ["Char kway teow", "", "Fried flat noodles, shrimp, egg", ["shell", "egg"]],
         ["Roti canai", "", "Flaky flatbread, dal or curry dip", ["veg"]],
         [
           "Laksa",
           "",
           "Spicy noodle soup, prawns, fish or chicken",
-          ["shell", "fish", "chicken", "spicy"]
+          ["shell", "fish", "chicken", "spicy", "nuts"]
         ],
-        ["Satay", "", "Chicken or beef skewers, peanut sauce", ["chicken", "beef"]],
+        ["Satay", "", "Chicken or beef skewers, peanut sauce", ["chicken", "beef", "peanut"]],
         ["Nasi kandar", "", "Rice with mixed curries", ["chicken", "spicy"]],
         ["Hokkien mee", "", "Noodles in dark sauce, often pork", ["pork"]],
-        ["Mee goreng mamak", "", "Spicy fried noodles", ["egg", "spicy"]]
+        ["Mee goreng mamak", "", "Spicy fried noodles", ["egg", "spicy", "peanut"]]
       ],
       "safe": {
         "ask": {

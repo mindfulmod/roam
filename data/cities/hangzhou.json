@@ -689,5 +689,34 @@
   "local": {
     "name": "杭州市",
     "lang": "zh-hans"
-  }
+  },
+  "events": [
+    {
+      "name": "Qiantang tidal bore",
+      "months": [
+        9,
+        10
+      ],
+      "when": "18th day of the eighth lunar month",
+      "note": "The world’s largest tidal wave runs up the river. Best at Yanguan, about an hour away. Stay behind the rails.",
+      "on": [
+        {
+          "from": "2027-09-18",
+          "to": "2027-09-18",
+          "what": "Qiantang tidal bore",
+          "sub": "Best at Yanguan, stay behind the rails"
+        },
+        {
+          "from": "2028-10-06",
+          "to": "2028-10-06",
+          "what": "Qiantang tidal bore",
+          "sub": "Best at Yanguan, stay behind the rails"
+        }
+      ],
+      "usual": [
+        "09-10",
+        "10-10"
+      ]
+    }
+  ]
 }

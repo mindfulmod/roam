@@ -1627,36 +1627,6 @@ small {
   pointer-events: none;
   color: var(--muted);
 }
-.map-pin {
-  height: 30px;
-  min-width: 30px;
-  padding: 0 8px;
-  border: 2px solid var(--k-fff-b);
-  border-radius: 20px;
-  background: var(--teal-fill);
-  color: #fff;
-  box-shadow: 0 3px 9px #2c282340;
-  font: 600 13px/26px sans-serif;
-  text-align: center;
-  white-space: nowrap;
-}
-.map-pin.eat {
-  background: var(--k-d88647-s);
-}
-.map-pin.shop {
-  background: var(--k-84719a-s);
-}
-.map-pin.selected {
-  background: var(--orange);
-  transform: scale(1.12);
-}
-.map-pin.city {
-  height: 13px;
-  width: 13px;
-  min-width: 13px;
-  padding: 0;
-  border: 2px solid var(--k-fff-b);
-}
 .map-popup {
   width: 215px;
 }
@@ -1683,13 +1653,6 @@ small {
   padding: 6px 9px;
   font-size: 13px;
   color: #fff;
-}
-.leaflet-popup-content-wrapper {
-  border-radius: 13px;
-}
-.leaflet-control-zoom {
-  margin-top: 78px !important;
-  border: 1px solid var(--k-d8ddd4-b) !important;
 }
 .leaflet-control-attribution {
   font-size: 13px !important;
@@ -3536,20 +3499,6 @@ small {
   line-height: 1.6;
   margin-top: 18px;
 }
-.stay-pin {
-  background: var(--orange);
-  border: 3px solid var(--k-fff-b);
-  box-shadow: 0 2px 9px #2c282350;
-  color: #fff;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  font: 25px/27px var(--display);
-  text-align: center;
-}
-#map-stay-control {
-  margin: 10px 0;
-}
 #map-diet {
   font-size: 13px;
   min-height: 36px;
@@ -4353,21 +4302,12 @@ small.rankwhy {
 .map-sheet {
   display: contents;
 }
-.mapaside .chips > #map-diet,
-.mapaside .chips > #map-stay-control {
+.mapaside .chips > #map-diet {
   flex-basis: 100%;
-}
-.mapaside .chips > #map-stay-control:empty {
-  display: none;
 }
 .sheet-handle,
 .map-card {
   display: none;
-}
-.map-pin.focused {
-  transform: scale(1.35);
-  background: var(--orange);
-  z-index: 5;
 }
 
 /* ------------------------------------------------------------------
@@ -4571,20 +4511,6 @@ small.rankwhy {
     font-size: 13px;
     font-weight: 600;
     background-color: var(--k-fff-s);
-    box-shadow: 0 2px 8px #22201d22;
-  }
-  .mapaside .chips > #map-stay-control {
-    flex-basis: auto;
-    flex-shrink: 0;
-    margin: 0;
-  }
-  .mapaside .chips > #map-stay-control .btn {
-    min-height: 36px;
-    border-radius: 30px;
-    border-color: transparent;
-    border-image: none;
-    font-size: 13px;
-    padding: 6px 14px;
     box-shadow: 0 2px 8px #22201d22;
   }
   .mapaside > #map-card,
@@ -4801,16 +4727,6 @@ small.rankwhy {
   }
   .mapcanvas .leaflet-control-attribution {
     font-size: 13px;
-  }
-  .map-pin {
-    height: 32px;
-    min-width: 32px;
-    line-height: 28px;
-  }
-  .map-pin.city {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
   }
 
   /* ---------- City page ---------- */
@@ -6148,78 +6064,6 @@ a.fact b {
   }
 }
 
-/* A year of trip prices on the city page. */
-.yearstrip {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  border-image: var(--row-t);
-}
-.yearstrip-head strong {
-  display: block;
-  font-size: 14px;
-}
-.yearstrip-head small,
-.yearstrip-key {
-  color: var(--muted);
-  font-size: 13px;
-}
-.ybars {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 4px;
-  height: 84px;
-  margin: 10px 0 4px;
-  align-items: end;
-}
-.ybar {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: stretch;
-  gap: 3px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: var(--muted);
-}
-.ybar i {
-  display: block;
-  border-radius: 5px 5px 2px 2px;
-  background: var(--line);
-  min-height: 8px;
-  transition: background 0.15s;
-}
-.ybar.best i {
-  background: color-mix(in srgb, var(--teal) 55%, var(--line));
-}
-.ybar.active i {
-  background: var(--orange);
-}
-.ybar span {
-  font-size: 13px;
-  text-align: center;
-  line-height: 1;
-  height: 13px;
-}
-.ybar.active span {
-  color: var(--ink);
-  font-weight: 700;
-}
-.ybar:hover i {
-  filter: brightness(1.08);
-}
-.yearstrip-key i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--teal) 55%, var(--line));
-  vertical-align: -1px;
-}
-
 /* Hand-off to live search. */
 .pricelinks {
   margin-top: 12px;
@@ -7205,45 +7049,6 @@ a.fact b {
   top: 12px;
   z-index: 2;
 }
-.trip-pin {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-.trip-pin b {
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--k-e7764b-s);
-  color: #fff;
-  border: 2px solid var(--k-fff-b);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  box-shadow: 0 2px 6px #0003;
-}
-.trip-pin span {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--k-fff-s);
-  border-radius: 7px;
-  padding: 2px 7px;
-  box-shadow: 0 1px 4px #0002;
-}
-.trip-pin.flip span {
-  position: absolute;
-  right: 32px;
-}
-.trip-pin.above span {
-  position: absolute;
-  bottom: 32px;
-  left: 13px;
-  transform: translateX(-50%);
-}
 .routecardtop p {
   font-size: 13px;
 }
@@ -7860,10 +7665,6 @@ a.fact b {
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 1px 5px #0002;
-}
-.minimap .trip-pin b {
-  width: 22px;
-  height: 22px;
 }
 .rank-reason {
   padding: 18px;
@@ -8782,77 +8583,6 @@ a.srcchip:hover {
 }
 .daydots i.on {
   background: var(--teal-fill);
-}
-.cityglance .yearstrip {
-  border: 1px solid var(--line);
-  border-image: var(--edge-plate);
-  border-radius: var(--r-plate);
-  background: var(--k-fff-s);
-  padding: 14px;
-  margin-top: 10px;
-}
-.yearstrip-head strong {
-  font-size: 15px;
-}
-.yearstrip-head small,
-.yearstrip-key {
-  font-size: 13px;
-}
-.ybars {
-  height: 104px;
-}
-.ybar em {
-  height: 16px;
-  display: flex;
-  justify-content: center;
-  color: var(--k-d99a2b-t);
-}
-.ybar em .icon {
-  width: 14px;
-  height: 14px;
-}
-.ybar span {
-  font-size: 13px;
-  height: 15px;
-}
-.ybar.s-L i,
-.yearstrip-key i.s-L {
-  /* Quiet months: a soft ink tint, so the bars still show on the dark theme's charcoal. */
-  background: color-mix(in srgb, var(--ink) 22%, transparent);
-}
-.ybar.s-S i,
-.yearstrip-key i.s-S {
-  background: var(--k-a9a096-s);
-}
-.ybar.s-H i,
-.yearstrip-key i.s-H {
-  background: var(--k-eea77f-s);
-}
-.ybar.s-P i,
-.yearstrip-key i.s-P {
-  background: var(--k-d9634a-s);
-}
-.ybar.active i {
-  outline: 3px solid var(--ink);
-  outline-offset: 1px;
-}
-.yearstrip-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: center;
-  margin-top: 8px;
-  color: var(--muted);
-}
-.yearstrip-key span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.yearstrip-key .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--k-d99a2b-t);
 }
 .cmpbar:not([hidden]) {
   position: fixed;
@@ -9804,8 +9534,8 @@ img.photo {
 }
 
 /* ==========================================================================
-   Shorter city page on phones (2026-11-28): days, daily cost and When to go
-   share one card with shorter bars, and Trip cost + Your stay are two small
+   Shorter city page on phones (2026-11-28): days, flight and daily cost
+   share one card, and Trip cost + Your stay are two small
    buttons side by side, so the Sights tab arrives sooner.
    ========================================================================== */
 .city-prompts {
@@ -9858,7 +9588,7 @@ img.photo {
     border-image: var(--edge-card);
     border-radius: var(--r-card);
     background: var(--k-fff-s);
-    padding: 4px 0 12px;
+    padding: 4px 0;
     margin: 14px 0;
   }
   .cityglance .glance {
@@ -9880,6 +9610,10 @@ img.photo {
     font-size: 13px;
     margin-bottom: 4px;
   }
+  /* Without its small picture each label stays on one line. */
+  .cityglance .g-tile label .icon {
+    display: none;
+  }
   .cityglance .g-tile small {
     margin-top: 2px;
     font-size: 13px;
@@ -9890,36 +9624,6 @@ img.photo {
   .cityglance .daydots i {
     width: 9px;
     height: 9px;
-  }
-  .cityglance .yearstrip {
-    border: 0;
-    border-top: 1px solid var(--line);
-    border-image: var(--row-t);
-    border-radius: 0;
-    background: transparent;
-    margin: 8px 0 0;
-    padding: 12px 14px 0;
-  }
-  .cityglance .yearstrip-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .cityglance .yearstrip-head small {
-    font-size: 13px;
-    text-align: right;
-  }
-  .cityglance .ybars {
-    height: 72px;
-  }
-  .cityglance .yearstrip-key {
-    font-size: 13px;
-    gap: 2px 9px;
-  }
-  .cityglance .yearstrip-key .icon {
-    width: 12px;
-    height: 12px;
   }
   .cityhero {
     min-height: 300px;
@@ -10230,12 +9934,6 @@ details.unfit > p.muted {
   color: var(--muted);
   font-weight: 400;
 }
-.season-events {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.season-events .icon,
 .season-tip .icon {
   flex: none;
 }
@@ -10470,23 +10168,6 @@ img.tl-photo,
 /* ------------------------------------------------------------------
    Calm map: fewer words, clearer pins, one filter row
    ------------------------------------------------------------------ */
-/* Only the top ten of each kind carry a number. The rest are small dots with a full-size
-   tap area around them (the pin's box is 44px, the dot inside it 14px). */
-.map-pin.mini {
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
-  margin: 15px;
-  padding: 0;
-  border-width: 2px;
-  box-shadow: 0 1px 4px #2c282340;
-}
-.map-pin.mini.selected {
-  transform: scale(1.3);
-}
-.map-pin.mini.focused {
-  transform: scale(1.7);
-}
 /* The diet picker only shows with Eat picked; its own display rules must not bring it back. */
 #map-diet[hidden],
 .mapaside .chips > #map-diet[hidden] {
@@ -10607,7 +10288,6 @@ img.tl-photo,
 .mcb-city span {
   margin-left: auto;
   font-weight: 600;
-  opacity: 0.92;
 }
 @media (max-width: 760px) {
   .mapaside > .map-citybar {

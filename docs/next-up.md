@@ -97,6 +97,9 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
 - days set by hand or shared are never changed. They say "This day holds more than fits";
 - once the trip has begun, the other days are not reshuffled.
 
+On a shared trip the first and last day are your own (`rdDates().last`, against `all` for the
+group's): see "Coming and going" in [group-ease.md](group-ease.md).
+
 ## What friends booked
 
 A booking in the group's plan that is ticked as booked counts on every phone it is for (`tkGroup`,
@@ -177,9 +180,12 @@ and minutes from each end (`go`), the fare where one is published, and the page 
   has others after it. `hours` holds winter opening hours, with their source.
 - **Tonight's sky** is cloud over the city's dark hours, from Open-Meteo. It says how clear, never that the
   lights will show: nobody can promise them, and the app must not.
-- **Roads**: `wx.roads`, `wx.warn` and `wx.sky` in `data/wx.json` are the official road map, alerts and
-  aurora forecast. On a winter day out of town they come first, with one tap to swap with another day. The
-  app never says a road is safe or open.
+- **Roads** (`src/winroads.js`, `data/winter-roads.json`, guard `tests/winroads.test.mjs`): Canada by
+  province, Finland, Sweden, Norway and Iceland. The official road map and alerts come first on a winter
+  day out of town and on a drive to the next city, with "If one closes" and one tap to swap days. Tire rules
+  sit in the Practical tab and, when the trip has a car, in Ready to go. Every rule names the official page
+  it came from; read them again each autumn. The app never says a road is safe or open.
+- **Aurora forecast**: `wx.sky` in `data/wx.json`.
 - **Your own car**: `S.wheels` lists cities where you rent one for the days out. It changes the times, the
   cost and the way to the airport.
 - **A tour that moved**: "Called off, or moved?" on a ticket for a guide place puts it on another day.
@@ -246,3 +252,21 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 - While the Trip page draws, `rdDayList()` and `cityAuto()` are worked out once (`dayMemo`), and the
   sun on a day is kept per place and date (`wnSun`). Anything new that changes while it draws and
   moves the days must join their keys.
+
+## A trip decided days before
+
+`src/soon.js`. Advice counted from months ahead only says "you are late", so rows ask how near the trip is.
+
+- **Close** (`lmClose()`, first day within two weeks): the Book step gives the order, not dates. Permits say
+  "Apply today" and how long they can take (`wait` in `data/entry.json`, whole days; `waitIs: "min"` when a
+  permit must be asked for that long before). Saving up a little a week is gone.
+- **Late** (`lmLate()`, the dates were picked 10 days or less before the first day, and it is within a week):
+  flights, a bed and tickets lead Ready to go instead of sitting in "Already done?", and what a short trip
+  can do without folds away. Laws, papers and medicines are never in that fold. When the dates were picked is
+  kept on this phone only (`tr-dated`); a trip from before that was kept counts as planned long ago.
+- **Night flights**: "Night flight? You land Sat 17 Apr" moves the first day to the landing (`feMoveOn`). The
+  flight then leaves the evening before the trip begins, and that evening has its own card (`lmFly`), a line on
+  home and an alert in the phone's calendar.
+- **From home**: the first flight's alert and airport time go by the clock at home, not by the city it flies to.
+- **The search** reads "lisbon friday 5 days" (`lmAsk`): one city with a day, a length or both.
+- **Look again every year**: `wait`, Canada's urgent passport service, and how long a mail hold takes to start.

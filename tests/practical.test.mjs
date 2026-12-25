@@ -90,7 +90,7 @@ test('Practical tab: a few tiles, the rest in trip order behind one bar', async 
   // festival, the first area, the first "do", when to be at the airport.
   const fact = (k) => page.textContent(`#pr-${k} .pr-fact`);
   assert.match(await fact('entry'), /No visa.*Up to 90 days/);
-  assert.match(await fact('wx'), /Best Mar–May/);
+  assert.match(await fact('wx'), /Highs 9° to 31°/);
   assert.match(await fact('events'), /, [A-Z][a-z]{2}\+\d+ more/);
   assert.match(await fact('stay'), /^Shinjuku \+3$/);
   assert.match(await fact('manners'), /Shoes off/);

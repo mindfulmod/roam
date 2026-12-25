@@ -94,6 +94,23 @@ const IDEAS = {
     words: ['parents', 'grandparents', 'mom', 'mum', 'dad', 'seniors', 'elderly', 'older parents'],
     ids: 'vienna kyoto florence victoria salzburg copenhagen bath quebec-city lucerne singapore amsterdam bruges funchal honolulu seville',
   },
+  reunion: {
+    label: 'Family reunion',
+    why: 'Room and easy days for all ages',
+    plan: true,
+    words: [
+      'family reunion',
+      'family gathering',
+      'reunion',
+      'big family',
+      'whole family',
+      'extended family',
+      'multi generational',
+      'multigenerational',
+      'three generations',
+    ],
+    ids: 'puerto-vallarta punta-cana lagos palma honolulu orlando playa-del-carmen rhodes san-diego funchal phuket gold-coast tenerife seville',
+  },
   chair: {
     label: 'With a wheelchair',
     why: 'Lifts at most stations, few hills',
@@ -152,6 +169,13 @@ const IDEAS = {
     month: 4,
     words: ['cherry blossoms', 'cherry blossom', 'sakura', 'blossom'],
     ids: 'kyoto tokyo osaka nara yokohama nagoya kanazawa seoul gyeongju busan washington-dc',
+  },
+  halal: {
+    label: 'Halal food',
+    why: 'Halal food is easy to find',
+    words: ['muslim friendly', 'halal friendly', 'halal food', 'halal trip', 'halal'],
+    // Countries where data/food.json has halal at its easiest.
+    ids: 'istanbul kuala-lumpur dubai abu-dhabi marrakech singapore penang cairo cape-town delhi london berlin toronto jakarta fez antalya amsterdam langkawi',
   },
   veggie: {
     label: 'Vegan and veggie',
@@ -259,8 +283,9 @@ const ASK_COUNTRY = {
   'czech republic': 'Czechia',
   bosnia: 'Bosnia and Herzegovina',
 };
-const ASK_FILL =
-  /\b(a|an|and|any|around|at|away|be|best|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friend|friends|from|gentle|getaway|go|going|good|great|group|have|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|two|travel|traveling|travelling|trip|trips|us|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+const ASK_PEOPLE = new RegExp(
+  ` (?:(?:for|group of|party of|family of) (\\d{1,2}|${ASK_NUM.slice(1).join('|')})(?: people| persons| adults| travell?ers| friends| of us)?|(\\d{1,2}|${ASK_NUM.slice(1).join('|')}) (?:people|persons|travell?ers|friends|of us))(?= (?!days?|nights?|weeks?|months?|dollars|cad|usd|euros?))`,
+);
 // Kenya, Tanzania, their parks and Zanzibar said together are one trip, not a choice between them:
 // a safari, then the beach. "Safari and beach" with no place named means the same.
 const ASK_SAFARI =
@@ -317,6 +342,7 @@ function searchAsk(q) {
     area: '',
     moods: [],
     ideas: [],
+    people: 0,
   };
   let t = askSafari(` ${q} `),
     season = '';
@@ -350,6 +376,12 @@ function searchAsk(q) {
       out.cap = Number(n);
     },
   );
+  // "for ten people", "for 10", "a group of eight", "ten of us"; not "for 10 days".
+  take(ASK_PEOPLE, (_, a, b) => {
+    const w = a || b,
+      n = Number(w) || ASK_NUM.indexOf(w) + 1;
+    if (n > 1 && n <= 20) out.people = n;
+  });
   const quiet = () => {
     if (!out.moods.includes('quiet')) out.moods.push('quiet');
   };
@@ -394,7 +426,10 @@ function searchAsk(q) {
     );
   });
   const now = new Date().getMonth();
-  take(/ (?:last minute|this month|next week|soon) /, () => (out.month = now + 1));
+  take(/ (?:last minute|this month|next week|soon) /, (w) => {
+    out.month = now + 1;
+    out.soon = !w.includes('month');
+  });
   take(/ next month /, () => (out.month = ((now + 1) % 12) + 1));
   MONTHS_LONG.forEach((name, i) =>
     take(
@@ -473,7 +508,10 @@ function askRow(ask) {
       pic: cnCities(ask.country)[0].id,
       ask,
       label: `Plan ${ask.country.replace(/^The /, 'the ')}: ${len || '1 week'}`,
-      sub: 'A route made for you, easy to change',
+      sub:
+        ask.people > 2
+          ? `A route for ${ask.people}, easy to change`
+          : 'A route made for you, easy to change',
     };
   }
   const words = [
@@ -483,8 +521,9 @@ function askRow(ask) {
     ...ask.moods.map((m) => MOOD_WORD[m]),
     ask.area,
     ask.cap ? `up to ${cash(askBand(ask))}` : ask.cheap && 'low cost',
-    ask.month && MONTHS_LONG[ask.month - 1],
+    ask.soon ? 'leaving soon' : ask.month && MONTHS_LONG[ask.month - 1],
     len,
+    ask.people > 2 && `${ask.people} people`,
   ].filter(Boolean);
   const label = words.join(' · ') || 'three places to start with';
   return {
@@ -527,9 +566,13 @@ function wishChairOn() {
 function askGo(ask) {
   if (ask.surprise) return chooseSurprise();
   const b = B();
-  wishSlow = ask.ideas.includes('parents');
+  wishSlow = ask.ideas.some((k) => k === 'parents' || k === 'reunion');
   if (ask.ideas.includes('chair')) wishChairOn();
   b.month = ask.month;
+  if (ask.people) {
+    S.people = ask.people;
+    persist();
+  }
   if (ask.days || !ask.country) b.days = ask.days || 7;
   if (ask.country) return persist();
   b.warm = ask.warm;

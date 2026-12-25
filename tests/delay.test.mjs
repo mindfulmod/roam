@@ -25,7 +25,7 @@ const TRIP = {
 async function ready(page) {
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
-  await page.waitForFunction(() => typeof dlOpen === 'function');
+  await page.waitForFunction(() => ownDone);
   return page;
 }
 const sheet = (page) => page.textContent('.dl-sheet');

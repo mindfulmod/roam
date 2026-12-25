@@ -232,6 +232,7 @@ test('asking three friends in a row keeps your own face, and a flight with one d
     await a.evaluate(() => document.querySelector('.modal [data-action="acct-invite"]').click());
   }
   assert.equal(await face(), before);
+  await a.evaluate(() => keepsakeLoad());
   const read = await a.evaluate(() =>
     cfRead('Air Canada flight AC 1 Toronto YYZ to Tokyo HND 10 Jul 2027 Departs 13:15', cfCtx()).map((x) =>
       [x.title, x.day, x.at].join(' '),

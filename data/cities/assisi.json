@@ -647,5 +647,44 @@
       }
     }
   ],
-  "enriched": "2026-11-21"
+  "enriched": "2026-11-21",
+  "events": [
+    {
+      "name": "Calendimaggio",
+      "months": [
+        5
+      ],
+      "when": "First Wednesday to Saturday after 1 May",
+      "note": "The upper and lower town compete in medieval dress, song and torchlit parades.",
+      "url": "https://www.calendimaggiodiassisi.com/",
+      "on": [
+        {
+          "from": "2027-05-05",
+          "to": "2027-05-08",
+          "what": "Calendimaggio",
+          "sub": "Medieval parades, squares closed at times"
+        }
+      ],
+      "usual": [
+        "05-02",
+        "05-11"
+      ]
+    },
+    {
+      "name": "St Francis",
+      "months": [
+        10
+      ],
+      "when": "3–4 October",
+      "note": "Italy’s patron saint, honoured in his own town. Basilicas are packed.",
+      "on": [
+        {
+          "from": "10-03",
+          "to": "10-04",
+          "what": "Feast of St Francis",
+          "sub": "Processions, basilicas packed"
+        }
+      ]
+    }
+  ]
 }

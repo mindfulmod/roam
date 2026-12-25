@@ -77,7 +77,7 @@ const mdApplyLine = (r) => {
   // CBD and cold pills can't be fixed with a paper here: no permit link under them.
   if (!a || r.lvl < 3 || r.kind === 'cbd' || r.kind === 'cold') return '';
   const by = mdApplyBy(a.days);
-  return `<small class="md-apply">${icon('calendar')}<span>${by ? `Apply by ${esc(bwFmt(by))}` : `Apply ${a.days}+ days ahead`}${a.url ? ` · ${external(a.url, `${esc(a.name)} ↗`)}` : ` · ${esc(a.name)}`}</span></small>`;
+  return `<small class="md-apply">${icon('calendar')}<span>${by ? `Apply by ${esc(bwFmt(by))}` : S.startDate && a.days ? `Takes ${a.days}+ days: ask your doctor about one allowed there` : `Apply ${a.days}+ days ahead`}${a.url ? ` · ${external(a.url, `${esc(a.name)} ↗`)}` : ` · ${esc(a.name)}`}</span></small>`;
 };
 
 // One kind on this trip: the strictest stamp leads, one line a country (or one for all).

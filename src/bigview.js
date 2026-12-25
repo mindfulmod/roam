@@ -471,8 +471,10 @@ document.addEventListener('click', (e) => {
     huState = 'off';
     huRefresh();
   } else if (action === 'hu-have') {
-    const dates = rdDates(),
-      o = brOuting(nuPick(dates), dates.today),
+    // What the screen asked about, though a minute later the next thing may be another one.
+    const dates = rdDates();
+    if (!huE || !dates) return huRefresh();
+    const o = brOuting(huE, dates.today),
       was = brDay(o.day),
       now = structuredClone(was);
     for (const x of brList(o))

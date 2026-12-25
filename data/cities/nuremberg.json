@@ -657,5 +657,29 @@
   "local": {
     "name": "Nürnberg",
     "lang": "de"
-  }
+  },
+  "events": [
+    {
+      "name": "Christkindlesmarkt",
+      "months": [
+        11,
+        12
+      ],
+      "when": "Friday before Advent to 24 December",
+      "note": "The classic Christmas market. It opens with the Christkind speaking from the church balcony.",
+      "url": "https://www.christkindlesmarkt.de/en/",
+      "on": [
+        {
+          "from": "2027-11-26",
+          "to": "2027-12-24",
+          "what": "Christkindlesmarkt",
+          "sub": "10 am to 9 pm on the main square"
+        }
+      ],
+      "usual": [
+        "11-25",
+        "12-24"
+      ]
+    }
+  ]
 }

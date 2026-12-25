@@ -168,6 +168,8 @@ function bwWhen(id) {
   const today = tlToday(),
     busy = bwBusy(S.startDate),
     by = bwBy(id);
+  // Days to go, not months: the order is what helps (lmBook, src/soon.js).
+  if (by && lmClose()) return '';
   if (by)
     return today >= by ? 'Now is a good time' : `By ${bwFmt(by)}${busy ? ' · busy season' : ''}`;
   if (id === 'pl-trains') {
@@ -252,9 +254,19 @@ function bwExtraHtml() {
     ),
     places = rdDayList().flatMap((d) => d.items || []),
     free = places.filter((p) => !rdMust(p) && p.reservation !== 'Recommended').length,
-    us = gwLand() === null && S.trip.some((id) => C[id]?.country === 'United States');
+    // Bought inside a week, US flights have no free day to change your mind.
+    us =
+      gwLand() === null &&
+      !(lmLeft() < 7 && lmLeft() !== null) &&
+      S.trip.some((id) => C[id]?.country === 'United States');
   const calm = [
-    ['moon', 'Stays', 'Pick free cancellation. Book early, change later.'],
+    [
+      'moon',
+      'Stays',
+      lmClose()
+        ? 'Free cancellation often ends a few days before. Read the date first.'
+        : 'Pick free cancellation. Book early, change later.',
+    ],
     gwLand() === null && [
       'plane',
       'Flights',

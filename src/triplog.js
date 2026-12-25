@@ -192,16 +192,19 @@ function tlSuggest() {
   const city = tlCityToday(),
     dates = rdDates(),
     e = dates && dates.today >= dates.first && dates.today <= dates.last ? nuPick(dates) : null,
-    p =
+    plan =
       (e && !(e.far || e.at >= 1440) && P[nuPlace(e)]) ||
-      nuOrder(geStopsToday()).find((x) => !done.has(x.id) && x.id !== open?.place) ||
+      nuOrder(geStopsToday()).find((x) => !done.has(x.id) && x.id !== open?.place),
+    p =
+      plan ||
       list.find(
         (x) =>
           x.cityId === city &&
           S.saved.includes(x.id) &&
           !TL.log.stops.some((s) => s.place === x.id && !s.away),
       );
-  return p ? { p, plan: true } : null;
+  // A trip with no dates has no days yet: what you saved is the plan.
+  return p ? { p, plan: Boolean(plan) || !dates, saved: !plan } : null;
 }
 const tlKm = (km) =>
   km < 1 ? Math.max(10, Math.round(km * 100) * 10) + ' m' : km.toFixed(km < 10 ? 1 : 0) + ' km';
@@ -242,7 +245,7 @@ function renderTripLog(day, params = null) {
     `<div class="story-timeline lg-panel" id="tl-panel"></div></div>${footer()}</div>`;
   const map = (TL.map = L.map('tl-map', {
     zoomControl: !isMobile(),
-    minZoom: 2,
+    minZoom: 1,
     maxZoom: 18,
     scrollWheelZoom: false,
   }));
@@ -391,7 +394,7 @@ function tlNowHtml() {
     locBtn = `<button class="btn text" data-action="tl-locate">${icon('locate')} ${tlFresh() ? 'Check my location again' : 'Use my location'}</button>`;
   let card;
   if (g)
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan || g.saved ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : g.saved ? 'One you saved' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
   else
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div>${snap}</section>`;
   if (soon)
@@ -443,8 +446,8 @@ function tlMap() {
     color = tlInk(),
     pts = list.map((s) => [s.lat, s.lon]);
   layer.clearLayers();
-  if (!TL.catch && TL.day === tlToday() && tlSoon()) return tlSoonMap(color);
-  if (pts.length > 1) L.polyline(pts, { color, weight: 3, opacity: 0.9 }).addTo(layer);
+  if (!TL.catch && TL.day === tlToday() && tlSoon()) return tlSoonMap();
+  if (pts.length > 1) mmRoad(pts, { color, bend: 0.06 }).addTo(layer);
   list.forEach((s, i) =>
     L.marker([s.lat, s.lon], {
       title: s.name,
@@ -478,36 +481,16 @@ function tlMap() {
     animate: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   });
 }
-// Before the trip the map shows the road ahead: the trip's cities in order, named, dashed between,
+// Before the trip the map shows the road ahead: the trip's cities in order, named, the road between them still on paper,
 // in place of a close-up of the first city with nothing on it.
-function tlSoonMap(color) {
+function tlSoonMap() {
   const { map, layer } = TL,
-    cities = S.trip.map((id) => C[id]).filter(Boolean),
-    pts = cities.map((c) => [c.lat, c.lon]);
-  if (!pts.length) return;
-  if (pts.length > 1)
-    L.polyline(pts, { color, weight: 3, opacity: 0.8, dashArray: '2 8' }).addTo(layer);
-  cities.forEach((c, i) =>
-    L.marker([c.lat, c.lon], {
-      title: c.name,
-      keyboard: false,
-      icon: L.divIcon({
-        className: '',
-        html: `<div class="st-pin tl-soon-pin" style="--day:${color}">${i + 1}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-      }),
-    }).addTo(layer),
-  );
-  // Names as layers of their own, so clearing the layer takes them too.
-  cities.forEach((c) =>
-    L.tooltip({ permanent: true, direction: 'right', offset: [14, 0], className: 'tl-soon-tip' })
-      .setLatLng([c.lat, c.lon])
-      .setContent(esc(c.name))
-      .addTo(layer),
-  );
-  if (pts.length === 1) return map.setView(pts[0], 10, { animate: false });
-  map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 10, animate: false });
+    ids = S.trip.filter((id) => C[id]);
+  if (!ids.length) return;
+  const pts = mmNear(ids.map((id) => [C[id].lat, C[id].lon]));
+  if (pts.length === 1) map.setView(pts[0], 10, { animate: false });
+  else map.fitBounds(pts, { padding: [50, 50], maxZoom: 10, animate: false });
+  mmTrip(map, layer, ids);
 }
 
 // Every change goes through here: snapshot, change, save, redraw, and offer to undo. On a shared

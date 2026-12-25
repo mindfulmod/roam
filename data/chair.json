@@ -422,6 +422,154 @@
         "how": "You stay in the wheelchair. Diamond Cab takes two"
       },
       "src": ["https://www.discoverhongkong.com/eng/plan/traveller-info/accessibletravel.html"]
+    },
+    "rome": {
+      "air": [
+        "train",
+        "Train from Fiumicino: staff help you between plane and train, free. Ask ahead: +39 02 32 32 32",
+        "https://www.aviontourism.com/en/useful-information/multimodal-travel/treni/fiumicino-more-assistance-for-passengers-with-reduced-mobility-83181"
+      ],
+      "ride": [
+        ["bus", "Every bus takes a wheelchair"],
+        [
+          "lift",
+          "Metro: no lift at Spagna, Barberini, Repubblica or Vittorio Emanuele. At many others staff have to help"
+        ]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "City taxi line",
+        "tel": "+39 06 06 09",
+        "how": "Ask for one you can ride in, in the chair. We couldn’t confirm how many there are"
+      },
+      "src": [
+        "https://atac.roma.it/en/utility/transport-accessibility",
+        "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html",
+        "https://turismoroma.it/en/node/18690"
+      ]
+    },
+    "amsterdam": {
+      "air": [
+        "train",
+        "Take a Sprinter from Schiphol: level with the platform. InterCity trains have steps",
+        "https://www.iamsterdam.com/en/travel-stay/accessibility/transport-from-amsterdam-airport-schiphol"
+      ],
+      "ride": [
+        ["lift", "Metro: lifts at every station. Newer trams are level, older ones have steps"],
+        ["bus", "Buses have a ramp, for chairs up to 70 × 170 cm. No scooters"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Taxi Rolstoel",
+        "tel": "+31 85 888 7779",
+        "how": "Takes every kind of wheelchair. Book a day ahead"
+      },
+      "src": ["https://iamsterdam.com/en/travel-stay/accessibility/public-transportation"]
+    },
+    "dubai": {
+      "air": [
+        "train",
+        "Metro: big lifts, and a wheelchair space by the door in every carriage",
+        "https://rta.ae/wps/portal/rta/ae/home/people-of-determination?lang=en"
+      ],
+      "ride": [
+        ["lift", "Metro stations have lifts, and every carriage a wheelchair space"],
+        ["bus", "Newer buses have a low floor"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Dubai Taxi",
+        "tel": "+971 4 208 0190",
+        "how": "Book ahead, and ask for the wheelchair lift. At the airport, ask there"
+      },
+      "src": ["https://dubaitaxi.ae/en/our-services/special-needs-taxi"]
+    },
+    "madrid": {
+      "air": [
+        "bus",
+        "The Airport Express bus: every city bus takes a wheelchair",
+        "https://w3.esmadrid.com/en/accessible-madrid"
+      ],
+      "fly": {
+        "how": "Help at Madrid airport: ask 48 h before",
+        "tel": "+34 913 211 000",
+        "url": "https://w3.esmadrid.com/en/accessible-madrid"
+      },
+      "ride": [
+        ["bus", "Every city bus takes a wheelchair"],
+        ["lift", "About 6 in 10 metro stations have no steps. Look up your stop first"]
+      ],
+      "by": "bus",
+      "taxi": {
+        "name": "Eurotaxi",
+        "how": "Cars that take a wheelchair, at no extra charge"
+      },
+      "src": ["https://www.comunidad.madrid/servicios/transporte/accesibilidad-transporte-publico"]
+    },
+    "vienna": {
+      "air": [
+        "train",
+        "Train to the main station, which has a lift day and night. Tell the railway 12 h before: +43 5 1717",
+        "https://wien.info/en/travel-info/accessible-vienna/accessible-how-to-get-to-338200"
+      ],
+      "ride": [
+        [
+          "lift",
+          "A lift or ramp at every U-Bahn station. Trams are nearly all low, but not line 30"
+        ],
+        ["bus", "Every bus has a low floor and a ramp"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Blaguss",
+        "tel": "+43 1 610 70 500",
+        "how": "A minibus that takes wheelchairs. Book ahead"
+      },
+      "src": [
+        "https://www.wien.info/en/travel-info/accessible-vienna/accessible-public-transport-338230"
+      ]
+    },
+    "berlin": {
+      "air": [
+        "train",
+        "The station is right under Terminal 1: lifts from the platform to Arrivals",
+        "https://ber.berlin-airport.de/en/Besondere_Beduerfnisse/accessible-travel.html"
+      ],
+      "ride": [
+        ["bus", "Every city bus has a ramp"],
+        ["lift", "86 in 100 U-Bahn stations have no steps. Every tram has a ramp"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "VBB travel help",
+        "tel": "+49 30 25 41 44 44",
+        "how": "Lift broken and no other way? They send a taxi that takes a wheelchair"
+      },
+      "src": [
+        "https://www.bvg.de/en/service-and-support/barrier-free-travel",
+        "https://www.visitberlin.de/en/berlin-wheelchair-users-mobility-city"
+      ]
+    },
+    "sydney": {
+      "air": [
+        "train",
+        "Airport train: a ramp at the wheelchair sign on the platform. We couldn’t confirm the station’s lifts",
+        "https://transportnsw.info/travel-info/accessible-travel/access-to-trains"
+      ],
+      "ride": [
+        [
+          "lift",
+          "Every train has a ramp, but not every station a lift. Every Metro station has no steps"
+        ],
+        ["bus", "Look for the wheelchair sign on the front of the bus"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Zero200",
+        "tel": "+61 2 8332 0200",
+        "how": "The booking line for taxis that take a wheelchair"
+      },
+      "src": ["https://www.sydney.com/accessibility/getting-around-sydney"]
     }
   },
   "trains": {
@@ -502,6 +650,126 @@
       ],
       "url": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/accessibility/",
       "book": "https://smart-ex.jp/en/reservation/reserve_smart/wheelchair/"
+    },
+    "rome>florence": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "florence>rome": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "florence>venice": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "venice>florence": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "rome>naples": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "naples>rome": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "rome>milan": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "milan>rome": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "florence>milan": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "milan>florence": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "milan>venice": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
+    },
+    "venice>milan": {
+      "name": "Frecciarossa",
+      "rows": [
+        ["ticket", "Ask for a wheelchair space", "Two on each train, each with a companion’s seat"],
+        ["clock", "Ask for help well ahead", "Come early: no set time is given"],
+        ["wheel", "Up to 70 × 120 cm", "250 kg with you in it"]
+      ],
+      "tel": "+39 02 32 32 32",
+      "url": "https://www.trenitalia.com/en/information/passengers-with-disabilities-or-reduced-mobility.html"
     }
   },
   "air": {

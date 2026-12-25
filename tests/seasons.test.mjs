@@ -14,14 +14,20 @@ after(async () => {
   server?.close();
 });
 
-const when = (page) => page.$eval('.cityherotext .sk-when', (e) => e.textContent);
+const when = (page) =>
+  page.$eval('.yr-head', (e) =>
+    [e.querySelector('strong'), e.querySelector('.yr-line > span')]
+      .filter(Boolean)
+      .map((x) => x.textContent)
+      .join(' · '),
+  );
 const drawn = (page) => page.waitForSelector('.cityherotext .skyline');
 
 test('the skyline follows the month you tap and goes back with Any time', async () => {
   const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
   await drawn(page);
   const tap = async (n) => {
-    await page.evaluate((i) => document.querySelectorAll('.yearstrip .ybar')[i].click(), n - 1);
+    await page.evaluate((m) => setMonth(m), n);
   };
   const now = await when(page);
   await tap(4);
@@ -40,7 +46,7 @@ test('the skyline follows the month you tap and goes back with Any time', async 
     'none',
     'still with reduced motion',
   );
-  await tap(11);
+  await page.click('.yr [data-id="0"]');
   assert.equal(await when(page), now);
   assert.deepEqual(page.errors, []);
   await page.context().close();

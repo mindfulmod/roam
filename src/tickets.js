@@ -278,6 +278,24 @@ function tkStartHtml() {
     ? `<div class="tk-start">${icon(tkIcon(t))}<span><b>Start your trip ${esc(psDay(day))}?</b><small>${day === t.day ? 'From' : 'You land that day,'} ${esc(t.title)}</small></span><button type="button" class="btn small" data-action="tk-start" data-id="${day}">Use this day</button></div>`
     : '';
 }
+// Its button and where a kept hotel goes; the rest of src/booking.js comes with the later script.
+const cfButton = (cls = 'btn light') =>
+  `<button type="button" class="${cls} cf-open" data-action="cf-open">${icon('receipt')} Paste a booking</button>`;
+// A hotel found on the map, in a city with no stay yet, is where its days start from.
+function cfBed(list) {
+  let said = '';
+  const dates = rdDates();
+  for (const t of list) {
+    const d = t.kind === 'stay' && t.spot && dates ? rdDayList()[tpDays(dates.first, t.day)] : null,
+      c = d?.to || d?.city;
+    if (!c || S.stays[c.id] || hav(c, t.spot) > 80) continue;
+    S.stays[c.id] = normalStay({ ...t.spot, label: t.title });
+    persist();
+    if (typeof dyStayMoved === 'function') dyStayMoved(c.id);
+    said = t.title;
+  }
+  return said;
+}
 function tkStartSet(day) {
   if (!validDate(day)) return;
   S.startDate = day;

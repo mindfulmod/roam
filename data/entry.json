@@ -586,6 +586,8 @@
   },
   "India": {
    "need": "evisa",
+   "wait": 4,
+   "waitIs": "min",
    "name": "e-Visa",
    "url": "https://indianvisaonline.gov.in/",
    "pp": [
@@ -670,7 +672,7 @@
     3,
     "in"
    ],
-   "before": "3 days before",
+   "wait": 3,
    "src": "https://travel.gc.ca/destinations/israel-and-palestine"
   },
   "Italy": {
@@ -753,6 +755,7 @@
   },
   "Kenya": {
    "need": "eta",
+   "wait": 3,
    "name": "eTA",
    "url": "https://www.etakenya.go.ke/",
    "pp": [
@@ -976,6 +979,7 @@
   },
   "New Zealand": {
    "need": "eta",
+   "wait": 3,
    "name": "NZeTA",
    "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
    "days": 90,
@@ -1493,6 +1497,7 @@
   },
   "United Kingdom": {
    "need": "eta",
+   "wait": 3,
    "name": "ETA",
    "url": "https://www.gov.uk/eta",
    "days": 180,

@@ -366,18 +366,22 @@ for (const id of meta.cityOrder) {
     'sesame',
     'soy',
     'alcohol',
+    'halal',
   ];
+  const KITCHEN = ['life', 'clean', 'unsure'];
   for (const [code, l] of Object.entries(ph.langs))
     if (l.f)
+      // The kitchen lines come together, only where their words were checked against a source.
       for (const k of [...new Set([...FOOD, ...Object.keys(l.f)])])
-        if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
+        if (KITCHEN.includes(k) && KITCHEN.every((x) => l.f[x])) continue;
+        else if (!FOOD.includes(k) || typeof l.f[k] !== 'string' || !l.f[k])
           err(`phrases ${code}.f.${k}: unknown food word or empty`);
   // Words to show when unwell (src/help.js HP_FEEL): all eight, or none.
   const FEEL = ['hurt', 'fever', 'stomach', 'breath', 'allergy', 'ambulance', 'english', 'insured'];
   for (const [code, l] of Object.entries(ph.langs))
     if (l.h)
       for (const k of [...new Set([...FEEL, ...Object.keys(l.h)])])
-        if (!FEEL.includes(k) || typeof l.h[k] !== 'string' || !l.h[k])
+        if (!(FEEL.includes(k) || k === 'severe') || typeof l.h[k] !== 'string' || !l.h[k])
           err(`phrases ${code}.h.${k}: unknown feel word or empty`);
 }
 // How eating works (data/food.json, src/food.js): per country, ordering rows and diet levels.
@@ -413,6 +417,7 @@ for (const id of meta.cityOrder) {
     dishPhotos = await readJson('data/dish-photos.json'),
     ph = await readJson('data/phrases.json'),
     SPOT = ['chicken', 'pork', 'beef', 'fish', 'shell', 'veg', 'egg', 'spicy'],
+    TAGS = [...SPOT, 'peanut', 'nuts'],
     STEP_ICONS = ['coin', 'grid', 'receipt', 'card'],
     word = (w) =>
       Array.isArray(w) &&
@@ -441,7 +446,7 @@ for (const id of meta.cityOrder) {
         !d[2] ||
         d[2].length > 48 ||
         !Array.isArray(d[3]) ||
-        d[3].some((t) => !SPOT.includes(t))
+        d[3].some((t) => !TAGS.includes(t))
       )
         err(`menu ${k}: dish [local, latin, meaning <=48, tags] ${d[0]}`);
     // Each dish's own photo (scripts/dish-photos.mjs), saved locally with its credits.
@@ -480,7 +485,7 @@ for (const id of meta.cityOrder) {
           !d[2] ||
           d[2].length > 48 ||
           !Array.isArray(d[3]) ||
-          d[3].some((t) => !SPOT.includes(t)) ||
+          d[3].some((t) => !TAGS.includes(t)) ||
           !Array.isArray(d[4]) ||
           !d[4].length ||
           d[4].some((t) => !DIETS.includes(t))
@@ -503,6 +508,16 @@ for (const id of meta.cityOrder) {
         else if (!existsSync(path.join(root, ph.data)) || !ph.author || !ph.license || !ph.url)
           err(`menu ${k}: photo for ${d[1] || d[0]} needs a local file, author, licence and page`);
       }
+      // The same dish says the same nuts in both lists: a missing one could hurt someone.
+      for (const d of sf.dishes || []) {
+        const twin = (m.dishes || []).find((x) => x[0] === d[0]);
+        for (const n of ['peanut', 'nuts'])
+          if (twin && twin[3].includes(n) !== d[3].includes(n))
+            err(`menu ${k}: ${d[0]} ${n} in one list only`);
+      }
+      for (const d of [...(m.dishes || []), ...(sf.dishes || [])])
+        if (/peanut/i.test(d[2]) && !d[3].includes('peanut'))
+          err(`menu ${k}: ${d[0]} needs the peanut mark`);
       // Every diet has at least one dish, unless it is easy there.
       for (const dk of DIETS)
         if (
@@ -1576,7 +1591,7 @@ for (const id of meta.cityOrder) {
           err(`wx ${where}: peak months must sit inside the season`);
       } else if (k === 'wet') {
         if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
-      } else if (['warn', 'heat', 'chill', 'roads', 'sky'].includes(k)) {
+      } else if (['warn', 'heat', 'chill', 'sky'].includes(k)) {
         if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
           err(`wx ${where}: ${k} needs [title, https url]`);
       } else if (k === 'trains' || k === 'hot' || k === 'cold') {
@@ -1590,6 +1605,41 @@ for (const id of meta.cityOrder) {
   }
   for (const [id, x] of Object.entries(wx.cities)) {
     if (!meta.cityOrder.includes(id)) err(`wx: "${id}" is no city of ours`);
+    one(id, x);
+  }
+}
+// Winter roads (data/winter-roads.json, src/winroads.js): every city in a region, every rule with
+// the official page it came from.
+{
+  const w = await readJson('data/winter-roads.json'),
+    link = (l) => Array.isArray(l) && l.length === 2 && l[0] && /^https:\/\//.test(l[1]),
+    months = (m) =>
+      Array.isArray(m) && m.length > 0 && m.every((v) => Number.isInteger(v) && v >= 1 && v <= 12);
+  const one = (where, x) => {
+    if (x.m && !months(x.m)) err(`winter-roads ${where}: months`);
+    for (const k of ['map', 'warn'])
+      if (x[k] && !link(x[k])) err(`winter-roads ${where}: ${k} needs [title, https url]`);
+    const t = x.tire;
+    if (
+      t &&
+      (typeof t.law !== 'boolean' ||
+        !t.say ||
+        t.say.length > 70 ||
+        !link(t.src) ||
+        (t.none && !link(t.none)))
+    )
+      err(`winter-roads ${where}: tire needs law, a short line and its source`);
+    if (x.shut && (!x.shut.say || !link(x.shut.src)))
+      err(`winter-roads ${where}: shut needs a line and its source`);
+  };
+  for (const [n, r] of Object.entries(w.regions)) {
+    one(n, r);
+    if (!r.m || !r.map || !r.warn || !r.tire) err(`winter-roads ${n}: m, map, warn and tire`);
+  }
+  one('parks', w.parks);
+  for (const [id, x] of Object.entries(w.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`winter-roads: "${id}" is no city of ours`);
+    if (!w.regions[x.in]) err(`winter-roads ${id}: no region "${x.in}"`);
     one(id, x);
   }
 }
@@ -1997,7 +2047,6 @@ for (const id of meta.cityOrder) {
     'zone',
     'pp',
     'pages',
-    'before',
     'soon',
     'note',
     'form',
@@ -2007,6 +2056,8 @@ for (const id of meta.cityOrder) {
     'yfRisk',
     'back',
     'cover',
+    'wait',
+    'waitIs',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -2028,6 +2079,10 @@ for (const id of meta.cityOrder) {
       err(`${w}: zone is Schengen with 90 days in 180`);
     if (v.soon && !['ETIAS'].includes(v.soon))
       err(`${w}: soon must be a permit src/entry.js knows`);
+    if (v.wait !== undefined && !(Number.isInteger(v.wait) && v.wait > 0 && v.wait < 60))
+      err(`${w}: wait is whole days`);
+    if (v.waitIs !== undefined && (v.waitIs !== 'min' || !v.wait))
+      err(`${w}: waitIs is 'min', with a wait`);
     if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
     for (const f of [].concat(v.form || []))
       if (!f.name || !https(f.url) || !f.when || f.when.length > 40)

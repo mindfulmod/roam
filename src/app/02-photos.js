@@ -139,7 +139,7 @@ document.addEventListener(
     if (img.classList.contains('pin-ph')) {
       const pin = img.closest('.map-pin');
       pin?.classList.remove('ph');
-      if (pin) pin.textContent = pin.querySelector('b')?.textContent || '';
+      img.remove();
       return;
     }
     // Any other photo that fails keeps its frame and tone but drops the browser's broken-image

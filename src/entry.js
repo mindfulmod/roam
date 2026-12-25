@@ -15,8 +15,12 @@
 // build.mjs attaches c.entry (CITY_DETAIL). Anyone whose home is elsewhere gets the parts that hold
 // for every passport (arrival forms, things to leave at home) and a link to their own government.
 
+// `wait`: days a permit can take to come, `waitIs: 'min'` where that is the latest day to ask for it.
+//
+// Closer than a renewal by mail: Canada's urgent service, in person, with proof of travel (Dec 2026).
+const EN_URGENT =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/urgent-emergency-passport.html';
 const EN_CHECKED = 'Dec 2026';
-const EN_FOR = 'Canada';
 // What each kind of entry asks of you: a short label and its icon.
 const EN_NEED = {
   free: ['No visa', 'check'],
@@ -27,7 +31,7 @@ const EN_NEED = {
 };
 // Permits that are announced but not open yet.
 const EN_SOON = {
-  ETIAS: { when: 'not before 2027', url: 'https://travel-europe.europa.eu/etias_en' },
+  ETIAS: { when: 'no date yet', url: 'https://travel-europe.europa.eu/etias_en' },
 };
 // Where people from other homes check their own passport's rules.
 const EN_HOME_ADVICE = {
@@ -40,8 +44,6 @@ const EN_HOME_ADVICE = {
 const EN_ANY = 'https://www.iatatravelcentre.com/';
 const enAdvice = (home) => EN_HOME_ADVICE[home] || EN_ANY;
 
-// The traveller's home country. With no home set the card speaks to Canadian passports and says so.
-const enHome = () => (typeof budgetOrigin === 'function' && budgetOrigin()?.country) || EN_FOR;
 const enOurs = () => enHome() === EN_FOR;
 
 // "6 months after you leave", "Valid for your stay".
@@ -267,12 +269,24 @@ function enPassSave(v) {
   lvSet(EN_PASS, /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
 }
 
+// What a permit's wait means this close to the day.
+function enWait(e, left) {
+  if (e.need === 'visa') return 'visas can take weeks. Ask the embassy before you book.';
+  if (e.waitIs === 'min')
+    return left < e.wait
+      ? `the online one takes ${e.wait}+ days. Ask the consulate before you book.`
+      : `ask for it ${e.wait}+ days before you land.`;
+  return `can take up to ${e.wait} days. You need it to board.`;
+}
+
 // Three rows for Ready to go. ours=false keeps only what holds for every passport.
 function enReadyRows() {
   const list = enTripCountries();
   if (!list.length) return [];
   const ours = enOurs(),
     home = enHome(),
+    left = lmLeft(),
+    hurry = left !== null && left < 30,
     rows = [];
   // Passport: the exact date, and whether the saved passport reaches it.
   const need = ours ? enPassNeed(list) : null,
@@ -289,11 +303,13 @@ function enReadyRows() {
     title: 'Passport',
     short:
       ok === false
-        ? 'Renew it: it runs out too soon'
+        ? hurry
+          ? 'Get a new one in person, now'
+          : 'Renew it: it runs out too soon'
         : need
           ? `Valid to ${enDate(need.d)} or later${pages ? ` · ${pages} blank pages` : ''}`
           : 'Valid 6+ months after you fly home',
-    more: `${byCountry}<label class="en-end">${icon('calendar')}<span>My passport runs out</span><input type="date" id="en-pass-end" value="${esc(end)}"></label>${ok === false ? `<p class="en-warn">${icon('info')}<span>Renewing takes a few weeks. ${external('https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html', 'Renew ↗')}</span></p>` : end ? '' : '<p class="en-calm">Kept on this phone only.</p>'}`,
+    more: `${byCountry}<label class="en-end">${icon('calendar')}<span>My passport runs out</span><input type="date" id="en-pass-end" value="${esc(end)}"></label>${ok === false ? `<p class="en-warn">${icon('info')}<span>${hurry ? `Urgent pick-up is ready by the end of the next business day. Go in person, with proof of your trip. ${external(EN_URGENT, 'How ↗')}` : 'Renewing takes a few weeks.'} ${hurry ? '' : external('https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html', 'Renew ↗')}</span></p>` : end ? '' : '<p class="en-calm">Kept on this phone only.</p>'}`,
     auto: ok === true,
     warn: ok === false,
   });
@@ -301,6 +317,10 @@ function enReadyRows() {
   const asks = ours ? list.filter((x) => x.e.need !== 'free') : [],
     soon = [...new Set(list.map((x) => x.e.soon).filter(Boolean))],
     long = ours ? enLongStays(list) : [],
+    // Days to go: a permit is for today, and a visa may not come in time.
+    now = lmClose() ? asks.filter((x) => x.e.need !== 'arrival') : [],
+    ask = now.some((x) => x.e.need === 'visa' || (x.e.waitIs === 'min' && left < x.e.wait)),
+    slow = now.filter((x) => x.e.need === 'visa' || x.e.wait),
     bring = list
       .flatMap((x) => (x.e.bring || []).map((b) => [...b, x.name]))
       .filter((b, i, a) => a.findIndex((y) => y[1] === b[1]) === i);
@@ -315,6 +335,10 @@ function enReadyRows() {
             '',
           )}</ul>${asks.some((x) => x.e.url) ? `<p class="en-calm">${icon('shield')}Copy sites charge more. Use the official one.</p>` : ''}`
       : `<p>${external(enAdvice(home), `Check ${home}’s advice for each country ↗`)}</p>`,
+    ...slow.map(
+      (x) =>
+        `<p class="en-warn">${icon('clock')}<span><b>${esc(x.name)}</b>: ${enWait(x.e, left)}</span></p>`,
+    ),
     ...long.map(
       (x) =>
         `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed${x.zone ? ' in all of them together' : ''}.</span></p>`,
@@ -344,11 +368,14 @@ function enReadyRows() {
                     `${x.e.short ? x.e.short : x.e.need === 'eta' ? x.e.name : x.e.need === 'evisa' ? 'e-visa' : x.e.need === 'arrival' ? 'visa on arrival' : 'visa'} for ${x.name}`,
                 )
                 .join(' · ')
-                .replace(/^./, (s) => s.toUpperCase())
+                .replace(/^./, (s) =>
+                  now.length ? `${ask ? 'Ask the embassy' : 'Apply'} today: ${s}` : s.toUpperCase(),
+                )
             : 'None needed',
     more: visaMore,
     auto: ours && !asks.length && !long.length,
     warn: long.length > 0,
+    soon: now.length > 0,
   });
   // Arrival forms: the online ones some countries want before you land.
   const forms = list.flatMap((x) => enForms(x.e).map((form) => ({ name: x.name, form })));
@@ -388,7 +415,7 @@ function enReadyRows() {
       short: must.length
         ? `Needed for ${listNames(must.map((x) => x.name))}`
         : `${listNames(fever.map((x) => x.name))} can ask for it`,
-      more: `<ul class="en-list">${fever.map((x) => `<li>${icon('health')}<b>${esc(x.name)}</b><span>${esc(x.why)}</span></li>`).join('')}</ul><p class="en-calm">${icon('calendar')}Get the vaccine at least 10 days before. ${external(EN_YF_CARD, 'Find a clinic ↗')}</p>`,
+      more: `<ul class="en-list">${fever.map((x) => `<li>${icon('health')}<b>${esc(x.name)}</b><span>${esc(x.why)}</span></li>`).join('')}</ul><p class="en-calm">${icon('calendar')}${left !== null && left < 10 ? `One given today counts from ${esc(enDate(new Date(tpShift(tlToday(), 10) + 'T12:00:00Z')))}.` : 'Get the vaccine at least 10 days before.'} ${external(EN_YF_CARD, 'Find a clinic ↗')}</p>`,
     });
   // A rule waiting at home, such as a quarantine: worth knowing before anything is booked.
   const back = ours ? enBackHome(list) : [];

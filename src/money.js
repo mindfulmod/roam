@@ -254,6 +254,8 @@ function mnState(t) {
 function mnTodayHtml() {
   const t = S.trip.length && mnTrip();
   if (!t || !t.on || t.today > t.last) return '';
+  // Nothing to count yet while the others are there and you are not (src/comego.js).
+  if (!t.todayTotal && cgBefore(rdDates())) return '';
   const [st, says] = mnState(t);
   return `<div class="mn-today"><span class="mn-coin" aria-hidden="true">${icon('wallet')}</span><span class="mn-today-txt"><small>Spent today</small><b>${esc(mnHome(t.todayTotal))}</b></span>${says ? `<span class="fitnote ${st}">${esc(says)}</span>` : ''}<button class="btn small" data-action="mn-add">${icon('plus')} Add</button></div>`;
 }

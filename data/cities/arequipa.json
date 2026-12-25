@@ -854,5 +854,29 @@
       "note": "An extra Arequipa day or an alternative if you omit Colca. Visit the museum and textile shops, then take a short transfer to Yanahuara for the view."
     }
   ],
-  "wikidata": "Q159273"
+  "wikidata": "Q159273",
+  "events": [
+    {
+      "name": "Arequipa Day",
+      "months": [
+        8
+      ],
+      "when": "15 August",
+      "note": "A folk parade lasts most of the day, with fireworks on the eve.",
+      "on": [
+        {
+          "from": "08-14",
+          "to": "08-14",
+          "what": "Arequipa eve",
+          "sub": "Fireworks and concerts at night"
+        },
+        {
+          "from": "08-15",
+          "to": "08-15",
+          "what": "Arequipa Day",
+          "sub": "Parade most of the day"
+        }
+      ]
+    }
+  ]
 }

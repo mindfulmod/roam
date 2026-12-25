@@ -17,6 +17,12 @@ function leafletSetup() {
   };
   LaneDots = L.Canvas.extend(laneDotsLook);
   StreetTiles = L.TileLayer.extend(streetTilesLook);
+  // Plus and minus are the app's own icons on every map, and the credits name the map's makers.
+  Object.assign(L.Control.Zoom.prototype.options, {
+    zoomInText: icon('plus'),
+    zoomOutText: icon('minus'),
+  });
+  L.Control.Attribution.prototype.options.prefix = false;
 }
 // ---------- Street tiles, shared by every map in the app ----------
 // OpenStreetMap has no dark style. In the dark theme each tile is recoloured once, as it arrives,
@@ -191,11 +197,11 @@ function renderMap(id = '') {
     ]
       .map(
         ([k, t]) =>
-          `<button class="chip ${k === 'all' ? 'active' : ''}" data-action="map-kind" data-id="${k}">${t}</button>`,
+          `<button class="chip ${k === 'all' ? 'active' : ''}" data-action="map-kind" data-id="${k}">${MM_SHAPES[k] ? mmShape(k) : ''}${t}</button>`,
       )
       .join(
         '',
-      )}<select id="map-diet" aria-label="Diet" hidden><option value="all">Any diet</option><option value="halal">Halal</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><div id="map-stay-control">${mapCity ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>` : ''}</div></div><div id="map-citybar" class="map-citybar">${mapCityBar()}</div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span><span class="lbl-s">World</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span><span class="lbl-s">Streets</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span><span class="lbl-s">Near me</span></button></div><div class="map-bottom" id="map-note"></div></div></section>`;
+      )}<select id="map-diet" aria-label="Diet" hidden><option value="all">Any diet</option><option value="halal">Halal</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></div><div id="map-citybar" class="map-citybar">${mapCityBar()}</div><div id="map-card" class="map-card" hidden></div><div class="map-sheet" id="map-sheet"><button class="sheet-handle" data-action="map-list" aria-expanded="false" aria-controls="map-list"><span class="modal-grab" aria-hidden="true"></span><span class="sheet-count" id="map-count"></span><span class="sheet-hint">${icon('list')}<span>List</span></span></button><div id="map-list" class="maplist"></div></div></div><div class="mapcanvas"><div id="atlasmap" aria-label="Interactive destination and attraction map"></div><div class="map-top"><div class="actions"><div id="map-stay-control">${mapStayHtml()}</div><button class="btn light small" data-action="map-reset" aria-label="World overview" title="World overview">${icon('globe')}<span class="lbl"> Overview</span><span class="lbl-s">World</span></button><button class="btn light small ${S.street ? 'on' : ''}" data-action="tiles" id="tile-toggle" aria-label="Street detail ${S.street ? 'on' : 'off'}" title="Street detail">${icon('map')}<span class="lbl"> Street detail: ${S.street ? 'on' : 'off'}</span><span class="lbl-s">Streets</span></button></div><button class="btn light small" data-action="locate" aria-label="Near me" title="Near me">${icon('locate')}<span class="lbl"> Near me</span><span class="lbl-s">Near me</span></button></div><div class="map-bottom" id="map-note"></div></div></section>`;
   map = L.map('atlasmap', {
     zoomControl: !isMobile(),
     minZoom: 1,
@@ -223,7 +229,7 @@ function renderMap(id = '') {
   }).addTo(map);
   dotRenderer = new LaneDots({ padding: 0.25, tolerance: isMobile() ? 10 : 4 });
   map.attributionControl.addAttribution(
-    'Offline outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>',
+    '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   );
   foldCredit(map);
   markerLayer = L.layerGroup().addTo(map);
@@ -234,16 +240,18 @@ function renderMap(id = '') {
   map.getPane('atlas-labels').style.pointerEvents = 'none';
   labelLayer = L.layerGroup().addTo(map);
   map.on('zoomend moveend', drawAtlasLabels);
+  map.on('zoomend', mmRoom);
+  map.on('moveend', mmSightsSoon);
   if (S.street && navigator.onLine) enableStreet();
   renderMapPins(true);
   drawAtlasLabels();
   if (!WORLD) worldReady().then(() => map && drawAtlasLabels());
   if (id === 'trip' && S.trip.length) {
     const pts = S.trip.map((id) => [C[id].lat, C[id].lon]);
-    if (pts.length > 1) {
-      L.polyline(pts, { color: '#e7764b', weight: 3, dashArray: '7 7' }).addTo(routeLayer);
-      map.fitBounds(pts, { padding: [50, 65], maxZoom: 6 });
-    } else map.setView(pts[0], 7);
+    // The view first, so the stones are laid out once, where they will stand.
+    if (pts.length > 1) map.fitBounds(mmNear(pts), { ...mapRoom(), maxZoom: 6, animate: false });
+    else map.setView(pts[0], 7, { animate: false });
+    mmTrip(map, routeLayer, S.trip, mapOpenCity);
   }
   setTimeout(() => map?.invalidateSize(), 100);
   setTimeout(mapFameWarm, 600);
@@ -418,17 +426,69 @@ function mapFollow(cities, items) {
   if (!show.length || at === mapSearchAt) return;
   mapSearchFrom ||= [map.getCenter(), map.getZoom()];
   mapSearchAt = at;
-  const far = !one && cities.length;
-  map.fitBounds(far ? show.map((c) => [c.lat, c.lon]) : corePoints(show), {
-    ...mapRoom(),
-    maxZoom: far ? 8 : 13,
-    animate: false,
-  });
+  if (one || !cities.length) return mapFit(show, false);
+  map.fitBounds(
+    show.map((c) => [c.lat, c.lon]),
+    { ...mapRoom(), maxZoom: 8, animate: false },
+  );
 }
 // Room for what floats over the map: on a phone the search, chips and city bar at the top, the
 // buttons at the side and the list handle below, so no pin starts out hidden under them.
-const mapRoom = () =>
-  isMobile() ? { paddingTopLeft: [36, 190], paddingBottomRight: [70, 170] } : { padding: [50, 70] };
+// A stone stands up from its spot, so it needs its own height under the lowest bar.
+function mapRoom() {
+  if (!isMobile()) return { paddingTopLeft: [50, 70], paddingBottomRight: [50, 70] };
+  const box = $('#atlasmap').getBoundingClientRect(),
+    at = (s) => $(s)?.getBoundingClientRect(),
+    top = Math.max(
+      ...['#map-search', '.mapaside .chips', '#map-citybar'].map((s) => at(s)?.bottom || 0),
+    ),
+    sheet = at('#map-sheet');
+  return {
+    paddingTopLeft: [28, Math.max(0, top - box.top) + 56],
+    paddingBottomRight: [96, (sheet?.height ? box.bottom - sheet.top : 140) + 30],
+  };
+}
+// What floats over the big map (its buttons, the search, the filters): names and landmarks keep clear.
+const mmBars = (m) =>
+  m === map
+    ? $$('.map-top .btn, .mapaside :is(.searchbox, #map-city, .chip), .map-citybar > *, #map-sheet')
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width)
+    : [];
+// The view a city opens on. Its places often sit in one tight centre with a few far apart (Kyoto and
+// its hills): where one step closer still holds most of them and the best known, that is the view, and
+// the rest are a swipe away.
+function mapFit(items, animate) {
+  const room = mapRoom(),
+    pts = corePoints(items),
+    gap = L.point(room.paddingTopLeft).add(room.paddingBottomRight),
+    win = map.getSize().subtract(gap);
+  let zoom = Math.min(13, map.getBoundsZoom(pts, false, gap)),
+    show = pts;
+  while (mapCity && pts.length > 11 && zoom < 14) {
+    const near = mapMost(pts, zoom + 1, win);
+    if (near.length < pts.length * 0.7) break;
+    show = near;
+    zoom++;
+  }
+  map.fitBounds(show, { ...room, maxZoom: zoom, ...(animate === false ? { animate } : {}) });
+}
+// The most of these points that fit a window this size at this zoom, the first of them always in.
+function mapMost(pts, zoom, win) {
+  const at = pts.map((p) => map.project(p, zoom)),
+    [a] = at;
+  let best = [];
+  for (const { x } of at)
+    if (x <= a.x && a.x <= x + win.x)
+      for (const { y } of at)
+        if (y <= a.y && a.y <= y + win.y) {
+          const has = pts.filter(
+            (_, i) => at[i].x >= x && at[i].x <= x + win.x && at[i].y >= y && at[i].y <= y + win.y,
+          );
+          if (has.length > best.length) best = has;
+        }
+  return best;
+}
 // Typing never waits for the map: the letters show at once, and the pins and list are drawn when
 // the typing pauses for a moment.
 let mapTyping = 0;
@@ -528,6 +588,16 @@ function mapCityBar() {
   if (!c) return '';
   return `<button class="mcb-back" data-action="map-reset">${icon('left')}<span>World</span></button><a class="mcb-city" href="#/city/${c.id}"><b>${esc(c.name)}</b><span>City guide</span>${icon('arrow')}</a>`;
 }
+// Where you sleep, among the map's own buttons, so it is never scrolled out of sight.
+const mapStayHtml = () =>
+  mapCity
+    ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('home')}<span class="lbl"> ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</span><span class="lbl-s">${S.stays[mapCity] ? 'My stay' : 'Add stay'}</span></button>`
+    : '';
+// A city tapped where it stands on the map: its card, or the pop-up on a computer.
+function mapOpenCity(id) {
+  if (isMobile()) showMapCard(id);
+  else mapMarkers[id]?.openPopup();
+}
 function mapCityBarDraw() {
   const bar = $('#map-citybar');
   if (bar) bar.innerHTML = mapCityBar();
@@ -553,7 +623,6 @@ function mapToWorld() {
   renderMapPins(!back);
   if (back) map.setView(back[0], back[1], { animate: false });
   mapCityBarDraw();
-  $('#map-stay-control').innerHTML = '';
 }
 function mapCardWarm(id) {
   const ph = PHOTO[id];
@@ -643,11 +712,16 @@ function renderMapPins(fit = false) {
           title: p.name,
           icon: L.divIcon({
             className: '',
-            html: pic
-              ? `<div class="map-pin ph ${p.kind} ${saved(p.id) ? 'selected' : ''}">${pic}<b>${popularityRank(p)}</b></div>`
-              : `<div class="map-pin ${p.kind}${big ? '' : ' mini'} ${saved(p.id) ? 'selected' : ''}">${big ? popularityRank(p) : ''}</div>`,
-            iconSize: pic ? [44, 44] : big ? [32, 32] : [44, 44],
-            iconAnchor: pic ? [22, 22] : big ? [16, 16] : [22, 22],
+            html: mmPin(p.kind, {
+              n: big ? popularityRank(p) : '',
+              pic,
+              on: saved(p.id),
+              mini: !big,
+            }),
+            iconSize: [44, 46],
+            // A stone stands on its spot; a small one lies on it.
+            iconAnchor: big ? [22, 42] : [22, 23],
+            popupAnchor: big ? [0, -36] : [0, -6],
           }),
           // Higher picks sit on top where pins touch (1 over 8, not hidden under it).
           zIndexOffset: big ? 20000 - popularityRank(p) * 1000 : 0,
@@ -745,25 +819,26 @@ function renderMapPins(fit = false) {
     L.marker([stay.lat, stay.lon], {
       icon: L.divIcon({
         className: '',
-        html: '<div class="stay-pin">⌂</div>',
-        iconSize: [34, 34],
-        iconAnchor: [17, 17],
+        html: mmStay(),
+        iconSize: [38, 38],
+        iconAnchor: [19, 34],
+        popupAnchor: [0, -28],
       }),
+      zIndexOffset: 30000,
     })
       .bindPopup('<strong>' + esc(stay.label) + '</strong><br>Your saved stay')
       .addTo(markerLayer);
   }
-  if ($('#map-stay-control'))
-    $('#map-stay-control').innerHTML = mapCity
-      ? `<button class="btn light small" data-action="edit-stay" data-id="${mapCity}">${icon('pin')} ${S.stays[mapCity] ? 'My stay' : 'Add stay'}</button>`
-      : '';
+  if ($('#map-stay-control')) $('#map-stay-control').innerHTML = mapStayHtml();
   if (fit && items.length) {
     if (isCity) {
       map.setView([21, 35], 2);
     } else {
-      map.fitBounds(corePoints(items), { ...mapRoom(), maxZoom: 13 });
+      mapFit(items);
     }
   }
+  mmRoom();
+  mmSights();
 }
 // The view opens on where most of the places are. A day trip an hour out (Hakone from Tokyo)
 // would otherwise shrink the whole city into one pile of pins; it is still there, a swipe away.
@@ -782,27 +857,48 @@ const PIN_NUMBERED = 10;
 const DOT_OVER = 250,
   DOT_WIDE = 80;
 let dotRenderer = null;
-// Map dots are drawn like the app's icons: an orange ring around a punched centre, edged in white
-// so they stand off the map. Saved and focused places are solid.
+// Map dots are the same small stones as the pins (src/mapmade.js), edged so they stand off the map:
+// an arch for a city or a sight, a plate for food, a tag for a shop. A pale window means not yet
+// yours; saved places and your trip's cities are solid.
 const laneDotsLook = {
   _updateCircle(layer) {
     // Far out, where hundreds of cities crowd together, the dots draw smaller. The tap area
     // stays the same size.
     const r = layer._radius,
       z = this._map?.getZoom() ?? 5;
-    layer._radius = r * (z < 3 ? 0.7 : z < 4 ? 0.85 : 1);
-    L.Canvas.prototype._updateCircle.call(this, layer);
-    const o = layer.options;
-    if (!o.hole || layer._empty()) return void (layer._radius = r);
+    const o = layer.options,
+      w = r * (z < 3 ? 0.7 : z < 4 ? 0.85 : 1);
+    if (!this._drawing || layer._empty()) return;
     const ctx = this._ctx,
-      p = layer._point;
+      { x, y } = layer._point;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, Math.max(1.5, layer._radius * 0.4), 0, Math.PI * 2);
+    dotPath(ctx, o.shape, x, y, w);
+    this._fillStroke(ctx, layer);
+    // Far out the windows would only flicker: plain stones.
+    if (!o.hole || z < 3) return;
+    ctx.beginPath();
+    dotPath(ctx, o.shape, x, y + w * 0.06, Math.max(1.4, w * 0.42));
     ctx.fillStyle = o.hole;
     ctx.fill();
-    layer._radius = r;
   },
 };
+function dotPath(ctx, shape, x, y, w) {
+  if (shape === 'eat') return ctx.arc(x, y, w, 0, Math.PI * 2);
+  const top = y - w * 1.1,
+    foot = y + w * 1.05;
+  if (shape === 'shop') {
+    ctx.moveTo(x - w, foot);
+    ctx.lineTo(x - w, top + w * 0.65);
+    ctx.lineTo(x - w * 0.4, top);
+    ctx.lineTo(x + w * 0.4, top);
+    ctx.lineTo(x + w, top + w * 0.65);
+  } else {
+    ctx.moveTo(x - w * 0.92, foot);
+    ctx.arc(x, top + w * 0.92, w * 0.92, Math.PI, 0);
+  }
+  ctx.lineTo(x + w * (shape === 'shop' ? 1 : 0.92), foot);
+  ctx.closePath();
+}
 let dotInk = null;
 function dotStyle(p, isCity, focused = false) {
   // Theme colours are read once per drawing, not once per dot.
@@ -816,19 +912,28 @@ function dotStyle(p, isCity, focused = false) {
       ring: themeColor('--ink', '#22201d'),
       phone: isMobile(),
     }),
-    on = focused || saved(p.id),
-    fill = on ? k.on : !isCity && (p.kind === 'eat' || p.kind === 'shop') ? k[p.kind] : k.see;
+    on = focused || saved(p.id) || (isCity && S.trip.includes(p.id)),
+    // A city on your trip is a dark stone among the orange ones.
+    fill = on
+      ? isCity && !focused
+        ? k.ring
+        : k.on
+      : !isCity && (p.kind === 'eat' || p.kind === 'shop')
+        ? k[p.kind]
+        : k.see;
   return {
     radius: (focused ? 13 : k.phone ? 7 : 6) + (on && !focused ? 1 : 0),
     color: focused ? k.ring : k.edge,
     weight: focused ? 4 : 2,
     fillColor: fill,
     fillOpacity: 1,
+    shape: isCity ? 'see' : p.kind,
     hole: on ? '' : k.hole,
   };
 }
 // Marks one pin as saved or focused, whether it is a numbered pin or a canvas dot.
 function markPin(id, cls, on) {
+  $(`.map-pin.sight[data-city="${id}"]`)?.classList.toggle(cls, on);
   const m = mapMarkers[id];
   if (!m) return;
   if (m.setStyle) {
@@ -900,9 +1005,11 @@ function showMapCard(id) {
   if (map && marker) {
     const pt = map.latLngToContainerPoint(marker.getLatLng()),
       size = map.getSize(),
-      free = size.y - card.offsetHeight - 24;
-    if (pt.y > free - 30 || pt.y < 130 || pt.x < 20 || pt.x > size.x - 20)
-      map.panBy([pt.x - size.x / 2, pt.y - (130 + free) / 2]);
+      free = size.y - card.offsetHeight - 24,
+      // Under the search, the filters and a city's own bar, with room for the stone to stand.
+      top = mapRoom().paddingTopLeft[1];
+    if (pt.y > free - 30 || pt.y < top || pt.x < 20 || pt.x > size.x - 20)
+      map.panBy([pt.x - size.x / 2, pt.y - (top + free) / 2]);
   }
 }
 function hideMapCard() {
@@ -935,10 +1042,10 @@ function setMapCity(id, push = true) {
     b.classList.toggle('active', b.dataset.id === 'all'),
   );
   routeLayer.clearLayers();
-  renderMapPins(true);
+  mapCityBarDraw();
   setMapSheet(false);
   hideMapCard();
-  mapCityBarDraw();
+  renderMapPins(true);
   // In from the world view, Back comes out to it again; one city to the next just swaps.
   const to = '#/map/' + id;
   if (push && location.hash !== to) {
@@ -961,12 +1068,15 @@ function mapLocate() {
       const distance = hav(here, nearest);
       if (distance < 180) {
         setMapCity(nearest.id);
-        L.circleMarker([here.lat, here.lon], {
-          radius: 7,
-          color: '#fff',
-          weight: 3,
-          fillColor: '#348dc8',
-          fillOpacity: 1,
+        L.marker([here.lat, here.lon], {
+          title: 'Where you are',
+          keyboard: false,
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="lg-you"></div>',
+            iconSize: [22, 22],
+            iconAnchor: [11, 11],
+          }),
         })
           .addTo(map)
           .bindPopup('Your approximate position');

@@ -4,7 +4,7 @@
 // takes the reader's focus; photos inside named buttons stay quiet. Run `npm run build` first.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium, serveDist, openApp, go } from './helpers.mjs';
+import { chromium, serveDist, openApp, go, drawn } from './helpers.mjs';
 
 let browser, server, origin;
 before(async () => {
@@ -65,6 +65,56 @@ for (const [mode, opts] of [
       assert.deepEqual(page.errors, [], hash);
       await page.context().close();
     }
+  });
+}
+
+// A trip day under way: the switches and buttons that sit side by side, each inside the screen, its
+// words inside it, and none over the next.
+const RIDING =
+  '.tp-stage, .tp-leaf b, .cl-mode button, .nn-mood, .rd-dock-btn, .hu-top > *, .sv-name';
+for (const [mode, opts] of [
+  ['text at 200%', { textScale: 200 }],
+  ['page zoomed to 150%', { viewport: { width: 260, height: 563 } }],
+]) {
+  test(`${mode}: on a trip day, nothing that sits side by side overlaps or is cut off`, async () => {
+    const page = await openApp(browser, origin, { hash: '#/trip', state: TRIP, ...opts });
+    await page.clock.install({ time: new Date('2027-07-11T10:30:00') });
+    await page.reload();
+    await drawn(page);
+    for (const hash of ['#/trip', '#/log', '#/calendar', '#/calendar/all', '#/saved', '#/now']) {
+      await go(page, hash);
+      const bad = await page.evaluate((sel) => {
+        const all = [...document.querySelectorAll(sel)].filter((e) => e.checkVisibility()),
+          words = (e) => {
+            const r = document.createRange();
+            r.selectNodeContents(e.querySelector(':scope > span:not(.sr-only)') || e);
+            return r.getBoundingClientRect();
+          },
+          out = [];
+        if (!all.length) out.push('nothing to check');
+        all.forEach((e, i) => {
+          const b = e.getBoundingClientRect(),
+            w = words(e),
+            name = `${e.className} "${e.textContent.trim()}"`;
+          if (b.left < -1 || b.right > innerWidth + 1) out.push(name + ' is off the screen');
+          if (w.left < b.left - 2 || w.right > b.right + 2) out.push(name + ' spills out');
+          for (const x of all.slice(i + 1)) {
+            const o = words(x);
+            if (
+              w.right > o.left + 1 &&
+              o.right > w.left + 1 &&
+              w.bottom > o.top + 1 &&
+              o.bottom > w.top + 1
+            )
+              out.push(`${name} over "${x.textContent.trim()}"`);
+          }
+        });
+        return out;
+      }, RIDING);
+      assert.deepEqual(bad, [], hash);
+    }
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
   });
 }
 

@@ -44,6 +44,8 @@ function feFlyDay() {
   if (!c || !S.startDate || !o || gwLand() !== null || tkFlights() === 'there') return '';
   if (tkFlights() === 'both' || feLanding()) return '';
   const eve = tpShift(S.startDate, -1);
+  // "Night flight? Start then" was tapped (src/soon.js).
+  if (lvGet(LM_LAND) === S.startDate) return eve;
   return ['09:00', '21:00'].every((at) => {
     const h = feLandsAt(c, o, eve, at);
     return h !== null && h >= 24 && h < 48;
@@ -80,7 +82,8 @@ function feLandGuess(c, dates) {
 function feLeaving() {
   const dates = rdDates(),
     c = C[S.trip.at(-1)];
-  if (!dates || !c) return null;
+  // Going home before the others: the group's last day is not yours to trim.
+  if (!dates || !c || dates.last !== dates.all) return null;
   if (gwLand() !== null) {
     const at = lvFlyAt(dates.last) || tkAt('train', dates.last);
     return at ? { h: nuMins(at) / 60 - 0.75, at } : null;
@@ -327,6 +330,7 @@ function feMoveOn() {
   S.startDate = tpShift(S.startDate, 1);
   S.days[id] = n - 1;
   if (land) lvSet(jlLandKey(), land);
+  lvSet(LM_LAND, S.startDate);
   persist();
   const trip = dyShared(),
     tell = (list) =>

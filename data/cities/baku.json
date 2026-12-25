@@ -595,5 +595,23 @@
   "local": {
     "name": "Bakı",
     "lang": "az"
-  }
+  },
+  "events": [
+    {
+      "name": "Novruz",
+      "months": [
+        3
+      ],
+      "when": "20–24 March",
+      "note": "Spring new year: bonfires to jump over, sweets and shows in the Old City.",
+      "on": [
+        {
+          "from": "03-20",
+          "to": "03-24",
+          "what": "Novruz",
+          "sub": "Days off, bonfires in the Old City"
+        }
+      ]
+    }
+  ]
 }

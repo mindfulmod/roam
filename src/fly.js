@@ -41,11 +41,13 @@ const flKey = () => `tr-flyout:${flDate || 'any'}:${flCid}`;
 function flGet() {
   try {
     const v = localStorage.getItem(flKey()) || '';
-    return /^\d{1,2}:\d{2}$/.test(v) ? v : '';
+    // Not typed: the ticket kept for that day, or for the evening before the trip.
+    return /^\d{1,2}:\d{2}$/.test(v) ? v : flKept();
   } catch {
     return '';
   }
 }
+const flKept = () => (flDate && tkAt('flight', flDate)) || (flFrom ? '' : lmOut()[0]?.at || '');
 function flSet(v) {
   lvSet(flKey(), v);
 }
@@ -162,7 +164,6 @@ function flTakeoff() {
 
 // "What you're owed": the Flight late, bag lost sheet (src/delay.js) for this flight.
 function flOwed(tab) {
-  if (typeof dlOpen !== 'function') return '';
   return `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="${tab}" data-from="${esc(flFrom)}" data-to="${esc(flCid)}" data-back="1">${icon('shield')} What you’re owed</button></div>`;
 }
 
@@ -262,10 +263,12 @@ function flReadyRow() {
 function flTodayButton(d, i) {
   const fly = d.to && /flight|plane/i.test(d.leg?.mode || '');
   // A small plane from an airstrip has no airport steps: the travel day says it all.
-  if ((!(i === 0 && !d.to) && !fly) || (d.to && tvLeg(d.city, d.to)?.kg)) return '';
+  const day1 = !d.to && (i === 0 || i === feLanding()?.off);
+  if ((!day1 && !fly) || (d.to && tvLeg(d.city, d.to)?.kg)) return '';
   const c = d.to || d.city;
-  if (i === 0 && !d.to && (c.country === enHome() || gwLand() !== null)) return '';
-  const side = fly ? 'out' : 'in',
+  if (day1 && (c.country === enHome() || gwLand() !== null)) return '';
+  // Day 1 in the air: the airport is the one at home.
+  const side = fly || d.day?.edge?.air || lmAtHome(c) ? 'out' : 'in',
     from = fly ? d.city.id : '';
   return `<button class="btn light small rd-staybtn" data-action="fl-open" data-side="${side}" data-id="${c.id}" data-from="${from}">${icon('plane')} Airport steps</button>`;
 }

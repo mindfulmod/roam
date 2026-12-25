@@ -571,5 +571,34 @@
       }
     }
   ],
-  "enriched": "2026-11-15"
+  "enriched": "2026-11-15",
+  "events": [
+    {
+      "name": "Mid-Autumn Festival",
+      "months": [
+        9,
+        10
+      ],
+      "when": "Full moon of the eighth lunar month",
+      "note": "Lion dances and paper lanterns on the river, with the electric lights turned off.",
+      "on": [
+        {
+          "from": "2027-09-14",
+          "to": "2027-09-15",
+          "what": "Mid-Autumn Festival",
+          "sub": "Lanterns on the river, lion dances"
+        },
+        {
+          "from": "2028-10-02",
+          "to": "2028-10-03",
+          "what": "Mid-Autumn Festival",
+          "sub": "Lanterns on the river, lion dances"
+        }
+      ],
+      "usual": [
+        "09-07",
+        "10-08"
+      ]
+    }
+  ]
 }
