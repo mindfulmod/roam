@@ -24,7 +24,6 @@ const TOWN_DRAW = [
   'renderGuide',
   'renderBudget',
   'renderChoose',
-  'renderCompare',
   'renderShared',
 ];
 const OWN_DRAW = [
@@ -51,6 +50,7 @@ const OTHERS = [
   'renderBigView',
   'renderCalendar',
   'renderDuel',
+  'renderCompare',
   'renderWhereTo',
   'renderCountry',
   'renderWeekend',

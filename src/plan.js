@@ -56,7 +56,8 @@ function plClean(j) {
   const arr = (v) => (Array.isArray(v) ? v : []),
     day = (v) => (validDate(v) ? v : ''),
     num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
-  const booked = new Map(arr(j.booked).map((b) => [b?.item, b]));
+  const booked = new Map(arr(j.booked).map((b) => [b?.item, b])),
+    shares = new Map(arr(j.shares).map((x) => [x?.spend, x.shares]));
   const route = j.route && typeof j.route === 'object' ? j.route : null;
   return {
     version: Number(j.version) || 0,
@@ -198,6 +199,7 @@ function plClean(j) {
         at: tsText(k.at, 40),
       })),
     splits: splClean(j.splits),
+    parties: cgClean(j.parties),
     spends: arr(j.spends)
       .filter(
         (x) =>
@@ -216,6 +218,7 @@ function plClean(j) {
         currency: x.currency,
         what: GE_WHAT[x.what] ? x.what : 'other',
         note: tsText(x.note, 80),
+        shares: geShares(shares.get(x.id), arr(x.for).filter(tsId).length),
         day: validDate(x.day) ? x.day : '',
         at: tsText(x.at, 40),
       })),
@@ -468,7 +471,17 @@ function plView(trip) {
       ...(tsStore().outbox || []).filter((o) => o.trip === trip && o.k.startsWith('p:')),
     ];
   // A copy kept by an older version of the app has none of these yet.
-  for (const k of ['energyMine', 'energy', 'meets', 'marks', 'spends', 'days', 'stays', 'splits'])
+  for (const k of [
+    'energyMine',
+    'energy',
+    'meets',
+    'marks',
+    'spends',
+    'days',
+    'stays',
+    'splits',
+    'parties',
+  ])
     plan[k] ||= [];
   for (const op of ops) plApply(plan, op, me);
   return plan;
@@ -561,6 +574,7 @@ const PL_WHAT = {
   'p:gregroup': 'being back together',
   'p:gspend': 'something someone paid',
   'p:gunspend': 'removing something paid',
+  'p:gparty': 'when you come and go',
 };
 
 // ---------------------------------------------------------------- small pieces
@@ -574,6 +588,18 @@ const plFaces = (plan, list, ids = plMeFirst(list)) =>
   ids.length
     ? `<span class="pl-faces">${ids.map((id) => tgFace(plan, id)).join('')}<small>${esc(listNames(ids.map((id) => plName(plan, id))))}</small></span>`
     : '';
+// Everyone on the trip: from five on, the names would push the rest away, so the faces speak.
+const plCrowd = (plan, t) =>
+  t.length < 5
+    ? plFaces(
+        plan,
+        t.map((x) => x.id),
+      )
+    : `<span class="pl-faces crowd">${plMeFirst(t.map((x) => x.id))
+        .map((id) => tgFace(plan, id))
+        .join(
+          '',
+        )}<span class="sr-only">${esc(listNames(t.map((x) => plName(plan, x.id))))}</span></span>`;
 // You first, then the others.
 const plMeFirst = (ids) => [...ids].sort((a, b) => (b === plMe()) - (a === plMe()));
 function plAgo(iso) {
@@ -698,9 +724,10 @@ function plIdeaHtml(plan, it) {
   return `<article class="pl-item pl-idea" data-id="${it.id}">${p ? `<button class="pl-ph" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}">${visualTag(p.id)}</button>` : ''}<div><header><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${p ? `${p.name === it.title ? '' : `${esc(p.name)} · `}${esc(p.cityName)} · ` : it.city && validCity(it.city) ? `${esc(C[it.city].name)} · ` : ''}${esc(plWhose(plan, it.by))} idea</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}<div class="pl-acts"><button class="pl-go${mine ? ' on' : ''}" data-action="pl-go" data-id="${it.id}" aria-pressed="${mine}">${icon('heart')} I’d go</button>${plFaces(plan, who)}${dyIdeaHtml(it)}</div>${plReplies(plan, it)}</div></article>`;
 }
 function plBookingHtml(plan, it) {
-  const n = plActive(plan).length || 1,
+  // Heads, not phones: small children and grandparents take a bed and a seat too (src/comego.js).
+  const n = cgAll(plan, plComing(plan, it)) || 1,
     each = it.amount === null ? null : it.per_person ? it.amount : it.amount / n;
-  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.time ? ` ${tpClock(it.time)}` : ''}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))} each${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : (it.from && it.from < tlToday() ? '' : plDue(it, 'Book by')) + plOwnerSelect(plan, it)}</div>${dyWhoHtml(plan, it)}${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
+  return `<article class="pl-item pl-booking${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Booked</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(PL_TYPES[it.type] || 'Booking')}${it.city && validCity(it.city) ? ` · ${esc(C[it.city].name)}` : ''}${it.from ? ` · ${esc(plShort(it.from))}${it.time ? ` ${tpClock(it.time)}` : ''}${it.to && it.to !== it.from ? ` to ${esc(plShort(it.to))}` : ''}` : ''}${each !== null ? ` · ${esc(plMoney(each, it.currency))}${it.per_person && n < 2 ? '' : ' each'}${it.per_person ? '' : ` (${esc(plMoney(it.amount, it.currency))} in all)`}` : ''}</p><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Booked${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : (it.from && it.from < tlToday() ? '' : plDue(it, 'Book by')) + plOwnerSelect(plan, it)}</div>${dyWhoHtml(plan, it)}${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${plReplies(plan, it)}</article>`;
 }
 function plTodoHtml(plan, it) {
   return `<article class="pl-item pl-todo${it.done ? ' done' : ''}" data-id="${it.id}"><header><label class="pl-check"><input type="checkbox" data-pl="done" data-id="${it.id}"${it.done ? ' checked' : ''}><span class="sr-only">Done</span></label><h3>${esc(it.title)}</h3>${plRemove(it)}</header><div class="pl-acts">${it.done ? `<span class="pl-did">${icon('check')} Done${it.done_by ? ` by ${esc(plName(plan, it.done_by))}` : ''}</span>` : plDue(it, 'Due') + plOwnerSelect(plan, it)}</div>${plReplies(plan, it)}</article>`;
@@ -716,16 +743,27 @@ function plNoteHtml(plan, it) {
   const q = it.kind === 'question';
   return `<article class="pl-item pl-${it.kind}${q && it.done ? ' done' : ''}" data-id="${it.id}"><header><h3>${q ? `${icon('chat')} ` : ''}${esc(it.title)}</h3>${plRemove(it)}</header><p class="pl-meta">${esc(plName(plan, it.by))} ${q ? 'asked' : 'wrote'} ${esc(plAgo(it.at))}${q && it.done ? ' · answered' : ''}</p>${it.body ? `<p class="pl-body">${esc(it.body)}</p>` : ''}${q ? `<button class="btn text small" data-action="pl-answered" data-id="${it.id}">${it.done ? 'Not answered after all' : 'Mark answered'}</button>` : ''}${plReplies(plan, it)}</article>`;
 }
-// Bookings with a cost, added up for one person, in each currency used.
+// Who a booking is for, without anyone who has since left the trip.
+const plComing = (plan, it) =>
+  dyComing(plan, it).filter((id) => plActive(plan).some((t) => t.id === id));
+// Bookings with a cost, added up for you and whoever comes with you, in each currency used.
 function plCostsHtml(plan) {
-  const n = plActive(plan).length || 1,
+  const me = plMe(),
+    heads = cgHeads(plan, me),
     sums = {};
+  let some = heads > 1;
   for (const it of plan.items)
-    if (it.kind === 'booking' && it.amount !== null)
-      sums[it.currency] = (sums[it.currency] || 0) + (it.per_person ? it.amount : it.amount / n);
+    if (it.kind === 'booking' && it.amount !== null) {
+      const who = plComing(plan, it);
+      if (who.length < plActive(plan).length) some = true;
+      if (who.includes(me))
+        sums[it.currency] =
+          (sums[it.currency] || 0) +
+          (it.per_person ? it.amount : it.amount / cgAll(plan, who)) * heads;
+    }
   const list = Object.entries(sums);
   return list.length
-    ? `<p class="pl-costs">${icon('wallet')} <span><strong>${list.map(([c, v]) => esc(plMoney(Math.round(v), c))).join(' + ')}</strong> each so far</span></p>`
+    ? `<p class="pl-costs">${icon('wallet')} <span><strong>${list.map(([c, v]) => esc(plMoney(Math.round(v), c))).join(' + ')}</strong> ${heads > 1 ? `for the ${heads} of you` : some ? 'for you' : 'each'} so far</span></p>`
     : '';
 }
 
@@ -1232,16 +1270,14 @@ function plBodyHtml(trip) {
     full = kinds.filter(has).sort((a, b) => (away ? (a === 'pack') - (b === 'pack') : 0)),
     bare = kinds.filter((k) => !has(k)),
     route = plRouteHtml(plan, trip),
+    asks = cgSaid(plan) ? '' : cgHtml(plan),
     even = plan.spends.length || geMeetNow(plan) ? '' : geTogetherHtml(plan),
     lists =
       full.map((k) => plSectionHtml(plan, k)).join('') +
       (bare.length
         ? `<section class="pl-sec pl-more" aria-label="Add to the plan"><h2>${icon('plus')} ${full.length ? 'More for the plan' : 'Start the plan'}</h2><div class="pl-tiles">${bare.map((k) => plSectionHtml(plan, k)).join('')}</div></section>`
         : '');
-  return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plFaces(
-    plan,
-    t.map((x) => x.id),
-  )}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six'][t.length - 2] || t.length}`}</small></p><button type="button" class="btn light small pl-invite" data-action="tg-people">${icon('plus')} ${t.length === 1 ? 'Invite friends' : 'Invite'}</button>${plSyncHtml(trip)}</div><div id="pl-asks">${tgAsksHtml(trip)}</div>${plHereHtml(plan, trip)}${plDailyHtml(plan, trip)}${
+  return `<div class="pl-body-wrap" data-trip="${trip}"><div class="pl-top"><p class="pl-who">${plCrowd(plan, t)}<small>${icon('eyeoff')} ${t.length === 1 ? 'Only you' : `Only you ${['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][t.length - 2] || t.length}`}</small></p><button type="button" class="btn light small pl-invite" data-action="tg-people">${icon('plus')} ${t.length === 1 ? 'Invite friends' : 'Invite'}</button>${plSyncHtml(trip)}</div><div id="pl-asks">${tgAsksHtml(trip)}</div>${plHereHtml(plan, trip)}${plDailyHtml(plan, trip)}${cgSaid(plan) ? cgHtml(plan) : ''}${
     // Even up waits below the route until someone has paid for something (or set a meeting
     // point): a friend opening the plan for the first time sees where the trip goes first.
     plan.spends.length || geMeetNow(plan) ? geTogetherHtml(plan) : ''
@@ -1255,7 +1291,7 @@ function plBodyHtml(trip) {
           )
           .join('')}</nav>`
       : ''
-  }<div class="pl-secs">${here ? lists + even + route : route + even + lists}</div></div>`;
+  }<div class="pl-secs">${here ? `${lists}${asks}${even}${route}` : `${route}${asks}${even}${lists}`}</div></div>`;
 }
 // #/plan/<trip>: the group's plan for a shared trip, for a phone whose own plan is another.
 function renderGroupPlan(trip) {
@@ -1353,7 +1389,7 @@ function plLeave() {
 let plSizeAsked = '';
 function plGroupSize() {
   const plan = plView(S.with);
-  if (plan) return plActive(plan).length;
+  if (plan) return cgAll(plan);
   // Not fetched on this phone yet: ask once, and plPull redraws the trip when it comes.
   if (plSizeAsked !== S.with) {
     plSizeAsked = S.with;

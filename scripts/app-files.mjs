@@ -28,6 +28,7 @@ export const FEATURE_FILES = [
   'src/plan.js',
   'src/groupease.js',
   'src/split.js',
+  'src/comego.js',
   'src/trips.js',
   'src/aside.js',
   'src/calendar.js',
@@ -138,6 +139,7 @@ export const FEATURE_FILES = [
   'src/fly.js',
   'src/delay.js',
   'src/saved.js',
+  'src/torn.js',
   'src/compare.js',
   'src/duel.js',
   'src/ideas.js',
@@ -171,6 +173,7 @@ export const CORE_FILES = [
   'src/plan.js',
   'src/groupease.js',
   'src/split.js',
+  'src/comego.js',
   'src/aside.js',
   'src/calendar.js',
   'src/pasttrips.js',
@@ -271,8 +274,7 @@ export const TOWN_FILES = [
   'src/pack.js',
   'src/wx.js',
   'src/fly.js',
-  'src/delay.js',
-  'src/compare.js',
+  'src/torn.js',
   'src/practical-fit.js',
   'src/practical.js',
 ];
@@ -285,6 +287,8 @@ export const OWN_FILES = [
   'src/whereto.js',
   'src/saved.js',
   'src/duel.js',
+  'src/delay.js',
+  'src/compare.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

@@ -398,6 +398,7 @@ function tsFold(box, op) {
     drop((o) => o.k === 'p:genergy' && o.trip === op.trip && o.day === op.day);
   else if (op.k === 'p:gmark')
     drop((o) => o.k === 'p:gmark' && o.trip === op.trip && o.meet === op.meet);
+  else if (op.k === 'p:gparty') drop((o) => o.k === 'p:gparty' && o.trip === op.trip);
   else if (op.k === 'p:gpick')
     drop((o) => o.k === 'p:gpick' && o.trip === op.trip && o.split === op.split);
   else if (op.k === 'p:gunmeet' || op.k === 'p:gunspend') {
