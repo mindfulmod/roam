@@ -138,11 +138,7 @@
     },
     {
       "id": "phuket-phi-phi-islands",
-      "reach": {
-        "by": "ship",
-        "min": 90,
-        "way": "tour boat"
-      },
+      "reach": { "by": "ship", "min": 90, "way": "tour boat" },
       "name": "Phi Phi Islands",
       "kind": "see",
       "lat": 7.73333,
@@ -661,6 +657,11 @@
     }
   ],
   "enriched": "2026-12-06",
+  "wikidata": "Q182565",
+  "local": {
+    "name": "จังหวัดภูเก็ต",
+    "lang": "th"
+  },
   "events": [
     {
       "name": "Songkran",
@@ -701,10 +702,5 @@
         "11-01"
       ]
     }
-  ],
-  "wikidata": "Q182565",
-  "local": {
-    "name": "จังหวัดภูเก็ต",
-    "lang": "th"
-  }
+  ]
 }
