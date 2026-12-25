@@ -181,3 +181,14 @@ button.bz-pace {
   background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
   font-weight: 700;
 }
+/* Small phones: the two times take the whole row, so "9:00 AM" is never cut. */
+@media (max-width: 370px) {
+  .bz-times {
+    margin-left: 0;
+  }
+  .bz-times input {
+    max-width: none;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}
