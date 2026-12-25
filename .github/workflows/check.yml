@@ -58,7 +58,7 @@ jobs:
       matrix:
         tests:
           - iphone keepsake postcard keep calalert bigview hear
-          - homescreen offline snap booking
+          - homescreen offline snap booking pick
           - tickets wrapup mapsearch reach whereto
     steps:
       - uses: actions/checkout@v4
