@@ -151,7 +151,7 @@ const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those that use both.
-const BOTH_PAGES = ['duel', 'whereto', 'calendar'];
+const BOTH_PAGES = ['duel', 'whereto', 'calendar', 'compare'];
 // Pages whose maps are small, or further down: they draw before the map library is here, and the
 // maps follow (withMap).
 const LATE_MAP_PAGES = [

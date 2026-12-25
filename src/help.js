@@ -216,12 +216,9 @@ function helpBody(c, onBoard = false) {
   // Missed a train, bus or flight: the people who sold it rebook first; receipts help later.
   const missed = `${hpMissed()}<div class="help-links"><button type="button" class="btn light small" data-action="sf-share" data-id="${c.id}">${icon('share')} Let someone know</button></div>`;
   // Flight late or bag lost: the rules for a flight home from here, and a bag that flew in (src/delay.js).
-  const late =
-    typeof dlOpen === 'function'
-      ? `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="flight" data-from="${c.id}" data-to="">${icon('clock')} Flight late</button><button type="button" class="btn light small" data-action="dl-open" data-tab="bag" data-from="" data-to="${c.id}">${icon('bag')} Bag late or lost</button></div>`
-      : '';
+  const late = `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="flight" data-from="${c.id}" data-to="">${icon('clock')} Flight late</button><button type="button" class="btn light small" data-action="dl-open" data-tab="bag" data-from="" data-to="${c.id}">${icon('bag')} Bag late or lost</button></div>`;
   const ins = hpInsCall();
-  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${late ? helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`) : ''}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
+  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
 }
 
 // The card on the Practical tab.
@@ -242,3 +239,12 @@ function helpOpen(cid) {
 // Signal comes and goes on a trip: swap the map links and the no-signal hint as it does.
 window.addEventListener('online', hpRedraw);
 window.addEventListener('offline', hpRedraw);
+// Flight late, bag lost (src/delay.js) comes with the last script. A tap before that waits for it.
+document.addEventListener('click', (e) => {
+  const b = !ownDone && e.target.closest?.('[data-action="dl-open"]');
+  if (b)
+    loadOwn().then(
+      () => b.click(),
+      () => toast('This needs a signal. Try again in a moment.'),
+    );
+});

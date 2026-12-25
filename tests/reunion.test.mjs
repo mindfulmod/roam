@@ -88,6 +88,11 @@ const has = (page, sel, re) =>
       ),
     [sel, re.source],
   );
+// What a phone sends arrives a moment after the tap.
+async function until(ok) {
+  for (let i = 0; i < 100 && !ok(); i++) await new Promise((r) => setTimeout(r, 100));
+  assert.ok(ok(), 'it never reached the others');
+}
 const text = (page, sel) =>
   page.evaluate((s) => document.querySelector(s)?.innerText.replace(/\s+/g, ' ') || '', sel);
 
@@ -101,8 +106,7 @@ test('you say your days and who comes with you, and everyone counts', async () =
   await a.click('.cg-sheet [data-key="kids"][data-dir="1"]');
   await a.click('[data-action="cg-save"]');
   await has(a, '.cg-card', /9 of you/);
-  await a.waitForFunction(() => !tsStore().queue?.length);
-  assert.equal(s.fake.parties.length, 1);
+  await until(() => s.fake.parties.length === 1);
   assert.equal(s.fake.parties[0].kids, 2);
   // A road for each of you; the whole trip is said to a screen reader only.
   assert.equal(await a.$$eval('.cg-card li', (l) => l.length), 7);
@@ -162,7 +166,7 @@ test('a dinner is shared by heads, or any way you like, and nobody is ranked', a
   await has(a, '.ge-part', /Your part.*960/);
   await a.click('[data-action="ge-own"]');
   await a.click('.ge-add [type=submit]');
-  await a.waitForFunction(() => !tsStore().queue?.length);
+  await until(() => [...s.fake.spends.values()].length === 1);
   const sheet = await text(a, '.ge-sheet');
   assert.match(sheet, /Rosa.*533/);
   assert.doesNotMatch(sheet, /most|least/i);
@@ -183,6 +187,7 @@ test('four friends ask to join: one yes for all, each named', async () => {
   await has(b, '.tg-ask', /Carlos, Dee, Elena and Nico would like to join/);
   await b.click('.tg-ask [data-action="tg-yes"]');
   await b.waitForFunction(() => !document.querySelector('.tg-ask'));
+  await until(() => s.fake.approvals.filter((p) => p.traveller_id === s.ids[1]).length > 3);
   const yes = s.fake.approvals.filter((p) => p.traveller_id === s.ids[1]).map((p) => p.invitee_id);
   assert.deepEqual(new Set(yes), new Set(s.ids.slice(3)));
   assert.deepEqual(b.errors, []);
