@@ -233,7 +233,7 @@ function feDays(c, sch) {
     date = (i) => tpShift(from, i),
     tickets = new Map(tkTrip().map((t) => [t.place, t.day])),
     held = (b, i) => b.items.filter((p) => tickets.get(p.id) === date(i)),
-    fixed = (b) => b.agreed || b.blockDays || b.continuation || b.rite,
+    fixed = (b) => b.agreed || b.blockDays || b.continuation || b.rite || b.ski,
     // A gentle first day kept some stops back: a full day can have them again.
     whole = (b) => (b.easy ? feOrder([...b.items, ...(b.extras || [])]) : b.items),
     // Days you are not there for are no place for a sight you'd miss.

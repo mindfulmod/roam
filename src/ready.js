@@ -297,6 +297,9 @@ function rdItems() {
       `${must.length ? `<p class="rd-places"><b>Must</b> ${must.map(link).join(' · ')}</p>` : ''}${worth.length ? `<p class="rd-places"><b>Worth it</b> ${worth.map(link).join(' · ')}</p>` : ''}${typeof bwTickets === 'function' && bwTickets().length ? bwTicketList(bwTickets()) : ''}`,
     );
   }
+  // Lift passes, lessons and skis, by when they cost least (src/ski.js).
+  const slopes = swReadyRow();
+  if (slopes) rows.push(slopes);
   // What the parks on the trip charge, or that they are free on its dates (src/roads.js).
   const pass = roReadyRow();
   if (pass) rows.push(pass);
@@ -741,6 +744,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   put(true, 'ticket', 'Seats open', bwTodayHtml(date));
   // A boat that rocks or a bendy road today: the seat and the pills, before setting off (src/ride.js).
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
+  // A ski day: who is where, the lift hours, when you meet (src/ski.js).
+  if (!travel) put(true, 'ski', 'Skiing', swTodayHtml(here, date));
   // On safari: the shape of the day, and the guard after dark (src/safari.js).
   if (!travel) put(true, 'paw', 'Safari', srTodayHtml(here));
   // A trick to know at one of today's stops, before setting off (src/traps.js).

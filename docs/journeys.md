@@ -40,7 +40,7 @@ People rely on this for an act of worship. Three rules:
 
 ## The walks: the Camino, the Kumano Kodo and Shikoku
 
-`#/journey/camino`, `/kumano` and `/shikoku` are one page (`src/walks.js`) over three files of facts
+`#/journey/camino`, `/kumano` and `/shikoku` are one page (`src/walks.js`, pages in `src/walkspage.js`) over three files of facts
 (`data/camino.json`, `kumano.json`, `shikoku.json`), each kept in its city's own file (Santiago,
 `kumano`, `tokushima`). They borrow their rows, sheets and styles from `src/journey.js`, whose hooks hand
 over to `cmnNext` and `cmnSchedule` when no Hajj or Umrah is on the trip.
@@ -64,7 +64,7 @@ Look again each year:
 
 ## The Buddhist circuit
 
-`#/journey/buddha` (`src/circuit.js`, `data/buddha.json`, kept in Bodh Gaya's city file; state
+`#/journey/buddha` (`src/circuit.js`, its page in `src/circuitpage.js`, `data/buddha.json`, kept in Bodh Gaya's city file; state
 `tr-buddha`). Each stage is a holy place in its own city, so the plan is a whole route.
 
 - India comes before Nepal, because India's e-Visa lets you leave by land at Sunauli but not come in.

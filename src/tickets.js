@@ -91,7 +91,15 @@ function tkDays(c, sch) {
       if (to === at) held.add(to);
       continue;
     }
-    if (at >= 0 && !held.has(at) && !held.has(to) && !P[t.place].night) {
+    // A ski day keeps its skiing: only the place with the ticket moves (src/ski.js).
+    if (
+      at >= 0 &&
+      !held.has(at) &&
+      !held.has(to) &&
+      !P[t.place].night &&
+      !bins[at].ski &&
+      !bins[to].ski
+    ) {
       [bins[at], bins[to]] = [bins[to], bins[at]];
     } else {
       // Its new day already holds another ticket: only this place moves.

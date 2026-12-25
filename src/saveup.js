@@ -150,6 +150,7 @@ function suWhenHtml(p) {
     way = psSteps().find((s) => s.key === 'book').book[0],
     there =
       (part.daily || 0) +
+      (part.ski || 0) +
       (part.safari || 0) +
       (part.car || 0) +
       (part.pass || 0) +

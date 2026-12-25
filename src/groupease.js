@@ -361,6 +361,9 @@ function geSpots() {
   if (st && Number.isFinite(st.lat))
     out.push({ key: 'stay', label: st.label || 'Our stay', lat: st.lat, lon: st.lon, ic: 'moon' });
   for (const p of geStopsToday()) out.push({ key: p.id, label: p.name, place: p.id, ic: 'pin' });
+  // On a ski day, the foot of the lifts (src/ski.js).
+  const ski = swMeetSpot();
+  if (ski?.spot) out.unshift(ski.spot);
   if (geMeet.here) out.push({ ...geMeet.here, key: 'here', ic: 'locate' });
   if (!out.length && c) out.push({ key: 'city', label: c.name, lat: c.lat, lon: c.lon, ic: 'pin' });
   return out;
@@ -374,7 +377,10 @@ function geCityToday() {
 function geStopsToday() {
   const dates = rdDates(),
     d = dates && rdDayList()[tpDays(dates.first, dates.today)];
-  return (d && !d.to ? d.items || [] : []).filter((p) => validPlace(p.id)).slice(0, 6);
+  const off = swMeetSpot()?.off;
+  return [...(d && !d.to ? d.items || [] : []), ...(off ? [off] : [])]
+    .filter((p) => validPlace(p.id))
+    .slice(0, 6);
 }
 function geMeetSheet() {
   const spots = geSpots(),
@@ -666,6 +672,12 @@ function gePick(btn) {
 // ---------------------------------------------------------------- taps
 function geShow(which) {
   geOpen = which;
+  // Skiing today: the hour everyone is down, and the lesson as one of the ways to go.
+  const ski = which === 'meet' && swMeetSpot();
+  if (ski && !geMeet.time && tlNow() < ski.time) {
+    geMeet.time = ski.time;
+    if (ski.lesson) splForm.more ||= 'Ski lesson';
+  }
   // A cost starts with the people you are with; one tap brings the others in.
   geMoney.own = null;
   if (which === 'money') geMoney.for = splWith(gePlan()) ? new Set(splWith(gePlan())) : null;

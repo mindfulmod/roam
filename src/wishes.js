@@ -172,6 +172,26 @@ const IDEAS = {
     words: ['cherry blossoms', 'cherry blossom', 'sakura', 'blossom'],
     ids: 'kyoto tokyo osaka nara yokohama nagoya kanazawa seoul gyeongju busan washington-dc',
   },
+  ski: {
+    label: 'Skiing',
+    why: 'Lifts, lessons and easy runs',
+    words: [
+      'learn to ski',
+      'learning to ski',
+      'ski for the first time',
+      'ski holiday',
+      'ski vacation',
+      'ski resorts',
+      'ski resort',
+      'ski week',
+      'ski trip',
+      'skiing',
+      'ski',
+      'snowboarding',
+      'snowboard',
+    ],
+    ids: 'whistler banff chamonix mont-tremblant zermatt lake-tahoe almaty wanaka bariloche',
+  },
   halal: {
     label: 'Halal food',
     why: 'Halal food is easy to find',
@@ -186,9 +206,48 @@ const IDEAS = {
     ids: 'berlin london taipei chiang-mai udaipur los-angeles portland ubud amsterdam singapore jaipur copenhagen warsaw lisbon',
   },
 };
+// "ski canada", "learn to ski in the alps", "niseko": a ski week in each town with lifts there, or an
+// honest "not here yet" beside the ones there are.
+const SW_WORD = new RegExp(` (?:${IDEAS.ski.words.join('|')}) `),
+  SW_ELSE =
+    / (niseko|hakuba|furano|nozawa|aspen|vail|breckenridge|park city|jackson hole|telluride|mammoth|big sky|courchevel|meribel|val thorens|val d isere|tignes|verbier|st moritz|davos|st anton|kitzbuhel|ischgl|cervinia|cortina|big white|sun peaks|revelstoke|fernie|blue mountain|collingwood) /;
+function swAsk(q) {
+  const t = ` ${q} `,
+    gone = t.match(SW_ELSE)?.[1];
+  if (!gone && !SW_WORD.test(t)) return null;
+  const ask = searchAsk(gone ? t.replace(SW_ELSE, ' ski ').trim() : q);
+  if (!ask || !ask.ideas.includes('ski')) return null;
+  const land = ask.country || ask.area,
+    towns = (land ? cnCities(land) : []).filter((c) => ideaFits(c, 'ski', ask.month));
+  if (!gone && towns.length)
+    return towns.slice(0, 5).map((c) => ({
+      kind: 'soon',
+      id: String(
+        new URLSearchParams({
+          c: c.id,
+          d: ask.days || 7,
+          s: 1,
+          ...(ask.people && { p: ask.people }),
+        }),
+      ),
+      pic: c.id,
+      label: `Ski week in ${shortName(c)}`,
+      sub: 'Ski days, lessons and an easy day, easy to change',
+    }));
+  const name = gone ? gone.replace(/\b[a-z]/g, (x) => x.toUpperCase()) : land;
+  return [
+    {
+      ...askRow({ ...ask, country: '', area: '', ideas: ['ski'] }),
+      ...(name && {
+        label: gone ? `${name} isn’t here yet` : `No ski towns in ${name} here yet`,
+        sub: 'See the ski towns we know',
+      }),
+    },
+  ];
+}
 // Feels, by the words people use for them.
 const IDEA_FEEL = {
-  snow: ['ski trip', 'skiing', 'ski', 'snowboarding', 'snow', 'snowy'],
+  snow: ['snow', 'snowy'],
   'northern-lights': ['northern lights', 'aurora'],
   safari: ['great migration', 'game drives', 'game drive', 'safari', 'safaris', 'big five'],
   wildlife: ['wildlife', 'animals'],
@@ -230,6 +289,8 @@ const ideaPhrases = () =>
 // How well a city suits an idea in a month: 0 not at all, 1 yes, up to 2 when it is known for it.
 function ideaFits(c, k, m) {
   const x = IDEAS[k];
+  // Towns with lifts, in the months they run (data/ski.json).
+  if (k === 'ski') return Number(Boolean(swOf(c)) && (!m || swOf(c).m.includes(m)));
   if (x)
     return x.lands
       ? Number(x.lands().includes(c.country))

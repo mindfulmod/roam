@@ -149,6 +149,12 @@ function brNeeds(o) {
     later();
     return out.slice(0, BR_MAX);
   }
+  // On the lifts: the pass, the helmet, gloves (src/ski.js).
+  if (swIs(p)) {
+    for (const [id, ico, t] of SW_BRING) add(id, ico, t);
+    later();
+    return out.slice(0, BR_MAX);
+  }
   // On ice, the shoes with grip below are the ones to wear.
   for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c, cold: w?.hi <= 8 }]))
     if (r.id === 'trail' ? !ice : r.id === 'swim' || !c.manners) add(r.id, r.ico, r.title);

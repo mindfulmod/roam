@@ -104,6 +104,7 @@ const guide = await readJson('data/guide.json'),
   moves = await readJson('data/moves.json'),
   roads = await readJson('data/roads.json'),
   safari = await readJson('data/safari.json'),
+  ski = await readJson('data/ski.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
   holidays = await readJson('data/holidays.json');
@@ -390,7 +391,14 @@ for (const c of cities) {
   for (const it of c.items) {
     if (safari.months[it.id]) it.months = safari.months[it.id];
     if (safari.treats.includes(it.id)) it.treat = 1;
+    // Lifts, summer lakes and huts (data/ski.json, src/ski.js); `ask` skiing waits to be asked for.
+    if (ski.months[it.id]) it.months = ski.months[it.id];
+    if (ski.asked.includes(it.id)) {
+      it.months = ski.cities[c.id].months;
+      it.ask = 1;
+    }
   }
+  if (ski.cities[c.id]) c.ski = ski.cities[c.id];
 }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
@@ -602,6 +610,7 @@ const CITY_DETAIL = [
   'journeys',
   'walk',
   'circuit',
+  'ski',
   // Kept for the data tools only: the app never reads these.
   'wiki',
   'coverWiki',
@@ -733,7 +742,18 @@ function withRides(costs) {
   const parks = {};
   for (const [id, s] of Object.entries(safari.cities))
     parks[id] = { jeep: s.jeep, ...(s.fee && { fee: s.fee.map((n) => n - dayFees[id].usd) }) };
-  return { ...costs, rides, nights, passes: roads.passes, safari: parks };
+  // Ski towns: their skiing, its months, and what a day on the lifts, the skis and the lessons cost.
+  const slopes = {};
+  for (const [id, s] of Object.entries(ski.cities))
+    slopes[id] = {
+      p: s.place,
+      m: s.months,
+      checked: ski.checked,
+      ...(s.pass && { pass: s.pass.cost }),
+      ...(s.rent && { rent: s.rent.cost }),
+      ...(s.lesson?.cost && { lesson: [s.lesson.days, ...s.lesson.cost] }),
+    };
+  return { ...costs, rides, nights, passes: roads.passes, safari: parks, ski: slopes };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and
@@ -1165,6 +1185,8 @@ const CSS_FILES = [
   ['src/changed.css', 'town'],
   ['src/changesheet.css', 'tap'],
   ['src/safari.css', 'town'],
+  ['src/ski.css', 'town'],
+  ['src/skisheet.css', 'tap'],
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
