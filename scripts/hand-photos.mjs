@@ -278,6 +278,8 @@ const log = [];
 // 1. Picks.
 const picks = request.picks || {};
 let sharp;
+// Forty at a time, not one by one.
+await imageInfo(Object.values(picks).map((pk) => pk.file));
 for (const [id, pk] of Object.entries(picks)) {
   const p = places.get(id);
   if (!p) {
