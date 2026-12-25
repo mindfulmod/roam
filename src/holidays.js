@@ -146,15 +146,24 @@ function hdFestNext(c, e) {
     due = e.usual ? (e.usual[1] >= ref.slice(5) ? y : y + 1) : 0;
   if (next && (!due || Number(next.from.slice(0, 4)) <= due)) {
     const year = next.from.slice(0, 4),
-      all = dated.filter((o) => o.from.startsWith(year)),
-      from = all.map((o) => o.from).sort()[0],
+      all = dated
+        .filter((o) => o.from.startsWith(year))
+        .sort((a, b) => a.from.localeCompare(b.from)),
+      // "12–18 Apr"
+      span = (from, to) =>
+        from !== to && from.slice(0, 7) === to.slice(0, 7)
+          ? `${Number(from.slice(8))}–${hdDate(to)}`
+          : hdSpan(from, to),
       to = all
         .map((o) => o.to)
         .sort()
         .at(-1);
-    // "12–18 Apr 2027"
-    const near = from !== to && from.slice(0, 7) === to.slice(0, 7);
-    return `${near ? `${Number(from.slice(8))}–${hdDate(to)}` : hdSpan(from, to)} ${year}`;
+    // Nights weeks apart are not one long festival: "10 Jul and 4 Sep 2027", or just the next one.
+    if (all.length > 1 && all.every((o, i) => !i || hdAdd(all[i - 1].to, 13) < o.from)) {
+      const ahead = all.filter((o) => o.to >= ref).map((o) => span(o.from, o.to));
+      return `${ahead.length > 3 ? `next ${ahead[0]}` : ahead.join(' and ')} ${year}`;
+    }
+    return `${span(all[0].from, to)} ${year}`;
   }
   return due ? `${due} dates not out yet` : '';
 }

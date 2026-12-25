@@ -864,5 +864,52 @@
     }
   ],
   "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "Easter Jeep Safari",
+      "months": [
+        3,
+        4
+      ],
+      "when": "The nine days up to Easter",
+      "note": "Thousands of off-road cars come to town. Rooms are scarce and trails are busy.",
+      "url": "https://www.rr4w.com/",
+      "on": [
+        {
+          "from": "2027-03-20",
+          "to": "2027-03-28",
+          "what": "Easter Jeep Safari",
+          "sub": "Rooms scarce, 4x4 trails busy"
+        },
+        {
+          "from": "2028-04-08",
+          "to": "2028-04-16",
+          "what": "Easter Jeep Safari",
+          "sub": "Rooms scarce, 4x4 trails busy"
+        }
+      ]
+    },
+    {
+      "name": "Moab Music Festival",
+      "months": [
+        9
+      ],
+      "when": "First weeks of September",
+      "note": "Chamber music among red rocks, some of it only reached by boat.",
+      "url": "https://www.moabmusicfest.org/",
+      "on": [
+        {
+          "from": "2027-09-01",
+          "to": "2027-09-17",
+          "what": "Moab Music Festival",
+          "sub": "Concerts among the rocks, book ahead"
+        }
+      ],
+      "usual": [
+        "08-25",
+        "09-20"
+      ]
+    }
+  ],
   "wikidata": "Q130134"
 }

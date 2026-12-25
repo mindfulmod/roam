@@ -582,5 +582,37 @@
     }
   ],
   "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "Festival of Light",
+      "local": "Festival de la Luz",
+      "months": [
+        12
+      ],
+      "when": "A Saturday in mid December",
+      "note": "Lit floats, balloons and marching bands along Paseo Colón, from 6 pm.",
+      "usual": [
+        "12-08",
+        "12-20"
+      ]
+    },
+    {
+      "name": "Horse parade",
+      "local": "Tope Nacional",
+      "months": [
+        12
+      ],
+      "when": "26 December",
+      "note": "Thousands of riders cross the centre from midday.",
+      "on": [
+        {
+          "from": "12-26",
+          "to": "12-26",
+          "what": "Horse parade",
+          "sub": "Centre to La Sabana park, from midday"
+        }
+      ]
+    }
+  ],
   "wikidata": "Q3070"
 }

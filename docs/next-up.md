@@ -119,6 +119,10 @@ A festival in a city's `events` may carry (`hdFest*` in `src/holidays.js`):
   Ready to go and the city page say "2028 dates not out yet". No day is ever marked on a guess.
   Festivals that follow Easter are filled in ahead, since Easter's date is known.
 - `indoors: true` on a day when nobody may go out (Nyepi in Bali).
+- Stretches two weeks or more apart (the Full Moon Party, Heidelberg's castle nights) are read as separate
+  nights: the city page lists up to three, or just the next one.
+- `usual` is not used beside a month-day stretch, so keep a fixed day (New Year on the beach) as its own
+  festival.
 
 A festival with `start` and `end` clashes with a day whose stops are over 25 km away, or fill the day,
 in those hours. The card says so and offers to swap with the nearest day that fits: no booking or
