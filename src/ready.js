@@ -114,7 +114,7 @@ function rdDates() {
 // copies, since some add to a day.
 function rdDayList() {
   if (!dayMemo) return rdDayListNow();
-  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights]);
+  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights, S.back]);
   if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
   return dayMemo.get(key).map((d) => ({ ...d }));
 }
@@ -123,12 +123,14 @@ function rdDayListNow() {
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]];
     for (const day of citySchedule(c).bins) out.push({ city: c, items: day.items, day });
-    const next = C[S.trip[ci + 1]];
+    const next = C[S.trip[ci + 1]] || tripBack();
     if (!next) continue;
     // By night you are still here all day: `night`, not `to`, is where you wake up tomorrow.
     const l = leg(c, next);
     out.push(l.night ? { city: c, items: [], night: next, leg: l } : { city: c, to: next, leg: l });
   }
+  // Back where the trip began: a last morning, and the flight home.
+  if (tripBack()) out.push({ city: tripBack(), items: [], back: true });
   const dates = rdDates();
   if (!dates || dates.last === dates.all) return out;
   // Yours end sooner: the others may move on that day, you go home from here.
@@ -605,7 +607,9 @@ function rdTodayHtml(dates) {
         ? d.day.rite
         : d.items.length
           ? areas.slice(0, 2).join(' & ') || c.name
-          : feTitle(d.day?.edge) || 'A free day';
+          : d.back
+            ? 'Going home'
+            : feTitle(d.day?.edge) || 'A free day';
   // A travel day: the road from check-out to check-in, seats and bags (src/moveday.js).
   const stops = d.to
     ? tvShow(c, d.to)
@@ -616,18 +620,20 @@ function rdTodayHtml(dates) {
       : d.items.length
         ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
           `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.at?.[p.id] ? `<time class="dy-at">${tpClock(d.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
-        : d.day?.rite
-          ? '' // a day of walking the Camino: Next up has it
+        : d.day?.rite || d.back
+          ? '' // a day of walking the Camino: Next up has it; flying home, the road below
           : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || (c.safari ? SR_FREE : 'Rest, wander, or add a place')}</p>`;
   // The last day carries the road home (src/leave.js); the day before says it is coming.
   const last = i === list.length - 1 && !d.to,
     go = next?.to || next?.night,
     tomorrow =
       go && !d.to
-        ? `<p class="rd-line rd-next">${icon(tvIcon(c, go))}<span>Tomorrow: ${esc(tvMode(c, go))} to ${esc(go.name)}${next.to && tvFlyNote(c, go) ? `<br><small>${esc(tvFlyNote(c, go))}</small>` : ''}</span></p>${tvTomorrowHtml(c, go)}`
-        : i === list.length - 2 && !d.to
+        ? `<p class="rd-line rd-next">${icon(tvIcon(c, go))}<span>Tomorrow: ${esc(tvMode(c, go))} to ${esc(go.name)}${next.to && tvFlyNote(c, go) ? `<br><small>${esc(tvFlyNote(c, go))}</small>` : ''}</span></p>${tvTomorrowHtml(c, go, tpShift(dates.today, 1))}`
+        : i === list.length - 2 && !d.to && !d.night
           ? lvTomorrowHtml(list.at(-1).city, dates)
-          : '';
+          : next?.back
+            ? lvTomorrowHtml(next.city, dates)
+            : '';
   // Arriving somewhere new: the first day of the trip, or a flying travel day. A train day's own
   // road already says where it lands, so the airports would only be noise there.
   // The first day can be the one in the air: then landing, and all that comes with it, is the next.
