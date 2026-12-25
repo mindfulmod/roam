@@ -17,6 +17,13 @@
 //      "named": [placeId, ...] is for long lists of small venues: one search each, and only photos
 //      whose own title, description, categories or tags name the venue and its city are drawn.
 //      Places with no such photo are left off the sheets.
+//      "more": { placeId: { ov?, inat?, street? } } looks past Commons, in collections whose licences
+//      allow reuse and changes, and draws only what it finds there:
+//        ov: [query, ...]          Openverse (Flickr, museums)
+//        inat: { taxon?, km? }     iNaturalist: what people saw within km of the pin
+//        street: metres            KartaView and Panoramax: street-level photos around the pin
+//      Picks from these are "ov:<id>", "inat:<photo id>", "kv:<photo id>" and "px:<picture id>",
+//      and are always saved as local copies.
 //   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
@@ -87,8 +94,10 @@ const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const BAD =
   /(map|logo|flag|icon|diagram|coat[_ ]of[_ ]arms|locator|symbol|emblem|signature|chart|graph|banknote|poster|menu|\.svg$|\.gif$|\.tif)/i;
 const info = new Map();
+// Files that are not on Commons carry their source in front ("ov:", "inat:", "kv:", "px:").
+const other = (f) => /^(ov|inat|kv|px):/.test(f);
 async function imageInfo(files) {
-  const todo = [...new Set(files.filter((f) => f && !info.has(f) && !f.startsWith('ov:')))];
+  const todo = [...new Set(files.filter((f) => f && !info.has(f) && !other(f)))];
   for (let i = 0; i < todo.length; i += 40) {
     const batch = todo.slice(i, i + 40);
     const j = await api({
@@ -238,6 +247,175 @@ async function ovInfo(file) {
   info.set(file, x ? ovRow(x) : null);
 }
 
+// iNaturalist: photos of what lives at a place, each with its own licence and position.
+const INAT = 'https://api.inaturalist.org/v1/observations';
+const INAT_LIC = {
+  'cc-by': ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
+  'cc-by-sa': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+  cc0: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
+};
+function inatRow(o, ph) {
+  const lic = INAT_LIC[ph.license_code];
+  if (!lic || !ph.url) return null;
+  const [lon, lat] = o.geojson?.coordinates || [];
+  return {
+    file: 'inat:' + ph.id,
+    width: ph.original_dimensions?.width || 1024,
+    height: ph.original_dimensions?.height || 768,
+    mime: 'image/jpeg',
+    thumb: ph.url.replace('/square.', '/large.'),
+    sheet: ph.url.replace('/square.', '/small.'),
+    url: 'https://www.inaturalist.org/photos/' + ph.id,
+    author: strip(o.user?.name || o.user?.login) || 'iNaturalist contributor',
+    license: lic[0],
+    licenseUrl: lic[1],
+    desc: strip(o.taxon?.preferred_common_name || o.taxon?.name),
+    text: o.place_guess || '',
+    provider: 'iNaturalist',
+    at: lat === undefined ? undefined : { lat, lon },
+  };
+}
+async function inatSearch(p, { taxon, km = 5 }, n = 20) {
+  const res = await get(
+    INAT +
+      '?' +
+      new URLSearchParams({
+        lat: String(p.lat),
+        lng: String(p.lon),
+        radius: String(km),
+        photo_license: Object.keys(INAT_LIC).join(','),
+        photos: 'true',
+        // A blurred position can be 20 km off, which is no proof of the place.
+        geoprivacy: 'open',
+        order_by: 'votes',
+        per_page: '60',
+        ...(taxon ? { taxon_name: taxon } : {}),
+      }),
+  ).catch((e) => (log.push(`iNaturalist ${p.id} failed: ${e.message.slice(0, 160)}`), null));
+  const j = await res?.json().catch(() => null);
+  const out = [];
+  for (const o of j?.results || []) {
+    if (o.obscured) continue;
+    const r = (o.photos || []).map((ph) => inatRow(o, ph)).find(Boolean);
+    if (r) (info.set(r.file, r), out.push(r.file));
+  }
+  return out.slice(0, n);
+}
+
+// Street-level photos: KartaView (all CC BY-SA 4.0) and Panoramax (each picture says its licence).
+const SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'];
+const KV = 'https://api.openstreetcam.org/2.0/photo/';
+const kvRow = (x) => {
+  const src = x.fileurlProc || x.fileurl || x.fileurlLTh;
+  if (!src) return null;
+  return {
+    file: 'kv:' + x.id,
+    width: Number(x.width) || 1280,
+    height: Number(x.height) || 720,
+    mime: 'image/jpeg',
+    thumb: src,
+    sheet: x.fileurlLTh || x.fileurlTh || src,
+    url: `https://kartaview.org/details/${x.sequence?.id || x.sequenceId}/${x.sequenceIndex}/track-info`,
+    author: strip(x.sequence?.user?.username || x.user?.username) || 'KartaView contributor',
+    license: SA4[0],
+    licenseUrl: SA4[1],
+    desc: `Street photo ${x.shotDate || x.dateAdded || ''}`.trim(),
+    text: '',
+    provider: 'KartaView',
+    at: { lat: Number(x.lat), lon: Number(x.lng) },
+  };
+};
+const PX = 'https://api.panoramax.xyz/api/search';
+const pxRow = (x) => {
+  const says = String(x.properties?.license || '');
+  const lic = /by-sa/i.test(says)
+    ? SA4
+    : /etalab|licence-ouverte/i.test(says)
+      ? [
+          'Attribution (Etalab Open Licence 2.0)',
+          'https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
+        ]
+      : null;
+  // A 360-degree picture is one warped strip, no use on a card.
+  const round = x.properties?.['pers:interior_orientation']?.field_of_view === 360;
+  if (!lic || round || !x.assets?.sd?.href) return null;
+  const [lon, lat] = x.geometry?.coordinates || [];
+  return {
+    file: 'px:' + x.id,
+    width: 2048,
+    height: 1536,
+    mime: 'image/jpeg',
+    thumb: x.assets.sd.href,
+    sheet: x.assets.thumb?.href || x.assets.sd.href,
+    url: `https://api.panoramax.xyz/?focus=pic&pic=${x.id}`,
+    author: strip((x.providers || []).at(-1)?.name) || 'Panoramax contributor',
+    license: lic[0],
+    licenseUrl: lic[1],
+    desc: `Street photo ${String(x.properties?.datetime || '').slice(0, 10)}`.trim(),
+    text: '',
+    provider: 'Panoramax',
+    at: { lat, lon },
+  };
+};
+async function streetSearch(p, metres) {
+  const asked = async (name, url, rows) => {
+    const res = await get(url).catch(
+      (e) => (log.push(`${name} ${p.id} failed: ${e.message.slice(0, 160)}`), null),
+    );
+    return rows((await res?.json().catch(() => null)) || {});
+  };
+  const kv = await asked(
+    'KartaView',
+    KV +
+      '?' +
+      new URLSearchParams({
+        lat: String(p.lat),
+        lng: String(p.lon),
+        radius: String(metres),
+        itemsPerPage: '100',
+        join: 'user',
+      }),
+    (j) => (j.result?.data || []).map(kvRow),
+  );
+  const d = metres / 111000;
+  const dx = d / Math.cos((p.lat * Math.PI) / 180);
+  const px = await asked(
+    'Panoramax',
+    PX +
+      '?' +
+      new URLSearchParams({
+        bbox: [p.lon - dx, p.lat - d, p.lon + dx, p.lat + d].map((v) => v.toFixed(6)).join(','),
+        limit: '100',
+      }),
+    (j) => (j.features || []).map(pxRow),
+  );
+  // Neighbouring frames of one drive look the same: spread the choice over all of them.
+  const spread = (all, n) => {
+    const rows = all.filter(Boolean);
+    const step = Math.max(1, rows.length / n);
+    return Array.from({ length: Math.min(n, rows.length) }, (_, i) => rows[Math.floor(i * step)]);
+  };
+  return [...spread(kv, 20), ...spread(px, 20)].map((r) => (info.set(r.file, r), r.file));
+}
+async function otherInfo(file) {
+  if (info.get(file)) return;
+  if (file.startsWith('ov:')) return ovInfo(file);
+  const id = file.slice(file.indexOf(':') + 1);
+  const ask = async (url) =>
+    (await (await get(url).catch(() => null))?.json().catch(() => null)) || {};
+  if (file.startsWith('inat:')) {
+    const o = (await ask(`${INAT}?photo_id=${id}`)).results?.[0];
+    const ph = o?.photos.find((x) => String(x.id) === id);
+    info.set(file, ph ? inatRow(o, ph) : null);
+  } else if (file.startsWith('kv:')) {
+    const x = (await ask(`${KV}${id}?join=user`)).result?.data;
+    info.set(file, x ? kvRow(x) : null);
+  } else {
+    const x = (await ask(`${PX}?ids=${id}`)).features?.[0];
+    info.set(file, x ? pxRow(x) : null);
+  }
+}
+
 const meta = await readJson('data/meta.json');
 const photos = await readJson('data/photos.json');
 const filled = await readJson('seeds/photos/filled.json', {});
@@ -287,8 +465,8 @@ for (const [id, pk] of Object.entries(picks)) {
     log.push(`${id}: unknown place`);
     continue;
   }
-  if (pk.file.startsWith('ov:')) {
-    await ovInfo(pk.file);
+  if (other(pk.file)) {
+    await otherInfo(pk.file);
     pk.local = true;
   } else await imageInfo([pk.file]);
   const r = info.get(pk.file);
@@ -495,12 +673,28 @@ for (const id of want) {
   log.push(`${id}: ${commons.length} Commons, ${ov.length} Openverse`);
   cands[id] = [...commons, ...ov].slice(0, 10);
 }
+for (const [id, ask] of Object.entries(request.more || {})) {
+  const p = places.get(id);
+  if (!p) {
+    log.push(`${id}: unknown place`);
+    continue;
+  }
+  const found = [];
+  for (const q of ask.ov || []) found.push(...(await ovSearch(q, 20)));
+  if (ask.inat) found.push(...(await inatSearch(p, ask.inat)));
+  if (ask.street) found.push(...(await streetSearch(p, ask.street)));
+  const free = [...new Set(found)].filter((f) => usable(info.get(f)));
+  if (free.length) cands[id] = free.slice(0, 40);
+  log.push(`${id}: ${free.length} elsewhere`);
+}
 if (Object.keys(cands).length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
   const out = {};
   for (const [id, fs] of Object.entries(cands))
     out[id] = fs.map((f) =>
-      f.startsWith('ov:') ? `${f} | ${info.get(f)?.desc} | ${info.get(f)?.url}` : f,
+      other(f)
+        ? `${f} | ${info.get(f).desc} | ${info.get(f).license} | ${info.get(f).author} | ${info.get(f).url}`
+        : f,
     );
   await writeJson('seeds/photos/hand/candidates.json', out);
   sharp ||= (await import('sharp')).default;
@@ -512,11 +706,14 @@ if (Object.keys(cands).length) {
   const W = 174,
     H = 116,
     PER = 13;
-  const ids = Object.keys(cands);
-  for (let s = 0; s * PER < ids.length; s++) {
-    const rows = ids.slice(s * PER, s * PER + PER);
+  // Ten photos to a row; a place with more goes on in the next row.
+  const all = Object.entries(cands).flatMap(([id, fs]) =>
+    Array.from({ length: Math.max(1, Math.ceil(fs.length / 10)) }, (_, i) => [id, i * 10]),
+  );
+  for (let s = 0; s * PER < all.length; s++) {
+    const rows = all.slice(s * PER, s * PER + PER);
     const tiles = [];
-    for (const [ri, id] of rows.entries()) {
+    for (const [ri, [id, from]] of rows.entries()) {
       const p = places.get(id);
       const lines = [
         id.slice(0, 30),
@@ -554,7 +751,7 @@ if (Object.keys(cands).length) {
         } catch (e) {
           console.warn(id, 'now', e.message);
         }
-      for (const [ci, f] of cands[id].entries()) {
+      for (const [ci, f] of cands[id].slice(from, from + 10).entries()) {
         try {
           const r = info.get(f);
           const res = await get(r.sheet || r.thumb.replace(/\/\d+px-/, '/330px-'));
@@ -562,7 +759,7 @@ if (Object.keys(cands).length) {
             .resize(W, H, { fit: 'contain', background: '#eee' })
             .toBuffer();
           const label = Buffer.from(
-            `<svg width="${W}" height="${H}"><rect x="0" y="${H - 18}" width="${W}" height="18" fill="#000" opacity="0.75"/><rect width="20" height="18" fill="#c8501f"/><text x="4" y="13" font-size="12" font-family="sans-serif" fill="#fff">${ci + 1}</text><text x="3" y="${H - 5}" font-size="9" font-family="sans-serif" fill="#fff">${esc(f.slice(0, 40))}</text></svg>`,
+            `<svg width="${W}" height="${H}"><rect x="0" y="${H - 18}" width="${W}" height="18" fill="#000" opacity="0.75"/><rect width="20" height="18" fill="#c8501f"/><text x="4" y="13" font-size="12" font-family="sans-serif" fill="#fff">${from + ci + 1}</text><text x="3" y="${H - 5}" font-size="9" font-family="sans-serif" fill="#fff">${esc((other(f) ? r.desc : f).slice(0, 40))}</text></svg>`,
           );
           tiles.push({
             input: await sharp(img)
