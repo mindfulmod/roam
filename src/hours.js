@@ -103,7 +103,8 @@ function ohFact(c) {
 // Today: the meal that matters at this hour there. { lead, html }.
 function ohToday(c) {
   const x = ohInfo(c);
-  if (!x) return { lead: false, html: '' };
+  // The camp's kitchen, not the town's (src/safari.js).
+  if (!x || c.safari) return { lead: false, html: '' };
   const h =
     typeof slMins === 'function' && c.tz ? slMins(c, Date.now()) / 60 : new Date().getHours();
   const line = (b, s) =>

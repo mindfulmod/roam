@@ -181,7 +181,7 @@ const IDEAS = {
 const IDEA_FEEL = {
   snow: ['ski trip', 'skiing', 'ski', 'snowboarding', 'snow', 'snowy'],
   'northern-lights': ['northern lights', 'aurora'],
-  safari: ['safari', 'safaris', 'big five'],
+  safari: ['great migration', 'game drives', 'game drive', 'safari', 'safaris', 'big five'],
   wildlife: ['wildlife', 'animals'],
   whales: ['whale watching', 'whales'],
   'hot-springs': ['hot springs', 'hot spring', 'onsen', 'thermal baths', 'spa'],
@@ -286,6 +286,20 @@ const ASK_NUM =
 const ASK_PEOPLE = new RegExp(
   ` (?:(?:for|group of|party of|family of) (\\d{1,2}|${ASK_NUM.slice(1).join('|')})(?: people| persons| adults| travell?ers| friends| of us)?|(\\d{1,2}|${ASK_NUM.slice(1).join('|')}) (?:people|persons|travell?ers|friends|of us))(?= (?!days?|nights?|weeks?|months?|dollars|cad|usd|euros?))`,
 );
+// Kenya, Tanzania, their parks and Zanzibar said together are one trip, not a choice between them:
+// a safari, then the beach. "Safari and beach" with no place named means the same.
+const ASK_SAFARI =
+  / (kenya|tanzania|zanzibar|serengeti|ma?asai mara|nairobi|arusha|ngorongoro)(?= )/g;
+const ASK_BUSH_BEACH =
+  / (?:safari (?:(?:and|then|with|plus) )?(?:a |the )?beach(?:es)?|beach(?:es)? (?:(?:and|then|with|plus) )?(?:a |the )?safari) /;
+function askSafari(t) {
+  if (new Set(t.match(ASK_SAFARI)).size > 1)
+    return t.replace(ASK_SAFARI, ' ').replace(/ safari /, ' ') + 'east africa ';
+  const rest = t.replace(ASK_BUSH_BEACH, ' ');
+  return rest !== t && !askAlias().some(([n]) => rest.includes(` ${n} `))
+    ? `${rest}east africa `
+    : t;
+}
 let askCountries = null;
 // Countries with at least two cities here or a route of their own, and the regions there is a
 // route for (src/routes.js), by the plain spelling of the name.
@@ -330,7 +344,7 @@ function searchAsk(q) {
     ideas: [],
     people: 0,
   };
-  let t = ` ${q} `,
+  let t = askSafari(` ${q} `),
     season = '';
   const take = (re, f) => {
     t = t.replace(re, (...m) => (f(...m), ' '));

@@ -57,15 +57,17 @@ const nuFive = (m) => Math.floor(m / 5) * 5;
 // About when a day's first stop is worth reaching: before the crowds, else by its best hour. Only
 // "about": nothing here is booked.
 function nuAbout(p, day = tlToday()) {
-  const r = timeRank(p),
-    about = crEarly(p)
-      ? S.gentle
-        ? NU_FIRST.open
-        : NU_FIRST[p.crowd.calm]
-      : // Any hour will do: a first stop at ten.
-        r === 2 && !/lunch|midday/i.test(p.bestTime || '')
-        ? 600
-        : DY_ABOUT[r];
+  const r = timeRank(p);
+  // The first game drive goes out as the sun comes up.
+  if (r === 0 && C[p.cityId]?.safari) return SR_DAWN;
+  const about = crEarly(p)
+    ? S.gentle
+      ? NU_FIRST.open
+      : NU_FIRST[p.crowd.calm]
+    : // Any hour will do: a first stop at ten.
+      r === 2 && !/lunch|midday/i.test(p.bestTime || '')
+      ? 600
+      : DY_ABOUT[r];
   // Short winter days and winter opening hours (src/winter.js).
   return wnAbout(p, about, day);
 }
@@ -119,7 +121,7 @@ function nuTimed(dates, list, day, offset, from) {
   const here = d.to || d.city,
     // The ride out of this city today; by night, you are here until it goes.
     to = d.to || d.night,
-    station = to && !tvDrive(d.city, to) ? TV_TO_STATION + tvGate(d.city, to) : 0,
+    station = to && !tvDrive(d.city, to) ? tvRide(d.city, to) + tvGate(d.city, to) : 0,
     home = nuHome(day, dates, d),
     // In the city you travel to today, nothing is a ride from this morning's bed.
     start = (p) => (d.to && from && p && hav(from, p) > 60 && hav(d.to, p) < 60 ? null : from);
@@ -131,7 +133,7 @@ function nuTimed(dates, list, day, offset, from) {
         validPlace(t.place) ? P[t.place] : t.spot || (t.kind === 'stay' && S.stays[here.id]),
       ),
       ev = { at, title: t.title, ico: tkIcon(t), ticket: t };
-    if (t.kind === 'train' && to) {
+    if (t.kind === (to && tvFlies(d.city, to) ? 'flight' : 'train') && to) {
       // The day's own train: one line, not two. Its time is the ticket's.
       if (train !== null && Math.abs(at - train) <= 5) train = null;
       ev.by = at - station;
@@ -181,7 +183,7 @@ function nuTimed(dates, list, day, offset, from) {
   for (const b of dyBookings(day)) {
     const at = nuMins(b.time);
     if (out.some((e) => Math.abs(e.at - at) <= 5)) continue;
-    if (b.type === 'train' && at === train) continue;
+    if (at === train && (b.type === 'train' || (to && tvFlies(d.city, to)))) continue;
     if (b.type === 'flight' && fly !== null && at === fly % 1440) continue;
     const p = dyBookingPlace(b);
     if (b.type === 'flight' && d.to) {
@@ -203,8 +205,8 @@ function nuTimed(dates, list, day, offset, from) {
     out.push({
       at: train,
       title:
-        dyBookings(day).find((b) => b.type === 'train' && nuMins(b.time) === train)?.title ||
-        `${tvWord(d.city, to)} to ${to.name}`.replace(/^./, (c) => c.toUpperCase()),
+        dyBookings(day).find((b) => /train|flight/.test(b.type) && nuMins(b.time) === train)
+          ?.title || `${tvWord(d.city, to)} to ${to.name}`.replace(/^./, (c) => c.toUpperCase()),
       ico: tvIcon(d.city, to),
       by: train - station,
     });
@@ -487,7 +489,7 @@ function nuPick(dates, now = new Date()) {
       title: stop.name,
       ico: 'pin',
       place: stop.id,
-      go: nuPoint(stop),
+      go: here.safari ? null : nuPoint(stop),
       way: [from && nuPoint(stop) ? mvLegWords(mvLeg(from, stop, here)) : '', ezUp(stop)]
         .filter(Boolean)
         .join(' · '),
@@ -563,7 +565,7 @@ function nuPick(dates, now = new Date()) {
         title: first.name,
         ico: 'pin',
         place: first.id,
-        go: nuPoint(first),
+        go: then.city.safari ? null : nuPoint(first),
         way: base && nuPoint(first) ? mvLegWords(mvLeg(base, first, then.city)) : '',
         ...nuFirst(first, base, then.city, timed ? (timed.by ?? timed.at) - 1440 : Infinity, iso),
         later: timed ? { ...timed, at: timed.at - 1440 } : null,

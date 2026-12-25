@@ -85,6 +85,10 @@ const enForms = (e) => [].concat(e?.form || []);
 function enFormTile(f, where = '') {
   return `<li class="en-tag en-form"><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${icon('phone')}<small>${where ? `${esc(where)} · ` : ''}${f.optional ? 'Optional' : 'Online form'}</small><b>${esc(f.name)}</b><span class="en-when">${esc(f.when)}</span></a></li>`;
 }
+// Tanzania's visitor insurance: why, how long, and the official site for the place you reach first.
+function enCoverHtml(k, first = '') {
+  return `<p class="en-note">${icon('shield')}<span>${esc(k.why)}</span></p><ul class="en-tiles"><li class="en-tag en-form"><a href="${esc(k.at[first] || k.at[''])}" target="_blank" rel="noopener noreferrer">${icon('phone')}<small>Official site</small><b>US$${k.usd} each</b><span class="en-when">Good for ${k.days} days</span></a></li></ul><p class="mv-fine">Checked ${esc(EN_CHECKED)} · ${external(k.src, 'GOV.UK ↗')}</p>`;
+}
 function enBringHtml(bring) {
   return bring?.length
     ? `<h4 class="mv-sub">Leave at home</h4><ul class="en-bring">${bring.map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul>`
@@ -117,6 +121,8 @@ function entryHtml(c) {
   const lines = [
     ours && e.back && enBackOn(e.back) && enBackHtml(e.back),
     fever && `<p class="en-note">${icon('health')}<span>${esc(fever)}</span></p>`,
+    e.cover &&
+      `<p class="en-note">${icon('shield')}<span><b>${esc(e.cover.name)}</b>, US$${e.cover.usd} each. ${external(e.cover.at[c.id] || e.cover.at[''], 'Official site ↗')}</span></p>`,
     ours && e.note && `<p class="en-note">${icon('info')}<span>${esc(e.note)}</span></p>`,
     soon &&
       `<p class="en-note">${icon('clock')}<span><b>${esc(e.soon)}</b>, a small online permit for Europe, is coming: ${esc(soon.when)}. Nothing to do yet.</span></p>`,
@@ -359,6 +365,18 @@ function enReadyRows() {
             : `${forms[0].form.name} · ${forms[0].form.when.toLowerCase()}`,
       more: `<ul class="en-tiles">${forms.map((x) => enFormTile(x.form, forms.length > 1 ? x.name : '')).join('')}</ul><p class="en-calm">${icon('shield')}Free on the official site.</p>`,
     });
+  // An insurance the country itself sells, from the site for where you land first.
+  for (const x of list.filter((y) => y.e.cover)) {
+    const k = x.e.cover,
+      land = rdDayList()[x.first];
+    rows.push({
+      id: 'cover',
+      ico: 'shield',
+      title: k.name,
+      short: `US$${k.usd} each, before you land`,
+      more: enCoverHtml(k, [land?.to, land?.city].find((c) => c?.country === x.name)?.id),
+    });
+  }
   // Yellow fever card: the vaccine has to be 10 days old, so it comes up with the clinic.
   const fever = enFever(list),
     must = fever.filter((x) => x.all);

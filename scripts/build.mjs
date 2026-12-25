@@ -101,6 +101,7 @@ const guide = await readJson('data/guide.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
   roads = await readJson('data/roads.json'),
+  safari = await readJson('data/safari.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
   holidays = await readJson('data/holidays.json');
@@ -343,6 +344,22 @@ for (const c of cities) if (spots.cities[c.id]) c.spots = spots.cities[c.id];
 // Published travel times to places out of town (data/reach.json, src/around.js).
 for (const c of cities)
   for (const it of c.items) if (reach.places[it.id]) it.road = reach.places[it.id];
+// What the weather can't say about a city's seasons, for its skyline (data/seasons.json,
+// src/seasons.js): the mountain behind it, what blooms there and when.
+const seasons = await readJson('data/seasons.json');
+for (const c of cities) {
+  const se = {};
+  for (const [k, from] of [
+    ['peak', seasons.peaks],
+    ['bloom', seasons.bloom],
+    ['autumn', seasons.autumn],
+  ])
+    if (from[c.id]) se[k] = from[c.id];
+  if (seasons.noTrees.includes(c.id)) se.bare = 1;
+  if (seasons.noSnow.includes(c.id)) se.mild = 1;
+  if (seasons.noHeat.includes(c.id)) se.cool = 1;
+  if (c.skyline && Object.keys(se).length) c.skyline.se = se;
+}
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
 // (src/pack.js): highs, lows, rainy days, humidity.
 // Each city's editor-set moods (0-3 for food, nature, history, beach, big city, quiet) and its three
@@ -354,6 +371,15 @@ for (const c of cities) {
   // A feel's own season in this city (whales off Maui Dec-Apr, off Hermanus Jun-Nov): months per
   // tag, beside the tag's own months and the city's best months (src/ideas.js feelSeason).
   if (m?.season) c.sn = m.season;
+}
+// Safari parks (data/safari.json, src/safari.js): a guide drives; some sights have a season, and a
+// balloon is never put in a plan by itself.
+for (const c of cities) {
+  if (safari.cities[c.id]) c.safari = 1;
+  for (const it of c.items) {
+    if (safari.months[it.id]) it.months = safari.months[it.id];
+    if (safari.treats.includes(it.id)) it.treat = 1;
+  }
 }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
@@ -678,7 +704,11 @@ function withRides(costs) {
         cost: l.cost,
         cur: l.cur || cities.find((c) => c.id === key.split('|')[0]).currency,
       };
-  return { ...costs, rides, nights, passes: roads.passes };
+  // A safari park's vehicle a day, and how far each month's fee is from the average in the day cost.
+  const parks = {};
+  for (const [id, s] of Object.entries(safari.cities))
+    parks[id] = { jeep: s.jeep, ...(s.fee && { fee: s.fee.map((n) => n - dayFees[id].usd) }) };
+  return { ...costs, rides, nights, passes: roads.passes, safari: parks };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and
@@ -695,7 +725,10 @@ function weekendOf(o) {
   // No private cars across Hong Kong's borders.
   for (const [id, [min, , sea]] of Object.entries(weekend.drives?.[o.id] || {}))
     if (o.id !== 'hong-kong') at(id).splice(0, 2, min, sea || 0);
-  const legs = Object.entries(moves.legs).map(([k, m]) => [k, Math.max(...m.min), 0]),
+  // A weekend goes by car, train, bus or boat; a small plane is no ride of that kind.
+  const legs = Object.entries(moves.legs)
+      .filter(([, m]) => m.by !== 'flight')
+      .map(([k, m]) => [k, Math.max(...m.min), 0]),
     more = Object.entries(rides).map(([k, r]) => [k, r.min, r.by === 'ferry' ? 1 : 0]);
   for (const [k, min, sea] of [...legs, ...more]) {
     const ids = k.split('|'),
@@ -991,6 +1024,7 @@ const CSS_FILES = [
   ['src/comego.css', 'late'],
   ['src/motion.css', false],
   ['src/look.css', false],
+  ['src/seasons.css', 'late'],
   ['src/pics.css', false],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
@@ -1093,6 +1127,7 @@ const CSS_FILES = [
   ['src/land.css', false],
   ['src/bigtext.css', false],
   ['src/tripcalm.css', 'town'],
+  ['src/safari.css', 'town'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],
   ['src/theme.css', false],
@@ -1152,8 +1187,8 @@ const cssHtml =
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
-const SKY_SRC = 'src/skyline.js';
-const skyJs = await squeezeJs(await read(SKY_SRC));
+const SKY_SRC = ['src/seasons.js', 'src/skyline.js'];
+const skyJs = await squeezeJs((await Promise.all(SKY_SRC.map(read))).join('\n'));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // The picture and the book of a finished trip, and the postcard from today, in one file fetched
 // when one is made (keepsakeLoad in src/wrapup.js).
@@ -1301,7 +1336,7 @@ const js = [
   lateStubs,
   ...(await Promise.all(
     FEATURE_FILES.filter(
-      (f) => single || (f !== SKY_SRC && !KEEP_SRC.includes(f) && !LATE_FILES.includes(f)),
+      (f) => single || (!SKY_SRC.includes(f) && !KEEP_SRC.includes(f) && !LATE_FILES.includes(f)),
     ).map(read),
   )),
   // The numbered parts are joined end to end, so they read exactly as one file.

@@ -212,6 +212,8 @@ test('far-off places cost what the last small plane, bus or boat costs', async (
   await page.evaluate(() => showBudgetMath('serengeti'));
   const said = await page.innerText('.modalcontent');
   assert.match(said, /Flights and the last stretch[\s\S]*Small plane from Arusha/);
-  assert.match(said, /Game drives and safari packages are extra/);
+  // The drives are a line of their own now, not "extra".
+  assert.match(said, /Safari car and guide/);
+  assert.match(said, /Some camps put drives, meals and fees in one price/);
   assert.deepEqual(page.errors, []);
 });

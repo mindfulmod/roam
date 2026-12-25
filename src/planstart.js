@@ -22,6 +22,8 @@ function psSteps() {
     trains = S.trip
       .slice(1)
       .some((id, i) => /train|rail|shinkansen|bus|ferry/i.test(leg(C[S.trip[i]], C[id]).mode)),
+    // Small planes between safari camps are booked with the camp, and far ahead (src/safari.js).
+    planes = rides.planes,
     way = gwRow(),
     book = [
       ['rd-flights', ...way, flights === 'both', tkWay()[flights]],
@@ -41,10 +43,10 @@ function psSteps() {
         !must.length,
         !must.length && 'Tickets kept',
       ],
-      trains && [
+      (trains || planes > 0) && [
         'pl-trains',
-        'train',
-        'Trains',
+        planes ? 'plane' : 'train',
+        planes ? (trains ? 'Flights and buses between' : 'Flights between') : 'Trains',
         'A few weeks before',
         rides.all > 0 && rides.held === rides.all,
         rides.held &&

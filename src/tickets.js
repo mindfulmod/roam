@@ -183,12 +183,14 @@ function tkBed(id) {
   return tkList().find((t) => t.kind === 'stay' && t.day >= from && t.day <= to)?.title || '';
 }
 // The train ticket for a day between two cities.
-const tkRide = (day) =>
-  Boolean(
+const tkRide = (day, leg = null) => {
+  const kind = leg?.by === 'flight' ? 'flight' : 'train';
+  return Boolean(
     day &&
-      (tkList().some((t) => t.kind === 'train' && t.day === day) ||
-        tkGroup().some((b) => b.type === 'train' && b.from === day)),
+      (tkList().some((t) => t.kind === kind && t.day === day) ||
+        tkGroup().some((b) => b.type === kind && b.from === day)),
   );
+};
 // How many of the trip's train rides are held, for the ones that need a ticket: { all, held }.
 function tkRides() {
   const list = rdDayList()
@@ -196,10 +198,14 @@ function tkRides() {
     .filter(
       (d) =>
         (d.to || d.night) &&
-        /train|rail|shinkansen/i.test(d.leg?.mode || '') &&
+        (tvFlies(d.city, d.to || d.night) || /train|rail|shinkansen/i.test(d.leg?.mode || '')) &&
         tvLeg(d.city, d.to || d.night)?.seat !== 'free',
     );
-  return { all: list.length, held: list.filter((d) => tkRide(d.day)).length };
+  return {
+    all: list.length,
+    planes: list.filter((d) => tvFlies(d.city, d.to || d.night)).length,
+    held: list.filter((d) => tkRide(d.day, tvLeg(d.city, d.to || d.night))).length,
+  };
 }
 // On the day plan: this day's tickets, each one tap from the ticket itself. `on` = the places the
 // day already shows, whose ticket sits with them.

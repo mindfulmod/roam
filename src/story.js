@@ -294,7 +294,10 @@ function stDayHtml(day) {
   const cities = (d) => d.rows.filter((r) => !r.leg).map((r) => r.cityId),
     before = storyNow?.days[day.i - 1],
     here = cities(day)[0],
-    sky = !stEditing && here && (!before || cities(before).at(-1) !== here) ? stSkyHtml(here) : '';
+    sky =
+      !stEditing && here && (!before || cities(before).at(-1) !== here)
+        ? stSkyHtml(here, day.date)
+        : '';
   let html = `${sky}<header class="st-day" id="st-day-${day.i}" data-day="${day.i}"><b class="st-daystone" aria-hidden="true">${day.no}</b><span class="eyebrow">Day ${day.no} · ${stDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}${day.feel || day.best ? `<span class="st-feel${day.best ? ' best' : ''}">${day.best ? icon('star') : ''}${esc(day.feel || 'Best day')}</span>` : ''}</span><h3>${esc(day.title)}${stEditing ? `<button class="iconbtn ed-pen" data-action="ed-day" data-day="${day.i}" aria-label="Rename day ${day.i + 1}">${icon('pencil')}</button>` : ''}</h3><p>${esc(day.city)} · ${day.places} ${day.places === 1 ? 'place' : 'places'}</p></header>${stEditing ? '' : spStoryHtml(day)}`;
   day.rows.forEach((r, i) => {
     const prev = day.rows[i - 1];
@@ -313,8 +316,8 @@ function stDayHtml(day) {
 }
 // A city's skyline (src/skyline.js) in a story. It keeps its space and is drawn when it comes near
 // the screen, so a trip of nine cities opens as fast as a trip of one.
-const stSkyHtml = (cid) =>
-  `<div class="st-sky" data-sky-city="${esc(cid)}" aria-hidden="true"></div>`;
+const stSkyHtml = (cid, date) =>
+  `<div class="st-sky" data-sky-city="${esc(cid)}" data-month="${Number(date?.slice(5, 7)) || 0}" aria-hidden="true"></div>`;
 function stSkyWatch() {
   const io = (storyNow.skyIO = new IntersectionObserver(
     (list) =>
@@ -326,7 +329,7 @@ function stSkyWatch() {
           loadCity(id).then(
             () => {
               if (!target.isConnected || !C[id]) return;
-              target.innerHTML = citySkyline(C[id]);
+              target.innerHTML = citySkyline(C[id], Number(target.dataset.month));
               skylineLoad();
             },
             () => {},
@@ -446,7 +449,7 @@ function stPicksHtml(m) {
 // The end of the timeline: everyone who went, standing together where the trip ended. Reading down to it draws the whole route again on the map.
 function stEndHtml(m) {
   const last = m.stops.at(-1).cityId;
-  return `<section class="st-end" id="st-end"><div class="st-arrive" aria-hidden="true">${stSkyHtml(last)}<span class="st-together">${stPeople(
+  return `<section class="st-end" id="st-end"><div class="st-arrive" aria-hidden="true">${stSkyHtml(last, m.days.at(-1).date)}<span class="st-together">${stPeople(
     m.st,
   )
     .slice(0, 6)
@@ -623,6 +626,18 @@ function storyTiles(map = storyMap) {
   streetTiles({ updateWhenIdle: true }).addTo(map);
 }
 // City labels for the zoomed-out view, where single stops are too close together to tell apart.
+// "Days 4–12"; or "Days 4–6, 11–12" for two parks side by side with somewhere else in between.
+function stGroupDays(g, groups) {
+  const away = groups.filter((x) => x !== g).flatMap((x) => x.mine.map((s) => s.dayNo)),
+    runs = [];
+  for (const d of [...new Set(g.mine.map((s) => s.dayNo))].sort((a, b) => a - b)) {
+    const last = runs.at(-1);
+    if (last && !away.some((x) => x > last[1] && x < d)) last[1] = d;
+    else runs.push([d, d]);
+  }
+  const words = runs.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ');
+  return `${/^\d+$/.test(words) ? 'Day' : 'Days'} ${words}`;
+}
 function storyCityLabels(m) {
   // Cities close enough to overlap at this zoom (Kyoto, Nara, Osaka) share one label.
   const groups = [];
@@ -635,10 +650,7 @@ function storyCityLabels(m) {
   });
   m.tips = [];
   groups.forEach((g) => {
-    const ds = g.mine.map((s) => s.dayNo),
-      a = Math.min(...ds),
-      b = Math.max(...ds),
-      lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
+    const lat = g.mine.reduce((t, s) => t + s.lat, 0) / g.mine.length,
       lon = g.mine.reduce((t, s) => t + s.lon, 0) / g.mine.length;
     const mk = L.marker([lat, lon], {
       keyboard: false,
@@ -651,7 +663,7 @@ function storyCityLabels(m) {
       zIndexOffset: 2000,
     })
       .bindTooltip(
-        `<strong>${esc(g.names.join(' · '))}</strong> ${a === b ? `Day ${a}` : `Days ${a}–${b}`} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
+        `<strong>${esc(g.names.join(' · '))}</strong> ${stGroupDays(g, groups)} · ${g.mine.length} ${g.mine.length === 1 ? 'place' : 'places'}`,
         {
           permanent: true,
           direction: 'top',

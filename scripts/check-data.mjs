@@ -210,6 +210,7 @@ for (const id of meta.cityOrder) {
   else if (!/^https?:/.test(photos[id].data) && !existsSync(path.join(root, photos[id].data)))
     err(`${id}: cover file ${photos[id].data} is missing`);
   for (const p of c.items || []) {
+    if (p.mustOrder && !Array.isArray(p.mustOrder)) err(`${p.id}: mustOrder must be a list`);
     places++;
     if (seen.has(p.id)) err(`${p.id}: duplicate place id`);
     seen.add(p.id);
@@ -1397,7 +1398,11 @@ for (const id of meta.cityOrder) {
   for (const [key, l] of Object.entries(moves.legs)) {
     if (!l.cost) continue;
     const cur = l.cur || (await readJson(`data/cities/${key.split('|')[0]}.json`)).currency;
-    if (!rising(l.cost) || usd(l.cost[1], cur) > 250 || usd(l.cost[1], cur) < 1)
+    if (
+      !rising(l.cost) ||
+      usd(l.cost[1], cur) > (l.by === 'flight' ? 700 : 250) ||
+      usd(l.cost[1], cur) < 1
+    )
       err(`moves ${key}: [${l.cost}] ${cur} looks wrong for one seat`);
   }
 }
@@ -1667,6 +1672,28 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Safari parks (data/safari.json, src/safari.js): cities and places are ours, months are months.
+{
+  const s = await readJson('data/safari.json'),
+    fees = (await readJson('data/day-costs.json')).fees,
+    ids = new Set();
+  for (const f of await readdir(path.join(root, 'data/cities')))
+    for (const it of (await readJson(path.join('data/cities', f))).items) ids.add(it.id);
+  for (const [id, x] of Object.entries(s.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`safari: "${id}" is no city of ours`);
+    if (!(x.jeep?.[0] > 0 && x.jeep[1] >= x.jeep[0])) err(`safari ${id}: jeep [lo, hi] US$ a day`);
+    if (!/^https:/.test(x.src || '')) err(`safari ${id}: src`);
+    if (x.fee) {
+      const mean = x.fee.reduce((a, b) => a + b, 0) / 12;
+      if (x.fee.length !== 12 || Math.abs(mean - fees[id]?.usd) > 1)
+        err(`safari ${id}: 12 fees whose average is the one in day-costs.json`);
+    }
+  }
+  for (const [id, m] of Object.entries(s.months))
+    if (!ids.has(id) || !m.length || !m.every((n) => n >= 1 && n <= 12))
+      err(`safari: months of ${id}`);
+  for (const id of s.treats) if (!ids.has(id)) err(`safari: no place ${id}`);
+}
 // Travel days (data/moves.json, src/moveday.js): moves between two cities, country kits.
 {
   const mv = await readJson('data/moves.json'),
@@ -1688,6 +1715,9 @@ for (const id of meta.cityOrder) {
       'tip',
       'rule',
       'url',
+      'ride',
+      'kg',
+      'rough',
     ],
     pair = (x) =>
       Array.isArray(x) &&
@@ -1714,7 +1744,14 @@ for (const id of meta.cityOrder) {
     )
       err(`moves ${key}: opens ex|month|bus|{months, about?, at?}|{text}`);
     if (l.cur && !/^[A-Z]{3}$/.test(l.cur)) err(`moves ${key}: cur is a currency code`);
-    if (l.gate != null && !(l.gate >= 10 && l.gate <= 120)) err(`moves ${key}: gate minutes`);
+    // Minutes to be there before, one number or one for each end; `ride` is the way there.
+    for (const [what, x] of Object.entries({ gate: l.gate, ride: l.ride }))
+      if (
+        x != null &&
+        !(typeof x === 'object' ? ids.map((id) => x[id]) : [x]).every((n) => n >= 10 && n <= 120)
+      )
+        err(`moves ${key}: ${what} minutes, 10 to 120, for both ends`);
+    if (l.kg != null && !(l.kg >= 10 && l.kg <= 30 && l.rule)) err(`moves ${key}: kg with a rule`);
     if (l.seat !== 'free' && !l.opens && l.by !== 'ferry') err(`moves ${key}: when do seats open?`);
     for (const id of Object.keys(l.view || {}))
       if (!ids.includes(id) || !/^[^:]{2,24}: .{2,60}$/.test(l.view[id]))
@@ -1969,6 +2006,7 @@ for (const id of meta.cityOrder) {
     'yf',
     'yfRisk',
     'back',
+    'cover',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -2007,6 +2045,20 @@ for (const id of meta.cityOrder) {
         !https(v.back.url))
     )
       err(`${w}: back needs title, text, days, until and an https url`);
+    // An insurance the country itself sells: which site, by the first city you land in.
+    if (
+      v.cover &&
+      (!v.cover.name ||
+        !(v.cover.usd > 0) ||
+        !(v.cover.days > 0) ||
+        !v.cover.why ||
+        !https(v.cover.src) ||
+        !https(v.cover.at?.['']) ||
+        !Object.entries(v.cover.at).every(
+          ([id, u]) => https(u) && (!id || meta.cityOrder.includes(id)),
+        ))
+    )
+      err(`${w}: cover needs name, usd, days, why, src and at {'': url, city: url}`);
     for (const b of v.bring || [])
       if (!Array.isArray(b) || !icons.has(b[0]) || !b[1] || b[1].length > 22)
         err(`${w}: bring chips are [icon, ≤22 chars]`);
