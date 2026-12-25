@@ -79,6 +79,8 @@ function main() {
     process.execPath,
     [
       '--test',
+      // One that hangs is named and fails, instead of holding its machine until the job is cut off.
+      '--test-timeout=240000',
       '--test-reporter=spec',
       '--test-reporter-destination=stdout',
       `--test-reporter=${pathToFileURL(path.join(root, 'tests/report.mjs'))}`,
