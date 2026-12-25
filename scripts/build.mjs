@@ -358,6 +358,7 @@ for (const c of cities) {
   if (seasons.noTrees.includes(c.id)) se.bare = 1;
   if (seasons.noSnow.includes(c.id)) se.mild = 1;
   if (seasons.noHeat.includes(c.id)) se.cool = 1;
+  if (seasons.sea.includes(c.id)) se.sea = 1;
   if (c.skyline && Object.keys(se).length) c.skyline.se = se;
 }
 // Usual weather month by month (data/climate.json, scripts/fetch-climate.mjs) for the packing list
@@ -1025,6 +1026,7 @@ const CSS_FILES = [
   ['src/motion.css', false],
   ['src/look.css', false],
   ['src/seasons.css', 'late'],
+  ['src/posters.css', 'late'],
   ['src/pics.css', false],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
@@ -1187,7 +1189,7 @@ const cssHtml =
 // The app's own files are joined, in the order scripts/app-files.mjs gives, into one script.
 // The skyline drawing code is only needed on city pages, so the hosted build serves it as its own
 // file (named in SKY_FILE) that the first city page fetches; the single file keeps it inline.
-const SKY_SRC = ['src/seasons.js', 'src/skyline.js'];
+const SKY_SRC = ['src/seasons.js', 'src/skyline.js', 'src/poster.js'];
 const skyJs = await squeezeJs((await Promise.all(SKY_SRC.map(read))).join('\n'));
 const skyFile = single ? '' : `sky.${hash(skyJs)}.js`;
 // The picture and the book of a finished trip, and the postcard from today, in one file fetched

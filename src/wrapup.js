@@ -313,7 +313,7 @@ function wuNudgeHtml() {
       v = wuGet(id);
     if (since < 1 || since > 21 || v.shut || v.done.includes('share') || v.nudge.n >= 2) continue;
     if (v.nudge.until && today < v.nudge.until) continue;
-    return `<section class="wu-nudge" data-story="${esc(id)}"><a href="${esc(t.story)}">${t.cover && (PHOTO[t.cover] || P[t.cover]) ? photoTag(t.cover) : `<i>${icon('route')}</i>`}<span><strong>Welcome home</strong><small>${esc(t.title)}: a story in three taps</small></span></a><button class="iconbtn" data-action="wu-later" aria-label="Not now">${icon('close')}</button></section>`;
+    return `<section class="wu-nudge" data-story="${esc(id)}"><a href="${esc(t.story)}">${poTag(poOf(t), 'small', t.cover && (PHOTO[t.cover] || P[t.cover]) ? photoTag(t.cover) : `<i>${icon('route')}</i>`, false)}<span><strong>Welcome home</strong><small>${esc(t.title)}: a story in three taps</small></span></a><button class="iconbtn" data-action="wu-later" aria-label="Not now">${icon('close')}</button></section>`;
   }
   return '';
 }

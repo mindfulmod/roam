@@ -391,7 +391,7 @@ function tpRowHtml(list, cur) {
   return `<section class="tp-trips" aria-labelledby="tp-trips-h"><h2 id="tp-trips-h">Your trips</h2><div class="tp-row">${list
     .map((t) => {
       const on = t.key === cur?.key;
-      return `<a class="tp-trip${on ? ' on' : ''}" href="${esc(tpOpen(t))}"${on ? ' aria-current="true"' : ''}>${t.cover && (PHOTO[t.cover] || P[t.cover]) ? photoTag(t.cover) : `<i>${icon('route')}</i>`}<span><strong>${esc(t.title)}</strong><small>${esc(tpWhen(t))}</small></span></a>`;
+      return `<a class="tp-trip${on ? ' on' : ''}" href="${esc(tpOpen(t))}"${on ? ' aria-current="true"' : ''}>${poTag(poOf(t), 'small', t.cover && (PHOTO[t.cover] || P[t.cover]) ? photoTag(t.cover) : `<i>${icon('route')}</i>`, false)}<span><strong>${esc(t.title)}</strong><small>${esc(tpWhen(t))}</small></span></a>`;
     })
     .join('')}</div></section>`;
 }

@@ -1,0 +1,57 @@
+/* A trip's drawn poster (src/posters.js, drawn by src/poster.js). Where one stands it takes the size of
+   the photo it stands for; it is a print, so it looks the same on a dark page. */
+.poster {
+  background: #ecd9bd;
+  object-fit: cover;
+}
+.po-wait {
+  background: linear-gradient(#ecd9bd 62%, #a9ab86 62%);
+}
+.tripcover .tc-pics > .poster,
+.shared-hero > .poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+}
+@media (min-width: 900px) {
+  .tripcover .tc-pics > .poster,
+  .shared-hero > .poster {
+    height: 100%;
+  }
+  .shared-hero > .poster {
+    grid-area: 1 / 2;
+  }
+}
+/* One to send, on the Share tab: laid on the page like a print. */
+.po-share {
+  margin-bottom: 16px;
+}
+.po-stage {
+  display: block;
+  width: min(100%, 340px);
+  margin: 0 0 16px;
+  padding: 10px;
+  border: 0;
+  border-radius: 3px;
+  background: #fffdf8;
+  box-shadow:
+    0 1px 2px rgb(27 20 16 / 0.25),
+    0 10px 24px -12px rgb(27 20 16 / 0.45);
+}
+.po-stage .poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .po-in {
+    animation: po-in 0.45s ease-out;
+  }
+}
+@keyframes po-in {
+  from {
+    opacity: 0.2;
+  }
+}

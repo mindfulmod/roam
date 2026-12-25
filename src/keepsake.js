@@ -108,6 +108,7 @@ function ksFromStory(m) {
     // Whether there is anything to ask about, shown or not.
     spotted: Object.keys(spotted).length > 0,
     cover: st.cover,
+    poster: poOfStory(id),
     chosen: inStory,
     sums: [
       [stSpan(m), stSpan(m) === 1 ? 'day' : 'days'],
@@ -137,6 +138,12 @@ function ksFromPast(p) {
     shared: false,
     past: true,
     cover: p.photos[0],
+    poster: poSpec({
+      key: 'past:' + p.id,
+      cities: p.cities.map((id) => ({ id, days: 1 })),
+      from: p.from,
+      who: [poMe()],
+    }),
     chosen: new Set(p.photos),
     sums: [],
   };
@@ -492,6 +499,32 @@ async function ksLand(p, countries, x, y, w, h, size = 3, much = 0.2) {
     g.restore();
   }
 }
+const ksDrawn = async (k) =>
+  k.poster ? [await poCanvas(k.poster, 'land').catch(() => null)].filter(Boolean) : [];
+// A trip's poster to send: the drawing (`art`, from poCanvas) in a printed margin, its name under it.
+async function ksPosterSheet(art, { title, when }) {
+  await document.fonts?.ready;
+  const W = 1200,
+    M = 44,
+    w = W - 2 * M,
+    h = Math.round((w * art.height) / art.width),
+    H = M + h + 236,
+    p = ksCanvas(W, H, 1, '#fffdf8'),
+    { g } = p;
+  g.drawImage(art, M, M, w, h);
+  g.strokeStyle = KS_INK;
+  g.lineWidth = 3;
+  g.strokeRect(M, M, w, h);
+  const head = ksFit(g, title, w, 2, 104, 48);
+  let y = M + h + 22;
+  for (const l of head.lines) {
+    y += head.size * 1.0;
+    ksText(g, l, M, y, head.size, { weight: 700, show: true });
+  }
+  if (when) ksText(g, when, M, H - 42, 32, { color: KS_SOFT });
+  ksLogo(p, W - M, H - 42, 30);
+  return p.cv;
+}
 // The logo and the name, as in the app's top bar, ending at x (or centred on it).
 function ksLogo(p, x, y, size = 26, align = 'right') {
   const { g } = p,
@@ -641,8 +674,10 @@ async function ksPicture(k, ids = ksPicturePics(k), scale = 1) {
   const found = ksPictureSpots(k),
     strip = found.length ? 124 : 0,
     foot = 50,
-    shots = (await Promise.all(ids.map(ksShot))).filter(Boolean),
-    n = Math.min(k.cities.length, 15),
+    shots = (await Promise.all(ids.map(ksShot))).filter(Boolean);
+  // With no photo of yours, the trip's drawn poster has the photo's place.
+  if (!shots.length) shots.push(...(await ksDrawn(k)));
+  const n = Math.min(k.cities.length, 15),
     // The more photos, the more of the page they get.
     room = (H - y - foot - strip) * (shots.length ? 0.6 : 0.72),
     plan = ksWindPlan(n, w, room),
@@ -946,7 +981,7 @@ async function ksPageCover(k, keep) {
     w = W - 2 * M,
     all = ksAllPhotos(k),
     id = [k.cover, ...ksPicturePics(k), ...all].find((x) => keep.has(x)),
-    img = id && (await ksShot(id)),
+    img = id ? await ksShot(id) : (await ksDrawn(k))[0],
     main = k.cities.slice().sort((a, b) => b.n - a.n)[0],
     lands = k.cities.map((x) => x.c.country);
   let y;

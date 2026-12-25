@@ -376,13 +376,18 @@ const stRange = (m) => {
 const stCount = (n, one, many = one) =>
   `<div><strong>${n}</strong><span>${n === 1 ? one : many}</span></div>`;
 
+// Your own trip opens on its drawn poster, unless a photo one of you took is its cover.
+const stPoster = (m) =>
+  m.st.sample || poOwn(m.st.cover) || !stFromLog(m.st) ? null : poOfStory(m.id);
+
 // The cover and the facts row, on their own so an edit can redraw them in place.
 function stHeroHtml(m) {
   const { st } = m,
     range = stRange(m),
+    drawn = stPoster(m),
     people = stPeople(st),
     names = people.map((t) => esc(t.name)).join(', ');
-  return `<section class="shared-hero story-hero">${photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div><span class="hero-credit">${photoCredit(st.cover)}</span>${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
+  return `<section class="shared-hero story-hero">${drawn ? poTag(drawn, 'land', photoTag(st.cover, '', false)) : photoTag(st.cover, '', false)}<div class="shared-hero-copy">${landHtml(m.cityIds.map((id) => C[id].country))}${st.sample ? '<span class="soc-sample">Sample</span>' : ''}<h1>${esc(st.title)}${stEditing ? `<button class="iconbtn ed-pen light" data-action="ed-title" aria-label="Edit the title">${icon('pencil')}</button>` : ''}</h1><p>${esc(range)} · ${esc(st.blurb)}</p><div class="st-people">${people.map((t) => stAvatar(t)).join('')}<span>${names}</span></div>${stRibbon(m)}</div>${drawn ? '' : `<span class="hero-credit">${photoCredit(st.cover)}</span>`}${stEditing ? `<button class="btn small light ed-cover" data-action="ed-cover">${icon('camera')} Change cover</button>` : ''}</section>`;
 }
 function stFactsHtml(m) {
   const { st, stops } = m,
@@ -978,12 +983,13 @@ function storyTap(k) {
   // stop's, which comes next), a stop on its first.
   const dayShots = !whole && !stop ? dayStops.flatMap((s) => s.photos.slice(0, 1)) : [],
     shots = dayShots.length > 2 ? dayShots.slice(1, 4) : shot ? [shot] : [],
+    drawn = whole ? stPoster(m) : null,
     pics = whole ? [m.st.cover] : shots.map((x) => x.id);
   const card = el.querySelector('.st-tap-card');
   card.classList.remove('side');
   card.innerHTML =
     landHtml((whole ? m.cityIds : [dayStops[0].cityId]).map((id) => C[id].country)) +
-    `<div class="st-tap-pic n${pics.length}">${pics.map((id) => `<span class="st-lay"${stShape(id)}>${stPrint(photoTag(id, '', false))}</span>`).join('')}</div>` +
+    `<div class="st-tap-pic n${pics.length}">${drawn ? `<span class="st-lay" style="--r:1.5">${stPrint(poTag(drawn, 'land', photoTag(m.st.cover, '', false)))}</span>` : pics.map((id) => `<span class="st-lay"${stShape(id)}>${stPrint(photoTag(id, '', false))}</span>`).join('')}</div>` +
     `<button class="st-tap-zone prev" data-action="story-tap-prev" aria-label="Back"></button><button class="st-tap-zone next" data-action="story-tap-next" aria-label="Next"></button>` +
     `<div class="st-tap-copy${end ? ' end' : ''}">${copy}</div>`;
   // The page turns the way you are going.
