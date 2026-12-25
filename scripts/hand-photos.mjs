@@ -274,6 +274,7 @@ for (const [cid, m] of Object.entries(moods.cities)) {
     });
 }
 const log = [];
+const started = Date.now();
 
 // 1. Picks.
 const picks = request.picks || {};
@@ -410,7 +411,7 @@ function names(r, p) {
 }
 if (request.named) {
   const found = {};
-  const end = Date.now() + 120 * 60 * 1000;
+  const end = started + 100 * 60 * 1000;
   for (const id of request.named) {
     const p = places.get(id);
     if (!p) continue;
@@ -438,7 +439,7 @@ if (request.named) {
 const extra = request.queries || {};
 // A slow day at Commons must not eat the whole run: after 140 minutes of searching, draw what was found
 // (the log names the places left for the next run).
-const searchEnd = Date.now() + 140 * 60 * 1000;
+const searchEnd = started + 140 * 60 * 1000;
 for (const id of want) {
   if (Date.now() > searchEnd) {
     log.push(`${id}: not searched, out of time`);

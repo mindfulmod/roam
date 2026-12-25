@@ -1,166 +1,457 @@
 {
   "quick": true,
   "handOnly": true,
+  "named": [
+    "tokyo-halal-wagyu-yakiniku-panga",
+    "tokyo-ts-tantan-tokyo-station",
+    "tokyo-afuri-ebisu",
+    "tokyo-asakusa-imahan-kokusai-street-head-restaurant",
+    "tokyo-sushi-dai-at-toyosu-market",
+    "tokyo-kanda",
+    "kyoto-torisoba-kyoto-ayam-ya-karasuma",
+    "kyoto-ain-soph-journey-kyoto",
+    "kyoto-yudofu-sagano",
+    "kyoto-nishiki-warai-nishiki-honten",
+    "kyoto-gion-tokuya",
+    "kyoto-komedokoro-inamoto",
+    "kyoto-hirobun-nagashi-somen",
+    "osaka-halal-ramen-honolu-namba",
+    "osaka-paprika-shokudo-vegan",
+    "osaka-mizuno",
+    "osaka-takoyaki-doraku-wanaka-sennichimae",
+    "osaka-endo-sushi-osaka-central-market",
+    "osaka-hajime",
+    "osaka-tonkatsu-minato",
+    "osaka-usamitei-matsubaya",
+    "osaka-551-horai-namba",
+    "seoul-myeongdong-busanjib",
+    "seoul-osegyehyang",
+    "seoul-myeongdong-kyoja",
+    "seoul-mingles",
+    "seoul-mijin",
+    "taipei-halal-chinese-beef-noodles-daan",
+    "taipei-yang-shin-vegetarian-restaurant",
+    "taipei-din-tai-fung-taipei-101",
+    "taipei-le-palais",
+    "taipei-tien-hsia-san-chueh",
+    "hong-kong-islamic-centre-canteen",
+    "hong-kong-pure-veggie-house-central",
+    "hong-kong-tim-ho-wan-sham-shui-po",
+    "hong-kong-ebeneezers-kebabs-pizzeria-prat-avenue",
+    "hong-kong-t-ang-court",
+    "hong-kong-tsim-chai-kee",
+    "singapore-singapore-zam-zam",
+    "singapore-ananda-bhavan",
+    "singapore-tian-tian-hainanese-chicken-rice",
+    "singapore-odette",
+    "singapore-coconut-club",
+    "bangkok-usman-thai-muslim-food",
+    "bangkok-may-kaidee-bangkok",
+    "bangkok-thipsamai-maha-chai-road",
+    "bangkok-sorn",
+    "bangkok-krua-apsorn",
+    "chiang-mai-khao-soi-islam",
+    "chiang-mai-goodsouls-kitchen-old-city",
+    "chiang-mai-may-kaidee-chiang-mai",
+    "chiang-mai-huen-muan-jai",
+    "hanoi-nan-n-kabab-xuan-dieu",
+    "hanoi-sadhu-ly-thuong-kiet",
+    "hanoi-bun-cha-huong-lien",
+    "hanoi-tam-vi",
+    "hanoi-pho-khoi-hoi",
+    "ho-chi-minh-city-anatolia-turkish-cuisine",
+    "ho-chi-minh-city-hum-garden",
+    "ho-chi-minh-city-pho-hoa-pasteur",
+    "ho-chi-minh-city-bo-kho-ganh",
+    "siem-reap-muslim-family-kitchen",
+    "siem-reap-banlle-vegetarian-restaurant",
+    "siem-reap-chanrey-tree",
+    "ubud-zest-ubud",
+    "ubud-wild-vegan",
+    "ubud-hujan-locale",
+    "kuala-lumpur-restoran-rebung-dato-chef-ismail",
+    "kuala-lumpur-dharma-realm-guan-yin-sagely-monastery-canteen",
+    "kuala-lumpur-ho-weng-kee-at-lot-10-hutong",
+    "kuala-lumpur-dewakan",
+    "kuala-lumpur-de-wan-1958",
+    "beijing-dong-lai-shun-wangfujing",
+    "beijing-kings-joy",
+    "beijing-siji-minfu-forbidden-city-branch",
+    "beijing-xin-rong-ji",
+    "beijing-man-heng-ji",
+    "shanghai-hong-chang-xing-yunnan-south-road",
+    "shanghai-fu-he-hui",
+    "shanghai-yangs-fry-dumpling-wujiang-road",
+    "shanghai-taian-table",
+    "shanghai-lan-xin",
+    "kathmandu-anatolia-halal-food-restaurant",
+    "kathmandu-or2k-thamel",
+    "kathmandu-bhojan-griha",
+    "istanbul-buhara-ocakbasi-restaurant",
+    "istanbul-vegan-istanbul",
+    "istanbul-ciya-sofrasi",
+    "istanbul-turk-fatih-tutak",
+    "istanbul-mahir-lokantasi",
+    "rome-himalaya-s-kashmir",
+    "rome-rifugio-romano",
+    "rome-roscioli-salumeria-con-cucina",
+    "rome-la-pergola",
+    "rome-domenico-dal-1968",
+    "florence-maddina-florence-tandoori",
+    "florence-il-vegetariano",
+    "florence-trattoria-sabatino",
+    "florence-cibreino",
+    "venice-osteria-la-zucca",
+    "venice-orient-experience",
+    "venice-la-tecia-vegana",
+    "venice-glam-enrico-bartolini",
+    "naples-l-antica-pizzeria-da-michele",
+    "naples-o-grin",
+    "naples-amir-ristorante-arabo",
+    "naples-george-restaurant",
+    "naples-ostaria-pignatelli",
+    "athens-kostas-syntagma",
+    "athens-avit",
+    "athens-cappadocia-grill",
+    "santorini-metaxi-mas",
+    "santorini-falafeland",
+    "santorini-jaipur-palace-santorini",
+    "chania-tamam",
+    "chania-pulse-vegan-restaurant",
+    "chania-namaste-indian-punjabi-restaurant",
+    "paris-le-confidentiel",
+    "paris-le-potager-du-marais",
+    "paris-l-as-du-fallafel",
+    "paris-epicure",
+    "paris-le-radis-beurre",
+    "london-dishoom-covent-garden",
+    "london-mildreds-soho",
+    "london-padella-borough-market",
+    "london-core",
+    "london-kricket",
+    "cairo-koshary-abou-tarek",
+    "cairo-zooba-zamalek",
+    "cairo-naguib-mahfouz-cafe",
+    "luxor-sofra-restaurant-and-cafe",
+    "luxor-al-sahaby-lane-restaurant",
+    "luxor-sunflower-restaurant-west-bank",
+    "marrakech-al-fassia-gueliz",
+    "marrakech-nomad",
+    "marrakech-la-famille",
+    "marrakech-pensee-restaurant",
+    "fez-cafe-clock-fez",
+    "fez-the-ruined-garden",
+    "fez-fez-cafe-at-jardin-des-biehn",
+    "fez-gayza-at-riad-fes",
+    "cape-town-biesmiellah",
+    "cape-town-the-conscious-kitchen-kloof-street",
+    "cape-town-kalky-s",
+    "nairobi-chowpaty-diamond-plaza",
+    "nairobi-hashmi-barbeque",
+    "nairobi-carnivore",
+    "arusha-khan-s-bbq",
+    "arusha-five-chutneys-arusha",
+    "arusha-fifi-s-cafe",
+    "cusco-green-point",
+    "cusco-chicha",
+    "cusco-morena",
+    "lima-jardin-jazmin",
+    "lima-dhaasu",
+    "lima-isolina",
+    "arequipa-nueva-palomino",
+    "arequipa-prana",
+    "arequipa-dimas",
+    "la-paz-ali-pacha",
+    "la-paz-popular",
+    "la-paz-gustu",
+    "rio-de-janeiro-teva",
+    "rio-de-janeiro-amir",
+    "rio-de-janeiro-colombo",
+    "buenos-aires-don-julio",
+    "buenos-aires-hierbabuena",
+    "buenos-aires-chaijana",
+    "buenos-aires-aramburu",
+    "buenos-aires-caseros",
+    "santiago-el-huerto",
+    "santiago-peumayen",
+    "santiago-rishtedar",
+    "cartagena-celele",
+    "cartagena-pezetarian",
+    "cartagena-la-mulata",
+    "quito-urko",
+    "quito-el-maple",
+    "quito-sher-punjab",
+    "puerto-iguazu-aqva",
+    "puerto-iguazu-la-rueda",
+    "puerto-iguazu-de-la-fonte",
+    "springdale-oscars",
+    "springdale-thai-sapa",
+    "springdale-spotted-dog",
+    "flagstaff-martannes",
+    "flagstaff-morning-glory",
+    "flagstaff-himalayan-grill",
+    "moab-diner",
+    "moab-miguels",
+    "moab-thai-bella",
+    "jackson-persephone",
+    "jackson-healthy-being",
+    "jackson-bin22",
+    "mariposa-1850",
+    "mariposa-savourys",
+    "mariposa-june-bug",
+    "las-vegas-lotus-siam",
+    "las-vegas-tacotarian",
+    "las-vegas-istanbul-mediterranean",
+    "medellin-elcielo",
+    "medellin-alambique",
+    "medellin-cafe-zorba",
+    "medellin-tandoori-halal",
+    "mexico-city-cardenal",
+    "mexico-city-los-loosers",
+    "mexico-city-taj-mahal",
+    "mexico-city-vilsito",
+    "hiroshima-taiko-udon-nakamachi",
+    "hiroshima-jogesayu",
+    "hiroshima-nagata-ya",
+    "hiroshima-anagomeshi-ueno-miyajimaguchi",
+    "nara-halal-wagyu-ramen-gyukatsu-gyumon-nara",
+    "nara-kinatei",
+    "nara-nakatanidou",
+    "nara-maguro-koya",
+    "nara-akordu",
+    "nara-unagino-toyokawa",
+    "busan-cappadocia",
+    "busan-vegenarang",
+    "busan-haeundae-gaya-milmyeon",
+    "busan-gaemijip-seomyeon",
+    "busan-mori",
+    "busan-hapcheon-gukbapjip",
+    "da-nang-indian-aroma",
+    "da-nang-roots-plant-based-cafe",
+    "da-nang-banh-xeo-ba-duong",
+    "da-nang-nam-danh-seafood",
+    "da-nang-la-maison-1888",
+    "da-nang-bun-bo-hue-ba-thuong",
+    "dubai-arabian-tea-house-al-fahidi",
+    "dubai-saravanaa-bhavan-meena-bazaar",
+    "dubai-ravi-restaurant-satwa",
+    "dubai-bu-qtair",
+    "dubai-tresind-studio",
+    "dubai-al-khayma",
+    "barcelona-cal-pep",
+    "barcelona-can-culleretes",
+    "barcelona-vegetalia-born",
+    "barcelona-cafe-arabia",
+    "barcelona-disfrutar",
+    "barcelona-cruix",
+    "milan-trattoria-milanese-dal-1933",
+    "milan-luini",
+    "milan-joia",
+    "milan-aladino",
+    "milan-enrico-bartolini-mudec",
+    "milan-trippa",
+    "zanzibar-lukmaan-restaurant",
+    "zanzibar-emerson-on-hurumzi-tea-house",
+    "zanzibar-emerson-spice-tea-house",
+    "zanzibar-zanzibar-coffee-house-cafe",
+    "lisbon-cervejaria-ramiro",
+    "porto-cafe-santiago",
+    "seville-bodega-santa-cruz",
+    "seville-eslava",
+    "amsterdam-cafe-t-smalle",
+    "berlin-curry-36",
+    "prague-lokal-dlouhaaa",
+    "budapest-getto-gulyas",
+    "copenhagen-schonnemann",
+    "edinburgh-oink",
+    "dublin-leo-burdock",
+    "dubrovnik-lokanda-peskarija",
+    "dubrovnik-buza-bar",
+    "reykjavik-saegreifinn",
+    "amalfi-pasticceria-pansa",
+    "amalfi-da-vincenzo",
+    "amalfi-lo-scoglio",
+    "krakow-pod-aniolami",
+    "sapporo-soup-curry-garaku",
+    "kanazawa-mori-mori-sushi-omicho",
+    "kanazawa-hakuichi-gold-leaf-ice-cream",
+    "fukuoka-ichiran-honten",
+    "fukuoka-hakata-motsunabe-yamanaka",
+    "phuket-raya-restaurant",
+    "delhi-bukhara",
+    "jaipur-lmb",
+    "jaipur-rawat-mishthan-bhandar",
+    "jaipur-lassiwala",
+    "agra-pinch-of-spice",
+    "agra-deviram-sweets",
+    "agra-panchhi-petha",
+    "petra-al-wadi-restaurant",
+    "petra-my-moms-recipe",
+    "petra-the-cave-bar",
+    "luang-prabang-tamarind",
+    "luang-prabang-le-banneton",
+    "queenstown-amisfield",
+    "vancouver-miku",
+    "banff-park-distillery",
+    "victoria-falls-the-lookout-cafe",
+    "victoria-falls-the-boma",
+    "bogota-andres-carne-de-res",
+    "galapagos-il-giardino",
+    "galapagos-1835-coffee-lab",
+    "chiang-rai-lung-eed-locol-food",
+    "chiang-rai-chivit-thamma-da",
+    "koh-phi-phi-garlic-1992",
+    "goreme-dibek",
+    "goreme-topdeck-cave-restaurant",
+    "antalya-7-mehmet",
+    "antalya-borekci-tevfik",
+    "antalya-sisci-ramazanin-yeri",
+    "selcuk-ejder-restaurant",
+    "selcuk-selcuk-koftecisi",
+    "selcuk-artemis-restaurant-and-wine-house",
+    "pamukkale-kayas-restaurant-and-bar",
+    "pamukkale-mehmets-heaven",
+    "pamukkale-hiera-coffee-and-tea-house",
+    "bodrum-orfoz",
+    "bodrum-nazik-ana",
+    "koh-phangan-fishermans-restaurant-and-bar",
+    "koh-phangan-bubbas-roastery",
+    "koh-tao-995-roasted-duck",
+    "koh-tao-barracuda-restaurant",
+    "koh-tao-su-chili",
+    "pai-nas-kitchen",
+    "pai-om-garden-cafe",
+    "sukhothai-jay-hae",
+    "sukhothai-ta-pui",
+    "sukhothai-poo-restaurant",
+    "kanchanaburi-keeree-tara",
+    "kanchanaburi-ons-thai-issan",
+    "fethiye-mozaik-bahce",
+    "fethiye-cin-bal",
+    "kas-bi-lokma",
+    "kas-smileys-restaurant",
+    "kas-oburus-momus",
+    "izmir-alsancak-dostlar-firini",
+    "konya-sifa-lokantasi",
+    "konya-havzan-etli-ekmek",
+    "konya-lokmahane",
+    "nice-chez-pipo",
+    "nice-la-merenda",
+    "nice-chez-acchiardo",
+    "lyon-cafe-comptoir-abel",
+    "bordeaux-la-tupina",
+    "bordeaux-le-petit-commerce",
+    "strasbourg-binchstub",
+    "avignon-la-fourchette",
+    "avignon-lepicerie",
+    "granada-bar-los-diamantes",
+    "granada-bodegas-castaneda",
+    "valencia-casa-carmela",
+    "malaga-el-tintero",
+    "san-sebastian-gandarias",
+    "san-sebastian-la-vina",
+    "san-sebastian-bar-nestor",
+    "cancun-taqueria-el-polilla",
+    "cancun-el-fish-fritanga",
+    "tulum-hartwood",
+    "tulum-antojitos-la-chiapaneca",
+    "oaxaca-los-danzantes",
+    "oaxaca-oaxaca-tlayudas",
+    "san-miguel-de-allende-the-restaurant",
+    "san-miguel-de-allende-san-miguel-churros",
+    "mecca-mecca-al-baik",
+    "medina-medina-al-baik",
+    "riyadh-najd-village",
+    "riyadh-mama-noura",
+    "jeddah-jeddah-al-baik",
+    "alula-maraya-social",
+    "jerusalem-abu-shukri",
+    "jerusalem-machneyuda",
+    "tel-aviv-abu-hassan",
+    "tel-aviv-sabich-frishman",
+    "tel-aviv-port-said",
+    "haifa-fattoush",
+    "varanasi-varanasi-deena-chaat",
+    "amritsar-amritsar-kesar-da-dhaba",
+    "rishikesh-rishikesh-chotiwala",
+    "goa-goa-ritz-classic",
+    "goa-goa-viva-panjim",
+    "udaipur-udaipur-ambrai",
+    "udaipur-udaipur-natraj",
+    "los-angeles-los-angeles-in-n-out",
+    "seattle-seattle-ivars",
+    "ise-ise-akafuku",
+    "tromso-tromso-bidos",
+    "hvar-hvar-peka",
+    "geneva-gva-chocolate",
+    "pisa-psa-cecina",
+    "langkawi-lgk-seafood",
+    "quebec-city-qc-maple",
+    "serengeti-ser-lodge",
+    "maasai-mara-mar-camp",
+    "charleston-chs-biscuits",
+    "puerto-natales-pnt-lamb",
+    "okavango-oka-cafe",
+    "san-pedro-de-atacama-spa-icecream",
+    "uluru-ulu-bushfood",
+    "rarotonga-rar-cafe",
+    "estes-park-est-brew",
+    "huaraz-hua-cafe",
+    "guayaquil-gye-cangrejo",
+    "san-andres-sad-crab",
+    "cesky-krumlov-ckr-krcma",
+    "nuremberg-nue-bratwurst",
+    "nuremberg-nue-altstadthof",
+    "faroe-islands-far-raest",
+    "zakynthos-zak-sartsa",
+    "lake-district-lak-gingerbread",
+    "utrecht-utr-ledigerf",
+    "swakopmund-swa-tug",
+    "hermanus-her-pinot",
+    "bwindi-bwi-lodge",
+    "paraty-par-kiosk",
+    "bonito-bon-sorvete",
+    "villa-de-leyva-vdl-wine",
+    "monteverde-mon-cheese",
+    "trinidad-cuba-tri-canchanchara",
+    "broome-brm-sunset",
+    "jiufen-jiu-agan",
+    "tokushima-inotani",
+    "kushinagar-yama-cafe",
+    "niagara-on-the-lake-treadwell",
+    "niagara-on-the-lake-trius",
+    "niagara-on-the-lake-silversmith",
+    "stratford-ontario-bijou",
+    "stratford-ontario-the-common",
+    "stratford-ontario-mercer",
+    "prince-edward-county-bocado",
+    "prince-edward-county-flame-smith",
+    "prince-edward-county-slickers",
+    "kingston-ontario-chez-piggy",
+    "kingston-ontario-pan-chancho",
+    "kingston-ontario-wooden-heads",
+    "tobermory-tobermory-brewing",
+    "tobermory-little-cove-bakery",
+    "huntsville-algonquin-little-place",
+    "huntsville-algonquin-on-the-docks",
+    "huntsville-algonquin-tall-trees",
+    "mont-tremblant-la-diable",
+    "mont-tremblant-maison-crepe",
+    "mont-tremblant-beavertails",
+    "mont-tremblant-le-shack",
+    "charlottetown-water-prince",
+    "charlottetown-claddagh",
+    "charlottetown-gahan",
+    "wolfville-troy",
+    "wolfville-church-brewing",
+    "drumheller-noodle-house",
+    "drumheller-sams-kitchen",
+    "gimli-kris-fish",
+    "gimli-ship-plough",
+    "gimli-flatland",
+    "gimli-brennivins"
+  ],
   "candidates": [
-    "ubud-ubud-art-market",
-    "arusha-meserani-snake-park",
-    "quito-capilla-hombre",
-    "moab-dinosaur-tracks",
-    "jaipur-pink-city-bazaars",
-    "oaxaca-oaxaca-mezcal-tour",
-    "riyadh-riyadh-at-turaif",
-    "riyadh-riyadh-edge-of-the-world",
-    "jeddah-hayy-jameel",
-    "rishikesh-rishikesh-rafting",
-    "lalibela-lalibela-asheton",
-    "punta-cana-punta-cana-ojos",
-    "sharm-el-sheikh-sharm-desert",
-    "merzouga-mer-sandboard",
-    "hvar-hvar-lavender",
-    "manaus-mao-musa",
-    "banos-ban-cascadas",
-    "cali-cli-salsa",
-    "monument-valley-mv-tour",
-    "frankfurt-fra-romer",
-    "iquitos-iqt-lodge",
-    "iquitos-iqt-manatee",
-    "san-andres-sad-acuario",
-    "mont-saint-michel-msm-ramparts",
-    "cesky-krumlov-ckr-cloak",
-    "ronda-ron-reymoro",
-    "rothenburg-rot-walls",
-    "rothenburg-rot-rathaus",
-    "rothenburg-rot-watchman",
-    "mostar-mos-bazaar",
-    "mostar-mos-warphoto",
-    "zakopane-zak-termy",
-    "rovaniemi-rov-husky",
-    "rovaniemi-rov-aurora",
-    "rovaniemi-rov-reindeer",
-    "berat-ber-ethno",
-    "trabzon-tra-rize",
-    "paphos-pap-avakas",
-    "vang-vieng-vv-lagoon",
-    "vang-vieng-vv-river",
-    "labuan-bajo-lab-pink",
-    "labuan-bajo-lab-manta",
-    "labuan-bajo-lab-kanawa",
-    "labuan-bajo-lab-sylvia",
-    "ella-ell-tea",
-    "aqaba-aqa-reef",
-    "aqaba-aqa-wreck",
-    "luang-namtha-lnt-namdee",
-    "koh-lanta-lan-rok",
-    "hua-hin-hua-takiab",
-    "lamu-lam-dhow",
-    "lamu-lam-shela",
-    "lamu-lam-house",
-    "swakopmund-swa-kayak",
-    "swakopmund-swa-moon",
-    "hermanus-her-boat",
-    "djerba-dje-guellala",
-    "djerba-dje-beach",
-    "cape-coast-cc-beach",
-    "bwindi-bwi-gorilla",
-    "bwindi-bwi-batwa",
-    "bwindi-bwi-village",
-    "bwindi-bwi-waterfall",
-    "paraty-par-cachaca",
-    "jericoacoara-jer-kite",
-    "fernando-de-noronha-fdn-dolphins",
-    "bonito-bon-prata",
-    "bonito-bon-mimosa",
-    "el-chalten-elc-condores",
-    "chiloe-chi-churches",
-    "mancora-man-surf",
-    "mancora-man-nuro",
-    "mancora-man-whales",
-    "mancora-man-mud",
-    "paracas-prc-pisco",
-    "otavalo-ota-peguche",
-    "guatape-gua-zocalos",
-    "mindo-min-tarabita",
-    "monteverde-mon-coffee",
-    "bacalar-bac-sail",
-    "bacalar-bac-kayak",
-    "bacalar-bac-rapidos",
-    "holbox-hol-whaleshark",
-    "holbox-hol-bio",
-    "holbox-hol-coco",
-    "holbox-hol-murals",
-    "roatan-roa-dive",
-    "bocas-del-toro-bdt-surf",
-    "sedona-sed-stars",
-    "lake-tahoe-tah-paddle",
-    "key-west-kw-reef",
-    "napa-nap-wineries",
-    "palm-springs-ps-pool",
-    "byron-bay-byr-kayak",
-    "airlie-beach-arl-sail",
-    "airlie-beach-arl-reef",
-    "apollo-bay-apo-koalas",
-    "kangaroo-island-ki-wildlife",
-    "bay-of-islands-boi-hole",
-    "bay-of-islands-boi-sail",
-    "franz-josef-fj-heli",
-    "franz-josef-fj-pools",
-    "franz-josef-fj-flight",
-    "kaikoura-kai-dolphins",
-    "port-vila-pv-blue",
-    "apia-api-lalomanu",
-    "apia-api-savaii",
-    "jiufen-jiu-teapot",
-    "stratford-ontario-perth-museum",
-    "stratford-ontario-chocolate-trail",
-    "tobermory-lookout-tower",
-    "huntsville-algonquin-dorset-tower",
-    "mont-tremblant-petit-train",
-    "mont-tremblant-scandinave",
-    "wolfville-irving-gardens",
-    "gimli-new-iceland-museum",
-    "gimli-gimli-glider",
-    "tokyo-teamlab-borderless",
-    "osaka-teamlab-botanical-garden-osaka",
-    "chiang-mai-sunday-walking-street",
-    "siem-reap-apopo-visitor-center",
-    "arequipa-santuarios",
-    "arequipa-alpaca",
-    "puerto-iguazu-craft",
-    "puerto-iguazu-guira-oga",
-    "springdale-watchman",
-    "flagstaff-craft",
-    "mariposa-museum",
-    "mariposa-art",
-    "mariposa-cathedral-beach",
-    "reykjavik-northern-lights",
-    "koh-samui-fishermans-village",
-    "koh-phi-phi-long-beach",
-    "koh-tao-john-suwan-viewpoint",
-    "san-sebastian-san-sebastian-pintxos",
-    "merida-cuzama-cenotes",
-    "karbala-karbala-souks",
-    "najaf-najaf-old-souk",
-    "rishikesh-rishikesh-neelkanth",
-    "lumbini-lumbini-museum",
-    "kandy-kandy-dance",
-    "punta-cana-punta-cana-juanillo",
-    "bergen-bergen-fjord-cruise",
-    "tromso-tromso-dog-sled",
-    "hallstatt-hallstatt-skywalk",
-    "meteora-met-sunset",
-    "meteora-met-hike",
-    "hurghada-hrg-diving",
-    "prague-naplavka",
-    "dubrovnik-gundulic-square-market",
-    "sapporo-nijo-market",
-    "phuket-lard-yai-sunday-market",
-    "hoi-an-central-market",
-    "luang-prabang-night-market-food",
-    "bogota-paloquemao-market",
-    "galapagos-los-kioskos",
-    "krabi-railay-walking-street",
-    "koh-samui-bophut-friday-market",
-    "koh-samui-lamai-night-market",
     "koh-phi-phi-tonsai-market",
     "koh-phi-phi-loh-dalum-beachfront-grills",
     "bodrum-bodrum-fish-market",
@@ -227,781 +518,6 @@
     "chiang-mai-khao-soi-near-warorot-market"
   ],
   "queries": {
-    "ubud-ubud-art-market": [
-      "Ubud Art Market",
-      "Pasar Seni Ubud",
-      "cat:Ubud Market"
-    ],
-    "arusha-meserani-snake-park": [
-      "Meserani Snake Park",
-      "cat:Meserani Snake Park",
-      "Meserani Arusha"
-    ],
-    "quito-capilla-hombre": [
-      "cat:Capilla del Hombre",
-      "Capilla del Hombre Quito",
-      "Guayasamín house museum"
-    ],
-    "moab-dinosaur-tracks": [
-      "Mill Canyon Dinosaur Tracksite",
-      "Mill Canyon dinosaur Moab",
-      "cat:Mill Canyon Dinosaur Tracksite"
-    ],
-    "jaipur-pink-city-bazaars": [
-      "Johari Bazaar Jaipur",
-      "Bapu Bazaar Jaipur",
-      "cat:Johari Bazaar"
-    ],
-    "oaxaca-oaxaca-mezcal-tour": [
-      "mezcal palenque Oaxaca",
-      "Santiago Matatlán mezcal",
-      "mezcal distillery Oaxaca agave"
-    ],
-    "riyadh-riyadh-at-turaif": [
-      "At-Turaif Diriyah",
-      "cat:At-Turaif District",
-      "Diriyah Riyadh"
-    ],
-    "riyadh-riyadh-edge-of-the-world": [
-      "Edge of the World Riyadh",
-      "Jebel Fihrayn",
-      "Tuwaiq edge of the world Saudi"
-    ],
-    "jeddah-hayy-jameel": [
-      "Hayy Jameel",
-      "Hayy Jameel Jeddah",
-      "Art Jameel Jeddah"
-    ],
-    "rishikesh-rishikesh-rafting": [
-      "Rishikesh rafting",
-      "white water rafting Rishikesh Ganges",
-      "Shivpuri rafting"
-    ],
-    "lalibela-lalibela-asheton": [
-      "Asheton Maryam",
-      "Asheten Mariam monastery Lalibela",
-      "cat:Asheton Maryam"
-    ],
-    "punta-cana-punta-cana-ojos": [
-      "Ojos Indígenas Punta Cana",
-      "Indigenous Eyes Ecological Park",
-      "Reserva ecológica Ojos Indígenas"
-    ],
-    "sharm-el-sheikh-sharm-desert": [
-      "Sharm el Sheikh desert Bedouin",
-      "Sharm desert safari quad",
-      "Bedouin camp Sinai"
-    ],
-    "merzouga-mer-sandboard": [
-      "sandboard Merzouga",
-      "Erg Chebbi sandboarding",
-      "Merzouga dunes boarding"
-    ],
-    "hvar-hvar-lavender": [
-      "lavender Hvar",
-      "lavanda Hvar",
-      "Velo Grablje"
-    ],
-    "manaus-mao-musa": [
-      "Museu da Amazônia Manaus torre",
-      "MUSA Manaus",
-      "cat:Museu da Amazônia"
-    ],
-    "banos-ban-cascadas": [
-      "Pailón del Diablo",
-      "Manto de la Novia Baños",
-      "Ruta de las Cascadas Baños Ecuador"
-    ],
-    "cali-cli-salsa": [
-      "Tin Tin Deo Cali",
-      "salsa Cali Colombia",
-      "salsa caleña bailarines"
-    ],
-    "monument-valley-mv-tour": [
-      "Monument Valley jeep tour",
-      "Monument Valley tour vehicle",
-      "Monument Valley Navajo guide"
-    ],
-    "frankfurt-fra-romer": [
-      "Römerberg Frankfurt",
-      "cat:Römerberg (Frankfurt am Main)",
-      "Neue Altstadt Frankfurt Hühnermarkt"
-    ],
-    "iquitos-iqt-lodge": [
-      "Iquitos lodge Amazon",
-      "jungle lodge Iquitos",
-      "Explorama lodge"
-    ],
-    "iquitos-iqt-manatee": [
-      "Amazon Rescue Center Iquitos",
-      "Centro de Rescate Amazónico",
-      "manatí Iquitos"
-    ],
-    "san-andres-sad-acuario": [
-      "El Acuario San Andrés",
-      "Haynes Cay",
-      "Rose Cay San Andrés",
-      "cat:Haynes Cay"
-    ],
-    "mont-saint-michel-msm-ramparts": [
-      "Grande Rue Mont-Saint-Michel",
-      "remparts Mont-Saint-Michel",
-      "cat:Grande Rue (Le Mont-Saint-Michel)"
-    ],
-    "cesky-krumlov-ckr-cloak": [
-      "Plášťový most Český Krumlov",
-      "Cloak Bridge Český Krumlov",
-      "cat:Plášťový most"
-    ],
-    "ronda-ron-reymoro": [
-      "Casa del Rey Moro Ronda",
-      "cat:Casa del Rey Moro (Ronda)",
-      "Mina Ronda Rey Moro"
-    ],
-    "rothenburg-rot-walls": [
-      "Rothenburg Stadtmauer Wehrgang",
-      "Rothenburg ob der Tauber town wall walk",
-      "Stadtmauer Rothenburg ob der Tauber"
-    ],
-    "rothenburg-rot-rathaus": [
-      "Rathausturm Rothenburg ob der Tauber",
-      "cat:Rathaus (Rothenburg ob der Tauber)",
-      "Rothenburg town hall tower"
-    ],
-    "rothenburg-rot-watchman": [
-      "Nachtwächter Rothenburg ob der Tauber",
-      "night watchman Rothenburg"
-    ],
-    "mostar-mos-bazaar": [
-      "Kujundžiluk",
-      "Kujundziluk Mostar",
-      "cat:Kujundžiluk"
-    ],
-    "mostar-mos-warphoto": [
-      "War Photo Exhibition Mostar",
-      "Halebija tower Mostar",
-      "Kula Halebija"
-    ],
-    "zakopane-zak-termy": [
-      "Chochołowskie Termy",
-      "Termy Chochołowskie",
-      "Chochołów termy"
-    ],
-    "rovaniemi-rov-husky": [
-      "husky Rovaniemi",
-      "husky safari Rovaniemi",
-      "dog sled Rovaniemi"
-    ],
-    "rovaniemi-rov-aurora": [
-      "aurora Rovaniemi",
-      "northern lights Rovaniemi",
-      "revontulet Rovaniemi"
-    ],
-    "rovaniemi-rov-reindeer": [
-      "reindeer Rovaniemi",
-      "reindeer farm Rovaniemi",
-      "reindeer sleigh Rovaniemi"
-    ],
-    "berat-ber-ethno": [
-      "Ethnographic Museum Berat",
-      "Muzeu Etnografik Berat",
-      "cat:Ethnographic Museum (Berat)"
-    ],
-    "trabzon-tra-rize": [
-      "Rize tea",
-      "Rize çay bahçesi",
-      "tea plantation Rize Turkey"
-    ],
-    "paphos-pap-avakas": [
-      "Avakas Gorge",
-      "cat:Avakas Gorge",
-      "Avgas Gorge Cyprus"
-    ],
-    "vang-vieng-vv-lagoon": [
-      "Blue Lagoon Vang Vieng",
-      "Tham Phu Kham",
-      "Tham Poukham"
-    ],
-    "vang-vieng-vv-river": [
-      "Nam Song kayaking Vang Vieng",
-      "tubing Vang Vieng",
-      "Nam Song river Vang Vieng"
-    ],
-    "labuan-bajo-lab-pink": [
-      "Pink Beach Komodo",
-      "Pantai Merah Komodo",
-      "cat:Pink Beach, Komodo"
-    ],
-    "labuan-bajo-lab-manta": [
-      "manta ray Komodo",
-      "Manta Point Komodo",
-      "Makassar Reef Komodo"
-    ],
-    "labuan-bajo-lab-kanawa": [
-      "Kanawa Island",
-      "Pulau Kanawa",
-      "cat:Kanawa Island"
-    ],
-    "labuan-bajo-lab-sylvia": [
-      "Sylvia Hill Labuan Bajo",
-      "Bukit Sylvia Labuan Bajo",
-      "Bukit Cinta Labuan Bajo"
-    ],
-    "ella-ell-tea": [
-      "Ella tea factory",
-      "Halpewatte tea factory",
-      "tea plantation Ella Sri Lanka"
-    ],
-    "aqaba-aqa-reef": [
-      "Aqaba coral reef",
-      "Aqaba Japanese Garden",
-      "Aqaba Marine Park underwater"
-    ],
-    "aqaba-aqa-wreck": [
-      "Cedar Pride",
-      "Cedar Pride wreck Aqaba",
-      "cat:Cedar Pride (ship, 1964)"
-    ],
-    "luang-namtha-lnt-namdee": [
-      "Nam Dee waterfall",
-      "Nam Di Luang Namtha",
-      "Ban Nam Dee Luang Namtha"
-    ],
-    "koh-lanta-lan-rok": [
-      "Koh Rok",
-      "Ko Rok Nok",
-      "cat:Ko Rok"
-    ],
-    "hua-hin-hua-takiab": [
-      "Khao Takiab",
-      "cat:Khao Takiab",
-      "Khao Takiap Hua Hin"
-    ],
-    "lamu-lam-dhow": [
-      "dhow Lamu",
-      "Lamu dhow sunset",
-      "Lamu sailing dhow"
-    ],
-    "lamu-lam-shela": [
-      "Shela beach Lamu",
-      "Shela Lamu",
-      "cat:Shela, Kenya"
-    ],
-    "lamu-lam-house": [
-      "Swahili House Museum Lamu",
-      "Lamu house museum",
-      "Lamu museum interior"
-    ],
-    "swakopmund-swa-kayak": [
-      "Pelican Point Walvis Bay seals",
-      "Walvis Bay kayak",
-      "cat:Pelican Point (Namibia)"
-    ],
-    "swakopmund-swa-moon": [
-      "Moon Landscape Swakopmund",
-      "Moon Valley Namibia Swakop",
-      "Welwitschia Swakopmund"
-    ],
-    "hermanus-her-boat": [
-      "Hermanus whale",
-      "southern right whale Hermanus",
-      "whale watching boat Hermanus"
-    ],
-    "djerba-dje-guellala": [
-      "Guellala pottery",
-      "Guellala potier",
-      "cat:Guellala"
-    ],
-    "djerba-dje-beach": [
-      "Sidi Mahrez Djerba",
-      "plage Sidi Mahrez",
-      "plage Djerba"
-    ],
-    "cape-coast-cc-beach": [
-      "Brenu beach",
-      "Brenu Akyinim",
-      "Elmina beach Ghana",
-      "Kokrobite beach"
-    ],
-    "bwindi-bwi-gorilla": [
-      "Bwindi gorilla",
-      "mountain gorilla Bwindi Uganda",
-      "gorilla trekking Bwindi"
-    ],
-    "bwindi-bwi-batwa": [
-      "Batwa Bwindi",
-      "Batwa Uganda",
-      "Batwa Buhoma"
-    ],
-    "bwindi-bwi-village": [
-      "Buhoma",
-      "Buhoma village Uganda"
-    ],
-    "bwindi-bwi-waterfall": [
-      "Bwindi waterfall",
-      "Munyaga waterfall",
-      "Bwindi Impenetrable forest river"
-    ],
-    "paraty-par-cachaca": [
-      "cachaça Paraty",
-      "alambique Paraty",
-      "engenho Paraty cachaça"
-    ],
-    "jericoacoara-jer-kite": [
-      "kitesurf Jericoacoara",
-      "kitesurf Preá Ceará",
-      "Jericoacoara windsurf"
-    ],
-    "fernando-de-noronha-fdn-dolphins": [
-      "Baía dos Golfinhos Fernando de Noronha",
-      "Mirante dos Golfinhos Noronha",
-      "golfinhos Noronha"
-    ],
-    "bonito-bon-prata": [
-      "Rio da Prata Jardim Mato Grosso do Sul",
-      "Recanto Ecológico Rio da Prata",
-      "flutuação Rio da Prata"
-    ],
-    "bonito-bon-mimosa": [
-      "Estância Mimosa Bonito",
-      "cachoeira Estância Mimosa"
-    ],
-    "el-chalten-elc-condores": [
-      "Mirador de los Cóndores El Chaltén",
-      "Mirador de los Cóndores",
-      "El Chaltén mirador"
-    ],
-    "chiloe-chi-churches": [
-      "Iglesia de Castro Chiloé",
-      "Iglesia de Achao",
-      "Iglesia de Dalcahue",
-      "cat:Churches of Chiloé"
-    ],
-    "mancora-man-surf": [
-      "surf Máncora",
-      "Mancora surfing Peru"
-    ],
-    "mancora-man-nuro": [
-      "El Ñuro tortugas",
-      "El Ñuro Piura",
-      "tortuga El Ñuro"
-    ],
-    "mancora-man-whales": [
-      "ballena jorobada Máncora",
-      "ballena Los Órganos",
-      "humpback whale Peru"
-    ],
-    "mancora-man-mud": [
-      "Poza de Barro Máncora",
-      "baños de barro Tumbes",
-      "Hervideros Tumbes"
-    ],
-    "paracas-prc-pisco": [
-      "bodega Ica pisco",
-      "Tacama Ica",
-      "bodega El Catador Ica",
-      "Bodega Lazo Ica"
-    ],
-    "otavalo-ota-peguche": [
-      "Cascada de Peguche",
-      "cat:Peguche Waterfall"
-    ],
-    "guatape-gua-zocalos": [
-      "Guatapé zócalos",
-      "cat:Zócalos de Guatapé",
-      "Guatapé calle zócalo"
-    ],
-    "mindo-min-tarabita": [
-      "tarabita Mindo",
-      "cascada Mindo Ecuador",
-      "Santuario de Cascadas Mindo"
-    ],
-    "monteverde-mon-coffee": [
-      "coffee tour Monteverde",
-      "Monteverde coffee",
-      "Don Juan coffee Monteverde"
-    ],
-    "bacalar-bac-sail": [
-      "Bacalar velero",
-      "sailboat Bacalar lagoon"
-    ],
-    "bacalar-bac-kayak": [
-      "kayak Bacalar",
-      "paddle Bacalar laguna",
-      "amanecer Bacalar"
-    ],
-    "bacalar-bac-rapidos": [
-      "Los Rápidos Bacalar",
-      "Rápidos de Bacalar estromatolitos"
-    ],
-    "holbox-hol-whaleshark": [
-      "whale shark Holbox",
-      "tiburón ballena Holbox",
-      "whale shark Isla Mujeres"
-    ],
-    "holbox-hol-bio": [
-      "bioluminescence Holbox",
-      "bioluminiscencia Holbox"
-    ],
-    "holbox-hol-coco": [
-      "Punta Coco Holbox",
-      "Punta Cocos Holbox"
-    ],
-    "holbox-hol-murals": [
-      "Holbox mural",
-      "Holbox street art"
-    ],
-    "roatan-roa-dive": [
-      "Roatan diving West End",
-      "Roatan reef",
-      "Roatán scuba"
-    ],
-    "bocas-del-toro-bdt-surf": [
-      "Bluff Beach Bocas del Toro",
-      "Playa Bluff Isla Colón",
-      "surf Bocas del Toro"
-    ],
-    "sedona-sed-stars": [
-      "Sedona night sky",
-      "Sedona Milky Way",
-      "Sedona stars"
-    ],
-    "lake-tahoe-tah-paddle": [
-      "paddleboard Lake Tahoe",
-      "kayak Lake Tahoe",
-      "Lake Tahoe clear kayak"
-    ],
-    "key-west-kw-reef": [
-      "Key West reef snorkeling",
-      "Sand Key reef",
-      "Key West coral reef"
-    ],
-    "napa-nap-wineries": [
-      "Napa Valley winery tasting",
-      "Robert Mondavi Winery",
-      "Castello di Amorosa",
-      "Stag's Leap Wine Cellars"
-    ],
-    "palm-springs-ps-pool": [
-      "Ace Hotel Palm Springs pool",
-      "Palm Springs hotel pool",
-      "Palm Springs swimming pool"
-    ],
-    "byron-bay-byr-kayak": [
-      "Byron Bay kayak",
-      "Byron Bay dolphins",
-      "kayaking Cape Byron"
-    ],
-    "airlie-beach-arl-sail": [
-      "Whitsundays sailing",
-      "sailing Whitsunday Islands yacht",
-      "Airlie Beach sailing"
-    ],
-    "airlie-beach-arl-reef": [
-      "Hardy Reef Whitsundays",
-      "Reefworld Hardy Reef",
-      "Heart Reef Whitsundays"
-    ],
-    "apollo-bay-apo-koalas": [
-      "Kennett River koala",
-      "koala Kennett River",
-      "koala Great Ocean Road"
-    ],
-    "kangaroo-island-ki-wildlife": [
-      "Kangaroo Island kangaroo",
-      "Kangaroo Island koala",
-      "Hanson Bay koala"
-    ],
-    "bay-of-islands-boi-hole": [
-      "Hole in the Rock Bay of Islands",
-      "Piercy Island Motukokako",
-      "cat:Motukokako"
-    ],
-    "bay-of-islands-boi-sail": [
-      "Bay of Islands sailing",
-      "Bay of Islands yacht",
-      "R Tucker Thompson"
-    ],
-    "franz-josef-fj-heli": [
-      "Franz Josef glacier heli hike",
-      "Franz Josef glacier ice hiking",
-      "Franz Josef glacier helicopter"
-    ],
-    "franz-josef-fj-pools": [
-      "Franz Josef hot pools",
-      "Glacier Hot Pools Franz Josef",
-      "Waiho Hot Tubs"
-    ],
-    "franz-josef-fj-flight": [
-      "Franz Josef glacier aerial",
-      "Southern Alps scenic flight",
-      "Franz Josef glacier from helicopter"
-    ],
-    "kaikoura-kai-dolphins": [
-      "dusky dolphin Kaikoura",
-      "Kaikoura dolphins"
-    ],
-    "port-vila-pv-blue": [
-      "Blue Lagoon Efate",
-      "Blue Lagoon Vanuatu",
-      "Eton Blue Hole"
-    ],
-    "apia-api-lalomanu": [
-      "Lalomanu beach",
-      "cat:Lalomanu",
-      "Lalomanu Samoa fale"
-    ],
-    "apia-api-savaii": [
-      "Alofaaga blowholes",
-      "Saleaula lava field",
-      "cat:Alofaaga Blowholes"
-    ],
-    "jiufen-jiu-teapot": [
-      "Teapot Mountain Jinguashi",
-      "茶壺山",
-      "cat:Teapot Mountain"
-    ],
-    "stratford-ontario-perth-museum": [
-      "Stratford Perth Museum",
-      "Stratford-Perth Museum Ontario"
-    ],
-    "stratford-ontario-chocolate-trail": [
-      "Rheo Thompson Stratford",
-      "Stratford Ontario chocolate",
-      "Stratford Ontario downtown"
-    ],
-    "tobermory-lookout-tower": [
-      "Bruce Peninsula National Park tower",
-      "Bruce Peninsula National Park visitor centre",
-      "Tobermory lookout tower"
-    ],
-    "huntsville-algonquin-dorset-tower": [
-      "Dorset Lookout Tower",
-      "Dorset fire tower Ontario",
-      "Dorset scenic tower"
-    ],
-    "mont-tremblant-petit-train": [
-      "P'tit Train du Nord Mont-Tremblant",
-      "cat:Parc linéaire Le P'tit Train du Nord",
-      "Parc linéaire P'tit Train du Nord"
-    ],
-    "mont-tremblant-scandinave": [
-      "Scandinave Spa Mont-Tremblant",
-      "Spa Scandinave Tremblant"
-    ],
-    "wolfville-irving-gardens": [
-      "Harriet Irving Botanical Gardens",
-      "cat:Harriet Irving Botanical Gardens",
-      "K.C. Irving Environmental Science Centre"
-    ],
-    "gimli-new-iceland-museum": [
-      "New Iceland Heritage Museum",
-      "Gimli Waterfront Centre",
-      "Gimli Manitoba museum"
-    ],
-    "gimli-gimli-glider": [
-      "Gimli Glider exhibit",
-      "Gimli Glider museum"
-    ],
-    "tokyo-teamlab-borderless": [
-      "teamLab Borderless Azabudai",
-      "cat:TeamLab Borderless",
-      "teamLab Borderless Tokyo"
-    ],
-    "osaka-teamlab-botanical-garden-osaka": [
-      "teamLab Botanical Garden Osaka",
-      "チームラボ 長居植物園",
-      "cat:Nagai Botanical Garden"
-    ],
-    "chiang-mai-sunday-walking-street": [
-      "Chiang Mai Sunday walking street",
-      "Ratchadamnoen Road Chiang Mai market",
-      "cat:Sunday Walking Street, Chiang Mai"
-    ],
-    "siem-reap-apopo-visitor-center": [
-      "APOPO Siem Reap",
-      "APOPO Cambodia rat",
-      "cat:APOPO"
-    ],
-    "arequipa-santuarios": [
-      "Museo Santuarios Andinos Arequipa",
-      "cat:Museo Santuarios Andinos",
-      "Museo Santuarios de Altura Arequipa"
-    ],
-    "arequipa-alpaca": [
-      "Mundo Alpaca Arequipa",
-      "Arequipa alpaca textiles",
-      "Claustros de la Compañía Arequipa"
-    ],
-    "puerto-iguazu-craft": [
-      "Puerto Iguazú artesanías",
-      "Puerto Iguazú artesanos feria",
-      "Iguazú guaraní artesanía"
-    ],
-    "puerto-iguazu-guira-oga": [
-      "Güirá Oga",
-      "cat:Güirá Oga",
-      "Guira Oga refugio"
-    ],
-    "springdale-watchman": [
-      "Watchman Trail Zion",
-      "cat:Watchman Trail",
-      "Watchman trail view Springdale"
-    ],
-    "flagstaff-craft": [
-      "Flagstaff downtown gallery",
-      "Flagstaff historic downtown shops",
-      "Museum of Northern Arizona shop"
-    ],
-    "mariposa-museum": [
-      "Mariposa Museum and History Center",
-      "Mariposa museum California",
-      "cat:Mariposa Museum and History Center"
-    ],
-    "mariposa-art": [
-      "Mariposa California main street",
-      "cat:Mariposa, California",
-      "Mariposa Town Historic District"
-    ],
-    "mariposa-cathedral-beach": [
-      "Cathedral Beach Yosemite",
-      "Cathedral Beach picnic Merced River",
-      "El Capitan from Cathedral Beach"
-    ],
-    "reykjavik-northern-lights": [
-      "aurora Reykjavik",
-      "northern lights Reykjavík",
-      "aurora borealis Grótta Iceland"
-    ],
-    "koh-samui-fishermans-village": [
-      "Fisherman's Village Bophut",
-      "Bophut Fisherman village Samui",
-      "Bo Phut walking street"
-    ],
-    "koh-phi-phi-long-beach": [
-      "Long Beach Koh Phi Phi",
-      "Hat Yao Phi Phi",
-      "Phi Phi Don Long Beach"
-    ],
-    "koh-tao-john-suwan-viewpoint": [
-      "John Suwan viewpoint",
-      "John-Suwan Koh Tao",
-      "Chalok Baan Kao viewpoint Koh Tao"
-    ],
-    "san-sebastian-san-sebastian-pintxos": [
-      "pintxos San Sebastián",
-      "pintxos Donostia Parte Vieja",
-      "pintxos bar Donostia"
-    ],
-    "merida-cuzama-cenotes": [
-      "Cuzamá cenote",
-      "cat:Cuzamá",
-      "Cenotes de Cuzamá Chunkanán"
-    ],
-    "karbala-karbala-souks": [
-      "Karbala market bazaar",
-      "Karbala souq",
-      "سوق كربلاء"
-    ],
-    "najaf-najaf-old-souk": [
-      "Najaf souk",
-      "Najaf Great Bazaar",
-      "سوق النجف الكبير"
-    ],
-    "rishikesh-rishikesh-neelkanth": [
-      "Neelkanth Mahadev Temple Rishikesh",
-      "Neelkanth temple Uttarakhand",
-      "cat:Neelkanth Mahadev Temple"
-    ],
-    "lumbini-lumbini-museum": [
-      "Lumbini Museum",
-      "Lumbini eternal peace flame",
-      "cat:Lumbini Museum"
-    ],
-    "kandy-kandy-dance": [
-      "Kandyan dance Kandy show",
-      "Kandy dance performance",
-      "Kandyan dancers Kandy"
-    ],
-    "punta-cana-punta-cana-juanillo": [
-      "Playa Juanillo",
-      "Juanillo beach Cap Cana",
-      "cat:Juanillo Beach"
-    ],
-    "bergen-bergen-fjord-cruise": [
-      "Bergen fjord cruise Mostraumen",
-      "Rødne fjord cruise Bergen",
-      "Mostraumen"
-    ],
-    "tromso-tromso-dog-sled": [
-      "dog sledding Tromsø",
-      "husky Tromsø",
-      "dog sled Kvaløya Tromsø"
-    ],
-    "hallstatt-hallstatt-skywalk": [
-      "Hallstatt Skywalk",
-      "cat:Skywalk Hallstatt",
-      "Welterbeblick Hallstatt"
-    ],
-    "meteora-met-sunset": [
-      "Meteora sunset",
-      "sunset rock Meteora",
-      "Psaropetra Meteora"
-    ],
-    "meteora-met-hike": [
-      "Meteora hiking path",
-      "Meteora trail monastery",
-      "Meteora footpath"
-    ],
-    "hurghada-hrg-diving": [
-      "Hurghada coral reef",
-      "Hurghada diving",
-      "Hurghada underwater"
-    ],
-    "prague-naplavka": [
-      "Náplavka farmers market Prague",
-      "cat:Farmářské tržiště Náplavka"
-    ],
-    "dubrovnik-gundulic-square-market": [
-      "Gundulić Square market Dubrovnik",
-      "cat:Gundulićeva poljana"
-    ],
-    "sapporo-nijo-market": [
-      "Nijo Market Sapporo",
-      "cat:Nijō Market"
-    ],
-    "phuket-lard-yai-sunday-market": [
-      "Lard Yai Phuket",
-      "Thalang Road Phuket walking street"
-    ],
-    "hoi-an-central-market": [
-      "Hoi An market",
-      "cat:Hội An Market"
-    ],
-    "luang-prabang-night-market-food": [
-      "Luang Prabang night market food",
-      "cat:Night market in Luang Prabang"
-    ],
-    "bogota-paloquemao-market": [
-      "Paloquemao",
-      "cat:Plaza de Mercado de Paloquemao"
-    ],
-    "galapagos-los-kioskos": [
-      "Los Kioskos Puerto Ayora",
-      "Charles Binford Puerto Ayora"
-    ],
-    "krabi-railay-walking-street": [
-      "Railay walking street",
-      "Railay West shops"
-    ],
-    "koh-samui-bophut-friday-market": [
-      "Bophut Friday market",
-      "Fisherman's Village Samui market"
-    ],
-    "koh-samui-lamai-night-market": [
-      "Lamai night market Samui",
-      "Lamai Samui"
-    ],
     "koh-phi-phi-tonsai-market": [
       "Tonsai village Phi Phi",
       "Ton Sai market Phi Phi Don"
