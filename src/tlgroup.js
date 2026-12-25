@@ -364,6 +364,18 @@ async function tgPeople(trip = TL?.shared || PL?.trip) {
     `<h2 id="modal-heading">Who’s on “${esc(log.trip.title)}”</h2>` + body;
 }
 
+// Before leaving: what goes, what stays, and money still between you.
+function tgLeaveAsk() {
+  const t = tsLog(tgOn)?.trip,
+    plan = plView(tgOn),
+    owe = plan && geMine(plan).length ? geEvenLine(plan) : '';
+  if (!t) return;
+  showModal(
+    `<div class="modalcontent"><h2 id="modal-heading">Leave “${esc(t.title)}”?</h2><p class="lead">Your photos and notes on it are deleted for everyone. The stops you logged stay, without your name. This cannot be undone.</p>${owe ? `<p class="lead"><b>Even up first:</b> ${esc(owe)}. You won’t see this once you have left.</p>` : ''}<div class="actions"><button class="btn" data-action="close-modal">Stay on the trip</button><button class="btn ghost" data-action="tg-leave-go">Leave the trip</button></div></div>`,
+    'Leave the trip',
+  );
+}
+
 // ---------------------------------------------------------------- starting a shared trip
 function tgPlanDates() {
   if (!S.startDate || !S.trip.length) return { starts: '', ends: '' };
@@ -794,21 +806,20 @@ document.addEventListener('click', async (ev) => {
     tgPeople(trip);
     return toast('Invited. Everyone on the trip says yes, then they can join.');
   }
-  if (a === 'tg-leave' && tgOn) {
-    const t = tsLog(tgOn)?.trip;
-    if (!t) return;
-    return showModal(
-      `<div class="modalcontent"><h2 id="modal-heading">Leave “${esc(t.title)}”?</h2><p class="lead">Your photos and notes on it are deleted for everyone. The stops you logged stay, without your name. This cannot be undone.</p><div class="actions"><button class="btn" data-action="close-modal">Stay on the trip</button><button class="btn ghost" data-action="tg-leave-go">Leave the trip</button></div></div>`,
-      'Leave the trip',
-    );
-  }
+  if (a === 'tg-leave' && tgOn) return tgLeaveAsk();
   if (a === 'tg-leave-go' && tgOn) {
     const trip = tgOn;
     if (!navigator.onLine) return toast('Leaving a trip needs signal.');
     const r = await bkRemove('trip_travellers', `trip_id=eq.${trip}&account_id=eq.${me}`);
     if (!r.ok) return toast(bkProblem(r));
     closeModal('user');
+    const mine = S.with === trip && S.startDate > tlToday() && S.startDate;
     tsOffTrip(trip, tsStore()?.trips[trip]);
+    // Not going any more: the plan on this phone stops counting down (src/changed.js).
+    if (mine) {
+      Object.assign(S, { startDate: '', hold: `off:${mine}` });
+      persist();
+    }
     tsEdit((d) => {
       delete d.trips[trip];
       d.list = d.list.filter((x) => x.id !== trip);
@@ -816,7 +827,11 @@ document.addEventListener('click', async (ev) => {
       d.stuck = d.stuck.filter((s) => s.op.trip !== trip);
       d.pick = 'phone';
     });
-    if (location.hash.startsWith('#/log')) renderTripLog('');
+    if (mine) {
+      tripTab = 'plan';
+      if (location.hash === '#/trip') renderTrip();
+      else location.hash = '#/trip';
+    } else if (location.hash.startsWith('#/log')) renderTripLog('');
     else location.hash = '#/log?trip=phone';
     return toast('You left the trip.');
   }
