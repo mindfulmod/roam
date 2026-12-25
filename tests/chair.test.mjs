@@ -115,6 +115,24 @@ test('Today: train help the day before, the ramp on the day, airport help before
   assert.match(end, /Flying home soon[\s\S]*Taxi Amic/);
 });
 
+test('Japan: the wheelchair seat, and no waiting time made up where the railway names none', async () => {
+  const japan = {
+    ...TRIP,
+    trip: ['tokyo', 'kyoto', 'osaka'],
+    days: { tokyo: 4, kyoto: 3, osaka: 2 },
+  };
+  const ready = await open(japan, '#/trip', '2027-02-01T10:00:00-05:00');
+  const train = await ready.evaluate(() => whTrainRow().more);
+  assert.match(train, /Shinkansen[\s\S]*SmartEX[\s\S]*smart-ex\.jp/);
+  assert.doesNotMatch(train, /undefined|null/);
+  assert.deepEqual(ready.errors, []);
+  const move = await open(japan, '#/trip', '2027-06-11T07:40:00+09:00', 'Asia/Tokyo');
+  const today = await move.locator('.wh-today').first().textContent();
+  assert.match(today, /Come early, for the ramp[\s\S]*GO taxi app/);
+  assert.doesNotMatch(today, /undefined|null/);
+  assert.deepEqual(move.errors, []);
+});
+
 test('Say it: a way in with no steps leads, in the big view too', async () => {
   const page = await open(TRIP, '#/city/paris', '2027-02-01T10:00:00-05:00');
   const first = await page.evaluate(
