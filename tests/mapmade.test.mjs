@@ -119,3 +119,91 @@ test('your stay is a map button in full view on a phone', async () => {
     await page.context().close();
   }
 });
+
+// How much of each numbered stone another one hides, on the map as it stands.
+const covered = (page) =>
+  page.evaluate(() => {
+    const at = [...document.querySelectorAll('#atlasmap .map-pin:not(.mini) .mm-shape')].map((x) =>
+      x.getBoundingClientRect(),
+    );
+    const inView = at.filter((r) => r.right > 0 && r.left < innerWidth && r.bottom > 0);
+    let worst = 0;
+    for (const [i, a] of inView.entries())
+      for (const b of inView.slice(i + 1)) {
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left),
+          h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (w > 0 && h > 0)
+          worst = Math.max(worst, (w * h) / Math.min(a.width * a.height, b.width * b.height));
+      }
+    return { n: inView.length, worst };
+  });
+
+test('a dense centre opens with room for every pick, on small phones too', async () => {
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 },
+  ])
+    for (const city of ['kyoto', 'tokyo', 'rome']) {
+      const page = await openApp(browser, origin, { hash: '#/map/' + city, viewport });
+      await page.waitForSelector('.map-pin:not(.mini)', { state: 'attached' });
+      await page.waitForTimeout(400);
+      const { n, worst } = await covered(page);
+      assert.ok(n >= 6, `${city} at ${viewport.width}: only ${n} picks in view`);
+      assert.ok(worst < 0.15, `${city} at ${viewport.width}: a pick is ${worst.toFixed(2)} hidden`);
+      assert.deepEqual(page.errors, []);
+      await page.context().close();
+    }
+});
+
+test('a pebble hidden in a crowd shows when its card is open', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/map/tokyo',
+    viewport: { width: 320, height: 568 },
+  });
+  await page.waitForSelector('.mm-under', { state: 'attached' });
+  const id = await page.evaluate(() => {
+    const hit = Object.entries(mapMarkers).find(([, k]) =>
+      k.getElement().classList.contains('mm-under'),
+    )[0];
+    showMapCard(hit);
+    return hit;
+  });
+  const seen = await page.evaluate(
+    (x) => getComputedStyle(mapMarkers[x].getElement().querySelector('.map-pin')).visibility,
+    id,
+  );
+  assert.equal(seen, 'visible');
+  await page.context().close();
+});
+
+test('a short phone keeps the map buttons clear of the bars, and an open card clear of its pin', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/map/kyoto',
+    viewport: { width: 320, height: 568 },
+  });
+  await page.waitForSelector('.map-pin:not(.mini)', { state: 'attached' });
+  const [bar, first] = await page.evaluate(() =>
+    ['.mcb-city', '.map-top [data-action="edit-stay"]'].map((s) => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return [r.top, r.bottom];
+    }),
+  );
+  assert.ok(
+    first[0] >= bar[1],
+    `the first button starts at ${first[0]}, the bar ends at ${bar[1]}`,
+  );
+  await page.evaluate(() => showMapCard('kyoto-kiyomizu'));
+  await page.waitForTimeout(500);
+  const [pin, card, search] = await page.evaluate(() =>
+    ['.map-pin.focused .mm-shape', '#map-card', '.mapaside .searchbox'].map((s) => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return [r.top, r.bottom];
+    }),
+  );
+  assert.ok(
+    pin[0] >= search[1] && pin[1] <= card[0] + 6,
+    `pin ${pin}, search ${search}, card ${card}`,
+  );
+  await page.context().close();
+});

@@ -55,10 +55,11 @@ export async function setOffline(page, off) {
   else await page.context().setOffline(off);
 }
 // Safari's engine calls a request the page left behind (a reload mid-fetch), and every photo that
-// can't be fetched with no signal, an error of the page.
+// can't be fetched with no signal, an error of the page. So it does a kept poster (src/posters.js) that
+// was still being read when the page was reloaded: "Context is stopped", on a page that is gone.
 export const isNoise = (e) =>
   IPHONE &&
-  /due to access control checks|respondWith received an error|^(Error: )?Cannot load http/.test(
+  /due to access control checks|respondWith received an error|^(Error: )?Cannot load http|Cache API operation failed: Context is stopped/.test(
     String(e),
   );
 

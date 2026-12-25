@@ -135,3 +135,29 @@ test('every city has a year to show, with or without a home city', async () => {
   assert.deepEqual(bad, []);
   await page.context().close();
 });
+
+test('the month shown never covers the letters beside it', async () => {
+  const page = await openApp(browser, origin, {
+    hash: '#/city/kyoto',
+    viewport: { width: 320, height: 640 },
+  });
+  await page.waitForSelector('.yr-letters .on');
+  const clash = await page.evaluate(() => {
+    const out = [];
+    for (let m = 1; m <= 12; m++) {
+      yrShow(m);
+      const all = [...document.querySelectorAll('.yr-letters span')].map((x) => {
+          const r = document.createRange();
+          r.selectNodeContents(x);
+          return x.matches('.on') ? x.getBoundingClientRect() : r.getBoundingClientRect();
+        }),
+        on = all[m - 1];
+      for (const r of [all[m - 2], all[m]])
+        if (r && r.left < on.right && r.right > on.left) out.push(m);
+      if (on.right > innerWidth || on.left < 0) out.push(m);
+    }
+    return out;
+  });
+  assert.deepEqual(clash, []);
+  await page.context().close();
+});
