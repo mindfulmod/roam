@@ -1591,7 +1591,7 @@ for (const id of meta.cityOrder) {
           err(`wx ${where}: peak months must sit inside the season`);
       } else if (k === 'wet') {
         if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
-      } else if (['warn', 'heat', 'chill', 'roads', 'sky'].includes(k)) {
+      } else if (['warn', 'heat', 'chill', 'sky'].includes(k)) {
         if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
           err(`wx ${where}: ${k} needs [title, https url]`);
       } else if (k === 'trains' || k === 'hot' || k === 'cold') {
@@ -1605,6 +1605,41 @@ for (const id of meta.cityOrder) {
   }
   for (const [id, x] of Object.entries(wx.cities)) {
     if (!meta.cityOrder.includes(id)) err(`wx: "${id}" is no city of ours`);
+    one(id, x);
+  }
+}
+// Winter roads (data/winter-roads.json, src/winroads.js): every city in a region, every rule with
+// the official page it came from.
+{
+  const w = await readJson('data/winter-roads.json'),
+    link = (l) => Array.isArray(l) && l.length === 2 && l[0] && /^https:\/\//.test(l[1]),
+    months = (m) =>
+      Array.isArray(m) && m.length > 0 && m.every((v) => Number.isInteger(v) && v >= 1 && v <= 12);
+  const one = (where, x) => {
+    if (x.m && !months(x.m)) err(`winter-roads ${where}: months`);
+    for (const k of ['map', 'warn'])
+      if (x[k] && !link(x[k])) err(`winter-roads ${where}: ${k} needs [title, https url]`);
+    const t = x.tire;
+    if (
+      t &&
+      (typeof t.law !== 'boolean' ||
+        !t.say ||
+        t.say.length > 70 ||
+        !link(t.src) ||
+        (t.none && !link(t.none)))
+    )
+      err(`winter-roads ${where}: tire needs law, a short line and its source`);
+    if (x.shut && (!x.shut.say || !link(x.shut.src)))
+      err(`winter-roads ${where}: shut needs a line and its source`);
+  };
+  for (const [n, r] of Object.entries(w.regions)) {
+    one(n, r);
+    if (!r.m || !r.map || !r.warn || !r.tire) err(`winter-roads ${n}: m, map, warn and tire`);
+  }
+  one('parks', w.parks);
+  for (const [id, x] of Object.entries(w.cities)) {
+    if (!meta.cityOrder.includes(id)) err(`winter-roads: "${id}" is no city of ours`);
+    if (!w.regions[x.in]) err(`winter-roads ${id}: no region "${x.in}"`);
     one(id, x);
   }
 }

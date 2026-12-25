@@ -372,7 +372,7 @@ function wxSheet(stops, focus, fc) {
         kind,
         'storm',
         WX_STORM[kind][2],
-        `<ol class="wx-steps">${steps.map(wxStep).join('')}</ol>${x.trains ? `<p class="wx-local">${icon('train')}<span>${esc(x.trains)}</span></p>` : ''}${wxLink(x.warn, 'Warnings:')}${wxLink(x.roads, 'Roads:')}`,
+        `<ol class="wx-steps">${steps.map(wxStep).join('')}</ol>${x.trains ? `<p class="wx-local">${icon('train')}<span>${esc(x.trains)}</span></p>` : ''}${wxLink(x.warn, 'Warnings:')}${wxLink(c.winter?.map, 'Roads:')}`,
         focus === kind,
       ),
     );
