@@ -31,7 +31,11 @@ function twList() {
     if (!c?.taste || c.country === home) continue;
     if (!by.has(c.country)) by.set(c.country, new Map());
     for (const x of c.taste)
-      if (!(x.grown && S.kids) && !by.get(c.country).has(x.id))
+      if (
+        !(x.grown && S.kids) &&
+        !(x.k === 'cook' && fdHas(`${x.t} ${x.line}`)) &&
+        !by.get(c.country).has(x.id)
+      )
         by.get(c.country).set(x.id, { ...x, city: x.at ? id : '' });
   }
   const lists = [...by].map(([country, m]) => {

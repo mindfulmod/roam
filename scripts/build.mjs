@@ -1050,7 +1050,7 @@ const CSS_FILES = [
   ['src/insure.css', 'town'],
   ['src/athome.css', 'town'],
   ['src/food.css', 'town'],
-  ['src/menu.css', 'town'],
+  ['src/menu.css', 'own'],
   ['src/safe.css', 'town'],
   ['src/fair.css', 'town'],
   ['src/manners.css', 'town'],

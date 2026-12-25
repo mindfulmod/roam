@@ -848,7 +848,12 @@ function searchThingIn(q) {
   const gone = named.length ? named.map((c) => plain(shortName(c))) : [plain(cities[0].country)];
   let rest = line;
   for (const g of gone) rest = rest.replace(` ${g} `, ' ');
-  const words = rest.split(' ').filter((w) => w.length > 1);
+  const said = rest.split(' ').filter((w) => w.length > 1),
+    plainly = rest
+      .replace(ASK_FILL, ' ')
+      .split(' ')
+      .filter((w) => w.length > 1),
+    words = plainly.length ? plainly : said;
   if (!words.length) return [];
   const places = thingPlaces(cities, words, 7);
   return places.length
@@ -887,6 +892,92 @@ function searchMood(q) {
       }
     : null;
 }
+
+const ASK_FILL =
+  /\b(a|an|and|any|around|at|away|be|best|big|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friend|friends|from|gentle|getaway|go|going|good|great|group|have|house|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|two|travel|traveling|travelling|trip|trips|us|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
+// Up to twenty people, in digits or words.
+const ASK_NUM =
+  'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(
+    ' ',
+  );
+const FD_ASK = /\b(?:allerg(?:y|ies|ic)|anaphyla\w*|epipens?|coeliac|celiac)\b/;
+const FD_ASK_ALL =
+  /\b(?:allerg(?:y|ies|ic)|anaphyla\w*|epipens?|coeliac|celiac|severe|serious|food|foods|tree|nuts?|peanuts?|shellfish|seafood|dairy|milk|eggs?|sesame|soy|gluten|wheat|fish)\b/g;
+// "Seoul, Hanoi and Bangkok for two weeks": cities named together are one trip, in the order said.
+// Not with "or" or "vs": that is a choice. Returns the trip's row, then each city, or null.
+function searchRoute(q) {
+  if (/ (?:or|vs|versus) /.test(q)) return null;
+  let line = ` ${q} `;
+  const got = [];
+  for (const [n, c] of CITIES.flatMap((c) =>
+    [...new Set([plain(c.name), plain(shortName(c))])].map((n) => [n, c]),
+  ).sort((a, b) => b[0].length - a[0].length)) {
+    const at = line.indexOf(` ${n} `);
+    if (at < 0 || got.some((g) => g.c === c)) continue;
+    got.push({ at, c });
+    line = line.replace(` ${n} `, ` ${'_'.repeat(n.length)} `);
+  }
+  // Anything else said ("museums in rome and paris") is a search, not a route.
+  const more = line
+    .replace(/_+/g, ' ')
+    .replace(ASK_FILL, ' ')
+    .replace(
+      /\b(?:weeks|days?|nights?|then|via|plus|fortnight|with|into|onto|halal|veg\w*)\b/g,
+      ' ',
+    )
+    .trim();
+  if (got.length < 2 || got.length > 6 || more) return null;
+  const cities = got.sort((a, b) => a.at - b.at).map((g) => g.c);
+  return [
+    {
+      kind: 'route',
+      id: cities.map((c) => c.id).join(','),
+      pic: cities[0].id,
+      label: rdListWords(cities.map(shortName)),
+      sub: `One trip, ${cities.length} stops`,
+    },
+    ...cities.map((c) => ({ kind: 'city', id: c.id, label: c.name, sub: `City in ${c.country}` })),
+  ].slice(0, 7);
+}
+const rdListWords = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]);
+// How long was said, in days: "two weeks", "10 days".
+function routeDays(q) {
+  const m = ` ${q} `.match(/ (\d{1,2}|a|one|two|three|four|five|six) (weeks?|days?|nights?) /),
+    n = m ? Number(m[1]) || ASK_NUM.indexOf(m[1]) + 1 || 1 : 0;
+  return !m ? (/ fortnight /.test(` ${q} `) ? 14 : 0) : m[2].startsWith('week') ? n * 7 : n;
+}
+function routeGo(ids, q) {
+  const was = { trip: [...S.trip], days: { ...S.days }, checklist: [...S.checklist] },
+    fresh = !S.trip.length,
+    news = ids.filter((id) => !inTrip(id)),
+    // A day on the way between two cities, and the rest shared as each city suggests.
+    want = fresh ? routeDays(q) - (ids.length - 1) : 0,
+    days = Object.fromEntries(news.map((id) => [id, C[id].days])),
+    sum = () => news.reduce((a, id) => a + days[id], 0);
+  if (want >= news.length)
+    for (let i = 0; sum() !== want && i < 200; i++) {
+      const id = news[i % news.length];
+      if (sum() < want) days[id]++;
+      else if (days[id] > 1) days[id]--;
+    }
+  S.trip.push(...news);
+  for (const id of news) S.days[id] = days[id];
+  if (fresh && want > 0 && !S.checklist.includes('pl-days')) S.checklist.push('pl-days');
+  persist();
+  tripTab = 'plan';
+  location.hash = '#/trip';
+  toast(
+    news.length ? 'Added to your trip.' : 'Already in your trip.',
+    news.length && {
+      label: 'Undo',
+      run: () => {
+        Object.assign(S, was);
+        persist();
+        route();
+      },
+    },
+  );
+}
 function searchSuggest(query) {
   const q = plain(query);
   if (q.length < 2) return [];
@@ -894,6 +985,23 @@ function searchSuggest(query) {
   // "Weekend", "weekend from London": places close to home (src/weekend.js).
   const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
+  // "Nut allergy", "peanut allergy thailand": the food card first, then what else was said.
+  if (FD_ASK.test(q)) {
+    const rest = q.replace(FD_ASK_ALL, ' ').replace(ASK_FILL, ' ').replace(/ +/g, ' ').trim(),
+      more = rest.length > 1 ? searchSuggest(rest) : [];
+    return [
+      {
+        kind: 'foodcard',
+        id: more.find((e) => e.kind === 'city')?.id || '',
+        pic: moodCover('food'),
+        label: 'Make a food card',
+        sub: 'Your allergy in the local language',
+      },
+      ...more,
+    ].slice(0, 7);
+  }
+  const route = searchRoute(q);
+  if (route) return route;
   const out = [];
   for (const e of searchIndex) {
     const s = searchScore(q, e.t);
@@ -1137,7 +1245,9 @@ document.addEventListener('click', (e) => {
     if (ask) {
       askGo(ask);
       if (ask.country) location.hash = '#/country/' + id;
-    } else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
+    } else if (t.dataset.kind === 'route') routeGo(id.split(','), q);
+    else if (t.dataset.kind === 'foodcard') foodOpen(id);
+    else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
     else if (t.dataset.kind === 'whereto') location.hash = '#/whereto';
     else if (t.dataset.kind === 'city')
       location.hash = '#/city/' + id + (t.dataset.tab ? '?tab=' + t.dataset.tab : '');
@@ -1169,8 +1279,11 @@ document.addEventListener('keydown', (e) => {
   const opts = [...box.querySelectorAll('button, a')],
     at = opts.indexOf(e.target),
     input = $('#browse-search');
-  if (e.target === input && e.key === 'Enter') opts.find((o) => o.matches('button'))?.click();
-  else if (e.key === 'Escape' && !box.hidden) {
+  if (e.target === input && e.key === 'Enter') {
+    // Without this the same press would also land on Close, which a new sheet puts the focus on.
+    e.preventDefault();
+    opts.find((o) => o.matches('button'))?.click();
+  } else if (e.key === 'Escape' && !box.hidden) {
     input?.focus();
     box.hidden = true;
   } else if (e.key === 'ArrowDown' && !box.hidden && opts.length) {

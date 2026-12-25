@@ -131,7 +131,7 @@ test('the printed plan: only the sheet, with each day, stay and place', async ()
   await page.evaluate(() => {
     window.print = () => (window.printed = document.title);
     document.documentElement.dataset.theme = 'dark';
-    return loadOwn().then(() => ppPrintTrip());
+    return loadOwn().then(ppPrintTrip);
   });
   await page.emulateMedia({ media: 'print' });
   assert.match(await page.evaluate(() => window.printed), /Kyoto and Osaka · Tandem Roads/);

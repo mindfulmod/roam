@@ -34,6 +34,7 @@ const RD_DUE = {
   wheels: 45,
   lights: 45,
   medicine: 14,
+  food: 45,
   sleep: 7,
   room: 5,
   wash: 3,
@@ -305,6 +306,9 @@ function rdItems() {
   if (ride) rows.push(ride);
   // Medicines: what this trip's countries say about the ones you bring (src/meds.js).
   rows.push(mdReadyRow());
+  // An allergy or a diet: pens, the airline, the meal on board, the card in each language (src/food.js).
+  const eat = fdReadyRow();
+  if (eat) rows.push(eat);
   // Checking in: hours, city taxes and door notes for each stay (src/room.js).
   const room = typeof rmReadyRow === 'function' ? rmReadyRow() : null;
   if (room) rows.push(room);
@@ -748,6 +752,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(arriving && i === 0, 'passport', 'ID', enTodayHtml(here));
   // Cars keep the other side from home: which way to look first, up front on arrival day.
   put(arriving, 'walk', 'Crossing', dvTodayHtml(here));
+  // Adrenaline pens in the heat, the first two days of a hot stop (src/food.js).
+  put(!eve && rdDayList()[i - 2]?.city !== here, 'needle', 'Pens', fdTodayHtml(here, date));
   // Medicine time in local time, leading in the two hours before it (src/meds.js).
   put(mdTodayNow(here, date), 'pill', 'Medicine', mdTodayHtml(here, date));
   // The day you reach a city: when check-in opens and the door code (src/room.js).

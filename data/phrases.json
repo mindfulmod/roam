@@ -45,10 +45,14 @@
         "milk": "乳製品（牛乳・バター・チーズ）",
         "wheat": "小麦（醤油にも含まれます）",
         "peanut": "落花生（ピーナッツ）",
-        "nuts": "ナッツ類（くるみ・アーモンドなど）",
+        "nuts": "ナッツ類（カシューナッツ・くるみ・アーモンドなど）",
         "sesame": "ごま",
         "soy": "大豆",
-        "alcohol": "アルコール（料理酒・みりんも）"
+        "alcohol": "アルコール（料理酒・みりんも）",
+        "halal": "ハラールではない肉、ラード、肉のだし",
+        "life": "ごく少量でも命に関わることがあります。",
+        "clean": "よく洗ったフライパン・包丁・まな板を使ってください。",
+        "unsure": "わからない場合は、必ず教えてください。"
       },
       "h": {
         "hurt": "ここが痛いです",
@@ -58,7 +62,8 @@
         "allergy": "アレルギー反応が出ています",
         "ambulance": "救急車を呼んでください",
         "english": "英語を話せる人はいますか？",
-        "insured": "海外旅行保険に入っています"
+        "insured": "海外旅行保険に入っています",
+        "severe": "重いアレルギー反応（アナフィラキシー）です。119番を呼んでください。"
       },
       "n": {
         "sorry": "It calls a waiter too."
@@ -94,10 +99,11 @@
         "milk": "奶制品（牛奶、黄油、奶酪）",
         "wheat": "小麦（麸质，酱油里也有）",
         "peanut": "花生",
-        "nuts": "坚果（核桃、杏仁等）",
+        "nuts": "坚果（腰果、核桃、杏仁等）",
         "sesame": "芝麻",
         "soy": "大豆",
-        "alcohol": "酒（包括料酒）"
+        "alcohol": "酒（包括料酒）",
+        "halal": "非清真的肉、猪油、肉汤"
       },
       "h": {
         "hurt": "这里疼",
@@ -140,10 +146,11 @@
         "milk": "奶製品（牛奶、奶油、起司）",
         "wheat": "小麥（麩質，醬油裡也有）",
         "peanut": "花生",
-        "nuts": "堅果（核桃、杏仁等）",
+        "nuts": "堅果（腰果、核桃、杏仁等）",
         "sesame": "芝麻",
         "soy": "黃豆",
-        "alcohol": "酒（包括料理米酒）"
+        "alcohol": "酒（包括料理米酒）",
+        "halal": "非清真的肉、豬油、肉湯"
       },
       "h": {
         "hurt": "這裡痛",
@@ -186,10 +193,11 @@
         "milk": "奶類（牛奶、牛油、芝士）",
         "wheat": "小麥（麩質，豉油都有）",
         "peanut": "花生",
-        "nuts": "果仁（合桃、杏仁等）",
+        "nuts": "果仁（腰果、合桃、杏仁等）",
         "sesame": "芝麻",
         "soy": "黃豆",
-        "alcohol": "酒（包括煮食用酒）"
+        "alcohol": "酒（包括煮食用酒）",
+        "halal": "非清真嘅肉、豬油、肉湯"
       },
       "h": {
         "hurt": "呢度痛",
@@ -234,11 +242,15 @@
         "egg": "달걀",
         "milk": "유제품 (우유, 버터, 치즈)",
         "wheat": "밀 (간장에도 들어 있어요)",
-        "peanut": "땅콩",
-        "nuts": "견과류 (호두, 아몬드 등)",
+        "peanut": "땅콩 (땅콩가루, 땅콩기름 포함)",
+        "nuts": "견과류 (캐슈넛, 호두, 아몬드, 잣 등)",
         "sesame": "참깨",
         "soy": "콩 (대두)",
-        "alcohol": "술 (요리용 술 포함)"
+        "alcohol": "술 (요리용 술 포함)",
+        "halal": "할랄이 아닌 고기, 돼지기름(라드), 고기 육수",
+        "life": "아주 조금만 먹어도 생명이 위험할 수 있어요.",
+        "clean": "깨끗이 씻은 팬, 칼, 도마를 써 주세요.",
+        "unsure": "확실하지 않으면 꼭 말씀해 주세요."
       },
       "h": {
         "hurt": "여기가 아파요",
@@ -248,7 +260,8 @@
         "allergy": "알레르기 반응이 있어요",
         "ambulance": "구급차를 불러 주세요",
         "english": "영어 하시는 분 있나요?",
-        "insured": "여행자 보험이 있어요"
+        "insured": "여행자 보험이 있어요",
+        "severe": "심한 알레르기 반응(아나필락시스)이에요. 119를 불러 주세요."
       },
       "n": {
         "sorry": "It means sorry. To call a waiter, say yeogiyo."
@@ -283,11 +296,15 @@
         "egg": "ไข่",
         "milk": "นม เนย ชีส",
         "wheat": "แป้งสาลี (กลูเตน)",
-        "peanut": "ถั่วลิสง",
-        "nuts": "ถั่วเปลือกแข็ง (อัลมอนด์ วอลนัท ฯลฯ)",
+        "peanut": "ถั่วลิสง (รวมถั่วลิสงป่นและน้ำมันถั่วลิสง)",
+        "nuts": "ถั่วเปลือกแข็งทุกชนิด (เม็ดมะม่วงหิมพานต์ อัลมอนด์ วอลนัท ฯลฯ)",
         "sesame": "งา",
         "soy": "ถั่วเหลือง",
-        "alcohol": "แอลกอฮอล์ (รวมถึงที่ใส่ในอาหาร)"
+        "alcohol": "แอลกอฮอล์ (รวมถึงที่ใส่ในอาหาร)",
+        "halal": "เนื้อสัตว์ที่ไม่ฮาลาล น้ำมันหมู น้ำซุปเนื้อสัตว์",
+        "life": "แม้เพียงนิดเดียวก็อาจเป็นอันตรายถึงชีวิต",
+        "clean": "กรุณาใช้กระทะ มีด และเขียงที่ล้างสะอาดแล้ว",
+        "unsure": "ถ้าไม่แน่ใจ กรุณาบอกฉันด้วย"
       },
       "h": {
         "hurt": "เจ็บตรงนี้",
@@ -297,7 +314,8 @@
         "allergy": "มีอาการแพ้",
         "ambulance": "ช่วยเรียกรถพยาบาลด้วย",
         "english": "มีใครพูดภาษาอังกฤษได้ไหม",
-        "insured": "มีประกันการเดินทาง"
+        "insured": "มีประกันการเดินทาง",
+        "severe": "ฉันแพ้อาหารอย่างรุนแรง ช่วยโทร 1669 เดี๋ยวนี้"
       },
       "n": {
         "hello": "Men end with krap, women with ka.",
@@ -334,11 +352,15 @@
         "egg": "Trứng",
         "milk": "Sữa, bơ, phô mai",
         "wheat": "Lúa mì (gluten)",
-        "peanut": "Đậu phộng (lạc)",
-        "nuts": "Các loại hạt (óc chó, hạnh nhân…)",
+        "peanut": "Lạc (đậu phộng), dầu lạc",
+        "nuts": "Các loại hạt (hạt điều, hạnh nhân, óc chó…)",
         "sesame": "Mè (vừng)",
         "soy": "Đậu nành",
-        "alcohol": "Rượu bia (kể cả trong món ăn)"
+        "alcohol": "Rượu bia (kể cả trong món ăn)",
+        "halal": "Thịt không halal, mỡ lợn (mỡ heo), nước dùng thịt",
+        "life": "Chỉ một lượng rất nhỏ cũng có thể nguy hiểm đến tính mạng.",
+        "clean": "Xin dùng chảo, dao và thớt đã rửa sạch.",
+        "unsure": "Nếu không chắc chắn, xin hãy cho tôi biết."
       },
       "h": {
         "hurt": "Tôi đau ở đây",
@@ -348,7 +370,8 @@
         "allergy": "Tôi đang bị dị ứng",
         "ambulance": "Làm ơn gọi xe cấp cứu",
         "english": "Có ai nói tiếng Anh không?",
-        "insured": "Tôi có bảo hiểm du lịch"
+        "insured": "Tôi có bảo hiểm du lịch",
+        "severe": "Tôi bị sốc phản vệ. Hãy gọi 115 ngay."
       }
     },
     "id": {
@@ -380,11 +403,12 @@
         "egg": "Telur",
         "milk": "Susu, mentega, keju",
         "wheat": "Gandum (gluten)",
-        "peanut": "Kacang tanah",
-        "nuts": "Kacang-kacangan (kenari, almon, dll.)",
+        "peanut": "Kacang tanah (juga saus dan minyaknya)",
+        "nuts": "Kacang pohon (mete, kenari, almon, dll.)",
         "sesame": "Wijen",
         "soy": "Kedelai",
-        "alcohol": "Alkohol (juga dalam masakan)"
+        "alcohol": "Alkohol (juga dalam masakan)",
+        "halal": "Daging yang tidak halal, minyak babi, kaldu daging"
       },
       "h": {
         "hurt": "Sakit di sini",
@@ -429,11 +453,12 @@
         "egg": "Telur",
         "milk": "Susu, mentega, keju",
         "wheat": "Gandum (gluten)",
-        "peanut": "Kacang tanah",
-        "nuts": "Kekacang (badam, walnut, dll.)",
+        "peanut": "Kacang tanah (juga sos dan minyaknya)",
+        "nuts": "Kekacang pokok (gajus, badam, walnut, dll.)",
         "sesame": "Bijan",
         "soy": "Kacang soya",
-        "alcohol": "Alkohol (termasuk dalam masakan)"
+        "alcohol": "Alkohol (termasuk dalam masakan)",
+        "halal": "Daging yang tidak halal, minyak babi, stok daging"
       },
       "h": {
         "hurt": "Sakit di sini",
@@ -547,10 +572,11 @@
         "milk": "दूध, घी, मक्खन, पनीर",
         "wheat": "गेहूँ (ग्लूटेन)",
         "peanut": "मूँगफली",
-        "nuts": "मेवे (बादाम, अखरोट, काजू)",
+        "nuts": "मेवे (काजू, बादाम, अखरोट)",
         "sesame": "तिल",
         "soy": "सोया",
-        "alcohol": "शराब (खाने में भी)"
+        "alcohol": "शराब (खाने में भी)",
+        "halal": "जो मांस हलाल न हो, सूअर की चर्बी, मांस का शोरबा"
       },
       "h": {
         "hurt": "यहाँ दर्द हो रहा है",
@@ -653,10 +679,11 @@
         "milk": "الحليب والزبدة والجبن",
         "wheat": "القمح (الغلوتين)",
         "peanut": "الفول السوداني",
-        "nuts": "المكسرات (الجوز واللوز وغيرها)",
+        "nuts": "المكسرات (الكاجو والجوز واللوز وغيرها)",
         "sesame": "السمسم",
         "soy": "الصويا",
-        "alcohol": "الكحول (حتى في الطبخ)"
+        "alcohol": "الكحول (حتى في الطبخ)",
+        "halal": "لحوم غير حلال، شحم الخنزير، مرق اللحم"
       },
       "h": {
         "hurt": "يؤلمني هنا",
@@ -723,10 +750,11 @@
         "milk": "חלב, חמאה, גבינה",
         "wheat": "חיטה (גלוטן)",
         "peanut": "בוטנים",
-        "nuts": "אגוזים (אגוזי מלך, שקדים ועוד)",
+        "nuts": "אגוזים (קשיו, אגוזי מלך, שקדים ועוד)",
         "sesame": "שומשום",
         "soy": "סויה",
-        "alcohol": "אלכוהול (גם בבישול)"
+        "alcohol": "אלכוהול (גם בבישול)",
+        "halal": "בשר שאינו חלאל, שומן חזיר, ציר בשר"
       },
       "h": {
         "hurt": "כואב לי כאן",
@@ -772,10 +800,11 @@
         "milk": "Süt, tereyağı, peynir",
         "wheat": "Buğday (gluten)",
         "peanut": "Yer fıstığı",
-        "nuts": "Kuruyemiş (ceviz, badem vb.)",
+        "nuts": "Kuruyemiş (kaju, ceviz, badem, fındık vb.)",
         "sesame": "Susam",
         "soy": "Soya",
-        "alcohol": "Alkol (yemekte de)"
+        "alcohol": "Alkol (yemekte de)",
+        "halal": "Helal olmayan et, domuz yağı, et suyu"
       },
       "h": {
         "hurt": "Burası ağrıyor",
@@ -818,10 +847,11 @@
         "milk": "Γάλα, βούτυρο, τυρί",
         "wheat": "Σιτάρι (γλουτένη)",
         "peanut": "Αράπικα φιστίκια",
-        "nuts": "Ξηροί καρποί (καρύδια, αμύγδαλα κ.λπ.)",
+        "nuts": "Ξηροί καρποί (κάσιους, καρύδια, αμύγδαλα κ.λπ.)",
         "sesame": "Σουσάμι",
         "soy": "Σόγια",
-        "alcohol": "Αλκοόλ (και στο μαγείρεμα)"
+        "alcohol": "Αλκοόλ (και στο μαγείρεμα)",
+        "halal": "Κρέας που δεν είναι χαλάλ, λαρδί, ζωμό κρέατος"
       },
       "h": {
         "hurt": "Πονάω εδώ",
@@ -868,10 +898,11 @@
         "milk": "Latte, burro, formaggio",
         "wheat": "Frumento (glutine)",
         "peanut": "Arachidi",
-        "nuts": "Frutta a guscio (noci, mandorle…)",
+        "nuts": "Frutta a guscio (anacardi, noci, mandorle…)",
         "sesame": "Sesamo",
         "soy": "Soia",
-        "alcohol": "Alcol (anche in cucina)"
+        "alcohol": "Alcol (anche in cucina)",
+        "halal": "Carne non halal, strutto, brodo di carne"
       },
       "h": {
         "hurt": "Mi fa male qui",
@@ -915,10 +946,11 @@
         "milk": "Leche, mantequilla, queso",
         "wheat": "Trigo (gluten)",
         "peanut": "Cacahuetes (maní)",
-        "nuts": "Frutos secos (nueces, almendras…)",
+        "nuts": "Frutos secos (anacardos, nueces, almendras…)",
         "sesame": "Sésamo (ajonjolí)",
         "soy": "Soja",
-        "alcohol": "Alcohol (también al cocinar)"
+        "alcohol": "Alcohol (también al cocinar)",
+        "halal": "Carne que no sea halal, manteca de cerdo, caldo de carne"
       },
       "h": {
         "hurt": "Me duele aquí",
@@ -965,10 +997,11 @@
         "milk": "Leite, manteiga, queijo",
         "wheat": "Trigo (glúten)",
         "peanut": "Amendoins",
-        "nuts": "Frutos secos (nozes, amêndoas…)",
+        "nuts": "Frutos secos (cajus, nozes, amêndoas…)",
         "sesame": "Sésamo",
         "soy": "Soja",
-        "alcohol": "Álcool (também na cozinha)"
+        "alcohol": "Álcool (também na cozinha)",
+        "halal": "Carne que não seja halal, banha de porco, caldo de carne"
       },
       "h": {
         "hurt": "Dói-me aqui",
@@ -1018,7 +1051,8 @@
         "nuts": "Castanhas e nozes (amêndoas, caju…)",
         "sesame": "Gergelim",
         "soy": "Soja",
-        "alcohol": "Álcool (também na comida)"
+        "alcohol": "Álcool (também na comida)",
+        "halal": "Carne que não seja halal, banha de porco, caldo de carne"
       },
       "h": {
         "hurt": "Está doendo aqui",
@@ -1069,10 +1103,11 @@
         "milk": "Lait, beurre, fromage",
         "wheat": "Blé (gluten)",
         "peanut": "Arachides (cacahuètes)",
-        "nuts": "Fruits à coque (noix, amandes…)",
+        "nuts": "Fruits à coque (cajou, noix, amandes…)",
         "sesame": "Sésame",
         "soy": "Soja",
-        "alcohol": "Alcool (même en cuisine)"
+        "alcohol": "Alcool (même en cuisine)",
+        "halal": "Viande non halal, saindoux, bouillon de viande"
       },
       "h": {
         "hurt": "J'ai mal ici",
@@ -1119,10 +1154,11 @@
         "milk": "Milch, Butter, Käse",
         "wheat": "Weizen (Gluten)",
         "peanut": "Erdnüsse",
-        "nuts": "Nüsse (Walnüsse, Mandeln usw.)",
+        "nuts": "Nüsse (Cashews, Walnüsse, Mandeln usw.)",
         "sesame": "Sesam",
         "soy": "Soja",
-        "alcohol": "Alkohol (auch beim Kochen)"
+        "alcohol": "Alkohol (auch beim Kochen)",
+        "halal": "Fleisch, das nicht halal ist, Schweineschmalz, Fleischbrühe"
       },
       "h": {
         "hurt": "Hier tut es weh",
@@ -1169,10 +1205,11 @@
         "milk": "Melk, boter, kaas",
         "wheat": "Tarwe (gluten)",
         "peanut": "Pinda’s",
-        "nuts": "Noten (walnoten, amandelen enz.)",
+        "nuts": "Noten (cashewnoten, walnoten, amandelen enz.)",
         "sesame": "Sesam",
         "soy": "Soja",
-        "alcohol": "Alcohol (ook in het eten)"
+        "alcohol": "Alcohol (ook in het eten)",
+        "halal": "Vlees dat niet halal is, reuzel, vleesbouillon"
       },
       "h": {
         "hurt": "Het doet hier pijn",
@@ -1215,10 +1252,11 @@
         "milk": "Mléko, máslo, sýr",
         "wheat": "Pšenice (lepek)",
         "peanut": "Arašídy",
-        "nuts": "Ořechy (vlašské, mandle apod.)",
+        "nuts": "Ořechy (kešu, vlašské, mandle apod.)",
         "sesame": "Sezam",
         "soy": "Sója",
-        "alcohol": "Alkohol (i ve vaření)"
+        "alcohol": "Alkohol (i ve vaření)",
+        "halal": "Maso, které není halal, vepřové sádlo, masový vývar"
       },
       "h": {
         "hurt": "Bolí mě tady",
@@ -1278,10 +1316,11 @@
         "milk": "Mleko, masło, ser",
         "wheat": "Pszenica (gluten)",
         "peanut": "Orzeszki ziemne",
-        "nuts": "Orzechy (włoskie, migdały itp.)",
+        "nuts": "Orzechy (nerkowce, włoskie, migdały itp.)",
         "sesame": "Sezam",
         "soy": "Soja",
-        "alcohol": "Alkohol (także w potrawach)"
+        "alcohol": "Alkohol (także w potrawach)",
+        "halal": "Mięso, które nie jest halal, smalec, bulion mięsny"
       },
       "h": {
         "hurt": "Boli mnie tutaj",
@@ -1324,10 +1363,11 @@
         "milk": "Tej, vaj, sajt",
         "wheat": "Búza (glutén)",
         "peanut": "Földimogyoró",
-        "nuts": "Diófélék (dió, mandula stb.)",
+        "nuts": "Diófélék (kesudió, dió, mandula stb.)",
         "sesame": "Szezám",
         "soy": "Szója",
-        "alcohol": "Alkohol (főzésben is)"
+        "alcohol": "Alkohol (főzésben is)",
+        "halal": "Nem halal hús, disznózsír, húsleves"
       },
       "h": {
         "hurt": "Itt fáj",
@@ -1370,10 +1410,11 @@
         "milk": "Mlijeko, maslac, sir",
         "wheat": "Pšenica (gluten)",
         "peanut": "Kikiriki",
-        "nuts": "Orašasti plodovi (orasi, bademi…)",
+        "nuts": "Orašasti plodovi (indijski oraščići, orasi, bademi…)",
         "sesame": "Sezam",
         "soy": "Soja",
-        "alcohol": "Alkohol (i u kuhanju)"
+        "alcohol": "Alkohol (i u kuhanju)",
+        "halal": "Meso koje nije halal, svinjska mast, mesna juha"
       },
       "h": {
         "hurt": "Ovdje me boli",
@@ -1595,10 +1636,11 @@
         "milk": "Молоко, сливочное масло, сыр",
         "wheat": "Пшеница (глютен)",
         "peanut": "Арахис",
-        "nuts": "Орехи (грецкие, миндаль и др.)",
+        "nuts": "Орехи (кешью, грецкие, миндаль и др.)",
         "sesame": "Кунжут",
         "soy": "Соя",
-        "alcohol": "Алкоголь (и в блюдах)"
+        "alcohol": "Алкоголь (и в блюдах)",
+        "halal": "Мясо не халяль, свиной жир, мясной бульон"
       },
       "h": {
         "hurt": "У меня болит здесь",

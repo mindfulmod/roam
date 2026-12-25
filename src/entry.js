@@ -16,7 +16,6 @@
 // for every passport (arrival forms, things to leave at home) and a link to their own government.
 
 const EN_CHECKED = 'Dec 2026';
-const EN_FOR = 'Canada';
 // What each kind of entry asks of you: a short label and its icon.
 const EN_NEED = {
   free: ['No visa', 'check'],
@@ -40,8 +39,6 @@ const EN_HOME_ADVICE = {
 const EN_ANY = 'https://www.iatatravelcentre.com/';
 const enAdvice = (home) => EN_HOME_ADVICE[home] || EN_ANY;
 
-// The traveller's home country. With no home set the card speaks to Canadian passports and says so.
-const enHome = () => (typeof budgetOrigin === 'function' && budgetOrigin()?.country) || EN_FOR;
 const enOurs = () => enHome() === EN_FOR;
 
 // "6 months after you leave", "Valid for your stay".

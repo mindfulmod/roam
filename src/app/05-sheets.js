@@ -47,6 +47,7 @@ function closeModal(how = '') {
   // The pages of a trip book are big: they go with their sheet (src/keepsake.js).
   if (typeof ksClose === 'function') ksClose();
   if (typeof pcClose === 'function') pcClose();
+  if (typeof fdClosed === 'function') setTimeout(fdClosed);
   // Closed by the person, the sheet folds away on its own while the page is already in use.
   const x = $('.modal-backdrop');
   if (x && how) sheetGone(x);
