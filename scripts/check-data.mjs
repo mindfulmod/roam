@@ -2295,7 +2295,10 @@ for (const id of meta.cityOrder) {
   for (const [k, x] of Object.entries(wh.trains)) {
     const w = `chair train ${k}`;
     if (!k.split('>').every((id) => meta.cityOrder.includes(id))) err(`${w}: from>to, our cities`);
-    if (!x.name || !(x.gate >= 15) || !x.rows?.length) err(`${w}: name, gate and rows`);
+    // No gate when the railway names no time: we don't make one up.
+    if (!x.name || (x.gate != null && !(x.gate >= 15)) || !x.rows?.length)
+      err(`${w}: name, rows, and a gate of 15 or more if known`);
+    if (x.book) page(x.book, w);
     page(x.url, w);
     phone(x.tel, w);
   }

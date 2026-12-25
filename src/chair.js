@@ -18,6 +18,12 @@
 
 const whHost = (url) => new URL(url).hostname.replace(/^www\./, '');
 const whTel = (t) => `<a class="wh-tel" href="tel:${t.replace(/\s/g, '')}">${esc(t)}</a>`;
+// The pages a train's rules came from. A railway with no number to ring from abroad has none here.
+const whPages = (t) =>
+  [t.book, t.url]
+    .filter(Boolean)
+    .map((u) => external(u, `${esc(whHost(u))} ↗`))
+    .join(' · ');
 const whRow = (ico, title, text) =>
   `<li>${icon(ico)}<span><b>${title}</b>${text ? `<small>${text}</small>` : ''}</span></li>`;
 
@@ -88,7 +94,13 @@ function whTodayHtml(c, i) {
   if (next?.to) {
     const t = CHAIR.trains[`${next.city.id}>${next.to.id}`];
     if (t)
-      rows.push(whRow('train', `${esc(t.name)} tomorrow`, `Ask for help today · ${whTel(t.tel)}`));
+      rows.push(
+        whRow(
+          'train',
+          `${esc(t.name)} tomorrow`,
+          t.tel ? `Ask for help today · ${whTel(t.tel)}` : 'Come early: staff bring the ramp',
+        ),
+      );
   }
   const left = list.length - 1 - i,
     fly = w?.fly;
@@ -112,8 +124,8 @@ function whMoveHtml(a, b) {
     row = t
       ? whRow(
           'wheel',
-          `Be there ${t.gate} min before, for the ramp`,
-          `${esc(t.name)} help · ${whTel(t.tel)}`,
+          t.gate ? `Be there ${t.gate} min before, for the ramp` : 'Come early, for the ramp',
+          t.tel ? `${esc(t.name)} help · ${whTel(t.tel)}` : `${esc(t.name)}: ask at the gates`,
         )
       : tvBy(a, b) === 'flight'
         ? whRow(
@@ -173,7 +185,7 @@ function whTrainRow() {
         t = known(l),
         road = `${esc(shortName(a))} → ${esc(shortName(b))}`;
       if (t)
-        return `<h4 class="mv-sub">${road} · ${esc(t.name)}</h4><ul class="wh-list">${t.rows.map(([i, x, y]) => whRow(i, esc(x), esc(y))).join('')}${whRow('phone', whTel(t.tel), external(t.url, `${esc(whHost(t.url))} ↗`))}</ul>`;
+        return `<h4 class="mv-sub">${road} · ${esc(t.name)}</h4><ul class="wh-list">${t.rows.map(([i, x, y]) => whRow(i, esc(x), esc(y))).join('')}${whRow(t.tel ? 'phone' : 'info', t.tel ? whTel(t.tel) : 'From the railway', whPages(t))}</ul>`;
       const h = [...new Set([a.country, b.country])].filter((k) => SENIOR.help[k] && !helps.has(k));
       h.forEach((k) => helps.add(k));
       return `<h4 class="mv-sub">${road}</h4><ul class="wh-list">${whRow('info', 'Not checked by us', 'Ask the railway for its wheelchair space before you buy')}${h
