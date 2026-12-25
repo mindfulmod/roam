@@ -46,7 +46,6 @@ const text = (page, sel) =>
   );
 const names = (page, id = 'whistler') =>
   page.evaluate((x) => citySchedule(C[x]).bins.map((b) => b.items.map((p) => p.id)), id);
-// British Columbia keeps summer time all year since 2026, so February is seven hours behind London.
 const NOW = '2026-12-25T10:00:00-05:00';
 
 test('asked for in one line: a plan with ski days, and no town that has no lifts', async () => {
@@ -147,6 +146,8 @@ test('one sheet: who skis, which days, and what is not confirmed', async () => {
   await done(july);
 });
 
+// Newer time zone data keeps British Columbia seven hours behind London all year, older data eight in
+// winter. The times below hold with either.
 test('Today: at the lifts before they open, together again, boots off', async () => {
   const am = await phone('2027-02-08T07:40:00-07:00');
   const card = await text(am, '.sw-today');
@@ -157,7 +158,7 @@ test('Today: at the lifts before they open, together again, boots off', async ()
   assert.match(await text(am, '.nu'), /8:45 am/);
   assert.match(await text(am, '.br'), /lift pass.*Helmet/);
   await done(am);
-  const eve = await phone('2027-02-08T17:40:00-07:00');
+  const eve = await phone('2027-02-08T18:30:00-07:00');
   assert.match(await text(eve, '.sw-today'), /Boots off.*Lifts again 9 am tomorrow/);
   await done(eve);
   // The easy day has no lifts on it.
