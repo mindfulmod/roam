@@ -36,10 +36,26 @@
       ],
       "places": {
         "copenhagen-tivoli-gardens": "Free under 3. Feed and change by the Rasmus Klump playground; strollers to rent at the Service Center.",
-        "copenhagen-rosenborg-castle": "Many stairs, no lift, and strollers wait at the entrance: bring a sling to carry the baby."
+        "copenhagen-rosenborg-castle": "Many stairs, no lift, and strollers wait at the entrance: bring a sling to carry the baby.",
+        "copenhagen-round-tower": "No lift, and stairs at the top. Strollers can wait by the ticket booth: bring a carrier.",
+        "copenhagen-canal-tour": "No strollers on board. Leave yours at the pier with a lock, and bring a carrier.",
+        "copenhagen-national-museum": "Leave your stroller inside the entrance and borrow one of theirs. There is a room to eat your own lunch.",
+        "copenhagen-den-bla-planet": "Free under 3. A small stroller goes round easily, a big pram less so.",
+        "copenhagen-botanical-garden": "The garden is easy with a stroller. The Palm House is too narrow for one.",
+        "copenhagen-louisiana": "Changing rooms in most wings, and strollers to borrow for a coin. A carrier is easier on busy days.",
+        "copenhagen-kings-garden": "Grass to crawl on, with a playground and toilets."
       },
-      "carrier": ["copenhagen-rosenborg-castle"],
-      "sources": ["https://denkongeligesamling.dk/en/rosenborg-castle/plan-your-visit/"]
+      "carrier": ["copenhagen-rosenborg-castle", "copenhagen-round-tower", "copenhagen-canal-tour"],
+      "sources": [
+        "https://denkongeligesamling.dk/en/rosenborg-castle/plan-your-visit/",
+        "https://www.rundetaarn.dk/en/visit-us/",
+        "https://www.stromma.com/en-dk/copenhagen/customer-service-contact/faq/",
+        "https://nationalmuseet.dk/en/information",
+        "https://denblaaplanet.dk/en/visit-us/practical-information/",
+        "https://snm.dk/en/plan-your-visit",
+        "https://louisiana.dk/en/plan-your-visit/families-and-children/",
+        "https://www.visitcopenhagen.com/copenhagen/planning/the-kings-garden-playground-gdk566087"
+      ]
     }
   }
 }
