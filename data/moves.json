@@ -2441,7 +2441,7 @@
       "seat": "both",
       "opens": "ex",
       "tip": "Check the village bus time first, then pick the train that meets it.",
-      "url": "https://www.japan-guide.com/e/e6096.html"
+      "url": "https://www.japan-guide.com/e/e6016.html"
     },
     "niseko|sapporo": {
       "by": "bus",
@@ -2454,7 +2454,7 @@
       "cost": [6000, 6000],
       "seat": "book",
       "opens": {
-        "text": "in autumn"
+        "text": "Seats go on sale in autumn"
       },
       "tip": "12 December to 22 March. In other months take the train by way of Otaru to Kutchan.",
       "url": "https://teikan.chuo-bus.co.jp/en/course/7768"
@@ -2470,6 +2470,21 @@
       "seat": "free",
       "tip": "Sit on the side of the peaks: they start after Hotaka.",
       "url": "https://www.japan-guide.com/e/e6090.html"
+    },
+    "niseko|tokyo": {
+      "by": "flight",
+      "line": "Flight to New Chitose, then ski bus",
+      "at": {
+        "niseko": "Hirafu Welcome Center",
+        "tokyo": "Haneda or Narita"
+      },
+      "min": [360, 450],
+      "seat": "book",
+      "opens": {
+        "text": "Seats go on sale in autumn"
+      },
+      "tip": "Pick the ski bus first, then a flight that lands two hours before it.",
+      "url": "https://teikan.chuo-bus.co.jp/en/course/7768"
     }
   },
   "nights": {

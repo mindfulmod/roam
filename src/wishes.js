@@ -215,7 +215,9 @@ function swAsk(q) {
   const t = ` ${q} `,
     gone = t.match(SW_ELSE)?.[1];
   if (!gone && !SW_WORD.test(t)) return null;
-  const ask = searchAsk(gone ? t.replace(SW_ELSE, ' ski ').trim() : q);
+  const ask = searchAsk(
+    gone ? `ski ${t.replace(SW_ELSE, ' ').replace(SW_WORD, ' ').trim()}`.trim() : q,
+  );
   if (!ask || !ask.ideas.includes('ski')) return null;
   const land = ask.country || ask.area,
     towns = (land ? cnCities(land) : []).filter((c) => ideaFits(c, 'ski', ask.month));

@@ -101,7 +101,13 @@ function swTracks(c, n) {
       mark: 'off',
       who: 'Off skis',
       say: p ? p.name : 'A slow day in town',
-      sub: p && (rdMust(p) || p.reservation === 'Recommended') ? 'Book it ahead' : '',
+      sub: !p
+        ? ''
+        : hav(c, p) > 25
+          ? 'A day out: back for dinner'
+          : rdMust(p) || p.reservation === 'Recommended'
+            ? 'Book it ahead'
+            : '',
       place: p,
     });
   }
