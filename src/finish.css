@@ -174,3 +174,31 @@
 .filtersheet .filter-actions {
   background: var(--paper);
 }
+
+/* Trip settings on a phone: a pick list as wide as the card, so no answer is cut off. */
+@media (max-width: 600px) {
+  .trip-settings .trip-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  .trip-settings .field {
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: none;
+  }
+  .trip-settings .field:has(#trip-date),
+  .trip-settings .field.smallfield {
+    grid-column: auto;
+    grid-row: 1;
+  }
+  .trip-settings .field:has(> .fd-set) {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.trip-settings .fd-set {
+  font-size: 13px;
+  color: var(--muted);
+}

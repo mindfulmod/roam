@@ -195,3 +195,25 @@ for (const colorScheme of ['light', 'dark'])
     }
     await page.close();
   });
+
+// Safari's engine never paints a drawing again once visibility has hidden it: every city after the
+// first rode past empty ground there. What the film puts away, it puts away with opacity.
+test('each city has its skyline when the film gets there, in Safari too', async () => {
+  const page = await openApp(browser, origin, { hash: STORY, motion: true });
+  await film(page);
+  const got = await page.evaluate(() => {
+    fmGo(false);
+    return FM.plan.runs.map((r) => {
+      fmSeek((r.a + r.b) / 2);
+      const strips = [...document.querySelectorAll('.fm-world > .skyline-strip')],
+        city = document.querySelectorAll('.fm-city')[r.i];
+      return [
+        getComputedStyle(city).opacity,
+        strips.filter((x) => getComputedStyle(x).visibility === 'hidden').length,
+      ];
+    });
+  });
+  assert.ok(got.length > 2);
+  for (const x of got) assert.deepEqual(x, ['1', 0]);
+  await page.close();
+});
