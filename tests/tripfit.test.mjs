@@ -109,10 +109,10 @@ test('sights short of a day are one row a city, skipped together', async () => {
 test('I have N days stops where the days can go, and the toast says what was set', async () => {
   const page = await at({ trip: ['nara'], days: { nara: 1 } });
   await openTile(page, 'pace');
-  for (let i = 0; i < 25; i++) await page.click('[data-action="tf-want"][data-dir="1"]');
-  assert.equal(await page.textContent('.tf-fit .ps-step b'), '21');
+  for (let i = 0; i < 63; i++) await page.click('[data-action="tf-want"][data-dir="1"]');
+  assert.equal(await page.textContent('.tf-fit .ps-step b'), '60');
   await page.click('[data-action="tf-fit"]');
-  assert.match(await page.textContent('.toast'), /21 days shared out/);
+  assert.match(await page.textContent('.toast'), /60 days shared out/);
 });
 
 test('gone once the trip starts', async () => {

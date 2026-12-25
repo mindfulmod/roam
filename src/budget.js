@@ -692,7 +692,9 @@ function tripPriceLinks() {
           ? priceBtn(flightsUrl(o.name, first.name, fly, end), 'Flights')
           : priceBtn(flightsUrl(o.name, first.name, fly), `Flight to ${esc(first.name)}`) +
             priceBtn(flightsUrl(last.name, o.name, end), 'Flight home');
+  // The part of a long trip that is still open has no nights to look up yet.
   const stays = ids
+    .slice(0, ltFirm() + 1)
     .map((id, i) => {
       const c = C[id],
         [inD, outD] = start ? stopNights(i, start) : [];
@@ -702,7 +704,7 @@ function tripPriceLinks() {
       );
     })
     .join('');
-  return `<div class="pricelinks trip"><span>Check real prices${start ? (lmClose() && gwLand() === null ? '<small>Flights this close can cost far more than our estimate</small>' : '') : '<small>Set a start date to fill in your dates</small>'}</span><div>${flights}${stays}</div></div>`;
+  return `<div class="pricelinks trip"><span>Check real prices${start ? (lmClose() && gwLand() === null ? '<small>Flights this close can cost far more than our estimate</small>' : '') : '<small>Set a start date to fill in your dates</small>'}</span><div>${flights}${ltFirm() >= LT_STOPS ? '' : stays}</div>${ltFirm() >= LT_STOPS ? `<details class="soft-fold"><summary>${dormBed() ? 'Hostels' : 'Hotels'}, city by city</summary><div class="lt-beds">${stays}</div></details>` : ''}</div>`;
 }
 const carWord = (people) => (carsFor(people) > 1 ? `${carsFor(people)} cars` : 'one car');
 // The Trip page as a checkout: every cost of the planned trip in one currency, with one total.
@@ -763,6 +765,7 @@ function tripCost() {
       last = i === ids.length,
       extra = last ? 0 : Number(S.extra[id]) || 0;
     lines.push({
+      id,
       head: `${esc(c.name)}${last ? ' again' : ''} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
     });
     const stay = own ? Array(2).fill(toUSD(own, c.currency) * n * nights) : x.parts.stay;
@@ -882,7 +885,7 @@ function tripReceipt() {
     l.head
       ? `<div class="rc-city">${l.head}</div>`
       : `<div class="rc-line ${l.cls}"><span>${l.label}<small>${l.sub}</small></span><b>${cash(style === 'comfort' ? l.r[1] : l.r[0])}</b></div>`;
-  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${styleWord()} · ${S.startDate ? 'priced for your dates' : budgetMonth() ? `priced for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">${icon('plane')} Add flights from your city</button>`}${lines.map(row).join('')}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}${
+  return `<div class="sidepanel receipt"><div class="rc-top"><h3>Trip cost</h3><button class="inline-link" data-action="bud-edit">Change</button></div><p class="rc-who">${o ? `From ${esc(o.name)} · ` : ''}${n} traveller${n > 1 ? 's' : ''} · ${styleWord()} · ${S.startDate ? 'priced for your dates' : budgetMonth() ? `priced for ${MONTHS_LONG[budgetMonth() - 1]}` : 'year-round average'}</p>${o ? '' : `<button class="btn light small" data-action="bud-edit">${icon('plane')} Add flights from your city</button>`}${ltReceipt(lines, row, (l) => l.r[style === 'comfort' ? 1 : 0])}<div class="rc-total"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p class="rc-sub">${n > 1 ? `About ${cash(est / n)} a person · ` : ''}${
     // The other end of the range, named: "range $1,550–$3,350" beside "≈ $1,550" read as if
     // the estimate could triple. It is the same trip with comfortable stays (or thrifty ones).
     style === 'comfort'
@@ -944,7 +947,10 @@ document.addEventListener('click', (e) => {
   } else if (a === 'bud-method') withTap(showBudgetMethod);
   else if (a === 'bud-citydays') {
     const id = t.dataset.id;
-    S.days[id] = Math.max(1, Math.min(21, (S.days[id] || C[id].days) + Number(t.dataset.dir)));
+    S.days[id] = Math.max(
+      1,
+      Math.min(DAYS_MAX, (S.days[id] || C[id].days) + Number(t.dataset.dir)),
+    );
     budgetChanged();
   } else if (a === 'trip-toggle' && t.closest('.budgetcard') && !inTrip(t.dataset.id))
     // Adding from a budget card keeps the trip length the estimate was shown for.

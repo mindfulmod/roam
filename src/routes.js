@@ -509,6 +509,11 @@ const ROUTES = {
     'buenos-aires 2 puerto-iguazu 1 rio-de-janeiro 2',
     'buenos-aires 3 puerto-iguazu 2 rio-de-janeiro 3',
     'lima 1 cusco 3 buenos-aires 2 puerto-iguazu 1 rio-de-janeiro 3',
+    // Months: overland where the bus is the way people go, a flight where it is a day and a night.
+    'lima 2 arequipa 3 cusco 5 puno 2 la-paz 3 uyuni 3 san-pedro-de-atacama 3 santiago 2',
+    'rio-de-janeiro 5 puerto-iguazu 2 buenos-aires 4 santiago 3 san-pedro-de-atacama 3 uyuni 3 la-paz 4 puno 2 cusco 6 lima 2 quito 3 cartagena 3 medellin 4 bogota 3',
+    // No Patagonia: from autumn its buses thin out and its inns shut. The Andes dry out instead.
+    'rio-de-janeiro 4 paraty 3 puerto-iguazu 2 buenos-aires 5 mendoza 3 santiago 3 san-pedro-de-atacama 4 uyuni 3 sucre 3 la-paz 4 puno 2 cusco 7 arequipa 4 lima 3 huaraz 3 cuenca 3 banos 3 quito 4 cartagena 4 medellin 4',
   ],
   'Central America': [
     'antigua-guatemala 2 lake-atitlan 2',
@@ -597,6 +602,18 @@ const ROUTE_SEASONS = {
   Australia: [
     [12, 1, 2, 3],
     ['sydney 4 hobart 2 melbourne 2', 'sydney 4 hobart 2 melbourne 3 adelaide 2'],
+  ],
+  // Three months from north to south reach Patagonia in its spring; from south to north they leave
+  // it in its summer and meet the Andes as they dry out.
+  'South America': [
+    [8, 9, 10],
+    [
+      'bogota 3 medellin 4 cartagena 4 quito 4 banos 3 cuenca 2 lima 3 arequipa 4 cusco 6 puno 2 la-paz 4 uyuni 3 san-pedro-de-atacama 4 santiago 3 bariloche 4 el-calafate 3 el-chalten 4 buenos-aires 5 puerto-iguazu 2 rio-de-janeiro 4',
+    ],
+    [11, 12, 1, 2],
+    [
+      'buenos-aires 5 ushuaia 3 puerto-natales 5 el-calafate 3 el-chalten 4 bariloche 4 pucon 3 santiago 3 san-pedro-de-atacama 4 uyuni 3 la-paz 4 puno 2 cusco 7 arequipa 4 lima 3 cuenca 3 quito 4 cartagena 4 medellin 4',
+    ],
   ],
   Chile: [[5, 6, 7, 8, 9], ['valparaiso 2 santiago 3 san-pedro-de-atacama 4 uyuni 2']],
   // Island hotels and ferries close; Zagreb and Ljubljana have the lights.
@@ -753,6 +770,7 @@ const REGION_ALIAS = {
 };
 // "Morocco 7 days in July" -> the line for that length and month, as [city, days] pairs.
 const ROUTE_LINES = {};
+const routeLen = (line) => (line.match(/\d+/g) || []).reduce((s, n) => s + Number(n) + 1, -1);
 function routeLine(name, days, month) {
   const read = (lines) =>
       (ROUTE_LINES[lines[0]] ??= lines.map((t) => {

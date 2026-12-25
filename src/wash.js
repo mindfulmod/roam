@@ -200,7 +200,7 @@ const cwDayWords = (days) =>
 
 // Ready to go: the wash days, each with how it works in that city.
 function cwReadyRow() {
-  const days = cwDays();
+  const days = cwDays().filter((d) => !ltOpenStop(d.c.id));
   if (!days.length) return null;
   const more = `<ul class="ez-rows cw-ready">${days
     .map(({ i, c }) => {

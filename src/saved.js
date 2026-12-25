@@ -259,7 +259,7 @@ function svMove(cid) {
   }
   const c = C[cid],
     mine = S.saved.filter((id) => validPlace(id) && P[id].cityId === cid),
-    route = S.trip.length ? tpTitle(S.trip.map((id) => shortName(C[id]))) : '';
+    route = S.trip.length ? clNames(S.trip) : '';
   const row = (to, pic, title, sub, done) =>
     `<li><button class="sv-to${done ? ' done' : ''}" data-action="sv-to" data-id="${cid}" data-to="${to}"${done ? ' disabled' : ''}><span class="sv-to-pic">${pic}</span><span class="sv-to-text"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span>${icon(done ? 'check' : 'plus')}</button></li>`;
   const rows = [

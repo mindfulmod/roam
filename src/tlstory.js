@@ -67,7 +67,9 @@ async function tlStoryBuild(r) {
   return (STORIES[id] = wuApply(
     {
       local: true,
-      title: cityIds.length ? names(cityIds.map((id) => shortName(C[id]))) : 'Your trip',
+      title:
+        ltName(cityIds) ||
+        (cityIds.length ? names(cityIds.map((id) => shortName(C[id]))) : 'Your trip'),
       blurb: 'Logged as it happened',
       cover: firstPhoto || firstPlace || '',
       country: [...new Set(cityIds.map((id) => C[id].country))].join(' and '),

@@ -113,6 +113,7 @@ function hnDreamPic() {
 function hnWhere(t, city) {
   const land = C[city].country,
     seen = t.plan === '#/trip' ? S.trip.filter(validCity) : [];
+  if (ltName(seen)) return ltName(seen);
   return seen.length > 1 && seen.every((id) => C[id].country === land)
     ? (/^United |^Netherlands|^Philippines|^Maldives|^Bahamas/.test(land) ? 'the ' : '') + land
     : shortName(C[city]);
