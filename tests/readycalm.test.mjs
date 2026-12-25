@@ -51,7 +51,9 @@ test('months ahead: three next steps, later by when, advice apart and uncounted'
   assert.equal(await p.locator(OUT).count(), 3);
   assert.ok((await p.locator('[data-keep="rd-later"] .rd-when').count()) >= 2);
   const tips = await heads(p, fold('tips'));
-  assert.ok(tips.includes('Body clock') && tips.includes('Holidays on your dates'), tips.join());
+  assert.ok(tips.includes('Body clock'), tips.join());
+  // No holiday and no closing day on these dates: no row to say so.
+  assert.ok(!tips.some((x) => /[Hh]oliday|Closing/.test(x)), tips.join());
   assert.equal(await p.locator(`${fold('tips')} .rd-tick`).count(), 0);
   // The ring counts exactly what can be ticked.
   const all = Number((await p.textContent('.rd-ring small')).slice(1));
