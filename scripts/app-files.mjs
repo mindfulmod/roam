@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FEATURE_FILES = [
   'src/kit.js',
   'src/mapmade.js',
+  'src/maproom.js',
   'src/budget.js',
   'src/theme.js',
   'src/share.js',
@@ -97,6 +98,7 @@ export const FEATURE_FILES = [
   'src/bigview.js',
   'src/hear.js',
   'src/calalert.js',
+  'src/calsheet.js',
   'src/keep.js',
   'src/homescreen.js',
   'src/advice.js',
@@ -217,6 +219,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/maproom.js',
   'src/homenow.js',
   'src/again.js',
   'src/guide.js',
@@ -287,6 +290,7 @@ export const TOWN_FILES = [
   'src/practical.js',
 ];
 export const OWN_FILES = [
+  'src/calsheet.js',
   'src/story.js',
   'src/social.js',
   'src/passport.js',

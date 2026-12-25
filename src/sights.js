@@ -1,5 +1,5 @@
 // Zoomed in on part of the world, each city stands on the map as the landmark it is known by, in the
-// window of its own stone (mmSights in src/mapmade.js asks for it). Part of the sky file, with the
+// window of its own stone (mmSights in src/maproom.js asks for it). Part of the sky file, with the
 // code that draws the landmarks (skDraw in src/skyline.js); their recipes are one file more.
 const MM_MOST = 28; // enough for a laptop's map, and still quick on a phone
 let mmMarks = null, // city id -> its landmark's recipe
@@ -25,10 +25,16 @@ function mmLandmark(id) {
 }
 function mmStand() {
   if (!mmMarks) return void mmLoad().then(() => mmMarks && mmSights());
-  // Your trip's own stones and names come first when it is drawn here.
+  // Your trip's own stones and names come first when it is drawn here, and nothing stands half under
+  // a button.
   const view = map.getBounds(),
     box = map.getContainer().getBoundingClientRect(),
-    trip = $$('#atlasmap .trip-pin:not(.mute) > *').map((el) => el.getBoundingClientRect()),
+    full = [
+      ...$$('#atlasmap :is(.trip-pin > b, .trip-pin:not(.mute) > span)').map((el) =>
+        el.getBoundingClientRect(),
+      ),
+      ...mmBars(map),
+    ],
     taken = [],
     keep = new Map();
   // Best known first; one that would cover another stays a dot.
@@ -41,7 +47,8 @@ function mmStand() {
       l = box.left + x,
       t = box.top + y;
     if (
-      trip.some((r) => l + 27 > r.left && l - 27 < r.right && t + 16 > r.top && t - 35 < r.bottom)
+      c.id !== focusedPin &&
+      full.some((r) => l + 27 > r.left && l - 27 < r.right && t + 16 > r.top && t - 35 < r.bottom)
     )
       continue;
     if (taken.some((t) => Math.abs(t.x - at.x) < 48 && Math.abs(t.y - at.y) < 52)) continue;
