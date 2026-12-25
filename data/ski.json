@@ -72,11 +72,12 @@
         "say": "A SkiBig3 ticket has all three areas and the bus from town.",
         "url": "https://skibig3.com/"
       },
-      "off": ["banff-banff-gondola", "banff-johnston-canyon", "banff-banff-upper-hot-springs"],
+      "off": ["banff-lake-louise", "banff-johnston-canyon", "banff-banff-upper-hot-springs"],
       "eve": ["banff-banff-upper-hot-springs", "banff-park-distillery"],
       "links": {
         "avalanche": "https://avalanche.ca/"
-      }
+      },
+      "easy": ["banff-banff-gondola"]
     },
     "mont-tremblant": {
       "place": "mont-tremblant-skiing",
@@ -121,16 +122,12 @@
         "label": "The railway station",
         "at": [46.0241, 7.748]
       },
-      "off": [
-        "zermatt-zer-gornergrat",
-        "zermatt-zer-museum",
-        "zermatt-zer-glacier",
-        "zermatt-zer-hinterdorf"
-      ],
+      "off": ["zermatt-zer-museum", "zermatt-zer-glacier", "zermatt-zer-hinterdorf"],
       "eve": ["zermatt-zer-raclette", "zermatt-zer-rosti", "zermatt-zer-wine"],
       "links": {
         "avalanche": "https://www.slf.ch/en/"
-      }
+      },
+      "easy": ["zermatt-zer-gornergrat"]
     },
     "chamonix": {
       "place": "chamonix-skiing",
@@ -152,16 +149,12 @@
         "label": "Place Balmat",
         "at": [45.9239, 6.8696]
       },
-      "off": [
-        "chamonix-cha-midi",
-        "chamonix-cha-merdeglace",
-        "chamonix-cha-centre",
-        "chamonix-cha-skyway"
-      ],
+      "off": ["chamonix-cha-merdeglace", "chamonix-cha-centre", "chamonix-cha-skyway"],
       "eve": ["chamonix-cha-tartiflette", "chamonix-cha-fondue"],
       "links": {
         "avalanche": "https://meteofrance.com/meteo-montagne"
-      }
+      },
+      "easy": ["chamonix-cha-midi"]
     },
     "lake-tahoe": {
       "place": "lake-tahoe-tah-ski",
