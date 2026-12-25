@@ -1,7 +1,6 @@
 /* What is picked shows at a glance (tests/picked.test.mjs). One look for every pick: solid orange
    with white words, or on a chart a framed column with its name spelt out, and the rest stepped back. */
 
-
 /* Picks that were only a pale tint wear the same solid orange as every chip and tab. */
 .cl-mode button.on,
 .cl-chip[data-action='cl-me'].on,
@@ -32,11 +31,6 @@
 }
 #atlasmap:has(.map-pin.focused) .map-pin:not(.focused) {
   opacity: 0.55;
-}
-.map-pin.focused,
-.map-pin.ph.focused {
-  outline: 3px solid var(--ink);
-  outline-offset: 1px;
 }
 
 /* Side by side: the picked month is ringed on each city's year. */

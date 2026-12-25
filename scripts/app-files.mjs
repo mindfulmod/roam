@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FEATURE_FILES = [
   'src/kit.js',
+  'src/mapmade.js',
   'src/budget.js',
   'src/theme.js',
   'src/share.js',
@@ -43,6 +44,7 @@ export const FEATURE_FILES = [
   'src/seasons.js',
   'src/skyline.js',
   'src/poster.js',
+  'src/sights.js',
   'src/posters.js',
   'src/year.js',
   'src/keepsake.js',
@@ -164,6 +166,7 @@ export const FEATURE_FILES = [
 // for the town file (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
+  'src/mapmade.js',
   'src/faces.js',
   'src/account.js',
   'src/triplog.js',

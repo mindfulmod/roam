@@ -172,9 +172,9 @@ function wsDraw(el) {
       interactive: false,
       icon: L.divIcon({
         className: '',
-        html: `<span class="ws-mine">${icon('heart')}</span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
+        html: `<span class="ws-mine">${mmStay()}</span>`,
+        iconSize: [38, 38],
+        iconAnchor: [19, 34],
       }),
     }).addTo(wsMap);
   wsMap.fitBounds(L.latLngBounds(pts), { padding: [18, 18], maxZoom: 15 });

@@ -231,12 +231,13 @@
   font: inherit;
 }
 .soc-pin {
+  box-sizing: border-box;
   width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--orange);
+  height: 25px;
+  padding-top: 2px;
+  border-radius: var(--r-stone);
+  background: var(--teal-fill);
   border: 2px solid #fff;
-  box-shadow: 0 1px 5px #0005;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -245,7 +246,7 @@
 }
 .soc-pin.dot {
   width: 14px;
-  height: 14px;
+  height: 15px;
   margin: 5px;
 }
 .soc-pmap .soc-pin.dot {

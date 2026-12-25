@@ -132,8 +132,7 @@ function socCardMap(el) {
   }).addTo(map);
   if (S.street && navigator.onLine) socTiles(map);
   const pts = spec.points.map((p) => [p.lat, p.lon]);
-  if (spec.line && pts.length > 1)
-    L.polyline(pts, { color: '#e7764b', weight: 3, opacity: 0.9, lineJoin: 'round' }).addTo(map);
+  if (spec.line && pts.length > 1) mmRoad(pts, { bend: 0.06 }).addTo(map);
   spec.points.forEach((p, i) =>
     L.marker([p.lat, p.lon], {
       interactive: false,

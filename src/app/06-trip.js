@@ -1024,42 +1024,10 @@ function initTripMap() {
   if (S.street && navigator.onLine) streetTiles().addTo(tripMap);
   const pts = S.trip.map((id) => [C[id].lat, C[id].lon]);
   if (pts.length > 1)
-    L.polyline(pts, { color: '#e7764b', weight: 3, dashArray: '7 7' }).addTo(tripMap);
-  S.trip.forEach((id, i) =>
-    L.marker(pts[i], {
-      icon: L.divIcon({
-        className: 'trip-pin',
-        html: `<b>${i + 1}</b><span>${esc(C[id].name)}</span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
-      }),
-      keyboard: false,
-    })
-      .on('click', () => (location.hash = '#/city/' + id))
-      .addTo(tripMap),
-  );
-  if (pts.length > 1) tripMap.fitBounds(pts, { padding: [46, 46], maxZoom: 7 });
+    tripMap.fitBounds(mmNear(pts), { padding: [46, 46], maxZoom: 7, animate: false });
   else tripMap.setView(pts[0], 6);
-  // A name that would run off the map's right edge goes on the other side of its pin, or above it
-  // when neither side has the room.
-  const flip = () => {
-    const box = tripMap?.getContainer();
-    if (!box) return;
-    const edge = box.getBoundingClientRect();
-    for (const el of box.querySelectorAll('.trip-pin')) {
-      const [pin, name] = el.children;
-      const at = pin.getBoundingClientRect(),
-        room = 10 + name.offsetWidth,
-        over = at.right + room > edge.right;
-      el.classList.toggle('flip', over && at.left - room >= edge.left);
-      el.classList.toggle('above', over && at.left - room < edge.left);
-    }
-  };
-  tripMap.on('moveend resize', flip);
-  setTimeout(() => {
-    tripMap?.invalidateSize();
-    flip();
-  }, 100);
+  mmTrip(tripMap, L.layerGroup().addTo(tripMap), S.trip, (id) => (location.hash = '#/city/' + id));
+  setTimeout(() => tripMap?.invalidateSize(), 100);
 }
 // The picker opens on what you already like (cities you looked at or saved places in), then a
 // part of the world at a time, so the first look is a few known faces, not 549 rows from Spain.

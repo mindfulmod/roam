@@ -408,13 +408,15 @@ test('before the trip: Log and Story say when they open and lead back to the pla
   );
   // The map shows the road ahead: the trip's cities, named, not an empty close-up.
   assert.ok((await page.$eval('#tl-map', (m) => m.offsetHeight)) > 150, 'the log map has a size');
-  // (A redraw fades the old names out over 200 ms, so wait for the one set.)
-  await page.waitForFunction(() => document.querySelectorAll('.tl-soon-tip').length === 3);
-  assert.deepEqual(await page.$$eval('.tl-soon-tip', (t) => t.map((x) => x.textContent)), [
-    'Tokyo',
-    'Kyoto',
-    'Paris',
-  ]);
+  // Seen from this far, Tokyo and Kyoto are too close to tell apart and share a stone.
+  await page.waitForFunction(() => document.querySelectorAll('.trip-pin').length === 2);
+  assert.deepEqual(
+    await page.$$eval('.trip-pin', (t) => t.map((x) => [...x.children].map((y) => y.textContent))),
+    [
+      ['1–2', 'Tokyo +1'],
+      ['3', 'Paris'],
+    ],
+  );
   assert.ok(await page.locator('.lg-head > p.muted[hidden]').count(), 'no "Tap I\'m here" yet');
   await go(page, '#/story/my-trip-next');
   await page.waitForSelector('.empty h1');

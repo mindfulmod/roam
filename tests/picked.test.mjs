@@ -66,7 +66,12 @@ test('the open place is the ringed pin on the map', async () => {
   await page.evaluate(() => showMapCard(mapOrder[14]));
   const pin = page.locator('.map-pin.focused');
   assert.equal(await pin.count(), 1);
-  assert.equal(await pin.evaluate((el) => getComputedStyle(el).outlineStyle), 'solid');
+  // Its stone is edged in ink, not the pale rim of the others.
+  const edge = (el) => getComputedStyle(el.querySelector('.mm-shape path')).stroke;
+  assert.notEqual(
+    await pin.evaluate(edge),
+    await page.locator('.map-pin:not(.focused)').first().evaluate(edge),
+  );
   await page.context().close();
 });
 
