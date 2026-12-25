@@ -40,7 +40,7 @@ function roFarWords(c) {
 }
 // Ready to go, under Flights: the hours by road before the flight home.
 function roFlyHomeHtml() {
-  const c = C[S.trip.at(-1)],
+  const c = tripEnd(),
     r = c && gwLand() === null ? lvRide(c) : null;
   if (!r || r.min[1] < RO_FAR) return '';
   // Bags in two hours before (three abroad), the road, and nobody up before seven.
