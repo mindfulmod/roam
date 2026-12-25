@@ -250,6 +250,16 @@
 .pl-faces.crowd {
   flex-wrap: wrap;
 }
+@media (max-width: 360px) {
+  /* A day and "10:20 AM" beside each other, whole. */
+  .cg-when {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 6px;
+  }
+  .cg-when input {
+    padding-inline: 7px;
+  }
+}
 .cg-when .mu-via {
   grid-column: 1 / -1;
   margin: 0;

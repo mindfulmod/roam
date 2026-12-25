@@ -7988,6 +7988,10 @@ a.srcchip:hover {
 .suggest strong {
   font-size: 15px;
 }
+/* A whole trip on offer: its dates and length are the point, so they are never cut. */
+.suggest [data-kind='soon'] :is(strong, small) {
+  white-space: normal;
+}
 .suggest small {
   font-size: 13px;
   color: var(--muted);

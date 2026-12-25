@@ -112,7 +112,7 @@ function arriveHtml(c, today = false) {
             ? 'From the airport to town'
             : 'From the airport or station to town';
   if (today)
-    return `<div class="ar-today">${S.kids === 'baby' ? `<div class="fd-actions">${kdBabyBtn(c, 'Stroller, taxi, sleep', true)}</div>` : ''}${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}</div>`;
+    return `<div class="ar-today">${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}</div>`;
   return `<section class="arrivecard" id="city-arrive" aria-labelledby="ar-h-${c.id}"><header class="ar-head"><span class="ar-badge" aria-hidden="true">${icon(badge)}</span><div><h3 id="ar-h-${c.id}">Getting in</h3><p>${from}</p></div></header>${hubs}${extras.length ? `<ul class="ar-tips">${extras.join('')}</ul>` : ''}${fine}</section>`;
 }
 const AR_CHECKED = 'Dec 2026';

@@ -180,7 +180,19 @@ html.tight details.daycard > summary.daytitle > .icon {
   grid-area: 1 / 2;
 }
 html.tight .daytitle .dt {
+  display: inline-block;
   white-space: normal;
+}
+/* A day and its time, or the trip's settings: one under the other, so a date is never cut. */
+html.tighter :is(.cg-when, .trip-settings .trip-controls) {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.tighter .trip-settings .field.field {
+  grid-area: auto / 1;
+}
+/* A city and its Door notes: the button goes under the name. */
+html.tight .rm-ready li {
+  flex-wrap: wrap;
 }
 /* What to bring: Have and Don't go under the thing they are about. */
 html.tight .br-row {
@@ -196,6 +208,7 @@ html.tight .br-ask {
 /* A time to fill in goes under its words. */
 html.tight .lv-fly {
   flex-wrap: wrap;
+  padding-block: 8px;
 }
 /* Next up: its words use the room that is left, and no more. */
 html.tight .nu-t {
