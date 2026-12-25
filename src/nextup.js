@@ -789,6 +789,7 @@ document.addEventListener('click', (e) => {
   const input = s && $(s.dataset.key);
   if (input) {
     input.scrollIntoView({ block: 'center' });
+    if (tapDone) return pikOpen(input);
     input.focus({ preventScroll: true });
     try {
       input.showPicker?.();
