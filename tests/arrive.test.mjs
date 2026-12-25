@@ -121,3 +121,14 @@ test('a card claims a check only for what was checked, and the way’s icon sits
   assert.ok(got.inside);
   await page.close();
 });
+
+test('a card with no fare we could confirm says so', async () => {
+  const page = await openApp(browser, origin, {
+    state: CAD,
+    hash: '#/city/kandy?tab=arrival&card=all',
+  });
+  await page.waitForSelector('.arrivecard');
+  assert.equal(await page.$('.arrivecard .ar-cost'), null);
+  assert.match(await page.textContent('.arrivecard .ar-fine'), /no fares: we could not confirm/);
+  assert.deepEqual(page.errors, []);
+});
