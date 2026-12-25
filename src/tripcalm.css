@@ -273,8 +273,8 @@ div.rd-row.tip {
 }
 .lt-end {
   flex: none;
-  max-width: 40%;
   text-align: right;
+  white-space: nowrap;
 }
 .lt-end b {
   font-size: 14px;
@@ -354,6 +354,7 @@ div.rd-row.tip {
 }
 .lt-sky {
   flex: none;
+  width: 18px;
 }
 .lt-sky .icon {
   width: 18px;

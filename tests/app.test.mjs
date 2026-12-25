@@ -1281,8 +1281,8 @@ test('a long trip reads well: short title, folded route, labels apart, long days
   await go(page, '#/story/my-trip');
   await page.waitForSelector('.st-citytip');
   await page.waitForTimeout(300);
-  // The cover names two cities and counts the rest, and stays inside the screen.
-  assert.equal(await page.innerText('.story-hero h1'), 'Tokyo, Nikko and 7 more');
+  // Nine cities are named by their country (ltName in src/kit.js), and the cover stays inside the screen.
+  assert.equal(await page.innerText('.story-hero h1'), 'Japan');
   assert.ok(
     await page.$eval('.story-hero', (el) => el.scrollWidth <= el.clientWidth),
     'the cover is wider than the screen',

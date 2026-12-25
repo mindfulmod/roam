@@ -225,7 +225,8 @@ function ltSkyHtml(ids) {
     if (s) days[s] = (days[s] || 0) + ltDays(id);
   }
   const [top] = Object.entries(days).sort((a, b) => b[1] - a[1]);
-  if (!top || top[1] * 2 < ids.reduce((n, id) => n + ltDays(id), 0)) return '';
+  if (!top || top[1] * 2 < ids.reduce((n, id) => n + ltDays(id), 0))
+    return '<span class="lt-sky"></span>';
   const [ico, say] = top[0].split(',');
   return `<span class="lt-sky ${ico}" title="${say}">${icon(ico)}<span class="sr-only">${say}</span></span>`;
 }
@@ -253,7 +254,7 @@ function ltRouteHtml() {
                 : ''),
           )
           .join('');
-      return `<details class="lt-land lt-fold${been ? ' been' : ''}${here ? ' here' : ''}${open ? ' open-road' : ''}" data-keep="land-${countrySlug(land)}-${n}"><summary><span class="lt-stone">${been ? icon('check') : landHtml([land])}</span><span class="lt-what"><b>${esc(land)}</b><small>${esc(ids.map((id) => shortName(C[id])).join(' · '))}</small></span><span class="lt-end"><b>${ltSpan(ids)} days</b><small>${esc(S.startDate ? ltWhen(ids[0], ids.at(-1)) : ltStops(ids.length))}</small></span>${been ? '' : ltSkyHtml(ids)}${icon('down')}</summary>${cards}</details>${firm === at - 1 && firm < S.trip.length - 1 ? '<p class="lt-open">Open from here</p>' : ''}`;
+      return `<details class="lt-land lt-fold${been ? ' been' : ''}${here ? ' here' : ''}${open ? ' open-road' : ''}" data-keep="land-${countrySlug(land)}-${n}"><summary><span class="lt-stone">${been ? icon('check') : landHtml([land])}</span><span class="lt-what"><b>${esc(land)}</b><small>${esc(ids.map((id) => shortName(C[id])).join(' · '))}</small></span><span class="lt-end"><b>${ltSpan(ids)} days</b><small>${esc(S.startDate ? ltWhen(ids[0], ids.at(-1)).replace('about ', '') : ltStops(ids.length))}</small></span>${been ? '' : ltSkyHtml(ids)}${icon('down')}</summary>${cards}</details>${firm === at - 1 && firm < S.trip.length - 1 ? '<p class="lt-open">Open from here</p>' : ''}`;
     })
     .join('')}</div>`;
 }
