@@ -235,9 +235,12 @@ function nuPick(dates, now = new Date()) {
     today = dates.today,
     d = list[tpDays(dates.first, today)];
   if (!d) return null;
+  if (cgBefore(dates)) return null;
   const mins = now.getHours() * 60 + now.getMinutes(),
     here = d.to || d.city,
-    been = nuBeen(today),
+    join = cgStep(dates, mins, here);
+  if (join) return join;
+  const been = nuBeen(today),
     items = d.items ? dyOrder(d, today) : [],
     stay = nuBed(today, d.city),
     last = nuPoint(items.findLast((p) => been.has(p.id))),

@@ -41,7 +41,31 @@ there is always a where and a when. While it lasts, on your own phone:
 "We're back together", from anyone, ends it. So does an hour past the meeting time, or removing the
 meeting point.
 
-Leaving the trip takes your energy answers, marks and where you said you were going; meeting points and money rows stay with
+## Coming and going
+
+`src/comego.js`, `supabase/migrations/20261225000100_come_and_go.sql`, tested in
+`supabase/tests/99_come_and_go.sql` and `tests/reunion.test.mjs`. On a big trip people land and
+leave on different days, and some come without a phone. Each of you says, once, on Together: the day
+(and time) you get there and go home, and how many grown-ups and children come with you.
+
+- **Only you say it, only travellers see it.** Children are a number, never a name or an age. It
+  goes with you when you leave the trip, and it is in your copy of your data.
+- **Your phone follows your own days.** Before you join, Home and Trip say when; the day itself
+  opens with your arrival, with what the others are doing below it. Your last day is your own
+  flight. After it, "You're home", while the others go on.
+- **The others** see "Elena joins today, 3:20 pm" on the day, and nothing else.
+- **Energy** is asked only of those there the whole day, so nobody waits for someone in the air.
+- **The log** marks a stop on a day you were away as "I wasn't there".
+
+**Heads, not phones.** `cgHeads` is you plus who you bring. A shared booking and a new row in Even up
+are divided by heads, so a house for ten is a tenth each even with seven phones. "Split it another
+way" gives anyone more or fewer shares (`trip_spends.shares`); you see your own part before adding.
+Still never who paid most, and no totals per person.
+
+**Many asking to join** are one card, "Yes to all 4", each named, with "One by one" under it. Every
+traveller still says yes first.
+
+Leaving the trip takes your energy answers, your days, marks and where you said you were going; meeting points and money rows stay with
 the group without your name, so the sums still hold.
 
 AM decided in November to leave expense splitting out. On 6 December, with research pointing at

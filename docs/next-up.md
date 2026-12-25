@@ -97,6 +97,9 @@ times can go into the phone's own calendar instead (`src/calalert.js`, docs/lock
 - days set by hand or shared are never changed. They say "This day holds more than fits";
 - once the trip has begun, the other days are not reshuffled.
 
+On a shared trip the first and last day are your own (`rdDates().last`, against `all` for the
+group's): see "Coming and going" in [group-ease.md](group-ease.md).
+
 ## What friends booked
 
 A booking in the group's plan that is ticked as booked counts on every phone it is for (`tkGroup`,

@@ -80,7 +80,8 @@ function feLandGuess(c, dates) {
 function feLeaving() {
   const dates = rdDates(),
     c = C[S.trip.at(-1)];
-  if (!dates || !c) return null;
+  // Going home before the others: the group's last day is not yours to trim.
+  if (!dates || !c || dates.last !== dates.all) return null;
   if (gwLand() !== null) {
     const at = lvFlyAt(dates.last) || tkAt('train', dates.last);
     return at ? { h: nuMins(at) / 60 - 0.75, at } : null;

@@ -122,7 +122,7 @@ function splHtml(plan) {
       validPlace(x.place)
         ? `<span class="spl-pic">${visualTag(x.place, '', true, true)}</span>`
         : `<span class="spl-pic ic">${icon('route')}</span>`,
-    quiet = plActive(plan)
+    quiet = cgHere(plan, s.day)
       .filter((t) => !splPick(s, t.id))
       .map((t) => t.id);
   return `<section class="spl" aria-label="Split up until ${esc(until)}"><h3>${icon('fork')} Split up until ${esc(until)}</h3><ul>${s.sides
@@ -234,6 +234,13 @@ function splAway(trip) {
   if (!plan || !log) return;
   const seen = new Set(tsStore().trips[trip]?.splSeen || []),
     ops = [];
+  // Days you weren't there at all (src/comego.js).
+  for (const r of log.stops) {
+    if (!r.by || r.by === me || seen.has(r.id) || !cgMissed(plan, me, r.day)) continue;
+    seen.add(r.id);
+    if (!log.absences.some((a) => a.stop === r.id && a.who === me))
+      ops.push({ k: 'away', stop: r.id });
+  }
   for (const s of plan.splits) {
     const m = plan.meets.find((x) => x.id === s.meet),
       mine = splPick(s, me);
@@ -251,7 +258,7 @@ function splAway(trip) {
   }
   if (!ops.length) return;
   tsEdit((d) => {
-    d.trips[trip].splSeen = [...seen].slice(-200);
+    d.trips[trip].splSeen = [...seen].slice(-600);
   });
   tsQueue(trip, ops);
 }

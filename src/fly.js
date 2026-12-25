@@ -162,7 +162,6 @@ function flTakeoff() {
 
 // "What you're owed": the Flight late, bag lost sheet (src/delay.js) for this flight.
 function flOwed(tab) {
-  if (typeof dlOpen !== 'function') return '';
   return `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="${tab}" data-from="${esc(flFrom)}" data-to="${esc(flCid)}" data-back="1">${icon('shield')} What you’re owed</button></div>`;
 }
 

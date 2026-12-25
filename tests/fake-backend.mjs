@@ -66,6 +66,8 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     splits = new Map(), // id -> { id, trip_id, meet_id, day, starts_at, otherwise, ended_at }
     sides = new Map(), // id -> { id, trip_id, split_id, label, place_id, position }
     picks = [], // { trip_id, split_id, account_id, state, side_id }
+    // Coming and going (supabase/migrations/20261225000100_come_and_go.sql).
+    parties = [], // { trip_id, account_id, arrives_on, arrives_at, leaves_on, leaves_at, adults, kids }
     offline = { on: false }, // while on, every call fails as if there were no signal
     lose = { n: 0, path: '', method: '' }; // the next n matching calls lose their answer
   const now = () => new Date(at()).toISOString();
@@ -346,7 +348,10 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
         const of = mine(energy).filter((e) => e.day === day),
           all = travellers
             .filter((x) => x.trip_id === trip && x.status === 'active')
-            .every((x) => of.some((e) => e.account_id === x.account_id));
+            .every(
+              (x) =>
+                of.some((e) => e.account_id === x.account_id) || awayOn(trip, x.account_id, day),
+            );
         return {
           day,
           answered: of.map((e) => e.account_id).sort(),
@@ -404,6 +409,18 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
             .filter((k) => k.split_id === s.id)
             .map((k) => ({ who: k.account_id, state: k.state, side: k.side_id || null })),
         })),
+      parties: mine(parties).map((x) => ({
+        who: x.account_id,
+        from: x.arrives_on,
+        from_at: hm(x.arrives_at),
+        to: x.leaves_on,
+        to_at: hm(x.leaves_at),
+        adults: x.adults,
+        kids: x.kids,
+      })),
+      shares: mine([...spends.values()])
+        .filter((x) => x.shares)
+        .map((x) => ({ spend: x.id, shares: x.shares })),
       booked: mine([...items.values()])
         .filter((i) => i.starts_at || i.who)
         .map((i) => ({ item: i.id, time: hm(i.starts_at), who: i.who || null })),
@@ -603,6 +620,27 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       planBump(e.trip_id);
       return [200, [e]];
     }
+    if (table === 'trip_parties') {
+      const x = { ...body },
+        have = parties.find(
+          (p) => p.trip_id === (x.trip_id || eq(q, 'trip_id')) && p.account_id === me,
+        );
+      if ((x.account_id || eq(q, 'account_id')) !== me)
+        return method === 'POST' ? refused(table) : [200, []];
+      if (x.arrives_on && x.leaves_on && x.arrives_on > x.leaves_on) return no('order');
+      if ((x.arrives_at && !x.arrives_on) || (x.leaves_at && !x.leaves_on)) return no('times');
+      if (method === 'POST') {
+        if (!traveller(me, x.trip_id)) return refused(table);
+        if (have) return dup();
+        parties.push(x);
+        planBump(x.trip_id);
+        return [201, null];
+      }
+      if (!have) return [200, []];
+      Object.assign(have, x);
+      planBump(have.trip_id);
+      return [200, [have]];
+    }
     if (table === 'trip_meets' && method === 'POST') {
       if (body.added_by !== me || !traveller(me, body.trip_id)) return refused(table);
       if (meets.has(body.id)) return dup();
@@ -688,6 +726,11 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       if (!ids.length || !ids.every(on) || new Set(ids).size !== ids.length)
         return no('A cost is shared by people on the trip, each once');
       if (!(body.amount > 0)) return no('amount');
+      if (
+        body.shares &&
+        (body.shares.length !== ids.length || body.shares.some((n) => !(n >= 1 && n <= 99)))
+      )
+        return no('shares');
       if (body.what === 'back' && (ids.length !== 1 || ids[0] === body.paid_by))
         return unplain(table, 'trip_spends_back');
       spends.set(body.id, { note: null, ...body, created_at: now() });
@@ -703,6 +746,12 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       return [200, [x]];
     }
     return null;
+  }
+  function awayOn(trip, id, day) {
+    const x = parties.find((p) => p.trip_id === trip && p.account_id === id);
+    return Boolean(
+      x && ((x.arrives_on && x.arrives_on >= day) || (x.leaves_on && x.leaves_on <= day)),
+    );
   }
   function makeTrip(title, starts, ends, who) {
     const id = randomUUID();
@@ -1976,6 +2025,7 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
     splits,
     sides,
     picks,
+    parties,
     marks,
     spends,
     days,

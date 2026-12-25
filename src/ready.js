@@ -100,7 +100,10 @@ function rdDates() {
     span = totalDays() + transferDays(),
     d = new Date(first + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + span - 1);
-  return { first, last: d.toISOString().slice(0, 10), span, today: tlToday() };
+  const all = d.toISOString().slice(0, 10),
+    // Going home before the others: your trip ends on your own last day (src/comego.js).
+    mine = cgEnd(first, all);
+  return { first, last: mine || all, all, span, today: tlToday() };
 }
 
 // Every day of the plan in order, as buildDaysHtml lays them out: city days, then a travel day
@@ -124,6 +127,11 @@ function rdDayListNow() {
     const l = leg(c, next);
     out.push(l.night ? { city: c, items: [], night: next, leg: l } : { city: c, to: next, leg: l });
   }
+  const dates = rdDates();
+  if (!dates || dates.last === dates.all) return out;
+  // Yours end sooner: the others may move on that day, you go home from here.
+  out.length = Math.min(out.length, tpDays(dates.first, dates.last) + 1);
+  if (out.at(-1).to || out.at(-1).night) out.push({ city: out.pop().city, items: [] });
   return out;
 }
 
@@ -605,13 +613,13 @@ function rdTodayHtml(dates) {
       go && !d.to
         ? `<p class="rd-line rd-next">${icon(tvIcon(c, go))}<span>Tomorrow: ${esc(tvMode(c, go))} to ${esc(go.name)}${next.to && tvFlyNote(c, go) ? `<br><small>${esc(tvFlyNote(c, go))}</small>` : ''}</span></p>${tvTomorrowHtml(c, go)}`
         : i === list.length - 2 && !d.to
-          ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
+          ? lvTomorrowHtml(list.at(-1).city, dates)
           : '';
   // Arriving somewhere new: the first day of the trip, or a flying travel day. A train day's own
   // road already says where it lands, so the airports would only be noise there.
   const road = d.to && tvShow(c, d.to),
     arrive =
-      (i === 0 || d.to) && !road && (here.arrive || here.arrival)
+      (i === 0 || d.to || cgJoins(dates)) && !road && (here.arrive || here.arrival)
         ? `<details class="rd-arrive"${here.arrive && new Date().getHours() < 17 ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
         : '';
   // What matters at this hour leads; the rest waits, folded, in "More for today".
@@ -621,7 +629,7 @@ function rdTodayHtml(dates) {
       ? { now: hmTodayHtml(here, i, dates.today), more: [] }
       : rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && d.items?.length ? cgTheirs(dates) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
   )}${geTodayHtml()}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${i === 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
@@ -794,7 +802,10 @@ function rdMoreHtml(more) {
 function rdCardHtml() {
   if (!S.trip.length) return '';
   const dates = rdDates();
-  if (dates && dates.today > dates.last) return '';
+  if (dates && dates.today > dates.last) return dates.today <= dates.all ? cgHomeHtml(dates) : '';
+  // The others are there and you are still on your way: what is left to get ready.
+  const wait = dates && dates.today >= dates.first && cgBefore(dates);
+  if (wait) return cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
   if (dates && dates.today >= dates.first) return rdTodayHtml(dates);
   return rdReadyHtml(dates);
 }
