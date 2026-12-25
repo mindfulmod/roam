@@ -173,7 +173,11 @@ function svBody() {
     byCity.get(x.cityId).push(x);
   }
   if (!list.length)
-    return `<div class="sv-none">${icon('search')}<p>Nothing saved fits these.</p><button class="btn light small" data-action="sv-clear">Show everything</button></div>`;
+    return stillNote(
+      'look',
+      'Nothing saved fits these.',
+      '<button class="btn light small" data-action="sv-clear">Show everything</button>',
+    );
   const draw = (ids) => ids.map((id) => svGroupHtml(id, byCity.get(id), all, groups)).join('');
   // Near me: closest first, trip or not.
   if (svNear && svHere) return draw([...byCity.keys()]);

@@ -51,6 +51,7 @@ function tripPayload() {
     s: S.saved.filter((id) => S.trip.includes(P[id]?.cityId)),
     sd: S.startDate || undefined,
     p: S.people > 1 ? S.people : undefined,
+    b: backOf(S) || undefined,
     pc: S.pace !== 'balanced' ? S.pace : undefined,
   };
 }
@@ -64,6 +65,7 @@ function cleanShared(x) {
     startDate: x.sd,
     people: x.p,
     pace: x.pc,
+    back: x.b,
   });
   if (!st.trip.length) throw Error('This trip link has no destinations');
   return st;
@@ -144,7 +146,7 @@ async function renderShared(code) {
   } catch (e) {
     sharedTrip = null;
     $('#app').innerHTML =
-      `<div class="wrap"><div class="empty drawn">${scene('lost')}<h2>This trip link doesn’t open.</h2><p>It may have been cut off when it was copied. Ask for the link again, or start your own trip.</p><a href="#/" class="btn">Start exploring ${icon('arrow')}</a></div>${footer()}</div>`;
+      `<div class="wrap">${stillBox('lost', 'This trip link doesn’t open.', 'Part of it was cut off. Ask for it again.', `<a href="#/" class="btn">Start exploring ${icon('arrow')}</a>`)}${footer()}</div>`;
     return;
   }
   // The places in the link are named by its own cities.
@@ -190,6 +192,7 @@ function sharedCost(st) {
     trip: S.trip,
     days: S.days,
     startDate: S.startDate,
+    back: S.back,
     people: S.people,
     lodging: S.lodging,
     extra: S.extra,
@@ -199,6 +202,7 @@ function sharedCost(st) {
       trip: st.trip,
       days: { ...S.days, ...st.days },
       startDate: st.startDate,
+      back: st.back,
       people: st.people,
       lodging: {},
       extra: {},
@@ -227,6 +231,7 @@ function takeSharedTrip(mode) {
   S.saved = [...new Set([...S.saved, ...st.saved])];
   if (!add) {
     S.startDate = st.startDate;
+    S.back = st.back;
     S.pace = st.pace;
     S.people = st.people;
     // Someone else's plan is a different trip from the one with friends yours was for.

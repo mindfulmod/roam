@@ -476,8 +476,8 @@ const ROUTES = {
   'Greek islands': [
     'naxos 2 santorini 2',
     'naxos 3 santorini 3',
-    'paros 2 naxos 3 santorini 3',
-    'paros 2 naxos 3 santorini 3 chania 3',
+    'athens 2 naxos 3 santorini 3',
+    'athens 2 paros 2 naxos 3 santorini 4',
   ],
   Scotland: [
     'edinburgh 3 inverness 1',

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FEATURE_FILES = [
   'src/kit.js',
+  'src/scenes.js',
   'src/mapmade.js',
   'src/maproom.js',
   'src/budget.js',
@@ -144,14 +145,18 @@ export const FEATURE_FILES = [
   'src/pack.js',
   'src/wx.js',
   'src/jetlag.js',
+  'src/jetlight.js',
   'src/crowd.js',
   'src/leave.js',
   'src/edges.js',
   'src/busy.js',
+  'src/workcard.js',
   'src/workdays.js',
   'src/moveday.js',
+  'src/boats.js',
   'src/roads.js',
   'src/fly.js',
+  'src/flyrow.js',
   'src/delay.js',
   'src/saved.js',
   'src/torn.js',
@@ -175,6 +180,7 @@ export const FEATURE_FILES = [
 // for the town file (heldTaps in src/app/01-core.js).
 export const CORE_FILES = [
   'src/kit.js',
+  'src/scenes.js',
   'src/foodfit.js',
   'src/mapmade.js',
   'src/faces.js',
@@ -202,7 +208,6 @@ export const CORE_FILES = [
   'src/legs.js',
   'src/sleep.js',
   'src/winter.js',
-  'src/winroads.js',
   'src/room.js',
   'src/spots.js',
   'src/away.js',
@@ -216,7 +221,6 @@ export const CORE_FILES = [
   'src/circuit.js',
   'src/drive.js',
   'src/gentle.js',
-  'src/money.js',
   'src/around.js',
   'src/jetlag.js',
   'src/crowd.js',
@@ -227,6 +231,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
   'src/again.js',
@@ -289,8 +294,12 @@ export const TOWN_FILES = [
   'src/connect.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/workcard.js',
   'src/wx.js',
-  'src/fly.js',
+  'src/money.js',
+  'src/flyrow.js',
+  'src/jetlight.js',
+  'src/winroads.js',
   'src/torn.js',
   'src/entry.js',
   'src/wherestay.js',
@@ -315,6 +324,7 @@ export const OWN_FILES = [
   'src/paper.js',
   'src/roadshut.js',
   'src/workdays.js',
+  'src/fly.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

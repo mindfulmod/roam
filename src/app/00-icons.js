@@ -386,49 +386,95 @@ function icon(name) {
   iconMasks();
   return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#ic-${k})">${v.d ? `<path class="ln" pathLength="1" d="${v.d}"/>` : ''}${v.a ? `<path class="la" pathLength="1" d="${v.a}"/>` : ''}</g>${v.n ? `<path class="ln" pathLength="1" d="${v.n}"/>` : ''}${v.m ? `<path class="lm" d="${v.m}"/>` : ''}${v.f ? `<path class="lf" d="${v.f}"/>` : ''}</svg>`;
 }
-// A small drawing for a page with nothing on it. 'lost': the road stops at a signpost whose arms say
-// nothing; it goes on in dots. 'quiet': the road runs on past a mast that sends no waves. In the
-// page's own colours, so it turns with the theme. The page for a wrong address (404.html) is made
-// with it too, by scripts/build.mjs.
-function scene(kind) {
-  const line = (d, w, c, more = '') => `<path d="${d}" stroke="${c}" stroke-width="${w}" ${more}/>`,
-    road = (d) =>
-      line(d, 17, 'var(--ink)') +
-      line(d, 5, 'var(--paper)') +
-      line(d, 2, 'var(--orange)', 'stroke-dasharray="12 10"'),
-    hill = (d, much) => `<path d="${d}" fill="var(--orange)" fill-opacity="${much}"/>`,
-    arm = (d, c) => `<path d="${d}" fill="${c}"/>`,
-    sun = (x, y) =>
-      `<path d="M${x - 24} ${y}a24 24 0 0 1 48 0Z" fill="var(--orange)"/>${line(`M${x - 22} ${y + 5}h44M${x - 17} ${y + 11}h34M${x - 10} ${y + 17}h20`, 3, 'var(--orange)')}`,
-    far =
-      hill('M0 162Q90 84 210 128T480 96V162Z', 0.16) +
-      hill('M0 162Q150 116 280 144T480 130V162Z', 0.2);
-  return `<svg class="scene" viewBox="0 0 480 180" fill="none" aria-hidden="true">${far}${
-    kind === 'quiet'
-      ? sun(112, 92) +
-        line('M330 160L350 58L370 160M337 126H363M333 143H367M342 100H358', 4.5, 'var(--ink)') +
-        `<circle cx="350" cy="50" r="7" fill="var(--orange)"/>` +
-        line(
-          'M328 66A27 27 0 0 1 328 34M372 66A27 27 0 0 0 372 34M311 79A49 49 0 0 1 311 21M389 79A49 49 0 0 0 389 21',
-          4,
-          'var(--ink)',
-          'stroke-linecap="round" stroke-dasharray="0.1 9" stroke-opacity=".6"',
-        ) +
-        road('M-6 162H486')
-      : sun(372, 84) +
-        line('M250 160V34', 7, 'var(--ink)') +
-        arm('M250 40H314L328 54L314 68H250Z', 'var(--orange)') +
-        arm('M250 74H190L176 88L190 102H250Z', 'var(--ink)') +
-        line('M262 54H304M198 88H240', 2, 'var(--paper)', 'stroke-dasharray="7 6"') +
-        road('M-6 162H276') +
-        line(
-          'M296 162H480',
-          6,
-          'var(--ink)',
-          'stroke-linecap="round" stroke-dasharray="0.1 20" stroke-opacity=".55"',
-        )
-  }</svg>`;
-}
+// Small drawings for quiet moments: nothing here yet, nothing found, no signal, a page that failed.
+// Two riders on a tandem run through them all. In the page's own colours, so they turn with the
+// theme. The four here may be needed before the rest of the code has come (the first is also on the
+// page for a wrong address, 404.html, made by scripts/build.mjs); src/scenes.js adds the others.
+const scLine = (d, w, c = 'var(--ink)', more = '') =>
+    `<path d="${d}" stroke="${c}" stroke-width="${w}" ${more}/>`,
+  scFill = (d, c = 'var(--orange)', much = 1) =>
+    `<path d="${d}" fill="${c}"${much < 1 ? ` fill-opacity="${much}"` : ''}/>`,
+  scDots = 'stroke-linecap="round" stroke-dasharray="0.1 9" stroke-opacity=".6"',
+  scRound = 'stroke-linecap="round" stroke-linejoin="round"',
+  scRoad = (d) =>
+    scLine(d, 17) +
+    scLine(d, 5, 'var(--paper)') +
+    scLine(d, 2, 'var(--orange)', 'stroke-dasharray="12 10"'),
+  scSun = (x, y) =>
+    scFill(`M${x - 24} ${y}a24 24 0 0 1 48 0Z`) +
+    scLine(
+      `M${x - 22} ${y + 5}h44M${x - 17} ${y + 11}h34M${x - 10} ${y + 17}h20`,
+      3,
+      'var(--orange)',
+    ),
+  scFar =
+    scFill('M0 162Q90 84 210 128T480 96V162Z', 'var(--orange)', 0.16) +
+    scFill('M0 162Q150 116 280 144T480 130V162Z', 'var(--orange)', 0.2),
+  // The tandem, standing at x, its wheels on y. `who`: with its two riders. `flat`: the front tyre
+  // has no air.
+  scBike = (x, y, { who = 0, flat = 0 } = {}) => {
+    const wheel = (cx) =>
+      `<g transform="translate(${cx} -17)"><g class="sc-wheel"><circle r="16" stroke="var(--ink)" stroke-width="3.5"/>${scLine('M0-14V14M-12-7L12 7M-12 7L12-7', 1, 'var(--ink)', 'stroke-opacity=".5"')}</g></g>`;
+    const rider = (dx, top) =>
+      `<g transform="translate(${dx} 0)">${scLine('M23-49L38-35L31-13', 5.5, 'var(--ink)', scRound)}${scLine('M23-51L33-73', 11, top, scRound)}${scLine('M34-71L45-60L57-56', 4.5, top, scRound)}<circle cx="39" cy="-88" r="7.5" fill="var(--ink)"/>${scLine('M30-90Q39-101 48-91', 4, top === 'var(--ink)' ? 'var(--orange)' : top, scRound)}</g>`;
+    return `<g transform="translate(${x} ${y})">${wheel(0)}${flat ? `<g transform="translate(92 -14)"><circle r="13" stroke="var(--ink)" stroke-width="3"/>${scLine('M-13 5Q-19 12-13 12.5H13Q19 12 13 5', 3.5, 'var(--ink)', scRound)}${scLine('M0-12V12M-10-6L10 6M-10 6L10-6', 1, 'var(--ink)', 'stroke-opacity=".5"')}</g>` : wheel(92)}${scLine('M0-17L24-42H54L82-46L58-15H30ZM24-42L30-15M54-42L30-15M54-42L58-15', 3.5, 'var(--orange)', 'stroke-linejoin="round"')}${scLine('M24-42L22-49M16-50H29M54-42L52-49M46-50H59M92-17L80-54L89-58M54-42L56-55L63-57', 3.5, 'var(--ink)', scRound)}${scLine('M30-15H58', 2)}${who ? rider(0, 'var(--ink)') + rider(30, 'var(--orange)') : ''}</g>`;
+  };
+const SCENES = {
+  // The road stops at a signpost whose arms say nothing; it goes on in dots.
+  lost: () =>
+    scFar +
+    scSun(372, 84) +
+    scLine('M250 160V34', 7) +
+    scFill('M250 40H314L328 54L314 68H250Z') +
+    scFill('M250 74H190L176 88L190 102H250Z', 'var(--ink)') +
+    scLine('M262 54H304M198 88H240', 2, 'var(--paper)', 'stroke-dasharray="7 6"') +
+    scBike(62, 154) +
+    scRoad('M-6 162H276') +
+    scLine(
+      'M296 162H480',
+      6,
+      'var(--ink)',
+      'stroke-linecap="round" stroke-dasharray="0.1 20" stroke-opacity=".55"',
+    ),
+  // A night out of reach: a lit tent, stars, and a mast far off that sends only dots.
+  quiet: () =>
+    scFar +
+    scFill('M402 26a22 22 0 1 0 22 28a18 18 0 0 1-22-28Z') +
+    `<g class="sc-stars">${scLine('M60 40v.1M118 22v.1M176 54v.1M236 20v.1M290 44v.1M352 16v.1M452 88v.1M28 78v.1', 5, 'var(--orange)', 'stroke-linecap="round"')}</g>` +
+    scLine('M318 140L330 74L342 140M321 122H339M325 100H335', 3.5) +
+    '<circle cx="330" cy="69" r="4.5" fill="var(--orange)"/>' +
+    scLine('M314 82A20 20 0 0 1 314 56M346 82A20 20 0 0 0 346 56', 3, 'var(--ink)', scDots) +
+    scFill('M150 154L206 78L262 154Z', 'var(--ink)') +
+    scFill('M188 154Q198 122 206 78Q214 122 224 154Z') +
+    scLine('M206 80L199 68M206 80L213 68M150 154L138 158M262 154L274 158', 3.5) +
+    scBike(28, 154) +
+    scRoad('M-6 162H486'),
+  // A flat tyre and a pump: it only needs a bit of air.
+  flat: () =>
+    scFar +
+    scSun(404, 78) +
+    scBike(120, 154, { flat: 1 }) +
+    scLine('M226 146Q252 118 270 146', 3) +
+    scLine('M270 150V104', 9, 'var(--orange)') +
+    scLine('M270 104V84M256 82H284M258 152H282', 5, 'var(--ink)', 'stroke-linecap="round"') +
+    scRoad('M-6 162H486'),
+  // On its way: the two of them ride past hills.
+  ride: () =>
+    scFar +
+    scSun(392, 72) +
+    `<g class="sc-ride">${scBike(170, 154, { who: 1 })}</g>` +
+    scLine('M96 112H134M78 130H122M104 94H128', 3, 'var(--ink)', scDots) +
+    scRoad('M-6 162H486'),
+};
+const scene = (kind, cls = '') =>
+  `<svg class="scene${cls && ' ' + cls}" viewBox="0 0 480 180" fill="none" aria-hidden="true">${(SCENES[kind] || SCENES.lost)()}</svg>`;
+// A whole page, or a box in one, with nothing on it: the drawing, a line or two, one next step.
+const stillBox = (kind, title, text = '', next = '', h = 'h1') =>
+  `<section class="empty drawn">${scene(kind)}<${h}>${title}</${h}>${text && `<p>${text}</p>`}${next}</section>`;
+const stillPage = (...what) => `<div class="wrap">${stillBox(...what)}</div>`;
+// The same inside a list that found nothing: smaller, no box.
+const stillNote = (kind, title, next = '', cls = '') =>
+  `<div class="still-note${cls && ' ' + cls}">${scene(kind)}<p>${title}</p>${next}</div>`;
 // Icons written into the page itself (the tab bar) are drawn the same way once the script runs.
 function iconFill(root = document) {
   root.querySelectorAll('svg[data-icon]').forEach((s) => (s.outerHTML = icon(s.dataset.icon)));

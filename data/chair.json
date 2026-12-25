@@ -1,6 +1,6 @@
 {
   "checked": "Dec 2026",
-  "note": "For a traveller who uses a wheelchair (src/chair.js). Only what the sight's, operator's or city's own page says, read in Dec 2026; it wins over data/access.json. level 2 step-free way in, 1 partly, 0 no way in without steps. `no` is what stays out of reach. `recheck`: a day by which a passing state has to be looked up again. Looked for and not confirmed, so not said: Buckingham Palace, the Montmartre funicular, the Luxembourg Gardens, La Boqueria.",
+  "note": "For a traveller who uses a wheelchair (src/chair.js). Only what the sight's, operator's or city's own page says, read in Dec 2026; it wins over data/access.json. level 2 step-free way in, 1 partly, 0 no way in without steps. `no` is what stays out of reach. `recheck`: a day by which a passing state has to be looked up again. Looked for and not confirmed, so not said: Buckingham Palace, the Montmartre funicular, the Luxembourg Gardens, La Boqueria, a lift at every BTS and Airport Rail Link station, which Bangkok buses have a ramp, a taxi in Istanbul to ride in the chair.",
   "places": {
     "london-tower-of-london": {
       "level": 1,
@@ -570,6 +570,90 @@
         "how": "The booking line for taxis that take a wheelchair"
       },
       "src": ["https://www.sydney.com/accessibility/getting-around-sydney"]
+    },
+    "bangkok": {
+      "air": [
+        "taxi",
+        "CABB taxi: it has a wheelchair ramp. Book before you fly. For the rail link, we couldn’t confirm the lifts",
+        "https://www.tagthai.com/shop/cabb-taxi"
+      ],
+      "ride": [
+        [
+          "lift",
+          "MRT subway: lifts, and staff help if you ask. BTS Skytrain: we couldn’t confirm a lift at every station"
+        ],
+        [
+          "bus",
+          "Don’t count on one: we found no official page that says which buses take a wheelchair"
+        ]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "CABB taxi",
+        "how": "It has a wheelchair ramp. Book in the CABB app, and ask first if your chair fits"
+      },
+      "src": [
+        "https://bemplc.co.th/HumanRights?lang=en",
+        "https://tourismthailand.org/Articles/plan-your-trip-facilities-for-disabled-travellers",
+        "https://donmueang.airportthai.co.th/service/airport-guide/detail/SpecialAssistanceFacilitiesandServices_DMK"
+      ]
+    },
+    "taipei": {
+      "air": [
+        "train",
+        "Airport MRT from Taoyuan: lifts at every station, and staff help you on and off",
+        "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/accessible.html"
+      ],
+      "ride": [
+        [
+          "lift",
+          "MRT: a lift at every station. On most lines, board by the first door of the front car"
+        ],
+        ["bus", "About 9 in 10 city buses have a low floor or a lift"]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Wheelchair taxi line",
+        "tel": "+886 2 412 8333",
+        "how": "You stay in the chair, with up to four others. Normal meter, day and night. Book ahead"
+      },
+      "src": [
+        "https://english.metro.taipei/cp.aspx?n=000B774E70F1D82B",
+        "https://english.dot.gov.taipei/News_Content.aspx?n=5B72B13533B7CAC1&s=4AAAA18639326864",
+        "https://www-ws.gov.taipei/001/Upload/367/relfile/46908/9463290/d2880875-601a-4121-80f4-8ab8005e2d8c.pdf"
+      ]
+    },
+    "istanbul": {
+      "air": [
+        "bus",
+        "From Istanbul Airport: Havaist has small buses for wheelchairs. Ask at its desk on floor -2, 1 hour before",
+        "https://www.istairport.com/en/flights/airport-guides/iga-cares-accessibility/accessibility/accessible-transportation"
+      ],
+      "ride": [
+        [
+          "lift",
+          "T1 tram: low floors, and ramps at the stops. Metro: lifts to the platform. Ask staff if one is broken"
+        ],
+        [
+          "bus",
+          "City buses take a wheelchair, the airport says. On the metrobus, look up your stop’s lift or ramp"
+        ]
+      ],
+      "by": "train",
+      "taxi": {
+        "name": "Istanbul Airport black taxi",
+        "tel": "+90 850 780 7734",
+        "how": "Ask for the seat that helps you in. In town, we couldn’t confirm a taxi you can ride in, in the chair"
+      },
+      "fly": {
+        "how": "Havaist’s wheelchair bus to Istanbul Airport: ask at least 6 h before",
+        "tel": "+90 850 888 3334",
+        "url": "https://www.istairport.com/en/flights/airport-guides/iga-cares-accessibility/accessibility/accessible-transportation"
+      },
+      "src": [
+        "https://metro.istanbul/en/content/accessibility-services",
+        "https://iett.istanbul/icerik/asansor-ve-Yuruyen-Merdiven"
+      ]
     }
   },
   "trains": {

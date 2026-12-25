@@ -286,3 +286,21 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 - Next up says "Work, until 5 pm". Work is never in the calendar file: it is in your own already.
 - What meetings need at the border is `work` in `data/entry.json` (`free` or `visa`), from
   travel.gc.ca, read for 12 countries in December 2026. Elsewhere the row links to the page.
+
+## Boats between islands
+
+`src/boats.js`, `data/moves.json`. The Greek islands first; any leg with `sail` gets the same.
+
+- **The day's boats** come from published timetables: `sail: {fromId: [[time, minutes, company, first day,
+last day, weekdays?]]}`. Boats that land in the small hours are left out. A tapped boat is kept as "My
+  boat" and the road counts with its own hours. Outside those dates the app says so; it never makes up a time.
+- **`season`** is the only stretch of the year a line runs (Mykonos to Naxos, Paros and Santorini).
+- **Wind**: Open-Meteo's daily highest wind at three points on the way over, from the day before. Force 7 says
+  fast boats may not sail, force 8 any boat. That line is our estimate: Greek sailing bans came with forecasts
+  of force 8 to 9 and no rule by ship is published, so the words stay "may".
+- **Back where you began** (`S.back`, `tripBack()`, `tripEnd()`): the last island has a move back to the first
+  city and a last day there (`back: true` in `rdDayList()`), two days in `transferDays()`. Anything that asks
+  "where does the trip end" uses `tripEnd()`, not `S.trip.at(-1)`. Asked once under the last island, not on
+  trips with friends.
+- **Every winter**: read next year's timetables on gtp.gr (`url` of each leg), Seajets and Blue Star, and
+  replace the `sail` rows. The 2027 ones end 31 October 2027. Fares are "from" prices of December 2026.

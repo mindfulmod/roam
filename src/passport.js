@@ -519,8 +519,12 @@ function renderPassport(id, params) {
   const w = pspWho(id);
   headerActive(id ? 'feed' : 'me');
   if (!w) {
-    $('#app').innerHTML =
-      `<div class="wrap"><section class="empty"><h1>This passport isn’t here.</h1><p class="muted">A passport is seen only by the person who carries it.</p><a class="btn" href="#/passport">Open yours</a></section></div>`;
+    $('#app').innerHTML = stillPage(
+      'gate',
+      'This passport isn’t here.',
+      'Only the person who carries it can see it.',
+      `<a class="btn" href="#/passport">Open yours</a>`,
+    );
     return;
   }
   const title = w.own

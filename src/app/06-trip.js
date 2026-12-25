@@ -262,7 +262,7 @@ function durationLabel(m) {
     : `${Math.round(m)} min`;
 }
 function transferDays() {
-  return Math.max(0, S.trip.length - 1);
+  return Math.max(0, S.trip.length - 1) + (tripBack() ? 2 : 0);
 }
 function totalDays() {
   return S.trip.reduce((s, id) => s + (S.days[id] || C[id].days), 0);
@@ -372,7 +372,7 @@ let dayMemo = null;
 function cityAuto(c, days, skip = new Set()) {
   if (!dayMemo) return cityAutoNow(c, days, skip);
   // Save up tries other dates and days while drawing, so those are part of what was asked.
-  const key = JSON.stringify([c.id, days, [...skip], S.startDate, S.trip, S.days]);
+  const key = JSON.stringify([c.id, days, [...skip], S.startDate, S.trip, S.days, S.back]);
   if (!dayMemo.has(key)) dayMemo.set(key, cityAutoNow(c, days, skip));
   const sch = dayMemo.get(key);
   return { ...sch, bins: sch.bins.map((b) => ({ ...b, items: [...b.items] })) };
@@ -748,7 +748,7 @@ function buildDaysHtml() {
       n++;
     }
     // A free day before a night ride shows what is left as pictures, on that day's own card.
-    const next = C[S.trip[ci + 1]],
+    const next = C[S.trip[ci + 1]] || tripBack(),
       l = next && leg(c, next),
       left = l?.night && n > past ? tvLeftHtml(sch) : '';
     if (sch.unplaced.length && !left)
@@ -778,6 +778,12 @@ function buildDaysHtml() {
       n++;
     }
   }
+  const back = tripBack();
+  if (back)
+    put(
+      n,
+      `<article class="daycard transferday bt-home"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Going home</h3><span>From ${esc(back.name)}</span></div>${start ? feHomeHtml() + tkDayHtml(isoDay(n)) : ''}</article>`,
+    );
   return (
     (gone
       ? `<details class="days-gone" data-keep="days-gone"><summary>${icon('check')}${past === 1 ? 'Day 1' : `Days 1 to ${past}`}${icon('down')}</summary>${gone}</details>`
@@ -794,6 +800,7 @@ function cityArrivalDate(id) {
   return d;
 }
 function intercityLink(a, b, l) {
+  if (tvBy(a, b) === 'ferry' && tvUrl(a, b)) return external(tvUrl(a, b), 'Boat times ↗');
   if (/flight|fly|air/i.test(l.mode) || (!l.known && l.distance > 850))
     return external(
       'https://www.google.com/search?q=' +
@@ -895,7 +902,7 @@ function tripCityCard(id, i) {
 // Before the trip the route comes first, then its days. On the trip it is the other way round:
 // what is left of the days, then the route and its settings, which are for changing the plan.
 function tripPlanTab(on = false) {
-  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdAny() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
+  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}${btBackHtml()}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdAny() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
       ['relaxed', 'Unhurried · aim for 5 hours'],
       ['balanced', 'Balanced · aim for 7 hours'],
       ['full', 'Full days · aim for 9 hours'],
@@ -1266,7 +1273,16 @@ function qpListHtml(c) {
   const all = qpPlaces(c),
     list = all.slice(0, qpShown);
   if (!all.length)
-    return `<p class="qp-empty">${qpQuery ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.` : qpFilter === 'saved' ? 'Nothing saved here yet. Tap a heart to add a place.' : 'No places of this kind here yet.'}</p>`;
+    return stillNote(
+      qpFilter === 'saved' && !qpQuery ? 'case' : 'look',
+      qpQuery
+        ? `Nothing in ${esc(c.name)} matches “${esc(qpQuery)}”.`
+        : qpFilter === 'saved'
+          ? 'Nothing saved here yet. Tap a heart to add a place.'
+          : 'No places of this kind here yet.',
+      '',
+      'qp-empty',
+    );
   return `<ul class="qp-list">${list.map(qpRow).join('')}</ul>${all.length > list.length ? `<button class="btn light qp-more" data-action="qp-more">Show ${Math.min(30, all.length - list.length)} more of ${all.length - list.length}</button>` : ''}`;
 }
 function qpSub(c) {

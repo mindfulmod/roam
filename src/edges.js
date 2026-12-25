@@ -81,7 +81,7 @@ function feLandGuess(c, dates) {
 // When you have to set off for home on the last day, in hours, or null with no time known.
 function feLeaving() {
   const dates = rdDates(),
-    c = C[S.trip.at(-1)];
+    c = tripEnd();
   // Going home before the others: the group's last day is not yours to trim.
   if (!dates || !c || dates.last !== dates.all) return null;
   if (gwLand() !== null) {
@@ -98,7 +98,7 @@ function feLeaving() {
 // day no flight touches.
 function feHours(c, n) {
   const first = c.id === S.trip[0],
-    last = c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
+    last = !tripBack() && c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
   const date = S.startDate && tpShift(tkFirstDay(c.id), n),
     busy = date ? bzOn(date) : null,
     off = !busy && Boolean(date) && bzCity(c);
@@ -311,7 +311,7 @@ const feTitle = (win) =>
 function feAsk(c, n, day) {
   if (!S.startDate) return '';
   const first = c.id === S.trip[0] && n === 0,
-    last = c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
+    last = !tripBack() && c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
   if ((!first && !last) || day.rite) return '';
   const land = gwLand() !== null,
     win = day.edge,
@@ -330,6 +330,11 @@ function feAsk(c, n, day) {
         ? `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} Start on ${feDay(tpShift(S.startDate, 1))}, when you land</button>`
         : '';
   return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}${move}</div>`;
+}
+// The day card for flying home from where the trip began (tripBack): the flight, and when to leave.
+function feHomeHtml() {
+  const l = feLeaving();
+  return `<div class="fe-ask"><div class="lv-inputs"><label class="lv-fly">${icon('plane')}My flight <input type="time" id="fe-home" data-edge="home" value="${esc(feHomeAt())}"></label></div>${l ? `<p class="fe-said">${esc(feLeaveWords(l))}.</p>` : ''}</div>`;
 }
 const feDay = (iso) =>
   dateGB(new Date(iso + 'T12:00:00Z'), { day: 'numeric', month: 'short', timeZone: 'UTC' });

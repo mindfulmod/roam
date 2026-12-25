@@ -475,8 +475,12 @@ function renderStory(id) {
     edDraft(id);
   const m = storyModel(id);
   if (!m) {
-    $('#app').innerHTML =
-      `<div class="wrap"><section class="empty"><h1>This story isn't here.</h1><p class="muted">The link may be old, or the story is no longer shared with you.</p><a class="btn" href="#/">Start exploring</a></section></div>`;
+    $('#app').innerHTML = stillPage(
+      'lost',
+      'This story isn’t here.',
+      'The link may be old, or it is no longer shared with you.',
+      `<a class="btn" href="#/">Start exploring</a>`,
+    );
     return;
   }
   // On a first visit the words of its cities may still be on their way (areas, local names). The

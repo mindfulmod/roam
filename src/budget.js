@@ -615,7 +615,7 @@ function renderBudgetResults() {
   const o = budgetOrigin(),
     b = B();
   if (!o) {
-    el.innerHTML = '<div class="no-results budget-empty">Pick where you leave from.</div>';
+    el.innerHTML = stillNote('start', 'Pick where you leave from.', '', 'budget-empty');
     return;
   }
   const all = budgetCosts(),
@@ -638,7 +638,7 @@ function renderBudgetResults() {
     `<p class="muted result-count"><strong>${fits.length ? `${fits.length} of ${all.length} places fit` : 'Nothing fits yet'}</strong> ${cash(budget)} from ${esc(o.name)} · ${who} · ${how}</p>` +
     (fits.length
       ? budGrid(fits, true)
-      : `<div class="no-results budget-empty"><h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>${stretch.length ? '' : `<div class="rowhead"><h2>Closest to it</h2></div>`}${budGrid(stretch.length ? [] : all.slice(0, 4))}`) +
+      : `<div class="no-results budget-empty">${scene('far')}<h3>Nothing fits ${cash(budget)} for ${b.days} days yet.</h3><p>${shorterHint(budget)}</p></div>${stretch.length ? '' : `<div class="rowhead"><h2>Closest to it</h2></div>`}${budGrid(stretch.length ? [] : all.slice(0, 4))}`) +
     (trips.length
       ? `<div class="rowhead"><h2>Ready-made trips that fit</h2></div><div class="hrow">${trips.map(templateTeaser).join('')}</div>`
       : '') +
@@ -768,7 +768,10 @@ function stopNights(i, start) {
     inD = addDays(start, before + aboard);
   return [
     inD,
-    addDays(inD, Math.max(1, stayNights(days[i] + (i ? 1 : 0), i === days.length - 1) - aboard)),
+    addDays(
+      inD,
+      Math.max(1, stayNights(days[i] + (i ? 1 : 0), i === days.length - 1 && !tripBack()) - aboard),
+    ),
   ];
 }
 function cityPriceLinks(c, days) {
@@ -789,7 +792,7 @@ function tripPriceLinks() {
     ids = S.trip;
   if (!ids.length) return '';
   const first = C[ids[0]],
-    last = C[ids.at(-1)],
+    last = tripEnd(),
     start = searchStart(ids[0]),
     end = start && addDays(start, stayNights(totalDays() + transferDays())),
     // Where every flight lands the next day, the search is for the day before (src/edges.js).
@@ -821,6 +824,9 @@ function tripCost() {
     n = S.people,
     style = B().style,
     ids = S.trip,
+    // Back in the first city for the flight home (tripBack): one more stop, for one night.
+    back = tripBack(),
+    stops = [...ids, ...(back ? [back.id] : [])],
     lines = [],
     // `part` names what the money is for, for what is paid when (src/saveup.js).
     add = (part, label, sub, r, cls = '') => {
@@ -836,15 +842,15 @@ function tripCost() {
   let total = [0, 0];
   const plus = (r) => (total = [total[0] + r[0], total[1] + r[1]]);
   const route = routeCost(
-    ids.map((id) => [id, S.days[id] || C[id].days]),
-    { people: n, o, month: (i) => tripMonth(ids[i]) },
+    stops.map((id, i) => [id, i < ids.length ? S.days[id] || C[id].days : 1]),
+    { people: n, o, month: (i) => tripMonth(ids[Math.min(i, ids.length - 1)]) },
   );
   if (o)
     plus(
       add(
         'travel',
-        nearHome(o, C[ids[0]]) && nearHome(o, C[ids.at(-1)]) ? 'Getting there' : 'Flights',
-        ids.length > 1 && ids[0] !== ids.at(-1)
+        nearHome(o, C[ids[0]]) && nearHome(o, tripEnd()) ? 'Getting there' : 'Flights',
+        ids[0] !== stops.at(-1)
           ? `${esc(o.name)} → ${esc(C[ids[0]].name)}, home from ${esc(C[ids.at(-1)].name)}`
           : `${esc(o.name)} ⇄ ${esc(C[ids[0]].name)}, ${route.own ? `${carWord(n)}, fuel and tolls` : 'round trip'}`,
         route.parts.travel,
@@ -856,19 +862,20 @@ function tripCost() {
       add(
         'hops',
         'Between cities',
-        `${ids.length - 1} hop${ids.length > 2 ? 's' : ''} by ${route.own ? 'car, fuel and tolls' : 'train, bus, boat or flight'}`,
+        `${stops.length - 1} hop${stops.length > 2 ? 's' : ''} by ${route.own ? 'car, fuel and tolls' : 'train, bus, boat or flight'}`,
         route.parts.hops,
         'big',
       ),
     );
-  ids.forEach((id, i) => {
+  stops.forEach((id, i) => {
     const c = C[id],
       x = route.cities[i],
       { nights } = x,
       own = Number(S.lodging[id]) || 0,
-      extra = Number(S.extra[id]) || 0;
+      last = i === ids.length,
+      extra = last ? 0 : Number(S.extra[id]) || 0;
     lines.push({
-      head: `${esc(c.name)} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
+      head: `${esc(c.name)}${last ? ' again' : ''} · ${nights} night${nights > 1 ? 's' : ''}${x.m ? ` · ${MONTHS[x.m - 1]}, ${SEASON_LABEL[x.season].toLowerCase()}` : ''}`,
     });
     const stay = own ? Array(2).fill(toUSD(own, c.currency) * n * nights) : x.parts.stay;
     plus(

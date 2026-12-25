@@ -417,7 +417,7 @@ function openViewer(id, start = 0, from) {
   x.innerHTML = `<div class="vw-top"><span class="vw-count" aria-live="polite"></span><span class="vw-title">${esc(name)}</span><div class="vw-tools"><button class="vw-btn" data-vw="zoom" aria-label="Zoom in" title="Zoom (Z)">${icon('zoomin')}</button><button class="vw-btn" data-vw="close" aria-label="Close photos" title="Close (Esc)">${icon('close')}</button></div></div><div class="vw-track">${items
     .map(
       (it, i) =>
-        `<div class="vw-slide" data-i="${i}"><img class="vw-img${it.vivid ? ' photo' : ''}" data-src="${esc(it.src)}" alt="${esc(it.alt)}" draggable="false" decoding="async" referrerpolicy="no-referrer"><span class="vw-miss">This photo needs an internet connection.</span></div>`,
+        `<div class="vw-slide" data-i="${i}"><img class="vw-img${it.vivid ? ' photo' : ''}" data-src="${esc(it.src)}" alt="${esc(it.alt)}" draggable="false" decoding="async" referrerpolicy="no-referrer"><span class="vw-miss">This photo needs a connection.</span></div>`,
     )
     .join(
       '',
@@ -477,7 +477,11 @@ function viewerImgFailed(img) {
   if (it?.g && img.dataset.tried !== 'orig') {
     img.dataset.tried = 'orig';
     img.src = commonsOriginal(it.g);
-  } else img.parentElement.classList.add('missing');
+  } else {
+    img.parentElement.classList.add('missing');
+    const said = img.parentElement.querySelector('.vw-miss');
+    if (!said.firstElementChild) said.insertAdjacentHTML('afterbegin', scene('photo'));
+  }
 }
 function viewerLoad(i) {
   const img = VW.x.querySelectorAll('.vw-img')[i];

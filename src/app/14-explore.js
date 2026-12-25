@@ -200,8 +200,7 @@ function renderBrowse() {
   const el = $('#browse-results');
   if (!el) return;
   if (!list.length) {
-    el.innerHTML =
-      '<div class="no-results">No matching destinations. Try a city, country or landmark.</div>';
+    el.innerHTML = stillNote('look', 'No matching destinations. Try a city, country or landmark.');
     return;
   }
   // Rows of cards while browsing everything; a full grid once the person narrows down.

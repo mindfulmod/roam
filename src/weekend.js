@@ -181,7 +181,7 @@ function renderWeekend(params) {
     head = `<div class="wrap gwpage"><div class="backline"><a href="#/">${icon('left')} Explore</a></div><h1>A weekend away</h1>${pill}`;
   if (!o) {
     $('#app').innerHTML =
-      `${head}<p class="muted gw-none">Pick your home city and the places close to it show up here.</p>${footer()}</div>`;
+      `${head}${stillNote('start', 'Pick your home city and the places close to it show up here.')}${footer()}</div>`;
     return;
   }
   const dates = gwDates(o, gwLen),
@@ -197,7 +197,10 @@ function renderWeekend(params) {
     }${gwGroup('ground', 'Close to home', ground, o, w)}${gwGroup('fly', ground.length ? 'A short flight' : 'A short flight away', fly, o, w)}${
       ground.length || fly.length
         ? ''
-        : `<p class="muted gw-none">Nothing in the guide is this close to ${esc(o.name)} yet.${gwLen < 4 ? ' Try a day more.' : ''}</p>`
+        : stillNote(
+            'far',
+            `Nothing in the guide is this close to ${esc(o.name)} yet.${gwLen < 4 ? ' Try a day more.' : ''}`,
+          )
     }<details class="gw-src"><summary>Where the times come from ${icon('down')}</summary><p>Driving: roads from © OpenStreetMap contributors, at careful speeds, so a little slower than your phone may say. Trains and ferries: usual times from the rail companies and booking sites, checked in December 2026. Flights: time in the air, worked out from the distance. Costs are for the stay, not the way there.</p></details>${footer()}</div>`;
   rowPickIntoView($('.gw-leaf.on'));
 }

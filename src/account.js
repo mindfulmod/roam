@@ -143,8 +143,12 @@ const acctEmailBox = (kind, next) =>
 const acctCodeBox = (f) =>
   `<form class="soc-set acct-form" data-acct-form="code" novalidate><p class="acct-sent">${icon('check')} Sent to <strong>${esc(f.email)}</strong></p><div class="field"><label for="acct-code">6-digit code <small>Works for 15 minutes</small></label><input id="acct-code" class="acct-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></div><p class="acct-problem" role="alert" hidden></p><button class="btn" type="submit">${f.invite ? 'Join' : 'Sign in'}</button><p class="acct-again">Not there? Check spam, or <button type="button" class="inline-link" data-action="acct-resend">send a new one</button>. <button type="button" class="inline-link" data-action="acct-restart">Use another email</button></p></form>`;
 function acctOff() {
-  $('#app').innerHTML =
-    `<div class="wrap"><div class="empty">${icon('friends')}<h1>Accounts are not switched on yet.</h1><p>The Feed, profiles and Account show a sample until they are.</p><a class="btn" href="#/feed">See the sample</a></div></div>`;
+  $('#app').innerHTML = stillPage(
+    'gate',
+    'Accounts are not switched on yet.',
+    'Until then, the Feed shows a sample.',
+    `<a class="btn" href="#/feed">See the sample</a>`,
+  );
 }
 function acctShowProblem(form, text) {
   const p = form?.querySelector('.acct-problem');
@@ -179,8 +183,12 @@ async function acctSendCode(form) {
       : now.getFullYear() - y - 1;
     if (age < 16) {
       acctFlowKeep(null);
-      $('#app').innerHTML =
-        `<div class="wrap"><div class="empty">${icon('info')}<h2>Tandem Roads is for people 16 and over.</h2><p>Nothing you typed has been kept or sent anywhere.</p><a class="btn" href="#/">Explore places</a></div></div>`;
+      $('#app').innerHTML = stillPage(
+        'gate',
+        'Tandem Roads is for people 16 and over.',
+        'Nothing you typed was kept or sent.',
+        `<a class="btn" href="#/">Explore places</a>`,
+      );
       return;
     }
     band = age >= 18 ? '18+' : '16-17';
@@ -308,16 +316,24 @@ function renderJoin(code, params) {
   document.title = 'Join · Tandem Roads';
   if (!BK.on) return acctOff();
   if (!acctInviteCode(code)) {
-    $('#app').innerHTML =
-      `<div class="wrap"><div class="empty drawn">${scene('lost')}<h2>This invite link is not complete.</h2><p>Part of it may have been cut off. Ask your friend to send it again.</p><a class="btn" href="#/">Explore places</a></div></div>`;
+    $('#app').innerHTML = stillPage(
+      'lost',
+      'This invite link is not complete.',
+      'Part of it was cut off. Ask your friend to send it again.',
+      `<a class="btn" href="#/">Explore places</a>`,
+    );
     return;
   }
   // Already signed in: ask first. Any page could send you here, and using a link makes whoever made
   // it your friend. The name in the link is only what the link says.
   if (bkSignedIn()) {
     const who = acctFromName(params?.get('from'));
-    $('#app').innerHTML =
-      `<div class="wrap"><div class="empty">${icon('friends')}<h2>Be friends on Tandem Roads?</h2><p>${who ? `This link says it is from <strong>${esc(who)}</strong>.` : 'A friend’s invite link.'} Only say yes if someone you know sent it to you.</p><div class="actions"><button class="btn" data-action="acct-use-invite" data-code="${esc(code)}">Yes, be friends</button><a class="btn light" href="#/feed">Not now</a></div></div></div>`;
+    $('#app').innerHTML = stillPage(
+      'post',
+      'Be friends on Tandem Roads?',
+      `${who ? `This link says it is from <strong>${esc(who)}</strong>.` : 'A friend’s invite link.'} Only say yes if someone you know sent it to you.`,
+      `<div class="actions"><button class="btn" data-action="acct-use-invite" data-code="${esc(code)}">Yes, be friends</button><a class="btn light" href="#/feed">Not now</a></div>`,
+    );
     return;
   }
   const f = acctFlow(),
@@ -402,7 +418,7 @@ function acctFeed() {
       ) +
       // Trip invites and suggestions (tlgroup.js) arrive on their own, so their box is always here.
       `<div class="soc-rail"><section class="soc-needs" aria-label="Needs you" ${needs.length || tsNeedCount() ? '' : 'hidden'}><div class="soc-sechead"><h2>Needs you</h2></div><div class="soc-needlist">${needs.map(acctNeedHtml).join('')}<div id="tg-needs">${tgNeedsHtml()}</div></div></section></div>` +
-      `<section class="soc-stream" aria-label="From your friends"><div id="vw-feed">${vwFeedHtml()}</div><div class="soc-none" ${vwSeen().length ? 'hidden' : ''}><p class="soc-calm">${friends.length ? 'Nothing from friends yet. Shared trips show up here.' : 'No friends here yet. Send an invite link.'}</p>${socExamplePost()}</div></section>` +
+      `<section class="soc-stream" aria-label="From your friends"><div id="vw-feed">${vwFeedHtml()}</div><div class="soc-none" ${vwSeen().length ? 'hidden' : ''}>${stillNote('post', friends.length ? 'Nothing from friends yet. Shared trips show up here.' : 'No friends here yet. Send an invite link.')}${socExamplePost()}</div></section>` +
       // With nothing from friends yet, the line above already says so: the end keeps only its buttons.
       `<section class="soc-end${vwSeen().length ? '' : ' bare'}">${icon('check')}<h2>You’re all caught up</h2><div class="soc-need-acts"><a class="btn" href="#/">Explore places</a><button class="btn ghost" data-action="acct-invite">Invite a friend</button></div></section>` +
       footer() +
@@ -432,7 +448,12 @@ function acctHeader() {
   });
 }
 function acctNotMember() {
-  return `<div class="wrap"><div class="empty">${icon('link')}<h2>You are signed in, but not a member yet.</h2><p>To join, open the invite link a friend sent you on this device. If it has expired, ask them for a new one.</p><button class="btn ghost" data-action="acct-signout">Sign out</button></div></div>`;
+  return stillPage(
+    'gate',
+    'You are signed in, but not a member yet.',
+    'Open your friend’s invite link on this device. Too old? Ask them for a new one.',
+    `<button class="btn ghost" data-action="acct-signout">Sign out</button>`,
+  );
 }
 
 // ---------------------------------------------------------------- profiles
@@ -480,7 +501,12 @@ function acctProfile(id) {
   );
 }
 const acctNoProfile = () =>
-  `<div class="wrap"><div class="empty">${icon('friends')}<h2>This profile isn’t available.</h2><p>Profiles are seen only by friends and by people who share a trip.</p><a class="btn" href="#/feed">Back to the feed</a></div></div>`;
+  stillPage(
+    'gate',
+    'This profile isn’t available.',
+    'Only friends and people who share a trip can see it.',
+    `<a class="btn" href="#/feed">Back to the feed</a>`,
+  );
 function acctProfileHtml(p, rel, a) {
   const acts = {
     self: `<a class="btn small" href="#/account">${icon('pencil')} Edit profile</a><button class="btn small ghost" data-action="acct-invite">${icon('plus')} Invite a friend</button>`,
