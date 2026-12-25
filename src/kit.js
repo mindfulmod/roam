@@ -226,5 +226,5 @@ const enHome = () => (typeof budgetOrigin === 'function' && budgetOrigin()?.coun
 function gwLand() {
   const o = budgetOrigin(),
     way = nearHome(o, C[S.trip[0]]);
-  return way && nearHome(o, C[S.trip.at(-1)]) ? way.by : null;
+  return way && nearHome(o, tripEnd()) ? way.by : null;
 }

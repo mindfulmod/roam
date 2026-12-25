@@ -22,6 +22,12 @@ function psSteps() {
     trains = S.trip
       .slice(1)
       .some((id, i) => /train|rail|shinkansen|bus|ferry/i.test(leg(C[S.trip[i]], C[id]).mode)),
+    // On the water all the way, or only some of it.
+    boats = S.trip
+      .slice(1)
+      .map((id, i) => tvBy(C[S.trip[i]], C[id]) === 'ferry')
+      .reduce((n, x) => n + x, 0),
+    ground = !boats ? 'Trains' : boats === S.trip.length - 1 ? 'Boats' : 'Boats and trains',
     // Small planes between safari camps are booked with the camp, and far ahead (src/safari.js).
     planes = rides.planes,
     way = gwRow(),
@@ -45,8 +51,8 @@ function psSteps() {
       ],
       (trains || planes > 0) && [
         'pl-trains',
-        planes ? 'plane' : 'train',
-        planes ? (trains ? 'Flights and buses between' : 'Flights between') : 'Trains',
+        planes ? 'plane' : ground === 'Boats' ? 'ship' : 'train',
+        planes ? (trains ? 'Flights and buses between' : 'Flights between') : ground,
         'A few weeks before',
         rides.all > 0 && rides.held === rides.all,
         rides.held &&
@@ -97,8 +103,8 @@ function psPanel(st) {
         }</li>`;
       })
       .join('');
-    const move = transferDays();
-    return `<ul class="ps-days">${rows}</ul><p class="ps-line">${icon('route')}${totalDays() + move} days${move ? ` · ${move} on the move` : ''}</p><button class="btn small" data-action="ps-ok" data-id="pl-days">${icon('check')} Looks good</button>`;
+    const move = transferDays() - (tripBack() ? 1 : 0);
+    return `<ul class="ps-days">${rows}</ul><p class="ps-line">${icon('route')}${totalDays() + transferDays()} days${move ? ` · ${move} on the move` : ''}</p><button class="btn small" data-action="ps-ok" data-id="pl-days">${icon('check')} Looks good</button>`;
   }
   if (st.key === 'dates') return psDatesHtml();
   const from = budgetOrigin()?.name,
