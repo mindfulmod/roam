@@ -145,6 +145,10 @@
 }
 
 /* The leaf: punched along the top where it hangs, with the leaves behind it showing below. */
+/* A leaf being turned comes nearer and so wider than the screen: the page must not slide with it. */
+.cl-page {
+  overflow-x: clip;
+}
 .cl-stack {
   position: relative;
   perspective: 1500px;
