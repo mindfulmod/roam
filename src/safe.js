@@ -43,7 +43,8 @@ function safeHtml(c) {
 // evening a one-tap way back to the stay.
 function sfTodayHtml(c, now = new Date()) {
   const s = c.safe;
-  if (!s) return '';
+  // On safari the rule after dark is another one (src/safari.js).
+  if (!s || c.safari) return '';
   const st = S.stays[c.id],
     late = now.getHours() >= 16,
     home =

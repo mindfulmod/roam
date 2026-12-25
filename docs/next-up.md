@@ -219,3 +219,20 @@ changes which ways in and rides are used, not how full a day is.
 - **Wrong mapper records**: a name can match the station next door. `scripts/fetch-access.mjs` drops those
   (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
   Anything left goes in `fix` as `null`.
+
+## Safari parks and small planes
+
+Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` in the built city).
+
+- **The day**: out at dawn, back for lunch, out again before dusk. No walks between places, no car app, no
+  restaurants, no "What now?" stops nearby. After dark Today says to wait for a guide.
+- **In season only**: `months` lists what happens in some months (the river crossings, July to October). The
+  day plan leaves it out in the others, unless it was saved by hand. `treats` (balloons) are never put in a
+  plan unasked.
+- **Small planes** (a leg in `data/moves.json` with `mode: "flight"`): `ride` is minutes to where it leaves,
+  `gate` how early to be there (both can differ by end), `kg` the bag limit with the hand bag counted, `rough`
+  marks times that change by the day. A flight ticket for that day sets its hours. Bring then asks for a soft
+  bag, and a passport when the leg crosses a border.
+- **Insurance a country sells** (`cover` in `data/entry.json`): Tanzania sells it on two sites, by where you
+  land first. It is always a thing to do, never a tip.
+- **Look again every year**: park fees, bag limits, the insurance price and both sites.

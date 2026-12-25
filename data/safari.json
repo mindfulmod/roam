@@ -1,0 +1,20 @@
+{
+  "about": "Safari parks (src/safari.js): the camp or a guide drives you, out at dawn and again before dusk, and nobody walks alone. cities{id:{jeep:[lo,hi] US$ a day for one vehicle with its driver-guide (up to six of you), fee?: [12 numbers] US$ a person a day by month where the daily fee in data/day-costs.json is only the year's average, src}}. months{item id:[months it happens in]}: the day plan leaves it out in the others. treats[item id]: dear extras people book on purpose, never put in a plan by itself. Vehicle prices are typical ones for Tanzania (US$250-350, Dec 2026), used for the Mara too: an estimate.",
+  "checked": "Dec 2026",
+  "cities": {
+    "maasai-mara": {
+      "jeep": [250, 350],
+      "fee": [100, 100, 100, 100, 100, 100, 200, 200, 200, 200, 200, 200],
+      "src": "https://marareserve.org/entry-fees/"
+    },
+    "serengeti": {
+      "jeep": [250, 350],
+      "src": "https://ellamckendrick.com/tanzania-safari-cost/"
+    }
+  },
+  "months": {
+    "maasai-mara-mar-crossing": [7, 8, 9, 10],
+    "serengeti-ser-mara-river": [7, 8, 9, 10]
+  },
+  "treats": ["maasai-mara-mar-balloon", "serengeti-ser-balloon"]
+}

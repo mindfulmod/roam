@@ -261,7 +261,8 @@ function flReadyRow() {
 // Today: a button on the first day (landing) and on a flying travel day (leaving).
 function flTodayButton(d, i) {
   const fly = d.to && /flight|plane/i.test(d.leg?.mode || '');
-  if (!(i === 0 && !d.to) && !fly) return '';
+  // A small plane from an airstrip has no airport steps: the travel day says it all.
+  if ((!(i === 0 && !d.to) && !fly) || (d.to && tvLeg(d.city, d.to)?.kg)) return '';
   const c = d.to || d.city;
   if (i === 0 && !d.to && (c.country === enHome() || gwLand() !== null)) return '';
   const side = fly ? 'out' : 'in',

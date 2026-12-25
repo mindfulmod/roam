@@ -92,6 +92,8 @@ function mvPlaceHtml(p) {
 // One leg: walk minutes, or a rough ride time by transit, your own car, or a taxi where transit is
 // thin. Out of town the road opens up.
 function mvLeg(a, b, c) {
+  // On safari nobody walks or drives alone: the guide has the car at your tent (src/safari.js).
+  if (c?.safari) return { by: 'car', min: 0, mode: 'driving', words: 'With your guide, from camp' };
   const km = hav(a, b),
     set = mvReach(b, km) || mvReach(a, km),
     walk = Math.max(1, Math.round((km * 1.25 * 60) / 4.5));
@@ -145,6 +147,7 @@ function mvLegHtml(a, b, c) {
 
 // Today's stops with the legs between them, starting from the stay when it is on the map.
 function mvStopsHtml(c, items, stopHtml) {
+  if (c.safari) return items.map(stopHtml).join('');
   const st = S.stays[c.id],
     from = st && Number.isFinite(st.lat) ? { ...st, name: 'Your stay' } : null;
   let prev = from,
@@ -172,7 +175,7 @@ const mvLast = (t) =>
 // The line under Today's stops: how to pay and when the last ride goes, a tap to the full card.
 function mvTodayHtml(c) {
   const a = c.around;
-  if (!a) return '';
+  if (!a || c.safari) return '';
   const pay = a.pay.find(([k]) => k !== 'no');
   return `<button type="button" class="mv-today" data-action="qg-jump" data-id="${c.id}" data-key="around" aria-label="Getting around ${esc(c.name)}">${pay ? `<span>${icon(MV_PAY_ICON[pay[0]] || 'card')}${esc(pay[1])}</span>` : ''}${a.last ? `<span>${icon('moon')}${esc(mvLast(a.last))}</span>` : ''}${icon('arrow')}</button>`;
 }

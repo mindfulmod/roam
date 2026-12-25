@@ -70,7 +70,7 @@ function duskTodayHtml(c, d, date) {
   const rise = duskLate(c, date);
   if (rise != null)
     return `<div class="rd-line tp-today dusk-today">${icon('sun')}<span><b>Light from ${esc(slClock(rise, true))}</b><small>Sunset ${esc(slClock(t.set, true))}</small></span></div>`;
-  const trail = duskTrail(d?.items),
+  const trail = c.safari ? null : duskTrail(d?.items),
     spot = duskSpot(c);
   const small = trail
     ? `Back from ${trail.name} by ${slClock(t.set - 60, true)}`
