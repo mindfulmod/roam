@@ -121,8 +121,12 @@ function pbPaperHtml() {
   return `<div class="pb-paper"><header class="pb-top">${ppHead()}${ppRoad}<h2>If my phone is lost</h2><p class="pb-noprint">Print it, or save it as a PDF and email it to yourself. Keep the paper apart from your phone.</p></header><h3>Where I sleep</h3><ul class="pb-cities">${cities}</ul><h3>Help numbers</h3><ul class="pb-calls">${calls}${insurer}${gac}</ul>${ins?.phone ? '' : pbBlank('Insurer’s 24/7 number')}${pbBlank('Someone at home')}${pbBlank('My bank’s lost card line')}${pbBlank('Passport number')}<ol class="pb-steps"><li>Lock it: icloud.com/find or google.com/android/find, from any computer.</li><li>Call your bank, then your phone company to block the SIM.</li><li>A police report helps with insurance.</li></ol><div class="fd-actions pb-noprint"><button type="button" class="btn" data-action="pb-print">${icon('print')} Print or save as PDF</button></div>${ppRoad}</div>`;
 }
 
+// Its head and foot (src/paper.js) come with the last script.
 function pbPaper() {
-  showModal(pbPaperHtml(), 'Paper copy');
+  loadOwn().then(
+    () => showModal(pbPaperHtml(), 'Paper copy'),
+    () => toast('This needs a signal. Try again in a moment.'),
+  );
 }
 
 // Print only the paper: the page behind it steps aside while the print dialog is open.

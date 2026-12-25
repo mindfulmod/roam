@@ -227,25 +227,21 @@
     transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 }
+/* The month shown is wider than the rest, which make room for it, so it never covers its neighbours. */
 .yr-letters {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  display: flex;
   padding: 5px 0 1px;
   color: var(--muted);
   font-size: 13px;
   line-height: 22px;
   text-align: center;
 }
-/* January and December keep their tag off the edge. */
-.yr-letters .on:first-child {
-  margin-left: 0;
-}
-.yr-letters .on:last-child {
-  margin-right: 0;
+.yr-letters span {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .yr-letters .on {
-  justify-self: center;
-  margin: 0 -10px;
+  flex: none;
   padding: 0 7px;
   border-radius: 999px;
   background: var(--teal-fill);

@@ -141,7 +141,7 @@ const mmCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mmNames(m) {
   const box = m.getContainer().getBoundingClientRect(),
     pins = [...m.getContainer().querySelectorAll('.trip-pin')],
-    stones = pins.map((p) => p.firstElementChild.getBoundingClientRect()),
+    stones = [...pins.map((p) => p.firstElementChild.getBoundingClientRect()), ...mmBars(m)],
     taken = [],
     clash = (a, b) =>
       a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
@@ -182,39 +182,10 @@ function mmTrip(m, layer, ids, tap) {
   return pts;
 }
 
-// ---------------------------------------------------------------- Where pins touch
-// In a dense centre a lower pick steps down to a small stone beside a better one, and grows back as
-// you zoom in and there is room.
-function mmRoom() {
-  if (!map || !mapMarkers) return;
-  const taken = [];
-  const pins = Object.values(mapMarkers)
-    .map((k) => [k, k.getElement?.()?.querySelector('.map-pin:not(.mini)')])
-    .filter(([, el]) => el)
-    .sort(([a], [b]) => b.options.zIndexOffset - a.options.zIndexOffset);
-  for (const [k, el] of pins) {
-    const at = map.latLngToLayerPoint(k.getLatLng()),
-      tight = taken.some((t) => Math.abs(t.x - at.x) < 38 && Math.abs(t.y - at.y) < 42);
-    el.classList.toggle('tight', tight);
-    if (!tight) taken.push(at);
-  }
-}
-
-// ---------------------------------------------------------------- Cities as their landmarks
-// The drawing itself is in src/sights.js, which comes with the skylines the first time it is needed.
-const MM_FROM = 4; // zoom from which landmarks stand on the world map
-let mmLayer = null,
-  mmWait = 0;
-function mmSightsSoon() {
-  clearTimeout(mmWait);
-  mmWait = setTimeout(mmSights, 90);
-}
-function mmSights() {
-  if (!map) return;
-  if (!mmLayer || mmLayer._map !== map) mmLayer = L.layerGroup().addTo(map);
-  if (mapUsesPlaces() || map.getZoom() < MM_FROM) return void mmLayer.clearLayers();
-  if (typeof mmStand === 'function') return mmStand();
-  // With no signal the stones stay, and the next move of the map tries again.
-  if (!navigator.connection?.saveData)
-    skylineLoad().then(() => typeof mmStand === 'function' && mmSights());
-}
+// What floats over the big map (its buttons, the search, the filters): names and landmarks keep clear.
+const mmBars = (m) =>
+  m === map
+    ? $$('.map-top .btn, .mapaside :is(.searchbox, #map-city, .chip), .map-citybar > *, #map-sheet')
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width)
+    : [];

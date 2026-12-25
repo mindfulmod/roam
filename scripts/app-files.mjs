@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FEATURE_FILES = [
   'src/kit.js',
   'src/mapmade.js',
+  'src/maproom.js',
   'src/budget.js',
   'src/theme.js',
   'src/share.js',
@@ -217,6 +218,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/maproom.js',
   'src/homenow.js',
   'src/again.js',
   'src/guide.js',
@@ -247,7 +249,6 @@ export const TOWN_FILES = [
   'src/air.js',
   'src/lgbtq.js',
   'src/planb.js',
-  'src/paper.js',
   'src/booking.js',
   'src/bigview.js',
   'src/hear.js',
@@ -297,6 +298,7 @@ export const OWN_FILES = [
   'src/duel.js',
   'src/delay.js',
   'src/compare.js',
+  'src/paper.js',
   'src/bookread.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];

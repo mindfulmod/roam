@@ -229,7 +229,7 @@ function renderMap(id = '') {
   }).addTo(map);
   dotRenderer = new LaneDots({ padding: 0.25, tolerance: isMobile() ? 10 : 4 });
   map.attributionControl.addAttribution(
-    'Offline outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>',
+    '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
   );
   foldCredit(map);
   markerLayer = L.layerGroup().addTo(map);
@@ -426,17 +426,62 @@ function mapFollow(cities, items) {
   if (!show.length || at === mapSearchAt) return;
   mapSearchFrom ||= [map.getCenter(), map.getZoom()];
   mapSearchAt = at;
-  const far = !one && cities.length;
-  map.fitBounds(far ? show.map((c) => [c.lat, c.lon]) : corePoints(show), {
-    ...mapRoom(),
-    maxZoom: far ? 8 : 13,
-    animate: false,
-  });
+  if (one || !cities.length) return mapFit(show, false);
+  map.fitBounds(
+    show.map((c) => [c.lat, c.lon]),
+    { ...mapRoom(), maxZoom: 8, animate: false },
+  );
 }
 // Room for what floats over the map: on a phone the search, chips and city bar at the top, the
 // buttons at the side and the list handle below, so no pin starts out hidden under them.
-const mapRoom = () =>
-  isMobile() ? { paddingTopLeft: [36, 190], paddingBottomRight: [70, 170] } : { padding: [50, 70] };
+// A stone stands up from its spot, so it needs its own height under the lowest bar.
+function mapRoom() {
+  if (!isMobile()) return { paddingTopLeft: [50, 70], paddingBottomRight: [50, 70] };
+  const box = $('#atlasmap').getBoundingClientRect(),
+    at = (s) => $(s)?.getBoundingClientRect(),
+    top = Math.max(
+      ...['#map-search', '.mapaside .chips', '#map-citybar'].map((s) => at(s)?.bottom || 0),
+    ),
+    sheet = at('#map-sheet');
+  return {
+    paddingTopLeft: [28, Math.max(0, top - box.top) + 56],
+    paddingBottomRight: [96, (sheet?.height ? box.bottom - sheet.top : 140) + 30],
+  };
+}
+// The view a city opens on. Its places often sit in one tight centre with a few far apart (Kyoto and
+// its hills): where one step closer still holds most of them and the best known, that is the view, and
+// the rest are a swipe away.
+function mapFit(items, animate) {
+  const room = mapRoom(),
+    pts = corePoints(items),
+    gap = L.point(room.paddingTopLeft).add(room.paddingBottomRight),
+    win = map.getSize().subtract(gap);
+  let zoom = Math.min(13, map.getBoundsZoom(pts, false, gap)),
+    show = pts;
+  while (mapCity && pts.length > 11 && zoom < 14) {
+    const near = mapMost(pts, zoom + 1, win);
+    if (near.length < pts.length * 0.7) break;
+    show = near;
+    zoom++;
+  }
+  map.fitBounds(show, { ...room, maxZoom: zoom, ...(animate === false ? { animate } : {}) });
+}
+// The most of these points that fit a window this size at this zoom, the first of them always in.
+function mapMost(pts, zoom, win) {
+  const at = pts.map((p) => map.project(p, zoom)),
+    [a] = at;
+  let best = [];
+  for (const { x } of at)
+    if (x <= a.x && a.x <= x + win.x)
+      for (const { y } of at)
+        if (y <= a.y && a.y <= y + win.y) {
+          const has = pts.filter(
+            (_, i) => at[i].x >= x && at[i].x <= x + win.x && at[i].y >= y && at[i].y <= y + win.y,
+          );
+          if (has.length > best.length) best = has;
+        }
+  return best;
+}
 // Typing never waits for the map: the letters show at once, and the pins and list are drawn when
 // the typing pauses for a moment.
 let mapTyping = 0;
@@ -782,7 +827,7 @@ function renderMapPins(fit = false) {
     if (isCity) {
       map.setView([21, 35], 2);
     } else {
-      map.fitBounds(corePoints(items), { ...mapRoom(), maxZoom: 13 });
+      mapFit(items);
     }
   }
   mmRoom();
@@ -955,7 +1000,7 @@ function showMapCard(id) {
       size = map.getSize(),
       free = size.y - card.offsetHeight - 24,
       // Under the search, the filters and a city's own bar, with room for the stone to stand.
-      top = mapCity ? 225 : 170;
+      top = mapRoom().paddingTopLeft[1];
     if (pt.y > free - 30 || pt.y < top || pt.x < 20 || pt.x > size.x - 20)
       map.panBy([pt.x - size.x / 2, pt.y - (top + free) / 2]);
   }
@@ -990,10 +1035,10 @@ function setMapCity(id, push = true) {
     b.classList.toggle('active', b.dataset.id === 'all'),
   );
   routeLayer.clearLayers();
-  renderMapPins(true);
+  mapCityBarDraw();
   setMapSheet(false);
   hideMapCard();
-  mapCityBarDraw();
+  renderMapPins(true);
   // In from the world view, Back comes out to it again; one city to the next just swaps.
   const to = '#/map/' + id;
   if (push && location.hash !== to) {

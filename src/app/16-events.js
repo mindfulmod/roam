@@ -267,7 +267,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'print') ppPrintTrip();
+  else if (a === 'print')
+    loadOwn().then(
+      () => ppPrintTrip(),
+      () => toast('This needs a signal. Try again in a moment.'),
+    );
   else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;
