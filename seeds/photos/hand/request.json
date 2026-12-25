@@ -1,57 +1,40 @@
 {
-  "picks": {
-    "kingston-ontario-chez-piggy": {
-      "file": "Auntie Chancho's Plate (8997570945).jpg",
-      "caption": "Auntie Chancho's plate at Chez Piggy"
-    },
-    "charlottetown-water-prince": {
-      "file": "Water Prince Corner Shop, 141 Water St, Charlottetown, PEI (19436100239).jpg"
-    },
-    "san-jose-cr-sjo-market": {
-      "file": "Mercado Central de San José, Costa Rica.jpg",
-      "caption": "The Central Market"
-    },
-    "san-jose-cr-sjo-escalante": {
-      "file": "Barrio Escalante, San Jose.jpg",
-      "caption": "A street in Barrio Escalante"
-    },
-    "hilo-hil-market": {
-      "file": "Hilo farm market.jpg"
-    },
-    "darwin-drw-laksa": {
-      "file": "Parap Markets.jpg",
-      "caption": "Parap Village Markets"
-    },
-    "frankfurt-fra-applewine": {
-      "file": "Zum gemalten Haus, Frankfurt 19 19 40 317000.jpeg",
-      "caption": "Zum Gemalten Haus, an apple wine tavern"
-    },
-    "annecy-ann-market": {
-      "file": "Les chalands le long des canaux (Annecy).jpg",
-      "caption": "Market stalls along the canal"
-    },
-    "ronda-ron-socorro": {
-      "file": "Plaza del Socorro, Ronda, 2023.jpg",
-      "caption": "Plaza del Socorro"
-    },
-    "labuan-bajo-lab-market": {
-      "file": "Sore di Pasar Kampung Ujung Labuan Bajo - 2023.jpg",
-      "caption": "Kampung Ujung at sunset"
-    },
-    "hua-hin-hua-night": {
-      "file": "Lobster street vendor in Hua Hin night market.jpg",
-      "caption": "A lobster stall at the night market"
-    },
-    "fernando-de-noronha-fdn-boldro": {
-      "file": "Noronha-mirante do boldró-005.jpg",
-      "caption": "Sunset from the Boldró lookout"
-    },
-    "hue-hue-bunbo": {
-      "file": "Bún bò Huế - Chợ Đông Ba (2024) - img 02.jpg",
-      "caption": "Bún bò Huế at Đông Ba market"
-    },
-    "wolfville-farmers-market": {
-      "file": "Wolfville Farmers' Market.jpg"
-    }
+  "candidates": [
+    "whistler-audain",
+    "whistler-slcc",
+    "whistler-scandinave",
+    "whistler-tube-park",
+    "whistler-lost-lake-snow",
+    "banff-skiing",
+    "zermatt-skiing",
+    "chamonix-skiing",
+    "whistler-wh-skiing"
+  ],
+  "queries": {
+    "whistler-audain": ["Audain Art Museum", "cat:Audain Art Museum"],
+    "whistler-slcc": ["Squamish Lil'wat Cultural Centre", "cat:Squamish Lil'wat Cultural Centre"],
+    "whistler-scandinave": [
+      "Scandinave Spa Whistler",
+      "outdoor hot tub snow spa",
+      "thermal pool winter steam snow"
+    ],
+    "whistler-tube-park": ["Whistler tube park", "snow tubing hill", "tubing park snow lanes"],
+    "whistler-lost-lake-snow": [
+      "Lost Lake Whistler winter",
+      "Lost Lake Whistler snow",
+      "snowshoeing forest British Columbia"
+    ],
+    "banff-skiing": [
+      "Lake Louise Ski Resort skiing",
+      "Sunshine Village ski Banff",
+      "skiers Lake Louise ski area"
+    ],
+    "zermatt-skiing": [
+      "skiing Zermatt Matterhorn piste",
+      "Sunnegga ski piste Matterhorn",
+      "skiers Zermatt"
+    ],
+    "chamonix-skiing": ["Grands Montets ski", "skiing Chamonix piste", "Brévent Flégère ski"],
+    "whistler-wh-skiing": ["skiing Whistler Blackcomb", "Whistler Blackcomb skiers"]
   }
 }
