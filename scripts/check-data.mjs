@@ -1784,6 +1784,12 @@ for (const id of meta.cityOrder) {
         if (!day.test(from) || (i && rows[i - 1][0] >= from) || at.some((t) => t && !clock.test(t)))
           err(`${w}: ${name} row ${i + 1}`);
       });
+    for (const [from, to, until, , wd] of x.night || [])
+      if (
+        !(day.test(from) && day.test(to) && from <= to && clock.test(until)) ||
+        !(!wd || (wd.length && wd.every((n) => n >= 0 && n <= 6)))
+      )
+        err(`${w}: night is [from, to, until, where, weekdays]`);
     for (const k of ['pass', 'rent', 'lesson']) {
       const c = x[k]?.cost;
       if (c && !(c[0] > 0 && c[1] >= c[0])) err(`${w}: ${k} cost [lo, hi]`);

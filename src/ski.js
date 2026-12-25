@@ -31,6 +31,16 @@ function swHours(c, date) {
     row = date && s?.season && date >= s.season[0] && date <= s.season[1] && swFrom(s.hours, date);
   return row ? [nuMins(row[1]), nuMins(row[2])] : null;
 }
+// Lifts lit after dark, where the resort says which nights: [from, to, until, where, weekdays].
+function swNight(c, date) {
+  const row =
+    date &&
+    c.ski?.night?.find(
+      ([from, to, , , wd]) =>
+        date >= from && date <= to && (!wd || wd.includes(new Date(`${date}T12:00Z`).getUTCDay())),
+    );
+  return row ? `Night skiing${row[3] ? ` at ${row[3]}` : ''} until ${lvClock(nuMins(row[2]))}` : '';
+}
 // Time to be at the lifts: just before they open.
 const swStart = (c, date) => (swHours(c, date)?.[0] ?? 540) - 15;
 // When everyone is down again: half an hour after the last lift.
@@ -66,7 +76,7 @@ function swTracks(c, n) {
       mark: 'black',
       who: 'On skis',
       say: lifts ? `Lifts ${lvClock(lifts[0])} to ${lvClock(lifts[1])}` : 'Lifts from the morning',
-      sub: lifts ? '' : 'Hours not checked for this day',
+      sub: lifts ? swNight(c, date) : 'Hours not checked for this day',
     });
   if (first) {
     const days = k.lesson?.days || 3,
@@ -216,7 +226,10 @@ function swReadyRow() {
   const c = S.trip.map((id) => C[id]).find((x) => swHere(x) && swDays(x).length);
   if (!c) return null;
   const k = c.ski || {},
-    ahead = k.pass?.ahead || 14,
+    // Where passes don't sell out, the lessons are what fills up.
+    teach = Boolean(k.pass?.open && S.ski.first && k.lesson?.ahead),
+    ahead = (teach ? k.lesson : k.pass)?.ahead || 14,
+    what = teach ? 'lessons' : 'passes',
     day = S.startDate && swDate(c, swDays(c)[0]),
     by = day && tpShift(day, -ahead),
     late = by && by < tlToday();
@@ -225,10 +238,16 @@ function swReadyRow() {
     ico: 'ski',
     title: S.ski.first ? 'Passes, lessons, skis' : 'Passes and skis',
     short: !by
-      ? 'Passes cost less ahead'
+      ? teach
+        ? 'Lessons fill up first'
+        : 'Passes cost less ahead'
       : late
-        ? 'Buy passes now: they can sell out'
-        : `Buy passes by ${psDay(by)}`,
+        ? teach
+          ? 'Book lessons now: they fill up'
+          : k.pass?.open
+            ? 'Buy passes online'
+            : 'Buy passes now: they can sell out'
+        : `${teach ? 'Book' : 'Buy'} ${what} by ${psDay(by)}`,
     due: ahead + 14,
     more: `<button type="button" class="btn light small" data-action="sw-open">${icon('ski')} Who skis, and what to book</button>`,
   };

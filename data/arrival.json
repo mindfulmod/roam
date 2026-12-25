@@ -19857,6 +19857,109 @@
           "rough": true
         }
       ]
+    },
+    "niseko": {
+      "hubs": [
+        {
+          "name": "New Chitose Airport",
+          "kind": "air",
+          "code": "CTS",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Hirafu, Annupuri, Hanazono",
+              "min": [180, 210],
+              "cost": [6000, 6000],
+              "line": "Hokkaido Chuo ski bus",
+              "easy": true,
+              "note": "12 December to 22 March. Book the seat ahead"
+            },
+            {
+              "by": "train",
+              "to": "Kutchan or Niseko Station, change at Otaru",
+              "min": [180, 240],
+              "line": "JR by way of Sapporo",
+              "note": "All year, then a short bus or taxi"
+            },
+            {
+              "by": "car",
+              "to": "Hirafu",
+              "min": [120, 180],
+              "line": "Hire car",
+              "note": "Snow driving in winter: only if you are used to it"
+            }
+          ],
+          "url": "https://teikan.chuo-bus.co.jp/en/course/7768"
+        }
+      ],
+      "card": "Bring some cash: small buses and pubs may not take cards. Suica still works for the trains and shops of the big cities.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "hakuba": {
+      "hubs": [
+        {
+          "name": "From Tokyo",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Nagano, then the Hakuba bus",
+              "min": [180, 210],
+              "line": "Hokuriku Shinkansen and Alpico bus",
+              "easy": true,
+              "note": "About ¥8,000, then ¥3,500 for the bus from the East Exit. Last one about 8:30 pm in winter"
+            },
+            {
+              "by": "bus",
+              "to": "Hakuba Happo",
+              "min": [290, 330],
+              "cost": [5000, 10000],
+              "line": "Highway bus from Shinjuku",
+              "note": "No changes, half the price"
+            }
+          ],
+          "url": "https://www.japan-guide.com/e/e6090.html"
+        },
+        {
+          "name": "From Nagano",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "bus",
+              "to": "Hakuba Happo",
+              "min": [60, 90],
+              "cost": [2900, 3800],
+              "line": "Alpico bus, East Exit",
+              "easy": true
+            }
+          ],
+          "url": "https://www.japan-guide.com/e/e6090.html"
+        }
+      ],
+      "card": "Bring some cash: small buses and pubs may not take cards. Suica still works for the trains and shops of the big cities.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
+    },
+    "nozawa-onsen": {
+      "hubs": [
+        {
+          "name": "From Tokyo",
+          "kind": "rail",
+          "ways": [
+            {
+              "by": "train",
+              "to": "Iiyama, then the village bus",
+              "min": [140, 170],
+              "cost": [9000, 9300],
+              "line": "Hokuriku Shinkansen and Nozawa Onsen Liner",
+              "easy": true,
+              "note": "The bus takes 25 minutes. Match your train to it"
+            }
+          ],
+          "url": "https://www.japan-guide.com/e/e6096.html"
+        }
+      ],
+      "card": "Bring some cash: small buses and pubs may not take cards. Suica still works for the trains and shops of the big cities.",
+      "watch": "Taxis are metered and honest. The back door opens and closes by itself."
     }
   }
 }

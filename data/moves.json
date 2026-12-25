@@ -2414,6 +2414,62 @@
         "paros": "https://www.gtp.gr/ferries/parosport/santoriniport",
         "santorini": "https://www.gtp.gr/ferries/santoriniport/parosport"
       }
+    },
+    "hakuba|tokyo": {
+      "by": "train",
+      "line": "Shinkansen to Nagano, then bus",
+      "at": {
+        "hakuba": "Hakuba Happo bus terminal",
+        "tokyo": "Tokyo Station"
+      },
+      "min": [180, 210],
+      "cost": [11000, 12000],
+      "seat": "both",
+      "opens": "ex",
+      "tip": "At Nagano the Hakuba bus leaves from the East Exit. Last one about 8:30 pm in winter.",
+      "url": "https://www.japan-guide.com/e/e6090.html"
+    },
+    "nozawa-onsen|tokyo": {
+      "by": "train",
+      "line": "Shinkansen to Iiyama, then bus",
+      "at": {
+        "nozawa-onsen": "Nozawa Onsen bus stop",
+        "tokyo": "Tokyo Station"
+      },
+      "min": [140, 170],
+      "cost": [9000, 9300],
+      "seat": "both",
+      "opens": "ex",
+      "tip": "Check the village bus time first, then pick the train that meets it.",
+      "url": "https://www.japan-guide.com/e/e6096.html"
+    },
+    "niseko|sapporo": {
+      "by": "bus",
+      "line": "Hokkaido Chuo ski bus",
+      "at": {
+        "niseko": "Hirafu Welcome Center",
+        "sapporo": "Sapporo Station"
+      },
+      "min": [180, 200],
+      "cost": [6000, 6000],
+      "seat": "book",
+      "opens": {
+        "text": "in autumn"
+      },
+      "tip": "12 December to 22 March. In other months take the train by way of Otaru to Kutchan.",
+      "url": "https://teikan.chuo-bus.co.jp/en/course/7768"
+    },
+    "hakuba|matsumoto": {
+      "by": "train",
+      "line": "JR Oito Line",
+      "at": {
+        "hakuba": "Hakuba Station",
+        "matsumoto": "Matsumoto Station"
+      },
+      "min": [95, 120],
+      "seat": "free",
+      "tip": "Sit on the side of the peaks: they start after Hotaka.",
+      "url": "https://www.japan-guide.com/e/e6090.html"
     }
   },
   "nights": {

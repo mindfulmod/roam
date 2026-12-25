@@ -1,5 +1,5 @@
 {
-  "note": "Ski weeks (src/ski.js, src/skisheet.js). place: the skiing in our city file. months: when its lifts usually run. season: this winter's published first and last day. hours: lift hours, each from a date on. pass, rent: local currency a day, each; lesson.cost: local currency for a first-timer's lessons, each, all days. Costs count only what an official or shop page showed; sure false: the resort shows the price for your dates only. ahead: days before the first ski day to buy. off: for whoever doesn't ski, in order. easy: the day off everyone has after three days. eve: evenings after skiing. months at the end: sights that only have one season.",
+  "note": "Ski weeks (src/ski.js, src/skisheet.js). place: the skiing in our city file. months: when its lifts usually run. season: this winter's published first and last day. hours: lift hours, each from a date on. night: lifts lit after dark, [first day, last day, until, where, weekdays]. open: true where passes don't sell out, so lessons are booked first. pass, rent: local currency a day, each; lesson.cost: local currency for a first-timer's lessons, each, all days. Costs count only what an official or shop page showed; sure false: the resort shows the price for your dates only. ahead: days before the first ski day to buy. off: for whoever doesn't ski, in order. easy: the day off everyone has after three days. eve: evenings after skiing. months at the end: sights that only have one season.",
   "checked": "2026-12-25",
   "cities": {
     "whistler": {
@@ -183,6 +183,171 @@
       "off": ["almaty-ala-zenkov", "almaty-ala-museum", "almaty-ala-koktobe"],
       "eve": ["almaty-ala-beshbarmak"],
       "links": {}
+    },
+    "niseko": {
+      "place": "niseko-skiing",
+      "months": [12, 1, 2, 3, 4],
+      "season": ["2026-11-28", "2027-05-05"],
+      "seasonNote": "Niseko Village closes on 4 April and Hanazono on 11 April.",
+      "hours": [["2026-11-28", "08:30", "16:30"]],
+      "night": [["2026-12-12", "2027-03-22", "19:00", "Hirafu"]],
+      "pass": {
+        "cost": [12600, 13500],
+        "sure": true,
+        "ahead": 7,
+        "open": true,
+        "say": "All four areas and the shuttle. Three days cost ¥39,500 at the busiest time, and early December is ¥8,800 a day.",
+        "url": "https://www.niseko.ne.jp/en/lift/"
+      },
+      "lesson": {
+        "days": 3,
+        "cost": [45000, 75000],
+        "sure": true,
+        "ahead": 60,
+        "say": "Half days to full days, in English. January and February fill up first.",
+        "at": "the foot of the King Gondola",
+        "hours": [
+          ["2026-12-09", "09:45", "10:00", "15:30"],
+          ["2027-04-04", "", "", ""]
+        ],
+        "url": "https://gosnowniseko.com/lessons/adult-group-lessons"
+      },
+      "rent": {
+        "cost": [8500, 10500],
+        "sure": true,
+        "say": "Skis and boots. A helmet is ¥2,500 the first day, then ¥1,500.",
+        "url": "https://hanazononiseko.com/en/winter/rental-and-retail/rental-niseko-sports"
+      },
+      "meet": {
+        "label": "The foot of the King Gondola",
+        "at": [42.8606, 140.7015]
+      },
+      "off": ["niseko-hanazono", "niseko-annupuri-gondola", "niseko-milk-kobo", "niseko-goshiki"],
+      "easy": ["niseko-otaru"],
+      "eve": [
+        "niseko-hirafu",
+        "niseko-hirafutei",
+        "niseko-tsubara",
+        "niseko-food-trucks",
+        "niseko-bang-bang"
+      ],
+      "rescue": {
+        "say": "Being searched for outside the gates costs at least ¥100,000. Check that rescue on the mountain is covered.",
+        "url": "https://www.niseko.ne.jp/en/niseko/niseko-rules/"
+      },
+      "links": {
+        "live": "https://en.grand-hirafu.jp/snow/",
+        "avalanche": "https://niseko.nadare.info/"
+      }
+    },
+    "hakuba": {
+      "place": "hakuba-skiing",
+      "months": [12, 1, 2, 3, 4],
+      "season": ["2026-12-01", "2027-05-05"],
+      "seasonNote": "These are the dates of Happo-one. Iwatake runs from 18 December to 28 March.",
+      "hours": [["2026-12-19", "08:00", "16:00"]],
+      "night": [["2026-12-26", "2027-03-21", "21:30", "Goryu"]],
+      "pass": {
+        "cost": [9800, 11100],
+        "sure": true,
+        "ahead": 7,
+        "open": true,
+        "say": "Happo-one alone, or all ten areas with the shuttle. Three days in the valley cost ¥32,200.",
+        "url": "https://www.hakubavalley.com/en/ticket/"
+      },
+      "lesson": {
+        "days": 3,
+        "cost": [39000, 48000],
+        "sure": true,
+        "ahead": 60,
+        "say": "In English, 19 December to 14 March. Ask for the start time when you book.",
+        "at": "Happo’s Kokusai slope",
+        "url": "https://japanskiexperience.com/hakuba/ski-school/"
+      },
+      "rent": {
+        "cost": [7200, 9000],
+        "sure": true,
+        "say": "Skis and boots. A helmet is ¥2,000 a day, or ¥4,500 for three.",
+        "url": "https://www.spicy.co.jp/en/winter/"
+      },
+      "meet": {
+        "label": "Happo bus terminal",
+        "at": [36.7018, 137.8378]
+      },
+      "off": ["hakuba-snow-monkeys", "hakuba-ski-jump", "hakuba-oide", "hakuba-zenkoji"],
+      "easy": ["hakuba-iwatake"],
+      "eve": ["hakuba-happo-no-yu", "hakuba-koikoi", "hakuba-maruhachi", "hakuba-taproom"],
+      "rescue": {
+        "say": "Being brought in from outside the runs costs ¥20,000 an hour for each patroller at Goryu.",
+        "url": "https://www.hakubagoryu.jp/en/ski-en/gelande/safetytips/"
+      },
+      "links": {
+        "live": "https://www.hakubavalley.com/en/",
+        "avalanche": "https://nadare.jp/"
+      }
+    },
+    "nozawa-onsen": {
+      "place": "nozawa-onsen-skiing",
+      "months": [12, 1, 2, 3, 4],
+      "season": ["2026-11-28", "2027-05-05"],
+      "seasonNote": "Only a few runs before 19 December and after 28 March.",
+      "hours": [
+        ["2026-11-28", "08:30", "16:30"],
+        ["2027-03-29", "08:10", "15:20"]
+      ],
+      "night": [
+        ["2026-12-26", "2027-01-02", "20:00"],
+        ["2027-01-09", "2027-03-20", "20:00", "", [6]],
+        ["2027-01-10", "2027-01-10", "20:00"],
+        ["2027-03-21", "2027-03-21", "20:00"]
+      ],
+      "pass": {
+        "cost": [7100, 7800],
+        "sure": true,
+        "ahead": 3,
+        "open": true,
+        "say": "One mountain, one pass. Three days cost ¥21,200.",
+        "url": "https://nozawaski.com/winter/lift_price/"
+      },
+      "lesson": {
+        "days": 3,
+        "cost": [39000, 49500],
+        "sure": true,
+        "ahead": 30,
+        "say": "In English, 21 December to 21 March. A group needs two people.",
+        "at": "the ski school desk at Hikage",
+        "hours": [
+          ["2026-12-21", "09:45", "10:00", "15:30"],
+          ["2027-03-22", "", "", ""]
+        ],
+        "url": "https://en.nozawaski.com/the-mountain/lesson/ski-school/"
+      },
+      "rent": {
+        "cost": [5800, 9500],
+        "sure": true,
+        "say": "Skis and boots, up to a full set with jacket, trousers and helmet.",
+        "url": "https://en.nozawaski.com/the-mountain/hire/resort-rental-shop/"
+      },
+      "meet": {
+        "label": "The foot of the Hikage slope",
+        "at": [36.9165, 138.451]
+      },
+      "off": [
+        "nozawa-onsen-ski-museum",
+        "nozawa-onsen-ogama",
+        "nozawa-onsen-hanzan",
+        "nozawa-onsen-gondola"
+      ],
+      "easy": ["nozawa-onsen-snow-monkeys"],
+      "eve": [
+        "nozawa-onsen-oyu",
+        "nozawa-onsen-tsukushinbo",
+        "nozawa-onsen-toyo",
+        "nozawa-onsen-libushi"
+      ],
+      "links": {
+        "live": "https://en.nozawaski.com/"
+      }
     }
   },
   "asked": ["banff-skiing", "zermatt-skiing", "chamonix-skiing"],
@@ -203,6 +368,20 @@
     "zermatt-zer-riffelsee": [6, 7, 8, 9, 10],
     "zermatt-zer-gorge": [5, 6, 7, 8, 9, 10],
     "chamonix-cha-lacblanc": [6, 7, 8, 9],
-    "chamonix-cha-refuge": [6, 7, 8, 9]
+    "chamonix-cha-refuge": [6, 7, 8, 9],
+    "niseko-skiing": [12, 1, 2, 3, 4],
+    "niseko-rafting": [4, 5, 6, 7, 8, 9, 10],
+    "niseko-shinsennuma": [6, 7, 8, 9, 10],
+    "niseko-yotei": [6, 7, 8, 9, 10],
+    "niseko-food-trucks": [12, 1, 2, 3],
+    "niseko-hanazono": [12, 1, 2, 3, 4],
+    "niseko-king-bell": [12, 1, 2, 3, 4],
+    "hakuba-skiing": [12, 1, 2, 3, 4],
+    "hakuba-happo-pond": [6, 7, 8, 9, 10],
+    "hakuba-tsugaike": [6, 7, 8, 9, 10],
+    "hakuba-iwatake": [12, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11],
+    "nozawa-onsen-skiing": [12, 1, 2, 3, 4],
+    "nozawa-onsen-gondola": [12, 1, 2, 3, 7, 8, 9, 10],
+    "nozawa-onsen-sun-yamaki": [12, 1, 2, 3]
   }
 }

@@ -206,11 +206,11 @@ const IDEAS = {
     ids: 'berlin london taipei chiang-mai udaipur los-angeles portland ubud amsterdam singapore jaipur copenhagen warsaw lisbon',
   },
 };
-// "ski canada", "learn to ski in the alps", "niseko": a ski week in each town with lifts there, or an
+// "ski canada", "learn to ski in the alps", "aspen": a ski week in each town with lifts there, or an
 // honest "not here yet" beside the ones there are.
 const SW_WORD = new RegExp(` (?:${IDEAS.ski.words.join('|')}) `),
   SW_ELSE =
-    / (niseko|hakuba|furano|nozawa|aspen|vail|breckenridge|park city|jackson hole|telluride|mammoth|big sky|courchevel|meribel|val thorens|val d isere|tignes|verbier|st moritz|davos|st anton|kitzbuhel|ischgl|cervinia|cortina|big white|sun peaks|revelstoke|fernie|blue mountain|collingwood) /;
+    / (furano|aspen|vail|breckenridge|park city|jackson hole|telluride|mammoth|big sky|courchevel|meribel|val thorens|val d isere|tignes|verbier|st moritz|davos|st anton|kitzbuhel|ischgl|cervinia|cortina|big white|sun peaks|revelstoke|fernie|blue mountain|collingwood) /;
 function swAsk(q) {
   const t = ` ${q} `,
     gone = t.match(SW_ELSE)?.[1];
