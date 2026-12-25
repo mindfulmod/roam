@@ -403,20 +403,23 @@ function cityAuto(c, days, skip = new Set()) {
   return { ...sch, bins: sch.bins.map((b) => ({ ...b, items: [...b.items] })) };
 }
 function cityAutoNow(c, days, skip) {
+  // For you, or for a friend on the trip who told the group (src/tells.js).
+  const gentle = gnAlong(),
+    stepFree = whAlong();
   const // Kids along: little ones get two big things and a rest (naps); older kids an hour less.
     // Older parents or slower walkers (src/gentle.js): two things and two hours less, like naps.
     cap = Math.max(
       4,
       (S.pace === 'relaxed' ? 5 : S.pace === 'full' ? 9 : 7) -
-        Math.max(KD_HOURS[S.kids], S.gentle ? 2 : 0),
+        Math.max(KD_HOURS[S.kids], gentle ? 2 : 0),
     ),
     maxStops = Math.min(
       S.pace === 'relaxed' ? 2 : S.pace === 'full' ? 4 : 3,
-      S.kids === 'small' || S.gentle ? 2 : 9,
+      S.kids === 'small' || gentle ? 2 : 9,
     );
   // One real climb a day is plenty for older legs (data/legs.json): the castle or the steep quarter.
   const climb = (p) => p.legs?.[0] === 2,
-    steep = (items) => S.gentle && items.filter(climb).length > 1;
+    steep = (items) => gentle && items.filter(climb).length > 1;
   let chosen = c.items.map((p) => P[p.id]).filter((p) => saved(p.id));
   const manual = chosen.length > 0;
   // A place shut for works while you are there (13-works.js) is never offered, only kept if saved.
@@ -434,7 +437,7 @@ function cityAutoNow(c, days, skip) {
           srInSeason(p),
       )
       // With a wheelchair along, no sight that can only be reached by steps (src/chair.js).
-      .filter((p) => !S.chair || whLevel(p) !== 0)
+      .filter((p) => !stepFree || whLevel(p) !== 0)
       // Nor a food stop known for what someone on the food card can't have (src/foodfit.js).
       .filter((p) => !fdSkip(p))
       .sort((a, b) => a.priority - b.priority);
@@ -947,7 +950,7 @@ function tripCityCard(id, i) {
 // Before the trip the route comes first, then its days. On the trip it is the other way round:
 // what is left of the days, then the route and its settings, which are for changing the plan.
 function tripPlanTab(on = false) {
-  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${ltTurnHtml() || ''}${ltRouteHtml() || ''}${btBackHtml()}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdAny() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
+  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${ltTurnHtml() || ''}${ltRouteHtml() || ''}${btBackHtml()}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdOwn() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
       ['relaxed', 'Unhurried · aim for 5 hours'],
       ['balanced', 'Balanced · aim for 7 hours'],
       ['full', 'Full days · aim for 9 hours'],
@@ -955,8 +958,8 @@ function tripPlanTab(on = false) {
       .map(([v, l]) => `<option value="${v}" ${S.pace === v ? 'selected' : ''}>${l}</option>`)
       .join(
         '',
-      )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div><div class="field"><label for="trip-chair">Using a wheelchair</label><select id="trip-chair"><option value="">No</option><option value="1" ${S.chair ? 'selected' : ''}>Yes, step-free ways in</option></select></div>${S.trip.length ? `<div class="field"><span class="fd-set">Working there</span><button type="button" class="btn light small" data-action="bz-open">${icon('work')} ${S.work.on ? 'Change work hours' : 'Add work hours'}</button></div><div class="field"><span class="fd-set">Allergy or diet</span><button type="button" class="btn light small" data-action="fd-edit" data-id="${S.trip[0]}">${icon('food')} ${fdAny() ? 'Change food card' : 'Make a food card'}</button></div>` : ''}${ltFirmHtml('set') || ''}</div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details>`,
-    days = `<div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids && !on ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${S.gentle && !on && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}${on ? '' : whPaceHtml() + fdPaceHtml() + bzPaceHtml()}<section id="day-plans">${dyCardHtml()}${buildDaysHtml()}</section>`;
+      )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div><div class="field"><label for="trip-chair">Using a wheelchair</label><select id="trip-chair"><option value="">No</option><option value="1" ${S.chair ? 'selected' : ''}>Yes, step-free ways in</option></select></div>${S.trip.length ? `<div class="field"><span class="fd-set">Working there</span><button type="button" class="btn light small" data-action="bz-open">${icon('work')} ${S.work.on ? 'Change work hours' : 'Add work hours'}</button></div><div class="field"><span class="fd-set">Allergy or diet</span><button type="button" class="btn light small" data-action="fd-edit" data-id="${S.trip[0]}">${icon('food')} ${fdOwn() ? 'Change food card' : 'Make a food card'}</button></div>` : ''}${ltFirmHtml('set') || ''}</div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details>`,
+    days = `<div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids && !on ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${gnAlong() && !on && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}${on ? '' : whPaceHtml() + fdPaceHtml() + bzPaceHtml()}<section id="day-plans">${dyCardHtml()}${buildDaysHtml()}</section>`;
   return on ? days + route : route + days;
 }
 function tripShareTab() {

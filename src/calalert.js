@@ -60,7 +60,8 @@ function caList(now = Date.now()) {
     const noon = new Date(dates.first + 'T12:00:00Z');
     noon.setUTCDate(noon.getUTCDate() + i);
     const day = noon.toISOString().slice(0, 10);
-    if (day < dates.today) return;
+    // Nor what the others do before you join them.
+    if (day < dates.today || day < lmFirst(dates)) return;
     const here = d.to || d.city,
       done = nuDone(day),
       events = nuTimed(dates, list, day, 0, null)

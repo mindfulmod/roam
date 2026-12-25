@@ -119,6 +119,45 @@ test('the route is the group’s, and the last change stands', async () => {
   assert.equal(bad.status, 400, bad.text);
 });
 
+test('how the route is travelled goes with it, and an older app leaves it be', async () => {
+  const p_cities = [
+      { city: 'tokyo', days: 4 },
+      { city: 'kyoto', days: 3 },
+      { city: 'osaka', days: 2 },
+    ],
+    send = (more) =>
+      rpc(
+        'set_trip_route',
+        { p_trip: trip, p_cities, p_starts_on: day(200), ...more },
+        who.sam.token,
+      );
+  assert.equal((await plan('noor')).ways, null);
+  const r = await send({ p_ways: { back: true, wheels: ['osaka'] } });
+  assert.equal(r.status, 200, r.text);
+  assert.deepEqual((await plan('noor')).ways, { back: true, wheels: ['osaka'] });
+  assert.equal((await send({})).status, 200);
+  assert.equal((await plan('noor')).ways.back, true);
+  assert.equal((await send({ p_ways: { why: 'x' } })).status, 400);
+});
+
+test('what Noor can’t eat is Noor’s to tell, for the travellers alone', async () => {
+  const food = { dont: [], allergic: ['peanut'], pen: true },
+    row = { trip_id: trip, account_id: who.noor.id, food, work: null, pace: null },
+    post = (p) => add('trip_tells', row, p, 'trip_id,account_id');
+  assert.ok(!(await post('sam')).ok, 'nobody tells it for Noor');
+  const r = await post('noor');
+  assert.ok(r.ok, r.text);
+  assert.deepEqual((await plan('sam')).tells, [{ who: who.noor.id, food, work: null, pace: null }]);
+  assert.deepEqual(
+    (await rest(`trip_tells?trip_id=eq.${trip}`, { token: who.maya.token })).json,
+    [],
+  );
+  const mine = `trip_id=eq.${trip}&account_id=eq.${who.noor.id}`,
+    off = await change('trip_tells', mine, { food: null }, 'noor');
+  assert.ok(off.ok, off.text);
+  assert.deepEqual((await plan('sam')).tells, []);
+});
+
 test('items sent twice arrive once, and shared work is anyone’s to change', async () => {
   const booking = {
     id: randomUUID(),

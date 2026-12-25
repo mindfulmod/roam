@@ -167,7 +167,6 @@ const btAskBack = () => {
     isle = (c) => ['boat', 'both'].includes(COSTS.cities[c.id]?.isle);
   return (
     S.trip.length > 1 &&
-    !S.with &&
     a.country === b.country &&
     isle(b) &&
     !isle(a) &&

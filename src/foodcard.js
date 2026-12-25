@@ -2,24 +2,6 @@
 // menus and day plans read of it is in src/food.js.
 // Part of the last script (TAP_FILES in scripts/app-files.mjs).
 
-const FD_ITEMS = [
-  ['meat', 'Meat'],
-  ['halal', 'Meat that isn’t halal'],
-  ['pork', 'Pork'],
-  ['beef', 'Beef'],
-  ['fish', 'Fish'],
-  ['shell', 'Shrimp, crab, shellfish'],
-  ['stock', 'Meat or fish stock'],
-  ['egg', 'Eggs'],
-  ['milk', 'Milk, butter, cheese'],
-  ['wheat', 'Wheat (gluten)'],
-  ['peanut', 'Peanuts'],
-  ['nuts', 'Tree nuts'],
-  ['sesame', 'Sesame'],
-  ['soy', 'Soy'],
-  ['alcohol', 'Alcohol'],
-];
-const FD_EN = Object.fromEntries(FD_ITEMS);
 // What the local words of some items say in full.
 const FD_CARD_EN = { ...FD_EN, halal: 'Meat that isn’t halal, lard, meat stock' };
 const FD_LINES = {
@@ -91,7 +73,7 @@ function fdCardHtml(c, code) {
     .filter(Boolean)
     .join(' ');
   const tr = !f && c.say?.length ? fdTranslate(c, english) : '';
-  return `<div class="fd-sheet"><h2>${fdWho ? `${esc(fdName(fdWho))}’s food card` : 'My food card'}</h2>${fdPeople(c)}${tabs}${f ? fdRawHtml(l, m.allergic.length > 0) : ''}<div class="fd-card"${rtl ? ' dir="rtl"' : ''}>${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button>${mnButton(c)}</div>${m.allergic.length ? `<p class="fd-fine">No kitchen can promise. If in doubt, leave it.</p>` : ''}</div>`;
+  return `<div class="fd-sheet"><h2>${fdWho ? `${esc(fdName(fdWho))}’s food card` : 'My food card'}</h2>${fdPeople(c)}${tabs}${f ? fdRawHtml(l, m.allergic.length > 0) : ''}<div class="fd-card"${rtl ? ' dir="rtl"' : ''}>${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button>${mnButton(c)}</div>${fdWho ? '' : gkSwitch('food')}${m.allergic.length ? `<p class="fd-fine">No kitchen can promise. If in doubt, leave it.</p>` : ''}</div>`;
 }
 const fdName = (who) => fdStored().also[who - 1]?.name || 'Friend';
 // Whose card: yours, then friends you eat with. Their picks count for menus and places too.
@@ -110,7 +92,7 @@ function fdPickHtml(c) {
     has = (xs) => xs.every((k) => m.dont.includes(k)),
     chip = (list, k) =>
       `<button type="button" class="chip fd-chip${m[list].includes(k) ? ' active' : ''}" aria-pressed="${m[list].includes(k)}" data-action="fd-pick" data-id="${id}" data-key="${list}:${k}">${esc(FD_EN[k])}</button>`;
-  return `<div class="fd-sheet fd-pick"><h2>${fdWho ? `What can’t ${fdStored().also[fdWho - 1]?.name ? esc(fdName(fdWho)) : 'they'} eat?` : 'What can’t you eat?'}</h2>${fdPeople(c)}${fdWho ? `<div class="field fd-name"><label for="fd-name">Name</label><input id="fd-name" maxlength="20" autocomplete="off" value="${esc(fdStored().also[fdWho - 1]?.name || '')}"></div>` : ''}<div class="chips fd-diets" role="group" aria-label="Diets">${FD_DIETS.map(([key, name, xs]) => `<button type="button" class="chip fd-diet${has(xs) ? ' active' : ''}" aria-pressed="${has(xs)}" data-action="fd-diet" data-id="${id}" data-key="${key}">${esc(name)}</button>`).join('')}</div><h3>${icon('close')} I don't eat</h3><div class="chips" role="group" aria-label="I don't eat">${FD_DONT.map((k) => chip('dont', k)).join('')}</div><h3>${icon('health')} Allergies</h3><div class="chips" role="group" aria-label="Allergies">${FD_ALLERGY.map((k) => chip('allergic', k)).join('')}</div>${m.allergic.length ? `<button type="button" class="md-pick fd-pen" aria-pressed="${m.pen}" data-action="fd-pen" data-id="${id}">${icon('needle')}<span><b>${fdWho ? 'They carry' : 'I carry'} an adrenaline pen</b><small>EpiPen, Jext</small></span><i class="md-tick" aria-hidden="true">${icon('check')}</i></button>` : ''}<div class="fd-actions">${c ? `<button class="btn" data-action="food" data-id="${id}"${fdAny(m) ? '' : ' disabled'}>${icon('check')} Show ${fdWho ? 'the' : 'my'} card</button>` : `<button class="btn" data-action="close-modal"${fdAny(m) ? '' : ' disabled'}>${icon('check')} Done</button>`}${fdWho ? `<button type="button" class="btn light" data-action="fd-drop" data-id="${id}">${icon('trash')} Remove</button>` : ''}</div><p class="fd-fine">${c ? '' : 'Your card is in Say it and on Today, in the local language. '}Kept on this phone only.</p></div>`;
+  return `<div class="fd-sheet fd-pick"><h2>${fdWho ? `What can’t ${fdStored().also[fdWho - 1]?.name ? esc(fdName(fdWho)) : 'they'} eat?` : 'What can’t you eat?'}</h2>${fdPeople(c)}${fdWho ? `<div class="field fd-name"><label for="fd-name">Name</label><input id="fd-name" maxlength="20" autocomplete="off" value="${esc(fdStored().also[fdWho - 1]?.name || '')}"></div>` : ''}<div class="chips fd-diets" role="group" aria-label="Diets">${FD_DIETS.map(([key, name, xs]) => `<button type="button" class="chip fd-diet${has(xs) ? ' active' : ''}" aria-pressed="${has(xs)}" data-action="fd-diet" data-id="${id}" data-key="${key}">${esc(name)}</button>`).join('')}</div><h3>${icon('close')} I don't eat</h3><div class="chips" role="group" aria-label="I don't eat">${FD_DONT.map((k) => chip('dont', k)).join('')}</div><h3>${icon('health')} Allergies</h3><div class="chips" role="group" aria-label="Allergies">${FD_ALLERGY.map((k) => chip('allergic', k)).join('')}</div>${m.allergic.length ? `<button type="button" class="md-pick fd-pen" aria-pressed="${m.pen}" data-action="fd-pen" data-id="${id}">${icon('needle')}<span><b>${fdWho ? 'They carry' : 'I carry'} an adrenaline pen</b><small>EpiPen, Jext</small></span><i class="md-tick" aria-hidden="true">${icon('check')}</i></button>` : ''}<div class="fd-actions">${c ? `<button class="btn" data-action="food" data-id="${id}"${fdAny(m) ? '' : ' disabled'}>${icon('check')} Show ${fdWho ? 'the' : 'my'} card</button>` : `<button class="btn" data-action="close-modal"${fdAny(m) ? '' : ' disabled'}>${icon('check')} Done</button>`}${fdWho ? `<button type="button" class="btn light" data-action="fd-drop" data-id="${id}">${icon('trash')} Remove</button>` : ''}</div><p class="fd-fine">${c ? '' : 'Your card is in Say it and on Today, in the local language. '}${!fdWho && gkMine()?.food ? 'The people on this trip see it too.' : 'Kept on this phone only.'}</p>${fdWho ? '' : gkSwitch('food')}</div>`;
 }
 function fdShow(html, label) {
   const at = $('.fd-sheet') || $('.say-sheet');

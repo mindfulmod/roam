@@ -31,7 +31,7 @@ function bzSheetHtml() {
         `<button type="button" class="bz-pay" data-action="bz-pay" data-key="${k}" aria-pressed="${S.work.pays.includes(k)}">${icon(ico)}${label}</button>`,
     )
     .join('');
-  return `<div class="bz-sheet"><h2 tabindex="-1">Work hours</h2><p>Tap a day to switch it. The rest is planned around them.</p><ul class="bz-list">${rows}</ul>${mixed ? `<button type="button" class="btn light small" data-action="bz-same">${icon('clock')} ${esc(bzSpan(on[0].map(bzHour)))} every work day</button>` : ''}<h3>Work pays for</h3><div class="bz-pays">${pays}</div><div class="actions"><button type="button" class="btn" data-action="close-modal">Done</button><button type="button" class="btn text" data-action="bz-off">Not a work trip</button></div></div>`;
+  return `<div class="bz-sheet"><h2 tabindex="-1">Work hours</h2><p>Tap a day to switch it. The rest is planned around them.</p><ul class="bz-list">${rows}</ul>${mixed ? `<button type="button" class="btn light small" data-action="bz-same">${icon('clock')} ${esc(bzSpan(on[0].map(bzHour)))} every work day</button>` : ''}<h3>Work pays for</h3><div class="bz-pays">${pays}</div>${gkSwitch('work')}<div class="actions"><button type="button" class="btn" data-action="close-modal">Done</button><button type="button" class="btn text" data-action="bz-off">Not a work trip</button></div></div>`;
 }
 function bzOpen() {
   if (!S.work.on) S.work = { ...S.work, on: true };
@@ -81,6 +81,7 @@ function bzOff() {
   S.work = { on: false, days: {}, pays: [] };
   closeModal('user');
   bzKeep();
+  gkKeep('work', true);
   toast('Every day is free again.', {
     label: 'Undo',
     run: () => {

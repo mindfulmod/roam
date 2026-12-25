@@ -32,7 +32,10 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
 ## What lives where
 
 - `trip_routes`: one row a trip, the cities in order with days in each, the start date, and who
-  changed it last. Changed only through `set_trip_route()`, which checks its shape.
+  changed it last. Changed only through `set_trip_route()`, which checks its shape. `ways` is how the
+  route is travelled: a last night back in the first city, moves by night, cars rented, and how far
+  a long trip is fixed (`plWaysOfPhone` in `src/plan.js`). Null until a phone has said, and then
+  each phone keeps its own.
 - `trip_plan_items`: everything else, each with a `kind`: `idea`, `poll`, `booking`, `todo`,
   `pack`, `note`, `question`. Each kind uses only its own fields (a check says which).
 - `trip_plan_options`: a poll's options, in order. For a secret poll, lowest first.
@@ -41,6 +44,8 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
 - `trip_plan_replies`: replies under any item. Removed by their author, never rewritten.
 - `trip_parties`: the days you come and go, and how many come with you (see "Coming and going" in
   [group-ease.md](group-ease.md)). A shared booking's cost is divided by these heads.
+- `trip_tells`: what one of you chose to tell the others about food, work hours or a gentler pace
+  (see "Good to know" in [group-ease.md](group-ease.md)).
 - `trips.plan_version`: counts up with every change, so a phone fetches the plan only when
   something changed.
 
@@ -50,7 +55,8 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
   `{version, same: true}` when nothing changed, or null for anyone else.
 - `plan_secret_results(trip)`: who has answered each secret poll and, when allowed, the lowest
   answer. Already inside `trip_plan`.
-- `set_trip_route(trip, cities, starts_on)`: returns the route's new revision.
+- `set_trip_route(trip, cities, starts_on, ways)`: returns the route's new revision. Without `ways`,
+  as an older app calls it, they stay as they are.
 - `trip_needs()` now also returns `polls` (open, not answered by you) and `due` (taken on by you,
   not done, due within seven days or overdue).
 - Tables written directly, with ids made on the phone through `?on_conflict=id` and

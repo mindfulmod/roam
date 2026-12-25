@@ -24,6 +24,7 @@ function fdSave(m, who = fdWho) {
     also = s.also.map((x, i) => (i + 1 === who ? { ...x, ...m } : x)),
     me = who ? { dont: s.dont, allergic: s.allergic, pen: s.pen } : m;
   lvSet(FD_KEY, JSON.stringify({ ...me, v: 2, also }));
+  if (!who) gkKeep('food', true);
 }
 
 // The language to show: the city's first with food words, else none (English card).
@@ -114,7 +115,7 @@ document.addEventListener('input', (e) => {
 // Korean Air, Vietnam Airlines, Air Canada (meals 24 h ahead, 48 h on a partner's flight; no
 // nut-free promise).
 function fdReadyRow() {
-  const t = fdTable();
+  const t = fdTable(false);
   if (!fdAny(t) || !S.trip.length) return null;
   const diet = t.dont.length > 0,
     meal = t.dont.includes('halal') ? 'Muslim meal' : diet ? 'special meal' : '',
@@ -164,7 +165,7 @@ function fdPaceHtml() {
     .filter((id) => !hasSaved(C[id]))
     .flatMap((id) => C[id].items.map((x) => P[x.id]).filter(fdSkip));
   return out.length
-    ? `<div class="wh-pace fd-pace"><details class="wh-out" data-keep="fd-out"><summary>${icon('food')}${out.length} food stop${out.length > 1 ? 's' : ''} left out for your food card${icon('down')}</summary><p>${out.map((p) => `${whLink(p)} <small>${esc(FD_CLASH[fdClash(p).k].toLowerCase())}</small>`).join(' · ')}</p></details></div>`
+    ? `<div class="wh-pace fd-pace"><details class="wh-out" data-keep="fd-out"><summary>${icon('food')}${out.length} food stop${out.length > 1 ? 's' : ''} left out for ${fdOwn() ? 'your food card' : 'what one of you can’t eat'}${icon('down')}</summary><p>${out.map((p) => `${whLink(p)} <small>${esc(FD_CLASH[fdClash(p).k].toLowerCase())}</small>`).join(' · ')}</p></details></div>`
     : '';
 }
 const fdPill = (p) => {
@@ -178,23 +179,28 @@ const fdPill = (p) => {
 };
 // Place sheet: what we know clashes, else that we don't know, and the card to show.
 function fdPlaceHtml(p) {
-  const t = fdTable();
-  if (p.kind !== 'eat' || !fdAny(t)) return '';
-  const x = fdClash(p),
-    say = !x && fdHalalSay(p),
+  const t = fdTable(false),
+    own = fdAny(t),
+    // Yours first, then what a friend told the group.
+    mine = own && fdClash(p, t),
+    x = mine || fdClash(p);
+  if (p.kind !== 'eat' || !(own || x)) return '';
+  const say = !x && fdHalalSay(p),
     title = x ? FD_CLASH[x.k] : say || 'We don’t know this kitchen',
     text = x
-      ? t.many
-        ? 'On a food card you keep. Ask before you order.'
-        : 'On your food card. Ask before you order.'
+      ? !mine
+        ? 'For someone on your trip. Ask before you order.'
+        : t.many
+          ? 'On a food card you keep. Ask before you order.'
+          : 'On your food card. Ask before you order.'
       : say
         ? 'Not checked by us. Ask about your dish.'
         : 'Show your card before you order.';
-  return `<div class="fd-place${x ? ' fd-no' : ''}">${icon(x ? 'ban' : 'food')}<span><b>${esc(title)}</b><small>${text}</small></span><button type="button" class="btn light small" data-action="food" data-id="${p.cityId}">Food card</button></div>`;
+  return `<div class="fd-place${x ? ' fd-no' : ''}">${icon(x ? 'ban' : 'food')}<span><b>${esc(title)}</b><small>${text}</small></span>${own ? `<button type="button" class="btn light small" data-action="food" data-id="${p.cityId}">Food card</button>` : ''}</div>`;
 }
 // Today: pens don't like the heat, on the first two days of a hot stop.
 function fdTodayHtml(here, date) {
-  if (!fdTable().pen) return '';
+  if (!fdTable(false).pen) return '';
   const hi = here.climate?.hi?.[Number(String(date).slice(5, 7)) - 1];
   return hi >= 28
     ? `<p class="rd-line">${icon('needle')}<span><b>Pens with you, in the shade</b> <small>They spoil above 30 °C</small></span></p>`
@@ -203,7 +209,7 @@ function fdTodayHtml(here, date) {
 
 // A button that opens the card, for Today, Say it and the Practical tab.
 function fdButton(c, cls = 'btn light small') {
-  return `<button class="${cls}" data-action="food" data-id="${c.id}">${icon('food')} ${fdAny() ? 'My food card' : 'Food card'}</button>`;
+  return `<button class="${cls}" data-action="food" data-id="${c.id}">${icon('food')} ${fdOwn() ? 'My food card' : 'Food card'}</button>`;
 }
 
 const FD_LEVEL = ['', 'Easy', 'Some care', 'Hard'];

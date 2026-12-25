@@ -276,7 +276,8 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 `src/busy.js` (what it does to the trip) and `src/workdays.js` (the sheet that sets it). Guard:
 `tests/worktrip.test.mjs`.
 
-- `S.work` is `{ on, days: { date: [from, to] }, pays }`, kept on this phone only. A work trip with no
+- `S.work` is `{ on, days: { date: [from, to] }, pays }`, kept on this phone; friends on the trip get the hours only
+  if you tell them ("Good to know" in [group-ease.md](group-ease.md)). A work trip with no
   hours on its dates is taken to be weekdays nine to five, without the day you land, the day you leave
   and public holidays there; moving the trip to other dates falls back to that guess.
 - `bzOn(date)` is the hours taken, or null. Anything new that names an hour of the day should ask it.

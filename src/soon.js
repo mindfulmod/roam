@@ -74,7 +74,7 @@ function lmNight() {
     o = budgetOrigin();
   if (!c || !o?.zone || !S.startDate || lmLeft() < 0 || gwLand() !== null) return '';
   if (lvGet(LM_LAND) === S.startDate || feFlyDay() || tkFlights() || jlLand()) return '';
-  if ((S.days[c.id] || c.days) < 2) return '';
+  if ((S.days[c.id] || c.days) < 2 || lmLater()) return '';
   const night = feLandsAt(c, o, S.startDate, '21:00'),
     day = feLandsAt(c, o, S.startDate, '09:00');
   return night >= 28 && night < 40 && day >= 17 && day < 26 ? tpShift(S.startDate, 1) : '';
@@ -82,21 +82,29 @@ function lmNight() {
 function lmNightHtml() {
   const day = lmNight();
   return day
-    ? `<p class="lm-night">${icon('moon')}<span><b>Night flight?</b> You land ${esc(psDay(day))}</span><button type="button" class="btn light small" data-action="fe-move">Start then</button></p>`
+    ? `<p class="lm-night">${icon('moon')}<span><b>Night flight?</b> You land ${esc(psDay(day))}</span>${geTrip() ? feMoveHtml('') : '<button type="button" class="btn light small" data-action="fe-move">Start then</button>'}</p>`
     : '';
 }
 
 // ---------------------------------------------------------------- the evening you fly out
+// Your own first day: on a trip with friends some come later, or a day early (src/comego.js).
+const lmFirst = (dates) => cgMine()?.from || dates.first;
+const lmLater = () => (cgMine()?.from || '') > S.startDate;
+// Where you land then.
+function lmTo(dates) {
+  const d = rdDayList()[tpDays(dates.first, lmFirst(dates))];
+  return d ? d.to || d.city : C[S.trip[0]];
+}
 // Flights kept here for the evening before the first day, first to last.
 const lmOut = (dates = rdDates()) =>
   dates && gwLand() === null
-    ? tkList().filter((t) => t.kind === 'flight' && t.at && t.day === tpShift(dates.first, -1))
+    ? tkList().filter((t) => t.kind === 'flight' && t.at && t.day === tpShift(lmFirst(dates), -1))
     : [];
 // When to be at the airport for a flight from home. Which door you leave from, nobody told us.
-const lmGate = (at) => at - (lvAbroad(C[S.trip[0]]) ? 180 : 120);
+const lmGate = (at, dates = rdDates()) => at - (lvAbroad(lmTo(dates)) ? 180 : 120);
 // Next up on that day, in the shape src/nextup.js draws; null on any other.
 function lmFly(dates = rdDates(), now = new Date()) {
-  const list = dates && dates.today === tpShift(dates.first, -1) ? lmOut(dates) : [];
+  const list = dates && dates.today === tpShift(lmFirst(dates), -1) ? lmOut(dates) : [];
   if (!list.length) return null;
   const mins = now.getHours() * 60 + now.getMinutes(),
     done = nuDone(dates.today),
@@ -109,12 +117,18 @@ function lmFly(dates = rdDates(), now = new Date()) {
       ticket: t,
       ...(t === list[0] ? { gate: lmGate(nuMins(t.at)) } : { way: 'change planes' }),
     };
-  const land = feLanding();
+  const joins = lmFirst(dates) !== dates.first,
+    at = joins && cgMine().fromAt,
+    land = !joins && feLanding();
   return {
     id: `out-${dates.today}`,
-    title: `On the way to ${shortName(C[S.trip[0]])}`,
+    title: `On the way to ${shortName(lmTo(dates))}`,
     ico: 'plane',
-    way: land ? `${feLandWords(land)}, tomorrow` : 'Sleep if you can',
+    way: land
+      ? `${feLandWords(land)}, tomorrow`
+      : at
+        ? `You get there ${geClock(at)}, tomorrow`
+        : 'Sleep if you can',
     quiet: true,
     end: true,
   };
@@ -122,7 +136,7 @@ function lmFly(dates = rdDates(), now = new Date()) {
 function lmFlyHtml(dates) {
   const e = lmFly(dates);
   if (!e) return '';
-  const c = C[S.trip[0]];
+  const c = lmTo(dates);
   return `<section class="rd-card rd-today lm-fly" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-idle" aria-hidden="true">${icon('plane')}</span><span class="rd-title"><span class="eyebrow">Today</span><h2>Fly to ${esc(shortName(c))}</h2></span>${offSlot()}</div>${nuHtml()}<div class="rd-tools">${flOutButton(c)}</div></section>`;
 }
 const flOutButton = (c) =>

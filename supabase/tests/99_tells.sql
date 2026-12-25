@@ -1,0 +1,81 @@
+-- Rules: how a route is travelled, and what one of you chooses to tell the group about yourself.
+begin;
+select t.sample_trip() as trip \gset
+insert into public.trip_travellers (trip_id, account_id, status) values (:'trip', t.id('jo'), 'active');
+insert into public.trip_traveller_settings (trip_id, account_id, audience_choice) values (:'trip', t.id('jo'), 'viewers_after');
+select t.share_with_maya(:'trip');
+insert into public.trip_viewer_approvals (trip_id, viewer_id, traveller_id) values (:'trip', t.id('maya'), t.id('jo'));
+-- Still to come.
+update public.trips set starts_on = current_date + 10, ends_on = current_date + 20 where id = :'trip';
+delete from public.trip_stops where trip_id = :'trip';
+
+-- ---------------------------------------------------------------- ways go with the route
+select t.as('sam');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":2}]', current_date + 10);
+select t.is(public.trip_plan(:'trip') -> 'ways', 'null'::jsonb, 'nobody has said yet how it is travelled');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":2},{"city":"naxos","days":3}]', current_date + 10,
+  '{"back":true,"nights":["athens>naxos"],"wheels":["naxos"],"firm":"athens"}');
+select t.as('jo');
+select t.is(public.trip_plan(:'trip') -> 'ways' ->> 'back', 'true', 'everyone gets the last night back in Athens');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'nights' ->> 0, 'athens>naxos', '...and the night boat');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":3},{"city":"naxos","days":3}]', current_date + 10);
+select t.is(public.trip_plan(:'trip') -> 'ways' ->> 'back', 'true', 'an older app changes the days and leaves the rest');
+select t.is(public.trip_plan(:'trip') -> 'route' ->> 'rev', '3', 'one change is one version');
+select public.set_trip_route(:'trip', '[{"city":"athens","days":3},{"city":"naxos","days":3}]', current_date + 10, '{}');
+select t.is(public.trip_plan(:'trip') -> 'ways', '{}'::jsonb, 'and it can be taken back');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"note":"hi"}')$$, :'trip'), 'only the ways the app knows');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"nights":["<b>"]}')$$, :'trip'), 'a night is two city ids');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wheels":"naxos"}')$$, :'trip'), 'cars are a list');
+select t.as('maya');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{}')$$, :'trip'), 'a viewer changes nothing');
+select t.refused(format($$select private.set_trip_route_before_ways(%L, '[]', null)$$, :'trip'), '...by no other door');
+
+-- ---------------------------------------------------------------- a tell is yours
+select t.as('jo');
+select t.changes(format($$insert into public.trip_tells (trip_id, account_id, food) values (%L, t.id('jo'), '{"dont":["pork"],"allergic":["peanut"],"pen":true}')$$, :'trip'), 1, 'Jo tells the group about the peanuts');
+select t.refused(format($$insert into public.trip_tells (trip_id, account_id, pace) values (%L, t.id('sam'), 'chair')$$, :'trip'), 'nobody tells for someone else');
+select t.refused($$update public.trip_tells set food = '{"dont":["<b>hi"],"allergic":[],"pen":false}'$$, 'no free text');
+select t.refused($$update public.trip_tells set food = '{"dont":[],"allergic":[],"pen":false,"why":"x"}'$$, 'nothing but the three');
+select t.refused($$update public.trip_tells set work = '{"2027-04-07":["nine","five"]}'$$, 'hours are hours');
+select t.refused($$update public.trip_tells set pace = 'slow'$$, 'step-free or gentle');
+select t.changes($$update public.trip_tells set work = '{"2027-04-07":["09:00","17:00"]}'$$, 1, 'and when Jo works');
+select t.as('sam');
+select t.is(public.trip_plan(:'trip') -> 'tells' -> 0 -> 'food' -> 'allergic' ->> 0, 'peanut', 'the others on the trip know');
+select t.changes($$update public.trip_tells set food = null$$, 0, '...and cannot change it');
+select t.changes($$delete from public.trip_tells$$, 0, '...or remove it');
+select t.as('maya');
+select t.sees($$select 1 from public.trip_tells$$, 0, 'a viewer never learns what someone cannot eat');
+select t.is(public.trip_plan(:'trip'), null::jsonb, '...nor through the plan');
+select t.refused(format($$insert into public.trip_tells (trip_id, account_id, pace) values (%L, t.id('maya'), 'chair')$$, :'trip'), '...and has nothing to tell');
+
+-- ---------------------------------------------------------------- taking it back, and your data
+select t.as('jo');
+select t.is(jsonb_array_length(public.export_my_data() -> 'what_you_told_a_trip'), 1, 'your data has what you told');
+update public.trip_tells set food = null;
+select t.as('sam');
+select t.is(public.trip_plan(:'trip') -> 'tells' -> 0 -> 'food', 'null'::jsonb, 'taken back is gone for everyone');
+select t.is(public.trip_plan(:'trip') -> 'tells' -> 0 -> 'work' ->> '2027-04-07', '["09:00", "17:00"]', '...and the rest stays as it was');
+
+-- ---------------------------------------------------------------- once the trip is over
+reset role;
+-- As if time had passed: nobody can back-date a trip themselves.
+alter table public.trips disable trigger guard_trip_dates;
+update public.trips set starts_on = current_date - 20, ends_on = current_date - 10 where id = :'trip';
+select t.as('sam');
+select t.is(jsonb_array_length(public.trip_plan(:'trip') -> 'tells'), 0, 'over, the others no longer see it');
+select t.as('jo');
+select t.sees($$select 1 from public.trip_tells$$, 1, 'your own is yours to see until it is tidied away');
+reset role;
+select private.housekeeping();
+select t.sees($$select 1 from public.trip_tells$$, 0, 'and the daily tidy-up deletes it');
+
+-- ---------------------------------------------------------------- leaving
+update public.trips set starts_on = current_date + 10, ends_on = current_date + 20 where id = :'trip';
+alter table public.trips enable trigger guard_trip_dates;
+select t.as('jo');
+insert into public.trip_tells (trip_id, account_id, pace) values (:'trip', t.id('jo'), 'gentle');
+delete from public.trip_travellers where trip_id = :'trip' and account_id = t.id('jo');
+reset role;
+select t.sees($$select 1 from public.trip_tells$$, 0, 'leaving takes what you told');
+select t.finish();
+rollback;
