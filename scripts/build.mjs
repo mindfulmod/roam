@@ -105,6 +105,7 @@ const guide = await readJson('data/guide.json'),
   roads = await readJson('data/roads.json'),
   safari = await readJson('data/safari.json'),
   ski = await readJson('data/ski.json'),
+  themeParks = await readJson('data/parks.json'),
   connect = await readJson('data/connect.json'),
   drive = await readJson('data/drive.json'),
   holidays = await readJson('data/holidays.json');
@@ -400,6 +401,13 @@ for (const c of cities) {
   }
   if (ski.cities[c.id]) c.ski = ski.cities[c.id];
 }
+// Theme parks (data/parks.json, src/parks.js): the facts of a day there; `auto: false` ones wait to be asked for.
+for (const c of cities)
+  for (const it of c.items) {
+    const { city, auto, ...fw } = themeParks.places[it.id] || {};
+    if (city) it.fw = fw;
+    if (auto === false) it.ask = 1;
+  }
 // Daily fees counted in a city's day cost (data/day-costs.json), named beside it: "+ park fee".
 const dayFees = (await readJson('data/day-costs.json')).fees;
 for (const c of cities) if (dayFees[c.id]?.short) c.dayFee = dayFees[c.id].short;
@@ -753,7 +761,18 @@ function withRides(costs) {
       ...(s.rent && { rent: s.rent.cost }),
       ...(s.lesson?.cost && { lesson: [s.lesson.days, ...s.lesson.cost] }),
     };
-  return { ...costs, rides, nights, passes: roads.passes, safari: parks, ski: slopes };
+  // Theme parks: a day ticket, [low, high] by date.
+  const gates = {};
+  for (const [id, x] of Object.entries(themeParks.places)) (gates[x.city] ??= {})[id] = x.cost;
+  return {
+    ...costs,
+    parks: gates,
+    rides,
+    nights,
+    passes: roads.passes,
+    safari: parks,
+    ski: slopes,
+  };
 }
 
 // Weekend trips from each home city (src/weekend.js): minutes by road (data/weekend.json, routed) and
@@ -889,6 +908,7 @@ const MORE_ITEM = [
   'chair',
   'reach',
   'road',
+  'fw',
 ];
 // Keep in step with MOOD_WORDS in src/choose.js.
 const MOOD_WORDS = {
@@ -1187,6 +1207,8 @@ const CSS_FILES = [
   ['src/safari.css', 'town'],
   ['src/ski.css', 'town'],
   ['src/skisheet.css', 'tap'],
+  ['src/parks.css', 'town'],
+  ['src/parksheet.css', 'tap'],
   ['src/mapmade.css', 'late'],
   ['src/print-edge.css', 'own'],
   ['src/road.css', 'own'],

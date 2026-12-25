@@ -285,6 +285,7 @@ const TAP_OPENS = [
   'by-open', // with a baby
   'bz-open', // work hours
   'sw-open', // who skis, which days
+  'fw-open', // a day at a theme park
   'gk-open', // what you tell the group
   'chg-open', // change the trip
   'cg-open', // the days you are there

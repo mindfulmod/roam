@@ -361,8 +361,8 @@ function geSpots() {
   if (st && Number.isFinite(st.lat))
     out.push({ key: 'stay', label: st.label || 'Our stay', lat: st.lat, lon: st.lon, ic: 'moon' });
   for (const p of geStopsToday()) out.push({ key: p.id, label: p.name, place: p.id, ic: 'pin' });
-  // On a ski day, the foot of the lifts (src/ski.js).
-  const ski = swMeetSpot();
+  // On a ski day, the foot of the lifts (src/ski.js); in a park, a spot everyone knows (src/parks.js).
+  const ski = swMeetSpot() || fwMeetSpot();
   if (ski?.spot) out.unshift(ski.spot);
   if (geMeet.here) out.push({ ...geMeet.here, key: 'here', ic: 'locate' });
   if (!out.length && c) out.push({ key: 'city', label: c.name, lat: c.lat, lon: c.lon, ic: 'pin' });
@@ -673,7 +673,7 @@ function gePick(btn) {
 function geShow(which) {
   geOpen = which;
   // Skiing today: the hour everyone is down, and the lesson as one of the ways to go.
-  const ski = which === 'meet' && swMeetSpot();
+  const ski = which === 'meet' && (swMeetSpot() || fwMeetSpot());
   if (ski && !geMeet.time && tlNow() < ski.time) {
     geMeet.time = ski.time;
     if (ski.lesson) splForm.more ||= 'Ski lesson';

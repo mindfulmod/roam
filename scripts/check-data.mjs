@@ -1796,6 +1796,26 @@ for (const id of meta.cityOrder) {
     if (!ids.has(id) || !months.every((m) => m >= 1 && m <= 12)) err(`ski: months of ${id}`);
   for (const id of s.asked) if (!ids.has(id)) err(`ski: no place ${id}`);
 }
+// Theme parks (data/parks.json, src/parks.js): places are ours, the hours run on, links are https.
+{
+  const k = await readJson('data/parks.json');
+  for (const [id, x] of Object.entries(k.places)) {
+    const w = `parks ${id}`,
+      p = (await readJson(`data/cities/${x.city}.json`)).items.find((i) => i.id === id);
+    if (!p) err(`${w}: no such place in ${x.city}`);
+    else if (String(p.price) !== String(x.cost)) err(`${w}: its price in the city's file differs`);
+    if (!(x.early > 0 && x.open - x.early > 300 && x.open < 660 && x.close > 1020))
+      err(`${w}: hours in minutes`);
+    if (!(x.cost?.[0] > 0 && x.cost[1] >= x.cost[0])) err(`${w}: cost [low, high]`);
+    if (!['fair', 'sea', 'coaster'].includes(x.look)) err(`${w}: look`);
+    for (const f of ['how', 'app', 'first', 'rest', 'eve', 'meet']) if (!x[f]) err(`${w}: ${f}`);
+    for (const u of [x.tickets, x.skip.url, x.move, x.via, x.home?.url, x.timed?.url, x.book?.url])
+      if (u && !/^https:/.test(u)) err(`${w}: link ${u}`);
+    if (x.home?.last && !(/^\d\d:\d\d$/.test(x.home.last) && x.home.asof && x.home.url))
+      err(`${w}: a last train needs its month and a link`);
+    for (const [t, a, b] of x.shut || []) if (!t || !(a <= b) || !x.via) err(`${w}: shut ${t}`);
+  }
+}
 // Safari parks (data/safari.json, src/safari.js): cities and places are ours, months are months.
 {
   const s = await readJson('data/safari.json'),

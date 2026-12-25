@@ -687,6 +687,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     travel = Boolean(d.to),
     now = [],
     more = [];
+  // In a park, the town's crowds, kitchens and last trains are somebody else's day (src/parks.js).
+  const fair = !travel && fwIn(d.items);
   const put = (show, ico, label, html) => {
     if (!html) return;
     if (show) now.push(html);
@@ -717,7 +719,7 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     const booked =
       tkList().some((t) => t.day === date && t.at && t.at < '10:30') || bzOn(date)?.[0] < 10.5;
     // Once the quiet hour has gone, saying so helps nobody.
-    put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
+    put(am && !booked, 'clock', 'Crowds', booked || fair ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
@@ -731,7 +733,7 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
     // Lunch before kitchens close, dinner late or early, at the hour there (src/hours.js).
     const oh = ohToday(here);
-    put(oh.lead, 'food', 'Meal times', oh.html);
+    put(oh.lead, 'food', 'Meal times', fair ? '' : oh.html);
     // A temple, mosque or onsen today: what to wear or bring, before leaving (src/manners.js).
     // Bring, under Next up, already asks for the same things when they are for today.
     put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
@@ -746,6 +748,9 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   put(h < 15, 'ship', 'Ride', rsTodayHtml(here, d));
   // A ski day: who is where, the lift hours, when you meet (src/ski.js).
   if (!travel) put(true, 'ski', 'Skiing', swTodayHtml(here, date));
+  // A day at a theme park, and the evening before it (src/parks.js).
+  if (fair) now.unshift(fwTodayHtml(d, date));
+  if (eve) put(true, 'fair', 'Tomorrow', fwEveHtml(rdDayList()[i + 1], tpShift(date, 1)));
   // On safari: the shape of the day, and the guard after dark (src/safari.js).
   if (!travel) put(true, 'paw', 'Safari', srTodayHtml(here));
   // A trick to know at one of today's stops, before setting off (src/traps.js).
@@ -754,12 +759,12 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   put(false, 'eye', 'To spot', spTodayHtml(here, d));
   // It leads for two days, then waits in More.
   put(!eve && since < 2, 'sun', 'Body clock', jlTodayHtml(since, date));
-  put(eve, 'moon', 'After dark', sfTodayHtml(here));
+  put(eve, 'moon', 'After dark', fair ? '' : sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
   put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));
   // Home: the clock there, a good time to call, "I'm OK" and how today feels (src/athome.js).
   put(hmTodayShow(here, i, date), 'home', 'Home', hmTodayHtml(here, i, date));
-  put(eve || (!arriving && since === 0), 'card', 'Getting around', mvTodayHtml(here));
+  put(eve || (!arriving && since === 0), 'card', 'Getting around', fair ? '' : mvTodayHtml(here));
   put(false, 'receipt', 'Fair prices', frTodayHtml(here));
   put(false, 'drop', 'Toilets', looTodayHtml(here));
   // A wash day: the usual way and its price, leading all day (src/wash.js).

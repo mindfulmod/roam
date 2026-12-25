@@ -341,3 +341,21 @@ last day, weekdays?]]}`. Boats that land in the small hours are left out. A tapp
   trips with friends.
 - **Every winter**: read next year's timetables on gtp.gr (`url` of each leg), Seajets and Blue Star, and
   replace the `sail` rows. The 2027 ones end 31 October 2027. Fares are "from" prices of December 2026.
+
+## A day at a theme park
+
+`src/parks.js`, `src/parksheet.js`, facts in `data/parks.json` (nine parks). A park is a whole day.
+
+- **Onto a day.** A park takes one day; the other days fill themselves again (`fwPut`). Saving a park
+  does not start "your own list" for the city. Without a day it gets the best one (`fwBest`): not the
+  first or last, Tuesday to Thursday if there is one. Parks with `auto: false` (Japan) never come into a
+  plan by themselves.
+- **The hours** (`fwSteps`): gates before they open, one big ride, an early lunch, indoors through the
+  heat, a meeting, rides again, lights, home. Next up walks them (`fwNext`); Done ticks a step, not the
+  park. The town's crowds, kitchens and last trains are quiet that day.
+- **Tickets.** `BW_OPEN` has the day they open (`mo`: months ahead). Their price is in the trip's total.
+- **Said to be missing.** After `until` in the data, prices and hours "may not be out yet". `via` links the
+  page a figure was read on when the park's own would not open.
+- The scenes are ours. No park's castle, characters or signs.
+
+Recheck each spring: prices, line-skipping rules, last trains, rides that are shut.

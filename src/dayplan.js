@@ -399,6 +399,10 @@ function dyIdeaSheet(id) {
   );
 }
 function dyPut(id, n) {
+  if (fwIs(P[id])) {
+    closeModal();
+    return fwPut(id, n);
+  }
   const c = C[P[id].cityId];
   if (!saved(id)) {
     S.saved.push(id);
