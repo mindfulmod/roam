@@ -750,5 +750,29 @@
   "local": {
     "name": "Wien",
     "lang": "de"
-  }
+  },
+  "events": [
+    {
+      "name": "Donauinselfest",
+      "months": [
+        6,
+        7
+      ],
+      "when": "A weekend in late June or early July",
+      "note": "Free concerts on the Danube Island, with crowds in the hundreds of thousands.",
+      "url": "https://donauinselfest.at/",
+      "on": [
+        {
+          "from": "2027-06-25",
+          "to": "2027-06-27",
+          "what": "Donauinselfest",
+          "sub": "Free concerts on the Danube Island"
+        }
+      ],
+      "usual": [
+        "06-19",
+        "07-06"
+      ]
+    }
+  ]
 }

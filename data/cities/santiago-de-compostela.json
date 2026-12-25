@@ -582,5 +582,30 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q14314"
+  "wikidata": "Q14314",
+  "events": [
+    {
+      "name": "St James’s Day",
+      "local": "Día de Santiago",
+      "months": [
+        7
+      ],
+      "when": "24–25 July",
+      "note": "Fireworks over the cathedral on the night of the 24th, the great Mass on the 25th. In 2027 the 25th is a Sunday, which makes it a Holy Year: expect far more pilgrims.",
+      "on": [
+        {
+          "from": "07-24",
+          "to": "07-24",
+          "what": "St James’s Eve",
+          "sub": "Fireworks on the cathedral square at night"
+        },
+        {
+          "from": "07-25",
+          "to": "07-25",
+          "what": "St James’s Day",
+          "sub": "Great Mass, huge crowds"
+        }
+      ]
+    }
+  ]
 }

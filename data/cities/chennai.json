@@ -604,5 +604,23 @@
   "local": {
     "name": "சென்னை",
     "lang": "ta"
-  }
+  },
+  "events": [
+    {
+      "name": "Margazhi music season",
+      "months": [
+        12
+      ],
+      "when": "Mid December to 1 January",
+      "note": "Carnatic concerts and dance from morning to night in halls all over town.",
+      "on": [
+        {
+          "from": "12-15",
+          "to": "12-31",
+          "what": "Margazhi music season",
+          "sub": "Concerts all day in the city halls"
+        }
+      ]
+    }
+  ]
 }

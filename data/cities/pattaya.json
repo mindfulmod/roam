@@ -632,5 +632,29 @@
   "local": {
     "name": "เมืองพัทยา",
     "lang": "th"
-  }
+  },
+  "events": [
+    {
+      "name": "Songkran",
+      "months": [
+        4
+      ],
+      "when": "13–19 April",
+      "note": "The water fight lasts longest here and peaks on the 19th, Wan Lai.",
+      "on": [
+        {
+          "from": "04-13",
+          "to": "04-18",
+          "what": "Songkran",
+          "sub": "Water fights, trains and buses full"
+        },
+        {
+          "from": "04-19",
+          "to": "04-19",
+          "what": "Wan Lai water day",
+          "sub": "Beach Road shut, everyone soaked"
+        }
+      ]
+    }
+  ]
 }

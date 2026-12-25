@@ -568,5 +568,28 @@
   "local": {
     "name": "बोधगया",
     "lang": "hi"
-  }
+  },
+  "events": [
+    {
+      "name": "Buddha Purnima",
+      "months": [
+        4,
+        5
+      ],
+      "when": "Full moon of May",
+      "note": "The Buddha’s birth and awakening, under the tree where it happened.",
+      "on": [
+        {
+          "from": "2027-05-20",
+          "to": "2027-05-20",
+          "what": "Buddha Purnima",
+          "sub": "Prayers at the Mahabodhi Temple"
+        }
+      ],
+      "usual": [
+        "04-28",
+        "05-31"
+      ]
+    }
+  ]
 }

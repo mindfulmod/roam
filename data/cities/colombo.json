@@ -575,5 +575,41 @@
   "local": {
     "name": "කොළඹ",
     "lang": "si"
-  }
+  },
+  "events": [
+    {
+      "name": "Vesak",
+      "months": [
+        4,
+        5
+      ],
+      "when": "Full moon of May",
+      "note": "Paper lanterns on every street, lit story panels and free food for passers-by. No alcohol or meat is sold.",
+      "on": [
+        {
+          "from": "2027-05-19",
+          "to": "2027-05-20",
+          "what": "Vesak",
+          "sub": "Lanterns after dark, free food stalls"
+        }
+      ],
+      "usual": [
+        "04-28",
+        "05-31"
+      ]
+    },
+    {
+      "name": "Navam Perahera",
+      "months": [
+        2,
+        3
+      ],
+      "when": "Full moon of February",
+      "note": "Elephants, dancers and drummers from Gangaramaya temple.",
+      "usual": [
+        "02-01",
+        "03-02"
+      ]
+    }
+  ]
 }

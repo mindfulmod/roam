@@ -629,5 +629,39 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q1345"
+  "wikidata": "Q1345",
+  "events": [
+    {
+      "name": "Mummers Parade",
+      "months": [
+        1
+      ],
+      "when": "1 January",
+      "note": "Feathers, sequins and string bands strut up Broad Street all day.",
+      "on": [
+        {
+          "from": "01-01",
+          "to": "01-01",
+          "what": "Mummers Parade",
+          "sub": "Broad Street, most of the day"
+        }
+      ]
+    },
+    {
+      "name": "Fourth of July",
+      "months": [
+        7
+      ],
+      "when": "4 July",
+      "note": "Parade and fireworks where independence was signed.",
+      "on": [
+        {
+          "from": "07-04",
+          "to": "07-04",
+          "what": "Fourth of July",
+          "sub": "Parade by day, fireworks at night"
+        }
+      ]
+    }
+  ]
 }

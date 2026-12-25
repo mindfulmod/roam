@@ -692,5 +692,34 @@
     }
   ],
   "enriched": "2026-11-28",
-  "wikidata": "Q34932"
+  "wikidata": "Q34932",
+  "events": [
+    {
+      "name": "Brisbane Festival",
+      "months": [
+        9
+      ],
+      "when": "Three weeks in September",
+      "note": "Shows by the river, opened by Riverfire’s jets and fireworks.",
+      "url": "https://www.brisbanefestival.com.au/",
+      "on": [
+        {
+          "from": "2027-09-03",
+          "to": "2027-09-25",
+          "what": "Brisbane Festival",
+          "sub": "Shows by the river"
+        },
+        {
+          "from": "2027-09-04",
+          "to": "2027-09-04",
+          "what": "Riverfire",
+          "sub": "Fireworks over the river at night"
+        }
+      ],
+      "usual": [
+        "09-01",
+        "09-30"
+      ]
+    }
+  ]
 }
