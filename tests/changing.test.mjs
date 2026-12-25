@@ -219,6 +219,21 @@ test('a step ticked by hand asks again once the dates move', async () => {
   await over(page);
 });
 
+test('a first plan made in the same visit can change at once', async () => {
+  const page = await openApp(browser, origin, { hash: '#/trip', tz: 'UTC', viewport: PHONE });
+  await page.clock.install({ time: new Date(NOW) });
+  await read(page, () => {
+    Object.assign(S, { trip: ['tokyo'], days: { tokyo: 4 }, startDate: '2027-07-10' });
+    persist();
+    route();
+  });
+  await month(page);
+  assert.equal(await read(page, () => S.startDate), '2027-08-10');
+  await back(page);
+  assert.equal(await read(page, () => S.startDate), '2027-07-10');
+  await over(page);
+});
+
 test('during the trip only what is ahead can change', async () => {
   const page = await solo({ now: '2027-07-13T09:00:00Z' });
   await tap(page, '[data-action="chg-open"][data-id="menu"]').catch(async () => {

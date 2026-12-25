@@ -726,6 +726,9 @@ const defaultState = () => ({
   street: true,
   checklist: [],
   stays: {},
+  // On hold or called off, and bookings still on old days (src/changed.js).
+  hold: '',
+  loose: {},
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
   // The city the trip ends in again, for the flight home (tripBack): the first one's id, or ''.
