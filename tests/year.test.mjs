@@ -42,7 +42,14 @@ test('sliding along the year changes the drawing on the way and the page when yo
   assert.equal(await month(page), 'April');
   assert.match(await page.locator('.yr-facts').innerText(), /°.*Very busy.*\$/s);
   assert.equal(await saved(page), 0, 'the rest of the page waits');
+  // The drawing is right the moment you let go, not a little later.
+  await page.evaluate(() =>
+    document.addEventListener('pointerup', () => {
+      window.atLetGo = document.querySelector('.yr .skyline').getAttribute('aria-label');
+    }),
+  );
   await page.mouse.up();
+  assert.match(await page.evaluate(() => window.atLetGo), /in April, cherry blossom/);
   assert.equal(await saved(page), 4);
   assert.match(await page.locator('.citycost h3').innerText(), /in April$/);
   assert.match(
