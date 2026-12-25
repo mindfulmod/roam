@@ -191,7 +191,7 @@ test('plain wishes find three places that suit, and a tap on the wish drops it',
   const wishes = {
     'beach with kids in march': /With kids · beaches · March/,
     honeymoon: /For two/,
-    'skiing in january': /Snow · January/,
+    'skiing in january': /Skiing · January/,
     'christmas markets': /Christmas markets · December/,
     'cool in august': /Somewhere cool · August/,
     'cheap city break in europe': /Europe · low cost/,

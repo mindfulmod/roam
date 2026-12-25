@@ -222,7 +222,11 @@ function tpShared(row, planned = tpPlanHome()?.shared === row.id) {
     stops = log?.stops || [],
     dates = planned ? tgPlanDates() : { starts: '', ends: '' },
     // Waiting or called off: the dates it had count for nothing (src/changed.js).
-    held = planned ? S.hold : tsStore()?.trips[row.id]?.plan?.route?.ways?.hold || '';
+    held = planned ? S.hold : tsStore()?.trips[row.id]?.plan?.route?.ways?.hold || '',
+    // Until it begins, the trip goes by the plan on this phone, also before the list of trips has
+    // heard that it moved (plMoveTrip).
+    today = tlToday(),
+    moved = dates.starts >= today && !(row.starts && row.starts <= today);
   return tpMake({
     key: 't:' + row.id,
     id: row.id,
@@ -231,7 +235,9 @@ function tpShared(row, planned = tpPlanHome()?.shared === row.id) {
     cover: stops.find((s) => validPlace(s.place))?.place || (planned ? S.trip[0] : ''),
     ...(held
       ? { hold: held, starts: '', ends: '' }
-      : { starts: row.starts || dates.starts, ends: row.ends || dates.ends }),
+      : moved
+        ? dates
+        : { starts: row.starts || dates.starts, ends: row.ends || dates.ends }),
     days: stops.map((s) => s.day),
     plan: planned ? '#/trip' : '#/plan/' + row.id,
     log: '#/log?trip=' + row.id,

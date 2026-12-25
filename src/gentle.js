@@ -24,7 +24,11 @@
 // - Pack: shoes already walked in, and a cushion for long rides.
 
 const GN_REST = '1–3 pm';
-const GN_PACE = 'Gentle days: two things, a rest after lunch, rides past 10 min on foot';
+// Beside the line for little ones (KD_PACE) only what that one does not say.
+const gnPace = () =>
+  kdNaps()
+    ? 'Gentle for everyone: rides past 10 min on foot'
+    : 'Gentle days: two things, a rest after lunch, rides past 10 min on foot';
 
 // Does this trip want a rest after lunch: little ones or slower walkers along.
 function gnRestDay() {
