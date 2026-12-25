@@ -988,6 +988,7 @@ const CSS_FILES = [
   ['src/plan.css', 'late'],
   ['src/groupease.css', 'late'],
   ['src/split.css', 'town'],
+  ['src/comego.css', 'late'],
   ['src/motion.css', false],
   ['src/look.css', false],
   ['src/pics.css', false],

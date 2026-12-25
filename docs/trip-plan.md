@@ -39,6 +39,8 @@ Nobody is ranked: the plan never counts who did what, who voted most, or who ans
 - `trip_plan_votes`: "I'd go" on an idea, or one answer to a poll.
 - `trip_plan_ticks`: "packed", on something each of you brings. Seen by you alone.
 - `trip_plan_replies`: replies under any item. Removed by their author, never rewritten.
+- `trip_parties`: the days you come and go, and how many come with you (see "Coming and going" in
+  [group-ease.md](group-ease.md)). A shared booking's cost is divided by these heads.
 - `trips.plan_version`: counts up with every change, so a phone fetches the plan only when
   something changed.
 
