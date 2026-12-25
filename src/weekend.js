@@ -97,14 +97,6 @@ function gwAir(o, c) {
     ? 0
     : Math.round((km / 800) * 2 + 1) * 30;
 }
-// The open trip goes there and back by road or rail: 'train', 'ferry', 'car', '' where the way is
-// not known. null for a trip that flies. The Book step and Ready to go ask, so that neither talks
-// of flights for a weekend up the road.
-function gwLand() {
-  const o = budgetOrigin(),
-    way = nearHome(o, C[S.trip[0]]);
-  return way && nearHome(o, C[S.trip.at(-1)]) ? way.by : null;
-}
 const GW_ROW = {
   '': ['train', 'Train or bus', 'A few weeks before'],
   train: ['train', 'Train', 'A few weeks before'],

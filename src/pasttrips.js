@@ -754,3 +754,18 @@ document.addEventListener('keydown', (e) => {
   ptNow.ids = [c.id];
   ptDraw();
 });
+// "Change the trip": its days. The sheet opens on more pages than the calendar.
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest?.('form.cl-hand');
+  if (!f) return;
+  e.preventDefault();
+  const from = f.elements.from.value,
+    to = f.elements.to.value;
+  if (!validDate(from) || !validDate(to)) return;
+  if (to < from) return toast('The last day is before the first.');
+  S.past = S.past.map((p) => (p.id === f.dataset.id ? { ...p, from, to, rough: '' } : p));
+  persist();
+  closeModal();
+  clAgain();
+  document.dispatchEvent(new CustomEvent('trip-moved', { detail: from }));
+});

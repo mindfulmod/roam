@@ -812,8 +812,17 @@ function cleanAgreed(a, trip) {
   }
   return out;
 }
+// One value as it was last saved, or ''.
+function stateWas(k) {
+  try {
+    return JSON.parse(stateRaw || '{}')[k] || '';
+  } catch {
+    return '';
+  }
+}
 function persist() {
   stateTake();
+  if (typeof lmDated === 'function') lmDated(stateWas('startDate'));
   const text = JSON.stringify(S);
   if (keepWrite(STATE_KEY, text)) stateRaw = text;
   updateCounts();

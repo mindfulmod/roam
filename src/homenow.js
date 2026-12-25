@@ -217,6 +217,8 @@ function hnFocus(ph) {
   if (ph.k === 'plan') {
     const d = hnDaysTo(t),
       cities = hnPlanCities(t),
+      // Flying out this evening for a trip that starts tomorrow (src/soon.js).
+      fly = d === 1 && t.plan === '#/trip' ? lmFly() : null,
       pic = cities[0] || t.cover,
       len = t.to && t.from ? tpDays(t.from, t.to) + 1 : 0,
       // The headline counts the days, so the ticket says what it does not: how long, and the date
@@ -235,8 +237,8 @@ function hnFocus(ph) {
     return `<div class="hn-focus">${hnTicket(
       tpOpen(t),
       pic,
-      t.title,
-      sub,
+      fly ? fly.title : t.title,
+      fly ? esc(nuWords(fly)) : sub,
       d === null
         ? `${icon('calendar')}<em>dates</em>`
         : d <= 0

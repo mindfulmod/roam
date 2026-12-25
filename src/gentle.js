@@ -259,7 +259,10 @@ function gnReadyRow() {
     id: 'assist',
     ico: 'plane',
     title: snHelpHtml() ? 'Help at the airport and stations' : 'Help at the airport',
-    short: 'Free · ask 48 h before you fly',
+    short:
+      lmLeft() !== null && lmLeft() < 4
+        ? 'Free · call the airline today'
+        : 'Free · ask 48 h before you fly',
     more: `<p>A wheelchair or a ride to the gate, help through security, boarding first. It’s free.</p><p>Ask the airline when you book, at the latest 48 hours before. Bringing a walker or chair? Tell them too.</p><p>${external('https://otc-cta.gc.ca/eng/publication/accessible-travel-all-everywhere', 'Planning ahead, otc-cta.gc.ca ↗')}</p>${snHelpHtml()}`,
   };
 }

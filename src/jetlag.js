@@ -168,7 +168,8 @@ function jlLandTip(t = jlLand()) {
 
 // The Ready to go fold: nights before, on the plane, landing, first days.
 function jlReadyHtml(j) {
-  const n = Math.min(3, Math.floor(Math.abs(j.shift))),
+  // Only nights still to come: the shift starts tonight, however few are left.
+  const n = Math.min(3, Math.floor(Math.abs(j.shift)), Math.max(0, lmLeft() ?? 3)),
     step = j.east ? -1 : 1,
     night = (k) => {
       if (!S.startDate) return `${n - k} night${n - k > 1 ? 's' : ''} before`;
@@ -189,8 +190,12 @@ function jlReadyHtml(j) {
       .join('');
   const place = esc(j.c.name);
   return `<div class="jl">
-<h5>${icon('calendar')}Nights before</h5><p class="jl-sub">1 h ${j.east ? 'earlier' : 'later'} each night, if you can</p>
-<ul class="jl-nights">${nights}</ul>
+${
+  n
+    ? `<h5>${icon('calendar')}Nights before</h5><p class="jl-sub">1 h ${j.east ? 'earlier' : 'later'} each night, if you can</p>
+<ul class="jl-nights">${nights}</ul>`
+    : ''
+}
 <h5>${icon('plane')}On the plane</h5>
 <ul class="jl-plane"><li>${icon('clock')}Watch to ${place} time</li><li>${icon('moon')}<span>Sleep in ${place}'s night<small>${jlSpan(sleepAt)}${j.home.name === 'home' ? ' at home' : ` ${esc(j.home.name)} time`}</small></span></li><li>${icon('drop')}Water, not much coffee or alcohol</li></ul>
 <h5>${icon('bag')}Landing</h5>

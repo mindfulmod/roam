@@ -208,3 +208,26 @@ div.rd-row.tip {
 .citycost-head .cc-who {
   display: inline-block;
 }
+
+/* "Night flight? You land Sat 17 Apr": one line with its own answer (src/soon.js). */
+.lm-night {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0;
+}
+.lm-night > .icon {
+  flex: none;
+  color: var(--teal);
+}
+.lm-night > span {
+  flex: 1 1 11em;
+}
+/* The evening you fly out has a take-off and nothing to walk to yet. */
+.lm-fly .nu-side[hidden] {
+  display: none;
+}
+.lm-fly .rd-tools {
+  margin-top: 12px;
+}
