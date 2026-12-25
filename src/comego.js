@@ -6,12 +6,15 @@
 //   - Your own phone follows it: until you land, Today shows the way there, not sights you can't
 //     reach (cgStep in Next up); your last day has your own way home (cgEnd, src/ready.js).
 //   - Energy, splitting up and new costs ask only the people who are there that day.
+//   - The day you all land, and the day you fly home, are in src/meetup.js. The sheet where you say
+//     your days is src/meetupsheet.js.
 //   - Costs count heads: a family of three is three, and any cost can be split your own way.
 //   - Stops the others log on days you weren't there are marked "I wasn't there" for you.
 //
 // Travellers only (supabase/migrations/20261225000100_come_and_go.sql, docs/group-ease.md).
 const CG_MAX = 9;
-let cgForm = null; // the sheet's own answers while it is open
+// How you get there: an airport's code, or 'land' for a train, a bus or a car; '' when not said.
+const cgVia = (v) => (/^([A-Z]{3}|land)$/.test(v || '') ? v : '');
 
 const cgClean = (list) =>
   (Array.isArray(list) ? list : [])
@@ -26,6 +29,8 @@ const cgClean = (list) =>
         fromAt: from ? tlTime(x.from_at) : '',
         to,
         toAt: to ? tlTime(x.to_at) : '',
+        fromVia: from ? cgVia(x.from_via) : '',
+        toVia: to ? cgVia(x.to_via) : '',
         adults: n(x.adults),
         kids: n(x.kids),
       };
@@ -36,8 +41,21 @@ const cgOfRow = (row, who) => ({
   fromAt: row.arrives_at || '',
   to: row.leaves_on || '',
   toAt: row.leaves_at || '',
+  fromVia: row.arrives_via || '',
+  toVia: row.leaves_via || '',
   adults: row.adults,
   kids: row.kids,
+});
+// The other way round, as it is sent.
+const cgRowOf = (y) => ({
+  arrives_on: y?.from || null,
+  arrives_at: (y?.from && y.fromAt) || null,
+  arrives_via: (y?.from && y.fromVia) || null,
+  leaves_on: y?.to || null,
+  leaves_at: (y?.to && y.toAt) || null,
+  leaves_via: (y?.to && y.toVia) || null,
+  adults: y?.adults || 0,
+  kids: y?.kids || 0,
 });
 function cgApply(plan, op, me) {
   plan.parties = plan.parties.filter((x) => x.who !== me);
@@ -128,15 +146,7 @@ function cgStep(dates, mins, here) {
 // "Only me": you land a day after the trip begins, and the trip stays as it is for the others.
 function cgLandLater() {
   const x = cgMine(),
-    row = (y) => ({
-      arrives_on: y?.from || null,
-      arrives_at: y?.fromAt || null,
-      leaves_on: y?.to || null,
-      leaves_at: y?.toAt || null,
-      adults: y?.adults || 0,
-      kids: y?.kids || 0,
-    }),
-    say = (y) => plQueue(S.with, [{ k: 'p:gparty', row: row(y) }]) && (rerenderTrip(), true),
+    say = (y) => plQueue(S.with, [{ k: 'p:gparty', row: cgRowOf(y) }]) && (rerenderTrip(), true),
     day = tpShift(S.startDate, 1);
   if (say({ ...x, from: day, fromAt: '' }))
     toast(`You join on ${plShort(day)}. The trip stays as it is for the others.`, {
@@ -154,11 +164,21 @@ function cgWaitHtml(dates, x) {
 // Home already while the others go on: no Today of somebody else's city.
 const cgHomeHtml = (dates) =>
   `<section class="cg-wait">${icon('home')}<div><b>You’re home</b><p>The others are there until ${esc(stDate(dates.all, { day: 'numeric', month: 'long' }))}.</p></div><a class="btn light small" href="#/log?trip=${S.with}">See their days</a></section>`;
-// On the day you join or go home, the day's stops are the others'.
-const cgTheirs = (dates) =>
-  cgJoins(dates) || (dates.today === dates.last && dates.last !== dates.all)
-    ? `<p class="cg-theirs">${icon('friends')} The others today</p>`
-    : '';
+// On the day you join or go home: what the others do before you are there or after you leave, by
+// name. With no time known, the day's stops are all theirs.
+function cgTheirs(dates, day) {
+  const words = (t) => `<p class="cg-theirs">${icon('friends')}<span>${esc(t)}</span></p>`,
+    miss = (day?.miss || []).map((id) => P[id].name);
+  if (miss.length)
+    return words(
+      `${day.edge.land ? 'Before you’re there' : 'After you leave'}, the others: ${listNames(miss)}`,
+    );
+  return day?.edge?.land ||
+    day?.edge?.leave ||
+    !(cgJoins(dates) || (dates.today === dates.last && dates.last !== dates.all))
+    ? ''
+    : words('The others today');
+}
 // Somebody else gets here or goes home today: one quiet line, so there is a hug at the door.
 function cgTodayHtml(plan) {
   const day = tlToday(),
@@ -233,94 +253,10 @@ function cgHtml(plan) {
     people.map((t) => t.id),
   )
     .map(row)
-    .join('')}</ul></section>`;
+    .join(
+      '',
+    )}</ul>${plan.trip.id === S.with ? muLine(span.first, null, plan) + muLine(span.last, null, plan) : ''}</section>`;
 }
 
-// ---------------------------------------------------------------- the sheet
-function cgSheet() {
-  const f = cgForm,
-    step = (key, label, sub) =>
-      `<div class="cg-step"><span><b>${label}</b><small>${sub}</small></span><span class="stepper"><button type="button" data-action="cg-n" data-key="${key}" data-dir="-1" aria-label="Fewer: ${label}"${f[key] ? '' : ' disabled'}>${icon('minus')}</button><strong aria-live="polite">${f[key]}</strong><button type="button" data-action="cg-n" data-key="${key}" data-dir="1" aria-label="More: ${label}"${f[key] < CG_MAX ? '' : ' disabled'}>${icon('plus')}</button></span></div>`,
-    when = (key, ico, label) =>
-      `<fieldset class="cg-when"><legend>${icon(ico)} ${label}</legend><input type="date" id="cg-${key}" value="${esc(f[key])}" min="${f.min}" max="${f.max}" aria-label="${label}, day"><input type="time" id="cg-${key}At" value="${esc(f[key + 'At'])}" aria-label="${label}, time if you know it"></fieldset>`;
-  return `<div class="ge-sheet cg-sheet"><h2 tabindex="-1">${icon('calendar')} Your days</h2>${when('from', 'plane', 'You get there')}${when('to', 'home', 'You go home')}<p class="ge-q">${icon('friends')} Coming with you, without the app</p>${step('adults', 'Grown-ups', 'A partner, a grandparent')}${step('kids', 'Children', 'Only how many, never names')}<p class="cg-note">${icon('eyeoff')} Only the people on this trip see this</p><button type="button" class="btn" data-action="cg-save">${icon('check')} Save</button></div>`;
-}
-function cgOpen(trip) {
-  const plan = plView(trip),
-    span = plan && cgSpan(plan);
-  if (!span) return;
-  const x = cgOf(plan, plMe());
-  cgForm = {
-    trip,
-    first: span.first,
-    last: span.last,
-    // A few days either side: some come early and stay on.
-    min: tpShift(span.first, -30),
-    max: tpShift(span.last, 30),
-    from: x?.from || span.first,
-    fromAt: x?.fromAt || '',
-    to: x?.to || span.last,
-    toAt: x?.toAt || '',
-    adults: x?.adults || 0,
-    kids: x?.kids || 0,
-  };
-  geOpen = '';
-  showModal(cgSheet(), 'Your days');
-}
-function cgSave() {
-  const f = cgForm;
-  if (!f) return;
-  if (f.from && f.to && f.from > f.to) return toast('You go home before you get there.');
-  // The whole trip is no answer at all, so it still holds when the trip moves.
-  const from = f.from && (f.from !== f.first || f.fromAt) ? f.from : null,
-    to = f.to && (f.to !== f.last || f.toAt) ? f.to : null,
-    plan = plView(f.trip),
-    was = plan ? cgAll(plan) : 0,
-    ok = plQueue(f.trip, [
-      {
-        k: 'p:gparty',
-        row: {
-          arrives_on: from,
-          arrives_at: (from && f.fromAt) || null,
-          leaves_on: to,
-          leaves_at: (to && f.toAt) || null,
-          adults: f.adults,
-          kids: f.kids,
-        },
-      },
-    ]);
-  if (!ok) return;
-  // The number of travellers follows, unless it was set by hand to something else.
-  if (S.with === f.trip && S.people === was) {
-    S.people = cgAll(plView(f.trip));
-    persist();
-  }
-  closeModal();
-  if (location.hash.startsWith('#/trip')) rerenderTrip();
-  plChanged(f.trip);
-  toast('Saved. The others see it too.');
-}
 // Stops the others log while you aren't there (src/split.js marks them "I wasn't there").
 const cgMissed = (plan, me, day) => !cgThere(cgOf(plan, me), day);
-
-document.addEventListener('click', (e) => {
-  const b = e.target.closest?.('[data-action^="cg-"]');
-  if (!b) return;
-  const { action, key, dir } = b.dataset;
-  if (action === 'cg-open') cgOpen(PL?.trip || S.with);
-  else if (action === 'cg-save') cgSave();
-  else if (action === 'cg-n' && cgForm) {
-    cgForm[key] = Math.min(CG_MAX, Math.max(0, cgForm[key] + Number(dir)));
-    const at = `.cg-sheet [data-key="${key}"][data-dir="${dir}"]`;
-    $('.cg-sheet').outerHTML = cgSheet();
-    ($(at)?.disabled ? $(`.cg-sheet [data-key="${key}"]:not(:disabled)`) : $(at))?.focus({
-      preventScroll: true,
-    });
-  }
-});
-document.addEventListener('change', (e) => {
-  const m = e.target.id?.match(/^cg-(from|to)(At)?$/);
-  if (!m || !cgForm) return;
-  const v = e.target.value;
-  cgForm[m[1] + (m[2] || '')] = m[2] ? tlTime(v) : validDate(v) ? v : '';
-});

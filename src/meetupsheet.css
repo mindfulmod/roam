@@ -1,0 +1,176 @@
+/* Landing day and going home, drawn (src/meetupsheet.js): one road down the page. Everyone's own road
+   joins it where they get into town, or turns off where they leave. */
+.mu-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mu-road {
+  margin: 18px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.mu-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 20px;
+}
+/* The main road: from the first who lands on, or up to the last who leaves. */
+.mu-row::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 71px;
+  width: 14px;
+  background:
+    repeating-linear-gradient(180deg, #f7f4ee 0 7px, transparent 7px 14px) 50% 0 / 1.6px 100%
+      no-repeat,
+    var(--road-bed);
+}
+.mu-road.in .mu-row:first-child::before {
+  top: 50px;
+}
+.mu-road.out .mu-row:last-child::before {
+  bottom: auto;
+  height: 6px;
+}
+.mu-road.in .mu-row:last-child::before {
+  border-radius: 0 0 7px 7px;
+}
+.mu-side {
+  position: relative;
+  z-index: 1;
+  min-height: 58px;
+}
+.mu-branch {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 60px;
+  height: 56px;
+  overflow: visible;
+}
+.mu-branch .mu-bed {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: butt;
+}
+.mu-branch .mu-lane {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-dasharray: 7 7;
+}
+.mu-faces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mu-road.out .mu-faces {
+  top: 28px;
+}
+.mu-faces .st-avatar.tiny {
+  --av: 28px;
+  margin: 0;
+}
+.mu-who,
+.mu-sub,
+.mu-own {
+  margin: 0;
+}
+.mu-who {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.mu-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mu-port {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.mu-port .icon,
+.mu-own .icon {
+  width: 14px;
+  height: 14px;
+}
+.mu-ride {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 8px 12px 8px 16px;
+  box-shadow: var(--road-side);
+}
+.mu-ride .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.mu-ride span {
+  display: grid;
+}
+.mu-ride small,
+.mu-own {
+  color: var(--muted);
+  font-size: 14px;
+}
+.mu-own {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+/* Together: a milestone on the road. */
+.mu-stone .mu-side > .icon {
+  position: absolute;
+  top: 2px;
+  left: 60px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: var(--r-stone);
+  background: var(--teal-fill);
+  color: #fff;
+}
+.mu-stone .mu-who {
+  font-size: 18px;
+}
+.mu-stone .btn {
+  margin-top: 8px;
+}
+.mu-unsaid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mu-fit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 10px 12px 10px 18px;
+  box-shadow: var(--road-side);
+}
+.mu-fit p {
+  margin: 0;
+}

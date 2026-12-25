@@ -35,6 +35,8 @@ export const FEATURE_FILES = [
   'src/groupease.js',
   'src/split.js',
   'src/comego.js',
+  'src/meetup.js',
+  'src/meetupsheet.js',
   'src/tells.js',
   'src/trips.js',
   'src/aside.js',
@@ -214,6 +216,7 @@ export const CORE_FILES = [
   'src/groupease.js',
   'src/split.js',
   'src/comego.js',
+  'src/meetup.js',
   'src/tells.js',
   'src/aside.js',
   'src/cldays.js',
@@ -358,6 +361,7 @@ export const TAP_FILES = [
   'src/comfort.js',
   'src/workdays.js',
   'src/tellsheet.js',
+  'src/meetupsheet.js',
   'src/fly.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];

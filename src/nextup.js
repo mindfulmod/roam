@@ -279,6 +279,8 @@ function nuPick(dates, now = new Date()) {
   if (
     meet &&
     geToday(meet) &&
+    // Still in the air by then: the others meet, and you come later.
+    !(meet.day === today && d.day?.edge?.land && d.day.edge.from * 60 > nuMins(meet.at) + 60) &&
     !plView(trip).marks.some((k) => k.meet === meet.id && k.who === plMe() && k.state === 'here')
   ) {
     const p = validPlace(meet.place) ? P[meet.place] : null;

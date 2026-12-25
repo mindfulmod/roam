@@ -274,6 +274,8 @@ const TAP_OPENS = [
   'fl-open', // the airport, step by step
   'bz-open', // work hours
   'gk-open', // what you tell the group
+  'cg-open', // the days you are there
+  'mu-open', // how you all meet on the first day, and part on the last
 ]
   .map((a) => `[data-action="${a}"]`)
   .join();

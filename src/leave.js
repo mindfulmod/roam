@@ -222,13 +222,22 @@ const lvFlyAt = (d) =>
 // midnight is read as tonight's, just after midnight (a red-eye after the last day), not the
 // night before the last day. Without a known ride (no airport in Getting in) there is no honest
 // leave-by, so the road says when to be at the airport instead.
-function lvPlan(c, d) {
-  const fly = lvFlyAt(d),
-    m = fly.match(/^(\d{1,2}):(\d{2})$/);
+const lvPlan = (c, d) => lvPlanFor(c, lvFlyAt(d), lvVia(d), lvGet(lvTaxKey(d)) === '1');
+// The airport you said you leave from (src/comego.js), or 'land' for a train, bus or car.
+const lvVia = (d) => {
+  const x = cgMine();
+  return x?.to === d ? x.toVia : '';
+};
+// The ride to that airport, else to the main one.
+const lvRideTo = (c, via) =>
+  via === 'land' ? null : lvRides(c).find((r) => via && r.hub.code === via) || lvRide(c);
+// The same for anyone's flight: src/meetup.js asks for each of the group.
+function lvPlanFor(c, fly, via = '', tax = false) {
+  const m = fly.match(/^(\d{1,2}):(\d{2})$/);
   if (!m) return null;
-  const tax = lvGet(lvTaxKey(d)) === '1',
-    ride = lvRide(c)?.min[1],
-    at = +m[1] * 60 + +m[2] - lvBeThere(c) - (tax ? 30 : 0);
+  const land = via === 'land',
+    ride = land ? 30 : lvRideTo(c, via)?.min[1],
+    at = +m[1] * 60 + +m[2] - (land ? 0 : lvBeThere(c)) - (tax ? 30 : 0);
   let flyAt = +m[1] * 60 + +m[2],
     by = ride == null ? at : Math.floor((at - ride - 15) / 5) * 5;
   const late = by < 0;
@@ -248,7 +257,8 @@ function lvTodayHtml(c, dates) {
     taxy = t && t.how !== 'none' && lvAbroad(c),
     fly = lvFlyAt(d),
     tax = lvGet(lvTaxKey(d)) === '1',
-    r = lvRide(c),
+    byLand = lvVia(d) === 'land',
+    r = lvRideTo(c, lvVia(d)),
     p = lvPlan(c, d);
   // Checking out before dawn: pay the night before. Flying after midnight: keep the bags till dark.
   const out = p?.early
@@ -265,11 +275,17 @@ function lvTodayHtml(c, dates) {
         ? `${esc(lvWay(r))} to ${esc(r.hub.code || r.hub.name)} · ${esc(arTime(r.min))}`
         : p
           ? 'Leave early enough for the ride there'
-          : 'To the airport',
+          : byLand
+            ? ''
+            : 'To the airport',
       true,
     ],
     taxy && tax && ['receipt', 'Tax stamp', 'Before you check your bag'],
-    ['plane', 'Fly home', p ? `${lvClock(p.flyAt)}${p.late ? ', just after midnight' : ''}` : ''],
+    [
+      byLand ? 'train' : 'plane',
+      byLand ? 'Head home' : 'Fly home',
+      p ? `${lvClock(p.flyAt)}${p.late ? ', just after midnight' : ''}` : '',
+    ],
   ].filter(Boolean);
   const road = `<ol class="lv-road lv-day">${stops.map(([ico, a, b, raw]) => `<li>${icon(ico)}<b>${raw ? a : esc(a)}</b>${b ? `<small>${raw ? b : esc(b)}</small>` : ''}</li>`).join('')}</ol>`;
   const inputs = `<div class="lv-inputs"><label class="lv-fly">${icon('plane')}My flight <input type="time" id="lv-fly" value="${esc(fly)}"></label>${taxy ? `<button type="button" class="lv-taxbtn" data-action="lv-tax" aria-pressed="${tax}">${icon('receipt')}Tax-free buys</button>` : ''}</div>`;
@@ -291,8 +307,9 @@ function lvTomorrowHtml(c, dates) {
 function lvRedraw() {
   const box = $('.lv-today'),
     dates = typeof rdDates === 'function' ? rdDates() : null,
-    c = tripEnd();
-  if (!dates || !c) return;
+    // Yours may end before the others' does, in another city.
+    c = dates && rdDayList().at(-1)?.city;
+  if (!c) return;
   const tom = $('.lv-tomorrow');
   if (tom) {
     const t = document.createElement('div');
