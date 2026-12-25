@@ -167,8 +167,8 @@
       "id": "niseko-skiing",
       "name": "Skiing at Niseko United",
       "kind": "see",
-      "lat": 42.859,
-      "lon": 140.6985,
+      "lat": 42.869,
+      "lon": 140.665,
       "wiki": "Niseko United",
       "summary": "Four ski areas on one mountain, joined at the top: Hirafu, Hanazono, Niseko Village and Annupuri. One pass opens them all, and the lights stay on after dark.",
       "expect": "It snows most days in January, so clear views are rare. High winds can close the top lifts.",
@@ -209,14 +209,27 @@
         "It snows most days in January, so clear views are rare. High winds can close the top lifts.",
         "If you are learning, a Hirafu day pass or points costs less than the whole mountain."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3829,
+          "period": "202512-202611",
+          "title": "Niseko United",
+          "url": "https://en.wikipedia.org/wiki/Niseko_United",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q136557450",
+      "local": {
+        "name": "ニセコ全山",
+        "lang": "ja"
+      }
     },
     {
       "id": "niseko-hirafu",
       "name": "Hirafu village at night",
       "kind": "see",
-      "lat": 42.8622,
-      "lon": 140.7046,
+      "lat": 42.86346,
+      "lon": 140.69806,
       "wiki": "Niseko Mt. Resort Grand Hirafu",
       "summary": "One steep street of glowing windows, snowbanks taller than you and people walking home in ski boots. On winter Fridays there are fireworks over the slope at 8 pm.",
       "expect": "The hill is icy. Slip-on spikes for your shoes help a lot.",
@@ -257,7 +270,20 @@
         "The hill is icy. Slip-on spikes for your shoes help a lot.",
         "Fireworks are by the Ace Gondola on Fridays, 25 December to 19 March, but not on 1 January."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1555,
+          "period": "202512-202611",
+          "title": "Niseko Tokyu Grand HIRAFU",
+          "url": "https://en.wikipedia.org/wiki/Niseko_Tokyu_Grand_HIRAFU",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q11324358",
+      "local": {
+        "name": "ニセコ東急 グラン・ヒラフ",
+        "lang": "ja"
+      }
     },
     {
       "id": "niseko-annupuri-gondola",
@@ -353,14 +379,23 @@
         "A tube is ¥4,800 an hour, from 22 December. The snowshoe walk is ¥7,000 at 1:30 pm and stops over New Year and 6 to 12 February.",
         "No booking ahead: be at the Activities Desk at 8:30 am for that day."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 33884,
+          "period": "202512-202611",
+          "title": "Snowshoe",
+          "url": "https://en.wikipedia.org/wiki/Snowshoe",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "niseko-goshiki",
       "name": "Goshiki Onsen",
       "kind": "see",
-      "lat": 42.875,
-      "lon": 140.63,
+      "lat": 42.87366,
+      "lon": 140.63612,
       "wiki": "Onsen",
       "summary": "An old wooden bath house high behind the mountain, with cloudy water and an outdoor pool between walls of snow.",
       "expect": "¥800. Open 10 am to 8 pm in winter and 9 am to 9 pm in summer. You wash first and bathe with nothing on.",
@@ -400,7 +435,15 @@
         "¥800. Open 10 am to 8 pm in winter and 9 am to 9 pm in summer. You wash first and bathe with nothing on.",
         "The road is steep and snowy: take a taxi or a tour, and book the ride back."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 154680,
+          "period": "202512-202611",
+          "title": "Onsen",
+          "url": "https://en.wikipedia.org/wiki/Onsen",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "niseko-hirafutei",
@@ -447,14 +490,23 @@
         "¥1,200. Open in the morning and again from 1:30 to 11 pm; check before you go.",
         "Go at dinner time, when it is nearly empty."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 154680,
+          "period": "202512-202611",
+          "title": "Onsen",
+          "url": "https://en.wikipedia.org/wiki/Onsen",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "niseko-otaru",
       "name": "Otaru canal by train",
       "kind": "see",
-      "lat": 43.1977,
-      "lon": 141.003,
+      "lat": 43.18333,
+      "lon": 141,
       "wiki": "Otaru",
       "summary": "An old harbour town with stone warehouses along a canal, glass workshops, music boxes and very good sushi.",
       "expect": "The train from Kutchan is small and goes only every two hours or so. Check the ride back first.",
@@ -495,8 +547,21 @@
         "The train from Kutchan is small and goes only every two hours or so. Check the ride back first.",
         "In early February candles float on the canal in the evenings."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 38898,
+          "period": "202512-202611",
+          "title": "Otaru",
+          "url": "https://en.wikipedia.org/wiki/Otaru",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q242108",
+      "local": {
+        "name": "小樽市",
+        "lang": "ja"
+      }
     },
     {
       "id": "niseko-rafting",
@@ -544,14 +609,23 @@
         "Trips take about three hours, wetsuit included. April to October.",
         "Want waves? Come in April or May. With children, July or August."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 24355,
+          "period": "202512-202611",
+          "title": "Rafting",
+          "url": "https://en.wikipedia.org/wiki/Rafting",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "niseko-shinsennuma",
       "name": "Shinsen-numa marsh",
       "kind": "see",
-      "lat": 42.901,
-      "lon": 140.594,
+      "lat": 42.89111,
+      "lon": 140.55167,
       "wiki": "Niseko-Shakotan-Otaru Kaigan Quasi-National Park",
       "summary": "A flat boardwalk through a high marsh of mirror ponds and small bent pines. It turns gold in late September.",
       "expect": "No lifts, no shops, and the mountain road shuts under snow from about late October to spring.",
@@ -591,14 +665,22 @@
         "No lifts, no shops, and the mountain road shuts under snow from about late October to spring.",
         "Go early on a still day: the ponds are like glass."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1088,
+          "period": "202512-202611",
+          "title": "Niseko-Shakotan-Otaru Kaigan Quasi-National Park",
+          "url": "https://en.wikipedia.org/wiki/Niseko-Shakotan-Otaru_Kaigan_Quasi-National_Park",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "niseko-yotei",
       "name": "Mount Yotei and Lake Hangetsu",
       "kind": "see",
-      "lat": 42.859,
-      "lon": 140.775,
+      "lat": 42.82667,
+      "lon": 140.81139,
       "wiki": "Mount Yōtei",
       "summary": "Walk round the small crescent lake in the woods at the foot of the volcano in under an hour. The climb to the top takes 6 to 9 hours.",
       "expect": "The top is for strong walkers in summer only. There is no water on the way.",
@@ -639,7 +721,20 @@
         "The top is for strong walkers in summer only. There is no water on the way.",
         "Most people should walk the lake, and look at the summit from below."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 84621,
+          "period": "202512-202611",
+          "title": "Mount Yōtei",
+          "url": "https://en.wikipedia.org/wiki/Mount_Y%C5%8Dtei",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q713619",
+      "local": {
+        "name": "羊蹄山",
+        "lang": "ja"
+      }
     },
     {
       "id": "niseko-milk-kobo",
@@ -704,8 +799,8 @@
       "id": "niseko-tsubara",
       "name": "Tsubara Tsubara",
       "kind": "eat",
-      "lat": 42.86,
-      "lon": 140.7085,
+      "lat": 42.86425,
+      "lon": 140.71279,
       "wiki": "Soup curry",
       "summary": "Soup curry, the Hokkaido winter dish: a deep bowl of spiced broth, big roast vegetables and rice. Pick how hot, from 1 to 20.",
       "expect": "There is often a line.",
@@ -745,7 +840,6 @@
         "There is often a line.",
         "Start at 3. You can always add more."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Soup curry",
       "mustOrder": [
@@ -763,8 +857,8 @@
       "id": "niseko-bang-bang",
       "name": "Bang Bang",
       "kind": "eat",
-      "lat": 42.8618,
-      "lon": 140.705,
+      "lat": 42.85993,
+      "lon": 140.70169,
       "wiki": "Yakitori",
       "summary": "A loud, smoky grill bar: chicken skewers, scallops, buttered corn and cold beer.",
       "expect": "From about ¥5,000 each. In January and February, tables go two to three months ahead.",
@@ -804,7 +898,6 @@
         "From about ¥5,000 each. In January and February, tables go two to three months ahead.",
         "No table? Ask for the counter just after opening."
       ],
-      "pinApproximate": true,
       "venueType": "restaurant",
       "cuisine": "Yakitori",
       "mustOrder": [
@@ -995,5 +1088,6 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-25"
 }

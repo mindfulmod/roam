@@ -204,8 +204,8 @@
       "id": "hakuba-iwatake",
       "name": "Hakuba Mountain Harbor",
       "kind": "see",
-      "lat": 36.725,
-      "lon": 137.838,
+      "lat": 36.72966,
+      "lon": 137.83833,
       "wiki": "Hakuba, Nagano",
       "summary": "A wooden deck at the top of a gondola, hanging out toward three snowy peaks, with a New York bakery behind it.",
       "expect": "¥3,300 return in winter, 18 December to 28 March, and about ¥2,900 from late April to mid November. Shut in between.",
@@ -245,15 +245,14 @@
       "tradeoffs": [
         "¥3,300 return in winter, 18 December to 28 March, and about ¥2,900 from late April to mid November. Shut in between.",
         "Go up at opening for the clearest sky and no line at the bakery."
-      ],
-      "pinApproximate": true
+      ]
     },
     {
       "id": "hakuba-ski-jump",
       "name": "Olympic ski jump",
       "kind": "see",
-      "lat": 36.695,
-      "lon": 137.837,
+      "lat": 36.69532,
+      "lon": 137.83739,
       "wiki": "Hakuba Ski Jumping Stadium",
       "summary": "Stand at the very top of the 1998 Olympic ski jump and look down where the jumpers go.",
       "expect": "¥460. Winter hours are about 9 am to 3:30 pm. It shuts at the start of April and December.",
@@ -294,7 +293,20 @@
         "¥460. Winter hours are about 9 am to 3:30 pm. It shuts at the start of April and December.",
         "The last bit is an open metal stair. If heights scare you, stay at the bottom."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 1956,
+          "period": "202512-202611",
+          "title": "Hakuba Ski Jumping Stadium",
+          "url": "https://en.wikipedia.org/wiki/Hakuba_Ski_Jumping_Stadium",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q1200201",
+      "local": {
+        "name": "白馬ジャンプ競技場",
+        "lang": "ja"
+      }
     },
     {
       "id": "hakuba-happo-no-yu",
@@ -341,7 +353,16 @@
         "¥1,000. Open 10 am to 9 pm, last entry 8:30 pm. Tattoos may be refused; Mimizuku-no-yu, a short walk away, allows them.",
         "Go at 3 pm, before the lifts close."
       ],
-      "pinApproximate": true
+      "pinApproximate": true,
+      "signals": {
+        "wikipedia": {
+          "views": 154680,
+          "period": "202512-202611",
+          "title": "Onsen",
+          "url": "https://en.wikipedia.org/wiki/Onsen",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "hakuba-oide",
@@ -436,14 +457,23 @@
         "They bathe most when it is coldest: December to March."
       ],
       "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 29627,
+          "period": "202512-202611",
+          "title": "Jigokudani Monkey Park",
+          "url": "https://en.wikipedia.org/wiki/Jigokudani_Monkey_Park",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "hakuba-zenkoji",
       "name": "Zenko-ji temple in Nagano",
       "kind": "see",
-      "lat": 36.6616,
-      "lon": 138.1877,
+      "lat": 36.66167,
+      "lon": 138.18778,
       "wiki": "Zenkō-ji",
       "summary": "A huge wooden temple, founded some 1,400 years ago. Under the altar you walk a pitch-black passage, feeling for the key to paradise.",
       "expect": "The bus from Hakuba is about ¥3,000 to ¥3,800 each way.",
@@ -484,8 +514,21 @@
         "The bus from Hakuba is about ¥3,000 to ¥3,800 each way.",
         "Stop here on the way in or out: the station has lockers."
       ],
-      "pinApproximate": true,
-      "excursion": true
+      "excursion": true,
+      "signals": {
+        "wikipedia": {
+          "views": 14781,
+          "period": "202512-202611",
+          "title": "Zenkō-ji",
+          "url": "https://en.wikipedia.org/wiki/Zenk%C5%8D-ji",
+          "checked": "2026-12-25"
+        }
+      },
+      "wikidata": "Q189640",
+      "local": {
+        "name": "善光寺",
+        "lang": "ja"
+      }
     },
     {
       "id": "hakuba-happo-pond",
@@ -539,8 +582,8 @@
       "id": "hakuba-tsugaike",
       "name": "Tsugaike Nature Park",
       "kind": "see",
-      "lat": 36.77,
-      "lon": 137.809,
+      "lat": 36.75861,
+      "lon": 137.75861,
       "wiki": "Mount Shirouma",
       "summary": "A high marsh with boardwalks, white skunk cabbage in June, cotton grass in summer and fire-red leaves at the end of September.",
       "expect": "A gondola and a ropeway up, June to October. This year's fare isn't confirmed here, so check first.",
@@ -580,7 +623,15 @@
         "A gondola and a ropeway up, June to October. This year's fare isn't confirmed here, so check first.",
         "The first loop is flat and takes an hour. The far lookout takes three and a half."
       ],
-      "pinApproximate": true
+      "signals": {
+        "wikipedia": {
+          "views": 3459,
+          "period": "202512-202611",
+          "title": "Mount Shirouma",
+          "url": "https://en.wikipedia.org/wiki/Mount_Shirouma",
+          "checked": "2026-12-25"
+        }
+      }
     },
     {
       "id": "hakuba-maruhachi",
@@ -876,5 +927,11 @@
         "note": "Dietary notes are editorial, from the style of menu, and are not checked with the venue. Ask the restaurant directly about halal, vegetarian and allergy needs."
       }
     }
-  ]
+  ],
+  "enriched": "2026-12-25",
+  "wikidata": "Q1011157",
+  "local": {
+    "name": "白馬村",
+    "lang": "ja"
+  }
 }
