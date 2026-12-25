@@ -1804,7 +1804,8 @@ test('phone place tiles: two-line names, short tier label, stand-in label on the
   }
   await go(page, '#/map/arusha');
   await page.waitForFunction(() => typeof mapOrder !== 'undefined' && mapOrder.length > 1);
-  await page.evaluate(() => showMapCard('arusha-napuru-waterfall-walk'));
+  // Any place still shown by a stand-in: real photos keep replacing them.
+  await page.evaluate(() => showMapCard(mapOrder.find((id) => PHOTO[id]?.context)));
   assert.equal(await page.locator('#map-card .photo-context').innerText(), 'Stand-in');
   assert.deepEqual(page.errors, []);
   await page.context().close();

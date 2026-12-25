@@ -239,3 +239,13 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 - **Insurance a country sells** (`cover` in `data/entry.json`): Tanzania sells it on two sites, by where you
   land first. It is always a thing to do, never a tip.
 - **Look again every year**: park fees, bag limits, the insurance price and both sites.
+
+## Today stays short
+
+- A sight's name comes up once among the morning's lines. The switch "Go easy on my legs" waits in
+  More for today, and "before 8 am" goes once it is 8.
+- What to bring folds an hour after a stop has most likely begun, and when Today asks "Been here yet?".
+- The body clock leads for two days, then waits in More for today.
+- While the Trip page draws, `rdDayList()` and `cityAuto()` are worked out once (`dayMemo`), and the
+  sun on a day is kept per place and date (`wnSun`). Anything new that changes while it draws and
+  moves the days must join their keys.

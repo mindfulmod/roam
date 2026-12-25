@@ -84,7 +84,10 @@ test('Today: the Fushimi day leads with the climb; going easy turns long walks i
     before.some((m) => m > 10),
     `walks before: ${before}`,
   );
-  await page.click('.rd-today .ez-easy');
+  // The switch waits in More for today: the morning only says what the day asks.
+  assert.equal(await page.locator('.rd-now .ez-easy').count(), 0);
+  await page.click('.rd-more > summary');
+  await page.click('.rd-more .ez-easy');
   await page.waitForSelector('.rd-today .ez-easy[aria-pressed="true"]');
   const after = await walks();
   assert.ok(
@@ -95,7 +98,7 @@ test('Today: the Fushimi day leads with the climb; going easy turns long walks i
   assert.match(await page.textContent('.rd-now .ez-walk'), /going easy/);
   // The switch is the same one on the city's card, and it stays on after a reload.
   await page.reload();
-  await page.waitForSelector('.rd-today .ez-easy[aria-pressed="true"]');
+  await page.waitForSelector('.rd-today .ez-easy[aria-pressed="true"]', { state: 'attached' });
   assert.deepEqual(page.errors, []);
   await page.close();
 });
@@ -130,7 +133,7 @@ test('a sit-down on the way: one of our places near the middle, else cafés in M
 test('Today and the day plan offer a sit-down on a heavy day', async () => {
   const page = await at('2027-07-11T08:00:00');
   const rest = page.locator('.rd-now .ez-today .ez-rest');
-  assert.match(await rest.textContent(), /A sit-down on the way.*After Fushimi Inari Taisha/);
+  assert.match(await rest.textContent(), /A sit-down on the way.*Cafés nearby/);
   assert.match(await rest.getAttribute('href'), /google\.com\/maps\/search\/cafe\/@34\.96/);
   // The day plan shows it on the Fushimi day too.
   assert.equal((await page.locator('.daycard .ez-rest').count()) >= 1, true);
