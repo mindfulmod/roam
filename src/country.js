@@ -203,6 +203,8 @@ function cnUse() {
       at: S.startDate,
       gentle: S.gentle,
       chair: S.chair,
+      kids: S.kids,
+      people: S.people,
     };
   for (const id of cnIds)
     if (!inTrip(id)) {
@@ -213,6 +215,10 @@ function cnUse() {
     if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
     psCarryMonth();
     if (wishSlow) gnSet(true);
+    if (wishKids.said) {
+      S.kids = wishKids.kids;
+      S.people = Math.max(2, S.people);
+    }
   }
   persist();
   tripTab = 'plan';
@@ -233,6 +239,8 @@ function cnUse() {
           checklist: was.checklist,
           startDate: was.at,
           gentle: was.gentle,
+          kids: was.kids,
+          people: was.people,
           chair: was.chair,
         });
         persist();

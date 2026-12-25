@@ -1,0 +1,45 @@
+{
+  "checked": "Dec 2026",
+  "about": "Travelling with a baby under two (src/kids.js, src/baby.js). Only what an official or operator's own page says, with that page; a country that is not here says it is not checked.",
+  "countries": {
+    "Denmark": {
+      "taxi": "A taxi needs no child seat and need not carry one. Under 3 they may ride in the back without. Safer: your own seat, or the train.",
+      "taxiUrl": "https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/sikkerhed-i-bilen",
+      "taxiFrom": "borger.dk",
+      "ride": "Free on trains and local buses, where there is room",
+      "rideUrl": "https://taenk.dk/forbrugerliv/rejser-og-ferie/klapvogn-eller-barnevogn-med-paa-rejsen-saadan-er-reglerne",
+      "rideFrom": "Danish Consumer Council"
+    },
+    "United Kingdom": {
+      "taxi": "No child seat in the taxi? Under 3 they may ride in the back without one. Safer: bring your own seat.",
+      "taxiUrl": "https://www.gov.uk/child-car-seats-the-rules/when-a-child-can-travel-without-a-car-seat",
+      "taxiFrom": "gov.uk"
+    }
+  },
+  "cities": {
+    "copenhagen": {
+      "ride": "Free on the metro, trains and buses. Every metro station has lifts",
+      "rideUrl": "https://m.dk/en/travel-with-the-metro/contact-and-customer-service/bikes-scooters-and-prams/",
+      "rideFrom": "Metro",
+      "stops": [
+        {
+          "place": "copenhagen-tivoli-gardens",
+          "name": "Tivoli, by the Rasmus Klump playground",
+          "what": "Changing, chairs for nursing, a microwave for bottles",
+          "url": "https://www.tivoli.dk/en/haven-og-forlystelser/tivoli-for-born"
+        },
+        {
+          "name": "Copenhagen Airport",
+          "what": "A baby lounge, and strollers to borrow after security",
+          "url": "https://www.cph.dk/en/practical/traveling-with-children/baby-guide"
+        }
+      ],
+      "places": {
+        "copenhagen-tivoli-gardens": "Free under 3. Feed and change by the Rasmus Klump playground; strollers to rent at the Service Center.",
+        "copenhagen-rosenborg-castle": "Stairs only, and strollers wait outside: bring a baby carrier for your front."
+      },
+      "carrier": ["copenhagen-rosenborg-castle"],
+      "sources": ["https://www.kongernessamling.dk/en/visitor-information-2/"]
+    }
+  }
+}
