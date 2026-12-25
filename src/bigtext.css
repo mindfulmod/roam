@@ -190,6 +190,20 @@ html.tighter :is(.cg-when, .trip-settings .trip-controls) {
 html.tighter .trip-settings .field.field {
   grid-area: auto / 1;
 }
+/* Changing a trip (src/changesheet.css): a city's buttons go under its name, one city to a row. */
+html.tighter .chg-cities li {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+html.tighter .chg-cities li > :nth-child(3) {
+  grid-area: 2 / 2;
+  justify-self: start;
+}
+html.tighter .chg-cities li > :nth-child(4) {
+  grid-area: 1 / 3;
+}
+html.tighter .chg-picks {
+  grid-template-columns: minmax(0, 1fr);
+}
 /* A city and its Door notes: the button goes under the name. */
 html.tight .rm-ready li {
   flex-wrap: wrap;

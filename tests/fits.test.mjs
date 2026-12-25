@@ -78,6 +78,45 @@ test('with large text the calendar’s road stays under the numbers', { skip: IP
   await p.context().close();
 });
 
+test(
+  'changing a trip with large text: names and buttons stay apart',
+  { skip: IPHONE },
+  async () => {
+    const p = await openApp(browser, origin, { state: TRIP, hash: '#/trip', textScale: 200 });
+    await drawn(p);
+    for (const view of ['days', 'swap']) {
+      await p.evaluate(async (view) => {
+        await loadTap();
+        document.querySelector('[data-action="chg-open"][data-id="menu"]').click();
+        document.querySelector(`[data-action="chg-go"][data-id="${view}"]`).click();
+      }, view);
+      await p.waitForSelector('.chg-cities li, .chg-picks button');
+      const over = await p.$$eval('.chg-cities li > *, .chg-picks button > *', (parts) =>
+        parts
+          .filter((x) => {
+            const words = document.createRange();
+            words.selectNodeContents(x);
+            const a = words.getBoundingClientRect();
+            return (
+              [...x.parentElement.children].some((y) => {
+                const b = y.getBoundingClientRect();
+                return (
+                  y !== x &&
+                  Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+                  Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+                );
+              }) || a.right > x.closest('li, button').getBoundingClientRect().right + 1
+            );
+          })
+          .map((x) => x.textContent),
+      );
+      assert.deepEqual(over, [], view);
+      await p.evaluate(() => document.querySelector('dialog[open]')?.close());
+    }
+    await p.context().close();
+  },
+);
+
 test('getting around says a thing once', async () => {
   const p = await openApp(browser, origin, { hash: '#/city/isle-of-skye?tab=arrival&card=all' });
   await drawn(p);
