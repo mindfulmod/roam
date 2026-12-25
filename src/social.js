@@ -741,7 +741,7 @@ function socProfileMap(p) {
   if (!el || typeof L === 'undefined') return;
   const map = socBaseMap(el, {
     zoomControl: !isMobile(),
-    dragging: !isMobile(),
+    dragging: !mapLetsBy(el),
     scrollWheelZoom: false,
     maxZoom: 7,
     worldCopyJump: true,

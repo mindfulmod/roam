@@ -18,8 +18,8 @@ const TRIP = {
   days: { tokyo: 3, kyoto: 2 },
   startDate: '2027-07-10',
 };
-const open = (hash, viewport, state = { budget: { origin: 'toronto' } }) =>
-  openApp(browser, origin, { hash, viewport, state });
+const open = (hash, viewport, state = { budget: { origin: 'toronto' } }, touch) =>
+  openApp(browser, origin, { hash, viewport, state, ...(touch ? { touch } : {}) });
 const TABLET = { width: 820, height: 1180 };
 const PHONE = { width: 390, height: 844 };
 
@@ -108,4 +108,134 @@ test('tablet: the map names its city whole', async () => {
     assert.ok(await name.evaluate((e) => e.scrollWidth <= e.clientWidth + 1), id);
     await page.context().close();
   }
+});
+
+// ---------- By touch, at the sizes of real tablets (src/tablet.css, src/tablet.js) ----------
+const MINI = { width: 744, height: 1133 };
+const turned = ({ width, height }) => ({ width: height, height: width });
+const SAVED = ['tokyo-sensoji', 'tokyo-meiji', 'kyoto-fushimi', 'kyoto-kiyomizu'];
+const byTouch = (hash, size, state = { ...TRIP, saved: SAVED }) => open(hash, size, state, true);
+
+// Each page is turned and halved as it stands, the way it happens in someone's hands.
+for (const [name, hashes] of [
+  ['home, ideas and saved', ['#/', '#/choose', '#/saved', '#/duel', '#/budget']],
+  ['a city, a country and the map', ['#/city/kyoto', '#/country/japan', '#/map/kyoto', '#/map']],
+  ['the trip, calendar and passport', ['#/trip', '#/calendar/2027-07', '#/passport', '#/log']],
+  ['Feed, profile and a story', ['#/feed', '#/me', '#/story/japan-sample']],
+])
+  test(`tablets: nothing runs past the edge, whichever way it is held: ${name}`, async () => {
+    for (const hash of hashes) {
+      const page = await byTouch(hash, MINI);
+      for (const [width, height] of [
+        [744, 1133],
+        [1133, 744],
+        [820, 1180],
+        [1180, 820],
+        [1024, 1366],
+        [1366, 1024],
+        [590, 820],
+        [678, 1024],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(60);
+        const wide = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        assert.ok(wide <= 0, `${hash} at ${width} x ${height}: ${wide}px too wide`);
+      }
+      assert.deepEqual(page.errors, [], hash);
+      await page.context().close();
+    }
+  });
+
+test('tablets: two photos a row on an iPad mini, as on a bigger one', async () => {
+  const page = await byTouch('#/city/kyoto', MINI);
+  const tops = await page.$$eval('.placegrid .placecard', (l) =>
+    l.slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().top)),
+  );
+  assert.equal(tops[0], tops[1]);
+  await page.context().close();
+});
+
+test('tablets: turning keeps the place you were looking at on screen', async () => {
+  for (const size of [MINI, TABLET]) {
+    const page = await byTouch('#/city/kyoto', size);
+    const card = '.placegrid .placecard:nth-child(12)';
+    await page.$eval(card, (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(400);
+    for (const to of [turned(size), size]) {
+      await page.setViewportSize(to);
+      await page.waitForTimeout(700);
+      const { top, bottom, h } = await page.$eval(card, (e) => ({
+        ...e.getBoundingClientRect().toJSON(),
+        h: innerHeight,
+      }));
+      assert.ok(bottom > 60 && top < h, `${JSON.stringify(to)}: ${top} to ${bottom} of ${h}`);
+    }
+    await page.context().close();
+  }
+});
+
+test('tablets: a page you had not scrolled stays at its top when turned', async () => {
+  const page = await byTouch('#/city/kyoto', TABLET);
+  await page.setViewportSize(turned(TABLET));
+  await page.waitForTimeout(600);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await page.context().close();
+});
+
+test('tablets: an upright iPad gives the map its whole width, with the list under it', async () => {
+  const page = await byTouch('#/map/kyoto', TABLET);
+  await page.waitForSelector('.maplistitem');
+  const at = await page.evaluate(() => {
+    const box = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
+    return { map: box('#atlasmap'), list: box('.mapaside'), w: innerWidth, h: innerHeight };
+  });
+  assert.ok(at.map.width >= at.w - 2, JSON.stringify(at));
+  assert.ok(at.map.height > at.h * 0.55 && at.list.top >= at.map.bottom - 2, JSON.stringify(at));
+  await page.context().close();
+});
+
+test('tablets: an iPad mini turned with a place open on the map keeps it open', async () => {
+  const page = await byTouch('#/map/kyoto', MINI);
+  await page.waitForSelector('.map-pin:not(.mini)');
+  await page.$eval('.map-pin:not(.mini)', (e) => e.click());
+  await page.waitForSelector('#map-card:not([hidden]) h3');
+  const name = await page.$eval('#map-card h3', (e) => e.textContent);
+  await page.setViewportSize(turned(MINI));
+  await page.waitForSelector('.leaflet-popup h3');
+  assert.equal(await page.$eval('.leaflet-popup h3', (e) => e.textContent), name);
+  assert.equal(await page.$$eval('.leaflet-control-zoom', (l) => l.length), 1);
+  await page.setViewportSize(MINI);
+  await page.waitForSelector('#map-card:not([hidden]) h3');
+  assert.equal(await page.$eval('#map-card h3', (e) => e.textContent), name);
+  assert.equal(await page.$$eval('.leaflet-control-zoom', (l) => l.length), 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('tablets: sideways, a place shows its photo and its facts side by side', async () => {
+  const page = await byTouch('#/city/kyoto', turned(TABLET));
+  await page.$eval('.placecard', (e) => e.click());
+  await page.waitForSelector('.placesheet h2');
+  const side = () =>
+    page.evaluate(() => {
+      const p = document.querySelector('.modalphoto').getBoundingClientRect(),
+        h = document.querySelector('.placesheet h2').getBoundingClientRect();
+      return h.left >= p.right - 1 && h.top < innerHeight / 2;
+    });
+  assert.ok(await side());
+  // Upright again, the photo leads.
+  await page.setViewportSize(TABLET);
+  await page.waitForTimeout(100);
+  assert.ok(!(await side()));
+  await page.context().close();
+});
+
+test('laptops keep their own layout: what is for tablets asks for a finger', async () => {
+  const page = await open('#/map/kyoto', { width: 1000, height: 1100 }, TRIP);
+  await page.waitForSelector('.maplistitem');
+  const list = await page.$eval('.mapaside', (e) => e.getBoundingClientRect().toJSON());
+  assert.ok(list.width < 400 && list.left === 0, JSON.stringify(list));
+  await page.context().close();
 });

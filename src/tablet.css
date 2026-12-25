@@ -1,0 +1,332 @@
+/* Tablets (Dec 2026): iPad mini, iPad and the big iPad, upright, sideways or sharing the screen with
+   another app, often on a table between two people. Between a phone and a laptop there were gaps:
+   an iPad mini got a phone's page with one giant photo a row, an upright iPad gave a third of its
+   map away to the list, and sideways a sheet was all photo and no facts.
+
+   Everything here asks for a finger (pointer: coarse) and a screen at least 560 px tall, so phones,
+   phones held sideways and laptops look as they did. src/tablet.js keeps your place as it turns. */
+
+/* ---------- Narrow: an iPad mini upright, or half a screen beside another app ---------- */
+@media (min-width: 601px) and (max-width: 760px) and (min-height: 560px) and (pointer: coarse) {
+  /* Two photos a row, as on a bigger tablet. */
+  .placegrid,
+  .placegrid.pics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+  .savedpage .pagehead ~ .placegrid.pics:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Rows of cities show two and a half cards, not one and a half. */
+  .hrow:has(> :is(.citycard, .tripteaser)) {
+    grid-auto-columns: 40%;
+  }
+  .budget-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Upright ---------- */
+@media (min-width: 560px) and (max-width: 1100px) and (min-height: 560px) and (pointer: coarse) {
+  /* The search box, the country's name and the plan are as wide as what stands under them. */
+  .doors,
+  .cn-head,
+  .cn-plan {
+    max-width: none;
+  }
+  /* The whole skyline: at a set height its towers lost their tops. */
+  .cl-sky .skyline,
+  .cl-sky .skyline-strip[data-sky] {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 1;
+  }
+  .cl-sky .skyline-strip {
+    margin-bottom: -18px;
+  }
+  /* Ready-made trips: two beside each other. */
+  .starter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 900px) and (pointer: coarse) {
+  /* This or that: two pictures that fill the page, one for each of you. */
+  .du-pick > .photo,
+  .du-pick > .nophoto {
+    aspect-ratio: auto;
+    height: min(42dvh, 560px);
+  }
+  /* The ways to choose share one line. */
+  .home-more {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .home-more:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-more .home-quick.one {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 859px) and (min-height: 900px) and (pointer: coarse) {
+  /* One page of the passport, as large as the screen lets it be. */
+  .psp {
+    --pw: min(80vw, (100svh - 256px) * 0.69);
+  }
+}
+
+/* The map above, across the whole width; what to look for and the list under it, by your thumbs. */
+@media (min-width: 761px) and (max-width: 1100px) and (min-height: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 36%);
+  }
+  .mapcanvas {
+    grid-row: 1;
+  }
+  .mapaside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 14px;
+    align-content: start;
+    padding: 14px 26px;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    border-image: var(--row-t);
+  }
+  .mapaside > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mapaside > :is(select, .chips, .map-citybar) {
+    margin: 0;
+  }
+  .mapaside > .chips {
+    grid-column: 1;
+  }
+  .mapaside > .map-citybar {
+    order: 0;
+    grid-column: 2;
+  }
+  .mapaside:has(> .map-citybar:empty) > .chips {
+    grid-column: 1 / -1;
+  }
+  /* Two to a row; headings and notes keep the line to themselves. */
+  .maplist {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: start;
+    column-gap: 26px;
+  }
+  .maplist > :not(.maplistitem) {
+    grid-column: 1 / -1;
+  }
+}
+/* A country's cities too, where the browser can lay out what is inside a fold (Safari 18.4). */
+@supports selector(::details-content) {
+  @media (min-width: 761px) and (max-width: 1100px) and (min-height: 900px) and (orientation: portrait) and (pointer: coarse) {
+    .maplist-group::details-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 26px;
+    }
+  }
+}
+
+/* ---------- Sideways ---------- */
+@media (min-width: 1000px) and (min-height: 560px) and (orientation: landscape) and (pointer: coarse) {
+  /* Trip: the plan's steps beside how the trip feels, so a city's name is near its buttons. */
+  .triptab:has(> .ps-card + .tf-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .triptab > * {
+    grid-column: 1 / -1;
+  }
+  .triptab:has(> .ps-card + .tf-card) > .ps-card {
+    grid-column: 1;
+  }
+  .triptab:has(> .ps-card + .tf-card) > .tf-card {
+    grid-column: 2;
+  }
+  /* A country: the plan on one side, the places to add on the other. */
+  .cnpage:has(> .cn-plan) > :is(.cn-len, .ch-pill, .cn-plan) {
+    float: left;
+    clear: left;
+    box-sizing: border-box;
+    max-width: none;
+    margin-right: 30px;
+  }
+  .cnpage:has(> .cn-plan) > :is(.cn-len, .cn-plan) {
+    width: calc(50% - 30px);
+  }
+  .cnpage:has(> .cn-plan) > .cn-h {
+    margin-top: 6px;
+  }
+  .cnpage:has(> .cn-plan) > .cn-more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cnpage > :last-child {
+    clear: both;
+  }
+  /* This or that: across the page. */
+  .du-page {
+    max-width: 1180px;
+  }
+  .du-pick > .photo,
+  .du-pick > .nophoto {
+    aspect-ratio: auto;
+    height: min(54dvh, 560px);
+  }
+  /* Half of a short screen is Today itself: What now? waits in its place. */
+  .rd-dock {
+    position: static;
+    box-shadow: none;
+  }
+}
+/* A place: its photos run down one side, whole, and the facts beside them. */
+@media (min-width: 900px) and (min-height: 560px) and (orientation: landscape) and (pointer: coarse) {
+  .modal:has(> [data-gscope] + .placesheet) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-content: start;
+    width: min(1120px, 100%);
+    height: 92dvh;
+  }
+  .modal:has(> [data-gscope] + .placesheet)
+    > :is(.modal-bar, .placesheet, .sheet-actions, .modal-thumb) {
+    grid-column: 2;
+  }
+  .modal > [data-gscope]:has(+ .placesheet) {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 0;
+    height: 92dvh;
+    align-self: start;
+  }
+  .modal > [data-gscope]:has(+ .placesheet) > .modalphoto.gallery {
+    height: 100%;
+    border-radius: 22px 0 0 22px;
+  }
+  .modal > [data-gscope]:has(+ .placesheet) :is(.gthumbs, .gnav, .gcount, .gexpand) {
+    display: none;
+  }
+  .modal > [data-gscope]:has(+ .placesheet) .gtrack {
+    flex-direction: column;
+    overflow: hidden auto;
+    scroll-snap-type: none;
+    overscroll-behavior: contain;
+  }
+  .modal > [data-gscope]:has(+ .placesheet) .gtrack > .gslide {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--r, 1.5);
+  }
+  /* One photo alone, or a drawing, stands in the middle. */
+  .modal > [data-gscope]:has(+ .placesheet) .gtrack > .gslide:only-child {
+    margin: auto 0;
+  }
+  .modal > .placesheet {
+    padding: 22px 28px 30px;
+  }
+  /* The way to the next place stands clear of Close. */
+  .modal > .placesheet > .place-top {
+    padding-right: 44px;
+  }
+}
+
+/* ---------- By touch, any way up ---------- */
+@media (min-width: 761px) and (min-height: 560px) and (pointer: coarse) {
+  /* Row buttons as big as a fingertip. */
+  .maplistitem .iconbtn {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mapaside .chip {
+    min-height: 44px;
+  }
+  .leaflet-container .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+  }
+  .map-top .btn {
+    white-space: nowrap;
+  }
+  .nav a,
+  .pricebtn,
+  .maplist-country,
+  .day > summary,
+  .daytitle {
+    min-height: 44px;
+  }
+  :is(.citytabs, .triptabs) > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* Buttons that stand close together: each a fingertip wide, not reaching over the next. */
+  .stepper button,
+  .stepper.mini button,
+  .reorder button {
+    width: 44px;
+    height: 44px;
+  }
+  .backline > a {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* The big view of Next up, read from across a table: larger, and in the middle of the screen. */
+@media (min-width: 700px) and (min-height: 560px) and (pointer: coarse) {
+  .hu {
+    align-content: center;
+    padding-inline: 40px;
+  }
+  .hu-tag,
+  .hu-sub {
+    font-size: 28px;
+  }
+  .hu .hu-title {
+    font-size: clamp(56px, 8vw, 92px);
+  }
+  .hu-big {
+    font-size: clamp(110px, 17vw, 210px);
+  }
+}
+@media (min-width: 700px) and (min-height: 560px) and (orientation: landscape) and (pointer: coarse) {
+  .hu-top {
+    position: absolute;
+    inset: calc(8px + env(safe-area-inset-top)) 40px auto;
+  }
+  .hu-main {
+    position: static;
+    grid-row: 2 / span 4;
+    align-self: center;
+  }
+}
+@media (min-width: 700px) and (min-height: 560px) and (orientation: portrait) and (pointer: coarse) {
+  .hu {
+    display: flex;
+  }
+  .hu-main {
+    position: static;
+    align-self: stretch;
+  }
+  .hu-acts .hu-btn {
+    min-height: 92px;
+    font-size: 20px;
+  }
+}

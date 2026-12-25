@@ -82,6 +82,7 @@ export async function openApp(
     tz,
     textScale,
     motion = false,
+    touch = viewport.width < 800,
   } = {},
 ) {
   cut = false;
@@ -89,7 +90,7 @@ export async function openApp(
   // scroll-into-view and leaves clicks below the fold retrying forever.
   const context = await browser.newContext({
     viewport,
-    hasTouch: viewport.width < 800,
+    hasTouch: touch,
     reducedMotion: motion ? 'no-preference' : 'reduce',
     // Large text: a phone's text-size setting (Android Chrome scales every font this way).
     ...(textScale ? { isMobile: true } : {}),
