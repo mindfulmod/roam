@@ -142,7 +142,7 @@ function whMoveHtml(a, b) {
 // A chair in the hold. The rules said are Canada's (its Transportation Agency), so the last row says so.
 function whFlyRow() {
   if (!S.chair) return null;
-  const last = C[S.trip.at(-1)],
+  const last = tripEnd(),
     fly = last?.chair?.fly,
     rows = [
       ['phone', 'Tell the airline when you book', 'At the latest 48 hours before. It flies free'],

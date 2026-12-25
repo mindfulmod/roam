@@ -137,6 +137,8 @@ function tlCityToday(date = tlToday()) {
         days = S.days[id] || C[id].days;
       if (a && now >= a && now < new Date(a.getTime() + (days + 1) * 864e5)) return id;
     }
+    // The last day, back where the trip began.
+    if (tripBack() && date === rdDates()?.all) return S.back;
   }
   const last = TL.log.stops.findLast((s) => s.city && s.date <= date);
   if (last && last.date === date) return last.city;

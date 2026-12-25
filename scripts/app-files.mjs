@@ -149,6 +149,7 @@ export const FEATURE_FILES = [
   'src/leave.js',
   'src/edges.js',
   'src/moveday.js',
+  'src/boats.js',
   'src/roads.js',
   'src/fly.js',
   'src/delay.js',
@@ -226,6 +227,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
   'src/again.js',
@@ -261,7 +263,6 @@ export const TOWN_FILES = [
   'src/bigview.js',
   'src/hear.js',
   'src/calalert.js',
-  'src/calsheet.js',
   'src/keep.js',
   'src/homescreen.js',
   'src/advice.js',
@@ -299,6 +300,7 @@ export const TOWN_FILES = [
 ];
 export const OWN_FILES = [
   'src/calendar.js',
+  'src/calsheet.js',
   'src/story.js',
   'src/social.js',
   'src/passport.js',

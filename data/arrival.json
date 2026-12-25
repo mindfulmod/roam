@@ -1143,6 +1143,43 @@
           ],
           "url": "https://www.aia.gr/en/",
           "code": "ATH"
+        },
+        {
+          "name": "Piraeus port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "metro",
+              "to": "Syntagma",
+              "min": [20, 30],
+              "line": "Metro line 3",
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Central Athens",
+              "min": [25, 45],
+              "note": "A usual fare. The gates are far apart: say which one",
+              "cost": [25, 25]
+            },
+            {
+              "by": "metro",
+              "to": "Athens Airport",
+              "min": [60, 65],
+              "cost": [9, 9],
+              "line": "Metro line 3",
+              "note": "About every 36 min, not at night"
+            },
+            {
+              "by": "bus",
+              "to": "Athens Airport",
+              "min": [90, 90],
+              "cost": [5.5, 5.5],
+              "line": "Bus X96",
+              "note": "Day and night"
+            }
+          ],
+          "url": "https://www.thisisathens.org/getting-around/transportation-piraeus-port"
         }
       ],
       "card": "Tap your bank card at the metro gates."
@@ -7491,6 +7528,26 @@
             }
           ],
           "url": "https://www.cestee.com/airport/heraklion-her/transport"
+        },
+        {
+          "name": "Heraklion port",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "walk",
+              "to": "Old Town",
+              "min": [15, 25],
+              "cost": [0, 0],
+              "easy": true
+            },
+            {
+              "by": "taxi",
+              "to": "Centre",
+              "min": [5, 10]
+            }
+          ],
+          "url": "https://www.greeka.com/crete/heraklion/ports",
+          "rough": true
         }
       ]
     },
@@ -7638,6 +7695,28 @@
             }
           ],
           "url": "https://www.cestee.com/airport/mykonos-jmk/transport"
+        },
+        {
+          "name": "New Port, Tourlos",
+          "kind": "port",
+          "ways": [
+            {
+              "by": "ferry",
+              "to": "Old Port, Mykonos Town",
+              "min": [8, 12],
+              "line": "SeaBus",
+              "easy": true,
+              "note": "About every 30 min in season",
+              "cost": [2, 2.5]
+            },
+            {
+              "by": "taxi",
+              "to": "Mykonos Town",
+              "min": [5, 15],
+              "note": "Few when a boat comes in: ask your hotel to fetch you"
+            }
+          ],
+          "url": "https://www.greeka.com/cyclades/mykonos/ports/"
         }
       ],
       "watch": "Many hotels fetch you for free: ask before you land. Uber and Bolt do not work here."

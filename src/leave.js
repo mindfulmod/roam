@@ -195,7 +195,7 @@ function leaveHtml(c) {
 const LV_CHECKED = 'Dec 2026';
 
 // ------------------------------------------------------------------------------ the last day
-const lvFlyKey = (d) => `tr-fly:${d || ''}:${S.trip.at(-1) || ''}`;
+const lvFlyKey = (d) => `tr-fly:${d || ''}:${tripEnd()?.id || ''}`;
 const lvTaxKey = (d) => `tr-taxbuys:${d || ''}`;
 function lvGet(k) {
   try {
@@ -291,7 +291,7 @@ function lvTomorrowHtml(c, dates) {
 function lvRedraw() {
   const box = $('.lv-today'),
     dates = typeof rdDates === 'function' ? rdDates() : null,
-    c = C[S.trip.at(-1)];
+    c = tripEnd();
   if (!dates || !c) return;
   const tom = $('.lv-tomorrow');
   if (tom) {

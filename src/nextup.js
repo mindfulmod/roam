@@ -324,7 +324,7 @@ function nuPick(dates, now = new Date()) {
       : // With a change on the way, the last one is the one that gets you there.
         to && (events.findLast((e) => e.ico === 'plane') || events.find(nuRide)),
     road = `road-${today}`,
-    there = ride && ride.at + nuRideMins(d);
+    there = ride && ride.at + (btMins(d.city, to, today, ride.at) || nuRideMins(d));
   if (
     ride &&
     (done.includes(nuId(ride)) || mins >= ride.at + NU_GRACE) &&

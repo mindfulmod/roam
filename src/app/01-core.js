@@ -653,6 +653,8 @@ const defaultState = () => ({
   stays: {},
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
+  // The city the trip ends in again, for the flight home (tripBack): the first one's id, or ''.
+  back: '',
   // Cities where you rent a car though the app would not assume one (src/winter.js).
   wheels: [],
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
@@ -688,6 +690,7 @@ const PLAN_FIELDS = {
     checklist: [],
     stays: {},
     nights: [],
+    back: '',
     wheels: [],
     agreed: {},
     lodging: {},
@@ -774,6 +777,7 @@ function cleanState(s) {
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
   d.chair = s.chair === true;
+  d.back = d.trip.includes(s.back) ? s.back : '';
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);
@@ -787,6 +791,12 @@ function cleanState(s) {
     : [];
   return d;
 }
+// Island trips that fly home from where they began: after the last stop a move back to the first city
+// and the day you fly from there. The way back takes two days more. `backOf` is the city's id, or ''.
+const backOf = (p) => (p.trip.length > 1 && p.back === p.trip[0] ? p.back : '');
+const tripBack = () => C[backOf(S)] || null;
+// Where the way home starts.
+const tripEnd = () => tripBack() || C[S.trip.at(-1)];
 function planOf(s) {
   const out = {};
   for (const k of Object.keys(PLAN_FIELDS))
@@ -806,6 +816,7 @@ function planEmpty(s) {
     with: '',
     checklist: [],
     nights: [],
+    back: '',
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     saveup: defaultSaveup(),
   };
