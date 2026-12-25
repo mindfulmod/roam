@@ -101,7 +101,7 @@ for (const dark of [false, true]) {
 }
 
 // Every control on these phone screens has at least a 44px square to touch. Left out on
-// purpose: the twelve month bars on a city page (24px wide each, spaced), a card's title (the
+// purpose: a card's title (the
 // whole card is the target), text links inside a sentence or list, and the story page, whose
 // sticky map overlaps the list while it scrolls.
 const TOUCH = [
@@ -120,8 +120,7 @@ const TOUCH = [
   '#/calendar/2026-09?who=friends',
   '#/calendar/2026?who=friends',
 ];
-const EXEMPT =
-  /^(button\.ybar|button\.cardlink|button\.inline-link\[(place|ranking-method)\]|a (?=\d))/;
+const EXEMPT = /^(button\.cardlink|button\.inline-link\[(place|ranking-method)\]|a (?=\d))/;
 test('controls on phone screens have a 44px touch area', async () => {
   const found = [];
   for (const hash of TOUCH) {

@@ -14,41 +14,9 @@ after(async () => {
   server?.close();
 });
 
-test('When to go marks the month you tap, names it, and lets go of it', async () => {
-  const page = await openApp(browser, origin, {
-    hash: '#/city/kyoto',
-    state: { budget: { origin: 'toronto' } },
-  });
-  const bars = page.locator('.ybar'),
-    top = async () =>
-      (await bars.first().boundingBox()).y - (await page.locator('.yearstrip').boundingBox()).y;
-  assert.equal(await page.locator('.ybar.active').count(), 0);
-  const rest = await top();
-  await bars.nth(3).click();
-  assert.equal(await page.locator('.ybar.active').count(), 1);
-  assert.equal(await bars.nth(3).getAttribute('aria-pressed'), 'true');
-  assert.equal(await bars.nth(3).locator('span').innerText(), 'Apr');
-  assert.match(await page.locator('.ys-pick').innerText(), /^April\s.*very busy.*\d/s);
-  assert.match(await page.locator('.citycost h3').innerText(), /in April$/);
-  assert.ok(Math.abs((await top()) - rest) <= 1, 'the bars stay under the finger');
-  // The next tap moves the mark; the line on the page about the month follows.
-  await bars.nth(6).click();
-  assert.equal(await page.locator('.ybar.active span').innerText(), 'Jul');
-  assert.match(await page.locator('.season-events').innerText(), /On in Jul/);
-  // From the keyboard, focus stays on the bar.
-  await bars.nth(7).press('Enter');
-  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Aug');
-  await page.locator('.yearstrip [data-id="0"]', { hasText: 'Any time' }).click();
-  assert.equal(await page.locator('.ybar.active').count(), 0);
-  assert.doesNotMatch(await page.locator('.citycost h3').innerText(), / in /);
-  assert.deepEqual(page.errors, []);
-  await page.context().close();
-});
-
 // Every group of choices: exactly the pick stands out from the ones beside it, by a solid fill or
 // a clear frame. The two are compared as drawn, so a class with no style behind it fails here.
 const GROUPS = [
-  ['#/city/kyoto', '.ybar'],
   ['#/budget', '[data-action="bud-days"]'],
   ['#/budget', '[data-action="bud-style"]'],
   ['#/choose', '[data-action="ch-month"]'],
