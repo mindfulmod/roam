@@ -94,11 +94,16 @@ function cnFace(t, fits) {
 function cnFacesHtml(pw) {
   return `<ul class="cn-faces" aria-label="Plug types ${esc(pw.types.join(', '))}${pw.fits.length ? `; your plug fits type ${esc(pw.fits.join(', '))}` : ''}">${pw.types.map((t) => cnFace(t, pw.fits.includes(t))).join('')}</ul>`;
 }
+const cnHairTag = (pw) =>
+  pw.gap
+    ? `<li class="warn">${icon('info')}<span>${pw.low ? 'Hair tools from home run weak' : 'Hair tools: only if they say 100–240 V'}</span></li>`
+    : '';
 // Two small tags under the sockets: adapter or none, and the volts with what that means. `said`:
 // the row above already says adapter or none (Ready to go, one country), so it isn't said twice.
-function cnPowerTags(pw, said = false) {
+// `hair`: leave the line on hair tools out, when it is said once for the whole trip.
+function cnPowerTags(pw, said = false, hair = true) {
   const v = pw.volts.length ? `${pw.volts.join(' or ')} V` : '';
-  return `<ul class="cn-tags">${said ? '' : `<li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>`}${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${pw.gap ? `<li class="warn">${icon('info')}<span>${pw.low ? 'Hair tools from home run weak' : 'Hair tools: only if they say 100–240 V'}</span></li>` : ''}</ul>`;
+  return `<ul class="cn-tags">${said ? '' : `<li class="${pw.adapter ? 'warn' : 'ok'}">${icon(pw.adapter ? 'plug' : 'check')}<span>${pw.adapter ? `Adapter: type ${esc(cnBuyType(pw))}` : 'No adapter needed'}</span></li>`}${v ? `<li>${icon('phone')}<span>${esc(v)} · phone and laptop chargers fine</span></li>` : ''}${hair ? cnHairTag(pw) : ''}</ul>`;
 }
 
 // The three ways to stay online, as tickets. Day pass prices only where we know the carriers.
@@ -200,12 +205,15 @@ function cnPlugRow() {
   if (!trip.length) return null;
   const need = trip.filter((x) => x.pw.adapter),
     types = [...new Set(need.map((x) => cnBuyType(x.pw)))];
-  const more = trip
+  // True in every country: said once, under them all.
+  const hair = trip.length > 1 && trip.every((x) => x.pw.gap && x.pw.low === trip[0].pw.low);
+  const list = trip
     .map(
       (x) =>
-        `<div class="cn-ready-plug">${trip.length > 1 ? `<b>${esc(x.name)}</b>` : ''}${cnFacesHtml(x.pw)}${cnPowerTags(x.pw, trip.length === 1)}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`,
+        `<div class="cn-ready-plug">${trip.length > 1 ? `<b>${esc(x.name)}</b>` : ''}${cnFacesHtml(x.pw)}${cnPowerTags(x.pw, trip.length === 1, !hair)}${x.c.connect?.plug ? `<p class="cn-small">${esc(x.c.connect.plug)}</p>` : ''}</div>`,
     )
     .join('');
+  const more = `${list}${hair ? `<ul class="cn-tags cn-hair">${cnHairTag(trip[0].pw)}</ul>` : ''}`;
   return {
     title: 'Plug adapter',
     short: need.length ? `Type ${listNames(types)}` : 'No adapter needed',

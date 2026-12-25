@@ -50,9 +50,10 @@ function cpTop(id) {
     .sort((a, b) => (ms[b] || 0) - (ms[a] || 0))
     .slice(0, 2);
 }
-function cpSuggest(c) {
+// The cities offered there, so "More like" just below offers others.
+function cpNear(c) {
   const mine = cpTop(c.id),
-    near = CITIES.filter((x) => x.id !== c.id)
+    near = CITIES.filter((x) => x.id !== c.id && !inTrip(x.id))
       .map((x) => ({
         x,
         km: hav(c, x),
@@ -64,6 +65,10 @@ function cpSuggest(c) {
       .sort((a, b) => b.like - a.like || a.km - b.km)
       .slice(0, 3)
       .map((o) => o.x);
-  if (near.length < 2) return '';
+  return near.length < 2 ? [] : near;
+}
+function cpSuggest(c) {
+  const near = cpNear(c);
+  if (!near.length) return '';
   return `<section class="cp-torn" aria-labelledby="cp-torn-h"><h2 id="cp-torn-h">${icon('shuffle')}Torn between?</h2><div class="cp-torn-row">${near.map((x) => `<a href="#/compare/${c.id},${x.id}" aria-label="${esc(c.name)} or ${esc(x.name)}, side by side">${photoTag(x.id, '', true, true)}<span><small>or</small> ${esc(cpName(x))}</span></a>`).join('')}</div></section>`;
 }

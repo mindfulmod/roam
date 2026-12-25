@@ -317,16 +317,14 @@ function isReadyRow() {
   const tiles = [];
   if (abroad) {
     const byCost = [...k].sort((a, b) => isCost(b[0]) - isCost(a[0]));
-    for (const [n] of byCost.slice(0, 4)) {
-      const lv = isCost(n);
+    // One tile a cost, with every country it is true for.
+    for (const lv of [3, 2, 1]) {
+      const n = listNames(byCost.filter(([x]) => isCost(x) === lv).map(([x]) => x));
+      if (!n) continue;
       tiles.push(
         `<li class="en-tag is-cost" data-lv="${lv}">${icon('health')}<small>${esc(n)}</small><b>${IS_COST_WORD[lv]}</b><span class="is-meter" role="img" aria-label="${lv} of 3">${'<i></i>'.repeat(3)}</span></li>`,
       );
     }
-    if (k.length > 4)
-      tiles.push(
-        `<li class="en-tag">${icon('globe')}<small>And</small><b>${k.length - 4} more</b></li>`,
-      );
   }
   // What it must cover, for this trip.
   const far = k.filter(([, g]) => isFar(g)).map(([n]) => n);

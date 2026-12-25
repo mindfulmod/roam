@@ -325,18 +325,20 @@ function hdReadyRow() {
   const weeks = new Set(hits.filter((x) => x.s).map((x) => x.city.country + HD_SEASON[x.s.key][1]));
   hits = hits.filter((x) => !x.f || !weeks.has(x.city.country + x.f.name));
   hits.sort((a, b) => a.date.localeCompare(b.date) || (a.s ? -1 : 1));
-  const names = [
-    ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : (x.f || x.q || x.h).name))),
-  ];
-  const short = !hits.length
-    ? 'No holidays on your dates'
-    : names.length > 2
-      ? `${names.slice(0, 2).join(', ')} +${names.length - 2}`
-      : listNames(names);
   // The weekly rhythm for each country, once.
   const week = new Map();
   for (const { city } of days)
     if (city?.hol?.w && !week.has(city.country)) week.set(city.country, city.hol.w);
+  // Nothing on your dates and no day the shops shut: nothing to get ready for.
+  if (!hits.length && !week.size) return null;
+  const names = [
+    ...new Set(hits.map((x) => (x.s ? HD_SEASON[x.s.key][1] : (x.f || x.q || x.h).name))),
+  ];
+  const short = !hits.length
+    ? HD_WEEK[[...week.values()][0][0]][1]
+    : names.length > 2
+      ? `${names.slice(0, 2).join(', ')} +${names.length - 2}`
+      : listNames(names);
   const many = new Set(days.map((d) => d.city?.id)).size > 1;
   const more = `${hits.length ? `<ul class="hd-list">${hits.map((x) => (x.s ? hdSeasonRow(x.s, many ? x.city.name : '') : x.f ? hdFestRow(x.f, x.date, many ? x.city.name : '') : x.q ? hdSoonRow(x.q, many ? x.city.name : '') : hdDayRow(x.city, x.h, many ? x.city.name : ''))).join('')}</ul>` : ''}${[
     ...week,
@@ -349,7 +351,11 @@ function hdReadyRow() {
   return {
     id: 'hol',
     ico: 'calendar',
-    title: hits.some((x) => x.f || x.q) ? 'Festivals and holidays' : 'Holidays on your dates',
+    title: !hits.length
+      ? 'Closing days'
+      : hits.some((x) => x.f || x.q)
+        ? 'Festivals and holidays'
+        : 'Holidays on your dates',
     short,
     more,
   };

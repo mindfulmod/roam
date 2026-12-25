@@ -63,6 +63,12 @@ function sayHereLine(c) {
     ? `<p class="say-here-ask"><b lang="${esc(w.l.voice)}" dir="auto">${esc(w.local)}</b>${w.sound ? `<span class="say-sound">${esc(w.sound)}</span>` : ''}</p>`
     : '';
 }
+// Here, not in src/saysheet.js: "Hear it" on Today and While you wait plays before that is loaded.
+function sayWord(cid, key) {
+  const [code, k] = String(key).split(':'),
+    l = C[cid]?.say?.find((x) => x.code === code);
+  return l?.p[k] ? { l, k, local: l.p[k][0], sound: l.p[k][1] } : null;
+}
 // `both`: the man's word, then the woman's. `slow`: for learning it.
 function sayPlay(cid, key, { slow = false, both = false } = {}) {
   const w = sayWord(cid, key);

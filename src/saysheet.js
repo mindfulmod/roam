@@ -41,11 +41,6 @@ function sayOpen(cid, code) {
   if ($('.say-sheet')) $('.say-sheet').outerHTML = sayHtml(c, sayAt.code);
   else showModal(sayHtml(c, sayAt.code), 'Say it');
 }
-function sayWord(cid, key) {
-  const [code, k] = String(key).split(':'),
-    l = C[cid]?.say?.find((x) => x.code === code);
-  return l?.p[k] ? { l, k, local: l.p[k][0], sound: l.p[k][1] } : null;
-}
 // The words alone, as large as the screen allows.
 // From the help sheet, "Back" returns there.
 function sayShow(cid, key) {

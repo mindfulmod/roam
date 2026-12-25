@@ -85,11 +85,14 @@ function smReadyRow() {
   const all = [...seen.values()];
   if (!all.length) return null;
   const names = `${listNames(all.slice(0, 2).map((c) => c.country))}${all.length > 2 ? ` +${all.length - 2}` : ''}`;
-  const more = `<ul class="ez-rows sm-ready">${all
-    .map((c) => {
-      const x = smInfo(c);
-      return `<li><span class="sl-rc"><b>${esc(c.country)}</b><small>${esc(SM_VAPE[x.vape][0])}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="smoke">Smoking and vapes</button></li>`;
-    })
+  // What happens is said once, with each country it is true for.
+  const more = `<ul class="ez-rows sm-ready">${['no', 'sale']
+    .map((k) => [SM_VAPE[k][0], all.filter((c) => smInfo(c).vape === k)])
+    .filter(([, list]) => list.length)
+    .map(
+      ([say, list]) =>
+        `<li><span class="sl-rc"><b>${esc(say)}</b><small class="sm-where">${list.map((c) => `<button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="smoke" aria-label="Smoking and vapes in ${esc(c.country)}">${esc(c.country)}</button>`).join('')}</small></span></li>`,
+    )
     .join('')}</ul>`;
   return {
     id: 'smoke',

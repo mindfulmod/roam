@@ -213,3 +213,67 @@ test('Practical: the festival on your dates, and no fact twice', async () => {
   assert.doesNotMatch(await p.textContent('#pr-guide .pr-line'), /Pickpockets/);
   await done(p);
 });
+
+const ASIA = {
+  trip: ['bangkok', 'hanoi', 'hoi-an'],
+  days: { bangkok: 4, hanoi: 3, 'hoi-an': 3 },
+  startDate: '2027-07-10',
+  people: 2,
+  checklist: ['pl-days'],
+  budget,
+};
+
+test('a city on your trip has one price, for its month, and offers no other city instead', async () => {
+  const p = await phone('2027-06-26T09:00:00-04:00', ASIA, 'America/Toronto');
+  await p.evaluate(() => (location.hash = '#/city/bangkok'));
+  await p.waitForSelector('.citycost');
+  const both = async () => [
+    (await p.innerText('.yr-facts')).match(/≈ CA\$[\d,]+/)[0],
+    (await p.innerText('.citycost-total b')).trim(),
+    await p.innerText('.citycost h3'),
+  ];
+  const [year, cost, title] = await both();
+  assert.equal(year, cost);
+  assert.match(title, /in July/);
+  // A month picked on the page moves both; one day more keeps the month.
+  await p.evaluate(() => setMonth(1));
+  const jan = await both();
+  assert.equal(jan[0], jan[1]);
+  assert.match(jan[2], /in January/);
+  await p.click('.citycost [data-dir="1"]');
+  const more = await both();
+  assert.equal(more[0], more[1]);
+  assert.match(more[2], /in January/);
+  // The maths sheet adds up to the same.
+  await p.click('.citycost .mathlink');
+  await p.waitForSelector('.budget-math');
+  assert.match(await p.innerText('.budget-math'), /for 5 days[\s\S]*Priced for January/);
+  await p.evaluate(() => closeModal());
+  assert.equal(await count(p, '.cp-torn, .likerow'), 0);
+  assert.doesNotMatch(await p.innerText('.alsofrom'), /Hanoi|Hoi An/);
+  // Not on the trip: both are there, and share no city.
+  await p.evaluate(() => (location.hash = '#/city/kyoto'));
+  await p.waitForSelector('.likerow');
+  const twice = await p.evaluate(() => {
+    const ids = (q) => [...document.querySelectorAll(q)].map((a) => a.hash.split(/[/,]/).at(-1));
+    const torn = ids('.cp-torn a');
+    return torn.length ? ids('.likerow a').filter((x) => torn.includes(x)) : ['no torn'];
+  });
+  assert.deepEqual(twice, []);
+  await done(p);
+});
+
+test('Ready to go says what is true for every country once', async () => {
+  const p = await phone('2027-06-26T09:00:00-04:00', ASIA, 'America/Toronto');
+  const t = await p.evaluate(() => document.querySelector('.rd-ready').textContent);
+  const times = (re) => (t.match(re) || []).length;
+  // The ban itself stays, with both countries.
+  assert.match(t, /Vapes are banned in Thailand and Vietnam/);
+  assert.equal(times(/Against the law/g), 1);
+  assert.equal(times(/Vapes/g), 1);
+  assert.equal(times(/In 2 pm · out noon/g), 1);
+  assert.equal(times(/Hair tools/g), 1);
+  assert.equal(times(/Less costly/g), 1);
+  assert.equal(times(/No holidays on your dates/g), 0);
+  await done(p);
+});
