@@ -161,7 +161,7 @@ function lgHereHtml() {
   else {
     const left = h.phase === 'moving';
     card =
-      `<section class="lg-card"><p class="lg-kicker">${icon(left ? 'route' : 'pin')} ${left ? 'On the way from' : 'You are at'}</p><div class="lg-place">${lgThumb({ id: cur.stop.id || cur.photo })}<div><h2>${esc(cur.stop.name)}</h2><p class="muted">${left ? `Left at ${cur.out}` : `Since ${cur.in}`} · ${cur.by === LG_ME ? 'you tapped' : esc(lgWho(cur.by).name) + ' tapped for everyone'}</p></div></div>` +
+      `<section class="lg-card"><p class="lg-kicker">${icon(left ? 'route' : 'pin')} ${left ? 'On the way from' : 'You are at'}</p><div class="lg-place">${lgThumb({ id: cur.stop.id || cur.photo })}<div><h2>${esc(cur.stop.name)}</h2><p class="muted">${left ? `Left at ${tpClock(cur.out)}` : `Since ${tpClock(cur.in)}`} · ${cur.by === LG_ME ? 'you tapped' : esc(lgWho(cur.by).name) + ' tapped for everyone'}</p></div></div>` +
       (cur.by !== LG_ME && !left
         ? `<p class="lg-note">${stAvatar(lgWho(cur.by), 'tiny')} ${esc(lgWho(cur.by).name)} got there first, so you did not need to do anything. <button class="inline-link" data-action="lg-notme">I wasn't there</button></p>`
         : '') +
@@ -170,7 +170,7 @@ function lgHereHtml() {
         : `<div class="lg-row"><button class="st-act" data-action="lg-photo" ${cur.photos >= 5 ? 'disabled' : ''}>${icon('camera')}<span>${cur.photos ? `${cur.photos} of 5 photos` : 'Add a photo'}</span></button><button class="st-act" data-action="lg-left">${icon('route')}<span>We've left</span></button></div><p class="filter-note">"We've left" is optional. Without it, the leaving time is worked out when the next place is logged.</p>`) +
       lgControl(
         h.k < h.script.length
-          ? `<button class="btn small ghost" data-action="lg-skip">Skip ahead to ${h.script[h.k].in}, the next place</button>`
+          ? `<button class="btn small ghost" data-action="lg-skip">Skip ahead to ${tpClock(h.script[h.k].in)}, the next place</button>`
           : `<button class="btn small ghost" data-action="lg-skip">Skip to the end of the day</button>`,
       ) +
       '</section>';
@@ -188,7 +188,7 @@ function lgHereHtml() {
 }
 function lgEntryHtml(e, i, open) {
   const by = lgWho(e.by);
-  return `<li style="--day:${stColor(LG_HERE_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(e.stop.name)}</strong><span>${open ? `${e.in}, here now` : `${e.in} to ${e.est ? 'about ' : ''}${e.out} · ${lgSpan(e.in, e.out)}`} · ${stAvatar(by, 'tiny')} ${e.by === LG_ME ? 'you' : esc(by.name)}${e.manual ? ' · added by the group' : ''}${e.skip ? ' · without you' : ''}${e.wait ? ' · <em class="lg-wait">waiting to send</em>' : ''}</span></div>${open ? '' : `<button class="st-act" data-action="lg-fix" data-i="${i}">Fix</button>`}</li>`;
+  return `<li style="--day:${stColor(LG_HERE_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(e.stop.name)}</strong><span>${open ? `${tpClock(e.in)}, here now` : `${tpClock(e.in)} to ${e.est ? 'about ' : ''}${tpClock(e.out)} · ${lgSpan(e.in, e.out)}`} · ${stAvatar(by, 'tiny')} ${e.by === LG_ME ? 'you' : esc(by.name)}${e.manual ? ' · added by the group' : ''}${e.skip ? ' · without you' : ''}${e.wait ? ' · <em class="lg-wait">waiting to send</em>' : ''}</span></div>${open ? '' : `<button class="st-act" data-action="lg-fix" data-i="${i}">Fix</button>`}</li>`;
 }
 // Logging a place: closes the stop before it (leaving time worked out), then opens this one.
 function lgHereLog(by, stop) {
@@ -370,7 +370,7 @@ function lgCatchHtml() {
     n = c.roll.filter((x) => x.on).length;
   if (c.step === 1)
     return (
-      `<section class="lg-card"><p class="lg-kicker">${icon('camera')} Step 1 of 2</p><h2>Pick the photos worth keeping</h2><p class="muted">${esc(when)} in ${esc(day.city)}. Nobody logged anything that day, so build it now from the pictures. Highlights only: up to five per place.</p><div class="lg-roll">${c.roll.map((x) => `<button class="lg-shot ${x.on ? 'on' : ''}" data-action="lg-shot" data-k="${x.k}" aria-pressed="${x.on}" aria-label="Photo taken at ${x.t}">${lgThumb(x)}<time>${x.t}</time><i>${icon('check')}</i></button>`).join('')}</div><div class="lg-row"><button class="btn" data-action="lg-build" ${n ? '' : 'disabled'}>Build the day from ${n} ${n === 1 ? 'photo' : 'photos'}</button><button class="btn text" data-action="lg-all">${n === c.roll.length ? 'Clear all' : 'Select all'}</button></div><p class="filter-note">Stand-ins for your camera roll. In the real app this is your phone's own photo picker. The time each photo was taken is read on your phone, and photos you do not pick never leave it.</p></section>` +
+      `<section class="lg-card"><p class="lg-kicker">${icon('camera')} Step 1 of 2</p><h2>Pick the photos worth keeping</h2><p class="muted">${esc(when)} in ${esc(day.city)}. Nobody logged anything that day, so build it now from the pictures. Highlights only: up to five per place.</p><div class="lg-roll">${c.roll.map((x) => `<button class="lg-shot ${x.on ? 'on' : ''}" data-action="lg-shot" data-k="${x.k}" aria-pressed="${x.on}" aria-label="Photo taken at ${tpClock(x.t)}">${lgThumb(x)}<time>${tpClock(x.t)}</time><i>${icon('check')}</i></button>`).join('')}</div><div class="lg-row"><button class="btn" data-action="lg-build" ${n ? '' : 'disabled'}>Build the day from ${n} ${n === 1 ? 'photo' : 'photos'}</button><button class="btn text" data-action="lg-all">${n === c.roll.length ? 'Clear all' : 'Select all'}</button></div><p class="filter-note">Stand-ins for your camera roll. In the real app this is your phone's own photo picker. The time each photo was taken is read on your phone, and photos you do not pick never leave it.</p></section>` +
       `<p class="lg-aside">No photos from a place? You can also add it by hand in the next step.</p>`
     );
   const live = c.groups.filter((g) => !g.drop),
@@ -382,7 +382,7 @@ function lgCatchHtml() {
       `<button class="lg-addrow" data-action="lg-byhand">${icon('plus')} Add a place with no photo</button>` +
       `<div class="lg-row lg-sticky"><button class="btn" data-action="lg-commit" ${ready ? '' : 'disabled'}>Add ${live.length} ${live.length === 1 ? 'place' : 'places'} to Day ${LG_CATCH_DAY + 1}</button><button class="btn text" data-action="lg-back">Back to photos</button></div>${ready ? '' : '<p class="filter-note">Something above still needs you before this can be added.</p>'}`
     );
-  return `<section class="lg-card"><p class="lg-kicker">${icon('check')} Added</p><h2>Day ${LG_CATCH_DAY + 1} is in the story</h2><p class="muted">Sam, Noor and Jo see it now. Viewers wait until you all say ready.</p><ol class="lg-list">${live.map((g, i) => `<li style="--day:${stColor(LG_CATCH_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(g.stop.name)}</strong><span>about ${g.in} to ${g.out} · ${g.shots.length ? `${g.shots.length} ${g.shots.length === 1 ? 'photo' : 'photos'}` : 'no photo'}</span></div></li>`).join('')}</ol><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="edit">Open the story</button><button class="btn ghost" data-action="lg-again">Start over</button></div></section>`;
+  return `<section class="lg-card"><p class="lg-kicker">${icon('check')} Added</p><h2>Day ${LG_CATCH_DAY + 1} is in the story</h2><p class="muted">Sam, Noor and Jo see it now. Viewers wait until you all say ready.</p><ol class="lg-list">${live.map((g, i) => `<li style="--day:${stColor(LG_CATCH_DAY)}"><b class="st-num">${i + 1}</b><div><strong>${esc(g.stop.name)}</strong><span>about ${tpClock(g.in)} to ${tpClock(g.out)} · ${g.shots.length ? `${g.shots.length} ${g.shots.length === 1 ? 'photo' : 'photos'}` : 'no photo'}</span></div></li>`).join('')}</ol><div class="lg-row"><button class="btn" data-action="lg-tab" data-id="edit">Open the story</button><button class="btn ghost" data-action="lg-again">Start over</button></div></section>`;
 }
 function lgGroupHtml(g, i) {
   if (g.drop)
@@ -392,7 +392,7 @@ function lgGroupHtml(g, i) {
     g.stop
       ? `<div><h3>${esc(g.stop.name)}</h3><p>${g.hand ? 'Added by hand' : g.asked ? 'You chose this place' : 'Suggested from your plan and when the photos were taken'}</p></div><button class="st-act" data-action="lg-where" data-i="${i}">Change</button>`
       : `<div><h3>Where was this?</h3><p>This photo has no location saved in it, and nothing in the plan fits the time.</p></div><button class="btn small" data-action="lg-where" data-i="${i}">Choose the place</button>`
-  }</header>${g.shots.length ? `<div class="lg-strip">${g.shots.map((x) => `<button class="lg-shot on" data-action="lg-unpick" data-i="${i}" data-k="${x.k}" aria-label="Leave out the photo from ${x.t}">${lgThumb(x)}<time>${x.t}</time>${over ? `<i>${icon('close')}</i>` : ''}</button>`).join('')}</div>` : ''}${over ? `<p class="lg-warn">${g.shots.length} photos picked, and a stop holds five. Tap one to leave it out.</p>` : ''}<footer><span><strong>about ${g.in} to ${g.out}</strong> · ${g.hand ? 'a guess' : g.one ? 'a guess from one photo' : 'from the first and last photo'}</span><button class="st-act" data-action="lg-fix" data-kind="catch" data-i="${i}">Fix</button><button class="st-act" data-action="lg-drop" data-i="${i}">Leave out</button></footer></section>`;
+  }</header>${g.shots.length ? `<div class="lg-strip">${g.shots.map((x) => `<button class="lg-shot on" data-action="lg-unpick" data-i="${i}" data-k="${x.k}" aria-label="Leave out the photo from ${tpClock(x.t)}">${lgThumb(x)}<time>${tpClock(x.t)}</time>${over ? `<i>${icon('close')}</i>` : ''}</button>`).join('')}</div>` : ''}${over ? `<p class="lg-warn">${g.shots.length} photos picked, and a stop holds five. Tap one to leave it out.</p>` : ''}<footer><span><strong>about ${tpClock(g.in)} to ${tpClock(g.out)}</strong> · ${g.hand ? 'a guess' : g.one ? 'a guess from one photo' : 'from the first and last photo'}</span><button class="st-act" data-action="lg-fix" data-kind="catch" data-i="${i}">Fix</button><button class="st-act" data-action="lg-drop" data-i="${i}">Leave out</button></footer></section>`;
 }
 
 // ---------------------------------------------------------------- The story: finish

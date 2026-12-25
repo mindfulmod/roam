@@ -1530,6 +1530,12 @@ export function fakeBackend({ founder = 'am@example.test', at = () => Date.now()
       settings.set(trip + ':' + me, body.audience_choice);
       return [200, [{ trip_id: trip, account_id: me, audience_choice: body.audience_choice }]];
     }
+    if (table === 'trips' && method === 'PATCH') {
+      const t = trips.get(eq(q, 'id'));
+      if (!t || !traveller(me, t.id)) return [200, []];
+      for (const k of ['title', 'starts_on', 'ends_on']) if (k in body) t[k] = body[k];
+      return [200, [{ ...t }]];
+    }
     if (table === 'trip_viewers' && method === 'POST') {
       if (
         body.invited_by !== me ||

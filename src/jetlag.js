@@ -149,6 +149,11 @@ function jlLand() {
     return '';
   }
 }
+// Not typed, but a flight ticket says about when (src/edges.js).
+function jlLandTold() {
+  const l = typeof feLanding === 'function' ? feLanding() : null;
+  return l ? `${String(Math.floor(l.h)).padStart(2, '0')}:${l.h % 1 ? '30' : '00'}` : '';
+}
 function jlLandTip(t = jlLand()) {
   if (!t) return '';
   const h = Number(t.slice(0, 2)) + Number(t.slice(3, 5)) / 60,
@@ -189,8 +194,8 @@ function jlReadyHtml(j) {
 <h5>${icon('plane')}On the plane</h5>
 <ul class="jl-plane"><li>${icon('clock')}Watch to ${place} time</li><li>${icon('moon')}<span>Sleep in ${place}'s night<small>${jlSpan(sleepAt)}${j.home.name === 'home' ? ' at home' : ` ${esc(j.home.name)} time`}</small></span></li><li>${icon('drop')}Water, not much coffee or alcohol</li></ul>
 <h5>${icon('bag')}Landing</h5>
-<label class="jl-land">Lands at <input type="time" id="jl-land" value="${esc(jlLand())}"></label>
-<div class="jl-land-tip" aria-live="polite">${jlLandTip()}</div>
+<label class="jl-land">Lands at <input type="time" id="jl-land" value="${esc(jlLand() || jlLandTold())}"></label>
+<div class="jl-land-tip" aria-live="polite">${jlLandTip(jlLand() || jlLandTold())}</div>
 ${days ? `<h5>${icon('sun')}First days in ${place}</h5>${jlKeys()}${days}<p class="jl-axis" aria-hidden="true"><span></span><span><i>noon</i><i>6 pm</i></span></p>` : ''}
 <p class="jl-src">Sleep pills or melatonin? Ask a doctor first. Advice from ${external('https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html', 'CDC')} and ${external('https://www.nhs.uk/conditions/jet-lag/', 'NHS')}.</p>
 </div>`;

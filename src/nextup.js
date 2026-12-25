@@ -127,7 +127,7 @@ function nuTimed(dates, list, day, offset, from) {
     start = (p) => (d.to && from && p && hav(from, p) > 60 && hav(d.to, p) < 60 ? null : from);
   let train = to && !tvDrive(d.city, to) ? tvTrainAt(day, d.city, to) : null,
     fly = home?.flyAt ?? null;
-  for (const t of tkList().filter((x) => x.day === day && x.at)) {
+  for (const t of tkList().filter((x) => x.day === day && x.at && !x.far)) {
     const at = nuMins(t.at),
       p = nuPoint(
         validPlace(t.place) ? P[t.place] : t.spot || (t.kind === 'stay' && S.stays[here.id]),

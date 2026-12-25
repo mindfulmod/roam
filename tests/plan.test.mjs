@@ -119,7 +119,7 @@ test('the route goes from one phone to the group, and a friend’s change comes 
       ['kyoto', 3],
     ],
   );
-  await has(a, '.pl-routebox', /Tokyo[\s\S]*4 days[\s\S]*Kyoto[\s\S]*3 days[\s\S]*changed by You/);
+  await has(a, '.pl-routebox', /Tokyo[\s\S]*4 days[\s\S]*Kyoto[\s\S]*3 days[\s\S]*changed by you/);
 
   // Sam's phone plans something else: the trip's plan stage is the group's plan.
   const b = await phone(fake, sam, {

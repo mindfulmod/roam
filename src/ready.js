@@ -561,7 +561,7 @@ function rdTodayHtml(dates) {
     d0 = list[i];
   if (!d0) return '';
   // Open stops first, the busiest early one leading; shut ones last (src/crowd.js).
-  const d = d0.items ? { ...d0, items: dyOrder(d0, dates.today) } : d0;
+  const d = dyToday(d0, dates.today);
   const c = d.city,
     here = d.to ? d.to : c,
     k = here.countryGuide || {},
@@ -586,7 +586,7 @@ function rdTodayHtml(dates) {
       ? tvTodayHtml(c, d.night, dates.today)
       : d.items.length
         ? // Walk or ride minutes between the stops (src/around.js), each a tap to directions.
-          `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.day?.at?.[p.id] ? `<time class="dy-at">${tpClock(d.day.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
+          `<div class="rd-stops">${mvStopsHtml(c, d.items, (p) => `<button class="rd-stop${S.visited.includes(p.id) ? ' done' : ''}${crShutOn(p, dates.today) ? ' cr-off' : ''}" data-action="place" data-id="${p.id}">${photoTag(p.id)}<span>${d.at?.[p.id] ? `<time class="dy-at">${tpClock(d.at[p.id])}</time>` : ''}${esc(p.name)}</span></button>`)}</div>`
         : d.day?.rite
           ? '' // a day of walking the Camino: Next up has it
           : `<p class="rd-line">${icon(d.day?.edge ? 'bag' : 'sun')}${feEmpty(d.day?.edge) || (c.safari ? SR_FREE : 'Rest, wander, or add a place')}</p>`;
@@ -635,6 +635,10 @@ function rdMoment(here, d, i, date, arriving) {
     if (show) now.push(html);
     else more.push([ico, label, html]);
   };
+  // A festival held on this very day, in the city you sleep in; from the afternoon, tomorrow's
+  // (src/holidays.js). A parade closes streets and starts early: worth more than the weather.
+  put(true, 'lantern', 'Festival', hdFestHtml(here, date));
+  put(h >= 15, 'lantern', 'Tomorrow', hdFestTomorrow(rdDayList()[i + 1]?.city, date));
   if (!travel) {
     // A shut stop matters all day; beating the crowds only before they come.
     const shut = crTodayHtml(
@@ -644,7 +648,7 @@ function rdMoment(here, d, i, date, arriving) {
       early = crTodayHtml(
         (d.items || []).filter((p) => !crShutOn(p, date)),
         date,
-        d.day?.at,
+        d.at,
       );
     put(true, 'calendar', 'Shut today', shut);
     // A holiday or big week today, or the weekly rule: shops shut Sundays (src/holidays.js).

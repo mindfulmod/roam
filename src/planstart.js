@@ -104,14 +104,15 @@ function psPanel(st) {
   const from = budgetOrigin()?.name,
     to = C[S.trip[0]]?.name,
     land = gwLand(),
+    fly = typeof feFlyDay === 'function' ? feFlyDay() : '',
     flights =
       land !== null
         ? gwWayUrl(land)
-        : `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + S.startDate : ''}`)}`;
+        : `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights${from ? ' from ' + from : ''} to ${to}${S.startDate ? ' on ' + (fly || S.startDate) : ''}`)}`;
   return `<p class="ps-line ps-made">${icon('check')}Your plan is made. Book in this order, when you like.</p><ol class="ps-book">${st.book
     .map(
       (b) =>
-        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.kept || bwWhen(b.id) || b.when)}</small></span>${
+        `<li class="${b.done ? 'done' : ''}"><label class="tick rd-tick"><input type="checkbox" data-checklist="${b.id}" aria-label="${esc(b.label)} booked" ${b.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>${icon(b.ico)}<span class="ps-what"><b>${esc(b.label)}</b><small>${esc(b.kept || bwWhen(b.id) || b.when)}</small>${b.id === 'rd-flights' && !b.done && fly ? `<small>Fly ${feDay(fly)}, land ${feDay(S.startDate)}</small>` : ''}</span>${
           b.id === 'rd-flights'
             ? external(
                 flights,

@@ -452,7 +452,7 @@ function tpRedraw() {
 function tpNextHtml(t) {
   const bare = tpBare(t),
     wait = asNext();
-  return `<section class="tp-next"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} ${wait ? '' : 'Planning the next trip clears this plan. '}Your saved places stay.</small>${bare || !t.story ? '' : `<a class="tp-storylink" href="${esc(t.story)}">${icon('route')}<b>The story</b></a>`}</span>${wait ? `<a class="btn" href="${esc(wait.plan)}">${esc(clNames(wait.aside.trip))} is next ${icon('arrow')}</a>` : ''}<button class="btn${wait ? ' light' : ''}" data-action="tp-next">Plan ${wait ? 'another' : 'the next'} trip</button></section>`;
+  return `<section class="tp-next${bare ? '' : ' over'}"><span><strong>${bare ? 'These dates have passed' : 'This trip is over'}</strong><small>${bare ? 'Nothing was logged on them.' : 'Its log and its story stay under Your trips.'} ${wait ? '' : 'Planning the next trip clears this plan. '}Your saved places stay.</small>${bare || !t.story ? '' : `<a class="tp-storylink" href="${esc(t.story)}">${icon('route')}<b>The story</b></a>`}</span>${wait ? `<a class="btn" href="${esc(wait.plan)}">${esc(clNames(wait.aside.trip))} is next ${icon('arrow')}</a>` : ''}<button class="btn${wait ? ' light' : ''}" data-action="tp-next">Plan ${wait ? 'another' : 'the next'} trip</button></section>`;
 }
 function tpNextTrip() {
   const was = { trip: S.trip, startDate: S.startDate, with: S.with };

@@ -9974,7 +9974,6 @@ details.daycard > summary::-webkit-details-marker {
 }
 details.daycard > summary .day-peek {
   grid-column: 1 / -1;
-  grid-row: 2;
   font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
@@ -9982,6 +9981,7 @@ details.daycard > summary .day-peek {
   text-overflow: ellipsis;
 }
 details.daycard > summary > .icon {
+  grid-area: 1 / 3;
   width: 18px;
   height: 18px;
   color: var(--muted);

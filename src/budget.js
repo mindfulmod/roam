@@ -818,12 +818,14 @@ function tripPriceLinks() {
     last = C[ids.at(-1)],
     start = searchStart(ids[0]),
     end = start && addDays(start, stayNights(totalDays() + transferDays())),
+    // Where every flight lands the next day, the search is for the day before (src/edges.js).
+    fly = start && typeof feFlyDay === 'function' && feFlyDay() ? addDays(start, -1) : start,
     flights =
       !o || (nearHome(o, first) && nearHome(o, last))
         ? ''
         : first.id === last.id
-          ? priceBtn(flightsUrl(o.name, first.name, start, end), 'Flights')
-          : priceBtn(flightsUrl(o.name, first.name, start), `Flight to ${esc(first.name)}`) +
+          ? priceBtn(flightsUrl(o.name, first.name, fly, end), 'Flights')
+          : priceBtn(flightsUrl(o.name, first.name, fly), `Flight to ${esc(first.name)}`) +
             priceBtn(flightsUrl(last.name, o.name, end), 'Flight home');
   const stays = ids
     .map((id, i) => {

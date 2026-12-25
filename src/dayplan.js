@@ -17,6 +17,16 @@ let dyAt = null; // the day open in the sheet: { city, n }
 
 // A set day keeps its own order; the others put the busiest early one first (src/crowd.js).
 const dyOrder = (d, date) => (d.day?.agreed ? d.items : crTodayOrder(d.items, date));
+// Today, as it will go: a place booked for 1 pm by any of you shows its hour and stands where 1 pm
+// falls in the day, not first because it gets busy.
+function dyToday(d, date) {
+  if (!d.items) return d;
+  const booked = tkTimes(date),
+    at = { ...booked, ...d.day?.at };
+  let stops = dyOrder(d, date).map((p) => [p.id, at[p.id] || '']);
+  for (const id of Object.keys(booked)) stops = dyPlace(stops, id);
+  return { ...d, at, items: dySort(stops).map(([id]) => P[id]) };
+}
 // Today's date and the day's words: "Tue 13 Jul · Kyoto".
 function dyDate(city, n) {
   const from = cityArrivalDate(city);
