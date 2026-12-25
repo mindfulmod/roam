@@ -1,0 +1,52 @@
+{
+  "tokyo": [
+    {
+      "name": "Tokyo Disneyland",
+      "id": "disneyland",
+      "kind": "see",
+      "at": [35.6329, 139.8804],
+      "wiki": "Tokyo Disneyland",
+      "area": "Maihama",
+      "url": "https://www.tokyodisneyresort.jp/en/ticket/index.html",
+      "summary": "The classic castle park by Tokyo Bay, with parades by day and lights after dark, 15 minutes by train from Tokyo Station.",
+      "expect": "A long day on your feet. The biggest rides have waits of an hour or more.",
+      "tip": "Buy the ticket two months ahead, then be at the gates before they open: the first hour is the calmest.",
+      "why": "Gentle rides, parades and shows make it the easier of the two parks for a mixed group.",
+      "flow": [
+        "Take one big ride as the gates open.",
+        "Rest indoors through the hot middle of the day.",
+        "Come back out for the lights and the shorter evening lines."
+      ],
+      "hours": 11,
+      "price": [8900, 12400],
+      "best": "Full day",
+      "types": ["Entertainment"],
+      "p": 3,
+      "bestFor": "A group with different tastes, and first visits"
+    },
+    {
+      "name": "Tokyo DisneySea",
+      "id": "disneysea",
+      "kind": "see",
+      "at": [35.6267, 139.8851],
+      "wiki": "Tokyo DisneySea",
+      "area": "Maihama",
+      "url": "https://www.tokyodisneyresort.jp/en/ticket/index.html",
+      "summary": "A park found only in Japan, built as a ring of harbours around a volcano, with bigger thrills and grown-up places to eat.",
+      "expect": "More walking and longer lines than its neighbour. Take the resort's monorail from Maihama.",
+      "tip": "Pick two big rides, no more, and spend the rest of the day looking around the harbours.",
+      "why": "There is no other park like it, and it suits adults travelling together.",
+      "flow": [
+        "Take one big ride as the gates open.",
+        "Walk the harbours, eat, and sit out the heat indoors.",
+        "Ride again in the evening, then watch the water show."
+      ],
+      "hours": 11,
+      "price": [8900, 12400],
+      "best": "Full day",
+      "types": ["Entertainment"],
+      "p": 3,
+      "bestFor": "Adults, and anyone who has been to a castle park before"
+    }
+  ]
+}

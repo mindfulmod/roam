@@ -1,14 +1,9 @@
 {
-  "candidates": [],
-  "picks": {
-    "whistler-scandinave": {
-      "file": "Whistler, British Columbia, Canada (20839985281).jpg"
-    },
-    "whistler-lost-lake-snow": {
-      "file": "2016-12 Coupe du Matelot - snowshoeing 05 v1 cropped.jpg",
-      "context": true,
-      "caption": "On snowshoes",
-      "note": "Snowshoeing in Quebec, not at Lost Lake"
-    }
-  }
+  "candidates": ["tokyo-disneyland", "tokyo-disneysea"],
+  "quick": true,
+  "queries": {
+    "tokyo-disneyland": ["cat:Cinderella Castle (Tokyo Disneyland)", "Tokyo Disneyland castle", "cat:Tokyo Disneyland"],
+    "tokyo-disneysea": ["cat:Tokyo DisneySea", "Tokyo DisneySea Mediterranean Harbor", "Tokyo DisneySea Mysterious Island Mount Prometheus"]
+  },
+  "picks": {}
 }
