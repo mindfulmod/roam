@@ -864,24 +864,56 @@ const skMask = (id, cut) =>
 //         d: { name: recipe } the city's own drawn landmarks (added by the build), named in m,
 //         w: [[x0, x1], ...] water, sun: x (0..1, or -1 for none), bh: building height scale }
 // se: what the month looks like there (citySeason in src/seasons.js); without it, the plain drawing.
+// part: [from, to] draws only that stretch of the strip as a town of its own, low at both ends, with
+// no sky, sun, water or road: what a trip's poster stands on its hills (src/poster.js).
+// A mark has to stand whole in the part, unless it is wider than the part itself.
+const skWhole = (spec, k, x, s, [a, b]) => {
+  const half = Math.min((b - a) / 2, (spec.d?.[k] ? skDraw(spec.d[k]).half : 26) * s) * 0.94;
+  return x * SKY_W - half >= a - 1 && x * SKY_W + half <= b + 1;
+};
 let skSeq = 0;
-function skylineSvg(id, spec, title = '', se = null) {
+function skylineSvg(id, spec, title = '', se = null, part = null) {
   const rnd = skRand(id);
   const uid = 'sk' + skSeq++;
-  const water = spec.w || [];
-  const inWater = (x) => water.some(([a, b]) => x > a * SKY_W - 4 && x < b * SKY_W + 4);
+  const water = part ? [] : spec.w || [];
+  const ends = (x, t) => Math.max(0, Math.min(1, (x - part[0]) / t, (part[1] - x) / t));
+  const inWater = (x) =>
+    part
+      ? x < part[0] + 12 || x > part[1] - 12
+      : water.some(([a, b]) => x > a * SKY_W - 4 && x < b * SKY_W + 4);
   const fields = [0, 1, 2].map(() => new Float32Array(SKY_NF));
   let snow = '';
-  for (const [k, x, h, w, layer] of spec.l || []) {
+  for (let [k, x, h, w, layer] of spec.l || []) {
     const L = layer ?? (k === 'cone' || h >= 110 ? 0 : 1);
+    // A part keeps the mountains behind the city in sight: they close up behind its landmarks.
+    // One that carries a landmark (Seoul's tower) stays under it.
+    const carries = (spec.m || []).some(([, at, , o]) => o?.y < 0 && Math.abs(at - x) < 0.06);
+    if (part && L < 2 && !carries) {
+      const mid = (part[0] + part[1]) / 2;
+      x =
+        (mid + Math.max(-1, Math.min(1, (x * SKY_W - mid) / 500)) * (mid - part[0]) * 0.4) / SKY_W;
+      w = Math.min(w, (part[1] - part[0]) * 1.1);
+      h = Math.min(h, (part[1] - part[0]) * 0.6);
+    }
     skAddLand(fields[L], k, x, h, w, rnd);
     if (L < 2) snow += skSnow(k, x, h, w, rnd);
   }
+  if (part)
+    for (const f of fields)
+      for (let i = 0; i < SKY_NF; i++) {
+        const t = ends(i * SKY_STEP, (part[1] - part[0]) * 0.2);
+        f[i] *= t * t * (3 - 2 * t);
+      }
   // With a month, the mountain's snow comes down as far as it does that month.
   if (se) snow = '';
   const ground = (x) => fields[2][Math.max(0, Math.min(SKY_NF - 1, Math.round(x / SKY_STEP)))];
   const marks = (spec.m || [])
-    .filter(([k]) => !se || skStands(k, se))
+    .filter(
+      ([k, x, s = 1]) =>
+        (!se || skStands(k, se)) &&
+        !(part && k === 'northernlights') &&
+        (!part || skWhole(spec, k, x, s, part)),
+    )
     .map(([k, x, s = 1, o]) => ({
       k,
       x: x * SKY_W,
@@ -893,8 +925,9 @@ function skylineSvg(id, spec, title = '', se = null) {
   // Trees that are a city's own mark, drawn as they are that month.
   if (se)
     marks.living = (spec.m || [])
-      .filter(([k]) => skByMonth(k, se))
+      .filter(([k, x]) => skByMonth(k, se) && (!part || ends(x * SKY_W, 30) === 1))
       .map(([, x, s = 1]) => ({ x: x * SKY_W, s }));
+  marks.part = part;
   const keep = (x) => {
     if (inWater(x)) return 0;
     let v = 1;
@@ -902,7 +935,12 @@ function skylineSvg(id, spec, title = '', se = null) {
       const dd = Math.abs(x - m.x) / (m.own ? Math.max(20, m.own.half * m.s * 0.62) : 36 * m.s);
       v = Math.min(v, 0.3 + Math.min(0.7, dd * dd * 0.22));
     }
-    return v * Math.min(1, 0.5 + Math.min(x, SKY_W - x) / 200);
+    return (
+      v *
+      (part
+        ? 0.2 + 0.8 * ends(x, (part[1] - part[0]) * 0.34)
+        : Math.min(1, 0.5 + Math.min(x, SKY_W - x) / 200))
+    );
   };
   const b = spec.b || 'none';
   const tall = b === 'metro' || b === 'city';
@@ -918,7 +956,12 @@ function skylineSvg(id, spec, title = '', se = null) {
     ? skBuildings(
         b,
         skRand(id + 'b'),
-        (x) => (inWater(x) ? 0 : Math.min(1, 0.5 + Math.min(x, SKY_W - x) / 300) * duck(x)),
+        (x) =>
+          inWater(x)
+            ? 0
+            : (part
+                ? ends(x, (part[1] - part[0]) * 0.4)
+                : Math.min(1, 0.5 + Math.min(x, SKY_W - x) / 300)) * duck(x),
         ground,
         1.05,
       )
@@ -991,7 +1034,7 @@ function skylineSvg(id, spec, title = '', se = null) {
     [23, 3.4],
   ])
     sunCut += skRect(sx - 40, sy + y, 80, h);
-  const sun =
+  let sun =
     sx === null || se?.light === 'polar'
       ? ''
       : `<mask id="${uid}s" maskUnits="userSpaceOnUse" x="0" y="0" width="${SKY_W}" height="${SKY_H}"><rect width="${SKY_W}" height="${SKY_H}" fill="#fff"/><path d="${sunCut}"/></mask><circle class="sk-sun" cx="${skN(sx)}" cy="${sy}" r="${sr}" mask="url(#${uid}s)"/>`;
@@ -1011,6 +1054,7 @@ function skylineSvg(id, spec, title = '', se = null) {
     // Lamps lit in the windows while the days are short.
     lamps = (d) => (night && d ? `<path class="sk-lamps" d="${d}"/>` : '');
   const midD = skFieldPath(fields[2]) + mid[0];
+  if (part) ((on.sky = on.clouds = on.falls = dash = ''), (sun = ''));
   return (
     `<svg class="skyline${se?.snow === 2 ? ' sk-deep' : ''}" viewBox="0 0 ${SKY_W} ${SKY_H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${title}">` +
     on.sky +
@@ -1037,7 +1081,9 @@ function skylineSvg(id, spec, title = '', se = null) {
         `<g class="sk-own"${se?.snow ? ` transform="translate(0 ${se.snow === 2 ? 3.4 : 2})"` : ''}>${own}</g>`
       : '') +
     on.verge +
-    `<path class="sk-road" d="M0 ${SKY_G}h${SKY_W}v7.6H0ZM0 ${SKY_G + 11.6}h${SKY_W}v7.6H0Z"/><path class="sk-line" d="${dash}"/>` +
+    (part
+      ? ''
+      : `<path class="sk-road" d="M0 ${SKY_G}h${SKY_W}v7.6H0ZM0 ${SKY_G + 11.6}h${SKY_W}v7.6H0Z"/><path class="sk-line" d="${dash}"/>`) +
     on.falls +
     `</svg>`
   );
@@ -1238,7 +1284,7 @@ function skSeason(id, se, { fields, marks, inWater, ground, sx, sy, sr }) {
     const deep = se.snow === 2 ? 7 : 3.4;
     let d = `M0 ${SKY_G}`;
     for (let x = 0; x < SKY_W; x += 40) {
-      const h = inWater(x + 20) ? 0.4 : deep * (0.55 + rnd() * 0.75);
+      const h = inWater(x + 20) ? (marks.part ? 0 : 0.4) : deep * (0.55 + rnd() * 0.75);
       d += `Q${x + 20} ${skN(SKY_G - 2 * h)} ${x + 40} ${SKY_G - (h > 1 ? 1.4 : 0)}`;
     }
     out.verge += path('sk-snow', d + `V${SKY_G}Z`);

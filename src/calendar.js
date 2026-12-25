@@ -624,10 +624,19 @@ function clTicketHtml(t) {
 const clStampDay = (t) => t.short || clDay(t.from, { month: 'short', year: 'numeric' });
 function clCover(t) {
   for (const x of t.list) if (x.pics.length) return clShot(x.pics[0]);
+  const spec =
+    t.mine === false || !t.mine
+      ? null
+      : t.src
+        ? poOf(t.src)
+        : poSpec({ key: t.key, cities: clStays(t), from: t.from, who: [poMe()] });
   const place = t.kind === 'story' ? t.list.flatMap((x) => x.stops).find((s) => PHOTO[s]) : '',
     id = place || t.cities[0];
-  return id && PHOTO[id] ? photoTag(id, '', true, true) : '';
+  return poTag(spec, 'small', id && PHOTO[id] ? photoTag(id, '', true, true) : '', false);
 }
+// The cities of a trip with their days, in order.
+const clStays = (t) =>
+  t.cities.map((id) => ({ id, days: t.list.filter((x) => x.city === id).length }));
 function clSomeHtml(some) {
   if (!some.length) return '';
   return `<section class="cl-some"><h3>Some time this month</h3><div>${some

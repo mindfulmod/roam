@@ -42,6 +42,8 @@ export const FEATURE_FILES = [
   'src/moves.js',
   'src/seasons.js',
   'src/skyline.js',
+  'src/poster.js',
+  'src/posters.js',
   'src/year.js',
   'src/keepsake.js',
   'src/postcard.js',
@@ -86,6 +88,7 @@ export const FEATURE_FILES = [
   'src/paper.js',
   'src/tickets.js',
   'src/booking.js',
+  'src/bookread.js',
   'src/dayplan.js',
   'src/nextup.js',
   'src/bring.js',
@@ -180,6 +183,7 @@ export const CORE_FILES = [
   'src/pasttrips.js',
   'src/wrapup.js',
   'src/moves.js',
+  'src/posters.js',
   'src/ready.js',
   'src/safari.js',
   'src/weekend.js',
@@ -290,6 +294,7 @@ export const OWN_FILES = [
   'src/duel.js',
   'src/delay.js',
   'src/compare.js',
+  'src/bookread.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

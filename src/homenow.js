@@ -164,8 +164,8 @@ function hnHero(ph) {
 
 // ---------------------------------------------------------------- the one focus card
 // A ticket: the trip's picture, what it is, and a torn-off stub with the one number that matters.
-function hnTicket(href, pic, title, sub, stub, label) {
-  return `<a class="hn-ticket" href="${esc(href)}">${pic ? photoTag(pic, '', true, true) : `<i>${icon('route')}</i>`}<span class="hn-tk-body"><strong>${esc(title)}</strong><small>${sub}</small></span><span class="hn-stub" aria-label="${esc(label)}">${stub}</span></a>`;
+function hnTicket(href, pic, title, sub, stub, label, trip = null) {
+  return `<a class="hn-ticket" href="${esc(href)}">${poTag(poOf(trip), 'small', pic ? photoTag(pic, '', true, true) : `<i>${icon('route')}</i>`, false)}<span class="hn-tk-body"><strong>${esc(title)}</strong><small>${sub}</small></span><span class="hn-stub" aria-label="${esc(label)}">${stub}</span></a>`;
 }
 // The trip is on, but you join later or went home sooner (src/comego.js): { home } or { days, from }.
 function hnOff(t) {
@@ -247,6 +247,7 @@ function hnFocus(ph) {
         : d <= 0
           ? 'Starts today'
           : `Starts ${esc(stDate(t.from, { day: 'numeric', month: 'long' }))}`,
+      t,
     )}</div>`;
   }
   return '';
