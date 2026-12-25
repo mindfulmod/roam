@@ -20,19 +20,6 @@ function bzDayHtml(iso, day) {
         : '';
   return `<button type="button" class="bz-day" data-action="bz-open"><span class="bz-day-t">${icon('work')}<b>${esc(bzSpan(b))}</b><small>Change</small></span>${bzRoad(b)}</button>${said ? `<p class="fe-said">${esc(said)}</p>` : ''}`;
 }
-// "Wed to Fri", "Mon, Thu".
-function bzDaysWords(dates) {
-  const name = (d) => stDate(d, { weekday: 'short', ...(dates.length > 7 && { day: 'numeric' }) }),
-    runs = [];
-  for (const d of dates) {
-    const last = runs.at(-1);
-    if (last && tpShift(last.at(-1), 1) === d) last.push(d);
-    else runs.push([d]);
-  }
-  return runs
-    .map((r) => (r.length > 1 ? `${name(r[0])} to ${name(r.at(-1))}` : name(r[0])))
-    .join(', ');
-}
 // Over the days: which are for work, one tap to change.
 function bzPaceHtml() {
   if (!S.work.on) return '';

@@ -57,7 +57,7 @@ const MN_DIETS = [
   ['gf', 'Gluten-free'],
 ];
 function mnNeeds() {
-  const m = fdTable(),
+  const m = fdTable(false),
     no = (k) => m.dont.includes(k) || m.allergic.includes(k),
     veg = no('meat') && no('fish'),
     out = [];

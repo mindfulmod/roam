@@ -273,6 +273,7 @@ const TAP_OPENS = [
   'fc-open',
   'fl-open', // the airport, step by step
   'bz-open', // work hours
+  'gk-open', // what you tell the group
 ]
   .map((a) => `[data-action="${a}"]`)
   .join();
@@ -963,6 +964,8 @@ function persist() {
   if (keepWrite(STATE_KEY, text)) stateRaw = text;
   updateCounts();
   plPhoneChanged();
+  // Work days follow the trip's dates, and so does what you told the group of them (src/tells.js).
+  if (S.work.on) gkKeep('work');
   offSoon();
 }
 let browseQuery = '',

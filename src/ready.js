@@ -840,7 +840,8 @@ function rdCardHtml() {
   if (dates && dates.today > dates.last) return dates.today <= dates.all ? cgHomeHtml(dates) : '';
   // The others are there and you are still on your way: what is left to get ready.
   const wait = dates && dates.today >= dates.first && cgBefore(dates);
-  if (wait) return cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
+  if (wait)
+    return lmFlyHtml(dates) + cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
   if (dates && dates.today >= dates.first) return rdTodayHtml(dates);
   return rdReadyHtml(dates);
 }

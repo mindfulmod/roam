@@ -93,7 +93,7 @@ function nnFroms(c) {
   return out;
 }
 function nnFits(p, mood, rain) {
-  if (p.excursion || p.duration > 5 || (S.chair && whLevel(p) === 0)) return false;
+  if (p.excursion || p.duration > 5 || (whAlong() && whLevel(p) === 0)) return false;
   const roof = nnIndoor(p);
   if (rain && roof < 0) return false;
   if (mood === 'eat') return p.kind === 'eat';
@@ -199,7 +199,7 @@ function nnSheet() {
         `<option value="${f.key}"${f.key === from.key ? ' selected' : ''}>${esc(f.label)}</option>`,
     )
     .join('');
-  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul>${nnState.mood === 'eat' && fdAny() ? `<div class="nn-food">${icon('shield')}<span>We don’t know the kitchens. Show your card.</span>${fdButton(c)}</div>` : ''}${geAskHtml(rows)}<p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
+  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul>${nnState.mood === 'eat' && fdOwn() ? `<div class="nn-food">${icon('shield')}<span>We don’t know the kitchens. Show your card.</span>${fdButton(c)}</div>` : ''}${geAskHtml(rows)}<p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
 }
 
 function nnRedraw() {

@@ -158,14 +158,14 @@ const feSum = (items) => items.reduce((n, p) => n + feWorth(p), 0);
 // The best of `pool` that fits: sights first, then what is close by. `held` have a ticket that day.
 function fePick(pool, win, c, date, held = []) {
   const cap = win.ease ? 4 : 24,
-    most = win.ease || S.kids === 'small' || S.gentle ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
+    most = win.ease || S.kids === 'small' || gnAlong() ? 2 : { relaxed: 2, full: 4 }[S.pace] || 3;
   let items = [...held];
   for (const p of [...pool].sort((a, b) => feWorth(b) - feWorth(a))) {
     if (items.length >= most) break;
     if (crShutOn(p, date) || items.some((x) => x === p || hav(x, p) > 5)) continue;
     const next = feOrder([...items, p]);
     // One real climb a day on a gentle trip, as in cityAuto.
-    if (S.gentle && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
+    if (gnAlong() && next.filter((x) => x.legs?.[0] === 2).length > 1) continue;
     if (plannedHours(next) <= cap && feFits(next, win)) items = next;
   }
   return items;
@@ -326,8 +326,8 @@ function feAsk(c, n, day) {
     ].filter(Boolean),
     // A first day spent on the plane is a night of hotel and a day of plans that never happen.
     move =
-      win?.air && (S.days[c.id] || c.days) > 1 && tlToday() < S.startDate
-        ? `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} Start on ${feDay(tpShift(S.startDate, 1))}, when you land</button>`
+      win?.air && (S.days[c.id] || c.days) > 1 && tlToday() < S.startDate && !lmLater()
+        ? feMoveHtml(`Start on ${feDay(tpShift(S.startDate, 1))}, when you land`)
         : '';
   return `<div class="fe-ask"><div class="lv-inputs">${first ? box('land', land ? 'There at' : 'Lands at', jlLand()) : ''}${last ? box('home', land ? 'Leaves at' : 'My flight', feHomeAt()) : ''}</div>${said.length ? `<p class="fe-said">${esc(said.join(' '))}</p>` : ''}${move}</div>`;
 }
@@ -338,6 +338,11 @@ function feHomeHtml() {
 }
 const feDay = (iso) =>
   dateGB(new Date(iso + 'T12:00:00Z'), { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// On a trip with friends one flight doesn't move everyone's first day: only yours, unless you all fly.
+const feMoveHtml = (words) =>
+  geTrip()
+    ? `<span class="fe-moves">${words && `<small>${words}?</small>`}<button type="button" class="btn light small fe-move" data-action="fe-mine">${icon('solo')} Only me</button><button type="button" class="btn light small fe-move" data-action="fe-move">${icon('friends')} All of us</button></span>`
+    : `<button type="button" class="btn light small fe-move" data-action="fe-move">${icon('calendar')} ${words}</button>`;
 // The trip starts the day you land: a day later, with one day fewer in its first city, so every other
 // day keeps its date. Days already set move with their dates; what stood on the lost day joins the next.
 function feMoveOn() {
@@ -380,6 +385,7 @@ function feMoveOn() {
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-action="fe-move"]')) feMoveOn();
+  else if (e.target.closest?.('[data-action="fe-mine"]')) cgLandLater();
 });
 const feHomeAt = () => {
   const d = rdDates()?.last;
