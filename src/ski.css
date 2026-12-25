@@ -1,0 +1,256 @@
+/* A ski week (src/ski.js, src/skisheet.js): the day read off the signs at the top of a run. */
+.sw-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.sw-black {
+  fill: var(--ink);
+}
+.sw-green {
+  fill: #3f8f5b;
+}
+.sw-off {
+  fill: #c8501f;
+}
+.sw-flag {
+  fill: #c8501f;
+}
+.sw-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+/* Who is where: the signs hang on one rope, down to the flag. */
+.sw-runs {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.sw-runs::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 20px;
+  left: 10px;
+  border-left: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.sw-runs li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.sw-runs .sw-mark {
+  margin-top: 8px;
+  background: var(--sw-ground, var(--card, #fff));
+  box-shadow: 0 0 0 3px var(--sw-ground, var(--card, #fff));
+}
+.sw-runs span {
+  display: grid;
+  min-width: 0;
+}
+.sw-runs small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sw-runs b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.sw-runs b .inline-link {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+}
+.sw-runs i {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
+}
+/* Today: our mountain, with the chairs going up while the lifts run. */
+.sw-today {
+  margin: 10px 0;
+}
+.sw-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 14px 10px 16px 9px;
+  background: #cfe3ee;
+}
+.sw-pic.night {
+  background: #232c44;
+}
+.sw-sun {
+  fill: #f2a03d;
+}
+.sw-stars {
+  fill: #f6e7c4;
+}
+.sw-far {
+  fill: #a9c5d6;
+}
+.sw-hill {
+  fill: #fbfdff;
+}
+.night .sw-far {
+  fill: #2f3b59;
+}
+.night .sw-hill {
+  fill: #51608a;
+}
+.sw-run {
+  fill: none;
+  stroke: #dbe8f0;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.night .sw-run {
+  stroke: #5d6d99;
+}
+.sw-cable,
+.sw-post,
+.sw-hang,
+.sw-chair {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sw-chair {
+  stroke: #c8501f;
+  stroke-width: 2.6;
+}
+.sw-tree {
+  fill: #4f6b52;
+}
+.night .sw-tree {
+  fill: #18203a;
+}
+.sw-hut {
+  fill: #c8501f;
+}
+.sw-lamp {
+  fill: #f2c14d;
+}
+.sw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+}
+.sw-links a,
+.sw-book a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.sw-say {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.sw-say small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+/* The sheet. */
+.sw-who,
+.sw-book {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.sw-who li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+.sw-who li > span:nth-of-type(1) {
+  flex: 1;
+}
+.sw-n {
+  width: 124px;
+  text-align: center;
+}
+.sw-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.sw-day {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 3px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+.sw-day small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sw-day b {
+  font-weight: 500;
+}
+.sw-day[aria-pressed='true'] {
+  border-bottom-color: var(--teal-fill);
+}
+.sw-day[aria-pressed='true'] b {
+  font-weight: 700;
+}
+.sw-day[aria-pressed='false'] .sw-mark {
+  opacity: 0.55;
+}
+.sw-sheet h3 {
+  margin: 18px 0 4px;
+}
+.sw-book {
+  gap: 14px;
+}
+.sw-book li {
+  display: flex;
+  gap: 12px;
+}
+.sw-book li > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
+.sw-book em {
+  display: block;
+  font-size: 15px;
+  font-style: normal;
+}
+.sw-book small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sw-fine {
+  color: var(--muted);
+  font-size: 13px;
+}
+.seg-ski {
+  background: #7fa8bf;
+}

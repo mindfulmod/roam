@@ -1,0 +1,215 @@
+{
+  "note": "Ski weeks (src/ski.js, src/skisheet.js). place: the skiing in our city file. months: when its lifts usually run. season: this winter's published first and last day. hours: lift hours, each from a date on. pass, rent: local currency a day, each; lesson.cost: local currency for a first-timer's lessons, each, all days. Costs count only what an official or shop page showed; sure false: the resort shows the price for your dates only. ahead: days before the first ski day to buy. off: for whoever doesn't ski, in order. easy: the day off everyone has after three days. eve: evenings after skiing. months at the end: sights that only have one season.",
+  "checked": "2026-12-25",
+  "cities": {
+    "whistler": {
+      "place": "whistler-wh-skiing",
+      "months": [11, 12, 1, 2, 3, 4, 5],
+      "season": ["2026-11-20", "2027-05-16"],
+      "seasonNote": "Whistler Mountain and the Peak 2 Peak Gondola close on 18 April; Blackcomb stays open to 16 May.",
+      "hours": [
+        ["2026-11-20", "09:00", "15:30"],
+        ["2027-01-16", "09:00", "16:00"],
+        ["2027-02-13", "08:30", "16:00"]
+      ],
+      "pass": {
+        "cost": [219, 345],
+        "sure": false,
+        "ahead": 28,
+        "say": "Tickets are limited every day. Four weeks ahead costs least.",
+        "url": "https://www.whistler.com/skiing/lift-tickets/"
+      },
+      "lesson": {
+        "days": 3,
+        "cost": [701, 962],
+        "sure": true,
+        "ahead": 28,
+        "say": "Three days in a row costs the same as two. It fills up at busy times.",
+        "at": "the foot of the Fitzsimmons Express or Blackcomb Gondola",
+        "hours": [
+          ["2026-11-20", "10:00", "10:15", "15:15"],
+          ["2027-02-13", "09:45", "", ""]
+        ],
+        "url": "https://www.whistler.com/skiing/ski-school/adult-lessons/"
+      },
+      "rent": {
+        "cost": [64, 80],
+        "sure": true,
+        "say": "Skis and boots. A helmet is extra: ask, its price isn’t confirmed.",
+        "url": "https://www.snowbus.com/"
+      },
+      "meet": {
+        "label": "Skier’s Plaza",
+        "at": [50.1135, -122.955]
+      },
+      "off": [
+        "whistler-audain",
+        "whistler-slcc",
+        "whistler-scandinave",
+        "whistler-wh-peak2peak",
+        "whistler-wh-squamish"
+      ],
+      "eve": ["whistler-wh-apres", "whistler-wh-salmon", "whistler-wh-poutine"],
+      "rescue": {
+        "say": "An ambulance costs a visitor CA$848 here, and a helicopter CA$4,394 an hour. A health card from another province doesn’t pay it.",
+        "url": "https://www.fraserhealth.ca/patients-and-visitors/billing-and-fees/patient-transportation-fees"
+      },
+      "links": {
+        "live": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "avalanche": "https://www.whistler.com/avalanche/"
+      },
+      "easy": ["whistler-lost-lake-snow", "whistler-tube-park"]
+    },
+    "banff": {
+      "place": "banff-skiing",
+      "months": [11, 12, 1, 2, 3, 4, 5],
+      "season": ["2026-11-01", "2027-05-16"],
+      "seasonNote": "Lake Louise plans to close on 2 May, Norquay on 18 April and Sunshine on 16 May.",
+      "pass": {
+        "cost": [150, 205],
+        "sure": false,
+        "ahead": 21,
+        "say": "A SkiBig3 ticket has all three areas and the bus from town.",
+        "url": "https://skibig3.com/"
+      },
+      "off": ["banff-banff-gondola", "banff-johnston-canyon", "banff-banff-upper-hot-springs"],
+      "eve": ["banff-banff-upper-hot-springs", "banff-park-distillery"],
+      "links": {
+        "avalanche": "https://avalanche.ca/"
+      }
+    },
+    "mont-tremblant": {
+      "place": "mont-tremblant-skiing",
+      "months": [11, 12, 1, 2, 3, 4],
+      "season": ["2026-11-26", "2027-04-18"],
+      "pass": {
+        "cost": [156, 195],
+        "sure": true,
+        "ahead": 2,
+        "say": "Buy online the day before, or two days before a weekend.",
+        "url": "https://www.tremblant.ca/"
+      },
+      "lesson": {
+        "days": 3,
+        "cost": [426, 852],
+        "sure": true,
+        "ahead": 14,
+        "say": "Group lessons, half days or full days.",
+        "url": "https://www.tremblant.ca/"
+      },
+      "meet": {
+        "label": "Place Saint-Bernard",
+        "at": [46.2118, -74.5853]
+      },
+      "off": ["mont-tremblant-gondola", "mont-tremblant-village", "mont-tremblant-national-park"],
+      "eve": ["mont-tremblant-le-shack", "mont-tremblant-la-diable", "mont-tremblant-maison-crepe"],
+      "links": {},
+      "easy": ["mont-tremblant-scandinave"]
+    },
+    "zermatt": {
+      "place": "zermatt-skiing",
+      "months": [12, 1, 2, 3, 4],
+      "season": ["2026-11-28", "2027-05-02"],
+      "pass": {
+        "cost": [64, 100],
+        "sure": true,
+        "ahead": 7,
+        "say": "More days cost less a day. Italy’s side needs the bigger pass.",
+        "url": "https://www.matterhornparadise.ch/en/prices"
+      },
+      "meet": {
+        "label": "The railway station",
+        "at": [46.0241, 7.748]
+      },
+      "off": [
+        "zermatt-zer-gornergrat",
+        "zermatt-zer-museum",
+        "zermatt-zer-glacier",
+        "zermatt-zer-hinterdorf"
+      ],
+      "eve": ["zermatt-zer-raclette", "zermatt-zer-rosti", "zermatt-zer-wine"],
+      "links": {
+        "avalanche": "https://www.slf.ch/en/"
+      }
+    },
+    "chamonix": {
+      "place": "chamonix-skiing",
+      "months": [12, 1, 2, 3, 4],
+      "season": ["2026-12-12", "2027-05-02"],
+      "seasonNote": "Most areas close between 11 and 18 April; Grands Montets stays open to 2 May.",
+      "pass": {
+        "cost": [49, 77],
+        "sure": true,
+        "ahead": 7,
+        "say": "Le Pass covers most of the valley, and costs less online ahead.",
+        "url": "https://en.chamonix.com/"
+      },
+      "lesson": {
+        "days": 3,
+        "at": "Le Savoy or Les Planards, the beginner slopes in town"
+      },
+      "meet": {
+        "label": "Place Balmat",
+        "at": [45.9239, 6.8696]
+      },
+      "off": [
+        "chamonix-cha-midi",
+        "chamonix-cha-merdeglace",
+        "chamonix-cha-centre",
+        "chamonix-cha-skyway"
+      ],
+      "eve": ["chamonix-cha-tartiflette", "chamonix-cha-fondue"],
+      "links": {
+        "avalanche": "https://meteofrance.com/meteo-montagne"
+      }
+    },
+    "lake-tahoe": {
+      "place": "lake-tahoe-tah-ski",
+      "months": [12, 1, 2, 3, 4],
+      "off": ["lake-tahoe-tah-gondola"],
+      "eve": ["lake-tahoe-tah-dinner", "lake-tahoe-tah-brew"],
+      "links": {}
+    },
+    "wanaka": {
+      "place": "wanaka-wan-cardrona",
+      "months": [6, 7, 8, 9],
+      "off": ["wanaka-wan-puzzling", "wanaka-wan-mtiron"],
+      "eve": ["wanaka-wan-lamb", "wanaka-wan-pinot", "wanaka-wan-beer"],
+      "links": {}
+    },
+    "bariloche": {
+      "place": "bariloche-brc-catedral",
+      "months": [6, 7, 8, 9],
+      "off": ["bariloche-brc-campanario", "bariloche-brc-circuito", "bariloche-brc-centro"],
+      "eve": ["bariloche-brc-lamb", "bariloche-brc-beer", "bariloche-brc-chocolate"],
+      "links": {}
+    },
+    "almaty": {
+      "place": "almaty-ala-shymbulak",
+      "months": [12, 1, 2, 3],
+      "off": ["almaty-ala-zenkov", "almaty-ala-museum", "almaty-ala-koktobe"],
+      "eve": ["almaty-ala-beshbarmak"],
+      "links": {}
+    }
+  },
+  "asked": ["banff-skiing", "zermatt-skiing", "chamonix-skiing"],
+  "months": {
+    "whistler-wh-skiing": [11, 12, 1, 2, 3, 4, 5],
+    "whistler-wh-apres": [11, 12, 1, 2, 3, 4, 5],
+    "whistler-wh-lakes": [5, 6, 7, 8, 9, 10],
+    "whistler-wh-garibaldi": [7, 8, 9, 10],
+    "whistler-wh-bike": [5, 6, 7, 8, 9, 10],
+    "whistler-tube-park": [12, 1, 2, 3, 4],
+    "whistler-lost-lake-snow": [12, 1, 2, 3],
+    "banff-moraine-lake": [6, 7, 8, 9, 10],
+    "banff-lake-agnes-tea-house": [6, 7, 8, 9, 10],
+    "mont-tremblant-skiing": [11, 12, 1, 2, 3, 4],
+    "mont-tremblant-lake-cruise": [6, 7, 8, 9, 10],
+    "lake-tahoe-tah-ski": [12, 1, 2, 3, 4],
+    "zermatt-zer-fivelakes": [6, 7, 8, 9, 10],
+    "zermatt-zer-riffelsee": [6, 7, 8, 9, 10],
+    "zermatt-zer-gorge": [5, 6, 7, 8, 9, 10],
+    "chamonix-cha-lacblanc": [6, 7, 8, 9],
+    "chamonix-cha-refuge": [6, 7, 8, 9]
+  }
+}

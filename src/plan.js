@@ -272,6 +272,11 @@ async function plPull(trip) {
 // How the route is travelled, not only where to: a last night back in the first city, moves by
 // night, a car rented, and how far a long trip is fixed. Without these a friend's phone would have
 // other days and another date home. Null means nobody has said yet, so each phone keeps its own.
+// The ski days of the trip's own cities, and how many learn or don't ski (src/ski.js).
+function plSki(k) {
+  const { first, none, days } = cleanSki(k);
+  return { first, none, days: Object.fromEntries(Object.entries(days).sort()) };
+}
 function plWaysClean(w) {
   if (!w || typeof w !== 'object') return null;
   const list = (v, re) =>
@@ -283,6 +288,7 @@ function plWaysClean(w) {
     ...(nights.length && { nights }),
     ...(wheels.length && { wheels }),
     ...(validCity(w.firm) && { firm: w.firm }),
+    ...(w.ski && typeof w.ski === 'object' && { ski: plSki(w.ski) }),
   };
 }
 const plLegs = () =>
@@ -293,6 +299,10 @@ const plWaysOfPhone = () =>
     nights: S.nights.filter((k) => plLegs().includes(k)),
     wheels: S.wheels.filter((id) => S.trip.includes(id)),
     firm: S.trip.includes(S.firm) ? S.firm : '',
+    ski: S.ski.on && {
+      ...S.ski,
+      days: Object.fromEntries(Object.entries(S.ski.days).filter(([id]) => S.trip.includes(id))),
+    },
   });
 // Theirs onto this phone, once S.trip is theirs. What is kept for other cities stays.
 function plWaysTake(w) {
@@ -302,6 +312,7 @@ function plWaysTake(w) {
   S.nights = [...S.nights.filter((k) => !legs.includes(k)), ...(w.nights || [])];
   S.wheels = [...S.wheels.filter((id) => !S.trip.includes(id)), ...(w.wheels || [])];
   S.firm = w.firm && S.trip.includes(w.firm) ? w.firm : '';
+  S.ski = cleanSki({ ...w.ski, on: Boolean(w.ski) });
 }
 // The trip's days in all, with the days between cities and the way back to the first one.
 const plRouteDays = (r) =>

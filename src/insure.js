@@ -180,6 +180,11 @@ const IS_ACTS = [
       'lake-tahoe-tah-ski',
       'wanaka-wan-cardrona',
       'whistler-wh-skiing',
+      'mont-tremblant-skiing',
+      'banff-skiing',
+      'zermatt-skiing',
+      'chamonix-skiing',
+      'wanaka-wan-cardrona',
     ],
   },
   {
@@ -277,6 +282,14 @@ function isTripActs() {
   return IS_ACTS.filter((a) => by.has(a)).map((a) => ({ act: a, places: by.get(a) }));
 }
 
+// What being fetched off the mountain costs a visitor, where the health authority says.
+function isRescue() {
+  const r = S.trip.map((id) => C[id]).find((c) => swHere(c) && c.ski?.rescue)?.ski.rescue;
+  return r
+    ? `<p class="en-warn">${icon('ambulance')}<span>${esc(r.say)} ${external(r.url, 'Source ↗')}</span></p>`
+    : '';
+}
+
 // "$400"
 const isCad = (n) => '$' + n.toLocaleString('en-CA');
 
@@ -368,7 +381,7 @@ function isReadyRow() {
 
   const fine = `<p class="mv-fine">Checked ${IS_CHECKED} · ${external(IS_GC, 'travel.gc.ca ↗')}${prov ? ` · ${external(prov.url, prov.name + ' ↗')}` : home === 'United States' ? ` · ${external(IS_MEDICARE, 'Medicare ↗')}` : ''}${abroad ? ' · Care costs are our rough guide' : ''}</p>`;
 
-  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
+  const more = `<div class="is-wrap"><p class="is-say">${icon('shield')}<span>${esc(isHomeLine(home, prov, abroad))}</span></p>${tiles.length ? `<h5 class="is-h">Care for a visitor</h5><ul class="en-tiles is-tiles">${tiles.join('')}</ul>` : ''}<h5 class="is-h">Make sure it covers</h5>${list}${isRescue()}${warn}${card}${typeof hpInsRow === 'function' ? hpInsRow() : ''}${fine}</div>`;
   return {
     id: 'insurance',
     ico: 'shield',
