@@ -1067,7 +1067,7 @@ test('a city whose details land after the typing joins the search', async () => 
   // The page's first look is up; the app takes the city in only once the rest of its code is here.
   await page.waitForSelector('.first-look .local-name');
   await page.waitForFunction(() => typeof codeDone !== 'undefined');
-  await go(page, '#/');
+  await go(page, '#/', { taps: false });
   await page.fill('#browse-search', '伏見稲荷');
   assert.equal(await page.locator('#search-suggest button').count(), 0);
   assert.ok(held.late > 0, 'the code is on its way');

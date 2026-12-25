@@ -167,16 +167,27 @@ export async function drawn(page, { taps = true } = {}) {
     const app = document.querySelector('#app');
     return app?.children.length > 0 && !app.querySelector('.skel-page');
   });
-  if (taps) await page.evaluate(() => typeof loadTap === 'function' && loadTap().catch(() => {}));
+  // A test that holds a script back would wait here for ever: say so instead.
+  if (taps)
+    await page.evaluate(
+      () =>
+        typeof loadTap === 'function' &&
+        Promise.race([
+          loadTap().catch(() => {}),
+          new Promise((_, no) =>
+            setTimeout(() => no(Error('the last script never came: { taps: false }?')), 30000),
+          ),
+        ]),
+    );
 }
 
 // Go to another screen of the single-page app and let it draw: at least 350 ms, as before, and
 // until it is past its loading shape however slow the machine is.
-export async function go(page, hash) {
+export async function go(page, hash, opts) {
   await page.evaluate((h) => {
     location.hash = h;
   }, hash);
-  await Promise.all([page.waitForTimeout(350), drawn(page)]);
+  await Promise.all([page.waitForTimeout(350), drawn(page, opts)]);
 }
 
 // Ready to go keeps rows that aren't due yet in a "Later" fold and ticked ones in "Done":
