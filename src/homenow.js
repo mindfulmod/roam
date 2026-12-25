@@ -66,7 +66,8 @@ function hnWrite() {
 // The trip home is about: one under way, else the next one coming, else back from one (the
 // Welcome home card, while it still waits), else none: dreaming.
 function hnPhase() {
-  const list = tpTrips().filter((t) => !t.sample),
+  // One that waits or was called off is not coming up (src/changed.js).
+  const list = tpTrips().filter((t) => !t.sample && !(t.hold && t.now === 'plan')),
     on = list.find((t) => t.now === 'log');
   if (on) return { k: 'on', t: on };
   const back = wuNudgeHtml();

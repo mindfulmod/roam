@@ -172,7 +172,7 @@ const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
-const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now'];
+const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now', 'weekend'];
 // The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
 // where the saved places are too.
 const ownDue = () => ownPage() || ['calendar', 'saved'].includes(onPage());
@@ -276,6 +276,7 @@ const TAP_OPENS = [
   'bz-open', // work hours
   'sw-open', // who skis, which days
   'gk-open', // what you tell the group
+  'chg-open', // change the trip
   'cg-open', // the days you are there
   'mu-open', // how you all meet on the first day, and part on the last
 ]
@@ -729,6 +730,9 @@ const defaultState = () => ({
   street: true,
   checklist: [],
   stays: {},
+  // On hold or called off, and bookings still on old days (src/changed.js).
+  hold: '',
+  loose: {},
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
   // The city the trip ends in again, for the flight home (tripBack): the first one's id, or ''.
@@ -767,6 +771,9 @@ const PLAN_FIELDS = {
     days: {},
     startDate: '',
     with: '',
+    // Waiting or called off, with the first day it had, and bookings still on old days (src/changed.js).
+    hold: '',
+    loose: {},
     // The last stop that is fixed, on a trip of months left open after it (src/longtrip.js); '' for all.
     firm: '',
     checklist: [],
@@ -865,6 +872,11 @@ function cleanState(s) {
   d.ski = cleanSki(s.ski);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
+  d.hold =
+    d.trip.length && !d.startDate && /^(hold|off):(\d{4}-\d\d-\d\d)?$/.test(s.hold || '')
+      ? s.hold
+      : '';
+  d.loose = cleanLoose(s.loose);
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);
@@ -905,6 +917,8 @@ function planEmpty(s) {
     nights: [],
     back: '',
     firm: '',
+    hold: '',
+    loose: {},
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     work: { on: false, days: {}, pays: [] },
     ski: { on: false, first: 0, none: 0, days: {} },
@@ -930,6 +944,21 @@ function cleanAside(list) {
     })
     .filter((p, i, l) => (p.trip.length || p.lost) && l.findIndex((x) => x.id === p.id) === i)
     .slice(-ASIDE_MAX);
+}
+// Bookings that are still for the old days: { key: [day, its part in the trip, nights] }.
+function cleanLoose(l) {
+  return Object.fromEntries(
+    Object.entries(l && typeof l === 'object' && !Array.isArray(l) ? l : {})
+      .filter(
+        ([k, v]) =>
+          /^[a-z0-9-]{2,60}$/.test(k) &&
+          Array.isArray(v) &&
+          validDate(v[0]) &&
+          /^(out|home|leg|stay|city):[a-z0-9>~:-]{1,170}$/.test(v[1]),
+      )
+      .slice(0, 100)
+      .map(([k, v]) => [k, [v[0], v[1], Math.max(0, Math.round(Number(v[2])) || 0)]]),
+  );
 }
 // Work hours by date, "HH:MM" from and to; nothing past midnight.
 function cleanWork(w) {
@@ -999,6 +1028,7 @@ function stateWas(k) {
 }
 function persist() {
   stateTake();
+  chMoved(stateRaw);
   if (typeof lmDated === 'function') lmDated(stateWas('startDate'));
   const text = JSON.stringify(S);
   if (keepWrite(STATE_KEY, text)) stateRaw = text;

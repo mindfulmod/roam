@@ -2,7 +2,7 @@
 --
 -- How many of the group ski for the first time, how many don't ski, and which days of a stay are for
 -- the lifts. It belongs to the route, like the night boat, so it goes with its `ways`
--- (20261225000200): numbers only, never who.
+-- (20261225000200, 20261226000100): numbers only, never who.
 
 -- { "first": 2, "none": 1, "days": { "whistler": [2, 3, 4, 6] } }
 create function private.ski_ok(k jsonb) returns boolean
@@ -48,3 +48,4 @@ $$;
 -- The check on the table still named the old function.
 alter table public.trip_routes drop constraint trip_routes_ways;
 alter table public.trip_routes add constraint trip_routes_ways check (ways is null or private.ways_ok(ways));
+revoke execute on all functions in schema private from public, anon;
