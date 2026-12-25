@@ -1,14 +1,257 @@
 {
-  "candidates": [],
-  "picks": {
-    "whistler-scandinave": {
-      "file": "Whistler, British Columbia, Canada (20839985281).jpg"
-    },
-    "whistler-lost-lake-snow": {
-      "file": "2016-12 Coupe du Matelot - snowshoeing 05 v1 cropped.jpg",
-      "context": true,
-      "caption": "On snowshoes",
-      "note": "Snowshoeing in Quebec, not at Lost Lake"
-    }
-  }
+  "candidates": [
+    "niseko-skiing",
+    "niseko-hirafu",
+    "niseko-annupuri-gondola",
+    "niseko-hanazono",
+    "niseko-goshiki",
+    "niseko-hirafutei",
+    "niseko-otaru",
+    "niseko-rafting",
+    "niseko-shinsennuma",
+    "niseko-yotei",
+    "niseko-milk-kobo",
+    "niseko-tsubara",
+    "niseko-bang-bang",
+    "niseko-rakuichi",
+    "niseko-food-trucks",
+    "niseko-king-bell",
+    "hakuba-skiing",
+    "hakuba-iwatake",
+    "hakuba-ski-jump",
+    "hakuba-happo-no-yu",
+    "hakuba-oide",
+    "hakuba-snow-monkeys",
+    "hakuba-zenkoji",
+    "hakuba-happo-pond",
+    "hakuba-tsugaike",
+    "hakuba-maruhachi",
+    "hakuba-zen",
+    "hakuba-taproom",
+    "hakuba-koikoi",
+    "hakuba-mimis",
+    "nozawa-onsen-skiing",
+    "nozawa-onsen-oyu",
+    "nozawa-onsen-ogama",
+    "nozawa-onsen-ski-museum",
+    "nozawa-onsen-hanzan",
+    "nozawa-onsen-snow-monkeys",
+    "nozawa-onsen-gondola",
+    "nozawa-onsen-daimon",
+    "nozawa-onsen-toyo",
+    "nozawa-onsen-tsukushinbo",
+    "nozawa-onsen-libushi",
+    "nozawa-onsen-sun-yamaki"
+  ],
+  "quick": true,
+  "queries": {
+    "niseko-skiing": [
+      "cat:Niseko Mt. Resort Grand Hirafu",
+      "wiki:Niseko United",
+      "Niseko skiing powder",
+      "cat:Niseko Annupuri"
+    ],
+    "niseko-hirafu": [
+      "Hirafu village Niseko night snow",
+      "Hirafu Niseko street winter",
+      "cat:Kutchan, Hokkaido"
+    ],
+    "niseko-annupuri-gondola": [
+      "Annupuri gondola Niseko",
+      "Mount Yotei from Niseko Annupuri winter",
+      "cat:Mount Yōtei"
+    ],
+    "niseko-hanazono": [
+      "Hanazono Niseko",
+      "snow tubing",
+      "snowshoeing birch forest Hokkaido"
+    ],
+    "niseko-goshiki": [
+      "Goshiki Onsen Niseko",
+      "五色温泉 ニセコ",
+      "Niseko onsen"
+    ],
+    "niseko-hirafutei": [
+      "Hirafutei onsen",
+      "rotenburo snow outdoor bath Hokkaido",
+      "Niseko hot spring outdoor"
+    ],
+    "niseko-otaru": [
+      "wiki:Otaru",
+      "Otaru canal winter",
+      "cat:Otaru Canal"
+    ],
+    "niseko-rafting": [
+      "Shiribetsu River rafting",
+      "Niseko rafting",
+      "尻別川 ラフティング"
+    ],
+    "niseko-shinsennuma": [
+      "Shinsennuma",
+      "神仙沼",
+      "Shinsen-numa marsh"
+    ],
+    "niseko-yotei": [
+      "wiki:Mount Yōtei",
+      "半月湖 羊蹄山",
+      "Lake Hangetsu Kutchan"
+    ],
+    "niseko-milk-kobo": [
+      "Niseko Milk Kobo",
+      "ニセコ ミルク工房",
+      "Takahashi farm Niseko"
+    ],
+    "niseko-tsubara": [
+      "wiki:Soup curry",
+      "Hokkaido soup curry"
+    ],
+    "niseko-bang-bang": [
+      "wiki:Yakitori",
+      "yakitori grill"
+    ],
+    "niseko-rakuichi": [
+      "Rakuichi soba Niseko",
+      "soba making hand cut",
+      "wiki:Soba"
+    ],
+    "niseko-food-trucks": [
+      "Hirafu food truck",
+      "Niseko food truck",
+      "food truck snow night"
+    ],
+    "niseko-king-bell": [
+      "King Bell Hut Niseko",
+      "katsu curry",
+      "Hirafu rest house ski"
+    ],
+    "hakuba-skiing": [
+      "cat:Happo-one Winter Resort",
+      "wiki:Happo-one Winter Resort",
+      "Happo-one ski",
+      "八方尾根スキー場"
+    ],
+    "hakuba-iwatake": [
+      "Hakuba Mountain Harbor",
+      "白馬マウンテンハーバー",
+      "Hakuba Iwatake"
+    ],
+    "hakuba-ski-jump": [
+      "cat:Hakuba Ski Jumping Stadium",
+      "wiki:Hakuba Ski Jumping Stadium"
+    ],
+    "hakuba-happo-no-yu": [
+      "白馬八方温泉",
+      "Hakuba onsen",
+      "八方の湯"
+    ],
+    "hakuba-oide": [
+      "大出公園 白馬",
+      "Hakuba Oide bridge",
+      "大出の吊り橋"
+    ],
+    "hakuba-snow-monkeys": [
+      "wiki:Jigokudani Monkey Park",
+      "cat:Jigokudani Monkey Park"
+    ],
+    "hakuba-zenkoji": [
+      "wiki:Zenkō-ji",
+      "cat:Zenkoji (Nagano)"
+    ],
+    "hakuba-happo-pond": [
+      "八方池",
+      "Happo Pond Hakuba",
+      "cat:Happo Pond",
+      "cat:Happoike Sanso"
+    ],
+    "hakuba-tsugaike": [
+      "栂池自然園",
+      "Tsugaike Nature Park",
+      "cat:Tsugaike Nature Park"
+    ],
+    "hakuba-maruhachi": [
+      "wiki:Robatayaki",
+      "irori grilled fish",
+      "庄屋丸八"
+    ],
+    "hakuba-zen": [
+      "zaru soba tempura",
+      "Shinshu soba",
+      "Nagano soba"
+    ],
+    "hakuba-taproom": [
+      "Hakuba Brewing",
+      "Hakuba craft beer",
+      "craft beer tasting tray"
+    ],
+    "hakuba-koikoi": [
+      "izakaya food Nagano",
+      "wiki:Izakaya",
+      "karaage izakaya"
+    ],
+    "hakuba-mimis": [
+      "wiki:Katsu curry",
+      "katsu curry"
+    ],
+    "nozawa-onsen-skiing": [
+      "Nozawa Onsen ski",
+      "野沢温泉スキー場",
+      "cat:Nozawa Onsen Ski Resort"
+    ],
+    "nozawa-onsen-oyu": [
+      "cat:Nozawaonsen, Nagano",
+      "Nozawa Onsen Oyu",
+      "野沢温泉 大湯"
+    ],
+    "nozawa-onsen-ogama": [
+      "野沢温泉 麻釜",
+      "Ogama Nozawa Onsen",
+      "cat:Nozawa Onsen"
+    ],
+    "nozawa-onsen-ski-museum": [
+      "日本スキー博物館",
+      "Japan Ski Museum Nozawa",
+      "antique wooden skis museum"
+    ],
+    "nozawa-onsen-hanzan": [
+      "おぼろ月夜の館",
+      "斑山文庫",
+      "Tatsuyuki Takano memorial"
+    ],
+    "nozawa-onsen-snow-monkeys": [
+      "wiki:Jigokudani Monkey Park",
+      "snow monkeys onsen Jigokudani"
+    ],
+    "nozawa-onsen-gondola": [
+      "上ノ平高原 野沢温泉",
+      "Nozawa Onsen gondola",
+      "長坂ゴンドラ",
+      "beech forest Nagano"
+    ],
+    "nozawa-onsen-daimon": [
+      "tororo soba",
+      "とろろそば",
+      "wiki:Soba"
+    ],
+    "nozawa-onsen-toyo": [
+      "wiki:Tantanmen",
+      "shoyu ramen",
+      "tantanmen Nagano"
+    ],
+    "nozawa-onsen-tsukushinbo": [
+      "yakitori sake izakaya",
+      "Shinshu salmon",
+      "wiki:Izakaya"
+    ],
+    "nozawa-onsen-libushi": [
+      "Libushi Nozawa",
+      "里武士",
+      "Anglo Japanese Brewing"
+    ],
+    "nozawa-onsen-sun-yamaki": [
+      "Nozawa Onsen Hikage",
+      "Japanese curry rice",
+      "vegetable curry Japan"
+    ]
+  },
+  "picks": {}
 }

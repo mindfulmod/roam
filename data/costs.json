@@ -18,8 +18,8 @@
     "KRW": 0.00072,
     "TWD": 0.031,
     "THB": 0.03,
-    "VND": 3.9e-5,
-    "IDR": 6.1e-5,
+    "VND": 0.000039,
+    "IDR": 0.000061,
     "MYR": 0.23,
     "CNY": 0.139,
     "NPR": 0.0072,
@@ -57,8 +57,8 @@
     "LKR": 0.0033,
     "PHP": 0.0172,
     "KHR": 0.00025,
-    "LAK": 4.6e-5,
-    "UZS": 8.2e-5,
+    "LAK": 0.000046,
+    "UZS": 0.000082,
     "CRC": 0.002,
     "GTQ": 0.13,
     "DOP": 0.016,
@@ -2960,6 +2960,21 @@
       "hotel": [120, 240],
       "car": true,
       "via": "Fly into Winnipeg, then drive"
+    },
+    "niseko": {
+      "hotel": [140, 320],
+      "via": "Ski bus from New Chitose Airport",
+      "note": "Hirafu costs far more in January and February than the rest of the year. Kutchan town, 10 to 15 minutes away, is cheaper."
+    },
+    "hakuba": {
+      "hotel": [95, 210],
+      "via": "Bullet train to Nagano, then bus",
+      "note": "January and February cost the most. Lodges in Echoland and Misorano cost less than Happo and Wadano."
+    },
+    "nozawa-onsen": {
+      "hotel": [85, 190],
+      "via": "Bullet train to Iiyama, then bus",
+      "note": "Family inns with dinner and breakfast are often better value than a room alone, as places to eat fill up."
     }
   },
   "sources": [
@@ -3580,7 +3595,10 @@
     "charlottetown": "LLLLSHPPHSLL",
     "wolfville": "LLLLSHHHPHLL",
     "drumheller": "LLLLSHPPSLLL",
-    "gimli": "LLLLSHPPSLLL"
+    "gimli": "LLLLSHPPSLLL",
+    "niseko": "PPHLLLHHSLLH",
+    "hakuba": "PPHLSLHHSHLH",
+    "nozawa-onsen": "PPHLSLSHSHLH"
   },
   "dorm": {
     "about": "A bed in a shared room, as a share of the thrifty double. Median of 59 cities, Hostelz.com median dorm prices for the year to November 2026.",
