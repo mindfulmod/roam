@@ -189,9 +189,9 @@ function placeMapDraw(p) {
   L.marker([p.lat, p.lon], {
     icon: L.divIcon({
       className: 'trip-pin',
-      html: '<b></b>',
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
+      html: mmPin(p.kind, { on: saved(p.id) }),
+      iconSize: [44, 46],
+      iconAnchor: [22, 42],
     }),
     interactive: false,
     keyboard: false,

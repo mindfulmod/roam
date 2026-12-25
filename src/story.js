@@ -586,10 +586,18 @@ function storyLayers(m) {
   m.layer = L.layerGroup().addTo(storyMap);
   const pts = m.stops.map((s) => [s.lat, s.lon]);
   // One line per day, so the day being read stands out from the rest of the route.
-  L.polyline(pts, { color: '#6b7a78', weight: 2, opacity: 0.55, dashArray: '2 7' }).addTo(m.layer);
+  L.polyline(mmBend(pts, 0.06), {
+    color: '#6b7a78',
+    weight: 2,
+    opacity: 0.55,
+    dashArray: '2 7',
+  }).addTo(m.layer);
   m.lines = m.days.map((d) =>
     L.polyline(
-      m.stops.filter((s) => s.day === d.i).map((s) => [s.lat, s.lon]),
+      mmBend(
+        m.stops.filter((s) => s.day === d.i).map((s) => [s.lat, s.lon]),
+        0.06,
+      ),
       { color: stColor(d.i), weight: 6, opacity: 0.95, lineJoin: 'round' },
     ).addTo(m.layer),
   );

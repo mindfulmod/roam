@@ -109,7 +109,7 @@ function lgMap() {
   }
   const color = stColor(day),
     pts = pins.map((p) => [p.lat, p.lon]);
-  if (pts.length > 1) L.polyline(pts, { color, weight: 3, opacity: 0.9 }).addTo(layer);
+  if (pts.length > 1) mmRoad(pts, { color, bend: 0.06 }).addTo(layer);
   pins.forEach((p, i) =>
     L.marker([p.lat, p.lon], {
       title: p.name,
