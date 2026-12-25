@@ -166,9 +166,33 @@ const LM_FILL =
 // "singapore for work", "business trip to london", "conference in berlin 3 days" (src/busy.js).
 const LM_WORK =
   / (?:(?:for|on|a|an|my) )*(?:(?:work|business)(?: (?:trip|travel|meetings?|conference))?|conference|meetings)(?= )/;
+// "With a baby", "with our 10 month old", "with two kids": who is along, for the plan's pace
+// (S.kids), and the words without it. No age given is planned for the youngest who can walk.
+const LM_KIDS = new RegExp(
+  ` (?:(?:with|and|plus|my|our|the|a|an) )*(?:(\\d{1,2}|${ASK_NUM.join('|')}) (month|mo|week|year|yr)s? olds?(?: baby| infant| toddler| child| kid| son| daughter| girl| boy)?|(baby|babies|infants?|newborn)|(?:(?:one|two|three|small|young|little|[123]) )*(toddlers?|kids?|child|children))(?= )`,
+);
+function lmKids(t) {
+  const m = t.match(LM_KIDS);
+  if (!m) return { kids: '', rest: t, said: false };
+  const n = Number(m[1]) || ASK_NUM.indexOf(m[1]) + 1,
+    years = m[2] ? (/^y/.test(m[2]) ? n : 0) : m[3] ? 0 : 3,
+    // "18 month old" is a baby, "30 month old" is not.
+    age = m[2]?.startsWith('mo') ? Math.floor(n / 12) : years;
+  return {
+    kids: age < 2 ? 'baby' : age < 6 ? 'small' : age < 13 ? 'big' : '',
+    rest: t.replace(LM_KIDS, ' '),
+    // An age or a baby was said, not only "kids".
+    said: !/^(kids?|child|children)$/.test(m[4] || ''),
+  };
+}
 let lmNames = null;
 function lmAsk(q) {
-  if (!/\d|day|week|night|tomorrow|today|tonight/.test(q) && !LM_WORK.test(` ${q} `)) return null;
+  if (
+    !/\d|day|week|night|tomorrow|today|tonight/.test(q) &&
+    !LM_WORK.test(` ${q} `) &&
+    !LM_KIDS.test(` ${q} `)
+  )
+    return null;
   lmNames ??= CITIES.flatMap((c) =>
     [...new Set([plain(c.name), plain(shortName(c)), plain(c.id)])].map((n) => [n, c]),
   ).sort((a, b) => b[0].length - a[0].length);
@@ -200,6 +224,9 @@ function lmAsk(q) {
   const c = to[0];
   t = t.replace(/ +/g, ' ');
   take(LM_WORK, () => (work = true));
+  // Before the length: "a 10 month old" is not ten months away.
+  const { kids, rest } = lmKids(t);
+  t = rest;
   const date = (d, m) => {
     const i = M.findIndex((x) => x.startsWith(m)),
       y = Number(today.slice(0, 4)),
@@ -229,12 +256,13 @@ function lmAsk(q) {
     days = w === 'week' ? k * 7 : w === 'night' ? k + 1 : k;
   });
   take(ASK_PEOPLE, (_, a, b) => (people = num(a || b)));
+  take(new RegExp(` ${N} (?:adults?|parents|grown ups?)(?= )`), (_, n) => (people = num(n) || 1));
   take(
     / with (?:a|my) (?:friend|partner|husband|wife|girlfriend|boyfriend)(?= )/,
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days || work) || days > 30 || people > 12) return null;
+  if (t.trim() || !(on || days || work || kids) || days > 30 || people > 12) return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
   if (!on && !work && countryNames().has(plain(c.name))) return null;
   const n = days || (work ? 5 : c.days),
@@ -244,6 +272,7 @@ function lmAsk(q) {
       ...(on && { on }),
       ...(people && { p: people }),
       ...(work && { w: 1 }),
+      ...(kids && { k: kids }),
     });
   return {
     kind: 'soon',
@@ -252,7 +281,11 @@ function lmAsk(q) {
     label: `Plan ${shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
     sub: work
       ? 'Evenings and free days planned around work'
-      : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+      : kids === 'baby'
+        ? 'Slow days with a baby, easy to change'
+        : kids
+          ? 'Lighter days with kids, easy to change'
+          : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
@@ -267,6 +300,8 @@ function lmGo(id) {
       startDate: on,
       checklist: ['pl-days'],
       ...(x.get('p') && { people: Number(x.get('p')) }),
+      // Someone holds the baby, most often two of you; a baby is not counted.
+      ...(x.get('k') && { kids: x.get('k'), people: Number(x.get('p')) || 2 }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,

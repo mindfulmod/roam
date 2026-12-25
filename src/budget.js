@@ -267,6 +267,11 @@ function fareUSD(o, c, m = budgetMonth()) {
   }
   return { lo, hi, km, more, hop: Boolean(more && more === k.hop) };
 }
+// A baby on a lap pays about a tenth of the fare on a flight abroad, nothing at home (Air Canada,
+// Oct 2026), and rides free on trains: the share of a seat to add for one.
+const KD_LAP = 0.1;
+const kdLap = (o, c, f) =>
+  S.kids === 'baby' && o && !f.by && o.country !== c.country ? KD_LAP : 0;
 // That fare for the party: a car is paid once, a seat by everyone.
 const wayUSD = (o, f, people) =>
   f.by === 'car'
@@ -296,7 +301,11 @@ function cityCost(
     dorm = dormBed(people) ? k.hotel[0] * COSTS.dorm.share : 0,
     rent = (k.car || S.wheels.includes(c.id)) && !own,
     // Rooms in Canada and the US have two big beds: a family of four shares one.
-    family = Boolean(S.kids) && people > 2 && /^(Canada|United States)$/.test(c.country),
+    family =
+      Boolean(S.kids) &&
+      S.kids !== 'baby' &&
+      people > 2 &&
+      /^(Canada|United States)$/.test(c.country),
     rooms = Math.ceil(people / (family ? 4 : 2)),
     cars = carsFor(people),
     d = dailyUSD(c);
@@ -306,7 +315,7 @@ function cityCost(
     fee = (m && park?.fee?.[m - 1]) || 0,
     drives = park ? Math.max(1, days - 1) * Math.ceil(people / 6) : 0;
   const parts = {
-    travel: o ? wayUSD(o, f, people) : [0, 0],
+    travel: o ? wayUSD(o, f, people + kdLap(o, c, f)) : [0, 0],
     stay: [(dorm || k.hotel[0]) * rooms * nights, k.hotel[1] * rooms * nights],
     daily: d.map((n) => (n + fee) * people * days),
     safari: park ? park.jeep.map((n) => n * drives) : [0, 0],
@@ -399,7 +408,7 @@ function routeCost(
     for (const [id] of [stops[0], stops.at(-1)]) {
       const f = fareUSD(o, C[id], month(0));
       // Out by road and home by air: that car is not coming back, so it was a bus.
-      plus('travel', wayUSD(o, own ? f : { ...f, by: '' }, people), 0.5);
+      plus('travel', wayUSD(o, own ? f : { ...f, by: '' }, people + kdLap(o, C[id], f)), 0.5);
     }
   stops.slice(1).forEach(([id], i) => {
     const a = C[stops[i][0]],
@@ -417,7 +426,7 @@ function routeCost(
 const passUSD = (passes) => Array(2).fill(passes.reduce((n, x) => n + toUSD(x.local, x.p.cur), 0));
 // What the parks on a route charge at the gate (data/roads.json passes), a row per country, the cheaper
 // of paying as you go and the year's pass: { p, parks, local, year, free, daily, yearly, away, group }.
-// With kids along, two of the party are adults; the rest go in free.
+// With kids along, two of the party are adults; the rest go in free. A baby is not counted at all.
 function parkPasses(stops, { people = S.people, o = budgetOrigin(), from = S.startDate } = {}) {
   const out = [];
   for (const [country, p] of Object.entries(COSTS.passes || {})) {
@@ -425,7 +434,7 @@ function parkPasses(stops, { people = S.people, o = budgetOrigin(), from = S.sta
     if (!inside.length) continue;
     const parks = inside.map(([id]) => p.parks[id]),
       away = Boolean(o) && o.country !== country,
-      adults = S.kids ? Math.min(people, 2) : people;
+      adults = S.kids && S.kids !== 'baby' ? Math.min(people, 2) : people;
     let daily,
       yearly,
       free = false,
@@ -742,7 +751,7 @@ function tripCost() {
         nearHome(o, C[ids[0]]) && nearHome(o, tripEnd()) ? 'Getting there' : 'Flights',
         ids[0] !== stops.at(-1)
           ? `${esc(o.name)} → ${esc(C[ids[0]].name)}, home from ${esc(C[ids.at(-1)].name)}`
-          : `${esc(o.name)} ⇄ ${esc(C[ids[0]].name)}, ${route.own ? `${carWord(n)}, fuel and tolls` : 'round trip'}`,
+          : `${esc(o.name)} ⇄ ${esc(C[ids[0]].name)}, ${route.own ? `${carWord(n)}, fuel and tolls` : 'round trip'}${kdLap(o, C[ids[0]], fareUSD(o, C[ids[0]])) ? ', the baby on a lap' : ''}`,
         route.parts.travel,
         'big',
       ),
