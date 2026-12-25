@@ -255,22 +255,6 @@
   width: 18px;
   height: 18px;
 }
-.sv-none {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 36px 0;
-  color: var(--muted);
-}
-.sv-none .icon {
-  width: 32px;
-  height: 32px;
-}
-.sv-none p {
-  margin: 0;
-}
-
 /* Send a city's places to a trip. */
 .sv-tos {
   list-style: none;

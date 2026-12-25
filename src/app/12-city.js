@@ -47,7 +47,7 @@ function cityResults(c) {
   );
 }
 function noFilterMatch() {
-  return `<div class="no-results"><h3>No matches for these filters.</h3>${foodHalal !== 'all' || foodVeg !== 'all' ? '<p>Missing dietary evidence means “unverified”, not “no suitable food exists”. Check a venue’s current menu, or search nearby on Google Maps.</p>' : ''}<button class="btn light" data-action="clear-place-filters">Clear filters</button></div>`;
+  return `<div class="no-results">${scene('look')}<h3>No matches for these filters.</h3>${foodHalal !== 'all' || foodVeg !== 'all' ? '<p>Not checked by us doesn’t mean there is none. Look nearby on Google Maps, and ask before you order.</p>' : ''}<button class="btn light" data-action="clear-place-filters">Clear filters</button></div>`;
 }
 // A search that finds nothing is never a dead end. Places in this city that another tab or filter
 // hides come first ("ramen" typed on Sights), then the same words across every city ("teamlab"
@@ -69,7 +69,7 @@ function notHere(c) {
       )
       .slice(0, Math.max(2, 4 - here.length)),
     all = [...here, ...elsewhere];
-  return `<div class="no-results not-here"><h3>${here.length ? 'Not with these filters' : 'Not in ' + esc(c.name)}</h3>${
+  return `<div class="no-results not-here">${all.length ? '' : scene('look')}<h3>${here.length ? 'Not with these filters' : 'Not in ' + esc(c.name)}</h3>${
     all.length
       ? `<p>${here.length ? 'Found these' : 'Found elsewhere'}</p><div class="nh-list">${all
           .map(

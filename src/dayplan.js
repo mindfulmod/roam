@@ -257,7 +257,7 @@ function dySheetHtml() {
             return `<li>${photoTag(id)}<b>${n}</b><span class="dy-ctl"><input type="time" class="dy-time" data-id="${id}" value="${esc(at)}" aria-label="Time for ${n}"><button type="button" class="iconbtn" data-action="dy-up" data-id="${id}" aria-label="Move ${n} earlier"${i ? '' : ' disabled'}>${icon('up')}</button><button type="button" class="iconbtn" data-action="dy-off" data-id="${id}" aria-label="Take ${n} off this day">${icon('close')}</button></span></li>`;
           })
           .join('')}</ol>`
-      : `<p class="dy-none">${icon('sun')} Nothing planned. Keep it free, or add a place.</p>`
+      : stillNote('rest', 'Nothing planned. Keep it free, or add a place.')
   }<div class="field"><label for="dy-add">Add a place</label><select id="dy-add"><option value="">Pick one</option>${mine.length ? `<optgroup label="Saved">${mine.map(opt).join('')}</optgroup>` : ''}<optgroup label="More in ${esc(c.name)}">${rest.map(opt).join('')}</optgroup></select></div></div>`;
 }
 function dyOpen(city, n) {

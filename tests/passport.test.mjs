@@ -272,7 +272,7 @@ test('the shut book: on the sample’s profile, among your trips, never on a fri
   await p.waitForSelector('.acct-profile');
   assert.equal(await p.locator('.psp-tile').count(), 0);
   await go(p, '#/passport/' + (maya.id || maya));
-  assert.match(await p.innerText('#app'), /seen only by the person who carries it/);
+  assert.match(await p.innerText('#app'), /Only the person who carries it/);
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });

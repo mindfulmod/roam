@@ -388,8 +388,31 @@ function withCities(ids, then, wait) {
 const skel = (cls) => `<div class="skel ${cls}"></div>`;
 const skelCards = (n = 3) =>
   `<div class="skel-cards">${Array.from({ length: n }, () => `<div class="skel-card">${skel('skel-photo')}${skel('skel-line w70')}${skel('skel-line w40')}</div>`).join('')}</div>`;
-const loadingPage = (head = '') =>
-  `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`;
+// Still waiting after a few seconds: the two riders come by, with a word, on the picture's shape (so
+// nothing moves down). Counted from the first shape shown, not from each new one.
+let slowAt = 0,
+  slowTimer = 0;
+const SLOW_MS = 4000;
+function slowLook() {
+  const page = $('#app .skel-page');
+  if (!page) return void (slowAt = 0);
+  if (page.querySelector('.still-note')) return;
+  (page.querySelector('.skel-hero, .skel-photo') || page).insertAdjacentHTML(
+    'beforeend',
+    `<div class="skel-slow" role="status">${stillNote('ride', 'Still on its way')}</div>`,
+  );
+}
+function slowSoon() {
+  const now = Date.now();
+  // A new wait, unless the last one is still on screen.
+  if (!slowAt || !$('#app .skel-page')) slowAt = now;
+  clearTimeout(slowTimer);
+  slowTimer = setTimeout(slowLook, Math.max(0, slowAt + SLOW_MS - now));
+}
+const loadingPage = (head = '') => (
+  slowSoon(),
+  `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`
+);
 // The app was updated while this page stood open (a phone keeps it for days), and what it asks for
 // is no longer there. Opening the page again brings the new version. Once a minute at most, so a
 // site that is half way through an update can't go round in circles.
@@ -417,8 +440,20 @@ const loadFailed = () => {
   if (appRenew()) return loadingPage();
   const off = navigator.onLine === false;
   if (appOld && !off)
-    return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>There is a newer version.</h2><p>Open it to go on. Your trips stay as they are.</p><button class="btn" data-action="retry">Open it</button></div></div>`;
-  return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>${off ? 'No signal here.' : 'This page didn’t load.'}</h2><p>${off ? 'This page was not kept on your phone. It opens when you are back online.' : 'Check your connection, then try again.'}</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+    return stillPage(
+      'ride',
+      'There is a newer version.',
+      'Open it to go on. Your trips stay as they are.',
+      '<button class="btn" data-action="retry">Open it</button>',
+      'h2',
+    );
+  return stillPage(
+    off ? 'quiet' : 'flat',
+    off ? 'No signal here.' : 'This page didn’t load.',
+    off ? 'It opens by itself when you are back online.' : 'Check your connection, then try again.',
+    '<button class="btn" data-action="retry">Try again</button>',
+    'h2',
+  );
 };
 // The world outline under every map (countries, from Natural Earth) is its own file in the hosted
 // build. It is fetched once the rest of the app has arrived (loadMore), or by the first map,

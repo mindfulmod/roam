@@ -1012,6 +1012,7 @@ const CSS_FILES = [
   ['src/styles.css', false],
   ['src/find.css', false],
   ['src/kit.css', 'late'],
+  ['src/scenes.css', 'late'],
   ['src/story.css', 'own'],
   ['src/social.css', 'late'],
   ['src/passport.css', 'late'],

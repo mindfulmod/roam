@@ -151,5 +151,5 @@ function cityTabLegacy(c, tab) {
     )
     .join(
       '',
-    )}</div><select id="place-sort" aria-label="Sort places" style="padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white"><option value="recommended" ${placeSort === 'recommended' ? 'selected' : ''}>Suggested visit priority</option><option value="cost" ${placeSort === 'cost' ? 'selected' : ''}>Lowest starting cost</option></select></div><div class="placegrid" id="city-places">${getCityPlaces(c).map(placeCard).join('') || '<div class="no-results">No saved places here yet. Tap a heart to keep a place.</div>'}</div>`;
+    )}</div><select id="place-sort" aria-label="Sort places" style="padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white"><option value="recommended" ${placeSort === 'recommended' ? 'selected' : ''}>Suggested visit priority</option><option value="cost" ${placeSort === 'cost' ? 'selected' : ''}>Lowest starting cost</option></select></div><div class="placegrid" id="city-places">${getCityPlaces(c).map(placeCard).join('') || stillNote('case', 'No saved places here yet. Tap a heart to keep a place.')}</div>`;
 }

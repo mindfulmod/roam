@@ -583,11 +583,11 @@ function renderTripStory(trip) {
         if (st) return renderStory('t-' + trip);
         if (viewing())
           return void ($('#app').innerHTML =
-            `<div class="wrap"><section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">The travellers have not logged any places on this trip yet.</p><a class="btn" href="#/feed">Back to the feed</a></section></div>`);
+            `<div class="wrap">${stillBox('start', 'Nothing logged yet', 'Their first place will show up here.', `<a class="btn" href="#/feed">Back to the feed</a>`)}</div>`);
         const t = tpSharedById(trip);
         tpRemember(t, 'story');
         $('#app').innerHTML =
-          `<div class="wrap">${tpBarHtml(t, 'story')}<section class="empty">${icon('pin')}<h1>Nothing logged yet</h1><p class="muted">Tap "I'm here" as you go. Your story builds itself.</p><a class="btn" href="#/log?trip=${trip}">Log the trip</a></section>${tpExampleHtml()}</div>`;
+          `<div class="wrap">${tpBarHtml(t, 'story')}${tlNoneBox(`#/log?trip=${trip}`)}${tpExampleHtml()}</div>`;
       },
       () => location.hash === at && ($('#app').innerHTML = loadFailed()),
     );
@@ -600,8 +600,14 @@ function renderTripStory(trip) {
       if (!tsStore()?.trips[trip]) {
         const seen = !wasMine;
         if (vwSeenTrip(trip)) tsEdit((d) => (d.seen = d.seen.filter((t) => t.id !== trip)));
-        return void ($('#app').innerHTML =
-          `<div class="wrap"><section class="empty"><h1>This story isn't here.</h1><p class="muted">${seen ? 'It is no longer shared with you.' : 'You are no longer on this trip, or it was deleted.'}</p><a class="btn" href="${seen ? '#/feed' : '#/log'}">${seen ? 'Back to the feed' : 'Your log'}</a></section></div>`);
+        return void ($('#app').innerHTML = stillPage(
+          'gate',
+          'This story isn’t here.',
+          seen
+            ? 'It is no longer shared with you.'
+            : 'You are no longer on this trip, or it was deleted.',
+          `<a class="btn" href="${seen ? '#/feed' : '#/log'}">${seen ? 'Back to the feed' : 'Your log'}</a>`,
+        ));
       }
       if (ok || !$('.story-page') || (talk && !had)) show();
       else if (storyNow?.st.trip === trip) {

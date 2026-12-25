@@ -192,7 +192,7 @@ function nnSheet() {
         .join('')
     : rain
       ? `<li class="nn-none">${icon('umbrella')}All out in the open here. Try Eat.</li>`
-      : `<li class="nn-none">${icon('compass')}Nothing close for this one. Try another.</li>`;
+      : `<li class="nn-none">${stillNote('look', 'Nothing close for this one. Try another.')}</li>`;
   const pick = froms
     .map(
       (f) =>

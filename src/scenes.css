@@ -1,0 +1,47 @@
+/* Quiet moments (scene() in src/app/00-icons.js, src/scenes.js): the small ways the drawings move.
+   Slow, and the ones on a page that stays come to rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .skel-slow .sc-wheel {
+    animation: sc-turn 1.6s linear infinite;
+  }
+  .skel-slow .sc-ride {
+    animation: sc-bob 0.8s ease-in-out infinite alternate;
+  }
+  .sc-fly {
+    animation: sc-bob 1.6s ease-in-out 6 alternate;
+  }
+  .sc-stars {
+    animation: sc-glow 1.8s ease-in-out 4 alternate;
+  }
+}
+@keyframes sc-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes sc-bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes sc-glow {
+  to {
+    opacity: 0.4;
+  }
+}
+.tk-sheet > .scene {
+  width: 240px;
+  margin: 4px auto 6px;
+}
+.hu-main > .scene {
+  width: min(100%, 420px);
+  margin: 0 0 12px;
+}
+.nn-none > .still-note {
+  flex: 1;
+  padding: 0;
+}
+.soc-stream .still-note {
+  border-bottom: var(--rule);
+  border-image: var(--row-b);
+}
