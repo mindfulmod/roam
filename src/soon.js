@@ -149,16 +149,20 @@ function lmAtHome(c) {
 const LM_WEEK = 'sunday monday tuesday wednesday thursday friday saturday'.split(' ');
 const LM_FILL =
   / (?:a|an|the|to|in|on|for|of|from|and|with|at|me|my|us|we|i|go|going|fly|flying|flights?|leave|leaving|trips?|visit|visiting|travel|plan|holiday|vacation|last minute|this|starting) /;
+// "singapore for work", "business trip to london", "conference in berlin 3 days" (src/busy.js).
+const LM_WORK =
+  / (?:(?:for|on|a|an|my) )*(?:(?:work|business)(?: (?:trip|travel|meetings?|conference))?|conference|meetings)(?= )/;
 let lmNames = null;
 function lmAsk(q) {
-  if (!/\d|day|week|night|tomorrow|today|tonight/.test(q)) return null;
+  if (!/\d|day|week|night|tomorrow|today|tonight/.test(q) && !LM_WORK.test(` ${q} `)) return null;
   lmNames ??= CITIES.flatMap((c) =>
     [...new Set([plain(c.name), plain(shortName(c)), plain(c.id)])].map((n) => [n, c]),
   ).sort((a, b) => b[0].length - a[0].length);
   let t = ` ${q} `,
     on = '',
     days = 0,
-    people = 0;
+    people = 0,
+    work = false;
   const take = (re, f) => {
       const was = t;
       t = t.replace(re, (...m) => (f(...m), ' '));
@@ -181,6 +185,7 @@ function lmAsk(q) {
   if (to.length !== 1) return null;
   const c = to[0];
   t = t.replace(/ +/g, ' ');
+  take(LM_WORK, () => (work = true));
   const date = (d, m) => {
     const i = M.findIndex((x) => x.startsWith(m)),
       y = Number(today.slice(0, 4)),
@@ -202,7 +207,9 @@ function lmAsk(q) {
     on = tpShift(today, next === 'next ' && n < 5 ? n + 7 : n);
   });
   // "in two days" is when; "two days in Lisbon" is how long.
-  if (!on) take(new RegExp(` in ${N} days?(?= )`), (_, n) => (on = tpShift(today, num(n) || 1)));
+  // As it was typed: "in Berlin 3 days" is how long too.
+  const when = new RegExp(` in ${N} days?(?= )`);
+  if (!on && when.test(` ${q} `)) take(when, (_, n) => (on = tpShift(today, num(n) || 1)));
   take(new RegExp(` ${N} (day|night|week)s?(?= )`), (_, n, w) => {
     const k = num(n) || 1;
     days = w === 'week' ? k * 7 : w === 'night' ? k + 1 : k;
@@ -213,17 +220,25 @@ function lmAsk(q) {
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days) || days > 30 || people > 12) return null;
+  if (t.trim() || !(on || days || work) || days > 30 || people > 12) return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
-  if (!on && countryNames().has(plain(c.name))) return null;
-  const n = days || c.days,
-    id = new URLSearchParams({ c: c.id, d: n, ...(on && { on }), ...(people && { p: people }) });
+  if (!on && !work && countryNames().has(plain(c.name))) return null;
+  const n = days || (work ? 5 : c.days),
+    id = new URLSearchParams({
+      c: c.id,
+      d: n,
+      ...(on && { on }),
+      ...(people && { p: people }),
+      ...(work && { w: 1 }),
+    });
   return {
     kind: 'soon',
     id: String(id),
     pic: c.id,
     label: `Plan ${shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
-    sub: `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+    sub: work
+      ? 'Evenings and free days planned around work'
+      : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
@@ -238,6 +253,7 @@ function lmGo(id) {
       startDate: on,
       checklist: ['pl-days'],
       ...(x.get('p') && { people: Number(x.get('p')) }),
+      ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,
   );

@@ -2087,6 +2087,7 @@ for (const id of meta.cityOrder) {
     'cover',
     'wait',
     'waitIs',
+    'work',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -2113,6 +2114,13 @@ for (const id of meta.cityOrder) {
     if (v.waitIs !== undefined && (v.waitIs !== 'min' || !v.wait))
       err(`${w}: waitIs is 'min', with a wait`);
     if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
+    if (
+      v.work &&
+      (!['free', 'visa'].includes(v.work.need) ||
+        (v.work.note || '').length > 90 ||
+        (v.work.url && !https(v.work.url)))
+    )
+      err(`${w}: work is {need: free|visa, days?, note?, url?}`);
     for (const f of [].concat(v.form || []))
       if (!f.name || !https(f.url) || !f.when || f.when.length > 40)
         err(`${w}: form needs name, https url and a short when`);

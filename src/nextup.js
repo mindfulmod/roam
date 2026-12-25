@@ -69,7 +69,7 @@ function nuAbout(p, day = tlToday()) {
       ? 600
       : DY_ABOUT[r];
   // Short winter days and winter opening hours (src/winter.js).
-  return wnAbout(p, about, day);
+  return bzAfter(wnAbout(p, about, day), day);
 }
 // "About 9 am · leave by 8:30 am", for a first stop with no time of its own: { about, leave }.
 // `until` is the next thing with a time, which the stop must not run into.
@@ -182,6 +182,16 @@ function nuTimed(dates, list, day, offset, from) {
       by: nuBy(at, start(nuPoint(p)), nuPoint(p), here),
     });
   }
+  // Hours at work (src/busy.js).
+  const job = bzOn(day);
+  if (job)
+    out.push({
+      at: job[0] * 60,
+      title: 'Work',
+      ico: 'work',
+      id: `work-${day}`,
+      until: job[1] * 60,
+    });
   // The group's bookings you are coming to. The day's own train and the flight home are already
   // here (tvTrainAt and lvPlan read them too), with when to leave.
   for (const b of dyBookings(day)) {
@@ -362,6 +372,18 @@ function nuPick(dates, now = new Date()) {
       then: S.stays[d.city.id] ? 'drop your bags' : '',
       quiet: true,
     };
+  // At work: until when, and what the evening holds. A ticket close to its time still leads.
+  const job = events.find(
+    (e) => e.until && mins >= e.at - NU_GRACE && mins < e.until && !done.includes(nuId(e)),
+  );
+  if (job && !(next && next !== job && Math.min(next.by ?? next.at, next.at) - mins <= 30)) {
+    const eve = items.find((p) => !been.has(p.id) && !crShutOn(p, today));
+    return {
+      ...job,
+      now: true,
+      after: next && next !== job && next.at < 1440 ? next.title : eve?.name,
+    };
+  }
   // A place you hold a time for has begun: it stays up while you are likely there, or late for it,
   // until the next timed thing is near.
   const on = events.findLast((e) => {
@@ -487,7 +509,7 @@ function nuPick(dates, now = new Date()) {
       (p) =>
         !been.has(p.id) &&
         !over(p) &&
-        mins < (timeRank(p) >= 5 ? NU_DINNER_UNTIL : NU_STOPS_UNTIL) &&
+        mins < (timeRank(p) >= 5 || bzOn(today) ? NU_DINNER_UNTIL : NU_STOPS_UNTIL) &&
         (d.day?.agreed || nuFits(p, from, here, mins, next)),
     );
   // A stop with a time still to come says so, however far off it is.
@@ -629,36 +651,38 @@ const nuId = (e) => e.ticket?.id || e.place || e.id || `${e.ico}${e.at}`;
 function nuWords(e, mins = nuMins(tlNow())) {
   const far = e.far || e.at >= 1440;
   return (
-    e.now
-      ? [
-          `Since ${lvClock(e.at)}`,
-          e.ticket && mins < e.at + 60 && 'late? Ask at the door',
-          e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
-        ]
-      : e.at == null
+    e.now && e.until
+      ? [`Until ${lvClock(e.until)}`, e.after && `then ${e.after}`]
+      : e.now
         ? [
-            e.leave == null
-              ? far && 'Tomorrow'
-              : e.trip
-                ? far
-                  ? 'Tomorrow, a day trip'
-                  : 'A day trip'
-                : `${far ? 'Tomorrow about' : 'About'} ${lvClock(e.about)}`,
-            e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
-            e.leave != null && far && nuUp(e.leave),
-            e.then && `then ${e.then}`,
+            `Since ${lvClock(e.at)}`,
+            e.ticket && mins < e.at + 60 && 'late? Ask at the door',
             e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
           ]
-        : [
-            `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
-            far && e.early && 'too early from here · go tonight, or ask for a later slot',
-            !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
-            !e.early && (e.by != null || e.way === 'change planes') && e.at > mins && e.way,
-            e.gate != null &&
-              e.at > mins &&
-              `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),
-            e.by != null && far && !e.early && nuUp(e.by - 1440),
-          ]
+        : e.at == null
+          ? [
+              e.leave == null
+                ? far && 'Tomorrow'
+                : e.trip
+                  ? far
+                    ? 'Tomorrow, a day trip'
+                    : 'A day trip'
+                  : `${far ? 'Tomorrow about' : 'About'} ${lvClock(e.about)}`,
+              e.leave == null ? e.way : nuLeave(e.leave, far ? 0 : mins),
+              e.leave != null && far && nuUp(e.leave),
+              e.then && `then ${e.then}`,
+              e.later && `then ${lvClock(e.later.at).replace(' ', '\u00a0')} ${e.later.title}`,
+            ]
+          : [
+              `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
+              far && e.early && 'too early from here · go tonight, or ask for a later slot',
+              !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
+              !e.early && (e.by != null || e.way === 'change planes') && e.at > mins && e.way,
+              e.gate != null &&
+                e.at > mins &&
+                `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),
+              e.by != null && far && !e.early && nuUp(e.by - 1440),
+            ]
   )
     .filter(Boolean)
     .join(' · ');

@@ -100,7 +100,7 @@ test('Today: a whale watch day leads with the seat and the pills', async () => {
 
 test('Nervous flyer: from the Airport sheet, every noise named, no page wider than the phone', async () => {
   const page = await openApp(browser, origin, { state: NZ, hash: '#/trip' });
-  await page.waitForFunction(() => typeof flOpen === 'function' && typeof rsOpen === 'function');
+  await page.waitForFunction(() => ownDone && typeof rsOpen === 'function');
   await page.evaluate(() => flOpen('out', 'christchurch'));
   await page.click('.rs-nervous');
   await page.waitForSelector('.rs-sheet .rs-flight');

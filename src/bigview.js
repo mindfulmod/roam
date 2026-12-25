@@ -103,6 +103,8 @@ function huSay(e, mins, here) {
       tag: 'You’re here',
       sub: [e.at == null ? '' : e.at > mins ? `${starts}, in ${huSpan(e.at - mins)}` : starts],
     };
+  if (e.now && e.until)
+    return { tag: 'Until', big: lvClock(e.until), sub: [e.after && `Then ${e.after}`] };
   if (e.now)
     return {
       tag: 'Now',
