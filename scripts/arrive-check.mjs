@@ -31,7 +31,9 @@ const listing = (_, body) => {
 };
 const plain = (s) => {
   s = s.replace(/<!--[\s\S]*?-->|<ref[\s\S]*?(<\/ref>|\/>)/g, '');
-  s = s.replace(/\[\[(?:File|Image):[^\n]*\]\]/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1');
+  s = s
+    .replace(/\[\[(?:File|Image):[^\n]*\]\]/g, '')
+    .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1');
   for (let i = 0; i < 3; i++) s = s.replace(/\{\{([^{}]*)\}\}/g, listing);
   return s
     .replace(/\[(https?:\S+) ([^\]]*)\]/g, '$2 <$1>')
@@ -77,20 +79,47 @@ const get = async (url, opt = {}) => {
   return { status: 'gave up' };
 };
 
-for (const [id, title] of Object.entries(ask.cities || {})) {
-  const u = `https://en.wikivoyage.org/w/api.php?action=query&prop=revisions&rvprop=content|timestamp&rvslots=main&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(title)}`;
-  const r = await get(u);
-  const p = r.json && (await r.json()).query?.pages?.[0];
-  const rev = p?.revisions?.[0];
-  if (!rev) {
-    console.log(`### ${id}: no page "${title}" (${r.status || 'missing'})`);
-    continue;
+// Many pages a call: one at a time, the site soon asks us to slow down.
+const asked = Object.entries(ask.cities || {}),
+  SIZE = 25;
+for (let i = 0; i < asked.length; i += SIZE) {
+  const part = asked.slice(i, i + SIZE),
+    pages = new Map(),
+    name = new Map();
+  let more = {};
+  while (more) {
+    const q = new URLSearchParams({
+      action: 'query',
+      prop: 'revisions',
+      rvprop: 'content|timestamp',
+      rvslots: 'main',
+      redirects: '1',
+      format: 'json',
+      formatversion: '2',
+      titles: part.map(([, t]) => t).join('|'),
+      ...more,
+    });
+    const r = await get(`https://en.wikivoyage.org/w/api.php?${q}`);
+    const j = r.json ? await r.json() : null;
+    if (!j) console.log(`### pages ${i + 1} to ${i + part.length}: ${r.status}`);
+    for (const x of [...(j?.query?.normalized || []), ...(j?.query?.redirects || [])])
+      name.set(x.from, x.to);
+    for (const p of j?.query?.pages || []) if (p.revisions) pages.set(p.title, p.revisions[0]);
+    more = j?.continue;
   }
-  const text = rev.slots.main.content;
-  console.log(`### ${id}: ${p.title}, last edited ${rev.timestamp.slice(0, 10)}`);
-  console.log(telling(plain(section(text, 'Get in')), ask.getIn || 3200));
-  console.log(`--- around\n${telling(plain(section(text, 'Get around')), ask.around || 1100)}\n`);
-  await wait(300);
+  for (const [id, title] of part) {
+    let t = title;
+    for (let n = 0; n < 3 && name.has(t); n++) t = name.get(t);
+    const rev = pages.get(t);
+    if (!rev) {
+      console.log(`### ${id}: no page "${title}"`);
+      continue;
+    }
+    const text = rev.slots.main.content;
+    console.log(`### ${id}: ${t}, last edited ${rev.timestamp.slice(0, 10)}`);
+    console.log(telling(plain(section(text, 'Get in')), ask.getIn || 3200));
+    console.log(`--- around\n${telling(plain(section(text, 'Get around')), ask.around || 1100)}\n`);
+  }
 }
 
 const html = (h) =>
@@ -111,8 +140,18 @@ for (const [url, words] of Object.entries(ask.pages || {})) {
     continue;
   }
   console.log(`### ${url} -> ${r.url}`);
-  const lines = html(await r.text()).split(/\n+/).map((s) => s.trim());
-  const re = new RegExp(words || '\\b(taxi|shuttle|bus|train|fare|minutes?|min|202[67])\\b|[$€£]\\s?\\d', 'i');
+  const lines = html(await r.text())
+    .split(/\n+/)
+    .map((s) => s.trim());
+  const re = new RegExp(
+    words || '\\b(taxi|shuttle|bus|train|fare|minutes?|min|202[67])\\b|[$€£]\\s?\\d',
+    'i',
+  );
   const keep = [...new Set(lines.filter((s) => s.length > 3 && re.test(s)))];
-  console.log(keep.map((s) => s.slice(0, 500)).join('\n').slice(0, ask.page || 2500) + '\n');
+  console.log(
+    keep
+      .map((s) => s.slice(0, 500))
+      .join('\n')
+      .slice(0, ask.page || 2500) + '\n',
+  );
 }
