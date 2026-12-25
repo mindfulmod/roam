@@ -177,3 +177,20 @@
     transition: none;
   }
 }
+/* Under Travellers in Trip settings, when a baby is along. */
+.kd-not {
+  font-size: 13px;
+  color: var(--muted);
+}
+/* What now? with a baby: a fourth button beside Eat, Rest and See, still on one row. */
+.nn-row .nn-moods.nn-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rd-dock:has(.nn-four) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+@media (max-width: 374px) {
+  .rd-dock:has(.nn-four) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

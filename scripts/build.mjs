@@ -98,6 +98,7 @@ const guide = await readJson('data/guide.json'),
   solo = await readJson('data/solo.json'),
   loo = await readJson('data/loo.json'),
   kids = await readJson('data/kids.json'),
+  baby = await readJson('data/baby.json'),
   entry = await readJson('data/entry.json'),
   leave = await readJson('data/leave.json'),
   moves = await readJson('data/moves.json'),
@@ -209,6 +210,10 @@ for (const c of cities) {
   // With kids (data/kids.json, src/kids.js): the country's lines and the city's sights for kids.
   const kd = kids.countries[c.country];
   if (kd) c.kids = { ...kd, places: kids.places[c.id] || [] };
+  // With a baby (data/baby.json, src/baby.js): the city's lines over the country's.
+  const by = { ...baby.countries[c.country], ...baby.cities[c.id] };
+  delete by.sources;
+  if (kd && Object.keys(by).length) c.kids.baby = by;
   // Holidays and days off (data/holidays.json, src/holidays.js): the country's days with the
   // city's region's own, the big weeks and the weekly rhythm.
   const hd = holidays.countries[c.country];
@@ -1116,6 +1121,7 @@ const CSS_FILES = [
   ['src/drive.css', 'town'],
   ['src/holidays.css', 'town'],
   ['src/kids.css', 'town'],
+  ['src/baby.css', 'tap'],
   ['src/gentle.css', 'town'],
   ['src/entry.css', 'town'],
   ['src/busy.css', 'town'],

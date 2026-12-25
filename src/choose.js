@@ -846,6 +846,8 @@ document.addEventListener('click', (e) => {
       ask = /^(ask|country)$/.test(t.dataset.kind) && searchAsk(q);
     // "Paris with a wheelchair" opens Paris, and is remembered for its plan.
     if (!ask && wishChairSaid(q)) wishChairOn();
+    // "Where to go with a baby", "Denmark with a 10 month old": so is who is along.
+    if (ask) wishKids = lmKids(` ${q} `);
     if (ask) {
       askGo(ask);
       if (ask.country) location.hash = '#/country/' + id;

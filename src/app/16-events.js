@@ -386,7 +386,7 @@ document.addEventListener('change', (e) => {
     S.pace = t.value;
     tripChange = true;
   } else if (t.id === 'trip-kids') {
-    S.kids = ['small', 'big'].includes(t.value) ? t.value : '';
+    S.kids = KD_SET.some(([v]) => v === t.value) ? t.value : '';
     tripChange = true;
   } else if (t.id === 'trip-gentle') {
     if (typeof gnSet === 'function') gnSet(t.value === '1');

@@ -208,6 +208,20 @@ Help me choose, or asking for it in plain words ("my elderly parents"), turns it
 - **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
   repeats what the traveller typed. It gives no advice on doses or times.
 
+## With a baby
+
+`S.kids` is `'baby'` (under 2), `'small'` (2 to 5) or `'big'` (6 to 12). `kdNaps()` is the first two.
+
+- A baby is not one of `S.people`: no seat, no bed. `kdLap()` adds a tenth of a fare on flights abroad.
+- The evening is bedtime: `timeRank()` moves a place that is open by day to after the nap
+  (`kdAfterNap`), and the plan never offers one that only lives at night (`kdBedtime`) or a long lunch
+  booked ahead. Saved places stay.
+- `data/baby.json`: strollers on board, child seats in taxis, where to feed and change, what one place
+  asks of a baby. Only from an official or operator's page, with that page. A country that is not in it
+  says "not checked yet" in the sheet (`src/baby.js`).
+- "With a 10 month old" in the search is `lmKids()` in `src/soon.js`, read before lengths and dates.
+- Nothing here gives medical advice: the vaccine row repeats travel.gc.ca and sends you to a doctor.
+
 ## A trip with a wheelchair
 
 For a traveller who uses a wheelchair (`src/chair.js`, `S.chair`). Asking in plain words ("Paris with a

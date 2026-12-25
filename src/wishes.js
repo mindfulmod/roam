@@ -20,6 +20,8 @@ const IDEAS = {
       'toddler',
       'toddlers',
       'baby',
+      'infant',
+      'newborn',
     ],
     ids: 'copenhagen orlando san-diego singapore barcelona lisbon rome london vancouver sydney honolulu maui bali phuket koh-samui punta-cana san-juan rhodes chania lagos palma tenerife la-fortuna manuel-antonio dubai gold-coast cairns playa-del-carmen paphos interlaken munich amsterdam osaka nara cape-town',
   },
@@ -344,11 +346,14 @@ function searchAsk(q) {
     ideas: [],
     people: 0,
   };
-  let t = askSafari(` ${q} `),
+  // "With a 10 month old": a child along, not a trip of ten months.
+  const aged = lmKids(` ${q} `);
+  let t = askSafari(/ olds? /.test(` ${q} `) && aged.kids ? aged.rest : ` ${q} `),
     season = '';
   const take = (re, f) => {
     t = t.replace(re, (...m) => (f(...m), ' '));
   };
+  if (/ olds? /.test(` ${q} `) && aged.kids) out.ideas.push('kids');
   take(/ (?:surprise me|surprise|anywhere|no idea|i don t know|don t know|idk) /, () => {
     out.surprise = true;
   });
@@ -560,6 +565,7 @@ function askPic(ask) {
 // The money step nearest to the amount typed.
 const askBand = (ask) =>
   bandsUSD().reduce((a, b) => (Math.abs(b - ask.cap) < Math.abs(a - ask.cap) ? b : a));
+let wishKids = { kids: '', said: false }; // who is along, said in the search (lmKids in src/soon.js)
 let wishSlow = false; // "with older parents": the plan made next has gentle days (src/gentle.js)
 // "With a wheelchair" said in the search: plans look for step-free ways in from here on (src/chair.js).
 const wishChairSaid = (q) => IDEAS.chair.words.some((w) => ` ${q} `.includes(` ${w} `));

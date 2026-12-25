@@ -103,7 +103,8 @@ function brNeeds(o) {
   if (o.ico === 'plane') {
     // No border on this trip: a photo card will do.
     if (S.trip.every((id) => C[id]?.country === enHome())) add('photoid', 'passport', 'Photo ID');
-    else add('passport', 'passport', 'Passport');
+    else add('passport', 'passport', S.kids === 'baby' ? 'Passports, the baby’s too' : 'Passport');
+    if (S.kids === 'baby') add('babyway', 'bottle', 'Milk and nappies for the way');
     // Small planes weigh every bag (data/moves.json).
     const kg = brLeg(o)?.kg;
     if (kg) add('kg', 'bag', `Bags under ${kg} kg, soft ones`);
@@ -134,6 +135,8 @@ function brNeeds(o) {
   const p = o.place,
     c = C[p.cityId];
   if (!c) return out;
+  if (kdCarrier(p)) add('carrier', 'pram', 'Baby carrier: strollers wait outside');
+  if (S.kids === 'baby') add('babybag', 'bottle', 'Baby bag: nappies, wipes, a snack');
   if (rdMust(p) && !o.ticket) add(`ticket-${p.id}`, 'ticket', 'Your ticket');
   // The over-65 price is asked for with a photo ID (src/senior.js).
   if (snNeedsId(p)) add('seniorid', 'passport', 'Photo ID, for the over-65 price');
