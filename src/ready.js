@@ -105,7 +105,15 @@ function rdDates() {
 
 // Every day of the plan in order, as buildDaysHtml lays them out: city days, then a travel day
 // between two cities.
+// The Trip page asks dozens of times in one drawing: worked out once there (dayMemo), handed out as
+// copies, since some add to a day.
 function rdDayList() {
+  if (!dayMemo) return rdDayListNow();
+  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights]);
+  if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
+  return dayMemo.get(key).map((d) => ({ ...d }));
+}
+function rdDayListNow() {
   const out = [];
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]];
@@ -656,6 +664,7 @@ function rdMoment(here, d, i, date, arriving) {
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     // A morning ticket sets the start: nobody is told to be somewhere else at eight.
     const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    // Once the quiet hour has gone, saying so helps nobody.
     put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
@@ -663,7 +672,9 @@ function rdMoment(here, d, i, date, arriving) {
     // Winter roads before a day out of town, and the evening before (src/winter.js).
     put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
-    put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
+    const foot = ezTodayHtml(here, d.items);
+    put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', foot);
+    put(false, 'walk', 'Go easy', foot && !(S.gentle && ezEasy()) ? ezSwitch(' small') : '');
     // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
     put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d, date));
     // The first two days in a high city, and a high sight today (src/high.js).
@@ -689,7 +700,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(h < 13, 'shield', 'Heads-up', tpTodayHtml(here, d));
   // Something small to look for, never more than a line in the fold (src/spots.js).
   put(false, 'eye', 'To spot', spTodayHtml(here, d));
-  put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
+  // It leads for two days, then waits in More.
+  put(!eve && i < 2, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
   put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));

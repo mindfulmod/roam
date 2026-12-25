@@ -176,3 +176,35 @@ div.rd-row.tip {
   ) {
   display: none;
 }
+
+/* What a stop needs to say in a word or two shares one row. */
+.day-stop .ds-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.day-stop .ds-pills:empty {
+  display: none;
+}
+.day-stop .ds-pills > * {
+  margin: 0;
+}
+.daycard .day-origin {
+  margin: 14px 0 6px;
+}
+/* How to pay and the last ride keep their arrow beside them, however long they are. */
+.mv-today {
+  position: relative;
+  padding-right: 28px;
+}
+.mv-today > .icon:last-child {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 9px);
+}
+/* Who the city's price is for keeps together under the days. */
+.citycost-head .cc-who {
+  display: inline-block;
+}

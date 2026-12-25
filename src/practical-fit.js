@@ -86,7 +86,7 @@ function knowGroups(c, tiles, now) {
     ...enForms(e)
       .filter((f) => !f.optional)
       .map((f) => [f.name, 'entry']),
-    e && ours && e.pp?.[0] >= 3 && [`Passport: ${e.pp[0]} months left`, 'entry'],
+    e && ours && e.pp?.[0] >= 3 && [`Passport: ${e.pp[0]} months to spare`, 'entry'],
     fever && ['Yellow fever card', 'entry'],
     (bgInfo(c)?.lvl || 0) >= 2 && ['Declare all food', 'bag'],
   ];
