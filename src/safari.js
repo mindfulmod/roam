@@ -15,7 +15,8 @@ const SR_FREE = 'One more drive, or a slow day in camp.';
 // Whether a sight that only happens in some months is on while you are there.
 function srInSeason(p) {
   const m = p.months && tripMonth(p.cityId);
-  return !m || p.months.includes(m);
+  // Skiing the plan has not been asked for (data/ski.json `asked`) waits for a ski trip.
+  return !p.ask && (!m || p.months.includes(m));
 }
 const srWalk = (p) => /\bwalk\b/i.test(p.name);
 const srVillage = (p) => /\bvillage\b/i.test(p.name);

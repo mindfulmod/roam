@@ -1755,6 +1755,47 @@ for (const id of meta.cityOrder) {
     }
   }
 }
+// Ski weeks (data/ski.json, src/ski.js): towns and places are ours, dates run on, prices are ranges.
+{
+  const s = await readJson('data/ski.json'),
+    towns = await Promise.all(
+      Object.keys(s.cities)
+        .filter((id) => meta.cityOrder.includes(id))
+        .map((id) => readJson(`data/cities/${id}.json`)),
+    ),
+    ids = new Set(towns.flatMap((c) => c.items.map((p) => p.id))),
+    day = /^\d{4}-\d\d-\d\d$/,
+    clock = /^([01]\d|2[0-3]):[0-5]\d$/;
+  if (!day.test(s.checked || '')) err('ski: no checked date');
+  for (const [id, x] of Object.entries(s.cities)) {
+    const w = `ski ${id}`,
+      cur = towns.find((c) => c.id === id)?.currency;
+    if (!cur) err(`${w}: no city of ours`);
+    for (const p of [x.place, ...(x.off || []), ...(x.easy || []), ...(x.eve || [])])
+      if (!ids.has(p) || !p.startsWith(id)) err(`${w}: no place ${p} there`);
+    if (!x.months?.length || x.months.some((m) => !(m >= 1 && m <= 12))) err(`${w}: months`);
+    if (x.season && !(x.season.every((d) => day.test(d)) && x.season[0] < x.season[1]))
+      err(`${w}: season is a first and a last day`);
+    for (const [name, rows] of [
+      ['hours', x.hours],
+      ['lesson hours', x.lesson?.hours],
+    ])
+      (rows || []).forEach(([from, ...at], i) => {
+        if (!day.test(from) || (i && rows[i - 1][0] >= from) || at.some((t) => t && !clock.test(t)))
+          err(`${w}: ${name} row ${i + 1}`);
+      });
+    for (const k of ['pass', 'rent', 'lesson']) {
+      const c = x[k]?.cost;
+      if (c && !(c[0] > 0 && c[1] >= c[0])) err(`${w}: ${k} cost [lo, hi]`);
+      // A price nobody can look up is not one.
+      if (c && !/^https:/.test(x[k].url || '')) err(`${w}: ${k} has no page`);
+      if (c && x[k].sure === undefined) err(`${w}: ${k} says whether it is sure`);
+    }
+  }
+  for (const [id, months] of Object.entries(s.months))
+    if (!ids.has(id) || !months.every((m) => m >= 1 && m <= 12)) err(`ski: months of ${id}`);
+  for (const id of s.asked) if (!ids.has(id)) err(`ski: no place ${id}`);
+}
 // Safari parks (data/safari.json, src/safari.js): cities and places are ours, months are months.
 {
   const s = await readJson('data/safari.json'),

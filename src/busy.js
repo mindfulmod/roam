@@ -83,7 +83,7 @@ function bzAfter(at, date) {
 function bzPlan(c, sch, wins, from) {
   const date = (i) => tpShift(from, i),
     tickets = new Map(tkTrip().map((t) => [t.place, t.day])),
-    fixed = (b) => b.agreed || b.rite,
+    fixed = (b) => b.agreed || b.rite || b.ski,
     bins = [...sch.bins],
     mine = bins.map((b, i) =>
       fixed(b)

@@ -20,7 +20,6 @@ const TOWN_DRAW = [
   'renderCity',
   'renderMap',
   'renderTrip',
-  'renderJourney',
   'renderGuide',
   'renderShared',
 ];
@@ -44,6 +43,7 @@ const TAP_DRAW = [
   'renderDuel',
   'renderCompare',
   'renderWhereTo',
+  'renderJourney',
 ];
 // These wait for everything, and redrawing "this page" (tpRedraw) is the page that is open.
 const OTHERS = [

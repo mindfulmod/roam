@@ -115,6 +115,7 @@ test('a month moves the six and the feels together; Most loved is one pick away'
   assert.equal((await page.textContent('.freshrow h2')).trim(), 'Six for May');
   await page.selectOption('#browse-sort', 'tourism');
   await page.waitForFunction(() => !document.querySelector('.freshrow'));
+  // textContent: a row the browser has not painted yet (content-visibility) has no innerText.
   assert.match(await page.textContent('#browse-results'), /Most loved worldwide/);
   await page.context().close();
 });

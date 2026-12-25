@@ -32,6 +32,11 @@ select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"hold":
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"note":"hi"}')$$, :'trip'), 'only the ways the app knows');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"nights":["<b>"]}')$$, :'trip'), 'a night is two city ids');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"wheels":"naxos"}')$$, :'trip'), 'cars are a list');
+select public.set_trip_route(:'trip', '[{"city":"whistler","days":7}]', current_date + 10,
+  '{"ski":{"first":2,"none":1,"days":{"whistler":[2,3,4,6]}}}');
+select t.is(public.trip_plan(:'trip') -> 'ways' -> 'ski' -> 'days' -> 'whistler' ->> 3, '6', 'a ski week goes with the route');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"ski":{"first":2,"none":1,"days":{"whistler":["mon"]}}}')$$, :'trip'), 'ski days are numbers');
+select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{"ski":{"first":2,"none":1,"days":{},"who":"Jo"}}')$$, :'trip'), '...and nobody is named');
 select t.as('maya');
 select t.refused(format($$select public.set_trip_route(%L, '[]', null, '{}')$$, :'trip'), 'a viewer changes nothing');
 select t.refused(format($$select private.set_trip_route_before_ways(%L, '[]', null)$$, :'trip'), '...by no other door');

@@ -33,7 +33,7 @@ function crOpenDays(c, sch) {
   const from = S.startDate && tkFirstDay(c.id);
   if (!from) return sch;
   const bins = [...sch.bins],
-    open = (b) => b.items.length && !b.agreed && !b.blockDays && !b.easy,
+    open = (b) => b.items.length && !b.agreed && !b.blockDays && !b.easy && !b.ski,
     shut = (b, i) => b.items.filter((p) => crShutOn(p, tpShift(from, i))).length;
   bins.forEach((_, i) => {
     if (!open(bins[i]) || !shut(bins[i], i)) return;

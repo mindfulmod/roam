@@ -58,6 +58,7 @@ const nuFive = (m) => Math.floor(m / 5) * 5;
 // "about": nothing here is booked.
 function nuAbout(p, day = tlToday()) {
   const r = timeRank(p);
+  if (swIs(p)) return swStart(C[p.cityId], day);
   // The first game drive goes out as the sun comes up.
   if (r === 0 && C[p.cityId]?.safari) return SR_DAWN;
   const about = crEarly(p)

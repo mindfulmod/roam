@@ -166,6 +166,15 @@ const LM_FILL =
 // "singapore for work", "business trip to london", "conference in berlin 3 days" (src/busy.js).
 const LM_WORK =
   / (?:(?:for|on|a|an|my) )*(?:(?:work|business)(?: (?:trip|travel|meetings?|conference))?|conference|meetings)(?= )/;
+// "Whistler ski feb 6 7 days, 2 beginners and one who doesn't ski" (src/ski.js).
+const LM_FIRST = new RegExp(
+    ` (?:(?:with|and) )?(\\d|${ASK_NUM.join('|')}|an?)(?: of us)?(?: are)? (?:beginners?|first timers?|(?:is )?learning(?: to ski)?)(?= )`,
+  ),
+  LM_NONE = new RegExp(
+    ` (?:(?:with|and) )?(\\d|${ASK_NUM.join('|')}|an?)?(?: of us)? ?(?:non skiers?|(?:who )?(?:do(?:es)?n t|do(?:es)? not|not) ski(?:ing)?)(?= )`,
+  ),
+  LM_SKI =
+    / (?:(?:for|on|a|an|to) )*(?:learn(?:ing)? to )?(?:ski(?:ing)?|snowboard(?:ing)?)(?: (week|trip|holiday|vacation|days))?(?= )/;
 // "With a baby", "with our 10 month old", "with two kids": who is along, for the plan's pace
 // (S.kids), and the words without it. No age given is planned for the youngest who can walk.
 const LM_KIDS = new RegExp(
@@ -190,6 +199,7 @@ function lmAsk(q) {
   if (
     !/\d|day|week|night|tomorrow|today|tonight/.test(q) &&
     !LM_WORK.test(` ${q} `) &&
+    !LM_SKI.test(` ${q} `) &&
     !LM_KIDS.test(` ${q} `)
   )
     return null;
@@ -200,6 +210,7 @@ function lmAsk(q) {
     on = '',
     days = 0,
     people = 0,
+    ski = null,
     work = false;
   const take = (re, f) => {
       const was = t;
@@ -227,6 +238,14 @@ function lmAsk(q) {
   // Before the length: "a 10 month old" is not ten months away.
   const { kids, rest } = lmKids(t);
   t = rest;
+  if (LM_SKI.test(t)) {
+    if (!swOf(c)) return null;
+    ski = { f: 0, x: 0 };
+    take(LM_NONE, (_, n) => (ski.x = num(n || 'a') || 1));
+    take(LM_FIRST, (_, n) => (ski.f = num(n) || 1));
+    take(LM_SKI, () => {});
+    take(/ week (?!\d)/, () => (days = 7));
+  }
   const date = (d, m) => {
     const i = M.findIndex((x) => x.startsWith(m)),
       y = Number(today.slice(0, 4)),
@@ -235,7 +254,10 @@ function lmAsk(q) {
   };
   const mon = `(${M.map((m) => `${m}|${m.slice(0, 3)}`).join('|')})`;
   take(new RegExp(` (\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${mon}(?= )`), (_, d, m) => date(d, m));
-  take(new RegExp(` ${mon} (\\d{1,2})(?:st|nd|rd|th)?(?= )`), (_, m, d) => date(d, m));
+  take(
+    new RegExp(` ${mon} (\\d{1,2})(?:st|nd|rd|th)?(?= (?!days? |nights? |weeks? ))`),
+    (_, m, d) => date(d, m),
+  );
   take(/ (?:today|tonight)(?= )/, () => (on = today));
   take(/ tomorrow(?: night)?(?= )/, () => (on = tpShift(today, 1)));
   take(/ this weekend(?= )/, () => {
@@ -255,6 +277,12 @@ function lmAsk(q) {
     const k = num(n) || 1;
     days = w === 'week' ? k * 7 : w === 'night' ? k + 1 : k;
   });
+  // "february 7 days": its first Saturday, said on the row and easy to change.
+  if (!on && (days || ski))
+    take(new RegExp(` ${mon}(?= )`), (_, m) => {
+      date(1, m);
+      on = tpShift(on, (6 - new Date(on + 'T12:00:00Z').getUTCDay() + 7) % 7);
+    });
   take(ASK_PEOPLE, (_, a, b) => (people = num(a || b)));
   take(new RegExp(` ${N} (?:adults?|parents|grown ups?)(?= )`), (_, n) => (people = num(n) || 1));
   take(
@@ -262,16 +290,20 @@ function lmAsk(q) {
     () => (people = 2),
   );
   while (LM_FILL.test(t)) t = t.replace(LM_FILL, ' ');
-  if (t.trim() || !(on || days || work || kids) || days > 30 || people > 12) return null;
+  if (t.trim() || !(on || days || work || kids || ski) || days > 30 || people > 12) return null;
   // A length alone, for a city that is a country too, stays the country's own plan.
   if (!on && !work && countryNames().has(plain(c.name))) return null;
-  const n = days || (work ? 5 : c.days),
+  // Out of season it is a summer in the mountains.
+  if (ski && on && !swOf(c).m.includes(Number(on.slice(5, 7)))) ski = null;
+  if (ski) people = Math.max(people, ski.f + ski.x);
+  const n = days || (ski ? 7 : work ? 5 : c.days),
     id = new URLSearchParams({
       c: c.id,
       d: n,
       ...(on && { on }),
       ...(people && { p: people }),
       ...(work && { w: 1 }),
+      ...(ski && { s: 1, ...(ski.f && { f: ski.f }), ...(ski.x && { x: ski.x }) }),
       ...(kids && { k: kids }),
     });
   return {
@@ -279,13 +311,15 @@ function lmAsk(q) {
     id: String(id),
     pic: c.id,
     label: `Plan ${shortName(c)}: ${on ? `${psDay(on)}, ` : ''}${n} day${n > 1 ? 's' : ''}`,
-    sub: work
-      ? 'Evenings and free days planned around work'
-      : kids === 'baby'
-        ? 'Slow days with a baby, easy to change'
-        : kids
-          ? 'Lighter days with kids, easy to change'
-          : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
+    sub: ski
+      ? 'Ski days, lessons and an easy day, easy to change'
+      : work
+        ? 'Evenings and free days planned around work'
+        : kids === 'baby'
+          ? 'Slow days with a baby, easy to change'
+          : kids
+            ? 'Lighter days with kids, easy to change'
+            : `A day by day plan${people > 1 ? ` for ${people}` : ''}, easy to change`,
   };
 }
 function lmGo(id) {
@@ -302,6 +336,9 @@ function lmGo(id) {
       ...(x.get('p') && { people: Number(x.get('p')) }),
       // Someone holds the baby, most often two of you; a baby is not counted.
       ...(x.get('k') && { kids: x.get('k'), people: Number(x.get('p')) || 2 }),
+      ...(x.get('s') && {
+        ski: { on: true, first: Number(x.get('f')) || 0, none: Number(x.get('x')) || 0, days: {} },
+      }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },
     `${shortName(c)}${on ? `, from ${psDay(on)}` : ''}.`,

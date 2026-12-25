@@ -318,6 +318,7 @@ function cityCost(
     travel: o ? wayUSD(o, f, people + kdLap(o, c, f)) : [0, 0],
     stay: [(dorm || k.hotel[0]) * rooms * nights, k.hotel[1] * rooms * nights],
     daily: d.map((n) => (n + fee) * people * days),
+    ski: swCost(c, days, people),
     safari: park ? park.jeep.map((n) => n * drives) : [0, 0],
     car: rent ? [COSTS.car[0] * cars * days, COSTS.car[1] * cars * days] : [0, 0],
     pass: passUSD(parkPasses([[c.id, days]], { people, o })),
@@ -339,6 +340,36 @@ function cityCost(
     total: sumParts(parts),
   };
 }
+// Passes and skis for everyone who skis, each ski day, and the lessons of the ones who never have
+// (data/ski.json). Only what a resort or a shop published counts; the ski sheet says what is missing.
+function swCost(c, days, people) {
+  const k = swOf(c),
+    // A stop's days can count the one you arrive on, which is no ski day.
+    n = k ? swNums(c, Math.min(days, S.days[c.id] || c.days)).length : 0;
+  if (!n) return [0, 0];
+  const first = Math.min(S.ski.first, people),
+    on = Math.max(0, people - S.ski.none);
+  return [0, 1].map((i) =>
+    toUSD(
+      ((k.pass?.[i] || 0) + (k.rent?.[i] || 0)) * on * n +
+        (k.lesson ? (k.lesson[1 + i] / k.lesson[0]) * Math.min(k.lesson[0], n) * first : 0),
+      c.currency,
+    ),
+  );
+}
+// "4 ski days for 3 · passes, skis, lessons for 2"
+function swCostWords(c, days, people) {
+  const k = swOf(c),
+    n = swNums(c, Math.min(days, S.days[c.id] || c.days)).length,
+    on = Math.max(0, people - S.ski.none);
+  return `${n} day${n === 1 ? '' : 's'} for ${on} · ${listNames(
+    [
+      k.pass && 'passes',
+      k.rent && 'skis',
+      k.lesson && S.ski.first > 0 && `lessons for ${S.ski.first}`,
+    ].filter(Boolean),
+  )}`;
+}
 // What a day costs one person that month, in the city's own money.
 const dayMoney = (x) =>
   x.fee
@@ -353,7 +384,7 @@ function cityCostThere(
   o = budgetOrigin(),
 ) {
   const { parts } = cityCost(c, days, people, o, m);
-  return ['stay', 'daily', 'safari', 'car', 'pass'].reduce((n, p) => n + pick(parts[p]), 0);
+  return ['stay', 'daily', 'ski', 'safari', 'car', 'pass'].reduce((n, p) => n + pick(parts[p]), 0);
 }
 function sumParts(parts) {
   return Object.values(parts).reduce((t, [a, b]) => [t[0] + a, t[1] + b], [0, 0]);
@@ -385,6 +416,7 @@ function routeCost(
       hops: [0, 0],
       stay: [0, 0],
       daily: [0, 0],
+      ski: [0, 0],
       safari: [0, 0],
       car: [0, 0],
       pass: [0, 0],
@@ -418,7 +450,12 @@ function routeCost(
     else if (canDrive(a, b) && [a, b].every((c) => COSTS.cities[c.id]?.car)) return;
     else plus('hops', hopUSD(a, b), people);
   });
-  for (const x of cities) for (const p of ['stay', 'daily', 'safari', 'car']) plus(p, x.parts[p]);
+  // Back for a last night before the flight: no second ski week.
+  cities.forEach((x, i) => {
+    if (x.parts.ski[1] && stops.findIndex(([id]) => id === x.c.id) < i) x.parts.ski = [0, 0];
+  });
+  for (const x of cities)
+    for (const p of ['stay', 'daily', 'ski', 'safari', 'car']) plus(p, x.parts[p]);
   const passes = parkPasses(stops, { people, o });
   plus('pass', passUSD(passes));
   return { cities, parts, own, passes, total: sumParts(parts) };
@@ -537,7 +574,7 @@ function budgetCard(x) {
       : st === 'fit'
         ? `${cash(budget - est)} to spare`
         : `${cash(est - budget)} over`;
-  const bar = ['travel', 'stay', 'daily', 'safari', 'car', 'pass']
+  const bar = ['travel', 'stay', 'daily', 'ski', 'safari', 'car', 'pass']
     .map((p) => [p, pick(x.parts[p])])
     .filter(([, v]) => v > 0)
     .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
@@ -553,6 +590,7 @@ function costRows(x) {
     travel: groundWord(x.f.by, Boolean(x.f.ground)) || 'Flights',
     stay: 'Hotel',
     daily: 'Food & fun',
+    ski: 'Skiing',
     safari: 'Safari car & guide',
     car: 'Rental car',
     pass: 'Park pass',
@@ -585,7 +623,7 @@ function budgetPanel(c) {
     est = pick(x.total),
     budget = budgetUSD(),
     st = fitState(est, budget),
-    bar = ['travel', 'stay', 'daily', 'safari', 'car', 'pass']
+    bar = ['travel', 'stay', 'daily', 'ski', 'safari', 'car', 'pass']
       .map((p) => [p, pick(x.parts[p])])
       .filter(([, v]) => v > 0)
       .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
@@ -798,6 +836,7 @@ function tripCost() {
         x.parts.daily,
       ),
     );
+    if (x.parts.ski[1]) plus(add('ski', 'Skiing', swCostWords(c, x.days, n), x.parts.ski));
     if (x.parts.safari[1])
       plus(
         add(

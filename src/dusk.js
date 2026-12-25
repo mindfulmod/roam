@@ -41,6 +41,7 @@ function duskTrail(items) {
     (p) =>
       p.roof === 'out' &&
       !p.night &&
+      !swIs(p) &&
       ((p.experienceTypes || []).includes('Adventure') ||
         ((p.experienceTypes || []).includes('Nature') &&
           /trail|hike|hiking|mount|\bmt\b|peak|gorge|falls|valley|canyon|ridge|volcano|crater|summit/i.test(

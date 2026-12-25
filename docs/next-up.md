@@ -240,6 +240,24 @@ changes which ways in and rides are used, not how full a day is.
   (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
   Anything left goes in `fix` as `null`.
 
+## A ski week
+
+For friends of different levels in a town with lifts (`src/ski.js`, `src/skisheet.js`, `data/ski.json`;
+tests in `tests/skitrip.test.mjs`). `S.ski` holds how many ski for the first time, how many don't ski, and
+the ski days once changed by hand. It goes with a shared trip's route (`ways.ski`), never who is who.
+
+- **The days**: skiing on every day but the first and the last, an easy day together after three, a new
+  evening each time. A day set by hand stays; only skiing may stand on several days of one city.
+- **Who is where**: a black diamond for those who ski, a green circle for the lesson, a cup for whoever
+  stays off the snow (somewhere new each day, never where it is shut), a flag for where and when to meet.
+- **Only published hours**: lift and lesson times by date from the resort's page. A town without them says
+  "Hours not checked". A price nobody published isn't guessed: the sheet names what is not in the total.
+- **Seasons**: `months` also keeps summer lakes and huts out of a winter plan and skiing out of July, for any
+  trip. `asked` skiing (Banff, Zermatt, Chamonix) comes into a plan only on a ski trip.
+- **Search**: "ski whistler feb 6 week for 4 with two beginners and one non skier" opens the plan; "ski
+  japan" says there is no ski town there yet.
+- **Look again every autumn**: season dates, lift and lesson hours, prices, ambulance fees.
+
 ## Safari parks and small planes
 
 Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` in the built city).

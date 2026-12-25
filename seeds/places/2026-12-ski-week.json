@@ -1,0 +1,192 @@
+{
+  "whistler": [
+    {
+      "name": "Audain Art Museum",
+      "id": "audain",
+      "kind": "see",
+      "at": [50.1172, -122.9519],
+      "wiki": "Audain Art Museum",
+      "area": "Upper Village",
+      "url": "https://audainartmuseum.com/visit/",
+      "summary": "British Columbia's art in a long, dark house raised above the forest floor, from old Northwest Coast masks to Emily Carr.",
+      "expect": "Closed on Tuesdays and Wednesdays. Open from 11 am.",
+      "tip": "Take your time in the Northwest Coast rooms before the newer art.",
+      "why": "One of the best places to see Northwest Coast masks, a short walk from the lifts.",
+      "flow": [
+        "See the Northwest Coast masks.",
+        "Follow Emily Carr's forests on to the newest art."
+      ],
+      "hours": 1.5,
+      "price": [22, 22],
+      "best": "Daytime",
+      "types": ["Art", "Architecture"],
+      "p": 2,
+      "bestFor": "A quiet day off the snow"
+    },
+    {
+      "name": "Squamish Lil'wat Cultural Centre",
+      "id": "slcc",
+      "kind": "see",
+      "at": [50.1187, -122.9489],
+      "wiki": "Squamish Lil'wat Cultural Centre",
+      "area": "Upper Village",
+      "url": "https://slcc.ca/visit/hours-admission/",
+      "summary": "The Squamish and Lil'wat Nations tell their own stories here, among carved canoes, woven wool and house posts.",
+      "expect": "Closed on Mondays. Hours and prices change with the season, so check first.",
+      "tip": "Join a guided tour: they are led by Nation members and leave through the day.",
+      "why": "You hear about this valley from the people whose land it is.",
+      "flow": [
+        "Take the tour of the Great Hall and its canoes.",
+        "Try a craft, then the café's bannock."
+      ],
+      "hours": 1.5,
+      "price": [25, 25],
+      "best": "Daytime",
+      "types": ["History", "Art"],
+      "p": 2,
+      "bestFor": "A warm, unhurried hour or two"
+    },
+    {
+      "name": "Scandinave Spa Whistler",
+      "id": "scandinave",
+      "kind": "see",
+      "at": [50.1406, -122.9527],
+      "area": "Spruce Grove",
+      "url": "https://www.scandinave.com/whistler/en/",
+      "summary": "Hot pools, saunas and cold plunges among snowy trees, where nobody talks above a whisper.",
+      "expect": "Dear, and silent by rule: phones stay in the locker. Book a time ahead.",
+      "tip": "Monday to Thursday costs least. Go round three times: hot, cold, rest.",
+      "why": "The kindest thing you can do for tired legs, or for a day without skis.",
+      "flow": ["Warm up in a pool or a sauna.", "Plunge, rest by a fire, and go round again."],
+      "hours": 3,
+      "price": [138, 185],
+      "best": "Afternoon",
+      "book": "Recommended",
+      "types": ["Nature", "Entertainment"],
+      "p": 2,
+      "bestFor": "Tired legs and anyone who doesn't ski",
+      "wiki": "Sauna"
+    },
+    {
+      "name": "Whistler tube park",
+      "id": "tube-park",
+      "kind": "see",
+      "at": [50.1072, -122.9371],
+      "wiki": "Tubing (recreation)",
+      "area": "Blackcomb",
+      "url": "https://www.whistler.com/activities/tube-park/",
+      "summary": "Sit in a rubber ring and slide down a snow lane at the middle station of Blackcomb's gondola.",
+      "expect": "Sold by the hour. Only runs in the ski season, usually from 11 am on weekdays.",
+      "tip": "The ride up in the gondola comes with the ticket. Wear snow trousers and gloves.",
+      "why": "All the fun of going down a mountain, with nothing to learn.",
+      "flow": [
+        "Ride the Excalibur Gondola to the middle station.",
+        "Slide for an hour, then warm up below."
+      ],
+      "hours": 1.5,
+      "price": [36, 54],
+      "best": "Afternoon",
+      "types": ["Adventure"],
+      "p": 3,
+      "bestFor": "Everyone together, skier or not"
+    },
+    {
+      "name": "Lost Lake snow trails",
+      "id": "lost-lake-snow",
+      "kind": "see",
+      "at": [50.1267, -122.9357],
+      "wiki": "Snowshoe",
+      "area": "Lost Lake",
+      "url": "https://www.whistler.ca/culture-recreation/sports-facilities/lost-lake-nordic-trails/",
+      "summary": "Groomed trails for snowshoes and cross-country skis through quiet forest around a frozen lake.",
+      "expect": "Open when there is snow, usually mid-December to late March. Stay on the marked trails and off the ice.",
+      "tip": "Snowshoe passes cost less after 3 pm, and shoes can be rented at the start.",
+      "why": "Deep winter forest, ten minutes' walk from the village, and nothing steep.",
+      "flow": [
+        "Rent snowshoes at PassivHaus by the car park.",
+        "Walk the lake loop and stop at the warming hut."
+      ],
+      "hours": 2,
+      "price": [15, 40],
+      "best": "Morning",
+      "types": ["Nature", "Adventure"],
+      "p": 2,
+      "bestFor": "A calm walk in the snow"
+    }
+  ],
+  "banff": [
+    {
+      "name": "Skiing Lake Louise and Sunshine",
+      "id": "skiing",
+      "kind": "see",
+      "at": [51.4419, -116.1622],
+      "wiki": "Lake Louise Ski Resort",
+      "area": "Lake Louise",
+      "url": "https://skibig3.com/",
+      "summary": "Two big ski areas and a small one in the national park, with open slopes and some of the longest seasons in Canada.",
+      "expect": "None is in town: Lake Louise is about 45 minutes by bus. It can be bitterly cold.",
+      "tip": "A SkiBig3 ticket covers all three areas and the bus from Banff.",
+      "why": "Few ski runs anywhere look out at mountains like these.",
+      "flow": [
+        "Take the morning bus from your hotel.",
+        "Ski the front side first, then the bowls behind."
+      ],
+      "hours": 7,
+      "price": [150, 205],
+      "best": "Morning, November to April",
+      "types": ["Adventure", "Nature"],
+      "p": 1,
+      "bestFor": "A week of skiing with big views"
+    }
+  ],
+  "zermatt": [
+    {
+      "name": "Skiing below the Matterhorn",
+      "id": "skiing",
+      "kind": "see",
+      "at": [46.0243, 7.7531],
+      "wiki": "Unterrothorn",
+      "area": "Sunnegga",
+      "url": "https://www.matterhornparadise.ch/en/prices",
+      "summary": "Long, high runs with the Matterhorn beside you, and lunch in a wooden hut on the way down.",
+      "expect": "Dear, and the last run can be crowded. Skiing over to Italy needs the bigger pass.",
+      "tip": "Begin at Sunnegga for easy runs in the morning sun.",
+      "why": "The snow lasts here when lower resorts turn green.",
+      "flow": [
+        "Ride the underground train to Sunnegga.",
+        "Ski to a hut for lunch and be down by the last lift."
+      ],
+      "hours": 7,
+      "price": [89, 100],
+      "best": "Morning, December to April",
+      "types": ["Adventure", "Nature"],
+      "p": 1,
+      "bestFor": "Skiers who like long, sunny runs"
+    }
+  ],
+  "chamonix": [
+    {
+      "name": "Skiing the Chamonix valley",
+      "id": "skiing",
+      "kind": "see",
+      "at": [45.9786, 6.9273],
+      "wiki": "Grands Montets",
+      "area": "Argentière",
+      "url": "https://en.chamonix.com/",
+      "summary": "Several separate ski areas along one valley under Mont Blanc, from gentle meadows to very steep ground.",
+      "expect": "The areas aren't joined up: you ride the free bus or train between them.",
+      "tip": "New to it? Start low at Le Savoy or Les Planards, right in town.",
+      "why": "The home of mountain skiing, with something for each of you a short train ride apart.",
+      "flow": [
+        "Pick the area that suits the day and the weather.",
+        "Take the valley train back into town."
+      ],
+      "hours": 7,
+      "price": [49, 77],
+      "best": "Morning, December to April",
+      "types": ["Adventure", "Nature"],
+      "p": 1,
+      "bestFor": "Groups with both beginners and experts"
+    }
+  ]
+}

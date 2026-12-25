@@ -89,7 +89,8 @@ function dySet(city, n, stops) {
   const before = JSON.stringify(S.agreed[city] || {}),
     changed = new Set(dyFreeze(city)),
     set = S.agreed[city],
-    ids = new Set(stops.map((s) => s[0]));
+    // Skiing is on every ski day.
+    ids = new Set(stops.map((s) => s[0]).filter((id) => id !== swOf(C[city])?.p));
   set[n] = dySort(stops);
   changed.add(n);
   // A place is on one day of its city: putting it here takes it off the other.

@@ -172,7 +172,17 @@ const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
 const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
 const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
 // Of the light pages, those whose own code is in the last script (they use the town's too).
-const TAP_PAGES = ['choose', 'budget', 'duel', 'whereto', 'calendar', 'compare', 'now', 'weekend'];
+const TAP_PAGES = [
+  'choose',
+  'budget',
+  'duel',
+  'whereto',
+  'calendar',
+  'compare',
+  'now',
+  'weekend',
+  'journey',
+];
 // The calendar shows friends' trips and the passport's tiles as well, from your own pages' script,
 // where the saved places are too.
 const ownDue = () => ownPage() || ['calendar', 'saved'].includes(onPage());
@@ -274,6 +284,7 @@ const TAP_OPENS = [
   'fl-open', // the airport, step by step
   'by-open', // with a baby
   'bz-open', // work hours
+  'sw-open', // who skis, which days
   'gk-open', // what you tell the group
   'chg-open', // change the trip
   'cg-open', // the days you are there
@@ -721,6 +732,9 @@ const defaultState = () => ({
   chair: false,
   // Here for work (src/busy.js): hours by date, none yet = weekdays 9 to 5, and what work pays for.
   work: { on: false, days: {}, pays: [] },
+  // Here to ski (src/ski.js): how many ski for the first time, how many don't, and the ski days of a
+  // city (day numbers) once changed by hand.
+  ski: { on: false, first: 0, none: 0, days: {} },
   lodging: {},
   extra: {},
   street: true,
@@ -786,6 +800,7 @@ const PLAN_FIELDS = {
     gentle: false,
     chair: false,
     work: { on: false, days: {}, pays: [] },
+    ski: { on: false, first: 0, none: 0, days: {} },
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -864,6 +879,7 @@ function cleanState(s) {
   d.gentle = s.gentle === true;
   d.chair = s.chair === true;
   d.work = cleanWork(s.work);
+  d.ski = cleanSki(s.ski);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.hold =
@@ -915,6 +931,7 @@ function planEmpty(s) {
     loose: {},
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     work: { on: false, days: {}, pays: [] },
+    ski: { on: false, first: 0, none: 0, days: {} },
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)
@@ -965,7 +982,30 @@ function cleanWork(w) {
     pays: ['travel', 'stay'].filter((k) => Array.isArray(w?.pays) && w.pays.includes(k)),
   };
 }
-// Only this trip's cities, real places and real times; a place is on one day of its city.
+// Who skis, and on which days of a city's stay.
+function cleanSki(k) {
+  const n = (v) => Math.min(20, Math.max(0, Math.round(Number(v) || 0))),
+    days = Object.entries(k?.days && typeof k.days === 'object' ? k.days : {}).filter(
+      ([id, l]) => validCity(id) && Array.isArray(l),
+    );
+  return {
+    on: k?.on === true,
+    first: n(k?.first),
+    none: n(k?.none),
+    days: Object.fromEntries(
+      days
+        .slice(0, 20)
+        .map(([id, l]) => [
+          id,
+          [...new Set(l)]
+            .filter((x) => Number.isInteger(x) && x > 0 && x <= DAYS_MAX)
+            .sort((a, b) => a - b),
+        ]),
+    ),
+  };
+}
+// Only this trip's cities, real places and real times; a place is on one day of its city, but for
+// the skiing of a ski week.
 function cleanAgreed(a, trip) {
   const out = {};
   for (const city of trip) {
@@ -975,7 +1015,13 @@ function cleanAgreed(a, trip) {
     for (let n = 1; n <= 60; n++) {
       if (!Array.isArray(days[n])) continue;
       (out[city] ??= {})[n] = days[n]
-        .filter((x) => Array.isArray(x) && keepPlace(x[0]) && !seen.has(x[0]) && seen.add(x[0]))
+        .filter(
+          (x) =>
+            Array.isArray(x) &&
+            keepPlace(x[0]) &&
+            (!seen.has(x[0]) || x[0] === COSTS.ski?.[city]?.p) &&
+            seen.add(x[0]),
+        )
         .slice(0, 20)
         .map((x) => [x[0], /^([01]\d|2[0-3]):[0-5]\d$/.test(x[1]) ? x[1] : '']);
     }

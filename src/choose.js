@@ -588,6 +588,8 @@ function searchSuggest(query) {
   // "Lisbon friday 5 days": that plan, ready to open (src/soon.js), then the city.
   const soon = lmAsk(q);
   if (soon) return [soon, ...searchSuggest(C[soon.pic].name).slice(0, 1)];
+  const slopes = swAsk(q);
+  if (slopes) return slopes;
   const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
   // "Nut allergy", "peanut allergy thailand": the food card first, then what else was said.

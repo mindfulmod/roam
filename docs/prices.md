@@ -90,6 +90,13 @@ December 2026. It is one share for the whole world, so correct it by city when r
 
 A night train or bus takes one hotel night off and puts its own fare on that hop.
 
+## Ski days
+
+`data/ski.json` holds what a resort or a shop published for a day: the lift pass, skis with boots, and a
+first-timer's lessons. Passes and skis count for everyone who skis on each ski day (`swCost`), lessons for the
+beginners. `sure: false` means the resort shows its price only for your dates: the sheet says so. What has no
+price here is left out and named, not guessed.
+
 ## Safari days
 
 `data/safari.json` holds what a day in a safari park adds: one vehicle with its driver-guide for up to six of
