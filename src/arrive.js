@@ -88,6 +88,10 @@ function arriveHtml(c, today = false) {
       paid &&
         a.hubs.some((h) => h.ways.some((w) => !w.cost)) &&
         'no fare where we could not confirm one',
+      // Nothing but blanks to show: say why, so a missing price never reads as a free ride.
+      !paid &&
+        a.hubs.some((h) => h.ways.some((w) => !w.cost)) &&
+        'no fares: we could not confirm any',
       // Hubs written without a source page read (rough) never claim a check.
       a.hubs.every((h) => h.rough)
         ? 'a rough guide, not checked yet'
