@@ -319,6 +319,7 @@ function cityCost(
     stay: [(dorm || k.hotel[0]) * rooms * nights, k.hotel[1] * rooms * nights],
     daily: d.map((n) => (n + fee) * people * days),
     ski: swCost(c, days, people),
+    parks: fwCost(c, people),
     safari: park ? park.jeep.map((n) => n * drives) : [0, 0],
     car: rent ? [COSTS.car[0] * cars * days, COSTS.car[1] * cars * days] : [0, 0],
     pass: passUSD(parkPasses([[c.id, days]], { people, o })),
@@ -357,6 +358,18 @@ function swCost(c, days, people) {
     ),
   );
 }
+// Tickets for the theme parks on the days of this stop, everyone at the adult price (src/parks.js).
+function fwCost(c, people) {
+  return fwOn(c).reduce(
+    ([a, b], p) => {
+      const [lo, hi] = COSTS.parks[c.id][p.id];
+      return [a + toUSD(lo * people, c.currency), b + toUSD(hi * people, c.currency)];
+    },
+    [0, 0],
+  );
+}
+const fwCostWords = (c, people) =>
+  `${esc(listNames(fwOn(c).map((p) => p.name)))} for ${people}, by date`;
 // "4 ski days for 3 · passes, skis, lessons for 2"
 function swCostWords(c, days, people) {
   const k = swOf(c),
@@ -384,7 +397,10 @@ function cityCostThere(
   o = budgetOrigin(),
 ) {
   const { parts } = cityCost(c, days, people, o, m);
-  return ['stay', 'daily', 'ski', 'safari', 'car', 'pass'].reduce((n, p) => n + pick(parts[p]), 0);
+  return ['stay', 'daily', 'ski', 'parks', 'safari', 'car', 'pass'].reduce(
+    (n, p) => n + pick(parts[p]),
+    0,
+  );
 }
 function sumParts(parts) {
   return Object.values(parts).reduce((t, [a, b]) => [t[0] + a, t[1] + b], [0, 0]);
@@ -417,6 +433,7 @@ function routeCost(
       stay: [0, 0],
       daily: [0, 0],
       ski: [0, 0],
+      parks: [0, 0],
       safari: [0, 0],
       car: [0, 0],
       pass: [0, 0],
@@ -453,9 +470,10 @@ function routeCost(
   // Back for a last night before the flight: no second ski week.
   cities.forEach((x, i) => {
     if (x.parts.ski[1] && stops.findIndex(([id]) => id === x.c.id) < i) x.parts.ski = [0, 0];
+    if (x.parts.parks[1] && stops.findIndex(([id]) => id === x.c.id) < i) x.parts.parks = [0, 0];
   });
   for (const x of cities)
-    for (const p of ['stay', 'daily', 'ski', 'safari', 'car']) plus(p, x.parts[p]);
+    for (const p of ['stay', 'daily', 'ski', 'parks', 'safari', 'car']) plus(p, x.parts[p]);
   const passes = parkPasses(stops, { people, o });
   plus('pass', passUSD(passes));
   return { cities, parts, own, passes, total: sumParts(parts) };
@@ -574,7 +592,7 @@ function budgetCard(x) {
       : st === 'fit'
         ? `${cash(budget - est)} to spare`
         : `${cash(est - budget)} over`;
-  const bar = ['travel', 'stay', 'daily', 'ski', 'safari', 'car', 'pass']
+  const bar = ['travel', 'stay', 'daily', 'ski', 'parks', 'safari', 'car', 'pass']
     .map((p) => [p, pick(x.parts[p])])
     .filter(([, v]) => v > 0)
     .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
@@ -591,6 +609,7 @@ function costRows(x) {
     stay: 'Hotel',
     daily: 'Food & fun',
     ski: 'Skiing',
+    parks: 'Park tickets',
     safari: 'Safari car & guide',
     car: 'Rental car',
     pass: 'Park pass',
@@ -623,7 +642,7 @@ function budgetPanel(c) {
     est = pick(x.total),
     budget = budgetUSD(),
     st = fitState(est, budget),
-    bar = ['travel', 'stay', 'daily', 'ski', 'safari', 'car', 'pass']
+    bar = ['travel', 'stay', 'daily', 'ski', 'parks', 'safari', 'car', 'pass']
       .map((p) => [p, pick(x.parts[p])])
       .filter(([, v]) => v > 0)
       .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
@@ -837,6 +856,7 @@ function tripCost() {
       ),
     );
     if (x.parts.ski[1]) plus(add('ski', 'Skiing', swCostWords(c, x.days, n), x.parts.ski));
+    if (x.parts.parks[1]) plus(add('parks', 'Park tickets', fwCostWords(c, n), x.parts.parks));
     if (x.parts.safari[1])
       plus(
         add(

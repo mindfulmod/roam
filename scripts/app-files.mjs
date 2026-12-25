@@ -68,7 +68,9 @@ export const FEATURE_FILES = [
   'src/ready.js',
   'src/safari.js',
   'src/ski.js',
+  'src/parks.js',
   'src/skisheet.js',
+  'src/parksheet.js',
   'src/planstart.js',
   'src/routes.js',
   'src/wishes.js',
@@ -128,6 +130,7 @@ export const FEATURE_FILES = [
   'src/homescreen.js',
   'src/advice.js',
   'src/journey.js',
+  'src/journeypage.js',
   'src/walks.js',
   'src/walkspage.js',
   'src/circuit.js',
@@ -238,6 +241,7 @@ export const CORE_FILES = [
   'src/ready.js',
   'src/safari.js',
   'src/ski.js',
+  'src/parks.js',
   'src/legs.js',
   'src/sleep.js',
   'src/winter.js',
@@ -382,8 +386,10 @@ export const TAP_FILES = [
   'src/fly.js',
   'src/baby.js',
   'src/skisheet.js',
+  'src/parksheet.js',
   'src/walkspage.js',
   'src/circuitpage.js',
+  'src/journeypage.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

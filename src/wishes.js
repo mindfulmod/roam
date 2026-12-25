@@ -245,6 +245,51 @@ function swAsk(q) {
     },
   ];
 }
+// "usj", "tokyo disney", "theme parks in japan", "roller coasters": the parks (data/parks.json).
+const FW_NICK = {
+  'osaka-usj': /^(usj|universal (studios )?(japan|osaka))$/,
+  'tokyo-disneyland': /^(tdl|tdr|(tokyo )?disney( land| resort)?|disney (tokyo|japan))$/,
+  'tokyo-disneysea': /^(tds|tdr|(tokyo )?disney( sea| resort)?|disney (tokyo|japan))$/,
+};
+const FW_WORD = /\b((theme|amusement) parks?|roller ?coasters?|universal studios)\b/;
+function fwAsk(q) {
+  const all = Object.entries(COSTS.parks).flatMap(([c, l]) =>
+      Object.keys(l).map((id) => [C[c], id]),
+    ),
+    row = ([c, id]) => ({ kind: 'place', id, label: P[id].name, sub: `Theme park in ${c.name}` });
+  const nick = all.filter(([, id]) => FW_NICK[id]?.test(q));
+  if (nick.length)
+    return [
+      ...nick,
+      ...(q === 'disney'
+        ? all.filter((x) => /disney|epcot|magic/.test(x[1]) && !nick.includes(x))
+        : []),
+    ]
+      .map(row)
+      .slice(0, 7);
+  if (!FW_WORD.test(q)) return null;
+  const where = q
+      .replace(FW_WORD, ' ')
+      .replace(/\b(in|near|the|best)\b/g, ' ')
+      .replace(/ +/g, ' ')
+      .trim(),
+    uni = /universal/.test(q),
+    hits = all.filter(
+      ([c, id]) =>
+        (!uni || /universal|usj/.test(id)) &&
+        (!where || plain(`${c.name} ${c.country}`).includes(where)),
+    );
+  // For coasters, the parks with the big ones.
+  const fast = /coaster/.test(q)
+    ? [
+        ...(!where || /japan|fuji/.test(where)
+          ? [[C['fuji-five-lakes'], 'fuji-five-lakes-fuji-q-highland']]
+          : []),
+        ...hits.filter(([, id]) => /universal|usj/.test(id)),
+      ]
+    : [];
+  return hits.length ? (fast.length ? fast : hits).map(row).slice(0, 7) : null;
+}
 // Feels, by the words people use for them.
 const IDEA_FEEL = {
   snow: ['snow', 'snowy'],

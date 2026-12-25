@@ -125,6 +125,12 @@ const ICONS = {
     d: 'M6.5 3.5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2ZM4.5 10.5h15M7.5 21l2-3.5M16.5 21l-2-3.5',
     f: ring(8.3, 14, 1.3) + ring(15.7, 14, 1.3),
   },
+  // A Ferris wheel ("wheel" is the wheelchair).
+  fair: {
+    d: ring(12, 10, 7.5) + 'M12 10 7.5 21.5M12 10l4.5 11.5M5 21.5h14',
+    a: 'M4.5 10h15M12 2.5V10M6.7 4.7 12 10l5.3-5.3',
+    f: ring(12, 10, 1.7),
+  },
   // A chairlift chair on its cable.
   ski: { d: 'M12 6.5V12M5 12v5.5h14V12M5 21.5h14', a: 'M3 8.5 21 3.5' },
   work: { d: 'M3 8h18v12H3Z', a: 'M8.5 8V4.5h7V8', f: ring(12, 14, 1.9) },

@@ -590,6 +590,8 @@ function searchSuggest(query) {
   if (soon) return [soon, ...searchSuggest(C[soon.pic].name).slice(0, 1)];
   const slopes = swAsk(q);
   if (slopes) return slopes;
+  const fairs = fwAsk(q);
+  if (fairs) return fairs;
   const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
   // "Nut allergy", "peanut allergy thailand": the food card first, then what else was said.

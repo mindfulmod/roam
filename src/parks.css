@@ -1,0 +1,281 @@
+/* A day at a theme park (src/parks.js): our own fairground, by day and by night. */
+.fw-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px 10px 14px 9px;
+  background: #cde3e4;
+}
+.fw-pic.night {
+  background: #252b46;
+}
+.fw-sun {
+  fill: #f2a03d;
+}
+.fw-stars {
+  fill: #f6e7c4;
+}
+.fw-far {
+  fill: #b3d1cb;
+}
+.fw-land {
+  fill: #86a383;
+}
+.fw-water {
+  fill: #5f9fae;
+}
+.fw-water.w2 {
+  fill: #4b8899;
+}
+.night .fw-far {
+  fill: #333c5f;
+}
+.night .fw-land {
+  fill: #1b2138;
+}
+.night .fw-water {
+  fill: #2f4870;
+}
+.night .fw-water.w2 {
+  fill: #263c61;
+}
+.fw-leg,
+.fw-rim,
+.fw-track,
+.fw-tie,
+.fw-pole {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.fw-rim {
+  stroke-width: 1.2;
+}
+.fw-track {
+  stroke: #c8501f;
+  stroke-width: 3.4;
+}
+.fw-tie {
+  stroke-width: 1.1;
+  opacity: 0.55;
+}
+.night .fw-leg,
+.night .fw-rim,
+.night .fw-tie,
+.night .fw-pole {
+  stroke: #aeb6d6;
+}
+.fw-hub {
+  fill: #c8501f;
+}
+.fw-cab {
+  fill: #c8501f;
+}
+.fw-cab.c1 {
+  fill: #f2c14d;
+}
+.fw-cab.c2 {
+  fill: #fffaf0;
+}
+.fw-cars rect {
+  fill: #2a2724;
+}
+.night .fw-cars rect {
+  fill: #f2c14d;
+}
+.fw-tent,
+.fw-wall {
+  fill: #fffaf0;
+}
+.fw-stripe,
+.fw-flag {
+  fill: #c8501f;
+}
+.fw-door {
+  fill: #2a2724;
+}
+.night .fw-door {
+  fill: #f2c14d;
+}
+.fw-hull {
+  fill: #7a3f22;
+}
+.fw-sail,
+.fw-tower {
+  fill: #fffaf0;
+}
+.fw-sail.s2 {
+  fill: #f0d9a8;
+}
+.fw-band,
+.fw-cap {
+  fill: #c8501f;
+}
+.fw-lamp {
+  fill: #f2c14d;
+}
+.fw-bulbs path {
+  fill: none;
+  stroke: #2a2724;
+  stroke-width: 0.8;
+  opacity: 0.5;
+}
+.fw-bulbs circle {
+  fill: #fffaf0;
+}
+.night .fw-bulbs circle {
+  fill: #f7cf6b;
+}
+.night .fw-bulbs path {
+  stroke: #aeb6d6;
+}
+.fw-burst {
+  fill: none;
+  stroke: #f2c14d;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.fw-burst.b1 {
+  stroke: #ef8a5c;
+}
+.fw-cars.fair {
+  offset-path: path('M2 104c20 0 26-44 46-44s24 36 44 36 20-26 38-26 18 30 38 30');
+}
+.fw-cars.coaster {
+  offset-path: path('M2 104C24 104 30 34 52 34s26 60 46 60 20-42 40-42 18 44 40 44');
+}
+.fw-cars {
+  offset-distance: 28%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fw-turn {
+    animation: fw-turn 40s linear infinite;
+  }
+  .fw-cars {
+    animation: fw-run 9s ease-in-out infinite;
+  }
+  .fw-burst path {
+    animation: fw-pop 3.6s ease-out infinite;
+  }
+  .fw-burst.b1 path {
+    animation-delay: 1.5s;
+  }
+}
+@keyframes fw-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fw-run {
+  0% {
+    offset-distance: 4%;
+  }
+  80%,
+  100% {
+    offset-distance: 96%;
+  }
+}
+@keyframes fw-pop {
+  0% {
+    stroke-dasharray: 0 20;
+    opacity: 0;
+  }
+  25% {
+    stroke-dasharray: 20 0;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+/* On the place's own page. */
+.fw-card {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  margin: 12px 0;
+  padding: 8px;
+  border: 7px solid transparent;
+  border-image: var(--edge-ticket);
+  border-radius: var(--r-card);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.fw-card-t {
+  display: grid;
+  gap: 2px;
+}
+.fw-card b {
+  font-size: 16px;
+}
+.fw-card small {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+/* The hours: one line runs down through the day. */
+.fw-steps {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-steps::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 20px;
+  left: 11px;
+  border-left: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.fw-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 68px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.fw-steps .icon {
+  width: 24px;
+  height: 24px;
+  padding: 2px 0;
+  background: var(--k-fff-s);
+}
+.fw-steps time {
+  padding-top: 1px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.fw-steps b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fw-steps small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.fw-today {
+  margin: 10px 0;
+}
+@media (min-width: 760px) {
+  .fw-today .fw-pic {
+    max-width: 420px;
+  }
+}
+.fw-eve a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.seg-parks {
+  background: #e0a63a;
+}
