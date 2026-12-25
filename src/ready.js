@@ -105,7 +105,15 @@ function rdDates() {
 
 // Every day of the plan in order, as buildDaysHtml lays them out: city days, then a travel day
 // between two cities.
+// The Trip page asks dozens of times in one drawing: worked out once there (dayMemo), handed out as
+// copies, since some add to a day.
 function rdDayList() {
+  if (!dayMemo) return rdDayListNow();
+  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights]);
+  if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
+  return dayMemo.get(key).map((d) => ({ ...d }));
+}
+function rdDayListNow() {
   const out = [];
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]];

@@ -25,8 +25,18 @@ const lnAsked = new Map();
 // The sun on one day, in minutes after midnight there: { rise, set, hours, dark, dawn }. `dark` is
 // when it is dark enough for the lights (the sun 12° down). Polar night has no rise; null in the
 // midnight sun and before the city's time zone is here.
+// Every stop and every row of the packing list asks, so a city's day is worked out once.
+const wnSuns = new Map();
 function wnSun(c, date) {
   if (!c?.lat || !c.tz || !date) return null;
+  const key = `${c.lat},${c.lon} ${c.tz} ${date}`;
+  if (!wnSuns.has(key)) {
+    if (wnSuns.size > 2000) wnSuns.clear();
+    wnSuns.set(key, wnSunNow(c, date));
+  }
+  return wnSuns.get(key);
+}
+function wnSunNow(c, date) {
   const at = (z, up) => slSun(date, c.lat, c.lon, z, up),
     rise = at(90.833, true),
     set = at(90.833, false),
