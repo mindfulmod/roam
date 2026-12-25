@@ -195,8 +195,18 @@ function socHeader() {
 const lgSpan = (a, b) => stDur(Math.max(5, stMins(b) - stMins(a)));
 const lgThumb = (x, cls = '') =>
   `<span class="lg-thumb ${cls}" style="--pos:${x.pos ?? 50}%">${photoTag(x.id, '', false, true)}</span>`;
+// The name of a long trip (src/longtrip.js), '' for others.
+// Twenty names are no title. Up to six cities are named; then the countries, then the continent.
+function ltName(ids) {
+  const cs = ids.map((id) => C[id]).filter(Boolean);
+  if (cs.length <= 6) return '';
+  const lands = [...new Set(cs.map((c) => c.country))];
+  if (lands.length < 4) return listNames(lands);
+  const parts = new Set(cs.map((c) => c.region));
+  return parts.size === 1 ? cs[0].region : `${lands.length} countries`;
+}
 // A trip named by its cities.
-const clNames = (ids) => tpTitle(ids.map((id) => shortName(C[id])));
+const clNames = (ids) => ltName(ids) || tpTitle(ids.map((id) => shortName(C[id])));
 // The search box: "where should we go", "group trip". The row that opens the page, or null.
 const WT_SAID =
   /^(?:where (?:should|shall|can|do|could) (?:we|us)(?: all)? go|(?:pick|choose|decide) together|(?:a )?(?:group|friends) (?:trip|holiday|vacation)|(?:a )?(?:trip|holiday|vacation) with (?:my )?friends)$/;

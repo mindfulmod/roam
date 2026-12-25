@@ -734,6 +734,8 @@ const defaultState = () => ({
   // What this version of the app does not know: kept as it came (00-keep.js).
   old: {},
 });
+// The longest stay in one city; the database takes the same (docs/data-model.md).
+const DAYS_MAX = 60;
 const PAST_ROUGH = ['year', 'month', 'spring', 'summer', 'autumn', 'winter'];
 const STATE_KEY = 'roam-atlas-v1';
 let S = defaultState(),
@@ -753,6 +755,8 @@ const PLAN_FIELDS = {
     days: {},
     startDate: '',
     with: '',
+    // The last stop that is fixed, on a trip of months left open after it (src/longtrip.js); '' for all.
+    firm: '',
     checklist: [],
     stays: {},
     nights: [],
@@ -795,7 +799,7 @@ function cleanState(s) {
   d.visited = [...new Set(Array.isArray(s.visited) ? s.visited : [])].filter(keepPlace);
   for (const id of CITIES.map((c) => c.id)) {
     if (Number.isFinite(Number(s.days?.[id])))
-      d.days[id] = Math.min(21, Math.max(1, Math.round(Number(s.days[id]))));
+      d.days[id] = Math.min(DAYS_MAX, Math.max(1, Math.round(Number(s.days[id]))));
     if (Number.isFinite(Number(s.lodging?.[id])))
       d.lodging[id] = Math.min(1e8, Math.max(0, Number(s.lodging[id])));
     if (Number.isFinite(Number(s.extra?.[id])))
@@ -825,7 +829,7 @@ function cleanState(s) {
     .filter((p) => validDate(p?.from) && validDate(p.to) && p.from <= p.to)
     .map((p) => ({
       id: /^[a-z0-9]{1,20}$/.test(p.id) ? p.id : p.from.replace(/-/g, ''),
-      cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 12),
+      cities: [...new Set(Array.isArray(p.cities) ? p.cities : [])].filter(validCity).slice(0, 40),
       from: p.from,
       to: p.to,
       // What was put on later (pasttrips.js): how much of the time is known, the places loved, a
@@ -846,6 +850,7 @@ function cleanState(s) {
   d.chair = s.chair === true;
   d.work = cleanWork(s.work);
   d.back = d.trip.includes(s.back) ? s.back : '';
+  d.firm = d.trip.includes(s.firm) ? s.firm : '';
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);
@@ -885,6 +890,7 @@ function planEmpty(s) {
     checklist: [],
     nights: [],
     back: '',
+    firm: '',
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
     work: { on: false, days: {}, pays: [] },
     saveup: defaultSaveup(),

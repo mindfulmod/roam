@@ -2088,6 +2088,11 @@ for (const id of meta.cityOrder) {
     'wait',
     'waitIs',
     'work',
+    'yfFrom',
+    'onward',
+    'stamp',
+    'ext',
+    'land',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -2128,6 +2133,30 @@ for (const id of meta.cityOrder) {
       for (const r of Array.isArray(v.yf) ? v.yf : [''])
         if (!en.countries[r]?.yfRisk) err(`${w}: yf all|ask|from or a list of yfRisk countries`);
     if (v.yfRisk !== undefined && v.yfRisk !== true) err(`${w}: yfRisk true or left out`);
+    // Where an 'ask' becomes a must: after these countries, or after any with yellow fever.
+    if (
+      v.yfFrom !== undefined &&
+      (v.yf !== 'ask' ||
+        !(
+          v.yfFrom === 'risk' ||
+          (Array.isArray(v.yfFrom) && v.yfFrom.every((r) => en.countries[r]?.yfRisk))
+        ))
+    )
+      err(`${w}: yfFrom is 'risk' or a list of yfRisk countries, beside yf 'ask'`);
+    // On a long way round (src/longtrip.js): a ticket out, a stamp by land, staying longer, a rule
+    // for coming in by land.
+    for (const x of ['onward', 'stamp'])
+      if (v[x] !== undefined && v[x] !== true) err(`${w}: ${x} true or left out`);
+    if (v.ext !== undefined && (!v.days || v.ext.length > 110))
+      err(`${w}: ext, one short line beside days`);
+    if (
+      v.land &&
+      (!v.land.title ||
+        !v.land.text ||
+        !v.land.from?.length ||
+        !v.land.from.every((r) => en.countries[r]))
+    )
+      err(`${w}: land needs from (countries), title and text`);
     if (
       v.back &&
       (!v.back.title ||

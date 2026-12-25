@@ -197,7 +197,7 @@ function rmFact(c) {
 const rmTripCities = () => [...new Set(S.trip)].map((id) => C[id]).filter((c) => c && rmInfo(c));
 
 function rmReadyRow() {
-  const all = rmTripCities();
+  const all = rmTripCities().filter((c) => !ltOpenStop(c.id));
   if (!all.length) return null;
   const set = all.filter((c) => rmDoor(c.id)),
     taxed = all.filter((c) => rmInfo(c).tax);

@@ -131,7 +131,7 @@ function tpPlanHome(runs = tpRuns()) {
 }
 // Signed in, "#/log" opens whichever log was picked last, so the phone's own is named.
 const tpPhoneLog = () => (bkSignedIn() ? '#/log?trip=phone' : '#/log');
-const tpCities = (ids) => tpTitle(ids.map((id) => shortName(C[id])));
+const tpCities = (ids) => ltName(ids) || tpTitle(ids.map((id) => shortName(C[id])));
 // A trip this phone logged. Its log opens at today while it is the one under way.
 function tpRunTrip(r, planned, current) {
   const cities = planned ? S.trip : [...new Set(r.stops.map((s) => s.city).filter(validCity))],

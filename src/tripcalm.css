@@ -231,3 +231,249 @@ div.rd-row.tip {
 .lm-fly .rd-tools {
   margin-top: 12px;
 }
+/* A trip of months (src/longtrip.js): countries on one two-lane road, each a milestone; days by city
+   and costs by country fold to a line. Dashed is the part that is still open. */
+.lt-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+.lt-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.lt-fold > summary > .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.lt-fold[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+.lt-what {
+  flex: 1;
+  min-width: 0;
+}
+.lt-what b,
+.lt-what small,
+.lt-end b,
+.lt-end small {
+  display: block;
+}
+.lt-what b {
+  font: 19px/1.25 var(--display);
+}
+.lt-fold small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.lt-end {
+  flex: none;
+  max-width: 40%;
+  text-align: right;
+}
+.lt-end b {
+  font-size: 14px;
+}
+.lt-road {
+  position: relative;
+  margin-bottom: 12px;
+}
+.lt-land {
+  position: relative;
+}
+/* The road: asphalt with its painted line, from stone to stone. */
+.lt-land::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 10px;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--gold) 55%, transparent 0) center / 2px 14px repeat-y,
+    var(--lt-tar, #4a443d);
+}
+.lt-land.open-road::before {
+  background: linear-gradient(var(--line) 60%, transparent 0) center / 10px 18px repeat-y;
+}
+.lt-land.been::before {
+  opacity: 0.45;
+}
+.lt-land > summary,
+.lt-land > :not(summary) {
+  position: relative;
+  z-index: 1;
+}
+.lt-land > summary {
+  padding: 8px 0;
+}
+.lt-stone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 52px;
+  border: 1.5px solid var(--ink);
+  border-radius: 23px 23px 6px 6px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.lt-land.been .lt-stone,
+.lt-land.been .lt-what b {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+.lt-land.here .lt-stone {
+  border-color: var(--teal-fill);
+  box-shadow: 0 0 0 3px var(--teal2);
+}
+.lt-land.open-road .lt-stone {
+  border-style: dashed;
+}
+/* The stone is cut from the country's own pattern. */
+.lt-stone .land {
+  z-index: 0;
+  inset: 3px;
+  border-radius: 20px 20px 4px 4px;
+  opacity: 0.75;
+}
+.lt-land .leg {
+  border-left: 0;
+}
+.lt-stone .icon {
+  width: 18px;
+  height: 18px;
+}
+.lt-sky {
+  flex: none;
+}
+.lt-sky .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+.lt-sky.star .icon {
+  color: var(--teal-fill);
+}
+.lt-open {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 4px 0 8px 6px;
+  padding: 4px 12px;
+  border: 1.5px dashed var(--teal-fill);
+  border-radius: 6px 14px 14px 6px;
+  background: var(--paper);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lt-city {
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.lt-city[open] {
+  padding-bottom: 8px;
+}
+.lt-city.here > summary b {
+  color: var(--teal);
+}
+.lt-cost {
+  border-bottom: 1px solid var(--line);
+}
+.lt-beds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.routecard.been {
+  opacity: 0.8;
+}
+.lt-next,
+.lt-turn {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1.5px dashed var(--teal-fill);
+  border-radius: 16px;
+  background: var(--k-fff-s);
+}
+.lt-next h3,
+.lt-turn h3 {
+  margin: 0 0 4px;
+  font: 21px/1.2 var(--display);
+}
+.lt-next p,
+.lt-turn p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.lt-fork {
+  float: right;
+  width: 96px;
+  height: 52px;
+  margin: 0 0 4px 8px;
+  fill: none;
+  stroke-linecap: round;
+}
+.lt-fork .r {
+  stroke: var(--lt-tar, #4a443d);
+  stroke-width: 9;
+}
+.lt-fork .m {
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.lt-fork .s {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.lt-fork .b {
+  fill: var(--teal-fill);
+}
+.lt-clash,
+.lt-stamp {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.lt-clash {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--teal2);
+}
+.lt-clash .icon,
+.lt-stamp .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--teal);
+}
+.lt-firm small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ps-panel .lt-firm {
+  margin: 12px 0;
+}
+@media (max-width: 370px) {
+  .lt-land > summary {
+    gap: 8px;
+  }
+  .lt-land .lt-sky {
+    display: none;
+  }
+}

@@ -65,12 +65,21 @@ function toggleTrip(id, quiet = false) {
     // once the trip is over, so the next plan does not take them on (trips.js). Undo brings both.
     was = had && S.trip.length === 1 ? { with: S.with, startDate: S.startDate } : null,
     over = was && tpOfPlan()?.now === 'story';
-  S.trip = had ? S.trip.filter((x) => x !== id) : [...S.trip, id];
+  // On the trip, where you have been stays (src/longtrip.js).
+  if (had && S.trip.length > 1 && ltHeld(id)) return;
+  const firm = S.firm,
+    // On a long route a new city goes where it is least out of the way.
+    spot = had ? 0 : (ltSpot(id) ?? S.trip.length),
+    between = !had && spot < S.trip.length;
+  if (had && firm === id) S.firm = S.trip[at - 1] || '';
+  S.trip = had
+    ? S.trip.filter((x) => x !== id)
+    : [...S.trip.slice(0, spot), id, ...S.trip.slice(spot)];
   if (was) Object.assign(S, { with: '', startDate: over ? '' : S.startDate });
   if (!S.days[id]) S.days[id] = C[id].days;
   // The first city added from Help me choose keeps the answers given there: its length and month.
   if (!had && S.trip.length === 1 && location.hash.startsWith('#/choose') && chooseAnswered()) {
-    S.days[id] = Math.min(21, B().days);
+    S.days[id] = Math.min(DAYS_MAX, B().days);
     if (!S.checklist.includes('pl-days')) S.checklist.push('pl-days');
     if (!S.startDate) psCarryMonth();
     // "With parents": the plan starts with gentle days (src/gentle.js).
@@ -105,10 +114,12 @@ function toggleTrip(id, quiet = false) {
         if (inTrip(id)) return;
         S.trip.splice(Math.min(at, S.trip.length), 0, id);
         if (was && S.trip.length === 1) Object.assign(S, was);
+        S.firm = firm;
         persist();
         route();
       },
     });
+  else if (between) ltAdded(id);
   // The first city makes a trip: the way to it comes before anything else.
   else if (S.trip.length === 1 && !$('#pick-finish') && !location.hash.startsWith('#/trip'))
     toast(`${C[id].name} added to your trip.`, {
@@ -133,12 +144,12 @@ function hav(a, b) {
 function routeDist(ids) {
   return ids.slice(1).reduce((s, id, i) => s + hav(C[ids[i]], C[id]), 0);
 }
-// The shortest way through the trip's cities, first city kept. Returns the order as it was
-// when no shorter one is found.
-function bestOrder(ids) {
-  if (ids.length < 3) return [...ids];
-  const left = ids.slice(1),
-    out = [ids[0]];
+// The shortest way through the trip's cities, the first `keep` left as they are. Returns the order as
+// it was when no shorter one is found.
+function bestOrder(ids, keep = 1) {
+  if (ids.length < keep + 2) return [...ids];
+  const left = ids.slice(keep),
+    out = ids.slice(0, keep);
   while (left.length) {
     left.sort((a, b) => hav(C[out.at(-1)], C[a]) - hav(C[out.at(-1)], C[b]));
     out.push(left.shift());
@@ -147,7 +158,7 @@ function bestOrder(ids) {
     rounds = 0;
   while (changed && rounds++ < 20) {
     changed = false;
-    for (let i = 1; i < out.length - 1; i++) {
+    for (let i = keep; i < out.length - 1; i++) {
       for (let j = i + 1; j < out.length; j++) {
         const cand = [...out.slice(0, i), ...out.slice(i, j + 1).reverse(), ...out.slice(j + 1)];
         if (routeDist(cand) < routeDist(out) - 0.1) {
@@ -164,10 +175,15 @@ function optimizeRoute() {
     toast('Add at least three destinations to compare the order.');
     return;
   }
-  S.trip = bestOrder(S.trip);
+  const stuck = ltStuck() || 0;
+  S.trip = bestOrder(S.trip, Math.max(1, stuck));
   persist();
   renderTrip();
-  toast('Suggested order updated. First city kept fixed; check actual transport links.');
+  toast(
+    stuck > 1
+      ? 'Suggested order updated. Where you have been stays as it was.'
+      : 'Suggested order updated. First city kept fixed; check actual transport links.',
+  );
 }
 const nightKey = (a, b) => `${a.id}>${b.id}`;
 // The move between two cities by night: leave in the evening of the travel day, arrive the next
@@ -231,6 +247,12 @@ function legIsle(a, b) {
         ? 'Boat, with a bus or train'
         : '';
 }
+// Where people go by bus because hardly a train runs.
+const BUS_LANDS = new Set(
+  'Argentina Bolivia Brazil Chile Colombia Ecuador Paraguay Peru Uruguay Belize Guatemala Honduras Mexico Nicaragua Panama'
+    .split(' ')
+    .concat('Costa Rica'),
+);
 function leg(a, b) {
   const known = legKnown(a, b),
     night = nightRide(a, b);
@@ -248,7 +270,10 @@ function leg(a, b) {
     };
   return {
     mode:
-      d > 850 || a.region !== b.region ? 'Flight or connection' : legIsle(a, b) || 'Train or bus',
+      d > 850 || a.region !== b.region
+        ? 'Flight or connection'
+        : legIsle(a, b) ||
+          (BUS_LANDS.has(a.country) && BUS_LANDS.has(b.country) ? 'Bus' : 'Train or bus'),
     minutes: null,
     note: 'We have no ride stored between these two yet.',
     known: false,
@@ -707,9 +732,21 @@ function buildDaysHtml() {
     // The country is named once, over the first of its cities in each list.
     land = '',
     goneLand = '';
+  // A trip of many stops folds its days by city too (src/longtrip.js), `at` the one being laid out.
+  const folds = ltDayFolds();
+  let at = '',
+    inGone = '',
+    inHtml = '';
   const put = (day, bit) => {
-    if (day <= past) gone += bit;
-    else html += bit;
+    if (day <= past) {
+      if (folds && inGone !== at)
+        gone += (inGone ? '</details>' : '') + ltCityTop((inGone = at), true);
+      gone += bit;
+    } else {
+      if (folds && inHtml !== at)
+        html += (inHtml ? '</details>' : '') + ltCityTop((inHtml = at), false);
+      html += bit;
+    }
   };
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]],
@@ -717,11 +754,12 @@ function buildDaysHtml() {
     // A city with days on both sides of today is named in both.
     const head = (last) =>
       `<div class="sectionhead"><div>${c.country === last ? '' : `<div class="eyebrow">${esc(c.country)}</div>`}<h2>${esc(c.name)}</h2>${start && typeof wnLightHtml === 'function' ? wnLightHtml(c, tkFirstDay(c.id)) || '' : ''}</div><p>${sch.manual ? 'Using your saved places in this destination.' : 'A starting plan from the curated highlights. Save specific places to choose your own.'}</p></div>`;
-    if (n <= past) {
+    at = c.id;
+    if (n <= past && !folds) {
       gone += head(goneLand);
       goneLand = c.country;
     }
-    if (n + sch.bins.length - 1 > past) {
+    if (n + sch.bins.length - 1 > past && !folds) {
       html += head(land);
       land = c.country;
     }
@@ -773,12 +811,15 @@ function buildDaysHtml() {
             : `<details class="soft-fold"><summary>More</summary>${pick}${more}</details>`;
       put(
         n,
-        `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(tvMode(c, next))}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${start ? tkDayHtml(isoDay(n)) : ''}${start && typeof hdFestHtml === 'function' ? hdFestHtml(next, isoDay(n)) : ''}${left}${fold}</article>`,
+        `<article class="daycard transferday"><div class="daytitle"><h3>Day ${n} ${datelabel(n) ? '· ' + datelabel(n) : ''} · Travel day</h3><span>${esc(c.name)} → ${esc(next.name)}</span></div><p class="td-line">${icon(tvIcon(c, next))} ${esc(tvMode(c, next))}${l.minutes ? ' · about ' + durationLabel(l.minutes) : ''}</p>${ltStampHtml(c, next) || ''}${start ? tkDayHtml(isoDay(n)) : ''}${start && typeof hdFestHtml === 'function' ? hdFestHtml(next, isoDay(n)) : ''}${left}${fold}</article>`,
       );
       n++;
     }
   }
   const back = tripBack();
+  if (inGone) gone += '</details>';
+  if (inHtml) html += '</details>';
+  inGone = inHtml = at = '';
   if (back)
     put(
       n,
@@ -880,8 +921,12 @@ function tripCityCard(id, i) {
     m = arrivalDate ? arrivalDate.getMonth() + 1 : 0,
     days = S.days[id] || c.days,
     // The Days step above has the steppers for now, so here the length is only said.
-    psHere = typeof psDaysHere === 'function' && psDaysHere();
-  return `${l ? `<div class="leg"><strong>${icon(l.night ? 'moon' : 'route')} ${esc(tvMode(C[S.trip[i - 1]], c))} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}${tvPickHtml(C[S.trip[i - 1]], c, 'route')}</div>` : ''}<article class="routecard"><div class="routecardtop"><div class="route-number">${i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${psHere ? `<span>${days} day${days > 1 ? 's' : ''}</span>` : ''}${mine.length ? `<button class="inline-link rc-saved" data-action="trip-pick" data-id="${id}" data-key="saved">${icon('heart')}${mine.length} saved</button>` : ''}</p></div><div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div></div><div class="rc-places">${rcSorted(
+    psHere = typeof psDaysHere === 'function' && psDaysHere(),
+    // On the trip: where you have been, and where you are, stay in their place (src/longtrip.js).
+    stuck = ltStuck() || 0,
+    been = i < stuck - 1,
+    held = i < stuck;
+  return `${l ? `<div class="leg"><strong>${icon(l.night ? 'moon' : 'route')} ${esc(tvMode(C[S.trip[i - 1]], c))} ${l.minutes ? '· about ' + durationLabel(l.minutes) : ''}</strong>${intercityLink(C[S.trip[i - 1]], c, l)}${tvPickHtml(C[S.trip[i - 1]], c, 'route')}</div>` : ''}<article class="routecard${been ? ' been' : ''}"><div class="routecardtop"><div class="route-number">${been ? icon('check') : i + 1}</div>${photoTag(id)}<div class="routeinfo"><h3>${esc(c.name)}</h3><p>${psHere || been ? `<span>${days} day${days > 1 ? 's' : ''}</span>` : ''}${mine.length ? `<button class="inline-link rc-saved" data-action="trip-pick" data-id="${id}" data-key="saved">${icon('heart')}${mine.length} saved</button>` : ''}</p></div>${held ? '' : `<div class="reorder"><button data-action="move" data-id="${id}" data-dir="-1" aria-label="Move ${esc(c.name)} earlier" ${i === 0 || i === stuck ? 'disabled' : ''}>${icon('up')}</button><button data-action="move" data-id="${id}" data-dir="1" aria-label="Move ${esc(c.name)} later" ${i === S.trip.length - 1 ? 'disabled' : ''}>${icon('down')}</button><button data-action="trip-toggle" data-id="${id}" aria-label="Remove ${esc(c.name)} from trip">${icon('close')}</button></div>`}</div><div class="rc-places">${rcSorted(
     mine,
   )
     .map(
@@ -897,12 +942,12 @@ function tripCityCard(id, i) {
           .slice(0, 3)
           .map((p) => photoTag(p.id, '', true, true))
           .join('')}</i><span>${icon('heart')} Save the top 5</span></button>`
-  }</div>${m && !c.bestMonths.includes(m) && tlToday() < S.startDate ? `<details class="season-warning"><summary>${icon('sun')} ${new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' })} here: what to expect</summary><p>${esc(c.seasonNote)}</p></details>` : ''}${psHere ? '' : `<div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">${icon('minus')}</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">${icon('plus')}</button></div></div>`}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
+  }</div>${m && !c.bestMonths.includes(m) && tlToday() < S.startDate ? `<details class="season-warning"><summary>${icon('sun')} ${new Date(2000, m - 1, 1).toLocaleString('en', { month: 'long' })} here: what to expect</summary><p>${esc(c.seasonNote)}</p></details>` : ''}${psHere || been ? '' : `<div class="actions"><div class="stepper"><button data-action="days" data-id="${id}" data-dir="-1" aria-label="Fewer days in ${esc(c.name)}">${icon('minus')}</button><strong>${days} day${days > 1 ? 's' : ''}</strong><button data-action="days" data-id="${id}" data-dir="1" aria-label="More days in ${esc(c.name)}">${icon('plus')}</button></div></div>`}<details class="rc-more" data-keep="more-${id}"><summary>Hotel and extras</summary>${stayPanel(c, true)}<div class="budget-custom"><div class="field"><label>Hotel / person / night (${c.currency})</label><input type="number" min="0" data-lodging="${id}" value="${S.lodging[id] || 0}" aria-label="Hotel per person per night in ${esc(c.name)}"></div><div class="field"><label>Extras / person (${c.currency})</label><input type="number" min="0" data-extra="${id}" value="${S.extra[id] || 0}" aria-label="Extra excursion allowance in ${esc(c.name)}"></div></div></details></article>`;
 }
 // Before the trip the route comes first, then its days. On the trip it is the other way round:
 // what is left of the days, then the route and its settings, which are for changing the plan.
 function tripPlanTab(on = false) {
-  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${S.trip.map(tripCityCard).join('')}${btBackHtml()}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdAny() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
+  const route = `<div class="tripplan"><div class="tripmapwrap"><div id="trip-map" aria-label="Route map"></div><a class="btn light small tm-open" href="#/map/trip">${icon('map')} Open map</a></div><div class="tripcities">${ltTurnHtml() || ''}${ltRouteHtml() || ''}${btBackHtml()}<button class="selectcities" data-action="choose-cities">${icon('plus')} Add another city</button></div></div><details class="trip-settings" data-keep="settings"><summary>${icon('sliders')} Trip settings<small>${S.startDate ? `From ${esc(stDate(S.startDate, { day: 'numeric', month: 'short', year: 'numeric' }))}` : 'No dates yet'} · ${S.people} traveller${S.people > 1 ? 's' : ''}${S.kids ? ' · kids along' : ''}${S.gentle ? ' · gentle days' : ''}${S.chair ? ' · wheelchair' : ''}${S.work.on ? ' · work trip' : ''}${fdAny() ? ' · food card' : ''}</small></summary><div class="trip-controls"><div class="field"><label for="trip-date">Start date</label><input type="date" id="trip-date" value="${S.startDate}"></div><div class="field"><label for="trip-pace">Daily pace</label><select id="trip-pace">${[
       ['relaxed', 'Unhurried · aim for 5 hours'],
       ['balanced', 'Balanced · aim for 7 hours'],
       ['full', 'Full days · aim for 9 hours'],
@@ -910,7 +955,7 @@ function tripPlanTab(on = false) {
       .map(([v, l]) => `<option value="${v}" ${S.pace === v ? 'selected' : ''}>${l}</option>`)
       .join(
         '',
-      )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div><div class="field"><label for="trip-chair">Using a wheelchair</label><select id="trip-chair"><option value="">No</option><option value="1" ${S.chair ? 'selected' : ''}>Yes, step-free ways in</option></select></div>${S.trip.length ? `<div class="field"><span class="fd-set">Working there</span><button type="button" class="btn light small" data-action="bz-open">${icon('work')} ${S.work.on ? 'Change work hours' : 'Add work hours'}</button></div><div class="field"><span class="fd-set">Allergy or diet</span><button type="button" class="btn light small" data-action="fd-edit" data-id="${S.trip[0]}">${icon('food')} ${fdAny() ? 'Change food card' : 'Make a food card'}</button></div>` : ''}</div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details>`,
+      )}</select></div><div class="field smallfield"><label for="trip-people">Travellers</label><input type="number" id="trip-people" min="1" max="20" value="${S.people}"></div><div class="field"><label for="trip-kids">Kids along</label><select id="trip-kids">${KD_SET.map(([v, l]) => `<option value="${v}" ${S.kids === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="trip-gentle">Older or slower walkers</label><select id="trip-gentle"><option value="">No</option><option value="1" ${S.gentle ? 'selected' : ''}>Yes, gentle days</option></select></div><div class="field"><label for="trip-chair">Using a wheelchair</label><select id="trip-chair"><option value="">No</option><option value="1" ${S.chair ? 'selected' : ''}>Yes, step-free ways in</option></select></div>${S.trip.length ? `<div class="field"><span class="fd-set">Working there</span><button type="button" class="btn light small" data-action="bz-open">${icon('work')} ${S.work.on ? 'Change work hours' : 'Add work hours'}</button></div><div class="field"><span class="fd-set">Allergy or diet</span><button type="button" class="btn light small" data-action="fd-edit" data-id="${S.trip[0]}">${icon('food')} ${fdAny() ? 'Change food card' : 'Make a food card'}</button></div>` : ''}${ltFirmHtml('set') || ''}</div>${S.trip.length > 2 ? `<button class="btn light small" data-action="optimize">${icon('shuffle')} Suggest visit order</button>` : ''}</details>`,
     days = `<div class="plan-toolbar"><h2>Day by day</h2></div>${S.kids && !on ? `<p class="kd-pace">${icon('kids')}<span>${KD_PACE[S.kids]}</span></p>` : ''}${S.gentle && !on && typeof GN_PACE === 'string' ? `<p class="kd-pace">${icon('walk')}<span>${GN_PACE}</span></p>` : ''}${on ? '' : whPaceHtml() + fdPaceHtml() + bzPaceHtml()}<section id="day-plans">${dyCardHtml()}${buildDaysHtml()}</section>`;
   return on ? days + route : route + days;
 }
@@ -968,7 +1013,7 @@ function drawTrip() {
     fly = lmFlyHtml(dates),
     planning = plTripCardHtml() + psCardHtml() + tfCardHtml();
   $('#app').innerHTML =
-    `<div class="wrap trippage${on || fly ? ' on' : ''}">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover"><div class="tc-pics">${poTag(poOf(trip), 'land', photoTag(S.trip[0], '', false))}</div><div class="tc-foot">${landHtml(S.trip.map((id) => C[id].country))}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(listNames(S.trip.map((id) => shortName(C[id]))))}</h1><p>${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 || !cost.o ? `<small class="tc-each">${[S.people > 1 && 'each', !cost.o && '+ flights'].filter(Boolean).join(' ')}</small>` : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
+    `<div class="wrap trippage${on || fly ? ' on' : ''}">${bar}${trip.now === 'story' ? tpNextHtml(trip) : ''}<section class="tripcover"><div class="tc-pics">${poTag(poOf(trip), 'land', photoTag(S.trip[0], '', false))}</div><div class="tc-foot">${landHtml(S.trip.map((id) => C[id].country))}<div class="tc-copy"><span class="eyebrow">${esc(when)}</span><h1>${esc(ltName(S.trip) || listNames(S.trip.map((id) => shortName(C[id]))))}</h1><p>${ltName(S.trip) ? `${S.trip.length} cities · ` : ''}${days} days · ${S.people} traveller${S.people > 1 ? 's' : ''}</p></div><button class="tc-total" data-action="trip-tab" data-id="cost"><small>About</small><b>${cash(cost.est / S.people)}</b>${S.people > 1 || !cost.o ? `<small class="tc-each">${[S.people > 1 && 'each', !cost.o && '+ flights'].filter(Boolean).join(' ')}</small>` : ''}</button></div></section><div class="citytabs triptabs" role="tablist">${[
       ['plan', 'Route'],
       ...(plTabOn() ? [['together', 'Together']] : []),
       ['cost', 'Cost'],
@@ -980,8 +1025,9 @@ function drawTrip() {
       )
       .join(
         '',
-      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? rdCardHtml() + hsOfferHtml(dates) + mnTodayHtml() + planning : (fly || hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}</div>${footer()}</div>`;
-  if (hadDays) $$('.trippage details.daycard[open]').forEach((d) => d.removeAttribute('open'));
+      )}</div><div class="triptab">${tripTab === 'cost' ? mnTripHtml() + tripCostBar() + suCardHtml() + tripReceipt() : tripTab === 'share' ? tripShareTab() : tripTab === 'together' ? plTabHtml() : (on ? (ltOverHtml() || '') + rdCardHtml() + (ltClashHtml() || '') + (ltNextHtml() || '') + hsOfferHtml(dates) + mnTodayHtml() + planning : (fly || hsOfferHtml(dates) || kpOfferHtml(dates)) + planning + rdCardHtml() + mnTodayHtml() + twRowHtml(dates)) + tripPlanTab(on)}</div>${footer()}</div>`;
+  if (hadDays)
+    $$('.trippage details:is(.daycard, .lt-fold)[open]').forEach((d) => d.removeAttribute('open'));
   (keep || []).forEach((k) => $(`.trippage details[data-keep="${k}"]`)?.setAttribute('open', ''));
   if (tripTab === 'plan') {
     tripMapSoon();

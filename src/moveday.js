@@ -94,7 +94,8 @@ function tvBy(a, b) {
   // Where visitors don't drive themselves (Vietnam, India), the car comes with a driver.
   if (/^(car|drive|road)\b/i.test(mode)) return tvHired(a, b) ? 'van' : 'car';
   if (/ferry|boat/i.test(mode)) return 'ferry';
-  if (/bus|shuttle|overland/i.test(mode) && known) return 'bus';
+  if (/4x4/i.test(mode)) return 'van';
+  if (/bus|shuttle|overland/i.test(mode) && (known || mode === 'Bus')) return 'bus';
   // Nothing stored, and both ends are places you need a car for: a road trip.
   return !known && a.country === b.country && dvCar(a) === 2 && dvCar(b) === 2 ? 'car' : 'train';
 }
@@ -106,7 +107,7 @@ const tvMode = (a, b) => {
   const { mode, night } = leg(a, b),
     line = tvLeg(a, b)?.line;
   if (!night && line && (!legKnown(a, b) || /^(car|road)$/i.test(mode))) return line;
-  return tvBy(a, b) === 'van' ? 'Van or driver' : mode;
+  return tvBy(a, b) === 'van' && !/4x4/i.test(mode) ? 'Van or driver' : mode;
 };
 // Where the ride leaves from, and how early to be there when nothing better is known: boats board
 // before they go.
@@ -558,7 +559,7 @@ function tvDayHtml(a, b, date, today = false) {
 
 // Today on a travel day.
 function tvTodayHtml(a, b, date) {
-  return `<section class="lv-today tv-today" aria-label="Travel day">${btWindHtml(a, b, date)}${tvDayHtml(a, b, date, true)}</section>`;
+  return `<section class="lv-today tv-today" aria-label="Travel day">${ltStampHtml(a, b) || ''}${btWindHtml(a, b, date)}${tvDayHtml(a, b, date, true)}</section>`;
 }
 
 // The day before a move: where sending bags ahead works, today is the day to do it.
@@ -579,7 +580,8 @@ function tvReadyRow() {
     const to = d.to || d.night;
     if (!to) return;
     const l = tvLeg(d.city, to);
-    if (!l || l.seat === 'free') return;
+    // Seats past the fixed part of a loose trip can wait (src/longtrip.js).
+    if (!l || l.seat === 'free' || ltOpenStop(to.id)) return;
     let date = null;
     if (first) {
       const x = new Date(first + 'T12:00:00Z');

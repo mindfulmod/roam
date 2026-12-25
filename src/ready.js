@@ -19,6 +19,8 @@ const RD_DUE = {
   chairtrain: 90,
   chairways: 21,
   permit: 60,
+  onward: 14,
+  land: 75,
   back: 90,
   yfcard: 42,
   cover: 30,
@@ -248,7 +250,8 @@ function rdItems() {
   const senior = snReadyRow();
   if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
-  const beds = [...new Set(S.trip)].filter((id) => C[id]),
+  // On a trip left open, only as far as it is fixed (src/longtrip.js).
+  const beds = [...new Set(S.trip)].filter((id) => C[id] && !ltOpenStop(id)),
     booked = beds.filter((id) => tkBed(id));
   if (beds.length)
     add(
@@ -256,7 +259,9 @@ function rdItems() {
       'pin',
       'Places to sleep',
       booked.length === beds.length
-        ? 'Every city set'
+        ? ltLoose()
+          ? 'Every fixed stop set'
+          : 'Every city set'
         : `${booked.length} of ${beds.length} cities set`,
       `<ul class="rd-beds">${beds
         .map(
@@ -431,7 +436,7 @@ function rdItems() {
       (!r.warn && S.checklist.includes('rd-' + r.id)) ||
       (r.id === 'offline' && offReady()) ||
       (r.id === 'pack' && pkDone()) ||
-      (r.id === 'stays' && r.short === 'Every city set'),
+      (r.id === 'stays' && /^Every/.test(r.short)),
   }));
 }
 
@@ -877,10 +882,8 @@ function rdShowStay(cid) {
 function rdOpenDay(n) {
   const d = $(`.trippage details[data-keep="day-${n}"]`);
   if (!d) return;
-  // A day behind you sits in the fold above today's.
-  const gone = d.closest('.days-gone');
-  if (gone) gone.open = true;
-  d.open = true;
+  // A day behind you sits in the fold above today's, one of a long trip in its city's.
+  for (let x = d; x; x = x.parentElement.closest('details')) x.open = true;
   d.scrollIntoView({
     block: 'start',
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',

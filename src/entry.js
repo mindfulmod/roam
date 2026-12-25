@@ -132,7 +132,7 @@ function entryHtml(c) {
   tiles.push(...enForms(e).map((f) => enFormTile(f)));
   tiles.push(enCarryTile(e));
   const soon = e.soon && EN_SOON[e.soon];
-  const fever = EN_YF[e.yf] || enFever().find((x) => x.name === c.country)?.why;
+  const fever = enFever().find((x) => x.name === c.country)?.why || EN_YF[e.yf];
   const lines = [
     ours && e.back && enBackOn(e.back) && enBackHtml(e.back),
     fever && `<p class="en-note">${icon('health')}<span>${esc(fever)}</span></p>`,
@@ -166,17 +166,22 @@ function enFever(list = enTripCountries()) {
   for (const x of list) {
     const { yf } = x.e;
     if (!yf) continue;
-    if (EN_YF[yf]) {
+    // Colombia can ask anyone, and does ask those who come from Brazil (yfFrom).
+    const of = x.e.yfFrom || yf,
+      from =
+        EN_YF[yf] && !x.e.yfFrom
+          ? []
+          : list.filter(
+              (r) =>
+                r.e.yfRisk &&
+                r.name !== x.name &&
+                r.first < x.last &&
+                (!Array.isArray(of) || of.includes(r.name)),
+            );
+    if (EN_YF[yf] && !from.length) {
       out.push({ name: x.name, why: EN_YF[yf], all: yf === 'all' });
       continue;
     }
-    const from = list.filter(
-      (r) =>
-        r.e.yfRisk &&
-        r.name !== x.name &&
-        r.first < x.last &&
-        (!Array.isArray(yf) || yf.includes(r.name)),
-    );
     if (from.length)
       out.push({
         name: x.name,
@@ -358,7 +363,7 @@ function enReadyRows() {
     ),
     ...long.map(
       (x) =>
-        `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed${x.zone ? ' in all of them together' : ''}.</span></p>`,
+        `<p class="en-warn">${icon('info')}<span>${esc(x.name)}: ${x.days} days planned, ${x.e.days} allowed${x.zone ? ' in all of them together' : ''}.${x.e.ext ? ` ${esc(x.e.ext)}` : ''}</span></p>`,
     ),
     ...soon.map(
       (s) =>
@@ -423,6 +428,8 @@ function enReadyRows() {
       more: enCoverHtml(k, [land?.to, land?.city].find((c) => c?.country === x.name)?.id),
     });
   }
+  // A ticket out for an open plan, and what a land border adds (src/longtrip.js).
+  if (ours) rows.push(...ltEntryRows(list));
   // Yellow fever card: the vaccine has to be 10 days old, so it comes up with the clinic.
   const fever = enFever(list),
     must = fever.filter((x) => x.all);

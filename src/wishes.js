@@ -416,11 +416,23 @@ function searchAsk(q) {
     () => (out.cool = true),
   );
   take(/ (?:warm|warmer|hot|sunny|sunshine) /g, () => (out.warm = true));
-  take(/ (?:[2-9]|two|three|four) weeks? | fortnight | (?:a|one|1) month /, () => (out.days = 14));
+  // "Three months", "90 days", "12 weeks", "a gap year": the lengths a long route is written for.
+  const long = (n) => {
+    out.days = CN_LONG.map(([d]) => d).reduce((a, b) =>
+      Math.abs(b - n) < Math.abs(a - n) ? b : a,
+    );
+  };
+  take(new RegExp(` (\\d{1,2}|${ASK_NUM.slice(1).join('|')}) (weeks|months) `), (_, a, w) => {
+    const n = (Number(a) || ASK_NUM.indexOf(a) + 1) * (w === 'months' ? 30 : 7);
+    n < 25 ? (out.days = 14) : long(n);
+  });
+  take(/ fortnight /, () => (out.days = 14));
+  take(/ (?:a|one|1) month /, () => long(30));
   take(/ (?:long )?weekend | short (?:trip|break) /, () => (out.days = 3));
   take(/ (?:a )?few days /, () => (out.days = 5));
   take(/ (?:a|one|1) week /, () => (out.days = 7));
-  take(/ (\d{1,2}) (?:days?|nights?) /, (_, n) => {
+  take(/ (\d{1,3}) (?:days?|nights?) /, (_, n) => {
+    if (n >= 25) return long(n);
     out.days = CHOOSE_DAYS.map(([d]) => d).reduce((a, b) =>
       Math.abs(b - n) < Math.abs(a - n) ? b : a,
     );
@@ -475,6 +487,8 @@ function searchAsk(q) {
   }
   // "beach thailand" asks for places in it, which the place search answers.
   if (out.country && things) out.within = true;
+  // Weeks on end only where a route is written for it; elsewhere two weeks is the longest there is.
+  if (out.days > 14 && !cnLens(out.country).some(([d]) => d === out.days)) out.days = 14;
   if (out.country === 'United States' && out.ideas.includes('road'))
     out.country = 'American Southwest';
   const rest = t.replace(ASK_FILL, ' ').trim();
@@ -489,7 +503,7 @@ function searchAsk(q) {
   return rest || !said ? null : out;
 }
 function askRow(ask) {
-  const len = CHOOSE_DAYS.find(([d]) => d === ask.days)?.[1].toLowerCase();
+  const len = [...CHOOSE_DAYS, ...CN_LONG].find(([d]) => d === ask.days)?.[1].toLowerCase();
   if (ask.surprise)
     return {
       kind: 'ask',
