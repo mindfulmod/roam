@@ -304,7 +304,7 @@ function wnRoadHtml(c, d, date, eve = false) {
   const p = !d?.to && wnRoads(c, date) && wnAway(c, d);
   if (!p) return '';
   const swap = !eve && wnSwapDay(c, date);
-  return `<div class="rd-line wn-road">${icon('car')}<span><b>${eve ? 'Tomorrow: check the roads' : 'Check the roads first'}</b><small>They can close with little warning</small><span class="wn-links">${external(c.wx.roads[1], `${esc(c.wx.roads[0])} ↗`)}${c.wx.warn ? external(c.wx.warn[1], 'Alerts ↗') : ''}${swap ? `<button type="button" class="inline-link" data-action="wn-swap" data-id="${c.id}" data-n="${swap[0]}" data-key="${swap[1]}">Swap with ${esc(lnDay(swap[2]))}</button>` : ''}</span></span></div>`;
+  return `<div class="rd-line wn-road">${icon('car')}<span><b>${eve ? 'Tomorrow: check the roads' : 'Check the roads first'}</b><small>They can close with little warning</small><span class="wn-links">${external(c.wx.roads[1], `${esc(c.wx.roads[0])} ↗`)}${c.wx.warn ? external(c.wx.warn[1], 'Alerts ↗') : ''}${swap ? `<button type="button" class="inline-link" data-action="wn-swap" data-id="${c.id}" data-n="${swap[0]}" data-key="${swap[1]}">Swap with ${esc(lnDay(swap[2]).replace(/^T(?=o)/, 't'))}</button>` : ''}</span></span></div>`;
 }
 
 // ---------------------------------------------------------------- a rental car of your own

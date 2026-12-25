@@ -202,8 +202,9 @@ function brHtml(e, today) {
         ? `${left} thing${left > 1 ? 's' : ''}`
         : `${left} to check`
       : 'All set';
-  // Asked "Been here yet?", the first thing is the answer: the list waits folded.
-  const open = missing || brAdding || (left && !e.asks);
+  // Asked "Been here yet?", the first thing is the answer: the list waits folded. The same once
+  // the stop has most likely begun.
+  const open = missing || brAdding || (left && !e.asks && !e.begun);
   return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${open ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${all ? `<div class="br-foot">${add}${all}</div>` : add}</details>`;
 }
 function brMark(day, id, s, more = {}) {

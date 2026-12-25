@@ -154,3 +154,62 @@ test('on a 320 px phone names stay whole and clear of the buttons', async () => 
   assert.deepEqual(cut, []);
   await done(p);
 });
+
+const JAPAN = {
+  trip: ['tokyo', 'kyoto'],
+  days: { tokyo: 4, kyoto: 5 },
+  startDate: '2027-07-10',
+  people: 4,
+  checklist: ['pl-days'],
+  budget,
+};
+const ICELAND = {
+  trip: ['reykjavik', 'tromso'],
+  days: { reykjavik: 4, tromso: 4 },
+  startDate: '2027-02-12',
+  people: 2,
+  checklist: ['pl-days'],
+  budget,
+};
+
+test('Today says a sight once, and nothing whose hour has gone', async () => {
+  const p = await phone('2027-07-16T08:30:00+09:00', JAPAN, 'Asia/Tokyo');
+  const now = await p.innerText('.rd-now');
+  assert.match(now, /A real climb/);
+  assert.equal(now.match(/Fushimi Inari/g).length, 1);
+  assert.doesNotMatch(now, /before\s8\sam/);
+  assert.equal(await count(p, '.rd-now .ez-easy'), 0);
+  assert.equal(await count(p, '.rd-more .ez-easy'), 1);
+  // Under way, the route no longer explains the month you are in.
+  assert.equal(await count(p, '.season-warning'), 0);
+  await done(p);
+});
+
+test('a day with one stop is named by it, and a long day out folds what to bring', async () => {
+  const p = await phone('2027-02-14T07:30:00Z', ICELAND, 'Atlantic/Reykjavik');
+  assert.equal(await p.innerText('.daycard[data-keep="day-3"] .day-peek'), 'Golden Circle');
+  assert.equal(await count(p, '.br[open]'), 1);
+  // The body clock leads for two days, then waits.
+  assert.equal(await count(p, '.rd-now .jl-today'), 0);
+  await done(p);
+  const late = await phone('2027-02-14T18:00:00Z', ICELAND, 'Atlantic/Reykjavik');
+  assert.equal(await count(late, '.br'), 1);
+  assert.equal(await count(late, '.br[open]'), 0);
+  await done(late);
+});
+
+test('Practical: the festival on your dates, and no fact twice', async () => {
+  const p = await phone('2027-07-01T10:00:00+09:00', JAPAN, 'Asia/Tokyo');
+  const board = async (id) => {
+    await p.evaluate((x) => (location.hash = `#/city/${x}?tab=arrival`), id);
+    await p.waitForSelector('#pr-money', { state: 'attached' });
+    await drawn(p);
+    return p.locator('.practical, main').first().innerText();
+  };
+  await board('kyoto');
+  assert.match(await p.textContent('#pr-events'), /Gion Matsuri/);
+  const paris = await board('paris');
+  assert.match(paris, /Know first[\s\S]*Pickpockets: high/);
+  assert.doesNotMatch(await p.textContent('#pr-guide .pr-line'), /Pickpockets/);
+  await done(p);
+});

@@ -134,6 +134,7 @@ function ezWalk(c, items) {
   }
   return km;
 }
+// Leading, it says only what today asks; the switch itself waits in More.
 function ezTodayHtml(c, items) {
   if (!items?.length) return '';
   // With a wheelchair the way in and the ride matter, not the climb (src/chair.js).
@@ -153,7 +154,7 @@ function ezTodayHtml(c, items) {
     km >= 1 || easy
       ? `<p class="rd-line ez-walk">${icon('walk')}<span>${k} on foot between stops${easy ? ' · going easy' : ''}</span></p>`
       : '';
-  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${S.gentle && easy ? '' : ezSwitch(' small')}</div>`;
+  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items, !climbs.length)}</div>`;
 }
 // Should Today lead with it: a climb or a long walk in the morning, or every morning when going easy.
 function ezTodayNow(c, items, am) {
@@ -190,7 +191,7 @@ function ezRestPick(c, items) {
   return { p: best, near, min: nnWalk(hav(near, best)) };
 }
 const ezCafes = (p) => `https://www.google.com/maps/search/cafe/@${p.lat},${p.lon},17z`;
-function ezRestHtml(c, items) {
+function ezRestHtml(c, items, named = false) {
   if (!items?.length || items.length < 2 || !ezHeavy(c, items)) return '';
   const r = ezRestPick(c, items);
   if (r)
@@ -198,7 +199,7 @@ function ezRestHtml(c, items) {
   // None of our places is close: a short pause after the middle stop, cafés there in Maps.
   const at = items[Math.floor((items.length - 1) / 2)];
   if (!Number.isFinite(at?.lat)) return '';
-  return `<a class="ez-rest" href="${esc(ezCafes(at))}" target="_blank" rel="noopener noreferrer"><span class="ez-rpic ez-bench" aria-hidden="true">${icon('bench')}</span><span><small>A sit-down on the way</small><b>After ${esc(at.name)}</b><small>Cafés nearby ↗</small></span></a>`;
+  return `<a class="ez-rest" href="${esc(ezCafes(at))}" target="_blank" rel="noopener noreferrer"><span class="ez-rpic ez-bench" aria-hidden="true">${icon('bench')}</span><span><small>A sit-down on the way</small><b>Cafés nearby ↗</b>${named ? `<small>After ${esc(at.name)}</small>` : ''}</span></a>`;
 }
 
 document.addEventListener('click', (e) => {
