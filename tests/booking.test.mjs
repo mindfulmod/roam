@@ -203,7 +203,7 @@ async function trip(state = STATE) {
   await page.clock.install({ time: new Date('2027-04-01T10:00:00+02:00') });
   await page.reload();
   await page.waitForFunction(
-    () => typeof cfRead === 'function' && document.querySelector('.rd-card'),
+    () => typeof ownDone !== 'undefined' && ownDone && document.querySelector('.rd-card'),
   );
   await page.evaluate(() => loadCities(S.trip));
   return page;
