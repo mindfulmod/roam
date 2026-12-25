@@ -487,7 +487,7 @@ function geBoxInner(plan) {
         !i.secret,
     );
   const split = splHtml(plan);
-  return `${cgTodayHtml(plan)}${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
+  return `${cgTodayHtml(plan)}${muTodayHtml(plan)}${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
     split
       ? split
       : m
@@ -516,8 +516,8 @@ function geRefresh() {
 }
 function geRedrawSheet() {
   const s = $('.ge-sheet');
-  // Your days (src/comego.js) is a sheet of its own.
-  if (!s || s.matches('.cg-sheet')) return;
+  // Your days and what you tell the group are sheets of their own.
+  if (!s || s.matches('.cg-sheet, .gk-sheet, .mu-sheet')) return;
   const typed = $$('.ge-sheet input').map((e) => [e.id || e.name, e.value]);
   s.outerHTML = geOpen === 'money' ? geMoneySheet() : geMeetSheet();
   for (const [k, v] of typed) {

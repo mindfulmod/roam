@@ -250,3 +250,7 @@
 .pl-faces.crowd {
   flex-wrap: wrap;
 }
+.cg-when .mu-via {
+  grid-column: 1 / -1;
+  margin: 0;
+}

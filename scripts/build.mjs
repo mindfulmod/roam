@@ -1039,6 +1039,8 @@ const CSS_FILES = [
   ['src/groupease.css', 'late'],
   ['src/split.css', 'town'],
   ['src/comego.css', 'late'],
+  ['src/meetup.css', 'late'],
+  ['src/meetupsheet.css', 'tap'],
   ['src/tells.css', 'late'],
   ['src/motion.css', false],
   ['src/look.css', false],

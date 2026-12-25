@@ -129,7 +129,9 @@ test('the day before you join, then the day itself', async () => {
   await e.reload();
   await drawn(e);
   await has(e, '#nu', /You get to Mexico City.*3:20 pm/);
-  await has(e, '.rd-today', /The others today/);
+  // Elena's own first day holds what is left of it, and says nothing about the others' morning.
+  assert.ok(await e.evaluate(() => rdDayList()[2].day.edge.from > 15.4));
+  assert.doesNotMatch(await text(e, '.rd-today'), /The others today/);
   // Energy is for those who are there the whole day.
   assert.equal(Boolean(await e.$('[data-action="ge-energy"]')), false);
   assert.deepEqual(e.errors, []);
