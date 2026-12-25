@@ -14,7 +14,10 @@ const asEnd = (p) =>
   p.startDate
     ? tpShift(
         p.startDate,
-        p.trip.reduce((n, id) => n + (p.days[id] || C[id].days), 0) + p.trip.length - 2,
+        p.trip.reduce((n, id) => n + (p.days[id] || C[id].days), 0) +
+          p.trip.length -
+          2 +
+          (backOf(p) ? 2 : 0),
       )
     : '';
 // Everything a change of plan touches, for Undo.
@@ -103,6 +106,7 @@ function asDays(p) {
     for (let n = (p.days[id] || C[id].days) + (i ? 1 : 0); d && n > 0; n--, d = tpShift(d, 1))
       out.push([d, id]);
   });
+  for (let n = backOf(p) ? 2 : 0; d && n > 0; n--, d = tpShift(d, 1)) out.push([d, p.back]);
   return out;
 }
 

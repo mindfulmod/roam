@@ -146,6 +146,7 @@ export const FEATURE_FILES = [
   'src/leave.js',
   'src/edges.js',
   'src/moveday.js',
+  'src/boats.js',
   'src/roads.js',
   'src/fly.js',
   'src/delay.js',
@@ -221,6 +222,7 @@ export const CORE_FILES = [
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
   'src/again.js',

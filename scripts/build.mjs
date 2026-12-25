@@ -1109,6 +1109,7 @@ const CSS_FILES = [
   ['src/works.css', false],
   ['src/leave.css', 'town'],
   ['src/moveday.css', 'town'],
+  ['src/boats.css', 'town'],
   ['src/fly.css', 'town'],
   ['src/delay.css', 'town'],
   ['src/saved.css', 'own'],

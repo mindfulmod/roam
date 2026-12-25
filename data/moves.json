@@ -96,6 +96,12 @@
       "out": 12,
       "in": 14,
       "keep": "Most stays keep bags free, before and after"
+    },
+    "Greece": {
+      "out": 11,
+      "in": 15,
+      "keep": "Most stays keep bags before check-in and after check-out",
+      "lockerNote": "Ask a luggage office by the port; storage apps cover Athens"
     }
   },
   "cities": {
@@ -1935,6 +1941,479 @@
       },
       "tip": "Two leave in the morning and take all day. The night train saves the day.",
       "url": "https://www.vietnamtourism.com/en/transport/ninh-binh-hue-train"
+    },
+    "athens|mykonos": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "athens": "Piraeus port",
+        "mykonos": "New Port, Tourlos"
+      },
+      "min": [155, 350],
+      "cost": [44, 90],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "athens": 45,
+        "mykonos": 20
+      },
+      "tip": "Cyclades boats mostly leave from gates E6 and E7. The gate can change: check the ticket and the boards.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "athens": [
+          ["07:00", 170, "Seajets", "2027-04-23", "2027-05-23"],
+          ["07:00", 155, "Seajets", "2027-05-24", "2027-09-26"],
+          ["07:00", 170, "Seajets", "2027-09-27", "2027-10-17"],
+          ["07:30", 350, "Blue Star", "2027-05-03", "2027-10-31"],
+          ["09:30", 170, "Seajets", "2027-04-23", "2027-10-20"],
+          ["15:00", 175, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "mykonos": [
+          ["12:35", 170, "Seajets", "2027-06-18", "2027-09-13"],
+          ["12:55", 165, "Seajets", "2027-06-01", "2027-06-17"],
+          ["12:55", 165, "Seajets", "2027-09-14", "2027-10-21"],
+          ["14:15", 345, "Blue Star", "2027-05-03", "2027-10-31"],
+          ["15:00", 170, "Seajets", "2027-09-27", "2027-10-15"],
+          ["15:45", 165, "Seajets", "2027-05-24", "2027-09-26"]
+        ]
+      },
+      "url": {
+        "athens": "https://www.gtp.gr/ferries/piraeusport/tourlosport",
+        "mykonos": "https://www.gtp.gr/ferries/tourlosport/piraeusport"
+      }
+    },
+    "athens|naxos": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "athens": "Piraeus port",
+        "naxos": "Naxos port"
+      },
+      "min": [205, 330],
+      "cost": [42, 88],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "athens": 45,
+        "naxos": 15
+      },
+      "tip": "Cyclades boats mostly leave from gates E6 and E7. The gate can change: check the ticket and the boards.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "athens": [
+          ["06:45", 320, "Blue Star", "2027-06-01", "2027-09-12"],
+          ["07:00", 205, "Seajets", "2027-04-23", "2027-10-17"],
+          ["07:25", 320, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["07:25", 305, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["07:25", 320, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["09:30", 260, "Seajets", "2027-04-23", "2027-10-20"],
+          ["15:00", 265, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "naxos": [
+          ["09:30", 330, "Blue Star", "2027-07-02", "2027-09-05"],
+          ["09:55", 230, "Seajets", "2027-06-05", "2027-10-04"],
+          ["11:10", 255, "Seajets", "2027-06-18", "2027-09-13"],
+          ["11:15", 265, "Seajets", "2027-06-01", "2027-06-17"],
+          ["11:15", 265, "Seajets", "2027-09-14", "2027-10-21"],
+          ["14:10", 220, "Seajets", "2027-04-23", "2027-05-23"],
+          ["14:10", 220, "Seajets", "2027-09-27", "2027-10-15"],
+          ["14:55", 215, "Seajets", "2027-05-24", "2027-09-26"],
+          ["18:00", 320, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["18:00", 315, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["18:00", 320, "Blue Star", "2027-09-13", "2027-10-30"]
+        ]
+      },
+      "url": {
+        "athens": "https://www.gtp.gr/ferries/piraeusport/naxosport",
+        "naxos": "https://www.gtp.gr/ferries/naxosport/piraeusport"
+      }
+    },
+    "athens|paros": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "athens": "Piraeus port",
+        "paros": "Parikia port"
+      },
+      "min": [190, 275],
+      "cost": [41.5, 71],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "athens": 45,
+        "paros": 15
+      },
+      "tip": "Cyclades boats mostly leave from gates E6 and E7. The gate can change: check the ticket and the boards.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "athens": [
+          ["06:45", 275, "Blue Star", "2027-06-01", "2027-09-12"],
+          ["07:25", 270, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["07:25", 260, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["07:25", 270, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["09:30", 235, "Seajets", "2027-04-23", "2027-10-20"],
+          ["15:00", 240, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "paros": [
+          ["10:35", 190, "Seajets", "2027-06-05", "2027-10-04"],
+          ["10:45", 255, "Blue Star", "2027-07-02", "2027-09-05"],
+          ["11:45", 220, "Seajets", "2027-06-18", "2027-09-13"],
+          ["12:00", 220, "Seajets", "2027-06-01", "2027-06-17"],
+          ["12:00", 220, "Seajets", "2027-09-14", "2027-10-21"],
+          ["19:15", 245, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["19:15", 240, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["19:15", 245, "Blue Star", "2027-09-13", "2027-10-30"]
+        ]
+      },
+      "url": {
+        "athens": "https://www.gtp.gr/ferries/piraeusport/parosport",
+        "paros": "https://www.gtp.gr/ferries/parosport/piraeusport"
+      }
+    },
+    "athens|santorini": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "athens": "Piraeus port",
+        "santorini": "Athinios port"
+      },
+      "min": [265, 485],
+      "cost": [41, 90],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "athens": 45,
+        "santorini": 30
+      },
+      "tip": "Cyclades boats mostly leave from gates E6 and E7. The gate can change: check the ticket and the boards.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "athens": [
+          ["07:00", 295, "Seajets", "2027-04-23", "2027-10-17"],
+          ["07:25", 485, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["07:25", 445, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["07:25", 485, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["08:40", 265, "Seajets", "2027-05-24", "2027-09-26"],
+          ["09:30", 340, "Seajets", "2027-04-23", "2027-10-20"],
+          ["15:00", 370, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "santorini": [
+          ["08:10", 335, "Seajets", "2027-06-05", "2027-10-04"],
+          ["09:50", 350, "Seajets", "2027-06-01", "2027-06-17"],
+          ["09:50", 335, "Seajets", "2027-06-18", "2027-09-13"],
+          ["09:50", 350, "Seajets", "2027-09-14", "2027-10-21"],
+          ["12:15", 320, "Seajets", "2027-05-24", "2027-09-26"],
+          ["13:15", 315, "Seajets", "2027-05-24", "2027-09-26"],
+          ["15:30", 470, "Blue Star", "2027-05-04", "2027-06-26", [1, 3, 5, 6]],
+          ["15:30", 465, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["15:30", 470, "Blue Star", "2027-09-13", "2027-10-31", [1, 3, 5, 6]],
+          ["15:45", 455, "Blue Star", "2027-05-04", "2027-06-26", [0, 2, 4]],
+          ["15:45", 455, "Blue Star", "2027-09-13", "2027-10-31", [0, 2, 4]]
+        ]
+      },
+      "url": {
+        "athens": "https://www.gtp.gr/ferries/piraeusport/santoriniport",
+        "santorini": "https://www.gtp.gr/ferries/santoriniport/piraeusport"
+      }
+    },
+    "heraklion|santorini": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "heraklion": "Heraklion port",
+        "santorini": "Athinios port"
+      },
+      "min": [100, 100],
+      "cost": [15, 100],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "heraklion": 20,
+        "santorini": 30
+      },
+      "tip": "Fast boats run April to October. Slow ones go a few times a week the rest of the year.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "heraklion": [["08:00", 100, "Seajets", "2027-04-03", "2027-10-26"]],
+        "santorini": [["15:45", 100, "Seajets", "2027-04-02", "2027-10-21"]]
+      },
+      "url": {
+        "heraklion": "https://www.gtp.gr/ferries/heraklioport/santoriniport",
+        "santorini": "https://www.gtp.gr/ferries/santoriniport/heraklioport"
+      }
+    },
+    "mykonos|naxos": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "mykonos": "New Port, Tourlos",
+        "naxos": "Naxos port"
+      },
+      "min": [35, 90],
+      "cost": [25, 57.7],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "mykonos": 20,
+        "naxos": 15
+      },
+      "tip": "Boats use the New Port at Tourlos. The SeaBus takes about 10 minutes to town.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "season": ["03-21", "10-31"],
+      "sail": {
+        "mykonos": [
+          ["09:50", 45, "Seajets", "2027-04-23", "2027-10-17"],
+          ["11:40", 50, "Seajets", "2027-06-01", "2027-09-27"],
+          ["16:55", 45, "Seajets", "2027-05-17", "2027-09-26"],
+          ["18:05", 90, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "naxos": [
+          ["10:20", 35, "Seajets", "2027-05-17", "2027-09-26"],
+          ["11:10", 70, "Seajets", "2027-06-18", "2027-09-13"],
+          ["14:55", 35, "Seajets", "2027-05-24", "2027-09-26"],
+          ["15:45", 40, "Seajets", "2027-06-01", "2027-09-27"]
+        ]
+      },
+      "url": {
+        "mykonos": "https://www.gtp.gr/ferries/tourlosport/naxosport",
+        "naxos": "https://www.gtp.gr/ferries/naxosport/tourlosport"
+      }
+    },
+    "mykonos|paros": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "mykonos": "New Port, Tourlos",
+        "paros": "Parikia port"
+      },
+      "min": [35, 75],
+      "cost": [30, 59.7],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "mykonos": 20,
+        "paros": 15
+      },
+      "tip": "Boats use the New Port at Tourlos. The SeaBus takes about 10 minutes to town.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "season": ["03-21", "10-31"],
+      "sail": {
+        "mykonos": [
+          ["09:40", 45, "Seajets", "2027-06-14", "2027-09-26"],
+          ["12:25", 45, "Seajets", "2027-06-01", "2027-06-16"],
+          ["12:25", 45, "Seajets", "2027-09-14", "2027-10-20"],
+          ["12:35", 35, "Seajets", "2027-06-17", "2027-09-13"],
+          ["16:55", 75, "Seajets", "2027-05-17", "2027-09-26"],
+          ["18:05", 45, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "paros": [
+          ["08:20", 45, "Seajets", "2027-06-14", "2027-09-26"],
+          ["09:40", 75, "Seajets", "2027-05-17", "2027-09-26"],
+          ["11:45", 35, "Seajets", "2027-06-18", "2027-09-13"],
+          ["12:00", 40, "Seajets", "2027-06-01", "2027-06-17"],
+          ["12:00", 40, "Seajets", "2027-09-14", "2027-10-21"]
+        ]
+      },
+      "url": {
+        "mykonos": "https://www.gtp.gr/ferries/tourlosport/parosport",
+        "paros": "https://www.gtp.gr/ferries/parosport/tourlosport"
+      }
+    },
+    "mykonos|santorini": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "mykonos": "New Port, Tourlos",
+        "santorini": "Athinios port"
+      },
+      "min": [125, 185],
+      "cost": [38, 97],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "mykonos": 20,
+        "santorini": 30
+      },
+      "tip": "Boats use the New Port at Tourlos. The SeaBus takes about 10 minutes to town.",
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "season": ["03-21", "10-31"],
+      "sail": {
+        "mykonos": [
+          ["09:40", 150, "Seajets", "2027-06-14", "2027-09-26"],
+          ["09:50", 125, "Seajets", "2027-04-23", "2027-10-17"],
+          ["12:25", 165, "Seajets", "2027-06-01", "2027-06-16"],
+          ["12:25", 165, "Seajets", "2027-09-14", "2027-10-20"],
+          ["12:35", 150, "Seajets", "2027-06-17", "2027-09-13"],
+          ["18:05", 185, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "santorini": [
+          ["06:15", 170, "Seajets", "2027-06-14", "2027-09-26"],
+          ["09:50", 170, "Seajets", "2027-06-01", "2027-10-21"],
+          ["13:15", 135, "Seajets", "2027-05-24", "2027-09-26"]
+        ]
+      },
+      "url": {
+        "mykonos": "https://www.gtp.gr/ferries/tourlosport/santoriniport",
+        "santorini": "https://www.gtp.gr/ferries/santoriniport/tourlosport"
+      }
+    },
+    "naxos|paros": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "naxos": "Naxos port",
+        "paros": "Parikia port"
+      },
+      "min": [25, 50],
+      "cost": [5.5, 32.9],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "naxos": 15,
+        "paros": 15
+      },
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "naxos": [
+          ["09:30", 50, "Blue Star", "2027-07-02", "2027-09-05"],
+          ["09:55", 30, "Seajets", "2027-06-05", "2027-10-04"],
+          ["11:10", 25, "Seajets", "2027-06-18", "2027-09-13"],
+          ["11:15", 30, "Seajets", "2027-06-01", "2027-06-17"],
+          ["11:15", 30, "Seajets", "2027-09-14", "2027-10-21"],
+          ["17:40", 30, "Seajets", "2027-05-17", "2027-09-26"],
+          ["18:00", 45, "Blue Star", "2027-05-04", "2027-10-30"]
+        ],
+        "paros": [
+          ["09:40", 25, "Seajets", "2027-05-17", "2027-09-26"],
+          ["11:10", 45, "Blue Star", "2027-06-01", "2027-09-12", [0, 2, 4]],
+          ["11:20", 45, "Blue Star", "2027-06-01", "2027-09-12", [1, 3, 5, 6]],
+          ["11:45", 45, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["11:55", 50, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["11:55", 50, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["13:25", 25, "Seajets", "2027-06-01", "2027-10-20"],
+          ["19:00", 25, "Seajets", "2027-06-04", "2027-10-03"]
+        ]
+      },
+      "url": {
+        "naxos": "https://www.gtp.gr/ferries/naxosport/parosport",
+        "paros": "https://www.gtp.gr/ferries/parosport/naxosport"
+      }
+    },
+    "naxos|santorini": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "naxos": "Naxos port",
+        "santorini": "Athinios port"
+      },
+      "min": [70, 150],
+      "cost": [31, 68.7],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "naxos": 15,
+        "santorini": 30
+      },
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "naxos": [
+          ["10:35", 80, "Seajets", "2027-04-23", "2027-10-17"],
+          ["12:50", 120, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["13:00", 150, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["13:00", 150, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["14:00", 70, "Seajets", "2027-06-01", "2027-10-20"],
+          ["19:35", 95, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "santorini": [
+          ["08:10", 90, "Seajets", "2027-06-05", "2027-10-04"],
+          ["09:50", 75, "Seajets", "2027-06-01", "2027-10-21"],
+          ["13:15", 90, "Seajets", "2027-05-24", "2027-09-26"],
+          ["15:30", 135, "Blue Star", "2027-05-04", "2027-06-26", [1, 3, 5, 6]],
+          ["15:30", 120, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["15:30", 135, "Blue Star", "2027-09-13", "2027-10-31", [1, 3, 5, 6]],
+          ["15:45", 120, "Blue Star", "2027-05-04", "2027-06-26", [0, 2, 4]],
+          ["15:45", 120, "Blue Star", "2027-09-13", "2027-10-31", [0, 2, 4]]
+        ]
+      },
+      "url": {
+        "naxos": "https://www.gtp.gr/ferries/naxosport/santoriniport",
+        "santorini": "https://www.gtp.gr/ferries/santoriniport/naxosport"
+      }
+    },
+    "paros|santorini": {
+      "by": "ferry",
+      "line": "Ferry",
+      "at": {
+        "paros": "Parikia port",
+        "santorini": "Athinios port"
+      },
+      "min": [95, 215],
+      "cost": [33, 59.7],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "gate": 60,
+      "ride": {
+        "paros": 15,
+        "santorini": 30
+      },
+      "rule": "You carry your own bags on. Racks are by the car deck; keep passports and money with you.",
+      "sail": {
+        "paros": [
+          ["10:35", 95, "Seajets", "2027-06-14", "2027-09-26"],
+          ["11:45", 185, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["11:55", 215, "Blue Star", "2027-05-04", "2027-06-26"],
+          ["11:55", 215, "Blue Star", "2027-09-13", "2027-10-31"],
+          ["13:25", 105, "Seajets", "2027-06-01", "2027-10-20"],
+          ["19:00", 130, "Seajets", "2027-06-04", "2027-10-03"]
+        ],
+        "santorini": [
+          ["06:15", 110, "Seajets", "2027-06-14", "2027-09-26"],
+          ["08:10", 135, "Seajets", "2027-06-05", "2027-10-04"],
+          ["09:50", 115, "Seajets", "2027-06-01", "2027-10-21"],
+          ["14:10", 105, "Seajets", "2027-06-14", "2027-09-26"],
+          ["15:30", 200, "Blue Star", "2027-05-04", "2027-06-26", [1, 3, 5, 6]],
+          ["15:30", 195, "Blue Star", "2027-06-27", "2027-09-12"],
+          ["15:30", 200, "Blue Star", "2027-09-13", "2027-10-31", [1, 3, 5, 6]],
+          ["15:45", 200, "Blue Star", "2027-05-04", "2027-06-26", [0, 2, 4]],
+          ["15:45", 200, "Blue Star", "2027-09-13", "2027-10-31", [0, 2, 4]]
+        ]
+      },
+      "url": {
+        "paros": "https://www.gtp.gr/ferries/parosport/santoriniport",
+        "santorini": "https://www.gtp.gr/ferries/santoriniport/parosport"
+      }
     }
   },
   "nights": {
@@ -2777,6 +3256,26 @@
       "url": "https://ekitan.com/en/article/sunrise-seto",
       "rough": true,
       "tip": "Change at Okayama about 6:30 am. Private rooms sell out in minutes on the first day."
+    },
+    "athens|heraklion": {
+      "by": "ferry",
+      "line": "Night ferry",
+      "at": {
+        "athens": "Piraeus port, gate E3",
+        "heraklion": "Heraklion port"
+      },
+      "go": {
+        "athens": ["21:00", 570],
+        "heraklion": ["21:00", 570]
+      },
+      "gate": 60,
+      "cost": [28, 60],
+      "seat": "book",
+      "opens": {
+        "text": "Weeks ahead for July, August"
+      },
+      "tip": "The low price is a seat, the high one a bed in a cabin. The gate can change: check the ticket.",
+      "url": "https://www.gtp.gr/ferries/piraeusport/heraklioport"
     }
   }
 }

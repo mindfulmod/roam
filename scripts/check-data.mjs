@@ -1733,7 +1733,10 @@ for (const id of meta.cityOrder) {
       'ride',
       'kg',
       'rough',
+      'sail',
+      'season',
     ],
+    day = (x) => /^\d{4}-\d\d-\d\d$/.test(x || ''),
     pair = (x) =>
       Array.isArray(x) &&
       x.length === 2 &&
@@ -1774,7 +1777,33 @@ for (const id of meta.cityOrder) {
     if (l.tip && (typeof l.tip !== 'string' || l.tip.length > 120)) err(`moves ${key}: short tip`);
     if (l.rule && (typeof l.rule !== 'string' || l.rule.length > 120))
       err(`moves ${key}: short rule`);
-    if (!/^https:\/\//.test(l.url || '')) err(`moves ${key}: needs a source url`);
+    // One source, or the timetable of each way.
+    if (
+      !(typeof l.url === 'object' ? ids.map((id) => l.url[id]) : [l.url]).every((u) =>
+        /^https:\/\//.test(u || ''),
+      )
+    )
+      err(`moves ${key}: needs a source url`);
+    // Published sailings from each end: [time, minutes, company, first day, last day, weekdays?].
+    for (const [id, list] of Object.entries(l.sail || {}))
+      if (
+        !ids.includes(id) ||
+        !list.length ||
+        !list.every(
+          ([t, min, co, from, to, wd]) =>
+            /^[0-2]\d:[0-5]\d$/.test(t) &&
+            min >= l.min[0] &&
+            min <= l.min[1] &&
+            co &&
+            day(from) &&
+            day(to) &&
+            from <= to &&
+            (!wd || (wd.length && wd.every((n) => Number.isInteger(n) && n >= 0 && n <= 6))),
+        )
+      )
+        err(`moves ${key}: sail {fromId: [["07:00", minutes, company, first, last, [0-6]?]]}`);
+    if (l.season && !(l.season.length === 2 && l.season.every((x) => day(`2027-${x}`))))
+      err(`moves ${key}: season ["MM-DD", "MM-DD"], the only months it goes`);
   }
   // By night: the same, with `go` for each city it leaves from in the evening.
   for (const [key, l] of Object.entries(mv.nights)) {
