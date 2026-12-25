@@ -110,10 +110,11 @@ test('a month moves the six and the feels together; Most loved is one pick away'
   await page.waitForSelector('.freshcard');
   await page.selectOption('#month-pick', '5');
   await page.waitForFunction(() => /May/.test(document.querySelector('.feelrow h2').textContent));
-  assert.equal(await page.innerText('.freshrow h2'), 'Six for May');
+  // textContent, not innerText: a row below the screen has no drawn text for its first frames
+  // (content-visibility in src/styles.css).
+  assert.equal((await page.textContent('.freshrow h2')).trim(), 'Six for May');
   await page.selectOption('#browse-sort', 'tourism');
   await page.waitForFunction(() => !document.querySelector('.freshrow'));
-  // Not innerText: a row that was just drawn and is still off screen (content-visibility) has none.
   assert.match(await page.textContent('#browse-results'), /Most loved worldwide/);
   await page.context().close();
 });

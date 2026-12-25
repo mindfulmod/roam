@@ -674,9 +674,11 @@ function fmDraw() {
   f.small.el.style.transform = `translate(${bx.toFixed(1)}px,${(y - 5 - lift * 10).toFixed(1)}px)`;
   f.small.el.classList.toggle('west', Boolean(f.west));
   // At the end they leave the map to the whole road and its names; below, they are still riding.
-  f.small.el.style.opacity = part.end ? fmClip((plan.end + FM_RIDE - t) / 0.5) : 1;
+  // (Opacity and not visibility, here and below: in Safari's engine a drawing that was hidden with
+  // visibility is never painted again.)
+  f.small.el.style.opacity = holy ? 0 : part.end ? fmClip((plan.end + FM_RIDE - t) / 0.5) : 1;
   fmPedal(f.small, turn, lift);
-  f.small.el.style.visibility = f.big.el.style.visibility = holy ? 'hidden' : '';
+  f.big.el.style.opacity = holy ? 0 : 1;
 
   // ---- the land below
   const left = step - f.hold;
@@ -685,7 +687,7 @@ function fmDraw() {
     const on = b.b > left - 200 && b.a < left + f.pw + 200;
     if (on === b.on) continue;
     b.on = on;
-    b.x.style.visibility = on ? '' : 'hidden';
+    b.x.style.opacity = on ? '' : 0;
   }
   f.big.el.style.transform = `translate(${(f.hold - f.big.long / 2).toFixed(1)}px,${(-lift * f.ph * 0.16).toFixed(1)}px)`;
   fmPedal(f.big, turn, lift);

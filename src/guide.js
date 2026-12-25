@@ -113,6 +113,19 @@ function guideStamps(c) {
     )}<button type="button" class="qg-stamp qg-more" data-action="qg-jump" data-id="${c.id}" data-key="top"><span>Quick guide</span>${icon('arrow')}</button></section>`;
 }
 
+// Is it all said already? Most of the words of `text` are in `said`, and every number is.
+function qgSaid(text, said) {
+  const words = (t) =>
+      plain(t || '')
+        .split(/[^a-z0-9]+/)
+        .filter((w) => w.length > 3 || /\d/.test(w))
+        .map((w) => w.slice(0, 5)),
+    have = new Set(words(said)),
+    all = [...new Set(words(text))],
+    kept = all.filter((w) => have.has(w));
+  return kept.length >= all.length * 0.6 && all.every((w) => !/\d/.test(w) || have.has(w));
+}
+
 // "Without a car": the transit verdict, its meter and the city's note on getting around.
 function qgTransit(c) {
   const t = c.guide?.transit,
@@ -129,7 +142,10 @@ function qgTransit(c) {
     esc(t[1]) +
       (t[0] <= 2 && drive ? ` Traffic drives on the ${drive === 'L' ? 'left' : 'right'}.` : ''),
     qgMeter(t[0], 5, `Getting around without a car: ${t[0]} of 5`),
-    qgMore(c.gettingAround),
+    // The card's own tip, below, often says the same as this note.
+    c.around && qgSaid(c.gettingAround, `${t[1]} ${c.around.tip || ''}`)
+      ? ''
+      : qgMore(c.gettingAround),
   );
 }
 

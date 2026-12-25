@@ -277,8 +277,8 @@
 .pik-day {
   position: relative;
   min-width: 0;
-  height: 48px;
-  padding: 0;
+  min-height: 48px;
+  padding: 3px 0 11px;
   border: 0;
   border-radius: var(--r-plate);
   background: none;
@@ -289,7 +289,8 @@
   cursor: pointer;
 }
 .pik.hangs .pik-day {
-  height: 42px;
+  min-height: 42px;
+  padding-block: 0 8px;
 }
 .pik-day span {
   position: relative;
@@ -297,8 +298,9 @@
   display: grid;
   place-items: center;
   width: 34px;
-  height: 34px;
-  margin: -4px auto 0;
+  /* Grows with large text, so the road stays under the number. */
+  min-height: 34px;
+  margin: 0 auto;
   border-radius: var(--r-stone);
 }
 .pik-day.today span {
@@ -461,7 +463,8 @@
     overflow-y: auto;
   }
   .pik-day {
-    height: 42px;
+    min-height: 42px;
+    padding-block: 0 8px;
   }
   .pik-key,
   .pik-half {
