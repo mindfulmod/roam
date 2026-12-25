@@ -210,7 +210,9 @@ function prTiles(c) {
     wx,
     Number.isFinite(hi)
       ? `${MONTHS[m - 1]}: ${Math.round(hi)}° highs`
-      : esc(bestLabel(c, 0) || 'Month by month'),
+      : c.climate
+        ? `Highs ${Math.round(Math.min(...c.climate.hi))}° to ${Math.round(Math.max(...c.climate.hi))}°`
+        : 'Month by month',
     icon('sun'),
   );
   add(
