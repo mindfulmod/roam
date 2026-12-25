@@ -185,3 +185,32 @@ test('Print tapped before the last script is here prints once it comes', async (
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('every card in another language says its words are unchecked, and points to an allergy group’s own', async () => {
+  const page = await phone(TWO, { hash: '#/city/bangkok' });
+  const { langs } = JSON.parse(readFileSync(new URL('../data/phrases.json', import.meta.url)));
+  const codes = Object.keys(langs).filter((k) => langs[k].f);
+  const cards = await page.evaluate(
+    ([codes, langs]) =>
+      codes.map((code) => {
+        const c = { ...C.bangkok, say: [{ ...langs[code], code }] };
+        fdWho = 0;
+        const nut = fdCardHtml(c);
+        fdWho = 1;
+        return [code, nut, fdCardHtml(c)];
+      }),
+    [codes, langs],
+  );
+  assert.ok(cards.length >= 26);
+  for (const [code, nut, halal] of cards) {
+    assert.match(nut, /native speaker hasn’t checked/, code);
+    assert.match(halal, /native speaker hasn’t checked/, code);
+    // Before the words, so it is read before the card is handed over.
+    assert.ok(nut.indexOf('fd-raw') < nut.indexOf('class="fd-card"'), code);
+    assert.match(
+      nut,
+      code === 'he' ? /speaks Hebrew/ : /allergyfacts\.org\.au|foodallergy\.org|allergyuk\.org/,
+    );
+  }
+  await page.context().close();
+});

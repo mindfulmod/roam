@@ -85,6 +85,33 @@ function fdTranslate(c, text) {
   return `https://translate.google.com/?sl=en&tl=${encodeURIComponent(tl)}&text=${encodeURIComponent(text)}&op=translate`;
 }
 
+// Nobody who grew up with these languages has read our words yet, and the card says so. Take a language
+// off that note only once a native speaker has checked all of its food words in data/phrases.json.
+const FD_RAW = 'A native speaker hasn’t checked our wording.';
+// Allergy groups with translated cards of their own (their language lists read Dec 2026).
+const FD_ORGS = [
+  [
+    /^(ja|zh|zh-TW|yue|ko|th|vi|id|ms|hi|ar|el|it|es|pt|pt-BR|fr|de|hr|ru)$/,
+    'Allergy & Anaphylaxis Australia',
+    'https://allergyfacts.org.au/resources/downloads/translated-chef-cards',
+  ],
+  [/^nl$/, 'FARE', 'https://www.foodallergy.org/resources/chef-card-dutch-pdf'],
+  [
+    /^(tr|cs|pl|hu)$/,
+    'Allergy UK (to order)',
+    'https://www.allergyuk.org/living-with-an-allergy/traveling/',
+  ],
+];
+// Links to the groups' cards for these languages, each group once.
+const fdOrgLinks = (langs) =>
+  FD_ORGS.filter(([re]) => langs.some((l) => re.test(l.code)))
+    .map(([, name, url]) => external(url, `${name} ↗`))
+    .join(' · ');
+function fdRawHtml(l, allergic) {
+  const links = allergic ? fdOrgLinks([l]) : '';
+  return `<p class="fd-note fd-raw">${icon('info')}<span><b>${FD_RAW}</b>${allergic ? ` Don’t rely on it alone. ${links ? `Take an allergy group’s ${esc(l.name)} card too: ${links}` : `Ask someone who speaks ${esc(l.name)} to read it first.`}` : ''}</span></p>`;
+}
+
 // The card itself: local words big, English small under each.
 function fdCardHtml(c, code) {
   const m = fdLists(fdMine(fdWho)),
@@ -119,7 +146,7 @@ function fdCardHtml(c, code) {
     .filter(Boolean)
     .join(' ');
   const tr = !f && c.say?.length ? fdTranslate(c, english) : '';
-  return `<div class="fd-sheet"><h2>${fdWho ? `${esc(fdName(fdWho))}’s food card` : 'My food card'}</h2>${fdPeople(c)}${tabs}<div class="fd-card"${rtl ? ' dir="rtl"' : ''}>${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button>${mnButton(c)}</div>${m.allergic.length ? `<p class="fd-fine">No kitchen can promise. If in doubt, leave it. For a severe allergy, carry a card checked by a native speaker too.</p>` : ''}</div>`;
+  return `<div class="fd-sheet"><h2>${fdWho ? `${esc(fdName(fdWho))}’s food card` : 'My food card'}</h2>${fdPeople(c)}${tabs}${f ? fdRawHtml(l, m.allergic.length > 0) : ''}<div class="fd-card"${rtl ? ' dir="rtl"' : ''}>${part('dont', "I don't eat:", 'fd-dont')}${part('allergic', 'I am allergic to:', 'fd-allergic')}${thanks && f ? `<p class="fd-thanks"${lang}>${esc(thanks)}</p>` : ''}</div>${tr ? `<p class="fd-note">${icon('globe')}<span>No ${esc(c.say[0].name)} words here yet. ${external(tr, 'Translate ↗')}</span></p>` : ''}<div class="fd-actions"><button class="btn light small" data-action="fd-edit" data-id="${c.id}">${icon('pencil')} Change</button>${mnButton(c)}</div>${m.allergic.length ? `<p class="fd-fine">No kitchen can promise. If in doubt, leave it.</p>` : ''}</div>`;
 }
 
 const fdName = (who) => fdStored().also[who - 1]?.name || 'Friend';
@@ -280,7 +307,7 @@ function fdReadyRow() {
       : t.allergic.length
         ? 'Doctor, airline, food card'
         : `Order the ${meal}`,
-    more: `${mdList(rows)}${cards.length ? `<h5 class="rd-when">Food card</h5><div class="fd-actions">${cards.map((c) => `<button type="button" class="btn light small" data-action="food" data-id="${c.id}">${esc(fdLang(c).name)}</button>`).join('')}</div>` : ''}${t.allergic.length ? `<p class="pk-foot">${external('https://foodallergycanada.ca/allergy-safety/travelling/', 'Food Allergy Canada ↗')} · ${external('https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/severely-allergic-travelers.html', 'CDC ↗')}</p>` : ''}`,
+    more: `${mdList(rows)}${cards.length ? `<h5 class="rd-when">Food card</h5><div class="fd-actions">${cards.map((c) => `<button type="button" class="btn light small" data-action="food" data-id="${c.id}">${esc(fdLang(c).name)}</button>`).join('')}</div><p class="pk-foot">${FD_RAW}${t.allergic.length ? ` Take an allergy group’s own too: ${fdOrgLinks(cards.map((c) => fdLang(c)))}` : ''}</p>` : ''}${t.allergic.length ? `<p class="pk-foot">${external('https://foodallergycanada.ca/allergy-safety/travelling/', 'Food Allergy Canada ↗')} · ${external('https://www.cdc.gov/yellow-book/hcp/travelers-with-additional-considerations/severely-allergic-travelers.html', 'CDC ↗')}</p>` : ''}`,
   };
 }
 // Above the days: food stops left out, so nothing goes missing in silence.
