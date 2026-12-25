@@ -2012,7 +2012,6 @@ for (const id of meta.cityOrder) {
     'zone',
     'pp',
     'pages',
-    'before',
     'soon',
     'note',
     'form',
@@ -2022,6 +2021,8 @@ for (const id of meta.cityOrder) {
     'yfRisk',
     'back',
     'cover',
+    'wait',
+    'waitIs',
     'src',
   ];
   const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
@@ -2043,6 +2044,10 @@ for (const id of meta.cityOrder) {
       err(`${w}: zone is Schengen with 90 days in 180`);
     if (v.soon && !['ETIAS'].includes(v.soon))
       err(`${w}: soon must be a permit src/entry.js knows`);
+    if (v.wait !== undefined && !(Number.isInteger(v.wait) && v.wait > 0 && v.wait < 60))
+      err(`${w}: wait is whole days`);
+    if (v.waitIs !== undefined && (v.waitIs !== 'min' || !v.wait))
+      err(`${w}: waitIs is 'min', with a wait`);
     if (v.note && v.note.length > 90) err(`${w}: note, one short line`);
     for (const f of [].concat(v.form || []))
       if (!f.name || !https(f.url) || !f.when || f.when.length > 40)

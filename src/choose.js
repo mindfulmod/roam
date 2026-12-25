@@ -983,6 +983,9 @@ function searchSuggest(query) {
   if (q.length < 2) return [];
   searchIndex ??= buildSearchIndex();
   // "Weekend", "weekend from London": places close to home (src/weekend.js).
+  // "Lisbon friday 5 days": that plan, ready to open (src/soon.js), then the city.
+  const soon = lmAsk(q);
+  if (soon) return [soon, ...searchSuggest(C[soon.pic].name).slice(0, 1)];
   const near = gwAsk(q) || wtSaid(q);
   if (near) return [near];
   // "Nut allergy", "peanut allergy thailand": the food card first, then what else was said.
@@ -1247,6 +1250,7 @@ document.addEventListener('click', (e) => {
       if (ask.country) location.hash = '#/country/' + id;
     } else if (t.dataset.kind === 'route') routeGo(id.split(','), q);
     else if (t.dataset.kind === 'foodcard') foodOpen(id);
+    else if (t.dataset.kind === 'soon') lmGo(id);
     else if (t.dataset.kind === 'weekend') location.hash = '#/weekend' + id;
     else if (t.dataset.kind === 'whereto') location.hash = '#/whereto';
     else if (t.dataset.kind === 'city')

@@ -37,7 +37,11 @@ function awList() {
   const o = typeof budgetOrigin === 'function' ? budgetOrigin() : null,
     cold = awFreezing();
   return AW_ITEMS.map(([id, ico, title, note, due]) => {
-    if (id === 'mail')
+    // Canada Post starts a hold about 3 business days after it is paid for, and asks for 5.
+    if (id === 'mail' && lmLeft() !== null && lmLeft() < 5) {
+      title = 'Someone to empty the mailbox';
+      note = 'A mail hold takes days to start';
+    } else if (id === 'mail')
       note =
         o?.country === 'Canada'
           ? 'Canada Post Hold Mail, a week ahead'
