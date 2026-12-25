@@ -967,5 +967,45 @@
   "local": {
     "name": "Milano",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "Milan Design Week",
+      "local": "Fuorisalone",
+      "months": [
+        4
+      ],
+      "when": "A week in April",
+      "note": "Showrooms and courtyards all over town open for free beside the furniture fair. Hotels cost several times more.",
+      "url": "https://www.salonemilano.it/en",
+      "on": [
+        {
+          "from": "2027-04-13",
+          "to": "2027-04-18",
+          "what": "Milan Design Week",
+          "sub": "Free shows all over town, hotels full"
+        }
+      ],
+      "usual": [
+        "04-05",
+        "04-30"
+      ]
+    },
+    {
+      "name": "Sant’Ambrogio",
+      "months": [
+        12
+      ],
+      "when": "7 December",
+      "note": "The city’s patron saint: a street market by the castle and opening night at La Scala.",
+      "on": [
+        {
+          "from": "12-07",
+          "to": "12-07",
+          "what": "Sant’Ambrogio",
+          "sub": "City holiday, market by the castle"
+        }
+      ]
+    }
+  ]
 }

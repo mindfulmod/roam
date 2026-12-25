@@ -554,5 +554,41 @@
   "local": {
     "name": "高野山",
     "lang": "ja"
-  }
+  },
+  "events": [
+    {
+      "name": "Candle Festival",
+      "local": "ろうそく祭り",
+      "months": [
+        8
+      ],
+      "when": "13 August",
+      "note": "A hundred thousand candles light the path through the cedar graveyard.",
+      "on": [
+        {
+          "from": "08-13",
+          "to": "08-13",
+          "what": "Candle Festival",
+          "sub": "From dusk at Okunoin"
+        }
+      ]
+    },
+    {
+      "name": "Aoba Matsuri",
+      "local": "青葉まつり",
+      "months": [
+        6
+      ],
+      "when": "15 June",
+      "note": "The birthday of Kobo Daishi, with a flower parade through town.",
+      "on": [
+        {
+          "from": "06-15",
+          "to": "06-15",
+          "what": "Aoba Matsuri",
+          "sub": "Parade through town around noon"
+        }
+      ]
+    }
+  ]
 }

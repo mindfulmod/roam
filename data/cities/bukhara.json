@@ -565,5 +565,23 @@
   "local": {
     "name": "Buxoro",
     "lang": "uz"
-  }
+  },
+  "events": [
+    {
+      "name": "Navruz",
+      "months": [
+        3
+      ],
+      "when": "21 March",
+      "note": "Spring new year: music in the squares and great pots of sumalak stirred all night.",
+      "on": [
+        {
+          "from": "03-21",
+          "to": "03-21",
+          "what": "Navruz",
+          "sub": "Public holiday, music in the squares"
+        }
+      ]
+    }
+  ]
 }

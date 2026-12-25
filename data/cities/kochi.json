@@ -596,5 +596,30 @@
   "local": {
     "name": "കൊച്ചി",
     "lang": "ml"
-  }
+  },
+  "events": [
+    {
+      "name": "Cochin Carnival",
+      "months": [
+        1,
+        12
+      ],
+      "when": "Last week of December to 1 January",
+      "note": "Fort Kochi burns a giant Pappanji at midnight and parades on New Year’s Day.",
+      "on": [
+        {
+          "from": "12-31",
+          "to": "12-31",
+          "what": "Burning of Pappanji",
+          "sub": "Midnight in Fort Kochi, huge crowds"
+        },
+        {
+          "from": "01-01",
+          "to": "01-01",
+          "what": "Cochin Carnival parade",
+          "sub": "Afternoon in Fort Kochi"
+        }
+      ]
+    }
+  ]
 }

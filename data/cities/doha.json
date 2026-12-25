@@ -665,5 +665,23 @@
   "local": {
     "name": "الدوحة",
     "lang": "ar"
-  }
+  },
+  "events": [
+    {
+      "name": "Qatar National Day",
+      "months": [
+        12
+      ],
+      "when": "18 December",
+      "note": "A big parade on the Corniche, falcons, sword dances and fireworks.",
+      "on": [
+        {
+          "from": "12-18",
+          "to": "12-18",
+          "what": "Qatar National Day",
+          "sub": "Parade and fireworks on the Corniche"
+        }
+      ]
+    }
+  ]
 }

@@ -639,5 +639,50 @@
     }
   ],
   "enriched": "2026-11-21",
-  "wikidata": "Q100"
+  "wikidata": "Q100",
+  "events": [
+    {
+      "name": "Boston Marathon",
+      "months": [
+        4
+      ],
+      "when": "Patriots’ Day, third Monday of April",
+      "note": "The whole city lines the road. A holiday, with streets shut most of the day.",
+      "url": "https://www.baa.org/races/boston-marathon",
+      "on": [
+        {
+          "from": "2027-04-19",
+          "to": "2027-04-19",
+          "what": "Boston Marathon",
+          "sub": "Holiday, streets shut most of the day"
+        },
+        {
+          "from": "2028-04-17",
+          "to": "2028-04-17",
+          "what": "Boston Marathon",
+          "sub": "Holiday, streets shut most of the day"
+        }
+      ],
+      "usual": [
+        "04-15",
+        "04-21"
+      ]
+    },
+    {
+      "name": "Fourth of July",
+      "months": [
+        7
+      ],
+      "when": "4 July",
+      "note": "The Boston Pops play by the Charles River, then fireworks.",
+      "on": [
+        {
+          "from": "07-04",
+          "to": "07-04",
+          "what": "Fourth of July",
+          "sub": "Pops and fireworks by the river"
+        }
+      ]
+    }
+  ]
 }

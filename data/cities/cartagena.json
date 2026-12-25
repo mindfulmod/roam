@@ -837,5 +837,23 @@
   "local": {
     "name": "Cartagena de Indias",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Independence festival",
+      "months": [
+        11
+      ],
+      "when": "Around 11 November",
+      "note": "Parades, foam and a beauty queen’s court through the city.",
+      "on": [
+        {
+          "from": "11-11",
+          "to": "11-11",
+          "what": "Cartagena Independence Day",
+          "sub": "Parades, foam and music"
+        }
+      ]
+    }
+  ]
 }

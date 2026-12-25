@@ -594,5 +594,23 @@
   "local": {
     "name": "Torino",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "San Giovanni",
+      "months": [
+        6
+      ],
+      "when": "24 June",
+      "note": "The patron saint: old costumes, a bonfire on the eve and a show over the river at night.",
+      "on": [
+        {
+          "from": "06-24",
+          "to": "06-24",
+          "what": "San Giovanni",
+          "sub": "City holiday, show over the river at night"
+        }
+      ]
+    }
+  ]
 }

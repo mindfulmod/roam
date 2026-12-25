@@ -738,5 +738,47 @@
   "local": {
     "name": "ירושלים",
     "lang": "he"
-  }
+  },
+  "events": [
+    {
+      "name": "Easter",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "when": "Western and Orthodox Easter",
+      "note": "Pilgrims walk the Via Dolorosa on Good Friday. On the Orthodox Saturday the Holy Fire is passed out by candle; the Old City closes to most.",
+      "on": [
+        {
+          "from": "2027-03-26",
+          "to": "2027-03-26",
+          "what": "Good Friday procession",
+          "sub": "Via Dolorosa, Old City packed"
+        },
+        {
+          "from": "2027-05-01",
+          "to": "2027-05-01",
+          "what": "Holy Fire Saturday",
+          "sub": "Old City largely closed off"
+        },
+        {
+          "from": "2028-04-14",
+          "to": "2028-04-14",
+          "what": "Good Friday procession",
+          "sub": "Via Dolorosa, Old City packed"
+        },
+        {
+          "from": "2028-04-15",
+          "to": "2028-04-15",
+          "what": "Holy Fire Saturday",
+          "sub": "Old City largely closed off"
+        }
+      ],
+      "usual": [
+        "03-20",
+        "05-07"
+      ]
+    }
+  ]
 }

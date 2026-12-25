@@ -593,5 +593,23 @@
   "local": {
     "name": "Costiera amalfitana",
     "lang": "it"
-  }
+  },
+  "events": [
+    {
+      "name": "Sant’Andrea",
+      "months": [
+        6
+      ],
+      "when": "27 June",
+      "note": "The saint’s statue is carried out and then run back up the cathedral steps. Fireworks over the sea.",
+      "on": [
+        {
+          "from": "06-27",
+          "to": "06-27",
+          "what": "Sant’Andrea",
+          "sub": "Evening procession, then fireworks"
+        }
+      ]
+    }
+  ]
 }

@@ -593,5 +593,27 @@
   "local": {
     "name": "مكة المكرمة",
     "lang": "ar"
-  }
+  },
+  "events": [
+    {
+      "name": "Hajj",
+      "months": [
+        5
+      ],
+      "when": "Five or six days, moves about 11 days earlier each year",
+      "note": "Only pilgrims with a Hajj permit may be in Mecca. Dates depend on the moon.",
+      "on": [
+        {
+          "from": "2027-05-14",
+          "to": "2027-05-19",
+          "what": "Hajj",
+          "sub": "Permit holders only, may move a day"
+        }
+      ],
+      "usual": [
+        "05-02",
+        "05-25"
+      ]
+    }
+  ]
 }

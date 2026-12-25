@@ -562,5 +562,34 @@
       }
     }
   ],
-  "enriched": "2026-11-28"
+  "enriched": "2026-11-28",
+  "events": [
+    {
+      "name": "Good Friday processions",
+      "months": [
+        3,
+        4
+      ],
+      "when": "Night before and evening of Good Friday",
+      "note": "Hundreds in white, then in black, walk the dark streets by torchlight.",
+      "on": [
+        {
+          "from": "2027-03-26",
+          "to": "2027-03-26",
+          "what": "Good Friday processions",
+          "sub": "Before dawn and again after dark"
+        },
+        {
+          "from": "2028-04-14",
+          "to": "2028-04-14",
+          "what": "Good Friday processions",
+          "sub": "Before dawn and again after dark"
+        }
+      ],
+      "usual": [
+        "03-20",
+        "04-23"
+      ]
+    }
+  ]
 }

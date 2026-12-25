@@ -578,5 +578,34 @@
   "local": {
     "name": "Ciudad de Panamá",
     "lang": "es"
-  }
+  },
+  "events": [
+    {
+      "name": "Carnival",
+      "months": [
+        2,
+        3
+      ],
+      "when": "The four days before Lent",
+      "note": "Water trucks by day, floats and music by night. Many leave for Las Tablas.",
+      "on": [
+        {
+          "from": "2027-02-06",
+          "to": "2027-02-09",
+          "what": "Carnival",
+          "sub": "Parades, many offices shut"
+        },
+        {
+          "from": "2028-02-26",
+          "to": "2028-02-29",
+          "what": "Carnival",
+          "sub": "Parades, many offices shut"
+        }
+      ],
+      "usual": [
+        "02-01",
+        "03-09"
+      ]
+    }
+  ]
 }

@@ -1009,5 +1009,28 @@
   "local": {
     "name": "北京市",
     "lang": "zh-hans"
-  }
+  },
+  "events": [
+    {
+      "name": "Temple fairs",
+      "months": [
+        1,
+        2
+      ],
+      "when": "First days of the lunar new year",
+      "note": "Snacks, acrobats and red lanterns in the parks. Many small places are shut.",
+      "on": [
+        {
+          "from": "2027-02-06",
+          "to": "2027-02-10",
+          "what": "New year temple fairs",
+          "sub": "In Ditan and Longtan parks"
+        }
+      ],
+      "usual": [
+        "01-21",
+        "02-25"
+      ]
+    }
+  ]
 }
