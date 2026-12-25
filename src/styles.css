@@ -4602,6 +4602,10 @@ small.rankwhy {
     max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 120px);
     overflow: hidden;
   }
+  /* In a city, World and City guide have a row of their own: the open list starts under it. */
+  .map-citybar:not(:empty) ~ .map-sheet {
+    max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 172px);
+  }
   .mapaside.has-card .map-sheet {
     display: none;
   }
@@ -10378,6 +10382,17 @@ img.tl-photo,
   }
 }
 
+/* Map: one city on the map. A way back out to the world and the city's full guide. */
+.map-citybar:empty {
+  display: none;
+}
+.map-citybar {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  order: 5;
+  flex-basis: 100%;
+}
 .mcb-back,
 .mcb-city {
   display: inline-flex;
@@ -10420,6 +10435,12 @@ img.tl-photo,
   opacity: 0.92;
 }
 @media (max-width: 760px) {
+  .mapaside > .map-citybar {
+    grid-row: 3;
+    grid-column: 1 / span 2;
+    align-self: start;
+    margin: 0;
+  }
   .mcb-back,
   .mcb-city {
     border-color: transparent;
