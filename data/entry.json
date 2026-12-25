@@ -56,6 +56,7 @@
      "Seeds, soil, wood"
     ]
    ],
+   "work": { "need": "visa" },
    "src": "https://travel.gc.ca/destinations/australia",
    "yf": "from"
   },
@@ -240,6 +241,7 @@
    ],
    "note": "Your hotel registers you.",
    "carry": "orig",
+   "work": { "need": "free", "days": 30 },
    "src": "https://travel.gc.ca/destinations/china",
    "yf": "from"
   },
@@ -490,6 +492,7 @@
    ],
    "soon": "ETIAS",
    "carry": "id",
+   "work": { "need": "free", "days": 90 },
    "src": "https://travel.gc.ca/destinations/germany"
   },
   "Ghana": {
@@ -558,6 +561,7 @@
     1,
     "out"
    ],
+   "work": { "need": "free", "days": 90 },
    "src": "https://travel.gc.ca/destinations/hong-kong"
   },
   "Hungary": {
@@ -608,6 +612,7 @@
     }
    ],
    "carry": "orig",
+   "work": { "need": "visa" },
    "src": "https://travel.gc.ca/destinations/india",
    "yf": "from",
    "bring": [
@@ -726,6 +731,7 @@
     ]
    ],
    "carry": "orig",
+   "work": { "need": "visa", "note": "It is for being paid there on top of your salary." },
    "src": "https://travel.gc.ca/destinations/japan"
   },
   "Jordan": {
@@ -975,6 +981,7 @@
    ],
    "soon": "ETIAS",
    "carry": "id",
+   "work": { "need": "free", "days": 90 },
    "src": "https://travel.gc.ca/destinations/netherlands"
   },
   "New Zealand": {
@@ -1263,6 +1270,7 @@
      "Vapes"
     ]
    ],
+   "work": { "need": "free", "days": 90, "note": "Speaking, exhibiting or training others? Tell the ministry first.", "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exempt-activities/eligible-activities" },
    "src": "https://travel.gc.ca/destinations/singapore",
    "yf": "from"
   },
@@ -1318,6 +1326,7 @@
     "when": "Up to 3 days before, or paper",
     "optional": true
    },
+   "work": { "need": "free", "days": 180 },
    "src": "https://travel.gc.ca/destinations/south-korea"
   },
   "Spain": {
@@ -1492,6 +1501,7 @@
     "in"
    ],
    "note": "Some medicines, like codeine, need a permit first.",
+   "work": { "need": "visa" },
    "src": "https://travel.gc.ca/destinations/united-arab-emirates",
    "yf": "from"
   },
@@ -1504,6 +1514,7 @@
    "pp": [
     0
    ],
+   "work": { "need": "visa", "note": "The page says “business visa or work permit”." },
    "src": "https://travel.gc.ca/destinations/united-kingdom"
   },
   "United States": {
@@ -1513,6 +1524,7 @@
     0
    ],
    "note": "Staying 30+ days? Register online.",
+   "work": { "need": "free", "note": "Bring proof of what you are there to do." },
    "src": "https://travel.gc.ca/destinations/united-states"
   },
   "Uruguay": {

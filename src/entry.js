@@ -91,6 +91,19 @@ function enFormTile(f, where = '') {
 function enCoverHtml(k, first = '') {
   return `<p class="en-note">${icon('shield')}<span>${esc(k.why)}</span></p><ul class="en-tiles"><li class="en-tag en-form"><a href="${esc(k.at[first] || k.at[''])}" target="_blank" rel="noopener noreferrer">${icon('phone')}<small>Official site</small><b>US$${k.usd} each</b><span class="en-when">Good for ${k.days} days</span></a></li></ul><p class="mv-fine">Checked ${esc(EN_CHECKED)} · ${external(k.src, 'GOV.UK ↗')}</p>`;
 }
+// Here for work: what a meeting needs, by the same official pages. `work` is read for the countries
+// most work trips go to; elsewhere it links to the page.
+function enWorkHtml(e, name = '') {
+  if (e.need === 'home') return '';
+  const w = e.work || {},
+    [b, t] =
+      w.need === 'free'
+        ? ['Meetings: fine', w.days ? `without a visa, up to ${w.days} days` : 'without a visa']
+        : w.need === 'visa'
+          ? ['For work', 'a business visa is listed']
+          : ['For work', 'the rule can differ from a visit'];
+  return `<p class="en-note en-work">${icon('work')}<span>${name ? `${esc(name)}. ` : ''}<b>${b}</b>, ${t}. ${w.note ? `${esc(w.note)} ` : ''}${external(w.url || e.src, `${w.url ? 'Official site' : 'Check'} ↗`)}</span></p>`;
+}
 function enBringHtml(bring) {
   return bring?.length
     ? `<h4 class="mv-sub">Leave at home</h4><ul class="en-bring">${bring.map(([ico, t]) => `<li>${icon(ico)}<span>${esc(t)}</span></li>`).join('')}</ul>`
@@ -125,6 +138,7 @@ function entryHtml(c) {
     fever && `<p class="en-note">${icon('health')}<span>${esc(fever)}</span></p>`,
     e.cover &&
       `<p class="en-note">${icon('shield')}<span><b>${esc(e.cover.name)}</b>, US$${e.cover.usd} each. ${external(e.cover.at[c.id] || e.cover.at[''], 'Official site ↗')}</span></p>`,
+    ours && S.work.on && enWorkHtml(e),
     ours && e.note && `<p class="en-note">${icon('info')}<span>${esc(e.note)}</span></p>`,
     soon &&
       `<p class="en-note">${icon('clock')}<span><b>${esc(e.soon)}</b>, a small online permit for Europe, is coming: ${esc(soon.when)}. Nothing to do yet.</span></p>`,
@@ -321,6 +335,8 @@ function enReadyRows() {
     now = lmClose() ? asks.filter((x) => x.e.need !== 'arrival') : [],
     ask = now.some((x) => x.e.need === 'visa' || (x.e.waitIs === 'min' && left < x.e.wait)),
     slow = now.filter((x) => x.e.need === 'visa' || x.e.wait),
+    // Meetings can ask for more than a visit does.
+    jobs = ours && S.work.on ? list.filter((x) => x.e.need !== 'home') : [],
     bring = list
       .flatMap((x) => (x.e.bring || []).map((b) => [...b, x.name]))
       .filter((b, i, a) => a.findIndex((y) => y[1] === b[1]) === i);
@@ -335,6 +351,7 @@ function enReadyRows() {
             '',
           )}</ul>${asks.some((x) => x.e.url) ? `<p class="en-calm">${icon('shield')}Copy sites charge more. Use the official one.</p>` : ''}`
       : `<p>${external(enAdvice(home), `Check ${home}’s advice for each country ↗`)}</p>`,
+    ...jobs.map((x) => enWorkHtml(x.e, jobs.length > 1 ? x.name : '')),
     ...slow.map(
       (x) =>
         `<p class="en-warn">${icon('clock')}<span><b>${esc(x.name)}</b>: ${enWait(x.e, left)}</span></p>`,
@@ -371,9 +388,11 @@ function enReadyRows() {
                 .replace(/^./, (s) =>
                   now.length ? `${ask ? 'Ask the embassy' : 'Apply'} today: ${s}` : s.toUpperCase(),
                 )
-            : 'None needed',
+            : jobs.some((x) => x.e.work?.need !== 'free')
+              ? `None for a visit. For work, check ${listNames(jobs.filter((x) => x.e.work?.need !== 'free').map((x) => x.name))}`
+              : 'None needed',
     more: visaMore,
-    auto: ours && !asks.length && !long.length,
+    auto: ours && !asks.length && !long.length && jobs.every((x) => x.e.work?.need === 'free'),
     warn: long.length > 0,
     soon: now.length > 0,
   });

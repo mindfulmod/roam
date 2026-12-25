@@ -72,6 +72,7 @@ export const FEATURE_FILES = [
   'src/help.js',
   'src/insure.js',
   'src/athome.js',
+  'src/comfort.js',
   'src/safe.js',
   'src/fair.js',
   'src/manners.js',
@@ -154,13 +155,18 @@ export const FEATURE_FILES = [
   'src/wx.js',
   'src/wxsheet.js',
   'src/jetlag.js',
+  'src/jetlight.js',
   'src/crowd.js',
   'src/leave.js',
   'src/edges.js',
+  'src/busy.js',
+  'src/workcard.js',
+  'src/workdays.js',
   'src/moveday.js',
   'src/boats.js',
   'src/roads.js',
   'src/fly.js',
+  'src/flyrow.js',
   'src/delay.js',
   'src/saved.js',
   'src/torn.js',
@@ -180,7 +186,7 @@ export const FEATURE_FILES = [
 //   - OWN_FILES (own.<hash>.js): those pages of your own, saved places and the log.
 //   - TAP_FILES (tap.<hash>.js): sheets that only a tap opens, and pages few people start on
 //     (TAP_PAGES in src/app/01-core.js wait for it). It comes last, so it holds nobody up: a new
-//     sheet or page of this kind belongs here. A tap made before it is here is kept (src/help.js).
+//     sheet or page of this kind belongs here. A tap made before it is here is kept (TAP_OPENS there too).
 // So a city, the trip or home must not use anything in OWN_FILES or TAP_FILES, and drawing one of
 // OWN_PAGES nothing in TOWN_FILES or TAP_FILES: put what both need in a core file (src/kit.js for
 // small things). scripts/lint.mjs refuses what is drawn too soon. Taps on your own pages need no
@@ -208,14 +214,12 @@ export const CORE_FILES = [
   'src/cldays.js',
   'src/pasttrips.js',
   'src/wrapup.js',
-  'src/moves.js',
   'src/posters.js',
   'src/ready.js',
   'src/safari.js',
   'src/legs.js',
   'src/sleep.js',
   'src/winter.js',
-  'src/winroads.js',
   'src/room.js',
   'src/spots.js',
   'src/away.js',
@@ -229,16 +233,17 @@ export const CORE_FILES = [
   'src/circuit.js',
   'src/drive.js',
   'src/gentle.js',
-  'src/money.js',
   'src/around.js',
   'src/jetlag.js',
   'src/crowd.js',
   'src/leave.js',
   'src/edges.js',
+  'src/busy.js',
   'src/moveday.js',
   'src/roads.js',
 ];
 export const TOWN_FILES = [
+  'src/moves.js',
   'src/boats.js',
   'src/maproom.js',
   'src/homenow.js',
@@ -301,8 +306,12 @@ export const TOWN_FILES = [
   'src/connect.js',
   'src/nownear.js',
   'src/pack.js',
+  'src/workcard.js',
   'src/wx.js',
-  'src/fly.js',
+  'src/money.js',
+  'src/flyrow.js',
+  'src/jetlight.js',
+  'src/winroads.js',
   'src/torn.js',
   'src/entry.js',
   'src/wherestay.js',
@@ -339,6 +348,9 @@ export const TAP_FILES = [
   'src/paper.js',
   'src/roadshut.js',
   'src/bigview.js',
+  'src/comfort.js',
+  'src/workdays.js',
+  'src/fly.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.

@@ -118,6 +118,9 @@ function hrSay(e, mins, here, today) {
       e.at > mins ? `${starts}, in ${huSpan(e.at - mins)}` : at && `It started at ${at}`,
       huTicket(e, today) && 'Have your ticket ready',
     );
+  } else if (e.now && e.until) {
+    first.push(`At work until ${lvClock(e.until)}`);
+    then.push(e.after && `After that, ${e.after}`);
   } else if (e.now) {
     first.push(`On now: ${name}`);
     then.push(

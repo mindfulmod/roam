@@ -716,6 +716,12 @@ function tripCost() {
     lines = [],
     // `part` names what the money is for, for what is paid when (src/saveup.js).
     add = (part, label, sub, r, cls = '') => {
+      // Work pays your share (src/busy.js): a partner along still buys a seat, but not a room.
+      if (S.work.on && S.work.pays.includes(part)) {
+        const left = part === 'travel' ? (n - 1) / n : 0;
+        r = r.map((x) => x * left);
+        sub = left ? `${sub} · work pays yours` : 'work pays';
+      }
       lines.push({ part, label, sub, r, cls });
       return r;
     };

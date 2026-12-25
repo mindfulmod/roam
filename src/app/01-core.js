@@ -268,6 +268,8 @@ const TAP_OPENS = [
   'md-open',
   'pt-add',
   'fc-open',
+  'fl-open', // the airport, step by step
+  'bz-open', // work hours
 ]
   .map((a) => `[data-action="${a}"]`)
   .join();
@@ -708,6 +710,8 @@ const defaultState = () => ({
   gentle: false,
   // Someone uses a wheelchair (src/chair.js): days keep to step-free ways in.
   chair: false,
+  // Here for work (src/busy.js): hours by date, none yet = weekdays 9 to 5, and what work pays for.
+  work: { on: false, days: {}, pays: [] },
   lodging: {},
   extra: {},
   street: true,
@@ -762,6 +766,7 @@ const PLAN_FIELDS = {
     kids: '',
     gentle: false,
     chair: false,
+    work: { on: false, days: {}, pays: [] },
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -839,6 +844,7 @@ function cleanState(s) {
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
   d.chair = s.chair === true;
+  d.work = cleanWork(s.work);
   d.back = d.trip.includes(s.back) ? s.back : '';
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
@@ -880,6 +886,7 @@ function planEmpty(s) {
     nights: [],
     back: '',
     wheels: s.wheels.filter((id) => !s.trip.includes(id)),
+    work: { on: false, days: {}, pays: [] },
     saveup: defaultSaveup(),
   };
   for (const k of BY_CITY)
@@ -902,6 +909,18 @@ function cleanAside(list) {
     })
     .filter((p, i, l) => (p.trip.length || p.lost) && l.findIndex((x) => x.id === p.id) === i)
     .slice(-ASIDE_MAX);
+}
+// Work hours by date, "HH:MM" from and to; nothing past midnight.
+function cleanWork(w) {
+  const time = (t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t),
+    days = Object.entries(w?.days && typeof w.days === 'object' ? w.days : {}).filter(
+      ([d, h]) => validDate(d) && Array.isArray(h) && time(h[0]) && time(h[1]) && h[0] < h[1],
+    );
+  return {
+    on: w?.on === true,
+    days: Object.fromEntries(days.slice(0, 120).map(([d, h]) => [d, [h[0], h[1]]])),
+    pays: ['travel', 'stay'].filter((k) => Array.isArray(w?.pays) && w.pays.includes(k)),
+  };
 }
 // Only this trip's cities, real places and real times; a place is on one day of its city.
 function cleanAgreed(a, trip) {

@@ -700,7 +700,8 @@ function rdMoment(here, d, i, date, arriving, since = i) {
     const hol = hdTodayHtml(here, date) || '';
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     // A morning ticket sets the start: nobody is told to be somewhere else at eight.
-    const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    const booked =
+      tkList().some((t) => t.day === date && t.at && t.at < '10:30') || bzOn(date)?.[0] < 10.5;
     // Once the quiet hour has gone, saying so helps nobody.
     put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
@@ -736,7 +737,7 @@ function rdMoment(here, d, i, date, arriving, since = i) {
   // Something small to look for, never more than a line in the fold (src/spots.js).
   put(false, 'eye', 'To spot', spTodayHtml(here, d));
   // It leads for two days, then waits in More.
-  put(!eve && since < 2, 'sun', 'Body clock', jlTodayHtml(since));
+  put(!eve && since < 2, 'sun', 'Body clock', jlTodayHtml(since, date));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
   put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));
