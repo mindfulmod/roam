@@ -121,10 +121,17 @@ function hnHero(ph) {
   const t = ph.t;
   if (ph.k === 'on') {
     const n = tpDays(t.from, tlToday()) + 1,
-      city = hnCityOn(n) || hnPlanCities(t)[0] || '';
+      off = hnOff(t),
+      city = hnCityOn(n) || hnPlanCities(t).at(off?.home ? -1 : 0) || '';
     return {
       pic: city || t.cover || hnDreamPic(),
-      h1: city ? `Day ${n} in ${shortName(C[city])}` : `Day ${n} of your trip`,
+      h1: off
+        ? off.home
+          ? 'Home again'
+          : `${shortName(C[city])} ${off.days === 1 ? 'tomorrow' : `in ${off.days} days`}`
+        : city
+          ? `Day ${n} in ${shortName(C[city])}`
+          : `Day ${n} of your trip`,
     };
   }
   if (ph.k === 'plan') {
@@ -160,9 +167,28 @@ function hnHero(ph) {
 function hnTicket(href, pic, title, sub, stub, label) {
   return `<a class="hn-ticket" href="${esc(href)}">${pic ? photoTag(pic, '', true, true) : `<i>${icon('route')}</i>`}<span class="hn-tk-body"><strong>${esc(title)}</strong><small>${sub}</small></span><span class="hn-stub" aria-label="${esc(label)}">${stub}</span></a>`;
 }
+// The trip is on, but you join later or went home sooner (src/comego.js): { home } or { days, from }.
+function hnOff(t) {
+  const dates = t.plan === '#/trip' ? rdDates() : null,
+    x = dates && dates.today >= dates.first && cgBefore(dates);
+  if (x) return { days: tpDays(dates.today, x.from), from: x.from };
+  return dates && dates.today > dates.last && dates.today <= dates.all ? { home: true } : null;
+}
 function hnFocus(ph) {
   const t = ph.t;
   if (ph.k === 'back') return ph.html;
+  const off = ph.k === 'on' && hnOff(t);
+  if (off)
+    return `<div class="hn-focus">${hnTicket(
+      '#/trip',
+      hnPlanCities(t).at(off.home ? -1 : 0) || t.cover,
+      off.home ? 'The others are still there' : 'You join the others',
+      off.home ? 'See their days, or start your story' : 'Ready to go: a few things to check',
+      off.home
+        ? `<b>${icon('home')}</b><em>home</em>`
+        : `<b>${esc(stDate(off.from, { day: 'numeric' }))}</b><em>${esc(stDate(off.from, { month: 'short' }))}</em>`,
+      off.home ? 'Home' : `You join ${stDate(off.from, { day: 'numeric', month: 'long' })}`,
+    )}</div>`;
   if (ph.k === 'on') {
     const n = tpDays(t.from, tlToday()) + 1,
       len = t.to ? tpDays(t.from, t.to) + 1 : 0,

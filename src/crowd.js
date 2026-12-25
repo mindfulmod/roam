@@ -109,7 +109,10 @@ function crTodayHtml(items, date, timed = {}) {
     // Nobody asks older parents to be out before 8 (src/gentle.js); at opening is soon enough.
     lead = items.find(
       (p) =>
-        crEarly(p) && !crShutOn(p, date) && !timed[p.id] && !(S.gentle && p.crowd.calm === 'early'),
+        crEarly(p) &&
+        !crShutOn(p, date) &&
+        !timed[p.id] &&
+        !(p.crowd.calm === 'early' && (S.gentle || new Date().getHours() >= 8)),
     );
   return (
     (shut.length

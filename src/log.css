@@ -941,6 +941,14 @@
 .tg-ask span {
   flex: 1 1 14em;
 }
+.tg-each > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
 .tg-faces {
   display: inline-flex;
 }

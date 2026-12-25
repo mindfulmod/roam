@@ -81,6 +81,12 @@ const prText = (h) =>
 function prNextEvent(c) {
   const ev = c.events || [];
   if (!ev.length) return '';
+  // One held while you are there comes before the calendar.
+  const day = hdWindow(c).trip && hdWindow(c).dates.find((x) => hdFest(c, x));
+  if (day) {
+    const f = hdFest(c, day);
+    return prLines(`${f.name}, ${hdDate(f.from > day ? f.from : day)}`, 'On your dates');
+  }
   const from = budgetMonth() || new Date().getMonth() + 1,
     gap = (e) => Math.min(...e.months.map((x) => (x - from + 12) % 12)),
     e = [...ev].sort((a, b) => gap(a) - gap(b))[0],
@@ -164,7 +170,10 @@ function prTiles(c) {
     `${c.name} in a minute`,
     guide,
     [
-      (g.watch || k.watch) && QG_SHORT.watch[(g.watch || k.watch)[0]],
+      // High is already up in Know first.
+      (g.watch || k.watch) &&
+        (g.watch || k.watch)[0] !== 3 &&
+        QG_SHORT.watch[(g.watch || k.watch)[0]],
       k.english && QG_SHORT.english[k.english[0]],
     ]
       .filter(Boolean)

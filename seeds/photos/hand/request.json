@@ -1,20 +1,633 @@
 {
   "picks": {
-    "zanzibar-nungwi-beach": {
-      "file": "Nungwi (2010-011-1318-T).jpg",
-      "caption": "A dhow pulled up on Nungwi Beach"
+    "tokyo-teamlab": {
+      "file": "Teamlab toyosu.jpg",
+      "caption": "The teamLab Planets building in Toyosu"
     },
-    "zanzibar-paje-beach": {
-      "file": "Paje beach at low tide.jpg",
-      "caption": "Paje Beach at low tide"
+    "kyoto-fushimi-sake-district": {
+      "file": "月桂冠大倉記念館 酒樽.jpg",
+      "caption": "Old sake barrels at the Gekkeikan Okura museum"
     },
-    "zanzibar-spice-farm-walk": {
-      "file": "Nutmeg in kizimbani zanzibar.jpg",
-      "caption": "Nutmeg cut open at a farm in Kizimbani"
+    "osaka-doguyasuji": {
+      "file": "Sennichimae Doguyasuji Shopping Street (51769113871).jpg",
+      "caption": "Doguyasuji shopping street"
     },
-    "zanzibar-the-rock-restaurant": {
-      "file": "The Rock Restaurant (7968685534).jpg",
-      "caption": "The Rock restaurant at low tide"
+    "osaka-osaka-museum-of-housing-and-living": {
+      "file": "- panoramio - jetsun (69).jpg",
+      "caption": "A model of old Osaka in the museum"
+    },
+    "osaka-minoo-park-waterfall": {
+      "file": "JP-Osaka-Minoo-Minootaki -Over-View.JPG"
+    },
+    "chiang-mai-nimmanhaemin-road": {
+      "file": "Thanon Nimmanhemin Shops ถนนนิมมานเหมินท์ ร้านค้า.jpg",
+      "caption": "Shops on Nimmanhaemin Road"
+    },
+    "siem-reap-artisans-angkor-workshops": {
+      "file": "A craftswoman lacquering at Artisans Angkor.jpg",
+      "caption": "Lacquer work at Artisans Angkor"
+    },
+    "siem-reap-cambodia-landmine-museum": {
+      "file": "Cambodia Landmine Museum.jpg",
+      "caption": "The museum's sign"
+    },
+    "ubud-campuhan-ridge-walk": {
+      "file": "Campuhan Ridge Walk, Ubud, Bali (15003625998).jpg"
+    },
+    "kuala-lumpur-royal-selangor-visitor-centre": {
+      "file": "World's Largest Pewter Tankard at the Royal Selangor Visitor Centre.jpg",
+      "caption": "The giant pewter tankard outside"
+    },
+    "beijing-panjiayuan-market": {
+      "file": "2016-09-10 Beijing Panjiayuan market 63 anagoria.jpg"
+    },
+    "florence-mercato-nuovo-craft-browse": {
+      "file": "Fontana del Porcellino, Florence (26583589242).jpg",
+      "caption": "The Porcellino, the bronze boar of Mercato Nuovo"
+    },
+    "naples-spaccanapoli-walk": {
+      "file": "Via San Biagio Dei Librai Piazetta Divino Amore.jpg",
+      "caption": "Via San Biagio dei Librai, part of Spaccanapoli"
+    },
+    "chania-skridlof-street-leather-browse": {
+      "file": "Holidays Greece - panoramio (916).jpg",
+      "caption": "Shops in Chania's old town",
+      "context": true,
+      "note": "A shopping street in Chania's old town; not verified as Skridlof Street."
+    },
+    "luxor-luxor-souk-craft-browse": {
+      "file": "Luxor bazar.JPG",
+      "caption": "The bazaar in Luxor"
+    },
+    "marrakech-yves-saint-laurent-museum": {
+      "file": "Architetti studio ko, museo YSL a Marrakech.jpg"
+    },
+    "fez-place-seffarine-metalwork": {
+      "file": "Saffarine Square DSCF4157.jpg",
+      "caption": "Place Seffarine"
+    },
+    "nairobi-giraffe-centre": {
+      "file": "Giraffe at Giraffe Centre Nairobi, Kenya.jpg"
+    },
+    "arusha-arusha-declaration-museum": {
+      "file": "Arusha Declaration Monument.jpg",
+      "caption": "The Arusha Declaration Monument",
+      "context": true,
+      "note": "The monument beside the museum; not the museum itself."
+    },
+    "arusha-napuru-waterfall-walk": {
+      "file": "Napuru waterfalls.jpg",
+      "caption": "Napuru waterfall"
+    },
+    "lima-mali": {
+      "file": "Museum of Art of Lima, Peru.jpg"
+    },
+    "arequipa-sabandia": {
+      "file": "Sabandía 1981 01.jpg"
+    },
+    "la-paz-sagarnaga": {
+      "file": "05-Mercado de las Brujas (La Paz)-1.jpg",
+      "caption": "The Witches' Market",
+      "context": true,
+      "note": "The Witches' Market, around the corner from Calle Sagárnaga."
+    },
+    "la-paz-musef": {
+      "file": "Museo Nacional de Etnografía y Folklore 02.jpg"
+    },
+    "buenos-aires-tango": {
+      "file": "Argentina-02195 - Tango Show (49024279941).jpg",
+      "caption": "A tango show in Buenos Aires",
+      "context": true,
+      "note": "A tango show in Buenos Aires; not verified as one in San Telmo."
+    },
+    "cartagena-rosario": {
+      "file": "Isla del Rosario 1.jpg",
+      "caption": "One of the Rosario Islands"
+    },
+    "cartagena-oro-zenu": {
+      "file": "Museo del Oro Zenú i.jpg"
+    },
+    "cartagena-naval": {
+      "file": "Museo Naval del Caribe.JPG"
+    },
+    "quito-craft": {
+      "file": "Mercado Artesanal - Quito, Ecuador - South America (4870830596).jpg"
+    },
+    "quito-intinan": {
+      "file": "Museo Inti Ñan Ecuador575.jpg"
+    },
+    "puerto-iguazu-aripuca": {
+      "file": "La Aripuca, Puerto Iguazu, ARG 2.jpg"
+    },
+    "puerto-iguazu-macuco": {
+      "file": "Salto Arrechea 03.JPG",
+      "caption": "Salto Arrechea, at the end of the trail"
+    },
+    "springdale-angels": {
+      "file": "Angels Landing Trail Zion NP 27-08-2025 01.jpg",
+      "caption": "The chains on the way up Angels Landing"
+    },
+    "springdale-galleries": {
+      "file": "Springdale, Utah 2.jpg",
+      "caption": "The main street in Springdale"
+    },
+    "springdale-history-museum": {
+      "file": "Museum, Zion NP 5-14 (20412236920).jpg"
+    },
+    "flagstaff-wupatki": {
+      "file": "Ancient Wupatki pueblos.jpg"
+    },
+    "moab-outdoor": {
+      "file": "100 North and Main St Moab UT 2025-05-16 09-51-27.jpg",
+      "caption": "Main Street in Moab"
+    },
+    "medellin-via-primavera": {
+      "file": "Provenza, Medellín.jpg",
+      "caption": "Provenza at night",
+      "context": true,
+      "note": "Provenza, the streets around Vía Primavera; not the shops themselves."
+    },
+    "mexico-city-ciudadela": {
+      "file": "Alebrije de dragón.jpg",
+      "caption": "Alebrijes at La Ciudadela"
+    },
+    "nara-higashimuki-shopping-arcade": {
+      "file": "JP-Nara-Einkaufstr.jpg",
+      "caption": "A covered shopping street in Nara",
+      "context": true,
+      "note": "A covered shopping street in central Nara; not verified as Higashimuki."
+    },
+    "busan-beomeosa-temple": {
+      "file": "Front exterior view of Beomeosa temple with three stairs and blue sky in Busan South Korea.jpg"
+    },
+    "zanzibar-freddie-mercury-museum": {
+      "file": "Photo of museum in Stone Town.jpg"
+    },
+    "zanzibar-prison-island-excursion": {
+      "file": "Tortuga gigante de Aldabra (Aldabrachelys gigantea), isla Changuu, Tanzania, 2024-05-31, DD 10.jpg",
+      "caption": "A giant tortoise on Prison Island"
+    },
+    "amalfi-path-of-the-gods": {
+      "file": "Il Sentiero degli dei.jpg"
+    },
+    "petra-high-place-of-sacrifice": {
+      "file": "De Hoge Offerplaats.jpg",
+      "caption": "The altar at the High Place of Sacrifice"
+    },
+    "luang-prabang-morning-alms-giving": {
+      "file": "Alms giving ceremony in Luang Prabang 3.jpg"
+    },
+    "victoria-falls-the-falls": {
+      "file": "The Smoke that Thunders, Victoria Falls, Zimbabwe (14536310395).jpg",
+      "caption": "Victoria Falls through the rainforest"
+    },
+    "krabi-hong-islands": {
+      "file": "Krabi, Than Bok Korani, 2014(december) - panoramio (1).jpg"
+    },
+    "bodrum-bodrum-old-town-and-marina": {
+      "file": "Bodrum marina, Turkey (5654561350).jpg",
+      "caption": "Bodrum marina"
+    },
+    "bodrum-bodrum-gulet-day": {
+      "file": "Turkey.Bodrum023.jpg",
+      "caption": "A gulet off Bodrum"
+    },
+    "koh-phangan-koh-phangan-haad-rin": {
+      "file": "Full Moon Party Ko Pha Ngan.jpg",
+      "caption": "The Full Moon Party on Haad Rin"
+    },
+    "koh-phangan-koh-phangan-secret-beach": {
+      "file": "Haad Yao, Ko Phangan in 2023 2.jpg",
+      "caption": "Haad Yao"
+    },
+    "koh-tao-koh-tao-diving": {
+      "file": "Dive boat in Koh Tao, Thailand.jpg",
+      "caption": "A dive boat off Koh Tao"
+    },
+    "sukhothai-wat-sa-si": {
+      "file": "13th Century Thai City of Sukhothai- Wat Sa Si, Sukhothai Historical Park 1.jpg"
+    },
+    "kas-kas-old-town": {
+      "file": "2023-11-16 Kaş Old Town 4.jpg",
+      "caption": "Kaş old town"
+    },
+    "palma-palma-old-town": {
+      "file": "Ochre houses with balconies and green shutters, Palma de Mallorca (IMG 2633).jpg",
+      "caption": "A street in Palma's old town"
+    },
+    "cancun-cancun-musa": {
+      "file": "Dream Collector (13752570444).jpg"
+    },
+    "cancun-cancun-downtown": {
+      "file": "Mercado 28, Cancún 2014.jpg",
+      "caption": "Mercado 28"
+    },
+    "san-miguel-de-allende-san-miguel-centro": {
+      "file": "Church at San Miguel de Allende, GTO, Mexico - panoramio.jpg",
+      "caption": "The Parroquia and the Jardín"
+    },
+    "medina-medina-hejaz-railway": {
+      "file": "Madinah Museum.JPG"
+    },
+    "jeddah-jeddah-obhur-diving": {
+      "file": "شعاب مرجانية بكهوف \"أبو مدافع\" شمال محافظة جدة (2025).jpg",
+      "caption": "Coral reef in the Jeddah region"
+    },
+    "alula-alula-old-town": {
+      "file": "Old Town, Al-'Ula (3).jpg"
+    },
+    "varanasi-varanasi-boat-ride": {
+      "file": "Sunrise boat ride on the Ganges, Varanasi.jpg"
+    },
+    "bodh-gaya-bodh-gaya-monasteries": {
+      "file": "Royal Thai Monastery Bodh Gaya 16 March 2024.jpg",
+      "caption": "The Royal Thai Monastery"
+    },
+    "udaipur-udaipur-city-palace": {
+      "file": "Udaipur City Palace.jpg"
+    },
+    "lourdes-lourdes-torchlight": {
+      "file": "Torchlight Procession Rosary Square Lourdes.jpg"
+    },
+    "lourdes-lourdes-bernadette": {
+      "file": "France-002064B - Boly Mill - Home of St. Bernadette (15749908326).jpg",
+      "caption": "The Boly Mill, where Bernadette was born"
+    },
+    "fatima-fatima-aljustrel": {
+      "file": "Casa da Lúcia - Aljustrel, Fátima - 02.jpg",
+      "caption": "Lúcia's house in Aljustrel"
+    },
+    "lumbini-lumbini-monastic-zone": {
+      "file": "German Buddhist Temple (9105852247).jpg",
+      "caption": "The German temple in the Monastic Zone"
+    },
+    "kandy-kandy-bahirawakanda": {
+      "file": "Sri Maha Bodhi Vihara Statue in Kandy.jpg"
+    },
+    "ise-ise-geku": {
+      "file": "Ise-Shrine Geku-Gate.jpg",
+      "caption": "The main gate of the Outer Shrine"
+    },
+    "ise-ise-oharai-machi": {
+      "file": "Oharaimachi-dori Street 20190130-7.jpg",
+      "caption": "Oharai-machi"
+    },
+    "lhasa-lhasa-yamdrok": {
+      "file": "4,794m Kamba La Yamdrok Tso Tibet China 西藏 羊卓雍湖 - panoramio.jpg"
+    },
+    "bali-sanur-beach-path": {
+      "file": "Sanur Beach Bali Indonesia - panoramio (20).jpg",
+      "caption": "Sanur beach"
+    },
+    "jeju-jeju-haenyeo": {
+      "file": "Haenyo 8101.jpg",
+      "caption": "Haenyeo with their catch"
+    },
+    "sharm-el-sheikh-sharm-old-market": {
+      "file": "Sharm El Sheikh Old Market - panoramio (1).jpg"
+    },
+    "glasgow-glasgow-music": {
+      "file": "Baby Chaos live at King Tuts in Glasgow.jpg",
+      "caption": "A gig at King Tut's Wah Wah Hut"
+    },
+    "lofoten-lofoten-reinebringen": {
+      "file": "Reinebringen reine lofoten tunliweb 02.jpg",
+      "caption": "The view from Reinebringen"
+    },
+    "halong-bay-halong-lanha": {
+      "file": "Hòn Bút 1.jpg",
+      "caption": "Lan Ha Bay"
+    },
+    "halong-bay-halong-catba": {
+      "file": "Cat Ba National Park 01.jpg"
+    },
+    "sapa-sapa-muonghoa": {
+      "file": "Mường Hoa Valley 15.jpg",
+      "caption": "Mường Hoa Valley"
+    },
+    "sapa-sapa-bacha": {
+      "file": "Bac Ha market day, Vietnam.jpg"
+    },
+    "phu-quoc-pq-sao": {
+      "file": "Bai Sao, Phú Quốc, Vietnam (3870300491).jpg"
+    },
+    "phu-quoc-pq-cablecar": {
+      "file": "Phu Quoc cable car - view to old town.jpg",
+      "caption": "The view from the cable car"
+    },
+    "phu-quoc-pq-dinhcau": {
+      "file": "Dinh Cậu (37111073673).jpg"
+    },
+    "da-lat-dl-datanla": {
+      "file": "Datanla Waterfall 2.jpg"
+    },
+    "da-lat-dl-canyoning": {
+      "file": "Thác Datanla, Đà Lạt.JPG",
+      "caption": "Datanla Falls",
+      "context": true,
+      "note": "Datanla Falls, where Da Lat's canyoning runs; not taken on a tour."
+    },
+    "chengdu-cd-opera": {
+      "file": "Chengdu-opera-sichuan-marionetas-d04.jpg",
+      "caption": "A Sichuan opera show in Chengdu"
+    },
+    "mykonos-myk-chora": {
+      "file": "Chora Street, Mykonos, Greece (53504496502).jpg"
+    },
+    "mykonos-myk-beaches": {
+      "file": "Elias Beach on Mykonos.JPG",
+      "caption": "Elia beach"
+    },
+    "hakone-hakone-onsen": {
+      "file": "Hakone yumoto onsen 2.jpg",
+      "caption": "Hakone Yumoto, a hot-spring town in Hakone",
+      "context": true,
+      "note": "Hakone Yumoto, a hot-spring town in Hakone; the baths themselves are not pictured."
+    },
+    "chefchaouen-chef-spanishmosque": {
+      "file": "Chefchaouen, Morocco (32796876508).jpg"
+    },
+    "essaouira-ess-argan": {
+      "file": "Argan paste making in Morocco.jpg",
+      "caption": "Making argan paste by hand in Morocco",
+      "context": true,
+      "note": "Argan paste made by hand in Morocco; not verified as near Essaouira."
+    },
+    "merzouga-mer-camp": {
+      "file": "Erg Chebbi, Sahara Desert, Morocco.jpg",
+      "caption": "A Berber tent at Erg Chebbi"
+    },
+    "alexandria-alx-alamein": {
+      "file": "ElAlameinCommonwealthWarCemetery.jpg",
+      "caption": "El Alamein Commonwealth cemetery"
+    },
+    "lagos-lagos-hangingvalleys": {
+      "file": "Praia de Vale Espinhaço - Portugal (52960571275).jpg",
+      "caption": "Cliffs at Vale Espinhaço, on the trail"
+    },
+    "funchal-fun-levada": {
+      "file": "Levada walk, Madeira - May 2008.jpg"
+    },
+    "ponta-delgada-pdl-fogo": {
+      "file": "2012-10-15 13-46-19 Portugal Azores Lombadas.JPG"
+    },
+    "ponta-delgada-pdl-gorreana": {
+      "file": "2019-05-26 16-33-36 PT Sao Miguel JHe K70 (54580855379).jpg"
+    },
+    "plitvice-plit-upper": {
+      "file": "Plitvice upper lake view, July 2011.jpg"
+    },
+    "plitvice-plit-viewpoint": {
+      "file": "Croatia-01019 - Last View of Plitvice Lake National Park (9453725600).jpg",
+      "caption": "The Big Waterfall from above"
+    },
+    "hvar-hvar-fortica": {
+      "file": "Spanish Fortress, Hvar 02.jpg"
+    },
+    "koyasan-koyasan-shukubo": {
+      "file": "高野山 一乗院2 Koyasan (Mount Koya) - panoramio.jpg",
+      "caption": "Ichijō-in, a temple that takes guests"
+    },
+    "zhangjiajie-zjj-yuanjiajie": {
+      "file": "武陵源景区袁家界风光 - panoramio.jpg",
+      "caption": "Yuanjiajie in the mist"
+    },
+    "zhangjiajie-zjj-goldenwhip": {
+      "file": "金鞭溪风光 - panoramio.jpg",
+      "caption": "The peaks over Golden Whip Stream"
+    },
+    "zermatt-zer-fivelakes": {
+      "file": "043 Matterhorn reflecting in Stellisee at sunset Photo by Giles Laurent.jpg",
+      "caption": "The Matterhorn in the Stellisee"
+    },
+    "zermatt-zer-hinterdorf": {
+      "file": "3716 - Zermatt - Hinterdorfstrasse.JPG",
+      "caption": "Hinterdorfstrasse"
+    },
+    "ibiza-ibz-clubs": {
+      "file": "Pacha Ibiza Cherries.jpg",
+      "caption": "Pacha's cherries"
+    },
+    "ibiza-ibz-santa-gertrudis": {
+      "file": "Santa Gertrudis, Ibiza 17 May 2011.JPG",
+      "caption": "Santa Gertrudis"
+    },
+    "valletta-vlt-blue-lagoon": {
+      "file": "Malta - Ghajnsielem - Comino - Blue Lagoon (Comino) 02 ies.jpg"
+    },
+    "maldives-mle-housereef": {
+      "file": "Vaavu Atoll, Maldives - panoramio (12).jpg",
+      "caption": "A reef in Vaavu Atoll"
+    },
+    "playa-del-carmen-pdc-beach": {
+      "file": "Mamita Beach - panoramio.jpg",
+      "caption": "Mamitas beach"
+    },
+    "playa-del-carmen-pdc-cenotes": {
+      "file": "Cueva Río Secreto (1).jpg",
+      "caption": "The river cave at Río Secreto"
+    },
+    "los-cabos-cab-chileno": {
+      "file": "Fishes of Chileno - panoramio.jpg",
+      "caption": "Fish in Chileno Bay"
+    },
+    "los-cabos-cab-whales": {
+      "file": "Humpback whale breaching off Cabo San Lucas.jpg",
+      "caption": "A humpback whale off Cabo San Lucas"
+    },
+    "san-juan-sju-bio": {
+      "file": "Las Cabezas de San Juan PR Fajardo IMG 2384 Laguna Grande.JPG",
+      "caption": "Laguna Grande by day"
+    },
+    "la-fortuna-lfo-bridges": {
+      "file": "Arenal Hanging Bridges, Costa Rica2.jpg"
+    },
+    "manuel-antonio-mna-mangrove": {
+      "file": "Kayaking the mangrove in Isla de Damas - panoramio.jpg",
+      "caption": "Kayaking in the mangroves of Damas Island"
+    },
+    "kruger-kru-gamedrive": {
+      "file": "Kruger National Park (34165272663).jpg",
+      "caption": "A game drive stop in Kruger"
+    },
+    "serengeti-ser-balloon": {
+      "file": "Serengeti Balloon.jpg",
+      "caption": "A balloon over the Serengeti"
+    },
+    "maasai-mara-mar-village": {
+      "file": "Masai Tribe Dance.jpg",
+      "caption": "Maasai dancers",
+      "context": true,
+      "note": "Maasai dancers; not verified as this village."
+    },
+    "savannah-sav-squares": {
+      "file": "Chippewa Square Savannah.JPG",
+      "caption": "Chippewa Square"
+    },
+    "maui-mau-molokini": {
+      "file": "Molokini-crater-maui.jpg",
+      "caption": "Molokini crater"
+    },
+    "tallinn-tll-telliskivi": {
+      "file": "Telliskivi Loomelinnak 2021 3.jpg"
+    },
+    "riga-rig-artnouveau": {
+      "file": "Riga Elizabetes iela 10.jpg",
+      "caption": "Elizabetes iela 10b"
+    },
+    "sarajevo-sjj-mostar": {
+      "file": "Mostar Stari Most BW 2024-10-01 13-00-05.jpg",
+      "caption": "Stari Most in Mostar"
+    },
+    "ushuaia-ush-penguins": {
+      "file": "Magellanic Penguins (5540800197).jpg"
+    },
+    "el-calafate-fte-minitrek": {
+      "file": "Glaciar Perito Moreno icetrekking.JPG",
+      "caption": "Trekking on the Perito Moreno Glacier"
+    },
+    "puerto-natales-pnt-w": {
+      "file": "Las Torres - Flickr - Doug Scortegagna.jpg",
+      "caption": "The Torres del Paine, on the W Trek"
+    },
+    "salvador-ssa-capoeira": {
+      "file": "Centro Histórico. Foto Tatiana Azeviche (31934506025).jpg",
+      "caption": "Capoeira in Salvador's old town"
+    },
+    "brisbane-bne-citycat": {
+      "file": "CityCat Spirit of Brisbane berthed at Riverside Ferry Terminal Brisbane P1260547.jpg",
+      "caption": "The CityCat Spirit of Brisbane"
+    },
+    "rotorua-rot-tepuia": {
+      "file": "Pohutu Geyser, New Zealand.jpg",
+      "caption": "Pōhutu Geyser"
+    },
+    "fiji-fji-village": {
+      "file": "Fijian kava ceremony.jpg",
+      "caption": "A kava ceremony in Fiji"
+    },
+    "sossusvlei-sos-balloon": {
+      "file": "Namib, aéreas (2006) 32.jpg",
+      "caption": "The Namib from the air"
+    },
+    "okavango-oka-mokoro": {
+      "file": "Mokoro In the Kavango Delta Botswana.jpg"
+    },
+    "addis-ababa-add-dance": {
+      "file": "Ethiopia IMG 4601 Addis Abeba (39440691322).jpg",
+      "caption": "A dance show in Addis Ababa"
+    },
+    "boracay-bor-puka": {
+      "file": "Puka Beach Boracay - panoramio - Tuderna.jpg"
+    },
+    "nha-trang-nha-hon-mun": {
+      "file": "Hon Mun island (Hòn Mun), Cam Ranh, Nha Trang, Việt Nam 20140518 105634 (taken with Samsung Galaxy Note 3).jpg"
+    },
+    "florianopolis-flp-joaquina": {
+      "file": "Dunas da Joaquina - ao pôr do sol - Florianópolis SC Brasil.JPG"
+    },
+    "florianopolis-flp-lagoinha": {
+      "file": "Lagoinha do leste (24667149741).jpg"
+    },
+    "la-fortuna-lfo-zipline": {
+      "file": "Zip-line over rainforest canopy 4 January 2005, Costa Rica.jpg",
+      "caption": "A zip line over the rainforest in Costa Rica",
+      "context": true,
+      "note": "A zip line in Costa Rica; not verified as near La Fortuna."
+    },
+    "serengeti-ser-kopjes": {
+      "file": "Kopjes on the serengeti national park tanzania africa landscape.jpg",
+      "caption": "Kopjes in the Serengeti",
+      "context": true,
+      "note": "Kopjes elsewhere in the Serengeti; not verified as Moru."
+    },
+    "valparaiso-vap-ascensores": {
+      "file": "Ascensor Concepción.JPG",
+      "caption": "Ascensor Concepción"
+    },
+    "sorrento-sor-regina": {
+      "file": "Sorrento 2013 - 3 (9694522728).jpg"
+    },
+    "uluru-ulu-camel": {
+      "file": "Uluru camel farm 1.jpg",
+      "caption": "The camels at Uluru's camel farm"
+    },
+    "mombasa-mom-haller": {
+      "file": "Masai giraffa at haller park mombasa.jpg",
+      "caption": "A giraffe at Haller Park"
+    },
+    "muscat-mct-mutrah": {
+      "file": "Mutrah (2).jpg",
+      "caption": "The gate of Mutrah Souq"
+    },
+    "samarkand-smk-konigil": {
+      "file": "084 Molí paperer Meros (Konigil, Samarcanda), pelant les escorces de morera.jpg",
+      "caption": "Making silk paper at the Meros mill in Konigil"
+    },
+    "san-pedro-belize-spb-holchan": {
+      "file": "Nurse Shark (Ginglymostoma cirratum) (36552532791).jpg",
+      "caption": "A nurse shark at Hol Chan"
+    },
+    "san-pedro-belize-spb-secret": {
+      "file": "Secret Beach Ambergris Caye, Belize, January 2022 - 02.jpg"
+    },
+    "glacier-gla-avalanche": {
+      "file": "Avalanche Lake, Glacier National Park.jpg"
+    },
+    "glacier-gla-whitefishmtn": {
+      "file": "Need added to an album (5559076513).jpg"
+    },
+    "gatlinburg-gsm-skybridge": {
+      "file": "SkyBridge at Gatlingburg SkyPark - 3.jpg"
+    },
+    "bar-harbor-aca-carriage": {
+      "file": "Acadia Carriage Path Bicycles.JPG",
+      "caption": "Cycling an Acadia carriage road"
+    },
+    "bar-harbor-aca-beehive": {
+      "file": "Iron Rungs support.jpg",
+      "caption": "Iron rungs on the Beehive Trail"
+    },
+    "sucre-suc-recoleta": {
+      "file": "Bolivia -Sucre - La Recoleta.jpg",
+      "caption": "Through the arches at La Recoleta"
+    },
+    "cuenca-cue-pumapungo": {
+      "file": "Cuenca Ecuador198.JPG",
+      "caption": "The ruins at Pumapungo"
+    },
+    "salento-sal-mirador": {
+      "file": "Mirador Alto de la Cruz, Salento.jpg"
+    },
+    "vientiane-vte-cope": {
+      "file": "Imitation cluster bombs hang inside the COPE centre (10704328494).jpg",
+      "caption": "Model cluster bombs inside the centre"
+    },
+    "estes-park-est-moraine": {
+      "file": "Moraine Park Valley, Rocky Mountain National Park.jpg"
+    },
+    "estes-park-est-skypond": {
+      "file": "Cathedral Spires, Sky Pond.jpg",
+      "caption": "Sky Pond under the Cathedral Spires"
+    },
+    "bryce-bry-sunrise": {
+      "file": "Sunrise Point Bryce Canyon November 2018 003.jpg",
+      "caption": "Dawn at Sunrise Point"
+    },
+    "bryce-bry-stars": {
+      "file": "Bryce Canyon National Park under that stars.jpg",
+      "caption": "The Milky Way over Bryce Canyon"
+    },
+    "joshua-tree-jt-skull": {
+      "file": "Arch Rock, Joshua Tree - Flickr - macrophile.jpg",
+      "caption": "Arch Rock"
+    },
+    "everglades-evg-pahayokee": {
+      "file": "Pahayokee Trail (53616402987).jpg"
+    },
+    "everglades-evg-airboat": {
+      "file": "Everglades Holiday Park Airboat.jpg",
+      "caption": "An airboat in the Everglades"
     }
   }
 }

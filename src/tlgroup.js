@@ -107,14 +107,18 @@ function tgPeopleHtml() {
   );
 }
 // Friends waiting for your yes to join a trip: over its log, and over its plan.
-const tgAsksHtml = (trip) =>
-  (tsNeeds()?.approvals || [])
-    .filter((a) => a.trip === trip)
-    .map(
-      (a) =>
-        `<p class="tg-ask">${icon('friends')} <span><strong>${esc(a.name)}</strong> would like to join (${esc(a.by)} asked). Everyone on the trip says yes first.</span><button class="btn small" data-action="tg-yes" data-id="${a.id}" data-trip="${trip}">Say yes</button></p>`,
-    )
-    .join('');
+const tgAsksHtml = (trip) => {
+  const list = (tsNeeds()?.approvals || []).filter((a) => a.trip === trip),
+    ids = list.map((a) => a.id);
+  // A big family asks one by one; you can let them all in together, each named.
+  if (list.length > 1) {
+    const by = [...new Set(list.map((a) => a.by))];
+    return `<p class="tg-ask">${icon('friends')} <span><strong>${esc(listNames(list.map((a) => a.name)))}</strong> would like to join (${esc(listNames(by))} asked). Everyone on the trip says yes first.</span><button class="btn small" data-action="tg-yes" data-id="${ids.join(' ')}" data-trip="${trip}">Yes to all ${ids.length}</button></p><details class="tg-each"><summary>One by one</summary>${list.map((a) => tgAskHtml(a, trip)).join('')}</details>`;
+  }
+  return list.map((a) => tgAskHtml(a, trip)).join('');
+};
+const tgAskHtml = (a, trip) =>
+  `<p class="tg-ask">${icon('friends')} <span><strong>${esc(a.name)}</strong> would like to join (${esc(a.by)} asked). Everyone on the trip says yes first.</span><button class="btn small" data-action="tg-yes" data-id="${a.id}" data-trip="${trip}">Say yes</button></p>`;
 // Saved on the phone, and whether it has reached everyone yet.
 function tgSavedHtml() {
   const trip = TL?.shared;
@@ -742,18 +746,21 @@ document.addEventListener('click', async (ev) => {
     tgNeedsChanged();
     return toast('Invite turned down.');
   }
-  if (a === 'tg-yes' && tsId(id)) {
+  const ids = a === 'tg-yes' ? String(id).split(' ').filter(tsId) : [];
+  if (ids.length) {
     const trip = tsId(b.dataset.trip) || TL?.shared || PL?.trip;
     if (!trip) return;
     b.disabled = true;
-    const r = await bkAdd('trip_traveller_approvals', {
-      trip_id: trip,
-      invitee_id: id,
-      traveller_id: me,
-    });
-    if (!r.ok && r.status !== 409) {
-      b.disabled = false;
-      return toast(bkProblem(r));
+    for (const who of ids) {
+      const r = await bkAdd('trip_traveller_approvals', {
+        trip_id: trip,
+        invitee_id: who,
+        traveller_id: me,
+      });
+      if (!r.ok && r.status !== 409) {
+        b.disabled = false;
+        return toast(bkProblem(r));
+      }
     }
     await tsPullNeeds();
     tgNeedsChanged();

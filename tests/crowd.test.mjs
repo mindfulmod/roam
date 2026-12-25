@@ -29,7 +29,7 @@ test('crowds: Today order, shut stop, place sheet tiles and a calmer place', asy
   const page = await openApp(browser, origin, { state: STATE, hash: '#/trip' });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.clock.install({ time: new Date('2027-07-12T08:30:00') });
+  await page.clock.install({ time: new Date('2027-07-12T07:30:00') });
   await page.reload();
   await page.waitForSelector('.rd-today');
 

@@ -100,12 +100,23 @@ function rdDates() {
     span = totalDays() + transferDays(),
     d = new Date(first + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + span - 1);
-  return { first, last: d.toISOString().slice(0, 10), span, today: tlToday() };
+  const all = d.toISOString().slice(0, 10),
+    // Going home before the others: your trip ends on your own last day (src/comego.js).
+    mine = cgEnd(first, all);
+  return { first, last: mine || all, all, span, today: tlToday() };
 }
 
 // Every day of the plan in order, as buildDaysHtml lays them out: city days, then a travel day
 // between two cities.
+// The Trip page asks dozens of times in one drawing: worked out once there (dayMemo), handed out as
+// copies, since some add to a day.
 function rdDayList() {
+  if (!dayMemo) return rdDayListNow();
+  const key = 'days ' + JSON.stringify([S.startDate, S.trip, S.days, S.nights]);
+  if (!dayMemo.has(key)) dayMemo.set(key, rdDayListNow());
+  return dayMemo.get(key).map((d) => ({ ...d }));
+}
+function rdDayListNow() {
   const out = [];
   for (let ci = 0; ci < S.trip.length; ci++) {
     const c = C[S.trip[ci]];
@@ -116,6 +127,11 @@ function rdDayList() {
     const l = leg(c, next);
     out.push(l.night ? { city: c, items: [], night: next, leg: l } : { city: c, to: next, leg: l });
   }
+  const dates = rdDates();
+  if (!dates || dates.last === dates.all) return out;
+  // Yours end sooner: the others may move on that day, you go home from here.
+  out.length = Math.min(out.length, tpDays(dates.first, dates.last) + 1);
+  if (out.at(-1).to || out.at(-1).night) out.push({ city: out.pop().city, items: [] });
   return out;
 }
 
@@ -597,13 +613,13 @@ function rdTodayHtml(dates) {
       go && !d.to
         ? `<p class="rd-line rd-next">${icon(tvIcon(c, go))}<span>Tomorrow: ${esc(tvMode(c, go))} to ${esc(go.name)}${next.to && tvFlyNote(c, go) ? `<br><small>${esc(tvFlyNote(c, go))}</small>` : ''}</span></p>${tvTomorrowHtml(c, go)}`
         : i === list.length - 2 && !d.to
-          ? lvTomorrowHtml(C[S.trip.at(-1)], dates)
+          ? lvTomorrowHtml(list.at(-1).city, dates)
           : '';
   // Arriving somewhere new: the first day of the trip, or a flying travel day. A train day's own
   // road already says where it lands, so the airports would only be noise there.
   const road = d.to && tvShow(c, d.to),
     arrive =
-      (i === 0 || d.to) && !road && (here.arrive || here.arrival)
+      (i === 0 || d.to || cgJoins(dates)) && !road && (here.arrive || here.arrival)
         ? `<details class="rd-arrive"${here.arrive && new Date().getHours() < 17 ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
         : '';
   // What matters at this hour leads; the rest waits, folded, in "More for today".
@@ -613,7 +629,7 @@ function rdTodayHtml(dates) {
       ? { now: hmTodayHtml(here, i, dates.today), more: [] }
       : rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
-  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
+  return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops && d.items?.length ? cgTheirs(dates) : ''}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
     (d.items || []).map((p) => p.id),
   )}${geTodayHtml()}${rdDockHtml(here, d.to ? [] : d.items || [])}${tomorrow}${i === 0 ? '' : arrive}${rdMoreHtml(more)}<div class="rd-help">${calls ? `<div class="rd-calls" aria-label="Emergency numbers in ${esc(here.country)}">${calls}</div>` : ''}<div class="rd-tools">${stay ? `<button class="btn light small rd-staybtn" data-action="rd-stay" data-id="${here.id}">${icon('pin')} My stay</button>` : ''}${here.say?.length ? `<button class="btn light small rd-staybtn" data-action="say" data-id="${here.id}">${icon('chat')} Say it</button>` : ''}${flTodayButton(d, i)}${fdButton(here, 'btn light small rd-staybtn')}<button class="btn light small rd-staybtn" data-action="sf-share" data-id="${here.id}">${icon('share')} Let someone know</button><button class="btn light small rd-staybtn" data-action="help" data-id="${here.id}">${icon('shield')} Something wrong?</button></div></div></section>`;
@@ -656,6 +672,7 @@ function rdMoment(here, d, i, date, arriving) {
     put(h < 12 || hol.includes('hd-real'), 'calendar', 'Days off', hol);
     // A morning ticket sets the start: nobody is told to be somewhere else at eight.
     const booked = tkList().some((t) => t.day === date && t.at && t.at < '10:30');
+    // Once the quiet hour has gone, saying so helps nobody.
     put(am && !booked, 'clock', 'Crowds', booked ? '' : early);
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
@@ -663,7 +680,9 @@ function rdMoment(here, d, i, date, arriving) {
     // Winter roads before a day out of town, and the evening before (src/winter.js).
     put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
-    put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
+    const foot = ezTodayHtml(here, d.items);
+    put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', foot);
+    put(false, 'walk', 'Go easy', foot && !(S.gentle && ezEasy()) ? ezSwitch(' small') : '');
     // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
     put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d, date));
     // The first two days in a high city, and a high sight today (src/high.js).
@@ -689,7 +708,8 @@ function rdMoment(here, d, i, date, arriving) {
   put(h < 13, 'shield', 'Heads-up', tpTodayHtml(here, d));
   // Something small to look for, never more than a line in the fold (src/spots.js).
   put(false, 'eye', 'To spot', spTodayHtml(here, d));
-  put(!eve, 'sun', 'Body clock', jlTodayHtml(i));
+  // It leads for two days, then waits in More.
+  put(!eve && i < 2, 'sun', 'Body clock', jlTodayHtml(i));
   put(eve, 'moon', 'After dark', sfTodayHtml(here));
   // Out alone: a running "back by" leads; travelling alone, the pick waits in More (src/solo.js).
   put(soTodayNow(here), 'solo', 'Out alone', soTodayHtml(here));
@@ -782,7 +802,10 @@ function rdMoreHtml(more) {
 function rdCardHtml() {
   if (!S.trip.length) return '';
   const dates = rdDates();
-  if (dates && dates.today > dates.last) return '';
+  if (dates && dates.today > dates.last) return dates.today <= dates.all ? cgHomeHtml(dates) : '';
+  // The others are there and you are still on your way: what is left to get ready.
+  const wait = dates && dates.today >= dates.first && cgBefore(dates);
+  if (wait) return cgWaitHtml(dates, wait) + rdReadyHtml({ ...dates, first: wait.from });
   if (dates && dates.today >= dates.first) return rdTodayHtml(dates);
   return rdReadyHtml(dates);
 }

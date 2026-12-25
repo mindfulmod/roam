@@ -85,6 +85,7 @@ function geApply(plan, op, me) {
       by: me,
       paid: op.row.paid_by,
       for: op.row.shared_by,
+      shares: op.row.shares || null,
       amount: op.row.amount,
       currency: op.row.currency,
       what: op.row.what,
@@ -92,6 +93,7 @@ function geApply(plan, op, me) {
       day: op.row.day,
       at: now,
     });
+  else if (op.k === 'p:gparty') cgApply(plan, op, me);
   else if (op.k === 'p:gunspend') plan.spends = plan.spends.filter((x) => x.id !== op.spend);
   else splApply(plan, op, me);
 }
@@ -127,6 +129,7 @@ async function geSend(op, me) {
     );
   }
   if (op.k === 'p:gspend') return tsIns('trip_spends', { ...op.row, trip_id: t, added_by: me });
+  if (op.k === 'p:gparty') return cgSend(op, me);
   if (op.k === 'p:gunspend') return bkRemove('trip_spends', `id=eq.${op.spend}`);
   if (['p:gsplit', 'p:gside', 'p:gpick', 'p:gregroup'].includes(op.k)) return splSend(op, me);
   return { ok: false, status: 400, data: { message: 'This change is from a newer version.' } };
@@ -139,6 +142,13 @@ function geQueue(ops) {
 }
 
 // ---------------------------------------------------------------- even up
+// One share each, or a number for each: null when every share is the same.
+const geShares = (list, n) =>
+  Array.isArray(list) && list.length === n && list.every((x) => x >= 1 && x <= 99)
+    ? list.map(Number)
+    : null;
+// What each person in the form counts for: a family by its heads, unless you split it yourself.
+const geShareOf = (plan, id) => geMoney.own?.[id] || cgHeads(plan, id);
 // The fewest payments that even up what was shared, in each currency, worked out the same way
 // on every phone (largest first, then by id). Amounts in cents.
 function geEven(plan) {
@@ -146,9 +156,9 @@ function geEven(plan) {
   for (const x of plan.spends) {
     const n = (nets[x.currency] ||= new Map()),
       cents = Math.round(x.amount * 100),
-      each = cents / x.for.length;
+      all = x.shares ? x.shares.reduce((a, b) => a + b, 0) : x.for.length;
     n.set(x.paid, (n.get(x.paid) || 0) + cents);
-    for (const id of x.for) n.set(id, (n.get(id) || 0) - each);
+    x.for.forEach((id, i) => n.set(id, (n.get(id) || 0) - (cents * (x.shares?.[i] || 1)) / all));
   }
   const out = [],
     order = (a, b) => b.v - a.v || (a.id < b.id ? -1 : 1);
@@ -202,7 +212,11 @@ function geMoneySheet() {
     f = geMoney;
   if (!f.cur || !curs.includes(f.cur)) f.cur = curs[0] || 'USD';
   if (!f.paid || !people.some((t) => t.id === f.paid)) f.paid = me;
-  if (!f.for) f.for = new Set(people.map((t) => t.id));
+  // A cost starts with the people who are there today: nobody pays for a dinner before they land.
+  if (!f.for) {
+    const here = cgHere(plan, tlToday());
+    f.for = new Set((here.length > 1 && plOnTrip(plan) ? here : people).map((t) => t.id));
+  }
   const lines = geMine(plan)
     .map((l) => {
       const out = l.from === me,
@@ -217,11 +231,11 @@ function geMoneySheet() {
         `<button type="button" class="ge-chip${f.what === k ? ' on' : ''}" data-action="ge-what" data-key="${k}" aria-pressed="${f.what === k}">${icon(ic)}<span>${label}</span></button>`,
     )
     .join('');
-  const who = (name, on, act) =>
+  const who = (name, on, act, tag = () => '') =>
     people
       .map(
         (t) =>
-          `<button type="button" class="ge-who${on(t.id) ? ' on' : ''}" data-action="${act}" data-id="${t.id}" aria-pressed="${on(t.id)}">${geFace(plan, t.id)}<span>${esc(geFirst(plan, t.id))}</span></button>`,
+          `<button type="button" class="ge-who${on(t.id) ? ' on' : ''}" data-action="${act}" data-id="${t.id}" aria-pressed="${on(t.id)}">${geFace(plan, t.id)}<span>${esc(geFirst(plan, t.id))}${tag(t.id)}</span></button>`,
       )
       .join('');
   const list = [...plan.spends]
@@ -229,7 +243,7 @@ function geMoneySheet() {
     .map((x) => {
       const [label, ic] = GE_WHAT[x.what],
         mine = x.by === me || x.paid === me || !x.by;
-      return `<li class="ge-cost">${icon(ic)}<span class="ge-cost-t">${geFace(plan, x.paid)}<span>${x.what === 'back' ? `${esc(geFirst(plan, x.paid))} paid ${esc(geFirst(plan, x.for[0]))} back` : `${esc(x.note || label)} <small>for ${x.for.length === people.length ? 'all' : x.for.length}</small>`}</span></span><b>${esc(priceFmt(x.amount, x.currency))}</b>${mine ? `<button type="button" class="pl-x" data-action="ge-unspend" data-id="${x.id}" aria-label="Remove ${esc(label)} ${esc(priceFmt(x.amount, x.currency))}">${icon('close')}</button>` : ''}</li>`;
+      return `<li class="ge-cost">${icon(ic)}<span class="ge-cost-t">${geFace(plan, x.paid)}<span>${x.what === 'back' ? `${esc(geFirst(plan, x.paid))} paid ${esc(geFirst(plan, x.for[0]))} back` : `${esc(x.note || label)} <small>for ${x.for.length === people.length ? 'all' : x.for.length}${x.shares && !geByHeads(plan, x) ? ', your own split' : ''}</small>`}</span></span><b>${esc(priceFmt(x.amount, x.currency))}</b>${mine ? `<button type="button" class="pl-x" data-action="ge-unspend" data-id="${x.id}" aria-label="Remove ${esc(label)} ${esc(priceFmt(x.amount, x.currency))}">${icon('close')}</button>` : ''}</li>`;
     })
     .join('');
   return `<div class="ge-sheet ge-money"><h2>${icon('wallet')} Even up</h2>${
@@ -238,11 +252,45 @@ function geMoneySheet() {
         ? `<ul class="ge-lines">${lines}</ul>`
         : `<p class="ge-even">${icon('check')} You’re even</p>`
       : ''
-  }<form class="ge-add" autocomplete="off"><div class="ge-amt"><label class="sr-only" for="ge-amount">How much</label><input id="ge-amount" name="amount" inputmode="decimal" placeholder="0" required><label class="sr-only" for="ge-cur">Currency</label><select id="ge-cur" name="cur">${curs.map((c) => `<option${c === f.cur ? ' selected' : ''}>${c}</option>`).join('')}</select></div><div class="ge-chips" role="group" aria-label="What for">${whats}</div><input class="ge-note" name="note" maxlength="80" placeholder="Note (optional)" aria-label="Note"><p class="ge-q">${icon('coin')} Paid</p><div class="ge-whos" role="group" aria-label="Who paid">${who('paid', (id) => f.paid === id, 'ge-paid')}</div><p class="ge-q">${icon('friends')} For</p><div class="ge-whos" role="group" aria-label="Who it was for">${who('for', (id) => f.for.has(id), 'ge-for')}</div><button class="btn" type="submit">${icon('plus')} Add</button></form>${
+  }<form class="ge-add" autocomplete="off"><div class="ge-amt"><label class="sr-only" for="ge-amount">How much</label><input id="ge-amount" name="amount" inputmode="decimal" placeholder="0" required><label class="sr-only" for="ge-cur">Currency</label><select id="ge-cur" name="cur">${curs.map((c) => `<option${c === f.cur ? ' selected' : ''}>${c}</option>`).join('')}</select></div><div class="ge-chips" role="group" aria-label="What for">${whats}</div><input class="ge-note" name="note" maxlength="80" placeholder="Note (optional)" aria-label="Note"><p class="ge-q">${icon('coin')} Paid</p><div class="ge-whos" role="group" aria-label="Who paid">${who('paid', (id) => f.paid === id, 'ge-paid')}</div><p class="ge-q">${icon('friends')} For</p><div class="ge-whos" role="group" aria-label="Who it was for">${who(
+    'for',
+    (id) => f.for.has(id),
+    'ge-for',
+    (id) => (f.own || cgHeads(plan, id) < 2 ? '' : ` <i>+${cgHeads(plan, id) - 1}</i>`),
+  )}</div>${geOwnHtml(plan)}<button class="btn" type="submit">${icon('plus')} Add</button></form>${
     list
       ? `<details class="ge-all"><summary>${icon('list')} All costs <small>${plan.spends.length}</small></summary><ul>${list}</ul></details>`
       : ''
   }</div>`;
+}
+// Split by heads as things stand: nothing to point out.
+const geByHeads = (plan, x) => x.for.every((id, i) => x.shares[i] === cgHeads(plan, id));
+// Under "For": how it is split, and your own part once there is an amount.
+function geOwnHtml(plan) {
+  const f = geMoney,
+    ids = plActive(plan)
+      .map((t) => t.id)
+      .filter((id) => f.for.has(id));
+  if (ids.length < 2) return '';
+  const rows = ids
+    .map((id) => {
+      const n = geShareOf(plan, id),
+        name = esc(geFirst(plan, id)),
+        btn = (dir, off) =>
+          `<button type="button" data-action="ge-share" data-id="${id}" data-dir="${dir}" aria-label="${dir > 0 ? 'More' : 'Fewer'} shares for ${name}"${off ? ' disabled' : ''}>${icon(dir > 0 ? 'plus' : 'minus')}</button>`;
+      return `<li class="ge-share">${geFace(plan, id)}<span>${name}</span><span class="stepper">${btn(-1, n < 2)}<strong>${n}</strong>${btn(1, n > 98)}</span></li>`;
+    })
+    .join('');
+  return `${f.own ? `<p class="ge-q">Shares<small>2 pays twice as much as 1</small></p><ul class="ge-shares">${rows}</ul>` : ''}<p class="ge-part" aria-live="polite">${gePartHtml(plan)}</p><button type="button" class="btn text small" data-action="ge-own">${f.own ? (ids.some((id) => cgHeads(plan, id) > 1) ? 'Back to one share a head' : 'Back to the same for each') : 'Split it another way'}</button>`;
+}
+function gePartHtml(plan) {
+  const f = geMoney,
+    me = plMe(),
+    amount = Number(String($('#ge-amount')?.value || '').replace(/[^\d.]/g, '')),
+    all = [...f.for].reduce((n, id) => n + geShareOf(plan, id), 0);
+  return amount > 0 && f.for.has(me)
+    ? `Your part <b>${esc(geAmt(Math.round((amount * 100 * geShareOf(plan, me)) / all), f.cur))}</b>`
+    : '';
 }
 function geAddSpend(form) {
   const plan = gePlan();
@@ -253,7 +301,9 @@ function geAddSpend(form) {
     who = [...geMoney.for].filter((id) => plActive(plan).some((t) => t.id === id));
   if (!(amount > 0)) return toast('How much was it?');
   if (!who.length) return toast('Pick who it was for.');
+  const shares = who.map((id) => geShareOf(plan, id));
   geMoney.cur = cur;
+  geMoney.own = null;
   form.reset();
   geQueue([
     {
@@ -262,6 +312,7 @@ function geAddSpend(form) {
         id: tsUuid(),
         paid_by: geMoney.paid,
         shared_by: who,
+        ...(shares.some((n) => n !== shares[0]) ? { shares } : {}),
         amount,
         currency: cur,
         what: geMoney.what,
@@ -390,7 +441,8 @@ const geBars = (n) =>
 function geEnergyHtml(plan, day) {
   const mine = plan.energyMine.find((e) => e.day === day)?.level || 0,
     e = plan.energy.find((x) => x.day === day),
-    all = plActive(plan),
+    // Nobody waits for someone who isn't there yet, or has gone home (src/comego.js).
+    all = plActive(plan).filter((t) => cgFull(cgOf(plan, t.id), day)),
     waiting = all.filter((t) => !e?.answered.includes(t.id));
   const btns = [1, 2, 3]
     .map(
@@ -408,7 +460,7 @@ function geEnergyHtml(plan, day) {
   else if (mine && waiting.length)
     result = `<p class="ge-wait">${waiting.map((t) => geFace(plan, t.id)).join('')}<small>Waiting on ${esc(listNames(waiting.map((t) => geFirst(plan, t.id))))}</small></p>`;
   // A question for the morning: by the evening the day has been what it was.
-  if (new Date().getHours() >= 18) return '';
+  if (new Date().getHours() >= 18 || all.length < 2 || !all.some((t) => t.id === plMe())) return '';
   return `<div class="ge-energy"><p class="ge-q">Energy today?<small>${icon('eyeoff')}Only you see yours</small></p><div class="ge-levels" role="group" aria-label="Your energy today">${btns}</div>${result}</div>`;
 }
 
@@ -433,7 +485,7 @@ function geBoxInner(plan) {
         !i.secret,
     );
   const split = splHtml(plan);
-  return `${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
+  return `${cgTodayHtml(plan)}${geEnergyHtml(plan, tlToday())}${quick.map((it) => plPollHtml(plan, it)).join('')}${
     split
       ? split
       : m
@@ -462,7 +514,8 @@ function geRefresh() {
 }
 function geRedrawSheet() {
   const s = $('.ge-sheet');
-  if (!s) return;
+  // Your days (src/comego.js) is a sheet of its own.
+  if (!s || s.matches('.cg-sheet')) return;
   const typed = $$('.ge-sheet input').map((e) => [e.id || e.name, e.value]);
   s.outerHTML = geOpen === 'money' ? geMoneySheet() : geMeetSheet();
   for (const [k, v] of typed) {
@@ -612,6 +665,7 @@ function gePick(btn) {
 function geShow(which) {
   geOpen = which;
   // A cost starts with the people you are with; one tap brings the others in.
+  geMoney.own = null;
   if (which === 'money') geMoney.for = splWith(gePlan()) ? new Set(splWith(gePlan())) : null;
   showModal(
     which === 'money' ? geMoneySheet() : geMeetSheet(),
@@ -662,6 +716,16 @@ document.addEventListener('click', (e) => {
     if (s.has(id) && s.size > 1) s.delete(id);
     else s.add(id);
     geRedrawSheet();
+  } else if (a === 'ge-own') {
+    geMoney.own = geMoney.own ? null : {};
+    geRedrawSheet();
+  } else if (a === 'ge-share') {
+    geMoney.own[id] = Math.min(99, Math.max(1, geShareOf(plan, id) + Number(b.dataset.dir)));
+    geRedrawSheet();
+    const at = `.ge-share [data-id="${id}"]`;
+    ($(`${at}[data-dir="${b.dataset.dir}"]:not(:disabled)`) || $(at))?.focus({
+      preventScroll: true,
+    });
   } else if (a === 'ge-sent') {
     const cents = Number(b.dataset.cents);
     geQueue([
@@ -687,7 +751,15 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   geAddSpend(e.target);
 });
+document.addEventListener('input', (e) => {
+  const part = e.target.id === 'ge-amount' && $('.ge-part');
+  if (part) part.innerHTML = gePartHtml(gePlan());
+});
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'ge-cur') {
+    geMoney.cur = e.target.value;
+    $('.ge-part').innerHTML = gePartHtml(gePlan());
+  }
   if (e.target.id !== 'ge-time') return;
   geMeet.time = /^\d\d:\d\d$/.test(e.target.value) ? e.target.value : '';
   geRedrawSheet();

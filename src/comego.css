@@ -1,0 +1,252 @@
+/* Who's there when (src/comego.js): a stretch of road for each of you, along the days of the trip. */
+.cg-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cg-card > header h2 {
+  margin: 0;
+}
+.cg-ends,
+.cg-card li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 116px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.cg-ends {
+  grid-template-columns: 156px 1fr auto;
+  gap: 0;
+  margin: 10px 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cg-ends b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.cg-card ul,
+.cg-today {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cg-card li {
+  min-height: 46px;
+}
+.cg-t {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.cg-t i {
+  color: var(--teal);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 650;
+}
+.cg-t small {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* The verge is dotted all the way; the road is only where you are. */
+.cg-line {
+  position: relative;
+  height: 14px;
+  background: radial-gradient(circle, var(--line) 1.2px, transparent 1.6px) 0 50% / 9px 4px repeat-x;
+}
+.cg-road {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 7px, transparent 7px 14px) 4px 50% / 100% 1.5px
+      no-repeat,
+    #3a3632;
+}
+/* You join or leave part way: that end of the road is a round milestone. */
+.cg-road.in {
+  border-radius: 9px 3px 3px 9px;
+  box-shadow: -3px 0 0 var(--teal-fill);
+}
+.cg-road.out {
+  border-radius: 3px 9px 9px 3px;
+  box-shadow: 3px 0 0 var(--teal-fill);
+}
+.cg-road.in.out {
+  border-radius: 9px;
+  box-shadow:
+    -3px 0 0 var(--teal-fill),
+    3px 0 0 var(--teal-fill);
+}
+.cg-now {
+  position: absolute;
+  inset-block: -8px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--teal-fill);
+}
+:root[data-theme='dark'] .cg-road {
+  background-color: #6d665f;
+}
+
+/* Today: someone gets here, or goes home. */
+.cg-today {
+  gap: 8px;
+}
+.cg-today li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cg-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-card);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+.cg-wait > .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--teal);
+}
+.cg-wait > div {
+  flex: 1 1 180px;
+}
+.cg-wait b {
+  font-size: 18px;
+}
+.cg-wait p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cg-theirs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cg-theirs .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* The sheet. */
+.cg-when {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.cg-when legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+.cg-when legend .icon {
+  width: 16px;
+  height: 16px;
+}
+.cg-when input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.cg-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+.cg-step > span:first-child {
+  display: grid;
+}
+.cg-step small,
+.cg-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.cg-sheet .stepper strong,
+.ge-share strong {
+  min-width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+.cg-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+.cg-note .icon {
+  width: 14px;
+  height: 14px;
+}
+.cg-sheet > .btn {
+  width: 100%;
+}
+
+/* Even up, split your own way. */
+.ge-shares {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.ge-share {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.ge-share > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.ge-part {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ge-part b {
+  color: var(--ink);
+}
+.ge-who i {
+  font-size: 13px;
+  font-style: normal;
+}
+
+/* Seven faces and more: they wrap, and nobody's name is squeezed. */
+.pl-faces.crowd {
+  flex-wrap: wrap;
+}
