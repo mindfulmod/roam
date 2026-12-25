@@ -129,6 +129,7 @@ export const FEATURE_FILES = [
   'src/advice.js',
   'src/journey.js',
   'src/walks.js',
+  'src/walkspage.js',
   'src/circuit.js',
   'src/circuitpage.js',
   'src/sun.js',
@@ -381,6 +382,7 @@ export const TAP_FILES = [
   'src/fly.js',
   'src/baby.js',
   'src/skisheet.js',
+  'src/walkspage.js',
   'src/circuitpage.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES, ...TAP_FILES];
