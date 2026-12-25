@@ -84,7 +84,7 @@ function brNeeds(o) {
     add = (id, ico, t, more) => out.some((x) => x.id === id) || out.push({ id, ico, t, ...more }),
     later = () => brLater(o).forEach(({ id, ico, t, ...more }) => add(id, ico, t, more));
   // Parting for a while: what you can't borrow from the others.
-  if (splPick(splToday(gePlan()))) {
+  if (splPick(splToday(gePlan())) || gnApart()) {
     add('staykey', 'key', 'A way into the stay');
     add('battery', 'phone', 'Phone charged');
   }
@@ -96,6 +96,9 @@ function brNeeds(o) {
     add('roomkey', 'key', 'Room key, to hand back');
     return out;
   }
+  // A medicine that falls due while you are out goes in the day bag, not only in the suitcase.
+  const pill = mdDue(o);
+  if (pill) add('meds', 'pill', `Medicine, for ${lvClock(pill)}`);
   if (!o.place) {
     if (o.ico === 'car') {
       add('fuel', 'car', 'A full tank');
@@ -115,17 +118,27 @@ function brNeeds(o) {
     c = C[p.cityId];
   if (!c) return out;
   if (rdMust(p) && !o.ticket) add(`ticket-${p.id}`, 'ticket', 'Your ticket');
+  // The over-65 price is asked for with a photo ID (src/senior.js).
+  if (snNeedsId(p)) add('seniorid', 'passport', 'Photo ID, for the over-65 price');
   if (c.manners) for (const w of etWear(p, c)) add(w, ...ET_WEAR[w]);
-  for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c }]))
-    if (r.id === 'swim' || r.id === 'trail' || !c.manners) add(r.id, r.ico, r.title);
+  const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))])),
+    ice = w?.lo <= -2 && p.roof !== 'in';
+  // On ice, the shoes with grip below are the ones to wear.
+  for (const r of pkPlaceRows([{ ...p, where: c.name, _c: c, cold: w?.hi <= 8 }]))
+    if (r.id === 'trail' ? !ice : r.id === 'swim' || !c.manners) add(r.id, r.ico, r.title);
   if (rsBumpy([rsPlace(p)].filter(Boolean)).length)
     add('ride', 'tummy', 'Travel sickness pills or ginger');
   later();
   // Nobody needs a sunhat for the evening.
   const dusk =
     timeRank(p) >= 5 || (o.day === tlToday() && Math.max(nuMins(tlNow()), o.at ?? 0) >= 16.5 * 60);
-  const w = pkWeather(c, new Set([Number(o.day.slice(5, 7))]));
-  if (w?.wet >= 12 && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
+  // Out in the snow an umbrella is no help.
+  const snow = w && w.lo <= 0 && w.hi <= 4;
+  if (snow && p.roof !== 'in') {
+    add('warm', 'shirt', p.night ? 'Your warmest layers' : 'Hat, gloves and a warm layer');
+    if (w.lo <= -2) add('grips', 'walk', 'Shoes with grip for ice');
+  }
+  if (w?.wet >= 12 && !snow && p.roof !== 'in') add('umbrella', 'umbrella', 'Umbrella');
   if (w?.hi >= 28 && p.roof !== 'in' && !dusk) {
     add('bottle', 'cup', 'Water');
     add('sunhat', 'sun', 'Hat and sunscreen');
@@ -170,6 +183,11 @@ function brHtml(e, today) {
   const add = brAdding
     ? `<form class="br-form"><input name="t" maxlength="60" aria-label="Something else to bring" placeholder="Something else" autocomplete="off"><button type="submit" class="btn small">Add</button></form>`
     : `<button type="button" class="br-more" data-action="br-add">${icon('plus')}${list.length ? 'Add your own' : 'Anything to bring?'}</button>`;
+  // A bag already packed is one tap, not one a line.
+  const all =
+    left > 1 && !brAdding
+      ? `<button type="button" class="br-more br-all" data-action="br-all">${icon('check')}Have it all</button>`
+      : '';
   if (!list.length) return `<div class="br">${add}</div>`;
   const rows = list
     .map(
@@ -184,7 +202,9 @@ function brHtml(e, today) {
         ? `${left} thing${left > 1 ? 's' : ''}`
         : `${left} to check`
       : 'All set';
-  return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${left || missing || brAdding ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${add}</details>`;
+  // Asked "Been here yet?", the first thing is the answer: the list waits folded.
+  const open = missing || brAdding || (left && !e.asks);
+  return `<details class="br${missing ? ' bad' : left ? '' : ' ok'}" data-keep="bring"${open ? ' open' : ''}><summary>${icon(missing ? 'info' : left ? 'bag' : 'check')}<b>Bring</b><small>${say}</small>${icon('down')}</summary><ul class="br-list">${rows}</ul>${all ? `<div class="br-foot">${add}${all}</div>` : add}</details>`;
 }
 function brMark(day, id, s, more = {}) {
   const d = brDay(day),
@@ -281,7 +301,7 @@ const BR_SHOP = {
   charger: 'electronics store',
 };
 const BR_NO_SHOP =
-  /^(roomkey|staykey|battery|bags|passport|offmap|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
+  /^(roomkey|staykey|battery|meds|bags|passport|offmap|rk-(passport|permit|card|stones\d+|meet)|ck-credencial)$/;
 function brSortHtml() {
   const list = brMissing(),
     today = tlToday(),
@@ -320,6 +340,22 @@ document.addEventListener('click', (e) => {
     $(`#nu [data-action="br-mark"][data-id="${CSS.escape(id)}"][data-key="${key}"]`)?.focus({
       preventScroll: true,
     });
+  } else if (action === 'br-all' && brNow) {
+    const d = brDay(brNow.day);
+    for (const x of brList(brNow))
+      if (x.s === undefined)
+        d.items[x.id] = {
+          ...d.items[x.id],
+          t: x.t,
+          ico: x.ico,
+          of: x.of || brNow.of,
+          for: x.for || brNow.name,
+          at: x.of ? x.at : brNow.at,
+          s: BR_HAVE,
+        };
+    brWrite(brNow.day, d);
+    brDraw();
+    $('#nu .br summary')?.focus({ preventScroll: true });
   } else if (action === 'br-add') {
     brAdding = true;
     nuRefresh();

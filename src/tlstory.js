@@ -15,7 +15,9 @@ const tlpShow = (ids) =>
           const rec = await tlpGet(id);
           if (rec?.blob) tlpUrls[id] = URL.createObjectURL(rec.blob);
         }
-        if (tlpUrls[id]) PHOTO[id] = { data: tlpUrls[id], alt: 'Your photo', own: true };
+        // Its shape, once a story has shown it, is kept for the next time (stShape in story.js).
+        if (tlpUrls[id])
+          PHOTO[id] = { data: tlpUrls[id], alt: 'Your photo', own: true, r: PHOTO[id]?.r };
       } catch {
         // A photo that is no longer on the phone is simply left out of the story.
       }

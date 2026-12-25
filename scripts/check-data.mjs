@@ -1524,7 +1524,7 @@ for (const id of meta.cityOrder) {
 {
   const wx = await readJson('data/wx.json'),
     gc = await readJson('data/guide.json'),
-    KINDS = ['typhoon', 'hurricane', 'cyclone', 'flash'],
+    KINDS = ['typhoon', 'hurricane', 'cyclone', 'flash', 'winter'],
     months = (m) =>
       Array.isArray(m) && m.length > 0 && m.every((v) => Number.isInteger(v) && v >= 1 && v <= 12);
   const one = (where, x) => {
@@ -1537,7 +1537,7 @@ for (const id of meta.cityOrder) {
           err(`wx ${where}: peak months must sit inside the season`);
       } else if (k === 'wet') {
         if (!v.name || !months(v.m)) err(`wx ${where}: wet needs a name and months`);
-      } else if (k === 'warn' || k === 'heat' || k === 'chill') {
+      } else if (['warn', 'heat', 'chill', 'roads', 'sky'].includes(k)) {
         if (!Array.isArray(v) || !v[0] || !/^https:\/\//.test(v[1] || ''))
           err(`wx ${where}: ${k} needs [title, https url]`);
       } else if (k === 'trains' || k === 'hot' || k === 'cold') {
@@ -1552,6 +1552,26 @@ for (const id of meta.cityOrder) {
   for (const [id, x] of Object.entries(wx.cities)) {
     if (!meta.cityOrder.includes(id)) err(`wx: "${id}" is no city of ours`);
     one(id, x);
+  }
+}
+// Evenings and winter hours (data/winter.json, src/winter.js): real places, real hours.
+{
+  const w = await readJson('data/winter.json'),
+    known = new Set(
+      (await Promise.all(meta.cityOrder.map((id) => readJson(`data/cities/${id}.json`)))).flatMap(
+        (c) => c.items.map((i) => i.id),
+      ),
+    );
+  for (const [id, k] of Object.entries(w.night)) {
+    if (!known.has(id)) err(`winter: "${id}" is no place of ours`);
+    if (k !== 'lights') err(`winter ${id}: unknown kind "${k}"`);
+  }
+  for (const [id, h] of Object.entries(w.hours)) {
+    if (!known.has(id)) err(`winter: "${id}" is no place of ours`);
+    if (!/^\d\d:\d\d$/.test(h.open) || !/^\d\d:\d\d$/.test(h.shut) || !(h.open < h.shut))
+      err(`winter ${id}: hours`);
+    if (!h.m?.every((m) => m >= 1 && m <= 12) || !/^https:/.test(h.src || ''))
+      err(`winter ${id}: months and a source`);
   }
 }
 // Time zones (data/tz.json, scripts/city-tz.mjs, src/jetlag.js): every city and home city has
@@ -1676,7 +1696,8 @@ for (const id of meta.cityOrder) {
     if (ids.length !== 2 || ids[0] >= ids[1] || !ids.every((id) => meta.cityOrder.includes(id)))
       err(`moves night "${key}": "a|b" in name order, both ours`);
     for (const x of Object.keys(l))
-      if (x === 'min' || ![...KEYS, 'go'].includes(x)) err(`moves night ${key}: unknown key ${x}`);
+      if (x === 'min' || ![...KEYS, 'go', 'days', 'off', 'rough'].includes(x))
+        err(`moves night ${key}: unknown key ${x}`);
     if (!BY.includes(l.by) || !/^Night /.test(l.line) || l.line.length > 40)
       err(`moves night ${key}: by + a line that starts "Night"`);
     if (!ids.every((id) => l.at?.[id])) err(`moves night ${key}: a station at each end`);
@@ -1685,9 +1706,16 @@ for (const id of meta.cityOrder) {
       if (
         !ids.includes(from) ||
         !/^(1[7-9]|2[0-3]):[0-5]\d$/.test(dep) ||
-        !(min >= 360 && min <= 1080)
+        !(min >= 360 && min <= 1140)
       )
-        err(`moves night ${key}: ${from} leaves 5 pm to midnight, six to eighteen hours`);
+        err(`moves night ${key}: ${from} leaves 5 pm to midnight, six to nineteen hours`);
+    for (const [from, d] of Object.entries(l.days || {}))
+      if (!l.go[from] || !d.length || d.some((n) => !(Number.isInteger(n) && n >= 0 && n <= 6)))
+        err(`moves night ${key}: days {from: [0-6, 0 is Sunday]}`);
+    for (const o of l.off || [])
+      if (o.length !== 2 || o.some((x) => !/^\d{4}-\d\d-\d\d$/.test(x)) || o[0] > o[1])
+        err(`moves night ${key}: off [first evening, last evening]`);
+    if ('rough' in l && l.rough !== true) err(`moves night ${key}: rough is true or left out`);
     if (l.cost && !pair(l.cost)) err(`moves night ${key}: cost [a,b]`);
     if (l.seat !== 'book' || !l.opens)
       err(`moves night ${key}: a bed is booked; when does it open?`);
@@ -2169,6 +2197,78 @@ for (const id of meta.cityOrder) {
   }
   for (const s of tp.sources || [])
     if (!s.title || !/^https:\/\/\S+$/.test(s.url)) err('traps sources: {title, https url}');
+}
+// Over-65 prices and station help (data/senior.json, src/senior.js): a place of ours, both prices or
+// who alone gets the lower one, and the operator's own page.
+{
+  const sn = await readJson('data/senior.json'),
+    items = new Set(),
+    countries = new Set();
+  for (const id of meta.cityOrder) {
+    const c = await readJson(`data/cities/${id}.json`);
+    countries.add(c.country);
+    for (const p of c.items) items.add(p.id);
+  }
+  const page = (x, w) => /^https:\/\/\S+$/.test(x.url) || err(`${w}: url is an https page`);
+  for (const [id, x] of Object.entries(sn.places)) {
+    const w = `senior ${id}`;
+    if (!items.has(id)) err(`${w}: no place of ours`);
+    if (!x.age || !x.note || (x.who ? x.now || x.was : !x.now || !x.was))
+      err(`${w}: age, note, and either who or now + was`);
+    page(x, w);
+  }
+  for (const part of ['parks', 'fares', 'help'])
+    for (const [k, x] of Object.entries(sn[part])) {
+      const w = `senior ${part} ${k}`;
+      if (!countries.has(k)) err(`${w}: no country of ours`);
+      page(x, w);
+      if (part === 'fares' && !(x.title && x.note)) err(`${w}: title and note`);
+      if (part === 'help' && !(x.name && x.when && (x.tel || x.form)))
+        err(`${w}: name, when, and a phone or form`);
+    }
+}
+// Ways in with a wheelchair (data/chair.json, src/chair.js): a place of ours, words that fit a phone,
+// the page they came from. A wrong one strands someone, so a passing state has a day to look again.
+{
+  const wh = await readJson('data/chair.json'),
+    items = new Set();
+  for (const id of meta.cityOrder)
+    for (const p of (await readJson(`data/cities/${id}.json`)).items) items.add(p.id);
+  const page = (u, w) => /^https:\/\/\S+$/.test(u || '') || err(`${w}: url is an https page`),
+    phone = (t, w) => t == null || /^\+[\d ]{8,20}$/.test(t) || err(`${w}: tel starts with +`),
+    KEYS = ['level', 'way', 'no', 'loo', 'free', 'recheck', 'url'];
+  for (const [id, x] of Object.entries(wh.places)) {
+    const w = `chair ${id}`;
+    if (!items.has(id)) err(`${w}: no place of ours`);
+    if (![0, 1, 2].includes(x.level)) err(`${w}: level 0, 1 or 2`);
+    if (!x.way || x.way.length > 100) err(`${w}: way, 100 at most`);
+    for (const k of ['no', 'free']) if (x[k] && x[k].length > 70) err(`${w}: ${k}, 70 at most`);
+    if (x.recheck && x.recheck < new Date().toISOString().slice(0, 10))
+      warn(`${w}: look it up again, it was due ${x.recheck}`);
+    page(x.url, w);
+    const extra = Object.keys(x).filter((k) => !KEYS.includes(k));
+    if (extra.length) err(`${w}: unknown ${extra.join(', ')}`);
+  }
+  for (const [id, x] of Object.entries(wh.cities)) {
+    const w = `chair city ${id}`;
+    if (!meta.cityOrder.includes(id)) err(`${w}: no city of ours`);
+    if (!['bus', 'train'].includes(x.by) || x.air?.length !== 3 || !x.ride?.length || !x.taxi?.how)
+      err(`${w}: by, air [icon, words, url], ride and taxi`);
+    for (const u of [x.air[2], ...x.src]) page(u, w);
+    phone(x.taxi.tel, w);
+    if (x.fly) (page(x.fly.url, w), phone(x.fly.tel, w));
+  }
+  for (const [k, x] of Object.entries(wh.trains)) {
+    const w = `chair train ${k}`;
+    if (!k.split('>').every((id) => meta.cityOrder.includes(id))) err(`${w}: from>to, our cities`);
+    // No gate when the railway names no time: we don't make one up.
+    if (!x.name || (x.gate != null && !(x.gate >= 15)) || !x.rows?.length)
+      err(`${w}: name, rows, and a gate of 15 or more if known`);
+    if (x.book) page(x.book, w);
+    page(x.url, w);
+    phone(x.tel, w);
+  }
+  for (const u of [wh.air.url, wh.air.ask]) page(u, 'chair air');
 }
 // Small things to spot (data/spots.json, src/spots.js): each belongs to a city of ours (and maybe
 // a place in it), has short words, a drawing in the palette's colours and the page it came from.

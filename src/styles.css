@@ -1484,6 +1484,11 @@ small {
   border-radius: var(--r-plate);
   background: color-mix(in srgb, var(--white) 43%, transparent);
 }
+.empty > .scene {
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto 24px;
+}
 .empty :is(h1, h2) {
   font-size: 36px;
   margin: 15px 0;
@@ -7265,12 +7270,14 @@ a.fact b {
   cursor: pointer;
 }
 .rc-place img,
+.rc-place .nophoto,
 .rc-place i {
   width: 96px;
   height: 72px;
   border-radius: 12px;
   object-fit: cover;
   display: block;
+  min-height: 0;
 }
 .rc-place i {
   display: flex;

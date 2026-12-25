@@ -26,4 +26,5 @@ Three to eight a city. `id` starts with the city's id, `kind` is `look`, `taste`
 
 `S.spots` holds the id and the day it was found, on this phone and in its backups. In your own story
 a find sits on its day. Marked up to two weeks after coming home, it goes on the city's last day.
-Friends reading a story do not see it.
+Friends reading a story do not see it. The trip picture and the little book (`src/keepsake.js`) show
+your finds as stickers; a tick box on their sheet leaves them out (`keep.spots`).

@@ -34,7 +34,7 @@ function allPlaces() {
 }
 if (placesDone) allPlaces();
 else for (const c of CITIES) c.items = [];
-const cityReady = (id) => codeDone && (!DETAIL[id] || cityLoads[id]?.done === true);
+const cityReady = (id) => pageCodeDone() && (!DETAIL[id] || cityLoads[id]?.done === true);
 function mergeCity(id, d) {
   const c = C[id];
   if (d.b && !c.items.length) {
@@ -68,7 +68,7 @@ function loadCity(id) {
           return r.json();
         })
       : null;
-    job.p = Promise.all([detail, loadCode()]).then(
+    job.p = Promise.all([detail, loadPageCode()]).then(
       ([d]) => {
         if (d && !job.done) mergeCity(id, d);
         job.done = true;
@@ -91,30 +91,134 @@ function loadCity(id) {
 let moreDone = !DATA.moreFile,
   codeDone = moreDone,
   moreJob = null,
-  codeJob = null,
   wordsCame;
 const wordsHere = new Promise((r) => (wordsCame = r));
 if (moreDone) wordsCame();
-function loadCode() {
-  if (codeDone) return Promise.resolve();
-  if (!codeJob || codeJob.failed) {
-    const job = (codeJob = {});
-    job.p = Promise.all([scriptLoad(LATE_FILE), leafletLoad()]).then(
-      () => {
-        if (codeDone) return;
-        leafletSetup();
-        codeDone = true;
-        // The header's counts, sign-in face and Trip link use code that has just arrived.
-        updateCounts();
-      },
-      (e) => {
-        job.failed = true;
-        throw e;
-      },
-    );
+// The rest of the code is three scripts (scripts/app-files.mjs): what most pages share, what
+// cities and trips use (codeDone once both are here), and your own pages (ownDone).
+let coreDone = moreDone,
+  ownDone = moreDone;
+const codeJobs = {};
+function codeJob(name, done, ...parts) {
+  if (!codeJobs[name] || codeJobs[name].failed) {
+    const job = (codeJobs[name] = {});
+    job.p = Promise.all(parts.map((f) => f())).then(done, (e) => {
+      job.failed = true;
+      throw e;
+    });
   }
-  return codeJob.p;
+  return codeJobs[name].p;
 }
+// Asked for together, and run in the order they were asked for, whichever comes first: the other
+// two may use the shared one as they start.
+const loadCore = () =>
+  coreDone
+    ? Promise.resolve()
+    : codeJob(
+        'core',
+        () => {
+          coreDone = true;
+          // The header's counts, sign-in face and Trip link use code that has just arrived.
+          updateCounts();
+        },
+        () => scriptLoad(LATE_FILE, true),
+      );
+const loadCode = () =>
+  codeDone
+    ? Promise.resolve()
+    : codeJob(
+        'town',
+        () => {
+          codeDone = true;
+        },
+        loadCore,
+        () => scriptLoad(TOWN_FILE, true),
+      );
+const loadOwn = () =>
+  ownDone
+    ? Promise.resolve()
+    : codeJob(
+        'own',
+        () => {
+          ownDone = true;
+        },
+        loadCore,
+        () => scriptLoad(OWN_FILE, true),
+      );
+// Feed, profiles, stories and signing in draw without the code of cities and trips. Signed in, the
+// first four hold only what friends wrote and place names; signed out, the sample carries its own words.
+const OWN_PAGES = ['feed', 'me', 'people', 'account', 'passport'];
+const onPage = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+const ownPage = () => [...OWN_PAGES, 'story', 'join', 'welcome', 'signin'].includes(onPage());
+// Of the light pages, those that use both.
+const BOTH_PAGES = ['duel', 'whereto', 'calendar'];
+// Pages whose maps are small, or further down: they draw before the map library is here, and the
+// maps follow (withMap).
+const LATE_MAP_PAGES = [
+  '',
+  'city',
+  'trip',
+  't',
+  'feed',
+  'passport',
+  'join',
+  'welcome',
+  'signin',
+  'budget',
+  'guide',
+];
+const pageCodeDone = () =>
+  (mapHere() || LATE_MAP_PAGES.includes(onPage())) &&
+  (ownPage() ? ownDone : codeDone && (ownDone || !BOTH_PAGES.includes(onPage())));
+const loadPageCode = () =>
+  Promise.all([
+    ownPage() ? loadOwn() : loadCode(),
+    BOTH_PAGES.includes(onPage()) ? loadOwn() : null,
+    LATE_MAP_PAGES.includes(onPage()) ? null : leafletLoad(),
+  ]);
+// On a page of your own a tap may open a place or a trip, so one made in the moment before that code
+// is here waits for it, and then happens. Plain links go at once (the page they open waits for what it needs), and so do
+// boxes and folds, which the browser works by itself.
+// What your own pages do by themselves (loves, votes, editing a profile) goes at once too.
+const OWN_TAP = /^(soc|story|acct|vw|fc|ed|close)-/;
+const heldTaps = new Map();
+for (const type of ['click', 'submit', 'change'])
+  window.addEventListener(
+    type,
+    (e) => {
+      if (!coreDone || codeDone || !(e.target instanceof Element)) return;
+      const t = e.target,
+        action = t.closest('[data-action]')?.dataset.action;
+      if (action && ownPage() && OWN_TAP.test(action)) return;
+      // Turning a page of the passport needs nothing more.
+      if (t.closest('[data-psp]')) return;
+      if (
+        type === 'click' &&
+        !action &&
+        t.closest('a[href], summary, label, input, select, textarea')
+      )
+        return;
+      e.stopImmediatePropagation();
+      if (type !== 'change') e.preventDefault();
+      const first = !heldTaps.size;
+      heldTaps.set(type, () => {
+        if (!t.isConnected) return;
+        if (type === 'click') t.dispatchEvent(new MouseEvent('click', e));
+        else if (type === 'submit') t.requestSubmit(e.submitter);
+        else t.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      if (first)
+        loadCode()
+          .then(null, () => {})
+          .then(() => {
+            const taps = [...heldTaps.values()];
+            heldTaps.clear();
+            if (codeDone) taps.forEach((tap) => tap());
+            else toast('That did not load. Check your connection and try again.');
+          });
+    },
+    true,
+  );
 // The rest of the words, once the page someone came for is drawn and nothing more is due for it.
 function loadMoreSoon() {
   if (moreDone || moreJob) return;
@@ -154,7 +258,8 @@ function loadMore() {
     // Any page that needs the code sooner asks for it itself (loadCode).
     const places = loadPlaces(),
       drawn = lightPage(),
-      code = drawn ? places.catch(() => {}).then(loadCode) : loadCode();
+      code = (drawn ? places.catch(() => {}).then(loadCode) : loadCode()).then(loadOwn),
+      maps = drawn ? code.then(leafletLoad) : leafletLoad();
     job.p = Promise.all([
       // High priority: every page but home waits on these, so they go ahead of the home photos.
       (drawn ? code : Promise.resolve())
@@ -162,6 +267,7 @@ function loadMore() {
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))),
       places,
       code,
+      maps,
     ]).then(
       ([m]) => {
         mergeMore(m);
@@ -178,11 +284,13 @@ function loadMore() {
 // A script file of the hosted build, added once (again after a failure). The single file has
 // everything inline, so its names are '' and there is nothing to fetch.
 const scriptJobs = {};
-function scriptLoad(src) {
+function scriptLoad(src, inTurn = false) {
   if (!src) return Promise.resolve();
   return (scriptJobs[src] ??= new Promise((done, fail) => {
     const s = document.createElement('script');
     s.fetchPriority = 'high';
+    // Added by code, a script runs as soon as it is here unless told to keep its turn.
+    s.async = !inTurn;
     s.src = src;
     s.onload = done;
     s.onerror = () => {
@@ -195,7 +303,11 @@ function scriptLoad(src) {
 }
 // The map library (LEAFLET_FILE) and the feature code the home page does not use (LATE_FILE,
 // see scripts/app-files.mjs) are files of their own in the hosted build.
-const leafletLoad = () => (typeof L !== 'undefined' ? Promise.resolve() : scriptLoad(LEAFLET_FILE));
+const mapHere = () => typeof L !== 'undefined' && LaneDots !== null;
+const leafletLoad = () =>
+  mapHere() ? Promise.resolve() : scriptLoad(LEAFLET_FILE).then(leafletSetup);
+// Draws a map now, or as soon as the library is here; without it the page simply has no map.
+const withMap = (draw) => (mapHere() ? draw() : void leafletLoad().then(draw, () => {}));
 function mergeWords(m, cities) {
   const own = {};
   for (const c of cities) for (const x of c.items) own[x.id] = x;
@@ -229,6 +341,8 @@ function mergeMore(m) {
 }
 // Places or words have arrived: whatever is already typed looks again.
 function typedAgain() {
+  // The names people use for a city ("المدينة المنورة") come with the words: read them again.
+  cityCalls = null;
   // A map already being searched looks through the new words too.
   if (map && (mapQuery || mapDiet !== 'all')) renderMapPins(false);
   // Adding a city, typed by its own name ("Roma"): look again.
@@ -236,6 +350,17 @@ function typedAgain() {
   if (adding?.value) adding.dispatchEvent(new Event('input', { bubbles: true }));
   const q = $('#browse-search')?.value;
   if (q && document.activeElement?.id === 'browse-search') renderSuggest(q);
+}
+// Typed at home while a city is still on its way: look again once its own places are here, not only
+// when everyone's are.
+function typedEarly() {
+  const due = Object.values(cityLoads).filter((j) => !j.done);
+  if (placesDone || !due.length) return;
+  Promise.allSettled(due.map((j) => j.p)).then(() => {
+    if (placesDone || !codeDone) return;
+    searchIndex = null;
+    typedAgain();
+  });
 }
 const loadCities = (ids) => Promise.all([...new Set(ids)].filter(validCity).map(loadCity));
 // Runs `then` at once when the cities are here (returns true). Otherwise fetches them, shows
@@ -262,8 +387,10 @@ const skelCards = (n = 3) =>
   `<div class="skel-cards">${Array.from({ length: n }, () => `<div class="skel-card">${skel('skel-photo')}${skel('skel-line w70')}${skel('skel-line w40')}</div>`).join('')}</div>`;
 const loadingPage = (head = '') =>
   `<div class="wrap skel-page" aria-busy="true"><span class="sr-only">Loading</span>${head || skel('skel-hero')}${skel('skel-line skel-title w50')}${skelCards()}${skel('skel-line w90')}${skel('skel-line w70')}</div>`;
-const loadFailed = () =>
-  `<div class="wrap"><div class="empty">${icon('globe')}<h2>This page didn’t load.</h2><p>Check your connection, then try again.</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+const loadFailed = () => {
+  const off = navigator.onLine === false;
+  return `<div class="wrap"><div class="empty drawn">${scene('quiet')}<h2>${off ? 'No signal here.' : 'This page didn’t load.'}</h2><p>${off ? 'This page was not kept on your phone. It opens when you are back online.' : 'Check your connection, then try again.'}</p><button class="btn" data-action="retry">Try again</button></div></div>`;
+};
 // The world outline under every map (countries, from Natural Earth) is its own file in the hosted
 // build. It is fetched once the rest of the app has arrived (loadMore), or by the first map,
 // so it never competes with the first screen or the files every other page waits on. A map
@@ -453,6 +580,8 @@ const defaultState = () => ({
   kids: '',
   // Older parents or slower walkers along (src/gentle.js): two things a day and a rest.
   gentle: false,
+  // Someone uses a wheelchair (src/chair.js): days keep to step-free ways in.
+  chair: false,
   lodging: {},
   extra: {},
   street: true,
@@ -460,6 +589,8 @@ const defaultState = () => ({
   stays: {},
   // Moves made by night instead of by day (nightRide in 06-trip.js): 'bangkok>chiang-mai'.
   nights: [],
+  // Cities where you rent a car though the app would not assume one (src/winter.js).
+  wheels: [],
   // Days set by hand or shared with the group (src/dayplan.js): city -> n -> [[place, 'HH:MM']].
   agreed: {},
   // Small things spotted (src/spots.js): spot id -> the day it was found.
@@ -493,6 +624,7 @@ const PLAN_FIELDS = {
     checklist: [],
     stays: {},
     nights: [],
+    wheels: [],
     agreed: {},
     lodging: {},
     extra: {},
@@ -500,6 +632,7 @@ const PLAN_FIELDS = {
     pace: 'balanced',
     kids: '',
     gentle: false,
+    chair: false,
     saveup: defaultSaveup(),
   },
   BY_CITY = ['days', 'stays', 'agreed', 'lodging', 'extra'],
@@ -576,9 +709,11 @@ function cleanState(s) {
   d.people = Math.min(20, Math.max(1, Math.round(Number(s.people) || 1)));
   d.kids = ['small', 'big'].includes(s.kids) ? s.kids : '';
   d.gentle = s.gentle === true;
+  d.chair = s.chair === true;
   d.nights = [...new Set(Array.isArray(s.nights) ? s.nights : [])]
     .filter((k) => typeof k === 'string' && /^[a-z0-9-]+>[a-z0-9-]+$/.test(k))
     .slice(0, 60);
+  d.wheels = [...new Set(Array.isArray(s.wheels) ? s.wheels : [])].filter(validCity).slice(0, 60);
   d.street = s.street !== false;
   d.budget = cleanBudget(s.budget);
   d.saveup = cleanSaveup(s.saveup);

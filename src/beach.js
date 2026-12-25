@@ -22,6 +22,7 @@ function bcIsBeach(p) {
   return Boolean(
     p &&
       BC_NAME.test(p.name) &&
+      !BC.noswim?.includes(p.id) &&
       (p.experienceTypes || []).some((t) => t === 'Nature' || t === 'Adventure'),
   );
 }
@@ -116,7 +117,11 @@ function bcFact(c) {
 // Today: a beach among today's stops.
 function bcTodayHtml(c, d) {
   const x = bcInfo(c),
-    spot = (d?.items || []).find(bcIsBeach);
+    look = (d?.items || []).find((p) => BC.noswim?.includes(p.id));
+  // A beach to look at, never to swim at: only its warning.
+  if (look && x?.note)
+    return `<button type="button" class="bc-today" data-action="place" data-id="${look.id}">${icon('wave')}<span><b>No swimming, stay well back</b><small>${esc(x.note)}</small></span>${icon('arrow')}</button>`;
+  const spot = (d?.items || []).find(bcIsBeach);
   if (!x || !spot || x.lake) return '';
   const say =
     x.flags === 'between'

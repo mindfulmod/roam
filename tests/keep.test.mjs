@@ -159,6 +159,12 @@ test('two tabs: a log open in both keeps the stops of both', async () => {
       [STOP, uid, at],
     );
   await add(a, 'sa', '09:00');
+  // Safari's tabs are separate processes: a write made before the first one is seen replaces it.
+  await b.waitForFunction(() =>
+    JSON.parse(localStorage.getItem('roam-trip-log') || '{"stops":[]}').stops.some(
+      (s) => s.uid === 'sa',
+    ),
+  );
   await add(b, 'sb', '10:00');
   // A browser shows one tab what another wrote a moment later.
   await a.waitForFunction(

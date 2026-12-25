@@ -101,9 +101,6 @@ const LIGHT_PAGES = [
   'whereto',
   'guide',
 ];
-// Your own pages. Signed in, they hold only what friends wrote and place names; signed out, the
-// sample carries its own words.
-const OWN_PAGES = ['feed', 'me', 'people', 'account'];
 // The light pages that need no places but those of their own cities either, so a first visit opens
 // them before loadPlaces is done (keep in step with placesFirst in src/first-look.js).
 const PLACELESS_PAGES = ['', 'city', 't', 'join', 'welcome', 'signin'];
@@ -191,7 +188,7 @@ function route() {
   // are asked for together; everything else for every other city follows once it is drawn.
   const bare = !parts[0] && deviceBare(),
     due = lightPage() ? tripDue() : [];
-  if (!moreDone && lightPage() && !bare && (!codeDone || due.length || placesDue())) {
+  if (!moreDone && lightPage() && !bare && (!pageCodeDone() || due.length || placesDue())) {
     const at = location.hash;
     if (moved) movingTo = path;
     if (['city', 'map'].includes(parts[0]) && validCity(parts[1]))
@@ -199,7 +196,7 @@ function route() {
     if (parts[0] === 'city') skylineLoad();
     if (!look) $('#app').innerHTML = loadingPage();
     // A trip city that will not come: the words of every city hold its own too.
-    Promise.all([loadCode(), placesDue() && loadPlaces(), ...due.map(loadCity)])
+    Promise.all([loadPageCode(), placesDue() && loadPlaces(), ...due.map(loadCity)])
       .catch(() => loadMore())
       // Home leads with your next trip and the Trip tab lists them all, those with friends too.
       .then(() => ['', 'trip', 'my-trips'].includes(parts[0]) && tpFirst())
@@ -275,6 +272,7 @@ function route() {
   else if (parts[0] === 'story') renderStory(parts[1] || '');
   else if (parts[0] === 'feed') renderFeed();
   else if (parts[0] === 'me') renderProfile(socMe());
+  else if (parts[0] === 'passport') renderPassport(parts[1] || '', params);
   else if (parts[0] === 'people') renderProfile(parts[1] || '');
   else if (parts[0] === 'account') renderAccount();
   else if (parts[0] === 'signin') renderSignIn(params);

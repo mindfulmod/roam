@@ -537,7 +537,7 @@ function chooseSurprise() {
 }
 async function chooseSend() {
   const names = choosePicks.map((id) => C[id].name),
-    url = location.href.split('#')[0] + '#/choose?pick=' + choosePicks.join(','),
+    url = linkTo('choose', '#/choose?pick=' + choosePicks.join(',')),
     text = `Where should we go? ${listNames(names).replace(' and ', ' or ')}?`;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
     try {
@@ -1130,8 +1130,10 @@ document.addEventListener('click', (e) => {
     updateCompareBar();
   } else if (a === 'cmp-open') location.hash = '#/compare/' + compareIds.join(',');
   else if (a === 'sg') {
-    const ask =
-      /^(ask|country)$/.test(t.dataset.kind) && searchAsk(plain($('#browse-search').value));
+    const q = plain($('#browse-search').value),
+      ask = /^(ask|country)$/.test(t.dataset.kind) && searchAsk(q);
+    // "Paris with a wheelchair" opens Paris, and is remembered for its plan.
+    if (!ask && wishChairSaid(q)) wishChairOn();
     if (ask) {
       askGo(ask);
       if (ask.country) location.hash = '#/country/' + id;

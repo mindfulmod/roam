@@ -23,6 +23,7 @@ const EZ_CLIMB = ['Easy on the legs', 'Some steps or slope', 'A real climb'];
 const EZ_MORE = { bench: 'Where to sit', friends: 'Asking for help', bag: 'Bags' };
 // On foot past this many minutes, a leg between stops becomes a ride when going easy.
 const EZ_WALK_MAX = 10;
+const EZ_UP_MAX = 4; // the same when the stop is a real climb
 
 function ezEasy() {
   try {
@@ -39,6 +40,10 @@ function ezSetEasy(on) {
     /* private mode: the switch lasts this visit only */
   }
 }
+
+// How a wheelchair gets into a place: 2 no steps, 1 partly, 0 steps only, null not known. The
+// sight's own page (data/chair.json) wins over what mappers say (data/access.json).
+const whLevel = (p) => p?.chair?.level ?? p?.step?.[0] ?? null;
 
 // The city's sights that have a climb on record, steepest first, then by rank.
 function ezPlaces(c) {
@@ -89,7 +94,7 @@ function legsHtml(c) {
       ? `<details class="help-fold ez-fold"${open ? ' open' : ''}><summary>${icon(title[0])}<span>${esc(title[1])} (${list.length})</span>${icon('down')}</summary><ul class="ez-rows">${list.map(ezRow).join('')}</ul></details>`
       : '';
   const srcs = g.src || [];
-  return `<section class="legscard" id="qg-legs" aria-labelledby="ez-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('stairs')}</span><div><h3 id="ez-h-${c.id}">Easy on the legs</h3><p>Hills, steps and lifts</p></div></header><ul class="en-tiles ez-tags">${tags}</ul>${ezSwitch()}${gnSetHtml(c)}<h4 class="mv-sub">Easier ways</h4>${tips}${moreHtml}${hard.length || some.length || easy.length ? `<h4 class="mv-sub">Sights by effort</h4>` : ''}${group(hard, ['stairs', 'A real climb'], true)}${group(some, ['walk', 'Some steps or slope'])}${group(easy, ['check', 'Easy on the legs'])}${wcLegsHtml(c)}<p class="mv-fine">${[`Our own short summary, checked ${EZ_CHECKED}. Lifts break: check the day you go`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗'))].join(' · ')}</p></section>`;
+  return `<section class="legscard" id="qg-legs" aria-labelledby="ez-h-${c.id}"><header class="mv-head"><span class="mv-badge" aria-hidden="true">${icon('stairs')}</span><div><h3 id="ez-h-${c.id}">Easy on the legs</h3><p>Hills, steps and lifts</p></div></header><ul class="en-tiles ez-tags">${tags}</ul>${ezSwitch()}${gnSetHtml(c)}${whSetHtml(c)}${whCityHtml(c)}<h4 class="mv-sub">Easier ways</h4>${tips}${moreHtml}${hard.length || some.length || easy.length ? `<h4 class="mv-sub">Sights by effort</h4>` : ''}${group(hard, ['stairs', 'A real climb'], true)}${group(some, ['walk', 'Some steps or slope'])}${group(easy, ['check', 'Easy on the legs'])}${wcLegsHtml(c)}<p class="mv-fine">${[`Our own short summary, checked ${EZ_CHECKED}. Lifts break: check the day you go`, ...srcs.map((s) => external(s.url, esc(s.title) + ' ↗'))].join(' · ')}</p></section>`;
 }
 
 // The tile's one fact on the Practical board.
@@ -111,6 +116,9 @@ function ezPlaceHtml(p) {
   return `<div class="ez-place ez-c${climb}"><span class="ez-ico" aria-hidden="true">${icon(climb ? 'stairs' : 'walk')}</span><span><small>${EZ_CLIMB[climb]}</small><b>${esc(what)}</b>${easier ? `<span class="ez-way">${icon('arrow')}${esc(easier)}</span>` : ''}</span></div>`;
 }
 
+// The easier way up to a climb, for Next up when going easy ("Bus 737 stops at the castle gate").
+const ezUp = (p) => (ezEasy() && P[p?.id]?.legs?.[0] === 2 && P[p.id].legs[2]) || '';
+
 // Today: about how far on foot between the stops (from the stay when it is on the map), and the
 // stop that is a climb. '' when there is little to say.
 function ezWalk(c, items) {
@@ -128,6 +136,8 @@ function ezWalk(c, items) {
 }
 function ezTodayHtml(c, items) {
   if (!items?.length) return '';
+  // With a wheelchair the way in and the ride matter, not the climb (src/chair.js).
+  if (S.chair) return '';
   const km = ezWalk(c, items),
     climbs = items.filter((p) => P[p.id]?.legs?.[0] === 2).map((p) => P[p.id]),
     easy = ezEasy();
@@ -143,7 +153,7 @@ function ezTodayHtml(c, items) {
     km >= 1 || easy
       ? `<p class="rd-line ez-walk">${icon('walk')}<span>${k} on foot between stops${easy ? ' · going easy' : ''}</span></p>`
       : '';
-  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${ezSwitch(' small')}</div>`;
+  return `<div class="ez-today">${walk}${lines}${ezRestHtml(c, items)}${S.gentle && easy ? '' : ezSwitch(' small')}</div>`;
 }
 // Should Today lead with it: a climb or a long walk in the morning, or every morning when going easy.
 function ezTodayNow(c, items, am) {
@@ -156,6 +166,7 @@ function ezTodayNow(c, items, am) {
 // day asks a lot of the legs: going easy, a real climb, or about 4 km on foot.
 const EZ_REST_KM = 0.8;
 function ezHeavy(c, items) {
+  if (S.chair) return false; // a seat is not what is missing
   return ezEasy() || items.some((p) => P[p.id]?.legs?.[0] === 2) || ezWalk(c, items) >= 4;
 }
 function ezRestPick(c, items) {

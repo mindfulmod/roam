@@ -62,6 +62,8 @@ const SCREENS = [
   '#/story/istanbul-sample',
   '#/feed',
   '#/me',
+  '#/passport',
+  '#/passport/alex',
   '#/people/sam',
   '#/people/not-a-person',
   '#/account',
@@ -636,7 +638,7 @@ test('with no signal the app still opens, and the log and the trip’s cities st
   await page.waitForSelector('.citypage, .city-page, h1');
   assert.doesNotMatch(
     await page.innerText('#app'),
-    /didn’t load/,
+    /didn’t load|No signal here/,
     'the trip city did not open offline',
   );
   assert.deepEqual(page.errors, []);
@@ -1043,6 +1045,36 @@ test('a search result tapped just as the other places arrive still opens', async
   await page.waitForFunction(() => placesDone);
   await hit.evaluate((b) => b.click());
   await page.waitForSelector('.placesheet .local-name');
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('a city whose details land after the typing joins the search', async () => {
+  const page = await openApp(browser, origin, { hash: '#/city/kyoto' });
+  const waits = [],
+    held = { places: 0, late: 0 };
+  for (const [k, url] of [
+    ['places', '**/places.*.js'],
+    ['late', '**/late.*.js'],
+  ])
+    await page.context().route(url, async (r) => {
+      held[k]++;
+      await new Promise((f) => waits.push([k, f]));
+      await r.continue();
+    });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'commit' });
+  // The page's first look is up; the app takes the city in only once the rest of its code is here.
+  await page.waitForSelector('.first-look .local-name');
+  await page.waitForFunction(() => typeof codeDone !== 'undefined');
+  await go(page, '#/');
+  await page.fill('#browse-search', '伏見稲荷');
+  assert.equal(await page.locator('#search-suggest button').count(), 0);
+  assert.ok(held.late > 0, 'the code is on its way');
+  for (const [k, f] of waits) if (k === 'late') f();
+  assert.match(await page.locator('#search-suggest button').first().innerText(), /Fushimi Inari/);
+  assert.equal(await page.evaluate(() => placesDone), false);
+  for (const [, f] of waits) f();
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
@@ -1703,7 +1735,7 @@ test('places that did not fit a short stay fold to one line', async () => {
   });
   const unfit = trip.locator('details.unfit');
   await unfit.waitFor();
-  assert.match(await unfit.locator('summary').textContent(), /more places? did not fit/);
+  assert.match(await unfit.locator('summary').textContent(), /more places? if you stay longer/);
   assert.equal(await unfit.getAttribute('open'), null);
   await unfit.locator('summary').click();
   assert.equal(await unfit.getAttribute('open'), '');

@@ -413,6 +413,14 @@ button.nu-main {
     flex: none;
   }
 }
+/* Four buttons on a phone: two even rows, not three and a long one. */
+@media (max-width: 480px) {
+  .nu-act:first-child:nth-last-child(4),
+  .nu-act:first-child:nth-last-child(4) ~ .nu-act,
+  .nu-act:first-child:nth-last-child(4) ~ .nu-pouch {
+    flex-basis: 40%;
+  }
+}
 @media (max-width: 345px) {
   .nu-act,
   .nu-pouch {
@@ -541,6 +549,16 @@ button.nu-main {
   font: inherit;
   font-size: 14px;
   cursor: pointer;
+}
+.br-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 4px;
+}
+.br-all {
+  color: var(--teal);
+  font-weight: 600;
 }
 .br-more .icon {
   width: 16px;
@@ -1167,5 +1185,12 @@ button.nu-big {
   .nu-side {
     flex-direction: row;
     gap: 20px;
+    margin: -8px 0 -6px;
+  }
+  .nu-side .nu-big {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
   }
 }

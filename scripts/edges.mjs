@@ -155,6 +155,20 @@ const LIGHT = edges({
   fine: 0.13,
 });
 const DARK = edges({ ink: '#e9e4dc', accent: '#e7764b', paper: '#1c1c1b', line: 0.3, fine: 0.14 });
+// The cut edge of a photographic print, with its mat: only stories use it, so it is a late file.
+//   --edge-print  scallops all the way round, filled with the mat's own colour (7px wide)
+function print({ ink, mat, line }) {
+  const S = 28,
+    W = 7,
+    // Seven bumps along each side, two of them the corners.
+    wave = 'q1.75 -2.2 3.5 0'.repeat(7);
+  const quarter = (a) =>
+    `<path transform='rotate(${a} ${S / 2} ${S / 2})' d='M1.75 1.75${wave}L${S - W} ${W}H${W}Z' fill='${mat}'/>` +
+    `<path transform='rotate(${a} ${S / 2} ${S / 2})' d='M1.75 1.75${wave}' stroke='${ink}' stroke-opacity='${line}' stroke-width='.9' stroke-linejoin='round'/>`;
+  return {
+    'edge-print': `${url(S, S, [0, 90, 180, 270].map(quarter).join(''))} ${W} / ${W}px / 0 round`,
+  };
+}
 const rows = (o, pad) =>
   Object.entries(o)
     .map(([k, v]) => `${pad}--${k}: ${v};\n`)
@@ -173,6 +187,24 @@ ${rows(DARK, '  ')}}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
 ${rows(DARK, '    ')}  }
+}
+`,
+);
+const PRINT = print({ ink: '#22201d', mat: '#ffffff', line: 0.38 }),
+  PRINT_DARK = print({ ink: '#e9e4dc', mat: '#2b2826', line: 0.34 });
+await writeFile(
+  path.join(root, 'src/print-edge.css'),
+  `/* The cut edge and mat of a photographic print. Drawn by scripts/edges.mjs: change it there. */
+:root {
+  --mat: #ffffff;
+${rows(PRINT, '  ')}}
+:root[data-theme='dark'] {
+  --mat: #2b2826;
+${rows(PRINT_DARK, '  ')}}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --mat: #2b2826;
+${rows(PRINT_DARK, '    ')}  }
 }
 `,
 );

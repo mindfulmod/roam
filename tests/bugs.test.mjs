@@ -53,7 +53,7 @@ test('Stockholm: ticks and a quiet winter; Reykjavik: hardly any; Cairns: sea st
   assert.deepEqual(page.errors, []);
 });
 
-test('A Kenya and Bangkok trip: malaria row due six weeks ahead, pack rows, Today line', async () => {
+test('A Kenya and Bangkok trip: malaria said once, in the clinic row due six weeks ahead, pack rows, Today line', async () => {
   const state = {
     trip: ['bangkok', 'nairobi'],
     days: { bangkok: 3, nairobi: 3 },
@@ -68,10 +68,10 @@ test('A Kenya and Bangkok trip: malaria row due six weeks ahead, pack rows, Toda
   await page.reload();
   await page.waitForSelector('.rd-ready');
   const row = page.locator('details[data-keep="rd-bugs"]');
-  assert.match(
-    await row.locator('.rd-short').textContent(),
-    /Malaria in parts of Thailand and Kenya: ask a clinic/,
-  );
+  assert.match(await row.locator('.rd-short').textContent(), /Repellent for Bangkok and Nairobi/);
+  const clinic = page.locator('[data-keep="rd-health"]');
+  assert.match(await clinic.locator('.rd-short').textContent(), /malaria/);
+  assert.match(await clinic.textContent(), /Kenya.*Malaria: take tablets/);
   await page.evaluate(() =>
     document.querySelectorAll('.rd-ready details, .rd-ready').forEach((d) => (d.open = true)),
   );

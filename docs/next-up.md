@@ -70,6 +70,7 @@ working with no signal.
   "Have" or "Don't". A "Don't" puts a bar in the header of every screen until it is "Got it",
   "Go without", or the outing is over. A ticket for later today is asked for before you leave the
   stay. Marks are per day in `tr-bring`, and past days are dropped.
+  "Have it all" ticks the rest in one tap, and under "Been here yet?" the list waits folded.
 
 - **Big view** (`src/bigview.js`): Next up on the whole screen, to read at arm's length: docs/big-view.md.
 - **Hear it** (`src/hear.js`): the same, said out loud on one tap: docs/hear.md.
@@ -121,9 +122,70 @@ and minutes from each end (`go`), the fare where one is published, and the page 
 - The travel day is then a full day where you are, without the bags (`night` in `rdDayList()`, not `to`).
   The next day starts on board: "On the way", then "Drop your bags". The list of days keeps its length;
   one hotel night goes.
+- **Not every night**: `days` lists the evenings it goes from each end (0 is Sunday) and `off` the
+  stretches with no train (track work). On such a date the choice is greyed out and says why, and the
+  move counts as one by day (`nightOff()`), unless you hold an evening ticket for it.
+- `rough: true` marks times we pieced together or took from an older page; the app says so.
+- **Look again every December and June**, when Europe's timetables change. Left out in December 2026:
+  Vienna to Rome (sources disagree on its 2027 dates), and India's Rajdhani trains that leave before 5 pm.
 - Before a time is typed in, the usual one is shown as usual, never as yours.
 - **Islands**: `isle` in `data/costs.json` says a city is reached by `boat`, by `air`, or by `both`, so no
   train or drive is offered. A place on an islet of its own has `reach.by: "ship"` in its city file and is
   never a walk. Those minutes, and the ferry to the airport for Koh Tao and Koh Phangan, are our own
   estimates.
 - **Alone**: "Let someone know" says the ride and when it gets in, on the evening and until you are there.
+
+## Dark, cold trips
+
+`src/winter.js`, loaded late. Guard: `tests/winter.test.mjs`.
+
+- **Short days**: under nine hours of light (`WN_SHORT`), an outdoor stop starts once it is light, a
+  sunset stop follows the real sunset, and a day trip leaves at most 90 minutes before sunrise. The plan
+  says the hours of light under the city's name.
+- **After dark**: `night` in `data/winter.json` marks places that only happen in the dark (the northern
+  lights). They sit in the evening beside a day's stops, on the first full evening, so a called-off night
+  has others after it. `hours` holds winter opening hours, with their source.
+- **Tonight's sky** is cloud over the city's dark hours, from Open-Meteo. It says how clear, never that the
+  lights will show: nobody can promise them, and the app must not.
+- **Roads**: `wx.roads`, `wx.warn` and `wx.sky` in `data/wx.json` are the official road map, alerts and
+  aurora forecast. On a winter day out of town they come first, with one tap to swap with another day. The
+  app never says a road is safe or open.
+- **Your own car**: `S.wheels` lists cities where you rent one for the days out. It changes the times, the
+  cost and the way to the airport.
+- **A tour that moved**: "Called off, or moved?" on a ticket for a guide place puts it on another day.
+
+## Gentle days, and a day the group splits
+
+For trips with older parents, or anyone who tires early (`src/gentle.js`, `S.gentle`). Picking "parents" in
+Help me choose, or asking for it in plain words ("my elderly parents"), turns it on, with one Undo.
+
+- **Fewer hills**: a day has at most one real climb (`legs[0] === 2` in the city file). With easy ways up on,
+  anything over four minutes on foot to a real climb is a ride (`EZ_UP_MAX`).
+- **Rest**: `gnRestAt` puts it after lunch, or at the end when going back to the stay would cost too much
+  riding. Next up shows it (`gnRestNext`). The first stop is not before 9 and a day trip leaves at 8.
+- **Some go on** (`gnPartSheet`): while some rest, the others pick a short stop near the stay that no other
+  day has, and a time to meet. It is kept for that day in `tr-apart:<day>`; the plan itself does not change.
+  "Tell them" only opens the phone's share menu.
+- **Help at stations and over-65 prices** (`src/senior.js`, `data/senior.json`): only what the operator's own
+  page says, with who does not qualify. The trip's cost never changes. Check prices, phones and notice times
+  once a year.
+- **Medicine** (`mdDue` in `src/meds.js`): asked for in Bring when the time set falls while you are out. It
+  repeats what the traveller typed. It gives no advice on doses or times.
+
+## A trip with a wheelchair
+
+For a traveller who uses a wheelchair (`src/chair.js`, `S.chair`). Asking in plain words ("Paris with a
+wheelchair"), Trip settings or the Easy on the legs card turns it on. It is separate from Gentle days: it
+changes which ways in and rides are used, not how full a day is.
+
+- **Ways in** (`whLevel`): 2 no steps, 1 partly, 0 steps only, `null` not known. The sight's own page
+  (`data/chair.json`) wins over mappers (`data/access.json`). Days leave out level 0 and name what was left
+  out; a place you saved stays, marked. `null` is always said as "Way in not known", never guessed.
+- **Help asked in time**: airline and airport 48 hours, trains a day ahead. Ready to go has it early, Today
+  repeats it the day before a train and in the last three days.
+- **Rides**: buses with ramps where the metro has stairs (`by` in the city's entry).
+- **Adding facts**: only from the operator's or sight's own page, with its address. Leave out what you could
+  not read. Check them once a year; `recheck` on an entry makes `node scripts/check-data.mjs` warn after its date.
+- **Wrong mapper records**: a name can match the station next door. `scripts/fetch-access.mjs` drops those
+  (`wrongThing`), and `"recheck": true` in `seeds/access/request.json` reads every kept record again.
+  Anything left goes in `fix` as `null`.

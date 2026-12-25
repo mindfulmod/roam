@@ -73,7 +73,7 @@ function edStopTools(s) {
 }
 function edPhotoHtml(s, x, k) {
   const cover = storyNow.st.cover === x.id && s.photos.findIndex((y) => y.id === x.id) === k;
-  return `<div class="st-photo ed-photo${x.hidden ? ' hid' : ''}">${photoTag(x.id)}<span class="ed-ptools"><button class="ed-pbtn${cover ? ' on' : ''}" data-action="ed-cover-pick" data-id="${x.id}" aria-pressed="${cover}" aria-label="${cover ? 'This is the cover' : 'Use as the cover'}" title="${cover ? 'The cover' : 'Use as the cover'}">${icon('star')}</button><button class="ed-pbtn${x.hidden ? ' on' : ''}" data-action="ed-hide" data-uid="${s.uid}" data-k="${x.k}" aria-pressed="${!!x.hidden}" aria-label="${x.hidden ? 'Show to viewers' : 'Hide from viewers'}" title="${x.hidden ? 'Hidden from viewers' : 'Hide from viewers'}">${icon(x.hidden ? 'eyeoff' : 'eye')}</button></span><span class="st-cap">${x.hidden ? 'Hidden from viewers' : `${stAvatar(x.by, 'tiny')} ${esc(x.caption)}`}</span></div>`;
+  return `<div class="st-photo ed-photo${x.hidden ? ' hid' : ''}"${stShape(x.id)}>${stPrint(photoTag(x.id))}<span class="ed-ptools"><button class="ed-pbtn${cover ? ' on' : ''}" data-action="ed-cover-pick" data-id="${x.id}" aria-pressed="${cover}" aria-label="${cover ? 'This is the cover' : 'Use as the cover'}" title="${cover ? 'The cover' : 'Use as the cover'}">${icon('star')}</button><button class="ed-pbtn${x.hidden ? ' on' : ''}" data-action="ed-hide" data-uid="${s.uid}" data-k="${x.k}" aria-pressed="${!!x.hidden}" aria-label="${x.hidden ? 'Show to viewers' : 'Hide from viewers'}" title="${x.hidden ? 'Hidden from viewers' : 'Hide from viewers'}">${icon(x.hidden ? 'eyeoff' : 'eye')}</button></span><span class="st-cap">${x.hidden ? 'Hidden from viewers' : `${stAvatar(x.by, 'tiny')} ${esc(x.caption)}`}</span></div>`;
 }
 // The bar at the bottom while editing: undo, the list of changes, and done. It takes the place of
 // the tab bar, so nothing sits on the map.
@@ -106,7 +106,7 @@ function edRefresh() {
   $('.story-hero').outerHTML = stHeroHtml(m);
   $('.st-facts').outerHTML = stFactsHtml(m);
   $('.ed-banner').outerHTML = edBanner(m);
-  $('#story-timeline').innerHTML = m.days.map((d) => stDayHtml(d, 180)).join('');
+  $('#story-timeline').innerHTML = m.days.map((d) => stDayHtml(d)).join('');
   storyLayers(m);
   storyWatch();
   edBar();

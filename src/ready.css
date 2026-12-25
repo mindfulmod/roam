@@ -640,13 +640,21 @@ div.rd-row {
 }
 @media (max-width: 760px) {
   .rd-tools {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .rd-tools .rd-staybtn {
+    grid-column: span 2;
+  }
+  /* Five tiles: three, then two wider ones, with no hole at the end. */
+  .rd-tools .rd-staybtn:nth-child(4):nth-last-child(2),
+  .rd-tools .rd-staybtn:nth-child(5):last-child {
+    grid-column: span 3;
   }
 }
 /* Four tiles make two even rows on phones, not three and a lone one. */
 @media (max-width: 760px) {
-  .rd-tools:has(> :nth-child(4):last-child) {
-    grid-template-columns: repeat(2, 1fr);
+  .rd-tools:has(> :nth-child(4):last-child) .rd-staybtn {
+    grid-column: span 3;
   }
 }
 /* Narrow phones: the title and its Now pill flow as one line of words, so "Places to sleep" and

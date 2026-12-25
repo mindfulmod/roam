@@ -87,7 +87,7 @@ function tkDays(c, sch) {
       if (to === at) held.add(to);
       continue;
     }
-    if (at >= 0 && !held.has(at) && !held.has(to)) {
+    if (at >= 0 && !held.has(at) && !held.has(to) && !P[t.place].night) {
       [bins[at], bins[to]] = [bins[to], bins[at]];
     } else {
       // Its new day already holds another ticket: only this place moves.
@@ -441,7 +441,7 @@ function tkShow(id) {
   if (!t) return tkPouch();
   const p = validPlace(t.place) ? P[t.place] : t.spot;
   tkPut(
-    `<div class="tk-sheet tk-big" data-id="${t.id}"><h2>${esc(t.title)}</h2>${tkWhen(t) ? `<p class="tk-when">${esc(tkWhen(t))}</p>` : ''}${t.imgs.length ? `<div class="tk-imgs">${t.imgs.map((x, i) => tkImg(x, `${t.title}, picture ${i + 1}`)).join('')}</div>` : ''}${t.ref ? `<p class="tk-ref"><small>Booking number or note</small><b>${esc(t.ref)}</b></p>` : ''}<div class="tk-acts"><button type="button" class="btn light small" data-action="tk-pouch">${icon('left')} All</button>${p ? external(mapsDirections([p], 'transit'), `${icon('route')} Go`, 'btn light small') : ''}${typeof navigator.share === 'function' ? `<button type="button" class="btn light small" data-action="tk-send" data-id="${t.id}">${icon('share')} Send</button>` : ''}<button type="button" class="btn light small" data-action="tk-edit" data-id="${t.id}">${icon('pencil')} Change</button></div></div>`,
+    `<div class="tk-sheet tk-big" data-id="${t.id}"><h2>${esc(t.title)}</h2>${tkWhen(t) ? `<p class="tk-when">${esc(tkWhen(t))}</p>` : ''}${t.imgs.length ? `<div class="tk-imgs">${t.imgs.map((x, i) => tkImg(x, `${t.title}, picture ${i + 1}`)).join('')}</div>` : ''}${t.ref ? `<p class="tk-ref"><small>Booking number or note</small><b>${esc(t.ref)}</b></p>` : ''}<div class="tk-acts"><button type="button" class="btn light small" data-action="tk-pouch">${icon('left')} All</button>${p ? external(mapsDirections([p], 'transit'), `${icon('route')} Go`, 'btn light small') : ''}${typeof navigator.share === 'function' ? `<button type="button" class="btn light small" data-action="tk-send" data-id="${t.id}">${icon('share')} Send</button>` : ''}<button type="button" class="btn light small" data-action="tk-edit" data-id="${t.id}">${icon('pencil')} Change</button></div>${wnMoveHtml(t)}</div>`,
     t.title,
   );
   tkStayLit();

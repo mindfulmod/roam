@@ -1,23 +1,75 @@
 <!doctype html>
 <html lang="en">
-  <body
-    style="margin: 0; padding: 24px; background: #f7f4ee; color: #22201d; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-  >
-    <div style="max-width: 440px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 28px">
-      <p style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #a9431a">Tandem Roads</p>
-      <h1 style="margin: 0 0 16px; font-size: 22px; line-height: 1.3">Your sign-in code</h1>
-      <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.5">
-        Type this code into Tandem Roads to sign in.
-      </p>
-      <p
-        style="margin: 0 0 20px; font-size: 34px; font-weight: 700; letter-spacing: 8px; font-family: ui-monospace, Menlo, Consolas, monospace"
-      >
-        {{ .Token }}
-      </p>
-      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d5850">
-        It works for 15 minutes. If you did not ask for it, you can ignore this email: nobody can
-        sign in without the code.
-      </p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <title>Your Tandem Roads code</title>
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .ground { background: #131211 !important; }
+        .ticket { background: #1f1d1b !important; border-color: #a8a39c !important; }
+        .words { color: #efebe5 !important; }
+        .small { color: #b9b3ab !important; }
+        .stub { background: #2b2825 !important; border-color: #ff9466 !important; }
+        .tear { border-color: #6d675f !important; }
+      }
+    </style>
+  </head>
+  <!-- A ticket, as in the app: the drawn road across its head (images/mail/road.png, the same for
+       everyone, so it says nothing about who opened it), the code on a punched stub, and the road
+       again along the foot, in plain table cells so it shows with pictures switched off. -->
+  <body class="ground" style="margin: 0; padding: 0; background: #f0eade">
+    <div style="display: none; max-height: 0; overflow: hidden">
+      {{ .Token }} opens Tandem Roads. It works for 15 minutes.
     </div>
+    <table class="ground" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f0eade">
+      <tr>
+        <td align="center" style="padding: 28px 14px">
+          <table class="ticket" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 460px; background: #fffdf8; border: 2px solid #2a2724; border-radius: 16px; border-collapse: separate; overflow: hidden; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+            <tr>
+              <td style="padding: 0; line-height: 0">
+                <img src="https://tandemroads.com/images/mail/road.png" width="456" alt="Tandem Roads" style="display: block; width: 100%; height: auto; border: 0; border-radius: 14px 14px 0 0; background: #fbf6ec; color: #a9431a; font-size: 20px; font-weight: 700; line-height: 56px; text-align: center" />
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 26px 28px 24px">
+                <h1 class="words" style="margin: 0 0 6px; font-size: 25px; line-height: 1.25; letter-spacing: -0.02em; color: #2a2724">Your sign-in code</h1>
+                <p class="words" style="margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #2a2724">
+                  Type this code into Tandem Roads to sign in.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td class="stub words" align="center" style="padding: 16px 6px 16px 14px; background: #fbefe6; border: 3px dotted #c8501f; border-radius: 11px; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: 8px; color: #2a2724; font-family: ui-monospace, Menlo, Consolas, monospace">{{ .Token }}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="tear" style="padding: 16px 28px 20px; border-top: 3px dotted #cfc5b4">
+                <p class="small" style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d5850">
+                  It works for 15 minutes. If you did not ask for it, you can ignore this email:
+                  nobody can sign in without the code.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius: 0 0 14px 14px; background: #2a2724">
+                  <tr><td height="6" style="height: 6px; font-size: 0; line-height: 0">&nbsp;</td></tr>
+                  <tr>
+                    <td height="6" style="height: 6px; padding: 2px 0; background: #fffdf8; font-size: 0; line-height: 0">
+                      <div style="height: 0; border-top: 2px dashed #c8501f; font-size: 0; line-height: 0">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr><td height="8" style="height: 8px; font-size: 0; line-height: 0">&nbsp;</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

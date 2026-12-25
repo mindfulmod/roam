@@ -181,6 +181,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'qg-jump') qgJumpTo(id, b.dataset.key);
   else if (a === 'rd-stay') rdShowStay(id);
   else if (a === 'rd-day') rdOpenDay(id);
+  else if (a === 'rd-all') rdTickAll(b);
   else if (a === 'say') sayOpen(id, b.dataset.key);
   else if (a === 'say-show') sayShow(id, b.dataset.key);
   else if (a === 'say-here') sayHere(id);
@@ -266,12 +267,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'export') kpSheet();
   else if (a === 'csv') exportCSV();
   else if (a === 'import') importTrip();
-  else if (a === 'print') {
-    $$(
-      'details.daycard, details.soft-fold, details.pr-tile, details.pr-more, details.days-gone',
-    ).forEach((d) => (d.open = true));
-    window.print();
-  } else if (a === 'saved-to-trip') {
+  else if (a === 'print') ppPrintTrip();
+  else if (a === 'saved-to-trip') {
     for (const pid of S.saved) {
       const cid = P[pid].cityId;
       if (!inTrip(cid)) {
@@ -347,8 +344,10 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.id === 'browse-search') renderSuggest(t.value);
-  else if (t.id === 'map-search') {
+  if (t.id === 'browse-search') {
+    renderSuggest(t.value);
+    typedEarly();
+  } else if (t.id === 'map-search') {
     mapSearchSoon(t.value);
   } else if (t.id === 'choose-city-search')
     $('#choose-city-list').innerHTML = chooseCityList(t.value);
@@ -387,6 +386,9 @@ document.addEventListener('change', (e) => {
   } else if (t.id === 'trip-gentle') {
     if (typeof gnSet === 'function') gnSet(t.value === '1');
     else S.gentle = t.value === '1';
+    tripChange = true;
+  } else if (t.id === 'trip-chair') {
+    whSet(t.value === '1');
     tripChange = true;
   } else if (t.id === 'trip-people') {
     S.people = Math.max(1, Math.min(20, Math.round(Number(t.value) || 1)));

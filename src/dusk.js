@@ -40,6 +40,7 @@ function duskTrail(items) {
   return (items || []).find(
     (p) =>
       p.roof === 'out' &&
+      !p.night &&
       ((p.experienceTypes || []).includes('Adventure') ||
         ((p.experienceTypes || []).includes('Nature') &&
           /trail|hike|hiking|mount|\bmt\b|peak|gorge|falls|valley|canyon|ridge|volcano|crater|summit/i.test(
@@ -53,12 +54,22 @@ function duskNow(c, d, date) {
   const t = duskTimes(c, date);
   if (!t) return false;
   const now = typeof slMins === 'function' ? slMins(c, Date.now()) : new Date().getHours() * 60;
+  // Before a late sunrise: when it gets light.
+  if (duskLate(c, date, now)) return true;
   return now >= 12 * 60 && now < t.set && (t.set < 18 * 60 || Boolean(duskTrail(d?.items)));
 }
 
+// On a short winter day, still dark this morning: the sunrise, in minutes.
+function duskLate(c, date, now = slMins(c, Date.now())) {
+  const s = wnShort(c, date);
+  return s && now < s.rise ? s.rise : null;
+}
 function duskTodayHtml(c, d, date) {
   const t = duskTimes(c, date);
   if (!t) return '';
+  const rise = duskLate(c, date);
+  if (rise != null)
+    return `<div class="rd-line tp-today dusk-today">${icon('sun')}<span><b>Light from ${esc(slClock(rise, true))}</b><small>Sunset ${esc(slClock(t.set, true))}</small></span></div>`;
   const trail = duskTrail(d?.items),
     spot = duskSpot(c);
   const small = trail

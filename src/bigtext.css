@@ -169,3 +169,41 @@ html.tight .fp-grid {
 html.tighter .fp-grid {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* A trip day folded to one line: the day, its hours and where you'll be each take a row, so the
+   hours never push the whole page wider than the phone. */
+html.tight details.daycard > summary.daytitle {
+  grid-template-columns: minmax(0, 1fr) 20px;
+}
+html.tight details.daycard > summary.daytitle > :not(.icon) {
+  grid-column: 1;
+  grid-row: auto;
+  min-width: 0;
+  white-space: normal;
+}
+html.tight details.daycard > summary.daytitle > .icon {
+  grid-area: 1 / 2;
+}
+html.tight .daytitle .dt {
+  white-space: normal;
+}
+/* What to bring: Have and Don't go under the thing they are about. */
+html.tight .br-row {
+  flex-wrap: wrap;
+}
+html.tight .br-row > span:not(.br-ask) {
+  flex-basis: calc(100% - 28px);
+}
+html.tight .br-ask {
+  flex-wrap: wrap;
+  margin-inline-start: 28px;
+}
+/* A time to fill in goes under its words. */
+html.tight .lv-fly {
+  flex-wrap: wrap;
+}
+/* Next up: its words use the room that is left, and no more. */
+html.tight .nu-t {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}

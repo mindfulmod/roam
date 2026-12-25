@@ -65,7 +65,7 @@ const tvKit = (c) => {
 const tvShow = (a, b) =>
   Boolean(tvLeg(a, b)) || !/flight|plane|connections|via/i.test(leg(a, b).mode);
 const tvLeg = (a, b) =>
-  (S.nights.includes(nightKey(a, b)) && a?.nights?.[b.id]) || a?.moves?.[b.id] || null;
+  (a && b && nightRide(a, b)?.pick && a.nights?.[b.id]) || a?.moves?.[b.id] || null;
 // Where no facts are stored for a move, what it goes by, from the cities' own connections.
 function tvBy(a, b) {
   const l = tvLeg(a, b);
@@ -92,7 +92,12 @@ const tvMode = (a, b) => {
 // Where the ride leaves from, and how early to be there when nothing better is known: boats board
 // before they go.
 const tvPlace = (a, b) => (tvBy(a, b) === 'ferry' ? 'the pier' : 'the station');
-const tvGate = (a, b) => tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE);
+const tvGate = (a, b) =>
+  Math.max(
+    tvLeg(a, b)?.gate || (tvBy(a, b) === 'ferry' ? 30 : TV_SPARE),
+    // Help onto the train with a wheelchair starts earlier than the gate shuts (src/chair.js).
+    (S.chair && CHAIR.trains[`${a.id}>${b.id}`]?.gate) || 0,
+  );
 const tvIcon = (a, b) => TV_ICON[tvBy(a, b)] || 'train';
 const tvWord = (a, b) =>
   nightRide(a, b)
@@ -247,7 +252,7 @@ function tvRoadHtml(a, b, date, today = false) {
     at != null && [
       'clock',
       `Leave by ${lvClock(leave)}`,
-      `To ${from || tvPlace(a, b)}${l?.gate ? ` · there ${l.gate} min early` : ''}`,
+      `To ${from || tvPlace(a, b)}${l?.gate || S.chair ? ` · there ${tvGate(a, b)} min early` : ''}`,
       tvStationHtml(a, b, a),
     ],
     [
@@ -326,13 +331,16 @@ function tvStepHtml(ico, x, y, more, keep, now, open = false) {
 // `where` keeps the route's and the day's copies apart: radios of one name share one tick.
 function tvPickHtml(a, b, where) {
   const n = COSTS.nights?.[nightKey(a, b)];
-  if (!n) return '';
-  const on = S.nights.includes(nightKey(a, b)),
+  if (!n || nightOnly(legKnown(a, b))) return '';
+  const off = nightOff(a, b),
+    on = !off && nightOn(a, b),
     day = legKnown(a, b)?.mode,
     name = `tvn-${where}-${a.id}-${b.id}`,
     opt = (v, ico, t) =>
-      `<label class="chip-radio"><input type="radio" name="${name}" value="${v}" data-tv-night="${nightKey(a, b)}" ${Boolean(v) === on ? 'checked' : ''}><span>${icon(ico)}${t}</span></label>`;
-  return `<div class="tv-pick" role="radiogroup" aria-label="${esc(shortName(a))} to ${esc(shortName(b))}: by day or by night">${opt('', /flight/i.test(day || '') ? 'plane' : 'sun', /flight/i.test(day || '') ? 'Fly' : 'By day')}${opt('1', 'moon', esc(n.line.split(',')[0]))}${on ? `<small>${icon('check')}One hotel night less</small>` : ''}</div>`;
+      `<label class="chip-radio"><input type="radio" name="${name}" value="${v}" data-tv-night="${nightKey(a, b)}" ${Boolean(v) === on ? 'checked' : ''}${v && off ? ' disabled' : ''}><span>${icon(ico)}${t}</span></label>`,
+    why = off || (!S.startDate && n.days ? nightDays(n.days) : ''),
+    word = on ? 'One hotel night less' : why.replace(/^./, (x) => x.toUpperCase());
+  return `<div class="tv-pick" role="radiogroup" aria-label="${esc(shortName(a))} to ${esc(shortName(b))}: by day or by night">${opt('', /flight/i.test(day || '') ? 'plane' : 'sun', /flight/i.test(day || '') ? 'Fly' : 'By day')}${opt('1', 'moon', esc(n.line.split(',')[0]))}${word ? `<small>${icon(on ? 'check' : 'info')}${esc(word)}</small>` : ''}</div>`;
 }
 function tvNightSet(key, on) {
   if (S.nights.includes(key) === on || !COSTS.nights?.[key]) return;
@@ -342,9 +350,11 @@ function tvNightSet(key, on) {
 }
 // Places with no day of their own, for the free day before a night ride.
 function tvLeftHtml(sch) {
-  const list = (sch.unplaced || []).filter((p) => p.kind !== 'shop').slice(0, 3);
+  const all = sch.unplaced || [],
+    list = all.filter((p) => p.kind !== 'shop').slice(0, 3),
+    rest = all.filter((p) => !list.includes(p));
   return list.length
-    ? `<div class="tv-left"><small>Not on a day yet</small>${list.map((p) => `<button type="button" class="rc-place" data-action="place" data-id="${p.id}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}</div>`
+    ? `<div class="tv-left"><small>Time for one of these first</small>${list.map((p) => `<button type="button" class="rc-place" data-action="place" data-id="${p.id}">${visualTag(p.id)}<span>${esc(p.name)}</span></button>`).join('')}${rest.length ? `<details class="tv-rest" data-keep="left-${list[0].cityId}"><summary>${rest.length} more${icon('down')}</summary><p>${rest.map((p) => esc(p.name)).join(', ')}.</p></details>` : ''}</div>`
     : '';
 }
 // A night on board, calmer: what to keep close and what the cabin is like.
@@ -403,12 +413,12 @@ function tvTilesHtml(a, b, date) {
     // Smart EX: every seat has its own code, read at the exit too, so one phone can't carry them all.
     l.opens === 'ex' && tile('ticket', 'QR tickets', 'One each', 'You need it to get out too'),
     l.big && k.big && tile('bag', 'Big suitcase', 'Book bag space', 'Over 160 cm in all'),
-    l.gate &&
+    (l.gate || S.chair) &&
       tile(
-        'clock',
+        S.chair ? 'wheel' : 'clock',
         'At the station',
-        `${l.gate} min before`,
-        l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
+        `${tvGate(a, b)} min before`,
+        S.chair ? 'For the ramp and help' : l.gate > 45 ? 'Passports and bag check' : 'Bag X-ray',
       ),
     l.cost &&
       tile(
@@ -422,7 +432,11 @@ function tvTilesHtml(a, b, date) {
     l.view?.[b.id] &&
       tile('eye', 'The view', l.view[b.id].split(':')[0], l.view[b.id].split(':')[1]?.trim() || ''),
   ].filter(Boolean);
-  return `<ul class="en-tiles tv-tiles">${tiles.join('')}</ul>${l.tip ? `<p class="en-note">${icon('info')}<span>${esc(l.tip)}</span></p>` : ''}`;
+  // Pieced together by us (a train, then a boat), or from an older page: say so.
+  const rough = l.rough
+    ? `<p class="en-note">${icon('clock')}<span>Times are our estimate. Check them when you book.</span></p>`
+    : '';
+  return `<ul class="en-tiles tv-tiles">${tiles.join('')}</ul>${l.tip ? `<p class="en-note">${icon('info')}<span>${esc(l.tip)}</span></p>` : ''}${rough}`;
 }
 
 const tvCarBags = () =>
@@ -463,6 +477,8 @@ function tvStationHtml(a, b, c) {
     big = (c.moveDrop?.big || []).find(
       ([n]) => at.includes(n) || at.includes(n.replace(/ Station$/, '')),
     );
+  // The way to the Shinkansen gates is no help for a night train on the ordinary platforms.
+  if (big && c === a && nightRide(a, b) && /Shinkansen/.test(big[1])) return '';
   return big
     ? `<p class="en-note tv-station">${icon('pin')}<span><b>${esc(big[0])}</b> ${esc(big[1])}</span></p>`
     : '';

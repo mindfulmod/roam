@@ -371,6 +371,49 @@ function icon(name) {
   iconMasks();
   return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#ic-${k})">${v.d ? `<path class="ln" pathLength="1" d="${v.d}"/>` : ''}${v.a ? `<path class="la" pathLength="1" d="${v.a}"/>` : ''}</g>${v.n ? `<path class="ln" pathLength="1" d="${v.n}"/>` : ''}${v.m ? `<path class="lm" d="${v.m}"/>` : ''}${v.f ? `<path class="lf" d="${v.f}"/>` : ''}</svg>`;
 }
+// A small drawing for a page with nothing on it. 'lost': the road stops at a signpost whose arms say
+// nothing; it goes on in dots. 'quiet': the road runs on past a mast that sends no waves. In the
+// page's own colours, so it turns with the theme. The page for a wrong address (404.html) is made
+// with it too, by scripts/build.mjs.
+function scene(kind) {
+  const line = (d, w, c, more = '') => `<path d="${d}" stroke="${c}" stroke-width="${w}" ${more}/>`,
+    road = (d) =>
+      line(d, 17, 'var(--ink)') +
+      line(d, 5, 'var(--paper)') +
+      line(d, 2, 'var(--orange)', 'stroke-dasharray="12 10"'),
+    hill = (d, much) => `<path d="${d}" fill="var(--orange)" fill-opacity="${much}"/>`,
+    arm = (d, c) => `<path d="${d}" fill="${c}"/>`,
+    sun = (x, y) =>
+      `<path d="M${x - 24} ${y}a24 24 0 0 1 48 0Z" fill="var(--orange)"/>${line(`M${x - 22} ${y + 5}h44M${x - 17} ${y + 11}h34M${x - 10} ${y + 17}h20`, 3, 'var(--orange)')}`,
+    far =
+      hill('M0 162Q90 84 210 128T480 96V162Z', 0.16) +
+      hill('M0 162Q150 116 280 144T480 130V162Z', 0.2);
+  return `<svg class="scene" viewBox="0 0 480 180" fill="none" aria-hidden="true">${far}${
+    kind === 'quiet'
+      ? sun(112, 92) +
+        line('M330 160L350 58L370 160M337 126H363M333 143H367M342 100H358', 4.5, 'var(--ink)') +
+        `<circle cx="350" cy="50" r="7" fill="var(--orange)"/>` +
+        line(
+          'M328 66A27 27 0 0 1 328 34M372 66A27 27 0 0 0 372 34M311 79A49 49 0 0 1 311 21M389 79A49 49 0 0 0 389 21',
+          4,
+          'var(--ink)',
+          'stroke-linecap="round" stroke-dasharray="0.1 9" stroke-opacity=".6"',
+        ) +
+        road('M-6 162H486')
+      : sun(372, 84) +
+        line('M250 160V34', 7, 'var(--ink)') +
+        arm('M250 40H314L328 54L314 68H250Z', 'var(--orange)') +
+        arm('M250 74H190L176 88L190 102H250Z', 'var(--ink)') +
+        line('M262 54H304M198 88H240', 2, 'var(--paper)', 'stroke-dasharray="7 6"') +
+        road('M-6 162H276') +
+        line(
+          'M296 162H480',
+          6,
+          'var(--ink)',
+          'stroke-linecap="round" stroke-dasharray="0.1 20" stroke-opacity=".55"',
+        )
+  }</svg>`;
+}
 // Icons written into the page itself (the tab bar) are drawn the same way once the script runs.
 function iconFill(root = document) {
   root.querySelectorAll('svg[data-icon]').forEach((s) => (s.outerHTML = icon(s.dataset.icon)));

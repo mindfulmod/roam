@@ -120,30 +120,41 @@ function bbTrip() {
     });
 }
 
-function bbReadyRow() {
+// With a Travel clinic row beside it (`clinic`), malaria is said there: this row is the repellent.
+function bbReadyRow(clinic = false) {
   const all = bbTrip();
   if (!all.length) return null;
   const mal = all.filter((c) => bbInfo(c).malaria),
     names = (cs) =>
       `${listNames(cs.slice(0, 2).map((c) => c.name))}${cs.length > 2 ? ` +${cs.length - 2}` : ''}`;
-  const short = mal.length
-    ? `Malaria in parts of ${names([...new Map(mal.map((c) => [c.country, c])).values()].map((c) => ({ name: c.country })))}: ask a clinic`
-    : all.some((c) => bbInfo(c).mos >= 2)
-      ? `Repellent for ${names(all.filter((c) => bbInfo(c).mos >= 2))}`
-      : all.some((c) => bbInfo(c).tick)
-        ? 'Tick check after hikes'
-        : 'Hands off dogs and monkeys';
-  const more = `<ul class="ez-rows bb-ready">${all
-    .map((c) => {
-      const x = bbInfo(c);
-      const bits = [
+  const bites = all.some((c) => bbInfo(c).mos >= 2 || bbInfo(c).tick || bbInfo(c).rabies);
+  const short =
+    mal.length && !(clinic && bites)
+      ? `Malaria in parts of ${names([...new Map(mal.map((c) => [c.country, c])).values()].map((c) => ({ name: c.country })))}: ask a clinic`
+      : all.some((c) => bbInfo(c).mos >= 2)
+        ? `Repellent for ${names(all.filter((c) => bbInfo(c).mos >= 2))}`
+        : all.some((c) => bbInfo(c).tick)
+          ? 'Tick check after hikes'
+          : 'Hands off dogs and monkeys';
+  // Cities with the same advice share one line.
+  const same = new Map();
+  for (const c of all) {
+    const x = bbInfo(c),
+      say = [
         BB_MOS[x.mos][0],
         x.malaria && `malaria: ${x.malaria.replace(/^./, (s) => s.toLowerCase())}`,
         x.tick && 'ticks',
         x.rabies && 'no petting',
-      ].filter(Boolean);
-      return `<li><span class="sl-rc"><b>${esc(c.name)}</b><small>${esc(bits.join(' · '))}</small></span><button class="inline-link" data-action="qg-jump" data-id="${c.id}" data-key="bugs">Bites and bugs</button></li>`;
-    })
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    same.set(say, [...(same.get(say) || []), c]);
+  }
+  const more = `<ul class="ez-rows bb-ready">${[...same]
+    .map(
+      ([say, cs]) =>
+        `<li><span class="sl-rc"><b>${esc(listNames(cs.map((c) => c.name)))}</b><small>${esc(say)}</small></span><button class="inline-link" data-action="qg-jump" data-id="${cs[0].id}" data-key="bugs">Bites and bugs</button></li>`,
+    )
     .join('')}</ul>`;
   return {
     id: 'bugs',
@@ -151,7 +162,7 @@ function bbReadyRow() {
     title: 'Bites and bugs',
     short,
     more,
-    due: mal.length ? 42 : 7,
+    due: mal.length && !clinic ? 42 : 7,
   };
 }
 

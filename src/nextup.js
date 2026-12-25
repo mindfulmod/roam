@@ -45,7 +45,10 @@ const nuBy = (at, from, to, here) =>
 // By air: the ride to the airport, then the hours to be there first. Without a known ride, when to
 // be at the airport.
 function nuAir(at, from, to) {
-  const there = at - (from.country === to.country ? 120 : 180),
+  // Lisbon to Seville has no border either: both are in Schengen.
+  const near =
+      from.country === to.country || (from.entry?.zone && from.entry.zone === to.entry?.zone),
+    there = at - (near ? 120 : 180),
     ride = lvRide(from)?.min[1];
   return ride == null ? { gate: there } : { by: there - ride - 15 };
 }
@@ -53,22 +56,30 @@ const nuFive = (m) => Math.floor(m / 5) * 5;
 
 // About when a day's first stop is worth reaching: before the crowds, else by its best hour. Only
 // "about": nothing here is booked.
-function nuAbout(p) {
-  if (crEarly(p)) return NU_FIRST[p.crowd.calm];
-  const r = timeRank(p);
-  // Any hour will do: a first stop at ten.
-  return r === 2 && !/lunch|midday/i.test(p.bestTime || '') ? 600 : DY_ABOUT[r];
+function nuAbout(p, day = tlToday()) {
+  const r = timeRank(p),
+    about = crEarly(p)
+      ? S.gentle
+        ? NU_FIRST.open
+        : NU_FIRST[p.crowd.calm]
+      : // Any hour will do: a first stop at ten.
+        r === 2 && !/lunch|midday/i.test(p.bestTime || '')
+        ? 600
+        : DY_ABOUT[r];
+  // Short winter days and winter opening hours (src/winter.js).
+  return wnAbout(p, about, day);
 }
 // "About 9 am · leave by 8:30 am", for a first stop with no time of its own: { about, leave }.
 // `until` is the next thing with a time, which the stop must not run into.
-function nuFirst(p, from, here, until = Infinity) {
+function nuFirst(p, from, here, until = Infinity, day = tlToday()) {
   if (!cityReady(p.cityId)) return {}; // its best hour is not here yet
   // Far out of town the road is the morning: when to set off, not a guess at when you get there.
   if (from && nuPoint(p) && nuFar(from, p, here) && timeRank(p) <= 2) {
-    const set = timeRank(p) === 0 ? 420 : 480;
+    const set = wnSetOff(here, day, timeRank(p) === 0 && !S.gentle ? 420 : 480);
     return until < set + 2 * mvLeg(from, p, here).min + 60 ? {} : { leave: set, trip: true };
   }
-  const about = nuAbout(p),
+  // The morning after a night out for the lights starts late.
+  const about = Math.max(nuAbout(p, day), wnLateNight(day) ? 600 : 0),
     by = nuBy(about, from, nuPoint(p), here);
   return by == null || until < about + 60 ? {} : { about, leave: nuFive(by) };
 }
@@ -130,7 +141,9 @@ function nuTimed(dates, list, day, offset, from) {
       if (home.ride) ev.by = home.by;
       else ev.gate = home.by;
     } else if (t.kind === 'flight') {
-      Object.assign(ev, nuAir(at, d.city, d.to || d.city));
+      // Changing planes on the way: you are at the airport already.
+      if (out.some((e) => e.ticket?.kind === 'flight')) ev.way = 'change planes';
+      else Object.assign(ev, nuAir(at, d.city, d.to || d.city));
     } else if (p) {
       ev.go = p;
       ev.by = nuBy(at, start(p), p, here);
@@ -232,7 +245,7 @@ function nuPick(dates, now = new Date()) {
     meet = trip && geMeetNow(plView(trip));
   // Apart for a while (src/split.js): your half, then the meeting. A ticket or a train of your own
   // still comes first when it is sooner.
-  const apart = splNext(mins, been, from, here);
+  const apart = splNext(mins, been, from, here) || gnApartNext(mins, been, from, here);
   if (apart) {
     const own = events.find(
       (e) => (!e.place || e.id) && e.at > mins - NU_GRACE && !nuDone(today).includes(nuId(e)),
@@ -278,6 +291,16 @@ function nuPick(dates, now = new Date()) {
       quiet: true,
       end: true,
     };
+  // Home from a night out for the lights: the way back, not tomorrow's plan.
+  if (mins < 4 * 60 && wnLateNight(today) && stay && !done.includes(`late-${today}`))
+    return {
+      id: `late-${today}`,
+      title: `Back to ${S.stays[d.city.id]?.label || 'your stay'}`,
+      ico: 'moon',
+      go: stay,
+      way: '',
+      quiet: true,
+    };
   // On the train between two cities: when it gets in, and what comes then. Driving, you set off when
   // you like, so the road starts at the tick.
   const to = d.to || d.night,
@@ -289,7 +312,8 @@ function nuPick(dates, now = new Date()) {
       ? done.includes(drive) && out != null
         ? { id: drive, at: out, ico: 'car' }
         : null
-      : to && events.find(nuRide),
+      : // With a change on the way, the last one is the one that gets you there.
+        to && (events.findLast((e) => e.ico === 'plane') || events.find(nuRide)),
     road = `road-${today}`,
     there = ride && ride.at + nuRideMins(d);
   if (
@@ -429,6 +453,9 @@ function nuPick(dates, now = new Date()) {
       way: 'Drop your bags',
       later: next && next.at < 1440 ? next : null,
     };
+  // Older parents or little ones: the rest after lunch is part of the day (src/gentle.js).
+  const rest = gnRestNext(mins, items, been, here, d, today);
+  if (rest) return rest;
   // On a day the group set, breakfast is over once a later stop has been: nobody goes back for it.
   const lastBeen = d.day?.agreed
       ? items.findLastIndex(
@@ -458,7 +485,9 @@ function nuPick(dates, now = new Date()) {
       ico: 'pin',
       place: stop.id,
       go: nuPoint(stop),
-      way: from && nuPoint(stop) ? mvLegWords(mvLeg(from, stop, here)) : '',
+      way: [from && nuPoint(stop) ? mvLegWords(mvLeg(from, stop, here)) : '', ezUp(stop)]
+        .filter(Boolean)
+        .join(' · '),
       later: next && next.at < 1440 ? next : null,
       ...(first.leave > mins - NU_SPARE ? first : {}),
       asks: mins > since + Math.min((stop.duration || 1.5) * 60, 480) + 60,
@@ -533,7 +562,7 @@ function nuPick(dates, now = new Date()) {
         place: first.id,
         go: nuPoint(first),
         way: base && nuPoint(first) ? mvLegWords(mvLeg(base, first, then.city)) : '',
-        ...nuFirst(first, base, then.city, timed ? (timed.by ?? timed.at) - 1440 : Infinity),
+        ...nuFirst(first, base, then.city, timed ? (timed.by ?? timed.at) - 1440 : Infinity, iso),
         later: timed ? { ...timed, at: timed.at - 1440 } : null,
         far: true,
       }
@@ -556,7 +585,10 @@ const nuRideMins = (d) =>
     ? roDay(roDrive(d.city, d.to))
     : tvLeg(d.city, d.to || d.night)
       ? tvLeg(d.city, d.to || d.night).min[1]
-      : leg(d.city, d.to || d.night).minutes) || 60;
+      : leg(d.city, d.to || d.night).minutes || nuAirMins(d.city, d.to || d.night)) || 60;
+// A flight with no stored time: 800 km an hour, and half an hour to go up and come down.
+const nuAirMins = (a, b) =>
+  tvBy(a, b) === 'flight' ? Math.round(((hav(a, b) / 800) * 60 + 30) / 10) * 10 : 0;
 const nuArrived = (ride, there, mins, off) =>
   mins < 21 * 60 && (off || (ride ? mins >= there : mins >= 14 * 60));
 // The day's open stops as they are likely to happen: a stop with a time hours away lets the ones
@@ -600,7 +632,7 @@ function nuWords(e, mins = nuMins(tlNow())) {
             `${far ? 'Tomorrow ' : ''}${lvClock(e.at)}`,
             far && e.early && 'too early from here · go tonight, or ask for a later slot',
             !(far && e.early) && e.by != null && e.at > mins && nuLeave(e.by, mins, e),
-            !e.early && e.by != null && e.at > mins && e.way,
+            !e.early && (e.by != null || e.way === 'change planes') && e.at > mins && e.way,
             e.gate != null &&
               e.at > mins &&
               `airport by ${lvClock(e.gate)}`.replace(/ /g, '\u00a0'),
@@ -658,7 +690,7 @@ function nuHtml() {
           : e.set
             ? `<button type="button" class="nu-main" data-action="nu-set" data-key="${esc(e.set)}">${body}</button>`
             : `<div class="nu-main">${body}</div>`
-  }<div class="nu-side"><a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a>${hrBtn('nu-big')}</div><div class="nu-acts">${e.go ? external(mapsDirections([e.go.reach?.park || e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
+  }<div class="nu-side"><a class="nu-big" href="#/now" aria-label="Big view of what’s next">${icon('expand')}<span>Big view</span></a>${hrBtn('nu-big')}</div><div class="nu-acts">${e.go ? external(mapsDirections([e.go.reach?.park || e.go], how), `${icon('route')}<span>Go</span>`, 'nu-act') : e.set ? `<button type="button" class="nu-act" data-action="nu-set" data-key="${esc(e.set)}">${icon('clock')}<span>Add time</span></button>` : e.lost ? `<button type="button" class="nu-act" data-action="tk-edit" data-id="${e.ticket.id}" data-key="where">${icon('pin')}<span>Where?</span></button>` : ''}${e.ticket ? `<button type="button" class="nu-act" data-action="tk-show" data-id="${e.ticket.id}">${icon('ticket')}<span>Show</span></button>` : ''}${e.part ? `<button type="button" class="nu-act" data-action="${e.part}">${icon('fork')}<span>Some go on</span></button>` : ''}${missed ? `<button type="button" class="nu-act" data-action="nu-missed">${icon('clock')}<span>Missed it?</span></button>` : ''}${far || e.end ? '' : `${e.asks ? `<button type="button" class="nu-act" data-action="nu-done" data-key="skip" data-id="${esc(nuId(e))}">${icon('close')}<span>Skip it</span></button>` : ''}<button type="button" class="nu-act" data-action="nu-done" data-id="${esc([nuId(e), e.ticket?.place].filter(Boolean).join())}" aria-label="${e.set ? 'Skip' : 'Done'}, show what's next">${icon('check')}<span>${e.set ? 'Skip' : 'Done'}</span></button>`}${e.ticket ? '' : pouch(false)}</div>${brHtml(e, dates.today)}</div>`;
 }
 // Only this line, so nothing else on the page moves or folds.
 function nuRefresh() {

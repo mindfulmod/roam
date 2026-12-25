@@ -39,12 +39,14 @@ function wuGet(id) {
     shut: v?.shut === true,
     nudge: { n: Number(v?.nudge?.n) || 0, until: String(v?.nudge?.until || '') },
     // Choices for the picture and the book (src/keepsake.js): photos taken out of the book or put
-    // in, the picture's own few (null: chosen for you), and whether friends' photos come too.
+    // in, the picture's own few (null: chosen for you), whether friends' photos come too, and
+    // the small things you spotted.
     keep: {
       off: wuIds(v?.keep?.off) || [],
       on: wuIds(v?.keep?.on) || [],
       pic: wuIds(v?.keep?.pic),
       all: v?.keep?.all === true,
+      spots: v?.keep?.spots !== false,
     },
   };
 }

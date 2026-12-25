@@ -15,6 +15,9 @@ const RD_DUE = {
   flights: 75,
   kids: 90,
   assist: 30,
+  chairfly: 90,
+  chairtrain: 90,
+  chairways: 21,
   permit: 60,
   back: 90,
   yfcard: 42,
@@ -27,6 +30,8 @@ const RD_DUE = {
   pass: 14,
   insurance: 21,
   drive: 21,
+  wheels: 45,
+  lights: 45,
   medicine: 14,
   sleep: 7,
   room: 5,
@@ -40,7 +45,7 @@ const RD_DUE = {
   drone: 7,
   bag: 2,
   pollen: 7,
-  away: 14,
+  away: 10,
   planb: 7,
   tickets: 10,
   calendar: 3,
@@ -57,6 +62,26 @@ const RD_DUE = {
   forms: 3,
   offline: 2,
 };
+// Things to know, not things to do: they wait in "Good to know", have no tick and are not counted.
+// Papers, official warnings and medicines are never in here.
+const RD_TIPS = new Set(
+  'hol weather sleep room wash body air pollen ride quake senior airport home homescreen calendar planb lights'.split(
+    ' ',
+  ),
+);
+// Booked long ago by most people. In the last week they share one fold, "Already done?".
+const RD_EARLY = new Set([
+  'flights',
+  'stays',
+  'book',
+  'seats',
+  'pass',
+  'health',
+  'assist',
+  'chairfly',
+  'chairtrain',
+]);
+const RD_LAST = 7;
 const RD_MUST = new Set(['Essential', 'Book ahead', 'Online ahead', 'A few days ahead']);
 // Must-book, also when the editors wrote it their own way ("Timed tickets", "A month ahead",
 // "Essential: timed tickets go on sale on the 10th..."). Not "Recommended", "Same day" or the
@@ -105,10 +130,60 @@ const rdJoin = (xs) => listNames([...new Set(xs)]);
 // A currency by the sign on its notes: "¥", "€", "MX$"; letters only where there is no sign.
 const rdCash = (cur) => priceFmt(0, cur).replace(/[\d.,\s]/g, '');
 
+// What the travel clinic is for, each piece of advice once with the countries it goes for. The
+// words are the quick guide's own; insurance has its own row, so that sentence stays there.
+function rdClinicHtml(clinic) {
+  const said = new Map();
+  for (const [n, g] of clinic)
+    for (const line of g.health.split(/\.\s+/).map((x) => x.replace(/\.?$/, '.'))) {
+      if (/^Bring travel insurance( with evacuation cover)?\.$/.test(line)) continue;
+      const key = line.replace(/ are advised\.$/, '.');
+      said.set(key, [...(said.get(key) || []), n]);
+    }
+  const by = new Map();
+  for (const [line, ns] of said) {
+    const who = listNames(ns);
+    by.set(who, { n: ns.length, lines: [...(by.get(who)?.lines || []), line] });
+  }
+  return [...by]
+    .sort((a, b) => b[1].n - a[1].n)
+    .map(([who, x]) => `<p><b>${esc(who)}</b> ${esc(x.lines.join(' '))}</p>`)
+    .join('');
+}
+
+// Alcohol, vapes, drones and food at the border: one row, however many of them the trip has.
+const RD_BAG = { drink: 'alcohol', smoke: 'vapes', drone: 'drones' };
+function rdBagRow(parts) {
+  if (parts.length < 2) return parts;
+  const out = parts.filter((x) => RD_BAG[x.id]).map((x) => RD_BAG[x.id]);
+  return [
+    {
+      id: 'nobring',
+      ico: 'bag',
+      title: 'What not to bring',
+      short: [
+        out.length && listNames(out).replace(/^./, (x) => x.toUpperCase()),
+        parts.some((x) => x.id === 'bag') && 'declare all food',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      due: RD_DUE.drone,
+      more: parts
+        .map(
+          (x) =>
+            `<h5 class="rd-part">${icon(x.ico)}${esc(x.title)}</h5><p>${esc(x.short)}</p>${x.more}`,
+        )
+        .join(''),
+    },
+  ];
+}
+
 // The rows for this trip, from its countries' quick guide and the places in its days.
 function rdItems() {
   const k = rdCountries(),
-    rows = [];
+    rows = [],
+    dates = rdDates(),
+    togo = dates ? tpDays(dates.today, dates.first) : null;
   const add = (id, ico, title, short, more = '', auto = false) =>
     rows.push({ id, ico, title, short, more, auto });
   // Passport date, visa and arrival forms for this trip's countries (src/entry.js).
@@ -127,7 +202,16 @@ function rdItems() {
   // the car (src/weekend.js).
   const flights = tkFlights(),
     [wayIco, wayName, wayWhen] = gwRow();
-  add('flights', wayIco, wayName, tkWay()[flights] || wayWhen, roFlyHomeHtml(), flights === 'both');
+  // Past the time to book, "2–3 months before" only sounds like being late.
+  const wayLate = togo != null && togo < (gwLand() === null ? 45 : 14);
+  add(
+    'flights',
+    wayIco,
+    wayName,
+    tkWay()[flights] || (wayLate ? 'Booked? Tick it off' : wayWhen),
+    roFlyHomeHtml(),
+    flights === 'both',
+  );
   if (gwLand() !== null) rows.at(-1).due = 28;
   // Each child's passport and a consent letter, when kids are along (src/kids.js).
   const kids = typeof kdReadyRow === 'function' ? kdReadyRow() : null;
@@ -135,6 +219,11 @@ function rdItems() {
   // Help at the airport, when older parents or slower walkers are along (src/gentle.js).
   const assist = typeof gnReadyRow === 'function' ? gnReadyRow() : null;
   if (assist) rows.push(assist);
+  // Over-65 prices at this trip's sights and on its trains (src/senior.js).
+  // Flying with a wheelchair, its space on the trains, the ways in (src/chair.js).
+  rows.push(...whReadyRows());
+  const senior = snReadyRow();
+  if (senior) rows.push(senior);
   // Where you sleep in each city: the Where to stay card (src/wherestay.js) helps pick the area.
   const beds = [...new Set(S.trip)].filter((id) => C[id]),
     booked = beds.filter((id) => tkBed(id));
@@ -151,7 +240,9 @@ function rdItems() {
           (id) =>
             `<li>${tkBed(id) ? icon('check') : icon('pin')}<b>${esc(C[id].name)}</b>${tkBed(id) ? `<span>${esc(tkBed(id))}</span>` : `${STAY_CITIES.has(id) ? `<button class="inline-link" data-action="ws-jump" data-id="${id}">Which area?</button>` : ''}<button class="inline-link" data-action="edit-stay" data-id="${id}">Add my stay</button>`}</li>`,
         )
-        .join('')}</ul>`,
+        .join(
+          '',
+        )}</ul>${booked.length < beds.length ? (S.chair ? whRoomHtml() : gnRoomHtml()) : ''}`,
     );
   const places = rdDayList().flatMap((d) => d.items || []),
     all = places.filter((p) => rdMust(p) || p.reservation === 'Recommended'),
@@ -186,8 +277,8 @@ function rdItems() {
       'health',
       'health',
       'Travel clinic',
-      '6 weeks before',
-      clinic.map(([n, g]) => `<p><b>${esc(n)}</b> ${esc(g.health)}</p>`).join(''),
+      `${clinic.some(([, g]) => /malaria/i.test(g.health)) ? 'Vaccines and malaria' : 'Vaccines'} · ${togo != null && togo < 35 ? 'still worth a call' : '6 weeks before'}`,
+      rdClinicHtml(clinic),
     );
   // Sleeping high or a sight up high: the trip by height, an easy first day (src/high.js).
   const high = hiReadyRow();
@@ -204,7 +295,7 @@ function rdItems() {
   const wash = typeof cwReadyRow === 'function' ? cwReadyRow() : null;
   if (wash) rows.push(wash);
   // Dengue, malaria, ticks or rabies on the trip: repellent, the clinic, hands off (src/bugs.js).
-  const bugs = typeof bbReadyRow === 'function' ? bbReadyRow() : null;
+  const bugs = typeof bbReadyRow === 'function' ? bbReadyRow(clinic.length > 0) : null;
   if (bugs) rows.push(bugs);
   // Smoke, smog or dust seasons on the trip's dates: masks, the morning check (src/air.js).
   const air = typeof aqReadyRow === 'function' ? aqReadyRow() : null;
@@ -214,16 +305,13 @@ function rdItems() {
   if (lgbtq) rows.push(lgbtq);
   // A trip country that bans alcohol or takes it at the airport (src/drink.js).
   const drink = typeof dkReadyRow === 'function' ? dkReadyRow() : null;
-  if (drink) rows.push(drink);
   // A trip country that bans vapes (src/smoke.js).
   const smoke = typeof smReadyRow === 'function' ? smReadyRow() : null;
-  if (smoke) rows.push(smoke);
   // A trip country that takes drones at customs (src/drone.js).
   const drone = typeof drReadyRow === 'function' ? drReadyRow() : null;
-  if (drone) rows.push(drone);
   // A trip country that wants all food declared at the border (src/bag.js).
   const bag = typeof bgReadyRow === 'function' ? bgReadyRow() : null;
-  if (bag) rows.push(bag);
+  rows.push(...rdBagRow([drink, smoke, drone, bag].filter(Boolean)));
   // Pollen seasons on the trip's dates: hay fever tablets (src/pollen.js).
   const pollen = typeof poReadyRow === 'function' ? poReadyRow() : null;
   if (pollen) rows.push(pollen);
@@ -239,7 +327,7 @@ function rdItems() {
   if (cal) rows.push(cal);
   // The app's icon on the home screen, so the phone opens on what is next (src/homescreen.js).
   const icn = hsReadyRow();
-  if (icn) rows.push(icn);
+  if (icn && !icn.auto) rows.push(icn);
   // Strong-quake countries on the trip: phone alerts on, the local app (src/quake.js).
   const quake = typeof qkReadyRow === 'function' ? qkReadyRow() : null;
   if (quake) rows.push(quake);
@@ -269,6 +357,8 @@ function rdItems() {
   // Driving: licence and IDP for the trip's cities where a car helps (src/drive.js).
   const drive = dvReadyRow();
   if (drive) rows.push(drive);
+  // Days out of town, by tour or in a rental car; dark evenings for the northern lights (src/winter.js).
+  rows.push(...[wnReadyRow(), lnReadyRow()].filter(Boolean));
   // Jet lag: the time difference, nights before, the plane, landing, first days (src/jetlag.js).
   const jl = jlInfo();
   if (jl) add('body', 'moon', 'Body clock', jlShort(jl), jlReadyHtml(jl));
@@ -302,6 +392,13 @@ function rdItems() {
   return rows.map((r) => ({
     ...r,
     due: r.due ?? RD_DUE[r.id],
+    tip:
+      RD_TIPS.has(r.id) ||
+      // Repellent is packing advice once the clinic row has the malaria part.
+      (r.id === 'bugs' && !(r.due > RD_DUE.bugs)) ||
+      (r.id === 'cash' && !cashy.length) ||
+      // By the last week the pills are sorted: what is left is going slow on day 1.
+      (r.id === 'high' && togo != null && togo <= RD_LAST),
     done:
       (!r.warn && r.auto) ||
       (!r.warn && S.checklist.includes('rd-' + r.id)) ||
@@ -312,8 +409,11 @@ function rdItems() {
 }
 
 function rdRow(r) {
-  const top = `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label><span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${r.warn && !r.done ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
-  const cls = `rd-row${r.done ? ' done' : ''}${r.warn ? ' warn' : ''}`;
+  const tick = r.tip
+    ? ''
+    : `<label class="tick rd-tick"><input type="checkbox" data-checklist="rd-${r.id}" aria-label="${esc(r.title)} done" ${r.done ? 'checked' : ''}><span aria-hidden="true">${icon('check')}</span></label>`;
+  const top = `${tick}<span class="qg-ico">${icon(r.ico)}</span><span class="qg-main"><span class="qg-top"><h4>${esc(r.title)}</h4>${r.warn && !r.done ? '<span class="rd-soon">Now</span>' : ''}</span><span class="rd-short">${esc(r.short)}</span></span>`;
+  const cls = `rd-row${r.tip ? ' tip' : r.done ? ' done' : ''}${r.warn ? ' warn' : ''}`;
   return r.more
     ? `<details class="${cls}" data-keep="rd-${r.id}"><summary>${top}${icon('down')}</summary><div class="qg-more">${r.more}</div></details>`
     : `<div class="${cls}">${top}</div>`;
@@ -322,10 +422,13 @@ function rdRow(r) {
 // "Ready to go": one line until opened, so the plan stays light.
 function rdReadyHtml(dates) {
   jlKeepHome(dates?.first);
-  const rows = rdItems(),
+  const items = rdItems(),
     left = dates ? tpDays(dates.today, dates.first) : null,
+    rows = items.filter((r) => !r.tip),
     done = rows.filter((r) => r.done).length,
-    order = [...rows].sort((a, b) => a.done - b.done || b.due - a.due),
+    // In the last days the arrival forms open: they go up with the passport and the visa.
+    rank = (r) => (r.id === 'forms' && left != null && left <= r.due ? RD_DUE.permit : r.due),
+    order = [...items].sort((a, b) => a.done - b.done || rank(b) - rank(a)),
     // Before there are dates nothing is due, so nothing is counted either.
     ring = !dates
       ? `<span class="rd-ring rd-idle" aria-hidden="true">${icon('check')}</span>`
@@ -345,34 +448,81 @@ function rdReadyHtml(dates) {
   return `<details class="rd-card rd-ready" data-keep="ready"><summary>${ring}<span class="rd-title"><h2>${done === rows.length ? 'All set' : 'Ready to go'}</h2><small>${icon('calendar')}${esc(when)}</small></span>${offSlot()}${icon('down')}</summary><div class="rd-rows" id="rd-rows">${rdGroupsHtml(order, left)}</div></details>`;
 }
 
-// Eighteen rows at once is a wall. Only what's worth doing now stays out (at least 3, so
-// months ahead still shows the next steps); the rest wait in a "Later" fold that shows their
-// icons, and ticked rows go into "Done". A row moves up by itself when its time comes.
+// Twenty-six rows at once is a wall. Only what's worth doing now stays out (at least 3, so months
+// ahead still shows the next steps). The rest wait in folds that show their icons: "Later", by
+// when; "Already done?", in the last week, for what was booked long ago; "Good to know", for
+// advice with nothing to tick; and "Done". A row moves by itself when its time comes.
 function rdSplit(order, left) {
   const now = [],
     later = [],
-    done = [];
+    early = [],
+    tips = [],
+    done = [],
+    last = left != null && left <= RD_LAST;
+  // Some cities with a bed and one without is a gap, not a forgotten tick; airport help can be
+  // asked for until two days before.
+  const old = (r) =>
+    last &&
+    RD_EARLY.has(r.id) &&
+    !(r.id === 'stays' && !r.short.startsWith('0 ')) &&
+    !(r.id === 'assist' && left >= 2);
   for (const r of order) {
-    if (r.done) done.push(r);
-    else if (r.warn || (left != null && left <= r.due)) now.push(r);
+    if (r.tip) tips.push(r);
+    else if (r.done) done.push(r);
+    else if (r.warn) now.push(r);
+    else if (old(r)) early.push(r);
+    else if (left != null && left <= r.due) now.push(r);
     else later.push(r);
   }
   while (now.length < 3 && later.length) now.push(later.shift());
   // A fold of one or two rows saves nothing.
-  if (later.length < 3) return { now: [...now, ...later], later: [], done };
-  return { now, later, done };
+  if (later.length < 3) now.push(...later.splice(0));
+  if (early.length < 2) now.push(...early.splice(0));
+  return { now, later, early, tips, done };
+}
+// "Later" by when, so a long list reads as a few short ones.
+const RD_WHEN = [
+  [60, 'Two months before or more'],
+  [28, 'A month or so before'],
+  [10, 'Two or three weeks before'],
+  [0, 'The last week'],
+];
+function rdLaterHtml(rows) {
+  const at = (r) => RD_WHEN.find(([d]) => r.due >= d)[1];
+  return rows
+    .map(
+      (r, i) =>
+        `${i && at(rows[i - 1]) === at(r) ? '' : `<h5 class="rd-when">${at(r)}</h5>`}${rdRow(r)}`,
+    )
+    .join('');
 }
 function rdGroupsHtml(order, left) {
-  const { now, later, done } = rdSplit(order, left),
-    fold = (key, label, rows, ics) =>
+  const { now, later, early, tips, done } = rdSplit(order, left),
+    fold = (key, label, rows, ics, body = rows.map(rdRow).join('')) =>
       rows.length
-        ? `<details class="rd-more rd-fold" data-keep="${key}"><summary><span class="rd-more-t">${label}</span><span class="rd-more-ic" aria-hidden="true">${ics ? rows.map((r) => icon(r.ico)).join('') : ''}</span>${icon('down')}</summary><div class="rd-more-body">${rows.map(rdRow).join('')}</div></details>`
+        ? `<details class="rd-more rd-fold" data-keep="${key}"><summary><span class="rd-more-t">${label}</span><span class="rd-more-ic" aria-hidden="true">${ics ? rows.map((r) => icon(r.ico)).join('') : ''}</span>${icon('down')}</summary><div class="rd-more-body">${body}</div></details>`
         : '';
   return (
     now.map(rdRow).join('') +
-    fold('rd-later', `Later · ${later.length}`, later, true) +
+    fold(
+      'rd-early',
+      `Already done? · ${early.length}`,
+      early,
+      true,
+      `${early.map(rdRow).join('')}<button type="button" class="btn light small rd-all" data-action="rd-all">${icon('check')} Yes, all done</button>`,
+    ) +
+    fold('rd-later', `Later · ${later.length}`, later, true, rdLaterHtml(later)) +
+    fold('rd-tips', 'Good to know', tips, true) +
     fold('rd-done', `Done · ${done.length}`, done, false)
   );
+}
+// "Yes, all done": ticks every row of its fold.
+function rdTickAll(btn) {
+  for (const t of btn.closest('.rd-fold').querySelectorAll('.rd-tick input:not(:checked)')) {
+    t.checked = true;
+    t.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  btn.remove();
 }
 
 // "110 police · 119 ambulance, fire" -> call buttons.
@@ -456,7 +606,11 @@ function rdTodayHtml(dates) {
         ? `<details class="rd-arrive"${here.arrive && new Date().getHours() < 17 ? ' open' : ''}><summary>${icon('plane')}Getting in${icon('down')}</summary>${here.arrive ? arriveHtml(here, true) : `<p>${esc(here.arrival)}</p>`}</details>`
         : '';
   // What matters at this hour leads; the rest waits, folded, in "More for today".
-  const { now, more } = rdMoment(here, d, i, dates.today, Boolean(arrive));
+  // Once the flight home has gone, the city's evening is somebody else's.
+  const flown = nuPick(dates)?.end,
+    { now, more } = flown
+      ? { now: hmTodayHtml(here, i, dates.today), more: [] }
+      : rdMoment(here, d, i, dates.today, Boolean(arrive));
   const calls = rdCalls(k.emergency);
   return `<section class="rd-card rd-today" aria-label="Today"><div class="rd-head"><span class="rd-ring rd-day" style="--p:${Math.round(((i + 1) / list.length) * 100)}" role="img" aria-label="Day ${i + 1} of ${list.length}"><b>${i + 1}</b><small>/${list.length}</small></span><span class="rd-title"><span class="eyebrow">Today · ${esc(here.name)}</span><h2>${esc(title)}</h2></span>${offSlot()}<button class="iconbtn" data-action="rd-day" data-id="${i + 1}" aria-label="Open today in the day plan">${icon('down')}</button></div>${nuHtml()}${stops}${dyTodayHtml(d, list)}${last ? lvTodayHtml(here, dates) : ''}${i === 0 ? arrive : ''}${now ? `<div class="rd-now">${now}</div>` : ''}${snTodayHtml(
     here.id,
@@ -501,10 +655,12 @@ function rdMoment(here, d, i, date, arriving) {
     // One weather line: the usual high and low, with heat or storms in the same chip.
     const wx = rdWeatherHtml(here, date);
     put(h < 15 || (!eve && /wx-today/.test(wx)), 'sun', 'Weather', wx);
+    // Winter roads before a day out of town, and the evening before (src/winter.js).
+    put(h < 15, 'car', 'Roads', wnRoadHtml(here, d, date));
     // On foot today: how far between stops, which stop is a climb (src/legs.js).
     put(ezTodayNow(here, d.items, am), 'stairs', 'On foot', ezTodayHtml(here, d.items));
     // A rest after lunch with little ones or slower walkers, leading around midday (src/gentle.js).
-    put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d));
+    put(gnTodayNow(), 'moon', 'Rest time', gnTodayHtml(here, d, date));
     // The first two days in a high city, and a high sight today (src/high.js).
     put(hiTodayNow(here, d, i, am), 'peak', 'Up high', hiTodayHtml(here, d, i));
     // Lunch before kitchens close, dinner late or early, at the hour there (src/hours.js).
@@ -514,6 +670,7 @@ function rdMoment(here, d, i, date, arriving) {
     // Bring, under Next up, already asks for the same things when they are for today.
     put(h < 12 && !brWears(here, d), 'shirt', 'Wear today', etTodayHtml(here, d));
   }
+  put(true, 'wheel', 'Wheelchair', whTodayHtml(here, i));
   if (travel) put(true, 'peak', 'Up high', hiTodayHtml(here, d, i));
   // A timed entry too early to reach from the stay that morning (src/nextup.js).
   put(true, 'moon', 'Sleep nearer', nuNearHtml(date));
@@ -537,7 +694,13 @@ function rdMoment(here, d, i, date, arriving) {
   // A wash day: the usual way and its price, leading all day (src/wash.js).
   put(true, 'shirt', 'Wash day', cwTodayHtml(here, i));
   // Mosquito months: repellent in the morning for dengue, before dusk elsewhere (src/bugs.js).
-  put(bbTodayNow(here), 'drop', 'Mosquitoes', bbTodayHtml(here, date));
+  // It leads on the first two days in a city, then waits in More.
+  put(
+    bbTodayNow(here) && rdDayList()[i - 2]?.city !== here,
+    'drop',
+    'Mosquitoes',
+    bbTodayHtml(here, date),
+  );
   // A beach among today's stops: the flag to read, the lifeguards (src/beach.js).
   put(h < 15, 'wave', 'Beach', bcTodayHtml(here, d));
   // The air forecast: a chip when it passes AQI 100, filled in when it comes; else a hazy season
@@ -571,6 +734,9 @@ function rdMoment(here, d, i, date, arriving) {
     );
   // Sunset, dark and golden light; back from the trail before dark (src/dusk.js).
   if (!travel) put(duskNow(here, d, date), 'sun', 'Sunset', duskTodayHtml(here, d, date));
+  // Winter roads tomorrow, and tonight's sky where the northern lights show (src/winter.js).
+  put(eve, 'car', 'Roads', eve ? wnRoadHtml(here, rdDayList()[i + 1], tpShift(date, 1), true) : '');
+  put(h >= 12, 'star', 'Northern lights', lnTodayHtml(here, date));
   // Leave times in the phone's calendar; up front once the plan has moved on (src/calalert.js).
   put(caMoved(), 'calendar', 'Calendar', caTodayHtml());
   // Shops shut tomorrow: buy water and snacks today (src/holidays.js).

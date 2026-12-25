@@ -17,7 +17,6 @@ const clIso = (y, m, d) => `${y}-${clPad(m)}-${clPad(d)}`;
 const clWeekday = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay();
 const clLen = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 const clDay = (iso, opts = { day: 'numeric', month: 'short' }) => stDate(iso, opts);
-const clNames = (ids) => tpTitle(ids.map((id) => shortName(C[id])));
 const clCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Sunday or Monday first, as the phone's region has it.
 const clFirst = (() => {
@@ -344,7 +343,11 @@ function renderCalendar(at, params) {
   }
 }
 const clHere = () => location.hash.startsWith('#/calendar') && Boolean($('.cl-page'));
-const clAgain = () => clHere() && clDraw();
+const clAgain = () => {
+  if (clHere()) clDraw();
+  // An open passport takes the new stamp (src/passport.js).
+  else document.dispatchEvent(new Event('trips-changed'));
+};
 // The address follows the leaf, so Back from a story returns to the month it was opened from.
 function clAddress() {
   const path = clAt.all

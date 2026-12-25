@@ -294,7 +294,7 @@ function cityCost(
     f = o ? fareUSD(o, c, m) : { lo: 0, hi: 0, km: 0 },
     nights = Math.max(0, stayNights(days, last) - (aboard ? 1 : 0)),
     dorm = dormBed(people) ? k.hotel[0] * COSTS.dorm.share : 0,
-    rent = k.car && !own,
+    rent = (k.car || S.wheels.includes(c.id)) && !own,
     // Rooms in Canada and the US have two big beds: a family of four shares one.
     family = Boolean(S.kids) && people > 2 && /^(Canada|United States)$/.test(c.country),
     rooms = Math.ceil(people / (family ? 4 : 2)),
@@ -440,6 +440,7 @@ function parkPasses(stops, { people = S.people, o = budgetOrigin(), from = S.sta
     const year = yearly < daily;
     out.push({
       p,
+      country,
       parks,
       daily,
       yearly,
@@ -949,11 +950,31 @@ function tripCostBar() {
   // Without a home city the total has no flights in it; say so where the total is, so it is
   // not read as the whole trip.
   if (!budget)
-    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><p>${o ? '' : 'Flights not in yet. '}${n > 1 ? `About ${cash(est / n)} a person. ` : ''}Set a budget to see how this trip fits.</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div>`;
+    return `<div class="tripcost nobudget"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><div class="tcb-foot"><p>${o ? '' : 'Flights not in yet. '}${n > 1 ? `About ${cash(est / n)} a person` : ''}</p><button class="btn light small" data-action="bud-edit">Set a budget</button></div></div>`;
   const max = Math.max(est, budget) * 1.08,
     w = Math.round((est / max) * 100),
     mark = Math.round((budget / max) * 100);
   return `<div class="tripcost ${st}"><div class="tcb-top"><span>Estimated total</span><b>≈ ${cash(est)}</b></div><div class="tcb-track" role="img" aria-label="Estimated ${cash(est)} against a budget of ${cash(budget)}"><i style="width:${w}%"></i><em style="left:${mark}%"></em></div><div class="tcb-legend"><span class="fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} under budget` : `${cash(est - budget)} over budget`}</span><span>Budget ${cash(budget)} <button class="inline-link" data-action="bud-edit">Change</button></span></div></div>`;
+}
+// The booked days out on the plan, by name: they are not in the total, and the dearest part of some
+// trips.
+function bigTours() {
+  const tours = S.trip.flatMap((id) =>
+    cityReady(id)
+      ? citySchedule(C[id])
+          .bins.flatMap((b) => b.items)
+          .filter(
+            (p) =>
+              p.kind === 'see' &&
+              p.price?.[0] > C[id].dailyBudget[0] &&
+              (p.night || (p.experienceTypes || []).includes('Adventure')) &&
+              !(p.excursion && S.wheels.includes(id)),
+          )
+      : [],
+  );
+  if (!tours.length) return '';
+  const sum = (i) => tours.reduce((n, p) => n + toUSD(p.price[i], C[p.cityId].currency), 0);
+  return ` (${esc(listNames(tours.map((p) => p.name)))}: about ${cash(sum(0))}–${cash(sum(1))} each)`;
 }
 function tripReceipt() {
   const { o, n, style, lines, total, est, budget, st, passes } = tripCost();
@@ -967,7 +988,7 @@ function tripReceipt() {
     style === 'comfort'
       ? `Thrifty: about ${cash(total[0])}`
       : `Comfortable: about ${cash(total[1])}`
-  }</p>${budget ? `<p class="rc-fit fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} under your ${cash(budget)} budget` : `${cash(est - budget)} over your ${cash(budget)} budget`}</p>` : ''}<p class="rc-note">Rough averages, not live prices. Not included: ${o ? '' : 'flights there and back, '}shopping, big tours, ${S.trip.some((id) => C[id]?.dayFee) ? 'other park fees' : passes.length ? 'park shuttles' : 'park fees'}, insurance. <button class="inline-link" data-action="bud-method">How we estimate</button></p>${tripPriceLinks()}</div>`;
+  }</p>${budget ? `<p class="rc-fit fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} under your ${cash(budget)} budget` : `${cash(est - budget)} over your ${cash(budget)} budget`}</p>` : ''}<p class="rc-note">Rough averages, not live prices. Not included: ${o ? '' : 'flights there and back, '}shopping, big tours${bigTours()}, ${S.trip.some((id) => C[id]?.dayFee) ? 'other park fees' : passes.length ? 'park shuttles' : 'park fees'}, insurance. <button class="inline-link" data-action="bud-method">How we estimate</button></p>${tripPriceLinks()}</div>`;
 }
 // Which month a city in the planned trip is priced for: its arrival month once the trip has a
 // start date, otherwise the month picked in the budget settings (or the yearly average).
