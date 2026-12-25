@@ -119,12 +119,12 @@ function cityFeels(c) {
 }
 // "More like Kyoto": cities anywhere that share its feels (strongest tags count most), then its
 // moods. At most two from one country, so the row travels.
-function likeCities(c, n = 8) {
+function likeCities(c, n = 8, not = []) {
   const mine = c.feel || [],
     mv = c.mood || [],
     norm = (v) => Math.hypot(...v) || 1,
     perCountry = {};
-  return CITIES.filter((x) => x.id !== c.id && x.feel)
+  return CITIES.filter((x) => x.id !== c.id && x.feel && !not.includes(x))
     .map((x) => {
       const shared = x.feel.filter((t) => mine.includes(t)),
         tagScore = shared.reduce((s, t) => s + 3 - (mine.indexOf(t) + x.feel.indexOf(t)) / 2, 0),
@@ -140,7 +140,7 @@ function likeCities(c, n = 8) {
     .slice(0, n);
 }
 function moreLikeThis(c) {
-  const like = likeCities(c);
+  const like = likeCities(c, 8, [...cpNear(c), ...S.trip.map((id) => C[id])]);
   if (like.length < 3) return '';
   return `<section class="feelrow likerow" aria-labelledby="like-h"><div class="rowhead"><h2 id="like-h">More like ${esc(c.name)}</h2></div><div class="hrow feeltiles liketiles">${like
     .map(

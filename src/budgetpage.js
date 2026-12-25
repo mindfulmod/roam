@@ -116,7 +116,10 @@ function shorterHint(budget) {
   return 'Flights take most of this budget from here. These come closest.';
 }
 function showBudgetMath(id) {
-  const x = cityCost(C[id]),
+  // From the city's page: its days and month, so the sum is the one on the page.
+  const x = $(`.citycost[data-id="${id}"]`)
+      ? cityCost(C[id], S.days[id] || C[id].days, S.people, budgetOrigin(), cityMonth(C[id]))
+      : cityCost(C[id]),
     c = x.c,
     b = B(),
     [via, note] = (typeof WAY_WORDS === 'undefined' ? null : WAY_WORDS[id]) || [],

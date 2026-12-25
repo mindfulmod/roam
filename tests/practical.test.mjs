@@ -80,11 +80,12 @@ test('Practical tab: a few tiles, the rest in trip order behind one bar', async 
   }
   assert.match(await page.textContent('#pr-money .pr-fact'), /¥8,700–19,000 a day/);
   assert.match(await page.textContent('#pr-arrive .pr-fact'), /HND · NRT/);
-  // The quick guide tile puts one fact a line, no dot left at the start of a line.
+  // The quick guide tile puts one line a topic. How safe and how much English are in the stamps above.
   assert.deepEqual(await page.$$eval('#pr-guide .pr-line', (l) => l.map((x) => x.textContent)), [
-    'Pickpockets: low',
-    'English: some',
+    'Local rules',
+    'What to pack',
   ]);
+  assert.match(await page.textContent('.qg-stamps'), /Pickpockets: low.*English: some/);
   assert.match(await page.textContent('#pr-connect .pr-fact'), /No adapter needed/);
   // Each folded tile gives an answer, not a count: the visa and stay, the best months, the next
   // festival, the first area, the first "do", when to be at the airport.
@@ -271,14 +272,16 @@ test('Practical tab: tile facts answer, with no bracket left open or sign lowere
     (await page.textContent(`#pr-${key} .pr-fact`).catch(() => '')) || '';
   const page = await openApp(browser, origin, { hash: '#/city/delhi?tab=arrival' });
   await page.waitForSelector('.pr-board');
-  // "112 (100 police, 102 ambulance)" shows as 112, not "112 (100 police".
-  assert.equal(await fact(page, 'help'), '112');
+  // The number to call is a button in Know first; the tile says what it helps with.
+  const calls = () => page.textContent('.kf-calls');
+  assert.match(await calls(), /112/);
+  assert.doesNotMatch(await fact(page, 'help'), /\d/);
   // Every city says when to be at the airport, as its card does.
   assert.match(await fact(page, 'leave'), /^Airport \d h before/);
   for (const [cid, check] of [
     ['melbourne', (f) => assert.match(f.leave, /from A\$300/)],
     ['springdale', (f) => assert.doesNotMatch(f.manners, /^Tip/)],
-    ['karbala', (f) => assert.equal(f.help, '911')],
+    ['karbala', (f) => assert.match(f.calls, /911/)],
   ]) {
     await page.goto(`${origin}/#/city/${cid}?tab=arrival`);
     await page.reload();
@@ -286,7 +289,7 @@ test('Practical tab: tile facts answer, with no bracket left open or sign lowere
     check({
       leave: await fact(page, 'leave'),
       manners: await fact(page, 'manners'),
-      help: await fact(page, 'help'),
+      calls: await calls(),
     });
   }
   assert.deepEqual(page.errors, []);

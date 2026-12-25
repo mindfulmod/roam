@@ -570,7 +570,9 @@ function budgetPanel(c) {
   if (!B().origin) B().origin = guessOrigin();
   if (!budgetReady())
     return `<section class="citycost" data-id="${c.id}"><button class="inline-link" data-action="bud-edit">${icon('wallet')} What would a trip here cost?</button></section>`;
-  const x = cityCost(c, S.days[c.id] || c.days),
+  // The month its skyline and the drawn year show, so the page has one price, not two.
+  const m = cityMonth(c),
+    x = cityCost(c, S.days[c.id] || c.days, S.people, budgetOrigin(), m),
     est = pick(x.total),
     budget = budgetUSD(),
     st = fitState(est, budget),
@@ -579,7 +581,7 @@ function budgetPanel(c) {
       .filter(([, v]) => v > 0)
       .map(([p, v]) => `<i class="seg-${p}" style="flex:${v.toFixed(0)}"></i>`)
       .join('');
-  return `<section class="citycost" data-id="${c.id}" aria-label="Trip cost estimate"><div class="citycost-head"><div><h3>Trip from ${esc(budgetOrigin().name)}${budgetMonth() ? ` in ${MONTHS_LONG[budgetMonth() - 1]}` : ''}</h3><p><span class="stepper mini"><button data-action="bud-citydays" data-id="${c.id}" data-dir="-1" aria-label="Fewer days">${icon('minus')}</button><strong>${x.days} days</strong><button data-action="bud-citydays" data-id="${c.id}" data-dir="1" aria-label="More days">${icon('plus')}</button></span> <span class="cc-who">${S.people} traveller${S.people > 1 ? 's' : ''} · ${styleWord()} <button class="inline-link" data-action="bud-edit">Change</button></span></p></div><div class="citycost-total"><b>≈ ${cash(est)}</b>${budget ? `<small class="fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} to spare` : `${cash(est - budget)} over budget`}</small>` : ''}</div></div><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul>${suCityHtml(est / S.people) || ''}<button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the full math ${icon('arrow')}</button>${cityPriceLinks(c, x.days)}</section>`;
+  return `<section class="citycost" data-id="${c.id}" aria-label="Trip cost estimate"><div class="citycost-head"><div><h3>Trip from ${esc(budgetOrigin().name)}${m ? ` in ${MONTHS_LONG[m - 1]}` : ''}</h3><p><span class="stepper mini"><button data-action="bud-citydays" data-id="${c.id}" data-dir="-1" aria-label="Fewer days">${icon('minus')}</button><strong>${x.days} days</strong><button data-action="bud-citydays" data-id="${c.id}" data-dir="1" aria-label="More days">${icon('plus')}</button></span> <span class="cc-who">${S.people} traveller${S.people > 1 ? 's' : ''} · ${styleWord()} <button class="inline-link" data-action="bud-edit">Change</button></span></p></div><div class="citycost-total"><b>≈ ${cash(est)}</b>${budget ? `<small class="fitnote ${st}">${st === 'fit' ? `${cash(budget - est)} to spare` : `${cash(est - budget)} over budget`}</small>` : ''}</div></div><div class="costbar" aria-hidden="true">${bar}</div><ul class="costlist">${costRows(x)}</ul>${suCityHtml(est / S.people) || ''}<button class="inline-link mathlink" data-action="bud-math" data-id="${c.id}">See the full math ${icon('arrow')}</button>${cityPriceLinks(c, x.days)}</section>`;
 }
 // Rough door-to-door flying time from the home city, from the distance.
 function flightHours(c, o = budgetOrigin()) {
@@ -897,6 +899,9 @@ function tripMonth(id) {
 // One "when" for the whole app: the Explore month picker, budget settings and every estimate.
 function setMonth(m) {
   B().month = m >= 1 && m <= 12 ? m : 0;
+  // Only a month picked on the city's page moves it, not a day more or another budget.
+  const c = C[$('.yr[data-id]')?.dataset.id];
+  if (c) skyMonthTapped(c);
   budgetChanged();
   if (!location.hash.startsWith('#/budget') && typeof renderBrowse === 'function') renderBrowse();
   if (typeof syncMonthChips === 'function') syncMonthChips();
@@ -918,7 +923,6 @@ function budgetChanged() {
 function cityMonthChanged() {
   const c = C[$('.yr[data-id]')?.dataset.id];
   if (!c) return;
-  skyMonthTapped(c);
   yrChanged(c);
   const ev = $('#city-events');
   if (ev) ev.outerHTML = cityEvents(c);

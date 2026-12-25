@@ -57,13 +57,6 @@ function prNow(c) {
 // The card's own subtitle ("Getting into Japan"), shown on the open tile's bar.
 const prSub = (html) =>
   html.match(/^<section[^>]*><header[^>]*>[\s\S]*?<\/h3><p[^>]*>(.*?)<\/p>/)?.[1] || '';
-// A short emergency line: "110 police" from "110 police · 119 ambulance, fire", and "112"
-// from "112 (100 police, 102 ambulance)" rather than a bracket left open.
-const prFirst = (t) => {
-  const s = String(t || '').split(/\s*[·;,]\s*|\s+or\s+/)[0];
-  return s.split('(').length > s.split(')').length ? s.replace(/\s*\(.*$/, '') : s;
-};
-
 // Short facts, one a line (a "· x" left at a line start reads as a stray dot).
 const prLines = (...xs) =>
   xs
@@ -169,13 +162,25 @@ function prTiles(c) {
     'before',
     `${c.name} in a minute`,
     guide,
-    [
-      // High is already up in Know first.
-      (g.watch || k.watch) &&
-        (g.watch || k.watch)[0] !== 3 &&
-        QG_SHORT.watch[(g.watch || k.watch)[0]],
-      k.english && QG_SHORT.english[k.english[0]],
-    ]
+    // Before you are there, the stamps above the tabs say how safe and how much English (guideStamps
+    // in src/guide.js), so the tile says what else is inside. There, they are gone: it says them.
+    (!prHere(c)
+      ? [
+          (g.rules || k.rules)?.length && 'Local rules',
+          g.pack?.length && 'What to pack',
+          g.views && 'Best views',
+          g.wildlife && 'Wildlife',
+        ]
+          .filter(Boolean)
+          .slice(0, 2)
+      : [
+          // High is already up in Know first.
+          (g.watch || k.watch) &&
+            (g.watch || k.watch)[0] !== 3 &&
+            QG_SHORT.watch[(g.watch || k.watch)[0]],
+          k.english && QG_SHORT.english[k.english[0]],
+        ]
+    )
       .filter(Boolean)
       // One fact a line: a "· English" left at the start of a line reads as a stray dot.
       .map((x) => `<span class="pr-line">${esc(x)}</span>`)
@@ -411,7 +416,8 @@ function prTiles(c) {
     'leave',
     'Something wrong?',
     helpCard(c),
-    k.emergency ? prFirst(k.emergency) : 'Call your insurer first',
+    // The numbers themselves are call buttons in Know first.
+    'Sick, robbed, lost passport',
     icon('shield'),
   );
   // Leaving

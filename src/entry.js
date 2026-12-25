@@ -339,6 +339,8 @@ function enReadyRows() {
     jobs = ours && S.work.on ? list.filter((x) => x.e.need !== 'home') : [],
     bring = list
       .flatMap((x) => (x.e.bring || []).map((b) => [...b, x.name]))
+      // Vapes have their own row, with what happens if you bring one (smReadyRow in src/smoke.js).
+      .filter((b) => b[1] !== 'Vapes' || !smInfo({ country: b.at(-1) })?.vape)
       .filter((b, i, a) => a.findIndex((y) => y[1] === b[1]) === i);
   const visaMore = [
     ours
