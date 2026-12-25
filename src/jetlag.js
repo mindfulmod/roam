@@ -196,7 +196,7 @@ ${
 <ul class="jl-nights">${nights}</ul>`
     : ''
 }
-<h5>${icon('plane')}On the plane</h5>
+${bzBodyHtml(j)}<h5>${icon('plane')}On the plane</h5>
 <ul class="jl-plane"><li>${icon('clock')}Watch to ${place} time</li><li>${icon('moon')}<span>Sleep in ${place}'s night<small>${jlSpan(sleepAt)}${j.home.name === 'home' ? ' at home' : ` ${esc(j.home.name)} time`}</small></span></li><li>${icon('drop')}Water, not much coffee or alcohol</li></ul>
 <h5>${icon('bag')}Landing</h5>
 <label class="jl-land">Lands at <input type="time" id="jl-land" value="${esc(jlLand() || jlLandTold())}"></label>
@@ -207,11 +207,13 @@ ${days ? `<h5>${icon('sun')}First days in ${place}</h5>${jlKeys()}${days}<p clas
 }
 
 // Today, for the first days of the trip: the light for today, in one line, and a short nap.
-function jlTodayHtml(k) {
+function jlTodayHtml(k, date = '') {
   const j = jlInfo(),
     l = j && k < 3 && jlLight(j, k);
   if (!l || !(l.sun || l.dim)) return '';
-  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : ''}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('clock')}Nap 20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
+  // Indoors at work for most of it: what is left of the light, and the last coffee.
+  const sun = date ? bzSun(l.sun, date) : '';
+  return `<div class="jl-today">${jlBar(l, 'Body clock')}<p class="pm-bits">${sun || (l.sun ? `<span class="pm">${icon('sun')}Daylight ${jlSpan(l.sun)}</span>` : '')}${l.dim ? `<span class="pm">${icon('eyeoff')}Low light ${jlSpan(l.dim)}</span>` : ''}<span class="pm">${icon('clock')}Nap 20 min max</span></p>${k === 0 ? jlLandTip() : ''}</div>`;
 }
 
 document.addEventListener('change', (e) => {

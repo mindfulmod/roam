@@ -63,7 +63,10 @@ function caList(now = Date.now()) {
     if (day < dates.today) return;
     const here = d.to || d.city,
       done = nuDone(day),
-      events = nuTimed(dates, list, day, 0, null).sort((a, b) => a.at - b.at),
+      events = nuTimed(dates, list, day, 0, null)
+        // Your work hours are in your own calendar already.
+        .filter((e) => !e.until)
+        .sort((a, b) => a.at - b.at),
       ride = d.to && events.find(nuRide);
     let last = null; // the timed thing before, when you go on from there and not from the stay
     for (const e of events) {

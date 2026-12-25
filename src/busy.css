@@ -1,0 +1,183 @@
+/* Here for work (src/busy.js, src/workdays.js): each day a road, closed off during work hours. */
+.bz-road {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+.bz-tar {
+  fill: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.bz-dash {
+  stroke: var(--teal-fill);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+.bz-shut {
+  fill: color-mix(in srgb, var(--ink) 20%, var(--k-fff-s));
+}
+.bz-bars {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 42%, transparent);
+  stroke-width: 2.4;
+}
+.bz-gate {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+button.bz-pace {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.bz-pace b {
+  color: var(--ink);
+}
+.bz-pace small,
+.bz-day small {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--teal);
+}
+.bz-day {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.bz-day-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.bz-day-t .icon {
+  width: 20px;
+  height: 20px;
+}
+.bz-sheet {
+  padding: 4px 20px 24px;
+}
+.bz-sheet h2 {
+  margin: 0 0 4px;
+}
+.bz-sheet h2 + p {
+  max-width: 270px;
+}
+.bz-sheet h3 {
+  margin: 20px 0 10px;
+  font-size: 17px;
+}
+.bz-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.bz-row,
+.bz-city {
+  padding: 10px 0;
+  background: var(--row-b) left bottom repeat-x;
+}
+.bz-city {
+  font-weight: 700;
+}
+.bz-flip {
+  display: grid;
+  grid-template-columns: 58px 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+}
+.bz-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+.bz-word .icon {
+  width: 20px;
+  height: 20px;
+}
+.bz-row.on .bz-word {
+  color: var(--ink);
+}
+.bz-times {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 66px;
+}
+.bz-times i {
+  font-style: normal;
+  color: var(--muted);
+}
+.bz-times input {
+  flex: 1;
+  min-width: 0;
+  max-width: 130px;
+  min-height: 44px;
+}
+.bz-sheet input {
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  border-image: var(--edge-field);
+  border-radius: var(--r-plate);
+  background: var(--k-fff-s);
+  color: var(--ink);
+  font-size: 16px;
+}
+.bz-sheet input:focus {
+  border-image: var(--edge-write);
+}
+.bz-when input {
+  min-height: 48px;
+}
+.bz-hol {
+  display: block;
+  margin: 0 0 6px 66px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bz-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bz-pays {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bz-pay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-image: var(--edge-plate);
+  border-radius: var(--r-plate);
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+.bz-pay[aria-pressed='true'] {
+  border-image: var(--edge-hot);
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+  font-weight: 700;
+}

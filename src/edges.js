@@ -99,7 +99,10 @@ function feLeaving() {
 function feHours(c, n) {
   const first = c.id === S.trip[0],
     last = c.id === S.trip.at(-1) && n === (S.days[c.id] || c.days) - 1;
-  if (!S.startDate || (!last && !(first && n < 2))) return null;
+  const date = S.startDate && tpShift(tkFirstDay(c.id), n),
+    busy = date ? bzOn(date) : null,
+    off = !busy && Boolean(date) && bzCity(c);
+  if (!date || (!last && !(first && n < 2) && !busy && !off)) return null;
   const win = { from: FE_MORNING, to: FE_LATE },
     land = first ? feLanding() : null,
     leave = last ? feLeaving() : null;
@@ -117,7 +120,13 @@ function feHours(c, n) {
     win.leave = leave;
     win.to = Math.min(win.to, leave.h - FE_BAGS);
   }
-  return win.land || win.leave ? win : null;
+  if (busy) {
+    win.busy = busy;
+    win.gap = [busy[0] - BZ_BEFORE, busy[1] + BZ_AFTER];
+    // Work again tomorrow: home by nine.
+    if (bzOn(tpShift(date, 1))) win.to = Math.min(win.to, 21);
+  }
+  return win.land || win.leave || busy ? win : off ? { ...win, off: true } : null;
 }
 
 // Whether these stops, in this order, fit those hours. A sight closes at the end of the afternoon, a
@@ -127,13 +136,16 @@ function feFits(items, win) {
     prev = null;
   for (const p of items) {
     const rank = timeRank(p),
-      eve = rank >= 4,
+      eve = rank >= 4 || Boolean(win.gap && p.when?.includes('eve')),
       noon =
         p.kind !== 'see' &&
         /breakfast|lunch|morning/i.test(p.bestTime || '') &&
         !/afternoon|evening|dinner|any/i.test(p.bestTime);
     if (prev) t += plannedHours([prev, p]) - prev.duration - p.duration;
-    t = Math.max(t, rank >= 5 ? 18 : eve ? 16 : 0) + p.duration;
+    t = Math.max(t, rank >= 5 ? 18 : rank >= 4 ? 16 : 0);
+    // Around the hours at work: before them if it fits, else after (src/busy.js).
+    if (win.gap && t < win.gap[1] && t + p.duration > win.gap[0]) t = win.gap[1];
+    t += p.duration;
     if (t > Math.min(win.to, noon ? 15.5 : eve || p.kind === 'eat' ? FE_LATE : FE_SHUT) + 0.01)
       return false;
     prev = p;
@@ -164,6 +176,7 @@ function feDays(c, sch) {
   const from = S.startDate && tkFirstDay(c.id),
     wins = from ? sch.bins.map((_, i) => feHours(c, i)) : [];
   if (!wins.some(Boolean)) return sch;
+  if (wins.some((w) => w?.busy)) return bzPlan(c, sch, wins, from);
   const bins = [...sch.bins],
     date = (i) => tpShift(from, i),
     tickets = new Map(tkTrip().map((t) => [t.place, t.day])),
@@ -270,7 +283,7 @@ const fePeek = (win) =>
       ]
         .filter(Boolean)
         .map((t) => `<small class="day-peek">${icon(feIcon())}${esc(t)}</small>`)
-        .join('')
+        .join('') + bzPeek(win)
     : '';
 const feIcon = () => (gwLand() === null ? 'plane' : 'train');
 // What an empty first or last day is for, instead of "a free day".
@@ -279,11 +292,21 @@ const feEmpty = (win) =>
     ? ''
     : win.air
       ? 'Still in the air. Your days start when you land.'
-      : win.leave
-        ? 'Check out, then head home.'
-        : 'Drop your bags, eat something, sleep.';
+      : win.busy
+        ? 'Dinner close by, then an early night.'
+        : win.leave
+          ? 'Check out, then head home.'
+          : 'Drop your bags, eat something, sleep.';
 const feTitle = (win) =>
-  !win ? '' : win.air ? 'On the way' : win.leave ? 'Going home' : 'Arriving';
+  !win
+    ? ''
+    : win.air
+      ? 'On the way'
+      : win.busy
+        ? 'A work day'
+        : win.leave
+          ? 'Going home'
+          : 'Arriving';
 // The flight times, asked for where they change the plan: on the first and the last day.
 function feAsk(c, n, day) {
   if (!S.startDate) return '';

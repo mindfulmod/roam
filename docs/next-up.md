@@ -270,3 +270,19 @@ Parks where a guide drives you (`src/safari.js`, `data/safari.json`; `c.safari` 
 - **From home**: the first flight's alert and airport time go by the clock at home, not by the city it flies to.
 - **The search** reads "lisbon friday 5 days" (`lmAsk`): one city with a day, a length or both.
 - **Look again every year**: `wait`, Canada's urgent passport service, and how long a mail hold takes to start.
+
+## Here for work
+
+`src/busy.js` (what it does to the trip) and `src/workdays.js` (the sheet that sets it). Guard:
+`tests/worktrip.test.mjs`.
+
+- `S.work` is `{ on, days: { date: [from, to] }, pays }`, kept on this phone only. A work trip with no
+  hours on its dates is taken to be weekdays nine to five, without the day you land, the day you leave
+  and public holidays there; moving the trip to other dates falls back to that guess.
+- `bzOn(date)` is the hours taken, or null. Anything new that names an hour of the day should ask it.
+- The days are dealt again (`bzPlan`): evenings first, from places good in the evening and within 12 km;
+  then each free day on the side of town that holds the most. Days set by hand stay and say when they
+  hold more than fits. Home by nine when there is work the next day.
+- Next up says "Work, until 5 pm". Work is never in the calendar file: it is in your own already.
+- What meetings need at the border is `work` in `data/entry.json` (`free` or `visa`), from
+  travel.gc.ca, read for 12 countries in December 2026. Elsewhere the row links to the page.

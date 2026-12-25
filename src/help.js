@@ -270,7 +270,7 @@ document.addEventListener('click', (e) => {
   const b =
     !ownDone &&
     e.target.closest?.(
-      '[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"], [data-action="menu"], [data-action="ca-open"]',
+      '[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"], [data-action="menu"], [data-action="ca-open"], [data-action="bz-open"]',
     );
   if (b)
     loadOwn().then(

@@ -100,8 +100,18 @@ function hmWindows(diff) {
   return runs;
 }
 // The longest shared stretch, or null when there is none.
-function hmBest(diff) {
-  return hmWindows(diff).sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0] || null;
+function hmBest(diff, busy = null) {
+  const runs = hmWindows(diff);
+  // Not in the middle of a meeting (src/busy.js).
+  const free = busy
+    ? runs
+        .flatMap(([a, b]) => [
+          [a, Math.min(b, busy[0])],
+          [Math.max(a, busy[1]), b],
+        ])
+        .filter(([a, b]) => b - a >= 0.5)
+    : runs;
+  return free.sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0] || null;
 }
 const hmSpan = (r) => jlSpan(r);
 
@@ -224,8 +234,9 @@ function hmTodayHtml(c, i, date) {
         .format(now)
         .toLowerCase()
         .replace(/\s/g, ' '),
-      best = hmBest(t.diff),
-      good = hmAwake(h) && hmAwake(hmWrap(h + t.diff));
+      job = bzOn(date),
+      best = hmBest(t.diff, job),
+      good = !(job && h >= job[0] && h < job[1]) && hmAwake(h) && hmAwake(hmWrap(h + t.diff));
     clock = `<span class="hm-clock">${icon('home')}<span><small>${esc(hmHomeName(t.home))}</small><b>${esc(at)}</b></span></span>${good ? `<span class="hm-good">${icon('phone')}Good time to call</span>` : best ? `<span class="hm-later">${icon('phone')}Call ${esc(hmSpan(best))} here</span>` : ''}`;
   }
   const faces = HM_FACES.map(

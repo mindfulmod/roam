@@ -147,6 +147,8 @@ export const FEATURE_FILES = [
   'src/crowd.js',
   'src/leave.js',
   'src/edges.js',
+  'src/busy.js',
+  'src/workdays.js',
   'src/moveday.js',
   'src/roads.js',
   'src/fly.js',
@@ -220,6 +222,7 @@ export const CORE_FILES = [
   'src/crowd.js',
   'src/leave.js',
   'src/edges.js',
+  'src/busy.js',
   'src/moveday.js',
   'src/roads.js',
 ];
@@ -311,6 +314,7 @@ export const OWN_FILES = [
   'src/menu.js',
   'src/paper.js',
   'src/roadshut.js',
+  'src/workdays.js',
 ];
 export const LATE_FILES = [...CORE_FILES, ...TOWN_FILES, ...OWN_FILES];
 // src/app/ holds the core of the app as numbered parts, joined in name order after the rest.
