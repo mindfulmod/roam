@@ -81,7 +81,7 @@ test('vegetarian picks ring the meat marks and sink meat dishes to the end', asy
     await page.$eval('.mn-no .mn-tags', (e) => e.getAttribute('aria-label')),
     /you don’t eat/,
   );
-  assert.match(await page.textContent('.mn-note'), /Fish sauce/);
+  assert.match(await page.textContent('.mn-sheet'), /Fish sauce/);
   assert.deepEqual(page.errors, []);
 });
 

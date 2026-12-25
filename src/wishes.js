@@ -170,6 +170,13 @@ const IDEAS = {
     words: ['cherry blossoms', 'cherry blossom', 'sakura', 'blossom'],
     ids: 'kyoto tokyo osaka nara yokohama nagoya kanazawa seoul gyeongju busan washington-dc',
   },
+  halal: {
+    label: 'Halal food',
+    why: 'Halal food is easy to find',
+    words: ['muslim friendly', 'halal friendly', 'halal food', 'halal trip', 'halal'],
+    // Countries where data/food.json has halal at its easiest.
+    ids: 'istanbul kuala-lumpur dubai abu-dhabi marrakech singapore penang cairo cape-town delhi london berlin toronto jakarta fez antalya amsterdam langkawi',
+  },
   veggie: {
     label: 'Vegan and veggie',
     why: 'Easy to eat vegan',
@@ -276,13 +283,6 @@ const ASK_COUNTRY = {
   'czech republic': 'Czechia',
   bosnia: 'Bosnia and Herzegovina',
 };
-const ASK_FILL =
-  /\b(a|an|and|any|around|at|away|be|best|big|break|but|by|can|cities|countries|country|destinations?|do|during|find|first|for|friend|friends|from|gentle|getaway|go|going|good|great|group|have|house|holidays?|i|ideas?|in|is|it|like|looking|m|me|month|my|near|next|nice|not|of|on|or|our|place|places|plan|planning|please|quite|really|s|season|see|should|show|some|something|somewhere|take|that|the|there|this|time|to|too|two|travel|traveling|travelling|trip|trips|us|vacation|versus|very|visit|vs|want|we|week|weather|where|with|would)\b|\b\d+\b/g;
-// Up to twenty people, in digits or words.
-const ASK_NUM =
-  'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(
-    ' ',
-  );
 const ASK_PEOPLE = new RegExp(
   ` (?:(?:for|group of|party of|family of) (\\d{1,2}|${ASK_NUM.slice(1).join('|')})(?: people| persons| adults| travell?ers| friends| of us)?|(\\d{1,2}|${ASK_NUM.slice(1).join('|')}) (?:people|persons|travell?ers|friends|of us))(?= (?!days?|nights?|weeks?|months?|dollars|cad|usd|euros?))`,
 );

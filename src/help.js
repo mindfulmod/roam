@@ -31,6 +31,8 @@ const HP_FEEL = [
   ['ambulance', 'Please call an ambulance', 'ambulance'],
   ['english', 'Does anyone speak English?', 'chat'],
   ['insured', 'I have travel insurance', 'shield'],
+  // Shown from the steps for a bad allergic reaction only.
+  ['severe', 'Severe allergic reaction. Please call an ambulance.', 'rash'],
 ];
 const HP_INS = 'tr-insurer';
 
@@ -40,10 +42,14 @@ function hpLang(c) {
 
 function hpFeelHtml(c) {
   if (!c.say?.length) return '';
-  return `<div class="hp-feel" role="group" aria-label="Show how you feel">${HP_FEEL.map(
-    ([k, en, ico]) =>
-      `<button type="button" class="hp-tile" data-action="hp-feel" data-id="${c.id}" data-key="${k}" aria-label="${esc(en)}: show it big">${icon(ico)}<span>${esc(en)}</span></button>`,
-  ).join('')}</div>`;
+  return `<div class="hp-feel" role="group" aria-label="Show how you feel">${HP_FEEL.filter(
+    ([k]) => k !== 'severe',
+  )
+    .map(
+      ([k, en, ico]) =>
+        `<button type="button" class="hp-tile" data-action="hp-feel" data-id="${c.id}" data-key="${k}" aria-label="${esc(en)}: show it big">${icon(ico)}<span>${esc(en)}</span></button>`,
+    )
+    .join('')}</div>`;
 }
 
 // One feeling, as large as the screen allows.
@@ -173,6 +179,25 @@ function helpFold(key, ico, title, body, open) {
   return `<details class="help-fold" id="help-${key}"${open ? ' open' : ''}><summary>${icon(ico)}<span>${esc(title)}</span>${icon('down')}</summary><div class="help-body">${body}</div></details>`;
 }
 
+// The ambulance's own number in "110 police · 119 ambulance, fire", else the first number given.
+function hpAmbulance(text) {
+  const t = String(text || '');
+  return (
+    (t.match(/(\d{2,5})(?: or \d+)? [^·;()\d]*ambulance(?! in )/i) ||
+      t.match(/(\d{2,5})/) ||
+      [])[1] || ''
+  );
+}
+// A severe allergic reaction, in the order that saves lives: adrenaline before anything else, then
+// the ambulance, lying down, a second pen from 5 minutes, hospital even if it passes. From Food
+// Allergy Canada, "Dealing with emergencies" (read Dec 2026). For anyone: many first reactions
+// happen to people who never had one.
+function hpAllergy(c) {
+  const n = hpAmbulance(c.countryGuide?.emergency),
+    show = (c.say || []).some((l) => l.h?.severe) ? 'severe' : 'ambulance';
+  return `<p class="hp-signs">Hard to breathe, swollen face or tongue, faint, or being sick over and over</p><ol class="help-steps hp-steps"><li><b>Adrenaline pen now.</b> Outer thigh. If unsure, still use it.</li><li><b>Call an ambulance.</b> ${n ? `<a class="help-tel" href="tel:${n}">${n}</a>` : ''}</li><li><b>Lie down, legs up.</b> Sit if it’s hard to breathe. Don’t stand or walk.</li><li><b>No better in 5 minutes?</b> Second pen.</li><li><b>Go to hospital,</b> even if it passes.</li></ol>${c.say?.length ? `<div class="help-links"><button type="button" class="btn small" data-action="hp-feel" data-id="${c.id}" data-key="${show}">${icon('chat')} Show someone</button></div>` : ''}<p class="help-tip">${icon('info')}<span>${external('https://foodallergycanada.ca/food-allergy-basics/preventing-and-treating-allergic-reactions/treating-reactions/dealing-with-emergencies', 'Food Allergy Canada ↗')}</span></p>`;
+}
+
 // onBoard: on the Practical tab, where the quick guide and After dark already say the
 // watch-your-bag words and the tricks, so this fold points to them instead of saying them again.
 // Missed a train, bus or flight (Next up asks for the next one's time too, src/nextup.js).
@@ -218,7 +243,7 @@ function helpBody(c, onBoard = false) {
   // Flight late or bag lost: the rules for a flight home from here, and a bag that flew in (src/delay.js).
   const late = `<div class="help-links"><button type="button" class="btn light small" data-action="dl-open" data-tab="flight" data-from="${c.id}" data-to="">${icon('clock')} Flight late</button><button type="button" class="btn light small" data-action="dl-open" data-tab="bag" data-from="" data-to="${c.id}">${icon('bag')} Bag late or lost</button></div>`;
   const ins = hpInsCall();
-  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
+  return `${calls || ins ? `<div class="rd-calls help-calls" aria-label="Emergency numbers in ${esc(c.country)}">${calls}${ins}</div>` : ''}${helpFold('allergy', 'rash', 'Bad allergic reaction', hpAllergy(c), !onBoard && fdTable().allergic.length > 0)}${helpFold('sick', 'health', 'Feeling unwell', sick)}${abroad ? helpFold('passport', 'book', 'Lost passport', passport) : ''}${helpFold('lost', 'card', 'Lost phone or card', lost)}${helpFold('missed', 'train', 'Missed a train or flight', missed)}${helpFold('late', 'plane', 'Flight late, bag lost', `<p class="help-tip">${icon('shield')}You may be owed food, a hotel or money.</p>${late}`)}${helpFold('scam', 'shield', 'Something feels off', scam)}`;
 }
 
 // The card on the Practical tab.
@@ -239,9 +264,12 @@ function helpOpen(cid) {
 // Signal comes and goes on a trip: swap the map links and the no-signal hint as it does.
 window.addEventListener('online', hpRedraw);
 window.addEventListener('offline', hpRedraw);
-// Flight late, bag lost (src/delay.js) comes with the last script. A tap before that waits for it.
+// Flight late, bag lost (src/delay.js) and what goes on paper (src/paper.js) come with the last
+// script. A tap before that waits for it.
 document.addEventListener('click', (e) => {
-  const b = !ownDone && e.target.closest?.('[data-action="dl-open"]');
+  const b =
+    !ownDone &&
+    e.target.closest?.('[data-action="dl-open"], [data-action="pb-paper"], [data-action="print"]');
   if (b)
     loadOwn().then(
       () => b.click(),

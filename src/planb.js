@@ -139,6 +139,6 @@ function pbPrint() {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action^="pb-"]');
   if (!b) return;
-  if (b.dataset.action === 'pb-paper') pbPaper();
+  if (b.dataset.action === 'pb-paper') ownDone && pbPaper();
   else if (b.dataset.action === 'pb-print') pbPrint();
 });

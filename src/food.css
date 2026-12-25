@@ -222,3 +222,61 @@
 .fd-diets .chip {
   font-weight: 650;
 }
+.fd-people {
+  flex-wrap: wrap;
+  margin: 0 0 4px;
+}
+.fd-name {
+  max-width: 260px;
+  margin: 12px 0 16px;
+}
+/* The pen is a plate you press, like the Medicines picks. */
+.fd-pen {
+  width: 100%;
+  margin-top: 16px;
+}
+.fd-ask b {
+  color: inherit;
+}
+.fd-place,
+.nn-food {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  box-shadow: var(--road-side);
+  font-size: 15px;
+}
+.fd-place > .icon,
+.nn-food > .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.fd-place > span,
+.nn-food > span {
+  flex: 1 1 150px;
+  display: grid;
+}
+.fd-place small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.fd-place.fd-no {
+  background: color-mix(in srgb, var(--teal-fill) 12%, transparent);
+}
+.fd-set {
+  display: block;
+}
+.hp-steps + .help-links {
+  margin-top: 12px;
+}
+.hp-steps b {
+  font-weight: 650;
+}
+.mn-wide {
+  grid-column: 1 / -1;
+}

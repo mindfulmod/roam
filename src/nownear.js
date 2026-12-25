@@ -141,6 +141,9 @@ function nnList(c, mood, from, rain) {
       if (saved.has(p.id)) score -= 8;
       if (S.visited.includes(p.id)) score += 25;
       if (rain && nnIndoor(p) > 0) score -= 5;
+      // Known to clash with a food card at the table: last. Halal by their own word: sooner.
+      if (fdClash(p)) score += 300;
+      else if (fdHalalSay(p)) score -= 25;
       return { p, min, late, score };
     })
     .sort((a, b) => a.score - b.score)
@@ -184,7 +187,7 @@ function nnSheet() {
     ? rows
         .map(
           ({ p, min, late }) =>
-            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${late ? `<small>${icon('clock')}${nnBest(p)}</small>` : S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : soMark && p.kind === 'eat' && soEasy(p) ? `<small class="nn-solo">${icon('solo')}Easy alone</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
+            `<li class="nn-item${late ? ' later' : ''}"><button type="button" class="nn-open" data-action="place" data-id="${p.id}" aria-label="${esc(p.name)}: details"><span class="nn-pic">${visualTag(p.id, '', true, true)}</span><span class="nn-name"><b>${esc(p.name)}</b>${fdClash(p) ? `<small class="nn-no">${icon('ban')}${esc(FD_CLASH[fdClash(p).k])}</small>` : fdHalalSay(p) ? `<small>${icon('food')}${esc(fdHalalSay(p))}</small>` : late ? `<small>${icon('clock')}${nnBest(p)}</small>` : S.saved.includes(p.id) ? `<small>${icon('heart')}Saved</small>` : soMark && p.kind === 'eat' && soEasy(p) ? `<small class="nn-solo">${icon('solo')}Easy alone</small>` : ''}</span></button><span class="nn-walk" aria-label="${min > 45 ? 'Too far to walk' : `${min} minutes on foot`}">${icon(min > 45 ? 'train' : 'walk')}${nnWalkText(min)}</span>${external(nnGo(from, p, min > 45), 'Go', 'btn light small nn-go')}</li>`,
         )
         .join('')
     : rain
@@ -196,7 +199,7 @@ function nnSheet() {
         `<option value="${f.key}"${f.key === from.key ? ' selected' : ''}>${esc(f.label)}</option>`,
     )
     .join('');
-  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul>${geAskHtml(rows)}<p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
+  return `<div class="nn-sheet"><h2>What now?</h2><div class="nn-tabs" role="group" aria-label="Mood">${tabs}</div><div class="nn-tools"><label class="nn-from">${icon('pin')}<select id="nn-from" aria-label="Measure from">${pick}</select></label>${froms[0].key === 'here' ? '' : `<button type="button" class="nn-tool" data-action="nn-here">${icon('locate')}<span>Near me</span></button>`}<button type="button" class="nn-tool${rain ? ' on' : ''}" data-action="nn-rain" aria-pressed="${rain}">${icon('umbrella')}<span>Raining</span></button></div><ul class="nn-list">${home}${list}</ul>${nnState.mood === 'eat' && fdAny() ? `<div class="nn-food">${icon('shield')}<span>We don’t know the kitchens. Show your card.</span>${fdButton(c)}</div>` : ''}${geAskHtml(rows)}<p class="nn-foot">${icon('clock')}Hours in Maps after Go.</p></div>`;
 }
 
 function nnRedraw() {
