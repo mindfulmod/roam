@@ -1,9 +1,11 @@
 {
-  "candidates": ["tokyo-disneyland", "tokyo-disneysea"],
-  "quick": true,
-  "queries": {
-    "tokyo-disneyland": ["cat:Cinderella Castle (Tokyo Disneyland)", "Tokyo Disneyland castle", "cat:Tokyo Disneyland"],
-    "tokyo-disneysea": ["cat:Tokyo DisneySea", "Tokyo DisneySea Mediterranean Harbor", "Tokyo DisneySea Mysterious Island Mount Prometheus"]
-  },
-  "picks": {}
+  "candidates": [],
+  "picks": {
+    "tokyo-disneyland": {
+      "file": "Entrance of the Tokyo Disneyland.jpg"
+    },
+    "tokyo-disneysea": {
+      "file": "Laika ac Tokyo DisneySea (7861651212).jpg"
+    }
+  }
 }
