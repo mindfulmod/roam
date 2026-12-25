@@ -427,6 +427,8 @@ function pspLeaf(to, finger) {
       if (pspGoing !== go) return;
       pspGoing = null;
       anims.forEach((a) => a.cancel());
+      // Gone to another page while it was still turning: there is no book to lay it on.
+      if (!leaf.isConnected) return;
       leaf.remove();
       psp.at = there ? to : from;
       pspSettle();

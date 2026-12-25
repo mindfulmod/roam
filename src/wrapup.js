@@ -219,7 +219,7 @@ async function keepsakeOpen(tab, past = '') {
   try {
     await keepsakeLoad();
   } catch {
-    return toast('That did not load. Check your connection and try again.');
+    return loadToast();
   }
   if (past) {
     const p = () => S.past.find((x) => x.id === past);

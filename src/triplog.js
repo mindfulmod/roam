@@ -192,16 +192,19 @@ function tlSuggest() {
   const city = tlCityToday(),
     dates = rdDates(),
     e = dates && dates.today >= dates.first && dates.today <= dates.last ? nuPick(dates) : null,
-    p =
+    plan =
       (e && !(e.far || e.at >= 1440) && P[nuPlace(e)]) ||
-      nuOrder(geStopsToday()).find((x) => !done.has(x.id) && x.id !== open?.place) ||
+      nuOrder(geStopsToday()).find((x) => !done.has(x.id) && x.id !== open?.place),
+    p =
+      plan ||
       list.find(
         (x) =>
           x.cityId === city &&
           S.saved.includes(x.id) &&
           !TL.log.stops.some((s) => s.place === x.id && !s.away),
       );
-  return p ? { p, plan: true } : null;
+  // A trip with no dates has no days yet: what you saved is the plan.
+  return p ? { p, plan: Boolean(plan) || !dates, saved: !plan } : null;
 }
 const tlKm = (km) =>
   km < 1 ? Math.max(10, Math.round(km * 100) * 10) + ' m' : km.toFixed(km < 10 ? 1 : 0) + ' km';
@@ -391,7 +394,7 @@ function tlNowHtml() {
     locBtn = `<button class="btn text" data-action="tl-locate">${icon('locate')} ${tlFresh() ? 'Check my location again' : 'Use my location'}</button>`;
   let card;
   if (g)
-    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
+    card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon(g.plan || g.saved ? 'heart' : 'locate')} ${g.near ? 'You look close to' : g.plan ? 'Next on your plan' : g.saved ? 'One you saved' : `Nearest place we know, ${tlKm(g.km)} away`}</p><div class="lg-place">${lgThumb({ id: g.p.id })}<div><h2>${esc(g.p.name)}</h2><p class="muted">${esc(g.p.area || C[g.p.cityId].name)}</p></div></div><button class="btn lg-big" data-action="tl-here" data-id="${g.p.id}">${icon('pin')} I'm here</button><div class="lg-row tl-alt"><button class="btn text" data-action="tl-else">Somewhere else</button>${locBtn}</div>${snap}</section>`;
   else
     card = `<section class="lg-card lg-here"><p class="lg-kicker">${icon('pin')} Where are you?</p><h2>Log the place you are at</h2><p class="muted">${S.trip.length ? 'Pick from your trip, or add any place.' : 'We find the nearest city, or type any place.'}</p><button class="btn lg-big" data-action="tl-else">${icon('pin')} I'm here</button><div class="lg-row tl-alt">${locBtn}</div>${snap}</section>`;
   if (soon)

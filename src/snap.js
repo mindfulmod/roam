@@ -80,7 +80,7 @@ async function snPostcard(row) {
   try {
     await keepsakeLoad();
   } catch {
-    return toast('That did not load. Check your connection and try again.');
+    return loadToast();
   }
   pcOpen(snOwn(snShots(trip, city), trip), trip);
 }

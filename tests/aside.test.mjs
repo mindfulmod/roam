@@ -21,6 +21,7 @@ const JAPAN = {
   startDate: '2027-07-10',
   checklist: ['passport'],
   lodging: { tokyo: 120 },
+  wheels: ['tokyo'],
   people: 4,
   saved: [],
 };
@@ -56,6 +57,7 @@ test('a new trip leaves the big one waiting whole, and Undo puts everything back
   assert.deepEqual(s.trip, ['montreal']);
   assert.equal(s.people, 4); // mostly the same people
   assert.deepEqual(s.checklist, []);
+  assert.deepEqual(s.wheels, []); // the car rented there stays with that trip
   assert.equal(s.aside.length, 1);
   assert.deepEqual(s.aside[0].trip, ['tokyo', 'kyoto']);
   assert.equal(s.aside[0].people, 4);
@@ -68,6 +70,7 @@ test('a new trip leaves the big one waiting whole, and Undo puts everything back
   assert.equal(s.people, 4);
   assert.equal(s.lodging.tokyo, 120);
   assert.deepEqual(s.aside, []);
+  assert.deepEqual(s.wheels, ['tokyo']);
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });

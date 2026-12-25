@@ -236,6 +236,23 @@ test('a missing thing is on it, and so is what to bring; both can be settled fro
   await page.context().close();
 });
 
+test('“Got these” is about what the screen asked, though the next thing is another by now', async () => {
+  const page = await big('2027-07-13T10:05:00', { tickets: [TRAIN] });
+  await page.waitForSelector('[data-action="hu-have"]');
+  const done = await page.evaluate(() => {
+    // Told on this phone a moment ago (another tab, or the minute has turned): nothing is next.
+    nuPick = () => null;
+    document.querySelector('[data-action="hu-have"]').click();
+    return Object.values(brDay('2027-07-13').items).map((x) => [x.for, x.s === BR_HAVE]);
+  });
+  assert.ok(
+    done.length && done.every(([name, have]) => name === 'Nozomi 21' && have),
+    String(done),
+  );
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('black on white by day, light on black after sunset, or as you choose', async () => {
   const page = await big('2027-07-11T12:15:00');
   const paint = () => page.$eval('#hu', (e) => getComputedStyle(e).backgroundColor);
