@@ -358,7 +358,7 @@ function lmGo(id) {
     c = C[x.get('c')],
     day = x.get('on') || '',
     wed = x.get('g') === '1',
-    sail = x.get('z') === '1',
+    sail = x.get('z'),
     // Two nights there before a wedding: a late flight or bag is not the end of it.
     early =
       day && (wed ? tpShift(day, -Math.min(2, Number(x.get('d')) - 1)) : sail && tpShift(day, -1)),
@@ -383,7 +383,7 @@ function lmGo(id) {
       ...(wed && { wed: cleanWed({ on: true, day }) }),
       // Its ports come from the booking (src/cruisesheet.js).
       ...(sail && {
-        cruise: cleanCruise({ on: true, city: c.id, p: czPortOf(c.id), day }),
+        cruise: cleanCruise({ on: true, city: c.id, p: czPort(sail) ? sail : czPortOf(c.id), day }),
       }),
       ...(x.get('w') && { work: { on: true, days: {}, pays: ['travel', 'stay'] } }),
     },

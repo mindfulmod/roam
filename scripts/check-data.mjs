@@ -1814,16 +1814,22 @@ for (const id of meta.cityOrder) {
     if (!['dock', 'tender', 'either'].includes(p.how)) err(`${w}: how the ship stops`);
     if (!/^https:/.test(p.url || '')) err(`${w}: no page`);
     if (p.fee && !s.fees[p.fee]) err(`${w}: no fee ${p.fee}`);
-    if (!Object.keys(p.go).length && !p.like) err(`${w}: go, or like for its country`);
+    if (!Object.keys(p.go).length && !p.like && !p.advice)
+      err(`${w}: go, like for its country, or advice for one we don't have`);
+    if (p.advice && !/^https:\/\/travel\.gc\.ca\/destinations\/[a-z-]+$/.test(p.advice))
+      err(`${w}: its country's page`);
     for (const c of [...Object.keys(p.go), ...(p.like ? [p.like] : [])])
       if (!meta.cityOrder.includes(c)) err(`${w}: no city ${c}`);
-    for (const [c, x] of Object.entries(p.go))
+    for (const [c, x] of [...Object.entries(p.go), ...(p.town ? [['town', p.town]] : [])])
       if (!x.say || (x.min && !(x.min.length === 2 && x.min[0] > 0 && x.min[1] >= x.min[0])))
         err(`${w}: the way to ${c}`);
   }
-  for (const [p, at, to] of s.week.days)
-    if ((p && !s.ports[p]) || !clock.test(at || '') || !clock.test(to || ''))
-      err(`ports: the week’s ${p || 'sea day'}`);
+  for (const [id, v] of Object.entries(s.views))
+    if (s.ports[id] || !v.name || !v.say || !/^https:/.test(v.url || '')) err(`ports: view ${id}`);
+  for (const w of s.weeks)
+    for (const [p, at, to] of w.days)
+      if ((p && !s.ports[p] && !s.views[p]) || !clock.test(at || '') || !clock.test(to || ''))
+        err(`ports: ${w.ship}’s ${p || 'sea day'}`);
 }
 // Theme parks (data/parks.json, src/parks.js): places are ours, the hours run on, links are https.
 {

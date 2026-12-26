@@ -16,11 +16,109 @@
     "fee": [
       "Protothema",
       "https://en.protothema.gr/2025/07/21/in-force-from-today-monday-21-july-the-per-passenger-fee/"
+    ],
+    "tipsUS": [
+      "Holland America",
+      "https://www.hollandamerica.com/de/eu/faq/booking/how-to-pay-gratuities-on-a-cruise"
+    ],
+    "us": ["Government of Canada", "https://travel.gc.ca/destinations/united-states"],
+    "usVancouver": [
+      "Port of Vancouver",
+      "https://www.portvancouver.com/cruise/passenger-info-and-faqs"
+    ],
+    "deck": [
+      "National Park Service",
+      "https://www.nps.gov/glba/planyourvisit/enjoying-your-cruise-ship-visit.htm"
     ]
   },
   "fees": {
     "gr-big": [4, 12, 20],
     "gr": [1, 3, 5]
+  },
+  "weeks": [
+    {
+      "ship": "MSC World Europa",
+      "from": "2027-05-08",
+      "url": "https://cruisesheet.com/msc-world-europa-7-night-barcelona-roundtrip-may-8-2027",
+      "days": [
+        ["barcelona", "08:00", "17:00"],
+        ["marseille", "09:00", "19:00"],
+        ["genoa", "08:00", "18:00"],
+        ["la-spezia", "07:00", "18:00"],
+        ["civitavecchia", "07:00", "19:00"],
+        [""],
+        ["palma", "09:00", "21:00"],
+        ["barcelona", "08:00", ""]
+      ]
+    },
+    {
+      "ship": "Koningsdam",
+      "from": "2027-05-15",
+      "url": "https://cruisesheet.com/holland-america-koningsdam-7-night-vancouver-roundtrip-may-15-2027.pdf",
+      "days": [
+        ["vancouver", "07:00", "15:00"],
+        [""],
+        ["juneau", "13:30", "22:30"],
+        ["skagway", "07:00", "20:00"],
+        ["glacier-bay"],
+        ["ketchikan", "11:00", "19:00"],
+        [""],
+        ["vancouver", "07:00", ""]
+      ]
+    },
+    {
+      "ship": "Noordam",
+      "from": "2027-05-23",
+      "url": "https://cruisesheet.com/holland-america-noordam-7-night-seattle-roundtrip-may-23-2027.pdf",
+      "days": [
+        ["seattle", "07:00", "15:00"],
+        [""],
+        ["juneau", "12:30", "22:30"],
+        ["endicott-arm"],
+        ["sitka", "08:00", "16:00"],
+        ["ketchikan", "07:00", "13:00"],
+        ["victoria", "20:00", "23:59"],
+        ["seattle", "07:00", ""]
+      ]
+    },
+    {
+      "ship": "Celebrity Xcel",
+      "from": "2027-02-14",
+      "url": "https://cruisesheet.com/celebrity-xcel-7-night-miami-roundtrip-february-14-2027.pdf",
+      "days": [
+        ["miami", "07:00", "16:00"],
+        ["nassau", "07:00", "15:00"],
+        [""],
+        ["grand-cayman", "10:30", "17:00"],
+        ["cozumel", "11:00", "20:00"],
+        ["costa-maya", "08:00", "17:00"],
+        [""],
+        ["miami", "07:00", ""]
+      ]
+    }
+  ],
+  "views": {
+    "glacier-bay": {
+      "name": "Glacier Bay",
+      "say": "About nine hours in the park. Rangers come on board",
+      "url": "https://www.nps.gov/glba/planyourvisit/enjoying-your-cruise-ship-visit.htm"
+    },
+    "hubbard-glacier": {
+      "name": "Hubbard Glacier",
+      "say": "Ships often stay an hour or more",
+      "url": "https://www.celebritycruises.com/gb/itinerary/7-night-great-glaciers-of-alaska-dawes-hubbard-from-vancouver-on-equinox-EQ07A503"
+    },
+    "endicott-arm": {
+      "name": "Endicott Arm",
+      "alias": ["Dawes Glacier"],
+      "say": "A long fjord with Dawes Glacier at its end",
+      "url": "https://www.celebritycruises.com/gb/itinerary/7-night-great-glaciers-of-alaska-dawes-hubbard-from-vancouver-on-equinox-EQ07A503"
+    },
+    "tracy-arm": {
+      "name": "Tracy Arm",
+      "say": "Many ships go to Endicott Arm instead, since a landslide in 2025",
+      "url": "https://alaskapublic.org/news/alaska-desk/2026-04-10/after-last-years-historic-tsunami-some-cruise-lines-say-theyll-avoid-tracy-arm-this-year"
+    }
   },
   "ports": {
     "barcelona": {
@@ -426,21 +524,570 @@
       },
       "q": "Galataport, Istanbul",
       "url": "https://www.celebritycruises.com/ports/istanbul-turkey"
+    },
+    "vancouver": {
+      "name": "Vancouver",
+      "country": "Canada",
+      "how": "dock",
+      "go": {
+        "vancouver": {
+          "say": "Downtown. 30 minutes by road from the airport",
+          "min": [30, 30]
+        }
+      },
+      "q": "Canada Place cruise terminal, Vancouver",
+      "url": "https://www.celebritycruises.com/ports/vancouver"
+    },
+    "seattle": {
+      "name": "Seattle",
+      "country": "United States",
+      "how": "dock",
+      "go": {
+        "seattle": {
+          "say": "Taxi from downtown. Check which pier: 66 or 91",
+          "min": [6, 15]
+        }
+      },
+      "q": "Seattle cruise terminal",
+      "url": "https://www.portseattle.org/maritime/cruise/cruise-passenger-faqs"
+    },
+    "victoria": {
+      "name": "Victoria",
+      "country": "Canada",
+      "how": "dock",
+      "go": {
+        "victoria": {
+          "say": "On foot, or 10 minutes by shuttle",
+          "min": [20, 30]
+        }
+      },
+      "q": "Ogden Point cruise terminal, Victoria",
+      "url": "https://www.princess.com/blog/victoria-british-columbia-cruise-port"
+    },
+    "ketchikan": {
+      "name": "Ketchikan",
+      "country": "United States",
+      "how": "either",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "On foot from berths 1 to 4. Some ships stop at Ward Cove, a shuttle ride away"
+      },
+      "see": ["Creek Street", "Totem Heritage Center"],
+      "q": "Ketchikan cruise dock",
+      "url": "https://www.princess.com/en-sg/blog/ketchikan-cruise-port"
+    },
+    "juneau": {
+      "name": "Juneau",
+      "country": "United States",
+      "how": "either",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "On foot. A shuttle runs from the AJ Dock",
+        "min": [15, 15]
+      },
+      "see": ["Mount Roberts Tramway", "Mendenhall Glacier"],
+      "q": "Juneau cruise ship dock",
+      "url": "https://www.celebritycruises.com/ports/juneau"
+    },
+    "skagway": {
+      "name": "Skagway",
+      "country": "United States",
+      "how": "dock",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "5 minutes on foot from the Broadway Dock. A bus runs from the pier"
+      },
+      "see": ["White Pass and Yukon Route", "Gold Rush Cemetery"],
+      "q": "Skagway cruise dock",
+      "url": "https://www.celebritycruises.com/ports/skagway"
+    },
+    "sitka": {
+      "name": "Sitka",
+      "country": "United States",
+      "how": "either",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "Free shuttle. Book your place in the line before you go",
+        "min": [10, 15]
+      },
+      "see": ["Sitka National Historical Park", "St. Michael’s Cathedral"],
+      "q": "Sitka Sound Cruise Terminal",
+      "url": "https://visitsitka.org/learn/faqs"
+    },
+    "icy-strait-point": {
+      "name": "Icy Strait Point",
+      "country": "United States",
+      "alias": ["Hoonah"],
+      "how": "dock",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "Shops by the dock. Hoonah is 1.5 miles on, by shuttle or on foot"
+      },
+      "see": ["Icy Strait Point cannery", "Hoonah"],
+      "q": "Icy Strait Point, Hoonah",
+      "url": "https://www.celebritycruises.com/ie/ports/icy-strait-point"
+    },
+    "haines": {
+      "name": "Haines",
+      "country": "United States",
+      "how": "dock",
+      "like": "anchorage",
+      "go": {},
+      "town": {
+        "say": "Under a mile, on foot or by town shuttle"
+      },
+      "see": ["Fort Seward"],
+      "q": "Port Chilkoot Dock, Haines",
+      "url": "https://www.visithaines.com/cruise-ships-and-ferries/cruise-ship-schedule/"
+    },
+    "seward": {
+      "name": "Seward",
+      "country": "United States",
+      "how": "dock",
+      "go": {
+        "anchorage": {
+          "say": "By road, a long way for one day",
+          "min": [150, 150]
+        }
+      },
+      "q": "Seward cruise terminal",
+      "url": "https://celebritycruises.com/ports/seward"
+    },
+    "miami": {
+      "name": "Miami",
+      "country": "United States",
+      "alias": ["PortMiami"],
+      "how": "dock",
+      "go": {
+        "miami": {
+          "say": "Taxi. This is the time from the airport",
+          "min": [15, 25]
+        }
+      },
+      "q": "PortMiami cruise terminals",
+      "url": "https://www.celebritycruises.com/ports/miami"
+    },
+    "fort-lauderdale": {
+      "name": "Fort Lauderdale",
+      "country": "United States",
+      "alias": ["Port Everglades"],
+      "how": "dock",
+      "go": {
+        "miami": {
+          "say": "By road, from Miami’s airport",
+          "min": [30, 45]
+        }
+      },
+      "q": "Port Everglades cruise terminals",
+      "url": "https://www.porteverglades.net/cruise/getting-here/"
+    },
+    "port-canaveral": {
+      "name": "Port Canaveral",
+      "country": "United States",
+      "alias": ["Orlando"],
+      "how": "dock",
+      "go": {
+        "orlando": {
+          "say": "By road, from Orlando’s airport",
+          "min": [45, 60]
+        }
+      },
+      "q": "Port Canaveral cruise terminals",
+      "url": "https://plandisney.disney.go.com/question/far-away-port-canaveral-orlando-international-airport-310938"
+    },
+    "tampa": {
+      "name": "Tampa",
+      "country": "United States",
+      "how": "dock",
+      "like": "orlando",
+      "go": {},
+      "town": {
+        "say": "The TECO streetcar stops nearby"
+      },
+      "q": "Port Tampa Bay cruise terminals",
+      "url": "https://www.celebritycruises.com/ports/tampa"
+    },
+    "key-west": {
+      "name": "Key West",
+      "country": "United States",
+      "how": "either",
+      "go": {
+        "key-west": {
+          "say": "On foot. A trolley runs from the Navy Mole"
+        }
+      },
+      "q": "Key West cruise port",
+      "url": "https://celebritycruises.com/ports/key-west"
+    },
+    "san-juan": {
+      "name": "San Juan",
+      "country": "Puerto Rico",
+      "how": "dock",
+      "go": {
+        "san-juan": {
+          "say": "On foot from the old town pier, taxi from the Pan American Pier"
+        }
+      },
+      "q": "San Juan cruise port",
+      "url": "https://www.celebritycruises.com/ports/san-juan"
+    },
+    "nassau": {
+      "name": "Nassau",
+      "country": "Bahamas",
+      "how": "dock",
+      "go": {
+        "nassau": {
+          "say": "On foot",
+          "min": [10, 15]
+        }
+      },
+      "q": "Nassau Cruise Port",
+      "url": "https://www.celebritycruises.com/mx/ports/nassau"
+    },
+    "cococay": {
+      "name": "CocoCay",
+      "country": "Bahamas",
+      "alias": ["Perfect Day at CocoCay", "Perfect Day CocoCay", "Coco Cay"],
+      "how": "dock",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "Beaches are on foot, or by free tram",
+        "min": [6, 10]
+      },
+      "q": "Perfect Day at CocoCay",
+      "url": "https://www.royalcaribbean.com/cococay-bahamas-perfect-day-island/explore/arrivals"
+    },
+    "celebration-key": {
+      "name": "Celebration Key",
+      "country": "Bahamas",
+      "how": "dock",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "On foot to Paradise Plaza",
+        "min": [6, 10]
+      },
+      "q": "Celebration Key, Grand Bahama",
+      "url": "https://www.carnival.com/-/media/Images/celebration-key/destination-guide/celebration-key-destination-guide.pdf?icid=icp_explr_des_celebrationkey_071725_destinationguide"
+    },
+    "half-moon-cay": {
+      "name": "Half Moon Cay",
+      "country": "Bahamas",
+      "alias": ["RelaxAway"],
+      "how": "either",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "Carnival has a pier. Holland America uses small boats, about 20 minutes",
+        "min": [20, 20]
+      },
+      "q": "Half Moon Cay, Bahamas",
+      "url": "https://www.newsbreak.com/idyllic-pursuit-377290752/5090098644760-7-bahamas-cruise-private-islands-and-how-you-get-ashore-at-each-pier-walkway-or-tender"
+    },
+    "great-stirrup-cay": {
+      "name": "Great Stirrup Cay",
+      "country": "Bahamas",
+      "how": "either",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "On foot along the new pier, then a tram"
+      },
+      "q": "Great Stirrup Cay, Bahamas",
+      "url": "https://www.ncl.com/great-stirrup-cay"
+    },
+    "ocean-cay": {
+      "name": "Ocean Cay",
+      "country": "Bahamas",
+      "alias": ["Ocean Cay MSC Marine Reserve"],
+      "how": "dock",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "Straight off the pier"
+      },
+      "q": "Ocean Cay MSC Marine Reserve",
+      "url": "https://www.newsbreak.com/idyllic-pursuit-377290752/5090098644760-7-bahamas-cruise-private-islands-and-how-you-get-ashore-at-each-pier-walkway-or-tender"
+    },
+    "lookout-cay": {
+      "name": "Lookout Cay",
+      "country": "Bahamas",
+      "alias": ["Lighthouse Point"],
+      "how": "dock",
+      "like": "nassau",
+      "go": {},
+      "town": {
+        "say": "A half-mile walkway, then a tram"
+      },
+      "q": "Disney Lookout Cay at Lighthouse Point",
+      "url": "https://www.newsbreak.com/idyllic-pursuit-377290752/5090098644760-7-bahamas-cruise-private-islands-and-how-you-get-ashore-at-each-pier-walkway-or-tender"
+    },
+    "cozumel": {
+      "name": "Cozumel",
+      "country": "Mexico",
+      "how": "either",
+      "like": "playa-del-carmen",
+      "go": {},
+      "town": {
+        "say": "Taxi to San Miguel. Agree the fare first",
+        "min": [10, 10]
+      },
+      "see": ["San Miguel de Cozumel", "San Gervasio ruins"],
+      "q": "Cozumel cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/cozumel-mexico"
+    },
+    "costa-maya": {
+      "name": "Costa Maya",
+      "country": "Mexico",
+      "alias": ["Mahahual"],
+      "how": "dock",
+      "like": "bacalar",
+      "go": {},
+      "town": {
+        "say": "Short taxi ride to Mahahual, or 45 minutes on foot",
+        "min": [45, 45]
+      },
+      "see": ["Mahahual beach", "Chacchoben ruins"],
+      "q": "Costa Maya cruise port",
+      "url": "https://www.celebritycruises.com/ie/ports/costa-maya-mexico"
+    },
+    "grand-cayman": {
+      "name": "Grand Cayman",
+      "country": "Cayman Islands",
+      "alias": ["George Town", "Georgetown"],
+      "how": "tender",
+      "advice": "https://travel.gc.ca/destinations/cayman-islands",
+      "go": {},
+      "town": {
+        "say": "The small boat lands in George Town"
+      },
+      "see": ["Seven Mile Beach", "Stingray City"],
+      "q": "George Town cruise terminal, Grand Cayman",
+      "url": "https://www.celebritycruises.com/ports/grand-cayman"
+    },
+    "belize-city": {
+      "name": "Belize City",
+      "country": "Belize",
+      "alias": ["Belize"],
+      "how": "tender",
+      "like": "san-pedro-belize",
+      "go": {},
+      "town": {
+        "say": "The small boat takes about 20 minutes",
+        "min": [20, 20]
+      },
+      "see": ["Museum of Belize", "St. John’s Cathedral"],
+      "q": "Fort Street Tourism Village, Belize City",
+      "url": "https://www.celebritycruises.com/ports/belize"
+    },
+    "roatan": {
+      "name": "Roatán",
+      "country": "Honduras",
+      "alias": ["Coxen Hole", "Mahogany Bay", "Isla Tropicale"],
+      "how": "either",
+      "go": {
+        "roatan": {
+          "say": "Taxi. Two ports: check if it is Coxen Hole or Mahogany Bay"
+        }
+      },
+      "q": "Roatán cruise port",
+      "url": "https://www.celebritycruises.com/ports/roatan"
+    },
+    "falmouth": {
+      "name": "Falmouth",
+      "country": "Jamaica",
+      "how": "dock",
+      "go": {
+        "montego-bay": {
+          "say": "Taxi with a JTB sticker, or a tour"
+        }
+      },
+      "q": "Historic Falmouth Cruise Port",
+      "url": "https://www.celebritycruises.com/ports/jamaica"
+    },
+    "montego-bay": {
+      "name": "Montego Bay",
+      "country": "Jamaica",
+      "how": "dock",
+      "go": {
+        "montego-bay": {
+          "say": "Ask on board for the way into town"
+        }
+      },
+      "q": "Montego Bay cruise terminal",
+      "url": "https://www.frommers.com/tips/entry-requirements-customs/caribbean-ports-of-call-dock-or-drop-anchor/"
+    },
+    "ocho-rios": {
+      "name": "Ocho Rios",
+      "country": "Jamaica",
+      "how": "either",
+      "like": "montego-bay",
+      "go": {},
+      "q": "Ocho Rios cruise port",
+      "url": "https://www.frommers.com/tips/entry-requirements-customs/caribbean-ports-of-call-dock-or-drop-anchor/"
+    },
+    "amber-cove": {
+      "name": "Amber Cove",
+      "country": "Dominican Republic",
+      "how": "dock",
+      "like": "punta-cana",
+      "go": {},
+      "town": {
+        "say": "Free bicycle taxis to the port village"
+      },
+      "q": "Amber Cove cruise port",
+      "url": "https://www.cruisecritic.com/articles/amber-cove-cruise-port-terminal-information"
+    },
+    "taino-bay": {
+      "name": "Taino Bay",
+      "country": "Dominican Republic",
+      "alias": ["Puerto Plata"],
+      "how": "either",
+      "like": "punta-cana",
+      "go": {},
+      "q": "Taino Bay cruise port",
+      "url": "https://www.cruisecritic.com/articles/taino-bay-cruise-port-teminal-information"
+    },
+    "grand-turk": {
+      "name": "Grand Turk",
+      "country": "Turks and Caicos Islands",
+      "how": "either",
+      "advice": "https://travel.gc.ca/destinations/turks-and-caicos-islands",
+      "go": {},
+      "q": "Grand Turk cruise center",
+      "url": "https://www.frommers.com/tips/entry-requirements-customs/caribbean-ports-of-call-dock-or-drop-anchor/"
+    },
+    "st-thomas": {
+      "name": "St. Thomas",
+      "country": "Virgin Islands (U.S.)",
+      "alias": ["Charlotte Amalie", "Saint Thomas"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/virgin-islands-u-s",
+      "go": {},
+      "town": {
+        "say": "Taxi or open-air safari truck, a set price each"
+      },
+      "see": ["Main Street, Charlotte Amalie", "Blackbeard’s Castle"],
+      "q": "Havensight cruise dock, St. Thomas",
+      "url": "https://www.celebritycruises.com/ports/charlotte-amalie"
+    },
+    "tortola": {
+      "name": "Tortola",
+      "country": "Virgin Islands (British)",
+      "alias": ["Road Town"],
+      "how": "either",
+      "advice": "https://travel.gc.ca/destinations/british-virgin-islands",
+      "go": {},
+      "q": "Tortola Pier Park, Road Town",
+      "url": "https://www.frommers.com/tips/entry-requirements-customs/caribbean-ports-of-call-dock-or-drop-anchor/"
+    },
+    "st-maarten": {
+      "name": "St. Maarten",
+      "country": "Sint Maarten",
+      "alias": ["Philipsburg", "Sint Maarten", "St Martin", "Saint Maarten"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/sint-maarten",
+      "go": {},
+      "town": {
+        "say": "On foot, or by water taxi",
+        "min": [15, 25]
+      },
+      "see": ["Front Street, Philipsburg"],
+      "q": "Port St. Maarten cruise pier",
+      "url": "https://celebritycruises.com/ports/st-maarten"
+    },
+    "antigua": {
+      "name": "Antigua",
+      "country": "Antigua and Barbuda",
+      "alias": ["St John s Antigua"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/antigua-and-barbuda",
+      "go": {},
+      "town": {
+        "say": "On foot. Deepwater Harbour is 20 minutes by road",
+        "min": [20, 20]
+      },
+      "see": ["Heritage Quay", "St. John’s Cathedral"],
+      "q": "Heritage Quay, St. John’s",
+      "url": "https://www.celebritycruises.com/ports/antigua"
+    },
+    "st-kitts": {
+      "name": "St. Kitts",
+      "country": "Saint Kitts and Nevis",
+      "alias": ["Basseterre", "Saint Kitts"],
+      "how": "either",
+      "advice": "https://travel.gc.ca/destinations/saint-kitts-and-nevis",
+      "go": {},
+      "town": {
+        "say": "Straight into town on foot"
+      },
+      "see": ["The Circus, Basseterre"],
+      "q": "Port Zante, Basseterre",
+      "url": "https://www.celebritycruises.com/ie/ports/saint-kitts"
+    },
+    "st-lucia": {
+      "name": "St. Lucia",
+      "country": "Saint Lucia",
+      "alias": ["Castries", "Saint Lucia"],
+      "how": "either",
+      "advice": "https://travel.gc.ca/destinations/saint-lucia",
+      "go": {},
+      "town": {
+        "say": "On foot from Pointe Seraphine, or by water taxi",
+        "min": [20, 20]
+      },
+      "see": ["Castries Market", "Derek Walcott Square"],
+      "q": "Pointe Seraphine, Castries",
+      "url": "https://www.celebritycruises.com/ports/castries"
+    },
+    "barbados": {
+      "name": "Barbados",
+      "country": "Barbados",
+      "alias": ["Bridgetown"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/barbados",
+      "go": {},
+      "town": {
+        "say": "On foot, or by taxi",
+        "min": [20, 20]
+      },
+      "see": ["Pelican Craft Centre", "Carlisle Bay"],
+      "q": "Bridgetown Cruise Terminal",
+      "url": "https://www.celebritycruises.com/ports/barbados"
+    },
+    "aruba": {
+      "name": "Aruba",
+      "country": "Aruba",
+      "alias": ["Oranjestad"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/aruba",
+      "go": {},
+      "town": {
+        "say": "Close enough to walk"
+      },
+      "see": ["Eagle Beach", "Renaissance Marketplace"],
+      "q": "Oranjestad cruise terminal",
+      "url": "https://www.celebritycruises.com/ports/aruba"
+    },
+    "curacao": {
+      "name": "Curaçao",
+      "country": "Curaçao",
+      "alias": ["Willemstad"],
+      "how": "dock",
+      "advice": "https://travel.gc.ca/destinations/curacao",
+      "go": {},
+      "town": {
+        "say": "On foot, or by water taxi to Punda"
+      },
+      "see": ["Queen Emma Bridge"],
+      "q": "Mega Pier, Willemstad",
+      "url": "https://www.celebritycruises.com/ports/willemstad"
     }
-  },
-  "week": {
-    "ship": "MSC World Europa",
-    "from": "2027-05-08",
-    "url": "https://cruisesheet.com/msc-world-europa-7-night-barcelona-roundtrip-may-8-2027",
-    "days": [
-      ["barcelona", "08:00", "17:00"],
-      ["marseille", "09:00", "19:00"],
-      ["genoa", "08:00", "18:00"],
-      ["la-spezia", "07:00", "18:00"],
-      ["civitavecchia", "07:00", "19:00"],
-      [""],
-      ["palma", "09:00", "21:00"],
-      ["barcelona", "08:00", ""]
-    ]
   }
 }

@@ -137,6 +137,10 @@ for (const [key, m] of Object.entries(moves.nights)) {
 // Roads and parks (data/roads.json, src/roads.js): the airport a town without a Getting in card is
 // driven to, and the moves by car that are a sight in themselves. `onWay` (the places such a drive
 // takes in) is main data: the day plan leaves them out of the days in town.
+// What a port's own card says (data/ports.json).
+function portFacts({ go, town, see, q, url, fee }) {
+  return { go, ...(town && { town }), ...(see && { see }), q, url, ...(fee && { fee }) };
+}
 for (const c of cities) if (roads.airports[c.id]) c.airports = roads.airports[c.id];
 for (const [key, d] of Object.entries(roads.drives)) {
   const [a, b] = key.split('|').map((id) => cities.find((c) => c.id === id));
@@ -396,10 +400,7 @@ for (const c of cities) {
   if (ski.cities[c.id]) c.ski = ski.cities[c.id];
   // The cruise ports people reach it from: how to get to town (data/ports.json, src/cruise.js).
   const ports = Object.entries(cruise.ports).filter(([, p]) => p.go[c.id] || p.like === c.id);
-  if (ports.length)
-    c.ports = Object.fromEntries(
-      ports.map(([id, { go, q, url, fee }]) => [id, { go, q, url, ...(fee && { fee }) }]),
-    );
+  if (ports.length) c.ports = Object.fromEntries(ports.map(([id, p]) => [id, portFacts(p)]));
 }
 // Theme parks (data/parks.json, src/parks.js): the facts of a day there; `auto: false` ones wait to be asked for.
 for (const c of cities)
@@ -765,6 +766,11 @@ function withRides(costs) {
   // Theme parks: a day ticket, [low, high] by date.
   const gates = {};
   for (const [id, x] of Object.entries(themeParks.places)) (gates[x.city] ??= {})[id] = x.cost;
+  const weekAt = (id) =>
+    Math.max(
+      cruise.weeks.findIndex((w) => w.days[0][0] === id),
+      cruise.weeks[0].days.some(([p]) => p === id) ? 0 : -1,
+    );
   return {
     ...costs,
     parks: gates,
@@ -783,12 +789,18 @@ function withRides(costs) {
           c: Object.keys(p.go),
           ...(p.like && { like: p.like }),
           ...(p.alias && { a: p.alias }),
-          ...(cruise.week.days.some(([x]) => x === id) && { w: 1 }),
+          // Which real week can start here: the first is a loop you may join anywhere.
+          ...(weekAt(id) >= 0 && { w: weekAt(id) }),
+          // Whose papers and whose suitcase.
+          ...(['United States', 'Puerto Rico'].includes(p.country) && { us: 1 }),
+          ...(p.like === 'anchorage' && { cold: 1 }),
+          // A country with no city here: its facts come with the port.
+          ...(p.advice && { f: { ...portFacts(p), advice: p.advice, country: p.country } }),
         },
       ]),
     ),
     portFees: cruise.fees,
-    cruise: { week: cruise.week },
+    cruise: { weeks: cruise.weeks, views: cruise.views },
   };
 }
 
