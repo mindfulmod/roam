@@ -642,6 +642,35 @@ test('a sheet tapped before the last script is here opens once it is', async () 
   }
 });
 
+test('the first taps answer before the code of the rarer ones, which wait for it', async () => {
+  const { page, letGo } = await heldPage('#/city/kyoto', 'act');
+  await page.waitForSelector('.citypage:not(.first-look) .placecard');
+  assert.equal(await page.evaluate(() => codeDone), false);
+  const tap = (sel) => page.$eval(sel, (b) => b.click());
+  await tap('#app [data-action="trip-toggle"]');
+  assert.deepEqual(await page.evaluate(() => S.trip), ['kyoto']);
+  await tap('#app .placecard [data-action="save"]');
+  assert.equal(await page.evaluate(() => S.saved.length), 1);
+  await tap('#app [data-action="place"]');
+  await page.waitForSelector('.modal [data-place]');
+  await tap('.modal [data-action="close-modal"]');
+  await page.waitForSelector('.modal-backdrop', { state: 'detached' });
+  // Any other action is kept.
+  await page.evaluate(() => {
+    window.heard = 0;
+    document.addEventListener('click', () => window.heard++);
+    document
+      .querySelector('#app h1')
+      .insertAdjacentHTML('afterend', '<button data-action="rarer">x</button>');
+  });
+  await tap('[data-action="rarer"]');
+  assert.equal(await page.evaluate(() => heard), 0);
+  letGo();
+  await page.waitForFunction(() => heard === 1);
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});
+
 test('a tap made before all the code is here waits for it, and then happens once', async () => {
   const { page, letGo } = await heldPage('#/feed', 'town');
   await page.waitForSelector('.soc-feed [data-action="place"]', { state: 'attached' });

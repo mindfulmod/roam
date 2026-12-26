@@ -207,7 +207,10 @@ function route() {
     if (parts[0] === 'city') skylineLoad();
     if (!look) $('#app').innerHTML = loadingPage();
     // A trip city that will not come: the words of every city hold its own too.
-    Promise.all([loadPageCode(), placesDue() && loadPlaces(), ...due.map(loadCity)])
+    // What taps use is asked for as this page's own code lands, while the page is still being drawn.
+    const code = loadPageCode();
+    code.then(() => townDone && loadCode()).catch(() => {});
+    Promise.all([code, placesDue() && loadPlaces(), ...due.map(loadCity)])
       .catch(() => loadMore())
       // Home leads with your next trip and the Trip tab lists them all, those with friends too.
       .then(() => ['', 'trip', 'my-trips'].includes(parts[0]) && tpFirst())

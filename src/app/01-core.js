@@ -280,6 +280,58 @@ const loadPageCode = () =>
 // boxes and folds, which the browser works by itself.
 // What your own pages do by themselves (loves, votes, editing a profile) goes at once too.
 const OWN_TAP = /^(soc|story|acct|vw|fc|ed|close)-/;
+// The taps people make first answer as soon as the page is drawn. scripts/code-place.mjs reads this
+// list and sends what they use along with every page's code, so any action listened for by its name
+// (a === 'save') can be added; node scripts/sizes.mjs tells what that costs.
+const FIRST_TAPS = [
+  'save',
+  'trip-toggle',
+  'trip-out',
+  'place',
+  'place-step',
+  'place-view',
+  'place-filters',
+  'place-art',
+  'place-photo',
+  'clear-place-filters',
+  'clear-place-search',
+  'city',
+  'city-tab',
+  'city-filter',
+  'city-photos',
+  'hero-more',
+  'gal-open',
+  'gal-step',
+  'gal-go',
+  'gal-thumb',
+  'trip-tab',
+  'days',
+  'move',
+  'month',
+  'region',
+  'grid-more',
+  'browse-sort',
+  'browse-scroll',
+  'home-mood',
+  'nh-city',
+  'map-kind',
+  'map-focus',
+  'map-reset',
+  'map-list',
+  'map-place',
+  'map-card-close',
+  'map-card-step',
+  'map-city-open',
+  'map-fold-all',
+  'tiles',
+  'locate',
+  'theme',
+  'share',
+  'retry',
+  'skip-main',
+  'close-modal',
+  'modal-down',
+];
 const heldTaps = new Map();
 for (const type of ['click', 'submit', 'change'])
   window.addEventListener(
@@ -289,6 +341,7 @@ for (const type of ['click', 'submit', 'change'])
       const t = e.target,
         action = t.closest('[data-action]')?.dataset.action;
       if (action && ownPage() && OWN_TAP.test(action)) return;
+      if (type === 'click' && townDone && FIRST_TAPS.includes(action)) return;
       // Turning a page of the passport needs nothing more.
       if (t.closest('[data-psp]')) return;
       if (
@@ -300,6 +353,8 @@ for (const type of ['click', 'submit', 'change'])
       e.stopImmediatePropagation();
       if (type !== 'change') e.preventDefault();
       const first = !heldTaps.size;
+      // It opens a sheet of the last script: asked for beside the rest, not after it.
+      if (t.closest(TAP_OPENS)) loadTap().catch(() => {});
       heldTaps.set(type, () => {
         if (!t.isConnected) return;
         if (type === 'click') t.dispatchEvent(new MouseEvent('click', e));

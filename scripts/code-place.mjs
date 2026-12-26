@@ -10,7 +10,8 @@
 //   - act.js: no page draws with it, only a tap (or a page that waits for everything) uses it
 //   - otherwise it stays in its file's own script, late.js or town.js
 // A page is drawn once its own scripts are here (pageCodeDone in src/app/01-core.js), and the rest
-// follows at once. A tap made in between is kept and happens when all of it is here (heldTaps
+// follows at once. The taps people make first (FIRST_TAPS there) answer from the start, with what they
+// use sent along. Any other tap made in between is kept and happens when all of it is here (heldTaps
 // there), which is why what only a click, a change or a sent form reaches can come last. Anything
 // that can happen without one (typing, a timer, the signal coming back) counts as needed early.
 //
@@ -46,11 +47,44 @@ const namesIn = (p) =>
             ? namesIn(p.left)
             : namesIn(p.argument);
 
+// What a listener for taps uses for the actions in `first` (FIRST_TAPS in 01-core.js), which are
+// not kept waiting: everything but the branches of other actions.
+function firstUses(n, first) {
+  const names = new Set(),
+    // The actions a test asks for: a === 'save' || a === 'city'.
+    asked = (x) =>
+      x?.type === 'LogicalExpression'
+        ? [...asked(x.left), ...asked(x.right)]
+        : x?.type === 'BinaryExpression' &&
+            x.operator === '===' &&
+            /^(a|action)$/.test(x.left.name || x.left.property?.name) &&
+            typeof x.right.value === 'string'
+          ? [x.right.value]
+          : [],
+    walk = (x) => {
+      if (Array.isArray(x)) return x.forEach(walk);
+      if (!x || typeof x.type !== 'string') return;
+      if (x.type === 'Identifier') return void names.add(x.name);
+      const test = x.type === 'LogicalExpression' && x.operator === '&&' ? x.left : x.test,
+        actions = asked(test);
+      if (actions.length && !actions.some((a) => first.includes(a))) return walk(x.alternate);
+      // Not the names of properties: b.move, { move: 1 }.
+      for (const k in x)
+        if (!['type', 'range'].includes(k) && (!['property', 'key'].includes(k) || x.computed))
+          walk(x[k]);
+    };
+  walk(n);
+  return names;
+}
+
 // The top-level pieces of a file: what each is called, its text, and the names it uses.
-function piecesOf(f, text) {
+function piecesOf(f, text, first = []) {
   const ast = espree.parse(text, { ecmaVersion: 2024, range: true }),
     scopes = analyze(ast, { ecmaVersion: 2024 }),
     top = scopes.globalScope,
+    // A listener for any action, or for one of the first ones by name.
+    hears = (code) =>
+      /\[data-action\]/.test(code) || first.some((a) => code.includes(`[data-action="${a}"]`)),
     out = ast.body.map((n) => ({
       f,
       names:
@@ -66,6 +100,7 @@ function piecesOf(f, text) {
           n.declarations.every((d) => !d.init || /Function/.test(d.init.type))),
       waits: waitsForAll(n, text),
       code: text.slice(...n.range),
+      first: hears(text.slice(...n.range)) ? firstUses(n, first) : new Set(),
       range: n.range,
       uses: new Set(),
     }));
@@ -103,13 +138,18 @@ function waitsForAll(n, text) {
 // made by the build and only read by these files. Gives each script's code.
 export function placeCode(files, tables = {}) {
   const text = Object.fromEntries(files.map((x) => [x.f, x.text])),
+    list = /const FIRST_TAPS = (\[[^\]]+\]);/.exec(text['src/app/01-core.js']);
+  if (!list) throw new Error('scripts/code-place.mjs: FIRST_TAPS is not in src/app/01-core.js');
+  const first = [...list[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]),
     all = [
       ...['late', 'town', 'own', 'tap'].flatMap((g) =>
         piecesOf(`(${g} tables)`, (tables[g] || []).join('\n')).map((p) => ({ ...p, group: g })),
       ),
-      ...SCRIPT_FILES.filter((f) => !APP_FILES.includes(f)).flatMap((f) => piecesOf(f, text[f])),
+      ...SCRIPT_FILES.filter((f) => !APP_FILES.includes(f)).flatMap((f) =>
+        piecesOf(f, text[f], first),
+      ),
       // The numbered parts read as one file.
-      ...piecesOf('src/app', APP_FILES.map((f) => text[f]).join('')),
+      ...piecesOf('src/app', APP_FILES.map((f) => text[f]).join(''), first),
     ],
     home = new Map(all.flatMap((p) => p.names.map((n) => [n, p])));
   for (const p of all)
@@ -153,6 +193,12 @@ export function placeCode(files, tables = {}) {
           ...SHARED,
           'route',
         ]),
+        // What the first taps use, but for drawing the page they are on: that is here.
+        ...all.flatMap((p) =>
+          p.waits
+            ? [...p.first].map((n) => home.get(n)).filter((x) => x && !pages.includes(x))
+            : [],
+        ),
         // What runs as a script starts, or listens for more than a tap.
         ...all.filter((p) => !p.names.length && !p.waits),
         // Your own pages' script and the last one start before or after these, so what their tables
