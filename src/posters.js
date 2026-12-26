@@ -4,13 +4,15 @@
 //   poTag()    an <img> to put on a page. A poster made before is there at once; a new one is drawn
 //              after the page has, one at a time, and kept as a picture on this phone.
 // A poster is known by everything on it, so a changed trip gets a new one and the same trip never
-// changes. Photos the travellers took themselves always go before it (poOwn).
+// changes, but for the evening: in dark mode a page shows it after sunset, windows lit. The tall one,
+// made to be sent, is always the day's. Photos the travellers took themselves always go before it (poOwn).
 const PO_KEEP = 'tr-posters',
-  PO_MOST = 40,
+  PO_MOST = 60,
   PO_SHAPES = { land: [1200, 800], tall: [1200, 1240], small: [600, 600, 216] };
 const PO_BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const poUrls = new Map(), // finished pictures of this visit, by key
   poAsks = new Map(), // what to draw, by key
+  poShown = new Map(), // what stands on the page, by slot, to change with the light
   poLast = new Map(); // the last picture shown for a trip in a shape, held while a new one is drawn
 const poOwn = (id) => Boolean(id && PHOTO[id]?.own);
 
@@ -114,7 +116,7 @@ function poOf(t) {
 // The poster of a story of your own, or null: a friend's has only names, and the sample has photos.
 const poOfStory = (id) => poOf(tpOfStory(id));
 
-const poKey = (spec, shape) => {
+const poKey = (spec, shape, night) => {
   const { seed, ids, cities, main, who } = spec,
     // A small one shows one city and nobody, so it is the same whoever comes.
     says = JSON.stringify([
@@ -130,7 +132,7 @@ const poKey = (spec, shape) => {
     a = (Math.imul(a, 33) ^ c) >>> 0;
     b = (Math.imul(b, 31) + c) >>> 0;
   }
-  return `${shape}-${a.toString(36)}${b.toString(36)}`;
+  return `${shape}${night ? '-eve' : ''}-${a.toString(36)}${b.toString(36)}`;
 };
 const poWords = (spec) => {
   const m = spec.cities[0].m;
@@ -140,19 +142,21 @@ const poWords = (spec) => {
 let poTimer = 0;
 function poTag(spec, shape, or = '', named = true) {
   if (!spec) return or;
-  const key = poKey(spec, shape),
+  const night = shape !== 'tall' && isDark(),
+    key = poKey(spec, shape, night),
     slot = `${spec.key} ${shape}`,
     url = poUrls.get(key);
   if (url) poLast.set(slot, url);
   else {
-    poAsks.set(key, { spec, shape, slot, or });
+    poAsks.set(key, { spec, shape, slot, or, night });
     // Turning a new poster into a picture takes a phone a moment: only once the page is at rest.
     poTimer ||= window.requestIdleCallback
       ? requestIdleCallback(poFill, { timeout: 1200 })
       : setTimeout(poFill, 300);
   }
   const src = url || poLast.get(slot);
-  return `<img class="poster po-${shape}${src ? '' : ' po-wait'}" src="${src || PO_BLANK}"${url ? '' : ` data-poster="${key}"`} alt="${named ? esc(poWords(spec)) : ''}" width="${PO_SHAPES[shape][0]}" height="${PO_SHAPES[shape][1]}" decoding="async">`;
+  if (shape !== 'tall') poShown.set(slot, { spec, shape, or, named });
+  return `<img class="poster po-${shape}${src ? '' : ' po-wait'}" src="${src || PO_BLANK}"${url ? '' : ` data-poster="${key}"`}${shape === 'tall' ? '' : ` data-slot="${esc(slot)}"`} alt="${named ? esc(poWords(spec)) : ''}" width="${PO_SHAPES[shape][0]}" height="${PO_SHAPES[shape][1]}" decoding="async">`;
 }
 // A trip's small picture in a row: a photo its travellers took (the best day's, once they say which
 // that was), else its poster, else the place photo it had, else the road.
@@ -196,6 +200,13 @@ function poShow() {
     );
   }
 }
+// Dark mode went on or off (applyTheme in src/theme.js): the other picture, in place.
+function poLight() {
+  for (const img of $$('img[data-slot]')) {
+    const was = poShown.get(img.dataset.slot);
+    if (was) img.outerHTML = poTag(was.spec, was.shape, was.or, was.named);
+  }
+}
 let poBusy = false;
 async function poFill() {
   poTimer = 0;
@@ -207,7 +218,7 @@ async function poFill() {
       if (!img) break;
       const key = img.dataset.poster,
         ask = poAsks.get(key);
-      const url = ask && (await poMade(key, ask.spec, ask.shape).catch(() => ''));
+      const url = ask && (await poMade(key, ask.spec, ask.shape, ask.night).catch(() => ''));
       for (const x of $$(`img[data-poster="${key}"]`)) {
         delete x.dataset.poster;
         if (url) {
@@ -224,14 +235,14 @@ async function poFill() {
   }
 }
 // The finished picture: from this visit, from an earlier one, or drawn now.
-async function poMade(key, spec, shape) {
+async function poMade(key, spec, shape, night) {
   if (poUrls.has(key)) return poUrls.get(key);
   let kept = await (window.caches ? caches.open(PO_KEEP).catch(() => null) : null);
   const at = new URL('poster/' + key, location.href.split('#')[0]).href,
     hit = await kept?.match(at).catch(() => null);
   let blob = hit && (await hit.blob());
   if (!blob) {
-    const cv = await poDraw(spec, shape);
+    const cv = await poDraw(spec, shape, undefined, night);
     // Drawn without its countries' patterns, for want of signal: good for now, drawn again next time.
     if (cv.plain) kept = null;
     blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.9));

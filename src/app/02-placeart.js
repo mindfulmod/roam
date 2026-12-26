@@ -38,8 +38,26 @@ function paPeaks(rnd, base, cls) {
   return `<path class="${cls}" d="${d} V240 H-20Z"/>`;
 }
 const paSun = (rnd, y = 58) => {
-  const x = rnd() < 0.5 ? 70 + rnd() * 40 : 210 + rnd() * 40;
-  return `<circle class="pa-sun" cx="${paR(x)}" cy="${paR(y + rnd() * 14)}" r="22"/><path class="pa-l0" d="M${paR(x - 24)} ${paR(y + 8)}h48v3h-48zM${paR(x - 24)} ${paR(y + 15)}h48v3h-48z"/>`;
+  const x = rnd() < 0.5 ? 70 + rnd() * 40 : 210 + rnd() * 40,
+    cy = paR(y + rnd() * 14);
+  // In dark mode (.sk-night) the last light, a few stars and a moon stand there instead.
+  let stars = '';
+  for (const [sx, sy, r] of [
+    [24, 30, 1.6],
+    [58, 84, 1.2],
+    [128, 26, 1.4],
+    [160, 52, 1.1],
+    [196, 22, 1.7],
+    [262, 78, 1.2],
+    [298, 36, 1.5],
+  ])
+    if (Math.abs(sx - x) > 26)
+      stars += `M${sx} ${sy - 2 * r}l${r} ${r} ${r} ${r} ${-r} ${r} ${-r} ${r} ${-r} ${-r} ${-r} ${-r} ${r} ${-r}z`;
+  return (
+    `<path class="sk-night pa-glow" d="M-20 104Q70 92 160 102T340 98V240H-20Z"/><path class="sk-night pa-star" d="${stars}"/>` +
+    `<path class="sk-night pa-moon" transform="translate(${paR(x)} ${cy}) rotate(50)" d="M0 -19A19 19 0 0 1 0 19A24 24 0 0 0 0 -19Z"/>` +
+    `<g class="sk-day"><circle class="pa-sun" cx="${paR(x)}" cy="${cy}" r="22"/><path class="pa-l0" d="M${paR(x - 24)} ${paR(y + 8)}h48v3h-48zM${paR(x - 24)} ${paR(y + 15)}h48v3h-48z"/></g>`
+  );
 };
 // The road along the bottom: charcoal with the orange centre line, as in the logo and skylines.
 const paRoad = () =>
@@ -100,7 +118,7 @@ const PA_SCENES = {
     paSun(r, 46) +
     paRidge(r, 118, 24, 'pa-l1') +
     '<path class="pa-mid" d="M40 200 V100 Q60 70 110 66 Q170 60 210 70 Q264 82 280 120 V200Z"/>' +
-    '<path class="pa-front" d="M144 132 V112 Q160 92 176 112 V132Z"/><circle class="pa-acc" cx="160" cy="88" r="5"/>' +
+    '<path class="pa-front pa-lit" d="M144 132 V112 Q160 92 176 112 V132Z"/><circle class="pa-acc" cx="160" cy="88" r="5"/>' +
     '<path class="pa-l0" d="M150 132h20v4h-20zm-12 10h24v4h-24zm20 10h28v4h-28zm-26 10h26v4h-26zm22 10h34v4h-34z"/>' +
     paTree(76, 98, 0.9) +
     paRoad(),
@@ -113,7 +131,7 @@ const PA_SCENES = {
         const x = 70 + i * 32 + row * 6,
           y = 100 + row * 26;
         if (i === 2 || i === 3) continue;
-        h += `<path class="${tints[Math.floor(r() * 4)]}" d="M${x} ${y + 24}v-18l13-9 13 9v18z"/><rect class="pa-front" x="${x + 10}" y="${y + 13}" width="6" height="8"/>`;
+        h += `<path class="${tints[Math.floor(r() * 4)]}" d="M${x} ${y + 24}v-18l13-9 13 9v18z"/><rect class="pa-front pa-lit" x="${x + 10}" y="${y + 13}" width="6" height="8"/>`;
       }
     return (
       paSun(r, 44) +
@@ -152,20 +170,20 @@ const PA_SCENES = {
     paSun(r, 44) +
     paRidge(r, 136, 30, 'pa-l1') +
     '<path class="pa-front" d="M116 170 V122 Q116 88 150 84 Q184 88 184 122 V170Z"/><rect class="pa-acc" x="148" y="70" width="4" height="16"/>' +
-    '<path class="pa-front" d="M196 170 V84 l6-14 6 14 V170Z"/><path class="pa-l0" d="M142 170 v-24 q8-10 16 0 v24z"/>' +
+    '<path class="pa-front" d="M196 170 V84 l6-14 6 14 V170Z"/><path class="pa-l0 pa-lit" d="M142 170 v-24 q8-10 16 0 v24z"/>' +
     paTree(104, 172, 0.9) +
     paRoad(),
   shop: (r) =>
     paSun(r, 44) +
     paRidge(r, 140, 28, 'pa-l1') +
-    '<rect class="pa-front" x="100" y="96" width="120" height="78"/><rect class="pa-l0" x="110" y="132" width="44" height="42"/><rect class="pa-l0" x="166" y="132" width="44" height="30"/>' +
+    '<rect class="pa-front" x="100" y="96" width="120" height="78"/><rect class="pa-l0 pa-lit" x="110" y="132" width="44" height="42"/><rect class="pa-l0 pa-lit" x="166" y="132" width="44" height="30"/>' +
     '<path class="pa-acc" d="M94 96 h132 l-6 20 h-120z"/><path class="pa-l0" d="M112 96h12l-1 20h-12zm24 0h12l-1 20h-12zm24 0h12v20h-12zm24 0h12l1 20h-12zm24 0h12l1 20h-12z"/>' +
     paRoad(),
   tech: (r) =>
     paSun(r, 44) +
     paRidge(r, 140, 28, 'pa-l1') +
     '<path class="pa-front" d="M150 178 L156 70 h8 L170 178Z"/><circle class="pa-acc" cx="160" cy="104" r="12"/><rect class="pa-front" x="120" y="128" width="80" height="50"/>' +
-    '<path class="pa-l0" d="M128 138h14v8h-14zm22 0h14v8h-14zm22 0h14v8h-14zm-44 16h14v8h-14zm44 0h14v8h-14z"/>' +
+    '<path class="pa-l0 pa-lit" d="M128 138h14v8h-14zm22 0h14v8h-14zm22 0h14v8h-14zm-44 16h14v8h-14zm44 0h14v8h-14z"/>' +
     paRoad(),
   // Food: a table top with the orange stripe of the road, and the dish of the day on it.
   plate: () =>

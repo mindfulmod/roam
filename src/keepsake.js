@@ -19,7 +19,7 @@ const KS_INK = '#2a2724',
   KS_M = 100;
 // Paper is always light, so the drawings wear their light colours whatever the app's theme.
 const KS_SKY_CSS =
-  '.sk-sun,.sk-acc{fill:#c8501f}.sk-l0{fill:#f1dccd}.sk-l1{fill:#e9c7ae}.sk-back{fill:#e2b9a0}' +
+  '.sk-night{display:none}.sk-sun,.sk-acc{fill:#c8501f}.sk-l0{fill:#f1dccd}.sk-l1{fill:#e9c7ae}.sk-back{fill:#e2b9a0}' +
   '.sk-water{fill:#d99a78}.sk-mid{fill:#c99273}.sk-front{fill:#2a2724}.sk-road,.sk-line{display:none}' +
   '.sk-own path{fill:currentColor}.sk-own .sk-ln{fill:none;stroke:currentColor;stroke-linejoin:round}' +
   '.sk-tf,.sk-to{color:#2a2724}.sk-ts{color:#6f5a4e}.sk-tl{color:PAPER}.sk-tw{color:#c99273}' +

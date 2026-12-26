@@ -57,9 +57,9 @@ function pspMine() {
     face: {
       id: p ? bkMyId() : '',
       name: p?.name || '&',
-      color: p ? acctColor(bkMyId()) : '#38332d',
+      color: p ? acctColor(bkMyId()) : '#6b6156',
     },
-    color: '#38332d',
+    color: '#6b6156',
     stamps,
     next: next
       ? {

@@ -1160,6 +1160,7 @@ const CSS_FILES = [
   ['src/motion.css', false],
   ['src/look.css', false],
   ['src/seasons.css', 'late'],
+  ['src/night.css', 'late'],
   ['src/posters.css', 'late'],
   ['src/year.css', 'town'],
   ['src/pics.css', false],
