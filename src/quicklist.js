@@ -24,7 +24,7 @@ function qpKindLabel(p) {
   return typesFor(p)[0];
 }
 function qpRow(p) {
-  return `<li class="qp-row"><button class="qp-open" data-action="qp-open" data-id="${p.id}"><span class="qp-thumb">${visualTag(p.id, '', true, true)}</span><span class="qp-text"><strong>${esc(p.name)}</strong><small>${esc([qpKindLabel(p), p.area].filter(Boolean).join(' · '))}</small><small class="qp-why">${esc(rankShort(p))}</small></span></button>${saveButton(p.id)}</li>`;
+  return `<li class="qp-row"><button class="qp-open" data-action="qp-open" data-id="${p.id}"><span class="qp-thumb">${visualTag(p.id, '', true, true)}</span><span class="qp-text"><strong>${esc(p.name)}</strong><small>${esc([qpKindLabel(p), p.area].filter(Boolean).join(' · '))}</small>${whyMark(p) || `<small class="qp-why">${esc(michelinShort(p) || 'Our pick')}</small>`}</span></button>${saveButton(p.id)}</li>`;
 }
 function qpChips(c) {
   const n = savedIn(c.id).length;

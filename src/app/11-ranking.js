@@ -130,67 +130,69 @@ function rankPool(p) {
     );
 }
 // ---------------------------------------------------------------------------
-// Popularity: every place is scored from whichever sources it has, so the
-// rank can always be explained. Each source becomes a percentile within the
-// same city and category ("pool"); the score is the weighted mean of those
-// percentiles. Add a source by adding an entry to SIGNALS and the matching
-// data under place.signals.<key>. Third-party ratings and review counts are
-// not stored or ranked: the sources' terms do not allow it.
+// Why a sight stands where it does. Three things count, and each is shown on the place's sheet:
+//   read   how many people read its Wikipedia article in a year (months in the news count as usual ones)
+//   world  in how many languages Wikipedia has an article on it: known far from home, not only in English
+//   pick   our editors' own judgment for a first visit (priority 1 to 3)
+// Each is 0 to 1 beside the city's other sights; the score is their weighted mean. A sight with no
+// article of its own (a food street, a show) takes the middle of the sights our editors rate alike,
+// so it is never last just for having no article. Food and shops have no figures and keep our
+// editors' order. Other sites' ratings and review counts are not stored or ranked: their terms do
+// not allow it.
 // ---------------------------------------------------------------------------
-const SIGNALS = [
-  {
-    key: 'wikipedia',
-    label: 'Wikipedia readers, last 12 months',
-    short: 'Wikipedia readers',
-    weight: 0.6,
-    value: (p) => (p.signals?.wikipedia?.views > 0 ? p.signals.wikipedia.views : null),
-    display: (p) => num(p.signals.wikipedia.views) + ' page views',
-    url: (p) => p.signals?.wikipedia?.url,
-    checked: (p) => p.signals?.wikipedia?.checked,
-  },
-];
+const RANK_WEIGHT = { read: 0.35, world: 0.3, pick: 0.35 };
+const PICKED = { 1: 1, 2: 0.5 };
+const readersOf = (p) => p.signals?.wikipedia?.views || 0,
+  languagesOf = (p) => p.signals?.languages?.count || 0;
 const poolKey = (p) =>
   p.cityId + '|' + p.kind + (p.kind === 'eat' ? '|' + (p.venueType === 'restaurant') : '');
 const poolCache = new Map();
 function poolStats(p) {
   const k = poolKey(p);
   if (poolCache.has(k)) return poolCache.get(k);
-  const pool = rankPool(p);
-  // Percentile of each place for each source: share of places in the pool
-  // with that source that it beats or ties (1 = most in the pool).
-  const pct = new Map(pool.map((x) => [x.id, {}]));
-  for (const sig of SIGNALS) {
-    const have = pool.filter((x) => sig.value(x) !== null);
-    for (const x of have) {
-      const v = sig.value(x);
-      const beaten = have.filter((y) => sig.value(y) <= v).length;
-      pct.get(x.id)[sig.key] = {
-        pct: beaten / have.length,
-        of: have.length,
-        place: 1 + have.filter((y) => sig.value(y) > v).length,
-      };
+  const pool = rankPool(p),
+    parts = new Map(),
+    score = new Map();
+  if (p.kind === 'see') {
+    // By size, not by place in the row: a tenth of the readers of the city's best-read sight is
+    // half way down, a hundredth is the bottom.
+    const near = (v, most) => (v ? Math.max(0, 1 - Math.log10(most / v) / 2) : null),
+      reads = Math.max(...pool.map(readersOf)),
+      langs = Math.max(...pool.map(languagesOf));
+    for (const x of pool) {
+      const read = near(readersOf(x), reads),
+        l = languagesOf(x),
+        world = l ? Math.max(0, 1 - Math.log2(langs / l) / 4) : null,
+        pick = PICKED[x.priority] || 0;
+      parts.set(x.id, { read, world, pick });
+      if (read === null) continue;
+      const w = world === null ? 0 : RANK_WEIGHT.world;
+      score.set(
+        x.id,
+        (RANK_WEIGHT.read * read + w * (world || 0) + RANK_WEIGHT.pick * pick) /
+          (RANK_WEIGHT.read + w + RANK_WEIGHT.pick),
+      );
     }
-  }
-  const score = new Map();
-  for (const x of pool) {
-    const parts = pct.get(x.id);
-    let w = 0,
-      t = 0;
-    for (const sig of SIGNALS)
-      if (parts[sig.key]) {
-        w += sig.weight;
-        t += sig.weight * parts[sig.key].pct;
+    const known = [...score];
+    for (const x of pool)
+      if (!score.has(x.id)) {
+        const alike = known
+          .filter(([id]) => (P[id].priority || 3) === (x.priority || 3))
+          .map(([, v]) => v)
+          .sort((a, b) => a - b);
+        score.set(x.id, alike[(alike.length - 1) >> 1] ?? 0.1 + 0.6 * (PICKED[x.priority] || 0));
       }
-    if (w) score.set(x.id, t / w);
   }
-  const ranked = [...score.keys()].sort((a, b) => score.get(b) - score.get(a));
-  const stats = {
-    pct,
-    score,
-    rank: new Map(ranked.map((id, i) => [id, i + 1])),
-    ranked: ranked.length,
-    size: pool.length,
-  };
+  const ranked = [...score.keys()].sort(
+      (a, b) => score.get(b) - score.get(a) || P[a].priority - P[b].priority,
+    ),
+    stats = {
+      parts,
+      score,
+      rank: new Map(ranked.map((id, i) => [id, i + 1])),
+      ranked: ranked.length,
+      size: pool.length,
+    };
   poolCache.set(k, stats);
   return stats;
 }
@@ -198,12 +200,25 @@ function popularityRank(p) {
   return poolStats(p).rank.get(p.id) ?? null;
 }
 function popularityScore(p) {
-  const s = poolStats(p).score.get(p.id);
-  return s === undefined ? null : s;
+  return poolStats(p).score.get(p.id) ?? null;
 }
-function placeSignals(p) {
-  const parts = poolStats(p).pct.get(p.id) || {};
-  return SIGNALS.filter((sig) => parts[sig.key]).map((sig) => ({ ...sig, ...parts[sig.key] }));
+// The one reason worth a glance, as [drawing, words]. The strongest true thing first; a sight that
+// is neither famous nor a first-visit pick says so kindly.
+function rankWhy(p) {
+  if (p.kind !== 'see') return p.priority === 1 ? ['waypost', 'First-visit pick'] : null;
+  const l = languagesOf(p);
+  if (l >= 70) return ['globe', 'World famous'];
+  if (p.signals?.heritage) return ['arch', 'World Heritage'];
+  if (poolStats(p).parts.get(p.id)?.read === 1) return ['book', 'Most looked up'];
+  if (p.priority === 1) return ['waypost', 'First-visit pick'];
+  if (l >= 30) return ['globe', 'Widely known'];
+  return (popularityRank(p) || 0) <= poolStats(p).ranked / 2
+    ? ['book', 'Often looked up']
+    : ['leaf', 'Less known'];
+}
+function whyMark(p) {
+  const w = rankWhy(p);
+  return w ? `<span class="whymark">${icon(w[0])}${w[1]}</span>` : '';
 }
 const compact = (n) =>
   n >= 1e6
@@ -211,42 +226,6 @@ const compact = (n) =>
     : n >= 1e3
       ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + 'k'
       : String(n);
-function rankReason(p) {
-  const sigs = placeSignals(p),
-    m = michelinShort(p);
-  if (!sigs.length) return (m || 'Editorial pick') + ' · no popularity figure yet';
-  return [
-    m,
-    ...sigs
-      .sort((a, b) => b.pct - a.pct)
-      .map((s) => `#${s.place} of ${s.of} for ${s.short} (${compact(s.value(p))})`),
-  ]
-    .filter(Boolean)
-    .join(' · ');
-}
-function rankShort(p, withMichelin = true) {
-  const sigs = placeSignals(p),
-    m = withMichelin ? michelinShort(p) : '';
-  if (!sigs.length) return m || 'Editorial pick';
-  return [
-    m,
-    ...sigs
-      .sort((a, b) => b.pct - a.pct)
-      .slice(0, m ? 1 : 2)
-      .map((s) => `#${s.place} of ${s.of} for ${s.short}`),
-  ]
-    .filter(Boolean)
-    .join(' · ');
-}
-function rankCategory(p) {
-  return p.kind === 'eat'
-    ? p.venueType === 'restaurant'
-      ? 'listed restaurants'
-      : 'listed food experiences'
-    : p.kind === 'shop'
-      ? 'listed shopping stops'
-      : 'listed sights';
-}
 function comparePlaces(a, b, sort = placeSort) {
   if (sort === 'nearby') {
     const x = fromStay(a),
@@ -255,10 +234,8 @@ function comparePlaces(a, b, sort = placeSort) {
   }
   if (sort === 'cost') return a.price[0] - b.price[0];
   if (sort === 'recommended') return a.priority - b.priority;
-  // Places with no popularity figure: editorial must-sees sit mid-list among ranked places,
-  // unranked MICHELIN picks after ranked places but ahead of other editorial picks.
-  const fallback = (p) =>
-    p.priority === 1 && p.kind === 'see' ? 0.5 : p.michelin ? -0.9 + p.michelin.stars * 0.1 : -1;
+  // Food and shops have no figures: MICHELIN picks first, then our editors' order.
+  const fallback = (p) => (p.michelin ? -0.9 + p.michelin.stars * 0.1 : -1);
   return (
     (popularityScore(b) ?? fallback(b)) - (popularityScore(a) ?? fallback(a)) ||
     a.priority - b.priority
@@ -337,6 +314,7 @@ function cityRanking(c, metric = browseSort) {
       ? {
           rank: a.rank,
           value: (a.count / 1e6).toFixed(1) + 'm international arrivals',
+          short: (a.count / 1e6).toFixed(1) + 'm visitors from abroad',
           label: 'Global arrivals rank · ' + a.year,
           source: a.url,
         }

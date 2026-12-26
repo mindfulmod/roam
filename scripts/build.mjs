@@ -690,7 +690,7 @@ if (!single) {
       if (it.signals) {
         x.signals = it.signals;
         it.signals = Object.fromEntries(
-          Object.entries(it.signals).map(([k, v]) => [k, { views: v.views, count: v.count }]),
+          Object.entries(it.signals).map(([k, v]) => [k, { views: v.views, count: v.count, year: v.year }]),
         );
       }
       if (Object.keys(x).length) d.i[it.id] = x;
@@ -1120,6 +1120,7 @@ const CSS_FILES = [
   ['src/posters.css', 'late'],
   ['src/year.css', 'town'],
   ['src/pics.css', false],
+  ['src/why.css', 'town'],
   ['src/ideas.css', false],
   ['src/ready.css', 'town'],
   ['src/snap.css', 'late'],

@@ -42,7 +42,7 @@ const CHECKLIST = [
 // About page steps: icon, a few words, and where it lives.
 const ABOUT_STEPS = [
   ['search', 'Find a place', 'Search, or try Help me choose.'],
-  ['star', 'Open a city', 'Most loved sights come first.'],
+  ['star', 'Open a city', 'Best known sights come first, and say why.'],
   ['heart', 'Save what you like', 'Hearts become your day plan.'],
   ['route', 'Build the trip', 'Cities, days, your pace.'],
   ['camera', 'Tell the story', 'Log as you go. Share with friends.'],

@@ -38,6 +38,9 @@ const ICONS = {
     d: 'M2.5 21a5.5 5.5 0 0 1 11 0' + ring(8, 8.5, 3.2),
     a: 'M14.5 15.8A5.5 5.5 0 0 1 21.5 21' + ring(16, 8.5, 3.2),
   },
+  // Why a sight ranks (rankWhy in 11-ranking.js): an old gateway, and a milestone with a flag on it.
+  arch: { d: 'M3.5 21V6.5h17V21M8 21v-6a4 4 0 0 1 8 0v6', a: 'M2.5 3.8h19' },
+  waypost: { d: 'M6 21v-7a5 5 0 0 1 10 0v7M3.5 21h15', a: 'M11 9V3h8.5l-2.4 2.3 2.4 2.3H11' },
   camera: {
     d: 'M3 8.5a2 2 0 0 1 2-2h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
     a: ring(12, 13.2, 3.3),

@@ -1286,7 +1286,7 @@ function pickRegionChips() {
     .join('');
 }
 const pickInRegion = (c) => pickRegion === 'All' || c.region === pickRegion;
-// The best-loved cities first (the same order as home's Most loved), then the rest by visitors:
+// The top cities first (the same order as home's Top cities), then the rest by visitors:
 // Paris, Tokyo, Rome, not every Spanish town before the first city outside Spain.
 let pickOrderList = null;
 function pickOrder() {
@@ -1351,7 +1351,7 @@ function chooseCityList(q) {
         : '') +
       (q.trim()
         ? ''
-        : head(pickRegion === 'All' ? 'Most loved first' : `${pickRegion}, most loved first`)) +
+        : head(pickRegion === 'All' ? 'Top cities first' : `${pickRegion}, top cities first`)) +
       list
         .filter((c) => !seen.has(c.id))
         .map((c) => row(c, days(c)))

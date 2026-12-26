@@ -105,7 +105,7 @@ for (const motion of [false, true])
     await page.context().close();
   });
 
-test('a month moves the six and the feels together; Most loved is one pick away', async () => {
+test('a month moves the six and the feels together; Top cities is one pick away', async () => {
   const page = await openApp(browser, origin);
   await page.waitForSelector('.freshcard');
   await page.selectOption('#month-pick', '5');
@@ -116,7 +116,7 @@ test('a month moves the six and the feels together; Most loved is one pick away'
   await page.selectOption('#browse-sort', 'tourism');
   await page.waitForFunction(() => !document.querySelector('.freshrow'));
   // textContent: a row the browser has not painted yet (content-visibility) has no innerText.
-  assert.match(await page.textContent('#browse-results'), /Most loved worldwide/);
+  assert.match(await page.textContent('#browse-results'), /Top cities worldwide/);
   await page.context().close();
 });
 
