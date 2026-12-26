@@ -23,9 +23,8 @@
 //        flickr: [page, ...]       Flickr pages found by hand ("<user>/<photo id>"); Flickr itself
 //                                  says who took each and under which licence
 //        inat: { taxon?, km? }     iNaturalist: what people saw within km of the pin
-//        street: metres            KartaView and Panoramax: street-level photos around the pin
-//      Picks from these are "ov:<id>", "fl:<user>/<photo id>", "inat:<photo id>", "kv:<photo id>" and "px:<picture id>",
-//      and are always saved as local copies.
+//      Picks from these are "ov:<id>", "fl:<user>/<photo id>" and "inat:<photo id>", and are
+//      always saved as local copies.
 //   3. "look": [placeId, ...] draws the photos those places have now, 72 to a sheet
 //      (seeds/photos/hand/sheets/look*.jpg), framed 3:2 as the app shows them, so a person can
 //      check by eye that each one is the right place. Hotlinked photos can't be seen elsewhere.
@@ -96,8 +95,8 @@ const FREE = /^(CC BY|CC0|Public domain|PD|Attribution)/i;
 const BAD =
   /(map|logo|flag|icon|diagram|coat[_ ]of[_ ]arms|locator|symbol|emblem|signature|chart|graph|banknote|poster|menu|\.svg$|\.gif$|\.tif)/i;
 const info = new Map();
-// Files that are not on Commons carry their source in front ("ov:", "fl:", "inat:", ...).
-const other = (f) => /^(ov|fl|inat|kv|px):/.test(f);
+// Files that are not on Commons carry their source in front ("ov:", "fl:", "inat:").
+const other = (f) => /^(ov|fl|inat):/.test(f);
 async function imageInfo(files) {
   const todo = [...new Set(files.filter((f) => f && !info.has(f) && !other(f)))];
   for (let i = 0; i < todo.length; i += 40) {
@@ -349,107 +348,7 @@ async function inatSearch(p, { taxon, km = 5 }, n = 20) {
   return out.slice(0, n);
 }
 
-// Street-level photos: KartaView (all CC BY-SA 4.0) and Panoramax (each picture says its licence).
-const SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'];
-const KV = 'https://kartaview.org';
-const kvRow = (x) => ({
-  file: `kv:${x.sequence_id}/${x.sequence_index}`,
-  width: 1280,
-  height: 720,
-  mime: 'image/jpeg',
-  thumb: `${KV}/${x.name}`.replace(
-    /^https:\/\/kartaview\.org\/storage(\d+)\//,
-    'https://storage$1.openstreetcam.org/',
-  ),
-  url: `${KV}/details/${x.sequence_id}/${x.sequence_index}`,
-  author: strip(x.username) || 'KartaView contributor',
-  license: SA4[0],
-  licenseUrl: SA4[1],
-  desc: `Street photo ${x.shot_date || x.date_added || ''}`.trim(),
-  text: '',
-  provider: 'KartaView',
-  at: { lat: Number(x.lat), lon: Number(x.lng) },
-});
-async function kvAround(p, metres) {
-  const d = metres / 111000;
-  const dx = d / Math.cos((p.lat * Math.PI) / 180);
-  const res = await fetch(`${KV}/1.0/list/nearby-photos/`, {
-    method: 'POST',
-    headers: { 'User-Agent': UA },
-    body: new URLSearchParams({
-      ipp: '500',
-      page: '1',
-      bbTopLeft: `${p.lat + d},${p.lon - dx}`,
-      bbBottomRight: `${p.lat - d},${p.lon + dx}`,
-    }),
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!res.ok) throw new Error(String(res.status));
-  return ((await res.json()).currentPageItems || []).map(kvRow);
-}
-const PX = 'https://api.panoramax.xyz/api/search';
-const pxRow = (x) => {
-  const says = String(x.properties?.license || '');
-  const lic = /by-sa/i.test(says)
-    ? SA4
-    : /etalab|licence-ouverte/i.test(says)
-      ? [
-          'Attribution (Etalab Open Licence 2.0)',
-          'https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
-        ]
-      : null;
-  // A 360-degree picture is one warped strip, no use on a card.
-  const round = x.properties?.['pers:interior_orientation']?.field_of_view === 360;
-  if (!lic || round || !x.assets?.sd?.href) return null;
-  const [lon, lat] = x.geometry?.coordinates || [];
-  return {
-    file: 'px:' + x.id,
-    width: 2048,
-    height: 1536,
-    mime: 'image/jpeg',
-    thumb: x.assets.sd.href,
-    sheet: x.assets.thumb?.href || x.assets.sd.href,
-    url: `https://api.panoramax.xyz/?focus=pic&pic=${x.id}`,
-    author: strip((x.providers || []).at(-1)?.name) || 'Panoramax contributor',
-    license: lic[0],
-    licenseUrl: lic[1],
-    desc: `Street photo ${String(x.properties?.datetime || '').slice(0, 10)}`.trim(),
-    text: '',
-    provider: 'Panoramax',
-    at: { lat, lon },
-  };
-};
-async function streetSearch(p, metres) {
-  const asked = async (name, url, rows) => {
-    const res = await get(url).catch(
-      (e) => (log.push(`${name} ${p.id} failed: ${e.message.slice(0, 160)}`), null),
-    );
-    return rows((await res?.json().catch(() => null)) || {});
-  };
-  const kv = await kvAround(p, metres).catch(
-    (e) => (log.push(`KartaView ${p.id} failed: ${e.message} ${e.cause?.code || ''}`), []),
-  );
-  const d = metres / 111000;
-  const dx = d / Math.cos((p.lat * Math.PI) / 180);
-  const px = await asked(
-    'Panoramax',
-    PX +
-      '?' +
-      new URLSearchParams({
-        bbox: [p.lon - dx, p.lat - d, p.lon + dx, p.lat + d].map((v) => v.toFixed(6)).join(','),
-        limit: '100',
-      }),
-    (j) => (j.features || []).map(pxRow),
-  );
-  // Neighbouring frames of one drive look the same: spread the choice over all of them.
-  const spread = (all, n) => {
-    const rows = all.filter(Boolean);
-    const step = Math.max(1, rows.length / n);
-    return Array.from({ length: Math.min(n, rows.length) }, (_, i) => rows[Math.floor(i * step)]);
-  };
-  return [...spread(kv, 20), ...spread(px, 20)].map((r) => (info.set(r.file, r), r.file));
-}
-async function otherInfo(file, p) {
+async function otherInfo(file) {
   if (info.get(file)) return;
   if (file.startsWith('ov:')) return ovInfo(file);
   const id = file.slice(file.indexOf(':') + 1);
@@ -459,15 +358,7 @@ async function otherInfo(file, p) {
     const o = (await ask(`${INAT}?photo_id=${id}`)).results?.[0];
     const ph = o?.photos.find((x) => String(x.id) === id);
     info.set(file, ph ? inatRow(o, ph) : null);
-  } else if (file.startsWith('fl:')) {
-    info.set(file, await flickrRow(id));
-  } else if (file.startsWith('kv:')) {
-    // Asked by place, not by id: the photos around the pin hold it.
-    for (const r of await kvAround(p, 300).catch(() => [])) info.set(r.file, r);
-  } else {
-    const x = (await ask(`${PX}?ids=${id}`)).features?.[0];
-    info.set(file, x ? pxRow(x) : null);
-  }
+  } else info.set(file, await flickrRow(id));
 }
 
 const meta = await readJson('data/meta.json');
@@ -506,6 +397,10 @@ for (const [cid, m] of Object.entries(moods.cities)) {
     });
 }
 const log = [];
+const kmApart = (a, b) =>
+  Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111;
+const away = (f, p) =>
+  info.get(f)?.at && p.lat ? `${kmApart(p, info.get(f).at).toFixed(1)} km from the pin` : '';
 const started = Date.now();
 
 // 1. Picks.
@@ -520,7 +415,7 @@ for (const [id, pk] of Object.entries(picks)) {
     continue;
   }
   if (other(pk.file)) {
-    await otherInfo(pk.file, p);
+    await otherInfo(pk.file);
     pk.local = true;
   } else await imageInfo([pk.file]);
   const r = info.get(pk.file);
@@ -560,7 +455,7 @@ for (const [id, pk] of Object.entries(picks)) {
       .toFile(path.join(root, out));
     entry.changes = 'Resized and converted to WebP; adaptation retains the stated photo licence.';
     entry.data = out;
-    log.push(`${id}: saved ${out} ${img.width}x${img.height}`);
+    log.push(`${id}: saved ${out} ${img.width}x${img.height} ${away(pk.file, p)}`.trim());
   } else log.push(`${id}: ${r.file} (${r.width}x${r.height})`);
   photos[id] = entry;
   if (!p.cover && !p.feel && !pk.local) filled[id] = pk.context ? 'hand-representative' : 'hand';
@@ -626,8 +521,6 @@ const core = (n) =>
     .replace(/\s*\(.*?\)/g, '')
     .split(/ · |, | \/ /)[0]
     .trim();
-const kmApart = (a, b) =>
-  Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111;
 function names(r, p) {
   if (!r?.text) return false;
   const city = words(p.city);
@@ -741,7 +634,6 @@ for (const [id, ask] of Object.entries(request.more || {})) {
     await sleep(500);
   }
   if (ask.inat) found.push(...(await inatSearch(p, ask.inat)));
-  if (ask.street) found.push(...(await streetSearch(p, ask.street)));
   const free = [...new Set(found)].filter((f) => usable(info.get(f)));
   if (free.length) cands[id] = free.slice(0, 40);
   log.push(`${id}: ${free.length} elsewhere`);
@@ -749,8 +641,6 @@ for (const [id, ask] of Object.entries(request.more || {})) {
 if (Object.keys(cands).length) {
   await mkdir(path.join(root, 'seeds/photos/hand/sheets'), { recursive: true });
   const out = {};
-  const away = (f, p) =>
-    info.get(f).at && p.lat ? `${kmApart(p, info.get(f).at).toFixed(1)} km from the pin` : '';
   for (const [id, fs] of Object.entries(cands))
     out[id] = fs.map((f) =>
       other(f)
