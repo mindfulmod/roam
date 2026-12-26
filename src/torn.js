@@ -32,14 +32,6 @@ const FEEL_ICON = [
     'book',
   ],
 ];
-const feelIcon = (tag) => FEEL_ICON.find(([re]) => re.test(tag))?.[1] || 'compass';
-// The city's own picture for the tag (c.fp, picked at build by scripts/feel-pics.mjs, the same one
-// its feel path shows); a city's first feel falls back on its cover, others on an icon.
-function feelPhoto(c, tag) {
-  if (!FEEL[tag]) return null;
-  const pic = feelPic(c, tag);
-  return pic !== c.id ? pic : c.feel?.[0] === tag && PHOTO[c.id] ? c.id : null;
-}
 
 // On a city page: "Torn between?" with the nearby cities most like it, one tap to side by side.
 // Like = shares feel tags (then one of its two strongest moods); nearby first among equals, as

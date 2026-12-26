@@ -59,7 +59,8 @@ function wgFit(win, date) {
   const w = wgOn();
   if (!w || !date) return win;
   const free = win || { from: FE_MORNING, to: FE_LATE };
-  if (date === w.day) return {
+  if (date === w.day)
+    return {
       ...free,
       from: Math.max(free.from, WG_CALM),
       to: Math.min(free.to, wgDress() / 60),
@@ -159,15 +160,6 @@ function wgNow(today, mins) {
 }
 
 // ---------------------------------------------------------------- what doesn't fit
-// The first day that puts you there two nights before, or straight into the later city it is near.
-function wgStart() {
-  const lay = chLay({ ...S, startDate: S.startDate || S.wed.day }),
-    spot = nuPoint(S.wed.spot),
-    km = (id) => (spot ? hav(C[id], spot) : 0),
-    id = S.trip.reduce((a, b) => (km(b) < km(a) - 5 ? b : a)),
-    k = lay.days.findIndex((d) => d.city === id && d.n);
-  return tpShift(S.wed.day, -(k + Math.min(k ? 1 : 2, tfDays(id) - 1)));
-}
 // [{ say, fix? }], what matters most first. `fix` is 'start', 'sooner' or 'longer'.
 function wgWarn() {
   if (!wgOn()) return [];

@@ -308,3 +308,13 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-action^="cp-"]');
   if (t && cpAction(t.dataset.action, t.dataset.id)) e.preventDefault();
 });
+
+// The city's own picture for the tag (c.fp, picked at build by scripts/feel-pics.mjs, the same one
+// its feel path shows); a city's first feel falls back on its cover, others on an icon.
+function feelPhoto(c, tag) {
+  if (!FEEL[tag]) return null;
+  const pic = feelPic(c, tag);
+  return pic !== c.id ? pic : c.feel?.[0] === tag && PHOTO[c.id] ? c.id : null;
+}
+
+const feelIcon = (tag) => FEEL_ICON.find(([re]) => re.test(tag))?.[1] || 'compass';
